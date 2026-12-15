@@ -7,6 +7,7 @@ import BoundedObserver.Law
 import BoundedObserver.Logit
 import BoundedObserver.Tactics
 import BoundedObserver.Trichotomy
+import BoundedObserver.Units
 import BoundedObserver.Verdict
 
 /-!
@@ -31,6 +32,12 @@ depends on, and the audit fails if any report lists an axiom other than `propext
 #print axioms BoundedObserver.dcombine_nil
 #print axioms BoundedObserver.dcombine_cons
 #print axioms BoundedObserver.dcombine_mem
+#print axioms BoundedObserver.dial_ratio_pos
+#print axioms BoundedObserver.dialRap_dial
+#print axioms BoundedObserver.dialRap_lt
+#print axioms BoundedObserver.dialRap_onto
+#print axioms BoundedObserver.dial_ruler
+#print axioms BoundedObserver.dial_not_lawful
 #print axioms BoundedObserver.one_add_mul_pos
 #print axioms BoundedObserver.one_sub_eadd
 #print axioms BoundedObserver.one_add_eadd
@@ -106,6 +113,9 @@ depends on, and the audit fails if any report lists an axiom other than `propext
 #print axioms BoundedObserver.kadd_kadd_right
 #print axioms BoundedObserver.kadd_assoc
 #print axioms BoundedObserver.arctan_kadd_neg_one
+#print axioms BoundedObserver.additive_strictMono_is_linear
+#print axioms BoundedObserver.Chart.unique_up_to_scale
+#print axioms BoundedObserver.Chart.ratio_invariant
 #print axioms BoundedObserver.Chart.ruler
 #print axioms BoundedObserver.Ruler.injOn
 #print axioms BoundedObserver.Ruler.comm
