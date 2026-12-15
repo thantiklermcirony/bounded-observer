@@ -1,0 +1,643 @@
+{
+ "schema": 1,
+ "about": "Every claim of the programme with its mark, what checks it, and how it could be lost. Validated by registry/validate_claims.py, which also writes docs/claims.md. Lean names are checked against the proofs in formal/.",
+ "coverage": "Covers the frozen composition capstone v2.1 (Theorems 1 to 29, Propositions 1 to 10), the two theorems of the October 2026 capstone, the rescue-window supplement, the three doors, the tested predictions and the falsified extensions. Not yet entered one by one: the theorems of Papers 1 to 8 and of the hormesis amendment.",
+ "claims": [
+  {
+   "id": "law-existence",
+   "mark": "P",
+   "title": "A lawful bounded quantity has a rapidity",
+   "statement": "If changes combine continuously, associatively and strictly monotonically, with a neutral state inside the interval of states (conditions C1 to C4), then there is an increasing coordinate, the rapidity, that turns combining into adding and covers the whole real line. The neutral state has rapidity zero.",
+   "source": "Frozen composition capstone v2.1 (papers/capstone/), Theorem 1 (existence)",
+   "proof": "machine",
+   "lean": [
+    "BoundedObserver.Conditions.lawful",
+    "BoundedObserver.Conditions.isLawful",
+    "BoundedObserver.Pt.unbounded_above",
+    "BoundedObserver.Pt.exists_right_neg",
+    "BoundedObserver.Pt.add_comm'",
+    "BoundedObserver.Pt.emb_surjective"
+   ],
+   "paper": "Classical: Aczel 1949, 1966 (the representation theorem); Hoelder 1901 (the embedding). The capstone cites Aczel; the Lean proof is self-contained apart from Mathlib's embedding of Archimedean ordered groups into the real line."
+  },
+  {
+   "id": "law-consequences",
+   "mark": "P",
+   "title": "What follows once a rapidity exists",
+   "statement": "Order and grouping of changes cannot matter, there is a neutral state, every change can be undone, and above and below every state there is another state: neither end is ever occupied.",
+   "source": "Frozen composition capstone v2.1 (papers/capstone/), Theorem 1 (consequences)",
+   "proof": "machine",
+   "lean": [
+    "BoundedObserver.Chart.comm",
+    "BoundedObserver.Chart.assoc",
+    "BoundedObserver.Chart.exists_neutral",
+    "BoundedObserver.Chart.exists_inverse",
+    "BoundedObserver.Chart.exists_gt",
+    "BoundedObserver.Chart.exists_lt",
+    "BoundedObserver.Conditions.comm",
+    "BoundedObserver.Conditions.no_greatest",
+    "BoundedObserver.Conditions.no_least"
+   ]
+  },
+  {
+   "id": "law-ends-at-infinity",
+   "mark": "P",
+   "title": "Both ends sit at infinite rapidity",
+   "statement": "A set of rapidities that contains every number near zero and is closed under addition is the whole line.",
+   "source": "Frozen composition capstone v2.1 (papers/capstone/), Theorem 1 (the step that is not Aczel's)",
+   "proof": "machine",
+   "lean": [
+    "BoundedObserver.additive_interval_is_everything"
+   ]
+  },
+  {
+   "id": "law-own-units",
+   "mark": "P",
+   "title": "The rapidity is fixed up to the choice of unit",
+   "statement": "Any two additive coordinates for the same lawful law differ by a positive constant factor, so the ratio of two rapidities does not depend on how the system is measured.",
+   "source": "Frozen composition capstone v2.1 (papers/capstone/), Theorem 1 (uniqueness)",
+   "proof": "machine",
+   "lean": [
+    "BoundedObserver.additive_strictMono_is_linear",
+    "BoundedObserver.Chart.unique_up_to_scale",
+    "BoundedObserver.Chart.ratio_invariant",
+    "BoundedObserver.Conditions.unique_up_to_scale"
+   ]
+  },
+  {
+   "id": "law-coordinate-free",
+   "mark": "P",
+   "title": "A change of coordinates does not change the law",
+   "statement": "If an increasing change of coordinate carries one law onto another, a rapidity for one gives a rapidity for the other.",
+   "source": "Used throughout Frozen composition capstone v2.1 (papers/capstone/); stated here as its own claim",
+   "proof": "machine",
+   "lean": [
+    "BoundedObserver.Chart.transport"
+   ]
+  },
+  {
+   "id": "law-monoid-case",
+   "mark": "P",
+   "title": "One horizon and a floor",
+   "statement": "If the neutral state sits at the finite end of the interval, the rapidity runs from zero to infinity: the far end is never reached, and the near end is an occupied floor.",
+   "source": "Frozen composition capstone v2.1 (papers/capstone/), Theorem 2",
+   "proof": "machine-part",
+   "lean": [
+    "BoundedObserver.dial_ruler",
+    "BoundedObserver.dialRap_onto",
+    "BoundedObserver.dcombine_mem",
+    "BoundedObserver.dial_not_lawful"
+   ],
+   "paper": "Aczel's theorem on a half-open interval; Ling 1965 for the weakly monotone case.",
+   "gap": "Machine-checked for the one-horizon dial family only. Existence of the coordinate for an arbitrary law meeting the conditions with the neutral state at an end is cited, not formalised."
+  },
+  {
+   "id": "closure-trichotomy",
+   "mark": "P",
+   "title": "Three fates of a proposed scalar state",
+   "statement": "A scalar summary of a history either supports no law at all (equal summaries, different futures), or supports a law outside the regular class (it erases distinctions), or meets C1 to C4.",
+   "source": "Frozen composition capstone v2.1 (papers/capstone/), Proposition 1",
+   "proof": "machine-part",
+   "lean": [
+    "BoundedObserver.law_exists_iff",
+    "BoundedObserver.factors_iff_determined",
+    "BoundedObserver.max_no_ruler",
+    "BoundedObserver.max_not_cancellative",
+    "BoundedObserver.no_ruler_of_not_cancel",
+    "BoundedObserver.not_lawful_of_no_neutral"
+   ],
+   "gap": "Machine-checked: the criterion for the first case, and that the maximum is in the second. That the three cases are exhaustive is true by how they are defined and is not a separate Lean statement."
+  },
+  {
+   "id": "negentropy",
+   "mark": "P",
+   "title": "Rapidity as the gradient of negentropy",
+   "statement": "For maximum-entropy states the rapidity is the gradient of negentropy, negentropy rises to a finite value at each horizon, and averages never reach their ceiling under finite drive.",
+   "source": "Frozen composition capstone v2.1 (papers/capstone/), Theorem 3, Propositions 2 and 3, and the corollary on the cost of approach",
+   "proof": "paper",
+   "paper": "Proved in the capstone appendix (A.15, A.16); classical exponential-family results."
+  },
+  {
+   "id": "lawful-mean",
+   "mark": "P",
+   "title": "The average that respects the law",
+   "statement": "The average that commutes with lawful composition is the arithmetic mean taken in rapidity.",
+   "source": "Frozen composition capstone v2.1 (papers/capstone/), Proposition 4",
+   "proof": "paper",
+   "paper": "Classical: Kolmogorov 1930, Nagumo 1930; capstone appendix A.17."
+  },
+  {
+   "id": "trichotomy",
+   "mark": "P",
+   "title": "Bounded, flat or periodic",
+   "statement": "The one-parameter family (u + v) / (1 + k u v) has generator 1 - k u^2. For k = 1 it is the two-horizon law, for k = 0 flat addition, and for k = -1 the addition law of the tangent, whose additive coordinate is an angle. It is associative for every k.",
+   "source": "Frozen composition capstone v2.1 (papers/capstone/), Theorem 4",
+   "proof": "machine-part",
+   "lean": [
+    "BoundedObserver.kadd_generator",
+    "BoundedObserver.kadd_zero_curv",
+    "BoundedObserver.kadd_one",
+    "BoundedObserver.arctan_kadd_neg_one",
+    "BoundedObserver.kadd_assoc",
+    "BoundedObserver.kadd_comm"
+   ],
+   "gap": "The rapidity for general positive or negative k, and the statement that these three are the only conjugacy classes, are proved on paper only."
+  },
+  {
+   "id": "compact-case",
+   "mark": "P",
+   "title": "The periodic case",
+   "statement": "With cyclic instead of linear order the law is rotation of a circle, with a built-in unit of one full turn.",
+   "source": "Frozen composition capstone v2.1 (papers/capstone/), Theorem 5",
+   "proof": "paper",
+   "paper": "Classical: Pontryagin 1939; Montgomery and Zippin 1955."
+  },
+  {
+   "id": "observation-projection",
+   "mark": "P",
+   "title": "A scale-blind observer sees a fractional-linear law",
+   "statement": "Two channels that update linearly, read only through their ratio, update by a fractional-linear map. Such maps preserve the cross-ratio of any four states.",
+   "source": "Frozen composition capstone v2.1 (papers/capstone/), Theorem 6, Proposition 5 and the corollary on projective equivalence",
+   "proof": "machine-part",
+   "lean": [
+    "BoundedObserver.ratio_update",
+    "BoundedObserver.mob_sub",
+    "BoundedObserver.crossRatio_mob",
+    "BoundedObserver.crossRatio_eadd",
+    "RescueWindow.riccati_ratio"
+   ],
+   "gap": "The group structure of the projected maps and the Riccati form of the generator are proved on paper; the Lean file checks the ratio update, the cross-ratio invariance, and the Riccati linearisation used by the rescue-window paper."
+  },
+  {
+   "id": "two-horizons",
+   "mark": "P",
+   "title": "Two horizons give the logit law",
+   "statement": "On (0, 1) the law p q / (p q + (1 - p)(1 - q)) is the two-horizon law read through s = 2p - 1. Odds multiply, log-odds add, and no finite sequence of beliefs short of certainty combines to certainty.",
+   "source": "Frozen composition capstone v2.1 (papers/capstone/), Theorem 7",
+   "proof": "machine-part",
+   "lean": [
+    "BoundedObserver.padd_eq_eadd",
+    "BoundedObserver.odds_padd",
+    "BoundedObserver.logit_padd",
+    "BoundedObserver.logit_chart",
+    "BoundedObserver.rap_two_mul_sub_one",
+    "BoundedObserver.pcombine_mem"
+   ],
+   "gap": "That a projective group law on (0, 1) must have this form is proved on paper only."
+  },
+  {
+   "id": "one-horizon-dial",
+   "mark": "P",
+   "title": "The one-horizon dial",
+   "statement": "The family (a + b - (1 + α) a b) / (1 - α a b) keeps [0, 1), never reaches 1, and contains Bliss independence at α = 0, Loewe additivity for Hill slope 1 at α = 1 and the Einstein formula at α = -1.",
+   "source": "Frozen composition capstone v2.1 (papers/capstone/), Theorem 8",
+   "proof": "machine-part",
+   "lean": [
+    "BoundedObserver.dial_ratio",
+    "BoundedObserver.dial_bliss",
+    "BoundedObserver.bliss_survival_mul",
+    "BoundedObserver.loewe_odds_add",
+    "BoundedObserver.dial_neg_one",
+    "BoundedObserver.dial_nonneg",
+    "BoundedObserver.dial_lt_one",
+    "BoundedObserver.dialRap_dial"
+   ],
+   "gap": "That every projective law with one horizon is in this family is proved on paper only. Where a given pair of drugs sits on the dial is marked [D] in the capstone and is an empirical question."
+  },
+  {
+   "id": "present-is-sum-of-past",
+   "mark": "P",
+   "title": "The present is the sum of the past",
+   "statement": "After any finite sequence of changes the rapidity of the state is the sum of the rapidities of the changes.",
+   "source": "Frozen composition capstone v2.1 (papers/capstone/), Theorem 9",
+   "proof": "machine",
+   "lean": [
+    "BoundedObserver.Chart.foldr_mem_and_sum",
+    "BoundedObserver.combine_mem_and_rap"
+   ]
+  },
+  {
+   "id": "order-forgotten",
+   "mark": "P",
+   "title": "One lawful scalar cannot remember order",
+   "statement": "In one dimension the result of a sequence of changes under one law does not depend on their order.",
+   "source": "Frozen composition capstone v2.1 (papers/capstone/), Proposition 6 (one-dimensional case)",
+   "proof": "machine-part",
+   "lean": [
+    "BoundedObserver.Chart.foldr_perm",
+    "BoundedObserver.combine_perm",
+    "BoundedObserver.Ruler.comm"
+   ],
+   "gap": "The converse (order is forgotten exactly when the maps commute) and the statement for two or more dimensions are proved on paper only."
+  },
+  {
+   "id": "dynamic-closure",
+   "mark": "P",
+   "title": "Waiting as a law",
+   "statement": "If waiting acts as one autonomous semigroup on states, the time to reach a threshold falls by exactly the time waited.",
+   "source": "Frozen composition capstone v2.1 (papers/capstone/), Proposition 7",
+   "proof": "paper",
+   "paper": "Capstone, Section 5."
+  },
+  {
+   "id": "state-law-descent",
+   "mark": "P",
+   "title": "When a proposed present supports a law",
+   "statement": "A rule that computes the future from a proposed present exists exactly when histories the present cannot tell apart have the same future. Equivalently, a law determines an observable from given data exactly when the observable is constant on each fibre of the data.",
+   "source": "Frozen composition capstone v2.1 (papers/capstone/), Theorem 10; October 2026 library capstone (papers/library-2026-10-12/papers/capstone.md), Theorem 2 (physical completion criterion)",
+   "proof": "machine-part",
+   "lean": [
+    "BoundedObserver.law_exists_iff",
+    "BoundedObserver.factors_iff_determined"
+   ],
+   "gap": "Machine-checked in its logical form. The capstone's version for conditional distributions under interventions is proved on paper."
+  },
+  {
+   "id": "fibre-criterion",
+   "mark": "P",
+   "title": "What a record settles",
+   "statement": "If every state consistent with a record gives the same answer, any such state gives the true answer. If not, every single answer is wrong for some consistent state. A finer record never un-settles an answer, and an observer that answers only settled questions is never wrong.",
+   "source": "Front page, third measurement; October 2026 library capstone (papers/library-2026-10-12/papers/capstone.md), Theorem 2",
+   "proof": "machine",
+   "lean": [
+    "BoundedObserver.determined_sound",
+    "BoundedObserver.undetermined_no_safe_answer",
+    "BoundedObserver.determined_of_refines",
+    "BoundedObserver.abstain_sound"
+   ]
+  },
+  {
+   "id": "invariance",
+   "mark": "P",
+   "title": "The same change is the same shift everywhere",
+   "statement": "Composing with a fixed change moves the rapidity by the same amount from every starting state.",
+   "source": "Frozen composition capstone v2.1 (papers/capstone/), Theorem 12",
+   "proof": "machine",
+   "lean": [
+    "BoundedObserver.Chart.shift_invariant"
+   ]
+  },
+  {
+   "id": "constant-drive",
+   "mark": "P",
+   "title": "Constant drive is uniform motion in rapidity",
+   "statement": "Under a constant drive the rapidity grows linearly in time.",
+   "source": "Frozen composition capstone v2.1 (papers/capstone/), Theorem 11",
+   "proof": "machine-part",
+   "lean": [
+    "BoundedObserver.flow_is_translation"
+   ],
+   "gap": "Machine-checked for the tipping-point normal form on its viable side. The general one-line statement is in the capstone."
+  },
+  {
+   "id": "ceiling-from-three-readings",
+   "mark": "P",
+   "title": "The ceiling can be read off three measurements",
+   "statement": "In the two-horizon chart with ceiling L, two effects a and b and their combination s satisfy L^2 (a + b - s) = a b s exactly.",
+   "source": "Frozen composition capstone v2.1 (papers/capstone/), Theorem 17",
+   "proof": "machine-part",
+   "lean": [
+    "BoundedObserver.ceiling_identity",
+    "BoundedObserver.ceiling_sq_eq",
+    "BoundedObserver.ladd_sub_add",
+    "BoundedObserver.ladd_one"
+   ],
+   "gap": "The series expansion to fifth order is on paper only."
+  },
+  {
+   "id": "boundary-arrival",
+   "mark": "P",
+   "title": "Reaching an end means a condition failed",
+   "statement": "Inside the lawful class no finite sequence of changes reaches an end. A system that does reach one therefore breaks a condition, receives unbounded drive, or changes its law.",
+   "source": "Frozen composition capstone v2.1 (papers/capstone/), Theorem 18",
+   "proof": "machine-part",
+   "lean": [
+    "BoundedObserver.Chart.foldr_mem_and_sum",
+    "BoundedObserver.not_lawful_of_greatest",
+    "BoundedObserver.not_lawful_of_least"
+   ],
+   "gap": "Machine-checked: the first sentence, and that an occupied end rules out a chart. The list of ways a real system can fail the conditions is an argument on paper."
+  },
+  {
+   "id": "interaction-laws",
+   "mark": "P",
+   "title": "Two coupled bounded quantities",
+   "statement": "Interaction, symmetry, locking and the conditions that force a hyperbolic-sine coupling.",
+   "source": "Frozen composition capstone v2.1 (papers/capstone/), Theorems 13 to 16",
+   "proof": "paper",
+   "paper": "Capstone, Section 6."
+  },
+  {
+   "id": "boundary-exponent-and-far-side",
+   "mark": "P",
+   "title": "How fast an end is approached, and the same law beyond it",
+   "statement": "Classification of approach by the exponent of the generator at the end, and the continuation of the law to the far side of a horizon.",
+   "source": "Frozen composition capstone v2.1 (papers/capstone/), Proposition 9 and Theorem 19",
+   "proof": "paper",
+   "paper": "Capstone, Section 7; classical Cayley-Klein geometry."
+  },
+  {
+   "id": "noise",
+   "mark": "P",
+   "title": "The law under noise",
+   "statement": "Ito corrections in the logit and inverse-hyperbolic-tangent charts, the logit-normal transient law, no horizon in finite time under Lipschitz drift and noise, and fixation as a discreteness event.",
+   "source": "Frozen composition capstone v2.1 (papers/capstone/), Theorems 20 to 23",
+   "proof": "paper",
+   "paper": "Capstone, Section 8; Oksendal 2003."
+  },
+  {
+   "id": "higher-dimensions",
+   "mark": "P",
+   "title": "Two or more dimensions",
+   "statement": "Under isometric reassociation the bounded law on a ball is hyperbolic geometry; one failure of associativity anywhere forces it everywhere; holonomy equals curvature times area.",
+   "source": "Frozen composition capstone v2.1 (papers/capstone/), Propositions 8 and 10, Theorems 24 to 29",
+   "proof": "paper",
+   "paper": "Capstone, Sections 5.2 and 9; Ungar 2008; McKean 1970."
+  },
+  {
+   "id": "operational-closure",
+   "mark": "P",
+   "title": "The record model is closed under its own operations",
+   "statement": "Finite complex record systems with completely positive instruments are closed under serial and parallel composition, mixing, selective reading and discarding; every state is the marginal of a pure state and every operation is a reversible one on a larger system followed by discarding.",
+   "source": "October 2026 library capstone (papers/library-2026-10-12/papers/capstone.md), Theorem 1",
+   "proof": "paper",
+   "paper": "Proved in the October capstone; the dilation step is the standard finite-dimensional Stinespring theorem."
+  },
+  {
+   "id": "rescue-three-rates",
+   "mark": "P",
+   "title": "Time left from three return rates",
+   "statement": "For the local tipping-point normal form, the time to pass through the committed side is (2 / r_m) [arctan(r_i / r_m) + arctan(r_R / r_m)], where the three r are return rates measured on the side that can still return. The product of return rate and passage time is twice an angle and never exceeds 2π.",
+   "source": "Rescue-window manuscript ARRES-D-26-00128, Supplementary File S1 (formal/RescueWindow.lean), Eqs. (12) to (14)",
+   "proof": "machine",
+   "lean": [
+    "RescueWindow.three_rate",
+    "RescueWindow.product_eq",
+    "RescueWindow.product_mem",
+    "RescueWindow.passageTime_bounds",
+    "RescueWindow.product_tendsto_two_pi",
+    "RescueWindow.normal_form_passage_time"
+   ]
+  },
+  {
+   "id": "rescue-own-failure-mode",
+   "mark": "P",
+   "title": "The forecast's own error is proved",
+   "statement": "If the four mobilities differ, the exact forecast is known, and the error made by assuming them equal has a stated size. A straight line of squared return rate against forcing does not by itself identify mobility and margin.",
+   "source": "Rescue-window manuscript ARRES-D-26-00128, Supplementary File S1 (formal/RescueWindow.lean)",
+   "proof": "machine",
+   "lean": [
+    "RescueWindow.known_mobility",
+    "RescueWindow.mobility_bias",
+    "RescueWindow.rate_sq_not_identifying",
+    "RescueWindow.same_rate_different_time"
+   ]
+  },
+  {
+   "id": "one-clock",
+   "mark": "P",
+   "title": "The same clock on both sides of the edge",
+   "statement": "On the viable side the normal form is uniform motion in rapidity at half the return rate. On the committed side the passage time is the passage angle divided by half the return rate at the mirrored depth.",
+   "source": "Frozen composition capstone v2.1 (papers/capstone/), Section 3.3, joined to Rescue-window manuscript ARRES-D-26-00128, Supplementary File S1 (formal/RescueWindow.lean)",
+   "proof": "machine",
+   "lean": [
+    "BoundedObserver.flow_is_translation",
+    "BoundedObserver.returnRate_eq_two_mul",
+    "BoundedObserver.one_clock"
+   ]
+  },
+  {
+   "id": "verdict-certificates",
+   "mark": "P",
+   "title": "How a proposed law is judged",
+   "statement": "A proposed combining rule gets one of three verdicts. Lawful: it has a rapidity chart. Ruler only: it is addition in some coordinate that does not cover the whole line. No ruler: it fails a named consequence, and one witness proves that no additive coordinate exists.",
+   "source": "formal/BoundedObserver/Verdict.lean",
+   "proof": "machine",
+   "lean": [
+    "BoundedObserver.Ruler.comm",
+    "BoundedObserver.Ruler.assoc",
+    "BoundedObserver.Ruler.cancel_left",
+    "BoundedObserver.no_ruler_of_not_comm",
+    "BoundedObserver.no_ruler_of_not_assoc",
+    "BoundedObserver.no_ruler_of_not_cancel",
+    "BoundedObserver.not_lawful_of_no_ruler",
+    "BoundedObserver.not_lawful_of_no_neutral",
+    "BoundedObserver.not_lawful_of_greatest",
+    "BoundedObserver.not_lawful_of_least"
+   ]
+  },
+  {
+   "id": "ext-soft-maximum",
+   "mark": "P",
+   "title": "Extension verdict: the soft maximum is one-sided accumulation",
+   "statement": "The soft maximum log(exp(βx) + exp(βy)) / β is addition in the coordinate exp(βx), lies between the maximum and the maximum plus log 2 / β, and has no neutral state. Verdict: ruler only.",
+   "source": "formal/BoundedObserver/Extensions/SoftMax.lean",
+   "proof": "machine",
+   "lean": [
+    "BoundedObserver.smax_ruler",
+    "BoundedObserver.smax_not_lawful",
+    "BoundedObserver.smax_assoc",
+    "BoundedObserver.max_le_smax",
+    "BoundedObserver.smax_le_max_add",
+    "BoundedObserver.lt_smax_left"
+   ]
+  },
+  {
+   "id": "ext-maximum",
+   "mark": "P",
+   "title": "Extension verdict: winner-takes-all has no ruler",
+   "statement": "The maximum of two effects erases a distinction, so no coordinate of any kind turns it into addition. Verdict: no ruler. It is lawful closure outside the regular class (capstone Proposition 1, second case).",
+   "source": "formal/BoundedObserver/Extensions/SoftMax.lean",
+   "proof": "machine",
+   "lean": [
+    "BoundedObserver.max_no_ruler",
+    "BoundedObserver.max_not_lawful",
+    "BoundedObserver.max_not_cancellative"
+   ]
+  },
+  {
+   "id": "sih-regularity",
+   "mark": "D",
+   "title": "Singularity Inversion: regularity inside the bounds",
+   "statement": "Where a flat-coordinate model predicts a runaway, the bounded description stays regular or concentrates inside the system's own bounds.",
+   "source": "Papers 5 and 7 of the October library; research board M1 and M2",
+   "awaits": "A proof of global regularity for the pressure-coupled Klein fluid, or an admissible counterexample (research board M1); a specified non-equilibrium gravity completion (M2)."
+  },
+  {
+   "id": "drug-law-placement",
+   "mark": "D",
+   "title": "Where the classical drug-combination laws sit on the dial",
+   "statement": "Bliss independence, Loewe additivity and the Einstein formula are three points of one family.",
+   "source": "Frozen composition capstone v2.1 (papers/capstone/), Theorem 8 (placement)",
+   "awaits": "The algebra is machine-checked (claim one-horizon-dial). That real drug pairs occupy a stable point of the dial is untested; one test of a neighbouring claim failed (claim f-h1-alpha)."
+  },
+  {
+   "id": "convergence",
+   "mark": "H",
+   "title": "One structure behind the separate breaks",
+   "statement": "Measurement in quantum mechanics, simultaneity in relativity, the cost of erasure, the limits of formal systems, critical slowing down and confident error in language models are one structure, and it is measurable through margin, return rate and fibre.",
+   "source": "Front page",
+   "test": "For a named measurable system that meets C1 to C4, test the consequences that the Lean library proves: no order effect, the cross-ratio fingerprint, one ceiling from every triple of readings, and a rapidity that is unique up to unit.",
+   "lose": "A system shown independently to meet C1 to C4 whose effects nevertheless add without saturation in its own units, or show an order effect, or give different ceilings from different triples.",
+   "state": "untested as a whole"
+  },
+  {
+   "id": "door-cancer",
+   "mark": "H",
+   "title": "The rescue window in living cells",
+   "statement": "In a cell under oxidative stress, three return rates measured while the cell can still recover fix how long a rescue remains possible, with nothing fitted.",
+   "source": "Front page, door 1; manuscript ARRES-D-26-00128",
+   "test": "Follow recovery in living cells over time; lock the forecast from safe-side return rates before the committing exposure; compare with when cells commit.",
+   "lose": "Return rates do not slow in the stated relation as the edge nears, or locked forecasts miss the commitment time.",
+   "state": "untested in living cells; manuscript in second-round review",
+   "result": "A look-back on published yeast-collapse data was mixed (claim t-yeast-lookback)."
+  },
+  {
+   "id": "door-ida",
+   "mark": "H",
+   "title": "Measurements that change the action",
+   "statement": "Continuous signals distinguish a state stuck in a narrow margin from one that is recovering, and acting on the distinction improves an outcome judged independently afterwards.",
+   "source": "Front page, door 2; branches/ida",
+   "test": "A calibrated signal, a decision rule fixed before the data, an endpoint scored independently, compared with a static baseline.",
+   "lose": "Acting on the state measurements does no better than the baseline.",
+   "state": "untested; two research prototypes exist"
+  },
+  {
+   "id": "door-tao-state-level",
+   "mark": "H",
+   "title": "Where to look next, at the level of state",
+   "statement": "A fibre criterion applied to a represented state, not to surface output, tells a bounded observer where to probe and when to stop better than a fixed order and a fixed stopping point.",
+   "source": "Front page, door 3; Wake repository",
+   "test": "A state-level version scored against the same 300 questions as the failed veto, with the forecast committed before the run.",
+   "lose": "No improvement over asking directly.",
+   "state": "untested",
+   "result": "The surface-veto version failed (claim f-fibre-veto)."
+  },
+  {
+   "id": "snapshot-reading",
+   "mark": "H",
+   "title": "Why the log-odds chart failed on destructive snapshots",
+   "statement": "A destructive snapshot captures one side of a two-sided process, which makes a symmetric log-odds chart the wrong coordinate for that read-out.",
+   "source": "Front page, falsified-extensions room",
+   "test": "The same pair comparison in living cells followed over time.",
+   "lose": "Pairs fall short of adding by the same amount when followed over time.",
+   "state": "untested"
+  },
+  {
+   "id": "winner-takes-all",
+   "mark": "H",
+   "title": "Winner-takes-all is lawful closure outside the regular class",
+   "statement": "Where two perturbations combine like the larger one alone, the read-out is following a maximum-like law. The Lean library proves such a law has no additive coordinate, so no chart could have rescued additivity there.",
+   "source": "Raised by the December 2026 drug-pair screen; formal/BoundedObserver/Extensions/SoftMax.lean",
+   "test": "On a held-out pair screen, fit the sharpness of the soft maximum once and test whether the same sharpness predicts a second, independent set of pairs.",
+   "lose": "No single sharpness predicts held-out pairs better than the larger single effect alone and than independent action.",
+   "state": "untested"
+  },
+  {
+   "id": "overshoot-in-coordination",
+   "mark": "H",
+   "title": "The rescue-window relation in human rhythmic coordination",
+   "statement": "When a person tapping off the beat is pushed past the tempo at which the pattern breaks and then brought back, whether the pattern survives depends on depth and duration of the push through the same three-rate relation.",
+   "source": "Planned; docs/next-experiment-tapping.md",
+   "test": "Three safe-side recovery rates per person, forecast locked, then overshoot trials of set depth and duration.",
+   "lose": "Survival does not follow the locked forecast within the stated band, or the safe-side data show a pitchfork and not a fold.",
+   "state": "not started; instrument checked in simulation only"
+  },
+  {
+   "id": "t-effect-scales",
+   "mark": "H",
+   "title": "Effect scales",
+   "statement": "Effect sizes follow the bounded-composition scale of capstone v2.1.",
+   "source": "registry/atlas.csv, UHL-00; experiments/h2-effect-scales",
+   "test": "Registered test, experiments/h2-effect-scales.",
+   "lose": "As registered.",
+   "state": "held",
+   "result": "Held, one replication.",
+   "receipt": "experiments/h2-effect-scales"
+  },
+  {
+   "id": "t-own-units",
+   "mark": "H",
+   "title": "Response size scales in each cell line's own units",
+   "statement": "The size of a knockdown's response in a second cell line is set by that line's own scale, not carried over unscaled.",
+   "source": "Sealed-half confirmation, December 2026",
+   "test": "555 sealed knockdowns in Jurkat and HepG2 (GEO GSE264667), read once under a protocol frozen on the open half.",
+   "lose": "The size exponent is consistent with the unscaled copy.",
+   "state": "held",
+   "result": "Held: size exponent 0.45 (interval 0.40 to 0.50); own-frame carry-over beats the flat copy.",
+   "receipt": "experiments/2026-12-cell-screens"
+  },
+  {
+   "id": "t-yeast-lookback",
+   "mark": "H",
+   "title": "Rescue-window relation on published yeast-collapse data",
+   "statement": "The three-rate relation describes published yeast population collapse data.",
+   "source": "Look-back analyses, November 2026",
+   "test": "Shape and timing of collapse against the relation, on published data.",
+   "lose": "Either the shape or the timing misses.",
+   "state": "mixed",
+   "result": "Mixed: the shape held, the timing did not (crossing times about half to two thirds of forecast).",
+   "receipt": "Not yet in this repository; the analysis files are held by the author."
+  },
+  {
+   "id": "f-h1-alpha",
+   "mark": "F",
+   "title": "H1, the alpha form, on the DECREASE data",
+   "statement": "Drug pairs occupy a stable point of the one-horizon dial.",
+   "source": "registry/atlas.csv, L-5 and L-06; experiments/h1-decrease",
+   "result": "Failed (rho = -0.12, p = 0.76); independently reproduced as negative.",
+   "date": "2026",
+   "receipt": "experiments/h1-decrease"
+  },
+  {
+   "id": "f-logodds-additivity",
+   "mark": "F",
+   "title": "Two perturbations add in the log-odds chart",
+   "statement": "The effects of two genetic perturbations add in the log-odds chart of a destructive single-cell read-out.",
+   "source": "December 2026 cell screens",
+   "result": "Failed. Pairs deliver 0.62 to 0.92 of the summed single effects across four public screens and all three charts tried.",
+   "date": "2026-12-14",
+   "receipt": "experiments/2026-12-cell-screens"
+  },
+  {
+   "id": "f-one-operator",
+   "mark": "F",
+   "title": "One unscaled operator carries a knockdown between cell lines",
+   "statement": "A knockdown's effect in one cell line carries to another as one unscaled operator.",
+   "source": "Sealed-half confirmation, December 2026",
+   "result": "Failed: 0.73 of the response is not carried (interval 0.66 to 0.80). Effects scale in each line's own units instead (claim t-own-units).",
+   "date": "2026-12-14",
+   "receipt": "experiments/2026-12-cell-screens"
+  },
+  {
+   "id": "f-fluctuation-response",
+   "mark": "F",
+   "title": "A cell line's resting fluctuation predicts its response",
+   "statement": "The direction in which untreated cells vary when a gene runs low predicts the direction of the response when that gene is knocked down.",
+   "source": "Sealed-half confirmation, December 2026, item E9",
+   "result": "Failed: the shared part was 0.07 in Jurkat and 0.09 in HepG2, against a bar of 0.25, on 555 sealed knockdowns.",
+   "date": "2026-12-14",
+   "receipt": "experiments/2026-12-cell-screens"
+  },
+  {
+   "id": "f-fibre-veto",
+   "mark": "F",
+   "title": "A fibre check used as an answer veto on a small model",
+   "statement": "Vetoing answers that the fibre check marks as undetermined improves a small model's answers.",
+   "source": "Wake repository, 300 questions",
+   "result": "Failed as a veto: it lost correct answers, asking the model directly did as well, and a larger model beat any check tried on a smaller one.",
+   "date": "2026-12",
+   "receipt": "https://github.com/thantiklermcirony/wake"
+  },
+  {
+   "id": "f-earlier",
+   "mark": "F",
+   "title": "Earlier registered failures",
+   "statement": "Recovery Lab, the two earlier Virtual Cell flights, the rejected Virtual Cell candidate, T15 and T15b, and the separate cosmological tests.",
+   "source": "registry/atlas.csv, registry/legacy, experiments/, papers/library-2026-10-12/provenance",
+   "result": "Each failed its registered criterion. They are listed singly in the evidence atlas.",
+   "date": "2026 and earlier",
+   "receipt": "registry/atlas.csv"
+  }
+ ]
+}

@@ -135,6 +135,7 @@ depends on, and the audit fails if any report lists an axiom other than `propext
 #print axioms BoundedObserver.determined_of_refines
 #print axioms BoundedObserver.abstain_sound
 #print axioms BoundedObserver.law_exists_iff
+#print axioms BoundedObserver.factors_iff_determined
 #print axioms BoundedObserver.rapc_one
 #print axioms BoundedObserver.flow_is_translation
 #print axioms BoundedObserver.returnRate_eq_two_mul

@@ -20,6 +20,8 @@ Main results:
 * `abstain_sound`: an observer that answers only when the answer is determined is never wrong.
 * `law_exists_iff`: a law for the future exists on a proposed present exactly when the future is
   determined on each of its fibres (capstone Theorem 10; Proposition 1, Case I).
+* `factors_iff_determined`: the same statement in the words of the October 2026 capstone's
+  Theorem 2, the physical completion criterion.
 
 These are statements of logic. They say where an observer's blind spot is. They do not say that
 checking for it improves any particular system; one test of that, in the Wake repository, failed.
@@ -102,5 +104,18 @@ theorem law_exists_iff {History State Future : Type*} [Nonempty Future] (x : His
     have hf : fut.FactorsThrough x := fun a b e => hdet a b e
     refine ⟨Function.extend x fut (fun _ => Classical.arbitrary Future), fun h => ?_⟩
     exact (hf.extend_apply _ h).symm
+
+/-- The October 2026 capstone's Theorem 2 (physical completion criterion), second half: an
+observable is a function of the data exactly when it is determined on every fibre of the data. -/
+theorem factors_iff_determined {State Record Answer : Type*} [Nonempty Answer]
+    (obs : State → Record) (q : State → Answer) :
+    (∃ F : Record → Answer, ∀ s, q s = F (obs s)) ↔ ∀ r, Determined obs q r := by
+  refine (law_exists_iff obs q).trans ⟨?_, ?_⟩
+  · intro hdet r s hs s' hs'
+    have e1 : obs s = r := hs
+    have e2 : obs s' = r := hs'
+    exact hdet s s' (e1.trans e2.symm)
+  · intro hdet s s' e
+    exact hdet (obs s') s e s' (show obs s' = obs s' from rfl)
 
 end BoundedObserver

@@ -1,18 +1,26 @@
 name: Check Lean proofs
 
 # Rebuilds every Lean proof in formal/ from scratch with the pinned Lean and Mathlib, audits the
-# build log, then replays the compiled proofs through the Lean kernel. What the audit enforces is
-# written at the top of .github/scripts/lean_audit.py.
+# build log, checks that every Lean theorem cited by the claims ledger passed, then replays the
+# compiled proofs through the Lean kernel. What the audit enforces is written at the top of
+# .github/scripts/lean_audit.py; what the ledger requires, at the top of
+# registry/validate_claims.py.
 
 on:
   push:
     paths:
       - 'formal/**'
+      - 'registry/claims.json'
+      - 'registry/validate_claims.py'
+      - 'docs/claims.md'
       - '.github/workflows/lean.yml'
       - '.github/scripts/lean_audit.py'
   pull_request:
     paths:
       - 'formal/**'
+      - 'registry/claims.json'
+      - 'registry/validate_claims.py'
+      - 'docs/claims.md'
       - '.github/workflows/lean.yml'
       - '.github/scripts/lean_audit.py'
   workflow_dispatch:
@@ -45,6 +53,9 @@ jobs:
 
       - name: Audit the build log
         run: python3 .github/scripts/lean_audit.py audit formal "$RUNNER_TEMP/lean-build.log"
+
+      - name: Check the claims ledger against the theorems that passed
+        run: python3 registry/validate_claims.py --check --checked "$RUNNER_TEMP/formal-theorems.json"
 
       - name: Replay the compiled proofs through the Lean kernel
         working-directory: formal
