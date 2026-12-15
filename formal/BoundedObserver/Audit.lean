@@ -1,6 +1,9 @@
 import BoundedObserver.Ceiling
 import BoundedObserver.Dial
 import BoundedObserver.Einstein
+import BoundedObserver.Existence.Basic
+import BoundedObserver.Existence.Chart
+import BoundedObserver.Existence.Group
 import BoundedObserver.Extensions.SoftMax
 import BoundedObserver.Fibre
 import BoundedObserver.Flow
@@ -70,6 +73,49 @@ depends on, and the audit fails if any report lists an axiom other than `propext
 #print axioms BoundedObserver.combine_mem_and_rap
 #print axioms BoundedObserver.combine_perm
 #print axioms BoundedObserver.einstein_chart
+#print axioms BoundedObserver.Pt.add_val
+#print axioms BoundedObserver.Pt.zero_val
+#print axioms BoundedObserver.Pt.le_iff
+#print axioms BoundedObserver.Pt.lt_iff
+#print axioms BoundedObserver.Pt.add_lt_add_left'
+#print axioms BoundedObserver.Pt.add_lt_add_right'
+#print axioms BoundedObserver.Pt.add_le_add_left'
+#print axioms BoundedObserver.Pt.add_le_add_right'
+#print axioms BoundedObserver.Pt.lt_add_of_pos
+#print axioms BoundedObserver.Pt.add_lt_of_neg
+#print axioms BoundedObserver.Pt.nsmul_nonneg'
+#print axioms BoundedObserver.Pt.nsmul_nonpos'
+#print axioms BoundedObserver.Pt.Icc_subset
+#print axioms BoundedObserver.Pt.exists_pos
+#print axioms BoundedObserver.Pt.exists_neg
+#print axioms BoundedObserver.Pt.exists_between_zero
+#print axioms BoundedObserver.Pt.exists_add_eq_right
+#print axioms BoundedObserver.Pt.exists_add_eq_left
+#print axioms BoundedObserver.Pt.emb_lt
+#print axioms BoundedObserver.Pt.lt_of_emb_lt
+#print axioms BoundedObserver.Pt.exists_small
+#print axioms BoundedObserver.Pt.exists_emb_eq
+#print axioms BoundedObserver.Pt.emb_surjective
+#print axioms BoundedObserver.Pt.chartOf_val
+#print axioms BoundedObserver.Conditions.lawful
+#print axioms BoundedObserver.Conditions.isLawful
+#print axioms BoundedObserver.Conditions.comm
+#print axioms BoundedObserver.Conditions.no_greatest
+#print axioms BoundedObserver.Conditions.no_least
+#print axioms BoundedObserver.Conditions.unique_up_to_scale
+#print axioms BoundedObserver.Pt.unbounded_above
+#print axioms BoundedObserver.Pt.unbounded_below
+#print axioms BoundedObserver.Pt.exists_lt_nsmul
+#print axioms BoundedObserver.Pt.exists_right_neg
+#print axioms BoundedObserver.Pt.add_neg_self'
+#print axioms BoundedObserver.Pt.neg_add_self'
+#print axioms BoundedObserver.Pt.neg_pos_of_neg
+#print axioms BoundedObserver.Pt.neg_neg_of_pos
+#print axioms BoundedObserver.Pt.neg_le_neg'
+#print axioms BoundedObserver.Pt.exists_half
+#print axioms BoundedObserver.Pt.exists_floor
+#print axioms BoundedObserver.Pt.add_comm_of_pos
+#print axioms BoundedObserver.Pt.add_comm'
 #print axioms BoundedObserver.mul_smax
 #print axioms BoundedObserver.exp_smax
 #print axioms BoundedObserver.smax_assoc

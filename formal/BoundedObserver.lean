@@ -3,6 +3,9 @@ import BoundedObserver.Law
 import BoundedObserver.Verdict
 import BoundedObserver.Units
 import BoundedObserver.History
+import BoundedObserver.Existence.Basic
+import BoundedObserver.Existence.Group
+import BoundedObserver.Existence.Chart
 import BoundedObserver.Einstein
 import BoundedObserver.Logit
 import BoundedObserver.Dial
