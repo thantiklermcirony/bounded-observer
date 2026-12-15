@@ -4,6 +4,12 @@ Supplementary File S1 to D. J. Murray, "Finite rescue windows in NRF2-active can
 relation between recovery and commitment", Advances in Redox Research, manuscript
 ARRES-D-26-00128.
 
+> **Two libraries live in this folder.** This page describes the first, `RescueWindow.lean`, which
+> is the supplementary file of the manuscript named above and is kept byte-for-byte as checked.
+> The second, [`BoundedObserver/`](BoundedObserver/README.md), is the machine-checked spine of the
+> wider programme: it proves that the four conditions of the composition capstone force a
+> rapidity to exist, and it is where proposed extensions are judged. It has its own page.
+
 ## What is here
 
 | File | What it is |
@@ -134,7 +140,8 @@ or a cross. Each run:
 1. installs the pinned Lean, fetches Mathlib's prebuilt files for the pinned commit, and builds
    `RescueWindow.lean` from scratch with `lake build`;
 2. audits the build log with
-   [`.github/scripts/audit_lean_build.py`](../.github/scripts/audit_lean_build.py). The audit
+   [`.github/scripts/lean_audit.py`](../.github/scripts/lean_audit.py) (until 15 December 2026
+   this script was named `audit_lean_build.py` and covered this file alone). The audit
    fails unless the file's SHA-256 equals the checksum above, the file contains no `sorry`, no
    `native_decide` and no declared axiom, the log has no error and no warning other than the
    packaging advisory quoted above, and each of the 150 audited theorems has a report listing

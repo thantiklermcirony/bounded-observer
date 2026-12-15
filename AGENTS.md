@@ -12,6 +12,8 @@ This repository is the canonical entrance and branch registry for a research pro
 | A new extension | `docs/branch-contract.md` |
 | Publication and correction status | `papers/PUBLICATION_STATUS_2026-10-13.md` |
 | Earlier composition theorems | Frozen `papers/capstone/`, version 2.1 |
+| Any claim's mark, test and loss condition | `registry/claims.json` (rendered at `docs/claims.md`) |
+| A machine-checked statement, or a verdict on a proposed law | `formal/` and `formal/BoundedObserver/README.md` |
 | Historical claims and failures | `registry/atlas.csv`, `registry/legacy/` and `experiments/` |
 | A component's scientific outcome | Its authoritative dated result, not a stale README |
 
@@ -37,10 +39,13 @@ The old atlas classifies earlier composition work. New branch membership is trac
 pip install -e "toolkit[test]"
 pytest toolkit/tests -q
 python registry/validate_programme.py
+python registry/validate_claims.py --check
 python site/build_evidence.py
 python site/build_programme.py
 python registry/legacy/validate_inventory.py
 ```
+
+A new or changed claim goes in `registry/claims.json`; a [P] claim marked machine-checked must name Lean theorems that pass the Lean workflow. Lean cannot be run without Mathlib's prebuilt files, so the workflow on GitHub is the checker.
 
 Code changes need checks appropriate to their behavior. Documentation changes need accurate dependencies, functioning links and source-supported statements. Do not write mirrored tests for simple prose edits.
 
