@@ -156,7 +156,7 @@ def chartOf (f : Pt h →+o ℝ) (x : ℝ) : ℝ := by
 
 theorem chartOf_val (f : Pt h →+o ℝ) (x : Pt h) : chartOf f x.val = f x := by
   unfold chartOf
-  rw [dif_pos x.mem]
+  rw [dite_eq_left x.mem]
 
 end Pt
 
@@ -212,7 +212,6 @@ theorem Conditions.unique_up_to_scale (h : Conditions I op e) {φ₁ φ₂ : ℝ
   obtain ⟨c₁, hc₁, hl₁⟩ := hψ.unique_up_to_scale h₁
   obtain ⟨c₂, hc₂, hl₂⟩ := hψ.unique_up_to_scale h₂
   refine ⟨c₂ / c₁, div_pos hc₂ hc₁, fun a ha => ?_⟩
-  rw [hl₂ a ha, hl₁ a ha]
-  field_simp
+  rw [hl₂ a ha, hl₁ a ha, ← mul_assoc, div_mul_cancel₀ c₂ hc₁.ne']
 
 end BoundedObserver

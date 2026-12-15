@@ -104,8 +104,10 @@ def audit_file_text(formal: pathlib.Path) -> str:
 
 def parse_reports(log: str):
     reports = {}
+    # A theorem name may itself end in primes, so the name is everything up to the last quote
+    # before the verdict.
     pattern = re.compile(
-        r"'([^']+)'\s+(?:depends on axioms:\s*\[([^\]]*)\]|(does not depend on any axioms))")
+        r"'(\S+)'\s+(?:depends on axioms:\s*\[([^\]]*)\]|(does not depend on any axioms))")
     for name, listed, none in pattern.findall(log):
         axioms = set() if none else {a.strip() for a in listed.replace("\n", " ").split(",") if a.strip()}
         reports.setdefault(name, set()).update(axioms)
