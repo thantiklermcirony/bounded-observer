@@ -14,7 +14,7 @@ The existing “new chart” issue template supports C1–C4 examples. Wider ext
 
 ## Evidence
 
-Use [P], [D] or [H] as defined in [AGENTS.md](AGENTS.md). State numerical, implementation and empirical outcomes separately. Failed comparisons and counterexamples belong in the record.
+Use [P], [D], [H] or [F] as defined in [AGENTS.md](AGENTS.md). State numerical, implementation and empirical outcomes separately. Failed comparisons and counterexamples belong in the record.
 
 A physical model needs units, observations, dynamics and a declared clock. A relation between branches needs a dependency or transfer claim. Cite sources you opened and retain their reuse terms.
 
