@@ -10,7 +10,7 @@ ARRES-D-26-00128.
 | --- | --- |
 | `RescueWindow.lean` | The formal statements and proofs: 150 theorems in Lean 4 with Mathlib. |
 | `lean-toolchain`, `lakefile.toml`, `lake-manifest.json` | Build files that pin the exact Lean and Mathlib versions. |
-| `../.github/workflows/lean.yml` | Re-runs the check on GitHub's servers on every change to this folder, and shows the result as a tick or a cross. |
+| `../.github/workflows/lean.yml` | Rebuilds the file on GitHub's servers on every change to this folder, audits the build log, replays the proofs through the kernel, and shows the result as a tick or a cross. |
 | `provenance/` | The configuration files exactly as served by the checking server, with checksums. |
 
 ## What the file establishes
@@ -104,19 +104,53 @@ Requires `git` and `elan`, the Lean version manager. From this folder:
 
 `lake exe cache get` downloads Mathlib's prebuilt files for the pinned commit, which take several
 gigabytes of disk space. `lake build` then checks `RescueWindow.lean`. Expected: the build
-completes, printing the same 150 informational lines and no line that begins `error:` or
-`warning:`. Running `lake build --wfail` instead makes any warning fail the build.
+completes, printing the same 150 informational lines, no line that begins `error:`, and no
+warning that carries a line number in `RescueWindow.lean`.
+
+One line beginning `warning:` is printed, twice, by the build tool and not by the proof checker:
+
+    warning: RescueWindow.lean: imports `Mathlib` from package `mathlib`, which is designed for
+    use with the module system; consider adding `module` to the start of this file
+
+It is a packaging advisory. It has no line number and concerns no theorem. Because of it,
+`lake build --wfail`, which turns every warning into a failure, fails at this pinned version.
+As first written on 8 December 2026, this README said to expect no line beginning `warning:`
+from this route. That expectation was written before the route had been run, and the first run
+(below) showed the advisory. A copy of the README that still carries the earlier wording is out
+of date on this one point only.
 
 Do not run `lake update`: it is not needed, and the pinned versions are already recorded.
 
 These build files reproduce the configuration of the server used for the check above. As of
 8 December 2026 the check had been run on that server only, and not yet through this local route.
+The pinned build was first run on 15 December 2026, on GitHub's servers (next section).
 
 ### On GitHub
 
 This folder is checked by [`.github/workflows/lean.yml`](../.github/workflows/lean.yml) in the
-repository root, which runs the pinned build on GitHub's servers on every change to `formal/` and
-shows the result as a tick or a cross. It builds with `--wfail`, so a warning fails the run.
+repository root, on GitHub's servers, on every change to `formal/`. It shows the result as a tick
+or a cross. Each run:
+
+1. installs the pinned Lean, fetches Mathlib's prebuilt files for the pinned commit, and builds
+   `RescueWindow.lean` from scratch with `lake build`;
+2. audits the build log with
+   [`.github/scripts/audit_lean_build.py`](../.github/scripts/audit_lean_build.py). The audit
+   fails unless the file's SHA-256 equals the checksum above, the file contains no `sorry`, no
+   `native_decide` and no declared axiom, the log has no error and no warning other than the
+   packaging advisory quoted above, and each of the 150 audited theorems has a report listing
+   only `propext`, `Classical.choice` and `Quot.sound`;
+3. replays the compiled file through the Lean kernel with `leanchecker`, the checker shipped
+   with Lean.
+
+Record of runs:
+
+| Date | Run | Result |
+| --- | --- | --- |
+| 15 December 2026 | [49439336004](https://github.com/thantiklermcirony/bounded-observer/actions/runs/49439336004) | First pinned build. The file compiled and all 150 axiom reports were printed, each listing only the three standard axioms. The run was marked failed because it used `--wfail` and the build tool printed the packaging advisory. |
+| 15 December 2026 | [49459863273](https://github.com/thantiklermcirony/bounded-observer/actions/runs/49459863273) | Passed: build, log audit (150 of 150 reports, 0 errors, 0 warnings from the file) and kernel replay. |
+
+This section and the note on the advisory were added in this repository on 15 December 2026.
+`RescueWindow.lean` is byte-for-byte the file checked on 8 December 2026.
 
 ## How the proofs were written
 
