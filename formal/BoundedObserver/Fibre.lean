@@ -18,6 +18,8 @@ Main results:
   some state consistent with the record.
 * `determined_of_refines`: a finer record determines everything a coarser record determines.
 * `abstain_sound`: an observer that answers only when the answer is determined is never wrong.
+* `law_exists_iff`: a law for the future exists on a proposed present exactly when the future is
+  determined on each of its fibres (capstone Theorem 10; Proposition 1, Case I).
 
 These are statements of logic. They say where an observer's blind spot is. They do not say that
 checking for it improves any particular system; one test of that, in the Wake repository, failed.
@@ -84,5 +86,21 @@ theorem abstain_sound {State Record Answer : Type*} {obs : State → Record} {q 
   obtain ⟨hd, s, hs, hsa⟩ := hpol _ _ h
   rw [← hsa]
   exact hd truth (mem_fibre_self obs truth) s hs
+
+/-- Capstone Theorem 10 (state and law descent) and Proposition 1, Case I, in their logical core.
+A law for the future exists on a proposed present `x` exactly when histories that `x` cannot tell
+apart have the same future. Where two such histories have different futures, no rule of any kind
+computes the future from `x`: the proposed present is not a state. -/
+theorem law_exists_iff {History State Future : Type*} [Nonempty Future] (x : History → State)
+    (fut : History → Future) :
+    (∃ F : State → Future, ∀ h, fut h = F (x h)) ↔ ∀ h h', x h = x h' → fut h = fut h' := by
+  constructor
+  · intro hF h h' e
+    obtain ⟨F, hF⟩ := hF
+    rw [hF h, hF h', e]
+  · intro hdet
+    have hf : fut.FactorsThrough x := fun a b e => hdet a b e
+    refine ⟨Function.extend x fut (fun _ => Classical.arbitrary Future), fun h => ?_⟩
+    exact (hf.extend_apply _ h).symm
 
 end BoundedObserver

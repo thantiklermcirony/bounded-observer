@@ -1,10 +1,13 @@
+import BoundedObserver.Ceiling
 import BoundedObserver.Dial
 import BoundedObserver.Einstein
 import BoundedObserver.Extensions.SoftMax
 import BoundedObserver.Fibre
 import BoundedObserver.Flow
+import BoundedObserver.History
 import BoundedObserver.Law
 import BoundedObserver.Logit
+import BoundedObserver.Projective
 import BoundedObserver.Tactics
 import BoundedObserver.Trichotomy
 import BoundedObserver.Units
@@ -19,6 +22,11 @@ depends on, and the audit fails if any report lists an axiom other than `propext
 `Classical.choice` and `Quot.sound`.
 -/
 
+#print axioms BoundedObserver.ladd_one
+#print axioms BoundedObserver.ladd_eq
+#print axioms BoundedObserver.ceiling_identity
+#print axioms BoundedObserver.ceiling_sq_eq
+#print axioms BoundedObserver.ladd_sub_add
 #print axioms BoundedObserver.dial_den_pos
 #print axioms BoundedObserver.one_sub_dial
 #print axioms BoundedObserver.one_sub_alpha_dial
@@ -80,10 +88,13 @@ depends on, and the audit fails if any report lists an axiom other than `propext
 #print axioms BoundedObserver.undetermined_no_safe_answer
 #print axioms BoundedObserver.determined_of_refines
 #print axioms BoundedObserver.abstain_sound
+#print axioms BoundedObserver.law_exists_iff
 #print axioms BoundedObserver.rapc_one
 #print axioms BoundedObserver.flow_is_translation
 #print axioms BoundedObserver.returnRate_eq_two_mul
 #print axioms BoundedObserver.one_clock
+#print axioms BoundedObserver.Chart.foldr_mem_and_sum
+#print axioms BoundedObserver.Chart.foldr_perm
 #print axioms BoundedObserver.Chart.injOn
 #print axioms BoundedObserver.Chart.comm
 #print axioms BoundedObserver.Chart.assoc
@@ -105,6 +116,11 @@ depends on, and the audit fails if any report lists an axiom other than `propext
 #print axioms BoundedObserver.pcombine_nil
 #print axioms BoundedObserver.pcombine_cons
 #print axioms BoundedObserver.pcombine_mem
+#print axioms BoundedObserver.ratio_update
+#print axioms BoundedObserver.mob_sub
+#print axioms BoundedObserver.crossRatio_mob
+#print axioms BoundedObserver.eadd_eq_mob
+#print axioms BoundedObserver.crossRatio_eadd
 #print axioms BoundedObserver.kadd_zero_curv
 #print axioms BoundedObserver.kadd_one
 #print axioms BoundedObserver.kadd_comm

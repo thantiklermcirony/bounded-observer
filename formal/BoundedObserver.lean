@@ -2,10 +2,13 @@ import BoundedObserver.Tactics
 import BoundedObserver.Law
 import BoundedObserver.Verdict
 import BoundedObserver.Units
+import BoundedObserver.History
 import BoundedObserver.Einstein
 import BoundedObserver.Logit
 import BoundedObserver.Dial
 import BoundedObserver.Trichotomy
+import BoundedObserver.Projective
+import BoundedObserver.Ceiling
 import BoundedObserver.Flow
 import BoundedObserver.Fibre
 import BoundedObserver.Extensions.SoftMax
