@@ -17,7 +17,7 @@ This repository is the canonical entrance and branch registry for a research pro
 
 ## Claims and evidence
 
-Use **[P]** for a proof under explicit premises or a checked cited theorem, **[D]** for a derivation awaiting checking, and **[H]** for a hypothesis with a test and loss condition. Record numerical verification, software behavior and empirical outcome separately. A test that ran is not a universal promotion rule.
+Use **[P]** for a proof under explicit premises or a checked cited theorem, **[D]** for a derivation awaiting checking, **[H]** for a hypothesis with a test and loss condition, and **[F]** for a falsified extension: a candidate rule proposed here, tested, and ruled out. An **[F]** entry keeps its own name and stays visible; it is never deleted, reworded into a success, or folded back into the claim it failed. A reason why a failed test may have been the wrong test is a new **[H]** logged beside it, with its own loss condition, and it buys nothing until it is run. Record numerical verification, software behavior and empirical outcome separately. A test that ran is not a universal promotion rule.
 
 A claim is scoped by its actual model and operation class. Boundedness alone does not select all physics. Classical or general predictive-state applications need not use complex record premises. A physical interpretation requires its own bridge.
 
