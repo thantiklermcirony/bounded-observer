@@ -1,14 +1,20 @@
 name: Check Lean proofs
 
+# Rebuilds formal/RescueWindow.lean from scratch with the pinned Lean and Mathlib,
+# audits the build log, then replays the compiled proofs through the Lean kernel.
+# What the audit enforces is written at the top of .github/scripts/audit_lean_build.py.
+
 on:
   push:
     paths:
       - 'formal/**'
       - '.github/workflows/lean.yml'
+      - '.github/scripts/audit_lean_build.py'
   pull_request:
     paths:
       - 'formal/**'
       - '.github/workflows/lean.yml'
+      - '.github/scripts/audit_lean_build.py'
   workflow_dispatch:
 
 jobs:
@@ -17,9 +23,28 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
-      - name: Fetch Mathlib's prebuilt files and check formal/RescueWindow.lean
+
+      - name: Install the pinned Lean toolchain and fetch Mathlib's prebuilt files
         uses: leanprover/lean-action@v1
         with:
           lake-package-directory: formal
-          use-mathlib-cache: true
-          build-args: "--wfail"
+          use-mathlib-cache: "true"
+          use-github-cache: "false"
+          build: "false"
+          test: "false"
+          lint: "false"
+
+      - name: Build formal/RescueWindow.lean from scratch
+        working-directory: formal
+        run: |
+          set -o pipefail
+          lake build 2>&1 | tee "$RUNNER_TEMP/lean-build.log"
+
+      - name: Audit the build log
+        run: python3 .github/scripts/audit_lean_build.py "$RUNNER_TEMP/lean-build.log" formal/RescueWindow.lean
+
+      - name: Replay the compiled proofs through the Lean kernel
+        working-directory: formal
+        env:
+          LEAN_NUM_THREADS: "1"
+        run: lake env leanchecker RescueWindow
