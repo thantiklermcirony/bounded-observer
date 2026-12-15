@@ -7,6 +7,7 @@ import BoundedObserver.Law
 import BoundedObserver.Logit
 import BoundedObserver.Tactics
 import BoundedObserver.Trichotomy
+import BoundedObserver.Verdict
 
 /-!
 # Axiom audit
@@ -62,6 +63,11 @@ depends on, and the audit fails if any report lists an axiom other than `propext
 #print axioms BoundedObserver.max_le_smax
 #print axioms BoundedObserver.smax_le_max_add
 #print axioms BoundedObserver.max_not_cancellative
+#print axioms BoundedObserver.lt_smax_left
+#print axioms BoundedObserver.smax_ruler
+#print axioms BoundedObserver.smax_not_lawful
+#print axioms BoundedObserver.max_no_ruler
+#print axioms BoundedObserver.max_not_lawful
 #print axioms BoundedObserver.mem_fibre_self
 #print axioms BoundedObserver.determined_sound
 #print axioms BoundedObserver.undetermined_no_safe_answer
@@ -87,6 +93,8 @@ depends on, and the audit fails if any report lists an axiom other than `propext
 #print axioms BoundedObserver.padd_eq_eadd
 #print axioms BoundedObserver.odds_padd
 #print axioms BoundedObserver.logit_padd
+#print axioms BoundedObserver.rap_two_mul_sub_one
+#print axioms BoundedObserver.logit_chart
 #print axioms BoundedObserver.pcombine_nil
 #print axioms BoundedObserver.pcombine_cons
 #print axioms BoundedObserver.pcombine_mem
@@ -98,3 +106,19 @@ depends on, and the audit fails if any report lists an axiom other than `propext
 #print axioms BoundedObserver.kadd_kadd_right
 #print axioms BoundedObserver.kadd_assoc
 #print axioms BoundedObserver.arctan_kadd_neg_one
+#print axioms BoundedObserver.Chart.ruler
+#print axioms BoundedObserver.Ruler.injOn
+#print axioms BoundedObserver.Ruler.comm
+#print axioms BoundedObserver.Ruler.assoc
+#print axioms BoundedObserver.Ruler.cancel_left
+#print axioms BoundedObserver.Chart.lawful
+#print axioms BoundedObserver.Ruler.hasRuler
+#print axioms BoundedObserver.Lawful.hasRuler
+#print axioms BoundedObserver.Chart.transport
+#print axioms BoundedObserver.no_ruler_of_not_comm
+#print axioms BoundedObserver.no_ruler_of_not_assoc
+#print axioms BoundedObserver.no_ruler_of_not_cancel
+#print axioms BoundedObserver.not_lawful_of_no_ruler
+#print axioms BoundedObserver.not_lawful_of_no_neutral
+#print axioms BoundedObserver.not_lawful_of_greatest
+#print axioms BoundedObserver.not_lawful_of_least

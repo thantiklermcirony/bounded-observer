@@ -1,5 +1,6 @@
 import BoundedObserver.Tactics
 import BoundedObserver.Law
+import BoundedObserver.Verdict
 import BoundedObserver.Einstein
 import BoundedObserver.Logit
 import BoundedObserver.Dial

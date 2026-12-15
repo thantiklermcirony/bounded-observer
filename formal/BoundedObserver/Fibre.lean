@@ -50,10 +50,13 @@ theorem undetermined_no_safe_answer {State Record Answer : Type*} {obs : State �
     {q : State → Answer} {r : Record} (h : ¬ Determined obs q r) (a : Answer) :
     ∃ s ∈ Fibre obs r, q s ≠ a := by
   by_contra hc
-  push_neg at hc
+  have key : ∀ s ∈ Fibre obs r, q s = a := by
+    intro s hs
+    by_contra hne
+    exact hc ⟨s, hs, hne⟩
   apply h
   intro s hs s' hs'
-  rw [hc s hs, hc s' hs']
+  rw [key s hs, key s' hs']
 
 /-- More data never un-determines an answer. If the record `obs'` refines the record `obs`, then
 whatever the coarser record determines, the finer record determines. -/

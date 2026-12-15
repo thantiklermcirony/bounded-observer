@@ -58,7 +58,7 @@ theorem Chart.exists_gt {I : Set ℝ} {op : ℝ → ℝ → ℝ} {ψ : ℝ → �
   obtain ⟨b, hb, hψ⟩ := h.onto (ψ a + 1)
   refine ⟨b, hb, ?_⟩
   by_contra hcon
-  push_neg at hcon
+  replace hcon := not_lt.mp hcon
   rcases eq_or_lt_of_le hcon with heq | hlt
   · rw [heq] at hψ
     linarith
@@ -71,7 +71,7 @@ theorem Chart.exists_lt {I : Set ℝ} {op : ℝ → ℝ → ℝ} {ψ : ℝ → �
   obtain ⟨b, hb, hψ⟩ := h.onto (ψ a - 1)
   refine ⟨b, hb, ?_⟩
   by_contra hcon
-  push_neg at hcon
+  replace hcon := not_lt.mp hcon
   rcases eq_or_lt_of_le hcon with heq | hlt
   · rw [← heq] at hψ
     linarith
@@ -122,11 +122,11 @@ theorem additive_interval_is_everything {K : Set ℝ} {ε : ℝ} (hε : 0 < ε)
     alg
   have hs1 : -ε < r / ((n : ℝ) + 1) := by
     by_contra hcon
-    push_neg at hcon
+    replace hcon := not_lt.mp hcon
     nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ -ε - r / ((n : ℝ) + 1)) hnpos.le]
   have hs2 : r / ((n : ℝ) + 1) < ε := by
     by_contra hcon
-    push_neg at hcon
+    replace hcon := not_lt.mp hcon
     nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ r / ((n : ℝ) + 1) - ε) hnpos.le]
   have hsK : r / ((n : ℝ) + 1) ∈ K := h0 _ hs1 hs2
   have hmul : ∀ k : ℕ, r / ((n : ℝ) + 1) + (k : ℝ) * (r / ((n : ℝ) + 1)) ∈ K := by

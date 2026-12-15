@@ -14,7 +14,7 @@ Main results:
 
 * `kadd_generator`: the generator of the family is `1 - κ u²`.
 * `kadd_zero_curv`, `kadd_one`: flat addition at `κ = 0`, Einstein composition at `κ = 1`.
-* `kadd_assoc`: the family is associative wherever its denominators do not vanish.
+* `kadd_assoc`: the family is associative wherever its inner denominators do not vanish.
 * `arctan_kadd_neg_one`: at `κ = -1` the arctangent is additive, as long as the angle does not wrap.
 -/
 
@@ -35,7 +35,7 @@ theorem kadd_zero_curv (u v : ℝ) : kadd 0 u v = u + v := by
 /-- `κ = 1` is Einstein composition. -/
 theorem kadd_one (u v : ℝ) : kadd 1 u v = eadd u v := by
   unfold kadd eadd
-  congr 1 <;> ring
+  rw [one_mul]
 
 theorem kadd_comm (κ u v : ℝ) : kadd κ u v = kadd κ v u := by
   unfold kadd
@@ -54,39 +54,42 @@ theorem kadd_generator (κ u : ℝ) : HasDerivAt (fun v : ℝ => kadd κ u v) (1
     alg
   exact h.congr_deriv e
 
-theorem kadd_kadd_left {κ u v w : ℝ} (h1 : 1 + κ * u * v ≠ 0)
-    (h : 1 + κ * (u * v + v * w + u * w) ≠ 0) :
+theorem kadd_kadd_left {κ u v w : ℝ} (h1 : 1 + κ * u * v ≠ 0) :
     kadd κ (kadd κ u v) w =
       (u + v + w + κ * u * v * w) / (1 + κ * (u * v + v * w + u * w)) := by
   unfold kadd
+  have c : (u + v) / (1 + κ * u * v) * (1 + κ * u * v) = u + v := div_mul_cancel₀ _ h1
   have e : 1 + κ * ((u + v) / (1 + κ * u * v)) * w =
       (1 + κ * (u * v + v * w + u * w)) / (1 + κ * u * v) := by
-    alg
+    rw [eq_div_iff h1]
+    linear_combination (κ * w) * c
   have e2 : (u + v) / (1 + κ * u * v) + w =
       (u + v + w + κ * u * v * w) / (1 + κ * u * v) := by
-    alg
+    rw [eq_div_iff h1]
+    linear_combination c
   rw [e2, e]
-  alg
+  exact div_div_div_cancel_right₀ h1 _ _
 
-theorem kadd_kadd_right {κ u v w : ℝ} (h2 : 1 + κ * v * w ≠ 0)
-    (h : 1 + κ * (u * v + v * w + u * w) ≠ 0) :
+theorem kadd_kadd_right {κ u v w : ℝ} (h2 : 1 + κ * v * w ≠ 0) :
     kadd κ u (kadd κ v w) =
       (u + v + w + κ * u * v * w) / (1 + κ * (u * v + v * w + u * w)) := by
   unfold kadd
+  have c : (v + w) / (1 + κ * v * w) * (1 + κ * v * w) = v + w := div_mul_cancel₀ _ h2
   have e : 1 + κ * u * ((v + w) / (1 + κ * v * w)) =
       (1 + κ * (u * v + v * w + u * w)) / (1 + κ * v * w) := by
-    alg
+    rw [eq_div_iff h2]
+    linear_combination (κ * u) * c
   have e2 : u + (v + w) / (1 + κ * v * w) =
       (u + v + w + κ * u * v * w) / (1 + κ * v * w) := by
-    alg
+    rw [eq_div_iff h2]
+    linear_combination c
   rw [e2, e]
-  alg
+  exact div_div_div_cancel_right₀ h2 _ _
 
-/-- Grouping does not matter, for every `κ`, wherever the denominators do not vanish. -/
-theorem kadd_assoc {κ u v w : ℝ} (h1 : 1 + κ * u * v ≠ 0) (h2 : 1 + κ * v * w ≠ 0)
-    (h : 1 + κ * (u * v + v * w + u * w) ≠ 0) :
+/-- Grouping does not matter, for every `κ`, wherever the two inner denominators do not vanish. -/
+theorem kadd_assoc {κ u v w : ℝ} (h1 : 1 + κ * u * v ≠ 0) (h2 : 1 + κ * v * w ≠ 0) :
     kadd κ (kadd κ u v) w = kadd κ u (kadd κ v w) := by
-  rw [kadd_kadd_left h1 h, kadd_kadd_right h2 h]
+  rw [kadd_kadd_left h1, kadd_kadd_right h2]
 
 /-- The elliptic case. At `κ = -1` the law is the addition law of the tangent, and its additive
 coordinate is the angle `arctan`, as long as the two angles together stay below a quarter turn in
@@ -95,7 +98,7 @@ theorem arctan_kadd_neg_one {u v : ℝ} (h : u * v < 1) :
     arctan (kadd (-1) u v) = arctan u + arctan v := by
   have e : kadd (-1) u v = (u + v) / (1 - u * v) := by
     unfold kadd
-    congr 1 <;> ring
+    rw [show (1 : ℝ) + -1 * u * v = 1 - u * v by ring]
   rw [e, arctan_add h]
 
 end BoundedObserver

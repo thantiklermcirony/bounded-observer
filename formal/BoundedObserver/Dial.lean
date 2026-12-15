@@ -41,7 +41,8 @@ theorem dial_den_pos {α a b : ℝ} (hα : α ≤ 1) (ha0 : 0 ≤ a) (ha1 : a < 
 theorem one_sub_dial {α a b : ℝ} (h : 1 - α * a * b ≠ 0) :
     1 - dial α a b = (1 - a) * (1 - b) / (1 - α * a * b) := by
   unfold dial
-  alg
+  rw [eq_div_iff h, sub_mul, div_mul_cancel₀ _ h]
+  ring
 
 theorem one_sub_alpha_dial {α a b : ℝ} (h : 1 - α * a * b ≠ 0) :
     1 - α * dial α a b = (1 - α * a) * (1 - α * b) / (1 - α * a * b) := by

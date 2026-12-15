@@ -1,5 +1,6 @@
 import Mathlib
 import BoundedObserver.Tactics
+import BoundedObserver.Verdict
 
 /-!
 # Extension test: winner-takes-all as the edge of a lawful family
@@ -21,6 +22,9 @@ Main results:
 * `max_le_smax`, `smax_le_max_add`: `max x y ≤ smax β x y ≤ max x y + log 2 / β`. As `β` grows the
   soft maximum closes on the maximum.
 * `max_not_cancellative`: the maximum itself is not cancellative. It is outside conditions C1 to C4.
+* `smax_ruler`, `smax_not_lawful`: verdict for the soft maximum. It has a ruler but no neutral
+  state, so it is one-sided accumulation, not the regular law of capstone Theorem 1.
+* `max_no_ruler`, `max_not_lawful`: verdict for the maximum. No coordinate turns it into addition.
 
 The mathematics here is proved. That any cell screen sits on this family is an open bet, not a
 result.
@@ -107,5 +111,52 @@ erases a distinction and has no rapidity. It is Case II of capstone Proposition 
 theorem max_not_cancellative : ∃ a b c : ℝ, max a b = max a c ∧ b ≠ c := by
   refine ⟨1, 0, -1, ?_, by norm_num⟩
   rw [max_eq_left (by norm_num : (0 : ℝ) ≤ 1), max_eq_left (by norm_num : (-1 : ℝ) ≤ 1)]
+
+/-- Combining through the soft maximum always moves the state up. -/
+theorem lt_smax_left {β : ℝ} (hβ : 0 < β) (x y : ℝ) : x < smax β x y := by
+  have hx : 0 < exp (β * x) := exp_pos _
+  have hy : 0 < exp (β * y) := exp_pos _
+  have hlog : log (exp (β * x)) < log (exp (β * x) + exp (β * y)) :=
+    log_lt_log hx (by linarith)
+  rw [log_exp] at hlog
+  have hm : β * x < β * smax β x y := by
+    rw [mul_smax hβ.ne']
+    exact hlog
+  exact lt_of_mul_lt_mul_left hm hβ.le
+
+/-! ### Verdicts -/
+
+/-- Verdict for the soft maximum, part 1: it has a ruler. In the coordinate `exp (β x)` it is
+addition, so order and grouping cannot matter and no distinction is erased. -/
+theorem smax_ruler {β : ℝ} (hβ : 0 < β) :
+    Ruler Set.univ (smax β) (fun x => exp (β * x)) where
+  closed := fun _ _ _ _ => Set.mem_univ _
+  additive := by
+    intro a _ b _
+    exact exp_smax hβ.ne' a b
+  strictMono := by
+    intro a _ b _ hab
+    exact exp_lt_exp.mpr (mul_lt_mul_of_pos_left hab hβ)
+
+/-- Verdict for the soft maximum, part 2: it is not lawful in the sense of capstone Theorem 1.
+It has no neutral state, because every combination moves the state up. It is one-sided
+accumulation. -/
+theorem smax_not_lawful {β : ℝ} (hβ : 0 < β) : ¬ Lawful Set.univ (smax β) := by
+  apply not_lawful_of_no_neutral
+  intro e _
+  exact ⟨0, Set.mem_univ _, (lt_smax_left hβ 0 e).ne'⟩
+
+/-- Verdict for the maximum, winner-takes-all: no ruler. No coordinate of any kind turns it into
+addition, because it erases a distinction. -/
+theorem max_no_ruler : ¬ HasRuler Set.univ (fun a b : ℝ => max a b) := by
+  apply no_ruler_of_not_cancel (a := 1) (b := 0) (c := -1) (Set.mem_univ _) (Set.mem_univ _)
+    (Set.mem_univ _)
+  · show max (1 : ℝ) 0 = max 1 (-1)
+    rw [max_eq_left (by norm_num : (0 : ℝ) ≤ 1), max_eq_left (by norm_num : (-1 : ℝ) ≤ 1)]
+  · norm_num
+
+/-- So the maximum is not lawful either. -/
+theorem max_not_lawful : ¬ Lawful Set.univ (fun a b : ℝ => max a b) :=
+  not_lawful_of_no_ruler max_no_ruler
 
 end BoundedObserver
