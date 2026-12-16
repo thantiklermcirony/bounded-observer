@@ -57,7 +57,7 @@ The public simulator should show **model state** and **model response ledger**, 
 
 ## The context horizon
 
-Let $\mathcal U(P)$ be the exposure histories compatible with record $P$, and $\mathcal I(P)=\{F[u]:u\in\mathcal U(P)\}$ the predictions of **one fixed model** on those histories. If a refined record $Q$ only removes compatible histories, then $\mathcal U(Q)\subseteq\mathcal U(P)$ and $\mathcal I(Q)\subseteq\mathcal I(P)$. This is the conditional set-inclusion result in Murray's transition-potential paper, equations 30–33. **Status: [P, conditional].**
+Let $\mathcal U(P)$ be the exposure histories compatible with record $P$, and $`\mathcal I(P)=\{F[u]:u\in\mathcal U(P)\}`$ the predictions of **one fixed model** on those histories. If a refined record $Q$ only removes compatible histories, then $\mathcal U(Q)\subseteq\mathcal U(P)$ and $\mathcal I(Q)\subseteq\mathcal I(P)$. This is the conditional set-inclusion result in Murray's transition-potential paper, equations 30–33. **Status: [P, conditional].**
 
 **[P, conditional]** That is the meaning of “more context narrows the horizon” under a fixed model. **[D]** A finer dose-time record, measured recovery, organ, age and clinical history can narrow a *conditional* prediction set. The practical set can widen again when model uncertainty, measurement error, biology and competing outcomes are honestly included. No finite record makes safety “infinitely certain,” and knowing a person's history cannot remove future chance. A risk model's uncertainty should be displayed, not hidden behind extra sliders.
 

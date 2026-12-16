@@ -28,7 +28,9 @@ fixed-element action a translation in rapidity. Status: **[P]**, conditional on 
 Two flows, $f$ and $g$. Run $f$ for a small time $\varepsilon$, then $g$ for $\eta$. Now do it
 the other way round. To leading order the two results differ by
 
-$$\varepsilon\eta\,(fg' - gf')$$
+```math
+\varepsilon\eta\,(fg' - gf')
+```
 
 If that vanishes everywhere, then $g = cf$ for a constant $c$, and both flows share the same
 rapidity $\psi = \int dx/f$. One chart serves both.
@@ -36,7 +38,7 @@ rapidity $\psi = \int dx/f$. One chart serves both.
 If it does not vanish, these two flows do not share one additive rapidity. Even a complete
 one-dimensional state can have noncommuting flows, so this result alone does not require
 another state dimension. Gate 5 treats structures that independently earn a higher-dimensional
-description. For example, on $0<x<1$, $f=x(1-x)$ and $g=x(1-x)(1+x)$ give
+description. For example, on $`0<x<1`$, $f=x(1-x)$ and $g=x(1-x)(1+x)$ give
 $fg'-gf'=x^2(1-x)^2>0$ while $x$ is still a complete scalar state for these flows.
 
 This is cheap to run and diagnostic of a proposed common-chart or order-blind encoding. An

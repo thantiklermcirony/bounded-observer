@@ -86,7 +86,7 @@ interval and the outside meet at the horizon points, and:
 1. **The law acts on both sides.** $0.5 \oplus 2 = 1.25$. Composition with an inside change
    never carries a state across.
 2. **Crossing is inversion plus a quarter turn.** For $|x| > 1$,
-   $\operatorname{artanh} x = \operatorname{artanh}(1/x) + i\pi/2$.
+   $`\mathrm{artanh}\, x = \mathrm{artanh}(1/x) + i\pi/2`$.
 3. **In $n$ dimensions the two sides differ in kind.** Inside is hyperbolic space; outside is
    de Sitter space, with the same projective automorphism group. Crossing the light cone
    exchanges timelike and spacelike.
