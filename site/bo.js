@@ -123,33 +123,6 @@ export function css(name) {
   return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 }
 
-/** Animate only while visible, and show a still frame when reduced motion is requested. */
-export function onScreen(el, draw) {
-  let live = false, raf = null;
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const loop = (t) => {
-    raf = null;
-    if (!live) return;
-    draw(t);
-    if (!motion.matches) raf = requestAnimationFrame(loop);
-  };
-  const sync = () => {
-    if (raf !== null) cancelAnimationFrame(raf);
-    raf = null;
-    if (!live) return;
-    if (motion.matches) draw(0);
-    else raf = requestAnimationFrame(loop);
-  };
-  new IntersectionObserver((es) => {
-    es.forEach((e) => {
-      live = e.isIntersecting;
-      sync();
-    });
-  }, { rootMargin: '120px' }).observe(el);
-  motion.addEventListener('change', sync);
-  return () => draw(motion.matches ? 0 : performance.now());
-}
-
 /** A labelled slider that calls back on input. Returns the <input>. */
 export function slider(host, { min, max, step, value, label, fmt = (v) => v.toFixed(2) }, onInput) {
   const wrap = document.createElement('label');
@@ -161,7 +134,11 @@ export function slider(host, { min, max, step, value, label, fmt = (v) => v.toFi
   out.textContent = fmt(value);
   const input = document.createElement('input');
   Object.assign(input, { type: 'range', min, max, step, value });
-  input.addEventListener('input', () => { out.textContent = fmt(+input.value); onInput(+input.value); });
+  let shown = +input.value;
+  const read = () => { shown = +input.value; out.textContent = fmt(shown); onInput(shown); };
+  input.addEventListener('input', read);
+  // When a visitor comes back to the page, the browser may put the slider where it was. Then the rest has to follow.
+  window.addEventListener('pageshow', () => { if (+input.value !== shown) read(); });
   wrap.append(name, input, out);
   host.append(wrap);
   return input;

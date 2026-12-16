@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is any run the first?</title>
+<style>
+:root{
+  color-scheme:light;
+  --plane:#f9f9f9; --surface:#ffffff; --ink:#191919; --ink2:#5f5f5f; --grid:#e7e7e7; --axis:#c2c2c2; --ring:rgba(11,11,11,.10);
+  --blue:#257de0; --orange:#f47230; --aqua:#00b894; --quiet:#b4b4b4;
+  --ramp1:#84b9f3; --ramp2:#338ced; --ramp3:#1757ac; --r0:#cce3fd; --r1:#0e3d7e;
+}
+@media (prefers-color-scheme:dark){
+  :root:where(:not([data-theme="light"])){
+    color-scheme:dark;
+    --plane:#0b0b0b; --surface:#191919; --ink:#efefef; --ink2:#a3a3a3; --grid:#303030; --axis:#474747; --ring:rgba(255,255,255,.10);
+    --blue:#338ced; --orange:#e76624; --aqua:#00a888; --quiet:#6b6b6b;
+    --ramp1:#84b9f3; --ramp2:#338ced; --ramp3:#1b64be; --r0:#0e3d7e; --r1:#cce3fd;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--plane);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:880px;margin:0 auto;padding:56px 24px 96px}
+h1{font-size:clamp(34px,6vw,54px);line-height:1.08;letter-spacing:-.02em;margin:0 0 18px;font-weight:650;text-wrap:balance}
+h2{font-size:27px;line-height:1.22;letter-spacing:-.01em;margin:72px 0 12px;font-weight:650;text-wrap:balance}
+h3{font-size:18px;margin:0 0 4px;font-weight:650;line-height:1.35}
+p{margin:0 0 16px;max-width:68ch;text-wrap:pretty}
+.lead{font-size:20px;line-height:1.5}
+.note{color:var(--ink2);font-size:15px}
+a{color:inherit;text-decoration-color:var(--axis);text-underline-offset:3px}
+a:hover{text-decoration-color:currentColor}
+ul,ol{margin:0 0 16px;padding-left:22px;max-width:68ch}
+li{margin:6px 0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;background:var(--ring);border:1px solid var(--ring);border-radius:10px;overflow:hidden;margin:32px 0 8px}
+.tile{background:var(--surface);padding:18px 18px 16px}
+.tile b{display:block;font-size:30px;line-height:1.15;font-weight:650;letter-spacing:-.01em}
+.tile span{display:block;color:var(--ink2);font-size:14.5px;line-height:1.4;margin-top:6px}
+figure{margin:26px 0 30px;background:var(--surface);border:1px solid var(--ring);border-radius:10px;padding:20px 20px 14px}
+figcaption{color:var(--ink2);font-size:14.5px;line-height:1.45;margin:0 0 12px;max-width:72ch}
+.plot{width:100%;position:relative}
+.plot svg{display:block;width:100%;overflow:visible}
+svg text{font:12.5px system-ui,-apple-system,"Segoe UI",sans-serif;fill:var(--ink2)}
+svg text.strong{fill:var(--ink);font-weight:600}
+svg text.tick{font-variant-numeric:tabular-nums}
+svg [tabindex]:focus{outline:none}
+svg [tabindex]:focus-visible .hit{stroke:var(--ink);stroke-width:1.5}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 8px;font-size:14px;color:var(--ink2)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.key{width:11px;height:11px;border-radius:50%;flex:none}
+.key.line{width:18px;height:3px;border-radius:2px}
+details{margin:10px 0 0;font-size:14px;color:var(--ink2)}
+summary{cursor:pointer;padding:4px 0;width:max-content}
+summary:hover{color:var(--ink)}
+.scroll{overflow-x:auto}
+main>.scroll{margin:0 0 22px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.4;color:var(--ink)}
+th,td{text-align:left;padding:8px 14px 8px 0;border-bottom:1px solid var(--grid);vertical-align:top}
+th{font-weight:600;color:var(--ink2);font-size:13.5px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.why td:first-child{font-weight:600;min-width:130px}
+.why{min-width:720px}
+#odds{min-width:600px}
+#truth{min-width:460px}
+#blind{min-width:560px}
+#blind td:nth-child(2){font-weight:600;white-space:nowrap}
+#tip{position:fixed;z-index:9;pointer-events:none;background:var(--surface);border:1px solid var(--axis);border-radius:8px;padding:8px 11px;font-size:13.5px;line-height:1.4;max-width:270px;opacity:0;box-shadow:0 4px 18px rgba(0,0,0,.14)}
+#tip b{display:block;font-size:15px}
+#tip div{color:var(--ink2)}
+.controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:0 0 14px;font-size:14.5px}
+.controls label{display:inline-flex;align-items:center;gap:8px;color:var(--ink2)}
+button,select{font:inherit;font-size:14.5px;color:var(--ink);background:var(--surface);border:1px solid var(--axis);border-radius:8px;padding:7px 13px;cursor:pointer}
+button:hover,select:hover{border-color:var(--ink2)}
+button:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+@media (max-width:620px){.two{grid-template-columns:1fr}main{padding:36px 18px 72px}figure{padding:16px 14px 10px}}
+.count td{font-variant-numeric:tabular-nums}
+.zero{color:var(--ink2)}
+blockquote{margin:20px 0;padding:0 0 0 18px;border-left:3px solid var(--blue);max-width:66ch;font-size:18px}
+</style>
+<!-- discovery:start -->
+<meta name="description" content="Does each run of a quantum computer start fresh? Not on the first 21 qubits checked. Seven blind predictions: 3 failed, 2 passed, 2 untested. Not peer reviewed.">
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/one-loop.html">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/one-loop.html">
+<meta property="og:title" content="Is any run the first? · The Bounded Observer">
+<meta property="og:description" content="Does each run of a quantum computer start fresh? Not on the first 21 qubits checked. Seven blind predictions: 3 failed, 2 passed, 2 untested. Not peer reviewed.">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/card-one-law.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The One Law. Nothing is ever less than nothing, however many alike travellers go. The Bounded Observer. Beside the words a face in profile, and inside it a river at dusk, lanterns and people on a path.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Is any run the first? · The Bounded Observer">
+<meta name="twitter:description" content="Does each run of a quantum computer start fresh? Not on the first 21 qubits checked. Seven blind predictions: 3 failed, 2 passed, 2 untested. Not peer reviewed.">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/card-one-law.png">
+<meta name="twitter:image:alt" content="The One Law. Nothing is ever less than nothing, however many alike travellers go. The Bounded Observer. Beside the words a face in profile, and inside it a river at dusk, lanterns and people on a path.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/one-loop.html",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/one-loop.html",
+ "name": "Is any run the first? · The Bounded Observer",
+ "description": "Does each run of a quantum computer start fresh? Not on the first 21 qubits checked. Seven blind predictions: 3 failed, 2 passed, 2 untested. Not peer reviewed.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ },
+ "dateModified": "2026-12-17",
+ "mainEntity": {
+  "@type": "ScholarlyArticle",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/read/one-loop/",
+  "headline": "One loop",
+  "author": {
+   "@type": "Person",
+   "@id": "https://orcid.org/0009-0005-1794-5945",
+   "name": "Daniel John Murray",
+   "sameAs": [
+    "https://orcid.org/0009-0005-1794-5945",
+    "https://github.com/thantiklermcirony"
+   ]
+  },
+  "datePublished": "2026-12-17",
+  "creativeWorkStatus": "Working paper, not peer reviewed",
+  "creditText": "The author set the questions, the framework and the direction. Claude, made by Anthropic, wrote and ran the Lean proofs and the programs, drew the figures, searched the literature and drafted most of the text, in conversation with the author. Other AI systems were used as critics. The author is responsible for what is claimed. Nobody outside has reviewed it.",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "copyrightNotice": "Text and figures CC BY 4.0. What is made from the data of others keeps their licence: https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/one-law-2026-12-17/NOTICE.md",
+  "isAccessibleForFree": true,
+  "inLanguage": "en",
+  "keywords": [
+   "quantum processors",
+   "memory between runs",
+   "defects beside a qubit",
+   "blind test"
+  ],
+  "url": "https://thantiklermcirony.github.io/bounded-observer/read/one-loop/",
+  "encoding": [
+   {
+    "@type": "MediaObject",
+    "encodingFormat": "application/pdf",
+    "contentUrl": "https://thantiklermcirony.github.io/bounded-observer/read/one-loop/ONE_LOOP.pdf"
+   },
+   {
+    "@type": "MediaObject",
+    "encodingFormat": "text/markdown",
+    "contentUrl": "https://raw.githubusercontent.com/thantiklermcirony/bounded-observer/main/papers/one-law-2026-12-17/ONE_LOOP.md"
+   }
+  ]
+ }
+}
+</script>
+<!-- discovery:end -->
+</head>
+<body>
+<p style="margin:0;padding:.6rem 1rem;font:14px/1.4 system-ui,sans-serif"><a href="./">The Bounded Observer</a> · <a href="read/one-loop/">the paper to read</a> · <a href="https://github.com/thantiklermcirony/bounded-observer/tree/main/papers/one-law-2026-12-17">papers, proofs and programs of this release</a></p>
+<main>
+<h1>Is any run the first?</h1>
+<p class="lead">A quantum computer is tested by repeating short runs. The test takes for granted that every run starts fresh. On the first 21 qubits we checked, none does. On five of them, all on IBM's Torino, what the qubit answered in its last few runs helps decide whether a hidden switch is on in this one.</p>
+<p class="lead">By our estimate that writes between 30% and 67% of a failure whose discoverers say it needs urgent explanation.</p>
+<p class="lead">Then we tested ourselves. With our predictions written down first, we opened 27 more qubits on two other IBM machines, three of them measured twice. None has such a switch. It is a fact about Torino, and not about machines.</p>
+<p class="note">Nothing here has been reviewed. Ordinary physics can explain all of it. None of it favours the Bounded Observer over ordinary quantum theory.</p>
+<div class="tiles" id="tiles"></div>
+
+<h2>The job is a ring</h2>
+<p>Torino ran 200 short circuits in turn, then all 200 again, ten thousand times round. So each circuit always follows the same other circuit, and number 1 follows number 200.</p>
+<figure>
+<h3>One job on qubit 124</h3>
+<figcaption>Each mark is a circuit. The more it stands out, the more often it ended in 1. Point at a mark to see what it follows.</figcaption>
+<div class="plot" id="ring"></div>
+<details><summary>Show the numbers</summary><div class="scroll" id="ring-t"></div></details>
+</figure>
+<p>We did not take the order on trust. We asked the results alone which circuit came before each one. They named the right one for all 200 places.</p>
+<p>The circuits all use the same four pulses. Only the phases differ, and with them how often each ends in 1. So if one run can touch the next, its answer is the natural thing to hand on.</p>
+
+<h2>What one run hands to the next</h2>
+<figure>
+<h3>After three 1s, the hidden switch is on about two to four times as often</h3>
+<figcaption>How often the switch is on, for the five qubits that have one. Thin lines show one standard error.</figcaption>
+<div class="legend"><span><i class="key" style="background:var(--blue)"></i>after 0, 0, 0</span><span><i class="key" style="background:var(--orange)"></i>after 1, 1, 1</span></div>
+<div class="plot" id="after"></div>
+<details><summary>Show the numbers</summary><div class="scroll" id="after-t"></div></details>
+</figure>
+<p>While the switch is on, the qubit's frequency is off by about 2 to 5 MHz, so every pulse slips by the same amount. The memory fades within two to four runs.</p>
+<p>It is the answer that counts. We measured the push separately for each of the twenty circuits that can come before. How often that circuit ends in 1 explains 94% to 98% of the differences on four of the five qubits. On qubit 12 the push is small, and it explains 58%.</p>
+<p>A defect beside the qubit that takes up its energy and gives it back later could do this. Such defects are known. That one sits beside each of these five is a guess.</p>
+
+<h2>Is it real?</h2>
+<figure>
+<h3>These 21 qubits depend on the run before. None depends on the run after</h3>
+<figcaption>Strength of the effect in standard errors, on 21 qubits of two makers. The run after is the control: nothing can remember it.</figcaption>
+<div class="legend"><span><i class="key" style="background:var(--blue)"></i>the run before</span><span><i class="key" style="background:var(--quiet)"></i>the run after</span></div>
+<div class="plot" id="real"></div>
+<details><summary>Show the numbers</summary><div class="scroll" id="real-t"></div></details>
+</figure>
+<p>On IQM's Garnet the memory is simple. A little of the last 1 is left over, because the qubit was not fully wiped. On Torino's five it also pushes the switch.</p>
+<figure>
+<h3>Two roads lead to the same slip</h3>
+<figcaption>Slip per pulse, in radians. One road uses only how tables change from job to job, where the order of runs plays no part. The other uses only differences inside a job. Bars hold 95% of 400 fresh draws of the 40 jobs.</figcaption>
+<div class="legend"><span><i class="key" style="background:var(--blue)"></i>from the memory alone</span><span><i class="key" style="background:var(--orange)"></i>from the changes between jobs</span></div>
+<div class="plot" id="roads"></div>
+<details><summary>Show the numbers</summary><div class="scroll" id="roads-t"></div></details>
+</figure>
+<figure>
+<h3>Wipe the past, and a third to two thirds of the failure goes</h3>
+<figcaption>Share of the failure number W written by the last three runs. This uses no model of the switch, only a straight line for each setting.</figcaption>
+<div class="legend"><span><i class="key" style="background:var(--blue);border-radius:3px"></i>written by the last three runs</span><span><i class="key" style="background:var(--quiet);border-radius:3px"></i>something else</span></div>
+<div class="plot" id="wipe"></div>
+<details><summary>Show the numbers</summary><div class="scroll" id="wipe-t"></div></details>
+</figure>
+<p>The people who ran the test had shuffled the circuits to avoid effects of memory. Shuffling makes a memory fair. It does not make it absent. If the past sets a switch, the mixture is still there in the average.</p>
+<p>Their shuffling is also what lets us see it. The public files hold only counts, not the runs one by one. But a fair lot chose what came before each circuit, so the counts work like a trial with random groups. We checked this on made-up qubits where we could do the experiment itself.</p>
+<div class="scroll"><table id="truth"></table></div>
+<p>Picking out runs by their last answers goes badly wrong when a switch comes in long spells, because three 0s in a row may only mean that a spell is on. To learn what your past does to you, let a fair lot choose some of it.</p>
+
+<h2>The blind test</h2>
+<p>Is this a fact about machines, or about Torino? Before opening four more files we wrote down seven predictions, our odds, and what would sink the account. The program that judges them was locked first and run once.</p>
+<div class="scroll"><table id="blind"></table></div>
+<p>The method would have seen it. A memory like Torino's, planted in Pittsburgh's own circuits, was found in 60 of 60 tries.</p>
+<p>Some memory of the run before is common. By the measure that was locked beforehand it shows in 37 of 51 sets of runs. Afterwards we asked again, and let every setting change in its own way after a 1. By this wider measure it shows in 44 of 51: all 10 on Torino, 10 of 11 on Garnet, 18 of 20 on Brisbane and 6 of 10 on Pittsburgh.</p>
+<p>But memory and failure part ways. Of the new machines, Brisbane has the stronger memory and hardly fails. Pittsburgh has the faintest and fails clearly, by about the same amount in every job. Its cause is something steady, and it is open.</p>
+
+<h2>Two ways to carry the past</h2>
+<p>A run can carry the past in where it <em>starts</em>, or in how it <em>goes</em>. A wrong start is a secret that only the first half of the run knows. Lean proves that such a secret never shows in this test, if the qubit has only its two levels and the secret has nothing to do with which second half follows. So Garnet's left-over 1 cannot be why Garnet fails. On Torino's five the past sits outside the qubit and pushes on every pulse. That can show, and it does.</p>
+<p>Minds have been asked the same two questions. People who judge one picture after another hand on their last <em>answer</em>, not the last picture. And it changes how the next judgement goes, not where it starts. That is the pattern of Torino's five. Other studies of people disagree on the first point, so it is not settled, and nothing is shared here but the shape of the test.</p>
+
+<h2>Why the passes passed</h2>
+<p>One small piece of mathematics stands behind nearly all of them. Something goes out, passes through a record, and comes back. A loop has no starting point, so it can be counted from outside, over everything that goes through, or from inside, over the record alone. Both counts give the same numbers.</p>
+<figure>
+<h3>Try it: count a loop from both sides</h3>
+<figcaption>Random numbers, made fresh in your browser. Outside is a table of 40 × 40. Inside is the hidden record. Each line adds up every way of joining that many trips, with a minus sign for each swap.</figcaption>
+<div class="controls"><label>Size of the hidden record <select id="size"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></label><button id="again" type="button">New loop</button></div>
+<div class="scroll"><table class="count" id="count"></table></div>
+</figure>
+<p>The sums stop at the size of the record, if the loop uses every part of it. So a hidden record can be measured from outside without being seen. And when something comes back exactly as it went, the same sum gives zero at one special point. That is the edge, where some push is never answered and something never fades.</p>
+<p>So these are not fourteen separate confirmations. We read nearly all of them as one identity, or as the question beside it. Some rest on data, some on models and some on proofs. That matters, because it says what to look for next: <em>a loop that ought to close, and does not.</em></p>
+<div class="scroll"><table class="why" id="why"></table></div>
+
+<h2>A memory that listens to its own loops</h2>
+<p>If a hidden switch leaves its mark in the loops, a machine can find its switches by itself. We tested that in a model. A quantum memory is made of many parts. Some parts have a switch on, and in each round those flip with a chance of one half. The memory sees only its checks, and each check says whether an odd number of its parts flipped. A deaf memory looks at this round and repairs. A memory with a diary first looks back for checks that always come out even together. Those mark the places its switches have joined.</p>
+<figure>
+<h3>Told nothing, a memory with a diary keeps going where a deaf one fails</h3>
+<figcaption>A simulated toric code. Lower is better, and lines run only where we simulated. In this model the checks are never wrong, good parts never fail, and the switches stay put while the diary runs.</figcaption>
+<div class="controls"><label>Size of the memory <select id="msize"><option value="8">8 × 8</option><option value="16">16 × 16</option><option value="24" selected>24 × 24</option></select></label></div>
+<div class="legend" id="mem-l"></div>
+<div class="plot" id="mem"></div>
+<details><summary>Show the numbers</summary><div class="scroll" id="mem-t"></div></details>
+</figure>
+<figure>
+<h3>The edge moves from 20% towards 50% as the diary grows</h3>
+<figcaption>The edge is the share of switched-on parts beyond which a larger memory no longer helps. Thin lines show one standard error.</figcaption>
+<div class="plot" id="edge"></div>
+<details><summary>Show the numbers</summary><div class="scroll" id="edge-t"></div></details>
+</figure>
+<p>The model gives back what is known: 19.8% for this way of repairing from one round, and 50% for a memory that is told. From 32 rounds on, each doubling of the diary takes away about half of what is missing from 50%.</p>
+<p>In a small memory even a long diary trails one that is told. It learns which checks are joined, not which parts joined them, and that matters when a region goes all the way round. The larger the memory, the rarer that is.</p>
+<p>Lean checks what such a diary can tell, and what it cannot, for parts that only fail while their switch is on:</p>
+<ul>
+<li>A closed region of checks looks even in every round. A region with a hurt part across its border looks odd in exactly half of the possible rounds.</li>
+<li>An endless diary therefore tells exactly which checks belong together, no more and no less.</li>
+<li>All it can never tell is a loop. That does no harm if every repair stays inside the regions and no region goes all the way round the memory.</li>
+</ul>
+<p>Half is also the most that any quantum memory can lose altogether, told or not. If more could be lost and still repaired, the lost half could be repaired too, and there would be two copies of one quantum state. No copy of an unknown quantum state can be made.</p>
+
+<h2>A cheap health check</h2>
+<p>A qubit should hold four numbers. If a table of results needs a fifth, something more took part. A floor on the share of runs in which it did can be read from the same table, with no idea of the cause. It takes twenty short circuits.</p>
+<figure>
+<h3>25 of 48 qubits needed something more than one closed qubit</h3>
+<figcaption>Each mark is a qubit. Its place is a floor on the share of runs that needed something more. The true share can only be larger. Three of Brisbane's qubits were measured in two months and are drawn twice.</figcaption>
+<div class="legend"><span><i class="key" style="background:var(--blue)"></i>fails the size test by more than 5 standard errors</span><span><i class="key" style="background:var(--quiet)"></i>passes</span></div>
+<div class="plot" id="floor"></div>
+<details><summary>Show the numbers</summary><div class="scroll" id="floor-t"></div></details>
+</figure>
+<p>We tried it on 2,000 made-up qubits with ordinary faults and nothing hidden. None was accused.</p>
+
+<h2>The odds</h2>
+<p>How likely was it that rules this simple would lead here? There are four different questions in that, with four different answers.</p>
+<div class="scroll"><table id="odds"></table></div>
+<p>So the number of ways to miss really is enormous, and we can count it. But the rules were chosen by people who already knew quantum theory. Nobody drew them from a hat, so there is no lottery to win. What the count does show is how sharp they are: change one sign, and no quantum record passes any more.</p>
+<p>More passes of this kind will never favour this account over ordinary quantum theory, because for finite records the two are proved to be the same worlds. What the account can do is tell you where to look. It did that here: <em>no starting point</em> is what made us ask about the run before.</p>
+
+<h2>What fell</h2>
+<ul>
+<li><b>No run is the first, on any machine.</b> This page used to carry that as its title. It failed our own blind test.</li>
+<li><b>Spells.</b> It looked as if two switches kept returning to one exact quiet level. A smoothly wandering share does that just as well.</li>
+<li><b>It only changes between jobs.</b> Inside a job every circuit samples the whole job, so a change there could not be seen. We had nearly claimed it.</li>
+<li><b>Qubits 122 and 124 share a switch.</b> They share only a small extra event, at least about 1 run in 770. Qubit 122 also remembers a little of what 124 ended in, but not the other way round.</li>
+<li><b>Each failure comes from the run before.</b> We had filed this idea under failures, because it is wrong for Garnet. We had never asked it of Torino.</li>
+<li><b>Our first experiment.</b> We had proposed to pick out runs by their last answers. The test on made-up qubits showed that this can mislead.</li>
+<li><b>An error in the first script.</b> It gave 50% where the right number is 67%, because "wiped" did not go all the way to zero. A second method caught it.</li>
+</ul>
+
+<h2>What to build</h2>
+<ol>
+<li><b>Find Pittsburgh's steady cause.</b> This is what the blind test leaves open. A short rest between the pulses tells a tail that fades from a shift that lasts the whole run.</li>
+<li><b>Choose the past.</b> Put three runs that must end in 0 before every test run, or three that must end in 1. The counts already say how much the failure should move: by a third to two thirds on a machine like Torino, and hardly at all on one like Pittsburgh. This needs no new hardware.</li>
+<li><b>Give the checks a diary.</b> Torino's switch seems to last a few ten-thousandths of a second. If a round of checks takes a few millionths, it stays put for about a hundred rounds, which is as long as a useful diary. The open question is how a diary copes when the checks themselves are sometimes wrong.</li>
+<li><b>The aim.</b> A machine that finds, places and works around its own hidden records, told by nobody, from the loops that do not close.</li>
+</ol>
+<blockquote>From inside, finding something out is one event: a loop that ought to close, and does not.</blockquote>
+
+<h2>Where this comes from</h2>
+<p class="note">Counts: Rybotycki, Białecki, Batle, Tworzydło and Bednorz, <a href="https://zenodo.org/records/17223687">Zenodo 17223687</a>, and for the blind test <a href="https://zenodo.org/records/21775462">Zenodo 21775462</a>, both CC BY 4.0, and their <a href="https://arxiv.org/abs/2404.06792">paper</a>. Minds that carry the past, found through PubMed: <a href="https://doi.org/10.3758/s13423-023-02320-3">Sadil and others, 2024</a>, and <a href="https://doi.org/10.7554/eLife.46331">Urai and others, 2019</a>. Known edges of the memory: <a href="https://arxiv.org/abs/1709.06218">Delfosse and Nickerson, 2021</a>, <a href="https://arxiv.org/abs/quant-ph/0207088">Wang, Harrington and Preskill, 2003</a>, and <a href="https://arxiv.org/abs/0904.3556">Stace, Barrett and Doherty, 2009</a>. Defects that remember: <a href="https://arxiv.org/abs/2603.11889">Gosling and others, 2026</a>, and <a href="https://arxiv.org/abs/2610.21853">Féchant and others, 2026</a>. Hearing hidden states in the history of checks: <a href="https://arxiv.org/abs/2002.07119">Varbanov and others, 2020</a>. Order of runs: <a href="https://quantum.cloud.ibm.com/docs/en/guides/repetition-rate-execution">IBM's documentation</a>. The identity behind the loop is known as Sylvester's.</p>
+<p class="note">Scripts are in <code>patterns/</code> (<code>past.py</code>, <code>past_truth.py</code>, <code>two_roads.py</code>, <code>finder.py</code>, <code>memory.py</code>, <code>odds.py</code>, <code>blind_test.py</code>, <code>after_blind.py</code>), the predictions and their results in <code>patterns/PREDICTIONS.md</code>, proofs in <code>formal/InsideKernel/</code> (<code>OneLoop.lean</code>, <code>Past.lean</code>, <code>Diary.lean</code>), the write-up in <code>ONE_LOOP.md</code>. The sequel is <code>what_a_loop_leaves.html</code>. Daniel John Murray, The Bounded Observer, 16 December 2026. Prepared with assistance from Claude. The author is responsible for final review.</p>
+</main>
+<div id="tip" role="status"></div>
+<script>
+const D={"ring":[0.884,0.27,0.734,0.783,0.157,0.988,0.256,0.492,0.145,0.793,0.734,0.734,0.841,0.793,0.145,0.783,0.492,0.491,0.783,0.145,0.491,0.492,0.22,0.841,0.503,0.227,0.157,0.256,0.503,0.491,0.988,0.503,0.227,0.793,0.27,0.987,0.745,0.745,0.783,0.734,0.22,0.988,0.745,0.841,0.145,0.227,0.27,0.988,0.734,0.988,0.793,0.503,0.988,0.884,0.734,0.256,0.988,0.145,0.22,0.734,0.841,0.22,0.745,0.841,0.987,0.22,0.22,0.841,0.145,0.27,0.503,0.506,0.491,0.506,0.989,0.227,0.745,0.227,0.841,0.506,0.793,0.491,0.145,0.989,0.506,0.492,0.987,0.987,0.988,0.987,0.503,0.491,0.491,0.841,0.988,0.492,0.492,0.157,0.793,0.27,0.989,0.989,0.793,0.506,0.22,0.987,0.841,0.157,0.227,0.491,0.987,0.157,0.989,0.256,0.783,0.157,0.989,0.256,0.745,0.734,0.783,0.783,0.145,0.783,0.745,0.989,0.227,0.491,0.988,0.27,0.503,0.988,0.22,0.884,0.506,0.157,0.145,0.987,0.745,0.506,0.841,0.793,0.256,0.988,0.492,0.27,0.492,0.22,0.988,0.506,0.506,0.884,0.988,0.987,0.227,0.989,0.884,0.503,0.783,0.989,0.988,0.157,0.503,0.988,0.27,0.988,0.256,0.256,0.491,0.793,0.745,0.745,0.989,0.22,0.734,0.506,0.492,0.988,0.157,0.884,0.884,0.884,0.227,0.987,0.145,0.988,0.27,0.793,0.884,0.783,0.256,0.227,0.157,0.734,0.503,0.884,0.988,0.256,0.492,0.27],"truth":[["A 1 pushes the switch on","68%","66%","61%"],["The switch comes by chance","2%","−2%","−2%"],["It comes in long spells","−2%","−1%","−207%"],["By chance, and a 1 is left over","−8%","−6%","−7%"]],"floor":[{"machine":"IQM Garnet","when":"November 2024","q":[{"name":1,"z":2.7,"floor":0.069},{"name":3,"z":24.0,"floor":0.607},{"name":5,"z":21.2,"floor":0.546},{"name":9,"z":3.6,"floor":0.09},{"name":13,"z":0.4,"floor":0.01},{"name":7,"z":5.9,"floor":0.151},{"name":11,"z":8.4,"floor":0.224},{"name":15,"z":16.2,"floor":0.419},{"name":18,"z":4.3,"floor":0.106},{"name":17,"z":2.7,"floor":0.067},{"name":20,"z":15.8,"floor":0.396}]},{"machine":"IBM Torino","when":"September 2025","q":[{"name":12,"z":41.8,"floor":0.428},{"name":23,"z":86.2,"floor":0.926},{"name":33,"z":13.9,"floor":0.144},{"name":42,"z":39.8,"floor":0.448},{"name":55,"z":18.0,"floor":0.18},{"name":60,"z":4.3,"floor":0.043},{"name":94,"z":5.2,"floor":0.052},{"name":110,"z":1.9,"floor":0.019},{"name":122,"z":70.1,"floor":0.764},{"name":124,"z":99.4,"floor":1.104}]},{"machine":"IBM Brisbane","when":"February 2024","q":[{"name":18,"z":4.9,"floor":0.071},{"name":24,"z":7.0,"floor":0.102},{"name":32,"z":2.9,"floor":0.041},{"name":39,"z":2.3,"floor":0.034},{"name":58,"z":2.7,"floor":0.038},{"name":61,"z":0.6,"floor":0.008},{"name":70,"z":4.0,"floor":0.06},{"name":114,"z":0.5,"floor":0.007},{"name":119,"z":3.3,"floor":0.048},{"name":126,"z":2.9,"floor":0.041}]},{"machine":"IBM Brisbane","when":"March 2024","q":[{"name":11,"z":1.8,"floor":0.026},{"name":18,"z":0.1,"floor":0.002},{"name":24,"z":3.2,"floor":0.045},{"name":67,"z":10.7,"floor":0.159},{"name":70,"z":4.8,"floor":0.069},{"name":77,"z":3.7,"floor":0.051},{"name":81,"z":7.1,"floor":0.11},{"name":96,"z":3.8,"floor":0.054},{"name":108,"z":0.8,"floor":0.012},{"name":120,"z":0.2,"floor":0.003}]},{"machine":"IBM Pittsburgh","when":"September 2025","q":[{"name":5,"z":30.8,"floor":0.355},{"name":62,"z":7.2,"floor":0.082},{"name":75,"z":9.5,"floor":0.108},{"name":86,"z":7.4,"floor":0.085},{"name":111,"z":13.3,"floor":0.153},{"name":115,"z":20.1,"floor":0.23},{"name":130,"z":9.7,"floor":0.111},{"name":145,"z":1.5,"floor":0.017},{"name":151,"z":28.5,"floor":0.327},{"name":155,"z":4.7,"floor":0.054}]}],"five":[{"name":12,"W":-0.00166,"Ww":-0.00097,"mem":-0.725,"lo":-0.95,"hi":-0.42437500000000056,"job":-0.95,"after0":0.67,"se0":0.11,"all":1.17,"after1":1.41,"se1":0.2,"past":42.0,"sepast":9.0,"jlo":-1.0,"jhi":-0.9},{"name":23,"W":-0.00288,"Ww":-0.000965,"mem":-0.8,"lo":-0.85,"hi":-0.725,"job":-0.85,"after0":1.11,"se0":0.16,"all":3.47,"after1":4.91,"se1":0.22,"past":67.0,"sepast":5.0,"jlo":-0.9,"jhi":-0.775},{"name":42,"W":-0.000953,"Ww":-0.000459,"mem":-0.8,"lo":-0.925,"hi":-0.675,"job":-0.875,"after0":0.89,"se0":0.21,"all":1.88,"after1":2.43,"se1":0.16,"past":52.0,"sepast":11.0,"jlo":-1.05,"jhi":-0.7},{"name":122,"W":-0.00197,"Ww":-0.00138,"mem":-0.6,"lo":-0.725,"hi":-0.5,"job":-0.475,"after0":5.01,"se0":0.58,"all":7.37,"after1":8.8,"se1":0.35,"past":30.0,"sepast":7.0,"jlo":-0.675625,"jhi":-0.24937500000000057},{"name":124,"W":-0.00233,"Ww":-0.00136,"mem":-0.775,"lo":-0.825,"hi":-0.7,"job":-0.725,"after0":3.27,"se0":0.43,"all":5.89,"after1":7.32,"se1":0.29,"past":42.0,"sepast":6.0,"jlo":-0.75,"jhi":-0.675}],"real":[{"name":"IBM Torino","q":[[12,40.8,0.5],[23,58.9,-1.2],[33,15.0,0.3],[42,63.5,-1.1],[55,15.8,-0.8],[60,15.6,-0.1],[94,18.7,0.4],[110,9.2,0.5],[122,96.8,-1.4],[124,94.4,-0.4]]},{"name":"IQM Garnet","q":[[1,6.1,1.0],[3,15.2,0.7],[5,12.2,1.0],[7,10.0,-1.1],[9,17.8,0.2],[11,15.1,-1.3],[13,25.8,-1.1],[15,37.0,-0.7],[17,36.2,-1.3],[18,48.5,-1.5],[20,24.0,1.0]]}],"mem":[{"observer":"deaf","rounds":1,"size":8,"bad":0.12,"lost":0.04208,"tries":9600},{"observer":"deaf","rounds":1,"size":8,"bad":0.14,"lost":0.08177,"tries":9600},{"observer":"deaf","rounds":1,"size":8,"bad":0.16,"lost":0.13385,"tries":9600},{"observer":"deaf","rounds":1,"size":8,"bad":0.18,"lost":0.19406,"tries":9600},{"observer":"deaf","rounds":1,"size":8,"bad":0.2,"lost":0.26833,"tries":9600},{"observer":"deaf","rounds":1,"size":8,"bad":0.22,"lost":0.35125,"tries":9600},{"observer":"deaf","rounds":1,"size":8,"bad":0.24,"lost":0.43438,"tries":9600},{"observer":"deaf","rounds":1,"size":8,"bad":0.26,"lost":0.49344,"tries":9600},{"observer":"deaf","rounds":1,"size":16,"bad":0.12,"lost":0.00802,"tries":9600},{"observer":"deaf","rounds":1,"size":16,"bad":0.14,"lost":0.03031,"tries":9600},{"observer":"deaf","rounds":1,"size":16,"bad":0.16,"lost":0.07927,"tries":9600},{"observer":"deaf","rounds":1,"size":16,"bad":0.18,"lost":0.15948,"tries":9600},{"observer":"deaf","rounds":1,"size":16,"bad":0.2,"lost":0.27854,"tries":9600},{"observer":"deaf","rounds":1,"size":16,"bad":0.22,"lost":0.40115,"tries":9600},{"observer":"deaf","rounds":1,"size":16,"bad":0.24,"lost":0.50813,"tries":9600},{"observer":"deaf","rounds":1,"size":16,"bad":0.26,"lost":0.59937,"tries":9600},{"observer":"deaf","rounds":1,"size":24,"bad":0.12,"lost":0.00177,"tries":9600},{"observer":"deaf","rounds":1,"size":24,"bad":0.14,"lost":0.01156,"tries":9600},{"observer":"deaf","rounds":1,"size":24,"bad":0.16,"lost":0.05031,"tries":9600},{"observer":"deaf","rounds":1,"size":24,"bad":0.18,"lost":0.13583,"tries":9600},{"observer":"deaf","rounds":1,"size":24,"bad":0.2,"lost":0.27896,"tries":9600},{"observer":"deaf","rounds":1,"size":24,"bad":0.22,"lost":0.43708,"tries":9600},{"observer":"deaf","rounds":1,"size":24,"bad":0.24,"lost":0.57708,"tries":9600},{"observer":"deaf","rounds":1,"size":24,"bad":0.26,"lost":0.66948,"tries":9600},{"observer":"diary","rounds":16,"size":8,"bad":0.14,"lost":0.00013,"tries":1920},{"observer":"diary","rounds":16,"size":8,"bad":0.16,"lost":0.0,"tries":1920},{"observer":"diary","rounds":16,"size":8,"bad":0.18,"lost":0.00078,"tries":1920},{"observer":"diary","rounds":16,"size":8,"bad":0.2,"lost":0.00534,"tries":1920},{"observer":"diary","rounds":16,"size":8,"bad":0.22,"lost":0.0082,"tries":1920},{"observer":"diary","rounds":16,"size":8,"bad":0.24,"lost":0.0207,"tries":1920},{"observer":"diary","rounds":16,"size":8,"bad":0.26,"lost":0.03242,"tries":1920},{"observer":"diary","rounds":16,"size":8,"bad":0.28,"lost":0.06081,"tries":1920},{"observer":"diary","rounds":16,"size":8,"bad":0.3,"lost":0.10638,"tries":1920},{"observer":"diary","rounds":16,"size":8,"bad":0.32,"lost":0.1763,"tries":1920},{"observer":"diary","rounds":16,"size":8,"bad":0.34,"lost":0.2556,"tries":1920},{"observer":"diary","rounds":16,"size":8,"bad":0.36,"lost":0.34531,"tries":1920},{"observer":"diary","rounds":16,"size":8,"bad":0.38,"lost":0.42995,"tries":1920},{"observer":"diary","rounds":16,"size":8,"bad":0.4,"lost":0.51888,"tries":1920},{"observer":"diary","rounds":16,"size":8,"bad":0.42,"lost":0.58646,"tries":1920},{"observer":"diary","rounds":16,"size":16,"bad":0.14,"lost":0.0,"tries":1920},{"observer":"diary","rounds":16,"size":16,"bad":0.16,"lost":0.0,"tries":1920},{"observer":"diary","rounds":16,"size":16,"bad":0.18,"lost":0.0,"tries":1920},{"observer":"diary","rounds":16,"size":16,"bad":0.2,"lost":0.00013,"tries":1920},{"observer":"diary","rounds":16,"size":16,"bad":0.22,"lost":0.0,"tries":1920},{"observer":"diary","rounds":16,"size":16,"bad":0.24,"lost":0.00052,"tries":1920},{"observer":"diary","rounds":16,"size":16,"bad":0.26,"lost":0.00326,"tries":1920},{"observer":"diary","rounds":16,"size":16,"bad":0.28,"lost":0.01172,"tries":1920},{"observer":"diary","rounds":16,"size":16,"bad":0.3,"lost":0.03529,"tries":1920},{"observer":"diary","rounds":16,"size":16,"bad":0.32,"lost":0.09922,"tries":1920},{"observer":"diary","rounds":16,"size":16,"bad":0.34,"lost":0.19974,"tries":1920},{"observer":"diary","rounds":16,"size":16,"bad":0.36,"lost":0.35182,"tries":1920},{"observer":"diary","rounds":16,"size":16,"bad":0.38,"lost":0.46836,"tries":1920},{"observer":"diary","rounds":16,"size":16,"bad":0.4,"lost":0.60573,"tries":1920},{"observer":"diary","rounds":16,"size":16,"bad":0.42,"lost":0.68112,"tries":1920},{"observer":"diary","rounds":16,"size":24,"bad":0.14,"lost":0.0,"tries":1920},{"observer":"diary","rounds":16,"size":24,"bad":0.16,"lost":0.0,"tries":1920},{"observer":"diary","rounds":16,"size":24,"bad":0.18,"lost":0.0,"tries":1920},{"observer":"diary","rounds":16,"size":24,"bad":0.2,"lost":0.0,"tries":1920},{"observer":"diary","rounds":16,"size":24,"bad":0.22,"lost":0.0,"tries":1920},{"observer":"diary","rounds":16,"size":24,"bad":0.24,"lost":0.00013,"tries":1920},{"observer":"diary","rounds":16,"size":24,"bad":0.26,"lost":0.00052,"tries":1920},{"observer":"diary","rounds":16,"size":24,"bad":0.28,"lost":0.00417,"tries":1920},{"observer":"diary","rounds":16,"size":24,"bad":0.3,"lost":0.01927,"tries":1920},{"observer":"diary","rounds":16,"size":24,"bad":0.32,"lost":0.06836,"tries":1920},{"observer":"diary","rounds":16,"size":24,"bad":0.34,"lost":0.16901,"tries":1920},{"observer":"diary","rounds":16,"size":24,"bad":0.36,"lost":0.3526,"tries":1920},{"observer":"diary","rounds":16,"size":24,"bad":0.38,"lost":0.54362,"tries":1920},{"observer":"diary","rounds":16,"size":24,"bad":0.4,"lost":0.66693,"tries":1920},{"observer":"diary","rounds":16,"size":24,"bad":0.42,"lost":0.7237,"tries":1920},{"observer":"diary","rounds":32,"size":8,"bad":0.2,"lost":0.00169,"tries":1920},{"observer":"diary","rounds":32,"size":8,"bad":0.22,"lost":0.00339,"tries":1920},{"observer":"diary","rounds":32,"size":8,"bad":0.24,"lost":0.01198,"tries":1920},{"observer":"diary","rounds":32,"size":8,"bad":0.26,"lost":0.02135,"tries":1920},{"observer":"diary","rounds":32,"size":8,"bad":0.28,"lost":0.03659,"tries":1920},{"observer":"diary","rounds":32,"size":8,"bad":0.3,"lost":0.05326,"tries":1920},{"observer":"diary","rounds":32,"size":8,"bad":0.32,"lost":0.10052,"tries":1920},{"observer":"diary","rounds":32,"size":8,"bad":0.34,"lost":0.15052,"tries":1920},{"observer":"diary","rounds":32,"size":8,"bad":0.36,"lost":0.23138,"tries":1920},{"observer":"diary","rounds":32,"size":8,"bad":0.38,"lost":0.2832,"tries":1920},{"observer":"diary","rounds":32,"size":8,"bad":0.4,"lost":0.38906,"tries":1920},{"observer":"diary","rounds":32,"size":8,"bad":0.42,"lost":0.47318,"tries":1920},{"observer":"diary","rounds":32,"size":8,"bad":0.44,"lost":0.54362,"tries":1920},{"observer":"diary","rounds":32,"size":8,"bad":0.46,"lost":0.62227,"tries":1920},{"observer":"diary","rounds":32,"size":16,"bad":0.2,"lost":0.0,"tries":1920},{"observer":"diary","rounds":32,"size":16,"bad":0.22,"lost":0.0,"tries":1920},{"observer":"diary","rounds":32,"size":16,"bad":0.24,"lost":0.0,"tries":1920},{"observer":"diary","rounds":32,"size":16,"bad":0.26,"lost":0.0,"tries":1920},{"observer":"diary","rounds":32,"size":16,"bad":0.28,"lost":0.00026,"tries":1920},{"observer":"diary","rounds":32,"size":16,"bad":0.3,"lost":0.00221,"tries":1920},{"observer":"diary","rounds":32,"size":16,"bad":0.32,"lost":0.00794,"tries":1920},{"observer":"diary","rounds":32,"size":16,"bad":0.34,"lost":0.02917,"tries":1920},{"observer":"diary","rounds":32,"size":16,"bad":0.36,"lost":0.08464,"tries":1920},{"observer":"diary","rounds":32,"size":16,"bad":0.38,"lost":0.19089,"tries":1920},{"observer":"diary","rounds":32,"size":16,"bad":0.4,"lost":0.34219,"tries":1920},{"observer":"diary","rounds":32,"size":16,"bad":0.42,"lost":0.49948,"tries":1920},{"observer":"diary","rounds":32,"size":16,"bad":0.44,"lost":0.60833,"tries":1920},{"observer":"diary","rounds":32,"size":16,"bad":0.46,"lost":0.68464,"tries":1920},{"observer":"diary","rounds":32,"size":24,"bad":0.2,"lost":0.0,"tries":1920},{"observer":"diary","rounds":32,"size":24,"bad":0.22,"lost":0.0,"tries":1920},{"observer":"diary","rounds":32,"size":24,"bad":0.24,"lost":0.0,"tries":1920},{"observer":"diary","rounds":32,"size":24,"bad":0.26,"lost":0.0,"tries":1920},{"observer":"diary","rounds":32,"size":24,"bad":0.28,"lost":0.00026,"tries":1920},{"observer":"diary","rounds":32,"size":24,"bad":0.3,"lost":0.00026,"tries":1920},{"observer":"diary","rounds":32,"size":24,"bad":0.32,"lost":0.00156,"tries":1920},{"observer":"diary","rounds":32,"size":24,"bad":0.34,"lost":0.01328,"tries":1920},{"observer":"diary","rounds":32,"size":24,"bad":0.36,"lost":0.04336,"tries":1920},{"observer":"diary","rounds":32,"size":24,"bad":0.38,"lost":0.14076,"tries":1920},{"observer":"diary","rounds":32,"size":24,"bad":0.4,"lost":0.31536,"tries":1920},{"observer":"diary","rounds":32,"size":24,"bad":0.42,"lost":0.52201,"tries":1920},{"observer":"diary","rounds":32,"size":24,"bad":0.44,"lost":0.66732,"tries":1920},{"observer":"diary","rounds":32,"size":24,"bad":0.46,"lost":0.72852,"tries":1920},{"observer":"diary","rounds":64,"size":8,"bad":0.26,"lost":0.0158,"tries":1440},{"observer":"diary","rounds":64,"size":8,"bad":0.28,"lost":0.03993,"tries":1440},{"observer":"diary","rounds":64,"size":8,"bad":0.3,"lost":0.06128,"tries":1440},{"observer":"diary","rounds":64,"size":8,"bad":0.32,"lost":0.09809,"tries":1440},{"observer":"diary","rounds":64,"size":8,"bad":0.34,"lost":0.16111,"tries":1440},{"observer":"diary","rounds":64,"size":8,"bad":0.36,"lost":0.22396,"tries":1440},{"observer":"diary","rounds":64,"size":8,"bad":0.38,"lost":0.2875,"tries":1440},{"observer":"diary","rounds":64,"size":8,"bad":0.4,"lost":0.37778,"tries":1440},{"observer":"diary","rounds":64,"size":8,"bad":0.42,"lost":0.48507,"tries":1440},{"observer":"diary","rounds":64,"size":8,"bad":0.44,"lost":0.53993,"tries":1440},{"observer":"diary","rounds":64,"size":8,"bad":0.46,"lost":0.60208,"tries":1440},{"observer":"diary","rounds":64,"size":8,"bad":0.48,"lost":0.66771,"tries":1440},{"observer":"diary","rounds":64,"size":8,"bad":0.5,"lost":0.69757,"tries":1440},{"observer":"diary","rounds":64,"size":16,"bad":0.26,"lost":0.0,"tries":1440},{"observer":"diary","rounds":64,"size":16,"bad":0.28,"lost":0.00017,"tries":1440},{"observer":"diary","rounds":64,"size":16,"bad":0.3,"lost":0.00174,"tries":1440},{"observer":"diary","rounds":64,"size":16,"bad":0.32,"lost":0.0033,"tries":1440},{"observer":"diary","rounds":64,"size":16,"bad":0.34,"lost":0.01094,"tries":1440},{"observer":"diary","rounds":64,"size":16,"bad":0.36,"lost":0.03247,"tries":1440},{"observer":"diary","rounds":64,"size":16,"bad":0.38,"lost":0.07986,"tries":1440},{"observer":"diary","rounds":64,"size":16,"bad":0.4,"lost":0.15851,"tries":1440},{"observer":"diary","rounds":64,"size":16,"bad":0.42,"lost":0.30955,"tries":1440},{"observer":"diary","rounds":64,"size":16,"bad":0.44,"lost":0.45382,"tries":1440},{"observer":"diary","rounds":64,"size":16,"bad":0.46,"lost":0.6033,"tries":1440},{"observer":"diary","rounds":64,"size":16,"bad":0.48,"lost":0.69531,"tries":1440},{"observer":"diary","rounds":64,"size":16,"bad":0.5,"lost":0.73194,"tries":1440},{"observer":"diary","rounds":64,"size":24,"bad":0.26,"lost":0.0,"tries":1440},{"observer":"diary","rounds":64,"size":24,"bad":0.28,"lost":0.0,"tries":1440},{"observer":"diary","rounds":64,"size":24,"bad":0.3,"lost":0.0,"tries":1440},{"observer":"diary","rounds":64,"size":24,"bad":0.32,"lost":0.0,"tries":1440},{"observer":"diary","rounds":64,"size":24,"bad":0.34,"lost":0.00035,"tries":1440},{"observer":"diary","rounds":64,"size":24,"bad":0.36,"lost":0.00556,"tries":1440},{"observer":"diary","rounds":64,"size":24,"bad":0.38,"lost":0.02691,"tries":1440},{"observer":"diary","rounds":64,"size":24,"bad":0.4,"lost":0.09896,"tries":1440},{"observer":"diary","rounds":64,"size":24,"bad":0.42,"lost":0.25017,"tries":1440},{"observer":"diary","rounds":64,"size":24,"bad":0.44,"lost":0.47378,"tries":1440},{"observer":"diary","rounds":64,"size":24,"bad":0.46,"lost":0.64653,"tries":1440},{"observer":"diary","rounds":64,"size":24,"bad":0.48,"lost":0.7224,"tries":1440},{"observer":"diary","rounds":64,"size":24,"bad":0.5,"lost":0.73125,"tries":1440},{"observer":"diary","rounds":128,"size":8,"bad":0.34,"lost":0.13698,"tries":960},{"observer":"diary","rounds":128,"size":8,"bad":0.36,"lost":0.21771,"tries":960},{"observer":"diary","rounds":128,"size":8,"bad":0.38,"lost":0.29635,"tries":960},{"observer":"diary","rounds":128,"size":8,"bad":0.4,"lost":0.39974,"tries":960},{"observer":"diary","rounds":128,"size":8,"bad":0.42,"lost":0.44922,"tries":960},{"observer":"diary","rounds":128,"size":8,"bad":0.44,"lost":0.56484,"tries":960},{"observer":"diary","rounds":128,"size":8,"bad":0.46,"lost":0.61302,"tries":960},{"observer":"diary","rounds":128,"size":8,"bad":0.48,"lost":0.66094,"tries":960},{"observer":"diary","rounds":128,"size":8,"bad":0.5,"lost":0.69219,"tries":960},{"observer":"diary","rounds":128,"size":8,"bad":0.52,"lost":0.71589,"tries":960},{"observer":"diary","rounds":128,"size":8,"bad":0.54,"lost":0.73307,"tries":960},{"observer":"diary","rounds":128,"size":16,"bad":0.34,"lost":0.01458,"tries":960},{"observer":"diary","rounds":128,"size":16,"bad":0.36,"lost":0.02578,"tries":960},{"observer":"diary","rounds":128,"size":16,"bad":0.38,"lost":0.0651,"tries":960},{"observer":"diary","rounds":128,"size":16,"bad":0.4,"lost":0.11979,"tries":960},{"observer":"diary","rounds":128,"size":16,"bad":0.42,"lost":0.23073,"tries":960},{"observer":"diary","rounds":128,"size":16,"bad":0.44,"lost":0.36719,"tries":960},{"observer":"diary","rounds":128,"size":16,"bad":0.46,"lost":0.52344,"tries":960},{"observer":"diary","rounds":128,"size":16,"bad":0.48,"lost":0.65026,"tries":960},{"observer":"diary","rounds":128,"size":16,"bad":0.5,"lost":0.69323,"tries":960},{"observer":"diary","rounds":128,"size":16,"bad":0.52,"lost":0.74766,"tries":960},{"observer":"diary","rounds":128,"size":16,"bad":0.54,"lost":0.74401,"tries":960},{"observer":"diary","rounds":128,"size":24,"bad":0.34,"lost":0.0,"tries":960},{"observer":"diary","rounds":128,"size":24,"bad":0.36,"lost":0.00182,"tries":960},{"observer":"diary","rounds":128,"size":24,"bad":0.38,"lost":0.01302,"tries":960},{"observer":"diary","rounds":128,"size":24,"bad":0.4,"lost":0.04948,"tries":960},{"observer":"diary","rounds":128,"size":24,"bad":0.42,"lost":0.14557,"tries":960},{"observer":"diary","rounds":128,"size":24,"bad":0.44,"lost":0.3151,"tries":960},{"observer":"diary","rounds":128,"size":24,"bad":0.46,"lost":0.53151,"tries":960},{"observer":"diary","rounds":128,"size":24,"bad":0.48,"lost":0.67031,"tries":960},{"observer":"diary","rounds":128,"size":24,"bad":0.5,"lost":0.72786,"tries":960},{"observer":"diary","rounds":128,"size":24,"bad":0.52,"lost":0.74661,"tries":960},{"observer":"diary","rounds":128,"size":24,"bad":0.54,"lost":0.7401,"tries":960},{"observer":"diary","rounds":256,"size":8,"bad":0.38,"lost":0.27187,"tries":480},{"observer":"diary","rounds":256,"size":8,"bad":0.4,"lost":0.38646,"tries":480},{"observer":"diary","rounds":256,"size":8,"bad":0.42,"lost":0.47708,"tries":480},{"observer":"diary","rounds":256,"size":8,"bad":0.44,"lost":0.51667,"tries":480},{"observer":"diary","rounds":256,"size":8,"bad":0.46,"lost":0.59219,"tries":480},{"observer":"diary","rounds":256,"size":8,"bad":0.48,"lost":0.6625,"tries":480},{"observer":"diary","rounds":256,"size":8,"bad":0.5,"lost":0.68021,"tries":480},{"observer":"diary","rounds":256,"size":8,"bad":0.52,"lost":0.7401,"tries":480},{"observer":"diary","rounds":256,"size":8,"bad":0.54,"lost":0.73281,"tries":480},{"observer":"diary","rounds":256,"size":16,"bad":0.38,"lost":0.05833,"tries":480},{"observer":"diary","rounds":256,"size":16,"bad":0.4,"lost":0.1474,"tries":480},{"observer":"diary","rounds":256,"size":16,"bad":0.42,"lost":0.2526,"tries":480},{"observer":"diary","rounds":256,"size":16,"bad":0.44,"lost":0.37135,"tries":480},{"observer":"diary","rounds":256,"size":16,"bad":0.46,"lost":0.50938,"tries":480},{"observer":"diary","rounds":256,"size":16,"bad":0.48,"lost":0.58698,"tries":480},{"observer":"diary","rounds":256,"size":16,"bad":0.5,"lost":0.70312,"tries":480},{"observer":"diary","rounds":256,"size":16,"bad":0.52,"lost":0.72969,"tries":480},{"observer":"diary","rounds":256,"size":16,"bad":0.54,"lost":0.72292,"tries":480},{"observer":"diary","rounds":256,"size":24,"bad":0.38,"lost":0.00729,"tries":480},{"observer":"diary","rounds":256,"size":24,"bad":0.4,"lost":0.03438,"tries":480},{"observer":"diary","rounds":256,"size":24,"bad":0.42,"lost":0.10208,"tries":480},{"observer":"diary","rounds":256,"size":24,"bad":0.44,"lost":0.20833,"tries":480},{"observer":"diary","rounds":256,"size":24,"bad":0.46,"lost":0.42396,"tries":480},{"observer":"diary","rounds":256,"size":24,"bad":0.48,"lost":0.5776,"tries":480},{"observer":"diary","rounds":256,"size":24,"bad":0.5,"lost":0.70208,"tries":480},{"observer":"diary","rounds":256,"size":24,"bad":0.52,"lost":0.74219,"tries":480},{"observer":"diary","rounds":256,"size":24,"bad":0.54,"lost":0.7526,"tries":480},{"observer":"diary","rounds":640,"size":8,"bad":0.38,"lost":0.30208,"tries":480},{"observer":"diary","rounds":640,"size":8,"bad":0.4,"lost":0.39323,"tries":480},{"observer":"diary","rounds":640,"size":8,"bad":0.42,"lost":0.4526,"tries":480},{"observer":"diary","rounds":640,"size":8,"bad":0.44,"lost":0.54323,"tries":480},{"observer":"diary","rounds":640,"size":8,"bad":0.46,"lost":0.60781,"tries":480},{"observer":"diary","rounds":640,"size":8,"bad":0.48,"lost":0.66979,"tries":480},{"observer":"diary","rounds":640,"size":8,"bad":0.5,"lost":0.69688,"tries":480},{"observer":"diary","rounds":640,"size":8,"bad":0.52,"lost":0.71979,"tries":480},{"observer":"diary","rounds":640,"size":8,"bad":0.54,"lost":0.72552,"tries":480},{"observer":"diary","rounds":640,"size":16,"bad":0.38,"lost":0.0474,"tries":480},{"observer":"diary","rounds":640,"size":16,"bad":0.4,"lost":0.14115,"tries":480},{"observer":"diary","rounds":640,"size":16,"bad":0.42,"lost":0.21146,"tries":480},{"observer":"diary","rounds":640,"size":16,"bad":0.44,"lost":0.39583,"tries":480},{"observer":"diary","rounds":640,"size":16,"bad":0.46,"lost":0.51615,"tries":480},{"observer":"diary","rounds":640,"size":16,"bad":0.48,"lost":0.62031,"tries":480},{"observer":"diary","rounds":640,"size":16,"bad":0.5,"lost":0.69531,"tries":480},{"observer":"diary","rounds":640,"size":16,"bad":0.52,"lost":0.72135,"tries":480},{"observer":"diary","rounds":640,"size":16,"bad":0.54,"lost":0.75469,"tries":480},{"observer":"diary","rounds":640,"size":24,"bad":0.38,"lost":0.0026,"tries":480},{"observer":"diary","rounds":640,"size":24,"bad":0.4,"lost":0.03229,"tries":480},{"observer":"diary","rounds":640,"size":24,"bad":0.42,"lost":0.09896,"tries":480},{"observer":"diary","rounds":640,"size":24,"bad":0.44,"lost":0.21719,"tries":480},{"observer":"diary","rounds":640,"size":24,"bad":0.46,"lost":0.44271,"tries":480},{"observer":"diary","rounds":640,"size":24,"bad":0.48,"lost":0.61042,"tries":480},{"observer":"diary","rounds":640,"size":24,"bad":0.5,"lost":0.6974,"tries":480},{"observer":"diary","rounds":640,"size":24,"bad":0.52,"lost":0.75573,"tries":480},{"observer":"diary","rounds":640,"size":24,"bad":0.54,"lost":0.74792,"tries":480},{"observer":"misled","rounds":1,"size":8,"bad":0.28,"lost":0.04188,"tries":9600},{"observer":"misled","rounds":1,"size":8,"bad":0.3,"lost":0.06333,"tries":9600},{"observer":"misled","rounds":1,"size":8,"bad":0.32,"lost":0.09375,"tries":9600},{"observer":"misled","rounds":1,"size":8,"bad":0.34,"lost":0.12552,"tries":9600},{"observer":"misled","rounds":1,"size":8,"bad":0.36,"lost":0.17885,"tries":9600},{"observer":"misled","rounds":1,"size":8,"bad":0.38,"lost":0.23375,"tries":9600},{"observer":"misled","rounds":1,"size":8,"bad":0.4,"lost":0.29031,"tries":9600},{"observer":"misled","rounds":1,"size":8,"bad":0.42,"lost":0.35698,"tries":9600},{"observer":"misled","rounds":1,"size":8,"bad":0.44,"lost":0.41667,"tries":9600},{"observer":"misled","rounds":1,"size":8,"bad":0.46,"lost":0.4724,"tries":9600},{"observer":"misled","rounds":1,"size":8,"bad":0.48,"lost":0.53,"tries":9600},{"observer":"misled","rounds":1,"size":16,"bad":0.28,"lost":0.0076,"tries":9600},{"observer":"misled","rounds":1,"size":16,"bad":0.3,"lost":0.01833,"tries":9600},{"observer":"misled","rounds":1,"size":16,"bad":0.32,"lost":0.03542,"tries":9600},{"observer":"misled","rounds":1,"size":16,"bad":0.34,"lost":0.06417,"tries":9600},{"observer":"misled","rounds":1,"size":16,"bad":0.36,"lost":0.11271,"tries":9600},{"observer":"misled","rounds":1,"size":16,"bad":0.38,"lost":0.19135,"tries":9600},{"observer":"misled","rounds":1,"size":16,"bad":0.4,"lost":0.27917,"tries":9600},{"observer":"misled","rounds":1,"size":16,"bad":0.42,"lost":0.36948,"tries":9600},{"observer":"misled","rounds":1,"size":16,"bad":0.44,"lost":0.46198,"tries":9600},{"observer":"misled","rounds":1,"size":16,"bad":0.46,"lost":0.56302,"tries":9600},{"observer":"misled","rounds":1,"size":16,"bad":0.48,"lost":0.62104,"tries":9600},{"observer":"misled","rounds":1,"size":24,"bad":0.28,"lost":0.00104,"tries":9600},{"observer":"misled","rounds":1,"size":24,"bad":0.3,"lost":0.00448,"tries":9600},{"observer":"misled","rounds":1,"size":24,"bad":0.32,"lost":0.0126,"tries":9600},{"observer":"misled","rounds":1,"size":24,"bad":0.34,"lost":0.03594,"tries":9600},{"observer":"misled","rounds":1,"size":24,"bad":0.36,"lost":0.08406,"tries":9600},{"observer":"misled","rounds":1,"size":24,"bad":0.38,"lost":0.15781,"tries":9600},{"observer":"misled","rounds":1,"size":24,"bad":0.4,"lost":0.265,"tries":9600},{"observer":"misled","rounds":1,"size":24,"bad":0.42,"lost":0.39385,"tries":9600},{"observer":"misled","rounds":1,"size":24,"bad":0.44,"lost":0.51198,"tries":9600},{"observer":"misled","rounds":1,"size":24,"bad":0.46,"lost":0.61625,"tries":9600},{"observer":"misled","rounds":1,"size":24,"bad":0.48,"lost":0.67927,"tries":9600},{"observer":"told","rounds":1,"size":8,"bad":0.38,"lost":0.0549,"tries":9600},{"observer":"told","rounds":1,"size":8,"bad":0.4,"lost":0.09083,"tries":9600},{"observer":"told","rounds":1,"size":8,"bad":0.42,"lost":0.1375,"tries":9600},{"observer":"told","rounds":1,"size":8,"bad":0.44,"lost":0.19937,"tries":9600},{"observer":"told","rounds":1,"size":8,"bad":0.46,"lost":0.25594,"tries":9600},{"observer":"told","rounds":1,"size":8,"bad":0.48,"lost":0.3424,"tries":9600},{"observer":"told","rounds":1,"size":8,"bad":0.5,"lost":0.41885,"tries":9600},{"observer":"told","rounds":1,"size":8,"bad":0.52,"lost":0.50104,"tries":9600},{"observer":"told","rounds":1,"size":8,"bad":0.54,"lost":0.56698,"tries":9600},{"observer":"told","rounds":1,"size":8,"bad":0.56,"lost":0.6126,"tries":9600},{"observer":"told","rounds":1,"size":16,"bad":0.38,"lost":0.0049,"tries":9600},{"observer":"told","rounds":1,"size":16,"bad":0.4,"lost":0.01438,"tries":9600},{"observer":"told","rounds":1,"size":16,"bad":0.42,"lost":0.04219,"tries":9600},{"observer":"told","rounds":1,"size":16,"bad":0.44,"lost":0.08667,"tries":9600},{"observer":"told","rounds":1,"size":16,"bad":0.46,"lost":0.175,"tries":9600},{"observer":"told","rounds":1,"size":16,"bad":0.48,"lost":0.28781,"tries":9600},{"observer":"told","rounds":1,"size":16,"bad":0.5,"lost":0.41958,"tries":9600},{"observer":"told","rounds":1,"size":16,"bad":0.52,"lost":0.55656,"tries":9600},{"observer":"told","rounds":1,"size":16,"bad":0.54,"lost":0.63958,"tries":9600},{"observer":"told","rounds":1,"size":16,"bad":0.56,"lost":0.69719,"tries":9600},{"observer":"told","rounds":1,"size":24,"bad":0.38,"lost":0.00083,"tries":9600},{"observer":"told","rounds":1,"size":24,"bad":0.4,"lost":0.00292,"tries":9600},{"observer":"told","rounds":1,"size":24,"bad":0.42,"lost":0.01094,"tries":9600},{"observer":"told","rounds":1,"size":24,"bad":0.44,"lost":0.03604,"tries":9600},{"observer":"told","rounds":1,"size":24,"bad":0.46,"lost":0.11094,"tries":9600},{"observer":"told","rounds":1,"size":24,"bad":0.48,"lost":0.24781,"tries":9600},{"observer":"told","rounds":1,"size":24,"bad":0.5,"lost":0.42469,"tries":9600},{"observer":"told","rounds":1,"size":24,"bad":0.52,"lost":0.58896,"tries":9600},{"observer":"told","rounds":1,"size":24,"bad":0.54,"lost":0.68552,"tries":9600},{"observer":"told","rounds":1,"size":24,"bad":0.56,"lost":0.72979,"tries":9600}],"edges":[{"observer":"deaf","rounds":1,"edge":0.1983,"error":0.0009},{"observer":"misled","rounds":1,"edge":0.4082,"error":0.001},{"observer":"told","rounds":1,"edge":0.4988,"error":0.0008},{"observer":"diary","rounds":16,"edge":0.3586,"error":0.0015},{"observer":"diary","rounds":32,"edge":0.4112,"error":0.0015},{"observer":"diary","rounds":64,"edge":0.4531,"error":0.0044},{"observer":"diary","rounds":128,"edge":0.476,"error":0.0071},{"observer":"diary","rounds":256,"edge":0.4963,"error":0.0075},{"observer":"diary","rounds":640,"edge":0.5043,"error":0.0228}],"why":[["Colour","A light goes in, a match comes out","The kinds of colour signal in the eye","Size 3, and 2 if colour-blind","Shuffled numbers fail"],["Pupils' marks, 1904","Ability in, six marks out","One hidden ability","Size 1, roughly","Shuffled marks fail. Later data need more than one"],["Two questions","Ask A then B, or B then A","The state left by the first answer","A balance: the total of equal answers stays put","It broke in a third poll, where people were told something new"],["IQM's Garnet","Prepare, then read","What one pulse leaves in the next","A fifth number where four should do","Predicted blind on 11 qubits"],["IBM's Torino","One run, then the next","A switch set partly by the last answers","A fifth number, and where it comes from","Predicted blind, and reached by two roads"],["A full record","Push, and wait for the answer","Any record","The edge: a push that is never answered","Proved"],["A learning machine","Examples in, answers out","40 adjustable numbers","The edge, at exactly 40 examples","Known as double descent"],["A small dose","The same loop, made slightly leaky","The same 40","A little less comes back, so the edge is blunted","A model"],["The rescue window","A system returning to itself","Two to six parts","How close the edge is","A model. The true window was usually shorter than the formula says"],["What lasts","Each part feeds the next","A loop that feeds itself","More comes back. Two states of rest need such a loop, if every part fades by itself and every push keeps its direction","Proved, and 600 made-up networks"],["Courses after trauma","A mind returning to itself","Loops of symptoms","Less, edge and more give the four known courses","Agrees with 54 studies. Not proved, and not medical advice"],["A shared world","My view, your view, my view","The group","All end at one view, if each round shrinks every difference by at least a fixed share","Proved. Agreeing is not being right"],["AI trained on AI","Output becomes lesson","The model","Nothing new comes in, so rare cases fade","Shown by others"],["A bounded observer","The world, its record, the world","The observer","Two worlds that look alike: an illusion","Proved"]],"odds":[["Could the rule have been a different one?","For a record of size 2, 2 of 64 sign rules work. For size 3, 1 in 8.4 million. For size 4, 1 in 7 × 10³⁵","The rule is forced, once every way of joining trips gets a plus or a minus. The two that work are one rule with every sign turned over"],["How many made-up worlds do the rules let in?","Let staying put leave the size, and every other trip a whole number no larger than that. Of 16,807 worlds of size 3 on six shuffles, 6 pass. On 24 shuffles, 8 of 2.7 × 10¹⁹","The ones that pass are exactly the quantum ones"],["Could the passes on real data be luck?","About 1 in 4 × 10¹³ for five tests that passed, taken together, after paying for the ideas tried on the way to each. The tests that failed are not counted","No. The patterns are in the data"],["Do the passes favour this account over ordinary quantum theory?","The odds do not move at all","Both expect every result on this page"]],"edgeText":"about 50%"};
+const NS="http://www.w3.org/2000/svg", $=id=>document.getElementById(id);
+function el(t,a,p,s){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(s!=null)e.textContent=s;if(p)p.appendChild(e);return e}
+function h(t,a,p,s){const e=document.createElement(t);for(const k in a)e.setAttribute(k,a[k]);if(s!=null)e.textContent=s;if(p)p.appendChild(e);return e}
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const tip=$("tip");
+function show(x,y,head,lines){tip.textContent="";h("b",{},tip,head);for(const l of lines)h("div",{},tip,l);const r=tip.getBoundingClientRect();let X=x+14,Y=y-r.height-12;if(X+r.width>innerWidth-8)X=x-r.width-14;if(X<8)X=8;if(Y<8)Y=y+16;tip.style.left=X+"px";tip.style.top=Y+"px";tip.style.opacity=1}
+function hide(){tip.style.opacity=0}
+function hover(g,head,lines){g.setAttribute("tabindex","0");g.setAttribute("role","img");g.setAttribute("aria-label",head+". "+lines.join(". "));
+  g.addEventListener("pointermove",e=>show(e.clientX,e.clientY,head,lines));g.addEventListener("pointerleave",hide);
+  g.addEventListener("focus",()=>{const r=g.getBoundingClientRect();show(r.left+r.width/2,r.top,head,lines)});g.addEventListener("blur",hide)}
+function table(id,head,rows,num){const t=h("table",{},$(id)),r=h("tr",{},h("thead",{},t));head.forEach((x,i)=>h("th",num&&num.includes(i)?{class:"n"}:{},r,x));const b=h("tbody",{},t);for(const row of rows){const q=h("tr",{},b);row.forEach((x,i)=>h("td",num&&num.includes(i)?{class:"n"}:{},q,x))}}
+const draw=[];function plot(id,f){const go=()=>{const p=$(id);p.textContent="";const w=Math.max(280,p.clientWidth);f(p,w)};draw.push(go)}
+function frame(p,w,H){return el("svg",{viewBox:`0 0 ${w} ${H}`,height:H,width:w},p)}
+function xaxis(s,x,ticks,y0,y1,fmt,title,w){for(const t of ticks){el("line",{x1:x(t),x2:x(t),y1:y0,y2:y1,stroke:"var(--grid)"},s);el("text",{x:x(t),y:y1+18,"text-anchor":"middle",class:"tick"},s,fmt(t))}if(title)el("text",{x:w,y:y1+38,"text-anchor":"end"},s,title)}
+const lin=(a,b,c,d)=>v=>c+(v-a)/(b-a)*(d-c);
+const pc=(v,d=1)=>v.toFixed(d)+"%";
+
+// tiles
+[["5 of 5","hidden switches on Torino whose size agrees, within error, by two separate roads"],["0 of 27","qubits on two other IBM machines with such a switch, in a blind test"],["67%","of the failure on qubit 23 written by its own last three runs"],[D.edgeText,"of parts may be hurt before a simulated memory with a long diary fails. A deaf one fails at 20%"]].forEach(t=>{const d=h("div",{class:"tile"},$("tiles"));h("b",{},d,t[0]);h("span",{},d,t[1])});
+
+// ring
+plot("ring",(p,w)=>{const S=Math.min(w,430),s=frame(p,w,S),c=S/2,cx=w/2,n=D.ring.length,R=c-14,r=c-52;
+  const mix=v=>`color-mix(in oklab, var(--r1) ${Math.round(100*v)}%, var(--r0))`;
+  const seg=[];D.ring.forEach((v,i)=>{const a=i/n*2*Math.PI-Math.PI/2,b=(i+.82)/n*2*Math.PI-Math.PI/2,P=(q,t)=>`${(cx+q*Math.cos(t)).toFixed(2)} ${(c+q*Math.sin(t)).toFixed(2)}`;
+    const e=el("path",{d:`M${P(r,a)}L${P(R,a)}A${R} ${R} 0 0 1 ${P(R,b)}L${P(r,b)}A${r} ${r} 0 0 0 ${P(r,a)}Z`},s);e.style.fill=mix(v);seg.push(e)});
+  const t1=el("text",{x:cx,y:c-12,"text-anchor":"middle",class:"strong",style:"font-size:17px"},s,"200 circuits"),t2=el("text",{x:cx,y:c+12,"text-anchor":"middle"},s,"10,000 times round");
+  el("text",{x:cx,y:c+38,"text-anchor":"middle",style:"font-size:12px"},s,"number 1 is at the top");
+  const hit=el("circle",{cx,cy:c,r:(R+r)/2,fill:"none","stroke-width":R-r+14,class:"hit",style:"stroke:transparent"},s);let on=-1;
+  const pick=(i,x,y)=>{if(on>=0){seg[on].style.stroke="none";seg[(on+n-1)%n].style.stroke="none"}on=i;const b=(i+n-1)%n;for(const k of [i,b]){seg[k].style.stroke="var(--orange)";seg[k].style.strokeWidth=2}
+    show(x,y,`Circuit ${i+1} follows circuit ${b+1}`,[`Circuit ${b+1} ends in 1 in ${Math.round(100*D.ring[b])}% of its runs`,`Circuit ${i+1} ends in 1 in ${Math.round(100*D.ring[i])}%`])};
+  const off=()=>{if(on>=0){seg[on].style.stroke="none";seg[(on+n-1)%n].style.stroke="none"}on=-1;hide()};
+  hit.addEventListener("pointermove",e=>{const b=s.getBoundingClientRect(),k=w/b.width,x=(e.clientX-b.left)*k-cx,y=(e.clientY-b.top)*k-c;pick(Math.floor(((Math.atan2(y,x)/2/Math.PI+1.25)%1)*n)%n,e.clientX,e.clientY)});hit.addEventListener("pointerleave",off);
+  s.setAttribute("tabindex","0");s.setAttribute("role","img");s.setAttribute("aria-label","Ring of 200 circuits. Use the left and right arrow keys to walk round it.");
+  s.addEventListener("keydown",e=>{const d=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0;if(!d)return;e.preventDefault();const i=((on<0?-d:on)+d+n)%n,b=seg[i].getBoundingClientRect();pick(i,b.left,b.top)});s.addEventListener("blur",off)});
+table("ring-t",["Circuits","How often each ended in 1 (%)"],Array.from({length:10},(_,k)=>[`${20*k+1} to ${20*k+20}`,D.ring.slice(20*k,20*k+20).map(v=>Math.round(100*v)).join("  ")]));
+
+// after
+plot("after",(p,w)=>{const L=78,Rr=28,row=44,H=D.five.length*row+46,s=frame(p,w,H),x=lin(0,10,L,w-Rr);xaxis(s,x,[0,2,4,6,8,10],0,H-46,t=>t+"%","switch on, share of runs",w-Rr);
+  D.five.forEach((q,i)=>{const y=i*row+row/2;el("text",{x:0,y:y+4,class:"strong"},s,"Qubit "+q.name);
+    el("line",{x1:x(q.after0),x2:x(q.after1),y1:y,y2:y,stroke:"var(--axis)","stroke-width":2},s);
+    [[q.after0,q.se0,"var(--blue)","after 0, 0, 0"],[q.after1,q.se1,"var(--orange)","after 1, 1, 1"]].forEach(([v,e,c,t])=>{const g=el("g",{},s);el("line",{x1:x(v-e),x2:x(v+e),y1:y,y2:y,stroke:c,"stroke-width":1.5},g);el("circle",{cx:x(v),cy:y,r:7.5,fill:"var(--surface)"},g);el("circle",{cx:x(v),cy:y,r:5.5,fill:c},g);el("circle",{cx:x(v),cy:y,r:15,fill:"transparent",class:"hit"},g);
+      hover(g,`${pc(v)} of runs`,[`Qubit ${q.name}, ${t}`,`give or take ${e.toFixed(2)}`,`${(q.after1/q.after0).toFixed(1)} times as often after three 1s`])})
+    ;el("text",{x:x(q.after1+q.se1)+12,y:y+4},s,`${(q.after1/q.after0).toFixed(1)}×`)})});
+table("after-t",["Qubit","After 0, 0, 0","After 1, 1, 1","All runs","Times as often"],D.five.map(q=>[q.name,`${q.after0.toFixed(2)}% ± ${q.se0.toFixed(2)}`,`${q.after1.toFixed(2)}% ± ${q.se1.toFixed(2)}`,`${q.all.toFixed(2)}%`,(q.after1/q.after0).toFixed(1)]),[1,2,3,4]);
+
+// real
+plot("real",(p,w)=>{const L=78,Rr=16,row=19,gap=26;let y=0;const n=D.real.reduce((a,m)=>a+m.q.length,0),H=n*row+gap*2+58,s=frame(p,w,H),x=lin(-5,100,L,w-Rr);xaxis(s,x,[0,20,40,60,80,100],gap,H-48,t=>t,"standard errors",w-Rr);
+  for(const m of D.real){y+=gap;el("text",{x:0,y:y-8,class:"strong"},s,m.name);for(const q of m.q){const Y=y+row/2;el("text",{x:0,y:Y+4},s,"Qubit "+q[0]);
+    [[q[2],"var(--quiet)","the run after"],[q[1],"var(--blue)","the run before"]].forEach(([v,c,t])=>{const g=el("g",{},s);el("circle",{cx:x(v),cy:Y,r:6,fill:"var(--surface)"},g);el("circle",{cx:x(v),cy:Y,r:4.2,fill:c},g);el("circle",{cx:x(v),cy:Y,r:10,fill:"transparent",class:"hit"},g);hover(g,`${v.toFixed(1)} standard errors`,[`${m.name}, qubit ${q[0]}`,`dependence on ${t}`])});y+=row}}});
+table("real-t",["Machine","Qubit","Run before","Run after"],D.real.flatMap(m=>m.q.map(q=>[m.name,q[0],q[1].toFixed(1),q[2].toFixed(1)])),[1,2,3]);
+
+// roads
+plot("roads",(p,w)=>{const L=78,Rr=20,row=44,H=D.five.length*row+46,s=frame(p,w,H),x=lin(-1.2,0,L,w-Rr);xaxis(s,x,[-1.2,-.9,-.6,-.3,0],0,H-46,t=>t.toFixed(1),"slip per pulse, radians",w-Rr);
+  D.five.forEach((q,i)=>{const y=i*row+row/2;el("text",{x:0,y:y+4,class:"strong"},s,"Qubit "+q.name);
+    let g=el("g",{},s);el("line",{x1:x(q.lo),x2:x(q.hi),y1:y-7,y2:y-7,stroke:"var(--blue)","stroke-width":3,"stroke-linecap":"round",opacity:.45},g);el("circle",{cx:x(q.mem),cy:y-7,r:7,fill:"var(--surface)"},g);el("circle",{cx:x(q.mem),cy:y-7,r:5,fill:"var(--blue)"},g);el("circle",{cx:x(q.mem),cy:y-7,r:11,fill:"transparent",class:"hit"},g);hover(g,q.mem.toFixed(2)+" radians",[`Qubit ${q.name}, from the memory alone`,`range ${q.lo.toFixed(2)} to ${q.hi.toFixed(2)}`]);
+    g=el("g",{},s);el("line",{x1:x(q.jlo),x2:x(q.jhi),y1:y+8,y2:y+8,stroke:"var(--orange)","stroke-width":3,"stroke-linecap":"round",opacity:.45},g);el("circle",{cx:x(q.job),cy:y+8,r:7,fill:"var(--surface)"},g);el("circle",{cx:x(q.job),cy:y+8,r:5,fill:"var(--orange)"},g);el("circle",{cx:x(q.job),cy:y+8,r:11,fill:"transparent",class:"hit"},g);hover(g,q.job.toFixed(2)+" radians",[`Qubit ${q.name}, from the changes between jobs`,`range ${q.jlo.toFixed(2)} to ${q.jhi.toFixed(2)}`])})});
+table("roads-t",["Qubit","From the memory alone","Range","From the changes between jobs","Range"],D.five.map(q=>[q.name,q.mem.toFixed(2),`${q.lo.toFixed(2)} to ${q.hi.toFixed(2)}`,q.job.toFixed(2),`${q.jlo.toFixed(2)} to ${q.jhi.toFixed(2)}`]),[1,2,3,4]);
+
+// wipe
+plot("wipe",(p,w)=>{const L=78,Rr=20,row=38,H=D.five.length*row+44,s=frame(p,w,H),x=lin(0,100,L,w-Rr);xaxis(s,x,[0,25,50,75,100],0,H-44,t=>t+"%","share of W",w-Rr);
+  D.five.forEach((q,i)=>{const y=i*row+row/2,a=x(q.past);el("text",{x:0,y:y+4,class:"strong"},s,"Qubit "+q.name);const g=el("g",{},s);
+    el("rect",{x:x(0),y:y-10,width:a-x(0)-1,height:20,fill:"var(--blue)"},g);el("path",{d:`M${a+1} ${y-10}H${x(100)-4}a4 4 0 0 1 4 4V${y+6}a4 4 0 0 1 -4 4H${a+1}Z`,fill:"var(--quiet)",opacity:.55},g);
+    el("text",{x:x(0)+10,y:y+4.5,style:"fill:#fff;font-weight:600"},g,Math.round(q.past)+"%");el("rect",{x:x(0),y:y-16,width:x(100)-x(0),height:32,fill:"transparent",class:"hit"},g);
+    hover(g,`${Math.round(q.past)}% written by the past`,[`Qubit ${q.name}, give or take ${Math.round(q.sepast)}`,`W as measured ${(1e5*q.W).toFixed(0)}, with the past wiped ${(1e5*q.Ww).toFixed(0)}`,"in units of 0.00001"])})});
+table("wipe-t",["Qubit","Written by the past","W measured (0.00001)","W, past wiped (0.00001)"],D.five.map(q=>[q.name,`${Math.round(q.past)}% ± ${Math.round(q.sepast)}`,(1e5*q.W).toFixed(0),(1e5*q.Ww).toFixed(0)]),[1,2,3]);
+
+// floors
+plot("floor",(p,w)=>{const L=Math.min(128,w*.3),Rr=24,row=58,H=D.floor.length*row+46,s=frame(p,w,H),x=lin(0,1.2,L,w-Rr);xaxis(s,x,w<520?[0,.4,.8,1.2]:[0,.2,.4,.6,.8,1,1.2],0,H-46,t=>(+t.toFixed(1))+"%","share of runs, at the very least",w-Rr);
+  D.floor.forEach((m,i)=>{const Y=i*row+row/2;el("text",{x:0,y:Y-2,class:"strong"},s,m.machine);el("text",{x:0,y:Y+14,style:"font-size:12px"},s,m.when);const put=[];
+    [...m.q].sort((a,b)=>b.floor-a.floor).forEach((q,k)=>{const X=x(q.floor);let dy=0;for(let t=0;t<40;t++){dy=(t%2?-1:1)*Math.ceil(t/2)*5;if(Math.abs(dy)<=20&&put.every(r=>Math.hypot(r[0]-X,r[1]-dy)>=9.4))break}put.push([X,dy]);
+      const g=el("g",{},s);el("circle",{cx:X,cy:Y+dy,r:6,fill:"var(--surface)"},g);el("circle",{cx:X,cy:Y+dy,r:4.3,fill:q.z>5?"var(--blue)":"var(--quiet)"},g);el("circle",{cx:X,cy:Y+dy,r:9,fill:"transparent",class:"hit"},g);
+      hover(g,`At least ${q.floor.toFixed(2)}% of runs`,[`${m.machine}, qubit ${q.name}`,`about 1 run in ${Math.round(100/q.floor)}`,`fails the size test by ${q.z.toFixed(1)} standard errors`]);
+      if(k===0){const tight=X+74>w;el("text",{x:tight?w:X+11,y:Y+dy+(tight?-10:4),"text-anchor":tight?"end":"start"},s,"qubit "+q.name)}})})});
+table("floor-t",["Machine","When","Qubit","Failure, standard errors","Share of runs, at least"],D.floor.flatMap(m=>[...m.q].sort((a,b)=>b.floor-a.floor).map(q=>[m.machine,m.when,q.name,q.z.toFixed(1),q.floor.toFixed(2)+"%"])),[2,3,4]);
+
+// truth
+table("truth",["Made-up qubit","Truly written by the past","From counts, our method","By picking out runs"],D.truth,[1,2,3]);$("truth").replaceChildren(...$("truth").firstChild.childNodes);
+
+// blind test
+table("blind",["What we predicted","Verdict","What came out"],[
+["Runs remember, on at least 8 of 10 qubits in each set","Failed","2 of 10 on Pittsburgh, 5 and 9 of 10 on Brisbane. One qubit also reached 4.01 standard errors for the run after, where the limit was 4"],
+["Pittsburgh's worst qubits have the same switch","Failed","No switch on any of them"],
+["There too, two roads lead to one slip","Not tested","There was no switch"],
+["The past writes part of Pittsburgh's failure, on at least two qubits","Failed","On one"],
+["No switch on Brisbane, where little fails","Passed","None"],
+["Garnet's missing job stays plain","Passed","It does"],
+["Every new switch lowers the frequency","Not tested","There was no switch"]]);$("blind").replaceChildren(...$("blind").firstChild.childNodes);
+
+// live count
+function count(){const r=+$("size").value,n=40,G=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(2*Math.PI*Math.random());
+  const A=Array.from({length:n},()=>Array.from({length:r},()=>G()/Math.sqrt(n))),B=Array.from({length:r},()=>Array.from({length:n},()=>G()/Math.sqrt(n)*3));
+  const mul=(X,Y)=>X.map(x=>Y[0].map((_,j)=>x.reduce((a,v,k)=>a+v*Y[k][j],0))),sums=M=>{const p=[],e=[1];let Q=M;for(let k=1;k<=7;k++){p.push(Q.reduce((a,x,i)=>a+x[i],0));Q=mul(Q,M)}for(let k=1;k<=7;k++){let t=0;for(let i=1;i<=k;i++)t+=(i%2?1:-1)*e[k-i]*p[i-1];e.push(t/k)}return e};
+  const o=sums(mul(A,B)),i=sums(mul(B,A)),t=$("count");t.textContent="";const tr=h("tr",{},h("thead",{},t));["Trips joined",`From outside, 40 × 40`,`From inside, ${r} × ${r}`,""].forEach((x,k)=>h("th",k==1||k==2?{class:"n"}:{},tr,x));const b=h("tbody",{},t);
+  const f=v=>(Math.abs(v)<5e-7?0:v).toFixed(6);for(let k=1;k<=Math.min(7,r+2);k++){const q=h("tr",k>r?{class:"zero"}:{},b);h("td",{},q,k);h("td",{class:"n"},q,f(o[k]));h("td",{class:"n"},q,f(i[k]));h("td",{},q,k===r?"the last one that is not zero: the size of the record":k===r+1?"nothing more, however many trips":"")}}
+$("again").addEventListener("click",count);$("size").addEventListener("change",count);count();
+
+// why
+table("why",["Where","What goes round","The record it passes through","What the loop gave","What was at risk"],D.why);
+$("why").replaceChildren(...$("why").firstChild.childNodes);
+table("odds",["Question","Answer","What it means"],D.odds);$("odds").replaceChildren(...$("odds").firstChild.childNodes);
+
+// memory
+const OBS=[["deaf",1,"var(--orange)","deaf: this round's checks only"],["diary",16,"var(--ramp1)","diary of 16 rounds"],["diary",64,"var(--ramp2)","diary of 64 rounds"],["diary",640,"var(--ramp3)","diary of 640 rounds"],["told",1,"var(--aqua)","told which switches are on"]];
+OBS.forEach(o=>{const s=h("span",{},$("mem-l"));const k=h("i",{class:"key line"},s);k.style.background=o[2];s.appendChild(document.createTextNode(o[3]))});
+const series=(o,K,L)=>D.mem.filter(d=>d.observer===o&&d.rounds===K&&d.size===L).sort((a,b)=>a.bad-b.bad);
+plot("mem",(p,w)=>{const size=+$("msize").value,Lf=44,Rr=14,H=346,T=26,Bt=H-46,s=frame(p,w,H),x=lin(10,56,Lf,w-Rr),y=lin(0,80,Bt,T);
+  for(const t of [0,20,40,60,80]){el("line",{x1:Lf,x2:w-Rr,y1:y(t),y2:y(t),stroke:t?"var(--grid)":"var(--axis)"},s);el("text",{x:Lf-8,y:y(t)+4,"text-anchor":"end",class:"tick"},s,t+"%")}
+  for(const t of [10,20,30,40,50])el("text",{x:x(t),y:Bt+18,"text-anchor":"middle",class:"tick"},s,t+"%");el("text",{x:w-Rr,y:Bt+38,"text-anchor":"end"},s,"parts with their switch on");el("text",{x:0,y:10},s,"rounds lost");
+  const S=OBS.map(o=>series(o[0],o[1],size));
+  S.forEach((d,i)=>{if(!d.length)return;el("path",{d:"M"+d.map(q=>`${x(100*q.bad).toFixed(1)} ${y(100*q.lost).toFixed(1)}`).join("L"),fill:"none",stroke:OBS[i][2],"stroke-width":2,"stroke-linejoin":"round","stroke-linecap":"round"},s)});
+  const line=el("line",{y1:T,y2:Bt,stroke:"var(--ink2)",opacity:0},s),dots=OBS.map(o=>el("circle",{r:4.5,fill:o[2],stroke:"var(--surface)","stroke-width":2,opacity:0},s)),hit=el("rect",{x:Lf,y:T,width:w-Rr-Lf,height:Bt-T,fill:"transparent"},s);
+  const val=(d,b)=>{for(let i=1;i<d.length;i++)if(d[i-1].bad<=b+1e-9&&b<=d[i].bad+1e-9){const f=(b-d[i-1].bad)/(d[i].bad-d[i-1].bad);return d[i-1].lost+f*(d[i].lost-d[i-1].lost)}return null};
+  let at=30;const go=(v,cx,cy)=>{at=Math.max(12,Math.min(56,2*Math.round(v/2)));const r=[];S.forEach((d,i)=>{const q=val(d,at/100);if(q==null){dots[i].setAttribute("opacity",0);return}dots[i].setAttribute("opacity",1);dots[i].setAttribute("cx",x(at));dots[i].setAttribute("cy",y(100*q));r.push(`${pc(100*q)}  ${OBS[i][3]}`)});line.setAttribute("x1",x(at));line.setAttribute("x2",x(at));line.setAttribute("opacity",.5);show(cx,cy,`${at}% of parts switched on`,r)};
+  const off=()=>{line.setAttribute("opacity",0);dots.forEach(d=>d.setAttribute("opacity",0));hide()};
+  hit.addEventListener("pointermove",e=>{const b=s.getBoundingClientRect();go(10+((e.clientX-b.left)*w/b.width-Lf)/(w-Rr-Lf)*46,e.clientX,e.clientY)});hit.addEventListener("pointerleave",off);
+  s.setAttribute("tabindex","0");s.setAttribute("role","img");s.setAttribute("aria-label","Share of rounds lost against share of parts switched on, for five observers. Use the arrow keys to read values.");
+  s.addEventListener("keydown",e=>{const d=e.key==="ArrowRight"?2:e.key==="ArrowLeft"?-2:0;if(!d)return;e.preventDefault();const b=s.getBoundingClientRect();go(at+d,b.left+x(at+d)*b.width/w,b.top+60)});s.addEventListener("blur",off)});
+function memTable(){const size=+$("msize").value;$("mem-t").textContent="";const bs=[...new Set(D.mem.filter(d=>d.size===size).map(d=>d.bad))].sort((a,b)=>a-b);table("mem-t",["Switched on",...OBS.map(o=>o[3].split(":")[0])],bs.map(b=>[pc(100*b,0),...OBS.map(o=>{const q=series(o[0],o[1],size).find(d=>Math.abs(d.bad-b)<1e-6);return q?pc(100*q.lost):""})]),[0,1,2,3,4,5])}
+$("msize").addEventListener("change",()=>{draw.forEach(f=>f());memTable()});memTable();
+
+// edge
+plot("edge",(p,w)=>{const Lf=44,Rr=24,H=306,T=30,Bt=H-46,s=frame(p,w,H),ks=[1,16,32,64,128,256,640],x=k=>lin(0,Math.log2(640),Lf+18,w-Rr)(Math.log2(k)),y=lin(0,60,Bt,T);
+  for(const t of [0,20,40,60]){el("line",{x1:Lf,x2:w-Rr,y1:y(t),y2:y(t),stroke:t?"var(--grid)":"var(--axis)"},s);el("text",{x:Lf-8,y:y(t)+4,"text-anchor":"end",class:"tick"},s,t+"%")}
+  for(const k of ks)el("text",{x:x(k),y:Bt+18,"text-anchor":"middle",class:"tick"},s,k);el("text",{x:w-Rr,y:Bt+38,"text-anchor":"end"},s,"rounds kept in the diary");el("text",{x:0,y:10},s,"parts with their switch on, at the edge");
+  el("line",{x1:Lf,x2:w-Rr,y1:y(50),y2:y(50),stroke:"var(--ink2)","stroke-width":1.5,"stroke-dasharray":"6 4"},s);el("text",{x:Lf+6,y:y(50)-7},s,"50%, the most any quantum memory can lose");el("line",{x1:Lf,x2:w-Rr,y1:y(21.9),y2:y(21.9),stroke:"var(--ink2)","stroke-width":1.5,"stroke-dasharray":"6 4"},s);el("text",{x:w-Rr,y:y(21.9)+17,"text-anchor":"end"},s,w<520?"22%, the best from one round":"22%, the best that any repair can do from one round alone");
+  const d=D.edges.filter(e=>e.observer==="deaf"||e.observer==="diary").filter(e=>e.edge!=null);el("path",{d:"M"+d.map(e=>`${x(e.rounds).toFixed(1)} ${y(100*e.edge).toFixed(1)}`).join("L"),fill:"none",stroke:"var(--blue)","stroke-width":2,"stroke-linejoin":"round"},s);
+  d.forEach((e,i)=>{const g=el("g",{},s),X=x(e.rounds),Y=y(100*e.edge);el("line",{x1:X,x2:X,y1:y(100*(e.edge-e.error)),y2:y(100*(e.edge+e.error)),stroke:"var(--blue)","stroke-width":1.5},g);el("circle",{cx:X,cy:Y,r:7,fill:"var(--surface)"},g);el("circle",{cx:X,cy:Y,r:5,fill:"var(--blue)"},g);el("circle",{cx:X,cy:Y,r:15,fill:"transparent",class:"hit"},g);
+    hover(g,`Edge at ${pc(100*e.edge)}`,[e.observer==="deaf"?"no diary, this round only":`a diary of ${e.rounds} rounds`,`give or take ${(100*e.error).toFixed(1)}`]);
+    if(i<2)el("text",{x:X+(i?12:0),y:Y+(i?16:-12),"text-anchor":i?"start":"middle",class:"strong"},s,pc(100*e.edge,0))})});
+table("edge-t",["Observer","Rounds kept","Edge"],D.edges.map(e=>[e.observer==="misled"?"told, but 1 word in 20 is wrong":e.observer,e.rounds,e.edge==null?"not found":`${(100*e.edge).toFixed(1)}% ± ${(100*e.error).toFixed(1)}`]),[1,2]);
+
+let last=0;const all=()=>draw.forEach(f=>f());all();new ResizeObserver(()=>{const w=document.querySelector("main").clientWidth;if(w!==last){last=w;all()}}).observe(document.querySelector("main"));
+addEventListener("scroll",hide,{passive:true});
+</script>
+</body>
+</html>

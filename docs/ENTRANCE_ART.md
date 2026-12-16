@@ -25,3 +25,10 @@ diagram or evidence for any claim.
 The site keeps all actual wording in HTML, so it stays legible and accessible at different
 screen sizes. The image's alternative text describes its concept without treating it as a
 mathematical result.
+
+## A lighter copy
+
+`site/observer-hero.webp` is the same picture in a lighter format, made from `site/observer-hero.png` for the release of
+17 December 2026. Nothing was cut or added. The entrance, `site/index.html`, shows this copy, and the PNG where a browser
+does not know the format. In the dark it shows the same picture with light and dark exchanged and the colours kept. The
+page does that itself, so there is no second artwork.
