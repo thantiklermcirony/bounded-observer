@@ -48,7 +48,7 @@ This step uses only the second half of I1, that every splitting can be produced 
 
 *It is a cone isomorphism.* Every interior state is $\sum_it_i\hat x_i=\hat\eta(n\sum_it_ix_i)$ with $t_i\ge0$. Interior states span $A$, and $`\dim A^*=\dim A`$, so $\hat\eta$ is invertible. Its inverse maps interior states into $`A_+^*`$ and, because $`A_+^*`$ is closed, maps all of $A_+$ into it.
 
-*$\hat\eta(u)$ is interior.* Suppose a nonzero $`y\in A_+^*`$ had $y(\hat\eta(u))=0$. Every $`b\in A_+^*`$ satisfies $b\le\lambda u$ for some $\lambda>0$, so $0\le y(\hat\eta(b))\le\lambda y(\hat\eta(u))=0$. Then $y$ vanishes on $`\hat\eta(A_+^*)=A_+`$, forcing $y=0$.
+*$`\hat\eta(u)`$ is interior.* Suppose a nonzero $`y\in A_+^*`$ had $y(\hat\eta(u))=0$. Every $`b\in A_+^*`$ satisfies $b\le\lambda u$ for some $\lambda>0$, so $0\le y(\hat\eta(b))\le\lambda y(\hat\eta(u))=0$. Then $y$ vanishes on $`\hat\eta(A_+^*)=A_+`$, forcing $y=0$.
 
 *Every reading is a combination of one sharp reading.* Take any $`a\in A^*`$. For large $c$, $\hat\eta(a+cu)$ is interior, so by I2 it equals $\sum_is_i\hat x_i=\hat\eta(n\sum_is_ix_i)$ for some sharp reading. Since $\hat\eta$ is one-to-one, $a+cu=n\sum_is_ix_i$. With $\sum_ix_i=u$ and $r_i=ns_i-c$, this gives $a=\sum_ir_ix_i$.
 

@@ -51,9 +51,7 @@ The One Law is a **candidate** theory of everything, in form. It is not a confir
 
 Things to do are joined one after the other, and each has an echo: a monoid with an involution, written $`a^{*}`$. $`W`$ gives every loop a complex number. Journey $`i`$ sends traveller $`t`$ along $`a_i(t)`$, exchanges the places by the permutation $`\sigma_i`$, and carries the complex number $`c_i`$. For every size of crowd and every such mixture of journeys, the law says
 
-```math
-\sum_{i,j}\overline{c_i}\,c_j\;W_{\sigma_j\sigma_i^{-1}}\bigl(a_i^{*}a_j\bigr)\;\ge\;0,
-```
+$`\displaystyle \sum_{i,j}\overline{c_i}\,c_j\;W_{\sigma_j\sigma_i^{-1}}\bigl(a_i^{*}a_j\bigr)\;\ge\;0,`$
 
 where $`W_\pi`$ multiplies the values of the loops into which the permutation $`\pi`$ joins the trips. With one traveller it says $`W(a^{*}a)\ge 0`$ for every mixture $`a`$, and that much holds for a part too. Only a whole passes for crowds of every size.
 

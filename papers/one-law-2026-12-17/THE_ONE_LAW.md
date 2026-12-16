@@ -135,13 +135,13 @@ Two travellers catch most of what one traveller misses, and three catch the rest
 
 ## 5. Where you stand: an arrow and a clock
 
-**Theorem 2 [Lean]** (`the_part`). *Let the things that you can do be added as well as joined, and let your room be finite. Of the law, ask only this much: one traveller goes out and comes back, and that leaves more than nothing, unless nothing was done. Then you are a quantum record in a state. And there is exactly one way $\sigma$ to carry a thing round the loop, from before to after:*
+**Theorem 2 [Lean]** (`the_part`). *Let the things that you can do be added as well as joined, and let your room be finite. Of the law, ask only this much: one traveller goes out and comes back, and that leaves more than nothing, unless nothing was done. Then you are a quantum record in a state. And there is exactly one way $`\sigma`$ to carry a thing round the loop, from before to after:*
 
 ```math
 W(ab)=W\bigl(b\,\sigma(a)\bigr).
 ```
 
-*This twist changes nothing that can be told of one thing alone. It never turns anything, it only stretches. A film run backwards shows it reversed. You could do it yourself, with something in your own reach, call it $\rho$: put the thing between $\rho$ and $\rho$ undone. Whoever weighs the same things differently has the same twist, up to a change of this kind that they could make themselves. And the twist is gone exactly if loops have no start, which is so if nothing was cut off, or if order never matters.*
+*This twist changes nothing that can be told of one thing alone. It never turns anything, it only stretches. A film run backwards shows it reversed. You could do it yourself, with something in your own reach, call it $`\rho`$: put the thing between $`\rho`$ and $`\rho`$ undone. Whoever weighs the same things differently has the same twist, up to a change of this kind that they could make themselves. And the twist is gone exactly if loops have no start, which is so if nothing was cut off, or if order never matters.*
 
 Take two things that you weigh by $p$ and $q$. Let $E=\log(p/q)$ be the evidence for one against the other. The twist has two halves **[Lean]** (`one_number_two_laws`, `part_has_a_clock`):
 
@@ -172,7 +172,7 @@ Let every thing of some kind say something about things of its own kind. Whateve
 
 So the law for one traveller and the law for crowds are one law, seen from a part and reckoned for the whole. And this is what is left of rule 4. Mathematics always supplies a rest, by the textbook construction of [Gelfand, Naimark and Segal](https://en.wikipedia.org/wiki/Gelfand%E2%80%93Naimark%E2%80%93Segal_construction). The bet is that nature does too.
 
-**Theorem 4 [Lean]** (`the_cut`). *A whole $\psi$ is cut in two, and neither side rules anything out. What this side can tell is weighed by $`\rho=\psi\psi^{*}`$, and what the other can tell by $`\psi^{*}\psi`$.*
+**Theorem 4 [Lean]** (`the_cut`). *A whole $`\psi`$ is cut in two, and neither side rules anything out. What this side can tell is weighed by $`\rho=\psi\psi^{*}`$, and what the other can tell by $`\psi^{*}\psi`$.*
 
 - *The two sides are unsure to the same degree.*
 - *Each side has a twist. Twist both, and nothing in the whole has changed.*
@@ -187,7 +187,7 @@ If a side does rule something out, leave that out first. What remains is such a 
 
 If the whole has no clock, why does anything ever happen? As we read it, because time lies between the two sides.
 
-**Theorem 5 [Lean]** (`time_is_between`). *Cut a whole as in Theorem 4, and name the things so that the two sides match. Let the clock of this side run for $s$ and the clock of the other side for $t$. What the two sides leave together depends only on $s-t$. So if both run equally long, nothing in the whole shows it. If only one runs, neither side alone can see it (`part_has_a_clock`). It shows once the two compare what they read, unless that clock changes nothing at all.*
+**Theorem 5 [Lean]** (`time_is_between`). *Cut a whole as in Theorem 4, and name the things so that the two sides match. Let the clock of this side run for $`s`$ and the clock of the other side for $`t`$. What the two sides leave together depends only on $`s-t`$. So if both run equally long, nothing in the whole shows it. If only one runs, neither side alone can see it (`part_has_a_clock`). It shows once the two compare what they read, unless that clock changes nothing at all.*
 
 > **The whole stands still. When its sides compare, each sees the other go.**
 
@@ -197,12 +197,12 @@ Matching names always exist **[P]**. The idea is [Page and Wootters's, 1983](htt
 
 Nobody has seen it, and nobody will. But its form can be reckoned.
 
-**Theorem 6 [Lean]** (`the_whole`). *Let the law hold for crowds of every size. Then there is a whole number $n$ such that:*
+**Theorem 6 [Lean]** (`the_whole`). *Let the law hold for crowds of every size. Then there is a whole number $`n`$ such that:*
 
-- *something is carried: one matrix of size $n$ for each loop, unique up to names, and nothing else can be told;*
-- *staying put leaves $n$, and the share of every yes-or-no question is a whole number, at most $n$;*
+- *something is carried: one matrix of size $`n`$ for each loop, unique up to names, and nothing else can be told;*
+- *staying put leaves $`n`$, and the share of every yes-or-no question is a whole number, at most $`n`$;*
 - *loops have no starting point, and backwards is the mirror image of forwards;*
-- *anything that is undone by its echo is a chord: done $k$ times, it leaves a sum of pure turns, its notes, each counted a whole number of times;*
+- *anything that is undone by its echo is a chord: done $`k`$ times, it leaves a sum of pure turns, its notes, each counted a whole number of times;*
 - *it comes back, as closely as you like and as late as you like, and it stretches nothing.*
 
 So a whole has no beginning, no end, no arrow and no clock. Its chords have finitely many notes, and no note fades, however often a chord is repeated. A part and its rest together hold one smallest record (Theorem 3), so no record could say more about them. Only a question that quarrels with that record (see below) is still open. And only a cut makes news. Students of gravity have met something alike. A closed universe, taken as a whole, seems to have a single state, and only with an observer inside is there more to tell ([Harlow and others](https://arxiv.org/abs/2501.02359), [Abdalla and others](https://arxiv.org/abs/2501.02632), both 2025).
@@ -213,7 +213,7 @@ One premise goes in besides the law: some questions, like the direction of a pol
 
 **Theorem 7 [Lean]** (`little_turns_quarrel`). *Let the law hold. Two yes-or-no questions have the same share, and their overlap falls short of it by less than one. Then they are one and the same question, or they quarrel: it matters which is asked first.*
 
-**The meter for a quarrel [Lean]** (`quarrel_meter`). *Let the law hold. Ask a yes-or-no question $e$, then another, $f$, and then both once more. That never leaves more than asking both once. It leaves just as much exactly if the two get along.* What goes missing is chance: after a yes to the first, the second was neither sure nor excluded.
+**The meter for a quarrel [Lean]** (`quarrel_meter`). *Let the law hold. Ask a yes-or-no question $`e`$, then another, $`f`$, and then both once more. That never leaves more than asking both once. It leaves just as much exactly if the two get along.* What goes missing is chance: after a yes to the first, the second was neither sure nor excluded.
 
 Anyone can read this meter with three pairs of polarising sunglasses. [Two crossed filters let no light through](https://lecdem.physics.umd.edu/m/m7/1164-m7-07.html). Put a third between them, and light comes through. The share that does is $W(ef)-W(efef)$, exactly what the meter reads. If the middle filter passes the share $t$ of what reaches it, this is $`t\,(1-t)`$. Books write $t=\cos^2\theta$ for a turn by the angle $\theta$. At 45 degrees $t$ is one half, and that makes one quarter of what the first filter lets pass.
 
@@ -258,7 +258,7 @@ Asking which assumption buys which piece of the usual picture is an old way to w
 
 **One clock.** *Theorem 9 [Lean]. Two sides are weighed together, and the pair rules nothing out. So the pair has one twist. It leaves this side to itself exactly if it is this side's own twist, and exactly if the two sides share nothing at all.* So wherever anything is shared, your clock and the clock of the pair come apart. By how much? The two clocks of the sides, taken together, read on average more than the clock of the pair, and what they read too much is exactly what the two share **[P]**. An inner clock that is the same for all, and ticks for itself, is what is left when nobody has anything to do with anybody. That the inner clock is time itself is the bet of section 5 **[H]**. The theorem is a small case of [Takesaki's, 1972](https://doi.org/10.1016/0022-1236%2872%2990004-3). For finite rooms [Giorgetti and others](https://arxiv.org/abs/2112.03129) have carried it further.
 
-**Flat.** Let steps told by one number add by a law with a $k$ in it, $(a+b)/(1+kab)$. With $k=0$, what you read is what adds, and that is what *flat* means here. *Theorem 10 [Lean]. Check any finite list of sums, as sharply as you like. There is always a $k$ a little above zero, and one a little below, that passes every check. But if $k$ is not zero, one sum of two steps that do not undo each other is enough to show it.* So *the world is flat* is a peculiar kind of statement. It may be refuted on any day and confirmed on none. Nor is flat a road of its own. It is the edge between steps whose road settles and steps whose road goes round **[Lean]** (`flat_road_is_an_edge`).
+**Flat.** Let steps told by one number add by a law with a $k$ in it, $(a+b)/(1+kab)$. With $k=0$, what you read is what adds, and that is what *flat* means here. *Theorem 10 [Lean]. Check any finite list of sums, as sharply as you like. There is always a $`k`$ a little above zero, and one a little below, that passes every check. But if $`k`$ is not zero, one sum of two steps that do not undo each other is enough to show it.* So *the world is flat* is a peculiar kind of statement. It may be refuted on any day and confirmed on none. Nor is flat a road of its own. It is the edge between steps whose road settles and steps whose road goes round **[Lean]** (`flat_road_is_an_edge`).
 
 It has happened. Speeds were taken to add flatly, and every check had agreed. No wonder: two equal speeds $v$ miss the flat sum by the share $v^2$, if light's speed is 1. So flat passes every check that is no sharper than that **[P]**. Two trains at 100 metres a second, checked to a millimetre a second, let every $k$ from minus to plus 45 million pass. Then, in 1851, [Fizeau added the speed of light in water to the speed of the water](https://en.wikipedia.org/wiki/Fizeau_experiment), and the sum came out too small. In 1886 [Michelson and Morley](https://en.wikisource.org/wiki/Influence_of_Motion_of_the_Medium_on_the_Velocity_of_Light) found that moving water passes on only $0.434\pm0.02$ of its speed to the light in it. That makes $k=1.01\pm0.04$ **[D]**. Flat would be 0. In 1907 Laue saw that it is simply how speeds add.
 
@@ -284,7 +284,7 @@ If the view from outside is only a special case, why does everybody start there?
 | Each thing were in one way only | To whoever looks at things that leave marks all the time, none too faint (`many_marks_leave_nothing`) | Take a grain of dust, a sixtieth of a millimetre wide, and two places one grain's width apart. The faint glow of the whole sky is enough to tell them apart [within about a second](https://arxiv.org/abs/2204.09755) **[D]** |
 | Someone could see it all | To whoever looks at a box on a table | For the box it is right. Whoever looks at it is not in it |
 
-**What is told elsewhere is missing here [Lean]** (`told_elsewhere_missing_here`). *A thing may be in two ways, and somewhere else a mark is left. Let $D$ say how much better than blind one can guess from the mark which way it was. Let $V$ say how much of both ways together can still be seen here. Then $D^2+V^2\le1$.* So when a thing stops being in two ways at once, nothing need have been destroyed. It has been told. If the rest is there, that is all **[H]**. Where light, air and floor keep telling where a chair stands, nobody will ever see it in two places. Which place it is, none of this says. That is content.
+**What is told elsewhere is missing here [Lean]** (`told_elsewhere_missing_here`). *A thing may be in two ways, and somewhere else a mark is left. Let $`D`$ say how much better than blind one can guess from the mark which way it was. Let $`V`$ say how much of both ways together can still be seen here. Then $`D^2+V^2\le1`$.* So when a thing stops being in two ways at once, nothing need have been destroyed. It has been told. If the rest is there, that is all **[H]**. Where light, air and floor keep telling where a chair stands, nobody will ever see it in two places. Which place it is, none of this says. That is content.
 
 **What many have noted is a fact.** A question whose answer is noted elsewhere can be asked here, and nothing here is disturbed **[P]**. If each note has a place of its own, all such questions get along, in any order, and together they are one list **[Lean]** (`written_down_is_a_list`). This needs no outside. It needs a rest that takes note. That the surroundings make things look settled is [Zeh's and Zurek's](https://arxiv.org/abs/2204.09755) insight, and that facts with many records make one list is [Riedel's, of 2017](https://arxiv.org/abs/1608.05377).
 
@@ -436,7 +436,7 @@ If small loops leave something, the edge of a small ball is not what it would be
 
 - *Compare balls whose echoes are back within the same time. Their edges differ by one number, and it is the same for everyone, however they move.*
 - *Compare balls with the same room inside. Their edges differ by a whole table, Einstein's, as each mover sees it. By which rule the balls were drawn does not matter.*
-- *Charge a ball of radius $l$ the price $c/l$ for each unit of its room. The rule by which it was drawn does not matter exactly if $c=2$. And draw the balls by echoes: what goes in comes out, in every world, exactly if $c=2$.*
+- *Charge a ball of radius $`l`$ the price $`c/l`$ for each unit of its room. The rule by which it was drawn does not matter exactly if $`c=2`$. And draw the balls by echoes: what goes in comes out, in every world, exactly if $`c=2`$.*
 
 The first comparison cannot say what anybody holds. Whoever moves past a star finds more in it than someone at rest, and the number is the same for both. The second comparison can. And the third point says why it has to be the second. Nobody can say by which rule a ball ought to be drawn, and an account that leaks is no account. These two demands seem to have nothing to do with each other.
 
@@ -452,7 +452,7 @@ Books find a number in the clock of every edge, $2\pi$. Many get it by turning t
 
 Carry a thing once round the loop, and it comes back stretched (section 5). Carry it half way round, and it has arrived on the other side of the cut. Every finite cut as in Theorem 4 does this **[Lean]** (`half_a_round_swaps`). Now take steps along a ray of light. They turn whatever they move, and always the same way round. And a step that leads inward for this side leads outward for the other. So half way round the loop a step has to become its opposite, and once round it is itself again.
 
-**Theorem 16 [Lean]** (`inward_iff_two_pi`, `there_is_such_a_cut`). *Take a cut, and a mirror that shows each side as the other and every step along a ray of light as its opposite. This side holds exactly what half a round of the clock turns into its own mirror image. The steps turn one way only, and what is done on this side is enough to build everything. Then steps lead inward exactly if in a time $t$ the clock of the cut draws every step in by $e^{-2\pi t}$. And there is such a cut, with steps that do something.*
+**Theorem 16 [Lean]** (`inward_iff_two_pi`, `there_is_such_a_cut`). *Take a cut, and a mirror that shows each side as the other and every step along a ray of light as its opposite. This side holds exactly what half a round of the clock turns into its own mirror image. The steps turn one way only, and what is done on this side is enough to build everything. Then steps lead inward exactly if in a time $`t`$ the clock of the cut draws every step in by $`e^{-2\pi t}`$. And there is such a cut, with steps that do something.*
 
 > **Half way round the loop, inward has become outward. That is the $2\pi$.**
 
@@ -479,7 +479,7 @@ Four more things need not be put in.
 
 Three more things belong here. The first two come with the same bets, by theorems of others, on paper **[P]**. Only the sign of a full turn has been checked here by machine. The third is a way to describe forces, and no theorem.
 
-- **Every kind has an opposite.** Half way round the loop a thing arrives on the other side as its own mirror image, and every charge on it is turned over. So for every kind of thing there is another, equally heavy and with the opposite charge. A proton and its opposite have charges of the same size for their mass, to [16 parts in $10^{12}$](https://www.nature.com/articles/s41586-021-04203-w).
+- **Every kind has an opposite.** Half way round the loop a thing arrives on the other side as its own mirror image, and every charge on it is turned over. So for every kind of thing there is another, equally heavy and with the opposite charge. A proton and its opposite have charges of the same size for their mass, to [16 parts in 10¹²](https://www.nature.com/articles/s41586-021-04203-w).
 - **Matter takes up room.** Exchanging two alike things leaves what one full turn leaves in one of them. A smallest record comes back from a full turn as its own negative. So exchanging two of these leaves a minus sign, and no two of them can be in one and the same state. Electrons are of this kind. That is why the floor holds.
 - **A force is what a small loop leaves in a name.** Some differences show only between places and never at one. So every place may name them as it likes. Carry a thing round a small loop, and its name may come back changed. No choice of names can hide that, and books call it a force. The thought is Weyl's, of 1929. Where a small loop leaves a turn, it is gravity. Which names there are, and so which other forces, is content.
 
@@ -487,7 +487,7 @@ The first two were shown by [Guido and Longo in 1995](https://arxiv.org/abs/func
 
 ### Why doubt sits on the edge
 
-You have two rulers. One counts how unsure you are about what lies behind an edge. The other measures the edge link by link, by echoes. *In a whole, where both sides of every cut are equally unsure, they agree about every region, $\eta$ to one, exactly if sharing adds and any two places share $2\eta$ for each unit that echoes find between them* **[Lean]** (`two_rulers_agree_iff`). That links are of one kind in this way used to be a bet of its own. Most of it follows from the second sentence.
+You have two rulers. One counts how unsure you are about what lies behind an edge. The other measures the edge link by link, by echoes. *In a whole, where both sides of every cut are equally unsure, they agree about every region, $`\eta`$ to one, exactly if sharing adds and any two places share $`2\eta`$ for each unit that echoes find between them* **[Lean]** (`two_rulers_agree_iff`). That links are of one kind in this way used to be a bet of its own. Most of it follows from the second sentence.
 
 **Theorem 17 [Lean]** (`doubt_sits_on_the_edge`). *A stretch is told by how far it reaches along the two rays of light. Let the doubt about it be a number, never below nothing. Let it be the same for everyone who moves. And let two stretches that overlap make at least as unsure as what they have in common and what they span, taken together. Then the doubt does not depend on how long the stretch is. It can only sit at its two ends.*
 
@@ -505,7 +505,7 @@ What a link is, none of this says. It is not a smallest record that its two ends
 
 **What comes in is paid for.** *Bring a little content into a ball, and keep its room. Let the weights inside and the doubt at the edge change in proportion to the content. Then two things say the same. Before it came in, the doubt inside and at the edge, taken together, was at a peak, so a little more or less content could not raise it. And to first order, content adds to the doubt inside what it takes from the doubt at the edge* **[Lean]** (`empty_iff_balance`). One half of this is that nothing slopes at a peak. The other half is the bound of section 5: doubt never grows by more than the clock's reading does. So whoever says that an empty ball cannot be packed tighter has said that the account balances, and nobody has to keep one.
 
-**Theorem 18, gravity from steps [Lean], conditional** (`at_rest_iff`, `gravity_from_steps`). *Compare balls with the same room, as in Theorem 15, and let their clocks run as found above. At a place, let $K$ tell what small loops leave and $T$ what these clocks read. Two rulers can agree there, and empty balls can be as unsure as their room allows, for everyone who moves, exactly if*
+**Theorem 18, gravity from steps [Lean], conditional** (`at_rest_iff`, `gravity_from_steps`). *Compare balls with the same room, as in Theorem 15, and let their clocks run as found above. At a place, let $`K`$ tell what small loops leave and $`T`$ what these clocks read. Two rulers can agree there, and empty balls can be as unsure as their room allows, for everyone who moves, exactly if*
 
 ```math
 K_{bd}-\tfrac12\,K\,g_{bd}=8\pi G\,T_{bd},\qquad G=\frac1{4\eta}.
@@ -537,7 +537,7 @@ The path is [Jacobson's](https://arxiv.org/abs/1505.04753). He compares balls wi
 
 Take any step that mixes two things, always by the same factors, and loses nothing, so that one can reckon back to what was there before. Take it again and again. Where can it lead?
 
-**Theorem 19 [Lean]** (`every_road`, `same_road_iff`). *Write the factors as a table with the rows $a,b$ and $c,d$. One number, $N=\mathrm{tr}^2/\det=(a+d)^2/(ad-bc)$, decides what kind of road follows, up to size and for all times. Above 4 the road settles. At 4 it walks on at a steady pace, or stands still. Between 0 and 4 it turns. At 0 it trades places. Below 0 it hops from side to side and settles. Underneath, every step multiplies by two numbers. Two steps have the same ratio of these, read forwards or backwards, exactly if they have the same $N$.* No unit, no scale and no resting level is needed. Four readings of the ratio of the two things, one step apart, give the number, if they change at all **[Lean]** (`four_shadows`).
+**Theorem 19 [Lean]** (`every_road`, `same_road_iff`). *Write the factors as a table with the rows $`a,b`$ and $`c,d`$. One number, $`N=\mathrm{tr}^2/\det=(a+d)^2/(ad-bc)`$, decides what kind of road follows, up to size and for all times. Above 4 the road settles. At 4 it walks on at a steady pace, or stands still. Between 0 and 4 it turns. At 0 it trades places. Below 0 it hops from side to side and settles. Underneath, every step multiplies by two numbers. Two steps have the same ratio of these, read forwards or backwards, exactly if they have the same $`N`$.* No unit, no scale and no resting level is needed. Four readings of the ratio of the two things, one step apart, give the number, if they change at all **[Lean]** (`four_shadows`).
 
 Write $N=4\cosh^2\frac{E+iT}2$. Then $E$ is the arrow and $T$ the turn of one step, and all roads fit on one half-strip. It is the textbook plane of trace and determinant with the unit taken out.
 
@@ -553,7 +553,7 @@ Write $N=4\cosh^2\frac{E+iT}2$. Then $E$ is the arrow and $T$ the turn of one st
 | Between, $`0<N<4`$ | It starts to go round | [Flour beetles](https://doi.org/10.1126/science.275.5298.389), whose numbers go from steady to circling |
 | The top, $N=0$ | It starts to alternate | [Heart muscle](https://doi.org/10.1103/PhysRevLett.99.058101), where beats become long, short, long, short |
 
-**The edge is no wall.** *Theorem 20 [Lean]* (`edge_is_no_wall`). *Let $d$ say how much is left before an edge at which a rest ends. Before the edge let the rate of return be $\sqrt d$, and beyond it let the road turn by $\sqrt{-d}$ with each step. Then the rate has no finite slope at the edge, and beyond it there is no rate, because there is nothing to return to. The number of the road is 4 at the edge and goes straight through, with slope 1.* Near enough, that is how a rest tips over **[P]**. So whoever watches the rate meets a wall. Whoever reads the loop can read on.
+**The edge is no wall.** *Theorem 20 [Lean]* (`edge_is_no_wall`). *Let $`d`$ say how much is left before an edge at which a rest ends. Before the edge let the rate of return be $`\sqrt d`$, and beyond it let the road turn by $`\sqrt{-d}`$ with each step. Then the rate has no finite slope at the edge, and beyond it there is no rate, because there is nothing to return to. The number of the road is 4 at the edge and goes straight through, with slope 1.* Near enough, that is how a rest tips over **[P]**. So whoever watches the rate meets a wall. Whoever reads the loop can read on.
 
 **Held against living water.** We locked six predictions about cyanobacteria under ever stronger light, with odds, and then opened [public data](https://doi.org/10.17026/dans-ztg-93aw). **None of the six passed.** Two failed outright. Four could not be judged by the locked rule, because the record stops as the fall begins. By their plain words three of these fail too, and one stays open. What sank us was our own story: that the light coming through the water tells how large the crowd in it is. Take a well-mixed crowd in pumped water. Let nothing hold it back but the light it shares, and let no cell earn less than nothing. After a thinning it comes back no faster than the pump thins it **[Lean]** (`no_return_faster_than_the_pump`). But in two vessels the dimming of the light came back 4.5 and 1.9 times as fast, and five to six times by a later reckoning (section 15). So something else moves as well, and faster. A second law, which knows nothing of water, light or cells and only follows the loop, did see the fall coming. It named the day to within a day, three and seven days ahead. But that day is our own estimate, less than a day past the end of the record. And we saw all this only after the verdict, with the list of thinnings put right by hand, so it is no pass.
 
@@ -756,10 +756,10 @@ We looked for facts that contradict the law or the bets of section 9. We found n
 | What the law or a bet says | What has been measured | How it stands |
 | --- | --- | --- |
 | Chances come from pairs of ways, and from nothing more | No three-way part [above 1 in 10,000](https://arxiv.org/abs/1508.03253) of the usual one | Fits |
-| Records out of each other's reach can agree beyond any fixed list, up to $2\sqrt2=2.8284$ | [$2.8276\pm0.0005$](https://arxiv.org/abs/1506.01865), if the photons that were caught stand for all. With the two sides truly [out of reach](https://arxiv.org/abs/1508.05949), in 2015: $2.42\pm0.20$. A fixed list allows at most 2 | Fits |
-| Alike travellers: never two electrons in one and the same state | At most [7 in $10^{42}$](https://dx.doi.org/10.3390/sym14050893) break the rule, or 9 in $10^{31}$ by a simpler model of how electrons meet atoms | Fits |
+| Records out of each other's reach can agree beyond any fixed list, up to $2\sqrt2=2.8284$ | [2.8276 ± 0.0005](https://arxiv.org/abs/1506.01865), if the photons that were caught stand for all. With the two sides truly [out of reach](https://arxiv.org/abs/1508.05949), in 2015: $2.42\pm0.20$. A fixed list allows at most 2 | Fits |
+| Alike travellers: never two electrons in one and the same state | At most [7 in 10⁴²](https://dx.doi.org/10.3390/sym14050893) break the rule, or 9 in $10^{31}$ by a simpler model of how electrons meet atoms | Fits |
 | A record of size two passes four numbers, and no more | Many quantum bits on real machines [seem to pass more](https://arxiv.org/abs/2404.06792). Of 48 that we looked at, on four machines, 25 do (`ONE_LOOP.md`, section 4) | Needs care. We read it as something larger that takes part, and not as a break of the law. For two machines we have a candidate (bet 12) |
-| On a thin sheet, sizes such as 1.618 are allowed, the square root of 2.618 | [1.60](https://arxiv.org/html/2404.00091v1) and [$1.65\pm0.14$](https://arxiv.org/html/2406.12820v2), on two quantum processors | Fits |
+| On a thin sheet, sizes such as 1.618 are allowed, the square root of 2.618 | [1.60](https://arxiv.org/html/2404.00091v1) and [1.65 ± 0.14](https://arxiv.org/html/2406.12820v2), on two quantum processors | Fits |
 | A round trip can leave half a turn | Send [neutrons](https://doi.org/10.1016/0375-9601%2875%2990798-7) two ways at once, with a magnet on one way. Their pattern [comes back](https://doi.org/10.1103/PhysRevLett.35.1053) only after two full turns | Fits, though [not everyone](https://arxiv.org/abs/1601.07053) reads it as a turn |
 | What is told elsewhere is missing here | [Hot molecules](https://arxiv.org/abs/quant-ph/0402146) whose own glow tells where they are lose their pattern, the hotter the more | Fits |
 | A finite whole comes back | In a gas of [thousands of atoms](https://arxiv.org/abs/1705.08231), held in a box built for it, one kind of order came back in part, twice | Fits |
@@ -774,9 +774,9 @@ We looked for facts that contradict the law or the bets of section 9. We found n
 | Nobody overtakes a message without mass | [Cosmic rays](https://arxiv.org/abs/hep-ph/9812418) of the highest energies arrive. If they are protons, light is not slower than they are by as much as 1 in $10^{23}$ | Fits |
 | Small loops leave little | Gravity keeps its law down to [52 micrometres](https://arxiv.org/abs/2002.11761) | Fits |
 | An edge that counts doubt does not shrink by itself | [Two black holes that merged](https://arxiv.org/abs/2509.08054): the one edge after is larger than the two before | Fits |
-| The law is the same for everyone who moves | Light: no difference between directions, down to [1 in $10^{18}$](https://www.nature.com/articles/ncomms9174) | Fits |
-| Content is paid for alike, whatever it is | Titanium and platinum fall alike to [a few in $10^{15}$](https://arxiv.org/abs/2209.15487v1) | Fits |
-| A trip round something heavy leaves a turn | [$6{,}601.8\pm18.3$](https://arxiv.org/abs/1105.3456) thousandths of an arcsecond a year. Expected: 6,606.1 | Fits |
+| The law is the same for everyone who moves | Light: no difference between directions, down to [1 in 10¹⁸](https://www.nature.com/articles/ncomms9174) | Fits |
+| Content is paid for alike, whatever it is | Titanium and platinum fall alike to [a few in 10¹⁵](https://arxiv.org/abs/2209.15487v1) | Fits |
+| A trip round something heavy leaves a turn | [6,601.8 ± 18.3](https://arxiv.org/abs/1105.3456) thousandths of an arcsecond a year. Expected: 6,606.1 | Fits |
 | The whole has no arrow | [B mesons](https://doi.org/10.1103/PHYSREVLETT.109.211801) are not the same run backwards | Fits, with care: see below |
 | Where a thing tips, the number is 4 | Yeast: $3.97\pm0.05$ at the edge. Our locked predictions of the edge and of the number failed (`patterns/YEAST.md`) | Fits, after the fact |
 | A well-mixed crowd, held back only by the light it shares, comes back no faster than the pump thins it | [Cyanobacteria](https://doi.org/10.17026/dans-ztg-93aw) in two vessels: the dimming of the light came back 4.5 and 1.9 times as fast by the locked test, and five to six times by a later reckoning (`patterns/CYANO.md`) | **Fails.** The light is not the crowd |

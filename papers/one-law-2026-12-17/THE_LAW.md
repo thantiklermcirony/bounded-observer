@@ -25,7 +25,7 @@ Loops that exchange $i$ and $-i$ need one addition, in section 4.
 
 ## 2. Closure [Lean]
 
-**Theorem 1.** Every $W$ obeying the three rules comes from one web of capacity-$n$ quantum records joined by unitary relays. That web is unique up to relabelling. Conversely, every such web gives a $W$ obeying the rules.
+**Theorem 1.** Every $W$ obeying the three rules comes from one web of capacity-$`n`$ quantum records joined by unitary relays. That web is unique up to relabelling. Conversely, every such web gives a $W$ obeying the rules.
 
 *Proof.* The converse is direct: $`W(g)=\mathrm{Tr}\,\rho(g)`$, and rule 3 is the trace over the antisymmetric part of $n+1$ copies of $\mathbb C^n$, which is zero.
 

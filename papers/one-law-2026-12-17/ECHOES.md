@@ -76,7 +76,7 @@ What is true is that a boost cannot be done to a record *with certainty*. Scaled
 
 ## 6. Closure with echoes [Lean]
 
-**Theorem 3.** Let $W$ be defined on all words in links and their echoes, starting and ending at one observer, and obey rules 1, 2 (with echoes) and 3. Then it comes from one web of capacity-$n$ quantum records joined by linear maps, with echo as conjugate transpose. The web is unique up to each observer's private frame.
+**Theorem 3.** Let $W$ be defined on all words in links and their echoes, starting and ending at one observer, and obey rules 1, 2 (with echoes) and 3. Then it comes from one web of capacity-$`n`$ quantum records joined by linear maps, with echo as conjugate transpose. The web is unique up to each observer's private frame.
 
 *Proof.* Extend $W$ linearly to sums of words, and set to zero every element $a$ with $`W(a^*a)=0`$. By rule 2 the result is an algebra with an echo operation and a positive faithful trace. Rule 3 makes it satisfy the trace identities of $n\times n$ matrices. By the theory of such algebras (Procesi), each finitely generated part is finite-dimensional, of dimension at most $n^2$, so the whole is too. A finite-dimensional algebra with a faithful positive trace of this kind is a sum of full matrix algebras. The argument of `THE_LAW.md`, $t(t-1)\cdots(t-n)=0$, then gives whole-number weights. Two representations with the same trace are unitarily equivalent. $\square$
 

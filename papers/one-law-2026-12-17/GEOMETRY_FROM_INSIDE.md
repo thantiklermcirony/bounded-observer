@@ -51,7 +51,7 @@ $$H=P_0\otimes X_AX_B+P_1\otimes X_AX_C+\tfrac12X_{\rm switch}.$$
 
 The law is fixed. Measure the strength of each link in the current state.
 
-| Moment | $A$–$B$ | $A$–$C$ |
+| Moment | $A$–$`B`$ | $A$–$`C`$ |
 | --- | ---: | ---: |
 | Start | 16.0 | 0.0 |
 | Later | 7.8 | 8.2 |
@@ -66,7 +66,7 @@ A classical gravitational field, even a changing or random one, commutes with ev
 
 > **Gravity is not classical. Two masses that interact only through gravity can become entangled.**
 
-**The size.** The premises do not give a number. Adding ordinary Newtonian gravity acting separately on each branch does. Take two masses of $10^{-14}$ kg, centred $450\ \mu$m apart, each in two places $250\ \mu$m apart, for $2.5$ s. The relative phase is $0.31$ radians and the ideal concurrence, a measure of entanglement from 0 to 1, is $0.16$. If the same geometry is recorded classically, it is zero. Real experiments must also beat noise and other forces, which these figures ignore.
+**The size.** The premises do not give a number. Adding ordinary Newtonian gravity acting separately on each branch does. Take two masses of $10^{-14}$ kg, centred $`450\ \mu`$m apart, each in two places $`250\ \mu`$m apart, for $2.5$ s. The relative phase is $0.31$ radians and the ideal concurrence, a measure of entanglement from 0 to 1, is $0.16$. If the same geometry is recorded classically, it is zero. Real experiments must also beat noise and other forces, which these figures ignore.
 
 **How it loses.** A clean experiment that should see this entanglement finds none. Or gravity is shown to cause the extra randomness that classical-gravity theories require ([Oppenheim](https://arxiv.org/abs/1811.03116)). Either result would break premise (a), (b) or (c), and with it this account of geometry.
 

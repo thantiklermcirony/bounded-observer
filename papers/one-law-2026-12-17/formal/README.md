@@ -126,7 +126,7 @@ To read, start with `InsideKernel/Skeleton.lean`. Then `Law.lean` (the law), `Tw
 | `joined_eq_signedSum` | The step-by-step form of rule 3 equals the usual signed sum over all ways of joining, for any values |
 | `rules_iff_quantum` | One observer's round trips obey rules 1 to 3 exactly when they are $n\times n$ quantum records, with the echo as conjugate transpose and the value as the trace |
 | `QuantumWeb.unique` | Those records are unique up to the observer's private frame |
-| `capacity_rule` | Any $n+1$ trips through a capacity-$n$ record obey rule 3 |
+| `capacity_rule` | Any $n+1$ trips through a capacity-$`n`$ record obey rule 3 |
 | `whole_number_weight` | A weight that obeys the capacity rule is a whole number |
 | `moving_observers_obey_the_rules` | Everything that a web of moving observers carries home is a trip in a web that obeys rules 1 to 3, with the smallest record at every place |
 | `ObserverWeb.there_and_back` | Observers of the smallest record find light cones and echoes, and what comes home obeys rules 1 to 3 |

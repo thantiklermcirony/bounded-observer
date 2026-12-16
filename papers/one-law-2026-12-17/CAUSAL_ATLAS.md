@@ -75,7 +75,7 @@ The draft and [`COMPOSITES.md`](COMPOSITES.md) reached the same theorem separate
 
 ### Growing charts [P, standard]
 
-Let one observer's charts grow without limit, each a matrix algebra inside the next. The normalized trace agrees at every stage, so it defines one trace on the whole. Completing with respect to it gives the hyperfinite type II$_1$ factor, which is unique (Murray and von Neumann).
+Let one observer's charts grow without limit, each a matrix algebra inside the next. The normalized trace agrees at every stage, so it defines one trace on the whole. Completing with respect to it gives the hyperfinite type II$`_1`$ factor, which is unique (Murray and von Neumann).
 
 In a finite chart the smallest record has weight $1/n$. In the limit, weights fill the whole interval from 0 to 1. The total stays finite, but there is no smallest piece. This is the kind of algebra, though not proved here to be the same one, that [Chandrasekaran, Longo, Penington and Witten](https://arxiv.org/abs/2206.10780) find for an observer in de Sitter space.
 
@@ -97,7 +97,7 @@ The third condition is a consistent choice of which product is $ab$ and which is
 | Rule 1, no starting point | A trace |
 | One simple chart | A factor |
 
-Together, for an infinite system with a finite trace, these give a type II$_1$ factor. What is not shown is that I1 to I4 *imply* facial homogeneity there. That step was proved only for finite charts.
+Together, for an infinite system with a finite trace, these give a type II$`_1`$ factor. What is not shown is that I1 to I4 *imply* facial homogeneity there. That step was proved only for finite charts.
 
 **A caution on I1.** The draft suggests that when a chart nearly fills its horizon, its mirror partner lies beyond the horizon [H]. The derivation of quantum theory uses that partner by steering it. A partner out of reach cannot be used that way. So near a horizon, the finite derivation needs a replacement, and the cone route above is a candidate.
 

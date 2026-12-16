@@ -55,7 +55,7 @@ Each web state also gives an ordinary Hilbert space with the charts acting on it
 
 **What this repairs.** The GHZ state and its classical mixture agree on every pair of qubits. Single-chart readings fix $37$ of the $64$ quantities. Relays fix all $64$, so they separate the two states although no one holds a three-qubit chart.
 
-**What it does not repair.** Agreement on overlaps still does not guarantee that a whole exists. Even a simple chain fails: records with $A$–$S$ maximally entangled and $S$–$B$ maximally entangled agree at $S$, but their fidelities can sum to at most $\tfrac32$, not $2$. A whole exists exactly when some positive $\omega$ extends the chart records. This is a condition to check, not a gift.
+**What it does not repair.** Agreement on overlaps still does not guarantee that a whole exists. Even a simple chain fails: records with $A$–$`S`$ maximally entangled and $S$–$`B`$ maximally entangled agree at $S$, but their fidelities can sum to at most $\tfrac32$, not $2$. A whole exists exactly when some positive $\omega$ extends the chart records. This is a condition to check, not a gift.
 
 **When order matters.** Some relays may be impossible because of causal order. Then only the span of the possible ones is fixed. Two web states that agree there cannot be told apart by anything that can be done, so no readable fact is missing. A single state $\omega$ for nature may then be more than the records support.
 
