@@ -1,0 +1,324 @@
+"""The tags in the head of each page, for search engines, link previews and language models.
+
+Pages written by hand get them from build_discovery.py. Pages written by a builder get them from that builder.
+All of them call put(), so there is one place to change and nothing fights.
+
+A tag that a page brings by its own hand is kept and never doubled. Only what is missing goes in, between two
+markers. Every date comes from a registry or from a dated release, never from the clock. Standard library only.
+"""
+import html
+import json
+import re
+from html.parser import HTMLParser
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+SITE = ROOT / "site"
+
+NAME = "The Bounded Observer"
+BASE = "https://thantiklermcirony.github.io/bounded-observer/"
+PROFILE = "https://github.com/thantiklermcirony"
+REPO = PROFILE + "/bounded-observer"
+PAGE_OF = REPO + "/blob/main/"
+FOLDER_OF = REPO + "/tree/main/"
+RAW = "https://raw.githubusercontent.com/thantiklermcirony/bounded-observer/main/"
+
+AUTHOR = "Daniel John Murray"
+ORCID = "https://orcid.org/0009-0005-1794-5945"
+MIT = "https://spdx.org/licenses/MIT"
+CC_BY = "https://creativecommons.org/licenses/by/4.0/"
+
+START, END = "<!-- discovery:start -->", "<!-- discovery:end -->"
+BLOCK = re.compile(re.escape(START) + ".*?" + re.escape(END) + r"\r?\n?", re.S)
+
+CARD = BASE + "card-one-law.png"
+CARD_WORDS = ("The One Law. Nothing is ever less than nothing, however many alike travellers go. The Bounded Observer. "
+              "Beside the words a face in profile, and inside it a river at dusk, lanterns and people on a path.")
+
+PROGRAMME = ("A research programme about what can be said from inside: what an observer with finite room can record, compare, "
+             "combine and find out. Each claim carries a mark that says whether it is proved, worked out, a bet or failed. "
+             "Failed claims stay visible.")
+MADE = ("The author set the questions, the framework and the direction. Claude, made by Anthropic, wrote and ran the Lean "
+        "proofs and the programs, drew the figures, searched the literature and drafted most of the text, in conversation "
+        "with the author. Other AI systems were used as critics. The author is responsible for what is claimed. Nobody "
+        "outside has reviewed it.")
+
+
+# ---------------------------------------------------------------- dates, without a clock
+
+DAY = r"20\d\d-\d\d-\d\d"
+MONTHS = "January February March April May June July August September October November December".split()
+
+
+def releases(prefix=""):
+    """The dated folders in papers/ whose names begin like this, the newest last."""
+    dated = [p for p in (ROOT / "papers").iterdir() if p.is_dir() and re.fullmatch(re.escape(prefix) + ".*-" + DAY, p.name)]
+    return sorted(dated, key=lambda p: (p.name[-10:], p.name))
+
+
+LAW = releases("one-law")[-1]           # the folder of the One Law release
+NEWEST = releases()[-1].name[-10:]      # nothing here is younger than the newest release
+
+
+def days_in(text):
+    """Each day that a text names, as 2026-12-17 or as 17 December 2026."""
+    days = set(re.findall(rf"\b{DAY}\b", text))
+    for d, month, y in re.findall(rf"\b(\d{{1,2}}) ({'|'.join(MONTHS)}) (20\d\d)\b", text):
+        days.add(f"{y}-{MONTHS.index(month) + 1:02}-{int(d):02}")
+    return days
+
+
+def newest_day(*texts):
+    """The newest day that the texts name, but none after the newest release. None if they name no day."""
+    return max((d for text in texts for d in days_in(text) if d <= NEWEST), default=None)
+
+
+def in_words(day):
+    """2026-12-17 as 17 December 2026."""
+    y, m, d = day.split("-")
+    return f"{int(d)} {MONTHS[int(m) - 1]} {y}"
+
+
+# What each page shows, and so when it last changed. A page that is not here gets no date.
+SHOWS = {
+    "index.html": ["registry/claims.json", "registry/branches.json"],
+    "project.html": ["registry/branches.json"],
+    "labs.html": ["registry/branches.json"],
+    "papers.html": ["registry/publications.json"],
+    "evidence.html": ["registry/atlas.csv"],
+}
+
+
+def changed(page):
+    """The day of the newest registry entry or release that the page shows, or None."""
+    if page in PAPERS:
+        return LAW.name[-10:]
+    return newest_day(*((ROOT / source).read_text(encoding="utf-8") for source in SHOWS.get(page, [])))
+
+
+# ---------------------------------------------------------------- what the pages are about
+
+# The pages that move. They are copies from the release and bring no description of their own. Each belongs to a paper:
+# "file" is its name in the release, and "read" its folder in site/read/, where build_reading.py makes a page of it.
+# A search result shows about 160 characters of a description, so the caveat has to stand within them.
+PAPERS = {
+    "one-law.html": {
+        "file": "THE_ONE_LAW", "read": "the-one-law",
+        "paper": "The One Law: a candidate theory of everything, in form, from inside",
+        "title": "The One Law: a candidate theory of everything, in form, from inside",
+        "description": "A candidate theory of everything, in form, not peer reviewed. One sentence about round trips holds "
+                       "exactly for finite quantum records, as Lean 4 has checked.",
+        "keywords": ["quantum foundations", "reconstruction of quantum theory", "finite-dimensional quantum mechanics",
+                     "positive-definite functions", "trace identities", "indistinguishable particles", "Born rule derivation",
+                     "Tomita-Takesaki modular theory", "thermal time", "arrow of time", "linearised gravity",
+                     "Einstein equation from entropy", "observer", "Lean 4", "machine-checked proof"],
+    },
+    "what-a-loop-leaves.html": {
+        "file": "WHAT_A_LOOP_LEAVES", "read": "what-a-loop-leaves",
+        "paper": "What a loop leaves over",
+        "title": "What a loop leaves over · " + NAME,
+        "description": "Go out, come back, compare. One number is left: its size is evidence, its angle is a turn. Tried on "
+                       "yeast, water and music, failures shown. Not peer reviewed.",
+        "keywords": ["arrow of time", "cross-ratio", "Moebius transformation", "trace-determinant plane", "tipping points",
+                     "critical slowing down", "early warning signals", "saddle-node bifurcation"],
+    },
+    "one-loop.html": {
+        "file": "ONE_LOOP", "read": "one-loop",
+        "paper": "One loop",
+        "title": "Is any run the first? · " + NAME,
+        "description": "Does each run of a quantum computer start fresh? Not on the first 21 qubits checked. Seven blind "
+                       "predictions: 3 failed, 2 passed, 2 untested. Not peer reviewed.",
+        "keywords": ["quantum processors", "memory between runs", "defects beside a qubit", "blind test"],
+    },
+}
+
+
+def person():
+    return {"@type": "Person", "@id": ORCID, "name": AUTHOR, "sameAs": [ORCID, PROFILE]}
+
+
+def file_at(address, kind):
+    return {"@type": "MediaObject", "encodingFormat": kind, "contentUrl": address}
+
+
+def paper(page):
+    """The paper that a moving page belongs to. Its home is its reading page, or GitHub as long as there is none."""
+    info, folder = PAPERS[page], LAW.relative_to(ROOT).as_posix()
+    text, pdf, read = f"{folder}/{info['file']}.md", info["file"] + ".pdf", f"read/{info['read']}/"
+    home = BASE + read if (SITE / read / "index.html").exists() else PAGE_OF + text
+    pdf = BASE + read + pdf if (SITE / read / pdf).exists() else RAW + f"{folder}/{pdf}"
+    return {
+        "@type": "ScholarlyArticle",
+        "@id": home,
+        "headline": info["paper"],
+        "author": person(),
+        "datePublished": LAW.name[-10:],
+        "creativeWorkStatus": "Working paper, not peer reviewed",
+        "creditText": MADE,
+        "license": CC_BY,
+        "copyrightNotice": "Text and figures CC BY 4.0. What is made from the data of others keeps their licence: "
+                           + PAGE_OF + folder + "/NOTICE.md",
+        "isAccessibleForFree": True,
+        "inLanguage": "en",
+        "keywords": info["keywords"],
+        "url": home,
+        "encoding": [file_at(pdf, "application/pdf"), file_at(RAW + text, "text/markdown")],
+    }
+
+
+def registry(name):
+    return json.loads((ROOT / "registry" / name).read_text(encoding="utf-8"))
+
+
+def special(page):
+    """What a page says about itself beyond the plain things."""
+    if page in PAPERS:
+        return {"mainEntity": paper(page)}
+    if page == "project.html":
+        return {"@type": "CollectionPage", "hasPart": [
+            {"@type": "CreativeWork", "name": b["title"], "abstract": b["question"], "url": PAGE_OF + b["landing"]}
+            for b in registry("branches.json")["branches"]]}
+    if page == "papers.html":
+        return {"@type": "CollectionPage", "hasPart": [
+            {"@type": "ScholarlyArticle", "headline": p["title"], "author": {"@type": "Person", "@id": ORCID, "name": AUTHOR},
+             "datePublished": p["submitted_on"], "creativeWorkStatus": "Working preprint, not peer reviewed", "license": CC_BY,
+             "url": p["ssrn_url"], "encoding": file_at(RAW + p["pdf_path"], "application/pdf")}
+            for p in registry("publications.json")["publications"]]}
+    if page == "evidence.html":
+        return {"@type": "CollectionPage", "mainEntity": {
+            "@type": "Dataset", "name": "The atlas of earlier claims", "creator": person(), "license": CC_BY, "isAccessibleForFree": True,
+            "description": "The earlier claims of The Bounded Observer, one row for each work: what is bounded, which chart applies, "
+                           "how the claim stands, what would move it, and the last result.",
+            "distribution": {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": RAW + "registry/atlas.csv"}}}
+    if page == "library.html":
+        return {"@type": "CollectionPage", "mainEntity": {
+            "@type": "Dataset", "name": "Inventory of earlier research, 13 September 2026", "creator": person(), "isAccessibleForFree": True,
+            "description": "Titles, identifiers, standing, tests and source links of the earlier manuscripts and predictions of the "
+                           "programme, as they were on 13 September 2026. The works themselves keep their own licences.",
+            "distribution": {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": BASE + "library-data.json"}}}
+    if page == "labs.html":
+        return {"@type": "CollectionPage"}
+    if page == "ida.html":
+        return {"mainEntity": {
+            "@type": "SoftwareSourceCode", "name": "IDA Live", "author": person(), "license": MIT, "programmingLanguage": "Python",
+            "codeRepository": FOLDER_OF + "apps/ida-live",
+            "description": "Research software for experiments on oneself. It is not a medical device, and what it shows has not been validated."}}
+    return {}
+
+
+# ---------------------------------------------------------------- the tags
+
+class Own(HTMLParser):
+    """The tags that a head brings by its own hand."""
+
+    def __init__(self, head):
+        super().__init__(convert_charrefs=True)
+        self.title, self.meta, self.canonical, self.data, self.inside = "", {}, None, False, None
+        self.feed(head)
+
+    def handle_starttag(self, tag, attrs):
+        a = {k: v or "" for k, v in attrs}
+        self.inside = tag
+        if tag == "meta":
+            self.meta[(a.get("property") or a.get("name") or "").lower()] = a.get("content", "")
+        elif tag == "link" and a.get("rel", "").lower() == "canonical":
+            self.canonical = a.get("href")
+        elif tag == "script" and a.get("type", "").lower() == "application/ld+json":
+            self.data = True
+
+    def handle_endtag(self, tag):
+        self.inside = None
+
+    def handle_data(self, data):
+        if self.inside == "title":
+            self.title += data
+
+
+def halves(text, page):
+    """The page without its block, in two parts: up to the end of the head, and the rest."""
+    bare = BLOCK.sub("", text)
+    end = re.search(r"</head\s*>", bare, re.I)
+    if START in bare or END in bare or not end:
+        raise SystemExit(f"{page}: there is no </head>, or one of the two markers has lost the other.")
+    return bare[:end.start()], bare[end.start():]
+
+
+def address(page):
+    """The address of a page, given as a path inside site/. An index page is named by its folder."""
+    return BASE + re.sub(r"(^|/)index\.html$", r"\1", page)
+
+
+def tags(page, head):
+    own, lines = Own(head), []
+
+    def meta(kind, key, value):
+        """Add the tag if the page has none of its own. Give back what holds."""
+        if key in own.meta:
+            return own.meta[key]
+        if value:
+            lines.append(f'<meta {kind}="{key}" content="{html.escape(value, quote=True)}">')
+        return value
+
+    info = PAPERS.get(page, {})
+    description = meta("name", "description", info.get("description"))
+    meta("name", "author", AUTHOR)
+    url = own.canonical or address(page)
+    if not own.canonical:
+        lines.append(f'<link rel="canonical" href="{url}">')
+    if page == "index.html":
+        lines.append(f'<link rel="alternate" type="text/plain" title="A guide for language models" href="{BASE}llms.txt">')
+
+    meta("property", "og:site_name", NAME)
+    meta("property", "og:type", "website")
+    meta("property", "og:locale", "en_GB")
+    meta("property", "og:url", url)
+    title = meta("property", "og:title", info.get("title") or own.title.strip())
+    short = meta("property", "og:description", description)
+    image = meta("property", "og:image", CARD)
+    words = None
+    if image == CARD:
+        meta("property", "og:image:width", "1200")
+        meta("property", "og:image:height", "630")
+        words = meta("property", "og:image:alt", CARD_WORDS)
+    meta("name", "twitter:card", "summary_large_image")
+    meta("name", "twitter:title", title)
+    meta("name", "twitter:description", short)
+    meta("name", "twitter:image", image)
+    meta("name", "twitter:image:alt", words)
+
+    if not own.data:
+        data = front(description) if page == "index.html" else {
+            "@type": "WebPage", "@id": url, "url": url, "name": title, "description": description, "inLanguage": "en",
+            "author": person(), "isPartOf": {"@type": "WebSite", "@id": BASE + "#website", "name": NAME, "url": BASE},
+            "dateModified": changed(page), **special(page)}
+        data = {"@context": "https://schema.org", **{key: value for key, value in data.items() if value}}
+        data = json.dumps(data, ensure_ascii=False, indent=1).replace("<", "\\u003c")
+        lines += ['<script type="application/ld+json">', data, "</script>"]
+    return "\n".join(lines)
+
+
+def front(description):
+    """The front page stands for the site, the programme and the person who founded it."""
+    main = paper("one-law.html")
+    return {"@graph": [
+        {"@type": "WebSite", "@id": BASE + "#website", "url": BASE, "name": NAME, "description": description, "inLanguage": "en",
+         "dateModified": changed("index.html"), "author": {"@id": ORCID}, "about": {"@id": BASE + "#project"}, "license": CC_BY},
+        {"@type": "ResearchProject", "@id": BASE + "#project", "name": NAME, "url": BASE, "description": PROGRAMME,
+         "founder": {"@id": ORCID}, "sameAs": [REPO],
+         "knowsAbout": ["quantum foundations", "reconstruction of quantum theory", "observer", "arrow of time", "emergent gravity",
+                        "tipping points", "critical slowing down", "formal verification", "Lean 4"],
+         "subjectOf": {key: main[key] for key in ("@type", "@id", "headline", "datePublished", "creativeWorkStatus", "url")}
+                      | {"author": {"@id": ORCID}}},
+        person() | {"givenName": "Daniel John", "familyName": "Murray", "jobTitle": "Independent Researcher",
+                    "workLocation": {"@type": "Place", "name": "Melbourne, Australia"},
+                    "identifier": {"@type": "PropertyValue", "propertyID": "ORCID", "value": ORCID.rsplit("/", 1)[1]}},
+    ]}
+
+
+def put(text, page):
+    """The page with its block of tags just before </head>. Doing it twice changes nothing."""
+    before, after = halves(text, page)
+    line = "\r\n" if "\r\n" in text else "\n"
+    if not before.endswith("\n"):
+        before += line
+    return before + f"{START}\n{tags(page, before)}\n{END}\n".replace("\n", line) + after
