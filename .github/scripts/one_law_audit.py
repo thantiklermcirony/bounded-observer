@@ -12,7 +12,9 @@ all of the following hold.
 1. No Lean source that the library's root file reaches through its imports contains `sorry`, `admit`
    or `native_decide`, or declares an axiom.
 2. The log has no line with an error, and no warning except the one known packaging advisory of Lake
-   (a note that Mathlib is built for the module system, which concerns no proof).
+   (a note that Mathlib is built for the module system, which concerns no proof) and the notes on style
+   in STYLE: an old name for a lemma, a tactic or an argument that is not needed. They say nothing about
+   whether a proof holds. They are counted and printed. Any other warning fails, `sorry` first of all.
 3. Every theorem and lemma that these sources declare is reported in the log, and no report lists an
    axiom outside Lean's three standard ones.
 
@@ -27,6 +29,11 @@ import sys
 ROOT_MODULE = "InsideKernel"
 ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 ADVISORY = "which is designed for use with the module system"
+STYLE = {
+    "an old name for a lemma": re.compile(r"has been deprecated"),
+    "an unused argument or variable": re.compile(r"This simp argument is unused|automatically included section variable\(s\) unused|is not explicitly referenced"),
+    "a shorter way to write a tactic": re.compile(r"Used `tac1 <;> tac2` where|Unused tactic linter:|Try this:"),
+}
 DECL = re.compile(r"^(?:@\[[^\]]*\]\s*)?(?:(?:protected|noncomputable|scoped|local)\s+)*(?:theorem|lemma)\s+([^\s:({\[]+)")
 PRIVATE = re.compile(r"^(?:@\[[^\]]*\]\s*)?(?:\w+\s+)*private\s+(?:\w+\s+)*(?:theorem|lemma)\s")
 NAMESPACE = re.compile(r"^\s*(?:noncomputable\s+)?namespace\s+(\S+)")
@@ -134,8 +141,10 @@ def cmd_audit(formal: pathlib.Path, log_path: pathlib.Path) -> int:
     if errors:
         problems.append(f"{len(errors)} error line(s), first: {errors[0][:200]}")
     warnings = [ln for ln in lines if re.search(r"(^\s*|: )warning[:(]", ln) and ADVISORY not in ln]
-    if warnings:
-        problems.append(f"{len(warnings)} warning(s), first: {warnings[0][:200]}")
+    style = {kind: [ln for ln in warnings if rx.search(ln) and "sorry" not in ln] for kind, rx in STYLE.items()}
+    other = [ln for ln in warnings if not any(ln in found for found in style.values())]
+    if other:
+        problems.append(f"{len(other)} warning(s) that are not about style, first: {other[0][:200]}")
 
     reports = {}
     pattern = re.compile(
@@ -159,6 +168,7 @@ def cmd_audit(formal: pathlib.Path, log_path: pathlib.Path) -> int:
     print(f"theorems declared             : {len(wanted)}")
     print(f"reports found in the log      : {len([n for n in wanted if n in reports])}")
     print(f"axioms used anywhere          : {used}")
+    print(f"notes on style               : {sum(map(len, style.values()))}", {kind: len(found) for kind, found in style.items()})
     out = log_path.with_name("one-law-theorems.json")
     out.write_text(json.dumps({"checked": checked, "passed": not problems}, indent=1), encoding="utf-8")
     if problems:
