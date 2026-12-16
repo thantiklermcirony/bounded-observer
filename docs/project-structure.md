@@ -81,6 +81,7 @@ A branch belongs to the programme when it exposes the [common contract](branch-c
 | Branch | Place in the programme |
 | --- | --- |
 | [Physical models and SIH](../branches/physics/README.md) | Geometry, composition, clocks, fields, matter, gravity and selection |
+| [The One Law](../branches/one-law/README.md) | A second road to the record model, told from inside a loop, and what it says about parts, clocks, gravity and minds |
 | [Adaptation and biology](../branches/adaptation/README.md) | Positive response models, growth, resources, recovery, hormesis, ecology and pharmacology |
 | [IDA](../branches/ida/README.md) | Measuring distinctions that could alter an intervention |
 | [Observatory cell flights](../branches/cell-flights/README.md) | Earlier held-out cellular-response experiments |
@@ -95,6 +96,8 @@ The [branch registry](../registry/branches.json) records the relationships and s
 ## One public entrance
 
 `bounded-observer` holds the current library, shared definitions, branch catalogue and public explanation. Component repositories hold independently maintained applications, large laboratory workflows and source histories. Their landing pages point here and name their roles.
+
+Two pages translate. [The dictionary](dictionary.md) puts the plain words of the papers beside the standard terms of each field, and says where each one is made exact. [Questions and answers](faq.md) gives short answers that can each be read alone.
 
 The six-gate walk remains a teaching route for state, action and composition. Its C1–C4 capstone is a frozen specialization, alongside the current record library. The historical atlas remains available with current correction pointers.
 
