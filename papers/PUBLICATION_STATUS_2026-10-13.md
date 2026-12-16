@@ -31,4 +31,6 @@ The text above stands as it was written on 13 October. Since then SSRN has finis
 - Ten are public: the capstone (7603080), papers 1 to 8 (7603118, 7603159, 7603162, 7603182, 7603198, 7603278, 7603300, 7603303) and the hormesis amendment (7603323).
 - The two proposed corrections (7603378 and 7603418) are marked as removed. Their text stays in this repository: [hormesis](library-2026-10-12/pdf/hormesis_corrigendum.pdf) and [deformed kinematics](library-2026-10-12/pdf/deformed_kinematics_correction.pdf). What they take back stays taken back.
 
+On the same day the author submitted [The One Law](one-law-2026-12-17/THE_ONE_LAW.pdf) to SSRN as [number 7833598](https://papers.ssrn.com/abstract=7833598). Its release folder was closed before that and still says *prepared and not submitted*. The other papers of that release have not been submitted.
+
 SSRN checks whether a submission is complete and fits its rules. That is not peer review.

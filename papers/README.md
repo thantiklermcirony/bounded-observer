@@ -30,7 +30,7 @@ The notices are author proposals; the hormesis proposal is not an issued journal
 
 ## The One Law, 17 December 2026
 
-A dated release of its own. It stands beside the October library and does not replace it. When this page was written it had not been submitted anywhere, and nobody outside had reviewed it.
+A dated release of its own. It stands beside the October library and does not replace it. The main paper was submitted to SSRN on 17 December 2026 as [number 7833598](https://papers.ssrn.com/abstract=7833598). The link opens once SSRN shows the paper. Nobody outside has reviewed the release.
 
 | Paper | Source | PDF | Pictures |
 | --- | --- | --- | --- |

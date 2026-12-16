@@ -115,7 +115,7 @@ More: [The One Law, section 16, the bets and what to run](../papers/one-law-2026
 
 ### Has the One Law been reviewed?
 
-No: nobody outside has reviewed the One Law, and the first thing a reviewer should check is whether its Lean statements say what the paper says they say. In December 2026 AI readers held its claims against the proofs, programs and sources, and a person with knowledge of the field still has to do the same. Ten of the twelve manuscripts of the programme's October library are public at SSRN, which is not peer review. One manuscript of the programme, on the rescue window, is in its second round of review at *Advances in Redox Research* (ARRES-D-26-00128). A guide for reviewers asks questions that can be answered in three lines.
+No: nobody outside has reviewed the One Law, and the first thing a reviewer should check is whether its Lean statements say what the paper says they say. In December 2026 AI readers held its claims against the proofs, programs and sources, and a person with knowledge of the field still has to do the same. The main paper was submitted to SSRN on 17 December 2026 as [number 7833598](https://papers.ssrn.com/abstract=7833598). Ten of the twelve manuscripts of the programme's October library are public there. SSRN is not peer review. One manuscript of the programme, on the rescue window, is in its second round of review at *Advances in Redox Research* (ARRES-D-26-00128). A guide for reviewers asks questions that can be answered in three lines.
 
 More: [the guide for reviewers](../papers/one-law-2026-12-17/REVIEWER_GUIDE.md) · [what comes next](../papers/one-law-2026-12-17/PROGRAMME_MAP.md#6-order-of-work) · [publication status](../papers/PUBLICATION_STATUS_2026-10-13.md)
 

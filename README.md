@@ -44,7 +44,7 @@ Nearly every piece is old, and [the paper](papers/one-law-2026-12-17/THE_ONE_LAW
 
 The One Law is a **candidate** theory of everything, in form. It is not a confirmed one. *In form* means that it cannot say which world this is. Where this account and ordinary quantum theory both speak, they say the same. So no result here favours one over the other.
 
-**[Read it online](https://thantiklermcirony.github.io/bounded-observer/read/the-one-law/)** · **[See it move](https://thantiklermcirony.github.io/bounded-observer/one-law.html)** · [PDF](papers/one-law-2026-12-17/THE_ONE_LAW.pdf) · [Proofs](papers/one-law-2026-12-17/formal/README.md)
+**[Read it online](https://thantiklermcirony.github.io/bounded-observer/read/the-one-law/)** · **[See it move](https://thantiklermcirony.github.io/bounded-observer/one-law.html)** · [PDF](papers/one-law-2026-12-17/THE_ONE_LAW.pdf) · [SSRN](https://papers.ssrn.com/abstract=7833598) · [Proofs](papers/one-law-2026-12-17/formal/README.md)
 
 <details>
 <summary>The law in symbols</summary>
