@@ -24,13 +24,23 @@ node --check site/inside-film-player.js
 python registry/legacy/validate_inventory.py
 python site/build_evidence.py
 python site/build_programme.py
+python .github/scripts/formulas.py --check
+python docs/link_theorems.py
+python site/build_reading.py
+python site/build_discovery.py
 git diff --check
 ```
 
 Commit generated `site/evidence.html` with its corresponding `registry/atlas.csv`
 edit. The branch and publication registries generate `site/project.html`,
 `site/papers.html` and the current work section of `site/labs.html`; commit those
-pages with their source changes. Regeneration must leave these pages unchanged
+pages with their source changes. `docs/link_theorems.py` keeps the links of the
+dictionary and of the questions on the right lines, and `site/build_reading.py`
+makes the reading pages in `site/read/` from the papers of the release; commit what
+they write. `site/build_discovery.py` comes last: it puts the
+tags for search engines and link previews into the other pages and writes
+`site/llms.txt`, `site/llms-full.txt`, `site/sitemap.xml` and `site/robots.txt`;
+commit those too. Regeneration must leave these pages unchanged
 in a clean checkout. The programme validator verifies branch contracts, local
 links and the exact publication snapshot bytes. CI also runs the toolkit,
 browser models, legacy inventory and IDA simulator checks. IDA setup and the

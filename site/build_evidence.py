@@ -1,7 +1,11 @@
 """Build site/evidence.html from registry/atlas.csv, so the page cannot drift from the register."""
-import csv, html, pathlib, re
+import csv, html, pathlib, re, sys
+
+sys.dont_write_bytecode = True
+import navigation
 
 root = pathlib.Path(__file__).resolve().parents[1]
+import sys; sys.dont_write_bytecode = True; import discovery  # the tags in the head, the same for all pages
 with (root / "registry" / "atlas.csv").open(encoding="utf-8", newline="") as source:
     rows = list(csv.DictReader(source))
 
@@ -61,7 +65,7 @@ page = f"""<!doctype html>
 <a class="skip" href="#main">Skip to the atlas</a>
 <header class="top"><div class="wrap top-in">
   <a class="brand" href="./">The Bounded Observer <span>· science from within</span></a>
-  <nav aria-label="Primary"><a href="project.html">Project</a><a href="./">Walk</a><a href="inside.html">Inside</a><a href="evidence.html" aria-current="page">Atlas</a><a href="library.html">Library</a><a href="labs.html">Labs</a><a href="ida.html">IDA</a><a href="radiation.html">Radiation</a><a href="papers.html">Papers</a><a href="contribute.html">Contribute</a></nav>
+  {navigation.nav("evidence.html")}
 </div></header>
 
 <main id="main" class="wrap" style="padding-top:2.5rem;padding-bottom:4rem">
@@ -95,5 +99,5 @@ page = f"""<!doctype html>
 </html>
 """
 with (root / "site" / "evidence.html").open("w", encoding="utf-8", newline="\n") as output:
-    output.write(page)
+    output.write(discovery.put(page, "evidence.html"))
 print(f"evidence.html written: {len(rows)} rows, {counts}")

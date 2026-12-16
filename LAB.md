@@ -11,6 +11,7 @@ The lab develops records, models and instruments that can change a prediction or
 | Line | Established checkpoint | Next discriminating task | Working home |
 | --- | --- | --- | --- |
 | Record mathematics | Conditional closure and classification proofs; thirteen check modules | Extend a named model or prove a scoped conjecture with its required premises | [Current library](papers/library-2026-10-12/); live current-record modules and the separately labeled v2.1 composition toolkit |
+| The One Law | One sentence about round trips gives finite quantum records, and a cut can give a part an arrow and a clock, where a whole has neither (machine-checked). Gravity rests on named bets. Of fourteen locked predictions on yeast and cyanobacteria two passed | A reading of the Lean statements by someone outside; finite rooms carried through to Einstein's equation, or the place where that breaks | [Branch](branches/one-law/README.md), [release](papers/one-law-2026-12-17/README.md) |
 | SIH and fields | Specified regularity and concentration results | Resolve the horizon-fluid pressure/margin conjecture in its actual PDE | [Physical models](branches/physics/README.md), Paper 5 |
 | Arc competition | Non-neural 31-EchoFull recorded validation-panel leaderboard entry rank 221 of 1,416 and score 0.2102, observed on 10 October 2026; later variants and outcomes retained | Improve actual perturbation response against the established competition control, preserving the protocol and official score | [Competition branch and receipts](branches/vcc/README.md); implementation currently in the author's working archive; no public source release yet |
 | IDA | Two distinct research prototypes; chosen feature map, synthetic lab and engineering baseline | Independent matched-present/common-future read/action test against a fixed comparator | [IDA branch](branches/ida/README.md), IDA Live and StateAtlas |
@@ -35,7 +36,7 @@ Explore the public models locally:
 python -m http.server 8000 --directory site
 ```
 
-Open http://127.0.0.1:8000/project.html for the programme, or the root page for the interactive composition walk. The stories and synthetic simulations expose chosen rules; empirical records have their own sources.
+Open http://127.0.0.1:8000/project.html for the programme, or the root page for the entrance and, below it, the interactive composition walk. The stories and synthetic simulations expose chosen rules; empirical records have their own sources.
 
 Check the browser's implemented mathematics:
 
@@ -72,6 +73,23 @@ StateAtlas has its own [setup and reproduction instructions](https://github.com/
 The October library is a frozen publication snapshot. Copy it into a separate working directory, install its requirements, then run `python run_checks.py` there. The runner writes receipts; keep those generated outputs separate from the published manifest.
 
 For a changed model, retain the old source and receipt, name the new candidate, state its premises and run the applicable independent checks. A physical prediction also needs its observation bridge and empirical comparison.
+
+### The One Law release
+
+Its programs stand beside its papers. They need numpy and scipy, and each says in its first lines what it checks. Work in a copy, because some of them write files:
+
+```sh
+cd papers/one-law-2026-12-17
+python check_two_rulers.py
+python check_two_pi.py
+python check_empty.py
+cd patterns
+python every_small_world.py 5
+python every_road.py
+python mind_and_stone.py
+```
+
+Its proofs are built in `papers/one-law-2026-12-17/formal`, as [its page](papers/one-law-2026-12-17/formal/README.md) says. The data of others are not included. [NOTICE.md](papers/one-law-2026-12-17/NOTICE.md) says where to get them.
 
 ## Start or join a task
 

@@ -1,0 +1,510 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}\usepackage{amsmath,amssymb}\usepackage{unicode-math}
+\setmainfont{Cambria}[Ligatures={TeX,NoCommon}]\setmathfont{Cambria Math}\setmonofont{Consolas}[Scale=0.84]
+\usepackage{microtype,parskip,longtable,booktabs,array,graphicx,xcolor,enumitem,xurl}
+\definecolor{lk}{HTML}{1B4F8F}\setcounter{secnumdepth}{0}\setlist{nosep,itemsep=2pt}\setlength{\parskip}{.45em}\setlength{\emergencystretch}{3em}\pagestyle{plain}\widowpenalty=10000\clubpenalty=10000
+\usepackage[unicode]{hyperref}\hypersetup{pdftitle={The Closed Kernel},pdfauthor={Daniel John Murray},pdfkeywords={bounded observer, reconstruction of quantum theory, trace identities, exchange statistics, light cones, curvature, Einstein equation, underdetermination, formal verification, Lean 4},colorlinks=true,linkcolor=lk,urlcolor=lk,citecolor=lk}\urlstyle{same}\makeatletter\newcommand{\room}[1]{\par\penalty-100\begingroup\dimen@=#1\relax\dimen@ii\pagegoal\advance\dimen@ii-\pagetotal\ifdim\dimen@>\dimen@ii\ifdim\dimen@ii>\z@\vskip\z@ plus\dimen@ii\fi\break\fi\endgroup}\makeatother
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries The Closed Kernel\par}\smallskip{\large A candidate theory of everything, in form, from the position of a bounded observer\par}\medskip
+{\large Daniel John Murray\par}{\small Independent researcher, Melbourne, Australia\\ORCID: \href{https://orcid.org/0009-0005-1794-5945}{0009-0005-1794-5945}\par}\medskip
+{\small 17 December 2026\\Working paper, version 1. Not peer reviewed\par}
+\end{center}
+\begin{abstract}
+Physics is usually written as if seen from outside. No one has ever been there. This paper removes the outside view and keeps only what a bounded observer inside nature has: records, and round trips that let records be compared. Nature is then defined as the whole web of bounded records that agree wherever they overlap, and four rules say which webs are possible. Three of the four turn out to be one law: nothing is ever less than nothing, however many alike travellers go. From the rules come quantum records and whole-number capacities. With named further premises come Born’s rule, 3 + 1 light cones, changes of observer, curvature and, to first order, Einstein’s equation. The path then returns to its start: whatever travels through such a world comes home as a record that obeys the rules it left with.
+
+We show where a theory of this kind must end. Given its rules, every statement about the world is true in all permitted worlds, false in all, or true in some and false in others. The first kind is the theory. The second is excluded. The third can be settled only by looking, or by adding a new premise. So the theory closes in form and stays open in content. The proof is mostly plain logic, and machine-checked.
+
+This is a candidate and not a confirmed theory. The key reconstruction theorem, that the rules give quantum records and nothing else, is machine-checked for any number of observers. Whether its formal statement says what we mean awaits independent review. Several steps to gravity rest on premises that are stated but not proved. The theory does not give the kinds of matter or the constants, and none of its predictions is made by it alone.
+\end{abstract}
+\begin{quote}\small\textbf{Keywords:} bounded observer; reconstruction of quantum theory; trace identities; exchange statistics; light cones; curvature; Einstein equation; underdetermination; formal verification; Lean 4
+
+\textbf{Status.} This is a working paper. Nobody outside has reviewed it. It is a candidate and not a confirmed theory.
+
+\textbf{Use of AI.} The author set the questions, the framework and the direction. Claude, an AI system made by Anthropic, was used throughout. It wrote and ran the Lean proofs and the programs, searched the literature and drafted most of the text in conversation with the author. Other AI systems were used as critics. The author is responsible for the content.
+
+\textbf{Proofs and programs.} \href{https://github.com/thantiklermcirony/bounded-observer/tree/main/papers/one-law-2026-12-17}{The repository} holds the Lean library, the programs and the source of this paper.\end{quote}
+
+\room{9\baselineskip}\section{1. How to read this paper}
+
+Each claim carries a mark.
+
+\par\nobreak\smallskip{\small\noindent\begin{tabular}{@{}>{\raggedright\arraybackslash}p{\dimexpr0.2064\linewidth-1.0000\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr0.7936\linewidth-1.0000\tabcolsep}@{}}\toprule \textbf{Mark} & \textbf{Meaning} \\ \midrule
+\textbf{[Lean]} & Checked by the Lean proof assistant, with no gaps \\ \addlinespace[3pt]
+\textbf{[P]} & Proved on paper under stated premises, or a standard theorem \\ \addlinespace[3pt]
+\textbf{[D]} & Derived on paper, awaiting independent review \\ \addlinespace[3pt]
+\textbf{[H]} & A premise about nature: a bet \\ \addlinespace[3pt]
+\bottomrule\end{tabular}}\par\medskip
+
+A proof, by machine or by hand, shows that a conclusion follows from its premises. It cannot show that nature meets them. That is why no statement about our own universe is marked [Lean].
+
+\room{9\baselineskip}\section{2. One deletion}
+
+The usual picture has a complete world, with observers who each sample part of it. That picture is drawn from a place no one can occupy. We delete it and ask what is left.
+
+\begin{quote}\textbf{Nature is the whole web of bounded records that agree wherever they overlap.}\end{quote}
+
+Nothing that worked is lost by this. One map, one clock, one ruler and one list of facts come back where they hold, each as a special case in which something inside is exactly nothing \textbf{[Lean]} (\texttt{THE\_\allowbreak ONE\_\allowbreak LAW.\allowbreak md}, section 8). Why the outside looks so natural all the same is told there too. It is how the inside looks to whoever is slow, stays near, and asks only what many have noted.
+
+An observer can go out, return and compare. So what can be known is a value $W(g)$ for each closed loop $g$. If a trip is made from its other end, we call it the \emph{echo} $g^*$. Going back is not always undoing.
+
+\textbf{Four rules} say what the values can be.
+
+\begin{enumerate}\setcounter{enumi}{0}
+\item \textbf{No starting point.} A loop has the same value wherever it is entered, and no observer’s place is special: $W(gh)=W(hg)$.
+\item \textbf{No negative chances.} $\sum_{i,j}\bar c_ic_jW(g_i^{*}g_j)\ge0$ for all complex weights $c_i$.
+\item \textbf{Bounded.} No record can tell endlessly many things fully apart. For each observer there is some number of loops at which the signed sum over all ways of joining them is zero.
+\item \textbf{No outside ignorance.} Every record has a twin within nature that holds whatever it lacks.
+\end{enumerate}
+
+The rules are premises. Rule 2 is written with complex weights for convenience. Section 4.1 shows how far real ones go. Rule 4 is a claim about nature that a classical world would violate. Boundedness alone gives neither.
+
+The first three rules are one law, as section 4.1 shows. We keep them apart here because they are easier to read one at a time. \texttt{THE\_\allowbreak ONE\_\allowbreak LAW.\allowbreak md} starts from the one law and is the main paper.
+
+\room{9\baselineskip}\section{3. The loop}
+
+This is the whole argument in one table. It starts with an observer, goes out through physics and comes back.
+
+\par\smallskip{\small\setlength\LTleft{0pt}\setlength\LTright{0pt}\setlength\LTpre{2pt}\setlength\LTpost{4pt}\begin{longtable}{@{}>{\raggedright\arraybackslash}p{\dimexpr0.0755\linewidth-1.3333\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr0.5719\linewidth-1.3333\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr0.3526\linewidth-1.3333\tabcolsep}@{}}\toprule \textbf{Step} & \textbf{Statement} & \textbf{How it is known} \\ \midrule\endfirsthead\toprule \textbf{Step} & \textbf{Statement} & \textbf{How it is known} \\ \midrule\endhead\bottomrule\endfoot
+1 & An observer holds bounded records and can only go out, return and compare & Definition \\ \addlinespace[3pt]
+2 & Round trips obey the four rules, three of which are one law & Premise \textbf{[H]} \\ \addlinespace[3pt]
+3 & So records are quantum, with whole-number capacities, and chances follow Born’s rule & \textbf{[Lean]}, for any number of observers. For Born’s rule, with what section 4.1 asks of chances \\ \addlinespace[3pt]
+4 & The smallest record that tells two things apart has the shape of the $3+1$ light cone & \textbf{[Lean]} \\ \addlinespace[3pt]
+5 & That record carries direction between all observers (S1). What is empty gives nothing. And near enough, every place is almost empty (S2) & Premises \textbf{[H]} \\ \addlinespace[3pt]
+6 & Every change of observer keeps the interval, if it changes no scale & \textbf{[Lean]} \\ \addlinespace[3pt]
+7 & An echo measures relative speed: never below 2, and 2 only at rest & \textbf{[Lean]} \\ \addlinespace[3pt]
+8 & Curvature has sharp values above the smallest scale & \textbf{[D]}, with a premise (\texttt{WHY\_\allowbreak SPEEDS\_\allowbreak AGREE.\allowbreak md}) \\ \addlinespace[3pt]
+9 & Content costs capacity. In a whole, doubt is counted on the edge, link by link, if what parts share adds up & \textbf{[Lean]} \\ \addlinespace[3pt]
+10 & With the premises of step 5 the clock of every edge has one pace, doubt sits on the edge, an empty ball is as unsure as its room allows, and Einstein’s equation holds to first order & The last step is checked by machine \textbf{[Lean]}. The way to it from the premises of step 5 is partly on paper, and section 4.4 names the joints \\ \addlinespace[3pt]
+11 & A record carried through any such web returns as a pure turn, and round trips obey rules 1 to 3 & \textbf{[Lean]} \\ \addlinespace[3pt]
+1 & So an observer is back where this table began &  \\ \addlinespace[3pt]
+\end{longtable}}\par
+
+Steps 4, 6, 7 and 11 are joined in one machine-checked theorem, \texttt{there\_\allowbreak and\_\allowbreak back}. It starts with observers who hold the smallest record and are joined by changes of observer. It shows what they find on the way out, and that what comes home obeys rules 1 to 3. Each link keeps the interval and carries one observer’s own unit of time to the other’s. That is a premise, and it is why only a turn comes home. Otherwise the links are free, so the theorem covers webs that are curved as well as flat. A second theorem, \texttt{line\_\allowbreak moves}, shows that it applies to observers in real relative motion and is not true only of an empty case.
+
+\textbf{What this loop is and is not.} It is a closed chain of reasoning in which every link is marked: checked by machine, proved on paper, worked out by us, or a premise. It is \emph{not} a machine-checked proof of physics from nothing. Step 3 uses rules 1 to 3, which are premises. Steps 5, 8 and 9 carry premises about nature, and step 10 leans on those of step 5. That its links fit together as told has been checked by hand only. Rule 4 is not part of the theorem for step 11.
+
+\textbf{A shorter circle [Lean].} The theorem \texttt{the\_\allowbreak circle} needs no premise about space. Start with places, links and echoes, and walk the loops. What they say fixes the world, up to private names. Whatever rules 1 to 3 let them say is a world. In each of these worlds a loop whose value is not zero, set against its echo, leaves a turn and nothing else. So the rules list every world and never say which one is ours. The last question, \emph{which world is this?}, is the first one again: go round, come back and look. \texttt{WHAT\_\allowbreak A\_\allowbreak LOOP\_\allowbreak LEAVES.\allowbreak md} tells this in full.
+
+\room{9\baselineskip}\section{4. The forward path}
+
+\room{7\baselineskip}\subsection{4.1 Records are quantum}
+
+\textbf{Theorem 1 [Lean].} Take any number of observers, even endlessly many, and the links between them. The values $W$ of their round trips obey rules 1 to 3 if and only if each observer $x$ has a whole number $n_x$, and each link from $x$ to $y$ is an $n_y\times n_x$ complex matrix, with staying put as the unit matrix, joined links multiplied, the echo as conjugate transpose and $W$ as the trace. The numbers $n_x$ are fixed by the values. The matrices are unique up to one private frame for each observer.
+
+\textbf{Capacity is not put in.} Rule 3 says only that each observer is bounded somewhere. Let one of $k+1$ trips be staying put. Then the signed sum is $W(1)-k$ times the sum for the other $k$. So the bound steps down until it meets $W(1)$, and $W(1)$ must be a whole number $n$ \textbf{[Lean]}. The sum is zero at $n+1$ trips and not at $n$ \textbf{[Lean]}. Capacity is exactly how many things can be told apart.
+
+Rule 3 is asked of each observer separately. No bound is placed on the whole web, so nature may be endless while every record in it is finite.
+
+\textbf{Theorem 1$''$, two rules are enough [Lean].} Ask rule 2 of any number of travellers at once, who may finish in one another’s places. Then rule 3 follows, and so does the whole number $W(1)$. Rule 1 and this form of rule 2 hold exactly when the links are complex matrices, as in Theorem 1.
+
+\emph{Why.} Let $k$ travellers stay put, with a minus sign for each exchange of places. Rule 2 then says $n(n-1)\cdots(n-k+1)\ge0$, with $n=W(1)$. For every $k$ at once, that forces $n$ to be a whole number. At $k=n+1$ the product is zero, and then every signed sum of that size must be zero too.
+
+\emph{The price.} The travellers must be alike, exchanging places twice must be the same as not exchanging them, separate loops must multiply, and staying put must have a value. The second holds wherever two travellers can pass each other freely. It can fail on a thin sheet, where sizes that are not whole numbers are allowed. So rule 3 can be read as a bound, or as the statement that travellers are alike. The method is known from particle statistics and graph theory [\hyperlink{ref13}{13}, \hyperlink{ref14}{14}].
+
+\textbf{One law is enough [Lean]} (\texttt{one\_\allowbreak law\_\allowbreak iff\_\allowbreak quantum}, \texttt{one\_\allowbreak law\_\allowbreak for\_\allowbreak a\_\allowbreak web}, \texttt{one\_\allowbreak law\_\allowbreak everywhere}). Rule 1 need not be asked either. Ask only rule 2, of crowds of every size. Travellers may start anywhere, and trips that do not close count as nothing. In a web without end, ask it of every finite part. Then every record is bounded, no loop has a starting point, and the links are complex matrices. So rules 1 to 3 are one law:
+
+\begin{quote}\textbf{Nothing is ever less than nothing, however many alike travellers go.}\end{quote}
+
+\emph{Why.} Take the last size at which the signed sum is not always zero. There, let one traveller at a time also make the trip $g$, and add up the results. That comes to the old sum times one number, $W(g)$. Numbers do not mind in which order they are multiplied, and so $W(gh)=W(hg)$.
+
+\emph{Sketch.} Rule 2 turns loops into operators on a space built from $W$ itself. Rule 1 gives them a trace. Put one projection of weight $t$ in every place of rule 3, and it becomes
+
+\[t(t-1)(t-2)\cdots(t-n)=0 .\]
+
+So every part of a record has a whole-number weight too. Rule 3 also makes every combination of trips solve a polynomial, so it can be split into least records that split no further. These carry into one another, and the carries are the entries of the matrices. The trace then fixes them. For many observers, all links are first gathered into one algebra in which each observer holds a corner. Endlessly many are reached through their finite parts, since each entry of each matrix is bounded by the value of an echo. The machine-checked proof is in \texttt{Reconstruction.\allowbreak lean}, \texttt{Web.\allowbreak lean} and \texttt{Capacity.\allowbreak lean}, in \texttt{formal/\allowbreak InsideKernel/\allowbreak }.
+
+\begin{quote}\textbf{Weights come in whole units, in quanta, because no bounded record can be fractionally present.}\end{quote}
+
+Classical records satisfy rules 1 to 3. Rule 4 excludes a purely classical world: a definite classical pair has definite parts \textbf{[Lean]}, so classical uncertainty must come from outside. A definite quantum pair can have fully uncertain parts \textbf{[Lean]}. Much of rule 4 is mathematics: every part is one side of a larger whole. That whole is the only one, up to names on the other side, if the part can do everything that fits into its room and the whole is cut in two equal sides \textbf{[Lean]} (\texttt{every\_\allowbreak part\_\allowbreak is\_\allowbreak cut\_\allowbreak from\_\allowbreak a\_\allowbreak whole}, \texttt{the\_\allowbreak way\_\allowbreak back}). What is left of the rule is the bet that nature supplies such a whole.
+
+\textbf{Where complex numbers come from.} Suppose an observer has only real numbers: real values, real weights, and an echo with the same value as its trip. Rules 1 to 3 then still give the quantum form \textbf{[Lean]}. But the records could be of real, complex or quaternionic type. What decides is whether records can be held together.
+
+\textbf{Theorem 1$'$ [Lean].} Hold two records together, using real values only. Suppose that
+
+\begin{itemize}
+\item neither disturbs the other: a trip in one and a trip in the other can be joined in either order,
+\item the whole equals its overlaps: every joint reading is a combination of pairs of local ones,
+\item each has readings that do not commute, and no reading splits the first into separate sectors.
+\end{itemize}
+
+Then the first contains an element $J$ that commutes with everything in it, with $J^2=-1$ and echo $J^{*}=-J$. It is unique up to sign, and everything in the record is a reading plus $J$ times a reading.
+
+\emph{Why.} Let $k$ and $l$ be changed in sign by the echo, one in each record. Their joint $kl$ is unchanged by it, so it is a joint reading. If the first record carried no mark of direction, $kl$ would be unrelated to every pair of local readings, and the whole would exceed its overlaps. So it must carry one, and the mark commutes with everything in that record. Its square is a negative number.
+
+\begin{quote}\textbf{$i$ is the mark of which way round a trip was made.}\end{quote}
+
+The echo reverses it, which is complex conjugation. Its sign is not fixed, and that is the freedom behind the Möbius loop of section 4.2. If the pair is undivided and made only of local trips, both records have the same $J$ up to sign \textbf{[Lean]}. The conditions can be met: two two-level quantum records meet them \textbf{[Lean]}.
+
+Independence of the two records is not assumed. If the first is undivided and the other does not disturb it, their readings are independent \textbf{[Lean]}.
+
+This does not remove every assumption. It trades complex weights for two records that can be held together without disturbing each other, and for the paper’s own definition, that nature is its overlaps. The link between complex numbers and wholes fixed by local readings is known in other forms, as in Barnum and Wilce. Renou and others showed that real and complex quantum theory predict different results for independent sources [\hyperlink{ref12}{12}]. So nature can be asked, if the sources can be shown to be independent, which is disputed (\texttt{THE\_\allowbreak ONE\_\allowbreak LAW.\allowbreak md}, section 16).
+
+\textbf{A second route [D].} Four related principles about states and readings give complex quantum records without assuming complex weights (\texttt{WHY\_\allowbreak QUANTUM.\allowbreak md}). Real and quaternionic records fail because the whole would not equal its overlaps. The arithmetic of that count is \textbf{[Lean]}, for records of capacity three or more joined to a yes/no record, which on this route has four independent readings.
+
+\textbf{Chance.} Given the record $P$ an observer now holds, the chance of $Q$ is
+
+\[p(Q\mid P)=\frac{W(PQ)}{W(P)} .\]
+
+This is Born’s rule, with everything in $P$ weighed alike. Now let someone be sure of a record $P$ of weight 1. In their chances, let staying put count as one, and let no mixture of trips, set against its echo, come out below zero. And where no loop can tell a difference, not even between mixtures, let their chances tell none either. Then they reckon like this and in no other way \textbf{[Lean]} (\texttt{only\_\allowbreak one\_\allowbreak chance\_\allowbreak rule}). We put no further state of the world behind it. That is a reading and not a theorem. An observer is a record that loops pass through. What more it takes to be a mind is asked in \texttt{THE\_\allowbreak ONE\_\allowbreak LAW.\allowbreak md}, section 13.
+
+\room{7\baselineskip}\subsection{4.2 Many observers}
+
+\textbf{Theorem 2 [Lean].} Hold any finite number of records together, two or more. Suppose that none disturbs another, that each is undivided and has readings that do not commute, and that every joint reading is a combination of local ones, one from each record. Then they combine by the quantum tensor rule, and in no other way:
+
+\begin{itemize}
+\item they share one $i$,
+\item every joint trip is a combination of local trips, one from each record,
+\item local values multiply, as complex numbers,
+\item there is no relation beyond those the local records force.
+\end{itemize}
+
+The whole is again undivided, so it is a record of the same kind. The conditions can be met for every number of records \textbf{[Lean]}.
+
+Nothing is assumed about independence, about which joint states are allowed, or about what remains when some records are left out. Entanglement is not added either. It is what the tensor product already contains.
+
+\emph{Why.} Compare each record with everything it does not disturb. Seen from that record, all the rest is a central mark, so it can only be a multiple of $1$ or of $i$. That makes the values multiply. Once they do, the overlaps fix everything else.
+
+The theorem needs a joint chart, a place where all the records can be held. An older argument, from states and readings, reaches the same rule with two further premises \textbf{[D]} (\texttt{COMPOSITES.\allowbreak md}). Separate charts can merge exactly when they never promise more than one joint chart could pay \textbf{[P]}.
+
+Two observers can also disagree about which root of $-1$ is called $i$. Round a ring, the product of those disagreements does not depend on labels, and if it is $-1$ no shared convention exists \textbf{[Lean]}. This is a Möbius loop: one trip reverses, two restore. Whether nature has any is open.
+
+A further step extends rule 1 from single loops to the whole web: no viewpoint counts more than another. Then whoever is inside is in one web that is no mixture of others. One law holds throughout it and can be learned from any place in it \textbf{[D]} (\texttt{WHY\_\allowbreak ALIKE.\allowbreak md}).
+
+\room{7\baselineskip}\subsection{4.3 Space, time and motion}
+
+The smallest record has two alternatives. Write it as
+
+\[X=\begin{pmatrix}t+z&x-iy\\x+iy&t-z\end{pmatrix},\qquad \det X=t^2-x^2-y^2-z^2 .\]
+
+Its cone of possible records has the shape of the light cone of $3+1$ spacetime, and every change of observer $X\mapsto gXg^\dagger$ with $\det g=1$ keeps the interval \textbf{[Lean]}. This match is old, going back to Weyl and Penrose. What makes it \emph{our} space is a premise:
+
+\begin{quote}\textbf{S1 [H].} One universal kind of smallest record carries direction, and a clock rate, between all observers.\end{quote}
+
+\begin{quote}\textbf{S2 [H].} Near enough, every place is almost empty. Small loops leave little, and neighbours leave nearly the same. And four counts can name the places nearby.\end{quote}
+
+Then, near enough, what small loops leave adds up, and a loop with half the steps each way leaves a quarter \textbf{[Lean]} (\texttt{little\_\allowbreak adds}, \texttt{half\_\allowbreak each\_\allowbreak way\_\allowbreak leaves\_\allowbreak a\_\allowbreak quarter}). Near any place steps almost add, and one may speak of a smooth space \textbf{[P]}. Only where small loops leave nothing at all do steps add exactly. That space is flat, and its places and distances can be rebuilt from loops \textbf{[P]}. But no finite list of checks can confirm that one lives there, because every check has some width \textbf{[P]}. For steps told by one number a machine has checked the like \textbf{[Lean]} (\texttt{flat\_\allowbreak is\_\allowbreak never\_\allowbreak shown}). An earlier version of this paper took S2 to say that steps add. That was flat space put in first, and it would have left nothing for gravity to be. Exchanging $i$ and $-i$ becomes a mirror \textbf{[Lean]}.
+
+A link between observers splits into a turn and a boost. Carry a record along it, and let each end tell it against its own unit of time. Then only the turn is left \textbf{[Lean]} (\texttt{carried\_\allowbreak step\_\allowbreak is\_\allowbreak turn}). The boost appears in the echo:
+
+\[W(g^*g)=2\cosh w\ \ge2,\]
+
+where $w$ is nothing at rest and grows with the speed \textbf{[P]}. The echo is never below 2, and 2 exactly at rest \textbf{[Lean]}. \emph{Speed is how far an echo fails to come back as it left. A tide is relative speeds that do not add up round a loop.}
+
+\textbf{What moves.} The table of a step is a smallest record, so one can ask how unsure it is. A step that takes the time $t$ and goes as far as $r$ has two weights, $t+r$ and $t-r$. Speed is the evidence for the one against the other, read as difference over sum. Own time is the root of their product, so it is what is left open. Light is sure: one of its weights is nothing. So it has no time of its own, and nobody can go along with it \textbf{[Lean]} (\texttt{speed\_\allowbreak is\_\allowbreak evidence}, \texttt{own\_\allowbreak time\_\allowbreak is\_\allowbreak shared}, \texttt{light\_\allowbreak is\_\allowbreak sure}, \texttt{someone\_\allowbreak goes\_\allowbreak along\_\allowbreak iff}). \emph{Whoever has time of their own is a part}, if rule 4 holds for a step too \textbf{[H]}.
+
+\room{7\baselineskip}\subsection{4.4 Gravity}
+
+By rule 3, an observer holding record $P$ can tell apart only $W(P)$ further things, so
+
+\[\log W(P)=\log n-I(P).\]
+
+Capacity lost equals information held \textbf{[Lean]}. And an edge needs no space. Take a whole, so that both sides of every cut are equally unsure. Where what its parts share adds up, how unsure a part is can be counted on its edge, link by link \textbf{[Lean]} (\texttt{sharing\_\allowbreak adds\_\allowbreak iff\_\allowbreak edge}).
+
+\textbf{Two rulers.} Every cut gives each of its sides a clock, though it may stand still. Change what a side holds by a little, and to first order its doubt grows by as much as the reading of its clock does \textbf{[Lean]} (\texttt{first\_\allowbreak law\_\allowbreak of\_\allowbreak the\_\allowbreak cut}). Nobody inside has a yardstick. They have two rulers. One is a count: how unsure is a part about what lies behind its edge? The other is an echo: a length is half the time that it takes. A \emph{ball} is a small region that someone draws round themselves, by any rule they like, and its \emph{room} is a count of how many much smaller balls, all with the same short echo time, fill it. The rest follows Jacobson’s path.
+
+\textbf{What is empty gives nothing.} How could anyone inside find out that a place is empty? By trying to win something there: do with things whatever can be undone, and see whether they have become cheaper. So this is the premise: \emph{nothing, not even room, can be won from what is empty by anyone who moves steadily, however many alike copies they take} \textbf{[H]}. \emph{Steadily} means one of three things: floating freely, so that no push is felt; feeling one even push that never turns; or staying in a small ball. Going round in circles does not count.
+
+The premise has the form of the law. Take a part that rules nothing out, and let its things not all cost the same. Then three sentences say the same. Nothing can be won from it. Its own clock, if it goes at all, reads what its things cost, at some pace and never backwards. And the part is as unsure as that cost allows \textbf{[Lean]} (\texttt{empty\_\allowbreak gives\_\allowbreak nothing}).
+
+Whoever floats freely has nothing cut off, and learns that steps turn one way only and that all messages without mass keep one speed \textbf{[Lean]} (\texttt{a\_\allowbreak whole\_\allowbreak gives\_\allowbreak nothing\_\allowbreak iff}, \texttt{one\_\allowbreak cone\_\allowbreak for\_\allowbreak all}). Two more things go in there: someone can move at every speed below that of the fastest message, and what a thing costs whoever moves is reckoned as Landau did (\texttt{THE\_\allowbreak ONE\_\allowbreak LAW.\allowbreak md}, section 9). Whoever feels one even push stays at an edge, and learns that the edge’s own clock is the motion which carries them along, at some pace. The pace is the same for any two who stay there and have nothing to do with each other, if nothing can be won from both together \textbf{[Lean]} (\texttt{one\_\allowbreak pace\_\allowbreak for\_\allowbreak all}). Whoever stays in a ball tries to win room, and learns that an empty ball cannot be packed any tighter. Now weigh its inside and its edge each for itself, and bring in a little content at the same room. Then, to first order, what content adds to the doubt inside it takes from the doubt at the edge \textbf{[Lean]} (\texttt{nothing\_\allowbreak to\_\allowbreak win\_\allowbreak is\_\allowbreak at\_\allowbreak rest}, \texttt{empty\_\allowbreak iff\_\allowbreak balance}).
+
+And let what is empty look alike to all who move. If the doubt about a stretch of it is a finite number, and obeys the rule of overlap that \href{https://doi.org/10.1063/1.1666274}{Lieb and Ruskai}\nobreakspace\hyperlink{ref34}{[34]} proved for every quantum record \textbf{[P]}, it does not depend on how long the stretch is. It sits at the two ends \textbf{[Lean]} (\texttt{doubt\_\allowbreak sits\_\allowbreak on\_\allowbreak the\_\allowbreak edge}). With a finest grain it may still grow (\texttt{THE\_\allowbreak ONE\_\allowbreak LAW.\allowbreak md}, section 9). For edges that have an area, \href{https://arxiv.org/abs/hep-th/0312238}{a theorem of Casini’s}\nobreakspace\hyperlink{ref21}{[21]} says the same \textbf{[P]}.
+
+\textbf{From steps to turns.} Let steps differ a little from place to place, in any way at all, and reckon to first order. Then there is exactly one way to carry directions along that keeps every interval and leaves no gap at any small loop. So the steps fix every turn, and with it what every small loop leaves \textbf{[Lean]} (\texttt{steps\_\allowbreak tell\_\allowbreak turns}). Between two neighbours who go the same way lies a ladder of such loops, and the gap between them bends at every rung by what that rung leaves \textbf{[Lean]} (\texttt{ladder\_\allowbreak bends}). What small loops change at the edge of a small ball is made of such ladders, added up in all directions. The ball itself, as it is where loops leave nothing, comes with the interval, and so with S1. Compare balls with the same echo time, and everyone finds one and the same number, though what one finds inside depends on how one moves. Compare balls with the same room, and everyone finds Einstein’s table as they see it, by whatever rule the balls were drawn \textbf{[Lean]} (\texttt{same\_\allowbreak echo\_\allowbreak time}, \texttt{same\_\allowbreak room}).
+
+\textbf{Half way round the loop.} At a finite cut, carry a thing half way round the loop, and it has arrived on the other side \textbf{[Lean]} (\texttt{half\_\allowbreak a\_\allowbreak round\_\allowbreak swaps}). A step of light that leads inward for this side leads outward for the other. So half way round it has to become its own opposite. And steps turn one way only, because nothing can be won from what is empty. That leaves the clock of the cut exactly one pace, $2\pi$ to one \textbf{[Lean]} (\texttt{inward\_\allowbreak iff\_\allowbreak two\_\allowbreak pi}). \texttt{THE\_\allowbreak ONE\_\allowbreak LAW.\allowbreak md}, Theorem 16, lists what goes in. Many books get this number by walking round a circle that nobody inside has ever seen. \href{https://arxiv.org/abs/funct-an/9505002}{Davidson}\nobreakspace\hyperlink{ref28}{[28]} did without one in 1995, and none goes in here. With the number comes the warmth of every edge (\texttt{how\_\allowbreak hot\_\allowbreak an\_\allowbreak edge\_\allowbreak is}), and moving is letting the clock of a cut run (\texttt{moving\_\allowbreak is\_\allowbreak the\_\allowbreak clock}) \textbf{[Lean]}.
+
+Now let the clock of a small ball read what its steps cost, counted through small faces. Let costs add as steps do and grow in proportion to the face, let small changes change little, and let no small box make more than its room is worth. Then one table $T$ holds all that these clocks read \textbf{[Lean]} (\texttt{clocks\_\allowbreak read\_\allowbreak one\_\allowbreak table}). Of six premises that an earlier version had, three are left:
+
+\par\nobreak\smallskip{\small\noindent\begin{tabular}{@{}>{\raggedright\arraybackslash}p{\dimexpr0.2373\linewidth-1.3333\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr0.3875\linewidth-1.3333\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr0.3753\linewidth-1.3333\tabcolsep}@{}}\toprule \textbf{Premise \textbf{[H]}} & \textbf{In plain words} & \textbf{What became of the older ones} \\ \midrule
+\textbf{One light} (S1) & One kind of smallest record carries direction, and a clock rate, between all observers & That all messages without mass keep one speed now follows from the next one \\ \addlinespace[3pt]
+\textbf{What is empty gives nothing} & Nothing, not even room, can be won from it by anyone who moves steadily, however many alike copies they take & \emph{Inward} and \emph{Empty} are this sentence, put to whoever goes along an edge and to whoever stays in a ball. \emph{Links} follows nearly: if finite doubt adds along an edge that is the same all along, it counts what echoes count, $\eta$ to one (\texttt{one\_\allowbreak ruler\_\allowbreak on\_\allowbreak an\_\allowbreak edge}). The two rulers agree about every region of a whole exactly if sharing adds and links are of one kind (\texttt{two\_\allowbreak rulers\_\allowbreak agree\_\allowbreak iff}) \\ \addlinespace[3pt]
+\textbf{Near enough, every place is almost empty} (S2) & Small loops leave little, and neighbours leave nearly the same. And four counts can name the places nearby & \emph{No gap} is no premise, since there is always exactly one way without one. \emph{Every place} is part of this sentence \\ \addlinespace[3pt]
+\bottomrule\end{tabular}}\par\medskip
+
+\textbf{The joints.} At some points this way is not checked by machine. Casini’s theorem is on paper. Weighing the inside of a ball and its edge each for itself is taken over from Jacobson. Which clock a small ball has, and that it reads what its steps cost, has been worked out for light. For some other kinds of content the second seems to fail. And the cut with the pace $2\pi$ has endless room, while rule 3 makes every room finite. On trips up to any given length a finite room can leave the same, but nobody has yet carried that nearness through to Einstein’s equation (\texttt{THE\_\allowbreak ONE\_\allowbreak LAW.\allowbreak md}, sections 9 and 16).
+
+\textbf{Gravity theorem [Lean], conditional} (\texttt{at\_\allowbreak rest\_\allowbreak iff}, \texttt{gravity\_\allowbreak from\_\allowbreak steps}). Compare balls with the same room. At a place, let $K$ tell what small loops leave and $T$ what the clocks of small balls read, as above. Two rulers can agree there, and empty balls can be as unsure as their room allows, for everyone who moves, exactly if
+
+\[K_{bd}-\tfrac12\,K\,g_{bd}=8\pi G\,T_{bd},\qquad G=\frac1{4\eta}.\]
+
+Here $K_{bd}$ is the table of small loops with one pair of places added up, $K$ is what is left when everything is added up, and $g$ is the table of the interval. And let this be so at every place. Then what goes into a small box comes out. The two-way statement about empty balls is Jacobson’s, of 2015 [\hyperlink{ref2}{2}].
+
+\begin{quote}\textbf{Gravity is the price of content. What you hold, you pay for at the edge.}\end{quote}
+
+\textbf{No space was put in first.} The tables have four rows because four numbers tell a step, which is S1. In the proofs four counts name a place. They say which step leads where, that two steps in either order end at one place, and nothing of how far it is. That places nearby can be named like this at all is part of S2. How large the balls are cancels, and no formula for what loops change in them is taken from a book. Everything is told to first order, beside a world at rest. That is no flat space behind ours. It is the case in which loops leave nothing, and by S2 we are never far from it. What even an empty world may leave is not counted. That is the constant $\Lambda$. We put in that it is the same at every place and for everyone, and its size is content. An earlier version of this section compared balls with the same echo time, and there it was wrong. \texttt{THE\_\allowbreak ONE\_\allowbreak LAW.\allowbreak md}, section 9, tells that story, and says why the same room is the right comparison and why nothing comes from nothing.
+
+Ordinary content attracts because a larger edge can hide more, so that $\eta$ is above zero. Gravity is weak because an edge holds a great deal. What is empty may be charged for. If the charge is the same at every place and for everyone who moves, nobody can tell it from $\Lambda$, and only the two together can be looked up \textbf{[D]}.
+
+\textbf{The older way.} Our first version reached the same equation through a smooth space. It had six premises, named A1$'$, L, O, A$'$, B and E4, and one of them was a formula for what a ball of given size costs. Some papers of this folder still speak of it, above all \texttt{ONE\_\allowbreak AREA.\allowbreak md}. The last step of that way is machine-checked: if the formulas for a small ball are given, and the account balances for everyone who moves, the equation follows \textbf{[Lean]} (\texttt{einstein\_\allowbreak of\_\allowbreak one\_\allowbreak account}, \texttt{gravity\_\allowbreak from\_\allowbreak the\_\allowbreak cut}). But it put a space in first, and nothing above needs one.
+
+\room{9\baselineskip}\section{5. Where the theory ends, and why there}
+
+\room{7\baselineskip}\subsection{5.1 The argument}
+
+Let the rules permit a collection of worlds. Take any statement about the world.
+
+\textbf{Theorem 3 [Lean].} Exactly one of three things holds: the statement is true in every permitted world, false in every one, or true in some and false in others. (The collection is not empty.)
+
+\par\nobreak\smallskip{\small\noindent\begin{tabular}{@{}>{\raggedright\arraybackslash}p{\dimexpr0.3171\linewidth-1.3333\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr0.2361\linewidth-1.3333\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr0.4469\linewidth-1.3333\tabcolsep}@{}}\toprule \textbf{Fate} & \textbf{What it is} & \textbf{Who settles it} \\ \midrule
+True in all & \textbf{Form} & The rules, without looking \\ \addlinespace[3pt]
+False in all & Excluded & The rules, without looking \\ \addlinespace[3pt]
+True in some, false in others & \textbf{Content} & Looking, or a new premise \\ \addlinespace[3pt]
+\bottomrule\end{tabular}}\par\medskip
+
+\textbf{Theorem 4, the ending is unique [Lean].} A body of statements that claims nothing false of any permitted world, and leaves out nothing the rules settle, is exactly the form. There is one such body and no other.
+
+\textbf{Theorem 5, more means a new premise [Lean].} Adding any statement that is not form removes at least one permitted world. It is then a new hypothesis and needs its own test.
+
+\textbf{Theorem 6, content exists [Lean].} Some values are not fixed. A loop may carry any turn, so worlds that all obey the rules disagree about its value. For a single clock there are as many worlds as there are amounts of turning (\texttt{clock\_\allowbreak worlds}). The rules do not fix a record’s capacity either.
+
+Theorems 3 to 5 are plain logic and hold for any rules. Theorem 6 is about ours. So the ending is not a choice of style. Given its rules, a theory of this kind \emph{must} close in form, \emph{cannot} close in content, and has nothing between the two except further premises. This is the capstone’s completion criterion applied to the programme itself: a law fixes exactly what is constant across all its permitted worlds.
+
+\room{7\baselineskip}\subsection{5.2 Why it does not end another way}
+
+\par\nobreak\smallskip{\small\noindent\begin{tabular}{@{}>{\raggedright\arraybackslash}p{\dimexpr0.2811\linewidth-1.3333\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr0.2531\linewidth-1.3333\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr0.4658\linewidth-1.3333\tabcolsep}@{}}\toprule \textbf{Proposed ending} & \textbf{What it needs} & \textbf{Why it fails from inside} \\ \midrule
+One equation that gives every number & The rules permit one world only & They permit many (Theorem 6). Choosing one is a new premise \\ \addlinespace[3pt]
+One complete list of all facts & An observer who holds it & No part fixes the state of the whole \textbf{[P]}. One table of all answers gives a Bell value of at most 2 \textbf{[Lean]}. Experiments find more \\ \addlinespace[3pt]
+The likeliest world & A fair weighing of separate worlds & Weighing them needs a place outside them \\ \addlinespace[3pt]
+A chain of axioms with nothing left to look up & No content & Content exists (Theorem 6) \\ \addlinespace[3pt]
+No ending at all & Form that changes as facts arrive & The form is fixed once the rules are. Only content grows \\ \addlinespace[3pt]
+\bottomrule\end{tabular}}\par\medskip
+
+The fourth row is not Gödel’s theorem. It is simpler: some things are facts and not consequences.
+
+\room{7\baselineskip}\subsection{5.3 What this says about our own claims}
+
+The test applies to us as well, and it corrects an easy overstatement. \textbf{Space and gravity are not part of the kernel.} A web whose records are joined by turns of capacity three obeys the rules and has no light cone common to all. A scrambled web obeys them and has no near or far. So the three premises of section 4.4 are true in some permitted worlds and false in others \textbf{[D]}. By Theorem 5 they are new premises.
+
+\par\nobreak\smallskip{\small\noindent\begin{tabular}{@{}>{\raggedright\arraybackslash}p{\dimexpr0.1944\linewidth-1.3333\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr0.5382\linewidth-1.3333\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr0.2673\linewidth-1.3333\tabcolsep}@{}}\toprule \textbf{Layer} & \textbf{What is in it} & \textbf{Status} \\ \midrule
+\textbf{Form} & Bounded quantum records, whole-number capacity, one form of law throughout, no complete inside view & Fixed by the rules \\ \addlinespace[3pt]
+\textbf{Structure} & Born’s rule, $3+1$ spacetime, two rulers that agree, Einstein’s equation to first order & Fixed by the rules \emph{and} named premises \\ \addlinespace[3pt]
+\textbf{Content} & Values of constants and masses, kinds of matter, the largest capacity, the beginning & Found by looking \\ \addlinespace[3pt]
+\bottomrule\end{tabular}}\par\medskip
+
+\room{7\baselineskip}\subsection{5.4 Is this how it finishes?}
+
+At this level, before the laboratory, yes, with one condition and one warning.
+
+\begin{itemize}
+\item \textbf{The condition} is that Theorem 1 says what we take it to say. It is what makes the form quantum. A machine has checked the proof. A human must still check that the statement means what this paper claims.
+\item \textbf{The warning} is that the ending is relative to the rules. A theory cannot prove its own premises. It can only lose them, if some record is found that breaks one.
+\end{itemize}
+
+From here the theory can change in three ways only. A premise in the middle layer is replaced by a weaker one. A rule is broken by observation. Or content is measured. None of these is the work of finding a deeper equation of the same kind.
+
+\room{9\baselineskip}\section{6. What it does with less}
+
+\par\nobreak\smallskip{\small\noindent\begin{tabular}{@{}>{\raggedright\arraybackslash}p{\dimexpr0.2105\linewidth-1.3333\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr0.4009\linewidth-1.3333\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr0.3887\linewidth-1.3333\tabcolsep}@{}}\toprule \textbf{Subject} & \textbf{Usual starting points} & \textbf{Here} \\ \midrule
+Quantum theory & Complex Hilbert space, observables, Born’s rule, the update rule, unitary change, tensor products & Rule 4, and one law, whose wording already contains complex mixtures, echoes and alike travellers. For Born’s rule, what section 4.1 asks of chances. For composites, records that can be held together, with the whole equal to its overlaps \\ \addlinespace[3pt]
+Special relativity & Four dimensions, the signature, Lorentz symmetry, flat space, energy that is never negative & S1, and that nothing can be won from what is empty. Besides, someone can move at every speed below that of the fastest message, and reckons costs as Landau did (section 4.4) \\ \addlinespace[3pt]
+General relativity & Smooth space, metric, equivalence principle, field equation & The same, and that near enough every place is almost empty, with four counts to name the places nearby (S2). Besides, the inside of a small ball and its edge can be weighed each for itself, its clock runs as that of light does and reads what its steps cost, and the one constant left over, $\Lambda$, is the same at every place (section 4.4) \\ \addlinespace[3pt]
+Law everywhere the same & Assumed & Its form follows from the one law. Its numbers are the same too \textbf{[D]}, if no viewpoint in the whole web counts more than another (section 4.2) \\ \addlinespace[3pt]
+\bottomrule\end{tabular}}\par\medskip
+
+\textbf{A fair count.} For quantum theory the right column is hardly shorter, though matrices and Born’s rule come out and do not go in. For space and gravity three sentences are left, with what the table adds to them and the joints that section 4.4 names. Each of them asks much, so we do not lean on the count. The gain is of another kind. Someone inside can try each of the three. No space, no formula for a ball and no $2\pi$ is put in first. Four numbers for a step and names for the places nearby do go in. The strength and sign of gravity get a meaning. And separate subjects rest on one idea, that there is no outside.
+
+\textbf{What it does not do.} It does not replace the Standard Model, chemistry or cosmology. It does not derive which forces or particles exist. Where quantum theory has been tested, this account says the same, by construction. For gravity it reaches Einstein’s equation to first order, under three bets and partly on paper.
+
+\room{9\baselineskip}\section{7. Paradoxes, and the reason they cancel}
+
+It is easy to claim too much here, so we fix the test first.
+
+\begin{quote}\textbf{A paradox is cancelled only if its contradiction needs something no inside observer can have:} two records that can never be held together, or a quantity that changes no record. If it can still be stated from inside, it stands.\end{quote}
+
+There is a reason to expect such a thing. The law has worlds in it, so no contradiction can follow from it. If one turns up, something was added, and in every lawful world at least one of the things added is false \textbf{[Lean]} (\texttt{paradox\_\allowbreak names\_\allowbreak an\_\allowbreak extra}).
+
+\par\smallskip{\small\setlength\LTleft{0pt}\setlength\LTright{0pt}\setlength\LTpre{2pt}\setlength\LTpost{4pt}\begin{longtable}{@{}>{\raggedright\arraybackslash}p{\dimexpr0.3304\linewidth-1.3333\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr0.2499\linewidth-1.3333\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr0.4197\linewidth-1.3333\tabcolsep}@{}}\toprule \textbf{Puzzle} & \textbf{What it needs from outside} & \textbf{Verdict} \\ \midrule\endfirsthead\toprule \textbf{Puzzle} & \textbf{What it needs from outside} & \textbf{Verdict} \\ \midrule\endhead\bottomrule\endfoot
+Particles out of each other’s reach seem to share answers fixed in advance & One table of all answers, including unasked ones & \textbf{Cancelled.} No such table fits the experiments, unless a choice can act where it cannot reach, or the table already knows what will be asked. This is Bell’s theorem \\ \addlinespace[3pt]
+Time seems to stop for the universe as a whole & A clock outside the universe & \textbf{Cancelled} in a model: time lies between the two sides of a cut \textbf{[Lean]} (\texttt{time\_\allowbreak is\_\allowbreak between}). For nature \textbf{[H]} \\ \addlinespace[3pt]
+A demon who knows everything could predict itself & A part that holds the whole & \textbf{Cancelled [Lean].} Whatever things say about their own kind, one question about it is answered by none of them (\texttt{no\_\allowbreak full\_\allowbreak portrait}). And whoever could read the whole off themselves could never hear news (\texttt{portrait\_\allowbreak iff\_\allowbreak no\_\allowbreak news}) \\ \addlinespace[3pt]
+Boosts seem to exceed what bounded records allow & That going back always undoes going out & \textbf{Cancelled [Lean]} (\texttt{there\_\allowbreak and\_\allowbreak back}, \texttt{moving\_\allowbreak observers\_\allowbreak obey\_\allowbreak the\_\allowbreak rules}) \\ \addlinespace[3pt]
+Wigner’s friend: two observers hold conflicting facts & One chart with both facts & \textbf{Cancelled, at a price.} Events are no longer absolute \\ \addlinespace[3pt]
+Empty space has vast energy and little gravity & An absolute zero of energy & \textbf{Half.} The constant alone is not a fact, since nobody can tell it from $\Lambda$ (section 4.4). The small value of both together is unexplained \\ \addlinespace[3pt]
+Why time has a direction & An arrow in the whole & \textbf{Half.} A closed whole has none \textbf{[Lean]}. Whoever sees only a part can find one \textbf{[Lean]}. Why ours points as it does is unexplained \\ \addlinespace[3pt]
+The constants look finely tuned & A view of all possible worlds & \textbf{Moved.} They become content, to be measured \\ \addlinespace[3pt]
+Why one outcome happens & Nothing & \textbf{Stands} \\ \addlinespace[3pt]
+Is information lost in black holes? & Doubt that belongs to nothing & \textbf{Half.} Rule 4 says that nothing is lost, and that is a bet. How it comes out is open \\ \addlinespace[3pt]
+What is infinite at a singularity & A space that is smooth all the way down & \textbf{Half.} Every place has finite room, so we expect that nothing is. But no theorem here is about a singularity, and what is there instead is open \\ \addlinespace[3pt]
+\end{longtable}}\par
+
+The first five share one cause, the outside view, and one deletion removes them all. The fourth was a puzzle inside this programme and not a famous one. The one that stands, and the four halves, show that the method is not a way of making every problem vanish. Other views of quantum theory, especially relational ones, cancel some of the same puzzles.
+
+\room{9\baselineskip}\section{8. How it can lose}
+
+\par\smallskip{\small\setlength\LTleft{0pt}\setlength\LTright{0pt}\setlength\LTpre{2pt}\setlength\LTpost{4pt}\begin{longtable}{@{}>{\raggedright\arraybackslash}p{\dimexpr0.3159\linewidth-1.0000\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr0.6841\linewidth-1.0000\tabcolsep}@{}}\toprule \textbf{Test} & \textbf{It loses if} \\ \midrule\endfirsthead\toprule \textbf{Test} & \textbf{It loses if} \\ \midrule\endhead\bottomrule\endfoot
+Records & A record of independently measured capacity $n$ tells more than $n$ things apart, or an unsettled quantum outcome proves predictable \\ \addlinespace[3pt]
+Rule 4 & Information is lost beyond any environment that could hold it, as in fundamental collapse \\ \addlinespace[3pt]
+What is empty & Somebody who moves steadily wins something from it. For instance, two kinds of messages without mass go at two speeds, or something fast is slowed down by what is empty \\ \addlinespace[3pt]
+The clock of an edge & Cut a cold thing at rest in thought. At the distance $x$ from the cut, the clock of the part passes anything but $2\pi x$ in each unit of its time, the fastest message counted as 1 \\ \addlinespace[3pt]
+Gravity between two masses & A clean experiment that should see gravity entangle them finds that it does not \\ \addlinespace[3pt]
+Interferometers & A length fluctuation of the $\sqrt{\ell_PL}$ kind is confirmed \\ \addlinespace[3pt]
+Alikeness & A constant of nature varies from place to place, with no deeper fixed law \\ \addlinespace[3pt]
+Finite room & Two observers out of each other’s reach do better in a test than finite rooms side by side can. Such tests exist, but none is small enough to run yet \\ \addlinespace[3pt]
+\end{longtable}}\par
+
+Most of these would also defeat standard physics. \textbf{No prediction here is made by this theory alone.} \texttt{THE\_\allowbreak ONE\_\allowbreak LAW.\allowbreak md}, section 16, lists the main bets of this account, each with what would lose it.
+
+\room{7\baselineskip}\subsection{Must it predict something new?}
+
+No. There are two ways to improve on a theory. One is to predict what it does not. The other is to remove something it never needed and show that the rest still follows. In 1905 Einstein’s account of moving bodies predicted what Lorentz’s already did. It removed the frame at absolute rest, and effects that had needed explaining became what one should expect.
+
+This paper makes a move of the second kind. It removes the outside view. Quantum theory then describes what round trips can tell a bounded observer. Space as a container is a picture drawn from outside. The puzzles begin when the first is read as a description of the second.
+
+All of this stands on a bet, but so does the usual picture. It bets that a space, a time and a list of facts were there first, and nobody inside can check that. The bet was placed so long ago that it no longer looks like one. So the question is not \emph{bet or no bet}. It is how many, what they explain, and whether they can be lost.
+
+That choice has a price. No experiment can favour this account over another that predicts the same. It has to be judged in other ways:
+
+\begin{itemize}
+\item \textbf{Is it correct?} Theorem 1 is machine-checked. The steps marked [D] are not.
+\item \textbf{Does it need less?} For quantum theory, hardly. For space and gravity there are fewer sentences, but each asks much (section 6).
+\item \textbf{Does it explain more?} It gives one reason for several puzzles, and it leaves others standing (section 7).
+\end{itemize}
+
+It can still lose, as the table above shows. And it stays incomplete where it rests on premises: records that can be held together without disturbing each other, rule 4 itself, and everything named in sections 4.3 and 4.4. Removing one of those would count for more than a new number.
+
+\room{7\baselineskip}\subsection{The same rules in other fields}
+
+Rules 2 and 3 are in daily use in fields that rarely cite one another: counting points on curves, colouring graphs, reading crystals, quark mixing, radio images. \texttt{PATTERNS.\allowbreak md} runs one meter on them, and \texttt{LEAPS.\allowbreak md} carries the same checks to eyes, minds, an AI and living networks. \texttt{ONE\_\allowbreak LOOP.\allowbreak md} gives one identity that we read behind most of them: a loop counted from outside equals the same loop counted from inside \textbf{[Lean]}. \texttt{WHAT\_\allowbreak A\_\allowbreak LOOP\_\allowbreak LEAVES.\allowbreak md} then asks what a loop can leave over \textbf{[Lean]}, and tries the answer on a sundial, yeast, populations, the expanding universe and music. It also says when what crosses a cut is one number, and shows that no ruler is needed to tell \textbf{[Lean]} (\texttt{one\_\allowbreak number\_\allowbreak iff\_\allowbreak loops\_\allowbreak close}).
+
+The search also reached an open puzzle. Qubits on several quantum computers fail the size test, and no cause had been found. By rules 1 to 3, if a qubit has only its two levels, the reason cannot be a hidden record with fixed odds that only one half of a run reads \textbf{[Lean]}. Something that both halves share can be. On one machine, IQM Garnet, the simplest candidate predicts the large failures without being shown them \textbf{[D]}: each pulse leaves a little of itself in the next. On IBM’s Torino the raw runs show a different one \textbf{[D]}: a hidden switch sends a few runs in a hundred wrong from start to finish. It predicts, without being shown them, how the failures change on all five failing qubits. The qubit’s own last answers help to set that switch, though the test takes every run to start fresh. By our estimate they write 30\% to 67\% of the failure \textbf{[D]}. On two other IBM machines our own blind test found no such switch, so it is a fact about Torino. The rest is open. These are findings about machines. Ordinary quantum theory says the same, so it does not favour this account.
+
+\room{7\baselineskip}\subsection{The laboratory door: the rescue window}
+
+The programme has one claim that does not wait for new physics. In a cell under oxidative stress, three return rates, measured while the cell can still recover, should give the time left for rescue:
+
+\[t=\frac{2}{r_m}\left[\arctan\frac{r_i}{r_m}+\arctan\frac{r_R}{r_m}\right],\]
+
+with nothing fitted. That one may go beyond an edge for a while and still come back, by how far and for how long, was shown by Ritchie, Karabacak and Sieber [\hyperlink{ref23}{23}], and for equal states before and after the formula is the border found by Enache and others [\hyperlink{ref24}{24}]. What the programme adds is that three return rates are all one has to measure, and that the two states may differ. The mathematics is machine-checked in the programme’s public library. The biology is untested in living cells, and the manuscript is under review at a journal. A look back of the programme at published yeast data, in November 2026, was mixed: the shape held, the timing did not.
+
+A first try was on public data, yeast at the edge of collapse. Of our eight locked predictions four failed and two passed. Two could not be tested, the formula among them, because that experiment stops at the edge. The number that four readings would give, here fitted to many pairs of days, came down to about 4 there, as the law asks of any such tipping point. But the prediction we had locked about it failed, and our forecast of the edge from the safe side came out half as high again as the truth (\texttt{patterns/\allowbreak YEAST.\allowbreak md}). A second try, on cyanobacteria under ever stronger light, passed none of its six locked predictions (\texttt{patterns/\allowbreak CYANO.\allowbreak md}). We had taken the light that comes through the water for the size of the crowd in it, and something else in the water moves faster. A law that knows nothing but an edge came close in both vessels, but only after the fact, and the record ends before either fall is complete.
+
+\textbf{What success would and would not show.} It would show that a bounded system’s distance from its edge can be read from inside, by how it returns. That is the programme’s central practice, and it would be a real result. It would \emph{not} confirm the quantum or gravitational kernel. The formula comes from how systems behave near a tipping point, and it would hold whether or not the four rules describe nature. The two share a law but not their premises. Take the tangent of $r_m t/2$ and the formula says that two return rates, in units of the third, add by the minus sign. That is the law of the turn, which is also the one-number core of the Singularity Inversion Hypothesis \textbf{[Lean]} (\texttt{sih\_\allowbreak adds}). Before the edge the same law has the plus sign, and there it is the Universal Hyperbolic Law (\texttt{WHAT\_\allowbreak A\_\allowbreak LOOP\_\allowbreak LEAVES.\allowbreak md}, section 3).
+
+\room{9\baselineskip}\section{9. The machine-checked part}
+
+The folder \texttt{formal/\allowbreak } contains 810 named theorems in Lean 4 with Mathlib, or 1,110 with the smaller steps inside their proofs. There are no gaps, and the audit finds only the standard axioms of Lean.
+
+\par\smallskip{\small\setlength\LTleft{0pt}\setlength\LTright{0pt}\setlength\LTpre{2pt}\setlength\LTpost{4pt}\begin{longtable}{@{}>{\raggedright\arraybackslash}p{\dimexpr0.3862\linewidth-1.0000\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr0.6138\linewidth-1.0000\tabcolsep}@{}}\toprule \textbf{Covered} & \textbf{Main theorems} \\ \midrule\endfirsthead\toprule \textbf{Covered} & \textbf{Main theorems} \\ \midrule\endhead\bottomrule\endfoot
+Where the theory ends & \texttt{three\_\allowbreak fates}, \texttt{fates\_\allowbreak exclusive}, \texttt{ending\_\allowbreak unique}, \texttt{extra\_\allowbreak premise\_\allowbreak removes\_\allowbreak world}, \texttt{values\_\allowbreak not\_\allowbreak fixed}, \texttt{capacity\_\allowbreak not\_\allowbreak fixed} \\ \addlinespace[3pt]
+The rules give quantum records, and only those & \texttt{bounded\_\allowbreak web\_\allowbreak iff\_\allowbreak quantum}, \texttt{web\_\allowbreak rules\_\allowbreak iff\_\allowbreak quantum}, \texttt{RecordWeb.\allowbreak unique}. For one observer: \texttt{rules\_\allowbreak iff\_\allowbreak quantum}, \texttt{QuantumWeb.\allowbreak unique} \\ \addlinespace[3pt]
+Two rules are enough & \texttt{two\_\allowbreak rules\_\allowbreak iff\_\allowbreak quantum}, \texttt{SideWeb.\allowbreak whole}, \texttt{SideWeb.\allowbreak bounded} \\ \addlinespace[3pt]
+One law is enough & \texttt{one\_\allowbreak law\_\allowbreak iff\_\allowbreak quantum}, \texttt{one\_\allowbreak law\_\allowbreak for\_\allowbreak a\_\allowbreak web}, \texttt{one\_\allowbreak law\_\allowbreak everywhere}, \texttt{start\_\allowbreak is\_\allowbreak free}. If staying put counts as one, the law for two travellers already says that loops just multiply: \texttt{two\_\allowbreak are\_\allowbreak enough} \\ \addlinespace[3pt]
+The skeleton & \texttt{the\_\allowbreak whole}, \texttt{the\_\allowbreak cut}, \texttt{the\_\allowbreak part}, \texttt{the\_\allowbreak clock}, \texttt{time\_\allowbreak is\_\allowbreak between}, \texttt{the\_\allowbreak way\_\allowbreak back} \\ \addlinespace[3pt]
+Where chance comes from & \texttt{little\_\allowbreak turns\_\allowbreak quarrel}, \texttt{quarrel\_\allowbreak meter}, \texttt{quarrel\_\allowbreak needs\_\allowbreak endless\_\allowbreak ways}, \texttt{only\_\allowbreak one\_\allowbreak chance\_\allowbreak rule} \\ \addlinespace[3pt]
+Every road & \texttt{every\_\allowbreak road}, \texttt{every\_\allowbreak trajectory}, \texttt{closes\_\allowbreak after\_\allowbreak iff}, \texttt{flat\_\allowbreak sheet} \\ \addlinespace[3pt]
+What a view from outside would take & \texttt{outside\_\allowbreak view\_\allowbreak iff}, \texttt{one\_\allowbreak clock\_\allowbreak iff\_\allowbreak strangers}, \texttt{flat\_\allowbreak is\_\allowbreak never\_\allowbreak shown}, \texttt{endless\_\allowbreak room\_\allowbreak is\_\allowbreak never\_\allowbreak shown}, \texttt{order\_\allowbreak free\_\allowbreak is\_\allowbreak a\_\allowbreak list}, \texttt{sharing\_\allowbreak adds\_\allowbreak iff\_\allowbreak edge}, \texttt{law\_\allowbreak by\_\allowbreak counting}, \texttt{paradox\_\allowbreak names\_\allowbreak an\_\allowbreak extra} \\ \addlinespace[3pt]
+Why the outside looks so natural & \texttt{written\_\allowbreak down\_\allowbreak is\_\allowbreak a\_\allowbreak list}, \texttt{nobody\_\allowbreak can\_\allowbreak tell\_\allowbreak the\_\allowbreak order}, \texttt{told\_\allowbreak elsewhere\_\allowbreak missing\_\allowbreak here}, \texttt{many\_\allowbreak marks\_\allowbreak leave\_\allowbreak nothing}, \texttt{slow\_\allowbreak ones\_\allowbreak share\_\allowbreak a\_\allowbreak clock} \\ \addlinespace[3pt]
+The clock on the wall & \texttt{wall\_\allowbreak clock\_\allowbreak iff\_\allowbreak balance} \\ \addlinespace[3pt]
+What the law leaves open & \texttt{nothing\_\allowbreak is\_\allowbreak lawful}, \texttt{worlds\_\allowbreak side\_\allowbreak by\_\allowbreak side} \\ \addlinespace[3pt]
+Who can find anything out & \texttt{no\_\allowbreak whole\_\allowbreak of\_\allowbreak the\_\allowbreak law\_\allowbreak finds\_\allowbreak out}, \texttt{finder\_\allowbreak is\_\allowbreak one}, \texttt{storey\_\allowbreak needs}, \texttt{there\_\allowbreak is\_\allowbreak a\_\allowbreak last\_\allowbreak looker} \\ \addlinespace[3pt]
+Whose notes are they & \texttt{only\_\allowbreak looking\_\allowbreak back\_\allowbreak gets\_\allowbreak there}, \texttt{exchange\_\allowbreak their\_\allowbreak notes}, \texttt{who\_\allowbreak does\_\allowbreak not\_\allowbreak look\_\allowbreak does\_\allowbreak not\_\allowbreak care}, \texttt{its\_\allowbreak edge\_\allowbreak is\_\allowbreak not\_\allowbreak up\_\allowbreak to\_\allowbreak us} \\ \addlinespace[3pt]
+Yesterday and tomorrow & \texttt{balance\_\allowbreak iff\_\allowbreak notes\_\allowbreak tell\_\allowbreak both\_\allowbreak ways}, \texttt{notes\_\allowbreak tell\_\allowbreak both\_\allowbreak ways\_\allowbreak iff\_\allowbreak every\_\allowbreak loop} \\ \addlinespace[3pt]
+Living water & \texttt{no\_\allowbreak return\_\allowbreak faster\_\allowbreak than\_\allowbreak the\_\allowbreak pump}, \texttt{no\_\allowbreak fall\_\allowbreak faster\_\allowbreak than\_\allowbreak the\_\allowbreak pump}, \texttt{near\_\allowbreak an\_\allowbreak edge\_\allowbreak one\_\allowbreak number\_\allowbreak is\_\allowbreak enough} \\ \addlinespace[3pt]
+The size test, and what a failure means & \texttt{meter\_\allowbreak reads\_\allowbreak size}, \texttt{overlap\_\allowbreak table\_\allowbreak zero}, \texttt{secret\_\allowbreak of\_\allowbreak readings}, \texttt{secret\_\allowbreak of\_\allowbreak preparations}, \texttt{shared\_\allowbreak secret\_\allowbreak shows}, \texttt{secret\_\allowbreak size} \\ \addlinespace[3pt]
+Links to other fields & \texttt{curve\_\allowbreak iff}, \texttt{two\_\allowbreak answers\_\allowbreak no\_\allowbreak direction}, \texttt{three\_\allowbreak answers\_\allowbreak direction} \\ \addlinespace[3pt]
+What a bounded observer cannot do alone & \texttt{always\_\allowbreak wrong\_\allowbreak somewhere}, \texttt{no\_\allowbreak full\_\allowbreak self\_\allowbreak portrait}, \texttt{echo\_\allowbreak keeps}, \texttt{world\_\allowbreak corrects} \\ \addlinespace[3pt]
+Full and edge & \texttt{full\_\allowbreak is\_\allowbreak edge}, \texttt{one\_\allowbreak rest\_\allowbreak without\_\allowbreak a\_\allowbreak feeding\_\allowbreak loop} \\ \addlinespace[3pt]
+One loop, from outside and from inside & \texttt{outside\_\allowbreak is\_\allowbreak inside}, \texttt{count\_\allowbreak from\_\allowbreak outside}, \texttt{edge\_\allowbreak is\_\allowbreak root}, \texttt{same\_\allowbreak steps\_\allowbreak same\_\allowbreak loops} \\ \addlinespace[3pt]
+Rule 3 has no rivals & \texttt{only\_\allowbreak sign\_\allowbreak rule}, \texttt{odds\_\allowbreak of\_\allowbreak the\_\allowbreak rule} \\ \addlinespace[3pt]
+What a memory can learn from its own checks & \texttt{diary\_\allowbreak is\_\allowbreak regions}, \texttt{kept\_\allowbreak unless\_\allowbreak it\_\allowbreak goes\_\allowbreak round} \\ \addlinespace[3pt]
+When one number crosses, and in which currency & \texttt{one\_\allowbreak number\_\allowbreak iff\_\allowbreak loops\_\allowbreak close}, \texttt{currency\_\allowbreak unique}, \texttt{uhl\_\allowbreak has\_\allowbreak one\_\allowbreak currency} \\ \addlinespace[3pt]
+Form and not content & \texttt{every\_\allowbreak size\_\allowbreak allowed} \\ \addlinespace[3pt]
+Webs of quantum records obey rules 1 to 3 & \texttt{no\_\allowbreak starting\_\allowbreak point}, \texttt{no\_\allowbreak special\_\allowbreak viewpoint}, \texttt{no\_\allowbreak negative\_\allowbreak chances}, \texttt{capacity\_\allowbreak rule} \\ \addlinespace[3pt]
+Whole-number capacity and weights & \texttt{capacity\_\allowbreak whole}, \texttt{capacity\_\allowbreak exact}, \texttt{capacity\_\allowbreak unique}, \texttt{whole\_\allowbreak number\_\allowbreak weight} \\ \addlinespace[3pt]
+Classical parts and quantum twins & \texttt{classical\_\allowbreak parts\_\allowbreak definite}, \texttt{twin\_\allowbreak share\_\allowbreak uncertain} \\ \addlinespace[3pt]
+No master table: finitely many lists of answers, written down beforehand and mixed in any way, cannot give the agreement $\cos(x-y)$ for all $x$ and $y$. That a quantum pair gives it is textbook \textbf{[P]} & \texttt{master\_\allowbreak table\_\allowbreak bound}, \texttt{quantum\_\allowbreak exceeds\_\allowbreak table}, \texttt{small\_\allowbreak cut\_\allowbreak without\_\allowbreak a\_\allowbreak list} \\ \addlinespace[3pt]
+Why complex numbers & \texttt{RealWeb.\allowbreak quantum}, \texttt{Joint.\allowbreak complex}, \texttt{Joint.\allowbreak shared}, \texttt{pair\_\allowbreak joint}. The count: \texttt{real\_\allowbreak count}, \texttt{quaternionic\_\allowbreak count} \\ \addlinespace[3pt]
+How records combine & \texttt{Held.\allowbreak joint}, \texttt{HeldAll.\allowbreak tensor\_\allowbreak rule}, \texttt{HeldAll.\allowbreak undivided}, \texttt{held\_\allowbreak all\_\allowbreak exists}. For two: \texttt{Held.\allowbreak tensor\_\allowbreak rule} \\ \addlinespace[3pt]
+The Möbius loop & \texttt{twist\_\allowbreak invariant}, \texttt{twist\_\allowbreak obstructs}, \texttt{mobius\_\allowbreak is\_\allowbreak mirror} \\ \addlinespace[3pt]
+Light cone, boosts and echoes & \texttt{det\_\allowbreak event}, \texttt{interval\_\allowbreak invariant}, \texttt{carried\_\allowbreak step\_\allowbreak is\_\allowbreak turn}, \texttt{echo\_\allowbreak eq\_\allowbreak two\_\allowbreak iff} \\ \addlinespace[3pt]
+What moves & \texttt{speed\_\allowbreak is\_\allowbreak evidence}, \texttt{moving\_\allowbreak clocks\_\allowbreak go\_\allowbreak slow}, \texttt{own\_\allowbreak time\_\allowbreak is\_\allowbreak shared}, \texttt{light\_\allowbreak is\_\allowbreak sure}, \texttt{someone\_\allowbreak goes\_\allowbreak along\_\allowbreak iff}, \texttt{the\_\allowbreak straight\_\allowbreak way\_\allowbreak takes\_\allowbreak longest}, \texttt{a\_\allowbreak full\_\allowbreak turn\_\allowbreak leaves\_\allowbreak a\_\allowbreak sign} \\ \addlinespace[3pt]
+Content and account & \texttt{content\_\allowbreak costs}, \texttt{one\_\allowbreak account} \\ \addlinespace[3pt]
+What is empty gives nothing & \texttt{empty\_\allowbreak gives\_\allowbreak nothing}, \texttt{a\_\allowbreak whole\_\allowbreak gives\_\allowbreak nothing\_\allowbreak iff}, \texttt{one\_\allowbreak cone\_\allowbreak for\_\allowbreak all}, \texttt{one\_\allowbreak pace\_\allowbreak for\_\allowbreak all}, \texttt{nothing\_\allowbreak to\_\allowbreak win\_\allowbreak is\_\allowbreak at\_\allowbreak rest}, \texttt{no\_\allowbreak fixed\_\allowbreak crowd\_\allowbreak is\_\allowbreak enough} \\ \addlinespace[3pt]
+Why doubt sits on the edge & \texttt{doubt\_\allowbreak sits\_\allowbreak on\_\allowbreak the\_\allowbreak edge}, \texttt{one\_\allowbreak ruler\_\allowbreak on\_\allowbreak an\_\allowbreak edge} \\ \addlinespace[3pt]
+What small loops leave adds up, near enough & \texttt{little\_\allowbreak adds}, \texttt{half\_\allowbreak each\_\allowbreak way\_\allowbreak leaves\_\allowbreak a\_\allowbreak quarter} \\ \addlinespace[3pt]
+From steps to turns & \texttt{steps\_\allowbreak tell\_\allowbreak turns}, \texttt{where\_\allowbreak is\_\allowbreak a\_\allowbreak name}, \texttt{pairs\_\allowbreak alike} \\ \addlinespace[3pt]
+What small loops make of a ball & \texttt{ladder\_\allowbreak bends}, \texttt{same\_\allowbreak echo\_\allowbreak time}, \texttt{same\_\allowbreak room}, \texttt{one\_\allowbreak price}, \texttt{only\_\allowbreak one\_\allowbreak clock\_\allowbreak for\_\allowbreak a\_\allowbreak ball} \\ \addlinespace[3pt]
+Half way round the loop & \texttt{half\_\allowbreak a\_\allowbreak round\_\allowbreak swaps}, \texttt{inward\_\allowbreak iff\_\allowbreak two\_\allowbreak pi}, \texttt{there\_\allowbreak is\_\allowbreak such\_\allowbreak a\_\allowbreak cut}, \texttt{how\_\allowbreak hot\_\allowbreak an\_\allowbreak edge\_\allowbreak is}, \texttt{moving\_\allowbreak is\_\allowbreak the\_\allowbreak clock}, \texttt{two\_\allowbreak clocks\_\allowbreak differ\_\allowbreak by\_\allowbreak a\_\allowbreak step} \\ \addlinespace[3pt]
+What the premises about gravity come down to & \texttt{two\_\allowbreak rulers\_\allowbreak agree\_\allowbreak iff}, \texttt{clocks\_\allowbreak read\_\allowbreak one\_\allowbreak table}, \texttt{empty\_\allowbreak iff\_\allowbreak balance} \\ \addlinespace[3pt]
+Gravity, if its premises hold & \texttt{gravity\_\allowbreak from\_\allowbreak steps}, \texttt{at\_\allowbreak rest\_\allowbreak iff}, \texttt{what\_\allowbreak goes\_\allowbreak in\_\allowbreak comes\_\allowbreak out}. With an account in place of empty balls: \texttt{rulers\_\allowbreak agree\_\allowbreak iff}. With the table left open: \texttt{gravity\_\allowbreak from\_\allowbreak two\_\allowbreak rulers}. The older way: \texttt{einstein\_\allowbreak of\_\allowbreak one\_\allowbreak account}, \texttt{gravity\_\allowbreak from\_\allowbreak the\_\allowbreak cut} \\ \addlinespace[3pt]
+The loop & \texttt{there\_\allowbreak and\_\allowbreak back}, \texttt{line\_\allowbreak moves} \\ \addlinespace[3pt]
+The shorter circle & \texttt{the\_\allowbreak circle}, \texttt{same\_\allowbreak world\_\allowbreak iff\_\allowbreak same\_\allowbreak loops}, \texttt{clock\_\allowbreak worlds} \\ \addlinespace[3pt]
+What a loop can leave over & \texttt{what\_\allowbreak a\_\allowbreak loop\_\allowbreak leaves}, \texttt{outside\_\allowbreak view\_\allowbreak iff}, \texttt{no\_\allowbreak arrow\_\allowbreak in\_\allowbreak the\_\allowbreak whole}, \texttt{whole\_\allowbreak leaves\_\allowbreak a\_\allowbreak turn}, \texttt{part\_\allowbreak twist}, \texttt{no\_\allowbreak start\_\allowbreak iff\_\allowbreak unsure} \\ \addlinespace[3pt]
+One law with two signs & \texttt{reading\_\allowbreak mul}, \texttt{uhl\_\allowbreak adds}, \texttt{sih\_\allowbreak adds}, \texttt{one\_\allowbreak stone\_\allowbreak both\_\allowbreak laws}, \texttt{runaway\_\allowbreak is\_\allowbreak zero} \\ \addlinespace[3pt]
+Six statements that are one, and a finite “now” & \texttt{floating}, \texttt{finite\_\allowbreak now}, \texttt{WebRules.\allowbreak cut} \\ \addlinespace[3pt]
+What to measure & \texttt{four\_\allowbreak shadows}, \texttt{balance\_\allowbreak iff\_\allowbreak every\_\allowbreak loop}, \texttt{steps\_\allowbreak hide\_\allowbreak what\_\allowbreak loops\_\allowbreak show}, \texttt{loops\_\allowbreak iff\_\allowbreak readings} \\ \addlinespace[3pt]
+\end{longtable}}\par
+
+\textbf{One detail for a reader.} In the main theorems, rule 3 is written step by step: the first trip either closes alone or joins one of the others. The theorem \texttt{joined\_\allowbreak eq\_\allowbreak signedSum} proves that this equals the signed sum over all ways of joining, for any values at all. \texttt{web\_\allowbreak rules\_\allowbreak usual} states the rules with that sum.
+
+\textbf{Not covered:} rule 4 as part of Theorem 1, the second route to complex records in full, composites with no joint chart, merging of charts, sharp curvature, the area rule, the step in section 4.2 from no special viewpoint to one law throughout the web, that the links of section 4.4 fit together as told there, and the source of its premises. Python checks test examples of these. They do not prove them.
+
+\room{9\baselineskip}\section{10. What is missing}
+
+\begin{itemize}
+\item Independent review of any of this, starting with whether the Lean statement of Theorem 1 says what is meant.
+\item A reason, from loops alone, for the three premises of section 4.4. Why is there one light for all? Why is what is empty for one empty for all? And why is every place, near enough, almost empty? A smooth space is what the last one looks like. It is not derived.
+\item A conflict between rule 4, which always needs a larger system, and a largest cosmic horizon. \texttt{THE\_\allowbreak ONE\_\allowbreak LAW.\allowbreak md}, section 6, asks less: a record and its twin together need no further one.
+\item Motion whose speed is itself uncertain.
+\item A reason why records can be held together without disturbing each other. Complex numbers and the tensor rule both rest on it.
+\item The constants, the kinds of matter, the early universe, why the arrow of time points as it does, single outcomes, and why anything is felt.
+\end{itemize}
+
+A list of ideas that were tried and failed is in \texttt{THE\_\allowbreak CLOSED\_\allowbreak LAW.\allowbreak md}.
+
+\room{9\baselineskip}\section{11. Place in the programme}
+
+The capstone and its eight companion papers assumed homogeneity, self-duality and a link between readings and generators, and it stated that its closure was operational and not a derivation of physics. This manuscript does not change those papers. It offers reasons for several of their premises and uses the capstone’s completion criterion to say where the programme ends. \texttt{THE\_\allowbreak ONE\_\allowbreak LAW.\allowbreak md} gives the same theory from its shortest statement, with the map of every road that leads on from it, what a view from outside would take, and what is left to run. \texttt{PROGRAMME\_\allowbreak MAP.\allowbreak md} places every paper.
+
+\room{9\baselineskip}\section{Credit}
+
+Nearly every component is known. The trace identities are due to Frobenius, Procesi and Razmyslov. Related reconstructions of quantum theory are by Hardy; Chiribella, D’Ariano and Perinotti; and Barnum, Wilce and others. Relational views are due to Rovelli, and timeless ones to Page and Wootters. Asking which assumption buys which piece of the usual picture is an old way to work. Ehlers, Pirani and Schild did it for the geometry of spacetime in 1972, and Rovelli has a table of this kind for time alone. Space from two-level records was studied by von Weizsäcker, and by Müller and Masanes. Webs without special viewpoints are due to Aldous and Lyons.
+
+Gravity from horizon capacity is due to Jacobson. So is the statement, of 2015, that small empty balls are as unsure as their room allows, for everyone, exactly where Einstein’s equation holds. Bueno, Min, Speranza and Visser carried it to other theories of gravity, to first order. A relative of it, for balls on the edge of a curved world, is in Faulkner and others, and a version for empty space, checked by machine, is reported by Kaplanski. That half a round of the twist swaps the two sides is Tomita’s and Takesaki’s, and that a step leads inward exactly if it arrives half way round as its own mirror image is in Longo and Witten. That the clock of an edge has only one pace is in Borchers, and the way back is in Wiesbrock. Davidson showed that of three things any two give the third, if a mirror turns every step into its opposite: steps turn one way only, they lead inward, and the clock keeps this pace. That inward steps which turn one way only force the pace was checked by machine in Davis’s library hilbert6 and by Basa, both in 2026. That only what is in heat balance, or is the cheapest there is, gives nothing, however many copies one takes, is due to Pusz and Woronowicz and to Lenard, and that what is empty gives nothing to anyone who moves steadily is Kuckert’s thought. That finite doubt sits on the edge, if it is the same for everyone who moves, is Casini’s. That the mass of a thing fits the measure of sharing was seen by Chin and Lee, and we only read it for clocks.
+
+The working notes cite these and others, and \texttt{THE\_\allowbreak ONE\_\allowbreak LAW.\allowbreak md}, section 17, has a table of them. In December 2026 the linked sources were looked up, by page, abstract or register. The author still has to read the ones this paper leans on, and some attributions without a link rest on general knowledge. What is offered here is the reading that joins them and the argument about where it ends. We have not established that either is new.
+
+Prepared with assistance from Claude and other AI systems. The author is responsible for final review.
+
+
+\section{References}
+{\small\begin{list}{}{\setlength{\leftmargin}{2.6em}\setlength{\labelwidth}{2.2em}\setlength{\labelsep}{.4em}\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}}\sloppy
+\item[\hypertarget{ref1}{[1]}] Jacobson T. Thermodynamics of spacetime: the Einstein equation of state. \emph{Phys Rev Lett} 1995;75:1260. \href{https://arxiv.org/abs/gr-qc/9504004}{gr-qc/9504004}
+\item[\hypertarget{ref2}{[2]}] Jacobson T. Entanglement equilibrium and the Einstein equation. 2015. \href{https://arxiv.org/abs/1505.04753}{1505.04753}
+\item[\hypertarget{ref3}{[3]}] Chiribella G, D’Ariano GM, Perinotti P. Informational derivation of quantum theory. \href{https://arxiv.org/abs/1011.6451}{1011.6451}
+\item[\hypertarget{ref4}{[4]}] Barnum H, Wilce A. Local tomography and the Jordan structure of quantum theory. \href{https://arxiv.org/abs/1202.4513}{1202.4513}
+\item[\hypertarget{ref5}{[5]}] Barnum H, Gaebler CP, Wilce A. Ensemble steering, weak self-duality, and the structure of probabilistic theories. \href{https://arxiv.org/abs/0912.5532}{0912.5532}
+\item[\hypertarget{ref6}{[6]}] Müller MP, Masanes L. Three-dimensionality of space and the quantum bit. \href{https://arxiv.org/abs/1206.0630}{1206.0630}
+\item[\hypertarget{ref7}{[7]}] Aldous D, Lyons R. Processes on unimodular random networks. \href{https://arxiv.org/abs/math/0603062}{math/0603062}
+\item[\hypertarget{ref8}{[8]}] Popescu S, Short AJ, Winter A. Entanglement and the foundations of statistical mechanics. \href{https://arxiv.org/abs/quant-ph/0511225}{quant-ph/0511225}
+\item[\hypertarget{ref9}{[9]}] Chandrasekaran V, Longo R, Penington G, Witten E. An algebra of observables for de Sitter space. \href{https://arxiv.org/abs/2206.10780}{2206.10780}
+\item[\hypertarget{ref10}{[10]}] Bong KW, and others. A strong no-go theorem on the Wigner’s friend paradox. \href{https://arxiv.org/abs/1907.05607}{1907.05607}
+\item[\hypertarget{ref11}{[11]}] Murray DJ. \emph{The Bounded Observer}, capstone and companion papers 1 to 8, October 2026. SSRN, received and not peer reviewed.
+\item[\hypertarget{ref12}{[12]}] Renou MO, and others. Quantum theory based on real numbers can be experimentally falsified. \emph{Nature} 2021. \href{https://arxiv.org/abs/2101.10873}{2101.10873}
+\item[\hypertarget{ref13}{[13]}] Freedman M, Lovász L, Schrijver A. Reflection positivity, rank connectivity, and homomorphism of graphs. \emph{J Amer Math Soc} 2007;20:37. \href{https://arxiv.org/abs/math/0404468}{math/0404468}
+\item[\hypertarget{ref14}{[14]}] Doplicher S, Haag R, Roberts JE. Local observables and particle statistics. \emph{Commun Math Phys} 1971;23:199 and 1974;35:49.
+\item[\hypertarget{ref15}{[15]}] Borchers HJ. The CPT-theorem in two-dimensional theories of local observables. \emph{Commun Math Phys} 1992;143:315.
+\item[\hypertarget{ref16}{[16]}] Wiesbrock HW. A comment on a recent work of Borchers. \emph{Lett Math Phys} 1992. \href{https://doi.org/10.1007/BF00398312}{10.1007/BF00398312}
+\item[\hypertarget{ref17}{[17]}] Araki H, Zsidó L. Extension of the structure theorem of Borchers and its application to half-sided modular inclusions. \href{https://arxiv.org/abs/math/0412061}{math/0412061}
+\item[\hypertarget{ref18}{[18]}] Pusz W, Woronowicz SL. Passive states and KMS states for general quantum systems. \emph{Commun Math Phys} 1978;58:273. \href{https://link.springer.com/doi/10.1007/BF01614224}{10.1007/BF01614224}
+\item[\hypertarget{ref19}{[19]}] Lenard A. Thermodynamical proof of the Gibbs formula for elementary quantum systems. \emph{J Stat Phys} 1978;19:575.
+\item[\hypertarget{ref20}{[20]}] Kuckert B. Covariant thermodynamics of quantum systems: passivity, semipassivity, and the Unruh effect. \href{https://arxiv.org/abs/hep-th/0107236}{hep-th/0107236}
+\item[\hypertarget{ref21}{[21]}] Casini H. Geometric entropy, area, and strong subadditivity. \href{https://arxiv.org/abs/hep-th/0312238}{hep-th/0312238}
+\item[\hypertarget{ref22}{[22]}] Chin S, Lee S. Momentum bispinor, two-qubit entanglement and twistor space. 2014. \href{https://arxiv.org/abs/1407.2492}{1407.2492}
+\item[\hypertarget{ref23}{[23]}] Ritchie P, Karabacak Ö, Sieber J. Inverse-square law between time and amplitude for crossing tipping thresholds. \emph{Proc R Soc A} 2019;475:20180504. \href{https://doi.org/10.1098/rspa.2018.0504}{10.1098/rspa.2018.0504}
+\item[\hypertarget{ref24}{[24]}] Enache E, Kozak O, Wunderling N, Vollmer J. Constraining safe and unsafe overshoots in saddle-node bifurcations. \emph{Chaos} 2025;35:013157. \href{https://doi.org/10.1063/5.0197940}{10.1063/5.0197940}
+\item[\hypertarget{ref25}{[25]}] Bueno P, Min VS, Speranza AJ, Visser MR. Entanglement equilibrium for higher order gravity. 2016. \href{https://arxiv.org/abs/1612.04374}{1612.04374}
+\item[\hypertarget{ref26}{[26]}] Faulkner T, and others. Gravitation from entanglement in holographic CFTs. 2013. \href{https://arxiv.org/abs/1312.7856}{1312.7856}
+\item[\hypertarget{ref27}{[27]}] Kaplanski P. Formalization in Lean 4 / Mathlib, QIQT-H. 2026. Web page, not peer reviewed. \href{https://qiqt.org/formalization/}{qiqt.org/formalization}
+\item[\hypertarget{ref28}{[28]}] Davidson DR. Endomorphism semigroups and lightlike translations. 1995. \href{https://arxiv.org/abs/funct-an/9505002}{funct-an/9505002}
+\item[\hypertarget{ref29}{[29]}] Longo R, Witten E. An algebraic construction of boundary quantum field theory. 2010. \href{https://arxiv.org/abs/1004.0616}{1004.0616}
+\item[\hypertarget{ref30}{[30]}] Davis KJ. \emph{hilbert6}, a library in Lean 4. 2026. \href{https://github.com/hilbert6/hilbert6/blob/main/Hilbert6/AQFT/Borchers.lean}{Borchers.lean}
+\item[\hypertarget{ref31}{[31]}] Basa B. \emph{Formal.ModularReconstruction}, in Lean 4. 2026. \href{https://github.com/borab96/Formal.ModularReconstruction/blob/main/formal/HalfSidedModularReconstruction/StandardSubspace/Borchers.lean}{Borchers.lean}
+\item[\hypertarget{ref32}{[32]}] Linnemann N, Read J. Constructive axiomatics in spacetime physics part I: walkthrough to the Ehlers-Pirani-Schild axiomatisation. 2021. \href{https://arxiv.org/abs/2112.14063}{2112.14063}
+\item[\hypertarget{ref33}{[33]}] Rovelli C. The layers that build up the notion of time. 2021. \href{https://arxiv.org/abs/2105.00540}{2105.00540}
+\item[\hypertarget{ref34}{[34]}] Lieb EH, Ruskai MB. Proof of the strong subadditivity of quantum-mechanical entropy. \emph{J Math Phys} 1973;14:1938. \href{https://doi.org/10.1063/1.1666274}{10.1063/1.1666274}
+\end{list}}
+\end{document}

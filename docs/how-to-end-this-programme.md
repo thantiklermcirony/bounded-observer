@@ -1,0 +1,11 @@
+# How to end this programme
+
+> This stood on the [front page](../README.md#how-to-end-this-programme) until December 2026. It is kept word for word, and only its links were adapted. The fields that it means are named in [what this programme claims](what-you-are.md), and the failed extensions in [the record](the-record.md). Its last sentence was written before the One Law release, and [more have failed since](claims.md#falsified-extensions-f). How the One Law itself can be lost is said in section 16 of [its paper](../papers/one-law-2026-12-17/THE_ONE_LAW.md).
+
+A framework that cannot be ended is not science, so here is the list. Any one of these closes it, and this repository would rather hold the finding than not.
+
+1. **No quantity that matters meets the four conditions.** The theorems cannot be wrong; they can be empty. For each field named at the top of this page, take the quantity the claim is about and test what the proofs force: no effect of order, one ceiling from every triple of readings ([`ceiling_identity`](../formal/BoundedObserver/Ceiling.lean)), one unchanged cross-ratio ([`crossRatio_eadd`](../formal/BoundedObserver/Projective.lean)), no end reached in finitely many steps. A quantity that fails is outside the law. If every one fails, the convergence claim is finished. An earlier version of this item offered "a finite path to zero error" as the test. That was too safe: established physics already forbids it in several of these fields, so passing it would have shown nothing about this programme.
+2. **Additive composition under own units.** Two effects on a bounded system that simply sum, measured in that system's own units, with no saturation. The failed cell-screen extensions above are not this — they fell short of adding, by a measured 0.62 to 0.92, on every ruler tried — but they are a loss of a different kind, and they are listed as one.
+3. **Recovery that does not track margin.** A system followed over time whose return rate carries no information about its distance to collapse. That kills the cancer door and most of what rests on it.
+
+The reason the `[F]` room is kept full and public is that this list is meant seriously. Five extensions have already been retired by it.

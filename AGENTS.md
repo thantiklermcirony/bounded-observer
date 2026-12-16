@@ -8,12 +8,13 @@ This repository is the canonical entrance and branch registry for a research pro
 | --- | --- |
 | Current operational framework | `papers/library-2026-10-12/papers/capstone.md` |
 | A mathematical result | The relevant paper in `papers/library-2026-10-12/papers/`, with its premises |
+| The One Law, its bets and its failures | `papers/one-law-2026-12-17/README.md` first, then `papers/one-law-2026-12-17/THE_ONE_LAW.md`, with its premises |
 | Identity and branch relationships | `docs/project-structure.md` and `registry/branches.json` |
 | A new extension | `docs/branch-contract.md` |
 | Publication and correction status | `papers/PUBLICATION_STATUS_2026-10-13.md` |
 | Earlier composition theorems | Frozen `papers/capstone/`, version 2.1 |
 | Any claim's mark, test and loss condition | `registry/claims.json` (rendered at `docs/claims.md`) |
-| A machine-checked statement, or a verdict on a proposed law | `formal/` and `formal/BoundedObserver/README.md` |
+| A machine-checked statement, or a verdict on a proposed law | `formal/` and `formal/BoundedObserver/README.md`; for names that begin with `InsideKernel.`, `papers/one-law-2026-12-17/formal/` |
 | Historical claims and failures | `registry/atlas.csv`, `registry/legacy/` and `experiments/` |
 | A component's scientific outcome | Its authoritative dated result, not a stale README |
 
@@ -27,7 +28,7 @@ Distinguish projective/rank boundaries, supplied boundary data and spacetime hor
 
 ## Preserve the record
 
-The October snapshot and its manifest are frozen. Reproduce checks or builds in a separate working copy; `run_checks.py` writes receipts. A mathematical revision needs a new dated release, checks, PDF inspection and a new manifest.
+The October snapshot and its manifest are frozen. Reproduce checks or builds in a separate working copy; `run_checks.py` writes receipts. A mathematical revision needs a new dated release, checks, PDF inspection and a new manifest. The same holds for `papers/one-law-2026-12-17/`. Its manifest names every file, and its locked predictions (`patterns/YEAST.md`, `patterns/CYANO.md`, `patterns/PREDICTIONS.md`) stay byte for byte as they are.
 
 Keep v2.1 sources, original identifiers, failed tests and dated corrections. SSRN completeness review is not peer review. Proposed author corrections are not journal-issued corrigenda. Keep private author/editor materials, raw physiological recordings, credentials and deployment configuration out of public files.
 
@@ -42,10 +43,17 @@ python registry/validate_programme.py
 python registry/validate_claims.py --check
 python site/build_evidence.py
 python site/build_programme.py
+python .github/scripts/formulas.py --check
+python docs/link_theorems.py
+python site/build_reading.py
+python site/build_discovery.py
 python registry/legacy/validate_inventory.py
+python .github/scripts/one_law_audit.py check papers/one-law-2026-12-17/formal
 ```
 
-A new or changed claim goes in `registry/claims.json`; a [P] claim marked machine-checked must name Lean theorems that pass the Lean workflow. Lean cannot be run without Mathlib's prebuilt files, so the workflow on GitHub is the checker.
+`docs/link_theorems.py` points the links of the dictionary and of the questions at the lines where the theorems stand now. `site/build_reading.py` makes the reading pages in `site/read/` from the papers of the release. `site/build_discovery.py` runs after the other builders. From the pages, the registries, `llms.txt` and the key documents it makes the tags for search engines and link previews, `site/llms.txt`, `site/llms-full.txt` and `site/sitemap.xml`, and it checks the addresses in them and in the citation records. Commit what they write. With `--check` each of the three writes nothing and fails if something is out of date.
+
+A new or changed claim goes in `registry/claims.json`; a [P] claim marked machine-checked must name Lean theorems that pass the Lean workflow, or, for names that begin with `InsideKernel.`, the One Law workflow. Lean cannot be run without Mathlib's prebuilt files, so the workflow on GitHub is the checker.
 
 Code changes need checks appropriate to their behavior. Documentation changes need accurate dependencies, functioning links and source-supported statements. Do not write mirrored tests for simple prose edits.
 

@@ -5,12 +5,15 @@
   python registry/validate_claims.py --check          validate, and fail if docs/claims.md is stale
   python registry/validate_claims.py --checked FILE   also require every Lean name to be in FILE,
                                                       the list of theorems the Lean audit passed
+  python registry/validate_claims.py --checked-one-law FILE
+                                                      the same for the names that begin with
+                                                      InsideKernel., from the One Law workflow
 
 The ledger passes when every claim carries what its mark requires:
 
   [P]  how it is proved: "machine" (every part is a Lean theorem), "machine-part" (some of it is,
        and "gap" says what is not) or "paper" (with where the proof is). Lean names must exist in
-       formal/.
+       formal/, or, if they begin with InsideKernel., in the library of the One Law release.
   [D]  what check it is waiting for.
   [H]  a test, a way to lose, and its present state.
   [F]  the result, the date, and where the record is kept.
@@ -27,6 +30,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 LEDGER = ROOT / "registry" / "claims.json"
 PAGE = ROOT / "docs" / "claims.md"
+ONE_LAW = ROOT / "papers" / "one-law-2026-12-17" / "formal"
 MARKS = {"P": "Proved", "D": "Derived, awaiting a check", "H": "Open bet", "F": "Falsified extension"}
 REQUIRED = {
     "P": ["proof"],
@@ -38,7 +42,7 @@ PROOFS = {"machine", "machine-part", "paper"}
 
 
 def lean_names():
-    """Names of the theorems declared in formal/ (read from the sources)."""
+    """Names of the theorems declared in formal/ and in the One Law library (read from the sources)."""
     spec = importlib.util.spec_from_file_location(
         "lean_audit", ROOT / ".github" / "scripts" / "lean_audit.py")
     mod = importlib.util.module_from_spec(spec)
@@ -46,10 +50,15 @@ def lean_names():
     formal = ROOT / "formal"
     rescue = re.findall(r"^#print axioms\s+(\S+)\s*$",
                         (formal / "RescueWindow.lean").read_text(encoding="utf-8"), re.M)
-    return set(mod.declared_theorems(formal)) | {"RescueWindow." + n for n in rescue}
+    spec = importlib.util.spec_from_file_location(
+        "one_law_audit", ROOT / ".github" / "scripts" / "one_law_audit.py")
+    one_law = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(one_law)
+    return (set(mod.declared_theorems(formal)) | {"RescueWindow." + n for n in rescue}
+            | set(one_law.declared_theorems(ONE_LAW)))
 
 
-def validate(data, checked=None):
+def validate(data, checked=None, checked_one_law=None):
     problems = []
     known = lean_names()
     seen = set()
@@ -79,9 +88,12 @@ def validate(data, checked=None):
             if proof == "paper" and (lean or not c.get("paper")):
                 problems.append(f"{cid}: proof is paper: name where the proof is, and no Lean theorem")
             for name in lean:
+                inside = name.startswith("InsideKernel.")
+                passed = checked_one_law if inside else checked
                 if name not in known:
-                    problems.append(f"{cid}: Lean theorem {name} is not declared in formal/")
-                elif checked is not None and name not in checked:
+                    home = ONE_LAW.relative_to(ROOT).as_posix() if inside else "formal"
+                    problems.append(f"{cid}: Lean theorem {name} is not declared in {home}/")
+                elif passed is not None and name not in passed:
                     problems.append(f"{cid}: Lean theorem {name} did not pass the audit")
         elif c.get("lean"):
             problems.append(f"{cid}: only a [P] claim may cite Lean theorems as its proof")
@@ -121,8 +133,9 @@ def render(data):
     w("## Pass or fail")
     w("")
     w("The ledger passes when every claim carries what its mark requires and every Lean theorem "
-      "it cites exists in [`formal/`](../formal/) and passes the proof check. One command "
-      "decides it:")
+      "it cites exists in [`formal/`](../formal/), or, if its name begins with `InsideKernel.`, "
+      "in the [library of the One Law release](../papers/one-law-2026-12-17/formal/README.md), "
+      "and passes the proof check there. One command decides it:")
     w("")
     w("```sh")
     w("python registry/validate_claims.py --check")
@@ -131,7 +144,8 @@ def render(data):
     w("The proofs themselves pass or fail in the "
       "[Lean workflow](../.github/workflows/lean.yml), which rebuilds every proof, audits the "
       "axioms behind every theorem, and then runs this validator against the list of theorems "
-      "that passed.")
+      "that passed. The One Law library has [a workflow of its own](../.github/workflows/one-law.yml), "
+      "which does the same.")
     w("")
     w("| | Count |")
     w("| :--- | ---: |")
@@ -194,16 +208,21 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--checked")
+    ap.add_argument("--checked-one-law")
     args = ap.parse_args()
     data = json.loads(LEDGER.read_text(encoding="utf-8"))
-    checked = None
-    if args.checked:
-        audit = json.loads(pathlib.Path(args.checked).read_text(encoding="utf-8"))
+    lists = []
+    for path in (args.checked, args.checked_one_law):
+        if not path:
+            lists.append(None)
+            continue
+        audit = json.loads(pathlib.Path(path).read_text(encoding="utf-8"))
         if not audit.get("passed"):
             print("LEDGER FAILED\n - the Lean audit did not pass")
             return 1
-        checked = set(audit["checked"])
-    problems = validate(data, checked)
+        lists.append(set(audit["checked"]))
+    checked, checked_one_law = lists
+    problems = validate(data, checked, checked_one_law)
     page = render(data) if not problems else ""
     if not problems:
         if args.check:
@@ -220,7 +239,8 @@ def main():
     print(f"claims {len(data['claims'])}: P {by['P']} (machine {proofs['machine']}, "
           f"in part {proofs['machine-part']}, paper {proofs['paper']}), D {by['D']}, H {by['H']}, F {by['F']}; "
           f"{len(lean)} Lean theorems cited"
-          + (", each one passed the audit" if checked is not None else ""))
+          + (", those of formal/ passed the audit" if checked is not None else "")
+          + (", those of the One Law library passed the audit" if checked_one_law is not None else ""))
     print("LEDGER PASSED")
     return 0
 

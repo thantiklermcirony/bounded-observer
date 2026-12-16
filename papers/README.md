@@ -1,6 +1,8 @@
 # Current papers
 
-The current operational framework is the 12 October 2026 library. Its twelve public manuscripts were received by SSRN on 13 October and await completeness review. The frozen v2.1 composition capstone is preserved separately.
+The current operational framework is the 12 October 2026 library. Its twelve public manuscripts were received by SSRN on 13 October and await completeness review. [The One Law](#the-one-law-17-december-2026) is a later release of its own. The frozen v2.1 composition capstone is preserved separately.
+
+Read these papers as PDFs. GitHub refuses one of the commands in their formulas and shows an error in its place on the source pages. The sources are frozen, so they stay as they are.
 
 ## Capstone and supporting papers
 
@@ -25,6 +27,22 @@ The current operational framework is the 12 October 2026 library. Its twelve pub
 | Proposed correction to Bounded Composition and Deformed Kinematics | [Source](library-2026-10-12/corrections/deformed_kinematics_correction.md) | [PDF](library-2026-10-12/pdf/deformed_kinematics_correction.pdf) | [7603418](https://papers.ssrn.com/abstract=7603418) |
 
 The notices are author proposals; the hormesis proposal is not an issued journal corrigendum. Existing original SSRN abstracts now carry dated correction links; their original PDFs and reuse settings remain unchanged.
+
+## The One Law, 17 December 2026
+
+A dated release of its own. It stands beside the October library and does not replace it. When this page was written it had not been submitted anywhere, and nobody outside had reviewed it.
+
+| Paper | Source | PDF | Pictures |
+| --- | --- | --- | --- |
+| The whole understanding, for a newcomer | [Source](one-law-2026-12-17/THE_WHOLE_UNDERSTANDING.md) | [PDF](one-law-2026-12-17/THE_WHOLE_UNDERSTANDING.pdf) | |
+| The One Law: a candidate theory of everything, in form, from inside | [Source](one-law-2026-12-17/THE_ONE_LAW.md) | [PDF](one-law-2026-12-17/THE_ONE_LAW.pdf) | [Page](https://thantiklermcirony.github.io/bounded-observer/one-law.html) |
+| The Closed Kernel: the long way round, with four rules | [Source](one-law-2026-12-17/THE_CLOSED_KERNEL.md) | [PDF](one-law-2026-12-17/THE_CLOSED_KERNEL.pdf) | |
+| What a loop leaves over | [Source](one-law-2026-12-17/WHAT_A_LOOP_LEAVES.md) | [PDF](one-law-2026-12-17/WHAT_A_LOOP_LEAVES.pdf) | [Page](https://thantiklermcirony.github.io/bounded-observer/what-a-loop-leaves.html) |
+| One loop | [Source](one-law-2026-12-17/ONE_LOOP.md) | [PDF](one-law-2026-12-17/ONE_LOOP.pdf) | [Page](https://thantiklermcirony.github.io/bounded-observer/one-loop.html) |
+| Leaps: every guess and how it ended | [Source](one-law-2026-12-17/LEAPS.md) | [PDF](one-law-2026-12-17/LEAPS.pdf) | |
+| Patterns in the runs of quantum machines | [Source](one-law-2026-12-17/PATTERNS.md) | [PDF](one-law-2026-12-17/PATTERNS.pdf) | |
+
+[Everything in the release](one-law-2026-12-17/README.md) · [its proofs](one-law-2026-12-17/formal/README.md) · [data of others in it](one-law-2026-12-17/NOTICE.md)
 
 ## Versions and reuse
 

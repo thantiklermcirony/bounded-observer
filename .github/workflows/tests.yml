@@ -18,7 +18,7 @@ jobs:
       - name: Generated programme pages agree with their sources
         run: |
           python site/build_programme.py
-          git diff --exit-code site/project.html site/papers.html site/labs.html
+          git diff --exit-code site/index.html site/project.html site/papers.html site/labs.html site/inside.html site/library.html site/ida.html site/radiation.html site/contribute.html
 
   toolkit:
     runs-on: ubuntu-latest
@@ -67,6 +67,20 @@ jobs:
           git diff --exit-code site/evidence.html || (echo "site/evidence.html is out of date; run site/build_evidence.py" && exit 1)
       - name: Dated research inventory and Pages copy
         run: python registry/legacy/validate_inventory.py
+
+  discovery:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: GitHub shows every formula on the live pages
+        run: python .github/scripts/formulas.py --check
+      - name: Links to theorems, reading pages, tags, sitemap, llms.txt and citation records agree with their sources
+        run: |
+          python docs/link_theorems.py --check
+          python site/build_reading.py --check
+          python site/build_discovery.py --check
 
   ida:
     runs-on: ubuntu-latest
