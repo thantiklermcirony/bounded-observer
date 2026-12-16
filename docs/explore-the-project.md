@@ -40,7 +40,7 @@ A branch's mathematical theorem, physical interpretation, implementation and emp
 
 ## Current library and corrections
 
-The 12 October library contains a capstone, eight supporting papers, a hormesis amendment and two proposed author corrections. The twelve public manuscripts were received by SSRN on 13 October 2026 and await completeness review. See the [dated publication receipt](../papers/PUBLICATION_STATUS_2026-10-13.md).
+The 12 October library contains a capstone, eight supporting papers, a hormesis amendment and two proposed author corrections. The twelve public manuscripts were sent to SSRN on 13 October 2026. Ten of them are public there, and the two proposed corrections can be read here only. See the [dated publication receipt](../papers/PUBLICATION_STATUS_2026-10-13.md).
 
 [The One Law](../papers/one-law-2026-12-17/README.md), released on 17 December 2026, stands beside the October library and does not replace it. It holds working papers with their proofs, programs, pictures and failed tests. When this page was written it had not been submitted anywhere, and nobody outside had reviewed it.
 

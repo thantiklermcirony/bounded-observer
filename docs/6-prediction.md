@@ -65,7 +65,7 @@ data, the report, and the superseded output kept for provenance.
 ### Published
 
 - **Hormesis as a geometric necessity of bounded adaptive systems** —
-  [SSRN 6858819](https://papers.ssrn.com/abstract=6858819). The unrestricted necessity, universal-peak and finite-amplitude claims are withdrawn at their stated scope. Read the exact model-specific [amendment (7603323)](https://papers.ssrn.com/abstract=7603323) and [proposed correction (7603378)](https://papers.ssrn.com/abstract=7603378).
+  [SSRN 6858819](https://papers.ssrn.com/abstract=6858819). The unrestricted necessity, universal-peak and finite-amplitude claims are withdrawn at their stated scope. Read the exact model-specific [amendment (7603323)](https://papers.ssrn.com/abstract=7603323) and [proposed correction](../papers/library-2026-10-12/pdf/hormesis_corrigendum.pdf).
 - **A dynamical model of glutathione homeostasis** —
   [SSRN 6754498](https://papers.ssrn.com/abstract=6754498). Published model with biochemical calibration and a stated, conditional NSCLC trial forecast awaiting experimental testing.
 

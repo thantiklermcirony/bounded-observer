@@ -20,7 +20,7 @@ Amount and normalized share are different quantities. Reserve fraction alone doe
 
 **[P, conditional]** The [new amendment](../../papers/library-2026-10-12/papers/hormesis_amendment.md) proves exact beneficial-interval and peak results in specified models. Multiplicative Hill response and additive-rapidity response are distinct models. Boundedness alone does not guarantee a beneficial interval or a universal peak.
 
-[SSRN amendment](https://papers.ssrn.com/abstract=7603323) · [Proposed author correction](https://papers.ssrn.com/abstract=7603378) · [Original with dated correction](https://papers.ssrn.com/abstract=6858819)
+[SSRN amendment](https://papers.ssrn.com/abstract=7603323) · [Proposed author correction](../../papers/library-2026-10-12/pdf/hormesis_corrigendum.pdf) · [Original with dated correction](https://papers.ssrn.com/abstract=6858819)
 
 ## History and evidence
 

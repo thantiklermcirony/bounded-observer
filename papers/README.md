@@ -1,6 +1,6 @@
 # Current papers
 
-The current operational framework is the 12 October 2026 library. Its twelve public manuscripts were received by SSRN on 13 October and await completeness review. [The One Law](#the-one-law-17-december-2026) is a later release of its own. The frozen v2.1 composition capstone is preserved separately.
+The current operational framework is the 12 October 2026 library. Its twelve public manuscripts were sent to SSRN on 13 October. Ten of them are public there. The two proposed corrections are no longer at SSRN, and their text stays here. Being public at SSRN is not peer review. [The One Law](#the-one-law-17-december-2026) is a later release of its own. The frozen v2.1 composition capstone is preserved separately.
 
 Read these papers as PDFs. GitHub refuses one of the commands in their formulas and shows an error in its place on the source pages. The sources are frozen, so they stay as they are.
 
@@ -23,8 +23,8 @@ Read these papers as PDFs. GitHub refuses one of the commands in their formulas 
 | Manuscript | Source | PDF | SSRN |
 | --- | --- | --- | --- |
 | Exact Onset and Peak Laws for Bounded Adaptive Responses | [Source](library-2026-10-12/papers/hormesis_amendment.md) | [PDF](library-2026-10-12/pdf/hormesis_amendment.pdf) | [7603323](https://papers.ssrn.com/abstract=7603323) |
-| Correction to Hormesis as a Geometric Necessity of Bounded Adaptive Systems | [Source](library-2026-10-12/corrections/hormesis_corrigendum.md) | [PDF](library-2026-10-12/pdf/hormesis_corrigendum.pdf) | [7603378](https://papers.ssrn.com/abstract=7603378) |
-| Proposed correction to Bounded Composition and Deformed Kinematics | [Source](library-2026-10-12/corrections/deformed_kinematics_correction.md) | [PDF](library-2026-10-12/pdf/deformed_kinematics_correction.pdf) | [7603418](https://papers.ssrn.com/abstract=7603418) |
+| Correction to Hormesis as a Geometric Necessity of Bounded Adaptive Systems | [Source](library-2026-10-12/corrections/hormesis_corrigendum.md) | [PDF](library-2026-10-12/pdf/hormesis_corrigendum.pdf) | 7603378, no longer available |
+| Proposed correction to Bounded Composition and Deformed Kinematics | [Source](library-2026-10-12/corrections/deformed_kinematics_correction.md) | [PDF](library-2026-10-12/pdf/deformed_kinematics_correction.pdf) | 7603418, no longer available |
 
 The notices are author proposals; the hormesis proposal is not an issued journal corrigendum. Existing original SSRN abstracts now carry dated correction links; their original PDFs and reuse settings remain unchanged.
 

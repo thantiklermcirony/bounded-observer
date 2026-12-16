@@ -145,7 +145,7 @@ No gap (`sorry`), no axiom beyond Lean's standard three. Whether a theorem says 
 ## The repository
 
 - [`papers/one-law-2026-12-17/`](papers/one-law-2026-12-17/README.md): the One Law, its proofs, programs, pictures and failed tests
-- <a id="current-library-and-corrections"></a>[`papers/library-2026-10-12/`](papers/README.md): nine papers, an amendment and two proposed corrections, received by [SSRN](https://papers.ssrn.com/abstract=7603080). Receipt is not peer review
+- <a id="current-library-and-corrections"></a>[`papers/library-2026-10-12/`](papers/README.md): nine papers, an amendment and two proposed corrections. The papers and the amendment are public at [SSRN](https://papers.ssrn.com/abstract=7603080), which is not peer review
 - [`formal/`](formal/README.md): 320 older theorems, on UHL and the rescue window
 - [`registry/`](registry/README.md), [`branches/`](docs/project-structure.md): every claim as data, every line of work
 - [`experiments/`](experiments/README.md), [`toolkit/`](toolkit/README.md), [`apps/`](apps/ida-live/README.md): tests, software, instruments. [What to run](LAB.md)

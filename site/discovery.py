@@ -182,7 +182,7 @@ def special(page):
         return {"@type": "CollectionPage", "hasPart": [
             {"@type": "ScholarlyArticle", "headline": p["title"], "author": {"@type": "Person", "@id": ORCID, "name": AUTHOR},
              "datePublished": p["submitted_on"], "creativeWorkStatus": "Working preprint, not peer reviewed", "license": CC_BY,
-             "url": p["ssrn_url"], "encoding": file_at(RAW + p["pdf_path"], "application/pdf")}
+             "url": PAGE_OF + p["pdf_path"] if p["submission_status"] == "REMOVED" else p["ssrn_url"], "encoding": file_at(RAW + p["pdf_path"], "application/pdf")}
             for p in registry("publications.json")["publications"]]}
     if page == "evidence.html":
         return {"@type": "CollectionPage", "mainEntity": {
