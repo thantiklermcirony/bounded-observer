@@ -48,6 +48,17 @@ A dated release of its own. It stands beside the October library and does not re
 
 The [second release of that day](from-inside-2026-12-17/README.md) stands on The One Law. It asks what becomes of space, distance, the present, own time, bodies and gravity when nobody stands outside. Start with [the forest](from-inside-2026-12-17/THE_FOREST.md), the whole of it on one page. It brings [a second library](from-inside-2026-12-17/formal/README.md) of 682 theorems, [one list of what is left](from-inside-2026-12-17/WHAT_IS_LEFT.md), and [corrections to The One Law](from-inside-2026-12-17/CORRECTIONS.md). It is not at SSRN, and nobody outside has reviewed it.
 
+## Two short notes for outside experts, 17 December 2026
+
+Each takes one theorem of the two releases, states it in the usual language of its field, proves it on paper and asks whether it is known. They need nothing else from this repository. Nobody outside has reviewed them.
+
+| Note | Source | PDF |
+| --- | --- | --- |
+| Finite-dimensional traces from positivity on permuted copies | [Source](for-experts-2026-12-17/traces.tex) | [PDF](for-experts-2026-12-17/traces.pdf) |
+| Operators generated along one vertex of a generic local circuit | [Source](for-experts-2026-12-17/circuits.tex) | [PDF](for-experts-2026-12-17/circuits.pdf) |
+
+[What they ask, and what was checked](for-experts-2026-12-17/README.md)
+
 ## Versions and reuse
 
 [Publication and licensing receipt](PUBLICATION_STATUS_2026-10-13.md) · [Immutable October snapshot](library-2026-10-12/README.md) · [Frozen v2.1](capstone/) · [Historical inventory](../registry/legacy/README.md).

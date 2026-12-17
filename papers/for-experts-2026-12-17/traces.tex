@@ -1,0 +1,197 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.6cm]{geometry}
+\usepackage{microtype,booktabs,enumitem,xcolor}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue!50!black]{hyperref}
+\hypersetup{pdftitle={Finite-dimensional traces from positivity on permuted copies},pdfauthor={Daniel John Murray}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Sk}{\mathfrak S}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\sgn}{sgn}
+\newcommand{\repo}{https://github.com/thantiklermcirony/bounded-observer}
+\newcommand{\law}[2]{\href{\repo/blob/main/papers/one-law-2026-12-17/formal/InsideKernel/#1.lean\#L#2}{\texttt{#1.lean}, l.\,#2}}
+\setlist{itemsep=2pt,topsep=4pt}
+\emergencystretch=1.5em
+\frenchspacing
+
+\title{Finite-dimensional traces from positivity on permuted copies}
+\author{Daniel John Murray}
+\address{Independent researcher, Melbourne, Australia. ORCID \href{https://orcid.org/0009-0005-1794-5945}{0009-0005-1794-5945}}
+\date{17 December 2026. Not peer reviewed}
+
+\begin{document}
+
+\begin{abstract}
+Let $S$ be a monoid with involution and $\varphi\colon S\to\C$ any function. Extend $\varphi$ to the wreath products $S\wr\Sk_k$ by multiplying over cycles, where each cycle is read from its largest label. We show that these extensions are positive semidefinite for every $k$ if and only if $\varphi$ is the trace of a finite-dimensional $*$-representation of $S$. The trace property, boundedness and finite dimension are not assumed. If $\varphi(1)=1$, two copies are enough, and $\varphi$ is then multiplicative. The proof is one page and mostly assembled from known steps. We have not found the statement in the literature. The theorem is checked in Lean~4. No expert has reviewed it, and this note is written to ask for that.
+\end{abstract}
+
+\maketitle
+
+\section{Two questions for the reader}
+
+\begin{enumerate}
+\item Is Theorem~\ref{main} known, or an immediate consequence of something known? Section~\ref{old} lists the nearest results that we have found.
+\item Does the Lean statement say what is printed here? Section~\ref{lean} lists what to read. For Theorem~\ref{main} it is five definitions and about twenty lines. A machine has checked the proof. It cannot check that the statement means what we say.
+\end{enumerate}
+
+\noindent A reply of three lines is useful, also if it is ``this is Exercise 4 in such a book''. Please write to the \href{\repo/issues}{issue page of the repository}.
+
+\section{The statement}\label{first}
+
+Let $S$ be a monoid with an involution, $(ab)^*=b^*a^*$ and $a^{**}=a$. The wreath product $S\wr\Sk_k$ consists of the pairs $(a;\sigma)$ with $a=(a_1,\dots,a_k)\in S^k$ and $\sigma\in\Sk_k$. It is again a monoid with involution:
+\[
+(a;\sigma)(b;\tau)=\bigl((a_t\,b_{\sigma(t)})_t;\,\tau\sigma\bigr),\qquad (a;\sigma)^*=\bigl((a^*_{\sigma^{-1}(t)})_t;\,\sigma^{-1}\bigr).
+\]
+For any function $\varphi\colon S\to\C$ put
+\begin{equation}\label{cycles}
+\varphi_k(a;\sigma)=\prod_{\text{cycles of }\sigma}\varphi\bigl(a_t\,a_{\sigma(t)}\,a_{\sigma^2(t)}\cdots\bigr),\qquad t\text{ the largest element of the cycle.}
+\end{equation}
+The choice of $t$ is a convention, but some choice is needed, because $\varphi(ab)=\varphi(ba)$ is \emph{not} assumed. Consider, for each $k\ge1$, the condition
+\begin{equation}\tag{$P_k$}
+\sum_{i,j}\bar c_i\,c_j\,\varphi_k(x_i^*x_j)\ge0\qquad\text{for all finite families }x_i\in S\wr\Sk_k,\ c_i\in\C ,
+\end{equation}
+where $\ge0$ includes that the sum is real. $(P_1)$ is the usual positivity of $\varphi$. For $k>1$ one asks the same of $k$ copies that may be permuted. We write $\N=\{0,1,2,\dots\}$, and $M_0(\C)=0$ with $\tr=0$.
+
+\begin{theorem}\label{main}
+For any $\varphi\colon S\to\C$ the following are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $(P_k)$ holds for every $k\ge1$.
+\item There are $n\in\N$ and a homomorphism $\pi\colon S\to M_n(\C)$ with $\pi(1)=1$, $\pi(a^*)=\pi(a)^*$ and $\varphi=\tr\circ\pi$.
+\end{enumerate}
+Then $n=\varphi(1)$, and $\pi$ is unique up to conjugation by a unitary matrix.
+\end{theorem}
+
+\noindent\textbf{Several objects.} This version we only state here. Its proof is in the Lean files. Let $L$ be a small category with an involution $L(x,y)\to L(y,x)$ that reverses composition and fixes the objects, and let $\varphi$ be given on all endomorphisms. Then $\varphi=\tr\circ\pi$ for a $*$-functor $\pi$ into finite-dimensional Hilbert spaces if and only if every full subcategory with finitely many objects passes the test above. There the copies may start and end at any objects, and a product that does not exist or is not an endomorphism counts as $0$.
+
+\section{Proof of Theorem~\ref{main}}\label{proof}
+
+\subsection*{From (ii) to (i)} Let $T(a;\sigma)$ be the operator on $(\C^n)^{\otimes k}$ with the entries $\prod_t\pi(a_t)_{f(t),\,g(\sigma(t))}$, where $f,g\colon\{1,\dots,k\}\to\{1,\dots,n\}$. One checks that $T$ is a $*$-homomorphism and that $\tr T(a;\sigma)=\varphi_k(a;\sigma)$. So the sum in $(P_k)$ is $\tr\bigl(Y^*Y\bigr)$ with $Y=\sum_jc_jT(x_j)$.
+
+\subsection*{From (i) to (ii)} Extend $\varphi$ linearly to $\C[S]$, and $\varphi_k$ multilinearly, so that $a_1,\dots,a_k$ may be taken from $\C[S]$. By $(P_k)$, $\langle x,y\rangle=\varphi_k(x^*y)$ is a positive semidefinite form. So it is hermitian and the Cauchy--Schwarz inequality holds. Write
+\[
+A_k(a_1,\dots,a_k)=\sum_{\sigma\in\Sk_k}\sgn(\sigma)\,\varphi_k(a;\sigma),\qquad A_0=1 .
+\]
+
+\medskip\noindent\textbf{Step 1. Projections have whole numbers.} Let $e=e^*=e^2\in\C[S]$ and $s=\varphi(e)$. Then $s\ge0$ by $(P_1)$. The vector $\sum_\sigma\sgn(\sigma)(e,\dots,e;\sigma)$ has the square norm
+\[
+k!\sum_{\sigma}\sgn(\sigma)\,s^{\,\#\text{cycles}(\sigma)}=k!\;s(s-1)\cdots(s-k+1).
+\]
+If $s$ were not whole, this would be negative for $k=\lfloor s\rfloor+2$. So $s\in\N$. In particular $n:=\varphi(1)\in\N$.
+
+\medskip\noindent\textbf{Step 2. $A_{n+1}=0$.} For $e=1$ and $k=n+1$ the vector of Step~1 has norm $0$. By Cauchy--Schwarz it is orthogonal to every $(a_1^*,\dots,a_{n+1}^*;1)$. This says that $A_{n+1}(a_1,\dots,a_{n+1})=0$.
+
+\medskip\noindent\textbf{Step 3. $\varphi(xy)=\varphi(yx)$.} Give $x$ a label below all others, and sort the permutations by what precedes this label in its cycle. Since a cycle is read from its largest label, this gives, without the trace property,
+\begin{equation}\label{rec}
+A_{k+1}(x,a_1,\dots,a_k)=\varphi(x)\,A_k(a_1,\dots,a_k)-\sum_{j=1}^kA_k(a_1,\dots,a_jx,\dots,a_k).
+\end{equation}
+By Step~2 there is a $k$ with $A_{k+1}=0$ and $A_k\ne0$. For $F\colon S^k\to\C$ let $(D_xF)(a)=\sum_jF(\dots,a_jx,\dots)$. Then \eqref{rec} says $D_xA_k=\varphi(x)A_k$ for every $x$. One computes $[D_x,D_y]=D_{xy}-D_{yx}$, as the terms in which $x$ and $y$ act at different places cancel. Applied to $A_k$, the left side gives $0$ and the right side gives $\bigl(\varphi(xy)-\varphi(yx)\bigr)A_k$.
+
+\medskip\noindent\textbf{Step 4. Finite dimension.} Let $N=\{a\in\C[S]:\varphi(a^*a)=0\}$. By Cauchy--Schwarz, $a\in N$ if and only if $\varphi(ba)=0$ for all $b$. By Step~3, $N$ is a two-sided ideal with $N^*=N$, and all $\varphi_k$ descend to $A=\C[S]/N$. On $A$, $\varphi$ is a trace with $\varphi(a^*a)>0$ for $a\neq0$, and Steps 1 and 2 hold for $A$. If $n=0$, then $A=0$ and we are done. Let $n\ge1$.
+
+Every $a\in A$ is algebraic: $A_{n+1}(a,\dots,a,b)=0$ reads $\varphi(\chi(a)\,b)=0$ for all $b$, with a polynomial $\chi$ of degree $n$ and leading coefficient $(-1)^nn!$. So $\chi(a)=0$. A self-adjoint $h\in A$ acts on the inner product space $A$ as a symmetric operator. So the roots of its minimal polynomial are real and simple, and $h$ is a real combination of orthogonal projections in $A$, where those for nonzero roots are polynomials in $h$ without constant term. By Step~1 each projection $e\ne0$ has $\varphi(e)=\varphi(e^*e)\ge1$. So at most $n$ of them can be pairwise orthogonal, and $1=e_1+\dots+e_r$ with $r\le n$ and minimal projections $e_i$. If $h=h^*\in e_iAe_i$, its projections for nonzero roots lie in $e_iAe_i$ too, so they are $e_i$ or absent, and $h\in\C e_i$. Hence $e_iAe_i=\C e_i$. Let $0\ne x\in e_iAe_j$. Then $xx^*=\mu e_i$ with $\mu>0$, and for every $y\in e_iAe_j$ we have $\mu y=x(x^*y)\in\C x$. Hence $\dim A\le r^2\le n^2$.
+
+A finite-dimensional $*$-algebra with a faithful positive functional is a direct sum of full matrix algebras $M_{d_l}(\C)$ with the usual involution. The trace $\varphi$ is $\sum_lm_l\tr$ on it, and $m_l$, its value at a minimal projection of block $l$, is a positive whole number by Step~1. Let $\pi$ be the sum of $m_l$ copies of each block, composed with $S\to A$. Then $\varphi=\tr\circ\pi$, in dimension $\sum_lm_ld_l=\varphi(1)=n$. Every other such $\pi'$ also has the kernel $N$ on $\C[S]$ and is a representation of $A$ with the same trace, so it is unitarily equivalent. \qed
+
+\begin{remark}
+The proof uses $(P_k)$ only for $k\le\lceil\varphi(1)\rceil+1$. If $t=\varphi(1)$ is not whole, one cannot stop earlier: for $S=\{1\}$ and $t\ge0$ the matrix $t^{\#\text{cycles}(\sigma^{-1}\tau)}$ on $\Sk_k$ is positive semidefinite exactly if $t\in\{0,1,\dots,k-1\}$ or $t\ge k-1$, so such a $t$ passes for all $k\le\lceil t\rceil$.
+\end{remark}
+
+\section{States and traces}
+
+\begin{corollary}\label{two}
+If $\varphi(1)=1$ and $(P_2)$ holds, then $\varphi(ab)=\varphi(a)\varphi(b)$ for all $a,b\in S$.
+\end{corollary}
+\begin{proof}
+The vector $(1,1;1)-(1,1;\text{swap})$ has square norm $2\varphi(1)^2-2\varphi(1)=0$. So it is orthogonal to $(a^*,b^*;1)$, which says $\varphi(a)\varphi(b)=\varphi(ba)$. Exchange $a$ and $b$.
+\end{proof}
+
+\begin{corollary}\label{rho}
+Let $n\ge1$, $\rho\in M_n(\C)$ and $\varphi(a)=\tr(\rho a)$ on $S=M_n(\C)$. Then $(P_k)$ holds for every $k$ if and only if $\rho=m\cdot1$ with $m\in\N$.
+\end{corollary}
+\begin{proof}
+If $(P_k)$ holds for every $k$, then $\varphi$ is a trace, so $\rho=m\cdot1$ with $m\in\C$, and $m=\varphi(e)\in\N$ for a projection $e$ of rank one. Conversely, $m\tr$ is the trace of $m$ copies of the identity representation.
+\end{proof}
+
+A state has $\varphi(1)=1$. So a state on a $C^*$-algebra satisfies $(P_1)$, and by Corollary~\ref{two} it fails $(P_2)$ unless it is multiplicative. No positive multiple of the trace on a factor of type $\mathrm{II}_1$ passes all $(P_k)$ either, since it takes every value in between on projections. The conditions are about unnormalised traces, such as the values of closed diagrams, and not about expectation values. They are also no reconstruction of quantum theory. Complex weights, the involution and the product over cycles are put in. The trace property, the whole dimension and the matrices come out.
+
+\section{What is old, and what is nearest}\label{old}
+
+\begin{itemize}
+\item \emph{Step 1} is an argument of Doplicher, Haag and Roberts~\cite{DHR}. Szegedy~\cite[Section 4.1]{Sz} uses it for graph parameters, and Colafranceschi, Dong, Marolf and Wang~\cite[Lemma 3]{CDMW} use it for replicas in gravity. For $S=\{1\}$ the whole theorem is this step.
+\item \emph{Step 3.} The recursion \eqref{rec} goes back to Frobenius. Buchstaber and Rees~\cite{BR} use it to describe sums of $n$ ring homomorphisms. We have found no source for the use made of it here, that $A_{n+1}=0$ forces $\varphi(xy)=\varphi(yx)$ once a cycle is read from a fixed end. It is elementary.
+\item \emph{Pseudocharacters.} Functions with $\varphi(ab)=\varphi(ba)$, $\varphi(1)=n$ and $A_{n+1}=0$ are characters of representations, by Taylor~\cite{Ta}, after Procesi~\cite{Pr}. So, if the trace property is given, Theorem~\ref{main} is Step~1, this theorem and positivity. Im, Khovanov and Ostrik~\cite[Propositions 4.11 and 4.12]{IKO} treat categories with at most countably many objects. Schrijver~\cite[Theorem 1]{Sch} shows for diagrams of tensors that a multiplicative function is a trace in dimension $\le n$ if and only if it annihilates the antisymmetriser on $n+1$ strands. His disjoint cycles with vertices typed by elements of a group are our $\varphi_k$, with the trace property built in. We know of no version of these results with positivity.
+\item \emph{Reflection positivity.} Szegedy's theorem~\cite[Theorem 2.2]{Sz} is the nearest relative in form: a real graph parameter comes from a real edge colouring model if and only if it is multiplicative and edge reflection positive. It proves a conjecture of Freedman, Lov\'asz and Schrijver (after~\cite{FLS}) in a strong version, without their condition on ranks. Regts, Schrijver and Sevenster~\cite{RSS} characterise by a weak reflection positivity the invariants of virtual links that come from real $R$-matrices. We know this paper from its abstract only. We do not know a derivation of Theorem~\ref{main} from these results. Here the values are complex, and the cycles have a direction, which the involution reverses, and a starting point.
+\item \emph{Duality.} Let the trace property be given. Then $(P_k)$ for all $k$ should make a quotient of the free symmetric tensor category on $S$, with duals, a symmetric $C^*$-tensor category. The duality theorem of Doplicher and Roberts~\cite{DR} would then give $\pi$. We have not written this out. An expert may prefer it to Step~4.
+\item \emph{Groups.} If $S$ is a countable group with $g^*=g^{-1}$ and the trace property is given, then $\varphi_k/\varphi(1)^k$ is an indecomposable character of $S\wr\Sk_\infty$. These are classified by Dudko and Nessonov~\cite{DN}, after Thoma, and Theorem~\ref{main} can then be read off.
+\item \emph{One copy and finite rank.} Burgdorf and Klep~\cite{BK} show that a tracial sequence whose moment matrix is positive and of finite rank comes from traces of matrices. There the rank is assumed, and the weights need not be whole.
+\end{itemize}
+
+\noindent What we have not found is the statement itself, for an arbitrary $\varphi$ on a monoid with involution, with the trace property and the finite dimension coming out and not going in. We searched in December 2026, with arXiv and general search engines, and may have missed it.
+
+\section{What to read in Lean}\label{lean}
+
+The library uses Lean~4 (v4.37.0-rc2) and Mathlib. There is no \texttt{sorry}, and no axiom beyond \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. A workflow on GitHub builds it again whenever a proof file changes. The names are plain words and not the usual ones: $(P_k)$ for all $k$ is called \texttt{Law}.
+
+\medskip\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Here & Name in Lean & Where\\
+\midrule
+A cycle, read from its top & \texttt{tour}, \texttt{Top} & \law{SignedSum}{25}\\
+$\varphi_k(a;\sigma)$ & \texttt{side} & \law{Patterns}{43}\\
+$(P_k)$ for all $k$ & \texttt{Law} & \law{Law}{107}\\
+$\pi$ & \texttt{QuantumWeb} & \law{Reconstruction}{1023}\\
+\textbf{Theorem~\ref{main}} & \texttt{one\_law\_iff\_quantum} & \law{Law}{257}\\
+\quad uniqueness & \texttt{QuantumWeb.unique} & \law{Reconstruction}{1110}\\
+Steps 1 (for $e\in S$), 2, 3 & \texttt{share\_whole}, \texttt{full}, \texttt{start} & \law{Law}{147}\\
+\midrule
+$(P_2)$ & \texttt{LawOfTwo} & \law{Law}{356}\\
+Corollary~\ref{two} & \texttt{two\_are\_enough} & \law{Law}{394}\\
+Corollary~\ref{rho} & \texttt{only\_a\_whole\_can\_be\_counted} & \law{Law}{445}\\
+\midrule
+Category with involution & \texttt{Links} & \law{Web}{27}\\
+\quad as a monoid & \texttt{Links.Step} & \law{Web}{112}\\
+\quad full subcategory & \texttt{Links.sub} & \law{Web}{694}\\
+$\varphi$ on this monoid & \texttt{anyStep} & \law{Law}{276}\\
+$*$-functor & \texttt{RecordWeb} & \law{Web}{68}\\
+Several objects & \texttt{one\_law\_everywhere} & \law{Law}{321}\\
+\bottomrule
+\end{tabular}
+\end{center}\medskip
+
+\noindent Where a statement could mislead, we would press these points.
+\begin{enumerate}[label=(\alph*)]
+\item In \texttt{Law} the products $x_i^*x_j$ are written out. Are they those of Section~\ref{first}?
+\item \texttt{side} names a cycle by its largest element. Is that \eqref{cycles}?
+\item For several objects a zero and a unit are adjoined, and the unit gets the value $\sum_x\varphi(1_x)$. Is that harmless?
+\item \texttt{QuantumWeb.unique} has the hypothesis \texttt{Rules}. It holds for the traces of every \texttt{QuantumWeb}, by \texttt{QuantumWeb.rules}.
+\item The proof in Lean is longer than the one in Section~\ref{proof} and arranged in another way after Step~3. So Step~1 for projections outside $S$, Step~4 as printed and the Remark are checked by hand only.
+\end{enumerate}
+A short program, \href{\repo/blob/main/papers/for-experts-2026-12-17/check_traces.py}{\texttt{check\_traces.py}}, goes with this note and tests the printed formulas with numbers.
+
+\subsection*{How this was made} The author set the questions and the direction. Claude, an AI system made by Anthropic, wrote the Lean proofs and the program, searched the literature and drafted this text. The author is responsible for what is claimed. The theorem arose in a larger and speculative \href{\repo}{project} of the author on the foundations of physics. Nothing here depends on that project, and nothing here is evidence for it.
+
+\begin{thebibliography}{CDMWW}\small
+\bibitem[BR]{BR} V. M. Buchstaber, E. G. Rees, \emph{The Gelfand map and symmetric products}, Selecta Math. (N.S.) 8 (2002), 523--535, \href{https://arxiv.org/abs/math/0109122}{arXiv:math/0109122}.
+\bibitem[BK]{BK} S. Burgdorf, I. Klep, \emph{The truncated tracial moment problem}, J. Operator Theory 68 (2012), 141--163, \href{https://arxiv.org/abs/1001.3679}{arXiv:1001.3679}.
+\bibitem[CDMW]{CDMW} E. Colafranceschi, X. Dong, D. Marolf, Z. Wang, \emph{Algebras and Hilbert spaces from gravitational path integrals}, \href{https://arxiv.org/abs/2310.02189}{arXiv:2310.02189}.
+\bibitem[DHR]{DHR} S. Doplicher, R. Haag, J. E. Roberts, \emph{Local observables and particle statistics I}, Comm. Math. Phys. 23 (1971), 199--230.
+\bibitem[DR]{DR} S. Doplicher, J. E. Roberts, \emph{A new duality theory for compact groups}, Invent. Math. 98 (1989), 157--218.
+\bibitem[DN]{DN} A. V. Dudko, N. I. Nessonov, \emph{A description of characters on the infinite wreath product}, Methods Funct. Anal. Topology 13 (2007), 301--317, \href{https://arxiv.org/abs/math/0510597}{arXiv:math/0510597}. See also \emph{Invariant states on the wreath product}, \href{https://arxiv.org/abs/0903.4987}{arXiv:0903.4987}.
+\bibitem[FLS]{FLS} M. Freedman, L. Lov\'asz, A. Schrijver, \emph{Reflection positivity, rank connectivity, and homomorphism of graphs}, J. Amer. Math. Soc. 20 (2007), 37--51, \href{https://arxiv.org/abs/math/0404468}{arXiv:math/0404468}.
+\bibitem[IKO]{IKO} M. S. Im, M. Khovanov, V. Ostrik, \emph{Universal construction in monoidal and non-monoidal settings, the Brauer envelope, and pseudocharacters}, \href{https://arxiv.org/abs/2303.02696}{arXiv:2303.02696}.
+\bibitem[Pr]{Pr} C. Procesi, \emph{The invariant theory of $n\times n$ matrices}, Adv. Math. 19 (1976), 306--381.
+\bibitem[RSS]{RSS} G. Regts, A. Schrijver, B. Sevenster, \emph{On the existence of real R-matrices for virtual link invariants}, \href{https://arxiv.org/abs/1503.01882}{arXiv:1503.01882}.
+\bibitem[Sch]{Sch} A. Schrijver, \emph{On traces of tensor representations of diagrams}, \href{https://arxiv.org/abs/1501.04945}{arXiv:1501.04945}.
+\bibitem[Sz]{Sz} B. Szegedy, \emph{Edge coloring models and reflection positivity}, J. Amer. Math. Soc. 20 (2007), 969--988, \href{https://arxiv.org/abs/math/0505035}{arXiv:math/0505035}.
+\bibitem[Ta]{Ta} R. Taylor, \emph{Galois representations associated to Siegel modular forms of low weight}, Duke Math. J. 63 (1991), 281--332.
+\end{thebibliography}
+
+\end{document}

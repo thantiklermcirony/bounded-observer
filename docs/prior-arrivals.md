@@ -101,10 +101,18 @@ The [One Law release](../papers/one-law-2026-12-17/README.md) keeps a fuller tab
 | :--- | :--- | :--- |
 | [Doplicher, Haag and Roberts 1971](https://doi.org/10.1007/BF01877742) (not read in full) | Alike particles force whole numbers | Not read; known through later papers |
 | [Freedman, Lovász and Schrijver 2004](https://arxiv.org/abs/math/0404468) | When a count on graphs comes from a finite model: no mixture weighs less than nothing, and a bound on size | In part |
+| Procesi 1976; Taylor 1991 (not read in full) | If the start of a loop is free and the signed sum vanishes, the count is a trace | Not read; known through later papers |
+| [Buchstaber and Rees 2002](https://arxiv.org/abs/math/0109122) (not read in full) | Frobenius's signed sums pick out the sums of *n* ring homomorphisms | Not read in full |
+| Doplicher and Roberts 1989 (not read in full) | Positive symmetric tensor categories with duals are the representations of a compact group. With a free start this may give the theorem of the One Law by another road. We have not worked it out | Not read; known through later papers |
+| [Szegedy 2005](https://arxiv.org/abs/math/0505035) | A count on graphs comes from a finite model exactly if it multiplies and no mixture weighs less than nothing. The nearest relative in form | In part |
 | [Schrijver 2015](https://arxiv.org/abs/1501.04945) | That a vanishing signed sum is enough to make a trace, for drawings made of loops | In part |
 | [Dudko and Nessonov 2009](https://arxiv.org/abs/0903.4987) | The accounts of crowds whose ways can all be undone | In part |
+| [Regts, Schrijver and Sevenster 2015](https://arxiv.org/abs/1503.01882) (not read in full) | The same kind of statement for knots drawn with virtual crossings | Not read in full |
+| [Im, Khovanov and Ostrik 2023](https://arxiv.org/abs/2303.02696) | Traces from vanishing signed sums, for webs of at most countably many places | In part |
 | [Colafranceschi, Dong, Marolf and Wang 2023](https://arxiv.org/abs/2310.02189) | The same argument for whole numbers, for many copies of a surface | In part |
 | [Chiribella, D'Ariano and Perinotti 2009](https://arxiv.org/abs/0908.1583) | Quantum theory from principles, one of which says that every mixed record is one side of a pure one | In part |
+| Borchers 1961; Araki 1963; [Strohmaier and Witten 2023](https://arxiv.org/abs/2303.16380) (not read in full) | In quantum fields, what can be asked near one's own line gives what can be asked in a larger region round it | Not read in full |
+| [Arrighi, Nesme and Werner 2007](https://arxiv.org/abs/0711.3975) (not read in full) | Evolutions on graphs in which only neighbours reach a place in one tick are built from happenings at places | Not read in full |
 | [Jacobson 1995](https://arxiv.org/abs/gr-qc/9504004) | Einstein's equation from heat balance at every small edge | Full text |
 | [Jacobson 2015](https://arxiv.org/abs/1505.04753) | Small empty balls are as unsure as they can be exactly where Einstein's equation holds | In part, the argument in full |
 | [Buchholz, Florig and Summers 1999](https://arxiv.org/abs/hep-th/9905178); [Kuckert 2002](https://arxiv.org/abs/hep-th/0107236) | If what is empty gives nothing to anyone who moves steadily, steps turn one way only and an edge is warm | Full text; in part |
@@ -118,7 +126,7 @@ Einstein's equation, and the pace 2π.
 **Not found stated, in what we could search:** that the one condition *no crowd below zero* holds exactly for what finite
 quantum records leave, with the missing start coming out and not going in; the two-way statement about Einstein's equation on a
 grid of places, checked by machine; and ten smaller things, listed in section 17 of [the paper](../papers/one-law-2026-12-17/THE_ONE_LAW.md). Some planned
-searches could not be run. *Not found* does not mean *not there*.
+searches could not be run. *Not found* does not mean *not there*. [Two short notes for experts](../papers/for-experts-2026-12-17/README.md) say in standard terms how near the known results come.
 
 ## Leads not yet read
 

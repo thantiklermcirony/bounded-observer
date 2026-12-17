@@ -120,7 +120,7 @@ where $`W_\pi`$ multiplies the values of the loops into which the permutation $`
 
 **Theorem 1 [P]** ([`one_law_iff_quantum`](papers/one-law-2026-12-17/formal/InsideKernel/Law.lean)). This holds exactly if every $`a`$ has a complex $`n\times n`$ matrix $`A(a)`$, with one size $`n`$ for all, such that $`A(ab)=A(a)A(b)`$, $`A(1)=1`$, $`A(a^{*})=A(a)^{\dagger}`$ and $`W(a)=\mathrm{tr}\,A(a)`$. In standard terms, $`W`$ is the character of a finite-dimensional \*-representation. No dimension, no bound and no cyclicity is assumed. They come out.
 
-The pieces are old. Traces with a signed sum that vanishes are Frobenius's. That alike travellers force whole numbers is the argument of Doplicher, Haag and Roberts (1971). The twist of a part is Tomita's and Takesaki's, and the way from it to gravity is Jacobson's (1995 and 2015). Section 17 of [the paper](papers/one-law-2026-12-17/THE_ONE_LAW.md) goes through them one by one.
+The pieces are old. Traces with a signed sum that vanishes are Frobenius's. That alike travellers force whole numbers is the argument of Doplicher, Haag and Roberts (1971). The twist of a part is Tomita's and Takesaki's, and the way from it to gravity is Jacobson's (1995 and 2015). Section 17 of [the paper](papers/one-law-2026-12-17/THE_ONE_LAW.md) goes through them one by one. If it is given that a loop has no starting point, the theorem is close to results of Procesi (1976) and Taylor (1991). [A short note for experts](papers/for-experts-2026-12-17/README.md) says how close.
 
 </details>
 
@@ -184,6 +184,7 @@ A framework that cannot be ended is not science. The One Law ends if a crowd com
 - **Machine learning:** [scientific AI](branches/scientific-ai/README.md) and [Wake](https://github.com/thantiklermcirony/wake)
 - **Philosopher:** [the One Law](papers/one-law-2026-12-17/THE_ONE_LAW.md), sections 8 and 13; [The World That Made You](https://thantiklermcirony.github.io/bounded-observer/philosophy/)
 - **Reviewer:** [one question, and where to press](papers/one-law-2026-12-17/REVIEWER_GUIDE.md); [who got there first](docs/prior-arrivals.md)
+- **Outside expert:** [two short notes](papers/for-experts-2026-12-17/README.md) in the language of your field, one theorem each, with the question whether it is known
 - <a id="field-notes-for-visiting-intelligences"></a>**AI system:** [`llms.txt`](llms.txt), [`AGENTS.md`](AGENTS.md), [`claims.json`](registry/claims.json), and [four checks on yourself](docs/field-notes.md)
 
 ## Check it yourself
@@ -217,6 +218,7 @@ No gap (`sorry`), no axiom beyond Lean's standard three. Whether a theorem says 
 
 - [`papers/one-law-2026-12-17/`](papers/one-law-2026-12-17/README.md): the One Law, its proofs, programs, pictures and failed tests
 - [`papers/from-inside-2026-12-17/`](papers/from-inside-2026-12-17/README.md): what became of space, time, bodies and gravity when nobody stands outside, with 682 more theorems
+- [`papers/for-experts-2026-12-17/`](papers/for-experts-2026-12-17/README.md): two short notes for outside experts, one theorem each
 - [`compare/`](compare/README.md): held against quantum theory, the Standard Model and Einstein. Also the jokes
 - <a id="current-library-and-corrections"></a>[`papers/library-2026-10-12/`](papers/README.md): nine papers, an amendment and two proposed corrections. The papers and the amendment are public at [SSRN](https://papers.ssrn.com/abstract=7603080), which is not peer review
 - [`formal/`](formal/README.md): 320 older theorems, on UHL and the rescue window
