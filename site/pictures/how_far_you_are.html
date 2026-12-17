@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>How far you are</title><meta name="description" content="Two lookers, no map. Each has a note with a ball. When the two balls touch, we begin to disturb each other, and that is how far we are. Build a wall, and far grows."><link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/pictures/how_far_you_are.html"><link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#f7f7f4;--ink:#1c1d21;--dim:#62656d;--line:#c3c4be;--wall:#55585f;--me:#b4530f;--you:#1f5fae;--both:#7a4a9c}
+@media(prefers-color-scheme:dark){:root{--bg:#131519;--ink:#eceded;--dim:#a0a4ad;--line:#444953;--wall:#8b9099;--me:#f0a05a;--you:#7db4f5;--both:#c79be6}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 20px 40px}h1{font-size:26px;margin:0 0 4px;line-height:1.2}p{margin:0 0 12px}.dim{color:var(--dim)}
+#say{font-size:18px;font-weight:600;min-height:54px;margin:12px 0 8px}svg{width:100%;display:block;margin:0 0 14px;touch-action:manipulation}svg:focus-visible{outline:2px solid var(--you)}
+label.s{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 10px}input[type=range]{width:240px;accent-color:var(--me)}
+fieldset{border:0;padding:0;margin:0 0 6px;display:flex;flex-wrap:wrap;gap:6px 20px}fieldset label{display:flex;gap:8px;align-items:center}input[type=radio]{accent-color:var(--me)}
+text{font:600 13px system-ui,sans-serif;fill:var(--ink);pointer-events:none}rect.h{fill:transparent;cursor:pointer}
+</style></head><body><p style="margin:0 0 10px;font:14px/1.4 system-ui,sans-serif"><a href="./" style="color:inherit">← All pictures</a></p><main>
+<h1>How far you are</h1>
+<p class="dim">Two observers, each at their own place. Neither has a map. Each has only a note, with a middle and so many ticks to each side. A filled dot is a place that one of them can ask about from where they are.</p>
+<label class="s" for="t">Ticks to each side of the note <input id="t" type="range" min="0" max="6" step="1" value="2"></label>
+<fieldset><label><input type="radio" name="law" value="meet" checked>Something happens where things meet</label><label><input type="radio" name="law" value="pass">Things only pass each other</label></fieldset>
+<fieldset><label><input type="radio" name="do" value="move" checked>A click moves you</label><label><input type="radio" name="do" value="wall">A click builds or removes a wall</label></fieldset>
+<div id="say" aria-live="polite"></div>
+<svg id="p" viewBox="0 0 588 364" tabindex="0" role="application" aria-label="Places with two observers. The arrow keys move you."></svg>
+<p class="dim">Proved in Lean (<code>AnyShape.lean</code>), for places that lie to each other in any shape. Whatever happens, nobody's questions leave their ball. If one and the same thing happens at every place, then for almost everything it may be, each observer can ask all that is in their ball. Two observers disturb each other exactly if their balls touch. So the number of doors between them is how far their notes must reach together for it to begin.</p>
+<p class="dim">The flat grid is drawn from outside, so that we can see it. Put up walls, and the balls bend round them. <em>Pass</em> means here that each thing keeps to one path. Light that spreads like a wave is a case of something happening.</p>
+</main><script>
+const $=i=>document.getElementById(i),W=21,H=13,C=28,me=[6,6],D=[[1,0],[0,1],[-1,0],[0,-1]];let you=[13,6],walls=new Set();const id=(x,y)=>x+','+y,val=n=>document.querySelector(`input[name=${n}]:checked`).value;
+const free=(x,y)=>x>=0&&y>=0&&x<W&&y<H&&!walls.has(id(x,y));
+function far(o){const d={[id(...o)]:0},q=[o];while(q.length){const[x,y]=q.shift();for(const[a,b]of D)if(free(x+a,y+b)&&!(id(x+a,y+b)in d)){d[id(x+a,y+b)]=d[id(x,y)]+1;q.push([x+a,y+b])}}return d}
+const door=([x,y,k])=>free(x+D[k][0],y+D[k][1])?[x+D[k][0],y+D[k][1],(k+2)%4]:[x,y,k],over=([x,y,k])=>[x,y,(k+2)%4];
+function by(o,h){const s=new Set([id(...o)]);for(let k=0;k<4;k++){let a=[...o,k],b=[...o,k];for(let t=0;t<h;t++){a=door(over(a));b=over(door(b));s.add(id(a[0],a[1]));s.add(id(b[0],b[1]))}}return s}
+function draw(){const h=+$('t').value,pass=val('law')==='pass',dm=far(me),dy=far(you),ball=d=>new Set(Object.keys(d).filter(i=>d[i]<=h)),bm=ball(dm),byou=ball(dy),km=pass?by(me,h):bm,ky=pass?by(you,h):byou;let o='';
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){const X=x*C+14,Y=y*C+14,i=id(x,y);if(walls.has(i)){o+=`<rect x="${X-11}" y="${Y-11}" width="22" height="22" rx="3" fill="var(--wall)"/>`}
+  else{for(const k of[0,1])if(free(x+D[k][0],y+D[k][1]))o+=`<line x1="${X}" y1="${Y}" x2="${X+C*D[k][0]}" y2="${Y+C*D[k][1]}" stroke="var(--line)"/>`;}}
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){const X=x*C+14,Y=y*C+14,i=id(x,y);if(!walls.has(i)){const a=km.has(i),b=ky.has(i),ia=bm.has(i),ib=byou.has(i),col=(p,q)=>p&&q?'var(--both)':p?'var(--me)':'var(--you)';
+  if(ia||ib)o+=`<circle cx="${X}" cy="${Y}" r="6.5" fill="${a||b?col(a,b):'var(--bg)'}" stroke="${col(a||b?a:ia,a||b?b:ib)}" stroke-width="2"/>`;else o+=`<circle cx="${X}" cy="${Y}" r="2.5" fill="var(--line)"/>`}
+  o+=`<rect class="h" data-c="${i}" x="${x*C}" y="${y*C}" width="${C}" height="${C}"/>`}
+ for(const[q,n,c]of[[me,'me','--me'],[you,'you','--you']]){const X=q[0]*C+14,Y=q[1]*C+14;o+=`<circle cx="${X}" cy="${Y}" r="10" fill="var(${c})" stroke="var(--ink)" stroke-width="2" pointer-events="none"/><text x="${X}" y="${Y-15}" text-anchor="middle" stroke="var(--bg)" stroke-width="4" paint-order="stroke">${n}</text>`}
+ $('p').innerHTML=o;const n=dm[id(...you)];
+ if(pass){const hid=[...bm].filter(i=>!km.has(i)).length;$('say').textContent=`I can ask something about ${km.size} of the ${bm.size} places in my ball. `+(hid?`Of the other ${hid}, nothing ever comes by me within the note.`:'As long as the ball is this small, that is all of them.')}
+ else $('say').textContent=n===undefined?'There is no way from me to you. However long our notes, we never disturb each other.':n<=2*h?`We disturb each other: there ${n===1?'is 1 door':`are ${n} doors`} between us, and our notes reach ${2*h} together.`:`We leave each other alone: there are ${n} doors between us, and our notes reach only ${2*h} together.`}
+function act(i){if(val('do')==='wall'){if(i===id(...me)||i===id(...you))return;walls.has(i)?walls.delete(i):walls.add(i)}else{if(walls.has(i)||i===id(...me))return;you=i.split(',').map(Number)}draw()}
+$('p').onclick=e=>{const c=e.target.dataset&&e.target.dataset.c;if(c)act(c)};
+$('p').onkeydown=e=>{const k={ArrowRight:0,ArrowDown:1,ArrowLeft:2,ArrowUp:3}[e.key];if(k===undefined)return;e.preventDefault();const x=you[0]+D[k][0],y=you[1]+D[k][1];if(free(x,y)&&id(x,y)!==id(...me)){you=[x,y];draw()}};
+$('t').oninput=draw;document.querySelectorAll('input[name=law]').forEach(r=>r.onchange=draw);draw();
+</script></body></html>

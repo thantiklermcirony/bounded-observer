@@ -44,6 +44,10 @@ A dated release of its own. It stands beside the October library and does not re
 
 [Everything in the release](one-law-2026-12-17/README.md) · [its proofs](one-law-2026-12-17/formal/README.md) · [data of others in it](one-law-2026-12-17/NOTICE.md)
 
+## From inside, 17 December 2026
+
+The [second release of that day](from-inside-2026-12-17/README.md) stands on The One Law. It asks what becomes of space, distance, the present, own time, bodies and gravity when nobody stands outside. Start with [the forest](from-inside-2026-12-17/THE_FOREST.md), the whole of it on one page. It brings [a second library](from-inside-2026-12-17/formal/README.md) of 682 theorems, [one list of what is left](from-inside-2026-12-17/WHAT_IS_LEFT.md), and [corrections to The One Law](from-inside-2026-12-17/CORRECTIONS.md). It is not at SSRN, and nobody outside has reviewed it.
+
 ## Versions and reuse
 
 [Publication and licensing receipt](PUBLICATION_STATUS_2026-10-13.md) · [Immutable October snapshot](library-2026-10-12/README.md) · [Frozen v2.1](capstone/) · [Historical inventory](../registry/legacy/README.md).

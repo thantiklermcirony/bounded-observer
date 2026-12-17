@@ -77,6 +77,8 @@ for name in navigation.BY_HAND:
     page=SITE/name
     text=navigation.put(page.read_text(encoding="utf-8"),name)
     page.write_text(text,encoding="utf-8",newline="\n")
+page=SITE/"pictures/index.html"
+page.write_text(navigation.put(page.read_text(encoding="utf-8"),"pictures/","../"),encoding="utf-8",newline="\n")
 # The numbers on the entrance. Each stands in its own <span data-count="..."> in index.html.
 claims=json.loads((ROOT/"registry/claims.json").read_text(encoding="utf-8"))["claims"]
 spec=importlib.util.spec_from_file_location("one_law_audit",ROOT/".github/scripts/one_law_audit.py")
@@ -85,7 +87,7 @@ marks=[c["mark"] for c in claims]
 proofs=[c.get("proof") for c in claims]
 counts={"claims":len(claims),"proved":marks.count("P"),"derived":marks.count("D"),"bets":marks.count("H"),"failed":marks.count("F"),
  "machine":proofs.count("machine"),"part":proofs.count("machine-part"),"paper":proofs.count("paper"),
- "theorems":len(audit.declared_theorems(ROOT/"papers/one-law-2026-12-17/formal")),"branches":len(branches["branches"])}
+ "theorems":sum(len(audit.declared_theorems(ROOT/"papers"/release/"formal")) for release in ("one-law-2026-12-17","from-inside-2026-12-17")),"branches":len(branches["branches"])}
 assert counts["machine"]+counts["part"]+counts["paper"]==counts["proved"]
 entrance=SITE/"index.html"
 text=entrance.read_text(encoding="utf-8")

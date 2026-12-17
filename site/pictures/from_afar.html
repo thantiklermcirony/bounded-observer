@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>From afar</title><meta name="description" content="Two that never meet, and something that goes to and fro along the links. Cut links, and they are far apart, though nothing moved on the page."><link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/pictures/from_afar.html"><link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#f7f7f4;--ink:#1c1d21;--dim:#62656d;--line:#d3d4cd;--me:#b4530f;--you:#1f5fae}
+@media(prefers-color-scheme:dark){:root{--bg:#131519;--ink:#eceded;--dim:#a0a4ad;--line:#343841;--me:#f0a05a;--you:#7db4f5}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 20px 40px}h1{font-size:26px;margin:0 0 4px;line-height:1.2}p{margin:0 0 12px}.dim{color:var(--dim)}
+#say{font-size:18px;font-weight:600;min-height:54px;margin:12px 0 8px}canvas{width:100%;max-width:640px;display:block;margin:0 auto 14px;border:1px solid var(--line);touch-action:none;cursor:grab}
+fieldset{border:0;padding:0;margin:0 0 8px;display:flex;flex-wrap:wrap;gap:6px 18px}fieldset label{display:flex;gap:8px;align-items:center}legend{float:left;margin-right:4px;color:var(--dim)}input{accent-color:var(--you)}
+table{border-collapse:collapse;margin:0 0 14px;width:100%}th,td{text-align:left;padding:6px 12px 6px 0;border-bottom:1px solid var(--line);font-weight:400;vertical-align:top}thead th{color:var(--dim)}td{font-variant-numeric:tabular-nums}
+</style></head><body><p style="margin:0 0 10px;font:14px/1.4 system-ui,sans-serif"><a href="./" style="color:inherit">← All pictures</a></p><main>
+<h1>From afar</h1>
+<p class="dim">A web of places, joined by links. Two bodies that never meet, and a messenger that goes along the links. Drag a body. With the keyboard: the arrow keys move it, and the space bar picks the other one. The lighter a place, the more of the messenger is there.</p>
+<fieldset><legend>The messenger</legend><label><input type="radio" name="f" value="0.25">fades fast</label><label><input type="radio" name="f" value="0.03" checked>fades slowly</label><label><input type="radio" name="f" value="0">does not fade</label></fieldset>
+<fieldset><legend>The web</legend><label><input type="radio" name="w" value="0" checked>whole</label><label><input type="radio" name="w" value="1">with links cut</label></fieldset>
+<div id="say" aria-live="polite"></div>
+<canvas id="k" width="1200" height="800" tabindex="0" role="img" aria-label="A web of places with two bodies and the messenger between them"></canvas>
+<table><thead><tr><th>Between the two</th><th></th></tr></thead><tbody><tr><th>Steps, by the shortest way</th><td id="st"></td></tr><tr><th>How I draw you</th><td id="p1"></td></tr><tr><th>How you draw me</th><td id="p2"></td></tr><tr><th>What goes out through the small edge round me</th><td id="e1"></td></tr><tr><th>What goes out through the larger one</th><td id="e2"></td></tr></tbody></table>
+<p><b>What is proved.</b> The pull is mutual. It counts all ways along the links, and a longer way counts less. It grows weaker with every step. And if the messenger does not fade, the same goes out through every edge round me, whatever its shape, as long as nothing else inside takes it up.</p>
+<p><b>What is put in.</b> The web, and the messenger's rule: it goes along links, and it stays where that costs least. At the rim of the picture the messenger is lost. This is not shown to be gravity.</p>
+</main><script>
+const W=30,H=20,N=W*H,c=document.getElementById('k'),x=c.getContext('2d'),$=i=>document.getElementById(i),S=40;
+const b=[{x:9,y:10},{x:19,y:8}];let cut=0,fade=.03,drag=-1,sel=0;
+const id=(i,j)=>j*W+i,isCut=(i,j,k,l)=>{if(!cut)return false;if(j===l)return Math.min(i,k)===14&&j>2&&j<17;return false};
+function nb(i,j){const r=[];for(const[a,d]of[[1,0],[-1,0],[0,1],[0,-1]]){const k=i+a,l=j+d;if(k<0||l<0||k>=W||l>=H)continue;if(!isCut(i,j,k,l))r.push(id(k,l))}return r}
+let L=[];function links(){L=[];for(let j=0;j<H;j++)for(let i=0;i<W;i++){const rim=4-[[1,0],[-1,0],[0,1],[0,-1]].filter(([a,d])=>i+a>=0&&j+d>=0&&i+a<W&&j+d<H).length;L.push({n:nb(i,j),rim})}}
+const mul=v=>{const o=new Float64Array(N);for(let i=0;i<N;i++){let s=(L[i].n.length+L[i].rim+fade)*v[i];for(const k of L[i].n)s-=v[k];o[i]=s}return o};
+function field(at){const p=new Float64Array(N),r=new Float64Array(N);r[at]=1;let d=r.slice(),rr=1;for(let t=0;t<600&&rr>1e-22;t++){const q=mul(d);let dq=0;for(let i=0;i<N;i++)dq+=d[i]*q[i];const a=rr/dq;let n=0;for(let i=0;i<N;i++){p[i]+=a*d[i];r[i]-=a*q[i];n+=r[i]*r[i]}for(let i=0;i<N;i++)d[i]=r[i]+n/rr*d[i];rr=n}return p}
+function steps(a,z){const D=new Int32Array(N).fill(-1);D[a]=0;const q=[a];for(let h=0;h<q.length;h++)for(const k of L[q[h]].n)if(D[k]<0){D[k]=D[q[h]]+1;q.push(k)}return D[z]}
+function out(f,R){let s=0;for(let j=0;j<H;j++)for(let i=0;i<W;i++)if(Math.max(Math.abs(i-b[0].x),Math.abs(j-b[0].y))<=R){const a=id(i,j);for(const k of L[a].n){const ki=k%W,kj=(k-ki)/W;if(Math.max(Math.abs(ki-b[0].x),Math.abs(kj-b[0].y))>R)s+=f[a]-f[k]}s+=L[a].rim*f[a]}return s}
+function draw(){links();const A=id(b[0].x,b[0].y),B=id(b[1].x,b[1].y),f=field(A),g=field(B),css=getComputedStyle(document.documentElement),col=n=>css.getPropertyValue(n).trim();
+x.fillStyle='#14161b';x.fillRect(0,0,1200,800);let top=0;for(let i=0;i<N;i++)top=Math.max(top,f[i]+g[i]);
+for(let i=0;i<N;i++){const v=Math.max(0,1+Math.log10((f[i]+g[i])/top+1e-9)/3.2);x.fillStyle=`rgb(${20+v*190|0},${22+v*185|0},${27+v*150|0})`;x.fillRect(i%W*S+2,(i/W|0)*S+2,S-4,S-4)}
+if(cut){x.strokeStyle='#e8e8e2';x.lineWidth=5;x.beginPath();x.moveTo(15*S,3*S);x.lineTo(15*S,17*S);x.stroke()}
+x.lineWidth=3;x.setLineDash([10,8]);x.strokeStyle='#f0a05a';for(const R of[1,3])x.strokeRect((b[0].x-R)*S,(b[0].y-R)*S,(2*R+1)*S,(2*R+1)*S);x.setLineDash([]);
+b.forEach((p,i)=>{x.beginPath();x.arc((p.x+.5)*S,(p.y+.5)*S,17,0,7);x.fillStyle=i?'#1f5fae':'#b4530f';x.fill();x.lineWidth=i===sel?5:3;x.strokeStyle='#fff';x.stroke();x.fillStyle='#fff';x.font='600 26px system-ui';x.textAlign='center';x.lineWidth=7;x.strokeStyle='#14161b';x.strokeText(i?'you':'me',(p.x+.5)*S,p.y*S-8+(p.y?0:S*2+10));x.fillText(i?'you':'me',(p.x+.5)*S,p.y*S-8+(p.y?0:S*2+10))});
+const st=steps(A,B),u=g[A],v=f[B],m=n=>n<1e-4?n.toExponential(1):n.toFixed(4);$('st').textContent=st;$('p1').textContent=m(v);$('p2').textContent=m(u);const e1=out(f,1),e2=out(f,3),clip=b[0].x<3||b[0].y<3||b[0].x>W-4||b[0].y>H-4;$('e1').textContent=e1.toFixed(3)+' of 1';$('e2').textContent=e2.toFixed(3)+' of 1';
+$('say').textContent=fade?`We are ${st} steps apart, and each draws the other by the same ${m(v)}. The messenger fades, so less goes out through the larger edge.`:`We are ${st} steps apart, and each draws the other by the same ${m(v)}. Nothing fades, so all of it goes out through both edges.`}
+function at(e){const r=c.getBoundingClientRect(),k=1200/r.width;return[Math.floor((e.clientX-r.left-c.clientLeft)*k/S),Math.floor((e.clientY-r.top-c.clientTop)*k/S)]}
+const put=(i,X,Y)=>{X=Math.max(0,Math.min(W-1,X));Y=Math.max(0,Math.min(H-1,Y));const o=b[1-i];if(o.x===X&&o.y===Y)return;if(b[i].x===X&&b[i].y===Y)return;b[i].x=X;b[i].y=Y;draw()};
+c.addEventListener('pointerdown',e=>{const[X,Y]=at(e),d=b.map(p=>Math.hypot(p.x-X,p.y-Y));drag=sel=d[0]<=d[1]?0:1;c.setPointerCapture(e.pointerId);put(drag,X,Y);draw()});
+c.addEventListener('pointermove',e=>{if(drag>=0)put(drag,...at(e))});for(const n of['pointerup','pointercancel'])c.addEventListener(n,()=>drag=-1);
+c.addEventListener('keydown',e=>{const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(d){e.preventDefault();put(sel,b[sel].x+d[0],b[sel].y+d[1])}else if(e.key===' '||e.key==='Enter'){e.preventDefault();sel=1-sel;draw()}});
+document.querySelectorAll('input').forEach(i=>i.addEventListener('change',()=>{cut=+document.querySelector('[name=w]:checked').value;fade=+document.querySelector('[name=f]:checked').value;draw()}));draw();
+</script></body></html>

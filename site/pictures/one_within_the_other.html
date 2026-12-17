@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>One edge within another</title><meta name="description" content="You stand between what you cannot hold of yourself and what you cannot hear of. Move the edges. Only when one lies within the other is there a loop that comes home."><link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/pictures/one_within_the_other.html"><link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#f7f7f4;--ink:#1c1d21;--dim:#62656d;--line:#cfd0cb;--face:#e6e6df;--near:#b4530f;--far:#1f5fae;--plus:#11795a;--minus:#a12a5e}
+@media(prefers-color-scheme:dark){:root{--bg:#131519;--ink:#eceded;--dim:#a0a4ad;--line:#3a3e46;--face:#23262d;--near:#f0a05a;--far:#7db4f5;--plus:#5fd0a5;--minus:#f08cb8}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1060px;margin:0 auto;padding:24px 20px 40px}h1{font-size:26px;margin:0 0 4px;line-height:1.2}p{margin:0 0 12px;max-width:68ch}.dim{color:var(--dim)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:16px 0}@media(max-width:760px){.two{grid-template-columns:1fr}}
+figure{margin:0}canvas{width:100%;aspect-ratio:1;display:block;touch-action:none}figcaption{font-size:14px;color:var(--dim)}
+#say{font-size:19px;font-weight:600;min-height:56px;margin:8px 0}.row{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
+label{display:flex;gap:10px;align-items:center}input[type=range]{width:220px;accent-color:var(--near)}
+button{font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:6px;padding:6px 14px;cursor:pointer}button:hover{border-color:var(--ink)}button:focus-visible,input:focus-visible{outline:2px solid var(--far);outline-offset:2px}
+b.n{color:var(--near)}b.f{color:var(--far)}
+</style></head><body><p style="margin:0 0 10px;font:14px/1.4 system-ui,sans-serif"><a href="./" style="color:inherit">← All pictures</a></p><main>
+<h1>One edge within another</h1>
+<p class="dim">The <b class="n">near edge</b> is what you cannot hold of yourself. The <b class="f">far edge</b> is what you cannot hear of. Each has a clock. Both run at once, the near one read from outside. The dot is a place that they carry along, and the arrow is the sheet that it carries with it.</p>
+<div id="say" aria-live="polite"></div>
+<div class="row"><label for="o">Move the near edge <input id="o" type="range" min="0" max="3" step="0.01" value="0"></label><label for="r">Far edge <input id="r" type="range" min="1.6" max="6" step="0.01" value="3"></label><button id="go">Pause</button><button id="re">Back to the middle</button></div>
+<div class="two"><figure><canvas id="sky"></canvas><figcaption>As the looker tells it. They stand in the middle. The rim is what is infinitely far. Whoever goes out through the rim on one side comes back on the other, turned over.</figcaption></figure>
+<figure><canvas id="strip"></canvas><figcaption>The same road, closed at the far end. It is a strip of Moebius: after one round the place is home, and the arrow points the other way. Drag to turn it.</figcaption></figure></div>
+<p class="dim">Proved in Lean (<code>Nested.lean</code>): the loop is there exactly if one edge lies strictly within the other. If they share an end, one walks on and never arrives. If they cross, one settles. It shows what two clocks allow. It does not show that anything runs round by itself.</p>
+</main><script>
+const $=i=>document.getElementById(i),col=n=>getComputedStyle(document.documentElement).getPropertyValue('--'+n).trim();
+let al=0,run=true,trail=[],yaw=.9,tilt=.95,last=0;
+const E=()=>{const R=+$('r').value,o=Math.min(+$('o').value,+$('o').max);return{a:-R,b:R,c:o-1,d:o+1,s:Math.sqrt(R),R}};
+function dial(a,b){const m=b-a;return[(a+b)/2/m,-a*b/m,1/m]}                     // [p q; r -p]
+function G(){const e=E(),s=e.s,A=dial(e.a/s,e.b/s),B=dial(e.c/s,e.d/s);return[A[0]-B[0],A[1]-B[1],A[2]-B[2]]}
+const turn=a=>{const[p,q,r]=G(),x=Math.sin(a),y=Math.cos(a);return (p*x+q*y)*y-(r*x-p*y)*x};  // how fast the angle of the pair (x, y) goes
+function kind(){const e=E(),k=(e.c-e.a)*(e.b-e.d);return Math.abs(e.b-e.d)<.02?'share':k>0?'within':'cross'}
+function fit(c){const r=c.getBoundingClientRect(),d=devicePixelRatio||1;if(c.width!==Math.round(r.width*d)){c.width=c.height=Math.round(r.width*d)}const g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,r.width,r.width);return[g,r.width]}
+const ANG=x=>Math.atan(x/E().s);
+function half(a){return((Math.floor((a+Math.PI/2)/Math.PI)%2)+2)%2}                // 0: as at the start, 1: turned over
+function sky(){const[g,w]=fit($('sky')),m=w/2,U=w*.44,e=E(),at=a=>{let t=a-Math.PI*Math.round(a/Math.PI);return m+U*t/(Math.PI/2)},rad=x=>U*ANG(x)/(Math.PI/2);
+ g.fillStyle=col('face');g.beginPath();g.arc(m,m,U,0,7);g.fill();g.setLineDash([3,5]);g.strokeStyle=col('dim');g.lineWidth=1.5;g.stroke();g.setLineDash([]);
+ const ring=(c,d,k,name,up)=>{const p=at(ANG(c)),q=at(ANG(d)),r=(q-p)/2;g.strokeStyle=col(k);g.lineWidth=2.5;g.beginPath();g.arc((p+q)/2,m,r,0,7);g.stroke();g.fillStyle=col(k);g.font='14px system-ui';g.textAlign='center';g.fillText(name,(p+q)/2,up?m-r-7:m+r+17)};
+ ring(e.a,e.b,'far','far edge',true);ring(e.c,e.d,'near','near edge',false);
+ g.strokeStyle=col('line');g.lineWidth=1;g.beginPath();g.moveTo(m-U,m);g.lineTo(m+U,m);g.stroke();
+ g.fillStyle=col('ink');g.beginPath();g.arc(m,m,3.5,0,7);g.fill();g.font='13px system-ui';g.textAlign='center';g.fillText('you',m,m-9);
+ const x=at(al),h=half(al);g.strokeStyle=g.fillStyle=col(h?'minus':'plus');g.beginPath();g.arc(x,m,7,0,7);g.fill();arrow(g,x,m,x,m+(h?44:-44))}
+function arrow(g,x,y,X,Y){const a=Math.atan2(Y-y,X-x);g.lineWidth=3;g.beginPath();g.moveTo(x,y);g.lineTo(X,Y);g.stroke();g.beginPath();g.moveTo(X+6*Math.cos(a),Y+6*Math.sin(a));g.lineTo(X+8*Math.cos(a+2.4),Y+8*Math.sin(a+2.4));g.lineTo(X+8*Math.cos(a-2.4),Y+8*Math.sin(a-2.4));g.fill()}
+function strip(){const[g,w]=fit($('strip')),m=w/2,S=w*.27,cy=Math.cos(yaw),sy=Math.sin(yaw),ct=Math.cos(tilt),st=Math.sin(tilt);
+ const P=(a,t)=>{const f=2*a,r=1+t*Math.cos(a),x=r*Math.cos(f),y=r*Math.sin(f),z=t*Math.sin(a),X=x*cy-y*sy,Y=x*sy+y*cy;return[m+S*X,m+S*(Y*ct-z*st)*1,Y*st+z*ct]};
+ const N=96,H=.34,q=[];for(let i=0;i<N;i++){const a=Math.PI*i/N,b=Math.PI*(i+1)/N;const p=[P(a,-H),P(a,H),P(b,H),P(b,-H)];q.push({p,z:(p[0][2]+p[1][2]+p[2][2]+p[3][2])/4})}
+ q.sort((a,b)=>a.z-b.z);for(const{p}of q){g.beginPath();p.forEach((v,i)=>i?g.lineTo(v[0],v[1]):g.moveTo(v[0],v[1]));g.closePath();g.fillStyle=col('face');g.fill();g.strokeStyle=col('line');g.lineWidth=.6;g.stroke()}
+ const e=E(),bar=(a,k,n,o)=>{const p=P(a,-H),r=P(a,H);g.strokeStyle=col(k);g.lineWidth=3;g.beginPath();g.moveTo(p[0],p[1]);g.lineTo(r[0],r[1]);g.stroke();if(n){const c=P(a,0),u=(c[0]-m)/S,v=(c[1]-m)/S,l=Math.hypot(u,v)||1;g.fillStyle=col(k);g.font='13px system-ui';g.textAlign=u>.25?'left':u<-.25?'right':'center';const z=g.measureText(n).width,A=g.textAlign,lx=A==='left'?0:A==='right'?z:z/2;g.fillText(n,Math.max(lx+2,Math.min(w-2-(z-lx),c[0]+u/l*S*.42)),c[1]+v/l*S*.42+4)}};
+ bar(ANG(e.a),'far','far edge');const one=Math.abs(e.b-e.d)<.25;bar(ANG(e.b),'far',one?'':'far edge');bar(ANG(e.c),'near','near edge');bar(ANG(e.d),'near',one?'both edges':'near edge');bar(0,'ink','you');bar(Math.PI/2,'dim','infinitely far');
+ const c=P(al,0),t=P(al,H*1.25);g.strokeStyle=g.fillStyle=col(half(al)?'minus':'plus');g.beginPath();g.arc(c[0],c[1],7,0,7);g.fill();arrow(g,c[0],c[1],t[0],t[1])}
+function say(){const k=kind(),n=Math.floor(Math.abs(al)/Math.PI+1e-9);$('say').textContent=k==='within'?(n===0?'One within the other: there is a loop. First time round.':n%2?'Every place is home again, but the arrow is turned over. Round '+(n+1)+'.':'After two rounds all is as it was. Round '+(n+1)+'.'):k==='share'?'They share an end: one walks on towards it, and never arrives.':'They cross: one settles, and never comes home.'}
+function frame(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;if(run){const n=8;for(let i=0;i<n;i++){const h=1.5*dt/n,k=turn(al);al+=h*turn(al+h*k/2)}}sky();strip();say();requestAnimationFrame(frame)}
+$('r').oninput=()=>{$('o').max=+$('r').value+.9};$('o').oninput=()=>{const R=+$('r').value;if(Math.abs(+$('o').value-(R-1))<.05)$('o').value=R-1};$('r').oninput();
+$('go').onclick=()=>{run=!run;$('go').textContent=run?'Pause':'Go on'};$('re').onclick=()=>{al=0};
+let hold=null;const c=$('strip');c.onpointerdown=e=>{hold=[e.clientX,e.clientY];c.setPointerCapture(e.pointerId)};c.onpointermove=e=>{if(hold){yaw-=(e.clientX-hold[0])*.01;tilt=Math.max(0,Math.min(1.5,tilt-(e.clientY-hold[1])*.01));hold=[e.clientX,e.clientY]}};c.onpointerup=()=>hold=null;
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){run=false;$('go').textContent='Go on'}
+requestAnimationFrame(frame);
+</script></body></html>

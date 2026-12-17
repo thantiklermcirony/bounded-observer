@@ -85,9 +85,9 @@ More: [The One Law, section 8, everyone bets](../papers/one-law-2026-12-17/THE_O
 
 ### What has been proved about the One Law, and by whom or what?
 
-The main theorem says that the One Law holds exactly for finite quantum systems, written as complex matrices **[Lean]**. It is one of 810 named theorems in the library of the One Law, or 1,110 proved facts with the smaller steps, written in the proof language Lean 4 with its mathematical library Mathlib. Claude, an AI system made by Anthropic, wrote the proofs, and the author, Daniel John Murray, set the questions, the framework and the direction. A machine has checked every proof: there are no gaps, and nothing is assumed beyond Lean's three standard axioms. It cannot check that nature meets the premises, nor that a theorem says what the words beside it say, and nobody outside has checked that yet.
+The main theorem says that the One Law holds exactly for finite quantum systems, written as complex matrices **[Lean]**. It is one of 810 named theorems in the library of the One Law, or 1,110 proved facts with the smaller steps, written in the proof language Lean 4 with its mathematical library Mathlib. A second library, *From inside*, adds 682 theorems. Claude, an AI system made by Anthropic, wrote the proofs, and the author, Daniel John Murray, set the questions, the framework and the direction. A machine has checked every proof: there are no gaps, and nothing is assumed beyond Lean's three standard axioms. It cannot check that nature meets the premises, nor that a theorem says what the words beside it say, and nobody outside has checked that yet.
 
-More: [the library of the One Law](../papers/one-law-2026-12-17/formal/README.md) · [the older library](../formal/README.md) · [the claims ledger](claims.md#proved-p)
+More: [the library of the One Law](../papers/one-law-2026-12-17/formal/README.md) · [the second library, in words](../papers/from-inside-2026-12-17/formal/THEOREMS.md) · [the older library](../formal/README.md) · [the claims ledger](claims.md#proved-p)
 
 ### What is a bet in the papers of the One Law?
 
@@ -135,9 +135,9 @@ More: [The One Law, section 7](../papers/one-law-2026-12-17/THE_ONE_LAW.md#where
 
 ### Where does gravity come into the One Law, and what is missing there?
 
-Gravity does not follow from the One Law alone, and three bets are added: one light for all, nothing can be won from what is empty, and near enough every place is almost empty **[H]**. From them follows Einstein's equation, to first order beside a world at rest, along a road that is mostly Jacobson's, of 1995 and 2015. The last step is checked by a machine **[Lean]**, and the way to it is partly on paper **[D]**. Missing are reasons for the three bets, a way to carry finite rooms through to the equation, and one step that is worked out for light only and seems to fail for some other content. How strong gravity is and how large the constant Λ is have to be looked up.
+Gravity does not follow from the One Law alone. It needs two bets. One is that there is one light for all. The other can be said in three words: *echoes count links* **[H]**. How large an edge is, told by echoes, changes in step with the number of links that cross it. In one lawful web of finite rooms with one light, and to first order beside a world at rest, Einstein's equation holds exactly if that sentence does **[Lean]**. The road is mostly Jacobson's, of 1995 and 2015. No reason for either can come from the law, and that is proved too **[Lean]**. The paper told it in three bets, and they led to the same equation partly on paper **[D]**. Missing is the rest of Einstein's equation, beyond first order, by machine. How strong gravity is and how large the constant Λ is have to be looked up.
 
-More: [The One Law, section 9](../papers/one-law-2026-12-17/THE_ONE_LAW.md#9-gravity-three-sentences) · [Einstein's equation and what is still owed](../papers/one-law-2026-12-17/THE_ONE_LAW.md#einsteins-equation) · [what is not finished, section 16](../papers/one-law-2026-12-17/THE_ONE_LAW.md#not-finished)
+More: [gravity in a lawful web](../papers/from-inside-2026-12-17/GRAVITY_IN_A_LAWFUL_WEB.md) · [what has changed since the paper](../papers/from-inside-2026-12-17/CORRECTIONS.md) · [The One Law, section 9](../papers/one-law-2026-12-17/THE_ONE_LAW.md#9-gravity-three-sentences) · [Einstein's equation and what is still owed](../papers/one-law-2026-12-17/THE_ONE_LAW.md#einsteins-equation) · [what is not finished, section 16](../papers/one-law-2026-12-17/THE_ONE_LAW.md#not-finished)
 
 ### Does the One Law predict particles, forces or constants?
 
@@ -153,9 +153,9 @@ More: [why the outside looks so natural, section 8](../papers/one-law-2026-12-17
 
 ### What does the One Law say about black holes and singularities?
 
-No theorem of the One Law is about a black hole or a singularity. The law gives every place finite room, so the paper expects nothing infinite at a singularity, and if the rest of every part is really there, nothing that falls into a black hole is lost for good **[H]**. What is there instead, and how what fell in comes out, is open. The account of gravity is told to first order beside a world at rest, so it does not reach that far.
+Little, and it says so. The account of gravity is told for balls much larger than a link, to first order beside a world at rest. So it does not speak at a singularity: it foretells no infinity there, and it does not say what is there instead. If the rest of every part is really there, and an edge holds the doubt, nothing that falls into a black hole is lost for good **[H]**. Then what has come out is never more unsure than what is left inside allows **[Lean]**. How it comes out is open.
 
-More: [The One Law, section 16, not finished](../papers/one-law-2026-12-17/THE_ONE_LAW.md#not-finished)
+More: [the closed map, section 4](../papers/from-inside-2026-12-17/THE_CLOSED_MAP.md#4-the-paradoxes) · [The One Law, section 16, not finished](../papers/one-law-2026-12-17/THE_ONE_LAW.md#not-finished)
 
 ### Does the One Law explain consciousness?
 
@@ -191,7 +191,7 @@ More: [The One Law, section 17](../papers/one-law-2026-12-17/THE_ONE_LAW.md#17-w
 
 ### How can I check the proofs of the One Law myself?
 
-Take the folder `papers/one-law-2026-12-17/formal/` of the repository and, with Lean installed, run `lake exe cache get`, `lake build` and `lake env lean Audit.lean`. The last command lists the axioms behind each of the 810 theorems of the One Law, and only Lean's three standard ones should appear. `lake env leanchecker InsideKernel` sends every finished proof through Lean's kernel once more, and a workflow on GitHub does all of this whenever the library changes. What no machine can say is whether a statement means what the paper says, and the guide for reviewers names six points to press.
+Take the folder `papers/one-law-2026-12-17/formal/` of the repository and, with Lean installed, run `lake exe cache get`, `lake build` and `lake env lean Audit.lean`. The last command lists the axioms behind each of the 810 theorems of the One Law, and only Lean's three standard ones should appear. The second library, in `papers/from-inside-2026-12-17/formal/`, is built in the same way and holds 682 more. `lake env leanchecker InsideKernel` sends every finished proof through Lean's kernel once more, and a workflow on GitHub does all of this whenever the library changes. What no machine can say is whether a statement means what the paper says, and the guide for reviewers names six points to press.
 
 More: [how to check the library](../papers/one-law-2026-12-17/formal/README.md) · [the workflow](../.github/workflows/one-law.yml) · [the guide for reviewers](../papers/one-law-2026-12-17/REVIEWER_GUIDE.md)
 

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>What I can ask on my own line</title><meta name="description" content="I stay at one place and ask the light that comes by. Pick any crossing in my ball, and see how I learn of it. Then make me alike on both sides, and left and right are lost."><link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/pictures/what_I_can_ask.html"><link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#f7f7f4;--ink:#1c1d21;--dim:#62656d;--line:#cfd0cb;--face:#e6e6df;--near:#b4530f;--far:#1f5fae;--both:#7a4a9c}
+@media(prefers-color-scheme:dark){:root{--bg:#131519;--ink:#eceded;--dim:#a0a4ad;--line:#3a3e46;--face:#23262d;--near:#f0a05a;--far:#7db4f5;--both:#c79be6}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:24px 20px 40px}h1{font-size:26px;margin:0 0 4px;line-height:1.2}p{margin:0 0 12px}.dim{color:var(--dim)}
+#say{font-size:18px;font-weight:600;min-height:54px;margin:12px 0 4px}svg{width:100%;max-width:560px;display:block;margin:0 auto}
+label.s{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 10px}input[type=range]{width:240px;accent-color:var(--near)}
+fieldset{border:0;padding:0;margin:0 0 4px;display:flex;flex-wrap:wrap;gap:6px 20px}fieldset label{display:flex;gap:8px;align-items:center}input[type=radio]{accent-color:var(--near)}
+text{font:13px system-ui,sans-serif;fill:var(--dim)}circle.c{cursor:pointer}circle.c:focus-visible{outline:2px solid var(--far)}
+</style></head><body><p style="margin:0 0 10px;font:14px/1.4 system-ui,sans-serif"><a href="./" style="color:inherit">← All pictures</a></p><main>
+<h1>What I can ask on my own line</h1>
+<p class="dim">You stay at one place while a note lasts. Light comes by from both sides, and you may ask each thing as it passes. Every dot is a place where two lights cross. Choose a dot to see how you learn of it.</p>
+<label class="s" for="k">How long the note lasts <input id="k" type="range" min="1" max="10" step="1" value="7"></label>
+<fieldset><label><input type="radio" name="who" value="tell" checked>I can tell left from right</label><label><input type="radio" name="who" value="alike">I am alike on both sides</label></fieldset>
+<div id="say" aria-live="polite"></div>
+<svg id="p" viewBox="0 0 560 560" role="group" aria-label="Crossings of light round a looker"></svg>
+<p class="dim">Proved in Lean (<code>MyLine.lean</code>, <code>Almost.lean</code>, <code>Larger.lean</code>), for places in one row. Your questions never leave the near edge. In light they tell you all that is within it. If other things happen at the crossings, it is so for almost every web, however large. Whoever is exactly alike on both sides, in a web that is too, never learns which side it was.</p>
+</main><script>
+const $=i=>document.getElementById(i),K=10,S=48,X=280,Y=520,at=(p,q,s)=>[X+s*(q-p)/2*S,Y-(p+q)/2*S];let pick=[1,5,1];
+const alike=()=>document.querySelector('input[name=who]:checked').value==='alike';
+function draw(){const k=+$('k').value,a=alike();if(pick&&pick[1]>k)pick=null;let o='';
+ const pt=(p,q,s)=>at(p,q,s).join(',');
+ o+=`<polygon points="${pt(0,0,1)} ${pt(0,k,1)} ${pt(k,k,1)} ${pt(0,k,-1)}" fill="var(--face)" stroke="var(--near)" stroke-width="2"/>`;
+ o+=`<line x1="${X}" y1="${Y}" x2="${X}" y2="${Y-K*S}" stroke="var(--line)" stroke-width="2"/><line x1="${X}" y1="${Y}" x2="${X}" y2="${Y-k*S}" stroke="var(--ink)" stroke-width="3"/>`;
+ if(pick){const[p,q,s]=pick;for(const t of a&&p!==q?[s,-s]:[s]){const c=at(p,q,t),u=at(p,p,1),v=at(q,q,1),d=a&&p!==q?' stroke-dasharray="6 5"':'';o+=`<line x1="${u[0]}" y1="${u[1]}" x2="${c[0]}" y2="${c[1]}" stroke="var(--far)" stroke-width="2.5"${d}/><line x1="${c[0]}" y1="${c[1]}" x2="${v[0]}" y2="${v[1]}" stroke="var(--far)" stroke-width="2.5"${d}/>`}}
+ for(let p=0;p<=K;p++)for(let q=p;q<=K;q++)for(const s of p===q?[1]:[1,-1]){const[x,y]=at(p,q,s),inn=q<=k,on=pick&&pick[0]===p&&pick[1]===q&&(a||pick[2]===s||p===q);
+  if(Math.abs(x-X)>X-12)continue;const f=inn?(a&&p!==q?'var(--both)':'var(--near)'):'none';
+  o+=`<circle class="c" ${inn?'tabindex="0" role="button"':''} data-c="${p},${q},${s}" aria-label="crossing, out at ${p}, back at ${q}" cx="${x}" cy="${y}" r="${on?8:5}" fill="${f}" stroke="${inn?f:'var(--line)'}" stroke-width="1.5" ${on?'style="stroke:var(--ink);stroke-width:2"':''}/>`}
+ const e=at(0,k,1);o+=`<text x="${X+12}" y="${Y+18}">the note begins</text><text x="${X+12}" y="${Y-k*S-10}">the note ends</text><text x="${Math.min(e[0]+10,452)}" y="${e[1]+22}">near edge</text><text x="${X-12}" y="${Y+18}" text-anchor="end">my line</text>`;
+ $('p').innerHTML=o;
+ $('say').textContent=!pick?'Choose a dot within the near edge.':pick[0]===pick[1]?'This is at my own place. I ask it there and then.':a?'I ask at tick '+pick[0]+' and at tick '+pick[1]+'. I learn how far off it was, but not on which side.':'I ask one light at tick '+pick[0]+' and the other at tick '+pick[1]+'. Together they tell me all about this crossing.'}
+$('k').oninput=draw;document.querySelectorAll('input[name=who]').forEach(r=>r.onchange=draw);
+const choose=t=>{const c=t.dataset&&t.dataset.c;if(!c)return;const v=c.split(',').map(Number);if(v[1]<=+$('k').value){pick=v;draw();const n=document.querySelector(`[data-c="${c}"]`);return n}};
+$('p').onclick=e=>choose(e.target);$('p').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();const n=choose(e.target);if(n)n.focus()}};draw();
+</script></body></html>

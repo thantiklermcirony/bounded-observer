@@ -8,8 +8,10 @@
 | Join or run the research | [Working lab](../LAB.md) · [Research board](research-board.md) · [Usable toolkit](../toolkit/README.md) |
 | Read the current mathematics | [Capstone PDF](../papers/library-2026-10-12/pdf/capstone.pdf) · [nine-manuscript library](../papers/README.md) · [SSRN record](https://papers.ssrn.com/abstract=7603080) |
 | Read the One Law | [The whole in one sitting](../papers/one-law-2026-12-17/THE_WHOLE_UNDERSTANDING.md) · [main paper, PDF](../papers/one-law-2026-12-17/THE_ONE_LAW.pdf) · [the same in pictures](https://thantiklermcirony.github.io/bounded-observer/one-law.html) · [everything in the release](../papers/one-law-2026-12-17/README.md) |
+| Read what followed, From inside | [The forest, on one page](../papers/from-inside-2026-12-17/THE_FOREST.md) · [observers in space](../papers/from-inside-2026-12-17/OBSERVERS_IN_SPACE.md) · [pictures that move](https://thantiklermcirony.github.io/bounded-observer/pictures/) · [what is left](../papers/from-inside-2026-12-17/WHAT_IS_LEFT.md) |
+| Hold it against the Standard Model, quantum theory and Einstein | [Line by line](../compare/README.md) · [the view from nowhere, reviewed](../compare/THE_VIEW_FROM_NOWHERE.md) · [what it says about you](../compare/WHAT_IT_SAYS_ABOUT_YOU.md) |
 | Check every claim | [Claims ledger](claims.md) · [who got there first](prior-arrivals.md) |
-| Read the machine-checked proofs | [The law and its verdicts](../formal/BoundedObserver/README.md) · [the rescue-window supplement](../formal/README.md) · [the One Law library](../papers/one-law-2026-12-17/formal/README.md) |
+| Read the machine-checked proofs | [The law and its verdicts](../formal/BoundedObserver/README.md) · [the rescue-window supplement](../formal/README.md) · [the One Law library](../papers/one-law-2026-12-17/formal/README.md) · [the library From inside](../papers/from-inside-2026-12-17/formal/README.md) |
 | Propose a law and get a verdict | [Judging a proposed extension](../formal/BoundedObserver/README.md#judging-a-proposed-extension) |
 | Read the field programme | [SIH and physical models](../branches/physics/README.md) |
 | Explore the earlier composition model | [Six-gate walk](https://thantiklermcirony.github.io/bounded-observer/) · [frozen capstone v2.1](../papers/capstone/) |

@@ -1,0 +1,75 @@
+name: Check the proofs of From inside
+
+# Rebuilds the Lean library of papers/from-inside-2026-12-17/ from scratch with the pinned Lean and
+# Mathlib, lists the axioms behind every theorem and audits the list, and checks that every theorem
+# of this library that the claims ledger cites has passed. What the audit enforces is written at the
+# top of .github/scripts/one_law_audit.py.
+#
+# At the end the compiled proofs are replayed through the Lean kernel a second time, one file after
+# the other. One thread is enough, and every file needs the whole of Mathlib in memory.
+#
+# This library stands on the one of The One Law, which is taken from the folder beside it and built as well.
+
+on:
+  push:
+    paths:
+      - 'papers/from-inside-2026-12-17/formal/**'
+      - 'papers/one-law-2026-12-17/formal/**'
+      - 'registry/claims.json'
+      - 'registry/validate_claims.py'
+      - '.github/workflows/from-inside.yml'
+      - '.github/scripts/one_law_audit.py'
+  pull_request:
+    paths:
+      - 'papers/from-inside-2026-12-17/formal/**'
+      - 'papers/one-law-2026-12-17/formal/**'
+      - 'registry/claims.json'
+      - 'registry/validate_claims.py'
+      - '.github/workflows/from-inside.yml'
+      - '.github/scripts/one_law_audit.py'
+  workflow_dispatch:
+
+env:
+  LIBRARY: papers/from-inside-2026-12-17/formal
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check that the axiom audit lists every theorem
+        run: python3 .github/scripts/one_law_audit.py check "$LIBRARY"
+
+      - name: Check that the list of theorems in words is up to date
+        run: python3 "$LIBRARY/list_theorems.py" --check
+
+      - name: Install the pinned Lean toolchain and fetch Mathlib's prebuilt files
+        uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: papers/from-inside-2026-12-17/formal
+          use-mathlib-cache: "true"
+          use-github-cache: "false"
+          build: "false"
+          test: "false"
+          lint: "false"
+
+      - name: Build every proof from scratch and list the axioms
+        working-directory: papers/from-inside-2026-12-17/formal
+        run: |
+          set -o pipefail
+          lake build 2>&1 | tee "$RUNNER_TEMP/from-inside-build.log"
+          lake env lean Audit.lean 2>&1 | tee -a "$RUNNER_TEMP/from-inside-build.log"
+
+      - name: Audit the log
+        run: python3 .github/scripts/one_law_audit.py audit "$LIBRARY" "$RUNNER_TEMP/from-inside-build.log"
+
+      - name: Check the claims ledger against the theorems that passed
+        run: python3 registry/validate_claims.py --check --checked-from-inside "$RUNNER_TEMP/from-inside-theorems.json"
+
+      - name: Replay the compiled proofs through the Lean kernel
+        working-directory: papers/from-inside-2026-12-17/formal
+        env:
+          LEAN_NUM_THREADS: "1"
+        run: lake env leanchecker FromInside

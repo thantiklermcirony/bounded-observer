@@ -16,18 +16,24 @@ GITHUB = "https://github.com/thantiklermcirony/bounded-observer/blob/main/"
 
 ONE_LAW = [
     ("Read", [("read/the-whole-understanding/", "The whole in one sitting"),
-              ("read/the-one-law/", "The paper, The One Law")]),
-    ("Move", [("one-law.html", "The law in pictures"),
+              ("read/the-one-law/", "The paper, The One Law"),
+              (GITHUB + "papers/from-inside-2026-12-17/THE_FOREST.md", "The forest, on one page"),
+              (GITHUB + "compare/README.md", "Held against the others")]),
+    ("Move", [("nobody-outside.html", "Nobody stands outside"),
+              ("pictures/", "Eleven pictures that move"),
+              ("one-law.html", "The law in pictures"),
               ("what-a-loop-leaves.html", "What a loop leaves over"),
               ("one-loop.html", "One loop")]),
     ("Check", [(GITHUB + "papers/one-law-2026-12-17/formal/README.md", "The proofs"),
+               (GITHUB + "papers/from-inside-2026-12-17/formal/README.md", "The proofs, second library"),
                (GITHUB + "docs/claims.md", "The claims ledger"),
                ("./#failed", "What failed")]),
 ]
 PROGRAMME = [("project.html", "Project"), ("./#walk", "Walk"), ("inside.html", "Inside"), ("evidence.html", "Atlas"),
              ("library.html", "Library"), ("labs.html", "Labs"), ("ida.html", "IDA"), ("radiation.html", "Radiation"),
              ("papers.html", "Papers"), ("contribute.html", "Contribute")]
-BY_HAND = ["index.html", "inside.html", "library.html", "labs.html", "ida.html", "radiation.html", "contribute.html"]
+BY_HAND = ["index.html", "inside.html", "library.html", "labs.html", "ida.html", "radiation.html", "contribute.html",
+           "nobody-outside.html"]
 
 PLACE = re.compile(r'(?:<button class="nav-open"[^>]*>[^<]*</button>\s*)?'
                    r'<nav\b[^>]*\baria-label="Primary"[^>]*>.*?</nav>', re.S)

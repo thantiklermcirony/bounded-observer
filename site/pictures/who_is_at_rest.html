@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Who is at rest</title><meta name="description" content="Look from the one body, then from the other. Both see the same. Neither can tell which of them is at rest."><link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/pictures/who_is_at_rest.html"><link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#f7f7f4;--ink:#1c1d21;--dim:#62656d;--line:#d3d4cd;--me:#b4530f;--you:#1f5fae}
+@media(prefers-color-scheme:dark){:root{--bg:#131519;--ink:#eceded;--dim:#a0a4ad;--line:#343841;--me:#f0a05a;--you:#7db4f5}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 20px 40px}h1{font-size:26px;margin:0 0 4px;line-height:1.2}p{margin:0 0 12px}.dim{color:var(--dim)}
+#say{font-size:18px;font-weight:600;min-height:54px;margin:12px 0 8px}canvas{width:100%;max-width:560px;display:block;margin:0 auto 14px}
+fieldset{border:0;padding:0;margin:0 0 8px;display:flex;flex-wrap:wrap;gap:6px 18px}fieldset label{display:flex;gap:8px;align-items:center}legend{float:left;margin-right:4px;color:var(--dim)}input{accent-color:var(--you)}
+label.s{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 10px}input[type=range]{width:220px}
+table{border-collapse:collapse;margin:0 0 14px;width:100%}th,td{text-align:left;padding:6px 12px 6px 0;border-bottom:1px solid var(--line);font-weight:400;vertical-align:top}thead th{color:var(--dim)}td{font-variant-numeric:tabular-nums}.on{font-weight:600}
+</style></head><body><p style="margin:0 0 10px;font:14px/1.4 system-ui,sans-serif"><a href="./" style="color:inherit">← All pictures</a></p><main>
+<h1>Who is at rest</h1>
+<p class="dim">Lines are records of light. Some go one way and some go the other, and where two cross they meet. This web has a rest of its own: there one meets as many of the one kind as of the other. Two bodies part at the bottom. Later is higher.</p>
+<fieldset><legend>Speed of the one who goes</legend><label><input type="radio" name="c" value="1">0</label><label><input type="radio" name="c" value="1.5">0.38</label><label><input type="radio" name="c" value="2" checked>0.60</label><label><input type="radio" name="c" value="3">0.80</label></fieldset>
+<fieldset><legend>Each counts</legend><label><input type="radio" name="n" value="what" checked>how much happens</label><label><input type="radio" name="n" value="who">the records it meets</label></fieldset>
+<label class="s" for="g">Draw it as seen by: orange <input id="g" type="range" min="0" max="100" value="0" aria-label="From the view of the orange body to the view of the blue one"> blue</label>
+<div id="say" aria-live="polite"></div>
+<canvas id="k" width="1120" height="1000" role="img" aria-label="Two bodies in a web of crossing lines, the first moment of each as a box, and the news that goes from each to the other"></canvas>
+<table><thead><tr><th></th><th>One moment of the sender</th><th>The other hears of it after</th><th>Times as much</th></tr></thead><tbody><tr><th>Orange sends, blue hears</th><td id="a1"></td><td id="a2"></td><td id="a3" class="on"></td></tr><tr><th>Blue sends, orange hears</th><td id="b1"></td><td id="b2"></td><td id="b3" class="on"></td></tr></tbody></table>
+<p class="dim"><strong>What is proved</strong> (<code>SeeingAlike.lean</code>): let each body count the root of how much happens between the parting and now. Then each sees the other by one and the same rule, and nobody can tell who is at rest (<code>bodies_see_each_other_alike</code>). To draw it as the other sees it makes the boxes long and thin. It changes neither how many meetings are in them, nor what comes before what (<code>a_stretch_changes_nothing</code>). Whoever counts the records they meet does find out who is at rest (<code>counting_records_finds_the_rest</code>).</p>
+<p class="dim"><strong>What is put in:</strong> a row with one way across, in which all records meet. With three ways across the same is proved if light goes alike in all directions and the meetings are strewn evenly. No web of meetings of two can do that exactly. To count boxes on such paper is an old way to teach Einstein's time, by Mermin and by Salgado.</p>
+</main><script>
+const $=i=>document.getElementById(i),cx=$('k').getContext('2d'),pick=n=>document.querySelector(`input[name=${n}]:checked`).value,U=6,two=x=>(Math.round(x*100)/100).toString();
+function draw(){const c=+pick('c'),what=pick('n')==='what',g=Math.pow(c,$('g').value/100),css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+ const R=Math.max(U*c*c,U*c)+U*.6,S=Math.min(960/(R+U),1080/(2*R)),P=(u,v)=>[560+(u/g-v*g)*S,970-(u/g+v*g)*S],path=(pts,close)=>{cx.beginPath();pts.forEach((p,i)=>cx[i?'lineTo':'moveTo'](...P(...p)));if(close)cx.closePath()};
+ cx.clearRect(0,0,1120,1000);cx.lineWidth=1.5;cx.strokeStyle=css('--line');const L=Math.ceil(R*c)+2;for(let i=0;i<=L;i++){path([[i,0],[i,L]]);cx.stroke();path([[0,i],[L,i]]);cx.stroke()}
+ const box=(a,b,col)=>{cx.fillStyle=cx.strokeStyle=css(col);cx.globalAlpha=.16;path([[0,0],[a,0],[a,b],[0,b]],1);cx.fill();cx.globalAlpha=1;cx.lineWidth=2;cx.stroke();for(let i=0;i<a;i++)for(let j=0;j<b;j++){cx.beginPath();cx.arc(...P(i+.5,j+.5),Math.min(4.5,S*.32),0,7);cx.fill()}};
+ box(U,U,'--me');if(c>1)box(U*c,U/c,'--you');
+ const life=(a,b,col)=>{cx.strokeStyle=css(col);cx.lineWidth=5;path([[0,0],[a*1.06,b*1.06]]);cx.stroke()},dot=(a,b,col)=>{cx.fillStyle=css(col);cx.strokeStyle=css('--bg');cx.lineWidth=3;cx.beginPath();cx.arc(...P(a,b),11,0,7);cx.fill();cx.stroke()},news=(p,q,col)=>{cx.setLineDash([14,9]);cx.strokeStyle=css(col);cx.lineWidth=4;path([p,q]);cx.stroke();cx.setLineDash([])};
+ life(U*c,U*c,'--me');if(c>1){life(U*c*c,U,'--you');news([U,U],[U*c*c,U],'--me');news([U*c,U/c],[U*c,U*c],'--you');dot(U*c*c,U,'--you');dot(U*c,U/c,'--you');dot(U*c,U*c,'--me')}dot(U,U,'--me');
+ const me=2*U,you=U*c+U/c,row=(k,unit,own)=>{$(k+'1').textContent=what?`1 (${U*U} meetings)`:`${two(unit)} records`;$(k+'2').textContent=what?`${two(c)} (${two(U*U*c*c)} meetings)`:`${two(own*c)} records`;$(k+'3').textContent=what?two(c):(own*c/unit).toFixed(2)};row('a',me,you);row('b',you,me);
+ $('say').textContent=c===1?'Nobody went anywhere. Both count alike.':what?'Both see the same. Neither can tell from the other who is at rest.':`They do not see the same: ${(you*c/me).toFixed(2)} times against ${(me*c/you).toFixed(2)}. So both can tell that orange is at rest.`}
+document.querySelectorAll('input').forEach(i=>i.oninput=draw);matchMedia('(prefers-color-scheme:dark)').onchange=draw;draw();
+</script></body></html>

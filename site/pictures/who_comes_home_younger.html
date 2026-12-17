@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Who comes home younger</title><meta name="description" content="Two part, and meet again. Who counts meetings finds nobody younger. Who counts by how much happens does."><link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/pictures/who_comes_home_younger.html"><link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#f7f7f4;--ink:#1c1d21;--dim:#62656d;--dot:#a9aaa4;--me:#b4530f;--you:#1f5fae}
+@media(prefers-color-scheme:dark){:root{--bg:#131519;--ink:#eceded;--dim:#a0a4ad;--dot:#5b606b;--me:#f0a05a;--you:#7db4f5}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 20px 40px}h1{font-size:26px;margin:0 0 4px;line-height:1.2}p{margin:0 0 12px}.dim{color:var(--dim)}
+#say{font-size:18px;font-weight:600;min-height:54px;margin:12px 0 8px}canvas{width:100%;max-width:520px;display:block;margin:0 auto 14px}
+label.s{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 10px}input[type=range]{width:240px;accent-color:var(--you)}
+fieldset{border:0;padding:0;margin:0 0 8px;display:flex;flex-wrap:wrap;gap:6px 20px}fieldset label{display:flex;gap:8px;align-items:center}input[type=radio]{accent-color:var(--me)}
+button{font:inherit;color:var(--ink);background:transparent;border:1px solid var(--dim);border-radius:6px;padding:4px 12px;cursor:pointer}button:hover{border-color:var(--me)}button:focus-visible{outline:2px solid var(--you)}
+.bar{display:grid;grid-template-columns:170px 1fr 48px;gap:10px;align-items:center;margin:0 0 6px}.bar i{display:block;height:14px;border-radius:0 4px 4px 0}.bar b{font-variant-numeric:tabular-nums}
+@media(max-width:480px){.bar{grid-template-columns:110px 1fr 40px}}
+</style></head><body><p style="margin:0 0 10px;font:14px/1.4 system-ui,sans-serif"><a href="./" style="color:inherit">← All pictures</a></p><main>
+<h1>Who comes home younger</h1>
+<p class="dim">Every dot is a meeting. Later is higher, and light goes at a slant of one to one. Two observers part at the bottom. One stays, the other goes and comes back, and they meet again at the top. Each counts the meetings on the fullest way there is for them. To turn round is a meeting too.</p>
+<fieldset><label><input type="radio" name="w" value="even" checked>Even web, with a tick for all</label><label><input type="radio" name="w" value="strewn">Strewn web, without a tick</label><button id="nw">Strew again</button></fieldset>
+<label class="s" for="v"><span id="lv"></span><input id="v" type="range" min="0" max="90" step="5" value="80"></label>
+<div id="say" aria-live="polite"></div>
+<div class="bar"><span>The one who stayed</span><i id="b1" style="background:var(--me)"></i><b id="n1"></b></div>
+<div class="bar"><span>The one who went</span><i id="b2" style="background:var(--you)"></i><b id="n2"></b></div>
+<canvas id="c" width="1040" height="1040" role="img" aria-label="Meetings as dots, with the way of the one who stayed and the way of the one who went"></canvas>
+<p class="dim"><strong>What is proved</strong> (<code>OwnTime.lean</code>): with a tick that all share, two who part and meet again have always counted the same number of meetings.</p>
+<p class="dim"><strong>A mistake, put right:</strong> this page used to say that fast clocks, which do come home behind, show that no tick is shared by all. That does not follow. It would only if own time were the number of one's meetings, and it is not. A body's own wave turns less when it goes, even in an even row with a tick for all (<code>twins_do_not_refute_a_tick</code> in <code>AllRound.lean</code>).</p>
+<p class="dim"><strong>What is only seen in numbers:</strong> with the meetings strewn unevenly, the one who went has counted less, by Einstein's share. That is long known from causal sets. In a web as small as this one it comes out a little too low. This picture is a test from outside: the dots are drawn in a space that we know already. And each dot here may lead on to any number of others. If only two may meet at a time, the share comes out nearly right, and too large for the very fast.</p>
+</main><script>
+const $=i=>document.getElementById(i),cx=$('c').getContext('2d'),G=78;let pts={even:[],strewn:[]};
+for(let i=0;i<G;i++)for(let j=0;j<G;j++)pts.even.push([(i+.5+j*1e-4)/G,(j+.5+i*1e-4)/G]);
+function strew(){pts.strewn=Array.from({length:G*G},()=>[Math.random(),Math.random()])}
+function longest(P,[u0,v0],[u1,v1]){const Q=P.filter(([u,v])=>u>u0&&u<u1&&v>v0&&v<v1).sort((a,b)=>a[0]-b[0]),top=[],from=new Array(Q.length).fill(-1);
+ Q.forEach(([,v],k)=>{let a=0,b=top.length;while(a<b){const m=a+b>>1;Q[top[m]][1]<v?a=m+1:b=m}from[k]=a?top[a-1]:-1;top[a]=k});const way=[];for(let k=top.length?top[top.length-1]:-1;k>=0;k=from[k])way.push(Q[k]);return way.reverse()}
+const X=([u,v])=>520+(u-v)*500,Y=([u,v])=>1025-(u+v)*505;
+function draw(){const kind=document.querySelector('input[name=w]:checked').value,P=pts[kind],v=+$('v').value/100,css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim(),turn=[(1+v)/2,(1-v)/2];
+ const a=longest(P,[0,0],[1,1]),b1=longest(P,[0,0],turn),b2=longest(P,turn,[1,1]),n=b1.length+b2.length+(v>0);$('nw').disabled=kind==='even';
+ $('lv').textContent=`Speed of the one who went: ${v.toFixed(2)} of light's`;cx.clearRect(0,0,1040,1040);cx.fillStyle=css('--dot');for(const p of P)cx.fillRect(X(p)-1.5,Y(p)-1.5,3,3);
+ const line=(w,c,ends)=>{cx.strokeStyle=cx.fillStyle=css(c);cx.lineWidth=3.5;cx.lineJoin='round';cx.beginPath();[ends[0],...w,ends[1]].forEach((p,i)=>i?cx.lineTo(X(p),Y(p)):cx.moveTo(X(p),Y(p)));cx.stroke();for(const p of w){cx.beginPath();cx.arc(X(p),Y(p),4.5,0,7);cx.fill()}};
+ line(a,'--me',[[0,0],[1,1]]);line([...b1,turn,...b2].filter(p=>p!==turn||v>0),'--you',[[0,0],[1,1]]);
+ const m=Math.max(a.length,n);$('b1').style.width=100*a.length/m+'%';$('b2').style.width=100*n/m+'%';$('n1').textContent=a.length;$('n2').textContent=n;
+ const s=(n/a.length).toFixed(2),e=Math.sqrt(1-v*v).toFixed(2);$('say').textContent=v===0?'Nobody went anywhere. Both have counted alike, or nearly.':kind==='even'?`By the number of meetings, nobody comes home younger: the one who went has counted ${s} of what the other has. Nature says ${e}.`:`The one who went comes home younger, with ${s} of the other's count. Nature says ${e}.`}
+strew();$('v').oninput=draw;$('nw').onclick=()=>{strew();draw()};document.querySelectorAll('input[name=w]').forEach(r=>r.onchange=draw);matchMedia('(prefers-color-scheme:dark)').onchange=draw;draw();
+</script></body></html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The theorems, left to settle</title>
+<style>
+:root{color-scheme:light;--page:#f7f7f7;--surface:#fff;--ink:#191919;--soft:#666;--line:#dcdcdc;--quiet:#a8a8a8;--blue:#257de0;--orange:#f47230;--aqua:#00b894}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--page:#111;--surface:#191919;--ink:#efefef;--soft:#9c9c9c;--line:#343434;--quiet:#6c6c6c;--blue:#338ced;--orange:#e76624;--aqua:#00a888}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:15px/1.5 system-ui,"Segoe UI",sans-serif}
+main{max-width:1120px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:22px;margin:0 0 4px;font-weight:650}
+h2{font-size:16px;margin:0 0 4px;font-weight:650}
+p{margin:0 0 12px;color:var(--soft);max-width:72ch}
+.bar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:14px 0 10px}
+.set{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface)}
+.set button{border:0;border-radius:0;border-right:1px solid var(--line)}.set button:last-child{border-right:0}
+button{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:7px 13px;min-height:38px;cursor:pointer}
+button:hover{background:var(--page)}
+button[aria-pressed=true]{background:var(--ink);color:var(--surface)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+label{color:var(--soft);display:inline-flex;gap:8px;align-items:center}
+input[type=range]{width:170px;accent-color:var(--blue)}
+.stage{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;touch-action:none}
+canvas{display:block;width:100%;cursor:grab}
+canvas.hold{cursor:grabbing}
+.read{position:absolute;left:14px;top:12px;pointer-events:none}
+.read b{display:block;font-size:26px;line-height:1.1;font-weight:650;font-variant-numeric:tabular-nums}
+.read span{color:var(--soft);font-size:13px}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;margin:10px 0 22px;color:var(--soft);font-size:13px}
+.key i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+#tip{position:absolute;display:none;pointer-events:none;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:13px;max-width:300px;overflow-wrap:anywhere;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+#tip b{display:block}#tip span{color:var(--soft)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px}
+ol{list-style:none;margin:8px 0 0;padding:0;border-top:1px solid var(--line)}
+li button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:8px 4px;overflow-wrap:anywhere;font-size:14px}
+li button span{color:var(--soft);font-size:13px}
+li button:hover{background:var(--surface)}
+</style>
+</head>
+<body>
+<main>
+<h1>The theorems, left to settle</h1>
+<p>A dot is a proved fact or a definition. A line means that one uses the other. Every line pulls like a spring, and all dots push each other away. Drag a dot to pull on it. Drag beside it to turn the whole. The wheel brings it closer.</p>
+<div class="bar">
+ <span class="set" role="group" aria-label="How many directions are free" id="dims"></span>
+ <button id="tangle">Tangle it</button>
+ <button id="shake">Shake it</button>
+ <button id="fresh" aria-pressed="true">The second library</button>
+ <button id="kin" aria-pressed="false">Kin attract</button>
+ <button id="strain" aria-pressed="false">Show strain</button>
+ <button id="lens" aria-pressed="true">Open the middle</button>
+ <button id="inside" aria-pressed="false">Look from inside</button>
+ <button id="turn" aria-pressed="true">Keep turning</button>
+ <label id="four">Turn through the 4th direction <input type="range" id="w" min="0" max="360" value="0"></label>
+</div>
+<div class="stage" id="stage"><canvas id="c"></canvas><div class="read"><b id="left">0.0000</b><span id="say">tension left per dot</span></div><div id="tip"></div></div>
+<div class="key" id="key"></div>
+<div class="two">
+ <section><h2>Most stretched links</h2><p>They hold far parts together. Cut one, and the rest has to go a long way round. Choose one to see it.</p><ol id="bridges"></ol></section>
+ <section><h2>Close, but nothing joins them</h2><p id="candsay"></p><ol id="cands"></ol></section>
+</div>
+</main>
+<script>
+const D=/*DATA*/;
+const N=D.name.length,M=8,X=new Float64Array(N*M),V=new Float64Array(N*M),Gr=new Float64Array(N*M),Y=new Float64Array(N*M);
+let dims=4,fresh=true,strain=false,turning=!matchMedia("(prefers-reduced-motion: reduce)").matches,yaw=.5,pitch=.35,w4=0,zoom=1,grab=-1,grabAt=null,pick=[],act=[],links=[],deg=new Float64Array(N),nb=[],calm=0,E=0,scale0=1;
+const cv=document.getElementById("c"),cx=cv.getContext("2d"),$=i=>document.getElementById(i),css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const on=i=>fresh||!D.fresh[i];
+function setup(){act=[];for(let i=0;i<N;i++)if(on(i))act.push(i);links=D.e.filter(([a,b])=>on(a)&&on(b));deg.fill(0);for(const[a,b]of links){deg[a]++;deg[b]++}const at=new Map(act.map((i,p)=>[i,p]));LA=Int32Array.from(links,l=>at.get(l[0]));LB=Int32Array.from(links,l=>at.get(l[1]));LW=new Float64Array(links.length).fill(1);act.forEach((i,p)=>DG[p]=deg[i]);if(kin){const more=D.kin.filter(([a,b])=>on(a)&&on(b)),join=(A,B)=>{const o=new A.constructor(A.length+B.length);o.set(A);o.set(B,A.length);return o};LA=join(LA,more.map(l=>at.get(l[0])));LB=join(LB,more.map(l=>at.get(l[1])));LW=join(LW,more.map(l=>l[2]/100));for(const[a,b,w]of more){DG[at.get(a)]+=w/100;DG[at.get(b)]+=w/100}}fromLaw();calm=0}
+// the pushes, in as many directions as are free (written out by hand, so that it runs fast)
+let LA=new Int32Array(0),LB=LA,LW=new Float64Array(0);const XX=Array.from({length:M},()=>new Float64Array(N)),GG=Array.from({length:M},()=>new Float64Array(N));
+function pushes(withE){const n=act.length,k=1/n;for(let d=0;d<M;d++){const a=XX[d],g=GG[d];g.fill(0);for(let p=0;p<n;p++)a[p]=d<dims?X[act[p]*M+d]:0}
+ const[x0,x1,x2,x3,x4,x5,x6,x7]=XX,[g0,g1,g2,g3,g4,g5,g6,g7]=GG;let e=0;
+ if(dims<=4)for(let p=0;p<n;p++){const a0=x0[p],a1=x1[p],a2=x2[p],a3=x3[p];let s0=0,s1=0,s2=0,s3=0,m=1;for(let q=p+1;q<n;q++){const z0=a0-x0[q],z1=a1-x1[q],z2=a2-x2[q],z3=a3-x3[q],s=z0*z0+z1*z1+z2*z2+z3*z3+1e-9,w=k/s,f0=w*z0,f1=w*z1,f2=w*z2,f3=w*z3;s0+=f0;s1+=f1;s2+=f2;s3+=f3;g0[q]-=f0;g1[q]-=f1;g2[q]-=f2;g3[q]-=f3;if(withE){m*=s;if(m<1e-200||m>1e200){e-=Math.log(m);m=1}}}if(withE)e-=Math.log(m);g0[p]+=s0;g1[p]+=s1;g2[p]+=s2;g3[p]+=s3}
+ else for(let p=0;p<n;p++){const a0=x0[p],a1=x1[p],a2=x2[p],a3=x3[p],a4=x4[p],a5=x5[p],a6=x6[p],a7=x7[p];let s0=0,s1=0,s2=0,s3=0,s4=0,s5=0,s6=0,s7=0,m=1;for(let q=p+1;q<n;q++){const z0=a0-x0[q],z1=a1-x1[q],z2=a2-x2[q],z3=a3-x3[q],z4=a4-x4[q],z5=a5-x5[q],z6=a6-x6[q],z7=a7-x7[q],s=z0*z0+z1*z1+z2*z2+z3*z3+z4*z4+z5*z5+z6*z6+z7*z7+1e-9,w=k/s;
+  const f0=w*z0,f1=w*z1,f2=w*z2,f3=w*z3,f4=w*z4,f5=w*z5,f6=w*z6,f7=w*z7;s0+=f0;s1+=f1;s2+=f2;s3+=f3;s4+=f4;s5+=f5;s6+=f6;s7+=f7;g0[q]-=f0;g1[q]-=f1;g2[q]-=f2;g3[q]-=f3;g4[q]-=f4;g5[q]-=f5;g6[q]-=f6;g7[q]-=f7;if(withE){m*=s;if(m<1e-200||m>1e200){e-=Math.log(m);m=1}}}if(withE)e-=Math.log(m);g0[p]+=s0;g1[p]+=s1;g2[p]+=s2;g3[p]+=s3;g4[p]+=s4;g5[p]+=s5;g6[p]+=s6;g7[p]+=s7}
+ if(withE){e*=.5*k;for(let l=0;l<LA.length;l++){let s=0;for(let d=0;d<dims;d++){const z=XX[d][LA[l]]-XX[d][LB[l]];s+=z*z}e+=.5*s*LW[l]}E=e}}
+// where the springs alone would hold against these pushes: solved along the links, starting from here
+const R=new Float64Array(N),Q=new Float64Array(N),AQ=new Float64Array(N),DG=new Float64Array(N);
+function times(v,n){for(let p=0;p<n;p++)AQ[p]=DG[p]*v[p];for(let l=0;l<LA.length;l++){const a=LA[l],b=LB[l],w=LW[l];AQ[a]-=w*v[b];AQ[b]-=w*v[a]}}
+const YY=new Float64Array(N);
+function solve(d){const n=act.length,x=XX[d],g=GG[d];for(let p=0;p<n;p++)YY[p]=x[p];times(YY,n);let rz=0;for(let p=0;p<n;p++){R[p]=g[p]-AQ[p];Q[p]=R[p]/DG[p];rz+=R[p]*Q[p]}
+ for(let it=0;it<30&&rz>1e-13;it++){times(Q,n);let pq=0;for(let p=0;p<n;p++)pq+=Q[p]*AQ[p];if(pq<=0)break;const a=rz/pq;let r2=0;for(let p=0;p<n;p++){YY[p]+=a*Q[p];R[p]-=a*AQ[p];r2+=R[p]*R[p]/DG[p]}const b=r2/rz;rz=r2;for(let p=0;p<n;p++)Q[p]=R[p]/DG[p]+b*Q[p]}
+ let m=0;for(let p=0;p<n;p++)m+=YY[p];m/=n;for(let p=0;p<n;p++)Y[act[p]*M+d]=YY[p]-m}
+// wrapped on a sphere: the law at the pole, and every step away from it gets as much sky as it has pieces
+let far=new Int16Array(N),aim=new Float64Array(N),rings=[],deep=1,Rb=1;
+function fromLaw(){far.fill(-1);const nb=new Map(act.map(i=>[i,[]]));for(const[a,b]of links){nb.get(a).push(b);nb.get(b).push(a)}let fr=[D.law],k=0;far[D.law]=0;const c=[1];while(fr.length){const nx=[];k++;for(const a of fr)for(const b of nb.get(a))if(far[b]<0){far[b]=k;nx.push(b)}if(nx.length)c.push(nx.length);fr=nx}
+ deep=c.length-1;let s=0;const mid=[];rings=[];for(const q of c){mid.push(Math.acos(1-2*(s+q/2)/act.length));s+=q;rings.push(Math.acos(Math.max(-1,1-2*s/act.length)))}rings.pop();for(const i of act)aim[i]=far[i]===0?0:mid[far[i]]}
+function wrap(){pushes(tick++%8===0);for(let d=0;d<3;d++)solve(d);let q=0,mv=0;for(const i of act){const a=i*M;let r=0;for(let d=0;d<3;d++){V[a+d]=.72*V[a+d]+.12*(Y[a+d]-X[a+d]);X[a+d]+=V[a+d]}if(i===grab&&grabAt)for(let d=0;d<3;d++)X[a+d]=grabAt[d];for(let d=0;d<3;d++)r+=X[a+d]**2;r=Math.sqrt(r)+1e-12;const y=X[a+1]/r;let h=Math.hypot(X[a],X[a+2])/r+1e-9,th=Math.acos(Math.max(-1,Math.min(1,y)));if(i!==grab)th+=.12*(aim[i]-th);const z0=X[a]/r/h*Math.sin(th),z2=X[a+2]/r/h*Math.sin(th);mv+=V[a]**2+V[a+1]**2+V[a+2]**2;X[a]=z0;X[a+1]=Math.cos(th);X[a+2]=z2;for(let d=3;d<M;d++)X[a+d]=0}
+ for(const[a,b]of links)for(let d=0;d<3;d++)q+=(X[a*M+d]-X[b*M+d])**2;Rb=Math.sqrt((act.length-1)/2/q);for(const i of act)for(let d=0;d<3;d++)X[i*M+d]*=Rb;calm=mv/act.length<4e-7?calm+1:0}
+let tick=0;
+function step(){if(ball)return wrap();pushes(tick++%8===0);let mv=0;
+ for(let d=0;d<dims;d++){solve(d);for(const i of act){const a=i*M+d;V[a]=.8*V[a]+.1*(Y[a]-X[a]);X[a]+=V[a];mv+=V[a]*V[a]}}
+ for(let d=dims;d<M;d++)for(const i of act){const a=i*M+d;X[a]*=.85;V[a]=0}
+ if(grab>=0&&grabAt)for(let d=0;d<dims;d++){X[grab*M+d]+=.5*(grabAt[d]-X[grab*M+d]);V[grab*M+d]=0}
+ calm=mv/act.length<2e-9?calm+1:0}
+// the look from here: turn the 4th direction in, then turn, then tilt
+const S=new Float64Array(N*3);let W=0,H=0,unit=1,lens=true,LN=1,ball=false,inside=false,kin=false;
+function basis(){const c4=Math.cos(w4),s4=Math.sin(w4),cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+ return dims>2?[[cy*c4,0,sy,cy*s4],[sy*sp*c4,cp,-cy*sp,sy*sp*s4],[-sy*cp*c4,sp,cy*cp,-sy*cp*s4]]:[[1,0,0,0],[0,1,0,0],[0,0,0,0]]}
+function place(){const B=basis();const rr=[];for(const i of act){let r=0;for(let d=0;d<4;d++)r+=X[i*M+d]**2;rr.push(r)}const so=[...rr].sort((a,b)=>a-b),want=Math.sqrt(so[Math.floor(so.length*(lens?1:.985))-(lens?1:0)]);scale0+=(want-scale0)*.06;LN=lens?.5:1;unit=.43*Math.min(W,H*1.04)/scale0*zoom;
+ act.forEach((i,z)=>{const a=i*M,v=[0,0,0],f=lens?Math.pow(Math.sqrt(rr[z])/scale0+1e-6,LN-1):1;for(let r=0;r<3;r++)for(let d=0;d<4;d++)v[r]+=B[r][d]*X[a+d]*f;if(ball&&inside){const q=Math.max(.04,1-v[2]/scale0),m=Math.min(W,H)*.3;S[i*3]=W/2-v[0]/scale0*m*2/q;S[i*3+1]=H/2-v[1]/scale0*m*2/q;S[i*3+2]=Math.min(1.5,.55+.9/q*.5);return}const p=1/(1-Math.min(v[2],scale0*2)/(scale0*4.2));S[i*3]=W/2+v[0]*unit*p;S[i*3+1]=H/2-v[1]*unit*p;S[i*3+2]=p});return B}
+let C={};function inks(){for(const k of["--surface","--ink","--soft","--quiet","--blue","--orange","--aqua"])C[k.slice(2)]=css(k)}
+function size(){const r=$("stage").getBoundingClientRect(),q=Math.min(2,devicePixelRatio||1);W=r.width;H=Math.max(380,Math.min(680,r.width*.62));cv.style.height=H+"px";cv.width=W*q;cv.height=H*q;cx.setTransform(q,0,0,q,0,0)}
+const DARK=()=>matchMedia("(prefers-color-scheme: dark)").matches,RAMP=["#0e3d7e","#1757ac","#2370cd","#338ced","#6aabf1","#84b9f3"],shade=k=>{const g=Math.min(5,Math.round(k/Math.max(1,deep)*5));return DARK()?["#cce3fd","#9dc8f7","#6aabf1","#338ced","#2370cd","#1757ac"][g]:RAMP[g]};
+function ringsDraw(){const B=basis();cx.strokeStyle=C.quiet;cx.lineWidth=.7;for(const th of rings){cx.beginPath();let pen=false;for(let a=0;a<=96;a++){const f=a/96*6.28319,p3=[Math.sin(th)*Math.cos(f),Math.cos(th),Math.sin(th)*Math.sin(f)],v=[0,0,0];for(let r=0;r<3;r++)for(let d=0;d<3;d++)v[r]+=B[r][d]*p3[d];let x,y;if(inside){const q=1-v[2],m=Math.min(W,H)*.3;if(q<.12){pen=false;continue}x=W/2-v[0]*m*2/q;y=H/2-v[1]*m*2/q}else{const p=1/(1-v[2]/4.2);x=W/2+v[0]*scale0*unit*p;y=H/2-v[1]*scale0*unit*p}cx.globalAlpha=.35;pen?cx.lineTo(x,y):cx.moveTo(x,y);pen=true}cx.stroke()}cx.globalAlpha=1}
+const tone=i=>D.fresh[i]?"aqua":D.bone[i]?"blue":"quiet";
+function draw(){place();cx.clearRect(0,0,W,H);
+ if(ball)ringsDraw();
+ if(ball&&!strain){for(let g=deep;g>=0;g--){cx.strokeStyle=shade(g);cx.globalAlpha=.34;cx.lineWidth=.9;cx.beginPath();for(const[a,b]of links){if(Math.min(far[a],far[b])!==g)continue;if(inside&&(S[a*3+2]>1.45||S[b*3+2]>1.45))continue;cx.moveTo(S[a*3],S[a*3+1]);cx.lineTo(S[b*3],S[b*3+1])}cx.stroke()}}
+ else if(!strain){for(const t of["quiet","blue","aqua"]){cx.strokeStyle=C[t];cx.globalAlpha=t==="quiet"?.2:.3;cx.lineWidth=.8;cx.beginPath();for(const[a,b]of links){const k=D.fresh[a]||D.fresh[b]?"aqua":D.bone[a]&&D.bone[b]?"blue":"quiet";if(k!==t)continue;cx.moveTo(S[a*3],S[a*3+1]);cx.lineTo(S[b*3],S[b*3+1])}cx.stroke()}}
+ else{const len=links.map(([a,b])=>{let s=0;for(let d=0;d<dims;d++)s+=(X[a*M+d]-X[b*M+d])**2;return Math.sqrt(s)}),so=[...len].sort((a,b)=>a-b),lo=so[so.length>>1],hi=so[Math.floor(so.length*.995)];cx.strokeStyle=C.orange;
+  for(let g=0;g<6;g++){cx.globalAlpha=[.05,.16,.32,.5,.72,.95][g];cx.lineWidth=.6+g*.35;cx.beginPath();links.forEach(([a,b],i)=>{if(Math.max(0,Math.min(5,Math.floor(6*(len[i]-lo)/(hi-lo))))!==g)return;cx.moveTo(S[a*3],S[a*3+1]);cx.lineTo(S[b*3],S[b*3+1])});cx.stroke()}}
+ const o=[...act].sort((a,b)=>S[a*3+2]-S[b*3+2]);for(const i of o){const p=S[i*3+2],t=strain?"quiet":tone(i);cx.globalAlpha=Math.max(.25,Math.min(1,.2+(p-.8)*2));cx.fillStyle=ball&&!strain?shade(far[i]):C[t];cx.beginPath();cx.arc(S[i*3],S[i*3+1],(t==="quiet"?1.3:1.9)*p+Math.sqrt(D.used[i])*.26*p,0,7);cx.fill()}
+ cx.globalAlpha=1;
+ if(pick.length===2&&on(pick[0])&&on(pick[1])){const[a,b]=pick;cx.strokeStyle=C.ink;cx.lineWidth=2;cx.setLineDash(D.e.some(e=>e[0]===a&&e[1]===b||e[0]===b&&e[1]===a)?[]:[5,4]);cx.beginPath();cx.moveTo(S[a*3],S[a*3+1]);cx.lineTo(S[b*3],S[b*3+1]);cx.stroke();cx.setLineDash([])}
+ cx.font="600 13px system-ui,Segoe UI,sans-serif";cx.lineJoin="round";const put=[],show=pick.length?pick.filter(on).map(i=>[D.name[i],i]):W>560?D.labels.filter(l=>on(l[1])):[];
+ for(const[t,i]of show){const x=S[i*3],y=S[i*3+1];cx.fillStyle=pick.length||strain?C.ink:C.orange;cx.strokeStyle=C.surface;cx.lineWidth=2;cx.beginPath();cx.arc(x,y,5,0,7);cx.stroke();cx.fill()}
+ const boxes=show.map(([t,i])=>[S[i*3]-7,S[i*3+1]-7,14,14]),hits=(b,o)=>b[0]<o[0]+o[2]&&o[0]<b[0]+b[2]&&b[1]<o[1]+o[3]&&o[1]<b[1]+b[3];
+ for(const[t,i]of show){const x=S[i*3],y=S[i*3+1],tw=cx.measureText(t).width;let best=null;for(const r of[12,26,42,60,84,110]){for(let g=0;g<12&&!best;g++){const a=(g%2?1:-1)*Math.ceil(g/2)*Math.PI/6+(x<W/2?Math.PI:0),px=x+Math.cos(a)*r,py=y-Math.sin(a)*r,b=[Math.cos(a)<-.1?px-tw:Math.cos(a)>.1?px:px-tw/2,py-9,tw,18];if(b[0]<4||b[0]+tw>W-4||b[1]<4||b[1]+18>H-4||(b[0]<190&&b[1]<64)||[...put,...boxes].some(o=>hits(b,o)))continue;best=[b,px,py,r]}if(best)break}
+  if(!best)continue;const[b,px,py,r]=best;put.push(b);if(r>20){cx.strokeStyle=C.orange;cx.lineWidth=1;cx.beginPath();cx.moveTo(x,y);cx.lineTo(px,py);cx.stroke()}cx.strokeStyle=C.surface;cx.lineWidth=4;cx.strokeText(t,b[0],b[1]+13);cx.fillStyle=C.ink;cx.fillText(t,b[0],b[1]+13)}}function gauge(){if(ball){$("left").textContent=deep+" steps";$("say").textContent="from the law to the far pole";return}if(kin){$("left").textContent="Kin attract";$("say").textContent=calm>20?"at rest":"settling";return}const best=fresh?D.rest.all:D.rest.released,l=Math.max(0,E/act.length-best);$("left").textContent=l.toFixed(4);$("say").textContent=calm>20?"tension left per dot, at rest":"tension left per dot"}
+let hidden=false;function loop(){if(!document.hidden){if(calm<60||grab>=0)step();if(turning&&grab<0&&!drag&&dims>2){yaw+=.0022;if(dims>3){w4=(w4+.0014)%6.28319;$("w").value=w4*57.2958}}draw();gauge()}requestAnimationFrame(loop)}
+const wake=()=>{calm=0};
+function setDims(d){const was=ball;ball=d===9;$("inside").style.display=ball?"":"none";$("lens").style.display=ball?"none":"";if(!ball&&inside){inside=false;$("inside").setAttribute("aria-pressed",false)}if(ball||was)V.fill(0);if(ball){pitch=.32;zoom=1}const ask=d;if(ball)d=3;if(d>dims)for(const i of act)for(let z=dims;z<d;z++)X[i*M+z]=(Math.random()-.5)*.02*scale0;dims=d;if(d<4){w4=0;$("w").value=0}$("four").style.display=d>3?"":"none";[...$("dims").children].forEach(b=>b.setAttribute("aria-pressed",+b.dataset.d===ask));keys();wake()}
+for(const d of[2,3,4,8,9]){const b=document.createElement("button");b.dataset.d=d;b.textContent=d===2?"2 free directions":d===9?"Sphere":String(d);b.onclick=()=>setDims(d);$("dims").append(b)}
+const rnd=()=>{let u=0;for(let i=0;i<6;i++)u+=Math.random();return(u-3)};
+$("tangle").onclick=()=>{for(const i of act)for(let d=0;d<dims;d++){X[i*M+d]=rnd()*scale0*.5;V[i*M+d]=0}wake()};
+$("shake").onclick=()=>{for(const i of act)for(let d=0;d<dims;d++)V[i*M+d]+=rnd()*scale0*.05;wake()};
+$("fresh").onclick=()=>{fresh=!fresh;$("fresh").setAttribute("aria-pressed",fresh);if(fresh)for(let i=0;i<N;i++)if(D.fresh[i])for(let d=0;d<M;d++){X[i*M+d]=D.x[i][d]||0;V[i*M+d]=0}setup();keys()};
+$("kin").onclick=()=>{kin=!kin;$("kin").setAttribute("aria-pressed",kin);setup();keys()};
+$("strain").onclick=()=>{strain=!strain;$("strain").setAttribute("aria-pressed",strain);keys()};
+$("inside").onclick=()=>{inside=!inside;$("inside").setAttribute("aria-pressed",inside);keys()};
+$("lens").onclick=()=>{lens=!lens;$("lens").setAttribute("aria-pressed",lens);keys()};
+$("turn").setAttribute("aria-pressed",turning);$("turn").onclick=()=>{turning=!turning;$("turn").setAttribute("aria-pressed",turning)};
+$("w").oninput=e=>{w4=e.target.value/57.2958;turning=false;$("turn").setAttribute("aria-pressed",false)};
+function keys(){$("key").innerHTML=strain?"<span><i style='background:var(--orange)'></i>the stronger the line, the more it is stretched</span>":`<span><i style="background:var(--blue)"></i>carries the skeleton</span><span><i style="background:var(--quiet)"></i>the rest</span>${fresh?'<span><i style="background:var(--aqua)"></i>the second library</span>':""}<span><i style="background:var(--orange)"></i>named</span>`;if(ball)$("key").innerHTML=strain?$("key").innerHTML:`<span><i style="background:${shade(0)}"></i>at the law</span><span><i style="background:${shade(deep)}"></i>farthest from it, ${deep} steps</span><span>Each ring is one step more</span><span><i style="background:var(--orange)"></i>named</span>`;if(kin)$("key").innerHTML+="<span>Pieces pull harder if one names the other, and also if they use the same things or are used together</span>";if(!ball&&lens)$("key").innerHTML+="<span>A lens is on: the middle is drawn larger than it is</span>"}
+let drag=null;const near=(x,y,r)=>{let m=-1,b=r;for(const i of act){const q=Math.hypot(S[i*3]-x,S[i*3+1]-y);if(q<b){b=q;m=i}}return m},pos=e=>{const b=cv.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
+const toWorld=(x,y,i)=>{const B=basis(),p=S[i*3+2],a=(x-W/2)/unit/p,b=-(y-H/2)/unit/p,o=new Array(M).fill(0);let r=0;for(let d=0;d<4;d++)r+=X[i*M+d]**2;const f=lens?Math.pow(Math.sqrt(r)/scale0+1e-6,LN-1):1;let c=0,k=0;const n=[-Math.sin(w4),0,0,Math.cos(w4)];for(let d=0;d<4;d++){c+=B[2][d]*X[i*M+d]*f;k+=n[d]*X[i*M+d]*f}
+ for(let d=0;d<4;d++)o[d]=B[0][d]*a+B[1][d]*b+B[2][d]*c+(dims>3?n[d]*k:0);if(lens){let q=0;for(let d=0;d<4;d++)q+=o[d]**2;const h=Math.pow(Math.sqrt(q)/scale0+1e-6,1/LN-1);for(let d=0;d<4;d++)o[d]*=h}for(let d=4;d<M;d++)o[d]=X[i*M+d];return o};cv.onpointerdown=e=>{const[x,y]=pos(e);cv.setPointerCapture(e.pointerId);cv.classList.add("hold");const m=near(x,y,9);if(m>=0){grab=m;grabAt=toWorld(x,y,m);wake()}else{drag=[x,y];if(pick.length)pick=[]}tipOff()};
+cv.onpointermove=e=>{const[x,y]=pos(e);if(grab>=0){grabAt=toWorld(x,y,grab);wake()}else if(drag){yaw+=(x-drag[0])*.008;pitch=Math.max(-1.5,Math.min(1.5,pitch+(y-drag[1])*.008));drag=[x,y]}else{const m=near(x,y,11);if(m<0)return tipOff();const t=$("tip");t.innerHTML="<b></b><span></span>";t.firstChild.textContent=D.name[m];t.lastChild.textContent=`${D.fact[m]?"a proved fact":"a definition"}, in ${D.file[m]}${D.fresh[m]?", second library":""}. ${D.used[m]||"Nothing"} ${D.used[m]===1?"piece uses":D.used[m]?"pieces use":"uses"} it.`;t.style.display="block";t.style.left=Math.min(W-t.offsetWidth-6,x+14)+"px";t.style.top=Math.min(H-t.offsetHeight-6,y+14)+"px"}};
+const tipOff=()=>$("tip").style.display="none";cv.onpointerup=cv.onpointercancel=()=>{grab=-1;drag=null;cv.classList.remove("hold");wake()};cv.onpointerleave=tipOff;
+cv.addEventListener("wheel",e=>{e.preventDefault();zoom=Math.max(.5,Math.min(12,zoom*Math.exp(-e.deltaY*.0012)))},{passive:false});
+function list(id,L){for(const[a,b]of L){const li=document.createElement("li"),q=document.createElement("button");q.textContent=`${D.name[a]}  and  ${D.name[b]}`;const s=document.createElement("span");s.textContent=`  ${D.file[a]}, ${D.file[b]}`;q.append(s);q.onclick=()=>{pick=pick[0]===a&&pick[1]===b?[]:[a,b];scrollTo({top:$("stage").offsetTop-80,behavior:"smooth"})};li.append(q);$(id).append(li)}}
+list("bridges",D.bridges);list("cands",D.cands);$("candsay").textContent=D.candsay;
+for(let i=0;i<N;i++)for(let d=0;d<M;d++)X[i*M+d]=d<4?D.x[i][d]*.08+rnd()*.002:0;
+addEventListener("resize",size);matchMedia("(prefers-color-scheme: dark)").addEventListener("change",inks);inks();size();setup();keys();setDims(4);scale0=D.reach;loop();
+window.probe=()=>({dims,calm,E:E/act.length,n:act.length,links:links.length,left:$("left").textContent});
+</script>
+</body>
+</html>

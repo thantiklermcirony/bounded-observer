@@ -10,7 +10,7 @@ The record is kept in four rooms. Nothing moves between them except by a test.
 
 The axioms, the UHL composition theorems, the SIH regularity results, the Riccati transfer-matrix identities, and the two Lean libraries in [`formal/`](../formal/): 320 theorems, rebuilt and audited on every change. The [claims ledger](claims.md) says, claim by claim, which are machine-checked in full, which in part, and which are proved on paper only. These are proofs under stated premises. A measurement cannot refute a proof; what a measurement tests is whether a particular system meets its premises. Keeping that distinction is why this room exists separately, and why a result in it is never counted as evidence about the world.
 
-The [One Law release](../papers/one-law-2026-12-17/README.md) of 17 December 2026 brings a Lean library of its own, [`InsideKernel`](../papers/one-law-2026-12-17/formal/README.md): 810 named theorems on the same three standard axioms, rebuilt and audited by [its own workflow](../.github/workflows/one-law.yml). Nobody outside has reviewed it yet.
+The [One Law release](../papers/one-law-2026-12-17/README.md) of 17 December 2026 brings a Lean library of its own, [`InsideKernel`](../papers/one-law-2026-12-17/formal/README.md): 810 named theorems on the same three standard axioms, rebuilt and audited by [its own workflow](../.github/workflows/one-law.yml). A [second release of that day](../papers/from-inside-2026-12-17/README.md) adds [682 more](../papers/from-inside-2026-12-17/formal/README.md), with [a workflow of its own](../.github/workflows/from-inside.yml). Nobody outside has reviewed either yet.
 
 ## 2. Predictions tested — held, mixed
 

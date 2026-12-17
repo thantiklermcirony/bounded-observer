@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>What lies between</title><meta name="description" content="No place, no distance, no shared tick: only who meets whom. Two looks at myself give away all that lies between them. Tell the same web in another order, and nothing changes but the drawing."><link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/pictures/what_lies_between.html"><link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#f7f7f4;--ink:#1c1d21;--dim:#62656d;--line:#c3c4be;--me:#b4530f;--late:#1f5fae;--early:#7a4a9c}
+@media(prefers-color-scheme:dark){:root{--bg:#131519;--ink:#eceded;--dim:#a0a4ad;--line:#444953;--me:#f0a05a;--late:#7db4f5;--early:#c79be6}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 20px 40px}h1{font-size:26px;margin:0 0 4px;line-height:1.2}p{margin:0 0 12px}.dim{color:var(--dim)}
+#say{font-size:18px;font-weight:600;min-height:54px;margin:12px 0 8px}svg{width:100%;display:block;margin:0 0 10px}#p:focus-visible{outline:2px solid var(--late)}
+label.s{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 8px}label.s span{min-width:275px}input[type=range]{width:240px;accent-color:var(--me)}
+button{font:inherit;color:var(--ink);background:transparent;border:1px solid var(--dim);border-radius:6px;padding:6px 12px;margin:4px 8px 8px 0;cursor:pointer}button:hover{border-color:var(--me)}button:focus-visible{outline:2px solid var(--late)}
+ul{list-style:none;padding:0;margin:0 0 14px;display:flex;flex-wrap:wrap;gap:4px 22px}li{display:flex;gap:8px;align-items:center}li svg{width:18px;margin:0;flex:none}
+#p text{font:600 13px system-ui,sans-serif;fill:var(--ink)}rect.h{fill:transparent;cursor:pointer}.m{transition:transform .7s}@media(prefers-reduced-motion:reduce){.m{transition:none}}
+</style></head><body><p style="margin:0 0 10px;font:14px/1.4 system-ui,sans-serif"><a href="./" style="color:inherit">← All pictures</a></p><main>
+<h1>What lies between</h1>
+<p class="dim">Each upright line is a record. Each bar is a meeting of two of them, with a mark at either end, and what is later on a line is higher up. There is nothing else: no tick, no place, no distance. I am the thick line. I look at myself twice.</p>
+<label class="s" for="a"><span id="la"></span><input id="a" type="range" min="0" step="1"></label>
+<label class="s" for="b"><span id="lb"></span><input id="b" type="range" min="0" step="1"></label>
+<button id="re">Tell the same web in another order</button><button id="nw">Another web</button>
+<div id="say" aria-live="polite"></div>
+<svg id="p" viewBox="0 0 640 520" tabindex="0" role="application" aria-label="Records and their meetings. The left and right arrow keys make another record me."></svg>
+<ul id="key"></ul>
+<p class="dim">Proved in Lean (<code>NoTick.lean</code>), for every finite web of such meetings. Whatever happens, my two looks say nothing about what does not lie between them. For almost everything that may happen at the meetings, all that lies between can be made out of the two looks. And the order in which strangers meet means nothing: told in another order, it is the same web.</p>
+<p class="dim">So what I call past, future and elsewhere needs no clock that all share. It is who could have heard of whom. The lines are drawn side by side so that we can see them. That they stand side by side means nothing.</p>
+</main><script>
+const $=i=>document.getElementById(i),N=9,M=26,X=i=>40+i*70,Y=r=>498-r*17;let seed=7,me=4,web,tell;
+const rnd=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648};
+function fresh(){web=[];while(web.length<M){const a=Math.floor(rnd()*(N-1)),b=Math.min(N-1,a+1+Math.floor(rnd()*rnd()*3));const l=web[web.length-1];if(l&&l[0]===a&&l[1]===b)continue;web.push([a,b])}tell=web.map((_,i)=>i);const c=i=>web.filter(m=>m.includes(i)).length;me=[4,3,5,2,6,1,7,0,8].reduce((p,q)=>c(q)>c(p)?q:p)}
+function another(){const last={},need=web.map((m,i)=>{const n=m.map(r=>last[r]).filter(j=>j!==undefined);m.forEach(r=>last[r]=i);return n}),done=new Set(),o=[];while(o.length<M){const can=web.map((_,i)=>i).filter(i=>!done.has(i)&&need[i].every(j=>done.has(j)));const c=can[Math.floor(rnd()*can.length)];done.add(c);o.push(c)}return o}
+const mine=o=>o.map((i,k)=>web[i].includes(me)?k:-1).filter(k=>k>=0);
+function kinds(o,f,l){const at=mine(o),p=f===0?-1:at[f-1],q=l===at.length?M:at[l],S=new Set([me]),T=new Set([me]),A=new Set(),B=new Set();
+ for(let k=p+1;k<M;k++){const[a,b]=web[o[k]];if(S.has(a)||S.has(b)){S.add(a);S.add(b);A.add(o[k])}}
+ for(let k=q-1;k>=0;k--){const[a,b]=web[o[k]];if(T.has(a)||T.has(b)){T.add(a);T.add(b);B.add(o[k])}}
+ return web.map((_,i)=>A.has(i)?(B.has(i)?'between':'late'):B.has(i)?'early':'else')}
+const mark=(t,x,y)=>t==='between'?`<circle cx="${x}" cy="${y}" r="6" fill="var(--me)"/>`:t==='late'?`<path d="M${x-6} ${y+5}L${x} ${y-6}L${x+6} ${y+5}Z" fill="var(--bg)" stroke="var(--late)" stroke-width="2"/>`:t==='early'?`<path d="M${x-6} ${y-5}L${x} ${y+6}L${x+6} ${y-5}Z" fill="var(--bg)" stroke="var(--early)" stroke-width="2"/>`:`<circle cx="${x}" cy="${y}" r="3" fill="var(--bg)" stroke="var(--dim)" stroke-width="1.5"/>`,col={between:'--me',late:'--late',early:'--early',else:'--line'};
+function draw(){const n=mine(tell).length;for(const i of['a','b'])$(i).max=n;let f=+$('a').value,l=+$('b').value;const at=mine(tell),K=kinds(tell,f,l),say=(v,w)=>v===0?`${w} look: before I meet anybody`:v===n?`${w} look: after all my meetings`:`${w} look: after ${v} of my ${n} meetings`;$('la').textContent=say(f,'First');$('lb').textContent=say(l,'Last');
+ const p=f===0?0:at[f-1]+1,q=l===n?M:at[l],row=k=>k+(k>=p)+(k>=q),ya=Y(p),yb=Y(q+1);let o='';for(let i=0;i<N;i++)o+=`<line x1="${X(i)}" x2="${X(i)}" y1="${Y(-1)}" y2="${Y(M+2)}" stroke="var(--line)" stroke-width="${i===me?5:1.5}"/>`;
+ o+=`<line x1="${X(me)}" x2="${X(me)}" y1="${ya}" y2="${yb}" stroke="var(--me)" stroke-width="5"/>`;
+ for(const[y,t]of[[ya,'first look'],[yb,'last look']])o+=`<line x1="${X(me)-11}" x2="${X(me)+11}" y1="${y}" y2="${y}" stroke="var(--ink)" stroke-width="3"/><text x="${X(me)+15}" y="${y+4}" stroke="var(--bg)" stroke-width="5" paint-order="stroke">${t}</text>`;
+ const old=$('p').querySelectorAll('.m');if(old.length!==M){$('p').innerHTML='<g id="bk"></g>'+web.map((_,i)=>`<g class="m" id="m${i}"></g>`).join('')+'<g id="hit">'+web.slice(0,N).map((_,i)=>`<rect class="h" data-r="${i}" x="${X(i)-35}" y="0" width="70" height="520"/>`).join('')+'</g>'}
+ $('bk').innerHTML=o;tell.forEach((i,k)=>{const g=$('m'+i),[a,b]=web[i],t=K[i];g.innerHTML=`<line x1="${X(a)}" x2="${X(b)}" y1="0" y2="0" stroke="var(${col[t]})" stroke-width="${t==='between'?3:1.5}"/>`+mark(t,X(a),0)+mark(t,X(b),0);g.style.transform=`translateY(${Y(row(k))}px)`});
+ const c=t=>K.filter(k=>k===t).length,b=c('between'),at2=web.filter((m,i)=>K[i]==='between'&&m.includes(me)).length;
+ $('say').textContent=b===0?'Nothing lies between my two looks.':`${b} of the ${M} meetings lie between my two looks. I was at ${at2} of them, and the two looks can still tell of all ${b}.`.replace('tell of all 1.','tell of it.').replace(/^1 of the 26 meetings lie/,'1 of the 26 meetings lies').replace('at 1 of them, and the two looks can still tell of it','at it, and the two looks can tell of it');
+ $('key').innerHTML=[['between','between my looks: they tell me of it'],['late','later: it can have heard of my first look, and I have not heard of it'],['early','earlier: I can have heard of it, and it has not heard of my first look'],['else','elsewhere: neither']].map(([t,s])=>`<li><svg viewBox="0 0 18 18" aria-hidden="true">${mark(t,9,9)}</svg>${s} (${c(t)})</li>`).join('')}
+function whole(){const n=mine(tell).length;$('a').max=$('b').max=n;$('a').value=Math.min(1,n);$('b').value=Math.max(Math.min(1,n),n-1);draw()}
+$('a').oninput=()=>{if(+$('a').value>+$('b').value)$('b').value=$('a').value;draw()};$('b').oninput=()=>{if(+$('b').value<+$('a').value)$('a').value=$('b').value;draw()};
+$('re').onclick=()=>{tell=another();draw()};$('nw').onclick=()=>{fresh();$('p').innerHTML='';whole()};
+$('p').onclick=e=>{const r=e.target.dataset&&e.target.dataset.r;if(r!==undefined){me=+r;whole()}};
+$('p').onkeydown=e=>{const s={ArrowLeft:-1,ArrowRight:1}[e.key];if(!s)return;e.preventDefault();me=Math.max(0,Math.min(N-1,me+s));whole()};
+fresh();whole();
+</script></body></html>

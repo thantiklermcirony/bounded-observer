@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Audit the Lean library of the One Law, papers/one-law-2026-12-17/formal/.
+"""Audit the Lean libraries of the One Law: papers/one-law-2026-12-17/formal/ (InsideKernel) and
+papers/from-inside-2026-12-17/formal/ (FromInside). The name of the library is read from its lakefile.toml.
 
   one_law_audit.py gen    <formal-dir>              write Audit.lean
   one_law_audit.py check  <formal-dir>              fail if Audit.lean does not list every theorem
@@ -26,7 +27,6 @@ import pathlib
 import re
 import sys
 
-ROOT_MODULE = "InsideKernel"
 ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 ADVISORY = "which is designed for use with the module system"
 STYLE = {
@@ -34,23 +34,30 @@ STYLE = {
     "an unused argument or variable": re.compile(r"This simp argument is unused|automatically included section variable\(s\) unused|is not explicitly referenced"),
     "a shorter way to write a tactic": re.compile(r"Used `tac1 <;> tac2` where|Unused tactic linter:|Try this:"),
 }
-DECL = re.compile(r"^(?:@\[[^\]]*\]\s*)?(?:(?:protected|noncomputable|scoped|local)\s+)*(?:theorem|lemma)\s+([^\s:({\[]+)")
-PRIVATE = re.compile(r"^(?:@\[[^\]]*\]\s*)?(?:\w+\s+)*private\s+(?:\w+\s+)*(?:theorem|lemma)\s")
+DECL = re.compile(r"^\s*(?:@\[[^\]]*\]\s*)?(?:(?:protected|noncomputable|scoped|local)\s+)*(?:theorem|lemma)\s+([^\s:({\[]+)")
+PRIVATE = re.compile(r"^\s*(?:@\[[^\]]*\]\s*)?(?:\w+\s+)*private\s+(?:\w+\s+)*(?:theorem|lemma)\s")
 NAMESPACE = re.compile(r"^\s*(?:noncomputable\s+)?namespace\s+(\S+)")
 END = re.compile(r"^\s*end\s+(\S+)")
-IMPORT = re.compile(r"^import\s+(" + ROOT_MODULE + r"(?:\.\S+)?)\s*$", re.M)
+NAME = re.compile(r'^name\s*=\s*"(\w+)"', re.M)
+
+
+def root_module(formal: pathlib.Path) -> str:
+    """The name of the library, which is also the name of its root file."""
+    return NAME.search((formal / "lakefile.toml").read_text(encoding="utf-8")).group(1)
 
 
 def sources(formal: pathlib.Path):
     """The files of the library that the root file reaches, the root first."""
-    todo, seen = [ROOT_MODULE], []
+    root = root_module(formal)
+    imports = re.compile(r"^import\s+(" + root + r"(?:\.\S+)?)\s*$", re.M)
+    todo, seen = [root], []
     while todo:
         module = todo.pop(0)
         if module in seen:
             continue
         seen.append(module)
         text = (formal / (module.replace(".", "/") + ".lean")).read_text(encoding="utf-8")
-        todo += IMPORT.findall(text)
+        todo += imports.findall(text)
     return [formal / (m.replace(".", "/") + ".lean") for m in seen]
 
 
@@ -106,7 +113,7 @@ def listed_theorems(formal: pathlib.Path):
 
 def cmd_gen(formal: pathlib.Path) -> int:
     names = declared_theorems(formal)
-    text = ("import InsideKernel\n\n"
+    text = (f"import {root_module(formal)}\n\n"
             "/-! Lists the axioms behind every theorem. Run: `lake env lean Audit.lean`. Expected: only\n"
             "`propext`, `Classical.choice` and `Quot.sound`, the standard axioms of Lean and Mathlib. -/\n\n")
     (formal / "Audit.lean").write_text(text + "".join(f"#print axioms {n}\n" for n in names), encoding="utf-8")
@@ -169,7 +176,7 @@ def cmd_audit(formal: pathlib.Path, log_path: pathlib.Path) -> int:
     print(f"reports found in the log      : {len([n for n in wanted if n in reports])}")
     print(f"axioms used anywhere          : {used}")
     print(f"notes on style               : {sum(map(len, style.values()))}", {kind: len(found) for kind, found in style.items()})
-    out = log_path.with_name("one-law-theorems.json")
+    out = log_path.with_name("one-law-theorems.json" if root_module(formal) == "InsideKernel" else "from-inside-theorems.json")
     out.write_text(json.dumps({"checked": checked, "passed": not problems}, indent=1), encoding="utf-8")
     if problems:
         print("\nAUDIT FAILED")
