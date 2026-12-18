@@ -6,6 +6,8 @@ You are part of the world you are trying to understand. You can keep only some o
 
 [**Explore the website**](https://thantiklermcirony.github.io/bounded-observer/) · [Quick links](https://thantiklermcirony.github.io/bounded-observer/#quick-links) · [Observatory](https://thantiklermcirony.github.io/bounded-observer/labs.html) · [Lean proofs](https://thantiklermcirony.github.io/bounded-observer/proofs.html) · [Evidence](https://thantiklermcirony.github.io/bounded-observer/claims.html) · [Reading guide](https://thantiklermcirony.github.io/bounded-observer/papers.html) · [For AI](llms.txt)
 
+[**IDA · I Develop Awareness**](https://thantiklermcirony.github.io/bounded-observer/ida.html) asks when a device should leave you alone. [Try the headband](https://thantiklermcirony.github.io/bounded-observer/ida.html#try) · [Clinical research proposal](branches/ida/clinical.md) · [Open mathematical questions](branches/ida/replicate.md)
+
 ## Start with two observers
 
 Two listening posts receive exactly the same echoes at every tick in a finite model. Each can reach nine places in two steps. Six links leave one neighbourhood and four leave the other. What extra measurement would let the observers tell the difference?

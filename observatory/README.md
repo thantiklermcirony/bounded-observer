@@ -12,7 +12,7 @@ The Observatory is the entry point for experiments, extensions and independent c
 | --- | --- |
 | What happens when two people compare different histories? | [Inside](https://thantiklermcirony.github.io/bounded-observer/inside.html) follows two observers on one river. |
 | Does the order of exposures matter in a model? | [Radiation](https://thantiklermcirony.github.io/bounded-observer/radiation.html) lets you change that order and inspect the assumptions. |
-| What does the measuring instrument actually record? | [IDA Live](https://thantiklermcirony.github.io/bounded-observer/ida.html) shows the interface. [Source and simulator](../apps/ida-live/README.md) explain the feature map. |
+| When would an interruption help? | [IDA · I Develop Awareness](https://thantiklermcirony.github.io/bounded-observer/ida.html) compares five fictional moments. [Study and counterexamples](ida/README.md) · [Clinical plan](../branches/ida/clinical.md) |
 | Can I reproduce the result? | [Python toolkit](../toolkit/README.md) for models, [experiment reports](../experiments/README.md) for comparison plans and outcomes, [Empirical Observatory](https://github.com/thantiklermcirony/empirical-observatory) for separately maintained packages. |
 
 ## Two foundations
@@ -27,7 +27,7 @@ The Observatory is the entry point for experiments, extensions and independent c
 | Branch | Evidence and limits |
 | --- | --- |
 | [Adaptation and living systems](../branches/adaptation/README.md) | The added-history recovery test failed. The [overlap prediction](../experiments/h1-decrease/README.md) failed on 36 pairs. Most [cell-screen tests](../experiments/2026-12-cell-screens/README.md) went against the proposed rules. |
-| [IDA and StateAtlas](../branches/ida/README.md) | Added predictive value remains unverified. A separate [tapping simulation](../experiments/2026-12-tapping-instrument-check/README.md) met its forecast band in 4 of 100 cases. No people were tested. |
+| [IDA · I Develop Awareness](../branches/ida/README.md) | Added predictive value remains unverified. A separate [tapping simulation](../experiments/2026-12-tapping-instrument-check/README.md) met its forecast band in 4 of 100 cases. No people were tested. |
 | [Cell-response flights](../branches/cell-flights/README.md) | Both candidates failed. [Flight 02](https://github.com/thantiklermcirony/empirical-observatory/tree/main/research/virtual-cell-flight02) reduced error by 0.13% against a 10% requirement. |
 | [Arc Virtual Cell Challenge](../branches/vcc/README.md) | A separate competition. The [dated results](../registry/receipts/vcc-competition-results-2026-10-13.json) record a validation score of 0.2102 for 31-EchoFull, ranked 221 of 1,416 on 10 October 2026. |
 | [Scientific AI](../branches/scientific-ai/README.md) | [Active Context](https://github.com/thantiklermcirony/empirical-observatory/tree/main/automation/active-context) tied conventional invalidation in its first diagnostic. |

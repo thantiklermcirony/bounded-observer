@@ -78,7 +78,7 @@ def quick_links():
             ('echo.html','Two observers'),
             ('inside.html','Inside the valley'),
             ('radiation.html','Radiation model'),
-            ('ida.html','IDA Live'),
+            ('ida.html','IDA · Awareness'),
             ('labs.html#tools','All labs and tools')]),
         ("Evidence", '<path d="M6 6h16M6 12h11M6 18h7M6 24h5M16 21l4 4 8-11"/><circle class="dot" cx="26" cy="6" r="3"/>', [
             ('proofs.html','Search Lean proofs'),
@@ -150,7 +150,7 @@ def perspective():
 
 def labs():
     body=op('Models and experiments','The Observatory','Every extension starts with a question. What record is available, which comparison would change the answer, and what happened when the idea was tested?')
-    body+=links([('#boundary','The two observers'),('#tools','Interactive labs and software'),('#extensions','Eight extensions'),('claims.html?kind=F','Failed claims')])
+    body+=links([('#boundary','The two observers'),('ida.html','IDA · Try the headband'),('#tools','Interactive labs and software'),('#extensions','Eight extensions'),('claims.html?kind=F','Failed claims')])
     body+='<br>'+block('Can you count a boundary?', '''<p>Two observers, 14 places and the same passive echoes. The extra comparison prepares matching records across a neighbourhood and exchanges them. It requires synchronised control, clean memory and repeated measurements. A classical procedure can match the averages.</p>
 <p><strong>Proposed demonstration.</strong> The algebra of the exchange has a Lean proof. The observer’s access to those operations is assumed. The demonstration leaves physical gravity open.</p><div class="actions"><a class="button" href="echo.html">Try the two observers →</a>'''+a(G+cat['echo']['href'],'Derivation and checks')+a('proofs.html?q=LinkEcho','Formal result')+'</div>','boundary')
     body+=block('Tools and test records','<div class="grid">'+''.join('<article><h3>'+a(local(t['href']),t['title'])+'</h3><p>'+E(t['description'])+'</p></article>' for t in cat['tools'])+'</div>','tools')
@@ -166,7 +166,7 @@ def browse(mode):
         desc='Search the formal statements by name, source file, library or claim. Follow each result to its exact line in the repository.'
         body=op('Verification','Find a proof',desc)
         body+=f'<p>The directory covers {len(proof["files"])} Lean files. Search returns {len(public):,} public declarations, including helper results. A formal proof checks a statement under its assumptions. The physical interpretation needs its own evidence.</p><br>'
-        body+=links([(G+'proofs/README.md','Complete guide'),(G+'proofs/receipts.md','Verification receipts'),(G+'proofs/index.json','JSON index'),('proofs.html?q=LinkEcho','Echo example')])
+        body+=links([(G+'proofs/README.md','Complete guide'),(G+'proofs/receipts.md','Verification receipts'),(G+'proofs/index.json','JSON index'),('proofs.html?q=LinkEcho','Echo example'),('proofs.html?kind=ida','IDA models')])
         source='proofs/README.md'
         items=public
         hint='Try how_far_you_are, Born or LinkEcho'
@@ -243,7 +243,8 @@ def cuts():
 def build(check=False):
     outputs={'media/cuts.svg':cuts(),'index.html':home(),'project.html':idea(),'perspective.html':perspective(),
              'labs.html':labs(),'papers.html':reading(),'history.html':history(),'proofs.html':browse('proofs'),'claims.html':browse('claims')}
-    outputs['echo.html']=d.put((S/'echo.html').read_text(encoding='utf8'),'echo.html')
+    for standalone in ('echo.html','ida.html','ida-return.html'):
+        outputs[standalone]=d.put((S/standalone).read_text(encoding='utf8'),standalone)
     for name in nav.BY_HAND+['pictures/index.html']:
         text=(S/name).read_text(encoding='utf8')
         text=nav.put(text,name,'../' if name.startswith('pictures/') else '')

@@ -1,16 +1,10 @@
 # IDA Live
 
-Part of the [IDA branch](../../branches/ida/README.md). IDA Live and StateAtlas are distinct research instruments with separate capabilities and evidence.
+[Current IDA programme](https://thantiklermcirony.github.io/bounded-observer/ida.html) · [Virtual headband](https://thantiklermcirony.github.io/bounded-observer/ida.html#try) · [Scoring audit](../../observatory/ida/Instrument-audit.md) · [Clinical research proposal](../../branches/ida/clinical.md)
 
-The live instrument of the IDA programme. It reads a Muse S Athena over your laptop's
-Bluetooth, places your state as a point in a hyperbolic (Poincaré disk) map against a
-frozen personal reference, and runs blinded, sham-controlled light experiments, either
-on a fixed schedule or triggered by your own brain signals. Every setting is a knob you
-can change live, and every change is written into the recording.
+This earlier acquisition and replay tool is separate from the proposed everyday headband, the clinical study and StateAtlas. The software includes experimental light controls. The IDA proposal does not recommend self-stimulation or using these controls for treatment. The [browser simulation](https://thantiklermcirony.github.io/bounded-observer/ida.html#try) requires no download or hardware.
 
-It is a research tool for self-experiment. It is not a medical device, it does not
-diagnose anything, and nothing it shows has been validated yet. The calibration gate
-and the sham controls exist so that the data can tell us which parts work.
+The software can read signals from a Muse S Athena over Bluetooth and place a feature vector on a hyperbolic map relative to a fixed reference. A plotted point has no validated mental or diagnostic interpretation. The audit above includes a scoring artefact that can affect a comparison of maps.
 
 **Version 0.10.0.** This is the working research instrument, with tests configured to run in CI.
 Raw session recordings are excluded from this repository. What it does not yet have is the Recoverability Instrument —
@@ -20,9 +14,7 @@ dynamics carry real information. That is the next build.
 
 ## Install (Windows)
 
-1. Double-click **IDA-Live-Setup.exe**. If Windows shows "Windows protected your
-   PC", click **More info**, then **Run anyway**. That warning appears because the
-   installer isn't code-signed yet, not because anything is wrong with it.
+1. Use an independently verified build from a trusted source. This earlier installer was unsigned. If Windows flags it, leave the protection in place and use the browser simulation instead.
 2. Click through the installer. It needs no admin rights and nothing else installed; it
    brings its own Python.
 3. Open **IDA Live** from the desktop icon or the Start menu. It opens in its own window

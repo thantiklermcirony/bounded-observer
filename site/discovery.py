@@ -86,7 +86,7 @@ SHOWS = {
 
 def changed(page):
     """The day of the newest registry entry or release that the page shows, or None."""
-    if page in {"index.html","labs.html","project.html","proofs.html","claims.html","papers.html","echo.html","history.html","perspective.html"}:
+    if page in {"index.html","labs.html","project.html","proofs.html","claims.html","papers.html","echo.html","history.html","perspective.html","ida.html","ida-return.html"}:
         return "2026-12-18"
     if page in PAPERS:
         return LAW.name[-10:]
@@ -196,10 +196,12 @@ def special(page):
     if page == "labs.html":
         return {"@type": "CollectionPage"}
     if page == "ida.html":
-        return {"mainEntity": {
-            "@type": "SoftwareSourceCode", "name": "IDA Live", "author": person(), "license": MIT, "programmingLanguage": "Python",
-            "codeRepository": FOLDER_OF + "apps/ida-live",
-            "description": "Research software for experiments on oneself. It is not a medical device, and what it shows has not been validated."}}
+        return {"@type":"CollectionPage", "mainEntity":{
+            "@type":"ResearchProject", "name":"IDA · I Develop Awareness",
+            "description":"Open hypotheses about optional support, lasting function and the limits of finite follow-up. Synthetic examples only. No clinical benefit has been established.",
+            "url":BASE+"ida.html", "founder":person(),
+            "subjectOf":[{"@type":"DigitalDocument","name":"IDA questions and tests","url":BASE+"ida-research.json"},
+                         {"@type":"DigitalDocument","name":"IDA research brief","url":BASE+"ida-brief.pdf"}]}}
     return {}
 
 

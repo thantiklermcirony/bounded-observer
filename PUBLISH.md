@@ -9,8 +9,9 @@ The repository serves [The Bounded Observer](https://thantiklermcirony.github.io
 | Front page and reading order | README.md, site/edition.py, site/navigation.py and site/edition.css | GitHub entrance and generated pages |
 | Diagram and identity | site/media/draw.py, site/edition.py, site/media/moment.svg | Committed SVG and PNG assets |
 | Claims and outcomes | registry/claims.json | docs/claims.md and searchable evidence |
-| Theorems | Original Lean packages and the separate proofs/echo/ model | proofs/index.json, proof guides and searchable declarations |
+| Theorems | Original Lean packages and separate proofs/echo/ and proofs/ida/ models | proofs/index.json, proof guides and searchable declarations |
 | Applications | registry/branches.json and observatory/catalog.json | Observatory and branch routes |
+| IDA | branches/ida/questions.json, site/ida.html, site/ida.js, site/ida.css, site/ida-return.html and branches/ida/ | Run **python branches/ida/verify.py --sync** before rebuilding. Check the PDF, figures, links and examples against the current research record. |
 | AI and discovery | llms.txt, site/discovery.py and site/build_discovery.py | Canonical URLs, sharing cards, sitemap and current reading context |
 
 Keep the paper archives in place. The [edition notes](docs/edition.md) link the dated corrections and previous snapshot. For a new mathematical release, follow [AGENTS.md](AGENTS.md) and the relevant manifest policy. Keep checksum receipts and private working material out of the public web export.
@@ -29,12 +30,13 @@ python site/build_reading.py
 python site/build_discovery.py
 python site/verify.py
 node site/bo.test.mjs
+node --test site/ida.test.mjs site/ida-return.test.mjs
 node --test site/search.test.mjs site/inside-core.test.mjs site/valley-world.test.mjs site/radiation-model.test.mjs
 ~~~
 
 Run **python site/verify.py** alone for a read-only check of the saved edition. It checks the claim, branch, catalogue and proof records, the release inventories, generated pages, local targets, research example and static Lean audit lists. A changed atlas also needs site/build_evidence.py and a comparison with Git. Check the staged files, especially the dated results and any newly generated pages.
 
-Use **python proofs/build_index.py --check --verify-echo** with the pinned Lean toolchain for the separate echo model. The three older proof libraries have their own workflows and dependency pins. See [verification receipts](proofs/receipts.md). A source check alone does not replay Lean proofs. The toolkit and IDA test jobs are defined in [.github/workflows/tests.yml](.github/workflows/tests.yml).
+Use **python proofs/build_index.py --check --verify-echo --verify-ida** with the pinned Lean toolchain for the separate echo and IDA models. The three older proof libraries have their own workflows and dependency pins. See [verification receipts](proofs/receipts.md). A source check alone does not replay Lean proofs. The toolkit and IDA test jobs are defined in [.github/workflows/tests.yml](.github/workflows/tests.yml).
 
 ## Preview and deploy
 

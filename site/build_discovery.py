@@ -39,6 +39,12 @@ WHOLE = [
     ("Proof locations", "proofs/README.md"),
     ("Observatory", "observatory/README.md"),
     ("Boundary experiment", "observatory/echo/README.md"),
+    ("IDA research programme", "branches/ida/README.md"),
+    ("IDA everyday decisions", "branches/ida/headband.md"),
+    ("IDA transfer model", "branches/ida/transfer.md"),
+    ("IDA clinical hypotheses", "branches/ida/clinical.md"),
+    ("IDA follow-up bounds", "branches/ida/horizon.md"),
+    ("IDA mathematical questions", "branches/ida/replicate.md"),
     ("Registered claims", "docs/claims.md"),
 ]
 STUB = 400  # characters

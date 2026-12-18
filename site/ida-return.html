@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IDA · Would sound help right now?</title>
+<meta name="description" content="A second IDA thought experiment. Test the mathematical assumptions behind the choice of sound or quiet."><link rel="icon" href="media/mark.svg">
+<style>
+:root{--ink:#0d3336;--g:#00685c;--red:#ae3b20;--bg:#faf8ef;--line:#b5c9bd;--mint:#e1eee6;--serif:Georgia,serif}*{box-sizing:border-box}
+body{margin:0;font:17px/1.58 "Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+h1,h2,h3,p,figure{margin:0}h1,h2,h3{font:normal 2.4rem/1.09 var(--serif);letter-spacing:-.04em;text-wrap:balance}
+h1{font-size:clamp(3.1rem,5.4vw,5.2rem)}h2{font-size:clamp(2.1rem,4vw,3.6rem);margin:8px 0 18px}h3{font-size:1.73rem;margin:12px 0}
+p{max-width:68ch}p+p{margin-top:12px}a{color:var(--g);text-underline-offset:4px}em,.red{color:var(--red)}
+.wrap{width:min(1140px,90%);margin:auto}.top,.line,.buttons,.browse,.status{display:flex;align-items:center;justify-content:space-between;gap:12px 22px;flex-wrap:wrap}
+.top{padding:19px 0;border-bottom:1px solid var(--ink)}.browse,.buttons{justify-content:flex-start;font-size:15px;font-weight:600}.logo{font:normal 27px/1 Georgia,serif;letter-spacing:.09em}.logo span{font:14px 'Segoe UI',sans-serif;letter-spacing:.05em}
+.tag{font-size:12px;text-transform:uppercase;font-weight:700;letter-spacing:.135em;color:var(--g)}
+.hero,.pair,.trio,.metrics{display:grid;align-items:center;gap:4%;grid-template-columns:.92fr 1.08fr}.hero{padding:55px 0 43px}
+.hero h1{margin:14px 0 21px}.hero p{font-size:1.14rem}.buttons{margin-top:24px}.buttons a:first-child,button{display:inline-block;padding:12px 21px;border:1px solid var(--g);background:var(--g);color:white;border-radius:5px;text-decoration:none;cursor:pointer}
+.buttons a:first-child:hover,button:hover{background:var(--ink);color:white}.device{width:100%;display:block}
+.status{border-top:1px solid var(--line);font-size:14px;padding:18px 0;color:#3b5b56}
+.band{background:var(--ink);color:var(--bg);padding:54px 0}.band .tag{color:#f6bb76}.band p{color:#dcece7}.band .pair{grid-template-columns:1fr 1fr}
+.caption{font-size:14px;color:#425f5e;margin:12px 0}
+section.wrap{padding:56px 0}.case{background:#134448;border-radius:12px;padding:18px 22px}
+.case svg{display:block;width:100%;height:auto}.case p{font-size:.91rem;color:#c8dfd7}
+.controls{display:flex;gap:9px;margin:22px 0 28px;flex-wrap:wrap}button,select,input{font:inherit;accent-color:var(--g)}button{background:none;color:var(--g);font-size:15px;padding:10px 14px;font-weight:600}
+input[type=range]{width:100%;margin:9px 0 18px;display:block}input[type=checkbox]{width:19px;height:19px;vertical-align:middle}label{cursor:pointer}output{color:var(--g);font-weight:700;font-variant-numeric:tabular-nums}
+.panel{background:var(--mint);padding:28px 30px;border-radius:10px}.panel h3{font-size:2.1rem}
+#net{font:normal 4.3rem/1.15 Georgia,serif;color:var(--g)}.netline{display:flex;align-items:baseline;gap:10px}.panel hr{border:0;border-top:1px solid #aac5b6;margin:18px 0}
+.metrics{grid-template-columns:1fr 1fr;gap:14px;font-size:15px;margin-top:22px}.metrics b{display:block;font-size:1.33rem;font-weight:600}.pair.topalign{align-items:start}
+fieldset{padding:0;margin:0;border:none;min-width:0}legend{font-weight:700;padding:0;margin:0 0 16px}details{margin-top:20px;padding:14px 0;border-top:1px solid var(--line)}summary{cursor:pointer;color:var(--g);font-weight:600;padding:6px 0 12px}summary:hover,a:hover{color:var(--red)}
+.check{display:block;padding:6px 0}select{color:var(--ink);width:100%;background:var(--bg);border:1px solid #66877b;border-radius:4px;padding:10px 14px;margin:10px 0 20px}
+.trio{grid-template-columns:repeat(3,1fr);align-items:start;gap:28px}.trio article{border-top:2px solid var(--g);padding:16px 0}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:16px}td,th{text-align:left;padding:10px 5px;border-bottom:1px solid var(--line)}.pretty{border-left:3px solid var(--red);margin-top:25px;padding:14px 22px;background:#f1ede2}
+footer{padding:22px 0 48px;border-top:1px solid var(--line)}.break{border-top:1px solid var(--line)}
+:focus-visible{outline:3px solid #cb4c28;outline-offset:4px}
+@media(max-width:850px){.hero,.pair,.trio,.band .pair{grid-template-columns:1fr;gap:26px}.hero,.band,section.wrap{padding:36px 0}.device{max-width:540px;margin:auto}.hero p{font-size:1.04rem}.panel,.case{padding:18px}.line{gap:4px}button{font-size:14px;padding:10px 12px}.status{gap:6px}.browse{gap:15px}table{font-size:14px}.trio{gap:8px}.metrics{font-size:14px}.buttons{gap:15px}.tag{font-size:11px}h1{font-size:clamp(2.8rem,11vw,4rem)}}
+</style>
+<!-- discovery:start -->
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/ida-return.html">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/ida-return.html">
+<meta property="og:title" content="IDA · Would sound help right now?">
+<meta property="og:description" content="A second IDA thought experiment. Test the mathematical assumptions behind the choice of sound or quiet.">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="IDA · Would sound help right now?">
+<meta name="twitter:description" content="A second IDA thought experiment. Test the mathematical assumptions behind the choice of sound or quiet.">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta name="twitter:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/ida-return.html",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/ida-return.html",
+ "name": "IDA · Would sound help right now?",
+ "description": "A second IDA thought experiment. Test the mathematical assumptions behind the choice of sound or quiet.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ },
+ "dateModified": "2026-12-18"
+}
+</script>
+<!-- discovery:end -->
+</head><body>
+<header class="wrap top"><a class="logo" href="ida.html">← IDA <span>　Return to the programme</span></a><nav class="browse"><a href="#model">Two histories</a><a href="#try">Simulator</a><a href="#proof">The maths</a><a href="#test">The test</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/branches/ida/return.md">Model</a></nav></header>
+<main><div class="wrap hero"><div><div class="tag">The Bounded Observer　/　Biology</div><h1>Would sound help <em>right now?</em></h1>
+<p>Some days, music helps you settle. On others, it feels like one more demand. Could a short record of your recovery improve on your own choice?</p>
+<div class="buttons"><a href="#try">Try the device ↓</a><a href="#model">See the idea</a></div></div>
+<figure><svg class="device" style="height:auto" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 540" width="1140" height="540" role="img" aria-label="A sensing headband and a phone that asks the wearer to choose sound or quiet."><title>A sensing headband and a phone that asks the wearer to choose sound or quiet.</title>
+<meta name="description" content="A second IDA thought experiment. Test the mathematical assumptions behind the choice of sound or quiet."><link rel="icon" href="media/mark.svg"><defs><linearGradient id="fabric" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0" stop-color="#092928"/><stop offset=".13" stop-color="#174948"/><stop offset=".30" stop-color="#347b72"/><stop offset=".5" stop-color="#205b56"/><stop offset=".68" stop-color="#123e3e"/><stop offset=".92" stop-color="#102e33"/><stop offset="1" stop-color="#071c21"/></linearGradient><linearGradient id="inner" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0" stop-color="#36635c"/><stop offset=".3" stop-color="#0e282a"/><stop offset=".72" stop-color="#1a3e41"/><stop offset="1" stop-color="#55847b"/></linearGradient><linearGradient id="ceramic" x1="0%" y1="0%" x2="60%" y2="100%"><stop offset="0" stop-color="#46857c"/><stop offset=".43" stop-color="#286960"/><stop offset=".8" stop-color="#1a534d"/><stop offset="1" stop-color="#154140"/></linearGradient><linearGradient id="metal" x1="0%" y1="0%" x2="80%" y2="100%"><stop offset="0" stop-color="#e8bb83"/><stop offset=".33" stop-color="#fff2c6"/><stop offset=".7" stop-color="#c68952"/><stop offset="1" stop-color="#ffdda2"/></linearGradient><linearGradient id="screen" x1="0%" y1="0%" x2="70%" y2="100%"><stop offset="0" stop-color="#114a4b"/><stop offset="1" stop-color="#09272b"/></linearGradient><pattern id="mesh" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)"><path d="M0 1H5 M0 3H5" stroke="#e8fbdd" stroke-opacity=".19" stroke-width=".7"/><path d="M1 0V5M4 0V5" stroke="#071e22" stroke-opacity=".46" stroke-width=".8"/></pattern>
+<radialGradient id="shade"><stop offset="0" stop-color="#103832" stop-opacity=".20"/><stop offset="1" stop-color="#164032" stop-opacity="0"/></radialGradient></defs><ellipse cx="436" cy="460" rx="389" ry="64" fill="url(#shade)"/><g transform="rotate(-9 420 250)"><path d="M70 224 C60 71 660 11 766 162 Q788 203 769 289 Q775 333 743 356 C651 202 193 223 79 365 Z" fill="url(#inner)" stroke="none" stroke-width="1" /><path d="M70 224 C60 71 660 11 766 162 Q788 203 769 289 Q775 333 743 356 C651 202 193 223 79 365 Z" fill="url(#mesh)" stroke="none" stroke-width="1" /><path d="M70 224C60 71 660 11 766 162Q788 203 769 289" fill="none" stroke="#568e81" stroke-width="7" /><path d="M78 225C92 84 661 34 754 166" fill="none" stroke="#abcab3" stroke-width="2" stroke-dasharray="2 5"/><path d="M79 357C155 230 654 185 745 349" fill="none" stroke="#0d292a" stroke-width="10" /><g transform="translate(260 188) rotate(-9)"><rect x="-32" y="-45" width="64" height="91" rx="20" fill="#0b2526" stroke="#587a71" stroke-width="2"/><rect x="-19" y="-32" width="38" height="64" rx="14" fill="url(#metal)" stroke="none" stroke-width="1"/><path d="M-8 -20L-8 19" fill="none" stroke="#916e46" stroke-width="1.2" /><path d="M1 -20L1 19" fill="none" stroke="#916e46" stroke-width="1.2" /><path d="M10 -20L10 19" fill="none" stroke="#916e46" stroke-width="1.2" /></g><g transform="translate(367 175) rotate(-4)"><rect x="-32" y="-45" width="64" height="91" rx="20" fill="#0b2526" stroke="#587a71" stroke-width="2"/><rect x="-19" y="-32" width="38" height="64" rx="14" fill="url(#metal)" stroke="none" stroke-width="1"/><path d="M-8 -20L-8 19" fill="none" stroke="#916e46" stroke-width="1.2" /><path d="M1 -20L1 19" fill="none" stroke="#916e46" stroke-width="1.2" /><path d="M10 -20L10 19" fill="none" stroke="#916e46" stroke-width="1.2" /></g><g transform="translate(538 170) rotate(4)"><rect x="-32" y="-45" width="64" height="91" rx="20" fill="#0b2526" stroke="#587a71" stroke-width="2"/><rect x="-19" y="-32" width="38" height="64" rx="14" fill="url(#metal)" stroke="none" stroke-width="1"/><path d="M-8 -20L-8 19" fill="none" stroke="#916e46" stroke-width="1.2" /><path d="M1 -20L1 19" fill="none" stroke="#916e46" stroke-width="1.2" /><path d="M10 -20L10 19" fill="none" stroke="#916e46" stroke-width="1.2" /></g><g transform="translate(637 184) rotate(10)"><rect x="-32" y="-45" width="64" height="91" rx="20" fill="#0b2526" stroke="#587a71" stroke-width="2"/><rect x="-19" y="-32" width="38" height="64" rx="14" fill="url(#metal)" stroke="none" stroke-width="1"/><path d="M-8 -20L-8 19" fill="none" stroke="#916e46" stroke-width="1.2" /><path d="M1 -20L1 19" fill="none" stroke="#916e46" stroke-width="1.2" /><path d="M10 -20L10 19" fill="none" stroke="#916e46" stroke-width="1.2" /></g><path d="M70 213 C95 356 712 360 767 169 Q786 194 768 331 C717 520 93 503 69 352 Q59 275 70 213 Z" fill="url(#fabric)" stroke="none" stroke-width="1" /><path d="M70 213 C95 356 712 360 767 169 Q786 194 768 331 C717 520 93 503 69 352 Q59 275 70 213 Z" fill="url(#mesh)" stroke="none" stroke-width="1" /><path d="M70 213 C95 356 712 360 767 169" fill="none" stroke="#779d8d" stroke-width="6" /><path d="M72 231 C102 375 709 377 768 187 M71 338 C101 488 716 500 769 313" fill="none" stroke="#a6c4ae" stroke-width="1.8" stroke-dasharray="2 5"/><path d="M113 276L111 393Q110 403 134 414L138 286Z" fill="#102d30" stroke="#597f6c" stroke-width="2" /><path d="M653 294L652 419L696 396L697 268Z" fill="#d68a4d" stroke="none" stroke-width="1" /><path d="M672 291L672 404" fill="none" stroke="#f4c397" stroke-width="2" stroke-dasharray="3 4"/><path d="M284 327 Q300 310 326 315 Q432 328 547 313 Q585 310 591 346 L591 419 Q590 455 554 459 Q435 477 317 456 Q283 451 282 415 Z" fill="url(#ceramic)" stroke="#578778" stroke-width="2" /><path d="M306 439Q431 465 568 443" fill="none" stroke="#0a3331" stroke-width="3" /><circle cx="367" cy="388" r="30" fill="none" stroke="#d4efe0" stroke-width="1.7"/><path d="M343 394Q366 363 392 380Q388 405 343 394Z" fill="none" stroke="#faf8ef" stroke-width="3" /><circle cx="390" cy="380" r="5" fill="#ffa165" stroke="none" stroke-width="1"/><text x="421" y="406" font-size="46" font-family="Segoe UI" font-weight="500" fill="#faf8ef" >I D A</text><rect x="548" y="381" width="22" height="6" rx="3" fill="#96e5b2" stroke="none" stroke-width="1"/></g><ellipse cx="963" cy="492" rx="158" ry="32" fill="url(#shade)"/><rect x="815" y="28" width="286" height="469" rx="41" fill="#0a292c" stroke="#45665d" stroke-width="3"/><rect x="824" y="34" width="270" height="452" rx="36" fill="url(#screen)" stroke="#688b7d" stroke-width="1.5"/><rect x="927" y="47" width="64" height="6" rx="3" fill="#072227" stroke="none" stroke-width="1"/><text x="850" y="97" font-size="16" font-family="Segoe UI" font-weight="600" fill="#b0e7cb" >I D A     /     PREVIEW</text><path d="M849 117L1069 117" fill="none" stroke="#437068" stroke-width="1.4" /><text x="848" y="161" font-size="33" font-family="Georgia" font-weight="400" fill="#faf8ef" >Your choice</text><text x="849" y="194" font-size="20" font-family="Segoe UI" font-weight="400" fill="#b0e7cb" >Sound or quiet?</text><rect x="850" y="235" width="3" height="32" rx="1.5" fill="#9cd7bc" stroke="none" stroke-width="1"/><rect x="856" y="239" width="3" height="24" rx="1.5" fill="#9cd7bc" stroke="none" stroke-width="1"/><rect x="862" y="242" width="3" height="18" rx="1.5" fill="#9cd7bc" stroke="none" stroke-width="1"/><rect x="868" y="238" width="3" height="26" rx="1.5" fill="#9cd7bc" stroke="none" stroke-width="1"/><rect x="874" y="233" width="3" height="36" rx="1.5" fill="#9cd7bc" stroke="none" stroke-width="1"/><rect x="880" y="224" width="3" height="54" rx="1.5" fill="#9cd7bc" stroke="none" stroke-width="1"/><rect x="886" y="222" width="3" height="58" rx="1.5" fill="#9cd7bc" stroke="none" stroke-width="1"/><rect x="892" y="230" width="3" height="42" rx="1.5" fill="#9cd7bc" stroke="none" stroke-width="1"/><rect x="898" y="237" width="3" height="28" rx="1.5" fill="#9cd7bc" stroke="none" stroke-width="1"/><rect x="904" y="240" width="3" height="22" rx="1.5" fill="#9cd7bc" stroke="none" stroke-width="1"/><rect x="910" y="239" width="3" height="24" rx="1.5" fill="#9cd7bc" stroke="none" stroke-width="1"/><rect x="916" y="231" width="3" height="40" rx="1.5" fill="#9cd7bc" stroke="none" stroke-width="1"/><rect x="922" y="228" width="3" height="46" rx="1.5" fill="#9cd7bc" stroke="none" stroke-width="1"/><rect x="928" y="229" width="3" height="44" rx="1.5" fill="#9cd7bc" stroke="none" stroke-width="1"/><rect x="934" y="224" width="3" height="54" rx="1.5" fill="#9cd7bc" stroke="none" stroke-width="1"/><rect x="940" y="217" width="3" height="68" rx="1.5" fill="#9cd7bc" stroke="none" stroke-width="1"/><rect x="946" y="209" width="3" height="84" rx="1.5" fill="#9cd7bc" stroke="none" stroke-width="1"/><rect x="952" y="203" width="3" height="96" rx="1.5" fill="#9cd7bc" stroke="none" stroke-width="1"/><rect x="958" y="211" width="3" height="80" rx="1.5" fill="#9cd7bc" stroke="none" stroke-width="1"/><rect x="964" y="224" width="3" height="54" rx="1.5" fill="#ffad68" stroke="none" stroke-width="1"/><rect x="970" y="232" width="3" height="38" rx="1.5" fill="#ffad68" stroke="none" stroke-width="1"/><rect x="976" y="238" width="3" height="26" rx="1.5" fill="#ffad68" stroke="none" stroke-width="1"/><rect x="982" y="236" width="3" height="30" rx="1.5" fill="#ffad68" stroke="none" stroke-width="1"/><rect x="988" y="233" width="3" height="36" rx="1.5" fill="#ffad68" stroke="none" stroke-width="1"/><rect x="994" y="238" width="3" height="26" rx="1.5" fill="#ffad68" stroke="none" stroke-width="1"/><rect x="1000" y="239" width="3" height="24" rx="1.5" fill="#ffad68" stroke="none" stroke-width="1"/><rect x="1006" y="236" width="3" height="30" rx="1.5" fill="#ffad68" stroke="none" stroke-width="1"/><rect x="1012" y="231" width="3" height="40" rx="1.5" fill="#ffad68" stroke="none" stroke-width="1"/><rect x="1018" y="223" width="3" height="56" rx="1.5" fill="#ffad68" stroke="none" stroke-width="1"/><rect x="1024" y="223" width="3" height="56" rx="1.5" fill="#ffad68" stroke="none" stroke-width="1"/><rect x="1030" y="233" width="3" height="36" rx="1.5" fill="#ffad68" stroke="none" stroke-width="1"/><rect x="1036" y="240" width="3" height="22" rx="1.5" fill="#ffad68" stroke="none" stroke-width="1"/><rect x="1042" y="243" width="3" height="16" rx="1.5" fill="#ffad68" stroke="none" stroke-width="1"/><rect x="1048" y="242" width="3" height="18" rx="1.5" fill="#ffad68" stroke="none" stroke-width="1"/><rect x="1054" y="235" width="3" height="32" rx="1.5" fill="#ffad68" stroke="none" stroke-width="1"/><rect x="1060" y="236" width="3" height="30" rx="1.5" fill="#ffad68" stroke="none" stroke-width="1"/><rect x="1066" y="240" width="3" height="22" rx="1.5" fill="#ffad68" stroke="none" stroke-width="1"/><rect x="848" y="315" width="222" height="54" rx="15" fill="#acdcca" stroke="none" stroke-width="1"/><text x="959" y="349" font-size="21" font-family="Segoe UI" font-weight="600" fill="#0d3336" text-anchor="middle">Offer sound</text><rect x="848" y="382" width="222" height="54" rx="15" fill="none" stroke="#aacdbf" stroke-width="1.6"/><text x="959" y="416" font-size="21" font-family="Segoe UI" font-weight="600" fill="#faf8ef" text-anchor="middle">Keep quiet</text><rect x="929" y="464" width="60" height="3" rx="1.5" fill="#acc9be" stroke="none" stroke-width="1"/></svg><figcaption class="caption">A phone asks first. An optional headband records signals. The wearer can ignore any suggestion.</figcaption></figure></div>
+<div class="wrap status"><strong>Virtual research instrument · Invented numbers</strong><span>Runs in your browser · No recording, sound playback, stimulation or medical advice</span></div>
+<section class="band" id="model"><div class="wrap pair"><div><div class="tag">01　/　Same reading, different histories</div><h2>Both say 36 out of 100.</h2>
+<p>One person was at 44. The other was at 68. Imagine that tension has a fast and a slow part. The second person may already be settling quickly in quiet.</p>
+<p>Suppose sound reduces some of the slow part but also takes attention. The balance could favour different choices. Try changing either assumption.</p></div>
+<figure class="case"><svg viewBox="0 0 460 290" width="460" height="290" aria-label="Tension falls from 44 or 68 to 36. The next expected values depend on the choice." role="img">
+<g font-family="Segoe UI, sans-serif" font-size="16" fill="#e8efe7"><text x="6" y="19">Previous</text><text x="212" y="19">Now</text><text x="316" y="19">Expected tension</text>
+<path d="M47 48L226 162M47 134L226 162" stroke="#efd5a2" stroke-width="2" stroke-dasharray="4 5" fill="none"/>
+<g fill="#f9c17a"><circle cx="47" cy="48" r="5"/><circle cx="47" cy="134" r="5"/></g>
+<text x="5" y="39">B　68</text><text x="5" y="122">A　44</text>
+<path d="M225 162L353 181M225 162L353 220" stroke="#90d7b9" fill="none" stroke-width="2.5"/>
+<circle cx="226" cy="162" r="25" fill="#fae8cc"/><text x="226" y="170" font-family="Georgia" font-size="24" fill="#0d3336" text-anchor="middle">36</text>
+<text x="223" y="263" text-anchor="middle">Two possible histories under quiet</text>
+<text x="360" y="187">A　30.6</text><text x="360" y="226">B　19.8</text></g></svg>
+<p>Illustrative paths. The future values are predictions of a toy model. The device never observes both futures for one event.</p></figure></div></section>
+<section class="wrap" id="try"><div class="tag">02　/　Virtual prototype</div><h2>Does the band earn its place?</h2>
+<p>Imagine equally common A and B moments. A cheap record already includes the person’s preference and recent check-ins. The combined record adds the band. Each may mistake one history for the other.</p>
+<noscript>Turn on JavaScript to use this local demonstration. The linked model explains the worked example.</noscript>
+<div class="controls"><button data-mode="start">Original example</button><button data-mode="simple">Phone is just as good</button><button data-mode="same">Sound always helps</button><button data-mode="weak">Little extra information</button><button data-mode="bad">Reversed interpretation</button></div>
+<div class="pair topalign"><div><fieldset><legend>Change the fictional sensor performance</legend>
+<div class="line"><label for="base">Basic record accuracy</label><output id="baseV" for="base"></output></div><input type="range" id="base" min="50" max="100" value="60">
+<div class="line"><label for="rich">Combined record accuracy</label><output id="richV" for="rich"></output></div><input type="range" id="rich" min="50" max="100" value="90">
+<div class="line"><label for="cost">Added burden of wearing it</label><output id="costV" for="cost"></output></div><input type="range" id="cost" min="0" max="6" step=".1" value="1">
+<p class="caption">Accuracy here means telling A from B. It has never been measured for IDA. A better combined rule can ignore the band. The burden is an illustrative conversion to tension points.</p></fieldset>
+<details open><summary>Change the biological assumptions</summary>
+<div class="line"><label for="effect">Slow burden relieved by sound</label><output id="effectV" for="effect"></output></div><input type="range" id="effect" min="0" max="80" step="any" value="66.66666666666667">
+<div class="line"><label for="load">Added demand from sound</label><output for="load" id="loadV"></output></div><input type="range" id="load" min="0" max="20" value="12">
+<label class="check"><input type="checkbox" id="flipped"> Reverse the combined rule</label>
+<label class="check"><input type="checkbox" id="failed"> Lose the signal and fall back to basic</label></details>
+</div><div class="panel" aria-live="polite"><label for="reading"><strong>What the record suggests now</strong></label>
+<select id="reading"><option>A · The slower return</option><option>B · The faster return</option></select>
+<div class="tag" id="readingMode"></div><h3 id="answer"></h3><p id="decision"></p><hr>
+<div class="tag">Across both readings · Net gain</div>
+<div class="netline"><div id="net"></div><span>points</span></div>
+<div class="caption" id="costNote"></div><strong id="recommend"></strong><p class="caption" id="margin"></p>
+<div class="metrics"><div>Tension with basic<b id="simple"></b></div><div>With combined rule<b id="new"></b></div><div>Best extra gain at this accuracy<b id="ideal"></b></div><div>Perfect sensing ceiling<b id="absolute"></b></div></div>
+<p class="caption">The four comparisons above exclude the cost of the band. The large number includes it. Switching the current reading leaves this overall gain unchanged.</p></div></div>
+<div class="pair break" style="padding-top:30px"><div><h3>Look behind the signal</h3><p id="switch"></p><p id="explain"></p>
+<table><thead><tr><th>True case</th><th>Quiet</th><th>Sound</th><th>Relief vs quiet</th></tr></thead><tbody>
+<tr><td>A · slow</td><td>30.6</td><td id="sound0"></td><td id="gain0"></td></tr>
+<tr><td>B · fast</td><td>19.8</td><td id="sound1"></td><td id="gain1"></td></tr></tbody></table></div>
+<figure><svg viewBox="0 0 455 193" style="width:100%" aria-label="Expected tension for quiet versus sound for each case. The same numbers are given in the table." role="img">
+<g font-family="Segoe UI,sans-serif" font-size="15" fill="#0d3336">
+<text x="4" y="20">Expected tension · lower is better</text>
+<text x="4" y="57">A · quiet</text><rect x="138" y="42" width="153" height="18" rx="4" fill="#88b3a2"/><text x="301" y="57">30.6</text>
+<text x="4" y="83">A · sound</text><rect id="bar0" x="138" y="68" width="108" height="18" rx="4" fill="#00685c"/><text x="255" y="83" id="end0">21.6</text>
+<text x="4" y="133">B · quiet</text><rect x="138" y="118" width="99" height="18" rx="4" fill="#88b3a2"/><text x="247" y="133">19.8</text>
+<text x="4" y="159">B · sound</text><rect id="bar1" x="138" y="144" width="144" height="18" rx="4" fill="#00685c"/><text x="292" y="159" id="end1">28.8</text></g></svg>
+<figcaption class="caption">Only a simulation can show both potential outcomes directly. This model contains no independent test of alertness or learning.</figcaption></figure></div></section>
+<section class="wrap break" id="proof"><div class="tag">03　/　Why this can happen</div><h2>Three claims to keep apart</h2><div class="trio">
+<article><span class="tag">Assumption</span><h3>Two speeds</h3><p>Imagine that half of a fast component and nine tenths of a slow component persist over one interval. These fractions were chosen for the example.</p></article>
+<article><span class="tag">Mathematics</span><h3>Changing the choice</h3><p>When one option always wins, better identification cannot improve that choice. A useful new distinction must separate cases in which the best option switches.</p></article>
+<article><span class="tag">Open question</span><h3>Actual benefit</h3><p>People may already know what suits them. The band must improve on their preference and inexpensive history after costs. This has yet to be shown.</p></article></div>
+<details><summary>Show the calculations</summary><p>Write F and S for the fast and slow parts at the decision. F + S = 36. For the two cases the previous value is 44 or 68. S = 0.9 × (36 − 0.5 × previous) / 0.4, giving 31.5 or 4.5. Quiet gives 0.5 F + 0.9 S. Sound adds the demand and subtracts the relief fraction times S. These equations are hypotheses.</p>
+<p>In the original example sound helps A by 9 points and harms B by 9. With equal frequencies and symmetric error, a correct reading with probability q gives an average benefit of 9(q − 0.5) over a fixed choice. The added value of 90% over 60% accuracy is 2.7. Subtract a hypothetical cost of 1 for a net 1.7. These are invented values.</p>
+<p>The model assumes the device only gets a fallible label. If the previous values were exact and available, the basic record would already distinguish the cases perfectly. Set both accuracies to 100% to see this. General case calculations choose the lower conditional mean for each label. Ties go to quiet. A fault reverses strict preferences. Signal loss overrides that fault.</p></details></section>
+<section class="band" id="test"><div class="wrap"><div class="tag">04　/　What would count</div><h2>When the device is gone</h2>
+<p><strong>Relief.</strong> Does the person feel less tense after support has ended? <strong>Readiness.</strong> Can they still perform a separate attention task? <strong>Awareness.</strong> Later, without the device, can they predict their own performance more accurately and make better choices?</p><p>These are three different questions. Only the first is illustrated numerically here. No result in this simulator establishes a benefit in people.</p></div></section></main>
+<footer class="wrap status"><span>IDA · Independent research concept · 18 December 2026</span><a href="ida.html#math">Back to IDA and the clinical proposal ↑</a></footer>
+<script>"use strict";
+// All values refer to a fictional model. Nothing connects to hardware.
+function evaluateCase({base,rich,cost,load,effect,flipped,failed}) {
+  if (![base,rich,cost,load,effect].every(Number.isFinite) || base<.5 || rich<base || rich>1 || cost<0 || load<0 || effect<0) throw Error("Invalid input");
+  const x=36, fast=.5, slow=.9;
+  const cases=[44,68].map(prev=>{
+    const S=slow*(x-fast*prev)/(slow-fast), F=x-S;
+    const quiet=fast*F+slow*S;
+    const audio=quiet+load-effect*S;
+    return {prev,S,F,quiet,audio,d:quiet-audio};
+  });
+  const [a,b]=cases;
+  const signal=(q,reverse=false)=>{
+    const offers=[q,1-q].map(p=>{
+      const quiet=p*a.quiet+(1-p)*b.quiet, audio=p*a.audio+(1-p)*b.audio;
+      const delta=quiet-audio;
+      const offer=reverse ? delta < -1e-9 : delta > 1e-9;
+      return {p,quiet,audio,delta,offer,score:offer?audio:quiet};
+    });
+    return {offers,mean:(offers[0].score+offers[1].score)/2};
+  };
+  const basic=signal(base), ideal=signal(rich), actual=failed?basic:signal(rich,flipped);
+  const gross=basic.mean-actual.mean;
+  return {cases,basic,ideal,actual,gross,net:gross-cost,possible:basic.mean-ideal.mean,perfect:basic.mean-signal(1).mean};
+}
+const el=id=>document.getElementById(id);
+const num=n=>(Math.abs(n)<1e-8?0:n).toFixed(1);
+const signed=n=>(n>1e-8?"+":"")+num(n);
+function report(){
+  const q=+el("base").value;
+  if(+el("rich").value<q) el("rich").value=q;
+  el("rich").min=q;
+  const state={base:q/100,rich:+el("rich").value/100,cost:+el("cost").value,load:+el("load").value,effect:+el("effect").value/100,flipped:el("flipped").checked,failed:el("failed").checked};
+  const r=evaluateCase(state);
+  for(const id of ["base","rich","cost","effect","load"])el(id+"V").textContent=el(id).value+(["base","rich","effect"].includes(id)?"%":" pts");
+  el("effectV").textContent=Math.abs(state.effect-2/3)<1e-7?"⅔":num(state.effect*100)+"%";
+  for(const id of ["cost","load"])if(+el(id).value===1)el(id+"V").textContent="1 point";
+  const k=el("reading").selectedIndex, choice=r.actual.offers[k];
+  el("readingMode").textContent=state.failed?"Fallback to the basic record":state.flipped?"Reversed rule · fault injected":"Combined record · simulated";
+  el("answer").textContent=choice.offer?"Offer the chosen sound":"Leave the pause quiet";
+  el("decision").textContent=(state.failed?"Band unavailable. ":"")+"The model gives "+num(choice.quiet)+" tension points for quiet and "+num(choice.audio)+" for sound given this reading. Lower is better."+(state.flipped&&!state.failed?" The faulty rule favours the worse option.":"");
+  el("net").textContent=signed(r.net);
+  el("costNote").textContent="Gross "+signed(r.gross)+"   −   burden "+num(state.cost)+" points";
+  el("recommend").textContent=r.net>1e-8?"The extra record earns its cost here.":"The basic record is enough here.";
+  el("margin").textContent=r.net>2+1e-8?"This clears the illustrative two-point target.":r.perfect-state.cost<=2+1e-8?"Even perfect sensing cannot clear the illustrative two-point target at this cost.":"This misses the illustrative two-point target. A positive gain can still be too small to matter.";
+  el("absolute").textContent=num(r.perfect);
+  el("simple").textContent=num(r.basic.mean);
+  el("new").textContent=num(r.actual.mean);
+  el("ideal").textContent=signed(r.possible);
+  el("switch").textContent=r.actual.offers[0].offer!==r.actual.offers[1].offer?"The two readings favour different choices.":"Both readings lead to the same choice.";
+  r.cases.forEach((c,j)=>{
+    el("sound"+j).textContent=num(c.audio);
+    el("gain"+j).textContent=signed(c.d);
+    el("gain"+j).className=c.d<0?"red":"";
+    el("bar"+j).setAttribute("width",Math.max(0,c.audio*5));
+    el("end"+j).textContent=num(c.audio);
+    el("end"+j).setAttribute("x",148+c.audio*5);
+  });
+  el("explain").textContent=state.failed?"The fallback ignores the extra reading. Its cost has already been incurred.":state.flipped?"A reversed interpretation can turn useful information into harm. A working sensor is only one part of a good decision.":r.perfect<1e-8?"Even perfect identification adds nothing to the basic record here. Either the same choice is best throughout or the basic record already tells us enough.":r.possible<1e-8?"The extra reading does not change the best choice enough to help here.":r.net<=1e-8?"The additional benefit is too small to cover the illustrative burden.":"The simulated gain depends on how often the decision changes and how much better the alternative is on those occasions.";
+}
+if(typeof document!=="undefined"){
+  const presets={start:[60,90,1,12,66.66666666666667],simple:[90,90,1,12,66.66666666666667],same:[60,90,1,0,66.66666666666667],bad:[60,90,1,12,66.66666666666667],weak:[60,65,1,12,66.66666666666667]};
+  function setWorld(name){
+    el("rich").min=50;
+    ["base","rich","cost","load","effect"].forEach((id,i)=>el(id).value=presets[name][i]);
+    el("flipped").checked=name==="bad";el("failed").checked=false;
+    el("reading").selectedIndex=0;
+    report();
+  }
+  document.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>setWorld(b.dataset.mode)));
+  document.querySelectorAll("input,select").forEach(e=>e.addEventListener("input",report));
+  setWorld("start");
+}
+</script></body></html>

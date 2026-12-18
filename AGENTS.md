@@ -42,6 +42,8 @@ The old atlas classifies earlier composition work. New branch membership is trac
 
 The [separate echo proof](proofs/echo/README.md) belongs to the proposed network example. It is outside the existing ledger. Changing its model requires reviewing the physical assumptions separately.
 
+The [IDA research branch](branches/ida/README.md) keeps clinical hypotheses separate from illustrations and [conditional proofs](proofs/ida/README.md). Update branches/ida/questions.json first and use python branches/ida/verify.py --sync to refresh the browser copy. The IDA pages keep their own navigation. The IDA application, StateAtlas and this research simulation have distinct capabilities. Never treat a synthetic score as a medical observation.
+
 ## Checks
 
 For the full maintenance order use [PUBLISH.md](PUBLISH.md). The current website is rendered by site/edition.py, invoked by site/build_programme.py. Rebuild proofs/build_index.py after Lean or ledger changes. Run python site/verify.py for read-only release checks. Rebuilds of dated releases require their own correction record. The following commands are useful separately.

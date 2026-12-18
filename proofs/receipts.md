@@ -1,6 +1,6 @@
 # Lean verification receipts
 
-[Proof directory](README.md) · [How to check the new model](echo/README.md)
+[Proof directory](README.md) · [Check link echo](echo/README.md) · [Check IDA](ida/README.md)
 
 ## Existing libraries · GitHub Actions
 
@@ -33,6 +33,18 @@ One new [Lean source](echo/LinkEcho.lean) contains twelve named declarations. Th
 
 * The source SHA-256 at review was `73fe4ee6c190068c4f9ce8a9c9fd8f2808d1659b0eac4049ca806a4ebfe0eafe` with LF line endings.
 * Replay with `python proofs/build_index.py --check --verify-echo` using the pinned compiler.
-* The [new workflow](../.github/workflows/echo-proof.yml) repeats this check. Its first hosted run is pending.
+* The [standalone workflow](../.github/workflows/echo-proof.yml) repeats this check. [Hosted run history](https://github.com/thantiklermcirony/bounded-observer/actions/workflows/echo-proof.yml) records the status for each revision.
 
 The receipt covers the conditional algebra. Experimental preparation, control and observation remain independent questions.
+
+## IDA · local Lean verification
+
+The [IDA models](ida/README.md) passed local verification with Lean 4.37.0-rc2 on Windows. Each source imports only `Std`. The verifier inspected all 28 named declarations, including two private helpers, with warnings treated as errors. All reported dependencies belong to `propext`, `Classical.choice` and `Quot.sound`.
+
+| File | Public | Private | SHA-256 at review, UTF-8 with LF endings |
+| --- | ---: | ---: | --- |
+| [FollowUp](ida/FollowUp.lean) | 4 | 0 | `b5b1ef0405f7450d6c4a540dd2b37738bc0b87f522322fecd98b1a224271c85a` |
+| [IDAGain](ida/IDAGain.lean) | 11 | 2 | `cc28bdf95c69c87593193ae697c3673ea9c36bc4b5f921fd38e4f31109bae52d` |
+| [ReturnModel](ida/ReturnModel.lean) | 11 | 0 | `f9a2282af5096da9a19a53f37238e5670fc5357095be14f61040c8ad2bdbb6e8` |
+
+Replay with `python proofs/build_index.py --check --verify-ida`. The [workflow](../.github/workflows/echo-proof.yml) runs the same command in a separate step. This receipt covers the local run only. The conditional mathematics makes no finding about a person's health.

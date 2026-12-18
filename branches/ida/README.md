@@ -1,32 +1,43 @@
-# IDA
+# IDA · I Develop Awareness
 
-IDA — I Develop Awareness — investigates which measurements distinguish states that require different interventions, and whether acting on those distinctions improves an independently assessed later outcome.
+[![IDA. A proposed sensing band and a phone asking whether a pause would help.](../../site/media/ida-share.png)](https://thantiklermcirony.github.io/bounded-observer/ida.html)
 
-It is the measurement-and-action branch of The Bounded Observer. Its relation to the foundation is the sufficient-record question: what information changes a future reading or useful action? Physiology and intervention effectiveness require their own measurement bridge and empirical comparison.
+[Try five moments](https://thantiklermcirony.github.io/bounded-observer/ida.html#try) · [Illustrated brief](https://thantiklermcirony.github.io/bounded-observer/ida-brief.pdf) · [Clinical proposal](clinical.md) · [For researchers](replicate.md) · [For machines](questions.json)
 
-## Two current instruments
+**What could a device help you learn to do without it?**
 
-| Instrument | What exists | Scientific status |
-| --- | --- | --- |
-| [IDA Live](../../apps/ida-live/README.md) | Headband/replay acquisition, frozen reference, chosen hyperbolic feature map and research session tools | The map's physiological interpretation and added predictive usefulness remain unvalidated |
-| [StateAtlas](https://github.com/thantiklermcirony/ida-stateatlas) | Synthetic discovery lab, experiment design, physiology-analysis records and R1 engineering baseline | Synthetic matrices are dimensionless; R1 is not fabricated or physically validated; existing analyses do not establish useful added prediction |
+You have read a paragraph six times. A good question might free you from a worry. The same question could break the concentration that solves a problem. The difference matters to you. How much of it could a device ever see?
 
-StateAtlas currently runs no generative model and delivers no human intervention. IDA Live is a separate research application with its own acquisition and session capabilities. Neither instrument derives consciousness from UHL.
+IDA is the measurement and action branch of [The Bounded Observer](../../README.md). The observer has a limited record. Two situations can look identical in that record but respond differently to the same action. The practical test is to find such a pair, name what separates them, and show that acting on the distinction improves something the person values.
 
-## Operational contract
+## Two experiments and a longer ambition
 
-| Item | IDA specification |
-| --- | --- |
-| Record | Signal history, calibration, uncertainty, intervention and outcome logs |
-| Normalizer | The declared frozen reference or assay calibration |
-| Readings | Present features, return dynamics and proposed action-relevant distinctions |
-| Operations | Recorded measurement/session actions and explicitly specified intervention protocols |
-| Retained state | History needed to distinguish independently assessed future outcomes |
-| Composition | Declared feature map and update order; Einstein addition is not automatically a physiological mechanism |
-| Time/resources | Sampling, perturbation, return and diagnostic delays |
-| Bridge | Features must predict an independent outcome and improve action against a strong fixed comparator |
-| Next discriminating task | Matched-present, common-future protocol with independently assessed behavior and held-session evaluation |
+| Question | What would change our minds? | Research files |
+|---|---|---|
+| Should the phone ask whether a pause would help? | Compare with leaving the choice entirely to the wearer. Count broken concentration and unwanted reminders. | [Everyday design](headband.md) · [Six simulated worlds](../../observatory/ida/README.md) |
+| Does a band earn its place? | At equal access to the wearer's own account, compare with a strong phone-only rule. Measure the additional benefit after wear, errors and missing signals. | [Decision maths](decision.md) · [Sensor evidence](evidence.md) |
+| Can someone carry the benefit into a new situation without the prompt? | Test a new task after removing study reminders. Equal benefit from a simple schedule would weaken the case for personal timing. | [Transfer and the biology of recovery](transfer.md) |
+| Can a different time for offering existing support help prevent another depressive episode? | Compare the same offer under three timing rules. Check new episodes, functioning and harms independently, including after the offers stop. Ordinary care continues. | [Clinical study design and a separate stroke question](clinical.md) |
+| Could a finite success prove a permanent cure? | Two futures can agree through any observed date. State the extra assumptions needed to rule one out. | [Conditional Lean proofs](../../proofs/ida/README.md) · [Late event bounds](horizon.md) · [Mathematical problems](replicate.md) |
 
-**[H]** Return dynamics or recovery residues may add useful predictive or intervention information. The loss condition is failure to meet the specified held-out improvement criterion against the fixed comparator. Its experimental protocol must set the threshold before observing the decisive outcomes.
+No IDA result here demonstrates benefit in people, a disease mechanism, diagnostic accuracy or a cure. The first clinical proposal can proceed as a research question even if the headband fails every test. Clinical research requires qualified teams, appropriate review, consent and safety oversight.
 
-[Branch contract](../../docs/branch-contract.md) · [Project map](../../docs/project-structure.md)
+## The biology we want to understand
+
+A single reading tells a thin story. Try recording what became difficult, what opportunities the person had, what they chose and how they returned to the activity. Then ask whether the **next** return becomes easier. If help works only while present, it may be useful assistance. If the improvement transfers and survives withdrawal of extra prompts, we can start testing explanations such as learning, altered expectations or a change in access to care. Biological repair needs independent evidence.
+
+This sequence is a hypothesis. No physical law in the foundation supplies a measurement of worry or a preferred intervention. The [two-speed return model](return.md) is a worked example of why even two exact readings may leave the next reading uncertain. [Try sound or quiet](https://thantiklermcirony.github.io/bounded-observer/ida-return.html) or inspect its [separate study proposal](sound-study.md).
+
+## Which instrument is which?
+
+- **[The virtual headband](https://thantiklermcirony.github.io/bounded-observer/ida.html)** runs on fictional inputs. No sensor, personal data submission, stimulation or medical advice. In one simulated world a band beats a phone while both lose to self-led choice.
+- **[IDA Live](../../apps/ida-live/README.md)** is earlier acquisition, replay and experimental software. It has a frozen individual reference and a chosen hyperbolic map. Read the [scoring audit](../../observatory/ida/Instrument-audit.md) before interpreting a ranking. A software check cannot validate a physiological meaning.
+- **[StateAtlas](https://github.com/thantiklermcirony/ida-stateatlas)** is the separate discovery workbench. Its synthetic matrices are dimensionless. Its R1 hardware proposal has no physical validation. See [earlier evidence, including negative results](../../observatory/ida/Earlier-evidence.md).
+
+## Research contract
+
+Keep a time-stamped record of available context, choices, opportunity, signal quality and outcomes. Freeze calibration and the order of transformations using past observations alone. Record how long each action takes, who bears the cost, what happens when a reading is missing and when an outcome becomes available. Preserve enough history to compare matched present states under the same future options. Test against a strong ordinary record in unseen people and later sessions. Keep failed comparisons public.
+
+[Branch contract](../../docs/branch-contract.md) · [Project map](../../docs/project-structure.md) · [Previous branch record](https://github.com/thantiklermcirony/bounded-observer/blob/1c350795c422bc8b0420c412655bf721eb0c04a5/branches/ida/README.md) · [Edition record](releases/2026-12-18.json)
+
+Daniel John Murray · 18 December 2026 · Prepared with AI assistance. This is a research proposal open to independent criticism. Branch question identifiers are separate from the project's selected claims ledger.

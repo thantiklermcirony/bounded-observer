@@ -17,7 +17,7 @@ for file in sorted(site.rglob('*')):
         output=dest/path
         output.parent.mkdir(exist_ok=True,parents=True)
         shutil.copyfile(file,output)
-for name in ('index.html','intro.pdf','llms.txt','llms-full.txt','echo.html','claims.html','proofs.html','media/share.png','media/return.svg','labs.html','search.js','sitemap.xml'):
+for name in ('index.html','intro.pdf','llms.txt','llms-full.txt','echo.html','claims.html','proofs.html','media/share.png','media/return.svg','ida.html','ida-brief.pdf','ida-return.html','ida-research.json','labs.html','search.js','sitemap.xml'):
     assert (dest/name).is_file(),name
 # Recheck the actual export. This catches an asset that exists in the source tree but was left out of the payload.
 import check_links

@@ -2,7 +2,7 @@
 import html
 import re
 PROGRAMME = [("project.html","The idea"),("labs.html","Observatory"),("proofs.html","Proofs"),("claims.html","Evidence"),("papers.html","Reading")]
-BY_HAND = ["inside.html","library.html","ida.html","radiation.html","contribute.html","nobody-outside.html"]
+BY_HAND = ["inside.html","library.html","radiation.html","contribute.html","nobody-outside.html"]
 PLACE = re.compile(r'(?:<button class="nav-open"[^>]*>[^<]*</button>\s*)?'
                    r'<nav\b[^>]*\baria-label="Primary"[^>]*>.*?</nav>', re.S)
 

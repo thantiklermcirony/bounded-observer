@@ -1,10 +1,10 @@
 # Lean proof directory
 
-**76 source files · 1,824 public theorems and lemmas · 1 private helper**
+**79 source files · 1,850 public theorems and lemmas · 3 private helpers**
 
 Find a precise statement, see which programme claims cite it, and identify the workflow that checks it. Every declaration link opens its first line. Read the premises in the source before using the result.
 
-[Verification receipts](receipts.md) · [Claims and their theorems](claims.md) · [Machine-readable directory](index.json) · [Link echo model](echo/README.md) · [Corrections](../papers/from-inside-2026-12-17/CORRECTIONS.md)
+[Verification receipts](receipts.md) · [Claims and their theorems](claims.md) · [Machine-readable directory](index.json) · [Link echo model](echo/README.md) · [IDA models](ida/README.md) · [Corrections](../papers/from-inside-2026-12-17/CORRECTIONS.md)
 
 ## Choose a question
 
@@ -20,6 +20,10 @@ Find a precise statement, see which programme claims cite it, and identify the w
 | Can the gravity agreement also fail within the law? | [`the_law_does_not_decide`](../papers/from-inside-2026-12-17/formal/FromInside/FromTheLaw.lean#L1466) |
 | Which extra premise lets us count links? | [`counting_links`](../papers/from-inside-2026-12-17/formal/FromInside/FromTheLaw.lean#L954) |
 | In the proposed model, how do record swaps change the overlap? | [`product_law`](../proofs/echo/LinkEcho.lean#L83) |
+| When can an extra observation improve a decision? | [`grouped_gain_pos_iff`](../proofs/ida/IDAGain.lean#L84) |
+| What does the two-rate model predict about the effect of an action? | [`elimination`](../proofs/ida/ReturnModel.lean#L61) |
+| How far apart can two groups be after incomplete follow-up? | [`sharp_difference_bounds`](../proofs/ida/FollowUp.lean#L108) |
+| Can finite follow-up establish that an advantage lasts indefinitely? | [`finite_follow_up_cannot_decide`](../proofs/ida/FollowUp.lean#L40) |
 
 ## Source libraries
 
@@ -30,8 +34,9 @@ Find a precise statement, see which programme claims cite it, and identify the w
 | [From inside](from-inside.md) | 23 | 682 | 0 | [Workflow](../.github/workflows/from-inside.yml) |
 | [Living map extractor](living-map.md) | 1 | 0 | 0 | Analysis only |
 | [Proposed link echo extension](echo.md) | 1 | 12 | 0 | [Workflow](../.github/workflows/echo-proof.yml) |
+| [IDA decision and return models](ida.md) | 3 | 26 | 2 | [Workflow](../.github/workflows/echo-proof.yml) |
 
-The [programme ledger](../docs/claims.md) has 107 claims. Of these, 51 refer explicitly to 163 distinct declarations. [The crosswalk](claims.md) retains the difference between full and partial coverage. Uncited lemmas can still support a cited result. The proposed link echo model has its own check and no new ledger entry.
+The [programme ledger](../docs/claims.md) has 107 claims. Of these, 51 refer explicitly to 163 distinct declarations. [The crosswalk](claims.md) retains the difference between full and partial coverage. Uncited lemmas can still support a cited result. Link echo and IDA have separate checks outside the ledger.
 
 ## Find a name or topic
 
@@ -40,10 +45,11 @@ Search by a name fragment, module, claim identifier or words from a source comme
 ```sh
 python proofs/build_index.py --find gravity
 python proofs/build_index.py --find inside-far
+python proofs/build_index.py --find IDAFollowUp
 python proofs/build_index.py --check
 ```
 
-Use `python proofs/build_index.py` to regenerate this directory after a source change. The read-only check compares the generated Markdown and JSON, resolves ledger references and checks public names against the existing print lists. Running it alone does not compile Lean. For the new standalone model, use `python proofs/build_index.py --check --verify-echo` with the [specified toolchain](echo/README.md).
+Use `python proofs/build_index.py` to regenerate this directory after a source change. The read-only check compares the generated Markdown and JSON, resolves ledger references and checks public names against the existing print lists. To also compile the standalone [link echo](echo/README.md) and [IDA](ida/README.md) models using the pinned Lean toolchain, run `python proofs/build_index.py --check --verify-echo --verify-ida`.
 
 ## Reading the index
 

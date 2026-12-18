@@ -4,6 +4,7 @@
     python proofs/build_index.py                 # refresh generated files
     python proofs/build_index.py --check         # read only
     python proofs/build_index.py --check --verify-echo
+    python proofs/build_index.py --check --verify-ida
     python proofs/build_index.py --find 'clock'
 """
 import argparse
@@ -21,7 +22,10 @@ from urllib.parse import quote
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 BLOB = "https://github.com/thantiklermcirony/bounded-observer/blob/main/"
-ECHO = "proofs/echo/LinkEcho.lean"
+STANDALONE = {
+    "echo": ("proofs/echo/LinkEcho.lean",),
+    "ida": ("proofs/ida/FollowUp.lean", "proofs/ida/IDAGain.lean", "proofs/ida/ReturnModel.lean"),
+}
 PIN = "leanprover/lean4:v4.37.0-rc2"
 LIBS = [
     ("formal", "Composition and rescue windows", "formal", "lean",
@@ -34,6 +38,8 @@ LIBS = [
      "An analysis command reads the compiled environment. It is outside the theorem audits."),
     ("echo", "Proposed link echo extension", "proofs/echo", "echo-proof",
      "A separate Lean Std model. The workflow checks the file and audits all its named results. Physical use remains open."),
+    ("ida", "IDA decision and return models", "proofs/ida", "echo-proof",
+     "Three independent Lean Std files cover two choices, a proposed return model and finite follow-up. The results depend on the stated assumptions. Benefit to people remains an empirical question."),
 ]
 LIBRARIES = [dict(id=i,title=t,root=d,workflow=f".github/workflows/{w}.yml" if w else "",scope=s)
              for i,t,d,w,s in LIBS]
@@ -62,6 +68,30 @@ EXPLANATIONS = {
     "mean_at_one": "The coefficient at one is the weighted active crossing count.",
     "independent_law": "Solve the recurrence for independently activated crossings.",
     "six_four_difference": "Compare the returns from six and four possible crossings under common loading.",
+    "splitMass": "Relate the signed and absolute totals to the two nonnegative masses.",
+    "gain_eq_min": "The best extra information is worth the smaller of the two opposing masses.",
+    "gain_nonneg": "A free distinction can always be ignored.",
+    "gain_absolute": "Twice the gain equals total absolute advantage less the absolute net advantage.",
+    "exists_in_cons": "Separate a witness in a list into its first entry or the rest.",
+    "gain_pos_iff": "Some strict preference for each option is necessary and sufficient for positive gain.",
+    "gain_after_cost": "Both opposing masses must exceed the observation cost for a net gain.",
+    "grouped_gain_pos_iff": "Opposing preferences must occur within at least one baseline group.",
+    "best_fixed": "Taking the greater aggregate score finds the better constant rule.",
+    "oracle_score": "A rule using the true sign achieves the best subgroup score.",
+    "regret": "The lost score equals the sum of absolute advantages at wrong choices.",
+    "policy_improves_iff": "A fitted rule wins when the gain covers mistakes and observation cost with room to spare.",
+    "disagreement_le_error": "For a sign rule, the total absolute estimation error bounds regret.",
+    "clear_previous": "Clear the denominators in the previous reading for positive rates.",
+    "inversion_cleared": "Relate each component to the two readings without dividing by the rate gap.",
+    "inversion": "Known positive ordered rates let two exact readings determine both components.",
+    "forecast": "Compute the next quiet value from the current and previous readings.",
+    "admissible": "Nonnegative components constrain the present to an interval set by the previous reading.",
+    "elimination_cleared": "Remove the slow component from the effect equation without dividing by the rate gap.",
+    "elimination": "For ordered rates the current value and quiet forecast fix the modelled effect.",
+    "history_contrast": "At a matched present, the prior readings constrain the effect difference.",
+    "unknown_rates": "With unknown rates, two positive decompositions predict different quiet futures.",
+    "equal_rates": "At equal rates, identical readings and forecasts can hide opposite effects.",
+    "two_rows": "Reproduce both invented numerical examples in exact rational arithmetic.",
 }
 
 
@@ -151,15 +181,15 @@ def scan(path, lib):
         elif m:=DECL.match(line):
             name = ".".join(stack+[m["name"]])
             short = name.rsplit(".",1)[-1]
-            summary = EXPLANATIONS.get(short,"") if ident=="echo" else pending
+            summary = EXPLANATIONS.get(short,pending) if ident in STANDALONE else pending
             results.append(dict(name=name,short=short,kind=m["kind"],private="private" in m["mods"],
                                 library=ident,module=module,path=path,line=n,
                                 url=BLOB+quote(path)+"#L"+str(n),summary=summary,claims=[]))
         if not line.lstrip().startswith(("@[","include ","omit ","set_option ","open ")):
             pending = ""
-    if ident=="echo":
-        need(path==ECHO and imports==["Std"],"The isolated echo proof must import only Std.")
-        need(not BANNED.search(text),"The echo proof contains a disallowed proof command.")
+    if ident in STANDALONE:
+        need(imports==["Std"],f"{path} must import only Std.")
+        need(not BANNED.search(text),f"{path} contains a disallowed proof command.")
     source = dict(path=path,library=ident,module=module,role=role,title=title,imports=imports,
                   sha256=hashlib.sha256(raw.encode()).hexdigest(),lines=len(raw.splitlines()),
                   theorems=len(results),url=BLOB+quote(path))
@@ -184,7 +214,10 @@ def build():
                 reports[ident].extend(printed)
     lookup = {r["name"]:r for r in results}
     need(len(lookup)==len(results),"Duplicate declaration names require source disambiguation.")
-    for ident in ("formal","one-law","from-inside"):
+    for ident, expected in STANDALONE.items():
+        actual = tuple(f["path"] for f in sources if f["library"]==ident)
+        need(actual==expected,f"Expected standalone files {expected}, found {actual}")
+    for ident in ("formal","one-law","from-inside","ida"):
         actual = {r["name"] for r in results if r["library"]==ident and not r["private"]}
         target = set(reports[ident])
         need(actual==target and len(target)==len(reports[ident]),
@@ -226,11 +259,11 @@ def landing(d):
     private = sum(t["private"] for t in rows)
     covered = sum(bool(t["claims"]) for t in rows)
     lines = ["# Lean proof directory","",
-        f"**{len(d['files'])} source files · {len(rows)-private:,} public theorems and lemmas · {private} private helper**","",
+        f"**{len(d['files'])} source files · {len(rows)-private:,} public theorems and lemmas · {private} private helpers**","",
         "Find a precise statement, see which programme claims cite it, and identify the workflow that checks it. "
         "Every declaration link opens its first line. Read the premises in the source before using the result.","",
         "[Verification receipts](receipts.md) · [Claims and their theorems](claims.md) · [Machine-readable directory](index.json) · "
-        "[Link echo model](echo/README.md) · [Corrections](../papers/from-inside-2026-12-17/CORRECTIONS.md)","",
+        "[Link echo model](echo/README.md) · [IDA models](ida/README.md) · [Corrections](../papers/from-inside-2026-12-17/CORRECTIONS.md)","",
         "## Choose a question","",
         "| Question | Open the declaration |","| --- | --- |"]
     for q,name in [
@@ -243,7 +276,11 @@ def landing(d):
         ("What is equivalent to the gravity equation here?", "InsideKernel.FromTheLaw.gravity_in_a_lawful_web"),
         ("Can the gravity agreement also fail within the law?", "InsideKernel.FromTheLaw.the_law_does_not_decide"),
         ("Which extra premise lets us count links?", "InsideKernel.FromTheLaw.counting_links"),
-        ("In the proposed model, how do record swaps change the overlap?", "LinkEcho.product_law")]:
+        ("In the proposed model, how do record swaps change the overlap?", "LinkEcho.product_law"),
+        ("When can an extra observation improve a decision?", "IDAGain.grouped_gain_pos_iff"),
+        ("What does the two-rate model predict about the effect of an action?", "ReturnModel.elimination"),
+        ("How far apart can two groups be after incomplete follow-up?", "IDAFollowUp.sharp_difference_bounds"),
+        ("Can finite follow-up establish that an advantage lasts indefinitely?", "IDAFollowUp.finite_follow_up_cannot_decide")]:
         lines.append(f"| {q} | {loc(names[name],True)} |")
     lines += ["","## Source libraries","","| Directory | Files | Public | Private | Check |",
               "| --- | ---: | ---: | ---: | --- |"]
@@ -256,16 +293,17 @@ def landing(d):
         lines.append(f"| [{lib['title']}]({nav(lib)}) | {nf} | {len(subset)-priv} | {priv} | {job} |")
     lines += ["",f"The [programme ledger](../docs/claims.md) has {d['ledger_total']} claims. Of these, {len(d['claims'])} refer explicitly "
               f"to {covered} distinct declarations. [The crosswalk](claims.md) retains the difference between full and partial coverage. "
-              "Uncited lemmas can still support a cited result. The proposed link echo model has its own check and no new ledger entry.",
+              "Uncited lemmas can still support a cited result. Link echo and IDA have separate checks outside the ledger.",
               "","## Find a name or topic","","Search by a name fragment, module, claim identifier or words from a source comment. "
               "These commands run from the repository root with Python 3.10 or later and no extra packages.","",
               "```sh","python proofs/build_index.py --find gravity",
               "python proofs/build_index.py --find inside-far",
+              "python proofs/build_index.py --find IDAFollowUp",
               "python proofs/build_index.py --check","```","",
               "Use `python proofs/build_index.py` to regenerate this directory after a source change. "
               "The read-only check compares the generated Markdown and JSON, resolves ledger references and checks public names against "
-              "the existing print lists. Running it alone does not compile Lean. For the new standalone model, use "
-              "`python proofs/build_index.py --check --verify-echo` with the [specified toolchain](echo/README.md).","",
+              "the existing print lists. To also compile the standalone [link echo](echo/README.md) and [IDA](ida/README.md) "
+              "models using the pinned Lean toolchain, run `python proofs/build_index.py --check --verify-echo --verify-ida`.","",
               "## Reading the index","",
               "Each entry in `theorems` links by `path` and `library` to `files` and `libraries`. "
               "Join `theorems[].claims` to `claims[].id`. File hashes use UTF-8 with line endings normalized to LF. "
@@ -294,8 +332,8 @@ def page(d,lib):
         top.extend(["[Paper](../papers/one-law-2026-12-17/THE_ONE_LAW.md) · [Subsequent corrections](../papers/from-inside-2026-12-17/CORRECTIONS.md)",""])
     if lib["id"]=="from-inside":
         top.extend(["[The forest](../papers/from-inside-2026-12-17/THE_FOREST.md) · [Open questions](../papers/from-inside-2026-12-17/WHAT_IS_LEFT.md)",""])
-    if lib["id"]=="echo":
-        top.extend(["[Model, assumptions and replay instructions](echo/README.md)",""])
+    if lib["id"] in STANDALONE:
+        top.extend([f"[Model, assumptions and replay instructions]({lib['id']}/README.md)",""])
     top += ["| Module | Purpose | Named results |","| --- | --- | ---: |"]
     body = []
     for f in files:
@@ -305,7 +343,7 @@ def page(d,lib):
         if not items[path]:
             body.append("This source has no named theorem or lemma declarations.")
             continue
-        body += ["| Declaration | "+("Guide" if lib["id"]=="echo" else "Source comment excerpt")+" | Ledger |",
+        body += ["| Declaration | "+("Guide" if lib["id"] in STANDALONE else "Source comment excerpt")+" | Ledger |",
                  "| --- | --- | --- |"]
         for t in items[path]:
             cited = " · ".join(f"[{cid}](claims.md#{cid})" for cid in t["claims"])
@@ -333,8 +371,8 @@ def crosswalk(d):
     return "\n".join(lines)
 
 
-def verify_echo(d):
-    """Check the actual file with additional read-only reports for all helper lemmas."""
+def verify_standalone(d, libraries):
+    """Replay each independent file with extra axiom reports in memory."""
     exe = os.environ.get("LEAN_BIN","lean")
     env = {**os.environ,"ELAN_TOOLCHAIN":PIN}
     def run(args,src=None):
@@ -344,17 +382,29 @@ def verify_echo(d):
         return out.stdout
     version = run(["--version"])
     need("version "+PIN.split(":v")[1]+"," in version,"Unexpected Lean version: "+version)
-    expected = {r["name"] for r in d["theorems"] if r["library"]=="echo"}
-    src = (ROOT/ECHO).read_text(encoding="utf-8")+"\n"
-    src += "".join("#print axioms "+name+"\n" for name in sorted(expected))
-    log = run(["-DwarningAsError=true","--stdin"],src)
+    print(version.strip())
+    for library in libraries:
+        for path in STANDALONE[library]:
+            expected = {r["name"]:r["private"] for r in d["theorems"] if r["path"]==path}
+            src = (ROOT/path).read_text(encoding="utf-8")+"\n"
+            src += "".join("#print axioms "+name+"\n" for name in sorted(expected))
+            log = run(["-DwarningAsError=true","--stdin"],src)
+            check_axioms(path, expected, log)
+
+
+def check_axioms(path, expected, log):
+    """Match private Lean names from stdin back to the same file's source names."""
     found = set()
     for name,listed in re.findall(r"'([^'\s]+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)",log):
+        private = re.fullmatch(r"_private\._stdin\.\d+\.(.+)", name)
+        if private:
+            name = private[1]
+        need(expected.get(name) == bool(private), f"{path} unexpected axiom report or visibility for {name}")
         unknown = {a.strip() for a in listed.split(",") if a.strip()} - {"propext","Classical.choice","Quot.sound"}
         need(not unknown,f"Unexpected axioms for {name}: {sorted(unknown)}")
         found.add(name)
-    need(bool(expected) and found==expected,"Axiom report mismatch: "+str(sorted(found ^ expected)))
-    print(f"{version.strip()}\nVerified all {len(expected)} LinkEcho declarations with standard axioms.")
+    need(bool(expected) and found==set(expected),f"{path} axiom report mismatch: {sorted(found ^ set(expected))}")
+    print(f"Verified {path} ({len(found)} declarations, {sum(expected.values())} private) with standard axioms.")
 
 
 def main():
@@ -362,7 +412,11 @@ def main():
     parser.add_argument("--check",action="store_true",help="Compare with disk and write nothing.")
     parser.add_argument("--find",metavar="TEXT",help="Search source names, topics and claim IDs without writing.")
     parser.add_argument("--verify-echo",action="store_true",help="Run the pinned Lean toolchain on the echo model.")
+    parser.add_argument("--verify-ida",action="store_true",help="Run the pinned Lean toolchain on all three IDA files.")
     args = parser.parse_args()
+    verify = [key for key in STANDALONE if getattr(args,"verify_"+key)]
+    if args.find is not None and (args.check or verify):
+        parser.error("Run --find separately from validation.")
     d = build()
     if args.find is not None:
         key = args.find.casefold()
@@ -383,15 +437,15 @@ def main():
     stale = []
     for filename,text in out.items():
         path = HERE/filename
-        if args.check or args.verify_echo:
+        if args.check or verify:
             if not path.is_file() or path.read_text(encoding="utf-8")!=text:
                 stale.append(filename)
         else:
             path.write_text(text,encoding="utf-8",newline="\n")
     need(not stale,"Stale directory: "+", ".join(stale)+". Run python proofs/build_index.py")
     print(f"{len(d['files'])} Lean files, {len(d['theorems'])} named declarations, {len(d['claims'])} linked claims.")
-    if args.verify_echo:
-        verify_echo(d)
+    if verify:
+        verify_standalone(d,verify)
     return 0
 
 
