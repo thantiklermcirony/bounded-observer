@@ -38,16 +38,16 @@ def forest():
     b += line(60, 700, 1140, 700, LINE, 4)
     b += path("M600 700C596 610 606 540 600 470", "#6b4a2f", 34)
     for d in ("M600 700C560 728 500 736 430 742", "M600 700C640 728 700 736 770 742", "M600 700C598 730 600 750 600 768"): b += path(d, "#6b4a2f", 12)
-    b += text(600, 806, "Go out.  Come back.  Compare.", 26, weight=700, family="serif") + text(600, 836, "All that anyone inside can do", 18, DIM)
+    b += text(600, 806, "Go out.  Come back.  Compare.", 26, weight=700, family="serif") + text(600, 836, "Bodies and gravity still need a common model.", 18, DIM)
     b += text(652, 590, "The One Law", 24, weight=700, anchor="start") + text(652, 618, "Nothing is ever less than nothing,\nhowever many alike travellers go.", 17, DIM, anchor="start")
-    leaves = [(166, 520, "Quantum theory", "finite rooms, exactly", 0), (166, 385, "Chance", "one rule, and no other", 0), (215, 250, "An arrow and a clock", "for a part, none for the whole", 0), (430, 160, "You, between two edges", "a moment and a life", 1),
-              (770, 160, "Near, far, before, after", "read from who disturbs whom", 1), (985, 250, "Own time, and Einstein's rule", "nearly, for slow waves", 1), (1034, 385, "Bodies, and a pull from afar", "two that hold are one again", 1), (1034, 520, "Gravity", "echoes count links, to first order", 2)]
+    leaves = [(166, 520, "Quantum theory", "finite rooms, exactly", 0), (166, 385, "Chance", "given a pure record and rules", 0), (215, 250, "An arrow and a clock", "the modular clock of a part", 0), (430, 160, "You, between two edges", "a moment and a life", 1),
+              (770, 160, "Near, far, before, after", "given ordered meetings", 1), (985, 250, "Own time, and Einstein's rule", "nearly, for slow waves", 1), (1034, 385, "Bodies, and a pull from afar", "a bound pair in an even row", 1), (1034, 520, "Gravity", "echoes count links, to first order", 2)]
     col = (LEAF, YOU, ME)
     for x, y, a, c, k in leaves:
         sx = 600 + (-12 if x < 600 else 12); b += path(f"M{sx} {500 if abs(x - 600) > 300 else 480}C{(sx + x) / 2} {470 if y > 300 else 400} {(sx + 2 * x) / 3} {y + 30} {x} {y}", "#8a6a4c", 7)
     for x, y, a, c, k in leaves: b += f'<ellipse cx="{x}" cy="{y}" rx="148" ry="46" fill="{PAPER}" stroke="{col[k]}" stroke-width="4"/>' + text(x, y - 3, a, 19, weight=700) + text(x, y + 21, c, 15, DIM)
-    for k, px, s in ((0, 120, "follows from the law"), (1, 340, "follows, once a web of meetings and one light are put in"), (2, 830, "needs one more bet about nature")): b += circle(px, 885, 8, col[k], col[k], 1) + text(px + 16, 891, s, 16, DIM, anchor="start")
-    save("the_forest", 1200, 920, "A tree. Its roots: go out, come back, compare. Its trunk: the One Law. Its branches: quantum theory, chance, an arrow and a clock, you between two edges, near and far, own time, bodies, and gravity.", b)
+    for k, px, s in ((0, 120, "law and local premises"), (1, 340, "given a web and its rules of interaction"), (2, 830, "needs a separate bet about nature")): b += circle(px, 885, 8, col[k], col[k], 1) + text(px + 16, 891, s, 16, DIM, anchor="start")
+    save("the_forest", 1200, 920, "A tree. Its roots: go out, come back, compare. Its trunk: the One Law. Its branches: quantum theory, chance, an arrow and a clock, you between two edges, near and far, own time, bodies and gravity. A common model for bodies and gravity is still open.", b)
 
 
 def poster():
@@ -88,19 +88,19 @@ def table():
 
 def museum():
     b = text(600, 50, "Please do not touch the universe", 34, weight=700, family="serif")
-    b += text(300, 100, "As drawn", 22, RED, weight=700) + text(900, 100, "As it is", 22, LEAF, weight=700) + line(600, 80, 600, 500, LINE, 3)
+    b += text(300, 100, "As drawn", 22, RED, weight=700) + text(900, 100, "In a unitary meeting", 22, LEAF, weight=700) + line(600, 80, 600, 500, LINE, 3)
     b += box(90, 180, 220, 230, "none", "#7aa7c7", 4) + circle(200, 300, 46, "#dbe7f1", YOU, 3) + text(200, 440, "a thing, undisturbed", 17, DIM) + person(440, 412, 1.2, INK) + line(330, 330, 400, 330, DIM, 2, "5 7") + text(440, 440, "someone, unmoved", 17, DIM)
-    b += circle(760, 300, 46, "#dbe7f1", YOU, 3) + person(1000, 412, 1.2, ME, "point") + path("M960 290C910 250 860 250 812 284", ME, 5) + path("M826 268L812 284L832 290", ME, 5) + path("M812 322C860 356 910 356 958 322", YOU, 5) + path("M944 340L958 322L938 316", YOU, 5) + text(885, 238, "as strongly", 17, ME, weight=600) + text(885, 386, "as this", 17, YOU, weight=600) + text(885, 440, "both are changed, by just as much", 17, DIM)
-    b += text(600, 540, "To look is to touch, and to touch is to be touched, all questions counted.", 21, weight=600) + text(600, 572, "as_you_on_me_so_I_on_you, for whatever can happen between any two", 17, DIM)
-    save("do_not_touch", 1200, 600, "Left, as drawn: a thing behind glass and someone looking on, neither changed. Right, as it is: each changes the other, and just as strongly.", b)
+    b += circle(760, 300, 46, "#dbe7f1", YOU, 3) + person(1000, 412, 1.2, ME, "point") + path("M960 290C910 250 860 250 812 284", ME, 5) + path("M826 268L812 284L832 290", ME, 5) + path("M812 322C860 356 910 356 958 322", YOU, 5) + path("M944 340L958 322L938 316", YOU, 5) + text(885, 238, "as strongly", 17, ME, weight=600) + text(885, 386, "as this", 17, YOU, weight=600) + text(885, 440, "equal total influence", 17, DIM)
+    b += text(600, 540, "The totals agree across all questions. A single pair of questions can differ.", 21, weight=600) + text(600, 572, "as_you_on_me_so_I_on_you", 17, DIM)
+    save("do_not_touch", 1200, 600, "On the left, an idealised look behind glass. On the right, a unitary interaction has equal total influence in the two directions, summed over all questions.", b)
 
 
 def point():
     b = text(600, 50, "“A point is that which has no part.”  Very well. Be one.", 32, weight=700, family="serif")
     for i, (r, s) in enumerate(((95, "You"), (58, "You, trying"), (30, "You, trying hard"), (12, "You, out of notes"))): x = 160 + i * 235; b += circle(x, 230, r, "#f0dcc8", ME, 4) + text(x, 370, s, 19, weight=600) + text(x, 396, ("room for a few notes", "room for more notes", "room for very many notes", "room for a great many notes")[i], 15, DIM)
-    b += text(1100, 244, "·", 60, RED, weight=700) + text(1100, 370, "A point", 19, RED, weight=600) + text(1100, 396, "room for endless notes.\nOut of stock", 15, DIM)
-    b += text(600, 476, "Here is as large as your shortest note is long. With finite room, it never shrinks to nothing.", 21, weight=600) + text(600, 508, "to_be_a_point_takes_endless_room", 17, DIM)
-    save("be_a_point", 1200, 536, "Four circles that shrink as the room for notes grows, and a point that would need endless room. With finite room, here is never a point.", b)
+    b += text(1100, 244, "·", 60, RED, weight=700) + text(1100, 370, "Always a point", 19, RED, weight=600) + text(1100, 396, "room for endless notes.\nOut of stock", 15, DIM)
+    b += text(600, 476, "With finitely many notes kept in order, at least one lasts a while.", 21, weight=600) + text(600, 508, "to_be_a_point_takes_endless_room", 17, DIM)
+    save("be_a_point", 1200, 536, "Four circles shrink as the room for notes grows. A point at every moment would require infinitely many notes.", b)
 
 
 def facts():
@@ -120,9 +120,9 @@ def you():
     b += circle(600, 380, 285, "#eef2f6", YOU, 4) + circle(600, 380, 74, "#f0dcc8", ME, 4) + person(600, 424, 0.8, INK, "shrug", "smile")
     b += text(600, 492, "the near edge", 18, ME, weight=700) + text(600, 515, "what I cannot tell from myself\nwhile one note lasts", 15, DIM) + text(600, 136, "the far edge", 18, YOU, weight=700) + text(600, 159, "what I shall not hear of\nwhile my life lasts", 15, DIM)
     b += path("M682 340A110 110 0 0 1 682 420", LEAF, 4) + path("M780 300A200 200 0 0 1 780 460", LEAF, 4) + text(420, 376, "all that you\never find out", 17, LEAF, anchor="middle", weight=600)
-    b += text(150, 330, "Your moment is\nnever nothing.", 18, anchor="middle", weight=600) + text(150, 388, "some_note_lasts", 14, DIM) + text(1050, 330, "One edge within the other:\na loop that comes home.", 18, anchor="middle", weight=600) + text(1050, 388, "a_loop_iff_one_within_the_other", 14, DIM)
-    b += text(600, 712, "In the middle of your own sky. Nobody is in the middle of them all.", 21, weight=600)
-    save("where_you_are", 1200, 745, "You stand between two edges: the near edge, what you cannot tell from yourself while one note lasts, and the far edge, what you will not hear of while your life lasts.", b)
+    b += text(150, 330, "Some ordered note\nlasts a while.", 18, anchor="middle", weight=600) + text(150, 388, "some_note_lasts", 14, DIM) + text(1050, 330, "One edge within the other:\na loop that comes home.", 18, anchor="middle", weight=600) + text(1050, 388, "a_loop_iff_one_within_the_other", 14, DIM)
+    b += text(600, 712, "An inner edge exists if all ordered notes have a common span limit below half a life.", 21, weight=600)
+    save("where_you_are", 1200, 745, "One ordered note lasts a while. A common span limit below half a life guarantees a moment strictly inside that life.", b)
 
 
 if __name__ == "__main__":

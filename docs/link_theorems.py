@@ -1,12 +1,13 @@
-"""Keep the links of the dictionary and of the questions page right.
+"""Check links in the dictionary, questions and assumptions.
 
-Both pages point at lines of the Lean libraries and at sections of the papers. When a library or a
+These pages point at lines of the Lean libraries and at sections of the papers. When a library or a
 paper changes, lines move. From any folder:
 
     python docs/link_theorems.py            point every link at the line where its name stands now
     python docs/link_theorems.py --check    change nothing, and fail if a link is out of date
 
-A link to a Lean file has the name of a declaration as its text: [`start_is_free`](../.../Law.lean#L230).
+A declaration link uses its name, as in [`start_is_free`](../.../Law.lean#L230).
+An unanchored link labelled with the file name or module name points to the file itself.
 If the name has moved to another file of the same library, the link follows it. A link to a numbered
 section finds that section again by its number. Whatever cannot be found is listed, and the script fails.
 Other pages can be named as arguments. It uses the standard library only.
@@ -22,7 +23,7 @@ import unicodedata
 
 DOCS = Path(__file__).resolve().parent
 ROOT = DOCS.parent
-PAGES = [DOCS / "dictionary.md", DOCS / "faq.md"]
+PAGES = [DOCS / "dictionary.md", DOCS / "faq.md", DOCS / "assumptions.md"]
 
 LINK = re.compile(r"(!?\[[^\]]*\])\(([^\s()]+)\)")
 DECLARATION = re.compile(
@@ -103,7 +104,8 @@ def follow(page, text, link):
     if not path.is_relative_to(ROOT):
         return None, f"{link} leads out of the repository"
     name = re.fullmatch(r"\[`([^`]+)`\]", text)
-    if name and path.suffix == ".lean":
+    module_link = name and not anchor and name.group(1) in (path.name, path.stem)
+    if name and path.suffix == ".lean" and not module_link:
         return theorem(page, name.group(1), target, path, anchor)
     if not path.exists():
         return None, f"{link} does not exist"
@@ -121,7 +123,7 @@ def follow(page, text, link):
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--check", action="store_true", help="change nothing, and fail if a link is out of date")
-    parser.add_argument("pages", nargs="*", type=Path, help="pages to look at (default: the dictionary and the questions)")
+    parser.add_argument("pages", nargs="*", type=Path, help="defaults to the dictionary, questions and assumptions")
     options = parser.parse_args()
     failed = False
     for page in [p.resolve() for p in options.pages] or PAGES:

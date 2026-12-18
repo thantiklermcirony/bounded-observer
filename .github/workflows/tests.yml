@@ -18,7 +18,9 @@ jobs:
       - name: Generated programme pages agree with their sources
         run: |
           python site/build_programme.py
-          git diff --exit-code site/index.html site/project.html site/papers.html site/labs.html site/inside.html site/library.html site/ida.html site/radiation.html site/contribute.html site/nobody-outside.html site/pictures/index.html
+          git diff --exit-code -- site
+          python site/verify.py
+          python site/export.py "$RUNNER_TEMP/observer-pages"
 
   toolkit:
     runs-on: ubuntu-latest
@@ -39,6 +41,7 @@ jobs:
       - name: The browser maths, against the same identities
         run: |
           node site/bo.test.mjs
+          node --test site/search.test.mjs
           node --test site/inside-core.test.mjs
           node --test site/valley-world.test.mjs
           node --test site/radiation-model.test.mjs

@@ -33,9 +33,15 @@ jobs:
         run: python registry/validate_programme.py
       - name: Check the dated research inventory
         run: python registry/legacy/validate_inventory.py
+      - name: Validate current pages, proof links and published scope
+        run: |
+          python site/verify.py
+          git diff --exit-code -- site
+          python site/export.py "$RUNNER_TEMP/observer-pages"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
-        with: { path: site }
+        with:
+          path: ${{ runner.temp }}/observer-pages
 
   # A job of its own. In one job with the build, the deployment asked for the package within a second of
   # its upload, and twice GitHub did not list it yet (17 December 2026).

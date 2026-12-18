@@ -28,7 +28,7 @@ Each stands on those above it.
 | [`Mirrors`](FromInside/Mirrors.lean) | 19 | A step that loses nothing is two looks in a mirror | `two_mirrors_iff_nothing_is_lost` |
 | [`LightEdge`](FromInside/LightEdge.lean) | 28 | What the clock of an edge of light reads | `the_clock_reads_energy`, `gravity_by_the_clocks` |
 | [`Nested`](FromInside/Nested.lean) | 20 | One edge within another, and the loop that this makes | `a_loop_iff_one_within_the_other` |
-| [`Moment`](FromInside/Moment.lean) | 15 | The present is never a point | `to_be_a_point_takes_endless_room` |
+| [`Moment`](FromInside/Moment.lean) | 15 | Some ordered note lasts a while | `to_be_a_point_takes_endless_room` |
 | [`MyLine`](FromInside/MyLine.lean) | 12 | What I can ask without leaving my line | `alike_on_both_sides` |
 | [`Almost`](FromInside/Almost.lean) | 17 | What holds for almost everything that may happen | `near_it_all_the_same` |
 | [`Meetings`](FromInside/Meetings.lean) | 18 | Things that meet, and things that only pass | `the_same_light_and_a_looker_alike_on_both_sides` |

@@ -2,6 +2,10 @@
 
 This repository is the canonical entrance and branch registry for a research programme. Read the current mathematics before changing a scientific claim.
 
+## Start here
+
+Read [the current assumptions](docs/assumptions.md), [edition guide](docs/edition.md) and [machine guide](llms.txt). Keep one public entrance in README.md and site/index.html, one [proof directory](proofs/README.md) and one [Observatory](observatory/README.md). The Observatory JSON locates extensions. Keep the dated scientific sources where their manifests and imports expect them. New releases go in their own dated directory. Keep historical links out of the primary menu.
+
 ## Sources of authority
 
 | Task | Source |
@@ -15,7 +19,7 @@ This repository is the canonical entrance and branch registry for a research pro
 | A new extension | `docs/branch-contract.md` |
 | Publication and correction status | `papers/PUBLICATION_STATUS_2026-10-13.md` |
 | Earlier composition theorems | Frozen `papers/capstone/`, version 2.1 |
-| Any claim's mark, test and loss condition | `registry/claims.json` (rendered at `docs/claims.md`) |
+| A registered claim's mark, test and loss condition | `registry/claims.json` (rendered at `docs/claims.md`) |
 | A machine-checked statement, or a verdict on a proposed law | `formal/` and `formal/BoundedObserver/README.md`; for names that begin with `InsideKernel.`, `papers/one-law-2026-12-17/formal/` or `papers/from-inside-2026-12-17/formal/` |
 | Historical claims and failures | `registry/atlas.csv`, `registry/legacy/` and `experiments/` |
 | A component's scientific outcome | Its authoritative dated result, not a stale README |
@@ -36,13 +40,18 @@ Keep v2.1 sources, original identifiers, failed tests and dated corrections. SSR
 
 The old atlas classifies earlier composition work. New branch membership is tracked separately; outside the C1–C4 conditions does not mean refuted or outside the whole programme.
 
+The [separate echo proof](proofs/echo/README.md) belongs to the proposed network example. It is outside the existing ledger. Changing its model requires reviewing the physical assumptions separately.
+
 ## Checks
+
+For the full maintenance order use [PUBLISH.md](PUBLISH.md). The current website is rendered by site/edition.py, invoked by site/build_programme.py. Rebuild proofs/build_index.py after Lean or ledger changes. Run python site/verify.py for read-only release checks. Rebuilds of dated releases require their own correction record. The following commands are useful separately.
 
 ```sh
 pip install -e "toolkit[test]"
 pytest toolkit/tests -q
 python registry/validate_programme.py
 python registry/validate_claims.py --check
+python proofs/build_index.py
 python site/build_evidence.py
 python site/build_programme.py
 python .github/scripts/formulas.py --check
@@ -53,7 +62,8 @@ python registry/legacy/validate_inventory.py
 python .github/scripts/one_law_audit.py check papers/one-law-2026-12-17/formal
 python .github/scripts/one_law_audit.py check papers/from-inside-2026-12-17/formal
 python papers/from-inside-2026-12-17/formal/list_theorems.py
-python papers/from-inside-2026-12-17/make_manifest.py
+python papers/from-inside-2026-12-17/make_manifest.py --check
+python site/verify.py
 ```
 
 `docs/link_theorems.py` points the links of the dictionary and of the questions at the lines where the theorems stand now. `site/build_reading.py` makes the reading pages in `site/read/` from the papers of the release. `site/build_discovery.py` runs after the other builders. From the pages, the registries, `llms.txt` and the key documents it makes the tags for search engines and link previews, `site/llms.txt`, `site/llms-full.txt` and `site/sitemap.xml`, and it checks the addresses in them and in the citation records. Commit what they write. With `--check` each of the three writes nothing and fails if something is out of date.

@@ -1,0 +1,46 @@
+name: Check proof directory and link echo
+on:
+  push:
+    paths:
+      - '**/*.lean'
+      - 'formal/lean-toolchain'
+      - 'proofs/**'
+      - 'registry/claims.json'
+      - '.github/workflows/echo-proof.yml'
+  pull_request:
+    paths:
+      - '**/*.lean'
+      - 'formal/lean-toolchain'
+      - 'proofs/**'
+      - 'registry/claims.json'
+      - '.github/workflows/echo-proof.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  index-and-echo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check the full source directory and claim links
+        run: python3 proofs/build_index.py --check
+      - name: Install Lean using the existing toolchain pin
+        uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: formal
+          auto-config: "false"
+          build: "false"
+          test: "false"
+          lint: "false"
+          use-mathlib-cache: "false"
+          use-github-cache: "false"
+      - name: Verify the standalone model and inspect every axiom report
+        env:
+          ELAN_TOOLCHAIN: leanprover/lean4:v4.37.0-rc2
+        run: python3 proofs/build_index.py --check --verify-echo

@@ -31,18 +31,13 @@ CC_BY = "https://creativecommons.org/licenses/by/4.0/"
 START, END = "<!-- discovery:start -->", "<!-- discovery:end -->"
 BLOCK = re.compile(re.escape(START) + ".*?" + re.escape(END) + r"\r?\n?", re.S)
 
-CARD = BASE + "card-one-law.png"
-CARD_WORDS = ("The One Law. Nothing is ever less than nothing, however many alike travellers go. The Bounded Observer. "
-              "Beside the words a face in profile, and inside it a river at dusk, lanterns and people on a path.")
-
-PROGRAMME = ("A research programme about what can be said from inside: what an observer with finite room can record, compare, "
-             "combine and find out. Each claim carries a mark that says whether it is proved, worked out, a bet or failed. "
-             "Failed claims stay visible.")
-MADE = ("The author set the questions, the framework and the direction. Claude, made by Anthropic, wrote and ran the Lean "
-        "proofs and the programs, drew the figures, searched the literature and drafted most of the text, in conversation "
-        "with the author. Other AI systems were used as critics. The author is responsible for what is claimed. Nobody "
-        "outside has reviewed it.")
-
+CARD = BASE + "media/share.png"
+CARD_WORDS = "The Bounded Observer. An observer sends a signal across a night sky and receives its return."
+PROGRAMME = ("A research programme about what a finite observer can infer from records. Its theorems have explicit "
+             "premises. The connection between the motion of bodies and gravity remains open.")
+MADE = ("Daniel John Murray set the questions and the framework. Claude assisted with the original proofs, code, "
+        "illustrations and manuscripts. OpenAI Codex assisted with the new presentation, audit and echo example. "
+        "The author is responsible for the claims. These are research materials awaiting independent review.")
 
 # ---------------------------------------------------------------- dates, without a clock
 
@@ -91,6 +86,8 @@ SHOWS = {
 
 def changed(page):
     """The day of the newest registry entry or release that the page shows, or None."""
+    if page in {"index.html","labs.html","project.html","proofs.html","claims.html","papers.html","echo.html","history.html","perspective.html"}:
+        return "2026-12-18"
     if page in PAPERS:
         return LAW.name[-10:]
     return newest_day(*((ROOT / source).read_text(encoding="utf-8") for source in SHOWS.get(page, [])))

@@ -14,7 +14,7 @@ The One Law said what holds for whoever can only go out, come back and compare. 
 | [Observers in space](OBSERVERS_IN_SPACE.md) | From *a singularity within a singularity* to near and far, own time, bodies, and the pull from afar |
 | [Gravity in a lawful web](GRAVITY_IN_A_LAWFUL_WEB.md) | The law and gravity in one web of finite rooms, and the one bet that is left |
 | [The closed map](THE_CLOSED_MAP.md) | Every question with its ending, two dozen paradoxes, every bet with its test, and what speaks against all this |
-| [What is left](WHAT_IS_LEFT.md) | The one list: 44 lines, no known gap |
+| [What is left](WHAT_IS_LEFT.md) | The one list: 46 lines |
 | [The living map](THE_LIVING_MAP.md) | The theorems as a web that settles by itself, what it showed, and what it did not |
 | [Corrections](CORRECTIONS.md) | Which sentences of The One Law these proofs overtake, and what was taken back |
 

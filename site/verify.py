@@ -1,0 +1,55 @@
+"""Non-mutating local release checks. Run from a full checkout with Python 3.11+."""
+from pathlib import Path
+from collections import Counter
+import json
+import hashlib
+import subprocess
+import sys
+import os
+
+R=Path(__file__).resolve().parents[1]
+
+def run(*args):
+    print('Checking',' '.join(args),flush=True)
+    subprocess.run([sys.executable,'-B',*args],check=True,cwd=R,env={**os.environ,'PYTHONUTF8':'1','PYTHONDONTWRITEBYTECODE':'1'})
+
+def read(path):
+    return json.loads((R/path).read_text(encoding='utf-8'))
+
+def validate():
+    if not __debug__:raise RuntimeError('Assertions are required')
+    frozen='papers/one-law-2026-12-17'
+    entries=read(frozen+'/manifest.json')['files']
+    for item in entries:
+        raw=(R/frozen/item['path']).read_bytes()
+        assert len(raw)==item['bytes'] and hashlib.sha256(raw).hexdigest()==item['sha256'],item['path']
+    print('Original One Law manifest:',len(entries),'files matched.')
+    registry={r['id']:r for r in read('registry/branches.json')['branches']}
+    sources=read('observatory/catalog.json')
+    groups=Counter(x['group'] for x in sources['branches'])
+    assert {x['id'] for x in sources['branches']}==set(registry)
+    assert len(sources['branches'])==len(registry) and groups['foundation']==2
+    for b in sources['branches']:
+        assert b['landing']==registry[b['id']]['landing']
+        for link in b['links']:
+            target=link['href']
+            assert target.startswith('https://') or (R/target).is_file(),target
+    if '--site-only' not in sys.argv:
+        run('.github/scripts/lean_audit.py','check','formal')
+        for folder in ['one-law-2026-12-17','from-inside-2026-12-17']:
+            run('.github/scripts/one_law_audit.py','check','papers/'+folder+'/formal')
+        run('papers/from-inside-2026-12-17/formal/list_theorems.py','--check')
+        run('papers/from-inside-2026-12-17/make_manifest.py','--check')
+        run('observatory/echo/check.py')
+    run('registry/validate_programme.py')
+    run('registry/validate_claims.py','--check')
+    run('registry/legacy/validate_inventory.py')
+    run('proofs/build_index.py','--check')
+    run('.github/scripts/formulas.py','--check')
+    run('docs/link_theorems.py','--check')
+    run('site/build_programme.py','--check')
+    run('site/build_reading.py','--check')
+    run('site/build_discovery.py','--check')
+    run('site/check_links.py')
+    print('Release checks passed. Lean kernel builds and hosted deployment are separate workflows.')
+if __name__=='__main__':validate()

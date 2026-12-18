@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="A 14-place network in which identical local echoes conceal different numbers of boundary links. Explore a second, reversible measurement.">
+<link rel="icon" href="media/mark.svg"><title>Can an echo count the links? · The Bounded Observer</title>
+<style>
+:root{--paper:#f8f5ec;--panel:#fffdf7;--ink:#182924;--muted:#53635e;--line:#c8cfc5;--green:#006554;--mint:#d3eae1;--red:#b83d22;--serif:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 'Segoe UI',system-ui,sans-serif}
+main{width:min(1140px,94%);margin:auto;padding:22px 0 32px}
+header,footer,.between,nav,.key,.symbol,.cardhead{display:flex;align-items:center}
+header,footer,.between,.cardhead{justify-content:space-between;gap:12px}
+header{border-bottom:1px solid var(--ink);padding:0 0 15px}
+.brand{display:flex;align-items:center;gap:11px;font:600 18px var(--serif)}
+.small,.kicker,.stat span,.details-label{font-size:.73rem;font-weight:700;text-transform:uppercase;letter-spacing:.105em}
+.small,.muted,footer{color:var(--muted)}
+h1,h2,h3,p{margin:0}
+h1{font:400 clamp(2.35rem,5.2vw,4rem)/1.07 var(--serif);letter-spacing:-.04em;margin:26px 0 10px}
+h1 em{color:var(--green);font-weight:400}
+.deck{max-width:830px;color:#394b45;font-size:1.08rem;line-height:1.5}
+nav{margin:24px 0 22px;border-bottom:1px solid var(--line)}
+button,input,select{font:inherit}
+button{border:none;cursor:pointer;background:none;color:inherit}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:4px}
+nav button{display:flex;flex:1;align-items:center;justify-content:center;gap:11px;padding:11px 6px 14px;min-height:52px;font-weight:600;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-1px}
+nav button[aria-pressed=true]{border-color:var(--green);color:var(--green)}
+nav button:hover{background:#e9ede4}
+nav b{width:26px;height:26px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;font-size:.85rem}
+nav button[aria-pressed=true] b{color:white;background:var(--green);border-color:var(--green)}
+.study{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(280px,1fr);gap:clamp(20px,3.2vw,46px);align-items:start}
+.panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--line);background:var(--panel);border-radius:7px}
+.figure{padding:16px 12px 12px;min-width:0}
+.figure+.figure{border-left:1px solid var(--line)}
+.cardhead{padding:0 7px 10px;align-items:start}
+h2{font:400 clamp(1.3rem,2.3vw,1.7rem)/1.1 var(--serif);letter-spacing:-.025em}
+.stat{text-align:right;font-variant-numeric:tabular-nums}
+.stat span{display:block;letter-spacing:.06em;font-size:.66rem;color:var(--muted)}
+.stat strong{display:block;color:var(--green);font:600 1.36rem/1.12 'Segoe UI',system-ui,sans-serif}
+body[data-stage="1"] .stat strong{color:var(--red)}
+.graph{width:100%;height:auto;display:block;margin:auto;max-width:350px}
+.link{fill:none;stroke:#8f9c94;stroke-width:2;stroke-linecap:round}
+.link.inner{stroke:var(--green);stroke-width:2.55}
+.link.cut{stroke:var(--red);stroke-width:3.4;stroke-dasharray:7 5}
+.node{fill:var(--panel);stroke:#697e75;stroke-width:1.5}
+.in{fill:var(--mint);stroke:var(--green)}
+.focus{fill:var(--green);stroke:var(--green)}
+.tag{fill:var(--ink);font:600 11.5px 'Segoe UI',sans-serif;text-anchor:middle}
+.tag.observer{font:700 15px Georgia,serif}
+.tag.white{fill:white}
+.ring{fill:none;stroke:var(--green);stroke-width:1.6}
+.key{justify-content:center;flex-wrap:wrap;gap:6px 18px;padding:13px 0 0;font-size:.83rem;color:var(--muted)}
+.symbol{gap:8px}
+.symbol::before{content:"";width:10px;height:10px;border-radius:50%;border:1.5px solid #697e75;background:var(--panel)}
+.symbol.where::before{background:var(--green);outline:1px solid var(--green);outline-offset:2px;border-color:var(--green)}
+.symbol.inside::before{background:var(--mint);border-color:var(--green)}
+.symbol.cut::before{width:21px;height:0;border:0;border-top:3px dashed var(--red);border-radius:0}
+.reader{padding:6px 0 0}
+.kicker{color:var(--green)}
+h3{font:400 clamp(1.7rem,3vw,2.12rem)/1.12 var(--serif);letter-spacing:-.025em;margin:8px 0 12px}
+.reader p{margin:9px 0}
+.control{border-block:1px solid var(--line);padding:13px 0;margin:16px 0}
+.between{font-weight:600}
+output{font-variant-numeric:tabular-nums;color:var(--green);font-size:1.12rem}
+input[type=range]{display:block;width:100%;margin:3px 0;height:30px;accent-color:var(--green);cursor:pointer}
+.ends{font-size:.81rem;display:flex;justify-content:space-between;color:var(--muted)}
+select{display:block;width:100%;border:1px solid #899890;border-radius:5px;background:var(--panel);color:var(--ink);padding:8px;margin:5px 0 13px}
+.formula{font:italic 1.35rem/1.35 var(--serif);color:var(--green);padding-bottom:4px}
+.formula sup{font-size:.72em}
+.note{font-size:.925rem;color:var(--muted)}
+.next{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;color:white;background:var(--green);font-weight:600;padding:12px 18px;border-radius:5px;margin-top:18px}
+.next:hover{background:#004e40}
+.next span:last-child{font:1.35rem var(--serif)}
+details{margin:24px 0 14px;padding:14px 0;border-block:1px solid var(--line)}
+summary{cursor:pointer;color:var(--green);font-weight:600}
+.methods{display:grid;grid-template-columns:1fr 1fr;gap:12px 28px;margin:14px 0;font-size:.93rem}
+footer{font-size:.85rem;flex-wrap:wrap}
+a{color:var(--green);text-underline-offset:3px}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:940px){.cardhead{display:block;text-align:center}.stat{text-align:center;margin-top:8px}.reader{padding:0}.figure{padding:14px 5px 7px}}
+@media(max-width:780px){.study{display:block}.reader{margin:21px auto 0;max-width:620px}.graph{max-width:268px}.small{display:none}nav{margin:15px 0}nav button{font-size:.92rem}.methods{display:block}.methods p{margin-top:12px}.figure{padding-top:10px}.deck{font-size:1rem}}
+@media(max-width:520px){main{padding-top:14px;width:92%}header{padding-bottom:10px}.brand{font-size:1rem}h1{margin-top:17px}.deck{font-size:.94rem}.cardhead{padding:0 0 2px}.stat{margin-top:5px}.stat span{font-size:.62rem}.stat strong{font-size:1.1rem}.tag:not(.observer){display:none}.tag.observer{font-size:20px}.link{stroke-width:2.8}.link.cut{stroke-width:4.7}.ring{stroke-width:2.5}nav button{flex-direction:column;gap:4px;font-size:.83rem;line-height:1.18;padding:7px 3px 10px}nav b{width:22px;height:22px;font-size:.76rem}.key{font-size:.76rem;gap:5px 12px}.reader{margin-top:16px}h3{margin-top:5px;font-size:1.65rem}.control{margin:11px 0;padding:9px 0}h2{font-size:1.15rem}}
+@media(forced-colors:active){.link,.ring,.node{stroke:CanvasText}.node{fill:Canvas}.focus,.in{fill:Highlight}.tag{fill:CanvasText}.tag.white{fill:HighlightText}nav button[aria-pressed=true]{border-color:Highlight}}
+</style>
+<!-- discovery:start -->
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/echo.html">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/echo.html">
+<meta property="og:title" content="Can an echo count the links? · The Bounded Observer">
+<meta property="og:description" content="A 14-place network in which identical local echoes conceal different numbers of boundary links. Explore a second, reversible measurement.">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Can an echo count the links? · The Bounded Observer">
+<meta name="twitter:description" content="A 14-place network in which identical local echoes conceal different numbers of boundary links. Explore a second, reversible measurement.">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta name="twitter:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/echo.html",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/echo.html",
+ "name": "Can an echo count the links? · The Bounded Observer",
+ "description": "A 14-place network in which identical local echoes conceal different numbers of boundary links. Explore a second, reversible measurement.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ },
+ "dateModified": "2026-12-18"
+}
+</script>
+<!-- discovery:end -->
+</head>
+<body data-stage="0">
+<main><a href="labs.html" style="color:#006554;font-size:.94rem;display:inline-block;margin-bottom:16px">← Observatory</a>
+<header><div class="brand"><svg aria-hidden="true" width="35" height="28" viewBox="0 0 35 28"><path d="M4 14 17 3 31 14 17 25Z" fill="none" stroke="#006554" stroke-width="1.8"/><g fill="#006554"><circle cx="4" cy="14" r="3.5"/><circle cx="31" cy="14" r="3.5"/><circle cx="17" cy="3" r="2.8"/></g><circle cx="17" cy="25" r="2.8" fill="#b83d22"/></svg>The Bounded Observer</div><span class="small">A network experiment</span></header>
+<h1>Can an echo <em>count the links?</em></h1>
+<p class="deck">Two observers send signals through the same network of 14 places. Can each tell how many links lead out of their neighbourhood?</p>
+<noscript><p>This interactive experiment needs JavaScript. Both observers hear identical ordinary echoes. Their two-step neighbourhoods each contain nine places, with six links leading out for A and four for B.</p></noscript>
+<nav aria-label="Experiment stages">
+<button type="button" aria-pressed="true"><b>1</b>Listen</button>
+<button type="button" aria-pressed="false"><b>2</b>Count links</button>
+<button type="button" aria-pressed="false"><b>3</b>Add a probe</button>
+</nav>
+<div class="study">
+<section aria-label="Two views of one network">
+<div class="panels">
+<div class="figure"><div class="cardhead"><h2>Observer A</h2><div class="stat"><span>Return</span><strong>—</strong></div></div>
+<svg class="graph" viewBox="0 0 320 322" role="img" aria-label="Network viewed from A"></svg></div>
+<div class="figure"><div class="cardhead"><h2>Observer B</h2><div class="stat"><span>Return</span><strong>—</strong></div></div>
+<svg class="graph" viewBox="0 0 320 322" role="img" aria-label="Network viewed from B"></svg></div>
+</div>
+<div class="key"><span class="symbol where">Observer</span><span id="near" class="symbol">Other place</span><span class="symbol cut" hidden>Crossing link</span></div>
+</section>
+<section class="reader" aria-label="Experiment controls">
+<div class="stage">
+<div class="kicker">01 · Ordinary echoes</div>
+<h3>The same signal returns.</h3>
+<p>Each observer sends one signal, spread evenly across five doors. Move through time to compare the returning amplitudes.</p>
+<div class="control">
+<div class="between"><label for="tick">Tick</label><output for="tick" id="tickValue">1</output></div>
+<input id="tick" type="range" min="0" max="69" value="1" step="1">
+<div class="ends"><span>0 · launch</span><span>69</span></div>
+</div>
+<p class="note">Even if they test each door separately, all 25 input and output combinations agree at every tick. Waiting longer cannot tell these positions apart.</p>
+</div>
+<div class="stage" hidden>
+<div class="kicker">02 · A two-step boundary</div>
+<h3>Six ways out. Four ways out.</h3>
+<p>Include the observer and every place reachable in at most two steps. Both neighbourhoods contain <strong>nine places</strong>.</p>
+<p>Count a link once if exactly one end is inside. The dashed links give different totals, despite identical echoes.</p>
+<p class="note">The whole map is visible to you. Each observer had access only to the signal returning to their own five doors.</p>
+</div>
+<div class="stage" hidden>
+<div class="kicker">03 · Collective probe</div>
+<h3>Change what can be measured.</h3>
+<p>Add a synchronised, reversible operation across the network. Each live crossing multiplies the return by <i>x</i>. Other links contribute a factor of one.</p>
+<div class="control">
+<label for="mode">Which links are live?</label>
+<select id="mode"><option value="all">All links</option><option value="partial">Independently, with chance ⅔</option></select>
+<div class="between"><label for="overlap">Overlap factor <i>x</i></label><output id="xValue" for="overlap">0.75</output></div>
+<input id="overlap" type="range" min="0" max="100" step="1" value="75">
+<div class="ends"><span>0 · distinct</span><span>1 · identical</span></div>
+</div>
+<div class="formula" id="formula">R(x) = x<sup>m</sup></div>
+<p class="note" id="meaning"></p>
+</div>
+<button type="button" class="next"><span>Reveal the boundaries</span><span aria-hidden="true">→</span></button>
+</section>
+</div>
+<p class="sr" aria-live="polite" aria-atomic="true" id="announcement"></p>
+<details>
+<summary>How the experiment works</summary>
+<div class="methods">
+<p><strong>One map.</strong> There are 24 links. A joins Y0 and Y1. B joins Y2 and Y3. The four Y sites link respectively to X sets 0123, 0145, 4567 and 2367. The remaining X pairs are 01, 26, 37 and 45. Lines cross without meeting unless a dot is drawn there.</p>
+<p><strong>One signal.</strong> Each place has five doors. At each tick every incoming amplitude becomes twice the local mean minus its old value. Linked doors then exchange amplitudes. Unused doors reflect in place. A negative return means the signal has reversed sign.</p>
+<p><strong>Why 70 ticks suffice.</strong> This page checks the two five-by-five return matrices at ticks 0 through 69 using integer arithmetic. Both come from the same 70-dimensional linear evolution. By the Cayley–Hamilton theorem they obey the same recurrence from then on.</p>
+<p><strong>What the extra probe needs.</strong> Spread a flag two steps from the observer using reversible memory. Prepare different states on flagged and unflagged ends, with squared overlap <i>x</i>. Use one control to prepare the flagged records in one branch, leaving the other branch blank. Swap all live pairs, undo the preparation, then read the control. A single binary reading gives “+” with probability (1 + R)/2. Estimating R takes repeated trials.</p>
+<p><strong>Which count is measured?</strong> For exactly K live crossings the overlap is <i>x</i><sup>K</sup>. With independent switches of known probability <i>p</i>, the display gives the average over switches. Correlated switches can give the same average at one setting with different mean counts.</p>
+<p><strong>Scope.</strong> This particular meeting rule hides some local distinctions. The example concerns ordinary returns of one signal. The collective control is an added capability. A classical random process can reproduce its binary statistics.</p>
+</div>
+</details>
+<footer><span>A mathematical model. The extra control supplies no evidence for gravity.</span><a href="https://github.com/thantiklermcirony/bounded-observer" rel="noopener noreferrer">Author’s research project ↗</a></footer>
+<p style="margin:1em 0"><a style="color:#006554" href="https://github.com/thantiklermcirony/bounded-observer/tree/main/observatory/echo">Derivation and reproducible checks</a> · <a style="color:#006554" href="proofs.html?q=LinkEcho">Lean proof</a></p></main>
+<script>
+"use strict";
+const locations=[[160,60],[160,106],[48,161],[98,161],[270,161],[222,161],[160,264],[160,217],[72,82],[248,82],[248,240],[72,240],[160,22],[160,300]];
+const labels=locations.map((_,i)=>i<8?"X"+i:i<12?"Y"+(i-8):i===12?"A":"B");
+const edges=[[0,1],[2,6],[3,7],[4,5],[8,12],[9,12],[10,13],[11,13]];
+[[0,1,2,3],[0,1,4,5],[4,5,6,7],[2,3,6,7]].forEach((row,j)=>row.forEach(i=>edges.push([i,j+8])));
+const graph=locations.map(()=>[]);
+for(const [a,b] of edges){graph[a].push(b);graph[b].push(a)}
+for(const row of graph)row.sort((a,b)=>a-b);
+const ends=Array.from({length:70},(_,i)=>{
+  const u=Math.floor(i/5),v=graph[u][i%5];
+  return v===undefined?i:5*v+graph[v].indexOf(u);
+});
+function neighbourhood(root){
+  const inside=new Set([root]);
+  for(let h=0;h<2;h++)for(const u of [...inside])for(const v of graph[u])inside.add(v);
+  const cut=edges.filter(([u,v])=>inside.has(u)!==inside.has(v));
+  return {root,inside,cut,m:cut.length};
+}
+const observers=[neighbourhood(12),neighbourhood(13)];
+function returns(root){
+  // Carry the integer numerators. The common denominator at time t is 5^t.
+  const records=Array.from({length:70},()=>[]);
+  for(let input=0;input<5;input++){
+    let a=Array(70).fill(0n);
+    a[5*root+input]=1n;
+    for(let t=0;t<70;t++){
+      records[t].push(...a.slice(5*root,5*root+5));
+      const b=Array(70);
+      for(let i=0;i<70;i+=5){
+        const twice=2n*(a[i]+a[i+1]+a[i+2]+a[i+3]+a[i+4]);
+        for(let j=i;j<i+5;j++)b[ends[j]]=twice-5n*a[j];
+      }
+      a=b;
+    }
+  }
+  return records;
+}
+const histories=observers.map(o=>returns(o.root));
+function uniform(matrix,t){return Number(matrix.reduce((a,b)=>a+b,0n))/Number(5n**BigInt(t+1))}
+function probe(x,m,p){return (1-p*(1-x))**m}
+if(!histories[0].every((a,t)=>a.every((value,j)=>value===histories[1][t][j])) ||
+   !observers.every((o,j)=>o.inside.size===9 && o.m===[6,4][j]))throw Error("Network check failed.");
+const $=s=>document.querySelector(s);
+const all=s=>Array.from(document.querySelectorAll(s));
+const tabs=all("nav button"), stages=all(".stage"), charts=all(".graph");
+let stage=0;
+function draw(svg,o){
+  const {inside,root,cut}=o;
+  const order=[...edges.filter(([a,b])=>a!==11||b!==13),edges[7]];
+  const drawn=order.map(e=>{
+    const [a,b]=e;
+    const curve=a===2&&b===6?"C17 267 81 303 ":"L";
+    const path="M"+locations[a].join(" ")+curve+locations[b].join(" ");
+    const kind=stage===0?"":cut.includes(e)?" cut":inside.has(a)?" inner":"";
+    const under=a===11&&b===13?'<path d="'+path+'" fill="none" stroke="#fffdf7" stroke-width="10"/>':"";
+    return under+'<path class="link'+kind+'" d="'+path+'"/>';
+  }).join("");
+  const nodes=locations.map(([x,y],i)=>{
+    const highlight=i===root?" focus":stage>0&&inside.has(i)?" in":"";
+    return '<g transform="translate('+x+' '+y+')">'+(i===root?'<circle class="ring" r="19"/>':"")+
+      '<circle class="node'+highlight+'" r="'+(i>=12?15:12.5)+'"/>'+
+      '<text class="tag'+(i>=12?" observer":"")+(i===root?" white":"")+'" dy=".35em">'+labels[i]+'</text></g>';
+  }).join("");
+  svg.innerHTML=drawn+nodes;
+  const names=cut.map(([u,v])=>labels[u]+" to "+labels[v]).join(", ");
+  svg.setAttribute("aria-label","Observer "+labels[root]+". "+(stage===0?"14 places and 24 links.":inside.size+" places within two steps. "+cut.length+" crossing links. "+names+"."));
+}
+function refresh(){
+  const t=Number($("#tick").value), x=Number($("#overlap").value)/100;
+  const live=$("#mode").value==="all", p=live?1:2/3;
+  $("#tickValue").textContent=String(t);
+  $("#xValue").textContent=x.toFixed(2);
+  $("#overlap").setAttribute("aria-valuetext",x.toFixed(2));
+  const unit=stage===0?"Amplitude":stage===1?"Crossing links":live?"Probe R":"Mean probe R";
+  const shown=observers.map((o,i)=>{
+    if(stage===0)return uniform(histories[i][t],t).toFixed(5);
+    if(stage===1)return String(o.m);
+    const value=probe(x,o.m,p);
+    return value>0 && value<0.0001?value.toExponential(2):value.toFixed(5);
+  });
+  all(".stat span").forEach(el=>el.textContent=unit);
+  all(".stat strong").forEach((el,i)=>el.textContent=shown[i]);
+  $("#formula").innerHTML=live?"R(x) = x<sup>m</sup>":"R(x) = [1 − p(1 − x)]<sup>m</sup>";
+  const tied=x===1 || (live&&x===0);
+  $("#meaning").textContent="The crossing count m is 6 for A and 4 for B. "+(live?"":"Here p = ⅔. ")+(tied?"The returns coincide here. Try a value between 0 and 1.":"A has more crossings, so its probe return is smaller.");
+  $("#announcement").textContent=stages[stage].querySelector("h3").textContent+" "+unit+". A "+shown[0]+". B "+shown[1]+".";
+}
+function choose(i){
+  stage=i;
+  document.body.dataset.stage=String(i);
+  tabs.forEach((b,k)=>b.setAttribute("aria-pressed",String(k===i)));
+  stages.forEach((s,k)=>s.hidden=k!==i);
+  $("#near").textContent=i===0?"Other place":"Inside two steps";
+  $("#near").classList.toggle("inside",i!==0);
+  $(".symbol.cut").hidden=i===0;
+  $(".next span").textContent=["Reveal the boundaries","Try the collective probe","Back to ordinary echoes"][i];
+  $(".next span:last-child").textContent=i===2?"↺":"→";
+  charts.forEach((s,k)=>draw(s,observers[k]));
+  refresh();
+}
+tabs.forEach((b,i)=>b.addEventListener("click",()=>choose(i)));
+$(".next").addEventListener("click",()=>{
+  choose((stage+1)%3);
+  tabs[stage].focus({preventScroll:true});
+  if($("nav").getBoundingClientRect().top<0)$("nav").scrollIntoView({block:"start"});
+});
+for(const el of all("input,select"))el.addEventListener("input",refresh);
+choose(0);
+</script>
+</body>
+</html>

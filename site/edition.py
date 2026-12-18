@@ -1,0 +1,225 @@
+"""Current edition. Python standard library. The registries own the counts, labels and paths."""
+from pathlib import Path
+from html import escape as E
+from collections import Counter
+import json, re
+import navigation as nav
+import discovery as d
+
+S=Path(__file__).resolve().parent
+R=S.parent
+G=d.PAGE_OF
+T=d.FOLDER_OF
+F='papers/from-inside-2026-12-17/'
+O='papers/one-law-2026-12-17/'
+def read(path):
+    return json.loads((R/path).read_text(encoding='utf8'))
+ledger=read('registry/claims.json')
+claims=ledger['claims']
+proof=read('proofs/index.json')
+cat=read('observatory/catalog.json')
+papers=read('registry/publications.json')['publications']
+marks=Counter(c['mark'] for c in claims)
+kinds={'P':'Proved under premises','D':'Derivation under review','H':'Hypothesis','F':'Failed extension'}
+public=[r for r in proof['theorems'] if not r.get('private')]
+def a(href,name,cls=''):
+    return f'<a class="{cls}" href="{E(href)}">{E(name)}</a>'
+def local(path):
+    if path.startswith('https:'):return path
+    assert (R/path).exists(),path
+    if path.startswith('site/'):return path[5:]
+    return (T if (R/path).is_dir() else G)+path
+def links(pairs):
+    return '<div class="browse">'+''.join(a(url,name) for url,name in pairs)+'</div>'
+def block(title,body,id=''):
+    anchor=f' id="{id}"' if id else ''
+    return f'<section class="block"{anchor}><h2>{title}</h2>{body}</section>'
+def note(title,text):
+    return f'<aside class="callout"><h3>{title}</h3><p>{text}</p></aside>'
+def row(name,info,urls=(),id='',number=''):
+    anchor=f' id="{id}"' if id else ''
+    n=f'<span class="num">{number}</span>' if number else ''
+    return f'<div class="row"{anchor}>{n}<h3>{E(name)}</h3><div><p>{info}</p>{links(urls) if urls else ""}</div></div>'
+def op(tag,title,text):
+    return f'<div class="opener"><p class="over">{tag}</p><h1>{title}</h1><p class="lede">{text}</p></div>'
+def shell(slug,title,desc,body,script=False):
+    page=slug+'.html'
+    active='project.html' if slug=='perspective' else page
+    items=''.join('<a href="'+url+'"'+(' aria-current="page"' if active==url else '')+'>'+name+'</a>' for url,name in nav.PROGRAMME)
+    return d.put(f'''<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{E(title)} · The Bounded Observer</title>
+<meta name="description" content="{E(desc)}">
+<link rel="icon" href="media/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="edition.css">
+{'<script src="search.js" defer></script>' if script else ''}
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap bar"><a class="brand" href="index.html"><img src="media/mark.svg" width="38" height="38" alt="">The Bounded Observer</a>
+<nav class="links" aria-label="Primary">{items}<a class="git" href="{d.REPO}">GitHub ↗</a></nav></div></header>
+<main id="main" class="{'home' if slug=='index' else 'wrap'}">{body}</main>
+<footer class="wrap end"><div>Daniel John Murray · <a href="{d.ORCID}">ORCID</a><br>Research programme · 18 December 2026</div>
+{links([('history.html','History'),('llms.txt','For AI'),(G+'CONTRIBUTING.md','Contribute'),(G+'CITATION.cff','Cite'),(G+'LICENSE-CONTENT','Reuse')])}</footer>
+</body></html>
+''',page)
+
+def home():
+    body='''<div class="wrap"><div class="hero">
+<div><p class="over">A research programme by Daniel John Murray</p>
+<h1>What can you know <em>from inside?</em></h1>
+<p class="intro">You live in the world you are trying to understand. You can keep only part of what happens. What can a record that small tell you about the whole?</p>
+<div class="actions"><a class="button" href="echo.html">Try the two observers <span aria-hidden="true">→</span></a><a href="intro.pdf">Read the three-page introduction</a></div>
+<p class="author">A mathematical example you can explore in two minutes.</p></div>
+<img class="heropic" width="620" height="610" src="media/return.svg" alt="An observer sends a signal from a ridge and receives a return from across the sky."></div>
+<div class="strip"><em>Go out. Come back. Compare.</em><span class="footnote">Working research · Independent review open</span></div></div>
+<div class="band"><div class="wrap pair">
+<img src="media/cuts.svg" width="600" height="344" alt="The same network seen from two stations, with six and four crossing links respectively.">
+<div><div class="over">One network, two listeners</div><h2>The echoes agree.<br>The boundaries differ.</h2>
+<p>Choose either station and send one signal. Every ordinary return agrees, even if you wait forever. Yet six links leave one neighbourhood and four leave the other. One extra operation reveals the difference.</p>
+<div class="actions"><a href="echo.html">Make the comparison →</a><a href="labs.html#boundary">Check the assumptions</a></div></div></div></div>
+<div class="wrap"><section class="block" id="walk"><h2>Three ways in</h2><div class="route">'''
+    for i,(title,text,href,cta) in enumerate([
+        ('Your own perspective','What survives when you remember an event? Begin with a person, a clock and a record.','perspective.html','Take the six steps'),
+        ('The mathematics','Read the assumptions behind finite records, motion and the proposed connection to gravity.','project.html','Follow the argument'),
+        ('The Observatory','Try the models, read their predictions and see which ones failed. Each extension has its own test.','labs.html','Visit the Observatory')],1):
+        body+=f'<article><span class="count">0{i}</span><h3>{title}</h3><p>{text}</p>{a(href,cta+" →")}</article>'
+    body+='</div></section>'
+    body+=block('What would change our minds?',f'''<p>The key open question is whether one account of a physical system can predict both how a body moves and how its boundary records change. The mathematics gives conditional results. A distinct physical prediction still needs to face an independent measurement.</p>
+    <div class="shelf">'''+''.join(f'<a href="claims.html?kind={k}"><em>{marks[k]}</em>{v}</a>' for k,v in zip(kinds,["Proved under premises","Derivations under review","Hypotheses","Failed extensions"]))+f'''</div><p class="quiet">The register covers {len(claims)} selected claims. The proof directory counts formal statements separately.</p>'''+links([('proofs.html','Find a Lean statement'),('claims.html?kind=F','Read the failures'),('papers.html','Read the papers')]),'failed')
+    return shell('index','What can you know from inside?', 'Explore the limits of finite records in a two-observer experiment. Read the assumptions, Lean proofs, open questions and failed tests.',body+'</div>')
+
+def idea():
+    body=op('The idea   /   Foundations','What survives the round trip?', 'Imagine two possible worlds. If your available records agree in both, a question with different answers in those worlds needs another observation.')
+    body+=note('An observer can be very simple.','A detector that remembers a click can compare it with the next one. A person can compare a report with a memory. These comparisons give a starting question. The mathematics below adds precise requirements.')
+    body+=block('Three arguments and their limits',
+        row('What can a record be?', 'The One Law assigns complex weights to round trips and imposes positivity on arbitrary finite superpositions of permuted copies. With the other stated operations this gives a representation by finite matrices and their traces. The observer’s chance rule needs additional assumptions about preparations and indistinguishable mixtures.', [('proofs.html?q=one_law_iff_quantum','Trace theorem'),('proofs.html?q=only_one_chance_rule','Chance rule'),('read/the-one-law/index.html','Original paper')],'one-law','01')+
+        row('How does a body move?', 'Supply a network, the order of meetings and how they act. For an open, dense class of interactions a disturbance can reveal distance in links under the stated conditions. Special regular networks also support models of moving bodies. The law leaves the choice of network open.',[(G+F+'OBSERVERS_IN_SPACE.md','Motion and distance'),('proofs.html?q=how_far_you_are','Formal conditions')],'motion','02')+
+        row('How might gravity enter?', 'A first-order gravitational equation near rest is equivalent to an extra agreement between two measures in a particular model. A further identification with energy requires more assumptions. Whether the same changes can drive a moving clock and the boundary independently remains open.',[(G+F+'GRAVITY_IN_A_LAWFUL_WEB.md','Gravity argument'),('proofs.html?q=gravity_in_a_lawful_web','Lean statement'),('claims.html?q=inside-bet-echoes','What could fail')],'gravity','03'))
+    body+=note('The experiment to try next','Fix the clock, the interaction and one conversion factor before changing the state. Let one reader measure an ordinary echo and a second measure the boundary. A mismatch outside the agreed error on either station rejects that implementation. Agreement in a simulation still leaves a physical experiment to do.')
+    body+=block('Where the branches meet','<p>The earlier approach to positive records uses symmetry and extra assumptions about how readings generate transformations. It has its own proofs. Each application also needs evidence connecting its measurements to the mathematical variables.</p><br>'+links([(G+'docs/assumptions.md','Assumptions by result'),(G+'papers/library-2026-10-12/papers/capstone.md','Earlier construction'),('labs.html#extensions','All eight extensions'),(G+'compare/README.md','Comparison with physics')]))
+    body+=block('The complete programme','<p>Two foundations lead into eight extensions. The Observatory is the home for all the applications and their tests.</p><br>'+''.join(f'<p id="{r["id"]}">'+a(('labs.html#'+r['id']) if r['group']=='extension' else local(r['landing']),r['title'])+' · '+E(r['question'])+'</p>' for r in cat['branches']))
+    return shell('project','The idea','What the loop law establishes, what the model supplies, and why the connection between motion and gravity remains open.',body)
+
+def perspective():
+    items=[
+      ('Access','You hear an echo. That is an event available to you. What did the sound pass on its journey? Many routes might have produced the same sound.','1-access'),
+      ('State','You remember a note from yesterday. Another person remembers a different one. Which difference could change what either of you expects today?','2-state'),
+      ('Action','A second question changes the situation. In the network experiment, exchanging records reveals a distinction that waiting alone never would.','3-action'),
+      ('Chart','You put a number on what you heard. Changing the scale can turn an average into a different answer. State which comparisons survive the change of scale.','4-chart'),
+      ('Geometry','You can time a return without owning a map. Turning that interval into a distance needs a rule about how signals travel.','5-geometry'),
+      ('Prediction','Write down the answer you expect before the next event. Which observation would force you to revise your account?','6-prediction')]
+    body=op('A human starting point','What fits in a moment?', 'Think of the last conversation you remember. You can recall a phrase without reconstructing the whole room. Your record is selective. What can you still infer from it?')
+    body+=''.join(row(x,y,[(G+'docs/'+z+'.md','Read this step')],f'gate{i}',f'0{i}') for i,(x,y,z) in enumerate(items,1))
+    body+=note('What follows about a person?','A finite set of ordered labels covering a continuous lifetime must give at least one label a nonzero span. Which interval feels like the present, and why anything feels like something at all, remain open questions.')
+    body+=links([('philosophy/book.html','Read the six essays'),('proofs.html?q=some_note_lasts','Check the limited theorem'),('inside.html','Try an inherited decision'),('project.html','Go to the foundations')])
+    return shell('perspective','Your own perspective','From a finite memory to a testable comparison in six steps. Separate the mathematical statement from an interpretation of experience.',body)
+
+def labs():
+    body=op('Models and experiments','The Observatory','Every extension starts with a question. What record is available, which comparison would change the answer, and what happened when the idea was tested?')
+    body+=links([('#boundary','The two observers'),('#tools','Interactive labs and software'),('#extensions','Eight extensions'),('claims.html?kind=F','Failed claims')])
+    body+='<br>'+block('Can you count a boundary?', '''<p>Two observers, 14 places and the same passive echoes. The extra comparison prepares matching records across a neighbourhood and exchanges them. It requires synchronised control, clean memory and repeated measurements. A classical procedure can match the averages.</p>
+<p><strong>Proposed demonstration.</strong> The algebra of the exchange has a Lean proof. The observer’s access to those operations is assumed. The demonstration leaves physical gravity open.</p><div class="actions"><a class="button" href="echo.html">Try the two observers →</a>'''+a(G+cat['echo']['href'],'Derivation and checks')+a('proofs.html?q=LinkEcho','Formal result')+'</div>','boundary')
+    body+=block('Tools and test records','<div class="grid">'+''.join('<article><h3>'+a(local(t['href']),t['title'])+'</h3><p>'+E(t['description'])+'</p></article>' for t in cat['tools'])+'</div>','tools')
+    body+=block('Eight extensions','<div class="grid">'+''.join(f'<article id="{r["id"]}"><div class="over">0{i}   /   Extension</div><h3>{a(local(r["landing"]),r["title"])}</h3><p>{E(r["question"])}</p><p>{E(r["outcome"])}</p>'+links([(local(t['href']),t['label']) for t in r['links']])+'</article>' for i,r in enumerate((b for b in cat['branches'] if b['group']=='extension'),1))+'</div>','extensions')
+    body+=links([(G+'observatory/README.md','Observatory guide'),(G+'docs/branch-contract.md','How to add an extension'),(G+'observatory/catalog.json','Machine-readable list'),(G+'observatory/retained.md','Earlier laboratory sources')])
+    return shell('labs','Observatory','One home for tests, software and eight extensions. Each branch names its evidence and limits.',body)
+
+def browse(mode):
+    lean=mode=='proofs'
+    labels={b['id']:b['title'] for b in proof['libraries'] if any(f['library']==b['id'] for f in public)} if lean else kinds
+    if lean:
+        title='Lean proof index'
+        desc='Search the formal statements by name, source file, library or claim. Follow each result to its exact line in the repository.'
+        body=op('Verification','Find a proof',desc)
+        body+=f'<p>The directory covers {len(proof["files"])} Lean files. Search returns {len(public):,} public declarations, including helper results. A formal proof checks a statement under its assumptions. The physical interpretation needs its own evidence.</p><br>'
+        body+=links([(G+'proofs/README.md','Complete guide'),(G+'proofs/receipts.md','Verification receipts'),(G+'proofs/index.json','JSON index'),('proofs.html?q=LinkEcho','Echo example')])
+        source='proofs/README.md'
+        items=public
+        hint='Try how_far_you_are, Born or LinkEcho'
+    else:
+        title='Evidence and tests'
+        desc='See what is proved, under review, open to a test or already ruled out. Each assessment belongs to the model and operations named in its source.'
+        body=op('Evidence','What stands up?',desc)
+        body+=f'<p>The register covers {len(claims)} selected claims. Its scope is smaller than the proof libraries. Some proofs are on paper, some are checked only in part and some have complete formal statements. A failed extension keeps its original verdict.</p><br>'
+        body+=links([(G+'docs/claims.md','Full ledger'),(G+'registry/claims.json','JSON records'),('claims.html?kind=F','Failures'),('labs.html','Experiments')])
+        items=claims
+        source='docs/claims.md'
+        hint='Try gravity, clock or a claim ID'
+    options=''.join(f'<option value="{k}">{E(v)} ({sum(1 for it in items if it["library" if lean else "mark"]==k):,})</option>' for k,v in labels.items())
+    data=json.dumps(dict(type=mode,items=items,labels=labels),ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
+    body+=f'''<div class="tools"><label>Search<input id="q" type="search" placeholder="{hint}"></label>
+<label>{'Library' if lean else 'Status'}<select id="kind"><option value="">All {'libraries' if lean else 'statuses'}</option>{options}</select></label>
+<button id="reset" type="button">Clear</button></div>
+<noscript>Interactive search requires JavaScript. {a(G+source,'Read the full index on GitHub')}.</noscript>
+<div id="summary" role="status" tabindex="-1" class="summary"></div><div id="results" class="results"></div>
+<div class="pages" id="pager" hidden><button type="button" id="prev">← Previous</button><button type="button" id="next">Next →</button></div>
+<script type="application/json" id="records">{data}</script>'''
+    if lean:
+        def library(lib):
+            files=[x for x in proof['files'] if x['library']==lib['id']]
+            srcs=''.join('<li>'+a(G+x['path'],x['module'])+' · '+E(x['role'])+'</li>' for x in files)
+            return f'<details><summary>{E(lib["title"])} · {len(files)} files</summary><p>{E(lib["scope"])}</p><ul>{srcs}</ul></details>'
+        body+=block('Every source file',''.join(library(x) for x in proof['libraries']))
+    return shell(mode,title,desc,body,True)
+
+def reading():
+    body=op('Reading guide','Read in the right order','Start with the question. Read the current limits before the original arguments. Each paper keeps its original date and wording.')
+    body+=row('Start here','What two observers can learn from identical returns. A short introduction followed by the assumptions behind the research.',[('intro.pdf','Three pages · PDF'),(G+'docs/assumptions.md','Assumptions and limits')],number='01')
+    body+=row('From inside','The current map of the programme. The 18 December editorial revisions qualify statements in the 17 December papers. Read motion and gravity as separate conditional results.',[(G+F+'THE_FOREST.md','The current map'),(G+F+'CORRECTIONS.md','Corrections'),(G+F+'WHAT_IS_LEFT.md','Open questions')],number='02')
+    body+=row('The One Law','The original reconstruction argument. Start with the guide for reviewers, then read the formal premises beside the paper. Its original title expresses the ambition of the work.',[('read/guide-for-reviewers/index.html','Reviewer guide'),('read/the-one-law/index.html','Main paper'),('read/index.html','All papers in this edition')],number='03')
+    body+=row('The earlier mathematics','The positive-record construction has a different starting point. Use its own premises to evaluate the geometry and the associated models.',[(G+'papers/library-2026-10-12/papers/capstone.md','Capstone'),(G+'papers/README.md','Supporting papers')],number='04')
+    body+=row('Human experience','Six essays explore what people inherit and what they can revise. They offer an interpretation of the finite perspective.',[('perspective.html','A short way in'),('philosophy/book.html','The essays')],number='05')
+    body+=block('Citation and authorship','<p>Daniel John Murray · Independent researcher, Melbourne, Australia. Cite the manuscript and edition you use. Submission, distribution and formal checking each describe a different step from peer review.</p><p>'+E(d.MADE)+'</p><br>'+links([(G+'CITATION.cff','Citation data'),(G+'docs/prior-arrivals.md','Earlier work in the field'),('history.html','Editions and status')]))
+    return shell('papers','Reading guide','Start with the current premises, then follow the original papers, dated revisions and personal essays.',body)
+
+def history():
+    body=op('History and provenance','Earlier work, in context','Past editions keep their dates and original verdicts. Use the reading guide for the current account and this page to trace what changed.')
+    body+=row('18 December 2026','Presentation update and qualifications to From inside. The original libraries remain at their existing paths. The echo model has a separate proof and an explicit limit.',[(G+F+'CORRECTIONS.md','Dated corrections'),(G+'docs/edition.md','Edition notes'),(d.REPO+'/tree/e88b4347f8107620b2e68c9223461f5ca2646c16','Preceding repository')])
+    body+=row('17 December 2026','Original One Law papers, working experiments and subsequent papers on motion and gravity. Read with the dated corrections.',[('read/index.html','Reading edition'),(T+F,'From inside'),(G+O+'patterns/PREDICTIONS.md','Recorded predictions')])
+    body+=row('October 2026','Positive records, supporting papers and the dated essays. The twelve manuscripts below have separate distribution records.',[(T+'papers/library-2026-10-12','Source snapshot'),('philosophy/book.html','Essays')])
+    body+=row('Earlier records','The September inventory and the earlier composition work use different scope and terminology. Their rows are separate from the current claims register.',[('library.html','September inventory'),('evidence.html','Historical atlas'),(T+'papers/capstone','Composition v2.1')])
+    body+=block('Preserved illustrations','<p>These visual essays explain the vocabulary of their own edition. For the precise scope of any result consult the current assumptions and proof index.</p><br>'+links([('pictures/index.html','Eleven illustrations'),('nobody-outside.html','The outside view'),('one-law.html','The law in pictures'),('one-loop.html','One loop'),('what-a-loop-leaves.html','What a loop leaves')]))
+    body+=block('October manuscript records','<p>Status as recorded in the publication register, dated 17 December 2026. “Removed” refers to the submission record. The local manuscript is preserved.</p><br>'+''.join('<details><summary>'+E(p['title'])+'</summary><p>SSRN '+p['abstract_id']+' · '+p['submission_status'].lower()+' · '+p['submitted_on']+'</p>'+links([(G+p['source_path'],'Source'),(G+p['pdf_path'],'Preserved PDF')]+([] if p['submission_status']=='REMOVED' else [(p['ssrn_url'],'SSRN record')]))+'</details>' for p in papers))
+    return shell('history','History','Dated editions, publication statuses, preserved tests and corrections to The Bounded Observer.',body)
+
+def cuts():
+    # Use a single edge list to verify the two drawings.
+    xy=[(160,60),(160,106),(48,161),(98,161),(270,161),(222,161),(160,264),(160,217),(72,82),(248,82),(248,240),(72,240),(160,22),(160,300)]
+    edges=[(0,1),(2,6),(3,7),(4,5),(8,12),(9,12),(10,13),(11,13)]
+    edges+=[(i,j) for j,n in enumerate(((0,1,2,3),(0,1,4,5),(4,5,6,7),(2,3,6,7)),8) for i in n]
+    s='<svg xmlns="http://www.w3.org/2000/svg" width="600" height="344" viewBox="0 0 600 344" role="img"><title>Two positions in a single network. Dashed links leave the two-step neighbourhood.</title><rect width="600" height="344" fill="#0c3237"/>'
+    for o in [12,13]:
+        b={o}
+        for _ in range(2):b=b|{v for e in edges if b.intersection(e) for v in e}
+        cut=[e for e in edges if len(b.intersection(e))==1]
+        assert len(b)==9 and len(cut)==(6 if o==12 else 4)
+        s+=f'<g transform="translate({6+(o-12)*300} 5) scale(.90)">'
+        for i,j in sorted(edges,key=lambda e:e==(2,6)):
+            x,y=xy[i];u,v=xy[j]
+            path=f'M{x} {y}'+(' C16 267 98 299 ' if (i,j)==(2,6) else 'L')+f'{u} {v}'
+            color='#ff966e' if (i,j) in cut else '#a6dec2' if i in b else '#618282'
+            width=4 if (i,j) in cut else 2
+            dash='stroke-dasharray="7 4"' if width==4 else ''
+            s+=f'<path d="{path}" fill="none" stroke="#0c3237" stroke-width="7"/><path d="{path}" stroke="{color}" fill="none" stroke-width="{width}" {dash}/>'
+        for i,(x,y) in enumerate(xy):
+            s+=f'<circle cx="{x}" cy="{y}" r="{12 if i==o else 7}" fill="{"#ff966e" if i==o else "#cff9dc" if i in b else "#0c3237"}" stroke="{"#0c3237" if i in b else "#819d99"}" stroke-width="2"/>'
+        s+=f'<text x="160" y="354" text-anchor="middle" font-size="22" font-family="Georgia,serif" fill="#fbf8ef">{"AB"[o-12]} · {len(cut)} crossing links</text></g>'
+    return s+'</svg>\n'
+
+def build(check=False):
+    outputs={'media/cuts.svg':cuts(),'index.html':home(),'project.html':idea(),'perspective.html':perspective(),
+             'labs.html':labs(),'papers.html':reading(),'history.html':history(),'proofs.html':browse('proofs'),'claims.html':browse('claims')}
+    outputs['echo.html']=d.put((S/'echo.html').read_text(encoding='utf8'),'echo.html')
+    for name in nav.BY_HAND+['pictures/index.html']:
+        text=(S/name).read_text(encoding='utf8')
+        text=nav.put(text,name,'../' if name.startswith('pictures/') else '')
+        outputs[name]=text if '/' in name else d.put(text,name)
+    outdated=[]
+    for name,text in outputs.items():
+        target=S/name
+        if not target.exists() or target.read_text(encoding='utf8')!=text:
+            if check:outdated.append(name)
+            else:target.write_text(text,encoding='utf8',newline='\n')
+    if outdated:raise SystemExit('Rebuild site/build_programme.py for '+', '.join(outdated))
+    print('Current edition:',len(outputs),'files,',len(public),'public Lean entries,',len(claims),'registered claims.')

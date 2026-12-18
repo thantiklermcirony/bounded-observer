@@ -28,16 +28,18 @@ sys.dont_write_bytecode = True  # no __pycache__ in the folder that goes online
 import discovery as d
 from formulas import with_dollars
 
-BUILT_BY = {"project.html": "build_programme.py", "papers.html": "build_programme.py", "labs.html": "build_programme.py",
-            "evidence.html": "build_evidence.py"}
-
-# The documents of llms-full.txt, in reading order. One that is not there yet, or is only a stub, is left out.
+BUILT_BY = {p+".html":"build_programme.py" for p in ("index","project","labs","papers","history","claims","proofs","perspective","echo")}
+BUILT_BY["evidence.html"]="build_evidence.py"
+# Read current limits before the original release. Keep model context concise.
 WHOLE = [
-    ("The whole understanding", "{law}/THE_WHOLE_UNDERSTANDING.md"),
-    ("The One Law", "{law}/THE_ONE_LAW.md"),
-    ("Dictionary", "docs/dictionary.md"),
-    ("Questions and answers", "docs/faq.md"),
-    ("The claims ledger", "docs/claims.md"),
+    ("Current orientation", "README.md"),
+    ("Premises and limits", "docs/assumptions.md"),
+    ("What was corrected", "papers/from-inside-2026-12-17/CORRECTIONS.md"),
+    ("Open problems", "papers/from-inside-2026-12-17/WHAT_IS_LEFT.md"),
+    ("Proof locations", "proofs/README.md"),
+    ("Observatory", "observatory/README.md"),
+    ("Boundary experiment", "observatory/echo/README.md"),
+    ("Registered claims", "docs/claims.md"),
 ]
 STUB = 400  # characters
 # What llms.txt names and what may still be missing. Nothing may.
@@ -149,7 +151,7 @@ def llms_full():
     out = [f"# {d.NAME}: the key documents in one file", "",
            "> This file holds the key documents of The Bounded Observer in full, one after the other, as plain Markdown. It is for "
            "language models, and for anyone who wants to search all of it at once. "
-           f"It was made from the release of {d.in_words(d.LAW.name[-10:])}. Nothing in it has been peer reviewed.", "",
+           f"This is the 18 December 2026 editorial edition. The original scientific releases retain their own dates. Independent review remains open.", "",
            f"Author: {d.AUTHOR}, ORCID {d.ORCID.rsplit('/', 1)[1]}, Independent Researcher, Melbourne, Australia. "
            f"Repository: {d.REPO}. Site: {d.BASE}. A short guide with links: {d.BASE}llms.txt. Text: CC BY 4.0.", "",
            d.MADE, "",
@@ -166,7 +168,7 @@ def llms_full():
 def sitemap():
     """Every page of the site, and the papers as PDF in site/read/."""
     front, pages, reading, philosophy = [], [], [], []
-    found = [*d.SITE.rglob("*.html"), *(d.SITE / "read").rglob("*.pdf")]
+    found = [*d.SITE.rglob("*.html"), *d.SITE.rglob("*.pdf")]
     # Sorted as plain text, because paths sort in another way on Windows than on Linux.
     for page in sorted((file.relative_to(d.SITE).as_posix() for file in found), key=lambda p: (p.endswith(".pdf"), p)):
         file = d.SITE / page
@@ -177,6 +179,8 @@ def sitemap():
             own = d.Own(head)
             if "noindex" in own.meta.get("robots", "") or not (own.canonical or address).startswith(d.BASE):
                 continue
+        if page.startswith("pictures/") or page in ("library.html","evidence.html","nobody-outside.html"):
+            continue
         if page.startswith("philosophy/"):
             day, group = d.newest_day(*(p.name for p in (d.ROOT / "philosophy/editions").iterdir())), philosophy
         elif page.startswith("read/"):

@@ -8,11 +8,11 @@ Marks: **[Lean]** checked by machine. **[H]** a guess about nature. **[Argued]**
 
 ## The picture in seven steps
 
-1. **I am a part, and I cannot hold myself.** Whatever keeps notes has no room for a full note of itself (`no_full_self_portrait`). I can keep only so many notes, so each note lasts a while (`some_note_lasts`). Whatever goes out and comes back within one note I cannot tell from myself (`what_one_note_hears`). So *here* is never a point. To be a point takes endless room (`to_be_a_point_takes_endless_room`) **[Lean]**. This is the **near edge**: what I send as a note begins, and have back as it ends.
+1. **I am a finite part.** I cannot record every state of myself together with an independent choice between two alternatives (`no_full_self_portrait`). I can keep only so many notes, in order, so some note lasts a while (`some_note_lasts`). Whatever goes out and comes back within one note I cannot tell from myself (`what_one_note_hears`). So *here* cannot always be a point. To be a point at every moment takes endless room (`to_be_a_point_takes_endless_room`) **[Lean]**. This is the **near edge**: what I send as a note begins, and have back as it ends.
 2. **I am in the middle of my own sky.** My smallest record can be turned, and that is what tells ways apart. There are three of them, if light goes the same for all (bet *One light*). In the mirror that turns every way out into the opposite way, only one place stays: mine (`the_looker_alone_stays`) **[Lean]**. Everyone is in the middle of their own sky, and nobody is in the middle of them all.
 3. **Far is how long an echo takes.** Nothing else is meant by it.
 4. **There is an edge that I cannot hear beyond.** It is what I send as my life begins, and have back as it ends: the **far edge**. By the clock that belongs to it nobody ever gets there (`one_edge_is_the_road_of_the_ball`) **[Lean]**.
-5. **So I stand between two edges: the length of a moment, and the length of a life.** If no single note lasts half my life, then some moment lies strictly within it (`the_near_edge_is_there`) **[Lean]**. Each stretch of my time has one clock, and no other (`one_clock_for_a_stretch`) **[Lean]**. Let both clocks run at once, each read from where I stand. Together they make a loop that comes home **exactly if** one edge lies strictly within the other (`a_loop_iff_one_within_the_other`) **[Lean]**. If they share an end, one walks on for ever. If they cross, one settles.
+5. **So I stand between two edges: the length of a moment, and the length of a life.** If all my notes have a common span limit below half my life, then some moment lies strictly within it (`the_near_edge_is_there`) **[Lean]**. Each stretch of my time has one clock, and no other (`one_clock_for_a_stretch`) **[Lean]**. Let both clocks run at once, each read from where I stand. Together they make a loop that comes home **exactly if** one edge lies strictly within the other (`a_loop_iff_one_within_the_other`) **[Lean]**. If they share an end, one walks on for ever. If they cross, one settles.
 6. **The middle and the far end lie across from each other on that loop.** Half a round leads from me to what is infinitely far, and the other half leads back to me from the other side (`from_the_middle_to_the_far_end`) **[Lean]**.
 7. **After one round I am home, but turned over.** Every place is back, and the sheet has become its own negative. Only after two rounds is it what it was (`once_round_leaves_a_sign`) **[Lean]**. That is the strip of Moebius. It is the sign that a smallest record shows after a full turn (`a_full_turn_leaves_a_sign`), and experiments have seen that one with neutrons, in 1975.
 
@@ -32,7 +32,7 @@ I stay at one place while a note lasts. Is whatever can be asked of me there as 
 
 **In light they fill it** (`in_light_they_fill_the_ball`) **[Lean]**. Records only pass each other there, and each comes by my place.
 
-**In almost every web they fill it** (`in_almost_every_larger_web`) **[Lean]**. The webs in which my own line asks the whole ball, and nothing else, lie as near as you like to every web, and all round each of them it is the same.
+**For an open dense set of interactions they fill it** (`in_almost_every_larger_web`) **[Lean]**. Here and below, “almost every” means open and dense for the given web. The interactions in which my own line asks the whole ball, and nothing else, lie as near as you like to every web, and all round each of them it is the same.
 
 **For a looker who is alike on both sides: no.** If the web too is alike on both sides, they never learn left from right, however long the note (`alike_on_both_sides`, `the_same_light_and_a_looker_alike_on_both_sides`) **[Lean]**. They know how far off a thing was, and not on which side. So to have a whole space round one takes a little lopsidedness, in oneself or in the web. The smallest amount is enough in principle.
 
@@ -169,12 +169,12 @@ So far two acted on each other only where they met. Now they never meet, and som
 
 * It is mutual: as I draw you, you draw me (`the_pull_is_mutual`).
 * If all push alike, it is never a push (`alike_draw_each_other`). If one pushes against the other, it is (`opposites_push`).
-* The farther, the less, and *far* is counted in steps. It is the same *far* that can be read from when we begin to disturb each other (`the_pull_goes_by_how_far_you_are`).
+* If the denominator exceeds the largest row sum, the [upper bound on the pull](../../docs/assumptions.md#distance-and-influence) decreases with distance in steps. It is the same *far* that can be read from when we begin to disturb each other (`the_pull_goes_by_how_far_you_are`).
 * It holds a large thing together. Any number of alike bodies cost less together than apart, by the pull of each on every other (`what_holds_a_large_one`), and one more never loosens it (`one_more_holds_better`).
 
 All of these are **[Lean]**. No place is given beforehand, and no distance. Only links.
 
-**The same through every edge** (`the_same_through_every_edge`) **[Lean]**. Say that the messenger does not fade, so that only its links hold it. Draw an edge round any part of the web. What its places give out is what crosses the edge, and nothing else, whatever the shape. So the more links an edge has, the less there is for each (`pull_times_links`). In numbers, the pull does not fall at all with one way across, falls as the distance with two, and as its square with three.
+**The same through every edge** (`the_same_through_every_edge`) **[Lean]**. Say that the messenger does not fade, so that only its links hold it. Draw an edge round any part of the web. What its places give out is what crosses the edge, and nothing else, whatever the shape. For a fixed enclosed source, if all crossing links carry equal flow, the flow per link is inversely proportional to their number (`pull_times_links`). An inverse-square law then requires that number to grow as the square of the distance.
 
 **It is lawful** (`what_a_messenger_keeps`, `a_messenger_is_part_of_a_lawful_whole`) **[Lean]**. Push by one, take back by another, and note what comes home. No mixture of such notes is ever less than nothing, and what is left over, when the echoes of two pushes are told together, is the pull (`the_pull_is_what_is_left_over`).
 

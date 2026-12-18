@@ -1,72 +1,45 @@
-# Maintaining the published Bounded Observer
+# Maintaining the public edition
 
-The public source is [thantiklermcirony/bounded-observer](https://github.com/thantiklermcirony/bounded-observer).
-GitHub Actions publishes `site/` at
-<https://thantiklermcirony.github.io/bounded-observer/> after a push to `main`.
-The GitHub profile points readers to that site and pins this repository.
+The repository serves [The Bounded Observer](https://thantiklermcirony.github.io/bounded-observer/). The existing Pages workflow runs on main. Use one reviewed commit for a presentation update. Keep original predictions, release history and failures available through [History](https://thantiklermcirony.github.io/bounded-observer/history.html).
 
-## Before publishing a change
+## Change the source first
 
-Run from the repository root with Python 3.10+ and Node.js 20+:
+| Area | Source | Output |
+|---|---|---|
+| Front page and reading order | README.md, site/edition.py, site/navigation.py and site/edition.css | GitHub entrance and generated pages |
+| Diagram and identity | site/media/draw.py, site/edition.py, site/media/moment.svg | Committed SVG and PNG assets |
+| Claims and outcomes | registry/claims.json | docs/claims.md and searchable evidence |
+| Theorems | Original Lean packages and the separate proofs/echo/ model | proofs/index.json, proof guides and searchable declarations |
+| Applications | registry/branches.json and observatory/catalog.json | Observatory and branch routes |
+| AI and discovery | llms.txt, site/discovery.py and site/build_discovery.py | Canonical URLs, sharing cards, sitemap and current reading context |
 
-```sh
-python -m pip install -e "toolkit[test]"
-python -m pytest toolkit/tests -q
-python registry/validate_programme.py
-node site/bo.test.mjs
-node --test site/inside-core.test.mjs
-node --test site/valley-world.test.mjs
-node --test site/radiation-model.test.mjs
-node --check site/inside.js
-node --check site/valley-view.mjs
-node --check site/inside-film.mjs
-node --check site/inside-film-player.js
-python registry/legacy/validate_inventory.py
+Keep the paper archives in place. The [edition notes](docs/edition.md) link the dated corrections and previous snapshot. For a new mathematical release, follow [AGENTS.md](AGENTS.md) and the relevant manifest policy. Keep checksum receipts and private working material out of the public web export.
+
+## Rebuild and check
+
+Use Python 3.11+ and Node 20+ from the repository root. Regeneration writes the checked-in pages. Run it when their sources change. The proof directory indexes existing declarations without compiling the libraries.
+
+~~~sh
+python registry/validate_claims.py
+python docs/link_theorems.py
+python proofs/build_index.py
 python site/build_evidence.py
 python site/build_programme.py
-python .github/scripts/formulas.py --check
-python docs/link_theorems.py
 python site/build_reading.py
 python site/build_discovery.py
-git diff --check
-```
+python site/verify.py
+node site/bo.test.mjs
+node --test site/search.test.mjs site/inside-core.test.mjs site/valley-world.test.mjs site/radiation-model.test.mjs
+~~~
 
-Commit generated `site/evidence.html` with its corresponding `registry/atlas.csv`
-edit. The branch and publication registries generate `site/project.html`,
-`site/papers.html` and the current work section of `site/labs.html`; commit those
-pages with their source changes. `docs/link_theorems.py` keeps the links of the
-dictionary and of the questions on the right lines, and `site/build_reading.py`
-makes the reading pages in `site/read/` from the papers of the release; commit what
-they write. `site/build_discovery.py` comes last: it puts the
-tags for search engines and link previews into the other pages and writes
-`site/llms.txt`, `site/llms-full.txt`, `site/sitemap.xml` and `site/robots.txt`;
-commit those too. Regeneration must leave these pages unchanged
-in a clean checkout. The programme validator verifies branch contracts, local
-links and the exact publication snapshot bytes. CI also runs the toolkit,
-browser models, legacy inventory and IDA simulator checks. IDA setup and the
-minimal cross-platform simulator route are in [LAB.md](LAB.md).
+Run **python site/verify.py** alone for a read-only check of the saved edition. It checks the claim, branch, catalogue and proof records, the release inventories, generated pages, local targets, research example and static Lean audit lists. A changed atlas also needs site/build_evidence.py and a comparison with Git. Check the staged files, especially the dated results and any newly generated pages.
 
-Check Project, the Walk, Inside, Atlas, Library, Labs, IDA Live, Radiation,
-Papers and Contribute
-pages after deployment. The Library is a text-light, source-pinned receipt of
-the earlier Atlas. The old Observatory remains a separate runnable project:
-its server routes, database and live features cannot be copied unchanged to
-GitHub Pages. Labs indexes its experiments, results and room source routes.
+Use **python proofs/build_index.py --check --verify-echo** with the pinned Lean toolchain for the separate echo model. The three older proof libraries have their own workflows and dependency pins. See [verification receipts](proofs/receipts.md). A source check alone does not replay Lean proofs. The toolkit and IDA test jobs are defined in [.github/workflows/tests.yml](.github/workflows/tests.yml).
 
-## Preserving the earlier work
+## Preview and deploy
 
-Keep `boundedness-atlas`, `empirical-observatory`, `empirical-architecture`
-and `ida-stateatlas` online in their declared component and history roles.
-Do not delete or force-push their histories. The current project registry is
-`registry/branches.json`; `registry/atlas.csv` retains the earlier claim atlas,
-and `registry/legacy/` preserves the dated wider programme inventory. Frozen
-v2.1 remains under `papers/capstone/`. The October library remains byte-for-byte
-under `papers/library-2026-10-12/`; reproduce its receipt-writing checks in a
-separate working copy. Its later submission/licensing status is recorded in
-[the dated publication receipt](papers/PUBLICATION_STATUS_2026-10-13.md).
+Run **python -m http.server 8000 --bind 127.0.0.1 --directory site** and open [the local preview](http://127.0.0.1:8000/). Check the homepage, diagram, proof search, links between claims and proofs, the reading pages and mobile navigation. For an isolated rendering of what ships, use **python site/export.py ../observer-preview** with a fresh destination. This excludes generators and test scripts.
 
-## Rights
+After the authorised push to main, review [Actions](https://github.com/thantiklermcirony/bounded-observer/actions). The [site workflow](.github/workflows/pages.yml) verifies and exports the presentation, while the tests and proof workflows run separately. A successful deployment alone establishes no proof status. If Pages needs setup, select GitHub Actions under Settings → Pages following [GitHub’s instructions](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
 
-New code is MIT (`LICENSE`), and original text and figures are CC BY 4.0
-(`LICENSE-CONTENT`). The inventory does not relicense the earlier manuscripts,
-datasets, images or linked repositories. See `registry/legacy/README.md`.
+To roll back a published change, use [git revert](https://git-scm.com/docs/git-revert) on the release commit and publish the resulting correction through normal review. Preserve the original commit history.
