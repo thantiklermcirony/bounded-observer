@@ -64,27 +64,60 @@ def shell(slug,title,desc,body,script=False):
 </body></html>
 ''',page)
 
+def quick_links():
+    # One directory for the home page. Direct links into the Observatory
+    # use the same catalogue and anchors as the extension pages.
+    groups=[
+        ("Start here", '<circle cx="16" cy="16" r="13"/><path d="M5 19Q14 5 26 12Q25 24 5 19Z"/><circle class="dot" cx="23" cy="11" r="3"/>', [
+            ('perspective.html','Your perspective'),
+            ('project.html','The mathematics'),
+            ('intro.pdf','Introduction · PDF'),
+            ('pictures/index.html','Moving pictures'),
+            ('philosophy/book.html','Six essays')]),
+        ("Observatory", '<path d="M5 25h22M7 25V15h18v10M7 15a9 9 0 0 1 18 0M16 15l11-11"/><circle class="dot" cx="16" cy="15" r="3"/>', [
+            ('echo.html','Two observers'),
+            ('inside.html','Inside the valley'),
+            ('radiation.html','Radiation model'),
+            ('ida.html','IDA Live'),
+            ('labs.html#tools','All labs and tools')]),
+        ("Evidence", '<path d="M6 6h16M6 12h11M6 18h7M6 24h5M16 21l4 4 8-11"/><circle class="dot" cx="26" cy="6" r="3"/>', [
+            ('proofs.html','Search Lean proofs'),
+            ('claims.html','Search claims'),
+            ('claims.html?kind=F','Failed tests'),
+            (G+'docs/assumptions.md','Assumptions'),
+            (G+F+'WHAT_IS_LEFT.md','Open questions')]),
+        ("Reading", '<path d="M16 9Q9 5 3 7v18q6-2 13 2 7-4 13-2V7q-6-2-13 2v18"/><circle class="dot" cx="23" cy="7" r="3"/>', [
+            ('papers.html','Reading guide'),
+            (G+F+'THE_FOREST.md','From inside'),
+            ('read/the-one-law/index.html','The One Law'),
+            (G+F+'CORRECTIONS.md','Corrections'),
+            ('history.html','Earlier editions')])]
+    def entries(items):
+        return '<ul>'+''.join('<li>'+a(url,name)+'</li>' for url,name in items)+'</ul>'
+    columns=''.join(f'<section><h3><svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32">{symbol}</svg>{name}</h3>{entries(items)}</section>' for name,symbol,items in groups)
+    extensions=[('labs.html#'+b['id'],b['title']) for b in cat['branches'] if b['group']=='extension']
+    data=[('llms.txt','AI guide'),(d.RAW+'proofs/index.json','Proof index'),(d.RAW+'registry/claims.json','Claims'),(d.RAW+'observatory/catalog.json','Observatory catalogue'),(G+'CITATION.cff','Cite')]
+    return f"""<nav class="wrap directory" id="quick-links" aria-labelledby="walk">
+<div class="directory-head"><h2 id="walk">Quick links</h2><a href="labs.html">Visit the Observatory →</a></div>
+<div class="directory-grid">{columns}</div>
+<details><summary>Explore all {len(extensions)} extensions</summary>{entries(extensions)}</details>
+<div class="data-links"><span class="over">For AI and researchers</span>{links(data)}</div></nav>"""
+
 def home():
     body='''<div class="wrap"><div class="hero">
-<div><p class="over">A research programme by Daniel John Murray</p>
+<div><p class="over">Research by <a href="https://github.com/thantiklermcirony">Daniel John Murray</a></p>
 <h1>What can you know <em>from inside?</em></h1>
 <p class="intro">You live in the world you are trying to understand. You can keep only part of what happens. What can a record that small tell you about the whole?</p>
-<div class="actions"><a class="button" href="echo.html">Try the two observers <span aria-hidden="true">→</span></a><a href="intro.pdf">Read the three-page introduction</a></div>
-<p class="author">A mathematical example you can explore in two minutes.</p></div>
+<div class="actions"><a class="button" href="echo.html">Compare echoes <span aria-hidden="true">→</span></a><a class="jump" href="#quick-links">Quick links <span aria-hidden="true">↓</span></a></div>
+<p class="author">Two minutes · <a href="intro.pdf">Three-page guide (PDF)</a></p></div>
 <img class="heropic" width="620" height="610" src="media/return.svg" alt="An observer sends a signal from a ridge and receives a return from across the sky."></div>
 <div class="strip"><em>Go out. Come back. Compare.</em><span class="footnote">Working research · Independent review open</span></div></div>
-<div class="band"><div class="wrap pair">
+'''+quick_links()+'''<div class="band"><div class="wrap pair">
 <img src="media/cuts.svg" width="600" height="344" alt="The same network seen from two stations, with six and four crossing links respectively.">
 <div><div class="over">One network, two listeners</div><h2>The echoes agree.<br>The boundaries differ.</h2>
 <p>Choose either station and send one signal. Every ordinary return agrees, even if you wait forever. Yet six links leave one neighbourhood and four leave the other. One extra operation reveals the difference.</p>
 <div class="actions"><a href="echo.html">Make the comparison →</a><a href="labs.html#boundary">Check the assumptions</a></div></div></div></div>
-<div class="wrap"><section class="block" id="walk"><h2>Three ways in</h2><div class="route">'''
-    for i,(title,text,href,cta) in enumerate([
-        ('Your own perspective','What survives when you remember an event? Begin with a person, a clock and a record.','perspective.html','Take the six steps'),
-        ('The mathematics','Read the assumptions behind finite records, motion and the proposed connection to gravity.','project.html','Follow the argument'),
-        ('The Observatory','Try the models, read their predictions and see which ones failed. Each extension has its own test.','labs.html','Visit the Observatory')],1):
-        body+=f'<article><span class="count">0{i}</span><h3>{title}</h3><p>{text}</p>{a(href,cta+" →")}</article>'
-    body+='</div></section>'
+<div class="wrap">'''
     body+=block('What would change our minds?',f'''<p>The key open question is whether one account of a physical system can predict both how a body moves and how its boundary records change. The mathematics gives conditional results. A distinct physical prediction still needs to face an independent measurement.</p>
     <div class="shelf">'''+''.join(f'<a href="claims.html?kind={k}"><em>{marks[k]}</em>{v}</a>' for k,v in zip(kinds,["Proved under premises","Derivations under review","Hypotheses","Failed extensions"]))+f'''</div><p class="quiet">The register covers {len(claims)} selected claims. The proof directory counts formal statements separately.</p>'''+links([('proofs.html','Find a Lean statement'),('claims.html?kind=F','Read the failures'),('papers.html','Read the papers')]),'failed')
     return shell('index','What can you know from inside?', 'Explore the limits of finite records in a two-observer experiment. Read the assumptions, Lean proofs, open questions and failed tests.',body+'</div>')

@@ -1,10 +1,10 @@
-![The Bounded Observer. Go out. Come back. Compare. Daniel John Murray.](site/media/entrance.png)
+[![The Bounded Observer. Go out. Come back. Compare. Daniel John Murray.](site/media/entrance.png)](https://thantiklermcirony.github.io/bounded-observer/)
 
 # What can you know from inside?
 
 You are part of the world you are trying to understand. You can keep only some of what happens. **Which differences can you discover from the records you have, and what would you have to do to discover the rest?**
 
-[Explore the website](https://thantiklermcirony.github.io/bounded-observer/) · [Three-page introduction](site/intro.pdf) · [Guide for AI](llms.txt)
+[**Explore the website**](https://thantiklermcirony.github.io/bounded-observer/) · [Quick links](https://thantiklermcirony.github.io/bounded-observer/#quick-links) · [Observatory](https://thantiklermcirony.github.io/bounded-observer/labs.html) · [Lean proofs](https://thantiklermcirony.github.io/bounded-observer/proofs.html) · [Evidence](https://thantiklermcirony.github.io/bounded-observer/claims.html) · [Reading guide](https://thantiklermcirony.github.io/bounded-observer/papers.html) · [For AI](llms.txt)
 
 ## Start with two observers
 
@@ -18,11 +18,11 @@ The example needs a coordinated operation across the network. It shows what beco
 
 | I want to understand | Start here |
 |---|---|
-| My own place in the argument | [Six steps from access to prediction](https://thantiklermcirony.github.io/bounded-observer/perspective.html) and [the essays](philosophy/editions/2026-10-13/reading-guide.md) |
+| My own place in the argument | [Three-page introduction](site/intro.pdf), [six steps from access to prediction](https://thantiklermcirony.github.io/bounded-observer/perspective.html) and [the essays](philosophy/editions/2026-10-13/reading-guide.md) |
 | The mathematical foundations | [Assumptions and limits](docs/assumptions.md) and [the current map](papers/from-inside-2026-12-17/THE_FOREST.md) |
 | Which statements Lean checks | [Search the proofs](https://thantiklermcirony.github.io/bounded-observer/proofs.html) or [browse the source directory](proofs/README.md) |
 | Which predictions passed or failed | [Search the evidence](https://thantiklermcirony.github.io/bounded-observer/claims.html) or [read the register](docs/claims.md) |
-| Where to find the laboratories and applications | [The Observatory](observatory/README.md) |
+| Where to find the laboratories and applications | [Eight extensions](https://thantiklermcirony.github.io/bounded-observer/labs.html#extensions) and [the Observatory catalogue](observatory/README.md) |
 | Where to find the papers and their corrections | [Reading order](https://thantiklermcirony.github.io/bounded-observer/papers.html) and [dated corrections](papers/from-inside-2026-12-17/CORRECTIONS.md) |
 
 ## Where the work stands
@@ -37,7 +37,7 @@ This is a research programme awaiting independent review. A theorem checks an im
 
 ## Research record
 
-Daniel John Murray · Independent researcher, Melbourne, Australia · [ORCID](https://orcid.org/0009-0005-1794-5945)
+[Daniel John Murray](https://github.com/thantiklermcirony) · Independent researcher, Melbourne, Australia · [ORCID](https://orcid.org/0009-0005-1794-5945)
 
 Murray set the questions and the framework. Claude assisted with the original proofs, code, figures and manuscripts. OpenAI Codex assisted with this edition, the audit and the new example. The author is responsible for the claims.
 
