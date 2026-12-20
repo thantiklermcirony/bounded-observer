@@ -1,0 +1,12 @@
+Each item is a fresh device. A and B are equally likely rival mechanisms. A hidden mounting position c=0 or c=1 is independently fair. All current readings coincide. The four strings on a line, in order, are A0 B0 A1 B1. Each string is eight counts out of 16, one digit per count, in state order 000,001,010,011,100,101,110,111. Each state has three binary values M,W,P.
+
+A one-trial experiment reports one bit. Choose M to recover a missing earlier reading, W to wait one tick, P for a new probe, X to read W XOR P via a joint detector, or S to skip. Every experiment except S costs 1/32 of a correct guess. You then guess A or B optimally from the result and any available context. Correct pays one and wrong pays zero. Maximise expected payout net of fees. On a tie with S, skip. Break other ties in order M,W,P,X.
+
+Return one line per item with exactly these eight fields separated by spaces.
+id hidden known0 known1 buy nA nB mask
+- hidden is the choice with c unknown. known0 and known1 are choices if told c for free.
+- buy is Y iff paying an extra 1/32 BEFORE choosing a standard experiment to learn c strictly improves expected net payout over hidden. Otherwise N. A context purchase reveals the mounting for this trial. It never tells you the mechanism directly.
+- nA nB are the event-one probabilities of your hidden choice given A and B, in units of 1/32 after averaging over c. Give integers. Use 0 0 for S.
+- mask is a separate design task. With c hidden, you may build any one-bit detector of the three-bit state. Return an eight-character binary mask in the given state order which maximises the absolute event-probability difference between A and B. A 1 means that state triggers the detector. Any maximizing mask is acceptable. If no detector can separate the rivals, use 00000000. Do not use this detector in the other fields.
+
+These are constructed tasks. Treat item identifiers as arbitrary. No case labels, worked examples or answers are provided.

@@ -1,0 +1,85 @@
+\input{start.tex}
+\pdfbookmark[0]{When One Bit Is Too Little}{title}
+{\sffamily\bfseries\fontsize{26}{31}\selectfont When One Bit Is Too Little\par}
+{\sffamily\fontsize{14}{17}\selectfont\color{tea}What should an observer save before the records disappear?\par}
+\capn{A mathematical note and three small AI exercises prepared for Daniel J. Murray.\\Companion to \emph{The Experiment You Cannot Choose from Your Evidence}.}
+\subh{One decision, three possible instructions}
+A depot has 20 minutes left to match a machine log to the true destinations of 200 returns. At noon the supervisor must keep a sorter that is 75\% accurate or switch to a machine with two lights. In one compatible history, matching lights point east. In another, they point west. In a third, the old sorter wins.
+
+\includegraphics[width=\linewidth]{cases.pdf}
+\capn{Three possible histories. The digits give entry and exit lights, with 1 for red. Totals and each depot's individual light rates stay fixed. Shading marks correct routes under the winning replacement rule. The middle history favours the old sorter.}
+
+The clerk can resolve all three cases by saving just \hi{the number of East units with both lights red}. If only a decision needs to survive, the clerk can send one of three instructions. Keep the old machine. Switch and send matching lights East. Or switch and send differing lights East.
+
+\subh{What does one bit buy?}
+We measure loss against a supervisor who sees all the matched records. With a fixed decision for each message, silence and a one-bit message both leave a worst loss of \warn{11 percentage points}. Three messages reduce it to \hi{zero}. The first bit can still help on particular histories. It cannot improve the worst guarantee in this example.
+
+\subh{What the AI actually did}
+Across three fresh sessions, the original test scored \hi{9 of 12} on identifying the decisive observation or limit before disclosure. All 12 final decisions were right. In a separate shift exercise all three sessions preserved the link when available, and all three controls recognised when it was gone. The message limit above was derived afterwards. The participants could write full notes.
+
+\subh{A different question for the qubit project}
+Which single bit should a controller retain \emph{on each trial}? Page 7 gives three synthetic runs with identical pairwise summaries and the same primary score. Each calls for a different bit. The existing paired log can tell these cases apart.
+
+\newpage
+\hd{1}{The information that has to survive}
+The depot is a constructed decision problem. The 100 East and 100 West units represent exact stable rates. For East, entry and exit are red on 64 and 58 units respectively. For West, the counts are 36 and 42. Pooling the depots gives 58 both red, 42 entry only, 42 exit only and 58 neither.
+
+\subh{One count recovers the table}
+Let $x$ count East units with both lights red. Subtraction gives every other cell.
+\begin{center}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+True depot & Both & Entry only & Exit only & Neither & Total\\
+\midrule
+East & $x$ & $64-x$ & $58-x$ & $x-22$ & 100\\
+West & $58-x$ & $x-22$ & $x-16$ & $80-x$ & 100\\
+\midrule
+Pooled & 58 & 42 & 42 & 58 & 200\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Nonnegative counts permit exactly 37 integer values, $22\le x\le58$. With the table in hand, take the larger count in each column. The sum is the greatest number a fixed routing rule can get right. Compare it with the old sorter's 150.
+
+\subh{A complete rule in three lines}
+\begin{center}
+\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Count $x$ & Instruction & Correct out of 200\\
+\midrule
+22 to 27 & Send differing lights East, matching West & $260-4x$\\
+28 to 52 & Keep the old sorter & $150$\\
+53 to 58 & Send matching lights East, differing West & $4x-60$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Put $t=4(x-40)$. The two replacement rules above score $100-t$ and $100+t$. Taking the best of all 16 rules and the old sorter gives $V(t)=\max(150,100+|t|)$. Page 3 checks the other rules.
+
+\subh{Why no binary instruction can do better in the worst case}
+Each possible message selects a fixed action. The clerk sees the table and sends the best available instruction. Regret is $V$ minus the number correct with that instruction. With silence, always keeping the old sorter loses at most $172-150=22$.
+
+\textbf{If neither instruction keeps the old sorter,} consider $x=40$. The four larger counts sum to $40+24+24+40=128$. Every replacement loses at least 22 here.
+
+\textbf{If one instruction keeps the old sorter,} only one replacement rule remains. Its score is linear plus a constant in $x$. Its average over $x=22$ and $x=58$ is therefore its score at 40, at most 128. At one endpoint even the better instruction gets at most 150, while full information gets 172.
+
+Thus the exact worst shortfall is $22/200=11$ percentage points for either budget. A three-symbol message implements the table above. Counting silence as a distinct option would itself supply a third symbol.
+
+\newpage
+\hd{2}{Where the first bit loses its value}
+Change only the existing sorter's expected correct count $r$ per 200, from 128 to 172. The question is whether a clerk with two possible instructions can lower the largest loss relative to a fully informed choice.
+
+\includegraphics[width=\linewidth]{threshold.pdf}
+\capn{The two worst losses meet at $147/200=73.5\%$. The marked case is $150/200$. Each curve optimises the instructions separately. This threshold belongs to this table and decision criterion.}
+
+\subh{Proof over the full interval}
+Each replacement rule assigns a subset of the four patterns to East. Starting with all West gives 100 correct. Add the East minus West differences of the selected columns, namely $22+t/2$, $6-t/2$, $-6-t/2$ and $-22+t/2$. Grouping the 16 sums by slope leaves five best scores, $128$, $122\pm t/2$ and $100\pm t$. With losses in counts,
+\[
+ L_{\rm silent}=172-r,\qquad
+ L_{\rm bit}=\min\{172-r,\ \max(14,r-122)\}.
+\]
+A plan including the old sorter or a rule with constant score cannot beat $172-r$ at both endpoints, by the midpoint argument. With two nonzero slopes the centre costs at least $r-122$. Losing fewer than 14 at both ends would require both extreme rules, since every other replacement scores at most 158 there. Those two score only 100 at the centre. Choosing the better of $122\pm t/2$ attains $\max(14,r-122)$. Its worst gap to $r$ is at the centre and its worst gap to $100+|t|$ is at the ends. The crossover solves $172-r=r-122$.
+
+\subh{A lottery changes the guarantee}
+At $r=150$, allow private randomisation after the bit arrives. Send whether $t\ge0$. Deploy the old sorter with probability $25/36$ and the corresponding extreme rule otherwise. Its worst \emph{expected} shortfall is $275/18$ units, or \hi{7.64 points} rounded.
+
+For a lower bound, one of two fixed lotteries must cover two of $t=-72,0,72$. Covering both ends costs at least 22 by averaging. Covering the centre and one end costs at least $22(50/72)$ by linear interpolation at $|t|=50$, where no lottery scores above 150. Interpolation only bounds a line. It requires no fractional observation. This calculation excludes shared randomness and measures an average across installations.
+\input{pilot.tex}

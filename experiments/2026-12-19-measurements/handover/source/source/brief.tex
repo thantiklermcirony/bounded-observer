@@ -1,0 +1,39 @@
+\input{start.tex}
+\hypersetup{pdftitle={Which Bit Should a Qubit Controller Keep?}}
+\lhead{\sffamily\small\color{dim}THE BOUNDED OBSERVER \quad / \quad RESET STUDY}
+\lfoot{\footnotesize\sffamily\color{dim}Methods note for Daniel J. Murray \quad / \quad Synthetic checks only \quad / \quad 19 December 2026}
+\rfoot{}
+{\sffamily\bfseries\fontsize{21.5}{24}\selectfont Which bit should a qubit controller keep?\par}
+{\sffamily\fontsize{13}{16}\selectfont\color{tea}A test of what survives aggregation in a reset experiment\par}
+
+A circuit label $H$ and a first readout $M$ are both available before a later binary readout $Y$ following reset. A controller can save one bit per trial. Which Boolean function of $H$ and $M$ should it store to forecast the probability that $Y=1$?
+
+\subh{What to retain}
+Keep the assigned setting, the first and final readouts, and verified execution order and timing on the same trial. For a compact analysis table, retain the number of trials $N$, the number of first ones $m$, the number of final ones $y$ and the number of joint ones $c$ for each setting within each block and panel.
+\[
+ \big(n_{11},n_{10},n_{01},n_{00}\big)_{M,Y}
+       = (c,\ m-c,\ y-c,\ N-m-y+c).
+\]
+If all three pairwise tables for $H,M,Y$ already exist, \hi{one extra count of $H=M=Y=1$} within each block and panel fixes the entire binary table. Keep the trial log for timing and sequence checks.
+
+\subh{Why the extra count matters}
+We constructed three synthetic runs with identical setting--$M$, setting--$Y$ and $M$--$Y$ tables. Each passed the existing primary numerical rule with the same retention ratio, 0.814525. Their best one-bit forecasts differed.
+
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Run & Selected bit & $H$ alone & Selected bit gain & Both inputs\\
+\midrule
+Minus & $H$ OR $M$ & 29.16 & \hi{41.61} & 54.16\\
+Zero & $H$ & 29.16 & \hi{29.16} & 29.16\\
+Plus & $H$ AND $M$ & 29.16 & \hi{41.61} & 54.16\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\capn{Gains over a constant probability forecast in millionths of Brier loss. Larger is better. All 16 Boolean functions were tested. Inverting the bit and swapping forecasts is equivalent.}
+
+For each of 20 settings, $N=5{,}000$ and $m=1{,}000+3{,}000H$. Holding $y$ fixed, we set $c=my/N+(2H-1)k$ for $k=-10,0,10$. Ten settings in each class cancel the change in the pooled table. Repeated panels are identical by design. This demonstrates a mathematical ambiguity and makes no claim about processor behaviour.
+
+\subh{One prospective comparison}
+Keep the primary test fixed. On the first panel select a bit and fit its two forecast rates. Score them unchanged on the other panel and reverse direction. Report the mean reduction in squared forecast error relative to $H$ alone, with uncertainty across independent blocks. Compare with both inputs and a broken-pair control. This secondary test concerns prediction. A physical effect of feedback would require a separate intervention.
+\end{document}

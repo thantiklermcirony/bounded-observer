@@ -1,0 +1,174 @@
+\newpage
+\hd{3}{Recovering the boundary count}
+If a site belongs to both first neighbours' lists, it already has two inward links. It can have at most one more link inside the second ring. This small restriction on \emph{shared} sites makes the inversion possible. Other sites may have two links within the ring.
+
+\subh{The missing integers}
+Let $G_*=\operatorname{diag}(g)$, $W=\ell r^\top+r\ell^\top$ and define
+\[
+ x=g^\top F n,\qquad y=g^\top Fg,\qquad z=\sum_i g_i z_i .
+\]
+The following scalar is observable from page 3.
+\[
+ \Delta=\frac{2(B_{LL}B_{RR}+B_{LR}^2)-Q}{4}-t^2a
+       =2t(x-z)+y. \tag{2}
+\]
+For a check, substitute $D=W-2G_*$ in the trace. Its three component traces are
+\begin{align*}
+ \tr(WTWT)&=2(B_{LL}B_{RR}+B_{LR}^2),\\
+ \tr(G_*TWT)&=2(t^2 a+t x+y),\\
+ \tr(G_*TG_*T)&=t^2a+2tz+y .
+\end{align*}
+For each shared row $i$, $F$ has at most one nonzero entry, a one. Thus $(F\ell)_i(Fr)_i=(Fg)_i$. This gives the middle trace. Squaring the entries of $F$ on the shared submatrix leaves them unchanged, giving the last trace.
+
+\subh{Integer division and the five-door extension}
+If $a<s$, then $0\le y\le a<2t$. The quotient and remainder upon dividing $\Delta$ by $2t$ are $u=x-z$ and $y$. For degree three everywhere on the second ring, $z=0$.
+
+For $d=5$ and degrees at most three, $z$ is the unique integer satisfying
+\[
+ 0\le z\le y,\qquad z\equiv y\pmod{2},\qquad 2y\le u+z\le a+y.
+\]
+Indeed, $y-z$ counts both ends of links between shared sites. The $y$ rows pointing to shared sites, including extra walls, each contribute two to $x$. Each other shared row contributes at most one. If $y\le1$, parity suffices. Otherwise $a\le3$ gives an interval of length $a-y\le1$, so parity again ensures uniqueness. Put $x=u+z$.
+
+\subh{Count the unspent ends}
+Set $J_F=\one^\top F\one$. Since $\one=n-g$, we obtain
+\[
+ J_F=\Sigma-t(2s+2a)-2x+y,\qquad
+ \boxed{K=3(2s-a)-2s-J_F.}
+\]
+When $a=s$, skip division and use $J_F=B_{LL}-ts$ since $\ell=\one$. The final formula starts with three ends per site, removes all inward ends and subtracts both ends of each internal edge and every missing end. This proves the theorem. \hfill$\square$
+
+\newpage
+\hd{4}{Checking the theorem and breaking its premise}
+\subh{The two original stations}
+Both give $a=2$ and $(B_{LL},B_{LR},B_{RR})=(10,6,12)$. The pair amplitude changes the trace $Q$. Applying the reconstruction gives the two different answers.
+\begin{center}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+Station & $Q$ & $\Delta$ & $x$ & $y$ & $z$ & $J_F$ & $K$\\
+\midrule
+A &208&18&4&2&0&4&\hi{6}\\
+B &248&8&2&0&0&6&\hi{4}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+For these two known candidates with all links active, only the pair trial is needed. As an ideal illustration, classify as B if the pair returns at least 1,015 times in 20,000 independent runs. The binomial error is 2.58\% at A and 3.14\% at B. These figures assume exact preparation and readout. They do not cover arbitrary networks or systematic noise.
+
+\subh{A finite check with five doors}
+Fix the membership of the left and right lists for each overlap. Enumerate simple internal graphs with at most one internal link per shared site and at most two elsewhere. Assign each unused end to a fresh exterior leaf or a wall. All exterior continuations give identical local returns through tick five because the exterior is three steps away.
+
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Degree on second ring & Labelled cases & Representatives & Readout vectors\\
+\midrule
+Exactly three & 160,549 & 1,120 & 268\\
+At most three & 6,790,935 & 34,410 & 1,325\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\capn{The second row includes the first. Counts fix the two sets up to relabelling. They concern arrangements in the second ring and counts of missing ends, not distinct universes or independent experiments.}
+
+Components inside the ring are paths or cycles, including isolated sites. Sort their colour sequences up to reversal and, on cycles, rotation. Colours encode membership and extra walls. We propagated exact door amplitudes on one representative per class and checked every inferred cut against a separate graph search. All agreed. For the first row alone, the triple $H_4(L,R),H_5(L,R),b_5$ suffices by a finite lookup. Every two-element subset of that triple has collisions.
+
+\subh{A counterexample differing in one site's degree}
+Take $L$'s list $0123$ and $R$'s list $2345$. For each example connect unused live ends to distinct exterior leaves. In world C there are no internal links and every second-ring site has degree three. In world D add links $03$ and $25$, and raise only site $3$ to degree five. The cuts are \hi{10 and 8}. Both give
+\[
+ (H_4(L,R),H_5(L,L),H_5(L,R),H_5(R,R),b_5)
+ =\left(\frac{34}{125},\frac{236}{625},\frac{172}{625},\frac{236}{625},\frac{57856}{390625}\right).
+\]
+The decoder returns ten in both. Checking that its inputs are consistent integers cannot certify its degree assumption.
+
+\newpage
+\hd{5}{Which measurement should come next?}
+A useful observer should be able to recognise when two candidate explanations fit, choose a new observation and predict what each explanation would produce. The two ambiguities above reward different choices.
+
+\subh{An exact three-option comparison}
+Suppose a trial reports one event, and either candidate is equally likely. For event probabilities $p_1,p_2$, the best one-trial chance of choosing correctly is $(1+|p_1-p_2|)/2$. Thus the largest absolute probability gap wins for a fixed menu of equally priced trials. Here we compare three local measurements.
+
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Measurement & A versus B & C versus D\\
+\midrule
+Both connected doors occupied, tick 5 & \hi{0.59013} & 0\\
+Left door and first wall occupied, tick 5 & 0.02354 & 0.01001\\
+Uniform single-excitation return, tick 6 & 0 & \hi{1.87108}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\capn{Absolute differences in event probabilities, in percentage points. The first two rows use the same initial pair. The last launches and projects onto the equal superposition of all five station doors. All three are model predictions.}
+
+\textbf{A versus B.} Any amount of waiting with a single excitation leaves the evidence tied. Change the launch. An interacting pair distinguishes the two at tick five.
+
+\textbf{C versus D.} The five readings of the theorem leave the evidence tied, even though the decoder outputs a number. A different final pair at tick five already separates the two, with amplitudes $-29696/390625$ and $-29952/390625$. If a sixth tick is affordable, the simpler uniform single-excitation return gives a much larger probability gap. Its amplitudes are $4205/15625$ and $4717/15625$. All one-excitation return entries agree through tick five.
+
+\subh{A proposed blind challenge for scientific AI}
+Give an agent two labelled candidate maps, hide which one generated the initial record, and limit its measurement budget. Require the agent to name the remaining possibilities, select a probe and commit to both predicted probabilities before seeing a new result. Allow it to say that none of the available measurements can help.
+
+Use fresh maps, randomised door names, a control with only uninformative actions, and cases in which known link counts are unreliable. Score uncertainty, predictive log loss and cost. Compare with a fixed extra tick, a fixed pair launch and an explicit likelihood calculation using the same maps. For unequal costs or many trials, choose a loss and cost model before comparing strategies.
+
+\capn{These examples were chosen during analysis. They teach the distinction and supply test fixtures. They provide no independent estimate of an AI system's ability to select experiments.}
+
+\input{decision.tex}
+\newpage
+\hd{7}{When the crossing links switch}
+Return to the original graph on page 2. Fix the hidden station. Only the links leaving that station's radius-two ball can go dormant. A dormant link leaves a wall at each end. Draw a pattern before a trial and hold it fixed for the trial. The links may be correlated. The same distribution must apply to the two probe types.
+
+\subh{One local reading counts a change}
+Let $m$ denote the structural count, $D_0$ the number dormant, $K=m-D_0$, and $a_5$ the signed uniform single-excitation return amplitude. Direct propagation gives
+\[
+ a_5=\frac{-509+16D_0}{3125},\qquad
+ \Delta\E[K]=-\frac{3125}{16}\Delta\E[a_5].
+\]
+A crossing cannot be traversed and reversed before tick six. Replacing it with a wall adds one shortest return at tick five. In this graph each affected inside endpoint has one shortest route from the station. Each new return contributes $(2/5)^4/5$. The slope is identical for A and B. The offset in terms of $K$ depends on $m$.
+
+\subh{The second local reading identifies the station}
+Let $P_5=\E[b_5^2]$ be the pair return probability and $\bar D=(3125\E[a_5]+509)/16$. Use a phase reference for the signed single-excitation mean. Squaring an average amplitude cannot generally replace averaging the event probability. Form
+\[
+ F_*=(390625/64)^2P_5-244000\bar D.
+\]
+We chose the coefficient after examining the possible patterns. Exhaustive enumeration gives the following bounds, which survive arbitrary mixtures by linearity.
+
+\begin{center}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Station & Patterns & Minimum $F_*$ & Maximum $F_*$ & $\E[K]$\\
+\midrule
+A & 64 & 1,667,024 & 1,779,556 & $6-\bar D$\\
+B & 16 & 1,908,304 & 1,999,396 & $4-\bar D$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+With exact means the intervals are disjoint. For estimated means, the midpoint rule is safe conditional on $47\,656\,250|\delta a|+(390625/64)^2|\delta P|<64\,374$, where the errors concern the two means. Report unresolved cases if uncertainty straddles the decision threshold.
+
+\subh{A separately observable comparison}
+The repository's coordinated exchange [1] predicts $R(x)=\E[x^K]$ for a setting-independent law, hence $R'(1)=\E[K]$. This provides an independent measurement protocol to compare with the local prediction above. Both calculations use the same switches and the same definition of a crossing. Their agreement within this model cannot establish a physical relation between area and entropy.
+
+\newpage
+\hd{8}{Where the argument stops}
+\subh{Unequal paths can hide a change}
+For a ball of radius $h\ge1$, let $c_v$ be the number of shortest paths to an inner endpoint $v$ of a crossing. With only cut switches and the same meeting rule, each new wall there changes the uniform one-excitation amplitude at tick $2h+1$ by
+\[
+ \frac1d\left(\frac{2}{d}\right)^{2h} c_v^2.
+\]
+Choose a shortest outward path and a shortest return independently. The wall takes one step. No immediate door reversal is needed along these paths, so all terms have the same positive coefficient. With equal $c_v$ the change measures the dormant count. In general it measures a weighted sum.
+
+For $d=3$ take vertices $r,x,y,u,v,z,w$ and links $rx,ry,xu,xv,yv,uz,vw,zw$. Use root $r$ and radius two. The two crossing endpoints $u,v$ have one and two shortest routes. Keeping $uz$ dormant always, or keeping $vw$ dormant one quarter of the time with both active otherwise, gives the same expected uniform echoes through tick five. The mean active counts are \hi{1 and 1.75}. This is a failure of that statistic.
+
+\subh{What a solution of the larger problem would require}
+The open problem in Murray's programme [2] asks whether independent measurements of motion, geometry and boundary information agree in one changing system. We have counted links from station records in a specified network. We supplied the meeting rule, the local structural assumptions and the graph distance used to define the ball. The calculation does not derive a metric, a gravitational field or a claim about conscious observation.
+
+A stronger test would fix a body and a distance observable before changing the network state. Predict the body's motion, the distance response and the independently measured boundary change. Compare a single conversion factor across unseen regions. A failure in one region must remain admissible.
+
+\subh{Sources and reproduction}
+{\small
+[1] D.\ J.\ Murray, \href{\repo/observatory/echo/README.md}{Can an echo count a boundary?} and \href{\repo/observatory/echo/walk.py}{walk implementation}, \emph{The Bounded Observer}, revision \texttt{4753353}. Source of the 14 sites, meeting rule, single-excitation obstruction and collective experiment.
+
+[2] D.\ J.\ Murray, \href{\repo/papers/from-inside-2026-12-17/WHAT_IS_LEFT.md}{What is left}, Kind 5, item 11. The link between body dynamics and boundary response remains open.
+
+[3] J.\ K.\ Gamble et al., \href{https://doi.org/10.1103/PhysRevA.81.052313}{Two-particle quantum walks applied to the graph isomorphism problem} (2010). S.\ D.\ Berry and J.\ B.\ Wang, \href{https://doi.org/10.1103/PhysRevA.83.042317}{Two-particle quantum walks, entanglement and graph isomorphism testing} (2011). Using interacting walks to distinguish graphs has prior literature. This note studies a specified local cut observable.
+
+\textbf{Companion files.} Run \texttt{python check.py new-results}, \texttt{python choices.py} and \texttt{python trials.py}. The implementation uses exact fractions for the walk and decimal arithmetic for binomial tails. No external data or packages are needed for these checks.\par}
+\end{document}

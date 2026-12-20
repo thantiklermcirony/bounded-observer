@@ -1,0 +1,87 @@
+
+\newpage
+\hd{1}{What the original rule permits}
+Take the all-traveller law in Daniel J. Murray's \emph{The One Law}, section 2, in \law. The law assigns a number to each closed journey. It requires a nonnegative answer when any complex mixture of journeys is paired with its echo, including all ways of permuting any number of identical travellers.
+
+\subh{A direct test in the project's own model}
+For a finite room $\mathbb C^D$ use the full matrix algebra, adjoint for the echo and the ordinary \emph{unnormalized} trace for the value of a loop. For $k$ travellers let
+\[
+ X_i=(A_{i1}\otimes\cdots\otimes A_{ik})P_{\sigma_i},
+ \qquad Y=\sum_i c_iX_i .
+\]
+Here the $A_{ij}$ describe trips and $P_\sigma$ permutes the tensor factors. Expanding $\Tr(Y^\dagger Y)$ in a product basis contracts indices along the cycles of the closing permutation. Each cycle contributes the trace of its ordered product. Thus the crowd expression is exactly
+\[
+ \Tr(Y^\dagger Y)=\sum_{i,j}|Y_{ij}|^2\ \ge 0 .
+\]
+Any two unitary ticks in the same room pass this test. A local reading requires choosing a preparation and a receiver. That choice supplies information beyond the inequality.
+
+\subh{Specify the observation before asking what it fixes}
+Study a translation-invariant lossless walk with $d$ internal labels per site, range $b$ and one selected unit vector $v$ called the port. With $z=e^{-ik}$ set
+\[
+ W(z)=\sum_{x=-b}^b W_x z^x,\quad W(z)^\dagger W(z)=I\quad (|z|=1),
+ \qquad g_t(z)=v^\dagger W(z)^t v=\sum_x a_{t,x} z^x .
+\]
+The data are the complex amplitudes $a_{t,x}$ after uninterrupted evolution. Reprepare for each duration. Translate the receiver or bring the signal back by a known translation. An interference reference retains the sign and phase. Intensities alone usually discard needed information.
+
+A ring of $N>2bT$ sites suffices through tick $T$ without wrap-around ambiguity. Each ring is a finite room. Derivatives in $z$ refer to the common finite-range rule extended to the circle. A single finite spectrum by itself does not define a derivative.
+
+\proofs{Crowd.lean imports the project's InsideKernel.Skeleton and applies its matrix theorem to three labels and to finite rings. A walk, its locality, the selected port and a time step are additional structure.}
+
+\newpage
+\hd{2}{Two worlds diverge on the third tick}
+Put $c=(z+z^{-1})/2$, $s=(z-z^{-1})/2$ and launch $v=e_0$. In the ordered basis $e_0,e_1,e_2$ use the two range-one rules
+\[
+ W_\nu(z)=\begin{pmatrix}c&0&s\\s&0&c\\0&z^\nu&0\end{pmatrix},
+ \qquad \nu\in\{0,1\}.
+\]
+On the circle $c$ is real, $s$ purely imaginary and $c^2-s^2=1$. The columns are orthonormal. Both walks are reversible and meet the full rule of section 1. Multiplication gives
+\[
+ g_0=1,\qquad g_1=c,\qquad g_2=c^2,\qquad
+ \boxed{g_3=c^3+z^\nu s^2.}
+\]
+The departing component needs three transitions to return to $e_0$. Changing the middle transition leaves the first two records unchanged at every offset. The constant coefficient at tick three gives the front-page test on a ring with at least seven sites.
+
+\subh{Compute the speeds without a fit}
+In this paper the acoustic pair consists of two differentiable phase branches through eigenvalue 1 at $z=1$, isolated from all other eigenvalues there. Write the eigenvalues as $1+\lambda_\pm(z-1)+O((z-1)^2)$. Equivalently $\lambda_\pm=\omega'_\pm(0)$ for eigenphase $e^{-i\omega_\pm(k)}$. We use smooth branches in the expansions below.
+
+For the projector $P$ onto the double eigenspace, the slopes are the eigenvalues of $P W'_z(1)P$ restricted to its range. Differentiate the eigenvector equation and project. The eigenvector derivative cancels since $PW(1)=P$. The orthonormal basis $e_0,(e_1+e_2)/\sqrt2$ gives
+\[
+ V_\nu=\begin{pmatrix}0&1/\sqrt2\\1/\sqrt2&\nu/2\end{pmatrix},
+ \qquad \lambda^2-\tfrac{\nu}{2}\lambda-\tfrac12=0 .
+\]
+Hence the two pairs are $\{-1/\sqrt2,1/\sqrt2\}$ and $\{-1/2,1\}$. The remaining eigenvalue at zero wave number is $-1$. Away from $z=\pm1$,
+$\det[v,Wv,W^2v]=s^2 z^\nu\ne0$. The third direction participates in this very port's evolution.
+
+\subh{Why an observer cannot simply remove the third label}
+At a generic phase the three successive states span the entire room. No smaller unitary room can reproduce their Gram matrix. At $z=1$, in contrast, this particular input is stationary. Counting directions by probing only a uniform disturbance would miss even the partner of the acoustic mode.
+
+\proofs{This disproves the implication from crowd positivity, finite range and unitarity to equal acoustic speeds. It concerns the specified returns. An observer with other controls can distinguish the walks earlier.}
+
+\newpage
+\hd{3}{When the record is complete}
+At each fixed $z$ on the circle put $g_{-t}=\overline{g_t}$ and form
+\[
+ G_n=(g_{j-i})_{0\le i,j\le n},\qquad
+ S_n=\operatorname{span}\{v,Wv,\ldots,W^n v\}.
+\]
+Since $W$ is unitary, $G_n$ is the Gram matrix of these vectors, so its rank is $\dim S_n$.
+
+\subh{The stopping theorem}
+If $\rank G_{n+1}=\rank G_n$, then $WS_n\subset S_n$. The restriction is an isometry onto the same finite space. All later vectors stay there. Any other unitary realization with the same records through $n+1$ has the same Gram matrix. Matching columns defines an isometry between the spans because every linear combination has the same norm. It intertwines their shifts on the spanning set. Every later return agrees, even if the second realization is larger.
+
+For $r$ independent ports, include every cross-return in the block Gram matrix. Starting at rank $r$, each strict increase costs at least one dimension. A plateau occurs by tick $d-r+1$. For one port the upper bound is $d$. The orthogonal complement of the final span is reducing and can be changed invisibly. The count concerns directions the observer can reach.
+
+\subh{Recover the two speeds}
+Work at generic $z$, since rank at $1$ can drop. At the first dependence, of degree $m$, solve
+\[
+ G_{m-1}h=(g_{m-i})_{i=0}^{m-1},\qquad
+ \chi(y,z)=y^m-\sum_{j<m} h_j(z)y^j .
+\]
+This is the characteristic polynomial on the cyclic span. Section 4 justifies continuation to $z=1$. Assume both branches are visible for generic nearby $z$ and every other branch stays away from 1 there. Locally $\chi$ factors into the two slow factors and a nonvanishing factor. Its quadratic Taylor terms at $(1,1)$ give
+\[
+ \boxed{\ T=\lambda_++\lambda_-=-2\chi_{yz}/\chi_{yy},
+ \qquad D=\lambda_+\lambda_-=\chi_{zz}/\chi_{yy}.\ }
+\]
+All derivatives are at $(1,1)$. A missing branch or a third branch at 1 invalidates this extraction.
+
+\proofs{Reach.lean checks the rank and all-later implications. The underlying Toeplitz moment method is classical. See \href{https://arxiv.org/pdf/1505.02510\#page=1}{Yang, Xie and Stoica, introduction}, for the Vandermonde decomposition and its history.}

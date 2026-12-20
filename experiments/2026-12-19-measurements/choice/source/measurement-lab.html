@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which experiment next? · The Bounded Observer</title>
+<style>
+:root{--ink:#132f3d;--sub:#445d66;--green:#00685f;--pale:#e4f3ef;--line:#c8d5d4;--warm:#a6471f;--paper:#f6f7f3}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+main,header,footer{max-width:1050px;margin:auto;padding:0 32px}header{padding-top:27px}h1,h2{font-family:Georgia,serif;font-weight:500;letter-spacing:-.025em;line-height:1.12;margin:12px 0}h1{font-size:clamp(34px,5.3vw,56px)}h2{font-size:30px}p{margin:10px 0;color:var(--sub);max-width:78ch}
+.top{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap;color:var(--green);letter-spacing:.13em;font-size:12px;font-weight:bold}
+nav{display:flex;gap:25px;border-bottom:1px solid var(--line);margin:16px 0 22px}
+button{background:white;border:1px solid #b6c9c9;border-radius:7px;min-height:40px;padding:8px 13px;cursor:pointer;color:var(--ink);font:600 14px "Segoe UI",Arial}
+button:hover{background:var(--pale)}button:focus-visible,input:focus-visible{outline-offset:3px;outline:3px solid #ac6825}
+nav button{border-radius:0;background:transparent;border:0;padding:12px 0;color:var(--sub);border-bottom:3px solid transparent}nav button[aria-pressed=true]{border-bottom-color:var(--green);color:var(--green)}
+.grid{display:grid;grid-template-columns:1.05fr 1fr;gap:22px;margin:20px 0}
+.panel{border:1px solid var(--line);border-radius:12px;background:white;padding:24px}
+h3,.eyebrow{font-size:12px;margin:0 0 12px;text-transform:uppercase;letter-spacing:.1em;font-weight:700;color:var(--green)}
+.title{font:500 25px/1.25 Georgia;margin-bottom:10px}
+label{display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:600;margin-top:17px}
+output{color:var(--green);font-weight:bold;font-size:18px}
+input{width:100%;accent-color:var(--green);margin:8px 0;height:19px;cursor:pointer}
+.actions{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.stats{background:var(--ink);padding:16px 22px;color:white;border-radius:9px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat{font-size:13px;color:#c9e3df}.stat b{display:block;font-size:29px;font-weight:500;color:white}
+small,.small,footer{font-size:13px;color:var(--sub)}.trace{width:100%;margin-top:12px;display:block}
+table{width:100%;border-collapse:collapse;margin-top:14px;text-align:right}th,td{border-bottom:1px solid #dce1df;padding:7px 4px;font-size:14px}th{color:var(--sub);font-size:12px}th:first-child,td:first-child{text-align:left}
+.win{color:var(--green);font-weight:600}#advice{background:var(--pale);padding:13px 18px;border-radius:6px;color:var(--ink)}
+.choices{display:flex;gap:5px;justify-content:flex-end} .choices button{padding:5px 10px;min-height:31px;font-size:13px;font-weight:500}
+.choices button[aria-pressed=true]{color:white;background:var(--green);border-color:var(--green)}.positive{color:var(--green)}.negative{color:var(--warm)}
+a{color:var(--green)}footer{padding-bottom:30px;margin-top:25px} [hidden]{display:none!important}
+@media(max-width:780px){main,header,footer{padding-left:16px;padding-right:16px}.grid{grid-template-columns:1fr;gap:14px}.panel{padding:16px}.stats{padding:14px}.stat b{font-size:22px}.stat{font-size:11px}nav{gap:16px}.choices button{padding:5px 7px}.choices{gap:3px}h2{font-size:25px}th,td{font-size:12px;padding:7px 1px}}
+</style></head><body>
+<header><div class="top"><span>The Bounded Observer</span><span>Interactive study · 01</span></div>
+<h1>Which experiment next?</h1>
+<nav aria-label="Studies"><button type="button" aria-pressed="true" data-pane="cal">01 &nbsp; Hidden dependence</button><button type="button" aria-pressed="false" data-pane="land">02 &nbsp; Satellite replay</button></nav></header>
+<main><section id="cal"><h2>Two instruments, one missing fact</h2>
+<p>Each sensor reads 1 on 60% of specimens from source A and 40% from B. The archive contains separate readings. Keep those rates fixed and change how often the sensors fire together on the same specimen.</p>
+<div class="grid">
+<div class="panel"><h3>Paired calibration</h3><div class="title">Both sensors read 1</div>
+<label for="a">Source A <output id="ao"></output></label><input id="a" type="range" min="20" max="60" value="40">
+<label for="b">Source B <output id="bo"></output></label><input id="b" type="range" min="0" max="40" value="20">
+<div class="actions"><button data-set="40,20">Weak pair</button><button data-set="60,0">Strong pair</button><button data-set="50,10">Tie</button></div>
+<table aria-label="Joint probabilities"><thead><tr><th>Reading</th><th>A</th><th>B</th><th>Guess</th></tr></thead><tbody id="rates"></tbody></table>
+<p class="small">The optimal rule picks the more likely source for each reading. Either answer works on ties. Both sources are equally likely.</p></div>
+<div class="panel"><h3>Expected accuracy with calibration</h3><div class="stats" style="grid-template-columns:1fr 1fr"><div class="stat">Sensor pair<b id="pair"></b></div><div class="stat">Reference<b>70%</b></div></div>
+<svg viewBox="0 0 400 232" class="trace" role="img" aria-label="Paired sensor accuracy reaches 90 percent at either end and 60 percent in the middle. The reference scores 70 percent.">
+<g font-size="12" fill="#465c63"><path stroke="#dae4e3" fill="none" d="M44 22H382 M44 70H382 M44 118H382 M44 166H382"/><text x="5" y="26">90%</text><text x="5" y="74">80%</text><text x="5" y="122">70%</text><text x="5" y="170">60%</text>
+<path stroke="#b24e26" stroke-width="2" stroke-dasharray="5 4" d="M44 118H382"/>
+<path stroke="#00685f" stroke-width="3" fill="none" d="M44 22L128.5 118L213 166L297.5 118L382 22"/>
+<text x="182" y="109" fill="#974220">Reference</text><line id="guide" stroke="#45616a" y2="179" stroke-dasharray="3 3"/><circle id="dot" r="6" fill="#00685f" stroke="white" stroke-width="2"/>
+<g text-anchor="middle"><text x="44" y="197">−20</text><text x="128.5" y="197">0</text><text x="213" y="197">20</text><text x="297.5" y="197">40</text><text x="382" y="197">60</text><text x="213" y="223">Difference in joint firing rates, A − B (points)</text></g></g></svg>
+<div id="advice" role="status"></div><p class="small">Without paired calibration, the reference guarantees 70%. The pair can guarantee only 60%. The curve shows what a calibrated observer could achieve.</p></div></div>
+</section>
+<section id="land" hidden><h2>Can one reading choose the next?</h2>
+<p>Band 1 is already visible. Choose another band for each range of readings or stop. Scores use 2,000 archived test pixels. Changing choices here explores known outcomes and cannot validate a new rule.</p>
+<div class="actions"><button data-rule="42444232">Training rule</button><button data-rule="22222222">Fixed band 2</button><button data-rule="4244423S">Allow stopping</button><button data-rule="SSSSSSSS">Band 1 alone</button></div>
+<div class="stats" role="status"><div class="stat">Correct labels<b id="good"></b></div><div class="stat">Accuracy<b id="acc"></b></div><div class="stat">Extra readings<b id="reads"></b></div></div>
+<div class="panel" style="margin-top:16px"><table style="margin:0"><thead><tr><th>Band 1</th><th>Pixels</th><th>Next band</th><th>Correct</th><th>vs fixed</th></tr></thead><tbody id="cells"></tbody></table>
+<p class="small" id="delta"></p></div>
+<p>Try allowing the observer to stop on readings of 88 or higher. For these 238 pixels every classifier gave exactly the same prediction. The stopping check was exploratory.</p>
+<small>Data adapted from A. Srinivasan, <a href="https://doi.org/10.24432/C55887">Statlog (Landsat Satellite)</a>, UCI, 1993. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The scene is small. Nearby pixels may be correlated.</small>
+</section></main><footer>Working study · 19 December 2026 &nbsp; / &nbsp; Simulated calibration and an archival replay. All calculations run locally.</footer>
+<script>
+const $=id=>document.getElementById(id);
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-pressed',x===b));['cal','land'].forEach(x=>$(x).hidden=x!==b.dataset.pane)});
+function update(){
+ const a=+$('a').value,b=+$('b').value,d=a-b,aa=[a,60-a,60-a,a-20],bb=[b,40-b,40-b,b+20],names=['11','10','01','00'];
+ const accuracy=50+aa.reduce((s,v,i)=>s+Math.abs(v-bb[i]),0)/4;
+ $('ao').textContent=a+'%';$('bo').textContent=b+'%';$('pair').textContent=accuracy+'%';
+ $('rates').innerHTML=aa.map((v,i)=>'<tr><td>'+names[i]+'</td><td>'+v+'%</td><td>'+bb[i]+'%</td><td class="win">'+(v===bb[i]?'Either':v>bb[i]?'A':'B')+'</td></tr>').join('');
+ const x=44+338*(d+20)/80,y=22+(90-accuracy)*4.8;
+ for(const k of ['x1','x2'])$('guide').setAttribute(k,x);
+ $('guide').setAttribute('y1',y);$('dot').setAttribute('cx',x);$('dot').setAttribute('cy',y);
+ $('advice').textContent=(accuracy===70?'The two choices tie.':accuracy>70?'Use the pair after calibration.':'Use the reference test.')+' The joint firing rates differ by '+d+' points (A minus B).';
+}
+$('a').oninput=$('b').oninput=update;
+document.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>{const v=b.dataset.set.split(',');$('a').value=v[0];$('b').value=v[1];update()});update();
+const table=[[232,183,217,212,222],[243,93,207,182,185],[198,83,143,145,154],[324,139,268,274,274],[269,138,213,214,217],[209,80,129,115,111],[287,158,179,197,186],[238,226,226,226,226]];
+const spans=['<52','52–59','60–63','64–67','68–71','72–78','79–87','88+'];const keys=['S','2','3','4'];
+let rule='42444232'.split('');
+table.forEach((r,i)=>{const row=$('cells').insertRow();row.insertCell().textContent=spans[i];row.insertCell().textContent=r[0];let options=document.createElement('div');options.className='choices';row.insertCell().append(options);
+keys.forEach(k=>{let z=document.createElement('button');z.textContent=k==='S'?'Stop':k;z.setAttribute('aria-label','Band 1 range '+spans[i]+(k==='S'?', stop':', add band '+k));z.onclick=()=>{rule[i]=k;score()};options.append(z)});
+row.insertCell();row.insertCell()});
+function score(){let n=0,e=0;table.forEach((r,i)=>{const row=$('cells').rows[i];const answer=r[keys.indexOf(rule[i])+1],diff=answer-r[2];n+=answer;if(rule[i]!=='S')e+=r[0];
+row.cells[3].textContent=answer;row.cells[4].textContent=(diff>0?'+':'')+diff;row.cells[4].className=diff>0?'positive':diff<0?'negative':'';
+row.querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',keys[k]===rule[i]))});
+$('good').textContent=n.toLocaleString('en-US');$('acc').textContent=(n/20).toFixed(2)+'%';$('reads').textContent=e.toLocaleString('en-US');
+$('delta').textContent='Compared with fixed band 2, this rule gets '+Math.abs(n-1582)+(n<1582?' fewer':n>1582?' more':' additional')+' labels right and skips '+(2000-e)+' extra readings.'}
+document.querySelectorAll('[data-rule]').forEach(b=>b.onclick=()=>{rule=b.dataset.rule.split('');score()});score()
+</script></body></html>

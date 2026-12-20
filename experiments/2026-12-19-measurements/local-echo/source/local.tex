@@ -1,0 +1,116 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,graphicx,xcolor,fancyhdr,geometry}
+\geometry{left=23mm,right=23mm,top=23mm,bottom=23mm,headheight=14pt,headsep=9mm}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{142D3C}
+\definecolor{tea}{HTML}{006B64}
+\definecolor{rust}{HTML}{A04023}
+\definecolor{dim}{HTML}{405563}
+\hypersetup{colorlinks=true,urlcolor=tea,linkcolor=tea,pdftitle={Counting a hidden boundary from one station},pdfauthor={Working note prepared for Daniel J. Murray}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\color{dim}THE BOUNDED OBSERVER \quad / \quad FINITE NETWORKS}
+\rhead{\sffamily\small\color{dim}19 December 2026}
+\lfoot{\footnotesize\sffamily\color{dim}Local echoes \hspace{1em} / \hspace{1em} Working note 0.1 \hspace{1em} / \hspace{1em} For independent review}
+\rfoot{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\linespread{1.055}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.8pt}
+\setlength{\emergencystretch}{1.5em}
+\renewcommand{\arraystretch}{1.16}
+\newcommand{\hd}[2]{\pdfbookmark[1]{#2}{sec#1}{\sffamily\bfseries\fontsize{19}{23}\selectfont\color{ink}#1\hspace{.65em}#2\par}\nobreak}
+\newcommand{\subh}[1]{\par\vspace{3pt}{\large\sffamily\bfseries\color{tea}#1\par}\nobreak}
+\newcommand{\capn}[1]{\par{\sffamily\small\color{dim}#1\par}}
+\newcommand{\hi}[1]{\textcolor{tea}{\textbf{#1}}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\repo}{https://github.com/thantiklermcirony/bounded-observer/blob/4753353cbbaead0b7f61842c146f1b14f03e9bf1}
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\pdfbookmark[0]{Counting a hidden boundary from one station}{title}
+{\sffamily\bfseries\fontsize{23}{26}\selectfont Counting a hidden boundary\\from one station\par}
+{\sffamily\fontsize{14}{17}\selectfont\color{tea}What changes when a second excitation can meet the first?\par}
+
+In Daniel John Murray's 14-site example [1], two observers can wait forever for a difference in their ordinary echoes. Yet six links leave one observer's neighbourhood and only four leave the other's. Can they tell which station they occupy without touching a distant link?
+
+\textbf{Yes, under the site's stated meeting rule.} Place one excitation on each of the station's two connected doors. Let the network run for five ticks. Measure whether the same two doors are occupied again. On repeated trials the two stations predict different frequencies.
+
+\smallskip
+\includegraphics[width=\linewidth]{two-stations.pdf}
+\capn{\textbf{The same network viewed from two stations.} Each view shows the nine places within two steps. Green links run within the second ring. Orange lines continue outside it. Walls are omitted. A crossing of lines without a circle is not a junction.}
+
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Station & Outgoing links & Pair amplitude at tick 5 & Pair return probability\\
+\midrule
+A & 6 & $85\,376/390\,625$ & \hi{4.7770\%}\\
+B & 4 & $90\,496/390\,625$ & \hi{5.3671\%}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+The gap is \textbf{0.5901 percentage points}. One trial cannot identify the station with certainty. Tick five describes the duration of a run. It is the first distinguishing tick for these local pair returns.
+
+\subh{What this settles}
+Local interaction can expose a boundary hidden from a single excitation. A reconstruction formula extends that result to a family of unknown neighbourhoods. The formula requires assumptions about the number of links at nearby sites. Changing one site's degree can defeat every measurement in the formula.
+
+\capn{AI-assisted mathematical draft prepared for Daniel J. Murray. All numbers come from finite models. No hardware measurement, claim of priority or independent peer review is implied.}
+
+\newpage
+\hd{1}{The experiment and its first difference}
+\subh{The walk}
+Take a simple undirected network with $d$ doors per site. A link joins two doors and a wall leaves a door in place. A bit on each door records occupancy. During a tick the meeting $C$ acts on a site with exactly one excitation by
+\[
+ G=2J/d-I,\qquad p=2/d,\qquad q=p-1,
+\]
+where $J$ is the all-ones matrix. An excitation changes doors with amplitude $p$ and keeps its door with amplitude $q$. The meeting is the identity at empty sites and sites with two or more excitations. Next $S$ swaps the two records of each link. The step is $U=SC$. Both $S$ and $C$ are symmetric involutions.
+
+For the example use $d=5$. Join $A$ to $Y_0,Y_1$ and $B$ to $Y_2,Y_3$. Their four lists of $X$ neighbours are $0123,0145,4567,2367$ respectively. Pair the $X$ sites by $01,26,37,45$. Order doors by neighbour, with walls last. Here and below, a boundary link has exactly one end in the ball of graph radius two.
+
+\subh{Why waiting with one excitation fails}
+Let $P_o$ select the five doors at station $o$. As in [1], exact integer propagation gives
+\[
+ P_A U^j P_A^\top=P_B U^j P_B^\top,\qquad 0\le j\le69
+\]
+in the one-excitation sector. The same $70$-dimensional step underlies both matrices, so Cayley--Hamilton extends this equality to every later tick. We rechecked every entry. Two independent copies of this experiment inherit the equality. A longer stored history of these returns cannot distinguish the stations.
+
+\subh{Where the extra information enters}
+Launch the basis state $e$ occupying both connected doors of one station. The local meeting fixes $e$. The first swap sends one excitation to each neighbouring $Y$. Two steps from the start they can occupy a common $X$. When they meet there, they retain their incoming doors. Multiplying two independent one-particle propagators would give a different rule. This collision is the information source.
+
+At both stations the first six pair amplitudes $\langle e,U^j e\rangle$, starting at $j=0$, are
+\[
+ 1,\quad 0,\quad 9/25,\quad 0,\quad 8137/15625,\quad
+ \begin{cases}85376/390625 & A,\\90496/390625 & B.\end{cases}
+\]
+
+\textbf{Why tick five is earliest.} Both views have the same two sets of four second-ring neighbours up to relabelling, with two places in common. A returning path using an edge within that ring requires at least $2+1+2$ steps. An excursion outside takes at least six. Through tick four the local words of moves therefore match. Direct propagation confirms all $10\times10$ entries of the two-excitation return block. This claim concerns launches and returns entirely at the station.
+
+\newpage
+\hd{2}{A reconstruction rule for unknown networks}
+\textbf{Theorem.} Assume $d\ge5$. The station has two connected doors $L,R$. Its neighbours are nonadjacent, and all $d$ doors at each neighbour are connected. Every site in the second ring has degree three. For $d=5$ the degree may instead be \emph{at most} three. Keep the graph fixed while measuring. The following five local amplitudes determine the number $K$ of links leaving the radius-two ball, with no exterior map.
+\[
+ \hi{$H_4(L,R),\quad H_5(L,L),\quad H_5(L,R),\quad H_5(R,R),\quad b_5.$}
+\]
+Here $H_j(i,k)=\langle i,U^j C k\rangle$ in the one-excitation sector, with $i,k$ door basis states. Prepare $Gk$ locally so the first meeting restores $k$. The last reading is $b_5=\langle e,U^5 e\rangle$ for the occupied pair on page 2. All five amplitudes are nonnegative in this family, so their exact probabilities also suffice by taking positive square roots.
+
+\subh{Read the overlap and the within-ring transitions}
+Write $s=d-1$, $t=d-3$. Let $\ell,r$ be the two indicator columns of the neighbouring sets on their union $X$. Put $g_i=\ell_i r_i$, $a=\sum_i g_i$, $n=\ell+r$, $V=[\ell\ r]$. There are $2s-a$ sites in $X$. Let $P$ be their internal adjacency matrix, $z_i=3-\deg(i)$, $F=P+\operatorname{diag}(z_i)$ and $T=tI+F$. Thus $T_{ii}$ counts walls and $T_{ij}$ for $i\ne j$ counts direct links within $X$.
+
+The following equations extract $a$ and the symmetric matrix $B=V^\top T V$.
+\[
+ H_4(L,R)=q^2p+p^3a,\qquad
+ H_5(i,j)=(d-2)q^2p^2+p^4 B_{ij}.
+\]
+In four steps a path between the different doors either turns back through the station or crosses one shared site. In five steps it uses a station wall or one transition counted by $T$. These exhaust the possibilities because the two first neighbours have no walls or mutual link.
+
+\subh{Read the collision contribution}
+Set $D=\ell r^\top+r\ell^\top-2\operatorname{diag}(g)$, $\Sigma=\sum_{ij}B_{ij}$ and $Q=\tr(DTDT)$. The pair reading gives
+\[
+ b_5=(d-2)q^2p^6\Sigma+\tfrac12 p^8 Q. \tag{1}
+\]
+To see this, put $w=CU^2e$. Symmetry and $Ce=e$ give $b_5=w^\top S w$. Only doors staying within the station or second ring under $S$ contribute. Pairs at the same site keep their two incoming doors toward the first ring and drop out. For one station wall and a surviving door at $i$ the coefficient is $qp^3 n_i$. For doors at distinct $i,j$ in $X$ it is $p^4D_{ij}$. Summing the paired products gives (1). The half counts an unordered pair once.
+\input{proof.tex}

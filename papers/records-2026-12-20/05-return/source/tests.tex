@@ -1,0 +1,109 @@
+\relax
+
+\newpage
+\hd{12}{What survives measurement error?}
+\subh{With no cap on the number of hidden directions}
+In section 6 take errors at most $\epsilon$ on each of five moments. For a true pair of opposite slopes of magnitudes at most one and $\widehat S>0$, the errors in the two ratios are each at most $2(4\epsilon+2\epsilon^2)/\widehat S$. Each two-product minor changes by at most $4\epsilon+2\epsilon^2$, and the true ratios have magnitude at most one. A small visible weight can make this bound large.
+
+If the fitted quadratic has real roots, the true weight at distance at least $\delta>0$ from \emph{both} roots is at most
+\[
+ \frac{\widehat F+\epsilon(1+|\widehat T|+|\widehat D|)^2}{\delta^4}.
+\]
+Integrate the fitted square. Its coefficient norm is bounded by the square of the polynomial's coefficient norm, and the square is at least $\delta^4$ on that set. These statements concern a positive spectral measure. A nearly zero determinant by itself cannot certify exact rank.
+
+\subh{With three labels and range one}
+Assume an exact double eigenvalue 1 at $z=1$ with real separated slopes. Write the full characteristic polynomial as
+\[
+ y^3+\sum_{j=0}^2\sum_{|\ell|\le3-j} c_{j\ell}z^\ell y^j,
+ \qquad |c_{j\ell}|\le C_{j\ell}=\binom3j .
+\]
+The bound follows by Fourier averaging elementary symmetric sums of unit-modulus eigenvalues. Cayley--Hamilton gives $Ac=b$ with entries $A_{ix,j\ell}=a_{j-i,x-\ell}$ and $b_{ix}=-a_{3-i,x}$ for $0\le i\le2$, $|x|\le5$. For negative times use conjugation and reflection. Append the exact constraints $\chi=\chi_y=\chi_z=0$ at $(1,1)$.
+
+For any row functional $L$ and dual weights $w$, nominal data and entrywise radii give the exact bound
+\[
+ |Lc-w^\top\widehat b|\le
+ |L-w^\top\widehat A| C + |w|^\top(\delta b+\delta A\, C).
+\]
+Use the triangle inequality after adding and subtracting $w^\top A c$. Apply this to the variable parts of $\chi_{yy},-2\chi_{yz},\chi_{zz}$. Restore the monic term. Divide real parts only when the denominator interval excludes zero, since the target ratios are real.
+
+\proofs{certify.py searches for weights numerically, rounds them to rational numbers and checks the entire inequality with fractions. A poor fit widens the bound. All error allowances are deterministic.}
+
+\newpage
+\hd{13}{Same sound, different geometry}
+\subh{A controlled blind spot}
+Use the unitary range-one walk $W=D_0 S_a(z)S_b(z^{-1})$ with $S_a(z)=I+(z-1)aa^\dagger$ and
+\[
+ D_0=\diag(1,1,-1),\quad
+ a=(\sqrt r,0,\sqrt{1-r})^\top,\quad b=(0,\sqrt l,\sqrt{1-l})^\top .
+\]
+The compressed derivative is $\diag(r,-l)$. Set $r=l=2/5$, $v=(1,-1,0)^\top/\sqrt2$, $B=5/4$, $h=1/4$, $U=-1/10$. In ordinary work $K$ has diagonal zero, $K_{12}=1/J$ and $K_{21}=Xh/J$. Thus $K^2=(h/B^2)I$. The density response has equal weights on slopes $\pm2/5$, exactly the response of $v$ on the slow pair. This explicitly realizes the moment calibration for these frozen states.
+
+Take $G=1$ and $C=1-2M/R+\epsilon M^2/R^4$ with $\epsilon=0$ or $16$. For each state generate $J=B\sqrt{C+U^2}$. Feed section 8 only the same return amplitudes, the independently supplied $J$, and fixed $h,U$. The inverse does not receive the generating $B$, $M$, $R$ or $\epsilon$.
+
+\includegraphics[width=\linewidth]{scale.pdf}
+\capn{Synthetic intervals with absolute errors up to $2^{-20}$ on each amplitude and on $J$. Labels give the generating values. The two tests use $(R,M)=(2,.2)$ and $(4,.4)$. All four input walks are identical.}
+
+\subh{Can the rival be distinguished?}
+The standard model gives $C\in[.79955,.80045]$ at both sizes. The rival gives $[.83953,.84047]$ and $[.80954,.81045]$ after outward rounding. These intervals are disjoint. All four give $1.24965\le B\le1.25035$. At $2^{-14}$ the intervals for the two modified states overlap. The weaker data no longer settle the comparison by this bound.
+
+\proofs{geometry.py encloses the ideal radicals using rational endpoints and checks that the rounded input boxes contain them. The supplied area gradient is a local derivative. A finite-difference experiment must budget spatial truncation error as well.}
+
+\newpage
+\hd{14}{Recover a missing share of pressure work}
+Use $\rho=n+n^2$, $p=n^2$, $f=\eta p U^3$ and $(n,U,\Gamma)=(.2,-.08,.9)$. Ordinary work has $\eta=0$. In the alternative $\eta=8$, the shortfall relative to positive compression work is $-f/(-pU)=\eta U^2=5.12\%$.
+
+\subh{Encode the response, then hide it}
+Prepare four states on the path of section 10 at the four Gauss--Legendre nodes on $[0,1]$. Write $w=n(s)/(1+2n(s))$, $u=sU$. Substitution into the physical matrix in section 10 gives
+\[
+ \tau=-\eta u\big[2w(1-w)u^2/g+3wg\big],\qquad
+ \det(BK)=2w\big[\eta(1+2w)u^2-1\big].
+\]
+Use its positive speed for $r$ and the magnitude of the negative speed for $l$ in section 13. Here the walk is in proper units. Use the same port $(.8,.6,0)^\top$ throughout. It need only see both poles. We do not identify this port with density.
+
+At each state pass just $3+5+7=15$ signed spatial readings from the first three ticks to the inverse. Both controls have reachable rank three at generic phases. The largest numerical speed error was $2.10\times10^{-13}$. Quadrature recovered $5.11999999999\%$ to the displayed precision. This agreement depends on the smooth synthetic inputs.
+
+\subh{A bound that allows other curves between readings}
+Assume $|\tau'|\le.30$ along the path. The explicit examples meet this bound. Indeed $g\ge.89$, $g\le.9$, $|g'|<.008$, $w\le1/7$ and $|w'|<.0017$. The bracket in the trace has magnitude below $.389$ and derivative below $.013$. Thus $|\tau'|\le.64(.389+.013)<.30$.
+
+Integrate each node interval widened by $.30|s-s_i|$ on its nearest-node interval, with weight $(28/45)s$ from section 10. This includes variation between nodes. The intervals below are percentages of compression work, rounded outward.
+
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}\toprule
+Absolute error per amplitude & Ordinary control & Modified control\\\midrule
+$2^{-14}$ & $[-.933,.935]$ & $[3.855,6.499]$\\
+$2^{-20}$ & $[-.636,.636]$ & $[4.491,5.777]$\\
+$2^{-24}$ & $[-.632,.632]$ & $[4.501,5.766]$\\\bottomrule
+\end{tabular*}
+\end{center}
+\proofs{The four nodes alone cannot bound arbitrary between-node behaviour. The regularity bound and three-label walk assumptions are part of this test. No telescope, star or quantum processor supplied these numbers.}
+
+\newpage
+\hd{15}{What has been established}
+\subh{A precise answer about the original rule}
+The full traveller law permits a reachable third direction with unequal acoustic speeds. A proof of equal speeds from that rule alone would contradict section 2. The positive result is an exact stopping criterion for coherent returns, a sharp waiting time, and a two-tick sufficient condition for equal speeds in the stated walk class. The stopping criterion fixes every future reading of the selected port. It leaves experiments outside that port open.
+
+\subh{The gravitational claim and its tests}
+One calibrated density response and an area gradient determine the radial ruler in the moving regime of section 8. The preparation cost gives another ruler in section 10e. If the cost matches fluid thermodynamics, bounded propagation along accessible dilute paths forces ordinary work. The scale comparison selects the mass formula. With the spatial ledger and the other fluid premises these yield the spherical equations on the stated moving region.
+
+The next physical question is whether a single microscopic construction predicts the calibrated density response and its change across scales. A useful test would fix the map from physical preparations to ports once, then predict $J$ from the full response matrix at other states. Compare it with a separately measured area gradient before fitting any mass law. A mismatch would reject a premise used by the inversion.
+
+\subh{Proof and data register}
+Eight Lean files in the research kit have 83 audited declarations in total. The statements specify the premises checked in each implication.
+
+\begingroup\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrp{.67\linewidth}@{}}\toprule
+File & Count & Scope\\\midrule
+Crowd & 10 & Matrix law, unitarity and first three amplitudes\\
+Slopes & 7 & Compressed matrix and exact roots\\
+Reach & 17 & Gram rank, stopping time and all later returns\\
+Select & 4 & Laurent multiplier from bounds on all powers\\
+Moments & 25 & Two slopes, residual, outlying weight and errors\\
+Ruler & 7 & Geometric inversions and algebra of the scale limit\\
+Energy & 6 & Energy asymmetry, density paths and dilute selection\\
+Static & 7 & Least-cost lift, fixed space and projected symmetry\\\bottomrule
+\end{tabular*}
+\endgroup
+
+Analytic continuation, the delay families, the finite-time estimate, the fluid equations, the physical identifications and the tensor argument are paper proofs or explicit assumptions. The numerical tests use constructed examples. Independent review and physical validation remain open.
+
+\proofs{The archive includes replay instructions, source data, signed return coefficients, checked intervals, the project's required Lean sources and audit logs. No priority claim is made.}

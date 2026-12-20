@@ -1,0 +1,173 @@
+\newpage
+\hd{1}{One clock, two directions}
+In \emph{From a Switch to a Star} the geometry could support a fluid at rest. The moving problem needs a way to tell two effects apart. A sphere can get smaller because it moves, or the spacings between nearby spheres can change. A signal going one way mixes the two. The opposite direction supplies the second reading.
+
+\includegraphics[width=\linewidth]{echo.pdf}
+\capn{One of two pulse sequences, drawn schematically with time increasing upward. Repeat with the sides exchanged. Transponders send their local area readings with the replies.}
+
+\subh{What is assumed}
+Use units with light speed one. In a smooth region of a spherical perfect fluid, let $x$ label matter, $R$ be the radius inferred from area $4\pi R^2$, and
+\[
+ \mathrm ds^2=-N^2\mathrm dt^2+B^2\mathrm dx^2+R^2\mathrm d\Omega^2,\qquad
+ \Dp=N^{-1}\partial_t,\quad U=\Dp R,\quad \Gamma=R'/B .
+\]
+Primes are label derivatives. Take $N,B,R,R'>0$ in the interior away from the centre. The two radial light directions normalized to the observer's time are $k_\pm=\Dp\pm B^{-1}\partial_x$. The spherical mass relation is an explicit input from \href{https://doi.org/10.1103/PhysRev.136.B571}{Misner and Sharp}. It gives
+\[
+ L_\pm=k_\pm R=U\pm\Gamma,\qquad
+ \boxed{\ M=\frac{R}{2G}(1+L_+L_-)\ } .
+\]
+Half the sum gives $U$. Half the difference gives $\Gamma$. In flat space at rest the readings are $1,-1$ and $M=0$. An overall boost of the null frame rescales the two directions reciprocally and leaves their product unchanged.
+
+\subh{What an observer still needs}
+Area measurement, signal transport and the constant $G$ are supplied. Light times alone do not specify sphere areas. The experiment is idealized inside a transparent fluid. Section 8 gives the finite estimator and its error.
+
+\proofs{Balance.lean checks the algebraic inversion. Geometry and the interpretation of null rays are assumptions. For the comoving equations see \href{https://arxiv.org/pdf/1201.2379\#page=5}{Musco and Miller, section 2}.}
+
+\newpage
+\hd{2}{Where the work law comes from}
+\subh{Start with particle counts and a rule for mass}
+Use $J$ material shells. Each shell keeps its particle content $b>0$. Subscripts $L,R$ on a shell denote its two boundary spheres. Set
+\[
+ V=\frac{4\pi}{3}(R_R^3-R_L^3),\qquad
+ \bar\Gamma=(\Gamma_L+\Gamma_R)/2,\qquad n=b\bar\Gamma/V,
+ \qquad M_R-M_L=E=V\rho(n).
+\]
+$V$ is the difference of areal volumes. Proper volume is approximated by $V/\bar\Gamma$. The distinction matters for a gravitating fluid. $E$ is an increment of enclosed mass. This quadrature is a modelling choice. Use the earlier fluid $\rho=g n+Kn^2$, $\mu=\rho_n$, $p=n\mu-\rho=Kn^2$. All numerical stars set $g=K=G=1$.
+
+At fixed $b$, differentiation gives an exact identity for this finite model,
+\[
+ \delta E=a(\delta\Gamma_L+\delta\Gamma_R)-p\,\delta V,
+ \qquad a=b\mu/2.
+\]
+Consider a shared boundary of area $A=4\pi R^2$ with cells $l,r$ on its two sides. At a given state make two additional assumptions about virtual displacements.
+
+\hi{Local response.} A displacement $\xi_i$ changes $\Gamma_i$ by $\Theta_i\xi_i$. The coefficient can depend on both cells. A boundary held fixed keeps its own $\Gamma$.
+
+\hi{Isolation.} The total mass is stationary to first order under every such displacement. The centre is fixed. The surface can move against vacuum.
+
+\subh{One boundary determines the answer}
+Move the shared boundary out by $\xi$. The two contributions per unit displacement are $a_l\Theta-Ap_l$ and $a_r\Theta+Ap_r$. Setting their sum to zero gives the unique result
+\[
+ \boxed{\ \Theta=\frac{A(p_l-p_r)}{a_l+a_r},\qquad
+ \delta M=-A p_*\,\xi,\qquad p_*=\frac{a_r p_l+a_l p_r}{a_l+a_r}\ } .
+\]
+All cells strictly inside the left one are unchanged, so the first contribution gives $\delta M$ there. Superposition gives the same work law at each face when all move. At the surface set $p_r=a_r=0$, giving $p_*=0$.
+
+\proofs{Balance.lean and Shell.lean check the thermodynamic identity, uniqueness and cancellation. The response is a rule on tangents. An arbitrary virtual displacement need not be an allowed physical motion.}
+
+\newpage
+\hd{3}{How much freedom is left?}
+\subh{An exact count at finite resolution}
+Allow the change of one boundary's geometry to depend on other boundaries' displacements. Write $\delta\Gamma=T\xi$ at a fixed state. With $m$ mobile faces set $c_i=a_l+a_r>0$ and $d_i=A_i(p_l-p_r)$. Summing the shell changes yields
+\[
+ \delta M_{\rm tot}=c^T T\xi-d^T\xi.
+\]
+For arbitrary $\xi$, isolation is equivalent to $T^Tc=d$. Therefore
+\[
+ T=\operatorname{diag}(d_i/c_i)+K_0,\qquad K_0^Tc=0 .
+\]
+Each column of $K_0$ has $m-1$ independent entries. Even transfers between immediate neighbours can survive this test. Section 9 builds a moving example that also passes the static and linear vibration checks.
+
+\subh{The same issue in a smooth fluid}
+Now let $b(x)$ denote particle content \emph{per unit label}. The continuum inputs are $b=A nR'/\Gamma$ and $M'=A\rho R'$ with $M(0)=0$. Since $\delta(AR')=(A\xi)'$ for $\xi=\delta R$, the same differentiation gives
+\[
+ \delta M'=b\mu\,\delta\Gamma-p(A\xi)'.
+\]
+Assume $\delta\Gamma=\Theta\xi$. Integrating by parts gives
+\[
+ \delta M_{\rm tot}=\int(b\mu\Theta+A p')\xi\dd x-[Ap\xi]_{\rm centre}^{\rm surface}.
+\]
+With regular centre and zero surface pressure the boundary term vanishes. Arbitrary smooth compactly supported displacements force $b\mu\Theta=-A p'$ in the interior. Integrating the remaining total derivative from the centre gives
+\[
+ \delta M=-Ap\xi,\qquad \Theta=-p'/[(\rho+p)B].
+\]
+
+\subh{A counterexample to uniqueness from isolation alone}
+Add $(\lambda\xi)'/(b\mu)$ to $\delta\Gamma$ for any smooth $\lambda$ supported strictly inside the fluid. Now $\delta M=(-Ap+\lambda)\xi$. Total mass still has zero variation. The allowance of displacement gradients changed what can be deduced. Neither conservation nor limited knowledge singles out the diagonal rule.
+
+\proofs{Balance.lean verifies the pointwise product identity behind this counterexample. Integration, the fundamental lemma and the finite dimension count are paper arguments.}
+
+\newpage
+\hd{4}{Recovering motion in the spherical model}
+\subh{Turn the response into a time law}
+Assume the actual fluid follows the tangent rule of section 3. Its time displacement is $\partial_t R=N U$. The material clock prescription is $N\mu=1$, the common-phase condition of the previous paper with surface proper time when $g=1$. Then $N'/N=-p'/(\rho+p)$, since $p'=n\mu'$. The response gives
+\[
+ \Dp M=-A p U,\qquad \Dp\Gamma=-\frac{U p'}{(\rho+p)B}.
+\]
+Using $\Dp R'=U'+(N'/N)U$ and $\Gamma=R'/B$ now fixes the radial distance rate,
+\[
+ \boxed{\ \Dp B/B=U'/R'\ } .
+\]
+The same result follows by equating $\partial_t M'$ and $\partial_x\partial_t M$. The compatibility condition reads
+\[
+ (\rho+p)(2U/R+\Dp R'/R')+\Dp\rho+p'U/R'=0.
+\]
+Insert $\Dp\rho/(\rho+p)=\Dp n/n$ and the conserved $b=A n B$ to obtain the displayed radial rate. These are two checks of the same assumptions.
+
+\subh{The turning point matters}
+Differentiate the mass relation $\Gamma^2=1+U^2-2GM/R$. Substitution gives
+\[
+ U\left(\Dp U+\frac{GM}{R^2}+4\pi G R p+
+              \frac{\Gamma p'}{(\rho+p)B}\right)=0 .
+\]
+Where $U\ne0$ the bracket vanishes. Its vanishing extends to any limit point of moving events by continuity, including a smooth isolated reversal. On a region that stays at rest this product supplies no acceleration equation. We extend the moving law continuously in state space also at rest. This is an extra choice. Equilibrium then requires zero force.
+
+At a turning point, varying the mass constraint with $U=0$ and an arbitrary $\xi$ would impose force balance. The actual time displacement there is zero, and the acceleration can be nonzero. This is why we imposed virtual balance on the mass increments before imposing the velocity constraint.
+
+\proofs{Gravity.lean checks the algebra on values and derivatives and the continuity argument. These are the spherical, comoving \href{https://arxiv.org/pdf/1201.2379\#page=5}{Misner--Sharp fluid equations} under the specified physical inputs. No general solution or uniqueness of spacetime dynamics follows.}
+
+\newpage
+\hd{4a}{Which Einstein equation is at stake?}
+Keep spherical geometry, the particle and radial mass laws, the equation of state and the clock relation. For this page \emph{drop} the local rule for $\delta\Gamma$ and the pressure work equation. Is there a geometric way to recognize what is missing?
+
+\subh{A residual with two independent readings}
+Use the coordinate-time work residual $\mathcal W=\partial_t M+Ap\,\partial_t R$ and the difference of expansion rates $E_B=\Dp B/B-U'/R'$. The first can be estimated from mass changes and pressure work. The second compares growth of proper radial spacing with the gradient of the areal velocity. From $\Gamma=R'/B$ and $\partial_t R=NU$,
+\[
+ \frac{\partial_t\Gamma}{\Gamma}
+    =N\left(\frac{N'}{N}\frac U{R'}-E_B\right).
+\]
+Apply the variation formula of section 3 to the actual time derivative, then use $b\mu\Gamma=AR'(\rho+p)$ and the clock relation. The result is
+\[
+ \partial_x\mathcal W=b\mu\,\partial_t\Gamma+A p'NU
+   =-N A(\rho+p)R' E_B .
+\]
+
+\subh{The off-diagonal field equation}
+Write $G_{tx}$ for the covariant Einstein tensor component in the coordinates of section 1, with the usual sign giving $G_{\mu\nu}=8\pi G T_{\mu\nu}$. In a spherical metric the two-dimensional time--radius block has Ricci tensor proportional to its metric before the spheres are attached. The spheres add $-2\nabla_t\nabla_x R/R$ to the mixed component. Explicitly the only connection coefficients needed are $\Gamma^t_{tx}=N'/N$ and $\Gamma^x_{tx}=\partial_t B/B$. Since $g_{tx}=0$,
+\[
+ G_{tx}=-\frac2R\left(\partial_t R'-\frac{N'}N\partial_t R-
+       \frac{\partial_t B}{B}R'\right)=\frac{2NR'}R E_B .
+\]
+Eliminating $E_B$ gives the diagnostic
+\[
+ \boxed{\quad\partial_x\mathcal W=-\tfrac12 A R(\rho+p)G_{tx}.\quad}
+\]
+For a comoving perfect fluid $T_{tx}=0$. In the positive-density interior the mixed Einstein equation is therefore equivalent to a spatially constant work residual. Regularity and zero mass at the centre set that constant to zero. Conversely, local work balance forces this component to vanish.
+
+\proofs{Mixed.lean checks the elimination given the differentiated inputs. The tensor calculation is on paper. A measurement at one radius over one time interval is an integrated check. It cannot verify a pointwise equation everywhere.}
+
+\newpage
+\hd{5}{Two pushes leave different records}
+The rule of section 2 assigns changes along a displacement. Could one simply tabulate $\Gamma$ as a function of the list of radii? For this compressible fluid the answer is no, if the table has to realize all the proposed virtual directions.
+
+\subh{A strictly signed effect}
+Set $g=K=1$. Take adjacent mobile faces $i,j=i+1$ with areas $A,C$. The middle shell has density $n>0$, volume $V$, content $b$ and $a=b(1+2n)/2$. Denote the two outer cell coefficients by $l,r\ge0$ and their pressures by $P,Q\ge0$. Put $t=\Theta_i$ and $u=\Theta_j$, so
+\[
+ (l+a)t=A(P-n^2),\qquad (a+r)u=C(n^2-Q).
+\]
+Let $V_j$ move only face $j$ by one unit infinitesimally, with its prescribed change in $\Gamma_j$. At fixed $i$, differentiation gives
+\[
+ V\,V_j n=b u/2-n C,\qquad
+ (l+a)V_j t=-(2A n+b t)V_j n.
+\]
+The signs hold even for very different neighbour pressures, since
+\begin{align*}
+ (a+r)(b u/2-n C)&=-Cb(n+n^2+Q)/2-rnC<0,\\
+ (l+a)(2A n+b t)&=2lAn+Ab(n+n^2+P)>0 .
+\end{align*}
+Hence $\boxed{V_j\Theta_i>0}$. Moving $j$ first changes the subsequent response at $i$, whereas $V_j\Gamma_i=0$ identically. Mixed derivatives of a twice differentiable single-valued table would have to agree. In the 32-shell kicked example, $i=16$, the predicted derivative is $227.076915$ per squared length in model units. Direct differentiation agrees to the digits shown.
+
+\subh{What this does and does not mean}
+This calculation compares constrained changes of the material description. It does not prove that an experimenter can move either face independently. At nonzero velocity the mass relation locally fixes a corresponding velocity change. At zero velocity that step may fail. We retain $\Gamma$ and the motion history in the evolution. Changing the sequence of readings of a fixed history is treated separately in sections 10--14.
+
+\proofs{Balance.order\_effect verifies the strict sign given the differentiated equations. crosscheck.py tests it by complex differentiation and centred differences.}

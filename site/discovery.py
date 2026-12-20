@@ -86,7 +86,11 @@ SHOWS = {
 
 def changed(page):
     """The day of the newest registry entry or release that the page shows, or None."""
-    if page in {"index.html","labs.html","project.html","proofs.html","claims.html","papers.html","echo.html","history.html","perspective.html","ida.html","ida-return.html"}:
+    if page in {"index.html","observer.html","proofs.html","claims.html","papers.html"}:
+        return "2026-12-21"
+    if page in {"labs.html","history.html"}:
+        return "2026-12-20"
+    if page in {"project.html","echo.html","perspective.html","ida.html","ida-return.html"}:
         return "2026-12-18"
     if page in PAPERS:
         return LAW.name[-10:]

@@ -1,0 +1,123 @@
+
+\newpage
+\hd{10a}{A route that allows hidden channels}
+There is a second way to select ordinary work. It allows an arbitrary finite number of extra directions, including slow ones, in the initial response. The key measurement is the \emph{minimum cost of preparing a disturbance}.
+
+\subh{Derive the acoustic metric from static preparations}
+Freeze a state and assume a positive conserved microscopic quadratic cost. Use coordinates making twice that cost $\|\psi\|^2$, so the tick is unitary. Let a rank-two map $A_0$ read out perturbations $y=(\delta q,\delta U)^\top$. Assume $A_0W(1)=A_0$. Then unitarity makes every vector in $\operatorname{ran} A_0^\dagger$ fixed at $z=1$. Among all preparations of $y$, the unique least-cost one is
+\[
+ J_0y=A_0^\dagger(A_0A_0^\dagger)^{-1}y,\qquad
+ \|J_0y\|^2=y^\dagger S_0 y,\quad S_0=(A_0A_0^\dagger)^{-1}.
+\]
+Every other preimage adds an orthogonal element of $\ker A_0$. In proper units let $V$ be the Hermitian slope operator on the full fixed space. Match the fluid's initial gradient response to $L=BK=A_0 V J_0$. Then
+\[
+ S_0 L=J_0^\dagger VJ_0=L^\dagger S_0 .
+\]
+Even if $VJ_0$ leaves the prepared subspace, this identity holds. Continued two-field evolution would require further closure.
+
+\subh{Which cost would ordinary matter supply?}
+In a frame momentarily at rest with the material, consider the local energy density less the background chemical potential times particle density in that frame. At relative rapidity $\theta$ it is
+\[
+ e=(\rho+p)\cosh^2\theta-p-\mu_0 n\cosh\theta .
+\]
+At $n=n_0,\theta=0$ with $\mu_0=\mu(n_0)$, its first variation vanishes. The second variation is $H[h(\delta q)^2+(\delta\theta)^2]$. This follows from $\rho_{nn}=\mu h/n$ and evenness in $\theta$. At fixed $C>0$ write $U=\sqrt C\sinh\zeta$, $\Gamma=\sqrt C\cosh\zeta$. A local boost gives $\delta\theta=\delta\zeta=\delta U/\Gamma$.
+
+\hi{Static matching assumption.} The minimized microscopic quadratic cost agrees up to a positive state-dependent factor with this equilibrium cost. Then $S=\diag(h,\Gamma^{-2})$ symmetrizes $L$. This identification can fail if hidden excitations change the equilibrium susceptibility.
+
+\proofs{Static.lean checks the rectangular matrix identities. The traveller rule supplies no identification between a microscopic norm and this thermodynamic Hessian. Static matching and the initial response are physical hypotheses.}
+
+\newpage
+\hd{10b}{Why bounded waves can force work}
+With the matrix $L$ from section 10 define the measurable asymmetry
+\[
+ \Delta=U\Gamma\big[(SL)_{12}-(SL)_{21}\big]
+        =\alpha-Uh\beta,\qquad F=f/\mu .
+\]
+Exact matching in section 10a forces $\Delta=0$. Now vary the density while holding $R,M$ and $w=\mu(n)U$ fixed. Since $\mu_n=h\mu/n$, one has $\mathrm dU/\mathrm dn=-Uh/n$. Direct differentiation gives
+\[
+ \boxed{\ \frac{\mathrm d}{\mathrm dn} F(n,w/\mu(n))
+     =\frac{f_q-hf-Uh f_U}{n\mu}=\Delta.\ }
+\]
+A constraint on the cost of a small pulse therefore controls a finite change of the nonlinear work law.
+
+\subh{The dilute endpoint}
+Take an accessible segment from $n_*$ to $n$ on that curve. At its lower end set $U_*=w/\mu(n_*)$ and $\Gamma_*=\sqrt{C+U_*^2}$. Suppose the section 10 path from rest to that endpoint is also available with its rest anchor and $|\tau|\le T_0$. Then
+\[
+ |F_*|\le\frac{n_*U_*^2}{2\Gamma_*}T_0
+ \le\frac{n_*}{\mu(n_*)}\frac{|w|T_0}{2}.
+\]
+This requires no equality of inward and outward speeds. A common speed bound suffices for a bounded sum. Integrating the boxed equation yields
+\[
+ \boxed{\ \frac{|f|}{H}\le
+ \frac{n_*|w|T_0}{2n\mu(n_*)}+
+ \frac1n\int_{n_*}^{n}|\Delta(t,w/\mu(t))|\dd t.\ }
+\]
+
+\subh{A sufficient condition and an error bar}
+If the paths extend to arbitrarily dilute positive endpoints with $n_*/\mu(n_*)\to0$ and uniform $T_0$, then $|\Delta|\le\epsilon$ implies $|f|\le H\epsilon$. Exact energy symmetry gives \hi{ordinary pressure work}. For a massive fluid $\mu\to m>0$ the ratio vanishes. If $\mu$ tends to zero the curve can require very large $U$. Accessibility must be checked, even when local signal speeds are bounded.
+
+\proofs{Energy.lean verifies the antisymmetric difference, the characteristic derivative given its chain-rule inputs, finite transport, the limit from small endpoints and exact selection. The endpoint estimate uses section 10.}
+
+\newpage
+\hd{10c}{A rival that passes the energy test}
+\subh{Why the low-density comparison matters}
+At fixed $R,M$ take $f=k\mu^4 U^3$ with constant $k$. Then $F=k(\mu U)^3$ and $\Delta=0$ identically. The rest anchor holds. On compact positive-density ranges with $0<h<1$, $C>0$ and bounded $U$, small enough $|k|$ preserves opposite subluminal speeds by continuity. Energy symmetry at a single density cannot force the result.
+
+For this rival
+\[
+ \beta=3k\mu^3U^2/n,\quad
+ \tau=-\beta(\Gamma/U+Uh/\Gamma),\quad
+ \det L=h(2\beta-1).
+\]
+Take $\rho=n+n^2$, $C=4/5$, $k=1/50$ and $\mu U=-7/50$. Here $f/\mu$ stays strictly negative all the way down the curve. The faster wave must eventually violate the unit speed bound.
+
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrl@{}}\toprule
+Density & Left slope & Right slope & Test\\\midrule
+$1/5$   & $-.494231$ & $.568581$ & Inside\\
+$1/100$ & $-.018409$ & $.809588$ & Inside\\
+$1/125$ & $-.011129$ & $.992366$ & Inside\\
+$1/160$ & $-.006097$ & $1.253446$ & Outside\\\bottomrule
+\end{tabular*}
+\end{center}
+
+\subh{Locate the crossing exactly}
+Write $t=1/n$, $a=7/50$, $b=3ka^2$, $N=C(t+2)^2+a^2t^2$ and $K=t+4b(t+2)$. The equation $(1+\det L)^2=\tau^2$ reduces to
+\[
+ (Kta)^2N-b^2(t+2)^2\big[(t+2)N+2a^2t^2\big]^2=0 .
+\]
+In powers of $t-5$, the coefficients in ascending order have seven positive signs followed by two negative ones. There is exactly one root above 5 by the sign-change rule and the opposite endpoint signs. On $125\le t\le160$, $1+\det L$ and $\tau$ are positive and $\det L<0$, so the root corresponds to the positive speed reaching 1. Rational bisection gives
+\[
+ .007934494033<n_{\rm cross}<.007934494034 .
+\]
+
+\proofs{This threshold belongs to the example. energy.py checks 392 rotated rooms of dimensions 3, 5, 11 and 23, including 168 where the derivative couples to an extra slow direction. It builds the matching cost into the tests.}
+
+\newpage
+\hd{10d}{Where the speed bound comes from}
+\subh{A bound for every fixed vector}
+For any unit vector $v$ fixed by $W(1)$ and any range-$b$ walk in the cost coordinates, consider the two ordinary polynomials
+\[
+ p_\pm(z)=z^b v^\dagger W(z^{\pm1})v .
+\]
+Their moduli on the circle are at most one and $p_\pm(1)=1$. The maximum modulus principle gives the same bound in the disk. Approach 1 along the real radius. The left derivative of $\Re p_\pm$ at 1 is nonnegative. Consequently
+\[
+ b\pm v^\dagger Vv\ge0,\qquad -bI\le V\le bI .
+\]
+This covers the whole fixed space. In section 10a, $J_0^\dagger J_0=S_0$, so for any nonzero fluid vector $y$ the quotient
+\[
+ \frac{y^\dagger S_0 L y}{y^\dagger S_0y}
+ =\frac{(J_0y)^\dagger V(J_0y)}{\|J_0y\|^2}
+\]
+lies in $[-b,b]$ in lattice units. The eigenvalues of $L$ have the same bound. If the maximum physical range per proper tick is uniformly bounded by $v_*$ along the endpoint preparations, take $T_0=2v_*$ in section 10b. No acoustic gap or exact two-dimensional invariant subspace is needed for this initial response.
+
+\subh{Why a positive cost alone is insufficient}
+For the coefficients in section 10 the alternative matrix
+\[
+ \widetilde S=\diag\big(h-\alpha/U,\ (1-\beta)/\Gamma^2\big)
+\]
+also symmetrizes $L$ wherever its entries are positive. Indeed both off-diagonal entries of $\widetilde S L$ equal $(h-\alpha/U)(1-\beta)/\Gamma$. For $f=\eta p U^3$ and small nonzero $U$, the entries stay positive and agree with $S$ at rest by continuity. Yet $\Delta$ can be nonzero away from rest.
+
+Thus an independent measurement of the preparation cost \emph{in moving states} matters. Inferring a convenient cost by finding a matrix that symmetrizes the already known evolution would build the desired symmetry into the analysis.
+
+\proofs{Extra modes can change later returns, the cost of preparation or the validity of the local work law. This argument tolerates mixing during the initial response. The fluid and static matching assumptions still have to hold on the tested family.}

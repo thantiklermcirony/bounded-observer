@@ -4,6 +4,24 @@ The current operational framework is the 12 October 2026 library. Its twelve pub
 
 Read these papers as PDFs. GitHub refuses one of the commands in their formulas and shows an error in its place on the source pages. The sources are frozen, so they stay as they are.
 
+## Which records can an observer use? · 20 December 2026
+
+The [18 working papers](inside-2026-12-20/README.md) span 161 pages on observation, memory, motion and energy. [The Cost of a Boundary](inside-2026-12-20/18-boundary/README.md) asks how much a local circuit can save in a given time. Read the [phase counterexample](inside-2026-12-20/CORRECTION.md) alongside [The area rule with echoes](one-law-2026-12-17/AREA_WITH_ECHOES.md).
+
+[What remains open](inside-2026-12-20/RESEARCH.md) · [Lean statements](inside-2026-12-20/PROOFS.md) · [Reproduction](inside-2026-12-20/CHECKS.md)
+
+A [two-site control](clock-control-2026-12-20/README.md) can tune the energy clock while leaving the joint state outside the strip unchanged. A universal clock rule must specify which preparations are allowed.
+
+## Records, motion and gravity · 18–20 December 2026
+
+The [21-paper reading order](records-2026-12-20/README.md) brings together three earlier papers and notes, [five experimental and decision studies](../experiments/2026-12-19-measurements/README.md) and thirteen mathematical drafts. Read [what changed](records-2026-12-20/FINDINGS.md) before applying the results. The [declaration index](records-2026-12-20/PROOFS.md) identifies the individual Lean statements. These are working drafts awaiting review.
+
+## Experimental supplement · 18 December 2026
+
+[What to keep in a record](../experiments/2026-12-18-records/README.md) links the [qubit paper](../experiments/2026-12-18-records/Qubit_81_Witness_Audit.pdf), [biology reports](../experiments/2026-12-18-records/biology/RESEARCH_MAP.md), [judgement manuscript](../experiments/2026-12-18-records/studies/observer-claim/CLAIM.md) and reproducible analyses. These are working papers with separate tests and limitations. The older releases and their publication status are unchanged.
+
+[Observer Lab](../experiments/2026-12-18-records/morning/README.md) connects return order, clocks and the fourth reading. The [controller manuscript and receipt](../experiments/2026-12-18-records/one-bit/README.md) and [AI essay](../experiments/2026-12-18-records/ai-essay/README.md) identify the extra observations their arguments require.
+
 ## Capstone and supporting papers
 
 | Manuscript | Source | PDF | SSRN |

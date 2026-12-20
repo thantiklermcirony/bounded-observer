@@ -1,0 +1,82 @@
+
+\newpage
+\hd{7}{Infer a radial ruler from a response}
+Now add a physical interpretation. Work inside a smooth spherically symmetric material, with a comoving label $x$ and proper-time derivative $\Dt=N^{-1}\partial_t$. Allow an unknown positive radial factor $B$ in
+\[
+ \mathrm ds^2=-N^2\mathrm dt^2+B^2\mathrm dx^2+R^2\mathrm d\Omega^2,\qquad
+ J=R_x>0,\quad U=\Dt R,\quad \Gamma=J/B,\quad X=\Gamma^2 .
+\]
+Measure $R$ by area $A=4\pi R^2$. With density $n>0$, write $q=\log(n/n_*)$, energy density $\rho(n)$, $\mu=\rho_n>0$, $p=n\mu-\rho$ and $h=\mathrm dp/\mathrm d\rho=\partial_q\log\mu>0$. Use particle conservation $\partial_t(AnB)=0$ and the clock rule $N\mu=1$.
+
+\subh{Leave the mass formula open}
+Suppose the only independent first spatial derivatives in the local evolution are $q_x,U_x$. Define their measured coefficients by
+\[
+ \Dt\binom{q}{U}+K\partial_x\binom{q}{U}=\text{lower order},
+ \qquad K=\begin{pmatrix}a&b\\c&d\end{pmatrix}.
+\]
+Here lower order means independent of these gradients. Assume $\Dt(X-U^2)$ is lower order. For instance $X-U^2=C(R,M)$ for any smooth function $C$ suffices if $\Dt M$ is lower order. No radial mass law is used in this inversion.
+
+From conservation and $\partial_x\log N=-h q_x$,
+\[
+ \Dt\Gamma=(U_x-Uh q_x)/B+\Gamma(\Dt q+2U/R).
+\]
+Cancel the two gradient coefficients in $\Gamma\Dt\Gamma-U\Dt U$. This gives $JXa=UJc-UhX$ and $JXb=X+UJd$. Let $D=ad-bc$. For $U D\ne0$, elimination gives
+\[
+ \boxed{\ J=-\frac{c+Uh d}{D},\qquad
+ X=\frac{U(c+Uh d)}{a+Uh b},\qquad B=\frac{J}{\sqrt X}.\ }
+\]
+Indeed $JD=-(c+Uh d)$ and $X(a+Uh b)=U(c+Uh d)$, so neither denominator vanishes. A negative $J$ or nonpositive $X$ rejects the adopted orientation or physical model.
+
+\proofs{Ruler.lean checks the elimination. Labels and proper times must be calibrated independently of $B$. Measuring density by first dividing particle count by a presumed radial volume would be circular.}
+
+\newpage
+\hd{8}{One density port and two areas}
+The whole response matrix can be obtained by independently varying two gradients at the same state. There is a smaller experiment. Measure $J$ from neighbouring shell areas as a label derivative. Determine $U$ by proper-time area changes. Use a local density calibration such as an independently known invertible $\mu(n)$. Take $h$ from the material equation of state.
+
+\subh{Which return is needed}
+The port must prepare a density perturbation at fixed $U$ and read that same variable. Assume its first-order long-wave response has moments $e_q^\top K^j e_q$ with $e_q=(1,0)^\top$, and both slow branches register. For a walk this requires a calibrated correspondence between microscopic amplitudes and the two fluid variables. It need only be a similarity on the slow pair. $K$ need not be Hermitian in physical coordinates.
+
+In label units per proper time, the pole sum and product are $T=a+d$ and $D=ad-bc$. If $Pv=v$, the first moment is exact at one tick, $a=\sum_x x a_{1,x}$ in the same units. The density variance in slope space is $e_q^\top K^2e_q-a^2=bc$. For two distinct visible simple poles with positive weights it is positive.
+
+\subh{Solve for geometry}
+With $d=T-a$ the determinant identity in section 7 gives $c=-JD-Uh d$. Consequently
+\[
+ \boxed{\ X=\frac{-U[J D+U h(T-a)]}{a+Uh/J},\qquad
+ B=J/\sqrt X,\quad C=X-U^2.\ }
+\]
+The denominator equals $Uc/X$ and cannot vanish if $Ubc\ne0$. Recover $b=1/J+Ud/X$ as a consistency check. Knowledge of just the eigenvalues would omit the port calibration and the first moment.
+
+\warn{At exact rest} the weak assumptions give $a=0$ and $Jb=1$. They leave $X$ free. A smooth family with $D(0)\ne0$ gives $X_0=c(0)/[\partial_U a(0)+h(0)/J(0)]$ by a limit at fixed other state labels. In the ordinary fluid of section 10, $X_0=c(0)/(h(0)b(0))$ under continuous extension. Close to rest, measurement errors can dominate the small denominator.
+
+\proofs{This reconstructs a coefficient of an assumed spherical metric. It requires a smooth continuum description, two physical variable calibrations and the indicated response correspondence. It does not derive the existence or dimension of space from a trace.}
+
+\newpage
+\hd{9}{A scale test that selects the mass formula}
+Suppose $C=\Gamma^2-U^2$ is a universal function of areal radius $R$ and enclosed mass $M$, with no further arguments. Now introduce the spatial matter ledger $M_x=A\rho R_x$, with $M=0$ at the centre. This is additional physics. In particular, $M$ must be defined independently of the geometric formula we want to test.
+
+\subh{The homogeneous comparison}
+Assume the domain can be covered by homogeneous isotropic comparison balls, with nested radii, $\Gamma^2=1-\kappa R^2$, $U=H_{\rm exp}R$ and $M=4\pi\rho R^3/3$. The first two are spatial constant curvature and uniform expansion. No Friedmann equation is used. At fixed $y=M/R^3$ this gives
+\[
+ 1-C=R^2(\kappa+H_{\rm exp}^2)=R^2 H(y).
+\]
+Universality and overlap at a common radius ensure that $H$ is single-valued at each density. Extending this to arbitrary balls uses the assumed absence of extra state variables.
+
+\subh{One repeated comparison suffices}
+Take a weak-density calibration $\lim_{y\downarrow0}H(y)/y=2G$ with zero vacuum term. Suppose a fixed $s>1$, for instance $s=2$, satisfies $C(sR,sM)=C(R,M)$ along each required sequence of scaled balls. Then
+\[
+ H(y)=s^2H(y/s^2),\qquad
+ \frac{H(y)}y=\frac{H(y/s^{2j})}{y/s^{2j}}\longrightarrow2G .
+\]
+Thus $\boxed{C(R,M)=1-2GM/R}$. A single \emph{pair} of balls can falsify the scaling premise. The proof requires the relation at every iteration toward the dilute limit.
+
+\subh{An explicit competing law}
+In fixed units take $H(y)=2Gy-\epsilon y^2$. It has the same weak slope. It gives $C=1-2GM/R+\epsilon M^2/R^4$. A doubling of both $M$ and $R$ divides the correction by four. This alternative is allowed by the comparison geometry before imposing the scale condition. A dimensionful $\epsilon$ introduces another scale.
+
+\subh{A finite version}
+Write $C_i=C(s^iR,s^iM)$. If $|C_{i+1}-C_i|\le e_i$ up to step $k$ and the final dilute calibration has error $|H(y/s^{2k})/(y/s^{2k})-2G|\le r_k$, telescoping gives
+\[
+ |C_0-(1-2GM/R)|\le \sum_{i=0}^{k-1} e_i+(M/R)r_k .
+\]
+The last term matters even if every measured pair agrees exactly.
+
+\proofs{This is a conditional uniqueness result. Positivity for every number of travellers does not by itself license a comparison between different sizes of stars.}

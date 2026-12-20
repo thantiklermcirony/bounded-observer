@@ -1,0 +1,49 @@
+
+\newpage
+\hd{5}{Where a finite room must disagree}
+Write the equilibrium covariance of energy and count per volume as
+$\left(\begin{smallmatrix}A&B\\ B&C\end{smallmatrix}\right)$ with $AC>B^2$ and $C>0$. Here $C$ is a variance. For requested density changes $e$ in energy and $n'$ in particle count, invert the covariance in section 2. The minimum is
+\[
+ \frac{Ce^2-2Be n'+A(n')^2}{AC-B^2}
+ =\frac{(n')^2}{C}+\frac{(Ce-B n')^2}{C(AC-B^2)} .
+\]
+Letting energy vary removes the second term. A density pulse that exchanges heat need not measure the required metric.
+
+\subh{A finite-size obstruction}
+For a fixed room with $d>1$ states, ordinary counting trace, $a=j=0$ and fixed energy and momentum labels, define
+\[
+ F=\phi-b\phi_b,\qquad W=b^2\phi_{jj}.
+\]
+The boost identity requires $F=W$. But $F(0)=\log d/V$ and $W(0)=0$. Both functions are real analytic for real $b$ because the partition sum is finite and positive. Equality on any open interval would imply equality at zero. A single finite spectrum therefore cannot satisfy this identity throughout any open temperature interval.
+
+Write $\Delta E,\Delta P$ for spectral ranges. Since $F'=-b\operatorname{Var}(E)/V$, $\phi_{jj}=\operatorname{Var}(P)/V$ and a variable in an interval has variance at most one quarter of its squared range,
+\[
+ \boxed{\,F-W\ge\frac{\log d-b^2[(\Delta E)^2/8+(\Delta P)^2/4]}{V}.\,}
+\]
+The inequality uses the variance of deviations from the interval midpoint as an upper bound. Shifting all energies by the same constant cancels in $F$. Dividing $Z$ by $d$ instead would give $F(0)=0$ and decreasing $F$ whenever energies vary, while $W\ge0$.
+
+\subh{What this rules out}
+This is a restriction on the exact boost identity in a fixed finite exponential family. It does not exclude a match at one state, a limit of growing systems, a different physical cost or even an accurate \emph{ratio} of the two costs when their common scale is inaccurate.
+\proofs{Cost.lean verifies the heat-exchange gap. Lift.lean verifies the final range-bound algebra given the two variance estimates. Analytic continuation and the variance estimates are paper arguments.}
+
+\newpage
+\hd{5a}{How a sequence of rooms recovers the ratio}
+Use energy shells $e_t=t\delta$ for $t=1,\ldots,k$, each with $6t^2$ independently occupied binary modes. Equal numbers point in the six signed coordinate directions with momentum magnitude $e_t$. The volume is $6/\delta^3$. At zero particle potential and tilt,
+\[
+ \phi=\delta\sum_t e_t^2\log(1+e^{-be_t}),\qquad
+ n=\delta\sum_t e_t^2 f_t,\quad f_t=(1+e^{be_t})^{-1}.
+\]
+Write $A,B,C$ for the sums with $f_t$ replaced by $f_t(1-f_t)$ times $e_t^2,e_t,1$ respectively. Longitudinal momentum variance per volume is $A/3$. As $\delta\to0$ and $k\delta\to\infty$, Riemann sums converge by the exponential tails at fixed $b>0$. Integration by parts using $f'=-bf(1-f)$ gives $bB=3n$, $bA=4\rho$ and $b\rho=3\phi$. Thus $H=\rho+\phi/b=4\rho/3$ in the limit.
+
+\subh{Test the same requested perturbations in every box}
+Use $e=H,n'=n$ for a unit log-density change and momentum change $H$ for a unit rapidity change, as targets even before convergence. Let their costs be $Q_q$ from section 5 and $Q_\theta=3H^2/A$. An exact identity explains the different rates below,
+\[
+ \boxed{\ \frac{3Q_q}{Q_\theta}-1=
+ \frac{(BH-An)^2}{(AC-B^2)H^2}.\ }
+\]
+\includegraphics[width=\linewidth]{finite.pdf}
+\capn{Worst error over $b=0.5,1,2$ at each resolution. The boost curve shows $|W/F-1|$. The ratio curve shows the boxed quantity. The plot uses a logarithmic vertical scale.}
+
+At 2,560 shells the largest boost error was $1.52\,10^{-5}$ and the ratio error $5.32\,10^{-10}$ or less. At $b=1$ removing the energy constraint reduced the density cost by about $21.7\%$.
+
+\proofs{This is a static model. It tests the massless target $h=1/3$ and the requested readings. It supplies no time evolution. The six directions fix the second moments only.}

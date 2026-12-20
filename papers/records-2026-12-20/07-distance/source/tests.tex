@@ -1,0 +1,86 @@
+\newpage
+\hd{07}{How much can radial information miss?}
+For a complementary test draw unit directions $u,v$ independently. Give each of the six signed axes weight $1/15$ and each of the eight cube corners $(\pm1,\pm1,\pm1)/\sqrt3$ weight $3/40$. Write
+\[
+ a=\E D(u,0),\qquad b=\E D(u,v),\qquad m=a-b/2 .
+\]
+The number $a$ measures mean radial loss. The number $m$ is the loss after averaging the directional Hessian before squaring. Indeed, applying the independent-copy variance identity to each hidden term gives
+\[
+ m=\tfrac18\sum w(\E H[u,u])^2 .
+\]
+One could also obtain $m$ by averaging the conditional laws over directions at fixed $o$ and comparing this mixture with $q_0$, using weights $p_0(o)$ across visible labels and the same fourth-order normalization.
+
+\subh{Compute the missing scalar}
+For $i\ne j$, the design has $\E u_i^2=1/3$, $\E u_i^4=1/5$ and $\E u_i^2u_j^2=1/15$. Odd moments in any coordinate vanish. Expanding the squares with $T=\sum w(\mathrm{tr}\,H)^2$ and $F_2=\sum w\|H\|_F^2$ gives
+\[
+ a=(T+2F_2)/120,\quad m=T/72,\quad
+ \Delta J=(T-F_2)/2 .
+\]
+Consequently
+\[
+ \boxed{\Delta J=54m-30a=24a-27b,\qquad -30a\leq\Delta J\leq24a.}
+\]
+The bounds follow from $0\le T\le3F_2$. Errors at most $\delta_a,\delta_b$ in the two limiting coefficients move the result by at most $24\delta_a+27\delta_b$.
+
+\subh{Both extremes actually occur}
+For either world, $4(1-\cos(t^2/4))/t^4\to1/8$. The visible affinity tends to one. In A the extra record is the same on each sphere, so $b=0$. In B the directional dot product averages to zero, giving $b=1/4$. Thus both worlds have $a=1/8$ and saturate opposite ends of the interval. Every central affinity in Section 3 agrees even at finite radius.
+
+\capn{The proof of the eight-query minimum applies to a larger class than these two examples. A prior promise of isotropy or access to richer records can reduce the count.}
+
+\newpage
+\hd{08}{Three ways to check the same curvature}
+For a three-dimensional geodesic ball of volume $4\pi\ell^3/3$ the area expansion is [5]
+\[
+ A=4\pi\ell^2-\frac{4\pi}{15}J\ell^4+o(\ell^4).
+\]
+To see the coefficient, the small-radius volume at proper radius $s$ is $(4\pi/3)s^3(1-Js^2/15+o(s^2))$ by the normal-coordinate volume density $1-\mathrm{Ric}_{ij}x^ix^j/6+O(|x|^3)$. Differentiate the smooth expansion for area and substitute $s=\ell+J\ell^3/45+o(\ell^3)$. Holding radius fixed instead would change the coefficient.
+
+\includegraphics[width=\linewidth]{precision}
+\capn{Absolute error on a logarithmic scale. Each step halves to the right. The third method integrates the two polar metrics directly, fixes volume by bisection and measures area. The other two methods receive only affinities and control labels.}
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+At step 0.0125 & Exact $J$ & 19 settings & 14 directions & Area\\
+\midrule
+A & $3$ & $3.000035$ & $2.999941$ & $2.999705$\\
+B & $-3.75$ & $-3.749790$ & $-3.749795$ & $-3.749393$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In 1,000 random checks the largest central affinity difference was $1.34\times10^{-15}$ or less. Equality follows analytically from Section 3.
+
+\subh{What if the hidden records depend on the visible ones?}
+We added 24 asymmetric families with 3--9 conditional outcomes and quadratic and cubic terms in the logits. Their derivatives gave independent targets. At $t=1/64$ the largest nine-comparison plane error across all 26 families fell from $0.00711$ to $0.000107$ by averaging both signs of $t$. This doubles the comparisons and cancels the leading odd bias. The eight-comparison scalar error after reversal was at most $0.000321$. These runs use exact model probabilities up to floating-point error.
+
+\newpage
+\hd{09}{A two-qubit demonstration}
+Two preselected directions suffice to distinguish the two specified worlds. Take $x=re_1$ and $y=re_2$. Their hidden directions in B have inner product $-1/2$. In A they coincide. The common Walsh transform cancels from the overlap. Only three dimensions are occupied in the span of the central vector and those two directions.
+
+\subh{Circuit and prediction}
+In the basis $00,01,10,11$, let $U(z,\theta)$ prepare from $00$ the vector
+\[
+ (\cos z,\;\sin z\cos\theta,\;0,\;\sin z\sin\theta)^{\mathsf T}.
+\]
+Use $z=r^2/4$ and $\theta=\pi/3$ for the first direction. Use $\phi=\pi/3$ in A or $-\pi/3$ in B for the second. Apply $U(z,\phi)^\dagger U(z,\theta)$ to $00$ and record whether $00$ returns. For the centre reference replace the second $z$ by zero. The return probabilities are
+\[
+ P_{\rm centre}=\cos^2 z,\quad P_A=1,\quad
+ P_B=(1-\tfrac32\sin^2 z)^2 .
+\]
+Only the extra record is tested. The positive square-root encoding makes the overlap a classical affinity. Arbitrary phases or mixed input states would require a different measurement model.
+
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Setting $r$ & A mismatch & B mismatch & Trials for 95\%\\
+\midrule
+0.4 & 0 & 0.4792\% & 624\\
+0.6 & 0 & 2.4088\% & 123\\
+0.8 & 0 & 7.4697\% & 39\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last column is $\lceil\log(0.05)/\log P_B\rceil$ for at least one mismatch under B, assuming independent ideal trials. A nonzero device error floor invalidates the single-mismatch decision rule.
+
+\subh{A device test would need controls}
+The kit includes twelve circuit files with centre, same, cross and reversed comparisons. Their gate sequences were read back and simulated. A future run should interleave all four, match compiled depth, measure drift and compare excess errors against the same-direction controls. These circuits encode the alternatives deliberately. Success would test the readout protocol. It could not establish that either world describes nature.

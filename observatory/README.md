@@ -10,6 +10,8 @@ The Observatory is the entry point for experiments, extensions and independent c
 
 | Question | Where to look |
 | --- | --- |
+| Which extra reading settles the question? | [Local echoes, decision studies and the Kingston controls](../experiments/2026-12-19-measurements/README.md) · [Wave and gravity assumptions](../papers/records-2026-12-20/FINDINGS.md) |
+| What changes if I keep one more reading? | [Circuit order, biological timing, judgement and AI](../experiments/2026-12-18-records/README.md) with [loss conditions](../experiments/2026-12-18-records/TESTS.md). |
 | What happens when two people compare different histories? | [Inside](https://thantiklermcirony.github.io/bounded-observer/inside.html) follows two observers on one river. |
 | Does the order of exposures matter in a model? | [Radiation](https://thantiklermcirony.github.io/bounded-observer/radiation.html) lets you change that order and inspect the assumptions. |
 | When would an interruption help? | [IDA · I Develop Awareness](https://thantiklermcirony.github.io/bounded-observer/ida.html) compares five fictional moments. [Study and counterexamples](ida/README.md) · [Clinical plan](../branches/ida/clinical.md) |

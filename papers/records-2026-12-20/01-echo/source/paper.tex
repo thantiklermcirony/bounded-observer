@@ -1,0 +1,159 @@
+\input{start}
+\newcommand{\repo}{https://github.com/thantiklermcirony/bounded-observer/blob/4753353cbbaead0b7f61842c146f1b14f03e9bf1/papers}
+\newcommand{\proj}[2]{\href{\repo/#1}{#2}}
+\newcommand{\proofs}[1]{\vfill\capn{#1}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\op}{\mathcal}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\pdfbookmark[1]{Overview}{overview}
+{\sffamily\bfseries\fontsize{27}{32}\selectfont What the echo can prove\par}
+{\large\color{tea}A finite quantum construction, an area limit and a test for the missing matter law\par}
+\capn{Prepared for Daniel J. Murray \quad / \quad Technical draft for criticism \quad / \quad 19 December 2026}
+
+\subh{The question behind the bridge}
+Imagine listening through a wall. One passage opens behind it. In another building there are four passages, each coupled to your room with half the amplitude. From your listening point, \emph{every echo can be identical}. Yet four independent doors can store four bits where one door stores one. Better timing alone can never settle which building you are in.
+
+Give the observer access to more rooms and the situation changes. By preparing a pulse in each room in turn, and asking whether it stayed inside a chosen region, the observer can reconstruct how strongly every pair of rooms communicates. On a particular class of networks this gives both a way to measure distance and a way to measure the surface of a ball. The word \emph{particular} does real work. We can specify the conditions and deliberately break them.
+
+\vspace{4pt}
+{\setlength{\unitlength}{1pt}\sffamily\footnotesize
+\begin{picture}(455,81)
+\linethickness{1pt}
+\color{dim}\put(22,46){\line(1,0){92}}\put(258,46){\line(1,0){92}}
+\put(68,46){\circle*{6}}\put(114,46){\circle*{6}}
+\put(304,46){\circle*{6}}\put(350,46){\circle*{6}}
+\color{tea}\put(22,46){\circle*{9}}\put(22,46){\circle{14}}
+\put(258,46){\circle*{9}}\put(258,46){\circle{14}}
+\put(22,64){\makebox(0,0){Port}}\put(258,64){\makebox(0,0){Port}}
+\color{rust}\put(114,46){\line(1,0){42}}\put(156,46){\circle*{8}}
+\put(350,46){\line(2,1){42}}\put(350,46){\line(6,1){42}}
+\put(350,46){\line(6,-1){42}}\put(350,46){\line(2,-1){42}}
+\multiput(392,25)(0,14){4}{\circle*{7}}
+\put(168,46){\makebox(0,0)[l]{1}}\multiput(404,25)(0,14){4}{\makebox(0,0)[l]{0.5}}
+\color{ink}\put(105,5){\makebox(0,0){One branch \quad $1^2=1$}}
+\put(335,5){\makebox(0,0){Four branches \quad $4\times 0.5^2=1$}}
+\end{picture}\par}
+\subh{What we managed to build}
+\begin{tabular}{@{}p{.23\linewidth}p{.715\linewidth}@{}}
+\toprule
+\hi{Quantum records} & An exact test says when one record forces unique odds, even if it represents several microscopic states. A connected network with controllable phases supplies all finite unitary gates in the limit.\\
+\midrule
+\hi{Geometry} & In a specified family of increasingly fine networks, one graph per spatial slice supplies both the distance estimate and the boundary count. The leading change at fixed volume has the Einstein curvature coefficient.\\
+\midrule
+\hi{Matter} & An independently calibrated energy test can reject false matches. A model in which matter blocks a passage passes. Doubling one energy makes it fail with just two copies.\\
+\bottomrule
+\end{tabular}
+
+\subh{What would count as crossing}
+Determine the energy of the contents by a separate physical operation. Predict what the edge will do before measuring it. Show why the prediction must work for observers in relative motion. The constructions below isolate this task. The finite energy model and the curved-space construction still need a shared physical dynamics.
+
+\proofs{Seven Lean files check specified mathematical steps. The continuum and control arguments are paper proofs. The computations use constructed examples. No new physical experiment, claim of priority or claim of a theory of everything is made.}
+
+\newpage
+\hd{1}{When a record determines the odds}
+Let a trip be an allowed operation $g$ with composition and reversal $g^*$. The project's \proj{one-law-2026-12-17/formal/InsideKernel/Law.lean}{loop law} already uses complex coefficients and positivity for arbitrarily many travellers. Its finite representation is $W(g)=\tr Q(g)$, where $Q$ preserves identity, multiplication and adjoint. Commuting examples are included.
+
+Take a yes-record $e^*e=e$ with $t=W(e)>0$. Then $E=Q(e)$ is a projection of rank $t$. As in \proj{one-law-2026-12-17/formal/InsideKernel/Skeleton.lean}{the original chance theorem}, require $p(1)=p(e)=1$, positivity of every quadratic form $[p(g_i^*g_j)]$, and blindness to every mixture $\sum c_i g_i$ for which $\sum c_i W(g_i b)=0$ for \emph{all} right probes $b$. The functional can be complex on trips. It gives probabilities on projections.
+
+\subh{A necessary and sufficient test}
+For every allowed trip form
+\[
+  D_e(g)=t\, W(e g^* e g e)-|W(eg)|^2 .
+\]
+\hi{There is exactly one admissible functional if and only if every defect is zero.}
+It is then $p(g)=W(eg)/t$. The earlier rank-one rule follows as a special case.
+
+Indeed, writing $X=E Q(g) E$ and $c=W(eg)/t$, expansion gives
+\[
+  D_e(g)=t\,\tr\big[(X-cE)^\dagger(X-cE)\big].
+\]
+Positivity and certainty imply $p(g)=p(ege)$ by Cauchy--Schwarz applied to $1-e$. When the defect vanishes, blindness therefore fixes $p(g)=c$. The normalized trace on $E$ always works. Conversely, every unit vector in the range of $E$ gives an admissible vector state. For blindness, a represented invisible mixture $Y$ has $\tr(YY^\dagger)=0$ by probing with the adjoint mixture. Agreement on every vector forces scalar compression by polarization.
+
+\subh{Two copies that the observer cannot tell apart}
+Allow only $a\otimes I_2$ and take $E=\ket0\bra0\otimes I_2$. Every compression is $a_{00}E$. Rank two is sufficient and a plus-basis test gives $1/2$. Now allow $I_2\otimes\ket0\bra0$. Its defect is $2\cdot1-1=1$. Two states certain of the original record can give the new question odds of zero and one. The observations available to the observer decide which claim is justified.
+
+\subh{Why the law alone leaves a choice}
+For a two-site world take only diagonal matrices and their trace. This is a valid representation of the law. Every yes-question commutes with every other. It has no operation that prepares a coherent superposition from the first site. The full two-by-two matrix algebra with its trace obeys the same law and admits that operation. A proof that every model of the law contains the second operation would have to hold in the first example too.
+
+\proofs{Lean \quad Quantum.lean, RecordTest.unique\_chance\_iff. The scalar-compression idea also appears in \href{https://arxiv.org/abs/quant-ph/9604034}{Knill and Laflamme's error-correction conditions}.}
+
+\newpage
+\hd{2}{How far must the observer look?}
+\subh{An exact stopping rule for a finite alphabet}
+Suppose every trip is a word in finitely many letters, including their adjoints. Write $n=W(1)$ and $n=rt+s$, where $r=\lfloor n/t\rfloor$, $0\le s<t$. For $t=1$ no test is needed. For $t\ge2$ it suffices to check all words $g$ up to length
+\[
+ L=\begin{cases}2r-1 &s=0,\\2r &s>0.\end{cases}
+\]
+Length counts the inner word, prior to building the longer trip in $D_e$. Both bounds are attained in the worst case.
+
+\subh{Proof}
+Let $V_k$ be the complex span of $Q(w)|_{E\mathcal H}$ for words of length at most $k$. The space starts with dimension one. Once $V_{k+1}=V_k$, left multiplication by every letter preserves it, so it stops growing forever. Passing the tests through length $2k$ makes $X^\dagger Y$ scalar on $E\mathcal H$ for every $X,Y\in V_k$, by expanding pairs of words. An orthonormal basis for $\tr(X^\dagger Y)/t$ then consists of isometries with mutually orthogonal $t$-dimensional ranges. There are at most $r$ of them.
+
+For $s>0$, testing through $2r$ forces stabilization by step $r$. For $s=0$, either stabilization already occurred or $V_{r-1}$ has $r$ such isometries $X_i$ filling the target. Each $X_j^\dagger Q(a)X_i$ is scalar by the length $2r-1$ test for every letter $a$. Insert $\sum_jX_j X_j^\dagger=I$ to see that $Q(a)X_i\in V_{r-1}$. This proves stabilization also in that case. The inclusion map belongs to every $V_k$, so all compressions are scalar.
+
+\subh{Sharp examples and the precision trap}
+Stack $r$ layers of $t$ lanes with a shift $S$, its adjoint and the first-layer projector $E$. For $s>0$ add a partial layer of $s$ lanes. The shortest distinguishing trip is $S^{*r}S^r$. For $s=0$ add a one-lane projector $P$ on the last layer. The first witness is $S^{*(r-1)}PS^{r-1}$. A shorter trip either misses the distinguishing operation or cannot return to the first layer. Exact searches verified all 780 examples with $2\le t\le n\le40$.
+
+\warn{Finite precision changes the conclusion.} With $E=I_2$ and $U=\mathrm{diag}(1,e^{i\pi/M})$, the defect of $U^k$ is $4\sin^2(k\pi/(2M))$. It can be tiny for every short word and reach four at $k=M$.
+
+\proofs{Paper proof and record\_checks.py. Related work on interaction algebras and error distance by \href{https://arxiv.org/abs/quant-ph/9908066}{Knill, Laflamme and Viola}.}
+
+\newpage
+\hd{3}{Building finite quantum mechanics}
+Which parts can an observer actually \emph{do}? Here is one sufficient set of supports. Their necessity does not follow from the loop law.
+
+\subh{Control from a connected graph}
+Take $d$ distinguishable sites with rank-one tests $P_j=\ket j\bra j$. Supply reversible evolution $e^{-itH}$ for a Hermitian hopping matrix $H$ and adjustable local phases $e^{itP_j}$. Connect $i,j$ wherever $H_{ij}\ne0$. Assume the graph is connected and limits of arbitrarily accurate controls are allowed.
+
+The generators $iP_j$ give every imaginary diagonal. For an edge $ij$, the double commutator $[iP_i,[iP_j,iH]]$ isolates its two entries, proportional to $i(H_{ij}E_{ij}+\overline{H_{ij}}E_{ji})$ with $E_{ij}=\ket i\bra j$. Commuting again with $iP_i$ supplies the independent quadrature. Real linear combinations give both standard off-diagonal generators. Commutators along paths give the generators for every pair. The Lie algebra is $\mathfrak u(d)$. Product and commutator limits therefore give all of $U(d)$ in closure.
+
+\subh{States, measurements and dynamics}
+\textbf{States.} The accessible complex span is the full matrix algebra. Blindness makes $p$ a well-defined linear functional on it. Positivity makes its trace-dual matrix $\rho$ positive with unit trace. Thus $p(P)=\tr(\rho P)$. A clean starting site and rotations prepare all pure states. Classical randomization supplies their mixtures. Rotating the readout supplies all projective tests.
+
+\textbf{Composite systems.} Now supply ordinary tensor composition, clean auxiliary systems, joint control, readout and discarding. For any finite instrument with $\sum_{a,j}K_{aj}^\dagger K_{aj}=I$, the map
+\[
+ \ket\psi\longmapsto\sum_{a,j}K_{aj}\ket\psi\otimes\ket{a,j}
+\]
+is an isometry. Complete its columns to a unitary after padding dimensions. Reading $a$ and discarding $j$ implements the instrument, including the usual state update. Forgetting $a$ gives the channel. This covers the finite-dimensional operational toolkit under the stated resources.
+
+\textbf{Freedom left over.} A diagonal world also obeys the law. Even for connected graphs the hopping strengths can vary. The construction supplies access to gates. It selects neither the free Hamiltonian of nature nor the field content of a relativistic theory.
+
+\subh{Can the phase controls be weakened?}
+With two sites and $H=\ket0\bra1+\ket1\bra0$, free evolution alone prepares $\cos t\ket0-i\sin t\ket1$ from site 0. The relative phase cannot produce $(\ket0+\ket1)/\sqrt2$. A single adjustable phase on site 1 suffices in this case. This example separates connectedness from the ability to control interference.
+
+\proofs{Paper construction. See \href{https://arxiv.org/abs/0910.5397}{Godsil and Severini} on control, \href{https://cs.uwaterloo.ca/~watrous/TQI/}{Watrous, chapter 2} on channels, and the project's \proj{one-law-2026-12-17/COMPLETION.md}{dynamics counterexamples}.}
+
+\newpage
+\hd{4}{What a single echo can miss}
+Let a signal enter the path $0\!-\!1\!-\!2$ at site 0. Attach $b$ leaf sites to 2. Each crossing has a storage bit and a hopping amplitude $h_j$. The two core hops have unit strength. Use a real symmetric $H$ and return amplitude $a(t)=(e^{-itH})_{00}$. Compare it with the same core $C$ after disconnecting the leaves.
+
+\subh{The earliest changed moment}
+A trip that touches a leaf and returns requires at least six hops. In six it must follow the direct path out and back. With arbitrary on-site terms,
+\[
+ -a^{(6)}(0)+a_{\rm core}^{(6)}(0)=(H^6-C^6)_{00}=\sum_j h_j^2 .
+\]
+Equivalently, $H^3\ket0=C^3\ket0+w$ with the leaf vector $w$ orthogonal to the core. Squared norms give the result. The same argument works at other depths when the first shell response is an indicator. In a graph with multiple paths to one site, amplitudes can add or cancel before squaring.
+
+\subh{A different measurement counts visible modes}
+For one sample step $U$ let $P=\ket0\bra0$, $A=(I-P)U$. Check for a return after every step. The survival probability after $k$ unsuccessful steps is $\tr(A^kP A^{\dagger k})$. Since $AA^\dagger=I-P$, its partial sum through $N-1$ equals $d-\|A^N\|_F^2$ by telescoping on a $d$-dimensional space.
+
+Restrict to the span of the orbit $U^j\ket0$. There $A$ has no eigenvalue of modulus one. Norm equality would give a $U$-eigenvector orthogonal to the port and hence its entire orbit. The tail vanishes there, so the mean first-return step equals the orbit dimension. For $U=e^{-iH/2}$ in the examples below, the spectrum does not wrap. Distinct leaf energies $j/4$ give full visibility since an eigenvector zero at 0 must vanish along the core and then on every leaf.
+
+\begin{tabular}{@{}p{.475\linewidth}rrr@{}}
+\toprule
+Setup & Sixth excess & Mean step & Stored bits\\ \midrule
+One unit leaf & 1 & 4 & 1\\
+Four unit leaves, equal energies & 4 & 4 & 4\\
+Four unit leaves, distinct energies & 4 & 7 & 4\\
+Four half-strength leaves, equal energies & 1 & 4 & 4\\ \bottomrule
+\end{tabular}
+
+With equal zero leaf energies only the normalized symmetric leaf couples to the core, at strength $\sqrt{\sum h_j^2}$ for equal positive hops. Thus the first and last networks give the same port signal \emph{at all times}.
+
+\proofs{Lean \quad Shell.lean and Echo.lean check the moment split and the telescope. The orbit argument uses the finite \href{https://arxiv.org/abs/1202.3903}{quantum recurrence theorem}.}
+\input{geometry}
+\input{matter}
+\input{checks}
+

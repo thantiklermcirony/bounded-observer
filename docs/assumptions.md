@@ -2,6 +2,16 @@
 
 **A lawful record of round trips has a finite matrix description.** To get from there to chances, distances or gravity, ask what else went into each proof. The links below open the statements in Lean. The [claims ledger](claims.md) keeps the tests and their outcomes separate.
 
+## What counts as an explanation?
+
+A simpler premise can earn its keep by deriving a familiar result. For each step, identify what had to be supplied before the result followed. A proof can establish a mathematical form while leaving the law selecting a physical world open.
+
+Take the possible histories allowed by the premises. Write R for the retained record and Q for the answer sought. A rule giving Q from R exists on the attainable records exactly when any two histories with the same R have the same Q. Necessity follows by applying the rule twice. For sufficiency, give each attainable record the common answer of its histories. This says nothing about the cost of computing it.
+
+For a bounded real answer, the best worst-case error at a given record is half the spread of its possible answers. Any prediction must cover both extremes, or values arbitrarily near them. The midpoint attains the bound. The [three-tick example](../papers/clock-control-2026-12-20/BALANCE.md) applies this calculation to two histories. A memory of the phase sign closes that particular gap.
+
+The same test applies to a theory. Replace the retained record by the assumptions and ask whether every model satisfying them gives the proposed conclusion. A counterexample identifies the freedom left by the assumptions. Defining two quantities to be equal can conceal that freedom. Deriving their equality from independently motivated dynamics would remove it.
+
 ## One law
 
 Start with trips that compose associatively, a trip that stays put, a reversal and a complex number W for each trip. The [law](../papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L107) requires positivity for mixtures, including exchanges of any number of identical travellers.
@@ -36,6 +46,38 @@ Along the shortest path 0 → 1 → 3 the response rises from 18/96 to 19/96 on 
 Supply directions and small-ball data on a lawful web, and a positive conversion rate. Compare the change in area measured by echoes with the change in entropy at the edge. **At first order about rest**, [`gravity_in_a_lawful_web`](../papers/from-inside-2026-12-17/formal/FromInside/FromTheLaw.lean#L840) says agreement is equivalent to the ball clocks reading a common symmetric conserved table satisfying Einstein's equation. Enough independent movers give [uniqueness](../papers/from-inside-2026-12-17/formal/FromInside/FromTheLaw.lean#L874). The same lawful web admits edge data with either verdict on agreement. See [`the_bet_stands_free`](../papers/from-inside-2026-12-17/formal/FromInside/FromTheLaw.lean#L1494).
 
 The [light-edge argument](../papers/from-inside-2026-12-17/formal/FromInside/LightEdge.lean#L584) supplies symmetric conserved energy and edge data in every light direction. With both counting rules, [`balls_weigh_energy`](../papers/from-inside-2026-12-17/formal/FromInside/LightEdge.lean#L590) identifies a ball table with energy up to one constant multiple of the metric. A good finite approximation to the [exact translation model](../papers/from-inside-2026-12-17/formal/FromInside/LightEdge.lean#L124) needs separate justification. The [open problems](../papers/from-inside-2026-12-17/WHAT_IS_LEFT.md) include connecting the distance used for bodies to the geometry used for gravity.
+
+## What the boundary can use
+
+The [phase counterexample](../papers/inside-2026-12-20/CORRECTION.md) qualifies [The area rule with echoes](../papers/one-law-2026-12-17/AREA_WITH_ECHOES.md). Local weights fix squared magnitudes. Two states can share those weights and differ in phase and entanglement. A proof that factors the amplitudes needs a condition on phases too.
+
+In [the square model](../papers/inside-2026-12-20/18-boundary/README.md), the minimum entropy also depends on which operations can mix boundary records and how far they can propagate. Even a smoothly varying state can have a minimum entropy with no derivative. The [research map](../papers/inside-2026-12-20/RESEARCH.md) separates these results from the proposal that a minimum supplies a clock.
+
+A [two-site control](../papers/clock-control-2026-12-20/README.md) can tune the energy clock while leaving the joint state outside the strip unchanged. A universal clock rule must specify which preparations are allowed.
+
+The [three-tick test](../papers/clock-control-2026-12-20/BALANCE.md) starts with a reversible phase change on a single site away from the strip. On this fixed path, phase shifts of opposite sign give identical local energy expectations throughout the evolution. When the disturbance crosses the strip, the minimum entropy can rise or fall. A rule using only those expectations cannot tell which happened. The test concerns one choice of dynamics and energy observable. It leaves the physical link to gravity open.
+
+## Which pressure belongs to a geometry?
+
+**What would the instruments see?** Imagine ideal dust and a uniform bath of light with the same energy density, six in chosen units. An observer moving with each medium measures six in both. The dust has negligible pressure and the light has pressure two. These are the standard idealizations in [David Tong's general relativity notes](https://www.damtp.cam.ac.uk/user/tong/gr/grhtml/S4.html).
+
+For an isotropic fluid, a second observer passing at speed v in units of light speed reads energy density (ρ + v²p)/(1 − v²). This follows by contracting the rest-frame diagonal table (ρ, p, p, p) twice with the observer's four-velocity. At v = 3/5 the readings become 9.375 and 10.5. Knowing the two velocities and the first density, the second reading is enough to recover the pressure. With anisotropic stresses or unknown flow there are more unknowns. This comparison uses established relativistic kinematics to illustrate the information available to the observers.
+
+The [pressure example](../papers/clock-control-2026-12-20/Pressure.lean) uses a stronger test than changing the units of a clock. In both preparations, enough moving observers exist to determine a common symmetric table. Both tables obey the conservation equation. The rest density is identical. One pressure agrees with the same geometry while the other fails for every positive calibration. The allowed preparation in the current library can be chosen to encode any symmetric table.
+
+This locates a missing physical premise. A single dynamics would have to determine the preparation and the geometry together, or exclude the incompatible preparations for a reason independent of the equation being recovered. [The paper, section 6](../papers/clock-control-2026-12-20/BALANCE.md) explains the test. Its clock definitions and hypotheses are separate from those of the path example.
+
+## What would force a single coupling?
+
+Suppose each place uses the same function of its local stress table alone, and zero change in stress gives zero geometric response. Require symmetric inputs to give symmetric outputs and every balanced set of four neighbouring perturbations to remain balanced. Continuity of one calibration then forces one multiplier for every component. [The proof](../papers/clock-control-2026-12-20/Locality.lean) derives linearity from the freedom to combine balanced rows. With a positive calibration and a common table, the [formal implication](../papers/clock-control-2026-12-20/Pressure.lean) gives the first-order equation and agreement of the two rulers.
+
+This is a conditional reconstruction. It takes a four-direction conservation rule and a particular geometric tensor from the existing model. It leaves open the origin of that geometry, the pointwise dependence, the range of accessible changes and the coupling value.
+
+## A second route through matter and motion
+
+The [December supplement](../papers/records-2026-12-20/FINDINGS.md) separates the first disturbance, a readable signal and motion protected against pair emission. [Seven settings](../papers/records-2026-12-20/13-seven/README.md) suffice for an exact decision only after fixing an irreducible gapped affine wave model with sharp two-way propagation and complete spectra. The [continuation result](../papers/records-2026-12-20/12-repeatability/README.md) requires a bound on everything that can affect future successes.
+
+The surface comparison in the last paper begins with smooth spacetime. In its nonzero branch the field equation also needs an identification with clocks, a common calibration and conserved stress. The permitted substitutions across a surface are an additional physical hypothesis. This route and the earlier first-order argument have distinct inputs.
 
 ## Memory and feeling
 

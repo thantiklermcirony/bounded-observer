@@ -1,0 +1,105 @@
+\newpage
+\hd{7}{Why two channels can force equal speeds}
+Consider a local patch with fixed coefficients. Let one tick of a reversible linear walk on an infinite line of cells be
+\[
+ \psi'_j=\sum_{d=-b}^{b}W_d\psi_{j-d},\qquad
+ W(k)=\sum_d W_d e^{-ikd},\qquad W(k)^\dagger W(k)=I .
+\]
+Here $b$ is the maximum range in sites, unrelated to the particle label density. Each site has a finite vector of complex amplitudes. This is a one-particle walk. It is a specific microscopic hypothesis, considerably stronger than positivity of closed records.
+
+\subh{The integer supplied by locality and unitarity}
+Put $z=e^{-ik}$. The determinant is a finite Laurent polynomial $\sum_m a_m z^m$ of modulus one on the circle. Every nonzero-lag autocorrelation vanishes. If two or more coefficients survive, the lag from the first to the last has just one nonzero term. This contradiction gives
+\[
+ \det W(k)=e^{i\theta}e^{-ik\nu},\qquad \nu\in\mathbb Z .
+\]
+This is the translation-invariant walk index of \href{https://arxiv.org/pdf/0910.3675\#page=18}{Gross, Nesme, Vogts and Werner, Proposition 5}, with our Fourier convention. It applies to the whole walk. A one-way translation can have nonzero index.
+
+\subh{The bridge to the fluid}
+Assume the two characteristics of section 3 are precisely the two long-wave eigenphase slopes of this walk, with no other channel. Use units in which one site per tick equals one unit of proper speed. Write the eigenvalues as $e^{-i\omega_\pm(k)}$ and assume differentiable branches near zero. Then
+\[
+ \lambda_-+\lambda_+=\omega'_-(0)+\omega'_+(0)=\nu.
+\]
+If $-1\le\lambda_-<0<\lambda_+\le1$, the sum lies strictly between $-1$ and $1$. Its only integer value is zero. Hence the speeds agree in magnitude. Apply this argument along the path of section 4. Ordinary pressure work follows without fitting its coefficient or the magnitude of the sound speed.
+
+\warn{Essential assumption.} Matching both continuum modes to a complete lossless pair is the physical step. A larger unit cell can hide additional bands. A finite ring sampled at a few wave numbers does not automatically supply a unitary symbol for all $k$.
+
+\proofs{Index.lean checks the extreme-lag and integer steps. Bridge.lean joins the integer constraint to the quantitative work proof. The Fourier argument and the identification of acoustic branches are outside the checker.}
+
+\newpage
+\hd{8}{Build the pair and then hide a third}
+Let $P_a=aa^\dagger$ for a unit vector $a$ and $S_a(z)=I+(z-1)P_a$. This shifts one component by a site. Use the unitary range-one walk
+\[
+ W(z)=D\,S_a(z)S_b(z^{-1}).
+\]
+Here $b$ denotes another unit vector. The determinant is the constant $\det D$. Each step can be made from local rotations and a gate acting on channel labels shared by neighbouring cells. The two opposite shifts cancel from the total index.
+
+\subh{Two visible channels}
+Set $D=I$, $a=(\cos\theta,\sin\theta)$, $b=(\cos\theta,-\sin\theta)$ and $\sin 2\theta=c$. Then $iW'(0)$, differentiated in $k$, is $P_a-P_b$ with off-diagonal entries $c$ and zero diagonal. This matches the full ordinary principal matrix after rescaling perturbations to $(\delta q,\delta U/(\Gamma c))$. It demonstrates compatibility at fixed coefficients. The angle encoding the material speed was chosen.
+
+\includegraphics[width=\linewidth]{channels.pdf}
+\capn{Signed group velocities in sites per tick. Positive is outward. In both networks all branches together sum to zero. Only the first network has zero sum in its visible pair.}
+
+\subh{An exact counterexample}
+For any $0<l,r<1$ take
+\[
+ D=\operatorname{diag}(1,1,-1),\quad
+ a=(\sqrt r,0,\sqrt{1-r}),\qquad b=(0,\sqrt l,\sqrt{1-l}).
+\]
+At $k=0$, the observable pair has eigenvalue $+1$ and the other mode has eigenvalue $-1$. The compression of $iW(0)^\dagger W'(0)=P_a-P_b$ to the pair is $\operatorname{diag}(r,-l)$. The third slope is $l-r$. The visible velocities can therefore match the rival in section 5 although the whole walk is lossless and has zero index.
+
+This matches the characteristic speeds only. For two real distinct speeds the principal matrix can be diagonalized locally, but construction of nonlinear dynamics consistent across patches remains open.
+
+\proofs{walks.py compares real-space gates with the Fourier walk, evaluates 1,024 wave numbers and evolves packets for 400 ticks. The three packet velocities were $+.655256$, $-.407304$ and $-.247953$. See bands.csv.}
+
+\newpage
+\hd{9}{Can the two visible channels expose the third?}
+Suppose a larger unitary walk has range $b\ge1$ and a fixed visible pair in each cell. At $k=0$ take the pair to be the isolated eigenspace of eigenvalue one, or the entire space. Write $A(k)$ for its two-by-two compression. Assume its two phase slopes are the sound speeds. Their sum is $\tau=i\,\partial_k\det A(k)|_{0}$ since $A(0)=I$.
+
+\subh{A measurement in one tick}
+Launch each of the two local basis states at site zero separately. In one tick measure the total probability recovered in all visible output sites. Let $\Lambda$ be the sum of the two missing probabilities. Parseval and the contraction property give
+\[
+ \Lambda=\left\langle\operatorname{tr}(I-A^\dagger A)\right\rangle_k
+ \ \ge\ e=\left\langle 1-|\det A|^2\right\rangle_k\ \ge 0 .
+\]
+Indeed $1-xy\le(1-x)+(1-y)$ for squared singular values $x,y\in[0,1]$. If $\Lambda=0$, finite range and continuity give exact closure at every wave number. Ordinary loss or miscalibration can also remove visible probability. A positive result alone does not identify another physical degree of freedom.
+
+\subh{A bound robust to small losses}
+Let $d(z)=\det A(z)$, $D=4b$ and $\delta=\operatorname{dist}(\tau,\mathbb Z)$. For $\delta>0$ put $r=\delta/(D+\delta)$. Then
+\[
+ \boxed{\quad\Lambda\ \ge\ e\ \ge\
+ \frac{(1-r)r^D}{1-r^{2D+1}}\ \ge\
+ C_D\delta^D,\qquad C_D=\frac{1-1/(2D+1)}{(D+1/2)^D} .\quad}
+\]
+To prove this, $1-d(z)\overline{d(1/\bar z)}$ has powers from $-D$ to $D$. Every coefficient has magnitude at most $e$ because the function on the circle is nonnegative. If $e\sum_{j=-D}^D r^j<1$, there can be no zero of $d$ on $r\le|z|\le1/r$. The coefficient sum is maximal on the annulus boundary by symmetry and convexity in $\log |z|$.
+
+Now $P=z^{2b}d$ has at most $D$ roots and $P(1)=1$. Its logarithmic derivative at one is $2b+\tau=\sum_a(1-a)^{-1}$ over roots with multiplicity. Each inner root contributes within $r/(1-r)$ of one, each outer root within that of zero, strictly. This would put $\tau$ closer than $\delta$ to an integer. The last inequality uses $\delta\le1/2$.
+
+\proofs{This estimate is a paper argument. For $\delta=0$ use the trivial zero bound. loss.py verifies the inequality numerically on the explicit examples. No near-optimality is assumed.}
+
+\newpage
+\hd{10}{An experiment with a finite budget}
+\subh{Test a work discrepancy without looking inside the hidden channel}
+Suppose the local walk construction holds along the path of section 4, the same range bound $b$ applies throughout, and $|\tau(s)|\le1/2$. The last condition prevents ambiguity about the nearest integer. Let $D=4b$. Each independent trial uses three operations.
+
+\hi{1\quad Prepare.} Draw a uniform number $u$ from $[0,1]$ and set $s=\sqrt u$. Prepare the corresponding frozen state. The resulting density is $2s$.
+
+\hi{2\quad Launch.} Choose one of the two visible inputs with equal probability at the origin. Advance the system one tick.
+
+\hi{3\quad Count.} Record a single bit. Was the excitation missing from the two visible channels across all sites within reach?
+
+The mean probability of a missing result satisfies
+\[
+ p_{\rm miss}=\tfrac12\E[\Lambda]\ge\tfrac12 C_D\E|\tau|^D
+   \ge\tfrac12 C_D|\E\tau|^D
+   =\frac{C_D}2\left(\frac{2\Gamma|f|}{HU^2}\right)^D .
+\]
+The middle step is Jensen's inequality. The last step is the integral identity of section 4. For an assumed minimum anomaly $|f|\ge f_0>0$ let $p_0$ denote this lower bound evaluated at $f_0$. The probability of zero misses in $N$ trials is at most $e^{-Np_0}$.
+
+\subh{Why a short successful run is weak evidence}
+At range one the section 5 endpoint gives $|\E\tau|=.1645714$. Along the example path $|\tau|\le8(.08)[(2/7)(.08)^2/\sqrt{.8036}+3(.9)/7]<.25$. The general lower probability is only $7.95\times10^{-7}$. A sufficient budget to see at least one miss with $95\%$ probability is \hi{3,768,061 trials} under that alternative.
+
+For our particular three-channel realization numerical integration gives $p_{\rm miss}\simeq.30797$, so nine trials suffice for the same detection probability. A hidden channel can exist even at zero work anomaly. This is a one-sided exclusion test. A miss gives no lower bound on anomalous work.
+
+\warn{Experimental cost.} One bit is the output of a trial. State preparation, tuning velocity and density, identifying the visible pair and collecting every visible output are extra resources. Continuous sampling, ideal readout and independence are assumptions. The guarantee is for a controllable simulator.
+
+\proofs{loss.py checks a 201-point grid and integrates the example by 32-node quadrature. The guarantee uses the analytic bound. No physical device was probed.}

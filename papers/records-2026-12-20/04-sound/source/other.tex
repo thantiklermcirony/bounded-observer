@@ -1,0 +1,68 @@
+\newpage
+\hd{11}{How much can cross a boundary?}
+Here is a second route that permits memory. In the earlier finite star each shell with fixed content $b_j$ has mass increment $E_j=V_j\rho(n_j)$, where $V_j$ is the difference of $4\pi R^3/3$ across its faces and $n_j=b_j(\Gamma_{j-1}+\Gamma_j)/(2V_j)$. Write $a_j=b_j\mu_j/2$. Differentiation gives
+\[
+ \dot E_j=a_j(\dot\Gamma_{j-1}+\dot\Gamma_j)-p_j\dot V_j.
+\]
+At face $i$ set $c_i=a_i+a_{i+1}$, $d_i=A_i(p_i-p_{i+1})$. With exterior $a_{J+1}=p_{J+1}=0$, define $u_i=\dot R_i$, $Y_i=\dot\Gamma_i$, $F_i=c_iY_i-d_i u_i$. Then $\dot M_{\rm total}=\sum_i F_i$. The interior work defect is
+\[
+ \dot M_i+A_i p_{*,i}u_i=\sum_{j<i}F_j+\frac{a_i}{c_i}F_i,\qquad
+ p_{*,i}=(a_{i+1}p_i+a_i p_{i+1})/c_i .
+\]
+
+\subh{A bound without linearity}
+Freeze the coefficients. Each site has an input history $x_i$ specifying $u_i$. Assume a baseline with every $F_i=0$. A response $Y_i$ sees histories within $r$ sites. Changing neighbours with $x_i$ fixed changes $Y_i$ by at most $D$. Let $0<c_i\le Ch$ for mesh size $h$, and $|\sum F_i|\le\epsilon$ for every admissible history. Require that joining an input on the left of a cut to the baseline on the right is admissible.
+
+For the prefix ending at the cut, this replacement changes at most $r$ terms on the left by at most $ChD$ each. On the right of the joined input at most $r$ terms differ from baseline, by the same bound. Using isolation on the joined input gives a prefix bound. The displayed work defect is a convex combination of two prefixes. Thus
+\[
+ \boxed{\ |\dot M_i+A_i p_{*,i}u_i|\le\epsilon+2rChD.\ }
+\]
+For bounded $D$ and shrinking physical reach $rh$, the defect vanishes if isolation becomes exact. Passing to a continuum work equation also requires convergence. The old rival can amplify a neighbour's response like $1/h$. A one-tick delay can hide such a transfer from immediate tests. Storing one bit puts no limit on its physical rate scale.
+
+\proofs{Cut.lean verifies the bound. cuts.py attains the prefix constant for $r=1$ to $7$ and tests a delayed one-bit transfer. Arbitrary joining at a fixed background is an explicit intervention assumption.}
+
+\newpage
+\hd{12}{A test with observers in relative motion}
+A third route asks what two observers assign to the same small radial interval. Let $u,s$ be the future unit fluid direction and outward unit space direction. For a general frame write $\rho=T(u,u)$, $j=-T(u,s)$, $p_r=T(s,s)$, $U=uR$ and $\Gamma=sR$. A boost with speed $v$ and factor $\gamma$ replaces $(u,s)$ by $\gamma(u+vs,s+vu)$.
+
+\subh{What the observers must be able to measure}
+Assume the same radial rule $sM/A=F$ in each frame, linear in the radial stress block at fixed geometry. Calibrating $F=\Gamma\rho$ at rest for two different positive densities of $\rho=n+n^2,p=n^2$ fixes the energy coefficient and sets the pressure coefficient to zero. Indeed $\rho_1p_2-\rho_2p_1=n_1n_2(n_2-n_1)\ne0$. This leaves
+\[
+ F=\Gamma\rho+b(\Gamma,U)j.
+\]
+The sum of readings at opposite boosts must be $2\gamma F$ since both read derivatives of the same scalar mass. Set $d=b-U$, and let $d_\pm$ be its values at the two boosted geometries. The candidate $d=0$ obeys the sum rule by direct substitution. Subtract it. The residual rule becomes
+\[
+ j_+d_++j_-d_-=2\gamma j d,\quad
+ j_\pm=\gamma^2[(1+v^2)j\mp v(\rho+p_r)] .
+\]
+Use a rest calibration with $\rho+p_r>0$ to get $d_+=d_-$. A nonzero current then gives $d=\gamma(1+v^2)d_+$. Repeat the same two tests at the forward geometry and use the inverse boost. The factor squared exceeds one for $v\ne0$. Hence $d=0$.
+
+\subh{From one tilt to pressure work}
+Now $\rho_+\Gamma_++j_+U_+=\gamma[\rho\Gamma+jU-v(p_rU+j\Gamma)]$. The base radial law and one nonzero boosted law force $uM=-A(p_r U+j\Gamma)$. In the comoving frame $j=0$. This recovers the desired work equation.
+
+\warn{A loophole.} Allow transverse pressure $p_t$ as another input. For a radially boosted isotropic fluid the rule $F=\Gamma(\rho-p_r+p_t)$ transforms as a scalar rest density times $\Gamma$. It passes the opposite-boost comparison but gives a different time derivative. This is a local counterexample to selection by frame agreement alone. Global integrability needs separate checking.
+
+\proofs{Frames.lean checks the finite boost identities and uniqueness in the restricted class. Compare the \href{https://arxiv.org/pdf/gr-qc/9408002\#page=19}{Kodama current in Hayward, Appendix B}. The common law across independently prepared stresses is a physical input.}
+
+\newpage
+\hd{13}{What we can now rule out}
+\subh{Answers at three different levels}
+\hi{For the moving star} a memoryless local excess transfer is determined by the directional difference of sound speeds across a family of states. If the waves are reciprocal, the excess is zero. With the other spherical inputs in place this restores the mixed Einstein equation. Away from $U=0$, it also recovers
+\[
+ \Dt U=-GM/R^2-4\pi G R p-\Gamma\Ds p/H .
+\]
+The acceleration extends through smooth isolated turns by continuity. A region remaining at rest requires an equilibrium or state-space continuation condition.
+
+\hi{For a microscopic walk} a closed, oppositely moving pair with the stated speed bound is reciprocal. A third channel can defeat the conclusion without violating unitarity, finite range, finite channel count or the cyclic trace principle. An initially localized excitation gives a quantitative test for leakage.
+
+\hi{For a finite observer} there are two further ways to justify the same work law. One constrains the influence of neighbouring histories. The other requires a common additive rule for the radial stress components under changes of frame. Those are independent sets of assumptions. It has not been shown that every bounded observer obeys either.
+
+\subh{The next physical decision}
+The highest-value measurement in a proposed microscopic model is the probability budget for a localized disturbance. Excite each candidate acoustic channel. Count every returning, transmitted and stored component over a complete tick. Repeat across local states after fixing the physical time and distance scale. Use the same microscopic map to predict the area change and the energy in the next shell. A successful test has to reproduce these quantities without setting the coupling by the desired pressure work.
+
+The counterexample identifies why this matters. Two visible sound waves can conceal transport in a mode that reverses its phase every tick. Looking only at the long-wave acoustic peaks misses that mode. The missing-probability test makes no such low-frequency restriction.
+
+\subh{Boundary of the result}
+A finite reversible linear walk is a possible model of information transfer. Its identification with the complete local matter sector remains open. Neither the geometric mass formula, the radial mass source, the number of physical channels nor the emergence of the comoving metric has been deduced here from the observer law. No astronomical or quantum hardware data were used.
+
+\proofs{The research kit includes six Lean files with 29 audited declarations, nine programs including the shared stellar solver, twelve quantum circuits, data tables and figure sources. The estimates involving complex roots and detector probabilities are paper arguments. This draft is intended for independent review.}

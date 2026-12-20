@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What can one bit buy? · The Bounded Observer</title>
+<style>
+:root{--ink:#122f3c;--sub:#48616b;--green:#00695e;--mint:#e2f3ed;--line:#ccd9d7;--rust:#ad4522}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:1150px;padding:28px 32px;color:var(--ink);background:#f5f7f3;font:16px/1.48 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+header>div,.flex,.row,.pair{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header>div,.label{font-size:12px;letter-spacing:.12em;color:var(--green);text-transform:uppercase;font-weight:700}
+header>div{border-bottom:1px solid var(--line);padding-bottom:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:9px}
+h1,h2{font:normal clamp(38px,5vw,57px)/1.08 Georgia,serif;letter-spacing:-.03em;margin:19px 0 10px}
+h2{font-size:clamp(26px,3vw,32px);margin:7px 0 10px}
+p{color:var(--sub);margin:8px 0}
+header p{font-size:17px;max-width:88ch}
+.grid{display:grid;grid-template-columns:1fr 1.15fr;gap:18px;margin:22px 0 16px}
+section,details{padding:23px 25px;border-radius:13px;border:1px solid var(--line);background:white;min-width:0}
+.small,.row,footer{font-size:14px;color:var(--sub)}
+button{font:600 14px/1.25 "Segoe UI",Arial,sans-serif;border:1px solid #a6bebc;background:white;border-radius:7px;padding:8px 12px;min-height:39px;cursor:pointer;color:var(--ink)}
+button:hover{background:var(--mint)}
+button[aria-pressed=true]{color:white;background:var(--green);border-color:var(--green)}
+:focus-visible{outline:3px solid #c27423;outline-offset:3px}
+.flex{margin:14px 0 0;font-weight:600}
+#count{color:var(--green);font-size:22px}
+input{margin:0;width:100%;height:30px;cursor:pointer;accent-color:var(--green);display:block}
+.pair{margin:4px 0 14px}
+.pair button{flex:1}
+table{border-collapse:collapse;width:100%;text-align:right;margin:14px 0;font-size:15px}
+th,td{padding:6px;border-bottom:1px solid #e1e9e7}
+th:first-child{text-align:left;padding-left:0}
+thead th{font-size:13px;color:var(--sub)}
+tbody th{font-weight:400}
+td:last-child,tfoot td{background:#f3f7f6;color:var(--sub)}
+td:first-of-type{color:var(--green);font-weight:600}
+tfoot th,tfoot td{font-weight:600;border:0}
+.scores{margin-top:17px;border-top:1px solid var(--line);padding-top:14px}
+.scores .row{margin:7px 0;color:var(--ink)}
+.rail{display:block;flex:1;background:#edf2ef;height:9px;border-radius:3px;overflow:hidden}
+.rail i{display:block;height:100%;background:#72928e}
+.best .rail i{background:var(--green)}
+.scores .row>span:first-child{width:53px}
+.scores .row b{min-width:85px;text-align:right;font-weight:500}
+.best>span:first-child,.scores .best b{color:var(--green);font-weight:700}
+.menus{display:grid;grid-template-columns:80px 1fr;gap:7px;align-items:center;margin:15px 0}
+.menus>div{display:flex;gap:5px;flex-wrap:wrap}
+.menus button{padding:8px 10px}
+.panel{border-radius:9px;background:var(--ink);padding:15px 19px;color:white}
+.panel p{color:#d8ede9;font-size:14px;margin:0}
+.panel b{color:white;font-weight:600}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:9px 0;border-top:1px solid #40606d;padding-top:9px;font-size:13px;color:#cee3df}
+.stats strong{font-weight:500;color:white;display:block;font-size:28px;line-height:1.25}
+.stats strong em{font-size:15px;font-style:normal}
+.stats .gap{color:#ffb596}
+.charthead{display:flex;gap:10px;justify-content:space-between;align-items:center;margin:14px 0 4px;font-size:14px}
+.charthead button{font-size:13px;padding:6px 9px;min-height:35px}
+#chart{width:100%;display:block}
+.mobile-slider{display:none}
+@media(max-width:850px){.mobile-slider{display:block;margin:8px 0}}
+#explain{font-size:14px;color:var(--ink);padding:11px 14px;background:var(--mint);border-radius:6px;margin:7px 0 0}
+summary{cursor:pointer;font:normal 24px Georgia,serif}
+details p{max-width:92ch}
+details b{color:var(--ink)}
+details button{margin-top:4px}
+footer{margin-top:18px}
+@media(max-width:1030px){body{padding:20px 16px}section,details{padding:18px}.grid{grid-template-columns:1fr 1.2fr;gap:12px}.menus{grid-template-columns:70px 1fr}.menus button{padding:8px}.panel{padding:14px}}
+@media(max-width:850px){body{max-width:640px}.grid{grid-template-columns:1fr}header>div{font-size:11px}.menus{grid-template-columns:1fr;gap:5px}.menus>div{margin-bottom:4px}.menus button{flex:auto}.menus>div:has(:only-child) button{text-align:left}.stats{gap:6px}header p{font-size:16px}.stats strong{font-size:24px}.charthead{font-size:13px}.charthead button{flex-shrink:0}}
+@media(max-width:440px){body{padding:16px 10px}section,details{padding:14px}.menus button{font-size:13px;padding:8px 5px}.panel{padding:12px}.stats{font-size:12px}.stats strong{font-size:22px}.stats strong em{font-size:12px}th,td{padding:6px 4px}.pair button{padding:8px 4px}summary{font-size:21px}}
+@media print{body{padding:0;max-width:none}*{print-color-adjust:exact}.grid{grid-template-columns:1fr 1.1fr}section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+<div><span class="brand"><svg width="47" height="23" viewBox="0 0 47 23" aria-hidden="true"><rect x="1" y="1" width="45" height="21" rx="10.5" fill="#122f3c"/><circle cx="13" cy="11.5" r="6" fill="#ff916a"/><circle cx="34" cy="11.5" r="5.3" fill="none" stroke="#accec8" stroke-width="1.5"/></svg>The Bounded Observer</span><span>Depot exercise</span></div>
+<h1>What can one bit buy?</h1>
+<p>The clerk can link the records before they expire and leave one message for the whole batch. At noon the supervisor installs a fixed sorting rule. The replacement sorter then reads two lamps on <em>every item</em>.</p>
+</header>
+<main>
+<noscript>This local experiment needs JavaScript enabled.</noscript>
+<div class="grid">
+<section>
+<span class="label">01 &nbsp; The records</span>
+<h2>Change the hidden count</h2>
+<p class="small">All 37 tables fit the published figures. Of the 58 items with both lamps red, how many belong to East?</p>
+<div class="flex"><label for="x">East with both red, <i>x</i></label><span id="count"></span></div>
+<input id="x" type="range" min="22" max="58" step="1" value="24">
+<div class="pair" role="group" aria-label="Example tables">
+<button data-x="24">x = 24</button><button data-x="40">x = 40</button><button data-x="54">x = 54</button>
+</div>
+<table aria-label="Items by lamp pattern and true depot">
+<thead><tr><th scope="col">Red lamps</th><th scope="col">East</th><th scope="col">West</th><th scope="col">Total</th></tr></thead>
+<tbody id="rows"></tbody>
+<tfoot><tr><th scope="row">Items</th><td>100</td><td>100</td><td>200</td></tr></tfoot>
+</table>
+<p class="small">Entry stays red for 64 East and 36 West items. Exit stays red for 58 East and 42 West items. Assume these frequencies repeat exactly.</p>
+<div class="scores">
+<div class="label">Correct routes out of 200</div>
+<div id="scores"></div>
+<p class="small"><b>Old</b> gets 75% right in each depot. <b>Match</b> sends both red or neither to East. <b>Differ</b> sends exactly one red to East. Both rules send everything else to West.</p>
+</div>
+</section>
+<section>
+<span class="label">02 &nbsp; The handover</span>
+<h2>Choose the allowed message</h2>
+<p class="small">Agree on the choices before seeing the table. The clerk signals the best available choice. One bit gives just two possible messages.</p>
+<div class="menus small" role="group" aria-label="Choices available to the clerk">
+<span>Silence</span><div><button data-menu="0" aria-label="Silence, old only">Old only</button></div>
+<span>One bit</span><div><button data-menu="01">Old + Match</button><button data-menu="02">Old + Differ</button><button data-menu="12">Match + Differ</button></div>
+<span>3 options</span><div><button data-menu="012">Old + Match + Differ</button></div>
+</div>
+<div class="panel" role="status" aria-atomic="true">
+<p id="sent"></p>
+<div class="stats">
+<div>Your score<strong id="score"></strong></div>
+<div>Full table<strong id="full"></strong></div>
+<div>Extra errors<strong id="loss"></strong></div>
+</div>
+<p id="oracle"></p>
+</div>
+<div class="charthead"><b>Extra errors per 200 items</b><button id="jump">Show worst case</button></div>
+<svg id="chart" role="img" viewBox="0 0 432 135"></svg>
+<label class="mobile-slider small" for="chart-x">Change the East both-red count<input id="chart-x" type="range" min="22" max="58" step="1" value="24"></label>
+<p id="explain"></p>
+</section>
+</div>
+<details>
+<summary>Could another one-bit rule do better?</summary>
+<p><b>Try to keep the worst loss below 22 items.</b> At <i>x</i> = 40 the old sorter gets 150 right. Even the best replacement gets only 128. One message must therefore mean Old.</p>
+<p>At <i>x</i> = 22 and 58 the full table gives 172 correct. Old falls short by 22 at both ends. The other message would have to beat 150 at both ends. Every fixed rule’s score at 40 is the average of its two endpoint scores, so it would beat 150 there too. That contradicts the limit of 128.</p>
+<p><b>Three messages suffice.</b> Send Differ for 22–27, Old for 28–52 and Match for 53–58. This attains the full-table optimum every time. Even with the table, the best guarantee stays at 150 correct because of the middle case. The gain comes from avoiding missed opportunities at the extremes.</p>
+<p id="audit" class="small"></p>
+<button id="witness">Try the middle with Match + Differ</button>
+</details>
+</main>
+<footer>Illustrative deterministic exercise · All calculations run offline. Loss means extra errors compared with knowing the table. No randomisation or second message is allowed.</footer>
+<script>
+'use strict'
+const el = id => document.getElementById(id)
+const names = ['Old', 'Match', 'Differ']
+const patterns = ['Both', 'Entry only', 'Exit only', 'Neither']
+const tables = Array.from({length:37}, (_,i) => {
+  const x = 22+i, east = [x,64-x,58-x,x-22], west = [58-x,x-22,x-16,80-x]
+  // A set bit means send this lamp pattern to East.
+  const rules = Array.from({length:16}, (_,mask) =>
+    east.reduce((n,v,j) => n+((mask & (1<<j)) ? v : west[j]),0))
+  const actions = [150,...rules]
+  return {x,east,west,actions,full:Math.max(...actions),scores:[150,rules[9],rules[6]]}
+})
+let menu = '01', worstX
+const pct = n => n/2+'%'
+function chart(losses,x,peak){
+  const px = i => 35+i*10.5, py = v => 103-81*v/(peak>22 ? 50 : 25)
+  const selected = x-22
+  let svg = '<g font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#48616b">'
+  for (const v of (peak>22 ? [0,25,50] : [0,10,20])) {
+    svg += `<path stroke="#ccd9d7" d="M29 ${py(v)}H421"/><text x="22" y="${py(v)+5}" text-anchor="end">${v}</text>`
+  }
+  for(const i of [0,9,18,27,36]){
+    svg += `<text x="${px(i)}" y="126" text-anchor="middle">${22+i}</text>`
+  }
+  svg += `<rect x="${px(selected)-5}" y="18" width="10" height="87" fill="#f8ddcc"/>`
+  losses.forEach((v,i) => {
+    svg += `<rect x="${px(i)-3.9}" y="${py(v)-1}" width="7.8" height="${104-py(v)}" rx="1.7" fill="${selected===i?'#ad4522':'#00695e'}"/>`
+  })
+  svg += `<circle cx="${px(selected)}" cy="${py(losses[selected])}" r="4.5" fill="#ad4522"/><text x="${px(selected)}" y="13" fill="#ad4522" font-weight="bold" text-anchor="middle">x=${x}</text></g>`
+  el('chart').innerHTML = svg
+  el('chart').setAttribute('aria-label',`Extra errors across East both-red counts 22 to 58. At ${x}, ${losses[selected]} extra errors. Maximum ${peak}${peak?' at '+worstX:''}.`)
+}
+function show(){
+  const x = Number(el('x').value), t = tables[x-22]
+  const choices = Array.from(menu,Number)
+  const best = row => Math.max(...choices.map(j => row.scores[j]))
+  const score = best(t), picked = choices.find(j => t.scores[j]===score)
+  const losses = tables.map(row => row.full-best(row))
+  const peak = Math.max(...losses)
+  worstX = losses.indexOf(peak)+22
+  el('count').textContent = x
+  el('chart-x').value = x
+  document.querySelectorAll('[data-x]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.x)===x))
+  document.querySelectorAll('[data-menu]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.menu===menu))
+  el('rows').innerHTML = patterns.map((name,i)=>`<tr><th scope="row">${name}</th><td>${t.east[i]}</td><td>${t.west[i]}</td><td>${t.east[i]+t.west[i]}</td></tr>`).join('')
+  el('scores').innerHTML = names.map((name,i)=>`<div class="row ${t.scores[i]===t.full?'best':''}"><span>${name}</span><span class="rail"><i style="width:${pct(t.scores[i])}"></i></span><b>${t.scores[i]} · ${pct(t.scores[i])}</b></div>`).join('')
+  const sent = menu.length===1 ? 'No message' : menu.length===2 ? 'Bit '+choices.indexOf(picked) : 'Message '+(picked+1)
+  el('sent').innerHTML = `At x = ${x} &nbsp; · &nbsp; ${sent} &nbsp; → &nbsp; <b>${names[picked]}</b>`
+  el('score').innerHTML = score+'<em> / 200</em>'
+  el('full').innerHTML = t.full+'<em> / 200</em>'
+  el('loss').textContent = t.full-score
+  el('loss').className = t.full>score?'gap':''
+  el('oracle').innerHTML = `With the table, use <b>${names[t.scores.indexOf(t.full)]}</b> for ${pct(t.full)} correct. You get ${pct(score)}.`
+  el('jump').hidden = peak===0
+  chart(losses,x,peak)
+  const reason = {
+    '0':'Old loses 22 at both ends, where the best replacement gets 172 right.',
+    '01':'Match helps at high counts. At 22 you still lose as much as with silence.',
+    '02':'Differ helps at low counts. At 58 you still lose as much as with silence.',
+    '12':'Both extremes are covered. At 40 each rule gets only 100 right and Old would get 150.',
+    '012':'The clerk can name the optimal choice for every table without sending the counts.'
+  }
+  el('explain').innerHTML = `<b>Worst loss across 37 tables is ${peak} out of 200 (${peak/2} percentage points).</b> ${reason[menu]}`
+}
+document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{el('x').value=b.dataset.x;show()})
+document.querySelectorAll('[data-menu]').forEach(b=>b.onclick=()=>{menu=b.dataset.menu;show()})
+el('x').oninput = show
+el('chart-x').oninput = ()=>{el('x').value=el('chart-x').value;show()}
+el('jump').onclick = ()=>{el('x').value=worstX;show()}
+el('witness').onclick = ()=>{menu='12';el('x').value=40;show();el('x').focus();el('x').scrollIntoView({block:'center'})}
+// Check every single action and every distinct unordered pair against the full optimum.
+let single=Infinity, pair=Infinity, pairs=0
+for(let i=0;i<17;i++){
+  single=Math.min(single,Math.max(...tables.map(t=>t.full-t.actions[i])))
+  for(let j=0;j<i;j++){
+    pair=Math.min(pair,Math.max(...tables.map(t=>t.full-Math.max(t.actions[i],t.actions[j]))))
+    pairs++
+  }
+}
+el('audit').textContent = `The menu illustrates three choices. The proof covers all 17 actions, including all 16 ways to route the four lamp patterns. Checking all 37 tables here gives a minimum worst loss of ${single} for a single action and ${pair} for the best of ${pairs} distinct pairs.`
+show()
+</script>
+</body>
+</html>

@@ -8,6 +8,18 @@ This branch studies the geometry and operations of positive records, and the phy
 
 These premises specify the record model. A particular Hamiltonian, actual physical state, measured constant or spacetime interpretation needs its own inputs.
 
+## Boundaries and collisions · 20 December 2026
+
+The [18-paper supplement](../../papers/inside-2026-12-20/README.md) compares [how far a circuit must reach](../../papers/inside-2026-12-20/18-boundary/README.md) with a separate question about [what a collision can reveal](../../papers/inside-2026-12-20/17-signals/README.md). Both depend on the measurement allowed. The [area correction](../../papers/inside-2026-12-20/CORRECTION.md) shows why local weights alone cannot fix entanglement. The [research map](../../papers/inside-2026-12-20/RESEARCH.md) identifies the remaining physical assumptions.
+
+A [two-site control](../../papers/clock-control-2026-12-20/README.md) can tune the energy clock while leaving the joint state outside the strip unchanged. A universal clock rule must specify which preparations are allowed.
+
+In a [second test](../../papers/clock-control-2026-12-20/BALANCE.md), the initial operation acts at a single site four places into the right region. Two possible phases yield identical histories of local energy expectations on the 26-site path. Their minimum boundary entropies move in opposite directions after three ticks. The [exact counts](../../papers/clock-control-2026-12-20/ticks.txt) identify the information those readings miss.
+
+## Added models · 19–20 December
+
+The [reading guide](../../papers/records-2026-12-20/README.md) connects the finite echo, spherical star, collision and wave examples. Start with the [limits of the gravity argument](../../papers/records-2026-12-20/FINDINGS.md) or the [seven-spectrum test](../../papers/records-2026-12-20/13-seven/README.md). These additional model calculations leave the earlier physical identifications open.
+
 ## Light and time
 
 [Paper 3](../../papers/library-2026-10-12/papers/paper3.md) identifies the event, signal and calibrated-clock bridges. **[P, conditional]** Within those identifications, the determinant supplies a conformal Lorentz metric and a tangent-only Lorentz-invariant clock selects proper time up to scale. A change of time parameter must transform the whole model consistently.

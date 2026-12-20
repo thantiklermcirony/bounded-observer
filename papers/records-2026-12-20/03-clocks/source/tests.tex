@@ -1,0 +1,81 @@
+\newpage
+\hd{6}{A star that contracts and rebounds}
+\subh{The finite equations}
+With $G=g=K=1$, evaluate section 2 at every positive-radius face. Choose $N=1/(1+2\sqrt{p_*})$. A dot denotes differentiation in surface proper time. The evolution is
+\[
+ \dot R=NU,\quad \dot\Gamma=\Theta\dot R,\quad \dot M=-Ap_*\dot R,\quad
+ \dot U=N F,\qquad F=\Gamma\Theta-M/R^2-Ap_*/R.
+\]
+The centre has $R=U=M=0,\ \Gamma=1$. The time derivatives of $M_R-M_L-E$ and $\Gamma^2-1-U^2+2M/R$ vanish by substitution. Total mass stays fixed because the outer face has zero pressure. This is exact in continuous time. Numerical integration introduces errors.
+
+\subh{Prepare, disturb and release}
+Place the initial faces at equal areal intervals, starting the innermost cell at $n_c=0.2$. Solve $F=0$ outwards for successive densities, adjusting the trial outer radius until the last face has zero pressure. Keep $b$ fixed and give the star the velocity $U=-0.02R/R_{\rm surface}$. Recompute $\Gamma,M$ outwards from both constraints on the positive branch. The kick supplies a small energy increment.
+
+Use fourth-order Runge--Kutta with step at most $0.36R_{\rm initial}/J$ and sample every $0.05$ until time 8. The first column below counts shells. The last compares the entire sampled radius series with the preceding grid.
+
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrr@{}}\toprule
+$J$ & Initial $R$ & Lowest $R$ & Time there & $R(8)$ & Max.\ change\\\midrule
+16&.846436&.812027&3.75&.870132&---\\
+32&.854644&.819751&3.80&.877672&.008496\\
+64&.859734&.824678&3.80&.882515&.005224\\
+128&.862614&.827503&3.80&.885304&.002947\\\bottomrule
+\end{tabular*}
+\end{center}
+The radius converges slowly, especially near the free surface. Roundoff-level constraint defects would greatly overstate the accuracy of the radius. For $J=128$ the initial mass changes from $.15737193$ to $.15738843$ with the kick.
+
+\subh{A deliberately broken control}
+Hold every enclosed mass fixed while leaving the other equations alone. At $J=64$, time one, the surface radius changes by just $1.6\times10^{-6}$ relative to the intact run in absolute units. The largest geometric defect jumps from $2.8\times10^{-15}$ to $1.24\times10^{-3}$. With no kick the intact surface stays fixed to printed precision.
+
+\proofs{Shell.lean checks both derivative cancellations. See star\_motion.py and shells.csv. Smooth, untrapped, non-crossing shells only. No shocks, rotation or radiation are modelled.}
+
+\newpage
+\hd{7}{A separate calculation of stability}
+A mass balance built into the update is a useful implementation check. A more demanding question is whether the update predicts the vibration rate of a relativistic star.
+
+\subh{Two routes to the lowest squared frequency}
+\hi{Shell dynamics.} Linearize section 6 at rest. For the oscillating perturbations take $\delta\Gamma=\Theta\,\delta R$ and $\delta M=-Ap_*\delta R$ at each face, omitting constant offsets. Then $\delta\ddot R=N^2\delta F$. The code differentiates this force by complex steps, checks its three-diagonal form and tests positivity of opposite off-diagonal products before using a symmetric similarity transform. Linear modes sample the tangent at one state, so section 5 does not prevent this calculation.
+
+\hi{Continuum relativity.} A separate program integrates the static Tolman--Oppenheimer--Volkoff equations in areal radius $r$. It solves the \href{https://arxiv.org/pdf/gr-qc/0011093\#page=2}{Kokkotas--Ruoff radial pulsation equation, (13)--(17)}, with adiabatic index 2. Specifically, $(P\zeta')'+(Q+\omega_\infty^2 W)\zeta=0$ uses continuous elements linear in $r^3$, central value zero, a natural free surface and three-point quadrature. If $N_s^2=1-2M_s/R_s$, then $\omega_s^2=\omega_\infty^2/N_s^2$. This clock conversion matters. The continuum solver reads no shell data.
+
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrl@{}}\toprule
+$n_c$&Shell $\omega_s^2$&Continuum $\omega_s^2$&Rel.\ gap&Lowest radial mode\\\midrule
+.08&.24252955&.24253050&.000391\%&Oscillatory\\
+.20&.23844386&.23844208&.000748\%&Oscillatory\\
+.40&$-.23516446$&$-.23517595$&.004887\%&Unstable\\\bottomrule
+\end{tabular*}
+\end{center}
+Both computations use 1,024 intervals. The comparison is between squared frequencies. At $n_c=.20$ the corresponding small-amplitude surface period is approximately $12.87$. The nonlinear kick excites several modes. Its first reversal need not occur at exactly one quarter of this period.
+
+\subh{Where the continuum star loses stability}
+Independent searches along the same continuum sequence locate zero squared frequency at $n_c=.318242687$ and zero mass slope at $.318242226$ using 512 elements. Their gap falls by about four each time the grid doubles from 64. This supports a turning point near $.31824$ for this material and these units.
+
+\proofs{See shell\_modes.py, pulsation.py, paired.csv and crosscheck.py. Both routes use the same equation of state and relativistic target. Their agreement tests the discretization. It provides no independent astronomical evidence.}
+
+\newpage
+\hd{8}{Recovering mass from reflected pulses}
+\subh{One observer's measuring rule}
+Centre both experiments on the same event. For the plus experiment, send inward, receive at that event and send outward, as on page 2. Let $\tau_-,\tau_0,\tau_+$ be the start, middle and finish readings of your own clock. Let $R_p,R_f$ be inferred from the two reflected area readings. Exchange the sides for the minus experiment. For each orientation use
+\[
+ \widehat L_\pm=\frac{2(R_f-R_p)}{\tau_+-\tau_-},\qquad
+ \widehat M=R_0(1+\widehat L_+\widehat L_-)/2.
+\]
+The two reflections have radar times $(\tau_-+\tau_0)/2$ and $(\tau_0+\tau_+)/2$. They lie on the same radial null curve through the middle event. In a local inertial frame at that event, radar time agrees with local time to first order. Thus the secant tends to $L_\pm$ as the neighbours approach. Individual remote clocks need no synchronization.
+
+\subh{An additional comparison that uses coordinates}
+Let $H=R_{\rm initial}/J$ be the comoving label spacing. In the local metric, the vector with time component $a$ normal to a coordinate chord has spatial component $a(N/B)^2\Delta t/\Delta x$. At three initially simultaneous markers apply the two coordinate-time patterns $(1,\frac12,0)$ and $(0,\frac12,1)$. Applying the second then the first, minus the reverse, gives middle displacement coefficient $s=(N/B)^2/(2H)$ per squared step. This uses a straight coordinate chord at the middle marker.
+
+Trace the rays from section 1 with $\mathrm dt/\mathrm dx=\pm B/N$. Compare $2Hs$ with the mean of $[2H/(t_f-t_p)]^2$ over both orientations. This second comparison requires coordinate times for the reflections. It is separate from the one-clock estimate.
+
+\begin{center}
+\begin{tabular*}{.92\linewidth}{@{\extracolsep{\fill}}rrr@{}}\toprule
+Shells & Maximum relative mass error & Maximum relative shift error\\\midrule
+32 & .11415\% & .07610\%\\
+64 & .02903\% & .01946\%\\
+128& .00731\% & .00491\%\\\bottomrule
+\end{tabular*}
+\end{center}
+Each row tests labels $1/4,1/2,3/4$ of the initial radius at $t=2,3.8,6$. At the middle label and $t=3.8$ the finest estimate is $.05767267$ against a sum of shell masses $.05767601$. The simulation uses $B=R'/\Gamma$ and the same lapse for events and rays. This comparison has common inputs.
+
+\proofs{radar.py uses centred spatial differences, bilinear interpolation and eight Runge--Kutta steps per ray leg. The time step is at most $H/5$. The signed shift uses steps $\pm .01H$. See echoes.csv.}

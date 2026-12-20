@@ -1,0 +1,90 @@
+\newpage
+\hd{4}{Recover the transfer from sound}
+\subh{First find the starting value}
+Consider an initial slice with $U=0$ everywhere. It need not be an equilibrium. Let $Y=\partial_t M$. Since $\partial_t R$ vanishes along this slice, the differentiated mass relations reduce to
+\[
+ Y'=b\mu\,\partial_t\Gamma,\qquad
+ \Gamma\partial_t\Gamma=-GY/R,\qquad
+ (Y^2)'=-2G b\mu Y^2/(R\Gamma)\le0 .
+\]
+At a regular centre $Y(0)=0$. Hence $Y$ vanishes throughout and $f=0$ at any rest state so realized. A single layer at a turning point does not justify this argument.
+
+\subh{The acoustic reconstruction theorem}
+Fix $R,M$ with $C=1-2GM/R>0$ and an endpoint $(n,U)$ with $U\ne0$. Use a path indexed by $s\in[0,1]$,
+\[
+ v=sU,\quad g(s)=\sqrt{C+v^2},\quad n(s)=n\,g(s)/\Gamma,\qquad
+ \Gamma=\sqrt{C+U^2}.
+\]
+Assume the model covers this path and the starting state is realized on a regular all-rest slice, or independently has $f=0$. These are different preparations at fixed enclosed mass and radius. No individual layer has to follow this path in time.
+
+Along it $\mathrm dq/\mathrm dv=v/g^2$. Differentiating $f/\mu$ using the trace formula gives
+\[
+ \frac{\mathrm d}{\mathrm ds}\frac{f}{\mu}
+   =\frac{U}{\mu}\left[f_U+\frac v{g^2}(f_q-c^2 f)\right]
+   =-\frac n\Gamma U^2s\,\tau(s).
+\]
+With bounded trace on the open path and continuity at rest,
+\[
+ \boxed{\ f=-\frac{HU^2}{\Gamma}\int_0^1s\,\tau(s)\dd s,\qquad
+ |f|\le\frac{HU^2}{2\Gamma}\sup_s|\tau(s)|.\ }
+\]
+All factors outside the integral are endpoint values. Zero drift on the path therefore forces ordinary work at that endpoint. Cancellation in the integral can give zero work anomaly at one endpoint even if some individual readings differ.
+
+\warn{Domain.} This argument requires access to a family, positive density and untrapped geometry. It excludes laws with additional state variables, nonlocal history or derivatives of the fields in $f$. It does not prove existence of a smooth evolution for arbitrary input states.
+
+\proofs{Rest.lean checks the all-rest implication. Acoustic.lean checks the path derivative given the chain-rule inputs, the quantitative bound and its zero case. The integral formula follows by ordinary calculus.}
+
+\newpage
+\hd{5}{Four experiments with a known answer}
+Use model units $g_{\rm matter}=K=G=1$, $\rho=n+n^2$, $p=n^2$. Choose $n=.2$, $U=-.08$, $\Gamma=.9$ at the endpoint and compare $f=0$ with $f=8pU^3$. The ordinary pressure term $-pU=.0032$ is positive during contraction. The rival adds $-.00016384$, giving a $5.12\%$ shortfall.
+
+\includegraphics[width=\linewidth]{speeds.pdf}
+\capn{The curves show the predicted local velocities of the rival. Four black points use peaks measured from simulated pulses. The horizontal axis follows section 4, with radius and enclosed mass held fixed.}
+
+\subh{Extract speeds without using the predicted slopes}
+Linearize the earlier staggered shell updates on a periodic, uniform interior patch. Use a Gaussian perturbation of log density, width $.28$ on length 24, with zero velocity disturbance. Evolve to proper time 8. Measure motion of the two peaks between times 6 and 8 using quadratic interpolation. At the endpoint, on 4,096 cells, the ordinary-law speeds were $(-.534493,+.534493)$ and the rival gave $(-.407312,+.655231)$.
+
+Repeat at four Gauss--Legendre nodes of the path. The reconstruction sees the measured velocities, quadrature weights and endpoint state. It receives no transfer coefficient. The two models supply the simulated data.
+
+\begin{center}
+\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}rrrr@{}}\toprule
+Cells & Inferred $f$ & Absolute error & Inferred shortfall\\\midrule
+512  &$-.0001620384$&$1.80\times10^{-6}$&5.0637\%\\
+1,024&$-.0001633247$&$5.15\times10^{-7}$&5.1039\%\\
+2,048&$-.0001637042$&$1.36\times10^{-7}$&5.1158\%\\
+4,096&$-.0001638049$&$3.51\times10^{-8}$&5.1189\%\\\bottomrule
+\end{tabular*}
+\end{center}
+The 512-cell ordinary control gave $|f|<2\times10^{-19}$. The rival's finest endpoint profile still differs from the continuum profile by $1.11\%$ in relative $L^2$ norm. The peaks are more accurate than the complete waveform. Four samples do not identify an arbitrary transfer function without a smoothness or quadrature error estimate.
+
+\proofs{pulses.py, inverse.py, path.csv and traces.csv. This is a synthetic consistency test of a specified family. It does not show how to tune the interior of an astronomical star.}
+
+\newpage
+\hd{6}{The previous rival has a failure region}
+\subh{What we checked again}
+The previous paper used the strong transfer $\eta=300$ to distinguish two histories by reflected light. At material label $3/4$ between surface times $.4$ and $1.2$ the rival gave an integrated work deficit near $3.6\%$. That calculation tested internal balance. It left the local sound cone unchecked.
+
+For $f=\eta p U^3$ put $z=p/H=n/(1+2n)$, $c^2=2z$. Then
+\[
+ \tau=-\eta U\left[c^2(1-z)U^2/\Gamma+3z\Gamma\right],\qquad
+ d=c^2\,[\eta(1+2z)U^2-1].
+\]
+Evaluate the frozen continuum formula at every interior face and stored full time step through $t=1.6$ in the earlier compression run. Use $n=\sqrt{p_*}$ at faces. Exclude the centre and the vacuum surface.
+
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrr@{}}\toprule
+Shells&Samples&Max.\ speed&Same direction&First time\\\midrule
+64&37,863&.953218&0&---\\
+128&151,511&.951447&124&.59463\\
+256&606,135&.950488&736&.52660\\\bottomrule
+\end{tabular*}
+\end{center}
+All flagged samples had positive product and real speeds. They were confined to the outermost two interior faces on the finest grid, and the last interior face on the middle grid. None was at the $3/4$ test layer. No sampled root exceeded light speed. The thin surface region and resolution dependence limit the interpretation. This diagnoses the proposed continuum law on the computed states. It does not establish a converged surface instability.
+
+\subh{Two stronger failures away from that trajectory}
+At $\Gamma=.95$, $n=.2$, $U=.01$, the same law predicts $(-1.41556,+.19405)$, violating the light cone. At $\Gamma=.95$, $n=.001$, $U=.08$ the discriminant is $-.002672$, so the acoustic pair is no longer real. These are untrapped test states. The strong rival fails as a general causal fluid law.
+
+\subh{A finite grid warning even for the milder law}
+With $\eta=8$ and the section 5 state, reversing $U$ from $-.08$ to $+.08$ changes the highest frequency grid mode from damping to growth at $.082286/h$ for proper spacing $h$. The transfer stencil favours one direction. The successful pulse tests used inward motion. An expanding star would need a fresh stability analysis.
+
+\proofs{scan.py, flags.csv and pulses.py. The ordinary control has no flags at these resolutions. The earlier $3.6\%$ result remains a numerical distinction between models. Its physical scope is narrower than agreement on resting stars might suggest.}

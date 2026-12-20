@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seven measurements, two starting points</title>
+<style>
+:root{--bg:#f6f4ef;--ink:#1f2328;--soft:#5d6470;--line:#cfcabf;--card:#fffdf8;--out:#a8432f;--outbg:#f7e3dc;--in:#1f6f68;--inbg:#d9ece8;--gap:#8a6a12;--gapbg:#f6ebcb;--dim:.28}
+@media (prefers-color-scheme:dark){:root{--bg:#16181c;--ink:#ece9e2;--soft:#a6acb6;--line:#3b4048;--card:#1f2228;--out:#f0957f;--outbg:#4a241b;--in:#7fd0c5;--inbg:#17403b;--gap:#e6c766;--gapbg:#41350f;--dim:.3}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Georgia,"Times New Roman",serif}
+main{max-width:1180px;margin:0 auto;padding:26px 18px 48px}
+h1{font-size:30px;line-height:1.15;margin:0 0 6px;font-weight:600;text-wrap:balance}
+.lead{color:var(--soft);margin:0 0 20px;max-width:64ch}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--gap);outline-offset:2px}
+.meas{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:12px 14px 14px}
+.meas h2,.side h2,.gaps h2{font-size:17px;margin:0 0 8px;font-weight:600}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:8px 10px;text-align:left;font-size:14px;line-height:1.3}
+.chip[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.say{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:12px 0 0;min-height:74px}
+.say p{margin:0;color:var(--soft);font-size:14px}
+.say b{display:block;font-size:24px;color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.say .l b{color:var(--out)}.say .r b{color:var(--in)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px;align-items:stretch}
+.side{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:14px;min-width:0;display:flex;flex-direction:column}
+.side>p{margin:0 0 12px;color:var(--soft);font-size:14px}
+.towers{display:flex;align-items:flex-end;margin-top:auto}
+.tower{flex:1 1 0;min-width:0}
+.tower h3{font-size:13px;font-weight:600;margin:0 0 6px;color:var(--soft)}
+.block{overflow-wrap:anywhere;border:1px solid;border-radius:5px;padding:6px 8px;margin-top:5px;font-size:13px;line-height:1.28;transition:opacity .2s}
+.left .block{background:var(--outbg);border-color:var(--out)}
+.right .block{background:var(--inbg);border-color:var(--in)}
+.off{opacity:var(--dim)}
+.crack{flex:0 0 26px;align-self:stretch;min-height:150px}
+.crack svg{width:100%;height:100%;display:block}
+.crack path{fill:none;stroke:var(--gap);stroke-width:2.5;vector-effect:non-scaling-stroke}
+.root{border:1px solid var(--in);background:var(--inbg);border-radius:5px;margin-top:0;padding:9px 10px;font-size:14px;text-align:center}
+.join{display:block;width:100%;height:34px}
+.join path{fill:none;stroke:var(--in);stroke-width:2.5;vector-effect:non-scaling-stroke}
+.join .no{stroke:var(--gap);stroke-dasharray:4 5}
+.floor{height:34px;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--gap)}
+.seat{display:flex;gap:12px;align-items:center;margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+.seat svg{flex:0 0 74px;width:74px;height:60px}
+.seat .block{margin:0;flex:1}
+.hooks{list-style:none;margin:10px 0 0;padding:0 0 0 22px;position:relative}
+.hooks:before{content:"";position:absolute;left:8px;top:-8px;bottom:14px;border-left:2px solid var(--out)}
+.right .hooks:before{display:none}
+.hooks li{position:relative;padding:4px 0;font-size:14px;line-height:1.3}
+.left .hooks li:before{content:"";position:absolute;left:-13px;top:13px;width:10px;border-top:2px solid var(--out)}
+.hooks span{display:block;color:var(--soft);font-size:12.5px}
+.right .hooks li .t{color:var(--in)}
+.count{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:18px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:12px 14px}
+.count .n{font-size:26px;font-weight:600;font-variant-numeric:tabular-nums}
+.count button{border:1px solid var(--in);background:var(--inbg);border-radius:8px;padding:7px 11px;font-size:14px}
+.count p{margin:0;flex:1 1 260px;color:var(--soft);font-size:14px}
+.small{margin:8px 0 0;padding:0 0 0 18px;font-size:13px;display:none}.small.on{display:block}.count .small{flex-basis:100%}.foot a{color:inherit}.side .hooks{margin-top:20px}@media(prefers-reduced-motion:reduce){.block{transition:none}}
+.gaps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.gaps section{border:1px solid var(--gap);background:var(--gapbg);border-radius:10px;padding:12px 14px}
+.gaps ul{margin:0;padding-left:18px;font-size:14px}.gaps li{margin:4px 0}
+.foot{color:var(--soft);font-size:13px;margin:16px 0 0;max-width:90ch}
+@media (max-width:760px){.gaps{grid-template-columns:1fr}h1{font-size:25px}.block{font-size:12px;padding:5px 6px}.crack{flex-basis:16px}}
+@media (max-width:690px){.cols{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<h1>Seven measurements, two starting points</h1>
+<p class="lead">Select an example to compare a textbook account with a reconstruction from finite records. Highlighted labels show the ingredients discussed here. The clues and gaps matter more than the count.</p>
+
+<section class="meas" aria-label="What is measured">
+<h2>Which observation are we trying to explain?</h2>
+<div class="chips" id="chips"></div>
+<div class="say" aria-live="polite"><p class="l" id="sayL"></p><p class="r" id="sayR"></p></div>
+</section>
+
+<div class="cols">
+<section class="side left">
+<h2>A textbook description</h2>
+<p>A selection of standard modelling choices. The observer can be part of a physical model.</p>
+<div class="towers">
+<div class="tower" id="q"><h3>Quantum theory</h3></div>
+<div class="crack" aria-hidden="true"></div>
+<div class="tower" id="s"><h3>Space and time</h3></div>
+<div class="crack" aria-hidden="true"></div>
+<div class="tower" id="g"><h3>Gravity</h3></div>
+</div>
+<div class="floor">Two descriptions with different domains</div>
+<div class="seat"><svg viewBox="0 0 74 60" role="img" aria-label="A chosen measurement arrangement"><rect x="40" y="18" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 22 Q17 8 31 22 Q17 36 3 22Z" fill="none" stroke="var(--out)" stroke-width="2"/><circle cx="17" cy="22" r="4.5" fill="var(--out)"/></svg><div class="block" id="o">An experimental arrangement and a chosen readout</div></div>
+<ul class="hooks" id="hl"></ul>
+</section>
+
+<section class="side right">
+<h2>From finite records</h2>
+<p>This approach uses different assumptions for records, motion and gravity. A common physical construction remains open.</p>
+<div class="towers">
+<div class="tower" id="rq"><h3>Quantum theory</h3></div>
+<div class="crack" aria-hidden="true"></div>
+<div class="tower" id="rs"><h3>Space and time</h3></div>
+<div class="crack" role="img" aria-label="A gap. No theorem joins space with its bodies to gravity yet."><svg viewBox="0 0 20 200" preserveAspectRatio="none"><path stroke-dasharray="5 6" d="M10 0 L10 200"/></svg></div>
+<div class="tower" id="rg"><h3>Gravity</h3></div>
+</div>
+<svg class="join" viewBox="0 0 300 34" preserveAspectRatio="none" aria-hidden="true"><path d="M45 0 C45 20 150 14 150 34"/><path d="M150 0 L150 34"/><path d="M255 0 C255 20 150 14 150 34"/></svg>
+<div class="root">Compose trips, reverse them and compare loop weights</div>
+<div class="seat"><svg viewBox="0 0 74 60" role="img" aria-label="An eye inside the box"><rect x="8" y="4" width="58" height="52" fill="none" stroke="currentColor" stroke-width="2"/><path d="M23 30 Q37 16 51 30 Q37 44 23 30Z" fill="none" stroke="var(--in)" stroke-width="2"/><circle cx="37" cy="30" r="4.5" fill="var(--in)"/></svg><div class="block" id="c">Select the part treated as the observer and specify its information</div></div>
+<ul class="hooks" id="hr"></ul>
+</section>
+</div>
+
+<div class="count">
+<span class="n"><span style="color:var(--out)">12</span> and <span style="color:var(--in)" id="nR">10</span></span>
+<p id="cText">Displayed labels across all examples. Counts depend on how the topics are grouped.</p>
+<button id="open" aria-controls="small" aria-expanded="false">Expand the gravity assumptions</button>
+<ol class="small" id="small">
+<li>Finite edge models approximate ideal edges closely enough</li>
+<li>Local data describe the contents of a small ball</li>
+<li>The distribution of links is insensitive to the contents</li>
+<li>The small-loop approximation is valid</li>
+<li>Energy is conserved</li>
+<li>Matter admits the required small-ball entropy relation</li>
+</ol>
+</div>
+
+<div class="gaps">
+<section><h2>What the labels omit</h2><ul>
+<li>Initial conditions, particular interactions and laboratory calibration</li>
+<li>Much of the structure of any specific textbook theory</li></ul></section>
+<section><h2>Limits of the reconstruction</h2><ul>
+<li>Complex loop weights and a reversal are supplied</li>
+<li>The gravity result is conditional and first order about rest</li>
+<li>No derivation here fixes particle masses, forces or couplings</li></ul></section>
+<section><h2>What could decide a test?</h2><ul>
+<li>Check whether an independently bounded record of size n distinguishes n + 1 alternatives.</li>
+<li>Test the common gravity conversion rate across matter and locations after accounting for known influences.</li></ul></section>
+</div>
+<p class="foot">This is a reading guide. Labels are editorial groupings, not independent axioms. Expanding the gravity premise adds six details to one side while leaving the other side grouped. No physical prediction or simplicity ranking follows from these totals. The quantum examples need a suitable preparation, measurement and dynamics whenever appropriate.</p>
+<p class="foot">Project sources · <a href="https://github.com/thantiklermcirony/bounded-observer/blob/4753353cbbaead0b7f61842c146f1b14f03e9bf1/docs/assumptions.md">Premises</a> · <a href="https://github.com/thantiklermcirony/bounded-observer/blob/4753353cbbaead0b7f61842c146f1b14f03e9bf1/papers/from-inside-2026-12-17/CORRECTIONS.md">Corrections</a> · <a href="https://github.com/thantiklermcirony/bounded-observer/blob/4753353cbbaead0b7f61842c146f1b14f03e9bf1/papers/from-inside-2026-12-17/WHAT_IS_LEFT.md">Open problems</a></p>
+<noscript>Enable JavaScript to explore the comparisons, or consult the accompanying README.</noscript>
+</main>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const L={q1:"States in a complex Hilbert space",q2:"Operators for observable quantities",q3:"Born probabilities",q4:"State update after a measurement",q5:"Unitary evolution of closed systems",q6:"Tensor products for composite systems",
+s1:"A spacetime with three spatial dimensions",s2:"Relativity and an invariant light speed",s3:"An ideal clock measures proper time",
+g1:"Free motion along geodesics",g2:"Einstein’s field equation",o:""};
+const R={r1:"Positive mixtures of complex trip weights for every number of identical travellers",r2:"A certain minimal record, normalized positive probabilities and respect for all invisible linear relations",r3:"A rule for continuing after an answer",r4:"A choice of reversible evolution",r5:"Joint records and an appropriate composition rule",
+w1:"A web of ordered meetings with a specified geometry",w2:"Common light speed and suitable motion assumptions",
+e1:"Equal conversion between two measures of edge change",e2:"Ball and direction data near rest",c:""};
+function put(id,keys,src){
+  for(const k of keys){
+    const d=document.createElement("div");d.className="block";d.id=k;
+    d.textContent=src[k];el(id).append(d);
+  }
+}
+put("q",["q6","q5","q4","q3","q2","q1"],L);
+put("s",["s3","s2","s1"],L);
+put("g",["g2","g1"],L);
+put("rq",["r5","r4","r3","r2","r1"],R);
+put("rs",["w2","w1"],R);
+put("rg",["e1","e2"],R);
+const M=[
+["Measure a spin twice",["q1","q2","q3","q4","o"],["r1","r2","r3","c"],"A repeated ideal projective measurement uses a state update.","A finite matrix representation and a chance rule still need an update operation."],
+["Two paths for an atom",["q1","q2","q3","q5","o"],["r1","r2","r4","c"],"Choose the paths, phase and detectors to compute the interference pattern.","Complex weights can represent interference. The experiment supplies the paths and their phases."],
+["Distant spin correlations",["q1","q2","q3","q6","o"],["r1","r2","r5","c"],"Correlations depend on the prepared state and local measurement choices.","A joint model needs composition, a state and settings. The parity example below does not predict an experimental Bell score."],
+["Reunited clocks",["s1","s2","s3"],["w1","w2","c"],"Elapsed proper time depends on the two specified paths.","A clock construction for specified motion needs a physical identification with clock readings. No journey is computed here."],
+["Light passing the Sun",["s1","s2","g1","g2"],["r1","c","w1","w2","e1","e2"],"Compute a light path in a geometry fixed by field equations and boundary data.","A conditional first-order relation is available. Deriving this deflection would also require the physical geometry, source and light path."],
+["A black-hole merger",["s1","s2","g1","g2"],null,"Strong-field evolution requires initial data and nonlinear dynamics.","The first-order result about rest does not supply merger waveforms."],
+["The electron’s magnetic moment",["q1","q2","q3","q5","q6","s1","s2","o"],null,"A prediction needs field theory, couplings and particle data beyond this list.","The framework supplies no independent value for the magnetic moment."]];
+const chips=el("chips"), all=[...document.querySelectorAll(".block")];
+let cur=-1,expanded=false;
+function render(){
+  [...chips.children].forEach((b,j)=>b.setAttribute("aria-pressed",String(j===cur)));
+  const m=cur<0?null:M[cur], left=m?m[1]:Object.keys(L), right=m?m[2]:Object.keys(R);
+  const on=new Set([...left,...(right||[])]);
+  all.forEach(x=>x.classList.toggle("off",!on.has(x.id)));
+  const n=expanded?6:0;
+  el("nR").textContent=String(Object.keys(R).length+n);
+  el("sayL").innerHTML="<b>"+left.length+" labels</b>"+(m?m[3]:"Across this textbook sketch.");
+  el("sayR").innerHTML="<b>"+(right?(right.length+(right.includes("e1")?n:0))+" labels":"Outside scope")+"</b>"+(m?m[4]:"Across this reconstruction.");
+}
+M.forEach((m,i)=>{
+  const b=document.createElement("button");b.className="chip";b.textContent=m[0];
+  b.onclick=()=>{cur=cur===i?-1:i;render()};chips.append(b);
+});
+const H=[
+["One list of predetermined answers?","Joint assignments are an additional condition.","Four specific three-party parity constraints admit no simultaneous Boolean assignment."],
+["Whose measurement record?","Specify the apparatus and accessible results.","Specify the observer’s record and the comparisons allowed."],
+["Why this outcome?","Probabilities describe distributions.","A probability rule alone cannot select the experienced outcome."],
+["Which clock?","Specify a physical clock and reference frame.","A modular clock has mathematical meaning. Physical time needs an additional identification."],
+["Reunited travellers","Compute proper time on each trajectory.","Specify how an internal time variable relates to elapsed proper time."],
+["An arrow of time","Initial conditions and coarse graining matter.","The initial asymmetry remains a separate input."],
+["Mixing identical gases","Decide which distinctions are observable.","A label that cannot be read adds no observable distinction."],
+["A complete self-description?","Specify a physical memory budget.","A finite memory cannot encode all its own states plus an independent bit injectively."],
+["Identity through change","Specify the criterion of identity.","A comparison rule can describe continuity. Choosing that criterion is interpretive."]];
+for(const [title,left,right] of H){
+  for(const [id,body] of [["hl",left],["hr",right]]){
+    const line=document.createElement("li");
+    line.innerHTML="<b class='t'>"+title+"</b><span>"+body+"</span>";
+    el(id).append(line);
+  }
+}
+const op=el("open");
+op.onclick=()=>{
+  expanded=!expanded;
+  el("small").classList.toggle("on",expanded);
+  op.setAttribute("aria-expanded",String(expanded));
+  op.textContent=expanded?"Collapse the gravity assumptions":"Expand the gravity assumptions";
+  el("cText").textContent=expanded?"Six details of one gravity premise were added. The examples without gravity are unchanged.":"Displayed labels across all examples. Counts depend on how the topics are grouped.";
+  render();
+};
+render();
+</script>
+</body>
+</html>

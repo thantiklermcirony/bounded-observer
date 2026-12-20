@@ -1,0 +1,68 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which reading helps?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#152f3e;background:#f6f8f7;font:16px/1.47 system-ui,sans-serif;border-top:6px solid #006c62}
+main{max-width:850px;margin:auto;padding:35px 24px}h1,h2{line-height:1.12;letter-spacing:-.03em;font:700 clamp(33px,5vw,48px)/1.1 Georgia;margin:12px 0 16px}h2{font-size:clamp(23px,4vw,31px);margin-top:10px}
+p{margin:10px 0}small,.note,footer{color:#405c68;font-size:14px}section{background:white;padding:23px 27px;margin:26px 0;border:1px solid #dbe3e1;border-radius:10px}
+.k{letter-spacing:1.6px;font-size:12px;font-weight:bold;color:#006c62}a{color:#006c62}button,select{font:600 14px system-ui;color:#12444b;background:#fff;border:1px solid #a1b8b6;padding:10px;border-radius:6px;cursor:pointer;min-height:44px}button[aria-pressed=true],button.go{background:#006c62;color:white;border-color:#006c62}
+.controls{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:15px 0}.row{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:8px;border-bottom:1px solid #deebe8;padding:9px 0}.row b{text-align:right}.sr{background:#eff6f4;padding:12px;margin-top:12px;border-left:3px solid #21776a}.note{margin-top:16px}
+[hidden]{display:none!important}input[type=range]{width:100%;margin:18px 0;accent-color:#006c62;cursor:pointer}.num{font-weight:bold;color:#006c62}
+.track{height:15px;background:#ecf1f0;border-radius:2px;margin:5px 0 14px}.bar{display:block;height:100%;background:#57758a;transition:width .2s}.green{background:#006c62}.barlabel{display:flex;justify-content:space-between;align-items:center;gap:9px;font-size:15px}.dots{display:flex;flex-wrap:wrap;gap:4px;margin:14px 0}.dot{height:14px;width:14px;background:#00756d;border-radius:3px}.loss{background:#b64122;border-radius:50%}.fee{color:#91391c}
+label{display:block;font-weight:600}footer{padding:0 0 35px}.between{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+@media(max-width:500px){main{padding:22px 12px}section{padding:18px 14px}.row{font-size:14px}.k{font-size:11px}body{font-size:15px}.controls{gap:5px}.dot{width:12px;height:12px}}
+</style>
+<main><div class=k>BOUNDED OBSERVER &nbsp; / &nbsp; RESEARCH EXPLORER</div><h1>Which reading helps?</h1>
+<p>Try three questions with real measurements. All calculations run on this device.</p>
+<section><div class=k>01 &nbsp; / &nbsp; SAME WALK, DIFFERENT MOMENTS</div><h2>What will the next reading be?</h2>
+<p>Each number is a percentage of the opening mean force. The two totals available to you have been rounded to the nearest whole point.</p>
+<div class=row><span>Moment</span><b>Earlier</b><b>Later</b></div><div class=row>Previous total<b>90</b><b>90</b></div><div class=row>Current total<b>97</b><b>97</b></div>
+<div id=front hidden class="row num">Forefoot now<b>13.9</b><b>75.1</b></div>
+<div id=next hidden class=row>Next total<b class=fee>86.68 ↓</b><b class=num>121.21 ↑</b></div>
+<div class=controls><button id=reveal class=go>Reveal forefoot</button><button id=answer>Show next totals</button><button id=clear>Reset</button></div>
+<div id=explain aria-live=polite class=sr></div>
+<p class=note>This example was deliberately selected for its large difference between the two outcomes. The past totals differ slightly at finer precision. The example demonstrates ambiguity at the displayed resolution.</p></section>
+<section><div class=k>02 &nbsp; / &nbsp; MEASURE THE ADVANTAGE</div><h2>Does knowing where the force lands help?</h2>
+<p>Compare the same history with and without forefoot force. Both forecasts use the next force after ten similar moments. Lower error is better.</p>
+<div class=controls><button id=usual aria-pressed=true>Usual walking</button><button id=dual aria-pressed=false>During arithmetic</button><select aria-label="Group of walks" id=group></select></div>
+<div id=weight><label for=alpha>Weight on the other 17 recent totals &nbsp; <span id=w class=num></span></label><input type=range id=alpha min=0 max=4 value=2 step=1>
+<div class=between><small>Ignore them</small><button id=reset>Use selected weight</button><small>Equal weight</small></div></div>
+<p id=how class=note></p><div class=barlabel>History alone <strong id=val1></strong></div><div class=track><span class=bar id=b1></span></div>
+<div class=barlabel>History plus forefoot <strong id=val2></strong></div><div class=track><span class="bar green" id=b2></span></div>
+<div id=summary aria-live=polite class=sr></div>
+<div id=dots class=dots aria-hidden=true></div><small>Each square is a walk that improved. Rust circles mark the remaining walks. The symbols are grouped by outcome.</small>
+<p id=limit class=note></p></section>
+<section><div class=k>03 &nbsp; / &nbsp; CHECK A REVERSAL</div><h2>How easily can the sign change?</h2>
+<p>Across 31 grassland sites, the same change in a sowing mixture was made against two different backgrounds. Did the harvest move in opposite directions?</p>
+<label for=error>Allow each annual plot yield to move by ±<span id=eps class=num></span> t/ha</label><input type=range id=error min=0 max=75 step=1 value=0>
+<div class=controls><button data-e=0>As published</button><button data-e=10>±0.10</button><button data-e=25>±0.25</button></div>
+<div class=barlabel>After averaging densities <strong id=n1></strong></div><div class=track><span class=bar id=c1></span></div>
+<div class=barlabel>Repeated at both densities <strong id=n2></strong></div><div class=track><span class="bar green" id=c2></span></div>
+<p class=note>Each difference must exceed twice the allowance in magnitude. The second count requires the same direction of reversal at both planting densities. These are hypothetical error limits. The two densities are different conditions.</p></section>
+<footer>Reanalysis · 18 December 2026. Sources include <a href="https://doi.org/10.13026/C24H3N">Hausdorff, PhysioNet</a>, under <a href="https://opendatacommons.org/licenses/by/1-0/">ODC-By 1.0</a>, and <a href="https://doi.org/10.1890/14-0170.1">Kirwan et al.</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Calculations are derived from published data and do not imply author endorsement.</footer></main>
+<script>
+const groups=[{"All":[[4.775280166630435,4.047231485652174,90,92],[4.259186656086956,3.839415837717391,90,92],[4.015335368043478,3.732801725652174,88,92],[4.187366574891304,3.959113968913044,91,92],[4.575886448804348,4.413290722173913,90,92]],"Ga":[[4.658473444482759,3.9866124648275862,29,29],[4.171070198275863,3.825452966896552,29,29],[3.9492950610344826,3.7247280072413798,27,29],[4.10849707,3.9249774079310344,28,29],[4.487133530344828,4.344104050344828,27,29]],"Ju":[[4.906635905714286,4.071982055357143,26,28],[4.339911445357143,3.854987217857143,26,28],[4.013699323571428,3.7305375057142856,26,28],[4.186736311071429,3.9605525071428573,28,28],[4.570686691071429,4.422932524285715,28,28]],"Si":[[4.766978288,4.077658218571429,35,35],[4.267617604,3.838527969428571,35,35],[4.0713633151428565,3.741302754,35,35],[4.253219804285715,3.986247717428571,35,35],[4.653584387428571,4.46290338,35,35]]},{"All":[[6.757457932592593,6.386414043703703,22,27],[6.757457932592593,6.386414043703703,22,27],[6.757457932592593,6.386414043703703,22,27],[6.757457932592593,6.386414043703703,22,27],[6.757457932592593,6.386414043703703,22,27]],"Co":[[11.136138090000001,10.882845393333334,5,6],[11.136138090000001,10.882845393333334,5,6],[11.136138090000001,10.882845393333334,5,6],[11.136138090000001,10.882845393333334,5,6],[11.136138090000001,10.882845393333334,5,6]],"Pt":[[5.506406459047619,5.101719372380952,17,21],[5.506406459047619,5.101719372380952,17,21],[5.506406459047619,5.101719372380952,17,21],[5.506406459047619,5.101719372380952,17,21],[5.506406459047619,5.101719372380952,17,21]]}];const sites=[[-0.407517613,-0.989010203,-0.860971464,-0.267047202],[0.943150001,0.49645,-0.416983334,-0.554866666],[2.003325,6.798348214,-2.436866667,-1.332257143],[1.71,4.65,2.008,0.925],[0.469401811,0.027868839,4.014410184,0.645621171],[-1.065,-2.015,1.195,-0.4125],[0.264,-0.732,0.028,-0.736],[3.678818613,2.758938337,0.09606391,-1.278493735],[0.574512095,0.885806808,1.133859006,0.642862306],[-0.47,1.065,-0.33,1.13],[-2.72,0.59,3.34,-0.81],[1.4,2.97,1.96,1.39],[0.813925707,-2.349098051,-0.666727489,-1.120208807],[2.893039025,0.931233086,1.630294767,1.619160561],[1.664308294,-1.208948126,2.795581043,0.965933955],[1.279,0.166,0.853,0.981],[1.00365859,-0.108959747,-0.970475856,-1.304398349],[-0.125890983,-0.487891301,-1.142801524,-0.804898476],[-0.818333334,-0.309285715,-0.443571428,2.026428571],[-0.670623758,-2.05091087,-0.564452621,0.286123272],[-0.320740886,1.674047032,-2.034665282,0.357398504],[1.365780297,-2.950681369,0.910510417,0.218831373],[4.333404093,3.283978225,1.201906919,0.447556228],[0.975692307,0.465251281,0.485605128,-0.686553846],[1.987234105,2.077791749,2.283947447,0.765520305],[5.918869612,2.705666817,3.212576904,2.865183126],[2.984310822,-1.556152401,-0.059109263,-1.438059983],[0.357619872,-1.130505992,2.092916869,0.030869959],[2.392853125,6.295465625,-0.223553125,1.849471875],[3.222737143,1.063725715,1.694565716,0.961457142],[1.415501424,0.662802816,-0.236210184,4.394314875]];
+const $=x=>document.getElementById(x), say=(id,t)=>$(id).textContent=t,avg=a=>a.reduce((s,x)=>s+x,0)/a.length;
+function reveal(){say('explain',!$('next').hidden?'Any single prediction based on the two rounded totals must miss at least one outcome by at least half the gap, about 17.27 points.':!$('front').hidden?'The force under the front of the feet is very different. You now have a way to distinguish the two moments.':'With just these two rounded totals, a fixed rule has to give the same answer twice.')}
+$('answer').onclick=()=>{$('next').hidden=false;reveal()};$('reveal').onclick=()=>{$('front').hidden=false;reveal()};$('clear').onclick=()=>{$('front').hidden=$('next').hidden=true;reveal()};reveal();
+let dual=false;
+function change(mode){
+ dual=mode; $('weight').hidden=dual;
+ $('usual').setAttribute('aria-pressed',String(!mode));$('dual').setAttribute('aria-pressed',String(mode));
+ $('group').replaceChildren(...['All',...(dual?['Co','Pt']:['Ga','Ju','Si'])].map(k=>new Option(k==='All'?'All walks':k,k)));render()
+}
+function render(){
+ let sel=$('group').value,k=+$('alpha').value; say('w',[0,0.1,0.25,0.5,1][k]);
+ let [a,b,wins,count]=groups[dual?1:0][sel][k],gain=100*(1-b/a);
+ say('how',dual?'The rule learned from the usual walk and was tested on the same person’s arithmetic walk. The weight stays fixed at 0.25.':'Keep the current total, previous total and total about a step before the target at full weight. Multiply the other 17 standardised readings by the chosen weight.');
+ say('val1',a.toFixed(3));say('val2',b.toFixed(3));let top=dual?12:6;
+ $('b1').style.width=100*a/top+'%';$('b2').style.width=100*b/top+'%';
+ say('summary',Math.abs(gain).toFixed(2)+'% '+(gain>=0?'less':'more')+' error with forefoot force. '+wins+' of '+count+' walks improved.');
+ $('dots').replaceChildren(...Array.from({length:count},(_,i)=>{let b=document.createElement('span');b.className='dot'+(i>=wins?' loss':'');return b}));
+ say('limit','Error is mean absolute error as a percentage of each walk’s opening mean. '+(dual?'This test used new walks from the same people.':'The weight of 0.25 was chosen on earlier recordings. This follow-up was devised after seeing the initial results. Browsing other weights is exploratory.'))
+}
+$('group').onchange=render;$('alpha').oninput=render;$('usual').onclick=()=>change(false);$('dual').onclick=()=>change(true);$('reset').onclick=()=>{$('alpha').value=2;render()};change(false);
+function field(){let e=+$('error').value/100;say('eps',e.toFixed(2));let rev=(x,y)=>Math.min(Math.abs(x),Math.abs(y))>2*e+1e-9&&x*y<0?Math.sign(x):0;
+let n=sites.filter(([x,y,a,b])=>rev((x+a)/2,(y+b)/2)).length,m=sites.filter(([x,y,a,b])=>rev(x,y)*rev(a,b)===1).length;
+say('n1',n+'/31');say('n2',m+'/31');$('c1').style.width=100*n/31+'%';$('c2').style.width=100*m/31+'%'}
+$('error').oninput=field;document.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{$('error').value=b.dataset.e;field()});field();
+</script></html>

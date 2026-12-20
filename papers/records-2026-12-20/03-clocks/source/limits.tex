@@ -1,0 +1,77 @@
+\newpage
+\hd{14}{Why a tilted record has a price}
+At a uniform chain background $q_0>0$, $w=0$, linear perturbations satisfy
+\[
+ \delta\dot\phi=2K\delta p/h,\qquad \delta\ddot\phi=(c_s^2/h^2)\Delta_d\delta\phi,
+ \qquad c_s^2=2Kq_0/(g+2Kq_0),
+\]
+where $\Delta_d$ is the unscaled nearest-neighbour second difference. At fixed faces, one centre read at time $t$ and another read at zero have the Poisson bracket
+\[
+ B_d(t)=\{\phi_i(t),\phi_{i+d}(0)\}
+ =-\frac{2K}h\sum_{j\ge0}\frac{t^{2j+1}}{(2j+1)!}
+   (c_s^2/h^2)^j(\Delta_d^j)_{i,i+d}.
+\]
+This follows by solving the linear initial-value problem for variations in the initial momentum. With more than four sites the first path across two links has length two and multiplicity one. Hence
+\[
+ B_2(t)=-\frac{2K}{h}\left(\frac{c_s^2}{h^2}\right)^2\frac{t^5}{120}+O(t^7).
+\]
+At fixed grid the matrix series is entire since $\|\Delta_d\|_\infty\le4$. The leading term excludes exact commutation for sufficiently small positive tilt, even on a spacelike slice. Changing only the sampled momenta cannot repair this coordinate bracket.
+
+\subh{Small enough to hide from ordinary arithmetic}
+For shortest gap $1\le d\le n/2$ on an $n$-site ring, expanding the Fourier cosine by the \href{https://dlmf.nist.gov/10.12}{Jacobi--Anger identity} selects the indices $2(d+\ell n)$ and gives
+\[
+ B'_d(t)=-\frac{2K}h\sum_{\ell\in\mathbb Z}J_{2|d+\ell n|}(2c_st/h).
+\]
+Here $J_m$ denotes a Bessel function. Bounding its generating function on a circle of radius $e^\alpha$, $\alpha>0$, gives $|J_m(x)|\le e^{x\sinh\alpha-m\alpha}$ for $x\ge0$. Summing both directions and integrating,
+\[
+ |B_d(t)|\le\frac{4Kt}{h}\frac{\exp(-2\alpha d+2c_st\sinh(\alpha)/h)}{1-e^{-2\alpha n}} .
+\]
+At fixed separation $dh>c_st$ a sufficiently small fixed $\alpha$ gives exponential suppression under refinement. For $g=K=1$, $q_0=1/2$, $dh=1/4$, $t=1/8$, the bracket on a unit ring falls from $-1.47\times10^{-4}$ at 16 sites to $-6.02\times10^{-45}$ at 256. Rational remainder bounds certify these signs.
+
+\proofs{Sampling.lean checks the leading coefficient and sign implication given a remainder bound. tilt\_check.py supplies exact rational enclosures for the tabulated cases. This is a property of a classical finite chain. It is no claim of faster-than-light signalling in nature.}
+
+\newpage
+\hd{15}{A strictly local alternative}
+There is a way to give up the global inverse of section 12 while keeping a limited kind of order independence. Specify which updates may be interchanged. This changes the question from arbitrary changes of slicing to the execution order of a fixed network of events.
+
+\subh{A local update}
+At site $i$, use an implicit midpoint step of the single-site Hamiltonian $H_i$. It reads the phase at $i-1,i,i+1$ and momentum at $i$. It changes only phase $i$ and adds increments to the three momenta. With $g=K=1$, step $\tau$, $d=\tau/(2h)$ and initial slopes $l,r$, the midpoint slopes are $L=l+dv$ and $R=r-dv$. Determine the positive midpoint state from
+\[
+ n=\frac{q}{(1+d^2)v-d(r-l)/2-2q},\qquad
+ v^2=(1+2n)^2+(L^2+R^2)/2 .
+\]
+Require a positive denominator and $|d|<1$. On the positive-$v$ branch where $v^2-(L^2+R^2)/2>0$, this quadratic increases and the right-hand rest term decreases with $v$. The root is unique. The increments are
+\[
+ \Delta\phi_i=\tau v,\qquad
+ (\Delta p_{i-1},\Delta p_i,\Delta p_{i+1})
+ =\tau\frac{n}{2(1+2n)}(L,R-L,-R).
+\]
+
+\subh{Exactly which orders agree}
+For distinct non-neighbours each gate leaves the other's inputs unchanged. Even if both write to a shared momentum, their additions commute. Fix the order of every pair of events on the same or adjacent sites. Two schedules respecting those dependencies can be related by swapping incomparable adjacent events. To see this, slide the first desired event to the front, then repeat on the remaining list. Each swap preserves the state.
+
+\subh{Tests designed to expose an overclaim}
+One hundred admissible schedules of 48 gates agree within $5.56\times10^{-17}$. Reversing the circuit gives an error of $1.39\times10^{-16}$. Inverting one forbidden neighbour pair changes the result by $0.002946$. For even half-steps, odd full-steps and even half-steps repeated to time $.3$, the maximum error against a common-time solution at $h=.4$ falls from $.001161$ at four steps to $.00000454$ at 64 steps. Halving the step gives about a factor of four.
+
+\proofs{Diamond.lean checks the local swap for general deterministic updates of the specified form. circuit.py tests the chosen gate. This circuit approximates the chain in time and prescribes a dependency graph. It does not establish arbitrary changes of spacetime slicing.}
+
+\newpage
+\hd{16}{What is still carrying the argument?}
+\subh{The part that now moves}
+Starting from a spherical mass relation, conserved particles and a fluid equation, one can determine the pressure work from isolation plus a specific locality assumption. A finite approximation then follows a star through contraction and rebound. Its small oscillations match a separate calculation of the relativistic continuum equations. Echoes and area readings recover the enclosed mass on that same simulated geometry.
+
+\subh{The part that remains open}
+The rival in section 9 identifies the missing physical principle. Total mass, equilibrium and the entire linearized vibration spectrum leave the rival alive. To rule it out one must justify or test the response of geometry during finite motion. Simply asking every observer to agree about the same record is insufficient. A consistent change of readings can be built over either history.
+
+The physical star and the flat chain are distinct models. The same equation of state enters both. No microscopic evolution has been shown to produce both the spherical mass constraint and the record transformation. Quantization, the origin of measurement probabilities, nonspherical gravity and a background-independent spacetime dynamics remain outside these results.
+
+\subh{A decisive next calculation}
+Construct the face response from a microscopic update that transports particles and energy on a causal network. Before fitting a star, measure the matrix $T$ from section 3 by perturbing the boundary displacements in that construction. For fixed $b$ and a fixed material labelling, the following results would have different consequences.
+
+\hi{Diagonal response.} If $T^Tc=d$ also holds, section 2 forces the local pressure work, including its coefficient. The microscopic derivation must explain the spherical mass rule separately.
+
+\hi{Off-diagonal response.} If the extra term persists at fixed physical resolution under refinement, estimate its contribution to internal work. Test predictions on pulses and pressure histories held out from the fit. If it shrinks away, establish a rate for smooth states and test its sensitivity to sharp contrasts.
+
+\hi{No invertible common record.} If distinct histories produce indistinguishable readings, report a range of possible masses or work values. A unique history cannot be recovered by a change of coordinates in that regime.
+
+\proofs{Research kit \quad Nine Lean files with 55 audited declarations, twelve programs, input conventions, numerical logs, data tables, figure and manuscript sources. Formal checks cover selected identities and implications. The full physical theory has neither been formalized nor experimentally verified.}

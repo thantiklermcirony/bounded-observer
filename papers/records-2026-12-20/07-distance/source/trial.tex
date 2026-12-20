@@ -1,0 +1,15 @@
+\newpage
+\hd{14}{How noise can invent a shortcut}
+Use four pure states on each qubit with Bloch vectors $(\pm1,\pm1,\pm1)/\sqrt3$ whose signs multiply to $+1$. Their 64 products form a known preparation dictionary. A separate numerical chain uses random local turns fixed by seed 31 followed by commuting $ZZ$ phases of $0.31$ and $0.47$ radians. The rival left-multiplies this update by $T$ from Section 13 using the new local turns.
+
+\includegraphics[width=\linewidth]{sampling}
+\capn{Each dot is the median of 40 simulated repetition experiments. Bars span the 5th to 95th empirical percentiles. The true influence is zero on the chain and 0.78384 with the shortcut. Only the middle qubit is read.}
+
+For each of the three output Paulis on site 2, sum the squared coefficients acting nontrivially on input site 0 after propagation back one step. Influence is the square root of their mean. The largest raw gap at tick three is $0.57755$ in this example. The two earlier updates agree.
+
+We sampled independent binary outcomes at all $64\times4$ input-duration settings. For each sample the reconstruction keeps the leading three directions of $C$, solves Section 12 by least squares and takes the unitary polar factor. The median spurious link fell from $0.4563$ to $0.0255$. The shortcut estimate went from $0.8115$ to $0.7844$. Declaring a link whenever the estimate is nonzero would be unreliable.
+
+\subh{A separate cross-check}
+With two different global binary effects tested separately, including one with asymmetric readout errors, exact means again gave commutant dimensions $32,4,1$. With eight effects and 64 ticks the affine method of Section 10 recovered signed expansion coefficients in the preparation basis. On 32 fresh states the maximum density-entry error was $1.21\times10^{-14}$ to rounding. Negative expansion coefficients cannot be read as stochastic link probabilities.
+
+\capn{No hardware noise, drift, leakage or preparation error was included. One binary receiver still requires an extensive set of calibrated inputs and repeated measurements.}

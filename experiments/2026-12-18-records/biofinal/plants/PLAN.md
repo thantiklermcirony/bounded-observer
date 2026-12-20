@@ -1,0 +1,20 @@
+# External check • local plan before evaluating archived yields
+
+The original Xu plot and its earlier analyses are known. These are exploratory secondary analyses of public data. Candidate selection used design details and archive metadata. No public registration, independent analyst blinding, or new plant measurements. This plan precedes comparing yields from the three new agridat data tables.
+
+## Question
+Can curvature inferred from a sparse record justify skipping unseen mixtures? Does a curvature ceiling from earlier data justify skipping intermediate choices? Is the gain in recovering a published best treatment retained in another replicate? Favour the more demanding tests. A lower bound on possible curvature does not logically establish an upper bound.
+
+## Primary comparison
+Verbyla lupin target densities, 1991 as calibration and 1992 as the withheld year. Retain every site by variety with all six targets represented and use available yields per cell averaged without imputation. Report any incomplete cases, prior location overlap and results for new locations. Sort target rates and index them 0…5. Initially observe 0,2,4,5, holding back 1 and 3. This includes the end control on both sides. All comparisons use the same physical density increment. Calculate curves within year and site by variety, never joining treatments across years.
+
+- Compare the smallest common upper limit K fitting just the sparse data of that year to the actual largest absolute second difference of the full year. Also set a prospective K from the full 1991 maximum and transfer it unchanged to 1992. If the new sparse data demand a larger K, report it and also use the larger bound in the conservative panel. Scores concern the reported means, with these input values initially treated as exact. Yield scale remains native per dataset.
+- For cap K, read an odd value only if the midpoint of the flanking readings plus K/2 strictly exceeds the highest observed response. Otherwise the curvature inequality says the count can tie at best. Evaluate this sufficient policy using observed mean yields in skipped treatments, including whether the predicted upper bound or the chosen treatment fails. Report the number of intermediate values required, frequency of exact maximisation and average missed yield. Include zero additions, both additions and the smaller, purely descriptive cap fitted from current sparse data alone.
+- With just one opportunity per curve, add the intermediate cell with the higher average of flanking outcomes. Break ties toward the lower density. Compare both fixed additions and the exact expectation from picking one uniformly, scoring against the best recorded mean.
+- Separate the 1992 test sites into locations also represented in 1991 and new locations. Check whether any benefit remains when choosing on complete cells using the first two replicate labels and evaluating the chosen rate on the third. Distinguish this noisy payoff from recovering an average within the same data. No treatment-effect or individual-plot recommendation. The same recorded outcomes may serve in several checks.
+
+## Other designs
+Apply the sparse-only check and one-addition comparisons to McLeod barley rates, 0…4 with 1 and 3 hidden, and the Petersen sorghum-cowpea row series, 0…5 sorghum rows among five rows over 0…5, hiding 1 and 3. Use the sum of the two listed species yields per hectare, missing other species zero only in an explicitly sole crop. The sole-crop controls are outside the blocks. No pooling of curvature scales, species, endpoints or units. Missing-rate diagnostics precede any exclusions.
+
+## Xu figure
+Reconcile the stated 3 × 3 × 7 ANOVA with chart means for the nine water-change treatments. If balanced and consistent, quantify the implied residual scale conditional on that interpretation and tabulated F statistics. Use the plotted difference bars as context, without equating a least significant difference to a mean's confidence half-width. Recompute sensitivity across deterministic mean-error envelopes on the earlier grid if possible.

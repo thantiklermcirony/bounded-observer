@@ -1,4 +1,4 @@
-# What changed on 18 December 2026
+# What changed on 18–20 December 2026
 
 [Current reading guide](https://thantiklermcirony.github.io/bounded-observer/papers.html) · [Edition history](https://thantiklermcirony.github.io/bounded-observer/history.html) · [Preceding repository](https://github.com/thantiklermcirony/bounded-observer/tree/e88b4347f8107620b2e68c9223461f5ca2646c16)
 
@@ -22,6 +22,20 @@ This is a presentation and editorial update. The dates on the scientific release
 The revised reading path distinguishes a possible first disturbance from the signal that actually returns. The physical identification of an observer’s clock and the proposed gravitational response is open. The statement about a nonzero present applies to at least one ordered label. The genericity results describe an open dense set. A decreasing bound on a pull still permits a local increase. The [premises guide](assumptions.md) gives the sources. The constant term in the gravity discussion now has a separate hypothesis in the register.
 
 The new [boundary comparison](../observatory/echo/README.md) illustrates a limit of passive observation. The separate [exchange proof](../proofs/echo/README.md) establishes the algebra of the added operation. The example is a proposed extension outside the main claims tally. It introduces no new evidence that nature obeys the gravity hypothesis.
+
+## Experimental supplement added later on 18 December
+
+The separate [study collection](../experiments/2026-12-18-records/README.md) extends the evidence record. Two new tests and two named failures enter the selected register. No existing claim changes status. The [mathematical bridge](../experiments/2026-12-18-records/RECORDS.md) distinguishes exact recovery, predictive gain and decisions. Older editions keep their original dates.
+
+## Boundary and memory supplement · 20 December 2026
+
+The [18-paper supplement](../papers/inside-2026-12-20/README.md) adds [a research map](../papers/inside-2026-12-20/RESEARCH.md) and [a correction](../papers/inside-2026-12-20/CORRECTION.md) to the local-weight argument in [The area rule with echoes](../papers/one-law-2026-12-17/AREA_WITH_ECHOES.md). The earlier manuscript keeps its original wording. The [separate Lean guide](../papers/inside-2026-12-20/PROOFS.md) lists 951 named declarations in 80 files across 15 packages. Paper 18 contributes 31 of those entries to the searchable proof directory. The other 920 are in the downloads. Count the overlap once.
+
+Two tests follow paper 18. The [two-site control](../papers/clock-control-2026-12-20/README.md) has nine Lean declarations. It records the failure of an unrestricted identification with the distance-weighted clock. The [three-tick test](../papers/clock-control-2026-12-20/BALANCE.md) adds fourteen declarations. A phase change away from the strip can raise or lower the minimum boundary entropy despite the same local energy expectations at every tick. This finite path differs from the earlier scalar chain. The case of a distant stiffness change alone in that chain remains separate. Both sets of declarations appear in the [proof directory](../proofs/control.md), outside the 951-entry supplement.
+
+## Records and motion supplement · 20 December 2026
+
+The [reading order](../papers/records-2026-12-20/README.md) connects the three starting documents in the 18 December study with 18 further papers and notes. [Measurement studies](../experiments/2026-12-19-measurements/README.md) keep their archive and simulation labels. The [source guide](../papers/records-2026-12-20/NOTICE.md) explains overlap and original editions. The [additional Lean index](../papers/records-2026-12-20/PROOFS.md) covers separate model files. Earlier claims and their marks remain intact.
 
 ## Preservation
 

@@ -1,0 +1,9 @@
+# Exploratory follow-up after the fixed scores
+
+The first results showed little gain under the transported nonlinear settings and worse performance at a second. Check a cheaper baseline and ask whether regularisation selected wholly before the test period changes the conclusion. This is a separate follow-up on the same people. None of its results enter the original frozen analysis.
+
+Keep the primary millisecond clock, common target availability, calibration, features, training and test origins exactly. Add constant training median, last block and Gaussian H,V,D using lambda 0.01, 0.1, 1, 10. At each horizon choose the lowest MAE on two internal forward validation folds pooled by origin, favouring the earlier candidate on ties. Fit before block 500 then validate origins 520 to 689. Fit before block 700 then validate origins 720 to 889. The fitting origins stop at split−11 to protect the longer target. Recompute lag, kernel scale and standardisation for each fit from earlier data only.
+
+Compare a nested expansion that also allows the Gaussian candidates to use F at weights 0.25, 0.5, 1 and 2. Keep the no-spatial options in the expanded menu so the procedure can abstain. Record how often it does. Repeat with the added L coordinate in place of F. No test-driven choices within these menus. Compare predictions of the selected policies from the full first half to the untouched-in-fitting second half. Also report the individual median and persistence baselines. Use the same paired sampling scheme with descriptive 95% intervals.
+
+Report the difference between two-way and unchanged-input errors, and their spatial gains, paired by recording. Describe the pre-existing clock issues. Document the effect of dropping any origins where an input history bin is empty as a sensitivity check under the frozen edge policy. Retain the original outputs, including adverse ones.

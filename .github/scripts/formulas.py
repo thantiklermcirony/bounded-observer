@@ -110,6 +110,10 @@ def pages():
     """Every Markdown page that may be changed."""
     for path in sorted(ROOT.rglob("*.md")):
         name = path.relative_to(ROOT).as_posix()
+        # These copies are byte-identical to the archived kits. Shell variables
+        # in the original build notes must stay literal. Check the live guides.
+        if name.startswith(("papers/records-2026-12-20/", "experiments/2026-12-19-measurements/")) and "/source/" in name:
+            continue
         if not name.startswith(FROZEN) and not any(part.startswith(".") and part != ".github" or part in ("node_modules", ".lake") for part in path.parts[len(ROOT.parts):]):
             yield name, path
 

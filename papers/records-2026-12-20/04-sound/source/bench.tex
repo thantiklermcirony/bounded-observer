@@ -1,0 +1,31 @@
+\newpage
+\hd{10a}{A six-qubit return experiment}
+The kit contains twelve small circuits to demonstrate what an observer can miss. They implement one step of the two walks in section 8 at the final state of section 5. The experiment tests recovery of a deliberately encoded signal. It needs no assumption about gravitation.
+
+\subh{Prepare, move, and reverse}
+Use two qubits for a channel label, two for position on a ring of four sites, one scratch qubit and one flag. Start at position zero, with channel 0 or 1. Channel 2 is the extra one. Channel 3 is unused. Four sites separate left, right and stationary outputs for a single step.
+
+\hi{One step.} Apply $W$ and read all outputs. Count the probability $p$ outside the two chosen channels. In the ideal circuit this is exactly the probability of channel 2.
+
+\hi{Plain return.} Undo the walk and preparation. The full system returns perfectly, including when a signal travelled through the third channel. A perfect return alone can miss the extra branch.
+
+\hi{Tagged return.} Before reversal, copy a single bit to a clean flag indicating whether the excitation left the pair. Leave the flag alone through reversal. Score the probability that the five other qubits return to zero. For a prepared input $\psi$ and hidden projector $Q$, the two return amplitudes are
+\[
+ \langle\psi|W^\dagger(I-Q)W|\psi\rangle=1-p,\qquad
+ \langle\psi|W^\dagger QW|\psi\rangle=p .
+\]
+The flags are orthogonal. Ignoring them gives $(1-p)^2+p^2$. The process does not need a human to inspect the flag.
+
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrr@{}}\toprule
+Walk & Input & Outside pair & Plain return & Tagged return\\\midrule
+Two channels & 0 or 1 & 0 & 1 & 1\\
+Three channels & 0 & .451773 & 1 & .504652\\
+Three channels & 1 & .155632 & 1 & .737179\\\bottomrule
+\end{tabular*}
+\end{center}
+
+\subh{What the circuit actually verifies}
+The three-channel example at this single state has mean missing probability $.303702$. Section 10 averages over a family of states, so its number is different. A tag changes the interference even if the complete evolution is reversible. This is ordinary unitary quantum mechanics with an explicit memory. A hardware comparison would need noise and gate-matched controls. No hardware job was submitted.
+
+\proofs{echo.py generates OpenQASM 2 programs and checks their parsed form by local statevector simulation. See \href{https://quantum.cloud.ibm.com/docs/en/api/qiskit/qasm2}{IBM's circuit format documentation}. echo.csv contains all 64 possible readouts per circuit.}

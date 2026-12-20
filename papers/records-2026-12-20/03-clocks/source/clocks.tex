@@ -1,0 +1,106 @@
+\newpage
+\hd{10}{The old three-clock test}
+The stellar model evolved in a chosen time coordinate. Can the same physical history be read with clocks that advance separately? Start with the earlier, simpler test on a flat periodic line. In sections 10--14 $p_i$ is a canonical momentum, $M_i$ a clock weight and $A_i$ an energy derivative. They no longer denote pressure, mass or area.
+
+\subh{The current fixed by the matter Hamiltonian}
+For spacing $h$, at least five sites and $\{\phi_i,p_j\}=\delta_{ij}$ take
+\[
+ q_i=p_i/h>0,\quad w_i=(\phi_{i+1}-\phi_i)/h,\quad X_i=(w_{i-1}^2+w_i^2)/2 .
+\]
+At each site solve $q=nv/\mu$, $\mu=g+2Kn$, $v=\sqrt{\mu^2+X}$ and set $f=qv-Kn^2$, with $g,K>0$. The equation for $n$ is strictly increasing from zero to infinity. Differentiating the energy gives $f_q=v$ and $f_X=A=q/(2v)$. For $H_i=hf_i$ and $H[N]=\sum_i N_i H_i$, set
+\[
+ b_i[N]=(N_iA_i+N_{i+1}A_{i+1})w_i,\qquad
+ \Omega_i=N_iM_{i+1}-M_iN_{i+1}.
+\]
+The gradients are $H[N]_{p_i}=N_i v_i$ and $H[N]_{\phi_i}=b_{i-1}[N]-b_i[N]$. Pairing them antisymmetrically and shifting one index yields at any amplitude
+\[
+ \{H[N],H[M]\}=\sum_i\Omega_i J_i,\quad
+ J_i=w_i(A_i v_{i+1}+A_{i+1}v_i),\qquad
+ \dot H_i=J_i-J_{i-1}\quad\text{under }H[1].
+\]
+Positive $J_i$ flows into $i$ from the right. This identifies an energy current. The earlier candidate for sideways translation was $D=\sum_i\Omega_i w_i(q_i+q_{i+1})/2$. To leading order in slopes, the current coefficient minus the translation coefficient is
+\[
+ -\frac{gK(q_i-q_{i+1})^2}{(g+2Kq_i)(g+2Kq_{i+1})}.
+\]
+Exchanging the endpoint assignments of the quadratic gradient energy repairs the leading pair test. The previous paper ruled out the resulting target by a three-site Jacobi check. The normalized residual was $0.1020408163$ for middle and right densities $.2,.6$ with only the left slope excited. The current above gives zero in the same test.
+
+\proofs{Current.lean verifies the bracket given the gradients. In current\_check.py, 2,502 ordered pairs gave a maximum independent response mismatch $3.4\times10^{-11}$. The current Jacobi check on 49,974 triples gave $4.45\times10^{-16}$ or less.}
+
+\newpage
+\hd{11}{Derive the shift from moving boundaries}
+Use a flat $1+1$ spacetime polygon. Its nodes $Y_a=(T_a,x_a)$ alternate cell centres and independently movable faces, initially $h/2$ apart. For the chord $Y_{a+1}-Y_{a-1}=(\Delta T,\Delta x)$ require $\Delta x>|\Delta T|$. With $\ell^2=\Delta x^2-\Delta T^2$, the unit tangent and future normal are
+\[
+ t_a=(\Delta T,\Delta x)/\ell,\qquad n_a=(\Delta x,\Delta T)/\ell.
+\]
+Launch a normal advance $V_N$ with amplitude $N_i$ at a centre and $\bar N_i=(N_i+N_{i+1})/2$ at the face to its right. Compare $M$ then $N$ with $N$ then $M$. On the initial straight slice the derivative of the spatial normal component with respect to chord time tilt is $1/h$. The difference per product of steps at a face is
+\[
+ s_i=\bar N_i(M_{i+1}-M_i)/h-\bar M_i(N_{i+1}-N_i)/h=\Omega_i/h.
+\]
+At centre $i$ it is $(s_{i-1}+s_i)/2$. Alternating advances leave every centre fixed to this order and move every face. Constraining faces to remain midpoints would lose this difference.
+
+\includegraphics[width=\linewidth]{faces.pdf}
+
+\subh{Give a face shift an operational meaning}
+Suppose $\phi_i$ is the mean of a continuous profile in cell $i$. Choose its face reading $F_i=(\phi_i+\phi_{i+1})/2$. Differentiating the moving integral including its width gives
+\[
+ \delta\phi_i=\frac{s_i(F_i-\phi_i)-s_{i-1}(F_{i-1}-\phi_i)}h,\qquad
+ \boxed{\sum_i p_i\delta\phi_i=D}.
+\]
+Thus the earlier arithmetic target arises independently from a measurement convention. The normal tilt is geometric. The choice of interpolated face value and the use of a dual momentum are extra inputs. Independent normal and tangent components at all nodes span the moving frame. The prescribed averages only specify the initial pair of advances.
+
+\proofs{Faces.lean checks the derivative of the normal, moving integral and pairing. For the broader problem see \href{https://arxiv.org/abs/1201.3840}{Dittrich} and \href{https://arxiv.org/abs/1304.5983}{Bonzom and Dittrich}. The present construction uses an externally specified background.}
+
+\newpage
+\hd{12}{Read one history on different slices}
+\subh{A concrete local change of variables}
+Choose an initial state $z_0=(\phi,p)$ and solve the common-time chain $H[1]$. Read $\widehat\phi_i=\phi_i(T_i)$ at centre times. For momentum, let each endpoint log its contribution to a bond until its own clock reading,
+\[
+ I_i=\int_0^{T_i} A_i w_i\dd t+\int_0^{T_{i+1}} A_{i+1}w_i\dd t,\qquad
+ \widehat p_i=p_i(0)+I_i-I_{i-1}.
+\]
+Common times recover the exact simultaneous state. At the initial slice the first variation along $V_N$ is the Hamiltonian vector $X_{H[N]}$, with $X_F z=\{z,F\}$. The split into two logs is a convention.
+
+For the face positions build a re-averaging matrix $B$ using a profile on $0\le u\le1$ in each original cell,
+\begin{align*}
+ S(u)&=10u^3-15u^4+6u^5,\qquad P(u)=140u^3(1-u)^3,\\
+ f_i(u)&=(1-S)F_{i-1}+S F_i+P\,[\phi_i-(F_{i-1}+F_i)/2].
+\end{align*}
+The pieces join with two continuous derivatives and have mean $\phi_i$ because $\int S=1/2$ and $\int P=1$ on this interval. Averaging them over the new cells preserves constants and gives $B=I$ at alignment. Apply this after time sampling, using the dual action on momenta,
+\[
+ z=\RR_Y(z_0)=(B\widehat\phi,\ B^{-T}\widehat p).
+\]
+Total momentum is preserved. A pure face shift at alignment generates $X_D$ by section 11. Face times and centre positions affect the frame. They are not additional point samples.
+
+\subh{Same endpoint, same record}
+Near the initial state the map has a smooth local inverse by the inverse function theorem. Stay on a common inverse branch with positive density and ordered spacelike nodes. Then the finite change of records is $\RR_b\RR_a^{-1}$. Products along any path in this chart cancel to the endpoint map. Reversing two normal advances usually lands at \emph{different} endpoints. The shift of section 11 is exactly that difference at second order.
+
+\warn{Cost.} This solution presupposes a common history. Reconstructing it can require data from the whole chain. A bounded local device has not been shown to implement that inverse.
+
+\proofs{Lift.lean proves path composition for invertible maps on common domains. The model-specific regularity and local inverse argument are on paper. See moving\_chart.py.}
+
+\newpage
+\hd{13}{Where the missing term went}
+\subh{Let the measuring surface change too}
+Use the order convention $[V,W]_*=\mathrm DV[W]-\mathrm DW[V]$. At fixed initial state write $\RR(Y)=\RR_Y(z_0)$. Differentiating twice and cancelling the symmetric second derivative gives
+\[
+ \mathrm D(\mathrm D\RR[V])[W]-\mathrm D(\mathrm D\RR[W])[V]
+   =\mathrm D\RR\big[[V,W]_*\big].
+\]
+In current readings put $\mathcal B_V(Y,z)=(\partial_Y\RR_Y[V])(\RR_Y^{-1}z)$. The left side has derivatives both in $z$ and explicitly in $Y$. At alignment with $V=V_N,W=V_M$, the $z$ terms give $X_{\{H[N],H[M]\}}$, while the right side gives $X_D$. Consequently the fixed-reading derivatives supply
+\[
+ \boxed{\ \partial_W\mathcal B_V-\partial_V\mathcal B_W
+       =X_{D-\sum_i\Omega_iJ_i}\quad\text{at alignment}. \ }
+\]
+This derives the missing contribution for this chart. The original matter-only bracket still differs from $D$.
+
+\subh{Why the full change obeys Jacobi}
+Add canonical embedding variables $(Y,\Pi)$ to the initial canonical data $z_0$. The generator $\Pi\cdot V(Y)$ advances the embedding, holding $z_0$ fixed. The bracket of two such generators is $\Pi\cdot[V,W]_*$. Rewriting in the new coordinates preserves Jacobi. In particular, with $L=\partial_{z_0}\RR_Y$ and canonical matrix $J_0$,
+\[
+ \{z,z\}=LJ_0L^T,\qquad \{z,\Pi_A\}=\partial_A\RR_Y(z_0).
+\]
+These moving brackets need not be canonical. The construction works for many smooth histories, so closure here cannot select a physical Hamiltonian.
+
+\subh{A numerical attempt to break it}
+On an eight-site alternating profile the frozen state-vector error is $1.7744$. The two-order error relative to $X_D$, in maximum absolute norm, is $.005126,.001280,.000320,.000080,.000020$ as the signed step falls from $.04h$ to $.0025h$ by halving. On a separate two-slope state, two paths to the same endpoint agree to $5.55\times10^{-17}$ after numerical inversion. Doubling integration resolution changes the endpoint by $1.33\times10^{-14}$. Its canonical matrix defect is $.001223$.
+
+\proofs{Lift.lean checks the derivative identity. moving\_chart.py uses signed differences, numerical inversion and a deliberately rough profile. This is kinematics on an enlarged record space, without a dynamical gravitational constraint algebra.}

@@ -1,0 +1,126 @@
+\input{start.tex}
+\pdfbookmark[0]{The Rare Readout After Reset}{title}
+{\sffamily\bfseries\fontsize{24}{27}\selectfont The Rare Readout After Reset\par}
+{\sffamily\fontsize{13.3}{17}\selectfont\color{tea}What should a controller remember about the previous measurement?\par}
+\capn{Prepared for Daniel J. Murray \quad / \quad 19 December 2026 \quad / \quad Retrospective hardware study}
+
+\subh{An unexpected first reading changes the forecast}
+Consider a qubit that reads one. Does it matter whether the circuit had tried to prepare zero or one? We used the two sets of within-circuit controls in Máté Róbert's IBM Kingston archive [1]. Each record links a preparation command, a first measurement, a reset and a second measurement. The two groups below share the same first reading.
+
+\includegraphics[width=\linewidth]{rare.pdf}
+\capn{Second collection, pooled across three qubits. The first group was just 137 of 245,760 qubit observations. The same ordering appeared on each qubit and in the first collection. The two readings are thresholded signals. They can misclassify the underlying state.}
+
+\subh{The first readout beat the selected one-bit rule}
+We used the first collection to select the strongest individual input and the best way to compress both inputs to one bit. We then froze the forecasts. In the second collection the first readout alone beat the selected one-bit rule. Keeping both inputs gave a small gain.
+
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Information kept & Brier loss & Gain & Jobs improved\\
+\midrule
+First readout alone & 0.00976261 & Reference & ---\\
+Selected one-bit rule & 0.00977154 & \warn{$-8.93$} & 8/40\\
+Both inputs & 0.00973000 & \hi{$+32.61$} & 22/40\\
+Three groups, exploratory & 0.00973027 & $+32.34$ & 22/40\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\capn{Brier loss is average squared probability error. Smaller is better. Gains are reductions in millionths of loss. The full gain is about 0.33\% of the reference loss. It does not measure a change in physical reset fidelity.}
+
+\subh{What the observer should save}
+Preserve the pairing between command and first readout. In an exploratory calculation, nearly 98\% of the gain came from the rare combination above. A three-way record can distinguish a first zero, a first one after a zero command, and a first one after a one command. This candidate was chosen after seeing the results. It needs more than one binary symbol and an independent test.
+
+\newpage
+\hd{1}{How the Kingston result was checked}
+We used only within-circuit controls. Each collection had 40 jobs, two control preparations per job and 1,024 shots per preparation, with three qubits read in parallel. This gives 163,840 circuit shots overall. The original across-job conclusion is outside our test.
+
+\subh{Training and evaluation}
+Call the intended preparation $H$, the first digitised readout $M$, and the post-reset readout $Y$. Each job supplied separate calibration signals for zero and one. We classified a signal by which side of the midpoint it occupied along the line between the two calibration centres. No target outcomes entered the calibration.
+
+For each qubit separately, we estimated the rate of $Y=1$ within each group in the first collection. All 16 Boolean functions of $H,M$ reduce to eight partitions up to inversion. We selected by training loss, then scored unchanged on collection two. All three single-input comparisons selected $M$. The one-bit procedure kept $M$ on qubits 48 and 49. On qubit 50 it flagged $H=0,M=1$. That choice alone accounts for the primary loss.
+
+\includegraphics[width=\linewidth]{jobs.pdf}
+\capn{Each column is one target job in archive order, averaged over its three qubits. Above zero is better than keeping $M$. Units are millionths of Brier loss. The two-input gain varied from $-183$ to $+303$ per job, with standard deviation 96. These jobs can share drift.}
+
+\subh{Three checks on the interpretation}
+\textbf{Reverse transfer.} Training on collection two and testing on one gave $-1.58$ for the selected bit and $+55.02$ for both inputs. Both directions reuse the same records.
+
+\textbf{Calibration.} Moving the threshold from 0.50 to 0.45 or 0.55 changed the selected bit's forward gain to $-9.48$ and $+3.29$. The two-input gain stayed positive at $+25.76$ and $+38.38$. The direction of the smaller result is fragile.
+
+\textbf{Broken pairing.} We calculated expected scores after shuffling $Y$ relative to $M$ within each test job, preparation and qubit. The two-input gain fell to $-60.88$. This checks reliance on the pairing. Readout errors, drift, shared preparation and reset behaviour can all produce such dependence. This analysis cannot identify the cause.
+
+\subh{Could the pairwise summaries have chosen the bit?}
+Holding all three pairwise tables fixed, we varied the count of $H=M=Y=1$ over every feasible integer. Three distinct rules could win on qubit 48, two on 49 and only one on 50. Only qubit 50 had a unique choice, which lost on transfer.
+
+\newpage
+\hd{2}{How far does the result travel?}
+Two additional archive checks used the same decision rule. Each file or snapshot was split into first and second halves of the stored rows. Rates and bit choices were fitted only on the first half. Stored order does not certify execution time. These checks change the scientific question, so they have separate scores.
+
+\subh{Adaptive reset on five superconducting qubits}
+Cao and colleagues [2] used feedback thresholds that depend on earlier readings. We analysed six files of 20,000 trials each, one for each of five qubits and a second amplitude for qubit 2. We used a fixed calibration threshold on the first three signals. Could one bit combining the first two predict the third better than one earlier reading alone?
+
+\begin{center}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}llrr@{}}
+\toprule
+File & Selected information & One-bit gain & Both inputs\\
+\midrule
+Q1, 0.30 & Second reading & 0 & 219\\
+Q2, 0.20 & First one, second zero & 3,607 & 3,771\\
+Q2, 0.40 & Second reading & 0 & 1,093\\
+Q3, 0.30 & First one, second zero & 3,851 & 5,091\\
+Q4, 0.35 & First one, second zero & 3,533 & 4,136\\
+Q5, 0.25 & Second reading & 0 & $-98$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\capn{Gains over the training-selected single reading, in millionths of Brier loss. The one-bit mean was $+1{,}832$ and the reverse split gave $+1{,}652$. The controller already carries history through its feedback. These scores do not isolate residual physical memory.}
+
+\subh{Repetition-code circuits on three IBM processors}
+In Stein's archive [3], two syndrome readings predicted the third reading of the same auxiliary qubit. Intervening gates interact with other qubits. We verified reset instructions in the circuit descriptions and analysed 2,764 matched channels in 81 of 82 three-round snapshots. One Pittsburgh snapshot lacked any common physical channel between preparations. Another retained six of 36.
+
+\begin{center}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+One-bit gain & Fez & Kingston & Pittsburgh\\
+\midrule
+Stored register order & $-2$ & $+234$ & $+258$\\
+Reversed register order & $-53$ & $+89$ & $+462$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The published decoder reads stored order directly. In 81 of 82 snapshots, final data parity agreed more closely with the first stored round than the last. This favours reversed chronological order, but we could not verify the original writer. The sign by device is stable under either convention. Omitting the partially matched snapshot gives Pittsburgh gains of $+263$ and $+475$. Scores average channels within a snapshot, then snapshots within each device.
+
+\newpage
+\hd{3}{The twelve missing counts}
+The two Kingston signal archives retained the measurement pairs. A separate 33-job experiment on the same device [1] varied the delay after reset. It released separate histograms for the first and second measurements. Those determine how often each measurement was one. They leave open how often \emph{both} were one on the same trial.
+
+\subh{How wide is the gap?}
+For qubit 49 with zero preparation and zero added delay, the first measurement was one on 75 trials and the second on 84 of 33,792 trials. Even accounting for each job's totals, between 0 and 51 of the 75 may be joint ones. Thus the desired conditional rate can be anywhere from \warn{0\% to 68\%} in discrete steps.
+
+For each job of $N$ trials let $m,y$ count first and second ones. Then $\max(0,m+y-N)\le c\le\min(m,y)$ bounds the unknown joint count $c$. Adding these lower and upper bounds separately gives the ranges below for a zero preparation.
+
+\begin{center}
+\begin{tabular*}{.93\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Joint ones / first ones & Qubit 48 & Qubit 49 & Qubit 50\\
+\midrule
+No added wait & 0--29 / 35 & 0--51 / 75 & 0--22 / 40\\
+Extra 20 microseconds & 0--26 / 37 & 0--63 / 83 & 0--22 / 39\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\subh{A prediction fixed before obtaining the missing counts}
+For each qubit, among first readouts of one, subtract the second-one rate after preparation one from the rate after preparation zero. At zero added delay we predict a positive mean over the three qubits. Zero or a negative mean misses the prediction. Report the 20-microsecond result separately without assuming a direction for the change.
+
+One joint count per qubit, preparation and delay would settle this descriptive comparison. Twelve totals cannot quantify job-to-job uncertainty. If the original pairings were lost, no analysis of the separate histograms can reconstruct them uniquely.
+
+\subh{Data and scope}
+\small
+\refitem{1}{Máté Róbert. \href{https://doi.org/10.5281/zenodo.24350658}{Quantum Space Memory, v0.2.0, null results and erratum}. The two \texttt{zero\_iq} campaigns provided within-circuit controls. The \texttt{space\_memory} campaign supplied the separate delay histograms. \href{https://github.com/silentnoisehun/quantum-space-memory/blob/ca693358a39271885de4cdfee40d9cdb6a06795c/scripts/zero_iq_memory.py\#L59-L67}{Circuit source}.}
+\refitem{2}{Qian Cao et al. \href{https://arxiv.org/abs/2609.25208}{Adaptive thresholding for scalable measurement-based qubit reset}. \href{https://doi.org/10.5281/zenodo.22719098}{Data and code}.}
+\refitem{3}{Samuel Stein. \href{https://doi.org/10.5281/zenodo.20768087}{IBM repetition-code data for calibration-conditioned FiLM decoders}. \href{https://github.com/Samuelstein1224/calibration-conditioned-decoding/blob/bbabf3158735d1a91f51a5573a34889446dcb0f7/src/ibm_qec/data/prepare_oneshot.py\#L319-L338}{Decoder input convention}.}
+
+\capn{The accompanying record preserves the analysis plans, scores and checks. No new processor job was run. The proposed randomised single-qubit test remains open. These historical data cannot establish a new physical law or an effect of awareness.}
+\end{document}
+

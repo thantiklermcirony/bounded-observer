@@ -1,0 +1,5 @@
+# A necessary condition for one-bit carryover
+
+Follow-up analysis after previous order effects were known. No presumption of independent shots or access to their order. Main comparison uses distinct lists in each collection, the first and second halves in file order and no wraparound. The separate one-job Garnet entry is omitted. Pittsburgh has one repeated list and cannot validate across schedules.
+
+Within jobs condition on current setting and qubit. If the preceding recorded binary answer alone carries the effect with a fixed transition kernel, current means must be affine in the true preceding marginal probability. Test for reproducible predecessor-setting residuals after eliminating this slope algebraically with cross-products from different jobs. A second instrument uses two slots back, which additionally assumes the one-bit description exhausts earlier history. Only the first, predecessor-setting check tests the narrower claim. Test robustness to centring in quarters of each job and a future-setting control. All diagnostics are exploratory.

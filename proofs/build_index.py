@@ -27,6 +27,8 @@ STANDALONE = {
     "ida": ("proofs/ida/FollowUp.lean", "proofs/ida/IDAGain.lean", "proofs/ida/ReturnModel.lean"),
 }
 PIN = "leanprover/lean4:v4.37.0-rc2"
+RECORDS = "papers/records-2026-12-20"
+BOUNDARY = "papers/inside-2026-12-20/18-boundary"
 LIBS = [
     ("formal", "Composition and rescue windows", "formal", "lean",
      "The BoundedObserver library and RescueWindow share a build. The workflow audits axioms and replays both modules."),
@@ -40,6 +42,12 @@ LIBS = [
      "A separate Lean Std model. The workflow checks the file and audits all its named results. Physical use remains open."),
     ("ida", "IDA decision and return models", "proofs/ida", "echo-proof",
      "Three independent Lean Std files cover two choices, a proposed return model and finite follow-up. The results depend on the stated assumptions. Benefit to people remains an empirical question."),
+    ("records", "Records, motion and gravity", RECORDS, "",
+     "Thirteen separate models with selected local axiom reports. Search includes five public helpers outside those reports. The shared Ladder file and imported InsideKernel sources are indexed once. The site check verifies the records without compiling these models."),
+    ("control", "Clock and boundary tests", "papers/clock-control-2026-12-20", "",
+     "Follow-ups to paper 18. GapControl has nine results on the two-site operation. Balance has fourteen on a finite path, entropy comparisons and derivatives. The covariance sign, the identification of the minimum entropy and the physical interpretation rely on written arguments. Pressure and Locality give six results on the independent pressure and the response law that would recover agreement. Fronts adds five results on conserved measurements in uniform regions and three on timing with a matched reference. The finite gas, geometric reconstruction and error bounds have separate written and computational checks. Resolution adds sixteen statements about grouped streams and selected inequalities in the single-copy memory test. The general sampling theorem, channel arguments and scale-consistency proofs are written mathematics. Registers checks five statements on the algebra after the spatial face tests, including the conditional implication for the two rulers. The construction of the probes and their physical interpretation are separate. Rooms adds eight results on positive mixtures, shared readings, the scalar map and interval inversion. The spatial, quantum, clock and wave arguments have separate notes and exact checks. Signature adds sixteen results on the mode invariant, growth, signs, angular bounds, three-order stability and identifiability. Pulse adds ten results on finite duration and the plane response. Relay checks eleven results for the propagation and route comparisons. BitRecord adds five for exact terminal scores and random outcomes. Walk adds six on the finite register dynamics. Passive adds fourteen on spectral bounds, trace response and variance. QuietSpace adds twelve on local coordinates and compressed commutators. TwoMeters adds fourteen on phase, correlation and external records. Duration adds twelve on energy moments, time and the onset of entanglement. Motion adds fourteen on finite records, recoil and numerical margins. LightCone adds twenty-six on null stress contractions, the solar comparison, recoil and polynomial bounds. ReturnTest adds fifteen on spectral support, midpoint occupation and finite probability thresholds. LocalSignal adds twenty-two on reading delays, pressure, signal speed and receiver margins. MetricBody adds twenty-four on material pressure, stability and a shell reading. TwoDelays adds eight on the sharp later response. ClosedRead adds seventeen on null fronts, sealed receivers and energy references. Diamond adds twenty-five on path generation, curvature, exchange and the radial comparison. RouteLaw adds eighteen on forward exchange, charge and the split. LawPaths adds twenty-four on the original law, phase read and matched comparison. Balances adds sixteen on conservation, the shell argument and the product rule. FieldLaw adds fifteen on reciprocity, the source rank, the wave test and the Hessian argument. SkyRecord adds fifteen on the pause, secants and wave samples. AreaCorrection adds twenty on phases and matrix ranks. TripleFlight adds twelve on the rest test, its finite obstruction and its precision. WaveSources adds seven algebraic checks of the wave construction. RoomRead adds seventeen checks on the material calibration, energy, receiver errors, conditional sign and kernel bounds. Question adds nine results on continuous scores, phase response and order gaps. SelfMap adds fourteen statements on an orientation ambiguity, scheduling, role comparisons and sending a mark. Copies adds twenty-one algebraic checks for a shared phase reference, a field record and quantum clock transmission. SlowClock adds thirty-six checks for the crossing cost, reading and finite trace law. The full limiting arguments are on paper. All thirty-eight files are separate from the 951-entry supplement index."),
+    ("boundary", "The Cost of a Boundary", BOUNDARY, "",
+     "The two unpacked Lean files for paper 18 are searchable here. Their 31 declarations also occur in the separate 951-entry supplement. The other 920 entries are inside the downloads. The site verifies saved reports and source digests. Fresh compilation is separate."),
 ]
 LIBRARIES = [dict(id=i,title=t,root=d,workflow=f".github/workflows/{w}.yml" if w else "",scope=s)
              for i,t,d,w,s in LIBS]
@@ -105,7 +113,17 @@ def files():
         dirs[:] = [d for d in dirs if d not in SKIP]
         for name in names:
             if name.endswith(".lean"):
-                yield (Path(root)/name).relative_to(ROOT).as_posix()
+                path = (Path(root)/name).relative_to(ROOT).as_posix()
+                # Two kits reuse the same Ladder.lean and one carries the original library.
+                # Allow only exact copies to share the existing index entry.
+                if path.startswith(RECORDS+"/05-return/source/InsideKernel/"):
+                    original = ROOT/"papers/one-law-2026-12-17/formal/InsideKernel"/name
+                elif path == RECORDS+"/12-repeatability/source/Ladder.lean":
+                    original = ROOT/RECORDS/"11-signal/source/Ladder.lean"
+                else:
+                    yield path
+                    continue
+                need(original.read_bytes() == (ROOT/path).read_bytes(), "Reused source changed: "+path)
 
 
 def clean(s):
@@ -209,6 +227,17 @@ def build():
         for path in paths:
             if path.startswith(lib["root"]+"/"):
                 f,rows,printed = scan(path,lib)
+                if ident == "records":
+                    report = (ROOT/path).with_name(Path(path).stem+"-audit.txt")
+                    audited = re.findall(r"^'([^']+)' ", report.read_text(encoding="utf-8"), re.M)
+                    need(printed == audited and set(audited) <= {r["name"] for r in rows},
+                         "Supplement axiom list differs: "+path)
+                if ident in ("boundary","control"):
+                    report = (ROOT/path).with_name("Proof-audit.txt").read_text(encoding="utf-8")
+                    audited = re.findall(r"^'([^']+)' ", report, re.M)
+                    module = Path(path).stem + "."
+                    need([r["name"] for r in rows] == [n for n in audited if n.startswith(module)]
+                         and f["sha256"] in report, "Boundary report differs: "+path)
                 sources.append(f)
                 results.extend(rows)
                 reports[ident].extend(printed)
@@ -263,7 +292,7 @@ def landing(d):
         "Find a precise statement, see which programme claims cite it, and identify the workflow that checks it. "
         "Every declaration link opens its first line. Read the premises in the source before using the result.","",
         "[Verification receipts](receipts.md) · [Claims and their theorems](claims.md) · [Machine-readable directory](index.json) · "
-        "[Link echo model](echo/README.md) · [IDA models](ida/README.md) · [Corrections](../papers/from-inside-2026-12-17/CORRECTIONS.md)","",
+        "[Separate guide to 951 boundary and memory declarations](../papers/inside-2026-12-20/PROOFS.md) · [Supplementary model statements](../papers/records-2026-12-20/PROOFS.md) · [Link echo model](echo/README.md) · [IDA models](ida/README.md) · [Corrections](../papers/from-inside-2026-12-17/CORRECTIONS.md)","",
         "## Choose a question","",
         "| Question | Open the declaration |","| --- | --- |"]
     for q,name in [
@@ -290,6 +319,12 @@ def landing(d):
         nf = sum(f["library"]==ident for f in d["files"])
         priv = sum(r["private"] for r in subset)
         job = f"[Workflow](../{lib['workflow']})" if lib["workflow"] else "Analysis only"
+        if ident == "records":
+            job = "[Local audits](../papers/records-2026-12-20/PROOFS.md)"
+        if ident == "control":
+            job = "[Local audit](../papers/clock-control-2026-12-20/Proof-audit.txt)"
+        if ident == "boundary":
+            job = "[Local audit](../papers/inside-2026-12-20/18-boundary/Proof-audit.txt)"
         lines.append(f"| [{lib['title']}]({nav(lib)}) | {nf} | {len(subset)-priv} | {priv} | {job} |")
     lines += ["",f"The [programme ledger](../docs/claims.md) has {d['ledger_total']} claims. Of these, {len(d['claims'])} refer explicitly "
               f"to {covered} distinct declarations. [The crosswalk](claims.md) retains the difference between full and partial coverage. "
@@ -330,6 +365,13 @@ def page(d,lib):
         top.extend(["[BoundedObserver guide](../formal/BoundedObserver/README.md) · [RescueWindow scope](../formal/README.md)",""])
     if lib["id"]=="one-law":
         top.extend(["[Paper](../papers/one-law-2026-12-17/THE_ONE_LAW.md) · [Subsequent corrections](../papers/from-inside-2026-12-17/CORRECTIONS.md)",""])
+    if lib["id"]=="records":
+        top.extend(["[All papers](../papers/records-2026-12-20/README.md) · [Entries with reports](../papers/records-2026-12-20/PROOFS.md) · [Reproduction](../papers/records-2026-12-20/CHECKS.md)",""])
+    if lib["id"]=="control":
+        top.extend(["[Two-site control](../papers/clock-control-2026-12-20/README.md) · [Scalar calculation](../papers/clock-control-2026-12-20/result.txt) · [Three-tick test](../papers/clock-control-2026-12-20/BALANCE.md) · [Path calculation](../papers/clock-control-2026-12-20/ticks.txt) · [Moving boundaries](../papers/clock-control-2026-12-20/FRONTS.md) · [Grouped streams](../papers/clock-control-2026-12-20/RESOLUTION.md) · [Quantum memory](../papers/clock-control-2026-12-20/MEMORY.md) · [Face tests](../papers/clock-control-2026-12-20/FACES.md) · [Neighbouring rooms](../papers/clock-control-2026-12-20/ROOMS.md) · [Waves](../papers/clock-control-2026-12-20/WAVES.md) · [Staggered order proof](../papers/clock-control-2026-12-20/ORDER.md) · [Sky comparison](../papers/clock-control-2026-12-20/DISPERSION.md) · [Reader](../papers/clock-control-2026-12-20/Reader.md) · [Three orders](../papers/clock-control-2026-12-20/Strip.md) · [Directions](../papers/clock-control-2026-12-20/ORIENTATION.md) · [Pulse](../papers/clock-control-2026-12-20/Pulse.md) · [Circuit](../papers/clock-control-2026-12-20/FreeCircuit.md) · [Four readings](../papers/clock-control-2026-12-20/Meter.md) · [Closed routes](../papers/clock-control-2026-12-20/Relay.md) · [Filtered rays](../papers/clock-control-2026-12-20/Ray.md) · [Moving array](../papers/clock-control-2026-12-20/Array.md) · [Quiet detectors](../papers/clock-control-2026-12-20/Quiet.md) · [Passive models](../papers/clock-control-2026-12-20/Passive.md) · [Ten readings](../papers/clock-control-2026-12-20/Witness.md) · [Quiet subspace](../papers/clock-control-2026-12-20/QuietSpace.md) · [Time filters](../papers/clock-control-2026-12-20/Curl.md) · [Two meters](../papers/clock-control-2026-12-20/Pair.md) · [Bounded probes](../papers/clock-control-2026-12-20/Soft.md) · [Clock](../papers/clock-control-2026-12-20/EchoClock.md) · [Pulse duration](../papers/clock-control-2026-12-20/Window.md) · [Silicon data](../papers/clock-control-2026-12-20/Observed.md) · [Record limit](../papers/clock-control-2026-12-20/ParityRead.md) · [Recoil](../papers/clock-control-2026-12-20/Recoil.md) · [Orientation](../papers/clock-control-2026-12-20/Polarize.md) · [Light](../papers/clock-control-2026-12-20/LightTest.md) · [Swept pulse](../papers/clock-control-2026-12-20/Sweep.md) · [Clock return](../papers/clock-control-2026-12-20/ReturnTest.md) · [Counting rule](../papers/clock-control-2026-12-20/LiveTest.md) · [Shared clock](../papers/clock-control-2026-12-20/SharedClock.md) · [Local signal](../papers/clock-control-2026-12-20/LocalSignal.md) · [Two delays](../papers/clock-control-2026-12-20/ClockInterval.md) · [Pressure and motion](../papers/clock-control-2026-12-20/MetricBody.md) · [Sealed receiver](../papers/clock-control-2026-12-20/Sealed.md) · [Readout](../papers/clock-control-2026-12-20/Reference.md) · [Conserved paths](../papers/clock-control-2026-12-20/Diamond.md) · [Exchange](../papers/clock-control-2026-12-20/MoversAgree.md) · [Four directions](../papers/clock-control-2026-12-20/FourWays.md) · [Lawful openings](../papers/clock-control-2026-12-20/LawPaths.md) · [Recoil](../papers/clock-control-2026-12-20/Reversal.md) · [Hidden mass](../papers/clock-control-2026-12-20/HiddenMass.md) · [Joint law](../papers/clock-control-2026-12-20/JointLaw.md) · [Source controls](../papers/clock-control-2026-12-20/MatterInput.md)",""])
+        top.extend(["Filter proof searches by **Clock and boundary tests** to isolate this `Balance` module. The [spherical mass model](../papers/records-2026-12-20/03-clocks/source/Balance.lean) uses the same namespace for six different results.",""])
+    if lib["id"]=="boundary":
+        top.extend(["[All 18 papers](../papers/inside-2026-12-20/README.md) · [Supplement index](../papers/inside-2026-12-20/PROOFS.md) · [Scope and compilation](../papers/inside-2026-12-20/18-boundary/README.md)",""])
     if lib["id"]=="from-inside":
         top.extend(["[The forest](../papers/from-inside-2026-12-17/THE_FOREST.md) · [Open questions](../papers/from-inside-2026-12-17/WHAT_IS_LEFT.md)",""])
     if lib["id"] in STANDALONE:

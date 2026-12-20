@@ -1,0 +1,59 @@
+\newpage
+\hd{9}{A rival that passes the easy tests}
+\subh{Preserve total mass and change internal work}
+Number a face by the cell immediately inside it, so $c_i=a_i+a_{i+1}$ with $a_{J+1}=0$. Put $P_i=A_i p_{*,i}$ and define a transfer $S_i=\eta P_i U_i U_{i+1}\dot R_i$ for $1\le i<J$, with $S_0=S_J=0$. Add the following terms to section 6,
+\[
+ \Delta\dot\Gamma_i=(S_i-S_{i-1})/c_i,\qquad
+ \Delta\dot M_i=(a_i S_i+a_{i+1} S_{i-1})/c_i .
+\]
+Indeed, summing shell increments up to face $i$ adds the full contributions $S_k-S_{k-1}$ for $k<i$ and the fraction $a_i/c_i$ at $i$. This yields the second formula and zero at the surface. To preserve the geometric constraint also add
+\[
+ \Delta\dot U_i=(\Gamma_i\Delta\dot\Gamma_i+\Delta\dot M_i/R_i)/U_i.
+\]
+Cancel $U_i$ algebraically before evaluation. Both $S_i$ and $S_{i-1}$ contain it. The resulting acceleration correction is quadratic in velocities. It leaves equilibrium and the entire linearization at rest unchanged. This is a constructed alternative to the local response, with no claim of relativistic covariance.
+
+\subh{A question to which the answers differ}
+At the label $3/4$ from $t=.4$ to $1.2$, measure pressure and area along the same material boundary. With $W=-\int Ap_*\,\mathrm dR$, use
+\[
+ \mathcal D=\frac{\widehat M(1.2)-\widehat M(.4)}{W}-1 .
+\]
+The local law predicts zero. Choose $\eta=300$ as a stress test in the rival. This number has no empirical calibration. With 256 shells, $W=.0001081805$ and the actual mass change is $.0001042872$ for the rival. The following entries are percentages of work.
+
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrr@{}}\toprule
+$J$ & Local, echoes & Rival, echoes & Rival, direct mass\\\midrule
+64 & $+.001328$ & $-3.26784$ & $-3.53367$\\
+128 & $+.000057$ & $-3.55819$ & $-3.57635$\\
+256 & $+.0000035$ & $-3.59771$ & $-3.59890$\\\bottomrule
+\end{tabular*}
+\end{center}
+The next page explains why the small differences need finer measurements. Both simulated histories conserve total mass, maintain the shell identities and pass the final geometric check. Only one follows the local work law.
+
+\proofs{star\_motion.py implements the factored correction. discriminate.py stores all three labels, both pulse distances and four grids in probes.csv and work\_test.csv. The comparison is exploratory.}
+
+\newpage
+\hd{9a}{What does a bounded observer need?}
+\subh{A small difference between large numbers}
+An accurate enclosed mass can still give a poor estimate of its change. At 64 shells a single pulse distance gives the rival residual $-0.61\%$ versus a direct $-3.53\%$. To reduce this bias, measure at one and two label spacings. Form the extrapolated mass $(4\widehat M_H-\widehat M_{2H})/3$ at each epoch. This cancels a common leading quadratic error in distance when such a smooth expansion holds.
+
+For this harder test we also upgrade the ray calculation to a fourth-order interior derivative for $R'$, cubic interpolation in space and time, and Simpson integration of the observer clock on each time interval. Work is integrated from pressure and areal radius samples by the trapezoid rule. The previous page reports the combined result. Grid refinement tests its bias empirically.
+
+\subh{A finite readout budget}
+Take the two nominal 256-shell histories at the $3/4$ label. Give each reported area a range of $[0,16]$ and each elapsed time $[0,1]$. At depth $b$ allow independent errors of half a bin, range divided by $2^{b+1}$. Separately allow $0.5\%$ error in integrated work. Propagate the endpoints through the square roots, two directional differences, product, extrapolation and ratio. These are numerical error envelopes, expressed in per cent.
+
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rccc@{}}\toprule
+Bits per reading & Local $\mathcal D$ & Rival $\mathcal D$ & Disjoint\\\midrule
+24 & $[-10.033,10.134]$ & $[-15.783,8.710]$ & No\\
+27 & $[-1.690,1.706]$ & $[-5.540,-1.635]$ & No\\
+28 & $[-1.094,1.105]$ & $[-4.809,-2.374]$ & Yes\\
+32 & $[-.535,.540]$ & $[-4.123,-3.067]$ & Yes\\\bottomrule
+\end{tabular*}
+\end{center}
+
+\subh{A cheaper question}
+If both histories and the time and label are known in advance, the late areas alone differ by $.03085314$. The two area bands separate at 10 bits, since $16/2^{10}<.03085314<16/2^9$. This identifies the better match to those two specific records. It cannot establish that work balances at the boundary.
+
+\warn{Scope.} These thresholds describe chosen instruments, data and estimators. They are neither a universal memory bound nor a minimum over all possible measurements. Unknown starting conditions, pressure biases and propagation errors could change them.
+
+\proofs{precision.py uses nominal synthetic records and floating-point interval endpoints without directed rounding. The bands exclude numerical discretization bias. Input ranges and results appear in precision.csv and probes.csv.}

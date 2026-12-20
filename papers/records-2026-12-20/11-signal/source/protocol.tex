@@ -1,0 +1,72 @@
+\newpage
+\hd{04}{Make a prediction before the third run}
+Label the three stations 1, 2 and 3 in order of increasing drift. The files number them from zero. Let $D$ and $Q$ be the pulse spacing factors of stations 2 and 3 relative to the first. Use only the two mixed ratios $R_1,R_2$ in the fit. From the two equations $R_1(1-x)=1-Dy$ and $R_2(1-Dx)=1-y$, put $H=D^2R_2-R_1$. Then
+\[
+ x=\frac{D(R_2-1)-(R_1-1)}{H},\qquad
+ y=\frac{D R_2-R_1-(D-1)R_1R_2}{H}.
+\]
+Admissible data give $H>0$ and $0\le x,y<1/D$. Freeze these values before opening the third set of mixed-route times. Predict
+\[
+                  \boxed{R_3=\frac{1-Dy/Q}{1-Qx}} .
+\]
+This requires $Qx<1$. If the proposed third platform would outrun the protected outward channel, that particular race cannot finish. One must record such failures.
+
+\subh{An upper bound from approximate equality}
+Suppose the measured upper bound for $R_2/R_1$ is $S\ge1$ and the echo factor has certified lower bound $D_0>1$. Each factor in Section 3 is at most $S$. Solving separately gives the sharp individual bounds
+\[
+                      x,\ y\ \le\ \frac{S-1}{D_0 S-1}.
+\]
+Only one gap needs to be nonzero to attain the corresponding bound. A measured upper limit below one contradicts the stated ordering or another premise. Nearly equal drifts make the fit ill-conditioned.
+
+\subh{What the timing tool checks}
+Each duration in the example has a hard error limit of $0.0004$ clock units. Each long-minus-short difference therefore has error at most $0.0008$. The supplied analysis uses rational intervals on the decimal inputs and propagates them conservatively. It takes the echo factors as calibrated inputs. Real uncertainty in those factors must be included before applying its numerical forecasts. Interval overlap is a consistency check. It cannot by itself validate a physical model.
+
+\newpage
+\hd{05}{Try to fool the clock}
+We simulated the actual meetings of the two endpoints and messages, with drifts $0$, $0.30$ and $0.52$ in a common chart. Clocks and baseline changes differ between labs. Each route has a fixed conversion delay and bounded timing error. The analysis then reads only durations and pulse spacing factors.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Case & Predicted $R_3$ & Observed $R_3$ & Interpretation\\
+\midrule
+Equal speeds & 1.00005 & 1.00000 & No gap resolved\\
+Record speed 0.8 & 1.48868 & 1.48871 & Gap resolved\\
+Outward gap only & 1.54268 & 1.54286 & Gap resolved\\
+Unequal left and right & 1.46942 & 1.46937 & Gap resolved\\
+Record speed 0.9995 & 1.00083 & 1.00072 & Gap resolved\\
+Delay on two routes & 1.14648 & 1.03317 & Forecast fails\\
+Delay on one route & 1.14637 & 1.03316 & Route sum fails\\
+Local launch rule & 1.00004 & 1.00000 & Scaling fails\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first five cases obey the assumptions. In the first, $x$ and $y$ are bounded by $0.000214$. In 2,048 additional noiseless random cases the largest absolute error over the two fitted losses and the withheld ratio was below $3\times10^{-14}$. This checks the formulas and implementation within their model.
+
+\subh{A fault that passes the route sum}
+Add $0.12$ clock units per unit length to each outward protected trip at the two moving stations. Both $PF$ and $PP$ change, so the four-time sum still agrees. The predicted interval for the third ratio is approximately $[1.1459,1.1471]$. The measured interval lies inside $[1.0331,1.0333]$. These do not overlap.
+
+\subh{A fault that passes the mixed race}
+Take $c=d=1$. At each drift select carriers with $a=(0.8+v)/(1+0.8v)$ and $b=(0.8-v)/(1-0.8v)$. Then $U=V=1/9$ and $R=1$ everywhere, despite both records being slower. The pure-pulse scaling check fails. Each lab used its own launch prescription. The theorem requires the same globally available limiting channels. An arbitrary courier and a pulse are not sufficient.
+
+\newpage
+\hd{06}{One extra tick at a time}
+Here is an alternative that never requires timing a fastest protected courier. Let a laboratory emit two fast pulses $N$ ticks apart. The next protected laboratory reflects them. Suppose the first lab can certify at least $N+1$ ticks between returns. A fixed finite counter and one yes-or-no answer suffice in the ideal timing model. With finite accuracy require a strictly positive certified margin.
+
+\hi{Repeatability premise.} From one starting velocity $v_0$ and with the same $N$, for every finite length there exists a physically admitted sequence of protected laboratories passing the test at every link. Distinct lengths can use distinct sequences.
+
+The echo factors telescope. After $n$ links,
+\[
+ z(v_n)=z(v_0)\prod_{j=1}^n D_j\ \ge\
+              z(v_0)(1+1/N)^n,\qquad
+           c-v_n=\frac{c+d}{1+z(v_n)} .
+\]
+Thus the supremum of protected velocities along this line is $c$. No single infinite experiment is needed in the implication. It suffices that the attainable products are unbounded. A sequence of ever smaller increases whose product stays bounded fails that test.
+
+\includegraphics[width=\linewidth]{chain}
+\capn{For $c=d=1$ and $v_0=0$, successive doublings require speeds $1/3$, $3/5$, $7/9$, $15/17$ and $31/33$. If protection ends at 0.8, the fourth doubling is impossible for a protected laboratory. Dashed steps show what further success would require.}
+
+\subh{Predict the failure with one clock}
+If the first race measures a positive outward loss $U_0$, every further platform that can finish the race must satisfy $U_0\prod D_j<1$. For $U_0=1/9$ the maximum product is strictly below 9 for completed races. The fourth doubling would require 16. This prediction says where the assumptions must fail together. Missing equipment, a changed signal or loss of protection can each stop the sequence.
+
+\capn{The existence of arbitrarily long successful chains is an extra principle. A bounded record can store a link result even in a world where the next link is impossible.}

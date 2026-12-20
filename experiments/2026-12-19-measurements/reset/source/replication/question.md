@@ -1,0 +1,9 @@
+# Twelve-count check on the independent export format
+
+19 December 2026. This is an exploratory follow-up after observing the Kingston IQ controls and the published register margins for the 33 completed space_memory pairs. The paired counts in the delay controls are unknown here. These records share device and qubits with the IQ analysis. Agreement could arise from ordinary readout errors or circuit order.
+
+Use only measurement_raw/space_memory/20261107T050740Z from the archived release. Exactly 33 completed B jobs contribute. Use the control circuit with nominal u=0 or u=1 at programmed extra delays 0 or 20 microseconds. For qubits 48, 49 and 50 request the count c of same-qubit, same-shot c1=c2=1 for each of the 12 strata. Do not match shot indices across jobs. Compare each returned count to the sum of job-specific lower and upper bounds. Keep the trial and first-read denominators fixed. Do not merge this experiment with the two IQ campaigns.
+
+Primary descriptive prediction at zero added delay is that among first reads of one, the second read is more often one after preparation u=0 than after u=1. Compute the difference of c / first_ones between u=0 and u=1 within each qubit. Use the arithmetic mean of those three differences as a single summary. A zero or negative mean misses the directional prediction. Report each qubit even if the mean is positive. Repeat at 20 microseconds as a secondary description and report the difference between these two means with no assumed sign. A reversal or attenuation can have several explanations. The 12 totals alone cannot estimate across-job variability, prove a mechanism or supply a population significance test. If any aggregate is missing or violates the bounds, flag it and withhold the complete comparison.
+
+This is about forecasting a readout within one circuit. The author's across-job null finding concerns a different question. Do not launch or request any new jobs.

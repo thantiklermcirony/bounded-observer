@@ -1,0 +1,76 @@
+\newpage
+\hd{08}{A particle can test the missing assumption}
+There is a second route that needs no bound on the information that predicts future clock tests. At fixed initial momentum $Q$ let the parent energy be $E_*=F(Q)$, with $F$ the highest signed frequency in a chosen source block. A channel with daughter labels $p,p'$ has total final energy
+\[
+ G(p,p')=F(Q-p+p')+\lambda_+(p)-\lambda_-(p').
+\]
+The top source stays positive. Include a copy of the continuum for each allowed pair of bands. In this section take them all. Their energies are Lipschitz by the variational bound on ordered eigenvalues. Add one discrete parent state $e$ and give the probe the operator
+\[
+ {\cal H}_h=
+ \begin{pmatrix} E_*&h\langle g|\\ h|g\rangle&G\end{pmatrix},
+ \qquad
+ R_T=\frac{2}{T}\int_0^T(1-t/T)
+      |\langle e,e^{-it{\cal H}_h}e\rangle|^2\,dt .
+\]
+Here $G$ acts by multiplication on the direct sum of $L^2$ spaces. The continuous square-integrable coupling $g$ is nowhere zero on each channel, for example a Gaussian. This is a specified Friedrichs--Lee type experiment [3]. The off-diagonal term is bounded. It does not follow that a local interaction implements this probe.
+
+\subh{Theorem 4}
+If $G\ge E_*$ everywhere then \hi{$R_T\ge 1/4$ for every $T>0$ and coupling $h\ge0$}. If $G<E_*$ somewhere then for small positive $h$ there are finite times giving $R_T<1/4$. In fixed dimensionless units $T=h^{-3}$ gives $R_T\to0$ in the second case.
+
+\subh{Why this particular average}
+Write $\mu$ for the spectral probability measure of the parent and $\operatorname{sinc}(s)=\sin(s)/s$, with value 1 at zero. Integrating the two spectral factors with the triangular weight gives
+\[
+ R_T=\iint \operatorname{sinc}^2\big(T(x-y)/2\big)\,d\mu(x)d\mu(y).
+\]
+Every atom of weight $w$ contributes $w^2$. Operationally the time is sampled with the displayed density and one asks whether the original state returned.
+
+\newpage
+\hd{09}{Proof of the quarter bound}
+\subh{When the final states cost at least as much}
+For $h>0$ the parent acquires an eigenvalue $E_*-\delta$ below the continuum. Elimination of the continuum component gives
+\[
+ \delta=h^2\int\frac{|g|^2}{G-E_*+\delta},\qquad
+ w^{-1}=1+h^2\int\frac{|g|^2}{(G-E_*+\delta)^2}.
+\]
+The integrals include all channels. The right side of the first identity decreases continuously from a positive or infinite limit to zero. Its positive root is unique. The second integral times $h^2$ is at most $\delta/\delta=1$ by the first equation. Hence $w\ge1/2$. Section 8 proves the bound, also immediate for $h=0$.
+
+\subh{When some final state costs less}
+On the same channel $G>E_*$ at $p=p'$ by the gap. Join a low point to a high point. By continuity a compact cylinder about this segment has end faces below $E_*-2\Delta$ and above $E_*+2\Delta$ for some $\Delta>0$. Write $A$ for its transverse volume, $L$ for a positive longitudinal Lipschitz bound and $b_0>0$ for a lower bound on $|g|^2$ there.
+
+For $|x-E_*|\le\Delta$ and $0<y\le\Delta$, every slice along the segment spends length at least $2y/L$ in $|G-x|\le y$. Hence $\Im\int |g|^2/(G-x-iy)\ge c_0=b_0A/L$. Eliminating the continuum once more,
+\[
+ m(z)=\int\frac{d\mu(s)}{s-z}
+ =\left[E_*-z-h^2\int\frac{|g|^2}{G-z}\right]^{-1}.
+\]
+Thus $\Im m(x+iy)\le1/(h^2c_0)$. For $T\ge2/\Delta$, use $\operatorname{sinc}^2 s\le 2/(1+s^2)$ in the inner integral of Section 8. Inside the interval it gives $(4/T)\Im m(x+2i/T)$. Outside, bound that integral by 1 and use $\int(x-E_*)^2d\mu=h^2\|g\|^2$. Consequently
+\[
+ \boxed{\ R_T\le \frac{4}{Th^2c_0}+\frac{h^2\|g\|^2}{\Delta^2}\ } .
+\]
+This proves the open-channel claim. The constants depend on the parent momentum. A nonzero coupling on the crossing is essential.
+
+\newpage
+\hd{10}{A short watch can be misleading}
+Take one parent site of energy zero coupled by $h$ to a semi-infinite chain. Each other site has diagonal energy $b$ and the internal nearest-neighbour hopping is one. The sine transform on sites $j\ge1$, with functions $\sqrt{2/\pi}\sin(jk)$, gives $G=b+2\cos k$ and $g=\sqrt{2/\pi}\sin k$ for $0<k<\pi$. The parent energy lies inside this band for $b=0$ and below it for $b=3$.
+
+\includegraphics[width=\linewidth]{window}
+\capn{The return score against duration $T$. The horizontal line is one quarter. From top to bottom at the right of each plot the coupling is $0.1$, $0.5$ and $1$. Points come from diagonalization. Segments guide the eye.}
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+At $T=32$ & $h=0.1$ & $h=0.25$ & $h=0.5$ & $h=1$\\
+\midrule
+Open & 0.82418 & 0.39275 & 0.13372 & 0.05208\\
+Closed & 0.99661 & 0.97951 & 0.92661 & 0.79086\\
+\bottomrule
+\end{tabular}
+\end{center}
+An open channel passes the quarter test at weak coupling over this short interval. A score below one quarter falsifies the closed-channel model. A high score over a finite interval does not certify closure.
+
+\subh{How well does the finite chain represent the infinite one?}
+The simulation retains 256 sites including the parent. A path to the first omitted site and back needs 512 steps. The parent moments therefore agree through degree 511. The operator norm is at most 5 by the absolute row sums. Taylor remainders for the two amplitudes bound the error in the averaged probability by $4(5T)^{512}/512!$, below $4\cdot10^{-38}$ through $T=32$. This bounds truncation alone. Floating point errors are larger.
+
+\subh{A finite rejection rule}
+For $n$ independent, unbiased trials of the stated test the variance of the return fraction is at most $1/(4n)$. Under closure the chance of a fraction at most $0.15$ is at most $25/n$ by Chebyshev's inequality. This is one percent at 2,500 trials for one prespecified test.
+
+

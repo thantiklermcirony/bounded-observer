@@ -1,0 +1,101 @@
+\newpage
+\hd{5}{From inside a region to every link}
+\subh{An echo requiring several preparations}
+Write $P_S$ for the projection onto a set of sites $S$. Prepare each site in $S$ separately. For each launch, measure the probability of remaining somewhere in $S$ at time $t$. Sum the missing probabilities. The result is
+\[
+ L_S(t)=\|(I-P_S)e^{-itH}P_S\|_F^2,\qquad
+ c(S)=\tfrac12 L_S''(0)=\sum_{i\in S,\ j\notin S}|H_{ji}|^2 .
+\]
+The first equality just sums squared transition amplitudes. For the second, the constant term of the block vanishes and its linear term is $-it(I-P_S)HP_S$. Coherent addition of the \emph{inputs} would be a different experiment. No observation of an exterior site is required. Access to each launch site and the membership test is required.
+
+\subh{Three readings recover a bond}
+Set $w_{ij}=|H_{ji}|^2$. For distinct labelled sites, symmetry gives
+\[
+  w_{ij}=\big[c(\{i\})+c(\{j\})-c(\{i,j\})\big]/2 .
+\]
+Terms to other sites cancel in the subtraction. Thus agreement of two symmetric cut models on all singletons and pairs forces agreement on \emph{all} cuts. Errors bounded by $a$ for each singleton and $b$ for each pair cost at most $a+b/2$ per inferred bond. This requires access to the named pairs, including disconnected pairs. The test loses diagonal entries and phases.
+
+\subh{What has to agree for the two rulers to coincide}
+If each present bond has unit modulus, $c(S)$ counts crossing bonds. Even when strengths vary, exact support can be counted after reconstruction, subject to a detection threshold with noisy data. If information is additive across bonds with symmetric contributions $u_{ij}$, then information equals $\lambda c(S)$ for every cut precisely when $u_{ij}=\lambda w_{ij}$ off the diagonal. A single counterexample bond falsifies this version.
+
+There is an analogous check for changing probabilities of sectors. Let $s_i$ be log rank, $t_i$ any echo reading. Equality $\sum v_i s_i=\lambda\sum v_i t_i$ for every zero-sum change $v$ is equivalent to $s_i=b+\lambda t_i$. Take changes supported on two sectors to see necessity. A restricted family of changes may hide disagreements.
+
+\proofs{Lean \quad Cut.lean checks the three-reading identity, rigidity and stability. Echo.calibration\_iff checks the sector criterion. The short-time expansion is on paper. echo\_checks.py verifies 32,768 labelled graph and cut combinations.}
+
+\newpage
+\hd{6}{One graph supplies distance and area}
+\subh{What goes into the construction}
+Work in a smooth three-dimensional Riemannian region, near a point away from its boundary and cut locus. Use a compact regular patch large enough to contain every short path considered. Assume partitions into cells of equal proper volume $v$ and diameter at most $h$, one marked site per cell. Join two sites if geodesic distance is at most $r$. In fixed length units, take $r\to0$ and $h=o(r^2)$. Supply the scales $r,v$. The graph can be read by the previous test. The metric is supplied to generate the graphs. Its distances and areas are then withheld from the reconstruction.
+
+\subh{Recovering sub-hop distance}
+For an adjacent pair at distance $d$, multiply its closed-neighborhood overlap count by $v$. Invert the Euclidean intersection volume, clipping to the range for $0\le d\le r$,
+\[
+  F_r(d)=\frac{4\pi r^3}{3}-\pi r^2 d+\frac{\pi d^3}{12}.
+\]
+In normal coordinates, the metric differs from flat by $O(r^2)$ over this neighborhood. This changes the volume by $O(r^5)$, including radial boundary errors $O(r^3)$. Replacing balls by cells adds $O(r^2 h)$ from the boundary layers. Since $|F_r'|\ge3\pi r^2/4$, the fitted length differs by $O(r^3+h)$ uniformly. This use of Euclidean geometry is a local approximation with an error estimate.
+
+Among paths from the root with the fewest hops $m$, minimize total fitted length. For true distance $d_0$ within a fixed small patch, snapping a geodesic to cells gives $m=O(1/r)$. Every such path has true length at least $d_0$. If $d_0\le m(r-2h)$, snap $m$ equal segments to obtain length at most $d_0+2mh$. Otherwise every $m$-hop path has length at most $mr<d_0+2mh$. Thus the returned estimate has uniform error
+\[
+  O\big(m(r^3+h)\big)=O(r^2+h/r)=o(r).
+\]
+One may restrict candidates to hop distance at most $\lceil 2\ell/r\rceil+2$ for a sufficiently small target ball of nominal radius $\ell$. This includes its neighborhood for fine meshes.
+
+\subh{Holding the volume fixed}
+Take the $K$ closest fitted sites with $K$ the nearest integer to $V/v$, resolving ties in advance. The cell union differs from the true ball of volume $V$ only within a layer of thickness $O_\ell(r^2+h/r+h)$. Indeed, sublevel sets of estimated distance are bracketed by true balls with that radius uncertainty. The derivative of volume in radius stays positive near the target sphere, and rounding changes volume by at most $v/2$.
+
+\proofs{Paper proof. Related use of common neighbors for \href{https://arxiv.org/abs/2107.14323}{random geometric graph reconstruction}. Hop length is a graph statistic. Continuous-time quantum walks can have immediate tails.}
+
+\newpage
+\hd{7}{The coefficient of curvature}
+\subh{A cut converges to a surface}
+Let $b$ count the links crossing the selected $K$ sites. Put $a_r=4v^2/(\pi r^4)$. For a smooth target ball $B$, consider the one-direction crossing integral
+\[
+ I_r=\int_B\int_{B^c}{\bf 1}_{d(x,y)\le r}\dd V_y\dd V_x .
+\]
+In boundary normal coordinates, flatten the boundary and rescale interpoint displacements by $r$. Per unit area the leading term is $\int_{|z|\le r,\,z_3>0}z_3\dd^3z=\pi r^4/4$. The depth is $O(r)$, and the Jacobians and the rescaled boundary incur $O(r)$ errors by smoothness. Thus $I_r=(\pi r^4/4)[A(\partial B)+O_\ell(r)]$.
+
+Replacing $B$ by the selected cells changes this by at most twice the volume of their symmetric difference times $O(r^3)$. Replacing distances by those between sites incurs a further $O_\ell(r^3h)$, since only points within $O(r)$ of the boundary contribute and each partner lies in a shell of thickness $O(h)$. It follows that
+\[
+ \boxed{\ a_r b=A(\partial B)+O_\ell(r+h/r^2)\ } .
+\]
+The two distance and cut estimates now use the \emph{same adjacency}. A fixed nearest-neighbor cubic lattice in the continuum limit would violate the mesh assumption.
+
+\subh{Where the Einstein tensor appears}
+Take $V=4\pi\ell^3/3$. In normal coordinates the volume density is $1-\mathrm{Ric}_{ij}x^ix^j/6+O(|x|^3)$. Angular averaging gives
+\[
+ V(R)=\tfrac{4\pi}{3}R^3(1-S R^2/30+O(R^3)),\qquad A(R)=V'(R),
+\]
+where $S$ is the spatial scalar curvature at the center. Holding volume fixed gives $R=\ell(1+S\ell^2/90+O(\ell^3))$ and $A_V=4\pi\ell^2-(2\pi/15)S\ell^4+O(\ell^5)$.
+
+In a supplied spacetime of signature $(-+++)$, exponentiate the spatial plane normal to unit timelike $u$ at the event. Its extrinsic curvature vanishes there, so the Gauss identity gives $S=2G(u,u)$. Hence
+\[
+ A_V=4\pi\ell^2-\frac{4\pi}{15}\ell^4 G(u,u)+O(\ell^5).
+\]
+\warn{This is a geometric identity.} No energy or dynamical field equation entered.
+
+\proofs{Compare \href{https://arxiv.org/abs/1403.6355}{graph total variation}, \href{https://arxiv.org/abs/2004.09304}{graph perimeter limits on manifolds}, and \href{https://arxiv.org/pdf/1505.04753\#page=2}{Jacobson, equations 3--5}. The deterministic error estimates above are paper arguments.}
+
+\newpage
+\hd{8}{A common preparation for changing cuts}
+For projective outcomes of ranks $w_i$ in a room of dimension $W_0$, write $q_i=w_i/W_0$ at rest, $p_i(\epsilon)=\tr(B^\dagger E_iB)/\tr(B^\dagger B)$, and
+\[
+ D=\sum p_i\log w_i,\quad R=\sum p_i(-\log q_i),\qquad D+R=\log W_0 .
+\]
+Here $D$ is mean log rank and $R$ is the project's clock. The cancellation holds because ranks are fixed during the preparation.
+
+\subh{Two geometries in one finite register}
+Sample smooth geometries at deformation parameters $+\delta$ and $-\delta$ with common $v,r,K$. Use a sheet label and pad the graphs to the same $n$ sites and $J$ outgoing slots per site. Each slot holds a bit and a flag uniform on $q$ values, with $k$ values active. Unused slots are local dummies. A probe can use the adjacency controlled by the sheet label. A fixed extra probe factor contributes only a constant to log rank.
+
+Report the sheet and all interior flags. Read interior bits except active slots pointing out of the ball. Leave outside slots unread. Each reported outcome has rank $(2q)^{J(n-K)}2^{b_{\rm active}}$. The conditional mean log rank on sheet $\pm$ is therefore a common baseline plus $f b_\pm\log 2$, with $f=k/q$. The crossing is counted once, from its inside endpoint. This is a designed readout rule.
+
+\subh{One filter for every cut}
+Each sheet has dimension $M=(2q)^{nJ}$. With an extra passive block of dimension $2M$, use the filter $B=\mathrm{diag}(e^{\epsilon/\delta}I_M,e^{-\epsilon/\delta}I_M,I_{2M})$. If the sheets together have $m$ outcomes, partition the passive block into $2M+1-m$ nonempty outcomes. This keeps the total outcome count fixed. Its derivative contribution vanishes. The active probabilities start at $1/4$ with derivatives $\pm1/(2\delta)$. Thus
+\[
+ D'(0)=f\log 2\,\frac{b_+-b_-}{2\delta}.
+\]
+This also works for any fixed finite menu of spatial samples stored in separate registers under a shared sign. Unused registers contribute constants. No consistent spacetime dynamics across that menu has been established.
+
+\subh{Price of a finite limit}
+A full bit per crossing gives a divergent density $\log 2/a_r$. Choose rational $f$ with $f\log 2/a_r\to\eta>0$ instead. Then $D'(0)\to\eta\,\partial A_V$ by first refining the graph at fixed $\ell,\delta$, then taking $\delta\to0$. This assumption fixes a density by hand. The exterior baseline can diverge. The state tangent has trace norm $1/\delta$, so this is a limit of response coefficients, never an exchange of differentiation and limits.
+
+\proofs{Based on \proj{from-inside-2026-12-17/formal/FromInside/FromTheLaw.lean}{FromTheLaw.lean, Edges and TwoRulersAgree}. The finite construction implements the rank accounting. It is not a formal instance of the full spacetime structure.}

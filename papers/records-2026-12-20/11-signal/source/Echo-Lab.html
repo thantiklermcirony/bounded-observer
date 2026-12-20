@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The return race · The Bounded Observer</title>
+<style>
+:root{--ink:#132f3d;--teal:#00685f;--rust:#a6471f;--soft:#536a74;--line:#d6e2e3;--lt:#ecf6f3;--lr:#fdf2eb}
+*{box-sizing:border-box}
+body{margin:0;background:#fbfdfc;color:var(--ink);font:16px/1.48 "Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1172px,93%);margin:0 auto;padding:25px 0 40px}
+header,.row,.actions,.charthead,.timeline,.routing,.options{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:0 0 15px;border-bottom:1px solid var(--line)}
+.brand,.kicker{font-size:11.5px;font-weight:750;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
+.brand{display:flex;align-items:center;gap:11px}
+.brand svg{width:34px;height:22px}
+small,.hint,.caption{font-size:13px;color:var(--soft)}
+h1,h2,h3,p{margin:0}
+h1{font:normal clamp(40px,5vw,62px)/1.08 Georgia,serif;letter-spacing:-.035em;margin:25px 0 9px}
+.intro{max-width:875px;color:#334f5d;font-size:17.5px;line-height:1.5}
+.stage{display:grid;grid-template-columns:minmax(260px,.7fr) minmax(0,1.75fr);gap:19px;margin:24px 0 19px}
+.panel{border:1px solid var(--line);background:white;box-shadow:0 3px 14px #143b4205;border-radius:17px;padding:23px;min-width:0}
+button,input,select{font:inherit;accent-color:var(--teal)}
+button{font-size:13px;font-weight:650;border:1px solid #cbdadb;border-radius:8px;padding:8px 13px;color:var(--ink);background:#fff;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #db985e;outline-offset:3px}
+button:hover{background:#e9f4f1;border-color:#78aaa1}
+button.solid{color:white;background:var(--teal);border-color:var(--teal)}
+button.solid:hover{background:#005750}
+h2{font-size:19px;line-height:1.25;letter-spacing:-.02em}
+.control{margin:18px 0}
+.control label{font-size:15px;font-weight:650}
+.reading{font-weight:700;font-size:23px;font-variant-numeric:tabular-nums;color:var(--teal);letter-spacing:-.03em}
+.control input[type=range]{width:100%;margin:7px 0 0;height:21px;cursor:pointer}
+.ticks{display:flex;align-items:center;justify-content:space-between;color:var(--soft);font-size:12px}
+.actions{margin:12px 0 20px;gap:7px}
+.actions button{flex:1;padding-inline:5px}
+.divider{border-top:1px solid var(--line)}
+.check{display:flex;align-items:center;font-size:14px;gap:8px;cursor:pointer;font-weight:600;margin-top:12px}
+.check input{margin:0;width:17px;height:17px}
+.asidefoot{margin-top:22px;border-left:2px solid #8ab8b1;padding:1px 0 1px 12px;color:#425e66;font-size:14px}
+.charthead{flex-wrap:wrap}
+.options{display:inline-flex;gap:0;border-radius:9px;background:#eff4f5;padding:3px}
+.options button{font-size:12.5px;padding:6px 10px;border:0;background:transparent;color:#415d66}
+.options button[aria-pressed=true]{background:white;color:var(--ink);box-shadow:0 1px 4px #17384725}
+.caption{margin:9px 0 0;min-height:20px}
+#plot{width:100%;height:auto;display:block;margin:12px 0 0;overflow:visible;min-width:0}
+#plot text{font-family:"Segoe UI",system-ui,sans-serif;fill:var(--soft);font-variant-numeric:tabular-nums}
+#plot .rail{font-weight:750;fill:var(--ink)}
+.timeline{gap:14px;margin:0 0 14px}
+.timeline button{min-width:99px}
+.timeline input{min-width:32px;flex:1;cursor:pointer}
+#now{min-width:76px;text-align:right;font-size:13px;color:var(--soft)}
+.routing{gap:12px;align-items:stretch}
+.route{flex:1;border-radius:11px;padding:13px 16px;color:var(--teal);background:var(--lt);min-width:0}
+.route.rust{color:var(--rust);background:var(--lr)}
+.route h3{font-size:14px;font-weight:700}
+.swatch{display:inline-block;width:21px;margin-right:8px;vertical-align:middle;border-top:3px solid currentColor}
+.rust .swatch{border-top-style:dashed}
+.route b{display:block;font-size:26px;letter-spacing:-.025em}
+.route span.tag{font-size:12px;font-weight:650}
+.route .row{flex-wrap:wrap;gap:0 8px;margin:2px 0}
+.route small{display:block;font-size:12.5px;color:inherit}
+.verdict{background:var(--ink);border-radius:16px;padding:21px 26px;color:white;display:grid;grid-template-columns:1.45fr 1fr;gap:35px;align-items:center}
+.verdict .kicker{color:#acdad4}
+#winner{font:normal clamp(23px,2.6vw,31px)/1.18 Georgia,serif;letter-spacing:-.02em;margin:6px 0}
+#why{font-size:14px;color:#dbe8eb}
+.ratios{border-left:1px solid #ffffff36;padding-left:25px;display:grid;gap:6px}
+.ratios .row{font-size:14px;line-height:1.35;color:#dcf0ee}
+.ratios strong{color:white;font-size:17px}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:45px;padding:27px 4px 18px}
+.notes h3,summary{font-size:16px;font-weight:700}
+.notes p,details p{color:#425e66;font-size:14.5px;margin-top:6px}
+details{border-top:1px solid var(--line);padding:16px 4px}
+summary{cursor:pointer;color:var(--teal)}
+.math{font:17px/1.55 Georgia,serif;color:var(--ink);overflow-wrap:anywhere}
+footer{font-size:13px;color:var(--soft);padding:12px 4px 0}
+@media (max-width:940px){
+ .panel{padding:17px}.stage{gap:12px}.routing{gap:8px}.route{padding:11px}.route h3{font-size:13px}
+}
+@media (max-width:805px){
+ main{width:min(96%,684px);padding:17px 7px 30px}
+ .stage,.verdict,.notes{grid-template-columns:1fr}
+ .controls{display:grid;grid-template-columns:1fr 1fr;gap:8px 21px}
+ .controls>.row,.asidefoot{grid-column:1/-1}.asidefoot{margin:0}
+ .actions{margin-bottom:8px}.control{margin:0}.divider{border:0}
+ .verdict{gap:17px;padding:20px}.ratios{border:0;border-top:1px solid #ffffff36;padding:12px 0 0}
+ .notes{gap:20px}.charthead{gap:9px}.intro{font-size:16px}
+}
+@media (max-width:530px){
+ .brand,.kicker{font-size:10px}.brand{gap:6px}.brand svg{width:26px}header small{font-size:11px}
+ .stage{margin:17px 0 12px}.controls{display:block}.control{margin:11px 0}.divider{border-top:1px solid var(--line)}
+ .asidefoot{margin-top:15px;font-size:13px}.panel{padding:15px}h1{margin-top:17px}
+ .route h3{font-size:12px}.route b{font-size:23px}.route small{font-size:11.5px}
+ .route span.tag{display:block;width:100%}.swatch{display:block;margin:2px 0 5px}
+ .caption{font-size:12.5px}.timeline{gap:6px}.timeline button{min-width:86px;font-size:12px;padding:8px}
+ #now{min-width:66px;font-size:12px}.verdict{padding:17px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+@media print{body{background:white}main{width:100%}.timeline,.actions,.options,button{display:none}.panel,.verdict{break-inside:avoid}*{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><svg viewBox="0 0 34 22" aria-hidden="true"><path d="M1 19 L12 3 L33 19" fill="none" stroke="#00685f" stroke-width="2.4"/><path d="M1 19 L22 3 L33 19" fill="none" stroke="#a6471f" stroke-width="2.4" stroke-dasharray="4 2"/></svg>The Bounded Observer</div>
+<small>Interactive model &nbsp; / &nbsp; 01</small>
+</header>
+<h1>The return race</h1>
+<p class="intro">Two signals leave the same clock at A. One goes out on a protected carrier and comes back on a fast one. The other does the reverse. At B they switch carriers immediately. Which signal gets home first?</p>
+<div class="stage">
+<section class="panel controls" aria-label="Race settings">
+<div class="row"><h2>Set the race</h2><button id="reset">Reset</button></div>
+<div class="control">
+<div class="row"><label for="v">Lab velocity</label><output class="reading" id="vnum" for="v"></output></div>
+<input id="v" type="range" min="-70" max="70" step="1" value="30">
+<div class="ticks"><span>−0.70</span><span>At rest</span><span>+0.70</span></div>
+<div class="actions"><button id="rest">Stop the lab</button><button id="reverse">Reverse drift</button></div>
+</div>
+<div class="divider">
+<div class="control">
+<div class="row"><label for="a">Protected speed</label><output class="reading" id="anum" for="a"></output></div>
+<input id="a" type="range" min="75" max="100" step="1" value="80">
+<div class="ticks"><span>0.75</span><span>1.00</span></div>
+<label class="check" for="equal"><input id="equal" type="checkbox">Use equal speeds</label>
+</div>
+<div class="row hint"><span>Fast speed</span><strong>1.00</strong></div>
+<div class="row hint"><span>Distance from A to B</span><strong>1.00</strong></div>
+</div>
+<p class="asidefoot">Both ends move together. Positive velocity means the lab moves from A towards B in the outside frame.</p>
+</section>
+<section class="panel" aria-label="Signal paths and arrival times">
+<div class="charthead">
+<h2>Follow both signals</h2>
+<div class="options" role="group" aria-label="Plot coordinates">
+<button id="lab" aria-pressed="true">From the lab</button><button id="outside" aria-pressed="false">Outside view</button>
+</div>
+</div>
+<p class="caption" id="caption"></p>
+<svg id="plot" viewBox="0 0 700 245" role="img" aria-label="Signal paths from A to B and back over time"></svg>
+<div class="timeline">
+<button id="play" class="solid">Run race</button>
+<input id="time" aria-label="Elapsed model time" type="range" min="0" max="10000" value="10000" step="1">
+<output id="now" for="time"></output>
+</div>
+<div class="routing">
+<div class="route">
+<h3><span class="swatch"></span>Protected out</h3>
+<div class="row"><b id="pf"></b><span class="tag" id="pforder"></span></div>
+<small id="pflegs"></small>
+</div>
+<div class="route rust">
+<h3><span class="swatch"></span>Fast out</h3>
+<div class="row"><b id="fp"></b><span class="tag" id="fporder"></span></div>
+<small id="fplegs"></small>
+</div>
+</div>
+</section>
+</div>
+<section class="verdict" aria-live="polite" aria-atomic="true">
+<div>
+<div class="kicker">One clock at A</div>
+<h2 id="winner"></h2>
+<p id="why"></p>
+</div>
+<div class="ratios">
+<div class="row"><span>Protected out ÷ fast out</span><strong id="ratio"></strong></div>
+<div class="row"><span>Both trips with lab at rest</span><strong id="static"></strong></div>
+<div class="row"><span>Gap after reversing drift</span><strong id="swing"></strong></div>
+</div>
+</section>
+<div class="notes">
+<section><h3>Try to reverse the result</h3><p>Reverse the lab’s motion while keeping the carrier speeds fixed. If the arrival order flips, the effect depends on direction. Stop the lab or match the speeds and the two paths take equal time.</p></section>
+<section><h3>What could a clock actually test?</h3><p>Repeat at several separations. Compare how much each trip time grows per extra unit of distance. The ratio of those slopes cancels a shared clock rate. Constant conversion delays disappear from the slopes.</p></section>
+</div>
+<details><summary>See the timing rules and assumptions</summary>
+<p>The outside frame assigns the endpoints positions x<sub>A</sub> = vt and x<sub>B</sub> = 1 + vt. Each carrier travels at its specified speed in either direction in that frame. Let a be the protected speed and v the signed lab velocity. The fast speed is 1. In the lab plot we simply subtract vt from each position while keeping the same time axis.</p>
+<p class="math">Protected out, fast home &nbsp; T<sub>PF</sub> = 1 / (a − v) + 1 / (1 + v)<br>Fast out, protected home &nbsp; T<sub>FP</sub> = 1 / (1 − v) + 1 / (a + v)</p>
+<p class="math">Signed gap &nbsp; T<sub>PF</sub> − T<sub>FP</sub> = 2v(1 − a²) / [(a² − v²)(1 − v²)]</p>
+<p>For a length L, multiply each model time by L. The mixed slope ratio equals the displayed time ratio. Keeping one carrier for both legs instead gives a protected-to-fast slope ratio of <strong id="pure"></strong> at this velocity.</p>
+<p>Here a protected carrier can keep a readable record and coast without radiating even when a group shares the recoil. The fast pulse must be launchable, convertible and detectable. A timing result alone cannot tell us whether either condition holds. Both speed limits are assumed fixed across runs in the outside frame.</p>
+</details>
+<footer>All times are calculated in model units. No experimental measurements are shown.</footer>
+</main>
+<script>
+"use strict";
+const by=id=>document.getElementById(id), put=(id,t)=>by(id).textContent=t;
+const vEl=by("v"), aEl=by("a"), eq=by("equal"), clock=by("time"), plot=by("plot");
+const ink="#132f3d", green="#00685f", rust="#a6471f";
+const f=(x,n=3)=>x.toFixed(n), signed=(x,n=3)=>(Math.abs(x)<.5*10**(-n)?"":x<0?"−":"+")+f(Math.abs(x),n);
+let outside=false, previous=80, frame=null, run=null;
+function model(a,v) {
+ const u=1/(a-v),w=1/(1+v),r=1/(1-v),s=1/(a+v);
+ return {a,v,u,w,r,s,p:u+w,q:r+s,end:Math.max(u+w,r+s)};
+}
+function chart(m){
+ const {v,u,r,p,q,end}=m, W=Math.max(290,plot.clientWidth), H=W<450?205:237;
+ const left=30,right=W-12,top=20,bottom=H-43,drift=outside?v:0;
+ const min=Math.min(0,drift*end),max=1+Math.max(0,drift*end);
+ const X=t=>left+(right-left-6)*t/end,Y=(t,z)=>bottom-(bottom-top)*(z+drift*t-min)/(max-min);
+ const separate=Math.max(0,(18-Y(0,0)+Y(0,1))/2);
+ const pt=(t,z)=>X(t)+","+Y(t,z), rail=(z,label)=>'<line x1="'+left+'" x2="'+X(end)+'" y1="'+Y(0,z)+'" y2="'+Y(end,z)+'" stroke="#79939c" stroke-width="1.35"/><text class="rail" text-anchor="end" x="'+(left-10)+'" y="'+(Y(0,z)+5+(1-2*z)*separate)+'">'+label+'</text>';
+ const path=(t,h,color,dash)=>'<polyline fill="none" stroke="'+color+'" stroke-width="3.1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="'+dash+'" points="'+pt(0,0)+' '+pt(t,1)+' '+pt(h,0)+'"/>';
+ const dot=(t,z,color,size)=>'<circle cx="'+X(t)+'" cy="'+Y(t,z)+'" r="'+size+'" stroke="white" stroke-width="1.6" fill="'+color+'"/>';
+ const guide=(t,z,color)=>'<line x1="'+X(t)+'" x2="'+X(t)+'" y1="'+Y(t,z)+'" y2="'+(bottom+6)+'" stroke="'+color+'" opacity=".47" stroke-dasharray="3 4"/>';
+ let svg='<title>From A at time zero to B and back. Protected out returns at '+f(p)+' and fast out at '+f(q)+'.</title><g font-size="12">';
+ svg+='<polygon points="'+pt(0,0)+' '+pt(0,1)+' '+pt(end,1)+' '+pt(end,0)+'" fill="#f4f8f8"/>';
+ const intervals=W<420?4:6;
+ for(let j=0;j<=intervals;j++){
+  const t=j*end/intervals;
+  svg+='<line x1="'+X(t)+'" y1="'+(top-6)+'" x2="'+X(t)+'" y2="'+(bottom+6)+'" stroke="#d8e4e5" stroke-dasharray="3 4"/><text x="'+X(t)+'" y="'+(bottom+22)+'" text-anchor="middle">'+(j?f(t,1):"0")+'</text>';
+ }
+ svg+='<text text-anchor="middle" x="'+(W/2)+'" y="'+(H-2)+'">Elapsed time</text>'+rail(0,"A")+rail(1,"B");
+ svg+=guide(p,0,green)+guide(q,0,rust)+path(u,p,green,"none")+path(r,q,rust,"6 6");
+ svg+=dot(0,0,ink,4.7)+dot(u,1,green,5.5)+dot(r,1,rust,4.1)+dot(p,0,green,6.4)+dot(q,0,rust,4.8);
+ svg+='<g id="cursor"><line id="cross" y1="'+(top-9)+'" y2="'+(bottom+6)+'" stroke="'+ink+'" stroke-dasharray="3 4"/>';
+ svg+='<circle id="spotP" r="7" stroke="white" stroke-width="2" fill="'+green+'"/><circle id="spotF" r="5" stroke="#fff" stroke-width="1.5" fill="'+rust+'"/></g></g>';
+ plot.setAttribute("viewBox","0 0 "+W+" "+H); plot.innerHTML=svg;
+ return {X,Y};
+}
+function progress(){
+ const {X,Y,u,r,p,q,end}=run, t=end*clock.value/10000;
+ const spot=(id,turn,home)=>{
+  const tt=Math.min(t,home),z=tt<turn?tt/turn:(home-tt)/(home-turn);
+  by(id).setAttribute("cx",X(tt)); by(id).setAttribute("cy",Y(tt,z));
+ };
+ by("cursor").style.display=t>=end-1e-10?"none":"block";
+ by("cross").setAttribute("x1",X(t));by("cross").setAttribute("x2",X(t));
+ spot("spotP",u,p);spot("spotF",r,q);
+ put("now","t = "+f(t,2));clock.setAttribute("aria-valuetext",f(t,3)+" model time units");
+}
+function pause(){
+ if(frame!==null)cancelAnimationFrame(frame);
+ frame=null; put("play",+clock.value>0&&+clock.value<10000?"Resume":"Run race");
+}
+function render(){
+ clock.value=10000;pause();
+ const v=vEl.value/100,a=aEl.value/100, m=model(a,v),{u,w,r,s,p,q}=m;
+ const gap=p-q, tie=Math.abs(gap)<1e-9, digits=!tie&&Math.abs(gap)<.005?5:3;
+ run={...m,...chart(m)};
+ put("vnum",signed(v,2));put("anum",f(a,2));eq.checked=a===1;
+ vEl.setAttribute("aria-valuetext",signed(v,2));aEl.setAttribute("aria-valuetext",f(a,2));
+ put("pf",f(p,digits));put("fp",f(q,digits));
+ put("pforder",tie?"Tie":gap<0?"First back":"Second back");
+ put("fporder",tie?"Tie":gap>0?"First back":"Second back");
+ put("pflegs",f(u)+" out + "+f(w)+" back");put("fplegs",f(r)+" out + "+f(s)+" back");
+ put("ratio",f(p/q,4));put("static",f(1+1/a)+" each");put("swing",signed(-gap,digits));
+ put("pure",f(a*(1-v*v)/(a*a-v*v),4));
+ put("winner",tie?"Both signals return together.":(gap>0?"Fast":"Protected")+" out wins by "+f(Math.abs(gap),digits)+" time units.");
+ put("why",tie?(a===1?"Equal speeds make the two journeys identical.":"At rest each signal spends the same time on each carrier."):(v>0?"B moves away from the launch point. Using the fast carrier on the outward leg saves more time.":"A moves away from the returning signals. Using the fast carrier on the way home saves more time."));
+ put("caption",outside?"Height shows position outside the lab. The slant of each rail gives the lab velocity.":"Height shows distance from A. The top line is the turnaround at B.");
+ by("lab").setAttribute("aria-pressed",String(!outside));by("outside").setAttribute("aria-pressed",String(outside));
+ progress();
+}
+vEl.oninput=render;
+aEl.oninput=()=>{if(+aEl.value<100)previous=+aEl.value;render()};
+eq.onchange=()=>{aEl.value=eq.checked?100:previous;render()};
+by("rest").onclick=()=>{vEl.value=0;render()};
+by("reverse").onclick=()=>{vEl.value=-vEl.value;render()};
+by("reset").onclick=()=>{aEl.value=previous=80;vEl.value=30;outside=false;render()};
+by("lab").onclick=()=>{outside=false;render()};by("outside").onclick=()=>{outside=true;render()};
+clock.oninput=()=>{pause();progress()};
+by("play").onclick=()=>{
+ if(frame!==null){pause();return}
+ if(+clock.value===10000)clock.value=0;
+ const start=performance.now()-clock.value*.55;
+ put("play","Pause");
+ function tick(now){
+  clock.value=Math.min(10000,Math.max(0,(now-start)/.55));progress();
+  if(+clock.value>=10000)pause();else frame=requestAnimationFrame(tick);
+ }
+ frame=requestAnimationFrame(tick);
+};
+window.addEventListener("resize",render);
+render();
+</script>
+</body>
+</html>

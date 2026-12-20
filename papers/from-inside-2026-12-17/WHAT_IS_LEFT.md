@@ -8,14 +8,14 @@ Marks: **[Lean]** checked by machine. **[P]** proved on paper, here or by others
 
 | | What kind | How many | What ends it |
 | --- | --- | --- | --- |
-| 1 | Gaps: something we say, and have not shown, and do not mark as a bet | **0 left that we know of.** On 18 December a fresh reading found two dozen, all in the wording. [They are mended](CORRECTIONS.md#found-on-18-december-2026) | |
+| 1 | Gaps: something we say, and have not shown, and do not mark as a bet | The [18 December review](CORRECTIONS.md#found-on-18-december-2026) addressed wording. A later [mathematical correction](CORRECTIONS.md#area-rule-with-echoes) withdraws two implications of local weights | |
 | 2 | Bets about nature | 10 | A test |
 | 3 | Facts to look up | 10 | Looking |
 | 4 | Questions with a reason but no proof | 13 | Nothing that we know of |
 | 5 | Mathematics that would make it wider, and one piece that would make it one | 11 | Work. Nothing that we say rests on it |
 | 6 | Work that only other people can do | 2 | Other people |
 
-So there are 46 lines, and no gap that we know of and have not mended.
+The original list has 46 lines. The 21 December correction below records an additional failed inference. What fixes the phases in a physical web remains open.
 
 **What that does not mean.** It does not mean that the theory is true. Only the tests of kind 2 can speak to that. It does not mean that all is explained: kinds 3 and 4 are not. And that nobody can show from inside that such a list is complete is our reading, and not proved.
 
@@ -36,7 +36,7 @@ So there are 46 lines, and no gap that we know of and have not mended.
 | How does the inner clock go with the one on the wall, out of balance? | They keep step exactly in balance, and never out of it (`wall_clock_iff_balance`). They differ by a way in the part itself (`two_clocks_differ_by_a_way_of_ones_own`) **[Lean]** |
 | What is own time? | The root of how much happens between two looks, for bodies that go steadily. It hangs on what a body counts (`bodies_see_each_other_alike`) **[Lean]** |
 | Does the state of the web say who can meet? | No, the law does. That was shown in [`GEOMETRY_FROM_INSIDE.md`](../one-law-2026-12-17/GEOMETRY_FROM_INSIDE.md), and two old chapters had not been told |
-| Does the rule of areas hold with echoes? | Yes, with one more premise. Shown in [`AREA_WITH_ECHOES.md`](../one-law-2026-12-17/AREA_WITH_ECHOES.md) |
+| Does the rule of areas hold with echoes? | **[F]** Local probabilities alone fail. [Corrected scope](../clock-control-2026-12-20/AreaNotice.md) gives a sufficient amplitude condition, including signs and phases. Count uninterrupted crossing products for open loops. |
 | *Cannot hold of myself*, or *cannot tell from myself*? | A matter of words. The second is the one that is proved, so we say the second |
 | Twelve pairs that stand close on the map | Looked at, and so were the ten others that took their place when the new theorems came in. One pair says one fact twice, two were settled before, and the rest hang on the same definitions. There is nothing new in them. That ten of twelve changed at once says that such a list is mostly chance |
 

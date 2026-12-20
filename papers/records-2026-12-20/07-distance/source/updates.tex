@@ -1,0 +1,92 @@
+\newpage
+\hd{10}{Recover the links before counting them}
+The project also measures distance by counting relays. Can a receiver learn the links from comparisons? Let $n$ labelled starts be reproducible, and assume a common elementary update $P$ with nonnegative entries and unit row sums. One fixed yes/no receiver has unknown response column $f$. Its probabilities at tick $t$ are $P^tf$.
+
+\subh{Compare a record with one shifted by a tick}
+For start $i$ call the sequence from ticks $0$ to $m-1$ the vector $u_i$ and that from $1$ to $m$ the vector $v_i$. Then $v_i=\sum_k P_{ik}u_k$. The inverse receives
+\[
+ D_{ij}=\|u_i-u_j\|^2,\qquad E_{ij}=\|v_i-u_j\|^2 .
+\]
+Here $D,E$ are new tables of squared probability differences. This cost has a local statistical interpretation. Dilute each binary probability $p$ to $1/2+\epsilon(p-1/2)$. Divide its squared Fisher separation from a similarly diluted $q$ by $4\epsilon^2$. The limit is $(p-q)^2$, preserving linear mixture structure.
+
+Choose a reference $o$. The difference of two squared distances is affine in the first point. Therefore
+\[
+ E_{ij}-E_{io}=\sum_k P_{ik}(D_{kj}-D_{ko}),\qquad \sum_k P_{ik}=1.
+\]
+This system uniquely identifies every row when the $u_i$ are affinely independent. Indeed, a zero-sum difference between solutions gives a vector in the span of $u_j-u_o$ orthogonal to that whole span. It vanishes, forcing all coefficients to vanish. The condition is observable as rank $n-1$ of $-J_n D J_n/2$, with $J_n=I-\mathbf1\mathbf1^{\mathsf T}/n$ [3].
+
+\subh{How long must one binary receiver listen?}
+The columns $\mathbf1,f,Pf,\ldots,P^{m-1}f$ must span $\mathbb R^n$ for this inversion. At least $n-1$ samples per base window are needed. If growth stops, applying $P$ leaves the accumulated span invariant, so it never restarts. Whenever this rank is attainable, $m=n-1$ suffices.
+
+Positive off-diagonal entries then supply directed links. Shortest paths count elementary relays. A slow sampling interval could combine several interactions into one observed link. The physical duration of a tick remains an input.
+
+\newpage
+\hd{11}{An exact delay and a quantum alternative}
+\subh{A shortcut hidden until the last useful tick}
+Take sites $0,\ldots,n-1$ with $n\ge4$. Everywhere stay with probability $1/4$. From each interior site move down with probability $1/2$ and up with $1/4$. From the last site move down with $3/4$. From zero go to 1 with $1/2$ and spend the last $1/4$ on a jump to either $n-2$ or $n-1$.
+
+Let $f$ mark zero. A response starting at $j$ first sees zero at tick $j$. Thus $f,\ldots,P^{n-2}f$ have successive nonzero pivots with the last site still zero. The constant column completes the rank. At zero the two choices of jump cannot change the record until tick $1+(n-2)$. At that tick only the shorter return can contribute. The distance from zero to the final site is two hops versus one.
+
+The exact tests used $n=4,\ldots,16$ and receivers with low/high probabilities $(0,1)$ and $(1/3,1/6)$. All 52 inversions recovered the full transition matrix, including the reversed detector response case.
+
+For example at $n=6$ the two jumps land at sites 4 and 5. With the perfect receiver the gap at the starting site on tick five is $(1/4)(1/2)^4=1/64$. No earlier sample can tell these jumps apart.
+
+\subh{One quantum receiver can use a stronger assumption}
+Now assume a fixed unitary update $U$ in known dimension $d$. Prepare $d^2$ known, affinely independent density matrices $\rho_i$ and read the same binary effect $F$ on separate trials of each duration. Write $F_t=(U^\dagger)^t F U^t$. Use a traceless Hermitian basis $\sigma_a$ with $\mathrm{tr}(\sigma_a\sigma_b)=d\delta_{ab}$. Define
+\[
+ B_{ia}=\mathrm{tr}(\rho_i\sigma_a),\qquad A=(J_{d^2}B)^+J_{d^2}
+\]
+where $+$ denotes the pseudoinverse. Thus $AB=I$ and $A\mathbf1=0$. Let $L$ contain the coefficient columns of the traceless parts of $F_0,\ldots,F_{m-1}$ and let $\Phi$ represent $X\mapsto U^\dagger XU$.
+
+Build the same $D,E$ from the binary probabilities. Multiplication by $A$ removes the identity offsets and the two squared-norm terms in each table. The cross term survives, yielding
+\[
+ C=-ADA^{\mathsf T}/2=LL^{\mathsf T},\qquad
+ H=-AEA^{\mathsf T}/2=\Phi C.
+\]
+All quantities on the left are available from comparisons and the preparation dictionary. The detector axis can remain unknown.
+
+\newpage
+\hd{12}{When the third update is decisive}
+Turn corresponding columns of $C,H$ back into traceless operators $X_k,Y_k$. They satisfy
+\[
+                      X_k U=U Y_k .
+\]
+The $X_k$ span the traceless parts of $F_0,\ldots,F_{m-1}$ since $LL^{\mathsf T}$ and $L$ have the same range. Solve the linear equations for a matrix.
+
+\subh{Exact criterion}
+The unitary is unique up to phase precisely when the only matrices commuting with every $X_k$ are scalars. If $V$ is another solution, $VU^\dagger$ commutes with every $X_k$. A scalar factor between unitaries is a phase. Conversely a nonscalar commutant contains a nonscalar unitary $W$, by taking a Hermitian part and exponentiating it with a suitable imaginary factor. Replacing $U$ by $WU$ preserves $F_t$ through $t=m$ by induction. Even the raw means agree. For the related commutant criterion in gate characterization see [4].
+
+\subh{A generic threshold for half-rank projectors}
+Let $d=2n\ge4$ and suppose $F=P_0$ is a rank-$n$ projector. Two projections always have a nonscalar common commutant here. Take an eigenvector $u$ of $P_0P_1P_0$ in the range of $P_0$. The span of $u,P_1u$ is a nonzero proper invariant subspace for both Hermitian projectors, so its projector commutes. Two updates cannot guarantee uniqueness.
+
+Three suffice for generic $U$. To exhibit one witness put $P_0=\mathrm{diag}(I_n,0)$ and
+\[
+ U^\dagger=R\,\mathrm{diag}(V,I_n),\qquad
+ R=\begin{pmatrix}C_0&-S_0\\ S_0&C_0\end{pmatrix}
+\]
+with diagonal cosines and sines of distinct angles in $(0,\pi/2)$ and $V$ a Fourier unitary with no zero entry. Commuting with $P_0,P_1$ forces block form $\mathrm{diag}(D,D)$ with $D$ diagonal by distinct $C_0^2$ and invertible $C_0S_0$. This commutes with $R$. Conjugate $P_2$ back by $R$. Its off-diagonal block $VC_0S_0$ has no zero entries, so $D$ is scalar.
+
+A maximal commutator-rank minor is therefore a nonzero real-analytic function somewhere on the connected unitary group. Its zero set has measure zero. Symmetries can still prevent recovery in specific devices. Three updates here means readings at $0,1,2,3$ for many preparations.
+
+\newpage
+\hd{13}{An exact three-qubit witness}
+\includegraphics[width=\linewidth]{links}
+\capn{A line means influence in both directions in one update. Both networks give identical binary means through tick 2 for every input. The instrument measures $X$ on the middle qubit.}
+
+Let juxtaposition in a Pauli word denote tensor product in site order $0,1,2$. Use $F=(I+IXI)/2$ and define local rotations
+\begin{align*}
+ R_0&=(2I-i(X+2Y))/3,\quad R_1=(I-i(2X+2Z))/3,\\
+ R_2&=(2I-i(Y+2Z))/3,\qquad R=R_0\otimes R_1\otimes R_2,\\
+ U&=(3I-4i\,ZZI)(5I-12i\,IZZ)R/65,\\
+ T&=(3I-4i R^\dagger(ZIZ)R)/5,\qquad V=TU .
+\end{align*}
+The two end sites have a one-step link if an output Pauli on one end, propagated back one update, has a nonzero component acting on the other. For $U$ the commuting edge phases give no such term. For $V$ the $XIX$ coefficient in $V^\dagger(IIX)V$ is $1024/22815$. Checking all three local Paulis at all sites gives exactly the two graphs drawn above.
+
+\subh{Why the ambiguity ends}
+$T$ commutes with $F_0$ and $F_1$. The effect at tick two agrees as well. The ranks of the stacked commutators on the 64-dimensional operator space for $m=1,2,3$ are $32,60,63$. The last nullspace contains only the identity direction. The kit checks every column and eliminates with integers.
+
+For the input $|000\rangle$ the tick-three probability for $U$ minus that for $V$ is
+\[
+       \frac{18567041920626688}{360726215873765625}\simeq 0.05147 .
+\]
+Even the first product preparation of the tetrahedral dictionary used next has a nonzero $E_{00}$ gap, approximately $-0.01383$. The exact check works in $\mathbb Q(\sqrt3)$. The example relies on a known tensor decomposition into sites and a closed, repeatable update.

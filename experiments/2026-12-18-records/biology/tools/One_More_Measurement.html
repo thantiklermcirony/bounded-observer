@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One more measurement | Bounded observer</title>
+<style>
+:root{--ink:#112f3d;--mut:#4a6570;--sea:#006b61;--red:#9a401e;--line:#cfddd9;--paper:#f5f7f4}*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui, sans-serif}
+main{max-width:1020px;margin:auto;padding:36px 26px 50px}
+header,footer{display:flex;justify-content:space-between;gap:10px;color:var(--sea);font-size:11px;font-weight:750;letter-spacing:.1em;border-bottom:1px solid var(--line);padding-bottom:15px}
+h1,h2{font-family:Georgia,serif;line-height:1.08;margin:0}
+h1{font-size:clamp(36px,5vw,54px);margin:28px 0 15px;letter-spacing:-.03em}h2{font-size:24px;margin:0 0 8px}
+p{margin:8px 0 14px}.intro{color:var(--mut);font-size:18px;max-width:820px}
+.grid{margin-top:25px;display:grid;grid-template-columns:1fr 1fr;gap:16px}.card{padding:22px;background:white;border:1px solid var(--line);border-radius:12px;min-width:0}
+.wide{grid-column:1/-1}.eyebrow{font-size:11px;letter-spacing:.12em;color:var(--sea);font-weight:760;display:block;margin-bottom:11px}
+.note{color:var(--mut);font-size:14px}.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+button,select{background:white;color:var(--ink);border:1px solid #90aaa6;padding:10px 16px;font:inherit;border-radius:7px;cursor:pointer}
+button{font-weight:600;font-size:15px}button.active{color:white;background:var(--sea);border-color:var(--sea)}
+input{accent-color:var(--sea);min-width:100%;margin:10px 0 14px;cursor:pointer}label{font-size:14px;font-weight:650}output{font-weight:bold;color:var(--sea);font-variant-numeric:tabular-nums}
+svg{display:block;width:100%;overflow:visible;font:13px system-ui;color:var(--mut)}
+.values{display:flex;gap:14px;margin:12px 0}.values div{flex:1;padding:12px 14px;border-radius:6px;background:#e9f5f1;color:var(--sea);font-size:13px;font-weight:650}.values div+div{background:#faf0e9;color:var(--red)}
+.values b{display:block;font: bold 24px/1.25 system-ui;font-variant-numeric:tabular-nums}
+.result{background:#e8f2f0;padding:14px 16px;border-radius:6px;border-left:3px solid var(--sea);font-size:15px}
+.result.unsure{background:#fbf3e7;border-color:var(--red)}
+#controls{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:18px}
+math{font-size:16px}summary{cursor:pointer;font-weight:650}code{font-size:14px;white-space:normal}
+details{margin-top:16px}.detail{padding:15px 0 0}footer{border:0;margin-top:18px;color:var(--mut);letter-spacing:0;font-weight:500;font-size:13px}
+@media(max-width:720px){main{padding:20px 14px}.grid{grid-template-columns:1fr}.card{padding:18px 16px}#controls{grid-template-columns:1fr;gap:5px}header{letter-spacing:.04em}h2{font-size:22px}.intro{font-size:16px}}
+</style>
+<main>
+<header><span>BOUNDED OBSERVER &nbsp; / &nbsp; INTERACTIVE NOTE</span><span>18 DEC 2026</span></header>
+<h1>One more measurement</h1>
+<p class="intro">Two systems follow the same recovery curve forever. Move some of the second component into the first and the totals change in opposite directions. Which reading tells you why?</p>
+<div class="grid">
+<section class="card wide">
+<div class="row"><div><span class="eyebrow">01 &nbsp; THE OBSERVER</span><h2>Choose what you can see</h2></div><div><button id="total" class="active" aria-pressed="true">Total</button> <button id="part" aria-pressed="false">Component 1</button></div></div>
+<div id="controls"><div><div class="row"><label for="step">Observation step</label><output id="ts"></output></div><input id="step" type="range" min="0" max="10" value="2"></div>
+<div><div class="row"><label for="err">Absolute error per reading</label><output id="es"></output></div><input id="err" type="range" min="0" max="0.25" step="0.005" value="0.10"></div></div>
+<div id="status" role="status" class="result"></div>
+</section>
+<section class="card"><span class="eyebrow">02 &nbsp; UNCHANGED SYSTEMS</span><h2 id="title"></h2><p class="note">The vertical line marks the chosen step. The colour matches each system below.</p>
+<svg id="curve" viewBox="0 0 410 220" role="img" aria-label="Predicted readings by observation step"></svg>
+<div class="values"><div>System A<b id="a"></b></div><div>System B<b id="b"></b></div></div>
+<div class="note" id="tip"></div></section>
+<section class="card"><span class="eyebrow">03 &nbsp; THE SAME TRANSFER</span><h2>Change in the future total</h2><p class="note">Move an amount from component 2 into component 1 at step zero. The starting total stays at 3.</p>
+<svg id="change" viewBox="0 0 410 220" role="img" aria-label="Transfer changes the total in opposite directions"></svg>
+<div class="values"><div>System A<b id="ca"></b></div><div>System B<b id="cb"></b></div></div>
+<div class="row"><label for="shift">Amount transferred</label><output id="ss"></output></div><input id="shift" type="range" min="0.05" max="0.95" step="0.05" value="0.5"></section>
+<section class="card wide"><div class="row"><h2>Try the most informative time</h2><button id="best">Show step 2</button></div>
+<p>For the whole family of models that fit this exact total, the first component at step 2 lies either below 0.992 or above 1.280. A threshold of 1.136 separates the two directions with less than 0.144 absolute error. This is the best step if the absolute error budget stays constant.</p>
+<details><summary>The proof in brief</summary><div class="detail">
+<p>The labelled components begin at (2, 1). After each step multiply the column vector by the fixed matrix for that system.</p>
+<p><code>A = [[31, 5], [3, 17]] / 40</code><br><code>B = [[21, 11], [5, 27]] / 40</code></p>
+<p>The total at step k is 0.375 × 0.4<sup>k</sup> + 2.625 × 0.8<sup>k</sup> for both. The effects of a transfer of size δ are ±0.75δ × (0.8<sup>k</sup> − 0.4<sup>k</sup>). Both the response and the gap between component readings are greatest at step 2.</p>
+<p>The error rule above uses the full set of positive two-by-two matrices whose column sums are below 1 and whose totals exactly match the specified curve. The proof in the accompanying archive gives all permissible intervals. Error is attached only to the new reading. The initial composition and reference curve are exact. These are abstract quantities with no biological units.</p></div></details></section>
+</div>
+<footer>Mathematical illustration for Daniel J. Murray. No patient data or treatment effects are represented.</footer>
+</main>
+<script>
+const by=id=>document.getElementById(id), paper='#d6e2e0',sea='#006b61',red='#9a401e',ink='#173c49';
+let part=false;
+function graph(id,u,v,lo,hi,t){
+ const X=k=>38+k*35.3,Y=y=>185-165*(y-lo)/(hi-lo);
+ let h='';
+ const line=(x,y,a,b,c,w=1,d='')=>h+='<line x1="'+x+'" y1="'+y+'" x2="'+a+'" y2="'+b+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+d+'"/>';
+ const text=(x,y,s,a='middle')=>h+='<text x="'+x+'" y="'+y+'" text-anchor="'+a+'" fill="'+ink+'">'+s+'</text>';
+ for(let i=0;i<=4;i++){let a=lo+(hi-lo)*i/4;line(X(0),Y(a),X(10),Y(a),a===0?ink:paper);text(32,Y(a)+4,a.toFixed(hi>1?1:2),'end')}
+ for(let i=0;i<=10;i++){text(X(i),205,i)}
+ line(X(t),14,X(t),190,ink,1.5,'4 4');
+ for(let [data,c,w] of [[v,red,4.5],[u,sea,2.7]]){
+ for(let i=1;i<=10;i++)line(X(i-1),Y(data[i-1]),X(i),Y(data[i]),c,w);
+ let radius=c===red?6:4;h+='<circle cx="'+X(t)+'" cy="'+Y(data[t])+'" r="'+radius+'" fill="'+c+'" stroke="white" stroke-width="1"/>'}
+ by(id).innerHTML=h;
+}
+function set(s){part=s;render()}
+function render(){
+ const k=+by('step').value,e=+by('err').value,d=+by('shift').value;
+ by('total').className=part?'':'active';by('part').className=part?'active':'';
+ by('total').setAttribute('aria-pressed',!part);by('part').setAttribute('aria-pressed',part);
+ const series=fn=>Array.from({length:11},(_,i)=>fn(i));
+ const total=series(j=>.375*.4**j+2.625*.8**j),r=series(j=>(.8**j-.4**j)/.4);
+ const read=sign=>series(j=>part?2*total[j]/3+sign*.175*r[j]:total[j]);
+ const a=read(1),b=read(-1),c=series(j=>.3*d*r[j]);
+ const out=(id,s)=>by(id).textContent=s;
+ out('title',part?'The hidden first component':'The same total at every step');
+ out('ts',k);out('es','±'+e.toFixed(3));out('ss',d.toFixed(2));
+ out('a',a[k].toFixed(4));out('b',b[k].toFixed(4));out('ca',(k?'+':'')+c[k].toFixed(4));out('cb',(k?'−':'')+c[k].toFixed(4));
+ const margin=.12*r[k],cut=2*total[k]/3-.02*r[k];
+ const safe=part&&k>0&&e+1e-12<margin;
+ by('status').className='result'+(safe?'':' unsure');
+ out('status',!part?'The totals are identical. They cannot tell you the direction of the transfer effect, even with perfect precision. Try component 1.':k===0?'Both preparations start in exactly the same state. Choose a later step.':safe?'The sign can be resolved. A component reading above '+cut.toFixed(5)+' implies a positive effect and one below it implies a negative effect, assuming the example holds.':'This setting provides no strict error margin across the full model family. Reduce the error or try step 2.');
+ out('tip',part?'The two examples differ by '+(a[k]-b[k]).toFixed(4)+'. The guaranteed error margin across the full family is '+margin.toFixed(5)+'.':'The curves overlap exactly. Waiting longer reveals no separation.');
+ graph('curve',a,b,0,part?2.4:3.2,k);graph('change',c,c.map(x=>-x),-.4,.4,k)
+}
+by('total').onclick=()=>set(false);by('part').onclick=()=>set(true);
+by('best').onclick=()=>{by('step').value=2;by('err').value=.1;set(true)};
+for(const id of ['step','err','shift'])by(id).oninput=render;
+render();
+</script></html>

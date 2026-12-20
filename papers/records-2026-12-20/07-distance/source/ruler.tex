@@ -1,0 +1,81 @@
+\pdfbookmark[1]{How Far Apart Are Two Records?}{cover}
+{\sffamily\bfseries\color{tea}PREPARED FOR DANIEL J. MURRAY\quad / \quad RESEARCH DRAFT\par}
+\vspace{8pt}
+{\fontsize{28}{32}\selectfont\bfseries How Far Apart Are Two Records?\par}
+\vspace{4pt}
+{\large\sffamily\color{dim}A ruler from distinguishability, a test for hidden curvature\\and a way to check what the ruler measures\par}
+
+Imagine sailing out from a harbour. You have recorded the distance to every buoy, in every direction, with perfect accuracy. Could you tell whether the surface curves like a dome or a saddle?
+
+\hi{Even that complete log can leave the sign undecided.} We construct two families of records that give exactly the same distances from the harbour. One has positive curvature at the harbour and the other negative. A boat travelling between two buoys can tell the difference.
+
+\medskip
+\includegraphics[width=\linewidth]{sides}
+\capn{A test with two active qubits. The dashed line is the comparison missing from the harbour log. Percentages are ideal mismatch probabilities for the extra record at setting 0.8. The drawing shows which pairs are compared.}
+
+\subh{Three questions a bounded observer can separate}
+\textbf{How different are two records?} Pair comparisons give a local ruler. Under a local condition, eight comparisons recover the missing scalar curvature and nine resolve three planes. Sections 1--9 give the construction.
+
+\textbf{Which sites are one update apart?} Comparing a time sequence with a shifted one can reveal a link. For one three-qubit system the third update is the first decisive one. Sections 10--14 give the proof and sampling test.
+
+\textbf{Does the ruler measure space?} Two detectors agree on a geometry that is 26\% off in a synthetic example. A travelling clock supplies an independent check. Sections 15--18 state the physical assumptions still needed.
+
+\capn{Research draft prepared for the project. All numerical tests use constructed data. No quantum processor, astronomical observation or human subject supplied these results.}
+
+\newpage
+\hd{01}{A ruler before metres}
+Let $x$ label a reproducible setting. It might be a knob position or a sequence of interventions. The coordinates tell us how to vary it, with no prescribed length. Let $p_x(a)>0$ be the smooth probability of a finite record $a$ at that setting. Use one fixed trial as the unit of comparison.
+
+\subh{One operational choice of cost}
+Define the affinity $B$ and square-root representation $F$ by
+\[
+ B(x,y)=\sum_a\sqrt{p_x(a)p_y(a)},\qquad F(x)=2(\sqrt{p_x(a)})_a .
+\]
+Then $0\leq B\leq1$ and $\|F(x)-F(y)\|^2=8(1-B)$. Differentiate to obtain the Fisher metric in the normalization used here [1,2],
+\[
+ g_{ij}=\langle F_i,F_j\rangle
+       =\sum_a\frac{\partial_i p\,\partial_j p}{p},\qquad
+ 8[1-B(x,x+v)]=g_{ij}v^iv^j+O(|v|^3).
+\]
+The factor 8 fixes the convention. These formulae use an ordinary inner product in a space of \emph{records}. They assume no Euclidean metric on the space of settings. The curved examples below use that distinction.
+
+For example, a yes/no record with probability $p$ of yes has $ds^2=dp^2/[p(1-p)]$. A change of one percentage point is easier to spot near $p=0.05$ than near $p=0.50$. Its local length is about 2.3 times as large. That is the sense in which a distinction supplies a ruler.
+
+\subh{The allowed journeys matter}
+Where $g$ is positive definite the distance within the family is
+\[
+ d_g(x,y)=\inf_{\gamma:x\to y}\int_0^1
+       \sqrt{\dot\gamma^{\,i}g_{ij}(\gamma)\dot\gamma^{\,j}}\,dt .
+\]
+The infimum runs over accessible smooth paths, allowing piecewise joins. The shortest arc on the full radius-two sphere has length $2\arccos B\leq\pi$. This lower bound on the intrinsic distance need not stay inside the family. A blind direction has zero infinitesimal cost. A regular identifiable chart, or an explicitly justified quotient, is needed for a genuine ruler.
+
+\subh{What must be held fixed}
+For a fixed stochastic readout, Cauchy--Schwarz in each output bin gives $B_{\rm out}\geq B_{\rm in}$. Forgetting contracts the ruler. For $n$ independent copies the affinity is $B^n$ and the local metric is $ng$. Counting more trials makes a change easier to see. A physical metre should survive changes of detector and trial count. We must earn that identification separately.
+
+\newpage
+\hd{02}{Curvature from a table of comparisons}
+Suppose three independent controls vary smoothly. One may know the pair affinities without seeing the individual labels. Here is a direct reconstruction of $J=\tfrac12\,\mathrm{Scal}(g)$, using the sign for which a unit 3-sphere has $J=3$. All indices on this page run from 1 to 3, with repeated indices summed.
+
+\subh{Nineteen settings}
+Choose a centre $0$, the six settings $\pm h e_i$, and the twelve settings $h(\pm e_i\pm e_j)$ for $i<j$. Stack the following linear operations as rows of a matrix $C_h$ on these nineteen settings. Repeat the mixed rows in both index orders.
+\begin{align*}
+ D_i F&=\frac{F(h e_i)-F(-h e_i)}{2h},\\
+ D_{ii}F&=\frac{F(h e_i)-2F(0)+F(-h e_i)}{h^2},\\
+ D_{ij}F&=\frac{1}{4h^2}\sum_{\sigma,\tau=\pm1}
+             \sigma\tau F(h(\sigma e_i+\tau e_j)),\qquad i\ne j.
+\end{align*}
+The $F$ vectors can remain unknown. With $B$ the $19\times19$ affinity table, form
+\[
+  4 C_h B C_h^{\mathsf T}=
+  \begin{pmatrix}G&T\\T^{\mathsf T}&S\end{pmatrix},
+ \qquad L=S-T^{\mathsf T}G^{-1}T .
+\]
+The first block tends to $g$. The other blocks compare derivatives. Subtracting the component along the three tangent vectors leaves $L_{ij,kl}$, the inner products of the normal parts of the second derivatives.
+
+\subh{Why the answer is intrinsic}
+The Euclidean Gauss equation expresses sectional curvature on orthonormal axes as $L_{ii,jj}-L_{ij,ij}$ in the limit. Summing over planes gives
+\[
+ \boxed{\displaystyle J=\lim_{h\to0}\tfrac12
+       (G^{ij}G^{kl}-G^{ik}G^{jl})L_{ij,kl}.}
+\]
+Here $G^{ij}$ denotes the inverse. Keeping the entire normal space includes the radial normal of the square-root sphere. With smooth records and a nonsingular limiting metric, the truncation error is $O(h^2)$. Entrywise affinity errors $\epsilon$ can enter as $O(\epsilon/h^4)$ locally with fixed conditioning. Shrinking the step without improving precision can destroy the estimate.

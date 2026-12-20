@@ -41,6 +41,14 @@ Three AI readers who had not seen our view of it went through the main pages aga
 | The pull from afar follows | The rule of its messenger is put in |
 | *Ten* paradoxes end because something was added | Nine. The cat is an argument |
 
+## Area rule with echoes
+
+**Found on 20 December and entered on 21 December 2026.** The 18 December reading missed a proof error in [the echo extension](../one-law-2026-12-17/AREA_WITH_ECHOES.md). Both theorems factor an amplitude where premise L factors its squared magnitude. A sign can change the amount of entanglement without changing any of the listed probabilities. **[F]** The two implications under L alone are withdrawn. The original text stays available.
+
+* For two connected sides with all cycles closed and the support described in the [correction](../inside-2026-12-20/CORRECTION.md), assume the weights factor across the cut once the boundary label is fixed. The ordinary link records then share exactly the entropy of that label. A weight coupling the interiors can break this equality. For a pure state, entanglement can exceed the label entropy. Equality holds exactly when the amplitude matrix in every occupied label block has rank one.
+* For open loops a sufficient amplitude factorization includes phases and support. [Count uninterrupted products](../clock-control-2026-12-20/AreaRuns.md) with their actual ranges. An area bound also needs a bound on information in crossing factors per unit of boundary area. The phase restriction is an extra assumption. The argument for local weights does not establish it.
+* The additive sharing theorem is about a cut defined by pairs. Its identification with the number of boundary observers is an extra step. See the [list of affected statements and checks](../clock-control-2026-12-20/AreaNotice.md).
+
 ## Editorial clarifications on 18 December 2026
 
 The [Forest](THE_FOREST.md), [closed map](THE_CLOSED_MAP.md), [living map](THE_LIVING_MAP.md), [observers](OBSERVERS_IN_SPACE.md), [open problems](WHAT_IS_LEFT.md) and [proof guide](formal/README.md) now make the following limits explicit. The [assumption guide](../../docs/assumptions.md) links to the precise statements and gives two counterexamples.

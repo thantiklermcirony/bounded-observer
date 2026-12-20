@@ -1,0 +1,13 @@
+OPENQASM 3.0;
+include "stdgates.inc";
+qubit[2] q;
+bit result;
+ry(1.5707963267948966) q[1];
+ry(0.94415211515415609) q[0];
+cx q[1], q[0];
+ry(-0.62664421164074047) q[0];
+cx q[1], q[0];
+cx q[0], q[1];
+barrier q;
+h q[0];
+result = measure q[0];

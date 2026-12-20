@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en-AU"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which measurements earn their place?</title>
+<style>
+:root{--paper:#f4f5f1;--ink:#142f40;--g:#006c64;--grey:#415b69;--dust:#d5e1de;--mint:#e6f3ee;--rust:#933e24}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,sans-serif}main{width:min(950px,94%);margin:auto;padding:34px 0}h1,h2,h3{font-family:Georgia,serif;line-height:1.12;margin:.4em 0}h1{font-size:clamp(32px,5.6vw,54px);letter-spacing:-1.5px}h2{font-size:clamp(25px,4vw,34px)}p{margin:.5em 0 1em;color:var(--grey);max-width:75ch}header,section{margin-bottom:24px}header{padding:0 8px}.eyebrow{font-size:12px;font-weight:750;color:var(--g);letter-spacing:1.3px;text-transform:uppercase}section{background:white;padding:clamp(15px,3.8vw,34px);border:1px solid var(--dust);border-radius:14px;box-shadow:0 4px 16px #052b3706}
+label{font-weight:680}input{font:inherit;color:var(--ink);accent-color:var(--g);max-width:100%}input[type=number]{border-radius:7px;padding:6px 8px;border:1px solid #849e9d;width:8.5em;background:white}input[type=range]{width:100%;margin:9px 0;height:30px}button{font:600 14px system-ui;border-radius:7px;border:1px solid #afc9c2;background:#fafcfb;color:var(--g);padding:8px 13px;cursor:pointer}button:hover,button[aria-pressed=true]{background:var(--g);color:#fff}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #d69432;outline-offset:3px}.line,.buttons,.stats{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.line{justify-content:space-between;margin-top:20px}.stats{margin:20px 0;align-items:stretch}.stats>div{flex:1 1 170px;border-radius:9px;padding:14px;background:var(--mint);font-size:14px;color:var(--grey)}strong{font-weight:700}output{font-weight:bold;font-size:22px;color:var(--g);display:block;line-height:1.4;font-variant-numeric:tabular-nums}.stats output{font:700 27px Georgia,serif;margin-bottom:4px}table{width:100%;border-spacing:2px;font-size:14px;font-variant-numeric:tabular-nums;table-layout:fixed}th,td{text-align:center;border-radius:3px;line-height:1.2;padding:8px 0}th:first-child{width:44%;text-align:left;padding:8px;font-weight:550}thead th{background:var(--ink);color:white}tbody td{background:#f0f4f3;color:#698287}tbody th{background:#f6f8f7}td.on{background:var(--g);color:white;font-weight:720}.small,details{font-size:14px;color:var(--grey)}.small{margin:12px 0}summary{cursor:pointer;font-weight:650;color:var(--g)}.result{background:var(--mint);border-left:4px solid var(--g);padding:14px 17px;margin-top:17px;border-radius:0 7px 7px 0}.warn{background:#fbefe8;border-color:var(--rust)}.warn output{color:var(--rust)}.result p{margin:.4em 0 0}.strip{height:19px;border-radius:5px;background:linear-gradient(to right,#006c64 0 23.2558%,#ac6f16 23.2558% 29.0698%,#446893 29.0698%);position:relative;margin-top:20px}.strip i{position:absolute;top:-5px;height:29px;width:4px;border:1px solid white;background:#172535;transform:translateX(-50%)}a{color:var(--g)}footer{font-size:13px;padding:8px}
+@media(max-width:520px){body{font-size:15px}.stats>div{flex-basis:120px;padding:10px}.stats output{font-size:23px}table{font-size:12.2px}th:first-child{padding:7px 4px;width:45%}td{font-size:13px}.buttons{gap:6px}button{padding:8px 10px}main{padding-top:24px}.line{gap:8px}output{font-size:19px}}@media print{section{break-inside:avoid}.buttons,input[type=range]{display:none}*{print-color-adjust:exact}}
+.times{margin-top:14px}.times th:first-child{width:18%}.times input[type=number]{width:100%;padding:7px 3px;font-size:16px}.times td{padding:1px;background:white}</style>
+<main>
+<header><div class="eyebrow">Bounded observer research &nbsp; / &nbsp; 18 Dec 2026</div>
+<h1>Which measurements earn their place?</h1>
+<p>Explore four decisions. Each uses a different question about information. All calculations run locally from archived observations and mathematical examples.</p></header>
+<noscript>This interactive file needs JavaScript. The companion PDF contains the findings and tables.</noscript>
+<section><div class="eyebrow">01 &nbsp; / &nbsp; Plan a measurement</div><h2>How many missing means matter?</h2>
+<p>Each pot starts with 12 plants. Only even counts of grasses were tested. Choose a limit K on how much the gain in dry mass can change from one additional grass to the next. Higher limits allow larger peaks between observations.</p>
+<div class="line"><label for="cap">Limit K in grams</label><input id="cap" type="number" min="2.725" step="0.001" value="2.725"></div>
+<input aria-label="Change the limit up to 35 grams" id="krange" type="range" min="2725" max="35000" step="1" value="2725">
+<div class="buttons" id="presets"></div>
+<div aria-live="polite" id="msg" class="small"></div>
+<div id="design">
+<div class="stats" aria-live="polite"><div><output id="n"></output>means with a tailored plan</div><div><output id="common"></output>means with the same counts in each row</div><div><output id="maxloss"></output>largest loss after measuring</div></div>
+<p id="same"></p>
+<table><thead><tr><th scope="col">Water condition</th><th scope="col">1</th><th scope="col">3</th><th scope="col">5</th><th scope="col">7</th><th scope="col">9</th><th scope="col">11</th></tr></thead><tbody id="rows"></tbody></table>
+<p class="small">Numbers in green are required grass counts. The rest of each pot consists of legumes. Each cell represents a treatment mean, which may take multiple pots. The design minimises the worst possible number of readings, even if later choices can depend on earlier results.</p>
+<div class="result"><output id="loss"></output><p>Average over the 12 conditions of the worst possible shortfall before and after the tailored plan. The comparison uses equal weights. It says nothing about the most likely harvest.</p></div>
+</div>
+<p><strong>Important assumption.</strong> Every old and new mean is within ±0.25 g of the underlying value. The smallest common limit consistent with the chart is 2.725 g. The study did not establish an upper limit or this level of precision. Without a defensible upper limit, retain all 72.</p>
+<details><summary>How the decision is calculated</summary>
+<p>The loss is the highest possible yield in a particular profile minus the yield at the chosen count in that same profile. For odd h, write D(h) = 2y(10) − y(h−1) − y(h+1). Here y gives the reported means. Define G as the smallest D after adding 0.50 g to the two entries for 9 and 11.</p>
+<p>Measure h when K exceeds both G and the original D(h). Keep 10 if K ≤ G. Otherwise choose the largest reported mean across tested and newly measured counts, with a fixed tie rule. The initial worst shortfall is 0.50 + (K−G)/2 grams. The final value is the smaller of this and 0.50 g. These formulas are proved for these twelve rows.</p></details>
+</section>
+<section><div class="eyebrow">02 &nbsp; / &nbsp; Decide whether to stop</div>
+<h2>Can we skip the second reading?</h2>
+<p>This separate example fixes <strong>constant high water and K = 2.725 g</strong>. It is independent of the first control. Suppose the first new report is the mean for nine grasses. Can we guarantee a shortfall no larger than 0.50 g without measuring seven grasses?</p>
+<div class="line"><label for="z">Hypothetical report in grams</label><input type="number" step="0.0001" id="z" value="50.75"></div>
+<input type="range" min="475375" max="512625" step="1" value="507500" id="zr" aria-label="Report for nine grasses">
+<div class="buttons" id="zc"></div><div class="result" id="answer" aria-live="polite"><output id="action"></output><p id="risk"></p></div>
+<p class="small">The feasible range is 47.5375 to 51.2625 g. At 50.4625 g or higher within this interval, it is safe to stop under the model. The decimal places reflect the algebra. No such reports have been collected.</p>
+</section>
+<section><div class="eyebrow">03 &nbsp; / &nbsp; Choose the target</div><h2>What happens when the group grows?</h2>
+<p>Consider 86 plants in a Swedish spring vetch plot. Forecast the fraction surviving in a uniformly chosen group using either one rate for every plant or separate rates by seedling status.</p>
+<div class="line"><label for="m">Plants per group</label><output id="size"></output></div>
+<input id="m" type="range" min="1" max="86" step="1" value="20" aria-label="Group size">
+<div class="buttons" id="mc"></div>
+<div class="strip" aria-hidden="true"><i id="cursor"></i></div>
+<p class="small">Green 1–20 · Amber 21–25 · Blue 26–86</p>
+<div class="result" id="effect" aria-live="polite"><output id="fav"></output><p id="range"></p></div>
+<p class="small">Positive values mean less squared error with separate rates. The range includes every completion of the 27 missing fates across the study, refitting the rates in other plots. It is an average over all groups of this size, not a prediction about every group. Margins near the crossover are small. This is one selected cohort.</p>
+</section>
+<section><div class="eyebrow">04 &nbsp; / &nbsp; Check a shared delay</div>
+<h2>Can every timing fit together?</h2>
+<p>Each row begins at a different point. Each column ends at the same mark across rows. If all three journeys share a final path, each duration should be a start contribution plus a mark contribution. Edit the synthetic example to test that necessary condition.</p>
+<div class="buttons"><button id="bad">Hidden contradiction</button><button id="good">Perfect agreement</button></div>
+<table class="times"><thead><tr><th>Start</th><th>A</th><th>B</th><th>C</th></tr></thead><tbody id="inputtable"></tbody></table>
+<div class="line"><label for="allow">Error allowed per time (±)</label><input type="number" min="0" max="1000000" step="0.001" id="allow" value="3"></div>
+<div class="result" id="cyclebox" aria-live="polite"><output id="verdict"></output><p id="why"></p></div>
+<p class="small">Values use a common time unit, up to three decimal places. This tests additivity alone. The archive includes a checker for missing entries, extra timing constraints and larger tables.</p>
+<details><summary>How the contradiction works</summary><p>In the first example the sums 34 + 74 + 114 and 46 + 86 + 66 should match because each uses every start and mark once. They differ by 24. With six errors of at most 3 we can absorb only 18. Every four-time comparison passes separately. Raising the allowance to 4 makes the entire table compatible. Passing does not prove a physical mechanism.</p></details></section>
+<footer>Sources &nbsp;·&nbsp; <a href="https://doi.org/10.3389/fpls.2021.723839">Xu et al., Figure 2</a> &nbsp;·&nbsp; <a href="https://rdrr.io/cran/lefko3/man/lathyrus.html">Swedish spring vetch data</a> &nbsp;·&nbsp; See the companion report and archive for proofs, code and limitations.</footer>
+</main>
+<script>
+'use strict';
+const caps=[["Constant high", 1100, [30100, 13000, 5800, 1200, 1100, 3500]], ["Constant moderate", 3000, [30200, 25100, 20500, 13300, 4300, 3000]], ["Constant low", 800, [13400, 11200, 8000, 3400, 800, 4500]], ["Moderate to high \u00b7 heading", 2000, [33200, 25400, 17800, 8600, 2000, 3700]], ["Low to high \u00b7 heading", 3100, [33300, 23600, 16300, 9400, 3700, 3100]], ["Low to moderate \u00b7 heading", 800, [6000, 5700, 4900, 2400, 800, 1900]], ["Moderate to high \u00b7 flowering", 3400, [34300, 34700, 27000, 14300, 4100, 3400]], ["Low to high \u00b7 flowering", 2300, [33000, 32000, 25100, 14700, 4000, 2300]], ["Low to moderate \u00b7 flowering", 1600, [7500, 7300, 5900, 3400, 1600, 1600]], ["Moderate to high \u00b7 maturity", 2400, [26600, 23300, 17000, 10100, 3200, 2400]], ["Low to high \u00b7 maturity", 1900, [8600, 7000, 4400, 3100, 1900, 2200]], ["Low to moderate \u00b7 maturity", 600, [6500, 6400, 4700, 2200, 600, 3400]]],study=[[0.01568877652334122, 0.021681632049861517], [0.007466192317055897, 0.010363537732640316], [0.00472533091496079, 0.006590839626899915], [0.0033549002139132366, 0.004704490574029716], [0.0025326417932847044, 0.0035726811423075953], [0.001984469512865683, 0.0028181415211595154], [0.0015929178839949533, 0.0022791846489108865], [0.0012929743294852125, 0.0018749669947244153], [0.0010538325090938612, 0.0015615034861358428], [0.0008625190527807802, 0.001319769985496495], [0.0007059898612518958, 0.0011229010270788306], [0.0005755488683111587, 0.000958843561730777], [0.00046517572043822743, 0.0008200257064362701], [0.00037057016511857194, 0.0007010389733266928], [0.00028857868384153727, 0.000597917137965059], [0.00021683613772413186, 0.0005076855320236295], [0.00015353389114995065, 0.0004280694091341329], [9.726522752845624e-05, 0.000357299522121247], [4.6919581130277034e-05, 0.00029397909689919124], [1.6084993719157401e-06, 0.00023699071419934102], [-3.959701996099297e-05, 0.00018542979651852415], [-7.879305766929248e-05, 0.00013855623499050882], [-0.00011458074427252247, 9.575863533449483e-05], [-0.0001473861236588166, 5.6527502316482005e-05], [-0.00017756707269420724, 2.0434859939910206e-05], [-0.00020542641026533704, -1.2881425330771457e-05], [-0.00023122209320156835, -4.3729837618439663e-05], [-0.00025517522735664025, -7.187318862667341e-05], [-0.00027747642122515553, -9.709520993420369e-05], [-0.00029836716845176584, -0.00012056776327439772], [-0.0003222542810906303, -0.00013865435225407047], [-0.0003446484491895658, -0.00015561052942251368], [-0.00036568539497947483, -0.00017153905948983912], [-0.0003854848733699775, -0.00018653061720026306], [-0.00040415295299530855, -0.00020066551447009133], [-0.00042178391708589904, -0.0002140151396693736], [-0.00043846185609051165, -0.0002266431635065325], [-0.0004542620088317236, -0.00023860655451015674], [-0.0004692518973297964, -0.00024995643828282585], [-0.00048349229140296564, -0.00026073882786686154], [-0.0004970380321067119, -0.00027099524722728574], [-0.0005099387375388513, -0.00028076326566578495], [-0.0005222394101601935, -0.0002900769576652842], [-0.0005339809612987474, -0.0002989673000284426], [-0.0005452006657200323, -0.0003074625160643495], [-0.0005559325569056091, -0.00031558837488130395], [-0.000566207771870523, -0.000323368452472005], [-0.0005760548528785655, -0.0003308243601630935], [-0.0005855000122128105, -0.0003379759450912804], [-0.0005945673651736855, -0.00034484146662233986], [-0.0006032791356655067, -0.00035143775201492637], [-0.0006116558380614886, -0.00035778033412318266], [-0.0006197164384802636, -0.00036388357351037267], [-0.0006274784981427878, -0.00036976076699433345], [-0.0006349583010903109, -0.0003754242443516047], [-0.0006421709682182798, -0.000380885454660402], [-0.0006491305593066708, -0.00038615504355485553], [-0.000655850164495462, -0.0003912429224874313], [-0.0006623419864575146, -0.00039615833094771647], [-0.0006686174143541655, -0.0004009098924593254], [-0.0006746870905164999, -0.0004055056650689144], [-0.0006805609706735977, -0.0004099531869491618], [-0.000686248378444756, -0.00041425951765860765], [-0.0006917580547230655, -0.00041843127553338336], [-0.0006970982025005039, -0.00042247467162739676], [-0.00070227652761802, -0.0004263955405670461], [-0.0007073002758663565, -0.0004301993686428253], [-0.0007121762668132713, -0.00043389131942225806], [-0.0007169109246892611, -0.0004374762571356203], [-0.0007215103066259368, -0.0004409587680571722], [-0.0007259801285080583, -0.00044434318007952544], [-0.000730325788671232, -0.00044763358065681334], [-0.0007345523896518531, -0.00045083383327307964], [-0.0007386647581735384, -0.0004539475925753928], [-0.0007426674635346454, -0.00045697831829631094], [-0.0007465648345441443, -0.0004599292880772049], [-0.0007503609751378121, -0.0004628036092923614], [-0.0007540597787931807, -0.00046560422996353947], [-0.0007576649418496793, -0.0004683339488455738], [-0.0007611799758297654, -0.0004709954247555573], [-0.0007646082188473802, -0.00047359118521097333], [-0.0007679528461816386, -0.0004761236344357694], [-0.0007712168800861558, -0.0004785950607876788], [-0.0007744031988977082, -0.000481007643655019], [-0.0007775145455019301, -0.00048336345986665707], [-0.0007805535352083793, -0.0004856644896547686]],odd=[1,3,5,7,9,11],$=s=>document.getElementById(s),put=(s,v)=>$(s).textContent=v;
+const preset=(id,arr,f)=>arr.forEach(v=>{const b=document.createElement('button');b.textContent=v;b.onclick=()=>f(v);$(id).appendChild(b)});
+function active(id,v){for(let b of $(id).children)b.setAttribute('aria-pressed',Number(b.textContent)===v)}
+function cap(){
+ const k=Math.round(1000*$('cap').valueAsNumber),ok=$('cap').validity.valid&&Number.isSafeInteger(k)&&k>=2725;
+ $('design').hidden=!ok;active('presets',k/1000);
+ if(!ok){put('msg','Enter at least 2.725 g, with up to three decimal places. A smaller common limit cannot fit the data.');return}
+ $('krange').value=Math.min(k,35000);$('krange').setAttribute('aria-valuetext',Math.min(k,35000)/1000+' grams');
+ let n=0,S=new Set(),pre=0,post=0,worst=0;
+ $('rows').innerHTML=caps.map(([l,g,ts])=>{const loss=.50+(k-g)/2000;pre+=loss;post+=Math.min(.5,loss);worst=Math.max(worst,Math.min(.5,loss));
+ return '<tr><th scope="row">'+l+'</th>'+ts.map((t,i)=>{let on=k>t;if(on){n++;S.add(odd[i])}return '<td class="'+(on?'on':'')+'" title="Required above '+(t/1000)+' g" aria-label="'+odd[i]+(on?' required':' optional')+'">'+(on?odd[i]:'·')+'</td>'}).join('')+'</tr>'}).join('');
+ const next=Math.min(...caps.flatMap(c=>c[2]).filter(t=>t>=k));
+ put('msg',isFinite(next)?'The next increase occurs strictly above '+next/1000+' g.':'Every missing mean is now required.'+(k>35000?' The slider ends at 35 g. The numbers use the typed value.':''));
+ put('n',n+' / 72');put('common',S.size*12+' / 72');put('maxloss',worst.toFixed(2)+' g');put('same','A shared plan would measure '+odd.filter(t=>S.has(t)).join(', ')+' grasses in each water condition.');put('loss',(pre/12).toFixed(4)+' g → '+(post/12).toFixed(4)+' g');
+}
+function z(){
+ const t=Math.round(10000*$('z').valueAsNumber),ok=Number.isSafeInteger(t)&&$('z').validity.valid;
+ active('zc',t/10000);$('answer').classList.toggle('warn',!ok||t<504625||t>512625);
+ if(!ok||t<475375||t>512625){put('action',ok?'Outside this model':'Check the value');put('risk',ok?'No compatible profile exists. Reassess the assumptions before making a decision.':'Enter a number with up to four decimal places.');return}
+ $('zr').value=t;$('zr').setAttribute('aria-valuetext',t/10000+' grams');
+ const loss=Math.max(0,Math.min(t-465250,12625,509625-t));
+ put('action',loss<=5000?'Stop and choose 9 grasses':'Measure 7 grasses as well');put('risk','If you stop now, '+(t===497000?'9 and 10 tie':(t>497000?'9':'10')+' grasses minimise the worst shortfall')+' at '+(loss/10000).toFixed(4)+' g. '+(loss>5000?'After the second reading, choose the largest reported mean across all tested counts.':'The 0.50 g guarantee already holds.'));
+}
+function m(){const i=Number($('m').value),[lo,hi]=study[i-1];put('size',i+' / 86');active('mc',i);$('cursor').style.left=(i-.5)*100/86+'%';put('fav',lo>0?'Separate rates win on average':hi<0?'One common rate wins on average':'The missing fates can change the winner');$('effect').classList.toggle('warn',lo<=0&&hi>=0);put('range','Reduction in mean squared error from using stage labels ranges from '+lo.toFixed(8)+' to '+hi.toFixed(8)+'.')}
+$('cap').oninput=cap;$('krange').oninput=()=>{$('cap').value=$('krange').value/1000;cap()};$('z').oninput=z;$('zr').oninput=()=>{$('z').value=$('zr').value/10000;z()};$('m').oninput=m;
+preset('presets',[2.725,3,4,6,10,35],v=>{$('cap').value=v;cap()});preset('zc',[49.7,50.4625,50.75,51.3],v=>{$('z').value=v;z()});preset('mc',[1,20,23,26,86],v=>{$('m').value=v;m()});cap();z();m();
+const perm=[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]];
+$('inputtable').innerHTML=[0,1,2].map(i=>'<tr><th scope="row">'+(i+1)+'</th>'+[0,1,2].map(j=>'<td><input type="number" min="0" max="1000000" step="0.001" aria-label="Start '+(i+1)+' to '+('ABC'[j])+'" id="time'+(i*3+j)+'"></td>').join('')+'</tr>').join('');
+const entries=Array.from({length:9},(_,i)=>$('time'+i));
+function evaluateTime(vals){
+ let four=0,six=0;
+ for(let [i,p] of perm.entries())for(let q of perm.slice(0,i)){
+  const a=Math.abs(p.reduce((v,k,r)=>v+vals[3*r+k]-vals[3*r+q[r]],0));
+  if(p.some((k,j)=>k===q[j]))four=Math.max(four,a);else six=Math.max(six,a)
+ }
+ return [four,six]
+}
+function timeTest(){
+ if([...entries,$('allow')].some(t=>!t.validity.valid||!Number.isFinite(t.valueAsNumber))){put('verdict','Check the entries');put('why','Use all nine times and an allowance between 0 and 1,000,000, with at most three decimal places.');return}
+ const [four,six]=evaluateTime(entries.map(i=>Math.round(i.valueAsNumber*1000))),e=Math.round($('allow').valueAsNumber*1000);
+ const fail=four>4*e||six>6*e;
+ $('cyclebox').classList.toggle('warn',fail);
+ put('verdict',four>4*e?'A four-time comparison already fails':fail?'All four-time checks pass, yet the table fails':'A shared additive model is possible');
+ put('why','The largest four-time gap is '+(four/1000)+' against an allowance of '+(4*e/1000)+'. The largest six-time gap is '+(six/1000)+' against '+(6*e/1000)+'. The minimum common error allowance is approximately '+Number(Math.max(four/4000,six/6000).toFixed(6))+'.');
+}
+function setTimes(v){entries.forEach((t,i)=>t.value=v[i]);$('allow').value=3;timeTest()}
+for(let e of [...entries,$('allow')])e.oninput=timeTest;
+$('good').onclick=()=>setTimes([30,50,70,50,70,90,70,90,110]);$('bad').onclick=()=>setTimes([34,46,70,50,74,86,66,90,114]);$('bad').click();
+</script>
+</html>

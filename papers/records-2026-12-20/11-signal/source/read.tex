@@ -1,0 +1,34 @@
+\newpage
+\hd{14}{Can the first disturbance carry a bit?}
+A reversible walk gives a second, independent obstruction. On each integer site rotate the two directions by
+\[
+             C=\begin{pmatrix}c&-s\\s&c\end{pmatrix},\qquad c=3/5,\quad s=4/5 ,
+\]
+then shift the first component right and the second left by one site. Keep the empty state fixed. Prepare a single excitation at zero in $C^{\mathsf T}|R\rangle$. The full evolution is unitary. No external bath removes a signal.
+
+There is exactly one path to site $N$ at tick $N$. Its amplitude is $c^{N-1}$. Thus the outer support speed is one. The Fourier step has eigenphases $\pm\omega(k)$ with $\cos\omega=c\cos k$. Differentiation gives $|\omega'|\le c$. The transport boundary in the sense below is only 0.6. See Sunada and Tate [4] for the detailed walk asymptotics.
+
+\subh{How hard is it to tell that anything happened?}
+If the receiver has access only to a region with excitation probability $p$, an equal-prior test of empty versus occupied has optimal success $(1+p)/2$. With a phase reference, encoding the signs of an equal superposition of empty and occupied gives $(1+\sqrt p)/2$. Tracing over everything outside the receiver gives the two-state channel used in the kit.
+
+For $M$ independent occupation launches, stop at the first click. With no false counts the success is $1-(1-p)^M/2$. Even a joint quantum code on $M$ parallel vacuum-or-one launch modes has expected output occupation at most $Mp$. The probability of any occupation is at most $Mp$. Each received word is within trace distance $\sqrt{Mp}$ of the vacuum, so binary success is at most $1/2+\sqrt{Mp}$. This comparison assumes no external reference entangled with the code and no intermediate access. At 90 percent accuracy one needs at least $0.16/p$ trials or modes.
+
+\subh{Why this matters for a bounded observer}
+A nonzero matrix element on the first possible site qualifies as a causal influence. A fixed detection budget gives a different question. In this walk the two answers remain separated over arbitrarily long distances, even though the complete dynamics reverses exactly.
+
+\newpage
+\hd{15}{Count the resources at the receiver}
+For every $v>c$, access even to the whole region $x\ge vN$ costs exponentially many launch modes at fixed distinguishing probability. To see this for $v\le1$, weight the amplitudes by $e^{\kappa x}$ and put $\beta=\operatorname{arsinh}(c\sinh\kappa)$. The shifted Fourier step has eigenvalue moduli at most $e^\beta$. Indeed its half trace lies on an ellipse of semiaxes $c\cosh\kappa,c\sinh\kappa$, inside the ellipse with semiaxes $\cosh\beta,\sinh\beta$ for $(z+z^{-1})/2$. Its determinant is one.
+
+Triangularizing each two-by-two step bounds its $N$th power by $(1+N e^{\kappa-\beta})e^{N\beta}$. Summing the weighted squared amplitudes gives
+\[
+        \Pr(x\ge vN)\le(1+N e^{\kappa-\beta})^2 e^{-2N(v\kappa-\beta)} .
+\]
+A small positive $\kappa$ works since $\beta'(0)=c$. At $v=0.8$ and 10,240 ticks the computed tail probability has base-ten logarithm about $-1310.60$. The numerical walk rescales amplitudes to avoid underflow.
+
+\includegraphics[width=\linewidth]{walk}
+\capn{Both axes are logarithmic. The wide receiver covers a growing region. The one-site receiver covers a single site for each trial. Both are read at the end of the walk.}
+
+At the parity-compatible site nearest $0.6N$ the cubic stationary point of the Fourier phase gives $p$ of order $N^{-2/3}$ [4]. Thus a polynomial number of parallel launches suffices at that speed. At 10,240 ticks the one-site probability was $0.00263153$, needing 611 independent launches for 90 percent success. The wide receiver needed three. Reversing the walk recovered the launch state with norm error below $4.4\times10^{-13}$.
+
+\hi{The budget must be named.} Parallel trials cost hardware. Serial trials cost extra time. Dividing the single-run distance by a single run's duration while silently performing 611 serial runs would misstate the communication speed.

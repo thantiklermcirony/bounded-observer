@@ -1,0 +1,116 @@
+\newpage
+\hd{4}{What the AI sessions actually solved}
+We supplied exact frequency tables for 40 finite devices. Each device has two equally probable mechanisms and two equally probable independent mounting positions. A state consists of three bits $(M,W,P)$. The standard choices recover a missing earlier reading $M$, wait for $W$, apply a pulse for $P$, read $W\mathbin{\mathrm{XOR}}P$ with a joint detector, or stop. Every measurement costs $1/32$ of a correct guess. Learning the mounting first costs another $1/32$.
+
+The participant had to choose under hidden and known mounting, decide whether to pay for the context, forecast both event rates for the hidden choice, and separately design a free-form binary detector. The scorer enumerated all 256 binary masks of the eight states. It checked each submitted mask by its achieved separation, allowing equivalent designs.
+
+\subh{One attempt per fresh context}
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Session & Items & All choices & Buy & Forecast & Detector\\
+\midrule
+Unaided 1 & 10 & 10 & 10 & 10 & 10\\
+Unaided 2 & 10 & 10 & 10 & 10 & 10\\
+Calculation allowed & 40 & 40 & 40 & 40 & 40\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\capn{All rows were completely correct. The two unaided contexts received the same ten cases and produced identical answers. Those ten also occur in the full packet. The three contexts used the same underlying assistant system. No answer key or feedback was provided during elicitation.}
+
+\textbf{The test reached its ceiling.} These results show that the sessions could solve the supplied decision problems. They do not establish the ability to discover a missing variable in unfamiliar data or any advantage of one model over another. The sessions are not independent samples of scientific intelligence.
+
+\subh{What the answer key reveals}
+The optimum with hidden mounting chose to skip in 19 of 40 cases. Free early context helped in 12, and nine justified the additional fee. Allowing a custom detector improved the net value at the same measurement cost in six cases. Eight had identical full state laws after averaging over mounting, so no hidden-context detector could separate them. In four of those eight, revealing the mounting restored a signal.
+
+The best fixed standard action, the pulse, earned 0.820 points above guessing on average. Choosing separately for each supplied table earned 9.727. Optional context purchase raised that to 12.578. Those comparisons describe the constructed mix.
+
+Two further unaided sessions received the prose-only calibration problem on page 3. Both met all five rubric items, including the sharp range and the correct switching rule. This follow-up was written after the first pilot. The question still asked explicitly for a missing summary. Whether a system would request it spontaneously is open.
+
+\newpage
+\hd{5}{A real archive with a fixed reading budget}
+\textbf{Prediction recorded before reading the data rows.} Given the first Landsat band, choosing a second band separately for each pixel will improve accuracy by at least one percentage point over the best fixed addition selected on training data.
+
+We used the UCI Statlog Landsat archive [6]. Its 3-by-3 image patches come from one small scene. We retained only the centre pixel's four values, columns 17--20, and its six-class label. The initial band was always visible. Exactly one other value could be requested. Each request cost one band by design. We used the supplied 4,435 training and 2,000 test rows.
+
+\subh{A rule that can be read by hand}
+\includegraphics[width=\linewidth]{policy.pdf}
+\capn{\textbf{The first band chooses the second.} First row gives inclusive ranges of digital readings. The bottom row counts extra correct classifications relative to always adding band 2. Test labels were used only to score the frozen policy.}
+
+Each band was divided into eight bins using training quantiles. A classifier predicts the most frequent training label for the observed cell, falling back to the first band for unseen cells. We split training rows into five folds. Each row received one prediction per candidate from the other four folds. The highest count correct determined the best addition overall and in each initial bin. We refitted classifiers on all training rows.
+
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Information used & Values per case & Correct & Accuracy\\
+\midrule
+Band 1 & 1 & 1,100 & 55.00\%\\
+Bands 1 and 2, selected fixed rule & 2 & 1,582 & 79.10\%\\
+Bands 1 and 3 & 2 & 1,565 & 78.25\%\\
+Bands 1 and 4 & 2 & 1,575 & 78.75\%\\
+Band 1, then selected by bin & 2 & \hi{1,626} & \hi{81.30\%}\\
+All four, separate comparison & 4 & 1,639 & 81.95\%\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+The rule requested band 2 on 690 rows, band 3 on 287 and band 4 on 1,023. It corrected 83 fixed-rule mistakes, introduced 39 and tied on correctness for 1,878. The \textbf{net gain of 44 correct labels} equals 2.20 percentage points. Starting instead with bands 2, 3 and 4 yielded gains of 0.95, 0.50 and 1.80 points.
+
+A separate implementation reproduced the scores. Nearby locations may be correlated, and test and training pixels come from the same scene. These figures describe the supplied split. The tabular acquisition rule was executed by code. The AI sessions did not classify these pixels.
+
+\newpage
+\hd{6}{The baseline that changes the conclusion}
+After seeing the satellite result, we fixed a second protocol for a different data source. We asked whether the same procedure would transfer across geographic boundaries in the UCI Covertype archive [7]. We held out each of four Colorado wilderness areas in turn and trained on the remaining three. The target was the seven-way forest cover label.
+
+The first observation was elevation. The next choice was aspect, slope or horizontal distance to hydrology. We kept the same binning, voting and five-fold selection rules. Areas determined the outer split and were excluded from predictors. The transfer target required a win over a training-selected fixed addition in at least three areas and an equally weighted mean gain of at least one point.
+
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Held-out area & Rows & Elevation & Fixed pair & Adaptive pair\\
+\midrule
+Rawah & 260,796 & 73.30\% & 68.20\% & 70.54\%\\
+Neota & 29,884 & 61.92\% & 60.64\% & 61.06\%\\
+Comanche Peak & 253,364 & 62.16\% & 62.71\% & 62.42\%\\
+Cache la Poudre & 36,968 & 8.19\% & 8.19\% & 10.98\%\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\includegraphics[width=\linewidth]{gain.pdf}
+\capn{\textcolor{tea}{\textbf{Upper marks}} compare the adaptive pair with the fixed pair. \textcolor{rust}{\textbf{Lower marks}} compare the same adaptive predictions with stopping after elevation. Positive values favour the adaptive pair.}
+
+\subh{A narrower success than the original target suggests}
+Against the training-selected fixed pair, the rule won in three areas. The mean gain was \hi{1.314 points} with equal area weights and 1.119 points with equal row weights. Both implementations agreed. Against elevation alone, the respective figures were \warn{$-0.139$ and $-0.991$ points}. The adaptive pair classified 364,423 rows correctly, 5,757 fewer than elevation alone.
+
+A flexible observer could ignore a harmful measurement. Here a trained classifier used the added feature even when its training relationship failed to transfer. The result shows a limitation of this learned policy. It cannot show that optional free information reduces the best attainable expected performance.
+
+\newpage
+\hd{7}{What failed, and when to stop}
+\subh{A geographic shift that defeats the rule}
+Cache la Poudre supplies the largest fixed-pair improvement and the weakest absolute result. All its elevations fell in the lowest training bin. The adaptive rule therefore selected aspect on every row. Its apparent advantage there was a different fixed choice. It cannot be attributed to within-area adaptation.
+
+Of 36,968 locations, 14,462 had elevations below the training minimum. A cover class represented by 2,747 locations was absent from training altogether. The other three areas alone averaged a gain of 0.820 points over the training-selected fixed pair. That exclusion is a diagnostic made after seeing the data. The four-area result remains the planned comparison.
+
+\subh{How much information needs to reach the selector?}
+The pre-specified secondary forest rule learned a single elevation threshold and one choice on either side. It beat the training-selected fixed pair by 1.409 points averaged over areas, improving in two areas, tying in one and losing in one. This bit only selected the feature. The classifier still saw the original elevation bin. Applying that idea retrospectively on Landsat gained just 0.50 points over the fixed pair.
+
+\subh{An exploratory stopping rule}
+After the main results, we gave each bin a fourth action, stop and use the initial classifier. We chose the action with the greatest out-of-fold training accuracy less an acquisition fee, favouring stopping on ties. We tried fees of zero and $1/32$ of a correct answer. These checks reuse the evaluation sets.
+
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Result & Free extra reading & Fee $1/32$\\
+\midrule
+Landsat readings requested out of 2,000 & 1,762 & 1,762\\
+Landsat correct with stop available & 1,626 & 1,626\\
+Forest mean net gain over elevation, points & $-0.139$ & $-0.944$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+For the 238 test pixels with band 1 readings of at least 88, all three two-band classifiers gave the same predictions as band 1 alone. The rule skipped those 238 readings, an 11.9\% reduction in additional requests with unchanged predictions. Physical savings would depend on the instrument, including whether the bands can be collected separately.
+
+\textbf{Decision.} A controller should be evaluated against a credible stop policy under distribution shift. The particular learned stop rule above failed to establish a general advantage. The forest result makes this an essential test for the next study.
+
+\input{next.tex}

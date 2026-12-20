@@ -1,0 +1,130 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,graphicx,xcolor,fancyhdr,geometry}
+\geometry{left=23mm,right=23mm,top=22mm,bottom=23mm,headheight=14pt,headsep=9mm}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{132F3D}
+\definecolor{tea}{HTML}{00685F}
+\definecolor{rust}{HTML}{A6471F}
+\definecolor{dim}{HTML}{425C69}
+\hypersetup{colorlinks=true,urlcolor=tea,linkcolor=tea,pdftitle={The Experiment You Cannot Choose from Your Evidence},pdfauthor={Working paper prepared for Daniel J. Murray}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\color{dim}THE BOUNDED OBSERVER \quad / \quad SCIENTIFIC DISCOVERY}
+\rhead{\sffamily\small\color{dim}19 December 2026}
+\lfoot{\footnotesize\sffamily\color{dim}Experimental design \hspace{1em} / \hspace{1em} Working paper 0.1 \hspace{1em} / \hspace{1em} For independent review}
+\rfoot{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\linespread{1.07}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6.2pt}
+\setlength{\emergencystretch}{1.5em}
+\renewcommand{\arraystretch}{1.2}
+\newcommand{\hd}[2]{\pdfbookmark[1]{#2}{sec#1}{\sffamily\bfseries\fontsize{18.3}{22}\selectfont\color{ink}#1\hspace{.6em}#2\par}\nobreak}
+\newcommand{\subh}[1]{\par\vspace{3pt}{\large\sffamily\bfseries\color{tea}#1\par}\nobreak}
+\newcommand{\capn}[1]{\par{\sffamily\small\color{dim}#1\par}}
+\newcommand{\hi}[1]{\textcolor{tea}{\textbf{#1}}}
+\newcommand{\warn}[1]{\textcolor{rust}{\textbf{#1}}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\tot}{\operatorname{TV}}
+\newcommand{\refitem}[2]{\par\hangindent=2.15em\hangafter=1\makebox[2.15em][l]{\textsf{[#1]}}#2}
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\pdfbookmark[0]{The Experiment You Cannot Choose from Your Evidence}{title}
+{\sffamily\bfseries\fontsize{24}{27}\selectfont The Experiment You Cannot\\Choose from Your Evidence\par}
+{\sffamily\fontsize{14}{17}\selectfont\color{tea}When to recover a record, change an instrument or stop\par}
+\capn{A study for Daniel J. Murray's \emph{Bounded Observer} programme [1]. AI-assisted draft. Authorship, external verification and publication remain open.}
+
+A laboratory must decide which of two equally likely sources produced a specimen. On separate specimens, each sensor reads one 60\% of the time for A and 40\% for B. The lab can now use both sensors on the same specimen or choose a reference test that is 70\% accurate. Which should it use?
+
+\includegraphics[width=\linewidth]{paired.pdf}
+\capn{\textbf{Two worlds fit the entire archive.} Each row is a distribution over the four paired readings, conditional on source. Every individual sensor has the same rates in both worlds. The better experiment changes.}
+
+\subh{Abstract}
+We give an exact example in which knowing every single-sensor rate leaves the best next measurement unidentified. One signed difference from paired calibration resolves the choice. We distinguish information needed to select an experiment from information needed to interpret its result. In 40 constructed problems, context improved the decision in 12 and justified its price in nine. All three AI sessions solved their assigned tasks, exposing a ceiling in this pilot.
+
+On 2,000 held-out Landsat pixels, selecting the next spectral band from the first reading raised classification accuracy from \hi{79.10\% to 81.30\%}. Across four forest regions the rule beat a training-selected fixed addition by 1.31 percentage points on average, yet trailed stopping after elevation alone by 0.14 points. A claim about the value of another measurement therefore needs a stopping comparison.
+
+\capn{The two field studies replay existing records under restricted access. No physical device was operated. The signed analysis plans establish file timing. They are not public registrations.}
+
+\newpage
+\hd{1}{What a record can decide}
+A record is adequate for a decision if it preserves the distinctions that would change what the observer should do. This is a testable reading of the question raised in \emph{The Bounded Observer} [1]. It also has a precise precedent in decision theory [2].
+
+\subh{A common optimal rule}
+Fix a record $r$. Let $c$ range over finitely many contexts compatible with it, each with positive conditional probability. A strategy $s$ specifies a measurement and how to act on its outcome. Include a strategy that stops. Let $u(s,c)$ be expected reward less costs. The gross value of seeing the context before committing is
+\[
+ V(r)=\E_{c\mid r}\max_s u(s,c)-\max_s\E_{c\mid r}u(s,c)\ \ge 0.
+\]
+Here and throughout the strategy set is finite. The value is zero exactly when some strategy is optimal in every compatible context.
+
+\textbf{Proof.} Choose a strategy attaining the second maximum. Its regret relative to the best strategy at each $c$ is nonnegative. The mean regret vanishes exactly when every one of those regrets is zero. A random mixture cannot improve on the best expected value of its components. \hfill$\square$
+
+With no trustworthy probabilities over contexts the common-optimum test still determines whether one strategy is always best. To choose under ambiguity one must specify a criterion. For the laboratory on page 1 we maximise the worst-case probability of a correct answer.
+
+\subh{A sensor and an interpretation are separate decisions}
+Suppose a binary readout $Y$ is the only new observation and the two sources have equal prior probability. For each experiment $e$ write
+\[
+ d_e(c)=\Pr(Y=1\mid A,e,c)-\Pr(Y=1\mid B,e,c).
+\]
+The optimal rule guesses A on a one when $d_e(c)>0$ and reverses the assignment when $d_e(c)<0$. Accuracy is $\tfrac12+\tfrac12|d_e(c)|$.
+
+If context reverses the sign, pooling readings can erase all the evidence. In that case the experiment's name can be the same in every context even though its interpretation changes. A record of which instrument was used may leave out exactly what a later analyst needs.
+
+\subh{What a longer history can buy}
+Lost metadata can be recovered if a log exists. A missing joint observation poses a different problem. When two candidate worlds have identical laws for every permitted record, any statistic of those records has the same law in both. Repeating the identical observation scheme cannot guarantee a distinction. A different observation may.
+
+\newpage
+\hd{2}{One missing number reverses the choice}
+Use the two sensors from page 1. Earlier trials used separate specimens, so the record contains only the source-conditioned marginal rates. Assume these rates remain valid when the sensors operate together. Write
+\[
+ a=\Pr(11\mid A),\quad b=\Pr(11\mid B),\quad d=a-b.
+\]
+Nonnegative cell probabilities require $0.2\le a\le0.6$ and $0\le b\le0.4$. Every pair in this rectangle is feasible. The four differences, in the order $11,10,01,00$, are $d,0.2-d,0.2-d,d-0.4$.
+
+\textbf{Sharp bound.} Guess the more likely source at each outcome. With equal priors, accuracy equals half the sum of the larger cell probabilities. Hence
+\[
+ A^*(d)=\tfrac12+\tfrac14\left(|d|+2|0.2-d|+|d-0.4|\right).
+\]
+\includegraphics[width=\linewidth]{sensor-curve.pdf}
+\capn{\textbf{Calibration changes the decision.} The solid curve assumes the difference $d$ is known. The dashed reference test is calibrated to 70\% accuracy for either source. Both tests cost the same.}
+
+The minimum is 60\% at $d=0.2$ and the maximum is 90\% at either endpoint. The two tables on page 1 attain those limits. Following either sensor alone guarantees 60\%, and the first table rules out a better guarantee for the pair. \textbf{With the current archive, choose the reference under the worst-case criterion.}
+
+\subh{What the laboratory should record}
+On a labelled calibration sample, collect both readings on each specimen. Keep the signed difference in how often both fire. Choose the pair when $d<0$ or $d>0.4$, the reference for $0<d<0.4$, and either at the two ties. A single decision bit suffices to select the instrument once calibrated. The signed value also determines the interpretation of each paired outcome.
+
+A real calibration estimates $d$. If its uncertainty interval crosses a decision boundary, the exact comparison is unresolved. The example assumes stable source laws and makes no claim about any particular physical sensor.
+
+\newpage
+\hd{3}{How much is a missing record worth?}
+The synthetic laboratory separates three times at which the observer might learn the mounting position $c$. This is independent of the source, so revealing it alone cannot improve the guess. It may change the choice of experiment, the interpretation of its reading, or both.
+
+\subh{Three values, computed on the same cases}
+Each measurement $e$ has cost $k_e$. Include a free stop option with zero contrast. Define the following net improvements over guessing, with $c$ equally likely to be zero or one.
+\begin{align*}
+ U_{\rm hidden}&=\max_e\ \bigl(\tfrac12|\E d_e|-k_e\bigr),\\
+ U_{\rm late}&=\max_e\ \bigl(\tfrac12\E |d_e|-k_e\bigr),\\
+ U_{\rm early}&=\E\max_e\ \bigl(\tfrac12 |d_e|-k_e\bigr).
+\end{align*}
+A late record arrives after choosing the measurement but before interpreting it. The triangle inequality gives $U_{\rm late}\ge U_{\rm hidden}$. Moving the maximum inside the average gives $U_{\rm early}\ge U_{\rm late}$. The first gain pays for interpretation. The second pays for changing the measurement. These are different predictions about the usefulness of a record.
+
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Access to mounting position & Hidden & Late & Early\\
+\midrule
+Average net score above guessing, points & 9.727 & 12.070 & 13.398\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\capn{One point is 0.01 expected reward. The late comparison is an explanatory analysis added after the original scoring. The 40 generated cases were deliberately balanced by construction family.}
+
+\subh{Two cases where context helps for different reasons}
+\textbf{Interpretation.} In case \texttt{4d289a6f}, waiting is best at either mounting. At position zero, the one rates for A and B are $6/16$ and $14/16$. At position one they are $11/16$ and $3/16$. Both sources average to $17/32$. Waiting has no value at hidden orientation. A late record restores the full net gain of 21.875 points, even though the apparatus never changes.
+
+\textbf{Selection.} In \texttt{0d05b43e}, waiting works at position zero and a pulse works at position one. A late record cannot recover the measurement that was never taken. Early access adds 12.5 points over late access.
+
+\textbf{Implication.} Ask when a datum must become available. Some information belongs in an archive. Some must reach the controller before it acts.
+
+\input{results.tex}

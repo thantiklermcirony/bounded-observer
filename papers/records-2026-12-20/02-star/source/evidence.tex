@@ -1,0 +1,134 @@
+\newpage
+\hd{4}{The spherical case under these inputs}
+With $c=1$, consider a static metric $\mathrm ds^2=-N^2\mathrm dt^2+\psi^4\delta_{ij}\mathrm dx^i\mathrm dx^j$, zero shift and fluid at rest. The continuum equations from the preceding construction are
+\[
+ -\Delta\psi=2\pi G\psi^5\varepsilon,\qquad
+ \Delta\chi=2\pi G\chi\psi^4(\varepsilon+6p),\qquad
+ N=\chi/\psi,\quad N\varepsilon'(n)=C_0 .
+\]
+These are the familiar equations for spherical stars in isotropic coordinates. Here we check exactly what they imply.
+
+\subh{The components they fix directly}
+The spatial scalar curvature is $R^{(3)}=-8\psi^{-5}\Delta\psi=16\pi G\varepsilon$. With vanishing extrinsic curvature this gives the normal Einstein equation. Momentum components vanish by staticity and zero flow. Combining the first two equations gives $D^2 N=4\pi G N(\varepsilon+3p)$ for the spatial covariant Laplacian. Since the spacetime normal Ricci component is $D^2N/N$, the remaining spatial residual has zero trace.
+
+\subh{Why the last component vanishes}
+Let $E^\mu{}_\nu=G^\mu{}_\nu-8\pi G T^\mu{}_\nu$. Spherical symmetry now gives $E^\mu{}_\nu=\mathrm{diag}(0,q,-q/2,-q/2)$. Hydrostatic balance gives stress conservation. The contracted Bianchi identity therefore implies $\nabla_\mu E^\mu{}_r=0$. With areal radius $\mathcal R=r\psi^2$ this reads
+\[
+ q'+(N'/N+3\mathcal R'/\mathcal R)q=0,\qquad
+ (N\mathcal R^3 q)'=0.
+\]
+For a regular centre, bounded $q$ and finite positive lapse, the constant is zero. Smooth matching through the surface without a singular layer carries this conclusion into the exterior. Thus all components of Einstein's equation hold on this regular static spherical branch. In reverse, these equations follow from the same Einstein system.
+
+\warn{Scope.} The result uses physical hypotheses stated in sections 2 and 3. It is a recovery of a known sector of general relativity. It does not establish dynamic stability or show that the original observer law forces these hypotheses.
+
+\proofs{Lean \quad StaticRadial.regular\_center checks the last scalar implication. Tensor geometry is on paper. Compare \href{https://arxiv.org/pdf/gr-qc/0211028\#page=25}{Baumgarte and Shapiro, equations 3.25--29}, and \href{https://arxiv.org/pdf/1606.04881\#page=6}{the isotropic stellar equations in section VI}.}
+
+\newpage
+\hd{5}{Moving the source without changing its total}
+\subh{A prediction available before solving the network}
+Let $\psi=1+\lambda u+O(\lambda^2)$ near flat space for source $\lambda m$, so $-\Delta u=2\pi Gm$. Here $m$ denotes bare rest energy density. Take an ordinary sphere of radius $R$. Its area changes at rate $4\int_{\partial B}u$ and its volume at $6\int_B u$. Subtracting $2/R$ times the volume change gives the surface change at fixed volume. The same subtraction cancels any first-order displacement of the sphere because its mean curvature is constant.
+
+For $W=(R^2-|x|^2)/(2R)$ inside the sphere, $W=0$ and $\partial_\nu W=-1$ at the boundary, while $\Delta W=-3/R$. Green's identity yields
+\[
+ \boxed{\ \dot A_V=4\int_{\partial B}u-\frac{12}{R}\int_B u
+     =4\int_B W\,\Delta u=-8\pi G\int_B W m\ } .
+\]
+This leading prediction holds for arbitrary smooth weak sources, including nonuniform ones. It requires no reconstruction of the surrounding field. For uniform $m$ the weighted integral is $4\pi R^4m/15$. A fixed density of storage per area $\eta$ would give the desired $-2\pi$ information coefficient for $\eta=1/(4G)$. The model does not fix that density in physical units.
+
+\subh{A finite independent readout}
+Set $R=G=g=K=1$. Distribute the same integer total uniformly by coordinate volume in one spherical band. Compute the prediction using only occupations, then solve the nonlinear equation, count the open routes and measure the volume by local signal steps. Subtract the area of a flat sphere of that measured volume. These are snapshots away from hydrostatic equilibrium. For bare amount $10^{-4}$, at 1,024 shells per radius, the results are
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Band & Predicted area change & Counted change & Relative gap\\\midrule
+$0.125$--$0.375$ & $-0.001146984$ & $-0.001147700$ & $0.0624\%$\\
+$0.625$--$0.875$ & $-0.000517246$ & $-0.000517341$ & $0.0183\%$\\
+$1.125$--$1.375$ & $0$ & $0$ to precision & ---\\\bottomrule
+\end{tabular}
+\end{center}
+At bare amount $0.01$ the inner-band discrepancy grows to about $5.41\%$. The linear rule has a real range of applicability. For an exterior spherical shell the entire source-free interior has constant $\psi$ by regularity. The equal-volume difference vanishes even for finite strength.
+
+\proofs{move\_source.py and move.csv contain 27 tests, including unrounded comparisons. The weight also appears in \href{https://arxiv.org/abs/1505.04753}{Jacobson's entanglement-equilibrium argument}. Here it follows from the assumed scale equation and the geometry of a sphere.}
+
+\newpage
+\hd{6}{How the finite switches make a ruler}
+\subh{Making the source discrete}
+Use concentric cells centred at $r_i=(i+1/2)H$, with coordinate volume $v_i=4\pi H^3(3i^2+3i+1)/3$. For neighbouring cells use conductance
+\[
+ c_{i,i+1}=\frac{4\pi}{1/r_i-1/r_{i+1}}
+\]
+and $4\pi r_{\rm last}$ from the last centre to infinity. This is the exact radial conductance of an empty annulus. The central boundary has zero flux. Each shell carries $k_i$ occupied switches, so $b_i=k_i d^2$ in the dimensionless tests. The matter cost $U_i=b_i+b_i^2/(v_i\psi_i^6)$ includes contact repulsion. Choosing the particle increment equal to $d^2$ is a numerical refinement convention.
+
+\subh{One scale for serial paths and parallel storage}
+At each centre round $H\psi_i^2/d$ to an integer $s_i$. A reciprocal chain of $s_i$ unit delays returns a pulse after $2s_i$ local ticks. Adding half-return lengths $d s_i$ gives proper radial distance. Reading lengths in all three dimensions gives volume $v_i(s_i d/H)^3$. We count delays algebraically. This uses locally calibrated clocks and neglects dispersion.
+
+At the outer face of shell $i$, interpolate $\psi$ in inverse radius and form the analogous face dial $s$. Let $z=(i+1)s$. Give an angular circuit $\mathrm{round}(2\pi z)$ ticks and the interface $\mathrm{round}(4\pi z^2)$ parallel positions. Each occupied switch closes one. For $B_i$ remaining open positions, each with two distinguishable settings, the capacity is $B_i$ bits at fixed pattern. The inferred radius is $d\sqrt{B_i/(4\pi)}$. The angular circuit gives a second reading.
+
+\warn{What was put in.} This is an aggregate spherical network. Both readings use the same scale and the laws of spherical packing. Agreement of these two dials checks rounding and blockage, and cannot separately validate those laws. One may pad the finite register with inert unused slots. The computation uses multiplicities, with no enumeration of an exponential Hilbert space.
+
+\subh{Which effect survives?}
+At bounded density the direct blockage removes area $k_i d^2=b_i=O(H)$ at a fixed macroscopic radius. The dominant continuum effect comes from collective adjustment of $\psi$. Full bits per unit area diverge as $d^{-2}$. We compare $d^2 B_i$, a calibrated area. Neither a finite entropy density nor universal gravitational coupling follows from one bit per opening.
+
+\proofs{web\_star.py implements the shell geometry. Stellar runs use $d=H^2$. For the small difference of large areas in section 5, $d=H^3/64$. The two readout resolutions are specified before the runs.}
+
+\newpage
+\hd{7}{Two independent ways to calculate a star}
+Use $G=c=g=K=1$. At five central densities, integrate section 4 outward until the first zero of density. Start with $\psi_c=\chi_c=1$ by coordinate choices and use $n=[(1+2n_c)\psi/\chi-1]/2$. Match the exterior harmonic solutions and normalize to unity at infinity. If $\psi=a+B/r$, $\chi=b-C/r$ outside, the asymptotic radial coordinate is $a^2 r$, the flux mass is $2aB$ and the clock field gives a second estimate $2a^2 C/b$.
+
+The independent benchmark integrates the \href{https://arxiv.org/pdf/gr-qc/0003088\#page=3}{Tolman--Oppenheimer--Volkoff equations} directly in areal radius $R$,
+\[
+ \frac{\mathrm dm}{\mathrm dR}=4\pi R^2\varepsilon,\qquad
+ \frac{\mathrm dp}{\mathrm dR}=-(\varepsilon+p)
+          \frac{m+4\pi R^3 p}{R(R-2m)}.
+\]
+We compare surface areal radius, mass, surface and central clock rates, proper depth and particle count. Values below are dimensionless. The clock at infinity has rate one.
+
+\begin{center}\small
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}rrrrrrr@{}}
+\toprule
+$n_c$ & Radius & Mass & Surface & Centre & Depth & Particles\\\midrule
+0.02 & 1.188851 & .042717 & .963399 & .926345 & 1.215463 & .043499\\
+0.08 & 1.042443 & .113996 & .883907 & .761989 & 1.123681 & .120489\\
+0.20 & .865793 & .157377 & .797782 & .569844 & 1.000737 & .171753\\
+0.40 & .714162 & .162298 & .738571 & .410317 & .882940 & .177941\\
+0.80 & .583673 & .144729 & .709981 & .273070 & .771629 & .153499\\\bottomrule
+\end{tabular*}
+\end{center}
+
+At step $0.0002$ the largest relative discrepancy across 30 quantities was $3.474\times10^{-9}$. Halving the scale-field step reduced it to $8.687\times10^{-10}$. These are agreement diagnostics for equivalent equations, independent of any observations of real stars.
+
+\subh{Remove pressure from just the clock equation}
+\includegraphics[width=\linewidth]{press.pdf}
+
+The two exterior mass estimates now disagree. The pressure supplied by the proper-volume derivative is essential to this consistency check.
+
+\proofs{elastic\_star.py and tov.py use separate radial coordinates and integrations. comparison.csv includes the altered runs. A sequence of static solutions does not imply that all members are dynamically stable.}
+
+\newpage
+\hd{8}{How much survives finite resolution?}
+For each central density, perform a centre-out sweep of the discrete equilibrium equations, summing shell sources and using the conductances of section 6. Normalize the far-field constants and round the derived contents to integer counts. From those counts alone and the grid parameters, solve the nonlinear tridiagonal equation again by Newton iteration. Solve the adjoint equation separately. The resulting integer stars are near equilibria, with a measurable residual in chemical balance.
+
+\includegraphics[width=\linewidth]{profile.pdf}
+\capn{The 575 shells of the $n_c=0.20$ example, evenly spaced in isotropic coordinate. Clock rates approach the surface value from below. Each profile is calculated after rounding and solving again.}
+
+\subh{Largest relative error across the five stars}
+The resolution parameter $j$ sets the original radial step $1/j$ before normalization. The number of cells to the surface varies by star. This table reports percentages against the independent continuum solution.
+
+\begin{center}\small
+\begin{tabular*}{.995\linewidth}{@{\extracolsep{\fill}}rrrrrrr@{}}
+\toprule
+$j$ & Radius & Mass & Surface & Centre & Depth & Particles\\\midrule
+32   & .6624 & .3366 & .1255 & .2892 & 1.2450 & .3421\\
+64   & .5942 & .0799 & .3125 & .0742 & .6273 & .0885\\
+128  & .1603 & .0215 & .1157 & .0186 & .2830 & .0236\\
+256  & .1735 & .0059 & .0323 & .0048 & .1191 & .0065\\
+512  & .0840 & .0016 & .0314 & .0012 & .0694 & .0017\\
+1024 & .0528 & .0005 & .0088 & .0003 & .0336 & .0005\\\bottomrule
+\end{tabular*}
+\end{center}
+Rounding and locating the surface make convergence uneven. On the finest grid every discrepancy was below $0.053\%$. These results check this discretization over the selected cases. They do not establish a uniform convergence theorem.
+
+\subh{A separate test of the clock}
+Perturb the contents one third of the way through each network and solve again in both directions. The largest absolute difference between the numerical derivative of boundary mass and $N_i(1+2n_i)$ was $1.59\times10^{-8}$ or less. The 575-shell model gave $0.797786215$ by both methods to the digits shown.
+
+\proofs{finite.csv covers 30 networks. example-shells.csv contains the 575 individual shell readings. A switch count is a compressed count in the model. No physical switches were built.}

@@ -1,0 +1,32 @@
+\newpage
+\hd{6}{Which bit should a qubit controller keep?}
+In the reset proposal, $H$ is a bit derived from the assigned circuit setting, $M$ is the first readout and $Y$ is the readout after reset. Suppose both $H$ and $M$ are available before the forecast, but only \emph{one bit per trial} can be saved. The controller wants to predict the probability that $Y=1$. This differs from page 2's one message for a whole batch.
+
+\subh{An exact counterexample for the existing scorer}
+We constructed three tables in the study's format. Within each panel, \hi{every pairwise table agrees across runs}, including setting with $M$, setting with $Y$, and $M$ with $Y$. The original primary input files are byte-identical. Their high-minus-low gap is 0.0108 and the retained fraction is 0.814525. All three meet the primary numerical rule.
+
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Synthetic run & Best stored bit & $H$ alone & Best one bit & Both inputs\\
+\midrule
+Minus & $H$ OR $M$ & 29.16 & \hi{41.61} & 54.16\\
+Zero & $H$ & 29.16 & \hi{29.16} & 29.16\\
+Plus & $H$ AND $M$ & 29.16 & \hi{41.61} & 54.16\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\capn{Improvement over a constant probability forecast, in millionths of mean squared error (Brier loss). Higher is better. OR stores whether either input is one. AND requires both. Complementing a bit and exchanging its forecasts is equivalent.}
+
+For each setting and panel there are $N=5{,}000$ trials. Let $m$ count first ones and $y$ count final ones. Set $m=1{,}000+3{,}000H$. The file supplies the same setting-specific $y$ in all three runs. Let the number of joint ones be
+\[
+ c=\frac{my}{N}+(2H-1)k,\qquad k\in\{-10,0,10\}.
+\]
+The ten settings in each class cancel the change when pooled. Within a class, the sign remains visible. For example, among trials with $H=M=1$, the final one rate moves from 3.09\% to 3.34\% to 3.59\%.
+
+\subh{The smallest missing entry}
+Given all three pairwise tables for binary $H,M,Y$, just \hi{one further count} per block and panel, the number of $111$ trials, fixes the remaining seven cells by subtraction. If starting from the primary setting table alone, keep two additional counts per row, $m$ and $c$. The four $M,Y$ counts are $c,m-c,y-c,N-m-y+c$. The existing trial log already supports this. Keep it for timing and order checks.
+
+The new exploratory scorer selects among all 16 Boolean rules on one panel and tests on the other, then reverses direction. For this mathematical check all panels and blocks are deliberately identical. Six constructed tables, including three flat controls, were verified with the previous scorers. There are no processor observations or independent replications here. A numerical pass illustrates an ambiguity in the summary.
+
+\end{document}
