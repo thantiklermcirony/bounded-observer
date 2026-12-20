@@ -173,7 +173,7 @@ A useful next test must state which of these directions the physical dynamics ex
 
 ## Reproduction
 
-The Pages check uses `python -B verify.py --portable` for file digests, recorded proof reports, links and standard-library replays. For the numerical runs use `python -B verify.py --full` with NumPy and SciPy. The 21 December reference run used Python 3.12, NumPy 2.3.5 and SciPy 1.17.0. Numerical printouts can depend on the platform. Inspect any difference against the assertions in the named script.
+The Pages check uses `python -B verify.py --portable` for file digests, recorded proof reports, links and standard-library replays. For the numerical runs use `python -B verify.py --full` with NumPy and SciPy. The 21 December reference run used Python 3.12, NumPy 2.3.5 and SciPy 1.17.0. Numerical printouts can depend on the platform. All archived circuit files are checked byte for byte by SHA-256. The replay requires identical instructions and wires, and allows at most eight units in the last place in each regenerated rotation angle for cross-platform math libraries. Inspect any difference against the assertions in the named script.
 
 For the complete Lean replay, first build the matching InsideKernel package in [the One Law project](../one-law-2026-12-17/formal/README.md). From a shell with that package and its pinned Mathlib on LEAN_PATH, run `python -B proofcheck.py` here. The driver builds the dated FromTheLaw module in a temporary directory before checking all thirty-eight files. Run `python -B verify.py` for the saved reports, hashes and the three-tick, stream, memory and face calculations without a compiler. Run `python -B verify.py --full` for the extended checks.
 

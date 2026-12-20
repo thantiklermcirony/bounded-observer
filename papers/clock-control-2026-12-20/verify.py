@@ -67,6 +67,20 @@ if not portable:
     saved=(here/"AreaCheck.txt").read_text(encoding="utf8")
     assert len(labels(saved))==34 and labels(area)==labels(saved)
     assert area.splitlines()[-1]==saved.splitlines()[-1] and 'FAIL  ' not in area
+# The deposited bytes above must match the SHA-256 inventory exactly.
+# The platform math library can change the last printed digits of asin.
+# On regenerated copies, tolerate only those last bits in angle arguments.
+from math import isfinite, ulp
+rotation = re.compile(rb'(?m)^(?:p|rx|ry)\((-?\d+(?:\.\d+)?(?:e[+-]?\d+)?)\) q\[\d+\];$')
+def compare_circuit(actual, saved, name):
+    # Mask only the numeric span to keep gate, qubit and ordering checks exact.
+    def shape(raw):
+        return rotation.sub(lambda m: m[0].replace(b'('+m[1]+b')', b'(@)'), raw)
+    assert shape(actual) == shape(saved), (name, 'instructions differ')
+    for i, (a,b) in enumerate(zip(rotation.findall(actual), rotation.findall(saved), strict=True)):
+        x,y = float(a), float(b)
+        assert isfinite(x) and isfinite(y) and abs(x-y) <= 8*ulp(y), (name, i, a, b)
+
 from tempfile import TemporaryDirectory
 with TemporaryDirectory() as temp:
     export = Path(temp)/"circuits"
@@ -74,16 +88,18 @@ with TemporaryDirectory() as temp:
     circuits = list(export.glob("*.qasm"))
     assert len(circuits)==12
     for src in circuits:
-        assert src.name in inventory and src.read_bytes()==(here/src.name).read_bytes()
-print("Twelve delay circuits regenerated exactly.",flush=True)
+        assert src.name in inventory
+        compare_circuit(src.read_bytes(), (here/src.name).read_bytes(), src.name)
+print("Twelve delay circuits checked against the archived gate sequence and angles.",flush=True)
 with TemporaryDirectory() as temp:
     export = Path(temp)/"history"
     subprocess.check_output([sys.executable,"-B","HistoryCircuit.py","--write",str(export)],cwd=here)
     circuits = list(export.glob("op_*.qasm"))
     assert len(circuits)==11
     for src in circuits:
-        assert src.name in inventory and src.read_bytes()==(here/src.name).read_bytes()
-print("Eleven adjacent comparison circuits regenerated exactly.",flush=True)
+        assert src.name in inventory
+        compare_circuit(src.read_bytes(), (here/src.name).read_bytes(), src.name)
+print("Eleven adjacent comparison circuits checked against the archived gate sequence and angles.",flush=True)
 from memory import settings, ideal, read
 counts=read(here/"synthetic-memory.csv")
 for key in settings():
