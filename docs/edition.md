@@ -1,5 +1,7 @@
 # What changed through 23 December 2026
 
+[R19–R20](../papers/memory-2026-12-23/README.md) add the timer comparison, the [finite population bound](../papers/memory-2026-12-23/Inside-Delay/Room.md), [two tests of the R15 writer](../papers/memory-2026-12-23/Inside-Delay/Trial.md) and 61 further locally checked declarations. [Try the three groups](https://thantiklermcirony.github.io/bounded-observer/records/Inside-Delay/index.html). The new results assume a specified finite dynamics. No hardware data were used.
+
 [R16–R18](../papers/memory-2026-12-23/README.md) add two research notes, a nine-page paper and two interactive comparisons. R16 gives a conditional laboratory error estimate. R17 tests a possible relation between the spectrum and the reference state. R18 includes the detector, a failure of the original comparison for conserved exchanges and a different probe. The 75 additional Lean declarations were checked locally with their prerequisites. No new physical data have been collected. [Try the reversal](../site/records/Inside-Store/index.html) · [Proof directory](../proofs/README.md)
 
 ## 22 December 2026

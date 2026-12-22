@@ -15,7 +15,7 @@ def load():
 
 def portal(shell):
     data=load()
-    for prefix,folder in [('Witness','witness-2026-12-22'),('Window','window-2026-12-22')]+[(n,'memory-2026-12-23/'+n) for n in ('Inside-Protocol','Inside-Pace','Inside-Store')]:
+    for prefix,folder in [('Witness','witness-2026-12-22'),('Window','window-2026-12-22')]+[(n,'memory-2026-12-23/'+n) for n in ('Inside-Protocol','Inside-Pace','Inside-Store','Memory-Timers','Inside-Delay')]:
         fresh=d.ROOT/'papers'/folder
         for file in sorted(fresh.iterdir(),key=lambda p:p.name):
             if not file.is_file() or file.name.startswith('.'):continue
@@ -63,7 +63,7 @@ def portal(shell):
 <div id="collection"><div class="opener"><p class="over">Daniel John Murray &nbsp; / &nbsp; Research in progress &nbsp; / &nbsp; 23 December 2026</p>
 <h1>What can a record reveal?</h1>
 <p class="lead22">A clock has to be made of something. So does the memory that counts its turns. Can the same mathematical law describe what is measured, the device that measures it and the information that survives?</p></div>
-<div class="rail22"><a href="#memory">R16–R18 · The memory test</a><a href="#R">R01–R13</a><a href="#witness">R14 · One bit</a><a href="#window">R15 · One third</a><a href="#C">52 chapters</a><a href="#S">Companions</a><a href="#find">Search proofs and files</a><a href="papers.html">Earlier editions</a></div>
+<div class="rail22"><a href="#contact">R19–R20 · What survives mixing?</a><a href="#memory">R16–R18 · The memory test</a><a href="#R">R01–R13</a><a href="#witness">R14 · One bit</a><a href="#window">R15 · One third</a><a href="#C">52 chapters</a><a href="#S">Companions</a><a href="#find">Search proofs and files</a><a href="papers.html">Earlier editions</a></div>
 <section class="featured22"><div><h2>Catch the clock in the act</h2><p>Three machines copy a bit perfectly and return to the start. Stop halfway and compare the same joint event on two inputs. Under precise restrictions, the difference reveals a constraint on which parts interact.</p>
 <div class="rail22"><a href="records/00-RELAY.html">Try the model</a><a href="records/Inside-Relay/Clock-writes.pdf">Read the paper</a><a href="@SRC@Inside-Relay/RelayLaw.lean#L100">Read the theorem</a></div></div>
 <div class="bars22"><b>50 points · Minimum preparation cost</b><i></i><b>25 points · Pairwise at the width limit</b><i style="width:50%;background:#ffb780"></i>
@@ -122,6 +122,14 @@ def portal(shell):
 <div class="line22" id="R18"><strong>R18</strong><a href="@MEM@Inside-Store/README.md">Can a memory measure the law that moves it?</a><span><a href="records/Inside-Store/index.html">Try it</a><a href="@MEM@Inside-Store/GapRead.lean">Lean</a><a href="@MEM@Inside-Store/Checks.md">32 statements</a></span></div>
 <p class="quiet22">R16 and R17 each start from R15. R18 tests the assumptions of R17. The independent reference, available interactions and measurement method remain inputs. Local proof checks cover the stated mathematics. No new hardware results are claimed.</p>
 </section>
+<section id="contact">
+<h2>One reading, three futures</h2>
+<p class="lead22">Sample one member of each group. The starting odds are identical. After mixing, one group puts about a third of its members in a previously empty level. Another stays at zero. In this model a second reading from the same group reveals why.</p>
+<div class="line22" id="R19"><strong>R19</strong><a href="@MEM@Memory-Timers/README.md">Can a random clock calibrate itself against a memory?</a><span><a href="@MEM@Memory-Timers/FlipRatio.lean">10 statements</a><a href="@MEM@Memory-Timers/population.txt">Calculations</a></span></div>
+<div class="line22" id="R20"><strong>R20</strong><a href="@MEM@Inside-Delay/README.md">One reading, three futures</a><span><a href="records/Inside-Delay/index.html">Try it</a><a href="@MEM@Inside-Delay/Room.md">Finite bound</a><a href="@MEM@Inside-Delay/Checks.md">51 statements</a></span></div>
+<div class="rail22"><a href="@MEM@Inside-Delay/Source.md">Where the probabilities come from</a><a href="@MEM@Inside-Delay/Law.md">Identifying the interaction</a><a href="@MEM@Inside-Delay/Trial.md">Two new tests of R15</a></div>
+<p class="quiet22">R19 compares two specified models. R20 derives the earlier reference in a particular interaction with a matched initial mean. Its finite-group bound assumes random contact, dephasing and time to mix. The results are calculations awaiting physical tests.</p>
+</section>
 <section id="find"><h2>Find a proof or a paper</h2><p class="quiet22">Search this edition by question, file, definition or theorem name. A source match locates an argument. The checks for each study specify what has been verified. For all indexed libraries use the <a href="proofs.html">combined Lean directory</a>.</p>
 <div class="find22"><input type="search" id="lookup22" aria-label="Search research files" placeholder="Try PairGap, local gravity, memory or clock"><select id="kind22" aria-label="Source type"><option value="">All files</option>'''
     for typ in ['Writing','Lean','Interactive','PDF','Code','Evidence and files']:
@@ -151,12 +159,17 @@ def portal(shell):
    out.replaceChildren();const q=clean(input.value),kind=type.value;
    if(!q&&!kind)return;
    const found=rows.filter(([p,k,t,n,s])=>(!kind||k===kind)&&q.split(' ').every(w=>s.includes(w)));
+   if(q){
+     const rank=([p,k,t,n])=>(n||[]).some(r=>clean(r[1])===q)?0:
+       (clean(t)===q||clean(p.split('/').at(-1))===q?1:2);
+     found.sort((a,b)=>rank(a)-rank(b));
+   }
    const h=document.createElement('strong');h.textContent=found.length+' matching files'+(found.length>60?' · First 60 shown. Add a term to narrow the list.':'');out.append(h);
    for(const [p,k,t,n] of found.slice(0,60)){
     const last=q.split(' ').at(-1);
     const hit=n&&q&&(n.find(r=>clean(r[1])===q)||n.find(r=>clean(r[1]).split(' ').at(-1)===last)||n.find(r=>clean(r[1]).includes(last)));
     const a=document.createElement('a');
-    const next=['Inside-Protocol/','Inside-Pace/','Inside-Store/'].some(folder=>p.startsWith(folder));
+    const next=['Inside-Protocol/','Inside-Pace/','Inside-Store/','Memory-Timers/','Inside-Delay/'].some(folder=>p.startsWith(folder));
     a.href=next?(['Interactive','PDF'].includes(k)?'records/'+p:'@MEM@'+p+(hit?'#L'+hit[0]:'')):p.startsWith('Window/')?(['Interactive','PDF'].includes(k)?'records/'+p:'@WIN@'+p.slice(7)+(hit?'#L'+hit[0]:'')):p.startsWith('Witness/')?'@WIT@'+p.slice(8)+(hit?'#L'+hit[0]:''):(['Interactive','PDF'].includes(k)?'records/':k==='Writing'?'@READ@':'@SRC@')+p+(hit?'#L'+hit[0]:'');
     a.textContent=p+(hit?' · '+hit[1]+' · line '+hit[0]:k==='Writing'?' · '+t:'');out.append(a)
    }
@@ -200,6 +213,7 @@ def copies():
 
     for folder,desc in [
         ('Inside-Pace','Compare two clock models by reversing an exchange and a wait in a finite quantum system.'),
+        ('Inside-Delay','Compare three preparations and see when two observations reveal the information that survives random contacts.'),
         ('Inside-Store','Change a memory bit and reverse its role to see when the cost of a rearrangement can be recovered.')]:
         rel='papers/memory-2026-12-23/'+folder+'/'
         name='records/'+folder+'/index.html'
@@ -207,4 +221,6 @@ def copies():
         html=re.sub(r'href="([\w.-]+\.(?:lean|txt|md|py))"',lambda m:'href="'+d.PAGE_OF+rel+m[1]+'"',html)
         html=html.replace('<nav>','<nav><a href="../../records.html#memory">All studies</a>',1)
         html=html.replace('</head>','<meta name="description" content="'+desc+'"></head>')
+        if folder=='Inside-Delay':
+            html=html.replace('records.html#memory','records.html#contact')
         yield name,d.put(html,name).rstrip()+'\n'

@@ -66,7 +66,7 @@ def validate():
     run('papers/window-2026-12-22/verify.py','--portable')
     assert (R/'papers/window-2026-12-22/Which-law.pdf').read_bytes()==(R/'site/records/Window/Which-law.pdf').read_bytes()
     supplement=R/'papers/memory-2026-12-23'
-    for folder in ('Inside-Protocol','Inside-Pace','Inside-Store'):
+    for folder in ('Inside-Protocol','Inside-Pace','Inside-Store','Inside-Delay'):
         run(str(supplement/folder/'verify.py'),'--portable')
     for line in (supplement/'SHA256SUMS.txt').read_text(encoding='ascii').splitlines():
         digest,name=line.split('  ',1)

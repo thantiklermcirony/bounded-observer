@@ -4,6 +4,8 @@
 
 [Try reversing the bit](../site/records/Inside-Store/index.html) · [R16 laboratory bound](../papers/memory-2026-12-23/Inside-Protocol/README.md) · [R17 clock paper](../papers/memory-2026-12-23/Inside-Pace/Invisible-swap.pdf) · [R18 detector](../papers/memory-2026-12-23/Inside-Store/README.md). Read R15 first for the dependency shared by R16 and R17. R18 follows R17.
 
+[R19 timer comparison](../papers/memory-2026-12-23/Memory-Timers/README.md) · [R20 contact and mixing](../papers/memory-2026-12-23/Inside-Delay/README.md) · [Try the groups](../site/records/Inside-Delay/index.html). Read R18 before R19. R20 connects R15 to the question of how to prepare the reference used in R17–R18.
+
 **22 December 2026 · [Start with the new collection](../papers/records-2026-12-22/README.md)**
 
 [Full order](../papers/records-2026-12-22/ORDER.md) · [Interactive studies](../site/records.html) · [Proof files](../papers/records-2026-12-22/PROOFS.md) · [Reproduction](../papers/records-2026-12-22/CHECKS.md)

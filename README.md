@@ -10,7 +10,15 @@ Before writing down what the world is made of, ask what someone inside it can do
 
 [**Read the exact law**](papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L107) · [Where the size comes from](papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L215) · [Lean proof in both directions](papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L257) · [Prior work](papers/one-law-2026-12-17/REVIEWER_GUIDE.md)
 
-[**Explore the research through 23 December**](https://thantiklermcirony.github.io/bounded-observer/records.html) · [Reading order](papers/records-2026-12-22/ORDER.md) · [Search the proofs](https://thantiklermcirony.github.io/bounded-observer/records.html#find) · [Reproduce the checks](papers/records-2026-12-22/CHECKS.md)
+[**Explore the research through 23 December**](https://thantiklermcirony.github.io/bounded-observer/records.html) · [R01–R13](papers/records-2026-12-22/ORDER.md) · [R14](papers/witness-2026-12-22/README.md) · [R15](papers/window-2026-12-22/README.md) · [R16–R20](papers/memory-2026-12-23/README.md) · [Search the proofs](https://thantiklermcirony.github.io/bounded-observer/records.html#find) · [Reproduce the checks](papers/records-2026-12-22/CHECKS.md)
+
+## One reading, three futures
+
+**Three groups give identical odds when you sample one member.** Let the members interact. In two groups about a third reach a previously empty level. In the third the level stays empty forever. What could an observer have measured at the start to see the difference?
+
+Sample a second member of the same group. In this three-level model, that lets us estimate how much the conserved amount per member varies between groups. The mathematics gives a precise condition. After mixing, the prediction from the mean alone becomes exact as groups grow **if and only if that variation tends to zero**. The result assumes random pair contacts and loss of coherence in the measured basis. All figures are calculated.
+
+[**Try the three groups**](https://thantiklermcirony.github.io/bounded-observer/records/Inside-Delay/index.html) · [R19 timer comparison](papers/memory-2026-12-23/Memory-Timers/README.md) · [R20 overview](papers/memory-2026-12-23/Inside-Delay/README.md) · [Read the bound](papers/memory-2026-12-23/Inside-Delay/Room.md) · [51 Lean statements](papers/memory-2026-12-23/Inside-Delay/Checks.md) · [Exact counts](papers/memory-2026-12-23/Inside-Delay/room.txt)
 
 ## What did the memory cost?
 
@@ -18,11 +26,13 @@ A change costs one unit of energy. The memory bit pays that unit as it flips, so
 
 In this finite quantum model, a stable memory can serve as the unit for comparing energy gaps across a system. That lets us test whether the gaps follow from independently supplied probabilities, without a time stamp on each trial. The test needs detectable transfers and matched measurements. Change the coupling during reversal and the answer can be wrong. These are calculated results awaiting physical tests.
 
-[**Reverse the bit**](https://thantiklermcirony.github.io/bounded-observer/records/Inside-Store/index.html) · [R16–R18 in order](papers/memory-2026-12-23/README.md) · [Nine-page clock paper](https://thantiklermcirony.github.io/bounded-observer/records/Inside-Pace/Invisible-swap.pdf) · [Detector derivation](papers/memory-2026-12-23/Inside-Store/README.md) · [Lean proofs](papers/memory-2026-12-23/Inside-Store/Checks.md) · [Failure cases](papers/memory-2026-12-23/Inside-Store/Apparatus.md)
+[**Reverse the bit**](https://thantiklermcirony.github.io/bounded-observer/records/Inside-Store/index.html) · [R16–R20 in order](papers/memory-2026-12-23/README.md) · [Nine-page clock paper](https://thantiklermcirony.github.io/bounded-observer/records/Inside-Pace/Invisible-swap.pdf) · [Detector derivation](papers/memory-2026-12-23/Inside-Store/README.md) · [Lean proofs](papers/memory-2026-12-23/Inside-Store/Checks.md) · [Failure cases](papers/memory-2026-12-23/Inside-Store/Apparatus.md)
 
 ## Can a memory tell what wrote it?
 
 **Prepare three plus signs. Look for three minus signs one third of a tick later.** In the finite model one writer gives **18.75%**. Every fixed sum of one- and two-qubit terms on the same three qubits gives **at most 6.25%** within the same energy range. A pair control with 37.17% more range can imitate the reading. The proposed experiment requires independent calibration. No hardware data have been collected.
+
+**Follow-up.** When two machines both give 18.75%, [an alternative timer test](papers/memory-2026-12-23/Inside-Delay/Trial.md) separates the direct writer from every fixed sum of one- and two-qubit terms on the same closed three qubits, without an energy cap. The timer requires a specified waiting distribution. A wrong clock can produce a false signal.
 
 [**Move the reading time and energy limit**](https://thantiklermcirony.github.io/bounded-observer/records/Window/index.html) · [Nine-page paper](papers/window-2026-12-22/Which-law.pdf) · [72 Lean statements](papers/window-2026-12-22/Checks.md) · [Test design and controls](papers/window-2026-12-22/Trial.md)
 
@@ -45,7 +55,7 @@ The same spectrum of energy levels and the same preparation cost can support **c
 
 **What would identify the interaction?** Two model machines agree on every smaller group of bits at equilibrium. After a controlled preparation, a single bit can give opposite answers with certainty. [Try the one-bit test](https://thantiklermcirony.github.io/bounded-observer/records.html#witness) · [Follow-up to R13](papers/witness-2026-12-22/README.md) · [Two tests and their error bounds in Lean](papers/witness-2026-12-22/WitnessLaw.lean#L56) · [32 local checks in seven further files](papers/witness-2026-12-22/Checks.md)
 
-The [project proof index](proofs/README.md) lists 5,730 public theorems and lemmas, including supporting results. The [new formal directory](papers/records-2026-12-22/PROOFS.md) covers 306 Lean files, including reused prerequisites. The [writer study](papers/records-2026-12-22/read/Inside-Relay/Checks.md) has 90 locally checked declarations in 23 files. [The 394 selected claims](docs/claims.md) include derivations, open tests and failures. These counts describe the record of work. The choice of universal dynamics, physical particle content and the emergence of life and conscious experience remain open.
+The [project proof index](proofs/README.md) lists 5,791 public theorems and lemmas, including supporting results. The [new formal directory](papers/records-2026-12-22/PROOFS.md) covers 306 Lean files, including reused prerequisites. The [writer study](papers/records-2026-12-22/read/Inside-Relay/Checks.md) has 90 locally checked declarations in 23 files. [The 394 selected claims](docs/claims.md) include derivations, open tests and failures. These counts describe the record of work. The choice of universal dynamics, physical particle content and the emergence of life and conscious experience remain open.
 
 **Why begin here?** A complete map can show two boundaries with six and four links. An observer can hear identical echoes from both, at every time. Even the best AI given only those echoes has a 50% chance of identifying an equally likely location. Change the available measurement and the difference becomes visible. The framework tells us when to stop improving a predictor and change the experiment.
 

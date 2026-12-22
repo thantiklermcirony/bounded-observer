@@ -1,10 +1,10 @@
 # Lean proof directory
 
-**513 source files · 5,730 public theorems and lemmas · 19 private helpers**
+**524 source files · 5,791 public theorems and lemmas · 19 private helpers**
 
 Find a precise statement, see which programme claims cite it, and identify the workflow that checks it. Every declaration link opens its first line. Read the premises in the source before using the result.
 
-[R16–R18 · Memory and clocks](../papers/memory-2026-12-23/README.md) · [22 December supplement · Lean sources](../papers/records-2026-12-22/PROOFS.md) · [Search the supplement](https://thantiklermcirony.github.io/bounded-observer/records.html#find) · [Verification receipts](receipts.md) · [Claims and their theorems](claims.md) · [Machine-readable directory](index.json) · [Separate guide to 951 boundary and memory declarations](../papers/inside-2026-12-20/PROOFS.md) · [Supplementary model statements](../papers/records-2026-12-20/PROOFS.md) · [Link echo model](echo/README.md) · [IDA models](ida/README.md) · [Corrections](../papers/from-inside-2026-12-17/CORRECTIONS.md)
+[R16–R20 · Memory, clocks and contact](../papers/memory-2026-12-23/README.md) · [22 December supplement · Lean sources](../papers/records-2026-12-22/PROOFS.md) · [Search the supplement](https://thantiklermcirony.github.io/bounded-observer/records.html#find) · [Verification receipts](receipts.md) · [Claims and their theorems](claims.md) · [Machine-readable directory](index.json) · [Separate guide to 951 boundary and memory declarations](../papers/inside-2026-12-20/PROOFS.md) · [Supplementary model statements](../papers/records-2026-12-20/PROOFS.md) · [Link echo model](echo/README.md) · [IDA models](ida/README.md) · [Corrections](../papers/from-inside-2026-12-17/CORRECTIONS.md)
 
 ## Choose a question
 
@@ -39,6 +39,8 @@ Find a precise statement, see which programme claims cite it, and identify the w
 | [How long can a laboratory predict itself?](labprotocol.md) | 2 | 9 | 0 | [Local replay](../papers/memory-2026-12-23/Inside-Protocol/Checks.md) |
 | [Can time reveal an invisible swap?](pace.md) | 7 | 34 | 0 | [Local replay](../papers/memory-2026-12-23/Inside-Pace/Checks.md) |
 | [Can a memory measure the law that moves it?](store.md) | 4 | 32 | 0 | [Local replay](../papers/memory-2026-12-23/Inside-Store/Checks.md) |
+| [Can a random clock calibrate itself against a memory?](timers.md) | 1 | 10 | 0 | [Local replay](../papers/memory-2026-12-23/Memory-Timers/README.md) |
+| [One reading, three futures](contact.md) | 10 | 51 | 0 | [Local replay](../papers/memory-2026-12-23/Inside-Delay/Checks.md) |
 | [Can a memory tell what wrote it?](window.md) | 15 | 72 | 0 | [Local replay](../papers/window-2026-12-22/Checks.md) |
 | [Can an observer tell which law is running?](witness.md) | 7 | 32 | 0 | [Local replay](../papers/witness-2026-12-22/Checks.md) |
 | [Records, interactions and observers](reader.md) | 289 | 2570 | 10 | [Local reports and limits](../papers/records-2026-12-22/CHECKS.md) |
