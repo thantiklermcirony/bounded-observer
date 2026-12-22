@@ -10,12 +10,30 @@ BASE=d.ROOT/F
 C=BASE/'collection'
 SOURCE=d.PAGE_OF+P
 READ=d.PAGE_OF+F+'read/'
+NEW='papers/renewal-2026-12-23/'
+STUDIES=json.loads((d.ROOT/NEW/'order.json').read_text(encoding='utf8'))
+
+def new_studies():
+    rows=[]
+    for study in STUDIES:
+        folder,code=study['folder'],study['code']
+        url=d.PAGE_OF+NEW+folder+'/'
+        targets=[(url+'TwoContacts.lean','Lean'),(url+'results.txt','Numbers')] if code=='R23' else [(url+'Checks.md','Checks')]
+        if study['pdf']:
+            base='records/'+folder+'/'
+            targets=[(base+'index.html','Try it'),(base+study['pdf'],'PDF')]+targets
+        if code in ('R33','R34'):
+            targets.append((url+'Trial.md','Trial'))
+        links=''.join(f'<a href="{esc(u)}">{t}</a>' for u,t in targets)
+        rows.append(f'<div class="line22" id="{code}"><strong>{code}</strong><div><a href="{url}README.md">{esc(study["title"])}</a><p class="quiet22">{esc(study["summary"])}</p></div><span>{links}</span></div>')
+    return chr(10).join(rows)
+
 def load():
     return json.loads((BASE/'catalog.json').read_text(encoding='utf8'))
 
 def portal(shell):
     data=load()
-    for prefix,folder in [('Witness','witness-2026-12-22'),('Window','window-2026-12-22')]+[(n,'memory-2026-12-23/'+n) for n in ('Inside-Protocol','Inside-Pace','Inside-Store','Memory-Timers','Inside-Delay','Inside-Phase','Inside-Absorption')]:
+    for prefix,folder in [('Witness','witness-2026-12-22'),('Window','window-2026-12-22')]+[(n,'memory-2026-12-23/'+n) for n in ('Inside-Protocol','Inside-Pace','Inside-Store','Memory-Timers','Inside-Delay','Inside-Phase','Inside-Absorption')]+[(s['folder'],'renewal-2026-12-23/'+s['folder']) for s in STUDIES]:
         fresh=d.ROOT/'papers'/folder
         for file in sorted(fresh.iterdir(),key=lambda p:p.name):
             if not file.is_file() or file.name.startswith('.'):continue
@@ -63,7 +81,16 @@ def portal(shell):
 <div id="collection"><div class="opener"><p class="over">Daniel John Murray &nbsp; / &nbsp; Research in progress &nbsp; / &nbsp; 23 December 2026</p>
 <h1>What can a record reveal?</h1>
 <p class="lead22">A clock has to be made of something. So does the memory that counts its turns. Can the same mathematical law describe what is measured, the device that measures it and the information that survives?</p></div>
-<div class="rail22"><a href="#hand">R21–R22 · Can we trust the clock?</a><a href="#contact">R19–R20 · What survives mixing?</a><a href="#memory">R16–R18 · The memory test</a><a href="#R">R01–R13</a><a href="#witness">R14 · One bit</a><a href="#window">R15 · One third</a><a href="#C">52 chapters</a><a href="#S">Companions</a><a href="#find">Search proofs and files</a><a href="papers.html">Earlier editions</a></div>
+<div class="rail22"><a href="#renewal">R23–R36 · What must a reader give back?</a><a href="#hand">R21–R22 · Can we trust the clock?</a><a href="#contact">R19–R20 · What survives mixing?</a><a href="#memory">R16–R18 · The memory test</a><a href="#R">R01–R13</a><a href="#witness">R14 · One bit</a><a href="#window">R15 · One third</a><a href="#C">52 chapters</a><a href="#S">Companions</a><a href="#find">Search proofs and files</a><a href="papers.html">Earlier editions</a></div>
+<section id="renewal" style="scroll-margin-top:4rem">
+<div class="featured22"><div><h2>Which clock wins?</h2>
+<p>Two clock designs. Eight possible offsets. Guess the right offset and leave the clocks ready for another observer. The winner changes twice when we change the memory available to the reader.</p>
+<div class="rail22"><a href="records/Inside-Meter/index.html">Change the reader</a><a href="records/Inside-Meter/Inside-meter.pdf">Read R36</a><a href="@NEW@README.md">Replay all 14 studies</a></div></div>
+<div class="bars22"><b>One known answer slot</b><p>B wins by 2/128</p><b>Two equally likely slots</b><p>A wins by 1/256</p><b>Two slots and a returned bit</b><p>B wins by 1/128</p><small>Exact finite model. The bit can remain correlated with the answer. No experimental data.</small></div></div>
+<h2>From a contact to a working reader</h2><p class="lead22">R23–R36 · Start with one reused cell. Follow what changes when an observer has to supply a blank record, identify its clock and leave an apparatus someone else can use.</p>
+<div class="rail22"><a href="#R30">Go to the clocks</a><a href="#R33">Go to the time law</a><a href="#R35">Go to the two readings</a><a href="@INDEX@">562 new proof entries</a></div>
+@STUDIES@
+</section>
 <section class="featured22"><div><h2>Catch the clock in the act</h2><p>Three machines copy a bit perfectly and return to the start. Stop halfway and compare the same joint event on two inputs. Under precise restrictions, the difference reveals a constraint on which parts interact.</p>
 <div class="rail22"><a href="records/00-RELAY.html">Try the model</a><a href="records/Inside-Relay/Clock-writes.pdf">Read the paper</a><a href="@SRC@Inside-Relay/RelayLaw.lean#L100">Read the theorem</a></div></div>
 <div class="bars22"><b>50 points · Minimum preparation cost</b><i></i><b>25 points · Pairwise at the width limit</b><i style="width:50%;background:#ffb780"></i>
@@ -178,13 +205,15 @@ def portal(shell):
     const hit=n&&q&&(n.find(r=>clean(r[1])===q)||n.find(r=>clean(r[1]).split(' ').at(-1)===last)||n.find(r=>clean(r[1]).includes(last)));
     const a=document.createElement('a');
     const next=['Inside-Protocol/','Inside-Pace/','Inside-Store/','Memory-Timers/','Inside-Delay/','Inside-Phase/','Inside-Absorption/'].some(folder=>p.startsWith(folder));
-    a.href=next?(['Interactive','PDF'].includes(k)?'records/'+p:'@MEM@'+p+(hit?'#L'+hit[0]:'')):p.startsWith('Window/')?(['Interactive','PDF'].includes(k)?'records/'+p:'@WIN@'+p.slice(7)+(hit?'#L'+hit[0]:'')):p.startsWith('Witness/')?'@WIT@'+p.slice(8)+(hit?'#L'+hit[0]:''):(['Interactive','PDF'].includes(k)?'records/':k==='Writing'?'@READ@':'@SRC@')+p+(hit?'#L'+hit[0]:'');
+    const renewal=@FOLDERS@.includes(p.split('/')[0]);
+    a.href=renewal?(['Interactive','PDF'].includes(k)?'records/'+p:'@NEW@'+p+(hit?'#L'+hit[0]:'')):next?(['Interactive','PDF'].includes(k)?'records/'+p:'@MEM@'+p+(hit?'#L'+hit[0]:'')):p.startsWith('Window/')?(['Interactive','PDF'].includes(k)?'records/'+p:'@WIN@'+p.slice(7)+(hit?'#L'+hit[0]:'')):p.startsWith('Witness/')?'@WIT@'+p.slice(8)+(hit?'#L'+hit[0]:''):(['Interactive','PDF'].includes(k)?'records/':k==='Writing'?'@READ@':'@SRC@')+p+(hit?'#L'+hit[0]:'');
     a.textContent=p+(hit?' · '+hit[1]+' · line '+hit[0]:k==='Writing'?' · '+t:'');out.append(a)
    }
  }
  input.oninput=search;type.onchange=search;search()
 })()
 </script>'''
+    body=body.replace('@STUDIES@',new_studies()).replace('@NEW@',d.PAGE_OF+NEW).replace('@INDEX@',d.PAGE_OF+'proofs/renewal.md').replace('@FOLDERS@',json.dumps([r['folder'] for r in STUDIES]))
     body=body.replace('@MEM@',d.PAGE_OF+'papers/memory-2026-12-23/').replace('@WIN@',d.PAGE_OF+'papers/window-2026-12-22/').replace('@WIT@',d.PAGE_OF+'papers/witness-2026-12-22/').replace('@SRC@',SOURCE).replace('@READ@',READ).replace('@ROOT@',d.PAGE_OF+F).replace('@INTERNAL@',d.PAGE_OF+'papers/internal-record-2026-12-21/README.md')
     return shell('records','What can a record reveal?', 'Search the Bounded Observer working papers, Lean proofs, calculations and interactive studies on quantum clocks, gravity, cosmology and memory.',body)
 
@@ -235,3 +264,15 @@ def copies():
         if folder=='Inside-Delay':
             html=html.replace('records.html#memory','records.html#contact')
         yield name,d.put(html,name).rstrip()+'\n'
+
+    for study in STUDIES:
+        if not study['pdf']:
+            continue
+        folder=study['folder']
+        rel=NEW+folder+'/'
+        name='records/'+folder+'/index.html'
+        html=(d.ROOT/rel/'index.html').read_text(encoding='utf8')
+        html=re.sub(r'href="([\w.-]+\.(?:lean|txt|md|py|tex|json)(?:#[\w-]+)?)"',lambda m:'href="'+d.PAGE_OF+rel+m[1]+'"',html)
+        html=html.replace('<nav>','<nav><a href="../../records.html#'+study['code']+'">All studies</a>',1)
+        html=html.replace('</head>','<meta name="description" content="'+esc(study['summary'])+'"></head>')
+        yield name,d.put(html,name).rstrip()+chr(10)

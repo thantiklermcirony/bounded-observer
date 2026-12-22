@@ -1,0 +1,241 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Can two clocks discover their own law? · The Bounded Observer</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}
+:root{--sea:#00695d;--rust:#a64416;--ink:#122d43;--line:#c4d5d0;--paper:#faf9f5}
+body{margin:auto;max-width:1020px;padding:28px clamp(16px,4vw,42px) 56px;font:16px/1.5 system-ui;color:var(--ink);background:var(--paper)}
+header,nav,.row,.pick{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:28px}
+small,header{font:700 .75rem/1.5 system-ui;letter-spacing:.08em;color:var(--sea)}
+header nav{letter-spacing:0;font-size:.86rem;font-weight:500;gap:18px}
+a{color:var(--sea);text-underline-offset:4px}
+h1,h2{font:normal clamp(2rem,4.4vw,3.1rem)/1.06 Georgia,serif;margin:8px 0 14px;letter-spacing:-.03em}
+h2{font-size:1.9rem}
+p{margin:10px 0 14px}
+.lead{font-size:1.12rem;max-width:820px}
+section{border-top:1px solid var(--line);margin-top:28px;padding-top:22px}
+button,select{background:#fff;color:var(--ink);border-radius:7px;border:1px solid var(--line);font:600 1rem/1.3 system-ui;padding:10px 16px;cursor:pointer}
+button[aria-pressed=true]{color:white;background:var(--sea);border-color:var(--sea)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--rust);outline-offset:2px}
+button:hover{box-shadow:inset 0 -3px 0 #a4c6bb}
+.pick{justify-content:flex-start;gap:6px}
+.panel{margin:18px 0 12px;background:white;border:1px solid var(--line);border-radius:12px;padding:clamp(14px,2vw,24px)}
+.big{font-size:1.2rem;font-weight:600}
+.val{font-variant-numeric:tabular-nums;font-weight:650}
+.track{height:14px;background:#e6edeb;border-radius:4px;overflow:hidden;margin:6px 0 16px}
+.track span{display:block;background:var(--sea);height:100%}
+.track .rust{background:var(--rust)}
+.rust{color:var(--rust)}
+strong{font-weight:650}
+#explanation{background:#eaf4f0;padding:14px 15px;border-radius:6px;margin-bottom:0}
+.muted{color:#435b69;font-size:.92rem}
+.grid{display:grid;gap:24px;grid-template-columns:1fr 1fr}
+input{width:100%;accent-color:var(--sea)}
+#summary{font:normal 2rem/1.15 Georgia,serif}
+.numeral{font-size:1.4rem;line-height:1.2}
+footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line)}
+#scores{border-top:1px solid var(--line);padding-top:16px;margin-top:18px}
+select{max-width:100%}
+@media(max-width:680px){.grid{grid-template-columns:1fr;gap:0}button{padding:10px 14px}.row{gap:6px}.val{font-size:.95rem}section{margin-top:20px}}
+output{font-weight:650;font-variant-numeric:tabular-nums}.metric{font:normal 2.2rem Georgia;color:var(--sea)}
+.triple{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px} .navy{color:var(--ink)}
+.green{color:var(--sea)}
+svg{display:block;width:100%;overflow:visible;margin:10px 0 0}button{font-size:.95rem} table{border-collapse:collapse;width:100%;text-align:right}td,th{padding:.4em .2em;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+@media(max-width:640px){.triple{grid-template-columns:1fr 1fr}.metric{font-size:1.8rem} .triple>div:last-child{grid-column:1/-1} .triple{margin-top:18px}table{font-size:.88rem}}
+
+.grid{gap:18px}.grid>div{min-width:0}.dots{display:flex;align-items:center;justify-content:space-between;padding:16px 0 10px;position:relative}
+.dots:before{content:"";background:#b7cbc4;height:2px;position:absolute;left:8px;right:8px;top:calc(50% + 2px)}
+.dots i{font:600 .81rem system-ui;position:relative;background:white;box-shadow:0 0 0 1px #cbdad4;border-radius:50%;width:clamp(16px,4vw,32px);height:clamp(16px,4vw,32px);display:grid;place-items:center;color:#496470}
+.dots i.end{background:var(--ink);color:white}.dots i.on{background:var(--rust);color:white}
+#bits button{padding:8px 11px}.letters{letter-spacing:.18em;font:600 1.6rem monospace;overflow-wrap:anywhere}
+label{font-weight:600}.price{font:normal 2rem Georgia,serif;color:var(--sea)}
+@media(max-width:680px){.grid{gap:5px}.dots i{font-size:.63rem}.letters{font-size:1.25rem}}
+
+#matrix{display:grid;grid-template-columns:repeat(9,1fr);gap:3px;font:500 clamp(.75rem,1.6vw,1rem) system-ui;max-width:430px}
+.cell{display:grid;place-items:center;aspect-ratio:1;min-height:20px;border:0;border-radius:4px;font:inherit;padding:0}
+.cell:hover{outline:2px solid #ad481b;box-shadow:none}
+.cell.hot{background:#a34319!important;color:white!important}
+.controls{display:grid;gap:10px;grid-template-columns:repeat(4,1fr);margin:16px 0}
+.controls select{width:100%;font-size:.96rem;padding:8px 4px;margin-top:4px}
+#matrix .title{font-variant-numeric:tabular-nums;display:grid;place-items:center;font-weight:650}
+#tag{line-height:1.5}
+#band{display:flex;align-items:end;height:95px;width:100%;gap:3px;margin:14px 0 0}
+#band div{background:#158272;border-radius:3px 3px 0 0;flex-grow:1}
+#band div.chosen{background:#a34319}
+.price{font-size:1.92rem}.panel{margin-top:20px}
+@media(max-width:660px){.grid{gap:16px}.controls{grid-template-columns:1fr 1fr}.controls label{font-size:.93rem}#matrix{font-size:.85rem}}
+</style><meta name="description" content="Compare two clocks with no access to their common time origin.">
+<!-- discovery:start -->
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/records/Inside-Engine/">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/records/Inside-Engine/">
+<meta property="og:title" content="Can two clocks discover their own law? · The Bounded Observer">
+<meta property="og:description" content="Compare two clocks with no access to their common time origin.">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Can two clocks discover their own law? · The Bounded Observer">
+<meta name="twitter:description" content="Compare two clocks with no access to their common time origin.">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta name="twitter:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-Engine/",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-Engine/",
+ "name": "Can two clocks discover their own law? · The Bounded Observer",
+ "description": "Compare two clocks with no access to their common time origin.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ },
+ "dateModified": "2026-12-22"
+}
+</script>
+<!-- discovery:end -->
+</head><body>
+<header>BOUNDED OBSERVER &nbsp; / &nbsp; LOCAL STUDY 08<nav><a href="../../records.html#R30">All studies</a><a href="Inside-engine.pdf">Paper</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/renewal-2026-12-23/Inside-Engine/Checks.md">Proofs</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/renewal-2026-12-23/Inside-Engine/certificate.txt">Test bounds</a></nav></header>
+<main>
+<small>RELATIVE TIME &nbsp; / &nbsp; 23 DECEMBER 2026</small>
+<h1>Can two clocks discover their own law?</h1>
+<p class="lead">One clock is ahead by a secret number of ticks, from zero to seven. Both share an unknown start. Each clock alone looks completely random. How often could someone looking at both get the difference right?</p>
+<div class="pick" id="presets"></div>
+<div class="panel">
+<div class="triple" aria-live="polite">
+<div><small>BEST POSSIBLE SCORE</small><div class="price" id="prob"></div></div>
+<div><small>FAILED REFLECTIONS</small><div class="price" id="miss"></div></div>
+<div><small>FIRST FULL RETURN</small><div class="price" id="period"></div></div>
+</div>
+<p id="explanation"></p>
+<div class="controls" id="controls"></div>
+<p class="muted">Change a signed frequency by 16 to add a full turn per tick. The frequencies are in units of π/8. Each signed frequency also has its opposite. Every setting gives identical binary question operators at the integer ticks.</p>
+</div>
+<section><small>01 &nbsp; / &nbsp; COUNT THE POSSIBILITIES</small><h2>Which energy pairs agree?</h2>
+<div class="grid">
+<div><div id="matrix" aria-label="Ordered pairs of energies. Choose a sum."></div></div>
+<div>
+<p>The numbers in the margins are the clock levels. Each cell adds two levels. Darker green means more ways to reach that sum. Tap a cell to find all its partners.</p>
+<p id="tag" aria-live="polite"></p>
+<div id="band" aria-hidden="true"></div>
+<p class="muted">One bar per distinct total, in increasing order. The height counts ordered pairs. Orange marks the chosen total.</p>
+<p id="eq"></p>
+</div></div></section>
+<section><small>02 &nbsp; / &nbsp; CHECK THE COMPARISON</small><h2>Try a secret offset</h2>
+<div class="panel">
+<div class="row"><label for="off">Actual number of ticks ahead</label><output id="actual"></output></div>
+<input id="off" type="range" min="0" max="7" step="1" value="3">
+<div id="answers"></div>
+<p class="muted">These are exact-model probabilities for the ideal readout. The orange row marks the true offset. A single trial may produce a wrong answer. The separate finite detector in the paper also has a blank outcome.</p>
+</div></section>
+<section><small>03 &nbsp; / &nbsp; CHALLENGE THE ASSUMPTIONS</small><h2>What if there are more clock states?</h2>
+<p>Keep the eight ticks fixed. In this separate example add equally weighted frequencies that only show up between ticks. A comparison using independent random starts can reveal the extra states.</p>
+<div class="panel">
+<div class="row"><label for="size">Occupied energy directions</label><select id="size"><option>8</option><option selected>24</option><option>40</option><option>120</option></select></div>
+<div class="triple" style="margin-top:16px">
+<div><small>BEST SCORE</small><div id="high" class="price"></div></div>
+<div><small>INDEPENDENT SWAP MEAN</small><div id="purity" class="price"></div></div>
+<div><small>SHARED START SWAP MEAN</small><div class="price">1/8</div></div></div>
+<p class="muted">The last comparison uses a common start with a random whole-tick offset. It cannot expose the extra directions. The middle comparison uses two independent starts and can.</p>
+</div></section>
+<footer>Daniel John Murray · Ongoing mathematical research · <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/renewal-2026-12-23/Inside-Engine/README.md">Overview</a> · <a href="https://thantiklermcirony.github.io/bounded-observer/records.html">Public research guide</a><p class="muted">No hardware measurements. The optimal score assumes a uniform offset and unknown uniform common origin. See pages 10–16 for the detector, its preparation, cost and limits.</p></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id),pct=x=>(100*x).toFixed(4)+'%',gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a)
+const presets={'Regular':[1,3,5,7],'Sparse':[17,19,-11,7],'Triple speed':[-15,3,21,-9],'One change':[1,3,5,-9]}
+let grid,rows,levels,groups,active,law
+function pick(name){
+ const line=presets[name]
+ for(let i=0;i<4;i++)$('s'+i).value=line[i]
+ draw()
+}
+function draw(){
+ let w=[0,1,2,3].map(i=>+$('s'+i).value)
+ for(let b of $('presets').children)b.setAttribute('aria-pressed',String(presets[b.textContent])===String(w))
+ levels=w.concat(w.map(v=>-v)).sort((a,b)=>a-b)
+ groups=new Map()
+ let cells='<span></span>'+levels.map(x=>'<span class="title">'+x+'</span>').join('')
+ for(let x of levels){
+  cells+='<span class="title">'+x+'</span>'
+  for(let y of levels){
+   const s=x+y
+   if(!groups.has(s))groups.set(s,[])
+   groups.get(s).push(y)
+   cells+='<button class="cell" data-sum="'+s+'" aria-label="'+x+' plus '+y+' gives '+s+'">'+s+'</button>'
+  }
+ }
+ $('matrix').innerHTML=cells
+ rows=[...groups.keys()].sort((a,b)=>a-b)
+ let E=rows.reduce((t,k)=>t+groups.get(k).length**2,0)
+ let d=levels.reduce(gcd),m=(344-E)/4
+ $('prob').textContent=pct(E/512)
+ $('miss').textContent=m+' / 56'
+ $('period').textContent=(d===1?'8':'8/'+d)+' ticks'
+ $('explanation').textContent=m>0?'The energies have unequal gaps. Each missing reflection costs 4/512 of the best score.':d===1?'The levels are equally spaced. Eight ticks are the first full return. This is the minimum-speed spectrum.':'The same best score survives a faster clock. Its first full return comes earlier, so the score cannot establish the time scale alone.'
+ for(let c of $('matrix').querySelectorAll('button')){
+  let s=+c.dataset.sum,r=groups.get(s).length
+  c.style.background='hsl(169 46% '+([100,93,86,79,72,64,33,27,22][r])+'%)';c.style.color=r>5?'white':'#102e43'
+  c.onclick=()=>highlight(s)
+ }
+ $('eq').textContent='Square the heights and add. Here the result is '+E+'. Divide by 8³ to get the best score.'
+ law=Array.from({length:8},(_,delta)=>{
+  let v=0
+  for(let b of groups.values()){
+   let x=0,y=0
+   for(let e of b){let angle=Math.PI*delta*(e-1)/8;x+=Math.cos(angle);y+=Math.sin(angle)}
+   v+=x*x+y*y
+  }
+  return v/512
+ })
+ highlight(rows.find(z=>z>0));answers()
+}
+function highlight(s){
+ active=s
+ for(let c of $('matrix').querySelectorAll('button'))c.classList.toggle('hot',+c.dataset.sum===s)
+ $('band').innerHTML=rows.map(k=>'<div class="'+(k===s?'chosen':'')+'" style="height:'+groups.get(k).length*12.5+'%"></div>').join('')
+ let r=groups.get(s).length
+ $('tag').textContent='Total '+s+' occurs in '+r+' of the 64 cells. In this group the ideal readout succeeds '+pct(r/8)+' of the time.'
+}
+function answers(){
+ const d=+$('off').value
+ $('actual').textContent=d
+ $('answers').innerHTML=Array.from({length:8},(_,j)=>{
+ let p=law[(j-d+8)%8]
+ return '<div class="row"><span>Answer '+j+'</span><strong>'+pct(p)+'</strong></div><div class="track"><span class="'+(j===d?'rust':'')+'" style="width:'+(p*100)+'%"></span></div>'
+ }).join('')
+}
+function larger(){
+ let n=+$('size').value,p=0
+ for(let s=0;s<2*n-1;s++){
+  let c=Array(8).fill(0)
+  for(let i=0;i<n;i++)if(s-i>=0&&s-i<n)c[i%8]++
+  p+=c.reduce((s,k)=>s+Math.sqrt(k),0)**2
+ }
+ $('high').textContent=pct(p/(8*n*n));$('purity').textContent='1/'+n
+}
+for(let key of Object.keys(presets)){let b=document.createElement('button');b.textContent=key;b.onclick=()=>pick(key);$('presets').append(b)}
+for(let i=0;i<4;i++){
+ let s=document.createElement('select');s.id='s'+i
+ let l=document.createElement('label');l.textContent='Line '+(i+1);l.htmlFor=s.id
+ for(let j=-2;j<=2;j++){let a=2*i+1+16*j;s.add(new Option(a,a))}
+ s.onchange=draw;l.append(s);$('controls').append(l)
+}
+$('off').oninput=answers;$('size').onchange=larger;pick('Regular');larger()
+</script></body></html>

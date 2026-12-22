@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What three waits can tell an observer · Bounded Observer</title>
+<style>
+:root{--ink:#132f43;--muted:#475f6b;--sea:#006c64;--rust:#a53b12;--hair:#c9d8d2;--paper:#faf9f5;--pale:#edf6f1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);font:17px/1.54 system-ui,sans-serif;color:var(--ink)}
+header,main,footer{max-width:1120px;width:92%;margin:auto}
+header,footer{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:22px 0;font-size:.87rem}
+header{border-bottom:1px solid var(--hair)}
+footer{border-top:1px solid var(--hair);color:var(--muted);margin-top:26px}
+nav{display:flex;gap:16px;flex-wrap:wrap}a{color:var(--sea);text-underline-offset:4px}
+label,.eyebrow{font-size:.82rem;font-weight:720;letter-spacing:.06em}
+.eyebrow{color:var(--sea);text-transform:uppercase}h1,h2{font-family:Georgia,serif;font-weight:500;margin:0;line-height:1.08}h1{font-size:clamp(2.1rem,5vw,4.2rem);letter-spacing:-.04em;margin-top:32px}h2{font-size:1.58rem}
+p{margin:12px 0 18px}.lede{max-width:74ch;font-size:1.12rem}
+.tools{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr);gap:26px;align-items:center}
+figure{margin:0;background:white;padding:14px;border:1px solid var(--hair);border-radius:12px}
+svg{display:block;width:100%;overflow:visible;font:14px system-ui}
+figcaption,.explain{font-size:.91rem;color:var(--muted)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.87rem;font-weight:700;padding:5px 8px}
+.teal{color:var(--sea)}.orange{color:var(--rust)}
+label{display:flex;justify-content:space-between;gap:12px}input{width:100%;accent-color:var(--sea);margin:9px 0 14px;cursor:pointer}
+button{background:transparent;border:1px solid var(--hair);border-radius:22px;padding:7px 13px;color:var(--ink);font:600 .87rem system-ui;cursor:pointer}
+button:hover{background:var(--sea);color:white}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #bf6900;outline-offset:3px}
+.controls{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:22px}
+figure{padding:clamp(15px,3vw,30px)}.row{display:grid;grid-template-columns:5em 1fr 4em;align-items:center;gap:10px;margin:19px 0}.row strong{text-align:right;font-variant-numeric:tabular-nums}.rail{height:32px;background:#ecf1f0;border-radius:4px}.fill{height:100%;border-radius:4px;background:var(--sea)}#b2{background:var(--rust)}#b1{background:#617987}.rule{border-top:1px solid var(--hair);margin:20px 0;padding:15px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;font-size:.92rem}.rule strong{display:block;font-size:1.52rem}figcaption{margin-top:23px}
+h2+ p{max-width:79ch}details{margin-top:20px;padding:17px;border:1px solid var(--hair);border-radius:8px}summary{font-weight:650;cursor:pointer;color:var(--sea)}.warm{background:var(--pale);padding:clamp(15px,3vw,28px);margin-top:32px;border-radius:12px}.warm .tools{align-items:start}.warm h2{margin-top:5px}.warm .rule{margin:6px 0 0}.warm small{font-size:.83rem}output{color:var(--sea);white-space:nowrap}.aside{padding:5px}
+@media(max-width:800px){.tools{grid-template-columns:1fr;gap:20px}.rule{font-size:.82rem}.rule strong{font-size:1.2rem}h1{margin-top:22px}body{font-size:16px}.row{grid-template-columns:4.5em 1fr 3.6em;gap:6px}.warm .rule{grid-template-columns:1fr 1fr}.warm .rule div:last-child{grid-column:1/-1}.rail{height:26px}nav{gap:12px}.controls{margin-bottom:12px}}
+
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:16px}.bars{height:24px;background:#e8efeb;border-radius:4px}.bars>div{height:100%;background:var(--sea);border-radius:4px}.alt .bars>div{background:var(--rust)}.alt .eyebrow{color:var(--rust)}.stats{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding-top:13px;border-top:1px solid var(--hair);font-size:.88rem}.stats strong{display:block;font-size:1.68rem;font-variant-numeric:tabular-nums}.meter{display:grid;grid-template-columns:1.15fr 2fr;align-items:start;gap:24px;margin:8px 0 20px}.meter .controls{margin:0}figure h2{margin:4px 0 0}.row{grid-template-columns:4.3em minmax(12px,1fr) 4.6em}.accent{color:var(--sea)}.inner{padding:0 6px}.warm .rule{grid-template-columns:1fr 1fr 1fr}.col{max-width:80ch}
+@media(max-width:740px){.compare,.meter{grid-template-columns:1fr;gap:12px}.stats{gap:4px;font-size:.8rem}.row{margin:12px 0;font-size:.91rem}.stats strong{font-size:1.39rem}.warm .rule{grid-template-columns:1fr 1fr}.warm .rule div:last-child{grid-column:1/-1}}
+</style></head><body>
+<header><b>Daniel John Murray · Bounded Observer</b><nav><a href="Three-waits.pdf">Paper</a><a href="README.md">Summary</a><a href="Checks.md">Proofs</a></nav></header>
+<main>
+<h1>When the average tells half the story</h1>
+<p class="lede">Four sites start in their middle level. Two different laws predict exactly the same average at every time. Read two distinct sites in the same group to see the difference.</p>
+<div class="meter"><div class="controls"><button id="start">Start</button><button id="half">Halfway to peak</button><button id="peak">Peak</button></div><div><label for="time">Elapsed time in units of the first peak <output id="t"></output></label><input type="range" id="time" min="0" max="200" value="100"></div></div>
+<div class="compare">
+<figure class=""><div class="eyebrow">Law A · Number still in the middle</div><h2>One pair meets</h2>
+<div class="row"><span>0 sites</span><div class="bars" aria-hidden="true"><div id="bar00"></div></div><strong id="num00"></strong></div><div class="row"><span>2 sites</span><div class="bars" aria-hidden="true"><div id="bar02"></div></div><strong id="num02"></strong></div><div class="row"><span>4 sites</span><div class="bars" aria-hidden="true"><div id="bar04"></div></div><strong id="num04"></strong></div>
+<div class="stats"><div>Mean count<strong id="mean0"></strong></div><div>Both sampled sites in middle<strong class="teal" id="pair0"></strong></div></div>
+</figure><figure class="alt"><div class="eyebrow">Law B · Number still in the middle</div><h2>Two pairs meet or none do</h2>
+<div class="row"><span>0 sites</span><div class="bars" aria-hidden="true"><div id="bar10"></div></div><strong id="num10"></strong></div><div class="row"><span>2 sites</span><div class="bars" aria-hidden="true"><div id="bar12"></div></div><strong id="num12"></strong></div><div class="row"><span>4 sites</span><div class="bars" aria-hidden="true"><div id="bar14"></div></div><strong id="num14"></strong></div>
+<div class="stats"><div>Mean count<strong id="mean1"></strong></div><div>Both sampled sites in middle<strong class="orange" id="pair1"></strong></div></div>
+</figure>
+</div>
+<p aria-live="polite" id="tell" class="inner"></p>
+<details><summary>What can be learned without watching every site?</summary><p>At the peak, law A leaves two middle sites in every group. Two distinct sites drawn from that group are both in the middle with chance 1/6. Under law B, half the groups retain all four and half have none, so two draws are both in the middle with chance 1/2.</p><p>The paper uses three random waiting rates to test whether one frequency accounts for the changes in the first two moments. Law B passes the mean test but adds a second frequency to the squared count. The two-site comparison here samples without replacement. The paper uses sampling with replacement to estimate the square directly.</p></details>
+<section class="warm"><div class="eyebrow">Second experiment · Two labelled sites</div><h2>What if every count agrees?</h2>
+<p class="col">Begin in 02. At the first peak, the chance of 11 is fixed at 50%. The other half can move between 02 and 20. Change the hidden rate. Even repeated readings of the middle count cannot tell which labelled site ended up where.</p>
+<div class="tools"><div><label for="rate">Hidden rate relative to contact <output id="gamma"></output></label><input type="range" id="rate" min="0" max="200" value="50"><div class="controls"><button id="stop">No turn</button><button id="full">Full exchange</button><button id="return">Return</button></div></div>
+<div class="rule" aria-live="polite"><div>02 at peak<strong id="u"></strong></div><div>11 at peak<strong>50.0%</strong></div><div>20 at peak<strong id="v"></strong></div></div></div>
+<p>Change the question. After a random wait of mean one contact time unit, the chance of 20 is <strong class="accent" id="random"></strong>. In this model that probability fixes the magnitude of the hidden rate.</p><small>Compare “No turn” and “Return”. They give the same labelled result at the peak and different results after a random wait.</small></section>
+<details><summary>Which assumptions were put into the model?</summary><p>Time is measured in units where the contact strength is one and the first peak occurs at π/2. The two-site model has one hidden bit at maximum uncertainty. The waits in the labelled test are exponential. The full derivation assumes finite quantum mechanics and a bound on the number of visible sites in a single interaction term. Neither the controls nor the calculations report hardware measurements.</p></details>
+</main><footer><span>Calculated examples · 23 December 2026</span><a href="results.txt">Checks and controls</a><a href="OneContact.lean">Main formal result</a></footer>
+<script>
+const $=id=>document.getElementById(id),pct=x=>(100*x).toFixed(1)+'%'
+function show(){
+ const a=Number($('time').value)/100, s=Math.sin(Math.PI*a/2)**2
+ $('t').textContent=a.toFixed(2)
+ const p=[[0,s,1-s],[s*s/2,s*(1-s),.5+.5*(1-s)**2]]
+ p.forEach((y,i)=>{
+ y.forEach((q,j)=>{$('bar'+i+2*j).style.width=100*q+'%';$('num'+i+2*j).textContent=pct(q)})
+ $('mean'+i).textContent=(2*y[1]+4*y[2]).toFixed(3)
+ $('pair'+i).textContent=pct(y[2]+y[1]/6)
+ })
+ $('tell').textContent='The means agree. The two-site readings differ by '+(100*s*s/3).toFixed(2)+' percentage points.'
+}
+function labelled(){
+ const g=Number($('rate').value)/100,v=.5*Math.sin(g*Math.PI/2)**2
+ $('gamma').textContent=g.toFixed(2);$('u').textContent=pct(.5-v);$('v').textContent=pct(v)
+ $('random').textContent=pct(g*g/(1+4*g*g))
+}
+for(const [id,value] of [['start',0],['half',50],['peak',100]])$(id).onclick=()=>{$('time').value=value;show()}
+for(const [id,value] of [['stop',0],['full',100],['return',200]])$(id).onclick=()=>{$('rate').value=value;labelled()}
+$('time').oninput=show;$('rate').oninput=labelled;show();labelled()
+</script></body></html>

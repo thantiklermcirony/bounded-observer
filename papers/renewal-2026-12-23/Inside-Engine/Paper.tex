@@ -1,0 +1,407 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=24mm,bottom=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,xcolor,graphicx}
+\usepackage[colorlinks=true,urlcolor=sea]{hyperref}
+\definecolor{ink}{HTML}{132F43}
+\definecolor{sea}{HTML}{006C64}
+\definecolor{rust}{HTML}{AA431A}
+\definecolor{pale}{HTML}{EBF5F1}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\sffamily\bfseries\color{sea}\large #1}\par\nobreak}
+\newcommand{\hd}[2]{{\sffamily\bfseries\color{sea}\small #1}\par\vspace{2pt}{\sffamily\bfseries\fontsize{22}{25}\selectfont #2}\par\vspace{5pt}}
+\newcommand{\boxnote}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-20pt\relax}{\sffamily #1}}\endgroup\par\smallskip}
+\newcommand{\src}[1]{\par\smallskip{\sffamily\small\color{sea}#1}\par}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\pagestyle{empty}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\id}{\mathbb{1}}
+\newcommand{\blank}{\ket{B}\bra{B}}
+\newcommand{\mc}{\mathcal{C}}
+\newcommand{\unit}{\mathrm i}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\Var}{\operatorname{Var}}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\avg}[1]{\left\langle #1\right\rangle}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Gam}{\gamma}
+\newcommand{\ans}{P_{\rm ok}}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\dimn}{\operatorname{dim}}
+\newcommand{\err}{\varepsilon}
+\newcommand{\bb}{\overline}
+\newcommand{\td}{\widetilde}
+\newcommand{\one}{\mathbf 1}
+\begin{document}
+\color{ink}\raggedbottom\fontsize{13}{17.1}\selectfont\setlength{\emergencystretch}{2em}
+\hd{01 \quad BOUNDED OBSERVER \quad / \quad LOCAL WORKING PAPER}{Can two clocks discover their own law?}
+{\sffamily Daniel John Murray \hfill 23 December 2026}
+
+Two devices agree at every tick. Between ticks, one makes extra turns. Can an observer tell which law is running without a third clock that already knows the answer?
+
+Give the observer two copies with a common unknown starting phase. One is ahead by a secret whole number of ticks. The observer tries to read that difference. Each copy alone looks completely random in the space used for the comparison.
+
+\boxnote{In a model with eight independent clock states, the best possible score can be \textbf{43 out of 64} or \textbf{21 out of 64} even though all tick readings agree. The difference comes from how often two energy levels add to the same total as two other levels.}
+
+An exact count gives the best possible reading. It selects equally spaced energies at maximum accuracy. If the reported period is the first full return, the step size is fixed too. For the symmetric clock constructed from the earlier binary question, this selects the same continuous dynamics that minimising mean square frequency selected in the previous paper.
+
+\sub{Can the observer actually get the answer?}
+One fixed detector works with either device. Its interaction uses the tick labels and has no list of the unknown frequencies. No pulses are scheduled after release. We bound the answer throughout an interval and give a decision rule with fewer than 50 independent trials for the two specified models.
+
+\sub{What this leaves to explain}
+A synchronized input and a ready detector are resources. The comparison assumes finite quantum theory. Whether an observer has good reason to maximise this particular score is an additional physical question. Extra clock states can defeat the eight-state ceiling, and we give a separate test for them.
+
+\src{Guide \quad 2--7 derivation \quad 8--9 hidden states \quad 10--14 apparatus \quad 15--18 test and scope}
+\newpage
+\hd{02 \quad THE EXPERIMENT}{Start with the possible readings}
+Use units $\hbar=1$ and set one tick to one unit of duration. A pure clock packet $\ket{t}=e^{-\ii Ht}\ket{0}$ has $n\ge2$ mutually orthogonal states at integer times $0,\ldots,n-1$. Its ray returns at $n$. Initially assume the whole continuous orbit spans only $n$ dimensions. This is the minimal case. Pages 8--9 test and relax that condition.
+
+Ray return implies that occupied energies differ by integer multiples of $2\pi/n$. Drop a scalar and write $E_b=2\pi a_b/n$ with integer $a_b$. In any degenerate energy space just one direction occurs in this packet. For $k=1,\ldots,n-1$, orthogonality gives
+\[
+             \sum_b p_b e^{-2\pi\ii a_b k/n}=0 ,
+\]
+where $p_b$ are its energy probabilities. Inverting the discrete Fourier transform shows that every residue class modulo $n$ has probability $1/n$. Minimality therefore leaves one level in each class. Label by residue so that $a_b\equiv b\pmod n$. Absorb phases into the energy kets $\ket{e_b}$.
+\[
+       \ket{t}=\frac{1}{\sqrt n}\sum_{b=0}^{n-1}
+               e^{-2\pi\ii a_b t/n}\ket{e_b}.
+\]
+
+\sub{No time of day supplied}
+Choose an offset $d$ uniformly from $0,\ldots,n-1$. The available state for that offset is
+\[
+ \rho_d=\frac1n\int_0^n \ket t\bra t\otimes
+                 \ket{t+d}\bra{t+d}\,dt .
+\]
+The copies share their origin. Only the difference is to be recovered. Independent random origins would erase the difference completely. This state is stationary under common free evolution and each marginal is $I/n$ on its occupied span. No observer gets a copy of $d$ as input to the decision.
+
+\src{The average models missing phase or a stationary preparation. Each trial has a fresh pair.}
+\newpage
+\hd{03 \quad FROM A QUESTION TO A CLOCK}{The link to the previous experiment}
+In \emph{Can one question reveal a memory?} a sharp sign $X$ on a space of dimension $D$ evolves as $X_t=e^{\ii Ht}Xe^{-\ii Ht}$. Perfect reversal at $n=2m$ ticks and vanishing end correlation after each of the first $m$ possible intermediate readings imply
+\[
+       X_{t+n}=-X_t,\qquad X_j X_k+X_k X_j=2\delta_{jk}I
+       \quad(0\le j,k<n).
+\]
+That test uses a faithful reset and the sharp Lüders update. It gives no upper bound on frequencies between ticks.
+
+\sub{Make the comparison packet explicit}
+Use a second, conjugate register and the vectorisation
+\[
+ \ket t = D^{-1/2}\sum_{b,c}(X_t)_{bc}\ket b\ket c ,
+ \qquad K=-H\otimes I+I\otimes H^{\mathsf T}.
+\]
+Then $\ket t=e^{-\ii Kt}\ket0$ and $\langle u|t\rangle=\Tr(X_u X_t)/D$. Thus the sign experiment supplies orthogonal ticks and a returning ray. Preparing this vector requires coherent access, for example applying $X$ to one side of a maximally entangled pair. Reversed evolution on one register is also supplied. An ordinary transcript of signs cannot prepare it by itself.
+
+Since $X$ is Hermitian, the occupied frequencies come in opposite pairs. Their units are $\pi/n$, and each coefficient is odd by reversal. Write them as $(2a+1)\pi/n$. The common offset $\pi/n$ makes no difference on page 2. Symmetry will fix it when reconstructing the operator.
+
+\boxnote{The comparison clock has $n$ active directions in the minimal case. The sign algebra itself requires dimension divisible by $2^{n/2}$. At $n=8$ the example uses a 16-dimensional sign system, a 256-dimensional vectorisation and eight occupied energy directions. These are different counts.}
+\newpage
+\hd{04 \quad SHARP READING LIMIT}{Count all ways to share one total}
+For every integer $s$ let $B_s=\{(b,c):a_b+a_c=s\}$ and $r_s=|B_s|$. All pairs are ordered. Inside any one set the second labels are distinct. Write $\zeta=e^{-2\pi\ii/n}$. Integrating page 2 gives
+\[
+  \rho_d=\frac1{n^2}\sum_s\ket{v_{s,d}}\bra{v_{s,d}},
+  \qquad \ket{v_{s,d}}=\sum_{(b,c)\in B_s}\zeta^{cd}\ket{e_b,e_c}.
+\]
+Cross terms between different total energies vanish exactly. The probability of sector $s$ is $r_s/n^2$, independent of $d$.
+
+\textbf{Theorem 1.} Among all measurements on the two clocks, the best mean probability of a correct answer is
+\[
+ \boxed{\displaystyle P_*=\frac{1}{n^3}\sum_s r_s^2.}
+\]
+
+\textbf{Proof.} In sector $s$ the normalized states are pure. For any positive effects summing to identity there, each correct expectation is at most that effect's trace. Averaging gives at most $r_s/n$. Off-block effects cannot improve the answer.
+
+The effects $\ket{v_{s,d}}\bra{v_{s,d}}/n$ sum to the identity on the block by Fourier orthogonality of the distinct second labels. Each attains $r_s/n$ on its normalized state. Weight by the sector probabilities and sum. Equivalently the full effects are $n\rho_d$. They commute with the total free energy.
+
+\sub{What the count measures}
+The numerator counts ordered quadruples of occupied labels having equal pair sums. It is the additive energy of this integer set. The term here has its combinatorial meaning. It is dimensionless. The physical energy enters through the equality condition.
+
+\src{Lean \quad Decision.success and matching check the corresponding amplitude inequalities.}
+\newpage
+\hd{05 \quad THE OBSERVER'S INFORMATION}{Where the answer was hiding}
+For a fixed offset $d$ the two marginal states are individually maximally mixed. Jointly, the only nonzero eigenvalues are $r_s/n^2$. The average over offsets is $I/n^2$ because the second labels inside each block are distinct. Consequently, in bits,
+\[
+ I(A:B)_{\rho_d}=2\log_2 n-S(\rho_d)
+      =\sum_s\frac{r_s}{n^2}\log_2 r_s ,
+ \qquad P_*=n\Tr(\rho_d^2).
+\]
+The first number is also the entropy of the average state minus the average entropy of this ensemble. It quantifies the joint order supplied. It need not equal the number of bits recovered by a chosen detector. The second number gives the exact probability for guessing the whole difference.
+
+\sub{An independent way to see the result}
+Imagine both clock readings taken in the integer tick basis at the same moment. Return the second index minus the first modulo $n$. The effect for answer $d$ is
+\[
+             F_d=\sum_{j=0}^{n-1}\ket{j,j+d}\bra{j,j+d}
+\]
+where the kets here are tick states. On restricting to a fixed energy sum, the common phase at tick $j$ cancels. The resulting block is exactly the optimizing effect on page 4. Averaging this measurement over any unknown common origin uniformly through a period therefore gives $n\rho_d$.
+
+For a clock started at phase $t$, set $p_j(t)=|\langle j|t\rangle|^2$. The success probability is also the average of $\sum_j p_j(t)^2$ over one period. The same number measures how sharply a typical intermediate phase falls into the tick basis.
+
+\boxnote{The joint input is a mixture of product states. Entanglement between the two packets is unnecessary. Synchrony still has to come from a common preparation. Simultaneous tick-basis measurements would require controls. Pages 10--14 give a fixed interaction instead.}
+\newpage
+\hd{06 \quad THE SPECTRAL SELECTION RULE}{Each missing equality has a price}
+Sort the occupied integers as $x_0<\cdots<x_{n-1}$. For every triple $i<k<l$ ask whether the reflected value $x_i+x_l-x_k$ occurs in the list. Let $T$ be the number of missing values counted once per failed triple.
+
+\textbf{Theorem 2.} The score obeys
+\[
+           P_*=\frac{2+n^{-2}}{3}-\frac{4T}{n^3}.
+\]
+Its maximum occurs exactly for arithmetic progressions.
+
+\textbf{Proof.} The quadruples with equal unordered pairs contribute $2n^2-n$. In any other equality $x_i+x_l=x_j+x_k$ the largest level occurs once. Put it in position $l$. Then $i<j<l$ and $i<k<l$. For each triple $i<k<l$ there is exactly one possible $j$, including $j=k$ if it works. The largest level could have occupied any of four positions. Thus the count is
+\[
+              2n^2-n+4\left[\binom n3-T\right].
+\]
+Every progression passes all reflections. Conversely the triples of three consecutive indices force equal gaps because the only available interior index is the middle one.
+
+\sub{The threshold matters}
+If a calibrated measurement has actual success $p$ strictly above $(2+n^{-2})/3-4/n^3$, the optimal score must also exceed this threshold. Since $T$ is a nonnegative integer, $T=0$. The measurement need not be proven optimal. At eight ticks the threshold is $85/128$, just below $2/3$.
+
+\boxnote{The assumption of maximal efficiency has become a test with an explicit threshold. It is possible to reject the proposed spectrum from its detailed statistics. A poor score from a badly calibrated detector alone cannot reject it.}
+
+\src{Lean \quad Counting.partition, Triples.countLaw, ClockLaw.optimal and discrete}
+\newpage
+\hd{07 \quad CONDITIONAL RECONSTRUCTION}{How the count reaches the dynamics}
+A common gap $g$ in the sorted integer grid is coprime to $n$ because the residues are distinct. All such progressions have the same optimal score. To fix the scale, call the period \emph{primitive} if the ray has no earlier full return.
+
+The first positive ray return is $n/h$ where $h$ is the greatest common divisor of all differences $x_i-x_0$. Indeed simultaneous alignment requires that $t(x_i-x_0)/n$ be integral for every $i$, and an integer linear combination of the differences equals $h$. For a progression $h=g$. Primitivity therefore forces $g=1$. A clock running three times faster can defeat the scale inference if primitivity is dropped.
+
+\sub{Recover the sign orbit}
+For the symmetric frequencies on page 3, $x_0+x_{n-1}=-1$. The threshold on page 6 and primitivity now give
+\[
+ \omega_j=(2j+1-n)\pi/n,\qquad
+ C(t)=\Tr(X_0X_t)/D=\frac{\sin(\pi t)}{n\sin(\pi t/n)} .
+\]
+Use the continuous limits of the ratio. The real span of the tick signs exhausts the Hermitian orbit, because it already has $n$ orthonormal directions. Hence
+\[
+      X_t=\sum_{j=0}^{n-1} C(t-j)X_j,\qquad
+      -C''(0)=\frac{\pi^2}{3}(1-n^{-2}).
+\]
+The previous paper obtained these equations by minimising the mean squared frequency. Here the criterion is accurate comparison with another physical copy and a first return. No frequency penalty was inserted into the decision rule.
+
+The derivative of this orbit fixes the commutator generator on the observed sign algebra. Two Hamiltonians giving this labelled motion differ by an operator commuting with all the signs. Unobserved multiplicities can still have their own dynamics.
+
+\src{Lean \quad ClockLaw.chooseSpectrum through the integer frequencies. Fourier and operator reconstruction are mathematical arguments in the text.}
+\newpage
+\hd{08 \quad A COUNTEREXAMPLE}{Extra clock states can beat the limit}
+Let $n=8$ and put $R=8h$ equally weighted frequencies at $(2k+1-R)\pi/8$, $k=0,\ldots,R-1$, with $h$ odd. Each residue has the same weight. All eight integer ticks remain orthogonal and the packet reverses sign at tick 8. The first ray return is still 8. Additional directions become available between ticks.
+
+Within each sum block $s$ group the ordered pairs according to the second integer's residue $j$. Let $q_{s,j}$ be their counts. All vectors in each group carry the same offset phase. Use one unit vector per nonempty group proportional to the sum of its basis vectors. The amplitude in that direction is $\sqrt{q_{s,j}}/R$ before normalizing the block. The optimal score becomes
+\[
+     P_{\rm extra}=\frac{1}{n R^2}\sum_s
+             \left(\sum_j\sqrt{q_{s,j}}\right)^2 .
+\]
+To see optimality, factor the effects into readout rows. For a fixed residue the column of all output amplitudes has norm one. Multiply each component by its proposed offset phase, preserving the norm. The triangle inequality for the weighted sum of columns gives the displayed bound. The restricted Fourier readout on the residue directions attains it.
+
+\begin{center}
+\begin{tabular}{r r r}
+Occupied directions&Independent swap mean&Best score\\\hline
+8&$1/8$&0.671875\\
+24&$1/24$&0.953603\\
+40&$1/40$&0.981623\\
+120&$1/120$&0.997558
+\end{tabular}
+\end{center}
+
+\boxnote{A very accurate observer can have a bigger clock. Accuracy by itself cannot justify the minimal dimension. The next test measures that missing premise.}
+\newpage
+\hd{09 \quad AN INDEPENDENT TEST}{Detecting what the ticks leave out}
+Prepare two clocks with \emph{independent} uniform origins. Their joint state is $\sigma\otimes\sigma$, with $\sigma$ the one-clock time average. The exchange operator commutes with their total free energy and its expectation is $\Tr\sigma^2$. A two-outcome comparison of symmetric and antisymmetric subspaces suffices in principle.
+
+Let $p_{bj}=q_{bj}/n$ be the energy probabilities, grouped by residue $b$, with $\sum_j q_{bj}=1$. Put
+\[
+       \epsilon=1-n\Tr\sigma^2
+          =\frac1n\sum_b \left(1-\sum_j q_{bj}^2\right).
+\]
+Thus $\epsilon=0$ exactly for one occupied energy per residue, with degeneracies counted as on page 2. Testing a common start with a random integer offset would always give swap mean $1/n$ by tick orthogonality, even for the 120-direction example.
+
+\sub{A quantitative correction}
+Keep the largest energy probability in each class, resetting it to $1/n$ with the same phase. The lost mass is at most $\epsilon$, since $\sum_j q_{bj}^2\le\max_j q_{bj}$. The pure packet overlap with this reduced clock is at least $1-\epsilon$. The two-packet trace distance is at most
+\[
+           \sqrt{1-(1-\epsilon)^4}\le 2\sqrt{\epsilon}.
+\]
+Averaging over origin can only reduce this bound. The same detector applied to both ensembles then changes success by at most this amount. Page 6 applies to the dominant spectrum if the measured lower bound minus $2\sqrt{\epsilon}$ clears its threshold.
+
+At $n=8$ a guaranteed $2/3$ needs $\epsilon<1/589824$ by this conservative route. Primitivity and symmetry must apply to the chosen dominant lines. Even a tiny high-frequency tail can change the squared speed arbitrarily. The noisy conclusion concerns the dominant list only.
+
+\src{Lean \quad Purity.concentration, unique, mass, fidelity and pairError}
+\newpage
+\hd{10 \quad A FIXED DETECTOR}{How to read an unknown spectrum}
+The optimal effects on page 4 mention energy equalities the observer might be trying to discover. To avoid supplying that information to the interaction, give it only the residue-labelled basis and its phase convention, common to all the compared clocks. We return to the minimal case.
+
+Attach a pointer with a blank state $\ket{\perp}$ and states $\ket{b,l}$, $0\le b<n$, $1\le l\le L$. Its bare Hamiltonian is zero. The first label carries the answer coherently. The second is an internal path position. Suppress the energy-ket notation and define an entry map, zero off the blank,
+\[
+ B\ket{x,y;\perp}=\frac{1}{\sqrt n}\sum_{k=0}^{n-1}
+        \ket{(x+y-k)\bmod n,k;\,y,1}.
+\]
+Let $J$ hop along each path with unit nearest-neighbour coefficients, preserving all other labels. Set
+\[
+  V=B+B^\dagger+J,\qquad
+  H_{\rm total}=H_1+H_2+\lambda V,\qquad \lambda>0 .
+\]
+The blank basis vectors have orthonormal images, since the incoming residue sum and second label determine the first. Thus by bounding each adjacent-layer cross term by the sum of squared layer norms, $\|V\|\le2$.
+
+\sub{One release, one read}
+Start with $\rho_d$ and the blank. At a chosen later time read the pointer in each occupied layer in the basis
+\[
+       \ket{\widehat d,l}=n^{-1/2}\sum_b\zeta^{bd}\ket{b,l}.
+\]
+Sum over path positions. Score the blank as failure. No time-dependent controls occur during evolution. The path can later carry amplitude back.
+
+\boxnote{The interaction couples both clock registers and the pointer. It preserves the sum of the tick labels modulo $n$. It need not commute with the free energy. The full Hamiltonian is constant. No spatial locality claim is required.}
+\newpage
+\hd{11 \quad EXACT REDUCTION}{How the device keeps the relative phase}
+Fix a total integer $s$ in the input. Write $c=s\bmod n$. For each initial pair $(x,y)\in B_s$, the reachable states are its own blank and the $n$ paths labelled by the outgoing second index $k$. All paths keep the pointer label $y$. Every outgoing pair is $(c-k,k)$ modulo $n$. Returning to blank reconstructs $(x,y)$ uniquely.
+
+Subtract the incoming energy. Path $k$ has a constant diagonal shift
+\[
+             \Delta_k=2\pi(a_{c-k}+a_k-s)/n
+\]
+using residue subscripts. The entry is $\lambda/\sqrt n$ and the hops are $\lambda$. Crucially, the path Hamiltonian does not depend on $y$ inside this input block. Let $f_s(t)$ be its complex blank survival amplitude.
+
+Off the blank, amplitudes for different initial pairs in this block have identical clock and path dependence. They factor from the pointer vector
+\[
+             r_s^{-1/2}\sum_{(x,y)\in B_s}\zeta^{yd}\ket y .
+\]
+The Fourier read then succeeds with probability $r_s/n$. The original mixture has no interference between different sums. For each offset separately this proves
+\[
+ \boxed{\displaystyle P(t)=\frac1{n^3}\sum_s
+                  r_s^2\left(1-|f_s(t)|^2\right).}
+\]
+Blank probability is $\sum_s r_s |f_s(t)|^2/n^2$. The score never exceeds the measurement limit.
+
+\sub{Two checks of this step}
+The small simulation constructs the complete matrix and tests every offset. The large one groups equal diagonal shifts. If $v$ paths share a shift their uniform combination has entry $\lambda\sqrt{v/n}$. All orthogonal combinations are dark for the blank input. This is an exact reduction, usable even outside the weak coupling regime.
+
+\src{Calculations \quad full.py compares both implementations. motion.py retains all detunings.}
+\newpage
+\hd{12 \quad WHY THE SAME INTERACTION WORKS}{The clocks select their own resonances}
+Use dimensionless dwell $u=\lambda t$. In the interaction picture, $V(t)$ has norm at most two and period one because every $\Delta_k$ is an integer multiple of $2\pi$. Its period average $\overline V$ keeps the path hops and just the entry terms with $\Delta_k=0$. Exactly $r_s$ such paths are present. Their uniform combination is a single path of length $L$ beyond the blank, with first link $b=\sqrt{r_s/n}$ and unit internal links.
+
+Let $F_L(u)$ denote return to blank for this averaged path. In the frame with the initial free energy removed the blank has zero diagonal, so
+\[
+          |f_s(t)-F_L(u)|\le4\lambda(u+1).
+\]
+\textbf{Proof.} Expand the interaction-picture propagator through its linear integral over a full period. The norm of the remainder is at most $(2\lambda)^2/2$ by the iterated integral equation and unitarity. The exponential of the average has the same linear term and the same remainder bound. The two period maps therefore differ by at most $4\lambda^2$. Telescoping over full periods adds at most $4\lambda^2 t$. A final partial period costs at most $4\lambda$ by integrating each norm separately. This proof is uniform in the unknown winding numbers.
+
+\sub{Replace the far end temporarily}
+Let $F_\infty$ be return on the corresponding semi-infinite path. A walk must take at least $2L+2$ steps to go beyond the last site and return. Both adjacency operators have norm at most two. Expanding their exponentials proves
+\[
+ |F_L(u)-F_\infty(u)|
+       \le 2\sum_{j\ge2L+2}\frac{(2u)^j}{j!}.
+\]
+These are two independent approximations with explicit errors. Neither is used in the exact simulator.
+
+\src{The averaging step is in physical time. The path estimate uses the slower variable $u$.}
+\newpage
+\hd{13 \quad AN INTERVAL GUARANTEE}{A return bound that holds between samples}
+For completeness we derive the surface measure of the path. Write $G(z)$ for the first diagonal element of the resolvent $(z-J_\infty)^{-1}$ of a uniform semi-infinite path. Removing the first site leaves the same problem. The Schur complement gives
+\[
+ G(z)=\frac{1}{z-G(z)}=\frac{z-\sqrt{z^2-4}}2 ,
+\]
+with the branch asymptotic to $1/z$ for $G$. The blank coupled by $b$ has resolvent $G_0(z)=1/(z-b^2G(z))$. For $0<b\le1$ there is no pole off the band, since $|G|\le1$ on the exterior real axis. At the endpoints the denominator stays nonzero. The upper boundary imaginary part gives the density
+\[
+ w_b(E)=\frac{b^2\sqrt{4-E^2}}
+          {2\pi\big[(1-b^2)E^2+b^4\big]},\qquad |E|\le2 .
+\]
+There is no missing singular part. The resolvent has continuous finite boundary values on every compact real interval, so inversion by the Poisson kernel gives this density on the full line.
+
+The density is even, vanishes at both ends and decreases from $1/(\pi b^2)$ on the positive half. Its total variation is twice its peak. Integration by parts in the Fourier integral yields
+\[
+                   |F_\infty(u)|\le \frac{2}{\pi b^2 u}.
+\]
+Thus for \emph{every} $L/8\le u\le L/4$,
+\[
+ |f_s(t)|\le \frac{16n}{3L r_s}
+  +2\sum_{j\ge2L+2}\frac{(L/2)^j}{j!}+\lambda(L+4)
+\]
+using $\pi>3$. For fixed $n$, taking $\lambda$ proportional to $L^{-2}$ makes the entire interval's probability loss $O(L^{-2})$. The physical wait then grows as $L^3$. This is a sufficient design, with no optimality claim about time or size.
+\newpage
+\hd{14 \quad A FINITE EXAMPLE}{Eight ticks, one common reader}
+Take $n=8$, $L=128$, $\lambda=1/8192$. The pointer has 1,025 states. The active space with both clocks has dimension 65,600. The guaranteed dwell window is $131072\le t\le262144$ original ticks. The clock period itself is eight ticks.
+
+For the regular spectrum the block sizes are $1,2,\ldots,8,7,\ldots,1$. Their sum is 64 and their squared sum is 344. The tail in the bound on page 13 is at most $3\cdot64^{258}/258!<10^{-6}$ by a geometric series. The tail and averaging error together are below $1/60$. Thus
+\[
+ |f_s(t)|\le1/(3r_s)+1/60,\qquad
+ P(t)\ge\frac{43}{64}-\frac{\sum_s (1/3+r_s/60)^2}{512}
+ =\frac{51229}{76800}>\frac23 .
+\]
+This bound includes all times in the stated interval, counts blanks as failures and clears the selection threshold.
+
+\begin{center}\includegraphics[width=.99\linewidth]{curve.pdf}\end{center}
+The plot shows the early part of the full evolution. In the certified interval, 257 sampled scores ranged from 0.671806 to 0.671874 for the regular clock and 0.327852 to 0.328121 for the sparse example on page 15. The analytical bound covers the spaces between samples.
+
+\src{Checks \quad certificate.py uses rational arithmetic. Reader.lean checks the tail comparison, scalar error aggregation and threshold implications.}
+\newpage
+\hd{15 \quad MAKE THE ALTERNATIVES CONCRETE}{One set of readings, two laws}
+Choose eight anticommuting Hermitian signs $\gamma_0,\ldots,\gamma_7$ on four spins, for instance the ordinary parity strings ending in a Pauli $X$ or $Y$. Set
+\[
+ A=\tfrac12\sum_{j=0}^3\gamma_{2j},\qquad
+ H=-\frac{\ii\pi}{16}\sum_{j=0}^3 w_j\gamma_{2j}\gamma_{2j+1}.
+\]
+Compare $w=(1,3,5,7)$ and $(17,19,-11,7)$. In the Heisenberg picture each term of $A$ rotates in its own plane at angular rate $\pi w_j/8$. The entries match modulo 16. Every labelled integer-time sign matrix is identical for the two laws. Both therefore pass every original tick test. At half a tick the single-sign autocorrelations differ, about $0.64073$ and $-0.54318$.
+
+In the comparison packets the two lists of positive absolute frequencies in units $\pi/8$ are $(1,3,5,7)$ and $(7,11,17,19)$. Both are primitive. For the second list the sums have one block of size 8, eight of size 1 and 24 of size 2. Its optimal success is $21/64$. This is the minimum for a symmetric eight-level list. The central sum already has eight ordered representations. Eight diagonal pairs are compulsory. Each remaining off-diagonal ordered pair has its reverse, so its contribution to the sum of squares costs at least two per pair. The sparse example attains these lower bounds.
+
+\sub{A decision rule for these two choices}
+Use 47 independent preparations with uniform secret offsets. Keep the offset from the reader and score at the end. Call 24 or more correct answers regular. The two binomial tail bounds at $2/3$ and $21/64$ are 0.009003 and 0.007259, rounded up. With a 0.04 allowance in each probability, 42 or more hits out of 83 gives both errors below 0.01.
+
+\src{These controlled alternatives do not exhaust the possible clocks. No physical trials have been run.}
+\newpage
+\hd{16 \quad A STRONGER RELEASE TEST}{Every common starting phase}
+For this version dispense with randomising the common phase. Start with an actual product $\ket z\otimes\ket{z+d}$, for any real $z$, and the blank pointer. Keep exactly the labelled interaction on page 10. Take the smaller $\lambda=1/262144$, still with $L=128$.
+
+\sub{Why the score is predictable without the average}
+In the period-averaged interaction on page 12, every occupied output stays in its incoming free-energy sector. Different sums are orthogonal in the two clock registers that we discard. The pointer statistics are therefore unchanged by removing coherence between sums. The averaged generator gives exactly the expression on page 11 with $F_L$ in place of $f_s$, independently of $z$. Here averaging the \emph{interaction} is a mathematical approximation. No average over \emph{initial states} is required.
+
+The propagator estimate on page 12 applies to any normalized initial vector. The norms of the projected correct branches are at most one. Their squared norms therefore differ by at most twice the vector error. Throughout $16\le u\le32$ the score difference is at most
+\[
+           8\lambda(u+1)\le33/32768.
+\]
+The regular clock in the averaged evolution loses at most $\sum_s(1/3+10^{-6}r_s)^2/512$. Subtract the score difference for a lower bound. For the sparse clock add the difference to $21/64$ for an upper bound. Thus, throughout physical dwell times $4194304$ to $8388608$ ticks,
+\[
+      P_{\rm regular}\ge 0.667612628,\qquad
+      P_{\rm sparse}\le 0.329132081.
+\]
+
+The 47-trial majority rule still has error below 1\% for either model. The upper bound here is specific to this calibrated detector. For general measurements with a known fixed start one can simply read the tick basis at the appropriate origin. The unrestricted ceiling on page 4 concerns the stationary ensemble.
+
+\src{Additional checks \quad Release.lean and release.py. The weaker interaction costs a factor of 32 in physical waiting time.}
+\newpage
+\hd{17 \quad WHAT THE APPARATUS SPENDS}{Accounting for the observer}
+\sub{Order in the source}
+At eight ticks the two synchronized clock states carry 2.297681 and 1.125000 bits of mutual information, respectively, conditional on the offset. The offset can be encoded by a cyclic phase rotation of the second register, diagonal in the labelled basis and identical for both alternatives. The common initial phase is still required. If both clocks are prepared independently with completely unknown phases, the best score is $1/8$ regardless of the energies.
+
+\sub{Order in the apparatus}
+The chosen blank has entropy deficit $\log_2(1025)$ bits relative to the uniform pointer. It can equally be represented by correlations. For example embed the 1,025 states in 1,089 dimensions, a pair of 33-level systems. Choose an orthonormal basis of maximally entangled states, obtained by applying all cyclic shifts and phase shifts on one half of an equal superposition of matching labels. Assign one such vector to the blank and the other active vectors to the paths. Leave 64 states unused. The two individual halves start maximally mixed. The joint blank is pure and now costs $\log_2(1089)$ bits relative to the enlarged uniform reference. The interaction in these coordinates can be complicated.
+
+If the pointer starts uniform and independent of an equiprobable offset ensemble, its average final state is uniform because the average input is also uniform. A conditional record may still transfer order out of the clocks. We have no claim here that the pure blank cost is necessary. The stated guarantee uses it.
+
+\sub{What has been made autonomous}
+The read stage after release uses one finite Hamiltonian and the same pointer basis for every compared winding. Total energy is conserved under that Hamiltonian. A stationary state of the full interacting system would not start writing. Preparing the pair and blank independently of the interaction history, collecting the pointer during the allowed interval and supplying independent trials are additional tasks. No detector resets itself here.
+
+\src{The order accounting uses state entropy. Converting it to joules requires a specified physical reference and process.}
+\newpage
+\hd{18 \quad CONTEXT AND SCOPE}{Which link has been closed?}
+\sub{Earlier results and related work}
+The \href{https://thantiklermcirony.github.io/bounded-observer/records.html}{public Bounded Observer programme through R22} develops conditions for an internal hand to compare like preparations. The intervening local paper \emph{Can one question reveal a memory?} derives a register from disturbed returns and two spin paths from the least-speed orbit. The present result replaces the speed criterion by an operational score, a capacity test and a condition fixing the time scale.
+
+\href{https://arxiv.org/abs/quant-ph/9808042}{Bužek, Derka and Massar} study optimal quantum clocks. \href{https://arxiv.org/abs/quant-ph/0306023}{Janzing and Beth} examine synchronization and preparation costs. \href{https://arxiv.org/abs/quant-ph/0610030}{Bartlett, Rudolph and Spekkens} review quantum reference frames and symmetry restrictions. Here no absolute phase is given to the reader, while the release event and a common preparation are available.
+
+The Fourier measurement in each sum sector is an instance of symmetric state discrimination, related to the square-root measurement analysed by \href{https://arxiv.org/abs/quant-ph/0005132}{Eldar and Forney}. The count in Theorem 1 is classical additive energy, studied for example by \href{https://arxiv.org/abs/1308.2247}{Shao}. The reflection count gives a short finite proof for this application. No priority is asserted for these ingredients.
+
+\sub{The remaining inference}
+The interaction and packet access are explicit physical assumptions. The clock comparison selects a visible generator under the stated conditions. It does not require Euclidean spatial coordinates. The construction still uses complex Hilbert space, identical copies, a continuous time parameter and an engineered common interaction. It has no inference to particle content, cosmological initial conditions or subjective experience on its own.
+
+A next test is whether repeated comparisons can prepare another working reader while retaining a verifiable record. The full joint entropy and the returning amplitude impose constraints that a model of one successful comparison can miss.
+
+\src{The companion Checks.md links 54 Lean statements to the text and lists the parts derived on paper. The examples are reproducible calculations.}
+\end{document}

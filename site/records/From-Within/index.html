@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What one interruption reveals · Bounded Observer</title>
+<style>
+:root{--ink:#132f43;--muted:#475f6b;--sea:#006c64;--rust:#a53b12;--hair:#c9d8d2;--paper:#faf9f5;--pale:#edf6f1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);font:17px/1.54 system-ui,sans-serif;color:var(--ink)}
+header,main,footer{max-width:1120px;width:92%;margin:auto}
+header,footer{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:22px 0;font-size:.87rem}
+header{border-bottom:1px solid var(--hair)}
+footer{border-top:1px solid var(--hair);color:var(--muted);margin-top:26px}
+nav{display:flex;gap:16px;flex-wrap:wrap}a{color:var(--sea);text-underline-offset:4px}
+label,.eyebrow{font-size:.82rem;font-weight:720;letter-spacing:.06em}
+.eyebrow{color:var(--sea);text-transform:uppercase}h1,h2{font-family:Georgia,serif;font-weight:500;margin:0;line-height:1.08}h1{font-size:clamp(2.1rem,5vw,4.2rem);letter-spacing:-.04em;margin-top:32px}h2{font-size:1.58rem}
+p{margin:12px 0 18px}.lede{max-width:74ch;font-size:1.12rem}
+.tools{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr);gap:26px;align-items:center}
+figure{margin:0;background:white;padding:14px;border:1px solid var(--hair);border-radius:12px}
+svg{display:block;width:100%;overflow:visible;font:14px system-ui}
+figcaption,.explain{font-size:.91rem;color:var(--muted)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.87rem;font-weight:700;padding:5px 8px}
+.teal{color:var(--sea)}.orange{color:var(--rust)}
+label{display:flex;justify-content:space-between;gap:12px}input{width:100%;accent-color:var(--sea);margin:9px 0 14px;cursor:pointer}
+button{background:transparent;border:1px solid var(--hair);border-radius:22px;padding:7px 13px;color:var(--ink);font:600 .87rem system-ui;cursor:pointer}
+button:hover{background:var(--sea);color:white}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #bf6900;outline-offset:3px}
+.controls{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:22px}
+figure{padding:clamp(15px,3vw,30px)}.row{display:grid;grid-template-columns:5em 1fr 4em;align-items:center;gap:10px;margin:19px 0}.row strong{text-align:right;font-variant-numeric:tabular-nums}.rail{height:32px;background:#ecf1f0;border-radius:4px}.fill{height:100%;border-radius:4px;background:var(--sea)}#b2{background:var(--rust)}#b1{background:#617987}.rule{border-top:1px solid var(--hair);margin:20px 0;padding:15px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;font-size:.92rem}.rule strong{display:block;font-size:1.52rem}figcaption{margin-top:23px}
+h2+ p{max-width:79ch}details{margin-top:20px;padding:17px;border:1px solid var(--hair);border-radius:8px}summary{font-weight:650;cursor:pointer;color:var(--sea)}.warm{background:var(--pale);padding:clamp(15px,3vw,28px);margin-top:32px;border-radius:12px}.warm .tools{align-items:start}.warm h2{margin-top:5px}.warm .rule{margin:6px 0 0}.warm small{font-size:.83rem}output{color:var(--sea);white-space:nowrap}.aside{padding:5px}
+@media(max-width:800px){.tools{grid-template-columns:1fr;gap:20px}.rule{font-size:.82rem}.rule strong{font-size:1.2rem}h1{margin-top:22px}body{font-size:16px}.row{grid-template-columns:4.5em 1fr 3.6em;gap:6px}.warm .rule{grid-template-columns:1fr 1fr}.warm .rule div:last-child{grid-column:1/-1}.rail{height:26px}nav{gap:12px}.controls{margin-bottom:12px}}
+
+button[aria-pressed=true]{background:var(--ink);color:white}.row{grid-template-columns:6.2em minmax(35px,1fr) 4em}
+.rail{background:linear-gradient(90deg,#eaf0ed 49.8%,#afc2ba 49.8%,#afc2ba 50.2%,#eaf0ed 50.2%)}
+#bf,#br{background:var(--rust)}.tag{display:inline-block;background:var(--pale);border-radius:4px;padding:5px 10px;color:var(--sea);font-size:.83rem;font-weight:600}
+#disk{max-width:355px;margin:auto}.warm .tools{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);align-items:center}
+h3{font-size:1.03rem;margin:1.25rem 0 .5rem}.rule{font-size:.84rem}
+@media(max-width:800px){.warm .tools{grid-template-columns:1fr}.row{font-size:.92rem}.rule{column-gap:5px}.rule strong{font-size:1.09rem}label{letter-spacing:0}.rule div{min-width:0}}
+</style><meta name="description" content="Interrupt identical records to distinguish two hidden interactions.">
+<!-- discovery:start -->
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/records/From-Within/">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/records/From-Within/">
+<meta property="og:title" content="What one interruption reveals · Bounded Observer">
+<meta property="og:description" content="Interrupt identical records to distinguish two hidden interactions.">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What one interruption reveals · Bounded Observer">
+<meta name="twitter:description" content="Interrupt identical records to distinguish two hidden interactions.">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta name="twitter:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/records/From-Within/",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/records/From-Within/",
+ "name": "What one interruption reveals · Bounded Observer",
+ "description": "Interrupt identical records to distinguish two hidden interactions.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ },
+ "dateModified": "2026-12-22"
+}
+</script>
+<!-- discovery:end -->
+</head><body><header><span class="eyebrow">Bounded Observer &nbsp; / &nbsp; 23 Dec 2026</span>
+<nav><a href="../../records.html#R25">All studies</a><a href="From-within.pdf">Paper</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/renewal-2026-12-23/From-Within/Within.lean">Lean</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/renewal-2026-12-23/From-Within/trial.txt">Calculations</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/renewal-2026-12-23/From-Within/Checks.md">Proof guide</a></nav></header>
+<main><h1>What one interruption reveals</h1>
+<p class="lede">Two sites can change from 11 to 02 and back. A third can silently reverse the motion. Every sequence of ordinary count readings gives the same probabilities in both devices. What changes if we swap two labels on one site halfway through?</p>
+<div class="tools"><figure>
+<span class="tag">Calculated chance of exactly two middle labels</span>
+<h3>Two equal waits</h3>
+<div class="row"><span>Pair alone</span><div class="rail"><div class="fill" id="af"></div></div><strong id="p0"></strong></div>
+<div class="row"><span>Test device</span><div class="rail"><div class="fill" id="bf"></div></div><strong id="p1"></strong></div>
+<h3>Two random waits</h3>
+<div class="row"><span>Pair alone</span><div class="rail"><div class="fill" id="ar"></div></div><strong id="q0"></strong></div>
+<div class="row"><span>Test device</span><div class="rail"><div class="fill" id="br"></div></div><strong id="q1"></strong></div>
+<figcaption id="story" aria-live="polite"></figcaption>
+</figure>
+<div class="aside">
+<div class="eyebrow">1 &nbsp; Choose a device</div>
+<p>Start with all three labels at 1. A hidden choice picks the pair. The third site can shift the phase of the exchange.</p>
+<div class="controls"><button id="simple">Pair alone</button><button id="flip">Reverse</button><button id="mix">Mixed</button></div>
+<label for="phase">Phase of the third site <output id="angle"></output></label>
+<input id="phase" type="range" min="0" max="360" value="180">
+<label for="blend">Agreement of hidden phases <output id="radius"></output></label>
+<input id="blend" type="range" min="0" max="100" value="100">
+<div class="eyebrow">2 &nbsp; Intervene after the first wait</div>
+<p class="explain">Exchange 0 and 1 on site one. The quarter turn adds a phase to the count after that exchange.</p>
+<div class="controls"><button id="off">No change</button><button id="on">Swap</button><button id="turn">Swap + 90°</button></div>
+</div></div>
+<section class="warm"><div class="tools"><div>
+<svg id="disk" viewBox="0 0 316 278" role="img" aria-label="Mean hidden phase and its two components">
+<circle cx="158" cy="137" r="113" fill="#fff" stroke="#006c64" stroke-width="1.6"/>
+<circle cx="158" cy="137" r="56.5" fill="none" stroke="#c9d8d2" stroke-dasharray="4 4"/>
+<path d="M30 137H286M158 12V262" stroke="#9bb2ad"/>
+<g fill="#385965" text-anchor="middle"><text x="21" y="142">−1</text><text x="298" y="142">1</text><text x="172" y="15">1</text><text x="176" y="270">−1</text></g>
+<path id="proj" stroke="#a53b12" stroke-dasharray="3 3" fill="none"/>
+<line id="arm" x1="158" y1="137" stroke="#a53b12" stroke-width="3"/><circle id="dot" r="6" fill="#a53b12"/></svg></div>
+<div><div class="eyebrow">The hidden phase</div><h2>Two readings locate the point</h2>
+<p>Use the plain swap for the horizontal coordinate and the quarter turn for the vertical one. A shared phase puts the point on the circle. A mixture can put it anywhere inside.</p>
+<div class="rule"><div>Horizontal<strong id="x"></strong></div><div>Vertical<strong id="y"></strong></div><div>Three-site weight<strong id="d"></strong></div></div>
+<p class="explain" id="readout"></p>
+</div></div></section>
+<details><summary>What would rule out this explanation?</summary>
+<p>Each coordinate has two estimates. Take 4 minus 6 times the equal-wait hit probability, or 19 minus 24 times the random-wait hit probability. They must agree in the model. The sum of the squared coordinates cannot exceed one. A separate random-replacement test must also give the same three-site weight. Compare measurements with uncertainty and calibration errors included.</p>
+<p>The equal waits last π/4 each. Random waits are independent exponential samples with rate 2, in units where the coupling is 1. The same hidden pair, phase and sign persist for both waits. Refreshing the sign during the swap destroys the distinction. Pages 9–11 explain the controls and trial counts.</p>
+</details>
+<p class="explain">This demonstration uses a specified family of quantum models. The three-site weight is the fraction of squared count-velocity coefficients that require all three sites. It is a property of the interaction in the chosen controls. The general test on pages 4–8 starts from a uniform ensemble and uses a different procedure.</p></main>
+<footer><span>Daniel John Murray · Research in progress · Calculated examples</span><a href="https://github.com/thantiklermcirony/bounded-observer">Public research archive</a></footer>
+<script>
+const $=id=>document.getElementById(id), pct=v=>(100*v).toFixed(1)+'%', number=v=>Math.abs(v)<0.0001?'0.000':v.toFixed(3)
+let mode=1
+function draw(){
+ const r=+$('blend').value/100,a=+$('phase').value*Math.PI/180,x=r*Math.cos(a),y=r*Math.sin(a)
+ $('angle').textContent=$('phase').value+'°';$('radius').textContent=Math.round(100*r)+'%'
+ const c=mode===1?x:y, ref=mode===1?1:0
+ for (const [id,b,v] of [['p0','af',(4-ref)/6],['p1','bf',(4-c)/6],['q0','ar',(19-ref)/24],['q1','br',(19-c)/24]]){
+ $(id).textContent=pct(mode?v:0);$(b).style.width=((mode?v:0)*100)+'%'
+ }
+ $('story').textContent=mode?'The hit rates differ by '+(100*Math.abs(c-ref)/6).toFixed(1)+' percentage points for equal waits and '+(100*Math.abs(c-ref)/24).toFixed(1)+' for random waits.':'The count can only be 1 or 3 without the swap. All ordinary count histories agree, even when the hidden phases differ.'
+ ;['off','on','turn'].forEach((id,i)=>$(id).setAttribute('aria-pressed',mode===i))
+ $('x').textContent=number(x);$('y').textContent=number(y);$('d').textContent=pct(4*(1-x)/9)
+ let X=158+113*x,Y=137-113*y
+ $('dot').setAttribute('cx',X);$('dot').setAttribute('cy',Y);$('arm').setAttribute('x2',X);$('arm').setAttribute('y2',Y)
+ $('proj').setAttribute('d','M158 '+Y+'H'+X+'V137')
+ $('readout').textContent=mode?'This setting reads the '+(mode===1?'horizontal':'vertical')+' coordinate. Both wait protocols return '+number(c)+'.':'Without an intervention the point is hidden. The plot shows the chosen model.'
+}
+function set(a,b){$('phase').value=a;$('blend').value=b;draw()}
+$('simple').onclick=()=>set(0,100);$('flip').onclick=()=>set(180,100);$('mix').onclick=()=>set(60,50)
+$('phase').oninput=draw;$('blend').oninput=draw
+;['off','on','turn'].forEach((id,i)=>$(id).onclick=()=>{mode=i;draw()})
+draw()
+</script></body></html>

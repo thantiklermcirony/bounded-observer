@@ -1,0 +1,446 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=24mm,bottom=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,xcolor,graphicx}
+\usepackage[colorlinks=true,urlcolor=sea]{hyperref}
+\definecolor{ink}{HTML}{132F43}
+\definecolor{sea}{HTML}{006C64}
+\definecolor{rust}{HTML}{AA431A}
+\definecolor{pale}{HTML}{EBF5F1}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\sffamily\bfseries\color{sea}\large #1}\par\nobreak}
+\newcommand{\hd}[2]{{\sffamily\bfseries\color{sea}\small #1}\par\vspace{2pt}{\sffamily\bfseries\fontsize{22}{25}\selectfont #2}\par\vspace{5pt}}
+\newcommand{\boxnote}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-20pt\relax}{\sffamily #1}}\endgroup\par\smallskip}
+\newcommand{\src}[1]{\par\smallskip{\sffamily\small\color{sea}#1}\par}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\pagestyle{empty}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\id}{\mathbb{1}}
+\newcommand{\blank}{\ket{B}\bra{B}}
+\newcommand{\mc}{\mathcal{C}}
+\newcommand{\unit}{\mathrm i}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\Var}{\operatorname{Var}}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\avg}[1]{\left\langle #1\right\rangle}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Gam}{\gamma}
+\newcommand{\ans}{P_{\rm ok}}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\dimn}{\operatorname{dim}}
+\newcommand{\err}{\varepsilon}
+\newcommand{\bb}{\overline}
+\newcommand{\td}{\widetilde}
+\newcommand{\one}{\mathbf 1}
+\begin{document}
+\color{ink}\raggedbottom\fontsize{12.5}{16.4}\selectfont\setlength{\emergencystretch}{2em}
+
+\newcommand{\Om}{\Omega}
+\newcommand{\Pm}{P_{\rm best}}
+\newcommand{\AT}{\operatorname{artanh}}
+\newcommand{\sg}{\sigma}
+\hd{01 \quad THE BOUNDED OBSERVER \quad / \quad WORKING PAPER}{One history, many laboratories}
+{\large\color{sea}Daniel John Murray \quad $\cdot$ \quad 23 December 2026}
+
+Suppose a clock consists of a changing relationship between two laboratories. Each laboratory sees exactly the same local state throughout. If we can reconstruct the whole history of their joint state, can we work out which parts belonged together?
+
+\boxnote{Sometimes every division except one is ruled out by two snapshots. In another family even perfect access to the entire history leaves exponentially many answers. A single carefully chosen input can resolve them all.}
+
+In an explicit finite model there are $n$ pairs of qubits. One member of each pair belongs to the laboratory that receives a pulse. There are $M=2^n$ choices. The clock history is identical for all of them. For a known equilibrium parity bias $0<b<1$, the minimum accumulated pulse time for perfect identification is
+\[
+ \boxed{\displaystyle T_*=\frac{\arccos(2^{-n/2})}{\AT b}.}
+\]
+With the intervention itself constrained, pages 16--20 give a second time law. The price diverges as the permitted departure from the original record goes to zero.
+
+This is dimensionless time in the logarithmic convention of the preceding paper. It excludes preparation, control and communication time. The pulse is promised to act on one side, including on inputs that the clock itself never visits.
+
+\sub{What this buys the programme}
+A previous stability test selected a family of clock readings given a division into laboratories. Here the readings constrain the division in return. We derive the exact price of resolving one ambiguity, show how two-site couplings change the problem, and give a separate test of when the underlying qubit sites can be inferred from controls.
+
+\src{Finite quantum theory throughout. The identification task is conditional on a specified experimental interface. No laboratory data, universal Hamiltonian or spacetime metric is claimed. See page 21 for the proof record.}
+
+\newpage
+\hd{02 \quad THE QUESTION}{What can a history establish?}
+We initially know $2n$ addressable qubits. A \emph{cut} puts $n$ on each side. Choosing the side that receives a pulse orients it. Pages 13--14 revisit how the sites might become known. Let $\ket{\Om}$ be pure, with full Schmidt rank $d=2^n$ across a trial cut $L|R$ and reduced density matrices $\rho_L,\rho_R$.
+
+The previous paper, \emph{Can a shared record define time?}, studied which correlated states survive actions that asymptotically preserve copies of a reference, under separate operations in the two laboratories. Its resulting family motivates the law tested here,
+\[
+ \ket{\Om_t}=(\rho_L^{\ii t}\otimes I)\ket{\Om}
+    =(I\otimes\rho_R^{\ii t})\ket{\Om}
+    =\sum_j\sqrt{p_j}\,e^{\ii t\log p_j}\ket{j_L j_R}.
+\]
+These equalities follow by Schmidt decomposition. Both marginal states stay fixed. A flat spectrum gives only one ray.
+
+\sub{Three experimental promises}
+\textbf{Passive.} Know the density matrices of the joint history at labelled values of $t$. This can include any collective measurement on copies of those states.
+
+\textbf{Active.} A device can be called on other inputs. In the main theorem it applies $\rho_L^{\ii t}\otimes I$ up to an immaterial phase. A fixed, unknown $L$ governs all calls. No label leaks through its controls.
+
+\textbf{Physical.} Whether anything actually implements that extension is a separate test. Even the identity above offers two implementations. Any unitary agreeing on $\ket{\Om}$ can behave differently elsewhere.
+
+\boxnote{Our primary unknown is the support of a specified operation. Calling that support a laboratory is justified only with a separate operational account of control and isolation.}
+
+\newpage
+\hd{03 \quad PASSIVE INFERENCE}{Two photographs can suffice}
+For two joint readings, draw a line between sites $i,j$ when their two-site reduced density matrix changes. This test needs no coordinates. Every line crosses the true cut, since every proper subsystem of either fixed marginal also stays fixed.
+
+\textbf{Proposition.} A connected change graph identifies the cut up to exchange. A graph containing an odd cycle rules out every such cut.
+
+\emph{Proof.} Choose the side of one site. Every line forces the other end to the opposite side. Propagate along paths. An odd cycle would force a site to be opposite itself. Connectivity is sufficient. Even when it fails, equal group size and larger marginals can still exclude candidates.
+
+\sub{Generic behaviour in this model}
+For each fixed nonzero $t$ and fixed true cut, almost every pure full-rank reference changes \emph{every} cross pair. To see this, flatten the amplitudes to an invertible complex $d$-square matrix and normalize. Each squared marginal difference is real analytic there. The positive matrix logarithm is analytic locally and the invertible domain is connected.
+
+For any particular cross pair, take a product of full-rank entangled pairs including that pair. Choose its log odds so $t$ times those odds misses $2\pi\mathbb Z$. Its off-diagonal amplitude changes, so the analytic function is nonzero somewhere. Its zeros have measure zero. Take the finite union over pairs. This argument concerns a continuous ensemble of states. Symmetries and preparation constraints can concentrate a physical ensemble entirely in that exceptional set.
+
+\sub{Finite accuracy}
+If every reported expectation is accurate to $\delta$, require a change larger than $2\delta$. All retained edges are then genuine. True changes larger than $4\delta$ survive. Simultaneous coverage is essential when screening many pairs.
+
+\src{Partition.lean formalizes propagation and the two error margins. In 96 numerical trials every cross pair changed. No uniform signal size is implied.}
+
+\newpage
+\hd{04 \quad A FAMILY THAT DEFEATS PASSIVE READOUT}{Which half received the pulse?}
+Label the physical sites $(i,0),(i,1)$ for $1\le i\le n$. A hidden string $s$ selects $L_s=\{(i,s_i)\}$. Write $Z_s=\prod_i Z_{i,s_i}$ for the product of Pauli $Z$ operators on those sites. For $x\in\{0,1\}^n$ let $\chi(x)=(-1)^{\sum x_i}$. Put
+\[
+ a=\AT b,\qquad p_x=\frac{1+b\chi(x)}{2^n}
+     =\frac{e^{a\chi(x)}}{2^n\cosh a},\qquad
+ \ket{\Om}=\sum_x\sqrt{p_x}\ket{x,x}.
+\]
+Here $\ket{x,x}$ places the same bit on both members of each pair. On every transversal cut this is already a Schmidt decomposition. A balanced nontransversal cut contains a pair on one side, so its reduced state misses the two unequal-bit configurations. It fails full rank.
+
+\textbf{Exactly $2^n$ orientations survive.} Up to a common phase, every possible active evolution is
+\[
+ U_s(t)=e^{\ii atZ_s}=\cos(at)I+\ii\sin(at) Z_s .
+\]
+On the occupied configurations $Z_s\ket{x,x}=\chi(x)\ket{x,x}$ for \emph{all} $s$. Thus every history coincides, even at the vector level in this convention. Every passive strategy with uniform prior succeeds with probability $1/M$ for the orientation, $2/M$ for the unordered cut.
+
+\sub{An observer could even find the pairs}
+Only matched sites give perfectly equal $Z$ outcomes, since all logical words have positive probability. For $n\ge2$ the matched pair's coherence goes from $\sqrt{1-b^2}/2$ to that value times $\cos(2at)$. All other two-site states stay fixed. The change graph gives precisely the pairs away from returns.
+
+\newpage
+\hd{05 \quad THE RETURN OF THE HYPERBOLIC LAW}{Three readings of one parameter}
+\textbf{Sampling.} Compare two distributions on these same words with biases $-b$ and $+b$. Their likelihood ratio is $e^{2a\chi}$. The ratio of its extremes is $e^{4a}$. The R22 sharp envelope therefore equals
+\[
+ B=\tanh\left(\tfrac14\log e^{4a}\right)=b .
+\]
+The even-parity event attains it. The choice of reference matters. Starting instead at uniform weights and going to $+b$ gives the smaller envelope $\tanh(a/2)$. Multiplying aligned ratios adds their $a$'s and gives the familiar $(b_1+b_2)/(1+b_1b_2)$.
+
+\textbf{State change.} The overlap is $\cos(at)+\ii b\sin(at)$ up to phase. The trace distance between the pure clock states is
+\[
+ D(t)=\sqrt{1-b^2}\,\abs{\sin(at)}.
+\]
+\textbf{Stability.} The previous paper's sharp normalized gain $R=(K-K^{-1})/2$ compares failure amplitudes under separate operations. The log gaps here generate $2a\mathbb Z$. Its cyclic formula gives
+\[
+ R(t)=\frac{\abs{\sin(at)}}{\sinh a},\qquad \boxed{D(t)=B\,R(t)} .
+\]
+This last statement uses the previous paper's gain theorem. The speed limit on the next pages can be proved independently.
+
+\boxnote{Making the imbalance larger can shrink the greatest visible change while making the hidden operation faster to identify. As $b$ approaches one, tiny occupied probabilities make $\log\rho$ large. A laboratory with bounded drive strength must account for that cost.}
+
+\src{The sharp probability formula is established Hilbert projective geometry. Its appearance here uses the two parity weights. It makes no claim about curvature in physical space.}
+
+\newpage
+\hd{06 \quad EXACT IDENTIFICATION THEOREM}{How fast can any strategy work?}
+Choose $s$ uniformly. Allow arbitrary input states, ancillas, controls independent of $s$, memory and final measurements. Charge the sum of the absolute durations of the hidden pulses. For coherent or adaptive slots charge the largest absolute duration available in each slot. Waiting out a slot is allowed. Each slot uses one device. Work at fixed $a>0$.
+
+\textbf{Theorem.} With $\alpha=\arccos(1/\sqrt M)$ and total budget $T$, the optimal average success probability and the optimal worst-case success probability for the oriented choice are both
+\[
+ \boxed{\Pm(T)=\cos^2\big(\max\{0,\alpha-aT\}\big)} .
+\]
+
+\textbf{Upper bound.} Represent randomness and intermediate measurements by coherent records and keep environmental systems. Include an inaccessible uniform superposition of labels, controlling the device. Compare the resulting vector with the vector obtained by replacing each hidden call by identity. Use the ordinary angle in the realification of the Hilbert space, with inner product $\re\langle v,w\rangle$.
+
+For $aT\le\alpha$, the angle contributed by slot $j$ is at most $a|t_j|$. Indeed the real part of its expectation is $\cos(at_j)$ for every input, or an average of such cosines with smaller arguments for controlled durations. Taking out the known controls in the interaction picture preserves angles. The triangle inequality bounds the total angle by $aT$.
+
+Project onto matching label and reported answer. On the identity path, the projection has norm $1/\sqrt M$ by independence. The angle to any unit vector in that subspace is at least $\alpha$. Take the normalized projection of the true final state, whose overlap with it is $\sqrt P$ for average success $P$. Another triangle inequality gives $\arccos\sqrt P\ge\alpha-aT$. Zero success is trivial. Worst-case success cannot exceed the average.
+
+\src{A common known scalar phase is removed per call. For coherent control it can be compensated, with no knowledge of the hidden label.}
+
+\newpage
+\hd{07 \quad ATTAINMENT}{One input reaches the limit}
+The $M$ possible replies can point in equally separated directions around the reference probe. Here is an explicit preparation.
+
+For each nonzero $n$-bit word $w$ and bit $h$, form the physical configuration $\ket{w,h}_*$ whose pair $i$ holds $(r_i,r_i\oplus w_i)$ with $r_1=h$ and all other $r_i=0$. These are distinct. On this basis the hidden product has sign $(-1)^{h+s\cdot w}$. Let $v$ be the uniform coherent superposition of the $2(M-1)$ configurations and set $f_s=Z_s v$.
+
+The sum over $h$ gives $\langle v,f_s\rangle=0$. For $s\ne t$,
+\[
+ \langle f_s,f_t\rangle=\frac{\sum_{w\ne0}(-1)^{(s\oplus t)\cdot w}}{M-1}
+   =-\frac{1}{M-1}.
+\]
+Flipping a differing coordinate cancels the sum over all words. Removing zero subtracts one. Thus the vectors
+\[
+ m_s=\cos\alpha\,v+\ii\sin\alpha\, f_s
+\]
+are orthonormal. Use them for readout, assigning the unused complement arbitrarily. Spend $r/a$ with $r=\min(aT,\alpha)$. The reply is $\cos r\,v+\ii\sin r\, f_s$ and its overlap with $m_s$ is $\cos(\alpha-r)$. This attains the bound for \emph{every} label.
+
+\boxnote{Exactly at the first perfect read, the shared clock has travelled only $D_*=\sqrt{(1-b^2)(1-1/M)}$. Passive identification remains at chance even then. The extra information comes from deliberately occupying unequal-bit configurations.}
+
+\src{The coherent label in the upper bound is a proof device. The preparation and readout here never need access to that register.}
+
+\newpage
+\hd{08 \quad THE PRICE OF PREPARATION}{What if each pair works alone?}
+There is a simpler one-call test. Prepare all $2n$ sites in $\ket{+}$. At $aT=\pi/2$, the device applies $\ii Z_s$. In local $X$ readout every selected site gives a minus, every other site a plus. At earlier angles the exact mask occurs with probability $\sin^2(aT)$ and the all-plus blank otherwise. Guessing on a blank raises success by $\cos^2(aT)/M$.
+
+\textbf{Sharp restriction.} For $n\ge2$, a one-call probe separable across any nontrivial grouping of the pairs cannot identify all choices perfectly before $\pi/(2a)$, even with joint readout.
+
+\emph{Proof.} It suffices to consider pure product inputs across two groups, allowing private ancillas. A separable mixture could be perfect only if its components were perfect. For two labels the real part of the reply overlap is
+\[
+ c^2+s'^2\langle Z_jZ_k\rangle,\quad c=\cos(aT),\quad s'=\sin(aT),
+\]
+where $j,k$ denote the two masks. Differing on a single pair inserts the product of the two $Z$ operators on that pair. Pick one such pair per group, with expectations $u,v$. Differing on both gives $uv$. Perfect identification requires $u,v,uv$ all equal to $-c^2/s'^2$, impossible when strictly negative. Zero duration conveys no information.
+
+\sub{Four physical qubits at even-to-odd odds of four}
+Here $M=4,\ b=0.6,\ a=\log 2$. The optimal time is $1.51079$ and the product time is $2.26618$. At half the optimal time the joint strategy succeeds with probability $0.75$, against $0.25$ from any passive record. The absolute advantage in time tends to zero as the number of pairs grows at fixed bias.
+
+\src{The product restriction concerns a single use. The time budget counts no cost for entangled preparation, decoding or comparing distant outcomes.}
+
+\newpage
+\hd{09 \quad TWO-SITE INTERACTIONS}{Does the ambiguity survive locality?}
+Yes. Take a known connected bipartite graph on the $n\ge2$ logical bits, with positive strengths $J_{ij}$. Define $z_i=(-1)^{x_i}$ and
+\[
+ p_x\propto e^{\sum_{ij}J_{ij}z_i z_j},\qquad
+ U_s(t)=\exp\left(\ii t\sum_{ij}J_{ij}Z_{i,s_i} Z_{j,s_j}\right).
+\]
+Count each edge once. Copy each logical bit as before. Each transversal has these same probabilities and the same history. Even the couplings are inferable given the family. The $ij$ coefficient of $\log p_x$ in the orthogonal sign basis is $J_{ij}$. Graph proximity here means direct interaction in that model.
+
+Write $d_i=\sum_j J_{ij}$ and $d_C=\min_{i\in C}d_i$ for color classes $A,B$. For perfect oriented recovery with fast controls,
+\[
+ \frac{\pi}{4\min_i d_i}\le T_* \le
+ \frac{\pi}{4d_A}+\frac{\pi}{4d_B}.
+\]
+\emph{Lower bound.} Compare two choices differing only on $i$. Their commuting generators differ in norm by at most $2d_i$. For shorter total times than $\pi/(4d_i)$ the two output vectors stay at angle less than $\pi/2$, by the slot argument on page 6 using the relative call. Orthogonal outputs are necessary.
+
+\emph{Upper bound.} Pin every $B$ pair to $00$. Put each $A$ pair in $(\ket{01}+\ket{10})/\sqrt2$. It now sees a field of magnitude $d_i$ with sign set by its choice. Effective duration $\tau_i=\pi/(4d_i)$ gives orthogonal replies. For common length $T_A=\max\tau_i$, flip both bits at $(T_A+\tau_i)/2$ and restore them at the end. This reverses the field for the remaining time. Read each pair and exchange colors.
+
+\src{The resulting factor-two bracket leaves a real optimization problem. Parallel preparation and local readout give no free channel for collecting the answers.}
+
+\newpage
+\hd{10 \quad A DIFFERENT AMBIGUITY}{Even the interaction order can change}
+Use six sites carrying the bits
+\[
+ (a,b,c,a\oplus b,a\oplus c,b\oplus c)
+\]
+of a word $w(x)$, where $x=a+2b+4c$. Put $p_x=2^x/255$ and prepare $\sum_x\sqrt{p_x}\ket{w(x)}$. Any three sites whose labels distinguish the eight words, and whose complement does too, form a valid cut. Each is already a Schmidt listing. The evolved amplitude for word $x$ is always $p_x^{1/2+\ii t}$. A failed projection on either side forces deficient rank.
+
+\textbf{There are six unordered answers.} Use edges $01,02,03,12,13,23$ of a four-vertex graph with vertex bits $0,a,b,c$. A projection recovers all vertex bits exactly when those edges connect the graph. A three-edge tree has a connected complement just when it is a path. There are $4!/2=12$ paths or six complementary pairs. Every nonzero bit difference changes at least three coordinates. Thus every two-site marginal is constant.
+
+\sub{Two answers that disagree physically}
+Write $Z_{146}=Z_1Z_4Z_6$ and similarly for shorter strings. In units $(\log2)/2$, the two possible $-\log\rho_L$ generators, ignoring scalars, are
+\[
+ L=146:\ Z_1+2Z_{14}+4Z_{146},\qquad
+ L=126:\ Z_1+2Z_2+4Z_{26}.
+\]
+In the first answer there is a genuine three-site term. In the second one site is isolated. One can verify these expressions by reconstructing $a,b,c$ along each path. This difference is accessible on changed inputs, despite identical joint clock trajectories.
+
+\src{These statements compare fixed, addressable sites. The generator support depends on a chosen algebra of controls. Six.lean checks the projections, distance and counts by reduction.}
+
+\newpage
+\hd{11 \quad CLASSIFYING ALL RIVAL CUTS}{How many snapshots settle equality?}
+For a cut $C$, let $W^C_p$ be the projection of $\Om$ onto the left Schmidt eigenspace at distinct eigenvalue $p$, tensored with identity on the other side. Thus $\|W^C_p\|^2=r_p p$, with $r_p$ the multiplicity. The history is the vector sum of these packets times $e^{\ii t\log p}$.
+
+\textbf{Theorem.} Two full-rank balanced cuts of the same reference have identical labelled ray histories exactly when they have the same distinct probabilities and identical packet vectors at each probability. It suffices to compare the $2d$ rays at $0,h,\ldots,(2d-1)h$, provided $h>0$ times the combined log range is less than $\pi$.
+
+\emph{Proof.} Adjacent overlaps in each vector history are constant and nonzero, since the phases lie in an open semicircle. If corresponding rays agree, their unit phase factors start at one and have a constant successive ratio by those overlaps. Thus comparing vectors amounts to a single common rotation of one list of frequencies on the unit circle.
+
+The union has at most $2d$ elements. In each coordinate subtract the two discrete exponential sums. The first as many samples as distinct frequencies give an invertible Vandermonde system, so each coefficient agrees. No packet is zero. There is therefore a matching of packets. Their relative log gaps agree exactly since each scaled gap lies in $(-\pi,\pi)$.
+
+Paired probabilities satisfy $p_j=c q_j$ for a common $c$. Packet norms give $r_jp_j=s_jq_j$, hence $s_j=c r_j$. Both ranks sum to $d$, forcing $c=1$. The converse follows by summation.
+
+\src{The step bound can be computed for finitely many trial cuts from the known initial state. It is a sufficient condition. Nearly equal frequencies make inversion fragile. Sample counts presuppose exact state tomography.}
+
+\newpage
+\hd{12 \quad A GENERAL ACTIVE TEST}{Put one pulse in two orders}
+For a fixed active unitary $U$, consider applying a local Pauli $P$ before or after $U$ in coherent superposition. The minus outcome on the order qubit has probability $\|[U,P]\Om\|^2/4$. A controlled $P$ before and after a single unconditional call suffices. Average uniformly over $X,Y,Z$ at site $i$, obtaining $q_i$.
+
+Outside the active half $q_i=0$. Inside it, full Schmidt rank means $(F\otimes I)\Om=0$ only for $F=0$. Thus $q_i=0$ exactly when $U$ acts as identity on that site up to a factor on the rest, by expansion in the Pauli basis. These tests give its minimal site support $S$.
+
+\textbf{Exact residual ambiguity.} For a promised one-sided call at this time, the surviving passive candidates are precisely the oriented halves containing $S$. Indeed on any such half the actual unitary and the candidate both take $\Om$ to the same ray. Full Schmidt rank equates the two operators up to phase. Conversely a supported candidate must contain $S$. For multiple times take the union of supports.
+
+\sub{A probability floor}
+For distinct eigenphases $u_k$ on the active half with no degeneracy let $\Delta^2=\min_{k\ne l}|u_k-u_l|^2$. In its Schmidt basis,
+\[
+ q_i=\tfrac1{12}\sum_k p_k\sum_l |u_l-u_k|^2
+    \sum_P |\langle l|P_i|k\rangle|^2\ \ge\ \Delta^2/6.
+\]
+Each row of Pauli weights sums to three. The diagonal is a one-qubit Bloch vector squared, at most one. For page 10 at $t=\pi/(4\log 2)$ the floor is $(2-\sqrt2)/6$. With ideal independent trials, 56 per site limit the chance of missing any of three active sites to less than one percent by a union bound.
+
+\src{Degenerate phases can leave spectators. In the parity model, use the exact response $q_i=2\sin^2(at)/3$ on the active side.}
+
+\newpage
+\hd{13 \quad BEFORE THE CUT}{Can two controls identify the sites?}
+Now start without a site basis. We assume a full complex matrix algebra on a space of dimension $D=2^m$. Two calibrated traceless Hermitian controls $A,B$ are given, or sufficient normalized traces of their words. Write
+\[
+ [P,Q]_*=(PQ-QP)/(2\ii),\qquad (P,Q)=\Tr(PQ)/D.
+\]
+Test whether both controls can be sums of independent single-qubit fields $\mathbf a_i\cdot\boldsymbol\sg_i,\mathbf b_i\cdot\boldsymbol\sg_i$. We seek the case where the two fields at each site are nonparallel and the triples
+\[
+ (|\mathbf a_i|^2,\ \mathbf a_i\cdot\mathbf b_i,\ |\mathbf b_i|^2)
+\]
+are pairwise distinct. No Pauli axes or positions are given.
+
+\sub{Separate the responses}
+Set $C=[A,B]_*$ and $S=A+uB$. Define $\mathcal D(F)=-[S,[S,F]_*]_*$. In a valid representation the local bracket is the vector cross product. Thus $C=\sum C_i$ with each $C_i$ perpendicular to $S_i$, and
+\[
+ \mathcal D^k C=\sum_i\lambda_i^k C_i,\qquad
+ \lambda_i=|\mathbf a_i+u\mathbf b_i|^2>0.
+\]
+For each pair, equality of the two quadratics excludes at most two values of $u$. One of $0,1,\ldots,m(m-1)$ separates all sites.
+
+At such a value $v_0,\ldots,v_{m-1}$, with $v_k=\mathcal D^k C$, are independent by orthogonality and Vandermonde inversion. Their Gram matrix is positive definite. Solve for the coefficients expressing $v_m$ in this basis. The resulting monic recurrence polynomial has the $\lambda_i$ as all its roots. Invert the displayed system to recover the $C_i$.
+
+\newpage
+\hd{14 \quad VERIFY THE RESULT}{A certificate that can refuse}
+For each separating trial, check the recurrence as a matrix equality, and require $m$ distinct positive real roots. For $\gamma_i=\sqrt{(C_i,C_i)}>0$ construct
+\[
+ Y_i=C_i/\gamma_i,\quad Z_i=[S,Y_i]_*/\sqrt{\lambda_i},
+ \quad X_i=[Y_i,Z_i]_*.
+\]
+Require Hermitian axes squaring to identity, $X_iY_i=\ii Z_i$, and commutation between different sites. Check that both original controls are in their real linear span, each local pair is nonparallel and the squared local lengths of $S$ match the assigned roots. All these tests pass in the proposed model by the cross-product identities.
+
+\textbf{Why acceptance suffices.} These exact Pauli relations define a unital representation of the tensor product of $m$ two-dimensional full matrix algebras. That product is a simple matrix algebra of dimension $D^2$. Its kernel is zero and its image exhausts the given algebra by dimension. Equivalently, diagonalize the commuting $Z_i$ and flip signs with $X_i$ to construct all $D$ basis vectors. Any other valid representation must give the same separated roots and components, hence the same site algebras up to ordering. This is uniqueness within the stated control model.
+
+Every matrix equality can be tested by the normalized Hilbert--Schmidt square $\Tr(F^\dagger F)/D$. Word lengths at most $16m+4$ suffice. For example $Y_i,Z_i,X_i$ have degrees at most $2m,2m+1,4m+1$. The number and precision of measurements are separate costs.
+
+\sub{A genuine ambiguity}
+For equal collective controls $X_1+X_2$ and $Z_1+Z_2$, conjugating the sites by $(I+\ii\,{\rm SWAP})/\sqrt2$ leaves both controls fixed and moves half the squared weight of $X_1$ to two-site terms. A fit should refuse to identify these sites. Close signatures also make the recurrence unstable.
+
+\newpage
+\hd{15 \quad A TEST SOMEONE COULD RUN}{Hide the wiring before the trial}
+Prepare four qubits in two labelled pairs. The operator under test selects one site in each pair using a secret uniform two-bit choice. Fix $b=0.6$ and use the phase convention on page 4. One party programs the operation. A second party prepares the probe and commits an answer before learning the choice. The full instructions are in \texttt{Trial.md}.
+
+\sub{Three controls against a misleading result}
+\textbf{1. The clock itself.} On the copied reference, compare the four output states at identical durations. They must coincide. Check a no-input control for leakage of wiring labels through schedules or unused systems.
+
+\textbf{2. Change the input.} With the joint probe and decoder on page 7, success is $25\%$ at zero duration, $75\%$ at half $T_*$, and certain at $T_*$. For a product probe at $T_*$, read the whole mask on $75\%$ and a blank on $25\%$. Keep all blanks. Uniform guessing on blanks gives $81.25\%$.
+
+\textbf{3. Change the extension.} Program a fixed mask regardless of the hidden choice. All copied histories still pass. The active identification rate must now fall to chance. A device that passes only the passive test has supplied no evidence that its actual support tracks the hidden label.
+
+\sub{What would falsify the claim?}
+A checked strategy within the model beating page 6 would invalidate the theorem. Hardware outside the stated band first challenges pulse strength, leakage, preparation, controls and the proposed physical realization. Building an emulator with the postulated gates tests the calculation and calibration. It cannot establish the origin of the gate law.
+
+\src{The cost of making or repairing a reliable record of the answer is not included in $T_*$. This is where the R22 resource analysis must eventually be joined to the clock test.}
+
+
+\newpage
+\hd{16 \quad BOUNDED INTERVENTION}{How far must a probe leave the record?}
+Here is a sharper version of the question on page 1. Let $Q$ project onto configurations where at least one copied pair disagrees. Every passive state lives in $I-Q$. Limit the probability of disagreement to $\eta$ on each input to the unknown device. A stricter condition is that the input register passes projection onto $\Om$ with probability at least $1-\eta$. The same optimum below holds for either condition. Enforcing it at call boundaries differs from requiring fidelity during the intervening controls.
+
+Use the uniform coherent label register of page 6. Write $C$ for projection onto its uniform vector, tensored with identity elsewhere. Define
+\[
+ p=\|(I-C)\Psi\|^2
+ =1-\left\|M^{-1}\sum_s\psi_s\right\|^2 ,
+\]
+where $\psi_s$ are the full conditional vectors in a common phase convention. This is the squared weight leaving the common label mode. It starts at zero. Free label-independent operations preserve it when we retain all environments. Orthogonal final replies require $p_*=1-1/M$. More generally the normalized common projection is at angle $\arcsin\sqrt p$ to $\Psi$. The projection argument on page 6 bounds success by
+\[
+ P\le \cos^2\big(\max\{0,\alpha-\arcsin\sqrt p\}\big).
+\]
+
+\textbf{One call.} On equal configurations the device ignores the label. On $Q$ the signs average to zero over labels. Starting from a common input of disagreement probability $q$, a call of angle $r$ gives exactly $p=q\sin^2 r$. The success bound is attained up to $p_*$ by placing amplitude $\sqrt q$ on the probe of page 7 and $\sqrt{1-q}$ on $\Om$. The common component and the simplex of deviations are orthogonal. Use the same decoder in that basis.
+
+\boxnote{Perfect identification in one call requires $q\ge 1-1/M$. For four pairs at least $93.75\%$ of the input probability must leave the copied configurations.}
+
+\newpage
+\hd{17 \quad REPEATED CALLS}{A time law for limited disagreement}
+Let $0<\eta\le1$. Between calls allow arbitrary label-independent isometries and work memory. The constraint may hold for every label or just on average under the uniform label prior. For the lower bound average control suffices. The construction will meet the stricter, individual projection bound.
+
+\textbf{Theorem.} In this model the infimum of charged time for perfect oriented identification is $F_\eta(p_*)/a$, where
+\[
+ F_\eta(p)=\begin{cases}
+ \arcsin\sqrt{p/\eta}, & p\le\eta/2,\\[2pt]
+ \pi/4+(p-\eta/2)/\eta, & \eta/2\le p\le1-\eta/2,\\[2pt]
+ \pi/2+(1-\eta)/\eta-\arcsin\sqrt{(1-p)/\eta}, & p\ge1-\eta/2.
+ \end{cases}
+\]
+At zero exposure identification is impossible. At unit exposure this reduces to page 6.
+
+\sub{Proof of the lower bound}
+During a call resolve the active weight into $x=\|QC\Psi\|^2$ and $y=\|Q(I-C)\Psi\|^2$. These projections commute. We have $x+y\le\eta$, $x\le1-p$, $y\le p$. Total active weight stays constant through the call. The generator on equal configurations is independent of the label and cannot transfer weight. On $Q$ its norm is $a$ per unit time. Differentiating $p$ leaves only the cross term, so Cauchy--Schwarz gives
+\[
+ |\dot p|\le 2a\sqrt{xy}.
+\]
+Controlled shorter pulses may be interpolated at rates of magnitude at most one within each slot. Maximizing $xy$ fills the smaller cap first until equal sharing is possible. In the three regions the maxima are $p(\eta-p)$, $\eta^2/4$ and $(1-p)(\eta-1+p)$. Thus $F_\eta'(p)|\dot p|\le a$. Integrate, truncating away from the two endpoints and taking limits. Free controls do not change $p$.
+
+\newpage
+\hd{18 \quad CONSTRUCTION}{How to approach the infimum}
+A common control can map two lists of pure states into one another whenever their Gram matrices agree. The linear map sending each input to its target preserves all inner products, so is well defined on their span and extends to a unitary with adequate workspace.
+
+Keep the conditional states in the form of a common vector of norm $\sqrt{1-p}$ and an orthogonal simplex with amplitudes $\ii\sqrt p$. Their Gram entries are $1-p+p\,g_{st}$, where $g_{ss}=1$ and $g_{st}=-1/(M-1)$ for $s\ne t$. Before each call prepare the following branches with those same Gram entries,
+\[
+ \underbrace{\sqrt{x}\,v+\ii\sqrt{y}\, f_s}_{\text{unequal configurations}}
+ \quad+\quad
+ \ket{\Om}\otimes\big(\sqrt{1-p-x}\,e_0+\ii\sqrt{p-y}\,e_s'\big).
+\]
+The first branch uses a fixed memory state and page 7's vectors. The $e_s'$ form another copy of the simplex perpendicular to $e_0$. An $M$-dimensional work register suffices. Each conditional input passes projection onto $\Om$ with probability $1-x-y$.
+
+The equal branch carries only a common clock rotation. On the other branch $Z_s$ swaps $v,f_s$. At angle $r$, the new deviation weight is
+\[
+ p'=p-y+(\sqrt y\cos r+\sqrt x\sin r)^2.
+\]
+The outgoing vectors have the same Gram form with $p'$ replacing $p$.
+
+Start with $x=\eta,y=0$. One rotation reaches $\eta/2$ or an earlier target. In the middle take $x=y=\eta/2$ each time. A step of size $h$ in $p$ costs angle $\tfrac12\arcsin(2h/\eta)$. Subdivision makes the total angle tend to the middle length divided by $\eta$. From $1-\eta/2$ one last equal split rotation gives $1-p'=\eta\sin^2(\pi/4-r)$. This realizes the last term. At $p_*$ the replies are orthogonal. Each finite subdivision is exact in success.
+
+\newpage
+\hd{19 \quad INTERPRETATION}{From a clock to the cost of a question}
+For $b=0.6$ the logarithmic rate is $\log2$. With two pairs there are four choices. The first two columns below are inputs and mathematical limits. The last two are actual finite schedules calculated in the model.
+\begin{center}
+\begin{tabular}{r|rrr}
+$\eta$ & Time infimum & 32 middle steps & 512 middle steps\\ \hline
+1.00 & 1.510787 & 1.510787 & 1.510787\\
+0.75 & 1.859129 & 1.859164 & 1.859129\\
+0.50 & 2.575785 & 2.576726 & 2.575789\\
+0.25 & 4.739828 & 4.754667 & 4.739885\\
+0.10 & 11.231955 & 11.585510 & 11.233214
+\end{tabular}
+\end{center}
+The numerical check constructs the replies and verifies that every required control preserves the complete conditional Gram matrix. It checks orthogonality at the end for 45 schedules. The ideal schedules can require many rapid, accurately calibrated controls.
+
+\sub{A robust statement with variable exposure}
+At every instant $2\sqrt{xy}\le x+y$. For a strategy achieving perfect identification, even if the exposure cap changes from one call to another,
+\[
+ \boxed{\displaystyle a\int_{\rm calls}\!\langle Q\rangle_t\,dt\ \ge\ 1-1/M.}
+\]
+The coefficient is sharp as the per-call exposure tends to zero. The construction uses constant exposure $\eta$ and $\eta F_\eta(p_*)\to p_*$. This lower bound charges the combined amount of time and probability spent outside the copied record.
+
+\boxnote{The observer can learn while keeping every input very close to the reference if it can spend enough time and use private memory. Protecting the record perfectly removes all signal. The remaining task is to pay for those controls. The next page bounds the size of the memory.}
+
+
+\newpage
+\hd{20 \quad THE REGISTER}{Where can the answer fit?}
+Suppose the input register must pass projection onto the original state with probability at least $1-\eta$ at every call. Count all workspace outside that register, including coherent records of previous choices and any retained environments. Let its dimension just before the last call be $m$. Allow a final joint readout. Under the pure, lossless accounting used here, perfect identification requires
+\[
+ \boxed{m\ge\lceil M(1-\eta)\rceil .}
+\]
+\textbf{Proof.} Immediately before the last pulse the reference subspace is $\ket{\Om}\otimes\mathcal H_{\rm work}$, of dimension $m$. On this subspace all labels implement exactly the same isometry. Consequently its image is a common $m$-dimensional subspace for all labels. This also holds when call duration is controlled by a private register counted in the workspace.
+
+Each reply retains at least $1-\eta$ squared projection onto that common subspace, since a unitary maps the orthogonal input component to its orthogonal complement. Perfect discrimination forces the $M$ replies themselves to be orthogonal. Sum the projections onto an orthonormal basis of the common subspace. Bessel's inequality bounds each column by one, giving $M(1-\eta)\le m$. Average input fidelity suffices.
+
+\sub{The high-fidelity regime closes exactly}
+When $0<\eta<1/M$, integer dimension requires at least $M$ states of workspace. Page 18 uses exactly $M$ and approaches the time bound with perfect output at every finite subdivision. For $n=2$ and $\eta=0.10$ this is four states or two qubits. The input register itself consists of four qubits.
+
+\boxnote{This bound needs fidelity to one fixed pure record. Merely keeping the two copies equal leaves an entire subspace free for storage. We have charged for the size of a coherent register. Its manufacture, reset and control still have a physical cost outside this model.}
+
+\newpage
+\hd{21 \quad SCOPE AND SOURCES}{What has been established?}
+A finite shared-state trajectory can identify a division of an apparatus. It can also leave distinct, even differently connected, physical extensions exactly tied. In one family their distinguishability has an optimal time law controlled by the same log odds as the sampling bound. The real extra premise is which changed inputs and which extension the observer can physically use.
+
+\textbf{Where the argument stops.} The sites come from a restricted control family. The reference, tensor interpretation, one-sided operation, time convention and available interventions remain inputs. The model does not select a spatial metric, particle content, cosmology, biological observer or universal dynamics. A next test is to charge for resetting the work register and generating controls inside the apparatus.
+
+\sub{Related work and audit trail}
+{\fontsize{11.4}{14.3}\selectfont
+S. N. Cohen and E. Fausti, \href{https://arxiv.org/abs/2309.02413}{Hyperbolic contractivity and the Hilbert metric on probability measures}, give the sharp probability relation. See also this programme's \href{https://thantiklermcirony.github.io/bounded-observer/records.html}{R22}, \emph{When good clocks mislead together} and \emph{Can a shared record define time?}
+
+P. Zanardi, D. Lidar and S. Lloyd, \href{https://arxiv.org/abs/quant-ph/0308043}{Quantum tensor product structures are observable-induced}, and F. Albertini and D. D'Alessandro, \href{https://arxiv.org/abs/quant-ph/0106115}{The Lie algebra structure and nonlinear controllability of spin systems}, give context for sites and control selectivity.
+
+A. Childs, J. Preskill and J. Renes, \href{https://arxiv.org/abs/quant-ph/9904021}{Quantum information and precision measurement}, discuss distinguishability and physical resources. Y. Eldar and G. Forney, \href{https://arxiv.org/abs/quant-ph/0005132}{On quantum detection and the square-root measurement}, treat symmetric ensembles. D. Leung and colleagues, \href{https://arxiv.org/abs/quant-ph/9904100}{Efficient implementation of selective recoupling}, give context for sign reversal. These are connections to established methods. No priority claim is made.\par}
+\boxnote{The study includes 52 Lean statements and six numerical replays. The full physical constructions and parts of the mathematical arguments are written proofs. See \texttt{Checks.md} for the exact boundary.}
+\end{document}

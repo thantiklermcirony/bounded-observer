@@ -1,0 +1,190 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>One history, many laboratories · The Bounded Observer</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}
+:root{--sea:#00695d;--rust:#a64416;--ink:#122d43;--line:#c4d5d0;--paper:#faf9f5}
+body{margin:auto;max-width:1020px;padding:28px clamp(16px,4vw,42px) 56px;font:16px/1.5 system-ui;color:var(--ink);background:var(--paper)}
+header,nav,.row,.pick{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:28px}
+small,header{font:700 .75rem/1.5 system-ui;letter-spacing:.08em;color:var(--sea)}
+header nav{letter-spacing:0;font-size:.86rem;font-weight:500;gap:18px}
+a{color:var(--sea);text-underline-offset:4px}
+h1,h2{font:normal clamp(2rem,4.4vw,3.1rem)/1.06 Georgia,serif;margin:8px 0 14px;letter-spacing:-.03em}
+h2{font-size:1.9rem}
+p{margin:10px 0 14px}
+.lead{font-size:1.12rem;max-width:820px}
+section{border-top:1px solid var(--line);margin-top:28px;padding-top:22px}
+button,select{background:#fff;color:var(--ink);border-radius:7px;border:1px solid var(--line);font:600 1rem/1.3 system-ui;padding:10px 16px;cursor:pointer}
+button[aria-pressed=true]{color:white;background:var(--sea);border-color:var(--sea)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--rust);outline-offset:2px}
+button:hover{box-shadow:inset 0 -3px 0 #a4c6bb}
+.pick{justify-content:flex-start;gap:6px}
+.panel{margin:18px 0 12px;background:white;border:1px solid var(--line);border-radius:12px;padding:clamp(14px,2vw,24px)}
+.big{font-size:1.2rem;font-weight:600}
+.val{font-variant-numeric:tabular-nums;font-weight:650}
+.track{height:14px;background:#e6edeb;border-radius:4px;overflow:hidden;margin:6px 0 16px}
+.track span{display:block;background:var(--sea);height:100%}
+.track .rust{background:var(--rust)}
+.rust{color:var(--rust)}
+strong{font-weight:650}
+#explanation{background:#eaf4f0;padding:14px 15px;border-radius:6px;margin-bottom:0}
+.muted{color:#435b69;font-size:.92rem}
+.grid{display:grid;gap:24px;grid-template-columns:1fr 1fr}
+input{width:100%;accent-color:var(--sea)}
+#summary{font:normal 2rem/1.15 Georgia,serif}
+.numeral{font-size:1.4rem;line-height:1.2}
+footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line)}
+#scores{border-top:1px solid var(--line);padding-top:16px;margin-top:18px}
+select{max-width:100%}
+@media(max-width:680px){.grid{grid-template-columns:1fr;gap:0}button{padding:10px 14px}.row{gap:6px}.val{font-size:.95rem}section{margin-top:20px}}
+output{font-weight:650;font-variant-numeric:tabular-nums}.metric{font:normal 2.2rem Georgia;color:var(--sea)}
+.triple{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px} .navy{color:var(--ink)}
+.green{color:var(--sea)}
+svg{display:block;width:100%;overflow:visible;margin:10px 0 0}button{font-size:.95rem} table{border-collapse:collapse;width:100%;text-align:right}td,th{padding:.4em .2em;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+@media(max-width:640px){.triple{grid-template-columns:1fr 1fr}.metric{font-size:1.8rem} .triple>div:last-child{grid-column:1/-1} .triple{margin-top:18px}table{font-size:.88rem}}
+
+.grid{gap:18px}.grid>div{min-width:0}.dots{display:flex;align-items:center;justify-content:space-between;padding:16px 0 10px;position:relative}
+.dots:before{content:"";background:#b7cbc4;height:2px;position:absolute;left:8px;right:8px;top:calc(50% + 2px)}
+.dots i{font:600 .81rem system-ui;position:relative;background:white;box-shadow:0 0 0 1px #cbdad4;border-radius:50%;width:clamp(16px,4vw,32px);height:clamp(16px,4vw,32px);display:grid;place-items:center;color:#496470}
+.dots i.end{background:var(--ink);color:white}.dots i.on{background:var(--rust);color:white}
+#bits button{padding:8px 11px}.letters{letter-spacing:.18em;font:600 1.6rem monospace;overflow-wrap:anywhere}
+label{font-weight:600}.price{font:normal 2rem Georgia,serif;color:var(--sea)}
+@media(max-width:680px){.grid{gap:5px}.dots i{font-size:.63rem}.letters{font-size:1.25rem}}
+
+
+.buttons{display:grid;grid-template-columns:repeat(var(--pairs),1fr);gap:6px;margin:12px 0}.buttons button{padding:8px 0}.t{display:grid;grid-template-columns:1fr auto;gap:6px 16px;margin-bottom:10px}
+.tag{color:var(--sea);font-weight:bold}.dash{font-variant-numeric:tabular-nums}
+.metric{font-size:1.68rem}.track{height:10px}.triple{margin-top:16px}.curve{border-left:1px solid var(--line);border-bottom:1px solid var(--line)}
+.pad{background:#f0f6f2;border-radius:6px;padding:10px 14px} .pad p{margin:0}.num{font-variant-numeric:tabular-nums}
+</style><meta name="description" content="Recover a laboratory split when changing pairs connect the sites. See a six-site failure.">
+<!-- discovery:start -->
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/records/Inside-Places/">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/records/Inside-Places/">
+<meta property="og:title" content="One history, many laboratories · The Bounded Observer">
+<meta property="og:description" content="Recover a laboratory split when changing pairs connect the sites. See a six-site failure.">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="One history, many laboratories · The Bounded Observer">
+<meta name="twitter:description" content="Recover a laboratory split when changing pairs connect the sites. See a six-site failure.">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta name="twitter:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-Places/",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-Places/",
+ "name": "One history, many laboratories · The Bounded Observer",
+ "description": "Recover a laboratory split when changing pairs connect the sites. See a six-site failure.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ },
+ "dateModified": "2026-12-22"
+}
+</script>
+<!-- discovery:end -->
+</head><body>
+<header>BOUNDED OBSERVER &nbsp; / &nbsp; 23 DEC 2026<nav><a href="../../records.html#R34">All studies</a><a href="Inside-places.pdf">Paper</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/renewal-2026-12-23/Inside-Places/Trial.md">Blind trial</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/renewal-2026-12-23/Inside-Places/Checks.md">Proofs</a></nav></header>
+<small>01 &nbsp; / &nbsp; THE SAME CLOCK</small>
+<h1>One history, many laboratories</h1>
+<p class="lead">Two laboratories share a clock. One member of each pair receives a pulse. Switch the sites below. The clock follows exactly the same path for every choice. What would reveal which sites the device actually touches?</p>
+<div class="panel">
+<div class="grid"><div><div class="row"><label for="n">Number of pairs</label><output id="num"></output></div>
+<input type="range" min="1" max="6" value="2" id="n">
+<div class="row"><label for="b">Parity bias</label><output id="bias"></output></div><input type="range" min="5" max="95" step="5" value="60" id="b">
+<div class="buttons" id="masks"></div>
+<div class="muted">Select which site receives the pulse in each pair. Green marks the hidden choice.</div></div>
+<div><div class="row"><strong>Clock distance from its start</strong><span id="distance" class="val"></span></div>
+<svg id="clock" viewBox="0 0 330 106" role="img" aria-label="Trace distance over the first outward part of the clock cycle"></svg>
+<div class="row muted"><span>Start</span><span>Furthest point</span></div>
+</div></div>
+<div class="triple">
+<div><small>WIRINGS</small><div class="metric" id="choices"></div></div>
+<div><small>PASSIVE SUCCESS</small><div class="metric" id="passive"></div></div>
+<div><small>HIDDEN SITES</small><div class="metric" id="mask"></div></div></div>
+</div>
+<section><small>02 &nbsp; / &nbsp; CHANGE THE INPUT</small><h2>What one pulse can tell you</h2>
+<p>Try an input in which the paired bits can disagree. Compare the best joint test with a simpler preparation that reads each site separately and guesses on a blank.</p>
+<div class="panel"><div class="grid"><div>
+<div class="row"><label for="t">Pulse duration</label><output id="time"></output></div>
+<input type="range" min="0" max="1000" value="0" id="t">
+<div class="pick" id="steps"><button onclick="setStep(0)">Start</button><button onclick="setStep(1)">Halfway</button><button onclick="setStep(2)">First perfect</button><button onclick="setStep(3)">Local read</button></div>
+<p class="muted">Time is in logarithmic clock units. The joint curve uses a budget, so it can stop early. Both strategies have unrestricted inputs here.</p>
+</div><div>
+<div class="row"><strong>Joint success</strong><output id="joint"></output></div><div class="track"><span id="jointBar"></span></div>
+<div class="row"><strong>Separate readout</strong><output id="simple"></output></div><div class="track"><span id="simpleBar" class="rust"></span></div>
+<div class="row"><strong>Passive record</strong><output id="base"></output></div><div class="track"><span id="baseBar" style="background:var(--ink)"></span></div>
+</div></div>
+<div class="pad" id="blanks"></div></div>
+</section>
+<section><small>03 &nbsp; / &nbsp; PROTECT THE RECORD</small><h2>What if you can barely disturb it?</h2>
+<p>Require every input to pass a check against the original pure record with at least the chosen probability. Private memory and repeated calls are allowed. Watch the fastest possible identification time as the requirement rises.</p>
+<div class="panel"><div class="grid"><div>
+<div class="row"><label for="fid">Minimum fidelity</label><output id="fidelity"></output></div>
+<input type="range" min="0" max="100" value="90" id="fid">
+<div class="pick" id="presets"><button onclick="protect(0)">Free</button><button onclick="protect(90)">90%</button><button onclick="protect(99)">99%</button><button onclick="protect(100)">Exact</button></div>
+<p id="memory" class="dash"></p>
+</div><div>
+<div class="t"><strong>Free input</strong><output id="free"></output><strong>Protected input</strong><output class="rust" id="safe"></output><strong>Time multiplier</strong><output id="ratio"></output></div>
+<p class="muted" id="explain"></p></div></div>
+<div class="pad" id="warning"></div>
+</div>
+<p class="muted">This ideal device applies a known parity interaction to unknown sites. The time counts only its pulses. The calculation assumes ideal control, no noise and no leakage. No equipment has been tested.</p></section>
+<footer><strong>Reproduce the calculations</strong><p><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/renewal-2026-12-23/Inside-Places/optimal.txt">Single pulse</a> · <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/renewal-2026-12-23/Inside-Places/exposure.txt">Limited inputs</a> · <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/renewal-2026-12-23/Inside-Places/chains.txt">Two-site networks</a> · <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/renewal-2026-12-23/Inside-Places/boundary.txt">Six possible divisions</a></p></footer>
+<script>
+const $=id=>document.getElementById(id),{PI,sin,cos,acos,asin,atanh,sqrt}=Math
+let bits=Array(6).fill(0),step=2
+function fmt(v){return (100*v).toFixed(2).replace(/\.00$/,'')+'%'}
+function put(k,v){$(k).textContent=v}
+function bar(k,v){put(k,fmt(v));$(k+'Bar').style.width=(100*v)+'%'}
+function setStep(i){step=i;update()}
+function protect(i){$('fid').value=i;update()}
+
+function update(){
+const n=+$('n').value,M=2**n,b=+$('b').value/100,a=atanh(b),alpha=acos(1/sqrt(M)),c=sqrt(1-b*b)
+let r=step<0?+$('t').value*PI/2000:[0,alpha/2,alpha,PI/2][step]
+if(step>=0)$('t').value=Math.round(r*2000/PI)
+;[...$('steps').children].forEach((el,i)=>el.setAttribute('aria-pressed',step===i))
+put('num',n);put('bias',fmt(b));put('choices',M);put('passive',fmt(1/M));put('mask',bits.slice(0,n).map((v,i)=>2*i+1+v).join(' · '))
+$('masks').style.setProperty('--pairs',n)
+$('masks').innerHTML=[0,1].map(j=>bits.slice(0,n).map((v,i)=>'<button aria-label="Site '+(2*i+j+1)+'" id="site'+(2*i+j)+'" aria-pressed="'+(v===j)+'" onclick="bits['+i+']='+j+';update();document.getElementById(this.id).focus({preventScroll:true})">'+(2*i+j+1)+'</button>').join('')).join('')
+const D=c*sin(r)
+put('distance',D.toFixed(4))
+const point=(k,d)=> (6+318*k/(PI/2))+','+(98-89*d)
+let pts=Array.from({length:81},(_,i)=>point(i*PI/160,c*sin(i*PI/160))).join(' ')
+$('clock').innerHTML='<path d="M6 9H324M6 53H324M6 98H324" stroke="#dce8e3" stroke-width="1"/><polyline points="'+pts+'" fill="none" stroke="#00695d" stroke-width="3"/><circle cx="'+(6+318*r/(PI/2))+'" cy="'+(98-89*D)+'" r="5" fill="#a64416"/>'
+put('time',(r/a).toFixed(4))
+bar('joint',cos(Math.max(0,alpha-r))**2);bar('simple',sin(r)**2+cos(r)**2/M);bar('base',1/M)
+put('blanks','The separate readout returns sites '+$('mask').textContent+' with probability '+fmt(sin(r)**2)+'. It returns a blank with probability '+fmt(cos(r)**2)+'.')
+let f=+$('fid').value,e=(100-f)/100,p=1-1/M
+;[...$('presets').children].forEach((el,i)=>el.setAttribute('aria-pressed',f===[0,90,99,100][i]))
+let F=e===0?Infinity:p<=e/2?asin(sqrt(p/e)):p<=1-e/2?PI/4+(p-e/2)/e:PI/2+(1-e)/e-asin(sqrt((1-p)/e))
+put('fidelity',f+'%');put('free',(alpha/a).toFixed(4));put('safe',e?(F/a).toFixed(4):'Impossible');put('ratio',e?(F/alpha).toFixed(2)+' ×':'∞')
+let m=Math.max(1,Math.ceil(M*f/100))
+put('memory',!e?'No amount of memory reveals a label on identical inputs.':m===M?'Exactly '+M+' workspace states are needed and sufficient.':'At least '+m+' workspace states are needed. The construction uses '+M+'.')
+put('explain',e?'The protected time is an infimum. Finite sequences can approach it while identifying the wiring perfectly.':'The chosen input remains in the part of the system where all operations agree.')
+put('warning','With '+M+' possible wirings, one perfect call requires at least '+fmt(p)+' probability of a disagreement between the copied bits. '+(e>=p?'This fidelity setting permits that.':'This fidelity setting rules that out.'))
+}
+for(const name of ['n','b','t','fid'])$(name).oninput=()=>{if(name==='t')step=-1;update()}
+update()
+</script></body></html>

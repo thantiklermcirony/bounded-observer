@@ -1,0 +1,337 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=24mm,bottom=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,xcolor,graphicx}
+\usepackage[colorlinks=true,urlcolor=sea]{hyperref}
+\definecolor{ink}{HTML}{132F43}
+\definecolor{sea}{HTML}{006C64}
+\definecolor{rust}{HTML}{AA431A}
+\definecolor{pale}{HTML}{EBF5F1}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\sffamily\bfseries\color{sea}\large #1}\par\nobreak}
+\newcommand{\hd}[2]{{\sffamily\bfseries\color{sea}\small #1}\par\vspace{2pt}{\sffamily\bfseries\fontsize{22}{25}\selectfont #2}\par\vspace{5pt}}
+\newcommand{\boxnote}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-20pt\relax}{\sffamily #1}}\endgroup\par\smallskip}
+\newcommand{\src}[1]{\par\smallskip{\sffamily\small\color{sea}#1}\par}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\pagestyle{empty}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\id}{\mathbb{1}}
+\newcommand{\blank}{\ket{B}\bra{B}}
+\newcommand{\mc}{\mathcal{C}}
+\newcommand{\unit}{\mathrm i}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\Var}{\operatorname{Var}}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\avg}[1]{\left\langle #1\right\rangle}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\bt}{\overline b}
+\newcommand{\sig}{\sigma}
+\newcommand{\del}{\delta}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\op}{\operatorname}
+\begin{document}
+\color{ink}\raggedbottom\fontsize{11.3}{14.45}\selectfont\setlength{\emergencystretch}{2em}
+
+\hd{01 \quad THE QUESTION}{What can a meter learn and return?}
+{\sffamily Daniel John Murray \quad $\cdot$ \quad Bounded Observer \quad $\cdot$ \quad 23 December 2026}
+
+An observer sees three indicators. Two of them change together. In one apparatus the third is idle. In another it can reverse that change. Every ordinary history of how many indicators are at their middle level has the same probabilities in the two devices. Can a meter made of parts of the same world discover the difference and restore the indicators?
+
+\begin{center}\includegraphics[width=\linewidth]{curve.pdf}\end{center}
+\textbf{Yes, in this family.} One part of the meter can temporarily carry a unit of a conserved quantity. It can start in either level, in a mixture or entangled with a reference. The other part is a blank bit. After three contacts all the visible indicators and the carrier return to their starting states. The bit says which device is present, with certainty in the ideal model.
+
+\sub{What the proof adds}
+With the all-middle start, two contacts suffice if the observer can leave evidence of the active pair behind. Under a specified reversible protocol, three contacts are necessary for a clean return. Four meter states are sufficient and minimal in the three-full-contact design on page 6. A fixed positive Hamiltonian encodes the comparison. Its ground states give the answer at the last position of a six-position hand.
+
+The second result gives a general rule for random signs attached to known charge sectors. An observer's allowed charge levels determine which sectors can meet in one experiment. The number of contacts determines the order of correlation the observer can read.
+
+\boxnote{This is a construction and a limit on inference within finite quantum mechanics. The meter, its controls and the class of possible interactions are specified. The calculations use no hardware data.}
+
+\newpage
+\hd{02 \quad TWO POSSIBLE DEVICES}{The difference that counting misses}
+Each of three sites has labels $0,1,2$. Write $K$ for their sum and $J$ for the number of labels equal to 1. A hidden address $e=(i,j,s)$ orders the sites. At positions $i,j$ the states $11$ and $02$ exchange. The spectator at $s$ retains its label $r$. Write $A_{s,r}$ and $D_{e,r}$ for the corresponding full words. In particular $A_{s,1}=A=111$ and $D_{e,1}=D_e$. The six $D_e$ are distinct.
+
+Let $X_{e,r}$ exchange $A_{s,r}$ and $D_{e,r}$ and vanish on the remaining words. Take a fair hidden sign $\sigma=\pm1$, an independent uniform address and one of two devices $\delta=\pm1$. The generator in a fixed block is
+\[
+ H=\sigma(X_{e,0}+\delta X_{e,1}+X_{e,2}) .
+\]
+The blocks can be implemented by a single direct sum over hidden labels. No control reads those labels. The same block persists across the trial. $K$ is conserved and $H^3=H$. With the coupling set to one, a contact of duration $t$ acts as
+\[
+ U(t)=I+(\cos t-1)H^2-\ii\sin t\,H .
+\]
+A full contact lasts $\pi/2$ and acts as $-\ii H$ on its active subspace.
+
+\sub{Two different obstructions}
+For a chosen history of projective $J$ readings, multiply the intervening evolutions and projectors and call the product $M$. Within each active two-dimensional block the two signs are related by conjugation by $\op{diag}(1,-1)$. The projectors commute with that diagonal. Averaging $M^\dagger M$ over the signs removes the off-diagonal entries in each block. No two blocks couple. Changing $\delta$ has no remaining effect. This holds for every initial visible density matrix independent of the hidden variables and every branch of adaptive delays.
+
+There is a stronger obstruction. Suppose all controls and final readings preserve visible $K$ and all auxiliary charges are fixed. Within $K=3$, switching $\delta$ only relabels the fair sign. Elsewhere the generator is unchanged. Every output probability is a sum over these separate sectors. No number of such contacts can tell the devices apart.
+\src{The meter below preserves total charge, allowing the visible charge to change. A physical assumption about exchange has replaced an unrestricted label swap.}
+
+\newpage
+\hd{03 \quad ONE CONTACT}{The best single reading}
+For this page allow arbitrary initial preparations with a reference, independent of the hidden labels. The two hypotheses have equal prior probabilities. There is one uninterrupted use of $U(t)$. The observer may choose its duration and perform arbitrary preparation and decoding. For fixed $t$ the optimal probability of a correct decision is
+\[
+ \boxed{P_{\rm win}(t)=\frac12+\frac{\sin^2 t}{2\sqrt3}.}
+\]
+It peaks at approximately $78.87\%$. The all-middle start alone gives $50\%$ in one contact, since its motion never leaves $K=3$.
+
+\sub{Upper bound}
+Purify the initial input to $\psi$. For address $e$ put $x_e=X_{e,1}\psi$ and $y_e=(X_{e,0}+X_{e,2})\psi$, suppressing reference identities. Averaging $\sigma$ cancels the terms linear in $H$. The difference of the two averaged output states is
+\[
+ \rho_+-\rho_-=\frac{2\sin^2 t}{6}\sum_e
+       (\ket{x_e}\bra{y_e}+\ket{y_e}\bra{x_e}).
+\]
+If $m$ is the input probability of $K=3$, then $\norm{x_e}^2\le m$. Every word outside that sector is active at at most two of the six addresses. Thus $\sum_e\norm{y_e}^2\le2(1-m)$. Cauchy--Schwarz gives
+\[
+ \left(\sum_e\norm{x_e}\norm{y_e}\right)^2\le12m(1-m)\le3.
+\]
+The trace norm of a rank-one operator is the product of the vector norms. Using the triangle inequality and the equal-prior decision rule $1/2+\norm{\rho_+-\rho_-}_1/4$ gives the stated bound. Randomizing the duration cannot beat the peak.
+
+\sub{Attainment}
+Let the next two labels denote a charge cell and a neutral three-state tag. Use
+\[
+ \psi=\ket{A,0,0}/\sqrt2+\sum_{s=0}^2 \ket{A_{s,0},1,s}/\sqrt6 .
+\]
+All terms have total charge three. The six $x_e$ have distinct visible words. The six $y_e$ are distinguished by the position of the 2 and the tag. All twelve outputs are mutually orthogonal, attaining the trace norm bound by measuring in the symmetric and antisymmetric directions of each normalized pair.
+\src{This optimized input uses a different preparation from the reusable reader. The one-contact bound is independent of the size of an extra neutral reference.}
+
+\newpage
+\hd{04 \quad RETURNING THE APPARATUS}{Why two contacts leave a trace}
+Here and on pages 5--6 start at $A$ with a ready meter, with the first contact applied directly. Interventions are fixed reversible controls on visible sites and meter, independent of the hidden labels. Include all work space, records of intermediate outcomes and ancillary degrees of freedom in the meter. A \emph{clean} answer restores the starting systems and leaves just one fixed orthogonal state for each answer, up to global phase. The hidden block is a classical label. The claim concerns the visible laboratory in each block.
+
+\sub{The obstruction}
+Suppose two contacts suffice. Choose the two hypotheses with opposite hidden signs, so $\lambda=\sigma\delta$ is the same. Before the second contact the two states coincide, since the first uses only $K=3$. During the second contact the generators differ only on the active subspace outside $K=3$. Call its projector $P_e$. Include the identity on all reference systems.
+
+Undo the common final decoder on the two fixed clean outputs. Call the resulting orthogonal unit vectors $F_+,F_-$. They are independent of $e$. Their phases may depend on the hidden labels. The difference of the two phased vectors lies entirely in $P_e$, so for every address
+\[
+ \sqrt2\le\norm{P_eF_+}+\norm{P_eF_-},
+ \qquad 1\le\norm{P_eF_+}^2+\norm{P_eF_-}^2 .
+\]
+Summing demands at least six. But $\sum_e P_e\le2I$, by the same word count as page 3, so the sum is at most four. This rules out a clean two-contact answer. The argument also covers arbitrary fixed durations. A preprocessing step that moves the input out of $K=3$ before the first contact changes the question.
+
+\sub{What changes with a third contact}
+The first contact sends $A$ to $D_e$ up to phase. This visible word tells the controller which pair was used. The second contact records the answer while leaving that word in the apparatus. The third sends $D_e$ back to $A$ using the same hidden address. The controller need never be told the address from outside.
+
+\boxnote{The lower bound depends on returning all accessible working systems. Keeping a record of which pair moved makes two contacts enough. The next page constructs both cases with the same controls.}
+\newpage
+\hd{05 \quad THE READER}{A charge cell and a blank bit}
+Use a two-state charge cell $b=0,1$ and a neutral tag $t=0,1$ initialized at zero. Write $\bt=1-b$. Define
+\[
+ A_b^t=\ket{A,b,t},\quad D_{eb}^t=\ket{D_e,b,t},\qquad
+ C_{sb}^t=\ket{A_{s,2b},\bt,t},\quad F_{eb}^t=\ket{D_{e,2b},\bt,t}.
+\]
+All four have total charge $3+b$. An exchange between the spectator and the charge cell connects the two visible charge sectors. For each spectator $s$, index the two orientations by $h=0,1$, with $h=0$ for $i=s+1$ modulo three. Choose four basis vectors and a sign from the table.
+\[
+\begin{array}{c|ccccc}
+s & u & v & x & y & \epsilon\\\hline
+0,1 & A_b^s & C_{sb}^s & D_{eb}^s & F_{eb}^s &(-1)^h\\
+2   & D_{eb}^h & F_{eb}^h & A_b^h & C_{sb}^h &1
+\end{array}
+\]
+The first full contact gives $D_{eb}^0$ up to phase. A fixed encoder $S$ maps this word to $(u+\epsilon v)/\sqrt2$. In the first row the two orientations give opposite signs on the same two rails. In the second they have distinct tags. These twelve encoded vectors are orthonormal across $(e,b)$.
+
+The middle generator maps $u$ to $\sigma\delta x$ and $v$ to $\sigma y$. The 24 vectors $x,y$ are distinct basis vectors across $(e,b)$. A fixed decoder $R$ can therefore map
+\[
+ (x+\epsilon y)/\sqrt2\ \longmapsto\ D_{eb}^0,\qquad
+ (x-\epsilon y)/\sqrt2\ \longmapsto\ D_{eb}^1 .
+\]
+Both controls extend to unitaries separately at each total charge. With $\ell=(1-\delta)/2$, the two contacts and decoding leave $D_{eb}^\ell$ up to phase. After the third contact
+\[
+ \boxed{U(\pi/2)R\,U(\pi/2)S\,U(\pi/2)A_b^0
+           =\ii\sigma\delta\, A_b^\ell .}
+\]
+The phase is independent of $b$. Linearity restores the cell even when entangled with an untouched reference. Independent sign changes on the three contacts change only the overall phase in a fixed history. The address must persist.
+\src{The decoder reads a relative sign in the same contact. The earlier swap test compared signs in different intervals and lost its signal on refresh.}
+
+\newpage
+\hd{06 \quad MINIMALITY}{Why four meter states suffice and three fail}
+Fix a pure ready charge eigenstate, three full contacts, two arbitrary charge-preserving unitaries between them with the result present immediately after the third contact. Require a clean answer for both signs and all addresses. The visible sites are available as work space. Count every additional state of the controlled meter, including its output. The six-position hand used later is separate.
+
+Let $r$ be the multiplicity of the ready charge. Clean orthogonal answers force $r\ge2$. A different accessible charge is necessary by page 2. If the meter has only three levels, $r=2$ and only one adjacent charge is available, of multiplicity one. It allows visible $K=2$ or $K=4$. Other shifts cannot access an active outside block.
+
+\sub{What the middle contact must do}
+The group must be $A$ with the answer in the meter at the last step.  Undoing the last contact gives the six address words with the two orthogonal bit states. Thus after the middle contact the twelve target rays, before the fixed decoder $R$, are orthogonal across $(e,\delta)$ and independent of $\sigma$.
+
+For each address the normalized input to the middle contact is independent of the signs up to phase. It cannot have an idle component. Flipping $\sigma$ reverses the active part and leaves the idle part fixed, contradicting collinearity unless one vanishes. A purely idle state gives no answer. Orthogonality across $\delta$ now requires equal weight on central and outside active blocks. Write the input as $(a_e+b_e)/\sqrt2$, with unit vectors in those blocks. Let $x_e,y_e$ be their unsigned swapped images. Orthogonality of $(x_e\pm y_e)/\sqrt2$ makes each list $x_e$ and $y_e$ orthonormal.
+
+\sub{The dimension contradiction}
+For $K=2$ the six outside words are labeled by spectator position or position of the 2. The allowed pairs form a six-cycle. For $K=4$ use the position of the 0 instead. The six $y_e$ form a square unitary with each column supported on the two ends of its edge. Two rows meet in at most one column, so row orthogonality forces one nonzero entry per column. Each vertex is selected once. Swapping to the other end also selects each vertex once. Hence the $b_e$ are orthonormal, and so are the $a_e$ by orthogonality of the encoded inputs.
+
+Write $a_e=A\otimes u_e+D_e\otimes v_e$. Its swapped image interchanges $A,D_e$. Orthogonality of both lists forces the $u_e$ to be mutually orthogonal and the $v_e$ likewise. Every address uses a nonzero vector. Thus $6\le2r$, contradicting $r=2$.
+
+\newpage
+\hd{07 \quad A STATIONARY APPARATUS}{The answer in a fixed Hamiltonian}
+Replace prescribed pulse times by a six-position hand. Use $S$ and $R$ from page 5 as partial isometries, zero off the listed input subspaces. Set
+\[
+ (B_0,\ldots,B_4)=(H,S,H,R,H).
+\]
+Write a joint state as six amplitudes $v_0,\ldots,v_5$, each in the 108-dimensional visible and meter space. Let $P$ project onto the two ready states $A_b^0$. Define the fixed Hamiltonian $\mathcal K$ by its quadratic form
+\[
+ \boxed{E(v)=\norm{(I-P)v_0}^2+
+                \sum_{r=0}^4\norm{v_{r+1}-B_r v_r}^2 .}
+\]
+Each block of the hidden address and sign has dimension 648. The direct sum for either device has dimension 7,776. No control is conditioned on the answer. The only terms depending on $\delta$ are the three propagation links containing the unknown interaction, since $H^2$ is independent of $\delta$. Total charge commutes with every term.
+
+\sub{An exact answer from the zero-energy space}
+Each summand is nonnegative. A zero state of the energy must start in the range of $P$ and satisfy $v_{r+1}=B_r v_r$. Conversely every ready vector gives such a history. Both ready vectors propagate isometrically along their paths. Thus each block has exactly two ground dimensions, and all six positions have conditional weight $1/6$ in every normalized ground state. For arbitrary complex amplitudes $f_b$,
+\[
+ v_0=\sum_b f_b A_b^0
+ \quad\Longrightarrow\quad
+ v_5=\sigma\delta\sum_b f_b A_b^\ell.
+\]
+The absent factor $\ii$ relative to page 5 comes from using three signed swaps in place of the three pulses. The conditional answer is unchanged. The same answer holds for mixtures over the hidden blocks.
+
+\sub{A version linear in the unknown interaction}
+Add the nonnegative terms $\norm{v_r}^2-\norm{B_rv_r}^2$ for all five links. All intended histories still have zero energy. The addition replaces each $B_r^\dagger B_r$ on a diagonal by identity. Now the unknown $H$ enters only linearly. Both versions are charge preserving.
+
+\boxnote{This is a stationary correlation between the hand and the record. The construction does not imply spontaneous ground-state preparation, relaxation, or a sequence of undisturbed hand measurements.}
+
+\newpage
+\hd{08 \quad FINITE RESOURCES}{How cold must the device be?}
+Use dimensionless energy in the units of page 7. Each $B_r$ has operator norm at most one. Given a vector $v$, let $w$ be the zero-energy history with $w_0=Pv_0$. Set $d_0=\norm{(I-P)v_0}$ and $d_{r+1}=\norm{v_{r+1}-B_rv_r}$. Then
+\[
+ \norm{v_r-w_r}\le\sum_{j=0}^r d_j,\qquad
+ \norm{v_r-w_r}^2\le(r+1)E(v).
+\]
+Summing gives $\norm{v-w}^2\le21E(v)$. If $v$ is perpendicular to the ground space, $\norm v^2\le\norm{v-w}^2$. The spectral gap of either construction is therefore at least $1/21$.
+
+\sub{Two error guarantees}
+For any state, the probability of a wrong answer jointly with the last hand position is at most six times the mean energy, by projecting the endpoint inequality onto the wrong tag. Divide by the observed probability of that hand position for a conditional bound.
+
+For a Gibbs state proportional to $e^{-\beta\mathcal K}$, $\beta\ge0$, the unnormalized ground contribution at the exit is $2/6$ per hidden block. The wrong-tag exit projector has rank 54 per block and annihilates the ground space. Thus
+\[
+ \Pp(\text{wrong}\mid\text{exit})\le\min(1,162e^{-\beta/21}).
+\]
+The estimate survives any classical mixture of blockwise Gibbs states. It does not assume that block populations are experimentally controllable.
+
+\sub{Full matrix check}
+The following values are the extrema over all 24 address, sign and device combinations for the squared-difference version.
+\begin{center}
+\begin{tabular}{rccc}
+\hline
+$\beta$ & Exit probability & Worst conditional error & Bound\\\hline
+0 & 0.16667 & 0.50000 & 1\\
+25 & 0.17341--0.18468 & 0.22028 & 1\\
+50 & 0.16726--0.16988 & 0.03588 & 1\\
+100 & 0.16667--0.16672 & 0.00065 & 1\\
+210 & 0.16667 & $<10^{-7}$ & 0.00736\\\hline
+\end{tabular}
+\end{center}
+\src{Computed gaps range from 0.08101 to 0.12062. Finite-temperature errors remain positive. The numbers are equilibrium calculations, with no assigned physical energy unit or measured cooling time.}
+\newpage
+\hd{09 \quad THE GENERAL RULE}{Which correlations can be seen?}
+Consider a different, calibrated model that isolates the resource behind the comparison. There are $m$ labeled sectors with integer charges $k_i$. In each sector a known Hermitian involution $X_i$ has both eigenvalues $+1,-1$. The generator is $H_z=\bigoplus_i z_i X_i$, where a hidden vector of signs $z_i=\pm1$ is sampled from an unknown distribution and held fixed during a trial.
+
+The meter has charge spectrum $C$. Count all auxiliary charge reservoirs in $C$. Each trial stays in a single selectable total charge $Q$. Different $Q$ may be used on fresh preparations. Neutral work space, known total-charge-preserving controls and final readings are allowed. A contact is one uninterrupted use of $\exp(-\ii tH_z)$ with no simultaneous control. Durations may be selected from previous outcomes. The total number of contacts per trial is bounded by $T$.
+
+\sub{Exact observational equivalence}
+For a set $S$ of sector labels, put $\chi_S(z)=\prod_{i\in S}z_i$. Two hidden distributions agree on the probabilities of every allowed experiment if and only if they have equal means of $\chi_S$ for every set satisfying
+\[
+ \boxed{|S|\le2T \quad\text{and}\quad
+     \exists Q\ \ \forall i\in S,\ Q-k_i\in C .}
+\]
+For $C=\{0,\ldots,B\}$ the second condition says $\max_{i\in S}k_i-\min_{i\in S}k_i\le B$ for nonempty $S$. A sparse meter can have a different answer at the same width. The empty product is one.
+
+\sub{Why nothing else is accessible}
+Fix a trial charge $Q$. The only sectors present are $W_Q=\{i:Q-k_i\in C\}$. A contact on any such sector has matrix $\cos t\,I-\ii\sin t\,z_iX_i$. Each amplitude after $T$ contacts is a polynomial of degree at most $T$ in these signs. All other operations are independent of $z$. A probability is a sum of squared moduli, hence has degree at most $2T$. Repeated indices cancel in pairs. Adaptive measurements use the same argument for each unnormalized branch, then add probabilities. A random choice of total charge only mixes such experiments.
+
+\src{This argument concerns the specified contact experiment. An equilibrium state prepared by a separate sign-dependent mechanism can contain additional information and is outside this degree bound.}
+
+\newpage
+\hd{10 \quad ATTAINMENT}{One bit reads a product of signs}
+Suppose $S$ passes both tests. Choose a common $Q$. Use a neutral bit in an equal superposition. Each of its two values can route a ready state to a calibrated eigenstate of a chosen sector with the balancing meter charge. Routing and its inverse preserve total charge. They are supplied controls.
+
+\sub{Read two signs at once}
+For $i,j\in S$, route bit value zero to the positive eigenstate of $X_i$ and one to the positive eigenstate of $X_j$. A contact of duration $\pi/2$ multiplies the two branches by $-\ii z_i$ and $-\ii z_j$. Undo routing. The relative phase has been multiplied by $z_i z_j$. The other systems return, and the same bit can accumulate the next pair.
+
+For one leftover index $i$, route to the positive and negative eigenstates of $X_i$. A contact of duration $\pi/4$ gives relative phase $\exp(\ii\pi z_i/2)=\ii z_i$. A known phase correction removes $\ii$. Thus $\lceil |S|/2\rceil$ contacts suffice. A final comparison in the plus and minus basis returns a plus with probability
+\[
+       p_+(z)=\frac{1+\chi_S(z)}2 .
+\]
+The sign product is learned exactly in an individual ideal trial. Its distribution requires repeated preparations. A difference in any one accessible mean therefore distinguishes the two distributions statistically.
+
+\sub{The exact cost of a missing correlation}
+Take the two uniform distributions restricted to $\chi_S(z)=+1$ and $\chi_S(z)=-1$ for nonempty $S$. They have identical means for every other nonconstant sign product, by orthogonality on the sign cube. If either condition on page 9 fails, the two distributions are indistinguishable. If both pass, one trial distinguishes them with certainty.
+
+\boxnote{A longer run can reveal higher-order correlations only among sectors that fit together. A wider charge supply can bring more sectors into reach, but cannot replace a missing contact.}
+\src{A conserved quantity is given here. Its label spacing has operational meaning because the meter must balance the same quantity. No spatial distance, Euclidean or otherwise, is required.}
+
+\newpage
+\hd{11 \quad A FINITE EXAMPLE}{A smaller meter can see more}
+Give the six sectors charges $0,1,2,3,4,5$. Compare two sign ensembles, one constrained by $z_0 z_5=1$ and one by $z_0 z_5=-1$. Every other nonempty product has zero mean.
+
+A five-level meter with charges $0,1,2,3,4$ cannot bring the two sectors into one total charge, however many contacts are allowed. A two-level meter with charges $0,5$ can do so at $Q=5$ and identify the sign product in one contact. It pays for a larger available charge difference. Simply counting states would miss the distinction.
+
+\sub{How much of a distribution can be identified?}
+With $m$ consecutive charges and $C=\{0,\ldots,B\}$, the number of independent accessible moments, including normalization, is one for $T=0$. For $T\ge1$ it is
+\[
+ 1+m+\sum_{r=1}^{\min(B,m-1)}
+ (m-r)\sum_{j=0}^{\min(r-1,\,2T-2)}\binom{r-1}{j}.
+\]
+A nonsingleton set of span $r$ has $m-r$ possible endpoints and $r-1$ interior positions. The two endpoints use two of the allowed indices. Distinct products are orthogonal as functions of the hidden signs.
+\begin{center}
+\begin{tabular}{crrrr}
+\hline
+Width $B$ & No contact & One & Two & Three\\\hline
+0 & 1 & 7 & 7 & 7\\
+1 & 1 & 12 & 12 & 12\\
+2 & 1 & 16 & 20 & 20\\
+3 & 1 & 19 & 32 & 32\\
+4 & 1 & 21 & 46 & 48\\
+5 & 1 & 22 & 57 & 64\\\hline
+\end{tabular}
+\end{center}
+All 64 product means determine the full six-sign distribution by finite Fourier inversion. This concerns identification across many trials and settings. It does not mean 64 numbers are present in one output bit.
+
+\sub{Where the three-site example fits}
+For a known address the first example has three active blocks of charges $2,3,4$ with signs $\sigma,\sigma\delta,\sigma$. Comparing either outer sign with the central sign reads $\delta$. Idle states add no new signs. With an unknown address the positions of the active blocks are also hidden. Learning and then clearing the address accounts for the additional contacts in that particular reader.
+
+\newpage
+\hd{12 \quad THE COST OF CONTROL}{Building the two routing operations}
+The controls on page 5 appear to address five parts at once. In the pulsed version both admit exact completions built from operations on at most two parts at a time. Use any chosen pair of parts. No additional work register is needed.
+
+\sub{Selecting a transition}
+Allow a real rotation $R(\alpha)$ exchanging one charge unit between two specified local level configurations. Also allow rotations on the neutral bit. Each acts the same way at all other labels. To restrict a rotation to a chosen spectator value, choose a changing site and apply a diagonal sign $Z$ to one of its two participating levels whenever the spectator has the wrong value. This tests just two sites.
+
+Run $R(\alpha/2),Z,R(\alpha/2),Z$ in that order. A match gives $R(\alpha)$ and a mismatch gives identity, since conjugation reverses the rotation. Idle words see the two signs cancel. Iterate on the remaining spectators. A rotation restricted by $k$ spectators uses $3\cdot 2^k-2$ operations, by doubling the previous cost and adding two signs.
+
+\sub{Assembling the schedule}
+Within a fixed total charge, any word can be moved into any other by moving units from positions with surplus to positions with deficit and flipping the tag as needed. Signed right-angle swaps along a path bring one vector next to the other. Rotate there and undo the swaps. This implements a chosen rotation of the two words.
+
+For $S$ and $R^\mathsf T$, the occupied columns are balanced signed pairs. A $\pi/4$ row rotation on each shared pair of rows reduces the occupied columns to signed coordinate vectors. Map the input coordinates to them by signed swaps. An unused direction permits a final sign correction. Undo the row rotations. Transpose for the decoder.
+\begin{center}
+\begin{tabular}{lrrr}
+\hline
+Control & Rotations & Diagonal signs & Total\\\hline
+Encoder & 368 & 662 & 1,030\\
+Decoder & 648 & 1,176 & 1,824\\\hline
+\end{tabular}
+\end{center}
+The exported schedules use rotations by $\pm\pi/32$ and $\pm\pi/16$. These counts are upper bounds. They exclude the three unknown contacts. An upper bound of $\varepsilon$ on each gate's operator-norm error gives final state-vector error at most $2854\varepsilon$ with perfect contacts, by telescoping.
+\src{This compilation is for the pulsed controls. It does not reduce the stationary Hamiltonian to a sum of two-body terms or show that these signs and rotations form spontaneously.}
+
+\newpage
+\hd{13 \quad STATUS AND PROVENANCE}{Where the assumptions enter}
+The programme's \href{https://github.com/thantiklermcirony/bounded-observer/blob/f37e6b11d740dbf4be793412d338a82ace1d63e8/papers/one-law-2026-12-17/formal/InsideKernel/Law.lean\#L257}{exchange law} gives finite matrices from positivity of exchange comparisons. The preceding study, \emph{What one interruption reveals}, used a calibrated marker to specify visible factors and showed that ordinary counts can miss a third participant. This paper asks what a physical meter must carry to expose that dependence.
+
+\sub{What the proof files check}
+\texttt{Routing} checks the actual 108 basis labels, conserved paths, orthogonality of encoder columns and disjoint decoder inputs. \texttt{Gates} and \texttt{Clean} define the real linear maps and compute the returned amplitudes. \texttt{Ground} proves zero energy equivalent to the intended history for the specified sum of squares. \texttt{Answer.one} obtains the endpoint bit ratio, and \texttt{Answer.existsReader} supplies a nonzero example. Complex amplitudes extend by real and imaginary parts.
+
+\texttt{Bounds} proves counting and inequality steps used for the limits. \texttt{Access} and \texttt{Meter} prove the equivalence for real amplitudes in a span of sign products, including the charge-window statement. Deriving those amplitudes from physical protocols, constructing the two-branch controls, the minimum-meter argument, spectral gap and thermal analysis are written proofs with supporting algebra. \texttt{Control} checks the rotation identities and cost. The 65 checked declarations are indexed in the guide.
+
+\sub{The open physical question}
+A design with all hardware inside a fixed Hamiltonian is a compatibility result. The allowed interactions, hidden ensemble, address stability, conserved charge, designed links and low-energy preparation are still inputs. The construction does not select the actual spectrum of matter, explain spontaneous formation of the reader or derive consciousness. The next physical question is whether the reader can arise from an autonomous interaction that also supplies its pair controls.
+
+\sub{Related work}
+{\small
+The query-degree bound builds on \href{https://arxiv.org/abs/quant-ph/9802049}{Beals and colleagues} and the \href{https://arxiv.org/abs/quant-ph/9802045}{parity bound of Farhi and colleagues}. For conserved reference resources see \href{https://arxiv.org/abs/quant-ph/0610030}{Bartlett, Rudolph and Spekkens}. For the decision bound and memory effects see \href{https://arxiv.org/abs/0810.1970}{Barnett and Croke} and \href{https://arxiv.org/abs/0803.3237}{Chiribella, D'Ariano and Perinotti}. The hand uses the history-state method studied by \href{https://arxiv.org/abs/1609.08571}{Bausch and Crosson}. The present results specify the controls, charge constraint and return conditions used here. No priority claim is made.}
+\end{document}

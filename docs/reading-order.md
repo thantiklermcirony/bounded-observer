@@ -1,5 +1,7 @@
 # How far can a bounded observer get?
 
+Start with [R23–R36](../papers/renewal-2026-12-23/README.md) for the route from a reused contact to the clock ranking. [Try R36](../site/records/Inside-Meter/index.html). Then read R35 for what changes when the observer receives a new preparation. For the full derivation start with the original operational assumptions below.
+
 **23 December 2026 · [The memory is part of the experiment](../papers/memory-2026-12-23/README.md)**
 
 [Try reversing the bit](../site/records/Inside-Store/index.html) · [R16 laboratory bound](../papers/memory-2026-12-23/Inside-Protocol/README.md) · [R17 clock paper](../papers/memory-2026-12-23/Inside-Pace/Invisible-swap.pdf) · [R18 detector](../papers/memory-2026-12-23/Inside-Store/README.md). Read R15 first for the dependency shared by R16 and R17. R18 follows R17.

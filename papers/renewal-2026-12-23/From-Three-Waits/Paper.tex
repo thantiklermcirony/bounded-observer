@@ -1,0 +1,369 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=24mm,bottom=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,xcolor,graphicx}
+\usepackage[colorlinks=true,urlcolor=sea]{hyperref}
+\definecolor{ink}{HTML}{132F43}
+\definecolor{sea}{HTML}{006C64}
+\definecolor{rust}{HTML}{AA431A}
+\definecolor{pale}{HTML}{EBF5F1}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\sffamily\bfseries\color{sea}\large #1}\par\nobreak}
+\newcommand{\hd}[2]{{\sffamily\bfseries\color{sea}\small #1}\par\vspace{2pt}{\sffamily\bfseries\fontsize{22}{25}\selectfont #2}\par\vspace{5pt}}
+\newcommand{\boxnote}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-20pt\relax}{\sffamily #1}}\endgroup\par\smallskip}
+\newcommand{\src}[1]{\par\smallskip{\sffamily\small\color{sea}#1}\par}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\pagestyle{empty}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\id}{\mathbb{1}}
+\newcommand{\blank}{\ket{B}\bra{B}}
+\newcommand{\mc}{\mathcal{C}}
+\newcommand{\unit}{\mathrm i}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\Var}{\operatorname{Var}}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\avg}[1]{\left\langle #1\right\rangle}
+\newcommand{\Pp}{\mathbb P}
+\begin{document}
+\color{ink}\raggedbottom\fontsize{11.3}{14.45}\selectfont\setlength{\emergencystretch}{2em}
+\hd{01 \quad THE QUESTION}{What three waits can tell an observer}
+{\sffamily Daniel John Murray \enspace / \enspace Bounded Observer \enspace / \enspace Working paper, 23 December 2026}
+
+Four sites all begin in their middle level. At the next reading, the average number in that level is two. What happened? Perhaps just one pair changed. Perhaps half the groups changed completely and the other half stood still. Even a perfect record of the \emph{mean at every time} can leave those possibilities tied.
+
+\begin{center}\includegraphics[width=\linewidth]{curve.pdf}\end{center}
+
+\sub{Working backwards from the readings}
+We give a finite set of ideal comparisons that determines the entire probability law of a count at every delay from a sharp initial count and total. The setting is a closed quantum system with an unknown fixed Hamiltonian. Terms act on at most two visible sites and may share an arbitrary neutral memory. No graph, swap gate, pulse sequence or spatial metric is specified.
+
+The timing test uses three exponential waiting rates. It needs at most two sampled sites at either end of a wait. Separate tests prepare coherent superpositions of labelled sites. There can be many of those tests. Three waits refers to three distributions of delays, not three experimental shots.
+
+\boxnote{The count law can be unique while the underlying motion remains undetermined. With two sites and the smallest possible hidden memory, every history of the count can agree while a labelled exchange ranges from 0 to 50\%. One more reading resolves its rate in the constructed family.}
+
+\src{Pages 2--7 give the equivalence. Pages 8--11 show what it misses and how to test it. Page 12 bounds the effect of unequal contacts. Page 13 gives the proof boundary. All numerical results are calculations, with no hardware data.}
+
+\newpage
+\hd{02 \quad THE STATEMENT}{A law for the record}
+Let $n\ge2$ visible sites each have three distinguished states $0,1,2$. Each trial uses a fresh group preparation, a hidden system of dimension $d$ in $I_d/d$ independent of the group and the same unknown Hermitian $H$. Set $\hbar=1$. A term of $H$ may act on the hidden system and at most two sites. The protocol has access to the stated lab preparations and to independent exponential timers of rates $1,2,3$ in a common unit. It need not record the durations.
+
+Choose a positive distribution $p_0>p_1>p_2$. Denote the numbers of sites at $0,1,2$ by $z,j,l$. The total label is $k=j+2l$, $M=n(n-1)$, and $J$ denotes the middle-count observable. A sharp preparation lies in one joint $(k,j)$ subspace. Its internal phases and correlations are arbitrary.
+
+\sub{Three requirements on probabilities}
+\textbf{A.} With product input $p^{\otimes n}$ in the labelled basis, the expected surprise $-\log p_i$ of a uniformly sampled site is unchanged after a rate-one wait.
+
+\textbf{B.} On the uniform input the joint timing test of page 4 has positive signal, fitted squared frequency $b>0$ and zero residual.
+
+\textbf{C.} Start with all middle sites except one 0 and one 2. The upward score on page 6 has the same strictly positive value $r$ for every ordered placement and the stated two relative phases of each pair of placements.
+
+\sub{Equivalent conclusion}
+The reference obeys $p_1^2=p_0p_2$. The total $k$ is conserved. There are $\omega>0$ and $0<a\le1$ such that for every sharp input, a single reading after any time $t$ gives
+\[
+ \begin{aligned}
+ s(t)&=a\sin^2(\omega t/2),\\
+ \Pp(J_t=j+2)&=s(t)\,zl/M,\\
+ \Pp(J_t=j-2)&=s(t)\,j(j-1)/M .
+ \end{aligned}
+\]
+All remaining probability stays at $j$. The recovered parameters are
+\[
+ \omega=\sqrt b,\qquad g=(1+b)r/2,\qquad a=4Mg/b.
+\]
+\boxnote{This determines all single-delay count distributions. Composing them as a Markov chain requires additional control of what survives between contacts.}
+
+\newpage
+\hd{03 \quad THE FIRST READING}{How an additive quantity enters}
+A word $x$ specifies every visible label. Let $P_x=\prod_i p_{x_i}$. The transition probabilities $T_{yx}$ after the first random wait, for basis preparations and readout, have every row and column sum one. The column property is normalization. The row property follows because the uniform input on the entire apparatus stays uniform.
+
+Multiply the measured change of surprise per site by $n$. It equals
+\[
+ \begin{aligned}
+ \sum_{xy} T_{yx}P_x \log(P_x/P_y)
+ &=\sum_{xy}T_{yx}\big[P_y-P_x-P_x\log(P_y/P_x)\big]\\
+ &\ge0 .
+ \end{aligned}
+\]
+Each bracket is nonnegative by $\log u\le u-1$, with equality only at $u=1$. Zero observed change implies $P_y=P_x$ on every allowed transition. The converse follows term by term.
+
+\sub{From an average to the generator}
+For $P_x\ne P_y$ the mean transition is zero. Its integrand is a sum of squared amplitudes over hidden input and output indices, with strictly positive input weights. Continuity and the full support of the wait force each amplitude to vanish at every time. Its derivative at zero gives the corresponding matrix element of $H$. Thus $H$ conserves the sum of the local surprise scores $c_i=-\log p_i$.
+
+One site cannot change label by itself. On two sites the six unordered sums are
+\[
+ 2c_0,\quad c_0+c_1,\quad c_0+c_2,\quad 2c_1,\quad c_1+c_2,\quad 2c_2.
+\]
+By strict order, the only possible equality between distinct pairs is $c_0+c_2=2c_1$. If there is no such equality, $J$ commutes with $H$, contradicting B. Hence $p_1^2=p_0p_2$ and $c_i=c_0+i(c_1-c_0)$. The label sum $k$ is conserved. Two distinct levels permit exchanges of place but no change of their counts. Three is the minimum for a changing occupation under these conditions.
+
+\sub{What neutrality rules out}
+A hidden binary system prepared with exactly the same biased distribution as a binary site can swap states with it. The product is unchanged, yet a labelled input can change its visible population. Here the hidden system supplies a bias. The row-sum argument can fail.
+\src{The measured score is defined by preparation probabilities. Identifying it with physical energy, choosing its orientation and setting an energy scale need further input.}
+
+\newpage
+\hd{04 \quad THE CLOCK}{Three waiting rates select one line}
+Start with the maximally mixed group and hidden system. Write $\langle\cdot\rangle$ for normalized trace and $A(t)=e^{\ii Ht}Ae^{-\ii Ht}$. For a wait with exponential density $r e^{-rt}$ form
+\[
+ D_r=\sum_{A=J,J^2}\left(\langle A^2\rangle-
+             \EE_r\langle A(t)A\rangle\right),\qquad r=1,2,3 .
+\]
+The reference terms are known from the uniform distribution. For $J^2$, sample two sites independently with replacement. Multiply their middle indicators by $n^2$. The conditional mean at fixed word is $j^2$. A repeated index uses one indicator twice. Use independent draws at the two ends. A single site times $n$ supplies $J$. The initial identity state makes the projective two-time averages equal to the trace correlations.
+
+\sub{Calculate the residual}
+In an eigenbasis of $H$ let $x_{uv}=(E_u-E_v)^2$ and $w_{uv}=(|J_{uv}|^2+|(J^2)_{uv}|^2)/(d\,3^n)$. A cosine averaged over the timer gives $r^2/(x+r^2)$. Thus
+\[
+ D_r=\sum_{uv} w_{uv}\frac{x_{uv}}{x_{uv}+r^2},\qquad
+ b=\frac{4D_2-D_1}{D_1-D_2}.
+\]
+Require $D_1>D_2$. For any trial $b$, putting the three terms over a common denominator gives
+\[
+ \begin{aligned}
+ L_b &= \frac{(b+1)^2}{24}D_1-\frac{(b+4)^2}{15}D_2+\frac{(b+9)^2}{40}D_3\\
+ &=\sum_{uv}w_{uv}\frac{x_{uv}(x_{uv}-b)^2}
+ {(x_{uv}+1)(x_{uv}+4)(x_{uv}+9)} .
+ \end{aligned}
+\]
+\boxnote{Exactly zero means that every visible gap of $J$ or $J^2$ is zero or has magnitude $\sqrt b$. For one nonzero frequency the fitted $b$ follows from the first two rates. No upper bound on the spectrum is used.}
+
+If the rational factor is at least $c>0$ on a set, the total measured weight there is at most $L_b/c$. A fitted zero within noisy error bars cannot establish an exact spectral line. Nearly static or very weak components may escape a finite experiment.
+\src{ThreeWaits.lean checks the identity, exact criterion, frequency recovery and weighted bound. A visible gap is a transition of these observables, not every energy gap of the apparatus.}
+
+\newpage
+\hd{05 \quad THE MISSING STEP}{Why two moments can be enough}
+Two moments usually leave infinitely many possibilities for a probability law on a large enough set. Here timing and the structure of a single action of $H$ supply the missing restriction.
+
+\sub{A nonnegative witness for skipping a count}
+On the uniform input let $X$ be the initial count and $Y$ the count at a fixed time $t$. Write $D=Y-X$. Conservation of $k$ implies $D$ is even. Therefore
+\[
+ F(t)=\EE[D^4-4D^2]\ge0,
+\]
+with equality precisely when $D\in\{-2,0,2\}$ with certainty. This auxiliary calculation uses the full count. The observer does not have to measure its fourth power.
+
+The polynomial inside the expectation expands as follows.
+\[
+ (Y^4-4Y^2)+(X^4-4X^2)-4XY^3-4X^3Y+6X^2Y^2+8XY.
+\]
+The first two expectations are constant by uniformity. In every cross term at least one factor is $J$ or $J^2$. Since the expectation of $X^iY^j$ is $\langle J^j(t)J^i\rangle$, each spectral coefficient contains a matrix element of that lower power. Page 4 restricts every such frequency to $0,\pm\omega$. Cyclicity of trace and symmetry in $X,Y$ make $F$ even. With $F(0)=0$, it is a multiple of $1-\cos\omega t$.
+
+\sub{A local fact with an all-time consequence}
+A jump by four or more has zero amplitude at order zero and at first order in $t$, since a term of $H$ can change at most two labels. Its probability is $O(t^4)$. The smaller even jumps make no contribution to $F$. Hence $F''(0)=0$. This forces the multiple above to vanish identically.
+
+The uniform start assigns positive weight to every basis word and hidden state. The zero sum of nonnegative probabilities kills every forbidden transition amplitude. By linearity this holds for coherent inputs as well.
+
+\boxnote{The count cannot skip a neighbour at any delay in a single uninterrupted run. Intervening measurements or resets can change the conclusion.}
+\src{If a three-site or larger interaction is admitted, both the resonance argument and the small-time step need review. The derivation concerns a fixed generator throughout a trial.}
+
+\newpage
+\hd{06 \quad WHICH SITES MEET?}{Reading the interaction from a defect}
+Write $e=(i,j')$ for an ordered pair of different sites and let $L_e=\ket{11}\bra{02}$ on that pair, with identity elsewhere. By the resonance result and the limit of two visible sites per term,
+\[
+ H=H_0+C+C^\dagger,\qquad [H_0,J]=0,\qquad
+ C=\sum_e L_e\otimes B_e .
+\]
+All spectators are untouched in a count-changing matrix element. An absent contact means $B_e=0$. The $B_e$ need not commute. Define the positive matrix
+\[
+ G_{ef}=\tr_d(B_e^\dagger B_f),\qquad \tr_d=\Tr/d.
+\]
+
+\sub{How to separate an increase from a decrease}
+For sharp initial $j$, write $m(t)=\EE D$, $v(t)=\EE D^2$, with $D=J_t-j$ in the output data. By page 5
+\[
+ p_+(t)=(v(t)+2m(t))/8,\qquad p_-(t)=(v(t)-2m(t))/8 .
+\]
+Only the first two output moments are needed. Both changes vanish at zero. Their first derivatives vanish since the input commutes with $J$. The one-frequency condition now fixes each probability from its quadratic coefficient. Write
+\[
+ p_\pm(t)=u(t)A_\pm,\qquad
+ u(t)=2(1-\cos\omega t)/b,\qquad
+ A_+=\avg{C^\dagger C}_{\rm in},\quad A_-=\avg{CC^\dagger}_{\rm in}.
+\]
+Indeed $u(t)=t^2+O(t^4)$ and the first-order amplitudes to the two neighbours are $-\ii tC$ and $-\ii tC^\dagger$. The input expectation includes the fresh hidden state.
+
+\sub{Measure one matrix}
+Let $\ket{e}$ have 0 and 2 at the ordered pair and 1 everywhere else. For $\psi=\sum_e v_e\ket e$ the only upward word is all middle. Thus $A_+=v^\dagger Gv$. The \emph{upward score} in C is the rate-one mean of $(D^2+2D)/8$. The timer averages $u$ to $2/(1+b)$.
+
+Test each $\ket e$, and $(\ket e+\ket f)/\sqrt2$, $(\ket e+\ii\ket f)/\sqrt2$ for each unordered pair of distinct placements. Their $M^2$ scores recover every entry of $G$. Equal positive scores $r$ mean $G=gI$ with $g=(1+b)r/2$.
+\src{This requires coherent preparation on labelled sites. For 61 sites there are 13,395,600 settings before repetitions. The bound on readout size does not bound preparation cost.}
+
+\newpage
+\hd{07 \quad THE PROOF}{What the record forces}
+For any visible input $\rho$ in one $(k,j)$ subspace the two strengths are
+\[
+ \begin{aligned}
+ A_+&=\sum_{ef} G_{ef}\Tr(\rho L_e^\dagger L_f),\\
+ A_-&=\sum_{ef} G_{fe}\Tr(\rho L_e L_f^\dagger).
+ \end{aligned}
+\]
+The transpose comes from cycling the normalized hidden trace. These expressions also work for unequal scores. With $G=gI$ only the diagonal terms survive. Every word has $zl$ ordered $02$ pairs and $j(j-1)$ ordered $11$ pairs, so the strengths are $gzl$ and $gj(j-1)$ for \emph{every} input in the subspace. Inserting page 6 gives page 2. From the all-middle input at $t=\pi/\omega$, the chance of a decrease is $4Mg/b$. This proves the upper bound on $a$.
+
+\sub{Why the three tests are necessary as well}
+Conversely, suppose the full conclusion on page 2 holds. Additivity of surprise and conservation give A. On the uniform input, for either observable $A=J,J^2$, the change in its autocorrelation is half the mean squared difference of its readings. The proposed transition law makes this a constant times $\sin^2(\omega t/2)$. It is strictly nonzero at the peak because the all-middle word has positive weight and $a>0$. The three averages therefore give B with $b=\omega^2$. The upward probability in the defect subspace is always $s(t)/M$, which gives C. This proves both directions.
+
+\sub{How much must the hidden system carry?}
+The $M$ matrices $B_e$ are nonzero orthogonal vectors in a space of complex dimension $d^2$. Hence $d^2\ge n(n-1)$, or $d\ge n$. Each nonzero $B_e$ is a direct conversion between the labelled sites at the order of a single term of $H$. A sparse network with any missing conversion fails C. Dense physical connectivity has not been assumed. Requiring the same prediction for all placements forces it at this resolution.
+
+\boxnote{Even without equal scores, A and B let a calibrated observer recover the contact strengths and their interference from $G$. For a basis word, the diagonal of $G$ alone suffices. One cannot infer spatial distances from those strengths without another physical law.}
+\src{The lower bound is attained at two sites on page 9. We do not assert optimal hidden dimension at every size.}
+
+\newpage
+\hd{08 \quad CONNECTIONS}{From one contact to a population}
+\sub{Recovering the earlier model}
+At fixed $k$ put $q=n-k=z-l$. Then $zl=((n-j)^2-q^2)/4$. At peak transfer with $a=1$ the resulting count rule is exactly the one used in
+\href{https://github.com/thantiklermcirony/bounded-observer/blob/f37e6b11d740dbf4be793412d338a82ace1d63e8/papers/memory-2026-12-23/Inside-Delay/Room.md}{R20}. At lower transfer the count kernel is its mixture with the identity. The derivation here does not posit a uniform pair draw or the earlier exchange gate.
+
+To iterate, restore the hidden system independently and remove coherence between counts before each contact, for instance by measuring the count. At constant $0<s<1$ adjacent feasible counts communicate and holding is possible. The stationary weight of $j$ is proportional to
+\[
+ \frac{n!}{z!\,j!\,l!}.
+\]
+Multiplying by the upward probability gives the weight at $j+2$ times its downward probability. The single feasible count case is constant. In a mixture of totals the original weights of $k$ are preserved.
+
+\sub{Where the observer's compression enters}
+Let $m=\EE(q/n)$, $V=\Var(q/n)$ across groups. The R20 bound for $n\ge8$ on the stationary pooled middle fraction $\bar x$ is
+\[
+ V/4-2/n\le(\sqrt{4-3m^2}-1)/3-\bar x\le2V+2/n .
+\]
+The framework thus connects the measured timer, the graph of possible conversions and a quantitative loss when group identity is discarded. The stationary conclusion uses the renewal step. A single isolated apparatus can simply oscillate.
+
+\sub{Physical existence}
+For each of the $M$ ordered pairs give a hidden classical label of equal weight, realized by orthogonal subspaces of a maximally mixed memory. In label $e$ take $H=L_e+L_e^\dagger$. Every block is a two-word rotation for fixed spectators with the appropriate pair labels. From a sharp input the changed word is unique for each active source word in that block. Summing the probabilities gives page 2 with $a=1$, $\omega=2$. This exhibits one possible realization.
+
+\sub{What fails without the initial conditions}
+Take two sites. The inputs $(\ket{11}\pm\ii\ket{02})/\sqrt2$ have identical initial label probabilities and total two. Their count is not sharp. At $t=\pi/4$ their probabilities of $11$ are $5/8$ and $1/8$. In another control start at $02$ and run two peak contacts with a count measurement in between. Reusing the same label gives zero chance of ending at $11$. Refreshing it gives $1/4$.
+
+\boxnote{The measurements can force an effective uniform rule. The device need not literally draw a random pair. The next page varies its motion while preserving every count reading.}
+
+\newpage
+\hd{09 \quad THE AMBIGUITY}{A motion invisible to every count}
+Use two sites and one hidden bit initially $I/2$. Denote the visible words $a=11$, $u=02$, $v=20$. Append the bit after a comma. Write $X_{xy}=\ket x\bra y+\ket y\bra x$. With unit contact strength define
+\[
+ H_* = X_{(a,0),(u,0)}+X_{(a,1),(v,1)},\qquad
+ D_* = X_{(u,1),(v,0)},\qquad H_\gamma=H_*+\gamma D_* .
+\]
+Other states are stationary. The first two swaps occupy disjoint subspaces. The third acts on the two unused states. Therefore $H_*D_*=D_*H_*=0$ and $[D_*,J]=[D_*,K]=0$, where $K$ is the total label.
+
+\sub{A complete tie, even with repetition}
+For any function $F$ of $J,K$, its Heisenberg evolution is identical as an operator for every $\gamma$. Commute the hidden rotation through $F$ and cancel it. Products of the evolved projectors are then identical. This includes any sequence of projective count readings with classical feedback on the next waiting time, without a reset. It excludes site-specific operations and a coherent control comparing different durations of the whole device.
+
+For $\gamma=0$ this is the directed construction of page 8. Thus every member passes the three tests. Each uses $d=2$, the lower bound. Demanding the least possible hidden dimension still leaves a continuous family.
+
+\sub{One extra question}
+Prepare $02$. Ask specifically for $20$ after delay $t$. Only the initially hidden label 1 can make this transition. Hence
+\[
+ \Pp(20\mid02,t)=\tfrac12\sin^2(\gamma t).
+\]
+At the first count peak $t=\pi/2$ this covers $[0,1/2]$. The upper end is sharp among all devices with this count law because the outcome $11$ already takes half the probability. For a timer of rate $\lambda$, the observed probability $p$ gives
+\[
+ p=\frac{\gamma^2}{\lambda^2+4\gamma^2},
+ \qquad |\gamma|=\lambda\sqrt{\frac{p}{1-4p}} .
+\]
+\boxnote{One type of additional measurement identifies the magnitude in this family. It loses the sign. As $p$ approaches $1/4$, finite precision makes a high rate difficult to estimate.}
+
+\newpage
+\hd{10 \quad ATTEMPTS TO BREAK IT}{Which tests actually matter?}
+All examples on this page are calculations. The contact scale is one. A hidden classical choice is implemented by equal-weight blocks in a fixed Hamiltonian.
+
+\sub{Drop the second power of the count}
+Use four sites. With probability half the block is idle. Otherwise choose a uniform perfect matching, choose each edge orientation independently and run both directed contacts at once. The two active terms commute. Every ordered pair is active with probability $1/12$, exactly as in the one-contact device. The mean of $J$ agrees for every delay and sharp input. Disjoint pairs contribute additively. Yet at $t=\pi/2$ the all-middle input gives $J=0,4$ with equal probability. The one-contact device gives $J=2$ with certainty. The residual using only $J$ is zero. Including $J^2$ detects the extra frequency.
+
+\sub{Drop the coherent preparations}
+Choose an unordered pair uniformly and couple $11$ to $(02+20)/\sqrt2$ with unit strength. Each separate defect word gives the required upward score. The plus superposition on a reversed pair doubles it. The relative minus sign gives zero. Mixing the plus and minus contacts equally in the hidden control restores the score on every input. It gives another realization of the count law, with endpoint exchange probability $1/4$ for two sites at the peak.
+
+\sub{Computed controls at four sites}
+{\small\renewcommand{\arraystretch}{1.3}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\textbf{Generator} & \textbf{Fitted $b$} & \textbf{Joint $L_b$} & \textbf{Upward scores}\\
+\hline
+One directed contact &4&0&$1/30$\\
+Two signs equally mixed &4&0&$1/30$\\
+Plus sign only &4&0&$1/30$ to $1/15$\\
+Directed ring &4&0&$0$ to $1/20$\\
+Two simultaneous or idle &4.095761&0.013377&not used\\
+Two strengths equally mixed &3.741935&0.092263&not used\\
+\end{tabular*}\par}
+The scores shown use exactly the basis, plus and quarter-turn preparations. The two strengths are $\sqrt{1/2}$ and $\sqrt{3/2}$. A fitted $b$ has the single-frequency interpretation only after the residual passes.
+
+\src{A further check uses noncommuting hidden matrices $B_{ij}=\sqrt n\ket i\bra j$. Their Gram matrix is the identity. The timing test still fails on the four-site central sector. Matching initial rates alone does not give the full law.}
+
+\newpage
+\hd{11 \quad A PROSPECTIVE TEST}{Can a passive reading explain the change?}
+Suppose a count has a joint history independent of when it is read and the history is stationary. Let $p(t)$ be its probability of changing between two readings separated by $t$. If the endpoints differ, at least one of the two half-intervals must have different endpoints. Stationarity and the union bound give $p(2t)\le2p(t)$. There is no Markov assumption.
+
+For a rate-$\lambda$ exponential wait, write $p_\lambda$ for the average. Doubling a rate-$2\lambda$ wait gives a rate-$\lambda$ wait. Thus $p_\lambda\le2p_{2\lambda}$. Exact dilation of the two wait distributions suffices for this inequality.
+
+\sub{A count comparison with no fitted rate in the decision}
+Take the two-site example and prepare each of $02,11,20$ equally often in probability, with the neutral hidden bit. The resulting state is stationary on the total-two sector. The count changes with probability $(2/3)\sin^2 t$. In the stated units
+\[
+ p_4=1/15,\qquad p_8=1/51,\qquad p_4-2p_8=7/255>0.
+\]
+This is a temporal correlation test of the Leggett--Garg type. An invasive classical apparatus or a timing bias can also violate the inequality. The comparison cannot distinguish this framework from standard quantum theory.
+
+\sub{A fixed rule for a future experiment}
+On each independent trial choose the slower timer with probability $1/3$ and the faster one otherwise. Keep just the trials with a changed count. Under the passive stationary model the conditional slow fraction is at most $1/2$. The calculated contact gives $17/27$. Use the first 512 changes. Report inconclusive if there are fewer in 18,000 attempts. Reject the passive model at 290 or more slow changes. The ideal probability of any change is $3/85$ in the contact model.
+
+{\small\renewcommand{\arraystretch}{1.25}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\textbf{Assumptions} & \textbf{False rejection} & \textbf{Miss} & \textbf{Inconclusive, contact}\\
+\hline
+Ideal probabilities &0.001515&0.001436&$1.21\times10^{-7}$\\
+Up to 2\% relative error &0.005991&0.005566&$1.55\times10^{-6}$\\
+\end{tabular*}\par}
+The first two columns are conditional binomial tails, rounded. The second row uses worst directions of fixed relative errors in the two event probabilities. An absolute error of two percentage points is different. At a common symmetric misclassification probability $e$ for the change event, the predicted gap vanishes at $e=7/269$.
+
+\src{Design only. Validate preparation, independence, timer scaling and readout back-action separately. A real test needs uncertainty estimates and a preregistered analysis.}
+
+
+\newpage
+\hd{12 \quad IMPERFECT AGREEMENT}{What disagreement measures}
+Keep A and B exact. Drop C. In the defect basis let $Y=2G/(1+b)$, with diagonal scores $r_i=Y_{ii}$ and mean $\bar r>0$. For two distinct placements define $s_{ij}(\alpha)$ as the upward score for $(\ket i+\alpha\ket j)/\sqrt2$. Use the following uniform random settings.
+\[
+ \begin{aligned}
+ V_0&=\tfrac12\EE_{i,j}(r_i-r_j)^2,\qquad i,j\text{ independent},\\
+ V_1&=\tfrac14\EE_{i\ne j,\alpha}[s_{ij}(\alpha)-s_{ij}(-\alpha)]^2,
+          \qquad \alpha\in\{1,\ii\},\\
+ V&=V_0+2(M-1)V_1=\frac1M\|Y-\bar r I\|_F^2.
+ \end{aligned}
+\]
+Here the second draw uses a uniform ordered distinct pair and an independent fair phase. Reversal isolates twice one real or imaginary component. Its mean squared half-difference is $\sum_{i\ne j}|Y_{ij}|^2/[2M(M-1)]$, proving the identity. A squared difference of expectations can be estimated by multiplying two independent repeats of the difference at the same setting. This avoids counting ordinary within-setting scatter as disagreement.
+
+\sub{How many contacts and hidden degrees of freedom?}
+Let $m$ be the number of nonzero directed conversions. Apply Cauchy--Schwarz first to the nonzero diagonal entries and then to the nonzero eigenvalues of $Y$. Both lists sum to $M\bar r$. Their squared sums are $M(\bar r^2+V_0)$ and $M(\bar r^2+V)$. Thus
+\[
+ \boxed{\quad m\ge\frac{M\bar r^2}{\bar r^2+V_0},\qquad
+ d^2\ge\operatorname{rank}G\ge\frac{M\bar r^2}{\bar r^2+V}.\quad}
+\]
+The four-site ring gives eight active directions by this test. The plus-only model gives twelve directions but an effective rank of six. The two-sign model gives twelve for both.
+
+\sub{A bound on the whole count prediction}
+Set $\bar g=(1+b)\bar r/2$. Since the eigenvalue deviations sum to zero, their maximum magnitude is at most $\sqrt{(M-1)V}$ by Cauchy--Schwarz on the others. Both overlap matrices on page 7 are positive Gram matrices of traces $zl$ and $j(j-1)$. Thus total variation from the page 2 law using $\bar g$ is at most
+\[
+ \min\{1,\ u(t)\,M(1+b)\sqrt{(M-1)V}/2\}.
+\]
+This uses $zl+j(j-1)\le M$. The peak probability on the all-middle input still ensures $4M\bar g/b\le1$. Sampling uncertainty in these population quantities needs separate bounds.
+
+\newpage
+\hd{13 \quad THE LIMIT OF THE CLAIM}{What can be checked}
+\sub{A general test for an invisible perturbation}
+In a common representation let $A(X)=\ii[H,X]$, $D(X)=\ii[H'-H,X]$. Under the spectral condition $A^3 J=-bAJ$. The two generators give the same $J(t)$ as operators at every time exactly when
+\[
+ D J=0,\qquad D(AJ)=0,\qquad D(A^2J)=0.
+\]
+Indeed the span of $J,AJ,A^2J$ is invariant under $A$ and the two generators agree on it. The converse follows from the first three derivatives. Equality as operators is stronger than equality of averages with one particular hidden state. This explains the construction on page 9.
+
+\sub{Formal and numerical scope}
+The package has 37 new Lean declarations and seven reused from the
+\href{https://github.com/thantiklermcirony/bounded-observer/tree/f37e6b11d740dbf4be793412d338a82ace1d63e8/papers/memory-2026-12-23/Inside-Absorption}{R22 apparatus}.
+\texttt{OneContact.one} combines the spectral residual, the fourth-moment restriction, the two probe phases, path strengths and a prediction for every function of the count. It takes the finite spectral expansions, their support and initial derivatives, and the diagonal path counts as inputs. The operator analysis deriving these inputs, the use of the exponential timers and the construction of physical examples are written arguments. The theorem does not formalize all of quantum mechanics.
+
+The checks compare complete count effects within every sharp sector for two, three and four sites at four delays. They also compare evolved projectors for the hidden family, calculate six four-site controls, test 975 rational identities and compute the decision tails. Agreement with simulations of the same equations is internal verification.
+
+\sub{Related work}
+{\small
+The score argument uses the ordering underlying \href{https://arxiv.org/abs/1412.5485}{passivity}. For random energy-preserving collisions see \href{https://arxiv.org/abs/1804.10280}{Carlen, Carvalho and Loss on the quantum Kac model}. For the distinction between a contact and repeated contacts see the \href{https://doi.org/10.1016/j.physrep.2022.01.001}{review of quantum collision models}. On temporal inequalities and invasive measurements see \href{https://arxiv.org/abs/1304.5133}{Emary, Lambert and Nori}. The present argument concerns identification from restricted records in a specific finite family. No priority claim is made.\par}
+
+\boxnote{The result narrows what an internal observer can infer about dynamics. The tensor factors, quantum evolution, neutral memory and available clocks still enter as physical assumptions. A derivation of those resources or of spacetime and matter from a common microscopic law remains open.}
+\end{document}

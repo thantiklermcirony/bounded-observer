@@ -1,0 +1,181 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>How long can one bit remember? · The Bounded Observer</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}
+:root{--sea:#00695d;--rust:#a64416;--ink:#122d43;--line:#c4d5d0;--paper:#faf9f5}
+body{margin:auto;max-width:1020px;padding:28px clamp(16px,4vw,42px) 56px;font:16px/1.5 system-ui;color:var(--ink);background:var(--paper)}
+header,nav,.row,.pick{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:28px}
+small,header{font:700 .75rem/1.5 system-ui;letter-spacing:.08em;color:var(--sea)}
+header nav{letter-spacing:0;font-size:.86rem;font-weight:500;gap:18px}
+a{color:var(--sea);text-underline-offset:4px}
+h1,h2{font:normal clamp(2rem,4.4vw,3.1rem)/1.06 Georgia,serif;margin:8px 0 14px;letter-spacing:-.03em}
+h2{font-size:1.9rem}
+p{margin:10px 0 14px}
+.lead{font-size:1.12rem;max-width:820px}
+section{border-top:1px solid var(--line);margin-top:28px;padding-top:22px}
+button,select{background:#fff;color:var(--ink);border-radius:7px;border:1px solid var(--line);font:600 1rem/1.3 system-ui;padding:10px 16px;cursor:pointer}
+button[aria-pressed=true]{color:white;background:var(--sea);border-color:var(--sea)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--rust);outline-offset:2px}
+button:hover{box-shadow:inset 0 -3px 0 #a4c6bb}
+.pick{justify-content:flex-start;gap:6px}
+.panel{margin:18px 0 12px;background:white;border:1px solid var(--line);border-radius:12px;padding:clamp(14px,2vw,24px)}
+.big{font-size:1.2rem;font-weight:600}
+.val{font-variant-numeric:tabular-nums;font-weight:650}
+.track{height:14px;background:#e6edeb;border-radius:4px;overflow:hidden;margin:6px 0 16px}
+.track span{display:block;background:var(--sea);height:100%}
+.track .rust{background:var(--rust)}
+.rust{color:var(--rust)}
+strong{font-weight:650}
+#explanation{background:#eaf4f0;padding:14px 15px;border-radius:6px;margin-bottom:0}
+.muted{color:#435b69;font-size:.92rem}
+.grid{display:grid;gap:24px;grid-template-columns:1fr 1fr}
+input{width:100%;accent-color:var(--sea)}
+#summary{font:normal 2rem/1.15 Georgia,serif}
+.numeral{font-size:1.4rem;line-height:1.2}
+footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line)}
+#scores{border-top:1px solid var(--line);padding-top:16px;margin-top:18px}
+select{max-width:100%}
+@media(max-width:680px){.grid{grid-template-columns:1fr;gap:0}button{padding:10px 14px}.row{gap:6px}.val{font-size:.95rem}section{margin-top:20px}}
+output{font-weight:650;font-variant-numeric:tabular-nums}.metric{font:normal 2.2rem Georgia;color:var(--sea)}
+.triple{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px} .navy{color:var(--ink)}
+.green{color:var(--sea)}
+svg{display:block;width:100%;overflow:visible;margin:10px 0 0}button{font-size:.95rem} table{border-collapse:collapse;width:100%;text-align:right}td,th{padding:.4em .2em;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+@media(max-width:640px){.triple{grid-template-columns:1fr 1fr}.metric{font-size:1.8rem} .triple>div:last-child{grid-column:1/-1} .triple{margin-top:18px}table{font-size:.88rem}}
+</style><meta name="description" content="Compare a transient answer with one that remains available.">
+<!-- discovery:start -->
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/records/Inside-Hold/">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/records/Inside-Hold/">
+<meta property="og:title" content="How long can one bit remember? · The Bounded Observer">
+<meta property="og:description" content="Compare a transient answer with one that remains available.">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How long can one bit remember? · The Bounded Observer">
+<meta name="twitter:description" content="Compare a transient answer with one that remains available.">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta name="twitter:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-Hold/",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-Hold/",
+ "name": "How long can one bit remember? · The Bounded Observer",
+ "description": "Compare a transient answer with one that remains available.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ },
+ "dateModified": "2026-12-22"
+}
+</script>
+<!-- discovery:end -->
+</head><body>
+<header>THE BOUNDED OBSERVER &nbsp; / &nbsp; 23 DEC 2026<nav><a href="../../records.html#R28">All studies</a><a href="Inside-hold.pdf">Paper</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/renewal-2026-12-23/Inside-Hold/Checks.md">Proof guide</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/renewal-2026-12-23/Inside-Hold/README.md">Overview</a></nav></header>
+<main><small>01 &nbsp; / &nbsp; A RECORD IN TIME</small>
+<h1>How long can one bit remember?</h1>
+<p class="lead">Every spin starts individually random. A shared sign is hidden in how the two spins in each pair relate. Watch a scrambled memory bit pick up that sign. Change its frequency and the same chain can fail.</p>
+<div class="panel">
+<div class="row"><strong>Number of source pairs</strong><div class="pick" role="group" aria-label="Pairs"><button data-n="1">1</button><button data-n="3">3</button><button data-n="7" aria-pressed="true">7</button><button data-n="15">15</button></div></div>
+<div class="row" style="margin-top:14px"><span class="green val">Matched frequency 1</span><span class="rust val">Detuned frequency 1.3</span></div>
+<svg viewBox="0 0 660 254" aria-label="Probability of reading the sign correctly over 200 model time units" role="img">
+<rect id="zone" x="237.6" y="19" width="236.8" height="196" fill="#d9ebe5"/>
+<path d="M60 19H652M60 102H652M60 185H652" fill="none" stroke="#c4d5d0"/>
+<g fill="#435b69" font-size="16"><text x="0" y="24">100%</text><text x="8" y="107">75%</text><text x="8" y="190">50%</text>
+<g text-anchor="middle"><text x="60" y="240">0</text><text x="237.6" y="240">60</text><text x="356" y="240">100</text><text x="474.4" y="240">140</text><text x="640" y="240">200</text></g></g>
+<path id="m" stroke="#00695d" stroke-width="3" fill="none"/><path id="d" stroke="#a64416" stroke-width="2.8" fill="none"/>
+<path id="cursor" stroke="#122d43" stroke-dasharray="4 4" fill="none"/>
+<circle id="p" r="6" fill="#00695d" stroke="white" stroke-width="2"/><circle id="q" r="6" fill="#a64416" stroke="white" stroke-width="2"/></svg>
+<label class="row" for="time">Read time in model units <output id="t"></output></label><input id="time" type="range" value="100" min="0" max="200" step="0.1">
+<div class="grid"><div><strong>Matched · one read</strong><div class="metric" id="matched"></div></div><div><strong>Detuned · one read</strong><div class="metric" style="color:var(--rust)" id="detuned"></div></div></div>
+<p id="explanation" class="muted"></p>
+<label class="row" for="c">Initial order within each pair <output id="strength"></output></label><input id="c" type="range" value="100" min="0" max="100">
+<div class="row"><button id="reset">Restore certified example</button><span class="muted">Pair exchange 1 · link 0.1</span></div></div>
+<p class="muted">The curves come from the chain’s frequency modes. Every point is a separate one-read experiment. Each pair has exactly one unit of charge. Each site on its own is fair, even at full order.</p>
+<section><small>02 &nbsp; / &nbsp; A RANDOM WAIT</small><h2>What if you miss the peak?</h2><p>Read the bit once at a time chosen uniformly over a very long run. The values below are the limiting mean probabilities for the settings above.</p>
+<div class="triple"><div>Matched<div class="metric" id="avg"></div></div><div>Detuned<div class="metric" style="color:var(--rust)" id="bad"></div></div><div>Only one pair, matched<div class="metric navy" id="alone"></div></div></div>
+<p id="limits" class="muted"></p>
+<div class="panel"><strong>Best possible mean under perfect source order</strong>
+<p class="muted">These ceilings use the same number of ordered pairs. The first allows varying positive fields and links along this chain. The second allows any fixed Hamiltonian in the stated charge sector and scrambled auxiliary storage. The hidden sign is in the source.</p>
+<div class="row">Chain family <output id="cp"></output></div><div class="track"><span id="chain"></span></div>
+<div class="row">Unrestricted family <output id="ap"></output></div><div class="track"><span id="all" style="background:#254e68"></span></div>
+<p class="muted">The blue ceiling may require a complicated interaction. Time required to approach either ceiling is a separate cost. <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/renewal-2026-12-23/Inside-Hold/price.txt">See the calculation</a>.</p>
+</div></section>
+<section><small>03 &nbsp; / &nbsp; READING CHANGES THE SYSTEM</small><h2>What if you ask again?</h2>
+<p>These fixed results use seven perfectly aligned pairs and a matched memory. Each row adds another reading of the same specimen without a reset.</p>
+<table><thead><tr><th>Time</th><th>One fresh read</th><th>All correct so far</th></tr></thead>
+<tbody><tr><td>60</td><td>99.3288%</td><td>99.3288%</td></tr><tr><td>80</td><td>99.5847%</td><td>98.4669%</td></tr><tr><td>100</td><td>99.9501%</td><td>98.1095%</td></tr><tr><td>120</td><td>99.6510%</td><td>97.9140%</td></tr><tr><td>140</td><td>99.3585%</td><td>97.4944%</td></tr></tbody></table>
+<p class="muted">Success on a fresh specimen and success on every read are different events. The second calculation follows the surviving quantum state between interventions. <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/renewal-2026-12-23/Inside-Hold/clock.txt">Repeated readings</a></p>
+</section></main>
+<footer><small>LOCAL RESEARCH EDITION &nbsp; / &nbsp; CALCULATED RESULTS</small><p>The interaction and starting correlations were chosen. The example has no laboratory data. The programme’s derivation of the physical laws remains open.</p><nav><a href="Inside-hold.pdf">15-page paper</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/renewal-2026-12-23/Inside-Hold/Hold.lean">Lean equations</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/renewal-2026-12-23/Inside-Hold/exact.txt">Interval certificate</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/renewal-2026-12-23/Inside-Hold/hold.txt">Full-spin checks</a></nav></footer>
+<script>
+const $=s=>document.getElementById(s),val=(id,z)=>$(id).textContent=z,fmt=p=>(100*p).toFixed(4)+'%'
+const rows=(n,f)=>Array.from({length:n},(_,j)=>f(j))
+function model(N,h){
+ const m=N+1,v=.1,g=rows(m,i=>i?1:h)
+ const U=rows(m,i=>rows(m,j=>+(i===j)))
+ const A=rows(m,i=>rows(m,j=>i===j?g[i]**2+(i?v*v:0):Math.abs(i-j)===1?-v*g[Math.min(i,j)]:0))
+ for(let sweep=0;sweep<60;sweep++){
+ let err=0
+ for(let p=0;p<m-1;p++)for(let q=p+1;q<m;q++){
+ const u=A[p][q];err=Math.max(err,Math.abs(u));if(Math.abs(u)<1e-16)continue
+ const th=.5*Math.atan2(2*u,A[q][q]-A[p][p]),c=Math.cos(th),s=Math.sin(th)
+ function rot(a){const x=a[p],y=a[q];a[p]=x*c-y*s;a[q]=x*s+y*c}
+ U.forEach(rot);A.forEach(rot)
+ for(let j=0;j<m;j++){const x=A[p][j],y=A[q][j];A[p][j]=x*c-y*s;A[q][j]=x*s+y*c}
+ A[p][q]=A[q][p]=0
+ }
+ if(err<1e-14)break
+ }
+ const E=rows(m,j=>Math.sqrt(A[j][j]))
+ const V=rows(m,i=>rows(m,j=>(g[i]*U[i][j]-(i<m-1?v*U[i+1][j]:0))/E[j]))
+ const sum=f=>rows(m,f).reduce((a,b)=>a+b,0)
+ const avg=sum(k=>U[0][k]*V[0][k]*sum(i=>i?U[i][k]*V[i][k]:0))
+ const terms=rows(m,j=>rows(m,k=>[E[j],E[k],U[0][j]*V[0][k]*sum(i=>i?U[i][j]*V[i][k]:0),U[0][j]*V[0][k]*sum(i=>i?V[i][j]*U[i][k]:0)]))
+ function f(t){let z=0;const cs=E.map(e=>Math.cos(e*t)),sn=E.map(e=>Math.sin(e*t))
+ for(let j=0;j<m;j++)for(let k=0;k<m;k++){const b=terms[j][k];z+=b[2]*cs[j]*cs[k]+b[3]*sn[j]*sn[k]}return z}
+ return {f,avg,curve:rows(1001,i=>f(i/5))}
+}
+let n=7,A,B;const buttons=[...document.querySelectorAll('button[data-n]')],only=model(1,1)
+const x=t=>60+2.96*t,y=p=>19+332*(1-p)
+const prob=f=>(1+f*+$('c').value/100)/2
+function sample(){
+ const t=+$('time').value,a=prob(A.f(t)),b=prob(B.f(t))
+ val('t',t.toFixed(1));val('matched',fmt(a));val('detuned',fmt(b))
+ $('cursor').setAttribute('d','M'+x(t)+',15V213')
+ for(let [k,h] of [['p',a],['q',b]]){$(k).setAttribute('cx',x(t));$(k).setAttribute('cy',y(h))}
+}
+function draw(){
+ for(let [id,M] of [['m',A],['d',B]])$(id).setAttribute('d','M'+M.curve.map((z,j)=>x(j/5)+','+y(prob(z))).join('L'))
+ sample();val('avg',fmt(prob(A.avg)));val('bad',fmt(prob(B.avg)));val('alone',fmt(prob(only.avg)));val('strength',(+$('c').value/100).toFixed(2))
+ const ok=n===7 && +$('c').value===100
+ $('zone').setAttribute('opacity',ok?1:0)
+ val('explanation',ok?'For the matched curve, success is guaranteed to be at least 99.28972% throughout the shaded interval, including between the plotted points.':'The interval certificate applies only to the seven-pair matched example at full order. The plotted probabilities are numerical model results.')
+ val('limits',n+' source '+(n===1?'pair':'pairs')+'. No special instant is selected. A finite chain can eventually return close to its starting state.')
+ const chain=1-.5/(n+1),u=Math.min(1/(2**n-1),1-Math.SQRT1_2),all=1-u+.5*(2**n-1)*u*u
+ val('cp',fmt(chain));val('ap',fmt(all));$('chain').style.width=100*chain+'%';$('all').style.width=100*all+'%'
+}
+function choose(j){n=j;A=model(n,1);B=model(n,1.3);buttons.forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===n));draw()}
+buttons.forEach(b=>b.onclick=()=>choose(+b.dataset.n))
+$('time').oninput=sample;$('c').oninput=draw;$('reset').onclick=()=>{$('time').value=100;$('c').value=100;choose(7)}
+choose(7)
+</script></body></html>

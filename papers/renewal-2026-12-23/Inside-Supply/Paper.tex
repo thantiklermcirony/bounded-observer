@@ -1,0 +1,430 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=24mm,bottom=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,xcolor,graphicx}
+\usepackage[colorlinks=true,urlcolor=sea]{hyperref}
+\definecolor{ink}{HTML}{132F43}
+\definecolor{sea}{HTML}{006C64}
+\definecolor{rust}{HTML}{AA431A}
+\definecolor{pale}{HTML}{EBF5F1}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\sffamily\bfseries\color{sea}\large #1}\par\nobreak}
+\newcommand{\hd}[2]{{\sffamily\bfseries\color{sea}\small #1}\par\vspace{2pt}{\sffamily\bfseries\fontsize{22}{25}\selectfont #2}\par\vspace{5pt}}
+\newcommand{\boxnote}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-20pt\relax}{\sffamily #1}}\endgroup\par\smallskip}
+\newcommand{\src}[1]{\par\smallskip{\sffamily\small\color{sea}#1}\par}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\pagestyle{empty}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\id}{\mathbb{1}}
+\newcommand{\blank}{\ket{B}\bra{B}}
+\newcommand{\mc}{\mathcal{C}}
+\newcommand{\unit}{\mathrm i}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\Var}{\operatorname{Var}}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\avg}[1]{\left\langle #1\right\rangle}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Gam}{\gamma}
+\newcommand{\ans}{P_{\rm ok}}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\dimn}{\operatorname{dim}}
+\begin{document}
+\color{ink}\raggedbottom\fontsize{12.35}{16.35}\selectfont\setlength{\emergencystretch}{2em}
+\hd{01 \quad ONGOING RESEARCH \enspace / \enspace AFTER R22}{Where does a blank record come from?}
+{\large Daniel John Murray \quad $\cdot$ \quad 23 December 2026}\par
+Imagine a measuring device with no clean memory, no hand set to zero and no refrigeration into a chosen ground state. What would let it write even one answer?
+
+We supply a collection of three-level systems. A fixed interaction can use their order to organise its own start, question a sequence of unknown devices and leave a readable answer. The question is how many answers can be guaranteed at once.
+
+\includegraphics[width=\linewidth]{curve.pdf}
+
+\sub{The surprise is where order can hide}
+For the two sources in the figure, \emph{every} reduced input state on one, two or three sites agrees. Both have the same probabilities for every complete string of charge labels. A comparison of four sites distinguishes them. Pages 9--10 give the experiment and its assumptions.
+
+There is a more extreme example. A source of 192 sites can be indistinguishable from uniform equilibrium on \emph{every} set of 32 sites, yet support 64 correct answers together with probability above 99.9998\%. That result is an existence proof for a machine matched to its source. If the arrangement is independently scrambled in the specified way, every fixed machine averages exactly one success in $2^{64}$.
+
+\boxnote{Knowledge of the source family matters. A single design works across all repeated copies of an unknown three-level state. Arbitrary hidden arrangements defeat that guarantee. Both conclusions use the same conservation law.}
+For the smallest fully solved example, turn to pages 16--17. Two sites transfer a hidden sign to a scrambled bit. The leading response is fourth order in time and becomes exact at the peak.
+\src{Finite quantum model. The interactions are designed. The probabilities are mathematical bounds. No experimental measurements enter this paper.}
+\newpage
+
+\hd{02 \quad PROBLEM}{What the machine is allowed to use}
+One site has labels $0,1,2$ and charge equal to its label. Write $K$ for total charge. Each of $M$ devices has three such sites and a fixed hidden setting. A neutral output bit per device starts maximally mixed. One two-level charge cell, with labels $0,1$, is shared. A further $N$ sites constitute the source. We use natural logarithms.
+
+\sub{What must be learned}
+For each device fix an ordered pair of positions and call the remaining position the spectator. Let $X_j$ interchange $11$ and $02$ on the ordered pair when the spectator reads $j$, and be zero elsewhere. The available generator is
+\[
+ H=\sigma(X_0+\delta X_1+X_2),\qquad \sigma,\delta\in\{-1,1\}.
+\]
+The answer is $(1-\delta)/2$. No address, overall sign or answer is given to the controls. The same device is available three times in the programme. Signs and addresses remain fixed. Each hidden setting labels a conserved block. Equivalently it specifies an unknown parameter of a Hamiltonian. Settings are never used as a supply of clean storage.
+
+\sub{Reference and physical inputs}
+For repeated inputs $\rho^{\otimes N}$, take $\Gam_j=e^{-\beta j}/Z$ on one site with the same mean charge as $\rho$. For an interior mean, $\beta$ exists uniquely because the derivative of that mean is minus the charge variance. The devices and cell are independent with weights proportional to $e^{-\beta K}$, at this same parameter. The bits are independent and fair. The examples on pages 9--12 all use $\beta=0$.
+
+The R20 balance condition for positive populations, $p_1^2=p_0p_2$, is exactly this geometric family. The reference is a Gibbs weight for the \emph{charge}. We do not require thermodynamic equilibrium for a separate interacting energy.
+
+\sub{Scoring}
+Score the probability $\ans$ that the physical output word is exactly right, at one time $t$, for each fixed hidden setting. The lower bounds hold throughout a stated interval. The observer need never condition on the clock. No register begins blank by assumption. The initial instant, source state, interactions and final question are specified. A read of the answers by yet another apparatus would have its own cost.
+\newpage
+
+\hd{03 \quad A CEILING FOR ANY MACHINE}{Equilibrium fixes the price of a word}
+Allow any unitary that preserves total charge, even one more general than the architecture on page 2. Hold the hidden parameters fixed. Pull back the effect of a correct output word through the unitary and average over the given independent apparatus state. The resulting source effect $E$ obeys
+\[
+  0\le E\le I,\qquad [E,K]=0,\qquad
+  \Tr(\Gam^{\otimes N}E)=2^{-M}.
+\]
+Indeed the final question commutes with charge. Rotating the entire input by the conserved phase leaves apparatus and question invariant. This gives the commutator. Substituting the reference source makes the entire state constant in each charge sector. Every allowed evolution then leaves it unchanged. Exactly one of the $2^M$ neutral words is right.
+
+\sub{Sharp bound for this relaxed test}
+Let $\omega$ be the actual source, $\Pi_k$ the source charge projections and $\bar\omega=\sum_k\Pi_k\omega\Pi_k$. Write $\mu_y$ for its eigenvalues in a definite-charge basis, $g_y=e^{-\beta k(y)}/Z^N$ for the corresponding reference weights, and $e_y$ for the diagonal of $E$. Thus
+\[
+  \ans=\sum_y\mu_y e_y,\quad
+  \sum_y g_y e_y=2^{-M},\quad 0\le e_y\le 1.
+\]
+The largest value of this linear relaxation fills the highest ratios $\mu_y/g_y$ first, splitting a tie as needed. Subtract the threshold ratio times the equal cost of any two tests to prove the ordering. Its attainability by the physical machine is a separate question.
+
+For $Y$ drawn with probabilities $\mu_y$, put $I_N=\log(\mu_Y/g_Y)$. Splitting the sum where $I_N=M\log 2-b$ gives, for any $b>0$,
+\[
+ \boxed{\displaystyle \ans\le
+ \Pr\{I_N\ge M\log 2-b\}+e^{-b}.} \tag{1}
+\]
+At the reference itself every choice gives exactly $2^{-M}$. With uniform reference, the relaxed test accepts $3^N/2^M$ eigenvectors counting a fractional last slot.
+\src{Lean proofs in Readout.reference and Readout.one use transition probabilities with unit row and column sums. Capacity.optimal gives the threshold comparison.}
+\newpage
+
+\hd{04 \quad CONSTRUCTION}{Find a place to start inside the source}
+Let $W_n(k)=[x^k](1+x+x^2)^n$, with zero outside $0\le k\le2n$. Reserve three of the $N$ sites as an auxiliary word. The remaining $N-3$ sites at charge $k-3$ contain
+\[
+ r_k=\left\lfloor\frac{W_{N-3}(k-3)}{L\,2^M}\right\rfloor
+\]
+copies of a composite system with $L$ clock positions and $M$ scratch bits. This means a choice of orthonormal coordinates inside that charge sector. Extra coordinates can be left idle. $L>7M$.
+
+In the coordinates just chosen, each copy has one starting vector with the auxiliary word at $111$, the clock at zero and all scratch bits zero. Those vectors have charge $k$. Choose a unitary $P$ within each source charge to take up to $r_k$ selected source eigenvectors to the starting vectors. Complete the orthonormal bases arbitrarily. The sectors used when the auxiliary word later changes are already included, since the clock and scratch use only the other $N-3$ sites.
+
+\sub{No operation at the start}
+If $G_0$ is the programme in these coordinates, install
+\[
+ G=(P^\dagger\otimes I)G_0(P\otimes I).
+\]
+This is the actual time-independent interaction. The physical answer test acts outside the source, hence commutes with $P$. Evolution under $G$ is equivalent for the test to evolution of the encoded input under $G_0$. There is no initial pulse. The transformation is paid for in the design and possible complexity of $G$.
+
+For a source of known spectrum and eigenvectors take the largest eigenvalues separately at each $k$. Their total is $p_{\rm start}$. The pinched input is a convex mixture, so the remaining components contribute nonnegative success. No discard or heralding is needed. Page 7 removes the dependence of the design on the source for the repeated-input family.
+
+\boxnote{The machine has neither manufactured purity nor eliminated the need for a special input. It has found a large-probability subspace small enough to serve as its own prepared starting condition.}
+\newpage
+
+\hd{05 \quad THE QUESTION}{Write an answer and restore the sites}
+Here is the seven-link programme per device. Swap the auxiliary $111$ with the physical word and a fresh scratch zero with its neutral tag. Apply five links $H,S,H,R,H$ in that order. Swap the auxiliary word back. The old random tag stays in the scratch. The same auxiliary word and charge cell can now serve the next device.
+
+\sub{How the five links work}
+Use the preceding paper's real partial isometries. In a label $(w,b,t)$ the cell is $b$ and the tag is $t$. For address $e=(i,j,s)$ let $D_e$ have entries $0,2,1$ at $i,j,s$. Number sites from zero. Put $h=[i=s+2\bmod 3]$, $u=[s=2]$, $v=h$ if $u$ and $v=s$ otherwise, and $\eta=(-1)^{h(1-u)}$.
+
+Write $B_{a,z}$ for a label depending on $e,b$. Its ordered pair is $02$ if $u\ne a$, else $11$. Its spectator is $1$ for $z=0$ and $2b$ for $z=1$. Its cell is $b\oplus z$ and its tag $v$. The nonzero columns are
+\[
+ \begin{aligned}
+ S\ket{D_e,b,0}&=(\ket{B_{0,0}}+\eta\ket{B_{0,1}})/\sqrt{2},\\
+ R\ket{B_{1,z}}&=\eta^z(\ket{D_e,b,0}+(-1)^z\ket{D_e,b,1})/\sqrt{2}.
+ \end{aligned}
+\]
+For $s=0,1$ the two orientations share a pair of input paths with opposite relative signs in $S$. For $s=2$ the tag distinguishes them. Thus the columns of $S$ are orthonormal. For $R$ the input labels are distinct, and each two-column block is orthogonal. Each column preserves charge. The maps include every address at once. The first $H$ leads to $D_e$. In the two middle paths only the $z=0$ amplitude sees $\delta$. Recombination and the last $H$ give
+\[
+ HRHSH\ket{111,b,0}=\sigma\delta\ket{111,b,(1-\delta)/2}.
+\]
+The common phase is independent of $b$. Each valid step is undone by its adjoint. The original physical word and cell return on completed branches, also for amplitudes extended by linearity. Only the tag has been overwritten.
+\src{Lean proofs in Routing, Gates, Clean and Exchange. The checks test the 24 device settings and the return of 2,592 basis labels.}
+\newpage
+\hd{06 \quad TIMING}{A whole interval to read the record}
+Write $d=7M$. Pad with identity links after the programme. With $B_r$ the link from $r$ to $r+1$, set
+\[
+ G_0=\sum_{r=0}^{L-2}\ket{r+1}\bra r\otimes B_r+\text{adjoint}.
+\]
+The forward shift is a contraction, so $\|G\|\le2$. Only the links containing $H$ depend on the hidden devices, linearly. Every valid history starting at position zero spans a copy of the ordinary path adjacency matrix. This follows by applying both directions to each history vector. From position $d$ on, the entire output is correct. Distinct positions are orthogonal for this question.
+
+\sub{An explicit propagation estimate}
+On the infinite line let $f_j$ be the Laurent coefficients of $\exp[-it(z+z^{-1})]$. By symmetry $f_{-j}=f_j$. The half-line with start at zero has amplitudes $a_r=f_r-f_{r+2}$ for $r\ge0$ by reflection at $-1$. Applying $z\,d/dz$ gives $(r+1)f_{r+1}=-it\,a_r$. Parseval gives $\sum_{j>0}|f_j|^2\le1/2$. Thus early probability is at most $d^2/(2t^2)$.
+
+Truncate to $L$ positions. The only missing drive is $a_L$ at the last site. On $|z|=2$, Cauchy's bound gives $|f_j(s)|\le2^{-j}e^{3s/2}$ for $j\ge0$. Duhamel's formula bounds the vector difference from the truncated half-line by
+\[
+ \int_0^t |a_L(s)|\,ds\le \tfrac56\,2^{-L}e^{3t/2}
+ \le (5/6)^L \quad (0\le t\le L/3).
+\]
+The last step uses $e^{1/2}<5/3$. Event probabilities differ by at most twice the norm error. Consequently, at \emph{every} $L/4\le t\le L/3$,
+\[
+ \boxed{\displaystyle \ans\ge p_{\rm start}
+  \max\{0,1-8(d/L)^2-2(5/6)^L\}.} \tag{2}
+\]
+Time is in inverse link units with $\hbar=1$. This is a finite read interval. A reversible finite device can return to its initial state.
+\newpage
+
+\hd{07 \quad UNIVERSAL DESIGN}{One interaction for unknown copies}
+Now let $\omega=\rho^{\otimes N}$ for an unknown fixed three-level state, allowing a common unknown phase. The construction can use one choice of $P$ depending only on $N,M,L$. It does not need $\rho$, $\beta$ or a phase standard. The upper bound compares with apparatus states matched as on page 2.
+
+\sub{A simultaneous choice}
+Every pinched block commutes with permutations of the sites, as do its spectral projections. Such matrices have entries constant on joint word types. There are at most $D_N=\binom{N+8}{8}$ types, since nine ordered letter pairs have total count $N$. Extend a block by zeros. Its invariant matrices belong to a vector space of dimension at most $D_N$.
+
+At charge $k$, consider \emph{all} invariant projections of rank at most $\lfloor r_k/D_N\rfloor$. Choose a basis of their linear span from this family. There are at most $D_N$ basis elements, and every candidate image lies in the sum of their images. This one subspace has dimension at most $r_k$. Map the entire subspace into the starts on page 4. This handles degeneracies without choosing a preferred vector in a tied eigenspace.
+
+\sub{A sufficient threshold}
+Take $L=(N+1)^2+7M$, $M=O(N)$, $b_N=\log^3(N+2)$ and $\mu=\Tr(\rho K_1)$ in $(0,2)$. Keep $|k-N\mu|\le\sqrt N\log N$. The discarded probability tends to zero by the charge variance bound. At a retained charge $k$, let $g_k=e^{-\beta k}/Z^N$. The spectral projection for
+$\mu_y\ge 2^M e^{b_N} g_k$ has rank at most $1/(2^M e^{b_N}g_k)$.
+It fits whenever
+\[
+                    L D_N\le e^{b_N}W_{N-3}(k-3)g_k.
+\]
+To see this holds eventually, choose integer counts for $N-3$ letters at charge $k-3$ within $O(\sqrt N\log N)$ of $(N-3)\Gam$. Round the count of twos, solve for ones and zeros. All are positive eventually. The multinomial probability of this type is at least $\exp[-O(\log^2 N)]$ by Stirling and quadratic expansion of relative entropy at $\Gam$. Multiply by the constant $\Gam_1^3$ for $111$. This lower bounds $W_{N-3}(k-3)g_k$. The left side is polynomial.
+\newpage
+
+\hd{08 \quad CAPACITY}{The number of reliable answers}
+For full rank $\rho$ put $D=\Tr\rho(\log\rho-\log\Gam)=S(\Gam)-S(\rho)$, where $S$ is von Neumann entropy. The equality uses equal mean charge. Let $V=\Tr\rho(\log\rho-\log\Gam-DI)^2$. If $\rho\ne\Gam$, both $D$ and $V$ are positive. The variance can vanish only for a scalar log difference.
+
+\sub{The law of the pinched score}
+Choose a product eigenbasis $x$ of the unpinched input with eigenvalues $\lambda_x$, and the basis $y$ of page 3. Couple them by probability
+$\lambda_x|\langle x|y\rangle|^2$. The $Y$ marginal is $\mu_y$. The variable
+$S_N=\log\lambda_X-\log g_Y$ is a sum in distribution of $N$ independent one-copy scores. Indeed summing overlaps at fixed $k$ changes the $y$ basis to charge words without changing $g_Y$. For single-copy eigenpairs $(\lambda_i,u_i)$ the scores are $\log\lambda_i-\log\Gam_j$ with probabilities $\lambda_i|\langle u_i|j\rangle|^2$. Expanding the first two moments gives $D,V$.
+
+Set $Z_N=S_N-I_N=\log(\lambda_X/\mu_Y)$. Then
+$\EE e^{-Z_N}=1$ and $\EE e^{Z_N}\le2N+1$. For the latter, in sector $k$ the pinched block dominates $\lambda_x\Pi_k\ket{x}\bra{x}\Pi_k$. Conjugation by its inverse square root gives
+$\sum_{y:k(y)=k}\lambda_x|\langle x|y\rangle|^2/\mu_y\le1$.
+Sum over sectors and average over $x$. Hence
+$\Pr(|Z_N|>b)\le(2N+2)e^{-b}$.
+
+\sub{Matching upper and lower limits}
+By (1), (2) and page 7, the optimal success lies between
+$\Pr(I_N\ge M\log2+b_N)-o(1)$ and
+$\Pr(I_N\ge M\log2-b_N)+o(1)$. Since $b_N=o(\sqrt N)$, the law of large numbers gives capacity $D/\log 2$ answer bits per source site. Above this rate success tends to zero. For $M\log2=ND+s\sqrt N+o(\sqrt N)$ the central limit theorem gives
+\[
+             \lim \ans^{\rm opt}=1-\Phi(s/\sqrt V).
+\]
+$\Phi$ is the standard normal distribution function. The same limits hold for the one design at each size on page 7, uniformly over the hidden settings and the read interval for each fixed $\rho$. No claim of uniform convergence as $\rho$ varies with $N$ is needed. At $\rho=\Gam$, page 3 gives the exact answer.
+\newpage
+
+\hd{09 \quad THE OLD NEGENTROPY FUNCTION}{Two kinds of randomness}
+At zero reference bias take
+\[
+ \rho_c=\frac13\begin{pmatrix}1&0&c\\0&1&0\\c&0&1\end{pmatrix},\qquad 0\le c<1 .
+\]
+Give every site the same uniformly unknown charge rotation, or choose a fresh independent uniform rotation at each site. In the first case the state is the total-charge pinching of $\rho_c^{\otimes N}$. In the second it is $I/3^N$. Every one-site state and every complete charge-word probability agree.
+
+The eigenvalues before common rotation are $(1+c)/3,1/3,(1-c)/3$. Page 8 gives an operational role for the potential from the earlier negentropy manuscript,
+\[
+ J(c)=\tfrac12[(1+c)\log(1+c)+(1-c)\log(1-c)],\quad
+ R(c)=\frac{2J(c)}{3\log 2},\quad J'(c)=\operatorname{atanh} c .
+\]
+For $c=4/5$ the limit is 0.354003 answer bits per source site. The factor $2/3$ is the weight of the participating levels. Independent rotation gives zero capacity. The common phase cancels within each charge sector.
+
+\sub{A stronger control}
+Choose amplitude $C$ once for the whole run, then give the copies a common phase. Compare fixed $C=4/5$ with a source giving $9/10$ with probability $64/81$ and zero otherwise. Both have $\EE C^2=16/25$. All nonzero off-diagonal entries after averaging require equal numbers of $0\to2$ and $2\to0$ changes. Through three sites the only powers are 0 and 2. Thus \emph{all} these reduced states agree, even allowing collective measurements on the chosen sites.
+
+For the intermittent source the zero-amplitude runs are exactly at equilibrium. Every machine therefore satisfies
+\[
+        \ans\le 64/81+(17/81)\,2^{-M}. \tag{3}
+\]
+This bound holds even if told which amplitude occurred via a choice of design. At $M=16$ it is below $0.79013$. The fixed source reaches above $0.99944$ already at $N=192$ using (2).
+\newpage
+
+\hd{10 \quad WHAT TO MEASURE}{Four sites expose the missing assumption}
+Measure $W=\ket{02}\bra{20}+\ket{20}\bra{02}$ on disjoint pairs within the same run. This charge-preserving question compares symmetric and antisymmetric combinations. Its outcomes are $1,-1,0$. The rest of the two-site space gives zero.
+
+\[
+ A=\tfrac92\langle W_{12}\rangle=\EE C^2,\qquad
+ B=\tfrac{81}4\langle W_{12}W_{34}\rangle=\EE C^4 .
+\]
+Conditional on $C$ and the common phase, disjoint pairs are independent. The conditional first moment $2C^2/9$ is phase invariant. Therefore
+\[
+         B-A^2=\Var(C^2)\ge0.
+\]
+Within the stated family, equality is equivalent to constant nonnegative strength almost surely. This is the precise extra assumption a pair measurement alone cannot certify.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\hline
+Source & $A$ & $B$ & $B-A^2$\\ \hline
+Fixed $4/5$ & 0.64 & 0.4096 & 0\\
+Intermittent & 0.64 & 0.5184 & 0.1088\\ \hline
+\end{tabular}
+\end{center}
+
+For a threshold $s<A$, the fraction of weak runs is bounded by
+$\Pr(C^2\le s)\le(B-A^2)/(A-s)^2$.
+This follows by averaging the squared deviation. The two models predict unscaled disjoint-pair products differing by $4(0.1088)/81\simeq0.005373$.
+
+\sub{A check an experiment could fail}
+Prepare fresh runs, randomise the labels of the pairs and estimate both moments. Use independent runs to estimate $A^2$ from products of pair readings. Report intervals including calibration uncertainty. A reproducible $B<A^2$ outside error would reject the entire specified mixture model. A positive difference would reject a fixed amplitude under the model assumptions. Equality at finite precision cannot establish exact stability. Unmodelled interactions can mimic a mixture.
+
+\boxnote{The four-site measurement is a diagnostic on separately prepared samples. It does not create the ready meter for free and it cannot certify all possible sources.}
+\newpage
+\hd{11 \quad FINITE CERTIFICATES}{How the 192-site calculation works}
+The source-specific construction uses an eigenbasis at $c=4/5$. The phase is unknown. For a fixed set of $t$ sites carrying $0$ or $2$, let $k$ of them be twos. The other $N-t$ sites are ones. This block has total charge $N-t+2k$. Its entries for $k$-subsets $I,J$ are $3^{-N}c^{|I\triangle J|}$.
+
+For $0\le j\le\min(k,t-k)$ the eigenvalue and multiplicity, including choices of active sites, are
+\[
+ \begin{aligned}
+ \mu_{t,k,j}&=3^{-N}(1-c^2)^j
+   \sum_{a=0}^{\min(k-j,t-k-j)}
+      \binom{k-j}a\binom{t-k-j}a c^{2a},\\
+ m_{t,j}&=\binom Nt\left[\binom tj-\binom t{j-1}\right],
+ \end{aligned}
+\]
+where a negative lower index gives zero. To derive this, compress $T^{\otimes t}$ with $T$ having diagonal $1$ and off-diagonal $c$ to weight $k$. The two-dimensional tensor decomposition has pieces $(\det T)^j\,\mathrm{Sym}^{t-2j}T$. This follows by iterating the symmetric-power tensor rule, splitting off the antisymmetric pair. Each piece contributes one dimension at weights $j$ through $t-j$. Subtract successive weight dimensions to get the multiplicities. On the symmetric vector at weight $k-j$, changing $a$ labels in each direction gives the displayed coefficient.
+
+\sub{Results at $N=192$}
+\begin{center}
+\begin{tabular}{rrrrr}
+\hline
+Answers & Positions $L$ & Launch mass & Bound (2) & Test ceiling\\ \hline
+16 & 28,928 & 0.9995654 & 0.9994456 & $>0.9999999$\\
+32 & 7,200 & 0.9638076 & 0.9563447 & 0.9999173\\
+48 & 5,392 & 0.6201334 & 0.6008690 & 0.9749275\\
+64 & 3,592 & 0.1540934 & 0.1349174 & 0.6594672\\
+96 & 5,384 & 0.0003023 & 0.0002036 & 0.0126125\\ \hline
+\end{tabular}
+\end{center}
+Entries rounded. The code uses integers, rational cuts and a short list of candidate lengths. At 16 answers the guaranteed interval is $[7232,9642\tfrac23]$. A small lower bound alone proves little. At 96 answers even the relaxed upper bound is small.
+\newpage
+
+\hd{12 \quad HOW MUCH CAN STAY HIDDEN?}{Every small view can be at equilibrium}
+Now drop the repeated-state promise. Use diagonal states on $N$ sites, with every marginal on up to $h$ sites uniform. Take even $h\ge2$. There is such a distribution supported on at most
+\[
+       D_{N,h}=\sum_{j=0}^h\binom Nj 2^j
+\]
+words. On each site use the constant and the indicators of labels 0 and 1. Products on up to $h$ distinct sites span all the required questions. Record the $D_{N,h}-1$ nonconstant products as a vector per word. Their uniform average lies in the convex hull. Carath\'eodory gives a convex combination of at most $D_{N,h}$ words with that same average. For diagonal states this matches the entire reduced density matrix on any such subset.
+
+\sub{A finite certificate without listing the words}
+The even moment of $(K-N)$ through degree $h$ agrees with the independent uniform moment, since each term uses at most $h$ sites. Take a radius $a$ so that $W_{N-3}(k-3)\ge D_{N,h} L2^M$ for \emph{every} $|k-N|\le a$. Every support word there fits a starting vector. Hence
+\[
+ 1-p_{\rm start}\le \frac{\sum_k W_N(k)(k-N)^h}{3^N(a+1)^h}.
+\]
+At $N=192,h=32,M=64,L=2^{20}$, the radius is 97, the tail bound below $1.39\times10^{-13}$ and (2) exceeds $0.9999985$. This is an existence certificate for a source and matched design. No million-position machine was simulated.
+
+\sub{An explicit alternative}
+Group the sites into 48 blocks of four. Draw the first three letters independently and uniformly in each. Choose the fourth so the sum is zero modulo three. Every triple anywhere is uniform. The block counts by charge are the coefficients of $1+16x^3+10x^6$.
+Raise to the 48th power and sum, at each $k$, the smaller of this count and $r_k$. Divide by $27^{48}$. For $M=32,L=2^{16}$, (2) exceeds $0.9999$. The rule specifies the source completely. A lexicographic list of permitted words inside each charge sector fixes a choice for the preparation map.
+\newpage
+
+\hd{13 \quad THE OBSERVER'S LIMIT}{What must the observer already know?}
+Translate any sparse distribution from page 12 by adding a fixed word $z$ componentwise modulo three. These are different possible source preparations. They are not gates required to preserve charge. Every small marginal stays uniform. The support bound is unchanged. The same moment control and rate are available to a machine \emph{matched} to each preparation.
+
+\sub{Reverse the order of the choices}
+First choose one apparatus and a time. Then draw the source arrangement $z$ uniformly, independently of the device settings. Every word now has average probability $3^{-N}$. By linearity and page 3, the mean success of this machine is exactly $2^{-M}$. At least one arrangement gives no more than that. Doing nothing to the random output bits guarantees precisely this baseline.
+
+Suppose an outside description of the arrangement can select among $J_0$ fixed designs, including their read times. For each arrangement the chosen success is bounded above by the sum of successes of all the designs. Average to obtain
+\[
+ \boxed{\displaystyle \EE_z\ans\le\min\{1,J_0\,2^{-M}\}.}
+\]
+With $b$ bits of such advice the mean cannot exceed $2^{b-M}$. A mean above $1/2$ requires at least $M$ whole bits. This is a necessary condition for this ensemble. It counts a choice of apparatus, not the physical energy of a description. Repeated samples of one arrangement or a correlated external memory would change the input.
+
+\sub{How far the separation goes}
+If $2\le h=o(N)$, then $\log D_{N,h}=o(N)$ by the binomial bound. Matching the second moment alone puts charge within $\sqrt N\log N$ of $N$ with probability tending to one. Each retained shell has $\exp[N\log3-o(N)]$ available coordinates by the same type estimate as page 7. Every fixed rate below $\log_2 3$ is therefore possible with a matched reader. The reference-budget argument bounds any success by $3^N2^{-M}$ at uniform reference. The rate is sharp.
+
+\boxnote{On repeated unknown copies a common design succeeds. Across arbitrary arrangements that look identical locally, the design itself can carry decisive information. This is a limit on inference from observations.}
+\newpage
+
+\hd{14 \quad TWO-SITE INTERACTIONS}{How soon can hidden order show up?}
+Here is a different score. Start a neutral bit maximally mixed. Compare two inputs of the source that agree on every set of at most $h$ sites. Other apparatus sites, if present, start in a product with the source and bit. Take a fixed, finite Hamiltonian with one-site terms and pair terms, each conserving charge. Individual source charge levels are nondegenerate. When can the mean of a bit observable first differ?
+
+\boxnote{For $h\ge1$, the least possible Taylor order is $\max(4,h+2)$. This describes the first power of time with a nonzero coefficient. It gives no positive waiting time below which the signal vanishes exactly.}
+
+\sub{A necessary extra step}
+Expand the Heisenberg observable in nested commutators. Every nonzero next pair must meet the set touched so far, initially just the bit. It adds at most one site. To distinguish the sources requires at least $h+1$ source sites. If every step adds a new site, the partial trace over the bit stays zero. Indeed a term creating a fresh site acts on only one old site. If the old site is the bit, tracing the bit commutator gives zero, by expanding in product operators. Otherwise the trace passes through the commutator. Start with the traceless part of the bit question. Thus an additional step within the touched set is necessary.
+
+\sub{Why the cubic term also vanishes for $h=1$}
+At degree three, involving two source sites and any other new site would require all fresh steps. The remaining case uses only the bit and the two sources. A tag--source coupling expands into $A_i\otimes D_i$ with $D_i$ diagonal on a source site because the tag is neutral. Terms using only such controls and tag fields leave a mixed tag unchanged, conditional on every source word. One tag hit alone has zero tag trace.
+
+For two hits and a source term $B$, the only surviving order can put $B$ in the middle. Putting it last leaves the trace of the first two hits zero. With bit question $T$, the middle terms are proportional to
+\[
+ \Tr(A_j[A_i,T])\,[D_j,[B,D_i]].
+\]
+The trace factor changes sign on exchanging $i,j$. The source factor stays the same by Jacobi and $[D_i,D_j]=0$. They cancel. A bit field has $D_i=I$ and gives zero. This uses a time-independent generator.
+\newpage
+
+\hd{15 \quad ATTAINING THE LIMIT}{A chain that answers at that order}
+On $n=h+1$ three-level sites take $E=\ket1\bra0$, $F=E^\dagger$, $P=\ket1\bra1$ and $D=\ket0\bra0-P$. These vanish on 2. Put
+\[
+ B=\sum_{a=1}^h(E_a F_{a+1}+F_a E_{a+1}),\qquad
+ O=E_1 D_2\cdots D_h F_{h+1}.
+\]
+Let the hidden bit be the sign of $\epsilon$ in the source
+$3^{-n}[I+\epsilon(\zeta O+\bar\zeta O^\dagger)]$, with $|\epsilon|\le1$, $|\zeta|=1$. This is positive since the perturbation before scaling has norm one. Each factor of $O$ is traceless. Every proper marginal is uniform. Compare the tag Pauli $Z$ under the fixed two-body Hamiltonian $G=B+X P_1+Y P_2$ for $h\ge2$. $X,Y,Z$ act on the tag.
+
+\sub{Counting the first surviving paths}
+Each of the $h$ bonds must move charge once to produce $O$ across every cut. At order $h+2$ there are two tag hits. The first must act on $Z$, and equal Pauli hits have zero partial trace. With $Y$ first and $X$ second the normalised tag trace supplies $2i$. Reversing them gives $-2i$.
+
+After $j$ bonds from $P_2$, the component on sites $1,\ldots,j+1$ directed from right to left has coefficient $j(-1)^{j-1}$. The single extension to the left can occupy any of $j$ slots. Starting with the left bond gives sign $+$, starting right gives $-$. Each further right extension gives $-D$ at the old end and each left extension $+D$, since $[F,E]=D$. The $P_1$ hit multiplies the component by one. Finishing right adds $(-1)^{h-j}$. In reverse order the $P_2$ hit only survives for $j=1$, cancelling that term. Zero bonds give commuting diagonals.
+
+Choose $\zeta=i^{h+3}(-1)^{h-1}$. With $\Tr O^\dagger O=2^{h-1}$ this yields
+\[
+ \langle Z(t)\rangle=\epsilon(2/3)^{h+1}
+ \left[\tfrac{h(h+1)}2-1\right]\frac{t^{h+2}}{(h+2)!}+O(t^{h+3}).
+\]
+For $h=1$ use $G=B+XP_1+Z$ and $\zeta=1$. In the one-excitation block the fourth commutator has off-diagonal tag trace 16, giving $16\epsilon\,t^4/(9\cdot4!)$ to leading order. The others have zero source perturbation. See \texttt{Onset.fourth}.
+\newpage
+
+\hd{16 \quad EXACT TWO-SITE RECEIVER}{From a fourth power to a perfect bit}
+A second local example admits an exact solution at all times. Each source site is individually uniform. The neutral tag starts maximally mixed. All interactions are one-site or pair terms. This receiver uses a chosen read time.
+
+For an unordered pair $a<b$ of distinct charges in $\{0,1,2\}$ put
+$\ket{a b;\pm}=(\ket{ab}\pm\ket{ba})/\sqrt2$.
+Choose one of the three unordered pairs uniformly. Conditional on a hidden sign $s=\pm1$, give its symmetric and antisymmetric states probabilities $(1+sc)/2$ and $(1-sc)/2$, with $0\le c\le1$. The six unequal charge words all have probability $1/6$ in the charge basis, independent of $s$ and $c$. The joint state excludes equal words.
+
+\sub{A single static interaction}
+Let $F$ swap unequal charge labels, with zero on equal labels. Define
+\[
+ u_0=(1/\sqrt3,0),\quad u_1=(-1/(2\sqrt3),1/2),\quad
+ u_2=(-1/(2\sqrt3),-1/2).
+\]
+These are coefficients for two Pauli controls, not positions of sites in physical space. Write $u(Q_i)$ for the diagonal operator returning the two coefficients of source label $Q_i$. With Pauli matrices on the tag take
+\[
+ G_\delta=\tfrac{\sqrt3}{2}(\delta F+Z)+
+          [u(Q_1)-u(Q_2)]\cdot(X,Y),\qquad \delta=\pm1 .
+\]
+The last term is a sum of separate site--tag interactions. All terms preserve total charge. Fix $\delta=1$ to read a hidden source sign, or supply $s=1$ and read the relative sign of the exchange coupling. In the latter task the field and control axes are calibrated. If both signs are unknown the tag reports their product.
+
+\sub{The reduction}
+On each pair subspace use symmetry as the logical $Z_L$ label. The swap becomes $Z_L$ and the control becomes $X_L$ times a transverse tag Pauli of unit magnitude because $|u_a-u_b|=1$. A rotation of tag coordinates around $Z$ reduces it to $X_L X$ without changing the input or the question. The product $Z_L Z$ is conserved. In the sector $Z_L Z=\delta$ the diagonal entries are $\pm\sqrt3$ with unit coupling. In the opposite sector both diagonal entries vanish.
+\newpage
+
+\hd{17 \quad HOW MUCH THE TAG KNOWS}{The old potential in one reading}
+A block with opposite diagonal entries $\pm a$ and off-diagonal 1 squares to $(1+a^2)I$. Its flip probability is $\sin^2(t\sqrt{1+a^2})/(1+a^2)$ by the exponential series. In the first sector the tag should stay put. In the other it should flip. Both occur with equal prior weight for either logical input because the tag is fair. The probability of reporting $\delta$ times that input is therefore
+\[
+ \tfrac12[1-\sin^2(2t)/4+\sin^2 t]=\tfrac12[1+\sin^4 t].
+\]
+Average over the logical input. The exact tag state and probability of answering $\delta s$ correctly are
+\[
+       \rho_T(t)=\tfrac12[I+\delta s c\sin^4(t)Z],\qquad
+       \boxed{P(t)=\tfrac12[1+c\sin^4 t].}
+\]
+The reduced state is diagonal because each input remains in one parity sector. At $t=\pi/2$ the first sector returns up to phase and the other flips. The two output labels are $\delta$ times the two input labels in reverse order. For the stated mixtures the source is then uniform on six unequal words, independent of the tag. The missing randomness has gone back into the source.
+
+\sub{A ceiling attained exactly}
+For a fair hidden $s$ and known $\delta$, any test has acceptance probabilities $x,y$ on the symmetric and antisymmetric mixtures. Its success is $[1+c(x-y)]/2\le(1+c)/2$. At the peak the receiver attains this bound. For known $s$ and hidden $\delta$, the same ceiling holds within the invariant unequal-pair space for tag-only tests after unitary evolution. In its 12 dimensions the largest six input eigenvalues sum to $(1+c)/2$, and the correct tag projector has rank six.
+
+For a fair sign, the peak binary channel carries exactly $J(c)$ nats. This also equals the source entropy increase at the peak, relative to its initial entropy $\log 6-J(c)$ conditional on the sign. At $c=1$ the tag is perfect. At $c=4/5$ it is correct 90\% of the time. Averaging instead over a uniform time in $[0,\pi]$ gives $1/2+3c/16$. A timed answer and a stable memory are different physical requirements.
+
+\src{Lean proofs in PairMeter. The independent 18-dimensional calculation in swap.py checks both choices of coupling sign and the returned source.}
+\newpage
+
+\hd{18 \quad SCOPE AND SOURCES}{What this closes}
+The preparation cost can be met inside a specified finite model. The starting rule is charge conservation, a tensor structure, the stated source and a designed interaction. Given these, the entropy deficit at equal mean charge gives the sharp asymptotic number of binary questions answerable together. The four-site test states exactly what is being assumed about the source. More general sources expose the price of choosing a design.
+
+\sub{What still has to be derived}
+No Euclidean spatial metric was used. The charge labels, tensor factors, accessible generators, reversibility and initial time were supplied. The apparatus can couple very many sites at once. A bounded operator norm and polynomial read time do not imply a short description, local implementation or spontaneous assembly. This calculation supplies no universal law selecting these interactions, no mechanism for life or subjective experience and no evidence that nature uses this specific machine.
+
+Pages 14--15 give a sharp first response for local interactions. Pages 16--17 attain perfect transfer for a specified source at a chosen time. The next question is whether such local receivers can keep many answers across a long read interval with an internal clock. The reduction on page 13 already rules out recovery that is uniform over every hidden arrangement from one input alone.
+
+\sub{Earlier work and audit trail}
+{\fontsize{11.5}{14.6}\selectfont
+The \href{https://thantiklermcirony.github.io/bounded-observer/records.html}{public record studies} cover the charge equilibrium and the clock cost. The local companion \emph{What can a meter learn and return?} supplies the signed three-contact map. The project's earlier \emph{Negentropy} note traces $J$ to the October manuscript.
+
+Related methods include \href{https://arxiv.org/abs/1607.01302}{Sparaciari, Oppenheim and Fritz on work and heat}, \href{https://arxiv.org/abs/1405.2188}{Lostaglio, Jennings and Rudolph on time asymmetry}, \href{https://arxiv.org/abs/2504.12373}{Watanabe and Takagi on universal work extraction} and \href{https://arxiv.org/abs/2609.09352}{Biswas and Winter on unknown initial states}. The second-order testing law has precedent in \href{https://arxiv.org/abs/1208.1400}{Li}. For programmed Hamiltonians see \href{https://arxiv.org/abs/0802.0886}{Nagaj and Wocjan}. For positive moment matching see \href{https://arxiv.org/abs/math/0502473}{Bayer and Teichmann}. We make no priority claim for these tools or for entropy as a resource.
+
+The specific calculation here connects a signed contact, internal preparation, a finite time interval, the complete-word score and the cost of unknown source structure. \texttt{Checks.md} separates the 67 Lean statements from the written arguments and exact integer calculations. In particular the limit on page 8 is a written proof. No physical data were fitted.}
+\end{document}

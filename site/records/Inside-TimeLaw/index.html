@@ -1,0 +1,219 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Can a shared record define time? · The Bounded Observer</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}
+:root{--sea:#00695d;--rust:#a64416;--ink:#122d43;--line:#c4d5d0;--paper:#faf9f5}
+body{margin:auto;max-width:1020px;padding:28px clamp(16px,4vw,42px) 56px;font:16px/1.5 system-ui;color:var(--ink);background:var(--paper)}
+header,nav,.row,.pick{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:28px}
+small,header{font:700 .75rem/1.5 system-ui;letter-spacing:.08em;color:var(--sea)}
+header nav{letter-spacing:0;font-size:.86rem;font-weight:500;gap:18px}
+a{color:var(--sea);text-underline-offset:4px}
+h1,h2{font:normal clamp(2rem,4.4vw,3.1rem)/1.06 Georgia,serif;margin:8px 0 14px;letter-spacing:-.03em}
+h2{font-size:1.9rem}
+p{margin:10px 0 14px}
+.lead{font-size:1.12rem;max-width:820px}
+section{border-top:1px solid var(--line);margin-top:28px;padding-top:22px}
+button,select{background:#fff;color:var(--ink);border-radius:7px;border:1px solid var(--line);font:600 1rem/1.3 system-ui;padding:10px 16px;cursor:pointer}
+button[aria-pressed=true]{color:white;background:var(--sea);border-color:var(--sea)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--rust);outline-offset:2px}
+button:hover{box-shadow:inset 0 -3px 0 #a4c6bb}
+.pick{justify-content:flex-start;gap:6px}
+.panel{margin:18px 0 12px;background:white;border:1px solid var(--line);border-radius:12px;padding:clamp(14px,2vw,24px)}
+.big{font-size:1.2rem;font-weight:600}
+.val{font-variant-numeric:tabular-nums;font-weight:650}
+.track{height:14px;background:#e6edeb;border-radius:4px;overflow:hidden;margin:6px 0 16px}
+.track span{display:block;background:var(--sea);height:100%}
+.track .rust{background:var(--rust)}
+.rust{color:var(--rust)}
+strong{font-weight:650}
+#explanation{background:#eaf4f0;padding:14px 15px;border-radius:6px;margin-bottom:0}
+.muted{color:#435b69;font-size:.92rem}
+.grid{display:grid;gap:24px;grid-template-columns:1fr 1fr}
+input{width:100%;accent-color:var(--sea)}
+#summary{font:normal 2rem/1.15 Georgia,serif}
+.numeral{font-size:1.4rem;line-height:1.2}
+footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line)}
+#scores{border-top:1px solid var(--line);padding-top:16px;margin-top:18px}
+select{max-width:100%}
+@media(max-width:680px){.grid{grid-template-columns:1fr;gap:0}button{padding:10px 14px}.row{gap:6px}.val{font-size:.95rem}section{margin-top:20px}}
+output{font-weight:650;font-variant-numeric:tabular-nums}.metric{font:normal 2.2rem Georgia;color:var(--sea)}
+.triple{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px} .navy{color:var(--ink)}
+.green{color:var(--sea)}
+svg{display:block;width:100%;overflow:visible;margin:10px 0 0}button{font-size:.95rem} table{border-collapse:collapse;width:100%;text-align:right}td,th{padding:.4em .2em;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+@media(max-width:640px){.triple{grid-template-columns:1fr 1fr}.metric{font-size:1.8rem} .triple>div:last-child{grid-column:1/-1} .triple{margin-top:18px}table{font-size:.88rem}}
+
+.grid{gap:18px}.grid>div{min-width:0}.dots{display:flex;align-items:center;justify-content:space-between;padding:16px 0 10px;position:relative}
+.dots:before{content:"";background:#b7cbc4;height:2px;position:absolute;left:8px;right:8px;top:calc(50% + 2px)}
+.dots i{font:600 .81rem system-ui;position:relative;background:white;box-shadow:0 0 0 1px #cbdad4;border-radius:50%;width:clamp(16px,4vw,32px);height:clamp(16px,4vw,32px);display:grid;place-items:center;color:#496470}
+.dots i.end{background:var(--ink);color:white}.dots i.on{background:var(--rust);color:white}
+#bits button{padding:8px 11px}.letters{letter-spacing:.18em;font:600 1.6rem monospace;overflow-wrap:anywhere}
+label{font-weight:600}.price{font:normal 2rem Georgia,serif;color:var(--sea)}
+@media(max-width:680px){.grid{gap:5px}.dots i{font-size:.63rem}.letters{font-size:1.25rem}}
+
+button{font-size:.95rem;padding:9px 11px}.grid>div{min-width:0}.panel{margin-top:14px}
+label{display:block;font-weight:600;margin-top:10px} .chip{background:#eaf4f0;padding:14px 16px;border-radius:7px}
+.net{display:grid;grid-template-columns:1fr 1.1fr 1fr;align-items:center;text-align:center;gap:8px;margin:22px 0}
+.party{background:var(--ink);color:white;border-radius:10px;padding:12px 5px}.party small{color:#95ded0;display:block}.party b{font:normal 1.35rem Georgia;display:block;margin-bottom:6px}
+.bridge{border-bottom:3px solid var(--sea);color:var(--sea);font-size:.93rem;font-weight:650;padding-bottom:6px}
+.bridge.off{border-bottom:3px dotted #71858d;color:#516872}.measure{border-top:1px solid var(--line);margin-top:10px;padding-top:16px}.bars{margin-top:16px}
+.note{font-size:.97rem}#gap b{font-size:1.16rem} #gain{font:normal 1.6rem Georgia;color:var(--sea)}.track span.grey{background:#547087}.tight{margin:0 auto}
+@media(max-width:650px){.net{gap:4px}.party b{font-size:1.13rem}.party{padding:10px 3px;font-size:.84rem}.bridge{font-size:.81rem}.party small{font-size:.69rem}.grid{gap:10px}.row{font-size:.92rem}#graph{font-size:.86rem}.panel h2{font-size:1.5rem}.panel{padding:12px}.val{font-size:.9rem}}
+</style><meta name="description" content="Classify the correlated records protected under a uniform test across copy counts.">
+<!-- discovery:start -->
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/records/Inside-TimeLaw/">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/records/Inside-TimeLaw/">
+<meta property="og:title" content="Can a shared record define time? · The Bounded Observer">
+<meta property="og:description" content="Classify the correlated records protected under a uniform test across copy counts.">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Can a shared record define time? · The Bounded Observer">
+<meta name="twitter:description" content="Classify the correlated records protected under a uniform test across copy counts.">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta name="twitter:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-TimeLaw/",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-TimeLaw/",
+ "name": "Can a shared record define time? · The Bounded Observer",
+ "description": "Classify the correlated records protected under a uniform test across copy counts.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ },
+ "dateModified": "2026-12-22"
+}
+</script>
+<!-- discovery:end -->
+</head><body>
+<header>BOUNDED OBSERVER &nbsp; / &nbsp; RECORDS 11<nav><a href="../../records.html#R33">All studies</a><a href="Inside-time-law.pdf">20-page paper</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/renewal-2026-12-23/Inside-TimeLaw/Checks.md">Proofs</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/renewal-2026-12-23/Inside-TimeLaw/README.md">Overview</a></nav></header>
+<h1>Can a shared record define time?</h1>
+<p class="lead">Give two laboratories a shared quantum record. Actions on either side can leave that record nearly intact. Which other records must those actions also protect?</p>
+<p>In this model, the correlated answers form a family indexed by a single time parameter. A message between the laboratories can break that protection. Try the smallest test first.</p>
+<section><small>01 &nbsp; / &nbsp; ONE PAIR PER TRIAL</small><h2>Is a message getting through?</h2>
+<p>A verifier secretly prepares one of two states. Both laboratories see the same local probabilities for either sign. After the trial, the verifier checks whether the original joint state survived.</p>
+<div class="panel">
+<div id="modes" class="pick"><button>Send a noisy bit</button><button>Block the wire</button><button>Supply a spare pair</button></div>
+<div class="net">
+<div class="party"><small>LAB A</small><b>First qubit</b><span id="alice">Measure &amp; reset</span></div>
+<div id="wire" class="bridge"></div>
+<div class="party"><small>LAB B</small><b>Second qubit</b><span id="bob">Decode &amp; rotate</span></div>
+</div>
+<div class="grid">
+<div><label for="m">Amplitude ratio &nbsp; <output id="mv"></output></label>
+<input id="m" type="range" min="2" max="40" step="1" value="5">
+<div id="source" class="muted"></div></div>
+<div><label for="e">Decoding error &nbsp; <output id="ev"></output></label><input id="e" type="range" min="0" max="50" step=".1" value="10">
+<div id="hint" class="muted"></div></div></div>
+<div class="bars" aria-live="polite">
+<div class="row">Plus state · failed check <output id="x"></output></div>
+<div class="track"><span id="bx"></span></div>
+<div class="row">Minus state · ceiling with separate operations <output id="c"></output></div>
+<div class="track"><span class="grey" id="bc"></span></div>
+<div class="row">Minus state · failed check <output id="y"></output></div>
+<div class="track"><span class="rust" id="by"></span></div>
+<div id="gap" class="chip"></div></div>
+<p class="muted">Bars share a scale from 0 to <span id="scale"></span>. The ceiling is the lesser of 100% and the squared gain times the plus failure rate. These are probabilities, not measured frequencies.</p>
+<button id="reset">Reset example</button>
+</div>
+<p class="note"><strong>Why the control matters.</strong> A spare entangled pair lets both sides reset the input with local swaps. Leaking the sign to a device can also produce a violation. The bound assumes no extra shared quantum resource and identical handling of the two inputs. <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/renewal-2026-12-23/Inside-TimeLaw/single.txt">Matrix checks</a></p></section>
+
+<section><small>02 &nbsp; / &nbsp; THE DISTANCE BETWEEN TWO READINGS</small>
+<h2>A line, a circle or a point</h2>
+<p>Change the shared probabilities. The greatest amplification of a small error tells the two records apart. The extra gain disappears whenever the first record returns exactly.</p>
+<div class="panel">
+<div class="pick" id="laws"><button>Dense · 3, 2, 1</button><button>Cyclic · 2, 1</button><button>Cyclic · 25, 1</button><button>Flat · 1, 1</button></div>
+<div class="row"><label for="t">Separation &nbsp; <output id="tv"></output></label><output id="gain"></output></div>
+<input id="t" type="range" min="0" max="10" step=".01" value="1">
+<svg viewBox="0 0 610 225" role="img" aria-label="Maximum gain in square root of failure probability over separations from zero to ten" id="graph"></svg>
+<div id="lawInfo" class="chip"></div>
+<p class="muted">Weights are normalized within each example. The gain is a ratio of square roots of probabilities, optimized over all finite sizes. It bounds how much an operation can disturb a second record if we know what it did to the first.</p>
+</div></section>
+
+<section><small>03 &nbsp; / &nbsp; TEST THE ASSUMPTION</small><h2>When a late time looks like a rival</h2>
+<p>Two pairs have weights 51/49. A third has weights 52/48. In each lab, exchange the two words 001 and 110 and measure the sign of that exchange. How often will the labs disagree?</p>
+<div class="panel">
+<div class="pick" id="waits"><button>Start together</button><button>Time 100</button><button>Late imitation</button></div>
+<label for="delay">Common time &nbsp; <output id="dv"></output></label><input id="delay" type="range" min="0" max="98056.96069163753" step="any" value="100">
+<div class="row">Common time <output id="r"></output></div><div class="track"><span id="br"></span></div>
+<div class="row">Rival · one relative half turn <output id="alt"></output></div><div class="track"><span class="rust" id="balt"></span></div>
+<p class="muted">Both bars run to 25%. The values are for perfect visibility.</p>
+<div id="atleast" class="chip"></div></div>
+<p>The 32-trial comparison on page 11 requires a time window fixed in advance. Set a late time and the same test can give the rival's answer. <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/renewal-2026-12-23/Inside-TimeLaw/trials.txt">Calculation including noise</a></p>
+</section>
+<footer><nav><a href="Inside-time-law.pdf">The proof in order</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/renewal-2026-12-23/Inside-TimeLaw/message.txt">Spare pairs</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/renewal-2026-12-23/Inside-TimeLaw/wire.txt">One-bit cost</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/renewal-2026-12-23/Inside-TimeLaw/Checks.md">Verification guide</a></nav>
+<p class="muted">Finite quantum model · 23 December 2026 · No apparatus was operated. The time parameter has no calibration in seconds.</p></footer>
+<script>
+const $=id=>document.getElementById(id),pct=(v)=>+(v*100).toFixed(5)+'%',txt=(id,v)=>$(id).textContent=v
+function bind(id,draw){Array.from($(id).children).forEach((b,i)=>b.onclick=()=>draw(i))}
+function active(id,k){Array.from($(id).children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===k)))}
+function bar(name,v,top){
+ txt(name,v>0&&v<1e-6?(v*100).toExponential(4)+'%':pct(v))
+ $('b'+name).style.width=pct(Math.min(1,Math.max(0,v/top)))
+}
+let mode=0,curve=0
+function scene(i=mode){
+ mode=i;active('modes',mode)
+ let m=+$('m').value,e=mode===1?.5:+$('e').value/100
+ $('e').disabled=mode!==0
+ let q=1/(1+m*m),p=1-q,h=4*p*p*q,k=((m+1)/(m-1))**2
+ let x=q+e*h,y=q+(1-e)*h
+ if(mode===2){x=0;y=4*p*q}
+ let c=Math.min(1,k*x),top=Math.min(1,Math.ceil(Math.max(x,c,y)*10)/10)
+ txt('ev',mode===2?'—':pct(e));txt('mv',m+' to 1');txt('scale',pct(top))
+ txt('wire',['One bit →','No signal','No signal'][mode]);$('wire').classList.toggle('off',mode!==0)
+ txt('alice',mode===2?'Swap locally':'Measure & reset');txt('bob',mode===2?'Swap locally':mode===1?'Guess & rotate':'Decode & rotate')
+ txt('source','Less likely local outcome · '+pct(q))
+ txt('hint',mode===0?'Violation below '+pct((h-(k-1)*q)/(h*(k+1)))+' error for this ratio.':mode===1?'The receiver guesses at chance.':'Both sides have another plus state.')
+ if(h<=(k-1)*q&&mode===0)txt('hint','This ratio cannot violate the bound for this protocol.')
+ bar('x',x,top);bar('c',c,top);bar('y',y,top)
+ $('gap').innerHTML='<b>'+(y>c+1e-12?'Above the bound by '+ +(100*(y-c)).toFixed(5)+' percentage points.':'Within the separate-operation bound.')+'</b> '+(mode===2?'The spare pair can mimic a message.':y>c+1e-12?'The two failure rates cannot both come from the specified separate operations.':'This comparison alone cannot establish whether a message travelled.')
+}
+function law(i=curve){
+ curve=i;active('laws',curve)
+ let t=+$('t').value,g=[0,Math.log(2),Math.log(25),0][i]
+ function K(u){let r=i===0?u:i===3?0:Math.abs(Math.sin(g*u/2))/Math.sinh(g/2);return Math.hypot(1,r)+r}
+ let hi=[21,6,1.6,2][i],X=u=>52+54*u,Y=y=>182-(y-1)*155/(hi-1)
+ txt('tv',t);txt('gain',K(t).toFixed(4)+' ×')
+ let content=''
+ for(let v of [1,(hi+1)/2,hi])content+='<path stroke="#dce5e1" d="M52 '+Y(v)+'h540"/><text text-anchor="end" x="43" y="'+(Y(v)+5)+'">'+ +v.toFixed(2)+'</text>'
+ for(let x=0;x<=10;x+=2)content+='<text x="'+X(x)+'" y="209" text-anchor="middle">'+x+'</text>'
+ content+='<path fill="none" stroke="#00695d" stroke-width="3" d="'+Array.from({length:501},(_,j)=>(j?'L':'M')+X(j/50)+' '+Y(K(j/50))).join(' ')+'"/>'
+ content+='<path stroke="#a64416" stroke-dasharray="3 3" d="M'+X(t)+' 182V'+Y(K(t))+'"/><circle cx="'+X(t)+'" cy="'+Y(K(t))+'" r="6" fill="#a64416"/>'
+ $('graph').innerHTML=content
+ txt('lawInfo',i===0?'No exact return. Logarithms of 2 and 3 have an irrational ratio. The sharp gain recovers the absolute time separation.':i===3?'Every relative phase stays fixed. There is only one record on this orbit.':'The state repeats after '+(2*Math.PI/g).toFixed(4)+' time units. The gain alone cannot identify which lap was taken.')
+}
+const dx=Math.log(31213/31212),a=31212/250000,b=31213/250000
+function waitAt(i=-1){
+ if(i>=0)$('delay').value=[0,100,Math.PI/dx][i]
+ active('waits',i)
+ let d=+$('delay').value,r=(a+b)/2-Math.sqrt(a*b)*Math.cos(d*dx),alt=(a+b)/2+Math.sqrt(a*b)
+ txt('dv',+d.toFixed(4));bar('r',r,.25);bar('alt',alt,.25)
+ txt('atleast','Chance of at least one mismatch in 32 independent runs at this common time · '+pct(1-(1-r)**32)+'. '+(d<=100?'This is within the proposed time window.':'This lies outside the proposed time window.'))
+}
+bind('modes',scene);bind('laws',law);bind('waits',waitAt)
+$('m').oninput=$('e').oninput=()=>scene();$('t').oninput=()=>law();$('delay').oninput=()=>waitAt()
+$('reset').onclick=()=>{$('m').value=5;$('e').value=10;scene(0)}
+scene(0);law(0);waitAt(1)
+</script></body></html>

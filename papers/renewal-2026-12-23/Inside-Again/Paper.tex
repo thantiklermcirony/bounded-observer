@@ -1,0 +1,424 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=24mm,bottom=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,xcolor,graphicx}
+\usepackage[colorlinks=true,urlcolor=sea]{hyperref}
+\definecolor{ink}{HTML}{132F43}
+\definecolor{sea}{HTML}{006C64}
+\definecolor{rust}{HTML}{AA431A}
+\definecolor{pale}{HTML}{EBF5F1}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\sffamily\bfseries\color{sea}\large #1}\par\nobreak}
+\newcommand{\hd}[2]{{\sffamily\bfseries\color{sea}\small #1}\par\vspace{2pt}{\sffamily\bfseries\fontsize{22}{25}\selectfont #2}\par\vspace{5pt}}
+\newcommand{\boxnote}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-20pt\relax}{\sffamily #1}}\endgroup\par\smallskip}
+\newcommand{\src}[1]{\par\smallskip{\sffamily\small\color{sea}#1}\par}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\pagestyle{empty}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\id}{\mathbb{1}}
+\newcommand{\blank}{\ket{B}\bra{B}}
+\newcommand{\mc}{\mathcal{C}}
+\newcommand{\unit}{\mathrm i}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\Var}{\operatorname{Var}}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\avg}[1]{\left\langle #1\right\rangle}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Gam}{\gamma}
+\newcommand{\ans}{P_{\rm ok}}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\dimn}{\operatorname{dim}}
+\newcommand{\err}{\varepsilon}
+\newcommand{\bb}{\overline}
+\newcommand{\td}{\widetilde}
+\newcommand{\one}{\mathbf 1}
+\begin{document}
+\color{ink}\raggedbottom\fontsize{13}{17.1}\selectfont\setlength{\emergencystretch}{2em}
+\hd{01 \quad BOUNDED OBSERVER \quad / \quad LOCAL WORKING PAPER}{Can an observer leave the clock intact?}
+{\sffamily Daniel John Murray \hfill 23 December 2026}
+
+Give two observers the same pair of clocks. One clock is secretly ahead of the other. The first observer may do anything to read the difference. The second must leave the two clocks in their original joint state for every secret setting, after averaging over the answer. Do they prefer the same laws of motion?
+
+\boxnote{They can prefer opposite arrangements. For eight ticks the best single reading selects equal spacing. Under preservation, the equally spaced clock scores only \textbf{15/64}. A different clock reaches the sharp limit \textbf{20/64}. Both have exactly the same integer-time readings before the experiment.}
+
+The deciding feature is which energy pairs can be translated in opposite directions without leaving their common group. The largest possible preserved score is a familiar sum of greatest common divisors. Its prime factors specify a way to split the available clock into smaller parts.
+
+\sub{One detector, two different consequences}
+A fixed one-bit apparatus gets the parity of the offset right 75\% of the time in both examples. Its effect on the original clocks differs. On one model an independent check detects damage on about 21.2\% of odd-offset trials. In the other the clock state survives exactly. The same apparatus can damage the first clock even when its memory is so disordered that the answer is worthless.
+
+\sub{A third question changes the conclusion again}
+An unchanged average state can remain correlated with the recorded answer. Require the clocks to be ready for a statistically independent repetition as well and all advantage disappears. We calculate the price of relaxing that requirement.
+
+\src{Pages 2--5 define preservation. Pages 6--10 derive the arithmetic and the rates. Pages 11--14 treat the meter and repetition. Pages 15--19 test the consequences. All results are mathematical or simulated.}
+\newpage
+\hd{02 \quad THE SOURCE}{What counts as the same clock?}
+Follow \emph{Can two clocks discover their own law?} A clock has $n\ge2$ orthogonal tick states, and their span contains the entire orbit. The clock ray returns after $n$ ticks. In units of $2\pi/n$ per tick, subtract a common energy and write the levels as integers $a_x$, labelled by $x\in G=\mathbb Z/n\mathbb Z$ with $a_x\equiv x\pmod n$. In the energy basis,
+\[
+       \ket{t}=\frac{1}{\sqrt n}\sum_{x\in G}e^{-2\pi\ii a_x t/n}\ket{e_x}.
+\]
+Orthogonality of the ticks forces equal weight in each residue by finite Fourier inversion. Minimal orbit dimension gives one energy per residue. An extra occupied frequency in a residue changes the problem. The previous paper gives an independent-origin purity test for this premise.
+
+The hidden offset $d$ is uniform on $G$. A common unknown origin uniform over a cycle gives the density
+\[
+ \rho_d=\frac1n\int_0^n\ket{t,t+d}\bra{t,t+d}\,dt.
+\]
+For each occupied total $s$, let $S_s=\{y:a_{s-y}+a_y=s\}$, reducing all subscripts modulo $n$. Write $r_s=|S_s|$ and denote the energy pair $(s-y,y)$ by $\ket{s,y}$. With $\zeta=e^{-2\pi\ii/n}$,
+\[
+ \rho_d=\frac1{n^2}\sum_s\ket{v_{s,d}}\bra{v_{s,d}},\qquad
+ \ket{v_{s,d}}=\sum_{y\in S_s}\zeta^{yd}\ket{s,y}.
+\]
+Distinct totals lose their mutual phase on averaging. A group $s$ occurs with probability $r_s/n^2$ whatever $d$. The average of the $\rho_d$ over offsets is $I/n^2$. Each individual clock is maximally mixed for every offset.
+
+\src{The score throughout is the probability of guessing the entire offset unless parity is specified. The offset label is held back from the reader.}
+\newpage
+\hd{03 \quad THE PRESERVATION REQUIREMENT}{What survives a first reading?}
+Let $K_i$ be the operation matrices of an arbitrary quantum instrument. Several indices may report the same answer. The channel after discarding the outcome is $\Phi(X)=\sum_iK_i X K_i^\dagger$ with $\sum_iK_i^\dagger K_i=I$. Require
+\[
+                    \Phi(\rho_d)=\rho_d\quad\text{for all }d.
+\]
+This condition is stronger than preserving the average over $d$. It is weaker than returning a fresh source independent of the answer. It applies to the specified mixed states. Individual pure members of their common-origin preparation may change.
+
+\sub{A useful exact identity}
+The maximally mixed average implies $\Phi(I)=I$. For every Hermitian fixed point $X$ expand
+\[
+       \sum_i[K_i,X][K_i,X]^\dagger=\Phi(X^2)-X^2 .
+\]
+Its trace vanishes by trace preservation. Every summand is positive, so every $K_i$ commutes with each $\rho_d$. The adjoints also commute. Consequently every effect reporting an answer commutes with the entire algebra generated by the source states. This argument requires no prior restriction to energy-preserving meters.
+
+\sub{A distinction that cannot be avoided}
+If every actual pure input $\ket{t,t+d}$ must survive, the apparatus can learn nothing about $d$. In an isometric description, preserving a pure state leaves that state in product with an environment vector. Two inputs with nonzero overlap must give the same environment vector by preservation of inner products. The finite trigonometric overlaps have only isolated zeros unless identically zero. For any two inputs a third input with a generic origin overlaps both. This connects all environment vectors.
+
+\boxnote{The mixed, unknown-origin state is essential to the useful result. A guarantee about the ensemble does not protect every underlying history.}
+
+\src{Lean \quad Untouched.fromEnsemble, variance, invariantTrace and commute}
+\newpage
+\hd{04 \quad THE CLASSICAL INFORMATION}{A shift that stays inside the same group}
+Define the subgroup and its size
+\[
+ H_s=\{t\in G:S_s+t=S_s\},\qquad h_s=|H_s|.
+\]
+The following calculation will identify all information accessible under preservation. Fourier-transform the density matrices in $d$:
+\[
+ T_t=n\sum_d\zeta^{-td}\rho_d,\qquad
+ T_t\ket{s,y}=\begin{cases}\ket{s,y+t}&y+t\in S_s,\\0&\text{otherwise}.\end{cases}
+\]
+Thus $D_t=T_t^\dagger T_t$ tests whether the shift is possible. Their joint eigenvalue list at $(s,y)$ is the subset $S_s-y$ of possible shifts. Call this the signature of the pair.
+
+By page 3 a matrix element of any $K_i$ between unequal signatures vanishes. Within a group $s$ two labels $y,z$ have the same signature exactly when $z-y\in H_s$. An effect evaluated on $v_{s,d}$ can therefore involve only phase differences $\zeta^{(z-y)d}$ with $z-y$ a multiple of $n/h_s$. Its expectation depends only on $d\bmod h_s$.
+
+\sub{How to read that remainder}
+Inside a group $s$, $T_{n/h_s}$ permutes each coset of $H_s$ cyclically. Its eigenvalue on $v_{s,d}$ is $\zeta^{-dn/h_s}$. Measuring the group and this eigenvalue reveals the remainder while preserving each $\rho_d$ on average. It is enough to record $h_s$ and the remainder. Denote the associated orthogonal projectors by $P_{h,r}$.
+
+These coarser projectors belong to the algebra generated by the $\rho_d$. Indeed the signature determines its subgroup size, so the projection onto size $h$ is a sum of joint spectral projectors of the $D_t$. On that subspace take the spectral projectors of $T_{n/h}$. Each $K_i$ commutes with all $P_{h,r}$.
+
+\src{Lean \quad Signature.same, forbid and phase. Subscripts $r$ on projectors denote remainders.}
+\newpage
+\hd{05 \quad TWO DIFFERENT OPTIMA}{When a readable answer is reusable}
+Write $w_h=n^{-2}\sum_{s:h_s=h}r_s$. These weights sum to one. Under the preservation rule, all outcome statistics on the family $\rho_d$ can be simulated by drawing $h$ with weight $w_h$, receiving $d\bmod h$, then applying a classical random rule. Indeed the effect in each group depends only on this remainder. The choice of group given $h$ is independent of the offset. Conversely the projectors on page 4 realise this information.
+
+\textbf{Theorem 1.} The best whole-offset score and the maximum mutual information with the offset under preservation are
+\[
+ \boxed{\displaystyle P_{\rm keep}=\frac{1}{n^3}\sum_s r_s h_s,\qquad
+            I_{\rm keep}=\sum_h w_h\log_2 h .}
+\]
+Given $h$ the posterior is uniform among $n/h$ choices. The full classical record attains both bounds. A meter recording only one guess may lose information about $h$.
+
+Without preservation the previous paper gave $P_{\rm once}=\sum_s r_s^2/n^3$. In group $s$ the normalized input is pure. The sum of correct expectations over offsets is at most the sum of effect traces, $r_s$. The Fourier effects $\ket{v_{s,d}}\bra{v_{s,d}}/n$ attain that bound. Preservation replaces $r_s$ available directions by $h_s$ perfectly shareable alternatives. Equality holds exactly when each $S_s$ is one coset of its stabilizer.
+
+\sub{An equally spaced clock}
+For $a_x=x$, all groups are consecutive intervals. Only the middle interval contains all $n$ labels. A proper nonempty interval has no nonzero period on the cycle. Hence
+\[
+          P_{\rm keep}=\frac{2n-1}{n^2},\qquad
+          I_{\rm keep}=\frac{\log_2 n}{n}.
+\]
+The same formula applies to equally spaced energies in another generator order of the cyclic labels.
+
+\src{Lean \quad KeepLaw.classPayoff and attain}
+\newpage
+\hd{06 \quad A SHARP BOUND}{Where the greatest common divisor enters}
+Fix a shift $t$ of order $d=n/\gcd(n,t)$, and let $H$ be the subgroup it generates. If a pair $(x,y)$ lies in a group whose stabilizer contains $t$, it must satisfy
+\[
+       a_{x-u}+a_{y+u}=a_x+a_y \quad\text{for every }u\in H .
+\]
+Call such a pair compatible with $H$. The converse can fail if another pair at the same energy has a different response.
+
+For a given $x$ there is at most one compatible $y$ per coset of $H$. Indeed if $z$ is another in that coset, subtraction makes $a_{z+u}-a_{y+u}=a_z-a_y$ constant over $H$. Summing gives zero on the left by permutation. The energies are distinct, hence $z=y$. At most $n^2/d$ ordered pairs contribute to this shift.
+
+\textbf{Theorem 2.} For every $n$ the best possible score is
+\[
+ \boxed{\displaystyle
+   \max_a P_{\rm keep}
+      =\frac{1}{n^2}\sum_{t=0}^{n-1}\gcd(n,t)
+      =\frac1n\prod_{p^k\parallel n}\big[1+k(1-1/p)\big].}
+\]
+For the upper bound count the contributing shifts of each input pair, then interchange the two sums. The number for a pair in group $s$ is exactly $h_s$. Divide by $n^3$. There are $\varphi(d)$ shifts of each order $d\mid n$. Grouping them gives the displayed prime product.
+
+The same bound applied to the unique subgroup of order $p^j$ gives $\Pr(p^j\mid h_s)\le p^{-j}$. Summing contributions to the logarithm gives
+\[
+     I_{\rm keep}\le \sum_{p^k\parallel n}
+                  \frac{1-p^{-k}}{p-1}\log_2 p .
+\]
+Page 7 attains all these bounds at once.
+
+\src{Lean \quad Packing.pack, Divisors.oneShift and ceiling, KeepLaw.sumPayoff}
+\newpage
+\hd{07 \quad EXISTENCE}{How to build an optimal clock}
+Use the Chinese remainder decomposition of $G$ into its components of sizes $p^k$. Write each component in base $p$ with digits indexed by $j=0,\ldots,k-1$.
+
+Assign each digit an integer weight equal to $p^j$ modulo its own prime power and zero modulo every other prime power. These congruences leave the freedom to add multiples of $n$. Choose one digit at a time and make its weight strictly larger than twice the maximum value represented by all earlier digits together. Define $a_x$ as the sum of digits times their weights. Then $a_x\equiv x\pmod n$ and equal pair sums have exactly the same digit totals. A largest differing digit could not be cancelled by smaller contributions.
+
+\sub{Why this attains the bound}
+Consider a shift of order $d=\prod p^{j_p}$. Its subgroup changes the top $j_p$ digits in each prime component and leaves the lower digits alone. Restrict to pairs whose two digits sum to $p-1$ at all those top positions. The second high part is the digitwise complement of the first. Translating in opposite directions preserves this complement relation, including any carries within the high part.
+
+Every pair with that energy sum satisfies the same condition, by uniqueness of the digit totals. Thus the entire group is invariant. The fraction of ordered pairs selected is precisely $\prod p^{-j_p}=1/d$. It saturates the bound for that shift. The construction works simultaneously for all shifts.
+
+\sub{No artificial repetition is needed}
+One level is zero. A common divisor of all levels is coprime to $n$ because the residues are complete. Divide out this divisor and relabel the residues by the inverse multiplier. This permutes the subgroup structure and restores a primitive period. Complementing all digits reflects the spectrum. For even $n$, the span is odd since the unique binary component contributes an odd least digit. The levels can therefore be centred into opposite odd frequencies as in the preceding clock paper.
+
+\src{Construction checked directly through 96 ticks. The proof applies for every finite $n$.}
+\newpage
+\hd{08 \quad NECESSITY}{What the best score forces inside}
+The upper bound on page 6 sums separate nonnegative deficiencies. At equality each shift attains its limit. Thus for \emph{every} subgroup $H$, every first label $x$ finds exactly one compatible partner in each coset of $H$. Every compatible pair also belongs to an entire invariant energy group.
+
+\textbf{Theorem 3.} At the maximum preserved score, the visible energies admit an additive decomposition into lists of prime sizes, one list per prime factor with multiplicity.
+
+\textbf{Proof.} Compare two cosets, using $x=0$ as first label in the compatibility test. If their partners are $z,w$, then for every $u\in H$
+\[
+        a_{z+u}-a_z=a_0-a_{-u}=a_{w+u}-a_w .
+\]
+Take $w\in H$, replace $u$ by $u-w$ and subtract the value at $-w$. For each coset there is a representative $b=z-w$ with
+\[
+            a_{b+u}-a_0=(a_b-a_0)+(a_u-a_0).
+\]
+Now take a descending subgroup chain from $G$ to zero with successive prime indices. At each stage the energy list on the larger subgroup splits into translated copies of the next smaller list, one per coset. The formula preserves the labels under addition. Iteration gives the result with unique addresses.
+
+\sub{Why this is a statement about physics in the model}
+Map each occupied energy vector to the corresponding tuple of address kets. In these coordinates the generator, up to a scalar, is a sum of independent diagonal generators on factors of prime dimension. The uniform clock packet is a product in that basis. No spatial separation of factors follows. This is a forced representation of the occupied orbit. It says nothing about unmeasured parts of a device.
+
+A decomposition alone does not guarantee optimality. Different tuples of digit totals may give the same energy, spoiling the translation test.
+
+\src{Lean \quad Factor.partner, translated and digit prove the finite coset step.}
+\newpage
+\hd{09 \quad A COMPLETE BINARY TEST}{Which frequency coincidences matter?}
+Let $n=2^k$. The subgroup chain uses successive multiples of $2^j$. The previous result gives binary energies, up to a shift,
+\[
+          \sum_{j=0}^{k-1} b_j v_j,\quad b_j\in\{0,1\},\quad
+          v_j\equiv 2^j\pmod {2^{j+1}} .
+\]
+Exchanging the two labels in each factor allows $v_j>0$. Conversely these congruences give distinct residues by looking at the lowest differing bit. A shift by a multiple of $2^j$ preserves the lower bits and cycles through the possible higher parts as the shift ranges over its subgroup.
+
+\textbf{Theorem 4.} For such a clock the maximum preserved score holds exactly when, for every $j$,
+\[
+             v_j\ \notin\
+   \left\{\sum_{i<j}c_i v_i:c_i\in\{-2,-1,0,1,2\}\right\}.
+\]
+
+\textbf{Proof.} A pair with complementary bits in all positions from $j$ up is compatible with the subgroup of multiples of $2^j$. The high residue parts sum to a fixed value and remain complementary under opposite shifts. There are exactly as many such pairs as the packing limit. Hence these are all compatible pairs.
+
+If the test passes, every other representation of their energy has the same high digit totals. Otherwise the highest differing digit has changed from 1 to 0 or 2, producing precisely a forbidden relation. This gives invariance of the entire energy group, for each subgroup.
+
+If the test fails, take two pair sums with digit totals 1 and 0 at $j$ and both 1 above it. Choose the two lower totals in $\{0,1,2\}$ at each position to realise the signed difference in the relation. The energies agree. One pair is compatible and one is not, so their common group loses that shift. Equality is impossible.
+
+\src{The test permits some coincidences involving a highest difference of two. Requiring all pair sums to have unique digit totals would be stronger than necessary.}
+\newpage
+\hd{10 \quad THE EIGHT-TICK SELECTION}{A different least-speed clock}
+Choose the lowest mean squared frequency \emph{among} the best preserving clocks, with symmetric frequencies in units $\pi/n$. Centring gives signed sums $\pm v_0\pm v_1\pm\cdots$ with independent fair signs. The mean square is therefore $\sum_j v_j^2$ in squared frequency units.
+
+At eight ticks the unique rates in valuation order are $(7,6,4)$. They pass page 9 and cost 101. Any competitor costing at most 101 must have $v_2=4$. Then $v_1=6$ because 2 would give $v_2=2v_1$. The remaining positive odd choices are 1, 3, 5 and 7. Exclude the first three using $4=6-2$, $6=2\cdot3$ and $4=2\cdot5-6$. This leaves 7.
+
+\begin{center}
+\begin{tabular}{lrrr}
+Positive frequencies & Once & Preserved & Mean square\\\hline
+$1,3,5,7$ & $43/64$ & $15/64$ & 21\\
+$7,11,17,19$ & $21/64$ & $16/64$ & 205\\
+$3,5,9,17$ & $28/64$ & $20/64$ & 101\\
+$13,15,25,27$ & $27/64$ & $20/64$ & 437
+\end{tabular}
+\end{center}
+For the original binary sign construction use the four signed plane rates $(17,3,5,-9)$ instead of $(1,3,5,7)$. They agree modulo 16. Every integer-time sign operator remains identical. Between ticks the curvature at zero changes by the factor $101/21$.
+
+\sub{A pattern that fails}
+The minima for 2, 4 and 8 ticks suggest $v_j=n-2^j$. At 16 this gives $(15,14,12,8)$ and fails since $8=-2\cdot15+14+2\cdot12$. The score is $189/1024$, below $3/16$. A finite search instead gives $(19,14,12,8)$.
+
+\src{Lean \quad ThreeRates.feasible, minimal and unique. Larger finite searches are in binary.py.}
+\newpage
+\hd{11 \quad THE COST OF THE DETECTOR}{How much order must a meter bring?}
+Let a meter have dimension $M$ divisible by $n$, state $\tau$ with decreasing eigenvalues $\lambda_i$ and no other ancilla. Use an arbitrary joint unitary, then measure the meter. Keep the original clock states exactly after discarding the answer. Put $L(k)=\sum_{i=1}^k\lambda_i$.
+
+\textbf{Theorem 5.} In this architecture the sharp score is
+\[
+               P_\tau=\frac1n\sum_h w_h\, h\,L(M/h).
+\]
+\textbf{Proof.} Each matrix element of the unitary from an occupied input meter eigenvector to any output basis vector is, up to scale, a Kraus operator of the clock channel. It preserves $P_{h,r}$ by page 4. Conditional on $h,r$ and averaging over compatible offsets, the input clock state is maximally mixed on that subspace because the unconditional clock average is maximally mixed. Its dimension $b$ is the same for every remainder at this $h$.
+
+For fixed $h$ group all proposed answers by remainder. Call the meter effects $E_r$, with sum $I_M$. Conditional success at the remainder is an expectation of $I_b\otimes E_r$ on an output with eigenvalues $\lambda_i/b$ repeated $b$ times. An effect of trace $b\Tr E_r$ collects at most the top eigenvalue mass up to that trace. This follows by allocating diagonal weights between zero and one in decreasing order. Thus success is at most $L(\Tr E_r)$ with linear interpolation. Concavity and averaging give $L(M/h)$. Full guessing costs a further factor $h/n$ by page 5.
+
+For equality, partition the $M$ pointer positions equally among the $n$ guesses. Controlled by $P_{h,r}$ permute the $M/h$ most probable inputs onto the positions whose guesses have remainder $r$ modulo $h$. Complete to a permutation on each branch. This commutes with the source and its free energy. A Hermitian logarithm implements the unitary at a chosen time.
+
+\src{Lean \quad Budget.allocate and threshold check scalar allocation. The matrix step is given here.}
+\newpage
+\hd{12 \quad THERMAL AND MIXED METERS}{Three bits to reach the ceiling}
+If the meter is uniform on $R$ levels, the score simplifies to
+\[
+           P_\tau=\frac1n\sum_h w_h\min(h,M/R).
+\]
+The parameter $\log_2(M/R)$ is the entropy deficit from the uniform meter. With no deficit, exact preservation forces guessing. At eight ticks with an eight-state meter we obtain the following percentages of correct whole offsets.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+Clean bits & 0 & 1 & 2 & 3\\\hline
+Equal gaps &12.5 &14.0625 &17.1875 &23.4375\\
+Sparse &12.5 &15.625 &18.75 &25\\
+Rates 7, 6, 4 &12.5 &18.75 &25 &31.25
+\end{tabular}
+\end{center}
+
+\sub{Why a little well-placed disorder still matters}
+If the levels have a common reflection centre there is a group containing all $n$ partners. It has $h=n$ and occurs with probability $1/n$. To attain the unrestricted preserving score the meter must give $L(M/n)=1$ there. Equivalently its rank is at most $M/n$. This condition also suffices for every smaller $h$.
+
+The entropy deficit must therefore be at least $\log_2 n$ bits. Equality is attainable by a uniform state of rank $M/n$. A high entropy deficit alone need not suffice if a tail of very small eigenvalues still gives full rank. At finite temperature a finite Gibbs meter with finite energies has full rank, so even the central group entails a strict loss of at least $(1-L(M/n))/n$.
+
+\boxnote{The best preserving eight-tick record carries at most 0.875 bits of mutual information on average. Three bits of initial order are needed to hit its exact success ceiling in this meter model. A rare perfectly readable group sets a stricter requirement than the mean.}
+
+\src{This is a single-use requirement with an initially independent meter. It is not a lower bound in joules or a universal cost of resetting any observer.}
+\newpage
+\hd{13 \quad THE FRESHNESS REQUIREMENT}{An unchanged source may remember you}
+Let $\Omega_d$ be the joint post-read state of the clocks and the classical guess $Y$. The clock marginal is exactly $\rho_d$. Write $p_d$ for the guess distribution. Define the residual correlation by
+\[
+        \epsilon=\frac1n\sum_d\frac12
+          \left\|\Omega_d-\rho_d\otimes\operatorname{diag}(p_d)\right\|_1.
+\]
+The comparison uses the actual record kept by the observer. Extra retained records can increase this distance.
+
+\textbf{Theorem 6.} Let $w=w_1$ and $P$ be the success probability. Then
+\[
+                 \epsilon\ge 2w\,|P-1/n|.
+\]
+Indeed, test whether the remaining clocks are in the $h=1$ subspace and whether the record was correct. Channel branches commute with that subspace. Its probability is $w$ and inside it no offset information is accessible. The actual joint event thus has probability $w/n$ across the uniform inputs. Under the product comparison it has probability $wP$. All four entries in the two-by-two table differ in absolute value by $w|P-1/n|$. Taking half their sum proves the bound. Extremal energy pairs ensure $w>0$.
+
+\sub{A sharp line for equal gaps}
+Here $w=1-1/n$. In the full group reveal the true offset with probability $\alpha$ and otherwise output a uniform guess. Outside it always output a uniform guess. This leaves both clock groups unchanged. Direct calculation gives
+\[
+ P=1/n+\alpha(1-1/n)/n,\qquad
+ \epsilon=2(1-1/n)(P-1/n).
+\]
+At eight ticks attaining $15/64$ requires at least $49/256$ residual correlation. If every reported outcome must leave exactly the same clock state for each fixed offset, $\epsilon=0$ and even a very large meter can only guess. Repeated readings of a shared classical fact cannot turn it into fresh independent evidence.
+
+\src{Lean \quad Reset.cost, independent and achieved}
+\newpage
+\hd{14 \quad THE ENTIRE TRADEOFF}{How much correlation may remain?}
+For each $h$ let $q_h(z)$ be a probability law on the $n$ error labels $z=Y-d$, periodic modulo $h$. Put $\bar q=\sum_h w_h q_h$. The sharp success at a budget $e$ is the solution of
+\[
+   \max \bar q(0),\qquad
+   \sum_h w_h \frac12\sum_z |q_h(z)-\bar q(z)|\le e .
+\]
+This calculation allows general randomised instruments. It does not additionally impose the finite meter spectrum from page 11.
+
+For necessity, measure the remaining size $h$ after the read. Its joint distribution with the guess is the distribution of the original size and the guess, because every operation matrix commutes with the size projector. Given $h$, the guess depends on $d$ only through $d\bmod h$. Average the errors over uniform $d$. This gives exactly the stated periodicity, and discarding the extra information cannot increase trace distance.
+
+For sufficiency, read $P_{h,r}$ and draw a guess using the designated law of the error. Periodicity makes the choice possible without knowing $d$ beyond $r$. Retain only the guess. Conditional states of distinct size lie in orthogonal subspaces, and at fixed $d,h$ there is just one remainder. Hence the joint distance equals the displayed expression.
+
+\begin{center}\includegraphics[width=.99\linewidth]{curve.pdf}\end{center}
+The linear programs use absolute-value slack variables. For the three curves, rational primal and dual certificates agree at each change in slope. Feasible mixtures and the affine dual bounds certify the segments. The exact full-score costs are $49/256$, $15/64$ and $45/128$, respectively for equal, sparse and least-speed preserving clocks.
+
+\src{Calculation \quad renew.py and renew.txt}
+\newpage
+\hd{15 \quad A READER WITH ONE BIT}{The same answer can have two prices}
+Compare the regular list $a=(0,1,2,3,4,5,6,7)$ with the least-speed preserving list $a=(8,1,2,-5,12,5,6,-1)$ in residue order. Both have $a_x\equiv x\bmod8$ and $a_{7-x}=7-a_x$. Their symmetric frequencies are $(2a_x-7)\pi/8$.
+
+On pairs $(x,y)$ select those with one label below 4 and the other at least 4. Let $D$ project onto that set. On it let $T$ add 4 modulo 8 to both labels and set $T=0$ elsewhere. Then $T^2=D$ and
+\[
+                   P=(D-T)/2
+\]
+is a projection. In either list $a_{x+4}-a_x$ equals 4 for $x<4$. Thus $P$ commutes with the free pair energy in both devices.
+
+Prepare a single bit with $Z$ polarization $c\in[0,1]$. Use one constant Hamiltonian $H_{\rm free}+P\otimes X$ where $X$ flips the bit. Read its computational label as an estimate of offset parity. Exactly half of all pairs are selected by $D$. Within a selected pair the relative phase under $T$ is $(-1)^d$. The probability of $P$ is zero on even offsets and one half on odd offsets. Therefore
+\[
+          \Pr(\text{parity correct at }t)=\tfrac12+\tfrac c4\sin^2 t .
+\]
+In the second list every energy group touching the selected pairs is wholly selected. Each $v_{s,d}$ is an eigenvector of $P$. Hence all $\rho_d$ are preserved by this interaction at every time. The regular list has groups partly inside and partly outside the selection.
+
+\boxnote{With a clean bit the peak score is 75\% for either law. Throughout $[\pi/4,3\pi/4]$ it is at least 62.5\%. The calibration below examines the clocks left behind.}
+\newpage
+\hd{16 \quad CHECKING THE DAMAGE}{A second observation separates the cases}
+At $t=\pi/2$ the unread meter dephases the clocks between $P$ and $I-P$, independently of $c$. The cross term contains the initial bit expectation of $X$, which is zero. In particular a completely random bit acquires no offset advantage yet still induces the same disturbance.
+
+For calibration use a known odd offset. After the first read test whether the clocks still lie in the support of their original mixed state, using the projection
+\[
+          Q_d=\sum_s \ket{v_{s,d}}\bra{v_{s,d}}/r_s .
+\]
+This is an independent return test specified by the prepared model and offset. Calibration requires that support measurement. It is not an identical blind classifier on two unknown devices.
+
+Let $m_s$ count the selected pairs in $s$. For odd $d$ the selected component lies in $P$. In a fixed group, after dephasing, the acceptance probability is $(m_s/r_s)^2+(1-m_s/r_s)^2$. Hence the failure probability is
+\[
+      \frac1{64}\sum_s\frac{2m_s(r_s-m_s)}{r_s}.
+\]
+For the regular list the partial groups have $(r_s,m_s)=(5,2),(6,4),(7,6)$ each twice. Failure is $89/420$. For the preserving list there are no partial groups. Failure is zero.
+
+\sub{A finite test}
+Under the regular ideal model, twenty independent odd-offset trials have probability $(331/420)^{20}<0.01$ of showing no failure. A single failure would contradict exact preservation given ideal calibrations. An implemented test needs controls for errors in the input support and the final projector. The calculated probability is not a measurement of hardware performance.
+
+Reading only the first bit would miss this contrast. Repeating the same nondisturbing question on a single copy can give exactly the same answer many times.
+
+\src{Lean \quad Parity.eightLeak and twenty. Full propagators \quad parity.py}
+\newpage
+\hd{17 \quad MODEL UNCERTAINTY}{What if the reader does not know the law?}
+Assume now one and the same quantum instrument as a map on the two input clocks. Suppose it preserves the regular source for every offset. Compare any alternative with the same residue convention and $a_{n-1-x}=n-1-a_x$. The instrument need not preserve this alternative.
+
+\textbf{Theorem 7.} The outcome statistics of this fixed map are identical on these sources for every offset.
+
+\textbf{Proof.} The regular signature at $(x,y)$ consists of a cyclic interval about zero. In the direction $(x-t,y+t)$ the two extents are
+\[
+            \min(x,n-1-y),\qquad \min(y,n-1-x).
+\]
+The middle anti-diagonal gives the whole circle. Otherwise the interval omits at least one residue and the two extents are recovered uniquely. Equal proper signatures therefore identify the same pair or its reflected partner $(n-1-y,n-1-x)$.
+
+In the symmetric alternative the latter partner has total $2(n-1)-a_x-a_y$. It coincides with the original total only if $a_x+a_y=n-1$. By injectivity and reflection this forces $x+y=n-1$, outside the proper case. Consequently, projecting each density onto regular signature blocks leaves just diagonal entries outside the middle anti-diagonal. On the middle anti-diagonal all alternatives have exactly the same coherent block. These projected states agree. Every effect of the stated map is block diagonal by page 4. This proves the claim.
+
+\boxnote{A common external map and a common coupling to two unknown free Hamiltonians are different experimental assumptions. A fixed coupling can generate different maps. The preceding clock paper used that freedom. The meter on page 15 has the same reduced statistics and fails to preserve the regular source.}
+
+\src{Lean \quad Blind.reflection and common. Calculation \quad matrix.py}
+\newpage
+\hd{18 \quad A ROBUST TEST}{Measure how often the signature changes}
+A calibration can catch a reader extracting more than a regular preserving observer could. Pick an energy pair uniformly at random, record its regular signature and test the signature again at the output. Call the chance of change $\delta$. This is a basis-input test of the channel. It differs from the return projection of page 16.
+
+Write $W$ for an isometry implementing the fixed instrument, with the answer in an output register. Include unread degrees of freedom. Let $R_i$ be the regular signature projections and set
+\[
+             W_0=\sum_i(R_i\otimes I)W R_i .
+\]
+This contraction keeps only the signature-preserving part. The mean squared norm of $(W-W_0)$ on either uniform offset ensemble equals $\delta$ since its mean density is $I/n^2$.
+
+For $W_0$ the retained data outside the middle anti-diagonal are independent of the offset by page 17. Even allowing perfect guessing on the middle, its subnormalised success is at most $B=(2n-1)/n^2$. Projecting onto correct answers and using the triangle inequality across all offsets gives
+\[
+                    \sqrt P\le\sqrt B+\sqrt\delta .
+\]
+At eight ticks a score of at least $2/3$ requires $\delta>0.10$. The actual disturbance of a particular input ensemble is a separate question.
+
+For distinguishing two labelled alternatives with equal priors, even if $d$ is supplied to the analyst afterwards, success is at most $1/2+\sqrt\delta$. Indeed the average half trace norm between the true output and its $W_0$ counterpart is at most $\sqrt\delta$ by expanding the difference of the two outer products and applying Cauchy--Schwarz. Retain the meter outcomes, discarding the clocks. The two $W_0$ outcome laws agree, giving total variation at most $2\sqrt\delta$ for the original outcomes.
+
+\src{This bound needs the same effective map in all trials. Lean \quad KeepLaw.screen and front, Blind.gain}
+\newpage
+\hd{19 \quad CONTEXT AND SCOPE}{What a record can and cannot select}
+\sub{Prior work}
+\href{https://arxiv.org/abs/quant-ph/0101144}{Koashi and Imoto} analyse operations preserving a partially known family of states. \href{https://arxiv.org/abs/1710.01599}{Kuramochi} treats information accessible without disturbance in statistical experiments. Our starting question belongs to that established subject. Pages 3--5 work out the shareable information explicitly for this common-origin clock family.
+
+\href{https://arxiv.org/abs/1005.5659}{Heinosaari and Wolf} study nondisturbance of observables. Our preservation condition fixes states. The \href{https://arxiv.org/abs/quant-ph/9511010}{no-broadcasting theorem} concerns copying a whole family of quantum states. The present reader copies only classical remainders. The arithmetic function in the upper bound is a standard gcd sum, part of the family studied by \href{https://arxiv.org/abs/2002.11984}{Kaltenböck and colleagues}. No priority claim is made.
+
+\sub{What this adds to the programme}
+The \href{https://thantiklermcirony.github.io/bounded-observer/records.html}{public programme through R22} studies internal clocks and record costs. The earlier local studies \emph{Can one question reveal a memory?} and \emph{Can two clocks discover their own law?} supply the binary orbit and the single-read problem. This paper gives the opposite preference that can arise under exact preservation and a quantitative penalty for independent reuse.
+
+A requirement to be an observer does not specify which of these tasks matters. Maximising a single answer, preserving a usable statistical state and fully renewing it select different possibilities. The prime factors describe a finite cyclic address space. Inferring prime structure in particles or spacetime would require a new physical argument.
+
+The next physical question is whether an internally supplied stream of fresh comparisons can be sustained by a finite flow of order while the apparatus retains independent evidence. The project still assumes quantum composition, the source, meter access and the task.
+
+\src{Checks.md indexes 61 Lean statements and separates them from paper proofs, finite searches and proposed experimental tests.}
+\end{document}

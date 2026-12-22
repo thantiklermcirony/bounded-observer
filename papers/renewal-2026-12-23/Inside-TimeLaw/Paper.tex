@@ -1,0 +1,461 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=24mm,bottom=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,xcolor,graphicx}
+\usepackage[colorlinks=true,urlcolor=sea]{hyperref}
+\definecolor{ink}{HTML}{132F43}
+\definecolor{sea}{HTML}{006C64}
+\definecolor{rust}{HTML}{AA431A}
+\definecolor{pale}{HTML}{EBF5F1}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\sffamily\bfseries\color{sea}\large #1}\par\nobreak}
+\newcommand{\hd}[2]{{\sffamily\bfseries\color{sea}\small #1}\par\vspace{2pt}{\sffamily\bfseries\fontsize{22}{25}\selectfont #2}\par\vspace{5pt}}
+\newcommand{\boxnote}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-20pt\relax}{\sffamily #1}}\endgroup\par\smallskip}
+\newcommand{\src}[1]{\par\smallskip{\sffamily\small\color{sea}#1}\par}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\pagestyle{empty}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\id}{\mathbb{1}}
+\newcommand{\blank}{\ket{B}\bra{B}}
+\newcommand{\mc}{\mathcal{C}}
+\newcommand{\unit}{\mathrm i}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\Var}{\operatorname{Var}}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\avg}[1]{\left\langle #1\right\rangle}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Gam}{\gamma}
+\newcommand{\ans}{P_{\rm ok}}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\dimn}{\operatorname{dim}}
+\newcommand{\err}{\varepsilon}
+\newcommand{\bb}{\overline}
+\newcommand{\td}{\widetilde}
+\newcommand{\one}{\mathbf 1}
+\begin{document}
+\color{ink}\raggedbottom\fontsize{12.5}{16.4}\selectfont\setlength{\emergencystretch}{2em}
+\hd{01 \quad BOUNDED OBSERVER \quad / \quad LOCAL WORKING PAPER}{Can a shared record define time?}
+Daniel John Murray \hfill 23 December 2026
+
+Two laboratories share many identical quantum records. Each can change everything on its own side. During the test neither can send a message. Which other records are safe from \emph{every} operation that leaves the original almost intact, even when many copies are used?
+
+\boxnote{In this finite model the correlated answers form a single family. With a common choice of origin, their relative phases move in proportion to the logarithms of the original probabilities. No clock, energy spectrum or law of motion is supplied to the test.}
+
+Three qualifications matter. The record is initially a pure state across a specified division. The premise compares errors uniformly over arbitrarily large finite experiments. The resulting parameter labels possible records. A physical system still needs a reason to follow this curve.
+
+\sub{Why ask this after R22?}
+R22 exhibited a clock that reports a change in an isolated bit. A subsequent three-hand example did the same with unbiased individual clocks. In both, comparing two configurations did not establish that one common time elapsed. Here we work backwards. What restriction on a comparison could select a common time?
+
+\sub{A way to break the result}
+Allow a repeatable message from one side to the other. If the transmitted state can depend on what was sent, every distinct correlated answer can now be disturbed while the original is nearly preserved. For a two-to-one reference, one classical bit with enough spare pairs already suffices. A separate finite test can detect a communication advantage with only one pair per trial.
+
+\src{Pages 2--9 give the classification and sharp error ratio. Pages 10--12 cover addition and a three-pair comparison. Pages 13--17 treat communication. Pages 18--19 give the one-pair test. Page 20 gives context and limitations. These are deductions and finite calculations. No experimental data are used.}
+
+\newpage
+\hd{02 \quad A PRECISE QUESTION}{What is allowed at the two sides?}
+Fix $d\ge2$, $p_i>0$, $\sum_i p_i=1$, and a pure reference in Schmidt form on two $d$-dimensional registers,
+\[
+  \ket{\Omega}=\sum_i\sqrt{p_i}\ket{ii},\qquad
+  \rho=\sum_i p_i\ket i\bra i .
+\]
+Write a ket's name also for its density matrix when it is a channel input. Work on the occupied Schmidt spaces. A change of local bases transports the construction. Each laboratory can act collectively on all its own copies. Initially the parties have no extra shared resource. A local channel can append private workspace and discard it.
+
+For a fixed candidate $\sigma$, require that for \emph{every} sequence of copy counts $n$ and allowed operations $C_n$, with $D$ half the trace norm distance,
+\[
+ D(C_n(\Omega^{\otimes n}),\Omega^{\otimes n})\to0
+ \ \Longrightarrow\
+ D(C_n(\sigma^{\otimes n}),\sigma^{\otimes n})\to0 .
+\]
+Both tests use the same operation on the same spaces. The number of copies may stay fixed. A correlated state means a state different from the product of its marginals.
+
+\sub{Theorem 1. All the correlated answers}
+For separate unitaries, and also for all product channels $C_n=A_n\otimes B_n$, the correlated answers are precisely
+\[
+ \boxed{\ket{\Omega_t}=\sum_i\sqrt{p_i}\,e^{\ii t\log p_i}\ket{ii},
+                    \qquad t\in\mathbb R.}
+\]
+With all product channels the only additional answer is $\rho\otimes\rho$. Indeed a unilateral reset on a rare word will force each independent marginal to be $\rho$ (page 3). Conversely partial trace and the triangle inequality give the product conclusion.
+
+The result is invariant under adding a common phase. If all $p_i$ agree the family consists of a single state. We do not classify the independent answers for the smaller class of unitary tests.
+
+\newpage
+\hd{03 \quad FINITE TESTS, UNBOUNDED SIZE}{Why a uniform limit has force}
+For a pure target $\psi$ write
+\[
+ L_\psi(C)=1-\bra\psi C(\ket\psi\bra\psi)\ket\psi.
+\]
+This is the probability of failing a projection back onto the prepared state. We use $L\le D\le\sqrt L$ for a pure target. The lower bound follows by that measurement. The upper bound follows by decomposing the output into pure states, applying the pure-state distance formula, convexity and Cauchy--Schwarz.
+
+\sub{Amplification}
+For two pure targets, the implication on page 2 is equivalent to the existence of a common finite $K$ such that $L_{\sigma^{\otimes n}}\le K^2 L_{\Omega^{\otimes n}}$ for every test, provided independent repetitions are allowed. The forward implication gives some $e>0$ such that $x<e$ implies $y<1/2$, for the two losses $x,y$. Otherwise a sequence violates the condition.
+
+If $y>0$, repeat the test $m=\lceil 1/y\rceil$ times. The new losses are $1-(1-x)^m\le mx$ and $1-(1-y)^m\ge1/2$. Hence $mx\ge e$ and $y\le2x/e$. The reverse implication is immediate. A failed uniform test can be amplified to near-perfect separation by repeating a slowly increasing number of times.
+
+\sub{Independent candidates}
+Suppose one marginal differs from $\rho$. A basis vector in a suitable basis then has probability $q>p>0$ in that marginal and the reference marginal respectively. On $n$ copies test for that repeated vector on one side. If present replace it by an orthogonal word. The reference projection succeeds with probability at least $(1-p^n)^2$. The candidate output never contains the tested word. For $m=\lceil q^{-n}\rceil$ independent blocks the reference loss tends to zero, yet initially the candidate exhibits the word at least once with probability at least $1/2$.
+
+\src{Lean \quad Amplify.upper, detected, ratio, rare and marginal. The reset uses a channel. The next page requires only reversible tests for correlated candidates.}
+
+\newpage
+\hd{04 \quad NO PURITY ASSUMPTION ON THE CANDIDATE}{Two copies force a choice}
+Exact local symmetries of the reference must fix the candidate. Independent phase choices on the first side and their complex conjugates on the second force $\sigma$ to have only diagonal populations $P_{ij}$ and a block $C_{ij}=\bra{ii}\sigma\ket{jj}$.
+
+If $C_{ij}\ne0$ for $i\ne j$ and $P_{kl}>0$ for $k\ne l$, use two copies. The matrix element $C_{ij}P_{kl}$ acquires the phase
+$\theta_{ik}-\theta_{il}-\theta_{jk}+\theta_{jl}$ under diagonal phases on whole words. This can change its sign. Hence the two features cannot coexist.
+
+\sub{If there is no coherence}
+Mix the first laboratory's two words $ij,ji$ ($i\ne j$) by a real Hadamard, and use the same matrix on the second side. Their reference weights coincide. On diagonal inputs this averages the two rows of probabilities, and also the corresponding columns. Invariance makes the rows equal even inside the averaged square. Thus $P_{ik}P_{jl}=P_{jk}P_{il}$ for all $k,l$. Summing gives independent marginals.
+
+\sub{If there is coherence}
+Only the matched block remains. Write $q_i=C_{ii}$. The same rotation gives probability $(q_iq_j-|C_{ij}|^2)/2$ for the two now mismatched words. This must vanish. Positivity and equality in the Gram matrix Cauchy--Schwarz inequality make the block rank one. Its state is $\sum_i\sqrt{q_i}z_i\ket{ii}$ with unit phases.
+
+Flip the first side's sign on the single word $i^n$. The two losses are $4p_i^n(1-p_i^n)$ and $4q_i^n(1-q_i^n)$. Since a correlated pure candidate has every $q_i<1$, page 3 excludes any $q_i>p_i$. Normalization gives $q=p$.
+
+\src{Lean \quad Joint checks the population factorization, branch split and Gram equality under the stated matrix constraints. The reduction of the physical tests to those constraints is written here.}
+
+\newpage
+\hd{05 \quad TWO-WORD ROTATIONS}{How much larger can an error become?}
+For words $i,j$ of the same length write $a,b$ for their positive reference amplitudes, $x=\log(a^2/b^2)$, and $e^{\ii\theta}=z_i/z_j$ for their candidate phase ratio, multiplying the single-letter phases along each word.
+
+Rotate the pair on each side through a small angle $w$. Use the matrices
+\[
+ U=\begin{pmatrix}\cos w&z\sin w\\-\bar z\sin w&\cos w\end{pmatrix},
+ \quad V=U\big|_{z=1},\qquad |z|=1.
+\]
+The amplitude matrix transforms by $M\mapsto UMV^T$. Taking the initial phases to be $e^{\ii\theta},1$ up to common phase on the pair, the first derivative is off diagonal. Each of its two entries has magnitude $|a e^{\ii\theta}-bz|$. Thus the loss has leading term $2w^2|a e^{\ii\theta}-bz|^2$. Set $\theta=0$ for the reference.
+
+\sub{The sharp scalar test}
+A finite gain $K\ge1$ must satisfy for every $z$
+\[
+ |a e^{\ii\theta}-bz|\le K|a-bz|.
+\]
+If $a=b$ this forces identical phases. Otherwise, after squaring and maximizing the linear term over the unit circle, with $m=(a^2+b^2)/(2ab)=\cosh(x/2)$, the requirement is
+\[
+ 2K^2(1-\cos\theta)\le(K^2-1)^2(m^2-1).
+\]
+Equivalently
+\[
+ r=\frac{|\sin(\theta/2)|}{|\sinh(x/2)|},
+ \qquad K\ge r+\sqrt{1+r^2}.
+\]
+An equal-weight collision carrying unequal phases has infinite gain. Assign gain one to a harmless tie. Write $K_n$ for the maximum over pairs of length $n$.
+
+\src{Lean \quad Gain.disk, sharp, spiral and solve. Restricting both rotations to the same real matrix can miss the largest error.}
+
+\newpage
+\hd{06 \quad A SINGLE RATE}{From comparisons to the logarithm}
+Let $G$ be the additive subgroup of $\mathbb R$ generated by log probability ratios. Every element is a difference of log weights of equal-length words. Fix one baseline letter and realize signed integer combinations by exchanging each letter with the baseline on the appropriate side.
+
+No phase difference can survive at $x=0$. Thus the ratios define a character of $G$. The bound on page 5 forces continuity at zero, including along arbitrarily long words. A continuous character has the form $e^{\ii t x}$.
+
+\sub{Elementary argument in turns}
+Here is a proof that avoids assuming any continuous time parameter. Record differences as $(x,y)$, measuring phase in turns modulo integers. The lifted pairs form an additive group including $(0,1)$. For some $\delta>0$ all $|x|\le\delta$ have phase within $1/8$ of an integer. At zero, repeating the pair forces an integer phase.
+
+If there is a gap above zero in $G$, its least positive member generates the group by division with remainder. For a dense group take $0<h\le\delta$ with phase representative $|u|\le1/8$. For $0\le r<h$ let $|v|\le1/8$ represent its phase. Repeatedly add $(r,v)$, subtracting $(h,u)$ when the first coordinate reaches $h$. At every step the second coordinate before reduction modulo one is at most $3/8$ in magnitude. It must therefore stay within $1/8$ of zero.
+
+After $N$ steps the remaining $(X,Y)$ satisfies $hY-Xu=N(hv-ru)$. The left side stays bounded. Hence $hv=ru$. Division by $h$ now fixes the slope throughout $G$. The trivial subgroup is immediate. Converting turns to radians gives the family on page 2.
+
+Conversely $|\sin(tx/2)|\le |t|\,|\sinh(x/2)|$ gives a finite two-word bound. We still have to show that larger operations cannot evade it.
+
+\src{Lean \quad Turns.common, TimeLaw.one and Orbit.one prove the slope equivalence for the integer word differences and circle tests. No differentiability of a proposed dynamics is assumed.}
+
+\newpage
+\hd{07 \quad FROM TWO WORDS TO ALL WORDS}{Why the scalar test suffices}
+The following comparison for singular values will also handle discarded local memory. Use Frobenius norm. Write
+\[
+ M=\sum_i a_i u_i v_i^\dagger,\qquad N=\sum_j b_j s_j t_j^\dagger
+\]
+with orthonormal columns in each of the four lists and nonnegative coefficients. Replace the two lists of coefficients by complex numbers $A_i,B_j$, keeping the vectors, to obtain $M',N'$. Suppose
+\[
+ |A_i-zB_j|\le K|a_i-zb_j|\quad(|z|=1),\quad
+ |A_i|\le Ka_i,\quad |B_j|\le Kb_j .
+\]
+Then $\|M'-N'\|_F\le K\|M-N\|_F$.
+
+\textbf{Proof.} Set $w_{ij}z_{ij}=\langle u_i,s_j\rangle\langle t_j,v_i\rangle$ with $w_{ij}\ge0$ and $|z_{ij}|=1$. Each row and column sum of $w$ is at most one by Cauchy--Schwarz. The squared output distance is exactly
+\begin{align*}
+ &\sum_i(1-\sum_j w_{ij})|A_i|^2+\sum_j(1-\sum_i w_{ij})|B_j|^2\\
+ &\qquad+\sum_{ij}w_{ij}|A_i-z_{ij}B_j|^2 .
+\end{align*}
+Apply the bounds term by term. This is the finite comparison behind singular value Lipschitz estimates. The complex phase in the test matters.
+
+\sub{Reversible operations at fixed size}
+Take $M=UDV^T$, $N=\lambda D$ for the reference diagonal $D$ and the best unit scalar $\lambda$ aligning the overlaps. Put the word phases on both lists of singular coefficients. Page 5 applies with $K_n$. Thus the minimum vector distance up to phase grows by at most $K_n$. The same holds for $\sqrt L$, since its square is the squared vector distance times $(1+|\text{overlap}|)/2$, a decreasing extra factor when the loss increases. The rotations on page 5 approach the bound.
+
+\src{Lean \quad Transfer.identity, cross and estimate. See Andersson, Carlsson and Perfekt for the general singular value calculus.}
+
+\newpage
+\hd{08 \quad WHEN MEMORY IS DISCARDED}{Private workspaces obey the same limit}
+\textbf{Theorem 2.} For any candidate with the matched amplitudes and word phases of page 5, the optimal gain in $\sqrt L$ at size $n$ is $K_n$ for local unitaries and lies between $K_n$ and $K_{2n}$ for product channels. Taking the supremum over sizes gives the same sharp constant for both.
+
+Represent each local channel by an isometry into system and private environment. The amplitude matrix $M=UDV^T$ of the joint output before discarding environments has singular values $a_i$, the diagonal of $D$. Projection onto the desired system state gives
+\[
+  \sqrt{L_0}=\min_C\|M-D\otimes C\|_F .
+\]
+Use a minimizing environment matrix $C$ with singular values $c_l$. The candidate is $D'=\mathrm{diag}(a_i z_i)$, its global output has coefficients $a_i z_i$ on the same singular vectors as $M$.
+
+\sub{The only extension required}
+Assume $K=K_{2n}$ is finite. On the union of circles in the complex plane define
+\[
+   f(\lambda a_i/a_j)=\lambda (a_i/a_j) z_i/z_j,\qquad
+    |\lambda|=1,\qquad f(0)=0.
+\]
+Comparing two arguments and clearing denominators gives the two-word test on the concatenations $il,kj$ for ratios $a_i/a_j,a_k/a_l$. It proves both well-definedness and the $K$-Lipschitz bound. By the Euclidean Lipschitz extension theorem extend this function to the points $c_l$. This uses only the complex amplitude plane.
+
+Keep the singular vectors of $C$ and replace $c_l$ by $f(c_l)$ to obtain $C'$. Comparing $\bar\lambda a_i/a_j$ with $c_l$ and multiplying by $a_j$ gives exactly the page 7 hypothesis for $M$ and $D\otimes C$. Hence
+\[
+  \sqrt{L_{\rm candidate}}\le\|UD'V^T-D'\otimes C'\|_F
+                     \le K_{2n}\sqrt{L_0}.
+\]
+This finishes the converse in Theorem 1. No location in physical space was assigned to either laboratory.
+
+\newpage
+\hd{09 \quad READING TIME FROM DAMAGE}{A line, a circle or a point}
+Let $K(t)$ be the least uniform gain from $\Omega$ to $\Omega_t$. Put $R=(K-K^{-1})/2$. For a nonuniform reference,
+\[
+ R(t)=\sup_{x\in G\setminus\{0\}}\frac{|\sin(tx/2)|}{|\sinh(x/2)|},
+ \qquad K(t)=\sqrt{1+R(t)^2}+R(t).
+\]
+
+\textbf{Dense log ratios.} Arbitrarily small nonzero $x$ give $R(t)=|t|$ by the limit at zero and the page 6 bound. Starting the tests at $\Omega_s$ instead simply conjugates the operations on one side. The sharp gain therefore recovers the unsigned separation
+\[
+           |t-s|=\tfrac12(K_{s,t}-K_{s,t}^{-1}).
+\]
+This uniform sensitivity can be large even when the two single records nearly recur. At separation one, the limit is $K=1+\sqrt2$. Using only the same real rotation on both sides gives at most $\sqrt5$ in the small-gap limit.
+
+\textbf{Lattice log ratios.} If $G=g\mathbb Z$, $g>0$, the answer is $R(t)=|\sin(tg/2)|/\sinh(g/2)$. For an integer multiple $m\ge1$ the sine grows by at most a factor $m$ and the hyperbolic sine by at least $m$. The period is $2\pi/g$. A flat reference gives a point with $K=1$.
+
+\sub{Where the hyperbolic operation reappears}
+Successive protection bounds multiply. In the bounded coordinate $B=(K-1)/(K+1)$ this gives
+\[
+ B_{13}\le (B_{12}+B_{23})/(1+B_{12}B_{23}).
+\]
+The inequality may be strict. The earlier R22 sampling envelope and this error gain describe different tests. Neither is a measurement of spatial curvature. Here the sharp gain comes from varying both local controls.
+
+\src{Lean \quad Gain.product proves the scalar composition identity. The sharp supremum and change of origin are written proofs.}
+
+\newpage
+\hd{10 \quad COMPOSITION}{What it costs to add unknown readings}
+The relative phase operators are $\rho^{\ii t}$. They compose by addition. But adding two \emph{unknown states} requires an operation. Group repeated probabilities by distinct logarithms $e_l$. With $w_l$ the total probability of each group and $\ket l$ its normalized matched vector,
+\[
+       \ket{\Omega_t}=\sum_l\sqrt{w_l}\,e^{\ii t e_l}\ket l .
+\]
+\textbf{Theorem 3.} From $m\ge1$ independent unknown parameters, one exact heralded copy at their sum has optimal all-input success probability $(\min_l w_l)^{m-1}$, even with global processing and a fixed success flag.
+
+\textbf{Proof.} For each success Kraus operator the output is the target times a scalar function $h$ of the $m$ parameters, since the required output is pure. Project onto any target component and divide by its nonzero exponential. Thus $h$ is a finite exponential sum. Each frequency in each coordinate must lie in $\bigcap_l(\{e_j\}_j-e_l)$ by linear independence of distinct exponentials. This intersection contains only zero, by the two endpoints. Hence $h$ is constant.
+
+Only identical labels across all inputs contribute. Contractivity on $\ket l^{\otimes m}$ bounds the sum of squared constants $q$ by $q w_l\le w_l^m$. Attain equality at the smallest weight by mapping $\ket l^{\otimes m}$ to $\sqrt{q/w_l^{m-1}}\ket l$ and annihilating other labels.
+
+\sub{A middle-laboratory implementation}
+For two links and distinct $p_i$, put $q=\min p_i$. In the middle laboratory use $d$ success bras with coefficients on $\bra{ii}$ equal to $\sqrt{q/(d p_i)}\,e^{2\pi\ii k i/d}$ for $k=0,\ldots,d-1$. Their summed effect on the matched basis has diagonal $q/p_i\le1$. Send $k$ for an outer phase correction. Each branch then has probability $q/d$. This operation uses communication after the readout and is separate from the protection test.
+
+\src{Lean \quad Joining.no\_shift, upper and filter. The frequency argument and instrument are written proofs. Numerical checks include equal probabilities.}
+
+\newpage
+\hd{11 \quad A FINITE COMPARISON}{Three pairs can expose a disagreement}
+What if two sources each admit a clock? On their product, a tensor of two shifted records survives exactly when a single $t$ fits both sets of phases up to their respective periods. This follows by holding one label fixed at a time in Theorem 1, and then adding the two phase equations.
+
+Take two copies of a pair with weights $(.51,.49)$ and one with weights $(.52,.48)$. Write $\alpha=\log(51/49)$, $\beta=\log(13/12)$. Their ratio is irrational by unique factorization. The rival uses rate parameters $0$ and $\pi/\beta$. Each passes separately. A common parameter would need $t\alpha$ an even multiple of $\pi$ and $t\beta$ an odd multiple, which is impossible.
+
+\sub{A test requiring only local signs}
+In each laboratory measure the sign of the permutation $S$ interchanging the three-bit words $001$ and $110$ and fixing all others. Compare the outcomes afterwards. The two relevant probabilities are
+\[
+ a=.51^2(.48)=31212/250000,\qquad b=.49^2(.52)=31213/250000.
+\]
+The probability of disagreeing signs is $(1-\langle S\otimes S\rangle)/2$. With relative phase $\phi$ between those words this equals
+\[
+       r=(a+b)/2-\sqrt{ab}\cos\phi .
+\]
+For common time $\phi=t\log(b/a)$ up to sign. For the rival $\phi=\pi$.
+
+\boxnote{Fix $|t|\le100$ in advance. In 32 independent ideal trials flag a discrepancy if even one pair of signs disagrees. The common model is flagged with probability below $0.000021$. The rival escapes with probability below $0.000102$.}
+
+\src{Lean \quad ThreePairs checks the scalar bounds. A trial consumes three entangled pairs. The permutation, local bases, ideal state preparation and shared conventions are supplied. No trial has been run.}
+
+\newpage
+\hd{12 \quad A REQUIRED CONTROL}{Why the time window cannot be dropped}
+The two arrangements on page 11 have log ratio about $0.0000320384$. Waiting to $t=\pi/\log(b/a)\simeq98{,}056.96$ gives exactly the rival's mismatch probability. More generally, the irrational frequency ratio lets a late common time imitate the two target phases arbitrarily closely. A fixed finite experiment cannot exclude all such times without an independent restriction.
+
+\sub{Exact preservation alone also fails}
+In any finite tensor power of the two types, exact equal weights require equal counts of each type's first symbol. The rival phase is therefore constant on every equal-weight sector. Any product channel exactly fixing the reference lifts to two local isometries that return the reference times a pure environment vector. Schmidt rank conservation forces that vector to be a product. Full local rank then makes the isometries local unitaries on the system with fixed ancillas. Such a symmetry preserves every phase constant on the sectors. The rival passes \emph{all} exact tests.
+
+The limiting condition has strictly more content. With one pair of each kind, the maximum reversible gain against the rival is about $99.91$. With two of each, the words differing by two occurrences of the first type and one of the second already give about $124{,}850$. One common letter can be dropped in the three-pair implementation. At larger sizes odd multiples of $\beta$ come arbitrarily close to integer multiples of $\alpha$, and the gains are unbounded.
+
+\sub{A separate noisy rule}
+Suppose the interference term has visibility in $[.99,1]$, the relative phase error is at most $.02$ radians and the mismatch indicator is symmetrically flipped with probability at most $.002$. Keep the same time window and independent trials. Then $r$ after readout is at most $.003277$ under common time and at least $.248426$ for the rival. Flag at least three mismatches in 48 trials. The calculated false alarm and miss rates are below $.00055$ and $.00016$ using the unrounded bounds.
+
+\src{Calculation \quad trials.py enumerates the local projectors, checks the visibility model and evaluates the binomial tails. The noise tolerances are examples requiring calibration.}
+
+\newpage
+\hd{13 \quad WHO CAN SEND A MESSAGE?}{A boundary for the common time law}
+Give the two laboratories unlimited independent uses of a fixed channel from the first to the second, in addition to their private operations. Assume a known, memoryless channel, no other shared ancillas, no hidden side channel and enough local control to encode and read a message. Both parties can prearrange their protocols. Test settings must be the same for the reference and the candidate.
+
+\sub{Theorem 4. A communication dichotomy}
+Fix \emph{any} member $\Omega_t$ that differs from $\Omega$. Its protection in the sense of page 2 holds if and only if the channel has constant output on all inputs.
+
+A constant quantum channel traces out its input and supplies a fixed state, even on a subsystem of an entangled input. Thus any number of uses contributes only local channels. Theorem 1 applies. Prearranged classical randomization over products also preserves the pure-state loss bound by linearity.
+
+If the output can change, choose two inputs and an output event with probability gap $\eta>0$. Encode a bit by repetition. A midpoint threshold and the variance of the sample mean bound the error after $r$ independent uses by $1/(r\eta^2)$. A finite classical message of $k$ bits can therefore be sent with error at most $k/(r\eta^2)$ using $kr$ transmissions. The number of uses can grow with the size of the test.
+
+It remains to give a protocol using only forward classical messages that preserves the reference asymptotically while damaging the shifted record. Page 14 does this for every nonuniform spectrum. Pages 15--16 give a one-bit construction for a large class, including every dense log group.
+
+\boxnote{The conclusion concerns a permitted channel between specified systems. It provides a test of a causal assumption. It does not assign a distance, a signal speed or a spacetime metric.}
+
+\src{Lean \quad Wire.lift checks the scalar resource estimate. A vanishing failure probability in transmitting the control changes the output trace distance by at most that probability.}
+
+\newpage
+\hd{14 \quad GENERAL PROOF}{Making room for one replacement}
+We use one-way pure-state conversion. A source whose sorted Schmidt probabilities are majorized by those of the target can be converted exactly with local operations and a forward message (Nielsen). The protocol can use a convex decomposition into permutations, a diagonal filter on the first side and conditional relabeling.
+
+\sub{The spare copies}
+From $N$ known reference copies produce an approximation to $N+m-1$ copies, where $m=\lfloor N^{1/4}\rfloor$. Here the reference is nonuniform. Let $F_N(k)$ be the sum of the largest $k$ word probabilities, padded with zeros, and $S_N$ the sum of $N$ independent values $-\log p_i$ drawn with probabilities $p_i$. Then
+\[
+  \Pr(S_N\le\log k)\le F_N(k)
+       \le\Pr(S_N\le\log k+c)+e^{-c}.
+\]
+The first set has at most $k$ words. The remaining small probabilities in a list of $k$ contribute at most $e^{-c}$. With $c=N^{1/4}$, the positive excess of $F_N(k)$ over $F_{N+m-1}(k)$ tends uniformly to zero. It is bounded by $e^{-c}$ plus the largest mass in an interval of width $c+m\max_i(-\log p_i)$. This follows from the central limit theorem with positive variance and uniform convergence to a continuous normal distribution after scaling by $\sqrt N$.
+
+Move the maximum excess from the target tail to its first entry, capping cumulative sums at one. The modified vector majorizes the source. Its overlap with the desired pure state is at least one minus the mass moved, using aligned Schmidt vectors. The error therefore vanishes.
+
+\sub{The other $m$ copies}
+Measure symbol counts on the first side and send the type. Every word of that type has equal phase and weight, for either input. Except for constant words of total probability $\sum_i p_i^m\to0$, the rank is at least $m$. Once $m\ge d$, convert this maximally entangled state to one copy of $\Omega$, with a fallback state on failure. The output count is $N+m$. On the reference the full error vanishes. On the rival the designated copy approaches $\Omega$ instead of $\Omega_t$. Its distance stays positive, proving Theorem 4.
+
+\newpage
+\hd{15 \quad ONE CLASSICAL BIT}{A replacement that can be counted}
+Take probabilities $2/3,1/3$. Reserve one tested pair and $n$ spare pairs in the same unknown state $\Omega_t$. The following local rearrangement of the spare labels produces an approximate shared maximally entangled pair $\Phi=(\ket{00}+\ket{11})/\sqrt2$ while nearly returning the spares. Private workspace is allowed.
+
+\sub{Match equal probabilities exactly}
+A word with $j$ ones has probability $w_j=2^{n-j}/3^n$. Match as many such words as possible to output labels with $j-1$ ones and either Bell label. Each target weight is $w_{j-1}/2=w_j$. The two parties use the same injection on their respective labels. Route unmatched words into orthogonal local flags. The matched terms all have the same phase discrepancy $-t\log 2$.
+
+Write $P_j=\binom nj w_j$ and put zero outside the range. The achieved absolute overlap with the desired spare and Bell state, including clear flags, is
+\[
+ \sum_j\min(P_j,P_{j-1})=1-M_n,\qquad M_n=\max_j P_j .
+\]
+This follows by summing the rise and fall of the unimodal binomial mass. $M_n$ tends to zero. The trace distance is at most $d_n=\sqrt{1-(1-M_n)^2}$. Large dimensions allow this small error despite the extra entangled pair.
+
+\sub{Use the bit}
+For $p=2/3$, $q=1/3$, the first party measures its Bell half with two diagonal Kraus operators $(\sqrt p,\sqrt q)$ and $(\sqrt q,\sqrt p)$. It sends the result. On the second outcome both sides exchange the two labels. Either ideal branch yields $\Omega$ with probability $1/2$. Replace the tested pair by this output. The reference error is at most $d_n$ by contractivity. A shifted input instead has that designated pair within $d_n$ of $\Omega$.
+
+\src{Calculation \quad message.py enumerates matched words through 11 spares and computes larger binomial peaks exactly. One bit refers to communication. The workspace, initial correlations and coordinated local operations are additional resources.}
+
+\newpage
+\hd{16 \quad EXTENSION OF THE ONE-BIT TEST}{When no exact factor of two is present}
+Suppose $\log 2$ lies in the closure of $G$. This includes all dense groups. Fix a nontrivial $\Omega_t$. We can again obtain a Bell pair with vanishing error by local isometries. We explain the limit since an exact weight match is generally impossible.
+
+Choose a fixed integer shift $z$ of counts with $\sum_i z_i=0$ and $u=\sum_i z_i\log p_i$ close to $\log 2$. For input count $v$, match its words to the two Bell-labeled copies of type $v+z$. Write $A(v)=n!/\prod_i v_i!$ for the count of words. Uniformly on $|v_i-np_i|\le n^{2/3}$,
+\[
+    \frac{2 A(v+z)}{A(v)}
+       = 2\prod_i\frac{v_i!}{(v_i+z_i)!}\longrightarrow 2e^{-u}.
+\]
+The shifted types exist for large $n$, are distinct, and the central set carries mass tending to one. Each matched target amplitude divided by its source amplitude has magnitude $e^{u/2}/\sqrt2$ and a common phase. Matching as many terms as possible therefore achieves limiting overlap at least
+\[
+       \min(1,2e^{-u})\,e^{u/2}/\sqrt2
+          =\exp(-|u-\log 2|/2).
+\]
+Choose successively better shifts and then sufficiently many copies. The two laboratories need no knowledge of $t$ for the extraction.
+
+\sub{Replace just two levels}
+Choose $i,j$ with different phase factors in the rival. Use the bit on page 15 to prepare a pair with normalized probabilities proportional to $p_i,p_j$. Locally exchange its label with the tested register only on the subspace of these two letters. Both sides act together on matched labels. For the reference the two factors on that subspace are identical and the full superposition is preserved. For the rival, projecting onto those letters after the exchange gives the unshifted pair with probability $p_i+p_j$. Thus a nonzero difference remains. Approximate extraction changes the conclusion by a vanishing error.
+
+\src{Written result. Outside this class, page 14 still proves failure with enough messages. The minimum message size for every lattice remains open.}
+
+\newpage
+\hd{17 \quad FINITE COST OF A MESSAGE}{Two predictions that cannot both hold}
+Use the two-to-one reference and the half turn $t_*=\pi/\log 2$. Its phases are opposite up to an overall phase. Let $x,y$ be the probabilities that the full system fails projection onto its respective prepared state, using the same procedure on both inputs.
+
+\sub{No usable wire}
+The log lattice spacing is $\log2$. Page 9 gives $R=2\sqrt2$ and $K=3+2\sqrt2$. Hence every product channel and every classical mixture of product channels satisfies
+\[
+                     y\le (17+12\sqrt2)\,x <34x\quad (x>0).
+\]
+For $x=0$ one has $y=0$.
+
+\sub{One message through a specified noisy wire}
+Use 30,000 spares. The exact peak is below $1/200$, so $d_n<.1$. Send the bit 11 times through independent binary flips with error $0.1$ and take the majority. Its error is $e=.00029570608$. For a correct message the ideal extraction would return the reference and reset the tested pair. Under the real extraction, the reference projection fails with probability at most $d_n^2$ by fidelity monotonicity, or by pulling the success effect back to the input where the ideal vector has eigenvalue one.
+
+The rival and reference have squared overlap $1/9$ per pair. The failure probability on the designated rival pair is at least $8/9-d_n$ before communication errors. A full projection fails at least as often. Thus
+\[
+  x\le d_n^2+e\le .0103,\qquad y\ge 8/9-d_n-e>.78>34x .
+\]
+The same separation is certified with 10,000 spares by the sharper numbers in wire.txt. These are sufficient counts, not minimal costs.
+
+\sub{A statistical check}
+Under independent, identically prepared runs per arm, flag at most 60 reference failures and at least 2,800 rival failures in 4,000 trials each. Split the null at $x=.019$. Above this use the reference lower tail, below it use the rival upper tail at $34(.019)$. The worst bound is below $.033$ and the specified wire misses with probability below $.0022$ by a union bound.
+
+\src{Lean \quad Wire. The two final projections are trusted joint verification after the enforced separation interval. No hardware feasibility is assumed.}
+
+\newpage
+\hd{18 \quad ONE PAIR AND ONE USE}{A finite test of a channel}
+There is a shorter route if the task is to violate the gain bound on a chosen source. Pages 14--17 address the stronger requirement of vanishing disturbance for a fixed source.
+
+\sub{Theorem 5. A family of one-pair tests}
+For integer $m>1$, use either of the two states
+\[
+ \ket{\psi_\pm}=(m\ket{00}\pm\ket{11})/\sqrt{m^2+1}.
+\]
+These are the origin and the half turn at log spacing $\log m^2$. Let $x,y$ be their respective failure probabilities under projection back onto the input after the \emph{same} operation. Every pair of separate channels, including mixtures chosen by ordinary shared randomness, obeys
+\[
+                       y\le G_m x,\qquad G_m=((m+1)/(m-1))^2
+\]
+by page 9. Every nonconstant channel from the first side to the second permits a violation for some $m$, with one use per prepared pair.
+
+\textbf{Construction.} Alice measures in the plus/minus basis, resets to zero and sends her outcome by the channel. Bob decodes it. For a decoded minus he applies $Z=\mathrm{diag}(1,-1)$, then in both cases applies
+\[
+                 U=(m^2+1)^{-1/2}\begin{pmatrix}m&1\\1&-m\end{pmatrix}.
+\]
+The sent bit is fair on either input. Let $e$ be its average decoding error. A correct message leaves Bob with $(m,\pm1)/\sqrt{m^2+1}$ before $U$. A wrong one interchanges these vectors. With $q=1/(m^2+1)$ and $A=4(1-q)^2q$, projection gives
+\[
+                        x=q+Ae,\qquad y=q+A(1-e).
+\]
+Thus $y>G_m x$ exactly when $m^3(m^2+1)(1-2e)>3m^4+2m^2+1$. It suffices that $m(1-2e)>3$. Distinct possible output states admit a binary decision with $e<1/2$. This proves the result. One use means one use per trial. Arbitrarily weak signals need arbitrarily precise estimation.
+
+\src{Lean \quad Single.criterion, any\_link and boundary. The reduction to this scalar comparison is given above.}
+
+\newpage
+\hd{19 \quad A BLIND TEST AND ITS LOOPHOLES}{What the two qubits can certify}
+Choose $m=5$ and a bit error of $1/10$. A trusted source prepares a hidden sign. Both local density matrices are $\mathrm{diag}(25,1)/26$. The laboratories receive no other sign information. The verifier receives the outputs and tests the projector for the actual input, after the interval being tested.
+
+\begin{center}
+\begin{tabular}{lrr}
+ & Exact & Probability\\\hline
+Failure on plus, $x$ & $463/8788$ & $5.269\%$\\
+Largest allowed by $G_m x$ & $(9/4)x$ & $11.854\%$\\
+Failure on minus, $y$ & $1463/8788$ & $16.648\%$
+\end{tabular}
+\end{center}
+\textbf{Suggested rule.} Randomize a balanced list of 12,000 of each sign. Assume identical, independent operations with no setting memory. Flag at most 708 failures on plus \emph{and} at least 1,848 on minus. Under $x\ge.065$ the first lower tail is below $.00367$. Otherwise $y\le(9/4)(.065)$ puts the second upper tail below $.00876$. Under the specified link the miss probability is below $.00119$ by a union bound. These are binomial calculations assuming the input and verification projectors are accurate. Count all trials and set loss handling in advance.
+
+\sub{Controls that matter}
+With a fair independent guess for the message, $x=y$. If the sign leaks, the first laboratory can apply $Z$ only on minus trials. If an additional shared copy of $\psi_+$ is available, the parties can locally swap it into the output with no message. Both loopholes give $x=0$ and $y=25/169$. The test witnesses failure of the specified product model. It cannot by itself identify the resource that broke the bound.
+
+Increasing $m$ protects the mathematical violation for very weak channels while reducing its size. For a $.499$ error and $m=1501$ the excess is about $2.4\times10^{-12}$. Calibration can easily dominate such a comparison.
+
+\src{Calculation \quad single.py constructs the full two-qubit channels and verifies 3,630 cases including unequal decoding errors on the two sent symbols. These predictions follow within standard quantum theory.}
+
+\newpage
+\hd{20 \quad WHAT THIS SELECTS}{Which part of physics has entered?}
+The starting data are a finite pure bipartite reference, a choice of subsystems, independent preparation of copies, and the available operations. The observer condition is a uniform comparison of disturbances. The proof uses finite quantum mechanics throughout. It requires neither a spatial embedding nor a Hamiltonian as input.
+
+The resulting family has relative operator $\rho^{\ii t}$, formally generated by $-\log\rho$ in dimensionless units. The family is selected by the test. No argument here forces actual motion along it, a particular reference, a conversion into seconds or a choice of orientation. A flat reference gives no progression.
+
+R17 started with a generator and a coherent comparison of two orders. Here the candidate may initially be any mixed joint state, and even the existence of a phase transformation is an output for correlated records. This is a different operational route to related mathematics. The earlier phase and clock counterexamples motivate the test. They are not independent empirical confirmations.
+
+\sub{Related work}
+{\small
+\href{https://arxiv.org/abs/gr-qc/9406019}{A. Connes and C. Rovelli} proposed the thermal time hypothesis. This study asks a finite record-preservation question. \href{https://arxiv.org/abs/1503.05023}{F. Andersson, M. Carlsson and K.-M. Perfekt} give singular value Lipschitz estimates. The extension on page 8 uses \href{https://math.mit.edu/~goemans/18409-2006/lipschext.pdf}{Kirszbraun's theorem}. \href{https://arxiv.org/abs/1104.0018}{I. Marvian and R. Spekkens} treat pure-state asymmetry transformations.
+
+\href{https://arxiv.org/abs/quant-ph/9811053}{M. Nielsen} supplies the majorization criterion. \href{https://arxiv.org/abs/1306.4166}{W. Kumagai and M. Hayashi} study second-order conversion and known-state copying. \href{https://arxiv.org/abs/quant-ph/0201041}{W. van Dam and P. Hayden} study entanglement embezzlement. Pages 14--16 specify the particular sources and operations used here. These references establish context. Priority for the combined statements has not been assessed.}
+
+\boxnote{The next physical question is whether the model can generate its own division into laboratories, including the cost of establishing and maintaining the correlations on each side. Causal contact is an input to the theorem. Its quantitative comparison with a capacity to exchange records is an output.}
+
+\src{The proof guide identifies the Lean statements, written reductions and calculations separately. The work is local, ongoing and open to independent review.}
+\end{document}

@@ -65,6 +65,12 @@ def validate():
     run('papers/witness-2026-12-22/verify.py','--portable')
     run('papers/window-2026-12-22/verify.py','--portable')
     assert (R/'papers/window-2026-12-22/Which-law.pdf').read_bytes()==(R/'site/records/Window/Which-law.pdf').read_bytes()
+    renewal='papers/renewal-2026-12-23'
+    run(renewal+'/verify.py','--portable')
+    for study in read(renewal+'/order.json'):
+        if study['pdf']:
+            pdf=Path(study['folder'])/study['pdf']
+            assert (R/renewal/pdf).read_bytes()==(R/'site/records'/pdf).read_bytes(),pdf
     supplement=R/'papers/memory-2026-12-23'
     for folder in ('Inside-Protocol','Inside-Pace','Inside-Store','Inside-Delay','Inside-Absorption'):
         run(str(supplement/folder/'verify.py'),'--portable')

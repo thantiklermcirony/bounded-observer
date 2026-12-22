@@ -1,0 +1,246 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=24mm,bottom=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,xcolor,graphicx}
+\usepackage[colorlinks=true,urlcolor=sea]{hyperref}
+\definecolor{ink}{HTML}{132F43}
+\definecolor{sea}{HTML}{006C64}
+\definecolor{rust}{HTML}{AA431A}
+\definecolor{pale}{HTML}{EBF5F1}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\sffamily\bfseries\color{sea}\large #1}\par\nobreak}
+\newcommand{\hd}[2]{{\sffamily\bfseries\color{sea}\small #1}\par\vspace{2pt}{\sffamily\bfseries\fontsize{22}{25}\selectfont #2}\par\vspace{5pt}}
+\newcommand{\boxnote}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-20pt\relax}{\sffamily #1}}\endgroup\par\smallskip}
+\newcommand{\src}[1]{\par\smallskip{\sffamily\small\color{sea}#1}\par}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\pagestyle{empty}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\id}{\mathbb{1}}
+\newcommand{\blank}{\ket{B}\bra{B}}
+\newcommand{\mc}{\mathcal{C}}
+\newcommand{\unit}{\mathrm i}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\Var}{\operatorname{Var}}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\avg}[1]{\left\langle #1\right\rangle}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Gam}{\gamma}
+\newcommand{\ans}{P_{\rm ok}}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\dimn}{\operatorname{dim}}
+\newcommand{\err}{\varepsilon}
+\newcommand{\bb}{\overline}
+\newcommand{\td}{\widetilde}
+\newcommand{\one}{\mathbf 1}
+\begin{document}
+\color{ink}\raggedbottom\fontsize{12.5}{16.4}\selectfont\setlength{\emergencystretch}{2em}
+
+\hd{01 \quad BOUNDED OBSERVER \quad / \quad R36}{Which clock wins when the reader has to come back?}
+{\large\color{sea}Daniel John Murray \quad $\cdot$ \quad 23 December 2026}
+
+Two people each build an eight-tick clock. One design has an arithmetic coincidence that hides part of a signal. Which should a laboratory use if it must return the clocks for someone else to read?
+
+\boxnote{The winner changes twice. Give the reader a partly disordered answer register and the design with the coincidence wins. Lend the reader one biased bit, returned with precisely its original statistics, and the other design wins again.}
+
+The task is to guess the same hidden offset using two independently prepared pairs. Both pairs must return jointly in their original state for each offset after the answer is ignored. The table gives the exact maximum chance of guessing all three bits.
+\begin{center}
+\begin{tabular}{lrr}
+ & A $(7,6,4)$ & B $(9,6,4)$\\ \hline
+Clean answer register & $71/128$ & $\mathbf{73/128}$\\
+One bit of initial uncertainty & $\mathbf{93/256}$ & $92/256$\\
+Same uncertainty, plus a returned bit & $54/128$ & $\mathbf{55/128}$
+\end{tabular}
+\end{center}
+
+The extra bit begins with probabilities $2/3,1/3$. Its marginal is restored and it finishes independent of the clocks when the answer is ignored. Its correlations with the answer matter. Require the workspace to be completely independent of the joint clocks and pointer before readout, and the second row applies again.
+
+\sub{What is being compared}
+These are finite quantum calculations. No physical trials have been run. We count the quality of the answer register, the workspace and the total conserved energy. We allow arbitrary control within each energy and do not charge for building the coupling. Rates are in common clock units. Design B has larger squared rate cost, $133$ against $101$.
+
+\src{The exact percentages, reusable controls, finite workspace obstruction and limiting law follow on pages 2--10. The project remains open to independent review.}
+
+\newpage
+\hd{02 \quad THE EXPERIMENT}{What the laboratory must return}
+Take the eight subset sums of the three rates as the energy labels. They occupy all residues modulo eight. For $\zeta=e^{-2\pi\ii/8}$ the clock vector is $8^{-1/2}\sum_x\zeta^{xt}\ket{x}$ with the exponential understood at real $t$. Its eight integer readings are orthogonal. A pair shares a continuous origin uniformly averaged over $[0,8)$ and the second clock is ahead by $d$, uniform among eight integers.
+
+Put $S_s=\{y:y,s-y\text{ are levels}\}$. The origin average leaves the direct sum over total energies $s$ of
+\[
+  v_s(d)=|S_s|^{-1/2}\sum_{y\in S_s}\zeta^{yd}\ket{s-y,y}
+  \quad\text{with weight}\quad |S_s|/64 .
+\]
+Use two independent origins at the same $d$. The input $C$ has state $\rho_d$ with sector vectors $v_s(d)\otimes v_t(d)$ of weights $w/4096$, $w=|S_s||S_t|$. Its total energy is $s+t$.
+
+The degenerate answer register $Y$ has eight positions. It begins in $\tau$, initially uniform on $R$ positions. Optional degenerate workspace $W$ begins in $\omega$. Apply one offset-independent unitary commuting with total energy to $\rho_d\otimes\omega\otimes\tau$. Allow any final eight-answer measurement of $Y$ only. No other systems participate.
+
+\textbf{Return rule.} Before reading $Y$, tracing it out must give $\rho_d\otimes\omega$ exactly, for every $d$. The clocks may be correlated with the answer. A stronger rule on page 8 decouples $W$ from both $C$ and $Y$. Requiring an entirely independent return of the clocks themselves would already lose the signal through the blind sectors.
+
+\src{This extends the offset model and support argument of R31 and R35. Different origins shared across pairs or an external work source change the experiment.}
+
+\newpage
+\hd{03 \quad THE UPPER BOUND}{Which rows can exchange weight?}
+Let $P_d$ project onto the support of $\rho_d$, with the occupied workspace support understood. For a channel $\Phi$ fixing these states, $\Phi^*(P_d)$ is a positive contraction with expectation one on their $d$ support. It dominates $P_d$ and their difference vanishes on the full occupied span, by positivity and its zero expectation on each fixed state.
+
+Consequently for each occupied input eigenvector of the answer register the isometry taking $CW$ into $CWY$ intertwines $P_d$ with $P_d\otimes I$. Indeed apply the squared norm of the difference of these two orders to a dilation, then separate its Kraus components. This also follows from the R35 support lemma. Output support stays in the occupied span.
+
+\sub{A finite calculation with projections}
+On the line for tuple $(s,t)$ at offset $d$, $P_d P_{d+j}P_d$ has eigenvalue the squared overlap with that tuple at $d+j$. Different eigenvalues cannot mix. Together with total energy use the zero at $j=1$ and the exact squared overlaps at $2,4$. The tuple values are products of single-pair values. For a sector with counts of $y$ modulo $2k$, the overlap at $4/k$ vanishes precisely when opposite counts balance. This uses $X^k+1$ for the primitive root, $k=1,2,4$. For $k=1,2$ the squared overlap is the sum of squared opposite differences divided by $|S_s|^2$.
+
+Mark the zeros at $1,2,4$ in that order. Let $h=2^j$ for $j$ consecutive initial marks. Nonzero overlaps connect exactly the offsets with the same remainder modulo $h$. A meter effect compressed to a tuple commutes with every support projector. Nonorthogonal eigenvectors receive the same probabilities. Thus the answer on a tuple can depend on $d$ only through $d\bmod h$. These components can themselves be read by projection.
+
+\src{The tuples with $h=1$ contribute blind success even if one could refine their classification further.}
+
+\newpage
+\hd{04 \quad THE TWO SPECTRA}{Two energies stand out}
+Within each total energy sort tuples by the tests on page 3. At fixed $d$ the remaining orthogonal tuples will be called rows. Their weights sum as follows, with denominator 4096.
+\begin{center}
+\begin{tabular}{lrrrr}
+Remainder size $h$ & 1 & 2 & 4 & 8\\ \hline
+A, 625 tuples & 1024 & 896 & 512 & 1664\\
+B, 729 tuples & 1024 & 768 & 576 & 1728
+\end{tabular}
+\end{center}
+For $h>1$ every group contains rows of equal weight with just two exceptions. In A at total energies 31 and 37, $h=8$, the eight weights after division by eight are
+\[
+                       (3,3,2,2,1,1,1,1).
+\]
+Their combined probability is $224/4096=7/128$. For example the tuples at 31 are $(17,14),(10,21),(7,24),(13,18)$ and their reverses. The equality $7+7=6+4+4$ puts three ordered pairs in the sector at 14. The reflected equality does the same at 20.
+
+\sub{Ordinary groups without workspace}
+Condition on $d$ and a group of $b$ equal rows. The output has $bR$ nonzero eigenvalues $1/(bR)$ and is supported in those rows times the pointer. Combine the pointer effects into $h$ remainder answers. For an effect of trace $k$, success on the corresponding remainder is bounded by $\min(1,k/R)$. The average trace is $8/h$. Averaging and guessing the unresolved part costs a factor $h/8$, giving
+\[
+                   P_h=\min(h,8/R)/8.
+\]
+Equality is realized by tagging pointer positions with their guesses and permuting the most likely inputs into the right remainder class first, controlled on the nondisturbing component. Such controls conserve total energy. This procedure is feasible even on unequal rows, where it can be improved.
+
+\src{Buckets.lean checks all 1,354 tuples by integer arithmetic. The operator reduction to these tests is a written proof.}
+
+\newpage
+\hd{05 \quad EXACT ALLOCATION}{The exceptional measurement}
+Within either exceptional group use units $1/(14R)$ and fix $d$. Row $i$ of weight $w_i$ must have output sum $Rw_i$. The spectrum consists of $R$ copies of the eight weights and zeros. Diagonalize the correct-answer effect on the pointer. Index a cell in its product with the row basis by its diagonal value $z$ of the joint state in these units and effect eigenvalue $g$. We have $0\le z\le3$, $0\le g\le1$. Sum $gz$, then average over $d$ to get $F$. Average effect trace is one.
+
+\textbf{Four bounds.} Total mass gives $14R$ and $gz\le3g$ gives 24. Also $gz\le 2g+(z-2)_+$ gives $16+2R$. Indeed any convex function summed over a diagonal is bounded by the same sum over the spectrum, by averaging eigenvalues with squared basis coefficients.
+
+For rows of weights 3 or 2 use $gz\le1+3g-z+(z-1)_+$. For weight 1 use $gz\le g+(z-1)_+$. Summing and averaging gives $32+12-10R+4+6R=48-4R$. For $R=8$ the pointer is uniform. With the clock marginal restored, entropy conservation and subadditivity force a uniform independent pointer.
+
+\begin{center}
+\begin{tabular}{lrrrrrrrr}
+$R$ &1&2&3&4&5&6&7&8\\ \hline
+Best $F$ &14&20&22&24&24&24&20&14
+\end{tabular}
+\end{center}
+The bounds give the displayed ceilings. Each has a permutation witness in \texttt{allocation.txt} with correct slot first. The input and output cell multisets coincide, and each row sum is preserved. At $h=8$ all eight offset subspaces are orthogonal. Use a separate permutation there, moving the first slot to $d$. Extend by identity on unused directions. No control receives the offset as an external input.
+
+\src{Readout.lean checks the scalar upper bounds. Witnesses.lean checks all eight permutations by their row sums and token counts.}
+
+\newpage
+\hd{06 \quad WHAT REMAINS IN THE METER}{An unavoidable trace of the reading}
+At $R=2$ a maximizing arrangement has two rows of each of the first two kinds and four of the third. Entries are in units $1/28$.
+\begin{center}
+\begin{tabular}{c|c|c|c}
+Weight & Correct & Wrong slots & Conditional success\\ \hline
+3 &3& $1,1,1,0,0,0,0$ & $1/2$\\
+2 &3& $1,0,0,0,0,0,0$ & $3/4$\\
+1 &2& $0,0,0,0,0,0,0$ & $1$
+\end{tabular}
+\end{center}
+The overall contribution above the ordinary formula is $(7/128)(5/7-1/2)=3/256$. Every optimum has these conditional success rates.
+
+\textbf{Why they are forced.} The four heavier rows contribute at most $12$ on average, by the largest eigenvalue. The four light rows have total mass $8$. Equality needs both bounds tight for every $d$. Every correct effect is nonzero, and its range tensored with the four heavier rows must lie in the four-dimensional eigenvalue-3 space. Thus each effect has rank one. Eight effects summing to identity in dimension eight are an orthonormal measurement. Each light row puts its entire mass on the correct slot. All four eigenvalues 2 must occur there, since every such diagonal is 2 once the eigenvalue-3 space is removed.
+
+\sub{How much correlation?}
+The remaining eight unit eigenvalues occupy the wrong slots. Their pointer marginal has top-$k$ sum at most $2\min(3,k)+2\min(1,k)$ by the row traces and the unit operator bound. Hence the pointer spectrum is majorized by $(20,4,2,2)/28$. With the clock unchanged, the joint mutual information within this group at fixed $d$ is at least $H((20,4,2,2)/28)-1=0.291692$ bits to six decimals. The displayed placement attains it.
+
+\src{The recorded answer alone reveals at least 0.202755 bits about row class here. This is the information in correctness. A Fourier rotation on the seven wrong slots attains that smaller bound after readout.}
+
+\newpage
+\hd{07 \quad LEND ONE BIT}{Why the winner changes back}
+Give the reader a degenerate workspace bit with probabilities $2/3,1/3$. Keep $R=2$. Each homogeneous $h=8$ row, with the workspace included, now has input entries $2,2$ on one line and $1,1$ on the other, in sixths, with zeros elsewhere. A permutation gives
+\[
+ \begin{array}{c|c|c}
+   &\text{correct slot}&\text{other slots}\\ \hline
+   W=0 & 2 &1,1,0,0,0,0,0\\
+   W=1 & 2 &0,0,0,0,0,0,0
+ \end{array}
+\]
+Both workspace probabilities return. Correctness is now certain in line 1 and half in line 0. The average $2/3$ is sharp. For $b$ rows and correct effect of trace $k$, the largest joint eigenvalue $2/(6b)$ times $2bk$ gives $2k/3$. The trace averages to one.
+
+At either exceptional energy the list of eight row weights is multiplied by 2 and 1 for the workspace and repeated twice for the pointer. Total weight is 84. The largest 16 entries are four each of $6,4,3,2$, summing to 60. An effect of trace $16k$ on the joint space cannot collect more than the largest $16k$ entries with fractional interpolation. Concavity and averaging give $60/84=5/7$. Leaving the bit unused there attains this bound. Smaller $h$ already give the whole available remainder.
+
+\boxnote{For A the full success rises from $93/256$ to $27/64$. For B it rises from $92/256$ to $55/128$. Thus B wins again, by $1/128$. Each number is an optimum in the specified architecture.}
+
+\src{The gain is allowed by the correlations with the answer. The bit need not supply a net change in local energy or entropy. It must begin in a particular nonuniform state.}
+
+\newpage
+\hd{08 \quad THREE RETURN CONDITIONS}{What does it mean to reset a reader?}
+\textbf{1. Return its local state.} Page 7 preserves $CW$ after ignoring the answer. A later experiment with a fresh independent input sees the same local workspace. A reader with the earlier answer can see correlations. Reusing this bit does not promise independent trials.
+
+\textbf{2. Return it independent of the clocks and pointer.} Require the pre-readout state at each $d$ to factor as $\omega_W\otimes X_{CY,d}$. Under this condition no finite degenerate workspace improves pages 4--5, even if its spectrum is arbitrarily biased.
+
+To see this, restrict to a fixed joint group at $d$ using the projection identities on page 3. The group weight and normalized clock marginal return. The workspace factors out of that block too. Unitarity equates all positive integer power traces of the input and output. Cancel the nonzero $\Tr(\omega^m)$ for each power $m$. The resulting $CY$ spectrum is exactly the original conditional clock spectrum times the pointer spectrum, as follows from the power sums. All earlier upper bounds apply. Ignoring the workspace attains them.
+
+\textbf{3. Return the clocks independently of the answer.} Each design has a blind component $h=1$ of positive weight. Its answer distribution is independent of the offset. If the remaining clocks are independent of the answer at every $d$, conditioning on this component cannot change the answer distribution. Consequently only $1/8$ success remains.
+
+\sub{Where a permanent answer goes}
+In the permutation implementations, the output is diagonal in the pointer basis. One may copy that basis label to an additional clean archive, then invert the interaction. Ignoring the archive restores the input. The archive carries correlations and consumes a blank slot. Erasing it or reusing it with no further cost was never assumed.
+
+\src{The decoupling condition in case 2 is before pointer measurement. Restricting only the classical outcome after measurement is weaker. Preserving a marginal must be distinguished from statistical independence.}
+
+\newpage
+\hd{09 \quad ANY FINITE WORKSPACE}{An entropy law for the retained answer}
+Allow a workspace of arbitrary finite size and state under return condition 1. Use a general eight-level pointer state $\tau$ with order $c=3-S(\tau)$ bits. Write $D_2(p\|q)$ for binary relative entropy in bits and
+\[
+ f_h(c)=\max\{p\in[1/h,1]:D_2(p\|1/h)\le c\},\qquad f_1=1.
+\]
+For group probabilities $w_h$ from page 4, the supremum success is
+\[
+                 \boxed{\displaystyle \sum_h w_h\,\frac{h}{8} f_h(c)}.
+\]
+This holds more generally for the same finite sector model with offset count $n$ replacing eight, order $\log_2 n-S(\tau)$ and remainder groups dividing $n$.
+
+\textbf{Upper bound.} At fixed offset and group, the prescribed $CW$ marginal returns exactly. Unitarity gives $S(Y)-S(\tau)=I(CW:Y)\ge0$. Thus the relative entropy of the pointer from uniform is at most $c$. Test the correct remainder against all other answers. Data processing and convexity under the uniform offset average give $D_2(p\|1/h)\le c$, since the averaged reference trace fraction is $1/h$. Here $p$ is mean correct remainder probability. Guessing inside that remainder costs $h/n$.
+
+\textbf{Approach to equality.} For each remainder put total probability $p$ uniformly on its $n/h$ answers and spread $1-p$ uniformly over the others. At any interior $p$ strictly below $f_h$ and above chance this has full rank and entropy strictly larger than the input's. Wilming's exact correlated catalysis theorem supplies a finite workspace and unitary attaining those marginals. Use a tensor of the requisite workspaces and control on the orthogonal readable components. Only one workspace need act per component. Their joint marginal returns. These controls commute with clock energy. At $c=0$ use uniform guesses.
+
+\src{No finite size bound follows from this construction. The formula is a supremum, with a genuine obstruction at its edge.}
+
+\newpage
+\hd{10 \quad THE COST OF THE LIMIT}{Why size cannot be ignored}
+Take $R=2$. At central energy 34 for A or 38 for B, the $h=8$ group has just one tuple. For given offset the clock there is pure and must stay so. Write $K$ for workspace dimension, $q$ for its largest eigenvalue and $p$ for average success in this group. For $p>1/2$,
+\[
+ \boxed{\displaystyle K\,[2-D_2(p\|1/8)] \ \ge\ D_2(1/2\|p).}
+\]
+
+\textbf{Proof.} Select a top workspace eigenvector at the output. Its probability $q$ is at least $1/K$, independent of $d$. The joint output eigenvalues are at most $q/2$. Conditional on this event, average success is therefore at most $1/2$ by the mean pointer effect trace. Measure that event and correctness. The mutual information between workspace and pointer, averaged over offsets, is at least $qD_2(1/2\|p)$ by data processing, discarding the nonnegative other term and using joint convexity. On the other hand $I(W:Y)=S(Y)-1$ here, so the same average is at most $2-D_2(p\|1/8)$. Combine.
+
+The central group has positive probability $1/64$. Thus no finite workspace attains the page 9 supremum at $R=2$. The group success tends at most to $0.8557914$ to seven decimals. Reaching $0.855$ needs dimension at least 120. Reaching $0.8557$ needs at least 1,036. These are necessary bounds, not construction sizes.
+
+\sub{A physical question with a cost}
+A finite reader can borrow a bias, return it and still change what can be inferred. The larger limiting gain requires unbounded workspace along a sequence of increasingly accurate models. This is a limit on a specified process. It does not assume a supply of infinite physical memory.
+
+\src{For $R=2$ the global suprema are 0.496103 and 0.509475 to six decimals for A and B. Putting together the clock, its coupling and a permanent supply of blank registers is a further physical task.}
+
+\newpage
+\hd{11 \quad CHECKS AND LIMITS}{How to challenge the result}
+\textbf{An efficient first test.} Prepare only the exceptional sector at total energy 31 and a uniform hidden offset. Select its eight row labels with probabilities proportional to $3,3,2,2,1,1,1,1$. Within that block the offset states are orthogonal. The rank-two pointer control on page 6 predicts correct fractions $1/2,3/4,1$ by returned row type and $5/7$ overall. Holding each individual pair energy fixed removes the exchanges and gives at most $1/2$. Check the returned row weights and conditional vectors independently.
+
+This conditional experiment magnifies the contrast. A programmed permutation verifies the implementation. Testing the global claim additionally requires the correct preparations for all sectors, independent origins, a sealed interface and joint return tomography. The small global margins make independent calibration essential. A failure of preservation changes the optimization.
+
+\sub{Reproduction and scope}
+\texttt{Checks.md} identifies 18 Lean statements and three calculations. The finite counts, allocations and scalar bounds have formal components. The quantum reductions, the entropy bounds and the use of existing theorems are written arguments. No device has been tested here.
+
+\sub{Prior work}
+{\fontsize{11.4}{14.3}\selectfont
+The apparatus and return question build on the programme's R31, R34 and R35 and a separate AI-assisted analysis of clock readout and negentropy. The latter raised the physical cost of a meter and of contact with a second reader. It is not independent experimental evidence.
+
+M. Koashi and N. Imoto, \href{https://arxiv.org/abs/quant-ph/0101144}{What is possible without disturbing partially known quantum states?}, provide the general structural background. H. Wilming, \href{https://arxiv.org/abs/2205.08915}{Correlations in typicality and an affirmative solution to the exact catalytic entropy conjecture}, supplies the sufficiency result used on page 9. For distinct thermodynamic questions about measurement and erasure see T. Sagawa and M. Ueda, \href{https://arxiv.org/abs/0809.4098}{Minimal energy cost for thermodynamic information processing}. No heat cost in joules or universal clock spectrum is inferred here.\par}
+\boxnote{The next physical test is whether the useful permutations can arise from smaller interactions in the apparatus, while respecting the same energy and return rules.}
+\end{document}

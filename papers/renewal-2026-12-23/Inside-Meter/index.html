@@ -1,0 +1,95 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Which clock wins? · The Bounded Observer</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}
+:root{--sea:#00695d;--rust:#a64416;--ink:#122d43;--line:#c4d5d0;--paper:#faf9f5}
+body{margin:auto;max-width:1020px;padding:28px clamp(16px,4vw,42px) 56px;font:16px/1.5 system-ui;color:var(--ink);background:var(--paper)}
+header,nav,.row,.pick{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:28px}
+small,header{font:700 .75rem/1.5 system-ui;letter-spacing:.08em;color:var(--sea)}
+header nav{letter-spacing:0;font-size:.86rem;font-weight:500;gap:18px}
+a{color:var(--sea);text-underline-offset:4px}
+h1,h2{font:normal clamp(2rem,4.4vw,3.1rem)/1.06 Georgia,serif;margin:8px 0 14px;letter-spacing:-.03em}
+h2{font-size:1.9rem}
+p{margin:10px 0 14px}
+.lead{font-size:1.12rem;max-width:820px}
+section{border-top:1px solid var(--line);margin-top:28px;padding-top:22px}
+button,select{background:#fff;color:var(--ink);border-radius:7px;border:1px solid var(--line);font:600 1rem/1.3 system-ui;padding:10px 16px;cursor:pointer}
+button[aria-pressed=true]{color:white;background:var(--sea);border-color:var(--sea)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--rust);outline-offset:2px}
+button:hover{box-shadow:inset 0 -3px 0 #a4c6bb}
+.pick{justify-content:flex-start;gap:6px}
+.panel{margin:18px 0 12px;background:white;border:1px solid var(--line);border-radius:12px;padding:clamp(14px,2vw,24px)}
+.big{font-size:1.2rem;font-weight:600}
+.val{font-variant-numeric:tabular-nums;font-weight:650}
+.track{height:14px;background:#e6edeb;border-radius:4px;overflow:hidden;margin:6px 0 16px}
+.track span{display:block;background:var(--sea);height:100%}
+.track .rust{background:var(--rust)}
+.rust{color:var(--rust)}
+strong{font-weight:650}
+#explanation{background:#eaf4f0;padding:14px 15px;border-radius:6px;margin-bottom:0}
+.muted{color:#435b69;font-size:.92rem}
+.grid{display:grid;gap:24px;grid-template-columns:1fr 1fr}
+input{width:100%;accent-color:var(--sea)}
+#summary{font:normal 2rem/1.15 Georgia,serif}
+.numeral{font-size:1.4rem;line-height:1.2}
+footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line)}
+#scores{border-top:1px solid var(--line);padding-top:16px;margin-top:18px}
+select{max-width:100%}
+@media(max-width:680px){.grid{grid-template-columns:1fr;gap:0}button{padding:10px 14px}.row{gap:6px}.val{font-size:.95rem}section{margin-top:20px}}
+output{font-weight:650;font-variant-numeric:tabular-nums}.metric{font:normal 2.2rem Georgia;color:var(--sea)}
+.triple{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px} .navy{color:var(--ink)}
+.green{color:var(--sea)}
+svg{display:block;width:100%;overflow:visible;margin:10px 0 0}button{font-size:.95rem} table{border-collapse:collapse;width:100%;text-align:right}td,th{padding:.4em .2em;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+@media(max-width:640px){.triple{grid-template-columns:1fr 1fr}.metric{font-size:1.8rem} .triple>div:last-child{grid-column:1/-1} .triple{margin-top:18px}table{font-size:.88rem}}
+
+.grid{gap:18px}.grid>div{min-width:0}
+#cases{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.track{height:18px}.score{font:normal 2.4rem/1.4 Georgia;font-variant-numeric:tabular-nums}
+b{color:var(--sea)}.cap{font-size:1rem} #verdict{font:normal 1.7rem/1.3 Georgia}
+@media(max-width:610px){#cases{grid-template-columns:1fr} .score{font-size:1.9rem}}
+</style></head><body>
+<header>THE BOUNDED OBSERVER &nbsp; / &nbsp; R36<nav><a href="Inside-meter.pdf">Read the paper</a><a href="Checks.md">Audit the proofs</a></nav></header>
+<small>CLOCK DESIGN &nbsp; / &nbsp; FINITE QUANTUM MODEL</small>
+<h1>Which clock wins?</h1>
+<p class="lead">Two clock designs each give eight ticks. Guess the hidden offset using two independently prepared pairs. The clocks have to come back unchanged when the answer is ignored. Change what the reader can borrow and watch the winner change.</p>
+<div class="panel">
+<div id="cases"><button onclick="change(0)">Clean register</button><button onclick="change(1)">One uncertain bit</button><button onclick="change(2)">Borrow one bit</button></div>
+<p id="premise"></p>
+<div class="row"><strong>Clock A · 7, 6, 4</strong><output class="score green" id="A"></output></div>
+<div class="track"><span id="sa"></span></div>
+<div class="row"><strong>Clock B · 9, 6, 4</strong><output class="score rust" id="B"></output></div>
+<div class="track"><span class="rust" id="sb"></span></div>
+<div class="muted">The bars show the probability of guessing all three bits correctly on a scale from zero to 100%. Blind guessing gives 12.5%.</div>
+<div id="explanation" aria-live="polite"><div id="verdict"></div><p id="why"></p></div></div>
+<section><small>RETURN CONDITIONS</small><h2>Is the borrowed bit ready again?</h2>
+<p>The borrowed bit starts at zero two thirds of the time. It ends that way too. Now look at the correct guesses in an ordinary, fully readable energy group.</p>
+<div class="panel"><table><thead><tr><th>Returned bit</th><th>Frequency</th><th>Correct</th></tr></thead>
+<tbody><tr><td>0</td><td>2/3</td><td>1/2</td></tr><tr><td>1</td><td>1/3</td><td>1</td></tr></tbody></table>
+<p>Seeing a 1 guarantees a correct answer in this implementation. If the borrowed bit must be independent of both the clocks and the pointer before readout, it cannot provide this advantage.</p><button onclick="change(1);document.getElementById('cases').scrollIntoView()">Require independence</button></div>
+</section>
+<section><small>THE FULL RANGE</small><h2>How much uncertainty can the reader afford?</h2>
+<p>Choose how many of the eight possible starting positions of the answer register are equally likely. No extra workspace is available in this comparison.</p>
+<div class="panel"><div class="row"><label for="rank">Occupied positions</label><output id="n"></output></div>
+<input type="range" min="1" max="8" value="2" id="rank">
+<div id="compare" class="big"></div><p class="muted" id="cost"></p>
+</div></section>
+<footer>These are mathematical limits for a specified measurement and energy rule. Physical implementation is open.<p><a href="allocation.txt">Exact fractions</a> · <a href="reversible.txt">Restoration tests</a> · <a href="workbit.txt">Large workspaces</a></p></footer>
+<script>
+const $=id=>document.getElementById(id),pct=x=>(100*x).toFixed(4)+'%'
+function change(k){
+ const a=[71/128,93/256,27/64][k], b=[73/128,92/256,55/128][k]
+ ;[...$('cases').children].forEach((el,i)=>el.setAttribute('aria-pressed',i===k))
+ $('premise').textContent=['The answer register starts in one known position. No other memory is supplied.','The register starts uniformly in two positions. There is no useful workspace.','The same two starting positions, plus a separate biased bit. Its local state must be restored. It may be correlated with the answer.'][k]
+ $('A').textContent=pct(a);$('B').textContent=pct(b)
+ $('sa').style.width=pct(a);$('sb').style.width=pct(b)
+ $('verdict').textContent='Clock '+(a>b?'A':'B')+' leads by '+['1/64','1/256','1/128'][k]+'.'
+ $('why').textContent=['An arithmetic coincidence in A hides information that B can use.','Two energy groups in A can absorb uncertainty into correlations. That more than offsets the original disadvantage.','The borrowed bit helps many ordinary groups. B benefits more. The clocks and bit jointly return to their original state once the answer is ignored.'][k]
+}
+function recompute(){
+ let i=+$('rank').value-1,a=[71/128,93/256,35/128,117/512,121/640,125/768,127/896,1/8][i],b=[73/128,23/64,17/64,7/32,29/160,5/32,31/224,1/8][i]
+ $('n').textContent=i+1;$('compare').textContent='A  '+pct(a)+'  ·  B  '+pct(b)
+ $('cost').textContent=(a===b?'Tie.':(a>b?'A':'B')+' wins.')+' The register begins with '+(3-Math.log2(i+1)).toFixed(3)+' bits of order relative to uniform.'
+}
+$('rank').oninput=recompute;change(1);recompute()
+</script></body></html>

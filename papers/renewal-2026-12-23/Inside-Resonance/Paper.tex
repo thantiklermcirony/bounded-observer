@@ -1,0 +1,221 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=24mm,bottom=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,xcolor,graphicx}
+\usepackage[colorlinks=true,urlcolor=sea]{hyperref}
+\definecolor{ink}{HTML}{132F43}
+\definecolor{sea}{HTML}{006C64}
+\definecolor{rust}{HTML}{AA431A}
+\definecolor{pale}{HTML}{EBF5F1}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\sffamily\bfseries\color{sea}\large #1}\par\nobreak}
+\newcommand{\hd}[2]{{\sffamily\bfseries\color{sea}\small #1}\par\vspace{2pt}{\sffamily\bfseries\fontsize{22}{25}\selectfont #2}\par\vspace{5pt}}
+\newcommand{\boxnote}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-20pt\relax}{\sffamily #1}}\endgroup\par\smallskip}
+\newcommand{\src}[1]{\par\smallskip{\sffamily\small\color{sea}#1}\par}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\pagestyle{empty}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\id}{\mathbb{1}}
+\newcommand{\blank}{\ket{B}\bra{B}}
+\newcommand{\mc}{\mathcal{C}}
+\newcommand{\unit}{\mathrm i}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\Var}{\operatorname{Var}}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\avg}[1]{\left\langle #1\right\rangle}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Gam}{\gamma}
+\newcommand{\ans}{P_{\rm ok}}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\dimn}{\operatorname{dim}}
+\newcommand{\err}{\varepsilon}
+\newcommand{\bb}{\overline}
+\newcommand{\td}{\widetilde}
+\newcommand{\one}{\mathbf 1}
+\begin{document}
+\color{ink}\raggedbottom\fontsize{12.5}{16.4}\selectfont\setlength{\emergencystretch}{2em}
+\hd{01 \quad BOUNDED OBSERVER \quad / \quad LOCAL WORKING PAPER}{When good clocks mislead together}
+Daniel John Murray \hfill 23 December 2026
+
+Three two-position clocks can each pass the strongest single-clock comparison in this model. Read them all together. A separate bit is always 1 when all three hands point one way and always 0 when they all point the other way. Every hand pattern occurs equally often. The bit is isolated and the entire state is stationary.
+
+\boxnote{Hide any one hand and the effect vanishes. Keep all three hands but remove a single quantum coherence and it vanishes again.}
+
+These are comparisons across identically prepared copies. No bit changes during a trial. The two hand patterns need not represent two times along a common motion. In the example they cannot.
+
+\sub{Why the old formula still matters}
+An external AI reading of the public R22 paper pointed out that the sharp sampling bound obeys the programme's original hyperbolic addition law when likelihood ratios multiply. Page 2 verifies the observation. Pages 3--4 locate a failure of the positive-weight description inside ordinary finite quantum mechanics.
+
+\sub{What became visible after R22}
+A later paper asks which clock gives the best estimate of a time difference while leaving its average state available for a second reader. For clocks built from binary factors, we show that the arithmetic test for the highest score is exactly a test of whether certain joint readings can falsely report a perfect change.
+
+We also count the entire shortfall from the optimum. An eight-tick example loses $5/64$ of absolute guessing probability. A second design avoids all of that loss. Page 7 gives a different test that can still fool the second design. Page 8 gives an optimal test using every trial.
+
+\src{Model results only. We assume finite quantum mechanics, the clock generators, designated comparisons and access to specified preparations. The result gives no spatial curvature or unique choice of physical law.}
+
+\newpage
+\hd{02 \quad POSITIVE SAMPLING}{Where the hyperbolic law is exact}
+Let a finite collection of mode labels be sampled at two endpoints. The bit has the same probability given a label at both ends. Let the positive ratios $r_i$ of exit to entrance weights range from $a^2$ to $b^2$. For bit probabilities $x,y$ and the ratio $z$ of the total weights,
+\[
+ a^2x\le zy\le b^2x,\qquad a^2(1-x)\le z(1-y)\le b^2(1-x).
+\]
+R22, page 11, gives the sharp envelope over allowed preparations
+\[
+ |y-x|\le B(r)=\frac{b-a}{b+a}
+ =\tanh\!\left(\frac14\log\frac{\max r_i}{\min r_i}\right).
+\]
+Put entrance mass $a/(a+b)$ on a maximum-ratio label carrying 1 and the rest on a minimum carrying 0. This attains the bound. A fixed preparation may give less.
+
+\sub{Composition}
+For a second positive ratio list $s_i$ on the same labels, multiply the ratios pointwise. The logarithmic range of the product is at most the sum of the two ranges. Hence
+\[
+ \boxed{B(rs)\le B(r)\oplus B(s),\qquad u\oplus v=\frac{u+v}{1+uv}.}
+\]
+Equality of envelopes holds exactly when some label maximizes both lists and some label minimizes both. For the actual readings to attain the envelope one also needs a maximizing preparation. Taking $s_i=1/r_i$ gives zero net bias.
+
+For an aligned $80\%$ envelope at each stage the odds multiplier on the two extremal labels is $81$. At two stages the best change is $40/41$ from an initial $1/82$. Starting instead at the one-stage optimum $1/10$ gives $328/365$. Thus a sequence of maxima is not one fixed history.
+
+\src{Lean \quad Bias and Composition. The log range is Hilbert projective distance for the reweighted measures on their common positive support. See Cohen and Fausti, Corollary 5.2.1 and Remark 15. Here the event-distance convention is half the $\ell^1$ distance.}
+
+\newpage
+\hd{03 \quad THE EXACT BOUNDARY}{Can the mode weights be multiplied?}
+Let $H$ be a finite clock Hamiltonian with spectral projections $P_E$. Compare two rank-one hand outcomes $a,b$ given by unit vectors. Assume that both have nonzero projection in every energy sector considered. An isolated, zero-energy spectator bit can be correlated with the clock. The joint preparation commutes with $H\otimes I$. Optimize the absolute difference of conditional bit probabilities over all such states with both outcomes possible.
+
+\sub{Theorem 1. A dichotomy}
+Write $a_E=P_Ea$ and $b_E=P_Eb$.
+
+\textbf{Parallel in every sector.} If $b_E=\lambda_E a_E$ throughout, the exact answer is page 2 with $r_E=|\lambda_E|^2$. Indeed, the unnormalized bit states from each sector are proportional by this factor. Entrance weights are freely adjustable by mixing normalized projected vectors with weights corrected for their entrance probabilities. Two extremal sectors attain the bound.
+
+\textbf{Nonparallel in even one sector.} The exact answer is 1. In that sector normalize the component of $a_E$ orthogonal to $b_E$ and tag it with bit 1. Normalize the component of $b_E$ orthogonal to $a_E$ and tag it with bit 0. Mix the tagged states with positive probabilities. Each outcome sees just one tag. Both vectors have the same energy, so the mixture is stationary.
+
+\boxnote{A 100 percentage point difference is conditional. For nearly parallel directions the selected outcomes can be very rare.}
+
+For a product of clocks, ratios multiply in a product eigenbasis if the preparation is diagonal there. Stationarity alone only removes terms between \emph{different total energies}. The remaining terms can make the projected endpoints nonparallel. This is where composing the individual bounds can fail.
+
+\src{Written proof. In real systems the zero-bias condition is strong cospectrality of the two readings. The sign case and the two-branch construction are formalized in Sectors.lean.}
+
+\newpage
+\hd{04 \quad A THREE-HAND TEST}{Three zeros can conceal a full flip}
+Give each clock energies $0,v_i$ and read its hand in the basis $(\ket0\pm\ket1)/\sqrt 2$. Each clock alone has equal weights for both hand positions in each energy. Choose rates $(1,1,2)$. The words $u=110$ and $w=001$ both have energy 2. Set
+\[
+  \ket{\psi_\pm}=(\ket{110}\pm\ket{001})/\sqrt2,\qquad
+  \rho=\tfrac12\ket{\psi_+}\bra{\psi_+}\otimes\ket1\bra1
+    +\tfrac12\ket{\psi_-}\bra{\psi_-}\otimes\ket0\bra0 .
+\]
+For hand pattern $h$, encode each minus outcome by a 1. Each pattern has probability $1/8$. The probability of bit 1 given $h$ is
+\[
+ \Pr(1\mid h)=\tfrac12[1+(-1)^{h_1+h_2+h_3}] .
+\]
+The bit is certain at $000$ and impossible at $111$. Tracing out any hand kills $\ket{110}\bra{001}$. Even arbitrary measurements on the bit and any two clocks then agree with the dephased control. Dephasing the preparation keeps every energy population and every hand frequency but sets both conditional answers to $1/2$.
+
+\sub{What counts as a common time?}
+If $b=e^{-\ii Ht}a$ up to global phase, the projected vectors differ only by phases. Theorem 1 forces zero. Here a common half-turn of the first two clocks would achieve a full turn on the third. A proper time comparison cannot produce this effect in the stated stationary model.
+
+\sub{A control away from resonance}
+Change the last rate to $2+\Delta$. With the same prepared coherence of visibility $c\in[0,1]$, the endpoint difference at delay $t$ is $c\cos(\Delta t)$ with the sign of the chosen subtraction. Uniformly averaging delays from 0 to $T$ gives $c\sin(\Delta T)/(\Delta T)$ by continuity at zero. Away from resonance this coherent preparation is no longer stationary.
+
+\src{The table in compare.txt uses exact fractions at resonance. The detuning curve follows by evolving the single off-diagonal matrix element.}
+
+\newpage
+\hd{05 \quad THE SECOND OBSERVER}{Two questions with one answer}
+Take the binary family in \emph{Can an observer leave the clock intact?}, pages 2--10. For $n=2^k$, one energy per word $x$ is
+\[
+      a(x)=\sum_{i=0}^{k-1}x_i v_i,\quad
+      v_i>0,\qquad v_i\equiv 2^i\pmod{2^{i+1}} .
+\]
+The energies give each residue once. Compare two identical uniform clock packets with a uniform unknown integer offset and a common phase averaged over the cycle. Let $P_{\rm keep}$ be the best probability of guessing the whole offset with the average state for \emph{each} offset unchanged after discarding the guess.
+
+\sub{Theorem 2. A test using stationary comparisons}
+The score reaches $(2+k)/(2n)$ if and only if every test below gives equal conditional bit probabilities for every stationary preparation with both endpoints possible.
+
+For each $j$, use two copies of factors $0,\ldots,j$. Read every hand in the basis on page 4. Compare all plus with the pattern changing both hands at $j$ to minus. The other hands remain plus. Equivalently, fix all higher energy digits. These are deliberately chosen comparisons, not two assumed tick readings.
+
+\textbf{Proof.} At each position the two copies contribute a total digit $m_i$ in $\{0,1,2\}$. In the energy basis the second hand pattern changes the amplitude sign by $(-1)^{m_j}$. Thus the signs are constant within each total energy unless two equal-energy words have top totals differing by one. Such a pair exists precisely when
+\[
+                 v_j=\sum_{i<j}c_i v_i,\qquad c_i\in\{-2,-1,0,1,2\}.
+\]
+Each $c_i$ is realized by the difference of its positive and negative parts. If this occurs, the two-word construction on page 4 gives a perfect false change. Otherwise Theorem 1 gives zero. The absence of these relations for every $j$ is exactly Theorem 4 of the preceding paper. Page 6 gives a second proof from the score formula.
+
+\src{Lean \quad Prefixes.equivalent, equal\_readings and flipped\_readings. The two experiments use the same rates and different preparations.}
+
+\newpage
+\hd{06 \quad THE AMOUNT LOST}{Count the misleading comparisons}
+Group all $n^2$ ordered word pairs by total energy $s$. For level $j$, call a pair eligible when its two digits are complementary at every $i\ge j$. Among eligible pairs let $f_j$ be the fraction sharing their total energy with \emph{any} ineligible pair. Each such collision permits a perfect false change by flipping both hand signs at a differing upper position. One counts the affected eligible pairs once each.
+
+\sub{Theorem 3. Exact loss identities}
+For this binary family the deficits in guessing probability and available information in bits are
+\[
+ \boxed{\frac{k+2}{2n}-P_{\rm keep}=\frac1{2n}\sum_{j=0}^{k-1} f_j},
+ \qquad
+ 1-\frac1n-I_{\rm keep}=\sum_{j=0}^{k-1}\frac{f_j}{2^{k-j}} .
+\]
+\textbf{Proof.} Let $S_s$ be the second energy residues in group $s$, and $h_s$ the number of cyclic shifts preserving $S_s$. The preceding paper gives $P_{\rm keep}=\mathbb E[h_s]/n$ and $I_{\rm keep}=\mathbb E[\log_2 h_s]$ for a uniform pair.
+
+The subgroup of order $d=2^{k-j}$ shifts either residue by multiples of $2^j$. A word's lower digits stay fixed and the upper digits range freely. Opposite shifts preserve upper complementarity because the complementary upper residues sum to a fixed value after subtracting the lower contributions. Thus each eligible pair preserves its sum throughout these shifts.
+
+For fixed first word and fixed lower digits of the second, at most one second word does so. Otherwise two shifted second energies would differ by a constant over identical orbits. Summing gives zero difference, contradicting distinctness. This exhausts the possibilities. The subgroup therefore preserves the whole group exactly when all its pairs are eligible.
+
+There are $n^2/d$ eligible pairs, so $\Pr(d\mid h_s)=(1-f_j)/d$. For a power of two, $h_s=1+\sum_{d\mid h_s,\, d>1}d/2$ and $\log_2 h_s$ counts those same divisors. Substitution proves both identities. A mixed group creates a forbidden relation at the highest differing digit. Conversely a forbidden relation extends to a mixed group by choosing complementary digits above it.
+
+\src{Lean \quad Loss.identity checks the score algebra given the counts. The subgroup reduction and information identity are written proofs.}
+
+\newpage
+\hd{07 \quad COMPUTATIONS AND SCOPE}{A five-point gap out of sixty-four}
+\begin{center}
+\begin{tabular}{lccc}
+Rates & Fractions $f_j$ in order & $P_{\rm keep}$ & Bits\\\hline
+$1,2,4$ & $0,\,1/2,\,3/4$ & $15/64$ & $3/8$\\
+$7,6,4$ & $0,\,0,\,0$ & $20/64$ & $7/8$\\
+$15,14,12,8$ & $0,\,0,\,0,\,3/32$ & $189/1024$ & $57/64$\\
+$19,14,12,8$ & $0,\,0,\,0,\,0$ & $3/16$ & $15/16$
+\end{tabular}
+\end{center}
+The first row loses $(1/2+3/4)/16=5/64$. Its first unsafe test uses $1+1=2$. The two eight-tick designs reverse their order if preservation is dropped. The equally spaced choice then wins $43/64$ against $28/64$.
+
+\sub{Why the test family matters}
+Even $(7,6,4)$ permits $7+7=6+4+4$. Across five factors with these rates, the words $11000$ and $00111$ have the same energy and opposite parity. Comparing all plus with all minus can therefore give a perfect apparent change. Neither of the designated tests at the higher digits flips this whole set. The selected design solves a specific problem.
+
+\sub{What to reproduce}
+The exact calculation in compare.py checks all 340 lists with one to four digits and $v_j/2^j$ drawn from $1,3,5,7$. It computes the shifts, the two loss formulas, and the prefix sign tests independently. Three coherent examples are checked by enumerating every hand outcome and bit. The tests use no hardware data. A physical trial would need independent calibration of rates, coherence, joint preparation and readout.
+
+\sub{Sources and credit}
+{\small
+The hyperbolic composition suggestion came from a separate AI assessment of Daniel Murray's \href{https://github.com/thantiklermcirony/bounded-observer/tree/f37e6b11d740dbf4be793412d338a82ace1d63e8/papers/memory-2026-12-23/Inside-Absorption}{public R22 paper}, page 11. The preservation formula comes from the accompanying local paper \emph{Can an observer leave the clock intact?}, pages 4--9.
+
+S. N. Cohen and E. Fausti, \href{https://arxiv.org/abs/2309.02413}{Hyperbolic contractivity and the Hilbert metric on probability measures}. C. Godsil and J. Smith, \href{https://arxiv.org/abs/1709.07975}{Strongly cospectral vertices}. The connection to these results is mathematical. No claim of priority for these established structures is made.}
+
+\newpage
+\hd{08 \quad A DECISION WITH EVERY TRIAL}{Can a joint measurement do better?}
+Read the three hands and the bit on each fresh copy in the bases specified on page 4. Record a match if the bit is 1 for an even number of minus signs or 0 for an odd number. Fix this convention before collecting data.
+
+Call the state on page 4 $\rho_+$. Interchanging the bit labels gives $\rho_-$. The first always matches and the second never matches. The dephased control is precisely $\rho_0=(\rho_++\rho_-)/2$. For a known real visibility $0<c\le1$, let the alternative be
+\[
+               \rho_c=p\rho_+ +(1-p)\rho_-,\qquad p=(1+c)/2 .
+\]
+\sub{Theorem 4. Optimal use of the three hands}
+With $m$ independent copies of either $\rho_c$ or $\rho_0$, equal prior chances and equal error costs, no collective quantum measurement on the supplied systems beats this local readout with the following decision. If $r$ trials match, choose $\rho_c$ exactly when
+\[
+                   p^r(1-p)^{m-r}\ge 2^{-m}.
+\]
+An exponent zero contributes one. Either choice is optimal at equality.
+
+\textbf{Proof.} Each hypothesis is a mixture over the same words of $m$ signs, with a fixed product state for each word. Given that word, any joint quantum decision is a randomized acceptance probability independent of the hypothesis. Measuring the hands and the bit already reveals the entire word. The minimum error is therefore
+\[
+ \tfrac12\sum_{r=0}^m {m\choose r}
+       \min\{ p^r(1-p)^{m-r},2^{-m}\}.
+\]
+This proves optimality for the specified pair, including against collective processing. It uses all trials, with no selection of rare endpoints.
+
+\boxnote{For $c=1$ require 20 matches out of 20. The ideal control passes with probability $1/1{,}048{,}576$. For $c=0.8$ require 15 or more. The control then passes about $2.07\%$ of the time and the alternative passes $98.87\%$ of the time.}
+
+\src{Lean \quad Decision checks the scalar decision rule and error floor. The mixture reduction is a written proof. These are model probabilities. An experiment would also need independent preparations, trusted basis settings, blinding and a fixed treatment of missing readings.}
+\end{document}

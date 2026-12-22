@@ -10,7 +10,23 @@ Before writing down what the world is made of, ask what someone inside it can do
 
 [**Read the exact law**](papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L107) · [Where the size comes from](papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L215) · [Lean proof in both directions](papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L257) · [Prior work](papers/one-law-2026-12-17/REVIEWER_GUIDE.md)
 
-[**Explore the research through 23 December**](https://thantiklermcirony.github.io/bounded-observer/records.html) · [R01–R13](papers/records-2026-12-22/ORDER.md) · [R14](papers/witness-2026-12-22/README.md) · [R15](papers/window-2026-12-22/README.md) · [R16–R22](papers/memory-2026-12-23/README.md) · [Search the proofs](https://thantiklermcirony.github.io/bounded-observer/records.html#find) · [Reproduce the checks](papers/records-2026-12-22/CHECKS.md)
+[**Explore the research through 23 December**](https://thantiklermcirony.github.io/bounded-observer/records.html) · [R01–R13](papers/records-2026-12-22/ORDER.md) · [R14](papers/witness-2026-12-22/README.md) · [R15](papers/window-2026-12-22/README.md) · [R16–R22](papers/memory-2026-12-23/README.md) · [R23–R36](papers/renewal-2026-12-23/README.md) · [Search the proofs](https://thantiklermcirony.github.io/bounded-observer/records.html#find) · [Reproduce the checks](papers/records-2026-12-22/CHECKS.md)
+
+## Which clock wins?
+
+**Change only the reader and the answer changes twice.** Guess how far one clock is ahead of another. Use two fresh pairs with the same hidden offset. Leave the clocks ready for the next observer. In this finite quantum model, the two designs trade places as the reader gains or loses access to a prepared bit.
+
+| Reader | A · 7, 6, 4 | B · 9, 6, 4 |
+|---|---:|---:|
+| One known answer slot | 71/128 | **73/128** |
+| Two equally likely slots | **93/256** | 92/256 |
+| Two slots and a returned bit at odds 2 to 1 | 54/128 | **55/128** |
+
+The bit comes back independent of the clocks. It can still be correlated with the answer. Require complete independence before readout and the advantage disappears. These are exact model probabilities under specified energy-conserving controls. A hardware test remains open.
+
+[**Try all three readers**](https://thantiklermcirony.github.io/bounded-observer/records/Inside-Meter/index.html) · [Read the paper](https://thantiklermcirony.github.io/bounded-observer/records/Inside-Meter/Inside-meter.pdf) · [14 studies in order](https://thantiklermcirony.github.io/bounded-observer/records.html#renewal) · [Proof scope](https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/renewal-2026-12-23/Inside-Meter/Checks.md)
+
+**R23–R36 follow one question.** What does an observer need to keep a usable record? [R23](papers/renewal-2026-12-23/After-R22-Two-Contacts/README.md) reuses a single cell. [R33](papers/renewal-2026-12-23/Inside-TimeLaw/README.md) asks when a shared record selects a logarithmic time family. [R34](papers/renewal-2026-12-23/Inside-Places/README.md) shows when that history can locate the laboratories and when six different divisions fit. [R35](papers/renewal-2026-12-23/Inside-Renewal/README.md) distinguishes a second look from a new preparation. [Download R23–R36](https://github.com/thantiklermcirony/bounded-observer/raw/refs/heads/main/papers/Bounded-Observer-R23-R36.zip) · [Reproduce all 14 studies](papers/renewal-2026-12-23/README.md) · [562 new Lean entries](proofs/renewal.md)
 
 ## The bit that never flipped
 
@@ -63,7 +79,7 @@ The same spectrum of energy levels and the same preparation cost can support **c
 
 **What would identify the interaction?** Two model machines agree on every smaller group of bits at equilibrium. After a controlled preparation, a single bit can give opposite answers with certainty. [Try the one-bit test](https://thantiklermcirony.github.io/bounded-observer/records.html#witness) · [Follow-up to R13](papers/witness-2026-12-22/README.md) · [Two tests and their error bounds in Lean](papers/witness-2026-12-22/WitnessLaw.lean#L56) · [32 local checks in seven further files](papers/witness-2026-12-22/Checks.md)
 
-The [project proof index](proofs/README.md) lists 5,839 public theorems and lemmas, including supporting results. The [new formal directory](papers/records-2026-12-22/PROOFS.md) covers 306 Lean files, including reused prerequisites. The [writer study](papers/records-2026-12-22/read/Inside-Relay/Checks.md) has 90 locally checked declarations in 23 files. [The 394 selected claims](docs/claims.md) include derivations, open tests and failures. These counts describe the record of work. The choice of universal dynamics, physical particle content and the emergence of life and conscious experience remain open.
+The [project proof index](proofs/README.md) lists 6,401 public theorems and lemmas, including supporting results. The [22 December formal directory](papers/records-2026-12-22/PROOFS.md) covers 306 Lean files, including reused prerequisites. The [writer study](papers/records-2026-12-22/read/Inside-Relay/Checks.md) has 90 locally checked declarations in 23 files. [The 398 selected claims](docs/claims.md) include derivations, open tests and failures. These counts describe the record of work. The choice of universal dynamics, physical particle content and the emergence of life and conscious experience remain open.
 
 **Why begin here?** A complete map can show two boundaries with six and four links. An observer can hear identical echoes from both, at every time. Even the best AI given only those echoes has a 50% chance of identifying an equally likely location. Change the available measurement and the difference becomes visible. The framework tells us when to stop improving a predictor and change the experiment.
 

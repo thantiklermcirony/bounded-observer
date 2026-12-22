@@ -1,0 +1,369 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=24mm,bottom=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,xcolor,graphicx}
+\usepackage[colorlinks=true,urlcolor=sea]{hyperref}
+\definecolor{ink}{HTML}{132F43}
+\definecolor{sea}{HTML}{006C64}
+\definecolor{rust}{HTML}{AA431A}
+\definecolor{pale}{HTML}{EBF5F1}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\sffamily\bfseries\color{sea}\large #1}\par\nobreak}
+\newcommand{\hd}[2]{{\sffamily\bfseries\color{sea}\small #1}\par\vspace{2pt}{\sffamily\bfseries\fontsize{22}{25}\selectfont #2}\par\vspace{5pt}}
+\newcommand{\boxnote}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-20pt\relax}{\sffamily #1}}\endgroup\par\smallskip}
+\newcommand{\src}[1]{\par\smallskip{\sffamily\small\color{sea}#1}\par}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\pagestyle{empty}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\id}{\mathbb{1}}
+\newcommand{\blank}{\ket{B}\bra{B}}
+\newcommand{\mc}{\mathcal{C}}
+\newcommand{\unit}{\mathrm i}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\Var}{\operatorname{Var}}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\avg}[1]{\left\langle #1\right\rangle}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Gam}{\gamma}
+\newcommand{\ans}{P_{\rm ok}}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\dimn}{\operatorname{dim}}
+\newcommand{\err}{\varepsilon}
+\newcommand{\bb}{\overline}
+\newcommand{\td}{\widetilde}
+\newcommand{\one}{\mathbf 1}
+\begin{document}
+\color{ink}\raggedbottom\fontsize{12.35}{16.35}\selectfont\setlength{\emergencystretch}{2em}
+\hd{01 \quad AFTER R22 \enspace / \enspace LOCAL WORKING PAPER}{How long can one bit remember?}
+{\large Daniel John Murray \quad $\cdot$ \quad 23 December 2026}\par
+A small receiver can give a perfect answer at one instant and give only a guess a little later. What would it take for a bit to remain readable while the observer is busy doing something else?
+
+Use seven pairs of spins and a memory bit. Every spin alone starts completely random. A sign is stored in how the two members of each pair fit together. The memory starts independently scrambled. Every interaction is fixed and touches at most two physical spins.
+
+\includegraphics[width=\linewidth]{curve.pdf}
+
+\sub{The main result}
+With perfectly aligned pairs, the matched bit answers correctly with probability at least \textbf{99.28972\% at every time from 60 to 140} in model units. Five successive readings at 60, 80, 100, 120 and 140 are all correct with calculated probability 97.49\%. The first result has a rigorous numerical certificate. The second uses direct simulation including the effects of measuring.
+
+Change only the bit's frequency from 1 to 1.3. The long-run mean falls from 91.48\% to 52.66\%. Even an arbitrarily long chain with those fixed couplings cannot average 56.7\%.
+
+\boxnote{The chain pays with copies of a correlation. With only one perfect pair, extra scrambled storage alone cannot raise the mean above 75\% in the setting on pages 11--12. A good instant and a good record have different costs.}
+\src{Theory and calculations. No experimental data. The read interval, the long-run mean and the probability of success on successive measurements are distinct observables.}
+\newpage
+
+\hd{02 \quad PHYSICAL SPECIFICATION}{Where the sign lives}
+There are $N\ge1$ dimers and a neutral tag. Let $m=N+1$. The two sites of each dimer have charges 0 and 1. Supply one unit per dimer, so the allowed words are $01$ and $10$. Use the basis
+\[
+ \ket{\pm}=(\ket{01}\pm\ket{10})/\sqrt2 .
+\]
+On this subspace the physical exchange $F=\ket{01}\bra{10}+\ket{10}\bra{01}$ is logical $Z$. Physical Pauli $Z$ on the first site, or its negative on the second, acts as logical $X$. Subscript 0 denotes the neutral tag. The Hamiltonian is
+\[
+ H_\delta=\frac{g_0}{2}Z_0+\frac{\delta g}{2}\sum_{j=1}^N Z_j
+            +\frac v2\sum_{j=0}^{N-1}X_j X_{j+1},\qquad
+       g_0,g,v>0,\quad\delta=\pm1 . \tag{1}
+\]
+For each link use the outgoing second site and incoming first site, with the sign above. The first link uses the tag itself. These are physical pair terms. Each dimer charge is conserved. The adjacency of a path is supplied. No distance or spatial metric enters.
+
+\sub{Two questions that must be kept separate}
+The source is a product over dimers, each with state $(I+scZ)/2$, $s=\pm1$, $0\le c\le1$. The tag begins at $I/2$. Every individual charged site has state $I/2$. Every joint reading of the physical charges has the same distribution for both signs, including perfect anticorrelation within each dimer.
+
+Fix $\delta=1$ to read the source sign. Or prepare a calibrated $s=1$ to interrogate the sign of the exchange. Conjugating the dimers by $\prod_{j=1}^N X_j$ flips both signs and leaves tag observations invariant. Only $\sigma=s\delta$ is identified. The spectral price on pages 11--12 concerns a common Hamiltonian with the sign in the source.
+
+With $g_0=g=\sqrt3$, $v=2$ and one pair this is the active two-level block of the previous timed receiver. Its success probability is $(1+c\sin^4 t)/2$. Here the extra dimers are real inputs. There is no supply of initialised clock bits.
+\newpage
+
+\hd{03 \quad EXACT REDUCTION}{The record and the old contents}
+Set $\delta=1$ using the sign change and take $g_0=g$. On the logical chain define Majorana operators
+\[
+ a_{2j}=Z_0\cdots Z_{j-1}X_j,\quad
+ a_{2j+1}=Z_0\cdots Z_{j-1}Y_j .
+\]
+They anticommute at distinct indices and square to identity. Then
+$Z_j=-i a_{2j}a_{2j+1}$ and $X_jX_{j+1}=-i a_{2j+1}a_{2j+2}$.
+Let $J,D$ be real skew matrices with upper adjacent entries 1 on even and odd starting indices respectively, all other upper entries zero. Put $r=v/g$. Commuting (1) with $a$ gives the Heisenberg rotation
+\[
+ R(t)=\exp[-gt(J+rD)] .
+\]
+The real skew covariance has entries $\langle-i a_j a_k\rangle$ off the diagonal. Initially it equals $\sigma c(J-J_0)+x J_0$, where $J_0$ is the first block of $J$ and $x$ is an optional initial tag $Z$ bias. It evolves as $R\Gamma R^T$. Only these second moments are needed.
+
+\sub{A boundary identity}
+Set $q=R^T e_0$, $p=R^T e_1$, $u=R_{00}$, $w=R_{0,2m-1}$. The leading block of $R$ is $\left(\begin{smallmatrix}u&y\\-y&z\end{smallmatrix}\right)$, with $y=u'/g$ and $z=-u''/g^2$ by differentiation. Write $d=uz+y^2$.
+Since $R$ commutes with its generator, $p+Jq=-rDq$. Therefore
+\[
+ 2-2q^TJp=\|p+Jq\|^2=r^2(1-u^2-w^2).
+\]
+Taking the first covariance entry yields the exact solution
+\[
+ \boxed{\langle Z_0(t)\rangle=\sigma c f(t)+x d(t),\qquad
+ f=1-\tfrac{r^2}{2}(1-u^2-w^2)-d.} \tag{2}
+\]
+With $x=0$ success is $P=(1+cf)/2$. Reversing $x$ isolates the old contents. At any time $|f|\le1$ by setting $c=1$. Thus imperfect correlation caps the success of this specific receiver at $(1+c)/2$.
+\newpage
+
+\hd{04 \quad NO CHOSEN INSTANT}{A sharp limit for this chain}
+Use the mean $\bb P=\lim_{T\to\infty}T^{-1}\int_0^T P(t)\,dt$. This models a single read after a uniform long wait. It imposes no measurement during the wait. Use $x=0,c=1$ for the error bounds unless otherwise stated.
+
+Allow the positive fields and links in (1) to vary by site. Order even Majoranas first. The skew generator before the minus sign has off-diagonal blocks $B,-B^T$, with $B$ lower bidiagonal, fields on the diagonal and negative links below it. Write $B=U\operatorname{diag}(E_j)V^T$ with positive singular values. They are simple because $BB^T$ is irreducible tridiagonal. Put $a_j=U_{0j}, b_j=V_{0j}$ and $z_j=\sum_{\ell=1}^{m-1} U_{\ell j}V_{\ell j}$.
+
+\sub{A frequency count with an operational meaning}
+In this basis each even--odd pair rotates at $E_j$. Terms between distinct frequencies average to zero. The skew block within a plane is invariant. The initial source contributes $z_j$ within that plane, and the tag tests it with weight $a_j b_j$. Thus
+\[
+  \bb f=\sum_j a_jb_jz_j,\quad 2|z_j|\le 2-a_j^2-b_j^2.
+\]
+Let $x_j=|a_j b_j|$. Then $\sum x_j\le1$. Majorise $x(1-x)$ by its tangent at $1/m$. This gives
+\[
+ \bb f\le\sum_j x_j(1-x_j)\le1-1/m,
+ \qquad \boxed{1-\bb P\ge 1/(2m).} \tag{3}
+\]
+
+\sub{Why this is sharp}
+Set all fields to 1, the first link to $\sqrt2\,v$ and every other link to $v$. As $v\downarrow0$, $(BB^T-I)/v$ tends to a path with first edge $-\sqrt2$ and remaining edges $-1$. Its eigenvectors have entries proportional to $1,\sqrt2\cos k,\ldots,\sqrt2\cos((m-1)k)$ at $k=(j+1/2)\pi/m$, $j=0,\ldots,m-1$. Their squared norm is $m$. The two singular bases converge together and $x_j\to1/m$. Take the time mean first. At zero coupling nothing is written.
+\newpage
+
+\hd{05 \quad UNIFORM LINKS}{When a long wait works}
+Return to $g_0=g$ and $0<r\le1$. In the even sector, $BB^T/g^2$ has diagonal $1,1+r^2,\ldots,1+r^2$ and off-diagonal $-r$. An alternating sign change makes the latter positive. The energies are
+\[
+ E(k)=g\sqrt{1+r^2+2r\cos k},\qquad
+ \sin((m+1)k)+r\sin(mk)=0 .
+\]
+Take the $m$ interior roots. The phase $mk+\arg(r+e^{ik})$ is strictly increasing from 0 to $(m+1)\pi$ for $r<1$, or to $(m+1/2)\pi$ for $r=1$. A mode running back from the far end has entries $\sin(nk)$ for $n=m,\ldots,1$. Its weight at the tag is
+\[
+ p_j=\frac{\sin^2(mk_j)}{\sum_{n=1}^m\sin^2(nk_j)},\quad
+ \sum_{n=1}^m\sin^2(nk_j)=\frac m2+
+       \frac{1+r\cos k_j}{2(1+2r\cos k_j+r^2)}.
+\]
+Consequently $p_j\le2/m$. The weights sum to 1 and $\sum p_j(E_j/g)^2=1$ from the first diagonal entry.
+
+\sub{Exact average}
+The endpoint return is $u=\sum_j p_j\cos(E_j t)$. By reflection of the full alternating chain $w$ is a sine sum with weights $\pm p_j$ because the end singular vectors are reflections up to signs. Hence $\bb{u^2+w^2}=\sum p_j^2$ and $\bb d=\sum p_j^2(E_j/g)^2\le2/m$. Equations (2) and (3) give
+\[
+ \boxed{\frac{1}{2m}\le 1-\bb P\le\frac{r^2}{4}+\frac1m.} \tag{4}
+\]
+In particular for $m=1200$, $r=1/50$ the mean success is at least 99.9066\%. The spectral calculation gives 99.9276\%. The mean error controls the fraction of bad times by Markov's inequality. Finite coherent evolution still admits returns. No claim of permanent convergence follows.
+\newpage
+\hd{06 \quad A GUARANTEED READ INTERVAL}{A bound at every instant}
+For $r<1$ consider first the semi-infinite chain with the same left end. The endpoint spectral measure in the wave number $k$ is
+\[
+  d\mu=\frac2\pi\frac{\sin^2 k}{1+2r\cos k+r^2}\,dk,\qquad 0<k<\pi .
+\]
+Indeed page 5 gives $\sin^2(mk_j)=\sin^2 k_j/(1+2r\cos k_j+r^2)$, normaliser $m/2+O(1)$ and uniform limiting root density. The tridiagonal finite matrices have the same fixed-degree endpoint moments as the half-line once long enough. Their spectra are uniformly bounded. This proves the limit by polynomial approximation.
+
+For derivatives of orders $\ell=0,1,2$ of the endpoint return, divided by $g^\ell$, the density in $E$ is
+\[
+ b_\ell(E)=\frac{2}{\pi v}\sin k\, (E/g)^{\ell-1}.
+\]
+Each has one maximum and vanishes at both ends. For $\ell=0$ the maximum occurs at $\cos k=-r$ by differentiation. For $\ell=2$ the maximum is unique since $\log[(1-x^2)(1+2rx+r^2)]$ is strictly concave in $x=\cos k$. Their maxima are bounded by $2/(\pi v)$ for $\ell=0,1$ and $2(1+r)/(\pi v)$ for $\ell=2$. Integration by parts gives twice the maximum divided by $t$.
+
+\sub{Where the far wall matters}
+In the interaction picture of the within-cell rotations each remaining generator has norm at most $v$ and changes cells by at most one. In the Dyson series a path must use at least $m$ links to exit the finite chain. The error in each entry of the first block is at most $2\sum_{k\ge m}(vt)^k/k!\le4\,2^{-m}$ for $vt\le m/6$, using $k!\ge(k/e)^k$. So for $B_t=4/(\pi vt)+4\,2^{-m}$ we have $|u|,|y|\le B_t$ and $|z|\le(1+r)B_t$. By (2),
+\[
+ P(t)\ge 1-r^2/4-(2+r)B_t^2/2.
+\]
+At $m=1200$, $g=1$, $v=1/50$, this exceeds \textbf{99.9735\%} for $5000\le t\le10000$. Length and time are real costs. No change to any link is needed.
+\newpage
+
+\hd{07 \quad A FALSIFIABLE TUNING TEST}{Too much coupling or a wrong frequency}
+Take the infinite-length limit before the infinite-time limit. From the spectral measure, the continuous part of $u$ and its first two derivatives decays. For $r>1$ a zero mode at the edge has even-site amplitudes proportional to $(-1/r)^j$ after the sign change on page 5. Its endpoint weight is $b=1-r^{-2}$. This mode cannot be dropped.
+
+To verify completeness, the interior-root argument still gives the same continuous density for $r>1$ in the large chain, now with $m-1$ interior roots since $\arg(r+e^{ik})$ returns to zero. Its mass is $r^{-2}$ by replacing $r$ with $1/r$. The missing mass is exactly the normalised zero mode. At $r=1$ the integrable endpoint density has mass one and no atom. The remote amplitude $w$ vanishes at fixed times in the first limit. Using (2),
+\[
+ f_{\rm late}(r)=
+ \begin{cases}
+  1-r^2/2,&0<r\le1,\\
+  1/(2r^2),&r>1 .
+ \end{cases}
+\]
+The second derivative changes from $-1$ to $3$ at one. This is a prediction for the specified Ising chain. The ordering of limits matters.
+
+\sub{A failure already visible in finite chains}
+Change only the tag field to $g_0>g+v$. The lower principal block of $BB^T$ is bounded by $(g+v)^2 I$. Its coupling to the first coordinate has size $g_0v$. The largest eigenvalue is at least $g_0^2$. Solve its eigenvector equation on the lower block. The squared first component obeys
+\[
+ a_*^2\ge W=\frac{\Delta^2}{\Delta^2+(g_0v)^2},\qquad
+ \Delta=g_0^2-(g+v)^2.
+\]
+Since $b_*=(E_*/g_0)a_*$ we have $x_*\ge W$. Page 4 now gives $\bb P\le1-W^2/2$. With $g=1$, $v=0.1$, $g_0=1.3$, this is at most 56.601\% for \emph{all} lengths. The upper bound is on a long wait. A single timed peak tests a different claim.
+\newpage
+
+\hd{08 \quad A SMALLER DEVICE}{A certificate for fifteen physical spins}
+Take $m=8$, $g=1$, $v=1/10$. Seven dimers and one tag need just a 16-dimensional real rotation for the calculation. We certify the whole interval without finding eigenvalues. This also checks that the large-chain result is relevant to a much smaller model.
+
+\sub{How to reproduce the inequality}
+Let $\Delta t=1/64$, $Q=2^{80}$ and $A=J+D/10$. The exact update for the two columns $R^T e_0,R^T e_1$ is $\exp(\Delta t A)$. Truncate its Taylor series at degree 10 using integers with common denominator $640^{10}10!$. Round each entry down to a multiple of $1/Q$. Apply this matrix repeatedly, rounding each component down on the same grid after every multiplication.
+
+Set $b=11/640$. The error of the rounded step operator in norm is at most
+\[
+ E=16/Q+\frac{b^{11}}{11!}\frac1{1-b/12}.
+\]
+The true step is orthogonal. If a column has computed norm at most 2, the next error is bounded by the previous one plus $2E+4/Q$. By induction $8960(2E+4/Q)<10^{-14}$, which justifies the norm assumption. The source matrix $J-J_0$ has norm 1, so the probability error is below $10^{-13}$.
+
+\sub{Between sample times}
+The lowest computed grid probability, rounded down, is 0.993287916. All 5,121 points include both endpoints. Only the first link contributes to $[H,Z_0]$, with norm $v$. Therefore $|P'(t)|\le v/2$. The nearest grid point is at most $1/128$ away. Subtract $1/2560$ and the arithmetic allowance. The result is
+\[
+ \boxed{P(t)\ge0.9928972,\qquad 60\le t\le140.}
+\]
+This is a model calculation under the ideal couplings, initial state and charge constraint. It is a one-read guarantee at each time. It does not assert that continuous monitoring will preserve the motion.
+\src{The integer calculation is in exact.py. Interval.smallCase checks the final rational comparison in Lean. The Taylor and operator norm arguments are written above.}
+\newpage
+
+\hd{09 \quad REPEATED READS}{Does looking again spoil the answer?}
+Consider a sequence of ordinary projective tag measurements with no reset, each asking the same binary question. Include all free evolution in the Heisenberg projections. For the probability of an unbroken string of correct answers, follow the correct branch only. Purify the starting state to a unit vector $v$ if needed.
+
+Let $Q_j$ project onto the \emph{wrong} outcome at the $j$th time, $y_0=v$, $q_j=Q_j y_j$, $y_{j+1}=y_j-q_j$ and $r_j=Q_jv$. Then $\|r_j\|^2$ is the stand-alone error on a fresh run. $\|y_k\|^2$ is the joint success under actual successive readings.
+
+\sub{An identity behind the quantum union bound}
+With complex inner products viewed over the reals, define
+$D(v,y)=1-\|y\|^2+2\|v-y\|^2$. Orthogonal projections give
+$\langle y_j,q_j\rangle=\|q_j\|^2$ and $\langle v,q_j\rangle=\langle r_j,q_j\rangle$. Expanding squares and summing yields
+\[
+ D(v,y_k)+\sum_{j<k}\|2r_j-q_j\|^2=4\sum_{j<k}\|r_j\|^2 .
+\]
+In particular joint success is at least $1-4k\epsilon$ if the individual errors are at most $\epsilon$. Five arbitrary readings on page 6 therefore succeed together with probability at least 99.47\%.
+
+\sub{Direct check in the small system}
+For the seven-dimer model, keep all 256 states in the charge sector. Evolve, project the tag onto the right sign and continue with the unnormalised state.
+
+\begin{center}
+\begin{tabular}{rrr}
+\hline
+Time & Fresh success & All correct through this time\\ \hline
+60 & 0.993288 & 0.993288\\
+80 & 0.995847 & 0.984669\\
+100 & 0.999501 & 0.981095\\
+120 & 0.996510 & 0.979140\\
+140 & 0.993585 & 0.974944\\ \hline
+\end{tabular}
+\end{center}
+Each column answers a different question. Multiplying the fresh probabilities assumes independence. The last column makes no such assumption. Detector storage for those five outcomes is additional.
+\newpage
+
+\hd{10 \quad INTERNAL READINESS}{How would an observer know when to look?}
+A long interval is useful only if the observer has some relation to it. Here is an optional internal indication. Use $k$ additional, independently prepared copies of the receiver with known positive input signs. The pilots and the data chain must have identical success functions $p(t)$ and share a starting instant. Read all tags together. Accept the data only when all pilots report the known answer.
+
+This version addresses the source-sign experiment with calibrated interactions. An unknown coupling would need matching reference channels with known answers. The pilots are a real physical cost. This is a readiness check at a read, with no programmed time switch.
+
+\sub{What is true for any timing law?}
+At fixed $t$ the outcomes are independent. With any sign-independent distribution of contact times let $A_j=\EE p(t)^j$. We obtain
+\[
+ \Pr(\text{accept})=A_k,\quad
+ \Pr(\text{accept and wrong})=A_k-A_{k+1}\le\frac1{k+1}.
+\]
+The inequality follows from $(k+1)p^k(1-p)\le1-p^{k+1}$. Also $A_{k+1}\ge A_1 A_k$ by monotonicity of the two functions of $p$. This follows on averaging $(p-q)(p^k-q^k)\ge0$ over independent draws $p,q$. Thus conditional success, when defined, is at least the unfiltered success.
+
+\sub{Where a claim would go wrong}
+For a read at zero, the pilot pass probability is $2^{-k}$. Conditional success is still $1/2$. A rare pass alone guarantees no high confidence. If the mean error is $\epsilon$ then $A_k\ge1-k\epsilon$ by Bernoulli's inequality. With 31 pilots and the large chain of page 5, long uniform waits give pass probability above 97.10\% and conditional success at least 99.9066\%. The price is 32 chains in total.
+
+\boxnote{This is an internal comparison with an availability guarantee for a stated timing ensemble. The pilots neither measure elapsed seconds nor trigger a physical actuator. Repeatedly checking until a pass would change the experiment.}
+\src{The R22 clock-selection issue reappears here. We explicitly count failed attempts and require a sign-independent time law.}
+\newpage
+\hd{11 \quad ANY FIXED HAMILTONIAN}{The price of an untimed answer}
+How much of (3) follows from the initial order alone? Consider a fair source sign $s$ and perfect alignment $c=1$. Keep the one-charge-per-pair sector. Allow an arbitrary fixed Hamiltonian on it, independent of $s$, including a maximally mixed ancillary register of dimension $d$. The tag starts maximally mixed and is always read in the same basis. No pure ancilla, modulation, postselection or time-dependent decoding is allowed.
+
+Put $R=2d$ and $D=2^N R$. The two conditional states are uniform on orthogonal rank-$R$ subspaces. For each sign, half its initial support has the wrong tag. Denote those projectors by $A,B$ for signs $+,-$ respectively. Let $C,D'$ be the corresponding correct projectors. The remaining unused tag-positive and tag-negative projectors are $E,F$. These six projectors resolve the identity and commute.
+
+\sub{Average over energy}
+In a nondegenerate energy basis, denote the six diagonal entries at one eigenvector by $a,b,c,d',e,f$. They are nonnegative and sum to one. The contribution to mean error, before dividing by $2R$, is
+\[
+ L=(a+c)(a+d'+f)+(b+d')(b+c+e).
+\]
+For a degenerate energy, first diagonalise the compression of the positive tag projector inside that energy space. The off-diagonal elements within that block then make zero contribution. Between distinct energies the uniform long-time mean kills the phases. This gives the same formula without any generic-spectrum assumption.
+
+Let $u_*=1-1/\sqrt2$. The pointwise inequality proved on page 12 is valid for $0\le u\le u_*$,
+\[
+ L\ \ge\ 2u(a+b)-u^2(a+b+e+f).
+\]
+Sum over the basis. The two parentheses sum to $R$ and $D-R$. Optimising the quadratic in $u$ gives the lower bound
+\[
+ \boxed{1-\bb P\ \ge\ u-\tfrac12(2^N-1)u^2,\qquad
+ u=\min\{u_*,(2^N-1)^{-1}\}.} \tag{5}
+\]
+The mean here includes the fair prior over the two signs. The next page attains the same limiting error separately for each.
+\newpage
+
+\hd{12 \quad SHARPNESS}{How to reach the price}
+To prove the inequality, interchange signs if necessary so $a\ge b$. Set $s_0=a+b+e+f$ and $z=a-b$. Expanding and dropping nonnegative terms gives
+\[
+ L\ge z^2+b(s_0+z)+(1-s_0)(a+b).
+\]
+Subtract $2u s_0(a+b)-u^2s_0^2$ from the first two terms. The result is
+\[
+ (z-us_0)^2+b(s_0+z-4us_0).
+\]
+If the coefficient of $b$ is negative, use $b\le(s_0-z)/2$ to bound this below by $z^2/2+s_0^2(1/2-2u+u^2)\ge0$. Otherwise it is already nonnegative. Finally $2u\le1$ and $1-s_0\ge0$ give the stated inequality. This step is checked in \texttt{Price.one}.
+
+\sub{A saturating choice of energy basis}
+Keep correct basis vectors fixed. Each sign has $d$ wrong vectors. For each sign mix $t$ of them with all $E_0=(2^N-2)d$ unused vectors carrying its correct tag. Mix the remaining wrong vectors of both signs together. Use a unitary Fourier basis independently on each nonempty group, and assign distinct energies. Every vector in a group has the same initial diagonal weights. The mean error is
+\[
+   \frac{d-t+2t^2/(E_0+t)}{4d},
+\]
+with an empty term read as zero. For $N=1$ use $t=0$. For $N\ge3$ take $t=d$. For $N=2$ approximate $t/d=2(\sqrt2-1)$ by increasing the size of the tracial register. This attains the infimum from (5).
+
+\begin{center}
+\begin{tabular}{rrr}
+\hline
+Source pairs & Best unrestricted mean & Best chain mean\\ \hline
+1 & 75.000\% & 75.000\%\\
+2 & 83.579\% & 83.333\%\\
+3 & 92.857\% & 87.500\%\\
+7 & 99.606\% & 93.750\%\\ \hline
+\end{tabular}
+\end{center}
+Entries are suprema. A programmed many-body energy basis may be expensive to realise. The chain column restricts the interaction to the positive fields and links of page 4, with no ancillary modes.
+\newpage
+
+\hd{13 \quad CALIBRATION}{What supplies the order?}
+The source sign is spread across the dimers before evolution. Given that sign, each pair has entropy deficit from the uniform one-charge state
+\[
+ J(c)=\tfrac12[(1+c)\log(1+c)+(1-c)\log(1-c)].
+\]
+The total conditional deficit is $NJ(c)$ nats. This accounting fixes the one-charge sector. Against a fully mixed two-qubit reference each pair costs an additional $\log2$ because it never occupies $00$ or $11$.
+
+With a fair source sign, the tag channel is binary symmetric with contrast $cf(t)$ and carries $J(cf(t))$ nats at time $t$. The earlier negentropy function measures both input cost and accessible information with different arguments. At $c=1$ and $N\ge3$, equation (5) gives the exact unrestricted mean error $1/[2(e^{NJ(1)}-1)]$. Equation (3) gives $1/[2(N+1)]$ for the chain infimum. The two resource laws concern the same input.
+ 
+\sub{A reference can erase the question}
+Suppose each independent dimer had equilibrated at inverse temperature $\beta$ under its actual exchange $\delta g Z_j/2$ within its sector. Its logical polarisation is $-\delta\tanh(\beta g/2)$. Multiplying by $\delta$ in the tag response cancels the sign. In fact all tag histories agree by the conjugation on page 2. Switching on the links from such an input cannot identify the exchange sign. An independent sign reference is a necessary part of that experiment.
+
+\sub{A counterexample to automatic amplification}
+An imperfect independent pair order $0<c<1$ still imposes $P\le(1+c)/2$ on this quadratic chain for all times. A separate observer allowed to read each pair in its symmetry basis can infer a common fair sign by majority with vanishing error for large $N$. The direct tag fails to combine all that available evidence. Changing the dynamics can matter as much as changing the amount of order.
+\boxnote{The result explains one way to sustain a record once correlated matter is present. The existence of the required correlations and the selection of this form of coupling are open physical questions.}
+\newpage
+
+\hd{14 \quad EXPERIMENTAL TARGET}{Four ways to challenge the model}
+The most direct test uses the 15-spin example. Use independent preparations for the first three comparisons. Check leakage from each dimer's one-charge sector. Estimate exchange strengths, the initial sign contrast, readout errors and preparation times independently of the predicted tag curve. Preregister the times and analysis. The numerical predictions below are ideal probabilities.
+
+\sub{1 \enspace Reverse the relation}
+Keep every charge probability fixed. Prepare all dimers in the symmetric state, then all in the antisymmetric state, with a fair independent tag. The two tag biases should be opposite. Destroy the relative phase in each pair and the tag must stay fair. For the sign experiment, independently reverse the exchange. The double reversal must leave the signal unchanged.
+
+\sub{2 \enspace Change the match}
+With $g=1$, $v=0.1$, $c=1$, measure at $t=100$. The matched prediction is $0.999501$ success. For $g_0=1.3$ it is $0.526438$. The measured sign, timing convention and success criterion must be set before fitting. The model also predicts a return towards chance at later times. A long-run average cannot be inferred from one time.
+
+\sub{3 \enspace Separate the initial bit from the incoming sign}
+Test the two initial tag values instead of a fair tag. The difference of the measured $Z$ expectations must equal $2d(t)$ by (2). Their mean must equal the signal from a random tag. This tests whether apparent retention is simply the old bit surviving.
+
+\sub{4 \enspace Read the same specimen repeatedly}
+Compare a single measurement at 140 with all five measurements on page 9. Count the entire sequence as one trial. Report confidence intervals and loss events. Include control data for detector back-action. Predicted joint success is 0.974944. A discrepancy beyond calibration and sampling error would challenge this implementation or its assumptions.
+
+\boxnote{The Hamiltonian is within conventional quantum mechanics. Agreement would validate a proposed physical mechanism for an internal record. It would not uniquely select the Bounded Observer framework over another description using the same equations.}
+\newpage
+
+\hd{15 \quad AUDIT AND RELATED WORK}{Where the result belongs}
+The public \href{https://thantiklermcirony.github.io/bounded-observer/records.html}{record studies} distinguish a timed response, a valid comparison and the physical resources for memory. The preceding local study \emph{Where does a blank record come from?} obtained a perfect timed receiver and a separate many-body construction with an internal hand. This paper puts the timed interaction inside a fixed charge-conserving chain. It gives a finite interval, a time-averaged law and a test of repeated readability for a single record.
+
+No claim is made that this chain derives all interactions, forms without preparation or stores an extensive number of independent answers at the earlier entropy rate. A tracial tag does not imply a tracial world. Projective measurement, pilot preparation, joint comparison, source alignment and the start of the dynamics have all been specified.
+
+\sub{Related work}
+The physical model reduces to the transverse-field Ising chain. Its free-fermion solution and boundary relaxation are established tools. See \href{https://arxiv.org/abs/1011.3664}{Igl\'oi and Rieger on quenches with boundaries}, \href{https://arxiv.org/abs/1610.02556}{Francica and collaborators on defects and zero modes}, \href{https://arxiv.org/abs/1701.00797}{Kemp and collaborators on edge coherence}, and \href{https://arxiv.org/abs/2110.02995}{Da\u{g} and collaborators on the quasi-stationary regime}. For the sequential measurement inequality see \href{https://arxiv.org/abs/1410.5688}{Gao} and \href{https://arxiv.org/abs/2103.07827}{O'Donnell and Venkateswaran}. We make no priority claim for these techniques.
+
+\sub{Reproduction}
+The accompanying \texttt{Checks.md} maps 42 Lean statements to the written argument. The reduction to free variables, passage from dephasing to eigenvector weights, spectral analysis, numerical error derivation and constructions of saturating Hamiltonians still use written proofs. \texttt{hold.py} tests the full physical tensor product at small sizes. \texttt{exact.py} gives a rational interval certificate. \texttt{clock.py} checks detuning and actual sequential readings. \texttt{price.py} tests the Fourier construction. The interactive page lets the reader alter timing and source strength.
+
+\src{One open problem is especially concrete. Can local interactions approach the exponential storage advantage on page 12 while keeping a useful write time and calibrated inputs?}
+\end{document}

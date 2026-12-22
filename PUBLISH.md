@@ -1,5 +1,7 @@
 # Maintaining the public edition
 
+For [R23–R36](papers/renewal-2026-12-23/README.md), run `python -B papers/renewal-2026-12-23/verify.py` from the repository root with NumPy and SciPy. The website checks the inventory with --portable and compares the 12 PDFs. The --lean replay requires the documented Mathlib environment. Keep the neighbouring R22 apparatus in place.
+
 The repository serves [The Bounded Observer](https://thantiklermcirony.github.io/bounded-observer/). The existing Pages workflow runs on main. Use one reviewed commit for a presentation update. Keep original predictions, release history and failures available through [History](https://thantiklermcirony.github.io/bounded-observer/history.html).
 
 ## Change the source first

@@ -1,0 +1,197 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>When good clocks mislead together · The Bounded Observer</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}
+:root{--sea:#00695d;--rust:#a64416;--ink:#122d43;--line:#c4d5d0;--paper:#faf9f5}
+body{margin:auto;max-width:1020px;padding:28px clamp(16px,4vw,42px) 56px;font:16px/1.5 system-ui;color:var(--ink);background:var(--paper)}
+header,nav,.row,.pick{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:28px}
+small,header{font:700 .75rem/1.5 system-ui;letter-spacing:.08em;color:var(--sea)}
+header nav{letter-spacing:0;font-size:.86rem;font-weight:500;gap:18px}
+a{color:var(--sea);text-underline-offset:4px}
+h1,h2{font:normal clamp(2rem,4.4vw,3.1rem)/1.06 Georgia,serif;margin:8px 0 14px;letter-spacing:-.03em}
+h2{font-size:1.9rem}
+p{margin:10px 0 14px}
+.lead{font-size:1.12rem;max-width:820px}
+section{border-top:1px solid var(--line);margin-top:28px;padding-top:22px}
+button,select{background:#fff;color:var(--ink);border-radius:7px;border:1px solid var(--line);font:600 1rem/1.3 system-ui;padding:10px 16px;cursor:pointer}
+button[aria-pressed=true]{color:white;background:var(--sea);border-color:var(--sea)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--rust);outline-offset:2px}
+button:hover{box-shadow:inset 0 -3px 0 #a4c6bb}
+.pick{justify-content:flex-start;gap:6px}
+.panel{margin:18px 0 12px;background:white;border:1px solid var(--line);border-radius:12px;padding:clamp(14px,2vw,24px)}
+.big{font-size:1.2rem;font-weight:600}
+.val{font-variant-numeric:tabular-nums;font-weight:650}
+.track{height:14px;background:#e6edeb;border-radius:4px;overflow:hidden;margin:6px 0 16px}
+.track span{display:block;background:var(--sea);height:100%}
+.track .rust{background:var(--rust)}
+.rust{color:var(--rust)}
+strong{font-weight:650}
+#explanation{background:#eaf4f0;padding:14px 15px;border-radius:6px;margin-bottom:0}
+.muted{color:#435b69;font-size:.92rem}
+.grid{display:grid;gap:24px;grid-template-columns:1fr 1fr}
+input{width:100%;accent-color:var(--sea)}
+#summary{font:normal 2rem/1.15 Georgia,serif}
+.numeral{font-size:1.4rem;line-height:1.2}
+footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line)}
+#scores{border-top:1px solid var(--line);padding-top:16px;margin-top:18px}
+select{max-width:100%}
+@media(max-width:680px){.grid{grid-template-columns:1fr;gap:0}button{padding:10px 14px}.row{gap:6px}.val{font-size:.95rem}section{margin-top:20px}}
+output{font-weight:650;font-variant-numeric:tabular-nums}.metric{font:normal 2.2rem Georgia;color:var(--sea)}
+.triple{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px} .navy{color:var(--ink)}
+.green{color:var(--sea)}
+svg{display:block;width:100%;overflow:visible;margin:10px 0 0}button{font-size:.95rem} table{border-collapse:collapse;width:100%;text-align:right}td,th{padding:.4em .2em;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+@media(max-width:640px){.triple{grid-template-columns:1fr 1fr}.metric{font-size:1.8rem} .triple>div:last-child{grid-column:1/-1} .triple{margin-top:18px}table{font-size:.88rem}}
+
+.grid{gap:18px}.grid>div{min-width:0}.dots{display:flex;align-items:center;justify-content:space-between;padding:16px 0 10px;position:relative}
+.dots:before{content:"";background:#b7cbc4;height:2px;position:absolute;left:8px;right:8px;top:calc(50% + 2px)}
+.dots i{font:600 .81rem system-ui;position:relative;background:white;box-shadow:0 0 0 1px #cbdad4;border-radius:50%;width:clamp(16px,4vw,32px);height:clamp(16px,4vw,32px);display:grid;place-items:center;color:#496470}
+.dots i.end{background:var(--ink);color:white}.dots i.on{background:var(--rust);color:white}
+#bits button{padding:8px 11px}.letters{letter-spacing:.18em;font:600 1.6rem monospace;overflow-wrap:anywhere}
+label{font-weight:600}.price{font:normal 2rem Georgia,serif;color:var(--sea)}
+@media(max-width:680px){.grid{gap:5px}.dots i{font-size:.63rem}.letters{font-size:1.25rem}}
+
+.hands{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:18px 0}
+.hand{background:#e6efed;text-align:center;padding:12px 3px;border-radius:8px}
+.hand div{font:600 1.6rem/1.7 monospace;letter-spacing:.15em}
+.hand.faint{background:#f4ede1;color:#85340b}.hand strong{font-size:1.2rem}
+.grid>div{min-width:0}button{padding:10px 12px}button[aria-pressed=false]{color:#314f5f}label{display:block;margin:12px 0 4px}
+.row.note{padding:12px;background:#eaf4f0;border-radius:6px}
+#gap{font-size:1.13rem}#bar span{transition:width .14s}summary{cursor:pointer;color:var(--sea)}
+@media(max-width:620px){.hands{grid-template-columns:repeat(2,1fr)}.hand div{font-size:1.28rem}.panel{padding:12px}}
+</style><meta name="description" content="Connect sharp bounds for successive filters to the limits of a two-clock comparison.">
+<!-- discovery:start -->
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/records/Inside-Resonance/">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/records/Inside-Resonance/">
+<meta property="og:title" content="When good clocks mislead together · The Bounded Observer">
+<meta property="og:description" content="Connect sharp bounds for successive filters to the limits of a two-clock comparison.">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="When good clocks mislead together · The Bounded Observer">
+<meta name="twitter:description" content="Connect sharp bounds for successive filters to the limits of a two-clock comparison.">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta name="twitter:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-Resonance/",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-Resonance/",
+ "name": "When good clocks mislead together · The Bounded Observer",
+ "description": "Connect sharp bounds for successive filters to the limits of a two-clock comparison.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ },
+ "dateModified": "2026-12-22"
+}
+</script>
+<!-- discovery:end -->
+</head><body>
+<header>BOUNDED OBSERVER &nbsp; / &nbsp; RECORDS 10<nav><a href="../../records.html#R32">All studies</a><a href="Inside-resonance.pdf">Paper</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/renewal-2026-12-23/Inside-Resonance/Checks.md">Proofs</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/renewal-2026-12-23/Inside-Resonance/README.md">Overview</a></nav></header>
+<h1>When good clocks mislead together</h1>
+<p class="lead">An isolated bit never flips. Read it once on each copy of the same prepared system. Sort the answers by what the three clock hands show. How often do you find a 1?</p>
+<div class="panel">
+<div class="row"><small>01 &nbsp; / &nbsp; HANDS VISIBLE</small><div class="pick"><button id="all">All three</button><button id="two">Hide one</button><button id="none">Hide all</button></div></div>
+<div id="cells" class="hands" aria-live="polite"></div>
+<div class="row"><span id="weights"></span><strong id="gap"></strong></div>
+<div class="track" id="bar"><span id="fill"></span></div>
+<label for="vis">How much coherence survives? &nbsp; <output id="vc"></output></label>
+<input type="range" id="vis" min="0" max="100" value="100" step="1">
+<p id="explanation"></p>
+</div><p class="muted">The clocks have rates 1, 1 and 2. Two different energy patterns have the same total energy. The bit labels their sum or difference, each with equal weight. All three hands cannot make a half-turn together at a single time. These groups of trials are different selections from the same preparation.</p>
+<div class="panel"><small>USE EVERY TRIAL &nbsp; / &nbsp; 20 INDEPENDENT COPIES</small>
+<p>Count a match when the bit is 1 for an even number of minus signs, or 0 for an odd number. Compare this preparation with its fully dephased control. Change the coherence or hide a hand above.</p><p class="row note" id="decision"></p><p class="muted">For this pair of preparations, with equal prior chances and error costs, no collective quantum measurement can improve the average error. These are ideal model rates. <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/renewal-2026-12-23/Inside-Resonance/decision.txt">Exact results</a> · <a href="Inside-resonance.pdf">Proof on page 8</a></p></div><section><small>02 &nbsp; / &nbsp; WHICH CLOCK CAN BE READ AGAIN?</small><h2>Find the missing fraction</h2>
+<p>Now ask a different question. Can two copies of a clock reveal their offset while leaving the averaged state for each offset intact? Pick the rates and see how much of the best possible score survives.</p>
+<div class="pick" id="choices"></div>
+<div class="panel"><div class="row"><strong id="ticks"></strong><span id="loss" class="rust"></span></div>
+<div id="bars"></div>
+<div class="row note"><div>Best preserving score <output id="keep"></output></div><div>Available information <output id="info"></output></div></div>
+<p class="muted">Each bar shows the fraction of eligible pairs sharing their energy with an ineligible pair. These collisions allow false changes for a specified choice of hands. Each fraction costs 1/(twice the number of ticks) times its value in absolute guessing probability. See pages 5–6 for the counting rule.</p></div>
+<p><strong>Try 7, 6, 4.</strong> Its loss is zero. Choose a wider test with five hands and the same rates. Now 7 + 7 equals 6 + 4 + 4. The same kind of hidden change returns.</p></section>
+<section><small>03 &nbsp; / &nbsp; THE ORIGINAL HYPERBOLIC LAW</small><h2>How far can positive sampling alone go?</h2>
+<p>Keep a fixed set of labels. Each filter favours the same extreme labels and has an 80% maximum bias. Compare the best starting mixture for each run length with a fixed initial 10%.</p>
+<div class="panel"><label for="runs">Number of aligned filters · <output id="rc"></output></label>
+<input id="runs" type="range" min="1" max="4" value="2">
+<div class="row">Best apparent change <output id="best"></output></div><div class="track"><span id="maxbar"></span></div>
+<div class="row">Change starting at 10% <output class="rust" id="fixed"></output></div><div class="track"><span id="fixbar" class="rust"></span></div>
+<div class="row note"><span>Starting probability for the maximum</span><output id="start"></output></div>
+</div>
+<p>The maximum follows (u + v)/(1 + uv). A second filter that exactly reverses the first would instead cancel it. The three-hand example above includes interference, which this rule for positive weights leaves out.</p></section>
+<footer><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/renewal-2026-12-23/Inside-Resonance/compare.txt">Exact results</a> · <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/renewal-2026-12-23/Inside-Resonance/Prefixes.lean">Formal criterion</a> · <a href="Inside-resonance.pdf">Read the derivation</a><p class="muted">Local research · Finite quantum predictions. No hardware observations.</p></footer>
+<script>
+const $=i=>document.getElementById(i),pct=x=>+(100*x).toFixed(4)+'%'
+const cases=[[1,2,4],[7,6,4],[15,14,12,8],[19,14,12,8]]
+let count=3,choice=0
+function hands(){
+ let v=+$('vis').value/100,m=2**count,d=count===3?v:0
+ for(let [i,n] of [['all',3],['two',2],['none',0]])$(i).setAttribute('aria-pressed',String(count===n))
+ $('vc').textContent=pct(v)
+ $('cells').innerHTML=Array.from({length:m},(_,k)=>{
+ let s=[...k.toString(2).padStart(count,'0')],sign=(-1)**s.filter(x=>x==='1').length
+ const marks=count?s.map(x=>x==='1'?'−':'+').join('')+(count===2?'·':''):'···'
+ return '<div class="hand '+(sign<0&&d?'faint':'')+'"><div>'+marks+'</div><strong>'+pct((1+d*sign)/2)+'</strong></div>'}).join('')
+ $('weights').textContent='Each visible pattern occurs in '+pct(1/m)+' of trials.'
+ $('gap').textContent='Apparent difference · '+pct(d)
+ $('fill').style.width=pct(d)
+ $('explanation').textContent=count<3?'Hiding a hand removes the entire effect. The plus and minus contributions cancel.':v?'Compare +++ and −−−. Their difference depends on coherence, even though all hand frequencies and energy populations stay fixed.':'The coherence is gone. Every pattern now gives the same answer as the control.'
+ const p=(1+d)/2
+ let hit=0,fa=0,cut=-1,a=1
+ for(let k=0;k<=20;k++){
+   let r=p**k*(1-p)**(20-k)
+   if(r>=2**(-20)){if(cut<0)cut=k;hit+=a*r;fa+=a/(2**20)}
+   a=a*(20-k)/(k+1)
+ }
+ $('decision').textContent=d?'Choose the coherent preparation with at least '+cut+' of 20 matches. Hit rate '+pct(hit)+'. False alarm rate '+(fa<.00001?'1 in 1,048,576':pct(fa))+'.':'The two preparations are indistinguishable here. Best accuracy is 50%.'
+}
+function choose(i){
+ choice=i
+ Array.from($('choices').children).forEach((e,j)=>e.setAttribute('aria-pressed',String(i===j)))
+ const rates=cases[i],k=rates.length,n=2**k,energy=x=>rates.reduce((z,r,j)=>z+r*((x>>j)&1),0)
+ let g=new Map()
+ for(let x=0;x<n;x++)for(let y=0;y<n;y++){
+ let z=energy(x)+energy(y)
+ if(!g.has(z))g.set(z,[])
+ g.get(z).push(x^y)
+ }
+ let p=(k+2)/(2*n),info=1-1/n,f=0,html=''
+ for(let j=0;j<k;j++){
+ let a=0,b=0
+ for(let rows of g.values()){
+ let m=rows.filter(x=>(x>>j)===((n-1)>>j)).length
+ a+=m;if(m<rows.length)b+=m
+ }
+ let r=b/a;f+=r/(2*n);info-=r/(n>>j)
+ html+='<div class="row"><span>Level '+j+'</span><span>'+b+' of '+a+' pairs · '+pct(r)+'</span></div><div class="track"><span class="rust" style="width:'+pct(r)+'"></span></div>'
+ }
+ $('bars').innerHTML=html;$('keep').textContent=pct(p-f);$('info').textContent=info+' bits';$('ticks').textContent=n+' ticks · ceiling '+pct(p);$('loss').textContent='Loss · '+pct(f)
+}
+function filters(){
+ const k=+$('runs').value,z=9**k,b=(z-1)/(z+1),r=z*z/(9+z*z)-.1
+ $('rc').textContent=k;$('best').textContent=pct(b);$('start').textContent='1/'+(z+1)
+ $('fixed').textContent=pct(r);$('maxbar').style.width=pct(b);$('fixbar').style.width=pct(r)
+}
+$('vis').oninput=hands;$('runs').oninput=filters
+for(let [id,n] of [['all',3],['two',2],['none',0]])$(id).onclick=()=>{count=n;hands()}
+cases.forEach((v,i)=>{let b=document.createElement('button');b.textContent=v.join(', ');b.onclick=()=>choose(i);$('choices').append(b)})
+hands();choose(0);filters()
+</script></body></html>

@@ -1,0 +1,371 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=24mm,bottom=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,xcolor,graphicx}
+\usepackage[colorlinks=true,urlcolor=sea]{hyperref}
+\definecolor{ink}{HTML}{132F43}
+\definecolor{sea}{HTML}{006C64}
+\definecolor{rust}{HTML}{AA431A}
+\definecolor{pale}{HTML}{EBF5F1}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\sffamily\bfseries\color{sea}\large #1}\par\nobreak}
+\newcommand{\hd}[2]{{\sffamily\bfseries\color{sea}\small #1}\par\vspace{2pt}{\sffamily\bfseries\fontsize{22}{25}\selectfont #2}\par\vspace{5pt}}
+\newcommand{\boxnote}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-20pt\relax}{\sffamily #1}}\endgroup\par\smallskip}
+\newcommand{\src}[1]{\par\smallskip{\sffamily\small\color{sea}#1}\par}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\pagestyle{empty}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\id}{\mathbb{1}}
+\newcommand{\blank}{\ket{B}\bra{B}}
+\newcommand{\mc}{\mathcal{C}}
+\newcommand{\unit}{\mathrm i}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\Var}{\operatorname{Var}}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\avg}[1]{\left\langle #1\right\rangle}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Gam}{\gamma}
+\newcommand{\ans}{P_{\rm ok}}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\dimn}{\operatorname{dim}}
+\newcommand{\err}{\varepsilon}
+\newcommand{\bb}{\overline}
+\newcommand{\td}{\widetilde}
+\newcommand{\one}{\mathbf 1}
+\begin{document}
+\color{ink}\raggedbottom\fontsize{13}{17.1}\selectfont\setlength{\emergencystretch}{2em}
+\hd{01 \quad BOUNDED OBSERVER \quad / \quad LOCAL WORKING PAPER}{Can one question reveal a memory?}
+{\sffamily Daniel John Murray \hfill 23 December 2026}
+
+Ask a device the same yes-or-no question twice. Wait eight ticks between readings. The second answer always reverses the first. Now insert a reading after the first tick. Throw away its answer. Does the last answer still depend on the first?
+
+\boxnote{Two devices can agree on every pair of readings, even between the ticks. With one extra reading, the chances of opposite end answers become \textbf{50\% and 75\%}. Both devices can store one bit. Only one of our two constructions stores four independently at the tested addresses.}
+
+This is a question about what an observer can infer from a record of interventions. The order of possible observations can identify a register before anyone draws a lattice or assigns a distance between its parts.
+
+\sub{The result in three steps}
+For a return after $r=2m$ ticks, a perfect reversal and $m$ interruptions with zero end correlation identify $m$ independent binary slots. In finite complex quantum mechanics the dimension must be divisible by $2^m$. Access requires an additional operation on the same measurement port.
+
+A separate continuous timing test identifies when the visible dynamics have the least mean square frequency compatible with those ticks. In that case two different spin chains describe one generator. They put different observables at the first site.
+
+The protocol also has a quantitative one-bit guarantee with imperfect echoes. The simplest example needs two measured correlations, a specified reset, a clock and calibrated quarter turns.
+
+\sub{Reading order}
+Pages 2--5 establish the test and its rival. Pages 6--9 construct a record and control errors. Pages 10--14 identify the dynamics. Pages 15--17 derive the time window, propose a test and locate the argument in prior work. Results are mathematical and simulated. No hardware readings enter this paper.
+\newpage
+\hd{02 \quad INPUTS}{What the observer is allowed to do}
+Let $H$ act on a finite complex space of dimension $D$. Choose a clock interval as time unit and take $\hbar=1$. Read one sharp sign $X=X^\dagger$, $X^2=I$, evolved by a fixed Hamiltonian
+\[
+  X_t=\alpha_t(X)=e^{\ii Ht}Xe^{-\ii Ht}.
+\]
+The update on seeing $x=\pm1$ is projection by $(I+xX_t)/2$ on both sides in the interaction picture, with the usual probability normalisation. An ignored reading of $B$ applies
+\[
+ {\cal D}_B(O)=(O+BOB)/2.
+\]
+This Lüders rule matters. A hidden record-dependent kick after a reading may change the answer.
+
+Use fresh maximally mixed preparations $I/D$. Write $\tr=\Tr/D$, $(A,C)=\tr(AC)$ for Hermitian matrices and $\|O\|_2^2=\tr(O^\dagger O)$. This real inner product is supplied by the state and the operator algebra. No spatial metric, site count, graph, locality or form of $H$ is supplied.
+
+\sub{Two kinds of trial}
+Write $A=X_0$, $C=X_r$, $B=X_d$. In the first trial read only the endpoints. In the second add the middle reading. Multiply the two end signs in each trial. The population means are
+\[
+ c(r)=(A,C),\qquad M_d=(A,{\cal D}_B C).
+\]
+Indeed the signed sum of the two unnormalised post-measurement states is $A/D$. The ignored channel is a self-adjoint orthogonal projection on operator space. Thus $M_d=(\mathcal D_B A,\mathcal D_B C)$.
+
+\boxnote{The exact algebra needs only a faithful initial state. There the first expression becomes the expectation of $A\circ C=(AC+CA)/2$ and the second that of $A\circ\mathcal D_B C$. All quantitative and preparation claims below use the stated tracial reset.}
+\newpage
+\hd{03 \quad THE FORWARD TEST}{A missing correlation forces a relation}
+Take $r=2m$ with $m\ge2$. The ideal test requires
+\[
+          c(r)=-1,\qquad M_d=0 \quad (1\le d\le m).
+\]
+\textbf{Theorem 1.} These conditions are equivalent to $X_r=-X_0$ and mutual anticommutation of the $r$ signs $\gamma_j=X_j$, $0\le j<r$.
+
+\sub{Proof}
+The first measurement gives $\|A+C\|_2^2=2(1+c(r))=0$. Hence $C=-A$. In the interrupted trial the same replacement gives
+\[
+       M_d=-\|\mathcal D_B A\|_2^2
+           =-\|A\circ B\|_2^2.
+\]
+The second equality uses $\mathcal D_B A=(A\circ B)B$. For a faithful state the corresponding identity is $A\circ\mathcal D_B A=(A\circ B)^2$. A positive matrix with zero faithful expectation vanishes. This proves $AB=-BA$ at each tested delay.
+
+Time translation gives the same relation at every starting time. For $m<d<r$ use the tested separation $r-d$ starting at $d$ and replace $X_r$ by $-X_0$. This covers every pair. Reversing the argument proves sufficiency. In particular
+\[
+ \gamma_j\circ\gamma_k=\delta_{jk}I,\qquad
+ \gamma_{j+r}=-\gamma_j.
+\]
+The time shift of one tick is a signed cycle. The visible observables return in $2r$ ticks. The whole device need not return.
+
+\sub{One statistical setting is possible}
+After exact reversal, every $M_d$ is nonpositive. A zero average over a random choice with positive weight at every tested delay suffices. One cannot infer which delay failed from a negative average alone. Keep the chosen delay when estimating individual errors.
+
+\src{Formal checks \quad Echo.twoTests, Echo.oppositeGap, Echo.translate}
+\newpage
+\hd{04 \quad THE REGISTER}{How two times become one address}
+Pair opposite positions in the list of $r$ generators. Define
+\[
+ Z_j=-\ii\gamma_j\gamma_{j+m},\qquad 0\le j<m.
+\]
+These are Hermitian signs. Distinct pairs commute by four interchanges. Conjugation by $\gamma_j$ flips just $Z_j$. The one-tick shift sends $Z_j$ to $Z_{j+1}$ cyclically, including the last pair because the minus from reversal cancels the interchange.
+
+\textbf{Theorem 2.} On a suitable basis the generated algebra is $M_{2^m}(\mathbb C)\otimes I_b$ with $D=2^m b$. All $2^m$ binary words occur with equal multiplicity.
+
+\sub{Proof}
+Joint eigenspaces of the $Z_j$ split the space. Start with a nonempty one. The individual flips are unitary and reach every word. In particular the all-plus subspace has a basis of size $b>0$. Apply ordered products of the first $m$ generators to this basis to obtain bases for all words.
+
+On those bases each of the first $m$ generators changes one bit with a sign given entirely by preceding bits. Each remaining generator is $\ii\gamma_j Z_j$. None acts on the basis index within a word. Word projectors times suitable products of flips give all matrix units on the word index. This proves the assertion, including the hidden multiplicity.
+
+\sub{What kind of space has appeared?}
+The signs define independent addresses and the shift supplies a cyclic order. They need not be spatially separated or independently accessible by local hardware. The tick evolution on this factor is fixed. Any two whole-space unitaries implementing the same labelled shift differ by a unitary commuting with all generators. Between ticks much more freedom remains.
+
+\src{Formal checks \quad Word.pairSquare through Word.dimension. The joint basis and matrix-unit construction above are paper arguments.}
+\newpage
+\hd{05 \quad A MATCHED RIVAL}{Every two-reading test can agree}
+Use the real function
+\[
+ c_*(x)=\frac1m\sum_{k=0}^{m-1}\cos\frac{(2k+1)\pi x}{r}
+       =\frac{\sin(\pi x)}{r\sin(\pi x/r)}
+\]
+with continuous values at the removable singularities. The chain on page 13 realises the ideal test with this entire correlation curve.
+
+Now take the direct sum of $m$ two-dimensional spaces. On sector $k$ choose $X=\sigma_x$ and $H=\omega_k\sigma_z/2$ with $\omega_k=(2k+1)\pi/r$. The tracial preparation mixes sectors equally. Each reading is fair and the end product at separation $x$ averages to $c_*(x)$. The two fair marginals and this product determine the whole joint distribution.
+
+\sub{The interruption separates them}
+On a single sector the Jordan product at delay $d$ is $\cos(\omega_k d)I$. Thus the rival gives
+\[
+ M_d=-\frac{1+c_*(2d)}{2}
+  =\begin{cases}
+        -1/2 & 1\le d<r,\ d\ne m,\\
+        0 & d=m .
+    \end{cases}
+\]
+The ideal register has $M_d=0$ throughout. Even an exact test at the midpoint alone misses the difference. In the rival all $Z_j$ are the same sectorwise sign, since rotating both Pauli directions leaves their oriented product unchanged.
+
+\boxnote{For $m=4$ the rival needs dimension 8. The register needs at least 16. At delay one, opposite endpoint answers occur with probability $(1-M_1)/2$, respectively $3/4$ and $1/2$. A single outcome is inconclusive.}
+
+This comparison is within the same measurement rules. A classical device with an unrestricted history-dependent controller is outside the test.
+
+\src{Matrix trials \quad experiment.py and register.py}
+\newpage
+\hd{06 \quad BUILDING THE RECORD}{What the apparatus must contribute}
+Allow a calibrated pulse on the same port. On the state its action in the interaction picture is conjugation by $R_B(h)=(I+\ii hB)/\sqrt2$, $h=\pm1$. For slot $j$ put $A=\gamma_j$, $B=\gamma_{j+m}$. A measurement of $A$ gives $a$. Apply $R_B(as)$ to store the requested sign $s$.
+\[
+ R_B(as)(I+aA)R_B(as)^\dagger=I+sZ_j.
+\]
+Every previously written $Z_k$, $k\ne j$, commutes with both operations. Starting from $I/D$, the resulting density after writing slots in $S$ is
+\[
+                 \rho=\frac1D\prod_{j\in S}(I+s_j Z_j).
+\]
+Use start times $2rj+j$ and pulse $m$ ticks later. The visible operations repeat after $2r$ ticks. All waits are forward. Read a slot in a later period by first applying $R_A(+1)$ then measuring $B$. The effective sign is $R_A(+1)^\dagger B R_A(+1)=Z_j$. Other slots survive. A read may disturb its own slot.
+
+\sub{Where the order comes from}
+A clean detector can coherently record $a$ by a controlled flip, then control the pulse. The two initial $A$ eigenspaces have equal size. The two detector branches finish with the same system density. The clean detector ends maximally mixed and uncorrelated with the system for each fixed requested sign. The joint map is unitary. The code verifies this implementation.
+
+Writing $k$ definite signs reduces the system entropy by $k\log 2$ nats. A closed unitary with a maximally mixed input and independent ancilla must allow the ancilla entropy to grow by at least this much by subadditivity. This construction attains it for fixed signs, excluding the timing and program resources. A maximally mixed whole cannot order itself by unitary evolution.
+
+\src{Formal checks \quad Pulse.storePlus, storeMinus, read and independent}
+\newpage
+\hd{07 \quad A USEFUL FAILURE}{Can the question read its own record?}
+First restrict the device to measurements at ticks and no pulses. More generally the following argument works whenever the allowed signs $A,B$ have scalar Jordan products $A\circ B=cI$. The continuous model selected on pages 10--12 has this property at every time.
+
+For $P_y=(I+yB)/2$ the identity
+\[
+                  P_y A P_y=yc P_y
+\]
+follows by multiplication. Run a sequence of bare sharp readings. The conditional law of the next sign $x$ given the last $y$ is $(1+xyc)/2$, independently of earlier readings. This holds even for a chosen next setting depending on that history.
+
+Every product state of the form on page 6 gives zero expectation to every generator. For instance conjugation by the product of all $Z_j$ preserves the density and reverses every generator. The first answer is therefore fair, for every word. Induction now makes the entire bare transcript independent of the word. From the mixed state each selective reading also resets the density to $(I+yB)/D$ on the observed algebra. This cannot write a definite $Z_j$.
+
+\boxnote{The observer can detect the algebra through disturbance while remaining unable to read any word written into it. The extra phase operation changes which records the same question can reveal.}
+
+\sub{The rival under exactly the same protocol}
+In the rival each addressed write overwrites the same sign. Read a uniformly chosen position of a uniformly random word after all writes. Only the last position is guaranteed. The mean success is $1/2+1/(2m)$, against 1 in the register. This comparison concerns this schedule and decoder. We make no claim about the best code in the rival's entire Hilbert space.
+
+\src{Formal checks \quad Word.conditionalProjection and selectiveErase. The trial enumerates all 32 transcripts of one five-reading schedule.}
+\newpage
+\hd{08 \quad NONIDEAL RETURNS}{A lower bound on remembering one bit}
+Keep the apparatus, drop the perfect correlations. Set $A=X_0$, $B=X_m$, $C=X_r$, $F=X_{r+m}$. Use the same write with feedback. For the read choose a fresh fair $h$, pulse $R_C(h)$, measure $F$ and multiply its answer by $h$.
+
+\textbf{Theorem 3.} At every tracial reset, for either supplied sign the success probability $P$ satisfies
+\[
+ \boxed{\displaystyle P\ \ge\ 1-\frac{5(1+c(r))-M_m}{2}.}
+\]
+\textbf{Proof.} Write $L=\ii(BA-AB)/2$, $T=\ii(FC-CF)/2$. Summing both detector branches gives density $(I+sL)/D$. Randomising the reading isolates the observable $T$. It is traceless, so $2P-1=(L,T)$. Put $\epsilon=1+c(r)$ and $a=\|\mathcal D_B A\|_2^2$. Time translation and symmetry give $\|\mathcal D_B C\|_2^2=a$. Hence
+\[
+  2a+2M_m=\|\mathcal D_B(A+C)\|_2^2\le 2\epsilon .
+\]
+The symmetric and antisymmetric parts of $BA$ give $\|L\|_2^2=1-a$. Also $T=\alpha_r L$. Replace $(C,F)$ by $(-A,-B)$ one entry at a time. Each commutator divided by two has norm at most the change in the entry, since the other is unitary. Both changes have norm $\sqrt{2\epsilon}$. Thus
+\[
+ (L,T)=1-a-\tfrac12\|T-L\|_2^2\ge1-a-4\epsilon .
+\]
+Combining proves the bound. For $k\ge1$ return intervals, telescope the change of $L$ to replace 5 by $1+4k^2$.
+
+\boxnote{Population values $c(r)\le-0.999$ and $M_m\ge-0.005$ guarantee 99.5\% or better for one interval. This bound covers neither pulse errors nor statistical error in estimating those means.}
+\newpage
+\hd{09 \quad A SEPARATE GUARANTEE}{How large must an imperfect device be?}
+For this noise test use all $r-1$ delays. Let $a_d=\|X_0\circ X_d\|_2^2$, $\eta=1+c(r)-\sum_{d=1}^{r-1}M_d/(r-1)$. Projection of $A+C$ as on page 8 gives $(a_d+a_{r-d})/2\le 1+c(r)-M_d$. Summing yields
+\[
+              \sum_{d=1}^{r-1} a_d\le(r-1)\eta .
+\]
+
+\textbf{Theorem 4.} Put $N=2^r$. Then
+\[
+           D^2\ge\frac{N}{1+8(N-1)(r-1)^2\eta}.
+\]
+\textbf{Proof.} Take the $N$ ordered products, one per subset of tick indices including the identity. They have unit normalised Hilbert--Schmidt norm. Any off-diagonal Gram entry is the normalised trace of a word with nonempty odd-multiplicity set $S$.
+
+Conjugate by one generator $\gamma_i$. If $|S|$ is even choose $i$ in $S$, otherwise outside $S$ (possible since $r$ is even). The formal sign of the conjugation is negative. Each occurrence of a different letter $j$ costs at most $2\sqrt{a_{|j-i|}}$ in norm when replacing the conjugate by its formal negative. Each letter occurs at most twice. The trace is unchanged, so dividing the total error by two bounds the absolute Gram entry by $2\sum_{j\ne i}\sqrt{a_{|j-i|}}$.
+
+Its square is at most $8(r-1)^2\eta$ by Cauchy--Schwarz, since a separation occurs at most twice in a row. Apply the same inequality to eigenvalues of the Gram matrix, whose rank is at most $D^2$, trace $N$ and squared norm the sum of squared entries. This gives the result.
+
+\src{The estimate can become weak rapidly. It does not certify nearby independent slots. See Noise.lean for the scalar inequalities.}
+\newpage
+\hd{10 \quad BETWEEN TICKS}{How much motion is unavoidable?}
+Return to Theorem 1. In an energy basis the tracial correlation is a weighted sum of $e^{\ii\omega x}$, with $\omega=E_a-E_b$ and weights $|X_{ab}|^2/D$ summing to one. Reversal forces $e^{\ii\omega r}=-1$ on every nonzero term. The $r$ possible phases per tick have representatives
+\[
+    \theta=\pm(2j+1)\pi/r,\qquad 0\le j<m.
+\]
+Each has total weight $1/r$. Indeed $c(0)=1$ and $c(j)=0$ for $1\le j<r$ by anticommutation and cyclicity of trace. These are the Fourier moments of the rotated roots of unity. Inversion gives the weights.
+
+\textbf{Theorem 5.} Let $p$ be the total weight at frequencies $\omega=\theta+2\pi k$ with $k\ne0$. Then
+\[
+  -c''(0)=\|[H,X]\|_2^2
+  \ \ge\ \frac{\pi^2}{3}(1-r^{-2})+\frac{4\pi^2}{r}\,p .
+\]
+To see this, take the mean of the squared representatives using $\sum_{j<m}(2j+1)^2=m(4m^2-1)/3$. In units $\pi/r$, each extra winding replaces an absolute frequency at most $r-1$ by one at least $r+1$. The penalty is sharp at the edge. Minimum speed is equivalent to $p=0$.
+
+\sub{A reason to measure rather than assume}
+For any positive integer $K$, replacing $H$ by $(1+2rK)H$ keeps every labelled tick operation on $X$ exactly the same. Even a grid subdivided into $K$ equal pieces per tick cannot distinguish this replacement. The cost can diverge while the clocked register still works.
+
+\boxnote{The cost measures motion of the specified observable. It does not fix total energy. Least speed is an additional condition that the tick tests cannot supply.}
+\newpage
+\hd{11 \quad A DIRECT TIMING TEST}{How to count the missing motion}
+Choose a lag $t$ uniformly over $[0,r]$, independently of the device. Read only the endpoints at $0,t$ and record the signed product $Y$. From the actual lag compute $W=r c_*(t)Y$, where $c_*$ is the explicit curve on page 5.
+
+\textbf{Theorem 6.} Under exact reversal, even without the interruption tests,
+\[
+                   \EE W=1-p,\qquad \EE W^2=r .
+\]
+Indeed each positive absolute frequency is $n\pi/r$ with $n$ odd. The contribution of this line to the mean per unit weight is
+\[
+ \int_0^r c_*(t)\cos(n\pi t/r)\,dt
+    =\begin{cases}1&n<r,\\0&n>r.\end{cases}
+\]
+Distinct cosine lines are orthogonal and equal ones integrate in square to $r/2=m$. This proves both claims since $Y^2=1$. The mean identifies the weight outside the lowest band. A small weight far away may still carry a very large squared speed.
+
+\sub{What finite observations buy}
+For $n_s$ independent trials, Chebyshev gives $|\overline W-(1-p)|\le\sqrt{r/(n_s\delta)}$ except with probability at most $\delta$. At $r=8$, 64,000 trials give width $0.05$ on either side at 95\% coverage under these assumptions. Clip the resulting interval for $p$ to $[0,1]$.
+
+If the true lag has a known positive density $q(t)$ on that interval, use $c_*(t)Y/q(t)$ and recompute the variance. A digital grid has a different failure mode, shown on page 10. Inexact reversal also invalidates the exact line mask. With neither calibration nor a frequency bound, this statistic remains a contrast between observed curves.
+
+\src{Formal check \quad Probe.mask integrates the finite cosine filter. Numerical check \quad probe.py compares uniform and grid clocks.}
+\newpage
+\hd{12 \quad THE VISIBLE ORBIT}{When does the question close on itself?}
+Assume Theorem 1 and $p=0$. Let $V$ be the real span of the $r$ tick signs. In the complexified space, decomposing $X$ by phase gives $r$ nonzero orthogonal components. Fourier inversion recovers each from the ticks. Each evolves with just one frequency. Hence every $X_t$ belongs to $V$ and
+\[
+              X_t=\sum_{j=0}^{r-1} c_*(t-j)\gamma_j.
+\]
+The coefficients are the inner products with the orthonormal tick basis. The Jordan product of any two such linear combinations is their real dot product times $I$. This proves the continuous assertion on page 7. The dot product here comes from the operator relations.
+
+\sub{A second route with exact delays}
+For one irrational $\beta\in(0,1)$ measure $c(\beta-j)$ for $0\le j<r$, using absolute time differences. If these equal $c_*(\beta-j)$, the squared coefficients sum to one by Fourier orthogonality. The projection of $X_\beta$ onto $V$ therefore exhausts its norm.
+
+At a matrix element of frequency $\theta+2\pi k$ the reconstruction on the right multiplies $X_{ab}$ by $e^{\ii\theta\beta}$, by finite Fourier inversion. Equality forces $k\beta$ integral and so $k=0$. This finite, exact test also selects the least-speed orbit.
+
+\sub{Why exactness matters}
+Without a cutoff there is no uniform noise tolerance for that last argument. For any finite list of extra delays, arbitrarily large integers $K$ put all $K t_j$ simultaneously arbitrarily near integers. Partition a unit cube into small boxes and subtract two orbit points in one box. Repeating at finer widths gives unbounded choices or exact multiples. The dilations of page 10 then imitate the complete finite experiment arbitrarily closely. Uniform continuous lags change this conclusion in expectation.
+
+\src{Formal checks \quad Spectrum.sampleIrrational and finiteCutoff}
+\newpage
+\hd{13 \quad THE REAL REPRESENTATION}{The path picked by the question}
+The derivative $G=\ii[H,\cdot]$ is skew on $V$. Orthogonalise $X,GX,G^2X,\ldots$ using the sign convention
+\[
+ G\eta_j=\kappa_j\eta_{j-1}-\kappa_{j+1}\eta_{j+1},\qquad
+ \kappa_j=\frac{\pi j}{r}\sqrt{\frac{r^2-j^2}{4j^2-1}}
+\]
+for interior links $1\le j<r$, with $\eta_0=X$, $\kappa_0=\kappa_r=0$. Skew symmetry and the nested spans force three terms. The links are positive and unique in this convention. The frequency measure of $-\ii G$ at $X$ is uniform on $r$ equally spaced nodes. Rephasing the real basis gives its ordinary symmetric tridiagonal form.
+
+\sub{Deriving the links}
+On nodes $x=0,\ldots,n-1$, put $F_j(x)=x^{\underline j}(x-n)^{\underline j}$ using falling factorials and set $p_j=j!\Delta^j F_j/(2j)!$ with forward difference $\Delta$. This polynomial is monic. Shift the finite sums onto a test polynomial $q$. The first and last $j$ boundary terms vanish because $F_j$ vanishes at $0,\ldots,j-1$ and $n,\ldots,n+j-1$. The transferred difference is $(-1)^j\nabla^j q$ with backward difference $\nabla$. Thus smaller degrees vanish and $q=p_j$ gives
+\[
+ \sum_x p_j(x)^2=\frac{(j!)^4}{(2j)!}
+ \sum_x {x\choose j}{n-x+j-1\choose j}
+ =\frac{(j!)^4}{(2j)!}{n+j\choose 2j+1}.
+\]
+The convolution counts subsets by the middle member. Consecutive norm ratios give the squared off-diagonal entries by moving multiplication by $x$ across the inner product. Rescale by spacing $2\pi/n$ to obtain the links above for $n=r$. Reflection fixes the diagonal at the mean.
+
+\src{Rational checks \quad paths.py, nodes 2 through 24. Formal ratio \quad Window.link}
+\newpage
+\hd{14 \quad THE COMPLEX REPRESENTATION}{One generator, two different chains}
+In the real basis the Hamiltonian
+\[
+ H_{\rm vis}=-\frac{\ii}{2}\sum_{j=1}^{r-1}\kappa_j\eta_{j-1}\eta_j
+\]
+has the derivative on page 13 by direct commutation. Hence $H-H_{\rm vis}$ commutes with all generators and acts only on the multiplicity. Conversely take a standard set of anticommuting signs with this Hamiltonian. The positive links reconstruct the same endpoint measure, giving $c_*$ and orthogonal, hence anticommuting, ticks with exact reversal. This supplies existence.
+
+Pairing adjacent $\eta$'s in the usual spin representation, strings of Pauli $Z$ followed by $X$ or $Y$, gives alternating field and $XX$ terms with coefficients $\kappa_j/2$. This is the transverse Ising family of the preceding memory study. The state and the tag in that study need separate identification.
+
+\sub{Use the clock's own pairing instead}
+On $V$, $J=\alpha_m$ squares to $-I$ and commutes with every time shift. Set $a_j=(\gamma_j+\ii\gamma_{j+m})/2$. They obey the canonical fermion relations and $Z_j=1-2a_j^\dagger a_j$. The $-\ii$ eigenspace of $J$ is their complex span, so $a(t)=e^{-\ii ht}a$ with $h$ Hermitian. The Hamiltonian $\sum h_{jk}a_j^\dagger a_k$ gives that evolution, up to the same commutant.
+
+Since $e^{-\ii hm}=-\ii I$, the $m$ levels are $(4l+1)\pi/(2m)$ in $(-\pi,\pi)$. The first mode has uniform weights because its first $m$ tick shifts are orthogonal. The construction on page 13 with $n=m$ gives a hopping path with mean $(-1)^{m-1}\pi/(2m)$ and positive links. In spin coordinates its links are $(XX+YY)/2$ times the hopping strength. Its first tag is now $Z_0$. The first tags have overlap
+\[
+ \left|\tr\big[(-\ii\eta_0\eta_1)Z_0\big]\right|
+ =\frac{|c_*'(m)|}{\kappa_1}=\sqrt{\frac{3}{r^2-1}},
+\]
+since $\eta_1=-X'_0/\kappa_1$. The overlap tends to zero even though the two generators agree on every observable of this factor.
+
+\newpage
+\hd{15 \quad THE WAIT}{How long does a readable answer last?}
+Write one common sign $s$ in slots $1,\ldots,m-1$. Leave slot 0 completely mixed. Start the read at time $t$ after a full visible period boundary. The pulse and the reading $m$ ticks later measure $Z_0(t)=-\ii X_t X_{t+m}$. All probabilities below refer to separate preparations.
+
+With $U=e^{-\ii ht}$, the starting occupation matrix is diagonal. Thus the mean sign is $s(1-|U_{00}|^2)$. The real and imaginary coordinates of the initial plane, or the geometric sum of the $m$ uniformly weighted levels, give
+\[
+ |U_{00}|^2=c_*(t)^2+c_*(t+m)^2
+ =\left(\frac{\sin\pi t}{m\sin(\pi t/m)}\right)^2,\qquad
+ P(t)=1-\tfrac12 |U_{00}|^2.
+\]
+\begin{center}\includegraphics[width=.99\linewidth]{curve.pdf}\end{center}
+Every integer start from 1 to $m-1$ succeeds perfectly. In the middle half of the period the denominator sine in absolute value is at least $1/\sqrt2$, so $P(t)\ge1-1/m^2$. At multiples of $m$ the tag is again fair. Writing the tag too makes the sign constant at every time.
+
+For any number-preserving quadratic evolution on these $m$ modes the long-time mean of $|U_{00}|^2$ is the sum of squares of the weights at distinct energies. This is at least $1/m$, with equality precisely for $m$ equal weights. The clock pairing attains mean success $1-1/(2m)$. This optimum is specific to the stated initial occupations, evolution class and readout.
+\newpage
+\hd{16 \quad A DISCRIMINATING TEST}{What could an experiment decide?}
+\sub{First comparison with four slots}
+Build the calculated chain or the four-sector rival and hide the choice from the analyst. Use fresh tracial preparations, a fixed schedule and the same sharp instrument in each run. Check the two-time curve, then use the product of answers at 0 and 8 with an ignored reading at 1. Register the decision rule in advance. Classify the mean below $-1/4$ as the rival and the rest as the register.
+
+For either ideal model each product has variance at most one. With 1,600 independent trials the probability of a wrong classification is at most $16/1600=1\%$ by Chebyshev. There may be better tests. This bound assumes the two specified alternatives. An intermediate result can indicate that neither model fits. Use all required delays for a general register claim.
+
+\sub{Second comparison}
+Write each of the 16 words and choose the slot to read uniformly, using a new preparation per query. The predictions are 100\% and 62.5\% for the specified protocol. For one-bit recall under noise, use simultaneous confidence limits as inputs on page 8. An observed shortfall outside uncertainty challenges the assumptions jointly. Check reset quality, measurement disturbance, clock drift and pulse phases separately.
+
+\sub{Computational checks}
+Full state updates reproduce the interrupted comparisons for $m=2,\ldots,5$. In a designed grid of 162 perturbed or unrelated Hamiltonians, 40 satisfied the example thresholds of page 8. The least success among these was 99.94046\%. All satisfied the analytic bound. The grid was chosen to test the mathematics. It gives no estimate of prevalence in nature.
+
+\boxnote{One port and one clock do not yet explain their own origin. An autonomous version must supply an internal timing reference, blank detectors and the conditional pulse sequence while preserving the measurement and reset laws.}
+\newpage
+\hd{17 \quad CONTEXT AND SCOPE}{What the reconstruction adds}
+\sub{Connections to prior work}
+\href{https://arxiv.org/abs/1302.6223}{Budroni, Moroder, Kleinmann and Gühne} study temporal quantum correlations. \href{https://arxiv.org/abs/2012.07593}{Maity and colleagues} consider the certification of binary Pauli measurements in time. Here we assume the sharp update rule from the start. The reversal and interruptions constrain an entire orbit of one evolving observable.
+
+\href{https://arxiv.org/abs/0810.2866}{Burgarth, Maruyama and Nori} infer spin couplings through one end. \href{https://arxiv.org/abs/2311.15116}{Yeh and Mitra} give a general Floquet operator Krylov representation by an Ising edge. A chain representation of a correlation curve alone cannot establish the address algebra. Page 5 gives an explicit obstruction.
+
+\href{https://arxiv.org/abs/2111.00297}{Margolus} studies counts of distinct states under dynamical constraints. \href{https://arxiv.org/abs/1110.6474}{Vinet and Zhedanov} use orthogonal polynomials to construct transfer chains. The read on page 15 concerns a distributed sign and a clock-defined tag. It does not assert endpoint transfer of an arbitrary unknown quantum state.
+
+\sub{What remains conditional}
+The argument joins a time-domain algebra test, a register, a memory guarantee and two path representations. It uses finite complex quantum mechanics, calibrated instruments and a particular observed return. It does not derive quantum theory, spacetime, gravity or the existence of observers from boundedness. No priority claim is made.
+
+The \href{https://thantiklermcirony.github.io/bounded-observer/records.html}{public programme through R22} studies physical clocks and the preparation of records. The later local study \emph{How long can one bit remember?} supplies the comparison with a prepared Ising source. This study changes the question to what an observing apparatus can infer and prepare.
+
+\src{The companion Checks.md distinguishes 52 formal statements from the mathematical arguments in this paper. Scripts, logs, interactive examples and a reproducible source are supplied with the local edition.}
+\end{document}
