@@ -1,10 +1,10 @@
 # Lean proof directory
 
-**638 source files · 6,401 public theorems and lemmas · 19 private helpers**
+**653 source files · 6,490 public theorems and lemmas · 19 private helpers**
 
 Find a precise statement, see which programme claims cite it, and identify the workflow that checks it. Every declaration link opens its first line. Read the premises in the source before using the result.
 
-[R23–R36 · What must a reader give back?](../papers/renewal-2026-12-23/README.md) · [New proof directory](renewal.md) · [R16–R22 · Memory, clocks and contact](../papers/memory-2026-12-23/README.md) · [22 December supplement · Lean sources](../papers/records-2026-12-22/PROOFS.md) · [Search the supplement](https://thantiklermcirony.github.io/bounded-observer/records.html#find) · [Verification receipts](receipts.md) · [Claims and their theorems](claims.md) · [Machine-readable directory](index.json) · [Separate guide to 951 boundary and memory declarations](../papers/inside-2026-12-20/PROOFS.md) · [Supplementary model statements](../papers/records-2026-12-20/PROOFS.md) · [Link echo model](echo/README.md) · [IDA models](ida/README.md) · [Corrections](../papers/from-inside-2026-12-17/CORRECTIONS.md)
+[R37–R40 · Shared motion](../papers/motion-2026-12-23/README.md) · [89 new statements](motion.md) · [R23–R36 · What must a reader give back?](../papers/renewal-2026-12-23/README.md) · [New proof directory](renewal.md) · [R16–R22 · Memory, clocks and contact](../papers/memory-2026-12-23/README.md) · [22 December supplement · Lean sources](../papers/records-2026-12-22/PROOFS.md) · [Search the supplement](https://thantiklermcirony.github.io/bounded-observer/records.html#find) · [Verification receipts](receipts.md) · [Claims and their theorems](claims.md) · [Machine-readable directory](index.json) · [Separate guide to 951 boundary and memory declarations](../papers/inside-2026-12-20/PROOFS.md) · [Supplementary model statements](../papers/records-2026-12-20/PROOFS.md) · [Link echo model](echo/README.md) · [IDA models](ida/README.md) · [Corrections](../papers/from-inside-2026-12-17/CORRECTIONS.md)
 
 ## Choose a question
 
@@ -43,6 +43,7 @@ Find a precise statement, see which programme claims cite it, and identify the w
 | [One reading, three futures](contact.md) | 10 | 51 | 0 | [Local replay](../papers/memory-2026-12-23/Inside-Delay/Checks.md) |
 | [Every population agrees. The futures still diverge.](phase.md) | 1 | 7 | 0 | [Local replay](../papers/memory-2026-12-23/Inside-Phase/README.md) |
 | [A record without an outside clock](internalclock.md) | 10 | 41 | 0 | [Local replay](../papers/memory-2026-12-23/Inside-Absorption/Checks.md) |
+| [Can two local clocks share one law?](motion.md) | 15 | 89 | 0 | [Local replay](../papers/motion-2026-12-23/README.md#what-has-been-checked) |
 | [What must a reader give back?](renewal.md) | 103 | 562 | 0 | [Local replay](../papers/renewal-2026-12-23/README.md#what-has-been-checked) |
 | [Can a memory tell what wrote it?](window.md) | 15 | 72 | 0 | [Local replay](../papers/window-2026-12-22/Checks.md) |
 | [Can an observer tell which law is running?](witness.md) | 7 | 32 | 0 | [Local replay](../papers/witness-2026-12-22/Checks.md) |
@@ -50,7 +51,7 @@ Find a precise statement, see which programme claims cite it, and identify the w
 | [Clock and boundary tests](control.md) | 38 | 541 | 0 | [Local audit](../papers/clock-control-2026-12-20/Proof-audit.txt) |
 | [The Cost of a Boundary](boundary.md) | 2 | 31 | 0 | [Local audit](../papers/inside-2026-12-20/18-boundary/Proof-audit.txt) |
 
-The [programme ledger](../docs/claims.md) has 398 claims. Of these, 51 refer explicitly to 163 distinct declarations. [The crosswalk](claims.md) retains the difference between full and partial coverage. Uncited lemmas can still support a cited result. Link echo and IDA have separate checks outside the ledger.
+The [programme ledger](../docs/claims.md) has 402 claims. Of these, 51 refer explicitly to 163 distinct declarations. [The crosswalk](claims.md) retains the difference between full and partial coverage. Uncited lemmas can still support a cited result. Link echo and IDA have separate checks outside the ledger.
 
 ## Find a name or topic
 

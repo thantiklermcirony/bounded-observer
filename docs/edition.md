@@ -1,5 +1,7 @@
 # What changed through 23 December 2026
 
+[R37–R40](../papers/motion-2026-12-23/README.md) add four papers and demonstrations on working readers, privacy, time selection and shared motion. The [89 new formal entries](../proofs/motion.md) include the discrete cost inequalities. The full channel and spectral reductions are written proofs. Hardware testing remains open.
+
 [R23–R36](../papers/renewal-2026-12-23/README.md) add 12 papers with demonstrations, two notes and [562 new named Lean results](../proofs/renewal.md). Earlier prerequisites remain at their original entries. [R36](../papers/renewal-2026-12-23/Inside-Meter/Checks.md) distinguishes a reusable bit from a fully independent return. All 14 studies have numerical checks. The new papers are working research.
 
 [R19–R20](../papers/memory-2026-12-23/README.md) add the timer comparison, the [finite population bound](../papers/memory-2026-12-23/Inside-Delay/Room.md), [two tests of the R15 writer](../papers/memory-2026-12-23/Inside-Delay/Trial.md) and 61 further locally checked declarations. [Try the three groups](https://thantiklermcirony.github.io/bounded-observer/records/Inside-Delay/index.html). The new results assume a specified finite dynamics. No hardware data were used.

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can two local clocks share one law? · R40</title>
+<style>
+*{box-sizing:border-box}body{background:#faf9f4;color:#142f43;font:16px/1.55 system-ui,sans-serif;margin:auto;max-width:1030px;padding:24px clamp(16px,4vw,52px) 44px}nav,.line,.buttons,.keys{display:flex;gap:10px 18px;align-items:center;justify-content:space-between;flex-wrap:wrap}nav{padding-bottom:14px;margin-bottom:30px;border-bottom:1px solid #bdcec8;font-size:.9rem}.keys,.buttons{justify-content:flex-start}.kicker{font-size:.76rem;font-weight:750;letter-spacing:.12em;color:#006b61}a{color:#00665a;text-underline-offset:3px}h1,h2{font:normal clamp(2.3rem,5vw,3.4rem)/1.09 Georgia,serif;margin:14px 0}h2{font-size:clamp(1.7rem,3.4vw,2.25rem)}p{max-width:760px}header p{font-size:1.12rem}.card{background:white;border:1px solid #c8d8d4;border-radius:14px;padding:clamp(16px,3vw,27px);margin:22px 0}.twocol{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}.fact{background:#e7f3ef;border-radius:9px;padding:14px}.values{display:flex;gap:24px;flex-wrap:wrap;margin:16px 0 6px}.num{display:block;font:2rem Georgia,serif;font-variant-numeric:tabular-nums}output{font-weight:bold;font-variant-numeric:tabular-nums}button{font:inherit;font-size:.92rem;line-height:1.25;background:#fff;padding:9px 13px;border-radius:8px;border:1px solid #126a63;color:#075b54;cursor:pointer}button[aria-pressed=true],button:hover{background:#075b54;color:white}input{display:block;width:100%;margin:18px 0;accent-color:#00665a}input:focus-visible,button:focus-visible{outline:3px solid #ab4b23;outline-offset:4px}.rust{color:#a64416}.teal{color:#006b61}.note,footer,.keys{font-size:.91rem;color:#3b5664}.dots{height:10px;background:#e6eeeb;border-radius:6px;margin:6px 0 14px;overflow:hidden}.dots i{display:block;height:100%;background:#006b61}.dots .other{background:#aa431a}svg{width:100%;height:auto;display:block}.row{margin-bottom:6px}.edge{height:4px;background:#aa431a;flex:1}.edge.off{background:#c5d1d2;background:repeating-linear-gradient(90deg,#c5d1d2 0 4px,transparent 4px 8px)}.chain{display:flex;align-items:center;margin:22px 0}.dot{border-radius:50%;width:30px;height:30px;display:grid;place-items:center;background:#153f42;color:#fff;font-size:.8rem}#chainstatus{min-height:4em}.small{font-size:.85rem}footer{border-top:1px solid #bdcec8;padding-top:18px}
+@media(max-width:740px){.twocol{grid-template-columns:1fr;gap:5px}.buttons{gap:7px}.values{gap:12px}.num{font-size:1.65rem}nav{margin-bottom:18px}.card{margin:16px 0}header p{font-size:1rem}button{font-size:.88rem}.keys{gap:6px 13px}.card .line{gap:5px}}
+.swatch{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px}
+#chart{max-height:334px}.card h3{font-size:1.05rem;font-weight:550} .thin{font-variant-numeric:tabular-nums}
+.output-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.read{padding:10px 14px;background:#f9f6ef;border-radius:10px;font-size:.94rem}
+.read output{display:block;font-size:1.55rem;line-height:1.32;font-weight:560;margin-top:5px}
+#judge{min-height:5em}
+
+.bar{margin-top:12px;padding-bottom:6px}.bar .line{font-weight:600}.bar .dots{height:12px}.bar i{transition:width 80ms}#head{margin:.7em 0;font-size:1.25rem}.big{font-size:1.35rem}.card label{font-weight:600}#limit{min-height:3.4em} .values span{flex:1 1 130px}input{min-height:25px}
+</style><meta name="description" content="Two motions can finish identically yet differ by one pass in eight at halfway. Fast pairwise motion exposes the need for calibration.">
+<!-- discovery:start -->
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/records/Inside-SharedMotion/">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/records/Inside-SharedMotion/">
+<meta property="og:title" content="Can two local clocks share one law? · R40">
+<meta property="og:description" content="Two motions can finish identically yet differ by one pass in eight at halfway. Fast pairwise motion exposes the need for calibration.">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Can two local clocks share one law? · R40">
+<meta name="twitter:description" content="Two motions can finish identically yet differ by one pass in eight at halfway. Fast pairwise motion exposes the need for calibration.">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta name="twitter:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-SharedMotion/",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-SharedMotion/",
+ "name": "Can two local clocks share one law? · R40",
+ "description": "Two motions can finish identically yet differ by one pass in eight at halfway. Fast pairwise motion exposes the need for calibration.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ },
+ "dateModified": "2026-12-22"
+}
+</script>
+<!-- discovery:end -->
+</head><body>
+<nav><a href="../../records.html#R40">All studies</a><strong>THE BOUNDED OBSERVER · R40</strong><div><a href="Shared-motion.pdf">Paper</a> &nbsp; <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/motion-2026-12-23/Inside-SharedMotion/Shared.lean">Lean</a> &nbsp; <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/motion-2026-12-23/Inside-SharedMotion/Checks.md">Checks</a></div></nav>
+<header><div class="kicker">ONE LAW THROUGH THE RUN</div><h1>Can two local clocks share one law?</h1><p>Three qubits form two overlapping pairs. A referee secretly picks the left or right pair and checks it against a reference. Both clocks can finish perfectly. Inspect them earlier and the allowed interactions matter.</p></header>
+<main><section class="card">
+<div class="twocol"><div>
+<label for="time">Time in the run</label> <output id="tt" for="time"></output><input type="range" id="time" min="0" max="100" value="50">
+<div class="buttons"><button data-t="0">Start</button><button data-t="50">Halfway</button><button data-t="100">Finish</button></div>
+<p><label for="odds">Chance of matching signs</label> <output id="pp" for="odds"></output></p>
+<input type="range" min="50" max="99" value="75" id="odds">
+<div class="buttons"><button data-p="75">3 to 1</button><button data-p="90">9 to 1</button></div></div>
+<div><svg id="curves" viewBox="0 0 350 208" role="img" aria-label="Pass probability versus time. Each curve shows the performance of a single fixed generator."></svg></div></div>
+<div class="bar"><div class="line">Single-stop channel ceiling <output id="single"></output></div><div class="dots"><i id="bsingle" style="background:#5b7181"></i></div></div>
+<div class="bar"><div class="line teal">Static three-site construction <output id="full"></output></div><div class="dots"><i id="bfull"></i></div></div>
+<div class="bar"><div class="line rust">Static pairwise construction <output id="pair"></output></div><div class="dots"><i id="bpair" class="other"></i></div></div>
+<p class="note">The two static paths maximize their worst score over the run under an exact endpoint requirement. Their halfway values are sharp. At other times they show achievable scores. The channel ceiling allows a new operation at each instant.</p>
+<div class="fact" aria-live="polite" id="head"></div>
+</section>
+<section class="card"><div class="kicker">AVERAGE PASS PROBABILITY</div><h2>When sampling matters</h2><p>A two-point grid includes the start and halfway. Longer grids sample equal steps up to, and excluding, the finish. Different generators can win at different sampling rates.</p>
+<div class="values"><span>Any static · all grids<b class="num teal" id="avg"></b></span><span>Pairwise · two stops<b class="num rust" id="a2"></b></span><span>Pairwise · three or more<b class="num rust" id="a3"></b></span></div>
+<p id="winner"></p></section>
+<section class="card"><div class="kicker">IMPERFECT FINISH · FIXED 3 TO 1 TEST</div><h2>How fast is the hidden motion?</h2>
+<p>A fast pairwise interaction can imitate the higher score on scheduled tests while missing the finish by less and less. Bound the generator independently to make an imperfect experiment informative.</p>
+<label for="error">Endpoint distance δ</label> <output id="dd" for="error"></output><input type="range" min="0" max="40" value="10" id="error">
+<label for="span">Generator half-width W</label> <output id="ww" for="span"></output><input type="range" min="5" max="200" value="10" id="span">
+<div id="limit" class="fact" aria-live="polite"></div>
+<p class="note">Distance squared is twice one minus the magnitude of the normalized overlap with the ideal endpoint. The sufficient bound on pages 7–8 assumes exactly three qubits and one fixed closed evolution. Extra memory or information about the choice changes the test.</p></section></main>
+<footer>Daniel John Murray · 23 December 2026 · Ongoing mathematical research. No hardware measurements. <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/motion-2026-12-23/Inside-SharedMotion/README.md">Source guide</a></footer>
+<script>
+const el=id=>document.getElementById(id),put=(id,v)=>el(id).textContent=v,pct=v=>(100*v).toFixed(3)+'%';
+function show(id,v){put(id,pct(v));el('b'+id).style.width=100*v+'%'}
+function update(){
+let p=+el("odds").value/100,q=1-p,t=+el("time").value/100,A=p*p+2*p*q,B=q*q+2*p*q,R=A+B,S=8*p*q,T=S+2*q*q;
+let wave=x=>Math.sin(Math.PI*x)**2,f=x=>1-B*wave(x)/2,g=R<=S?x=>1-R*wave(x)/4:x=>(1+(p+q*Math.cos(2*Math.PI*x))**2)/2;
+show("single",((1+Math.sqrt(p*p+q*q+2*p*q*Math.abs(Math.cos(Math.PI*t))))/2)**2);
+show('full',f(t));show('pair',g(t));put('tt',Math.round(100*t)+'%');put('pp',Math.round(100*p)+'%');
+put('head','At halfway the best static score gains '+((f(.5)-g(.5))*100).toFixed(3)+' percentage points when a three-site term is allowed.');
+let svg='';for(let i=0;i<=4;i++){let y=184-40*i;svg+='<path stroke="#dae2df" d="M40 '+y+'h300"/><text font-size="11" fill="#395564" x="2" y="'+(y+4)+'">'+(50+12.5*i)+'%</text>'}
+for(let [fn,col] of [[f,"#006b61"],[g,"#aa431a"]]){let d='';for(let j=0;j<=150;j++)d+=(j?'L':'M')+(40+j*2)+' '+(184-320*(fn(j/150)-.5));svg+='<path d="'+d+'" stroke="'+col+'" stroke-width="2.8" fill="none"/>'}
+el('curves').innerHTML=svg+'<path stroke="#263d50" stroke-dasharray="4 3" d="M'+(40+300*t)+' 20v165"/><g font-size="11" fill="#395564"><text x="40" y="201">Start</text><text x="170" y="201">Halfway</text><text x="311" y="201">Finish</text></g>';
+put('avg',pct(1-B/4));put('a2',pct(1-Math.min(R,S)/8));put('a3',pct(1-Math.min(R,T)/8));put('winner',S<R&&T>R?'At this bias the best pairwise choice changes between two stops and three.':'At this bias a single pairwise construction reaches both grid limits. The longer-grid limit also holds for a continuous average.');
+let d=+el("error").value/100,w=+el("span").value/10;put('dd',d.toFixed(2));put('ww',w.toFixed(1));put('limit',4*d*d<1&&2*Math.sqrt(2)*d+8*w*d*d<1?'Pairwise halfway score at most '+pct(Math.min(((1+Math.sqrt(.625))/2)**2,21/32+(21/8+3/(2*(2+Math.sqrt(2))))*d*d))+'. This uses the tighter of the calibration and single-stop bounds.':'The rounding condition is inconclusive here. The general single-stop ceiling still applies.');
+}
+document.querySelectorAll('input').forEach(i=>i.addEventListener('input',update));document.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.dataset.t!==undefined)el("time").value=b.dataset.t;else el("odds").value=b.dataset.p;update()});update()
+</script></body></html>

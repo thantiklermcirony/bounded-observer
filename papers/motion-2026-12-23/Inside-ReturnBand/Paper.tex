@@ -1,0 +1,625 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=24mm,bottom=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,xcolor,graphicx}
+\usepackage[colorlinks=true,urlcolor=sea]{hyperref}
+\definecolor{ink}{HTML}{132F43}
+\definecolor{sea}{HTML}{006C64}
+\definecolor{rust}{HTML}{AA431A}
+\definecolor{pale}{HTML}{EBF5F1}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\sffamily\bfseries\color{sea}\large #1}\par\nobreak}
+\newcommand{\hd}[2]{{\sffamily\bfseries\color{sea}\small #1}\par\vspace{2pt}{\sffamily\bfseries\fontsize{22}{25}\selectfont #2}\par\vspace{5pt}}
+\newcommand{\boxnote}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-20pt\relax}{\sffamily #1}}\endgroup\par\smallskip}
+\newcommand{\src}[1]{\par\smallskip{\sffamily\small\color{sea}#1}\par}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\pagestyle{empty}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\id}{\mathbb{1}}
+\newcommand{\blank}{\ket{B}\bra{B}}
+\newcommand{\mc}{\mathcal{C}}
+\newcommand{\unit}{\mathrm i}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\Var}{\operatorname{Var}}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\avg}[1]{\left\langle #1\right\rangle}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Gam}{\gamma}
+\newcommand{\ans}{P_{\rm ok}}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\dimn}{\operatorname{dim}}
+\newcommand{\err}{\varepsilon}
+\newcommand{\bb}{\overline}
+\newcommand{\td}{\widetilde}
+\newcommand{\one}{\mathbf 1}
+\begin{document}
+\color{ink}\raggedbottom\fontsize{12.5}{16.4}\selectfont\setlength{\emergencystretch}{2em}
+
+\hd{01 \quad THE BOUNDED OBSERVER \quad / \quad R38}{When can a clock keep a secret?}
+{\large\color{sea}Daniel John Murray \quad $\cdot$ \quad 23 December 2026}
+
+A device changes a record and comes back ready to work again. Halfway through, another observer checks whether it has returned. Can the answer give away what the first observer stored?
+
+\boxnote{For protection order $n\ge2$ and the least possible energy range, the return check can hide the input throughout the run only in a very particular case. A nontrivial operation must have two phases, and the order of protection must be odd. Ask for the same efficiency and privacy on two copies and the operation must undo itself on repetition, up to a common phase.}
+
+There is a price for lifting that restriction. With equal first and second energy moments and equally spaced phases, the least range for an ordinary return approaches three units. To hide the return of each logical eigenstate, the required range rises by a step whenever the number of phases crosses a power of two.
+
+\vspace{52mm}
+
+\sub{Where the claim stops}
+All results assume finite quantum mechanics, a time-independent generator and specified tests. We prove the resource laws below. Whether natural observers make these particular demands is open. A reader built with a wider energy range can violate the two-phase conclusion. Pages 14--15 give an explicit family in which the same visible clock history accompanies either independent or entangling dynamics.
+
+\boxnote{A second result on page 17 separates hiding a record from hiding the number of records. At fixed width, the first permits arbitrary finite unitaries. Exact reuse of the same return curve at all loads forces finite projective order.}
+
+\src{Pages 25--28 give the alternative test of swapping identical registers. Working paper. No experimental observations. See pages 16, 24 and 28 for the scope of verification.}
+
+\newpage
+\hd{02 \quad THE OPERATIONAL ASSUMPTIONS}{What should a return mean?}
+Let $P$ project onto the ready subspace of a finite apparatus, including the initial state of its helper. A static Hermitian generator $H$ acts for time $T$. Use $\hbar=1$, write $X=TH/(2\pi)$, and define the occupied width $B$ as the difference of the extreme eigenvalues of $X$ with nonzero overlap on $P$. Unused energy levels are excluded. Exact return means $e^{-2\pi\ii X}$ maps $P$ onto itself and acts there as a unitary $U$.
+
+\sub{How far can a short experiment see?}
+For an integer $n\ge1$ assume
+\[
+             P X^j P=m_jP,\qquad 0\le j<n.
+\]
+Call $n$ the required order. This means all logical inputs have the same first $n-1$ energy moments. It does not require agreeing on the next one. A code detecting every product of fewer than $n$ allowed terms has this property by expansion. For example, if an error-detecting code has distance $d$ and every term touches at most $k$ elementary sites, one can take $n=\lceil d/k\rceil$. This is a sufficient route. The timer on page 12 uses another.
+
+\sub{Two different tests}
+At fractional time $s$ write $A(s)=P e^{-2\pi\ii sX}P$. For a normalized input $\psi$ in the ready space, compare
+\[
+    \|A(s)\psi\|^2,\qquad
+    |\langle\psi,A(s)\psi\rangle|^2 .
+\]
+The first asks whether the helper is back. Require it to be independent of the logical input for every $s$ to call the check blind. The second asks whether the particular state is back. When specified, require a common value on every unit eigenvector of $U$, including all superpositions inside a degenerate eigenspace. We call this the eigenstate test. It is stronger away from minimum width. Page 9 explains why.
+
+\src{No spatial metric enters this definition. A choice of physical sites, terms and a common time interval is additional structure.}
+
+\newpage
+\hd{03 \quad EXACT WIDTH}{Count the available positions}
+Write the distinct eigenvalues of $U$ as $e^{-2\pi\ii a}$, with $a$ in a set $\Phi\subset[0,1)$ of size $M$. Repeat this set at all integer translates along a line. A logical eigenvector with phase $a$ has an energy distribution supported on $a+\mathbb Z$. All these distributions share moments through degree $n-1$.
+
+\boxnote{The least possible $B$ is the length of the shortest interval containing $D=n(M-1)+1$ consecutive positions of the repeated set. Every block of exactly $D$ positions supports a unique family of positive weights with the required moments.}
+
+This optimizes over all finite realizations. Prescribed site sizes, existing interaction graphs or stricter preparation constraints can raise the cost. When $M=1$ the minimum is zero.
+
+\sub{A formula from the gaps alone}
+Order the phase positions $a_i$, extended by $a_{i+M}=a_i+1$. If $n=qM+r$ with $0\le r<M$, the width is
+\[
+ B_{\min}=n-q-\max_i(a_{i+r}-a_i).
+\]
+Indeed a block spans $D-1=(n-q)M-r$ gaps. For equally spaced phases this gives $n(1-1/M)$, consistent with the cyclic reader calculation in R13. That earlier result addresses distinguishable readings even without assuming exact return.
+
+\sub{An uneven example}
+Consider $\Phi=\{0,1/7,3/7\}$ and $n=5$. The threshold is $22/7$. The unique shortest block up to common integer translation is shown below. The energy distribution on each row is forced. A missing position makes this span insufficient.
+
+\vspace{40mm}
+
+\src{The positions label allowed energies. There is no assumption that the whole spectrum is evenly spaced.}
+
+\newpage
+\hd{04 \quad NECESSITY}{Every missing position uses a root}
+Put $d=n-1$. Inside the chosen interval write the positions for phase $i$ as $a_i,a_i+1,\ldots,a_i+k_i-1$, using the first available lift for $a_i$ on this and the following pages. Each $k_i$ is positive. Form
+\[
+ F_d(t,x)=\prod_{j=0}^{d-1}(t+j-x),\qquad
+ Q(t)=\mathbb E F_d(t,X).
+\]
+The polynomial $Q$ is monic of degree $d$. It is the same for every phase by moment agreement. Conversely its coefficients determine all the moments through degree $d$, since the coefficient of $t^{d-h}$ has leading term $(-1)^h{d\choose h}\mathbb E X^h$ and involves only earlier moments otherwise.
+
+\sub{A finite obstruction}
+When $k_i<n$, each of the $n-k_i$ points
+\[
+              a_i,\ a_i-1,\ldots,\ a_i-(n-k_i-1)
+\]
+is a root of $Q$. At each such $t$, every possible energy in that row equals $t+j$ for some $0\le j<d$, so the product vanishes term by term. Distinct rows give disjoint root sets because their first positions differ modulo one. Hence
+\[
+   \sum_i(n-k_i)_+\le n-1,\qquad
+   \sum_i k_i\ge n(M-1)+1.
+\]
+This part even holds for signed weights of total mass one. A shortest block cannot have vacant endpoints. At exactly $D$ available positions all $k_i\le n$, the displayed roots determine $Q$ completely and the first $k_i$ moments determine the row weights by polynomial interpolation.
+
+\sub{A stronger claim that fails}
+Three two-point laws supported respectively on $\{-5,3\}/8$, $\{-3,5\}/8$ and $\{-15,1\}/8$ each have mean zero and second moment $15/64$ with the mean-zero weights. Only six levels are occupied. Their width is $5/2$, above the minimum two. The seven-position condition counts the available grid inside the interval.
+
+\src{The Lean theorem \texttt{ReturnBand.required\_nodes} proves the general lower count from common polynomial tests on shifted rows.}
+
+\newpage
+\hd{05 \quad SUFFICIENCY}{Grow each row by a probability split}
+Fix any block of $D$ positions and its $d$ roots from page 4. For a row starting at $a$ with $k$ positions, put $b=n-k$. Begin with unit probability at $x=a$. Its polynomial $F_b(t,a)$ already has the $b$ roots of that row. Process the other $k-1$ roots in any order.
+
+\boxnote{At current degree $h$, for the next root $z$, keep each mass at its site $x$ with probability $(1+x-z)/(h+1)$. Move the rest from $x$ to $x+1$.}
+
+Every outside root satisfies $a-b<z<a+1$. Indeed the starts differ by less than one. A row starting earlier has at least $k$ sites. One starting later has at least $k-1$. Substitution in the root list proves both strict inequalities. At degree $h$ every occupied site satisfies $a\le x\le a+h-b$. Both split probabilities are therefore strictly positive.
+
+\sub{Why the weights have to agree}
+With $p=(1+x-z)/(h+1)$ the following is an identity,
+\[
+ p F_{h+1}(t,x)+(1-p)F_{h+1}(t,x+1)
+                 =(t-z)F_h(t,x).
+\]
+The two products on the left extend the old one by factors $t+h-x$ and $t-1-x$. Thus a split multiplies the expected polynomial by the desired factor. The final laws are positive on every available site and give the same $Q$. This proves existence, and page 4 gives uniqueness.
+
+\sub{From a law to a physical model}
+For each phase use a diagonal operator with those positions and prepare a vector with amplitudes equal to the positive square roots of the weights. Identify it with the ready vector in that block. Tensor the construction with the phase multiplicity space and take the direct sum. This gives the required moments and exact return on the entire code. Padding can place all blocks in the same timer register.
+
+\src{\texttt{SplitPath.construct} checks the repeated split and its invariant for any list of outside roots in the specified interval.}
+\newpage
+\hd{06 \quad WHAT IS FORCED IN BETWEEN}{When does the check stay blind?}
+At minimum width choose the actual shortest block. The compressed motion $A(s)$ commutes with $U$, since the full return preserves the ready subspace and commutes with the entire evolution. Every unit vector in a phase space has the same unique spectral weights. By polarization, $A(s)$ acts there as the scalar
+\[
+ e^{-2\pi\ii a_i s}\,p_i(e^{-2\pi\ii s}),\qquad
+ p_i(z)=\sum_{j=0}^{k_i-1}w_{ij} z^j .
+\]
+Thus both checks on page 2 are blind precisely when all the polynomials have equal magnitude on the unit circle.
+
+\sub{The endpoints decide}
+Suppose $M>1$ and $n\ge2$. The highest nonzero frequency in the squared magnitude is $k_i-1$, with coefficient $w_{i0}w_{i,k_i-1}>0$. Equality requires a common $k$, hence $M$ divides $n-1$ and $b=(n-1)/M\ge1$. Put $d=n-1$.
+
+Evaluating $Q$ at $a_i+1$ isolates the first mass times $d!$. Evaluating at $a_i-b$ isolates the last times $(-1)^d d!$. The root formula gives
+\[
+ w_{i0}w_{i,k-1}=
+ \frac{1}{(d!)^2}\prod_j\prod_{h=1}^{b}
+       \left(h^2-(a_i-a_j)^2\right).
+\]
+If there are three or more starts, compare the first two. The self and mutual factors agree. Every later start lies strictly farther from the first, making its product strictly smaller. A blind check is impossible.
+
+\boxnote{Only two phases at odd order remain. Reflection in the midpoint of their shortest block interchanges the rows. Reflecting both laws preserves moment agreement, so uniqueness forces reversed weights. Their magnitudes agree at all times.}
+
+At order one each phase can occupy one energy and stay in the ready space forever. The restriction requires actual moment protection.
+
+\newpage
+\hd{07 \quad TWO PHASES}{A square root at half a tick}
+Translate the shortest block to start at zero. At odd order $n=2L+1$ the starts are $0,\delta$ with $0<\delta\le1/2$. The width is $L+\delta$. On $0,\ldots,L$ the probabilities are
+\[
+ w_j=\frac{\binom{L+\delta}{j}\binom{L-\delta}{L-j}}{\binom{2L}{L}},
+\]
+using falling products for the binomial coefficients. The second row has reversed weights. One proof uses the $2L+2$ ordered nodes $x_i$. With $R(x)=\prod_i(x-x_i)$, the signed weights $1/R'(x_i)$ annihilate all polynomials through degree $2L$, by taking the top coefficient in interpolation. The signs alternate between rows. Multiplying the spacings gives the displayed expression, normalized by the coefficient of $z^L$ in $(1+z)^{2L}$.
+
+\sub{The time of the check matters}
+At $s=1/2$ the first amplitude is
+\[
+ c=\frac{(-2)^L}{L!\binom{2L}{L}}
+        \prod_{j=0}^{L-1}(\delta-L+1+2j).
+\]
+Indeed its unnormalized value is the coefficient of $z^L$ in $(1-z)^{L+\delta}(1+z)^{L-\delta}$. This is a degree-$L$ polynomial in $\delta$, with leading coefficient $(-2)^L/L!$. At the listed roots the exponents are nonnegative integers with the first odd. Reversing this degree-$2L$ polynomial negates it, so the middle coefficient vanishes.
+
+None of those roots lies in $(0,1/2]$. The second amplitude is $(-1)^L e^{-\pi\ii\delta}c$. Conditional on passing, the operation therefore squares to the target up to common phase. For opposite phases the chance of passing is $4^{-L}$ by substitution.
+
+\sub{A contrast at even order}
+For $n=2L$ the longer row has $L+1$ weights and the shorter has $L$. Short minus long return probability is $(-1)^{L+1}4^L w_0 w_L\sin^{2L}(\pi s)$. The first $2L-1$ moments agree, so the difference vanishes to order at least $2L$ at zero. A trigonometric polynomial of degree $L$ with that zero is fixed by its top coefficient, here $-w_0w_L$.
+
+\newpage
+\hd{08 \quad COMPOSITION}{What survives a second copy?}
+Require the same order $n\ge2$, minimum occupied width and an input-independent helper check for both $U$ and $U\otimes U$. Optimize each implementation separately. In the two-phase case divide out one eigenvalue. The spectrum becomes $\{1,g\}$ and on two copies it becomes $\{1,g,g^2\}$. Page 6 excludes three distinct values. Since $g\ne1$, necessarily $g^2=1$.
+
+\boxnote{For nontrivial operations these demands hold exactly at odd order for projective involutions, $U^2=e^{\ii\theta}I$. They then hold for every tensor power. The theorem concerns the cheapest implementation under the stated protection.}
+
+\sub{An explicit cost of relaxing one assumption}
+Take $n=3$ and a quarter turn, with phases $0,1/4$. The single minimum is $5/4$. Two separately built timers cost $5/2$ and keep the joint return blind. The joint minimum for $0,1/4,1/2$ is two. At that price the possible halfway probabilities, in phase order, are
+\[
+ (1/4,1/16,1/16),\quad(1/4,25/64,1/4),\quad
+ (1/16,1/16,1/4).
+\]
+None of the three shortest blocks hides the input. For the stronger test, page 9 requires $K\ge2$ and the three starts span at least $1/2$, proving $5/2$ sharp.
+
+\sub{When does a qubit structure follow?}
+Add closure under products on one space and irreducibility. The projective group has exponent two and is abelian since each element equals its inverse. Choose Hermitian involution representatives. Each pair commutes or anticommutes. A nonidentity element must anticommute with someone by irreducibility, so it has trace zero. Distinct representatives are trace-orthogonal, making the group finite.
+
+Choose an anticommuting pair. The second swaps the two equal-dimensional eigenspaces of the first. In these coordinates the pair is $Z,X$ on one qubit. Multiply every other generator by the appropriate pair elements to commute with both. The residual group acts on the remaining factor. Induction gives the Pauli operators on qubits up to phases and basis choice. Without irreducibility this last conclusion need not hold. Nothing here fixes a particle species or a spatial dimension.
+
+\newpage
+\hd{09 \quad MORE ROOM}{The exact price of a private return}
+Drop minimum width and impose the eigenstate test on page 2. Within one eigenspace the numerical range of $A(s)$ has constant modulus. It is convex and hence a point. Thus $A(s)$ is scalar there. Equivalently, on any two-dimensional subspace one may vary the relative phase of a superposition. Constant modulus for all superpositions forces the off-diagonal entries to vanish and the diagonal entries to agree.
+
+For each eigenphase the first and last occupied energies differ by an integer $K$. The highest frequency argument makes $K$ common. If at least the first moment is shared, different phases need different probability polynomials. Otherwise identical weights and the same mean would force identical starting energies.
+
+\sub{Counting the choices}
+$z^Kp(z)p(1/z)$ is common, with $2K$ nonzero roots counted with multiplicity. For each reciprocal pair of distinct roots with multiplicity $h$ each, a factor $p$ has $h+1\le 2^h$ choices. A self-reciprocal root has a fixed split. Normalization fixes the leading multiplier. Hence at most $2^K$ phases can be hidden. Add the span of the starting energies to $K$ for the width.
+
+\boxnote{For $M$ equally spaced phases at order two or three the exact minimum under the eigenstate test is $\lceil\log_2 M\rceil+1-1/M$.}
+
+Take $K=\lceil\log_2 M\rceil$. At phase $j/M$ begin at $j/M$ and add $K$ independent binary increments. At bit $b$ use probability $(1+2^b/M)/2$ of adding one if the corresponding bit of $j$ is zero, and its complement otherwise. The mean of the sum falls by $j/M$, exactly cancelling the start. The variance and Fourier magnitude are unchanged by each reflection. Page 5 realizes the distributions directly. The starting span $1-1/M$ is minimal.
+
+\sub{Why the two tests must be distinguished}
+Take two ready directions with distributions $(1,5,2,2)/10$ and its reverse on $0,1,2,3$, implemented in separate blocks. Both have the same mean and variance and return with phase one. At halfway the amplitudes are $-2/5$ and $2/5$. Every input passes the helper check with probability $4/25$. The balanced superposition has zero overlap with itself. This is a counterexample to treating the two tests as equivalent outside the minimum.
+
+\newpage
+\hd{10 \quad THE LOGARITHMIC TIME LAW}{Can one budget cover any number of copies?}
+Fix order two or three, the eigenstate test and an occupied width budget $B$. Allow a new finite device for every number of copies. Their dimensions can grow. This asks for a uniform bound on the product of energy range and duration.
+
+\boxnote{All tensor powers of $U$ fit precisely when $U$ has finite projective order $q$ and $\lceil\log_2 q\rceil+1-1/q\le B$.}
+
+Remove one common phase. If some remaining angle is irrational in turns, $N$ copies supply at least $N+1$ phases. Page 9 rules out a fixed width. If all phases are rational, their sums generate the cyclic group of order $q$. Every element occurs in some finite sum, and zeros pad all these sums to a common copy count. Page 9 now gives necessity. Restrict the same construction to each required subset for sufficiency.
+
+\sub{Return to the shared record}
+R33 studies the family with phases $\exp(\ii t\log p_i)$ associated to a positive probability table. Here we add the physical demand to implement that diagonal action on arbitrary inputs. The uniform budget condition implies
+\[
+     \frac{qt}{2\pi}\log(p_i/p_j)\in\mathbb Z
+     \quad\hbox{for every pair } i,j .
+\]
+For odds $2:1$ the time $2\pi/(7\log 2)$ gives order seven. For proportions $3:2:1$ no nonzero time fits any fixed finite budget, since a rational ratio $\log 2/\log 3$ would equate positive powers of two and three. At any fixed copy count a sufficiently large device can still work.
+
+\sub{What changes the verdict?}
+At higher protection order the counting obstruction remains. For finite projective order, using the odd binary construction of page 7 on each bit gives a finite uniform cost. The least such cost at higher orders is open. Without the eigenstate requirement the ordinary bandwidth bound on page 3 stays below $n$ for every finite phase list. Without even a common first moment, direct diagonal motion keeps every eigenstate unchanged up to phase. The assumptions do the selecting.
+\newpage
+\hd{11 \quad A PREDICTION WITH TOLERANCES}{One band, three halfway probabilities}
+Return to order five and phases $0,1/7,3/7$. Take the calibrated occupied interval $[0,22/7]$. Proportions $1:2:8$ in R33 have these turns at $t=-2\pi/(7\log2)$ after removing a common phase. In each row below measure energy in increasing steps of one. The last column is the probability of passing the helper check at half a tick.
+\begin{center}\small
+\begin{tabular}{clc}
+Phase & Weights in units of $1/686$ & Half return\\ \hline
+$0$ & $22,\ 319,\ 325,\ 20$ & $16/117649$\\
+$1/7$ & $40,\ 370,\ 267,\ 9$ & $1296/117649$\\
+$3/7$ & $105,\ 427,\ 154$ & $144/2401$
+\end{tabular}
+\end{center}
+The rates differ even though all three achieve perfect return at the final time. For this same phase list at order five, one, two and three copies require ordinary widths $22/7,29/7,30/7$. The three-copy phase list fills the seven positions of a cycle. These values charge the combined operation.
+
+\sub{A trial without assuming perfection}
+For the tolerance test, project the $3/7$ preparation onto its \emph{original ray}. This avoids inferring a state from a coarse code check. For each of the three normalized eigenpreparations $\psi_i$ bound
+\[
+ \|(e^{-2\pi\ii X}-e^{-2\pi\ii a_i})\psi_i\|\le\epsilon
+\]
+in one common phase convention. In $u=7X/11-1$, require the first four moments on each of the first two preparations to differ from the corresponding last-row moment by at most $\eta$. Verify the stated interval independently.
+
+\boxnote{For $\epsilon\le0.001$ and $\eta\le0.0001$ the predicted halfway probability for the last input lies between $0.05057$ and $0.07018$. This is a deterministic tolerance band, before sampling error.}
+
+Randomize full, half and calibration runs on fresh inputs. Keep failed checks in the count. A reliable discrepancy challenges the joint assumptions. The two controls on page 12 illustrate how an incomplete calibration can give opposite answers.
+
+\newpage
+\hd{12 \quad THE APPARATUS}{Six sites and a fixed generator}
+Use two three-level systems with bare levels $0,1,2$ and a path of four binary timer sites with a single excitation. The timer begins at position zero. Work in units $T=2\pi$ and the interaction picture. On the data let $F$ be a three-point Fourier transform on $02,11,20$, identity outside that space, and let $S$ swap the systems. Set $G=SF$. With $D=\operatorname{diag}(1,e^{-2\pi\ii/7},e^{-6\pi\ii/7})$ the requested operation is $G^\dagger(D\otimes I)G$.
+
+\sub{Build the timer from the weights}
+In each row on page 11 orthonormalize $1,x,\ldots$ for those weights with positive leading coefficients. Multiplication by $x$ gives a real symmetric tridiagonal matrix $J_i$. The first two diagonal entries and first two links coincide because moments agree through degree four. The links have squares $73/196$ and $161040/261121$. Pad the short row with an isolated zero. The file \texttt{apparatus.txt} lists the remaining coefficients.
+
+Use the common entrance with the first forward hop multiplied by $F$ and the second by $S$. Use the adjoints on reverse hops. On positions two and three select the remaining principal block by the first data label. In binary sites a hop uses a raising operator and a lowering operator. Each term touches at most four sites, preserves the excitation count and conserves bare energy. Conditional on position, remove the two gates by the basis changes $I,F,G,G$. This leaves the direct sum of the $J_i$ paths labelled by the output of $G$. Their spectral measures at the entrance are precisely the desired rows. The timer therefore returns as required.
+
+\sub{Test and controls}
+All nine input columns reset in the 144-dimensional numerical check. The prepared 36-dimensional sector has width $22/7$. The full interaction width is about $6.57143$. A direct data-only diagonalization has the same endpoint and halfway probability one on its eigeninputs. It lacks moment protection. Adding an independent equal superposition of energies zero and one keeps the common moments and final phases but adds one unit of width and makes halfway return zero.
+
+\newpage
+\hd{13 \quad STABILITY CERTIFICATE}{From imperfect endpoints to a bound}
+Write $x$ for an energy and $u=7x/11-1$. Choose three degree-four polynomials $p_i(u)$ whose sum is the constant $c=-12/49$. The first two vanish on their own rows. The third equals $(-1)^j$ on its row, where $j$ starts at zero. The coefficients, in ascending degree, are
+\begin{center}\small
+\begin{tabular}{crrrrr}
+ & $1$ & $u$ & $u^2$ & $u^3$ & $u^4$\\ \hline
+$1176 p_0$ & 1320 & $-1342$ & $-14641$ & 2662 & 14641\\
+$2940 p_1$ & $-1320$ & $-1342$ & 14641 & 2662 & $-14641$\\
+$5880 p_2$ & $-5400$ & $9394$ & 43923 & $-18634$ & $-43923$
+\end{tabular}
+\end{center}
+
+Let each expectation use its own row. The sum of the first two absolute nonconstant coefficient sums is below 40. Moment errors therefore move $\sum_i\mathbb E_i p_i$ from $c$ by at most $40\eta$.
+
+\sub{Allow energies between grid points}
+Round each $x$ to its nearest in-band position in its row. Distances $d$ are at most $1/2,1/2,5/7$. The endpoint error bounds the root mean square of $2\sin(\pi d)$ by $\epsilon$. Since $\sin(\pi d)\ge 2\min(d,1-d)$, the three root mean square distances are bounded respectively by $\epsilon/4,\epsilon/4,5\epsilon/8$.
+
+Derivative bounds with respect to $x$ are $1633/84,1633/210,6107/420$. They follow by expanding each derivative about the centres of 100 equal subintervals in $u$ and summing absolute terms at radius $1/100$. The exact arithmetic is in \texttt{dual.py}. The resulting combined cost is below $16\epsilon$.
+
+For $z=\mathbb E_2 e^{-\pi\ii(x-3/7)}$, the real part differs from the expected rounded sign by at most $5\mathbb E_2 d^2$. Its imaginary part has magnitude at most $\epsilon/2$ from the endpoint sine. Thus
+\[
+ |\re z+12/49|\le16\epsilon+2\epsilon^2+40\eta .
+\]
+Squaring with the imaginary bound gives page 11. No perfectly spaced experimental energies were assumed.
+
+\newpage
+\hd{14 \quad THE COST OF A PROGRAM}{Can equal costs pick the interaction?}
+Consider a chain of $r$ links. Give link $i$ a program bit $s_i$, a timer bit and a data bit $y_i$. The chain has $r+1$ further data bits $x_i$. Program and data labels are conserved in the displayed basis. Use one fixed generator, a sum of link terms. On each timer the term is
+\[
+ J(f_i)=\begin{pmatrix}3/4&\sqrt3/4\\\sqrt3/4&1/4+f_i\end{pmatrix},
+ \quad
+ f_i=\begin{cases}
+ x_i &s_i=0,\\
+ y_i\mathbin{\oplus}(x_i x_{i+1}) &s_i=1 .
+ \end{cases}
+\]
+All terms commute. Each touches at most five binary sites. The number of interacting neighbours is bounded independently of length. There is a fixed finite coefficient list. No length-dependent real parameter stores the program. Take degenerate bare energies for this model.
+
+\sub{The entire spectrum agrees}
+The two blocks have spectra $\{0,1\}$ and $\{1/2,3/2\}$. For any program, fixing the output vector $f$ fixes $x_i$ for inactive links. Choose the remaining $x$ bits freely, then the active $y_i$ are determined and the other $y_i$ are free. Exactly $2^{r+1}$ data strings give each $f$. All program sectors have identical spectra with multiplicities, the same partition function at every temperature and the same width $3r/2$.
+
+With timers initially zero the mean generator is $3r/4$ and its variance is $3r/16$ on every input. For a given input entropy, relative entropy to the Gibbs state within the sector is identical across programs. This is a preparation comparison. It does not price fabrication, reset time or every possible observable.
+
+\sub{The instructions have a size}
+The $2^r$ programs can be distinguished by one common data probe on page 15. Any fixed processor with the program as its only varying input therefore requires at least $2^r$ orthogonal program directions by preservation of distinguishability. The $r$ program bits attain this bound. The $r$ timer bits are separate. No global minimum for their combined size is claimed.
+
+\newpage
+\hd{15 \quad A CONTROL THAT BREAKS THE TIE}{Identical histories, different physics}
+Initialize every timer at zero. The two link blocks satisfy
+\[
+ J(1)=\tfrac32 I-ZJ(0)Z,\qquad Z=\operatorname{diag}(1,-1).
+\]
+Since they are real, their propagators are related by complex conjugation and diagonal signs up to global phase. Every computational-basis transition probability is identical. A timer reads one at fractional time $s$ with probability $3\sin^2(\pi s)/4$.
+
+\sub{What the restricted observer sees}
+Hide the program bits. Permit any adaptive sequence of individual timer measurements in the displayed basis, at arbitrary times, and data readings in that same basis. Exclude coherent control between readings. Conditioned on a data string, the timers evolve independently, starting each measured interval from the observed value. Unmeasured ones simply continue. Each conditional distribution is program-independent. Since distinct data strings remain orthogonal, summing over their populations proves equality of the full transcripts, even for coherent data preparations.
+
+\sub{Change one measurement}
+After one period the timer returns and the logical phase is $(-1)^{\sum_i f_i}$. Set every $x$ to zero, initialize every $y$ at $\ket{+}$ and measure the $y$ bits in the $X$ basis. The outcomes identify all $r$ instructions in one run. For a different probe, set all $x$ to $\ket{+}$ and $y$ to zero. An active edge contributes a controlled sign. At the cut between $x_i$ and $x_{i+1}$ every other gate lies entirely on one side, so the Schmidt rank is two on an active edge and one otherwise.
+
+\boxnote{One timer is enough for a further check. Fix $x=0$ and its $y_i=1$. Measure the timer in the $X$ basis halfway through. The two plus rates are $1/2+\sqrt3/4$ and $1/2-\sqrt3/4$, about 93.3\% and 6.7\%. The original timer reading gives 75\% for either program.}
+
+The generator is the same for all instructions. This construction separates an underlying law from what that law can be programmed to do. It does not establish two physically distinct universes.
+
+\newpage
+\hd{16 \quad THE RESEARCH RECORD}{What has been established?}
+The common-moment requirement yields an exact minimum range for arbitrary return phases. The cheapest protected reader can keep the input hidden under its return check only for the exceptional cases on page 6. The higher resource law on page 9 uses a stronger test away from the minimum. The fixed local family shows why coupling order, total width, preparation and a long history of one kind of observation can still fail to identify the effective operation.
+
+\sub{Formal and computational checks}
+\texttt{CommonMoments.lean} proves the general necessary position count. \texttt{SplitPath.lean} constructs normalized positive weights from admissible roots. \texttt{ReturnTest.lean} checks the endpoint comparison, algebraic consequences of the two-copy condition and numerical interval arithmetic. These first twenty named statements have local compiler reports. The geometric arrangement of the roots, spectral reduction, operator constructions, phase classification and physical implications remain written mathematics.
+
+The exact checks cover 2,304 windows, 329 additional linear systems with a removed-node control, 2,040 nontrivial return comparisons and 64 uniformly spaced alphabets. These counts include related tests of the same cases. Matrix tests use numerical tolerances. No sampled laboratory outcomes are included.
+
+\sub{Connections and prior work}
+\small
+The programme's \href{https://github.com/thantiklermcirony/bounded-observer/blob/1d8c50785176a4b3a3d75434dd8b4afb7709fca8/papers/records-2026-12-22/read/Inside-Relay/Proof.md}{R13} gives the equally spaced comparison. \href{https://github.com/thantiklermcirony/bounded-observer/tree/1d8c50785176a4b3a3d75434dd8b4afb7709fca8/papers/renewal-2026-12-23/Inside-TimeLaw}{R33} provides the logarithmic family. R37 used common moments for a returning internal timer. The exact finite range and intermediate tests above address a more constrained question.
+
+See \href{https://arxiv.org/abs/quant-ph/9604034}{Knill and Laflamme} for error correction, \href{https://arxiv.org/abs/1507.05919}{Genest, Vinet and Zhedanov} for two-lattice fractional revival, \href{https://arxiv.org/abs/quant-ph/0010082}{Klappenecker and Roetteler} for projective error bases and \href{https://arxiv.org/abs/quant-ph/9703032}{Nielsen and Chuang} for programmable quantum processors. No claim of priority is made.
+
+\normalsize
+\boxnote{A remaining question is whether survival of a physical record forces moment protection or an economical return. Imposing both gives selection. Their necessity for real observers is still an independent hypothesis.}
+\newpage
+\hd{17 \quad COMPOSING RECORDS}{Can the clock hide the load too?}
+Two observers ask different questions about the same instrument. One asks whether the return signal identifies the record being processed. The other asks whether it reveals how many records were loaded. The difference changes which operations can be built.
+
+Fix any finite unitary $U$ and any finite protection order $n\ge 2$. For each $N\ge1$ require an exact implementation of $U^{\otimes N}$ and a common probability $F_N(s)$ for the helper to be ready on \emph{all} input states at fractional time $s$. Free finite implementations and a new device for each $N$ are allowed throughout. The moment values may depend on $N$.
+
+\boxnote{A single finite width budget suffices for every $U$ if $F_N$ may change with $N$. If only finitely many distinct curves $F_N$ are allowed, the possible $U$ are exactly those of finite projective order. This last restriction survives even with unlimited width.}
+
+Finite projective order means $U^q$ is a scalar for some positive integer $q$. In that case one curve and one width bound suffice. Conversely, with an irrational phase difference, every particular curve can occur at only finitely many copy counts.
+
+\sub{What this changes on page 10}
+For the logarithmic phases of proportions $3:2:1$, all powers can hide the input for the helper test at \emph{any} fixed nonzero time. Requiring the same curve across loads forbids it. Testing return to each original eigenstate also forbids a uniform width budget. These are distinct routes to a restriction.
+
+The construction uses large spaces of different strings with the same phase. It may mix them during the run, with no such mixing left at completion. It requires neither a Euclidean spatial metric nor a notion of distance between observers. It does require the full finite quantum rules on page 2.
+
+\src{Pages 18--22 prove the dichotomy. Page 23 shows how a finite calibration can miss it. Page 24 lists controls, sources and the scope of verification.}
+
+\newpage
+\hd{18 \quad NECESSITY}{What a fixed curve remembers}
+Suppose one exact curve $F$ occurs at unbounded copy counts. In an entire phase space of dimension $d$, choose the lowest occupied lift $a$ of its phase. The compressed amplitude has the form
+\[
+ e^{-2\pi\ii as}P(z),\qquad P(z)=\sum_{j\ge0}W_jz^j,\qquad z=e^{-2\pi\ii s}.
+\]
+The $W_j$ are positive semidefinite compressions of spectral projections, $\sum W_j=I$ and $P'(1)=(m_1-a)I$. The curve is a Laurent polynomial by taking a normalized trace of $P(z)^\dagger P(z)$ on the circle. Blindness there gives the polynomial identity
+\[
+ P(z^{-1})P(z)=F(z)I,\qquad D(z^{-1})D(z)=F(z)^d,
+ \qquad D=\det P .
+\]
+It follows on the punctured plane by agreement on the circle. Let $\rho$ range over the nonzero roots of $F$ of multiplicities $h_\rho$. None is one. Each nonzero root of $D$ is on this list, with multiplicity at most $d h_\rho$. A zero at the origin can have arbitrary multiplicity $e$. Differentiating at one gives
+\[
+ m_1-a=\frac{D'(1)}{d}
+       =\frac ed+\sum_\rho \frac{c_\rho}{1-\rho},
+ \qquad c_\rho\in\mathbb Q,\quad 0\le c_\rho\le h_\rho .
+\]
+
+\sub{Extract the part that cannot repeat}
+For an irrational phase difference $\alpha$ take the two constant strings of length $N$. Their lifts differ by $N\alpha$ plus an integer. On the rational span of $1,\alpha$ and the finitely many $1/(1-\rho)$ choose a rational-linear functional $\ell$ to the reals with $\ell(1)=0,\ \ell(\alpha)=1$, by extending a basis. Subtract the two formulas and apply $\ell$. Then
+\[
+                 N\le \sum_\rho h_\rho|\ell(1/(1-\rho))| .
+\]
+The right side is fixed. A finite list of curves also has a fixed maximum. For the converse, realize all $q$ rational turns by separate binary digits. For each digit use the reflected laws on page 7 at odd order at least $n$, reversing labels for a negative turn. Add the independent energies. All words share the moments and the curve. Restrict this same construction to the phases needed at each load. A common phase costs only a shift.
+
+\newpage
+\hd{19 \quad THE MISSING FREEDOM}{Many strings, one phase}
+Here is the construction with variable curves. Remove one reference phase and write the $D$ distinct turns as $0,\alpha_1,\ldots,\alpha_{D-1}$. A type lists how often each symbol occurs in a word of length $N$. Put $r_i=k_i/N$ for $i>0$ and write
+\[
+ N\alpha_i=b_i+\beta_i,\quad b_i\in\mathbb Z,\quad 0\le\beta_i<1.
+\]
+Set $\beta_0=1$ and $r_0=\{\sum_{i>0} b_i r_i\}$, the fractional part, \emph{not} the frequency of the reference symbol. Then
+\[
+       a=\sum_{i=0}^{D-1}\beta_i r_i\in[0,D),
+       \qquad a\equiv\sum_{i>0} k_i\alpha_i\pmod{1}.
+\]
+In the type space of dimension $d$, all $d r_i$ are integers. The number of words with a fixed first symbol is the type count times its frequency. Each word has the same internal multiplicity within its type. This proves integrality, including $r_0$ by its definition. Keep coincident types separate.
+
+\sub{Five projections for any such fraction}
+For $r=m/q\in[0,1]$ in lowest terms with $q\mid d$, take $d/q$ copies of a cyclic list of length $q$. Put
+\[
+ t_j=\{-jr\}-(q-1)/(2q),\qquad z_j=r-t_j+t_{j+1}.
+\]
+The $z_j$ are zero or one. Both diagonal lists $t_j$ and $-t_{j+1}$ are symmetric about zero. For each pair $u,-u$ in either list the two projections
+\[
+ \frac12\begin{pmatrix}1+u&\pm\sqrt{1-u^2}\\
+                     \pm\sqrt{1-u^2}&1-u\end{pmatrix}
+\]
+sum to $\operatorname{diag}(1+u,1-u)$. On any remaining zero use $1,0$. The four projections so obtained and the diagonal projection with entries $z_j$ give
+\[
+                 \sum_{l=1}^5 R_{il}=(2+r_i)I
+\]
+when applied to $r_i$. No commutation between them is assumed.
+
+\newpage
+\hd{20 \quad A MATRIX OF PROBABILITIES}{How to hide the input}
+Choose $h\ge1$ with $2h+1\ge n$. Let $p_\delta(z)$ have the $h+1$ weights of page 7 with $L$ there replaced by $h$. The reversed polynomial is $p_{-\delta}(z)$. Their magnitudes agree on the circle, and the reflected moment identity extends to $|\delta|\le1/2$ by reflection and continuity.
+
+Use an integer spacing $L$ to be chosen on page 22. For a real stage weight $c$ and one of the five projections $R=R_{il}$ use
+\[
+ \delta=c\beta_i/(2L),\qquad
+ B_R(z)=p_\delta(z)(I-R)+p_{-\delta}(z)R .
+\]
+Here $z=e^{-2\pi\ii Ls}$. In one stage take the $5D$ factors in a fixed order and then in reverse order. Combine stages in a palindrome. Thus the product $P(z)$ has Hermitian coefficients. On the circle every factor is a scalar magnitude times a unitary, or zero. Hence
+\[
+ P(z)^\dagger P(z)=\left(\prod_{\rm factors}|p_\delta(z)|^2\right) I.
+\]
+This probability depends on the fractions $\beta_i$ fixed by $N$ but is independent of the type. The actual amplitude is $e^{-2\pi\ii as}P(z)$.
+
+\sub{Where the means go}
+To compare moments put $z=e^{Lx}$ near $x=0$. By the two-row identity,
+\[
+ B_R(e^{Lx})=p_\delta(e^{Lx})\exp(-x c\beta_i R/2)+O(x^{2h+1}).
+\]
+The scalar factors are common across types. The sum of exponents in a forward and reverse stage is $c x C$ where
+\[
+ C=-\sum_i\beta_i(2+r_i) I .
+\]
+If the product of exponentials agrees with $\exp(xC)$ through degree $2h$, the lift $e^{ax}$ cancels all type dependence. A single symmetric stage suffices through degree two. Trying that step alone at higher order fails.
+\newpage
+\hd{21 \quad HIGHER PROTECTION}{Cancel the ordering error}
+Consider only the exponential factors from page 20. Write $S_1(x)$ for their forward and reverse product with $c=1$. Since this product is symmetric, $S_1(-x)=S_1(x)^{-1}$. Its formal logarithm is odd and begins with $xC$. Thus it agrees with the desired exponential through second degree.
+
+\sub{Raise the order by two}
+Suppose a palindrome $S_j$ already satisfies
+\[
+        \log S_j(x)=x C+x^{2j+1}E+O(x^{2j+3}).
+\]
+Use the symmetric composition of Yoshida, with
+\[
+ p=2j+1,\qquad u=(2-2^{1/p})^{-1},\qquad v=1-2u,
+\]
+\[
+          S_{j+1}(x)=S_j(ux)S_j(vx)S_j(ux).
+\]
+Here $2u+v=1$ and $2u^p+v^p=0$. The linear terms commute because they are multiples of one matrix. In degree $p$ the first error therefore occurs with coefficient $(2u^p+v^p)E=0$. A commutator containing that error and a linear term first enters at degree $p+1$, an even degree excluded in the logarithm by symmetry. This proves the induction. All operations on series require only finitely many coefficients.
+
+\sub{Return to the static device}
+Use the $3^{h-1}$ stage weights $c$ of $S_h$ to set the tilts on page 20. They sum to one. Negative weights simply reverse the tilt. They require no backward evolution. The desired moment generating matrix now satisfies
+\[
+ e^{ax} P(e^{Lx})=
+ \left(\prod_{\rm factors}p_\delta(e^{Lx})\right)
+       e^{-2x\sum_i\beta_i}I+O(x^{2h+1}).
+\]
+All types agree through degree $2h$. This equality is about coefficients at the origin. The common return probability and the exact endpoint hold at their stated times without a time-step approximation.
+
+\boxnote{There is one remaining issue. A product of positive matrices need not have positive coefficients. Without that property, the polynomial need not be the compression of any physical evolution.}
+
+\newpage
+\hd{22 \quad REALIZATION}{Why the coefficients are positive}
+Put $H_h=\sum_{j=1}^h1/j$ and $V=\sum_{\rm stages}|c|$. Choose
+\[
+               L=\lceil16D H_h V\rceil .
+\]
+Then every $|\delta|\le1/2$. Relative to the strictly positive untilted coefficient $w_j(0)$, each $w_j(\delta)$ is a product of terms $1\pm\delta/k$, with each $1\le k\le h$ used at most twice, by the binomial formula on page 7. Expanding the product gives
+\[
+ \left|w_j(\delta)/w_j(0)-1\right|
+    \le e^{2H_h|\delta|}-1.
+\]
+The same bound holds in operator norm for the relative coefficient of each $B_R$ minus $I$. For any choice of one coefficient per factor, expand the product around $I$ and use submultiplicativity. The deviation of that relative product from $I$ is at most
+\[
+ \exp\left(2H_h\sum_{\rm factors}|\delta|\right)-1
+ \le \exp(10D H_h V/L)-1\le e^{5/8}-1<1 .
+\]
+At fixed total degree, the relative coefficient of $P$ is a convex average of these products with positive untilted weights. It is Hermitian by the palindrome. Thus every coefficient $W_j$ is positive definite. Also $\sum W_j=P(1)=I$.
+
+\sub{A single Hamiltonian for each load}
+In each type use the isometry $\psi\mapsto\bigoplus_j\sqrt{W_j}\psi$, with the generator equal to $a+Lj$ on summand $j$. Its compression is precisely the required amplitude. The direct sum over types supplies the entire logical space. At $s=1$ the ready space returns with the target phases. Restore the discarded common phase by translation.
+\[
+          B\le D+10hD\,3^{h-1} L .
+\]
+This finite upper bound is independent of $N$. It is not an optimum. The total dimension is the input dimension times $1+10hD\,3^{h-1}$. This prices width and gives a fixed auxiliary dimension. The logical space still grows. The construction does not constrain interaction order, precision or the complexity of preparing the isometry.
+
+\newpage
+\hd{23 \quad FINITE PRECISION}{What can an observer actually check?}
+The obstruction on page 18 is exact. It gives no uniform experimental gap when the allowed bandwidth can depend on the requested precision.
+
+\sub{Make all the curves close}
+Use the same construction with a larger fixed integer $L$. Compare every curve to the one obtained by setting all tilts to zero in the scalar product on page 20. The latter depends on $D,h,L$ only. The coefficient comparison on page 22 bounds the sum of absolute coefficient differences of the scalar products. Magnitudes on the unit circle are at most one, so
+\[
+  \sup_{N,s}|F_N(s)-F_*(s)|\le 2\left(e^{10D H_h V/L}-1\right).
+\]
+For any positive tolerance one can meet it with a finite width independent of the copy count. This claim allows the width to increase as the tolerance decreases.
+
+\sub{Hide a difference at selected times}
+At any finite list of rational times take $L$ also divisible by all denominators. Then $z=1$ at each of these times. Every ready test passes, even for the irrational example. The intervening curves must still change. This is a limitation of sampling without a verified width.
+
+\sub{If the width has been measured independently}
+With $B$ fixed, set $K=\lfloor B\rfloor$. In each phase space, taking the normalized trace of $P(z)^\dagger P(z)$ as on page 18 gives a real cosine polynomial through frequency $K$. Indeed $\Tr(W_iW_j)$ is real and nonnegative, and each energy difference within a phase is an integer of magnitude at most $K$. A blind curve is therefore a polynomial of degree at most $K$ in $\cos(2\pi s)$.
+
+\boxnote{For $K\ge1$, compare at $s=j/(2K)$ for $j=0,\ldots,K$. Exact agreement there fixes the entire curve for the tested loads. For $K=0$ it is constant. This assumes blindness within each load.}
+
+If the true grid differences are at most $\epsilon$, the full difference is bounded by $\sqrt{2K}\epsilon$. Reflect the samples to the full $2K$ grid. Discrete Parseval bounds the norm of the normalized Fourier coefficients by $\epsilon$. Keep the Nyquist coefficient as a single cosine and use Cauchy--Schwarz. Sampling uncertainty must be included simultaneously across the grid. These comparisons certify only the tested loads.
+
+\newpage
+\hd{24 \quad REPRODUCTION}{Where to challenge the argument}
+\sub{A failed attempt kept as a control}
+For two copies of turns $0,\sqrt2-1$ and type $(1,1)$ the unsymmetrized ordering would generally be wrong at second degree. Even the forward and reverse product alone has a cubic error with Frobenius norm about $0.028956591$ in the exponential series of page 21. The corrected sequence cancels it through degree four. This check precedes width rescaling, which could hide the error numerically.
+
+\sub{What the calculations cover}
+\texttt{multiplicity.py} checks 17,295 types with exact rational lifts, 48 rational bounds for individual tilted rows and 495 numerical projection sums. The 263 matrix cases include the two-turn example through order seven and the three logarithmic turns at $|t|=1$ through order five, using the sign convention of page 11. It checks positivity, moments and every Fourier lag of the helper probability. It uses the smaller repeated block whose size is the least common denominator of the fractions on page 19.
+
+For five copies at type $(2,3)$ a separate, narrower trial with $h=L=1$ gives positive matrices in the tested block. At $s=0.21$ the helper and a coherent ray return with probabilities $0.000331400480$ and $0.000329299601$. This is a numerical illustration in that block. The general positivity proof uses the larger spacing on page 22.
+
+\sub{Scope and related mathematics}
+\texttt{Menu.lean} adds five checked statements on the coordinate bound, the obstruction given its coefficients, the projection sum arithmetic, lift cancellation and stage arithmetic. The determinant argument, construction of the projections, matrix identities and series proof are written mathematics. This brings the count through page 24 to 25 named Lean statements.
+
+For the broader problem of sums of projections see \href{https://doi.org/10.4213/faa201}{Kruglyak, Rabanovich and Samoilenko}. The order-raising construction follows \href{https://doi.org/10.1016/0375-9601(90)90092-3}{Yoshida}. The application here is to polynomial coefficients of a static return amplitude. No priority claim is needed for either ingredient.
+
+\boxnote{The physical question is now specific. Does a working record need to hide its load, or only its contents? The answer changes the selection theorem. Neither requirement follows here from the mere existence of an observer.}
+\newpage
+\hd{25 \quad SWAPPING IDENTICAL RECORDS}{A restriction within one load}
+Is there a route to selection without comparing the curves at different loads? There is, under an explicit operational symmetry. Keep the assumptions of page 17, allow an arbitrary new curve at each load, and require
+\[
+             A_N(s)\Pi=\Pi A_N(s)
+\]
+for every permutation $\Pi$ of the $N$ logical registers throughout the run. In words, swapping registers before the run or after a successful intermediate return gives the same amplitude. Symmetry of the yes/no probability alone would be automatic and is insufficient.
+
+\boxnote{Under this symmetry the occupied widths can remain bounded over all loads exactly for finite projective order. Otherwise the optimal width grows on the order of $\log N$ for every fixed unitary and every fixed protection order $n\ge2$.}
+
+There is a simple two-level case. Let the two turns be $0,\alpha$ with $\alpha$ irrational. The symmetric subspace contains one symmetric state for each number of occurrences of the second label. The $N+1$ phases are distinct. The compressed amplitude preserves the symmetric subspace and commutes with the final operation. It acts as a scalar on each of those lines. Thus the counting argument on page 9 gives
+\[
+                \lfloor B\rfloor\ge\lceil\log_2(N+1)\rceil .
+\]
+The next pages handle repeated labels and coincidences such as one phase being the sum of two others. The symmetry assumption is precisely where the general construction on pages 19--22 can fail. Its two-string example already has a coefficient that fails to commute with the swap.
+
+\sub{What could justify the assumption?}
+A full time-independent generator covariant under simultaneous permutations of registers and their helpers, with a permutation-invariant initial helper state, suffices by compression. Another sufficient condition for the count below is invariance of the particular antisymmetric sectors used in the proof. Mere equality of subsystem dimensions does not imply either. Real instruments can distinguish sockets.
+
+\src{The tensor-product permutation here is the ordinary exchange of registers. No particle statistics or spatial rotation symmetry is being deduced.}
+
+\newpage
+\hd{26 \quad RATIONAL RANK}{Build internal reference states}
+Let $d$ be the dimension of one register. List all its turns with multiplicity. Modulo rational numbers their differences span a rational vector space of dimension $r$. If $r=0$, use page 18's finite construction scalar on each final phase. It automatically commutes with permutations. Suppose $r>0$. Choose rational coordinates on the span of the classes of the turns. Sort them lexicographically in decreasing order. This order respects addition.
+
+\sub{A unique state at the top}
+For $k$ at a strict drop in this ordering, select the totally antisymmetric space of $k$ registers. Its projector is the signed average of their permutations, so $A_N(s)$ preserves it. In an eigenbasis, antisymmetrizing a repeated basis vector gives zero. The sums over permutations of each set of $k$ distinct vectors, with their signs, give an orthogonal basis. The largest phase class is attained just once, by the first $k$ directions. Write their total turn as $\gamma_k$ and the full determinant turn as $\gamma_d$. The antisymmetric space on $d$ registers is one line.
+
+The classes of $d\gamma_k-k\gamma_d$ at these drops span dimension $r$. Indeed these are $d$ times the prefix sums after subtracting the average class from each entry. Taking differences of successive prefix sums, including zero at both ends, recovers each distinct centred class multiplied by its multiplicity. Conversely all centred classes are rational combinations of differences.
+
+\sub{Make equally sized groups}
+Pick $r$ independent drops $k_i$ and let $L$ be a common multiple of $d$ and the $k_i$. A group of $L$ registers can use $L/d$ determinant blocks or $L/k_i$ antisymmetric blocks of size $k_i$. The change in the top turn is
+\[
+            v_i=(L/k_i)\gamma_{k_i}-(L/d)\gamma_d .
+\]
+These changes are independent modulo rationals. With $m=\lfloor N/L\rfloor$ such groups, the numbers of each choice give $\binom{m+r}{r}$ distinct top classes. Only one arrangement per count tuple is needed. Different choices of subspaces need not commute with one another. They are used as separate restrictions of the same amplitude.
+
+\newpage
+\hd{27 \quad THE COUNT}{When a top phase is degenerate}
+Use determinant blocks on as many remaining registers as possible. There are then $u=N\bmod d$ leftover registers. On those take the largest class and within it the particular phase from repeating the first vector $u$ times. Denote its multiplicity in the leftover space by $b$, with $1\le b\le d^u$. This number is the same for all count tuples. Within each restricted space no lower class can contribute to the chosen top phase. Thus its eigenspace has dimension $b$. For $d\mid N$ this is one.
+
+Since $A_N(s)$ commutes with permutations and the final unitary, it preserves each of these spaces. Every restriction still has the common helper curve and mean. Use page 18's determinant formula within it. Put $K=\lfloor B\rfloor$. The common curve has Laurent degree $J\le K$ and, after clearing its pole, $2J$ nonzero roots counted with multiplicity. The scalar polynomial is reciprocal. Each pair of distinct reciprocal roots, of multiplicity $t$ each, has at most $bt+1$ splits in the determinant. Self-reciprocal roots have a fixed split.
+
+\sub{Why only the nonzero roots matter}
+Fix all the splits. The residual term $e/b$ in the formula for $m_1-a$ is rational. Thus only one turn class modulo rationals is possible for the chosen splits, even if the endpoint coefficient matrices are singular. Since $bt+1\le(b+1)^t$,
+\[
+ \boxed{\displaystyle \binom{m+r}{r}\le (b+1)^K .}
+\]
+The bound $b\le d^{d-1}$ is uniform, giving logarithmic growth for all sufficiently large $N$. At multiples of $d$ the lower bound is at least $r\log_2 N-O(1)$.
+
+\sub{An example with coincidence}
+Take turns $0,0,\alpha,\alpha$ for irrational $\alpha$. There is one drop at $k=2$, with $d=L=4$. Each group can use two antisymmetric pairs drawn from the two high directions or the determinant of all four directions. The top phases differ by $2\alpha$ up to sign. At $N=4m$ the width is at least $\lceil\log_2(m+1)\rceil$ even though single-record eigenvalues are degenerate.
+
+\newpage
+\hd{28 \quad CONSTRUCTION AND LIMITS}{How to meet the logarithmic scale}
+Let $D$ count distinct turns and remove one reference turn. Each of the other $D-1$ counts ranges from zero to $N$. For each final phase choose one count representation. Use at most $k=\lceil\log_2(N+1)\rceil$ bits per count. A bit of value $2^j$ for turn $\alpha_i$ requires the pair of turns zero and $2^j\alpha_i$ modulo one. Choose a representative $\delta$ of the second turn with $|\delta|\le1/2$.
+
+For each bit use the two distributions on page 7 with order $2h+1\ge n$ and separation $|\delta|$. Reverse and shift when $\delta<0$. A zero separation may simply use a zero generator. Each bit has width at most $h+1/2$, common moments through degree $2h$ and a common return curve. Add the independent energies. The logical blocks can be chosen scalar on each final phase, ensuring the permutation condition. Hence
+\[
+               B\le (D-1)(h+1/2)\lceil\log_2(N+1)\rceil .
+\]
+This proves the matching growth order. It does not identify the optimal coefficient.
+
+\sub{What is checked}
+\texttt{exchangeable.py} checks rational class arithmetic for 5,032 assignments in six spectra, including repeated and coincident classes. It tests 36 binary constructions through 128 copies and the nonzero commutator in the two-string control. \texttt{Swap.lean} adds four statements on counting splits, an injective cardinality bound and equal group sizes. The antisymmetric restrictions, rank calculation and determinant reduction are written proofs. The package now contains 29 named Lean statements.
+
+\boxnote{Hiding contents alone allows every finite operation within a suitable width. Add symmetry of the successful return amplitude under swaps and only finite projective order can keep that resource bounded for arbitrarily many copies. Which kind of swap symmetry a physical observer must implement remains open.}
+
+\src{The result selects a class of operations given physical requirements. It neither selects a unique Hamiltonian nor shows that natural systems optimize this particular cost.}
+\end{document}

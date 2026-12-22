@@ -1,0 +1,272 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=24mm,bottom=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,xcolor,graphicx}
+\usepackage[colorlinks=true,urlcolor=sea]{hyperref}
+\definecolor{ink}{HTML}{132F43}
+\definecolor{sea}{HTML}{006C64}
+\definecolor{rust}{HTML}{AA431A}
+\definecolor{pale}{HTML}{EBF5F1}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\sffamily\bfseries\color{sea}\large #1}\par\nobreak}
+\newcommand{\hd}[2]{{\sffamily\bfseries\color{sea}\small #1}\par\vspace{2pt}{\sffamily\bfseries\fontsize{22}{25}\selectfont #2}\par\vspace{5pt}}
+\newcommand{\boxnote}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-20pt\relax}{\sffamily #1}}\endgroup\par\smallskip}
+\newcommand{\src}[1]{\par\smallskip{\sffamily\small\color{sea}#1}\par}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\pagestyle{empty}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\id}{\mathbb{1}}
+\newcommand{\blank}{\ket{B}\bra{B}}
+\newcommand{\mc}{\mathcal{C}}
+\newcommand{\unit}{\mathrm i}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\Var}{\operatorname{Var}}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\avg}[1]{\left\langle #1\right\rangle}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Gam}{\gamma}
+\newcommand{\ans}{P_{\rm ok}}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\dimn}{\operatorname{dim}}
+\newcommand{\err}{\varepsilon}
+\newcommand{\bb}{\overline}
+\newcommand{\td}{\widetilde}
+\newcommand{\one}{\mathbf 1}
+\begin{document}
+\color{ink}\raggedbottom\fontsize{12.5}{16.4}\selectfont\setlength{\emergencystretch}{2em}
+
+\hd{01 \quad THE BOUNDED OBSERVER \quad / \quad R37}{Can the reader run itself and return?}
+{\large\color{sea}Daniel John Murray \quad $\cdot$ \quad 23 December 2026}
+
+A reader inside its world must get its answer by some physical interaction. In R36 one clock became more useful than another because the reader was allowed to rearrange states of equal energy. Can an apparatus actually make that rearrangement?
+
+\boxnote{Two excitations of size seven can pay for one six and two fours. The exchange has to cross a five-bit difference. A reader working in pairs can make it through a single helper with five distinct energies. The helper starts and finishes at zero.}
+
+\begin{center}
+{\large\color{sea}$0\ \xrightarrow{+7}\ 7\ \xrightarrow{-6}\ 1\
+ \xrightarrow{+7}\ 8\ \xrightarrow{-4}\ 4\ \xrightarrow{-4}\ 0$}
+\end{center}
+
+The shortest-width five-level choice has energies $0,1,4,7,8$ up to an additive constant. This statement concerns a specified site model with switched, exactly energy-conserving controls. Pages 2--5 give the constraint and a test that survives an imperfect return.
+
+\sub{Take away the switches}
+A constant interaction carries the intended input perfectly around this route. The same design fails on other inputs. Pages 6--9 give the obstruction and a general construction with more memory. It uses one fixed Hamiltonian, only helper-to-site couplings and a finite helper that comes back exactly at a specified time.
+
+\sub{What is left to explain}
+The construction can implement different laws. It loads the desired operation into the apparatus and assumes a prepared helper. It illustrates why including the observer alone can leave a large choice of dynamics. The size, energy resolution, available couplings and timing of the reader now become measurable restrictions.
+
+\src{Working mathematics in finite quantum mechanics. No hardware data. The full arguments are written here. Page 12 separates them from the Lean and computational checks.}
+
+\newpage
+\hd{02 \quad CLOCKS AND CONTROLS}{The comparison that changes sign}
+Use four clocks, in two pairs. Each clock consists of three binary modes with gaps $(a,6,4)$, with $a=7$ for A and $a=9$ for B. A clock level is a subset sum. The two pairs have the same uniformly random offset $d\in\{0,\ldots,7\}$ and independent continuous uniform origins over one period. Write $\zeta=\exp(-2\pi\ii/8)$.
+
+At pair energy $s$, let $S_s$ contain the levels $y$ for which $s-y$ is also a level. The vector is
+\[
+ v_s(d)=\frac{1}{\sqrt{|S_s|}}\sum_{y\in S_s}\zeta^{yd}\ket{s-y,y}.
+\]
+The mixture $\rho_d$ consists of rows $v_s(d)\otimes v_t(d)$ of weights $|S_s||S_t|/4096$. The answer register has eight degenerate positions, initially uniform on $R$ known positions. Measure only this register to guess $d$. After discarding it, restore $\rho_d$ separately for every $d$. Any additional helper starts in a specified pure energy eigenstate and must return exactly.
+
+\begin{center}
+\begin{tabular}{lcc}
+$R=2$, full ensemble & A & B\\ \hline
+Two through four sites per control, no helper & $45/128$ & $\mathbf{46/128}$\\
+Five sites or unrestricted energy control & $\mathbf{93/256}$ & $92/256$
+\end{tabular}
+\end{center}
+
+\sub{What counts as one interaction?}
+Each clock mode is one site. The answer register is one site. A term on $k$ sites acts as the identity elsewhere. For switched control allow any such Hermitian terms that commute with the sum of the bare energies, with either sign, continuous duration and arbitrary connectivity. A sum of $k$-site terms has zero entries between strings differing at more than $k$ sites. A fixed Hamiltonian is a more restrictive timing model.
+
+\src{The R36 reference is \href{https://github.com/thantiklermcirony/bounded-observer/blob/1d8c50785176a4b3a3d75434dd8b4afb7709fca8/papers/renewal-2026-12-23/Inside-Meter/Inside-meter.pdf}{Which clock wins when the reader has to come back?}, pp. 2--7. Its extra biased workspace is excluded here.}
+
+\newpage
+\hd{03 \quad NECESSITY}{Why four sites fall short}
+For integers $x,y,z$ recording changes in the three occupation counts, $ax+6y+4z=0$ and $|x|+|y|+|z|\le4$ force $x=y=z=0$ for either design. At five, the only A move changing the number $N$ of sevens is $\pm(2,-1,-2)$. Thus every allowed four-site generator conserves $N$, as does any sequence of them.
+
+\sub{Where a gain could occur}
+By the R36 support argument, any exactly returning reader intertwines the offset support projections. Inside a total energy, different eigenvalues of $P_dP_{d+j}P_d$ cannot mix. For clarity, a channel fixing $\rho_d$ has $\Phi^*(P_d)\ge P_d$ with equality on the occupied span by testing every fixed state. Equality for projections gives the intertwining by taking the squared norm of the difference of the two orders in a dilation.
+
+In one row, nonzero overlaps connect offsets into classes labelled by $d\bmod h$, $h\in\{1,2,4,8\}$. The pointer statistics coincide within a class. Use the tests for $j=1,2,4$ in R36. Among informative groups of common energy and test values only A at 31 and 37 mixes unequal weights. Both groups have $h=8$. All other informative groups are flat at fixed $d$.
+
+\sub{Project the two exceptional groups}
+At 31 the eight rows have unnormalised weights $24,24,16,16,8,8,8,8$. Project each row onto $N=1$ and $N=3$. Each 24 splits into 16 and 8. Each 16 stays in the first part. Each 8 stays in the second. Distinct rows remain orthogonal. Hence the diagonal blocks of the normalized conditional state are
+\[
+  \Pi_1\rho_d^*\Pi_1=(16/112)Q_{d,1},\qquad
+  \Pi_3\rho_d^*\Pi_3=(8/112)Q_{d,3},
+\]
+with ranks four and six. At 37 the roles reverse. Only the specified eight rows are selected at each energy. Other rows exist there.
+
+\src{The check counts.py enumerates all 625 and 729 tuples and the occupation-resolved overlaps, with integer counts and rational weights.}
+
+\newpage
+\hd{04 \quad THE TEST}{A correct answer can hide a bad return}
+Condition on the eight rows at 31. Let $P_d^*$ project onto the original eight-dimensional support. Let $Q_d=Q_{d,1}+Q_{d,3}$, so $P_d^*\le Q_d$. Test the returned clocks against $P_d^*$ and the answer register against the effect $E_d$. The two measurements commute. Write $q$ for the probability that both pass.
+
+\boxnote{For any unitary on the clocks and pointer preserving $N$, even with clock damage, $q\le 1/R$. If $e$ is the mean trace distance of the returned clock from the target, its raw success satisfies $p\le\min(1,1/R+e)$. Both limits are sharp.}
+
+For the first inequality enlarge the pass projector to $Q_d$. Cross terms between different $N$ disappear. In each block the input density has operator norm at most its coefficient on page 3 divided by $R$. The joint success is bounded by
+\[
+ \frac{4\cdot16+6\cdot8}{112R}\Tr E_d .
+\]
+Average using $\sum_d E_d=I_8$. The same calculation works for block contractions. A pure helper exactly returned on the input support induces such a contraction by taking its initial-to-final matrix element. The probability of failing $P_d^*$ is at most the return error by the operational trace-distance inequality.
+
+\sub{Attainment without changing any counts}
+Within each projected row the eight offsets are orthogonal. Each residue occurs equally often. Apply the same operation to the offset label in every piece. Add $d$ modulo eight into the pointer, then apply $\sqrt{1-u}\,I+\ii\sqrt u\,S$ where $S$ swaps these two labels. Take the occupied pointer slots to be $0,\ldots,R-1$. For slot zero the answer is correct and the clock passes. For $j>0$ the terms have distinct pointer values and clock labels $d,d+j$. Therefore
+\[
+ q=1/R,\qquad e=(1-1/R)u,\qquad p=1/R+e .
+\]
+The row coherence is retained because the same operation acts on every piece. A raw $5/7$ at $R=2$ can be simulated at error $3/14$. The protected score stays at $1/2$.
+
+\newpage
+\hd{05 \quad A RESOURCE THRESHOLD}{What a helper must carry}
+For equal-weight groups the same flat-state bound gives $1/R$ under exact return. The overlap classes also give $h/8$. Both are achieved together by mapping the occupied slots onto as many compatible answers as possible, controlled on the remainder. The projected row tests in counts.py preserve every remainder even after resolving all three occupations. Applying identical controlled permutations on each piece preserves coherence. A common phase adjustment per permutation makes its determinant one.
+\[
+ p_{\rm restricted}=\sum_h \frac{m_h}{4096}\min(h/8,1/R).
+\]
+For A the masses in ascending $h$ are $(1024,896,512,1664)$. For B they are $(1024,768,576,1728)$. Replacing the two exceptional groups of combined mass $7/128$ by the R36 value $5/7$ at rank two gives page 2.
+
+\sub{Switched controls and binary helpers}
+\begin{center}
+\begin{tabular}{cll}
+Sites per term & Minimum extra binary sites & Route\\ \hline
+5 & 0 & $7+7\to6+4+4$\\
+4 & 1 & $7\to4+3$, then $7+3\to6+4$\\
+3 & 2 & twice $7\to4+3$, then $3+3\to6$\\
+2 & no finite number & equal-gap exchange only
+\end{tabular}
+\end{center}
+
+Each working helper of gap three starts and ends empty. With one helper at arity three, any flip can change at most two clock occupations. Two distinct ways to pay the same gap would give a nonzero relation of length at most four. Thus a fixed vector times the helper occupation, added to the clock counts with the appropriate sign, is conserved. Exact return restores the counts. At arity two all binary gap totals are conserved, including the helpers. Diagonal terms and degenerate pointer moves leave these conclusions unchanged.
+
+\src{These minima concern access to the A gain with helpers starting in known basis states and returned exactly. The control synthesis is on page 6.}
+\newpage
+\hd{06 \quad ONE MULTILEVEL SITE}{A five-level route for pairwise control}
+Allow one additional site of arbitrary finite spectrum, initially at a known level and returned there. Draw its energy graph with edges of lengths $4,6,7$. Give each oriented edge the signed number of sevens absorbed, zero for the other lengths.
+
+\sub{Two lower bounds}
+If the signed sum around every cycle vanishes, summing along paths defines a potential $f$ on each component. Then $N+f$ is conserved by every allowed pairwise term. Resolving the initial and final helper state restores the obstruction on page 4. A useful closed walk therefore contains a useful simple cycle. Such a cycle needs at least five vertices by the integer relation on page 3.
+
+In a component the energies differ by integers. For spectral width less than eight, after translation there can be at most one seven-edge, between zero and seven. Every other edge preserves parity, so the seven-edge is a bridge. This proves the width bound even for noninteger spectra. At five levels a useful simple cycle has steps $7,7,-6,-4,-4$ up to reversal. Enumerating the orders gives the unique minimum-width set on page 1.
+
+\sub{Sufficiency as a control statement}
+Follow the five edges on page 1, exchanging one excitation with one mode at a time. Swaps of equal-gap bits connect all strings at fixed occupation counts. The two relevant count triples at energy 31 are $(1,2,3)$ and $(3,1,1)$, and at 37 they are their complements in $(4,4,4)$. The route joins the corresponding configurations with helper zero. Thus all required rows at each exceptional energy lie in one connected component.
+
+To isolate a transition, conjugate its two-level rotation by a diagonal sign controlled on one changed site and one spectator value. This reverses its generator exactly on the chosen spectator slice. Combining opposite half-rotations isolates that slice. Iterate over spectators. Both quadratures are available. Two-level rotations along a connected graph generate its special unitary group by elimination along paths. Pointer edges connect all slots. Phases can be corrected in unused dimensions or by a common phase. This supplies the R36 row permutations and returns the helper, with no bound on the number of switches.
+
+\newpage
+\hd{07 \quad A FAILED SHORTCUT}{A fixed exchange works on one path}
+In helper order $0,7,1,8,4,0$, give the five edges separate binary modes with gaps $7,6,7,4,4$. Couple each edge only to its assigned bit by exchanging its gap in either direction. The terms are constant in time. Work in the interaction picture with $\hbar=1$ and zero diagonal detuning.
+\[
+ g_j=\tfrac12\sqrt{(j+1)(5-j)},\qquad j=0,\ldots,4 .
+\]
+
+The input $10100$ at helper zero spans, under repeated application, a path of six states ending at $01011$ with the helper back at zero. The path matrix is the restriction of half the sum of five Pauli $X$ operators to normalized uniform strings of each weight. Hence the endpoint amplitude is $(-\ii\sin(t/2))^5$. At $\pi$ the transfer is perfect. This is the standard engineered chain of \href{https://arxiv.org/abs/quant-ph/0309131}{Christandl and colleagues}, here realized on a particular energy shell.
+
+\boxnote{In the full 160-dimensional simulation, 22 of the 32 basis inputs at helper zero leak out of that level at the intended return time. No choice of the five resonant edge strengths fixes every input while transferring the specified one perfectly.}
+
+\sub{Why retuning the five edges fails}
+Perfect transfer forces equal endpoint coupling magnitudes $a>0$, since the expectation of the square of the fixed generator is invariant. Prepare a different string with just the first outward edge active and its next step blocked. For example $11000$ gives an isolated two-state path. Exact return requires $aT\in\pi\mathbb{Z}$.
+
+Now enable the backward last edge as well, blocking its continuation. Input $11001$ does this. The initial state is the middle of a three-state path, coupled to a normalized leaf combination with strength $\sqrt2 a$. Exact return requires $\sqrt2 aT\in\pi\mathbb{Z}$. The two requirements are incompatible at positive time.
+
+\src{The obstruction concerns this five-edge, zero-detuning Hamiltonian. It says nothing against all other static designs.}
+
+\newpage
+\hd{08 \quad THE GENERAL CONSTRUCTION}{A finite helper that comes back}
+\boxnote{Let $U$ be any unitary on $L\ge1$ finite sites commuting with the sum of their bare energies. There is a fixed Hamiltonian with only helper terms and helper-to-one-site terms, each conserving bare energy, that applies $U$ and returns a pure helper exactly at time $2\pi$. If the data dimension is $D$, helper dimension $(2L+1)D$ suffices.}
+
+The helper is counted as one site with arbitrary internal structure. Its memory is a replica of the data sites, initially in a fixed product of ground states. Its timer has $n=2L+1$ degenerate positions and starts at zero. Give replica and original the same bare energies. Each swap $S_j$ of one data site with its replica commutes with total bare energy.
+
+\sub{One common entrance, different returns}
+Write $U=\sum_\alpha e^{-2\pi\ii\alpha}P_\alpha$ with $0\le\alpha<1$. Page 9 builds real symmetric tridiagonal matrices $J_\alpha$ with identical first $L$ diagonal entries and first $L$ off-diagonal links, satisfying
+\[
+ e^{-2\pi\ii J_\alpha}\ket0=e^{-2\pi\ii\alpha}\ket0 .
+\]
+Use their common entrance on timer positions $0$ through $L-1$. On link $j-1\leftrightarrow j$ for $1\le j\le L$, multiply the common hopping coefficient by $S_j$. From position $L$ onward use the remaining principal submatrix of $J_\alpha$ controlled by $P_\alpha$ on the replica. This entire tail acts inside the helper. It conserves energy since the spectral projections commute with the replica energy.
+
+\sub{Proof on every input}
+For data $\psi$ in the range of $P_\alpha$, attach to timer label $j$ the state after the first $\min(j,L)$ swaps. These labelled vectors form an invariant path with matrix $J_\alpha$. After $L$ swaps the replica holds $\psi$. The return phase therefore applies to the original data at label zero. Linearity proves exact return even for entangled inputs. To include free evolution in the target, compile $e^{2\pi\ii H_{\rm data}}U$ instead, ignoring a common helper phase.
+
+\newpage
+\hd{09 \quad THE TIMING LEMMA}{Different phases with identical first links}
+Let $B_n$ be the density of a sum of $n$ independent uniform variables on $[0,1]$. Take $B_1$ half-open. With $n=2L+1$, put weight $B_n(m+\alpha)$ at $m+\alpha$ for integer $m$. There are $n$ positive weights for $0<\alpha<1$ and $n-1$ for $\alpha=0$.
+
+\sub{The common moments}
+For $0\le k<n$, let $M_{n,k}(\alpha)$ sum $x^k B_n(x)$ on the shifted lattice. These functions are constant. For $n=1$ the sum of weights is one. Induct on $n$, then on $k$. Between integer shifts the derivative is
+\[
+ k M_{n,k-1}+\sum_{x\in\mathbb Z+\alpha}
+        \bigl[x^k-(x+1)^k\bigr] B_{n-1}(x).
+\]
+Omit the first term at zero degree. This identity follows by differentiating the convolution with the uniform density. The bracket has degree at most $k-1$. Both terms are constant by induction. Continuity and periodicity force the derivative to vanish. Integrating a full shift gives the continuous moment, in particular unit mass. This proves agreement through degree $2L$.
+
+\sub{The path matrix}
+Orthonormalize $1,x,x^2,\ldots$ with positive leading coefficients in this discrete measure. Multiplication by $x$ is symmetric and tridiagonal, since it raises degree by one. Its diagonal through index $L-1$ and links ending through index $L$ require moments of degree at most $2L$. There are at least $L+1$ distinct nodes. Pad a missing final site with an uncoupled zero.
+
+The constant polynomial is the initial timer vector. Every occupied eigenvalue has the form $m+\alpha$, so the whole occupied part revives with phase $e^{-2\pi\ii\alpha}$. This proves the timing lemma without a limiting clock or a switch.
+
+\src{For the gate-labelled path method see \href{https://arxiv.org/abs/1712.07395}{The Feynman-Kitaev computer's clock}. The explicit shifted measures above give the common entrance and phase-dependent revival used here. No priority claim is made.}
+\newpage
+\hd{10 \quad THE PRICE OF IMPLEMENTATION}{Time, bandwidth and what stays hidden}
+\sub{A speed limit for a perfect transfer}
+Consider a time-independent Hermitian generator $H$ of spectral width $W$ that transfers one product basis vector $u$ into a distinct vector $v$ at time $T$, up to phase. If $\langle v|H^j|u\rangle=0$ for all $0\le j<r$, then
+\[
+                       WT\ \ge\ \pi r .
+\]
+Indeed the positive spectral weights $p_\lambda$ of $u$ obey $\sum_\lambda p_\lambda \lambda^j e^{\ii T\lambda}=0$ to those orders by perfect transfer. If $WT<r\pi$, choose a phase so that $\cos(T\lambda+\theta)$ has at most $r-1$ zeros on the spectral interval and none on the finite support. A degree $\le r-1$ polynomial with a factor at each such zero makes the product strictly positive there, after a possible sign change. Taking real parts of the moment equations contradicts positivity.
+
+With only helper-to-one-bit terms, five changed bits require $r\ge5$ in the sense that all powers below five vanish. The path on page 7 has width five on its invariant subspace and reaches the limit there. A return of the helper on every other input is an additional demand.
+
+\sub{What does universality cost?}
+For four three-bit clocks and an eight-state answer site, $L=13$ and $D=32768$. The general construction offers a helper dimension of $884736$ and timer spectral width at most 27 in the chosen units, for the interaction generator. Neither figure is asserted minimal. The timer measures have support in $[0,27]$ and the swap labels can be removed by a unitary change of basis conditioned on position.
+
+The replica stores all the data transiently. Arbitrary many-mode projectors occur inside one helper. Counting that helper as a single site hides their complexity. The return occurs at one specified time and its multiples, with successive powers of the operation. Page 11 bounds the cost of a timing error.
+
+\boxnote{A finite device can implement a chosen operation in this model. The result leaves the choice of operation, energy gaps and elementary sites undetermined.}
+
+\newpage
+\hd{11 \quad READING A FINITE CLOCK}{How accurately must the return be timed?}
+The exact revival in the general construction is at $T=2\pi$. Let the actual reading be at $T+\delta$. In the interaction picture, trace out the helper. For any input, including a reference kept outside, the trace distance to the intended data output satisfies
+\[
+                 D_{\rm data}\le\min(1,n\delta^2/12).
+\]
+This is a data bound. The helper itself can differ at first order. The clock test on the next page has fixed bare energy and a degenerate pointer, so free rotation contributes only a common phase.
+
+\sub{Proof}
+Write $P$ for the initialized helper projector times identity on the rest. Subtract the scalar $n/2$ from the interaction generator to get $K$. From the first two moments on page 9, $PKP=0$ and $PK^2P=b^2P$ with $b^2=n/12$. These moments are the mean and variance of the sum of $n$ unit uniforms. At the intended time the state is back in $P$.
+
+The escaped mass is at most $b^2\delta^2$ by the spectral inequality $|e^{-\ii x}-1|\le|x|$. For the retained amplitude $A=P e^{-\ii K\delta}P$,
+\[
+  \|A-P\|\le b^2\delta^2/2.
+\]
+Indeed the first derivative vanishes, and the second derivative has norm at most $\|KP\|^2=b^2$ by commuting $K$ through its exponential. The trace norm cost on the retained density is at most $2\|A-P\|$ since $A$ is a contraction. Cross terms vanish on tracing out the helper. Add the escaped mass and divide by two.
+
+\boxnote{With 13 data sites the protected score stays above $1/2$ whenever $\delta^2<2/21$, in the ideal model with timing error alone. At $|\delta|=0.30$ the certified lower bound is $1433/2800$, about $0.5118$. This leaves little room for other errors.}
+
+\src{The inequality also holds after averaging, with mean squared timing error in place of $\delta^2$. The allowed root mean square error is about 4.9\% of a period. The estimate is sufficient. The optimal timing tolerance is unknown.}
+
+\newpage
+\hd{12 \quad REPRODUCTION}{One measurement that can decide}
+Use only the eight rows at energy 31. Choose $d$ uniformly. Prepare the rows in the proportions on page 3 and the two occupied pointer slots independently. On each trial score one exactly when the pointer guesses $d$ and a separate verification measurement projects the clocks onto $P_d^*$. Keep every trial in the denominator. The restricted ceiling is $1/2$. The unrestricted target is $5/7$. Blinding ends only after the reader has finished.
+
+\sub{What if the restriction is slightly broken?}
+On the energy-31 subspace only $N=1,3$ occur. For the no-helper model write $U=D+F$ with diagonal and off-diagonal blocks in $N$. Measure $N$ before and after in a separate intervention. Its probability of change $\eta$ equals the mean squared Hilbert--Schmidt norm of $F\sqrt{\sigma_d}$ for the input including the pointer. This follows since $F^\dagger F$ is block diagonal. The diagonal contraction obeys the bound on page 4. The triangle inequality for the stacked, success-filtered amplitudes gives
+\[
+   \sqrt q\le 1/\sqrt R+\sqrt{\eta}.
+\]
+Consequently $q=5/7$ demands $\eta\ge(\sqrt{5/7}-\sqrt{1/2})^2>0.019$ at rank two. Mean joint preparation trace error and effect operator-norm error add to the probability ceiling. Account for sampling uncertainty separately. A violation tests the specified restrictions, including the absence of hidden resources.
+
+\sub{Audit boundary}
+\texttt{Exchange.lean} checks 15 statements about the integer relations, helper-gap uniqueness, scalar probability bounds and comparisons. The support, graph control, path construction, moment lemma and speed inequality are written proofs. \texttt{counts.py} and \texttt{helper.py} check finite classifications. \texttt{meter.py} checks both measurement controls. \texttt{static.py} retains the failed reset. \texttt{timer.py} checks exact moments through degree 26 and dense examples up to dimension 448.
+
+\src{See the accompanying source, saved results and replay guide. The physical availability of the required controls is untested. No human or hardware observations enter these probabilities.}
+\end{document}

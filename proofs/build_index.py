@@ -59,6 +59,8 @@ LIBS = [
      "R21. Seven local proofs about sign cancellation and phase reversal. The physical reduction to the configuration graph is a written argument."),
     ("internalclock", "A record without an outside clock", "papers/memory-2026-12-23/Inside-Absorption", "",
      "R22. Forty-one new local proofs of conditional statements on clocks, memory and finite prediction. Identical R20 dependencies retain their original entries. Physical realization and spectral reconstruction are written arguments."),
+    ("motion", "Can two local clocks share one law?", "papers/motion-2026-12-23", "",
+     "R37–R40. Local proofs about readers, privacy and shared motion. Exact R33 source copies retain their original entries. Physical and channel reductions are written arguments."),
     ("renewal", "What must a reader give back?", "papers/renewal-2026-12-23", "",
      "R23–R36. Locally checked statements on repeated contact, the supply of memory, clocks and constrained readout. Reused files appear at their first occurrence. The full quantum reductions and proposed trials are separate."),
     ("window", "Can a memory tell what wrote it?", "papers/window-2026-12-22", "",
@@ -245,16 +247,18 @@ def build():
     # Standalone kits bundle earlier dependencies. Compare exact bytes, keeping the
     # pre-existing public links first and then the earliest study in reading order.
     renewal = "papers/renewal-2026-12-23/"
-    paths = [p for p in discovered if not p.startswith(renewal)]
+    editions = (renewal, "papers/motion-2026-12-23/")
+    paths = [p for p in discovered if not p.startswith(editions)]
     prior = {hashlib.sha256((ROOT/p).read_bytes()).digest():p for p in paths}
-    order = {r["folder"]:i for i,r in enumerate(json.loads((ROOT/renewal/"order.json").read_text(encoding="utf8")))}
-    for p in sorted((p for p in discovered if p.startswith(renewal)), key=lambda p:order[p[len(renewal):].split("/")[0]]):
-        digest = hashlib.sha256((ROOT/p).read_bytes()).digest()
-        if digest in prior:
-            need((ROOT/p).read_bytes() == (ROOT/prior[digest]).read_bytes(), "Reused source differs: "+p)
-        else:
-            paths.append(p)
-            prior[digest] = p
+    for prefix in editions:
+        order = {r["folder"]:i for i,r in enumerate(json.loads((ROOT/prefix/"order.json").read_text(encoding="utf8")))}
+        for p in sorted((p for p in discovered if p.startswith(prefix)), key=lambda p:order[p[len(prefix):].split("/")[0]]):
+            digest = hashlib.sha256((ROOT/p).read_bytes()).digest()
+            if digest in prior:
+                need((ROOT/p).read_bytes() == (ROOT/prior[digest]).read_bytes(), "Reused source differs: "+p)
+            else:
+                paths.append(p)
+                prior[digest] = p
     for path in paths:
         options = [l for l in LIBRARIES if path.startswith(l["root"]+"/")]
         need(len(options)==1, "Assign the new source to exactly one library in LIBS: "+path)
@@ -271,7 +275,7 @@ def build():
                     need(printed==names and len(names)>0 and log.read_text(encoding="ascii").splitlines()==
                          ["'"+name+"'"+(" does not depend on any axioms" if ident=="window" and name=="ExchangeCut.reverse" else " depends on axioms: [propext]" if ident=="contact" and name in {"ThreeBits.attained","ThreeBits.transverse"} else " depends on axioms: [propext, Classical.choice, Quot.sound]") for name in names],
                          "Interaction test log differs: "+path)
-                if ident == "renewal":
+                if ident in {"renewal", "motion"}:
                     names=[r["name"] for r in rows if r["kind"]=="theorem"]
                     log=(ROOT/path).with_name(Path(path).stem+"-log.txt").read_text(encoding="ascii").splitlines()
                     need(printed==names and len(names)==len(log)>0, "Axiom reports missing: "+path)
@@ -354,7 +358,7 @@ def landing(d):
         f"**{len(d['files'])} source files · {len(rows)-private:,} public theorems and lemmas · {private} private helpers**","",
         "Find a precise statement, see which programme claims cite it, and identify the workflow that checks it. "
         "Every declaration link opens its first line. Read the premises in the source before using the result.","",
-        "[R23–R36 · What must a reader give back?](../papers/renewal-2026-12-23/README.md) · [New proof directory](renewal.md) · "
+        "[R37–R40 · Shared motion](../papers/motion-2026-12-23/README.md) · [89 new statements](motion.md) · [R23–R36 · What must a reader give back?](../papers/renewal-2026-12-23/README.md) · [New proof directory](renewal.md) · "
         "[R16–R22 · Memory, clocks and contact](../papers/memory-2026-12-23/README.md) · [22 December supplement · Lean sources](../papers/records-2026-12-22/PROOFS.md) · [Search the supplement](https://thantiklermcirony.github.io/bounded-observer/records.html#find) · "
         "[Verification receipts](receipts.md) · [Claims and their theorems](claims.md) · [Machine-readable directory](index.json) · "
         "[Separate guide to 951 boundary and memory declarations](../papers/inside-2026-12-20/PROOFS.md) · [Supplementary model statements](../papers/records-2026-12-20/PROOFS.md) · [Link echo model](echo/README.md) · [IDA models](ida/README.md) · [Corrections](../papers/from-inside-2026-12-17/CORRECTIONS.md)","",
@@ -394,6 +398,8 @@ def landing(d):
             job = "[Local replay](../papers/memory-2026-12-23/Memory-Timers/README.md)"
         if ident == "phase":
             job = "[Local replay](../papers/memory-2026-12-23/Inside-Phase/README.md)"
+        if ident == "motion":
+            job = "[Local replay](../papers/motion-2026-12-23/README.md#what-has-been-checked)"
         if ident == "renewal":
             job = "[Local replay](../papers/renewal-2026-12-23/README.md#what-has-been-checked)"
         if ident == "internalclock":
@@ -462,6 +468,8 @@ def page(d,lib):
         top.extend(["[Study and replay](../papers/memory-2026-12-23/Memory-Timers/README.md) · [Calculations](../papers/memory-2026-12-23/Memory-Timers/population.txt)",""])
     if lib["id"]=="phase":
         top.extend(["[Derivation and replay](../papers/memory-2026-12-23/Inside-Phase/README.md) · [Results](../papers/memory-2026-12-23/Inside-Phase/phase.txt)",""])
+    if lib["id"]=="motion":
+        top.extend(["[Four studies and reproduction](../papers/motion-2026-12-23/README.md) · [What Lean checks](../papers/motion-2026-12-23/Inside-SharedMotion/Checks.md) · [Interactive comparisons](https://thantiklermcirony.github.io/bounded-observer/records.html#motion)",""])
     if lib["id"]=="renewal":
         top.extend(["[14 studies and reproduction](../papers/renewal-2026-12-23/README.md) · [Scope of the meter result](../papers/renewal-2026-12-23/Inside-Meter/Checks.md) · [Interactive comparisons](https://thantiklermcirony.github.io/bounded-observer/records.html#renewal)",""])
     if lib["id"]=="internalclock":

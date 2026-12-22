@@ -13,11 +13,14 @@ READ=d.PAGE_OF+F+'read/'
 NEW='papers/renewal-2026-12-23/'
 STUDIES=json.loads((d.ROOT/NEW/'order.json').read_text(encoding='utf8'))
 
-def new_studies():
+MOTION='papers/motion-2026-12-23/'
+MOTIONS=json.loads((d.ROOT/MOTION/'order.json').read_text(encoding='utf8'))
+
+def new_studies(studies=STUDIES,root=NEW):
     rows=[]
-    for study in STUDIES:
+    for study in studies:
         folder,code=study['folder'],study['code']
-        url=d.PAGE_OF+NEW+folder+'/'
+        url=d.PAGE_OF+root+folder+'/'
         targets=[(url+'TwoContacts.lean','Lean'),(url+'results.txt','Numbers')] if code=='R23' else [(url+'Checks.md','Checks')]
         if study['pdf']:
             base='records/'+folder+'/'
@@ -33,7 +36,7 @@ def load():
 
 def portal(shell):
     data=load()
-    for prefix,folder in [('Witness','witness-2026-12-22'),('Window','window-2026-12-22')]+[(n,'memory-2026-12-23/'+n) for n in ('Inside-Protocol','Inside-Pace','Inside-Store','Memory-Timers','Inside-Delay','Inside-Phase','Inside-Absorption')]+[(s['folder'],'renewal-2026-12-23/'+s['folder']) for s in STUDIES]:
+    for prefix,folder in [('Witness','witness-2026-12-22'),('Window','window-2026-12-22')]+[(n,'memory-2026-12-23/'+n) for n in ('Inside-Protocol','Inside-Pace','Inside-Store','Memory-Timers','Inside-Delay','Inside-Phase','Inside-Absorption')]+[(s['folder'],'renewal-2026-12-23/'+s['folder']) for s in STUDIES]+[(s['folder'],'motion-2026-12-23/'+s['folder']) for s in MOTIONS]:
         fresh=d.ROOT/'papers'/folder
         for file in sorted(fresh.iterdir(),key=lambda p:p.name):
             if not file.is_file() or file.name.startswith('.'):continue
@@ -81,7 +84,17 @@ def portal(shell):
 <div id="collection"><div class="opener"><p class="over">Daniel John Murray &nbsp; / &nbsp; Research in progress &nbsp; / &nbsp; 23 December 2026</p>
 <h1>What can a record reveal?</h1>
 <p class="lead22">A clock has to be made of something. So does the memory that counts its turns. Can the same mathematical law describe what is measured, the device that measures it and the information that survives?</p></div>
-<div class="rail22"><a href="#renewal">R23–R36 · What must a reader give back?</a><a href="#hand">R21–R22 · Can we trust the clock?</a><a href="#contact">R19–R20 · What survives mixing?</a><a href="#memory">R16–R18 · The memory test</a><a href="#R">R01–R13</a><a href="#witness">R14 · One bit</a><a href="#window">R15 · One third</a><a href="#C">52 chapters</a><a href="#S">Companions</a><a href="#find">Search proofs and files</a><a href="papers.html">Earlier editions</a></div>
+<div class="rail22"><a href="#motion">R37–R40 · Shared motion</a><a href="#renewal">R23–R36 · What must a reader give back?</a><a href="#hand">R21–R22 · Can we trust the clock?</a><a href="#contact">R19–R20 · What survives mixing?</a><a href="#memory">R16–R18 · The memory test</a><a href="#R">R01–R13</a><a href="#witness">R14 · One bit</a><a href="#window">R15 · One third</a><a href="#C">52 chapters</a><a href="#S">Companions</a><a href="#find">Search proofs and files</a><a href="papers.html">Earlier editions</a></div>
+<section id="motion" style="scroll-margin-top:4rem">
+<div class="featured22"><div><h2>Can two local clocks share one law?</h2>
+<p>Three qubits form two overlapping pairs. A referee secretly picks a pair. Two devices can finish perfectly yet differ at halfway by one pass in eight. The difference depends on which interactions we allow.</p>
+<div class="rail22"><a href="records/Inside-SharedMotion/index.html">Move the inspection time</a><a href="records/Inside-SharedMotion/Shared-motion.pdf">Read R40</a><a href="@MOTION@README.md">Replay four studies</a></div></div>
+<div class="bars22"><b>Best halfway score at three-to-one odds</b><p>25/32 with all three sites</p><p>21/32 with pairwise terms</p><small>One fixed closed Hamiltonian and a perfect final operation. A fast pairwise model defeats the inference from an approximate finish alone.</small></div></div>
+<h2>From a working reader to shared motion</h2>
+<p class="lead22">R37–R40 · Follow what a reader can hide, which motion a record can select and what happens when two clocks share a part.</p>
+<div class="rail22"><a href="@MOTIONPROOF@">89 new Lean statements</a><a href="@MOTION@Inside-SharedMotion/Checks.md">Proof coverage</a></div>
+@MOTIONROWS@
+</section>
 <section id="renewal" style="scroll-margin-top:4rem">
 <div class="featured22"><div><h2>Which clock wins?</h2>
 <p>Two clock designs. Eight possible offsets. Guess the right offset and leave the clocks ready for another observer. The winner changes twice when we change the memory available to the reader.</p>
@@ -205,14 +218,16 @@ def portal(shell):
     const hit=n&&q&&(n.find(r=>clean(r[1])===q)||n.find(r=>clean(r[1]).split(' ').at(-1)===last)||n.find(r=>clean(r[1]).includes(last)));
     const a=document.createElement('a');
     const next=['Inside-Protocol/','Inside-Pace/','Inside-Store/','Memory-Timers/','Inside-Delay/','Inside-Phase/','Inside-Absorption/'].some(folder=>p.startsWith(folder));
+    const motion=@MOTIONFOLDERS@.includes(p.split('/')[0]);
     const renewal=@FOLDERS@.includes(p.split('/')[0]);
-    a.href=renewal?(['Interactive','PDF'].includes(k)?'records/'+p:'@NEW@'+p+(hit?'#L'+hit[0]:'')):next?(['Interactive','PDF'].includes(k)?'records/'+p:'@MEM@'+p+(hit?'#L'+hit[0]:'')):p.startsWith('Window/')?(['Interactive','PDF'].includes(k)?'records/'+p:'@WIN@'+p.slice(7)+(hit?'#L'+hit[0]:'')):p.startsWith('Witness/')?'@WIT@'+p.slice(8)+(hit?'#L'+hit[0]:''):(['Interactive','PDF'].includes(k)?'records/':k==='Writing'?'@READ@':'@SRC@')+p+(hit?'#L'+hit[0]:'');
+    a.href=motion?(['Interactive','PDF'].includes(k)?'records/'+p:'@MOTION@'+p+(hit?'#L'+hit[0]:'')):renewal?(['Interactive','PDF'].includes(k)?'records/'+p:'@NEW@'+p+(hit?'#L'+hit[0]:'')):next?(['Interactive','PDF'].includes(k)?'records/'+p:'@MEM@'+p+(hit?'#L'+hit[0]:'')):p.startsWith('Window/')?(['Interactive','PDF'].includes(k)?'records/'+p:'@WIN@'+p.slice(7)+(hit?'#L'+hit[0]:'')):p.startsWith('Witness/')?'@WIT@'+p.slice(8)+(hit?'#L'+hit[0]:''):(['Interactive','PDF'].includes(k)?'records/':k==='Writing'?'@READ@':'@SRC@')+p+(hit?'#L'+hit[0]:'');
     a.textContent=p+(hit?' · '+hit[1]+' · line '+hit[0]:k==='Writing'?' · '+t:'');out.append(a)
    }
  }
  input.oninput=search;type.onchange=search;search()
 })()
 </script>'''
+    body=body.replace('@MOTIONROWS@',new_studies(MOTIONS,MOTION)).replace('@MOTION@',d.PAGE_OF+MOTION).replace('@MOTIONPROOF@',d.PAGE_OF+'proofs/motion.md').replace('@MOTIONFOLDERS@',json.dumps([r['folder'] for r in MOTIONS]))
     body=body.replace('@STUDIES@',new_studies()).replace('@NEW@',d.PAGE_OF+NEW).replace('@INDEX@',d.PAGE_OF+'proofs/renewal.md').replace('@FOLDERS@',json.dumps([r['folder'] for r in STUDIES]))
     body=body.replace('@MEM@',d.PAGE_OF+'papers/memory-2026-12-23/').replace('@WIN@',d.PAGE_OF+'papers/window-2026-12-22/').replace('@WIT@',d.PAGE_OF+'papers/witness-2026-12-22/').replace('@SRC@',SOURCE).replace('@READ@',READ).replace('@ROOT@',d.PAGE_OF+F).replace('@INTERNAL@',d.PAGE_OF+'papers/internal-record-2026-12-21/README.md')
     return shell('records','What can a record reveal?', 'Search the Bounded Observer working papers, Lean proofs, calculations and interactive studies on quantum clocks, gravity, cosmology and memory.',body)
@@ -265,11 +280,11 @@ def copies():
             html=html.replace('records.html#memory','records.html#contact')
         yield name,d.put(html,name).rstrip()+'\n'
 
-    for study in STUDIES:
+    for study in STUDIES+MOTIONS:
         if not study['pdf']:
             continue
         folder=study['folder']
-        rel=NEW+folder+'/'
+        rel=(MOTION if study in MOTIONS else NEW)+folder+'/'
         name='records/'+folder+'/index.html'
         html=(d.ROOT/rel/'index.html').read_text(encoding='utf8')
         html=re.sub(r'href="([\w.-]+\.(?:lean|txt|md|py|tex|json)(?:#[\w-]+)?)"',lambda m:'href="'+d.PAGE_OF+rel+m[1]+'"',html)

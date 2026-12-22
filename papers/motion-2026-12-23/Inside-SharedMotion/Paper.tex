@@ -1,0 +1,224 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=24mm,bottom=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,xcolor,graphicx}
+\usepackage[colorlinks=true,urlcolor=sea]{hyperref}
+\definecolor{ink}{HTML}{132F43}
+\definecolor{sea}{HTML}{006C64}
+\definecolor{rust}{HTML}{AA431A}
+\definecolor{pale}{HTML}{EBF5F1}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\sffamily\bfseries\color{sea}\large #1}\par\nobreak}
+\newcommand{\hd}[2]{{\sffamily\bfseries\color{sea}\small #1}\par\vspace{2pt}{\sffamily\bfseries\fontsize{22}{25}\selectfont #2}\par\vspace{5pt}}
+\newcommand{\boxnote}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-20pt\relax}{\sffamily #1}}\endgroup\par\smallskip}
+\newcommand{\src}[1]{\par\smallskip{\sffamily\small\color{sea}#1}\par}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\pagestyle{empty}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\id}{\mathbb{1}}
+\newcommand{\blank}{\ket{B}\bra{B}}
+\newcommand{\mc}{\mathcal{C}}
+\newcommand{\unit}{\mathrm i}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\Var}{\operatorname{Var}}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\avg}[1]{\left\langle #1\right\rangle}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Gam}{\gamma}
+\newcommand{\ans}{P_{\rm ok}}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\dimn}{\operatorname{dim}}
+\newcommand{\err}{\varepsilon}
+\newcommand{\bb}{\overline}
+\newcommand{\td}{\widetilde}
+\newcommand{\one}{\mathbf 1}
+\begin{document}
+\color{ink}\raggedbottom\fontsize{12.0}{15.8}\selectfont\setlength{\emergencystretch}{2em}
+
+\hd{01 \quad R40 \quad / \quad SHARED MOTION}{Can two local clocks share one law?}
+{\sffamily\large A sharp dynamical limit for overlapping quantum records}
+
+Daniel John Murray \quad $\cdot$ \quad 23 December 2026 \quad $\cdot$ \quad Research in progress
+
+Imagine that two clocks share a working part. A referee secretly chooses which clock to inspect. One fixed motion can make either clock show the right final time. How well can that same motion do halfway through the run?
+
+For three qubits with specified preparations, an exact final gate and no other evolving system, the best time-independent generator gets $25/32$ at halfway. With only one-site and two-site terms the ceiling drops to $21/32$. The difference is exactly one successful trial in eight. Both limits are attained, including by motions that never do worse at any other time. We also solve for the best time average, including every equally spaced grid.
+
+\vspace{87mm}
+
+\boxnote{The exact endpoint matters. An explicit family of fast pairwise generators approaches the higher score at the scheduled stops while making the final error arbitrarily small. Page 7 supplies a sufficient calibration for a robust comparison.}
+
+\src{Scope \quad / \quad This test uses ordinary quantum mechanics. The numbers distinguish models of control inside it. No apparatus was run and no principle here selects the laws of nature.}
+
+\newpage
+\hd{02 \quad EXPERIMENT}{What the referee measures}
+Let $x,y,z\in\{+1,-1\}$ label the sign basis of $X,Y,Z$. Let $P=Z_XZ_YZ_Z$ be the diagonal parity operator, with eigenvalue $\sigma=xyz$. Put $p_+=p$, $p_-=q=1-p$, $1/2\le p<1$, and $\theta=\pi t/2$ for $0\le t\le1$.
+
+\sub{A private, fair choice}
+For L the referee prepares $XY$ and an untouched reference in
+\[
+ \sum_{x,y}\sqrt{p_{xy}/2}\ket{xy}\ket{xy}.
+\]
+Here the subscript is the product of signs. The remaining qubit $Z$ is independently maximally mixed. For R use $YZ$ and a reference with $X$ independently maximally mixed. Apply the same three-qubit operation, with no additional information about the choice. The referee projects the chosen pair and its reference onto the prepared vector with each amplitude multiplied by $e^{\ii\theta xy}$ or $e^{\ii\theta yz}$ respectively. Ignore the idle output. Write $Q(t)$ for the mean pass probability.
+
+\sub{One law through the run}
+The present model uses a closed motion $U(t)=e^{2\pi\ii tF}$ for one fixed Hermitian $F$. A conventional energy Hamiltonian is $-2\pi\hbar F/T$ for duration $T$. Assume $Q(1)=1$. This implies $U(1)=\ii P$ up to global phase. Indeed the left projection has unit probability for each pure idle input. The matching output must factor across the pure record and idle output. Comparing all nonzero reference coefficients forces $U(1)=\ii Z_XZ_Y\otimes V_Z$. Similarly $U(1)=W_X\otimes\ii Z_YZ_Z$. Their intersection gives the asserted scalar freedom. Remove it by shifting $F$ by a scalar.
+
+The broader R39 test allows a fresh channel at each time. Its optimum is $((1+m)/2)^2$ with $m^2=p^2+q^2+2pq|\cos(\pi t)|$. We use that only for comparison. Our dynamical bounds below are independent of its derivation.
+
+\src{For background see \href{https://arxiv.org/abs/2102.10926}{Hsieh, Lostaglio and Ac\'in, Quantum Channel Marginal Problem}. This test fixes particular idle inputs and reference projections.}
+
+\newpage
+\hd{03 \quad REDUCTION}{From one Hamiltonian to eight integers}
+Since $F$ commutes with its exponential, it preserves both parity sectors. Its eigenvalues on sector $\sigma$ are $\sigma/4+j$ with integer $j$. The typical left row for fixed idle sign $z$ has amplitude
+\[
+ A_z=\sum_{x,y}\frac{p_{xy}}{2} e^{-\ii\theta xy} U_{xyz,xyz}(t).
+\]
+An idle flip alone changes parity and has zero amplitude. Define $B_x$ similarly for R. The score is the average of the four squared magnitudes.
+
+Within each sector, the diagonal entries of $U(t)$ are weighted averages of the eigenphases with weights equal to squared eigenvector components. This weight matrix has unit row and column sums. It is a convex combination of permutations. One direct proof picks a positive perfect matching (any set of rows has at least as many neighbouring columns by mass balance), subtracts the least weight on that matching, and repeats after rescaling the remainder. Each iteration removes a positive entry.
+
+By convexity of the squared magnitudes we may bound the score, or any average, by considering diagonal assignments of the eigenvalues. The same convex weights apply at every time. If $F$ has terms on at most two sites then $\Tr(PF)=0$, since each term omits at least one traceless sign. This trace is conserved by the within-sector permutations. Conversely a diagonal assignment with $\Tr(PF)=0$ has zero degree-three sign coefficient and needs terms on at most two sites. Thus this relaxation is sharp.
+
+\sub{The four rows}
+List words in order $+++ ,++-,+-+,+--,-++,-+-,--+,---$ and denote their integer lifts by $a,b,c,d,e,f,g,h$. Removing a common phase per row, the residual frequencies are
+\[
+\begin{array}{c|cc|cc}
+ &p/2&p/2&q/2&q/2\\ \hline
+ L+&a&g&c&e\\
+ R-&e-1&h-1&f&g\\
+ R+&a&d&c&b\\
+ L-&b-1&h-1&f&d
+\end{array}
+\]
+For pairwise terms the constraint is $a+d+f+g-b-c-e-h=-2$. Off-diagonal, noncommuting pair terms have already been allowed.
+
+\newpage
+\hd{04 \quad THE SHARP LIMIT}{Averages over any uniform grid}
+Average $Q$ over $[0,1]$ or over $k/N$, $k=0,\ldots,N-1$, $N\ge2$. For the interval use integer labels. For the grid reduce labels modulo $N$. In either case orthogonality gives the sum of squared masses of equal labels within a row. For labels $i,j$ write $[i\ne j]$ for a mismatch. A row $(a,b,c,d)$ contributes the cost
+\[
+ p^2[a\ne b]+q^2[c\ne d]+pq\sum_{u\in(a,b),\,v\in(c,d)}[u\ne v]
+\]
+with multiplicities. The mean score equals one minus the total cost divided by eight. Define
+\[
+ A=p^2+2pq,\quad B=q^2+2pq,\quad
+ C=4pq+q^2[1\ne -1].
+\]
+Only the two-point grid makes the last indicator zero.
+
+\sub{Theorem}
+The largest mean score for a fixed generator with a perfect endpoint is
+\[
+ 1-\frac{2B}{8}\quad\text{in general},\qquad
+ 1-\frac{\min\{A+B,2C\}}{8}\quad\text{for pairwise terms}.
+\]
+A row with different heavy labels costs at least $A$, since each light label differs from at least one heavy one. Any other nonconstant row costs at least $B$. A single light mismatch costs $B$ and two displaced lights cost at least $4pq\ge B$. In the first two rows at least one is nonconstant, since otherwise $g=e=e-1$. The last two rows likewise conflict. This gives $2B$, or $A+B$ if any heavy labels split.
+
+\sub{The remaining case for pairwise terms}
+Suppose heavy labels agree within each row. Then $g=d=a$ and $e=h=b$. The first two rows repeat. If both are nonconstant the total costs at least $4B\ge2C$. If the first is constant, $c=b=a$ and the trace equation gives $f=a-2$. The second has light labels one step on either side of its heavy label. Its cost is $C$. If the second is constant then $f=a=b-1$, $c=b-2$, and the first costs $C$. These arguments hold also modulo $N$.
+
+\newpage
+\hd{05 \quad CONSTRUCTIONS}{The same gate at the finish}
+Take diagonal $F_i=\sigma_i/4+j_i$. Each row below gives one list of lifts, its cost on page 4, and the entire performance curve.
+\[
+\begin{array}{lcl}
+ (0,0,0,0,0,-1,0,0)&2B&1-(B/2)\sin^2(\pi t)\\
+ (0,0,0,-1,0,-1,0,0)&A+B&1-((A+B)/4)\sin^2(\pi t)\\
+ (0,1,-1,0,1,0,0,1)&2C&[1+(p+q\cos(2\pi t))^2]/2
+\end{array}
+\]
+Substituting in the four rows of page 3 gives these curves directly. The last two lists obey the trace constraint over the integers. Each curve is smallest at halfway since $p\ge q$. The two-point average is $(1+Q(1/2))/2$, since the initial score is one. Thus the halfway optimum also solves the maximum possible worst-time score. The choice between the last two curves can depend on whether we want the best mean score or best worst-time score.
+
+\sub{For three-to-one odds}
+At $p=3/4$ the second list beats the third for both purposes. For comparison the shortest obvious choice $F=P/4$ has no extra turns.
+\[
+\begin{array}{lrr}
+ & Q(1/2)&\int_0^1 Q(t)\,dt\\\hline
+ F=P/4& .625000& .812500\\
+ \text{Best pairwise}& .656250& .828125\\
+ \text{Best unrestricted static}& .781250& .890625
+\end{array}
+\]
+Each of the last two averages is also optimal on every uniform grid. At this bias the two static optima at halfway are separated by $1/8$. The R39 single-stop channel ceiling is higher still, approximately .801535.
+
+\boxnote{The perfect endpoint gives every candidate the same complete final operation. The experiment can ask about interactions only by inspecting how the system gets there. The result does not identify a unique Hamiltonian.}
+
+\src{\texttt{Shared.lean} proves the weighted mismatch bounds and all three optimal costs for an arbitrary additive commutative group and nonzero unit step.}
+
+\newpage
+\hd{06 \quad COUNTEREXAMPLE}{An almost perfect finish can mislead}
+The jump between the two midpoint ceilings is exact. Does it persist under an arbitrarily small endpoint error without further physical information? No. Let $F_*$ be the first lift list on page 5. Its degree-three coefficient is $1/8$. Write $D=F_*-P/8$, which has only terms on at most two sites. For positive integer $N$, take
+\[
+ F_N=D+(2N-1/8)Z_X+\frac{\sqrt N}{2}\,X_X(Z_Y+Z_Z),
+\]
+where $X_X$ flips the first sign. Every term is pairwise or simpler.
+
+\sub{Direct calculation}
+Fix signs $y,z$ and write $D=d_0 I+d_1 Z_X$ in this block. The two eigenvalues of $F_N$ are
+\[
+ d_0\pm\sqrt{(2N+d_1-1/8)^2+N(y+z)^2/4}
+   =d_0\pm(2N+d_1+yz/8+O(N^{-1})).
+\]
+The eigenprojectors approach those of $Z_X$ with error $O(N^{-1/2})$. Thus on $0\le t\le1$ the unitary approaches $e^{4\pi\ii NtZ_X}e^{2\pi\ii tF_*}$ in operator norm. At any finite collection of rational stops choose $N$ divisible by their denominators. The rapid first factor is then the identity.
+
+\[
+\begin{array}{rcc}
+ N&1-|\Tr((\ii P)^\dagger U_N(1))/8|^2&Q_N(1/2)\\\hline
+ 10&.012279&.775189\\
+ 100&.001248&.780627\\
+ 1000&.000125&.781188\\
+ 10000&.0000125&.781244
+\end{array}
+\]
+This defeats any inference from a fixed positive endpoint tolerance and these scheduled stops alone. It does not approximate the entire continuous trajectory uniformly. The fast oscillation remains between stops.
+
+\src{Related context for effective interactions is \href{https://arxiv.org/abs/1105.0675}{Bravyi, DiVincenzo and Loss}. The construction above uses only two-by-two blocks and no extra site.}
+
+\newpage
+\hd{07 \quad ROBUST COMPARISON}{What a calibration can restore}
+Let $p=3/4$. Define
+\[
+ \delta^2=2-2|\Tr((\ii P)^\dagger U(1))/8|,\qquad
+ W=(\lambda_{\max}(F)-\lambda_{\min}(F))/2.
+\]
+For pairwise $F$, if $4\delta^2<1$ and $2\sqrt2\,\delta+8W\delta^2<1$, then
+\[
+ Q(1/2)\ \le\ \frac{21}{32}
+ +\left(\frac{3}{2(2+\sqrt2)}+\frac{21}{8}\right)\delta^2 .
+\]
+This sufficient bound uses the full endpoint process overlap and a separately justified width. It is not claimed optimal.
+
+\sub{Rounding the spectrum}
+Choose a global phase by shifting $F$ so the squared Frobenius distance between $U(1)$ and $\ii P$ equals $8\delta^2$. Write each eigenvalue as $f_k=\tau_k/4+j_k+r_k$ by choosing the closest sign $\tau_k$ and integer $j_k$, so $|r_k|\le1/4$. Write $B_{ik}$ for the squared overlap of word $i$ with eigenvector $k$. In the sum for the distance, a matched sign costs $4\sin^2(\pi r_k)$ and a mismatch costs $4\cos^2(\pi r_k)\ge2$. Hence the mismatched mass $M$ is at most $4\delta^2$. As $M<1$, the rounded signs have the correct integer multiplicities. Also $\sum_k|r_k|\le2\sqrt2\,\delta$ by the sine chord bound and Cauchy--Schwarz.
+
+Let $P'$ carry signs $\tau_k$ in the eigenbasis of $F$. As $\Tr(PF)=0$ and both sign traces vanish, subtract the spectral midpoint when estimating
+\[
+ |\Tr(P' F)|=\left|\sum_{ik}B_{ik}(\tau_k-\sigma_i)f_k\right|\le 2WM .
+\]
+The integer $\sum_k\tau_k(\tau_k/4+j_k)$ has magnitude at most $2WM+\sum_k|r_k|<1$. It vanishes. Thus every parity-matched permutation of the rounded energies obeys the pairwise trace constraint.
+
+\newpage
+\hd{08 \quad FINITE ERRORS}{The score after rounding}
+Decompose the full weight matrix $B$ into permutations as on page 3. The mass of permutations containing any mismatch is at most $M$, by counting mismatches. Use convexity on the four idle-preserving amplitudes. A mismatched permutation scores at most one. For a matched permutation the rounded midpoint residuals in each row are signs up to a common phase. Perturb their phases by $\pi r_k$ and put $v_k=e^{\pi\ii r_k}$. For normalized row weights $w_k$, the increase in squared magnitude is at most
+\[
+ \frac12\sum_{kl}w_kw_l|v_k-v_l|^2
+ \le\sum_k w_k |v_k-1|^2 .
+\]
+Indeed the pairwise expansion contains only signed real cosines. The mean weight on word $i$ is $(p_{xy}+p_{yz})/8\le3/16$. Also $|v_k-1|^2\le 4\sin^2(\pi r_k)/(2+\sqrt2)$. Summing gives an increase of at most $3\delta^2/(2(2+\sqrt2))$. The mismatched mass adds at most $(1-21/32)M$.
+
+\sub{Idle flips}
+They occupy disjoint matrix entries, all across parity. For $V=U(1/2)$ the sum of squares of the cross-parity entries is $\|[P,V]\|_F^2/4$. As $P'$ commutes with $V$, this is at most $\|P-P'\|_F^2=4M$. Each flip row including its averaging factor has squared coefficient norm $(p^2+q^2)/8=5/64$. Cauchy--Schwarz therefore adds at most $5M/16$. Combining the two mass terms and $M\le4\delta^2$ proves page 7.
+
+\boxnote{For example, with $W\le1$ and $\delta\le .1$ the sufficient bound is below .687. This concerns the specified closed three-qubit model. Hidden systems, changing controls and test-choice leakage require different bounds.}
+
+\src{Fourteen Lean statements cover the discrete optimization. The quantum reduction, perturbation estimates and implementation assumptions remain written mathematics. The reproducible scripts are independent of the R33 classification.}
+\end{document}

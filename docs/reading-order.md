@@ -1,5 +1,7 @@
 # How far can a bounded observer get?
 
+For the newest result start with [R40](../papers/motion-2026-12-23/Inside-SharedMotion/README.md). Use [R37–R40 in order](../papers/motion-2026-12-23/README.md) to understand how a reusable reader leads to a test of which motion can serve two clocks.
+
 Start with [R23–R36](../papers/renewal-2026-12-23/README.md) for the route from a reused contact to the clock ranking. [Try R36](../site/records/Inside-Meter/index.html). Then read R35 for what changes when the observer receives a new preparation. For the full derivation start with the original operational assumptions below.
 
 **23 December 2026 · [The memory is part of the experiment](../papers/memory-2026-12-23/README.md)**

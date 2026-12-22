@@ -1,0 +1,9 @@
+# Reproducing R40
+
+- [Paper](Shared-motion.pdf) · [LaTeX](Paper.tex) · [Typesetting script](build.py) · [Overview](README.md)
+- [Discrete optimization](Shared.lean) · [Kernel report](Shared-log.txt). Lean 4.37.0-rc2 with Mathlib 6ab08a033f29692d52a38863426c26b85ddbd89e. No proof placeholders or new axioms. The general additive-group lower bounds are Shared.unrestricted and Shared.localBound. Each row costs twice its average failure probability. The overall score is one minus the total cost divided by eight.
+- [Grid and fast-interaction checks](shared.py) · [Results](shared.txt). Enumerate grids of sizes two through five after removing the common shift. Test seven biases, then 50 biases on eight sample sets for the attaining constructions. Also compare 240 non-diagonal examples satisfying the trace condition. A trace constraint alone is weaker than a pairwise Hamiltonian, as required for the upper bound. The perturbative table is a numerical example of convergence.
+- [Finite-error check](calibration.py) · [Results](calibration.txt). Random perturbations using 36 one- and two-site Pauli terms. Failed calibration is counted separately. These simulations do not certify the analytical rounding argument.
+- [Verification](verify.py) uses Python 3.12 and NumPy. Run `python -B verify.py --portable` for hashes, inventory and compiler transcripts, `python -B verify.py` for numerical replay and `python -B verify.py --lean` to recompile with Lean and its library paths configured. Very small floating differences may depend on the platform. Use `python -B build.py` with pdfLaTeX, Latin Modern, ReportLab and pypdf to typeset another copy in the parent folder.
+
+No theorem here checks an implementation on hardware. The channel reduction, exact- and approximate-endpoint reasoning and continuous averaging use written mathematics. The coverage of the 14 Lean checks starts at the weighted row problem.

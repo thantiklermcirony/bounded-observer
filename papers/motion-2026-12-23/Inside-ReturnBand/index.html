@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When can a clock keep a secret? · R38</title>
+<style>
+*{box-sizing:border-box}body{background:#faf9f4;color:#142f43;font:16px/1.55 system-ui,sans-serif;margin:auto;max-width:1030px;padding:24px clamp(16px,4vw,52px) 44px}nav,.line,.buttons,.keys{display:flex;gap:10px 18px;align-items:center;justify-content:space-between;flex-wrap:wrap}nav{padding-bottom:14px;margin-bottom:30px;border-bottom:1px solid #bdcec8;font-size:.9rem}.keys,.buttons{justify-content:flex-start}.kicker{font-size:.76rem;font-weight:750;letter-spacing:.12em;color:#006b61}a{color:#00665a;text-underline-offset:3px}h1,h2{font:normal clamp(2.3rem,5vw,3.4rem)/1.09 Georgia,serif;margin:14px 0}h2{font-size:clamp(1.7rem,3.4vw,2.25rem)}p{max-width:760px}header p{font-size:1.12rem}.card{background:white;border:1px solid #c8d8d4;border-radius:14px;padding:clamp(16px,3vw,27px);margin:22px 0}.twocol{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}.fact{background:#e7f3ef;border-radius:9px;padding:14px}.values{display:flex;gap:24px;flex-wrap:wrap;margin:16px 0 6px}.num{display:block;font:2rem Georgia,serif;font-variant-numeric:tabular-nums}output{font-weight:bold;font-variant-numeric:tabular-nums}button{font:inherit;font-size:.92rem;line-height:1.25;background:#fff;padding:9px 13px;border-radius:8px;border:1px solid #126a63;color:#075b54;cursor:pointer}button[aria-pressed=true],button:hover{background:#075b54;color:white}input{display:block;width:100%;margin:18px 0;accent-color:#00665a}input:focus-visible,button:focus-visible{outline:3px solid #ab4b23;outline-offset:4px}.rust{color:#a64416}.teal{color:#006b61}.note,footer,.keys{font-size:.91rem;color:#3b5664}.dots{height:10px;background:#e6eeeb;border-radius:6px;margin:6px 0 14px;overflow:hidden}.dots i{display:block;height:100%;background:#006b61}.dots .other{background:#aa431a}svg{width:100%;height:auto;display:block}.row{margin-bottom:6px}.edge{height:4px;background:#aa431a;flex:1}.edge.off{background:#c5d1d2;background:repeating-linear-gradient(90deg,#c5d1d2 0 4px,transparent 4px 8px)}.chain{display:flex;align-items:center;margin:22px 0}.dot{border-radius:50%;width:30px;height:30px;display:grid;place-items:center;background:#153f42;color:#fff;font-size:.8rem}#chainstatus{min-height:4em}.small{font-size:.85rem}footer{border-top:1px solid #bdcec8;padding-top:18px}
+@media(max-width:740px){.twocol{grid-template-columns:1fr;gap:5px}.buttons{gap:7px}.values{gap:12px}.num{font-size:1.65rem}nav{margin-bottom:18px}.card{margin:16px 0}header p{font-size:1rem}button{font-size:.88rem}.keys{gap:6px 13px}.card .line{gap:5px}}
+</style></head><body>
+<nav><span class="kicker">THE BOUNDED OBSERVER &nbsp; / &nbsp; R38</span><div class="buttons"><a href="Inside-return-band.pdf">Read the paper</a><a href="Checks.md">Proof guide</a></div></nav>
+<header><h1>When can a clock keep a secret?</h1><p>An observer checks whether a reader has returned to its starting position. Can that single yes or no reveal which input it was given?</p></header>
+<div class="card">
+<div class="kicker">01 &nbsp; / &nbsp; STOP THE RUN EARLY</div><h2>The endpoint hides three different histories</h2>
+<p>Three inputs always pass at the end. Stop different trials at the same earlier time. The bars give the chance of a pass at that moment.</p>
+<div class="twocol"><div>
+<div class="line"><label for="time">Fraction of one run</label><output id="fraction"></output></div>
+<input id="time" type="range" min="0" max="1000" value="500">
+<div class="buttons"><button data-time="0">Start</button><button data-time="500">Halfway</button><button data-time="1000">Finish</button></div>
+<p class="note">The reader shares the first four energy moments across inputs. The three phases are fractions of a turn. The range is the smallest compatible with them.</p>
+</div><div id="bars"></div></div>
+<div class="fact" id="contrast" aria-live="polite"></div><p class="note">These are ideal predictions from the exact weights on page 11. The measured event is a projection onto the ready space. For an imperfect device the stated tolerance test checks the original state itself.</p></div>
+<div class="card">
+<div class="kicker">02 &nbsp; / &nbsp; PAY FOR PRIVACY</div><h2>How much energy range does hiding cost?</h2>
+<div class="twocol"><div>
+<p>Give the reader equally spaced phases and match the first two energy moments. Compare ordinary operation with the extra requirement that every logical eigenstate has the same probability of returning to itself throughout the run.</p>
+<div class="line"><label for="m">Number of phases</label><output id="count"></output></div><input id="m" type="range" min="1" max="32" value="9">
+<div class="buttons" id="steps"><button data-count="8">8 phases</button><button data-count="9">9 phases</button><button data-count="17">17 phases</button></div>
+<div class="values"><div class="rust">Ordinary<output class="num" id="ordinary"></output></div><div class="teal">Eigenstate test<output class="num" id="blind"></output></div></div>
+</div>
+<div><svg viewBox="0 0 380 245" id="plot" role="img" aria-label="Energy range against number of phases. The private minimum increases sharply after powers of two."></svg><div class="keys"><b class="rust">Ordinary minimum</b><b class="teal">Eigenstate test</b></div></div></div>
+<p class="fact" id="price"></p><p class="note">Units are energy range × duration divided by Planck’s constant. The budget counts the range occupied by the prepared inputs. Hardware and preparation costs are additional.</p></div>
+<div class="card"><div class="kicker">03 &nbsp; / &nbsp; CHANGE THE MEASUREMENT</div><h2>Can you tell which links are active?</h2>
+<p>Each switch changes a local instruction in the same apparatus. With the data in a superposition, each active link produces entanglement across its cut. With a separate diagnostic input, compare two ways to read the timers halfway through.</p>
+<div class="twocol"><div><div class="buttons" id="switches"></div><div class="chain" id="chain"></div><div class="small" id="chainstatus"></div></div>
+<div><div class="buttons"><button id="basis" aria-pressed="true">Count ones</button><button id="plus" aria-pressed="false">Read plus</button></div><div id="probe" style="margin-top:15px"></div></div></div>
+<div id="recognize" class="fact"></div><p class="note">The diagnostic preparation has all x bits zero and all y bits one. “Read plus” checks a coherent superposition of zero and one. The entanglement demonstration uses a different input, as specified on page 15.</p></div>
+<div class="card">
+<div class="kicker">04 &nbsp; / &nbsp; COUNT THE RECORDS</div><h2>Same answer at every scheduled check</h2>
+<p>One record or many? Every input at the same load gives the same chance of a ready signal. Compare loads. A check at any multiple of 1/32 of a run always passes. Look between two checks to see the difference.</p>
+<div class="twocol"><div>
+<div class="line"><label for="load">Records in the second run</label><output id="copies"></output></div><input id="load" type="range" min="2" max="30" value="7">
+<div class="line"><label for="sub">Time within the first interval</label><output id="subtime"></output></div><input id="sub" type="range" min="0" max="1000" value="70">
+<div class="buttons"><button id="scheduled">Scheduled check</button><button id="between">Look in between</button></div></div>
+<div id="loads"></div></div>
+<div id="ppm" class="fact" aria-live="polite"></div>
+<p class="note">Order three, phase difference √2 − 1 turns, spacing 32. This example uses the wider construction on pages 17–23. The probabilities are exact model predictions rounded for display. The apparatus may change with the load.</p></div>
+<footer>Research in progress · No experimental data · <a href="apparatus.txt">Six-site calculation</a> · <a href="price.txt">Energy costs</a> · <a href="program.txt">Program checks</a> · <a href="multiplicity.txt">Load tests</a></footer>
+<script>
+const el=id=>document.getElementById(id),percent=p=>(100*p).toFixed(4)+'%'
+const bar=(name,p,special=false)=>'<div class="row"><div class="line"><span>'+name+'</span><output>'+percent(p)+'</output></div><div class="dots"><i class="'+(special?'other':'')+'" style="width:'+100*p+'%"></i></div></div>'
+const labels=['0','1/7','3/7'],weights=[[22,319,325,20],[40,370,267,9],[105,427,154]]
+function timing(){
+ const t=+el('time').value/1000
+ const prob=weights.map(w=>[Math.cos,Math.sin].reduce((s,f)=>s+(w.reduce((z,q,j)=>z+q*f(2*Math.PI*t*j),0)/686)**2,0))
+ el('fraction').textContent=(t*100).toFixed(1)+'%'
+ el('bars').innerHTML=prob.map((p,i)=>bar('Phase '+labels[i],p,i===2)).join('')
+ el('contrast').textContent=t===0||t===1?'Every input passes. This reading does not distinguish them.':'The highest and lowest pass rates differ by '+((Math.max(...prob)-Math.min(...prob))*100).toFixed(3)+' percentage points. Repeated trials estimate the difference.'
+ document.querySelectorAll('[data-time]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.time===+el('time').value))
+}
+el('time').oninput=timing
+document.querySelectorAll('[data-time]').forEach(b=>b.onclick=()=>{el('time').value=b.dataset.time;timing()})
+const f=(m,k)=>k?Math.ceil(Math.log2(m))+1-1/m:3*(1-1/m)
+function costs(){
+ const m=+el('m').value
+ el('count').textContent=m
+ el('ordinary').textContent=f(m,0).toFixed(4);el('blind').textContent=f(m,1).toFixed(4)
+ const X=k=>27+10.9*(k-1),Y=v=>210-30*v
+ let a=''
+ for(const j of [0,2,4,6])a+='<path d="M27 '+Y(j)+' H365" stroke="#d3dfdc"/><text x="7" y="'+(Y(j)+4)+'">'+j+'</text>'
+ for(const k of [1,4,8,12,16,20,24,28,32])a+='<text x="'+X(k)+'" y="232" text-anchor="middle">'+k+'</text>'
+ a+='<path d="M'+X(m)+' 16 V210" stroke="#325a68" stroke-dasharray="4 4"/>'
+ for(const k of [0,1]){
+ let c=k?'#006b61':'#a64416',d=''
+ for(let j=1;j<=32;j++)d+=(j===1?'M':' L')+X(j)+' '+Y(f(j,k))
+ a+='<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="2.7"/><circle cx="'+X(m)+'" cy="'+Y(f(m,k))+'" r="5" fill="'+c+'"/>'
+ }
+ el('plot').innerHTML='<g font-size="13" fill="#3b5664">'+a+'</g>'
+ el('price').textContent=m===1?'A single phase can be a common rotation with zero width.':'This construction needs '+Math.ceil(Math.log2(m))+' binary energy increments. The additional width above the ordinary minimum is '+(f(m,1)-f(m,0)).toFixed(4)+'.'
+ document.querySelectorAll('[data-count]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.count===m))
+}
+el('m').oninput=costs;document.querySelectorAll('[data-count]').forEach(b=>b.onclick=()=>{el('m').value=b.dataset.count;costs()})
+let bits=[0,1,1],plus=false
+const dot=i=>'<span class="dot">'+i+'</span>'
+function probe(){
+ el('switches').innerHTML=bits.map((b,i)=>'<button aria-pressed="'+!!b+'" id="bit'+i+'">Link '+(i+1)+' '+(b?'on':'off')+'</button>').join('')
+ bits.forEach((b,i)=>el('bit'+i).onclick=()=>{bits[i]^=1;probe();el('bit'+i).focus()})
+ el('chain').innerHTML=dot(1)+bits.map((b,i)=>'<div class="edge '+(b?'':'off')+'"></div>'+dot(i+2)).join('')
+ const n=bits.reduce((s,b)=>s+b,0)
+ el('chainstatus').textContent=n+' of 3 cuts are entangled in the superposition experiment. All eight programs have the same energy spectrum.'
+ el('probe').innerHTML=bits.map((b,i)=>bar('Link '+(i+1),plus ? .5+(1-2*b)*Math.sqrt(3)/4:.75,plus&&!!b)).join('')
+ el('basis').setAttribute('aria-pressed',!plus);el('plus').setAttribute('aria-pressed',plus)
+ el('recognize').textContent=plus?'Repeated plus readings can separate active and inactive links.':'Every timer reads one in 75% of trials, regardless of the program.'
+}
+el('basis').onclick=()=>{plus=false;probe()};el('plus').onclick=()=>{plus=true;probe()}
+function hiddenLoad(){
+ const n=+el('load').value,r=+el('sub').value/1000
+ const c=Math.cos(Math.PI*r)**2,s=Math.sin(Math.PI*r)**2
+ const prob=j=>((c+s/4096)*(c+s*((j*(Math.SQRT2-1))%1)**2/4096))**10
+ el('copies').textContent=n;el('subtime').textContent=(r*100).toFixed(1)+'%'
+ el('loads').innerHTML=bar('One record',prob(1))+bar(n+' records',prob(n),true)
+ const delta=Math.abs(prob(1)-prob(n))*1e6
+ el('ppm').textContent=r===0||r===1?'Both always pass at this time.':delta<.001?'The difference is below 0.001 per million trials at this time.':'The expected counts differ by '+delta.toFixed(3)+' per million trials. Sampling noise could mask this difference.'
+}
+el('load').oninput=el('sub').oninput=hiddenLoad
+el('scheduled').onclick=()=>{el('sub').value=1000;hiddenLoad()}
+el('between').onclick=()=>{el('sub').value=70;hiddenLoad()}
+timing();costs();probe();hiddenLoad()
+</script></body></html>

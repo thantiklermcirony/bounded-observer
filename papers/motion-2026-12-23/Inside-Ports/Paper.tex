@@ -1,0 +1,564 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=24mm,bottom=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,xcolor,graphicx}
+\usepackage[colorlinks=true,urlcolor=sea]{hyperref}
+\definecolor{ink}{HTML}{132F43}
+\definecolor{sea}{HTML}{006C64}
+\definecolor{rust}{HTML}{AA431A}
+\definecolor{pale}{HTML}{EBF5F1}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\sffamily\bfseries\color{sea}\large #1}\par\nobreak}
+\newcommand{\hd}[2]{{\sffamily\bfseries\color{sea}\small #1}\par\vspace{2pt}{\sffamily\bfseries\fontsize{22}{25}\selectfont #2}\par\vspace{5pt}}
+\newcommand{\boxnote}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-20pt\relax}{\sffamily #1}}\endgroup\par\smallskip}
+\newcommand{\src}[1]{\par\smallskip{\sffamily\small\color{sea}#1}\par}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\pagestyle{empty}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\id}{\mathbb{1}}
+\newcommand{\blank}{\ket{B}\bra{B}}
+\newcommand{\mc}{\mathcal{C}}
+\newcommand{\unit}{\mathrm i}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\Var}{\operatorname{Var}}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\avg}[1]{\left\langle #1\right\rangle}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Gam}{\gamma}
+\newcommand{\ans}{P_{\rm ok}}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\dimn}{\operatorname{dim}}
+\newcommand{\err}{\varepsilon}
+\newcommand{\bb}{\overline}
+\newcommand{\td}{\widetilde}
+\newcommand{\one}{\mathbf 1}
+\begin{document}
+\color{ink}\raggedbottom\fontsize{12.5}{16.4}\selectfont\setlength{\emergencystretch}{2em}
+
+\hd{01 \quad THE BOUNDED OBSERVER \quad / \quad R39}{Can a record determine motion?}
+{\large\color{sea}Daniel John Murray \quad $\cdot$ \quad 23 December 2026}
+
+A record shared between two laboratories can reveal more than the state of either side. The earlier comparison test R33 gave a curve of possible records. Here we ask what would force the same device to follow that curve between readings.
+
+\boxnote{For a fixed finite quantum apparatus, three exact stops can select a single law of motion on the occupied space. The generator on the observed side is proportional to the logarithm of its state, up to a constant. The apparatus must satisfy the full comparison condition at the stops and preserve the support of its helper. The rate is free.}
+
+There is a separate, finite test. Prepare six qubits, evolve just three of them with an optional private helper and stop a little over a quarter of the way through the run. Look for one specified outcome that the proposed motion forbids.
+
+\vspace{72mm}
+
+\sub{The physical limit on the claim}
+Every competing static model in which each term touches at most two of the three data qubits must give that outcome with probability at least $1/18$ at the chosen time, given the calibrated energy range. A sufficiently broad pair interaction can imitate the target. Pages 10--15 give this test. Pages 17--20 give an alternative using energy variance, with a sharp $14.786\%$ minimum at half time for the target variance budget.
+
+\boxnote{A limit on universal use appears on pages 21--24. Two overlapping clocks can agree perfectly at the end, yet no common channel can achieve more than $80.154\%$ mean success halfway through this example. No energy assumption enters that bound.}
+
+\src{Working paper. The exact law assumes unlimited copies. No hardware data.}
+
+\newpage
+\hd{02 \quad THE INPUTS}{What does a successful stop mean?}
+Let $A,B$ have dimension $d\ge2$, with a full Schmidt rank reference
+\[
+ \ket{\Omega}=\sum_i\sqrt{p_i}\ket{ii},\quad p_i>0,\quad
+ \sum_i p_i=1,\qquad \rho=\sum_i p_i\ket i\bra i .
+\]
+A finite private helper $E$ starts independently in state $\eta$ with support $S$. Only $A,E$ evolve. For a duration $tT$, with $T$ a fixed laboratory unit, use
+\[
+         U(t)=e^{2\pi\ii t F},\qquad F=-TH/(2\pi\hbar).
+\]
+The frequency sign is a convention. The Hermitian generator is fixed, with no external switching. The dimensionless occupied width is the energy span times $T/(2\pi\hbar)$ on the spectral support of the input. Each stop uses a fresh preparation.
+
+\sub{The earlier result used here}
+For the observed output $\sigma$ on $A,B$ require correlation, meaning it differs from the product of its marginals. Also require the R33 test. For every sequence of finite copy counts $m$ and separate local operations $C_m$ on their respective sides,
+\[
+ D(C_m(\Omega^{\otimes m}),\Omega^{\otimes m})\to0
+ \ \Longrightarrow\
+ D(C_m(\sigma^{\otimes m}),\sigma^{\otimes m})\to0 .
+\]
+Here $D$ is half the trace norm distance. Use density matrices for states in this expression. The parties have no additional shared resource or communication. The earlier classification, with local unitaries or product channels, gives precisely
+\[
+    \ket{\Omega_s}=\sum_i\sqrt{p_i}\,e^{2\pi\ii s\log p_i}\ket{ii}
+\]
+up to common phase. We measure the parameter in turns, dividing the parameter of R33 by $2\pi$.
+
+\boxnote{A successful stop requires this correlated output and that the helper end within $S$. A pure helper must return to its initial ray. For a full-rank helper the support condition is automatic.}
+
+\newpage
+\hd{03 \quad ONE LAW FROM THREE STOPS}{Which generator is possible?}
+Require successful stops at three positive durations $a,b,c$ linearly independent over the rationals. A convenient schedule is
+\[
+                    1,\quad \sqrt2/4,\quad \sqrt3/4.
+\]
+The three comparisons may give unrelated parameters $s_a,s_b,s_c$.
+
+\boxnote{All three stops succeed if and only if $A\otimes S$ reduces $F$ and, there, for some real $v$ and Hermitian $K$ on $S$,
+\[
+              F=v\log\rho\otimes I_S+I_A\otimes K .
+\]
+Consequently every duration succeeds with parameter $s(t)=vt$.}
+
+The generator on the unused complement is unconstrained. No rate, sign, energy minimum, geometry of space, Gibbs state or symmetry between ports is assumed. A zero rate is allowed. Support preservation leaves the helper free to move within $S$. If its full state must be restored at all three stops, $\eta$ must also commute with $K$.
+
+\sub{First reduce the apparatus}
+At a successful stop the output on $A,B$ is pure. Write $\eta$ as a mixture of orthogonal vectors with positive weights on $S$. Every pure component must give the same pure marginal. For each component $h_j$ the total output therefore factors as $\Omega_{s_t}$ times a helper vector $h'_j$ in $S$. Comparing the orthogonal terms on $B$ gives
+\[
+ U(t)(\ket i\otimes h_j)=e^{2\pi\ii s_t\log p_i}\ket i\otimes h'_j .
+\]
+All $p_i$ are positive. Unitarity makes the $h'_j$ an orthonormal basis of $S$. Thus $U(t)$ restricts to the stated diagonal gate times a helper unitary. This infers its action on the entire input space from one faithful entangled preparation.
+
+The support projector commutes with the three unitaries. Two times of irrational ratio already separate every pair of distinct frequencies. In an eigenbasis of $F$ a nonzero entry of the projector can therefore only connect equal frequencies. This proves reduction. The same argument applies to full helper restoration by using the operator $I_A\otimes\eta$.
+
+\newpage
+\hd{04 \quad THE PROOF}{Whole turns cannot hide every rate}
+Fix a reference label $o$. On $A\otimes S$ let $M_i=\ket i\bra o\otimes I_S$ and $x_i=\log(p_i/p_o)$. Conjugation by $U(t)$ at a stop multiplies $M_i$ by $e^{2\pi\ii s_t x_i}$. In the eigenbasis of $F$, every frequency difference $w$ supporting a nonzero matrix element of $M_i$ must therefore satisfy
+\[
+                    t w=s_t x_i+m_{it},\qquad m_{it}\in\mathbb Z .
+\]
+Each $M_i$ has at least one such difference. Take any two labels and any supported differences $w_i,w_j$. Eliminate $s_t$ to get
+\[
+        t(w_i x_j-w_j x_i)=m_{it}x_j-m_{jt}x_i .
+\]
+If the bracket were nonzero, its three multiples by $a,b,c$ would be rationally independent. The right sides lie in a rational vector space of dimension at most two. Thus the bracket vanishes. Fixing one nonzero $x_j$ gives $w_i=v x_i$ for every line. If all $x_i=0$, two irrationally related times force every $w_i$ to vanish.
+
+\sub{Back to the generator}
+It follows that $F-v\log\rho\otimes I$ commutes with every $M_i$ and its adjoint. Products give all matrix units on $A$. Commuting with the diagonal units kills off-diagonal blocks, and commuting with the other units makes the diagonal blocks identical. This gives $I\otimes K$. Exponentiation proves the converse.
+
+\sub{Why these three times?}
+A relation $4i+j\sqrt2+k\sqrt3=0$ with integers forces $jk=0$ after squaring and using the irrationality of $\sqrt6$. Irrationality of the remaining square root then gives $i=j=k=0$.
+
+\src{Lean \quad \texttt{Lines.select} joins the R33 finite-gain phase tests to the conclusion for all supported frequencies. The physical passage to those lines and back to a Hamiltonian is written mathematics.}
+
+\newpage
+\hd{05 \quad NECESSARY QUALIFICATIONS}{How two readings can be fooled}
+Put $r=\sqrt2/4$, choose probabilities proportional to $1,e,e^r$, and use the frequency list
+\[
+          (0,1,r)/5+(0,0,1).
+\]
+There is no helper. At time one the last term adds one whole turn, so parameter $1/5$ works. At time $r$ the last term adds $r$ turns on the third level, exactly matched by adding one to the parameter $r/5$. Both stops pass. The frequency list is not proportional to $(0,1,r)$. At $\sqrt3/4$ the needed equality would put $\sqrt3/4$ in the integer span of $1$ and $r$. Page 4 rules it out.
+
+\boxnote{Any two positive durations of irrational ratio admit this kind of counterexample if the record can be chosen. Rescale the first duration to one and use the ratio as $r$. For rational ratio a common nonzero winding can hide at both times.}
+
+This concerns the worst case across records. If the log differences span at most one rational dimension, the right hand side on page 4 lies in a space of dimension at most one. Two independent durations suffice then, including for the parity record on page 10.
+
+\sub{An exact theorem can be a poor laboratory rule}
+For the displayed probabilities, fixing the second phase still allows adding any integer to the parameter. The third phase then runs through a dense set on its circle. A late parameter can approximate a false stop arbitrarily closely. Nor can a laboratory verify an infinite-copy implication by counting three events.
+
+If the physical stops are all rational multiples of one tick, adding an arbitrary diagonal list of integer frequencies divided by that tick preserves the readings. Precision and an energy bound must enter a physical comparison. The proposed measurement below pays that cost explicitly.
+
+\src{The false two-stop example, including the third-stop near misses, is in \texttt{motion.py}. Searching bounded windings is illustrative. The proof excludes the entire integer span.}
+
+\newpage
+\hd{06 \quad THE HELPER}{A device that remembers the question}
+Drop support preservation and let a helper begin in a pure state. At any prescribed finite list of distinct times, a fixed generator can now imitate an arbitrary list of gates. Include zero and specify the identity there.
+
+For each unordered pair of times $t_i,t_j$ take one clock bit with a frequency gap $1/(2|t_i-t_j|)$, initially in the equal superposition. Let $C$ be the sum of the excited-level frequencies and $c(t)=e^{2\pi\ii t C}c(0)$. The product overlap between $c(t_i)$ and $c(t_j)$ vanishes because their designated bit contributes zero.
+
+\sub{Program a static generator}
+With desired gates $V_i$ on $A$ use the unitary
+\[
+ W=I+\sum_i \ket{c(t_i)}\bra{c(t_i)}\otimes(V_i-I),
+ \qquad F=W(C\otimes I)W^\dagger .
+\]
+The clock states are orthogonal. The input is unchanged by $W^\dagger$, and at every listed time the output is $c(t_i)$ times the required gate applied to the input. The helper can reveal the stop perfectly. The apparatus need never have followed a single logarithmic rate.
+
+\boxnote{At the three stops of page 3, six clock bits suffice. In a calculated example the desired record is pure at every listed stop. At $\sqrt2/8$ its purity is about $0.910071$. Every record on the R33 curve has purity one.}
+
+For this example the log differences are $0,1,1/2$ and the assigned parameters are $0$ at the start and $1/4$ at each positive stop. The nonzero readings are not a claim about generic clocks. They follow from a programmed input, an engineered spectrum and selected times.
+
+\sub{Why the result matters}
+A device that can retain which question was asked can produce a consistent-looking sequence of answers. A pure reset, or having the helper start with full support on its available space, removes this particular freedom under the exact purity test. Neither condition is forced by observing a single successful reading.
+
+\newpage
+\hd{07 \quad WHICH INTERACTIONS?}{The record fixes the terms}
+On $A$ choose physical sites and a real linear space $\mathcal L$ of Hermitian matrices built from specified subsets of sites. Include the identity. At nonzero rate the selected data generator belongs to $\mathcal L$ exactly when $\log\rho$ does. In particular, if $\rho$ factors across a cut then the selected motion cannot couple across that cut. Conversely a sum of two separate generators in this law makes $\rho$ factor by exponentiation and normalization.
+
+\boxnote{For full-rank $\rho$, membership of $\log\rho$ in $\mathcal L$ is equivalent to $\rho$ having maximum entropy among states giving the same means on $\mathcal L$.}
+
+Indeed, if $\log\rho\in\mathcal L$, for any competing state $\sigma$ the entropy difference $S(\rho)-S(\sigma)$ equals the relative entropy $D_{\rm rel}(\sigma\Vert\rho)\ge0$, with equality only at $\sigma=\rho$. Conversely every Hermitian $\Delta$ orthogonal to $\mathcal L$ in the trace inner product has trace zero and admits both small signs of perturbation at $\rho$. The entropy derivative at a maximum gives $\Tr(\Delta\log\rho)=0$. This proves membership. For all terms on at most $k$ sites, equality of the means amounts to equality of the corresponding reduced density matrices.
+
+\sub{A constraint on universal explanations}
+A single fixed nonscalar data generator satisfying the law for two full-rank records on the same data space must have their states related by
+\[
+                   \rho_2=\rho_1^{\,r}/\Tr\rho_1^{\,r}
+\]
+for some nonzero real $r$. Subtract the two logarithmic formulas allowing different scalar offsets and exponentiate. The clocks must agree on eigenspaces. With a shared helper use the same invariant support in this comparison.
+
+For $H_A=-(2\pi\hbar/T)v\log\rho$ the usual Gibbs relation follows with inverse temperature $T/(2\pi\hbar v)$ when $v\ne0$. If positive temperature is required, that fixes the sign. The record alone does not set the rate. Specifying an arbitrary $\rho$ can itself encode an arbitrary generator. This is the remaining selection problem.
+
+\newpage
+\hd{08 \quad FINITE PORTS}{Does reuse force swap symmetry?}
+No. Take binary data sites with label turns $0,\delta$, $0<\delta<1/2$. Each has a helper in a fixed pure state. Given label zero, the helper has frequencies $0,1$ with probabilities $(1-\delta,1+\delta)/2$. Given label one use $\delta,1+\delta$ with reversed probabilities. These are spectral measures of the initial helper state. Choose the conditional eigenbases accordingly. Sum these controlled generators on different ports.
+
+Give just the first port another helper with frequencies $0,1,2,3$ and probabilities $(1,5,2,2)/10$ or their reverse according to the first label. Each term touches at most one data port. All helpers reset at time one. All words share the first two moments and the probability of finding every helper ready at every time. Reflection preserves the magnitude of each characteristic function and the extra helper has mean $3/2$ in either orientation.
+
+For five ports with $\delta=1/4$, the words $10000$ and $01000$ have halfway return amplitudes $1/2560$ and $-1/2560$ after removing the same phase. Swapping the ports changes the successful amplitude. Reuse with bounded local components does not supply the swap premise of R38.
+
+\sub{A different condition with a sharp consequence}
+Assume an exact product endpoint with a common pure helper reset, on all input states. Let $D=\sum_i D_i$ be its intended additive frequency lift, so $U(1)$ acts as $e^{2\pi\ii D}$. Centre each single-site range at its minimum zero by ignoring a common phase. Put $R=\sum_i\delta_i$ for the sum of their spans. Each term of $F$ may touch arbitrary helper systems and a set of data sites with total span at most $\mu$. Include the single-site supports of $D_i$ in this bound.
+
+\boxnote{For $\mu<1/2$ the minimum occupied width is $R$. Any width less than $R+1-2\mu$ forces $F$ to act on the ready space as $D$ plus a scalar, throughout the run. No symmetry between ports is used.}
+
+\newpage
+\hd{09 \quad A LOCAL COST PROOF}{How a hidden whole turn is exposed}
+In a product eigenword $w$ with additive frequency $d(w)$, the occupied frequencies have the form $d(w)+y$ for integer $y$, absorbing a common phase into $F$. Across all words let there be $r+1$ distinct offsets, with least $l$, greatest $h$ and $d=h-l\ge r$. Let $[u,v]$ contain all occupied frequencies.
+
+For any listed offset $z$, its probability in a word is the expectation of the Lagrange polynomial
+\[
+         \prod_{y\ne z}\frac{F-d(w)I-yI}{z-y}
+\]
+in that word and the ready helper. Each term in the expansion depends on a set of labels with total span at most $r\mu$. This follows by expanding every $d(w)$ into single-site summands. Shared helpers and noncommuting terms do not change the union of touched data labels.
+
+\sub{A finite difference argument}
+Any nonzero sum of such functions is nonzero somewhere within changed-site cost $r\mu$ of any base word. Expand the function by inclusion and exclusion over changes from that base. A difference on a set cancels a term missing even one of its labels. If all the cheap evaluations vanished, every difference and hence the function would vanish.
+
+Apply this first to $l$ from a minimum word, then to $h$ from a maximum word. Thus $u\le l+r\mu$ and $v\ge R+h-r\mu$. With the actual occupied endpoints,
+\[
+              B\ge R+d-2r\mu\ge R+(1-2\mu)d .
+\]
+A single offset makes each ready word an actual eigenstate. The additive generator attains $R$. If all words must have the same first moment, the extreme words require $d\ge\lceil R\rceil$. For 80 copies of a $1/40$-turn gate with at most two data sites per term, the minimum is 2, any other lift costs at least 2.9 and a common first moment costs at least 3.8.
+
+At larger spans shortcuts exist. Two $2/5$-turn gates can use diagonal frequencies $0,2/5,2/5,-1/5$. For R33 applied to identical records, $\delta=|s|\log(p_{\max}/p_{\min})$. The bound selects the unwrapped evolution for small enough single-step spans and budget. No such budget is implicit in R33.
+
+\newpage
+\hd{10 \quad A SIX-QUBIT TEST}{One outcome that should never occur}
+Use three data qubits on side $A$ and three reference qubits on $B$. A bit string $w$ has signs $z_i=(-1)^{w_i}$ and parity sign $z=z_1z_2z_3$. With $Z$ the diagonal sign matrix set
+\[
+ P=Z_1Z_2Z_3,\qquad p_w=(1+z/2)/8,\qquad F_*=P/4 .
+\]
+Every one- or two-site marginal of $\rho$ is maximally mixed. But $\log\rho$ equals a scalar plus $(\log 3)P/2$. At $v=1/(2\log 3)$ the selected motion has exactly the relative frequencies of $F_*$. These are chosen data and rate, not inferred properties of nature.
+
+Prepare $\Omega$ from page 2. At time $t$ the target is $\Omega(t)=e^{2\pi\ii t F_*}\Omega$, acting only on $A$. Measure the rank-one event
+\[
+   \ket{\chi(t)}=\frac{P-I/2}{\sqrt{3/4}}\ket{\Omega(t)}
+\]
+on $A,B$. The helper is completely ignored. The vector is normalized and orthogonal to the target because $\langle P\rangle=1/2$ and $P^2=I$.
+
+\boxnote{At $t_*=(2/\pi)\arcsin(1/\sqrt6)\simeq0.26772047$ the target gives probability zero. Every static alternative of occupied width at most one, with no term acting on all three data qubits, gives at least $1/18$. Arbitrary private helpers independent of the input are allowed.}
+
+Use the same physical tensor factors and the same $T$ throughout. No alternative is required to give the right answer at the final time. A pair alternative can nevertheless do so exactly. The generator $(Z_1Z_2+Z_3)/4$ gives $-P$ at time one, differing from the target $iP$ only by a common phase. Its event probability at $t_*$ is $5/48$.
+
+\src{The general lower bound uses only the occupied range, the diagonal parity coefficient and the trusted preparation and readout. No channel tomography or helper reset is required for this test.}
+
+\newpage
+\hd{11 \quad THE ONE-STOP INEQUALITY}{What every pair device must pay}
+Purify the initial helper by including an idle reference, so it starts in a vector $e$. Subtract the centre of the occupied frequency interval. All measured frequencies $x$ lie in $[-1/2,1/2]$. Let $\mu_+$ and $\mu_-$ be the spectral measures of $F$ in $\ket{w}e$, averaged uniformly within each sign of $z$. Their means are equal. Indeed the signed sum of diagonal entries cancels term by term on a data site missing from that term. The weights within each sign class are uniform.
+
+Write $G_\pm(t)=\int e^{2\pi\ii tx}\,d\mu_\pm(x)$ and $\theta=\pi t/2$. One component of the detected state is its projection back onto $e$. Keeping just this component gives
+\[
+   p_\chi(t)\ \ge\ \frac3{16}\big|e^{\ii\theta}G_-(t)
+                                -e^{-\ii\theta}G_+(t)\big|^2 .
+\]
+Only diagonal amplitudes occur because the $B$ labels are orthogonal. There is no need to perform the extra projection.
+
+\sub{Reduce to one real inequality}
+In an equal mixture of the two measures put $r=1/2+x$ on the minus row and $r=1/2-x$ on the plus row. Then $0\le r\le1$ and $\mathbb E r=1/2$. The imaginary part of the difference in the display is twice $\mathbb E\sin((4r-1)\theta)$.
+
+For $0\le\theta\le\pi/4$,
+\[
+ \sin((4r-1)\theta)+\sin\theta
+    = 2\sin(2r\theta)\cos((2r-1)\theta)
+    \ge 2r\sin(2\theta)\cos\theta .
+\]
+Use concavity of sine between zero and $2\theta$, and the evenness and monotonicity of cosine on the relevant interval. Averaging gives a lower bound $\sin\theta\cos(2\theta)$ on the expected sine. It is nonnegative. Hence
+\[
+   \boxed{\displaystyle p_\chi(t)\ge
+       \frac34\sin^2(\pi t/2)\cos^2(\pi t),\qquad 0\le t\le1/2 .}
+\]
+
+\newpage
+\hd{12 \quad OPTIMUM AND INVERSION}{How strong is the hidden term?}
+For $y=\sin^2\theta\in[0,1/2]$ the bound is $3y(1-2y)^2/4$. Its maximum is $1/18$ at $y=1/6$. Subtracting it from $1/18$ gives $(6y-1)^2(2-3y)/36$. The maximum is sharp even among single-qubit generators. Use $F=X_1/2$ with $X_1$ the bit flip on the first data site. Its occupied width is one. Its diagonal amplitudes are all $\cos(\pi t)$, and its flipped outputs are orthogonal to the tested vector. It attains the entire curve on page 11.
+
+\sub{Allow an unknown three-site term}
+Drop the support restriction on the interaction but keep the width calibration. Let
+\[
+ C=\tfrac18\sum_w z\,\bra{w,e}F\ket{w,e}
+       =(\mathbb E_+ x-\mathbb E_- x)/2.
+\]
+This is the diagonal three-sign coefficient of the generator after averaging over the initial helper. It is insensitive to a common energy shift. The mean of $r$ in the preceding proof is now $1/2-C$. The imaginary part alone gives
+\[
+  \sqrt{4p_\chi/3}\ \ge\ \sin\theta\cos(2\theta)
+                  -2C\sin(2\theta)\cos\theta .
+\]
+At the chosen time this gives
+\[
+     \boxed{\displaystyle C\ \ge\ (1-\sqrt{18p_\chi})/5 .}
+\]
+For an upper bound of one percent on the true probability, the coefficient is at least $0.11514$ turns. If the probability is exactly zero, $C\ge1/5$. The target has $C=1/4$. An observed count of zero does not imply an exact probability of zero.
+
+\boxnote{The estimate concerns this coefficient in the chosen data basis, not the strength of all interactions. It permits terms involving the helper. It does not identify the whole Hamiltonian even with perfect statistics.}
+
+\src{Lean \quad \texttt{OneStop.chord}, \texttt{average}, \texttt{minimum} and \texttt{optimal} check the scalar lower curve and optimum. The reduction to the spectral measures and the coefficient inference are written arguments.}
+
+\newpage
+\hd{13 \quad INDEPENDENT CHECK WITH RESET}{Three times at finite precision}
+If a pure helper can also be checked, a different finite test is available. Let $f_i$ be target frequencies on the Schmidt labels and $X$ an actual frequency drawn from the spectral measure of $F$ in $\ket{i,e}$ with label probability $p_i$. Define $Y=X-f_i$. A projection onto the full target including $e$ succeeds with probability
+\[
+             Q(t)=\big|\mathbb E e^{2\pi\ii tY}\big|^2 .
+\]
+This simple expression holds even when $F$ mixes the data labels. For an independent copy $Y'$ put $q=|Y-Y'|$. Then $1-Q(t)=2\mathbb E\sin^2(\pi t q)$.
+
+\sub{A certificate on an entire interval}
+For occupied width at most one and target span $1/2$ we have $q\le3/2$. For $u$ between $.35$ and $.36$ and $v$ between $.43$ and $.44$,
+\[
+ \sin^2(\pi q)+\sin^2(\pi u q)+\sin^2(\pi v q)\ge q^2 .
+\]
+Each squared sine is at least four times the squared distance of its argument in turns to the nearest integer. The nearest integers may all be taken from $0,1$. The eight quadratic cases are checked in \texttt{Witness.lean}. These intervals include the times on page 3. Use the same actual duration in the target and the device.
+
+Consequently the three failure rates sum to at least $4\Var(Y)$. The variance can also be written as the minimum over constants $b$ of
+\[
+ \sum_i p_i\,\big\|(F-f_i-b)\ket{i,e}\big\|^2 .
+\]
+Thus the test controls the action of a proposed generator on the occupied input vectors, including leakage.
+
+For the parity example every pair alternative has equal conditional means of $X$. The two conditional means of $Y$ therefore differ by $1/2$. Their probabilities are $3/4,1/4$, so $\Var(Y)\ge3/64$. A uniformly chosen stop gives average failure probability at least $1/16$. This test uses a full target projection. It is separate from the one-stop protocol.
+
+\newpage
+\hd{14 \quad COUNTEREXAMPLE}{How an extra energy range fools the test}
+The width restriction cannot simply be dropped. Use one helper bit initially zero. For signs $a,b,c$ of the three data bits choose $g\ge1$, put $r=1-c/2$ and use the helper block
+\[
+ F_{abc}=\left(\frac{1+ab}{2}-\frac c4\right) I+
+ \begin{pmatrix}0&g(a+b)\\g(a+b)&4g^2/r-r\end{pmatrix}.
+\]
+The data signs represent diagonal Pauli operators. The lower diagonal entry depends on only one sign and thus is affine in it. Every term on the four bits touches at most two of them.
+
+\sub{An exactly placed low frequency}
+For $a\ne b$ the helper stays zero and the data frequency is $-c/4=abc/4$. For $a=b$ the second matrix has eigenvalues $-r$ and $4g^2/r$. Adding the scalar gives lower frequency $c/4=abc/4$ exactly. The input weight on the upper eigenvalue is
+\[
+                        w_c=\frac{r^2}{4g^2+r^2}.
+\]
+Thus the occupied width is $1+8g^2$. The high frequency has small but nonzero weight. Discarding it from calibration would give the wrong verdict.
+
+If $\bar w$ is the input average of the upper weights, using zero for $a\ne b$, the absolute difference between the full target overlap and one is at most $2\bar w$ at \emph{every} time. The full pass probability is at least $(1-2\bar w)^2$. It approaches one uniformly as $g$ grows.
+
+\boxnote{At $g=8$ the width is 513. The one-stop event probability is about $0.000000717$. The helper-inclusive pass probability is at least $0.99418$ at every time. A broad pair model can therefore look like the target with either readout.}
+
+The apparatus has been diagonalized analytically. The separate numerical check expands the full matrix in the four-bit Pauli basis and checks the absence of higher terms. Large couplings are an explicit resource of this example.
+
+\newpage
+\hd{15 \quad PROPOSED EXPERIMENT}{What the observer has to do}
+\sub{Prepare and measure}
+Use three matched qubit pairs. Prepare two in $(\ket{00}+\ket{11})/\sqrt2$ and the last in $(\sqrt3\ket{00}+\ket{11})/2$. On each side flip the last bit conditioned on the first and then on the second. This reversible change of basis places the original last bit in the total parity. Run the unknown generator on side $A$ and its private helper. Side $B$ must be isolated, with known free phases compensated.
+
+At time $t_*$ undo the basis change on both sides. Test the first two matched pairs against their original states. On the third test the normalized vector
+\[
+              (e^{\ii\theta}\ket{00}-\sqrt3 e^{-\ii\theta}\ket{11})/2 .
+\]
+Count an event only when all three tests pass in the same run. This is the projection on page 10. The helper need not be read. The preparation and readout controls lie outside the tested interval.
+
+\sub{A decision rule before seeing outcomes}
+Use 512 independent preparations with the same apparatus and settings. Require an independent width bound of one and a bound of $.005$ on the absolute change in event probability from preparation, timing, readout and other imperfections combined. Count loss as an event and include loss in the error budget. Keep every trial.
+
+\boxnote{Flag the calibrated pair class if at most 12 events occur. At probability $1/18-.005$ the lower binomial tail is below $.00157$. If the actual probability is at most $.01$, the chance to miss the flag is below $.00234$.}
+
+The binomial statement assumes independent identical trials and the declared calibration. If calibration itself can fail, its uncertainty is additional. A device with unknown high-energy tails is outside the stated null class. A flag can reflect a faulty premise, a higher-body coupling or another violation of the model. A null result cannot establish a fundamental law.
+
+\src{A practical challenge is bounding the energy range of every participating mode. No such calibration or physical trial has been performed here. The numbers are conditional design calculations.}
+
+\newpage
+\hd{16 \quad THE RESEARCH RECORD}{What the proof now connects}
+\sub{Results and dependencies}
+The \href{https://github.com/thantiklermcirony/bounded-observer/tree/1d8c50785176a4b3a3d75434dd8b4afb7709fca8/papers/renewal-2026-12-23/Inside-TimeLaw}{R33 comparison} gives a family of candidate states. Pages 2--4 link that family at three independent durations to a generator on the occupied space. Pages 5--6 exhibit two ways the inference can fail. Page 7 gives the entropy and locality condition. Pages 8--9 test a different route through the cost of writing many records, following R38. Pages 10--15 turn one specified frequency table into two finite measurement tests.
+
+The package contains 20 reused R33 statements and 21 further Lean statements through this page. \texttt{Lines.select} is the combined spectral result. It derives one rate across every supported transition frequency from three bounds on the word comparison tests. The operational reduction, the full R33 channel classification, entropy argument, finite differences on product words and quantum measurement reductions are written mathematics. The reports do not amount to a formalization of the whole theory.
+
+\sub{Context}
+\small
+The relation between statistical states and modular time is central to the \href{https://arxiv.org/abs/gr-qc/9406019}{thermal time hypothesis of Connes and Rovelli}. The additional question here concerns which finitely many exact stops of one apparatus enforce its motion on a specified shared record. On Hamiltonian identification from Gibbs states and short evolutions see \href{https://arxiv.org/abs/2108.04842}{Haah, Kothari and Tang}. On constraints on charging with few-body terms see \href{https://arxiv.org/abs/1612.04991}{Campaioli and colleagues}. On simulating many-body couplings with auxiliary particles see \href{https://arxiv.org/abs/0802.1874}{Jordan and Farhi}. No historical priority is claimed.
+
+\normalsize
+\boxnote{This result is conditional in a way that can be tested. It assumes a time parameter, a fixed generator, a split into systems and a reference. It does not yet explain which reference occurs, why the comparison principle holds at those stops, how a universal clock is calibrated or how spacetime and matter arise.}
+
+\src{Daniel John Murray \quad / \quad 23 December 2026 \quad / \quad Ongoing theoretical research}
+\newpage
+\hd{17 \quad SECOND CALIBRATION}{Can faint high energies be allowed?}
+A laboratory might constrain the spread of a device's energy while having no strict cutoff. Here is a second route. Keep the six-qubit input, readout and alternatives of pages 10--11. Remove the width restriction. In separate calibration trials choose the eight data basis strings uniformly with the same initial helper and generator. Let $M$ be an upper bound on the variance of the resulting frequency distribution. Subtract a \emph{single} common mean, including variation across inputs.
+
+\boxnote{For every $0<t\le1$ the exact minimum of the measured probability across this class of alternatives is
+\[
+ L(M,t)=\frac34\cos^2\!\left(\min\!\left\{\frac\pi2,
+              \frac\pi2\sqrt{(1-t)^2+16Mt^2}\right\}\right).
+\]
+The best single stop is $t=1/(1+16M)$. The optimizing alternative may depend on the chosen stop.}
+
+The uniform calibration variance of $F_*=P/4$ is $1/16$. At that budget use the halfway reading. Every allowed alternative has probability at least
+\[
+               \frac34\cos^2\!\left(\frac{\pi}{2\sqrt2}\right)
+                     \simeq 0.14786255 .
+\]
+A true zero at halfway requires at least $3/16$ variance within the alternative class. That is three times the target's variance on the same calibration input. The target gives zero at every stop.
+
+\sub{Two different constraints}
+At width one the variance is at most $1/4$. Substituting $M=1/4$ gives only about $0.02044$ at the best variance-only stop. The sharper $1/18$ on page 12 uses the actual cutoff. The larger separation above uses a tighter variance budget than the width-one condition implies. A comparison must specify which resource was measured.
+
+\src{The calibration uses the uniform mixture, not the parity-biased preparation used in the detector experiment. All probabilities are theoretical.}
+
+\newpage
+\hd{18 \quad SECOND-MOMENT PROOF}{A bound for any spectrum}
+Choose the sign groups with equal weights, then choose the word uniformly within its group and draw a frequency $x$ from its spectral measure. Centre the entire calibration distribution. As on page 11, the groups have identical means. Therefore $Y=-z x$ satisfies
+\[
+                 \mathbb E Y=0,\qquad \mathbb E Y^2\le M .
+\]
+The imaginary component in the earlier measurement bound gives
+\[
+ p_\chi(t)\ge\frac34\big(\mathbb E\sin(\theta+4\theta Y)\big)^2,
+                         \qquad \theta=\pi t/2.
+\]
+Put $W=\theta-\pi/2+4\theta Y$. Then $\mathbb E W^2\le A^2$ with
+\[
+      A^2=(\pi/2-\theta)^2+16\theta^2M .
+\]
+The sine expectation is $\mathbb E\cos W$.
+
+\sub{Keep the tails}
+For $0<A\le\pi/2$ the global inequality
+\[
+             2A\cos w+\sin(A)w^2\ge 2A\cos A+\sin(A)A^2
+\]
+holds for all real $w$. The left side is even. Its derivative on the positive axis is $2(w\sin A-A\sin w)$. Concavity of sine on $[0,\pi]$ makes this nonpositive below $A$ and nonnegative from $A$ to $\pi$. For $w>\pi$ use $\sin A\ge2A/\pi$ and $\sin w\le1$. Thus the minimum occurs at $A$. Taking expectations proves $\mathbb E\cos W\ge\cos A\ge0$. At $A=0$ the conclusion follows from $W=0$ almost surely. Above $\pi/2$ use only nonnegativity of probability.
+
+The lower curve is maximized by minimizing $(1-t)^2+16Mt^2$. Completing the square gives $t=1/(1+16M)$. For a general perspective on quantum bounds on observable changes see \href{https://arxiv.org/abs/2108.04261}{Garc\'ia-Pintos and colleagues}. The signed frequency variable here is tied to the selected parity measurement.
+
+\src{Lean \quad \texttt{Spread.tangent}, \texttt{Spread.bound} and \texttt{Spread.best} check the global inequality, finite expectation and choice of time.}
+
+\newpage
+\hd{19 \quad EXACT ATTAINMENT}{A helper saturates the bound}
+Fix a stop $0<t\le1$ and a variance budget $M$. Write
+\[
+           m=\min\{M,(2/t-1)/16\},\qquad d=(1-t)/(2t).
+\]
+In sign notation set $G\ket{a,b,c}=\ket{-a,ab,c}$. This real permutation acts on the first two data sites and always changes the word. Let $J=Z_2 Z_3$. Give one helper bit initial state zero and use
+\[
+ F=\sqrt m\,(G\otimes\ket1\bra0+G^\dagger\otimes\ket0\bra1)
+                           -dJ\otimes\ket1\bra1 .
+\]
+Each term acts on at most two data sites and the private helper. This attains the bound for the stated class. It can require three physical sites in a term if the helper is counted.
+
+\sub{What the detector sees}
+Each input $\ket{w,0}$ stays in the span of itself and $\ket{Gw,1}$. Since $J$ on the changed word equals $z$, the matrix there is
+\[
+              \begin{pmatrix}0&\sqrt m\\ \sqrt m&-dz\end{pmatrix}.
+\]
+Its entrance mean is zero and second moment is $m$. The changed word cannot pass the detector because the untouched side still holds $w$. Thus the projection onto the initial helper used in the proof loses no successful amplitude.
+
+In either sign group the two possible $Y=-zx$ values are $d/2\pm\sqrt{d^2/4+m}$. Their probabilities are fixed by the same zero mean in each group, with a point mass in the trivial case. The corresponding $W$ values are opposite with common magnitude
+\[
+             A_m=\tfrac\pi2\sqrt{(1-t)^2+16mt^2}.
+\]
+Indeed $\theta+2\theta d=\pi/2$. The two complex terms on page 11 are conjugates, so taking the imaginary component also loses nothing. The probability is exactly $3\cos^2(A_m)/4$. When the budget is large enough to permit zero, $m$ sets $A_m=\pi/2$. This proves the full minimum.
+
+\newpage
+\hd{20 \quad DECISION WITH A VARIANCE BUDGET}{A shorter conditional trial}
+Use the preparation and inverse measurement on page 15, now with $t=1/2$. Require the actual occupied frequency variance for the uniform calibration mixture to be at most $1/16$. The apparatus must have the same generator and helper preparation in calibration and trial. Keep the $.005$ absolute probability error allowance and count losses as events.
+
+\boxnote{With 192 independent identical trials, flag the calibrated pair class at 10 or fewer events. A conservative null event rate of $.14$ gives a lower binomial tail below $.000076$. If the actual event rate is at most $.01$, the chance of missing the flag is below $.0000047$.}
+
+The nominal lower bound minus $.005$ exceeds $.14$. The stated tails condition on calibration. A finite sample variance alone cannot exclude a tiny probability at an arbitrarily high energy. The variance bound needs independent physical support such as a bound on the second moment of the actual generator in the calibration state. The broad control of page 14 has variance $5/16+2g^2$ and fails this requirement.
+
+\sub{What a rate would imply}
+For a true event probability bounded above by $p\le3/4$ at halfway, the required variance in the alternative class satisfies
+\[
+ M\ge\max\left\{0,\ \frac14\left[
+ \left(\frac2\pi\arccos\sqrt{4p/3}\right)^2-\frac14\right]\right\}.
+\]
+For $p=.01$ this is approximately $.15202$. Any confidence bound on $p$ must include experimental uncertainties before this inversion.
+
+\sub{Checks and limits}
+The matrix check in \texttt{variance.py} attains the predicted minimum at 1,010 parameter choices and tests 320 numerical alternatives. The five additional scalar results in \texttt{Spread.lean} bring the count to 46 including 20 inherited statements. The physical identification of the measures and the saturating apparatus remain written proofs. Neither protocol has been performed on quantum hardware.
+
+\src{The concrete research issue is whether the reference state and resource constraints follow from a shared physical process. They are specified inputs to this paper.}
+\newpage
+\hd{21 \quad OVERLAPPING OBSERVERS}{Two local clocks can disagree}
+Take three sites $X,Y,Z$ with binary signs $x,y,z$. Can one operation implement the logarithmic clock on the left pair and also on the right pair? The following test requires no energy bound and permits any common quantum channel.
+
+Choose a side uniformly and privately. For the left choice, prepare the pair $XY$ in a shared pure record with two untouched reference qubits. Assign each word $(x,y)$ probability $p_{xy}/2$, where the subscript is the product of signs, $p_+=h$, $p_-=1-h$ and $0<h<1$. Use the same Schmidt basis on the reference. Initialize $Z$ independently and uniformly. For the right choice do this on $YZ$ instead, with $X$ uniform. The two target records have phases $e^{\ii\theta xy}$ and $e^{\ii\theta yz}$ respectively, with $\theta=\pi t/2$.
+
+Apply the same channel to the three sites only. Verify the chosen pair jointly with its untouched reference against the target pure record. Ignore the third site. The channel may infer the setting from its input. It gets no separate flag or reference access.
+
+\boxnote{Writing $p=h,\ q=1-h$, the largest possible mean pass rate at a specified stop is
+\[
+ Q_{\max}=\left(\frac{1+m}{2}\right)^2,\qquad
+ m=\sqrt{p^2+q^2+2pq|\cos(2\theta)|}.
+\]
+At $h=3/4$ and $t=1/2$ this is approximately $0.801534708$. A single unitary reaches the bound for each specified stop.}
+
+\sub{Where the incompatibility enters}
+The two reduced input tables are compatible. For example $\Pr(x,y,z)=p_{xy}p_{yz}/2$ has both marginals. At $h=3/4$ each pair separately gives the logarithmic clock with the rate on page 10. At $t=1$ the common operation $i Z_X Z_Y Z_Z$ passes both tests perfectly. Yet at halfway no common channel can pass them both perfectly. These are alternative preparations, not two simultaneous purifications of a shared qubit.
+
+\newpage
+\hd{22 \quad CHANNEL BOUND}{A certificate covering arbitrary noise}
+For a Kraus operator $K$ of the common channel, use its entries $K_{o,i}$ as a column vector $k$ with input $i=(x,y,z)$ and output $o=(x',y',z')$. Form a matrix $C$ with eight rows. The entries below are added only when the tested bits are unchanged and both idle labels match the row. All other entries are zero.
+\[
+ \begin{array}{ccl}
+   \text{row} & \text{unchanged} & \text{entry in column }(o,i)\\ \hline
+   L_{z,z'} & x'=x,\ y'=y & p_{xy}e^{-\ii\theta xy}/4\\
+   R_{x,x'} & y'=y,\ z'=z & p_{yz}e^{-\ii\theta yz}/4
+ \end{array}
+\]
+The reference labels force the displayed equalities. A factor $p_{xy}/2$ or $p_{yz}/2$ comes from the input and output amplitudes. The remaining factor $1/2$ is the square root of the probability of the chosen side and idle input. The total score is $\sum_K\|Ck\|^2$.
+
+\sub{Weight each input}
+Put $a=xy,\ b=yz$. Let $w_i=2p_a$ if $x=z$ and $w_i=m$ otherwise. Put $d_i=(1+m)w_i/16$ and multiply column $(o,i)$ of $C$ by $1/\sqrt{d_i}$ to obtain $A$. The real symmetric Gram matrix $AA^\dagger$ has diagonal
+\[
+ \alpha=\frac{1/2+(p^2+q^2)/m}{1+m}.
+\]
+Rows of one side have disjoint columns. Rows of opposite sides overlap only for unchanged idle bits, hence only on the full diagonal $o=i$. For a fixed left label $z$ there are two such right labels. Summing over the middle sign $y$ gives overlap
+\[
+ \beta=\frac{1/2}{1+m}\quad(x=z),\qquad
+ \gamma=\frac{2pq\cos(2\theta)/m}{1+m}\quad(x=-z).
+\]
+Thus the largest absolute row sum is $\alpha+\beta+|\gamma|=1$. The same holds for columns. In particular $\|A\|\le1$.
+
+\newpage
+\hd{23 \quad THE MATCHING GATE}{The limit is attainable}
+From the Gram bound,
+\[
+   \sum_K \|C k\|^2
+       \le \sum_i d_i\sum_{K,o}|K_{o,i}|^2
+       =\sum_i d_i=\frac{(1+m)^2}{4}.
+\]
+The middle equality uses trace preservation. The last uses two occurrences of each equal-sign weight $2p,2q$ and four occurrences of $m$. This proves the bound even for a device using an arbitrary independent environment and discarding it afterwards.
+
+\sub{Reach the bound}
+Let $\epsilon$ be the sign of $\cos(2\theta)$, taking $+1$ at zero. Set $r_+=1$ and $r_-=\epsilon$. On the input word use the diagonal entry
+\[
+     U_i=\frac{r_z p_a e^{\ii\theta a}+r_x p_b e^{\ii\theta b}}{w_i}.
+\]
+For $x=z$ the numerator is $2r_z p_a e^{\ii\theta a}$. For $x=-z$ its squared magnitude is $p^2+q^2+2pq\epsilon\cos(2\theta)=m^2$. Thus this is a unitary.
+
+For row $L_{z,z}$ the contribution from $x=z$ is $r_z/4$. From $x=-z$ it is
+\[
+ \frac{r_z}{4m}\big(p^2+q^2+2pq\epsilon\cos(2\theta)\big)
+        = r_z m/4 .
+\]
+The same computation holds for $R_{x,x}$ with $r_x$. The four remaining components vanish. The four nonzero squared magnitudes sum to the upper bound. Optimizing separately at each stop does not assume that the optimizing gates form a continuous motion.
+
+\boxnote{For equal sign weights the same channel inequality holds for the assigned phases. At $h=1/2$ those phases are generally outside the R33 family because the local state is maximally mixed. The physical clock example uses $h=3/4$.}
+
+\src{For the broader compatibility question see \href{https://arxiv.org/abs/2102.10926}{Hsieh, Lostaglio and Ac\'in}. Here the idle input is fixed to be uniform. The score is an average over two particular tests.}
+
+\newpage
+\hd{24 \quad WHAT THE LIMIT SAYS}{An experimental consistency check}
+At the midpoint for $h=3/4$ the average failure probability is at least $0.19846529$. This bound uses neither a particular Hamiltonian nor an energy calibration. It even permits arbitrary irreversible channels on the three input qubits. It does require a common channel with no other information about which test is running.
+
+\sub{One concrete control}
+Run a fair independent random choice of the two preparations 128 times. With an independent, identical channel on each trial and total absolute probability error at most $.008$, the mean failure probability is still above $.19$. Count loss as failure and keep every run. The chance of nine or fewer failures is then below $.000114$. If a device is explicitly given the choice, it can apply the appropriate pair gate. At an actual failure rate of $.02$ or less the chance of exceeding nine failures is below $.000273$.
+
+An unusually high score would first call for a check of information leakage, the trusted preparation and reference, channel memory and the measurement. It would not support the proposed common-channel model.
+
+\sub{What has been learned}
+Even compatible local probability tables need not yield compatible local clocks. Giving every overlapping region its own exact isolated logarithmic motion at the same rate would be inconsistent in this example. A viable account must specify how a region couples to its neighbours, how a common time is defined, or when a local clock is only approximate. This is a constraint on extending the programme, not a disproof of quantum mechanics.
+
+\texttt{overlap.py} checks 205 full matrix certificates and their matching gates. It also tests 615 channels via separate preparations of the five-qubit experiment. \texttt{Overlap.lean} checks a finite quadratic form bound, the row arithmetic, score arithmetic and midpoint interval. The channel reduction and attaining gate remain written proofs.
+
+\boxnote{This edition contains 51 named Lean statements, including 20 inherited from R33, and seven calculation transcripts. The general theory of nature remains open. All three trial designs are proposals.}
+
+\src{Daniel John Murray \quad / \quad 23 December 2026 \quad / \quad Bounded Observer R39}
+\end{document}
