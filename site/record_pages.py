@@ -15,7 +15,7 @@ def load():
 
 def portal(shell):
     data=load()
-    for prefix,folder in [('Witness','witness-2026-12-22'),('Window','window-2026-12-22')]:
+    for prefix,folder in [('Witness','witness-2026-12-22'),('Window','window-2026-12-22')]+[(n,'memory-2026-12-23/'+n) for n in ('Inside-Protocol','Inside-Pace','Inside-Store')]:
         fresh=d.ROOT/'papers'/folder
         for file in sorted(fresh.iterdir(),key=lambda p:p.name):
             if not file.is_file() or file.name.startswith('.'):continue
@@ -60,10 +60,10 @@ def portal(shell):
 #collection section{scroll-margin-top:2rem}
 @media(max-width:735px){#collection .featured22,#collection .find22{grid-template-columns:1fr;gap:.8rem}#collection .line22{grid-template-columns:2.8rem 1fr;gap:.4rem}#collection .line22 span{grid-column:2}}
 </style>
-<div id="collection"><div class="opener"><p class="over">Daniel John Murray &nbsp; / &nbsp; Research in progress &nbsp; / &nbsp; 22 December 2026</p>
+<div id="collection"><div class="opener"><p class="over">Daniel John Murray &nbsp; / &nbsp; Research in progress &nbsp; / &nbsp; 23 December 2026</p>
 <h1>What can a record reveal?</h1>
 <p class="lead22">A clock has to be made of something. So does the memory that counts its turns. Can the same mathematical law describe what is measured, the device that measures it and the information that survives?</p></div>
-<div class="rail22"><a href="#R">13 linked studies</a><a href="#witness">R14 · One bit</a><a href="#window">R15 · One third</a><a href="#C">52 chapters</a><a href="#S">Companions</a><a href="#find">Search proofs and files</a><a href="papers.html">Earlier editions</a></div>
+<div class="rail22"><a href="#memory">R16–R18 · The memory test</a><a href="#R">R01–R13</a><a href="#witness">R14 · One bit</a><a href="#window">R15 · One third</a><a href="#C">52 chapters</a><a href="#S">Companions</a><a href="#find">Search proofs and files</a><a href="papers.html">Earlier editions</a></div>
 <section class="featured22"><div><h2>Catch the clock in the act</h2><p>Three machines copy a bit perfectly and return to the start. Stop halfway and compare the same joint event on two inputs. Under precise restrictions, the difference reveals a constraint on which parts interact.</p>
 <div class="rail22"><a href="records/00-RELAY.html">Try the model</a><a href="records/Inside-Relay/Clock-writes.pdf">Read the paper</a><a href="@SRC@Inside-Relay/RelayLaw.lean#L100">Read the theorem</a></div></div>
 <div class="bars22"><b>50 points · Minimum preparation cost</b><i></i><b>25 points · Pairwise at the width limit</b><i style="width:50%;background:#ffb780"></i>
@@ -113,6 +113,15 @@ def portal(shell):
 <p>The same paper constructs two worlds with different energy spectra that agree on every accessible local history. Both can protect a three-bit record against one phase flip.</p>
 <div class="rail22"><a href="records/Window/index.html">Change the range</a><a href="records/Window/Which-law.pdf">Nine-page paper</a><a href="@WIN@Checks.md">72 Lean statements</a><a href="@WIN@WindowLaw.lean#L75">Combined theorem</a><a href="@WIN@Trial.md">Experiment and controls</a></div>
 </section>
+<section id="memory" style="scroll-margin-top:4rem">
+<h2>What did the memory cost?</h2>
+<p class="lead22">A bit can supply all the energy for the change it records. Reverse the role of the bit. With stable calibration, two measurements separate the energy of the system from the energy of the memory. The model fails to identify the gap if the memory never changes.</p>
+<div class="rail22"><a href="records/Inside-Store/index.html">Reverse the bit</a><a href="@MEM@README.md">Reading order and checks</a><a href="@MEM@Inside-Store/Apparatus.md">Why the first experiment fails</a></div>
+<div class="line22" id="R16"><strong>R16</strong><a href="@MEM@Inside-Protocol/README.md">How long can a laboratory predict itself?</a><span><a href="@MEM@Inside-Protocol/Checks.md">9 Lean statements</a><a href="@MEM@Inside-Protocol/protocol.txt">Results</a></span></div>
+<div class="line22" id="R17"><strong>R17</strong><a href="@MEM@Inside-Pace/README.md">Can time reveal an invisible swap?</a><span><a href="records/Inside-Pace/index.html">Try it</a><a href="records/Inside-Pace/Invisible-swap.pdf">PDF</a><a href="@MEM@Inside-Pace/Checks.md">34 statements</a></span></div>
+<div class="line22" id="R18"><strong>R18</strong><a href="@MEM@Inside-Store/README.md">Can a memory measure the law that moves it?</a><span><a href="records/Inside-Store/index.html">Try it</a><a href="@MEM@Inside-Store/GapRead.lean">Lean</a><a href="@MEM@Inside-Store/Checks.md">32 statements</a></span></div>
+<p class="quiet22">R16 and R17 each start from R15. R18 tests the assumptions of R17. The independent reference, available interactions and measurement method remain inputs. Local proof checks cover the stated mathematics. No new hardware results are claimed.</p>
+</section>
 <section id="find"><h2>Find a proof or a paper</h2><p class="quiet22">Search this edition by question, file, definition or theorem name. A source match locates an argument. The checks for each study specify what has been verified. For all indexed libraries use the <a href="proofs.html">combined Lean directory</a>.</p>
 <div class="find22"><input type="search" id="lookup22" aria-label="Search research files" placeholder="Try PairGap, local gravity, memory or clock"><select id="kind22" aria-label="Source type"><option value="">All files</option>'''
     for typ in ['Writing','Lean','Interactive','PDF','Code','Evidence and files']:
@@ -147,14 +156,15 @@ def portal(shell):
     const last=q.split(' ').at(-1);
     const hit=n&&q&&(n.find(r=>clean(r[1])===q)||n.find(r=>clean(r[1]).split(' ').at(-1)===last)||n.find(r=>clean(r[1]).includes(last)));
     const a=document.createElement('a');
-    a.href=p.startsWith('Window/')?(['Interactive','PDF'].includes(k)?'records/'+p:'@WIN@'+p.slice(7)+(hit?'#L'+hit[0]:'')):p.startsWith('Witness/')?'@WIT@'+p.slice(8)+(hit?'#L'+hit[0]:''):(['Interactive','PDF'].includes(k)?'records/':k==='Writing'?'@READ@':'@SRC@')+p+(hit?'#L'+hit[0]:'');
+    const next=['Inside-Protocol/','Inside-Pace/','Inside-Store/'].some(folder=>p.startsWith(folder));
+    a.href=next?(['Interactive','PDF'].includes(k)?'records/'+p:'@MEM@'+p+(hit?'#L'+hit[0]:'')):p.startsWith('Window/')?(['Interactive','PDF'].includes(k)?'records/'+p:'@WIN@'+p.slice(7)+(hit?'#L'+hit[0]:'')):p.startsWith('Witness/')?'@WIT@'+p.slice(8)+(hit?'#L'+hit[0]:''):(['Interactive','PDF'].includes(k)?'records/':k==='Writing'?'@READ@':'@SRC@')+p+(hit?'#L'+hit[0]:'');
     a.textContent=p+(hit?' · '+hit[1]+' · line '+hit[0]:k==='Writing'?' · '+t:'');out.append(a)
    }
  }
  input.oninput=search;type.onchange=search;search()
 })()
 </script>'''
-    body=body.replace('@WIN@',d.PAGE_OF+'papers/window-2026-12-22/').replace('@WIT@',d.PAGE_OF+'papers/witness-2026-12-22/').replace('@SRC@',SOURCE).replace('@READ@',READ).replace('@ROOT@',d.PAGE_OF+F).replace('@INTERNAL@',d.PAGE_OF+'papers/internal-record-2026-12-21/README.md')
+    body=body.replace('@MEM@',d.PAGE_OF+'papers/memory-2026-12-23/').replace('@WIN@',d.PAGE_OF+'papers/window-2026-12-22/').replace('@WIT@',d.PAGE_OF+'papers/witness-2026-12-22/').replace('@SRC@',SOURCE).replace('@READ@',READ).replace('@ROOT@',d.PAGE_OF+F).replace('@INTERNAL@',d.PAGE_OF+'papers/internal-record-2026-12-21/README.md')
     return shell('records','What can a record reveal?', 'Search the Bounded Observer working papers, Lean proofs, calculations and interactive studies on quantum clocks, gravity, cosmology and memory.',body)
 
 def copies():
@@ -187,3 +197,14 @@ def copies():
     html=html.replace('<nav>','<nav><a href="../../records.html#window">All studies</a>',1)
     html=html.replace('</head>','<meta name="description" content="Test how an energy bound separates fixed quantum interactions after one third of a clock tick. A model comparison by Daniel John Murray."></head>')
     yield name,d.put(html,name).rstrip()+'\n'
+
+    for folder,desc in [
+        ('Inside-Pace','Compare two clock models by reversing an exchange and a wait in a finite quantum system.'),
+        ('Inside-Store','Change a memory bit and reverse its role to see when the cost of a rearrangement can be recovered.')]:
+        rel='papers/memory-2026-12-23/'+folder+'/'
+        name='records/'+folder+'/index.html'
+        html=(d.ROOT/rel/'index.html').read_text(encoding='utf8')
+        html=re.sub(r'href="([\w.-]+\.(?:lean|txt|md|py))"',lambda m:'href="'+d.PAGE_OF+rel+m[1]+'"',html)
+        html=html.replace('<nav>','<nav><a href="../../records.html#memory">All studies</a>',1)
+        html=html.replace('</head>','<meta name="description" content="'+desc+'"></head>')
+        yield name,d.put(html,name).rstrip()+'\n'

@@ -2,7 +2,7 @@
 
 # The Bounded Observer
 
-**Daniel John Murray · Ongoing research · 22 December 2026**
+**Daniel John Murray · Ongoing research · 23 December 2026**
 
 Before writing down what the world is made of, ask what someone inside it can do. Send a signal. Receive a return. Keep a mark. Compare it with another. **What mathematical structure must those comparisons have?**
 
@@ -10,7 +10,15 @@ Before writing down what the world is made of, ask what someone inside it can do
 
 [**Read the exact law**](papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L107) · [Where the size comes from](papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L215) · [Lean proof in both directions](papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L257) · [Prior work](papers/one-law-2026-12-17/REVIEWER_GUIDE.md)
 
-[**Explore the 22 December collection**](https://thantiklermcirony.github.io/bounded-observer/records.html) · [Reading order](papers/records-2026-12-22/ORDER.md) · [Search the proofs](https://thantiklermcirony.github.io/bounded-observer/records.html#find) · [Reproduce the checks](papers/records-2026-12-22/CHECKS.md)
+[**Explore the research through 23 December**](https://thantiklermcirony.github.io/bounded-observer/records.html) · [Reading order](papers/records-2026-12-22/ORDER.md) · [Search the proofs](https://thantiklermcirony.github.io/bounded-observer/records.html#find) · [Reproduce the checks](papers/records-2026-12-22/CHECKS.md)
+
+## What did the memory cost?
+
+A change costs one unit of energy. The memory bit pays that unit as it flips, so a first reading gives **zero**. Reverse the bit and the reading gives **two**. Average them and the original **one** reappears.
+
+In this finite quantum model, a stable memory can serve as the unit for comparing energy gaps across a system. That lets us test whether the gaps follow from independently supplied probabilities, without a time stamp on each trial. The test needs detectable transfers and matched measurements. Change the coupling during reversal and the answer can be wrong. These are calculated results awaiting physical tests.
+
+[**Reverse the bit**](https://thantiklermcirony.github.io/bounded-observer/records/Inside-Store/index.html) · [R16–R18 in order](papers/memory-2026-12-23/README.md) · [Nine-page clock paper](https://thantiklermcirony.github.io/bounded-observer/records/Inside-Pace/Invisible-swap.pdf) · [Detector derivation](papers/memory-2026-12-23/Inside-Store/README.md) · [Lean proofs](papers/memory-2026-12-23/Inside-Store/Checks.md) · [Failure cases](papers/memory-2026-12-23/Inside-Store/Apparatus.md)
 
 ## Can a memory tell what wrote it?
 
@@ -37,7 +45,7 @@ The same spectrum of energy levels and the same preparation cost can support **c
 
 **What would identify the interaction?** Two model machines agree on every smaller group of bits at equilibrium. After a controlled preparation, a single bit can give opposite answers with certainty. [Try the one-bit test](https://thantiklermcirony.github.io/bounded-observer/records.html#witness) · [Follow-up to R13](papers/witness-2026-12-22/README.md) · [Two tests and their error bounds in Lean](papers/witness-2026-12-22/WitnessLaw.lean#L56) · [32 local checks in seven further files](papers/witness-2026-12-22/Checks.md)
 
-The [project proof index](proofs/README.md) lists 5,655 public theorems and lemmas, including supporting results. The [new formal directory](papers/records-2026-12-22/PROOFS.md) covers 306 Lean files, including reused prerequisites. The [writer study](papers/records-2026-12-22/read/Inside-Relay/Checks.md) has 90 locally checked declarations in 23 files. [The 389 selected claims](docs/claims.md) include derivations, open tests and failures. These counts describe the record of work. The choice of universal dynamics, physical particle content and the emergence of life and conscious experience remain open.
+The [project proof index](proofs/README.md) lists 5,730 public theorems and lemmas, including supporting results. The [new formal directory](papers/records-2026-12-22/PROOFS.md) covers 306 Lean files, including reused prerequisites. The [writer study](papers/records-2026-12-22/read/Inside-Relay/Checks.md) has 90 locally checked declarations in 23 files. [The 394 selected claims](docs/claims.md) include derivations, open tests and failures. These counts describe the record of work. The choice of universal dynamics, physical particle content and the emergence of life and conscious experience remain open.
 
 **Why begin here?** A complete map can show two boundaries with six and four links. An observer can hear identical echoes from both, at every time. Even the best AI given only those echoes has a 50% chance of identifying an equally likely location. Change the available measurement and the difference becomes visible. The framework tells us when to stop improving a predictor and change the experiment.
 

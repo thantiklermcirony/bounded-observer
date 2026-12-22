@@ -45,6 +45,12 @@ LIBS = [
      "Three independent Lean Std files cover two choices, a proposed return model and finite follow-up. The results depend on the stated assumptions. Benefit to people remains an empirical question."),
     ("records", "Records, motion and gravity", RECORDS, "",
      "Thirteen separate models with selected local axiom reports. Search includes five public helpers outside those reports. The shared Ladder file and imported InsideKernel sources are indexed once. The site check verifies the records without compiling these models."),
+    ("labprotocol", "How long can a laboratory predict itself?", "papers/memory-2026-12-23/Inside-Protocol", "",
+     "R16. Nine local checks of the intervention and duration estimates under the stated bounds. The physical reduction is written separately."),
+    ("pace", "Can time reveal an invisible swap?", "papers/memory-2026-12-23/Inside-Pace", "",
+     "R17. Thirty-four local checks including the repeated-word criterion and the three-copy example. The operator and asymptotic arguments are written."),
+    ("store", "Can a memory measure the law that moves it?", "papers/memory-2026-12-23/Inside-Store", "",
+     "R18. Thirty-two local checks including the conservation obstruction, timing mixtures and reversal identities. Preparation and readout remain assumptions."),
     ("window", "Can a memory tell what wrote it?", "papers/window-2026-12-22", "",
      "R15. A short-wait test under the thermal assumptions, two exact returns and a sharp transition bound. The 72 statements were replayed locally with the earlier dependencies compiled separately. The physical test remains open."),
     ("witness", "Can an observer tell which law is running?", "papers/witness-2026-12-22", "",
@@ -234,7 +240,7 @@ def build():
         for path in paths:
             if path.startswith(lib["root"]+"/"):
                 f,rows,printed = scan(path,lib)
-                if ident in {"witness", "window"}:
+                if ident in {"witness", "window", "labprotocol", "pace", "store"}:
                     log=(ROOT/path).with_name(Path(path).stem+"-log.txt")
                     names=[r["name"] for r in rows if r["kind"]=="theorem"]
                     need(printed==names and len(names)>0 and log.read_text(encoding="ascii").splitlines()==
@@ -314,7 +320,7 @@ def landing(d):
         f"**{len(d['files'])} source files · {len(rows)-private:,} public theorems and lemmas · {private} private helpers**","",
         "Find a precise statement, see which programme claims cite it, and identify the workflow that checks it. "
         "Every declaration link opens its first line. Read the premises in the source before using the result.","",
-        "[22 December supplement · Lean sources](../papers/records-2026-12-22/PROOFS.md) · [Search the supplement](https://thantiklermcirony.github.io/bounded-observer/records.html#find) · "
+        "[R16–R18 · Memory and clocks](../papers/memory-2026-12-23/README.md) · [22 December supplement · Lean sources](../papers/records-2026-12-22/PROOFS.md) · [Search the supplement](https://thantiklermcirony.github.io/bounded-observer/records.html#find) · "
         "[Verification receipts](receipts.md) · [Claims and their theorems](claims.md) · [Machine-readable directory](index.json) · "
         "[Separate guide to 951 boundary and memory declarations](../papers/inside-2026-12-20/PROOFS.md) · [Supplementary model statements](../papers/records-2026-12-20/PROOFS.md) · [Link echo model](echo/README.md) · [IDA models](ida/README.md) · [Corrections](../papers/from-inside-2026-12-17/CORRECTIONS.md)","",
         "## Choose a question","",
@@ -345,6 +351,12 @@ def landing(d):
         job = f"[Workflow](../{lib['workflow']})" if lib["workflow"] else "Analysis only"
         if ident == "records":
             job = "[Local audits](../papers/records-2026-12-20/PROOFS.md)"
+        if ident == "labprotocol":
+            job = "[Local replay](../papers/memory-2026-12-23/Inside-Protocol/Checks.md)"
+        if ident == "pace":
+            job = "[Local replay](../papers/memory-2026-12-23/Inside-Pace/Checks.md)"
+        if ident == "store":
+            job = "[Local replay](../papers/memory-2026-12-23/Inside-Store/Checks.md)"
         if ident == "window":
             job = "[Local replay](../papers/window-2026-12-22/Checks.md)"
         if ident == "witness":
@@ -397,6 +409,12 @@ def page(d,lib):
         top.extend(["[Paper](../papers/one-law-2026-12-17/THE_ONE_LAW.md) · [Subsequent corrections](../papers/from-inside-2026-12-17/CORRECTIONS.md)",""])
     if lib["id"]=="records":
         top.extend(["[All papers](../papers/records-2026-12-20/README.md) · [Entries with reports](../papers/records-2026-12-20/PROOFS.md) · [Reproduction](../papers/records-2026-12-20/CHECKS.md)",""])
+    if lib["id"]=="labprotocol":
+        top.extend(["[Study](../papers/memory-2026-12-23/Inside-Protocol/README.md) · [Local checks](../papers/memory-2026-12-23/Inside-Protocol/Checks.md) · [Reading order](../papers/memory-2026-12-23/README.md)",""])
+    if lib["id"]=="pace":
+        top.extend(["[Study](../papers/memory-2026-12-23/Inside-Pace/README.md) · [Local checks](../papers/memory-2026-12-23/Inside-Pace/Checks.md) · [Reading order](../papers/memory-2026-12-23/README.md)",""])
+    if lib["id"]=="store":
+        top.extend(["[Study](../papers/memory-2026-12-23/Inside-Store/README.md) · [Local checks](../papers/memory-2026-12-23/Inside-Store/Checks.md) · [Reading order](../papers/memory-2026-12-23/README.md)",""])
     if lib["id"]=="window":
         top.extend(["[Paper](../papers/window-2026-12-22/Which-law.pdf) · [Proof guide](../papers/window-2026-12-22/Checks.md) · [Combined theorem](../papers/window-2026-12-22/WindowLaw.lean#L75) · [Proposed experiment](../papers/window-2026-12-22/Trial.md)",""])
     if lib["id"]=="witness":

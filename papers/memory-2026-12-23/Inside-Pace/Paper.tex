@@ -1,0 +1,233 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=24mm,bottom=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,xcolor,graphicx}
+\usepackage[colorlinks=true,urlcolor=sea]{hyperref}
+\definecolor{ink}{HTML}{132F43}
+\definecolor{sea}{HTML}{006C64}
+\definecolor{rust}{HTML}{AA431A}
+\definecolor{pale}{HTML}{EBF5F1}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\sffamily\bfseries\color{sea}\large #1}\par\nobreak}
+\newcommand{\hd}[2]{{\sffamily\bfseries\color{sea}\small #1}\par\vspace{2pt}{\sffamily\bfseries\fontsize{22}{25}\selectfont #2}\par\vspace{5pt}}
+\newcommand{\boxnote}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-20pt\relax}{\sffamily #1}}\endgroup\par\smallskip}
+\newcommand{\src}[1]{\par\smallskip{\sffamily\small\color{sea}#1}\par}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\pagestyle{empty}
+\begin{document}
+\color{ink}\raggedbottom\fontsize{11.55}{14.9}\selectfont\setlength{\emergencystretch}{2em}
+\hd{01 \quad THE EXPERIMENT}{Can time reveal an invisible swap?}
+{\sffamily Daniel John Murray \enspace / \enspace Bounded Observer \enspace / \enspace Working paper, 22 December 2026}
+
+Prepare a system with three possible readings. Take three independent copies. A particular exchange leaves their entire joint state unchanged. Even a perfect measurement of that state cannot tell whether the exchange took place.
+
+Now put a control bit into a superposition. In one branch swap first and wait. In the other wait first and swap. Recombine the branches and look for the minus sign on the control. The original probabilities have not changed. The relative phase can tell a different story.
+
+\boxnote{\textbf{Same reference, same first gap, opposite conclusions.} With reference weights \(25,20,16\), energy levels \(0,1,2\) give zero chance of a minus sign at every time. Levels \(0,1,3\) give \(114400/226981\), about \textbf{50.4\%}, at a wait of \(\pi\).}
+\begin{center}\includegraphics[width=\linewidth]{curve.pdf}\end{center}
+\sub{What principle would rule out the second clock?}
+Require that operations which barely disturb a reference cannot produce a substantial order signal in arbitrarily short waits, uniformly as more independent copies become available. We prove that this condition selects the logarithm of the reference as the generator, up to a common scale and energy origin. An ordering convention can then fix its sign.
+
+The condition is a physical proposal. The exact comparison above also shows how it could fail for a chosen reference. The broader question is which physical states deserve to be treated as references for time in the first place.
+\src{Model calculations throughout. No hardware data. The proof guide distinguishes 34 Lean declarations, written arguments and numerical tests.}
+\newpage
+\hd{02 \quad DECISION RULE}{A condition on what a clock can detect}
+Let \(\rho\) be a strictly positive density matrix on a finite complex space and \(H\) any time-independent Hermitian generator. No commutation, thermal relation or spatial geometry is assumed. Work in units \(\hbar=1\). On \(N\) independent copies put
+\[
+ \rho_N=\rho^{\otimes N},\qquad H_N=\sum_{r=1}^N H^{(r)},\qquad V_N(t)=e^{-itH_N}.
+\]
+For a unitary involution \(X=X^\dagger=X^{-1}\) on the copies define
+\[
+ d_N(X)=\tfrac12\|X\rho_N X^\dagger-\rho_N\|_1,\quad
+ A_N(X,t)=\tfrac14\|(V_N(t)X-XV_N(t))\sqrt{\rho_N}\|_2^2.
+\]
+The norms are trace and Hilbert--Schmidt. The first quantity tests a standalone change of the reference. The second is an ordinary outcome probability in the two-branch experiment on page 1. On the minus port the amplitude operator is half the difference of the branch operations. The control retains access to coherence that the individual density matrices discard.
+
+\boxnote{\textbf{Theorem 1.} For every sequence of copy counts, involutions and waits,
+\[
+ d_N(X)\longrightarrow0,\quad t\longrightarrow0
+       \quad\Longrightarrow\quad A_N(X,t)\longrightarrow0
+\]
+if and only if \(H=bI-c\log\rho\) for real \(b,c\). Copy counts may stay fixed or grow. The scale may be negative or zero.}
+\sub{Why one copy is insufficient}
+In a common eigenbasis put \(p_i=\rho_{ii}\), \(E_i=H_{ii}\). With a nondegenerate reference every exactly preserving unitary is diagonal, so any diagonal generator passes the exact one-copy check. At any fixed finite copy count, continuity at zero time is automatic. The proposed rule demands the same protection across sizes.
+
+Even exact symmetries at \emph{all} copy counts can be insufficient. Take \(p=(3,2,1)/6\). A word with counts \(n_0,n_1,n_2\) has weight \(3^{n_0}2^{n_1}/6^N\). Equality forces all counts to agree by unique factorization. Every additive diagonal energy is constant on those exact sectors. Page 6 shows what an approximately preserving swap reveals instead.
+\src{The postulate concerns the free waiting time. It does not bound the apparatus, the time to implement the exchange, or the cost of preparing the copies.}
+\newpage
+\hd{03 \quad NECESSITY}{Turn a rare comparison into a signal}
+\sub{First exclude a moving reference}
+If \(H\) fails to commute with \(\rho\), choose an involution \(X\) reversing the sign on one spectral subspace of \(\rho\) so \(H'=XHX\ne H\). This leaves \(\rho\) unchanged. Write \(g(t)=\Tr(\rho e^{itH'}e^{-itH})\). Conjugation by \(X\) makes \(g\) real. Expansion gives
+\[
+ g(t)=1-\tfrac12t^2\Tr\{\rho(H'-H)^2\}+O(t^3).
+\]
+Faithfulness makes the coefficient strictly positive in magnitude. On \(N\) copies use \(X^{\otimes N}\) and \(t=T/\sqrt N\). The signal tends to \((1-e^{-T^2\Tr\{\rho(H'-H)^2\}/2})/2>0\) for \(T>0\). Hence the rule forces commutation. Use a common eigenbasis from now on.
+
+\sub{Two words and one reversible operation}
+For two distinct words of equal length write their weights \(P,Q>0\), their log odds \(x=\log(P/Q)\), and their energy difference \(v\). Use \(M\) independent blocks. In a basis string interchange the two words in the first block containing either. Leave every other block unchanged. The selected block stays first after the change, so this permutation is its own inverse. No trials are discarded. With \(w=1-(1-P-Q)^M\), summing over pairs gives
+\[
+          d=w\tanh(|x|/2),\qquad A=w\sin^2(tv/2).
+\]
+The probability \(w\) can be made arbitrarily close to one. Consequently the condition on page 2 forces some \(\epsilon>0\), \(B<\infty\) such that \(|x|\le\epsilon\) implies \(|v|\le B\). Otherwise take \(|x|\to0\), \(|v|\to\infty\), \(w>1/2\) and \(t=\pi/|v|\).
+
+\sub{An elementary constraint on the gaps}
+Take two log-weight differences \(x,y\) with \(y>0\), and the corresponding energy differences \(u,v\). Signed repetitions interchange the roles of the words if needed. The band gives
+\[
+            |kx-ly|\le\epsilon\quad\Longrightarrow\quad|ku-lv|\le B .
+\]
+For every positive integer \(m\), approximate \(mx/y\) by a rational using Dirichlet's theorem so that \(k\ge m\) is a multiple of \(m\) and \(|kx-ly|\le\epsilon\). Thus \(k|u-vx/y|\le B+|v/y|\epsilon\). Let \(m\) increase. All gaps are proportional. Tied weights force tied energies by repetition, also for a uniform reference.
+\src{RatioBand, FirstPair, Pace and CommonPace check the scalar implication. The operator argument and reversible implementation are written proofs.}
+\newpage
+\hd{04 \quad SUFFICIENCY}{A bound independent of the copy count}
+Suppose \(H=bI-c\log\rho\). The same relation holds on every product with origin \(Nb\) and unchanged \(c\). For one such product write the weights as \(p_i\). In its eigenbasis let \(w_{ij}=|X_{ji}|^2=w_{ji}\). The squared norm in the signal expands to
+\[
+ A=\frac12\sum_{ij} w_{ij}(p_i+p_j)
+       \sin^2\!\left(\frac{ct}{2}(\log p_i-\log p_j)\right).
+\]
+For arbitrary unitary \(X\), the same expression is the average of the two signals for \(X\) and \(X^\dagger\). Define the affinity loss
+\[
+ L=\tfrac12\sum_{ij} w_{ij}(\sqrt{p_i}-\sqrt{p_j})^2
+       =\tfrac12\|\sqrt{\rho_N}-X\sqrt{\rho_N}X^\dagger\|_2^2.
+\]
+\boxnote{\textbf{Finite bound.} For every copy count and every such exchange,
+\[
+                   A_N(X,t)\le(1+2c^2t^2)L\le(1+2c^2t^2)d_N(X).
+\]
+This proves the reverse implication of Theorem 1.}
+\sub{Where the hyperbolic function enters}
+With \(u=\tfrac12\log(p_i/p_j)\), the arithmetic mean divided by the geometric mean is \(\cosh u\). The relative squared root difference is \(\cosh u-1\) after dividing by \(2\sqrt{p_ip_j}\). Hence for \(s=ct\),
+\[
+ \cosh u\,\sin^2(su)\le(\cosh u-1)+s^2u^2
+        \le(1+2s^2)(\cosh u-1).
+\]
+The second step uses \(u^2\le2(\cosh u-1)\). Multiply back and sum. The hyperbolic expression here is a property of ratios. It provides no inference about spatial curvature.
+
+\sub{Relating the loss to trace distance}
+For positive matrices \(C,D\) put \(R=C-D\). In an eigenbasis of \(R\) the diagonal entries of \(C+D\) dominate the absolute eigenvalues of \(R\). The trace norm dual bound and cyclicity give
+\[
+ \|C^2-D^2\|_1\ge\Tr\{\mathrm{sign}(R)(C^2-D^2)\}
+ =\Tr\{|R|(C+D)\}\ge\Tr(R^2).
+\]
+Apply this Powers--St{\o}rmer inequality to the two square roots. This proves \(L\le d_N\).
+\src{EchoGuard checks the hyperbolic estimate and finite sum inequality. The change from the matrix norms to those sums and the trace norm comparison are written here.}
+\newpage
+\hd{05 \quad CALIBRATION AND COMPOSITION}{When two clocks have to agree}
+A faithful mark with unequal weights fixes \(c\) uniquely once any one corresponding energy gap is supplied. To select \(c>0\), it suffices that one more probable level lie strictly lower in energy. The signal by itself is even in \(c\), and a static generator also passes.
+
+\sub{Independent clocks}
+Consider two nonuniform faithful marks with populations \(p_i,q_j\) and independently running energies \(E_i,F_j\). Suppose each individually satisfies Theorem 1. The product satisfies it exactly when both use the same \(c\). Indeed, on the product
+\[
+ E_i+F_j=b-c\log(p_iq_j).
+\]
+Holding either coordinate fixed gives both individual laws with the same slope. Conversely add the individual laws. Two clocks can each pass in isolation and fail the joint test if their references represent different temperatures. The argument supplies a consistency test for a joint equilibrium reference.
+
+\sub{The connection to the return law}
+The original Bounded Observer exchange condition, with its assumptions on composition, complex weights and positivity, supplies a finite representation \(Q\). A chosen word \(z\) gives a mark \(Q(zz^*)/\Tr Q(zz^*)\) when defined. We require faithfulness. For a nonuniform mark in the diagonal model, a weak version of the new test suffices. Some fixed positive thresholds for disturbance and wait must keep the signal at most one half for every first-hit comparison on page 3.
+
+That weak test is equivalent to an affine log spectrum. Necessity follows by the band argument. Sufficiency follows from page 4 for actual swaps, or from the direct scalar bounds in FirstPair. With one oriented gap it is therefore equivalent to the old ordering rule for repeated histories. The two formulations motivate different experiments. They do not give two independent pieces of evidence for thermal equilibrium.
+\boxnote{\textbf{Remaining choice.} For any nontrivial finite Hermitian \(H\) and \(c>0\), the reference \(e^{-H/c}/\Tr e^{-H/c}\) passes. For fixed \(\rho\) this result constrains \(H\). Allowing the reference to be fitted to each candidate restores the freedom to choose any \(H\).}
+A useful empirical application must fix the reference independently of the proposed dynamics and specify which swaps can actually be performed. It must also determine which clock sets the scale.
+\src{PaceLaw.one connects the conditional test to the R15 theorem. CommonPace.agree checks the common-slope equivalence for product weights and additive energies.}
+\newpage
+\hd{06 \quad FINITE EXPERIMENTS}{Which swaps give a large contrast?}
+Take three copies with weights \(25,20,16\) divided by 61. In the basis of three-digit strings exchange each pair below, leaving all other strings fixed.
+\[
+\begin{array}{ccc}
+011\leftrightarrow002&101\leftrightarrow020&110\leftrightarrow200\\
+&111\leftrightarrow012&\\
+112\leftrightarrow022&121\leftrightarrow202&211\leftrightarrow220
+\end{array}
+\]
+Each pair has equal weight since \(20^2=25\cdot16\). For levels \((0,1,e)\), every pair has gap magnitude \(|e-2|\). The swapped mass is \(2(3\cdot10000+8000+3\cdot6400)/61^3\). Therefore
+\[
+                  A(t)=\frac{114400}{226981}\sin^2((e-2)t/2).
+\]
+The logarithmic law predicts \(e=2\) when the first gap is one. The rival \(e=3\) preserves the reference and the single-system ordering. Both clocks return at \(2\pi\). The change of order at \(t=\pi\) distinguishes them. A smaller test with weights \(4,2,1\) divided by seven uses only \(02\leftrightarrow11\) and gives \(8/49\) against zero.
+
+\sub{When an exact swap cannot work}
+For \(p=(3,2,1)/6\), compare \((0,1,4)\) with the calibrated log spectrum \((0,1,\log3/\log(3/2))\). Shift symbol counts by \(z=(5,-8,3)\). Each pair has probability ratio \(243/256\), so its trace disturbance divided by its total mass is \(13/499\). The rival gap is four. At \(t=\pi/4\) its signal equals the total paired mass.
+
+For each count triple, the number of available strings is its multinomial coefficient. Arrange triples along chains with step \(z\). Starting at the heavier per-string end, match as many unused strings as possible to the next triple. Reuse none. The precise within-type matching is arbitrary.
+\begin{center}\sffamily\small
+\begin{tabular}{rrrr}
+\hline Copies & Trace distance & Rival signal & Log signal\\\hline
+8 & 0.000008 & 0.000297 & 0.000001\\
+56 & 0.012988 & 0.498557 & 0.001269\\
+57 & 0.013188 & 0.506204 & 0.001289\\
+200 & 0.024924 & 0.956700 & 0.002435\\\hline
+\end{tabular}
+\end{center}
+The simpler first-hit scheme for the same shift takes 2,333 blocks of eight to exceed one half. Copy counts ignore circuit cost. The 57-copy matching is a mathematical construction requiring extensive control.
+\src{SevenSwaps checks the full three-copy formula. The count comparison uses exact integers, with the final trigonometric values evaluated numerically in pace.py.}
+\newpage
+\hd{07 \quad SIGNAL SIZE}{What does the short-time signal measure?}
+For commuting \(H,\rho\), write \(\ell_i=\log p_i\) and define
+\[
+ \sigma^2=\min_{b,c}\sum_i p_i(E_i-b+c\ell_i)^2.
+\]
+Let \(h_i=E_i-b+c\ell_i\) at a minimizer. It has zero mean and \(\sum p_i h_i\ell_i=0\). The constant term suffices for a uniform reference. Define
+\[
+ B_N(T,\epsilon)=\sup_{X=X^\dagger=X^{-1},\,d_N(X)\le\epsilon}
+                    A_N(X,T/\sqrt N).
+\]
+\boxnote{\textbf{Theorem 2 (written proof).} Replace \(B_N\) by its limit superior or limit inferior as \(N\to\infty\), then take \(\epsilon\downarrow0\). Both resulting envelopes \(B^\pm(T)\) satisfy
+\[
+ \frac{1-e^{-2\sigma^2T^2}}{2}\le B^-(T)\le B^+(T)\le \min(1,\sigma^2T^2).
+\]
+In particular \(\lim_{T\to0}B^\pm(T)/T^2=\sigma^2\). The order of limits matters.}
+\sub{Upper bound}
+The product evolution factors into the logarithmic motion and the residual evolution \(R=\exp(-it\sum_r h^{(r)})\). Expand the commutator of the product. Multiply on the right by \(\sqrt{\rho_N}\) and use the triangle inequality. A right factor commuting with \(\rho_N\) preserves the norm if unitary. Thus the square root of the signal is bounded by the sum of the two separate square roots.
+
+The log contribution is at most \(\sqrt{(1+2c^2t^2)\epsilon}\). For the residual write \(RX-XR=(R-I)X-X(R-I)\). The reference mean of \((R-I)^\dagger(R-I)\) is at most \(s^2=Nt^2\sigma^2\), using the centered independent sum and the phase chord bound. Its mean after \(X\) is at most \(s^2+4\epsilon\), because this positive operator lies below \(4I\). Hence
+\[
+        \sqrt{A_N}\le \sqrt{(1+2c^2t^2)\epsilon}
+                      +\tfrac12(s+\sqrt{s^2+4\epsilon}),\qquad s\ge0.
+\]
+Substituting \(t=T/\sqrt N\) proves the upper bound, including the zero-residual case. In particular if \(t=o(N^{-1/2})\) and the disturbance vanishes, no fixed finite commuting model can give a persistent signal.
+\src{The coefficient is the squared residual of an ordinary weighted fit in the finite record space. It does not measure a distance in physical spacetime.}
+\newpage
+\hd{08 \quad ATTAINABILITY}{Pair opposite fluctuations}
+Assume \(\sigma>0\). For a random word let \(n_i\) be its counts, \(Z_N=(n-Np)\cdot h/(\sigma\sqrt N)\), \(v_i=p_i h_i/\sigma\). Then \(Z_N\) converges in distribution to a standard normal \(Z\). Also
+\[
+ \sum v_i=v\cdot\ell=0,\quad \sum v_i^2/p_i=1,\quad v\cdot E=\sigma .
+\]
+\textbf{Integer translations.} For any fixed \(y>0\) choose integer shifts \(z_N\) of total zero with \(z_N/\sqrt N\to-2yv\) and \(z_N\cdot\ell\to0\). To see why this is possible, round the first coordinates and adjust the last to enforce zero sum. The remaining log error stays bounded. The log values of all zero-sum integer vectors form an additive subgroup of the reals. In a bounded interval the closure of these errors has a finite net of any given accuracy, with centers in the subgroup. Subtract the corresponding integer corrections. For each accuracy their norms are bounded. Tighten accuracy in successive stages slowly enough that the correction remains \(o(\sqrt N)\).
+
+\textbf{Pairing.} Partition \(0<Z_N<K\) into bins of width \(\Delta\), taking \(K\) a multiple of \(\Delta\). For each center \(y\) translate that bin by its shift. The scalar displacement is \(-2y+o(1)\). Trim a vanishing strip at each endpoint so images lie inside the corresponding negative bins. Retain only source counts with \(\|n-Np\|\le R\sqrt N\). This costs \(O(R^{-2})\) mass by the second moment bound. Every translated count is admissible for sufficiently large \(N\) since all \(p_i>0\).
+
+For multinomial mass \(P_N(n)\), expanding the log factorials on this central set gives uniformly
+\[
+ \log\frac{P_N(n+z_N)}{P_N(n)}
+ =-\sum_i\frac{z_{N,i}(n_i-Np_i)}{Np_i}
+   -\frac12\sum_i\frac{z_{N,i}^2}{Np_i}+o(1)
+ =2yZ_N-2y^2+o(1).
+\]
+The expansion follows by summing \(\log(Np_i+r)\) for \(O(\sqrt N)\) terms with \(r=O(\sqrt N)\). The first-order Taylor remainders sum to \(O(N^{-1/2})\). The last display is bounded in magnitude by \(K\Delta+o(1)\). Per-word log weights differ by \(o(1)\), so the two multiplicities have ratio between \(e^{\pm(K\Delta+o(1))}\). Match the smaller count completely. The pairs are disjoint and the trace change vanishes.
+
+The phase gap divided by \(\sqrt N\) tends to \(-2y\sigma\). Both ends contribute. Taking \(N\) large, then \(R\) large, \(\Delta\) small and \(K\) large gives at least \(2\int_0^\infty\sin^2(T\sigma y)\,d\Phi(y)=(1-e^{-2T^2\sigma^2})/2\), where \(\Phi\) is the standard normal distribution. This proves the lower bound for every positive tolerance before it is sent to zero.
+\newpage
+\hd{09 \quad TESTS AND LIMITS}{What would count against the proposal?}
+\sub{A finite experiment}
+Prepare three independent systems with the specified \(25,20,16\) weights and a fresh control in \(\ket+\). Coherently apply the permutation before the wait on control zero and after the wait on control one. Measure the control in the \(X\) basis. A minus is a hit. Check both branches with the identity permutation and zero wait. Independently characterize phase offsets, pulse durations, leakage, population errors, unintended couplings and the time standard. A classical random choice between orders loses the needed interference.
+
+If independent calibration guarantees hit probability at most \(0.01\) under the first design and at least \(0.49\) under the rival, reject the first on two or more hits in eight independent runs at \(t=\pi\). Exact binomial tails give at most \(0.270\%\) false alarms and \(3.976\%\) misses, rounded upward. Calibration shots are additional. These assumed margins are substantial experimental requirements. The code verifies the count rule, not their feasibility.
+
+A nonzero probability of a minus sign at an exactly preserving exchange can contradict the log generator for that mark. It could also indicate a failure of the specified controls. An engineered rival is already a counterexample to treating every stationary reference as a clock. A successful experiment would distinguish the models under test. It would not prove universal selection.
+
+\sub{A check on the limiting claim}
+For \(p=(4,2,1)/7\) and \(E=(0,1,3)\), the count direction \(z=(1,-2,1)\) preserves log weight. Direct projection gives \(\sigma^2=(z\cdot E)^2/\sum z_i^2/p_i=4/91\). Within each equal-weight class pair the smallest energies with the largest. At 256 copies the exact finite curvature is \(0.0437393\), against \(4/91\simeq0.0439560\). At \(T=1/\sigma\) the numerical calculation gives \(0.431898\), close to the lower construction's limit \(0.432332\). The example illustrates the bound. The continuum argument on page 8 carries the proof.
+
+\sub{Context}
+{\small\raggedright
+\href{https://arxiv.org/abs/gr-qc/9406019}{Connes and Rovelli} relate statistical states and time through modular flow.
+\href{https://arxiv.org/abs/1412.5485}{Skrzypczyk, Silva and Brunner} use virtual temperatures to characterize complete passivity.
+\href{https://arxiv.org/abs/1912.07968}{Koukoulekidis et al.} give a geometric approach.
+\href{https://arxiv.org/abs/2512.13451}{Blakaj et al.} study dynamical stability under weak contact. Here the disturbance is that of a coherent exchange on independent copies and the observable compares two orders. The criteria have different physical inputs. See also \href{https://arxiv.org/abs/quant-ph/0610027}{Audenaert et al.} on trace distance and overlaps. No priority claim is made.\par
+\href{https://github.com/thantiklermcirony/bounded-observer/tree/edeebeec5e6f75697b6bf6f3f7f13ff74cb2db9f/papers}{Bounded Observer, pinned public edition}. The local Checks.md lists all proofs and the scope of the numerical replay.\par}
+\end{document}

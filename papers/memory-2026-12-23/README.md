@@ -1,0 +1,34 @@
+# The memory is part of the experiment
+
+**Daniel John Murray · 23 December 2026 · Research in progress**
+
+A memory bit can pay the entire energy cost of the change it records. The first reading then looks like a zero. Reverse the memory and the cost reappears. [Try the reversal](https://thantiklermcirony.github.io/bounded-observer/records/Inside-Store/index.html).
+
+## Reading order
+
+This supplement follows [R01–R13](../records-2026-12-22/ORDER.md), [R14](../witness-2026-12-22/README.md) and [R15](../window-2026-12-22/README.md). R16 and R17 start independently from R15. R18 builds on R17. The public copies use GitHub-compatible formula formatting, navigation and fresh checksums. Lean sources, compiler logs, calculations, PDF and interactive originals retain the exact locally tested bytes.
+
+| Study | Question and result | Read and check |
+|---|---|---|
+| R16 · Laboratory | How far can a lab forecast its own experiments? Under thermal and access assumptions a boundary measurement controls a finite sequence of interventions. Rare preparations can weaken the bound. | [Note](Inside-Protocol/README.md) · [9 Lean statements](Inside-Protocol/Checks.md) · [Numbers](Inside-Protocol/protocol.txt) |
+| R17 · Clock | Which energy spectra keep a nearly invisible exchange quiet at very short waits, uniformly across independent copies? Under the specified coherent access the answer is an affine function of log probability. | [Overview](Inside-Pace/README.md) · [Nine-page paper](Inside-Pace/Invisible-swap.pdf) · [34 Lean statements](Inside-Pace/Checks.md) · [Try it](https://thantiklermcirony.github.io/bounded-observer/records/Inside-Pace/index.html) |
+| R18 · Memory | Can a finite apparatus test that relation? A common energy-conserving exchange can lose all sensitivity. Two orientations of a different probe give a test with a common energy unit. | [Note](Inside-Store/README.md) · [32 Lean statements](Inside-Store/Checks.md) · [Limits and controls](Inside-Store/Apparatus.md) · [Try it](https://thantiklermcirony.github.io/bounded-observer/records/Inside-Store/index.html) |
+
+## What the result means
+
+The studies assume a finite quantum model. For a prescribed strictly positive reference in a known energy basis, the R18 test reconstructs relative gaps from transfer and correlation averages. A stable gain or a stable nonzero memory splitting can provide the common unit. The [combined statement](Inside-Store/GapRead.lean) retains the reconstruction hypotheses explicitly. The energy balances and the measurement settings are inputs. The reference probabilities must be specified independently. A departure from the prediction could come from the preparation, the apparatus or the proposed physical identification. There are no new hardware observations.
+
+## Reproduction
+
+Use the full checkout and leave the three sibling folders intact. Each Checks.md links the statements to their lines and lists the required versions. In this directory run the following with Python assertions enabled.
+
+    python -B Inside-Protocol/verify.py
+    python -B Inside-Pace/verify.py
+    python -B Inside-Store/verify.py
+
+Add --portable to check the archived reports and files without numerical libraries. For a local Lean rebuild, put the compiled dependencies through R15 on LEAN_PATH using the [preparation instructions](Inside-Store/Checks.md), then run the following.
+
+    python -B Inside-Protocol/verify.py --lean
+    python -B Inside-Store/verify.py --lean
+
+The second command rebuilds R17 before R18. The 75 new declarations include supporting lemmas. The reports identify the usual Lean axioms. Operator proofs and numerical calculations have their own stated scope. The website workflow checks archived reports and file hashes. The local compiler replay is separate. [Manifest](SHA256SUMS.txt) · [Search the studies](https://thantiklermcirony.github.io/bounded-observer/records.html#find) · [Previous public edition](https://github.com/thantiklermcirony/bounded-observer/tree/edeebeec5e6f75697b6bf6f3f7f13ff74cb2db9f)

@@ -1,4 +1,8 @@
-# What changed through 22 December 2026
+# What changed through 23 December 2026
+
+[R16–R18](../papers/memory-2026-12-23/README.md) add two research notes, a nine-page paper and two interactive comparisons. R16 gives a conditional laboratory error estimate. R17 tests a possible relation between the spectrum and the reference state. R18 includes the detector, a failure of the original comparison for conserved exchanges and a different probe. The 75 additional Lean declarations were checked locally with their prerequisites. No new physical data have been collected. [Try the reversal](../site/records/Inside-Store/index.html) · [Proof directory](../proofs/README.md)
+
+## 22 December 2026
 
 The [new research edition](../papers/records-2026-12-22/README.md) adds a searchable record of the 52 chapters, 13 later studies and companion notes, including [the internal reference](../papers/internal-record-2026-12-21/README.md). [Checks and limits](../papers/records-2026-12-22/CHECKS.md) · [Previous public baseline](https://github.com/thantiklermcirony/bounded-observer/tree/c6bf12fe34bd38f21261844b8117775915718c28)
 

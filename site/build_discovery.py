@@ -33,6 +33,8 @@ BUILT_BY["evidence.html"]="build_evidence.py"
 # Read current limits before the original release. Keep model context concise.
 WHOLE = [
     ("Current orientation", "README.md"),
+    ("The memory is part of the experiment", "papers/memory-2026-12-23/README.md"),
+    ("The memory reversal test and its assumptions", "papers/memory-2026-12-23/Inside-Store/README.md"),
     ("Records, interactions and the scope of the new work", "papers/records-2026-12-22/README.md"),
     ("Clock and record theorem under its assumptions", "papers/records-2026-12-22/collection/Inside-Relay/Proof.md"),
     ("What has been checked", "papers/records-2026-12-22/CHECKS.md"),

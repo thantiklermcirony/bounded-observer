@@ -60,7 +60,7 @@ def shell(slug,title,desc,body,script=False):
 <header class="mast"><div class="wrap bar"><a class="brand" href="index.html"><img src="media/mark.svg" width="38" height="38" alt="">The Bounded Observer</a>
 <nav class="links" aria-label="Primary">{items}<a class="git" href="{d.REPO}">GitHub ↗</a></nav></div></header>
 <main id="main" class="{'home' if slug=='index' else 'wrap'}">{body}</main>
-<footer class="wrap end"><div>Daniel John Murray · <a href="{d.ORCID}">ORCID</a><br>Ongoing research · 22 December 2026</div>
+<footer class="wrap end"><div>Daniel John Murray · <a href="{d.ORCID}">ORCID</a><br>Ongoing research · 23 December 2026</div>
 {links([('history.html','History'),('llms.txt','For AI'),(G+'CONTRIBUTING.md','Contribute'),(G+'CITATION.cff','Cite'),(G+'LICENSE-CONTENT','Reuse')])}</footer>
 </body></html>
 ''',page)
@@ -70,7 +70,7 @@ def quick_links():
     # use the same catalogue and anchors as the extension pages.
     groups=[
         ("Start here", '<circle cx="16" cy="16" r="13"/><path d="M5 19Q14 5 26 12Q25 24 5 19Z"/><circle class="dot" cx="23" cy="11" r="3"/>', [
-            ('records.html','22 December · All new papers, proofs and models'),
+            ('records.html','23 December · All new papers, proofs and models'),
             ('records/00-RELAY.html','Catch the clock in the act'),
             ('observer.html','Who checks the observer?'),
             (G+'docs/reading-order.md','What each result establishes'),
@@ -110,14 +110,14 @@ def quick_links():
 
 def home():
     body='''<div class="wrap"><div class="hero">
-<div><p class="over">22 December 2026 · Research by <a href="https://github.com/thantiklermcirony">Daniel John Murray</a></p>
+<div><p class="over">23 December 2026 · Research by <a href="https://github.com/thantiklermcirony">Daniel John Murray</a></p>
 <h1>What can you know <em>from inside?</em></h1>
 <p class="intro">Before choosing a geometry, ask what an observer inside the world can actually compare. One exchange rule gives a finite matrix description. How much further can we get when the clock and the memory have to obey the same law?</p>
 <div class="actions"><a class="button" href="records.html">Explore the research <span aria-hidden="true">→</span></a><a class="jump" href="#quick-links">Quick links <span aria-hidden="true">↓</span></a></div>
-<p class="author"><a href="records/Window/index.html">Try the one-third test</a> · <a href="echo.html">Compare echoes</a> · <a href="observer.html">Check your map</a> · <a href="#first-result">First proof</a> · <a href="intro.pdf">Introduction (PDF)</a></p></div>
+<p class="author"><a href="records/Inside-Store/index.html">Reverse the memory bit</a> · <a href="echo.html">Compare echoes</a> · <a href="observer.html">Check your map</a> · <a href="#first-result">First proof</a> · <a href="intro.pdf">Introduction (PDF)</a></p></div>
 <img class="heropic" width="620" height="610" src="media/return.svg" alt="An observer sends a signal from a ridge and receives a return from across the sky."></div>
 <div class="strip"><em>Go out. Come back. Compare.</em><span class="footnote">Working research · Independent review open</span></div></div>
-<div class="wrap">'''+block('Can a memory tell what wrote it?', '<p>Three machines copy the same bit. Change the input and look for three minus signs after <strong>one third of a tick</strong>. In the finite quantum model a specific writer gives <strong>18.75%</strong>. Every fixed sum of one- and two-qubit terms within the same energy range gives <strong>at most 6.25%</strong>. Widen that range and a pair control can imitate the result. Independent calibration and physical testing remain open.</p><br>'+links([('records/Window/index.html','Change the time and energy range'),('records/Window/Which-law.pdf','Nine-page paper'),(G+'papers/window-2026-12-22/Checks.md','72 Lean statements'),(G+'papers/window-2026-12-22/Trial.md','Proposed test'),('records/00-RELAY.html','Original copy test'),('records.html#witness','One-bit test'),('records.html#find','Search the collection')]),'record-test')+'</div>'+quick_links()+'''<div class="band"><div class="wrap pair">
+<div class="wrap">'''+block('What did the memory cost?', '<p>Imagine a change that costs one unit of energy. The bit that records it can supply that unit, so the first reading gives <strong>zero</strong>. Reverse the bit and the reading becomes <strong>two</strong>. Their average gives the original <strong>one</strong>. Try changing the calibration to see why the method can fail. The experiment tests a proposed link between probability and energy in a finite quantum model. The predictions await a physical test.</p><br>'+links([('records/Inside-Store/index.html','Reverse the bit'),('records.html#memory','Read R16–R18'),('records/Inside-Pace/Invisible-swap.pdf','Clock paper'),(G+'papers/memory-2026-12-23/Inside-Store/Checks.md','Detector proofs'),(G+'papers/memory-2026-12-23/Inside-Store/Apparatus.md','Limits and controls')]),'memory-test')+block('Can a memory tell what wrote it?', '<p>Three machines copy the same bit. Change the input and look for three minus signs after <strong>one third of a tick</strong>. In the finite quantum model a specific writer gives <strong>18.75%</strong>. Every fixed sum of one- and two-qubit terms within the same energy range gives <strong>at most 6.25%</strong>. Widen that range and a pair control can imitate the result. Independent calibration and physical testing remain open.</p><br>'+links([('records/Window/index.html','Change the time and energy range'),('records/Window/Which-law.pdf','Nine-page paper'),(G+'papers/window-2026-12-22/Checks.md','72 Lean statements'),(G+'papers/window-2026-12-22/Trial.md','Proposed test'),('records/00-RELAY.html','Original copy test'),('records.html#witness','One-bit test'),('records.html#find','Search the collection')]),'record-test')+'</div>'+quick_links()+'''<div class="band"><div class="wrap pair">
 <img src="media/cuts.svg" width="600" height="344" alt="The same network seen from two stations, with six and four crossing links respectively.">
 <div><div class="over">One network, two listeners</div><h2>The echoes agree.<br>The boundaries differ.</h2>
 <p>Choose either station and send one signal. Every ordinary return agrees, even if you wait forever. Yet six links leave one neighbourhood and four leave the other. One extra operation reveals the difference.</p>
@@ -197,7 +197,7 @@ def perspective():
 
 def labs():
     body=op('Models and experiments','The Observatory','Every extension starts with a question. What record is available, which comparison would change the answer, and what happened when the idea was tested?')
-    body+=links([('records.html','22 December · Interactive collection'),('records/00-RELAY.html','Copy a record'),('records/00-ODDS.html','Remember a lap'),('records/00-ATLAS.html','Test two-way influence')])
+    body+=links([('records.html','23 December · Interactive collection'),('records/00-RELAY.html','Copy a record'),('records/00-ODDS.html','Remember a lap'),('records/00-ATLAS.html','Test two-way influence')])
     body+=links([(G+'experiments/2026-12-19-measurements/README.md','Measurement studies'),('#boundary','The two observers'),('ida.html','IDA · Try the headband'),('#tools','Interactive labs and software'),('#extensions','Eight extensions'),('claims.html?kind=F','Failed claims')])
     body+='<br>'+block('Can you count a boundary?', '''<p>Two observers, 14 places and the same passive echoes. The extra comparison prepares matching records across a neighbourhood and exchanges them. It requires synchronised control, clean memory and repeated measurements. A classical procedure can match the averages.</p>
 <p><strong>Proposed demonstration.</strong> The algebra of the exchange has a Lean proof. The observer’s access to those operations is assumed. The demonstration leaves physical gravity open.</p><div class="actions"><a class="button" href="echo.html">Try the two observers →</a>'''+a(G+cat['echo']['href'],'Derivation and checks')+a('proofs.html?q=LinkEcho','Formal result')+'</div>','boundary')
@@ -213,8 +213,8 @@ def browse(mode):
         title='Lean proof index'
         desc='Search the formal statements by name, source file, library or claim. Follow each result to its exact line in the repository.'
         body=op('Verification','Find a proof',desc)
-        body+=links([(G+'proofs/window.md','R15 · 72 statements'),('records.html#find','Search the 22 December collection'),(G+'papers/records-2026-12-22/PROOFS.md','306 Lean source files'),(G+'papers/records-2026-12-22/collection/Inside-Relay/RelayLaw.lean#L100','Writer theorem'),(G+'papers/witness-2026-12-22/WitnessLaw.lean#L56','Interaction test theorem')])
-        body+='<p>The directory below includes the new studies and the earlier libraries. Reused sources are indexed once. The 22 December edition has separate local checks.</p>'
+        body+=links([(G+'proofs/store.md','R18 · 32 statements'),(G+'proofs/pace.md','R17 · 34 statements'),(G+'proofs/labprotocol.md','R16 · 9 statements'),(G+'proofs/window.md','R15 · 72 statements'),('records.html#find','Search the collection'),(G+'papers/records-2026-12-22/PROOFS.md','306 Lean source files'),(G+'papers/records-2026-12-22/collection/Inside-Relay/RelayLaw.lean#L100','Writer theorem'),(G+'papers/witness-2026-12-22/WitnessLaw.lean#L56','Interaction test theorem')])
+        body+='<p>The directory below includes the new studies and the earlier libraries. Reused sources are indexed once. The 22 and 23 December papers have separate local checks.</p>'
         body+=f'<p>The directory covers {len(proof["files"])} Lean files. Search returns {len(public):,} public declarations, including helper results. A formal proof checks a statement under its assumptions. The physical interpretation needs its own evidence.</p><br>'
         body+=links([(G+'proofs/README.md','Complete guide'),(G+'papers/inside-2026-12-20/PROOFS.md','951 statements in a separate guide'),(G+'papers/records-2026-12-20/PROOFS.md','19–20 December models'),(G+'proofs/receipts.md','Verification receipts'),(G+'proofs/index.json','JSON index'),('proofs.html?q=LinkEcho','Echo example'),('proofs.html?kind=ida','IDA models')])
         source='proofs/README.md'
@@ -248,6 +248,7 @@ def browse(mode):
 
 def reading():
     body=op('Reading guide','Read in the right order','Start with the question. Read the current limits before the original arguments. Each paper keeps its original date and wording.')
+    body+=row('23 December · The memory is part of the experiment', 'R16 bounds forecasts in a thermal laboratory. R17 tests a relation between probabilities and energy. R18 asks what changes when the memory has to pay its own energy cost.', [('records/Inside-Store/index.html','Reverse the bit'),('records.html#memory','Read R16–R18'),('records/Inside-Pace/Invisible-swap.pdf','Clock paper'),(G+'papers/memory-2026-12-23/README.md','Reproduction')])
     body+=row('22 December · Can a memory tell what wrote it?', 'A sharp bound separates interaction models at one third of a tick. Two other worlds can remain indistinguishable through every local history.', [('records/Window/index.html','Try R15'),('records/Window/Which-law.pdf','Paper'),(G+'papers/window-2026-12-22/Checks.md','Proofs and checks')])
     body+=row('22 December · Testing a proposed interaction', 'Two equilibrium records agree on every smaller group of bits. One timed intervention can reveal the difference.', [('records.html#witness','Run the model'),(G+'papers/witness-2026-12-22/README.md','Paper and proofs')])
     body+=row('22 December · What can a record reveal?', 'Three machines agree at every complete tick. Look halfway between ticks to see which interactions are possible. The collection links the 52 chapters to 13 later studies and the companion calculations.',[('records.html','Browse the new work'),('records/Inside-Relay/Clock-writes.pdf','Clock and memory · PDF'),('records.html#find','Find a paper or proof'),(G+'papers/records-2026-12-22/CHECKS.md','Checks and limits')],id='records')

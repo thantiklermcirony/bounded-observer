@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can a memory measure the law that moves it? · Bounded Observer</title>
+<style>
+:root{--ink:#132f43;--muted:#475f6b;--sea:#006c64;--rust:#a53b12;--hair:#c9d8d2;--paper:#faf9f5;--pale:#edf6f1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);font:17px/1.54 system-ui,sans-serif;color:var(--ink)}
+header,main,footer{max-width:1120px;width:92%;margin:auto}
+header,footer{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:22px 0;font-size:.87rem}
+header{border-bottom:1px solid var(--hair)}
+footer{border-top:1px solid var(--hair);color:var(--muted);margin-top:26px}
+nav{display:flex;gap:16px;flex-wrap:wrap}a{color:var(--sea);text-underline-offset:4px}
+label,.eyebrow{font-size:.82rem;font-weight:720;letter-spacing:.06em}
+.eyebrow{color:var(--sea);text-transform:uppercase}h1,h2{font-family:Georgia,serif;font-weight:500;margin:0;line-height:1.08}h1{font-size:clamp(2.1rem,5vw,4.2rem);letter-spacing:-.04em;margin-top:32px}h2{font-size:1.58rem}
+p{margin:12px 0 18px}.lede{max-width:74ch;font-size:1.12rem}
+.tools{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr);gap:26px;align-items:center}
+figure{margin:0;background:white;padding:14px;border:1px solid var(--hair);border-radius:12px}
+svg{display:block;width:100%;overflow:visible;font:14px system-ui}
+figcaption,.explain{font-size:.91rem;color:var(--muted)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.87rem;font-weight:700;padding:5px 8px}
+.teal{color:var(--sea)}.orange{color:var(--rust)}
+label{display:flex;justify-content:space-between;gap:12px}input{width:100%;accent-color:var(--sea);margin:9px 0 14px;cursor:pointer}
+button{background:transparent;border:1px solid var(--hair);border-radius:22px;padding:7px 13px;color:var(--ink);font:600 .87rem system-ui;cursor:pointer}
+button:hover{background:var(--sea);color:white}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #bf6900;outline-offset:3px}
+.controls{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:22px}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--hair);margin-top:22px;padding-top:18px}
+.nums div{padding:6px 10px;font-size:.94rem}.nums strong{display:block;font-variant-numeric:tabular-nums;font-size:clamp(1.4rem,4vw,2.8rem);line-height:1.2}
+#outcome{padding:18px;background:var(--pale);border-left:4px solid var(--sea)}
+.notes{display:grid;grid-template-columns:repeat(2,1fr);gap:30px;margin:24px 0 0}
+@media(max-width:820px){.tools,.notes{grid-template-columns:1fr}.notes{gap:6px}figure{padding:6px}.nums div{font-size:.8rem;padding:4px}.legend{font-size:.79rem}figcaption{padding:4px}header{padding-bottom:12px}}
+
+.tools>*{min-width:0}.row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.readouts{padding:14px 0;display:grid;grid-template-columns:auto auto;gap:10px;font-size:1rem}
+.track{height:12px;background:#e5ebe9;overflow:hidden;border-radius:10px;grid-column:1/-1}
+.track span{display:block;height:100%;background:var(--sea)}
+output{font-variant-numeric:tabular-nums}button[aria-pressed=true]{background:var(--ink);color:white}
+.occ{display:flex;justify-content:space-between;margin:14px 0 8px;font-size:1rem;font-weight:bold}
+.swap{font-family:ui-monospace,monospace;line-height:2.1;background:var(--pale);padding:8px 12px;display:block;border-radius:5px;white-space:normal}
+aside{padding:8px;border:1px solid var(--hair)}.nums{margin-top:14px}
+small{color:var(--muted)}summary{cursor:pointer;color:var(--sea)}
+.pair{display:grid;grid-template-columns:1fr auto;gap:4px 14px;padding:1rem 0 .7rem;align-items:center}.pair b{font-size:1.2rem;font-variant-numeric:tabular-nums}.pair output{font-variant-numeric:tabular-nums}.pair .bar{grid-column:1/-1;height:23px;background:#eff2f1;position:relative;border-radius:4px;overflow:hidden}.bar:after{content:"";position:absolute;left:50%;border-left:1px solid var(--ink);height:100%}.bar span{display:block;position:absolute;height:100%;background:var(--sea)}.bar span.left{background:var(--rust)}.axis{grid-column:1/-1;display:flex;justify-content:space-between;font-size:.82rem;color:var(--muted)}figure{padding:clamp(10px,2.3vw,25px)}.nums{grid-template-columns:repeat(3,minmax(0,1fr))}#outcome{min-height:75px}.pair small{grid-column:1/-1}.nums strong{font-size:clamp(1.2rem,4vw,2.4rem)}@media(max-width:490px){.pair{font-size:.92rem}.pair b{font-size:1rem}.nums div{font-size:.72rem}.nums strong{font-size:1.15rem}.lede{font-size:1rem}.pair{gap:4px}}
+</style></head>
+<body>
+<header><span class="eyebrow">Bounded Observer &nbsp; / &nbsp; 23 Dec 2026</span><nav><a href="README.md">Research note</a><a href="Apparatus.md">Limits</a><a href="Checks.md">Proofs</a></nav></header>
+<main>
+<h1>What did the memory cost?</h1>
+<p class="lede">Two systems can rearrange from 11 to 02. The memory records the change. Its own energy can hide the cost of the rearrangement. Reverse the memory’s role and average the two readings.</p>
+<div class="tools">
+<figure>
+<div class="eyebrow">Energy in units of the first gap</div>
+<div class="pair">
+<span>Forward &nbsp; 1 → 0</span><b id="r1"></b>
+<div class="bar"><span id="b1"></span></div>
+<small id="f1"></small></div>
+<div class="pair">
+<span>Reversed &nbsp; 0 → 1</span><b id="r2"></b>
+<div class="bar"><span id="b2"></span></div>
+<small id="f2"></small></div>
+<div class="pair">
+<span><strong>Average reading</strong></span><b id="r3"></b>
+<div class="bar"><span id="b3"></span></div>
+<div class="axis"><span>−3</span><span>0</span><span>+3</span></div>
+</div>
+<figcaption>Each reading is −g × mean correlation ÷ transfer probability. The estimate uses the original coupling g in both runs. A missing bar with “unknown” means the memory provides no usable change.</figcaption>
+</figure>
+<section>
+<div class="controls"><button id="mask">Hide a gap</button><button id="law">Equal spacing</button><button id="drift">Gain drift</button><button id="blind">Mixed bit</button></div>
+<label for="e">Last energy e <output id="eo"></output></label><input id="e" type="range" min="1" max="3" step=".01" value="3">
+<label for="k">Memory gap k <output id="ko"></output></label><input id="k" type="range" min="0" max="2" step=".01" value="1">
+<label for="gain">Reversed coupling <output id="gaino"></output></label><input id="gain" type="range" min="1" max="2" step=".01" value="1">
+<label for="pur">Prepared bit bias <output id="puro"></output></label><input id="pur" type="range" min="0" max="1" step=".01" value="1">
+<p class="explain">At full bias the bit starts in the chosen state. Zero bias gives both states the same probability.</p>
+</section>
+</div>
+<div class="nums" aria-live="polite"><div>True cost e − 2<strong id="real"></strong></div><div>Inferred cost<strong id="inferred"></strong></div><div>Estimation error<strong id="error"></strong></div></div>
+<p id="outcome" aria-live="polite"></p>
+<div class="notes"><section><h2>Why zero matters</h2><p>With probabilities 25, 20 and 16 divided by 61, the arrangements 11 and 02 occur equally often. If energy follows the proposed logarithmic law, those arrangements must cost the same. Here that means e = 2.</p></section>
+<section><h2>What the bars assume</h2><p>The display averages each run over a full oscillation. Both runs have the same two input probabilities and the same memory splitting. Only one pair of states interacts. Correlation and transfer are measured on separate matched preparations.</p></section></div>
+</main>
+<footer><span>Daniel John Murray · Finite model · No hardware data</span><a href="store.txt">Calculated tests and counterexamples</a></footer>
+<script>
+const $=x=>document.getElementById(x),g=1/(2*Math.sqrt(3)),a=400/3721
+const fmt=v=>v===null?'unknown':(Math.abs(v)<5e-9?0:v).toFixed(3)
+function plot(i,v){
+ const bar=$('b'+i),x=v===null?0:v*100/6
+ bar.style.width=Math.abs(x)+'%';bar.style.left=(50+Math.min(x,0))+'%';bar.classList.toggle('left',x<0)
+ $('r'+i).textContent=fmt(v)
+}
+function draw(){
+ let [e,k,m,p]=['e','k','gain','pur'].map(key=>+$(key).value)
+ $('eo').textContent=e.toFixed(2);$('ko').textContent=k.toFixed(2)
+ $('gaino').textContent=m.toFixed(2)+' × g';$('puro').textContent=Math.round(100*p)+'%'
+ let v=e-2
+ function read(n,delta,c){
+   let d=p*a*c*c/(2*(c*c+delta*delta/4)),y=-delta*d/c
+   let cost=d?-g*y/d:null
+   plot(n,cost)
+   $('f'+n).textContent='Net transfer '+(100*d).toFixed(3)+'% · correlation '+(Math.abs(y)<1e-11?0:y).toFixed(5)
+   return cost
+ }
+ let x=read(1,v-k,g),z=read(2,v+k,g*m),r=p?(x+z)/2:null
+ plot(3,r)
+ $('real').textContent=fmt(v);$('inferred').textContent=fmt(r);$('error').textContent=fmt(p?r-v:null)
+ $('outcome').textContent=!p?'Inconclusive. The two connected states have equal initial weights. Nothing changes, whatever the energy gap.':Math.abs(r-v)>1e-8?'Calibration failed. The reversed coupling changed, so averaging with the original calibration gives the wrong cost.':m!==1?'The changed coupling happens to leave the answer unchanged at this setting. Try a different memory gap.':Math.abs(v)<1e-8?'The energy spacings match the proposed law. Reversing the bit cancels its energy exactly.':Math.abs(x)<1e-8?'The forward reading alone is zero. The memory paid the full cost. Reversing it exposes the hidden gap.':'The inferred cost agrees with the true cost. The nonzero result rules out the proposed law for this chosen reference and spectrum.'
+}
+function setModel(e,k,m,p){for(let [id,x] of Object.entries({e,k,gain:m,pur:p}))$(id).value=x;draw()}
+for(let [id,preset] of Object.entries({mask:[3,1,1,1],law:[2,1,1,1],drift:[2,1,2,1],blind:[3,1,1,0]}))$(id).onclick=()=>setModel(...preset)
+for(let el of document.querySelectorAll('input'))el.oninput=draw
+draw()
+</script></body></html>

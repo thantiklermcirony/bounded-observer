@@ -1,5 +1,7 @@
 # What follows from the law?
 
+**23 December 2026.** The [memory test](../papers/memory-2026-12-23/Inside-Store/README.md) needs a specified energy basis, an independent reference, stable interaction settings, nonzero transfers and access to matched correlation and population measurements. Reversal removes the unknown memory splitting from one estimate. A fixed splitting can alternatively supply the unit for all probes. [A common conserved swap can give identical signals for distinct laws](../papers/memory-2026-12-23/Inside-Store/Apparatus.md). The [ideal clock criterion](../papers/memory-2026-12-23/Inside-Pace/README.md) assumes access across unbounded copy counts.
+
 **22 December 2026.** [The new argument](../papers/records-2026-12-22/README.md) begins with the finite representation. The [clock calculation](../papers/records-2026-12-22/read/Inside-Relay/Proof.md) adds a faithful reference, aligned energies, ordering comparisons on independent copies, physical motion under the selected generator and a readable apparatus. Neither the choice of interaction nor the contents of the physical universe have been deduced from the trace law. [Formal scope](../papers/records-2026-12-22/CHECKS.md)
 
 The [one-third test](../papers/window-2026-12-22/Trial.md) needs a fixed three-qubit split, a known full spectral width and coherent preparation. The [local factorization test](../papers/window-2026-12-22/Which-law.pdf) uses a faithful state and complex ordered measurements. These conditions have to be checked in the physical system.

@@ -39,6 +39,10 @@ Run **python site/verify.py** alone for a read-only check of the saved edition. 
 
 Use **python proofs/build_index.py --check --verify-echo --verify-ida** with the pinned Lean toolchain for the separate echo and IDA models. The three older proof libraries have their own workflows and dependency pins. See [verification receipts](proofs/receipts.md). A source check alone does not replay Lean proofs. The toolkit and IDA test jobs are defined in [.github/workflows/tests.yml](.github/workflows/tests.yml).
 
+## Check the detector studies · 23 December 2026
+
+Keep the sibling folders in [R16–R18](papers/memory-2026-12-23/README.md) together. Each verify.py runs its numerical replay by default. The site check verifies saved files and reports with --portable and checks the public PDF copy. Follow the study instructions for a clean local Lean replay with the R15 prerequisites.
+
 ## Check the boundary and memory supplement · 20 December 2026
 
 Run `python -B papers/inside-2026-12-20/check_release.py` from the repository root. The [18-paper guide](papers/inside-2026-12-20/README.md) describes the inventory, statement references and [phase counterexample](papers/inside-2026-12-20/CORRECTION.md). For the optional offline calculations, follow the [replay instructions](papers/inside-2026-12-20/CHECKS.md) and [paper 18](papers/inside-2026-12-20/18-boundary/README.md), then append `--full`. Keep the reduced public editions, original digests and [separate Lean guide](papers/inside-2026-12-20/PROOFS.md) together.
