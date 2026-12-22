@@ -1,6 +1,6 @@
 # Lean proof directory
 
-**478 source files · 5,551 public theorems and lemmas · 19 private helpers**
+**485 source files · 5,583 public theorems and lemmas · 19 private helpers**
 
 Find a precise statement, see which programme claims cite it, and identify the workflow that checks it. Every declaration link opens its first line. Read the premises in the source before using the result.
 
@@ -36,6 +36,7 @@ Find a precise statement, see which programme claims cite it, and identify the w
 | [Proposed link echo extension](echo.md) | 1 | 12 | 0 | [Workflow](../.github/workflows/echo-proof.yml) |
 | [IDA decision and return models](ida.md) | 3 | 26 | 2 | [Workflow](../.github/workflows/echo-proof.yml) |
 | [Records, motion and gravity](records.md) | 70 | 559 | 6 | [Local audits](../papers/records-2026-12-20/PROOFS.md) |
+| [Can an observer tell which law is running?](witness.md) | 7 | 32 | 0 | [Local replay](../papers/witness-2026-12-22/Checks.md) |
 | [Records, interactions and observers](reader.md) | 289 | 2570 | 10 | [Local reports and limits](../papers/records-2026-12-22/CHECKS.md) |
 | [Clock and boundary tests](control.md) | 38 | 541 | 0 | [Local audit](../papers/clock-control-2026-12-20/Proof-audit.txt) |
 | [The Cost of a Boundary](boundary.md) | 2 | 31 | 0 | [Local audit](../papers/inside-2026-12-20/18-boundary/Proof-audit.txt) |

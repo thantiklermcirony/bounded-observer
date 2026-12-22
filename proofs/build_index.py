@@ -45,6 +45,8 @@ LIBS = [
      "Three independent Lean Std files cover two choices, a proposed return model and finite follow-up. The results depend on the stated assumptions. Benefit to people remains an empirical question."),
     ("records", "Records, motion and gravity", RECORDS, "",
      "Thirteen separate models with selected local axiom reports. Search includes five public helpers outside those reports. The shared Ladder file and imported InsideKernel sources are indexed once. The site check verifies the records without compiling these models."),
+    ("witness", "Can an observer tell which law is running?", "papers/witness-2026-12-22", "",
+     "Follow-up to R13. Thirty-two results on testing a candidate generator with accessible returns, including error bounds. The parity example has a written proof and a numerical check. Local Lean replay with the R13 prerequisites compiled separately."),
     ("reader", "Records, interactions and observers", CURRENT, "",
      "22 December collection. Per-study checks and independent build environments. Seventeen identical InsideKernel prerequisites use their original entries. One declaration named Delayed.drift shares its spelling with a different earlier module. The new display label names its source. See the supplement for which claims were checked locally."),
     ("control", "Clock and boundary tests", "papers/clock-control-2026-12-20", "",
@@ -230,6 +232,12 @@ def build():
         for path in paths:
             if path.startswith(lib["root"]+"/"):
                 f,rows,printed = scan(path,lib)
+                if ident == "witness":
+                    log=(ROOT/path).with_name(Path(path).stem+"-log.txt")
+                    names=[r["name"] for r in rows if r["kind"]=="theorem"]
+                    need(printed==names and len(names)>0 and log.read_text(encoding="ascii").splitlines()==
+                         ["'"+name+"' depends on axioms: [propext, Classical.choice, Quot.sound]" for name in names],
+                         "Interaction test log differs: "+path)
                 if ident == "reader":
                     if path == CURRENT+"/Rescue-Window/Commands/Delayed.lean":
                         for row in rows:
@@ -335,6 +343,8 @@ def landing(d):
         job = f"[Workflow](../{lib['workflow']})" if lib["workflow"] else "Analysis only"
         if ident == "records":
             job = "[Local audits](../papers/records-2026-12-20/PROOFS.md)"
+        if ident == "witness":
+            job = "[Local replay](../papers/witness-2026-12-22/Checks.md)"
         if ident == "reader":
             job = "[Local reports and limits](../papers/records-2026-12-22/CHECKS.md)"
         if ident == "control":
@@ -383,6 +393,8 @@ def page(d,lib):
         top.extend(["[Paper](../papers/one-law-2026-12-17/THE_ONE_LAW.md) · [Subsequent corrections](../papers/from-inside-2026-12-17/CORRECTIONS.md)",""])
     if lib["id"]=="records":
         top.extend(["[All papers](../papers/records-2026-12-20/README.md) · [Entries with reports](../papers/records-2026-12-20/PROOFS.md) · [Reproduction](../papers/records-2026-12-20/CHECKS.md)",""])
+    if lib["id"]=="witness":
+        top.extend(["[Paper](../papers/witness-2026-12-22/README.md) · [Replay](../papers/witness-2026-12-22/Checks.md) · [Combined theorem](../papers/witness-2026-12-22/WitnessLaw.lean#L56)",""])
     if lib["id"]=="reader":
         top.extend(["[Ordered studies](../papers/records-2026-12-22/ORDER.md) · [Reproduction](../papers/records-2026-12-22/CHECKS.md)",""])
     if lib["id"]=="control":
