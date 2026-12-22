@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>The return test · Bounded Observer</title>
+<style>
+:root{--ink:#172e3b;--dim:#485f6a;--paper:#f7f5ee;--hair:#cfd4d0;--ocean:#092c39;--mint:#7ce5c9;--gold:#ffd78a;--coral:#ff9569;--link:#006c64;--mono:Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.45 "Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper)}
+main{width:min(1136px,93%);margin:auto}
+h1,h2,h3,figure,p,fieldset{margin:0}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.045em;line-height:1.08}
+h1{font-size:clamp(47px,5.35vw,72px)}
+h2{font-size:clamp(28px,2.9vw,40px)}
+h3{font-size:17px;letter-spacing:-.45px}
+p{color:var(--dim);font-size:15px}
+header,footer,.row,.head,.keys,.choices,.dials,.tags,.axis,.quick{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:17px 0;border-bottom:1px solid var(--hair)}
+.brand{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:650;letter-spacing:-.45px}
+.tag,footer,.tiny{font:600 12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:1.05px;color:var(--dim)}
+.tag{color:var(--link)}
+.tag em{color:var(--dim);margin-right:8px;font-style:normal}
+.tiny{font-size:11px;letter-spacing:.5px}
+.intro{display:grid;grid-template-columns:1.1fr 1fr;gap:4%;align-items:center;padding:24px 0 28px}
+.intro p{font-size:17px;max-width:540px}
+.lab{display:grid;grid-template-columns:1.1fr 1fr;gap:17px 4%;align-items:start;grid-template-areas:"scope action" "scope chart";grid-template-rows:auto 1fr}
+.lab>*{min-width:0}
+input,button,select,summary{font:inherit;color:inherit;cursor:pointer}
+button,select{border:1px solid var(--hair);border-radius:6px;background:#fffef9}
+button:hover,select:hover,summary:hover{background:#e6ebe5}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #dc6132;outline-offset:2px}
+button[aria-pressed=true]{background:var(--ocean);color:white;border-color:var(--ocean)}
+.scope{grid-area:scope;color:white;border-radius:13px;background:var(--ocean);overflow:hidden}
+.head{padding:21px 25px 12px;align-items:flex-start}
+.head .tiny{color:#b4cbd1}
+.head>div:last-child{text-align:right}
+.readout{display:block;font:500 36px/1.14 var(--mono);letter-spacing:-1.5px;color:white;margin:3px 0 0}
+#survival{color:var(--mint)}
+#escaped{color:var(--coral)}
+.bar{height:6px;margin:0 25px;border-radius:4px;overflow:hidden;background:var(--coral)}
+#kept{background:var(--mint);height:100%}
+#network{display:block;width:100%;margin-top:6px;text-anchor:middle}
+.loop{stroke-width:3;stroke:#59848e;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.route{stroke-width:3;stroke:#74bebb;fill:none;stroke-linecap:round}
+.inactive{stroke-dasharray:5 7;stroke:#486977;stroke-width:2}
+.slot circle.back{fill:#123d4d;stroke:#64919c;stroke-width:1.8}
+.slot:focus circle.back,.slot:hover circle.back{stroke:white;stroke-width:3}
+.slot circle.arc{fill:none;stroke-width:5;stroke:var(--mint)}
+.slot text{font:500 16px var(--mono);fill:#cbe0e0}
+.slot{outline:none;cursor:help}
+.slot.done text{fill:white;font-weight:bold}
+.slot.idle circle.back{stroke-dasharray:3 4;stroke:#688596;fill:var(--ocean)}
+.slot.idle text{fill:#8097a2}
+.nlabel{font:500 15px var(--mono);fill:#b9d5d9;letter-spacing:1px}
+.ntitle{font:600 21px "Segoe UI",Arial,sans-serif;fill:white}
+.prob{font:500 20px var(--mono);fill:var(--mint)}
+.detail{margin:0 24px 10px;display:flex;align-items:baseline;justify-content:space-between;gap:12px;color:#cae1e5;font-size:13px}
+.detail button{background:none;color:#c1e6e2;border:none;border-bottom:1px dotted #c1e6e2;border-radius:0;white-space:nowrap;padding:0}
+.diagramNote{padding:2px 24px 15px;color:#b6ced4;font-size:13px;line-height:1.4}
+#raw{font:12px/1.6 var(--mono);color:#ffe3a8;display:block;padding:1px 0 0}
+.slotrow{display:grid;grid-template-columns:1fr repeat(5,1.2fr);font:13px var(--mono);text-align:right;gap:5px}
+.slotrow span:first-child{text-align:left}
+#slotValues{padding:4px 24px 14px;line-height:1.6;color:#cde6e8}
+#slotValues .slotrow{padding:3px 0}
+#slotValues .slotrow:first-child{color:var(--gold)}
+.controls{background:#153c4b;padding:16px 24px 21px}
+.controls .tiny{color:#d8e8eb}
+.controls button{border-color:#557580;background:#153c4b;color:white;min-height:35px}
+.controls button:hover,.controls button[aria-pressed=true]{background:#315966;border-color:#b6cfcd}
+.controls button[aria-pressed=true]{border-color:var(--mint);color:var(--mint)}
+#play{background:var(--mint);border-color:var(--mint);color:var(--ink);width:42px;flex-shrink:0}
+#play svg{width:16px;fill:currentColor;vertical-align:middle}
+.dials{margin:8px 0 12px;gap:8px}
+.dials button{width:37px;font-size:19px;flex-shrink:0}
+.dials input{width:100%;min-width:0}
+input[type=range]{height:32px;accent-color:var(--mint);margin:0}
+.quick{gap:7px}
+.quick button{flex:1;font:14px var(--mono);padding:0 3px}
+#timeLabel{font:21px var(--mono)}
+.action{grid-area:action}
+.action h3{margin-top:6px}
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:12px 0}
+.modes button{text-align:left;font-size:15px;font-weight:600;min-height:43px;display:flex;align-items:center;padding:8px 13px;gap:10px}
+.modes button:before{content:"";width:12px;height:12px;border:1px solid #82969d;border-radius:50%;flex-shrink:0;box-sizing:border-box}
+.modes [aria-pressed=true]:before{background:var(--mint);border-color:var(--mint);box-shadow:inset 0 0 0 2px var(--ocean)}
+#story{border-left:3px solid #db6c3e;padding:0 0 0 12px;min-height:44px}
+.state{padding:12px 0;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.state .selector{display:flex;gap:4px}
+.state button{width:37px;height:32px;font:15px var(--mono)}
+.keys{gap:7px;font-size:14px;font-weight:600}
+.key{font-size:14px;color:var(--dim)}
+.key strong{color:var(--ink);font-weight:650}
+.chart{grid-area:chart;border-top:1px solid var(--hair);padding-top:13px}
+.chart .row{gap:6px;align-items:baseline}
+#limit{font:500 22px var(--mono);white-space:nowrap;color:var(--link)}
+.chart svg,#altChart{width:100%;display:block;overflow:visible}
+#trace{cursor:crosshair;touch-action:pan-y}
+#caption{font-size:14px;line-height:1.4}
+.keysGraph{display:flex;gap:5px 16px;font-size:13px;align-items:center;flex-wrap:wrap;margin:8px 0 2px;color:var(--dim)}
+.keysGraph span{display:inline-flex;align-items:center;gap:6px}
+.keysGraph i{width:18px;display:block;border-top:3px solid var(--link)}
+.keysGraph .blind{border-top:3px dashed #8060a3}
+.keysGraph .miss{border-top-color:#bb4d21}
+.extra{border-top:1px solid var(--hair);margin-top:25px}
+details{border-bottom:1px solid var(--hair)}
+summary{padding:18px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:18px;line-height:1.3;font-weight:650;letter-spacing:-.35px;list-style:none}
+summary:after{content:"+";font:22px var(--mono)}
+summary::-webkit-details-marker{display:none}
+details[open] summary:after{content:"−"}
+.alternate,.methods{display:grid;grid-template-columns:1fr 1fr;gap:20px 5%;padding:10px 0 24px}
+.methods{grid-template-columns:repeat(3,1fr);gap:25px}
+.methods p,.alternate p{margin-top:8px}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin:13px 0}
+.presets button{font-size:14px;padding:7px 11px}
+.params{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px;margin:14px 0}
+.params label{display:block;color:var(--dim);font-size:14px}
+.params select{display:block;width:100%;margin-top:4px;min-height:38px;padding:4px 7px;font:16px var(--mono);color:var(--ink)}
+.digits{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.digits div{border-top:2px solid var(--link);padding-top:9px}
+.digits strong{font:500 clamp(17px,2vw,24px) var(--mono);display:block;letter-spacing:-.6px}
+.digits .tiny{font-size:10px;letter-spacing:0}
+#phaseText{margin:10px 0 2px;font-size:14px}
+footer{padding:22px 0 34px;letter-spacing:.65px;font-size:11px}
+@media(max-width:1020px){
+main{width:94%}
+.lab{gap:12px 3%;grid-template-columns:1.01fr 1fr}
+.modes button{font-size:14px;padding:7px 10px;gap:6px}
+.key{font-size:13px}
+.keys{font-size:13px}
+.head{padding:17px 18px 10px}
+.bar{margin:0 18px}
+.controls{padding:15px 18px 19px}
+.detail{margin:4px 18px 12px}
+.intro p{font-size:16px}
+#slotValues{padding:4px 16px 10px}
+.slotrow{font-size:12px}
+.state{flex-wrap:wrap}
+}
+@media(max-width:790px){
+main{width:min(91%,570px)}
+.lab{grid-template-columns:1fr;grid-template-areas:"action" "scope" "chart";grid-template-rows:auto auto auto;gap:13px}
+.intro,.alternate,.methods{grid-template-columns:1fr;gap:12px}
+.intro{padding:16px 0 20px}
+header{padding:12px 0}
+.intro p{font-size:15px}
+.brand{font-size:14px;gap:6px}
+h1{font-size:clamp(39px,10vw,54px)}
+.tiny{font-size:10px}
+.modes{gap:6px;margin:9px 0 10px}
+.modes button{min-height:39px}
+#story{font-size:14px}
+.state{padding:0 0 9px}
+.readout{font-size:30px}
+.chart{border:none;padding:3px 0}
+.methods{gap:19px}
+#caption{font-size:14px}
+footer{gap:5px;align-items:flex-start;flex-direction:column}
+}
+@media(max-width:440px){
+main{width:92%}
+.modes button{font-size:13px;padding:6px 7px;gap:5px}
+.state button{width:31px}
+.key,.keys{font-size:12px}
+#slotValues{padding:4px 9px 10px}
+.slotrow{font-size:10px;gap:3px}
+.detail{margin:2px 14px 11px;font-size:12px}
+.diagramNote{padding:0 14px 11px;font-size:12px}
+.head{padding:12px 14px 9px}
+.bar{margin:0 14px}
+.controls{padding:11px 14px 14px}
+.keysGraph{gap:5px 10px;font-size:12px}
+#limit{font-size:18px}
+#timeLabel{font-size:18px}
+.tag{font-size:11px;letter-spacing:.6px}
+summary{font-size:17px}
+.digits strong{font-size:16px}
+.digits{gap:5px}
+}
+@media(max-width:350px){
+header .tiny{display:none}
+.modes button{font-size:12px}
+.modes button:before{display:none}
+.dials{gap:5px}
+#slotValues{padding:4px 6px 10px}
+.slotrow{font-size:9px}
+.readout{font-size:26px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand">
+<svg width="27" height="27" viewBox="0 0 28 28" aria-hidden="true"><path d="M14 1L27 14 14 27 1 14Z" fill="#153738"/><path d="M14 5L23 14 14 23 5 14Z" fill="none" stroke="#98e1c4" stroke-width="1.5"/><circle cx="14" cy="14" r="3.1" fill="#ff935e"/></svg>
+Bounded Observer
+</div>
+<span class="tiny">Finite networks &nbsp; / &nbsp; 02</span>
+</header>
+<div class="intro">
+<h1>The return test</h1>
+<p>A passing signal copies the left loop’s delay setting into a carrier’s flag. Can that record keep a quantum payload inside the loops after the signal leaves?</p>
+</div>
+<div class="lab">
+<section class="action">
+<div class="tag"><em>01</em> Change the record or its use</div>
+<div class="modes" role="group" aria-label="Intervention before circulation">
+<button data-mode="intact">Keep the bit</button>
+<button data-mode="flip">Flip the bit</button>
+<button data-mode="swap">Swap for a fair bit</button>
+<button data-mode="restore">Swap and restore</button>
+<button data-mode="wrong_action">Reverse the wait</button>
+<button data-mode="rescue">Flip both to rescue</button>
+</div>
+<div class="state">
+<div class="keys">Setting <div class="selector" role="group" aria-label="Environment setting"><button data-b="0">0</button><button data-b="1">1</button></div></div>
+<span class="key">Flag <strong id="flag"></strong></span><span class="key">Wait if flag <strong id="rule"></strong></span>
+</div>
+<p id="story" aria-live="polite"></p>
+</section>
+<figure class="scope">
+<div class="head">
+<div><span class="tiny">Still inside</span><strong class="readout" id="survival"></strong></div>
+<div><span class="tiny">Escaped</span><strong class="readout" id="escaped"></strong></div>
+</div>
+<div class="bar"><div id="kept"></div></div>
+<svg id="network" viewBox="0 0 600 302" role="group" aria-label="Two paths share one junction. Probability at each slot appears in the slot table.">
+<defs>
+<path id="path" d="M290 137 Q276 45 212 45 H109 Q74 45 74 80 M74 190 Q74 225 109 225 H212 Q276 225 290 137" class="loop"/>
+<path id="arrows" d="M177 38L164 45 177 52 M164 218L177 225 164 232" stroke="#a9d7db" fill="none" stroke-width="3"/>
+</defs>
+<use href="#path"/><use href="#path" transform="translate(600 0) scale(-1 1)"/>
+<use href="#arrows"/><use href="#arrows" transform="translate(600 0) scale(-1 1)"/>
+<g id="leftTracks"><path id="direct0" class="route" d="M74 80V190"/><path id="delay0" class="route" d="M74 80 Q25 80 25 135 Q25 190 74 190"/></g>
+<g id="rightTracks" transform="translate(600 0) scale(-1 1)"><path id="direct1" class="route" d="M74 80V190"/><path id="delay1" class="route" d="M74 80 Q25 80 25 135 Q25 190 74 190"/></g>
+<path d="M300 150V262" stroke="#ff9569" stroke-width="2" stroke-dasharray="5 5"/>
+<path d="M293 251L300 263 307 251" stroke="#ff9569" fill="none" stroke-width="3"/>
+<path d="M300 116L321 137 300 158 279 137Z" fill="#ffd78a"/>
+<text x="300" y="143" font-size="18" font-weight="600" fill="#092c39">J</text>
+<text x="175" y="105" class="nlabel">SETTING</text>
+<text x="425" y="105" class="nlabel">FLAG</text>
+<text x="175" y="138" class="ntitle" id="nLabel"></text>
+<text x="425" y="138" class="ntitle" id="mLabel"></text>
+<text x="175" y="172" class="prob" id="leftMass"></text>
+<text x="425" y="172" class="prob" id="rightMass"></text>
+<text x="300" y="288" id="escaping" style="font:16px var(--mono);fill:#ffb698"></text>
+<g id="nodes"></g>
+</svg>
+<div class="detail"><span id="hover">Rings show each slot’s probability.</span><button id="expand" aria-controls="slotValues" aria-expanded="false">Slot table +</button></div>
+<div id="slotValues" hidden></div>
+<p class="diagramNote">Setting 1 adds a wait at W on the left. The flag controls W on the right. At the junction J, equal returns cancel the exit signal.</p>
+<figcaption class="controls">
+<div class="row"><label for="tick" class="tiny">Since loading</label><output for="tick" id="timeLabel"></output></div>
+<div class="dials">
+<button id="play" aria-label="Play timeline"><svg viewBox="0 0 20 20" aria-hidden="true"><path id="icon" d="M5 3L17 10 5 17Z"/></svg></button>
+<button id="prev" aria-label="Previous tick">−</button>
+<input type="range" id="tick" min="0" max="100" step="1" value="4">
+<button id="next" aria-label="Next tick">+</button>
+</div>
+<div class="quick" role="group" aria-label="Jump to a tick">
+<button data-t="0">0</button><button data-t="3">3</button><button data-t="4">4</button><button data-t="5">5</button><button data-t="24">24</button><button data-t="100">100</button>
+</div>
+</figcaption>
+</figure>
+<section class="chart">
+<div class="row"><span class="tag"><em>02</em> Retained indefinitely</span><output id="limit"></output></div>
+<div class="keysGraph">
+<span><i></i>Matched</span><span><i class="blind"></i>Fair swap</span><span><i class="miss"></i>Mismatched</span>
+</div>
+<svg id="trace" viewBox="0 0 480 195" role="img" aria-label="Probability inside over 100 ticks"></svg>
+<p id="caption"></p>
+</section>
+</div>
+<div class="extra">
+<details id="advanced">
+<summary>Can unequal loops still keep the payload?</summary>
+<div class="alternate">
+<section>
+<div class="tag">A separate two-loop test</div>
+<h2>Change the timing and phase</h2>
+<p>Try four ticks against twelve. The paths need different times for a lap, yet part of the launch stays forever. Shift one phase by a degree to see how a finite trace can hide eventual loss.</p>
+<div class="presets">
+<button data-case="4,5,180,180">4 and 5</button><button data-case="4,12,180,180">4 and 12</button><button data-case="5,7,180,180">5 and 7</button><button data-case="4,12,180,181">Shift 1°</button>
+</div>
+<div class="params">
+<label>First return<select id="n"></select></label><label>Second return<select id="m"></select></label>
+<label>First phase<select id="alpha"></select></label><label>Second phase<select id="beta"></select></label>
+</div>
+<p>Both arms receive half the launch probability. Angles are fixed per lap. The first test above uses 180° on both paths.</p>
+</section>
+<section>
+<div class="digits">
+<div><span class="tiny">Tick 100</span><strong id="altLast"></strong></div>
+<div><span class="tiny">Indefinite</span><strong id="altLimit"></strong></div>
+<div><span class="tiny">Mean exit tick</span><strong id="altMean"></strong></div>
+</div>
+<svg id="altChart" viewBox="0 0 480 195" role="img" aria-label="Inside probability over 100 ticks for custom timing"></svg>
+<p id="phaseText"></p>
+<p>Compare the accumulated phases when both lap counts first give the same total time. If they agree modulo 360°, the permanent fraction is the greatest common divisor of the return times divided by their average. Otherwise the permanent fraction is zero.</p>
+</section>
+</div>
+</details>
+<details id="methods">
+<summary>What does this model assume?</summary>
+<div class="methods">
+<section><h3>The record</h3><p>A marker writes the setting into a blank flag at loading. It also launches equal, coherent amplitudes into both loops. An intervention changes the flag or how it controls the wait before circulation starts. Changing a control recalculates from loading. Scrubbing the timeline only changes the displayed tick.</p></section>
+<section><h3>The junction</h3><p>After loading, each return carries a minus sign. The symmetric combination goes back into both paths at J. The difference exits on a line with no return. A loop passes slots 1, 2, optionally W, then 3 and 4. Slot W is a separate delay. Occupancies are calculated without measuring inside the loops.</p></section>
+<section><h3>The outcome</h3><p>The excitation is conserved, and its quantum payload is carried unchanged. “Inside” means the probability of finding it in either loop at that tick. Permanent retention assumes ideal coherence and an open line. A finite ring can return escaped amplitude. These are model predictions. No biological or experimental result is claimed.</p></section>
+</div>
+</details>
+</div>
+<footer><span>Bounded Observer &nbsp; / &nbsp; Local research kit</span><span>Carrier &amp; Lifetime · Ideal quantum model</span></footer>
+<noscript>Enable JavaScript to compute the return probabilities.</noscript>
+</main>
+<script>
+"use strict";
+
+const el=id=>document.getElementById(id);
+const all=q=>Array.from(document.querySelectorAll(q));
+const pct=x=>x>=1-1e-12?'100%':x<=1e-14?'0%':x<.00005?'<0.005%':x>.99995?'>99.995%':(100*x).toFixed(2).replace(/\.?0+$/,'')+'%';
+const modeNames=['intact','flip','swap','restore','wrong_action','rescue'];
+const stories={
+ intact:'The marker copies the setting. The flag gives the second loop the same delay, so both returns reach the junction together.',
+ flip:'Flipping the bit makes one loop a tick longer. The first return arrives alone, sending a quarter of the launch probability out.',
+ swap:'An independent fair bit replaces the flag. The old value leaves unread. The display averages two equally likely flags, only one of which matches.',
+ restore:'Swap the flag with a fair bit, then undo that swap before use. The original timing and full retention return.',
+ wrong_action:'The flag is still correct. Reversing which value adds a wait makes the timings disagree, just as flipping the bit did.',
+ rescue:'The flag is flipped, but the wait rule is also reversed. These two changes restore timing and rescue the payload.'
+};
+const gcd=(n,m)=>m?gcd(m,n%m):n;
+const unit=angle=>angle===180?[-1,0]:angle===0?[1,0]:[Math.cos(angle*Math.PI/180),Math.sin(angle*Math.PI/180)];
+const mul=([a,b],[c,d])=>[a*c-b*d,a*d+b*c];
+const norm=([a,b])=>a*a+b*b;
+function run(n,m,alpha=180,beta=180){
+ const a=[[1,0]],A=unit(alpha),B=unit(beta),zero=[0,0];
+ const P=[1],lost=[0];
+ for(let i=1;i<=100;i++){
+  const [x,y]=mul(A,a[i-n]||zero),[u,v]=mul(B,a[i-m]||zero);
+  a.push([(x+u)/2,(y+v)/2]);
+  lost.push(((x-u)**2+(y-v)**2)/4);
+  let inside=0;
+  for(const r of [n,m])for(let j=0;j<r;j++)inside+=norm(a[i-j]||zero)/2;
+  P.push(inside);
+ }
+ const g=gcd(n,m),D=(n+m)/2;
+ const turn=((alpha*(m/g)-beta*(n/g))%360+360)%360;
+ const delta=Math.min(turn,360-turn);
+ return {n,m,a,P,lost,limit:delta===0?g/D:0,mean:delta===0?null:D**2/(g*Math.sin(delta*Math.PI/360)**2),delta,period:n*m/g};
+}
+const standard=[[run(4,4),run(4,5)],[run(5,4),run(5,5)]];
+function experiment(b,mode){
+ const rev=['rescue','wrong_action'].includes(mode);
+ const flip=['rescue','flip'].includes(mode);
+ const flags=mode==='swap'?[0,1]:[b^Number(flip)];
+ const arms=flags.map(f=>standard[b][f^Number(rev)]);
+ const average=f=>arms.reduce((sum,r)=>sum+f(r)/arms.length,0);
+ const P=Array.from({length:101},(_,i)=>average(r=>r.P[i]));
+ const lost=P.map((_,i)=>average(r=>r.lost[i]));
+ const slots=P.map((_,i)=>Array.from({length:10},(_,j)=>average(r=>{
+  const len=j<5?r.n:r.m;
+  const age=(len===4?[0,1,2,3,-1]:[0,1,3,4,2])[j%5];
+  return age<0||age>i?0:norm(r.a[i-age])/2;
+ })));
+ return {P,lost,slots,flags,rev,n:arms[0].n,m:arms.length===2?null:arms[0].m,limit:average(r=>r.limit)};
+}
+let b=0,mode='flip',t=4,exp=experiment(b,mode),timer=null;
+const nodes=[];
+for(let i=0;i<10;i++){
+ const [x,y]=[[212,45],[74,80],[74,190],[212,225],[25,135]][i%5];
+ const g=document.createElementNS('http://www.w3.org/2000/svg','g');
+ g.setAttribute('transform','translate('+(i<5?x:600-x)+' '+y+')');
+ g.setAttribute('tabindex','0');g.setAttribute('role','img');
+ g.innerHTML='<circle class="back" r="19"/><circle class="arc" r="19" pathLength="1" transform="rotate(-90)"/><text y="6">'+(i%5===4?'W':i%5+1)+'</text>';
+ const focus=()=>{el('hover').textContent=g.getAttribute('aria-label');};
+ const leave=()=>{el('hover').textContent='Rings show each slot’s probability.';};
+ g.onfocus=focus;g.onblur=leave;g.onpointerenter=focus;g.onpointerleave=leave;
+ el('nodes').append(g);nodes.push(g);
+}
+const curveX=i=>58+i*4.06;
+const curveY=y=>143-123*y;
+function graph(svg,sets,selected,index){
+ let out='<text x="261" y="189" font-size="14" text-anchor="middle" fill="#475e63">Ticks since loading</text>';
+ for(const value of [0,.5,1]){
+  const y=curveY(value);
+  out+='<path d="M58 '+y+'H464" stroke="#c4cec9"/><text text-anchor="end" x="48" y="'+(y+5)+'" fill="#475e63" font-family="Consolas,monospace" font-size="16">'+value*100+'%</text>';
+ }
+ for(const i of [0,25,50,75,100]){
+  out+='<text text-anchor="middle" x="'+curveX(i)+'" y="170" font-size="15" font-family="Consolas,monospace" fill="#475e63">'+i+'</text>';
+ }
+ const order=sets.map((_,i)=>i).sort((a,b)=>(a===selected)-(b===selected));
+ for(const j of order){
+  const [data,color]=sets[j];
+  let path='M58 '+curveY(data[0]);
+  for(let i=1;i<=100;i++)path+='H'+curveX(i)+'V'+curveY(data[i]);
+  out+='<path d="'+path+'" fill="none" stroke="'+color+'" stroke-width="'+(j===selected?3.4:2)+'" stroke-linejoin="round"'+(j===1?' stroke-dasharray="6 4"':'')+' />';
+ }
+ const [series,ink]=sets[selected];
+ const x=curveX(index),y=curveY(series[index]);
+ out+='<path d="M'+x+' 9V145" stroke="#23404b" stroke-width="1.25" stroke-dasharray="3 3"/>';
+ out+='<circle cx="'+x+'" cy="'+y+'" r="6" fill="'+ink+'" stroke="#fffdf5" stroke-width="2"/>';
+ svg.innerHTML=out;
+}
+const curves=[[experiment(0,'intact').P,'#006c64'],[experiment(0,'swap').P,'#8060a3'],[experiment(0,'flip').P,'#bb4d21']];
+function render(){
+ const P=exp.P[t],v=exp.slots[t];
+ el('survival').textContent=pct(P);el('escaped').textContent=pct(1-P);
+ el('kept').style.width=Math.min(100,P*100)+'%';
+ el('nLabel').textContent=exp.n+' ticks';
+ el('mLabel').textContent=exp.m===null?'4 or 5 ticks':exp.m+' ticks';
+ el('leftMass').textContent=pct(v.slice(0,5).reduce((a,b)=>a+b,0));
+ el('rightMass').textContent=pct(v.slice(5).reduce((a,b)=>a+b,0));
+ el('escaping').textContent='Out this tick  '+pct(exp.lost[t]);
+ el('limit').textContent=pct(exp.limit);
+ el('tick').value=t;el('timeLabel').textContent='Tick '+t;
+ el('prev').disabled=t===0;el('next').disabled=t===100;
+ all('[data-t]').forEach(j=>j.setAttribute('aria-pressed',Number(j.dataset.t)===t));
+ for(const i of [0,1]){
+  const len=i===0?exp.n:exp.m;
+  el('delay'+i).setAttribute('class',len===4?'route inactive':'route');
+  el('direct'+i).setAttribute('class',len===5?'route inactive':'route');
+ }
+ nodes.forEach((node,i)=>{
+  const idle=i%5===4&&(i<5?exp.n:exp.m)===4;
+  node.setAttribute('class','slot'+(idle?' idle':v[i]>0?' done':''));
+  node.setAttribute('aria-label',(i<5?'Setting':'Flag')+' · '+(i%5===4?'Wait':'Slot '+(i%5+1))+' · '+(idle?'Unused':pct(v[i])));
+  node.querySelector('circle.arc').setAttribute('stroke-dasharray',Math.min(1,v[i])+' 1');
+ });
+ let rows=[['Slot','1','2','3','4','W'],['Setting',...v.slice(0,5).map(pct)],['Flag',...v.slice(5).map(pct)]];
+ el('slotValues').innerHTML=rows.map(r=>'<div class="slotrow">'+r.map(x=>'<span>'+x+'</span>').join('')+'</div>').join('')+'<span id="raw">P(inside) = '+P.toFixed(8)+'</span>';
+ const focused=nodes.find(n=>n===document.activeElement||n.matches(':hover'));
+ el('hover').textContent=focused?focused.getAttribute('aria-label'):'Rings show each slot’s probability.';
+ const which=exp.limit===1?0:exp.limit===0?2:1;
+ graph(el('trace'),curves,which,t);
+ el('trace').setAttribute('aria-label','Inside probability over 100 ticks. Selected at tick '+t+', '+pct(P)+'.');
+ el('caption').textContent=t<4?'Before tick 4 every treatment looks the same. Neither path has yet returned to the junction.':exp.limit===1?'Both returns arrive together in phase. The outgoing amplitudes cancel on every lap.':exp.limit===.5?'Half the launches have matched timing. The other half leak out. The curve is an average over the two flags.':'The early return at tick 4 opens a route out. The mean exit tick is 20.25. Eventually the whole launch escapes.';
+}
+function configure(){
+ stop();exp=experiment(b,mode);
+ all('[data-mode]').forEach(btn=>btn.setAttribute('aria-pressed',btn.dataset.mode===mode));
+ all('[data-b]').forEach(btn=>btn.setAttribute('aria-pressed',+btn.dataset.b===b));
+ el('story').textContent=stories[mode];
+ el('flag').textContent=exp.flags.length===2?'0 or 1':exp.flags[0];
+ el('rule').textContent=exp.rev?'0':'1';
+ render();
+}
+function stop(){
+ clearInterval(timer);timer=null;
+ el('play').setAttribute('aria-label','Play timeline');
+ el('icon').setAttribute('d','M5 3L17 10 5 17Z');
+}
+function move(i){
+ stop();t=Math.min(100,Math.max(0,i));render();
+}
+el('play').onclick=()=>{
+ if(timer!==null){stop();return;}
+ if(t===100){t=0;render();}
+ el('play').setAttribute('aria-label','Pause timeline');
+ el('icon').setAttribute('d','M5 3H9V17H5ZM12 3H16V17H12Z');
+ timer=setInterval(()=>{t++;render();if(t===100)stop();},370);
+};
+el('tick').oninput=e=>move(+e.target.value);
+el('prev').onclick=()=>move(t-1);
+el('next').onclick=()=>move(t+1);
+el('expand').onclick=()=>{
+ const table=el('slotValues');table.hidden=!table.hidden;
+ el('expand').setAttribute('aria-expanded',String(!table.hidden));
+ el('expand').textContent=table.hidden?'Slot table +':'Slot table −';
+};
+all('[data-mode]').forEach(btn=>btn.onclick=()=>{mode=btn.dataset.mode;configure();});
+all('[data-b]').forEach(btn=>btn.onclick=()=>{b=+btn.dataset.b;configure();});
+all('[data-t]').forEach(btn=>btn.onclick=()=>move(+btn.dataset.t));
+function plotClick(e){
+ const svg=el('trace');
+ const point=svg.createSVGPoint();point.x=e.clientX;point.y=e.clientY;
+ move(Math.round((point.matrixTransform(svg.getScreenCTM().inverse()).x-58)/4.06));
+}
+el('trace').onpointerdown=plotClick;
+el('trace').onpointermove=e=>{if(e.buttons===1)plotClick(e);};
+const inputs=['n','m','alpha','beta'];
+function alternative(){
+ const x=inputs.map(id=>+el(id).value);
+ all('[data-case]').forEach(btn=>btn.setAttribute('aria-pressed',btn.dataset.case===x.join(',')));
+ const r=run(...x);
+ el('altLast').textContent=pct(r.P[100]);el('altLimit').textContent=pct(r.limit);
+ el('altMean').textContent=r.mean===null?'∞':r.mean.toLocaleString('en-US',{maximumFractionDigits:r.mean>9999?0:2});
+ el('phaseText').textContent='At tick '+r.period+' the two lap histories differ by '+r.delta+'°. '+(r.delta===0?'A permanent component remains. The mean exit time is infinite.':'Every part eventually leaves. A long mean lifetime can resemble permanent retention.');
+ graph(el('altChart'),[[r.P,'#006c64']],0,100);
+}
+function loadCase(x){inputs.forEach((k,i)=>el(k).value=x[i]);alternative();}
+inputs.forEach((id,i)=>{
+ for(let k=(i<2?1:0);k<=(i<2?24:359);k++){
+  el(id).add(new Option(k+(i<2?(k===1?' tick':' ticks'):'°'),k));
+ }
+ el(id).onchange=alternative;
+});
+all('[data-case]').forEach(btn=>btn.onclick=()=>loadCase(btn.dataset.case.split(',')));
+configure();loadCase([4,12,180,180]);
+</script>
+</body>
+</html>

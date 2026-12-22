@@ -1,0 +1,153 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Bounded Observer · What matter can measure</title>
+<style>
+:root{--bg:#f7f5ef;--ink:#163d37;--dim:#47655d;--edge:#c4d1c9;--a:#ae491e;--b:#006853;--mint:#beedcf}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.53 system-ui,sans-serif}
+main{width:min(1080px,92%);margin:auto;padding:22px 0 44px}a{color:var(--b);text-underline-offset:4px}
+header,nav,.buttons,.line,.summary{display:flex;gap:14px;flex-wrap:wrap;align-items:center}header{justify-content:space-between;border-bottom:1px solid var(--edge);padding-bottom:14px}
+nav{font-size:.91rem;gap:18px}.cap,header b,.key{font-size:.73rem;text-transform:uppercase;letter-spacing:.15em;font-weight:750}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:Georgia,serif;letter-spacing:-.035em;font-weight:400;line-height:1.09}
+h1{font-size:clamp(2.45rem,5.4vw,4.6rem);margin:14px 0}h2{font-size:2rem}h3{font-size:1.48rem}p{max-width:78ch}
+.intro{padding:27px 0}.intro p{font-size:1.07rem;max-width:76ch}.cap{color:var(--a)}
+.lab{background:#fffdf8;border:1px solid var(--edge);border-radius:16px;overflow:hidden}
+.buttons{padding:13px;gap:7px;background:#e8eee8}
+button{font:600 .91rem system-ui,sans-serif;cursor:pointer;border:1px solid transparent;padding:10px 14px;border-radius:20px;color:var(--ink);background:#fffdf8}
+button:hover{border-color:var(--b)}button[aria-pressed=true]{color:white;background:var(--ink)}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #de8525;outline-offset:2px}
+.labgrid{display:grid;grid-template-columns:1fr 1.18fr;align-items:stretch}
+#diagram{background:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#e6f9ec;min-height:285px;padding:8px 18px 18px}
+svg{width:100%;max-width:404px;height:auto;display:block}#caption{font-size:.92rem;color:var(--mint);text-align:center}svg text{font-family:system-ui,sans-serif;font-size:15px;fill:#ebfaf1}
+.results{padding:24px;display:grid;align-content:center;gap:15px}.line{justify-content:space-between;gap:8px}
+.num{font:600 1.55rem/1.2 ui-monospace,monospace;letter-spacing:-.04em}.key{color:var(--dim)}
+.track{background:#ecece4;height:12px;border-radius:8px;margin-top:6px;overflow:hidden;position:relative}
+.bar{position:absolute;height:100%;border-radius:8px}#r2,.two{color:var(--a)}#r3,.three{color:var(--b)}
+#b2{background:var(--a)}#b3{background:var(--b)}.signed .track:after{content:"";height:100%;position:absolute;width:1px;left:50%;background:var(--ink)}#note{min-height:3em}
+.summary{padding:14px 20px;border-top:1px solid var(--edge);gap:8px 15px;font-size:.9rem;color:var(--dim)}
+.counter{display:grid;grid-template-columns:1.16fr 1fr;gap:26px;padding:26px 0;border-bottom:1px solid var(--edge);align-items:center}.counter p{margin-top:10px}
+.cost{background:#e3eee6;border-radius:14px;padding:18px;font-size:.94rem}input{width:100%;accent-color:var(--b);margin:15px 0}
+#bits{font-size:1.02rem}.docs{padding-top:26px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 25px;margin-top:20px}
+article{border-top:1px solid var(--edge);padding:16px 0}article p{color:var(--dim);margin:9px 0;font-size:.96rem}article a{font-size:.92rem}
+footer{margin-top:12px;padding-top:19px;border-top:1px solid var(--edge);font-size:.94rem}
+@media(max-width:785px){.labgrid,.counter{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}#diagram{min-height:0}svg{max-width:335px}nav{gap:12px}.buttons{gap:5px}button{font-size:.83rem;padding:10px 11px}.results{padding:18px}.intro{padding:19px 0}}
+@media(max-width:560px){.cards{grid-template-columns:1fr}header{gap:9px}h2{font-size:1.7rem}.intro p{font-size:1rem}.counter{gap:16px}.num{font-size:1.26rem}}
+.repeat{border-bottom:1px solid var(--edge);padding:24px 0}.repeat p{margin:10px 0}.repeat button{border:1px solid var(--edge);min-width:70px}
+#history{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:15px 0}
+#history span{background:#e3e9e5;padding:9px 11px;border-radius:8px;display:inline-grid;text-align:center;font-weight:600}
+#history span.match{background:#0a6455;color:white}
+#history small{display:block;font-weight:400;font-size:.78rem}
+#history span.start{background:#f0e1ca}
+#history span:last-child{outline:2px solid var(--ink);outline-offset:1px}
+#status{font-size:1rem;margin:14px 0 0;font-weight:600}
+.repeat button:hover{background:#f0e1ca}
+</style></head><body><main>
+<header><b>The Bounded Observer</b><nav><a href="Inside-Matter/README.md">Research guide</a><a href="Inside-Matter/Matter.lean">Lean proof</a><a href="00-INSIDE.html">Earlier work</a></nav></header>
+<section class="intro"><div class="cap">Daniel John Murray &nbsp; · &nbsp; Research in progress &nbsp; · &nbsp; 22 Dec 2026</div>
+<h1>Can matter count its own colours?</h1>
+<p>Imagine a particle with hidden components called colours. You can’t see them individually. You can ask whether two particles fit together in a particular neutral state. Change the test and watch what becomes visible.</p></section>
+<div class="lab">
+<div class="buttons" role="group" aria-label="Choose what to record">
+<button>Own partner</button><button>Fresh partner</button><button>One trip</button><button>Two trips</button><button>Fail then return</button><button>Joint score</button>
+</div>
+<div class="labgrid">
+<div id="diagram"><svg role="img" aria-labelledby="caption" viewBox="0 0 400 205" id="pic"></svg><div id="caption"></div></div>
+<div class="results" id="res" aria-live="polite"><h2 id="what"></h2>
+<div><div class="line two"><b>Two colours</b><span class="num" id="r2"></span></div><div class="track"><div id="b2" class="bar"></div></div></div>
+<div><div class="line three"><b>Three colours</b><span class="num" id="r3"></span></div><div class="track"><div id="b3" class="bar"></div></div></div>
+<p id="note"></p></div></div>
+<div class="summary"><b>Ideal model</b> <span>The first two tests use pairs at rest. The trips use two fixed loops chosen to give matching endpoints.</span><a href="Inside-Matter/Plaquette.md">Exact example</a></div></div>
+<section class="repeat">
+<div class="cap">Reuse the same particles</div>
+<h2>The record hidden in the answers</h2>
+<p>Start with a known yes for pair 23. Alternate between 12 and 23. Count each answer that matches the one before it. The dark tiles show matches. You can edit this example by adding answers or undoing them.</p>
+<div id="history" aria-label="Example answers"></div>
+<div class="line"><div class="line"><b id="ask"></b><button id="addyes">Yes</button><button id="addno">No</button></div>
+<div class="line"><button id="undo">Undo</button><button id="example">Example</button></div></div>
+<div id="status" aria-live="polite"></div>
+<p>In the ideal model, every match has the same chance, independent of earlier matches. A yes on pair 23 restores the whole starting state. The <a href="Inside-Matter/Renewal.md">516-measurement plan</a> includes time to restore it. The tiles illustrate the counting rule with chosen answers.</p>
+</section>
+<section class="counter"><div><h2>What must the observer remember?</h2>
+<p>Even for one yes-or-no threshold, a reversible counter that reads each bit once and must always compute the answer exactly needs one more distinguishable state than the number of readings. This counts the counter alone. <a href="Inside-Matter/Counter.md">See why</a></p></div>
+<div class="cost"><div class="line"><label for="trials">Number of readings</label><b id="readings">442</b></div>
+<input id="trials" type="range" min="1" max="1024" value="442" step="1"><div class="line"><b id="bits"></b><button id="reset">Back to 442</button></div>
+<p id="chance"></p></div></section>
+<section class="docs"><h2>Follow the argument</h2>
+<div class="cards">
+<article><div class="cap">01 &nbsp; Starting point</div><h3>A rule about trips</h3><p>What exchange positivity assumes, and why a finite matrix size follows for each return function.</p><a href="One-Proof/README.md">Reconstruction</a> · <a href="One-Proof/InsideKernel/Law.lean">Kernel</a></article>
+<article><div class="cap">02 &nbsp; Inside the experiment</div><h3>A physical reader</h3><p>Build the pair from the proposed matter. Track information and energy on a closed route.</p><a href="Inside-Matter/Source.md">Source</a> · <a href="Inside-Matter/Reader.md">Main paper</a> · <a href="Inside-Matter/reader.txt">Run log</a></article>
+<article><div class="cap">03 &nbsp; Failure tests</div><h3>When the sign reverses</h3><p>Field motion can reverse the verdict. Detector bias can be removed under a different protocol.</p><a href="Inside-Matter/Dynamic.md">Moving field</a> · <a href="Inside-Matter/Filter.md">Detector test</a></article>
+<article><div class="cap">04 &nbsp; Exposure</div><h3>442 readings</h3><p>An exact error calculation for three ideal alternatives. The reference can be restored by repeating the test on alternating partners.</p><a href="Inside-Matter/Calibration.md">Decision plan</a> · <a href="Inside-Matter/Renewal.md">Reuse</a></article>
+<article><div class="cap">05 &nbsp; External data</div><h3>Two collider fits</h3><p>Three colours fit both data summaries. Four remain possible in these fits. Neither measured this apparatus.</p><a href="Inside-Matter/Electric.md">Electric spectra</a> · <a href="Inside-Matter/Jets.md">OPAL and ALEPH</a></article>
+<article><div class="cap">06 &nbsp; Review</div><h3>Proof and limits</h3><p>One combined theorem, its assumptions and all 63 new theorem checks. The physical dynamics remain open.</p><a href="Inside-Matter/Matter.lean">Proof</a> · <a href="Inside-Matter/Checks.md">Verification</a> · <a href="00-EXPLORE.html">Earlier map</a></article>
+</div></section>
+<footer><b>What remains open.</b> A different return function can give a different size. These tests explain how to read a size inside a model. Choosing the laws and matter of our universe is still a separate problem. <a href="Inside-Matter/README.md">Scope and counterexamples</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const modes=[...document.querySelectorAll('.buttons button')];
+const x=(1+Math.sqrt(6))/5, r=x*x, c=(3*x-1)/2;
+function outcomes(n){
+ const b=n===2?2*r-1:(4*c*c-1)/3;
+ const s=b*b,f=(b-r)**2,t=1+4*r-8*r*r+3*s-5*f;
+ return [1,1/(n*n),r,s,f,t];
+}
+const wording=[
+['Same pair, no motion','Partners from one undisturbed pair','Both pass with certainty. This checks the positive response of an ideal detector.'],
+['A new partner reveals the count','A particle from each independent pair','The success rate is 1 divided by the square of the colour count. Prior motion of the incoming particle can be arbitrary.'],
+['Identical first returns','One turn, then test the pair','These loops have the same normalized trace. Even unlimited repetitions of this one question cannot tell them apart.'],
+['Still tied after two turns','Two turns without stopping','The two return amplitudes have opposite signs. Squaring them to get probabilities hides the difference.'],
+['A failed return leaves a clue','First test fails, second test succeeds','Count this sequence among all interrupted trials. Keep the failed state intact. Replacing it with a new particle destroys the comparison.'],
+['The signs separate','Combine both schedules','Zero is the midpoint. The score combines one return, two uninterrupted turns, both successes and a failure followed by success. It is a signed number, not a probability.']];
+const label=(x,y,t)=>'<text text-anchor="middle" x="'+x+'" y="'+y+'">'+t+'</text>';
+const ball=(x,y,light)=>'<circle cx="'+x+'" cy="'+y+'" r="18" fill="'+(light?'#adefc8':'#163d37')+'" stroke="#adefc8" stroke-width="3"/>';
+function draw(i){
+ let s='';
+ if(i<2){
+  for(const [j,y] of [[1,55],[2,150]]){
+   s+='<path d="M100 '+y+'H300" stroke="#89b6a8" stroke-dasharray="3 6" stroke-width="3"/>'+ball(100,y,true)+ball(300,y,false)+label(39,y+5,'Pair '+j);
+  }
+  let y=i===0?55:150;
+  s+='<path d="M100 55L300 '+y+'" stroke="#fcc17e" stroke-width="5" stroke-linecap="round"/>';
+  for(let [a,b] of [[100,55],[300,y]])s+='<circle cx="'+a+'" cy="'+b+'" r="26" stroke="#fcc17e" stroke-width="2" fill="none"/>';
+  s+=label(200,193,'Gold marks the two tested');
+ }else{
+  let circles=i===2?[200]:[102,298];
+  circles.forEach((a,k)=>{
+   s+='<circle cx="'+a+'" cy="90" r="61" stroke="#9ecbb9" stroke-width="3" fill="none"/><path d="M'+(a-7)+' 20l19 9-19 9Z" fill="#adefc8"/>'+ball(a,151,true);
+   s+=label(a,94,'Turn '+(k+1));
+   s+=label(a,193,i===5?(k===0?'With / without test':'Score both'):i===4?(k===0?'Failed':'Returned'):i===3&&k===0?'Continue':'Test');
+  });
+  if(i>2)s+='<path d="M132 151H263m-9 -7l9 7-9 7" fill="none" stroke="#fcc17e" stroke-width="3"/>';
+ }
+ $('pic').innerHTML=s;
+}
+function show(i){
+ modes.forEach((b,j)=>b.setAttribute('aria-pressed',i===j?'true':'false'));
+ $('what').textContent=wording[i][0];$('caption').textContent=wording[i][1];$('note').textContent=wording[i][2];
+ $('res').classList.toggle('signed',i===5);
+ for(let n of [2,3]){
+  const z=outcomes(n)[i],style=$('b'+n).style;
+  $('r'+n).textContent=i===5?(z>0?'+':'')+z.toFixed(5):(100*z).toFixed(3)+'%';
+  style.width=(i===5?50*Math.abs(z):100*z)+'%';
+  style.left=(i===5?50+50*Math.min(0,z):0)+'%';
+ }
+ draw(i)
+}
+function count(){
+ const n=+$('trials').value;
+ $('readings').textContent=n;$('bits').textContent=(n+1)+' states · '+Math.ceil(Math.log2(n+1))+' qubit'+(n===1?'':'s');
+ let p=(8/9)**n;
+ $('chance').textContent='Chance of zero hits in independent fresh-pair tests with three colours is '+(p<.00001?p.toExponential(2):(100*p).toFixed(3)+'%')+'.';
+}
+modes.forEach((b,i)=>b.onclick=()=>show(i));$('trials').oninput=count;$('reset').onclick=()=>{$('trials').value=442;count()};show(1);count();
+const demo=[1,0,1,0,0,1,0,1,1,0,1,0,1];let tape=demo.slice();
+function tapeView(){
+ const n=tape.length-1, matches=tape.slice(1).filter((v,i)=>tape[i]===v).length;
+ $('history').innerHTML=tape.map((v,j)=>'<span class="'+(j===0?'start':tape[j-1]===v?'match':'')+'"><small>'+(j===0?'Start · 23':j%2?'12':'23')+'</small>'+(v?'Yes':'No')+'</span>').join('');
+ $('ask').textContent=n===24?'24 example steps reached':'Next pair '+(n%2?'23':'12');
+ $('addyes').disabled=$('addno').disabled=n===24;
+ $('undo').disabled=n===0;
+ $('status').textContent=matches+' matches in '+n+' readings. '+(n===0?'Ready to begin.':n%2===0&&tape[n]?'Original state restored.':'Original state not yet restored.');
+}
+$('addyes').onclick=()=>{tape.push(1);tapeView()};$('addno').onclick=()=>{tape.push(0);tapeView()};
+$('undo').onclick=()=>{tape.pop();tapeView()};$('example').onclick=()=>{tape=demo.slice();tapeView()};tapeView();
+</script></body></html>

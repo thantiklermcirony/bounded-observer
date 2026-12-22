@@ -1,0 +1,193 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The price of a tick · Bounded Observer 51</title>
+<style>
+:root{--paper:#f8f7f1;--ink:#1b3039;--slate:#4a6069;--red:#b03e23;--blue:#00695a;--line:#cfd3c9;--tint:#e7eee9}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);font:17px/1.5 system-ui,sans-serif;color:var(--ink)}
+main{width:min(91%,980px);margin:auto;padding:31px 0 42px}
+header,.row,footer,.legend{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+header{border-bottom:1px solid;padding-bottom:15px}
+.brand,.label,label{font-weight:700;letter-spacing:.115em;text-transform:uppercase;font-size:12px}
+.brand{display:flex;align-items:center;gap:12px}
+h1,h2,.value{font-family:Georgia,'Times New Roman',serif;letter-spacing:-.035em;line-height:1.07;font-weight:400}
+h1{font-size:clamp(36px,5.5vw,61px);margin:32px 0 15px;text-wrap:balance}
+h2{font-size:30px;margin:10px 0 16px}
+p{margin:8px 0}.lead{font-size:19px;max-width:840px;margin:0 0 24px}
+small,.small,footer{font-size:14px;color:var(--slate)}
+section{background:#fffefa;border:1px solid var(--line);border-radius:12px;padding:24px}
+.controls,.numbers,.footnote{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+.controls{margin-bottom:15px}
+output{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
+input{display:block;width:100%;accent-color:var(--blue);margin:14px auto 5px;cursor:pointer}
+button{font:600 14px system-ui;padding:7px 12px;border:1px solid var(--line);border-radius:6px;cursor:pointer;background:transparent;color:var(--ink)}
+button:hover,button:focus-visible{background:var(--tint);border-color:var(--blue)}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:25px}
+.legend{justify-content:flex-start;gap:9px 22px;font-weight:650;font-size:14px;border-top:1px solid var(--line);padding-top:19px}
+.legend span:before{content:'';width:23px;border-top:3px solid;margin:0 7px 4px 0;display:inline-block}
+.legend .base:before{border-top-style:dashed}
+.green{color:var(--blue)}.red{color:var(--red)}
+.chart{position:relative;margin:15px 0}
+.chart svg{width:100%;height:265px;display:block;overflow:visible}
+.chart path,.chart line{vector-effect:non-scaling-stroke;fill:none}
+.ticks{display:flex;justify-content:space-between;font-size:14px;color:var(--slate);font-variant-numeric:tabular-nums;padding-top:6px}
+.center{text-align:center;margin-bottom:19px}
+.numbers{background:var(--tint);padding:20px;margin-top:23px;border-radius:6px}
+.value{font-size:clamp(34px,4.5vw,43px);margin:8px 0;min-height:59px;display:flex;align-items:center;gap:7px}
+sup{font-size:.6em;align-self:flex-start;margin-top:2px}
+.footnote{margin:24px 0;gap:30px}
+a{color:var(--blue);text-underline-offset:4px}
+footer{justify-content:flex-start;gap:12px 17px;padding-top:20px;border-top:1px solid}
+@media(max-width:680px){main{padding-top:19px}.controls,.numbers,.footnote{grid-template-columns:1fr;gap:17px}section,.numbers{padding:15px}.value{min-height:42px}.lead{font-size:17px}.legend{display:grid;gap:5px}.chart svg{height:211px}.chart{margin:18px 0}.small{line-height:1.45}h2{font-size:26px}.numbers div+div{border-top:1px solid #c2d3cc;padding-top:15px}}
+</style>
+<meta name="description" content="An interactive working model from Daniel John Murray’s Bounded Observer programme. Read the linked study for assumptions and limits.">
+<!-- discovery:start -->
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/records/Locality/">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/records/Locality/">
+<meta property="og:title" content="The price of a tick · Bounded Observer 51">
+<meta property="og:description" content="An interactive working model from Daniel John Murray’s Bounded Observer programme. Read the linked study for assumptions and limits.">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The price of a tick · Bounded Observer 51">
+<meta name="twitter:description" content="An interactive working model from Daniel John Murray’s Bounded Observer programme. Read the linked study for assumptions and limits.">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta name="twitter:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/records/Locality/",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/records/Locality/",
+ "name": "The price of a tick · Bounded Observer 51",
+ "description": "An interactive working model from Daniel John Murray’s Bounded Observer programme. Read the linked study for assumptions and limits.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ },
+ "dateModified": "2026-12-22"
+}
+</script>
+<!-- discovery:end -->
+</head><body><div style="font:500 14px/1.4 system-ui;padding:9px 4%;background:#123f38;color:white"><a style="color:white;text-decoration:underline" href="https://thantiklermcirony.github.io/bounded-observer/records.html">← Bounded Observer · All studies</a> &nbsp; / &nbsp; <a style="color:white;text-decoration:underline" href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-22/collection/Locality/index.html">Source</a></div><main>
+<header><div class="brand"><svg width="35" height="25" viewBox="0 0 35 25" aria-hidden="true"><circle cx="12" cy="12.5" r="10" stroke="#00695a" fill="none" stroke-width="2"/><circle cx="23" cy="12.5" r="10" stroke="#b03e23" fill="none" stroke-width="2"/><circle cx="17.5" cy="12.5" r="2.5" fill="#1b3039"/></svg>Bounded Observer</div><span class="small">51 &nbsp; / &nbsp; Two clocks, one register</span></header>
+<h1>How much order can a clock manufacture?</h1>
+<p class="lead">Imagine 450 signs, each pointing left or right. One counter checks every opportunity. The other ticks only on selected events. How much of the order seen at ticks must also be there between them?</p>
+<section>
+<div class="controls">
+<div><div class="row"><label for="strength">Alignment strength</label><output id="a" for="strength"></output></div>
+<input type="range" id="strength" min="300" max="500" step="0.25" value="420">
+<div class="row small"><span>0.75 &nbsp; Weak</span><span>1.25 &nbsp; Strong</span></div></div>
+<div><div class="row"><label for="rate">Opportunities retained</label><output id="r" for="rate"></output></div>
+<input type="range" id="rate" min="1" max="100" step="1" value="10">
+<div class="row small"><span>1% &nbsp; Rare ticks</span><span>100% &nbsp; Every check</span></div></div></div>
+<div class="actions"><span class="small">Try a setting</span><button id="weak">Weak</button><button id="critical">Transition</button><button id="draft">2025 example</button><button id="strong">5% stronger</button></div>
+<div class="legend"><span class="base">Independent fair signs</span><span class="red">At selected ticks</span><span class="green">Least ordered ordinary checks</span></div>
+<div class="chart"><svg role="img" aria-label="Count probabilities at ordinary checks and selected ticks" viewBox="0 0 900 260" preserveAspectRatio="none">
+<g stroke="#d4d9d1"><path d="M0 255H900 M0 194H900 M0 133H900 M0 72H900 M0 11H900"/><path d="M450 11V255" stroke-dasharray="2 3"/></g>
+<path id="fill" style="fill:#f2d8c8;fill-opacity:.58"/>
+<path id="green" stroke="#00695a" stroke-width="3.8"/>
+<path id="black" stroke="#1b3039" stroke-width="1.8" stroke-dasharray="5 4"/>
+<path id="red" stroke="#b03e23" stroke-width="2.5"/>
+</svg>
+<div class="ticks"><span>−1</span><span>−0.5</span><span>0</span><span>+0.5</span><span>+1</span></div></div>
+<div class="small center">Mean sign &nbsp; · &nbsp; 0 is an equal split &nbsp; · &nbsp; Height is probability per count from 0% to <span id="scale"></span></div>
+<p id="meaning"></p>
+<div class="numbers" aria-live="polite">
+<div><span class="label">Minimum ordinary order</span><div class="value green" id="order"></div><p class="small" id="detail"></p></div>
+<div><span class="label">If every check has the fair baseline</span><div class="value" id="rare"></div><p class="small">Maximum fraction of checks that could be retained and still match the red distribution within 0.01 total variation.</p></div>
+</div>
+</section>
+<section style="margin-top:22px">
+<div class="row"><h2>How much can one record predict?</h2><button id="best">Near the peak</button></div>
+<div class="row"><span class="label">Information shared by two successive ticks</span><strong id="ibits" class="red"></strong></div>
+<div class="chart"><svg role="img" aria-label="Predictive information in bits as alignment strength increases" viewBox="0 0 900 260" preserveAspectRatio="none" style="height:180px">
+<g stroke="#d4d9d1"><path d="M0 255H900 M0 206H900 M0 157H900 M0 108H900 M0 59H900 M0 10H900"/><path d="M450 11V255" stroke-dasharray="3 4"/></g>
+<path id="peakCurve" stroke="#00695a" stroke-width="3"/><path id="cursor" stroke="#b03e23" stroke-width="2"/><path id="bestTick" stroke="#1b3039" stroke-width="1.5" stroke-dasharray="4 4"/>
+</svg><div class="ticks"><span>0.75</span><span>0.875</span><span>1.00</span><span>1.125</span><span>1.25</span></div></div>
+<div class="center small">Alignment strength &nbsp; · &nbsp; Height runs from 0 to 2.5 bits &nbsp; · &nbsp; Dashed dark line marks the maximum</div>
+<p id="ibitText"></p><p class="small">This uses the exact stationary redraw rule. It measures information per update. How often the instrument ticks changes how quickly those records arrive.</p>
+</section>
+<div class="footnote">
+<div><h2>Look at the tails</h2><p>The clock can pick rare imbalances. It cannot record one more often than it occurs. Increasing the tick fraction forces the green curve toward red.</p></div>
+<div><h2>What the bits mean</h2><p>Here order means how far the count distribution departs from 450 independent fair signs, measured by relative entropy. These are model calculations. No laboratory records were used.</p></div>
+</div>
+<footer><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-22/read/Locality/Peak.md">Peak theorem</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-22/read/Locality/Rates.md">Proof and assumptions</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-22/read/Locality/Walk.md">The local reader</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-22/collection/Locality/rates.txt">Check the numbers</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-22/read/Locality/README.md">Chapter guide</a></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id),n=450,sum=v=>v.reduce((s,x)=>s+x,0);
+const count=Array.from({length:n+1},(_,i)=>i);
+const fair=[Math.pow(.5,n)];for(let i=1;i<=n;i++)fair.push(fair[i-1]*(n-i+1)/i);
+const normalize=x=>{const d=sum(x);return x.map(z=>z/d)};
+const b=normalize(fair),xs=count.map(i=>2*i/n-1);
+function at(A,r){
+ const p=normalize(xs.map((x,i)=>b[i]*Math.cosh(A*x)**n));
+ let l=0,h=1;
+ for(let j=0;j<53;j++){
+  let c=(l+h)/2,total=0;
+  for(let i=0;i<=n;i++)total+=Math.max(r*p[i],c*b[i]);
+  if(total>1)h=c;else l=c;
+ }
+ let v=p.map((t,i)=>r===1?t:Math.max(r*t,l*b[i]));
+ const D=v=>sum(v.map((t,i)=>t*Math.log2(t/b[i])));
+ l=-400;h=0;
+ for(let j=0;j<57;j++){
+  let logRate=(l+h)/2,cap=Math.exp(-logRate),m=0;
+  for(let i=0;i<=n;i++)m+=Math.max(0,p[i]-cap*b[i]);
+  if(m>.01)h=logRate;else l=logRate;
+ }
+ return {p,v,cost:D(v),total:D(p),ceiling:Math.exp(l)};
+}
+function info(A){
+ let a=0,b0=0;
+ for(let i=0;i<=n;i++){
+   let v=A*xs[i],l=Math.log(Math.cosh(v)),w=b[i]*Math.exp(n*l);
+   a+=w;b0+=n*(2*l-v*Math.tanh(v))*w
+ }
+ return (Math.log(a)-b0/a)/Math.LN2;
+}
+const peakA=1.043122863,peakValue=info(peakA),px=k=>(k-.75)*1800;
+el('peakCurve').setAttribute('d',Array.from({length:501},(_,j)=>(j?'L':'M')+1.8*j+' '+(255-98*info(.75+j*.001)).toFixed(4)).join(' '));
+el('bestTick').setAttribute('d','M'+px(peakA)+' 10V255');
+el('best').onclick=()=>{el('strength').value=417.25;render()};
+function render(){
+ let A=+el('strength').value/400,r=+el('rate').value/100;
+ let {p,v,cost,total,ceiling}=at(A,r);
+ el('a').textContent=A.toFixed(6).replace(/0+$/,'').replace(/\.$/,'.00');
+ el('r').textContent=Math.round(100*r)+'%';
+ let peak=Math.max(...b,...v,...p),scale=Math.ceil(peak*1000)/1000;
+ let path=x=>x.map((t,i)=>(i?'L':'M')+i*2+' '+(255-244*t/scale).toFixed(4)).join(' ');
+ for(let [id,data] of [['red',p],['green',v],['black',b]])el(id).setAttribute('d',path(data));
+ el('fill').setAttribute('d',path(p)+'L900 255H0Z');
+ el('scale').textContent=(scale*100).toFixed(1)+'%';
+ let tail=sum(p.map((f,i)=>Math.abs(2*i-n)*10>=3*n?f:0)),peakIndex=p.indexOf(Math.max(...p));
+ el('meaning').textContent='At ticks, '+(100*tail).toFixed(2)+'% of the records have an imbalance of at least 30%. '+(peakIndex===225?'The most likely count is an equal split.':'The two most likely signed means are near ±'+Math.abs(xs[peakIndex]).toFixed(3)+'.');
+ el('order').textContent=cost.toFixed(4)+' bits';
+ el('detail').textContent='At the chosen tick fraction, the green curve is the closest possible match to the fair baseline while keeping the selected law exact. Red alone has '+total.toFixed(3)+' bits.';
+ const shared=info(A);
+ el('ibits').textContent=shared.toFixed(5)+' bits';
+ el('cursor').setAttribute('d','M'+px(A)+' 255V'+(255-98*shared));
+ el('ibitText').textContent='At the selected strength, a record retains '+(100*shared/peakValue).toFixed(2)+'% of the maximum predictive information for this model. The peak occurs near 1.043123. The 2025 example used 1.05.';
+ let exponent=Math.floor(Math.log10(ceiling));
+ el('rare').innerHTML=exponent<-2?(ceiling/10**exponent).toFixed(3)+' × 10<sup>'+exponent+'</sup>':ceiling.toFixed(4);
+}
+for(let [k,a] of [['weak',340],['critical',400],['draft',420],['strong',441]])el(k).onclick=()=>{el('strength').value=a;render()};
+el('strength').oninput=el('rate').oninput=render;render();
+</script></body></html>

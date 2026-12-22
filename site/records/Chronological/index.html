@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How many states does a reader need? • Bounded Observer</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f4ef;color:#17393e;font:17px/1.5 system-ui,sans-serif}
+main{width:min(950px,100% - 32px);margin:36px auto}header,footer{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap;font-size:.84rem;padding:12px 0;border-bottom:1px solid #99adac}
+header{letter-spacing:.08em;text-transform:uppercase}a{color:#075e55}footer{border-top:1px solid #99adac;border-bottom:none}
+h1,h2{font:normal clamp(32px,5vw,51px)/1.05 Georgia,serif;margin-bottom:14px}h2{font-size:1.6em;margin:0 0 12px}p{max-width:76ch}
+section{padding:clamp(16px,4vw,30px);background:#fff;border:1px solid #d5ddda;border-radius:16px;margin:24px 0}
+.controls{display:flex;align-items:center;gap:6px;flex-wrap:wrap}button{border:1px solid #9bb4b0;background:#f5f8f5;border-radius:8px;font:inherit;padding:6px 12px;color:inherit;cursor:pointer}
+button[aria-pressed=true]{background:#17434b;color:white}button:focus-visible,input:focus-visible{outline:3px solid #dc841b;outline-offset:3px}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:20px 0 0}.value{font:bold clamp(1.4rem,3vw,2rem)/1.2 Georgia;display:block;font-variant-numeric:tabular-nums}
+.small,figcaption{font-size:.88rem;color:#496061}svg{display:block;width:100%;font-size:14px;overflow:visible}
+.note{padding:14px;border-left:3px solid #bb642c;background:#fffaee}
+fieldset{margin:0;padding:0;border:0}legend{font-weight:bold;margin-bottom:8px}
+input{width:100%;accent-color:#165e5f}.scale{display:flex;justify-content:space-between}
+@media(max-width:600px){.grid{grid-template-columns:1fr 1fr}.grid>*:last-child{grid-column:1/-1}.small{font-size:.85rem}button{padding:5px 10px}svg{font-size:18px}}
+</style><meta name="description" content="An interactive working model from Daniel John Murray’s Bounded Observer programme. Read the linked study for assumptions and limits.">
+<!-- discovery:start -->
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/records/Chronological/">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/records/Chronological/">
+<meta property="og:title" content="How many states does a reader need? • Bounded Observer">
+<meta property="og:description" content="An interactive working model from Daniel John Murray’s Bounded Observer programme. Read the linked study for assumptions and limits.">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How many states does a reader need? • Bounded Observer">
+<meta name="twitter:description" content="An interactive working model from Daniel John Murray’s Bounded Observer programme. Read the linked study for assumptions and limits.">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta name="twitter:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/records/Chronological/",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/records/Chronological/",
+ "name": "How many states does a reader need? • Bounded Observer",
+ "description": "An interactive working model from Daniel John Murray’s Bounded Observer programme. Read the linked study for assumptions and limits.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ },
+ "dateModified": "2026-12-22"
+}
+</script>
+<!-- discovery:end -->
+</head><body><div style="font:500 14px/1.4 system-ui;padding:9px 4%;background:#123f38;color:white"><a style="color:white;text-decoration:underline" href="https://thantiklermcirony.github.io/bounded-observer/records.html">← Bounded Observer · All studies</a> &nbsp; / &nbsp; <a style="color:white;text-decoration:underline" href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-22/collection/Chronological/index.html">Source</a></div><main>
+<header><b>Bounded Observer · 16</b><span>Model calculations</span></header>
+<h1>How many states does a reader need?</h1>
+<p>The answer is one bit. The memory needed to reach that answer depends on the accuracy you ask for and how the reader can interact with light.</p>
+<section><h2>Read one pulse, once</h2>
+<fieldset><legend>Number of internal states</legend><div class="controls" id="dims"></div></fieldset>
+<div class="grid" id="numbers" aria-live="polite"></div>
+<svg viewBox="0 0 680 260" id="graph" role="img" aria-label="Error probability for the spin reader against area, both axes logarithmic"></svg>
+<p class="note" id="finding"></p>
+<p class="small">Both axes use powers of ten. Dots show the two simulated areas. Lines guide the eye. The exponent is proved for a class of readers with linear interactions on disjoint samples, using the stated field and preparation budget. Values here are for one spin design at q = 0.2. Normalized area is measured in units of 4πGℏ with light speed one.</p>
+<a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-22/read/Chronological/Spin.md">Read the construction</a> · <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-22/read/Chronological/Pass.md">Read the bound</a></section>
+<section><h2>Which distance does a limited reader use?</h2>
+<p>Slide two points of fixed separation across the window. Their ordinary separation stays at 0.10. Their separation in the coordinate that governs local signal overlap changes.</p>
+<label for="pos">Position of the first point</label>
+<input id="pos" type="range" min="1" max="89" value="45">
+<div class="scale small"><span>Start</span><span>Midpoint</span><span>End</span></div>
+<svg viewBox="0 0 680 150" id="window" role="img" aria-label="The same two points on the original interval and the log cross-ratio scale"></svg>
+<div id="distance" aria-live="polite"></div>
+<p class="small">The second scale shows z from −5 to 5. The interval endpoints would be infinitely far away. This geometry describes access to observations. It does not determine the curvature of space.</p>
+<a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-22/read/Chronological/Interval.md">Read the error calculation</a> · <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-22/read/Chronological/LocalTest.md">Read the local overlap proof</a></section>
+<footer><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-22/read/Chronological/README.md">Chapter guide</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-22/read/Chronological/Growth.md">Memory growth</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-22/read/Chronological/Clock.md">Phase references</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-22/read/Chronological/Checks.md">Reproduction</a></footer>
+</main>
+<script>
+const points=[[.00530054853,.000532600586],[.000246705971,2.54663525e-6],[2.07004587e-5,2.24877154e-8],[2.48544315e-6,2.91090115e-10],[3.8426803e-7,4.969001e-12]];
+const get=id=>document.getElementById(id);
+const line=(x,y,u,v,c,n)=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+c+'" stroke-width="'+n+'"/>';
+const dot=(x,y,c)=>'<circle cx="'+x+'" cy="'+y+'" r="5" fill="'+c+'"/>';
+const label=(x,y,a,t)=>'<text x="'+x+'" y="'+y+'" text-anchor="'+a+'" fill="#294e51">'+t+'</text>';
+const vals=(t,x)=>'<div><span class="small">'+t+'</span><span class="value">'+x+'</span></div>';
+const sci=x=>x.toExponential(3).replace('e-',' × 10<sup>−')+'</sup>';
+function select(d){
+ const k=Math.floor(d/2),[a,b]=points[k-1];
+ for(const e of get('dims').children)e.setAttribute('aria-pressed',String(+e.textContent===d));
+ get('numbers').innerHTML=vals('Error at area 1,000',sci(a))+vals('Error at area 10,000',sci(b))+vals('Reduction',(a/b).toLocaleString('en-US',{maximumFractionDigits:2})+'×');
+ const Y=x=>10-17*Math.log10(x);
+ let graph='';
+ for(const j of [2,4,6,8,10,12]){
+  const y=10+17*j;
+  graph+=line(102,y,620,y,'#d9e1dd',1)+label(90,y+5,'end','10^−'+j);
+ }
+ for(let j=0;j<5;j++){
+  const [l,h]=points[j],c=(j+1===k?'#ae5123':'#b5cbc9');
+  graph+=line(128,Y(l),585,Y(h),c,j+1===k?4:2)+dot(128,Y(l),c)+dot(585,Y(h),c);
+ }
+ get('graph').innerHTML=graph+label(128,248,'middle','1,000')+label(585,248,'middle','10,000');
+ get('finding').textContent='With '+d+' states, the best proven error exponent is '+k+'. For this spin design, ten times the area eventually cuts the error by a factor of '+(10**k).toLocaleString('en-US')+'.';
+ return [a,b];
+}
+for(let d=2;d<=10;d++){const button=document.createElement('button');button.textContent=String(d);button.onclick=()=>select(d);get('dims').appendChild(button)}
+function redraw(){
+ const x=+get('pos').value/100,y=x+.1,z=t=>Math.log(t/(1-t)),gap=z(y)-z(x);
+ const bar=(u,v,r,name)=>label(24,r-18,'start',name)+line(24,r,656,r,'#c1d1cf',3)+line(u,r,v,r,'#af5525',5)+dot(u,r,'#143f48')+dot(v,r,'#143f48');
+ get('window').innerHTML=bar(24+632*x,24+632*y,42,'Time')+bar(340+63.2*z(x),340+63.2*z(y),119,'Log cross-ratio');
+ get('distance').textContent='Points '+x.toFixed(2)+' and '+y.toFixed(2)+' have log cross-ratio distance '+gap.toFixed(4)+'.';
+ return gap;
+}
+get('pos').oninput=redraw;redraw();select(4);
+</script></body></html>

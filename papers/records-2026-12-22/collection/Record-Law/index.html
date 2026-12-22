@@ -1,0 +1,65 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Does the order of clocks matter? · Bounded Observer</title>
+<style>
+:root{--ink:#172d39;--a:#00685d;--b:#ad4322;--rule:#c7d3cc;--paper:#f7f6f0}*{box-sizing:border-box}
+body{font:16px/1.52 system-ui,sans-serif;margin:0;background:var(--paper);color:var(--ink)}main{max-width:1120px;margin:auto;padding:22px 46px 48px}
+a{color:var(--a);text-underline-offset:4px}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header,footer{font-size:14px}header{padding-bottom:16px;border-bottom:1px solid var(--rule)}.tag,header strong{font-size:12px;font-weight:750;letter-spacing:1.5px;text-transform:uppercase}.tag{color:var(--a)}
+h1,h2,p{margin:0}h1,h2{font-family:Georgia,serif;line-height:1.05;letter-spacing:-.025em;font-weight:400}h1{font-size:clamp(41px,5.6vw,68px);margin:27px 0 15px}
+h2{font-size:29px;margin:8px 0 13px}.lede{max-width:830px;font-size:19px;color:#385360;margin-bottom:24px}
+.box{background:white;border:1px solid var(--rule);border-radius:10px;padding:24px}.two{display:grid;grid-template-columns:1.25fr 1fr;gap:32px}
+.path{position:relative;margin-bottom:20px}.path p{display:flex;align-items:center;justify-content:space-between;font-size:15px;font-weight:650}.path b{font:32px Georgia,serif;font-variant-numeric:tabular-nums}
+.a{color:var(--a)}.b{color:var(--b)}.track{height:14px;background:#e7e9e3;border-radius:3px;overflow:hidden;margin-top:7px}.track i{display:block;height:100%;width:100%;background:currentColor}
+select,button{font:inherit;color:var(--ink);border:1px solid #b9c8c2;background:#fff;border-radius:4px;padding:7px 10px;cursor:pointer}
+.controls{padding:16px;background:#f0f4ef;border-radius:6px;margin:8px 0 10px;font-size:14px}.controls input{width:100%;margin:14px 0;accent-color:var(--a)}.controls select{width:100%}button{font-size:14px}output{font-weight:bold;font-variant-numeric:tabular-nums}
+.note{font-size:14px;line-height:1.48;color:#48606a}.chart{display:block;width:100%}.group{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin:28px 0}section{border-top:2px solid var(--ink);padding-top:16px}section p{margin:10px 0}footer{border-top:1px solid var(--rule);padding-top:16px}
+@media(max-width:860px){main{padding:18px}.two,.group{grid-template-columns:1fr;gap:20px}.box{padding:15px}.controls{padding:12px}.path b{font-size:28px}}
+</style></head><body><main>
+<header><strong>Bounded Observer &nbsp; / &nbsp; 21 December 2026</strong><nav><a href="README.md">Read in order</a><a href="Replay.md">Verify</a><a href="../Joint-Geometry/index.html">Previous study</a></nav></header>
+<h1>Does the order of clocks matter?</h1>
+<p class="lede">Advance two patterns of local time. Reverse their order. The clocks end at exactly the same readings. Can an observer still tell which pattern came first?</p>
+<div class="box"><div class="row"><div class="tag">Seven-bit model · Calculated probabilities</div><button id="reset">Reset example</button></div>
+<div class="two"><div><h2>Two paths to one setting</h2>
+<svg class="chart" viewBox="0 0 470 292" role="img" aria-label="First path raises the first wave then the second. The other path goes in the reverse order. Both finish at the same corner.">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="strokeWidth" markerWidth="3" markerHeight="3" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#00685d"/></marker><marker id="br" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="strokeWidth" markerWidth="3" markerHeight="3" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#ad4322"/></marker></defs>
+<g font-family="system-ui,sans-serif" fill="#385360" font-size="15"><rect x="64" y="27" width="360" height="210" fill="#f8f8f5"/>
+<path d="M64 132H424M244 27V237" stroke="#d0d8d4" stroke-dasharray="5 5"/>
+<text x="244" y="281" text-anchor="middle">First wave amplitude</text><text transform="translate(19 132) rotate(-90)" text-anchor="middle">Second wave amplitude</text>
+<text x="61" y="258">0</text><text x="424" y="258" text-anchor="middle">1</text><text x="41" y="32">1</text>
+<g id="paths"></g></g></svg>
+<p class="note">The paths show the two wave amplitudes. Each step also advances uniform time so that no local clock goes backwards. Both total charges stay fixed. The detector uses the same calibration on both paths.</p></div>
+<div><h2>Positive reading</h2>
+<div class="path a"><p>First wave → second <b id="left">100%</b></p><div class="track"><i id="bar1"></i></div></div>
+<div class="path b"><p>Second wave → first <b id="right">50%</b></p><div class="track"><i id="bar2"></i></div></div>
+<div class="controls"><label for="model">Evolution law</label><select id="model"><option value="1">Fifth-order local example</option><option value="0">No added phase</option></select>
+<div class="row" style="margin-top:12px"><label for="amp">Amplitude of each wave</label><output for="amp" id="level">1.00</output></div><input id="amp" type="range" min="0" max="1" step=".01" value="1">
+<div class="row">Distance between output states <output id="dist"></output></div></div>
+<p class="note">The distance is the trace distance of the two pure outputs. Equal probabilities at one setting can hide a difference detectable with another measurement.</p></div></div></div>
+<div class="group">
+<section><div class="tag">01 / Records</div><h2>What is necessary?</h2><p>Two finite stations repair records without independent clock control. An extra test using pulses and their inverses recovers the rules of canonical mechanics on suitable state spaces.</p>
+<p><a href="Counterworld.md">Finite world</a> · <a href="Echo.md">Echo test</a> · <a href="Pair.md">Two qubits</a></p></section>
+<section><div class="tag">02 / Gravity</div><h2>One quantity to read</h2><p>Starting the clocks at a slight incline exposes a discrepancy in the gravitational equations. Paired tests of a single rod charge recover the discrepancy averaged over a cell.</p>
+<p><a href="Charge.md">Charge test</a> · <a href="Selection.md">Gravity</a> · <a href="Experiment.md">Example</a> · <a href="Tolerance.md">Limits</a></p></section>
+<section><div class="tag">03 / Quantum time</div><h2>Where agreement fails</h2><p>Two conserved quantities force agreement for one wave. With more waves the answer depends on how changes at neighbouring positions enter the dynamics.</p>
+<p><a href="Clock.md">Time</a> · <a href="Modes.md">Threshold</a> · <a href="Detector.md">Detector</a></p></section></div>
+<footer class="row"><span>Local research · Conditional results and simulated examples</span><a href="Context.md">Evidence and unresolved steps</a></footer>
+</main><script>
+const el=id=>document.getElementById(id);
+function render(){
+  const a=Number(el('amp').value), k=Number(el('model').value)*Math.PI/96, ref=-136.125*Math.PI/96;
+  el('level').textContent=a.toFixed(2);
+  const ph=[-136.125,-160.125].map(s=>s*k*a**4);
+  ph.forEach((p,i)=>{
+    const val=100*Math.cos(p-ref)**2;
+    el(i?'right':'left').textContent=val.toFixed(1)+'%';
+    el('bar'+(i+1)).style.width=val+'%';
+  });
+  el('dist').textContent=Math.abs(Math.sin(ph[0]-ph[1])).toFixed(3);
+  let x=64+360*a,y=237-210*a;
+  function line(d,c,id){return '<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="4" marker-mid="url(#'+id+')"/>'}
+  let h=a>.05?line('M64 237H'+((64+x)/2)+'H'+x,'#00685d','ar')+line('M'+x+' 237V'+((237+y)/2)+'V'+y,'#00685d','ar')+line('M64 237V'+((237+y)/2)+'V'+y,'#ad4322','br')+line('M64 '+y+'H'+((64+x)/2)+'H'+x,'#ad4322','br'):'';
+  h+='<circle cx="64" cy="237" r="6"/><circle cx="'+x+'" cy="'+y+'" r="7"/><text x="'+x+'" y="'+(y-12)+'" text-anchor="middle">End</text>';
+  el('paths').innerHTML=h;
+}
+el('amp').oninput=el('model').onchange=render;el('reset').onclick=()=>{el('amp').value=1;el('model').value=1;render()};render()
+</script></body></html>

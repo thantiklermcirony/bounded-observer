@@ -1,0 +1,176 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Bounded Observer · When does one peak become two?</title>
+<style>
+:root{--bg:#f7f5ef;--ink:#163d37;--dim:#47655d;--edge:#c4d1c9;--a:#ae491e;--b:#006853;--mint:#beedcf}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.53 system-ui,sans-serif}
+main{width:min(1080px,92%);margin:auto;padding:22px 0 44px}a{color:var(--b);text-underline-offset:4px}
+header,nav,.buttons,.line,.summary{display:flex;gap:14px;flex-wrap:wrap;align-items:center}header{justify-content:space-between;border-bottom:1px solid var(--edge);padding-bottom:14px}
+nav{font-size:.91rem;gap:18px}.cap,header b,.key{font-size:.73rem;text-transform:uppercase;letter-spacing:.15em;font-weight:750}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:Georgia,serif;letter-spacing:-.035em;font-weight:400;line-height:1.09}
+h1{font-size:clamp(2.45rem,5.4vw,4.6rem);margin:14px 0}h2{font-size:2rem}h3{font-size:1.48rem}p{max-width:78ch}
+.intro{padding:27px 0}.intro p{font-size:1.07rem;max-width:76ch}.cap{color:var(--a)}
+.lab{background:#fffdf8;border:1px solid var(--edge);border-radius:16px;overflow:hidden}
+.buttons{padding:13px;gap:7px;background:#e8eee8}
+button{font:600 .91rem system-ui,sans-serif;cursor:pointer;border:1px solid transparent;padding:10px 14px;border-radius:20px;color:var(--ink);background:#fffdf8}
+button:hover{border-color:var(--b)}button[aria-pressed=true]{color:white;background:var(--ink)}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #de8525;outline-offset:2px}
+.labgrid{display:grid;grid-template-columns:1fr 1.18fr;align-items:stretch}
+#diagram{background:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#e6f9ec;min-height:285px;padding:8px 18px 18px}
+svg{width:100%;max-width:404px;height:auto;display:block}#caption{font-size:.92rem;color:var(--mint);text-align:center}svg text{font-family:system-ui,sans-serif;font-size:15px;fill:#ebfaf1}
+.results{padding:24px;display:grid;align-content:center;gap:15px}.line{justify-content:space-between;gap:8px}
+.num{font:600 1.55rem/1.2 ui-monospace,monospace;letter-spacing:-.04em}.key{color:var(--dim)}
+.track{background:#ecece4;height:12px;border-radius:8px;margin-top:6px;overflow:hidden;position:relative}
+.bar{position:absolute;height:100%;border-radius:8px}#r2,.two{color:var(--a)}#r3,.three{color:var(--b)}
+#b2{background:var(--a)}#b3{background:var(--b)}.signed .track:after{content:"";height:100%;position:absolute;width:1px;left:50%;background:var(--ink)}#note{min-height:3em}
+.summary{padding:14px 20px;border-top:1px solid var(--edge);gap:8px 15px;font-size:.9rem;color:var(--dim)}
+.counter{display:grid;grid-template-columns:1.16fr 1fr;gap:26px;padding:26px 0;border-bottom:1px solid var(--edge);align-items:center}.counter p{margin-top:10px}
+.cost{background:#e3eee6;border-radius:14px;padding:18px;font-size:.94rem}input{width:100%;accent-color:var(--b);margin:15px 0}
+#bits{font-size:1.02rem}.docs{padding-top:26px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 25px;margin-top:20px}
+article{border-top:1px solid var(--edge);padding:16px 0}article p{color:var(--dim);margin:9px 0;font-size:.96rem}article a{font-size:.92rem}
+footer{margin-top:12px;padding-top:19px;border-top:1px solid var(--edge);font-size:.94rem}
+@media(max-width:785px){.labgrid,.counter{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}#diagram{min-height:0}svg{max-width:335px}nav{gap:12px}.buttons{gap:5px}button{font-size:.83rem;padding:10px 11px}.results{padding:18px}.intro{padding:19px 0}}
+@media(max-width:560px){.cards{grid-template-columns:1fr}header{gap:9px}h2{font-size:1.7rem}.intro p{font-size:1rem}.counter{gap:16px}.num{font-size:1.26rem}}
+#diagram{padding:14px 18px 18px;gap:6px}svg{max-width:560px}svg text{font-size:14px}.labgrid{grid-template-columns:1.17fr 1fr}#caption{line-height:1.42;font-size:.91rem}#b4{background:#5c5687}.four,#r4{color:#5c5687}.shade{background:#e8eee8;padding:15px}.buttons{padding:0}.buttons+p{margin-top:10px;font-size:.92rem}.results{padding:19px 24px;gap:14px}.results .key{letter-spacing:.1em}.meter small{font-size:.91rem}.mark{width:11px;height:11px;display:inline-block;border-radius:50%;background:currentColor;margin-right:6px}#cue{font-size:.96rem;min-height:3.1em}.results input{margin:9px 0 0}
+.legend{display:flex;gap:15px;flex-wrap:wrap;font-size:.92rem;font-weight:660}.legend i{font-style:normal}.summary{font-size:.95rem}
+#compare{background:#fffdf8;padding:13px;margin-top:14px;border:1px solid var(--edge);border-radius:12px}
+.plotTitle{margin-top:4px;color:var(--mint);letter-spacing:.12em;font-weight:700;font-size:.72rem}
+output{font-variant-numeric:tabular-nums}
+@media(max-width:785px){.labgrid{grid-template-columns:1fr}.results{padding:16px 19px}.shade{padding:13px}#diagram{padding:10px}#cue{min-height:0}svg{max-width:460px}nav{gap:10px;font-size:.86rem}.legend{gap:10px}}
+@media(max-width:480px){.legend{font-size:.83rem}header b{font-size:.69rem}svg text{font-size:17px}}
+.results button{border:1px solid var(--edge);background:#f1f5ee}.results button:hover{border-color:var(--b)}.meter:last-child{margin-bottom:0!important}.choose{display:flex;gap:25px;margin:14px 0;flex-wrap:wrap}.choose label{font-weight:600}.choose select{font:inherit;border:1px solid var(--edge);background:white;color:var(--ink);padding:.34em .5em;border-radius:6px}#prob{margin:10px 0}#prob .line{padding:6px 0;border-bottom:1px solid #bed1c4}#prob b{font-variant-numeric:tabular-nums}#counts{font-weight:700}
+.lab .shade{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.switch button[aria-pressed=true]{background:var(--a)}
+#diagram{padding:17px 12px;gap:10px} .legend{font-size:.85rem} #title{font-size:1.5rem;letter-spacing:-.02em;font-weight:500;font-family:Georgia,serif} 
+.buttons .shortcut{font-size:.84rem;padding:8px 10px} .results .buttons{background:transparent} .data{font-variant-numeric:tabular-nums}
+#reading{min-height:4.5em;font-size:.95rem} .results{gap:12px}.results label{font-weight:680}.stat{border-top:1px solid var(--edge);padding:7px 0 0}.results .line{gap:3px}
+.key{letter-spacing:.07em} .cost p{margin:6px 0}.counter{align-items:start}.results button:active{background:var(--mint)}
+@media(max-width:480px){#diagram{padding:14px 6px}.legend{font-size:.75rem}#reading{min-height:0}button{padding:9px}.stat .num{font-size:1.15rem}.buttons .shortcut{font-size:.8rem}}
+</style></head>
+<body><main>
+<header><b>The Bounded Observer &nbsp; / &nbsp; Research edition</b><nav><a href="Inside-Comparison/README.md">Guide</a><a href="Inside-Comparison/Convergence.lean">Lean proof</a><a href="Inside-Comparison/Checks.md">Checks</a><a href="00-CYCLES.html">Previous edition</a></nav></header>
+<section class="intro"><div class="cap">An experiment in inference &nbsp; · &nbsp; 22 December 2026</div>
+<h1>When does one peak become two?</h1>
+<p>Two sources feed a detector. A hidden coin toss decides which source goes on the left. Count the left answers in each batch of fresh readings. Can you tell from the shape of the counts whether the wiring stayed fixed?</p></section>
+<section class="lab" aria-label="Comparison experiment">
+<div class="shade"><div class="buttons" role="group" aria-label="Source sizes">
+<button data-n="2">2 vs 3</button><button data-n="3">3 vs 4</button><button data-n="4">4 vs 5</button><button data-n="10">10 vs 11</button></div>
+<div class="buttons switch" role="group" aria-label="When to toss the hidden coin"><button id="fixed">Once per batch</button><button id="fresh">Every reading</button></div></div>
+<div class="labgrid">
+<div id="diagram"><div class="plotTitle">CHANCE OF EACH COUNT</div>
+<svg id="chart" viewBox="0 0 540 294" role="img" aria-label="Probability of each number of left answers"></svg>
+<div class="legend"><span style="color:#abe8c3">▮ &nbsp;Exact counts</span><span id="smooth" style="color:#ffc58b">━ &nbsp;October limit</span><span style="color:#fff7dc">▮ &nbsp;Centre</span></div>
+<div id="caption"></div></div>
+<div class="results">
+<div><div class="line"><label for="k">Ready readings per batch</label><output class="num" id="size" for="k"></output></div><input id="k" type="range" min="2" step="2" max="48" value="24"></div>
+<div class="buttons"><button class="shortcut" id="early">Just before</button><button class="shortcut" id="first">First dip</button><button class="shortcut" id="later">Twice as many</button></div>
+<div aria-live="polite"><div id="title"></div><p id="reading"></p></div>
+<div class="line stat"><span>Centre probability</span><output class="num" id="middle"></output></div>
+<div class="line stat"><span>Each neighbour</span><output class="num" id="side"></output></div>
+<div class="line stat"><span>Relative change</span><output class="num two" id="rise"></output></div>
+</div></div>
+<div class="summary" id="pred"></div></section>
+<section class="counter">
+<div><div class="cap">The observer has a choice</div><h2>Keep the source. Change the question.</h2>
+<p>On fresh copies, the reader can use its last answer to adjust the next measurement. That lowers the chance of guessing the wiring incorrectly, even with the same number of readings.</p>
+<p id="interpret"></p><p><a href="Inside-Comparison/Potential.md">Work through the derivation</a></p></div>
+<div class="cost"><div class="key">Wrong guess · fixed wiring per batch</div><div id="prob"></div>
+<p id="compareNote"></p></div></section>
+<section class="counter">
+<div><div class="cap">A separate test &nbsp; · &nbsp; 3 vs 4 &nbsp; · &nbsp; 12 readings</div><h2>Swap the wires in secret</h2>
+<p>A device can imitate every passive reading just by responding to its own past. Give the sources a hidden command to swap or stay. Can the reader tell which command was given?</p>
+<p>A reader blind to the command scores 50%. Try moving the cut from five readings to six. A tied vote wastes information in the ordinary label test.</p>
+<p><a href="Inside-Comparison/Intervention.md">Read the 106-batch test design</a> · <a href="Inside-Comparison/Active.lean">Proof</a></p></div>
+<div class="cost"><label for="cut" class="key">Readings before and after the command</label>
+<div class="line"><output id="partition" class="num">5 + 7</output><span>Correct guesses</span></div>
+<input id="cut" type="range" min="1" max="11" value="5">
+<div class="line"><span>Ordinary labels</span><output id="vote" class="num"></output></div>
+<div class="track"><div class="bar" id="b2"></div></div>
+<div class="line" style="margin-top:15px"><span>Coherent access</span><output id="unread" class="num"></output></div>
+<div class="track"><div class="bar" id="b3"></div></div>
+<p style="margin-top:13px">Both bars run from 0 to 100%. The test assumes the command stays hidden from the scorer and all batches are retained.</p>
+</div></section>
+<section class="docs"><h2>Follow the calculation</h2>
+<div class="cards">
+<article><div class="cap">01 &nbsp; Make the instrument</div><h3>Leave the sources intact</h3><p>Swap operations on neutral pairs turn the number of internal components into a response. Transport changes when it arrives.</p><a href="Inside-Comparison/Carrier.md">Construction</a> · <a href="Inside-Comparison/Retention.md">Holding time</a></article>
+<article><div class="cap">02 &nbsp; Read the history</div><h3>Recover the old equation</h3><p>Two reciprocal updates and a consistent forecast fix every path weight. Zooming out gives the potential in the October manuscript.</p><a href="Inside-Comparison/Flow.lean">History proof</a> · <a href="Inside-Comparison/Potential.md">Limit</a></article>
+<article><div class="cap">03 &nbsp; Try to fool it</div><h3>Two peaks can mislead</h3><p>Unequal losses can produce exactly the expected counts. Rerouting and recombining the arms can expose some imitations.</p><a href="Inside-Comparison/Control.md">Failure cases</a></article>
+<article><div class="cap">04 &nbsp; Test the record</div><h3>Allow correlated answers</h3><p>Test adjacent pairs and a few additional observables on fresh blocks. Bound how far the counts could be from the prediction.</p><a href="Inside-Comparison/Witness.md">Certification</a></article>
+<article><div class="cap">05 &nbsp; Change coordinates</div><h3>Watch boundaries move</h3><p>The strongest pair test gives a matrix with an exact interpretation as pair creation, motion and disappearance under a chosen update rule.</p><a href="Inside-Comparison/Gap.md">Rates and spectrum</a></article>
+<article><div class="cap">06 &nbsp; Limit access</div><h3>Read only half</h3><p>How well a reader can infer total parity from part of the record predicts a relaxation rate if the prescribed rule holds.</p><a href="Inside-Comparison/Fragment.md">Partial access</a></article>
+</div></section>
+<footer>Daniel John Murray · Ongoing mathematical research. All curves here are model predictions. The model assumes a particular quantum instrument, trustworthy preparation and calibrated readout. Physical universality remains open. <a href="00-EXPLORE.html">Earlier programme map</a></footer>
+</main><script>
+"use strict";
+const $=id=>document.getElementById(id),sizes=[...document.querySelectorAll('[data-n]')];
+let n=3,fixed=true;
+const percent=(x,d=3)=>(100*x).toFixed(d)+'%';
+const axisText=(x,y,v,a='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+a+'">'+v+'</text>';
+function law(k,p){
+ let a=[1];
+ for(let s=0;s<k;s++){
+  a.push(0);
+  for(let j=s+1;j>=0;j--)a[j]=a[j]*(1-p)+(j?a[j-1]*p:0);
+ }
+ return a;
+}
+function draw(){
+ const N=n*(n+1),m=n+1,k=+$('k').value,r=k/2,p=m*m/(2*N+1),D=1/(4*N+2),v=1-2*D,ell=Math.log(m/n),A=k*ell*ell;
+ sizes.forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.n===n)));
+ $('fixed').setAttribute('aria-pressed',String(fixed));$('fresh').setAttribute('aria-pressed',String(!fixed));
+ $('size').value=k;
+ const a=law(k,p),b=fixed?a.map((y,i)=>(y+a[k-i])/2):law(k,.5),rise=b[r+1]/b[r]-1;
+ const left=Math.max(0,r-Math.ceil(Math.sqrt(k)*2.45)),right=k-left,count=right-left+1;
+ const ux=j=>(j-r)*2/Math.sqrt(k);
+ const envelope=x=>Math.sqrt(2/(Math.PI*k))*Math.exp(-(x*x+A)/2)*Math.cosh(x*Math.sqrt(A));
+ let max=Math.max(...b);
+ const curve=[];
+ if(fixed)for(let i=0;i<=280;i++){
+   const j=left+(right-left)*i/280,y=envelope(ux(j));
+   curve.push([j,y]);max=Math.max(max,y);
+ }
+ max*=1.09;
+ const w=462/count,X=j=>59+(j-left+.5)*w,Y=y=>231-y*211/max;
+ let g='';
+ for(let i=0;i<=4;i++){
+  const y=Y(max*i/4);
+  g+='<path stroke="#54726a" stroke-width="0.8" d="M58 '+y+'H522"/>'+axisText(51,y+5,percent(max*i/4,1),'end');
+ }
+ for(let j=left;j<=right;j++){
+   g+='<rect x="'+(X(j)-w*.39)+'" y="'+Y(b[j])+'" width="'+(.78*w)+'" height="'+(231-Y(b[j]))+'" rx="'+Math.min(w/10,3)+'" fill="'+(j===r?'#fff7dc':'#abe8c3')+'"><title>'+j+' left answers · '+percent(b[j],5)+'</title></rect>';
+ }
+ for(let j of new Set([left,left+Math.round((r-left)*.5),r,right-Math.round((right-r)*.5),right]))g+=axisText(X(j),253,j);
+ if(fixed)g+='<path d="'+curve.map(([j,y],i)=>(i?'L':'M')+X(j)+' '+Y(y)).join(' ')+'" fill="none" stroke="#ffc58b" stroke-width="3.5" stroke-linecap="round"/>';
+ $('chart').innerHTML=g+axisText(290,284,'Number of left answers');
+ $('chart').setAttribute('aria-label','Probability of each count. Centre at '+r+' is '+percent(b[r],5)+'. Neighbours '+percent(b[r+1],5)+'.');
+ $('caption').textContent=(left?'Central range shown. ':'')+(fixed?'The line is the smooth approximation at precision A = '+A.toFixed(4)+'.':'Fresh wiring gives a fair coin at every step.');
+ $('smooth').hidden=!fixed;
+ $('middle').value=percent(b[r],5);$('side').value=percent(b[r+1],5);
+ $('rise').value=(rise>0?'+':'−')+percent(Math.abs(rise),4);
+ $('title').textContent=(!fixed||k<N)?'One central peak':k===N?'The first dip':'Two peaks';
+ $('reading').textContent=!fixed?'Every new coin toss erases the shared orientation. Both sources still have the same sizes. The split disappears.':k<N?'The centre still beats its neighbours. Increase the sample size to '+N+' to see the first reversal.':k===N?'Both adjacent bars now beat the centre. The difference can be too small to see by eye. The smooth curve still peaks at the centre.':'Now the counts cluster on both sides. The two orientations carry equal weight. Try tossing the coin for every reading.';
+ $('pred').textContent='Independent interference test · Difference port '+percent(D,4)+' for either wiring. '+(fixed?'This predicts the first even dip at '+N+' fresh readings.':'That number alone cannot detect changes of wiring within a batch.');
+ const err=a.slice(0,r).reduce((u,v)=>u+v,0)+a[r]/2,adv=(1-Math.sqrt(1-v**(2*k)))/2;
+ $('prob').innerHTML=[['Fixed measurement',err],['Adaptive measurement',adv]].map(([label,e])=>'<div class="line"><span>'+label+'</span><b>'+percent(e,3)+'</b></div>').join('');
+ $('interpret').textContent=fixed?'The error comparison uses the same '+k+' fresh readings per batch as the chart above. A repeat look at a saved answer does not count as a new reading.':'The error comparison assumes one wiring for the whole batch. With a new coin toss each time, there is no single wiring to recover.';
+ $('compareNote').textContent='The adaptive reader needs access to each answer before the detector records its label. Both strategies assume fresh, matched preparations.';
+}
+function preset(n1,mult=2){
+ n=n1;const N=n*(n+1);$('k').max=4*N;$('k').value=mult*N;draw();
+}
+sizes.forEach(b=>b.onclick=()=>preset(+b.dataset.n));
+$('k').oninput=draw;
+$('fresh').onclick=()=>{fixed=false;draw()};
+$('fixed').onclick=()=>{fixed=true;draw()};
+for(let [id,f] of [['early',N=>N-2],['first',N=>N],['later',N=>2*N]]){
+ $(id).onclick=()=>{fixed=true;$('k').value=f(n*(n+1));draw()};
+}
+function intervention(){
+ const j=+$('cut').value;
+ const maj=r=>law(r,16/25).reduce((acc,u,i)=>acc+Math.sign(2*i-r)*u,0);
+ const qa=r=>Math.sqrt(1-(24/25)**(2*r));
+ const win=(1+maj(j)*maj(12-j))/2, best=(1+qa(j)*qa(12-j))/2;
+ $('partition').value=j+' + '+(12-j);
+ $('vote').value=percent(win);$('unread').value=percent(best);
+ $('b2').style.width=(100*win)+'%';$('b3').style.width=(100*best)+'%';
+}
+$('cut').oninput=intervention;intervention();preset(3);
+</script></body></html>

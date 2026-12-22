@@ -1,10 +1,16 @@
 # How far can a bounded observer get?
 
+**22 December 2026 · [Start with the new collection](../papers/records-2026-12-22/README.md)**
+
+[Full order](../papers/records-2026-12-22/ORDER.md) · [Interactive studies](../site/records.html) · [Proof files](../papers/records-2026-12-22/PROOFS.md) · [Reproduction](../papers/records-2026-12-22/CHECKS.md)
+
+The new sequence has its own numbering. Read R01 for what the observer can reconstruct, R12 for the price of a clock that remembers and R13 for the interaction required to write a record. C01–C52 link to the supporting physics, sky, learning and memory chapters. The earlier 39 studies below keep their public numbers. The [internal reference calculation](../papers/internal-record-2026-12-21/README.md) connects the 21 December studies to the new work.
+
 [Project home](../README.md) · [Claims and failed tests](claims.md) · [Lean proof directory](../proofs/README.md) · [Observatory](../observatory/README.md) · [All editions](../papers/README.md)
 
 Imagine two worlds that answer every question your instrument can ask in exactly the same way. **What would you have to measure next to tell them apart?** The papers below work that question through quantum measurements, the origins of memory, the motion of matter and the proposed link to gravity.
 
-**For the latest physical model**, read [When the clocks cross](../papers/clock-control-2026-12-20/When-the-Clocks-Cross.pdf). A [two-site simulation](../papers/clock-control-2026-12-20/FiniteClock.txt) shows why the time of a read matters. The [paper argument](../papers/clock-control-2026-12-20/SlowClock.md) gives a deadline bound and a family of devices for a reliable read. The [travelling source](../papers/clock-control-2026-12-20/TravellingSource.md) removes a special source site and includes a separate homogeneous expansion test. [Selected steps in Lean](../papers/clock-control-2026-12-20/SlowClock.lean) · [Replay the small example](../papers/clock-control-2026-12-20/FiniteClock.py).
+**For the 21 December physical model**, read [When the clocks cross](../papers/clock-control-2026-12-20/When-the-Clocks-Cross.pdf). A [two-site simulation](../papers/clock-control-2026-12-20/FiniteClock.txt) shows why the time of a read matters. The [paper argument](../papers/clock-control-2026-12-20/SlowClock.md) gives a deadline bound and a family of devices for a reliable read. The [travelling source](../papers/clock-control-2026-12-20/TravellingSource.md) removes a special source site and includes a separate homogeneous expansion test. [Selected steps in Lean](../papers/clock-control-2026-12-20/SlowClock.lean) · [Replay the small example](../papers/clock-control-2026-12-20/FiniteClock.py).
 
 **For the cost of sharing an observation**, read [One reference, many readers](../papers/clock-control-2026-12-20/One-Reference-Many-Readers.pdf). [Quantum measurements](../papers/clock-control-2026-12-20/Copies.md) can be individually optimal while sharing errors. [Field memory and the clock](../papers/clock-control-2026-12-20/ChargeMemory.md) follows one signed signal through a reciprocal read, an autonomous quantum model and a spatial stress test. The underlying field assumptions and the mode reduction matter. [Replay](../papers/clock-control-2026-12-20/Copies.py) · [Results](../papers/clock-control-2026-12-20/Copies.txt) · [Lean](../papers/clock-control-2026-12-20/Copies.lean).
 

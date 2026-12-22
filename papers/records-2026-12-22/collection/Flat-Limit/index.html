@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Where the flat map fails | Bounded Observer</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#172e35;font:16px/1.53 "Segoe UI",sans-serif}main{max-width:1120px;margin:auto;padding:28px}header,.eyebrow{font:700 12px/1.4 Consolas,monospace;text-transform:uppercase;color:#096e62;letter-spacing:.1em}header{display:flex;justify-content:space-between;border-bottom:1px solid #a3bcb5;padding-bottom:16px;gap:8px}
+h1,h2,strong{font-family:Georgia,serif;font-weight:400;letter-spacing:-.032em}
+h1{font-size:clamp(38px,5vw,60px);line-height:1.05;margin:30px 0 14px}h2{font-size:29px;line-height:1.15;margin:10px 0 14px}strong{font-size:37px;display:block;line-height:1.18}p{margin:10px 0 14px}.lead{font-size:18px;max-width:840px}section{background:white;border:1px solid #cbdad5;padding:25px;border-radius:16px;margin:20px auto}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:30px}.dark{color:#eafaed;background:#102f37}.dark .eyebrow,.dark a,.sea{color:#91f1d2}.gold{color:#ffb486}.stats{display:flex;justify-content:space-between;gap:16px;margin-bottom:16px;flex-wrap:wrap}
+a{color:#006254;text-underline-offset:3px}svg{display:block;width:100%;height:auto}label,small,.legend{font-size:14px}small{display:block}output{float:right;font-weight:600}input{display:block;width:100%;margin:10px 0 14px;accent-color:#018776}.dark input{accent-color:#94ecd7}button{background:white;color:#144546;border:1px solid #89aaa3;border-radius:6px;padding:7px 10px;margin:3px 1px;cursor:pointer}button[aria-pressed=true]{background:#006457;color:white}footer{display:flex;flex-wrap:wrap;gap:16px;margin-top:18px}hr{border:0;border-top:1px solid #bed1d0;margin:16px 0}.bar{height:14px;border-radius:5px;display:inline-block}.old{background:#d98254}.new{background:#008275}.cell{margin:8px 0 12px}.cell>div{display:flex;align-items:center;gap:12px;font-size:13px}.cell span{font-variant-numeric:tabular-nums}.headline{color:#00655e;font-weight:600}.legend{display:flex;gap:10px;align-items:center;margin:5px 0 13px}.legend i{width:17px}.panel{background:#f0f6f4;border-radius:12px;padding:14px 20px}.panel strong{color:#006457;font-size:29px}.plot{align-self:center}#chart{max-width:550px;margin:auto}#branch{max-width:410px;margin:auto}.fine{color:#3c5a64}
+@media(max-width:760px){.pair{grid-template-columns:auto;gap:18px}main{padding:14px}section{padding:18px}header{font-size:10px}strong{font-size:32px}.stats{justify-content:flex-start}h2{font-size:25px}}
+</style>
+<main><header><span>Bounded Observer &nbsp; / &nbsp; Research</span><span>21 December 2026</span></header>
+<h1>Where the flat map fails</h1>
+<p class=lead>Give a flat map as many dimensions as it wants. Can it preserve every measured distance? Try a particle event, compare three cell maps, then change the rule that turns a distance into a probability.</p>
+<section class="dark pair">
+<div><div class=eyebrow>01 / Reconstructed particle tracks</div><h2>How much error can you tolerate?</h2>
+<p>Three tracks and their centre of momentum give six relative rapidities. Count the events where at least one distance must exceed your error limit, even on the best flat map.</p>
+<label for=tol>Allowed relative error <output id=tv></output></label><input type=range min=0 max=500 step=1 value=100 id=tol>
+<div class=stats><div class=sea>Kaon assignment<strong id=kaons></strong></div><div class=gold>Pion assignment<strong id=pions></strong></div></div>
+<small>Same 3,000 LHCb candidates under two mass assumptions. Lorentz kinematics enters the calculation. Ordinary three-velocity distances pass the flat check. <a href="Motion.md">Method</a></small></div>
+<div class=plot><svg id=chart viewBox="0 0 470 267" role=img aria-label="Cases whose least flat-map error exceeds the allowed tolerance"></svg><small>As you raise the tolerance, fewer events rule out a flat representation. Counts come from <a href="https://doi.org/10.7483/OPENDATA.LHCB.AOF7.JH09">CERN Open Data</a>.</small></div>
+</section>
+<section class=pair><div>
+<div class=eyebrow>02 / Published cell maps</div><h2>Change the weights, keep the map</h2>
+<p>The target gives equal total weight to every destination. Normalizing each starting point alone can lose this property. Balancing both ends corrects it without moving a single cell.</p>
+<div id=scores></div><small class=fine>Mean symmetric KL in nats. Lower is better. Recomputed from the numerical tables and saved coordinates in <a href="https://github.com/facebookresearch/PoincareMaps">Poincaré Maps</a>.</small></div>
+<div><div class=legend><i class="bar old"></i> Original <i class="bar new"></i> Balanced</div>
+<div id=bars></div>
+<div class=panel><div class=eyebrow>Paul / forward KL only</div><strong>0.015011684666</strong><small>Predicted drop from coordinates alone. The reconstruction matched to 12 places. The displayed bars use the separate symmetric score. <a href="Correction.md">Why they differ</a></small></div></div></section>
+<section class=pair><div><div class=eyebrow>03 / Exact mathematical control</div>
+<h2>When does the model fit?</h2><p>Every point on the left links to every point on the right. Adjust the common link weight relative to the rate of stopping an observation.</p>
+<label for=w>Link weight <output id=wv></output></label><input type=range id=w min=-3 max=0 step=.001 value=-1>
+<button id=below>Below the transition</button><button id=above>Above the transition</button>
+<hr><div id=cond class=headline></div><p id=err></p><small>The squared-distance rule also uses destination weights. Ordinary Euclidean and real hyperbolic distance rules fail exactly at every positive weight. <a href="Five.md">See proof</a></small></div>
+<div class=plot><svg id=branch viewBox="0 0 400 265" role=img aria-label="Two left nodes each connected to three right nodes"></svg><small>Numbers are the target log distances within each group and across groups. These five points are a constructed control.</small></div></section>
+<footer><a href="README.md">Research guide</a><a href="Survey.md">AI and GitHub survey</a><a href="Four.md">Four-point proof</a><a href="Spectrum.md">The obstruction</a><a href="Windows.md">Hidden memory</a><a href="Gravity.md">Gravity test</a><a href="../Rescue-Window/Exchange/index.html">Particle memory</a></footer></main>
+<script>const DATA=[[3000,2971,2945,2930,2916,2899,2878,2856,2832,2815,2797,2782,2760,2737,2720,2701,2682,2668,2656,2636,2613,2595,2574,2564,2551,2533,2521,2507,2480,2472,2458,2437,2425,2411,2398,2386,2366,2360,2344,2332,2320,2305,2294,2281,2270,2256,2250,2238,2230,2221,2211,2195,2181,2171,2162,2153,2143,2132,2122,2112,2100,2087,2073,2061,2051,2042,2032,2020,2013,2001,1984,1971,1960,1953,1941,1934,1924,1917,1910,1904,1897,1886,1879,1862,1848,1836,1829,1822,1812,1806,1794,1785,1775,1768,1760,1754,1746,1735,1727,1715,1708,1698,1691,1683,1677,1671,1660,1654,1644,1637,1629,1616,1605,1600,1592,1583,1577,1570,1559,1551,1542,1532,1526,1515,1508,1499,1486,1476,1468,1460,1450,1445,1436,1431,1424,1415,1410,1402,1394,1381,1371,1367,1358,1352,1341,1331,1320,1312,1303,1295,1288,1280,1275,1263,1252,1242,1238,1232,1229,1227,1222,1211,1206,1196,1189,1180,1168,1162,1154,1150,1142,1134,1127,1124,1117,1109,1105,1100,1094,1087,1082,1077,1070,1066,1058,1054,1048,1037,1026,1022,1020,1014,1008,1005,999,994,992,983,978,975,968,959,951,941,937,932,922,915,910,904,898,893,887,880,876,866,859,852,847,840,825,819,814,804,795,786,774,769,763,756,751,747,735,730,723,717,712,704,700,692,683,679,673,668,662,654,647,642,642,637,629,616,608,603,592,585,579,572,561,554,546,537,532,525,520,516,507,501,495,489,485,481,481,481,478,475,469,465,459,452,445,441,436,432,426,423,417,414,413,406,403,398,391,387,379,375,367,363,361,355,354,348,339,331,325,318,313,310,306,301,300,291,284,282,278,272,267,263,260,253,245,243,238,236,231,225,212,204,199,193,186,182,180,178,175,168,167,161,152,148,145,138,133,127,123,119,115,109,98,89,82,74,69,62,53,45,42,36,30,23,17,16,13,11,11,11,9,9,8,7,7,7,6,5,2,2,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[3000,2981,2977,2968,2961,2955,2946,2940,2929,2925,2920,2914,2906,2901,2897,2890,2885,2879,2877,2875,2867,2859,2854,2850,2842,2837,2834,2826,2819,2813,2807,2802,2797,2791,2785,2783,2778,2771,2764,2759,2754,2749,2745,2744,2742,2735,2727,2720,2712,2708,2702,2698,2693,2683,2676,2670,2665,2664,2661,2655,2649,2647,2643,2639,2635,2631,2622,2615,2610,2606,2602,2598,2592,2583,2581,2578,2575,2569,2565,2558,2555,2552,2548,2544,2541,2536,2532,2527,2523,2517,2514,2508,2502,2500,2493,2487,2482,2475,2468,2462,2457,2452,2442,2438,2432,2424,2419,2416,2410,2403,2395,2391,2386,2382,2375,2368,2363,2357,2348,2344,2341,2334,2332,2327,2322,2319,2311,2301,2296,2289,2279,2272,2270,2262,2254,2249,2241,2237,2230,2220,2217,2202,2196,2187,2181,2174,2166,2157,2148,2140,2134,2129,2120,2117,2111,2108,2104,2098,2092,2086,2083,2080,2076,2069,2062,2057,2052,2047,2043,2035,2030,2027,2022,2013,2008,2005,1998,1993,1992,1989,1986,1979,1967,1961,1955,1952,1946,1941,1937,1929,1922,1918,1911,1905,1899,1893,1881,1875,1870,1865,1859,1854,1849,1840,1838,1831,1823,1821,1819,1812,1804,1800,1794,1789,1784,1778,1770,1762,1758,1751,1747,1740,1734,1727,1718,1711,1705,1700,1697,1691,1686,1681,1676,1667,1662,1661,1653,1645,1639,1629,1624,1618,1613,1608,1602,1598,1594,1587,1583,1579,1567,1559,1552,1543,1537,1535,1528,1524,1515,1509,1504,1493,1488,1483,1481,1475,1471,1467,1462,1459,1451,1447,1442,1434,1433,1428,1422,1417,1414,1410,1404,1400,1391,1383,1382,1377,1370,1362,1354,1346,1341,1338,1336,1328,1323,1317,1311,1305,1296,1292,1286,1279,1272,1263,1258,1250,1245,1237,1232,1224,1220,1216,1211,1209,1195,1188,1177,1167,1163,1158,1154,1147,1143,1132,1127,1121,1115,1111,1100,1095,1089,1087,1087,1076,1064,1058,1049,1041,1036,1030,1022,1015,1009,1003,994,985,973,966,956,946,941,932,925,922,918,910,904,900,893,889,883,877,874,864,856,851,844,840,834,828,818,814,808,799,795,791,784,777,768,755,747,741,733,727,722,712,708,701,692,685,680,668,664,653,648,642,633,626,619,615,606,598,592,586,582,578,572,565,561,556,548,535,530,520,516,510,501,488,486,482,473,465,451,446,442,436,430,424,419,416,410,402,395,385,380,379,370,364,360,353,345,342,337,334,334,326,321,317,313,305,304,293,287,278,273,267,263,255,249,243,239,235,233,226,218,211,206,200,190,180,170,164,157,153,147,141,137,128,122,115,106,98,87,78,67,61,51,41,30,20,14,6,5,5,5,4,1,0,0,0,0]],$=id=>document.getElementById(id);
+function line(a,b,c,d,col,w=1){return '<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" stroke="'+col+'" stroke-width="'+w+'"/>'}
+function note(x,y,s,col,size=13){return '<text x="'+x+'" y="'+y+'" fill="'+col+'" font-size="'+size+'" font-family="Segoe UI" text-anchor="middle">'+s+'</text>'}
+function plot(){
+const k=+$('tol').value;
+$('tv').textContent=(k/100).toFixed(2)+'%';
+$('kaons').textContent=DATA[0][k].toLocaleString('en-US');
+$('pions').textContent=DATA[1][k].toLocaleString('en-US');
+let s='',X=i=>50+i*.8,Y=c=>215-c*.0633;
+for(let j=0;j<4;j++)s+=line(50,Y(1000*j),450,Y(1000*j),'#355961')+note(22,Y(1000*j)+4,1000*j,'#f3ffee');
+for(let i=0;i<=500;i+=100)s+=note(X(i),235,i/100+'%','#fff');
+for(let t=0;t<2;t++){
+const c=t?'#ffb486':'#91f1d2',points=DATA[t].map((v,j)=>X(j)+','+Y(v)).join(' ');
+s+='<polyline fill="none" stroke-width="3" stroke="'+c+'" points="'+points+'"/>';
+s+='<circle cx="'+X(k)+'" cy="'+Y(DATA[t][k])+'" r="5" fill="'+c+'"/>'}
+s+=line(X(k),15,X(k),217,'#eee')+note(250,258,'Allowed error on each distance','#d3e7ee');
+$('chart').innerHTML=s}
+let records=[['Olsson',.35040176,.31048513],['Moignard2015',.74548802,.70946967],['Paul',.30080602,.27279994]];
+let labels=records.map(([n,a,b])=>'<div class=cell><div class=headline>'+n+' · '+(100*(1-b/a)).toFixed(2)+'% lower</div>'+[a,b].map((v,k)=>'<div><i class="bar '+(k?'new':'old')+'" style="width:'+100*v+'%"></i><span>'+v.toFixed(4)+'</span></div>').join('')+'</div>').join('');
+$('bars').innerHTML=labels;
+$('scores').innerHTML='<p class=headline>The symmetric score improved on all three maps. Only the forward score is guaranteed to improve or stay the same.</p>';
+function graph(){
+let w=10**(+$('w').value),u=(1+5*w)/(6*w*w),x=Math.log1p(2*u),y=Math.log1p(3*u),z=.5*(x+y-Math.log1p(u)),t=Math.sqrt(x*x/4+y*y/3)/z;
+$('wv').textContent=w.toFixed(6);$('cond').textContent='Squared Euclidean rule '+(z>=x/4+y/3?'can fit exactly.':'cannot fit exactly.');
+$('err').textContent='The transition is near 0.055969. At this setting the best flat map of ordinary distances must allow '+(100*(t-1)/(t+1)).toFixed(2)+'% error.';
+let s='';
+for(let a of [80,175])for(let b of [46,130,214])s+=line(70,a,330,b,'#84afa5',1+Math.sqrt(w)*5);
+for(let [i,a] of [[70,80],[70,175],[330,46],[330,130],[330,214]]) s+='<circle cx="'+i+'" cy="'+a+'" r="14" fill="'+(i===70?'#006257':'#bb582f')+'"/>';
+s+=note(68,21,'Left '+x.toFixed(3),'#005648',15)+note(323,21,'Right '+y.toFixed(3),'#a84422',15)+note(200,252,'Across '+z.toFixed(3),'#223944',16);
+$('branch').innerHTML=s}
+$('w').oninput=graph;$('tol').oninput=plot;
+$('below').onclick=()=>{$('w').value=-1.31;graph()};$('above').onclick=()=>{$('w').value=-1.2;graph()};graph();plot();
+</script></html>

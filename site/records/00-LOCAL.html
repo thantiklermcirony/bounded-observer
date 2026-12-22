@@ -1,0 +1,288 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Bounded Observer · How far can a bit travel?</title>
+<style>
+:root{--bg:#f7f5ef;--ink:#163d37;--dim:#47655d;--edge:#c4d1c9;--a:#ae491e;--b:#006853;--mint:#beedcf}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.53 system-ui,sans-serif}
+main{width:min(1080px,92%);margin:auto;padding:22px 0 44px}a{color:var(--b);text-underline-offset:4px}
+header,nav,.buttons,.line,.summary{display:flex;gap:14px;flex-wrap:wrap;align-items:center}header{justify-content:space-between;border-bottom:1px solid var(--edge);padding-bottom:14px}
+nav{font-size:.91rem;gap:18px}.cap,header b,.key{font-size:.73rem;text-transform:uppercase;letter-spacing:.15em;font-weight:750}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:Georgia,serif;letter-spacing:-.035em;font-weight:400;line-height:1.09}
+h1{font-size:clamp(2.45rem,5.4vw,4.6rem);margin:14px 0}h2{font-size:2rem}h3{font-size:1.48rem}p{max-width:78ch}
+.intro{padding:27px 0}.intro p{font-size:1.07rem;max-width:76ch}.cap{color:var(--a)}
+.lab{background:#fffdf8;border:1px solid var(--edge);border-radius:16px;overflow:hidden}
+.buttons{padding:13px;gap:7px;background:#e8eee8}
+button{font:600 .91rem system-ui,sans-serif;cursor:pointer;border:1px solid transparent;padding:10px 14px;border-radius:20px;color:var(--ink);background:#fffdf8}
+button:hover{border-color:var(--b)}button[aria-pressed=true]{color:white;background:var(--ink)}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #de8525;outline-offset:2px}
+.labgrid{display:grid;grid-template-columns:1fr 1.18fr;align-items:stretch}
+#diagram{background:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#e6f9ec;min-height:285px;padding:8px 18px 18px}
+svg{width:100%;max-width:404px;height:auto;display:block}#caption{font-size:.92rem;color:var(--mint);text-align:center}svg text{font-family:system-ui,sans-serif;font-size:15px;fill:#ebfaf1}
+.results{padding:24px;display:grid;align-content:center;gap:15px}.line{justify-content:space-between;gap:8px}
+.num{font:600 1.55rem/1.2 ui-monospace,monospace;letter-spacing:-.04em}.key{color:var(--dim)}
+.track{background:#ecece4;height:12px;border-radius:8px;margin-top:6px;overflow:hidden;position:relative}
+.bar{position:absolute;height:100%;border-radius:8px}#r2,.two{color:var(--a)}#r3,.three{color:var(--b)}
+#b2{background:var(--a)}#b3{background:var(--b)}.signed .track:after{content:"";height:100%;position:absolute;width:1px;left:50%;background:var(--ink)}#note{min-height:3em}
+.summary{padding:14px 20px;border-top:1px solid var(--edge);gap:8px 15px;font-size:.9rem;color:var(--dim)}
+.counter{display:grid;grid-template-columns:1.16fr 1fr;gap:26px;padding:26px 0;border-bottom:1px solid var(--edge);align-items:center}.counter p{margin-top:10px}
+.cost{background:#e3eee6;border-radius:14px;padding:18px;font-size:.94rem}input{width:100%;accent-color:var(--b);margin:15px 0}
+#bits{font-size:1.02rem}.docs{padding-top:26px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 25px;margin-top:20px}
+article{border-top:1px solid var(--edge);padding:16px 0}article p{color:var(--dim);margin:9px 0;font-size:.96rem}article a{font-size:.92rem}
+footer{margin-top:12px;padding-top:19px;border-top:1px solid var(--edge);font-size:.94rem}
+@media(max-width:785px){.labgrid,.counter{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}#diagram{min-height:0}svg{max-width:335px}nav{gap:12px}.buttons{gap:5px}button{font-size:.83rem;padding:10px 11px}.results{padding:18px}.intro{padding:19px 0}}
+@media(max-width:560px){.cards{grid-template-columns:1fr}header{gap:9px}h2{font-size:1.7rem}.intro p{font-size:1rem}.counter{gap:16px}.num{font-size:1.26rem}}
+
+#diagram{gap:9px;padding:18px}#diagram svg{max-width:455px}#picture text{font-weight:650;font-size:16px}
+#ticks{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+#ticks span{display:grid;text-align:center;font:600 .99rem ui-monospace,monospace;background:#edf0e9;padding:10px 3px;border-radius:6px;gap:5px}
+#ticks small{font-size:.73rem;font-weight:500}#ticks span.hot{background:var(--mint)}#ticks span.first{background:var(--a);color:white}
+#ticks span.later{background:#dcece1}.readout{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.readout output{display:block;margin-top:.3em}.readout small{color:var(--dim)}.controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-left:auto}
+select{font:600 .99rem system-ui;background:#fffdf8;padding:6px;color:var(--ink);border:1px solid var(--edge);border-radius:7px}
+#why{min-height:3.2em}.panel{border:1px solid var(--edge);background:#fffdfa;border-radius:14px;padding:19px}
+#val,#gain{color:var(--a)}.legend{font-size:.9rem;color:var(--dim)}.key{letter-spacing:.11em}
+#verdict{border-top:1px solid var(--edge);padding-top:12px}.reading{background:var(--ink);color:#edfff5;padding:13px 17px;border-radius:11px;margin-top:15px}
+#obs .buttons{padding:8px}.obj{font-variant-numeric:tabular-nums}.buttons label{font-size:.9rem}.panel .line{margin-top:12px}
+@media(max-width:785px){.controls{margin-left:0}#diagram svg{max-width:350px}.readout .num{font-size:1.25rem}#diagram{padding:14px}.counter{gap:14px}.results{gap:13px}.buttons{padding:12px}.buttons button{padding:9px 10px}}
+
+#diagram{align-items:stretch;gap:16px}#diagram svg{max-width:100%}#caption{text-align:left}
+#diagram .key{color:#beedcf}#diagram .num{color:#fff4de}
+#plot{max-width:100%;margin-top:10px}#plot text{font:13px system-ui;fill:var(--dim)}
+#score{font-size:2.1rem}#extra{font-size:.9rem}#tick{color:var(--a)}#reason{min-height:3.1em}
+input{cursor:pointer}#time{margin-bottom:6px}.buttons a{font-size:.94rem}.summary{background:#fefdf8}
+.twist{font:italic 1.12em Georgia,serif}.cost button{padding:7px 10px;font-size:.85rem}
+#samples{display:flex;gap:6px;flex-wrap:wrap}button:focus-visible,select:focus-visible{outline:3px solid #dd7621}
+#mode{font-size:.9rem}.cost{display:grid;gap:9px}article a{display:inline-block}#score,#current{font-variant-numeric:tabular-nums}#shade{font-size:.9rem}
+@media(max-width:560px){#score{font-size:1.85rem}#plot text{font-size:16px}.panel{padding:13px}.controls{gap:8px}.counter{padding:23px 0}#diagram{padding:16px}.cap{font-size:.7rem}}
+
+#diagram{min-height:340px;gap:10px}
+#diagram .key{color:var(--mint)}#diagram input{accent-color:#ffc580}
+#diagram .legend{color:#daece5}#diagram .num{font-size:1.3rem}
+#diagram button{font-size:.83rem;padding:7px 13px}
+#result{font-size:2.25rem}.wires{display:flex;gap:9px;flex-wrap:wrap}
+#timeline{margin:7px 0 0}
+#arrival{color:var(--a)}.help{font-size:.9rem;color:var(--dim)}
+#leaks{margin:12px 0}.panel .line{margin:5px 0}
+.panel .num{font-size:1.23rem}.panel small{font-size:.88rem}
+#delta{font-size:1rem}#phasePlot{margin:0 auto;max-width:345px}
+#phasePlot text{font-size:14px;fill:var(--dim)}
+#control{align-items:center}#curve{width:100%;max-width:none}#curve text{font:13px system-ui;fill:var(--dim)}
+#merit{margin-top:14px}#ticks14{display:flex;flex-wrap:wrap;gap:6px}
+#ticks14 button{font-size:.82rem;padding:7px 11px}
+#phasePanel .track{margin-bottom:15px}
+#cbar{background:#006853}#ybar{background:#ae491e}
+#cbar,#ybar{transition:width .08s linear}.number{font-variant-numeric:tabular-nums}
+#example{min-height:5.2em}
+@media(max-width:560px){#diagram{min-height:0}#curve text{font-size:17px}#result{font-size:1.9rem}#example{min-height:0}}
+</style><meta name="description" content="An interactive working model from Daniel John Murray’s Bounded Observer programme. Read the linked study for assumptions and limits.">
+<!-- discovery:start -->
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/records/00-LOCAL.html">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/records/00-LOCAL.html">
+<meta property="og:title" content="The Bounded Observer · How far can a bit travel?">
+<meta property="og:description" content="An interactive working model from Daniel John Murray’s Bounded Observer programme. Read the linked study for assumptions and limits.">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Bounded Observer · How far can a bit travel?">
+<meta name="twitter:description" content="An interactive working model from Daniel John Murray’s Bounded Observer programme. Read the linked study for assumptions and limits.">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta name="twitter:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/records/00-LOCAL.html",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/records/00-LOCAL.html",
+ "name": "The Bounded Observer · How far can a bit travel?",
+ "description": "An interactive working model from Daniel John Murray’s Bounded Observer programme. Read the linked study for assumptions and limits.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ },
+ "dateModified": "2026-12-22"
+}
+</script>
+<!-- discovery:end -->
+</head><body><div style="font:500 14px/1.4 system-ui;padding:9px 4%;background:#123f38;color:white"><a style="color:white;text-decoration:underline" href="https://thantiklermcirony.github.io/bounded-observer/records.html">← Bounded Observer · All studies</a> &nbsp; / &nbsp; <a style="color:white;text-decoration:underline" href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-22/collection/00-LOCAL.html">Source</a></div><main>
+<header><b>Daniel John Murray &nbsp; / &nbsp; The Bounded Observer</b>
+<nav><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-22/read/Inside-Local/README.md">Start here</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-22/collection/Inside-Local/ReachLaw.lean#L45">Lean proof</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-22/read/Inside-Local/Checks.md">Reproduce</a></nav></header>
+<section class="intro">
+<div class="cap">Finite motion &nbsp; / &nbsp; A test in three parts</div>
+<h1>How far can a bit travel?</h1>
+<p>Alice can send a packet or leave her side empty. Bob sends a superposition of both possibilities. When two packets meet, one sign changes. Bob can read that sign when his packet comes home. What happens if the line gets one link longer?</p>
+</section>
+<section class="lab">
+<div class="buttons"><button id="meet" aria-pressed="true">At the limit</button><button id="away" aria-pressed="false">One link farther</button>
+<div class="controls"><label>States per loop <select id="rank"><option>2</option><option>3</option><option>4</option><option selected>7</option><option>8</option><option>11</option><option>16</option></select></label></div></div>
+<div class="labgrid">
+<div id="diagram">
+<div class="line"><span class="key">Occupied branches</span><output class="num" id="distance"></output></div>
+<svg id="line" viewBox="0 0 440 154" role="img" aria-label="Two packets travel inward and return"></svg>
+<div id="caption"></div>
+<input id="timeline" aria-label="Elapsed pulses" type="range" min="0" max="14" value="7">
+<div class="line"><output class="num" id="elapsed"></output><span class="wires"><button id="reset">Restart</button><button id="step">Next pulse</button><button id="home">Return</button></span></div>
+</div>
+<div class="results" aria-live="polite">
+<div class="key">Bob reads his home register</div>
+<div class="line"><output id="result" class="num"></output><span class="key" id="word"></span></div>
+<div class="line"><span>Maximum reach</span><output class="num" id="ceiling"></output></div>
+<div class="line"><span>First readable signal</span><output class="num" id="first"></output></div>
+<p id="example"></p>
+</div></div>
+<div class="summary">The line shows the component with both packets present. Bob guesses 1 for a minus reading. The percentage averages over Alice’s two choices. Each selected time is a fresh run.</div>
+</section>
+<section class="counter">
+<div>
+<div class="cap">01 &nbsp; / &nbsp; The distance theorem</div>
+<h2>A limit that waiting cannot beat</h2>
+<p>Count the independent states each preparation visits when the other side is empty. With one link of possible travel per update, a message can cross at most half the sum of those counts, rounded down.</p>
+<p>The limit applies for any waiting time under the exact assumptions. The loops above attain it. Adding the extra link puts their turning points too far apart for the same local interaction.</p>
+<p><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-22/read/Inside-Local/Range.md">Proof, readings and assumptions</a></p>
+</div>
+<div class="cost"><span class="key">What the count measures</span>
+<p>A travelling packet can occupy a different register each time it moves. A rotating state can instead revisit combinations of just two directions, even if the pattern never repeats exactly.</p>
+<p>These counts refer to the motion of the whole disturbed system. A small observer can set a much larger system in motion.</p>
+</div></section>
+<section class="counter">
+<div>
+<div class="cap">02 &nbsp; / &nbsp; Finite precision</div>
+<h2>How much can a tiny error hide?</h2>
+<p>Here a different machine launches one excitation across eleven links. Its first return is held fixed. Its second is almost the value that would confine the motion to two directions. Try a weaker coupling and wait longer.</p>
+<p class="help">Each button sets a different coupling and a new observation time. The same operation repeats throughout that run. Bob’s end starts empty. Each pulse has two local layers.</p>
+<div class="reading"><div class="line"><span>At the last site</span><output id="arrival" style="color:#beedcf" class="num"></output></div><div id="when"></div></div>
+<p><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-22/read/Inside-Local/Precision.md">Read the finite-time bound</a></p>
+</div>
+<div class="panel">
+<div class="key">Pulses in a run</div>
+<div id="ticks14"><button>32</button><button>128</button><button>512</button><button>2,048</button><button>8,192</button></div>
+<svg id="curve" viewBox="0 0 460 214" role="img" aria-label="Probability of arrival as the pulse count increases"></svg>
+<div class="line"><label class="key" for="leaks">Observe at pulse</label><output class="num" id="pulse"></output></div>
+<input id="leaks" type="range" min="0" max="8192" value="8192">
+<div class="line"><span>Second return excess</span><output class="num" id="delta"></output></div>
+<small id="notice"></small>
+</div>
+</section>
+<section class="counter" id="control">
+<div><div class="cap">03 &nbsp; / &nbsp; Interaction</div>
+<h2>What happens when they can meet?</h2>
+<p>Two adjacent memories can interact through an angle called a phase. With the 3 ∶ 4 calibration, every angle here reproduces the same isolated readings. The receiver can distinguish opposite angles by measuring along a second axis.</p>
+<svg id="phasePlot" viewBox="0 0 360 212" role="img" aria-label="Possible pairs of receiver contrasts form a circle"></svg>
+<p class="help">The dot shows the two measured contrasts. A hidden memory can move it inside the circle. Unrecorded classical phase variation can also do that.</p>
+<p><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-22/read/Inside-Local/Interaction.md">Derive the circle and the energy cost</a></p>
+</div>
+<div class="panel" id="phasePanel">
+<div class="line"><label for="angle" class="key">Phase</label><output id="degrees" class="num"></output></div>
+<input type="range" id="angle" min="-180" max="180" value="90" step="1">
+<div class="line"><span>Score on X</span><output id="cx" class="num three"></output></div>
+<div class="track"><div id="cbar" class="bar"></div></div>
+<div class="line"><span>Score on Y</span><output id="cy" class="num two"></output></div>
+<div class="track"><div id="ybar" class="bar"></div></div>
+<div class="line"><span>Minimum spread length</span><output class="num" id="cost"></output></div>
+<p class="help" id="merit">A cost in dimensionless energy–time units for the specified two-stage circuit. These scores use a fixed decoder. A score below half means reversing the guess helps.</p>
+<div class="wires" style="margin-top:14px"><button id="flip">Reverse phase</button><button id="quiet">Independent</button><button id="full">Joint sign</button></div>
+</div>
+</section>
+<section class="docs"><div class="cap">04 &nbsp; / &nbsp; Guide to the evidence</div><h2>What selects the motion?</h2>
+<div class="cards">
+<article><h3>Two ways to charge time</h3><p>At large separation the fastest allowed reuse selects independent rotations. Which two uses are charged matters for the proof.</p><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-22/read/Inside-Local/Centered.md">Centered</a> · <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-22/read/Inside-Local/Speed.md">Forward</a></article>
+<article><h3>A failed shortcut</h3><p>One circuit shows a strong joint correlation after nine layers. The ends are eleven links apart and no message has arrived.</p><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-22/read/Inside-Local/Shield.md">Examine the counterexample</a></article>
+<article><h3>Scope of the result</h3><p>These are predictions in finite reversible models. The choice of physical clock, interactions and reference state remains to be explained.</p><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-22/read/Inside-Local/README.md">Read the programme update</a></article>
+</div></section>
+<footer>Ongoing research · 22 December 2026 &nbsp; / &nbsp; <a href="00-REUSE.html">Earlier experiment</a> · <a href="00-EXPLORE.html">Programme map</a><p>The diagrams use model calculations. No experimental data were fitted. A causal update can take several laboratory gates.</p></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id),pct=x=>(100*x).toFixed(4)+'%',fmt=x=>x.toLocaleString('en-US');
+let near=true;
+function selectHome(){
+ const r=+$('rank').value;$('timeline').max=2*r;$('timeline').value=r;line();
+}
+function line(){
+ const r=+$('rank').value,d=r+(near?0:1),t=+$('timeline').value,
+ k=t%r,hop=Math.min(k,r-k),X=i=>22+396*i/d,at=Math.ceil(r/2);
+ const sign=near&&t>=at&&t<at+r,readable=near&&t===r;
+ $('meet').setAttribute('aria-pressed',near);$('away').setAttribute('aria-pressed',!near);
+ $('distance').value=d+' links';$('elapsed').value='Pulse '+t;
+ $('ceiling').value=r+' links';$('first').value=near?'Pulse '+r:'Never';
+ $('result').value=readable?'100%':'50%';$('word').textContent=readable?'Correct':'Chance';
+ $('example').textContent=!near?'There is no permitted meeting. Both isolated loops still return on schedule. Bob cannot tell which bit Alice chose.':
+ readable?'The packet has returned. Bob can now distinguish Alice’s bit with certainty in this ideal circuit.':
+ t===2*r?'A second encounter cancels the sign. Reading twice as late loses the signal.':
+ t===0?'Bob’s sign starts positive for both of Alice’s choices. Advance the pulses and watch the occupied branches.':
+ sign?'The joint sign has changed. Bob’s home register is still empty. He needs the returning packet to read the sign.':'At this pulse the two inputs give Bob identical results.';
+ let s='<text x="10" y="22">Alice</text><text x="430" y="22" text-anchor="end">Bob</text>';
+ for(let j=0;j<d;j++)s+='<line x1="'+X(j)+'" x2="'+X(j+1)+'" y1="77" y2="77" stroke="#80b4a6" stroke-width="3"/>';
+ for(let j=0;j<=d;j++)s+='<circle cx="'+X(j)+'" cy="77" r="5" fill="#80b4a6"/>';
+ for(const [i,h,col] of [[hop,55,'#ffbd83'],[d-hop,99,'#baf2d1']]){
+   s+='<line x1="'+X(i)+'" x2="'+X(i)+'" y1="77" y2="'+h+'" stroke="'+col+'" stroke-width="2"/><circle cx="'+X(i)+'" cy="'+h+'" r="11" fill="'+col+'"/>';
+ }
+ s+='<text x="220" y="144" text-anchor="middle" style="fill:#fff0da;font-weight:600">Joint sign '+(sign?'−':' +')+'</text>';
+ $('line').innerHTML=s;$('caption').textContent=near?'The sign changes at pulse '+at+' and again at '+(at+r)+'.':'The middle interaction would exceed the one-link limit.';
+}
+$('rank').onchange=selectHome;
+$('timeline').oninput=line;
+$('step').onclick=()=>{$('timeline').value=(+$('timeline').value+1)%(+$('timeline').max+1);line()};
+$('home').onclick=selectHome;$('reset').onclick=()=>{$('timeline').value=0;line()};
+$('meet').onclick=()=>{near=true;selectHome()};$('away').onclick=()=>{near=false;selectHome()};
+const counts=[32,128,512,2048,8192],a=299047/3125000,buttons=[...$('ticks14').children];
+let points=[],limit=0;
+function simulate(j){
+ const N=counts[j],h=Math.PI/(2*N),c=Math.cos(h*Math.sqrt(11)),b=c*c-(1-c*c)*Math.cos(h*Math.sqrt(20)),
+ gap=b*(2*a*a/(c*c)-1)-(2*a*a-1);
+ const u=Array(12).fill(0);u[0]=1;points=[0];
+ for(let k=1;k<=N;k++){
+   for(let s=0;s<2;s++)for(let i=s;i<11;i+=2){
+     const phi=h*Math.sqrt((i+1)*(11-i)),x=u[i],y=u[i+1];
+     u[i]=Math.cos(phi)*x-Math.sin(phi)*y;
+     u[i+1]=Math.sin(phi)*x+Math.cos(phi)*y;
+   }
+   points.push(u[11]*u[11]);
+ }
+ limit=points.findIndex(x=>x>=.5);
+ $('delta').value=gap.toFixed(10);
+ $('notice').textContent='The bound from the second reading alone excludes 50% detection before pulse '+fmt(Math.ceil(Math.PI/4/Math.asin(Math.sqrt(2*gap/(1-a*a)))))+'.';
+ $('leaks').max=N;$('leaks').value=N;buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===j));graph();
+}
+function graph(){
+ let k=+$('leaks').value,N=points.length-1,X=i=>60+377*i/N,Y=p=>165-145*p;
+ $('pulse').value=fmt(k);
+ $('arrival').value=points[k]>.999999?'>99.9999%':pct(points[k]);
+ $('when').textContent='First pulse above 50% in the model — '+fmt(limit);
+ let s='';
+ for(let p of [0,.5,1])s+='<text x="50" y="'+(Y(p)+6)+'" text-anchor="end">'+(p*100)+'%</text><path d="M60 '+Y(p)+'H437" stroke="#bbcabf" stroke-dasharray="5 4"/>';
+ const stride=Math.max(1,N/256);
+ s+='<polyline fill="none" stroke="#006853" stroke-width="3" points="'+points.map((p,i)=>i%stride===0?X(i)+','+Y(p):'').join(' ')+'"/>';
+ s+='<path d="M'+X(k)+' 12V174" stroke="#ae491e"/><circle cx="'+X(k)+'" cy="'+Y(points[k])+'" r="6" fill="#ae491e"/>';
+ for(let t of [0,N/2,N])s+='<text x="'+X(t)+'" y="198" text-anchor="middle">'+fmt(t)+'</text>';
+ $('curve').innerHTML=s;
+}
+buttons.forEach((b,j)=>b.onclick=()=>simulate(j));$('leaks').oninput=graph;
+function phase(){
+ let deg=+$('angle').value,f=deg*Math.PI/180,c=Math.cos(f),s=Math.sin(f),u=1-a*a,h=u*u,x=h*(1-c),y=-h*s;
+ $('degrees').value=deg+'°';
+ $('cx').value=$('cbar').style.width=pct(.5+x/4);$('cy').value=$('ybar').style.width=pct(.5+y/4);
+ let A=Math.acos(a),p=h*(1+a**4*(10+6*c))/8;
+ $('cost').value=(Math.sqrt(A*A*(1+a*a*u*(1-c)/2-(a*Math.sqrt(u)*u*s/2)**2))+Math.abs(f)*Math.sqrt(p*(1-p))).toFixed(6);
+ $('phasePlot').innerHTML='<circle cx="180" cy="105" r="78" fill="#d8ecdf" stroke="#006853" stroke-width="2"/><path d="M80 105H280M180 17V193" stroke="#52776b" stroke-dasharray="4 4"/><text x="10" y="109">Separate</text><text x="283" y="109">Joint</text><text x="194" y="20">+Y</text><text x="194" y="201">−Y</text><line x1="180" y1="105" x2="'+(180-78*c)+'" y2="'+(105+78*s)+'" stroke="#b74a1d" stroke-width="2"/><circle cx="'+(180-78*c)+'" cy="'+(105+78*s)+'" r="7" fill="#b74a1d"/>';
+}
+$('angle').oninput=phase;$('flip').onclick=()=>{$('angle').value=-$('angle').value;phase()};
+$('quiet').onclick=()=>{$('angle').value=0;phase()};$('full').onclick=()=>{$('angle').value=180;phase()};
+selectHome();simulate(4);phase();
+</script>
+</body></html>

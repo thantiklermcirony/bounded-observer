@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The cost of one reliable bit · Bounded Observer</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6f0;color:#163c40;font:17px/1.5 system-ui,sans-serif}
+main{width:min(100% - 36px,920px);margin:36px auto}header{display:flex;justify-content:space-between;border-bottom:1px solid #94aba7;padding-bottom:14px;font-size:.8rem;letter-spacing:.07em;text-transform:uppercase}
+a{color:#065e59}h1{font:normal clamp(32px,5vw,56px)/1.05 Georgia,serif;margin-bottom:10px;letter-spacing:-.02em}p{max-width:74ch}
+.lede{font-size:1.1em}section{border:1px solid #b7c8c4;background:white;border-radius:16px;padding:clamp(14px,3vw,28px);margin:25px 0}
+h2{font-size:1.05em;margin:0 0 10px}.controls{display:flex;gap:8px;flex-wrap:wrap}button{background:#eef4f1;color:#173939;border:1px solid #9fb7b2;border-radius:20px;padding:9px 16px;font:inherit;cursor:pointer}
+button[aria-pressed=true]{background:#164849;color:white}button:focus-visible{outline:3px solid #be721e;outline-offset:3px}
+.row{margin-top:24px}.name{display:flex;align-items:baseline;justify-content:space-between;gap:10px}.num{font-size:1.24em;font-variant-numeric:tabular-nums;font-weight:bold}
+.track{position:relative;height:16px;background:repeating-linear-gradient(90deg,#e6efed 0 1px,transparent 1px 16.6667%),#f4f7f6;border-radius:3px}
+.bar{height:100%;border-radius:3px;background:#af532d}.b1{background:#1a7467}.b2{background:#3b669a}.b3{background:#789d95}
+.axis{display:flex;justify-content:space-between;font-size:12px;margin-top:5px;color:#455958}
+.small,.note,footer{font-size:.88rem;color:#395856}.note{background:#ebf2ea;padding:16px;border-left:3px solid #176757;min-height:62px}strong{color:#153e40}footer{margin-top:25px;border-top:1px solid #bacdc8;padding:16px 0}
+@media(max-width:510px){.axis{font-size:10px}.name{font-size:15px}.num{white-space:nowrap}header{font-size:11px}button{font-size:14px;padding:7px 10px}}
+</style></head><body><main>
+<header><b>Bounded Observer · 15</b><span>Model calculation</span></header>
+<h1>The cost of one reliable bit</h1>
+<p class="lede">Light carries one of two signs. A reader must tell which one, and the beam must still have at least half its starting width after the signal returns to zero.</p>
+<section><h2>Choose a success rate</h2>
+<div class="controls" id="buttons"><button>99%</button><button>99.9%</button><button>99.99%</button><button>99.999%</button></div>
+<p class="small">Initial area in units of 4πGℏ, with light speed one. Each grid step multiplies the area by ten.</p>
+<div id="plot" aria-live="polite"></div>
+<div class="axis"><span>1</span><span>10</span><span>100</span><span>1k</span><span>10k</span><span>100k</span><span>1M</span></div>
+<p class="note" id="finding"></p>
+<div class="small">A lower bound rules out every smaller area. An example is a design that reaches the target in the model. Values are rounded. The fourth bar applies only to readers using the same single field measurement.</div></section>
+<h2>Why the difference?</h2>
+<p>A pointer that rotates by the full signal keeps moving when noise changes the signal a little. A pointer designed to answer only “plus or minus” can stop turning once it has a clear answer. Getting rid of that extra sensitivity saves area.</p>
+<p>The nonlinear qubit needs coherent access to an entire interval. The sequential version uses a continuous pointer, a short delay and a final sign measurement. These are extra resources. All three calculations count the field's outgoing energy. They leave the gravity of the control equipment open.</p>
+<footer>Ongoing research · No experimental data<br>
+<a href="README.md">Guide</a> &nbsp; <a href="Threshold.md">Sign decision</a> &nbsp; <a href="Meter.md">Linear reader</a> &nbsp; <a href="Pointer.md">Sequential pointer</a> &nbsp; <a href="Checks.md">Reproduction</a></footer>
+</main><script>
+const rows=[
+[4.153735,22.0602297,39.9852974,18.5245768],
+[4.216027,33.4793869,59.1742783,32.6874647],
+[4.222195,47.6525283,78.5698492,47.3429359],
+[4.222812,62.5863800,97.9519755,62.2608163]];
+const names=['Linear qubit · lower bound','Sign qubit · example','Sequential pointer · example','Single quadrature · lower bound'];
+const byId=id=>document.getElementById(id);
+const buttons=Array.from(byId('buttons').children);
+function show(i){
+ const values=rows[i].slice();
+ values[0]/=-Math.log1p(-2*10**(-2-i));
+ buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));
+ byId('plot').innerHTML=values.map((v,j)=>'<div class="row"><div class="name"><span>'+names[j]+'</span><span class="num">'+v.toLocaleString('en-US',{maximumFractionDigits:2})+'</span></div><div class="track"><div class="bar b'+j+'" style="width:'+100*Math.log10(v)/6+'%"></div></div></div>').join('');
+ byId('finding').textContent='At '+buttons[i].textContent+' success, the linear qubit requires at least '+Math.floor(values[0]/values[1]).toLocaleString('en-US')+' times as much initial area as the demonstrated sign qubit, within this model.';
+ return values;
+}
+buttons.forEach((b,i)=>b.onclick=()=>show(i));show(1);
+</script></body></html>

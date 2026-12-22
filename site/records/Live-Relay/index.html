@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Same area, different messages? · Bounded Observer</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1170px;padding:30px clamp(16px,5vw,60px) 50px;background:#f4f3eb;color:#172f39;font:17px/1.52 system-ui,sans-serif}
+h1,h2{font:500 clamp(36px,5.2vw,65px)/1.08 Georgia,serif;letter-spacing:-.035em;margin:.4em 0}h2{font-size:32px}
+p{max-width:75ch}a{color:#076258}small,.note{font-size:14px}section{border-top:1px solid #213b41;margin-top:30px;padding-top:20px}
+.tag{font-size:12px;letter-spacing:.16em;font-weight:bold;text-transform:uppercase;color:#146353}
+.row{display:grid;grid-template-columns:1fr 1.4fr;gap:30px}label{display:block;font-weight:650;margin:14px 0}
+output{float:right;font-variant-numeric:tabular-nums;color:#086752}input[type=range]{width:100%;accent-color:#066b58;margin:0 0 10px}
+button,select{font:inherit;border:1px solid #176354;background:#fff;color:#06483e;padding:7px 12px;margin:3px 1px;max-width:100%;border-radius:14px}
+button{cursor:pointer}button:hover{background:#076258;color:white}
+.panel{background:white;border-radius:10px;padding:18px;border:1px solid #c8d1cb}
+svg{width:100%;display:block;font:14px system-ui;overflow:visible}svg text{fill:#233c43}
+.bar{height:12px;background:#dee6e3;margin:4px 0 20px;overflow:hidden;border-radius:5px}.bar div{height:100%;background:#a7452d}
+.stat{display:flex;justify-content:space-between;gap:9px;font-variant-numeric:tabular-nums}
+#limit{font-family:Georgia,serif;font-size:24px;color:#843b22}
+strong{font-variant-numeric:tabular-nums}.sea{color:#066b58}.red{color:#a7452d}
+@media(max-width:810px){.row{grid-template-columns:1fr}body{font-size:16px}}
+</style>
+<meta name="description" content="An interactive working model from Daniel John Murray’s Bounded Observer programme. Read the linked study for assumptions and limits.">
+<!-- discovery:start -->
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/records/Live-Relay/">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/records/Live-Relay/">
+<meta property="og:title" content="Same area, different messages? · Bounded Observer">
+<meta property="og:description" content="An interactive working model from Daniel John Murray’s Bounded Observer programme. Read the linked study for assumptions and limits.">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Same area, different messages? · Bounded Observer">
+<meta name="twitter:description" content="An interactive working model from Daniel John Murray’s Bounded Observer programme. Read the linked study for assumptions and limits.">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta name="twitter:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/records/Live-Relay/",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/records/Live-Relay/",
+ "name": "Same area, different messages? · Bounded Observer",
+ "description": "An interactive working model from Daniel John Murray’s Bounded Observer programme. Read the linked study for assumptions and limits.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ },
+ "dateModified": "2026-12-22"
+}
+</script>
+<!-- discovery:end -->
+</head><body><div style="font:500 14px/1.4 system-ui;padding:9px 4%;background:#123f38;color:white"><a style="color:white;text-decoration:underline" href="https://thantiklermcirony.github.io/bounded-observer/records.html">← Bounded Observer · All studies</a> &nbsp; / &nbsp; <a style="color:white;text-decoration:underline" href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-22/collection/Live-Relay/index.html">Source</a></div><header class="tag">Bounded Observer &nbsp; / &nbsp; 14 &nbsp; / &nbsp; Research model</header>
+<h1>Same area, different messages?</h1>
+<p>Start two bundles of light rays at the same size and let them finish at the same size. Can the final area tell us how distinguishable a signal was from the vacuum? One more reading matters.</p>
+<section class="row"><div>
+<h2>1. Change when the rays bend</h2>
+<p>Imagine a brief pulse that makes neighbouring rays converge. Move it closer to the end. The rays must then bend harder to reach the same final size.</p>
+<label for="loss">Radius lost <output id="dv"></output></label><input type="range" id="loss" min=".1" max=".8" step=".01" value=".4">
+<label for="slope">Final closing rate B <output id="bv"></output></label><input type="range" id="slope" min=".85" max="6" step=".01" value="2">
+<button id="early">Earlier</button> <button id="edge">Threshold</button> <button id="late">Later</button>
+<p class="note">Initial radius and duration equal one. The initial closing rate is zero. The diagram shows the limiting shape of a very short pulse. Smooth pulses approach the bound.</p>
+<p><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-22/read/Live-Relay/Area.md">Read the argument</a> · <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-22/read/Live-Relay/Code.md">What a reader can recover</a></p></div>
+<div class="panel">
+<svg id="rays" viewBox="0 0 472 248" role="img" aria-label="Two rays closing after a pulse"></svg>
+<div class="stat"><span>Area decrease</span><strong id="av"></strong></div><div class="bar"><div id="area" style="background:#076258"></div></div>
+<div class="stat"><span>Largest scaled relative entropy</span><strong id="sv"></strong></div><div class="bar"><div id="entropy"></div></div>
+<div id="limit"></div><p class="note" id="why"></p></div></section>
+<section class="row"><div>
+<h2>2. What can four fields read?</h2>
+<p>In a separate simulation, two light pulses cross and drive four recording fields. Their relative values estimate one component of spacetime curvature.</p>
+<label for="run">Select a simulated instrument</label>
+<select id="run"><option value="0">Equal masses · width 0.060</option><option value="1">Equal masses · width 0.020</option><option value="2" selected>Faster response · width 0.040</option><option value="3">Faster response · width 0.010</option></select>
+<p id="detail"></p><p class="note">The coloured segment covers possible estimator outputs with record errors up to one billionth. It excludes unknown calibration errors and numerical integration error.</p></div>
+<div class="panel"><div class="tag">Synthetic input · known curvature 5/6</div>
+<svg id="scale" viewBox="0 0 460 176" role="img" aria-label="True curvature and a range of inferred curvatures"></svg>
+<div class="stat"><span>Central estimate</span><strong id="read"></strong></div><div class="stat"><span>Range with errors</span><strong id="box"></strong></div>
+<p class="note">A faster response uses a second calibrated mass, a known pulse shape and the measured background in the correction. These are separate runs with different instrument designs.</p>
+<a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-22/read/Live-Relay/Fast.md">See the calibration</a> · <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-22/collection/Live-Relay/mass.txt">Results</a></div></section>
+<section><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-22/read/Live-Relay/README.md">Guide</a> · <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-22/read/Live-Relay/Checks.md">Reproduction</a> · <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-22/read/Live-Relay/Quantum.md">Quantum bit cost</a>
+<p class="note">Relative entropy is scaled by 4Gℏ. It measures distinguishability in the input model. Actual messages require a detector and further resources. No astronomical or laboratory data are shown.</p></section>
+<script>
+const $=s=>document.getElementById(s)
+const line=(p,c,w=2,d='')=>'<polyline fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+d+'" points="'+p.map(a=>a.join(',')).join(' ')+'"/>'
+const text=(x,y,s,anchor='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'">'+s+'</text>'
+const tick=(x,y,c)=>'<circle cx="'+x+'" cy="'+y+'" r="5" fill="'+c+'"/>'
+const sea='#076258',orange='#a7452d',grey='#8e9c9a'
+function paint(){
+ const D=+$('loss').value,B=+$('slope').value,t=1-D/B,x=36+400*t
+ const A=1-(1-D)**2,S=2*D*t
+ $('dv').textContent=D.toFixed(2);$('bv').textContent=B.toFixed(2)
+ $('av').textContent=A.toFixed(4);$('sv').textContent=S.toFixed(4)
+ $('area').style.width=(A/1.6*100)+'%';$('entropy').style.width=(S/1.6*100)+'%'
+ let a=line([[x,29],[x,209]],orange,2,'4 3')+text(Math.max(75,Math.min(387,x)),19,'pulse at '+t.toFixed(3))
+ a+=line([[36,119],[436,119]],grey,1,'4 5')
+ for(let sign of [-1,1]){
+ let y=119+sign*82,z=119+sign*82*(1-D)
+ a+=line([[36,y],[x,y],[436,z]],sea,3)+tick(x,y,orange)+tick(436,z,sea)
+ }
+ $('rays').innerHTML=a+text(36,235,'start')+text(436,235,'finish')
+ $('limit').textContent=B>2?'The input bound exceeds the area decrease.':B===2?'The two limits agree.':'The area decrease covers the input bound.'
+ $('why').textContent='A straight continuation would bring the rays together after '+((1-D)/B).toFixed(3)+' further time units. The threshold is B = 2 for all radius losses shown.'
+}
+function read(){
+ const [v,a,b,s]=[[.695852,.6611607,.7344739,'Longer pulses retain a finite-duration bias.'],[.784927,null,null,'The final combination can cross zero. The readings cannot resolve a finite ratio.'],[.829804,.8268779,.8327349,'The calibrated estimate is close to the input. The horizontal error range excludes the duration bias.'],[.8331029,.6734519,1.0061402,'The central estimate improves. The remaining fields become too weak for comparable precision.']][+$('run').value]
+ const X=x=>40+380*(x-.6)/.45,truth=X(5/6)
+ let p=line([[40,129],[420,129]],grey,1)+line([[truth,32],[truth,129]],sea,2,'4 5')+text(truth,21,'known curvature')
+ for(let t of [.6,.7,.8,.9,1])p+=text(X(t),154,t.toFixed(1))
+ if(a!==null)p+=line([[X(a),82],[X(b),82]],orange,11)
+ else p+=text(230,58,'Ratio unresolved')
+ $('scale').innerHTML=p+tick(X(v),82,'#172f39')
+ $('detail').textContent=s;$('read').textContent=v.toFixed(6)
+ $('box').textContent=a===null?'Unresolved':a.toFixed(5)+' – '+b.toFixed(5)
+}
+for(let [id,n] of [['early',1],['edge',2],['late',4]])$(id).onclick=()=>{$('slope').value=n;paint()}
+$('loss').oninput=$('slope').oninput=paint;$('run').onchange=read;paint();read()
+</script></html>

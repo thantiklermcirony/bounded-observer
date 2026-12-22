@@ -28,11 +28,14 @@ sys.dont_write_bytecode = True  # no __pycache__ in the folder that goes online
 import discovery as d
 from formulas import with_dollars
 
-BUILT_BY = {p+".html":"build_programme.py" for p in ("index","project","labs","papers","history","claims","proofs","perspective","observer","echo")}
+BUILT_BY = {p+".html":"build_programme.py" for p in ("index","project","labs","papers","history","claims","proofs","perspective","observer","echo","records")}
 BUILT_BY["evidence.html"]="build_evidence.py"
 # Read current limits before the original release. Keep model context concise.
 WHOLE = [
     ("Current orientation", "README.md"),
+    ("Records, interactions and the scope of the new work", "papers/records-2026-12-22/README.md"),
+    ("Clock and record theorem under its assumptions", "papers/records-2026-12-22/collection/Inside-Relay/Proof.md"),
+    ("What has been checked", "papers/records-2026-12-22/CHECKS.md"),
     ("Research map for records and boundaries", "papers/inside-2026-12-20/RESEARCH.md"),
     ("The clock control", "papers/clock-control-2026-12-20/README.md"),
     ("Energy histories and boundary entropy", "papers/clock-control-2026-12-20/BALANCE.md"),

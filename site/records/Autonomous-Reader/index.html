@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reading geometry from a clock</title>
+<style>
+*{box-sizing:border-box}body{--bg:#f7f5ee;--ink:#122f3b;--grey:#45616b;--sea:#006759;--orange:#aa4821;--line:#cfdbd6;background:var(--bg);color:var(--ink);font:16px/1.48 'Segoe UI',sans-serif;margin:0}
+main{max-width:1080px;margin:auto;padding:30px 38px}
+a{color:var(--sea);text-underline-offset:.22em;font-weight:600}
+header,nav,.row,footer,.legend{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--ink);padding-bottom:15px}
+header b,.cap{font-weight:700;text-transform:uppercase;font-size:12px;letter-spacing:.12em}
+header,footer{font-size:14px}
+h1,h2,h3,p{margin:0}h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.1;letter-spacing:-.03em}
+h1{font-size:clamp(36px,5.8vw,60px);margin:27px 0 9px}h2{font-size:31px}
+.intro{font-size:18px;max-width:850px;color:var(--grey)}
+.controls,.cards,.result{display:grid;gap:26px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.controls{background:#e5ebe4;border-top:3px solid var(--sea);padding:20px 25px 14px;margin-top:24px}label{font-weight:600;font-size:15px}output{font-weight:700;color:var(--sea);font-variant-numeric:tabular-nums}
+input{width:100%;margin:13px 0 0;accent-color:var(--sea);cursor:pointer}
+figure{margin:0;background:white;border:1px solid var(--line);padding:24px 24px 18px}
+.cards{gap:0} .cards section{padding:0 18px;border-left:1px solid var(--line)}
+.cards section:first-child{padding-left:0;border:0}
+.big{font:normal clamp(28px,3.9vw,39px)/1.15 Georgia,serif;margin:5px 0;font-variant-numeric:tabular-nums}
+small,figcaption,.grey{color:var(--grey);font-size:14px}
+.legend{justify-content:start;gap:28px;font-size:14px;font-weight:600;margin-top:22px;padding-top:14px;border-top:1px solid var(--line)}.legend span:before{content:"";display:inline-block;width:20px;border-top:3px solid var(--sea);margin-right:7px;vertical-align:4px}
+.legend span+span:before{border-top:3px dashed var(--orange)}
+svg{width:100%;height:auto;display:block;overflow:visible}
+.result{grid-template-columns:1.3fr 1fr;gap:32px;margin:22px 0;padding:26px;background:#173640;color:white}
+.result p{color:#e8f2ef;font-size:15px;margin-top:10px}.result .cap{color:#a2e0ca}
+.times{margin-top:10px;font-size:14px}.bar{height:9px;margin:6px 0 11px;background:#9ce0c4;min-width:2px}.bar.last{background:#f2b18c}
+details{border-bottom:1px solid var(--line);padding:14px 0}summary{font-weight:600;cursor:pointer}details p{margin-top:8px;max-width:880px}footer{margin:22px 0}
+button{color:var(--sea);font:inherit;font-weight:600;background:none;border:1px solid #a1b9b1;padding:4px 15px;border-radius:4px;cursor:pointer}
+@media(max-width:730px){main{padding:16px}.controls,.result{grid-template-columns:1fr;gap:14px}.cards{grid-template-columns:1fr 1fr;gap:18px 0}.cards section:last-child{border:0;padding:0;grid-column:1/3}figure,.controls,.result{padding:15px}.cap{font-size:11px}.legend{gap:8px}h2{font-size:26px}.intro{font-size:16px}}
+</style><meta name="description" content="An interactive working model from Daniel John Murray’s Bounded Observer programme. Read the linked study for assumptions and limits.">
+<!-- discovery:start -->
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/records/Autonomous-Reader/">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/records/Autonomous-Reader/">
+<meta property="og:title" content="Reading geometry from a clock">
+<meta property="og:description" content="An interactive working model from Daniel John Murray’s Bounded Observer programme. Read the linked study for assumptions and limits.">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Reading geometry from a clock">
+<meta name="twitter:description" content="An interactive working model from Daniel John Murray’s Bounded Observer programme. Read the linked study for assumptions and limits.">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta name="twitter:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/records/Autonomous-Reader/",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/records/Autonomous-Reader/",
+ "name": "Reading geometry from a clock",
+ "description": "An interactive working model from Daniel John Murray’s Bounded Observer programme. Read the linked study for assumptions and limits.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ },
+ "dateModified": "2026-12-22"
+}
+</script>
+<!-- discovery:end -->
+</head>
+<body><div style="font:500 14px/1.4 system-ui;padding:9px 4%;background:#123f38;color:white"><a style="color:white;text-decoration:underline" href="https://thantiklermcirony.github.io/bounded-observer/records.html">← Bounded Observer · All studies</a> &nbsp; / &nbsp; <a style="color:white;text-decoration:underline" href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-22/collection/Autonomous-Reader/index.html">Source</a></div><main>
+<header><b>Bounded Observer &nbsp; / &nbsp; 06</b><nav><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-22/read/Autonomous-Reader/README.md">Guide</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-22/read/Autonomous-Reader/Capacity.md">Proof</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-22/read/Autonomous-Reader/Geometry.md">Geometry</a><button id="reset">Reset</button></nav></header>
+<h1>Reading geometry from a clock</h1>
+<p class="intro">Collect the whole clock signal inside one sphere. Ignore everything beyond a second sphere. How does the space between them affect the energy needed for a precise reading?</p>
+<div class="controls">
+<div><label class="row" for="a">Inner radius <output id="av" for="a">1.00</output></label><input type="range" id="a" min=".4" max="1.5" step=".01" value="1"></div>
+<div><label class="row" for="gap">Gap between spheres <output id="gv" for="gap">1.00</output></label><input type="range" id="gap" min=".10" max="1.5" step=".01" value="1"></div>
+<div><label class="row" for="k">Curvature <output id="kv" for="k">−0.25</output></label><input type="range" id="k" min="-.25" max=".25" step=".01" value="-.25"></div>
+</div>
+<figure>
+<div class="cards" aria-live="polite">
+<section><div class="cap">Quiet reading cost</div><div class="big" id="price"></div><small>Limiting energy × variance</small></section>
+<section><div class="cap">Change from flat space</div><div class="big" id="ratio"></div><small>At the same geodesic radii</small></section>
+<section><div class="cap">Outer sphere area</div><div class="big" id="area"></div><small id="outer"></small></section>
+</div>
+<div class="legend"><span>Selected geometry</span><span>Flat space with uniform material</span></div>
+<svg id="graph" viewBox="0 0 920 253" role="img" aria-label="The energy coefficient for increasing outer radius, comparing the chosen geometry to flat space."></svg>
+<figcaption>Each point uses the lowest-energy spatial weight for that pair of radii. The selected outer radius is marked. All values use sampling units with ℏ and the reference wave speed set to one.</figcaption>
+</figure>
+<div class="result">
+<div><h2>Could a flat world imitate it?</h2><p id="interpret"></p></div>
+<div><div class="cap">Time for a radial wave to cross the gap</div>
+<div class="times"><div class="row">Selected geometry <b id="t1"></b></div><div class="bar" id="b1"></div>
+<div class="row">Flat with adjusted material <b id="t2"></b></div><div class="bar last" id="b2"></div></div></div>
+</div>
+<details open><summary>How do you measure this without making an extremely quiet clock?</summary><p>Push the field by a known spatial profile. Repeat with the sign reversed. Subtract twice the unperturbed energy and divide by the squared push and by eight. Minimize this value over the allowed profiles. The free-field model predicts the coefficient above. Testing the quantum noise law itself also requires a separate variance measurement.</p></details>
+<details><summary>Which assumptions give the area?</summary><p>The radial label measures geodesic distance, waves have canonical normalization, space is static and the geometry has constant sectional curvature. Under these assumptions the derivative of reciprocal capacity gives reciprocal area. If the stiffness of the medium varies too, the same calculation returns area times stiffness.</p></details>
+<footer><span>Conditional model · 21 December 2026</span><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-22/read/Autonomous-Reader/Price.md">The charge experiment</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-22/read/Autonomous-Reader/Replay.md">Reproduce the results</a></footer>
+<noscript>Enable JavaScript to explore, or see the table in Geometry.md.</noscript>
+</main>
+<script>
+const e=id=>document.getElementById(id), set=(k,v)=>e(k).textContent=v;
+const S=(r,K)=>{let x=Math.sqrt(Math.abs(K));return K===0?r:(K<0?Math.sinh(x*r):Math.sin(x*r))/x};
+const I=(r,K)=>{let x=Math.sqrt(Math.abs(K));return K===0?1/r:x/(K<0?Math.tanh(x*r):Math.tan(x*r))};
+const cost=(a,b,K)=>Math.PI/(2*(I(a,K)-I(b,K)));
+function draw(){
+const a=+e('a').value,d=+e('gap').value,b=a+d,K=+e('k').value;
+const p=cost(a,b,K), flat=cost(a,b,0);
+set('av',a.toFixed(2));set('gv',d.toFixed(2));set('kv',K.toFixed(2));
+set('price',p.toFixed(4));set('ratio',(K<0?'+':'')+(100*(p/flat-1)).toFixed(2)+'%');
+set('area',(4*Math.PI*S(b,K)**2).toFixed(3));set('outer','At radius '+b.toFixed(2)+' with known material');
+let t=0;
+for(let i=0;i<800;i++){let r=a+d*(i+.5)/800;t+=d/800*r/S(r,K)}
+set('t1',d.toFixed(4));set('t2',t.toFixed(4));
+e('b1').style.width=100*d/Math.max(t,d)+'%';e('b2').style.width=100*t/Math.max(t,d)+'%';
+set('interpret',K===0?'The two models agree because the comparison material is already uniform. Try moving the curvature slider.':'Yes. A flat medium with radial stiffness adjusted to match the sphere areas reproduces the entire energy curve. Keeping its kinetic term fixed makes the wave arrive '+(K<0?'earlier':'later')+'.');
+const small=window.innerWidth<700,W=small?478:920,H=small?286:253;
+const X=x=>59+(x-.1)/1.4*(W-101);
+const hi=Math.max(cost(a,a+.1,K),cost(a,a+.1,0))*1.08;
+const lo=Math.min(cost(a,a+1.5,K),cost(a,a+1.5,0))*.86;
+const Y=y=>H-46-(Math.log(y/lo)/Math.log(hi/lo))*(H-78);
+const line=(x,y,u,v,c)=>'<line x1="'+x+'" x2="'+u+'" y1="'+y+'" y2="'+v+'" stroke="'+c+'"/>';
+const label=(x,y,t,pos='middle')=>'<text x="'+x+'" y="'+y+'" fill="#405c68" text-anchor="'+pos+'" font-size="14">'+t+'</text>';
+let h=label(12,17,'Energy × variance  /  log scale','start');
+for(let i=0;i<=4;i++){
+ const y=lo*(hi/lo)**(i/4);h+=line(59,Y(y),W-42,Y(y),'#dae4df')+label(49,Y(y)+5,y.toPrecision(3),'end');
+}
+for(let v of [.1,.45,.80,1.15,1.50])h+=label(X(v),H-25,(a+v).toFixed(2));
+h+=label(W/2,H-3,'Outer radius');
+function path(k,c,dash){
+ let d='';for(let i=0;i<=240;i++){const z=.1+1.4*i/240;d+=(i?' L':'M')+X(z)+' '+Y(cost(a,a+z,k))}
+ return '<path d="'+d+'" stroke="'+c+'" stroke-width="3" stroke-dasharray="'+dash+'" fill="none"/>';
+}
+h+=path(K,'#006759','none')+path(0,'#aa4821','7 6')+line(X(d),27,X(d),H-46,'#344f53');
+h+='<circle cx="'+X(d)+'" cy="'+Y(p)+'" r="6.5" fill="#006759" stroke="white" stroke-width="2"/>';
+e('graph').setAttribute('viewBox','0 0 '+W+' '+H);e('graph').innerHTML=h
+}
+e('reset').onclick=()=>{e('a').value=1;e('gap').value=1;e('k').value=-.25;draw()};
+for(let item of document.querySelectorAll('input'))item.oninput=draw;
+window.addEventListener('resize',draw);draw();
+</script></body></html>

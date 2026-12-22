@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Which clock is ahead? · Clock Tail</title>
+<style>
+:root{--paper:#f5f4ee;--ink:#172e36;--muted:#50646a;--rule:#d3dbd7;--blue:#006792;--rust:#ac481b;--accent:#176655}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1210px;margin:auto;padding:0 4% 40px}
+header,nav,.row,.legend,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+header{padding:22px 0 17px;border-bottom:1px solid #b8c6c2}
+header strong,.label{font-size:11px;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
+header strong{display:flex;align-items:center;gap:10px}
+nav{gap:22px}
+a{color:inherit;text-decoration-color:#97aba9;text-underline-offset:4px;font-size:14px}
+a:hover{color:var(--accent);text-decoration-color:currentColor}
+h1,h2,p{margin:0}
+h1{font:normal clamp(38px,5.3vw,67px)/1.08 Georgia,serif;letter-spacing:-.045em;margin:30px 0 12px}
+.intro{font-size:clamp(16px,1.5vw,19px);max-width:870px;color:#354e54;margin-bottom:26px;text-wrap:pretty}
+.panel{background:#fffefa;border:1px solid #d6dbd5;border-radius:15px;overflow:hidden;box-shadow:0 4px 18px #1d393904}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 310px}
+.plot{padding:22px 23px 18px;min-width:0}
+.plot h2{font-size:17px;font-weight:650}
+.legend{justify-content:flex-start;font-size:13px;color:var(--muted);margin:7px 0 4px;gap:10px 20px}
+.key{display:inline-block;width:20px;margin-right:6px;vertical-align:middle}
+.line{border-top:2px solid var(--ink)}
+.band{height:11px;background:#d9e4e8}
+.window{height:11px;background:repeating-linear-gradient(120deg,#e7f2e8 0 4px,#b5d3bc 4px 5px)}
+#chart{display:block;width:100%;height:310px;cursor:crosshair;touch-action:pan-y;user-select:none}
+.hint{font-size:13px;color:var(--muted)}
+.rail{padding:0 8px 0 52px}
+.time{display:flex;align-items:baseline;justify-content:space-between;margin-top:7px;font-size:14px;font-weight:600}
+output{font:600 16px ui-monospace,Consolas,monospace}
+input[type=range]{accent-color:var(--accent);width:100%;margin:5px 0 0;height:26px;cursor:pointer}
+:focus-visible{outline:3px solid #6cb0aa;outline-offset:4px}
+aside{background:#f7f9f7;border-left:1px solid var(--rule);padding:22px 23px;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+aside .label{color:var(--muted)}
+.result+.result{border-top:1px solid var(--rule);padding-top:16px}
+.result{--tone:var(--blue)}
+.result+.result{--tone:var(--rust)}
+.name{font-size:14px;font-weight:650;color:var(--tone);display:flex;align-items:center;gap:8px}
+.symbol{width:10px;height:10px;background:currentColor;display:inline-block;border-radius:50%}
+.result+.result .symbol{border-radius:1px;transform:rotate(45deg)}
+.sign{font:normal 24px/1.2 Georgia,serif;letter-spacing:-.025em;margin:8px 0 6px}
+.number{font:600 16px/1.6 ui-monospace,Consolas,monospace;color:var(--tone)}
+.estimate{font-size:13px;color:var(--muted)}
+.verdict{padding:16px 23px;background:#193f3b;color:#fff;display:flex;align-items:baseline;gap:12px 24px;flex-wrap:wrap}
+.verdict strong{font-size:17px}
+.verdict span{font-size:14px;color:#d5e6de}
+.settings{padding:16px 23px;border-top:1px solid var(--rule);display:grid;grid-template-columns:1fr 1fr;gap:18px 38px;align-items:center}
+.settings p{font-size:14px;color:var(--muted);margin-top:4px}
+button{background:transparent;border:1px solid #bfcac6;border-radius:7px;font:500 13px system-ui;color:inherit;cursor:pointer;padding:5px 11px}
+button:hover{background:#e7efea}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:20px 48px;margin:26px 0}
+.notes h2{font-size:16px;margin-bottom:7px}
+.notes p,footer{font-size:14px;color:var(--muted);text-wrap:pretty}
+.equation{font:normal 21px/1.5 Georgia,serif;margin-bottom:6px}
+footer{border-top:1px solid var(--rule);padding-top:15px}
+@media(max-width:920px){
+ .grid{grid-template-columns:1fr}
+ aside{border-left:0;border-top:1px solid var(--rule);display:grid;grid-template-columns:1fr 1fr}
+ aside .label{grid-column:1/-1}
+ .result+.result{border-top:0;padding-top:0;border-left:1px solid var(--rule);padding-left:17px}
+}
+@media(max-width:590px){
+ main{padding:0 12px 25px}
+ header{padding:16px 4px;gap:14px}nav{gap:15px}
+ h1{margin-top:22px}
+ .intro{margin-bottom:18px}
+ .plot,aside,.settings,.verdict{padding:15px 12px}
+ #chart{height:265px}
+ .rail{padding-left:0}
+ .notes,.settings{grid-template-columns:1fr}
+ .sign{font-size:21px}
+ aside{gap:12px 8px}
+ .result+.result{padding-left:10px}
+ .name{font-size:13px;gap:5px}
+ .number{font-size:clamp(12px,3.1vw,16px)}
+ .number span{display:block}
+ .verdict{gap:5px}
+ .legend{gap:6px 13px;font-size:12px}
+}
+aside>.hint{grid-column:1/-1}
+@media(max-width:365px){aside{grid-template-columns:1fr}.result+.result{border:0;padding:8px 0 0}.number span{display:inline}}
+</style>
+</head>
+<body>
+<main>
+ <header>
+  <strong><svg width="33" height="25" viewBox="0 0 33 25" fill="none" stroke-width="1.7" aria-hidden="true">
+   <circle cx="11" cy="12.5" r="10" stroke="#006792"/><path d="M11 6v6.5l-4 3" stroke="#006792"/>
+   <circle cx="22" cy="12.5" r="10" stroke="#ac481b"/><path d="M22 6v6.5l4 3" stroke="#ac481b"/>
+  </svg>Clock Tail · Classical model</strong>
+  <nav><a href="README.md">Guide</a><a href="Turning.md">Sign proof</a><a href="drift.txt">Numerical data</a></nav>
+ </header>
+ <h1>Which clock is ahead?</h1>
+ <p class="intro">One clock drives the experiment. The second starts faster, so we divide its reading by its initial rate. In the limit below, the clocks tell us which instrument ran simply by which one is ahead at time seven.</p>
+ <noscript>Enable JavaScript for the interactive plot. The sign proof above contains the bounds.</noscript>
+ <section class="panel" aria-label="Compare two designs">
+  <div class="grid">
+   <div class="plot">
+    <div class="row"><h2>Limiting clock difference</h2><button id="reset" type="button">Reset</button></div>
+    <div class="legend"><span><i class="key line"></i>Numerical estimate</span><span><i class="key band"></i>Proved bounds</span><span><i class="key window"></i>Test interval <span id="interval"></span></span></div>
+    <svg id="chart" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Predicted normalized clock differences versus inspection time"></svg>
+    <div class="rail">
+     <div class="time"><label for="time">Inspection time <i>s</i></label><output id="stime" for="time">7.00</output></div>
+     <input type="range" min="3" max="11" step="0.01" value="7" id="time" aria-label="Inspection time">
+    </div>
+   </div>
+   <aside aria-live="polite" aria-atomic="true">
+    <div class="label" id="current">At inspection</div>
+    <div class="result">
+     <div class="name"><i class="symbol"></i>Lighter · m = 1/2</div>
+     <div class="sign"></div><div class="number"></div><div class="estimate"></div><div class="estimate crossing"></div>
+    </div>
+    <div class="result">
+     <div class="name"><i class="symbol"></i>Heavier · m = 2/3</div>
+     <div class="sign"></div><div class="number"></div><div class="estimate"></div><div class="estimate crossing"></div>
+    </div>
+    <p class="hint">Positive means the active clock leads. A band touching zero leaves the sign unresolved.</p>
+   </aside>
+  </div>
+  <div class="verdict" role="status"><strong id="headline"></strong><span id="reason"></span></div>
+  <div class="settings">
+   <div><strong>Adjust the passive clock</strong><p>Its initial slope is √p, with p = 2 + ηH. The tuned setting is η = 0. Each increase of 6 in η delays both predicted crossings by one time unit.</p></div>
+   <div>
+    <div class="row"><label for="eta">Mistuning η</label><output id="seta" for="eta">0.0</output></div>
+    <input id="eta" type="range" min="-12" max="12" step="0.1" value="0">
+    <div class="row hint"><span>−12</span><button type="button" id="tune">Tune to zero</button><span>+12</span></div>
+   </div>
+  </div>
+ </section>
+ <div class="notes">
+  <section>
+   <h2>What the vertical scale measures</h2>
+   <div class="equation">8πY / (H³x²) → I − (s + 1.5 − η/6) E₀</div>
+   <p>Y is the central difference between the active reading and the passive reading divided by √p. E₀ is the final energy per squared signal amplitude. I integrates the corresponding energy through time 1.5. The filled bands use the bounds in the <a href="Turning.md">sign proof</a>. The lines use the finest <a href="drift.txt">numerical estimates</a>.</p>
+  </section>
+  <section>
+   <h2>When the comparison applies</h2>
+   <p>Take the initial expansion H toward zero from above, with nonzero signal x, x²/H → 0 and fixed η. The graph shows the limiting coefficient. A strict sign persists for sufficiently small parameters, with no explicit threshold for H or x. The hatched interval shifts by η/6. These are theoretical predictions for two specific classical designs. Laboratory sensitivity and broader physical theories remain untested.</p>
+  </section>
+ </div>
+ <footer>Clock Tail · Offline interactive figure<a href="Turning.md">Read the derivation →</a></footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const time=$('time'), eta=$('eta'), chart=$('chart');
+// Energy and integral endpoints are integers in units of 1/100000.
+const models=[
+ {lo:648,hi:758,a:6960,b:7920,E:.007106853,I:.075370045,color:'#006792'},
+ {lo:263,hi:282,a:1750,b:1950,E:.002733674,I:.018637789,color:'#ac481b'}
+];
+const scale=60000000;
+function bounds(m,ts,h){
+ // ts counts hundredths of time, h counts tenths of eta. q stays positive.
+ const q=6*ts+900-10*h;
+ const a=600*m.a-q*m.hi, b=600*m.b-q*m.lo;
+ return {a,b,sign:a>0?1:b<0?-1:0,est:m.I-q*m.E/600};
+}
+function signed(x,d){return (x<0?'−':x>0?'+':'')+Math.abs(x).toFixed(d)}
+function outward(n,low){
+ const digits=Math.abs(n)<60?8:6;
+ const round=low?Math.floor:Math.ceil;
+ return signed(round(n*(digits===8?100:1)/60)/10**digits,digits);
+}
+let plotWidth;
+function render(){
+ const ts=Math.round(+time.value*100), h=Math.round(+eta.value*10), s=ts/100;
+ $('stime').value=s.toFixed(2);
+ $('seta').value=signed(h/10,1);
+ const begin=Math.ceil((390+h)*100/60)/100,end=Math.floor((450+h)*100/60)/100;
+ $('interval').textContent=begin.toFixed(2)+'–'+end.toFixed(2);
+ $('current').textContent='Bounds at s = '+s.toFixed(2);
+ const results=models.map(m=>bounds(m,ts,h));
+ document.querySelectorAll('.result').forEach((card,i)=>{
+  const r=results[i];
+  card.querySelector('.sign').textContent=r.sign>0?'Active ahead':r.sign<0?'Passive ahead':'Sign unresolved';
+  card.querySelector('.number').innerHTML=outward(r.a,true)+' <span>to '+outward(r.b,false)+'</span>';
+  card.querySelector('.estimate').textContent='Estimate '+signed(r.est,6);
+  const zero=models[i].I/models[i].E-1.5+h/60;
+  card.querySelector('.crossing').textContent=zero>11?'Estimated zero beyond 11':'Estimated zero at '+zero.toFixed(3);
+ });
+ const test=results[0].sign*results[1].sign;
+ $('headline').textContent=test<0?'Opposite signs proved':test>0?'Both signs agree':'Comparison unresolved';
+ $('reason').textContent=test<0?'The sign alone separates the two designs at this setting.':test>0?'The sign alone cannot tell the designs apart here.':'At least one bound includes zero. The estimated lines cannot settle the comparison.';
+ draw(s,h,results);
+}
+function draw(s,h,results){
+ const w=chart.clientWidth,H=chart.clientHeight, left=49,right=w-10, top=34,bottom=H-29;
+ plotWidth=right-left;
+ const pairs=models.map(m=>[bounds(m,300,h),bounds(m,1100,h)]);
+ const max=Math.ceil(Math.max(...pairs.map(p=>p[0].b))/(scale*.01));
+ const min=Math.floor(Math.min(...pairs.map(p=>p[1].a))/(scale*.01));
+ const X=t=>left+plotWidth*(t-3)/8, Y=y=>top+(bottom-top)*(max-y*100)/(max-min);
+ let svg='<defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><rect width="6" height="6" fill="#edf6eb"/><path d="M0 0V6" stroke="#b1d1bd"/></pattern></defs>';
+ function line(x1,y1,x2,y2,c,d=1){svg+='<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'" stroke-width="'+d+'"/>'}
+ function label(x,y,str,anchor='middle',fill='#50646a',bold=400){
+  svg+='<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" font-size="12" fill="'+fill+'" font-weight="'+bold+'">'+str+'</text>';
+ }
+ const center=7+h/60;
+ svg+='<rect x="'+X(center-.5)+'" y="'+top+'" width="'+plotWidth/8+'" height="'+(bottom-top)+'" fill="url(#hatch)"/>';
+ for(let t=3;t<=11;t++){
+  line(X(t),top,X(t),bottom,'#e8eae6');
+  label(X(t),bottom+19,t);
+ }
+ for(let i=min;i<=max;i++){
+  const y=Y(i/100);
+  line(left,y,right,y,i?'#e0e5e3':'#415c63',i?1:1.6);
+  label(left-7,y+4,i?signed(i/100,2):'0','end');
+ }
+ models.forEach((m,i)=>{
+  const [a,b]=pairs[i];
+  const pts=[[left,a.a],[left,a.b],[right,b.b],[right,b.a]].map(([x,n])=>x+','+Y(n/scale)).join(' ');
+  svg+='<polygon points="'+pts+'" fill="'+m.color+'" fill-opacity=".17" stroke="'+m.color+'" stroke-opacity=".45"/>';
+  line(left,Y(a.est),right,Y(b.est),m.color,2.5);
+ });
+ const x=X(s),bx=Math.max(left+26,Math.min(right-26,x));
+ line(x,27,x,bottom,'#18393b',1.25);
+ svg+='<rect x="'+(bx-26)+'" y="5" width="52" height="22" rx="5" fill="#193f3b"/>';
+ label(bx,20,s.toFixed(2),'middle','#fff',600);
+ results.forEach((r,i)=>{
+  const y=Y(r.est), c=models[i].color;
+  line(x,Y(r.a/scale),x,Y(r.b/scale),c,3);
+  for(const n of [r.a,r.b])line(x-5,Y(n/scale),x+5,Y(n/scale),c,2);
+  const marker=i?'<rect x="'+(x-5)+'" y="'+(y-5)+'" width="10" height="10" transform="rotate(45 '+x+' '+y+')"':'<circle cx="'+x+'" cy="'+y+'" r="6"';
+  svg+=marker+' fill="'+c+'" stroke="#fffefa" stroke-width="2"/>';
+ });
+ chart.innerHTML=svg;
+ chart.setAttribute('aria-label','Limiting coefficients from inspection time 3 to 11. Hatched test interval from '+(center-.5).toFixed(3)+' to '+(center+.5).toFixed(3)+'. Current bounds follow the chart.');
+}
+function seek(e){
+ const t=3+8*(e.clientX-chart.getBoundingClientRect().left-49)/plotWidth;
+ time.value=Math.max(3,Math.min(11,t)).toFixed(2);
+ render();
+}
+chart.onpointerdown=e=>{chart.setPointerCapture(e.pointerId);seek(e)};
+chart.onpointermove=e=>{if(chart.hasPointerCapture(e.pointerId))seek(e)};
+time.oninput=eta.oninput=render;
+$('reset').onclick=()=>{time.value=7;eta.value=0;render()};
+$('tune').onclick=()=>{eta.value=0;render()};
+window.addEventListener('resize',render);
+render();
+</script>
+</body>
+</html>

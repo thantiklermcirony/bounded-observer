@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One pattern, two epochs · Bounded Observer 35</title>
+<style>
+*{box-sizing:border-box}body{--ink:#152f34;--muted:#496569;--gold:#ac472b;--accent:#006b66;color:var(--ink);background:#faf9f5;font:16px/1.5 system-ui,sans-serif;margin:0}
+main{width:min(1100px,94%);margin:auto;padding:25px 6px 55px}nav,.row,.tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav{padding-bottom:14px;border-bottom:1px solid #bac9c8;font-size:13px}nav b,.k{font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:var(--accent);font-weight:750}a{color:var(--accent);text-underline-offset:4px}
+h1,h2{font-family:Georgia,serif;font-weight:normal;line-height:1.07;margin:13px 0}h1{font-size:clamp(37px,5.2vw,60px);letter-spacing:-1.6px;margin-top:24px}h2{font-size:29px}p{margin:8px 0}.lead{max-width:860px;font-size:18px}.tools{margin:22px 0 14px;font-size:14px}.rail{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+button{background:transparent;border:1px solid #99afad;padding:8px 14px;color:var(--ink);font:600 14px system-ui;border-radius:5px;cursor:pointer}button[aria-pressed=true]{background:var(--ink);color:white}button:focus-visible,input:focus-visible{outline:3px solid #ef9745}
+.plots{display:grid;grid-template-columns:1fr 1fr;gap:16px}article{padding:20px 20px 16px;background:white;border:1px solid #d5dfdc;border-radius:9px;min-width:0;display:flex;flex-direction:column}article:nth-child(2) .k,article:nth-child(2) strong{color:var(--gold)}strong{color:var(--accent);font-weight:700}
+small,.note{font-size:13px;line-height:1.5;color:var(--muted)}svg{width:100%;height:auto;display:block;overflow:visible;margin-top:8px}svg text{font:14px system-ui;fill:#496569}
+.score{margin-top:auto;border-top:1px solid #dbe5e2;padding-top:10px;font-size:15px}.score strong{font-size:21px;font-variant-numeric:tabular-nums}.legend{display:flex;gap:16px;align-items:center;font-size:13px}.symbol{color:#006b66}.line{color:var(--gold);font-weight:700}
+.note{margin:14px 1px 27px}.wave{background:#133b40;color:white;border-radius:9px;padding:23px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:22px}
+.wave .k,.wave small,.wave a{color:#ade1db}.wave strong{color:white;font-size:28px}.wave b{font-size:16px;color:#ccefe4}input[type=range]{width:100%;accent-color:#eab88c;cursor:pointer}footer{margin-top:24px;padding-top:18px;border-top:1px solid #bac9c8;font-size:14px}
+@media(max-width:810px){.plots,.wave{grid-template-columns:1fr}article{padding:15px}.lead{font-size:16px}h2{font-size:26px}svg text{font-size:16px}nav b{letter-spacing:1px}main{padding-top:14px}}
+
+.plots{grid-template-columns:1.35fr 1fr}.score{min-height:68px}.legend{gap:10px;flex-wrap:wrap}.legend i{width:21px;display:inline-block;vertical-align:middle;margin-right:4px}.dark{color:#143238}.skyline{border-top:3px solid #006b66}.ctrl{border-top:2px dashed #9eafae}.step{font-size:15px;line-height:1.5}.rail button{padding:8px 10px}select{font:600 15px system-ui;background:white;color:var(--ink);padding:8px;border-radius:6px;border:1px solid #9eb6b4}
+.bottom{display:grid;grid-template-columns:1.15fr 1fr;gap:30px;margin-top:26px}.bottom h2{font-size:25px}.bar{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:14px}.bar b{flex:0 0 78px}.bar i{display:block;border-radius:2px;height:12px;background:#db9070}.bar span{min-width:45px;font-variant-numeric:tabular-nums}
+@media(max-width:850px){.plots,.bottom{grid-template-columns:1fr}.step{font-size:14px}.bottom{gap:12px}.score{min-height:0}.tools{gap:10px}.rail button{font-size:13px;padding:8px}.wave{padding:18px}nav b{font-size:10px}h1{font-size:38px}}
+</style>
+<meta name="description" content="An interactive working model from Daniel John Murray’s Bounded Observer programme. Read the linked study for assumptions and limits.">
+<!-- discovery:start -->
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/records/Departure/">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/records/Departure/">
+<meta property="og:title" content="One pattern, two epochs · Bounded Observer 35">
+<meta property="og:description" content="An interactive working model from Daniel John Murray’s Bounded Observer programme. Read the linked study for assumptions and limits.">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="One pattern, two epochs · Bounded Observer 35">
+<meta name="twitter:description" content="An interactive working model from Daniel John Murray’s Bounded Observer programme. Read the linked study for assumptions and limits.">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta name="twitter:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/records/Departure/",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/records/Departure/",
+ "name": "One pattern, two epochs · Bounded Observer 35",
+ "description": "An interactive working model from Daniel John Murray’s Bounded Observer programme. Read the linked study for assumptions and limits.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ },
+ "dateModified": "2026-12-22"
+}
+</script>
+<!-- discovery:end -->
+</head><body><div style="font:500 14px/1.4 system-ui;padding:9px 4%;background:#123f38;color:white"><a style="color:white;text-decoration:underline" href="https://thantiklermcirony.github.io/bounded-observer/records.html">← Bounded Observer · All studies</a> &nbsp; / &nbsp; <a style="color:white;text-decoration:underline" href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-22/collection/Departure/index.html">Source</a></div><main>
+<nav><b>Bounded Observer &nbsp; / &nbsp; 35</b><span><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-22/read/Departure/README.md">Guide</a> &nbsp; <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-22/read/Departure/Sky.md">Sky test</a> &nbsp; <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-22/read/Departure/Checks.md">Reproduce</a></span></nav>
+<h1>Can one pattern explain both?</h1>
+<p class="lead">Start the matter at rest. Give it the same pattern at different times. Follow the light to the microwave sky and the matter to the epoch of the galaxy survey.</p>
+<div class="tools"><label>Starting factor &nbsp;<select id="start" aria-label="Starting redshift factor"></select></label><div class="rail" aria-label="Measure"><button id="a0">Temperature</button><button id="a1">Cross signal</button><button id="a2">Polarization</button></div></div>
+<div class="plots">
+<article><div class="k">01 &nbsp; Early light</div><h2 id="feature">Temperature power</h2>
+<div class="legend"><span class="dark">● Planck</span><span><i class="skyline"></i>Model</span><span><i class="ctrl"></i>Control</span></div>
+<svg id="sky" viewBox="0 0 480 250" role="img" aria-label="Angular power in 30 microwave bands"></svg>
+<div class="score" id="read"></div></article>
+<article><div class="k">02 &nbsp; Later motion</div><h2>Velocity power</h2>
+<div class="legend"><span class="line">━ Model</span><span><i class="ctrl"></i>Control = 100%</span></div>
+<svg id="vel" viewBox="0 0 370 216" role="img" aria-label="Cold velocity power compared with the conventional calculation"></svg>
+<div class="score" id="motion"></div></article>
+</div>
+<p class="note">Larger starting factors mean earlier times. The curves use one supplied spectrum. Both microwave calculations show primary, unlensed power in µK². Planck includes lensing. The motion panel compares two calculations at redshift 0.61. <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-22/read/Departure/Test.md">See the comparison with BOSS galaxies.</a></p>
+
+<div class="wave"><div><div class="k">Read a microwave band</div><strong id="location"></strong><p class="step">Move from large features on the left to small features on the right.</p></div>
+<div><label for="bin" id="choice"></label><input type="range" min="0" max="29" value="24" id="bin"><small id="compare"></small></div></div>
+<div class="bottom"><div><div class="k">A different test</div><h2>Let each wavelength change strength</h2><p>At the late start of 10,600 each channel can be fitted almost exactly on its own. Requiring one spectrum across all three leaves a gap. At 21,200 that gap shrinks.</p><p class="note">Here the input can range from zero to ten times the usual power at 1,957 sample points. This separate test uses only the microwave data. <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-22/collection/Departure/trade.txt">Fit results</a></p></div>
+<div><h2>Smallest worst mismatch</h2>
+<div class="bar"><b>10,600</b><i style="width:55%"></i><span>3.23</span></div>
+<div class="bar"><b>21,200</b><i style="width:9.52%;background:#006b66"></i><span>0.56</span></div>
+<p class="note">Units are quoted errors in the worst band after adjusting the spectrum. These values are descriptive. They give no statistical significance for the model as a whole.</p></div></div>
+<footer>Ongoing research &nbsp; · &nbsp; <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-22/read/Departure/Evolution.md">Assumptions</a> &nbsp; · &nbsp; <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-22/collection/Departure/certificate.txt">Numerical results</a> &nbsp; · &nbsp; <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-22/collection/Departure/Departure.lean">Proofs</a> &nbsp; · &nbsp; <a href="../Imprint/index.html">Previous chapter</a></footer>
+</main>
+<script>
+const rows=[10600,21200,42400,84800,169600,1000000];
+const spectra=[[[2955.39416,3869.51392,4889.46506,5464.10945,5793.43954,5372.88375,4627.67753,3604.23851,2631.20029,2033.05943,1753.36253,1787.57901,2162.04649,2422.0848,2573.4805,2546.29768,2360.6453,2095.43505,1884.67698,1813.16288,1883.19393,2097.13072,2318.73584,2464.58129,2521.9126,2394.12077,2083.33867,1740.72841,1418.67342,1172.95424],[64.976644,76.9143744,86.5856259,90.5533459,87.1348811,76.9383697,62.5199141,47.1589439,33.8762191,24.8190562,20.7109083,20.6713695,22.7523861,24.9726104,25.9184118,25.0510538,22.7209283,19.8505488,17.5025264,16.4306044,16.7990643,18.1645476,19.7363538,20.706222,20.519762,19.0381031,16.5790348,13.7374917,11.1420483,9.28646475],[2928.4612,3944.3314,4905.7763,5576.1019,5766.947,5413.5732,4615.8378,3610.2409,2670.949,2015.7773,1746.0482,1826.1878,2113.5194,2424.3649,2605.2706,2584.7756,2388.1142,2114.0423,1885.7619,1799.2658,1885.8197,2103.7458,2359.193,2543.235,2572.9774,2420.2427,2118.4097,1745.3803,1394.9449,1143.6818],[2718.698,3624.1,4441.4,4947.283,4981.849,4525.153,3707.486,2756.607,1911.838,1343.202,1105.843,1141.782,1321.281,1502.357,1583.727,1533.012,1384.27,1211.181,1090.047,1068.011,1147.355,1289.093,1431.604,1515.359,1504.058,1395.217,1217.939,1020.302,851.935,748.1513],[2851.445,3842.569,4768.232,5392.088,5529.68,5133.505,4316.258,3308.264,2372.904,1716.672,1428.131,1465.251,1690.297,1933.78,2060.361,2012.276,1817.37,1563.72,1355.039,1266.318,1316.44,1465.879,1637.138,1747.407,1739.751,1601.496,1364.63,1090.294,844.8791,677.2953],[2893.079,3911.832,4872.837,5536.534,5712.074,5344.478,4541.397,3533.637,2591.388,1931.993,1654.219,1720.675,1989.948,2281.527,2446.204,2415.653,2215.485,1941.394,1711.734,1617.055,1685.91,1877.958,2104.031,2262.87,2279.204,2129.098,1844.611,1498.264,1174.952,942.6006],[2902.91,3928.243,4897.694,5571.065,5756.19,5396.537,4598.731,3593.738,2653.294,1997.138,1726.23,1804.04,2088.073,2395.038,2572.375,2549.358,2351.408,2076.587,1847.361,1758.431,1840.624,2052.708,2301.407,2479.429,2505.75,2353.189,2054.459,1686.57,1341.242,1093.164],[2904.755,3931.326,4902.395,5577.622,5764.623,5406.594,4609.992,3605.808,2666.08,2010.971,1741.828,1822.256,2109.529,2419.81,2599.906,2578.679,2381.586,2107.218,1878.89,1792.11,1878.072,2095.233,2349.344,2531.786,2560.34,2407.243,2105.512,1733.293,1383.9,1133.501],[2905.129,3931.953,4903.351,5578.974,5766.426,5408.785,4612.398,3608.256,2668.671,2013.78,1744.99,1825.9,2113.81,2424.775,2605.434,2584.614,2387.753,2113.578,1885.552,1799.336,1886.191,2104.492,2359.772,2543.139,2572.134,2418.898,2116.542,1743.479,1393.367,1142.67]],[[-27.3961489,-41.7296295,-46.6848311,-19.4602301,21.7421286,68.2563156,107.731293,119.378961,92.9381604,47.152372,-8.16462484,-55.0686284,-76.2071916,-64.1662972,-31.2072275,4.60785784,25.4254506,24.0162893,-5.07511156,-58.9325057,-99.2013219,-127.368099,-122.19631,-93.532265,-46.2438081,6.15256225,44.5976027,60.6380162,46.2980421,14.0205694],[1.16119366,1.41644907,1.49225779,1.46326323,1.59717406,1.97801118,2.35240984,2.49179651,2.35588981,2.09013949,1.91192538,1.88080347,1.86654843,1.7897703,1.67437225,1.76691262,1.93763004,2.07008084,2.14691724,2.22710214,2.33382651,2.41179735,2.40485517,2.33304995,2.27381549,2.277191,2.30835168,2.29690863,2.22080569,2.12864407],[-27.311344,-42.932691,-43.066405,-20.130906,22.882144,72.550282,110.31893,120.58257,97.652159,48.547061,-9.5135141,-56.088322,-75.862302,-64.78797,-31.508474,6.386117,29.809041,26.084873,-5.9965638,-55.791157,-105.06342,-135.19538,-134.34303,-101.85208,-48.317461,8.5282303,50.468993,65.197435,50.316319,13.501964],[-26.5117,-41.28178,-40.97761,-19.22093,19.97571,63.38034,94.42589,100.742,79.68499,39.37955,-4.991149,-37.75562,-49.16195,-38.90111,-15.47838,7.976548,19.44768,12.86241,-9.840004,-39.97411,-65.9188,-77.78209,-71.07707,-48.12468,-16.86921,12.23485,29.98436,31.46232,17.36786,-6.648734],[-27.10762,-42.55724,-42.63212,-20.00732,22.08283,70.27002,106.5435,116.1491,94.21061,48.0647,-5.696386,-48.10865,-65.5959,-55.27302,-25.6399,7.439266,27.59323,24.68012,-1.337236,-40.78123,-78.50589,-100.0765,-97.33134,-71.20753,-30.94066,9.782984,38.03298,46.14933,33.96381,8.133304],[-27.23564,-42.82998,-42.96926,-20.09623,22.74449,72.13028,109.6322,119.8019,97.10304,48.65255,-8.463446,-54.13256,-73.41605,-62.51213,-30.01877,6.927078,29.90742,26.80689,-3.365227,-50.25862,-96.48009,-124.5273,-123.5339,-93.22716,-43.72653,8.514636,46.87612,60.42802,47.34929,14.84643],[-27.25928,-42.88045,-43.03047,-20.10611,22.88462,72.5034,110.2281,120.4596,97.52297,48.49855,-9.402441,-55.79743,-75.43843,-64.3347,-31.15117,6.618413,30.01877,26.44419,-5.286476,-54.55235,-103.2533,-132.9714,-132.0731,-100.0121,-47.307,8.594331,49.81027,64.3442,49.92071,14.10697],[-27.26308,-42.8888,-43.04047,-20.10781,22.90915,72.56732,110.3271,120.5631,97.57624,48.44175,-9.603937,-56.12835,-75.82718,-64.67817,-31.36676,6.537915,29.97516,26.24783,-5.849917,-55.62692,-104.8262,-134.839,-133.883,-101.3766,-47.95041,8.713036,50.45259,65.05211,50.16709,13.48408],[-27.26435,-42.89432,-43.05258,-20.11983,22.90209,72.5689,110.3411,120.5828,97.58884,48.43799,-9.634426,-56.18683,-75.89521,-64.74019,-31.4072,6.52081,29.95663,26.18976,-5.985352,-55.8641,-105.1584,-135.2211,-134.2402,-101.6314,-48.05242,8.760949,50.59038,65.17726,50.16908,13.28464]],[[0.849488203,1.09213868,0.988070028,0.791516497,1.08925908,2.89993905,6.58736559,11.8610201,16.8843872,20.2810142,21.1597188,18.881209,13.949377,9.79139624,6.9390211,9.28007364,14.9925146,24.1163562,32.0542905,36.4396957,37.7719958,30.7773358,24.002645,17.6383877,12.6772417,14.366792,20.8271508,28.275399,37.4782495,39.8525131],[0.0391203692,0.0478476674,0.0515459457,0.0555648504,0.0692670905,0.102145041,0.15841036,0.23074517,0.301720079,0.351019765,0.364724824,0.344444745,0.308645762,0.277166792,0.242666214,0.281751162,0.359342225,0.458891512,0.553243862,0.616341788,0.636278935,0.620816992,0.592251834,0.57689921,0.594049333,0.651279215,0.745225127,0.862455222,0.98246402,1.08538475],[0.85302957,1.0967669,0.96476853,0.70991324,1.0725596,2.932163,6.7333093,12.025993,17.438045,21.152546,21.733464,18.91111,13.889739,8.9985022,6.7915333,8.9411018,15.434817,24.447865,32.987315,38.054897,37.859657,32.580374,24.351761,16.463358,12.099679,13.113797,19.324677,28.593649,37.652588,43.30577],[0.836098,1.056513,0.9011867,0.6150086,0.8658183,2.382544,5.441173,9.527907,13.42308,15.7103,15.46732,12.78168,8.813961,5.353903,4.062987,5.747385,9.990221,15.30554,19.74314,21.68178,20.47879,16.71695,11.96422,8.158641,6.870664,8.727142,13.20334,18.84001,23.78446,26.44549],[0.8512181,1.089776,0.9507101,0.6840912,1.009154,2.76244,6.341479,11.27909,16.24229,19.52863,19.85376,17.04532,12.2766,7.682112,5.492843,7.065979,12.24848,19.37179,25.8954,29.43023,28.70869,24.09572,17.43565,11.31052,8.024618,8.728554,13.02201,19.16773,24.80246,27.84482],[0.8539257,1.096389,0.9619484,0.7043544,1.059799,2.897793,6.652894,11.8727,17.18981,20.81178,21.33848,18.51705,13.54049,8.6931,6.450579,8.410743,14.5315,23.03399,31.04358,35.71824,35.39904,30.30279,22.46774,14.97288,10.74848,11.45499,16.86933,25.00396,32.89013,37.70208],[0.8543471,1.097524,0.9640589,0.7086724,1.071382,2.928884,6.723576,12.00579,17.39994,21.09344,21.66131,18.83551,13.81867,8.935935,6.725448,8.843247,15.26875,24.18455,32.61819,37.60135,37.37238,32.12157,23.96472,16.1481,11.80187,12.73853,18.76758,27.7843,36.58149,42.05477],[0.8544329,1.097726,0.9644091,0.7094524,1.073501,2.934587,6.736453,12.02984,17.43753,21.14328,21.71777,18.89055,13.86678,8.980172,6.781023,8.936047,15.42745,24.42849,32.94598,37.98612,37.76823,32.48065,24.25925,16.38828,12.04047,13.05766,19.25045,28.48168,37.48642,43.09723],[0.8546094,1.097973,0.9647941,0.7097581,1.073758,2.935172,6.738161,12.03371,17.44387,21.15197,21.72772,18.90028,13.87567,8.988243,6.791829,8.954463,15.45897,24.4761,33.00943,38.05982,37.84303,32.54751,24.31376,16.43404,12.08977,13.12833,19.35923,28.63732,37.6848,43.32118]]];
+const costs=[[0.025,0.035,0.045,0.055,0.065,0.075,0.085,0.095],[0.9122570386783039,0.8345807774596166,0.7470326627485936,0.6578250622379601,0.5716458584539722,0.49279366758259563,0.42082365119395937,0.3582055259532566],[0.9778613410146656,0.954937249326236,0.9254856254454875,0.889382203686071,0.8464644489152856,0.8013054706420054,0.7536765953207399,0.7061294060333562],[0.9948883808854496,0.9894037715686663,0.9828713620336595,0.9741417951896487,0.9614443629213459,0.9481353785303787,0.9322108696621388,0.9148711703426967],[0.9985023873575837,0.9971296039463041,0.9964996424374781,0.9954866361105325,0.9920746814060574,0.9894320206453938,0.9853064036606561,0.980930122961466],[0.9991556487029241,0.9985936647977981,0.9991920348809049,0.9998510580482489,0.9985143323361143,0.9983309148458609,0.9970551195880518,0.9960122209692368],[0.999272762858487,0.9988706718051787,0.9997219794401613,1.0007391550018934,0.9998592533331917,1.000235640373984,0.9996281658569056,0.9994060832784207]];
+const el=x=>document.getElementById(x), green='#006b66',orange='#ac472b';
+let channel=0;
+function fmt(x,n=1){return x.toLocaleString('en-US',{minimumFractionDigits:n,maximumFractionDigits:n})}
+function plot(key,w,H,axis,low,high,ticks,data,colour,base,focus=-1,points=null){
+ const x=i=>54+(w-74)*i/(data.length-1),y=v=>H-47-(H-63)*(v-low)/(high-low);
+ let str='';
+ const path=(d,c,width,extra='')=>'<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+width+'" '+extra+'/>';
+ const label=(x,y,t,a='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+a+'">'+t+'</text>';
+ for(const t of ticks)str+=path('M52 '+y(t)+'H'+(w-18),'#d9e3e1',1)+label(46,y(t)+5,t,'end');
+ for(const [i,t] of axis)str+=label(x(i),H-26,t);
+ str+=label((w+40)/2,H-3,key==='sky'?'Angular order ℓ':'Frequency k (h/Mpc)');
+ if(focus>=0)str+=path('M'+x(focus)+' 10V'+(H-47),'#d59e70',1.5);
+ const trace=a=>a.map((v,i)=>(i?'L':'M')+x(i)+' '+y(v)).join(' ');
+ str+=path(trace(base),'#879e9d',2.4,'stroke-dasharray="5 4"')+path(trace(data),colour,2.6);
+ (points||data).forEach((v,i)=>{
+   if(points)str+=path('M'+x(i)+' '+y(v-spectra[channel][1][i])+'V'+y(v+spectra[channel][1][i]),'#132d34',1.5);
+   str+='<circle cx="'+x(i)+'" cy="'+y(v)+'" r="'+(i===focus?5:3.1)+'" fill="'+(points?'#142c35':colour)+'" stroke="white" stroke-width="0.8"/>';
+ });
+ el(key).innerHTML=str;
+}
+
+function update(){
+ const i=+el('start').value,k=+el('bin').value,A=spectra[channel],pred=A[3+i],obs=A[0],err=A[1],ref=A[2],m=costs[1+i].map(x=>100*x);
+ const [lo,hi,ticks]=[[0,6200,[0,2000,4000,6000]],[-150,150,[-120,-60,0,60,120]],[0,48,[0,10,20,30,40]]][channel];
+ el('feature').textContent=['Temperature power','Temperature × polarization','E polarization power'][channel];
+ plot('sky',480,250,[[0,'106'],[6,'285'],[12,'465'],[18,'645'],[24,'825'],[29,'975']],lo,hi,ticks,pred,green,ref,k,obs);
+ plot('vel',370,216,[[0,'.025'],[2,'.045'],[4,'.065'],[6,'.085']],20,105,[20,40,60,80,100],m,orange,m.map(()=>100));
+ let digits=channel?2:1;
+ el('read').innerHTML='<strong>'+fmt(pred[k],digits)+'</strong> predicted &nbsp; / &nbsp; '+fmt(obs[k],digits)+' measured<br><small>Planck quoted error ±'+fmt(err[k],digits)+' µK²</small>';
+ el('motion').innerHTML='<strong>'+fmt(m[7],2)+'%</strong> of control at k = 0.095<br><small>At k = 0.025 the ratio is '+fmt(m[0],2)+'%.</small>';
+ el('location').textContent='ℓ = '+(90+30*k)+'–'+(119+30*k);
+ el('choice').textContent='Band '+(k+1)+' of 30';
+ el('compare').textContent='Control '+fmt(ref[k],digits)+' µK². Selected model start '+fmt(rows[i],0)+'.';
+ for(let j=0;j<3;j++)el('a'+j).setAttribute('aria-pressed',j===channel);
+}
+el('start').innerHTML=rows.map((x,i)=>'<option value="'+i+'">'+fmt(x,0)+'</option>').join('');
+el('start').value=0;
+el('start').onchange=el('bin').oninput=update;
+for(let j=0;j<3;j++)el('a'+j).onclick=()=>{channel=j;update()};
+update();
+</script></html>

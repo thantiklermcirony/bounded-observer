@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where did the motion come from? · Bounded Observer 33</title>
+<style>
+*{box-sizing:border-box}body{--ink:#152f34;--muted:#496569;--gold:#ac472b;--accent:#006b66;color:var(--ink);background:#faf9f5;font:16px/1.5 system-ui,sans-serif;margin:0}
+main{width:min(1100px,94%);margin:auto;padding:25px 6px 55px}nav,.row,.tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav{padding-bottom:14px;border-bottom:1px solid #bac9c8;font-size:13px}nav b,.k{font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:var(--accent);font-weight:750}a{color:var(--accent);text-underline-offset:4px}
+h1,h2{font-family:Georgia,serif;font-weight:normal;line-height:1.07;margin:13px 0}h1{font-size:clamp(37px,5.2vw,60px);letter-spacing:-1.6px;margin-top:24px}h2{font-size:29px}p{margin:8px 0}.lead{max-width:860px;font-size:18px}.tools{margin:22px 0 14px;font-size:14px}.rail{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+button{background:transparent;border:1px solid #99afad;padding:8px 14px;color:var(--ink);font:600 14px system-ui;border-radius:5px;cursor:pointer}button[aria-pressed=true]{background:var(--ink);color:white}button:focus-visible,input:focus-visible{outline:3px solid #ef9745}
+.plots{display:grid;grid-template-columns:1fr 1fr;gap:16px}article{padding:20px 20px 16px;background:white;border:1px solid #d5dfdc;border-radius:9px;min-width:0;display:flex;flex-direction:column}article:nth-child(2) .k,article:nth-child(2) strong{color:var(--gold)}strong{color:var(--accent);font-weight:700}
+small,.note{font-size:13px;line-height:1.5;color:var(--muted)}svg{width:100%;height:auto;display:block;overflow:visible;margin-top:8px}svg text{font:14px system-ui;fill:#496569}
+.score{margin-top:auto;border-top:1px solid #dbe5e2;padding-top:10px;font-size:15px}.score strong{font-size:21px;font-variant-numeric:tabular-nums}.legend{display:flex;gap:16px;align-items:center;font-size:13px}.symbol{color:#006b66}.line{color:var(--gold);font-weight:700}
+.note{margin:14px 1px 27px}.wave{background:#133b40;color:white;border-radius:9px;padding:23px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:22px}
+.wave .k,.wave small,.wave a{color:#ade1db}.wave strong{color:white;font-size:28px}.wave b{font-size:16px;color:#ccefe4}input[type=range]{width:100%;accent-color:#eab88c;cursor:pointer}footer{margin-top:24px;padding-top:18px;border-top:1px solid #bac9c8;font-size:14px}
+@media(max-width:810px){.plots,.wave{grid-template-columns:1fr}article{padding:15px}.lead{font-size:16px}h2{font-size:26px}svg text{font-size:16px}nav b{letter-spacing:1px}main{padding-top:14px}}
+
+.chart{margin:16px 0;border:1px solid #d6dfdb;background:white;border-radius:10px;padding:20px}
+.trace{display:grid;grid-template-columns:1.6fr 1fr;align-items:center;gap:22px}
+.value{font:normal 32px Georgia,serif;font-variant-numeric:tabular-nums;color:var(--gold)}
+.sub{color:#516b6f;max-width:650px;font-size:14px}
+input[type=range]{accent-color:#006b66;margin:12px 0}label{font-size:14px}select{font:inherit;max-width:100%;padding:5px 8px;border:1px solid #93aba9;color:var(--ink);background:#fff;border-radius:5px}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}th,td{text-align:right;border-bottom:1px solid #dbe6e4;padding:6px 3px}th:first-child,td:first-child{text-align:left}
+.highlight{background:#e5efec;border-radius:6px;padding:12px;margin-top:12px;line-height:1.4}
+.bands{padding-bottom:12px}svg text{font-size:14px}.legend{flex-wrap:wrap;gap:12px}.legend span{font-weight:650}
+@media(max-width:810px){.trace{grid-template-columns:1fr}.chart{padding:13px}.trace{gap:8px}svg text{font-size:17px}.value{font-size:28px}.legend{font-size:12px}button{padding:7px 8px;font-size:13px}}
+
+.meter{padding:12px 0 17px;border-bottom:1px solid #d2ddd9}
+.track{height:23px;position:relative;background:#e9edeb;border-radius:4px;margin-top:7px}
+.fill{height:100%;border-radius:4px;background:#007870;transition:width .18s}.south{background:#b34e2c}
+.track:after{content:'';position:absolute;top:-3px;bottom:-3px;left:22.22222%;border-right:2px dashed #142d32}
+.vnum{font-size:22px;font-weight:bold;font-variant-numeric:tabular-nums}
+.meter strong{font-size:15px}.padded{padding:16px 0 0}
+.stat{font:normal 40px Georgia,serif;color:var(--accent);margin:6px 0}
+@media(max-width:810px){.stat{font-size:33px}.rail{gap:5px}}
+</style>
+<meta name="description" content="An interactive working model from Daniel John Murray’s Bounded Observer programme. Read the linked study for assumptions and limits.">
+<!-- discovery:start -->
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/records/Origin/">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/records/Origin/">
+<meta property="og:title" content="Where did the motion come from? · Bounded Observer 33">
+<meta property="og:description" content="An interactive working model from Daniel John Murray’s Bounded Observer programme. Read the linked study for assumptions and limits.">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Where did the motion come from? · Bounded Observer 33">
+<meta name="twitter:description" content="An interactive working model from Daniel John Murray’s Bounded Observer programme. Read the linked study for assumptions and limits.">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta name="twitter:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/records/Origin/",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/records/Origin/",
+ "name": "Where did the motion come from? · Bounded Observer 33",
+ "description": "An interactive working model from Daniel John Murray’s Bounded Observer programme. Read the linked study for assumptions and limits.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ },
+ "dateModified": "2026-12-22"
+}
+</script>
+<!-- discovery:end -->
+</head><body><div style="font:500 14px/1.4 system-ui;padding:9px 4%;background:#123f38;color:white"><a style="color:white;text-decoration:underline" href="https://thantiklermcirony.github.io/bounded-observer/records.html">← Bounded Observer · All studies</a> &nbsp; / &nbsp; <a style="color:white;text-decoration:underline" href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-22/collection/Origin/index.html">Source</a></div><main>
+<nav><b>Bounded Observer &nbsp; / &nbsp; 33</b><div><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-22/read/Origin/README.md">Research guide</a> &nbsp; <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-22/read/Origin/Checks.md">Reproduce</a></div></nav>
+<h1>Where did the motion come from?</h1>
+<p class="lead">Imagine rewinding the motion of galaxies while switching off gravity. How fast would their ancestors have to be moving at the start? This test uses two regions of the BOSS galaxy survey.</p>
+<section class="chart trace">
+<div>
+<div class="row"><span class="k">Linear coasting · minimum early speed</span><span class="rail"><button id="early">Early start</button><button id="late">Later start</button></span></div>
+<div class="meter"><div class="row"><strong>Northern sky</strong><span class="vnum" id="n"></span></div><div class="track"><div id="nf" class="fill"></div></div></div>
+<div class="meter"><div class="row"><strong style="color:#a4472a">Southern sky</strong><span class="vnum" id="s"></span></div><div class="track"><div id="sf" class="fill south"></div></div></div>
+<p class="note">The dashed line marks one light speed. The bars are lower bounds on a band of motion in the linear calculation. No object was observed moving faster than light.</p>
+<label for="q">Allowed squared distance from the survey &nbsp; <strong id="qval"></strong></label>
+<input type="range" id="q" min="0" max="7" value="2" step="1">
+<div class="row"><small>24 · closer fit</small><small>64 · looser fit</small></div>
+</div>
+<div aria-live="polite"><span class="k">Start at 1 + redshift</span><div id="start" class="stat"></div>
+<h2 id="result"></h2><p id="explain"></p>
+<p class="note">The calculation allows different concentrations of visible galaxies at every wavelength. It assumes linear motion inherited from an earlier population. Relativistic transport or newly formed tracers need a separate test.</p>
+<a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-22/read/Origin/Stream.md">Read the velocity test →</a></div>
+</section>
+<div class="plots">
+<article>
+<span class="k">Earlier history · numerical trial</span><h2>A familiar ratio, a tiny signal</h2>
+<p>Change the present density by less than four parts per trillion and a different past becomes possible. On that finely chosen branch, the ratio approaches 0.60.</p>
+<div class="padded"><label for="freq">Spatial frequency in ruler units &nbsp; <strong id="freqVal"></strong></label>
+<input id="freq" type="range" min="0" max="13" value="5" step="1"></div>
+<div class="row"><div><small>Potential / sum, magnitude</small><div class="value" id="ratio"></div></div><div><small>Rms sum at matching</small><div class="value" id="signal"></div></div></div>
+<p class="note">Changing the wavelength changes the initial signal. The ratio alone cannot determine the strength of later motion.</p>
+<div class="score"><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-22/read/Origin/Basin.md">Two histories</a> · <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-22/read/Origin/Hill.md">Numerical evolution</a></div>
+</article>
+<article>
+<span class="k">Quantum state · illustration</span><h2>Which reading is quietest?</h2>
+<div class="rail"><button id="equal">Balance both ends</button><button id="half">Halve one end</button></div>
+<svg viewBox="0 0 420 178" role="img" id="curve" aria-label="Field uncertainty through the early interval, relative to the best endpoint"></svg>
+<p id="rms"></p><p class="note">The plot uses the simple limit with no restoring force. The paper bounds the full equation. Uncertainty is measured relative to the best possible worst reading.</p>
+<div class="score"><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-22/read/Origin/Kinetic.md">Read the proof →</a></div>
+</article></div>
+<footer>Ongoing research · <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-22/read/Origin/Power.md">Survey assumptions</a> · <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-22/read/Origin/Ceiling.md">Absolute bounds</a> · <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-22/read/Origin/Start.md">Other starting times</a> · <a href="../Selection/index.html">Previous comparison</a></footer>
+</main>
+<script>
+const rows=[["ngc",24,4.174013401424525,2539.522272827966,2.5451701342765834e-06],["ngc",30,3.71077798618747,2856.543840525113,2.1737120479712726e-06],["ngc",36,3.3486377859274574,3165.466281407371,1.8833199463786788e-06],["ngc",42,3.049255743456389,3476.258107489764,1.6432522034718263e-06],["ngc",48,2.792800640045894,3795.473206360269,1.4376066098866645e-06],["ngc",54,2.567604956636977,4128.360935197668,1.2570272438628348e-06],["ngc",60,2.3662160212293206,4479.726240080557,1.0955379749318098e-06],["ngc",64,2.2426232945109743,4726.607462762235,9.964317403090563e-07],["sgc",24,3.204931831997249,3307.4026393236245,1.7680853661161197e-06],["sgc",30,2.699104726194601,3927.228127581648,1.3624739587355908e-06],["sgc",36,2.2856013375067845,4637.729172648656,1.030894868729843e-06],["sgc",42,1.9298170582388368,5492.74862855323,7.455994375790199e-07],["sgc",48,1.6142339892054172,6566.582088398283,4.925404549588723e-07],["sgc",54,1.3286396615906833,7978.08488368426,2.6352877125344424e-07],["sgc",60,1.0665073887478032,9938.984119412022,5.333078287371441e-08],["sgc",64,0.9025320178654815,11744.735688235587,0.0]];const spectra=[[0.49996,0.0046793,7.104695e-47,0.613874,0.999991,0.0001108],[0.99991,0.00809823,4.105172e-47,0.603466,0.999979,0.0001108],[2.00014,0.0140174,2.371584e-47,0.600864,0.999946,0.0001108],[2.5001,0.0167246,1.987661e-47,0.600552,0.999926,0.0001108],[3.50001,0.0218277,1.522898e-47,0.60028,0.999879,0.0001108],[4.49992,0.0266321,1.248099e-47,0.600168,0.999826,0.0001108],[5.50015,0.0312197,1.064634e-47,0.600112,0.999765,0.0001108],[6.50006,0.0356355,9.326484e-48,0.600079,0.9997,0.0001108],[7.49997,0.0399127,8.326426e-48,0.600059,0.99963,0.0001108],[8.49989,0.0440739,7.539735e-48,0.600045,0.999556,0.0001109],[9.50011,0.048137,6.902795e-48,0.600036,0.999477,0.0001109],[11.9999,0.0579342,5.734253e-48,0.600021,0.999267,0.0001109],[20.00014,0.0869404,3.818138e-48,0.600006,0.998487,0.000111],[29.99009,0.120129,2.760219e-48,0.600001,0.997377,0.0001113]];const costs=[[0.0,1.0,0.5,0.1690308509457033],[0.08333333333333333,0.9204467514322717,0.4876958296133177,0.5211784570825851],[0.16666666666666666,0.8498365855987975,0.5335936864527374,1.0003967466928563],[0.25,0.7905694150420949,0.625,1.4886475165637527],[0.3333333333333333,0.74535599249993,0.7453559924999299,1.9792575167118394],[0.4166666666666667,0.7168604389202189,0.8829008375173788,2.4708217899031726],[0.5,0.7071067811865476,1.0307764064044151,2.962865408446936],[0.5833333333333334,0.7168604389202189,1.1851218877773244,3.455183591474359],[0.6666666666666666,0.7453559924999299,1.3437096247164249,3.9476736167174433],[0.75,0.7905694150420949,1.505199322349037,4.440278305306034],[0.8333333333333334,0.8498365855987975,1.6687486995417322,4.9329633065863145],[0.9166666666666666,0.9204467514322717,1.8338067570554488,5.425706742056158],[1.0,1.0,2.0,5.918494016941424]];
+const el=k=>document.getElementById(k),label=(k,v)=>el(k).textContent=v;
+let start=10600,choice=1;
+function paint(){
+ const i=+el("q").value;
+ const [a,b]=[rows[i][2],rows[i+8][2]].map(x=>x*start/10600);
+ for (const [c,v] of [['n',a],['s',b]]){label(c,v.toFixed(3)+' c');el(c+'f').style.width=100*v/4.5+'%'}
+ label('qval',rows[i][1]);label('start',start===10600?'10,600':'1,060');
+ el('early').setAttribute('aria-pressed',start===10600);el('late').setAttribute('aria-pressed',start!==10600);
+ label('result', b>1?'Both regions need a later source':a>1?'The north still requires a source':'This test leaves coasting open');
+ label('explain',a<=1?'Starting later reduces the time over which motion fades. The speed limit alone no longer settles the question.':b>1?'Neither region fits by carrying the initial motion forward alone. The missing impulse could come from gravity or a change in how the tracers acquire their motion.':'The southern bound falls below one light speed. The northern bound remains above it.');
+}
+function frequency(){
+ const [k,x,t,r]=spectra[el('freq').value];
+ label('freqVal',k.toFixed(3));label('ratio',r.toFixed(5));label('signal',t.toExponential(2));
+}
+function quiet(){
+ el('equal').setAttribute('aria-pressed',choice===1);el('half').setAttribute('aria-pressed',choice===2);
+ const xy=(x,y)=>(40+350*x)+','+(148-y*66);
+ const grid=[0,1,2].map(i=>'<text x="15" y="'+(153-66*i)+'">'+i+'</text><path d="M'+xy(0,i)+' L'+xy(1,i)+'" stroke="#c8d6d2" stroke-dasharray="4 4"/>').join('');
+ const curve=costs.map(r=>xy(r[0],r[choice])).join(' ');
+ el('curve').innerHTML=grid+'<polyline points="'+curve+'" stroke="#b34e2c" fill="none" stroke-width="3"/><text x="40" y="170">Later end</text><text x="390" text-anchor="end" y="170">Earlier end</text>';
+ label('rms',choice===1?'Equal uncertainty at both ends keeps every intermediate reading quieter.':'Halving the uncertainty at the later end doubles it at the earlier end.');
+}
+el('early').onclick=()=>{start=10600;paint()};el('late').onclick=()=>{start=1060;paint()};el('q').oninput=paint;el('freq').oninput=frequency;
+el('equal').onclick=()=>{choice=1;quiet()};el('half').onclick=()=>{choice=2;quiet()};
+paint();frequency();quiet();
+</script></html>

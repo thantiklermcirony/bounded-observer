@@ -1,4 +1,8 @@
-# What changed on 18–20 December 2026
+# What changed through 22 December 2026
+
+The [new research edition](../papers/records-2026-12-22/README.md) adds a searchable record of the 52 chapters, 13 later studies and companion notes, including [the internal reference](../papers/internal-record-2026-12-21/README.md). [Checks and limits](../papers/records-2026-12-22/CHECKS.md) · [Previous public baseline](https://github.com/thantiklermcirony/bounded-observer/tree/c6bf12fe34bd38f21261844b8117775915718c28)
+
+## The 18–20 December editorial update
 
 [Current reading guide](https://thantiklermcirony.github.io/bounded-observer/papers.html) · [Edition history](https://thantiklermcirony.github.io/bounded-observer/history.html) · [Preceding repository](https://github.com/thantiklermcirony/bounded-observer/tree/e88b4347f8107620b2e68c9223461f5ca2646c16)
 

@@ -1,0 +1,151 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Bounded Observer · When does the needle turn?</title>
+<style>
+:root{--bg:#f7f5ef;--ink:#163d37;--dim:#47655d;--edge:#c4d1c9;--a:#ae491e;--b:#006853;--mint:#beedcf}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.53 system-ui,sans-serif}
+main{width:min(1080px,92%);margin:auto;padding:22px 0 44px}a{color:var(--b);text-underline-offset:4px}
+header,nav,.buttons,.line,.summary{display:flex;gap:14px;flex-wrap:wrap;align-items:center}header{justify-content:space-between;border-bottom:1px solid var(--edge);padding-bottom:14px}
+nav{font-size:.91rem;gap:18px}.cap,header b,.key{font-size:.73rem;text-transform:uppercase;letter-spacing:.15em;font-weight:750}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:Georgia,serif;letter-spacing:-.035em;font-weight:400;line-height:1.09}
+h1{font-size:clamp(2.45rem,5.4vw,4.6rem);margin:14px 0}h2{font-size:2rem}h3{font-size:1.48rem}p{max-width:78ch}
+.intro{padding:27px 0}.intro p{font-size:1.07rem;max-width:76ch}.cap{color:var(--a)}
+.lab{background:#fffdf8;border:1px solid var(--edge);border-radius:16px;overflow:hidden}
+.buttons{padding:13px;gap:7px;background:#e8eee8}
+button{font:600 .91rem system-ui,sans-serif;cursor:pointer;border:1px solid transparent;padding:10px 14px;border-radius:20px;color:var(--ink);background:#fffdf8}
+button:hover{border-color:var(--b)}button[aria-pressed=true]{color:white;background:var(--ink)}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #de8525;outline-offset:2px}
+.labgrid{display:grid;grid-template-columns:1fr 1.18fr;align-items:stretch}
+#diagram{background:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#e6f9ec;min-height:285px;padding:8px 18px 18px}
+svg{width:100%;max-width:404px;height:auto;display:block}#caption{font-size:.92rem;color:var(--mint);text-align:center}svg text{font-family:system-ui,sans-serif;font-size:15px;fill:#ebfaf1}
+.results{padding:24px;display:grid;align-content:center;gap:15px}.line{justify-content:space-between;gap:8px}
+.num{font:600 1.55rem/1.2 ui-monospace,monospace;letter-spacing:-.04em}.key{color:var(--dim)}
+.track{background:#ecece4;height:12px;border-radius:8px;margin-top:6px;overflow:hidden;position:relative}
+.bar{position:absolute;height:100%;border-radius:8px}#r2,.two{color:var(--a)}#r3,.three{color:var(--b)}
+#b2{background:var(--a)}#b3{background:var(--b)}.signed .track:after{content:"";height:100%;position:absolute;width:1px;left:50%;background:var(--ink)}#note{min-height:3em}
+.summary{padding:14px 20px;border-top:1px solid var(--edge);gap:8px 15px;font-size:.9rem;color:var(--dim)}
+.counter{display:grid;grid-template-columns:1.16fr 1fr;gap:26px;padding:26px 0;border-bottom:1px solid var(--edge);align-items:center}.counter p{margin-top:10px}
+.cost{background:#e3eee6;border-radius:14px;padding:18px;font-size:.94rem}input{width:100%;accent-color:var(--b);margin:15px 0}
+#bits{font-size:1.02rem}.docs{padding-top:26px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 25px;margin-top:20px}
+article{border-top:1px solid var(--edge);padding:16px 0}article p{color:var(--dim);margin:9px 0;font-size:.96rem}article a{font-size:.92rem}
+footer{margin-top:12px;padding-top:19px;border-top:1px solid var(--edge);font-size:.94rem}
+@media(max-width:785px){.labgrid,.counter{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}#diagram{min-height:0}svg{max-width:335px}nav{gap:12px}.buttons{gap:5px}button{font-size:.83rem;padding:10px 11px}.results{padding:18px}.intro{padding:19px 0}}
+@media(max-width:560px){.cards{grid-template-columns:1fr}header{gap:9px}h2{font-size:1.7rem}.intro p{font-size:1rem}.counter{gap:16px}.num{font-size:1.26rem}}
+#diagram{padding:14px 18px 18px;gap:6px}svg{max-width:560px}svg text{font-size:14px}.labgrid{grid-template-columns:1.17fr 1fr}#caption{line-height:1.42;font-size:.91rem}#b4{background:#5c5687}.four,#r4{color:#5c5687}.shade{background:#e8eee8;padding:15px}.buttons{padding:0}.buttons+p{margin-top:10px;font-size:.92rem}.results{padding:19px 24px;gap:14px}.results .key{letter-spacing:.1em}.meter small{font-size:.91rem}.mark{width:11px;height:11px;display:inline-block;border-radius:50%;background:currentColor;margin-right:6px}#cue{font-size:.96rem;min-height:3.1em}.results input{margin:9px 0 0}
+.legend{display:flex;gap:15px;flex-wrap:wrap;font-size:.92rem;font-weight:660}.legend i{font-style:normal}.summary{font-size:.95rem}
+#compare{background:#fffdf8;padding:13px;margin-top:14px;border:1px solid var(--edge);border-radius:12px}
+.plotTitle{margin-top:4px;color:var(--mint);letter-spacing:.12em;font-weight:700;font-size:.72rem}
+output{font-variant-numeric:tabular-nums}
+@media(max-width:785px){.labgrid{grid-template-columns:1fr}.results{padding:16px 19px}.shade{padding:13px}#diagram{padding:10px}#cue{min-height:0}svg{max-width:460px}nav{gap:10px;font-size:.86rem}.legend{gap:10px}}
+@media(max-width:480px){.legend{font-size:.83rem}header b{font-size:.69rem}svg text{font-size:17px}}
+.results button{border:1px solid var(--edge);background:#f1f5ee}.results button:hover{border-color:var(--b)}.meter:last-child{margin-bottom:0!important}.choose{display:flex;gap:25px;margin:14px 0;flex-wrap:wrap}.choose label{font-weight:600}.choose select{font:inherit;border:1px solid var(--edge);background:white;color:var(--ink);padding:.34em .5em;border-radius:6px}#prob{margin:10px 0}#prob .line{padding:6px 0;border-bottom:1px solid #bed1c4}#prob b{font-variant-numeric:tabular-nums}#counts{font-weight:700}</style></head><body>
+<main><header><b>Daniel John Murray · The Bounded Observer</b><nav><a href="Inside-Cycles/README.md">Research guide</a><a href="Inside-Cycles/Cycle.lean">Lean proof</a><a href="00-MATTER.html">Previous</a><a href="00-EXPLORE.html">Project map</a></nav></header>
+<section class="intro"><div class="cap">Research in progress &nbsp; / &nbsp; 22 December 2026</div>
+<h1>When does the needle turn?</h1>
+<p>The probe touches just three parts. Start with two pairs whose total charge cancels. Add two more pairs. Can the same probe now give the opposite answer? Change what can exchange during preparation and watch the prediction.</p></section>
+<section class="lab" aria-label="Thermal pointer calculator"><div class="shade"><div class="buttons">
+<button id="global" aria-pressed="true">All pairs exchange</button><button id="held" aria-pressed="false">Extra pairs isolated</button>
+</div><p id="condition"></p></div>
+<div class="labgrid"><div id="diagram">
+<div class="plotTitle">FOUR-PAIR MEAN &nbsp; / &nbsp; MODEL PREDICTION</div>
+<svg viewBox="0 0 474 284" id="pic" role="img" aria-label="Predicted mean against the two-pair baseline magnitude"></svg>
+<div class="legend"><i style="color:#ffb585">● 2 colours</i><i style="color:#87f0bf">● 3 colours</i><i style="color:#cbc2ff">● 4 colours</i></div><p id="caption"></p>
+</div>
+<div class="results">
+<div><label class="line" for="base"><b>Two-pair baseline</b><output class="num" id="v"></output></label>
+<input id="base" type="range" aria-label="Magnitude of negative two-pair reading" min="1" max="99" step="1" value="80">
+<div class="line"><small>Weaker</small><small>Stronger</small></div></div>
+<div class="buttons" style="background:transparent"><button id="early">−0.40</button><button id="mid">−0.80</button><button id="late">−0.97</button></div>
+<div class="key">With four pairs</div>
+<div id="meters"></div><p id="cue" aria-live="polite"></p>
+</div></div>
+<div class="summary">A reading is the average of outcomes +1 and −1. Colours count internal components. Each curve uses the same coupling and temperature for its two runs. Comparing different colours at the same baseline requires recalibration.</div></section>
+<section class="counter">
+<div><div class="cap">The control experiment</div><h2>Hold the probe fixed.</h2>
+<p>At two colours, set the two-pair reading to −0.80. Prepare four pairs. If the bath only reaches the active pair tests and probe, the initial two placements stay isolated from the other states. Give the bath access to exchanges with the other pairs and those states become available.</p>
+<div id="compare"><div class="line"><b>Isolated</b><span class="num two">−4/5</span></div>
+<div class="line"><b>Full equilibrium</b><span class="num three">+20/157</span></div></div></div>
+<div class="cost"><h3>Why the sign changes</h3>
+<p>With two pairs there are two independent neutral states in this example. With four pairs there are fourteen. Ten keep the original response. The other four favour the opposite reading strongly enough to win at this setting.</p>
+<p>The calculation assumes one common symmetry, specified pair interactions and thermal populations. The switch is a testable model prediction. It has yet to be measured in this experiment.</p><p><a href="Inside-Cycles/Mixing.md">See how the bath establishes the populations</a></p></div></section>
+<section class="counter"><div><div class="cap">A separate experiment</div><h2>Build the pointer from three pairs.</h2>
+<p>Let the source and the pointer have different internal dimensions. Two pulse lengths identify the pointer. A third run with a known reference interaction tests whether the source agrees.</p>
+<p>Choose the counts below. The instrument starts in three matched pairs. Its two exchange signs can disagree after a pulse. Every trial counts.</p>
+<div class="choose"><label for="source">Source <select id="source"><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<label for="pointer">Pointer <select id="pointer"><option>2</option><option selected>3</option><option>4</option><option>5</option></select></label></div>
+<p><a href="Inside-Cycles/Probe.md">Derive the reference test</a> · <a href="Inside-Cycles/probe.txt">Check the numbers</a></p></div>
+<div class="cost" aria-live="polite"><h3>Predicted disagreement</h3>
+<div id="prob"></div><p id="counts"></p>
+<p>Ideal model with a dimensionless exposure of 1.13, a matched reference and a specified interaction across up to five parts.</p></div></section>
+<section class="docs"><div class="cap">One question across the programme</div><h2>What can a world measure about itself?</h2>
+<div class="cards">
+<article><h3>1 &nbsp; The starting law</h3><p>Positivity across all exchange experiments gives a finite matrix description. The number of components stays free.</p><a href="Inside-Cycles/README.md">Follow the logic</a> · <a href="Inside-Cycles/Cycle.lean">Combined proof</a></article>
+<article><h3>2 &nbsp; Test the whole</h3><p>Pair readings bound the fraction of the sample carrying uncancelled charge. Two pairs give an exact response for any neutral state.</p><a href="Inside-Cycles/Boundary.md">The criterion</a> · <a href="Inside-Cycles/ChargeTest.lean">Converse proof</a></article>
+<article><h3>3 &nbsp; Return the source</h3><p>Exact restoration constrains how the bonds must balance. A mistuned reader can mimic a different component count.</p><a href="Inside-Cycles/Balance.md">The constraint</a> · <a href="Inside-Cycles/Signed.md">Pulse controls</a> · <a href="Inside-Cycles/Lab.md">Lab check</a></article>
+<article><h3>4 &nbsp; Count with a clock</h3><p>One circuit distinguishes three promised sizes using 32 controlled reflections. An unlimited list changes what is possible.</p><a href="Inside-Cycles/Phase.md">Clock design</a> · <a href="Inside-Cycles/Recovery.md">Return limit</a></article>
+<article><h3>5 &nbsp; Keep a record</h3><p>Two observers can keep the same final count while leaving very different amounts of information to clear.</p><a href="Inside-Cycles/Compress.md">Memory</a> · <a href="Inside-Cycles/Thermal.md">Erasure</a></article>
+<article><h3>6 &nbsp; Grow the system</h3><p>The sign threshold approaches one quarter of the squared colour count at fixed thermal scale. The route runs through random permutations.</p><a href="Inside-Cycles/Neutral.md">State counts</a> · <a href="Inside-Cycles/Scaling.md">Large-system proof</a></article>
+</div></section>
+<footer><strong>Reproduce the result</strong> &nbsp; <a href="Inside-Cycles/Checks.md">Audits and limits</a> · <a href="Inside-Cycles/meter.txt">Direct calculation</a> · <a href="Inside-Cycles/mixing.txt">Reservoir results</a> · <a href="Inside-Cycles/SHA256SUMS.txt">File hashes</a></footer>
+</main><script>
+const $=id=>document.getElementById(id), ns=[2,3,4], colors=['#ffb585','#87f0bf','#cbc2ff'];
+let full=true;
+function mean(n,v){
+ if(!full)return -v;
+ const r=Math.sqrt(1-v*v);
+ if(n===2)return (8*v-10*v*r)/(10*r+4*(1+v*v));
+ if(n===3)return v*(13*v*v-9)/(23+21*v*v);
+ return -v/(1+r*Math.cosh(n*Math.atanh(v)));
+}
+const fmt=(m,k=4)=>(Math.abs(m)<1e-11?'':(m<0?'−':'+'))+Math.abs(m).toFixed(k);
+$('meters').innerHTML=ns.map((n,i)=>'<div class="meter signed '+['two','three','four'][i]+'" style="margin:0 0 14px"><div class="line"><b><i class="mark"></i>'+n+' colours</b><output class="num" id="r'+n+'"></output></div><div class="track"><div class="bar" id="b'+n+'"></div></div></div>').join('');
+function chart(v){
+ const X=u=>52+402*u,Y=m=>full?245-(m+0.2)*180:245-(m+1)*199;
+ let svg='';
+ function line(x1,y1,x2,y2,c,d=''){svg+='<line x1="'+x1+'" x2="'+x2+'" y1="'+y1+'" y2="'+y2+'" stroke="'+c+'" stroke-dasharray="'+d+'"/>'}
+ function txt(x,y,val,a='middle'){svg+='<text x="'+x+'" y="'+y+'" text-anchor="'+a+'">'+val+'</text>'}
+ for(let k of (full?[-.2,0,.2,.4,.6,.8,1]:[-1,-.75,-.5,-.25,0])){
+  line(X(0),Y(k),X(1),Y(k),k===0?'#f6f4ea':'#39605c');
+  txt(44,Y(k)+5,String(k).replace('-','−'),'end');
+ }
+ for(let k=0;k<=5;k++)txt(X(k/5),269,(k/5).toFixed(1));
+ if(full)for(let a of [.6,3/Math.sqrt(13)]){line(X(a),Y(0),X(a),29,'#b9ceca','3 5');txt(X(a),17,a.toFixed(3))}
+ line(X(v),29,X(v),245,'#fffdf8','5 4');
+ ns.forEach((n,i)=>{
+  if(!full && i>0)return;
+  let d='';
+  for(let j=0;j<=800;j++){
+    let u=j/800,m=u===1&&full?[1,1/11,0][i]:mean(n,u);
+    d+=(j?'L':'M')+X(u).toFixed(2)+' '+Y(m).toFixed(2)+' ';
+  }
+  const color=full?colors[i]:'#e2fcf0';
+  svg+='<path fill="none" stroke="'+color+'" stroke-width="3.2" d="'+d+'"/><circle cx="'+X(v)+'" cy="'+Y(mean(n,v))+'" r="5" fill="'+color+'" stroke="#163d37" stroke-width="1.5"/>';
+ });
+ $('pic').innerHTML=svg;
+ $('caption').textContent=full?'Horizontal axis · strength of the two-pair baseline. Vertical dotted lines mark the two sign changes.':'All three curves coincide. The vertical scale now runs from −1 to 0.';
+}
+function render(){
+ const v=+$('base').value/100;
+ $('global').setAttribute('aria-pressed',String(full));$('held').setAttribute('aria-pressed',String(!full));
+ $('condition').textContent=full?'All neutral states can be populated during thermal preparation.':'Preparation stays within the two original placements. The added pairs cannot exchange with them.';
+ $('v').value=fmt(-v,2);
+ ns.forEach(n=>{
+  const m=mean(n,v),bar=$('b'+n);
+  $('r'+n).value=fmt(m);
+  bar.style.left=(50+50*Math.min(0,m))+'%';bar.style.width=(50*Math.abs(m))+'%';
+ });
+ $('cue').textContent=!full?'No sign change. The original placements keep exactly the same reading.':v<.6?'All three means remain negative. Try a stronger baseline.':v===.6?'The two-colour mean reaches zero. The other two stay negative.':v<3/Math.sqrt(13)?'Only the two-colour case has changed sign.':'Two and three colours have changed sign. Four and higher stay negative.';
+ chart(v)
+}
+$('global').onclick=()=>{full=true;render()};$('held').onclick=()=>{full=false;render()};
+$('base').oninput=render;
+for(const [name,v] of [['early',40],['mid',80],['late',97]])$(name).onclick=()=>{$('base').value=v;render()};
+function probe(){
+ const n=+$('source').value,m=+$('pointer').value,t=1.13,read=x=>2/3*(1-1/m**2)*Math.sin(x)**2;
+ const a=read(t/n),b=read(2*t/n),c=read(t),w=4*a*a/(4*a-b);
+ const mp=Math.round(1/Math.sqrt(1-1.5*w)),np=Math.round(Math.asin(Math.sqrt(c/w))/Math.asin(Math.sqrt(a/w)));
+ $('prob').innerHTML=[['One pulse',a],['Twice as long',b],['Reference',c]].map(([k,x])=>'<div class="line"><span>'+k+'</span><b>'+(100*x).toFixed(3)+'%</b></div>').join('');
+ $('counts').textContent='Inferred pointer '+mp+' · inferred source '+np+'. '+(mp===np?'The dimensions agree.':'The dimensions differ.');
+}
+$('source').onchange=probe;$('pointer').onchange=probe;probe();
+render();
+</script></body></html>

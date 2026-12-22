@@ -1,5 +1,9 @@
 # Current papers
 
+**[22 December 2026 · What does it take to keep a record?](records-2026-12-22/README.md)**
+
+[Ordered papers and checks](records-2026-12-22/ORDER.md) · [Source files](records-2026-12-22/PROOFS.md) · [21 December companion](internal-record-2026-12-21/README.md) · [Earlier editions and results](../docs/reading-order.md)
+
 The current operational framework is the 12 October 2026 library. Its twelve public manuscripts were sent to SSRN on 13 October. Ten of them are public there. The two proposed corrections are no longer at SSRN, and their text stays here. Being public at SSRN is not peer review. [The One Law](#the-one-law-17-december-2026) is a later release of its own. The frozen v2.1 composition capstone is preserved separately.
 
 Read these papers as PDFs. GitHub refuses one of the commands in their formulas and shows an error in its place on the source pages. The sources are frozen, so they stay as they are.

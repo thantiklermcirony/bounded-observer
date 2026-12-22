@@ -1,0 +1,74 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Four marks, one clock · Bounded Observer</title>
+<style>
+:root{--paper:#f8f6f0;--ink:#142e3b;--muted:#47616b;--teal:#006b67;--red:#bc4b29;--line:#c9d3d0}
+*{box-sizing:border-box}body{background:var(--paper);color:var(--ink);font:17px/1.52 system-ui,sans-serif;margin:0}main{max-width:1080px;margin:auto;padding:24px 40px 54px}a{color:var(--teal);text-underline-offset:4px}
+header,nav,.spread{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding-bottom:18px;font-size:14px}header strong,.kicker{font-size:12px;text-transform:uppercase;font-weight:730;letter-spacing:1.7px}
+h1,h2,p{margin:0}h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.07;letter-spacing:-.025em}h1{font-size:clamp(40px,6vw,72px);margin-bottom:15px}
+h2{font-size:31px;margin:6px 0 12px}.intro{display:grid;grid-template-columns:3fr 1fr;align-items:center;padding:24px 0 20px;gap:30px}.intro p{max-width:680px;font-size:19px;color:var(--muted)}
+svg{display:block;width:100%;font-family:system-ui,sans-serif}.figure{background:#fff;border:1px solid var(--line);padding:24px;border-radius:8px}
+.key{font-size:13px;color:var(--muted)}.key span{display:inline-block;margin-left:12px}
+.key i{display:inline-block;height:0;vertical-align:middle;border-top:3px solid var(--teal);width:22px;margin-right:6px}
+.key .alt{border-color:var(--red);border-top-style:dashed}
+.chartrow{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:22px;align-items:center}.controls{padding:16px;background:#f0f5f2;border-radius:6px;font-size:14px}input{width:100%;accent-color:var(--teal);cursor:pointer}output{font-variant-numeric:tabular-nums;font-weight:700}
+.controls div{margin:10px 0}.big{font:32px Georgia,serif;display:block;color:var(--teal)}.red{color:var(--red)}
+button{font:inherit;color:var(--teal);border:none;cursor:pointer;border-bottom:1px solid currentColor;background:transparent;padding:0}
+.note{font-size:14px;color:var(--muted);margin-top:10px}.double{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:36px}
+section{border-top:2px solid var(--ink);padding-top:16px}section p{margin:10px 0}footer{border-top:1px solid var(--line);margin-top:30px;padding:18px 0;font-size:14px}.kicker{color:var(--teal)}
+@media(max-width:800px){main{padding:16px}.chartrow,.double,.intro{grid-template-columns:1fr}.intro svg{display:none}.figure{padding:12px}.chartrow{gap:4px}.controls{margin-top:8px}.key span{margin-left:0;margin-right:8px}}
+</style></head><body><main>
+<header><strong>Bounded Observer &nbsp; / &nbsp; Research notes</strong><nav><a href="README.md">Read in order</a><a href="Replay.md">Verify</a><a href="../Clock-Sky/index.html">Previous study</a></nav></header>
+<div class="intro"><div><h1>Four marks, one clock</h1><p>Four identical fields point toward the corners of a tetrahedron. Their average can tell time. Three differences can locate a point. What does it cost an expanding universe to carry both?</p></div>
+<svg viewBox="0 0 230 192" role="img" aria-label="Four balanced spatial directions in a tetrahedron">
+<path d="M121 11L14 133 185 173 213 79Z" fill="#e6eeea" stroke="#7a9895" stroke-width="1.5"/><path d="M14 133L213 79 M121 11L185 173" stroke="#7a9895" stroke-dasharray="4 3"/>
+<path d="M133.25 99L121 11M133.25 99L14 133M133.25 99L185 173M133.25 99L213 79" stroke="#006b67" stroke-width="2.8"/>
+<g fill="#006b67"><circle cx="121" cy="11" r="6"/><circle cx="14" cy="133" r="6"/><circle cx="185" cy="173" r="6"/><circle cx="213" cy="79" r="6"/></g><circle cx="133.25" cy="99" r="8" fill="#bc4b29" stroke="#fff" stroke-width="2"/></svg></div>
+<div class="figure"><div class="spread"><div><div class="kicker">Conditional model · no observational points</div><h2>Same minimum, different shapes</h2></div><div class="key"><span><i></i>Free scalar</span><span><i class="alt"></i>Nonlinear scalar</span></div></div>
+<div class="chartrow"><svg viewBox="0 0 650 317" id="plot" role="img" aria-label="Two rescaled energy curves. Both attain one at the same expansion factor."></svg>
+<div class="controls"><label for="q">Load at the minimum, |q<sub>★</sub>|</label>
+<div><input type="range" min=".1" max="3" step=".05" value="1" id="q"><output id="qval" for="q">1.00</output></div>
+<div>Curvature of the energy graph at its minimum</div>
+<div>Free <output class="big">4.00</output></div>
+<div>Nonlinear <output class="big red" for="q" id="width">2.00</output></div>
+<div>Nonlinear transverse speed in weak signal units <output for="q" id="speed">0.707</output></div>
+<button id="reset" type="button">Reset load</button></div></div>
+<p class="note">The vertical scale is the energy density of the four fields multiplied by the fourth power of the expansion factor and divided by its minimum. The horizontal spacing is logarithmic. At the minimum, the displayed curvature is four times the squared transverse wavefront speed in one mark. The free speed is one. <a href="Expansion.md">Read the equations</a></p></div>
+<div class="double">
+<section><div class="kicker">01 &nbsp; / &nbsp; From instruments to geometry</div><h2>What fixes the law?</h2>
+<p>Six weak signals define a spatial ruler. With the stated canonical assumptions, keeping a clock running on specially prepared data restricts gravity to Einstein’s form, up to changes of variables and free constants.</p>
+<p><a href="Ruler.md">The ruler</a> · <a href="Curvature.md">Gravity</a> · <a href="Four.md">Four identical fields</a> · <a href="Direction.md">Two directions</a> · <a href="Circuit.md">The closed circuit</a></p></section>
+<section><div class="kicker">02 &nbsp; / &nbsp; Comparison with the sky</div><h2>What do the data allow?</h2>
+<p>Six radial DESI measurements give a conditional upper limit of 0.0001034 for the dimensionless product of the clock and spatial loads. There is no positive lower limit here. The data allow an arbitrarily weak contribution.</p>
+<p><a href="Distances.md">Assumptions and distance fits</a> · <a href="expansion.txt">Numerical results</a></p></section></div>
+<footer><div class="spread"><span>Local ongoing research · 21 December 2026</span><nav><a href="Regularity.md">The ten-bit model</a><a href="Context.md">Prior work and open questions</a></nav></div></footer>
+</main><script>
+const $=id=>document.getElementById(id), slider=$('q');
+function draw(){
+  const q=Number(slider.value);
+  $('speed').textContent=(1/Math.sqrt(1+q*q)).toFixed(3);$('qval').textContent=q.toFixed(2);$('width').textContent=(4/(1+q*q)).toFixed(2);
+  const X=u=>62+556*(u+.8)/1.6,Y=l=>257-(l-1)*132;
+  const label=(x,y,s,anchor='middle')=>'<text x="'+x+'" y="'+y+'" font-size="15" text-anchor="'+anchor+'" fill="#47616b">'+s+'</text>';
+  let h=label(62,20,'Rescaled energy relative to minimum','start');
+  for(const l of [1,1.5,2,2.5]){
+    h+='<path d="M62 '+Y(l)+'H618" stroke="#d6dfdc"/>'+label(49,Y(l)+5,l.toFixed(1),'end');
+  }
+  for(const r of [.5,.75,1,1.5,2]){
+    const px=X(Math.log(r));
+    h+='<path d="M'+px+' 36V257" stroke="'+(r===1?'#839391':'#e1e8e5')+'" stroke-dasharray="4 5"/>'+label(px,280,r.toFixed(2));
+  }
+  h+=label(340,309,'Expansion factor relative to the minimum');
+  for(const nl of [false,true]){
+    let path='';
+    for(let i=0;i<=320;i++){
+      const u=(i-160)/200,r=Math.exp(u),w=q*q/r**6,v=q*q/r**2;
+      const l=nl ? r**4*(Math.sqrt((1+w)*(1+v))-1)/(q*q) : Math.cosh(2*u);
+      path+=(i?'L':'M')+X(u).toFixed(3)+' '+Y(l).toFixed(3);
+    }
+    h+='<path d="'+path+'" fill="none" stroke-width="3.4" stroke="'+(nl?'#bc4b29':'#006b67')+'" '+(nl?'stroke-dasharray="9 6"':'')+'/>';
+  }
+  $('plot').innerHTML=h+'<circle cx="340" cy="257" r="6" fill="#142e3b" stroke="white" stroke-width="2"/>';
+}
+slider.addEventListener('input',draw);$('reset').onclick=()=>{slider.value='1';draw()};draw();
+</script></body></html>

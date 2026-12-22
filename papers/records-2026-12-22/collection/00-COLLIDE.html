@@ -1,0 +1,142 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Bounded Observer · What can one bit tell us?</title>
+<style>
+:root{--bg:#f7f5ef;--ink:#163d37;--dim:#47655d;--edge:#c4d1c9;--a:#ae491e;--b:#006853;--mint:#beedcf}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.53 system-ui,sans-serif}
+main{width:min(1080px,92%);margin:auto;padding:22px 0 44px}a{color:var(--b);text-underline-offset:4px}
+header,nav,.buttons,.line,.summary{display:flex;gap:14px;flex-wrap:wrap;align-items:center}header{justify-content:space-between;border-bottom:1px solid var(--edge);padding-bottom:14px}
+nav{font-size:.91rem;gap:18px}.cap,header b,.key{font-size:.73rem;text-transform:uppercase;letter-spacing:.15em;font-weight:750}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:Georgia,serif;letter-spacing:-.035em;font-weight:400;line-height:1.09}
+h1{font-size:clamp(2.45rem,5.4vw,4.6rem);margin:14px 0}h2{font-size:2rem}h3{font-size:1.48rem}p{max-width:78ch}
+.intro{padding:27px 0}.intro p{font-size:1.07rem;max-width:76ch}.cap{color:var(--a)}
+.lab{background:#fffdf8;border:1px solid var(--edge);border-radius:16px;overflow:hidden}
+.buttons{padding:13px;gap:7px;background:#e8eee8}
+button{font:600 .91rem system-ui,sans-serif;cursor:pointer;border:1px solid transparent;padding:10px 14px;border-radius:20px;color:var(--ink);background:#fffdf8}
+button:hover{border-color:var(--b)}button[aria-pressed=true]{color:white;background:var(--ink)}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #de8525;outline-offset:2px}
+.labgrid{display:grid;grid-template-columns:1fr 1.18fr;align-items:stretch}
+#diagram{background:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#e6f9ec;min-height:285px;padding:8px 18px 18px}
+svg{width:100%;max-width:404px;height:auto;display:block}#caption{font-size:.92rem;color:var(--mint);text-align:center}svg text{font-family:system-ui,sans-serif;font-size:15px;fill:#ebfaf1}
+.results{padding:24px;display:grid;align-content:center;gap:15px}.line{justify-content:space-between;gap:8px}
+.num{font:600 1.55rem/1.2 ui-monospace,monospace;letter-spacing:-.04em}.key{color:var(--dim)}
+.track{background:#ecece4;height:12px;border-radius:8px;margin-top:6px;overflow:hidden;position:relative}
+.bar{position:absolute;height:100%;border-radius:8px}#r2,.two{color:var(--a)}#r3,.three{color:var(--b)}
+#b2{background:var(--a)}#b3{background:var(--b)}.signed .track:after{content:"";height:100%;position:absolute;width:1px;left:50%;background:var(--ink)}#note{min-height:3em}
+.summary{padding:14px 20px;border-top:1px solid var(--edge);gap:8px 15px;font-size:.9rem;color:var(--dim)}
+.counter{display:grid;grid-template-columns:1.16fr 1fr;gap:26px;padding:26px 0;border-bottom:1px solid var(--edge);align-items:center}.counter p{margin-top:10px}
+.cost{background:#e3eee6;border-radius:14px;padding:18px;font-size:.94rem}input{width:100%;accent-color:var(--b);margin:15px 0}
+#bits{font-size:1.02rem}.docs{padding-top:26px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 25px;margin-top:20px}
+article{border-top:1px solid var(--edge);padding:16px 0}article p{color:var(--dim);margin:9px 0;font-size:.96rem}article a{font-size:.92rem}
+footer{margin-top:12px;padding-top:19px;border-top:1px solid var(--edge);font-size:.94rem}
+@media(max-width:785px){.labgrid,.counter{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}#diagram{min-height:0}svg{max-width:335px}nav{gap:12px}.buttons{gap:5px}button{font-size:.83rem;padding:10px 11px}.results{padding:18px}.intro{padding:19px 0}}
+@media(max-width:560px){.cards{grid-template-columns:1fr}header{gap:9px}h2{font-size:1.7rem}.intro p{font-size:1rem}.counter{gap:16px}.num{font-size:1.26rem}}
+#diagram{padding:14px 18px 18px;gap:6px}svg{max-width:560px}svg text{font-size:14px}.labgrid{grid-template-columns:1.17fr 1fr}#caption{line-height:1.42;font-size:.91rem}#b4{background:#5c5687}.four,#r4{color:#5c5687}.shade{background:#e8eee8;padding:15px}.buttons{padding:0}.buttons+p{margin-top:10px;font-size:.92rem}.results{padding:19px 24px;gap:14px}.results .key{letter-spacing:.1em}.meter small{font-size:.91rem}.mark{width:11px;height:11px;display:inline-block;border-radius:50%;background:currentColor;margin-right:6px}#cue{font-size:.96rem;min-height:3.1em}.results input{margin:9px 0 0}
+.legend{display:flex;gap:15px;flex-wrap:wrap;font-size:.92rem;font-weight:660}.legend i{font-style:normal}.summary{font-size:.95rem}
+#compare{background:#fffdf8;padding:13px;margin-top:14px;border:1px solid var(--edge);border-radius:12px}
+.plotTitle{margin-top:4px;color:var(--mint);letter-spacing:.12em;font-weight:700;font-size:.72rem}
+output{font-variant-numeric:tabular-nums}
+@media(max-width:785px){.labgrid{grid-template-columns:1fr}.results{padding:16px 19px}.shade{padding:13px}#diagram{padding:10px}#cue{min-height:0}svg{max-width:460px}nav{gap:10px;font-size:.86rem}.legend{gap:10px}}
+@media(max-width:480px){.legend{font-size:.83rem}header b{font-size:.69rem}svg text{font-size:17px}}
+.results button{border:1px solid var(--edge);background:#f1f5ee}.results button:hover{border-color:var(--b)}.meter:last-child{margin-bottom:0!important}.choose{display:flex;gap:25px;margin:14px 0;flex-wrap:wrap}.choose label{font-weight:600}.choose select{font:inherit;border:1px solid var(--edge);background:white;color:var(--ink);padding:.34em .5em;border-radius:6px}#prob{margin:10px 0}#prob .line{padding:6px 0;border-bottom:1px solid #bed1c4}#prob b{font-variant-numeric:tabular-nums}#counts{font-weight:700}
+.lab .shade{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.switch button[aria-pressed=true]{background:var(--a)}
+#diagram{padding:17px 12px;gap:10px} .legend{font-size:.85rem} #title{font-size:1.5rem;letter-spacing:-.02em;font-weight:500;font-family:Georgia,serif} 
+.buttons .shortcut{font-size:.84rem;padding:8px 10px} .results .buttons{background:transparent} .data{font-variant-numeric:tabular-nums}
+#reading{min-height:4.5em;font-size:.95rem} .results{gap:12px}.results label{font-weight:680}.stat{border-top:1px solid var(--edge);padding:7px 0 0}.results .line{gap:3px}
+.key{letter-spacing:.07em} .cost p{margin:6px 0}.counter{align-items:start}.results button:active{background:var(--mint)}
+@media(max-width:480px){#diagram{padding:14px 6px}.legend{font-size:.75rem}#reading{min-height:0}button{padding:9px}.stat .num{font-size:1.15rem}.buttons .shortcut{font-size:.8rem}}
+
+.panel{padding:23px}.labgrid{grid-template-columns:1.03fr 1fr} .panel p{margin-top:10px}
+#bars{background:var(--ink);color:#f0fcf5;align-content:center}#bars .track{background:#45625a;margin-top:10px}#bars .num{color:#f8ffd6}#bars .key{color:#c0eac8}
+.barsRow{margin-top:20px}.bar{left:0;top:0}#bars .bar{background:#a4e5b8}#bars #bB{background:#ffbe81}
+.tight{font-size:.92rem}#bars p{color:#daeddf}.results .buttons{background:#fffdf8}
+#gap{font-size:1.32rem;font-family:Georgia,serif;margin-top:20px;color:#fff} .results h3{font-size:1.65rem}
+#det br{display:none}.counter .lab{padding:17px}.legend{justify-content:center} .counter .cap{margin-bottom:6px}
+#race{color:var(--ink);font-weight:600} #rad{width:100%;height:auto}
+#diagram{padding:15px}.block{margin-top:29px}#diagram .line{width:93%;font-variant-numeric:tabular-nums}
+#diagram svg text{font-size:16px}#diagram .legend{font-size:.87rem}#ratio,#error{font-size:1rem;font-weight:600}
+@media(max-width:785px){.labgrid{grid-template-columns:1fr}.panel{padding:18px}#diagram svg text{font-size:17px}}
+</style></head><body><main>
+<header><b>The Bounded Observer &nbsp; / &nbsp; Research edition</b><nav><a href="Inside-Collisions/README.md">Guide</a><a href="Inside-Collisions/SharedLaw.lean">Lean proof</a><a href="Inside-Collisions/Checks.md">Checks</a><a href="00-COMPARE.html">Previous edition</a></nav></header>
+<section class="intro"><div class="cap">The search for a physical rule &nbsp; · &nbsp; 22 December 2026</div>
+<h1>What can one bit tell us?</h1>
+<p>Two rules preserve exactly the same equilibrium. Give them the same supply of pairs. Watch just the first bit of a prepared target. When it changes, ask how often the two target bits started different.</p></section>
+<section class="lab" aria-label="Distinguishing the rules">
+<div class="shade"><div class="buttons" aria-label="Source sizes" role="group"><button data-n="2">2 vs 3</button><button data-n="3">3 vs 4</button><button data-n="4">4 vs 5</button><button data-n="10">10 vs 11</button></div>
+<div class="line"><b id="bath"></b></div></div>
+<div class="labgrid">
+<div id="bars" class="panel">
+<div class="key">Share of changes from different starting bits</div>
+<div class="barsRow"><div class="line"><b>Rule A · equal refresh rates</b><output class="num">50%</output></div><div class="track"><div class="bar" style="width:50%"></div></div></div>
+<div class="barsRow"><div class="line"><b>Rule B · matching pairs</b><output id="odd" class="num"></output></div><div class="track"><div id="bB" class="bar"></div></div></div>
+<div id="gap" aria-live="polite"></div><p class="tight">Both bars run from 0 to 100%. Only the first and last readings are compared. Two intervening flips cancel.</p>
+</div>
+<div class="results"><h3>Let time pass unseen</h3><p>Start each trial with two independent fair bits. Allow a fixed number of hidden contacts on that pair before you read one bit again.</p>
+<div><div class="line"><label for="touch">Contacts per trial</label><output class="num" id="ticks"></output></div><input id="touch" type="range" min="1" max="100" value="1"></div>
+<div class="buttons"><button class="shortcut" data-count="1">One</button><button class="shortcut" data-count="8">Eight</button><button class="shortcut" data-count="40">Forty</button><button class="shortcut" data-count="100">One hundred</button></div>
+<div id="race"></div><div class="tight" id="error"></div></div>
+</div><div class="summary">The eight-change test calls A if at least two changes began with different bits. Missing a contact equally often in both preparations cancels from the one-contact comparison. Repeated hidden contacts can erase the signal. <a href="Inside-Collisions/Discriminate.md">Read the test protocol</a></div></section>
+<section class="counter"><div><div class="cap">The missing information</div><h2>Which facts have to travel together?</h2>
+<p>Rule A lets you forecast the next average on a line from the averages at three neighbouring sites. Rule B also needs their joint sign. At a three-way junction even a full conditional redraw can depend on that extra information.</p>
+<p><a href="Inside-Collisions/Selection.md">Why a branch changes the answer</a></p></div>
+<div class="cost"><div class="key">Compare two three-way junctions</div><p>All one-site and two-site readings agree. One preparation has a positive product of its three neighbours and the other has a negative product.</p>
+<div class="line" style="margin-top:14px">Next central average <output id="star" class="num"></output></div>
+<p class="tight">Equal interactions, zero field, one complete redraw. The source sizes above set the strength.</p></div></section>
+<section class="intro"><div class="cap">Two experiments with one response matrix</div><h2>From relaxing signs to a moving wave</h2>
+<p style="margin-top:9px">Compare the slowest mode with another mode of a twelve-bit chain. Without a hidden energy offset, the squared frequency ratio in a coherent detector equals the rate ratio in the random process. Change the offset to break the match.</p></section>
+<section class="lab"><div class="labgrid">
+<div id="diagram"><div class="plotTitle">DECAY RATE AND SQUARED FLAG FREQUENCY</div>
+<svg id="rad" viewBox="0 0 500 250" role="img" aria-label="Classical loss and coherent squared frequency at eleven modes"></svg>
+<div class="legend"><span style="color:#ade8c5">━ &nbsp;Decay</span><span style="color:#ffbf84">● &nbsp;Frequency squared</span></div>
+<div class="tight" id="caption"></div></div>
+<div class="results">
+<div><div class="line"><label for="mode">Comparison mode</label><output id="modeN" class="num"></output></div><input id="mode" type="range" min="2" max="11" value="2"></div>
+<div><div class="line"><label for="offset">Energy offset / coupling</label><output id="detN" class="num"></output></div><input id="offset" type="range" min="0" max="150" value="0"></div>
+<div class="line stat">Decay rate ratio <output id="dec" class="num"></output></div><div class="line stat">Squared frequency ratio <output id="wav" class="num two"></output></div>
+<p id="ratio" aria-live="polite"></p><div class="buttons"><button class="shortcut" id="match">No offset</button><button class="shortcut" id="break">Add offset</button></div>
+</div></div>
+<div class="summary">Rates use one Poisson opportunity per edge per unit time. Frequencies use the source gain as the unit. Both ratios compare mode 1 to the selected mode. <a href="Inside-Collisions/Waves.md">What is assumed and how to test the reversal</a></div></section>
+<section class="docs"><h2>Follow the proof</h2><div class="cards">
+<article><div class="cap">01 &nbsp; Select</div><h3>Predict with less memory</h3><p>Which update rules preserve local predictions under every preparation? The answer depends on the graph of interactions.</p><a href="Inside-Collisions/Selection.md">Derivation</a> · <a href="Inside-Collisions/Junction.lean">Junction proof</a></article>
+<article><div class="cap">02 &nbsp; Build</div><h3>Use a clock inside the device</h3><p>Two fixed Hamiltonians can run a finite sequence of collisions without external switching. Each has a cost.</p><a href="Inside-Collisions/Clock.md">Clock and controls</a></article>
+<article><div class="cap">03 &nbsp; Count</div><h3>Can we reuse the supply?</h3><p>A recycled supply can pass every single snapshot and every one-step comparison and still fail on the third reading.</p><a href="Inside-Collisions/Resources.md">Storage and entropy</a></article></div></section>
+<footer>Daniel John Murray · Mathematical research in progress. These are calculations in specified models. No new experimental data were collected. <a href="00-EXPLORE.html">Earlier programme map</a></footer>
+</main><script>
+'use strict';
+const $=id=>document.getElementById(id),sizes=[...document.querySelectorAll('[data-n]')],pct=x=>(100*x).toFixed(3)+'%';
+let n=3;
+function read(){
+ const v=2*n*(n+1)/(2*n*(n+1)+1),s=(1+v*v)/2,r=1-s,L=+$('touch').value;
+ const x=1-s**L,y=1-r**L,odd=x/(x+y);
+ sizes.forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.n===n)));
+ $('bath').textContent='Single supply bit · '+pct((1-v)/2)+' chance of 1';
+ $('odd').value=pct(odd);$('bB').style.width=100*odd+'%';$('ticks').value=L;
+ $('gap').textContent=(100*(.5-odd)).toFixed(3)+' percentage points apart';
+ const err=1-(1-odd)**8-8*odd*(1-odd)**7;
+ $('race').textContent='Eight changes · error if A is true '+pct(9/256);
+ $('error').textContent='Error if B is true '+pct(err);
+ const mu=2*v**3/(1+3*v*v);
+ $('star').value='−'+mu.toFixed(4)+' / +'+mu.toFixed(4);
+ const mode=+$('mode').value,det=+$('offset').value/100,z=det*det/4;
+ const lambda=j=>s-v*Math.cos(j*Math.PI/12);
+ const first=lambda(1),next=lambda(mode);
+ $('modeN').value=mode;$('detN').value=det.toFixed(2);
+ $('dec').value=(first/next).toFixed(5);$('wav').value=((first+z)/(next+z)).toFixed(5);
+ $('ratio').textContent=det===0?'The two readings coincide at every mode.':'The initial response is unchanged. The later timing separates the two models.';
+ $('caption').textContent='Peak flag probability for the first mode · '+pct(first/(first+z));
+ let grid='',path='',points='';
+ const X=j=>50+41.5*(j-1),Y=y=>202-69*y;
+ for(let i=0;i<=5;i++)grid+='<path stroke="#51766d" d="M40 '+Y(i/2)+'H480"/><text x="34" y="'+(Y(i/2)+5)+'" text-anchor="end">'+(i/2).toFixed(1)+'</text>';
+ for(let j=1;j<=11;j++){
+  const x=X(j),y=lambda(j);
+  if(j===1||j===mode)grid+='<rect fill="#bafadc" opacity=".15" x="'+(x-12)+'" y="16" width="24" height="187"/>';
+  path+=(j===1?'M':'L')+x+' '+Y(y)+' ';
+  points+='<circle cx="'+x+'" cy="'+Y(y+z)+'" r="4.7" fill="#ffbf84"/><text x="'+x+'" y="226" text-anchor="middle">'+j+'</text>';
+ }
+ $('rad').innerHTML=grid+'<path stroke="#ade8c5" stroke-width="3.5" d="'+path+'" fill="none"/>'+points+'<text x="258" y="247" text-anchor="middle">Mode</text>';
+}
+sizes.forEach(b=>b.onclick=()=>{n=+b.dataset.n;read()});
+for(const b of document.querySelectorAll('[data-count]'))b.onclick=()=>{$('touch').value=b.dataset.count;read()};
+for(const id of ['touch','mode','offset'])$(id).oninput=read;
+$('match').onclick=()=>{$('offset').value=0;read()};$('break').onclick=()=>{$('offset').value=60;read()};
+read();
+</script></body></html>

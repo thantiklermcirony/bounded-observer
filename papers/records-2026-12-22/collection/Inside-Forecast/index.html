@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The hand and the hill · Bounded Observer</title>
+<style>
+*{box-sizing:border-box}body{font:17px/1.52 system-ui,sans-serif;background:#f9f7f0;color:#132e37;margin:0}main{width:min(900px,92%);margin:32px auto}header,nav,.controls,.call{display:flex;flex-wrap:wrap;gap:9px 18px;align-items:center}header{justify-content:space-between;border-bottom:1px solid #abb5ad;padding-bottom:14px}header,h2,label,small{font:650 13px/1.5 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.065em}h1{font:normal clamp(39px,5vw,58px)/1.04 Georgia,serif;letter-spacing:-.035em;max-width:770px;margin:30px 0 16px}a{color:#136360;text-underline-offset:4px}p{margin:9px 0 17px}h2{margin:25px 0 4px}label{display:block}select{display:block;margin-top:5px;padding:10px;font:16px system-ui;border:1px solid #828e8a;background:white;color:#14333c;border-radius:6px;width:100%}.controls label:first-child{flex:2;min-width:min(100%,300px)}.controls label:last-child{flex:3;min-width:min(100%,300px)}section{margin:20px 0;background:#13343e;color:#fff;border-radius:15px;padding:clamp(16px,3vw,27px)}.rows{display:grid;grid-template-columns:1fr 1fr;gap:10px 25px}.rows b{font:normal clamp(23px,3.8vw,35px) Georgia,serif;display:block;margin:3px 0}.rows div:first-child b{color:#fac983}.rows div:nth-child(2) b{color:#90e6d8}.call{border-top:1px solid #47707a;padding-top:15px}.call strong{font-size:20px}.call span{padding:4px 10px;background:#a5e0cd;color:#142731;font-size:15px;border-radius:4px;font-weight:660}.call .miss{background:#ffbbaa}#story{margin:12px 0 3px}svg{width:100%;display:block;max-width:730px;margin:3px auto 10px}.note{font-size:15px;color:#475861}nav{border-top:1px solid #b2bbb9;padding:17px 0}button{color:#155b56;background:#eff1e6;font:bold 15px system-ui;border:1px solid #95aaa3;border-radius:8px;padding:10px;cursor:pointer}button:hover{background:#deeadf}@media(max-width:620px){.rows{grid-template-columns:1fr}.rows b{font-size:27px}body{font-size:16px}main{margin-top:20px}header{font-size:12px}.controls{gap:12px}}
+</style>
+<main><header><span>Daniel John Murray · Bounded Observer</span><span>Physical model · 22 December 2026</span></header>
+<h1>What happens when a forecast goes wrong?</h1>
+<p>Imagine a hand moving towards a rise. Expansion slows it. A steady source of energy in the device drives it forward. Its speed on arrival predicts how long the next doubling in cosmic scale will take.</p>
+<p><b>Will it take more than 0.28 time units?</b> If the hand has enough energy to cross, the device answers yes. Both the forecast and its consequence are physical parts of this model.</p>
+<div class="controls"><label>Initial conditions<select id="start"><option value="1000">Earlier start · Y = 1,000</option><option value="100" selected>Later start · Y = 100</option><option value="1000000">Full interval · Y = 1,000,000</option></select></label><label>Reverse the reading<select id="damage"></select></label></div>
+<section aria-live="polite"><div class="rows"><div><small>Hand speed at the decision</small><b id="speed"></b></div><div><small>Actual time to double</small><b id="truth"></b></div></div>
+<svg viewBox="0 0 640 120" role="img" aria-label="Schematic step and direction of motion">
+<path d="M24 87 H301 C340 87 300 44 341 44 H616" stroke="#c3d3d3" stroke-width="3" fill="none"/>
+<path id="route" fill="none" stroke="#fac983" stroke-width="4" stroke-dasharray="7 6"/>
+<circle id="ball" r="10" fill="#fac983"/><g font-family="system-ui" font-size="19" fill="#deecec"><text x="24" y="113">Below</text><text x="615" y="72" text-anchor="end">Across</text><text id="direction" x="24" y="29"></text></g></svg>
+<div class="call"><strong id="decision"></strong><span id="score"></span></div><p id="story"></p></section>
+<button id="switch">Reverse at the decision</button>
+<p class="note">The picture shows the outcome schematically. The ranges enclose solutions of the equations. Time is measured in light travel times across a fixed ruler of 147.76460497 megaparsecs. These are model results.</p>
+<h2>What the comparison controls</h2>
+<p>With the later start, reverse the reading at the instant the hand reaches the rise. The meter has exactly the same energy, at the same place, with the same initial gravity. Only the direction changes. The correct answer remains yes.</p>
+<p>With the earlier start, move the reversal earlier or later. Notice that an error can also delay arrival. Always compare with the time remaining at the actual decision.</p>
+<nav><a href="README.md">What this establishes</a><a href="Forecast.md">Read the argument</a><a href="Carrier.md">The physical law</a><a href="Checks.md">Reproduce</a></nav>
+</main>
+<script>
+const trials=[[1000000, "No reversal", 0.270038568, 0.272644176, 0.269986664, 0.272609111], [1000, "No reversal", 0.271120735, 0.271536171, 0.271072101, 0.271497512], [1000, "After 2 doublings", 0.272814733, 0.273233218, 0.27287145, 0.273299679], [1000, "After 3 doublings", 0.281627387, 0.28221559, 0.284065144, 0.284655721], [1000, "After 4.5 doublings", 0.265070313, 0.26631642, 0.40330634, 0.404144249], [100, "No reversal", 0.286960298, 0.287414378, 0.290099553, 0.290554762], [100, "At the decision", -0.287414378, -0.286960298, 0.290099553, 0.290554762]];
+const notes=[
+'The baseline also works in the much longer history used in the previous study.',
+'The hand lacks the energy to get across. The actual interval is shorter than the deadline.',
+'Expansion and the drive have brought the reading back into range before the decision.',
+'The delay matters. The hand arrives later and the correct answer has changed from no to yes.',
+'The hand recovers its direction but arrives with too little speed. There is more time than it predicts.',
+'The hand gets across the rise. Try reversing the reading at that same moment.',
+'The hand moves away and loses too much energy to return across the rise. The actual interval still exceeds 0.28.'
+];
+const id=x=>document.getElementById(x);
+function render(){
+ const i=Number(id('damage').value),t=trials[i],pass=[3,5].includes(i),reverse=i===6,ok=![4,6].includes(i);
+ const fmt=(a,b)=>((Math.floor(a*10000)/10000).toFixed(4)+' to '+(Math.ceil(b*10000)/10000).toFixed(4)).replaceAll('-','−');
+ id('speed').textContent=fmt(t[2],t[3]);id('truth').textContent=fmt(t[4],t[5]);
+ id('decision').textContent=pass?'Crosses · Yes':'Stays below · No';
+ id('score').textContent=ok?'Correct':'Incorrect';id('score').className=ok?'':'miss';
+ id('story').textContent=notes[i];id('direction').textContent=reverse?'← Reversed at the rise':pass?'Forward and across →':'Forward, then stopped';
+ id('route').setAttribute('d',pass?'M34 72 H296 C320 72 294 29 342 29 H551':reverse?'M290 72 H92':'M34 72 H286');
+ id('ball').setAttribute('cx',pass?551:reverse?92:286);id('ball').setAttribute('cy',pass?29:72);
+ id('switch').textContent=reverse?'Restore the reading':'Reverse at the decision';
+}
+function list(){
+ const entries=trials.map((t,i)=>[t,i]).filter(([t])=>t[0]===Number(id('start').value));
+ id('damage').replaceChildren(...entries.map(([t,i])=>new Option(t[1],i)));render()
+}
+id('start').onchange=list;id('damage').onchange=render;id('switch').onclick=()=>{let reset=id('damage').value==='6';id('start').value='100';list();id('damage').value=reset?'5':'6';render()};list()
+</script></html>

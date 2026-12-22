@@ -1,0 +1,188 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Bounded Observer · When can a bit get through?</title>
+<style>
+:root{--bg:#f7f5ef;--ink:#163d37;--dim:#47655d;--edge:#c4d1c9;--a:#ae491e;--b:#006853;--mint:#beedcf}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.53 system-ui,sans-serif}
+main{width:min(1080px,92%);margin:auto;padding:22px 0 44px}a{color:var(--b);text-underline-offset:4px}
+header,nav,.buttons,.line,.summary{display:flex;gap:14px;flex-wrap:wrap;align-items:center}header{justify-content:space-between;border-bottom:1px solid var(--edge);padding-bottom:14px}
+nav{font-size:.91rem;gap:18px}.cap,header b,.key{font-size:.73rem;text-transform:uppercase;letter-spacing:.15em;font-weight:750}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:Georgia,serif;letter-spacing:-.035em;font-weight:400;line-height:1.09}
+h1{font-size:clamp(2.45rem,5.4vw,4.6rem);margin:14px 0}h2{font-size:2rem}h3{font-size:1.48rem}p{max-width:78ch}
+.intro{padding:27px 0}.intro p{font-size:1.07rem;max-width:76ch}.cap{color:var(--a)}
+.lab{background:#fffdf8;border:1px solid var(--edge);border-radius:16px;overflow:hidden}
+.buttons{padding:13px;gap:7px;background:#e8eee8}
+button{font:600 .91rem system-ui,sans-serif;cursor:pointer;border:1px solid transparent;padding:10px 14px;border-radius:20px;color:var(--ink);background:#fffdf8}
+button:hover{border-color:var(--b)}button[aria-pressed=true]{color:white;background:var(--ink)}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #de8525;outline-offset:2px}
+.labgrid{display:grid;grid-template-columns:1fr 1.18fr;align-items:stretch}
+#diagram{background:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#e6f9ec;min-height:285px;padding:8px 18px 18px}
+svg{width:100%;max-width:404px;height:auto;display:block}#caption{font-size:.92rem;color:var(--mint);text-align:center}svg text{font-family:system-ui,sans-serif;font-size:15px;fill:#ebfaf1}
+.results{padding:24px;display:grid;align-content:center;gap:15px}.line{justify-content:space-between;gap:8px}
+.num{font:600 1.55rem/1.2 ui-monospace,monospace;letter-spacing:-.04em}.key{color:var(--dim)}
+.track{background:#ecece4;height:12px;border-radius:8px;margin-top:6px;overflow:hidden;position:relative}
+.bar{position:absolute;height:100%;border-radius:8px}#r2,.two{color:var(--a)}#r3,.three{color:var(--b)}
+#b2{background:var(--a)}#b3{background:var(--b)}.signed .track:after{content:"";height:100%;position:absolute;width:1px;left:50%;background:var(--ink)}#note{min-height:3em}
+.summary{padding:14px 20px;border-top:1px solid var(--edge);gap:8px 15px;font-size:.9rem;color:var(--dim)}
+.counter{display:grid;grid-template-columns:1.16fr 1fr;gap:26px;padding:26px 0;border-bottom:1px solid var(--edge);align-items:center}.counter p{margin-top:10px}
+.cost{background:#e3eee6;border-radius:14px;padding:18px;font-size:.94rem}input{width:100%;accent-color:var(--b);margin:15px 0}
+#bits{font-size:1.02rem}.docs{padding-top:26px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 25px;margin-top:20px}
+article{border-top:1px solid var(--edge);padding:16px 0}article p{color:var(--dim);margin:9px 0;font-size:.96rem}article a{font-size:.92rem}
+footer{margin-top:12px;padding-top:19px;border-top:1px solid var(--edge);font-size:.94rem}
+@media(max-width:785px){.labgrid,.counter{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}#diagram{min-height:0}svg{max-width:335px}nav{gap:12px}.buttons{gap:5px}button{font-size:.83rem;padding:10px 11px}.results{padding:18px}.intro{padding:19px 0}}
+@media(max-width:560px){.cards{grid-template-columns:1fr}header{gap:9px}h2{font-size:1.7rem}.intro p{font-size:1rem}.counter{gap:16px}.num{font-size:1.26rem}}
+
+#diagram{gap:9px;padding:18px}#diagram svg{max-width:455px}#picture text{font-weight:650;font-size:16px}
+#ticks{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+#ticks span{display:grid;text-align:center;font:600 .99rem ui-monospace,monospace;background:#edf0e9;padding:10px 3px;border-radius:6px;gap:5px}
+#ticks small{font-size:.73rem;font-weight:500}#ticks span.hot{background:var(--mint)}#ticks span.first{background:var(--a);color:white}
+#ticks span.later{background:#dcece1}.readout{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.readout output{display:block;margin-top:.3em}.readout small{color:var(--dim)}.controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-left:auto}
+select{font:600 .99rem system-ui;background:#fffdf8;padding:6px;color:var(--ink);border:1px solid var(--edge);border-radius:7px}
+#why{min-height:3.2em}.panel{border:1px solid var(--edge);background:#fffdfa;border-radius:14px;padding:19px}
+#val,#gain{color:var(--a)}.legend{font-size:.9rem;color:var(--dim)}.key{letter-spacing:.11em}
+#verdict{border-top:1px solid var(--edge);padding-top:12px}.reading{background:var(--ink);color:#edfff5;padding:13px 17px;border-radius:11px;margin-top:15px}
+#obs .buttons{padding:8px}.obj{font-variant-numeric:tabular-nums}.buttons label{font-size:.9rem}.panel .line{margin-top:12px}
+@media(max-width:785px){.controls{margin-left:0}#diagram svg{max-width:350px}.readout .num{font-size:1.25rem}#diagram{padding:14px}.counter{gap:14px}.results{gap:13px}.buttons{padding:12px}.buttons button{padding:9px 10px}}
+
+#diagram{align-items:stretch;gap:16px}#diagram svg{max-width:100%}#caption{text-align:left}
+#diagram .key{color:#beedcf}#diagram .num{color:#fff4de}
+#plot{max-width:100%;margin-top:10px}#plot text{font:13px system-ui;fill:var(--dim)}
+#score{font-size:2.1rem}#extra{font-size:.9rem}#tick{color:var(--a)}#reason{min-height:3.1em}
+input{cursor:pointer}#time{margin-bottom:6px}.buttons a{font-size:.94rem}.summary{background:#fefdf8}
+.twist{font:italic 1.12em Georgia,serif}.cost button{padding:7px 10px;font-size:.85rem}
+#samples{display:flex;gap:6px;flex-wrap:wrap}button:focus-visible,select:focus-visible{outline:3px solid #dd7621}
+#mode{font-size:.9rem}.cost{display:grid;gap:9px}article a{display:inline-block}#score,#current{font-variant-numeric:tabular-nums}#shade{font-size:.9rem}
+@media(max-width:560px){#score{font-size:1.85rem}#plot text{font-size:16px}.panel{padding:13px}.controls{gap:8px}.counter{padding:23px 0}#diagram{padding:16px}.cap{font-size:.7rem}}
+</style></head>
+<body><main>
+<header><b>Daniel John Murray &nbsp; / &nbsp; The Bounded Observer</b>
+<nav><a href="Inside-Reuse/README.md">Start here</a><a href="Inside-Reuse/EveryPulse.lean#L90">Lean proof</a><a href="Inside-Reuse/Checks.md">Reproduce</a></nav></header>
+<section class="intro">
+<div class="cap">Two laboratories &nbsp; / &nbsp; Mathematical experiment</div>
+<h1>When can a bit get through?</h1>
+<p>Alice chooses a secret bit. Bob reads just his end of a line. Two machines agree on the first return of every clean input. Change one sign in the middle and run each machine twice. Can Bob tell what Alice chose?</p>
+</section>
+<section class="lab">
+<div class="buttons">
+<button id="together" aria-pressed="true">Joint rule</button>
+<button id="separate" aria-pressed="false">Independent</button>
+<div class="controls">
+<label>Sizes <select id="sizes"><option>3 ∶ 4</option><option>1 ∶ 2</option><option>1 ∶ 4</option><option>1 ∶ 12</option></select></label>
+<label>Links <select id="range"><option>3</option><option selected>7</option><option>11</option><option>15</option><option>31</option></select></label>
+</div></div>
+<div class="labgrid">
+<div id="diagram">
+<div class="line"><span class="key">One pulse</span><output class="num" id="layers"></output></div>
+<svg id="picture" role="img" aria-label="Route over the line" viewBox="0 0 440 162"></svg>
+<div id="caption"></div>
+</div>
+<div class="results" aria-live="polite">
+<div class="line"><span class="key">Bob guesses correctly<br>after two pulses</span><output id="score" class="num three"></output></div>
+<div><div class="line"><span>Alice sends 0</span><output id="r2" class="num"></output></div><div class="track"><div id="b2" class="bar"></div></div></div>
+<div><div class="line"><span>Alice sends 1</span><output id="r3" class="num"></output></div><div class="track"><div id="b3" class="bar"></div></div></div>
+<div class="legend">Each bar shows the chance that Bob guesses 1 for that input. The score counts both inputs equally.</div>
+</div></div>
+<div class="summary"><strong id="total"></strong><span id="explain"></span></div>
+</section>
+<section class="counter">
+<div>
+<div class="cap">01 &nbsp; / &nbsp; The next reading</div>
+<h2>Does a good signal stay good?</h2>
+<p>Try pulse 34 with the joint rule and sizes 3 ∶ 4. Each reading uses a fresh trial run up to that pulse. Neither lab resets the machine during a run.</p>
+<p>Bob starts with a random plus or minus sign. He guesses 1 if the sign he measures agrees with his starting sign. Below 50%, reversing his guess would help.</p>
+<div class="reading"><div class="line"><span id="now"></span><output id="current" class="num"></output></div><div id="extra"></div></div>
+</div>
+<div class="panel">
+<div class="line"><label for="time" class="key">Choose a pulse</label><output class="num" id="tick"></output></div>
+<input id="time" type="range" min="0" max="48" value="2">
+<svg id="plot" viewBox="0 0 480 205" role="img" aria-label="Probability of a correct answer over the first 48 pulses"></svg>
+<div class="line"><span class="legend">Dashed line marks chance</span><button id="best">Best in view</button></div>
+</div>
+</section>
+<section class="counter"><div>
+<div class="cap">02 &nbsp; / &nbsp; One copy per lab</div><h2>Waiting can replace more hardware</h2>
+<p>For equal rational mode values strictly between zero and one, a mathematical argument gives times when the joint operation comes arbitrarily close to transmitting a perfect bit. Try the longer waits here with the 3 ∶ 4 setting.</p>
+<p class="legend">Each example assumes perfect phase control. A later pulse can undo the signal. These times give examples, with no claim that they are optimal.</p>
+</div><div class="cost">
+<div class="key">3 ∶ 4 &nbsp; / &nbsp; Joint rule</div>
+<div id="samples"><button>2</button><button>360</button><button>1,885</button><button>7,031</button></div>
+<div class="line"><span id="waited"></span><output class="num" id="long"></output></div>
+<div id="shade"></div>
+<a href="Inside-Reuse/Wait.md">Read the proof and test design</a>
+</div></section>
+<section class="docs"><div class="cap">03 &nbsp; / &nbsp; Evidence and limits</div>
+<h2>What fixes the answer?</h2>
+<div class="cards">
+<article><h3>From sizes to a signal</h3><p id="mode"></p>
+<a href="Inside-Reuse/Mirror.md">How the graph supplies two states</a></article>
+<article><h3>What gets shared</h3><p>Each lab has a temporary memory. The two programs differ only in the sign applied when both memories are occupied. That operation couples the two sides.</p><a href="Inside-Reuse/Travel.md">Derive the time and score</a></article>
+<article><h3>The hidden mechanism</h3><p>The joint rule, the two calibrated parameters and a silent first pulse fix the entire score curve. They leave room for different inner mechanisms.</p><a href="Inside-Reuse/Forecast.md">Read the derivation</a> · <a href="Inside-Reuse/EveryPulse.lean#L58">Lean proof</a></article>
+<article><h3>A failed shortcut</h3><p>Four different machines can store and use the same bit. A working memory by itself leaves the motion undecided.</p><a href="Inside-Reuse/Apparatus.md">Examine the four rivals</a></article>
+<article><h3>A possible principle</h3><p>For a positive first matrix, optimizing speed under a particular energy budget selects the joint law. That optimum can need a long-range interaction.</p><a href="Inside-Reuse/Principle.md">Study the speed assumption</a></article>
+<article><h3>Test the model</h3><p>The chart uses model equations. A separate gate simulation checks all 48 pulses in the seven-link example at 3 ∶ 4. Laboratory data are still needed.</p><a href="Inside-Reuse/route.txt">See circuit results</a> · <a href="Inside-Reuse/bounds.txt">See bounds</a></article>
+</div></section>
+<footer>Ongoing research · 22 December 2026 &nbsp; / &nbsp; <a href="00-RETURN.html">Earlier experiment</a> · <a href="00-EXPLORE.html">Programme map</a><p>Layers count local operations. The model supplies no conversion to metres or seconds. The comparison uses a chosen quantum circuit and tests how its parts fit together.</p></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id),pct=(x,k=3)=>(x*100).toFixed(k)+'%';
+let joint=true;
+const modes=[[3,4],[1,2],[1,4],[1,12]].map(([m,n])=>{let v=2*m*n/(m*m+n*n);return 1-(1+v*v)*(1+3*v*v)/8});
+function score(a,t){
+ const x=Math.acos(a),y=Math.acos(a*a);
+ const q=Math.cos(x*t)*Math.cos(y*t)+a/Math.sqrt(1+a*a)*Math.sin(x*t)*Math.sin(y*t);
+ return .5+(q-Math.cos(x*t))/4;
+}
+function line(d){
+ const r=(d-3)/4,L=2*r+1,X=i=>22+396*i/d;
+ let s='<text x="14" y="21">Alice</text><text x="426" y="21" text-anchor="end">Bob</text>';
+ let mid=joint?'Joint sign':'Separate signs',ink=joint?'#ffc48c':'#beedcf';
+ s+='<text x="220" y="146" text-anchor="middle" style="fill:'+ink+'">'+mid+'</text>';
+ for(let i=0;i<d;i++)s+='<line x1="'+X(i)+'" x2="'+X(i+1)+'" y1="74" y2="74" stroke="'+(i===L?ink:'#81b8a6')+'" stroke-width="'+(i===L?7:2)+'"/>';
+ for(let i=0;i<=d;i++){
+  const tag=i===L||i===L+1,end=i===0||i===d;
+  s+='<circle cx="'+X(i)+'" cy="74" r="'+(end?10:tag?Math.min(8,145/d):Math.min(5,90/d))+'" fill="'+(tag?ink:end?'#f9fff2':'#81b8a6')+'"/>';
+ }
+ for(let i of [L,L+1]){
+   let z=i===L?-1:1;
+   s+='<path d="M'+X(i)+' 87 L'+(220+z*22)+' 119" fill="none" stroke="'+ink+'" stroke-width="2"/>';
+ }
+ s+='<text x="220" y="38" text-anchor="middle">'+d+' links</text>';
+ $('picture').innerHTML=s;
+ $('layers').value=((d+1)/2)+' layers';
+ $('caption').textContent=joint?'The two middle memories interact. A pair of occupied memories receives a minus sign.':'The memories operate independently. A pair of occupied memories receives a plus sign.';
+ $('picture').setAttribute('aria-label',d+' links. '+$('caption').textContent);
+ $('total').textContent=(d+1)+' layers in two pulses';
+ $('explain').textContent=joint?'One pulse cannot cross the line. The second reaches Bob in the fewest layers allowed for two identical pulses.':'There is enough time to cross the line, but the two sides have no interaction.';
+}
+function draw(){
+ const t=+$('time').value,a=modes[$('sizes').selectedIndex],d=+$('range').value;
+ line(d);
+ $('together').setAttribute('aria-pressed',joint);$('separate').setAttribute('aria-pressed',!joint);
+ let p=a*a,q=joint?1-a*a*(1-a*a):p;
+ $('score').value=pct((1+q-p)/2,4);
+ $('r2').value=pct(p);$('r3').value=pct(q);
+ $('b2').style.width=pct(p,6);$('b3').style.width=pct(q,6);
+ $('mode').textContent='With these sizes the comparison gives a return amplitude of '+a.toFixed(8)+' for the changing state. The stable state has amplitude 1. Selecting a particular graph and update rule is an additional assumption.';
+ let ys=Array.from({length:49},(_,i)=>joint?score(a,i):.5),X=i=>58+8.45*i,Y=y=>167-147*y;
+ $('tick').value=t;$('now').textContent='Pulse '+t;$('current').value=pct(ys[t],4);
+ $('extra').textContent='After '+(t*(d+1)/2).toLocaleString('en-US')+' layers · '+(Math.abs(ys[t]-.5)<1e-9?'At chance':ys[t]<.5?'Reversing the guess helps':'Above chance');
+ let s='';
+ for(let y of [1,.5,0])s+='<text x="49" y="'+(Y(y)+5)+'" text-anchor="end">'+(y*100)+'%</text><path d="M58 '+Y(y)+' H464" stroke="'+(y===.5?'#967054':'#c7d7cf')+'" '+(y===.5?'stroke-dasharray="6 5"':'')+'/>';
+ for(let t0 of [0,12,24,36,48])s+='<text x="'+X(t0)+'" y="194" text-anchor="middle">'+t0+'</text>';
+ s+='<polyline stroke="#006853" stroke-width="2.6" fill="none" points="'+ys.map((y,i)=>X(i)+','+Y(y)).join(' ')+'"/>';
+ s+='<path d="M'+X(t)+' 12 V175" stroke="#ae491e" stroke-width="1.4"/><circle cx="'+X(t)+'" cy="'+Y(ys[t])+'" r="6" fill="#ae491e" stroke="#fff" stroke-width="2"/>';
+ $('plot').innerHTML=s;
+ $('best').onclick=()=>{$('time').value=ys.indexOf(Math.max(...ys));draw()};
+}
+$('time').oninput=draw;$('sizes').onchange=draw;$('range').onchange=draw;
+$('together').onclick=()=>{joint=true;draw()};$('separate').onclick=()=>{joint=false;draw()};
+const samples=Array.from($('samples').querySelectorAll('button'));
+samples.forEach((btn,i)=>btn.onclick=()=>{
+ let t=[2,360,1885,7031][i],a=modes[0],x=Math.cos(t*Math.acos(a)),y=Math.cos(t*Math.acos(a*a));
+ samples.forEach(b=>b.setAttribute('aria-pressed',b===btn));
+ $('waited').textContent=btn.textContent+' pulses';$('long').value=pct(score(a,t),5);
+ $('shade').textContent='Signed score on the line. Even with only the plus input, the model guarantees at least '+(Math.floor(((1-x)**2+(x+y)**2)/8*1e7)/1e5).toFixed(5)+'% across all calibrated joint implementations.';
+});
+draw();samples[2].click();
+</script>
+</body></html>

@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>The sign of one reading · Local gravity</title>
+<style>
+:root {
+  --paper:#f6f6ef; --panel:#fffefa; --ink:#172c32; --muted:#496067;
+  --rule:#ccd6d1; --a:#155792; --b:#8a376c; --warm:#944213;
+  --teal:#006653; --tint:#e1f3eb; --orange:#ffe3bf; --focus:#943b00;
+  font:100%/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink); background:var(--paper); font-variant-numeric:tabular-nums;
+}
+*{box-sizing:border-box}
+body,h1,h2,p,figure,ul{margin:0}
+h1,h2,h3{line-height:1.12;text-wrap:balance}
+h1,h2,.formula,.metric{font-family:Georgia,"Times New Roman",serif;font-weight:500}
+h1{font-size:clamp(2.3rem,4.7vw,4.25rem);letter-spacing:-.044em;max-width:18em}
+h2{font-size:clamp(1.52rem,2.5vw,2rem);letter-spacing:-.025em}
+a{color:#075d50;text-decoration-thickness:1px;text-underline-offset:.23em}
+a:hover{text-decoration-thickness:2px}
+button,select,input{font:inherit;cursor:pointer;color:inherit}
+button,select{font-size:.9375rem;min-height:44px;background:var(--panel);border:1px solid #93a6a3;
+  border-radius:.55rem;padding:.6rem .96rem;font-weight:600}
+button:hover,select:hover{border-color:var(--teal);background:#edf5ef}
+button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:4px}
+.wrap{max-width:1192px;width:92%;margin:auto}
+.skip{position:absolute;left:1rem;top:-5rem;padding:.6rem 1rem;background:white;z-index:10}
+.skip:focus{top:1rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.top,.brand,.choices,.row,.links,.legend,.draws,.cardtitle{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap}
+.top{justify-content:space-between;border-bottom:1px solid var(--rule);padding:1.05rem 0}
+.brand,.label,.eyebrow{font-size:.77rem;text-transform:uppercase;font-weight:750;letter-spacing:.12em}
+.brand svg{width:2rem;height:2rem}
+.top a{font-size:.9rem;font-weight:600}
+.intro{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2rem;padding:2.2rem 0 1.85rem}
+.intro p{max-width:53em;font-size:1.05rem;margin-top:.9rem;color:var(--muted)}
+.law{padding:.75rem 1.6rem 1rem;border-left:2px solid var(--teal)}
+.formula{font-size:2.15rem;letter-spacing:-.025em}
+.eyebrow{color:var(--teal);display:block}
+.small,figcaption{font-size:.88rem;color:var(--muted)}
+.choices{padding-bottom:1.25rem;gap:.5rem}
+.choices .label{margin-right:.35rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:stretch}
+.panel{min-width:0;padding:clamp(1rem,2.1vw,1.75rem);background:var(--panel);
+ border:1px solid var(--rule);border-radius:1rem}
+.cardtitle,.row{justify-content:space-between}
+.pair{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.38rem .65rem;align-items:center;padding:1.1rem 0 1.22rem}
+.pair+.pair{border-top:1px solid var(--rule);padding-bottom:0}
+.marker{display:grid;place-items:center;font-weight:750;width:2.1rem;height:2.1rem;
+ background:var(--a);border-radius:50%;color:white}
+.b .marker,.b.marker{background:var(--b);border-radius:.4rem}
+.pair select{width:100%;min-width:0;padding-right:.3rem}
+.pair .row,.pair .track{grid-column:1/-1}
+.pair .row{gap:.25rem}
+.metric{font-size:clamp(1.85rem,3.25vw,2.7rem);color:var(--teal);letter-spacing:-.04em;line-height:1.14}
+.positive,.negative{font-size:.92rem;font-weight:660}
+.positive{color:var(--teal)}
+.negative{color:var(--warm)}
+.track{height:12px;background:repeating-linear-gradient(120deg,#f4ae6d 0 4px,#ffc48e 4px 8px);border-radius:3px;overflow:hidden}
+.track span{display:block;height:100%;background:var(--teal)}
+.mean{font-size:.96rem;font-weight:650}
+.legend{font-size:.9rem;gap:1.2rem;margin-top:.75rem}
+.legend span{display:inline-flex;align-items:center;gap:.4rem}
+.legend span::before{content:"";width:1.8rem;border-top:3px solid var(--a)}
+.legend span+span::before{border-color:var(--b);border-top-style:dashed}
+#plot{width:100%;height:218px;display:block;margin:.35rem auto;color:var(--muted)}
+#plot text{fill:currentColor;font:13px system-ui,sans-serif}
+#plot .zone{font-size:12px;font-weight:700;fill:var(--teal);letter-spacing:.02em}
+#plot .inside{fill:var(--warm)}
+.control{border-top:1px solid var(--rule);margin-top:.8rem;padding-top:.72rem}
+.control output{font-size:.94rem;font-weight:680}
+input[type=range]{width:100%;margin:.2rem 0 0;accent-color:var(--teal);height:30px}
+.observation{padding:1.4rem 1.65rem;background:var(--tint);border-left:.3rem solid var(--teal);
+ border-radius:.25rem .8rem .8rem .25rem;margin-top:1rem}
+.observation h2{font-size:1.6rem}
+.observation p{margin-top:.5rem;max-width:79ch}
+#gap{font-size:.95rem;font-weight:700;color:#004b3d}
+.trial{margin:1.45rem 0;display:grid;grid-template-columns:1fr 1fr;gap:1.6rem;align-items:center}
+.trial .small{margin:.65rem 0 1rem;max-width:50ch}
+.draws button{padding:.48rem .75rem}
+.draws button:first-child{color:white;background:var(--teal);border-color:var(--teal)}
+.draws button:first-child:hover{background:#004d3b}
+.draws{gap:.45rem}
+#reset{background:transparent;border-color:transparent;text-decoration:underline;text-underline-offset:.25rem}
+#results{min-width:0}
+#results>.label{margin-bottom:.65rem;display:block}
+.count{display:flex;align-items:center;gap:.8rem;padding:.58rem 0}
+.count+.count{border-top:1px solid var(--rule)}
+.count p{font-weight:640}
+.count .small{margin:0}
+details{border-top:1px solid var(--rule);padding:1rem 0}
+summary{font-weight:660;cursor:pointer;padding:.25rem 0}
+details p{margin:.7rem 0 0;max-width:85ch;color:var(--muted)}
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin-bottom:.7rem}
+caption{text-align:left;font-weight:650;margin:1.05rem 0 .5rem}
+td,th{text-align:right;padding:.55rem;border-bottom:1px solid var(--rule)}
+th:first-child{text-align:left}
+footer{border-top:1px solid var(--rule);padding:1.2rem 0 2.6rem}
+.links{gap:.6rem 1.3rem;margin-bottom:.8rem}
+.links a{font-size:.95rem;font-weight:650}
+[hidden]{display:none!important}
+@media(max-width:960px){
+ .grid,.trial{grid-template-columns:1fr}
+ .wrap{max-width:760px}
+ .intro{grid-template-columns:1fr;gap:1.25rem}
+ .law{display:flex;align-items:center;flex-wrap:wrap;gap:.4rem 1.2rem;padding:.1rem 0 .1rem 1rem}
+ .formula{font-size:1.65rem}
+ .choices .label{width:100%}
+ .trial{gap:1rem}
+}
+@media(max-width:540px){
+ .wrap{width:93%}
+ .intro{padding:1.5rem 0}
+ .intro p{font-size:1rem}
+ .law .eyebrow{display:none}
+ .choices{display:grid;grid-template-columns:1fr}
+ .choices button{text-align:left}
+ .pair{gap:.55rem .35rem}
+ .pair select{padding-left:.4rem;font-size:.9rem}
+ .pair .marker{width:1.75rem;height:1.75rem}
+ .cardtitle{align-items:flex-start}
+ .observation{padding:1rem}
+ .observation h2{font-size:1.42rem}
+ .positive,.negative,.mean{font-size:.86rem}
+ td,th{font-size:.79rem;padding:.32rem .2rem}
+ .label,.eyebrow{font-size:.72rem}
+}
+@media print{
+ .choices,.control,.draws,.trial,.skip{display:none}
+ .panel,.observation,table{break-inside:avoid}
+}
+</style>
+<meta name="description" content="An interactive working model from Daniel John Murray’s Bounded Observer programme. Read the linked study for assumptions and limits.">
+<!-- discovery:start -->
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/records/Local-Gravity/">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/records/Local-Gravity/">
+<meta property="og:title" content="The sign of one reading · Local gravity">
+<meta property="og:description" content="An interactive working model from Daniel John Murray’s Bounded Observer programme. Read the linked study for assumptions and limits.">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The sign of one reading · Local gravity">
+<meta name="twitter:description" content="An interactive working model from Daniel John Murray’s Bounded Observer programme. Read the linked study for assumptions and limits.">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta name="twitter:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/records/Local-Gravity/",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/records/Local-Gravity/",
+ "name": "The sign of one reading · Local gravity",
+ "description": "An interactive working model from Daniel John Murray’s Bounded Observer programme. Read the linked study for assumptions and limits.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ },
+ "dateModified": "2026-12-22"
+}
+</script>
+<!-- discovery:end -->
+</head>
+<body><div style="font:500 14px/1.4 system-ui;padding:9px 4%;background:#123f38;color:white"><a style="color:white;text-decoration:underline" href="https://thantiklermcirony.github.io/bounded-observer/records.html">← Bounded Observer · All studies</a> &nbsp; / &nbsp; <a style="color:white;text-decoration:underline" href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-22/collection/Local-Gravity/index.html">Source</a></div>
+<a class="skip" href="#compare">Skip to comparison</a>
+<div class="wrap">
+<header class="top">
+  <div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16" fill="none" stroke="#006653" stroke-width="1.8"/><path d="M4 19H10C14 19 14 8 18 8S22 19 26 19H32 M6 24H30" fill="none" stroke="#006653" stroke-width="2"/></svg>Local gravity</div>
+  <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-22/read/Local-Gravity/README.md">Reading guide ↗</a>
+</header>
+<main>
+  <section class="intro" aria-labelledby="title">
+    <div>
+      <h1 id="title">What sign will one reading give?</h1>
+      <p>The clock model uses the mean of an idealized record. A single draw can have either sign. Compare quantum preparations to see how much the mean leaves open.</p>
+    </div>
+    <div class="law">
+      <span class="eyebrow">Ideal record</span>
+      <div class="formula" aria-label="R equals Q squared minus one half">R = Q² − ½</div>
+      <div class="small">Positive when |Q| &gt; 1/√2</div>
+    </div>
+  </section>
+  <noscript><p>JavaScript enables the comparison. The probability table and the four notes below remain available offline.</p></noscript>
+  <section id="compare" aria-label="Compare preparations" hidden>
+    <div class="choices" role="group" aria-label="Suggested comparisons">
+      <span class="label">Compare</span>
+      <button type="button" data-pair="1,3">Same mean · 1 and mixture</button>
+      <button type="button" data-pair="2,4">Same moments · 2 and optimized</button>
+      <button type="button" data-pair="1,2">Same odds · 1 and 2</button>
+    </div>
+    <div class="grid">
+      <section class="panel" aria-labelledby="chance">
+        <div class="cardtitle"><h2 id="chance">Chance of a positive sign</h2></div>
+        <div class="pair">
+          <label for="A" class="marker">A<span class="sr"> preparation</span></label>
+          <select id="A"></select>
+          <div class="row"><span class="metric" id="Apos"></span><span class="mean" id="Amean"></span></div>
+          <div class="track" aria-hidden="true"><span id="Abar"></span></div>
+          <div class="row"><span class="positive">Positive</span><span id="Aneg" class="negative"></span></div>
+        </div>
+        <div class="pair b">
+          <label for="B" class="marker">B<span class="sr"> preparation</span></label>
+          <select id="B"></select>
+          <div class="row"><span class="metric" id="Bpos"></span><span class="mean" id="Bmean"></span></div>
+          <div class="track" aria-hidden="true"><span id="Bbar"></span></div>
+          <div class="row"><span class="positive">Positive</span><span id="Bneg" class="negative"></span></div>
+        </div>
+      </section>
+      <figure class="panel" aria-labelledby="chart-title">
+        <h2 id="chart-title">Where the signs come from</h2>
+        <div class="legend"><span id="lineA"></span><span id="lineB"></span></div>
+        <svg id="plot" role="img" aria-labelledby="chart-title chart-desc" xmlns="http://www.w3.org/2000/svg"></svg>
+        <figcaption id="chart-desc">Each curve gives the density of Q. The area inside the central band is the probability of a negative reading. The tails extend beyond the plot.</figcaption>
+        <div class="control">
+          <div class="row"><label for="probe" class="label">Try a value of Q</label><output for="probe" id="reading"></output></div>
+          <input id="probe" type="range" min="-4" max="4" value="0.5" step="0.01">
+        </div>
+      </figure>
+    </div>
+    <div class="observation" aria-live="polite" aria-atomic="true">
+      <div class="row"><h2 id="headline"></h2><span id="gap"></span></div>
+      <p id="story"></p><span class="sr" id="spoken"></span>
+    </div>
+    <section class="panel trial" aria-labelledby="trial-title">
+      <div>
+        <h2 id="trial-title">Simulate repeated readings</h2>
+        <p class="small">Each trial draws one independent sign for A and one for B using the probabilities above. Changing a preparation clears the counts.</p>
+        <div class="draws">
+          <button type="button" data-draw="1">1 trial</button>
+          <button type="button" data-draw="100">100 trials</button>
+          <button type="button" data-draw="10000">10,000 trials</button>
+          <button type="button" id="reset">Reset</button>
+        </div>
+      </div>
+      <div id="results" role="status" aria-atomic="true">
+        <span class="label" id="trials"></span>
+        <div class="count"><span class="marker">A</span><div><p id="Asample"></p><div class="small" id="Afrequency"></div></div></div>
+        <div class="count"><span class="marker b">B</span><div><p id="Bsample"></p><div class="small" id="Bfrequency"></div></div></div>
+      </div>
+    </section>
+  </section>
+  <details open>
+    <summary>All five preparations</summary>
+    <table>
+      <caption>Ideal sign probabilities, rounded to four decimal places in percent</caption>
+      <thead><tr><th scope="col">Preparation</th><th scope="col">Mean R</th><th scope="col">Positive</th><th scope="col">Negative</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Vacuum, n = 0</th><td>0</td><td>31.7311%</td><td>68.2689%</td></tr>
+        <tr><th scope="row">Number, n = 1</th><td>1</td><td>80.1252%</td><td>19.8748%</td></tr>
+        <tr><th scope="row">Number, n = 2</th><td>2</td><td>80.1252%</td><td>19.8748%</td></tr>
+        <tr><th scope="row">Equal 0 / 2 mixture</th><td>1</td><td>55.9281%</td><td>44.0719%</td></tr>
+        <tr><th scope="row">Optimized</th><td>2</td><td>99.9937%</td><td>0.0063%</td></tr>
+      </tbody>
+    </table>
+    <p>The mixture uses a fair coin to choose level zero or level two for each run. Averaging their means gives 1, the same as level one. Averaging their positive probabilities gives 55.9281%. The sign of an individual record depends on how much probability lies close to Q = 0.</p>
+    <p>The optimized state matches level two in both position and momentum second moments, each 5/2. Their means and symmetrized cross moments vanish. With the same idle mode and reference, the deterministic source sees identical data. The optimized negative probability is small and strictly positive.</p>
+  </details>
+  <details>
+    <summary>Calculation and scope</summary>
+    <p>Q is the selected signal oscillator position in units where the reference vacuum has variance ½. Subtracting ½ sets its mean record to zero. Each instrument’s signed response factor has been divided out. A positive sign therefore means agreement with the direction predicted for a positive mean. The vacuum has no preferred mean sign. The probability of exactly zero vanishes for all five preparations.</p>
+    <p>The position density in vacuum is exp(−q²)/√π. Multiply by 2q² for level one or by (2q² − 1)²/2 for level two. Integration from −1/√2 to 1/√2 gives the negative probability. The mixture averages the densities. The optimized curve uses the numerical ground state from <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-22/read/Local-Gravity/Preparation.md">Preparation §4</a>. Its table entry uses the separate quadrature in that calculation.</p>
+    <p>This page illustrates a proposed limiting spectral measurement in a fixed oscillator pair. The simulation samples signs only. It provides no experimental data, detector calibration or demonstration of quantum gravity. The classical law driven by the mean has its own interpretation.</p>
+  </details>
+  <section id="one-port" class="panel" aria-labelledby="one-title" style="margin-block:2rem">
+    <p style="font-weight:700;color:var(--teal);margin-bottom:.6rem">Proposed test · 700 trials per group</p>
+    <h2 id="one-title">Can one receiver tell the explanations apart?</h2>
+    <p style="margin-top:.8rem">Count the clicks with one phase for the first two inputs and a quarter-turn phase change for the last two. A direct linear receiver at unit gain requires the second difference to be twice the first. The ideal quadratic clock predicts 20.06 percentage points for the first and zero for the second.</p>
+    <p style="margin-top:.8rem"><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-22/read/Local-Gravity/OnePort.md">Read the four preparations and assumptions</a>. The decision allows a fixed gain from 0.9 to 1.1 and the same independent additive noise across all four groups. These are proposed measurements. No physical data are supplied.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,195px),1fr));gap:1rem;margin-block:1.3rem">
+      <label>One quantum<input id="port0" min="0" max="700" type="number" step="1" inputmode="numeric" placeholder="0–700" style="box-sizing:border-box;display:block;width:100%;margin-top:.4rem;border-radius:8px;border:1px solid #77918d;padding:.6rem;background:white;cursor:text"></label>
+      <label>Endpoint mixture<input id="port1" min="0" max="700" type="number" step="1" inputmode="numeric" placeholder="0–700" style="box-sizing:border-box;display:block;width:100%;margin-top:.4rem;border-radius:8px;border:1px solid #77918d;padding:.6rem;background:white;cursor:text"></label>
+      <label>Positive shift<input id="port2" min="0" max="700" type="number" step="1" inputmode="numeric" placeholder="0–700" style="box-sizing:border-box;display:block;width:100%;margin-top:.4rem;border-radius:8px;border:1px solid #77918d;padding:.6rem;background:white;cursor:text"></label>
+      <label>Negative shift<input id="port3" min="0" max="700" type="number" step="1" inputmode="numeric" placeholder="0–700" style="box-sizing:border-box;display:block;width:100%;margin-top:.4rem;border-radius:8px;border:1px solid #77918d;padding:.6rem;background:white;cursor:text"></label>
+    </div>
+    <div style="display:flex;gap:.6rem;flex-wrap:wrap"><button type="button" id="eg-quad">Illustration · clock</button><button type="button" id="eg-lin">Illustration · linear</button><button type="button" id="eg-reset">Clear counts</button></div>
+    <p role="status" id="pc-out" style="margin-top:1.25rem;background:var(--tint);padding:1rem;border-radius:9px;font-weight:600">Enter four whole click counts from 0 to 700.</p>
+    <p style="margin-top:.85rem;color:var(--muted)">Illustrations use hypothetical counts. Rejecting this linear model cannot establish that gravity caused the effect. A hidden squaring stage could produce an even response too.</p>
+  </section>
+  <script>
+  (() => {
+    const id=k=>document.getElementById(k), fields=[0,1,2,3].map(i=>id("port"+i));
+    function recompute(label=""){
+      const v=fields.map(f=>f.value===""?NaN:Number(f.value));
+      if(!v.every(n=>Number.isInteger(n)&&n>=0&&n<=700)){
+        id("pc-out").textContent="Enter four whole click counts from 0 to 700.";return;
+      }
+      const A=v[0]-v[1], B=v[2]-v[3], reject=A>=74 && 13*A-10*B>=956;
+      id("pc-out").textContent=label+"First difference "+(A/7).toFixed(2)+" points. Second difference "+(B/7).toFixed(2)+" points. "+
+         (reject?"Reject the specified direct linear model.":"The rule does not reject the specified direct linear model.");
+    }
+    fields.forEach(f=>f.addEventListener("input",()=>recompute()));
+    for(const [k,arr] of [["quad",[397,256,350,350]],["lin",[370,345,375,325]],["reset",["","","",""]]]){
+      id("eg-"+k).addEventListener("click",()=>{fields.forEach((f,i)=>f.value=arr[i]);recompute("Illustrative counts. ");});
+    }
+  })();
+  </script>
+  <section class="panel" aria-labelledby="reverse-head" id="reversal" style="margin-block:1.8rem">
+    <h2 id="reverse-head">What if a different receiver produces the same result?</h2>
+    <p style="margin:1rem 0">A direct wave reaching a detector on a fixed geometry can give the same sign statistics after squaring. Reverse the input and test the raw port, before that processing. These are model predictions for two separate tests.</p>
+    <label for="added-var">Added variance in the direct receiver <strong id="noise-num">0.00</strong></label>
+    <input id="added-var" style="width:100%;max-width:38rem;display:block;margin:.65rem 0" type="range" min="0" max="2" step=".01" value="0">
+    <div aria-live="polite" style="margin:1.4rem 0">
+      <p>Sign gap after squaring, level one versus the mixture <strong id="even-num">24.20 points</strong></p>
+      <div style="background:#ecece6;margin:.45rem 0 1.1rem"><div id="even-bar" style="height:15px;background:var(--a);width:24.2%"></div></div>
+      <p>Raw signal reversal, direct receiver <strong id="odd-num">73.46 points</strong></p>
+      <div style="background:#ecece6;margin:.45rem 0 1.1rem"><div id="odd-bar" style="height:15px;background:var(--b);width:73.46%"></div></div>
+      <p>Raw signal reversal, clock-only model <strong>0 points</strong></p>
+      <div style="background:#ecece6;margin:.45rem 0 1.1rem;height:15px;border-left:2px solid var(--teal)"></div>
+    </div>
+    <p>The bars show percentage-point differences on a scale of 0 to 100. Both direct measurements use the same Gaussian noise, a calibrated gain and displacement magnitude √2 for reversal. The clock-only zero follows from symmetry. A detector exposing only the squared output cannot make this comparison.</p>
+    <p style="margin-top:.8rem"><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-22/read/Local-Gravity/Reversal.md">Test and assumptions</a> · <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-22/read/Local-Gravity/Receiver.md">Direct receiver</a> · <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-22/read/Local-Gravity/Ramsey.md">One-bit measurement</a></p>
+  </section>
+  <script>
+  (() => {
+    const get=id=>document.getElementById(id), input=get("added-var");
+    function drawReverse(){
+      const v=Number(input.value), t=1/(1+2*v);
+      get("noise-num").textContent=v.toFixed(2);
+      for(const [key,gap] of [["even",t*t/Math.sqrt(2*Math.PI*Math.E)],["odd",Math.exp(-(Math.PI**2)/(32*t))]]){
+        get(key+"-num").textContent=(100*gap).toFixed(2)+" points";
+        get(key+"-bar").style.width=(100*gap)+"%";
+      }
+    }
+    input.addEventListener("input",drawReverse);
+    drawReverse();
+  })();
+  </script>
+</main>
+<footer>
+  <nav class="links" aria-label="Read the derivations">
+    <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-22/read/Local-Gravity/README.md">Guide</a>
+    <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-22/read/Local-Gravity/Record.md">Record model</a>
+    <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-22/read/Local-Gravity/Mixtures.md">Mixtures</a>
+    <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-22/read/Local-Gravity/Preparation.md">Preparation and energy</a>
+  </nav>
+  <p class="small">All calculations run locally. The linked notes are included with this page in the same folder.</p>
+</footer>
+</div>
+<script>
+"use strict";
+const c = Math.SQRT1_2;
+const p0 = 0.6826894921370859;             // erf(c)
+const p12 = p0 - 2*c*Math.exp(-.5)/Math.sqrt(Math.PI);
+const base = q => Math.exp(-q*q)/Math.sqrt(Math.PI);
+const two = q => .5*(2*q*q-1)**2*base(q);
+
+// Even barrier ground state from Preparation §4. Integrate from each
+// stable end toward c, scale to a common boundary value, then normalize.
+// The plotted interpolation is separate from the probability calculation.
+function matchedProfile(){
+  const w = 1.3301376379692005, t = 618.379337079238;
+  const twiceEnergy = 7.000696780299817;
+  function branch(start,count,derivative,barrier){
+    const h = (c-start)/count;
+    const k = q => w*w*q*q + 2*barrier - twiceEnergy;
+    let y = 1, v = derivative;
+    const values = [y];
+    for(let i=0;i<count;i++){
+      const q=start+i*h;
+      const a=k(q)*y, b=v+h*a/2, d=k(q+h/2)*(y+h*v/2);
+      const e=v+h*d/2, f=k(q+h/2)*(y+h*b/2);
+      const g=v+h*f, j=k(q+h)*(y+h*e);
+      y+=h*(v+2*b+2*e+g)/6;
+      v+=h*(a+2*d+2*f+j)/6;
+      values.push(y);
+    }
+    const density = values.map(val=>(val/y)**2);
+    const mass = Math.abs(h)/3*density.reduce((sum,z,i)=>
+      sum+z*((i===0||i===count)?1:i%2?4:2),0);
+    function at(q){
+      const u=Math.min(count,Math.max(0,(q-start)/h));
+      const i=Math.min(count-1,Math.floor(u));
+      return density[i]+(u-i)*(density[i+1]-density[i]);
+    }
+    return {at,mass};
+  }
+  const inside=branch(0,1024,0,t);
+  // Logarithmic derivative of the exterior decaying solution at q=6.
+  const outside=branch(6,4096,-7.6213107616243425,0);
+  const half=inside.mass+outside.mass;
+  return {
+    density(q){
+      const x=Math.abs(q);
+      return x>6?0:(x<c?inside:outside).at(x)/(2*half);
+    },
+    negative:inside.mass/half
+  };
+}
+const matched=matchedProfile();
+const states=[
+  {name:"Vacuum · n = 0",short:"Vacuum",mean:0,negative:p0,density:base},
+  {name:"Number state · n = 1",short:"Level 1",mean:1,negative:p12,density:q=>2*q*q*base(q)},
+  {name:"Number state · n = 2",short:"Level 2",mean:2,negative:p12,density:two},
+  {name:"Equal 0 / 2 mixture",short:"0 / 2 mixture",mean:1,negative:(p0+p12)/2,
+    density:q=>(base(q)+two(q))/2},
+  {name:"Optimized · level 2 moments",short:"Optimized",mean:2,
+    negative:0.00006268922309847,density:matched.density}
+];
+const el = id => document.getElementById(id);
+const ids = ["A","B"];
+const text = (id,value) => {el(id).textContent=value;};
+const selection = () => ids.map(id=>states[Number(el(id).value)]);
+const pct = p => (100*p).toFixed(4)+"%";
+const number = n => n.toLocaleString("en-US");
+const buttons = Array.from(document.querySelectorAll("[data-pair]"));
+let total=0, hits=[0,0], xPlot;
+
+function explain(){
+  const [a,b]=selection();
+  const diff=Math.abs(a.negative-b.negative);
+  const key=ids.map(id=>el(id).value).sort().join("");
+  let title="Different means and different odds";
+  let story=(a.negative<b.negative?a.short:b.short)+" gives a positive reading more often. The mean also depends on the magnitudes of the readings.";
+  if(a===b){
+    title="Two draws from the same preparation";
+    story="The probabilities and means agree exactly. Simulated trials are independent, so the two counts can still differ.";
+  }else if(key==="13"){
+    title="Both means are 1";
+    story="The equal mixture chooses level 0 or level 2 with a fair coin. Its positive chance is the average of 31.7311% and 80.1252%. A level 1 preparation puts less probability in the negative band, even though its mean is identical.";
+  }else if(key==="24"){
+    title="Both means are 2";
+    story="The optimized state keeps both second moments of level 2. It puts much less weight near Q = 0. Only about 6.27 of every 100,000 readings are expected to be negative, compared with about 19,875 for level 2.";
+  }else if(key==="12"){
+    title="Equal odds, different means";
+    story="Levels 1 and 2 put the same total probability inside the negative band. Their curves have different shapes, and the larger values of Q² carry more weight in the mean for level 2.";
+  }else if(key.includes("0")){
+    title="A zero mean still allows both signs";
+    story="The vacuum has mean zero after the reference subtraction. A positive result occurs in about 31.7% of its trials, so a positive sign alone cannot establish that the mode was excited.";
+  }
+  text("headline",title);
+  text("gap",diff?(100*diff).toFixed(4)+" percentage points apart":"Same positive probability");
+  text("story",story);
+  text("spoken",ids.map((id,i)=>{
+    const s=selection()[i];
+    return id+" "+s.name+", mean "+s.mean+", "+pct(1-s.negative)+" positive.";
+  }).join(" "));
+}
+
+function drawPlot(){
+  const svg=el("plot");
+  const width=Math.max(220,Math.round(svg.getBoundingClientRect().width));
+  const left=34,right=width-13,top=32,baseY=188;
+  const x=q=>left+(q+4)*(right-left)/8;
+  const y=p=>baseY-p*(baseY-top)/.6;
+  xPlot=x;
+  svg.setAttribute("viewBox","0 0 "+width+" 218");
+  let parts=[];
+  function line(a,b,d,e,style){
+    parts.push('<line x1="'+a+'" y1="'+b+'" x2="'+d+'" y2="'+e+'" '+style+'/>');
+  }
+  function label(a,b,value,css="",anchor="middle"){
+    parts.push('<text x="'+a+'" y="'+b+'" text-anchor="'+anchor+'" class="'+css+'">'+value+'</text>');
+  }
+  parts.push('<rect x="'+left+'" y="'+top+'" width="'+(right-left)+'" height="'+(baseY-top)+'" fill="#edf7f0"/>');
+  parts.push('<rect x="'+x(-c)+'" y="'+top+'" width="'+(x(c)-x(-c))+'" height="'+(baseY-top)+'" fill="#ffe3bf"/>');
+  for(let j=0;j<=3;j++){
+    const Y=y(j*.2);
+    label(left-7,Y+4,j?(j*.2).toFixed(1):"0","","end");
+    line(left,Y,right,Y,'stroke="'+(j?"#c9d4ce":"#7e928a")+'"');
+  }
+  for(const q of [-4,-2,0,2,4])label(x(q),209,q<0?"−"+Math.abs(q):q);
+  for(const q of [-c,c])line(x(q),top,x(q),baseY,'stroke="#a5591c" stroke-dasharray="3 4"');
+  label(x(-2.5),19,"Positive","zone");
+  label(x(0),19,"Negative","zone inside");
+  label(x(2.5),19,"Positive","zone");
+  selection().forEach((s,i)=>{
+    const count=Math.max(640,2*width);
+    let path="";
+    for(let j=0;j<=count;j++){
+      const q=8*j/count-4;
+      path+=(j?" L":"M")+x(q).toFixed(2)+" "+y(s.density(q)).toFixed(2);
+    }
+    parts.push('<path d="'+path+'" fill="none" stroke="'+(i?"#8a376c":"#155792")+'" stroke-width="2.7" '+(i?'stroke-dasharray="7 5"':"")+'/>');
+  });
+  parts.push('<g id="cursor"><line y1="'+top+'" y2="'+baseY+'" stroke="#172c32" stroke-width="1.5"/><path d="M-5 27H5L0 34Z" fill="#172c32"/></g>');
+  svg.innerHTML=parts.join("");
+  trace();
+}
+function trace(){
+  const q=Number(el("probe").value), r=q*q-.5;
+  const sign=r>0?"positive":r<0?"negative":"zero";
+  const fmt=(x,digits)=>x.toFixed(digits).replace("-","−");
+  const value="Q = "+fmt(q,2)+"  →  R = "+fmt(r,4)+" · "+sign;
+  text("reading",value);
+  el("probe").setAttribute("aria-valuetext",value);
+  el("cursor").setAttribute("transform","translate("+xPlot(q)+",0)");
+}
+function sample(n){
+  if(!n){total=0; hits=[0,0];}
+  total+=n;
+  text("trials",number(total)+(total===1?" trial":" trials")+" per preparation");
+  selection().forEach((s,i)=>{
+    for(let j=0;j<n;j++)if(Math.random()>=s.negative)hits[i]++;
+    text(ids[i]+"sample",number(hits[i])+" positive · "+number(total-hits[i])+" negative");
+    text(ids[i]+"frequency",total?pct(hits[i]/total)+" positive in this sample":"Expected "+pct(1-s.negative)+" positive");
+  });
+}
+function refresh(){
+  const pair=ids.map(id=>el(id).value).join(",");
+  buttons.forEach(btn=>btn.setAttribute("aria-pressed",String(btn.dataset.pair===pair)));
+  selection().forEach((s,i)=>{
+    const id=ids[i];
+    text(id+"mean","Mean R = "+s.mean);
+    text(id+"pos",pct(1-s.negative));
+    text(id+"neg",pct(s.negative)+" negative");
+    el(id+"bar").style.width=(100*(1-s.negative))+"%";
+    text("line"+id,id+" · "+s.short);
+  });
+  explain();
+  drawPlot();
+  sample(0);
+}
+function setPair(value){
+  value.split(",").forEach((v,i)=>{el(ids[i]).value=v;});
+  refresh();
+}
+ids.forEach(id=>{
+  states.forEach((s,i)=>el(id).add(new Option(s.name,String(i))));
+  el(id).addEventListener("change",refresh);
+});
+buttons.forEach(btn=>btn.addEventListener("click",()=>setPair(btn.dataset.pair)));
+document.querySelectorAll("[data-draw]").forEach(btn=>btn.addEventListener("click",()=>sample(Number(btn.dataset.draw))));
+el("reset").addEventListener("click",()=>sample(0));
+el("probe").addEventListener("input",trace);
+el("compare").hidden=false;
+setPair("1,3");
+if("ResizeObserver" in window)new ResizeObserver(drawPlot).observe(el("plot"));
+else window.addEventListener("resize",drawPlot);
+</script>
+</body>
+</html>

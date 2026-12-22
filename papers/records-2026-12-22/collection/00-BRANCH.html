@@ -1,0 +1,161 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Bounded Observer · One more neighbour</title>
+<style>
+:root{--bg:#f7f5ef;--ink:#163d37;--dim:#47655d;--edge:#c4d1c9;--a:#ae491e;--b:#006853;--mint:#beedcf}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.53 system-ui,sans-serif}
+main{width:min(1080px,92%);margin:auto;padding:22px 0 44px}a{color:var(--b);text-underline-offset:4px}
+header,nav,.buttons,.line,.summary{display:flex;gap:14px;flex-wrap:wrap;align-items:center}header{justify-content:space-between;border-bottom:1px solid var(--edge);padding-bottom:14px}
+nav{font-size:.91rem;gap:18px}.cap,header b,.key{font-size:.73rem;text-transform:uppercase;letter-spacing:.15em;font-weight:750}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:Georgia,serif;letter-spacing:-.035em;font-weight:400;line-height:1.09}
+h1{font-size:clamp(2.45rem,5.4vw,4.6rem);margin:14px 0}h2{font-size:2rem}h3{font-size:1.48rem}p{max-width:78ch}
+.intro{padding:27px 0}.intro p{font-size:1.07rem;max-width:76ch}.cap{color:var(--a)}
+.lab{background:#fffdf8;border:1px solid var(--edge);border-radius:16px;overflow:hidden}
+.buttons{padding:13px;gap:7px;background:#e8eee8}
+button{font:600 .91rem system-ui,sans-serif;cursor:pointer;border:1px solid transparent;padding:10px 14px;border-radius:20px;color:var(--ink);background:#fffdf8}
+button:hover{border-color:var(--b)}button[aria-pressed=true]{color:white;background:var(--ink)}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #de8525;outline-offset:2px}
+.labgrid{display:grid;grid-template-columns:1fr 1.18fr;align-items:stretch}
+#diagram{background:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#e6f9ec;min-height:285px;padding:8px 18px 18px}
+svg{width:100%;max-width:404px;height:auto;display:block}#caption{font-size:.92rem;color:var(--mint);text-align:center}svg text{font-family:system-ui,sans-serif;font-size:15px;fill:#ebfaf1}
+.results{padding:24px;display:grid;align-content:center;gap:15px}.line{justify-content:space-between;gap:8px}
+.num{font:600 1.55rem/1.2 ui-monospace,monospace;letter-spacing:-.04em}.key{color:var(--dim)}
+.track{background:#ecece4;height:12px;border-radius:8px;margin-top:6px;overflow:hidden;position:relative}
+.bar{position:absolute;height:100%;border-radius:8px}#r2,.two{color:var(--a)}#r3,.three{color:var(--b)}
+#b2{background:var(--a)}#b3{background:var(--b)}.signed .track:after{content:"";height:100%;position:absolute;width:1px;left:50%;background:var(--ink)}#note{min-height:3em}
+.summary{padding:14px 20px;border-top:1px solid var(--edge);gap:8px 15px;font-size:.9rem;color:var(--dim)}
+.counter{display:grid;grid-template-columns:1.16fr 1fr;gap:26px;padding:26px 0;border-bottom:1px solid var(--edge);align-items:center}.counter p{margin-top:10px}
+.cost{background:#e3eee6;border-radius:14px;padding:18px;font-size:.94rem}input{width:100%;accent-color:var(--b);margin:15px 0}
+#bits{font-size:1.02rem}.docs{padding-top:26px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 25px;margin-top:20px}
+article{border-top:1px solid var(--edge);padding:16px 0}article p{color:var(--dim);margin:9px 0;font-size:.96rem}article a{font-size:.92rem}
+footer{margin-top:12px;padding-top:19px;border-top:1px solid var(--edge);font-size:.94rem}
+@media(max-width:785px){.labgrid,.counter{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}#diagram{min-height:0}svg{max-width:335px}nav{gap:12px}.buttons{gap:5px}button{font-size:.83rem;padding:10px 11px}.results{padding:18px}.intro{padding:19px 0}}
+@media(max-width:560px){.cards{grid-template-columns:1fr}header{gap:9px}h2{font-size:1.7rem}.intro p{font-size:1rem}.counter{gap:16px}.num{font-size:1.26rem}}
+#diagram{padding:14px 18px 18px;gap:6px}svg{max-width:560px}svg text{font-size:14px}.labgrid{grid-template-columns:1.17fr 1fr}#caption{line-height:1.42;font-size:.91rem}#b4{background:#5c5687}.four,#r4{color:#5c5687}.shade{background:#e8eee8;padding:15px}.buttons{padding:0}.buttons+p{margin-top:10px;font-size:.92rem}.results{padding:19px 24px;gap:14px}.results .key{letter-spacing:.1em}.meter small{font-size:.91rem}.mark{width:11px;height:11px;display:inline-block;border-radius:50%;background:currentColor;margin-right:6px}#cue{font-size:.96rem;min-height:3.1em}.results input{margin:9px 0 0}
+.legend{display:flex;gap:15px;flex-wrap:wrap;font-size:.92rem;font-weight:660}.legend i{font-style:normal}.summary{font-size:.95rem}
+#compare{background:#fffdf8;padding:13px;margin-top:14px;border:1px solid var(--edge);border-radius:12px}
+.plotTitle{margin-top:4px;color:var(--mint);letter-spacing:.12em;font-weight:700;font-size:.72rem}
+output{font-variant-numeric:tabular-nums}
+@media(max-width:785px){.labgrid{grid-template-columns:1fr}.results{padding:16px 19px}.shade{padding:13px}#diagram{padding:10px}#cue{min-height:0}svg{max-width:460px}nav{gap:10px;font-size:.86rem}.legend{gap:10px}}
+@media(max-width:480px){.legend{font-size:.83rem}header b{font-size:.69rem}svg text{font-size:17px}}
+.results button{border:1px solid var(--edge);background:#f1f5ee}.results button:hover{border-color:var(--b)}.meter:last-child{margin-bottom:0!important}.choose{display:flex;gap:25px;margin:14px 0;flex-wrap:wrap}.choose label{font-weight:600}.choose select{font:inherit;border:1px solid var(--edge);background:white;color:var(--ink);padding:.34em .5em;border-radius:6px}#prob{margin:10px 0}#prob .line{padding:6px 0;border-bottom:1px solid #bed1c4}#prob b{font-variant-numeric:tabular-nums}#counts{font-weight:700}
+.lab .shade{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.switch button[aria-pressed=true]{background:var(--a)}
+#diagram{padding:17px 12px;gap:10px} .legend{font-size:.85rem} #title{font-size:1.5rem;letter-spacing:-.02em;font-weight:500;font-family:Georgia,serif} 
+.buttons .shortcut{font-size:.84rem;padding:8px 10px} .results .buttons{background:transparent} .data{font-variant-numeric:tabular-nums}
+#reading{min-height:4.5em;font-size:.95rem} .results{gap:12px}.results label{font-weight:680}.stat{border-top:1px solid var(--edge);padding:7px 0 0}.results .line{gap:3px}
+.key{letter-spacing:.07em} .cost p{margin:6px 0}.counter{align-items:start}.results button:active{background:var(--mint)}
+@media(max-width:480px){#diagram{padding:14px 6px}.legend{font-size:.75rem}#reading{min-height:0}button{padding:9px}.stat .num{font-size:1.15rem}.buttons .shortcut{font-size:.8rem}}
+
+.panel{padding:23px}.labgrid{grid-template-columns:1.03fr 1fr} .panel p{margin-top:10px}
+#bars{background:var(--ink);color:#f0fcf5;align-content:center}#bars .track{background:#45625a;margin-top:10px}#bars .num{color:#f8ffd6}#bars .key{color:#c0eac8}
+.barsRow{margin-top:20px}.bar{left:0;top:0}#bars .bar{background:#a4e5b8}#bars #bB{background:#ffbe81}
+.tight{font-size:.92rem}#bars p{color:#daeddf}.results .buttons{background:#fffdf8}
+#gap{font-size:1.32rem;font-family:Georgia,serif;margin-top:20px;color:#fff} .results h3{font-size:1.65rem}
+#det br{display:none}.counter .lab{padding:17px}.legend{justify-content:center} .counter .cap{margin-bottom:6px}
+#race{color:var(--ink);font-weight:600} #rad{width:100%;height:auto}
+#diagram{padding:15px}.block{margin-top:29px}#diagram .line{width:93%;font-variant-numeric:tabular-nums}
+#diagram svg text{font-size:16px}#diagram .legend{font-size:.87rem}#ratio,#error{font-size:1rem;font-weight:600}
+@media(max-width:785px){.labgrid{grid-template-columns:1fr}.panel{padding:18px}#diagram svg text{font-size:17px}}
+
+#diagram{padding:18px;gap:7px}#diagram svg{max-width:480px}.row{display:grid;gap:6px;padding:14px 0;border-bottom:1px solid var(--edge)}#bars .row{border:0}
+#bars #bMinus{background:#ffb780}.buttons{padding:12px}.choose{gap:12px;align-items:center}.choose select{font-size:.95rem}
+.results{gap:10px}#sites{margin:10px 0}.narrow{font-size:.93rem;color:var(--dim)}.quote{font:1.2rem/1.32 Georgia,serif;color:var(--a)}
+.cost .line{gap:6px;padding:6px 0}.cost .num{font-size:1.2rem}#finding{min-height:3.2em}#gap{margin:12px 0}
+@media(max-width:560px){.panel{padding:17px}#diagram{padding:12px 8px}.cost .num{font-size:1.06rem}.buttons{padding:10px}h1{font-size:2.45rem}}
+</style></head><body><main>
+<header><b>Bounded Observer &nbsp; / &nbsp; Research edition</b><nav><a href="Inside-Branches/README.md">Read the argument</a><a href="Inside-Branches/BranchLaw.lean">Joint proof</a><a href="Inside-Branches/Checks.md">Reproduce</a><a href="00-COLLIDE.html">Earlier work</a></nav></header>
+<section class="intro"><div class="cap">01 &nbsp; A limit on prediction</div>
+<h1>The price of a third neighbour</h1>
+<p>Watch one sign at the end of a chain. You have to prepare your memory before anyone tells you which sites will update. How much of the starting distribution must you remember to predict the final average exactly?</p></section>
+<section class="lab"><div class="labgrid"><div id="diagram">
+<svg id="web" viewBox="0 0 460 224" role="img" aria-label="The same signs first as a path and then with the last link moved to form one three-way junction"></svg>
+<div id="caption">The white ring marks the reader. Only one link moves.</div></div>
+<div class="results">
+<div><div class="line"><label for="sites">Signs in each network</label><output id="count" class="num"></output></div><input type="range" min="4" max="24" value="8" id="sites"></div>
+<div class="line"><span class="key">Straight line</span><output class="num three" id="path"></output></div>
+<div class="line"><span class="key">One junction</span><output class="num two" id="fork"></output></div>
+<p id="finding" aria-live="polite"></p><p class="narrow">Counts are independent real coordinates for continuous summaries of arbitrary starting distributions. A single realized configuration still takes one bit per site.</p></div></div>
+<div class="summary">Exact means over all known, individually addressed schedules in the zero-field ferromagnetic Ising model. <a href="Inside-Branches/Rank.md">Why a third neighbour matters</a></div></section>
+<section class="intro"><div class="cap">02 &nbsp; A difference you could measure</div>
+<h2>How much can two identical-looking records hide?</h2>
+<p style="margin-top:10px">Start a different network twice. Give the reader every marginal distribution up to the chosen group size. The two sets of records agree exactly. A sequence of local redraws lets just one sign reveal the difference.</p></section>
+<section class="lab"><div class="buttons" role="group" aria-label="Choose a pair of preparations">
+<button data-case="0">4 signs at a time</button><button data-case="1">6 signs</button><button data-case="2">10 signs</button><button data-case="3">18 signs</button></div>
+<div class="labgrid"><div class="panel"><h3 id="setup"></h3><p id="mask"></p><p>Each left sign is fair. Its partner agrees with it at a hidden rate shared across the run. The two preparations reverse how the far endpoint relates to that rate.</p>
+<p id="details" class="narrow"></p><p><a href="Inside-Branches/Signals.md">Build the two preparations</a> · <a href="Inside-Branches/Six.lean">Six-sign proof</a> · <a href="Inside-Branches/Trial.md">First simulated test</a></p></div>
+<div id="bars" class="panel" aria-live="polite"><span class="key">Chance that the final sign reads positive</span>
+<div class="row"><div class="line">Preparation A <output id="plus" class="num"></output></div><div class="track"><div id="bPlus" class="bar"></div></div></div>
+<div class="row"><div class="line">Preparation B <output id="minus" class="num"></output></div><div class="track"><div id="bMinus" class="bar"></div></div></div>
+<p id="gap"></p></div></div><div class="summary">Calculated examples with specially prepared inputs and completed updates. The network size and coupling change together. The first simulated test fell below its decision threshold. <a href="Inside-Branches/Approximation.md">Keep the coupling fixed</a></div></section>
+<section class="counter"><div><div class="cap">03 &nbsp; Two different instruments</div><h2>Can a wave predict a switching rate?</h2>
+<p>Three links point out from a common centre. A coherent device has two frequencies. A second device uses fresh detector bits to redraw a sign. Give them the same comparison and the squared frequency ratio predicts how often the six-bit rule accepts.</p>
+<p class="quote">4 × acceptance × frequency ratio squared = probability of a matching pair.</p>
+<p>Reverse the links. The straight chain keeps the same bulk frequencies. The junction can tell the difference.</p>
+<p><a href="Inside-Branches/Spin.md">Trace the wave</a> · <a href="Inside-Branches/Supply.md">Test the rule</a></p></div>
+<div class="cost"><div class="choose"><label for="pair">Sizes</label><select id="pair"><option value="1">1 and 2</option><option value="2">2 and 3</option><option value="3" selected>3 and 4</option><option value="4">4 and 5</option><option value="16">16 and 17</option><option value="32">32 and 33</option></select>
+<label for="direction">Links</label><select id="direction"><option value="out">Outward</option><option value="in">Inward</option></select></div>
+<div class="row"><div class="line">Common comparison <output class="num" id="v"></output></div><div class="line">Squared frequency ratio <output class="num" id="ratio"></output></div><div class="line">Six-bit acceptance <output class="num" id="accept"></output></div><div class="line">Pair match <output class="num" id="pairOK"></output></div></div>
+<p id="judgement" aria-live="polite"></p></div></section>
+<section class="counter"><div><div class="cap">04 &nbsp; A route around the reader</div>
+<h2>What changes when the last link closes?</h2>
+<p>Set a root sign R. For each other site record its average agreement with R, scoring +1 for equal and −1 for different. Call the results cᵢ and cⱼ. Along the link i → j the simple wave rule expects cⱼ = v cᵢ.</p>
+<p>Try adding a direct route from R to j. Some of the signal can now get to j without i. In this equilibrium model, every link can obey the rule in some direction exactly when the whole connected graph is a tree.</p>
+<p><a href="Inside-Branches/Tree.md">Read the derivation</a> · <a href="Inside-Branches/RootRecord.lean">Check the proof</a></p></div>
+<div class="lab"><div class="buttons" role="group" aria-label="Choose the third link"><button id="line3" aria-pressed="true">Open path</button><button id="cycle3" aria-pressed="false">Close the loop</button></div>
+<svg style="max-width:380px;margin:auto" viewBox="0 0 360 142" role="img" aria-label="Root linked to i, then to j with an optional direct root to j link">
+<path stroke="#487268" stroke-width="3" fill="none" d="M46 109 L180 30 L314 109"/><path id="shortcut" stroke="#b84a21" stroke-width="4" d="M46 109 H314"/>
+<g fill="#163d37"><circle cx="46" cy="109" r="21"/><circle cx="180" cy="30" r="21"/><circle cx="314" cy="109" r="21"/></g>
+<g text-anchor="middle" style="font-weight:700"><text x="46" y="115">R</text><text x="180" y="35">i</text><text x="314" y="115">j</text></g></svg>
+<div class="line"><span class="key">Link residual &nbsp; cⱼ − v cᵢ</span><output class="num two" id="residual"></output></div><p class="narrow" id="detour" aria-live="polite"></p></div></section><section class="docs"><div class="cap">05 &nbsp; Follow the evidence</div><div class="cards">
+<article><h3>What Lean proves</h3><p>Two exchange laws supply integer sizes. Their ratio controls algebraic restrictions in the proposed devices.</p><a href="Inside-Branches/BranchLaw.lean">Read the joint theorem</a></article>
+<article><h3>What a clock costs</h3><p>Five biased bits cannot do the job across three neighbour counts. Six can. Higher degrees have a different price.</p><a href="Inside-Branches/Higher.md">Read the general result</a></article>
+<article><h3>What remains open</h3><p>Together, the local tests select a path. A wider world needs additional records or a different rule.</p><a href="Inside-Branches/README.md">See the full claim and limits</a></article>
+</div></section><footer>Daniel John Murray · Bounded Observer · Ongoing mathematical research. All values on this page are calculated. No experimental data are displayed.</footer></main>
+<script>
+const $=id=>document.getElementById(id), pct=x=>(100*x).toFixed(3)+'%', set=(id,x)=>$(id).textContent=x;
+function diagram(){
+ const n=+$('sites').value,r=2**(n-1)-n%2;
+ set('count',n);set('path',n);set('fork',r.toLocaleString('en-US'));
+ set('finding','One extra neighbour at the junction raises the exact requirement by '+(r-n).toLocaleString('en-US')+' coordinates.');
+ let s='',h=Math.min(10,137/n),t=Math.floor((n-2)/2);
+ for(let j=0;j<2;j++){
+   const y=j?148:51,end=n-1-j,pos=i=>22+411*i/end;
+   s+='<text x="14" y="'+(y-27)+'">'+(j?'One junction':'Straight line')+'</text><path stroke="#9cc7b9" stroke-width="3" d="M22 '+y+'H433"/>';
+   if(j)s+='<path stroke="#ffc383" stroke-width="3" d="M'+pos(t)+' '+y+'v52"/>';
+   for(let i=0;i<n;i++){
+    const leaf=j&&i===n-1,x=leaf?pos(t):pos(i),cy=leaf?y+52:y;
+    s+='<circle cx="'+x+'" cy="'+cy+'" r="'+h+'" fill="'+(i===n-1||j&&i===t?'#ffc383':'#a6e6c5')+'"/>';
+   }
+   s+='<circle cx="22" cy="'+y+'" r="'+(h+4)+'" fill="none" stroke="#fff" stroke-width="2"/>';
+ }
+ $('web').innerHTML=s;
+}
+const examples=[[8,3,[0,1,4]],[16,4,[0,1,4,8]],[256,16,[0,1,10,32,54,64]],[1024,32,[0,1,11,38,80,129,177,219,246,256]]];
+const buttons=Array.from(document.querySelectorAll('[data-case]'));
+function compare(k){
+ buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===k)));
+ const [d,n,nodes]=examples[k],v=1-1/(2*n*(n+1)+1),rho=(1-v*v)/(1+3*v*v),sum=a=>a.reduce((x,y)=>x+y,0);
+ const w=nodes.map(i=>nodes.reduce((b,j)=>i===j?b:b/(j-i),1));
+ const sig=sum(nodes.map((x,i)=>w[i]*(v*(1-(1-rho)*x/nodes.at(-1)))**d))/sum(w.map(Math.abs));
+ set('setup',(2*d+2).toLocaleString('en-US')+' signs, '+d.toLocaleString('en-US')+' redraws');
+ set('mask','Every group of up to '+(2*nodes.length-2)+' signs has the same initial statistics in both preparations.');
+ set('details','Comparison sizes '+n+' and '+(n+1)+'. The redraws run from the far end towards the reader.');
+ set('plus',pct((1+sig)/2));set('minus',pct((1-sig)/2));
+ $('bPlus').style.width=$('plus').value;$('bMinus').style.width=$('minus').value;
+ set('gap',(sig*100).toFixed(2)+' percentage points apart.');
+}
+function rate(){
+ const n=+$('pair').value,v=1-1/(2*n*(n+1)+1),out=$('direction').value==='out',r=out?1/(1+3*v*v):v*v/(3+v*v),s=(1+v*v)/2,c=s*(1+3*v*v)/4;
+ set('v',v.toFixed(6));set('ratio',r.toFixed(8));set('accept',pct(c));set('pairOK',pct(s));
+ set('judgement',out?'The two sides agree with outward links. This checks the formulas. Independent measurements are the next test.':'With inward links the two sides differ by '+(100*Math.abs(4*c*r-s)).toFixed(4)+' percentage points. The outward rule fails here.');
+}
+$('sites').oninput=diagram;buttons.forEach((b,i)=>b.onclick=()=>compare(i));$('pair').onchange=rate;$('direction').onchange=rate;
+function cycle(closed){
+ const v=8/17,ci=closed?v/(1-v+v*v):v,cj=closed?ci:v*v;
+ $('line3').setAttribute('aria-pressed',String(!closed));$('cycle3').setAttribute('aria-pressed',String(closed));
+ $('shortcut').style.display=closed?'':'none';
+ set('residual',(cj-v*ci).toFixed(6));
+ set('detour','Sizes 1 and 4 give v = 8/17. '+(closed?'The residual is 72/217. Reversing i and j leaves it unchanged.':'All of the correlation reaches j through i. The residual vanishes.'));
+}
+$('line3').onclick=()=>cycle(false);$('cycle3').onclick=()=>cycle(true);cycle(false);
+diagram();compare(1);rate();
+</script></body></html>

@@ -1,0 +1,73 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Where the curve appears · Bounded Observer</title>
+<style>
+:root{--ink:#152c35;--soft:#47606a;--accent:#007765;--warm:#bb4726;--bg:#f6f5ef}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.52 system-ui,Segoe UI,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1080px;margin:auto;padding:26px 24px}header,footer,nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}header{border-bottom:1px solid #9eafa9;padding-bottom:14px}header,.tag{font-size:12px;letter-spacing:.12em;font-weight:700;color:var(--accent);text-transform:uppercase}h1,h2,p{margin:0 0 14px}h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.08;letter-spacing:-.025em}h1{font-size:clamp(38px,5vw,62px);margin-top:26px}h2{font-size:32px}p{max-width:80ch}.lead{font-size:18px;color:var(--soft);max-width:75ch}a{color:var(--accent);text-underline-offset:3px}.hero{border-radius:15px;color:white;background:#102e36;display:grid;grid-template-columns:1.12fr 1fr;gap:22px;padding:28px;margin:25px 0 18px}.hero .tag,.hero b,.hero a{color:#99f4d8}.hero small{color:#c7e1de}.tag{display:block;margin-bottom:10px}.big{display:block;font:40px/1.25 Georgia;color:#90efd5}.hero label{display:flex;justify-content:space-between;padding-top:4px}
+input{width:100%;accent-color:#05836f;margin:10px 0;cursor:pointer}.hero input{accent-color:#99f4d8}small{font-size:13px;display:block;color:var(--soft)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}article{padding:23px 25px;background:white;border-radius:15px;border:1px solid #d9e3df}article p{font-size:15px;color:var(--soft)}svg{display:block;width:100%;overflow:visible}label{display:block;font-weight:600;font-size:15px}output{color:var(--accent);font-weight:700}.hero output{color:#99f4d8}.light{font-weight:400}.band{margin-top:14px;padding:14px 17px;border-left:3px solid var(--accent);background:#e7f4ef;font-size:15px}.row{display:flex;align-items:center;gap:9px;justify-content:space-between}.row input{width:45%}.row output{width:42px;text-align:right}.order{display:flex;gap:6px;margin:10px 0 14px;justify-content:space-between}.order span{text-align:center;padding:12px 0;border-radius:6px;flex:1;background:#eef2ef;font-weight:600}.order .node{background:#006755;color:white}.order .origin{background:#ccdcd9;color:#142e32}.fine{padding:21px 0 7px;font-size:14px;color:var(--soft)}footer{border-top:1px solid #afc0ba;padding:15px 0;font-size:14px}.hero figure{margin:0;align-self:center}.hero figcaption{font-size:13px;color:#c7e1de}#points{margin:10px 0}
+@media(max-width:770px){.hero,.cols{grid-template-columns:1fr}.hero,article{padding:19px}main{padding:17px 14px}.hero{gap:8px}.big{font-size:34px}.tag{font-size:11px}}
+</style><main><header><span>Bounded Observer &nbsp; / &nbsp; Geometry</span><span>Research notes &nbsp; · &nbsp; 21 Dec 2026</span></header>
+<h1>Where the curve appears</h1>
+<p class="lead">How much can a finite record hold? Try three tests. Each uses a different measurement to ask whether a hyperbolic map captures something a flat one misses.</p>
+<section class=hero><div><span class=tag>01 &nbsp; / &nbsp; A branching memory</span><h2>One old bit gets harder to read</h2>
+<p>Two histories differ on the first event. Every later event is the same. In this example their distance on the map stays at <b>1.76275</b> as more events arrive.</p>
+<label for=depth>Events recorded <output id=nd></output></label><input type=range min=1 max=12 value=5 step=1 id=depth>
+<small>Necessary copies for at most 5% error</small><strong id=copies class=big aria-live=polite></strong>
+<small>Lower bound for one specific encoding. The reader is told which two equally likely histories are possible and sees only the final qubits.</small></div>
+<figure><svg viewBox="0 0 408 285" id=tree role=img aria-label="Two quantum records approach the rim of the disk together"></svg><figcaption id=legend></figcaption></figure></section>
+<section class=cols>
+<article><span class=tag>02 &nbsp; / &nbsp; Conditional prediction</span><h2>Change the order</h2>
+<p>For two sharp questions with zero retained correlation, adjust the strength of each partial filter. The strengths come from separate measurements.</p>
+<div class=row><label for=fa>Filter A</label><input id=fa type=range step=.01 min=.05 max=.99 value=.60><output id=va></output></div>
+<div class=row><label for=fb>Filter B</label><input id=fb type=range step=.01 min=.05 max=.99 value=.80><output id=vb></output></div>
+<svg viewBox="0 0 400 175" id=points role=img aria-label="The two orders of filtering result in different records"></svg><div id=facts class=band></div>
+<small style="margin-top:12px">The angle describes the reference frame after undoing the net boost. It is not the angle between the colored points. The two selected outcomes occur together one time in four under the assumptions.</small></article>
+<article><span class=tag>03 &nbsp; / &nbsp; Published circuit comparison</span><h2>Listen for the second ring</h2>
+<p>In a vibrating disk, the first mode with an internal circular node competes with waves that vary around the edge. Extra circumference lowers the cost of those angular waves.</p>
+<label for=radius>Poincaré disk radius <output id=rho></output></label><input id=radius type=range min=.70 max=.94 step=.001 value=.94>
+<small>Mode order from low to high eigenvalue. A number gives the angular index. R marks the second circular mode. Equal pairs count once.</small>
+<div style="margin-top:17px">Flat disk</div><div class=order id=flat></div>
+<div>Hyperbolic disk</div><div class=order id=curved></div><div class=band id=rtext></div>
+<small style="margin-top:14px">The 85-site experiment at radius 0.94 reported R in sixth place. The slider uses numerical continuum crossing points. Other radii are predictions. <a href="https://www.nature.com/articles/s41467-022-32042-4">Published experiment</a></small></article></section>
+<p class=fine>These are different spaces. A curved map of records does not establish the spatial curvature of the universe. The tree and filter panels are calculated examples. The circuit was intentionally wired to realize hyperbolic geometry.</p>
+<footer><a href="README.md">Evidence and sources</a><a href="History.md">History proof</a><a href="Filters.md">Physical assumptions</a><a href="Ion.md">Trapped-ion comparison</a><a href="../index.html">Switching forecasts</a></footer></main>
+<script>
+const $=id=>document.getElementById(id),{sqrt,atan,atanh,cosh,log,log1p,ceil,PI}=Math;
+function path(a,b,c,d,color){return '<path d="M'+a+' '+b+' L'+c+' '+d+'" stroke="'+color+'" fill="none" stroke-width="1.6"/>'}
+function dot(x,y,r,c){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'}
+function txt(x,y,s,c,size=13){return '<text x="'+x+'" y="'+y+'" font-family="system-ui" font-size="'+size+'" fill="'+c+'">'+s+'</text>'}
+function cost(n){
+ const h=3**(-n),x=(1-h)/2,z=x-2*h,D=u=>1+u*u+h*h,loss=4*h*h/D(x)/D(z);
+ return {n,h,x,z,loss,N:ceil(log(.19)/log1p(-loss))};
+}
+function tree(){
+ const {n,h,x,z,loss,N}=cost(+$("depth").value);$("nd").textContent=n;
+ $("copies").textContent=N.toLocaleString('en-US');
+ const xy=(x,h)=>[148+128*2*x/(1+x*x+h*h),140-128*(1-x*x-h*h)/(1+x*x+h*h)];
+ let draw='<circle cx="148" cy="140" r="128" fill="#10252e" stroke="#80aaa5"/>';
+ for(const r of [.5,.8,.97])draw+='<circle cx="148" cy="140" r="'+128*r+'" stroke="#2e5054" stroke-width=".75" fill="none"/>';
+ for (const sign of [-1,1]){
+  let w=0,k=1,where=xy(w,k),color=sign==1?"#99f4d8":"#ffb57d";
+  for(let i=1;i<=n;i++){w=(w+(i===1?sign:1))/3;k=k/3;
+   const to=xy(w,k);draw+=path(...where,...to,color)+dot(...to,i===n?4:2,color);where=to;}
+ }
+ let [X,Y]=xy(x,h),[U,V]=xy(z,h);
+ draw+=dot(148,140,4,"#fff")+txt(290,113,'Final gap','#c7e1de')+txt(290,138,Math.hypot(X-U,Y-V).toPrecision(3),'#fff',19)+txt(290,158,'plot units','#c7e1de')+txt(290,177,'radius 128','#c7e1de');
+ $("tree").innerHTML=draw;$("legend").textContent="Klein disk. The two paths can overlap on screen. The loss of fidelity, 1 − F, is "+loss.toPrecision(4)+".";
+}
+function filter(){
+ let u=+$('fa').value,v=+$('fb').value,K=x=>sqrt(1-x*x),A=u*K(v),B=v*K(u),q=x=>x/(1+K(x)),angle=360/PI*atan(q(u)*q(v));
+ $('va').textContent=u.toFixed(2);$('vb').textContent=v.toFixed(2);
+ let pt=(x,y)=>[20+140*x,154-140*y],one=pt(A,v),two=pt(u,B);
+ $('points').innerHTML='<path fill="#eef3f1" stroke="#9aaba7" d="M20 154V14 A140 140 0 0 1 160 154Z"/>'+txt(3,17,"B","#234")+txt(163,168,"A","#234")+path(20,154,...one,"#007765")+path(20,154,...two,"#bb4726")+dot(...one,5,"#007765")+dot(...two,4,"#bb4726")+txt(188,45,"A then B","#007765")+txt(188,68,"("+A.toFixed(3)+", "+v.toFixed(3)+")","#19383b",17)+txt(188,106,"B then A","#bb4726")+txt(188,129,"("+u.toFixed(3)+", "+B.toFixed(3)+")","#19383b",17);
+ $('facts').textContent="Both endpoints are "+Math.acosh(1/K(u)/K(v)).toFixed(4)+" units from the centre. Closing the path turns the frame by "+angle.toFixed(2)+"°.";
+}
+function bands(r){return 4+(r>.80820049)+(r>.93176062)}
+function drum(){
+ let r=+$('radius').value,pos=bands(r);
+ function line(n){let l=[0,1,2,3,4];l.splice(n-1,0,'R');return l.map(x=>'<span class="'+(x==='R'?'node':x===0?'origin':'')+'">'+x+'</span>').join('')}
+ $('rho').textContent=r.toFixed(3);$('flat').innerHTML=line(4);$('curved').innerHTML=line(pos);
+ $('rtext').textContent="R is in position "+pos+". The predicted changes occur near radii 0.80820 and 0.93176.";
+}
+$('depth').oninput=tree;$('fa').oninput=$('fb').oninput=filter;$('radius').oninput=drum;tree();filter();drum();
+</script></html>

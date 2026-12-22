@@ -21,6 +21,8 @@ INSIDE = "papers/inside-2026-12-20/"
 CONTROL = "papers/clock-control-2026-12-20/"
 OCT = "papers/library-2026-10-12/"
 SHELVES = {
+    "papers/records-2026-12-22/": "22 December · Records and dynamics",
+    "papers/internal-record-2026-12-21/": "21 December · Internal references",
     CONTROL: "Boundary and balance",
     INSIDE: "Inside · 18 papers",
     SERIES: "Records · 21 papers and notes",
@@ -131,6 +133,9 @@ def catalogue():
     primary[CONTROL + "What-an-Energy-Record-Misses.pdf"] = "What an energy record misses"
     entries = []
     for name in sorted(tracked):
+        # Rendered mirrors share the originals in the offline catalogue.
+        if name.startswith(("papers/records-2026-12-22/read/", "site/records/")):
+            continue
         path = PurePosixPath(name)
         kind = kind_of(name, path)
         if not kind:

@@ -1,0 +1,210 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Bounded Observer · Can influence be one-way?</title>
+<style>
+:root{--bg:#f7f5ef;--ink:#163d37;--dim:#47655d;--edge:#c4d1c9;--a:#ae491e;--b:#006853;--mint:#beedcf}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.53 system-ui,sans-serif}
+main{width:min(1080px,92%);margin:auto;padding:22px 0 44px}a{color:var(--b);text-underline-offset:4px}
+header,nav,.buttons,.line,.summary{display:flex;gap:14px;flex-wrap:wrap;align-items:center}header{justify-content:space-between;border-bottom:1px solid var(--edge);padding-bottom:14px}
+nav{font-size:.91rem;gap:18px}.cap,header b,.key{font-size:.73rem;text-transform:uppercase;letter-spacing:.15em;font-weight:750}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:Georgia,serif;letter-spacing:-.035em;font-weight:400;line-height:1.09}
+h1{font-size:clamp(2.45rem,5.4vw,4.6rem);margin:14px 0}h2{font-size:2rem}h3{font-size:1.48rem}p{max-width:78ch}
+.intro{padding:27px 0}.intro p{font-size:1.07rem;max-width:76ch}.cap{color:var(--a)}
+.lab{background:#fffdf8;border:1px solid var(--edge);border-radius:16px;overflow:hidden}
+.buttons{padding:13px;gap:7px;background:#e8eee8}
+button{font:600 .91rem system-ui,sans-serif;cursor:pointer;border:1px solid transparent;padding:10px 14px;border-radius:20px;color:var(--ink);background:#fffdf8}
+button:hover{border-color:var(--b)}button[aria-pressed=true]{color:white;background:var(--ink)}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #de8525;outline-offset:2px}
+.labgrid{display:grid;grid-template-columns:1fr 1.18fr;align-items:stretch}
+#diagram{background:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#e6f9ec;min-height:285px;padding:8px 18px 18px}
+svg{width:100%;max-width:404px;height:auto;display:block}#caption{font-size:.92rem;color:var(--mint);text-align:center}svg text{font-family:system-ui,sans-serif;font-size:15px;fill:#ebfaf1}
+.results{padding:24px;display:grid;align-content:center;gap:15px}.line{justify-content:space-between;gap:8px}
+.num{font:600 1.55rem/1.2 ui-monospace,monospace;letter-spacing:-.04em}.key{color:var(--dim)}
+.track{background:#ecece4;height:12px;border-radius:8px;margin-top:6px;overflow:hidden;position:relative}
+.bar{position:absolute;height:100%;border-radius:8px}#r2,.two{color:var(--a)}#r3,.three{color:var(--b)}
+#b2{background:var(--a)}#b3{background:var(--b)}.signed .track:after{content:"";height:100%;position:absolute;width:1px;left:50%;background:var(--ink)}#note{min-height:3em}
+.summary{padding:14px 20px;border-top:1px solid var(--edge);gap:8px 15px;font-size:.9rem;color:var(--dim)}
+.counter{display:grid;grid-template-columns:1.16fr 1fr;gap:26px;padding:26px 0;border-bottom:1px solid var(--edge);align-items:center}.counter p{margin-top:10px}
+.cost{background:#e3eee6;border-radius:14px;padding:18px;font-size:.94rem}input{width:100%;accent-color:var(--b);margin:15px 0}
+#bits{font-size:1.02rem}.docs{padding-top:26px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 25px;margin-top:20px}
+article{border-top:1px solid var(--edge);padding:16px 0}article p{color:var(--dim);margin:9px 0;font-size:.96rem}article a{font-size:.92rem}
+footer{margin-top:12px;padding-top:19px;border-top:1px solid var(--edge);font-size:.94rem}
+@media(max-width:785px){.labgrid,.counter{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}#diagram{min-height:0}svg{max-width:335px}nav{gap:12px}.buttons{gap:5px}button{font-size:.83rem;padding:10px 11px}.results{padding:18px}.intro{padding:19px 0}}
+@media(max-width:560px){.cards{grid-template-columns:1fr}header{gap:9px}h2{font-size:1.7rem}.intro p{font-size:1rem}.counter{gap:16px}.num{font-size:1.26rem}}
+
+#diagram svg{max-width:460px}#diagram .line{width:96%}
+#diagram .key{color:var(--mint)}
+#diagram button{padding:7px 14px;border:1px solid #90baa9;background:none;color:white}
+#diagram button:hover{background:#315f53}
+#diagram input{margin:6px 0 4px;accent-color:#ffc591}
+#r,#a{margin:4px 0}.results{gap:10px}.results .input{margin-bottom:7px}
+#formula{font:2.2rem Georgia,serif;font-variant-numeric:tabular-nums;color:var(--b)}
+.info{padding:12px 16px;background:#e2eee6;border-radius:9px}
+.pill{display:inline-block;padding:4px 10px;border-radius:6px;background:#f8e0ce;color:#7f371b}
+#diagram .line button{font-size:.8rem}
+.help{font-size:.92rem;color:var(--dim)}
+#result{color:#90401e;font-size:1.2rem}
+#bars{background:#fffdf8;border-radius:14px;overflow:hidden;border:1px solid var(--edge)}
+#bars .results{padding:16px}
+#bars .num{font-size:1.15rem}#bar1{background:var(--a)}
+.track{height:13px}
+.inline{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.key{font-variant-numeric:tabular-nums}
+#cost input{margin:12px 0 0}#cost .num{font-size:1.4rem}
+:focus-visible{outline:3px solid #ca5d16;outline-offset:2px}h2{font-size:1.83rem}
+#btip{min-height:3.1em}.line{align-items:baseline}
+@media(max-width:560px){#diagram{padding:6px 12px 16px}.results{padding:15px}.line{align-items:center}#result{font-size:1rem}.cap{font-size:.67rem}#bars button{font-size:.78rem}#cost .num{font-size:1.15rem}}
+@media(max-width:560px){h1{text-wrap:balance}.labgrid,.counter,.cards{grid-template-columns:minmax(0,1fr)}#diagram svg{max-width:335px}.line label{max-width:76%}#cost .line span{max-width:55%}h1{font-size:clamp(2rem,8.8vw,2.45rem)}}
+</style><meta name="description" content="An interactive working model from Daniel John Murray’s Bounded Observer programme. Read the linked study for assumptions and limits.">
+<!-- discovery:start -->
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/records/00-ATLAS.html">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/records/00-ATLAS.html">
+<meta property="og:title" content="The Bounded Observer · Can influence be one-way?">
+<meta property="og:description" content="An interactive working model from Daniel John Murray’s Bounded Observer programme. Read the linked study for assumptions and limits.">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Bounded Observer · Can influence be one-way?">
+<meta name="twitter:description" content="An interactive working model from Daniel John Murray’s Bounded Observer programme. Read the linked study for assumptions and limits.">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta name="twitter:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/records/00-ATLAS.html",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/records/00-ATLAS.html",
+ "name": "The Bounded Observer · Can influence be one-way?",
+ "description": "An interactive working model from Daniel John Murray’s Bounded Observer programme. Read the linked study for assumptions and limits.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ },
+ "dateModified": "2026-12-22"
+}
+</script>
+<!-- discovery:end -->
+</head>
+<body><div style="font:500 14px/1.4 system-ui;padding:9px 4%;background:#123f38;color:white"><a style="color:white;text-decoration:underline" href="https://thantiklermcirony.github.io/bounded-observer/records.html">← Bounded Observer · All studies</a> &nbsp; / &nbsp; <a style="color:white;text-decoration:underline" href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-22/collection/00-ATLAS.html">Source</a></div><main>
+<header><b>Daniel John Murray &nbsp; / &nbsp; The Bounded Observer</b><nav><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-22/read/Inside-Atlas/README.md">Guide</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-22/collection/Inside-Atlas/AtlasLaw.lean#L39">One-law proof</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-22/read/Inside-Atlas/Checks.md">Reproduce</a></nav></header>
+<section class="intro">
+<div class="cap">Influence &nbsp; / &nbsp; 01 &nbsp; Two switches and a clock</div>
+<h1>Can influence be <span style="white-space:nowrap">one-way?</span></h1>
+<p>Alice can change a reading at Bob’s end. Can Bob ever change one at hers? In a finite device repeating one fixed unitary tick, two initially commuting controls obey a deadline for the first possible reverse response. The two experiments can use different starting states. Both clocks run forwards.</p>
+</section>
+<section class="lab">
+<div class="labgrid">
+<div id="diagram">
+<svg id="ring" viewBox="0 0 416 326" role="img" aria-label="Two probes travelling clockwise on the same ring in independent experiments"></svg>
+<div class="line"><label for="time" class="key" id="timeWord">Tick</label><button id="restart">Restart</button><button id="next">Next tick</button></div>
+<input id="time" type="range" min="0" max="7" value="2">
+</div>
+<div class="results">
+<div class="input"><div class="line"><label for="r">Independent actions in Alice’s orbit</label><output id="rank" class="num"></output></div>
+<input id="r" type="range" min="2" max="17" value="7"></div>
+<div class="input"><div class="line"><label for="a">First contact from Alice to Bob</label><output id="forward" class="num"></output></div>
+<input id="a" type="range" min="1" max="6" value="2"></div>
+<div class="info"><div class="line"><span class="key">Bob to Alice by</span><output id="rev" class="num"></output></div>
+<div id="formula"></div>
+<p class="help">The two first times can add to at most the orbit count. This ring attains the limit.</p></div>
+<div class="inline"><button id="out" aria-pressed="true">Alice’s arrival</button><button id="back" aria-pressed="false">Bob’s arrival</button></div>
+<p id="result" aria-live="polite"></p>
+</div></div>
+<div class="summary">Each dot is a register. Each tick shifts every register by one. Orange tracks Alice’s action and mint tracks Bob’s in a separate run. There are no interventions during a run. <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-22/read/Inside-Atlas/Deadline.md">Why the deadline holds without a ring</a></div>
+</section>
+<section class="counter">
+<div><div class="cap">02 &nbsp; / &nbsp; One change in the middle</div>
+<h2>A route that looks silent</h2>
+<p>Three qubits form a line. Each tick applies a controlled sign to both neighbouring pairs. After two ticks the untouched circuit returns to the beginning. Try changing the middle qubit’s basis between ticks.</p>
+<p class="help">Alice applies or skips a flip. Bob measures the positive X outcome at the far end. The middle qubit and Bob’s start in the positive Y state. Alice starts in state zero.</p>
+<p><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-22/read/Inside-Atlas/Routes.md">How the one-tick map predicts possible routes</a></p></div>
+<div id="bars">
+<div class="buttons"><button id="still" aria-pressed="true">Leave it alone</button><button id="had" aria-pressed="false">Rotate the middle</button></div>
+<div class="results">
+<div class="line">Alice skips <output class="num" id="q0"></output></div><div class="track"><div id="bar0" class="bar"></div></div>
+<div class="line">Alice flips <output class="num" id="q1"></output></div><div class="track"><div id="bar1" class="bar"></div></div>
+<div id="btip"></div>
+</div></div></section>
+<section class="counter">
+<div><div class="cap">03 &nbsp; / &nbsp; Limited observations</div>
+<h2>How much testing is enough?</h2>
+<p>Suppose a two-qubit device either has no incoming link to Bob or permits a perfect bit at a chosen time with a state budget of c = 1. We can choose among nine ideal echo probes, with zero false alarms for an absent link.</p>
+<p class="help">Under that promise, the probe count required for a 5% worst-case miss rate grows roughly as the square of the time allowed. The calculation assumes independent trials without equipment noise.</p>
+<p><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-22/read/Inside-Atlas/Tolerance.md">Read the assumptions and sharp bound</a></p></div>
+<div class="cost" id="cost">
+<div class="line"><label for="exp">Perfect reception at tick</label><output id="horizon" class="num"></output></div>
+<input type="range" min="0" max="10" value="5" id="exp">
+<div class="line"><span class="help">One tick</span><span class="help">1,024 ticks</span></div><hr style="border:0;border-top:1px solid #aac4b8;margin:14px 0">
+<div class="line"><span>Minimum incoming weight</span><output class="num" id="weight"></output></div>
+<div class="line"><span>Required probes</span><output id="trials" class="num"></output></div>
+</div></section>
+<section class="docs"><h2>Follow the evidence</h2>
+<div class="cards">
+<article><h3>Where the sites come from</h3><p>Group the primitive controls by which pairs interfere. Check whether the chosen operations reveal all directions.</p><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-22/read/Inside-Atlas/Reconstruction.md">From records to a map</a></article>
+<article><h3>A tilted control</h3><p>Two switches can share a qubit and still commute. One fixed rotation can expose every overlapping Pauli pair.</p><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-22/read/Inside-Atlas/Mixer.md">The 16/81 guarantee</a></article>
+<article><h3>An entangled background</h3><p>A two-direction sender can retain its earlier range limit even when the two sides start entangled.</p><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-22/read/Inside-Atlas/Entangled.md">The revised proof</a></article>
+</div></section>
+<footer>Research in progress · 22 December 2026 &nbsp; / &nbsp; <a href="00-LOCAL.html">Earlier experiment</a> · <a href="00-EXPLORE.html">Programme map</a>
+<p>All results displayed here use finite models. No hardware data are shown. One clock tick can contain multiple physical gates.</p></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id),fmt=x=>x.toLocaleString('en-US'),tickLabel=x=>x===1?'1 tick':x+' ticks';
+function draw(){
+ const r=+$('r').value,a=+$('a').value,b=r-a,t=+$('time').value,xy=(i,rad)=>[208+rad*Math.sin(2*Math.PI*i/r),163-rad*Math.cos(2*Math.PI*i/r)];
+ $('rank').value=r;$('timeWord').textContent='Tick '+t+' / '+r;$('forward').value=tickLabel(a);$('rev').value='Tick '+b;
+ $('formula').textContent=a+' + '+b+' = '+r;
+ const arrive=t===a&&t===b?'Both arrive in their own runs.':t===a?'Alice’s action reaches Bob.':t===b?'Bob’s action reaches Alice.':t===0?'Both actions start at home.':t===r?'Both actions are back home.':'Both actions are travelling.';
+ $('result').textContent=arrive;
+ $('out').setAttribute('aria-pressed',t===a);$('back').setAttribute('aria-pressed',t===b);
+ let s='<circle cx="208" cy="163" r="104" stroke="#87afa2" fill="none" stroke-width="1.8"/>';
+ for(let k=0;k<r;k++){
+   let [x,y]=xy(k,104),[qx,qy]=xy(k+.5,104),[lx,ly]=xy(k,144);
+   const named=k===0||k===a,clr=k===0?'#ffbf89':k===a?'#beedcf':'#63897e';
+   s+='<path d="M-4 -4L3 0L-4 4" stroke="#b4cebf" fill="none" stroke-width="2" transform="translate('+qx+' '+qy+') rotate('+((k+.5)*360/r)+')"/>';
+   s+='<circle cx="'+x+'" cy="'+y+'" r="'+(named?8:5)+'" stroke="'+clr+'" fill="#163d37" stroke-width="'+(named?3:2)+'"/>';
+   if(named)s+='<text x="'+lx+'" y="'+(ly+5)+'" text-anchor="middle" style="font-weight:700;fill:'+clr+'">'+(k?'Bob':'Alice')+'</text>';
+ }
+ for(let [i,p,c] of [[t,88,'#ffbf89'],[a+t,118,'#beedcf']]){
+   let [x,y]=xy(i,p),[x0,y0]=xy(i,104);
+   s+='<line x1="'+x+'" x2="'+x0+'" y1="'+y+'" y2="'+y0+'" stroke="'+c+'" stroke-width="2"/><circle cx="'+x+'" cy="'+y+'" r="6" fill="'+c+'"/>';
+ }
+ $('ring').innerHTML=s+'<text x="208" y="158" text-anchor="middle" style="font-size:33px;font-family:Georgia">Tick '+t+'</text><text x="208" y="181" text-anchor="middle" style="font-size:12px;fill:#beedcf">Clockwise shift</text>';
+}
+function set(k){$('time').value=k;draw()}
+function sync(){const n=+$('r').value;$('a').max=n-1;$('time').max=n;set(+$('a').value)}
+$('r').oninput=sync;$('a').oninput=sync;$('time').oninput=draw;
+$('restart').onclick=()=>set(0);$('next').onclick=()=>set((+$('time').value+1)%(+$('r').value+1));
+$('back').onclick=()=>set(+$('r').value-$('a').value);$('out').onclick=()=>set(+$('a').value);
+function measure(h){
+ $('still').setAttribute('aria-pressed',!h);$('had').setAttribute('aria-pressed',h);
+ for(let i=0;i<2;i++){
+  let p=h?100*(1-i):50;
+  $('q'+i).value=p+'%';$('bar'+i).style.width=p+'%';
+ }
+ $('btip').textContent=h?'A middle Hadamard makes the two answers perfectly distinguishable in this model.':'The chances agree. This fixed pulse alone can never carry the choice to the far end.';
+}
+$('still').onclick=()=>measure(false);$('had').onclick=()=>measure(true);
+function budget(){
+ let k=2**$('exp').value,p=Math.sin(Math.PI/(2*k))**2;
+ $('horizon').value=fmt(k);$('weight').value=p.toFixed(10);
+ $('trials').value=fmt(Math.ceil(Math.log(.05)/Math.log1p(-4*p/9)));
+}
+$('exp').oninput=budget;sync();measure(false);budget();
+</script></body></html>

@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When a ripple changes sign · Bounded Observer</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#132c37;background:#f6f5ef;font:16px/1.5 system-ui,sans-serif}
+main{max-width:944px;margin:auto;padding:30px 28px}header{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:#3d5860;border-bottom:1px solid #adc0bd;padding-bottom:14px}h1{font:normal clamp(35px,5vw,52px)/1.1 Georgia,serif;letter-spacing:-.035em;margin:21px 0 10px}
+p{max-width:78ch;margin:8px 0}section{background:white;border:1px solid #d0d8d4;border-radius:14px;margin:20px 0;padding:18px 23px}
+.stats,.controls{display:flex;gap:22px}.stats>div{flex:1;border-top:3px solid currentColor;padding:7px 0}
+strong{font-size:clamp(24px,3.4vw,34px);display:block;font-weight:620;line-height:1.25;letter-spacing:-.035em}
+.stats span, label{font-size:14px;font-weight:620}.warm{color:#b54522}.cool{color:#00726e}.grey{color:#414963}
+svg{display:block;width:100%;height:auto;margin:0 auto}text{font:14px system-ui;fill:#4f646b}
+.controls{align-items:end;margin:10px 0 15px}.controls label:first-child{flex:1}input,select{display:block;accent-color:#00726e;width:100%;margin:6px 0 0;height:32px;color:#132c37}
+select{border:1px solid #a4bcb9;background:white;border-radius:5px;padding:4px;font:14px system-ui}
+output{font-variant-numeric:tabular-nums;float:right;font-size:15px}
+#verdict{background:#eaf2ef;border-radius:7px;padding:11px 14px;max-width:none;font-size:15px;font-weight:540}
+#verdict.over{background:#fceddf;color:#8d361b}small,footer{color:#415d64;font-size:14px}a{color:#006b65;text-underline-offset:3px}
+footer{margin-top:16px;padding-top:14px;border-top:1px solid #bacac5}a{display:inline-block;margin-right:18px}
+@media(max-width:620px){main{padding:18px 14px}header{font-size:10px}section{padding:13px 10px}.stats{gap:9px}.stats span{font-size:12px;display:block;line-height:1.28;min-height:34px}.controls{display:block}.controls label{display:block;margin:12px 0}.stats strong{font-size:22px}p{font-size:15px}text{font-size:16px}}
+button{background:#e0efec;color:#00554e;font:600 14px system-ui;border-radius:5px;padding:7px 12px;border:1px solid #b1d4d1;cursor:pointer}button:hover{background:#c4e4df}.buttons{display:flex;gap:7px;flex-wrap:wrap}.readings{display:grid;grid-template-columns:auto 1fr auto;gap:10px 15px;align-items:center;font-size:15px}.readings i{display:block;height:8px;background:#e7eded;border-radius:4px}.readings i b{display:block;height:8px;border-radius:4px;background:#00726e}h2{font:normal 27px/1.1 Georgia,serif;margin:2px 0 15px}output,.stats strong,.readings b{font-variant-numeric:tabular-nums}#contrast{font-weight:700}@media(max-width:620px){.buttons{margin-top:6px}.readings{font-size:12px;gap:12px 6px}body{font-size:15px}button{padding:6px 8px;font-size:13px}.stats span{font-size:12px}}
+
+.inset{background:#f0f4f4;padding:10px 14px;border-radius:7px;margin:10px 0;font-size:14px}
+table{border-collapse:collapse;margin:13px 0;width:100%;font-size:15px;font-variant-numeric:tabular-nums}td,th{text-align:right;border-bottom:1px solid #e0e7e7;padding:6px 5px}th:first-child,td:first-child{text-align:left}th{font-weight:500;color:#4b6369}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:15px 0}
+button[aria-pressed=true]{background:#005e5b;border-color:#005e5b;color:white}
+.kicker{text-transform:uppercase;font-size:11px;letter-spacing:.095em;color:#4c6867;font-weight:700;margin-bottom:8px}
+#tone {border-radius:6px;padding:10px 15px;background:#e8f4ee}#tone.over{background:#fceddf;color:#8d361b}
+@media(max-width:620px){table{font-size:13px}td,th{padding:5px 1px}h1{font-size:36px}.stats strong{font-size:21px}h2{font-size:24px}svg text{font-size:21px}}
+
+
+header a{margin:0}#graph{max-width:745px} label{display:block}.stats{gap:14px;margin:14px 0 9px}section strong{font-size:27px}
+#compare{display:grid;grid-template-columns:1.5fr 1fr;gap:16px;align-items:center} #cards {font-variant-numeric:tabular-nums;font-size:14px}
+.legend{display:flex;justify-content:center;gap:20px;font-size:14px;font-weight:600} .legend span{border-left:9px solid;padding-left:6px}
+#mark{font-weight:680}#where {color:#176965}.mini{max-width:78ch;font-size:14px;color:#456064}.key{font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:680}
+input{cursor:pointer}button{min-height:36px} h2{margin-bottom:6px}
+svg text{font-size:15px}#chart text{font-size:14px}#chart{max-width:505px}
+#read{font-size:22px;font-weight:570;letter-spacing:-.02em;margin:5px 0}
+@media(max-width:620px){#compare{display:block}.stats{gap:7px}.stats strong{font-size:18px}#graph text{font-size:21px} #chart text{font-size:16px}.legend{font-size:12px;gap:10px}#numbers{font-size:13px}#band{display:block}#tabs{margin:12px 0}#where{float:none}td,th{font-size:12px}}
+</style></head>
+<body><main><header><span>Bounded Observer &nbsp; / &nbsp; 29</span><a href="README.md">Research guide</a></header>
+<h1>When a ripple changes sign</h1>
+<p>Give a closed universe a small density ripple. Would the same places still be dense today? Compare an oscillating field with cold matter, using the same initial potential and velocity parameter.</p>
+<section>
+<div class="kicker">01 &nbsp; / &nbsp; Prediction for the chosen model</div>
+<h2>From agreement to reversal</h2>
+<div class="stats" aria-live="polite">
+<div class="grey"><span>Spatial degree</span><strong id="degree"></strong></div>
+<div class="cool"><span>Signed response</span><strong id="response"></strong></div>
+<div class="warm"><span>Relative power</span><strong id="power"></strong></div>
+</div>
+<svg id="graph" role="img" aria-label="Signed density response versus the start value of the pressure to gravity ratio. The cold response stays at one. The phase response decreases, crosses zero and becomes negative." viewBox="0 0 720 249">
+<g id="grid"></g><path id="ribbon" fill="#8ecac3" opacity=".55"/><path id="line" stroke-width="2" fill="none" stroke="#00726e"/>
+<line id="guide" y1="23" y2="204" stroke="#a64621" stroke-dasharray="4 4" /><circle id="dot" r="6" fill="#b54522" stroke="white" stroke-width="2"/>
+</svg>
+<div class="legend"><span class="grey">Cold matter</span><span class="cool">Oscillating phase</span><span class="warm">Selected mode</span></div>
+<div class="controls"><label for="slider">Initial pressure term ÷ gravity term &nbsp; <output id="where"></output>
+<input type="range" min="0" max="120" value="110" step="1" id="slider"></label>
+<div class="buttons"><button id="large">Large scale</button><button id="match">Equal terms</button><button id="flip">Reversal</button></div></div>
+<p id="verdict" aria-live="polite"></p>
+<p class="mini" id="numbers"></p>
+<p class="mini">The curve uses a formula with a proven absolute error below 0.008 in the linear equations. The numerical limits above include that error. Relative power is the square of the central amplitude and loses the sign. Each point is an allowed spatial mode. Lines between points guide the eye.</p>
+</section>
+<section>
+<div class="kicker">02 &nbsp; / &nbsp; Survey comparison</div>
+<h2>What do galaxies and quasars tell us?</h2>
+<p>The four SDSS measurements test growth on much larger scales. Choose which measurements set the amplitude.</p>
+<div class="tabs" id="tabs"><button id="gal">Galaxies only</button><button id="all">All four bins</button><button id="flat">Constant signal</button></div>
+<div id="compare"><div><svg id="chart" viewBox="0 0 450 238" role="img" aria-label="Observed growth signal and one standard error at each of four redshifts, with the predictions of the selected fit"></svg>
+<div class="legend"><span class="grey">SDSS ± 1 error</span><span class="cool">Prediction</span></div></div>
+<div id="cards"><div class="key">Quasars at redshift 1.48</div><div id="read"></div><p id="caption"></p></div></div>
+<p class="mini">The vertical scale is fσ₈, which combines the rate of growth with the size of density variations. The two low-redshift measurements are correlated. The comparison assumes the survey templates apply. It cannot distinguish the phase from ordinary cold matter on these scales.</p>
+</section>
+<section>
+<div class="kicker">03 &nbsp; / &nbsp; A different sign test</div>
+<h2>Spatial markers and gravitational waves</h2>
+<p>Start the two waves with equal unit amplitude and zero speed. Subtract the final gravitational wave amplitude from the longitudinal marker amplitude. The first sign change lies between two adjacent degrees.</p>
+<table><thead><tr><th>Degree</th><th>Lower limit</th><th>Upper limit</th><th>Sign</th></tr></thead><tbody id="modes"></tbody></table>
+<p class="mini">Limits in millionths of the initial amplitude, rounded outward. These degrees label waves in three dimensions. Their separate detectability on our sky remains open.</p>
+</section>
+<section>
+<div class="kicker">04 &nbsp; / &nbsp; Where the cancellation breaks</div>
+<h2>One marker wave, twice the spatial degree</h2>
+<p>Start a standing wave in the markers with uniform phase and expansion. The phase density has zero linear response. At the ruler epoch its quadratic response has a component at twice the original degree, with the opposite sign to the corresponding component of the squared wave.</p>
+<div class="controls"><label for="degreePick">Input degree <output id="pair"></output>
+<input type="range" min="2" max="10" step="1" value="3" id="degreePick"></label></div>
+<svg id="profiles" viewBox="0 0 720 233" role="img" aria-label="Normalized spatial profiles from pole to pole for one marker harmonic and its induced component at twice the degree.">
+<path d="M20 55 H700 M20 169 H700" stroke="#a9b7b7"/>
+<path d="M360 9 V211" stroke="#bfc5c5" stroke-dasharray="3 4"/>
+<path id="source" stroke="#00726e" stroke-width="2.8" fill="none"/><path id="out" stroke="#b54522" stroke-width="2.8" fill="none"/>
+<text x="20" y="230">Pole</text><text x="360" y="230" text-anchor="middle">Equator</text><text x="700" y="230" text-anchor="end">Opposite pole</text></svg>
+<div class="legend"><span class="cool">Input marker potential</span><span class="warm">Induced component</span></div>
+<p class="mini">Each profile has its own vertical scale. Only the sign and spatial shape are shown. Lower degrees can also be present. The second-order term scales with the square of the starting amplitude.</p>
+<p><a href="Split.md">The cancellation</a><a href="Twice.md">Why twice</a><a href="Forced.md">Sign proof</a></p>
+</section>
+<footer><a href="Bound.md">Derivation</a><a href="Initial.md">Physical reading</a><a href="Growth.md">Survey data</a><a href="Tensor.md">Wave equations</a><a href="Clock.md">Clock failures</a><a href="Checks.md">Reproduce</a><p>Research in progress · All charts work offline · Start at 1 + z = 10,600</p></footer></main>
+<script>
+const rows=[[2,0.0008944271909999159,3.3134060094557106e-28,1.0,1.0],[9913312,3134.864823815662,0.049999994471501434,0.9703196521773882,0.9703257455873084],[11788981,3728.0034414727,0.0999999769708449,0.9412715387610655,0.9412833608611225],[13046652,4125.713932186864,0.1499999548295205,0.9128451579639895,0.9128623557382097],[14019541,4433.368447239221,0.1999999954244106,0.8850301180976784,0.8850523499797985],[14823859,4687.716131546353,0.24999993779064408,0.857816294740441,0.8578432303363662],[15515172,4906.328497154751,0.29999994256321694,0.8311935259863749,0.8312248458548233],[16124762,5099.097781040956,0.3499999982372699,0.8051518840034108,0.8051872793904798],[16672138,5272.193270692189,0.3999999816858014,0.7796816328847641,0.7797208054757219],[17170361,5429.745216960396,0.44999997253777696,0.7547730660086921,0.7548157277051344],[17628639,5574.665445115061,0.49999990010907114,0.730416685871631,0.7304625585464555],[18053731,5709.091338626691,0.549999945694544,0.7066030048590752,0.7066518201423935],[18450754,5834.641034973994,0.5999999993203735,0.6833228072437573,0.6833743062779237],[18823684,5952.571855754653,0.6499998675777029,0.6605670386861423,0.6606209719025111],[19175681,6063.883080709283,0.6999998669077786,0.6383265397933408,0.6383826667188274],[19509297,6169.381723096756,0.7499999798085664,0.6165924331280238,0.6166505221520899],[19826625,6269.729647631348,0.7999999115440352,0.5953560809000529,0.595415909056972],[20129409,6365.4783555369895,0.8499998804054135,0.5746087460073661,0.5746700987872173],[20419115,6457.091436718664,0.899999829142029,0.5543419314220217,0.5544046025584018],[20696990,6544.963227200593,0.94999982406031,0.5345472093615941,0.5346110006352409],[20964104,6629.432090692415,0.9999999689214296,0.5152162585459359,0.5152809795882762],[21221380,6710.7899054221625,1.049999885994341,0.4963410579506873,0.4964065260441942],[21469626,6789.292183424778,1.0999999842779775,0.47791340210132255,0.47797944200292675],[21709547,6865.161865275304,1.149999912130078,0.4599254845414497,0.4599919282875002],[21941768,6938.5965933275,1.1999999716955316,0.44236937268123644,0.4424360594109883],[22166841,7009.7709253082085,1.2499999181256685,0.42523744088033777,0.42530421665401774],[22385260,7078.84107773384,1.2999999366556514,0.40852202345719496,0.4085887410819316],[22597466,7145.946507049209,1.3499998647574278,0.39221568170814536,0.3922822005659043],[22803857,7211.213071905191,1.3999998641090299,0.37631097740789815,0.37637716328492204],[23004792,7274.7542980697835,1.449999994964196,0.3608006148024614,0.3608663397231324],[23200595,7336.672643339179,1.4999999621235303,0.34567751107369016,0.3457426531415716],[23391562,7397.061711132116,1.5499998250134521,0.33093457489965694,0.33099901813493465],[23577964,7456.007199173187,1.5999999029733825,0.3165647455994528,0.3166283797774803],[23760047,7513.5868994928305,1.6499999698586876,0.30256122389948803,0.3026239444041629],[23938037,7569.872279566168,1.6999998764808208,0.2889172832092758,0.2889789908826616],[24112143,7624.929430996296,1.749999788105418,0.2756262091004238,0.27568681008845375],[24282558,7678.819385742056,1.7999999461155398,0.2626813699799994,0.26274077558409986],[24449458,7731.597799890265,1.8499998655493206,0.2500764178597368,0.25013454441185407],[24613009,7783.317167250086,1.8999999703794614,0.2378048669237614,0.23786163562453352],[24773362,7834.025238214183,1.9499997108844034,0.2258605660864831,0.22591590289401964],[24930662,7883.767865808632,1.9999999937854986,0.21423710913629174,0.21429094459029477],[25085038,7932.585843415248,2.049999730041537,0.20292864974291244,0.20298091889194778],[25236616,7980.519015732549,2.099999680327366,0.19192900394257315,0.19197964615872926],[25385512,8027.604065181391,2.1499999927916393,0.18123222520314503,0.18128118407321883],[25531832,8073.874511904975,2.1999999048425627,0.17083264556222647,0.17087986879487616],[25675679,8119.362927363199,2.249999901307365,0.160724417998049,0.16076985726011078],[25817148,8164.099353193836,2.2999998438263587,0.15090191371105305,0.15094552452954368],[25956329,8208.112249895825,2.3499998230855366,0.14135954293746225,0.14140128457455292],[26093306,8251.428180601513,2.399999645182711,0.13209185408644497,0.13213168943561943],[26228160,8294.072759759947,2.4499997788940693,0.12309335704867394,0.12313125249716132],[26360965,8336.069388225815,2.499999751451288,0.1143588157489491,0.11439474110406808],[26491793,8377.440834398265,2.5499998733608096,0.10588293453694884,0.1059168628880365],[26620710,8418.207969309859,2.599999618438861,0.097660639668531,0.09769254731493088],[26747782,8458.391663993149,2.649999831672324,0.08968671071875657,0.08971657701116033],[26873068,8498.010575886336,2.699999915413106,0.08195624143921142,0.08198404873695919],[26996625,8537.082729972079,2.7499996703306544,0.0744643323741595,0.07449006593047613],[27118509,8575.625835005274,2.799999652592557,0.06720604865774364,0.06722969649132604],[27238772,8613.656334829757,2.8499998901111585,0.06017661393784589,0.06019816675964348],[27357462,8651.189408378295,2.899999771659936,0.05337141203033676,0.05339086317784704],[27474627,8688.240234583658,2.949999654796773,0.04678576376816035,0.04680310907363764],[27590313,8724.823359923083,2.9999999957923147,0.04041505625337768,0.04043029395078975],[27704561,8760.951749734973,3.0499999735950976,0.03425491034682182,0.03426804103864078],[27817412,8796.63836935774,3.0999995828795326,0.02830090832357635,0.028311934861202155],[27928907,8831.896184129788,3.149999634043549,0.022548609970648163,0.022557537336873344],[28039083,8866.73689447846,3.199999926790594,0.01699376698625175,0.01700060225638196],[28147974,8901.171252147797,3.2499996044459105,0.011632264776143274,0.011637017065601767],[28255617,8935.210957565148,3.299999876927691,0.006459832863529009,0.00646251316374245],[28362043,8968.865813791257,3.3499998481390616,0.0014724911462747183,0.0014731123362261031],[28467284,9002.145940114635,3.3999997009807563,-0.0033337901166062187,-0.0033352133898130742],[28571371,9035.06113959603,3.449999757765563,-0.007962986188636433,-0.007966437587918164],[28674333,9067.620582840655,3.4999999654515115,-0.012418971448437831,-0.012424433002419367],[28776197,9099.832807998193,3.5499998430700916,-0.01670552232803941,-0.01671297448363516],[28876991,9131.706669446095,3.599999925505449,-0.020826441732947894,-0.02083586346383426],[28976740,9163.250072878509,3.6499997739951797,-0.024785388874359663,-0.024796757708651723],[29075470,9194.471240217352,3.6999999343161107,-0.02858604148979792,-0.02859933361327481],[29173204,9225.37744470124,3.749999905839356,-0.032231936259886254,-0.03224712653870817],[29269965,9255.975959568796,3.7999996220970313,-0.03572658689149537,-0.03574364895106824],[29365777,9286.274374286402,3.8499999752227785,-0.03907351254302132,-0.03909241886352703],[29460659,9316.278697181611,3.8999996642119465,-0.04227602747530587,-0.04229674936961113],[29554634,9345.996201493044,3.9499998788526813,-0.04533755326246329,-0.04536006102462071],[29647720,9375.432579320486,3.9999995443207297,-0.04826131315277562,-0.04828557603247007],[29739938,9404.594471447026,4.049999552191689,-0.05105059410290911,-0.051076580429907786],[29831306,9433.487569972454,4.09999953764252,-0.053708554154145285,-0.053736231347201395],[29921842,9462.117566996554,4.149999468119219,-0.05623831800016084,-0.0562676526308582],[30011564,9490.490154619118,4.199999643346497,-0.058642973368511785,-0.05867393122264935],[30100488,9518.6103924844,4.249999565697549,-0.06092551748792374,-0.06095806358901493],[30188631,9546.483656464421,4.299999599523479,-0.0630889371973291,-0.06312303588258278],[30276009,9574.115006203441,4.349999846587237,-0.06513615469379996,-0.06517176965206566],[30362636,9601.50886889018,4.399999541499014,-0.06707000865476939,-0.06710710294657071],[30448529,9628.670620396664,4.44999992525453,-0.06889336609825818,-0.06893190225965745],[30533700,9655.604055456084,4.499999603045257,-0.0706089469187181,-0.07064888692784498],[30618165,9682.314233712697,4.549999771020488,-0.07221951551560753,-0.07226082090882638],[30701936,9708.804949899695,4.599999519914425,-0.07372771758473455,-0.07377034943892233],[30785028,9735.080947433566,4.649999966463512,-0.07513621444819611,-0.07518013347484606],[30867451,9761.145388591971,4.699999454100132,-0.07644754250970251,-0.07649270902210667],[30949220,9787.003016791403,4.749999570421564,-0.07766428118101541,-0.07771065521431751],[31030346,9812.657310537285,4.799999699760556,-0.07878890559973854,-0.07883644689206844],[31110840,9838.111748335043,4.849999420560223,-0.07982385502639373,-0.07987252306055094],[31190715,9863.370441145638,4.899999762243747,-0.08077155422989725,-0.0808213083006153],[31269980,9888.436235018962,4.949999454116407,-0.08163434014115364,-0.08168513933803712],[31348648,9913.313240915975,4.999999933195541,-0.08241455574060741,-0.08246635903826902],[31426727,9938.003988658804,5.049999655112581,-0.08311445347583571,-0.08316721970469451],[31504229,9962.51227298064,5.09999980241819,-0.08373628605183457,-0.08378997398311157],[31581163,9986.84093993138,5.149999813931011,-0.0842822404454486,-0.08433680878712282],[31657539,10010.993151788682,5.199999941457729,-0.08475447395348332,-0.08480988139438879],[31733366,10034.97175460244,5.249999949998311,-0.08515509927797915,-0.0852113045074535],[31808653,10058.77959442255,5.299999760552308,-0.0854861923401065,-0.08554315407823813],[31883409,10082.419517298906,5.349999450131742,-0.0857497916968011,-0.08580746872317266],[31957644,10105.894685509165,5.3999999276419945,-0.08594790029133158,-0.08600625148112172],[32031364,10129.206996419927,5.449999554370625,-0.08608247382457022,-0.08614145813901099],[32104579,10152.35961230885,5.499999532350958,-0.08615544169826223,-0.08621501824634459],[32177297,10175.355062998062,5.549999858373694,-0.08616869151501866,-0.0862288195598182],[32249525,10198.195562081926,5.5999999717963505,-0.08612407596293467,-0.08618471493844089],[32321270,10220.883323154805,5.649999430524395,-0.08602341466689874,-0.08608452420241823],[32392541,10243.421192266589,5.699999318807402,-0.08586848875223627,-0.08593002870710705],[32463345,10265.811383011645,5.749999459574494,-0.08566104630715318,-0.08572297677796999],[32533689,10288.056108984334,5.799999794316615,-0.08540280173854635,-0.08546508307985233],[32603579,10310.157267551253,5.8499996653833835,-0.08509544038301789,-0.08515803322259949],[32673023,10332.117388534525,5.899999959921742,-0.08474060555535366,-0.08480347082207935],[32742026,10353.938053072985,5.9499995213386,-0.08433992221889243,-0.08440302114843376],[32810596,10375.62179098876,5.999999469344228,-0.08389496631428926,-0.08395826047732449]];const spectra=[[0.38,0.5,0.04718929963455699,0.48677123331601624,0.46492043364227026,0.46140759970545425],[0.51,0.455,0.03936648320589484,0.4869714676284738,0.4651116795849355,0.46140759970545425],[0.698,0.4485722586642568,0.0436089113382237,0.4771735655077845,0.45575359802431437,0.46140759970545425],[1.48,0.462,0.0449,0.39331272005204043,0.3756572037298303,0.46140759970545425]];const costs=[[2,0.0003641687,0.0003642536],[32,0.0003387526,0.0003388536],[106,0.0001577426,0.0001578827],[150,5.29324e-05,5.31579e-05],[190,5.04e-08,5.201e-07],[191,-7.138e-07,-2.34e-07],[200,-6.4923e-06,-5.9075e-06]];
+const el=id=>document.getElementById(id),plot=el('slider');
+const X=b=>56+b*106,Y=t=>22+158*(1-t);
+const rule=(x,y,v,w,color,width=1)=>'<line x1="'+x+'" y1="'+y+'" x2="'+v+'" y2="'+w+'" stroke="'+color+'" stroke-width="'+width+'"/>';
+const txt=(x,y,t,a='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+a+'">'+t+'</text>';
+let grid='';
+for (let u of [0,.25,.5,.75,1]){
+ grid+=rule(56,Y(u),692,Y(u),u===1?'#414963':u===0?'#829596':'#d6e3e1',u===1?2:1)+txt(46,Y(u)+5,u,'end');
+}
+for(let i=0;i<=6;i++){grid+=txt(X(i),224,i)}
+el('grid').innerHTML=grid;
+const xy=(r,d=0)=>X(r[2])+','+Y(r[3]+d);
+el('line').setAttribute('d','M'+rows.map(r=>xy(r)).join(' L'));
+el('ribbon').setAttribute('d','M'+rows.map(r=>xy(r,.008)).concat(rows.slice().reverse().map(r=>xy(r,-.008))).join(' L')+' Z');
+function render(){
+ const [n,k,b,t,ode]=rows[+plot.value];
+ el('degree').textContent=n.toLocaleString('en-US');
+ el('response').textContent=t.toFixed(4);
+ el('power').textContent=(100*t*t).toFixed(2)+'%';
+ el('where').textContent=b.toFixed(2);
+ el('guide').setAttribute('x1',X(b));el('guide').setAttribute('x2',X(b));
+ el('dot').setAttribute('cx',X(b));el('dot').setAttribute('cy',Y(t));
+ const err=k<=30 ? .00027 : .008, g=k<=30?1:t,lo=g-err,hi=g+err;
+ const verdict=lo>0?'Same sign as cold matter':hi<0?'Reversed sign':'The error bound allows either sign';
+ el('verdict').className=hi<0?'over':'';
+ el('verdict').textContent=verdict+' · Signed response between '+(Math.floor(lo*1e5)/1e5).toFixed(5)+' and '+(Math.ceil(hi*1e5)/1e5).toFixed(5)+'.';
+ el('numbers').textContent='Wavenumber '+k.toFixed(4)+' per ruler length. Solving the slower equations gives '+ode.toFixed(5)+'.';
+}
+plot.oninput=render;render();
+for(let [id,v] of [['large',0],['match',20],['flip',110]])el(id).onclick=()=>{plot.value=v;render()};
+function fit(j){
+ ['all','gal','flat'].forEach((id,i)=>el(id).setAttribute('aria-pressed',i+3===j));
+ const x=z=>50+235*z, y=d=>192-500*(d-.28);
+ let s='';
+ for(let v of [.3,.4,.5,.6])s+=rule(50,y(v),432,y(v),'#d3deda')+txt(40,y(v)+5,v.toFixed(1),'end');
+ for(const r of spectra){
+  const cx=x(r[0]),cy=y(r[1]),err=r[2]*500;
+  s+=rule(cx,cy-err,cx,cy+err,'#414963',2)+rule(cx-4,cy-err,cx+4,cy-err,'#414963',2)+rule(cx-4,cy+err,cx+4,cy+err,'#414963',2)+'<circle cx="'+cx+'" cy="'+cy+'" r="4" fill="#414963"/>';
+  s+=rule(cx-9,y(r[j]),cx+9,y(r[j]),'#00726e',4)+txt(cx,207,r[0].toFixed(2));
+ }
+ el('chart').innerHTML=s+txt(243,233,'Redshift');
+ el('read').textContent=spectra[3][j].toFixed(4)+' vs 0.4620';
+ el('caption').textContent=({3:'Using all four bins gives a fit statistic of 4.00 for three degrees of freedom. The quasar measurement helps set this prediction.',4:'Calibrating with galaxies alone leaves the quasar measurement 1.72 combined standard errors above the prediction.',5:'A constant signal fits these four measurements better. Its fit statistic is 1.14 for three degrees of freedom.'})[j];
+}
+for(let [id,v] of [['gal',4],['all',3],['flat',5]])el(id).onclick=()=>fit(v);fit(4);
+el('modes').innerHTML=costs.map(([n,lo,hi])=>'<tr><td>'+n+'</td><td>'+(Math.floor(lo*1e9)/1000).toFixed(3)+'</td><td>'+(Math.ceil(hi*1e9)/1000).toFixed(3)+'</td><td class="'+(lo>0?'cool':'warm')+'">'+(lo>0?'Positive':'Negative')+'</td></tr>').join('');
+const degreePick=el('degreePick');
+function profile(n,middle,amp){
+ let path='';
+ for(let i=0;i<=720;i++){
+   const t=i*Math.PI/720;
+   const u=i===0?1:i===720?(-1)**n:Math.sin((n+1)*t)/((n+1)*Math.sin(t));
+   path+=(i===0?'M':' L')+(20+680*i/720)+','+(middle-amp*u);
+ }
+ return path;
+}
+function pair(){
+ const n=Number(degreePick.value);
+ el('pair').textContent=n+' → '+(2*n);
+ el('source').setAttribute('d',profile(n,55,44));el('out').setAttribute('d',profile(2*n,169,-43));
+}
+degreePick.oninput=pair;pair();
+</script></body></html>

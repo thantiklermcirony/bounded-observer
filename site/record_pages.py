@@ -1,0 +1,124 @@
+"""Public navigation and working copies of the 22 December interactive studies."""
+from html import escape as esc
+from pathlib import Path
+import json,posixpath,re
+import discovery as d
+
+F='papers/records-2026-12-22/'
+P=F+'collection/'
+BASE=d.ROOT/F
+C=BASE/'collection'
+SOURCE=d.PAGE_OF+P
+READ=d.PAGE_OF+F+'read/'
+def load():
+    return json.loads((BASE/'catalog.json').read_text(encoding='utf8'))
+
+def portal(shell):
+    data=load()
+    group={'R':('From a return to a record','The reconstruction proof is R01. Follow the apparatus through matter, motion and memory. R13 is the latest combined result.'),
+           'C':('The 52 chapters','The original chapter numbers run from clocks and gravitational models through the sky, matter, prediction and learning. Each guide explains its own premises.'),
+           'S':('Companions and controls','A source reappearing in two editions counts once as an argument. S06 restores a direct link to the earlier ninth-tick study.')}
+    body='''<style>
+#collection{max-width:1080px;margin:auto;padding-bottom:4rem}
+#collection h1{font-size:clamp(2.45rem,6vw,4.9rem);max-width:17ch;line-height:1.06}
+#collection .lead22{max-width:73ch;font-size:1.14rem;line-height:1.6}
+#collection h2{font-size:clamp(1.8rem,4vw,2.8rem);margin:2.5rem 0 1rem}
+#collection .rail22{display:flex;gap:.7rem 1.4rem;flex-wrap:wrap;margin:1rem 0}
+#collection a{text-decoration:underline;text-underline-offset:4px}
+#collection .featured22{background:#143f38;color:#fffdf3;padding:clamp(1rem,3vw,2.1rem);border-radius:12px;margin:1.6rem 0;display:grid;grid-template-columns:1.45fr 1fr;gap:2rem;align-items:center}
+#collection .featured22 h2{margin:0 0 .7rem;color:#fffdf3}
+#collection .featured22 p{line-height:1.53;color:#e1f0e9}
+#collection .featured22 a{color:#c3f2de}
+#collection .bars22 b{display:block;font-size:1.1rem;line-height:1.5}
+#collection .bars22 i{display:block;height:13px;background:#a5ebc6;border-radius:2px;margin:.6rem 0 1.15rem}
+#collection .bars22 small{color:#e1f0e9}
+#collection .find22{border:1px solid #a1b4ad;border-radius:10px;padding:1.1rem;display:grid;grid-template-columns:1fr auto;gap:.75rem}
+#collection input,#collection select{min-width:0;padding:.65rem;font:inherit;border:1px solid #537266;border-radius:4px;background:white;color:#143f38}
+#collection .line22{display:grid;grid-template-columns:3.3rem 1fr auto;gap:.9rem;padding:1rem 0;border-top:1px solid #b9c6c2;align-items:baseline}
+#collection .line22 strong{font:600 .92rem/1.5 monospace;color:#176753}
+#collection .line22 a{font-size:.99rem}
+#collection .line22 span{display:flex;gap:.5rem .9rem;flex-wrap:wrap}
+#collection .line22>a{font-size:1.08rem;text-decoration:none;font-weight:550}
+#collection .line22>a:hover{text-decoration:underline}
+#collection .find22+div{overflow-wrap:anywhere;font-size:.98rem;padding:.65rem 0}
+#collection .find22+div a{display:block;padding:.45rem 0}
+#collection .quiet22{color:#42695f;font-size:.95rem;line-height:1.6}
+#collection section{scroll-margin-top:2rem}
+@media(max-width:735px){#collection .featured22,#collection .find22{grid-template-columns:1fr;gap:.8rem}#collection .line22{grid-template-columns:2.8rem 1fr;gap:.4rem}#collection .line22 span{grid-column:2}}
+</style>
+<div id="collection"><div class="opener"><p class="over">Daniel John Murray &nbsp; / &nbsp; Research in progress &nbsp; / &nbsp; 22 December 2026</p>
+<h1>What can a record reveal?</h1>
+<p class="lead22">A clock has to be made of something. So does the memory that counts its turns. Can the same mathematical law describe what is measured, the device that measures it and the information that survives?</p></div>
+<div class="rail22"><a href="#R">13 linked studies</a><a href="#C">52 chapters</a><a href="#S">Companions</a><a href="#find">Search proofs and files</a><a href="papers.html">Earlier editions</a></div>
+<section class="featured22"><div><h2>Catch the clock in the act</h2><p>Three machines copy a bit perfectly and return to the start. Stop halfway and compare the same joint event on two inputs. Under precise restrictions, the difference reveals a constraint on which parts interact.</p>
+<div class="rail22"><a href="records/00-RELAY.html">Try the model</a><a href="records/Inside-Relay/Clock-writes.pdf">Read the paper</a><a href="@SRC@Inside-Relay/RelayLaw.lean#L100">Read the theorem</a></div></div>
+<div class="bars22"><b>50 points · Minimum preparation cost</b><i></i><b>25 points · Pairwise at the width limit</b><i style="width:50%;background:#ffb780"></i>
+<small>Probability difference in percentage points. Exact model values, pending physical testing.</small></div></section>
+<p class="lead22"><strong>What remains open?</strong> Different interactions can have identical energy levels and preparation cost. The programme has yet to derive the actual interaction, particle spectrum or cosmic history of our universe from the starting rule.</p>
+<div class="rail22"><a href="@ROOT@README.md">Premises and results</a><a href="@ROOT@CHECKS.md">Reproduce the checks</a><a href="@READ@Inside-Relay/Tests.md">Controls and proposed test</a><a href="@ROOT@PROOFS.md">Formal sources</a><a href="claims.html?kind=F">Failed extensions</a></div>
+<section id="find"><h2>Find a proof or a paper</h2><p class="quiet22">Search this edition by question, file, definition or theorem name. A source match locates an argument. The checks for each study specify what has been verified. For all indexed libraries use the <a href="proofs.html">combined Lean directory</a>.</p>
+<div class="find22"><input type="search" id="lookup22" aria-label="Search research files" placeholder="Try PairGap, local gravity, memory or clock"><select id="kind22" aria-label="Source type"><option value="">All files</option>'''
+    for typ in ['Writing','Lean','Interactive','PDF','Code','Evidence and files']:
+        body+=f'<option value="{typ}">{typ} ({sum(x[1]==typ for x in data["items"])})</option>'
+    body+='</select></div><div id="matches22" aria-live="polite"></div></section>'
+    for key,(title,note) in group.items():
+        body+=f'<section id="{key}"><h2>{title}</h2><p class="quiet22">{note}</p>'
+        for r in data['sections']:
+            if r['code'][0]!=key:continue
+            k=r['path']+'/'
+            urls=[('records/'+r['live'],'Try it')] if r['live'] else []
+            if r['entry']:urls.append((SOURCE+k+r['entry'],'Lean'))
+            if r['check']:urls.append(((READ if r['check'].endswith('.md') else SOURCE)+k+r['check'],'Checks'))
+            urls.append((d.FOLDER_OF+P+k[:-1],'Files'))
+            links=''.join(f'<a href="{esc(u)}">{t}</a>' for u,t in urls)
+            body+=f'<div class="line22" id="{r["code"]}"><strong>{r["code"]}</strong><a href="{READ+k}README.md">{esc(r["title"])}</a><span>{links}</span></div>'
+        body+='</section>'
+    body+='''<div class="rail22"><a href="@INTERNAL@">Triangle and clock supplement</a><a href="@ROOT@ORDER.md">Printable reading order</a><a href="#find">Back to search</a></div></div>
+<script type="application/json" id="inventory22">'''+json.dumps(data['items'],ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')+'''</script>
+<script>
+(()=>{
+ const el=id=>document.getElementById(id),data=JSON.parse(el('inventory22').textContent);
+ const clean=x=>x.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+ const rows=data.map(([p,k,t,n])=>[p,k,t,n,clean(p+' '+t+' '+(n||[]).map(r=>r[1]).join(' '))]);
+ const input=el('lookup22'),type=el('kind22'),out=el('matches22');
+ function search(){
+   out.replaceChildren();const q=clean(input.value),kind=type.value;
+   if(!q&&!kind)return;
+   const found=rows.filter(([p,k,t,n,s])=>(!kind||k===kind)&&q.split(' ').every(w=>s.includes(w)));
+   const h=document.createElement('strong');h.textContent=found.length+' matching files'+(found.length>60?' · First 60 shown. Add a term to narrow the list.':'');out.append(h);
+   for(const [p,k,t,n] of found.slice(0,60)){
+    const hit=n&&q&&n.find(r=>clean(r[1]).includes(q.split(' ').at(-1)));
+    const a=document.createElement('a');
+    a.href=(['Interactive','PDF'].includes(k)?'records/':k==='Writing'?'@READ@':'@SRC@')+p+(hit?'#L'+hit[0]:'');
+    a.textContent=p+(hit?' · '+hit[1]+' · line '+hit[0]:k==='Writing'?' · '+t:'');out.append(a)
+   }
+ }
+ input.oninput=search;type.onchange=search;search()
+})()
+</script>'''
+    body=body.replace('@SRC@',SOURCE).replace('@READ@',READ).replace('@ROOT@',d.PAGE_OF+F).replace('@INTERNAL@',d.PAGE_OF+'papers/internal-record-2026-12-21/README.md')
+    return shell('records','What can a record reveal?', 'Search the Bounded Observer working papers, Lean proofs, calculations and interactive studies on quantum clocks, gravity, cosmology and memory.',body)
+
+def copies():
+    for p in sorted(C.rglob('*.html')):
+        part=p.relative_to(C).as_posix()
+        name='records/'+part
+        def link(m):
+            url=m[2]
+            if not url or url.startswith(('#','http:','https:','mailto:','data:','javascript:')):return m[0]
+            path=posixpath.normpath(posixpath.join(posixpath.dirname(part),url))
+            if path.split('#')[0].endswith(('.html','.pdf')):return m[0]
+            return m[1]+(READ if path.split('#')[0].endswith('.md') else SOURCE)+path+m[3]
+        s=re.sub(r'''(href=["'])([^'"]*)(["'])''',link,p.read_text(encoding='utf8'),flags=re.I)
+        if 'const link=(f,title,cls=' in s:
+            s=s.replace("href=\"'+path+'/'+f+'\"", """href="'+(/\\.(html|pdf)$/.test(f)?'':f.endsWith('.md')?'"""+READ+"""':'"""+SOURCE+"""')+path+'/'+f+'" """.strip())
+        # A few older pages rely on optional HTML head and body tags.
+        if '</head>' not in s.lower():
+            s=re.sub(r'(<html\b[^>]*>)',r'\1<head>',s,count=1,flags=re.I)
+            s=re.sub(r'(?=<(?:body|header|main|nav|section|div)\b)',r'</head>',s,count=1,flags=re.I)
+        if 'name="description"' not in s.lower():
+            s=s.replace('</head>','<meta name="description" content="An interactive working model from Daniel John Murray’s Bounded Observer programme. Read the linked study for assumptions and limits."></head>',1)
+        nav='<div style="font:500 14px/1.4 system-ui;padding:9px 4%;background:#123f38;color:white"><a style="color:white;text-decoration:underline" href="'+d.BASE+'records.html">← Bounded Observer · All studies</a> &nbsp; / &nbsp; <a style="color:white;text-decoration:underline" href="'+SOURCE+part+'">Source</a></div>'
+        if re.search(r'<body\b',s,re.I):s=re.sub(r'(<body\b[^>]*>)',lambda m:m[0]+nav,s,count=1,flags=re.I)
+        else:s=s.replace('</head>','</head><body>'+nav,1)
+        yield name,'\n'.join(line.rstrip() for line in d.put(s,name).splitlines()).rstrip()+'\n'

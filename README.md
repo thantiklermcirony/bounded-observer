@@ -2,13 +2,32 @@
 
 # The Bounded Observer
 
-**Daniel John Murray · Ongoing research · 21 December 2026**
+**Daniel John Murray · Ongoing research · 22 December 2026**
 
 Before writing down what the world is made of, ask what someone inside it can do. Send a signal. Receive a return. Keep a mark. Compare it with another. **What mathematical structure must those comparisons have?**
 
 **The first result is an equivalence.** Start with trips that can be joined and reversed, an identity trip and complex weights for returns. Require positivity for every finite mixture of journeys with identical travellers exchanging endpoints. This holds **if and only if** finite complex matrices reproduce every return by their traces. The matrix size is derived. It equals the weight of staying put.
 
 [**Read the exact law**](papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L107) · [Where the size comes from](papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L215) · [Lean proof in both directions](papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L257) · [Prior work](papers/one-law-2026-12-17/REVIEWER_GUIDE.md)
+
+[**Explore the 22 December collection**](https://thantiklermcirony.github.io/bounded-observer/records.html) · [Reading order](papers/records-2026-12-22/ORDER.md) · [Search the proofs](https://thantiklermcirony.github.io/bounded-observer/records.html#find) · [Reproduce the checks](papers/records-2026-12-22/CHECKS.md)
+
+## Can you tell how a record was written?
+
+Give three machines a bit. Each copies it perfectly in one tick and resets in two. **Stop halfway.** A joint reading can distinguish the interactions. In the exact quantum model the probability difference between inputs is **50 percentage points** at minimum preparation cost and **25 points** for pair interactions at their returning bandwidth threshold.
+
+[**Run the comparison**](https://thantiklermcirony.github.io/bounded-observer/records/00-RELAY.html) · [Eight-page paper](papers/records-2026-12-22/collection/Inside-Relay/Clock-writes.pdf) · [Combined theorem in Lean](papers/records-2026-12-22/collection/Inside-Relay/RelayLaw.lean#L100) · [Limits and proposed experiment](papers/records-2026-12-22/read/Inside-Relay/Tests.md)
+
+The same spectrum of energy levels and the same preparation cost can support **copying or ignoring the input**. The interaction changes. This gives a concrete limit to what equilibrium alone can explain. The result is mathematical. It has yet to face a physical test.
+
+| Follow a question | Read the result | Check its limits |
+|---|---|---|
+| How much mathematics follows from one exchange rule? | [Finite trace representation](papers/one-law-2026-12-17/THE_ONE_LAW.md) | [Which descriptions can still agree?](papers/records-2026-12-22/read/One-Proof/Counterexample.md) |
+| How can two observers share a time? | [The shared clock](papers/records-2026-12-22/read/Inside-Reuse/README.md) | [Two-way influence](papers/records-2026-12-22/read/Inside-Atlas/README.md) |
+| Can charges, matter and geometry be reconstructed? | [Counting matter](papers/records-2026-12-22/read/Matter/README.md) · [A working reference](papers/internal-record-2026-12-21/README.md) | [Gravity assumptions](papers/records-2026-12-22/read/Common-Cone/README.md) · [Sky data](papers/records-2026-12-22/read/Forest/Survey.md) |
+| What connects order, memory and learning? | [Negentropy](papers/records-2026-12-22/read/Collective/Negentropy.md) · [Prediction](papers/records-2026-12-22/read/Locality/README.md) | [Correction](papers/records-2026-12-22/read/Learning/README.md) · [Usable order](papers/records-2026-12-22/read/Selection-Clock/Work.md) |
+
+The [project proof index](proofs/README.md) lists 5,551 public theorems and lemmas, including supporting results. The [new formal directory](papers/records-2026-12-22/PROOFS.md) covers 306 Lean files, including reused prerequisites. The [latest study](papers/records-2026-12-22/read/Inside-Relay/Checks.md) has 90 locally checked declarations in 23 files. [The 383 selected claims](docs/claims.md) include derivations, open tests and failures. These counts describe the record of work. The choice of universal dynamics, physical particle content and the emergence of life and conscious experience remain open.
 
 **Why begin here?** A complete map can show two boundaries with six and four links. An observer can hear identical echoes from both, at every time. Even the best AI given only those echoes has a 50% chance of identifying an equally likely location. Change the available measurement and the difference becomes visible. The framework tells us when to stop improving a predictor and change the experiment.
 

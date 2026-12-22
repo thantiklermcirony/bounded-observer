@@ -1,0 +1,160 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Bounded Observer · What does it take to write a record?</title>
+<style>
+:root{--bg:#f7f5ef;--ink:#163d37;--dim:#47655d;--edge:#c4d1c9;--a:#ae491e;--b:#006853;--mint:#beedcf}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.53 system-ui,sans-serif}
+main{width:min(1080px,92%);margin:auto;padding:22px 0 44px}a{color:var(--b);text-underline-offset:4px}
+header,nav,.buttons,.line,.summary{display:flex;gap:14px;flex-wrap:wrap;align-items:center}header{justify-content:space-between;border-bottom:1px solid var(--edge);padding-bottom:14px}
+nav{font-size:.91rem;gap:18px}.cap,header b,.key{font-size:.73rem;text-transform:uppercase;letter-spacing:.15em;font-weight:750}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:Georgia,serif;letter-spacing:-.035em;font-weight:400;line-height:1.09}
+h1{font-size:clamp(2.45rem,5.4vw,4.6rem);margin:14px 0}h2{font-size:2rem}h3{font-size:1.48rem}p{max-width:78ch}
+.intro{padding:27px 0}.intro p{font-size:1.07rem;max-width:76ch}.cap{color:var(--a)}
+.lab{background:#fffdf8;border:1px solid var(--edge);border-radius:16px;overflow:hidden}
+.buttons{padding:13px;gap:7px;background:#e8eee8}
+button{font:600 .91rem system-ui,sans-serif;cursor:pointer;border:1px solid transparent;padding:10px 14px;border-radius:20px;color:var(--ink);background:#fffdf8}
+button:hover{border-color:var(--b)}button[aria-pressed=true]{color:white;background:var(--ink)}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #de8525;outline-offset:2px}
+.labgrid{display:grid;grid-template-columns:1fr 1.18fr;align-items:stretch}
+#diagram{background:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#e6f9ec;min-height:285px;padding:8px 18px 18px}
+svg{width:100%;max-width:404px;height:auto;display:block}#caption{font-size:.92rem;color:var(--mint);text-align:center}svg text{font-family:system-ui,sans-serif;font-size:15px;fill:#ebfaf1}
+.results{padding:24px;display:grid;align-content:center;gap:15px}.line{justify-content:space-between;gap:8px}
+.num{font:600 1.55rem/1.2 ui-monospace,monospace;letter-spacing:-.04em}.key{color:var(--dim)}
+.track{background:#ecece4;height:12px;border-radius:8px;margin-top:6px;overflow:hidden;position:relative}
+.bar{position:absolute;height:100%;border-radius:8px}#r2,.two{color:var(--a)}#r3,.three{color:var(--b)}
+#b2{background:var(--a)}#b3{background:var(--b)}.signed .track:after{content:"";height:100%;position:absolute;width:1px;left:50%;background:var(--ink)}#note{min-height:3em}
+.summary{padding:14px 20px;border-top:1px solid var(--edge);gap:8px 15px;font-size:.9rem;color:var(--dim)}
+.counter{display:grid;grid-template-columns:1.16fr 1fr;gap:26px;padding:26px 0;border-bottom:1px solid var(--edge);align-items:center}.counter p{margin-top:10px}
+.cost{background:#e3eee6;border-radius:14px;padding:18px;font-size:.94rem}input{width:100%;accent-color:var(--b);margin:15px 0}
+#bits{font-size:1.02rem}.docs{padding-top:26px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 25px;margin-top:20px}
+article{border-top:1px solid var(--edge);padding:16px 0}article p{color:var(--dim);margin:9px 0;font-size:.96rem}article a{font-size:.92rem}
+footer{margin-top:12px;padding-top:19px;border-top:1px solid var(--edge);font-size:.94rem}
+@media(max-width:785px){.labgrid,.counter{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}#diagram{min-height:0}svg{max-width:335px}nav{gap:12px}.buttons{gap:5px}button{font-size:.83rem;padding:10px 11px}.results{padding:18px}.intro{padding:19px 0}}
+@media(max-width:560px){.cards{grid-template-columns:1fr}header{gap:9px}h2{font-size:1.7rem}.intro p{font-size:1rem}.counter{gap:16px}.num{font-size:1.26rem}}
+#diagram svg{max-width:490px}#diagram{padding:18px 20px}#diagram text{font-size:14px}
+.results input{margin:9px 0 0}.buttons span{margin-right:auto}.buttons{align-items:center}
+#state{min-height:3.1em;font-size:.94rem;color:var(--dim)}
+.choice{display:flex;gap:22px;justify-content:center;font-size:.85rem;margin-top:8px}
+.choice span:before{content:"";display:inline-block;background:#a5ecc5;width:18px;height:3px;vertical-align:middle;margin-right:5px}.choice span+span:before{background:#ffb580}
+#signal,#reply{color:var(--b)}#offset{color:var(--a)}#gain{background:var(--ink)}
+output{font-variant-numeric:tabular-nums}.fig{border-top:1px solid var(--edge);padding-top:12px}
+#back{padding:5px 12px;font-size:.85rem;background:#e3eee6}
+.box{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+#units{margin:9px 0}.headline{font-weight:600;margin-top:6px;font-size:1.07rem;}
+@media(max-width:580px){.choice{gap:9px;font-size:.8rem}.buttons span{flex-basis:100%}.buttons{padding:13px 11px}.buttons button{padding:9px 10px}#diagram{padding:15px 9px}}
+</style><meta name="description" content="An interactive working model from Daniel John Murray’s Bounded Observer programme. Read the linked study for assumptions and limits.">
+<!-- discovery:start -->
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/records/00-RELAY.html">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/records/00-RELAY.html">
+<meta property="og:title" content="The Bounded Observer · What does it take to write a record?">
+<meta property="og:description" content="An interactive working model from Daniel John Murray’s Bounded Observer programme. Read the linked study for assumptions and limits.">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Bounded Observer · What does it take to write a record?">
+<meta name="twitter:description" content="An interactive working model from Daniel John Murray’s Bounded Observer programme. Read the linked study for assumptions and limits.">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta name="twitter:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/records/00-RELAY.html",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/records/00-RELAY.html",
+ "name": "The Bounded Observer · What does it take to write a record?",
+ "description": "An interactive working model from Daniel John Murray’s Bounded Observer programme. Read the linked study for assumptions and limits.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ },
+ "dateModified": "2026-12-22"
+}
+</script>
+<!-- discovery:end -->
+</head>
+<body><div style="font:500 14px/1.4 system-ui;padding:9px 4%;background:#123f38;color:white"><a style="color:white;text-decoration:underline" href="https://thantiklermcirony.github.io/bounded-observer/records.html">← Bounded Observer · All studies</a> &nbsp; / &nbsp; <a style="color:white;text-decoration:underline" href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-22/collection/00-RELAY.html">Source</a></div><main>
+<header><b>The Bounded Observer</b><nav><a href="Inside-Relay/Clock-writes.pdf">Paper</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-22/collection/Inside-Relay/RelayLaw.lean">Lean proof</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-22/read/Inside-Relay/Checks.md">Reproduce</a><a href="00-EXPLORE.html">Programme map</a></nav></header>
+<section class="intro"><div class="cap">Time &amp; memory &nbsp; / &nbsp; Finite quantum model</div>
+<h1>Catch the clock in the act.</h1>
+<p>Three machines copy a bit perfectly, then reset. At the tick they look identical. Stop halfway. Give each machine a 1, then a 0, and compare what it writes.</p></section>
+<section class="lab" aria-label="Copying experiment">
+<div class="buttons"><span class="key">Choose a machine</span><button id="opt" aria-pressed="true">Minimum cost</button><button id="sep" aria-pressed="false">Pair A</button><button id="both" aria-pressed="false">Pair B</button></div>
+<div class="labgrid"><div id="diagram">
+<svg id="plot" viewBox="0 0 460 278" role="img" aria-label="Signal minus control for both kinds of machine, from the start to the first tick"></svg>
+<div class="choice"><span>Minimum cost</span><span>Both pair designs</span></div>
+</div>
+<div class="results">
+<div><div class="line"><label for="step" class="key">Stop at <output id="time">50%</output> of a tick</label><button id="back">Halfway</button></div>
+<input id="step" type="range" min="0" max="100" step="1" value="50"></div>
+<div><div class="line"><span>Input 1 · signal</span><output id="signal" class="num"></output></div><div class="track"><div id="b3" class="bar"></div></div></div>
+<div><div class="line"><span>Input 0 · control</span><output id="offset" class="num"></output></div><div class="track"><div id="b2" class="bar"></div></div></div>
+<div class="fig"><div class="line"><strong>Signal − control</strong><output id="diff" class="num" aria-live="polite"></output></div><div class="track"><div id="gain" class="bar"></div></div></div>
+<p id="state"></p></div></div>
+<div class="summary"><span><strong>What counts?</strong> The source still holds its input, the receiver reads 1 and the clock reads 1. Each bar gives the chance of all three in the same trial. These are calculated probabilities.</span></div></section>
+<section class="counter">
+<div><div class="cap">A second question</div><h2>What if everyone needs a clock?</h2>
+<p>Give every group its own binary clock, with no interactions between groups. Require every clock to show the right time at the tick. How likely is the whole set to have reached that state halfway through?</p>
+<p>Here the measurement checks the whole target state. It uses one starting state. The calculation above compares two different inputs.</p></div>
+<div class="cost"><div class="line"><label for="units"><strong>Independent groups</strong></label><output id="count" class="num"></output></div><input id="units" type="range" min="1" max="8" value="3">
+<div class="line"><span>Minimum width × tick</span><output id="width" class="num"></output></div>
+<div class="line"><span>Halfway arrival at this limit</span><output id="reply" class="num"></output></div>
+<p>Width is the energy range in units with ℏ = 1. <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-22/read/Inside-Relay/Proof.md">Paper proof, sections 6–8</a></p></div>
+</section>
+<section class="docs"><h2>What the result means</h2>
+<div class="cards">
+<article><h3>The price of a blank</h3><p>A blank receiver occupies space in the apparatus. At finite energy range the unused states have a strictly positive equilibrium weight. This raises the minimum preparation cost.</p><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-22/read/Inside-Relay/README.md">Read the result</a></article>
+<article><h3>What the price misses</h3><p>The same energy levels and cost allow copying or ignoring the input. Which parts interact decides what gets written. See why the cheapest copier needs a joint interaction.</p><a href="Inside-Relay/Clock-writes.pdf">Open the eight-page paper</a></article>
+<article><h3>Where the test breaks</h3><p>Pair designs here use a static generator, exact reset and the narrowest possible energy range for that task. Increase the range and another curve becomes possible.</p><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-22/read/Inside-Relay/Tests.md">Check the counterexample</a></article>
+</div></section>
+<footer>Daniel John Murray &nbsp; · &nbsp; Research in progress &nbsp; · &nbsp; 22 December 2026 &nbsp; · &nbsp; <a href="00-ODDS.html">Previous experiment</a> &nbsp; · &nbsp; <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-22/read/Inside-Relay/Checks.md">Proof index</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id),choices=['opt','sep','both'],d=s=>(1-Math.cos(Math.PI*s))/2;
+const fmt=v=>Number((100*v).toFixed(2))+'%';
+let model='opt';
+const x=s=>53+379*s,y=p=>237-197*p;
+function plot(s){
+ let a='<text x="54" y="18" fill="#fff">Signal − control</text>';
+ for(let q of [0,.25,.5,.75,1]){
+ a+='<path d="M53 '+y(q)+'H432 M'+x(q)+' 40V237" stroke="#3c6057"/><text x="46" y="'+(5+y(q))+'" text-anchor="end">'+fmt(q)+'</text><text x="'+x(q)+'" y="261" text-anchor="middle">'+fmt(q)+'</text>';
+ }
+ a+='<path stroke="#f9f7ed" stroke-dasharray="5 5" d="M'+x(s)+' 31V237"/>';
+ for(let r of [1,2]){
+ let color=r===1?'#a5ecc5':'#ffb580',active=(model==='opt')===(r===1);
+ let path=Array.from({length:151},(_,j)=>(j?'L':'M')+x(j/150).toFixed(2)+' '+y(d(j/150)**r).toFixed(2)).join('');
+ a+='<path stroke="'+color+'" fill="none" stroke-width="'+(active?4.5:2.1)+'" d="'+path+'"/><circle cx="'+x(s)+'" cy="'+y(d(s)**r)+'" r="'+(active?7:4)+'" fill="'+color+'" stroke="#163d37" stroke-width="2"/>';
+ }
+ $('plot').innerHTML=a;
+}
+function render(){
+ let s=+$('step').value/100,v=d(s),first=model==='sep'?v*v:v,second=model==='both'?v*(1-v):0;
+ $('time').value=fmt(s);
+ for(const [item,bar,val] of [['signal','b3',first],['offset','b2',second],['diff','gain',first-second]]){
+  $(item).value=fmt(val);$(bar).style.width=(100*val)+'%';
+ }
+ for(const id of choices)$(id).setAttribute('aria-pressed',String(id===model));
+ $('state').textContent=s===0?'The receiver starts blank for both inputs.':s===1?'All three machines have now copied the bit perfectly.':model==='opt'?'All three parts interact. The control stays at zero. Compare Pair B to see why the control matters.':model==='sep'?'Pair A flips the clock independently. The source controls the receiver. Both flips must succeed on input 1.':'Pair B flips clock and receiver together. The signal matches the minimum-cost machine, but the control rises as well.';
+ plot(s);
+}
+function groups(){let n=+$('units').value;$('count').value=n;$('width').value=(n===1?'':n)+'π';$('reply').value=fmt(2**(-n))}
+$('step').oninput=render;$('back').onclick=()=>{$('step').value=50;render()};
+for(const id of choices)$(id).onclick=()=>{model=id;render()};
+$('units').oninput=groups; render();groups()
+</script></body></html>

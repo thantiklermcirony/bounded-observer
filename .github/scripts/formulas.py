@@ -18,7 +18,9 @@ import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-FROZEN = ("papers/library-2026-10-12/", "papers/capstone/", "philosophy/editions/", "site/")
+# The source bundle retains the dated checksums. catalogue.py separately generates
+# and verifies a live GitHub math edition of every Markdown source in read/.
+FROZEN = ("papers/records-2026-12-22/collection/", "papers/library-2026-10-12/", "papers/capstone/", "philosophy/editions/", "site/")
 RISK = re.compile(r"\\[^A-Za-z\s]|\*|[!-/:-@\[\]^`{-~]_|<[A-Za-z/!?]|~|\]\(|&")
 INLINE = re.compile(r"(?<![\\$`])\$(?![\s$`])((?:\\\$|[^$\n])+?)(?<![\s\\`])\$(?![\d$`])")
 CODE = re.compile(r"(`+)(?!`).+?(?<!`)\1(?!`)")

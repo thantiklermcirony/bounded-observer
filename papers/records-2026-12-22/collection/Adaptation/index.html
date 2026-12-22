@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The same cue, a different answer · Bounded Observer</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f5ee;color:#1d3238;font:16px/1.55 system-ui,sans-serif}main{max-width:1010px;margin:auto;padding:24px 34px 42px}header,nav,.flex,.keys,.legend{display:flex;gap:14px;align-items:center;flex-wrap:wrap}header,.flex{justify-content:space-between}a{color:inherit;text-underline-offset:4px}nav{font-size:14px}header{border-bottom:1px solid #95a8a1;padding-bottom:15px}.label,header strong{font-size:12px;text-transform:uppercase;letter-spacing:.11em;font-weight:720}h1,h2{font:normal clamp(39px,6vw,60px)/1.09 Georgia,serif;margin:25px 0 12px;letter-spacing:-.035em}h2{font-size:32px;margin-top:10px}p{margin:10px 0;max-width:78ch}.intro{font-size:18px;max-width:77ch;margin-bottom:24px}.panel{background:#172f3c;color:#fbf9ed;border-radius:14px;padding:24px 28px}.label{color:#38635b}.panel .label{color:#a9decb}button{cursor:pointer;border:1px solid #799199;border-radius:20px;padding:7px 15px;background:transparent;color:inherit;font:inherit;font-size:15px}button:hover,button[aria-pressed=true]{color:#17343a;background:#b6f0da;border-color:#b6f0da}button:focus-visible{outline:3px solid #f9b061;outline-offset:3px}.keys{gap:7px}.work{display:grid;grid-template-columns:1fr 1fr;gap:40px;padding-top:23px}.pairs{display:grid;grid-template-columns:1.6fr repeat(4,1fr);align-items:center;gap:8px;text-align:center}.pairs span:first-of-type,.rowname{text-align:left;font-size:14px}.pairs button{padding:3px 4px;border-radius:8px;font-size:23px}.pairs i{font-style:normal;font-size:24px}.muted{font-size:14px;color:#b8cdd6}.ask{border-top:1px solid #536d74;padding-top:13px;margin:19px 0 2px}.ask button{padding:2px 16px;font-size:21px}.result{font:normal 32px/1.15 Georgia,serif;font-variant-numeric:tabular-nums}.axis{background:#38515d;position:relative;height:12px;border-radius:2px;margin:12px 0 5px}.axis:after{content:"";position:absolute;left:50%;top:-4px;width:1px;background:white;height:20px}.axis div{position:absolute;height:100%;background:#ffbe73;transition:left .2s,width .2s}#mbar{background:#98ddc7}.muted.flex{font-size:12px;margin-bottom:12px}.panel .foot{border-top:1px solid #536d74;padding-top:15px;margin:19px 0 0}.details{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;margin:25px 0}.fig{border-radius:12px;background:#e1ebe5;padding:18px 20px}.fig h2{font-size:24px}.fig strong{font-variant-numeric:tabular-nums}.track{background:#c3d4cc;margin:5px 0 8px}.track div{height:10px;background:#216f67}.track .old{background:#b96527}.note{font-size:14px;color:#455f64}.aside{border-top:1px solid #a6bab3;padding:18px 0}footer{border-top:1px solid #a6bab3;padding:14px 0}#description{color:#cbe9e0}.gridlabel{font-size:15px}.sep{margin-top:15px}#sum{color:#ffbe73}
+@media(max-width:725px){main{padding:16px 15px 30px}.intro{font-size:16px}.panel{padding:18px 16px}.work,.details{grid-template-columns:1fr;gap:16px}.label{font-size:11px}.gridlabel{font-size:14px}button{padding:7px 12px;font-size:14px}.pairs{gap:7px}.result{font-size:29px}nav{font-size:13px}.fig{padding:15px}.muted{font-size:13px}.panel .foot{margin-top:12px}h2{font-size:28px}.details{margin:20px 0}}
+</style></head>
+<body><main>
+<header><strong>Bounded Observer &nbsp; / &nbsp; Research draft</strong><nav><a href="README.md">Guide</a><a href="Learn.md">Mechanism</a><a href="Checks.md">Verification</a></nav></header>
+<h1>The same cue, a different answer</h1>
+<p class="intro">A travelling wave meets four examples. Each cue and answer turns its internal direction. The next cue reads out the relationship it has retained. Change the pairings and watch the prediction change.</p>
+<section class="panel">
+<div class="flex"><div class="label">Four earlier examples</div><div class="keys" id="presets"><button>Same</button><button>Mixed</button><button>Balanced</button><button>Opposite</button></div></div>
+<div class="work"><div>
+<div class="pairs"><span></span><span class="muted">1</span><span class="muted">2</span><span class="muted">3</span><span class="muted">4</span>
+<div class="rowname">Cue</div><i>+</i><i>−</i><i>+</i><i>−</i>
+<div class="rowname">Answer</div><button class="bit"></button><button class="bit"></button><button class="bit"></button><button class="bit"></button>
+</div>
+<p class="muted">Select any answer to flip its sign.</p>
+<div class="flex ask"><span class="label">New cue</span><div class="keys" id="query"><button aria-label="Positive cue">+</button><button aria-label="Negative cue">−</button></div></div>
+<p id="sum"></p>
+</div><section aria-live="polite">
+<div class="flex"><span class="gridlabel">One rotation channel</span><span id="sine" class="result"></span></div>
+<div class="axis"><div id="sbar"></div></div><div class="muted flex"><span>−1</span><span>0</span><span>+1</span></div>
+<div class="flex"><span class="gridlabel">Two rotation channels</span><span id="mean" class="result"></span></div>
+<div class="axis"><div id="mbar"></div></div><div class="muted flex"><span>−1</span><span>0</span><span>+1</span></div>
+<div id="description"></div></section></div>
+<p class="foot muted">The display uses the ideal rotation formulas. The calculated response of the finite waves is within 0.005 under the stated conditions. The numbers are signed predictions. Zero means no preference.</p></section>
+<div class="details">
+<section><div class="label">Existing laboratory records</div>
+<h2>How useful was the rule?</h2>
+<p>We replayed two sets of paired measurements from Delft. For each trial the reader had the previous four pairs in that group, the current settings and one outcome. Its task was to estimate the other outcome.</p>
+<p>The simple four-example average performed better overall in both samples. Two channels reproduce that average exactly in the ideal model. The records cannot tell us whether the proposed mechanism exists in nature.</p></section>
+<section class="fig"><div class="label">Mean squared error &nbsp; / &nbsp; Lower is better</div><div id="data"></div><p class="note">The blank prediction scores 1. Some measurement groups did worse than blank. <a href="Replay.md">Methods, data and failures</a></p></section>
+</div>
+<section class="aside"><div class="label">Where the interpretation stops</div><h2>Perfect evidence can fool it</h2>
+<p>Keep giving the first reader matching examples. Its gain rises to +1 after four, returns to zero after eight and turns negative after nine. The memory has rotated too far. The rule also needs a prepared signalling format, a reference pulse and a way to read very small signals.</p></section>
+<footer><nav><a href="Transfer.md">Wave calculation</a><a href="Merge.md">Why two channels?</a><a href="Cost.md">Gravitational cost</a><a href="Replay.md">Delft replays</a><a href="../Correction/index.html">Previous test</a></nav></footer>
+</main><script>
+const scores=[[229,0.785042,0.766376],[268,0.867711,0.834888]];
+const $=id=>document.getElementById(id);
+const controls=s=>Array.from(document.querySelectorAll(s));
+const x=[1,-1,1,-1],samples=[x,[1,-1,1,1],[1,1,-1,-1],x.map(v=>-v)];
+let y=samples[1].slice(),z=1;
+function bar(el,v){el.style.left=50+50*Math.min(0,v)+'%';el.style.width=Math.abs(v)*50+'%'}
+function signed(n){return n===0?'0.000':(n>0?'+':'−')+Math.abs(n).toFixed(3)}
+function render(){
+ const sum=x.reduce((t,v,i)=>t+v*y[i],0), v=z*Math.sin(Math.PI*sum/8), m=z*sum/4;
+ controls('#presets button').forEach((b,j)=>b.setAttribute('aria-pressed',String(samples[j].every((v,i)=>v===y[i]))));
+ controls('.bit').forEach((b,j)=>{b.textContent=y[j]>0?'+':'−';b.setAttribute('aria-label','Flip answer '+(j+1)+', now '+(y[j]>0?'positive':'negative'))});
+ controls('#query button').forEach((b,j)=>b.setAttribute('aria-pressed',String(z===1-2*j)));
+ $('sine').textContent=signed(v);$('mean').textContent=signed(m);bar($('sbar'),v);bar($('mbar'),m);
+ $('sum').textContent=((4+sum)/2)+' of 4 pairs agree';
+ $('description').textContent=sum===0?'The four examples balance. Neither answer is favoured.':(sum>0?'The record favours the same sign as the cue.':'The record favours the opposite sign.')+(Math.abs(sum)===2?' One channel gives this evidence more weight.':' Both readings reach the same endpoint.');
+}
+controls('#presets button').forEach((b,j)=>b.onclick=()=>{y=samples[j].slice();render()});
+controls('.bit').forEach((b,j)=>b.onclick=()=>{y[j]*=-1;render()});
+controls('#query button').forEach((b,j)=>b.onclick=()=>{z=1-2*j;render()});
+$('data').innerHTML=scores.map(([n,a,b],i)=>'<h2>Sample '+(i+1)+' · '+n+' predictions</h2>'+[[a,'One channel','old'],[b,'Two channels / mean','']].map(([v,title,cls])=>'<div class="flex"><span>'+title+'</span><strong>'+v.toFixed(4)+'</strong></div><div class="track"><div class="'+cls+'" style="width:'+100*v+'%"></div></div>').join('')).join('');
+render();
+</script></body></html>

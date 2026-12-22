@@ -1,0 +1,133 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Bounded Observer · What does a clock have to remember?</title>
+<style>
+:root{--bg:#f7f5ef;--ink:#163d37;--dim:#47655d;--edge:#c4d1c9;--a:#ae491e;--b:#006853;--mint:#beedcf}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.53 system-ui,sans-serif}
+main{width:min(1080px,92%);margin:auto;padding:22px 0 44px}a{color:var(--b);text-underline-offset:4px}
+header,nav,.buttons,.line,.summary{display:flex;gap:14px;flex-wrap:wrap;align-items:center}header{justify-content:space-between;border-bottom:1px solid var(--edge);padding-bottom:14px}
+nav{font-size:.91rem;gap:18px}.cap,header b,.key{font-size:.73rem;text-transform:uppercase;letter-spacing:.15em;font-weight:750}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:Georgia,serif;letter-spacing:-.035em;font-weight:400;line-height:1.09}
+h1{font-size:clamp(2.45rem,5.4vw,4.6rem);margin:14px 0}h2{font-size:2rem}h3{font-size:1.48rem}p{max-width:78ch}
+.intro{padding:27px 0}.intro p{font-size:1.07rem;max-width:76ch}.cap{color:var(--a)}
+.lab{background:#fffdf8;border:1px solid var(--edge);border-radius:16px;overflow:hidden}
+.buttons{padding:13px;gap:7px;background:#e8eee8}
+button{font:600 .91rem system-ui,sans-serif;cursor:pointer;border:1px solid transparent;padding:10px 14px;border-radius:20px;color:var(--ink);background:#fffdf8}
+button:hover{border-color:var(--b)}button[aria-pressed=true]{color:white;background:var(--ink)}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #de8525;outline-offset:2px}
+.labgrid{display:grid;grid-template-columns:1fr 1.18fr;align-items:stretch}
+#diagram{background:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#e6f9ec;min-height:285px;padding:8px 18px 18px}
+svg{width:100%;max-width:404px;height:auto;display:block}#caption{font-size:.92rem;color:var(--mint);text-align:center}svg text{font-family:system-ui,sans-serif;font-size:15px;fill:#ebfaf1}
+.results{padding:24px;display:grid;align-content:center;gap:15px}.line{justify-content:space-between;gap:8px}
+.num{font:600 1.55rem/1.2 ui-monospace,monospace;letter-spacing:-.04em}.key{color:var(--dim)}
+.track{background:#ecece4;height:12px;border-radius:8px;margin-top:6px;overflow:hidden;position:relative}
+.bar{position:absolute;height:100%;border-radius:8px}#r2,.two{color:var(--a)}#r3,.three{color:var(--b)}
+#b2{background:var(--a)}#b3{background:var(--b)}.signed .track:after{content:"";height:100%;position:absolute;width:1px;left:50%;background:var(--ink)}#note{min-height:3em}
+.summary{padding:14px 20px;border-top:1px solid var(--edge);gap:8px 15px;font-size:.9rem;color:var(--dim)}
+.counter{display:grid;grid-template-columns:1.16fr 1fr;gap:26px;padding:26px 0;border-bottom:1px solid var(--edge);align-items:center}.counter p{margin-top:10px}
+.cost{background:#e3eee6;border-radius:14px;padding:18px;font-size:.94rem}input{width:100%;accent-color:var(--b);margin:15px 0}
+#bits{font-size:1.02rem}.docs{padding-top:26px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 25px;margin-top:20px}
+article{border-top:1px solid var(--edge);padding:16px 0}article p{color:var(--dim);margin:9px 0;font-size:.96rem}article a{font-size:.92rem}
+footer{margin-top:12px;padding-top:19px;border-top:1px solid var(--edge);font-size:.94rem}
+@media(max-width:785px){.labgrid,.counter{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}#diagram{min-height:0}svg{max-width:335px}nav{gap:12px}.buttons{gap:5px}button{font-size:.83rem;padding:10px 11px}.results{padding:18px}.intro{padding:19px 0}}
+@media(max-width:560px){.cards{grid-template-columns:1fr}header{gap:9px}h2{font-size:1.7rem}.intro p{font-size:1rem}.counter{gap:16px}.num{font-size:1.26rem}}
+
+#diagram{padding:14px 18px 23px}#diagram .line{width:94%;padding:5px 0;color:var(--mint)}#diagram svg{max-width:333px}
+#diagram button{font-size:.86rem;background:#28534a;color:#fff}#diagram button:hover{background:#38695e}#diagram input{accent-color:#e8ab74;margin:6px 0 12px}
+label{font-weight:650}input{margin:6px 0 0}output{font-variant-numeric:tabular-nums}
+.track{height:14px;margin:10px 0 12px}.track span{display:block;height:100%;float:left;transition:width .2s}.ink{color:var(--ink)}
+#lapBar{background:var(--a)}#faceBar{background:var(--b)}
+#math{font:1.24rem Georgia,serif;letter-spacing:-.01em;overflow-wrap:anywhere;margin-top:14px}
+#note{min-height:0;font-size:.93rem;color:var(--dim)}.info{font-size:.93rem;color:var(--dim)}.budget{border-top:1px solid var(--edge);padding-top:16px}
+@media(max-width:560px){#diagram svg{max-width:261px}#diagram .line{width:100%}.intro h1{font-size:2.55rem}.results{gap:12px}} 
+</style></head><body>
+<main>
+<header><b>The Bounded Observer</b><nav><a href="Inside-Odds/README.md">Guide</a><a href="Inside-Odds/Proof.md">Proof</a><a href="Inside-Odds/OddsLaw.lean">Lean</a><a href="00-EXPLORE.html">Programme</a></nav></header>
+<section class="intro"><div class="cap">Time and memory &nbsp; / &nbsp; A finite quantum clock</div>
+<h1>Can a clock remember its laps?</h1>
+<p>A hand pointing at twelve looks the same at noon and midnight. Give the clock a way to tell those moments apart. What must change inside it?</p></section>
+<section class="lab">
+<div class="buttons"><button id="plain" aria-pressed="false">One lap of 12</button><button id="six" aria-pressed="false">Two laps of six</button><button id="noon" aria-pressed="false">Noon and midnight</button><button id="demo" aria-pressed="true">Three laps of four</button><button id="fast" aria-pressed="false">Faster clock</button></div>
+<div class="labgrid"><div id="diagram">
+<div class="line"><span class="key" style="color:inherit">Optimal clock</span><output id="now"></output></div>
+<svg id="clock" role="img" viewBox="0 0 326 318" aria-label="Clock face with one ring per recorded lap"></svg>
+<div id="caption"></div>
+<label class="line" for="step"><span>Reading</span><output id="progress"></output></label>
+<input id="step" type="range" min="0" max="11" value="4">
+<div class="line"><button id="next">Next tick →</button><button id="lap">Next lap ↻</button><button id="reset">Start over</button></div>
+</div>
+<div class="results">
+<div><label class="line" for="h"><span>Positions on the dial</span><output class="num" id="hd"></output></label><input id="h" type="range" min="2" max="16" value="4"></div>
+<div><label class="line" for="r"><span>Laps it distinguishes</span><output class="num" id="rd"></output></label><input id="r" type="range" min="1" max="5" value="3"></div>
+<div><label class="line" for="t"><span>Time per tick</span><output class="num" id="td"></output></label><input type="range" id="t" min="0.2" max="5" value="1" step="0.05"><div class="line info"><span>Faster</span><span>Slower</span></div></div>
+<div class="budget"><div class="line"><span class="key">Minimum preparation</span><output class="num" id="total"></output></div>
+<div class="track"><span id="faceBar"></span><span id="lapBar"></span></div>
+<div class="line"><b class="three">Dial</b><output class="three" id="dial"></output></div><div class="line"><b class="two">Lap record</b><output class="two" id="memory"></output></div></div>
+<p id="note" aria-live="polite"></p>
+</div></div>
+<div class="summary"><strong>Ideal model</strong> Time uses the equilibrium scale. Nats measure the preparation’s relative entropy. This quantity stays constant as the clock runs.</div></section>
+<section class="counter"><div><h2>What the clock has to forget</h2>
+<p id="ending"></p><p>Try stepping forward a lap. The hand returns. The lit ring shows whether the clock can still tell the difference.</p></div>
+<div class="cost"><b>The exact minimum for K readings</b><div id="math">D = ln [sinh(π/t) / sinh(π/(Kt))]</div><p id="split"></p><p>The simple count ln K misses the extra cost of making the readings happen this quickly.</p></div></section>
+<section class="counter" id="hidden"><div><div class="cap">A second experiment &nbsp; / &nbsp; Four readings</div><h2>Can either part tell the time?</h2>
+<p>Each colored cell is an equally likely pair of readings. Rows show the hand and columns show a second label. Try one part, then both together.</p>
+<p id="readers"></p><p>Both clocks reach the same minimum of 2.5874 nats at unit spacing. The hidden version uses ordinary correlations. No entanglement is needed.</p><p><a href="Inside-Odds/Tests.md">Why any number of parts works</a></p></div>
+<div class="lab"><div class="buttons"><button id="hide" aria-pressed="true">Hidden time</button><button id="see" aria-pressed="false">Visible hand</button><button id="advance">Next tick →</button></div>
+<svg viewBox="0 0 360 246" style="margin:auto" id="grid" role="img" aria-label="Joint and individual probabilities"></svg><div class="summary" id="readout" aria-live="polite"></div></div></section><section class="docs"><h2>Follow the argument</h2><div class="cards">
+<article><div class="cap">01 &nbsp; / &nbsp; The assumption</div><h3>Which clock?</h3><p>Swaps among copies constrain the energy gaps. Equilibrium alone leaves the rate open.</p><a href="Inside-Odds/Tests.md">Try to break the inference</a></article>
+<article><div class="cap">02 &nbsp; / &nbsp; The minimum</div><h3>Which energy levels?</h3><p>A curve touching an exponential at K points rules out a cheaper clock in any finite dimension.</p><a href="Inside-Odds/Proof.md">Read the proof</a></article>
+<article><div class="cap">03 &nbsp; / &nbsp; The return</div><h3>Which memory?</h3><p>At equality the entire prepared state returns. An outside observer could still keep an extra record.</p><a href="Inside-Odds/Checks.md">Check the formal results</a></article></div></section>
+<footer>Daniel John Murray &nbsp; · &nbsp; 22 December 2026 &nbsp; · &nbsp; Research in progress &nbsp; · &nbsp; <a href="00-ATLAS.html">Earlier experiments on influence</a></footer></main>
+<script>
+const $=id=>document.getElementById(id), pi=Math.PI, price=(k,t)=>Math.log(Math.sinh(pi/t)/Math.sinh(pi/(k*t))), fmt=x=>x.toFixed(4);
+const presets={plain:[12,1,1,0],six:[6,2,1,6],noon:[12,2,1,12],demo:[4,3,1,4],fast:[4,3,.4,4]};
+const show=(id,v)=>$(id).textContent=v;
+function render(){
+ const h=+$('h').value,r=+$('r').value,t=+$('t').value,k=h*r;
+ $('step').max=k-1;
+ const m=+$('step').value,s=m%h,l=Math.floor(m/h),d=price(h,t),b=price(r,h*t),full=price(k,t);
+ for(const [id,arr] of Object.entries(presets)) $(id).setAttribute('aria-pressed',String(h===arr[0]&&r===arr[1]&&t===arr[2]));
+ show('hd',h); show('rd',r); show('td',t.toFixed(2));show('progress',(m+1)+' of '+k);
+ show('total',fmt(full)+' nats');show('dial',fmt(d));show('memory',fmt(b));show('now','Lap '+(l+1)+' of '+r);
+ $('lapBar').style.width=(100*b/full)+'%';$('faceBar').style.width=(100*d/full)+'%';
+ show('note',r===1?'One lap leaves no record of an earlier turn. Add a second lap to store that distinction.':'The lap register changes once every '+h+' ticks. Its minimum is '+fmt(b-Math.log(r))+' nats above the simple count ln '+r+'.');
+ show('split','For '+k+' readings the count is '+fmt(Math.log(k))+' nats. The excess is '+fmt(full-Math.log(k))+' nats.');
+ show('ending','At this minimum the whole prepared clock returns after '+k+' ticks. No test on that state alone can then distinguish a completed run from a fresh start.');
+ show('caption','Position '+(s+1)+'  ·  '+(r>1?'Ring '+(l+1)+' records the lap':'No lap register'));
+ const point=(j,R)=>[163+R*Math.sin(j*2*pi/h),160-R*Math.cos(j*2*pi/h)],rad=i=>116-15*(r-1-i);
+ let svg='';
+ for(let i=0;i<r;i++){
+  svg+='<circle cx="163" cy="160" r="'+rad(i)+'" fill="none" stroke="'+(i===l?'#bdeacf':'#497065')+'" stroke-width="'+(i===l?2:1)+'"/>';
+  for(let j=0;j<h;j++){
+   const [x,y]=point(j,rad(i));
+   svg+='<circle cx="'+x+'" cy="'+y+'" r="'+(i===l?4.5:3)+'" fill="'+(i===l?'#bdeacf':'#678c80')+'"/>';
+  }
+ }
+ for(let j=0;j<h;j++){let [x,y]=point(j,141);svg+='<text x="'+x+'" y="'+(y+5)+'" text-anchor="middle">'+(j+1)+'</text>'}
+ let [x,y]=point(s,rad(l));
+ svg+='<path d="M163 160 L'+x+' '+y+'" stroke="#ffb477" stroke-width="4" stroke-linecap="round"/><circle cx="'+x+'" cy="'+y+'" r="8" stroke="#163d37" stroke-width="2" fill="#ffb477"/><circle cx="163" cy="160" r="35" fill="#113430" stroke="#61867e"/><text x="163" y="157" text-anchor="middle" style="font-size:11px;letter-spacing:2px">LAP</text><text x="163" y="181" text-anchor="middle" style="font-size:22px">'+(l+1)+'</text>';
+ $('clock').innerHTML=svg;
+}
+for(const id of ['h','r','t','step'])$(id).oninput=render;
+for(const [id,a] of Object.entries(presets))$(id).onclick=()=>{['h','r','t'].forEach((k,j)=>$(k).value=a[j]);render();$('step').value=a[3];render()};
+function advance(j){$('step').value=(+$('step').value+j)%(+$('h').value*+$('r').value);render()}
+$('next').onclick=()=>advance(1);$('lap').onclick=()=>advance(+$('h').value);$('reset').onclick=()=>{$('step').value=0;render()};render();
+let m2=0,hiding=true;
+function draw(){
+ $('hide').setAttribute('aria-pressed',hiding);$('see').setAttribute('aria-pressed',!hiding);
+ const txt=(x,y,v,f=12,c='#163d37')=>'<text text-anchor="middle" x="'+x+'" y="'+y+'" style="font-size:'+f+'px;fill:'+c+'">'+v+'</text>';
+ let s=txt(167,15,'SECOND LABEL',10)+txt(292,36,'Hand alone',11)+txt(47,218,'Label',11)+txt(47,232,'alone',11)+txt(42,124,'HAND',10);
+ for(let j=0;j<4;j++){
+  let x=110+38*j,y=61+38*j;
+  s+=txt(x,36,j)+txt(79,y+4,j)+txt(x,224,'25%',12)+txt(293,y+4,hiding?'25%':j===m2?'100%':'0%');
+  for(let i=0;i<4;i++){
+   let on=i===(hiding?(m2+j)%4:m2);
+   s+='<rect x="'+(x-17)+'" y="'+(44+38*i)+'" width="34" height="34" rx="5" fill="'+(on?'#006853':'#e8eee8')+'"/>';
+   if(on)s+=txt(x,65+38*i,'¼',15,'white');
+  }
+ }
+ $('grid').innerHTML=s;
+ show('readers',hiding?'Each part alone stays uniform. Every possible pair gives the same time when you subtract the label from the hand, adding four if negative.':'All four pairs have the same hand reading. The hand tells the time on its own. The second label stays uniform.');
+ show('readout','Tick '+m2+' of the cycle.   '+(hiding?'Both parts required.':'Only the hand required.'));
+}
+$('hide').onclick=()=>{hiding=true;draw()};$('see').onclick=()=>{hiding=false;draw()};$('advance').onclick=()=>{m2=(m2+1)%4;draw()};draw();
+</script></body></html>

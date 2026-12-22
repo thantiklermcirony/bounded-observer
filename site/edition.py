@@ -4,6 +4,7 @@ from html import escape as E
 from collections import Counter
 import json, re
 import navigation as nav
+import record_pages
 import discovery as d
 
 S=Path(__file__).resolve().parent
@@ -59,7 +60,7 @@ def shell(slug,title,desc,body,script=False):
 <header class="mast"><div class="wrap bar"><a class="brand" href="index.html"><img src="media/mark.svg" width="38" height="38" alt="">The Bounded Observer</a>
 <nav class="links" aria-label="Primary">{items}<a class="git" href="{d.REPO}">GitHub ↗</a></nav></div></header>
 <main id="main" class="{'home' if slug=='index' else 'wrap'}">{body}</main>
-<footer class="wrap end"><div>Daniel John Murray · <a href="{d.ORCID}">ORCID</a><br>Ongoing research · 21 December 2026</div>
+<footer class="wrap end"><div>Daniel John Murray · <a href="{d.ORCID}">ORCID</a><br>Ongoing research · 22 December 2026</div>
 {links([('history.html','History'),('llms.txt','For AI'),(G+'CONTRIBUTING.md','Contribute'),(G+'CITATION.cff','Cite'),(G+'LICENSE-CONTENT','Reuse')])}</footer>
 </body></html>
 ''',page)
@@ -69,6 +70,8 @@ def quick_links():
     # use the same catalogue and anchors as the extension pages.
     groups=[
         ("Start here", '<circle cx="16" cy="16" r="13"/><path d="M5 19Q14 5 26 12Q25 24 5 19Z"/><circle class="dot" cx="23" cy="11" r="3"/>', [
+            ('records.html','22 December · All new papers, proofs and models'),
+            ('records/00-RELAY.html','Catch the clock in the act'),
             ('observer.html','Who checks the observer?'),
             (G+'docs/reading-order.md','What each result establishes'),
             ('perspective.html','Your perspective'),
@@ -107,14 +110,14 @@ def quick_links():
 
 def home():
     body='''<div class="wrap"><div class="hero">
-<div><p class="over">Research by <a href="https://github.com/thantiklermcirony">Daniel John Murray</a></p>
+<div><p class="over">22 December 2026 · Research by <a href="https://github.com/thantiklermcirony">Daniel John Murray</a></p>
 <h1>What can you know <em>from inside?</em></h1>
-<p class="intro">Before you choose a geometry or write down a law of motion, ask what you can do from inside the world. Which differences can you detect? Which ones disappear from your record?</p>
-<div class="actions"><a class="button" href="echo.html">Compare echoes <span aria-hidden="true">→</span></a><a class="jump" href="#quick-links">Quick links <span aria-hidden="true">↓</span></a></div>
-<p class="author"><a href="observer.html">Try the mapmaker’s decision</a> · <a href="#first-result">First proof</a> · <a href="intro.pdf">Introduction (PDF)</a></p></div>
+<p class="intro">Before choosing a geometry, ask what an observer inside the world can actually compare. One exchange rule gives a finite matrix description. How much further can we get when the clock and the memory have to obey the same law?</p>
+<div class="actions"><a class="button" href="records.html">Explore the research <span aria-hidden="true">→</span></a><a class="jump" href="#quick-links">Quick links <span aria-hidden="true">↓</span></a></div>
+<p class="author"><a href="records/00-RELAY.html">Try the clock experiment</a> · <a href="echo.html">Compare echoes</a> · <a href="observer.html">Check your map</a> · <a href="#first-result">First proof</a> · <a href="intro.pdf">Introduction (PDF)</a></p></div>
 <img class="heropic" width="620" height="610" src="media/return.svg" alt="An observer sends a signal from a ridge and receives a return from across the sky."></div>
 <div class="strip"><em>Go out. Come back. Compare.</em><span class="footnote">Working research · Independent review open</span></div></div>
-'''+quick_links()+'''<div class="band"><div class="wrap pair">
+<div class="wrap">'''+block('One copying task, two mechanisms.', '<p>Stop the clock halfway. In a finite quantum model, one joint probability changes by <strong>50 percentage points</strong> between two inputs at minimum preparation cost. With pair interactions at the energy range required for an exact return, the change is <strong>25 points</strong>. At the full tick both copy perfectly. The distinction is a theorem under stated assumptions. Physical testing remains open.</p><br>'+links([('records/00-RELAY.html','Try all three designs'),('records/Inside-Relay/Clock-writes.pdf','Eight-page paper'),(G+'papers/records-2026-12-22/collection/Inside-Relay/RelayLaw.lean#L100','Combined Lean proof'),('records.html#find','Search the new collection'),('records.html#C','52 chapters')]),'record-test')+'</div>'+quick_links()+'''<div class="band"><div class="wrap pair">
 <img src="media/cuts.svg" width="600" height="344" alt="The same network seen from two stations, with six and four crossing links respectively.">
 <div><div class="over">One network, two listeners</div><h2>The echoes agree.<br>The boundaries differ.</h2>
 <p>Choose either station and send one signal. Every ordinary return agrees, even if you wait forever. Yet six links leave one neighbourhood and four leave the other. One extra operation reveals the difference.</p>
@@ -194,6 +197,7 @@ def perspective():
 
 def labs():
     body=op('Models and experiments','The Observatory','Every extension starts with a question. What record is available, which comparison would change the answer, and what happened when the idea was tested?')
+    body+=links([('records.html','22 December · Interactive collection'),('records/00-RELAY.html','Copy a record'),('records/00-ODDS.html','Remember a lap'),('records/00-ATLAS.html','Test two-way influence')])
     body+=links([(G+'experiments/2026-12-19-measurements/README.md','Measurement studies'),('#boundary','The two observers'),('ida.html','IDA · Try the headband'),('#tools','Interactive labs and software'),('#extensions','Eight extensions'),('claims.html?kind=F','Failed claims')])
     body+='<br>'+block('Can you count a boundary?', '''<p>Two observers, 14 places and the same passive echoes. The extra comparison prepares matching records across a neighbourhood and exchanges them. It requires synchronised control, clean memory and repeated measurements. A classical procedure can match the averages.</p>
 <p><strong>Proposed demonstration.</strong> The algebra of the exchange has a Lean proof. The observer’s access to those operations is assumed. The demonstration leaves physical gravity open.</p><div class="actions"><a class="button" href="echo.html">Try the two observers →</a>'''+a(G+cat['echo']['href'],'Derivation and checks')+a('proofs.html?q=LinkEcho','Formal result')+'</div>','boundary')
@@ -209,6 +213,8 @@ def browse(mode):
         title='Lean proof index'
         desc='Search the formal statements by name, source file, library or claim. Follow each result to its exact line in the repository.'
         body=op('Verification','Find a proof',desc)
+        body+=links([('records.html#find','Search the 22 December collection'),(G+'papers/records-2026-12-22/PROOFS.md','306 Lean source files'),(G+'papers/records-2026-12-22/collection/Inside-Relay/RelayLaw.lean#L100','New combined theorem')])
+        body+='<p>The directory below includes the new studies and the earlier libraries. Reused sources are indexed once. The 22 December edition has separate local checks.</p>'
         body+=f'<p>The directory covers {len(proof["files"])} Lean files. Search returns {len(public):,} public declarations, including helper results. A formal proof checks a statement under its assumptions. The physical interpretation needs its own evidence.</p><br>'
         body+=links([(G+'proofs/README.md','Complete guide'),(G+'papers/inside-2026-12-20/PROOFS.md','951 statements in a separate guide'),(G+'papers/records-2026-12-20/PROOFS.md','19–20 December models'),(G+'proofs/receipts.md','Verification receipts'),(G+'proofs/index.json','JSON index'),('proofs.html?q=LinkEcho','Echo example'),('proofs.html?kind=ida','IDA models')])
         source='proofs/README.md'
@@ -242,6 +248,7 @@ def browse(mode):
 
 def reading():
     body=op('Reading guide','Read in the right order','Start with the question. Read the current limits before the original arguments. Each paper keeps its original date and wording.')
+    body+=row('22 December · What can a record reveal?', 'Three machines agree at every complete tick. Look halfway between ticks to see which interactions are possible. The collection links the 52 chapters to 13 later studies and the companion calculations.',[('records.html','Browse the new work'),('records/Inside-Relay/Clock-writes.pdf','Clock and memory · PDF'),('records.html#find','Find a paper or proof'),(G+'papers/records-2026-12-22/CHECKS.md','Checks and limits')],id='records')
     body+=row('Start here','What two observers can learn from identical returns. A short introduction followed by the assumptions behind the research.',[(G+'docs/reading-order.md','Ordered guide to results and limits'),('intro.pdf','Three pages · PDF'),(G+'docs/assumptions.md','Assumptions and limits'),(G+'papers/clock-control-2026-12-20/What-an-Energy-Record-Misses.pdf','The clock and pressure tests · PDF')],number='01')
     body+=row('21 December · Who checks the observer?', 'Try the decision problem. Then follow a local signal through an apparatus with its own clocks. The papers separate the mathematical models from interpretations about humans.',[('observer.html','Interactive guide'),(G+'papers/clock-control-2026-12-20/A-Note-for-Tomorrow.pdf','A note for tomorrow · PDF'),(G+'papers/clock-control-2026-12-20/One-Reference-Many-Readers.pdf','One reference, many readers · PDF'),(G+'papers/clock-control-2026-12-20/When-the-Clocks-Cross.pdf','When the clocks cross · PDF')])
     body+=row('From inside','The current map of the programme. The 18 December editorial revisions qualify statements in the 17 December papers. Read motion and gravity as separate conditional results.',[(G+F+'THE_FOREST.md','The current map'),(G+F+'CORRECTIONS.md','Corrections'),(G+F+'WHAT_IS_LEFT.md','Open questions')],number='02')
@@ -293,6 +300,8 @@ def cuts():
 def build(check=False):
     outputs={'media/cuts.svg':cuts(),'index.html':home(),'observer.html':observer(),'project.html':idea(),'perspective.html':perspective(),
              'labs.html':labs(),'papers.html':reading(),'history.html':history(),'proofs.html':browse('proofs'),'claims.html':browse('claims')}
+    outputs['records.html']=record_pages.portal(shell)
+    outputs.update(record_pages.copies())
     for standalone in ('echo.html','ida.html','ida-return.html'):
         outputs[standalone]=d.put((S/standalone).read_text(encoding='utf8'),standalone)
     for name in nav.BY_HAND+['pictures/index.html']:
@@ -304,6 +313,8 @@ def build(check=False):
         target=S/name
         if not target.exists() or target.read_text(encoding='utf8')!=text:
             if check:outdated.append(name)
-            else:target.write_text(text,encoding='utf8',newline='\n')
+            else:
+                target.parent.mkdir(parents=True,exist_ok=True)
+                target.write_text(text,encoding='utf8',newline='\n')
     if outdated:raise SystemExit('Rebuild site/build_programme.py for '+', '.join(outdated))
     print('Current edition:',len(outputs),'files,',len(public),'public Lean entries,',len(claims),'registered claims.')

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What the record changes · Bounded Observer</title>
+<style>
+*{box-sizing:border-box}body{background:#f8f6ee;color:#162e39;font:16px/1.5 system-ui,sans-serif;margin:0}main{max-width:1000px;padding:24px 30px 42px;margin:auto}a{color:inherit;text-underline-offset:4px}header,nav,.controls,.row{display:flex;align-items:center;flex-wrap:wrap;gap:10px}header,.row{justify-content:space-between}header{padding-bottom:13px;border-bottom:1px solid #a4b5ad}nav{gap:18px;font-size:14px}.label{font-size:12px;letter-spacing:.109em;text-transform:uppercase;font-weight:720}h1,h2{font:normal clamp(38px,6vw,60px)/1.08 Georgia,serif;margin:26px 0 13px;letter-spacing:-.035em}h2{font-size:clamp(28px,4vw,36px);margin:10px 0 14px}p{margin:10px 0;max-width:78ch}.lead{font-size:18px;line-height:1.52;margin-bottom:20px}.box{padding:25px 29px;border-radius:14px;background:#132e3c;color:#fffcf3}.controls{margin-bottom:16px}button{font:inherit;font-size:15px;color:inherit;background:transparent;border:1px solid #789298;border-radius:22px;padding:8px 17px;cursor:pointer}button:hover,button:focus-visible,button[aria-pressed=true]{background:#bef0db;color:#12392e;border-color:#bef0db}button:focus-visible,input:focus-visible{outline:3px solid #df8843;outline-offset:3px}.note{font-size:14px;color:#47616b;line-height:1.5}.box .note{color:#c3d8e5}.box .label{color:#a8dccd}.grid{display:grid;grid-template-columns:1.5fr 1fr;align-items:center;gap:27px}.box h2{margin:5px 0 8px}.number{font:normal 43px/1.1 Georgia,serif;margin:5px 0 14px}.barset{padding:16px 0 8px}.track{height:14px;background:#304a56;border-radius:4px;position:relative;margin:6px 0 14px}.range{height:100%;position:absolute;background:#ffbe73;border-radius:3px;min-width:2px}.mark{position:absolute;top:-4px;bottom:-4px;width:2px;background:#a4e1d4}.row small{font-size:14px;font-variant-numeric:tabular-nums}.divider{border-top:1px solid #516a74;padding-top:14px}.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:#ccdae3}.legend span:first-child{color:#ffbe73}.legend span:last-child{color:#a4e1d4}.below{display:grid;grid-template-columns:1fr 1fr;gap:27px;margin:28px 0;border-bottom:1px solid #b2c1bd;padding-bottom:20px}.below h2{font-size:26px}.under{border-radius:14px;background:#e5eee8;padding:24px 28px;margin:20px 0}.under span{font-variant-numeric:tabular-nums}.under svg{display:block;width:100%;max-height:134px;margin:14px 0}.label strong{color:#186a62;font-size:17px}input{width:100%;accent-color:#146054}footer{border-top:1px solid #a4b5ad;padding-top:16px}#limits{color:#865317;font-weight:670}.range,#active{transition:left .24s,width .24s}
+@media(max-width:660px){main{padding:16px}header{align-items:start}header nav{gap:14px;font-size:13px}.lead{font-size:16px}.grid,.below{grid-template-columns:1fr;gap:15px}.box,.under{padding:18px 16px}.controls{gap:6px}button{font-size:14px;padding:8px 10px}.number{font-size:36px}.row small{font-size:13px}.below{margin-top:20px}.label{font-size:11px}.legend{gap:9px}}
+</style></head><body><main>
+<header><span class="label">Bounded Observer &nbsp; / &nbsp; Research draft</span><nav><a href="README.md">Guide</a><a href="Levels.md">Theorem</a><a href="Checks.md">Verification</a></nav></header>
+<h1>What the record changes</h1>
+<p class="lead">Two waves pass a detector. The first leaves a trace. When the second arrives, the trace can cancel part of it, lie on a different axis or reinforce it. All three preparations start with the same energy distribution and geometry.</p>
+<section class="box"><div class="row"><div class="label">Change the early record</div><div class="controls" role="group" aria-label="Early record"><button>Aligned</button><button>Unrelated</button><button>Reversed</button></div></div>
+<div class="grid">
+<div><div class="label">Longitudinal growth relative to area growth</div><div id="chart" class="barset"></div>
+<div class="legend"><span>▬ Calculated range</span><span>│ Long-run limit</span><span>Scale from 0 to 6</span></div></div>
+<div aria-live="polite"><div class="label">Limiting expansion ratio</div><div id="limit" class="number">0</div><div class="label">Clock rate at 8 divided by rate at 7</div><div id="rate" class="number"></div><p id="why" class="note"></p></div>
+</div>
+<p class="note divider">Area time starts at 1. The first fronts finish passing at 3. The forecast is made at 4, before the second wave can arrive at 5. The bars cover all allowed pulse shapes. The clock and both waves contribute to gravity.</p></section>
+<div class="below"><section><div class="label">When the earlier sign is useful</div><h2>Over 93% less squared error</h2><p>In the aligned case the trace predicts the compensating signal better than an initial estimate of zero. This comparison assumes the signs are linked. A reversed sign makes the forecast worse.</p></section>
+<section><div class="label">Why the limits are discrete</div><h2>A turn has to finish somewhere</h2><p>The internal field returns to the same state at both distant ends. The angle can still make whole turns between them. In the stated model the lengths of the allowed paths determine the late expansion ratios.</p></section></div>
+<section class="under">
+<div class="label">A separate test &nbsp; / &nbsp; The observer’s horizon</div>
+<h2>How long can two worlds look identical?</h2>
+<p>Start with the reversed pair. Place two more copies far away. The copies have opposite signs in the two worlds and exactly the same energy. Only their distance changes when you move the deadline.</p>
+<div class="row"><label class="label" for="deadline">Last observation at area time <strong id="end">20</strong></label><span id="limits">Eventual ratios of 0 and 16</span></div>
+<input type="range" min="8" max="100" step="1" id="deadline" value="20">
+<svg viewBox="0 0 700 116" role="img" aria-label="Two initial data lines with identical patterns inside the observer’s reach and different signs beyond it.">
+<rect id="reach" x="200" y="7" width="300" height="98" rx="7" fill="#b2d8c8"/>
+<path d="M8 34H692M8 82H692" stroke="#79958f"/><g id="pulses"></g>
+<path d="M350 6V108" stroke="#163b40" stroke-dasharray="3 4"/></svg>
+<p id="caption"></p>
+<p class="note">The upper wave pattern gives 0 in the limit and the lower gives 16. The shaded interval contains every initial point that could have sent a signal to the central observer by the selected deadline. Moving the deadline builds a new pair of initial states. Any particular pair can eventually be distinguished.</p></section>
+<p class="note">These calculations describe a plane-symmetric mathematical model. They make no claim that our universe has these expansion ratios or that the detector can teach itself the rule.</p>
+<footer><nav><a href="Experiment.md">Three histories</a><a href="Kernel.md">Propagation</a><a href="Geometry.md">Gravity and clocks</a><a href="Quantum.md">Quantum readout</a><a href="../Winding/index.html">Earlier clock</a></nav></footer>
+</main><script>
+const rows=[[7.0, 0.989983, 1.018935, 1.164752, 1.323149, 0.021263, 0.110999, 2.336715, 2.788948, 4.642887, 5.485349], [8.0, 0.991483, 1.013793, 1.120032, 1.224465, 0.011287, 0.054281, 2.237512, 2.527089, 4.458499, 5.009794], [10.0, 0.993602, 1.008027, 1.072472, 1.129484, 0.004153, 0.018464, 2.137444, 2.291851, 4.268667, 4.56895], [12.0, 0.994997, 1.00509, 1.048671, 1.085238, 0.001899, 0.008144, 2.089732, 2.187946, 4.176584, 4.369468]];
+const $=id=>document.getElementById(id);
+const rates=['0.8620 – 0.8739','0.6026 – 0.6495','0.4202 – 0.4832'];
+const notes=['The trace partly cancels the arriving signal. The longitudinal growth rate becomes small relative to the area rate.','The same energy lies on a different internal axis. It carries no information about the requested sign. The squared effects add.','The earlier trace reinforces the later signal. The original prediction has the wrong sign.'];
+const buttons=Array.from(document.querySelectorAll('button'));
+function select(i){
+  buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+  $('limit').textContent=2*i;$('rate').textContent=rates[i];$('why').textContent=notes[i];
+  $('chart').innerHTML=rows.map(r=>{
+  const a=r[5+2*i],b=r[6+2*i];
+  return '<div class="row"><small>Time '+r[0]+'</small><small>'+a.toFixed(6)+' – '+b.toFixed(6)+'</small></div><div class="track"><div class="range" style="left:'+a*100/6+'%;width:'+(b-a)*100/6+'%"></div><div class="mark" style="left:'+i*100/3+'%"></div></div>'}).join('');
+}
+function draw(){
+ const t=+$('deadline').value, L=t+13, scale=338/(L+6), extent=(t-1)*scale;
+ $('reach').setAttribute('x',350-extent);$('reach').setAttribute('width',2*extent);$('end').textContent=t;
+ let html='';
+ for(let row=0;row<2;row++)for(const l of [-L,0,L])for(const x of [-4.5,-1.5,1.5,4.5]){
+ const y=34+48*row,side=l!==0,h=side?(row===0?-11:11):22;
+ const left=350+(l+x-.5)*scale;
+ html+='<path d="M'+left+' '+y+' q'+scale/2+' '+2*h+' '+scale+' 0" stroke="'+(side?'#ac5627':'#105d5b')+'" stroke-width="2.3" fill="none"/>';
+ }
+ $('pulses').innerHTML=html;
+ $('caption').textContent='By time '+t+' the observer can see out to distance '+(t-1)+'. The nearest extra wave starts at '+(L-5)+'. Every local reading so far agrees.';
+}
+buttons.forEach((b,i)=>b.onclick=()=>select(i));$('deadline').addEventListener('input',draw);select(2);draw();
+</script></body></html>

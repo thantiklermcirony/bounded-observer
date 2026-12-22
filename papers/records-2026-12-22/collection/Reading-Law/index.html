@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How far can a ruler see? · Bounded Observer 13</title>
+<style>
+:root{--ink:#172e3d;--teal:#006956;--clay:#ad4628;--bg:#f8f6ef;--line:#c8d4d2}
+*{box-sizing:border-box}body{margin:0 auto;padding:34px clamp(16px,5vw,68px);background:var(--bg);max-width:1180px;color:var(--ink);font:17px/1.46 system-ui,sans-serif}h1,h2,h3{font-family:Georgia,serif;font-weight:500;line-height:1.12;text-wrap:balance}
+h1{font-size:clamp(39px,6vw,72px);margin:26px 0 16px;letter-spacing:-.035em}h2{font-size:32px;margin:8px 0 18px}h3{font-size:25px}p{max-width:75ch}header,section{border-bottom:1px solid var(--ink);padding:16px 0 26px;margin-bottom:22px}
+.label{font-size:12px;font-weight:750;letter-spacing:.15em;text-transform:uppercase;color:var(--teal)}.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:30px}
+label{display:block;font-weight:600;margin-top:18px}output{float:right;color:var(--teal);font-variant-numeric:tabular-nums}input{display:block;width:100%;accent-color:var(--teal);margin:12px 0 20px}
+button{border:1px solid var(--teal);color:var(--teal);padding:9px 15px;font:inherit;border-radius:20px;background:transparent;cursor:pointer;margin:3px}
+button:hover{color:white;background:var(--teal)}small,.help{font-size:14px}a{color:var(--teal)}.chart{background:white;border:1px solid var(--line);padding:18px 12px;border-radius:8px}
+svg{display:block;width:100%;height:auto;font-size:14px;font-variant-numeric:tabular-nums;overflow:visible}svg text{fill:var(--ink)}strong{font-variant-numeric:tabular-nums}
+.stat{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.key{font-size:14px;display:flex;gap:17px;flex-wrap:wrap;margin:10px}.key span:before{content:'━ ';font-weight:bold}
+.green{color:var(--teal)}.orange{color:var(--clay)}@media(max-width:790px){.row{grid-template-columns:1fr}body{font-size:16px}}
+</style>
+<header><div class="label">Bounded Observer &nbsp; / &nbsp; 13 &nbsp; / &nbsp; model exploration</div>
+<h1>How far can a ruler see?</h1>
+<p>Give physical rulers a limited energy supply. Compare the least expansion they permit with the information an observer can still read as the world grows. These calculations use a particular classical model and idealized detectors.</p></header>
+<section><h2>1. Same energy, different geometry</h2>
+<div class="row"><div>
+<p>Fix unit source, clock rate and stretches. At the most economical field strength, spread the two transverse directions at different rates. The field energy stays the same.</p>
+<label for="cap">Energy allowance T <output id="ct"></output></label>
+<input id="cap" type="range" min="0.25" max="3" step=".01" value="1">
+<label for="gap">Directional difference p − q <output id="gt"></output></label>
+<input id="gap" type="range" min="-2" max="2" step=".01" value=".5">
+<button id="equal">Equal rates</button><button id="swap">Swap axes</button><button id="reset">Reset</button>
+<p id="desc" class="help"></p></div>
+<div class="chart"><div class="key"><span class="green">Minimum H²</span><span class="orange">Selected H²</span></div><svg id="budget" viewBox="0 0 450 233" role="img" aria-label="Minimum and selected squared expansion versus energy allowance"></svg>
+<div class="stat">Extra H² <strong id="extra"></strong></div>
+<div class="stat">Signed ruler comparison <strong id="signed"></strong></div>
+<div class="stat">Transverse sectional curvature <strong id="curv"></strong></div></div></div></section>
+<section><h2>2. Telling age t from age 2t</h2><div class="row">
+<div><p>Here the world starts at the generous-budget optimum. The detector receives one continuous signal and can listen indefinitely. A reference rotation exposes tiny changes in angle.</p>
+<label for="age">Starting age <output id="at"></output></label>
+<input type="range" id="age" min="0" max="5" value="3" step="1">
+<p class="help">The plot uses six simulated ages. The vertical scale is logarithmic. Each line shows how much signal separates the two histories when the response is bounded. All gains equal one in the chosen units.</p>
+<p class="help">Collecting every reading in sequence over a single route would change the result. The growing loops shown here would eventually fail that test.</p></div>
+<div class="chart"><div class="key"><span class="green">Reference, growing width √t</span><span class="orange">Reference, fixed width</span></div>
+<svg id="ages" viewBox="0 0 450 230" role="img" aria-label="Integrated signal versus age for two calibrated rotations"></svg><div class="label">Best success for this supplied signal</div><div id="stats"></div></div></div></section>
+<footer><a href="README.md">Guide</a> · <a href="Examples.md">Geometry</a> · <a href="Contrast.md">Ruler comparison</a> · <a href="Scale.md">Loop sizes</a> · <a href="age.txt">Data</a>
+<p class="help">Ongoing research. The first panel calculates a family of initial states. The second uses a separate fixed evolving solution. No observational data are plotted.</p></footer>
+<script>
+const $=id=>document.getElementById(id),fmt=x=>x.toFixed(5),green='#006956',orange='#ad4628'
+const data=[[10.0, 0.7490976, 0.04832769, 0.5028741, 1.677319e-05, 0.02013679], [100.0, 0.8189612, 0.005705606, 0.5809592, 2.366793e-08, 0.02702828], [1000.0, 0.8250282, 0.0005784347, 0.5820216, 2.438844e-11, 0.02633989], [10000.0, 0.8259641, 5.796989e-05, 0.5808592, 2.450333e-14, 0.02559033], [1000000.0, 0.8260386, 5.797946e-07, 0.5799115, 2.451179e-20, 0.02484991], [100000000.0, 0.8260395, 5.797959e-09, 0.5798076, 2.45119e-26, 0.02461823]]
+const txt=(x,y,t,a='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+a+'">'+t+'</text>'
+const path=(pts,c,w=2.5)=>'<polyline points="'+pts.map(p=>p.join(',')).join(' ')+'" fill="none" stroke="'+c+'" stroke-width="'+w+'"/>'
+const dot=(x,y,c)=>'<circle cx="'+x+'" cy="'+y+'" r="5" stroke="white" stroke-width="1.5" fill="'+c+'"/>'
+function axes(xs,ys,X,Y,name){
+ let s=''
+ for(const y of ys)s+=path([[54,Y(y)],[428,Y(y)]],'#d7dfdd',1)+txt(47,Y(y)+5,y,'end')
+ for(const x of xs)s+=txt(X(x),205,x)
+ return s+txt(240,228,name)
+}
+function budget(){
+ const T=+$('cap').value,d=+$('gap').value,t=Math.min(T,Math.sqrt(1.5)),P=1/Math.sqrt(t)
+ const cost=u=>{let z=Math.min(u,Math.sqrt(1.5));return 2/3+z/6+.25/z}
+ const H=cost(T)+d*d/12
+ $('ct').textContent=T.toFixed(2);$('gt').textContent=d.toFixed(2)
+ $('desc').textContent='Rates '+fmt((P+d)/2)+' and '+fmt((P-d)/2)+'. Minimum H² is '+fmt(cost(T))+'. Selected H² is '+fmt(H)+'. Swapping axes reverses the signed comparison.'
+ $('extra').textContent=fmt(d*d/12);$('signed').textContent=fmt(P*d*(1+t)/(9*H));$('curv').textContent=fmt((d*d-P*P)/4)
+ const X=x=>54+374*(x-.25)/2.75,Y=y=>182-(y-1)*147
+ let s=axes([.25,1,2,3],[1,1.25,1.5,1.75,2],X,Y,'Energy allowance T')
+ for(let i=1;i>=0;i--){let c=i?orange:green,f=x=>Y(cost(x)+i*d*d/12)
+ s+=path(Array.from({length:276},(_,j)=>[X(.25+j/100),f(.25+j/100)]),c)+dot(X(T),f(T),c)}
+ $('budget').innerHTML=s
+}
+function ages(){
+ const i=+$('age').value,row=data[i],X=x=>54+374*(x-1)/7,Y=y=>18-y*19
+ $('at').textContent=row[0].toLocaleString('en-US')
+ let s=axes([1,2,3,4,6,8],[0,-2,-4,-6,-8],X,Y,'log₁₀ age  ·  vertical axis log₁₀ signal')
+ for(let j=2;j<=3;j++){const pts=data.map(a=>[X(Math.log10(a[0])),Y(Math.log10(a[j]))]),c=j===2?orange:green
+ s+=path(pts,c)+pts.map((p,k)=>dot(p[0],p[1],k===i?'#172e3d':c)).join('')}
+ $('ages').innerHTML=s
+ $('stats').innerHTML=['Direct stretch','Reference, fixed','Reference, √t','Plain, fixed','Plain, t⁰·⁷⁵'].map((k,j)=>'<div class="stat">'+k+'<strong>'+(50+50*Math.sin(Math.min(Math.PI/2,row[j+1]))).toFixed(3)+'%</strong></div>').join('')
+}
+$('swap').onclick=()=>{$('gap').value=-$('gap').value;budget()}
+$('equal').onclick=()=>{$('gap').value=0;budget()}
+$('reset').onclick=()=>{$('gap').value=.5;$('cap').value=1;budget()}
+$('gap').oninput=$('cap').oninput=budget;$('age').oninput=ages
+budget();ages()
+</script></html>
