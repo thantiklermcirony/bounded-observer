@@ -86,7 +86,7 @@ SHOWS = {
 
 def changed(page):
     """The day of the newest registry entry or release that the page shows, or None."""
-    if page.startswith(("records/Inside-Store/","records/Inside-Pace/","records/Inside-Delay/")):
+    if page.startswith(("records/Inside-Store/","records/Inside-Pace/","records/Inside-Delay/","records/Inside-Absorption/")):
         return "2026-12-23"
     if page.startswith("records/"):
         return "2026-12-22"

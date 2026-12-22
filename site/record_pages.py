@@ -15,7 +15,7 @@ def load():
 
 def portal(shell):
     data=load()
-    for prefix,folder in [('Witness','witness-2026-12-22'),('Window','window-2026-12-22')]+[(n,'memory-2026-12-23/'+n) for n in ('Inside-Protocol','Inside-Pace','Inside-Store','Memory-Timers','Inside-Delay')]:
+    for prefix,folder in [('Witness','witness-2026-12-22'),('Window','window-2026-12-22')]+[(n,'memory-2026-12-23/'+n) for n in ('Inside-Protocol','Inside-Pace','Inside-Store','Memory-Timers','Inside-Delay','Inside-Phase','Inside-Absorption')]:
         fresh=d.ROOT/'papers'/folder
         for file in sorted(fresh.iterdir(),key=lambda p:p.name):
             if not file.is_file() or file.name.startswith('.'):continue
@@ -63,7 +63,7 @@ def portal(shell):
 <div id="collection"><div class="opener"><p class="over">Daniel John Murray &nbsp; / &nbsp; Research in progress &nbsp; / &nbsp; 23 December 2026</p>
 <h1>What can a record reveal?</h1>
 <p class="lead22">A clock has to be made of something. So does the memory that counts its turns. Can the same mathematical law describe what is measured, the device that measures it and the information that survives?</p></div>
-<div class="rail22"><a href="#contact">R19–R20 · What survives mixing?</a><a href="#memory">R16–R18 · The memory test</a><a href="#R">R01–R13</a><a href="#witness">R14 · One bit</a><a href="#window">R15 · One third</a><a href="#C">52 chapters</a><a href="#S">Companions</a><a href="#find">Search proofs and files</a><a href="papers.html">Earlier editions</a></div>
+<div class="rail22"><a href="#hand">R21–R22 · Can we trust the clock?</a><a href="#contact">R19–R20 · What survives mixing?</a><a href="#memory">R16–R18 · The memory test</a><a href="#R">R01–R13</a><a href="#witness">R14 · One bit</a><a href="#window">R15 · One third</a><a href="#C">52 chapters</a><a href="#S">Companions</a><a href="#find">Search proofs and files</a><a href="papers.html">Earlier editions</a></div>
 <section class="featured22"><div><h2>Catch the clock in the act</h2><p>Three machines copy a bit perfectly and return to the start. Stop halfway and compare the same joint event on two inputs. Under precise restrictions, the difference reveals a constraint on which parts interact.</p>
 <div class="rail22"><a href="records/00-RELAY.html">Try the model</a><a href="records/Inside-Relay/Clock-writes.pdf">Read the paper</a><a href="@SRC@Inside-Relay/RelayLaw.lean#L100">Read the theorem</a></div></div>
 <div class="bars22"><b>50 points · Minimum preparation cost</b><i></i><b>25 points · Pairwise at the width limit</b><i style="width:50%;background:#ffb780"></i>
@@ -122,6 +122,14 @@ def portal(shell):
 <div class="line22" id="R18"><strong>R18</strong><a href="@MEM@Inside-Store/README.md">Can a memory measure the law that moves it?</a><span><a href="records/Inside-Store/index.html">Try it</a><a href="@MEM@Inside-Store/GapRead.lean">Lean</a><a href="@MEM@Inside-Store/Checks.md">32 statements</a></span></div>
 <p class="quiet22">R16 and R17 each start from R15. R18 tests the assumptions of R17. The independent reference, available interactions and measurement method remain inputs. Local proof checks cover the stated mathematics. No new hardware results are claimed.</p>
 </section>
+<section id="hand" style="scroll-margin-top:4rem">
+<h2>The bit that never flipped</h2>
+<p class="lead22">Sort readings of an isolated bit by the position of an internal clock. The chance of reading 1 can go from 10% to 90% with zero flips. Try reversing the clock links, then see what it costs to start a working memory at zero.</p>
+<div class="rail22"><a href="records/Inside-Absorption/index.html">Run the comparison</a><a href="records/Inside-Absorption/Internal-record.pdf">Read the paper</a><a href="@MEM@Inside-Absorption/Checks.md">Check the derivation</a></div>
+<div class="line22" id="R21"><strong>R21</strong><a href="@MEM@Inside-Phase/README.md">Every population agrees. The futures still diverge.</a><span><a href="@MEM@Inside-Phase/Phase.lean">7 statements</a><a href="@MEM@Inside-Phase/phase.txt">Results</a></span></div>
+<div class="line22" id="R22"><strong>R22</strong><a href="@MEM@Inside-Absorption/README.md">A record without an outside clock</a><span><a href="@MEM@Inside-Absorption/Checks.md">41 new statements</a><a href="@MEM@Inside-Absorption/price.txt">Memory cost</a></span></div>
+<p class="quiet22">R21 tests why the R20 mixing assumption matters. R22 constructs a fixed quantum apparatus that implements the comparison. It needs a specified circuit, calibrated clock and fresh cells. The calculations have yet to be tested on hardware.</p>
+</section>
 <section id="contact">
 <h2>One reading, three futures</h2>
 <p class="lead22">Sample one member of each group. The starting odds are identical. After mixing, one group puts about a third of its members in a previously empty level. Another stays at zero. In this model a second reading from the same group reveals why.</p>
@@ -169,7 +177,7 @@ def portal(shell):
     const last=q.split(' ').at(-1);
     const hit=n&&q&&(n.find(r=>clean(r[1])===q)||n.find(r=>clean(r[1]).split(' ').at(-1)===last)||n.find(r=>clean(r[1]).includes(last)));
     const a=document.createElement('a');
-    const next=['Inside-Protocol/','Inside-Pace/','Inside-Store/','Memory-Timers/','Inside-Delay/'].some(folder=>p.startsWith(folder));
+    const next=['Inside-Protocol/','Inside-Pace/','Inside-Store/','Memory-Timers/','Inside-Delay/','Inside-Phase/','Inside-Absorption/'].some(folder=>p.startsWith(folder));
     a.href=next?(['Interactive','PDF'].includes(k)?'records/'+p:'@MEM@'+p+(hit?'#L'+hit[0]:'')):p.startsWith('Window/')?(['Interactive','PDF'].includes(k)?'records/'+p:'@WIN@'+p.slice(7)+(hit?'#L'+hit[0]:'')):p.startsWith('Witness/')?'@WIT@'+p.slice(8)+(hit?'#L'+hit[0]:''):(['Interactive','PDF'].includes(k)?'records/':k==='Writing'?'@READ@':'@SRC@')+p+(hit?'#L'+hit[0]:'');
     a.textContent=p+(hit?' · '+hit[1]+' · line '+hit[0]:k==='Writing'?' · '+t:'');out.append(a)
    }
@@ -213,6 +221,7 @@ def copies():
 
     for folder,desc in [
         ('Inside-Pace','Compare two clock models by reversing an exchange and a wait in a finite quantum system.'),
+        ('Inside-Absorption','See how a clock creates an apparent change in an untouched bit. Explore the preparation cost for a working memory.'),
         ('Inside-Delay','Compare three preparations and see when two observations reveal the information that survives random contacts.'),
         ('Inside-Store','Change a memory bit and reverse its role to see when the cost of a rearrangement can be recovered.')]:
         rel='papers/memory-2026-12-23/'+folder+'/'
@@ -221,6 +230,8 @@ def copies():
         html=re.sub(r'href="([\w.-]+\.(?:lean|txt|md|py))"',lambda m:'href="'+d.PAGE_OF+rel+m[1]+'"',html)
         html=html.replace('<nav>','<nav><a href="../../records.html#memory">All studies</a>',1)
         html=html.replace('</head>','<meta name="description" content="'+desc+'"></head>')
+        if folder=='Inside-Absorption':
+            html=html.replace('records.html#memory','records.html#hand')
         if folder=='Inside-Delay':
             html=html.replace('records.html#memory','records.html#contact')
         yield name,d.put(html,name).rstrip()+'\n'

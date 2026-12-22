@@ -33,6 +33,9 @@ BUILT_BY["evidence.html"]="build_evidence.py"
 # Read current limits before the original release. Keep model context concise.
 WHOLE = [
     ("Current orientation", "README.md"),
+    ("Every population agrees. The futures still diverge.", "papers/memory-2026-12-23/Inside-Phase/README.md"),
+    ("A record without an outside clock", "papers/memory-2026-12-23/Inside-Absorption/README.md"),
+    ("Checking the internal record", "papers/memory-2026-12-23/Inside-Absorption/Checks.md"),
     ("One reading, three futures", "papers/memory-2026-12-23/Inside-Delay/README.md"),
     ("The information that survives mixing", "papers/memory-2026-12-23/Inside-Delay/Room.md"),
     ("Can a random clock calibrate itself against a memory?", "papers/memory-2026-12-23/Memory-Timers/README.md"),

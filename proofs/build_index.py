@@ -55,6 +55,10 @@ LIBS = [
      "R19. Ten local checks of the calibration and the timer comparison. The waiting and preparation assumptions are specified in the note."),
     ("contact", "One reading, three futures", "papers/memory-2026-12-23/Inside-Delay", "",
      "R20. Fifty-one local checks on finite groups, product states and recovery of the generator. The physical assumptions and statistical arguments are given separately."),
+    ("phase", "Every population agrees. The futures still diverge.", "papers/memory-2026-12-23/Inside-Phase", "",
+     "R21. Seven local proofs about sign cancellation and phase reversal. The physical reduction to the configuration graph is a written argument."),
+    ("internalclock", "A record without an outside clock", "papers/memory-2026-12-23/Inside-Absorption", "",
+     "R22. Forty-one new local proofs of conditional statements on clocks, memory and finite prediction. Identical R20 dependencies retain their original entries. Physical realization and spectral reconstruction are written arguments."),
     ("window", "Can a memory tell what wrote it?", "papers/window-2026-12-22", "",
      "R15. A short-wait test under the thermal assumptions, two exact returns and a sharp transition bound. The 72 statements were replayed locally with the earlier dependencies compiled separately. The physical test remains open."),
     ("witness", "Can an observer tell which law is running?", "papers/witness-2026-12-22", "",
@@ -135,6 +139,8 @@ def files():
                 # Allow only exact copies to share the existing index entry.
                 if path.startswith((RECORDS+"/05-return/source/InsideKernel/",CURRENT+"/One-Proof/InsideKernel/")):
                     original = ROOT/"papers/one-law-2026-12-17/formal/InsideKernel"/name
+                elif path.startswith("papers/memory-2026-12-23/Inside-Absorption/r20/"):
+                    original = ROOT/"papers/memory-2026-12-23/Inside-Delay"/name
                 elif path == RECORDS+"/12-repeatability/source/Ladder.lean":
                     original = ROOT/RECORDS/"11-signal/source/Ladder.lean"
                 else:
@@ -244,7 +250,7 @@ def build():
         for path in paths:
             if path.startswith(lib["root"]+"/"):
                 f,rows,printed = scan(path,lib)
-                if ident in {"witness", "window", "labprotocol", "pace", "store", "timers", "contact"}:
+                if ident in {"witness", "window", "labprotocol", "pace", "store", "timers", "contact", "phase", "internalclock"}:
                     log=(ROOT/path).with_name(Path(path).stem+"-log.txt")
                     names=[r["name"] for r in rows if r["kind"]=="theorem"]
                     need(printed==names and len(names)>0 and log.read_text(encoding="ascii").splitlines()==
@@ -324,7 +330,7 @@ def landing(d):
         f"**{len(d['files'])} source files · {len(rows)-private:,} public theorems and lemmas · {private} private helpers**","",
         "Find a precise statement, see which programme claims cite it, and identify the workflow that checks it. "
         "Every declaration link opens its first line. Read the premises in the source before using the result.","",
-        "[R16–R20 · Memory, clocks and contact](../papers/memory-2026-12-23/README.md) · [22 December supplement · Lean sources](../papers/records-2026-12-22/PROOFS.md) · [Search the supplement](https://thantiklermcirony.github.io/bounded-observer/records.html#find) · "
+        "[R16–R22 · Memory, clocks and contact](../papers/memory-2026-12-23/README.md) · [22 December supplement · Lean sources](../papers/records-2026-12-22/PROOFS.md) · [Search the supplement](https://thantiklermcirony.github.io/bounded-observer/records.html#find) · "
         "[Verification receipts](receipts.md) · [Claims and their theorems](claims.md) · [Machine-readable directory](index.json) · "
         "[Separate guide to 951 boundary and memory declarations](../papers/inside-2026-12-20/PROOFS.md) · [Supplementary model statements](../papers/records-2026-12-20/PROOFS.md) · [Link echo model](echo/README.md) · [IDA models](ida/README.md) · [Corrections](../papers/from-inside-2026-12-17/CORRECTIONS.md)","",
         "## Choose a question","",
@@ -361,6 +367,10 @@ def landing(d):
             job = "[Local replay](../papers/memory-2026-12-23/Inside-Pace/Checks.md)"
         if ident == "timers":
             job = "[Local replay](../papers/memory-2026-12-23/Memory-Timers/README.md)"
+        if ident == "phase":
+            job = "[Local replay](../papers/memory-2026-12-23/Inside-Phase/README.md)"
+        if ident == "internalclock":
+            job = "[Local replay](../papers/memory-2026-12-23/Inside-Absorption/Checks.md)"
         if ident == "contact":
             job = "[Local replay](../papers/memory-2026-12-23/Inside-Delay/Checks.md)"
         if ident == "store":
@@ -423,6 +433,10 @@ def page(d,lib):
         top.extend(["[Study](../papers/memory-2026-12-23/Inside-Pace/README.md) · [Local checks](../papers/memory-2026-12-23/Inside-Pace/Checks.md) · [Reading order](../papers/memory-2026-12-23/README.md)",""])
     if lib["id"]=="timers":
         top.extend(["[Study and replay](../papers/memory-2026-12-23/Memory-Timers/README.md) · [Calculations](../papers/memory-2026-12-23/Memory-Timers/population.txt)",""])
+    if lib["id"]=="phase":
+        top.extend(["[Derivation and replay](../papers/memory-2026-12-23/Inside-Phase/README.md) · [Results](../papers/memory-2026-12-23/Inside-Phase/phase.txt)",""])
+    if lib["id"]=="internalclock":
+        top.extend(["[Paper](../papers/memory-2026-12-23/Inside-Absorption/Internal-record.pdf) · [Proof guide](../papers/memory-2026-12-23/Inside-Absorption/Checks.md) · [Interactive](https://thantiklermcirony.github.io/bounded-observer/records/Inside-Absorption/index.html)",""])
     if lib["id"]=="contact":
         top.extend(["[Study](../papers/memory-2026-12-23/Inside-Delay/README.md) · [Proof guide](../papers/memory-2026-12-23/Inside-Delay/Checks.md) · [Finite group](../papers/memory-2026-12-23/Inside-Delay/Room.md) · [Trial](../papers/memory-2026-12-23/Inside-Delay/Trial.md)",""])
     if lib["id"]=="store":

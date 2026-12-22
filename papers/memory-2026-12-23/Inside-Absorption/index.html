@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The bit that never flipped · Bounded Observer</title>
+<style>
+:root{--ink:#132f43;--muted:#475f6b;--sea:#006c64;--rust:#a53b12;--hair:#c9d8d2;--paper:#faf9f5;--pale:#edf6f1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);font:17px/1.54 system-ui,sans-serif;color:var(--ink)}
+header,main,footer{max-width:1120px;width:92%;margin:auto}
+header,footer{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:22px 0;font-size:.87rem}
+header{border-bottom:1px solid var(--hair)}
+footer{border-top:1px solid var(--hair);color:var(--muted);margin-top:26px}
+nav{display:flex;gap:16px;flex-wrap:wrap}a{color:var(--sea);text-underline-offset:4px}
+label,.eyebrow{font-size:.82rem;font-weight:720;letter-spacing:.06em}
+.eyebrow{color:var(--sea);text-transform:uppercase}h1,h2{font-family:Georgia,serif;font-weight:500;margin:0;line-height:1.08}h1{font-size:clamp(2.1rem,5vw,4.2rem);letter-spacing:-.04em;margin-top:32px}h2{font-size:1.58rem}
+p{margin:12px 0 18px}.lede{max-width:74ch;font-size:1.12rem}
+.tools{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr);gap:26px;align-items:center}
+figure{margin:0;background:white;padding:14px;border:1px solid var(--hair);border-radius:12px}
+svg{display:block;width:100%;overflow:visible;font:14px system-ui}
+figcaption,.explain{font-size:.91rem;color:var(--muted)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.87rem;font-weight:700;padding:5px 8px}
+.teal{color:var(--sea)}.orange{color:var(--rust)}
+label{display:flex;justify-content:space-between;gap:12px}input{width:100%;accent-color:var(--sea);margin:9px 0 14px;cursor:pointer}
+button{background:transparent;border:1px solid var(--hair);border-radius:22px;padding:7px 13px;color:var(--ink);font:600 .87rem system-ui;cursor:pointer}
+button:hover{background:var(--sea);color:white}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #bf6900;outline-offset:3px}
+.controls{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:22px}
+figure{padding:clamp(15px,3vw,30px)}.row{display:grid;grid-template-columns:5em 1fr 4em;align-items:center;gap:10px;margin:19px 0}.row strong{text-align:right;font-variant-numeric:tabular-nums}.rail{height:32px;background:#ecf1f0;border-radius:4px}.fill{height:100%;border-radius:4px;background:var(--sea)}#b2{background:var(--rust)}#b1{background:#617987}.rule{border-top:1px solid var(--hair);margin:20px 0;padding:15px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;font-size:.92rem}.rule strong{display:block;font-size:1.52rem}figcaption{margin-top:23px}
+h2+ p{max-width:79ch}details{margin-top:20px;padding:17px;border:1px solid var(--hair);border-radius:8px}summary{font-weight:650;cursor:pointer;color:var(--sea)}.warm{background:var(--pale);padding:clamp(15px,3vw,28px);margin-top:32px;border-radius:12px}.warm .tools{align-items:start}.warm h2{margin-top:5px}.warm .rule{margin:6px 0 0}.warm small{font-size:.83rem}output{color:var(--sea);white-space:nowrap}.aside{padding:5px}
+@media(max-width:800px){.tools{grid-template-columns:1fr;gap:20px}.rule{font-size:.82rem}.rule strong{font-size:1.2rem}h1{margin-top:22px}body{font-size:16px}.row{grid-template-columns:4.5em 1fr 3.6em;gap:6px}.warm .rule{grid-template-columns:1fr 1fr}.warm .rule div:last-child{grid-column:1/-1}.rail{height:26px}nav{gap:12px}.controls{margin-bottom:12px}}
+</style></head>
+<body>
+<header><b>Daniel John Murray · Bounded Observer</b><nav><a href="Internal-record.pdf">Paper</a><a href="README.md">Overview</a><a href="Checks.md">Proofs</a></nav></header>
+<main><h1>The bit that never flipped</h1>
+<p class="lede">Read a clock and an isolated bit once on each of many identical copies. Sort the copies by the position of the hand. How much change could you see even if the bit never changed?</p>
+<div class="tools">
+<figure><div class="eyebrow">Chance of reading 1 at each position</div>
+<div class="row"><span>Entrance</span><div aria-hidden="true" class="rail"><div class="fill" id="b0"></div></div><strong id="t0"></strong></div><div class="row"><span>Middle</span><div aria-hidden="true" class="rail"><div class="fill" id="b1"></div></div><strong id="t1"></strong></div><div class="row"><span>Exit</span><div aria-hidden="true" class="rail"><div class="fill" id="b2"></div></div><strong id="t2"></strong></div>
+<div class="rule" aria-live="polite"><div>Apparent change<strong id="change"></strong></div><div>All positions<strong>33.3%</strong></div><div>Physical flips<strong>0</strong></div></div>
+<figcaption>Each position occurs equally often. The change is measured in percentage points. The middle position can still differ when the two ends match.</figcaption></figure>
+<div class="aside">
+<div class="controls"><button id="reset">Original</button><button id="reflect">Match the links</button><button id="other">Reverse</button><button id="free">Uncorrelated</button></div>
+<label for="link">Second link relative to first <output id="value"></output></label><input type="range" min="-100" max="100" id="link" value="-100">
+<label for="corr">Copies prepared with a mode label <output id="fraction"></output></label><input type="range" min="0" max="100" id="corr" value="100">
+<p id="why" class="explain"></p>
+<div class="explain">For this clock, the largest possible gap between endpoints is <strong id="maxgap"></strong> percentage points.</div></div>
+</div>
+<details><summary>Where does the apparent change come from?</summary>
+<p>The clock has three standing waves, called modes. Choose each one with equal probability. In the labelled copies the bit is 1 only for the mode that has zero amplitude in the middle. With links 1 and <i>h</i>, this mode has relative amplitudes (<i>h</i>, 0, −1). Its squared amplitudes give the two bars after division by 1 + <i>h</i>². In the other copies the bit is independently 1 one third of the time.</p>
+<p>Each setting specifies a new stationary preparation. Nothing travels between the bars. On a positive-link path the endpoint comparison is safe for every such stationary mixture exactly when the sequence of link strengths and on-site terms reads the same in reverse. Page 3 gives the proof.</p></details>
+<section class="warm"><div class="eyebrow">Second experiment · A working memory</div><h2>What if the bit really does record something?</h2>
+<p>Now use a symmetric clock, a pair of three-level systems and a bit that flips when the chosen site is in the middle level. Every other memory cell can start completely random. How clean does that one bit need to be?</p>
+<div class="tools"><div><label for="blank">Chance of starting at zero <output id="pct"></output></label><input id="blank" type="range" min="50" max="100" value="90"><small>At 50% the bit loses its contrast. At 100% it reports the ideal middle-level fraction of 20/61. The temperature is set for this example.</small></div>
+<div class="rule" aria-live="polite"><div>1 at entry<strong id="start"></strong></div><div>1 at exit<strong id="end"></strong></div><div>Min. cost<strong id="cost"></strong></div></div></div>
+<p class="explain">Cost is global relative entropy in nats against the specified thermal state, optimized over stationary preparations with the requested entrance quality. It measures departure from equilibrium. It does not measure heat released by a device.</p></section>
+<details><summary>How the cost is calculated</summary><p>The 216-state example has three clock modes. Their entrance weights are ¼, ½, ¼ and their thermal probabilities are 25/61, 20/61, 16/61. The clock can correlate the initial bit with those modes. Page 10 derives a one-variable minimization for the best such preparation. The readout formula here uses the minimizing family, with independent group and address cells before the circuit acts.</p></details>
+</main>
+<footer><span>R22 · Calculated model · 23 December 2026</span><a href="price.txt">Numerical checks</a><a href="InternalRecord.lean">Conditional theorem</a></footer>
+<script>
+const $=id=>document.getElementById(id), pct=x=>(100*x).toFixed(1)+'%'
+function show(){
+ const l=+$('link').value,h=3**(l/100),c=+$('corr').value/100, vals=[h*h/(1+h*h),0,1/(1+h*h)].map(x=>x*c+(1-c)/3)
+ $('value').textContent= l===-100?'1/3':h.toFixed(2)
+ $('fraction').textContent=(c*100).toFixed(0)+'%'
+ vals.forEach((x,i)=>{$('t'+i).textContent=pct(x);$('b'+i).style.width=100*x+'%'})
+ const diff=vals[2]-vals[0]
+ $('change').textContent=(diff>0?'+':'')+(100*diff).toFixed(1)+' pp'
+ $('maxgap').textContent=(100*Math.abs(1-h*h)/(1+h*h)).toFixed(1)
+ $('why').textContent=!c?'The bit is independent of the clock. Even unequal links cannot bias this particular sample.':!l?'Matching links make the two ends sample each standing wave equally. This protects the comparison even with a correlated bit.':'The bit labels a standing wave that occurs more often at the '+(l>0?'entrance':'exit')+'. Sorting the copies by the clock selects different mixtures.'
+}
+function best(a){
+ if(a===1)return Math.log(2)
+ if(a===0)return 0
+ function curve(s){
+ let f=0,d=0
+ for(const [w,g] of [[.25,41/61],[.5,20/61]])for(let z of [-1,1]){
+ const t=w*(z-a), p=g/2*Math.exp(s*t)
+ f+=p;d+=t*p
+ }return [f,d]
+ }
+ let lo=0,hi=128
+ for(let i=0;i<70;i++){let s=(lo+hi)/2;if(curve(s)[1]<0)lo=s;else hi=s}
+ return -Math.log(curve((lo+hi)/2)[0])
+}
+function warm(){
+ const r=+$('blank').value/100,a=2*r-1
+ $('pct').textContent=pct(r);$('start').textContent=pct(1-r)
+ $('end').textContent=pct(1-r+a*20/61);$('cost').textContent=best(a).toFixed(4)
+}
+$('link').oninput=$('corr').oninput=show
+for(const [key,x,c] of [['reset',-100,100],['reflect',0,100],['other',100,100],['free',-100,0]])
+ $(key).onclick=()=>{$('link').value=x;$('corr').value=c;show()}
+$('blank').oninput=warm
+show();warm()
+</script></body></html>

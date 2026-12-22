@@ -66,12 +66,20 @@ def validate():
     run('papers/window-2026-12-22/verify.py','--portable')
     assert (R/'papers/window-2026-12-22/Which-law.pdf').read_bytes()==(R/'site/records/Window/Which-law.pdf').read_bytes()
     supplement=R/'papers/memory-2026-12-23'
-    for folder in ('Inside-Protocol','Inside-Pace','Inside-Store','Inside-Delay'):
+    for folder in ('Inside-Protocol','Inside-Pace','Inside-Store','Inside-Delay','Inside-Absorption'):
         run(str(supplement/folder/'verify.py'),'--portable')
     for line in (supplement/'SHA256SUMS.txt').read_text(encoding='ascii').splitlines():
         digest,name=line.split('  ',1)
         assert hashlib.sha256((supplement/name).read_bytes()).hexdigest()==digest,name
     assert (supplement/'Inside-Pace/Invisible-swap.pdf').read_bytes()==(R/'site/records/Inside-Pace/Invisible-swap.pdf').read_bytes()
+    source=supplement/'Inside-Absorption'
+    assert (source/'Internal-record.pdf').read_bytes()==(R/'site/records/Inside-Absorption/Internal-record.pdf').read_bytes()
+    import zipfile
+    with zipfile.ZipFile(supplement/'downloads/Bounded-Observer-Inside-Absorption.zip') as archive:
+        expected={p.relative_to(supplement).as_posix() for p in source.rglob('*') if p.is_file()}
+        assert set(archive.namelist())==expected and len(archive.namelist())==len(expected)
+        for path in expected:
+            assert archive.read(path)==(supplement/path).read_bytes(),path
     run('site/check_links.py')
     print('Release checks passed. Lean kernel builds and hosted deployment are separate workflows.')
 if __name__=='__main__':validate()

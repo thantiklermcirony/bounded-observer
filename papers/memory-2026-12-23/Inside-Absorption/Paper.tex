@@ -1,0 +1,314 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=24mm,bottom=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,xcolor,graphicx}
+\usepackage[colorlinks=true,urlcolor=sea]{hyperref}
+\definecolor{ink}{HTML}{132F43}
+\definecolor{sea}{HTML}{006C64}
+\definecolor{rust}{HTML}{AA431A}
+\definecolor{pale}{HTML}{EBF5F1}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\sffamily\bfseries\color{sea}\large #1}\par\nobreak}
+\newcommand{\hd}[2]{{\sffamily\bfseries\color{sea}\small #1}\par\vspace{2pt}{\sffamily\bfseries\fontsize{22}{25}\selectfont #2}\par\vspace{5pt}}
+\newcommand{\boxnote}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-20pt\relax}{\sffamily #1}}\endgroup\par\smallskip}
+\newcommand{\src}[1]{\par\smallskip{\sffamily\small\color{sea}#1}\par}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\pagestyle{empty}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\id}{\mathbb{1}}
+\newcommand{\blank}{\ket{B}\bra{B}}
+\newcommand{\mc}{\mathcal{C}}
+\newcommand{\unit}{\mathrm i}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\Var}{\operatorname{Var}}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\begin{document}
+\color{ink}\raggedbottom\fontsize{11.3}{14.45}\selectfont\setlength{\emergencystretch}{2em}
+\hd{01 \quad THE TEST}{A record without an outside clock}
+{\sffamily Daniel John Murray \enspace / \enspace Bounded Observer \enspace / \enspace Working paper, 23 December 2026}
+
+A clock has three positions. A separate bit never changes. Prepare copies of a stationary joint state and read the hand and the bit together, once per copy. Sort the answers according to whether the hand points to the entrance or the exit.
+
+\boxnote{The bit can read 1 on \textbf{10\%} of the entrance trials and \textbf{90\%} of the exit trials. There was no interaction with the bit. The two positions selected different mixtures of a pre-existing correlation.}
+
+\begin{center}\includegraphics[width=\linewidth]{curve.pdf}\end{center}
+
+\sub{When can an observer trust a before-and-after comparison?}
+For a finite path with nonzero links we give a necessary and sufficient test using a polynomial of the hand. It holds precisely when the path reads the same in reverse. For a hand that fails the test we compute the largest possible selection error. Page 11 gives the preparation above and a decision rule.
+
+\sub{What can the same clock actually record?}
+We couple the hand to three-level systems, a finite supply of memory and one output bit. A fixed Hamiltonian then implements the count dynamics of the earlier R20 mixing model. A finite error bound includes the time available, imperfect path marking and differences between groups. A 61-site example requires capacity for about 2,955 bits. \textbf{Only the output bit has to start blank.} We compute the optimum cost of preparing it relative to equilibrium of the coupled apparatus.
+
+\src{Finite quantum mechanics and a class of interactions are inputs. All numerical results are calculations. No physical trials or independent validation are reported.}
+
+\newpage
+\hd{02 \quad MODEL}{A stationary whole with an internal sequence}
+Let the hand have positions $r=0,\ldots,L$ with $L\ge1$. Choose a real symmetric matrix $G$ with diagonal $b_r$ and strictly positive links $a_r$ between $r$ and $r+1$. Phases on an open path can be removed by rephasing basis vectors. The order is the adjacency of the clock states. No spatial metric is assumed.
+
+The other systems form a finite register. A unitary $U_r$ acts on it in passing from $r-1$ to $r$. Write $D_0=I$, $D_r=U_r\cdots U_1$ and let $K$ be a register charge commuting with every gate. Use units $\hbar=1$. Define
+\[
+ D=\sum_r\ket r\bra r\otimes D_r,\qquad
+ H=D(G\otimes I+I\otimes\Delta K)D^\dagger .
+\]
+On each link the upward block is $a_r U_{r+1}$ and the downward block is its adjoint. The diagonal is $b_r I+\Delta K$. The apparatus has one time-independent Hamiltonian. The gate list, the register structure and the hand are physical inputs.
+
+\sub{Compare conditional states}
+For $[\omega,H]=0$, put $\sigma=D^\dagger\omega D$. Take a fixed charge sector or assume $[\omega,I\otimes K]=0$. For a charge-preserving question one can first remove coherences between charges without changing any answer. Inside each charge sector $G$ has simple spectrum. The eigenvector equation reconstructs every component successively from the first. A zero first component forces the entire vector to vanish. Thus for normalized hand modes $v_j$,
+\[
+ \sigma=\sum_j\ket{v_j}\bra{v_j}\otimes \sigma_j,\qquad
+ \sigma_j\ge0,\qquad\sum_j\Tr\sigma_j=1 .
+\]
+Different charge blocks have been collected into $\sigma_j$. The unnormalized data at hand position $r$ are
+\[
+ \omega_{rr}=D_r\left(\sum_j |v_j(r)|^2\sigma_j\right)D_r^\dagger .
+\]
+\boxnote{Comparing two hand positions changes both the applied operation and the mixture being sampled. One must separate those effects.}
+For an exit bit projector $P$, take $Q=D_L^\dagger P D_L$ and form the hand matrices $A=\Tr_{\rm reg}[(I\otimes Q)\sigma]$ and $Z=\Tr_{\rm reg}\sigma$. Both commute with $G$. At the entrance $A_{00}/Z_{00}$ predicts the bit by applying the circuit to the input. At the exit $A_{LL}/Z_{LL}$ reads the physical bit.
+
+This calculation compares conditional records within an ensemble. It does not assert that sequentially measuring the hand leaves its future unchanged.
+\src{The mathematical construction uses clock-controlled unitary propagation. Related work and the scope of the formal proofs are on page 12.}
+
+\newpage
+\hd{03 \quad CALIBRATION}{One exact test of the hand}
+
+Write $v=\ket0$ and $u=\ket L$. The following are equivalent for the path on page 2.
+\begin{enumerate}
+\setlength{\itemsep}{1pt}
+\item Every stationary state gives $\omega_{LL}=D_L\omega_{00}D_L^\dagger$ within the stated charge convention.
+\item Each mode has equal endpoint weights, $|v_j(0)|^2=|v_j(L)|^2$.
+\item The two endpoints have identical return moments $(G^s)_{00}=(G^s)_{LL}$ for all $s\ge0$.
+\item $b_r=b_{L-r}$ and $a_r=a_{L-1-r}$ wherever defined.
+\item For the polynomial below, $\|P_L(G)u\|^2=1$.
+\end{enumerate}
+The first pair follows from the conditional-state formula and using one mode at a time. Even if only normalized comparisons are required, a spectator holding two different mode labels tests their relative weights. Equality for every such pair makes all weight ratios identical. Normalization then gives ratio one.
+
+\sub{How to construct the test from returns}
+Start with $P_{-1}=0$, $P_0=1$ and $a_{-1}=0$. Use
+\[
+ a_rP_{r+1}(z)=(z-b_r)P_r(z)-a_{r-1}P_{r-1}(z).
+\]
+Then $P_r(G)v=\ket r$. Orthogonalizing $1,z,\ldots,z^L$ in the entrance spectral measure gives these same polynomials with positive leading coefficients. The diagonal and link entries are the corresponding matrix elements of multiplication by $z$. Moments through degree $2L+1$ suffice. Repeating from the exit reconstructs the reversed path. This proves the reflection claim, since equal weights give equal moments and reflection gives equal weights by simplicity.
+\sub{A single scalar certificate}
+Let $B=P_L(G)$, so $B=B^\dagger$ and $Bv=u$. Then
+\[
+ \|Bu-v\|^2=\|Bu\|^2-1 .
+\]
+If this vanishes, any $M$ commuting with $G$ commutes with $B$, so $\langle u,Mu\rangle=\langle Bu,Mv\rangle=\langle v,Mv\rangle$. The converse uses $M=B^2$. Apply the equality entry by entry to the undressed stationary blocks. With $w_j(r)=|v_j(r)|^2$, spectral expansion yields
+\[
+ \langle v,B^4 v\rangle-1=\sum_j w_j(0)\big[w_j(L)/w_j(0)-1\big]^2 .
+\]
+Thus entrance return moments alone through degree $4L$ suffice once $L$ is known. A small residual can hide large ratios on rare modes. Page 11 bounds the actual bias.
+\src{Formal algebra in Ends.lean. The path reconstruction and the passage to physical states are written arguments.}
+
+\newpage
+\hd{04 \quad CONTACT}{Why a physical route must leave a trace}
+
+Take $n$ three-level systems with $N=\operatorname{diag}(0,1,2)$ and $K=\sum_i N_i$. One contact uses
+\[
+ a=\ket{11},\quad b=(\ket{02}+\ket{20})/\sqrt2,\quad
+ V=\ket a\bra b+\ket b\bra a,\quad U=\exp(-\unit\pi V/2).
+\]
+The unitary interchanges $a,b$ with phase $-\unit$ and fixes their orthogonal complement. An additive identical single-site observable conserved by $V$ must be $cI+dN$. A stationary identical product has diagonal populations satisfying $p_1^2=p_0p_2$. These matrix results are proved in R20. Identifying the conserved variable with a site Hamiltonian needs a calibration.
+
+\sub{One autonomous step}
+Use one initially pure cell with $\binom n2$ address states and two flag states. Prepare an equal superposition of unordered pairs. In a fixed ordering, flip the flag if the contacted input is $20$. Apply the original $U$ on the selected pair. These operations together define one unitary on a link of the hand. No outside choice of partners or deletion of phase is used.
+
+This tagged gate preserves exactly the same additive direction among identical group observables. Address preparation commutes with them. Cancel it and restrict to a fixed address and the $+1$ eigenstate of the flag flip. The gate reduces to $U$. Its three eigenphases distinguish all eigenspaces of $V$, so commutation with $U$ implies commutation with $V$. Conversely every operation here preserves $K$.
+
+For fixed spectators, let $x,y$ denote the two input amplitudes at $02,20$, now vectors containing their marker and any earlier memory. The probability weight reaching $11$ is
+\[
+ \tfrac12\|x+y\|^2
+ =(\|x\|^2+\|y\|^2)/2 + \re\langle x,y\rangle .
+\]
+Perfectly distinct tags kill the cross term. The $11$ input always leaves for the orthogonal symmetric combination. The other surviving combination is antisymmetric, so it cannot interfere with that output in a count measurement. This argument also works for mixed states by purification. If the two tag states have overlap of magnitude at most $\eta$, the correction is at most $\eta(\|x\|^2+\|y\|^2)/2$.
+
+\boxnote{For an exact phase-independent rule on every coherent input, equal probabilities on the two basis states are insufficient. Also test a relative phase of zero and a quarter turn. These test both parts of the inner product.}
+\src{Contact.lean checks the norm identities. Page 8 proves that any pure implementation of the full count rule needs at least this many cell states for a single step.}
+
+\newpage
+\hd{05 \quad RATE}{A finite replacement for waiting forever}
+Fix total level number $k$, charge difference $q=n-k$ and middle count $j$. The outside counts are $(n-j\pm q)/2$. For a uniformly sampled unordered pair with perfect markers, the count changes by two with probabilities
+\[
+ M=n(n-1),\qquad
+ p_j=\frac{(n-j)^2-q^2}{4M},\qquad
+ d_j=\frac{j(j-1)}{M}
+\]
+for an increase and decrease respectively. Otherwise it stays. This follows by counting unlike endpoints and pairs of middle sites. The two orthogonal outputs on page 4 remove interference even between different initial counts. Different addresses and spectator words contribute separately. Every initial group phase and correlation is allowed. Define $Pf(j)=f(j)+p_j[f(j+2)-f(j)]+d_j[f(j-2)-f(j)]$ on feasible counts. Terms of zero weight are omitted.
+
+\sub{Why the last row needs care}
+For $\nabla f(j)=f(j+2)-f(j)$, direct subtraction gives
+\[
+ \nabla Pf(j)=d_j\nabla f(j-2)+(1-p_j-d_{j+2})\nabla f(j)
+      +p_{j+2}\nabla f(j+2).
+\]
+The middle coefficient can be negative at the last edge. With the absolute value retained, the sum of coefficient magnitudes is at most $\lambda=1-1/n$. Indeed the signed sum is $1-(n+3j+1)/M$. At most $2/M$ need be added since $M(p_j+d_{j+2})\le M+1$. This follows by convexity in $j$ between $0$ and $n-2$, dropping $-q^2/4$. With $f(j)=j/n$, the range of $P^T f$ is at most $\lambda^T$.
+
+\sub{The marker need not be perfect}
+Even conditioned on a complicated past, the perturbation to an average of any count function $h$ is at most $e\max|\nabla h|$ per step, where $e=\eta n/[4(n-1)]$. This uses $p_j\le n/[4(n-1)]$ and the interference bound. Propagating the final test backwards through $P$, the errors sum to
+\[
+ e\sum_{r=0}^{T-1}\frac2n\lambda^r=2e(1-\lambda^T).
+\]
+Thus the deviation of the expected middle fraction from the ideal stationary value is at most $\lambda^T+2e(1-\lambda^T)$. The estimate does not require the imperfect apparatus to be Markovian.
+\src{Slope.lean and Reading.lean give the difference estimate, iteration and perturbation argument. The response outside the physical horizon can be extended by ideal steps.}
+\newpage
+\hd{06 \quad THE COMBINED RESULT}{The reading an observer can predict}
+A ready apparatus has one fresh cell per contact. After $T$ contacts, prepare a fresh uniform superposition of $n$ site labels. Set a blank bit to 1 if the chosen level is 1. Subsequent forward gates leave the bit untouched. The probability of a 1 is the expected middle fraction at the sampling step.
+
+For a fixed total $k$ a stationary count weight at $j$ is proportional to $\binom nj\binom{n-j}{(k-j)/2}$. Multiplying by $p_j$ agrees with the next weight times $d_{j+2}$. If $W_n(k)$ is the coefficient of $z^k$ in $(1+z+z^2)^n$, the exact stationary middle fraction is $W_{n-1}(k-1)/W_n(k)$. This is a comparison distribution. The apparatus need not have reached it.
+
+\sub{The theorem}
+Use the calibrated hand of page 3, a stationary state as on page 2 and a ready register at the entrance. Write $m$ and $V_D$ for the entrance mean and variance of $D_{\rm pop}=q/n$ across conserved totals. Set
+\[
+ y(m)=(\sqrt{4-3m^2}-1)/3,\qquad
+ E_T=\lambda^T+2e(1-\lambda^T).
+\]
+For $n\ge8$ the exit probability $P_1$ of reading 1 obeys
+\[
+ \boxed{\quad V_D/4-2/n-E_T\ \le\ y(m)-P_1\ \le\ 2V_D+2/n+E_T.\quad}
+\]
+\textbf{Proof.} Page 3 transfers the entrance ensemble through the circuit with its mixture weights unchanged. Page 5 controls the difference from each stationary count law. \href{https://github.com/thantiklermcirony/bounded-observer/blob/d1085f4259ef2d17cc6dd618175c63698ad9e2bd/papers/memory-2026-12-23/Inside-Delay/Room.md}{R20} bounds the pooled stationary error between $V_D/4-2/n$ and $2V_D+2/n$. Its proof uses first and second stationary moments. Adding the finite error proves both sides.
+
+\boxnote{Along sequences with $n\to\infty$, $T/n\to\infty$ and $\eta\to0$, the prediction from the mean becomes exact if and only if $V_D\to0$. The scaling of $T$ is sufficient. No claim of optimal time is made.}
+At fixed total with perfect tags, $T=\lceil\log(1/n)/\log\lambda\rceil$ suffices for error at most $3/n$ relative to $y(m)$. This includes both the finite group and the wait.
+
+For $n=61$, $k=52$, $T=249$ and ideal tags, direct iteration over every possible starting count gives $0.330504090$ to $0.330713746$. The fixed-total limit is $0.330618406$. The large-group prediction is $20/61$.
+\src{InternalRecord.one links the conditional endpoint calculation to the finite bound. The ready input and physical reduction to count observables are explicit hypotheses.}
+
+\newpage
+\hd{07 \quad NEGENTROPY}{What does a blank memory cost?}
+Use $C$ contact cells in the entire apparatus, including any contacts after the sample. Let $d_B=2n[n(n-1)]^C$ count the address, flag, sample and bit states. For inverse temperature $\beta$, put $\tau\propto e^{-\beta\Delta N}$ and $\gamma_G=e^{-\beta G}/Z_G$. Equilibrium of the \emph{coupled} apparatus is
+\[
+ \Gamma=D\big(\gamma_G\otimes\tau^{\otimes n}\otimes I_B/d_B\big)D^\dagger .
+\]
+Conditional on any hand position, the equilibrium register is unchanged since each prefix commutes with $K$. It has a fair output bit. The ready apparatus need not. At $\beta\Delta=\log(5/4)$ the single-site weights are $(25,20,16)/61$. This parameter was chosen for comparison to R18. It is not a derived physical constant.
+
+\sub{A boundary condition with a global consequence}
+Suppose the conditional memory at position zero is the pure blank $\ket B$. Each $|v_j(0)|^2$ is positive. The expectation of the nonblank projector is a positive weighted sum of nonnegative terms, so every undressed mode is supported on the blank subspace. In particular $\sigma=\chi\otimes\blank$ for a state $\chi$ of hand and group. Conversely that form gives a blank entrance. Charge coherences can first be removed for a lower bound, or excluded as on page 2.
+
+Unitary invariance and the product logarithm give the relative entropy in nats
+\[
+ S(\omega\Vert\Gamma)
+ =\log d_B+S(\chi\Vert\gamma_G\otimes\tau^{\otimes n})\ \ge\ \log d_B .
+\]
+Equality is attained by the indicated product for $\chi$. Thus an exactly clean entrance costs at least the full preparation of this register, even in a stationary world. This measures preparation relative to a thermal reference. It does not specify irreversible heat per step. The distinct localized start $\ket0$ with thermal group adds $\log Z_G+\beta b_0$. For $n=2$, $C=1$, $L=2$ and the hand on page 12, the two costs at $\Delta=1$ are 2.079442 and 3.194583 nats.
+
+\sub{Two warnings about scale}
+The 61-site example with 249 contacts needs about 2,955 bits of register capacity, excluding hand and group. Pages 9--10 show how far its preparation cost can fall. The argument for perfect cleanliness is delicate. A hand mode of entrance weight $2^{-32}$ can hide half the unprepared ensemble behind an entrance error below two parts in a billion when the other half occupies the peak mode of a 32-link spin clock.
+\src{Thermodynamic proof in prose. The calculation checks both the stationary minimum and the distinct cost of a hand localized at the start.}
+
+\newpage
+\hd{08 \quad NECESSITY}{Does a record have to exist?}
+Take the total $k=n$. The $j=n-2$ subspace has exactly one 0, one 2 and $n-2$ middle sites. Its dimension is $M=n(n-1)$. The $j=n$ output is one word. For a unitary step with an initially pure environment, project the output onto that word and call the remaining linear map into the environment $F$.
+\[
+ \Pr(\text{all middle}\mid\psi)=\|F\psi\|^2,\qquad
+ \Pr_{\rm required}=1/M\quad(\|\psi\|=1).
+\]
+Agreement on all coherent inputs is equivalent by polarization to $M F^\dagger F=I$. On the successful branch the environment therefore contains an isometric image of the entire input. Its dimension must be at least $M$. Even a uniform relative error strictly below one requires injectivity. A smaller pure environment leaves an input with zero probability. The pair address and flag on page 4 attain $M$ for the entire one-step count rule.
+
+\boxnote{The dimension refers to all degrees of freedom outside the measured group in the fixed step. Recoverability on the successful branch does not imply an observer has access to all of them. The event itself can be rare.}
+
+\sub{A mixed memory that hides the route}
+For $n=k=3$ the shell consists of six permutations of $012$ and the word $111$. Take a three-state environment initially $I/3$. Let $W_i$ be the six matrices $X^a Z^b$ with $a=0,1$ and $b=0,1,2$, where $X$ cyclically shifts three labels and $Z$ has diagonal phases $e^{2\pi\unit j/3}$. They are orthogonal in trace. Define
+\[
+ F=\frac{1}{\sqrt6}[W_1\ \cdots\ W_6],\qquad
+ U_*=\begin{pmatrix} I-F^\dagger F& F^\dagger\\ F&0\end{pmatrix}.
+\]
+Since $FF^\dagger=I$, $U_*^2=I$. Tracing the mixed input gives hit effect $I_6/6$ on the six routes and zero on $111$. Every individual route leaves the same accessible $I/3$ on a hit. A purification would retain correlations. Reuse the same device twice and a route returns with zero chance of $111$, whereas two fresh steps predict $5/36$.
+\src{Route.lean proves the pure-branch result. The mixed example is a separate implementation of one shell. It does not implement the full gate on arbitrary totals.}
+\newpage
+\hd{09 \quad CAPACITY AND PREPARATION}{A large memory with one blank bit}
+\sub{The sharp pure capacity for one final count}
+Fix $k=n\ge3$. Require the exact count distribution after $T$ ideal steps on every coherent input, with a pure initial environment and no other output requirements. For $T\ge\max(2,\lfloor n/2\rfloor)$ the smallest possible environment dimension is
+\[
+ W_n(n)=[z^n](1+z+z^2)^n.
+\]
+Every feasible count below $n$ can wait and then rise to $n$. Both the stay and rise probabilities there are strictly positive. From $n$ the first step must drop, after which the same argument applies. Hence the final all-middle effect has a strictly positive diagonal on the entire shell and zero off-diagonal entries. The projected map on page 8 is injective on that shell.
+
+For sufficiency, let $x$ run over the input words, with $j(x)$ middle sites. For each possible output count $\ell$ choose one representative word $u_\ell$ in the shell. Use
+\[
+ \ket x\ket{\mathrm{blank}}\ \longmapsto\
+ \sum_\ell \sqrt{(P^T)_{j(x),\ell}}\ \ket{u_\ell}\ket{x}.
+\]
+The images are orthonormal. Complete to a unitary on the shell. This reproduces the final count law only. It can compile the forecast into one gate and need not generate the earlier contacts. The lower bound depends on a rare exact event. It does not apply to just the mean.
+
+\sub{Keep the actual contact and change the supply}
+Instead of clearing each address and flag, give each its own independent maximally mixed state. The address transformation still gives a uniform address. In the two equally likely eigenstates of the flag flip, the $20$ component receives sign $+1$ or $-1$. Tracing the flag averages the two signs. In operator form, if $R$ projects onto $20$ and $J=I-R$, the reduced state before $U$ is
+\[
+ \tfrac12[\rho+(J-R)\rho(J-R)]=J\rho J+R\rho R .
+\]
+This is exactly the group channel of the pure tag, including any untouched reference. Tracing the address gives the same pair average. Use a maximally mixed sampling address too. Its trace gives the same joint output on group and bit. Fresh cells at each step make this argument composable.
+
+\boxnote{The hardware capacity is unchanged. With a thermal group and thermal hand in the undressed state, only the blank bit costs anything relative to the coupled reference. Its cost is $\log 2$ nats. Page 7 applied to the bit alone proves optimality for a certainly blank entrance.}
+\src{This is a stationary preparation. The hand, program, correlations in the physical state and separation of fresh cells are part of the construction.}
+
+\newpage
+\hd{10 \quad THE OPTIMUM}{How much certainty can a bit buy?}
+Allow an entrance error. Fix the hand and temperature. Let $0\le\alpha\le1$ be the minimum excess of zeros over ones conditional on entrance. An error probability of $1/10$ means contrast $0.8$. What is the smallest global relative entropy to the coupled equilibrium among stationary states meeting this condition?
+
+Write $g_j=e^{-\beta E_j}/Z_G$ for the hand's thermal mode probabilities and $w_j=|v_j(0)|^2>0$. For input bit $b$ set $z_0=1$, $z_1=-1$ and $t_{jb}=w_j(z_b-\alpha)$. Then the exact optimum in nats is
+\[
+ \boxed{\displaystyle -\log\inf_{s\ge0} Z(s),\qquad
+ Z(s)=\sum_j g_j e^{-s\alpha w_j}\cosh(s w_j).}
+\]
+\sub{Why this optimizes over the entire stationary state}
+Measure the mode and bit in the undressed state. For their joint probabilities $p_{jb}$, the entrance condition is $\sum p_{jb}t_{jb}\ge0$ by page 2. The bit commutes with charge. The reference probabilities are $q_{jb}=g_j/2$. Relative entropy cannot increase under this measurement. Here one can diagonalize the reference in a basis refining these outcomes. Discarding off-diagonal entries increases entropy by concavity, while the reference term stays fixed. Grouping entries then uses the log-sum inequality.
+
+For $\alpha<1$ let $r_{jb}=q_{jb}\exp(s t_{jb})/Z(s)$. Choose $s$ with $Z'(s)=0$. Such a point exists by convexity, since $Z'(0)\le0$ and a positive score occurs. Now
+\[
+ S(p\Vert q)=S(p\Vert r)+s\sum p_{jb}t_{jb}-\log Z(s)\ \ge\ -\log Z(s).
+\]
+Set $p=r$, take all other systems independently at their reference states and dress by $D$. This stationary state attains equality. For $\alpha=1$ only the zero bit is allowed at every mode. The limiting optimum is $\log2$.
+
+\sub{What the observer actually reads}
+In this optimizing family the group and unused cells are independent of the mode and initial bit before dressing. On a calibrated hand the endpoint weights agree. If a blank bit would report 1 with probability $P_1$, the noisy output is $(1-\alpha)/2+\alpha P_1$. This statement requires the indicated independence.
+
+\boxnote{In the 216-state example, 90\% blank at entrance costs 0.344043 nats. The exit reads 1 with probability 0.362295. A completely random bit costs zero and reports 1 half the time regardless of the group.}
+\src{Price.lean verifies the finite minimization for a supplied tilt. The physical reduction and construction of the minimizing distribution are written proofs.}
+
+
+\newpage
+\hd{11 \quad CONTROL EXPERIMENT}{The bit that appears to change}
+Take three hand positions, diagonal zero, and links $1$ and $h>0$. Correlate an isolated spectator bit with the three equally weighted hand eigenmodes. Set it to 1 only on the zero eigenmode, whose normalized vector is $(h,0,-1)/\sqrt{1+h^2}$. This is stationary. Each hand position has probability $1/3$. Yet the conditional bit probabilities are
+\[
+ x=h^2/(1+h^2),\qquad y=1/(1+h^2).
+\]
+The other modes each have weights $1/[2(1+h^2)]$ and $h^2/[2(1+h^2)]$ at the endpoints. Thus the example attains the bound below. With $h=1$ both are $1/2$. With $h=1/3$ they are $1/10$ and $9/10$. The preparation correlates the bit with the relevant modes for each clock. No motion of the bit is needed.
+
+\sub{Worst possible bias for any path}
+Let the exit-to-entrance weight ratios over hand eigenmodes range from $a^2$ to $b^2$ with $0<a\le b$. Consider the same binary event in the undressed register at both ends. Write $x,y$ for its conditional probabilities and $c$ for the ratio of total exit to entrance probability. Then
+\[
+ a^2x\le cy\le b^2x,\qquad a^2(1-x)\le c(1-y)\le b^2(1-x).
+\]
+Elimination gives $|y-x|\le(b-a)/(b+a)$. For example if $y\ge x$, combine the bounds to get $a^2(y-x)\le (b^2-a^2)x(1-y)$ and use $4x(1-y)\le(1-y+x)^2$. Interchange yes and no for the other direction. Put entrance probability $a/(b+a)$ on the mode with the largest ratio and the rest on the smallest. A bit distinguishing the two attains equality.
+
+\sub{A fixed trial rule}
+Use up to 100 independent preparations. Ignore middle positions. Among the first 40 endpoint readings, count exit with bit 1 or entrance with bit 0. If fewer than 40 qualify, report inconclusive. A count at least 29 favours the asymmetric preparation. Otherwise favour the symmetric one. The conditional binomial probabilities are $1/2$ and $9/10$. Exact false-selection tails are $0.003214$ and $0.000381$ or smaller. In the two specified models the chance of too few endpoints is below $1.4\times10^{-8}$.
+
+\src{This tests selection by the clock in specified finite preparations. A blind positive control would require independent calibration of links, stationarity and the readout. The numbers omit apparatus errors. No departure from quantum mechanics is predicted.}
+
+\newpage
+\hd{12 \quad SCOPE AND SOURCES}{What the construction buys}
+\sub{A time evolution one can check independently}
+A hand moving from a localized start is distinct from the stationary ensemble. Choose $b_r=0$ and $a_r=\sqrt{(r+1)(L-r)}/L$. This is $\sum_i X_i/L$ on the permutation-symmetric subspace of $L$ two-state systems. Evolving the all-zero vector and expanding its product gives the amplitude at $r$
+\[
+ \sqrt{\binom Lr}\cos(t/L)^{L-r}[-\unit\sin(t/L)]^r .
+\]
+The dressing applies the corresponding prefix exactly, up to the commuting free motion. At $t=\pi L/2$ the hand is at the exit with certainty. At $\pi L$ the circuit has unwritten every cell. The memory is stable across later forward steps that leave it alone. It is not permanent.
+
+For three sites at fixed total three, use two contacts, a snapshot, then one more contact. The full $5\cdot6^4\cdot7=45{,}360$ dimensional calculation gives a stored probability $0.425925926$ and a later group value $0.429012346$. A stationary hand ground mode gives the same conditional record on the written layers. A separate 216-state check includes all charges and verifies the conditional thermal formula.
+
+\sub{What is proved}
+The accompanying files contain 41 new Lean declarations and 22 reused from R20. The proofs cover the endpoint algebra, clock propagation under an intertwining relation, route capacity, count contraction and the combined conditional estimate. They also check the random flag average and the finite probability minimization given a normalized tilt with zero score. Reduction to that estimate from physical gates, spectral reconstruction, the entropy identity and mixed-state example are written arguments. The numerical reports are generated from the included models.
+
+\sub{Prior work and interpretation}
+{\small
+Stationary conditional time has a long history, including \href{https://doi.org/10.1103/PhysRevD.27.2885}{Page and Wootters}. For clock propagation see \href{https://arxiv.org/abs/1712.07395}{Caha, Landau and Nagaj} and for engineered transfer see \href{https://arxiv.org/abs/quant-ph/0309131}{Christandl and colleagues}. The endpoint question is related to \href{https://arxiv.org/abs/1709.07975}{strong cospectrality} and \href{https://arxiv.org/abs/1605.00708}{reflection-symmetric Jacobi matrices}. Compare \href{https://doi.org/10.1103/PhysRevLett.77.2154}{Englert} on path information, \href{https://arxiv.org/abs/quant-ph/9806095}{mixed environments} and \href{https://doi.org/10.1016/j.physrep.2022.01.001}{quantum collision models}. No priority claim is made.\par}
+\boxnote{The apparatus can supply the effective mixing and record within a closed dynamics. Its structure and prepared memory still enter as assumptions. A derivation of their physical origin remains open.}
+\end{document}
