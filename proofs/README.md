@@ -1,6 +1,6 @@
 # Lean proof directory
 
-**485 source files · 5,583 public theorems and lemmas · 19 private helpers**
+**500 source files · 5,655 public theorems and lemmas · 19 private helpers**
 
 Find a precise statement, see which programme claims cite it, and identify the workflow that checks it. Every declaration link opens its first line. Read the premises in the source before using the result.
 
@@ -36,12 +36,13 @@ Find a precise statement, see which programme claims cite it, and identify the w
 | [Proposed link echo extension](echo.md) | 1 | 12 | 0 | [Workflow](../.github/workflows/echo-proof.yml) |
 | [IDA decision and return models](ida.md) | 3 | 26 | 2 | [Workflow](../.github/workflows/echo-proof.yml) |
 | [Records, motion and gravity](records.md) | 70 | 559 | 6 | [Local audits](../papers/records-2026-12-20/PROOFS.md) |
+| [Can a memory tell what wrote it?](window.md) | 15 | 72 | 0 | [Local replay](../papers/window-2026-12-22/Checks.md) |
 | [Can an observer tell which law is running?](witness.md) | 7 | 32 | 0 | [Local replay](../papers/witness-2026-12-22/Checks.md) |
 | [Records, interactions and observers](reader.md) | 289 | 2570 | 10 | [Local reports and limits](../papers/records-2026-12-22/CHECKS.md) |
 | [Clock and boundary tests](control.md) | 38 | 541 | 0 | [Local audit](../papers/clock-control-2026-12-20/Proof-audit.txt) |
 | [The Cost of a Boundary](boundary.md) | 2 | 31 | 0 | [Local audit](../papers/inside-2026-12-20/18-boundary/Proof-audit.txt) |
 
-The [programme ledger](../docs/claims.md) has 383 claims. Of these, 51 refer explicitly to 163 distinct declarations. [The crosswalk](claims.md) retains the difference between full and partial coverage. Uncited lemmas can still support a cited result. Link echo and IDA have separate checks outside the ledger.
+The [programme ledger](../docs/claims.md) has 389 claims. Of these, 51 refer explicitly to 163 distinct declarations. [The crosswalk](claims.md) retains the difference between full and partial coverage. Uncited lemmas can still support a cited result. Link echo and IDA have separate checks outside the ledger.
 
 ## Find a name or topic
 

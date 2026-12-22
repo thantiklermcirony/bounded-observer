@@ -2,6 +2,8 @@
 
 **22 December 2026.** [The new argument](../papers/records-2026-12-22/README.md) begins with the finite representation. The [clock calculation](../papers/records-2026-12-22/read/Inside-Relay/Proof.md) adds a faithful reference, aligned energies, ordering comparisons on independent copies, physical motion under the selected generator and a readable apparatus. Neither the choice of interaction nor the contents of the physical universe have been deduced from the trace law. [Formal scope](../papers/records-2026-12-22/CHECKS.md)
 
+The [one-third test](../papers/window-2026-12-22/Trial.md) needs a fixed three-qubit split, a known full spectral width and coherent preparation. The [local factorization test](../papers/window-2026-12-22/Which-law.pdf) uses a faithful state and complex ordered measurements. These conditions have to be checked in the physical system.
+
 **A lawful record of round trips has a finite matrix description.** To get from there to chances, distances or gravity, ask what else went into each proof. The links below open the statements in Lean. The [claims ledger](claims.md) keeps the tests and their outcomes separate.
 
 ## What counts as an explanation?

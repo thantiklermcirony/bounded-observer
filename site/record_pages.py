@@ -15,20 +15,21 @@ def load():
 
 def portal(shell):
     data=load()
-    fresh=d.ROOT/'papers/witness-2026-12-22'
-    for file in sorted(fresh.iterdir(),key=lambda p:p.name):
-        if not file.is_file() or file.name.startswith('.'):continue
-        typ={'.md':'Writing','.lean':'Lean','.py':'Code'}.get(file.suffix,'Evidence and files')
-        names=[]
-        title=file.stem
-        if typ=='Writing':
-            title=file.read_text(encoding='utf8').splitlines()[0].lstrip('# ')
-        if typ=='Lean':
-            for i,line in enumerate(file.read_text(encoding='utf8').splitlines(),1):
-                found=re.match(r'^(?:theorem|def) (\w+)',line)
-                if found:names.append([i,file.stem+'.'+found[1]])
-        data['items'].append(['Witness/'+file.name,typ,title,names])
-    group={'R':('From a return to a record','The reconstruction proof is R01. Follow the apparatus through matter, motion and memory. R13 is the writer result. The follow-up above tests a proposed interaction.'),
+    for prefix,folder in [('Witness','witness-2026-12-22'),('Window','window-2026-12-22')]:
+        fresh=d.ROOT/'papers'/folder
+        for file in sorted(fresh.iterdir(),key=lambda p:p.name):
+            if not file.is_file() or file.name.startswith('.'):continue
+            typ={'.md':'Writing','.lean':'Lean','.py':'Code','.pdf':'PDF','.html':'Interactive'}.get(file.suffix,'Evidence and files')
+            names=[]
+            title=file.stem
+            if typ=='Writing':
+                title=file.read_text(encoding='utf8').splitlines()[0].lstrip('# ')
+            if typ=='Lean':
+                for i,line in enumerate(file.read_text(encoding='utf8').splitlines(),1):
+                    found=re.match(r'^(?:theorem|def) (\w+)',line)
+                    if found:names.append([i,file.stem+'.'+found[1]])
+            data['items'].append([prefix+'/'+file.name,typ,title,names])
+    group={'R':('From a return to a record','The reconstruction proof is R01. Follow the apparatus through matter, motion and memory. R13 is the writer result. R14 and R15 above test interactions and the limits of local records.'),
            'C':('The 52 chapters','The original chapter numbers run from clocks and gravitational models through the sky, matter, prediction and learning. Each guide explains its own premises.'),
            'S':('Companions and controls','A source reappearing in two editions counts once as an argument. S06 restores a direct link to the earlier ninth-tick study.')}
     body='''<style>
@@ -62,7 +63,7 @@ def portal(shell):
 <div id="collection"><div class="opener"><p class="over">Daniel John Murray &nbsp; / &nbsp; Research in progress &nbsp; / &nbsp; 22 December 2026</p>
 <h1>What can a record reveal?</h1>
 <p class="lead22">A clock has to be made of something. So does the memory that counts its turns. Can the same mathematical law describe what is measured, the device that measures it and the information that survives?</p></div>
-<div class="rail22"><a href="#R">13 linked studies</a><a href="#witness">One-bit test</a><a href="#C">52 chapters</a><a href="#S">Companions</a><a href="#find">Search proofs and files</a><a href="papers.html">Earlier editions</a></div>
+<div class="rail22"><a href="#R">13 linked studies</a><a href="#witness">R14 · One bit</a><a href="#window">R15 · One third</a><a href="#C">52 chapters</a><a href="#S">Companions</a><a href="#find">Search proofs and files</a><a href="papers.html">Earlier editions</a></div>
 <section class="featured22"><div><h2>Catch the clock in the act</h2><p>Three machines copy a bit perfectly and return to the start. Stop halfway and compare the same joint event on two inputs. Under precise restrictions, the difference reveals a constraint on which parts interact.</p>
 <div class="rail22"><a href="records/00-RELAY.html">Try the model</a><a href="records/Inside-Relay/Clock-writes.pdf">Read the paper</a><a href="@SRC@Inside-Relay/RelayLaw.lean#L100">Read the theorem</a></div></div>
 <div class="bars22"><b>50 points · Minimum preparation cost</b><i></i><b>25 points · Pairwise at the width limit</b><i style="width:50%;background:#ffb780"></i>
@@ -71,7 +72,7 @@ def portal(shell):
 <div class="rail22"><a href="@ROOT@README.md">Premises and results</a><a href="@ROOT@CHECKS.md">Reproduce the checks</a><a href="@READ@Inside-Relay/Tests.md">Controls and proposed test</a><a href="@ROOT@PROOFS.md">Formal sources</a><a href="claims.html?kind=F">Failed extensions</a></div>
 <section id="witness" style="scroll-margin-top:4rem">
 <h2>Can one bit settle the question?</h2>
-<p class="lead22"><strong>After R13 · Testing a proposed interaction.</strong> Two model machines have opposite interactions involving every bit. At equilibrium every measurement on fewer than all the bits agrees. Prepare the first bit in an equal positive superposition and the others in zero. Now measure the first bit along the Y axis.</p>
+<p class="lead22"><strong>R14 · Testing a proposed interaction.</strong> Two model machines have opposite interactions involving every bit. At equilibrium every measurement on fewer than all the bits agrees. Prepare the first bit in an equal positive superposition and the others in zero. Now measure the first bit along the Y axis.</p>
 <div class="featured22" style="background:#243953">
 <div>
 <label for="bits22">Machine size · <output id="nbits22" for="bits22">6 bits</output></label>
@@ -106,6 +107,12 @@ def portal(shell):
  refresh();
 })()
 </script></section>
+<section id="window" style="scroll-margin-top:4rem">
+<h2>Can a memory tell what wrote it?</h2>
+<p class="lead22"><strong>R15 · A test at one third of a tick.</strong> Change the preparation to three plus signs. In this finite model the direct writer gives three minus signs with probability <strong>18.75%</strong>. For a fixed sum of one- and two-qubit terms on these qubits the ceiling is <strong>6.25%</strong> at the same energy range. Widen that range and the difference can disappear. These predictions await physical testing.</p>
+<p>The same paper constructs two worlds with different energy spectra that agree on every accessible local history. Both can protect a three-bit record against one phase flip.</p>
+<div class="rail22"><a href="records/Window/index.html">Change the range</a><a href="records/Window/Which-law.pdf">Nine-page paper</a><a href="@WIN@Checks.md">72 Lean statements</a><a href="@WIN@WindowLaw.lean#L75">Combined theorem</a><a href="@WIN@Trial.md">Experiment and controls</a></div>
+</section>
 <section id="find"><h2>Find a proof or a paper</h2><p class="quiet22">Search this edition by question, file, definition or theorem name. A source match locates an argument. The checks for each study specify what has been verified. For all indexed libraries use the <a href="proofs.html">combined Lean directory</a>.</p>
 <div class="find22"><input type="search" id="lookup22" aria-label="Search research files" placeholder="Try PairGap, local gravity, memory or clock"><select id="kind22" aria-label="Source type"><option value="">All files</option>'''
     for typ in ['Writing','Lean','Interactive','PDF','Code','Evidence and files']:
@@ -137,16 +144,17 @@ def portal(shell):
    const found=rows.filter(([p,k,t,n,s])=>(!kind||k===kind)&&q.split(' ').every(w=>s.includes(w)));
    const h=document.createElement('strong');h.textContent=found.length+' matching files'+(found.length>60?' · First 60 shown. Add a term to narrow the list.':'');out.append(h);
    for(const [p,k,t,n] of found.slice(0,60)){
-    const hit=n&&q&&n.find(r=>clean(r[1]).includes(q.split(' ').at(-1)));
+    const last=q.split(' ').at(-1);
+    const hit=n&&q&&(n.find(r=>clean(r[1])===q)||n.find(r=>clean(r[1]).split(' ').at(-1)===last)||n.find(r=>clean(r[1]).includes(last)));
     const a=document.createElement('a');
-    a.href=p.startsWith('Witness/')?'@WIT@'+p.slice(8)+(hit?'#L'+hit[0]:''):(['Interactive','PDF'].includes(k)?'records/':k==='Writing'?'@READ@':'@SRC@')+p+(hit?'#L'+hit[0]:'');
+    a.href=p.startsWith('Window/')?(['Interactive','PDF'].includes(k)?'records/'+p:'@WIN@'+p.slice(7)+(hit?'#L'+hit[0]:'')):p.startsWith('Witness/')?'@WIT@'+p.slice(8)+(hit?'#L'+hit[0]:''):(['Interactive','PDF'].includes(k)?'records/':k==='Writing'?'@READ@':'@SRC@')+p+(hit?'#L'+hit[0]:'');
     a.textContent=p+(hit?' · '+hit[1]+' · line '+hit[0]:k==='Writing'?' · '+t:'');out.append(a)
    }
  }
  input.oninput=search;type.onchange=search;search()
 })()
 </script>'''
-    body=body.replace('@WIT@',d.PAGE_OF+'papers/witness-2026-12-22/').replace('@SRC@',SOURCE).replace('@READ@',READ).replace('@ROOT@',d.PAGE_OF+F).replace('@INTERNAL@',d.PAGE_OF+'papers/internal-record-2026-12-21/README.md')
+    body=body.replace('@WIN@',d.PAGE_OF+'papers/window-2026-12-22/').replace('@WIT@',d.PAGE_OF+'papers/witness-2026-12-22/').replace('@SRC@',SOURCE).replace('@READ@',READ).replace('@ROOT@',d.PAGE_OF+F).replace('@INTERNAL@',d.PAGE_OF+'papers/internal-record-2026-12-21/README.md')
     return shell('records','What can a record reveal?', 'Search the Bounded Observer working papers, Lean proofs, calculations and interactive studies on quantum clocks, gravity, cosmology and memory.',body)
 
 def copies():
@@ -172,3 +180,10 @@ def copies():
         if re.search(r'<body\b',s,re.I):s=re.sub(r'(<body\b[^>]*>)',lambda m:m[0]+nav,s,count=1,flags=re.I)
         else:s=s.replace('</head>','</head><body>'+nav,1)
         yield name,'\n'.join(line.rstrip() for line in d.put(s,name).splitlines()).rstrip()+'\n'
+    src=d.ROOT/'papers/window-2026-12-22/index.html'
+    name='records/Window/index.html'
+    html=src.read_text(encoding='utf8')
+    html=re.sub(r'href="([\w.-]+\.(?:lean|txt|md))"',lambda m:'href="'+d.PAGE_OF+'papers/window-2026-12-22/'+m[1]+'"',html)
+    html=html.replace('<nav>','<nav><a href="../../records.html#window">All studies</a>',1)
+    html=html.replace('</head>','<meta name="description" content="Test how an energy bound separates fixed quantum interactions after one third of a clock tick. A model comparison by Daniel John Murray."></head>')
+    yield name,d.put(html,name).rstrip()+'\n'

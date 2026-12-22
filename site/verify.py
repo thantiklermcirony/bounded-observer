@@ -63,6 +63,8 @@ def validate():
     for pdf in (R/'papers/records-2026-12-22/collection').rglob('*.pdf'):
         assert pdf.read_bytes()==(R/'site/records'/pdf.relative_to(R/'papers/records-2026-12-22/collection')).read_bytes(),pdf
     run('papers/witness-2026-12-22/verify.py','--portable')
+    run('papers/window-2026-12-22/verify.py','--portable')
+    assert (R/'papers/window-2026-12-22/Which-law.pdf').read_bytes()==(R/'site/records/Window/Which-law.pdf').read_bytes()
     run('site/check_links.py')
     print('Release checks passed. Lean kernel builds and hosted deployment are separate workflows.')
 if __name__=='__main__':validate()

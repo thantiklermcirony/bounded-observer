@@ -1,0 +1,244 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=24mm,bottom=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,xcolor,graphicx}
+\usepackage[colorlinks=true,urlcolor=sea]{hyperref}
+\definecolor{ink}{HTML}{132F43}
+\definecolor{sea}{HTML}{006C64}
+\definecolor{rust}{HTML}{AA431A}
+\definecolor{pale}{HTML}{EBF5F1}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\sffamily\bfseries\color{sea}\large #1}\par\nobreak}
+\newcommand{\hd}[2]{{\sffamily\bfseries\color{sea}\small #1}\par\vspace{2pt}{\sffamily\bfseries\fontsize{22}{25}\selectfont #2}\par\vspace{5pt}}
+\newcommand{\boxnote}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-20pt\relax}{\sffamily #1}}\endgroup\par\smallskip}
+\newcommand{\src}[1]{\par\smallskip{\sffamily\small\color{sea}#1}\par}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\pagestyle{empty}
+\begin{document}
+\color{ink}\raggedbottom\fontsize{11.75}{15.2}\selectfont\setlength{\emergencystretch}{1.8em}
+\hd{01 \quad THE QUESTION}{Can a memory tell what wrote it?}
+{\sffamily Daniel John Murray \enspace / \enspace Bounded Observer \enspace / \enspace Working paper, 22 December 2026}
+
+Three machines can carry out the same task. Each copies a bit in one tick and returns to its starting state after two. Looking at the finished record leaves the cause undecided. What if we prepare a different input and watch the machine before it finishes?
+\boxnote{\textbf{Prepare three plus signs. Look for three minus signs after one third of a tick.}
+At the same independently bounded energy range, a particular three-bit writer gives \(3/16\). Every fixed Hamiltonian made of one-bit and two-bit terms gives at most \(1/16\).}
+\begin{center}
+\includegraphics[width=\linewidth]{curve.pdf}
+\end{center}
+The gap peaks at one third of a tick. At half a tick an allowed pair interaction can match the proposed signal. There is a second way to lose the gap. Give the competing interaction about \(37.17\%\) more energy range and it can match the one-third result too. These controls explain why timing and calibration belong in the claim.
+
+\sub{What an observer can learn}
+A different test uses measurements confined to one side of a boundary to certify whether the two sides evolve independently. At the other extreme, we construct two worlds with different spectra, identical local histories and working memories that survive a single flipped sign. Together the results distinguish detecting an interaction from identifying a unique underlying world.
+
+\src{All curves are calculations. No hardware results are reported. Sections 2--4 and 7 identify the Lean results. Sections 5, 6 and 8 give written arguments and numerical checks. Section 9 is a written proof.}
+\newpage
+\hd{02 \quad THE SPEED LIMIT}{A missing transition has a price}
+Take a finite, time-independent Hermitian generator \(H\) with spectrum in an interval of width \(W>0\). Write \(V(t)=\exp(-itH)\) and set \(\hbar=1\). Let \(x,y\) be orthogonal unit vectors. The condition \(\bra y H\ket x=0\) forbids a direct step. Paths through other states remain possible.
+\boxnote{\textbf{Theorem.} If \(\bra y H\ket x=0\) and \(0\le Wt\le2\pi\), then
+\[
+                 |\bra y V(t)\ket x|^2\ \le\ \sin^4(Wt/4).
+\]
+The bound is sharp. No commutation condition between interaction terms is required.}
+\sub{Remove exactly the two pieces known to vanish}
+In an energy basis put \(a=Wt/4\), \(u_j=2(E_{\rm mid}-E_j)/W\) and \(w_j=\langle y|j\rangle\langle j|x\rangle\), where \(E_{\rm mid}\) is the midpoint of the bounding interval. Then \(|u_j|\le1\) and Cauchy--Schwarz gives \(\sum|w_j|\le1\). Orthogonality kills \(\sum w_j\). The missing step kills \(\sum u_jw_j\). Up to an overall phase the amplitude is \(\sum w_j e^{2iau_j}\). Subtract a constant and a linear term using
+\[
+       \abs{e^{2iau}-\cos^2 a-iu\sin(2a)}\le\sin^2 a,\qquad
+              |u|\le1,\quad 0\le a\le\pi/2 .
+\]
+For the proof reflect to \(u\ge0\) and write \(X=\sin(ua),Y=\cos(ua),L=\sin a,C=\cos a\).
+Concavity gives \(uL\le X\) and \(LY-CX=\sin((1-u)a)\ge(1-u)L\). Since \(Y\le1\), the latter gives \(CX\le uLY\). The squared residual minus \(L^4\) is
+\[
+ 4\{C^2(X^2+u^2L^2)-2uLCXY\}\ \le\ 0.
+\]
+Sum the residuals with weights \(w_j\) and square the bound. If the direct step is merely small, keeping its linear term instead gives
+\[
+ |\bra y V(t)\ket x|\ \le\ \sin^2a+\frac{2}{W}\sin(2a)\,|\bra y H\ket x|.
+\]
+\sub{An allowed control attains equality}
+For \(x=\ket{+++}\) and \(y=\ket{---}\), use \(H=(W/4)(Z_1 Z_2+Z_3)\). Here \(Z\) is the Pauli matrix and the signs label \(X\) eigenvectors. The amplitude is \((e^{2ia}+e^{-2ia}-2)/4=-\sin^2 a\). This control saturates the bound. It need not perform the copy task.
+\src{Lean verifies the residual, spectral sums, zero-step matrix bound and saturation formula in ArcLine, NoDirect, PortLimit and ThirdTick. The spectral coordinates are supplied explicitly.}
+\newpage
+\hd{03 \quad A DISCRIMINATING TEST}{Why the best time is one third}
+Give the three bits the labels source, receiver and clock. In the computational basis the direct writer has two active blocks, \((000,001)\) and \((100,111)\). Each has Hamiltonian \(\pi(I-X)/(2\tau)\). The four unused states have energy \(2\pi/\tau\). The full width is \(W_0=2\pi/\tau\). Starting in \(\ket{b00}\), the state is \(\ket{bb1}\) after \(\tau\) and back to \(\ket{b00}\) after \(2\tau\).
+
+Now change the preparation to \(\ket{+++}\). This is an additional operation. The input is constant on each active block, so those amplitudes stand still. The others acquire phase \(e^{-2\pi i s}\), where \(s=t/\tau\). In the \(\ket{---}\) projection the active parity sum is \(-2\) and the unused sum is \(2\). Thus
+\[
+ A_D=(e^{-2\pi i s}-1)/4,\qquad P_D=\tfrac14\sin^2(\pi s)=d(1-d),
+ \quad d=\sin^2(\pi s/2).
+\]
+Every two-bit term leaves a third factor untouched, hence has zero direct matrix element between the two sign strings. At width at most \(W_0\), the ceiling from Section 2 is \(d^2\) for \(0\le s\le1\). Its difference from the writer is
+\[
+             P_D-d^2=\tfrac18-2(d-\tfrac14)^2.
+\]
+The maximum occurs at \(s=1/3\). At that time a no-direct control needs width at least
+\(W_0(6/\pi)\arcsin((3/16)^{1/4})\simeq1.371678 W_0\) to fit the signal. The control on page 2 attains this threshold. The two specific pair writers of R13 give zero at every time because both preserve the clock's \(X\) sign.
+
+\sub{A proposed count test}
+Use fresh independent runs of one fixed machine. Count all-minus outcomes. For a fixed success probability \(p\), reject the stated null if the count reaches the threshold.
+\begin{center}\sffamily\small
+\begin{tabular}{lrrrrr}
+\hline
+Case & Null ceiling & Design floor & Hits / runs & False alarm & Miss\\\hline
+Ideal & \(1/16\) & \(3/16\) & 9 / 74 & 4.09\% & 4.81\%\\
+With margins & 0.078 & 0.1775 & 15 / 120 & 4.71\% & 4.69\%\\\hline
+\end{tabular}
+\end{center}
+The rates are rounded worst cases from exact binomial tails. No smaller fixed sample with a deterministic single count threshold meets both ideal 5\% targets. The second row allows the null \(Wt\) to rise by 2\% and its probability by 0.01. It separately assumes total erosion of the design probability at most 0.01. Verify both budgets independently.
+\src{A violation challenges the joint assumptions, including calibration, isolation and fixed dynamics. It cannot identify the writer by itself. See Trial.md and trial.py for controls.}
+\newpage
+\hd{04 \quad ACCESS FROM ONE SIDE}{Can the room evolve on its own?}
+Suppose the observer has a finite laboratory \(A\) and the rest is \(B\). Fix this tensor split before the test. Take any faithful state \(\rho\) (strictly positive, trace one) on \(AB\), and any unitary \(V\). On two formal copies, let \(S\) exchange just the two \(A\)'s. Write \(T=V\otimes V\) and \(\Omega=\rho\otimes\rho\). Define
+\[
+ F=\Tr(\Omega S T^\dagger S T),\qquad
+ q=\frac{1-\re F}{2}=\frac14\Tr\{\Omega(ST-TS)^\dagger(ST-TS)\}.
+\]
+\boxnote{\textbf{Theorem.} The real part of \(F\) is one exactly when \(V\) factors across the stated boundary. The test can be expressed with complex, ordered two-time measurements in \(A\). It does not require a Gibbs state.}
+Faithfulness means that \(q=0\) forces \(ST=TS\). In coordinates this says that every two-by-two minor of the reshaped array \(V_{ab,a'b'}\), grouped as \((a,a')\) against \((b,b')\), is zero. Unitarity excludes the zero matrix. Rank one in these coordinates gives \(V=L\otimes R\), and the factors can be rescaled to unitaries. The converse follows by exchange.
+
+\sub{How the local data enter}
+For matrix units \(E_{ab}=\ket a\bra b\otimes I_B\), put \(C_{ab,cd}=\Tr(\rho E_{ab} V^\dagger E_{cd} V)\). Expand both swaps using \(S=\sum_{ab} E_{ab}\otimes E_{ba}\). The trace separates to give
+\[
+                         F=\sum_{abcd}C_{ab,cd}\,C_{ba,dc}.
+\]
+The order and phases matter. Measuring two ordinary projective outcomes in succession generally gives another quantity. The contraction can involve \((\dim A)^4\) entries. Access to the full complex table is an experimental assumption.
+
+\sub{How many times must one look?}
+For a continuous one-parameter unitary group, the times at which the motion splits form a closed additive subgroup. Closure follows from the minors and the group property from products and inverses. Consequently, exact returns \(\re F=1\) at two waits with irrational ratio force factorization at every time. A single return may miss a coupling entirely.
+
+For example, take two maximally mixed qubits and \(H=g Z_1 Z_2\). Directly, \(4q(t)=\sin^2(2gt)\). At \(g=\pi k/2,\ k=2378\), the sum of \(4q\) at \(1\) and \(\sqrt2\) is about \(2.18\times10^{-7}\), yet \(4q=1\) at \(1/(2k)\). Near-equality at two waits provides no such uniform guarantee without further restrictions.
+\src{Lean sources for the exact tests are ExchangeCut, LocalSwap, SwapTest and TwoWaits.}
+\newpage
+\hd{05 \quad A FINITE PRECISION ALTERNATIVE}{Sample a range of waiting times}
+Assume \([\rho,H]=0\). In a common eigenbasis of \(\Omega\) and \(K=H\otimes I+I\otimes H\), let the eigenvalues be \(p_j\) and \(k_j\). Then \(q(t)\) is an average of \((1-\cos((k_i-k_j)t))/2\) with nonnegative weights \(p_j|S_{ij}|^2\) summing to one. Write \(\bar q=T_0^{-1}\int_0^{T_0}q(u)\,du\) for \(T_0>0\).
+\boxnote{\textbf{Uniform waiting bound.} For every \(t\ge T_0\),
+\[
+                    q(t)\le 3(t/T_0)^2\bar q .
+\]
+The constant 3 is sharp at small frequency. An experiment would need an upper confidence bound for the mean, including error in reconstructing \(F\).}
+To prove it, put \(x=|k_i-k_j|T_0\), \(r=t/T_0\). We need
+\[
+             1-\cos(rx)\ \le\ 3r^2(1-\sin x/x).
+\]
+Use continuous values at zero. For \(x\ge\pi\), the right side is at least \(3(1-1/\pi)>2\). For \(0<x\le\pi\), the function \(\sin u/u\) decreases up to \(\pi/2\). Beyond that, \(|\sin u/u|\le2/\pi\). Thus \(1-\cos(rx)\le r^2(1-\cos x)\). Finally \(x(2+\cos x)-3\sin x\) starts at zero and has derivative \(2-2\cos x-x\sin x\ge0\), by \(\tan(x/2)\ge x/2\) and continuity. Sum over the frequencies. Expanding a nonconstant two-qubit example at low frequency attains the limiting ratio.
+
+\sub{When a successful write forces a visible disturbance}
+Choose product inputs \(\tau_i=\alpha_A\otimes\beta_{i,B}\) with a common blank. Suppose the two final lab states are perfectly distinguishable at \(t\). Write \(\sigma=\tau_0\otimes\tau_1\) and \(D_*=(ST-TS)^\dagger(ST-TS)/4\), where \(T=V(t)^{\otimes2}\). This effect lies between zero and identity. It has expectation \(1/2\) in \(\sigma\). Indeed the range of \(\sigma\) is invariant under \(S\), and the two orders of evolution and swap send that range to orthogonal lab supports.
+
+In the reference state \(\Omega\) the expectation is \(q(t)\). Data processing for the two-outcome measurement and additivity of relative entropy give, for faithful \(\rho\),
+\[
+ B_*=\sum_{i=0}^1 D(\tau_i\Vert\rho)\ \ge\ -\tfrac12\log[4q(t)(1-q(t))].
+\]
+Thus \(q(t)\ge(1-\sqrt{1-e^{-2B_*}})/2\). A write using rare inputs can still be hard to see in equilibrium. This is a statement about distinguishability, with no equipment cost assigned.
+\src{Written derivations. The uniform averages are checked by independent quadrature in echo.py.}
+\newpage
+\hd{06 \quad WHAT CROSSES A BOUNDARY}{Counting interactions without distances}
+Suppose now that \(\rho\propto e^{-H/c}\), with \(c>0\). Let \(\eta=\rho_A\otimes\rho_B\). At zero time the imaginary slope of the same swap signal satisfies
+\[
+ K(A)=\tfrac12\im F'_A(0)=\Tr H(\eta-\rho)
+        =c\{D(\rho\Vert\eta)+D(\eta\Vert\rho)\}.
+\]
+Differentiate \(F\). The swapped state has marginal \(\eta\) on each copy. For the second equality use \(H=-c\log\rho+\mathrm{const.}\) and \(\Tr(\rho-\eta)\log\eta=0\), since the marginals agree. The slope measures the change in mean energy when correlations are removed.
+
+\sub{Seven cuts isolate one question}
+Divide the system into four nonempty regions \(A,B,C,D\). For any complement-symmetric cut function \(f\), form
+\[
+ \Theta[f]= f(A)+f(B)+f(C)+f(D)-f(AB)-f(AC)-f(AD).
+\]
+If every Hamiltonian term misses at least one of the regions, \(\Theta[K]=0\), even with noncommuting terms. Keep the global state fixed when expanding the energy. The contribution of each term depends only on the induced split of its support and vanishes for a trivial split. Relabel so the term misses \(D\). The three double cuts then duplicate the three nontrivial single cuts, and the remaining single cut is trivial.
+
+With four spins and \(H=g Z_1 Z_2 Z_3 Z_4\), all proper marginals are maximally mixed. Each nontrivial cut gives \(g\tanh(g/c)\), hence so does the contrast. A zero thermal contrast alone cannot in general rule out cancellation.
+
+\sub{An exact converse at the maximally mixed state}
+Use \(\rho=I/\dim(ABCD)\) directly. Expand \(H=\sum_X h_X\) in orthogonal supports with traceless factors at every occupied site, using the normalized Hilbert--Schmidt norm. Then
+\[
+ J(A)=\lim_{t\to0}q_A(t)/t^2
+        =\sum_{X\text{ meeting both sides}}\|h_X\|_{2,\mathrm{tr}}^2 .
+\]
+Indeed \(4J\) is the normalized squared norm of \(SKS-K\) for the doubled generator \(K\) of Section 5. Uncut terms cancel. For a cut term the two original placements and the two exchanged placements have distinct supports on the doubled sites. They are mutually orthogonal, also across distinct original supports.
+
+Therefore \(\Theta[J]\) equals exactly the sum of squared weights meeting all four regions. The tensor labels enter as input. No length or ambient geometry enters this count. Binary cuts alone still confuse a three-site weight with three pair weights of half its size.
+\src{Written derivations. Tests include 24 thermal controls and 180 diagonal cut curvatures.}
+\newpage
+\hd{07 \quad THE RETURN LAW}{When one reading has a fixed future}
+The starting point of the programme is a law on returns of words. Its existing reconstruction gives a finite matrix representation \(Q\) with \(f(x)=\Tr Q(x)\). A chosen mark \(zz^*\) gives a state if its return is nonzero. For represented words, \(\Tr(\rho Q(x))=f(zz^*x)/f(zz^*)\). Assume a faithful mark \(\rho=\mathrm{diag}(p_i)\) and a generator diagonal in these coordinates. R14 uses an ordering condition for repeated histories and one strictly ordered pair to infer
+\(H_i=d-c\log p_i,\ c>0\). The mark, ordering and clock calibration require justification in each application.
+
+For any nonzero matrix \(Y\), define \(Y(t)=V(t)^\dagger YV(t)\), \(C_Y(t)=\Tr(\rho Y^\dagger Y(t))\),
+\(A=C_Y(0)\), \(B=C_{Y^\dagger}(0)\), \(b=\log(A/B)\). Put
+\[
+ z_{ij}=\log p_j-\log p_i,\quad P_{ij}=p_j|Y_{ij}|^2/A,\quad
+ R_{ij}=p_i|Y_{ij}|^2/B=P_{ij}e^{b-z_{ij}}.
+\]
+The two normalized correlations are the averages of \(e^{ictz}\) under \(P\) and of \(e^{-ictz}\) under \(R\). Define \(M(h)=\im[C_Y(h)C_{Y^\dagger}(h)]/(AB)\). Then
+\[
+ M'(0)=S=c\sum (P-R)z=c\{D(P\Vert R)+D(R\Vert P)\}.
+\]
+\boxnote{\textbf{A short wait is enough.} If \(h>0\) and \(4hW\le\pi\), then
+\[
+     (2/\pi)hS\le M(h)\le hS,\qquad
+     M(h)=0\quad\Longleftrightarrow\quad Y(t)=e^{icbt}Y\ \text{for all } t.
+\]}
+Indeed the imaginary part is half the sum of
+\((P_k R_l-P_l R_k)\sin(ch(z_k-z_l))\) over paired indices \(k,l\). The coefficient has the sign of the phase argument wherever nonzero. All arguments lie in \([-\pi/2,\pi/2]\). The sine bounds follow. Equality at zero forces \(P=R\), hence \(z=b\) throughout the support. Conversely a single phase gives zero. For Hermitian \(Y\) this means exact conservation.
+
+The R14 phase estimate applied in both directions gives
+\[
+ \sum(P+R)|e^{ictz}-e^{ictb}|^2\le
+       2\{(ct)^2+|ct|\}\frac{\pi M(h)}{2hc}.
+\]
+Two inputs that agree on \(Y\) initially can disagree later only if \(M(h)>0\). Positive scores alone do not prove a message came from outside. The error bound weights transitions by the reference state.
+\src{Lean sources run from TwoSlopes through OutsideWrite. WindowLaw.one assembles this conditional inference with R14 and the independent matrix tests.}
+\newpage
+\hd{08 \quad A LIMIT ON IDENTIFICATION}{Two worlds that write the same memory}
+The laboratory has three qubits. Outside lies a sign \(b=\pm1\) and a hidden label \(j=0,1\). In units \(c=1\), set \(g=0.4\) and take
+\[
+ H=g(Z_1+Z_2+Z_3)\otimes Z_b\otimes I_j
+                  -I_A\otimes\mathrm{diag}_{b,j}(\log p_{j|b}).
+\]
+In the first world both rows of conditional probabilities are \((1/2,1/2)\). In the second only the negative row changes, to \((1/4,3/4)\). Start each in its own faithful Gibbs state.
+
+\sub{Why every local history agrees}
+Within block \((b,j)\) the state is proportional to \(p_{j|b}\exp[-gb\sum Z_r]\) with the same global normalizer. Time evolution within that block differs across \(j\) by a scalar phase. It cancels from density matrix evolution. Every lab operation, including a selected measurement branch, acts identically on the two \(j\)'s. Induction and \(\sum_j p_{j|b}=1\) therefore give identical unnormalized lab states and probabilities for every finite adaptive local history.
+
+The full spectra differ. Even the Gibbs purities differ because the negative row's sum of squared probabilities rises from \(1/2\) to \(5/8\). Changing a hidden distribution conditional on the sign has physical consequences for observers with broader access.
+
+\sub{Why this is still a working memory}
+In separate writing runs, set \(b\) and prepare \(\ket{+++}\). After \(t_*=\pi/(4g)\), each bit is in \((\ket0+ib\ket1)/\sqrt2\) up to phase. Three \(Y\) measurements followed by majority vote recover \(b\) even after any one \(Z\) error. This is classical decoding of a redundant record. It assumes the preparation, measurement and vote.
+
+The equilibrium swap test detects the interaction in both worlds. In the two-copy average the signs agree with probability \(1/2\). Opposite signs contribute six independent factors, giving
+\[
+ F(t)=\tfrac12\left[1+\{\cos(2gt)+i\tanh(g)\sin(2gt)\}^6\right].
+\]
+At the write time \(\re F\simeq0.498496\). Twice as late the return is exactly one.
+\boxnote{\textbf{The boundary matters.} Reliable memory and local control can reveal a coupling while leaving multiple complete Hamiltonians compatible with every accessible history. A claim of uniqueness has to specify which experiments can see the difference.}
+\src{Written construction. The numerical replay compares twelve successive local operations, both preparations, each hidden label and every single error position.}
+\newpage
+\hd{09 \quad THE SCOPE OF THE CLAIM}{What can be uniquely reconstructed?}
+Suppose an observer is given every complex moment of every finite product of labelled time-translated lab operators and their adjoints, in a faithful finite-dimensional state. This is a stronger assumption than ordinary sequential measurement. Under it one can give a precise target for uniqueness.
+
+\sub{Reconstruct what the histories generate}
+For words \(u,v\), their moments supply the Gram table \(\omega(u^\dagger v)\). Extend to linear combinations. A polynomial \(P\) represents zero exactly when \(\omega(P^\dagger P)=0\), by faithfulness. Thus two such models with identical moments have exactly the same polynomial relations. Sending each word to its namesake extends to a well-defined, bijective, state-preserving star algebra map on the generated algebras. Shifting every time label commutes with that map.
+
+In a common matrix realization with the same identified histories, differentiating the time shifts gives \(i[H_1-H_2,X]=0\) for every generated \(X\). Conversely a difference commuting with that whole invariant algebra leaves its evolution unchanged. If the algebra is the full matrix algebra, only an additive scalar survives. The hidden offsets on page 8 exhibit the freedom when it is smaller. Across different representations even multiplicities may be inaccessible.
+
+\sub{What remains open}
+The proof in WindowLaw.one preserves the hypotheses of the earlier return law. It joins independent finite matrix results to a conditional result in its reconstructed representation. It does not derive the choice of mark, a physical tensor split, the available interventions, the actual spectrum, or the observed laws of matter and gravity. A next test is to certify how much of the generated algebra a finite and noisy set of instruments can access.
+
+\sub{Prior work and sources}
+{\small\raggedright
+The mathematical setting overlaps established work. These sources give context and tools. No claim of priority for a general method is made.\par
+\href{https://arxiv.org/abs/2403.02968}{Bluhm, Caro and Oufkir, Hamiltonian Property Testing} on testing locality.
+\href{https://arxiv.org/abs/2410.23284}{Artymowicz et al., Certified algorithms for quantum Hamiltonian learning} on energy and entropy inequalities.\par
+\href{https://arxiv.org/abs/2007.08570}{Styliaris, Anand and Zanardi, Information Scrambling over Bipartitions},
+\href{https://arxiv.org/abs/2111.07086}{Anand and Zanardi on finite-temperature scrambling}, and
+\href{https://arxiv.org/abs/2212.14340}{Zanardi et al. on quantum mereology} for related diagnostics and partitions.\par
+\href{https://arxiv.org/abs/0704.3906}{Wolf et al. on mutual information and area laws} for thermal comparisons.
+\href{https://arxiv.org/abs/1107.0740}{Beaudry and Renner on relative entropy} for data processing in Section 5.\par
+\href{https://github.com/thantiklermcirony/bounded-observer/tree/96ec35beb45ce45d06a6e10cb73a6d289471be88/papers}{Bounded Observer, pinned research edition} for R13 and R14. See Checks.md for proof locations, numerical methods and replication steps for this follow-up.\par}
+\end{document}

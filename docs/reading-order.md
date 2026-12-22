@@ -4,7 +4,7 @@
 
 [Full order](../papers/records-2026-12-22/ORDER.md) · [Interactive studies](../site/records.html) · [Proof files](../papers/records-2026-12-22/PROOFS.md) · [Reproduction](../papers/records-2026-12-22/CHECKS.md)
 
-The new sequence has its own numbering. Read R01 for what the observer can reconstruct, R12 for the price of a clock that remembers and R13 for the interaction required to write a record. The [follow-up to R13](../papers/witness-2026-12-22/README.md) asks which returns can test a proposed interaction. C01–C52 link to the supporting physics, sky, learning and memory chapters. The earlier 39 studies below keep their public numbers. The [internal reference calculation](../papers/internal-record-2026-12-21/README.md) connects the 21 December studies to the new work.
+The new sequence has its own numbering. Read R01 for what the observer can reconstruct, R12 for the price of a clock that remembers and R13 for the interaction required to write a record. The [R14 follow-up](../papers/witness-2026-12-22/README.md) asks which returns can test a proposed interaction. [R15](../papers/window-2026-12-22/README.md) gives the [one-third test](../site/records/Window/index.html) and shows which differences can stay hidden forever. C01–C52 link to the supporting physics, sky, learning and memory chapters. The earlier 39 studies below keep their public numbers. The [internal reference calculation](../papers/internal-record-2026-12-21/README.md) connects the 21 December studies to the new work.
 
 [Project home](../README.md) · [Claims and failed tests](claims.md) · [Lean proof directory](../proofs/README.md) · [Observatory](../observatory/README.md) · [All editions](../papers/README.md)
 

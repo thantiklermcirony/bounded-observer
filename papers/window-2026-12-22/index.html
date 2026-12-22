@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can a memory tell what wrote it? · Bounded Observer</title>
+<style>
+:root{--ink:#132f43;--muted:#475f6b;--sea:#006c64;--rust:#a53b12;--hair:#c9d8d2;--paper:#faf9f5;--pale:#edf6f1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);font:17px/1.54 system-ui,sans-serif;color:var(--ink)}
+header,main,footer{max-width:1120px;width:92%;margin:auto}
+header,footer{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:22px 0;font-size:.87rem}
+header{border-bottom:1px solid var(--hair)}
+footer{border-top:1px solid var(--hair);color:var(--muted);margin-top:26px}
+nav{display:flex;gap:16px;flex-wrap:wrap}a{color:var(--sea);text-underline-offset:4px}
+label,.eyebrow{font-size:.82rem;font-weight:720;letter-spacing:.06em}
+.eyebrow{color:var(--sea);text-transform:uppercase}h1,h2{font-family:Georgia,serif;font-weight:500;margin:0;line-height:1.08}h1{font-size:clamp(2.1rem,5vw,4.2rem);letter-spacing:-.04em;margin-top:32px}h2{font-size:1.58rem}
+p{margin:12px 0 18px}.lede{max-width:74ch;font-size:1.12rem}
+.tools>*{min-width:0}.tools{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr);gap:26px;align-items:center}
+figure{margin:0;background:white;padding:14px;border:1px solid var(--hair);border-radius:12px}
+svg{display:block;width:100%;overflow:visible;font:14px system-ui}
+figcaption,.explain{font-size:.91rem;color:var(--muted)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.87rem;font-weight:700;padding:5px 8px}
+.teal{color:var(--sea)}.orange{color:var(--rust)}
+label{display:flex;justify-content:space-between;gap:12px}input{width:100%;accent-color:var(--sea);margin:9px 0 14px;cursor:pointer}
+button{background:transparent;border:1px solid var(--hair);border-radius:22px;padding:7px 13px;color:var(--ink);font:600 .87rem system-ui;cursor:pointer}
+button:hover{background:var(--sea);color:white}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #bf6900;outline-offset:3px}
+.controls{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:22px}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--hair);margin-top:22px;padding-top:18px}
+.nums div{padding:6px 10px;font-size:.94rem}.nums strong{display:block;font-variant-numeric:tabular-nums;font-size:clamp(1.4rem,4vw,2.8rem);line-height:1.2}
+#outcome{padding:18px;background:var(--pale);border-left:4px solid var(--sea)}
+.notes{display:grid;grid-template-columns:repeat(2,1fr);gap:30px;margin:24px 0 0}
+@media(max-width:820px){.tools,.notes{grid-template-columns:1fr}.notes{gap:6px}figure{padding:6px}.nums div{font-size:.8rem;padding:4px}.legend{font-size:.79rem}figcaption{padding:4px}header{padding-bottom:12px}}
+</style>
+</head>
+<body>
+<header><div class="eyebrow">Bounded Observer &nbsp; / &nbsp; R15</div><nav><a href="Which-law.pdf">Read the paper</a><a href="Trial.md">Trial design</a><a href="Checks.md">Proof index</a></nav></header>
+<main>
+<h1>Can a memory tell what wrote it?</h1>
+<p class="lede">Three machines copy the same bit. Now give all three a new task. Start with three plus signs, wait part of a tick, and look for three minus signs. <b>When does the signal rule out every fixed pair interaction?</b></p>
+<noscript><p>Enable JavaScript to explore the model. At equal energy range and one third of a tick the writer gives 18.75% against a 6.25% ceiling.</p></noscript>
+<div class="tools">
+<figure>
+<div class="legend"><span class="teal">━ Direct writer</span><span class="orange">┄ Ceiling without a direct step</span></div>
+<svg viewBox="0 0 570 296" id="plot" role="img" aria-label="Probability of three minus signs by fraction of a tick"></svg>
+<figcaption>The horizontal axis shows one tick. The vertical scale adjusts to the competing ceiling. All values are calculated.</figcaption>
+</figure>
+<section aria-label="Comparison controls">
+<label for="time">WAIT <output id="wait"></output></label>
+<input type="range" id="time" min="0" max="600" value="200" aria-label="Wait in units of 1/600 of a tick">
+<div class="controls"><button id="third">One third</button><button id="half">One half</button><button id="end">Full tick</button></div>
+<label for="width">COMPETING ENERGY RANGE <output id="range"></output></label>
+<input type="range" id="width" min="0" max="1500000000" step="1" value="1000000000" aria-label="Competing width relative to the writer">
+<div class="controls"><button id="equal">Equal range</button><button id="match">Imitate 18.75%</button></div>
+<p class="explain">The writer’s energy range stays fixed at 2π per tick. Try <b>Imitate 18.75%</b> to give the pair control just enough extra range to match that reading.</p>
+</section>
+</div>
+<div aria-live="polite" aria-atomic="true">
+<div class="nums">
+<div class="teal"><strong id="direct"></strong>Direct writer</div>
+<div class="orange"><strong id="bound"></strong>Competing ceiling</div>
+<div><strong id="margin"></strong>Gap in percentage points</div>
+</div>
+<p id="outcome"></p>
+</div>
+<div class="notes">
+<section><h2>Why the gap opens</h2><p>A term touching two qubits leaves the third alone. It cannot flip all three signs in one direct step. Indirect paths can still get there. The energy range limits how quickly those paths contribute.</p><a href="PortLimit.lean">Inspect the general bound</a></section>
+<section><h2>What a hit would mean</h2><p>The comparison assumes an isolated, time-independent device, controlled state preparation and a separately verified energy range. A positive gap separates model probabilities. One successful shot proves nothing on its own.</p><a href="trial.txt">See the calculated controls</a></section>
+</div>
+<details><summary>Show the formulas</summary>
+<p>Let s be the wait in ticks and r the competing width divided by the writer’s width. The writer gives sin²(πs)/4. The ceiling is sin⁴(πrs/2) up to rs = 1. Beyond that the plot uses the trivial 100% limit. A suitable narrower pair control can attain 100% at a chosen later time. The curve bounds a class of models at each wait. It need not trace any one machine for the whole interval.</p>
+<p>With equal widths, put d = sin²(πs/2). The difference is 1/8 − 2(d − 1/4)². Its maximum is 12.5 percentage points at one third of a tick.</p>
+</details>
+</main>
+<footer><span>Daniel John Murray · 22 December 2026 · Model study</span><nav><a href="README.md">Overview</a><a href="WindowLaw.lean">Combined theorem</a><a href="echo.txt">Hidden-world checks</a></nav></footer>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), pi=Math.PI, matchWidth=6/pi*Math.asin((3/16)**.25);
+const chance=s=>Math.sin(pi*s)**2/4, ceiling=(s,r)=>Math.sin(pi*Math.min(1,r*s)/2)**4;
+const pct=v=>(100*v).toFixed(2)+'%';
+function draw(){
+ const s=+$('time').value/600, r=+$('width').value/1e9;
+ const a=chance(s), b=ceiling(s,r), delta=a-b;
+ const wait=s===1/3?'⅓ tick':s===.5?'½ tick':s.toFixed(3)+' ticks';
+ $('wait').value=wait;
+ $('range').value=r.toFixed(5)+' ×';
+ $('time').setAttribute('aria-valuetext',wait);
+ $('width').setAttribute('aria-valuetext',(r*100).toFixed(3)+' percent of the writer range');
+ $('direct').textContent=pct(a);$('bound').textContent=pct(b);
+ $('margin').textContent=(Math.abs(delta)<1e-8?0:100*delta).toFixed(2);
+ $('outcome').textContent=delta>1e-8?'The writer is above the ceiling. Under the stated assumptions, no sum of fixed one- and two-qubit terms within this range can reach that probability.':Math.abs(delta)<1e-8?'The curves meet. A permitted control can match this one reading.':'The writer is below the ceiling. A permitted control can match this one reading by using less than the allowed range.';
+ const scale=Math.max(.25,Math.ceil(ceiling(1,r)*4)/4),X=v=>52+498*v,Y=p=>250-232*p/scale;
+ const tx=(x,y,v,align='middle')=>'<text fill="#475f6b" text-anchor="'+align+'" x="'+x+'" y="'+y+'">'+v+'</text>';
+ const line=(x,y,u,v,col)=>'<line x1="'+x+'" x2="'+u+'" y1="'+y+'" y2="'+v+'" stroke="'+col+'"/>';
+ let body='';
+ for(let i=0;i<5;i++){let p=i*scale/4;body+=line(52,Y(p),550,Y(p),'#d8e4df')+tx(45,Y(p)+5,Number((100*p).toFixed(2))+'%','end')}
+ for(const [v,n] of [[0,'0'],[1/6,'1/6'],[1/3,'1/3'],[.5,'1/2'],[2/3,'2/3'],[5/6,'5/6'],[1,'1']])body+=tx(X(v),273,n);
+ body+=line(X(s),12,X(s),250,'#475f6b');
+ for(const [f,col,dash] of [[chance,'#006c64',''],[v=>ceiling(v,r),'#a53b12','7 4']]){
+ let coords=Array.from({length:601},(_,j)=>X(j/600)+','+Y(f(j/600))).join(' ');
+ body+='<polyline points="'+coords+'" fill="none" stroke="'+col+'" stroke-width="3" stroke-dasharray="'+(dash||'none')+'"/>';
+ body+='<circle cx="'+X(s)+'" cy="'+Y(f(s))+'" r="'+(dash?4:7)+'" fill="'+col+'"/>';
+ }
+ $('plot').innerHTML=body;
+}
+function setTime(n){$('time').value=n;draw()}
+$('time').oninput=$('width').oninput=draw;
+$('width').addEventListener('keydown',e=>{
+ const sign={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];
+ if(!sign)return;
+ e.preventDefault();$('width').value=Number($('width').value)+sign*(e.shiftKey?1e8:1e7);draw();
+});
+$('third').onclick=()=>setTime(200);$('half').onclick=()=>setTime(300);$('end').onclick=()=>setTime(600);
+$('equal').onclick=()=>{$('width').value=1e9;draw()};
+$('match').onclick=()=>{$('width').value=Math.round(1e9*matchWidth);setTime(200)};
+draw();
+</script>
+</body></html>

@@ -45,6 +45,8 @@ LIBS = [
      "Three independent Lean Std files cover two choices, a proposed return model and finite follow-up. The results depend on the stated assumptions. Benefit to people remains an empirical question."),
     ("records", "Records, motion and gravity", RECORDS, "",
      "Thirteen separate models with selected local axiom reports. Search includes five public helpers outside those reports. The shared Ladder file and imported InsideKernel sources are indexed once. The site check verifies the records without compiling these models."),
+    ("window", "Can a memory tell what wrote it?", "papers/window-2026-12-22", "",
+     "R15. A short-wait test under the thermal assumptions, two exact returns and a sharp transition bound. The 72 statements were replayed locally with the earlier dependencies compiled separately. The physical test remains open."),
     ("witness", "Can an observer tell which law is running?", "papers/witness-2026-12-22", "",
      "Follow-up to R13. Thirty-two results on testing a candidate generator with accessible returns, including error bounds. The parity example has a written proof and a numerical check. Local Lean replay with the R13 prerequisites compiled separately."),
     ("reader", "Records, interactions and observers", CURRENT, "",
@@ -232,11 +234,11 @@ def build():
         for path in paths:
             if path.startswith(lib["root"]+"/"):
                 f,rows,printed = scan(path,lib)
-                if ident == "witness":
+                if ident in {"witness", "window"}:
                     log=(ROOT/path).with_name(Path(path).stem+"-log.txt")
                     names=[r["name"] for r in rows if r["kind"]=="theorem"]
                     need(printed==names and len(names)>0 and log.read_text(encoding="ascii").splitlines()==
-                         ["'"+name+"' depends on axioms: [propext, Classical.choice, Quot.sound]" for name in names],
+                         ["'"+name+"'"+(" does not depend on any axioms" if ident=="window" and name=="ExchangeCut.reverse" else " depends on axioms: [propext, Classical.choice, Quot.sound]") for name in names],
                          "Interaction test log differs: "+path)
                 if ident == "reader":
                     if path == CURRENT+"/Rescue-Window/Commands/Delayed.lean":
@@ -343,6 +345,8 @@ def landing(d):
         job = f"[Workflow](../{lib['workflow']})" if lib["workflow"] else "Analysis only"
         if ident == "records":
             job = "[Local audits](../papers/records-2026-12-20/PROOFS.md)"
+        if ident == "window":
+            job = "[Local replay](../papers/window-2026-12-22/Checks.md)"
         if ident == "witness":
             job = "[Local replay](../papers/witness-2026-12-22/Checks.md)"
         if ident == "reader":
@@ -393,6 +397,8 @@ def page(d,lib):
         top.extend(["[Paper](../papers/one-law-2026-12-17/THE_ONE_LAW.md) · [Subsequent corrections](../papers/from-inside-2026-12-17/CORRECTIONS.md)",""])
     if lib["id"]=="records":
         top.extend(["[All papers](../papers/records-2026-12-20/README.md) · [Entries with reports](../papers/records-2026-12-20/PROOFS.md) · [Reproduction](../papers/records-2026-12-20/CHECKS.md)",""])
+    if lib["id"]=="window":
+        top.extend(["[Paper](../papers/window-2026-12-22/Which-law.pdf) · [Proof guide](../papers/window-2026-12-22/Checks.md) · [Combined theorem](../papers/window-2026-12-22/WindowLaw.lean#L75) · [Proposed experiment](../papers/window-2026-12-22/Trial.md)",""])
     if lib["id"]=="witness":
         top.extend(["[Paper](../papers/witness-2026-12-22/README.md) · [Replay](../papers/witness-2026-12-22/Checks.md) · [Combined theorem](../papers/witness-2026-12-22/WitnessLaw.lean#L56)",""])
     if lib["id"]=="reader":

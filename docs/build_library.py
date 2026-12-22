@@ -21,6 +21,7 @@ INSIDE = "papers/inside-2026-12-20/"
 CONTROL = "papers/clock-control-2026-12-20/"
 OCT = "papers/library-2026-10-12/"
 SHELVES = {
+    "papers/window-2026-12-22/": "22 December · Can a memory tell what wrote it?",
     "papers/witness-2026-12-22/": "22 December · Testing a candidate interaction",
     "papers/records-2026-12-22/": "22 December · Records and dynamics",
     "papers/internal-record-2026-12-21/": "21 December · Internal references",
