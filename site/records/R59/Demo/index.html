@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One record, two futures · Bounded Observer</title>
+<style>
+:root{--ink:#182e3c;--muted:#526672;--bg:#f4f3ec;--paper:#fffefa;--line:#d6dcd9;--g:#00766b;--o:#ae481d;--sig:#315892;--vio:#9d4a72}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.47 system-ui,-apple-system,sans-serif}
+main{max-width:1380px;margin:auto;padding:22px clamp(15px,3.3vw,50px) 28px}
+header,nav,.row,.buttons,.legend,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.row,footer{justify-content:space-between}
+header{padding-bottom:15px;border-bottom:1px solid #a9b8b6}
+.badge{font-weight:730;text-transform:uppercase;letter-spacing:2px;font-size:12px;display:flex;align-items:center;gap:10px}
+.badge::before{content:"";height:13px;width:13px;border:2px solid var(--g);box-shadow:inset 0 0 0 3px var(--bg);border-radius:50%;background:var(--g)}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}
+nav,footer,small,.legend,.control,label,.buttons{font-size:13px}
+h1,h2,.score{font-family:Georgia,'Times New Roman',serif;font-weight:400;letter-spacing:-.03em}
+h1{margin:22px 0 6px;line-height:1.03;font-size:clamp(39px,4.35vw,68px)}
+h2{font-size:clamp(27px,2.2vw,36px);line-height:1.09;margin:0}
+p{margin:0}
+.lead{max-width:920px;color:#37515e;font-size:clamp(16px,1.35vw,19px);margin:11px 0 22px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+article{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:clamp(15px,1.8vw,26px);min-width:0}
+article>.row:first-child{flex-wrap:nowrap;align-items:baseline}
+.kicker{text-transform:uppercase;font-size:11px;letter-spacing:1.6px;color:var(--muted);font-weight:750}
+.kicker b{color:var(--ink)}
+.ident{font:italic 22px Georgia;color:#657a83}
+.caption{font-size:14px;line-height:1.5;color:var(--muted);margin:10px 0 14px}
+.controls{min-height:42px}
+.buttons{gap:4px}
+button{appearance:none;padding:7px 11px;border:1px solid var(--line);border-radius:7px;background:var(--paper);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+button:hover{border-color:var(--ink)}
+button[aria-pressed=true],.play{color:white;background:var(--ink);border-color:var(--ink)}
+label{cursor:pointer}
+input{accent-color:var(--g);cursor:pointer}
+input[type=checkbox]{vertical-align:middle;width:17px;height:17px;margin:0 5px 1px 0}
+input[type=range]{min-width:70px;flex:1;margin:0}
+:focus-visible{outline:3px solid #369a90;outline-offset:3px}
+svg.plot{display:block;width:100%;margin:5px auto 2px;overflow:visible}
+.plot text{font:14px system-ui,sans-serif;fill:var(--muted)}
+.legend{column-gap:15px;row-gap:5px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:block;width:20px;border-top:3px solid}
+.dash{border-top-style:dashed!important}
+.sig{color:var(--sig)}.mem{color:var(--vio)}.green{color:var(--g)}.orange{color:var(--o)}
+.control{display:flex;gap:11px;align-items:center;margin:15px 0}
+.play{min-width:78px}
+output,strong,.numeric{font-variant-numeric:tabular-nums}
+output{min-width:73px;text-align:right;font-size:14px;font-weight:700}
+.data{border-top:1px solid var(--line);padding-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.data div{display:grid;gap:2px}
+small{color:var(--muted)}
+.data strong{font:600 clamp(18px,1.55vw,24px) ui-monospace,monospace}
+#status,#metricNote{min-height:42px;margin-bottom:0}
+.outcome{background:#172f38;color:#f9f6ec;border-radius:18px;margin-top:16px;padding:23px clamp(18px,2.2vw,32px);display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:22px;align-items:center}
+.outcome h2{font-size:clamp(23px,2vw,31px)}
+.outcome .kicker,.outcome p{color:#c0d4d9}
+.outcome p{font-size:13px;margin-top:8px}
+.score{font-size:clamp(32px,3vw,46px);line-height:1.25;display:block;font-variant-numeric:lining-nums tabular-nums}
+.outcome>div+div{border-left:1px solid #46616a;padding-left:20px}
+.bright{color:#94e8d1}.warm{color:#ffc397}
+details{margin:16px 0 0;font-size:14px;color:#3e5661}
+summary{cursor:pointer;font-weight:660}
+details p{max-width:970px;margin-top:10px}
+footer{padding-top:16px;color:var(--muted)}
+@media(max-width:880px){main{max-width:690px}.grid{grid-template-columns:1fr}.outcome{grid-template-columns:1fr 1fr;gap:16px}.outcome>div:first-child{grid-column:1/-1}.outcome>div+div{padding:0;border:0}.controls,#status,#metricNote{min-height:0}.score{font-size:30px}}
+@media(max-width:490px){.outcome{grid-template-columns:1fr}.control{gap:5px}.play{min-width:66px;padding:7px}.data strong{font-size:16px}.buttons{font-size:12px}.buttons button{padding:7px}.legend{font-size:12px}.plot text{font-size:17px}.kicker{font-size:10px}}
+</style>
+<meta name="description" content="The same global momentum record survives in two expanding backgrounds. For a late visitor with a fixed laboratory, local recovery approaches chance in one and exceeds 99.9999% in the other.">
+<!-- discovery:start -->
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/records/R59/Demo/">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/records/R59/Demo/">
+<meta property="og:title" content="One record, two futures · Bounded Observer">
+<meta property="og:description" content="The same global momentum record survives in two expanding backgrounds. For a late visitor with a fixed laboratory, local recovery approaches chance in one and exceeds 99.9999% in the other.">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="One record, two futures · Bounded Observer">
+<meta name="twitter:description" content="The same global momentum record survives in two expanding backgrounds. For a late visitor with a fixed laboratory, local recovery approaches chance in one and exceeds 99.9999% in the other.">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta name="twitter:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/records/R59/Demo/",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/records/R59/Demo/",
+ "name": "One record, two futures · Bounded Observer",
+ "description": "The same global momentum record survives in two expanding backgrounds. For a late visitor with a fixed laboratory, local recovery approaches chance in one and exceeds 99.9999% in the other.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ },
+ "dateModified": "2026-12-24"
+}
+</script>
+<!-- discovery:end -->
+</head>
+<body><div style="font:500 14px/1.5 system-ui;padding:9px 4%;background:#123f38;color:white"><a style="color:white;text-decoration:underline" href="../../../records.html#R59">← R59 · All studies</a> &nbsp; / &nbsp; <a style="color:white;text-decoration:underline" href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/measure-2026-12-24/R59/Demo/index.html">Source</a></div>
+<main>
+<header><span class="badge">Bounded Observer · R59</span><nav><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/measure-2026-12-24/R59/Writer.md">The writer</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/measure-2026-12-24/R59/Volume.md">The readout proof</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/measure-2026-12-24/R59/Demo/README.md">How to replay</a></nav></header>
+<h1>One record, two futures</h1>
+<p class="lead">A pulse leaves the same record in two expanding worlds. Can a laboratory that stays the same physical size still read it? The answer depends on how space grows around it.</p>
+<div class="grid">
+<article>
+<div class="row"><h2>Write a sign</h2><span class="ident">01</span></div>
+<p class="caption">Two remote pulses balance exactly. Their arrival opens a chance to transfer momentum into a blank memory at the central station.</p>
+<div class="row controls">
+<div class="buttons" role="group" aria-label="Input sign">
+<button id="pos" aria-pressed="true">+ Positive</button><button id="neg" aria-pressed="false">− Negative</button>
+</div>
+<label><input type="checkbox" id="gate" checked>Gate enabled</label>
+</div>
+<svg id="waves" class="plot" viewBox="0 0 560 225" role="img" aria-label="Position profiles of the mean signal and memory"></svg>
+<div class="legend"><span class="sig"><i></i>Signal</span><span class="mem"><i></i>Memory × 40</span><span>Mean fields along the ring</span></div>
+<div class="control">
+<button class="play" id="play1">Replay</button>
+<input type="range" id="time1" aria-label="Writing time" min="0" max="220" value="170"><output id="stamp1" for="time1"></output>
+</div>
+<div class="data"><div><small>Signal momentum</small><strong class="sig" id="ps"></strong></div><div><small>Memory momentum</small><strong class="mem" id="pm"></strong></div></div>
+<p class="caption" id="status"></p>
+</article>
+<article>
+<div class="row"><h2>Follow the laboratory</h2><span class="ident">02</span></div>
+<p class="caption">At launch both worlds have equal local stress and expansion. In one, a field traces a loop that can shrink. In the other, it winds around a circle.</p>
+<div class="row controls">
+<div class="buttons" role="group" aria-label="Graph variable">
+<button id="cost" aria-pressed="true">Readout ratio</button>
+<button id="stretch" aria-pressed="false">Log stretch</button>
+</div>
+<span class="kicker" id="formula"></span>
+</div>
+<svg id="paths" class="plot" viewBox="0 0 560 225" role="img" aria-label="Growth comparison by area time on logarithmic axes"></svg>
+<div class="legend"><span class="green"><i></i>Shrinking loop</span><span class="orange"><i class="dash"></i>Winding</span><span>Both axes logarithmic</span></div>
+<div class="control">
+<button class="play" id="play2">Replay</button>
+<input type="range" id="time2" aria-label="Laboratory time, logarithmic" min="100" max="700" value="500"><output id="stamp2" for="time2"></output>
+</div>
+<div class="data"><div><small>Loop · <span id="la"></span></small><strong class="green" id="na"></strong></div><div><small>Winding · <span id="lb"></span></small><strong class="orange" id="nb"></strong></div></div>
+<p class="caption" id="metricNote"></p>
+</article>
+</div>
+<div class="outcome">
+<div><div class="kicker">Quantum result · as t → ∞</div>
+<h2>One late decision</h2><p id="resultIntro">Best possible success with equally likely signs, using only the memory in one fixed proper box.</p></div>
+<div><div class="kicker">Shrinking loop</div><span class="score bright" id="limit0"></span><p id="explain0"></p></div>
+<div><div class="kicker">Winding</div><span class="score warm">50%</span><p id="explain1"></p></div>
+</div>
+<details><summary>What the curves measure and what the percentages mean</summary>
+<p>Time t measures transverse area, with launch at 1. The clock enables the gate from 1.14 to 1.16. The first plot computes mean fields in the transverse-constant sector, common to both worlds. Momentum is the spatial integral of t times the field velocity. The ×40 display gain affects only the plotted memory.</p>
+<p>Longitudinal lengths stretch by exp(A). A fixed proper laboratory therefore covers a longitudinal coordinate width proportional to exp(−A) and transverse widths proportional to 1/√t. The ratio A/[t ln²(t/1.16)] compares the shrinking region with the growth of the memory signal. It tends to zero for the loop and grows without bound for winding. It is not a probability.</p>
+<p>At η = 10⁻⁸ the late limits follow from the three-dimensional quantum-field analysis with a specified Gaussian preparation, absolute field calibration and no earlier diary. The numerical curves never estimate success at the selected time. The two backgrounds are classical solutions. The signal and memory are test fields, with no backreaction on that geometry. This is a model prediction.</p>
+</details>
+<footer><span>Two independent timelines · fixed action · simulated means</span><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/measure-2026-12-24/R59/Demo/results.txt">View numerical checks</a></footer>
+</main>
+<script id="engine">
+"use strict";
+const k = 2*Math.PI, T=1.16;
+function step(u){
+  if(u<=0) return 0;
+  if(u>=1) return 1;
+  return 1/(1+Math.exp(1/u-1/(1-u)));
+}
+function bump(d){return step((d-.04)/.01)*step((.11-d)/.01)}
+function clock(t){return step((.01-Math.abs(t-1.15))/.005)}
+function mean(array){let s=0;for(const x of array)s+=x;return s/array.length}
+function write(n=1000,div=2,strength=100,sign=1){
+  const dx=1/n, dt=.001/div;
+  if(dt>=dx || n%2)throw Error("Use an even mesh and dt < dx.");
+  const [S,M,p,q,mark]=Array.from({length:5},()=>new Float64Array(n));
+  for(let i=0;i<n;i++){
+    const x=Math.abs(i*dx-.5);
+    p[i]=sign*(bump(x)-bump(.5-x));
+    mark[i]=step((.02-x)/.01);
+  }
+  function kick(t){
+    const c=dt*t/2, a=c/(dx*dx), g=c*strength*clock(t);
+    for(let i=0;i<n;i++){
+      const j=i?i-1:n-1, l=(i+1)%n, d=g*mark[i]*(S[i]-M[i]);
+      p[i]+=a*(S[j]-2*S[i]+S[l])-d;
+      q[i]+=a*(M[j]-2*M[i]+M[l])+d;
+    }
+  }
+  const frames=[];
+  for(let j=0;j<=220*div;j++){
+    const t=1+j*dt;
+    if(j%div===0)frames.push({t,S:S.slice(),M:M.slice(),ps:mean(p),pm:mean(q),gate:strength*clock(t)/100});
+    if(j===220*div)break;
+    kick(t);
+    const d=Math.log1p(dt/t);
+    for(let i=0;i<n;i++){S[i]+=d*p[i];M[i]+=d*q[i]}
+    kick(t+dt);
+  }
+  return frames;
+}
+function radial(t,y){
+  const [u,v]=y;
+  return [v,-v/t-k*k*u,t*(v*v+k*k*u*u)/2];
+}
+function advance(t,y,h){
+  const plus=(v,w)=>y.map((a,i)=>a+w*v[i]);
+  const a=radial(t,y),b=radial(t+h/2,plus(a,h/2)),c=radial(t+h/2,plus(b,h/2)),d=radial(t+h,plus(c,h));
+  return y.map((x,i)=>x+h*(a[i]+2*b[i]+2*c[i]+d[i])/6);
+}
+function metrics(rate=200,end=128){
+  if(rate%20!==0)throw Error("The marker origin must fall on the RK grid.");
+  let R=[1/k,0,0],D=[1/k,0,0];
+  for(let i=3*rate/20;i>0;i--)R=advance(1+i/rate,R,-1/rate);
+  R[2]=0;
+  const samples=[];
+  for(let i=0;i<=(end-1)*rate;i++){
+    const t=1+i/rate,A=.25*Math.log(t)+R[2],a=A+D[2],b=A+(t*t-1)/4;
+    samples.push({t,a,b,R:R.slice(),D:D.slice()});
+    R=advance(t,R,1/rate);D=advance(t,D,1/rate);
+  }
+  return samples;
+}
+function ratio(t,A){return A/(t*Math.log(t/T)**2)}
+function span(t,A){return {longLog:-A/Math.LN10,transverse:1/Math.sqrt(t)}}
+function sample(g,x){return g[Math.round((2**x-1)*(g.length-1)/(g.at(-1).t-1))]}
+</script>
+<script id="ui">
+const $=id=>document.getElementById(id);
+const on=write(), off=write(1000,2,0), historyGrid=metrics();
+let sign=1,mode=0;
+const label=(x,y,s,anchor="middle")=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'">'+s+'</text>';
+const line=(x,y,u,v,color="#dce3e2")=>'<path stroke="'+color+'" d="M'+x+' '+y+'L'+u+' '+v+'"/>';
+function path(points,color,dash=""){
+ return '<path d="M'+points.map(([x,y])=>x.toFixed(2)+' '+y.toFixed(2)).join('L')+'" fill="none" stroke="'+color+'" stroke-width="3" stroke-dasharray="'+dash+'" stroke-linejoin="round"/>';
+}
+function ink(id,s){$(id).textContent=s}
+function active(id,yes){$(id).setAttribute("aria-pressed",String(yes))}
+function signed(p){return Math.abs(p)<1e-10?"0.000000":(p>0?"+":"−")+Math.abs(p).toFixed(6)}
+function showPulse(){
+ const enabled=$("gate").checked, f=(enabled?on:off)[+$("time1").value];
+ active("pos",sign===1);active("neg",sign===-1);
+ const X=x=>50+492*(x+.5),Y=y=>108-y*1280;
+ let g='<rect x="286.16" y="24" width="19.68" height="168" fill="'+(f.gate>0?"#edce90":"#e4ebe9")+'"/>';
+ for(let y of [-.05,0,.05])g+=line(50,Y(y),542,Y(y),y?"#dce3e2":"#8fa1ac")+label(44,Y(y)+5,String(y),"end");
+ for(let x of [-.5,-.25,0,.25,.5])g+=label(X(x),212,x);
+ const curve=(array,mult)=>Array.from({length:array.length+1},(_,i)=>[X(i/array.length-.5),Y(array[i%array.length]*sign*mult)]);
+ g+=label(296,17,"Station")+path(curve(f.S,1),"#315892")+path(curve(f.M,40),"#9d4a72");
+ $("waves").innerHTML=g;
+ ink("stamp1","t = "+f.t.toFixed(3));ink("ps",signed(sign*f.ps));ink("pm",signed(sign*f.pm));
+ ink("status",!enabled?"The memory stays blank. The signal moves without transferring momentum.":f.t<=1.14?"The input starts outside the station. Its total momentum vanishes.":f.t<T?"The gate transfers equal and opposite amounts of momentum. Their sum stays zero.":"The gate has closed. The two momenta stay constant, even while the waves move.");
+ ink("limit0",enabled?">99.9999%":"50%");
+ ink("explain0",enabled?"A box average recovers the global momentum contrast.":"With the gate disabled, neither sign reaches the memory.");
+ ink("explain1",enabled?"The record survives globally. One fixed box loses all sign contrast.":"The memory stays independent of the input.");
+}
+function showBox(){
+ const p=+$("time2").value/100, f=sample(historyGrid,p), X=x=>53+476*(x-1)/6;
+ const ly=mode?-.1:-1.5,uy=mode?3.85:.55,Y=y=>194-172*(Math.log10(y)-ly)/(uy-ly);
+ const val=(z,key)=>mode?z[key]:ratio(z.t,z[key]);
+ active("cost",!mode);active("stretch",!!mode);
+ ink("formula",mode?"A = ln a":"A / [t ln²(t / 1.16)]");
+ let g="";
+ for(let y of mode?[1,10,100,1000]:[.05,.1,.3,1,3])g+=line(53,Y(y),529,Y(y))+label(44,Y(y)+4,y,"end");
+ for(let i=1;i<=7;i++)g+=label(X(i),213,2**i);
+ g+=line(X(p),15,X(p),194,"#7f9495");
+ for(const key of ["a","b"]){
+   const color=key==="a"?"#00766b":"#ae481d",v=val(f,key);
+   const pts=Array.from({length:601},(_,i)=>{const x=1+i/100;return [X(x),Y(val(sample(historyGrid,x),key))]});
+   g+=path(pts,color,key==="a"?"":"7 5")+'<circle cx="'+X(p)+'" cy="'+Y(v)+'" r="5.5" fill="'+color+'" stroke="white" stroke-width="2"/>';
+   ink("n"+key,v.toFixed(4));ink("l"+key,mode?"log stretch":"ratio");
+ }
+ $("paths").innerHTML=g;
+ ink("stamp2","t = "+f.t.toFixed(2));
+ const a=span(f.t,f.a), b=span(f.t,f.b);
+ ink("metricNote","A laboratory of unit length spans 10^("+a.longLog.toFixed(2)+") of the ring for the loop and 10^("+b.longLog.toFixed(2)+") for winding. Each transverse width is "+a.transverse.toFixed(3)+".");
+}
+function playback(i,draw){
+ const btn=$("play"+i),r=$("time"+i);
+ let raf=0;
+ function stop(){cancelAnimationFrame(raf);raf=0;ink("play"+i,+r.value===+r.max?"Replay":"Play")}
+ r.oninput=()=>{stop();draw()};
+ btn.onclick=()=>{
+  if(raf){stop();return}
+  if(+r.value===+r.max||btn.textContent==="Replay")r.value=r.min;
+  const start=performance.now(), origin=+r.value;
+  function tick(now){
+   r.value=Math.min(+r.max,Math.round(origin+(now-start)*(r.max-r.min)/10000));
+   draw();if(+r.value>=+r.max)stop();else raf=requestAnimationFrame(tick);
+  }
+  ink("play"+i,"Pause");raf=requestAnimationFrame(tick);
+ };
+}
+$("pos").onclick=()=>{sign=1;showPulse()};
+$("neg").onclick=()=>{sign=-1;showPulse()};
+$("gate").onchange=showPulse;
+$("cost").onclick=()=>{mode=0;showBox()};
+$("stretch").onclick=()=>{mode=1;showBox()};
+showPulse();showBox();playback(1,showPulse);playback(2,showBox);
+</script>
+</body></html>

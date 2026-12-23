@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seven bits in a moving world · R75</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#182c34;--muted:#49646e;--paper:#faf8f1;--edge:#c6d2cc;--teal:#06766d;--warm:#a84623;--tan:#fff1de}
+body{margin:0 auto;padding:26px 5vw 30px;max-width:1380px;background:var(--paper);color:var(--ink);font:16px/1.48 "Segoe UI",Arial,sans-serif}
+h1,h2,h3{font-family:Georgia,serif;font-weight:400;margin:0 0 12px;line-height:1.1}
+h1{font-size:clamp(38px,5vw,72px);margin-top:25px;letter-spacing:-.02em}
+h2{font-size:29px}h3{font-size:25px}
+p{margin:0 0 16px;color:var(--muted)}
+header,footer,.flex{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header,footer{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:1.6px;border-bottom:1px solid var(--edge);padding-bottom:15px}
+footer{padding-top:18px;border-top:1px solid var(--edge);border-bottom:0;font-size:11px;margin-top:25px}
+a{color:var(--teal)}
+#intro{font-size:18px;max-width:840px;margin-bottom:24px}
+.lab{display:grid;grid-template-columns:minmax(290px,.83fr) minmax(0,1.45fr);gap:18px}
+section{padding:clamp(15px,2vw,28px);border:1px solid var(--edge);border-radius:15px;background:#fffefa;min-width:0}
+.btns{display:flex;gap:6px;flex-wrap:wrap;padding:7px 0 17px}
+button{font:inherit;line-height:1.25;color:inherit;border:1px solid #aec3bf;background:#fffefa;border-radius:8px;cursor:pointer;padding:8px 12px;flex-grow:1}
+button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+:is(button,input):focus-visible{outline:3px solid #b68227;outline-offset:2px}
+button:hover{border-color:var(--teal)}
+input{width:100%;accent-color:var(--teal);height:19px;margin:9px 0;cursor:pointer}
+output,strong,.metric,.num{font-variant-numeric:tabular-nums}
+label,output,.tiny{font-size:14px;font-weight:600}
+output{color:var(--teal)}
+#bits{display:flex;gap:4px;margin:4px 0 16px}
+#bits span{flex:1;padding:6px 2px;border-radius:4px;text-align:center;font:19px monospace;background:#ebefe9;color:var(--muted)}
+#bits .lit{background:#c6ede7;color:#08564e}
+#pilot{accent-color:var(--teal);width:20px;margin:0}
+.toggle{display:flex;align-items:center;gap:10px;background:#e7f6f0;padding:13px;border-radius:8px;margin-top:10px;font-size:16px}
+small{font-size:13px;color:var(--muted)}
+.metric{display:flex;flex-direction:column;gap:5px;margin-top:5px}
+.metric>div{display:grid;grid-template-columns:1fr auto;gap:10px;border-bottom:1px solid #dce3db;padding:6px 0}
+.metric span{color:var(--muted)}
+.metric .num{font-family:Consolas,monospace;font-size:17px}
+#result{font-size:20px;font-weight:600;color:var(--teal)}
+#result.miss{color:var(--warm)}
+.chart{margin:10px 0}
+.chart svg{width:100%;display:block}
+.bar{font-size:13px;fill:var(--muted)}
+#explain{min-height:53px;margin:5px 0 0}
+.lower{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:16px 0 0}
+.lower strong{display:block;font-family:Georgia,serif;font-size:31px;margin-bottom:5px}
+#fail{background:var(--tan)}#fail strong{color:var(--warm)}
+#success{background:#e7f6f0}#success strong{color:var(--teal)}
+.lower p{margin:0}
+@media(max-width:830px){.lab,.lower{grid-template-columns:1fr}.metric>div{font-size:14px}.metric .num{font-size:15px}}
+@media(max-width:410px){button{font-size:15px}.metric>div{gap:4px}header{font-size:11px}.metric span{max-width:152px}}
+</style></head>
+<body>
+<header><span>Bounded Observer &nbsp; / &nbsp; R75</span><span>Finite model &nbsp; · &nbsp; Experiment 01</span></header>
+<h1>Seven bits in a moving world</h1>
+<p id="intro">An observer has to recognize a wave from a noisy reading. A message arrives ahead of the wave, describing part of the disturbance. Switch the message off and see what the observer can still infer.</p>
+<div class="lab">
+<section>
+<h2>Set the conditions</h2>
+<label>Field curvature</label>
+<div class="btns" id="models"><button data-q="1">+1</button><button data-q="0">0</button><button data-q="-1">−1</button><button data-q="-2">−2</button></div>
+<label>Link momentum pattern</label>
+<div class="btns"><button data-s="1">Original</button><button data-s="-1">Reversed</button></div>
+<div class="flex"><label for="j">Disturbance index</label><output id="word"></output></div>
+<input id="j" type="range" min="0" max="127" step="1" value="86">
+<div id="bits" aria-label="Seven-bit message"></div>
+<div class="flex"><label for="t">Unreported shift</label><output id="fine"></output></div>
+<input id="t" type="range" min="-8" max="8" value="4" step="1">
+<label class="toggle"><input type="checkbox" id="pilot" checked>Use the seven-bit message</label>
+<small>The message identifies a shift. It contains no field label. The receiver also needs the later angle.</small>
+</section>
+<section>
+<h2>What the observer sees</h2>
+<small>Scale differences in millionths of a log unit. These are calculations on arrival.</small>
+<div class="metric">
+<div><span>Raw comparison</span><b class="num" id="raw"></b></div>
+<div><span>Applied correction</span><b class="num" id="removed"></b></div>
+<div><span>Corrected comparison</span><b class="num" id="fixed"></b></div>
+<div><span>Late turn ÷ inferred earlier turn</span><b class="num" id="ratio"></b></div>
+</div>
+<div class="chart"><svg viewBox="0 0 470 106" id="plot" role="img" aria-label="Estimated ratio compared with the four allowed ranges"></svg></div>
+<div aria-live="polite"><div id="result"></div><p id="explain"></p></div>
+<small>Four launch examples at speed 6. Calculations use the nearest meter bins. Each colored interval includes the specified measurement errors.</small>
+</section>
+</div>
+<div class="lower">
+<section id="fail"><h3>Turn on the extra cost at the end</h3><strong>At most 57.5% ready</strong><p>The extra layer changes the required energy at the finish. Energy conservation limits how often this closed device can reach that state, even with unlimited waiting.</p></section>
+<section id="success"><h3>Carry the energy from the start</h3><strong>Fewer than 17 misses per million</strong><p>Moving packets conserve their combined cost. A slower clock then permits this bound on missing or incorrect reports at the chosen time, under the model assumptions.</p></section>
+</div>
+<footer><span>Daniel John Murray &nbsp; · &nbsp; Mathematical simulation</span><a href="../README.md">Read the papers</a></footer>
+<script src="model.js"></script><script src="app.js"></script>
+</body></html>

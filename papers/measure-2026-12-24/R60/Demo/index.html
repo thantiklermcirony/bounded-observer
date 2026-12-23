@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The price of a signal · Bounded Observer R60</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#f6f5ef;--ink:#102c33;--teal:#03685d;--slate:#456267;--rule:#cad4d1;--sea:#0a2a34;--mint:#7ce8c5;--coral:#ff937d;--gold:#ffd67e}
+body{margin:0;background:var(--paper);font:16px/1.48 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}
+main{width:min(1180px,94%);margin:auto;padding:24px 0}
+a{color:var(--teal);text-underline-offset:4px}
+nav,.row,header,.space,.legend,.control,.playbar,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+nav,header,.space,.control,footer{justify-content:space-between}
+nav{padding-bottom:16px;border-bottom:1px solid var(--rule)}
+.tag,.kicker,label,.metric small{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:750}
+.tag{border:1px solid var(--rule);border-radius:6px;padding:4px 10px;color:var(--teal)}
+.mark{display:inline-flex;gap:10px;align-items:center}
+.logo{border:2px solid;border-radius:50%;width:20px;height:20px;display:inline-grid;place-items:center}
+.logo:after{content:"";width:7px;height:7px;background:var(--teal);border-radius:50%}
+h1,h2,p{margin:0}
+h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.1;letter-spacing:-.04em}
+h1{font-size:clamp(2.35rem,5.5vw,4.4rem)}
+h2{font-size:clamp(1.8rem,3vw,2.5rem)}
+header{padding:28px 0 24px;align-items:flex-end}
+header p{max-width:410px;color:var(--slate)}
+.kicker{color:var(--teal);margin-bottom:7px}
+.hero,.bottom{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(310px,1fr);gap:18px}
+.card,figure{margin:0;border:1px solid var(--rule);border-radius:16px;background:#fff;padding:23px;min-width:0}
+figure{background:var(--sea);color:#fff;border-color:var(--sea);display:flex;flex-direction:column;justify-content:space-between;gap:13px}
+figure .kicker{color:var(--mint)}
+.mono,output,strong,.metric p,svg text{font-variant-numeric:tabular-nums}
+.mono,output{font-family:ui-monospace,Consolas,monospace}
+.read{color:var(--gold);font-size:1.15rem}
+.legend{font-size:.8rem;color:#deeeed;justify-content:center}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{font-family:system-ui,sans-serif}
+.wave{margin-top:2px}
+button,input{font:inherit;cursor:pointer}
+button{border:1px solid var(--rule);color:inherit;background:transparent;border-radius:8px;padding:8px 12px;line-height:1.2;font-size:.91rem;font-weight:640}
+button:hover{filter:brightness(.9);background:#ecf3ef}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #c76c1d;outline-offset:4px}
+figure button{color:#e3eeef;border-color:#517079}
+figure button:hover,figure button[aria-pressed=true]{background:#27525c}
+#play{color:var(--sea);background:var(--mint);border-color:var(--mint);min-width:86px}
+.playbar{flex-wrap:nowrap}
+input[type=range]{display:block;min-width:0;flex:1;accent-color:var(--teal);height:24px;margin:0;width:100%}
+figure input[type=range]{accent-color:var(--mint)}
+.pills{display:flex;gap:6px;flex-wrap:wrap}
+.pills button{font-size:.82rem;flex:1 auto}
+figcaption{font-size:.86rem;color:#c3dcdc}
+.gate{display:flex;align-items:center;gap:10px;padding:11px 13px;border-radius:8px;background:#173f49;line-height:1.32;min-height:65px}
+#gate{font-size:.9rem;flex:1}
+.gate output{min-width:66px;text-align:right}
+.card{display:flex;flex-direction:column;gap:14px}
+.compact{font-size:.9rem;color:var(--slate)}
+.control{gap:5px}
+.control output{font-size:1.12rem;font-weight:700;color:var(--teal)}
+.control input{flex-basis:100%}
+.ticks{display:flex;justify-content:space-between;color:var(--slate);font-size:.76rem;width:100%}
+#gain,#delay{width:100%}
+.choices{display:flex;gap:8px}
+.choices button{flex:1}
+.choices button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.metric{border-radius:10px;background:#f0f6f3;padding:13px 12px;min-width:0}
+.metric small{display:block;color:var(--slate);font-size:.68rem;letter-spacing:.06em}
+.metric p{font-size:clamp(1.27rem,2.3vw,1.85rem);line-height:1.22;color:var(--teal);font-weight:640;overflow-wrap:anywhere;margin:4px 0}
+.metric span{font-size:.8rem;color:var(--slate)}
+.bound{background:#fcf3de;border-radius:10px;padding:14px}
+.bound strong{display:block;font-size:1.42rem;font-weight:680;color:#653e09}
+.note{border-top:1px solid var(--rule);padding-top:12px;font-size:.84rem;color:var(--slate)}
+.bottom{margin-top:18px;grid-template-columns:minmax(280px,1fr) minmax(0,1.45fr)}
+#windVal{color:#a14325;font-size:1.7rem}
+.warm{color:#9b411f}
+.graph{gap:6px}
+details{background:#fff;border:1px solid var(--rule);border-radius:10px;padding:12px 18px;margin-top:18px}
+summary{cursor:pointer;font-weight:650}
+details p{margin:12px 0 0;max-width:88ch}
+footer{font-size:.87rem;padding:20px 0;color:var(--slate)}
+@media(max-width:880px){.hero,.bottom{grid-template-columns:1fr}header p{max-width:70ch}header{align-items:start}main{width:min(710px,95%)}.card,figure{padding:18px}.metric p{font-size:1.55rem}}
+@media(max-width:520px){main{padding-top:15px}header{padding:20px 3px 18px}header p{font-size:.92rem}.card,figure{padding:15px 13px}.wave text,.graph svg text{font-size:21px}.wave{margin:8px 0}.legend{font-size:.73rem;gap:7px}.tag{padding:4px 7px;font-size:.65rem}.metric p{font-size:1.27rem}.playbar{gap:7px}.playbar output{font-size:.85rem}#play{min-width:63px;padding:8px}.pills button{padding:8px 6px}nav{gap:6px}.gate{min-height:77px}.read{font-size:1rem}.row{gap:8px}}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="Project"><span class="mark"><i class="logo" aria-hidden="true"></i><b>Bounded Observer</b></span><span class="tag">R60 · Model only</span><a href="../README.md">Research guide</a></nav>
+<header><div><div class="kicker">The energy of a late read</div><h1>The price of a signal</h1></div>
+<p>Two regions send opposite pulses. One small receiver hears both. Turn up the gain to reduce readout noise, then see what the switch leaves behind in the fields.</p></header>
+<div class="hero">
+<figure aria-labelledby="waveTitle">
+<div class="space"><div><div class="kicker">01 / Local wave response</div><h2 id="waveTitle">Two arrivals</h2></div><output class="read" id="value">gW = +2.00</output></div>
+<div class="legend"><span><i class="dot" style="background:var(--mint)"></i>Positive field</span><span><i class="dot" style="background:var(--coral)"></i>Negative field</span><span><i class="dot" style="background:var(--gold)"></i>Receiver at +1</span></div>
+<svg class="wave" viewBox="0 0 710 241" role="img" aria-label="Transverse slice of the signed flat response W. The receiver is at position plus one.">
+<defs><linearGradient id="up" x2="0" y2="1"><stop stop-color="#7ce8c5" stop-opacity=".65"/><stop offset="1" stop-color="#7ce8c5" stop-opacity=".12"/></linearGradient><linearGradient id="down" x2="0" y2="1"><stop stop-color="#ff937d" stop-opacity=".1"/><stop offset="1" stop-color="#ff937d" stop-opacity=".65"/></linearGradient></defs>
+<g id="mesh"></g>
+<path id="pos" fill="url(#up)" stroke="#7ce8c5" stroke-width="2.4"/><path id="neg" fill="url(#down)" stroke="#ff937d" stroke-width="2.4"/>
+<path d="M40 115H684" stroke="#b6ced2" stroke-width="1.4"/>
+<path d="M408 12V201" stroke="#ffd67e" stroke-width="1.8" stroke-dasharray="5 5"/>
+<circle id="pickup" cx="408" cy="74" r="6" fill="#ffd67e" stroke="#0a2a34" stroke-width="2"/>
+</svg>
+<div class="gate"><div id="gate"></div><output id="polarity"></output></div>
+<div class="playbar"><button type="button" id="play">Play</button><input aria-label="Local time s after switching" id="time" type="range" min="0" max="4" step="0.0005" value="0.9375"><output id="clock" for="time"></output></div>
+<div class="pills" aria-label="Jump to a time"><button data-time="0">Launch</button><button data-time="0.9375">First arrival</button><button data-time="2.9375">Second arrival</button><button data-time="4">Read</button></div>
+<figcaption>Numerical center slice after switching. The vertical scale shows W per unit gain. Local time s follows the waves. The delay H below sets when the switch starts operating.</figcaption>
+</figure>
+<section class="card" aria-labelledby="costTitle">
+<div><div class="kicker">02 / Loop background</div><h2 id="costTitle">The gain tradeoff</h2></div>
+<p class="compact">The receiver subtracts the second sample from the first. The two half-signals add, while a constant probe offset cancels.</p>
+<div class="control"><label for="gain">Gain g</label><output id="gVal" for="gain"></output><input type="range" id="gain" min="0" max="4" step="0.25" value="4"><div class="ticks"><span>0 · off</span><span>2</span><span>4</span></div></div>
+<div class="choices"><button id="toggle" aria-pressed="true">Switch on</button><button id="invert" aria-pressed="false">Reverse sign</button></div>
+<div class="metrics">
+<div class="metric"><small>Switch energy</small><p id="loopE"></p><span>limit in units of Cₚ Eₕ</span></div>
+<div class="metric"><small>Added variance</small><p id="var"></p><span>upper bound in units of η</span></div>
+</div>
+<div class="bound"><div class="kicker">Limiting decision error</div><strong id="decision"></strong><span class="compact" id="boundText"></span></div>
+<p class="note">The switch energy rises as g². The collector’s added variance falls as 1/g². The intrinsic variance of the memory remains. All figures here refer to the late-time limit.</p>
+</section>
+</div>
+<div class="bottom">
+<section class="card" aria-labelledby="windTitle">
+<div><div class="kicker warm">03 / Winding background</div><h2 id="windTitle">Cost without contrast</h2></div>
+<p class="compact">The same pulse reaches the receiver. As the delay grows, fluctuations obscure the message. Even the best decision in a fixed laboratory tends to <b>50% success</b>.</p>
+<div class="control"><label for="delay">Log delay H</label><output id="hVal" for="delay"></output><input type="range" min="8" max="28" value="20" step="0.25" id="delay"><div class="ticks"><span>8</span><span>18</span><span>28</span></div></div>
+<div><div class="kicker warm">Leading energy term / (η Eₕ)</div><output id="windVal"></output></div>
+<p class="note">H = ln(τ/T), T = 1.16. The clock τ is area time. The energy scale here uses η. The loop panel uses Cₚ. Compare trends across the panels.</p>
+</section>
+<section class="card graph" aria-labelledby="plotTitle">
+<div class="space"><strong id="plotTitle">Winding · leading term</strong><span class="tag">Log energy scale</span></div>
+<svg viewBox="0 0 600 242" role="img" aria-label="Leading expression for winding switch energy divided by eta times shape energy plotted against log delay H.">
+<g id="energyGrid"></g>
+<path id="curve" fill="none" stroke="#b54b27" stroke-linecap="round" stroke-width="3"/>
+<path id="guide" stroke="#b54b27" stroke-width="1.5" stroke-dasharray="5 4"/>
+<circle id="pointer" r="6" fill="#b54b27" stroke="white" stroke-width="2"/>
+<text id="off" x="316" y="112" fill="#344f55" font-size="16" text-anchor="middle"></text>
+</svg>
+<p class="compact">For fixed positive g the ratio of the exact switch energy to <b>η Eₕ g² T exp(H) / (4π H²)</b> tends to one. The curve shows this leading term in the displayed units. The theorem gives no error bar at a selected finite delay.</p>
+</section>
+</div>
+<details><summary>How to read the model and its limits</summary>
+<p><b>Wave shape.</b> W is the response to a unit constant memory in the flat chart limit. The top trace is the signed shape, and gW is the response coefficient at the receiver for the chosen sign. This is a numerical evaluation of a retarded wave integral. Noise realizations and measured data are absent.</p>
+<p><b>Energy.</b> Eₕ is the flat pulse energy for a unit response. Cₚ is the sum of the incoming memory and probe momentum second moments. The energy tiles count only the switch. The smooth collector adds less than 10.4η in the limit. The model excludes apparatus preparation, electronic readout, and gravitational feedback.</p>
+<p><b>Decision.</b> The loop bound uses η = 10⁻⁸, a minimum mean magnitude of 0.000854 and intrinsic variance at most 2.88η. It includes the independent massless probe and local pointers. Reversing the sign changes only the mean response. A zero switch carries no message in this channel.</p>
+</details>
+<footer><div class="row"><a href="../Work.md">Energy proof</a><a href="../Collect/README.md">Collector</a><a href="../Modes.md">Mode bounds</a><a href="README.md">Demo notes</a></div><button id="reset">Reset controls</button></footer>
+</main>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const set=(id,txt)=>{el(id).textContent=txt};
+const attr=(id,k,v)=>el(id).setAttribute(k,String(v));
+const times=Array.from(document.querySelectorAll("[data-time]"));
+const T=1.16,c1=15/16,c2=47/16,half=.395,spacing=1/16;
+let sign=1,last=4,playing=false,start=0,frame=null;
+const gain=()=>Number(el("gain").value);
+const step=t=>t<=0?0:t>=1?1:1/(1+Math.exp(1/t-1/(1-t)));
+function h(x){
+ const y=Math.abs(x);
+ return Math.sign(x)*step((y-1.2)*10)*step((2.8-y)*10)
+}
+function nodes(n){
+ const pairs=Array.from({length:n},(_,i)=>{const x=(2*i+1)/n-1;return [x*.055,Math.exp(-1/(1-x*x))]});
+ const sum=pairs.reduce((s,r)=>s+r[1],0);
+ return pairs.map(([x,w])=>[x,w/sum])
+}
+const pulse=nodes(48);
+function avg(x,q=pulse){
+ const y=Math.abs(x);
+ if(y<=1.145 || y>=2.855)return 0;
+ if(y>=1.355 && y<=2.645)return Math.sign(x);
+ let a=0; for(const [delta,w] of q)a+=h(x+delta)*w;
+ return a
+}
+function wave(s,x,q=pulse){
+ const u=s+spacing;
+ return .5*(avg(x+u,q)+avg(x-u,q))
+}
+function model(g,H){
+ const energy=g*g,variance=g===0?null:1.91/energy;
+ const z=g===0?0:8.54/Math.sqrt(2.88+variance);
+ return {energy,variance,z,error:g===0?.5:Math.exp(-z*z/2)/(z*Math.sqrt(2*Math.PI)),wind:energy*T*Math.exp(H)/(4*Math.PI*H*H)}
+}
+const X=x=>362+46*x,Y=w=>115-82*w,ex=h=>68+25*(h-8),ey=v=>204-(Math.log10(v)+1)*17;
+function grid(){
+ let a="";
+ for(let x=-6;x<=6;x+=2)a+='<path d="M'+X(x)+' 20V205" stroke="#264856"/><text fill="#b3cdd3" x="'+X(x)+'" y="226" text-anchor="middle">'+x+'</text>';
+ for(let z=-1;z<=1;z+=.5)a+='<path stroke="#315361" stroke-dasharray="3 4" d="M40 '+Y(z)+'H684"/><text x="36" y="'+(Y(z)+5)+'" fill="#cae1e3" text-anchor="end">'+z+'</text>';
+ el("mesh").innerHTML='<g font-size="14">'+a+'<text x="678" y="226" text-anchor="end" fill="#cae1e3">X₂</text></g>';
+ let b="";
+ for(let j=0;j<=10;j+=2){
+  const y=ey(10**j);
+  b+='<path stroke="#dce2de" d="M68 '+y+'H568"/><text x="54" y="'+(y+5)+'" text-anchor="end">10<tspan dy="-5" font-size="75%">'+j+'</tspan></text>';
+ }
+ for(let t=8;t<=28;t+=4)b+='<text x="'+ex(t)+'" y="230" text-anchor="middle">'+t+'</text>';
+ el("energyGrid").innerHTML='<g font-size="15" fill="#425e63">'+b+'<path d="M68 14V204H568" fill="none" stroke="#849692"/><text x="598" y="230">H</text></g>'
+}
+function sci(x,up=false){
+ if(!x)return "0";
+ const e=Math.floor(Math.log10(x));
+ const v=up?Math.ceil(x/(10**e)*100)/100:x/(10**e);
+ return v.toFixed(2)+" × 10"+String(e).split("").map(n=>n==="-"?"⁻":"⁰¹²³⁴⁵⁶⁷⁸⁹"[+n]).join("")
+}
+const signed=n=>Math.abs(n)<.005?"0.00":(n<0?"−":"+")+Math.abs(n).toFixed(2);
+function drawWave(){
+ const s=Number(el("time").value),g=gain(),a=g?sign:0;
+ let p="M40 115",n=p;
+ for(let i=0;i<=644;i++){
+  const v=a*wave(s,(i-322)/46);
+  p+="L"+(40+i)+" "+Y(Math.max(0,v)).toFixed(2);
+  n+="L"+(40+i)+" "+Y(Math.min(0,v)).toFixed(2)
+ }
+ attr("pos","d",p+"Z");attr("neg","d",n+"Z");
+ const v=a*wave(s,1);
+ attr("pickup","cy",Y(v));
+ set("clock","s "+s.toFixed(3));set("value","gW = "+signed(g*v));
+ let state="Waiting for the first wave.",side="W = "+signed(v);
+ if(!g){state="Switch off. The probe carries no signal.";side="W = 0"}
+ else if(s<c1-half)state="Waiting for the first sample.";
+ else if(s<=c1+half){state="First window. Keep the near-side sample.";side=signed(v)}
+ else if(s<c2-half)state="The first sample is stored. The far wave is still travelling.";
+ else if(s<=c2+half){state="Second window. Subtract the far-side sample.";side=signed(v)}
+ else {state=s<4?"Both windows have closed. The receiver can combine them.":"Read the sum of local pointer outputs.";side="Δ = "+signed(a)}
+ set("gate",state);set("polarity",side);
+ for(const b of times)b.setAttribute("aria-pressed",String(Math.abs(s-Number(b.dataset.time))<.0002))
+}
+function drawCost(){
+ const g=gain(),H=Number(el("delay").value),m=model(g,H);
+ set("hVal",H.toFixed(2));set("gVal",g.toFixed(2));
+ set("loopE",m.energy.toFixed(4).replace(/\.?0+$/,"")||"0");
+ set("var",g?String(Math.ceil(m.variance*10000)/10000):"—");
+ set("decision",g?"Below "+sci(m.error,true):"50% · no signal");
+ set("boundText",g?"Upper bound for the two-window collector.":"The two messages have identical probe laws.");
+ set("windVal",sci(m.wind));set("toggle",g?"Switch on":"Switch off");
+ attr("toggle","aria-pressed",!!g);attr("invert","aria-pressed",sign<0);
+ let path="";
+ if(g)for(let i=0;i<=200;i++){
+   const t=8+i/10;
+   path+=(i?"L":"M")+ex(t)+" "+ey(model(g,t).wind).toFixed(3)
+ }
+ attr("curve","d",path);attr("guide","d",g?"M"+ex(H)+" 204V"+ey(m.wind):"");
+ attr("pointer","cx",ex(H));attr("pointer","cy",g?ey(m.wind):204);attr("pointer","visibility",g?"visible":"hidden");
+ set("off",g?"":"Zero energy · switch off")
+}
+function stop(){
+ playing=false;if(frame!==null)cancelAnimationFrame(frame);frame=null;set("play","Play")
+}
+function tick(t){
+ if(!playing)return;
+ const s=Math.min(4,Math.max(0,(t-start)/2200));
+ el("time").value=s;drawWave();
+ if(s>=4)stop();else frame=requestAnimationFrame(tick)
+}
+el("play").onclick=()=>{
+ if(playing){stop();return}
+ if(Number(el("time").value)>=4)el("time").value=0;
+ start=performance.now()-Number(el("time").value)*2200;playing=true;set("play","Pause");frame=requestAnimationFrame(tick)
+};
+el("time").oninput=()=>{stop();drawWave()};
+for(const b of times)b.onclick=()=>{stop();el("time").value=Number(b.dataset.time);drawWave()};
+el("gain").oninput=()=>{if(gain()>0)last=gain();drawCost();drawWave()};
+el("delay").oninput=drawCost;
+el("toggle").onclick=()=>{el("gain").value=gain()?0:last;drawCost();drawWave()};
+el("invert").onclick=()=>{sign=-sign;drawCost();drawWave()};
+el("reset").onclick=()=>{
+ stop();sign=1;last=4;el("gain").value=4;el("time").value=c1;el("delay").value=20;drawCost();drawWave()
+};
+grid();drawCost();drawWave();
+</script>
+</body>
+</html>

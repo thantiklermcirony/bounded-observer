@@ -1,5 +1,7 @@
 # Maintaining the public edition
 
+For [R41–R77](papers/measure-2026-12-24/README.md), run `python -B papers/measure-2026-12-24/verify.py --portable` from the repository root with Python 3.12. The [reproduction guide](papers/measure-2026-12-24/CHECKS.md) separates the publication checks from numerical and Lean replays. Preserve the R77 ZIP and digest alongside the short reading paths.
+
 For [R37–R40](papers/motion-2026-12-23/README.md), run `python -B papers/motion-2026-12-23/verify.py` with NumPy. The portable check verifies the inventory and saved reports. Use --lean in the documented environment to rebuild all four studies.
 
 For [R23–R36](papers/renewal-2026-12-23/README.md), run `python -B papers/renewal-2026-12-23/verify.py` from the repository root with NumPy and SciPy. The website checks the inventory with --portable and compares the 12 PDFs. The --lean replay requires the documented Mathlib environment. Keep the neighbouring R22 apparatus in place.

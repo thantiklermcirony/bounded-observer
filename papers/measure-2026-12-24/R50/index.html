@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="An interactive calculation of the energy and timing of a two-window field receiver on a specified expanding geometry.">
+<title>The cost of a smaller receiver · Bounded Observer R50</title>
+<style>
+:root{--ink:#102f39;--fade:#4e6367;--line:#d4ddda;--paper:#f3f4ed;--card:#fffefa;--sea:#056b60;--red:#b83e2b;--amber:#97600e;--lime:#d0ed98;--mono:ui-monospace,"Cascadia Mono",Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.45 "Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1110px;margin:auto;padding:0 28px 45px}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,.serif{font-family:Georgia,"Times New Roman",serif;font-weight:400}
+h1{font-size:clamp(2.35rem,4.75vw,3.8rem);line-height:1.04;letter-spacing:-.04em;text-wrap:balance}
+h2{font-size:1.72rem;line-height:1.15;letter-spacing:-.022em}
+h3{font-size:1.01rem}
+p{color:var(--fade)}
+a{color:var(--sea);text-decoration-thickness:1px;text-underline-offset:.23em}
+a:hover{color:var(--ink)}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #df9d25;outline-offset:4px}
+.mono,.tag,.eyebrow{font:600 .73rem/1.35 var(--mono);text-transform:uppercase;letter-spacing:.085em}
+.eyebrow{color:var(--sea)}
+.top,.brand,.row,.readhead,.buttons,.links,.key{display:flex;align-items:center}
+.top,.row,.readhead{justify-content:space-between;gap:12px}
+.top{padding:20px 0 16px;border-bottom:1px solid #c6d1cf}
+.brand{gap:10px;font-size:.8rem;letter-spacing:.095em;font-weight:700}
+.brand svg{width:32px;height:32px}
+.tag{display:inline-flex;align-items:center;gap:.55em;border-radius:4px;padding:6px 9px;color:#225647;background:#e2ecdd}
+.tag:before{content:"";width:.56em;height:.56em;border-radius:50%;background:var(--sea)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 198px;gap:40px;padding:30px 0 26px;align-items:center}
+.hero p{margin-top:11px;font-size:1.04rem;max-width:700px;line-height:1.48}
+.rule{border-left:1px solid #acbebb;padding:3px 0 3px 24px;display:grid;gap:6px;color:var(--sea)}
+.rule strong{font:normal 3.6rem/.92 Georgia,serif;letter-spacing:-.055em}
+.rule span{font-size:.94rem;font-weight:600;line-height:1.28}
+.panels{display:grid;grid-template-columns:35% minmax(0,1fr);gap:16px}
+.box{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:22px 24px;min-width:0}
+.control{background:var(--ink);border-color:var(--ink);color:#fff;display:flex;flex-direction:column;justify-content:space-between}
+.control .eyebrow{color:var(--lime)}
+.iris{display:grid;align-items:center;grid-template-columns:1fr minmax(94px,43%);gap:10px;margin:7px 0 0}
+.iris svg{width:100%;height:auto;max-height:128px}
+#rValue{display:block;font:normal clamp(2.1rem,4.3vw,3.5rem)/1.26 Georgia,serif;letter-spacing:-.04em}
+.control p,.scale{color:#c7dedf;font-size:.84rem}
+.scale{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.78rem}
+input[type=range]{display:block;width:100%;height:32px;margin:3px 0;accent-color:var(--lime);cursor:pointer;background:transparent}
+.buttons{gap:8px;margin-top:12px}
+button{cursor:pointer;min-height:43px;border:1px solid #63828a;background:#1a414b;border-radius:8px;color:#fafcfb;font:600 .89rem "Segoe UI",system-ui;flex:1;white-space:nowrap}
+button:hover:enabled{background:#335962}
+button#halve{color:var(--ink);background:var(--lime);border-color:var(--lime)}
+button#halve:hover:enabled{background:#e6ffb3}
+button:disabled{opacity:.48;cursor:default}
+.energy .eyebrow{margin-bottom:4px}
+.total{font:normal clamp(1.8rem,3.65vw,2.6rem)/1.23 Georgia,serif;letter-spacing:-.03em;white-space:nowrap}
+.total sup{font-size:.57em}
+.total small{font:normal .5em/1.2 Georgia,serif;color:var(--fade);letter-spacing:0}
+#factor{border-radius:6px;background:#e3efe8;color:var(--sea);padding:6px 9px;font-size:.86rem;font-weight:700}
+.fig{width:100%;height:auto;display:block;font-family:var(--mono);overflow:visible}
+.fig text{fill:var(--fade);font-size:12px}
+.axisnote,.caption{color:var(--fade);font-size:.83rem}
+.axisnote{margin-top:6px}
+.caption{padding-top:7px;border-top:1px solid var(--line)}
+.caption b{color:var(--ink)}
+.timeline{margin-top:16px;padding-bottom:18px}
+.readhead{align-items:flex-start}
+.readhead h2{margin-top:5px}
+.deadline{text-align:right}
+.deadline strong{color:var(--amber);font-weight:700}
+.deadline p{font-size:.87rem}
+.records{display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:14px}
+.pulse,.bounds{padding:13px 16px;border-radius:9px;font-size:.86rem;line-height:1.42}
+.pulse{background:#eaf4ed;color:var(--sea)}
+.pulse.late{background:#fbeee9;color:var(--red)}
+.pulse strong{display:block;font:normal 1.52rem/1.35 Georgia,serif;letter-spacing:-.025em}
+.bounds{background:#f0f1eb;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.bounds .row{gap:4px}
+.key{margin:12px 0 0;color:var(--fade);font-size:.86rem;line-height:1.45;align-items:flex-start;gap:.55em}
+.key svg{flex:none;margin-top:2px}
+details{border-block:1px solid #c5d0cb;margin:20px 0 21px}
+summary{font-size:.96rem;font-weight:650;cursor:pointer;padding:15px 0}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:0 0 19px;font-size:.94rem}
+.notes p{margin-top:5px}
+.links{gap:12px 20px;flex-wrap:wrap;font-size:.89rem}
+footer{margin-top:18px;color:var(--fade);font-size:.84rem;max-width:78ch}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+@media(max-width:850px){
+ .panels{grid-template-columns:minmax(250px,38%) 1fr}
+ .box{padding:18px}
+ .hero{gap:18px;grid-template-columns:1fr 161px}
+ .rule{padding-left:15px}
+ .row{gap:7px}
+ .energy .row{align-items:flex-start;flex-direction:column;gap:2px}
+ #factor{padding:2px 7px}
+ .records{grid-template-columns:1fr 1fr;gap:8px}
+ .bounds{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+}
+@media(max-width:675px){
+ main{padding:0 14px 30px}
+ .top{padding:14px 0 12px}
+ .brand{gap:6px;font-size:.68rem;letter-spacing:.045em}
+ .brand svg{width:26px;height:26px}
+ .tag{font-size:.64rem;letter-spacing:.045em}
+ .hero{display:block;padding:19px 2px 16px}
+ .hero p{font-size:.95rem}
+ .rule{margin-top:13px;display:flex;align-items:center;padding:0;border:0;gap:12px}
+ .rule strong{font-size:2.15rem;letter-spacing:-.035em}
+ .rule span{font-size:.86rem}
+ .panels,.notes{grid-template-columns:1fr;gap:12px}
+ .box{padding:16px}
+ .iris{grid-template-columns:1fr 36%;margin:1px 0 0;gap:0}
+ .iris svg{height:83px}
+ #rValue{font-size:2.75rem}
+ .buttons{margin-top:8px}
+ .readhead{flex-direction:column;gap:8px}
+ .deadline{text-align:left}
+ .timeline{margin-top:12px}
+ .readhead h2{font-size:1.52rem}
+ .pulse{padding:10px}
+ .pulse strong{font-size:1.2rem}
+ .pulse .mono{font-size:.68rem}
+ .bounds{display:flex;gap:3px;padding:10px 12px}
+ .energy .row{flex-direction:row;align-items:center;flex-wrap:wrap;gap:4px}
+ #factor{font-size:.8rem}
+ .links{gap:11px 16px}
+}
+@media(max-width:370px){
+ .top{flex-wrap:wrap;gap:6px}
+ .records{grid-template-columns:1fr}
+ #rValue{font-size:2.45rem}
+}
+@media print{
+ body{background:white}
+ main{padding:0}
+ .buttons,input,.scale{display:none!important}
+ *{print-color-adjust:exact}
+ .box{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<main>
+<header class="top">
+ <div class="brand">
+  <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16" fill="none" stroke="#056b60" stroke-width="1.6"/><ellipse cx="18" cy="18" rx="7" ry="16" fill="none" stroke="#056b60" stroke-width="1.4" transform="rotate(42 18 18)"/><circle cx="18" cy="18" r="3.4" fill="#102f39"/></svg>
+  BOUNDED OBSERVER <span style="color:#58716e">/ R50</span>
+ </div>
+ <span class="tag">Model bounds</span>
+</header>
+<section class="hero">
+ <div>
+  <h1>What does a smaller receiver cost?</h1>
+  <p>Take two readings of a wave as its velocity reverses. Shrink the listening radius and watch the energy this design uses to keep the same margin against noise.</p>
+ </div>
+ <div class="rule"><strong>16×</strong><span>the launch energy each time the radius halves</span></div>
+</section>
+<div class="panels">
+ <section class="box control" aria-labelledby="controlLabel">
+  <label class="eyebrow" for="radius" id="controlLabel">01 &nbsp; Receiver radius R</label>
+  <div class="iris">
+   <div><output id="rValue" for="radius">0.25</output><p id="rHint">Coordinate radius in radians</p></div>
+   <svg viewBox="0 0 132 132" aria-hidden="true">
+    <g fill="none" stroke="#67898d" stroke-width="1" stroke-dasharray="2 5"><circle cx="66" cy="66" r="30"/><circle cx="66" cy="66" r="45"/><circle cx="66" cy="66" r="60"/></g>
+    <path d="M3 66H129M66 3V129" stroke="#496e75"/>
+    <circle id="disc" cx="66" cy="66" r="30" fill="#cceb93" fill-opacity=".16" stroke="#d0ed98" stroke-width="2"/>
+    <line x1="66" y1="66" id="needle" x2="96" y2="66" stroke="#d0ed98" stroke-width="2"/>
+    <circle cx="66" cy="66" r="3" fill="#d0ed98"/><circle id="tip" cx="96" cy="66" r="3" fill="#d0ed98"/>
+   </svg>
+  </div>
+  <div>
+   <input id="radius" type="range" min="0.05" max="0.5" step="any" value="0.25" aria-describedby="rHint">
+   <div class="scale"><span>0.05</span><span>0.50</span></div>
+   <div class="buttons"><button id="halve">Halve</button><button id="double">Double</button><button id="reset">Reset</button></div>
+  </div>
+ </section>
+ <section class="box energy" aria-labelledby="energyLabel">
+  <h2 class="eyebrow" id="energyLabel">02 &nbsp; Initial coherent energy</h2>
+  <div class="row"><div class="total"><span id="energy"></span> <small>H₀</small></div><span id="factor"></span></div>
+  <p class="axisnote">Energy relative to R = 0.50, on a log scale</p>
+  <figure><svg id="costPlot" class="fig" role="img" aria-label="Launch energy as the radius decreases"></svg></figure>
+  <p class="caption"><b id="pText"></b> &nbsp;·&nbsp; Smaller radius → &nbsp; Sufficient energy for this design</p>
+ </section>
+</div>
+<section class="box timeline" aria-labelledby="tTitle">
+ <div class="readhead">
+  <div><div class="eyebrow">03 &nbsp; Signed field velocity</div><h2 id="tTitle">Two readings before time π</h2></div>
+  <div class="deadline"><strong id="arrival"></strong><p id="slack"></p></div>
+ </div>
+ <figure><svg class="fig" id="timePlot" role="img" aria-label="Two measurement windows followed by the time for light to reach the centre"></svg></figure>
+ <div class="records">
+  <div class="pulse"><div class="mono">First window</div><strong id="positive"></strong><span id="firstTime"></span></div>
+  <div class="pulse late"><div class="mono">Second window</div><strong id="negative"></strong><span id="secondTime"></span></div>
+  <div class="bounds">
+   <div class="row"><span>Noise, 1 σ</span><b id="noise"></b></div>
+   <div class="row"><span>Rounding, in range</span><b id="rounding"></b></div>
+  </div>
+ </div>
+ <div class="key"><svg viewBox="0 0 18 18" width="17" height="17" aria-hidden="true"><circle cx="9" cy="9" r="7.6" stroke="#627574" fill="none"/><path d="M9 8v5M9 5v1" stroke="#405963" stroke-width="1.6"/></svg><p>The two signs describe mean readings. The bounds allow for quantum noise on a specified expanding geometry. The rounding limit applies only if the meter stays in range.</p></div>
+</section>
+<details id="math"><summary>How the bounds are calculated</summary>
+ <div class="notes">
+  <div><h3>Smaller aperture, stronger signal</h3>
+   <p>The launch amplitude is P = 2,048/R². The coherent energy is wP²/2 in H₀ units, with w ≈ 26.177. It grows as 1/R⁴. This choice is sufficient for the receiver studied here. Other wave shapes or methods can have different costs.</p>
+  </div>
+  <div><h3>What stays fixed</h3>
+   <p>The signed means have magnitude at least 330/R². The standard deviation is at most √3062.5/R². Subtracting the in-range rounding allowance of 10/R² leaves a nominal margin of at least 5.78 times the noise bound. The <a href="Counts/README.md">channel analysis</a> includes overflow under additional assumptions.</p>
+  </div>
+  <div><h3>Timing and units</h3>
+   <p>Time is measured by the coordinate distance light travels. Each sampling window lasts 0.6R. Light from the edge needs R more time to reach the centre. The last arrival at 2.6 + R leaves a positive interval before π for every radius shown. Processing, storage and routing take additional resources.</p>
+  </div>
+  <div><h3>What the geometry establishes</h3>
+   <p>The classical Einstein calculation follows a charge wave and the expansion it produces. The quantum calculation uses a prescribed expanding geometry. These results leave the minimum energy across all designs and a fully coupled quantum detector open.</p>
+  </div>
+ </div>
+</details>
+<nav class="links" aria-label="Research notes">
+ <a href="README.md">R50 guide</a><a href="Light/README.md">Two independent signals</a><a href="Cost.md">Energy limits</a><a href="Receiver.md">Receiver model</a><a href="Clock.md">Classical clock</a><a href="Metric/README.md">Gravity and shear</a><a href="Noise/README.md">Noise limits</a><a href="Counts/README.md">Packet budget</a><a href="Memory/README.md">Memory example</a>
+</nav>
+<footer>Bounded Observer · Research in progress. All numbers here come from the model. The two windows mark sampling intervals. No continuous velocity trace or experimental data are shown.</footer>
+<p class="sr" id="announcer" role="status" aria-live="polite"></p>
+<noscript>Use a browser with JavaScript enabled for the interactive plots. Halving R multiplies the launch amplitude by four and its coherent energy by sixteen.</noscript>
+</main>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+function model(r) {
+  const p = 2048 / (r*r), w = 26.177031815974;
+  return {
+    r, p, energy: w*p*p/2, factor: (0.5/r)**4,
+    signal: 330/(r*r), noise: Math.sqrt(3062.5)/(r*r), rounding: 10/(r*r),
+    early: [0,0.6*r], late: [2.6-0.6*r,2.6], arrival: 2.6+r, slack: Math.PI-(2.6+r)
+  };
+}
+const num = (value,places=2) => value.toLocaleString('en-US',{maximumFractionDigits:places});
+const mark = (x,y,label,anchor='middle',color='var(--fade)') =>
+  '<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" style="fill:'+color+'">'+label+'</text>';
+const line = (x1,y1,x2,y2,color='var(--line)',dash='none') =>
+  '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+color+'" stroke-dasharray="'+dash+'"/>';
+function costPlot(m) {
+  const chart = el('costPlot'), w = chart.clientWidth||300, h = 172;
+  chart.setAttribute('viewBox','0 0 '+w+' '+h);
+  const x = r => 62+(w-82)*(0.50-r)/0.45;
+  const y = f => 142-31*Math.log10(f);
+  let out='', path='';
+  for (const f of [1,10,100,1000,10000]) {
+    out+=line(62,y(f),w-20,y(f))+mark(54,y(f)+4,num(f)+'×','end');
+  }
+  for (const r of [0.50,0.35,0.20,0.05]) out+=mark(x(r),162,r.toFixed(2));
+  for (let i=0;i<=150;i++) {
+    const r=0.50-0.45*i/150;
+    path+=(i?'L':'M')+x(r).toFixed(2)+' '+y((0.50/r)**4).toFixed(2);
+  }
+  const cx=x(m.r), cy=y(m.factor);
+  chart.innerHTML=out+
+    '<path d="'+path+'V142H62Z" fill="#0a7863" fill-opacity=".09"/>'+
+    '<path d="'+path+'" fill="none" stroke="#056b60" stroke-width="2.5"/>'+
+    line(cx,cy,cx,142,'#056b60','3 4')+
+    '<circle cx="'+cx+'" cy="'+cy+'" r="6" fill="#056b60" stroke="#fffefa" stroke-width="2"/>';
+}
+function timePlot(m) {
+  const chart=el('timePlot'), w=chart.clientWidth||300, h=136;
+  chart.setAttribute('viewBox','0 0 '+w+' '+h);
+  const x = s => 10+(w-20)*s/Math.PI;
+  const pulse = (ab,y,color) => '<rect x="'+x(ab[0])+'" y="'+y+'" width="'+(x(ab[1])-x(ab[0]))+'" height="30" fill="'+color+'"/>';
+  const edge=x(2.6), end=x(m.arrival);
+  let out='<rect x="'+edge+'" y="31" width="'+(end-edge)+'" height="66" fill="#fae8bc"/>';
+  for(const t of [0,1,2,2.6,Math.PI]){
+    out+=line(x(t),31,x(t),102,'#b9c9c5','3 3')+mark(x(t),119,t===Math.PI?'π':t);
+  }
+  chart.innerHTML=out+line(10,64,w-10,64,'#849796')+
+    pulse(m.early,34,'#056b60')+pulse(m.late,64,'#b83e2b')+
+    mark(x(m.early[1])+8,52,'+ First','start','var(--sea)')+
+    mark(x(m.late[0])-8,84,'− Second','end','var(--red)')+
+    line(end,20,end,98,'#97600e')+
+    '<path d="M'+(end-4)+' 21h8l-4 6Z" fill="#97600e"/>'+
+    mark(end,15,'Light arrives','end','var(--amber)');
+}
+let current;
+function update(r) {
+  r = Math.min(0.5,Math.max(0.05,Number(r.toFixed(9))));
+  const m=current=model(r);
+  el('radius').value=String(r);
+  el('rValue').textContent=num(r,9);
+  el('halve').disabled=r<0.10;
+  el('double').disabled=r>0.25;
+  el('disc').setAttribute('r',120*r);
+  el('needle').setAttribute('x2',66+120*r);
+  el('tip').setAttribute('cx',66+120*r);
+  const [mantissa,exponent]=m.energy.toExponential(3).split('e');
+  el('energy').innerHTML=mantissa+' × 10<sup>'+Number(exponent)+'</sup>';
+  el('factor').textContent=num(m.factor)+'×';
+  el('pText').textContent='P ≈ '+num(m.p,1);
+  el('arrival').textContent='Light collected by '+num(m.arrival,9);
+  el('slack').textContent=num(Math.floor(m.slack*10000)/10000,4)+' or more left for processing';
+  // Compute rational bounds in tenths for the displayed decimal radius.
+  // This keeps 330/(0.05)^2 at exactly 132,000 even on a binary machine.
+  const denominator=BigInt(Math.round(r*1e9))**2n;
+  const lower=num(Number(3300n*10n**18n/denominator)/10,1);
+  const upper=num(Number((100n*10n**18n+denominator-1n)/denominator)/10,1);
+  el('positive').textContent='Mean ≥ +'+lower;
+  el('negative').textContent='Mean ≤ −'+lower;
+  el('noise').textContent='≤ '+num(Math.ceil(m.noise*10)/10,1);
+  el('rounding').textContent='≤ '+upper;
+  const interval=ab => '['+num(ab[0],10)+', '+num(ab[1],10)+']';
+  el('firstTime').textContent=interval(m.early);
+  el('secondTime').textContent=interval(m.late);
+  el('announcer').textContent='Radius '+r+', energy '+num(m.factor)+' times the largest aperture case. '+el('arrival').textContent+'.';
+  costPlot(m);
+  timePlot(m);
+}
+el('radius').addEventListener('input',e=>update(Math.round(+e.target.value*1000)/1000));
+el('radius').addEventListener('keydown',e=>{
+  const delta={ArrowLeft:-1,ArrowDown:-1,ArrowRight:1,ArrowUp:1}[e.key];
+  if(delta) {
+    e.preventDefault();
+    update(current.r+delta*0.005);
+  }
+});
+el('halve').addEventListener('click',()=>update(current.r/2));
+el('double').addEventListener('click',()=>update(current.r*2));
+el('reset').addEventListener('click',()=>update(0.25));
+window.addEventListener('resize',()=>{costPlot(current);timePlot(current);});
+update(0.25);
+</script>
+</body>
+</html>

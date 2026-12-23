@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Equal loads, different records · Bounded Observer R64</title>
+<style>
+:root{color-scheme:dark;--ink:#eff7f7;--quiet:#b1c5d0;--night:#071720;--line:#334957;--cyan:#74e3e3;--rose:#ffbb85;--lilac:#c0abff}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);background:radial-gradient(ellipse at 28% -10%,#164054 0,transparent 57%),var(--night);font:16px/1.47 system-ui,"Segoe UI",sans-serif}
+main{width:min(94%,1330px);margin:auto;padding:20px 0}
+nav,header,footer,.flex,.options,.meter,.control,.jump,.axis,.label{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
+nav{padding-bottom:14px;border-bottom:1px solid var(--line)}
+header{padding:24px 0;align-items:end}
+h1,h2,h3,p,figure{margin:0}
+h1{font:normal clamp(2.35rem,4.9vw,4.45rem)/1.09 Georgia,serif;letter-spacing:-.05em}
+h2{font-weight:560;font-size:clamp(1.34rem,1.95vw,1.73rem);letter-spacing:-.035em;line-height:1.17}
+h3{font-size:1rem;font-weight:580}
+header p{max-width:410px;color:#d6e6ea}
+small,.pill,.step{font-size:.73rem;text-transform:uppercase;letter-spacing:.12em;font-weight:680}
+.step,small{color:var(--cyan)}
+.pill{padding:5px 11px;border-radius:20px;border:1px solid #42606a;color:#bfe5dc}
+a{color:var(--cyan);text-underline-offset:4px}
+button,input,summary{cursor:pointer}
+button{background:#0b1e2b;color:var(--ink);border:1px solid #43616f;border-radius:9px;padding:8px 13px;font:600 .9rem/1.28 system-ui}
+button:hover{background:#244654}button[aria-pressed=true],#play{background:var(--cyan);color:#04202b;border-color:var(--cyan)}
+#play:hover{background:#b4f7f2}
+:focus-visible{outline:3px solid var(--rose);outline-offset:4px}
+.fine,figcaption,footer,details{font-size:.89rem;color:var(--quiet)}
+.mono,output,.read,.score,.amount,.deg{font-family:"Cascadia Mono",Consolas,monospace;font-variant-numeric:tabular-nums}
+output{color:var(--cyan)}
+.layout{display:grid;grid-template-columns:1.44fr 1fr;gap:16px}
+.panel{background:linear-gradient(150deg,#112c3e,#0d202e 90%);border:1px solid var(--line);padding:clamp(15px,1.65vw,24px);border-radius:19px;min-width:0;display:flex;flex-direction:column;gap:15px}
+#stage{background:radial-gradient(ellipse at 45% 37%,#193c4d,#0c2130 75%)}
+.top{display:grid;gap:7px}.late{margin-top:auto}
+#reset{font-size:.82rem;padding:6px 12px}
+.charts,.phases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.cube{background:linear-gradient(#0a2130aa,#0a1927c9);border:1px solid #2a4856;border-radius:14px;min-width:0;overflow:hidden;text-align:center;padding:11px 2px}
+.cube svg{display:block;width:100%;max-width:237px;margin:0 auto}
+.cube text{font:italic 13px Georgia,serif;fill:var(--ink)}
+.cube .read{color:var(--quiet);font-size:clamp(.74rem,1.1vw,.91rem)}
+.pin{height:9px;width:9px;display:inline-block;margin-right:7px;border-radius:50%;background:currentColor}
+.axis{color:var(--quiet);font-size:.82rem;gap:6px}
+#curves{width:100%;height:auto;display:block;touch-action:pan-y;cursor:ew-resize}
+#curves text{font:14px system-ui;fill:#aec7d1}
+.rule{padding-top:13px;border-top:1px solid var(--line)}
+input[type=range]{width:100%;height:25px;margin:4px 0;display:block;accent-color:var(--cyan)}
+.control input{flex:1;min-width:55px}
+#play{min-width:86px}.jump,.options{gap:6px;flex-wrap:nowrap}
+.jump button,.options button{flex:1;padding:8px 5px;font-size:.84rem}
+.options button b{display:block;font-size:.92rem;font-weight:620;margin-bottom:3px}
+.options button span{font-size:.78rem;font-weight:500}
+#reset:focus-visible,#play:focus-visible{outline-offset:3px}
+.phases{text-align:center;margin:0 auto;width:100%;max-width:410px}
+.phase{display:flex;flex-direction:column;gap:3px;align-items:center}
+.phase svg{display:block;width:min(85%,93px);height:auto}
+.deg{font-size:.87rem}
+.options button[aria-pressed=true]{background:#b9ece6}
+#probabilities{display:grid;gap:11px}
+.score{font-size:1rem}
+.meter{gap:9px;flex-wrap:nowrap}
+.meter span{min-width:92px;font-size:.91rem}
+.track{height:11px;background:#071721;flex:1;border-radius:7px;overflow:hidden}
+.track i{height:100%;border-radius:7px;display:block;background:#87e5d9}
+.note{padding:13px 15px;background:#103538;border:1px solid #325e58;border-radius:12px}
+.note p{margin-top:4px;color:#d4e3e5}
+.note.bad{background:#3a2a24;border-color:#8c5841}
+#cost{margin:16px 0;display:grid;grid-template-columns:1.3fr 1fr .9fr;align-items:center;gap:20px}
+#cost h2{margin-bottom:8px}
+.amount{font-size:clamp(1.35rem,2.1vw,2.07rem);color:var(--rose);line-height:1.2;white-space:nowrap;margin:6px 0}
+sup{font-size:.7em}
+details{border-top:1px solid var(--line);padding:15px 0}
+summary{font-weight:560;color:var(--ink)}
+details p{max-width:950px;margin-top:10px}
+@media(max-width:1120px){.layout{grid-template-columns:1.25fr 1fr}.panel{gap:13px}.jump button,.options button{font-size:.78rem}.options button b{font-size:.82rem}header p{max-width:730px}.read{letter-spacing:-.035em}}
+@media(max-width:930px){main{width:min(94%,735px)}.layout{grid-template-columns:1fr}#cost{grid-template-columns:1.1fr 1fr}#cost>div:first-child{grid-column:1/-1}.meter span{min-width:105px}header{padding:19px 0}.jump button,.options button{font-size:.86rem}.options button b{font-size:.93rem}.phases{max-width:445px}}
+@media(max-width:560px){main{width:94%;padding:13px 0}.panel{padding:14px}.charts{gap:5px}.cube{padding:9px 1px}.cube .read{font-size:.69rem}.jump{flex-wrap:wrap}.jump button{flex:1 1 28%;font-size:.77rem}.options button,.options button b{font-size:.8rem}.pill,small,.step{font-size:.65rem}.flex{gap:7px}h1{font-size:clamp(2.25rem,8.5vw,3rem)}#cost{display:flex;align-items:stretch;gap:13px}.meter span{min-width:90px}.axis{font-size:.76rem}.cube .mono{font-size:.83rem}.pin{height:7px;width:7px;margin-right:4px}#curves{height:112px}.control{gap:7px}#play{min-width:72px}.cube text{font-size:17px}.read{display:block}.cube .pin{display:none}.label{gap:5px}nav{gap:6px}}
+</style></head><body><main>
+<nav><div class="flex"><svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="#74e3e3" stroke-width="1.45"><path d="M16 1 30 9v14L16 31 2 23V9Z M2 9l14 8 14-8 M16 17v14 M9 5l14 8v14 M23 5 9 13v14"/></svg><small>Bounded Observer / R64</small></div><span class="pill">Model experiment</span></nav>
+<header><h1>Equal loads, different records</h1><p>Three memory levels deform the same way along different axes. They return to the same shape. What can their relative phases still tell us?</p></header>
+<div class="layout">
+<section class="panel" id="stage">
+<div class="top"><div class="flex"><small>01 &nbsp; The return paths</small><button id="reset">Reset</button></div>
+<h2>Same stretch, different axis</h2></div>
+<div class="flex"><p class="fine">Flat reference · common expansion removed</p><span style="color:var(--rose);font-size:.83rem">Log stretches ×18,000</span></div>
+<div id="charts" class="charts"></div>
+<div class="late">
+<div class="axis"><span>x-axis log stretch · millionths</span><span id="vcaption"></span></div>
+<svg id="curves" viewBox="0 0 630 136" preserveAspectRatio="none" role="img" aria-label="Three x-axis log stretch paths, all returning to zero. Drag horizontally to move the volume slider."></svg>
+<div class="axis"><span>V = 1 &nbsp; Start</span><span>V = 2 &nbsp; Return</span></div>
+</div>
+<div class="rule">
+<div class="flex"><label for="volume">Relative volume V</label><output id="vo" for="volume"></output></div>
+<div class="control"><input id="volume" type="range" min="0" max="10000" step="1" value="6505"><button id="play" aria-pressed="false">Play</button></div></div>
+<div class="jump" id="seek"><button>Start</button><button>First peak</button><button>Crossing</button><button>Second peak</button><button>Return</button></div>
+<p class="fine" id="stageNote"></p>
+</section>
+<section class="panel" id="endpoint">
+<div class="top"><small>02 &nbsp; At V = 2 only · ε → 0</small>
+<h2>Which surface will it report?</h2></div>
+<div><p class="fine" style="margin-bottom:7px">Choose the actual internal surface</p>
+<div class="options" id="model" role="group" aria-label="Actual internal surface"><button><b>Hyperbolic</b><span>K = −1 · UHL</span></button><button><b>Flat</b><span>K = 0</span></button><button><b>Spherical</b><span>K = +1</span></button></div></div>
+<div class="phases" id="phases"></div>
+<div><div class="flex"><label for="delta">Phase error per level δ</label><output id="do" for="delta"></output></div>
+<input id="delta" type="range" min="-180" max="180" step="1" value="0">
+<div class="options" id="bias"><button>−120° shift</button><button>Calibrated</button><button>+120° shift</button></div></div>
+<div class="rule"><div class="flex" style="margin-bottom:10px"><h3>Limiting probabilities</h3><button id="fool">Try false UHL</button></div><div id="probabilities"></div></div>
+<div class="note late" id="case" aria-live="polite"><h3 id="heading"></h3><p class="fine" id="reason"></p></div>
+<p class="fine">These are predictions at return in the weak-signal limit. Moving the volume slider replays the path only.</p>
+</section></div>
+<section class="panel" id="cost">
+<div><h2>Half the launch strength, 16× the cost</h2><p class="fine">This design keeps a fixed limiting phase as launch strength ε falls. The required ratio of initial coordinate volume to action unit grows as ε⁻⁴.</p></div>
+<div><div class="flex"><label for="size">Launch strength ε</label><output id="eo" for="size"></output></div>
+<input id="size" type="range" min="0" max="10" value="4" step="1"><div class="axis"><span>1</span><span>1/1,024</span></div></div>
+<div><div class="fine">Scale &nbsp; V<sub>total</sub> / ħ<sub>eff</sub></div><div class="amount" id="ratio"></div><p class="fine">Design scale only. No finite-strength accuracy is inferred.</p></div>
+</section>
+<aside class="panel" style="margin-bottom:16px;gap:8px"><h3>What the sound test changed</h3>
+<p class="fine">The illustrated path fails a local stability test. A gentler path with permanent stiffness passes in every direction at about 834 times the volume cost. Both have the same limiting labels after recalibration. <a href="../Sound/README.md">See the material test</a></p>
+<div class="flex"><span>Revised volume per action unit at this strength</span><output id="revised"></output></div></aside>
+<details><summary>Why equal actions can still leave different records</summary>
+<p>On the reference cycle the three logarithmic stretches sum to zero. Permuting them changes their directions but preserves the common deformation cost. The motion returns to zero displacement and velocity. At the crossing only displacement vanishes. The wireframes amplify each log stretch by 18,000 before exponentiating and omit expansion shared by all axes.</p>
+<p>The leading common action cancels from the comparison. The much smaller response to the internal curvature survives in relative phase when the action scale shrinks with ε⁴. At the endpoint the three limiting phases are j(2πK/3 + δ), where j = −1, 0, +1. The middle level is the phase reference. The clock hands show angles modulo one turn, increasing counterclockwise from the right.</p>
+<p>For outcome k the probability is [(1 + 2 cos(2π(K − k)/3 + δ))/3]². A branch-dependent error in the generator of order h can contribute a finite phase because the accumulated action is divided by h. A −120° error makes a flat trial give precisely the calibrated hyperbolic phase pattern. This ambiguity requires independent calibration.</p>
+<p>The reference material also corrects the spread of the quantum packets. Returning only their centers could leave a record of the memory level in their widths, spoiling interference. The phase slider changes a separate calibration error. It does not vary the initial material anisotropy tested in the paper.</p>
+<p>The internal surface describes relations between controls. UHL stands for Universal Hyperbolic Law. This calculation does not measure the curvature of physical space. The three limiting labels apply to these specified model alternatives and this measurement basis.</p>
+</details>
+<footer><a href="README.md">Exhibit guide</a><a href="../README.md">Experiment and assumptions</a><a href="../Return.md">Return calculation</a></footer>
+</main>
+<script>
+'use strict';
+const c=.46179257768758751,t=.00000032397412,a=1/32,weights=[a+t,-t,-a],exaggerate=18000;
+const levels=['−1','0','+1'],tones=['#74e3e3','#ffbb85','#c0abff'],labels=['Hyperbolic','Flat','Spherical'];
+const root=Math.sqrt((5+8*c)**2-144*c),events=[0,(5+8*c-root)/18,c,(5+8*c+root)/18,1];
+const tau=2*Math.PI;
+function trace(s,i){
+ const z=(s*(1-s))**4*(s-c);
+ return [0,1,2].map(j=>z*weights[(j+i)%3]);
+}
+function limit(K,degrees){
+ const d=degrees*Math.PI/180;
+ const phases=[-1,0,1].map(j=>j*(tau*K/3+d));
+ const P=[-1,0,1].map(k=>((1+2*Math.cos(tau*(K-k)/3+d))/3)**2);
+ return {phases,P};
+}
+function cost(n){return 15955893.48345*16**n}
+function corrected(n){return 13310441242.1*16**n}
+const $=name=>document.getElementById(name);
+const group=id=>[...$(id).querySelectorAll('button')];
+const signed=(x,n)=>Math.abs(x)<.5*10**(-n)?(0).toFixed(n):(x>0?'+':'−')+Math.abs(x).toFixed(n);
+const fixedPoint=p=>p.map(x=>x.toFixed(2)).join(',');
+const deg=x=>((Math.round(x*360/tau)%360+540)%360)-180;
+function cube(logs,tone){
+ const d=logs.map(x=>Math.exp(x*exaggerate));
+ // Orthographic projection. Each unscaled half-axis has projected length 30.
+ const screen=(x,y,z)=>[26*(x-y),15*(x+y)-30*z];
+ const pt=(p,b=d)=>fixedPoint(screen(...p.map((v,i)=>v*b[i])));
+ const offset=(m,r,s)=>{
+  const p=[0,0,0];p[m]=1;p[(m+1)%3]=r;p[(m+2)%3]=s;return p;
+ };
+ let out='';
+ for(let i=0;i<3;i++){
+  const p=(r,s)=>pt(offset(i,r,s));
+  out+='<polygon points="'+[p(-1,-1),p(1,-1),p(1,1),p(-1,1)].join(' ')+'" fill="'+tone+'" fill-opacity="'+[.18,.07,.28][i]+'" stroke="'+tone+'" stroke-width="1.25" stroke-linejoin="round"/>';
+  for(let n=1;n<6;n++){
+   const w=n/3-1;
+   out+='<path d="M'+p(w,-1)+'L'+p(w,1)+'M'+p(-1,w)+'L'+p(1,w)+'" fill="none" stroke="'+tone+'" stroke-opacity=".40" stroke-width=".7"/>';
+  }
+ }
+ // Outline of the unstrained cell.
+ const plain=[[1,-1,1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,1,1],[-1,-1,1]];
+ out+='<path d="M'+plain.map(v=>pt(v,[1,1,1])).join('L')+'Z" fill="none" stroke="#e8f4f4" stroke-dasharray="3 3" stroke-width=".9" opacity=".58"/>';
+ for(let i=0;i<3;i++){
+  const p=screen(...offset(i,-1,-1).map((u,j)=>u*d[j]));
+  const x=p[0]+[10,-10,0][i],y=p[1]+[5,5,-6][i];
+  out+='<text text-anchor="middle" x="'+x.toFixed(2)+'" y="'+y.toFixed(2)+'">'+'xyz'[i]+'</text>';
+ }
+ return out;
+}
+const plotx=s=>8+614*s,ploty=x=>68-3.72e6*x;
+let curves='';
+for(const v of [-15,-10,-5,0,5,10,15]){
+ const y=ploty(v/1e6);
+ curves+='<path d="M8 '+y+'H622" stroke="'+(v?'#365462':'#718995')+'" stroke-width="1"/>';
+ if(Math.abs(v)===15)curves+='<text x="9" y="'+(v>0?y+2:y+3)+'">'+signed(v,0)+'</text>';
+}
+for(let i=0;i<3;i++){
+ let path='';
+ for(let j=0;j<=300;j++)path+=(j?'L':'M')+fixedPoint([plotx(j/300),ploty(trace(j/300,i)[0])]);
+ curves+='<path d="'+path+'" fill="none" stroke="'+tones[i]+'" stroke-width="2.5"/>';
+}
+function label(i){return '<span class="mono" style="color:'+tones[i]+'"><i class="pin"></i>j = '+levels[i]+'</span>'}
+function showPath(s){
+ const x=plotx(s);
+ $('vo').textContent=(s+1).toFixed(4);
+ $('volume').value=Math.round(10000*s);
+ $('vcaption').textContent='Current V = '+(1+s).toFixed(4);
+ let marks='<path d="M'+x+' 3V133" stroke="white" stroke-dasharray="4 3" opacity=".75"/>';
+ let cards='';
+ for(let i=0;i<3;i++){
+  const l=trace(s,i),value=l[0]*1e6;
+  const display=signed(value,i===1?5:3);
+  cards+='<div class="cube">'+label(i)+'<svg viewBox="-90 -88 180 176" role="img" aria-label="Log stretches x, y and z in millionths '+l.map(v=>signed(v*1e6,5)).join(', ')+'">'+cube(l,tones[i])+'</svg><span class="read">x '+display+'</span></div>';
+  marks+='<circle cx="'+x+'" cy="'+ploty(l[0])+'" r="5.3" fill="'+tones[i]+'" stroke="#0a1a26" stroke-width="1.8"/>';
+ }
+ $('charts').innerHTML=cards;
+ $('curves').innerHTML=curves+marks;
+ group('seek').forEach((btn,i)=>btn.setAttribute('aria-pressed',Math.abs(s-events[i])<1e-8));
+ $('stageNote').textContent=s===1?'At return, all three shapes and their velocities agree. The relative phases can still differ.':s===0?'At release, all three shapes coincide. Each begins at rest.':s===c?'The shapes coincide here, but they are still moving. Follow them to V = 2.':'Dashed edges mark the original proportions. The three boxes differ only by a cyclic exchange of axes.';
+}
+function dial(phi,i){
+ const color=tones[i],p=r=>fixedPoint([r*Math.cos(phi),-r*Math.sin(phi)]);
+ let marks='';
+ for(let n=0;n<12;n++){
+  const a=n*tau/12;
+  marks+='<circle cx="'+(34*Math.cos(a))+'" cy="'+(-34*Math.sin(a))+'" r="'+(n%4?.95:2.5)+'" fill="'+(n%4?'#7497a7':color)+'"/>';
+ }
+ return '<svg viewBox="-41 -41 82 82" aria-hidden="true"><circle r="38" fill="#081b28" stroke="#355569"/>'+marks+'<path d="M0 0 H30" stroke="#55727e" stroke-dasharray="3 3"/><path d="M0 0L'+p(28)+'" stroke="'+color+'" stroke-width="2.7"/><circle cx="'+28*Math.cos(phi)+'" cy="'+(-28*Math.sin(phi))+'" r="4" fill="'+color+'"/><circle r="3.3" fill="#f3f7ef"/></svg>';
+}
+let K=-1;
+function renderLimit(){
+ const degrees=+$('delta').value,mode=limit(K,degrees);
+ group('model').forEach((el,i)=>el.setAttribute('aria-pressed',i===K+1));
+ group('bias').forEach((el,i)=>el.setAttribute('aria-pressed',degrees===(i-1)*120));
+ $('do').textContent=signed(degrees,0)+'°';
+ $('phases').innerHTML=mode.phases.map((p,i)=>'<div class="phase">'+label(i)+dial(p,i)+'<span class="deg">'+signed(deg(p),0)+'°</span></div>').join('');
+ $('probabilities').innerHTML=mode.P.map((p,i)=>'<div class="meter"><span>'+labels[i]+'</span><div class="track"><i style="width:'+100*p+'%;background:'+(i===K+1?'#87e5d9':'#ffb77e')+'"></i></div><b class="score">'+(100*p).toFixed(2)+'%</b></div>').join('');
+ const peak=Math.max(...mode.P),winner=mode.P.indexOf(peak),tie=mode.P.filter(p=>peak-p<1e-12).length>1;
+ $('case').className='note late'+(tie||winner!==K+1?' bad':'');
+ $('heading').textContent=tie?'Two labels tie':labels[winner]+(winner===K+1?' leads':' leads in error');
+ $('reason').textContent=K===0&&degrees===-120?'Exactly the same limiting state as a calibrated hyperbolic trial. The actual surface is flat.':tie?'Two labels are equally probable. One report cannot resolve this ambiguity.':Math.abs(degrees)===120?'A 120° offset permutes the labels with certainty in this limit.':degrees===0?'The three calibrated alternatives give distinct outcomes in this limit.':'This offset changes the chances without changing the actual surface.';
+}
+function showCost(){
+ const n=+$('size').value,v=cost(n),pow=Math.floor(Math.log10(v));
+ $('eo').textContent=n===0?'1':'1/'+(2**n).toLocaleString('en-US');
+ $('ratio').innerHTML='≈ '+(v/10**pow).toFixed(5)+' × 10<sup>'+pow+'</sup>';
+ const second=corrected(+$('size').value),exponent=Math.floor(Math.log10(second));
+ $('revised').innerHTML='≈ '+(second/10**exponent).toFixed(5)+' × 10<sup>'+exponent+'</sup>';
+}
+let handle=null,current=events[3];
+function stop(){if(handle!==null)cancelAnimationFrame(handle);handle=null;$('play').textContent='Play';$('play').setAttribute('aria-pressed','false')}
+function seek(s){stop();current=s;showPath(s)}
+function replay(){
+ if(handle!==null){stop();return}
+ const initial=current===1?0:current;
+ let stamp;
+ function advance(time){
+  if(stamp===undefined)stamp=time;
+  current=Math.min(1,initial+(time-stamp)/10000);
+  showPath(current);
+  if(current===1)stop();else handle=requestAnimationFrame(advance);
+ }
+ $('play').textContent='Pause';$('play').setAttribute('aria-pressed','true');
+ handle=requestAnimationFrame(advance);
+}
+group('seek').forEach((el,i)=>el.onclick=()=>seek(events[i]));
+group('model').forEach((el,i)=>el.onclick=()=>{K=i-1;renderLimit()});
+group('bias').forEach((el,i)=>el.onclick=()=>{$('delta').value=120*(i-1);renderLimit()});
+$('delta').oninput=renderLimit;
+$('size').oninput=showCost;
+$('volume').oninput=()=>seek(+$('volume').value/10000);
+$('play').onclick=replay;
+$('fool').onclick=()=>{K=0;$('delta').value=-120;renderLimit()};
+let dragging=false;
+function move(ev){if(dragging){const rect=$('curves').getBoundingClientRect();seek(Math.max(0,Math.min(1,((ev.clientX-rect.left)*630/rect.width-8)/614)))}}
+$('curves').onpointerdown=e=>{dragging=true;$('curves').setPointerCapture(e.pointerId);move(e)};
+$('curves').onpointermove=move;
+$('curves').onpointercancel=$('curves').onlostpointercapture=()=>dragging=false;
+function reset(){K=-1;$('delta').value=0;$('size').value=4;seek(events[3]);renderLimit();showCost()}
+$('reset').onclick=reset;
+reset();
+</script></body></html>

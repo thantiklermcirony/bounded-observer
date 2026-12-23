@@ -1,4 +1,4 @@
-"""Public navigation and working copies of the 22 December interactive studies."""
+"""Public navigation and working copies of the dated interactive studies."""
 from html import escape as esc
 from pathlib import Path
 import json,posixpath,re
@@ -15,6 +15,125 @@ STUDIES=json.loads((d.ROOT/NEW/'order.json').read_text(encoding='utf8'))
 
 MOTION='papers/motion-2026-12-23/'
 MOTIONS=json.loads((d.ROOT/MOTION/'order.json').read_text(encoding='utf8'))
+
+MEASURE='papers/measure-2026-12-24/'
+MEASURE_ROOT=d.ROOT/MEASURE
+MEASURES=json.loads((MEASURE_ROOT/'order.json').read_text(encoding='utf8'))
+MEASURE_GROUPS=(
+    (72,77,'Clocks inside the experiment'),
+    (66,71,'What a finite observer can reconstruct'),
+    (60,65,'The cost of a signal and the shape of a law'),
+    (54,59,'Recording a result in a changing geometry'),
+    (47,53,'Signals, expansion and gravity'),
+    (41,46,'Which histories can a record distinguish?'),
+)
+
+def measure_files(study):
+    directory=MEASURE_ROOT/study['folder']
+    return sorted((p for p in directory.rglob('*') if p.is_file()
+                   and not any(part.startswith('.') or part=='__pycache__' for part in p.relative_to(directory).parts)),
+                  key=lambda p:p.relative_to(directory).as_posix())
+
+def measure_names(file):
+    """Map Lean declarations to the names and lines of this source, including nested namespaces."""
+    names=[]
+    stack=[]
+    for line_no,line in enumerate(file.read_text(encoding='utf-8-sig').splitlines(),1):
+        opening=re.match(r'^\s*(namespace|(?:noncomputable )?section)\b(?:\s+([\w.]+))?',line)
+        if opening:
+            stack.append(opening[2] if opening[1]=='namespace' else '')
+        elif re.match(r'^\s*end(?:\s|$)',line) and stack:
+            stack.pop()
+        declaration=re.match(r"^\s*(?:(?:noncomputable|private|protected) )*(?:theorem|lemma|def|abbrev|structure) ([\w.']+)",line)
+        if declaration:
+            names.append([line_no,'.'.join([s for s in stack if s]+[declaration[1]])])
+    return names
+
+def measure_listing(items):
+    """Scan the dated inputs, never the generated browser copies."""
+    blocks=[]
+    shortcuts=[]
+    text_index={}
+    by_code={s['code']:s for s in MEASURES}
+    for lo,hi,heading in MEASURE_GROUPS:
+        tag=f'measure-{lo}'
+        label=f'R{lo}–R{hi}'
+        shortcuts.append(f'<a href="#{tag}"><b>{label}</b> {esc(heading)}</a>')
+        blocks.append(f'<h3 id="{tag}"><span>{label}</span> {esc(heading)}</h3>')
+        for number in range(lo,hi+1):
+            code=f'R{number}'
+            study=by_code[code]
+            folder=study['folder']
+            url=d.PAGE_OF+MEASURE+folder+'/'
+            files=measure_files(study)
+            targets=[]
+            for file in files:
+                part=file.relative_to(MEASURE_ROOT).as_posix()
+                ext=file.suffix
+                kind={'.lean':'Lean','.md':'Writing','.html':'Interactive','.pdf':'PDF',
+                      '.py':'Code','.js':'Code','.qasm':'Code'}.get(ext,'Evidence and files')
+                title=file.stem
+                names=[]
+                if ext=='.md':
+                    text=file.read_text(encoding='utf-8-sig')
+                    heading_match=re.search(r'^#\s+(.+)$',text,re.M)
+                    title=heading_match[1] if heading_match else text.splitlines()[0].lstrip('# ')
+                    if part==folder+'/README.md':
+                        title=study['title']
+                        text+=' '+study['summary']
+                    # Only the vocabulary is needed for the all-words search.
+                    text_index[part]=' '.join(sorted(set(re.findall(r'\w+',text.lower().replace('_',' ')))))
+                elif ext=='.lean':
+                    names=measure_names(file)
+                elif ext=='.html':
+                    title=re.search(r'<title>(.*?)</title>',file.read_text(encoding='utf8'),re.S|re.I)[1].strip()
+                    demo_label='Try it' if file.parent.name in (folder,'Demo') else file.parent.name
+                    targets.append(('records/'+part,demo_label))
+                elif ext=='.pdf':
+                    targets.append(('records/'+part,'PDF'))
+                items.append([part,kind,title,names])
+            for name in ('Checks.md','verify.py'):
+                if (MEASURE_ROOT/folder/name).is_file():
+                    targets.append((url+name,'Checks' if name.endswith('.md') else 'Verifier'))
+                    break
+            targets.append((d.FOLDER_OF+MEASURE+folder,'Files'))
+            links=''.join(f'<a href="{esc(u)}">{esc(t)}</a>' for u,t in targets)
+            blocks.append(f'<div class="line22" id="{code}"><strong>{code}</strong><div><a href="{url}README.md">{esc(study["title"])}</a><p class="quiet22">{esc(study["summary"])}</p></div><span>{links}</span></div>')
+    return ('<div class="jump24">'+''.join(shortcuts)+'</div>\n'+'\n'.join(blocks),text_index)
+
+def measure_copies():
+    """Keep browser resources relative to each demonstration. Point research links to GitHub."""
+    assets=set()
+    for study in MEASURES:
+        code=study['code']
+        for file in measure_files(study):
+            if file.suffix!='.html':
+                continue
+            part=file.relative_to(MEASURE_ROOT).as_posix()
+            name='records/'+part
+            directory=posixpath.dirname(part)
+            def rewrite(m):
+                url=m[2]
+                if not url or url.startswith(('#','/')) or re.match(r'^\w+:',url):
+                    return m[0]
+                path=posixpath.normpath(posixpath.join(directory,url))
+                if path.split('#')[0].endswith(('.html','.pdf')):
+                    return m[0]
+                return m[1]+d.PAGE_OF+MEASURE+path+m[3]
+            html=re.sub(r"""(href=["'])([^'"]*)(["'])""",rewrite,file.read_text(encoding='utf8'),flags=re.I)
+            for src in re.findall(r"""<script\b[^>]*\bsrc=["']([^'"]+\.js)["']""",html,re.I):
+                assets.add(posixpath.normpath(posixpath.join(directory,src)))
+            if not re.search(r"""<meta\b[^>]*name=["']description["']""",html,re.I):
+                desc='<meta name="description" content="'+esc(study['summary'])+'">'
+                html=html.replace('</head>',desc+'</head>',1)
+            back=posixpath.relpath('records.html',posixpath.dirname(name))+'#'+code
+            nav=('<div style="font:500 14px/1.5 system-ui;padding:9px 4%;background:#123f38;color:white">'
+                 f'<a style="color:white;text-decoration:underline" href="{back}">← {code} · All studies</a>'
+                 f' &nbsp; / &nbsp; <a style="color:white;text-decoration:underline" href="{d.PAGE_OF+MEASURE+part}">Source</a></div>')
+            html=re.sub(r'(<body\b[^>]*>)',lambda m:m[0]+nav,html,count=1,flags=re.I)
+            yield name,d.put(html,name).rstrip()+'\n'
+    for path in sorted(assets):
+        yield 'records/'+path,(MEASURE_ROOT/path).read_text(encoding='utf8')
 
 def new_studies(studies=STUDIES,root=NEW):
     rows=[]
@@ -36,6 +155,7 @@ def load():
 
 def portal(shell):
     data=load()
+    measure_rows,measure_text=measure_listing(data["items"])
     for prefix,folder in [('Witness','witness-2026-12-22'),('Window','window-2026-12-22')]+[(n,'memory-2026-12-23/'+n) for n in ('Inside-Protocol','Inside-Pace','Inside-Store','Memory-Timers','Inside-Delay','Inside-Phase','Inside-Absorption')]+[(s['folder'],'renewal-2026-12-23/'+s['folder']) for s in STUDIES]+[(s['folder'],'motion-2026-12-23/'+s['folder']) for s in MOTIONS]:
         fresh=d.ROOT/'papers'/folder
         for file in sorted(fresh.iterdir(),key=lambda p:p.name):
@@ -79,20 +199,44 @@ def portal(shell):
 #collection .find22+div a{display:block;padding:.45rem 0}
 #collection .quiet22{color:#42695f;font-size:.95rem;line-height:1.6}
 #collection section{scroll-margin-top:2rem}
+#collection #measure h3{margin:2.4rem 0 .8rem}
+#collection #measure h3 span{display:block;font:600 .88rem/1.65 monospace;color:#176753;letter-spacing:.02em}
+#collection .jump24{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1rem 1.5rem;margin:1.6rem 0}
+#collection .jump24 a{display:block;line-height:1.5;color:#143f38;font-size:1rem}
+#collection .jump24 b{display:block;font:600 .85rem/1.6 monospace;color:#176753}
+#collection #measure .line22 span{justify-content:flex-end;max-width:15rem}
+#collection #measure .line22 div>a{font-size:1.08rem;font-weight:600}
+#collection #measure .line22 p{margin:.3rem 0 0}
+#collection .line22:target{background:#e6f2e9;box-shadow:0 0 0 .44rem #e6f2e9}
+@media(max-width:735px){#collection #measure .line22 span{max-width:none;justify-content:flex-start}}
 @media(max-width:735px){#collection .featured22,#collection .find22{grid-template-columns:1fr;gap:.8rem}#collection .line22{grid-template-columns:2.8rem 1fr;gap:.4rem}#collection .line22 span{grid-column:2}}
 </style>
-<div id="collection"><div class="opener"><p class="over">Daniel John Murray &nbsp; / &nbsp; Research in progress &nbsp; / &nbsp; 23 December 2026</p>
+<div id="collection"><div class="opener"><p class="over">Daniel John Murray &nbsp; / &nbsp; Research in progress &nbsp; / &nbsp; 24 December 2026</p>
 <h1>What can a record reveal?</h1>
 <p class="lead22">A clock has to be made of something. So does the memory that counts its turns. Can the same mathematical law describe what is measured, the device that measures it and the information that survives?</p></div>
-<div class="rail22"><a href="#motion">R37–R40 · Shared motion</a><a href="#renewal">R23–R36 · What must a reader give back?</a><a href="#hand">R21–R22 · Can we trust the clock?</a><a href="#contact">R19–R20 · What survives mixing?</a><a href="#memory">R16–R18 · The memory test</a><a href="#R">R01–R13</a><a href="#witness">R14 · One bit</a><a href="#window">R15 · One third</a><a href="#C">52 chapters</a><a href="#S">Companions</a><a href="#find">Search proofs and files</a><a href="papers.html">Earlier editions</a></div>
+<div class="rail22"><a href="#measure">R41–R77 · The observer inside the experiment</a><a href="#motion">R37–R40 · Shared motion</a><a href="#renewal">R23–R36 · What must a reader give back?</a><a href="#hand">R21–R22 · Can we trust the clock?</a><a href="#contact">R19–R20 · What survives mixing?</a><a href="#memory">R16–R18 · The memory test</a><a href="#R">R01–R13</a><a href="#witness">R14 · One bit</a><a href="#window">R15 · One third</a><a href="#C">52 chapters</a><a href="#S">Companions</a><a href="#find">Search proofs and files</a><a href="papers.html">Earlier editions</a></div>
+<section id="measure">
+<div class="featured22"><div>
+<p><strong>R77 · Two clocks, one signal</strong></p>
+<h2>Can a stronger probe hide a weaker response?</h2>
+<p>Double the strength of a probe and halve the clock’s response per unit of strength. In one model, every reading agrees when two internal levels shift apart. Move them together and the clocks give different answers.</p>
+<div class="rail22"><a href="records/R77/Demo/index.html">Compare the clocks</a><a href="@MEASURE@R77/Port/README.md">How the test works</a><a href="@MEASURE@R77/Inverse/README.md">The inverse problem</a></div></div>
+<div class="bars22"><b>One detector, same setting</b><p>Clock A · 10.00%</p><i style="width:37.78%"></i><p>Clock B · 26.47%</p><i style="background:#ffb780"></i>
+<small>Predicted probabilities for the +X preparation with a common shift. The values assume the balanced interaction and a calibrated reference. No laboratory data.</small></div></div>
+<section id="find"><h2>Find a proof or a paper</h2><p class="quiet22">Search by question, file, definition or theorem name. For R41–R77 you can also search the words in the papers. The checks for each study specify what has been verified. For all indexed libraries use the <a href="proofs.html">combined Lean directory</a>.</p>
+<div class="find22"><input type="search" id="lookup22" aria-label="Search research files" placeholder="Try Boundary.readGain, R77, local gravity or clock"><select id="kind22" aria-label="Source type"><option value="">All files</option>'''
+    for typ in ['Writing','Lean','Interactive','PDF','Code','Evidence and files']:
+        body+=f'<option value="{typ}">{typ} ({sum(x[1]==typ for x in data["items"])})</option>'
+    body+='</select></div><div id="matches22" aria-live="polite"></div></section>'
+    body+='''<h2>From hidden histories to moving clocks</h2>
+<p class="lead22">R41–R77 · Ongoing research. Each title opens the study, including its assumptions. The demonstrations show model predictions. The proof index separates checked statements from the conclusions that still need a physical test.</p>
+<div class="rail22"><a href="@MEASURE@README.md">Reading guide</a><a href="@MEASUREPROOF@">Lean proof index</a><a href="@MEASURE@CHECKS.md">Checks and limits</a><a href="#R77">Latest study</a></div>
+@MEASUREROWS@
+</section>
 <section id="motion" style="scroll-margin-top:4rem">
-<div class="featured22"><div><h2>Can two local clocks share one law?</h2>
-<p>Three qubits form two overlapping pairs. A referee secretly picks a pair. Two devices can finish perfectly yet differ at halfway by one pass in eight. The difference depends on which interactions we allow.</p>
-<div class="rail22"><a href="records/Inside-SharedMotion/index.html">Move the inspection time</a><a href="records/Inside-SharedMotion/Shared-motion.pdf">Read R40</a><a href="@MOTION@README.md">Replay four studies</a></div></div>
-<div class="bars22"><b>Best halfway score at three-to-one odds</b><p>25/32 with all three sites</p><p>21/32 with pairwise terms</p><small>One fixed closed Hamiltonian and a perfect final operation. A fast pairwise model defeats the inference from an approximate finish alone.</small></div></div>
 <h2>From a working reader to shared motion</h2>
 <p class="lead22">R37–R40 · Follow what a reader can hide, which motion a record can select and what happens when two clocks share a part.</p>
-<div class="rail22"><a href="@MOTIONPROOF@">89 new Lean statements</a><a href="@MOTION@Inside-SharedMotion/Checks.md">Proof coverage</a></div>
+<div class="rail22"><a href="@MOTION@README.md">Replay four studies</a><a href="@MOTIONPROOF@">89 new Lean statements</a><a href="@MOTION@Inside-SharedMotion/Checks.md">Proof coverage</a></div>
 @MOTIONROWS@
 </section>
 <section id="renewal" style="scroll-margin-top:4rem">
@@ -178,11 +322,7 @@ def portal(shell):
 <div class="rail22"><a href="@MEM@Inside-Delay/Source.md">Where the probabilities come from</a><a href="@MEM@Inside-Delay/Law.md">Identifying the interaction</a><a href="@MEM@Inside-Delay/Trial.md">Two new tests of R15</a></div>
 <p class="quiet22">R19 compares two specified models. R20 derives the earlier reference in a particular interaction with a matched initial mean. Its finite-group bound assumes random contact, dephasing and time to mix. The results are calculations awaiting physical tests.</p>
 </section>
-<section id="find"><h2>Find a proof or a paper</h2><p class="quiet22">Search this edition by question, file, definition or theorem name. A source match locates an argument. The checks for each study specify what has been verified. For all indexed libraries use the <a href="proofs.html">combined Lean directory</a>.</p>
-<div class="find22"><input type="search" id="lookup22" aria-label="Search research files" placeholder="Try PairGap, local gravity, memory or clock"><select id="kind22" aria-label="Source type"><option value="">All files</option>'''
-    for typ in ['Writing','Lean','Interactive','PDF','Code','Evidence and files']:
-        body+=f'<option value="{typ}">{typ} ({sum(x[1]==typ for x in data["items"])})</option>'
-    body+='</select></div><div id="matches22" aria-live="polite"></div></section>'
+'''
     for key,(title,note) in group.items():
         body+=f'<section id="{key}"><h2>{title}</h2><p class="quiet22">{note}</p>'
         for r in data['sections']:
@@ -196,21 +336,26 @@ def portal(shell):
             body+=f'<div class="line22" id="{r["code"]}"><strong>{r["code"]}</strong><a href="{READ+k}README.md">{esc(r["title"])}</a><span>{links}</span></div>'
         body+='</section>'
     body+='''<div class="rail22"><a href="@INTERNAL@">Triangle and clock supplement</a><a href="@ROOT@ORDER.md">Printable reading order</a><a href="#find">Back to search</a></div></div>
+<script type="application/json" id="terms24">'''+json.dumps(measure_text,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')+'''</script>
 <script type="application/json" id="inventory22">'''+json.dumps(data['items'],ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')+'''</script>
 <script>
 (()=>{
  const el=id=>document.getElementById(id),data=JSON.parse(el('inventory22').textContent);
- const clean=x=>x.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+ const terms=JSON.parse(el('terms24').textContent);
+ const clean=x=>x.toLowerCase().replace(/[^\\p{L}\\p{N}]+/gu,' ').trim();
  const rows=data.map(([p,k,t,n])=>[p,k,t,n,clean(p+' '+t+' '+(n||[]).map(r=>r[1]).join(' '))]);
  const input=el('lookup22'),type=el('kind22'),out=el('matches22');
  function search(){
    out.replaceChildren();const q=clean(input.value),kind=type.value;
    if(!q&&!kind)return;
-   const found=rows.filter(([p,k,t,n,s])=>(!kind||k===kind)&&q.split(' ').every(w=>s.includes(w)));
+   const words=q.split(' ');
+   const found=rows.filter(([p,k,t,n,s])=>(!kind||k===kind)&&words.every(w=>s.includes(w)||(terms[p]||'').includes(w)));
    if(q){
-     const rank=([p,k,t,n])=>(n||[]).some(r=>clean(r[1])===q)?0:
-       (clean(t)===q||clean(p.split('/').at(-1))===q?1:2);
-     found.sort((a,b)=>rank(a)-rank(b));
+     const rank=([p,k,t,n,s])=>(n||[]).some(r=>clean(r[1])===q||clean(r[1].split('.').at(-1))===q)?0:
+       clean(p)===q+' readme md'||clean(t)===q||clean(p.split('/').at(-1))===q?1:
+       s.includes(q)?2:words.every(w=>s.includes(w))?3:4;
+     const ranks=new Map(found.map(row=>[row,rank(row)]));
+     found.sort((a,b)=>ranks.get(a)-ranks.get(b));
    }
    const h=document.createElement('strong');h.textContent=found.length+' matching files'+(found.length>60?' · First 60 shown. Add a term to narrow the list.':'');out.append(h);
    for(const [p,k,t,n] of found.slice(0,60)){
@@ -220,19 +365,23 @@ def portal(shell):
     const next=['Inside-Protocol/','Inside-Pace/','Inside-Store/','Memory-Timers/','Inside-Delay/','Inside-Phase/','Inside-Absorption/'].some(folder=>p.startsWith(folder));
     const motion=@MOTIONFOLDERS@.includes(p.split('/')[0]);
     const renewal=@FOLDERS@.includes(p.split('/')[0]);
-    a.href=motion?(['Interactive','PDF'].includes(k)?'records/'+p:'@MOTION@'+p+(hit?'#L'+hit[0]:'')):renewal?(['Interactive','PDF'].includes(k)?'records/'+p:'@NEW@'+p+(hit?'#L'+hit[0]:'')):next?(['Interactive','PDF'].includes(k)?'records/'+p:'@MEM@'+p+(hit?'#L'+hit[0]:'')):p.startsWith('Window/')?(['Interactive','PDF'].includes(k)?'records/'+p:'@WIN@'+p.slice(7)+(hit?'#L'+hit[0]:'')):p.startsWith('Witness/')?'@WIT@'+p.slice(8)+(hit?'#L'+hit[0]:''):(['Interactive','PDF'].includes(k)?'records/':k==='Writing'?'@READ@':'@SRC@')+p+(hit?'#L'+hit[0]:'');
+    if(@MEASUREFOLDERS@.includes(p.split('/')[0])){
+      a.href=['Interactive','PDF'].includes(k)?'records/'+p:'@MEASURE@'+p+(hit?'#L'+hit[0]:'');
+    }else a.href=motion?(['Interactive','PDF'].includes(k)?'records/'+p:'@MOTION@'+p+(hit?'#L'+hit[0]:'')):renewal?(['Interactive','PDF'].includes(k)?'records/'+p:'@NEW@'+p+(hit?'#L'+hit[0]:'')):next?(['Interactive','PDF'].includes(k)?'records/'+p:'@MEM@'+p+(hit?'#L'+hit[0]:'')):p.startsWith('Window/')?(['Interactive','PDF'].includes(k)?'records/'+p:'@WIN@'+p.slice(7)+(hit?'#L'+hit[0]:'')):p.startsWith('Witness/')?'@WIT@'+p.slice(8)+(hit?'#L'+hit[0]:''):(['Interactive','PDF'].includes(k)?'records/':k==='Writing'?'@READ@':'@SRC@')+p+(hit?'#L'+hit[0]:'');
     a.textContent=p+(hit?' · '+hit[1]+' · line '+hit[0]:k==='Writing'?' · '+t:'');out.append(a)
    }
  }
  input.oninput=search;type.onchange=search;search()
 })()
 </script>'''
+    body=body.replace('@MEASUREROWS@',measure_rows).replace('@MEASURE@',d.PAGE_OF+MEASURE).replace('@MEASUREPROOF@',d.PAGE_OF+'proofs/measure.md').replace('@MEASUREFOLDERS@',json.dumps([r['folder'] for r in MEASURES]))
     body=body.replace('@MOTIONROWS@',new_studies(MOTIONS,MOTION)).replace('@MOTION@',d.PAGE_OF+MOTION).replace('@MOTIONPROOF@',d.PAGE_OF+'proofs/motion.md').replace('@MOTIONFOLDERS@',json.dumps([r['folder'] for r in MOTIONS]))
     body=body.replace('@STUDIES@',new_studies()).replace('@NEW@',d.PAGE_OF+NEW).replace('@INDEX@',d.PAGE_OF+'proofs/renewal.md').replace('@FOLDERS@',json.dumps([r['folder'] for r in STUDIES]))
     body=body.replace('@MEM@',d.PAGE_OF+'papers/memory-2026-12-23/').replace('@WIN@',d.PAGE_OF+'papers/window-2026-12-22/').replace('@WIT@',d.PAGE_OF+'papers/witness-2026-12-22/').replace('@SRC@',SOURCE).replace('@READ@',READ).replace('@ROOT@',d.PAGE_OF+F).replace('@INTERNAL@',d.PAGE_OF+'papers/internal-record-2026-12-21/README.md')
     return shell('records','What can a record reveal?', 'Search the Bounded Observer working papers, Lean proofs, calculations and interactive studies on quantum clocks, gravity, cosmology and memory.',body)
 
 def copies():
+    yield from measure_copies()
     for p in sorted(C.rglob('*.html')):
         part=p.relative_to(C).as_posix()
         name='records/'+part

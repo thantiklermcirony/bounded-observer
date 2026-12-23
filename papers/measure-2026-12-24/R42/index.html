@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What a fresh experiment cannot tell you · R42</title>
+<style>
+*{box-sizing:border-box}body{background:#faf9f4;color:#142f43;font:16px/1.55 system-ui,sans-serif;margin:auto;max-width:1030px;padding:24px clamp(16px,4vw,52px) 44px}nav,.line,.buttons,.keys{display:flex;gap:10px 18px;align-items:center;justify-content:space-between;flex-wrap:wrap}nav{padding-bottom:14px;margin-bottom:30px;border-bottom:1px solid #bdcec8;font-size:.9rem}.keys,.buttons{justify-content:flex-start}.kicker{font-size:.76rem;font-weight:750;letter-spacing:.12em;color:#006b61}a{color:#00665a;text-underline-offset:3px}h1,h2{font:normal clamp(2.3rem,5vw,3.4rem)/1.09 Georgia,serif;margin:14px 0}h2{font-size:clamp(1.7rem,3.4vw,2.25rem)}p{max-width:760px}header p{font-size:1.12rem}.card{background:white;border:1px solid #c8d8d4;border-radius:14px;padding:clamp(16px,3vw,27px);margin:22px 0}.twocol{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}.fact{background:#e7f3ef;border-radius:9px;padding:14px}.values{display:flex;gap:24px;flex-wrap:wrap;margin:16px 0 6px}.num{display:block;font:2rem Georgia,serif;font-variant-numeric:tabular-nums}output{font-weight:bold;font-variant-numeric:tabular-nums}button{font:inherit;font-size:.92rem;line-height:1.25;background:#fff;padding:9px 13px;border-radius:8px;border:1px solid #126a63;color:#075b54;cursor:pointer}button[aria-pressed=true],button:hover{background:#075b54;color:white}input{display:block;width:100%;margin:18px 0;accent-color:#00665a}input:focus-visible,button:focus-visible{outline:3px solid #ab4b23;outline-offset:4px}.rust{color:#a64416}.teal{color:#006b61}.note,footer,.keys{font-size:.91rem;color:#3b5664}.dots{height:10px;background:#e6eeeb;border-radius:6px;margin:6px 0 14px;overflow:hidden}.dots i{display:block;height:100%;background:#006b61}.dots .other{background:#aa431a}svg{width:100%;height:auto;display:block}.row{margin-bottom:6px}.edge{height:4px;background:#aa431a;flex:1}.edge.off{background:#c5d1d2;background:repeating-linear-gradient(90deg,#c5d1d2 0 4px,transparent 4px 8px)}.chain{display:flex;align-items:center;margin:22px 0}.dot{border-radius:50%;width:30px;height:30px;display:grid;place-items:center;background:#153f42;color:#fff;font-size:.8rem}#chainstatus{min-height:4em}.small{font-size:.85rem}footer{border-top:1px solid #bdcec8;padding-top:18px}
+@media(max-width:740px){.twocol{grid-template-columns:1fr;gap:5px}.buttons{gap:7px}.values{gap:12px}.num{font-size:1.65rem}nav{margin-bottom:18px}.card{margin:16px 0}header p{font-size:1rem}button{font-size:.88rem}.keys{gap:6px 13px}.card .line{gap:5px}}
+.swatch{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px}
+#chart{max-height:334px}.card h3{font-size:1.05rem;font-weight:550} .thin{font-variant-numeric:tabular-nums}
+.output-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.read{padding:10px 14px;background:#f9f6ef;border-radius:10px;font-size:.94rem}
+.read output{display:block;font-size:1.55rem;line-height:1.32;font-weight:560;margin-top:5px}
+#judge{min-height:5em}
+
+.bar{margin-top:12px;padding-bottom:6px}.bar .line{font-weight:600}.bar .dots{height:12px}.bar i{transition:width 80ms}#head{margin:.7em 0;font-size:1.25rem}.big{font-size:1.35rem}.card label{font-weight:600}#limit{min-height:3.4em} .values span{flex:1 1 130px}input{min-height:25px}
+
+.values .num{font-size:2.3rem}.values{display:grid;grid-template-columns:1fr 1fr 1fr;background:#f4f7f4;border-radius:9px;padding:15px;gap:15px}.card h2{margin:0 0 .45em}
+#callout{min-height:5.2em}.rail{display:flex;align-items:center;gap:6px;font-size:1rem;font-weight:600;padding:10px 0}.rail b{padding:7px 11px;border-radius:7px;background:#e6f2ec;color:#016b60}.rail em{font-style:normal;color:#a64416}.rail i{flex:1;border-top:2px solid #bdcec8}
+@media(max-width:560px){.values .num{font-size:1.38rem}.values{font-size:.82rem;gap:7px;padding:10px}.rail{font-size:.78rem}.rail b{padding:6px}.rail span{max-width:50px}.read output{font-size:1.3rem}}
+</style></head>
+<body><nav><b class="kicker">BOUNDED OBSERVER &nbsp; / &nbsp; R42</b><div><a href="Shared-law.pdf">Read the proof</a> &nbsp; <a href="Checks.md">Check the model</a></div></nav>
+<header><div class="kicker">TWO SEALED DEVICES &nbsp; / &nbsp; ONE EXTRA OPERATION</div>
+<h1>What a fresh experiment cannot tell you</h1>
+<p>Take any input and wait any length of time. If you start afresh each time, the two devices give exactly the same statistics. Give the same device a second task before it resets and you can tell them apart.</p></header>
+<section class="card"><h2>Keep the memory or replace it</h2>
+<div class="buttons" role="group" aria-label="Operation between waits"><button id="keep" aria-pressed="true">Flip and keep</button><button id="reset" aria-pressed="false">Flip and reset</button><button id="alone" aria-pressed="false">No pulse</button></div>
+<div class="rail"><b>Start +</b><i></i><span id="first">Wait ½</span><i></i><em id="middle">Flip</em><i></i><span id="last">Wait ½</span><i></i><b>Test −</b></div>
+<p class="note">The signs + and − denote two opposite superpositions of the same pair of words. The flip exchanges the words. Resetting replaces the hidden memory only.</p>
+<div class="line"><label for="time">Total wait in runs</label><output id="t" for="time"></output></div>
+<input id="time" type="range" min="0" max="100" value="100" aria-describedby="info">
+<div class="buttons"><button data-t="25">Quarter</button><button data-t="50">Half</button><button data-t="100">Full run</button></div>
+<div class="values" aria-live="polite">
+<div>Separate<br><strong class="num teal" id="C"></strong></div><div>Shared<br><strong class="num rust" id="Q"></strong></div><div>Difference<br><strong class="num" id="delta"></strong></div></div>
+<p id="info" class="note">Probability of the minus result. Two equal waits. The difference is the absolute gap in probabilities.</p>
+<svg id="chart" viewBox="0 0 650 245" role="img" aria-label="Probability of minus against total waiting time"></svg>
+<p id="callout" class="fact"></p>
+</section>
+<section class="card"><h2>Can an extra reference beat the flip?</h2>
+<p>Choose the split between the two waits. Allow any preparation, extra reference or intermediate measurement. With equal odds and exactly two fixed waits, the phase-corrected flip reaches the best possible chance of identifying the device.</p>
+<div class="line"><label for="split">Share of time before the pulse</label><output id="frac" for="split"></output></div>
+<input type="range" id="split" min="0" max="100" value="50"><div class="buttons"><button id="equal">Split equally</button></div>
+<div class="output-pair"><div class="read">Chosen split<output id="guess"></output></div><div class="read">Optimal equal split<output id="best"></output></div></div>
+<p class="note">This panel always keeps the memory and removes the known data phases. Success = (1 + sin²(πa) sin²(πb)) / 2 for waits a and b. The upper panel shows an outcome probability. This panel scores a decision.</p></section>
+<section class="card"><h2>Which observations determine every fresh result?</h2>
+<div class="buttons" role="group" aria-label="Assumptions"><button data-row="0" aria-pressed="true">Known finish</button><button data-row="1" aria-pressed="false">Limited energy</button><button data-row="2" aria-pressed="false">Unlimited energy</button></div>
+<p id="row" class="fact"></p>
+<p class="note">One inspection means full knowledge of the channel at that time. Every case assumes a finite, initially independent, full-rank memory and a fixed generator. Each identifies the specific fresh family in the paper. None identifies which of these two devices you have.</p></section>
+<footer>Daniel John Murray · 23 December 2026 · Working research<br>Calculated probabilities for ideal quantum models. No hardware data. <a href="README.md">Guide</a> · <a href="adaptive.py">Numerical test</a> · <a href="window.txt">Threshold failures</a></footer>
+<script>
+const $=s=>document.getElementById(s), set=(s,t)=>$(s).textContent=t
+const pct=x=>(100*x).toFixed(2)+'%',sin=x=>Math.sin(Math.PI*x), cos=x=>Math.cos(Math.PI*x)
+let mode='keep'
+function pair(u){
+ if(mode==='keep')return [0,sin(u/2)**4]
+ const f=mode==='reset'?(1-cos(u/2)**4)/2:(1-cos(u)**3)/2
+ return [f,f]
+}
+function render(){
+ const t=$('time').value/100, r=$('split').value/100,[a,b]=pair(t)
+ set('C',pct(a));set('Q',pct(b));set('delta',pct(Math.abs(b-a)));set('t',t.toFixed(2));set('frac',Math.round(100*r)+'%')
+ set('first','Wait '+(t/2).toFixed(3));set('last','Wait '+(t/2).toFixed(3));set('middle',{alone:'Continue',keep:'Flip',reset:'Flip + reset'}[mode])
+ set('callout',mode==='keep'?'With equal prior odds, guessing shared on a minus result and separate otherwise gives '+pct((1+b-a)/2)+' correct. At a full run, one bit decides the question.':mode==='reset'?'Both devices now give the same probabilities. Replacing the memory removes all information about which device you have.':'Without an intervention this is one fresh run. Even when the minus result is certain, it cannot identify the device.')
+ set('guess',pct((1+(sin(r*t)*sin((1-r)*t))**2)/2));set('best',pct((1+sin(t/2)**4)/2))
+ const X=x=>63+562*x,Y=y=>200-177*y
+ let s=''
+ for(let j=0;j<5;j++){
+  const q=j/4
+  s+='<path stroke="#c6d5cd" d="M63 '+Y(q)+' H625"/><text x="52" y="'+(Y(q)+5)+'" text-anchor="end">'+(q*100)+'%</text><text x="'+X(q)+'" y="224" text-anchor="middle">'+q+'</text>'
+ }
+ s+='<path stroke="#779098" stroke-dasharray="4 4" d="M'+X(t)+' 15 V200"/>'
+ for(let j=0;j<2;j++){
+   const d=Array.from({length:201},(_,k)=>(k?'L':'M')+X(k/200)+' '+Y(pair(k/200)[j])).join(' ')
+   const c=j?'#aa431a':'#006b61'
+   s+='<path stroke="'+c+'" stroke-width="4" fill="none" '+(j&&mode!=='keep'?'stroke-dasharray="8 8"':'')+' d="'+d+'"/><circle fill="'+c+'" cx="'+X(t)+'" cy="'+Y(pair(t)[j])+'" r="'+(j?4:6)+'"/>'
+ }
+ $('chart').innerHTML='<g font-size="15" fill="#3b5664">'+s+'<text x="345" y="244" text-anchor="middle">Total wait in runs</text></g>'
+}
+for(const m of ['keep','reset','alone'])$(m).onclick=()=>{mode=m;for(const s of ['keep','reset','alone'])$(s).setAttribute('aria-pressed',m===s);render()}
+$('time').oninput=$('split').oninput=render
+$('equal').onclick=()=>{$('split').value=50;render()}
+for(const b of document.querySelectorAll('[data-t]'))b.onclick=()=>{$('time').value=b.dataset.t;render()}
+const rows=['Inspect at ¼. With an exact operation on the full device at the finish and spectral width below 2½ turns, this fixes the fresh predictions. At 2½ a different device can pass but disagree by 1 in a channel coefficient at halfway.','Inspect at ¼ and ½. With width below 3 turns, even the finish can be unknown. At 3 turns a different device can match both readings and the full finish while differing by ½ in a coefficient at ⅛.','Inspect at ½, h = √2 / 8 and ½ − 2h. The initial memory density extended by the data identity must commute with the generator. Any two times can be fooled. The three-time conclusion requires exact data.']
+for(const b of document.querySelectorAll('[data-row]'))b.onclick=()=>{document.querySelectorAll('[data-row]').forEach(c=>c.setAttribute('aria-pressed',c===b));set('row',rows[+b.dataset.row])}
+set('row',rows[0]);render()
+</script></body></html>

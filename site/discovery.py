@@ -86,12 +86,14 @@ SHOWS = {
 
 def changed(page):
     """The day of the newest registry entry or release that the page shows, or None."""
+    if re.match(r"^records/R[4-7][0-9]/",page):
+        return "2026-12-24"
     if page.startswith(("records/Inside-Store/","records/Inside-Pace/","records/Inside-Delay/","records/Inside-Absorption/")):
         return "2026-12-23"
     if page.startswith("records/"):
         return "2026-12-22"
     if page in {"index.html","observer.html","proofs.html","claims.html","papers.html","labs.html","history.html","records.html"}:
-        return "2026-12-23"
+        return "2026-12-24"
     if page in {"project.html","echo.html","perspective.html","ida.html","ida-return.html"}:
         return "2026-12-18"
     if page in PAPERS:

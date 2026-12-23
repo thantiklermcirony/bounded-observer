@@ -1,4 +1,6 @@
-# What changed through 23 December 2026
+# What changed through 24 December 2026
+
+[R41–R77](../papers/measure-2026-12-24/README.md) add 37 studies, 41 interactive pages, [1,947 additional named Lean entries](../proofs/measure.md) and four selected claims. The [clock comparison](../papers/measure-2026-12-24/R77/Refinement/README.md) shows how conditioning on completed launches hides a difference between two interventions. The [six-state control](../papers/measure-2026-12-24/R77/Port/README.md) separates two gains that one whole family of measurements cannot distinguish. [Verification and archive scope](../papers/measure-2026-12-24/CHECKS.md).
 
 [R37–R40](../papers/motion-2026-12-23/README.md) add four papers and demonstrations on working readers, privacy, time selection and shared motion. The [89 new formal entries](../proofs/motion.md) include the discrete cost inequalities. The full channel and spectral reductions are written proofs. Hardware testing remains open.
 

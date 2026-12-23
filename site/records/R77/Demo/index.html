@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two clocks, one signal · Bounded Observer R77</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f3ec;color:#15373b;font:16px/1.48 system-ui,sans-serif;margin:0}
+main{margin:auto;max-width:1110px;padding:26px 32px 42px}
+header,.row,.legend{display:flex;gap:12px;align-items:center;justify-content:space-between}
+header,small{font:650 12px/1.35 system-ui,sans-serif;letter-spacing:1.7px;text-transform:uppercase}
+header{border-bottom:1px solid #a0b5b0;padding-bottom:16px;flex-wrap:wrap}
+a{color:#07695e}h1,h2{font:normal 54px/1.1 Georgia,serif;letter-spacing:-1.8px;margin:21px 0 10px}
+h2{font-size:27px;letter-spacing:-.6px;margin:0 0 10px}p{margin:0;max-width:830px}
+.grid{display:grid;grid-template-columns:315px minmax(0,1fr);gap:20px;margin:23px 0 16px}
+aside,article{border-radius:14px;padding:24px;min-width:0}aside{background:#12363d;color:#fcfbf4}article{border:1px solid #d7ded9;background:white}
+aside small{color:#9ad6cd;display:block;margin-bottom:11px}
+button,select{font:inherit;cursor:pointer;border-radius:6px;padding:9px 11px;border:1px solid #7f9b9c;background:none;color:inherit;width:100%}
+select{background:#204850}button:hover,button:focus-visible{background:#295863}
+aside .row{margin:23px 0 0}output,b,td{font-variant-numeric:tabular-nums}output{font-weight:650;color:#b1f0df;font-size:21px}
+input{width:100%;margin:13px 0 4px;accent-color:#98ead6}
+.ruler{font-size:13px;color:#aac8ca;display:flex;justify-content:space-between}
+aside p{color:#daeeeb;font-size:14px;margin:17px 0 20px}aside hr{border:none;border-top:1px solid #57777c;margin:22px 0}
+.legend{justify-content:flex-start;flex-wrap:wrap;font-weight:600;font-size:14px;margin-bottom:18px;gap:10px 25px}
+.legend span:before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;background:#067f74;margin-right:7px}
+.legend span+span:before{background:#c46c36}
+.n{font:600 15px system-ui;color:#067267;margin-right:8px}
+article p{color:#496265;font-size:15px}table{width:100%;text-align:right;border-collapse:collapse;font-size:15px;margin:8px 0 12px}
+th,td{padding:6px 5px;border-bottom:1px solid #e4ebe8}th:first-child,td:first-child{text-align:left}
+th{font-size:13px;color:#50676b;font-weight:540}td{font-variant-numeric:tabular-nums}td:first-child{font-weight:650}
+td:nth-child(2){color:#006b60}td:last-child{color:#994713}
+article h2:nth-of-type(2){margin-top:20px}
+.bar{display:grid;grid-template-columns:35px minmax(0,1fr) 74px;gap:5px 12px;align-items:center;margin-top:12px;font-size:14px}
+.bar strong{grid-row:1/3}.bar b{text-align:right}
+.track{background:#e8edec;border-radius:3px;overflow:hidden;height:13px}.track i{display:block;height:100%;background:#067f74}.track:nth-of-type(2) i{background:#c46c36}
+.verdict{background:#e8f4ee;border-radius:7px;padding:12px 14px;color:#125a4d;margin-top:18px;font-size:15px}
+summary{cursor:pointer;font-weight:650}details{border-top:1px solid #b8c9c6;padding:15px 2px}details p{margin:9px 0;font-size:15px}
+footer{font-size:14px;color:#536467}
+@media(max-width:790px){main{padding:18px 14px}h1{font-size:40px}.grid{grid-template-columns:1fr;gap:15px}aside,article{padding:18px}h2{font-size:23px}header{font-size:11px}th,td{padding:6px 2px;font-size:13px}.legend{gap:6px 13px;font-size:13px}}
+</style><meta name="description" content="Applying feedback to each hidden step can change completion from about 98% to 67% with nearly unchanged flip rates. A separate inverse result counts the frequencies needed to recover the phase gain.">
+<!-- discovery:start -->
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/records/R77/Demo/">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/records/R77/Demo/">
+<meta property="og:title" content="Two clocks, one signal · Bounded Observer R77">
+<meta property="og:description" content="Applying feedback to each hidden step can change completion from about 98% to 67% with nearly unchanged flip rates. A separate inverse result counts the frequencies needed to recover the phase gain.">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Two clocks, one signal · Bounded Observer R77">
+<meta name="twitter:description" content="Applying feedback to each hidden step can change completion from about 98% to 67% with nearly unchanged flip rates. A separate inverse result counts the frequencies needed to recover the phase gain.">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta name="twitter:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/records/R77/Demo/",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/records/R77/Demo/",
+ "name": "Two clocks, one signal · Bounded Observer R77",
+ "description": "Applying feedback to each hidden step can change completion from about 98% to 67% with nearly unchanged flip rates. A separate inverse result counts the frequencies needed to recover the phase gain.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ },
+ "dateModified": "2026-12-24"
+}
+</script>
+<!-- discovery:end -->
+</head>
+<body><div style="font:500 14px/1.5 system-ui;padding:9px 4%;background:#123f38;color:white"><a style="color:white;text-decoration:underline" href="../../../records.html#R77">← R77 · All studies</a> &nbsp; / &nbsp; <a style="color:white;text-decoration:underline" href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/measure-2026-12-24/R77/Demo/index.html">Source</a></div><main>
+<header><span>Bounded Observer &nbsp; / &nbsp; R77</span><span>Interactive model &nbsp; · &nbsp; <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/measure-2026-12-24/R77/Port/README.md">Read the derivation</a></span></header>
+<h1>Two clocks, one signal</h1>
+<p>Can we tell a stronger response from a more sensitive probe? Change the strength of probe B. Its gain adjusts to keep their product fixed. Watch which readings stay the same.</p>
+<div class="grid">
+<aside>
+<label for="mode"><small>Interaction rule</small></label>
+<select id="mode"><option value="2">Balanced</option><option value="1">Feedback</option><option value="0">Bare linear</option></select>
+<div class="row"><label for="h">Probe B strength</label><output id="strength" for="h"></output></div>
+<input id="h" type="range" min="10" max="50" value="25" step="1">
+<div class="ruler"><span>0.10</span><span>0.50</span></div>
+<div class="row"><span>Gain B</span><output id="gain" for="h"></output></div>
+<div class="row"><span>Strength × gain</span><b>0.50</b></div>
+<hr><small>Reference clock A</small>
+<p>Strength 0.50 and gain 1.00. Both clocks follow the selected interaction rule.</p>
+<button id="reset" type="button">Reset comparison</button>
+</aside>
+<article>
+<div class="legend"><span>Clock A · reference</span><span>Clock B · adjustable</span></div>
+<h2><span class="n">01</span>Shift the two levels apart</h2>
+<p id="first"></p>
+<table><thead><tr><th>Setting</th><th>Clock A</th><th>Clock B</th></tr></thead>
+<tbody id="readings"></tbody></table>
+<p>One detector shown. The first two rows estimate the product using three readings per setting. The last row tests the fit.</p>
+<h2><span class="n">02</span>Shift both levels together</h2>
+<p>Read the same detector for two spin preparations.</p>
+<div class="bar"><strong>+X</strong><div class="track"><i id="ba0"></i></div><b id="a0"></b><div class="track"><i id="bb0"></i></div><b id="b0"></b></div>
+<div class="bar"><strong>−X</strong><div class="track"><i id="ba1"></i></div><b id="a1"></b><div class="track"><i id="bb1"></i></div><b id="b1"></b></div>
+<div class="verdict" role="status" id="result"></div>
+</article></div>
+<details><summary>How the readings give the answer</summary>
+<p>With the balanced rule the first control depends only on the product of strength and gain. More frequencies of the same kind cannot separate the two. The other rules also change the size of the signal. Try switching between them.</p>
+<p>With the common shift, convert each probability to odds by dividing it by one minus itself. Divide the −X odds by the +X odds. The fourth root of this ratio is r. The original bounded law gives the strength as (r − 1) / (r + 1). Divide the fitted product by the strength to find the gain.</p>
+<p id="residual"></p>
+</details>
+<footer>Calculated probabilities for the isolated end of a clock. The model assumes calibrated controls and phase references. No laboratory data. &nbsp; <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/measure-2026-12-24/R77/README.md">Research guide</a></footer>
+</main><script src="model.js"></script><script src="app.js"></script></body></html>

@@ -1,0 +1,299 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=24mm,bottom=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,xcolor,graphicx}
+\usepackage[colorlinks=true,urlcolor=sea]{hyperref}
+\definecolor{ink}{HTML}{132F43}
+\definecolor{sea}{HTML}{006C64}
+\definecolor{rust}{HTML}{AA431A}
+\definecolor{pale}{HTML}{EBF5F1}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\sffamily\bfseries\color{sea}\large #1}\par\nobreak}
+\newcommand{\hd}[2]{{\sffamily\bfseries\color{sea}\small #1}\par\vspace{2pt}{\sffamily\bfseries\fontsize{22}{25}\selectfont #2}\par\vspace{5pt}}
+\newcommand{\boxnote}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-20pt\relax}{\sffamily #1}}\endgroup\par\smallskip}
+\newcommand{\src}[1]{\par\smallskip{\sffamily\small\color{sea}#1}\par}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\pagestyle{empty}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\id}{\mathbb{1}}
+\newcommand{\blank}{\ket{B}\bra{B}}
+\newcommand{\mc}{\mathcal{C}}
+\newcommand{\unit}{\mathrm i}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\Var}{\operatorname{Var}}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\avg}[1]{\left\langle #1\right\rangle}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Gam}{\gamma}
+\newcommand{\ans}{P_{\rm ok}}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\dimn}{\operatorname{dim}}
+\newcommand{\err}{\varepsilon}
+\newcommand{\bb}{\overline}
+\newcommand{\td}{\widetilde}
+\newcommand{\one}{\mathbf 1}
+\begin{document}
+\color{ink}\raggedbottom\fontsize{12.0}{15.8}\selectfont\setlength{\emergencystretch}{2em}
+
+\hd{01 \quad R43 \quad / \quad A CONSTANT PROBE}{When two bits remember the hidden order}
+{\large\color{sea}Daniel John Murray \quad $\cdot$ \quad 23 December 2026 \quad $\cdot$ \quad Research draft}
+
+Two sealed devices agree in every fresh experiment in R42. There we interrupted the motion halfway to tell them apart. Can the apparatus produce the answer by itself once it has been set up?
+
+\boxnote{Yes, for these devices. Apply the same constant setting to the visible bits in both. Leave the system alone. After one calibrated wait both visible bits either stay as prepared or reverse together. Either bit now tells us whether the two hidden operations share a qubit. The full energy spectra still agree.}
+
+\vspace{86mm}
+
+\sub{What the observer has gained}
+The test provides two readable copies of a binary answer at a predictable time. Leave the device alone for twice as long and the answer disappears. We give the exact time and spectral cost for this family, a probability law for repeated readings, and the shortest length of record that fixes all longer probabilities for a given hidden dimension.
+
+\src{Finite quantum model \quad / \quad Mathematical predictions \quad / \quad No hardware data}
+
+\newpage
+\hd{02 \quad WHAT CHANGED}{One active setting, no halfway pulse}
+Keep the first and last visible qubits of R42. Denote their Pauli matrices by $Z_1,Z_2$ and $X_1,X_2$. The visible middle site will be idle. The hidden space has finite dimension $d$. Let $S,T$ be Hermitian involutions there. Tensor identities are implicit. Define
+\[
+ B=\tfrac12\big[Z_1(S+T)+Z_2(S-T)\big],\quad
+ V=(X_1-X_2)/2,\qquad H_g=B/2+2gV,
+\]
+where $g\ge0$ and $U(t)=e^{2\pi\ii tH_g}$. Use $X$ eigenstates $\ket{+},\ket{-}$ as the visible readout basis. Start both qubits in $\ket{++}$ and the hidden system independently in density $\omega$.
+
+\sub{The pair from the earlier paper}
+Use two hidden qubits with $\omega=I_4/4$. Device C has $S=Z_4,T=Z_5$. Device Q has $S=Z_4,T=X_4$. With $g=0$, each computational word $i=(x_i,z_i)$ selects $L_i=\pm S$ or $\pm T$. Tracing the propagator blocks gives the common coherence multiplier
+\[
+ \cos^2(\pi t)+\sin^2(\pi t)(x_ix_j+z_i z_j)/2 .
+\]
+Even an entangled reference reveals no difference in a single free wait. In the five-qubit version of R42 the extra scalar data term is $(I+Z_1+Z_Y Z_2)/4$. Cancel it with the same fixed visible term on both devices and add $g(X_1-X_2)$. This produces the Hamiltonian above. The net interactions in each example still touch at most two qubits per term.
+
+\boxnote{This is a new experiment. It requires the physical ability to add a specified constant Hamiltonian while the device runs. Ordinary input and output access to a sealed channel gives no such ability.}
+
+A common hidden term $K$ commuting with $S,T$ merely contributes an extra hidden unitary to the records. Unless stated otherwise we take $K=0$ for the spectrum, width and global return claims.
+
+\newpage
+\hd{03 \quad THE EXACT MOTION}{A two by two calculation fixes the spectrum}
+Put $W=(X_1+X_2)/2$, $P=Z_1Z_2$ and $P_\pm=(I\pm P)/2$. Then $B=Z_1(P_+S+P_-T)$ and $B^2=I$. The projections $A=W^2$ and $D=V^2$ select equal and unequal $X$ signs. Since $B$ anticommutes with $X_1X_2$, it interchanges these spaces unitarily. On $D$, $V$ has eigenvalues $v=\pm1$, each of multiplicity $d$.
+
+\sub{Reduce without choosing hidden coordinates}
+Choose a unit eigenvector $w$ of $V$ in $D$. The pair $(Bw,w)$ spans an invariant plane. The matrix of $H_g$ there, with its mean removed, gives
+\[
+ H_v=\begin{pmatrix}0&1/2\\1/2&2gv\end{pmatrix},\qquad
+ (H_v-gvI)^2=R^2I,\quad R=\sqrt{g^2+1/4}.
+\]
+All planes together fill the space. The four levels $gv\pm R$ occur $d$ times each, counting coincident levels with multiplicity. The width is $2(R+g)$. This spectrum is independent of both involutions. Restoring the idle qubit doubles each multiplicity.
+
+\sub{Exponentiate each plane}
+Let $a=2\pi gt$, $b=2\pi Rt$, $q=g/R$. Direct exponentiation gives
+\[
+ U_v=e^{\ii va}\left[\cos b\,I+\ii\frac{\sin b}{R}(H_v-gvI)\right].
+\]
+Define the two real coefficients
+\begin{align*}
+ h&=\cos a\cos b+q\sin a\sin b,\\
+ f&=\sin a\cos b-q\cos a\sin b.
+\end{align*}
+The upper-left entry is $h+\ii vf$. Hence the propagator from aligned signs back to aligned signs is
+\[
+ A U A=h A+\ii f BVB,\qquad
+ h^2+f^2+(1-q^2)\sin^2 b=1. \tag{1}
+\]
+The last term is the probability of finding unequal signs on an initially aligned input.
+
+\newpage
+\hd{04 \quad THE RECORD}{Where the order of the hidden operations goes}
+Define the Hermitian and skew-Hermitian parts of the unitary $ST$,
+\[
+ C=(ST+TS)/2,\qquad J=(ST-TS)/2,\qquad M=J^\dagger J=I-C^2.
+\]
+$C,J$ commute because $ST$ and $TS$ are inverses. In fact $C$ and $M$ commute with $S,T$ separately. Since $Z_1VZ_1=-W$ and $V$ changes computational parity, direct multiplication gives
+\[
+ BVB=-(P_+ST+P_-TS)W=-(C+PJ)W .
+\]
+$W$ preserves $\ket{++}$ and $P$ takes it to $\ket{--}$. Thus (1) gives the two aligned output amplitudes on the memory,
+\[
+ K_{++}=hI-\ii f C,\qquad K_{--}=-\ii f J .
+\]
+The chance that both bits reverse is $f^2\Tr(\omega M)$. This formula holds for any finite hidden dimension, any initial hidden state and any Hermitian involutions.
+
+\sub{One setting for every hidden pair}
+Take $g_*=1/(2\sqrt3)$ and $t_*=\sqrt3/2$. Here $R=2g_*$, $b=\pi$, $a=\pi/2$ and $f=-1$. For every hidden vector $\psi$,
+\[
+ U(t_*)\ket{++}\psi=\ii\ket{++}C\psi+\ii\ket{--}J\psi . \tag{2}
+\]
+With commuting operations, $J=0$ and $C=ST$. With anticommuting operations, $C=0$ and $J=ST$. In both cases the hidden vector becomes $\ii ST\psi$. One visible bit suffices to read the answer. For general pairs the two bits still agree, with a random outcome.
+
+\boxnote{The four energies at this setting are $-3g_*,-g_*,g_*,3g_*$. Therefore $U(2t_*)=-I$ on the entire space. Reading or copying the result at $t_*$ can change the later return. Restoration refers to uninterrupted evolution.}
+
+\newpage
+\hd{05 \quad BINARY DISCRIMINATION}{No extra reference can improve this score}
+For the two devices of page 2, let $\Phi_{\rm C},\Phi_{\rm Q}$ be the channels on the visible bits at common $g,t$. The exact identity is
+\[
+ (\Phi_{\rm Q}-\Phi_{\rm C})(\rho)
+    = f^2 (P W\rho W P-W\rho W). \tag{3}
+\]
+It also holds with any idle reference tensored on. In particular, for equal prior odds, the best success in one wait with any preparation and final test is $(1+f^2)/2$.
+
+\sub{Proof}
+On the plane on page 3 the lower-right entry depends only on $v,g,t$. Thus $DUD$ is a linear combination of $D,V$ with scalar coefficients. The off-diagonal entries are $\ii e^{\ii va}\sin b/(2R)$. The two corresponding blocks are linear combinations of $DB,VB$ and $BD,BV$. In hidden operators these blocks involve only $S,T$, with visible coefficients independent of whether the pair commutes or anticommutes.
+
+The remaining block is (1). Its only dependence beyond the identity is $-\ii f W\otimes ST$ for C and $-\ii f PW\otimes ST$ for Q. In each device $I,S,T,ST$ are orthonormal under the normalized trace. Cross terms therefore vanish on tracing out the memory. The first three contributions agree and the fourth gives (3). More generally this works for commuting or anticommuting involutions with $\Tr(\omega S)=\Tr(\omega T)=\Tr(\omega ST)=0$.
+
+\sub{An attainable upper bound}
+For a joint input with a reference, the two positive terms in parentheses in (3) each have trace $\Tr(\rho A)\le1$. The difference in probability of any single event is bounded by $f^2$. Input $\ket{++}$ and the event $\ket{--}$ attain it. With equal odds, guess Q on this event, C otherwise.
+
+\boxnote{The comparison optimizes input and measurement for a fixed constant field. More general drives, access to hidden degrees of freedom, or interventions during the wait define other problems.}
+
+\newpage
+\hd{06 \quad SHARP COST}{How soon can the answer be certain?}
+For the allowed static fields, (3) makes certainty equivalent to $f^2=1$. Equation (1) with $q<1$ forces $\sin b=0$ and $h=0$, so $\cos a=0$. Conversely these two conditions suffice. For positive times they read
+\[
+ tR=n/2,\qquad tg=(m+1/2)/2,\qquad n,m\in\mathbb Z,\quad n>m\ge0 .
+\]
+Because $R^2-g^2=1/4$, every perfect setting obeys
+\[
+ t^2=n^2-(m+1/2)^2,\qquad t\,{\rm width}(H_g)=n+m+1/2.
+\]
+The first expression is at least $(m+1)^2-(m+1/2)^2=m+3/4$. Both time and the product of time and width have their unique minimum at $n=1,m=0$. This gives $t_*$, $g_*$ and a width cost of $3/2$ turns. Field creation, preparation and readout are outside this cost.
+
+\sub{The entire time dependence at the optimum}
+Let $u=t/t_*$ and $p=\sin^2(\pi u/2)$. Since $b=2a$ and $q=1/2$, $f=-\sin^3 a$. The output probabilities become
+
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}lll@{}}
+\textbf{Visible signs} &\textbf{C. Separate} &\textbf{Q. Shared}\\ \hline
+$++$ & $(1-p)^3+p^3$ & $(1-p)^3$\\
+$+-$ or $-+$ together & $3p(1-p)$ & $3p(1-p)$\\
+$--$ & $0$ & $p^3$
+\end{tabular}
+\end{center}
+The first difference between the channels is sixth order in short time. At $u=1/2$ there is a $75\%$ chance of unequal signs in either model. Even the best decision then succeeds only $56.25\%$ of the time. At $u=1$ either bit suffices. At $u=2$ all evidence in the visible state is gone.
+
+\src{This time comparison uses a different accessible Hamiltonian from the two-wait experiment. The two optima refer to different allowed operations.}
+
+\newpage
+\hd{07 \quad REPEATED READINGS}{What persists after you read a bit?}
+At each step prepare a new visible pair in $\ket{++}$, use the resonant setting for $t_*$ and read the signs. Keep the same hidden system. Call the result $1$ if both signs reverse and $0$ if both stay. Equation (2) excludes disagreements. The memory operators for these outcomes are $\ii J$ and $\ii C$.
+
+\sub{Every ordered record has a probability}
+For any specified string $s$ of length $n$ with $k$ ones,
+\[
+ {\mathbb P}(s)=\Tr\!\left(\omega M^k(I-M)^{n-k}\right)
+      =\sum_\lambda w_\lambda\lambda^k(1-\lambda)^{n-k}, \tag{4}
+\]
+where $w_\lambda=\Tr(\omega E_\lambda)$ for spectral projections of $M$. Indeed the product of memory operators is $\ii^n J^k C^{n-k}$. They are normal and commute, so its squared norm operator has the indicated form. A common commuting $K$ cancels too. There is no binomial coefficient for a specified order.
+
+Thus all statistics in this experiment are reproduced by choosing one bias $\lambda$ at the start and using independent tosses of that same biased coin. A reading changes the weights conditional on the outcome. It cannot move the state to a different eigenspace of $M$.
+
+\sub{A direct difference between retention and replacement}
+Put $\mu=\Tr(\omega M)$. Both procedures give the same first answer distribution. Two consecutive ones have probabilities
+\[
+ {\mathbb P}_{\rm keep}(11)=\Tr(\omega M^2),\qquad
+ {\mathbb P}_{\rm replace}(11)=\mu^2 .
+\]
+The difference is the variance of the hidden bias. It vanishes precisely when one value is occupied. In that case \emph{all} strings agree under retention and replacement. A fair mixture of bias zero and bias one instead gives $1/2$ versus $1/4$.
+
+\boxnote{At fixed settings, history probabilities depend only on the count. A reproducible difference between $01$ and $10$, or a negative retained excess after matching first marginals, would contradict the ideal repeat model.}
+
+\newpage
+\hd{08 \quad FINITE RECORD LENGTH}{How long a history fixes every prediction?}
+Assume only dimension $d$, Hermitian involutions and an initially independent state. This section allows arbitrary $S,T$ without the zero-mean conditions of page 5. The data are exact probabilities of strings up to a given length. A single realized string cannot supply them.
+
+\sub{Theorem. The sharp length is $d-1$}
+Write $U=ST$. Then $SUS=U^\dagger$ and $M=I-[(U+U^\dagger)/2]^2$. Each nonreal phase of $U$ pairs with its conjugate with equal multiplicity. They give the same positive eigenvalue $\lambda=\sin^2\theta$ of $M$. Thus every positive value uses at least two dimensions, with even total multiplicity. The value zero can use a single dimension.
+
+For $d=2r$ a spectrum has at most $r$ distinct values, counting zero. For $d=2r+1$ it has at most $r$ positive values and possibly zero. In either case the union for two competing models has at most $d$ points. The all-one probabilities are moments of the bias distribution. Include moment zero, which is one. If two models agree through length $d-1$, the differences of their weights on the union solve a Vandermonde system at distinct points. Hence they vanish and (4) agrees at every length.
+
+\sub{Why one fewer can fail}
+For $d\ge2$ take the nodes $j/d$ for $0\le j<d$. In one distribution give the even indices weights $\binom{d-1}{j}/2^{d-2}$, and in the other give the odd indices those weights. By the finite difference formula they agree on every polynomial through degree $d-2$, and differ on degree $d-1$. For odd $d$, mix each distribution equally with a common atom at zero.
+
+Realize a positive node $\lambda$ on a two-dimensional block by
+$S=Z$, $T=\sqrt{1-\lambda}\,Z+\sqrt\lambda\,X$. Use $S=T=I$ on the remaining dimensions, if present, for zero. The even and odd constructions fit exactly by the counts above. Spread each weight uniformly within its block. Both states have full rank. Thus all shorter histories can agree exactly while the next all-one probability differs.
+
+\src{For $d=1$, $M=0$ and no observation is needed.}
+
+\newpage
+\hd{09 \quad MEMORY SIZE}{A smaller cost for fully mixed memory}
+Suppose the initial hidden state is exactly $I_d/d$ with known $d$. Put $r=\lfloor d/2\rfloor$. Remove one zero eigenvalue of $M$ if $d$ is odd and list one member of each remaining pair, keeping multiplicities. There are $r$ entries $x_1,\dots,x_r$, possibly including zeros. For $k\ge1$,
+\[
+ {\mathbb P}(1^k)=\frac{2}{d}\sum_{j=1}^r x_j^k .
+\]
+Newton's identities recover all elementary symmetric functions from power sums one through $r$. The roots of the resulting monic polynomial determine the list and all future probabilities.
+
+\sub{Sharpness}
+For $r\ge1$ take two monic polynomials of degree $r$ whose roots are all distinct and in $(0,1)$, differing only in the constant term. Such a pair exists by perturbing the constant by less than the smallest absolute boundary value on disjoint small intervals around the simple roots. The sign changes persist. The first $r-1$ power sums agree and power sum $r$ differs by Newton's identities. Use one two-dimensional block per root as on page 8, appending a zero for odd $d$. The exact necessary length in this class is therefore $r$.
+
+\sub{The opposite inference}
+If the bias distribution is known instead, let it have $s$ distinct positive values and let $z$ be one when zero has positive weight and zero otherwise. With freely chosen hidden state the least dimension is exactly
+\[
+ d_{\min}=2s+z .
+\]
+The block construction attains the lower bound from the conjugate pairs. For shorter records there is a partial test. Put $m_j={\mathbb P}(1^j)$. The matrix $(m_{i+j+1})_{i,j=0}^k$ is a sum of $s$ positive rank-one matrices from the positive nodes. Its rank is at most $\lfloor d/2\rfloor$. A higher certified rank would disprove the proposed dimension within this model.
+
+\boxnote{A finite threshold for exact probabilities does not imply easy estimation. At dimension ten the example on page 8 first separates at length nine. The all-one probability gap there is about $1.42$ parts per million.}
+
+\newpage
+\hd{10 \quad A POSSIBLE TEST}{What to measure and what can go wrong}
+\sub{Start with two specified devices}
+Blind the device label, verify the initial states independently and test the fresh channels without the static drive. Check the common constant term in the generator. Agreement at an isolated final time cannot establish that a circuit ran under one unchanging interaction. Monitor the actual settings and include every trial.
+
+With the field on, read the signs on fresh runs at $t_*/2,t_*,2t_*$. The table on page 6 predicts disagreement, agreement and return with specified probabilities. Include a calibration with the sign of one drive reversed. Changing $X_1-X_2$ to $X_1+X_2$ interchanges which input sign sector is undriven. For the $\ket{++}$ input the difference in the two channels then vanishes. Indeed conjugate the experiment by $Z_2$, which leaves $B$ unchanged and takes the input to $\ket{+-}$, killed by $W$ in (3).
+
+\sub{A sufficient error allowance}
+Suppose the actual Hamiltonian differs from the specified one by operator norm at most $\epsilon$ after removing scalar shifts. Suppose the timing error has magnitude at most $\delta$. For the ideal binary examples at the resonant time the probability of missing the correct sign pair is at most
+\[
+ \min\{1,\,[2\pi((t_*+\delta)\epsilon+\delta\sqrt3/2)]^2\}.
+\]
+Integrate the derivative of one propagator times the inverse of the other to bound the perturbation by $2\pi(t_*+\delta)\epsilon$. The timing contribution is at most $2\pi\delta\|H_{g_*}\|$. The ideal state has zero amplitude in the wrong subspace. Squaring the norm bound and averaging over mixed inputs gives the result. Preparation and detector errors require separate allowances.
+
+\sub{A different test for repeated records}
+Use a fresh visible pair for each reading with the same hidden system, then repeat with a hidden reset between readings. Compare word probabilities, first marginals and the excess on page 7. Both strict examples have zero excess. To see a positive effect, use a prepared mixture of blocks with different values of $M$. A shared classical label can reproduce these string probabilities.
+
+\src{These predictions are prospective. A successful circuit demonstration would test this implementation of ordinary quantum mechanics.}
+
+\newpage
+\hd{11 \quad A SIMULATOR CHECK}{When exact short steps lose the signal}
+Divide $t_*$ into $N$ equal steps at the same static field. Keeping the whole state between steps gives $U(t_*/N)^N=U(t_*)$ and a perfect final answer. Now supply only the exact reduced channel for one step and replace the hidden system after each use. Even if every input, reference and operation between steps is optimized, the best equal-prior decision probability becomes
+\[
+ \boxed{\displaystyle 1-\tfrac12(1-p_N)^N,\qquad
+ p_N=\sin^6\big(\pi/(2N)\big).}
+\]
+
+\sub{Proof of optimality}
+Page 5 gives a common completely positive part $\Gamma$ of the two channels, by keeping the first three hidden coefficients. Each channel adds one operation with Kraus operator $\sqrt{p_N}W$ or $\sqrt{p_N}PW$ up to phase. For any positive input $\rho$, including a reference, the common output has trace
+\[
+ \Tr(\Gamma(\rho))=\Tr\rho-p_N\Tr(\rho A)\ge(1-p_N)\Tr\rho.
+\]
+In the expansion of any adaptive strategy the branch choosing $\Gamma$ every time is identical for both devices. Include classical outcomes in the observer's memory and sum all trials. The intervening operations preserve trace. Hence the common weight is at least $(1-p_N)^N$. The remaining positive contributions can differ on an event by at most $1-(1-p_N)^N$.
+
+Attain this by preparing $\ket{++}$ each time and guessing shared if any output is $\ket{--}$. Separate never triggers. Shared triggers independently with probability $p_N$ per use. This proves the formula.
+
+\sub{What to check in a simulation}
+With eight steps the reset optimum is $50.02205\%$, against $100\%$ for the uninterrupted evolution. The probability gap between the hypotheses after resets is asymptotic to $\pi^6/(64N^5)$. Retain the joint state across time steps or explicitly model the reset. The two calculations describe different physical experiments.
+
+\src{simulator.py constructs the devices afresh in QuTiP and checks five one-step optima with CVXPY. Both packages agree with their specified models.}
+
+\newpage
+\hd{12 \quad SCOPE AND CHECKS}{Where the argument ends}
+\sub{The programme question}
+Two pieces of information that can be read separately arise during the same unchanging motion. They agree at a predictable time. The interaction producing those records also removes them later. A memory that survives beyond that time needs a further physical mechanism. The calculation fixes when there is an answer and what can be learned by keeping the same hidden system between probes.
+
+We have supplied the qubit factorization, two sign controls of equal and opposite strength, a known visible correction, initial states and an external time at which to read the bits. The exact cost result is restricted to that family. Extending the record beyond recurrence without supplying a timed readout is a different question. Neither a preferred geometry nor the origin of physical laws follows from this model.
+
+\sub{Prior work and reproducibility}
+\href{https://arxiv.org/abs/quant-ph/0309131}{Christandl, Datta, Ekert and Landahl} treat perfect transfer with fixed spin couplings. \href{https://arxiv.org/abs/1412.4006}{Procopio et al.} investigate gate order. \href{https://arxiv.org/abs/2307.11905}{Taranto et al.} discuss kinds of memory in multitime processes. These precedents matter. Our question concerns two specified microscopic realizations of the same undriven channels. We use the same fixed visible perturbation on both. There is no claim of an indefinite laboratory time order or a general advantage over classical memory.
+
+The local companion R42 supplies the inverse problem for the undriven system. The present derivation can be read independently. The finite moment arguments use standard interpolation, forward differences and Newton identities. Independent checking of the combined result and its relation to prior work is welcome.
+
+\boxnote{Probe.lean checks thirteen supporting statements. The operator reduction, binary channel identity, physical dimension counts and repeated measurement arguments are written proofs. Direct matrix checks cover 126 field and time pairs, 120 general involution cases and 2,244 ordered histories.}
+
+\src{Daniel John Murray \quad / \quad Bounded Observer \quad / \quad AI-assisted mathematical research\\Local draft for review \quad / \quad No experimental evidence claimed}
+\end{document}

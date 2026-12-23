@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One clock, three signals · Bounded Observer R48</title>
+<style>
+:root{--paper:#f6f5ef;--ink:#112f35;--muted:#486066;--line:#cdd6ce;--teal:#006e61;--night:#102f38;--mono:ui-monospace,Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.48 "Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1140px,100%);margin:auto;padding:20px 32px 36px}
+header,.brand,.mode,.row,.caption,.links,.plotkey,.readout,.clock,.tools{display:flex;align-items:center}
+header,.row,.caption,.readout,.tools{justify-content:space-between;gap:12px}
+header{border-bottom:1px solid var(--line);padding-bottom:14px}
+.brand,.mode,.eyebrow{font:600 12px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.brand{gap:12px}.brand span{border-left:1px solid #a7b8b4;padding-left:12px;color:var(--teal)}
+.mode{color:var(--teal);gap:7px;font-size:11px}
+.mode:before{content:"";width:7px;height:7px;border:1.5px solid;border-radius:50%}
+h1,h2,p{margin:0}h1,h2,.value{font-family:Georgia,"Times New Roman",serif;font-weight:400}
+h1{font-size:clamp(39px,5vw,63px);letter-spacing:-.047em;line-height:1.07;margin:22px 0 10px}
+.lead{max-width:865px;color:var(--muted);font-size:17px;margin-bottom:20px}
+button,input{font:inherit;color:inherit;cursor:pointer}
+button{border:0;background:none;padding:0}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #ce6729;outline-offset:4px}
+button:hover{filter:brightness(.97)}
+.laws{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.law{border:1px solid var(--line);border-radius:12px;background:#fffefb;padding:14px 17px 13px;text-align:left;transition:background-color .12s}
+.law[aria-pressed=true]{border-color:var(--tone);box-shadow:inset 0 0 0 1px var(--tone);background:var(--wash)}
+.law[aria-pressed=true] .radio{border-color:var(--tone);background:var(--tone);box-shadow:inset 0 0 0 3px var(--wash)}
+.radio{height:16px;width:16px;border-radius:50%;border:1.5px solid #829797;flex:none}
+.law .row,.law .caption{gap:6px}.law .row{font-weight:650;font-size:16px}
+.caption{margin-top:7px;color:var(--muted);font-size:14px}
+.number{font:600 17px/1.2 var(--mono);letter-spacing:-.03em;color:var(--tone)}
+.law:nth-child(1){--tone:#a13d16;--wash:#fff0df}.law:nth-child(2){--tone:#4e5788;--wash:#f0effd}.law:nth-child(3){--tone:#006c5f;--wash:#ddf2e9}
+.experiment{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(310px,1fr);border-radius:17px;overflow:hidden;box-shadow:0 1px 0 #263f3b12}
+.plot{padding:23px 27px 20px;background:var(--night);color:#fbf9ed;min-width:0;--signal:#75e4c7}
+.eyebrow{font-size:11px;color:var(--teal)}.plot .eyebrow{color:#afcacc}
+.value{font-size:clamp(36px,4.1vw,52px);line-height:1.13;letter-spacing:-.04em}
+.plot .value{color:var(--signal)}
+.metric{font-size:14px;color:#c7dada;text-align:right}
+.metric b{display:block;font-weight:600;color:#fff;font-size:16px}
+.graph{display:block;width:100%;height:auto;margin:0 auto;max-width:505px}
+.graph text{fill:#bdd1d1;font:14px var(--mono)}
+.graph .axis{font:italic 17px Georgia,serif;fill:#eef7f3}
+.graph .gridlines{stroke:#31505a;stroke-width:.8}
+.graph .axes{stroke:#6b898f;stroke-width:1}
+.active{stroke:var(--signal)}
+.dot{fill:var(--signal);stroke:var(--night);stroke-width:2}
+.plotkey{justify-content:center;gap:18px;flex-wrap:wrap;font-size:13px;color:#d2e2df}
+.plotkey span{display:inline-flex;gap:8px;align-items:center}
+.plotkey i{display:inline-block;width:23px;border-top:2px dashed #a8b6c8}
+.plotkey .solid{border-top:3px solid var(--signal)}
+.plot p{font-size:14px;color:#daebe7;max-width:550px;margin:11px auto 0;text-align:center;min-height:42px}
+.panel{background:#fffefb;padding:21px 25px 22px;border:1px solid var(--line);border-left:0;border-radius:0 17px 17px 0;min-width:0}
+.clock{gap:17px;padding-bottom:17px;border-bottom:1px solid var(--line)}
+.clock svg{width:78px;flex:none}
+.clock .value{font-size:36px;color:var(--ink);letter-spacing:-.03em}
+.clock .unit{font:14px "Segoe UI",system-ui,sans-serif;color:var(--muted)}
+.clock .eyebrow{margin-bottom:4px}
+.slider{margin-top:17px}
+.slider label{font-size:15px;font-weight:600}
+.slider output{font:600 17px var(--mono);color:var(--teal)}
+input[type=range]{display:block;width:100%;margin:6px 0 2px;height:22px;accent-color:var(--teal)}
+.range{font-size:12px;color:var(--muted)}
+.tools{margin-top:19px;justify-content:flex-start;gap:7px;flex-wrap:wrap}
+.tools button{border:1px solid #b2c5bd;border-radius:7px;padding:7px 11px;background:#f5f8f3;font-size:13px;font-weight:600}
+.tools button:last-child{background:none;border-color:transparent;color:var(--teal);margin-left:auto}
+.tools button:hover{border-color:var(--teal)}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin:23px 0}
+h2{font-size:25px;line-height:1.2;letter-spacing:-.021em}
+.notes p,details p{font-size:15px;color:var(--muted);margin-top:7px}
+.formula{color:var(--ink);font:italic 18px Georgia,serif;overflow-wrap:anywhere}
+details{border-block:1px solid var(--line);padding:11px 0}
+summary{cursor:pointer;font-size:15px;font-weight:600;color:var(--teal)}
+details p{max-width:920px;margin:10px 0 6px}
+.links{gap:22px;margin-top:16px;flex-wrap:wrap;font-size:14px}
+a{color:var(--teal);text-underline-offset:4px}
+.links span{margin-left:auto;color:var(--muted);font-size:13px}
+sub{line-height:0}
+@media(max-width:940px){
+ main{padding:18px 21px 30px}.experiment{grid-template-columns:minmax(0,1.4fr) minmax(290px,1fr)}.panel,.plot{padding:19px}
+ .law{padding:12px}.law .row,.metric b{font-size:15px}.caption{font-size:13px}
+ .clock{gap:12px}.clock svg{width:66px}.clock .value{font-size:32px}.tools button{padding:7px 9px}
+ .readout .value{font-size:38px}.graph{margin:12px auto}
+}
+@media(max-width:760px){
+ .experiment{display:flex;flex-direction:column}.plot{padding:18px}.graph{max-width:440px;margin:0 auto}
+ .panel{border-left:1px solid var(--line);border-top:0;border-radius:0 0 17px 17px;display:grid;grid-template-columns:1fr 1fr;gap:16px 24px}
+ .slider{margin:0}.clock{padding:0;border:0}.tools{margin:0;grid-column:1/-1}
+ .laws{gap:7px}.law .row{font-size:14px}.law .caption{flex-direction:column;align-items:flex-start;gap:5px}
+ .radio{height:13px;width:13px}.law[aria-pressed=true] .radio{box-shadow:inset 0 0 0 2px var(--wash)}
+ .law .number{font-size:15px}.notes{grid-template-columns:1fr;gap:16px}.links{gap:12px 21px}.links span{margin-left:0}
+}
+@media(max-width:540px){
+ main{padding:13px 13px 26px}.brand,.mode{font-size:10px;letter-spacing:.05em}.brand{gap:7px}.brand span{padding-left:7px}
+ header{padding-bottom:10px}h1{margin-top:18px;font-size:40px}.lead{font-size:15px;margin-bottom:16px}
+ .laws{grid-template-columns:1fr;gap:5px;margin-bottom:10px}
+ .law{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:10px 11px;border-radius:9px}
+ .law .row{flex-direction:row-reverse;gap:8px}.law .caption{flex-direction:row;align-items:center;margin-top:0;gap:7px}
+ .law .number{font-size:15px}.pairword{display:none}.plot{padding:15px 13px 12px}
+ .readout .value{font-size:34px}.metric,.plot p{font-size:13px}.metric b{font-size:14px}
+ .graph text{font-size:17px}.graph .axis{font-size:19px}.plotkey{font-size:12px;gap:12px}
+ .panel{grid-template-columns:1fr;gap:13px;padding:13px 17px 17px}.clock{justify-content:center;border-bottom:1px solid var(--line);padding-bottom:10px}.clock svg{width:59px}
+ .slider label{font-size:14px}.slider output{font-size:16px}.range{font-size:12px}
+ .tools{gap:4px}.tools button{font-size:13px}.links{font-size:13px;gap:12px}
+}
+@media(max-width:370px){.law .row{font-size:13px}.law .number{font-size:14px}.metric{font-size:12px}.metric b{font-size:13px}.readout .value{font-size:30px}.eyebrow{letter-spacing:.06em}.law .caption{font-size:12px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="brand"><svg width="31" height="26" viewBox="0 0 31 26" aria-hidden="true"><g fill="none" stroke="#006e61" stroke-width="1.5"><ellipse cx="15.5" cy="13" rx="14" ry="6.4" transform="rotate(-36 15.5 13)"/><ellipse cx="15.5" cy="13" rx="14" ry="6.4" transform="rotate(36 15.5 13)"/></g><circle cx="15.5" cy="13" r="2.5" fill="#006e61"/></svg>Bounded Observer <span>R48</span></div>
+ <div class="mode">Model only</div>
+</header>
+<h1>One clock, three signals</h1>
+<p class="lead">Three material laws give a balanced classical clock the same reading. Choose a law to see how the spins move together when the model treats them quantum mechanically.</p>
+<noscript>Enable JavaScript to compute the model and use the controls.</noscript>
+<div class="laws" role="group" aria-label="Select a material law. Each button shows the predicted correlation for two spins.">
+ <button type="button" class="law" id="base" aria-pressed="false"><span class="row">Baseline · λ = 0 <i class="radio"></i></span><span class="caption"><span><span class="pairword">Pair </span>T<sub>yz</sub></span> <span class="number" id="pair0"></span></span></button>
+ <button type="button" class="law" id="free" aria-pressed="false"><span class="row">Independent · λ = 1 <i class="radio"></i></span><span class="caption"><span><span class="pairword">Pair </span>T<sub>yz</sub></span> <span class="number" id="pair1"></span></span></button>
+ <button type="button" class="law" id="convex" aria-pressed="true"><span class="row">Convex material <i class="radio"></i></span><span class="caption"><span><span class="pairword">Pair </span>T<sub>yz</sub></span> <span class="number" id="pair2"></span></span></button>
+</div>
+<div class="experiment">
+ <section class="plot" id="plot" aria-label="Collective readings">
+  <div class="readout" aria-live="polite">
+   <div><div class="eyebrow">Collective cross term</div><div class="value" id="cross"></div></div>
+   <div class="metric"><b id="tag"></b><span>(m − 1) T<sub>yz</sub></span></div>
+  </div>
+  <svg class="graph" viewBox="0 0 456 272" role="img" id="graph" aria-label="Ellipse of collective second moments">
+   <g class="gridlines" fill="none">
+    <path d="M40 42H416 M40 89H416 M40 183H416 M40 230H416 M40 42V230 M87 42V230 M134 42V230 M181 42V230 M275 42V230 M322 42V230 M369 42V230 M416 42V230"/>
+   </g>
+   <path class="axes" d="M29 136H427 M228 30V242" fill="none"/>
+   <path id="area" fill="var(--signal)" fill-opacity=".16" class="active" stroke-linejoin="round" stroke-width="2.8"/>
+   <circle cx="228" cy="136" r="94" fill="none" stroke="#c1cdd5" stroke-width="1.5" stroke-dasharray="5 5"/>
+   <path id="guide" class="active" stroke-width="1.4" stroke-dasharray="4 3" fill="none"/>
+   <circle id="contact" class="dot" cx="228" cy="42" r="6"/>
+   <circle id="projection" class="dot" cx="228" cy="136" r="4"/>
+   <text x="219" y="25" text-anchor="end" class="axis">Z</text><text x="433" y="142" class="axis">Yθ</text>
+   <g text-anchor="middle"><text x="40" y="255">−2</text><text x="134" y="255">−1</text><text x="228" y="255">0</text><text x="322" y="255">+1</text><text x="416" y="255">+2</text></g>
+   <text x="31" y="47" text-anchor="end">+1</text><text x="31" y="234" text-anchor="end">−1</text>
+  </svg>
+  <div class="plotkey"><span><i class="solid"></i><span id="key"></span></span><span><i></i>Independent spins</span></div>
+  <p id="message"></p>
+ </section>
+ <section class="panel" aria-label="Clock and spin controls">
+  <div class="clock">
+   <svg viewBox="0 0 90 90" aria-hidden="true">
+    <circle cx="45" cy="45" r="40" fill="#eff5ee" stroke="#b2cbc0"/>
+    <circle cx="45" cy="45" r="34" fill="none" stroke="#577872" stroke-width="4" stroke-dasharray="1.6 7.301"/>
+    <path id="arc" stroke="#007361" fill="none" stroke-width="5" stroke-linecap="round"/>
+    <path id="hand" d="M45 45V16" stroke="#112f35" stroke-width="2.4" stroke-linecap="round"/>
+    <circle cx="45" cy="45" r="4" fill="#112f35"/>
+   </svg>
+   <div><div class="eyebrow">Shared classical clock</div><div class="value"><span id="theta"></span> <span class="unit">rad</span></div></div>
+  </div>
+  <div class="slider">
+   <div class="row"><label for="density">Final density fraction z<sub>f</sub></label><output id="zOut" for="density"></output></div>
+   <input type="range" id="density" min="0" max="1" step="0.05" value="0.25">
+   <div class="row range"><span>0 · Limit</span><span>1 · Start</span></div>
+  </div>
+  <div class="slider">
+   <div class="row"><label for="total">Total spins N</label><output id="nOut" for="total"></output></div>
+   <input type="range" id="total" min="2" max="256" step="1" value="32">
+   <div class="row range"><span>2</span><span>256</span></div>
+  </div>
+  <div class="slider">
+   <div class="row"><label for="reach">Spins in reach m</label><output id="mOut" for="reach"></output></div>
+   <input type="range" id="reach" min="1" max="32" step="1" value="32">
+   <div class="row range"><span>1</span><span id="reachMax">32</span></div>
+  </div>
+  <div class="tools">
+   <button id="one" type="button">One spin</button><button id="all" type="button">All spins</button><button id="reset" type="button">Reset</button>
+  </div>
+ </section>
+</div>
+<div class="notes">
+ <section><h2>Read the tilt</h2><p>The dot at the top of the ellipse moves left for a negative cross term and right for a positive one. Reduce the number in reach to one and the tilt disappears. The numbers on the buttons still describe a pair in the full system.</p></section>
+ <section><h2 id="lawTitle"></h2><p id="why"></p><p class="formula" id="equation"></p></section>
+</div>
+<details>
+ <summary>How the model produces the picture</summary>
+ <p>Density falls during expansion. The initial density sets the unit. At equal populations, x = ½, all three dimensionless expansion rates h agree in both value and first derivative with respect to x. The common classical angle is θ = 4 ln[2/(1 + z<sub>f</sub>)]. Zero density represents the limiting reading. A finite quantum spin can have a different mean phase.</p>
+ <p>Write x = k/N for the fraction of spins in state 1. The phase step δ<sub>k</sub> is 4N times the integral from z<sub>f</sub> to 1 of [h(z, x + 1/N) − h(z, x)] / z². The display cancels the common z² algebraically before using 24-point Gauss–Legendre quadrature. The independent law gives δ<sub>k</sub> = θ exactly.</p>
+ <p>For a balanced product input, J counts occupied spins among the N − 2 spectators with equal independent odds. Put a = δ<sub>J</sub> − θ and b = δ<sub>J+1</sub> − θ. Then T<sub>yz</sub> is the mean of (sin b − sin a)/2 and T<sub>yy</sub> is the mean of sin²[(a + b)/2] over J.</p>
+ <p>Each axis represents a sum over the m spins in reach divided by √m, using Y rotated by θ and the population axis Z. The ellipse is the unit circle transformed by the square root of the symmetrized raw second-moment matrix. Its diagonal entries are 1 + (m − 1) T<sub>yy</sub> and 1, and its cross entry is (m − 1) T<sub>yz</sub>. The ellipse summarizes moments from repeated preparations. It is neither a joint probability distribution of the two axes nor a confidence region.</p>
+ <p>The calculation assumes a flat homogeneous model, a particular quantization, ideal preparations and access to selected spins. The sign alone does not certify entanglement or identify a physical law of gravity. The <a href="Convex/Finite.md">finite-size proof</a> explains why this particular convex law reverses the sign.</p>
+</details>
+<footer class="links"><a href="README.md">Research guide</a><a href="Pairs.md">Pair derivation</a><a href="Convex/README.md">Convex material</a><span>Offline calculation · No observational data</span></footer>
+</main>
+<script>
+'use strict';
+function el(id){return document.getElementById(id)}
+const choices=['base','free','convex'];
+const names=['Baseline','Independent','Convex material'];
+const descriptions=[
+  'The phase step decreases as more spins occupy state 1. For every nonzero interval this produces a negative pair signal.',
+  'The rate is affine in the population fraction. Every spin turns through exactly the same angle, leaving a product state.',
+  'The phase step increases with the population fraction. The pair signal changes sign while the balanced clock keeps the same reading.'
+];
+const equations=[
+  'h² = 1 + 2z + 2xz²',
+  'h = 1 + z + (x − ½)z² / (1 + z)',
+  'h² = 1 + 2z + z²(x + ½)²'
+];
+const shades=['#ffab72','#c7c8ff','#75e4c7'];
+let selected=2;
+function rule(order){
+  const list=[];
+  for(let i=0;i<order;i++){
+    let t=Math.cos(Math.PI*(i+.75)/(order+.5)), d;
+    for(let it=0;it<12;it++){
+      let a=1,b=t;
+      for(let n=2;n<=order;n++) [a,b]=[b,((2*n-1)*t*b-(n-1)*a)/n];
+      d=order*(a-t*b)/(1-t*t);
+      const step=b/d;
+      t-=step;
+      if(Math.abs(step)<1e-15)break;
+    }
+    list.push([(1+t)/2,1/((1-t*t)*d*d)]);
+  }
+  return list;
+}
+const nodes=rule(24);
+function evaluate(n,zf,law){
+  const theta=4*Math.log(2/(1+zf));
+  if(law===1||zf===1)return {theta,yy:0,yz:0};
+  const steps=new Float64Array(n);
+  for(const [u,w] of nodes){
+    const z=zf+(1-zf)*u;
+    const partial=x=>Math.sqrt(1+2*z+z*z*(law===2?(x+.5)**2:2*x));
+    let h=partial(0);
+    for(let k=0;k<n;k++){
+      const next=partial((k+1)/n);
+      // N times the adjacent squared-rate difference divided by z^2.
+      const ratio=law===2?1+(2*k+1)/n:2;
+      steps[k]+=4*(1-zf)*w*ratio/(h+next);
+      h=next;
+    }
+  }
+  let yy=0,yz=0,weight=2**(2-n),mass=0;
+  for(let j=0;j<=n-2;j++){
+    const a=steps[j]-theta,b=steps[j+1]-theta;
+    yy+=weight*Math.sin((a+b)/2)**2;
+    yz+=weight*Math.cos((a+b)/2)*Math.sin((b-a)/2);
+    mass+=weight;
+    weight*= (n-2-j)/(j+1);
+  }
+  return {theta,yy:yy/mass,yz:yz/mass};
+}
+function signed(v){
+  if(Math.abs(v)<5e-10)return '0.000000';
+  return (v<0?'−':'+')+Math.abs(v).toFixed(6);
+}
+function draw(m,yy,yz){
+  const b=(m-1)*yz, a=1+(m-1)*yy, scale=94;
+  const width=Math.sqrt(Math.max(0,a-b*b));
+  const x=228+scale*b;
+  let d='';
+  for(let k=0;k<=192;k++){
+    const t=k*Math.PI/96,v=Math.cos(t),u=b*v+width*Math.sin(t);
+    d+=(k?'L':'M')+(228+scale*u).toFixed(3)+' '+(136-scale*v).toFixed(3);
+  }
+  el('area').setAttribute('d',d+'Z');
+  el('contact').setAttribute('cx',x);
+  el('projection').setAttribute('cx',x);
+  el('guide').setAttribute('d','M228 42H'+x+'V136');
+  el('graph').setAttribute('aria-label','Second-moment ellipse. Collective cross term '+signed(b)+'. Y second moment '+a.toFixed(6)+'. Z second moment 1.');
+  el('cross').textContent=signed(b);
+}
+function render(){
+  const n=Number(el('total').value),zf=Number(el('density').value);
+  const m=Math.min(n,Math.max(1,Number(el('reach').value)));
+  el('reach').max=String(n);
+  el('reach').value=String(m);
+  el('nOut').textContent=String(n);
+  el('mOut').textContent=String(m);
+  el('reachMax').textContent=String(n);
+  el('zOut').textContent=zf.toFixed(2);
+  const all=choices.map((id,i)=>{
+    const result=evaluate(n,zf,i);
+    el(id).setAttribute('aria-pressed',String(i===selected));
+    el('pair'+i).textContent=signed(result.yz);
+    return result;
+  });
+  const {yy,yz,theta}=all[selected];
+  el('theta').textContent=theta.toFixed(4);
+  el('hand').setAttribute('transform','rotate('+(theta*180/Math.PI)+' 45 45)');
+  el('arc').setAttribute('d',theta?'M45 17 A28 28 0 0 1 '+(45+28*Math.sin(theta))+' '+(45-28*Math.cos(theta)):'M45 17');
+  el('plot').style.setProperty('--signal',shades[selected]);
+  el('key').textContent=names[selected]+' · '+m+' of '+n;
+  el('tag').textContent=(m===1||zf===1||selected===1)?'No tilt':(yz>0?'Positive tilt':'Negative tilt');
+  el('message').textContent=zf===1?'At launch the spins are independent in every model. Lower the final density to let them evolve.':
+    m===1?'Only one spin is in reach. No two-spin term enters this reading.':
+    selected===1?'Independent rotations leave the reference circle unchanged, however many spins are in reach.':
+    'The upper dot is '+Math.abs((m-1)*yz).toFixed(4)+' units '+(yz>0?'right':'left')+' of center. Its offset adds the contribution from '+(m-1)+' partner'+(m===2?'':'s')+' per spin.';
+  el('lawTitle').textContent=names[selected];
+  el('why').textContent=descriptions[selected];
+  el('equation').textContent=equations[selected];
+  draw(m,yy,yz);
+}
+choices.forEach((id,i)=>{el(id).onclick=()=>{selected=i;render()}});
+el('total').oninput=()=>{
+  if(el('reach').value===el('reach').max){
+    el('reach').max=el('total').value;
+    el('reach').value=el('total').value;
+  }
+  render();
+};
+el('density').oninput=render;
+el('reach').oninput=render;
+el('one').onclick=()=>{el('reach').value='1';render()};
+el('all').onclick=()=>{el('reach').value=el('total').value;render()};
+el('reset').onclick=()=>{
+  selected=2;
+  el('total').value='32';
+  el('reach').max='32';
+  el('reach').value='32';
+  el('density').value='0.25';
+  render();
+};
+render();
+</script>
+</body>
+</html>

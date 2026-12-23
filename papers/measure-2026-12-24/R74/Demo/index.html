@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When is a record ready? · R74</title>
+<style>
+:root{color-scheme:dark;--fg:#f1f2ef;--dim:#a9bcc3;--bg:#101c25;--cell:#192c38;--mint:#79e2c2;--amber:#f6bc75;--line:#355060}
+*{box-sizing:border-box}
+body{margin:auto;padding:32px 5vw 42px;background:var(--bg);color:var(--fg);max-width:1320px;font:16px/1.5 "Segoe UI",sans-serif}
+header,footer,.bar{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header,footer{font-size:13px;letter-spacing:1px;border-bottom:1px solid var(--line);padding-bottom:18px;color:var(--dim)}
+footer{border:0;border-top:1px solid var(--line);padding-top:20px;margin-top:24px}
+a,.mint,output{color:var(--mint)}.warm{color:var(--amber)}
+h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.14;margin:0 0 14px}
+h1{margin-top:30px;font-size:clamp(38px,4.9vw,70px)}
+h2{font-size:clamp(25px,2.35vw,34px)}
+p{color:var(--dim);margin:0 0 12px}.intro{max-width:880px;font-size:18px;margin:0 0 26px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+section{min-width:0;padding:clamp(16px,2vw,30px);border-radius:15px;background:var(--cell);border:1px solid var(--line)}
+.eyebrow{color:var(--mint);font-size:12px;letter-spacing:2px;text-transform:uppercase;margin-bottom:12px}
+input{width:100%;accent-color:var(--mint);margin:12px auto;cursor:pointer;min-height:22px}
+button{background:#14232d;border:1px solid #517384;border-radius:7px;font:inherit;color:var(--fg);padding:8px 13px;cursor:pointer;font-size:14px}
+button:hover,button[aria-pressed="true"]{border-color:var(--mint);background:#214a49}
+button:focus-visible,input:focus-visible{outline:3px solid var(--amber)}
+.buttons{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
+svg{display:block;width:100%;margin:8px 0;font-family:inherit}
+out,output,.nums,strong{font-variant-numeric:tabular-nums}
+.legend{font-size:13px;color:var(--dim)}
+strong{color:var(--fg);font-weight:600}
+.number{display:block;font-size:clamp(24px,2.4vw,32px);letter-spacing:-.5px;line-height:1.15}
+#signal,#verdict{border-left:3px solid var(--amber);padding:9px 0 9px 12px;min-height:74px;color:var(--fg)}
+.collision{margin-top:16px;display:grid;grid-template-columns:1.15fr 1fr;gap:25px;align-items:center}
+.nums{border-top:1px solid var(--line);margin-top:14px;padding-top:14px;display:grid;gap:10px;grid-template-columns:1fr 1fr}
+#balance{font-size:23px;padding-bottom:9px}
+@media(max-width:850px){.grid,.collision{grid-template-columns:1fr}.collision{gap:9px}body{padding-top:20px}}
+@media(max-width:420px){.nums{grid-template-columns:1fr}button{padding:7px 10px}.bar{gap:6px}}
+</style></head><body>
+<header><span>BOUNDED OBSERVER &nbsp; / &nbsp; R74</span><span>Finite model &nbsp; · &nbsp; Offline experiment</span></header>
+<h1>When is a record ready?</h1>
+<p class="intro">One observer writes a measurement. Another reads its effect eight sites away. Follow the signal, then change the size of the clock. The physical experiment stays the same.</p>
+<div class="grid">
+<section>
+<div class="eyebrow">01 &nbsp; / &nbsp; Signal</div><h2>Follow the two paths</h2>
+<p>Each dot needs both inputs. Teal marks completed steps. The gold line follows one moving record.</p>
+<svg role="img" aria-label="Triangle of operations leading to the report" id="cone" viewBox="0 0 480 252"></svg>
+<div class="bar"><label for="step">Physical steps</label><output id="count"></output></div>
+<input type="range" min="0" max="153" step="1" value="138" id="step">
+<div class="buttons"><button data-step="0">Launch</button><button data-step="117">Write</button><button data-step="153">Report</button></div>
+<div id="signal" aria-live="polite"></div>
+<p class="legend" style="margin:14px 0 0">One permitted sequence, in row order. The step number is independent of elapsed time.</p>
+</section>
+<section>
+<div class="eyebrow">02 &nbsp; / &nbsp; Stationary clock</div><h2>Count the finished records</h2>
+<p>Every allowed clock configuration has equal weight under the exact source rule. The report is ready in the teal bars.</p>
+<svg role="img" aria-label="Clock configurations grouped by the number of upward slopes in the first half" id="hist" viewBox="0 0 480 176"></svg>
+<div class="bar"><label for="m">Clock half length</label><output id="length"></output></div>
+<input type="range" min="18" max="96" step="1" value="32" id="m">
+<div class="buttons"><button data-m="18">18</button><button data-m="32">32</button><button data-m="64">64</button><button data-m="96">96</button></div>
+<div class="nums" aria-live="polite">
+<div><span class="legend">Ready probability</span><strong class="number mint" id="prob"></strong></div>
+<div><span class="legend">Reference capacity, at least</span><strong class="number" id="cap"></strong></div>
+</div>
+<p class="legend" id="cost" style="margin:14px 0 0"></p>
+<p class="legend">Adding idle steps gives the record more places to survive. It adds no new evidence.</p>
+</section></div>
+<section class="collision">
+<div><div class="eyebrow">03 &nbsp; / &nbsp; Charge test</div><h2>Can the reader take the record?</h2>
+<p>The incoming word is 31,763. Try changing the outgoing words. Two paths must give exactly the same change in gravitational scale.</p>
+<div class="buttons"><button data-mode="pass">Pass it on</button><button data-mode="take">Absorb it</button><button data-mode="scatter">Split and add charge</button><button data-mode="tuned">Adjust expansion</button></div></div>
+<div><div id="balance" class="nums" style="display:block;border:0"></div><div id="verdict" aria-live="polite"></div></div>
+</section>
+<footer><span>Daniel John Murray &nbsp; · &nbsp; Model calculations</span><a href="../README.md">Research guide</a></footer>
+<script src="model.js"></script><script src="app.js"></script></body></html>

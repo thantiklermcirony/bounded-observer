@@ -2,7 +2,7 @@
 
 # The Bounded Observer
 
-**Daniel John Murray · Ongoing research · 23 December 2026**
+**Daniel John Murray · Ongoing research · 24 December 2026**
 
 Before writing down what the world is made of, ask what someone inside it can do. Send a signal. Receive a return. Keep a mark. Compare it with another. **What mathematical structure must those comparisons have?**
 
@@ -10,7 +10,40 @@ Before writing down what the world is made of, ask what someone inside it can do
 
 [**Read the exact law**](papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L107) · [Where the size comes from](papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L215) · [Lean proof in both directions](papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L257) · [Prior work](papers/one-law-2026-12-17/REVIEWER_GUIDE.md)
 
-[**Explore the research through 23 December**](https://thantiklermcirony.github.io/bounded-observer/records.html) · [R01–R13](papers/records-2026-12-22/ORDER.md) · [R14](papers/witness-2026-12-22/README.md) · [R15](papers/window-2026-12-22/README.md) · [R16–R22](papers/memory-2026-12-23/README.md) · [R23–R36](papers/renewal-2026-12-23/README.md) · [R37–R40](papers/motion-2026-12-23/README.md) · [Search the proofs](https://thantiklermcirony.github.io/bounded-observer/records.html#find) · [Reproduce the checks](papers/records-2026-12-22/CHECKS.md)
+[**Explore the research through 24 December**](https://thantiklermcirony.github.io/bounded-observer/records.html) · [R01–R13](papers/records-2026-12-22/ORDER.md) · [R14](papers/witness-2026-12-22/README.md) · [R15](papers/window-2026-12-22/README.md) · [R16–R22](papers/memory-2026-12-23/README.md) · [R23–R36](papers/renewal-2026-12-23/README.md) · [R37–R40](papers/motion-2026-12-23/README.md) · [R41–R77](papers/measure-2026-12-24/README.md) · [Search the proofs](https://thantiklermcirony.github.io/bounded-observer/records.html#find) · [Reproduce R41–R77](papers/measure-2026-12-24/CHECKS.md)
+
+## What disappears when you count only the successes?
+
+**R77 · A clock with a probe.** A clock makes a step. Look more closely and that step contains three moves. If you attach the probe to every move, will it tell you the same thing? In the model, the answer depends on which records you keep.
+
+| How the probe interacts | Flips among clocks that finish | Clocks that finish among all launches |
+|---|---:|---:|
+| One direct transition | 20.00% | 97.76% |
+| Three smaller transitions | 20.00% | 67.04% |
+
+The designs agree on the unprobed transition at zero energy. They differ in where the probe acts. The [calculation](papers/measure-2026-12-24/R77/Refinement/results.txt) rules out a tempting shortcut. We cannot simply apply the same feedback rule to every smaller move and expect the original prediction to survive. These percentages are **model predictions** at a fixed read time.
+
+**Which observation would settle the difference?** In a separate [six-state model](papers/measure-2026-12-24/R77/Port/README.md), a weaker probe can imitate a stronger one throughout a scan. Move the two levels together instead of in opposite directions and the reading separates to **10.00% versus 26.47%**. The next physical test needs independent calibration and a prediction withheld from the fit.
+
+[**Try the two controls**](https://thantiklermcirony.github.io/bounded-observer/records/R77/Demo/index.html) · [Read R77](papers/measure-2026-12-24/R77/README.md) · [Check the failed rule](papers/measure-2026-12-24/R77/Refinement/README.md) · [How many frequencies suffice?](papers/measure-2026-12-24/R77/Inverse/README.md)
+
+## From a single exchange rule to a working instrument
+
+| Question | Where to start |
+|---|---|
+| Why do finite matrices appear? | [The exchange rule and its converse in Lean](papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L257) |
+| Can every fresh trial miss a memory? | [R42 · Change the experiment midway](papers/measure-2026-12-24/R42/README.md) |
+| What can a clock reveal about an expanding world? | [R47 · A record of expansion](papers/measure-2026-12-24/R47/README.md) |
+| Does curvature belong to the world or the reader? | [R56 · Three readings](papers/measure-2026-12-24/R56/README.md) and [R63 · The biased receiver](papers/measure-2026-12-24/R63/README.md) |
+| What does one probe predict about two? | [R76 · The original bounded addition law returns](papers/measure-2026-12-24/R76/Bridge/README.md) |
+| How does evidence change a human decision? | [Try the observer exercise](https://thantiklermcirony.github.io/bounded-observer/observer.html) |
+
+[**R41–R77 in order**](papers/measure-2026-12-24/README.md) · [41 interactive pages](https://thantiklermcirony.github.io/bounded-observer/records.html#measure) · [1,947 additional Lean entries](proofs/measure.md) · [Reproduction and archive](papers/measure-2026-12-24/CHECKS.md) · [What remains open](docs/assumptions.md)
+
+The new work narrows which descriptions fit a record. Quantum evolution and the specified apparatus remain inputs. A universal law of motion, the particle spectrum and a physical account of subjective experience remain open.
+
+<details>
+<summary>Earlier clock, memory and copying studies through R40</summary>
 
 ## Can two local clocks share one law?
 
@@ -83,6 +116,8 @@ Give three machines a bit. Each copies it perfectly in one tick and resets in tw
 
 The same spectrum of energy levels and the same preparation cost can support **copying or ignoring the input**. The interaction changes. This gives a concrete limit to what equilibrium alone can explain. The result is mathematical. It has yet to face a physical test.
 
+</details>
+
 | Follow a question | Read the result | Check its limits |
 |---|---|---|
 | How much mathematics follows from one exchange rule? | [Finite trace representation](papers/one-law-2026-12-17/THE_ONE_LAW.md) | [Which descriptions can still agree?](papers/records-2026-12-22/read/One-Proof/Counterexample.md) |
@@ -92,7 +127,7 @@ The same spectrum of energy levels and the same preparation cost can support **c
 
 **What would identify the interaction?** Two model machines agree on every smaller group of bits at equilibrium. After a controlled preparation, a single bit can give opposite answers with certainty. [Try the one-bit test](https://thantiklermcirony.github.io/bounded-observer/records.html#witness) · [Follow-up to R13](papers/witness-2026-12-22/README.md) · [Two tests and their error bounds in Lean](papers/witness-2026-12-22/WitnessLaw.lean#L56) · [32 local checks in seven further files](papers/witness-2026-12-22/Checks.md)
 
-The [project proof index](proofs/README.md) lists 6,490 public theorems and lemmas, including supporting results. The [22 December formal directory](papers/records-2026-12-22/PROOFS.md) covers 306 Lean files, including reused prerequisites. The [writer study](papers/records-2026-12-22/read/Inside-Relay/Checks.md) has 90 locally checked declarations in 23 files. [The 402 selected claims](docs/claims.md) include derivations, open tests and failures. These counts describe the record of work. The choice of universal dynamics, physical particle content and the emergence of life and conscious experience remain open.
+The [project proof index](proofs/README.md) lists 8,437 public theorems and lemmas, including supporting results. The [22 December formal directory](papers/records-2026-12-22/PROOFS.md) covers 306 Lean files, including reused prerequisites. The [writer study](papers/records-2026-12-22/read/Inside-Relay/Checks.md) has 90 locally checked declarations in 23 files. [The 406 selected claims](docs/claims.md) include derivations, open tests and failures. These counts describe the record of work. The choice of universal dynamics, physical particle content and the emergence of life and conscious experience remain open.
 
 **Why begin here?** A complete map can show two boundaries with six and four links. An observer can hear identical echoes from both, at every time. Even the best AI given only those echoes has a 50% chance of identifying an equally likely location. Change the available measurement and the difference becomes visible. The framework tells us when to stop improving a predictor and change the experiment.
 

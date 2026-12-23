@@ -65,6 +65,10 @@ def validate():
     run('papers/witness-2026-12-22/verify.py','--portable')
     run('papers/window-2026-12-22/verify.py','--portable')
     assert (R/'papers/window-2026-12-22/Which-law.pdf').read_bytes()==(R/'site/records/Window/Which-law.pdf').read_bytes()
+    measure='papers/measure-2026-12-24'
+    run(measure+'/verify.py','--portable')
+    for pdf in (R/measure).rglob('*.pdf'):
+        assert pdf.read_bytes()==(R/'site/records'/pdf.relative_to(R/measure)).read_bytes(),pdf
     motion='papers/motion-2026-12-23'
     run(motion+'/verify.py','--portable')
     for study in read(motion+'/order.json'):

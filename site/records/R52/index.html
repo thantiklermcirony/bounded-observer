@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two signs, one expansion · Bounded Observer R52</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#152b38;--dim:#536470;--paper:#f6f5ef;--line:#d3dad8;--a:#08776f;--b:#a84525;--accent:#d2ed9c}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1110px;padding:24px 30px 48px;margin:auto}
+a{color:#075e5a;text-underline-offset:3px}a:hover{color:var(--b)}
+h1,h2,p,figure,dl,dd{margin:0}
+nav,.row,.controls,.signs,.caption{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+nav{justify-content:space-between;font-size:14px;margin-bottom:26px}
+.brand,.kicker{font-size:11px;letter-spacing:.13em;text-transform:uppercase;font-weight:750}
+.brand{display:flex;align-items:center;gap:10px}
+h1{font:normal clamp(35px,5vw,62px)/1.05 Georgia,serif;letter-spacing:-.043em}
+.intro{margin:10px 0 22px;color:var(--dim);max-width:800px}
+.controls{gap:14px 22px;justify-content:space-between;margin-bottom:12px}
+.controls label,.label{font-weight:650;font-size:14px}
+button,select{cursor:pointer;min-height:40px;color:var(--ink);background:#fff;border:1px solid #a5b3b6;font:inherit;font-size:14px;border-radius:7px;padding:6px 11px;font-weight:600}
+select{max-width:100%}
+button:not(:disabled):hover,select:hover{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink) inset}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #2873bd;outline-offset:3px}
+button:disabled{opacity:.34;cursor:default}
+button[aria-pressed=true]{background:var(--tone,var(--ink));border-color:transparent;color:white}
+.segment{display:inline-flex}.segment button{border-radius:0;min-width:42px}
+.segment button:first-child{border-radius:7px 0 0 7px}
+.segment button:last-child{border-radius:0 7px 7px 0}
+.segment button+button{margin-left:-1px}
+#prev,#next{font-size:20px;line-height:1}
+.picker{display:flex;align-items:center;gap:6px}
+.snap{display:grid;grid-template-columns:repeat(9,1fr);gap:5px;margin-bottom:14px}
+.snap button{font-size:13px;padding:4px;min-height:36px;color:var(--dim);font-weight:520;border-color:var(--line)}
+.snap button[aria-pressed=true]{background:#deebea;color:#064f4a;border:1px solid #4c938e;font-weight:750}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);padding:16px 0;background:var(--ink);color:white;border-radius:13px}
+.stats div{padding:0 18px;border-left:1px solid #405460}
+.stats div:first-child{border:0}.stats dt{font-size:13px;color:#cfdee0}
+.stats dd{font-size:clamp(19px,2.3vw,27px);margin-top:2px;font-weight:550;letter-spacing:-.028em}
+.stats .gravity dd{color:var(--accent)}
+.note{font-size:13px;color:var(--dim);margin:9px 0 18px}
+.panel,.card{border:1px solid var(--line);border-radius:13px;background:#fff}
+.panel{padding:20px 24px}
+h2{font:normal 26px/1.2 Georgia,serif;letter-spacing:-.025em}
+.caption{justify-content:space-between;gap:6px}
+.callout{font-size:14px;font-weight:600}
+.caption small,.sub{font-size:13px;color:var(--dim)}
+.chart{display:block;width:100%;height:104px;margin-top:12px;overflow:visible}
+.axis{display:grid;grid-template-columns:1fr 2fr 2fr 2fr 1fr;text-align:center;font-size:12px;color:var(--dim);line-height:1.2;margin:4px 0}
+.axis span:first-child{text-align:left}.axis span:last-child{text-align:right}
+.key{display:flex;gap:8px 18px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--dim);margin-top:8px}
+.key i{display:inline-block;width:18px;border-top:3px solid currentColor;margin:0 5px 3px 0}
+.key .back{border-top-style:dashed}
+.rails{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+.rail-labels{height:24px;position:relative;color:var(--dim);font-size:12px}
+.rail-labels span{position:absolute;white-space:nowrap}
+.rail-labels .mid{left:52.63%;transform:translateX(-50%);font-weight:700;color:var(--ink)}
+#tracks{display:block;width:100%;height:116px;overflow:visible}
+.cards{scroll-margin-top:15px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.board{display:grid;gap:14px}
+.card{--tone:var(--a);padding:18px 21px;border-top:4px solid var(--tone)}
+.card.far{--tone:var(--b)}
+.card .kicker,.track{color:var(--tone)}
+.signs{gap:8px}
+.signs button{font-size:19px;line-height:1}
+.readout{display:flex;align-items:center;gap:12px;margin:12px 0}
+.pointer{background:var(--tone);width:57px;height:57px;color:white;display:grid;place-items:center;border-radius:50%;font-size:24px;font-weight:650;flex:none}
+.pointer.blank{background:#ebefee;color:var(--dim)}
+.readout strong{font:normal 23px/1.25 Georgia,serif}
+.band{height:10px;border-radius:5px;background:#dae1e3;display:flex;overflow:hidden}
+.band i{height:100%;background:var(--tone)}
+.band i:first-child{background:#dae1e3}
+.band i:nth-child(2){opacity:.56}
+.probs{display:grid;grid-template-columns:repeat(3,1fr);margin:10px 0;gap:4px}
+.probs dt{font-size:13px;color:var(--dim)}
+.probs dd{font-size:15px;font-weight:650}
+.tiny{font-size:13px;color:var(--dim);border-top:1px solid var(--line);padding-top:8px}
+footer{margin-top:22px;color:var(--dim);font-size:14px;display:grid;gap:10px}
+footer strong{color:var(--ink)}
+@media(min-width:950px){
+.board{grid-template-columns:minmax(0,1fr) 398px}
+.cards{grid-template-columns:1fr;grid-column:2;grid-row:1}
+.panel{grid-column:1;grid-row:1;display:flex;flex-direction:column;justify-content:space-between}
+.card{padding:14px 17px}.readout{margin:9px 0}
+}
+@media(max-width:790px){
+main{padding:18px}
+.controls{gap:10px}.snap{grid-template-columns:repeat(3,1fr)}
+.cards{grid-template-columns:1fr}.stats{grid-template-columns:repeat(6,1fr);row-gap:12px}
+.stats div{grid-column:span 2;padding:0 12px}.stats div:nth-child(n+4){grid-column:span 3}.stats div:nth-child(4){border:0}
+.panel,.card{padding:16px}.stats dt{font-size:12px}.stats dd{font-size:19px}
+}
+@media(max-width:490px){
+main{padding:14px}nav{margin-bottom:18px}.intro{font-size:15px}
+.controls>.row:first-child{width:100%;justify-content:space-between}
+.controls>.row:last-child{gap:6px;justify-content:space-between;width:100%}
+.picker{width:100%}.picker select{flex:1;min-width:0;font-size:15px}
+.stats div{padding:0 8px}.stats dd{font-size:17px}
+.snap{display:none}.controls{margin-bottom:14px}.stats dt,.axis,.rail-labels{font-size:11px}
+.panel,.card{padding:14px}.key{gap:6px 10px;font-size:12px}
+.probs dd{font-size:14px}.probs dt{font-size:12px}
+}
+</style><meta name="description" content="Expansion can leave the signs readable after a second visit in a semiclassical model. A separate interference test compares two prescriptions for gravity.">
+<!-- discovery:start -->
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/records/R52/">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/records/R52/">
+<meta property="og:title" content="Two signs, one expansion · Bounded Observer R52">
+<meta property="og:description" content="Expansion can leave the signs readable after a second visit in a semiclassical model. A separate interference test compares two prescriptions for gravity.">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Two signs, one expansion · Bounded Observer R52">
+<meta name="twitter:description" content="Expansion can leave the signs readable after a second visit in a semiclassical model. A separate interference test compares two prescriptions for gravity.">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta name="twitter:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/records/R52/",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/records/R52/",
+ "name": "Two signs, one expansion · Bounded Observer R52",
+ "description": "Expansion can leave the signs readable after a second visit in a semiclassical model. A separate interference test compares two prescriptions for gravity.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ },
+ "dateModified": "2026-12-24"
+}
+</script>
+<!-- discovery:end -->
+</head>
+<body><div style="font:500 14px/1.5 system-ui;padding:9px 4%;background:#123f38;color:white"><a style="color:white;text-decoration:underline" href="../../records.html#R52">← R52 · All studies</a> &nbsp; / &nbsp; <a style="color:white;text-decoration:underline" href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/measure-2026-12-24/R52/index.html">Source</a></div><main>
+<nav><span class="brand"><svg width="35" height="24" viewBox="0 0 35 24" aria-hidden="true"><path d="M2 5H28a3.5 3.5 0 0 1 0 7H7a3.5 3.5 0 0 0 0 7h26" stroke="#08776f" stroke-width="2.5" fill="none"/><circle cx="16" cy="5" r="4" fill="#a84525"/><circle cx="16" cy="19" r="4" fill="#152b38"/></svg>Bounded Observer &nbsp; / &nbsp; R52</span>
+<a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/measure-2026-12-24/R52/README.md">Research guide ↗</a></nav>
+<h1>Two signs, one expansion</h1>
+<p class="intro">Two walkers pass the same observer on parallel tracks. Change either <a href="#cards">message below</a>. The local records can change while the expansion rate stays exactly the same in this model.</p>
+<div class="controls">
+<div class="row"><span class="label" id="ll">Launch load λ</span><div class="segment" role="group" aria-labelledby="ll"><button id="low">1/4</button><button id="high">1</button></div></div>
+<div class="row"><label for="sample">Snapshot · x = 1/b</label><div class="picker"><button id="prev" aria-label="Previous snapshot">←</button><select id="sample"></select><button id="next" aria-label="Next snapshot">→</button></div></div>
+</div>
+<div id="snap" class="snap" aria-label="Jump to a snapshot"></div>
+<dl class="stats" aria-live="polite">
+<div><dt>Scale b</dt><dd id="scale"></dd></div>
+<div><dt>Time H₀τ</dt><dd id="time"></dd></div>
+<div class="gravity"><dt>Rate h</dt><dd id="h"></dd></div>
+<div><dt>Energy e</dt><dd id="e"></dd></div>
+<div><dt>Stored q = p/2</dt><dd id="q"></dd></div>
+</dl>
+<p class="note">Both energies are fractions of launch energy. Choose among nine snapshots. Each shows a fresh run with no earlier measurement.</p>
+<div class="board">
+<div class="cards" id="cards"></div>
+<figure class="panel">
+<div class="caption"><h2>Where could each walker be?</h2><span class="callout" id="mean"></span></div>
+<div class="caption"><span class="sub">Probability by step count n · common to both tracks</span><span class="sub" id="peak"></span></div>
+<svg class="chart" id="hist" viewBox="0 0 1032 104" preserveAspectRatio="none" role="img" aria-label="Probability distribution of step count"></svg>
+<div class="axis"><span>0</span><span>32</span><span>64 · turn</span><span>96</span><span>128</span></div>
+<div class="key"><span style="color:var(--a)"><i></i>A visits at 10 and 118</span><span style="color:var(--b)"><i></i>B visits at 60 and 68</span><span>Dashed marks the return</span></div>
+<div class="rails">
+<div class="rail-labels"><span>Site −60</span><span class="mid">Observer · 0</span><span style="right:0">+54</span></div>
+<svg id="tracks" viewBox="0 0 912 116" preserveAspectRatio="none" role="img" aria-label="Outbound and return paths for tracks A and B, aligned at one observer"></svg>
+<div class="key"><span style="color:var(--a)"><b>A</b> starts at −10</span><span style="color:var(--b)"><b>B</b> starts at −60</span><span>Upper rail → out &nbsp; · &nbsp; Lower rail ← back</span></div>
+</div>
+<figcaption class="sub" style="margin-top:8px">The same 129 possible counts appear above and on each track. Bar heights share one scale, with the tallest bar at the current peak. They show probabilities at one instant.</figcaption>
+</figure>
+</div>
+<footer>
+<p><strong>Reading the pointer.</strong> Each visit adds the chosen sign to a five-state pointer. A single visit gives +1 or −1, and a return gives +2 or −2. Zero means blank. This erasure leaves the sign unknown. With equally likely signs, guessing on a blank gives an overall error of half the blank probability.</p>
+<p><strong>What the calculation assumes.</strong> Each count has a binomial distribution with 128 trials and parameter p. The physical site at count n is min(n, 128 − n) minus the source distance. Changing the load changes the evolution. The signs drop out of the homogeneous mean energy and hence out of h² = (1 + x³)² + λx³e.</p>
+<p>The snapshots use rounded numerical solutions and the exact launch condition. Tiny probabilities are estimates from rounded p. These model predictions concern separate snapshots, with no interpolation or observational claim.</p>
+<div class="row"><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/measure-2026-12-24/R52/Record.md">Local records</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/measure-2026-12-24/R52/Trace.md">Expansion trace</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/measure-2026-12-24/R52/fine.txt">Numerical data</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/measure-2026-12-24/R52/README.md">R52 guide</a></div>
+</footer>
+</main>
+<script>
+'use strict';
+// Columns x, time, p, e, h. The launch row follows from the constraint.
+const samples = [
+ [[1,0,0,1,Math.sqrt(4.25)],
+  [0.75000000,0.16970905,0.00748279,0.75049673,1.44944212],
+  [0.55000000,0.41064344,0.02807100,0.55223557,1.17618034],
+  [0.51202963,0.47240169,0.22879026,0.51790367,1.14187727],
+  [0.50000000,0.49331328,0.46688150,0.51006826,1.13206212],
+  [0.47000000,0.54853469,0.93271243,0.50281927,1.10971900],
+  [0.40000000,0.69690534,0.98587669,0.50063318,1.06775752],
+  [0.25000000,1.15050387,0.99722134,0.49980071,1.01658570],
+  [0.12500000,1.83885633,0.99784440,0.49946844,1.00207482]],
+ [[1,0,0,1,Math.sqrt(5)],
+  [0.75000000,0.15863707,0.00040330,0.75049674,1.52916459],
+  [0.55000000,0.39072368,0.05990768,0.55223559,1.20511777],
+  [0.51202963,0.45114668,0.28229847,0.51790467,1.16448563],
+  [0.50000000,0.47166582,0.48018348,0.51006769,1.15298892],
+  [0.47000000,0.52596086,0.90197697,0.50281898,1.12722198],
+  [0.40000000,0.67243369,0.99021885,0.50063315,1.07895158],
+  [0.25000000,1.12338377,0.99805029,0.49980071,1.01946237],
+  [0.12500000,1.81090768,0.99879557,0.49946844,1.00243982]]
+];
+const $ = id => document.getElementById(id);
+const names = ['Launch','Outbound','Approach','Early check','Crossing','After crossing','Return check','Scale 4','Scale 8'];
+const labels = ['Launch','0.75','0.55','Early','0.5','0.47','0.4','Scale 4','Scale 8'];
+let load = 1, step = 3;
+const signs = [1,-1], distances = [10,60];
+const colors = ['#08776f','#a84525'];
+
+function binomial(p) {
+  const v = new Array(129).fill(-Infinity);
+  if (p === 1 || p === 0) { v[128*p] = 0; return v; }
+  v[0] = 128*Math.log1p(-p);
+  const odds = Math.log(p)-Math.log1p(-p);
+  for (let n=1;n<=128;n++) v[n]=v[n-1]+Math.log((129-n)/n)+odds;
+  const total = sumLogs(v);
+  return v.map(x=>x-total);
+}
+
+function sumLogs(v) {
+  const m = Math.max(...v);
+  return m===-Infinity ? m : m+Math.log(v.reduce((s,x)=>s+Math.exp(x-m),0));
+}
+function pointer(v,d) {
+  return [sumLogs(v.slice(0,d)),sumLogs(v.slice(d,128-d)),sumLogs(v.slice(128-d))];
+}
+function pct(logp) {
+  if (logp===-Infinity) return '0%';
+  if (logp < Math.log(.00001)) {
+    let lg = 2+logp/Math.LN10, exponent = Math.floor(lg);
+    let m = +(10**(lg-exponent)).toFixed(2);
+    if (m===10) { m=1; exponent++; }
+    return m+'×10<sup>'+String(exponent).replace('-','−')+'</sup>%';
+  }
+  const p = Math.exp(logp)*100;
+  if (p>99.9995) return '≈100%';
+  return +p.toFixed(p<1||p>=99?3:2)+'%';
+}
+function signed(n) {return n<0?'−'+(-n):n>0?'+'+n:'0';}
+function line(x,y,z,w,color,dashed=false,width=1.6) {
+  return '<line x1="'+x+'" y1="'+y+'" x2="'+z+'" y2="'+w+'" stroke="'+color+'" stroke-width="'+width+'" vector-effect="non-scaling-stroke"'+(dashed?' stroke-dasharray="4 3"':'')+'/>';
+}
+function rect(x,y,w,h,color) {
+  return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+color+'"/>';
+}
+function draw(v) {
+  const peak=Math.max(...v), mode=v.indexOf(peak);
+  $('peak').innerHTML='Peak at n = '+mode+' · '+pct(peak);
+  const heights=v.map(a=>Math.exp(a-peak));
+  let hist = [0,32,64,96,128].map(n=>line(4+n*8,0,4+n*8,104,'#dce5e6',true,1)).join('');
+  hist+=line(0,54,1032,54,'#e2e8e9',true,1);
+  hist+=heights.map((a,n)=>rect(1+n*8,103-100*a,6,100*a,'#26465b')).join('');
+  for (let j=0;j<2;j++) {
+    const x=4+distances[j]*8;
+    hist+=line(x,0,x,104,colors[j],false,2)+line(1032-x,0,1032-x,104,colors[j],true,2);
+  }
+  $('hist').innerHTML=hist+line(0,103,1032,103,'#b0bec4',false,1);
+  $('hist').setAttribute('aria-label','Step count distribution with peak at '+mode+' and visit thresholds 10, 60, 68 and 118.');
+  let rails=rect(470,0,20,116,'#dfe8ec')+line(480,0,480,116,'#364e5c',true);
+  for(let j=0;j<2;j++) {
+    const start=480-8*distances[j], end=start+512, y=21+60*j, c=colors[j];
+    rails+=line(start,y,end,y,c)+line(end,y,end,y+15,c)+line(end,y+15,start,y+15,c,true);
+    for(let i=0;i<2;i++) {
+      const f=i===0?1:-1, cx=start+256, cy=y+15*i;
+      rails+=line(cx-10*f,cy-4,cx,cy,c)+line(cx-10*f,cy+4,cx,cy,c);
+    }
+    rails+=rect(start-5,y-3,10,6,c)+rect(474,y-2,12,4,c)+rect(474,y+13,12,4,c);
+    rails+=heights.map((a,n)=>rect(start+8*Math.min(n,128-n)-3,n<=64?y-20*a:y+15,6,20*a,c)).join('');
+  }
+  $('tracks').innerHTML=rails;
+}
+function buildCard(j) {
+  const id='t'+j, d=distances[j];
+  return '<article class="card '+(j?'far':'near')+'"><div class="caption">'+
+    '<div><div class="kicker">Track '+(j?'B':'A')+' · '+d+' sites away</div><div class="sub">Visits at '+d+' and '+(128-d)+'</div></div>'+
+    '<div class="signs"><span id="'+id+'label" class="label">Sign</span><div role="group" aria-labelledby="'+id+'label" class="segment"><button id="'+id+'p" aria-label="Positive sign">+</button><button id="'+id+'m" aria-label="Negative sign">−</button></div></div></div>'+
+    '<div class="readout" aria-live="polite"><div id="'+id+'ptr" class="pointer"></div><div><div class="sub">Most likely pointer</div><strong id="'+id+'read"></strong></div></div>'+
+    '<div id="'+id+'band" class="band" aria-hidden="true"></div><dl class="probs" id="'+id+'probs"></dl><p class="tiny" id="'+id+'risk"></p></article>';
+}
+function record(j,v) {
+  const s=signs[j], d=distances[j], id='t'+j;
+  const logs=pointer(v,d), best=logs.indexOf(Math.max(...logs));
+  $(id+'p').setAttribute('aria-pressed',String(s===1));
+  $(id+'m').setAttribute('aria-pressed',String(s===-1));
+  $(id+'ptr').textContent=signed(s*best);
+  $(id+'ptr').className='pointer'+(best?'':' blank');
+  $(id+'read').textContent=best===0?'Sign unknown':(best===1?'First visit':'Return recorded')+' · '+signed(s);
+  $(id+'band').innerHTML=logs.map(a=>'<i style="width:'+(100*Math.exp(a))+'%"></i>').join('');
+  $(id+'probs').innerHTML=logs.map((a,k)=>'<div><dt>'+['Blank','Once','Twice'][k]+' · '+signed(k*s)+'</dt><dd>'+((step===0&&k===0)?'100%':pct(a))+'</dd></div>').join('');
+  $(id+'risk').innerHTML='Return still pending <b>'+pct(sumLogs(v.slice(0,128-d)))+'</b> &nbsp;·&nbsp; Fair-bit guess error <b>'+pct(logs[0]-Math.LN2)+'</b>';
+}
+function render() {
+  const [x,t,p,e,h]=samples[load][step];
+  const v=binomial(p);
+  $('sample').value=String(step);
+  $('prev').disabled=step===0; $('next').disabled=step===8;
+  for (let i=0;i<9;i++) $('s'+i).setAttribute('aria-pressed',String(i===step));
+  $('low').setAttribute('aria-pressed',String(load===0));
+  $('high').setAttribute('aria-pressed',String(load===1));
+  $('scale').textContent=(1/x).toFixed(4);
+  $('time').textContent=t.toFixed(5);
+  $('e').textContent=e.toFixed(6);
+  $('h').textContent=h.toFixed(6);
+  $('q').textContent=(p/2).toFixed(6);
+  $('mean').textContent='Mean '+(128*p).toFixed(2)+' steps · p = '+p.toFixed(6);
+  draw(v);record(0,v);record(1,v);
+}
+$('sample').innerHTML=samples[0].map(([x],i)=>'<option value="'+i+'">'+names[i]+' · '+x+'</option>').join('');
+$('snap').innerHTML=labels.map((s,i)=>'<button id="s'+i+'" title="'+names[i]+' · x = '+samples[0][i][0]+'">'+s+'</button>').join('');
+$('cards').innerHTML=buildCard(0)+buildCard(1);
+for (let j=0;j<2;j++) {
+  $('t'+j+'p').addEventListener('click',()=>{signs[j]=1;render();});
+  $('t'+j+'m').addEventListener('click',()=>{signs[j]=-1;render();});
+}
+for(let i=0;i<9;i++) $('s'+i).addEventListener('click',()=>{step=i;render();});
+$('low').addEventListener('click',()=>{load=0;render();});
+$('high').addEventListener('click',()=>{load=1;render();});
+$('sample').addEventListener('change',()=>{step=Number($('sample').value);render();});
+$('prev').addEventListener('click',()=>{step=Math.max(0,step-1);render();});
+$('next').addEventListener('click',()=>{step=Math.min(8,step+1);render();});
+render();
+</script>
+</body>
+</html>

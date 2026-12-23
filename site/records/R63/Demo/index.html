@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Three shapes, one clock · Bounded Observer R63</title>
+<style>
+:root{color-scheme:dark;--bg:#07161e;--line:#2c4450;--dim:#b1c8d2;--fg:#f3f6ef;--cyan:#73d7f1;--lime:#afe9bc;--gold:#ffb779}
+*{box-sizing:border-box}body{margin:0;color:var(--fg);background:radial-gradient(ellipse at 68% 10%,#153644,transparent 59%),var(--bg);font:16px/1.47 system-ui,"Segoe UI",sans-serif}
+main{width:min(94%,1260px);margin:auto;padding:20px 0}
+nav,header,footer,.row,.tools{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+nav{padding-bottom:14px;border-bottom:1px solid var(--line)}
+small,.tag{font-size:.73rem;letter-spacing:.12em;text-transform:uppercase;font-weight:680}
+small{color:var(--cyan)}.tag{border:1px solid #42616e;border-radius:18px;padding:5px 10px;color:var(--lime)}
+header{align-items:end;padding:22px 0}
+h1,h2,h3,p,figure{margin:0}
+h1{font:normal clamp(2.55rem,5vw,4.55rem)/1.05 Georgia,serif;letter-spacing:-.048em}
+header p{max-width:470px;color:#d6e6ed}
+h2{font-size:clamp(1.27rem,1.85vw,1.62rem);font-weight:530;letter-spacing:-.03em;line-height:1.18}
+button,input,summary{cursor:pointer}button{font:600 .9rem system-ui;border:1px solid #3b5b68;border-radius:9px;padding:9px 12px;background:#0a1c26;color:var(--fg)}
+button:hover{background:#244353}
+button[aria-pressed=true]{background:var(--lime);color:var(--bg);border-color:var(--lime)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.grid,.picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.picks{margin:0 0 16px}
+.picks button{display:flex;align-items:center;text-align:left;gap:9px;color:var(--tone);border-radius:15px;min-width:0;overflow:hidden;padding:8px 13px;background:#0d2330}
+.picks button:hover{background:#1c394a}
+.picks button[aria-pressed=true]{border-color:var(--tone);box-shadow:inset 0 0 0 1px var(--tone);background:linear-gradient(115deg,#1a3d4a,#153242)}
+.picks svg{width:34%;height:auto;max-width:125px;flex:none}
+.picks b{display:block;font-size:1.17rem;font-weight:570;line-height:1.28;letter-spacing:-.02em;margin-bottom:3px}
+.picks em{display:block;font:normal .86rem system-ui;color:#c4d6dd}
+.picks i{width:17px;height:17px;border:1px solid #65808b;border-radius:50%;margin-left:auto;flex:none}
+.picks button[aria-pressed=true] i{border:4px solid #173843;box-shadow:0 0 0 1px var(--tone);background:var(--tone)}
+.grid{grid-template-columns:1fr 1.13fr 1fr;align-items:stretch}
+.panel{display:flex;flex-direction:column;min-width:0;gap:15px;border-radius:18px;padding:clamp(15px,1.55vw,22px);background:linear-gradient(145deg,#112c3b,#0d212c);border:1px solid var(--line)}
+.panel h2{margin-top:-7px}
+.fine,figcaption,footer,details{color:var(--dim);font-size:.89rem}
+.late{margin-top:auto}.sep{border-top:1px solid var(--line);padding-top:13px}
+.mono,output,td,.percent{font:normal 1rem "Cascadia Mono",Consolas,monospace;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:25px;margin:5px 0 0;accent-color:var(--cyan);display:block}
+output{color:var(--cyan)}
+.guide{display:flex;justify-content:space-between;color:var(--dim);font-size:.78rem}
+.tools{gap:5px;justify-content:flex-start}
+.tools button{font-size:.83rem;padding:7px 9px;flex:1;white-space:nowrap}
+#face{background:radial-gradient(ellipse at 50% 43%,#1a3d4b,#0b202c 71%);gap:9px}
+#face h2{margin-top:0}
+#dial{display:block;width:min(100%,352px);margin:auto;overflow:visible}
+#dial text{font-family:system-ui,sans-serif;fill:var(--fg)}
+#dial .dialmain{font:normal 36px Georgia,serif;fill:var(--lime)}
+#dial .dialsub{font-size:12.5px;fill:#b5cbd1;letter-spacing:.04em}
+#face figcaption{text-align:center}
+#rows{display:grid;gap:14px}
+.track{background:#071821;height:10px;border-radius:9px;overflow:hidden;margin:7px 0 0}
+.track i{display:block;height:100%;border-radius:9px}
+.call{padding:13px;border-radius:12px;border:1px solid #3d695f;background:#112e32}
+.call.bad{border-color:#85553b;background:#362a24}
+.call h3{font-size:1.11rem;margin-bottom:5px;font-weight:590}
+#why{color:#d1e1e5}
+#reset{font-size:.8rem;padding:5px 11px}
+#cost{font-size:1.15rem;color:var(--lime)}
+#bottom{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;margin:15px 0}
+table{width:100%;border-collapse:separate;border-spacing:4px;font-size:.9rem}
+th{text-align:left;font-weight:560}thead th{text-align:center;color:var(--dim)}
+td{padding:10px 6px;text-align:center;background:#0b1d29;border-radius:6px;font-size:.9rem}
+tr.sel th{color:var(--lime)}
+tr.sel td{outline:1px solid #83c4ac}
+a{color:var(--cyan);text-underline-offset:4px}
+details{border-top:1px solid var(--line);padding:15px 0}
+details p{max-width:950px;margin:10px 0}
+summary{font-weight:540;color:var(--fg)}
+@media(max-width:1050px){header p{max-width:730px}.grid{grid-template-columns:1fr 1fr}#out{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}#out h2,#out small{grid-column:1/-1}.call{grid-column:2;grid-row:3/5}.picks i{display:none}.picks b{font-size:1.05rem}.picks em{font-size:.79rem}#bottom{grid-template-columns:1fr}}
+@media(max-width:700px){main{width:93%}.grid{grid-template-columns:1fr}#out{display:flex}.picks{gap:6px}.picks button{flex-direction:column;text-align:center;padding:7px 2px;gap:5px}.picks svg{width:88%;max-width:105px}.picks b{font-size:clamp(.8rem,3.65vw,1rem)}.picks em{font-size:.75rem}.tag,small{font-size:.65rem}.row{gap:7px}table,td{font-size:.8rem}td{padding:8px 3px}.tools button{padding:7px 5px}header{padding:17px 0}h1{font-size:clamp(2.1rem,9vw,3rem)}}
+</style><meta name="description" content="A biased instrument in a flat internal geometry can reproduce the entire final memory of a curved case. Matched transverse directions protect the comparison in the specified family.">
+<!-- discovery:start -->
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/records/R63/Demo/">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/records/R63/Demo/">
+<meta property="og:title" content="Three shapes, one clock · Bounded Observer R63">
+<meta property="og:description" content="A biased instrument in a flat internal geometry can reproduce the entire final memory of a curved case. Matched transverse directions protect the comparison in the specified family.">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Three shapes, one clock · Bounded Observer R63">
+<meta name="twitter:description" content="A biased instrument in a flat internal geometry can reproduce the entire final memory of a curved case. Matched transverse directions protect the comparison in the specified family.">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta name="twitter:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/records/R63/Demo/",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/records/R63/Demo/",
+ "name": "Three shapes, one clock · Bounded Observer R63",
+ "description": "A biased instrument in a flat internal geometry can reproduce the entire final memory of a curved case. Matched transverse directions protect the comparison in the specified family.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ },
+ "dateModified": "2026-12-24"
+}
+</script>
+<!-- discovery:end -->
+</head><body><div style="font:500 14px/1.5 system-ui;padding:9px 4%;background:#123f38;color:white"><a style="color:white;text-decoration:underline" href="../../../records.html#R63">← R63 · All studies</a> &nbsp; / &nbsp; <a style="color:white;text-decoration:underline" href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/measure-2026-12-24/R63/Demo/index.html">Source</a></div>
+<main>
+<nav><div class="row"><svg width="31" height="31" viewBox="-17 -17 34 34" aria-hidden="true" fill="none" stroke="#73d7f1" stroke-width="1.4"><circle r="14"/><path d="M14 0 L-7 -12.12 V12.12 Z"/><circle r="4"/></svg><small>Bounded Observer / R63</small></div><span class="tag">Model experiment</span></nav>
+<header><h1>Three shapes, one clock</h1><p>Start with the same geometry, expansion and total stress. Change the hidden control surface. Which label will a three-level quantum clock report when the volume doubles?</p></header>
+<div class="picks" role="group" aria-label="Choose the true internal surface">
+<button data-model="0" style="--tone:var(--cyan)"><svg aria-hidden="true" viewBox="-66 -41 132 82"></svg><span><b>Hyperbolic</b><em>K = −1 · UHL</em></span><i></i></button><button data-model="1" style="--tone:var(--lime)"><svg aria-hidden="true" viewBox="-66 -41 132 82"></svg><span><b>Flat</b><em>K = 0</em></span><i></i></button><button data-model="2" style="--tone:var(--gold)"><svg aria-hidden="true" viewBox="-66 -41 132 82"></svg><span><b>Spherical</b><em>K = +1</em></span><i></i></button>
+</div>
+<div class="grid">
+<section class="panel"><div class="row"><small>01 &nbsp; Set the reader</small><button id="reset">Reset</button></div>
+<h2>How much phase?</h2>
+<div><div class="row"><label for="gain">Phase gain</label><output id="times" for="gain"></output></div>
+<input id="gain" type="range" min="0" max="2000" step="1" value="1000">
+<div class="guide"><span>0×</span><span>1× calibrated</span><span>2×</span></div></div>
+<div class="tools"><button data-gain="0">0×</button><button data-gain="0.5">0.5×</button><button data-gain="1">1×</button><button data-gain="2">2×</button></div>
+<div class="sep"><p>Reader bias along x</p><p class="fine">Change x relative to y. Hold this setting fixed across all three rivals.</p></div>
+<div class="tools"><button data-bias="1">−0.15</button><button data-bias="0">Balanced</button><button data-bias="2">+0.15</button></div>
+<div class="sep late"><p class="fine">Initial material energy per cell</p><div id="cost" class="mono"></div><p id="costnote" class="fine"></p></div>
+</section>
+<figure id="face" class="panel"><small>02 &nbsp; Follow the phase</small><h2 id="which">Hyperbolic trial</h2>
+<svg id="dial" viewBox="-180 -158 360 316" role="img" aria-label="Final clock phase with three readout directions"></svg>
+<figcaption id="integral" class="mono"></figcaption></figure>
+<section class="panel" id="out"><small>03 &nbsp; Read the record</small><h2>Chance of each label</h2>
+<div id="rows"></div>
+<div class="call" id="call" aria-live="polite"><h3 id="verdict"></h3><p class="fine" id="why"></p></div>
+<p class="fine late">These are outcome probabilities for one specified input. They do not give the chance that a theory of nature is true.</p>
+</section></div>
+<div id="bottom">
+<section class="panel"><small>All three trials</small><h2>Actual surface → reported label</h2>
+<table aria-label="Outcome probabilities with rows for actual surfaces, columns for reported labels"><thead><tr><th scope="col">Input</th><th scope="col">Hyperbolic</th><th scope="col">Flat</th><th scope="col">Spherical</th></tr></thead><tbody id="matrix"></tbody></table>
+<p class="fine" id="accuracy"></p>
+</section>
+<section class="panel"><small>Try to fool the clock</small><h2>A flat surface can imitate a saddle</h2>
+<p>At the calibrated gain, a small imbalance between x and y shifts a flat trial toward the hyperbolic label. An intermediate bias can match the entire phase exactly.</p>
+<div class="tools"><button id="challenge">Try biased flat</button><button id="control">Compare balanced UHL</button></div>
+<p class="fine">A bias along z that preserves x–y symmetry is different. With x bias zero, the verified model gives over 99.999% correct for each trial at 1× across the tested z range [−0.15, +0.15].</p>
+</section></div>
+<details><summary>What does the clock measure, and what does it cost?</summary>
+<p>The surface describes possible states of internal controls. The shapes above illustrate the local curvature sign. They do not depict the shape of the universe.</p>
+<p>The clock responds to unequal expansion u = log(aₓ/aᵧ). Its coupling ends at doubled volume V = 2. Each trial supplies a rounded integral I = ∫ (2 − V)³ u dt over the active interval. The display multiplies it by Ω = 5,454,000 × gain. The outer track advances counterclockwise for positive phase. A full turn leaves the probabilities unchanged.</p>
+<p>For the reported label k = −1, 0, +1 the probability is [(1 + 2 cos(ΩI + 2πk/3))/3]². At zero gain all trials return the flat label. A confident answer alone does not distinguish the alternatives.</p>
+<p>The three-level system gravitates through its mean energy and pressure. At launch strength ε = 1 and L = 1/16, the initial material energy per cell including rest energy is 16 Ω ħ<sub>eff</sub>. This is a scale for the entire cell, not a marginal cost of one recorded bit. The zero setting is a mathematical limit. Only the final readout is recomputed here.</p></details>
+<footer><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/measure-2026-12-24/R63/Demo/README.md">Exhibit guide</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/measure-2026-12-24/R63/README.md">Experiment</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/measure-2026-12-24/R63/Memory/README.md">Record and calibration</a></footer>
+</main><script>
+'use strict';
+const labels=['Hyperbolic','Flat','Spherical'],colors=['#73d7f1','#afe9bc','#ffb779'];
+const integral=[[3.835880859e-7,0,-3.844377909e-7],[7.822118144e-7,3.987896982e-7,1.45184654e-8],[-1.50356317e-8,-3.987896915e-7,-7.833940449e-7]];
+const turn=2*Math.PI;
+function distribution(phase){
+ return [-1,0,1].map(k=>((1+2*Math.cos(phase+k*turn/3))/3)**2);
+}
+function trial(i,b,g){
+ const omega=g*5454000,I=integral[b][i],phase=omega*I,p=distribution(phase);
+ return {I,omega,phase,p,energy:16*omega,top:p.indexOf(Math.max(...p))};
+}
+const $=id=>document.getElementById(id);
+const pick=[...document.querySelectorAll('[data-model]')],biases=[...document.querySelectorAll('[data-bias]')],gains=[...document.querySelectorAll('[data-gain]')];
+function surface(kind){
+ let s='';
+ for(let sweep=0;sweep<2;sweep++)for(let j=-6;j<=6;j++){
+  let path='';
+  for(let n=-25;n<=25;n++){
+   const x=sweep?n/25:j/6,y=sweep?j/6:n/25;
+   const z=kind===0?15*(x*x-y*y):kind===1?0:13*(1-x*x-y*y);
+   const a=29*x+31*y,b=10*y-12*x-z;
+   path+=(n===-25?'M':'L')+a.toFixed(2)+' '+b.toFixed(2);
+  }
+  s+='<path d="'+path+'" fill="none" stroke="currentColor" stroke-width="'+(j%3===0?1.55:1)+'" opacity="'+(j%3===0?.98:.58)+'"/>';
+ }
+ return s;
+}
+const xy=(r,a)=>[r*Math.cos(a),-r*Math.sin(a)].map(x=>x.toFixed(3));
+function path(r,a,b){
+ const pts=xy(r,a),q=xy(r,b);
+ return 'M'+pts+' A'+r+' '+r+' 0 '+(Math.abs(a-b)>Math.PI?1:0)+' '+(a>b?1:0)+' '+q;
+}
+function dial(ph){
+ let html='<defs><radialGradient id="rim"><stop stop-color="#1d4556"/><stop offset="1" stop-color="#0b1e2b"/></radialGradient></defs>';
+ html+='<circle r="102" fill="url(#rim)" stroke="#324f60"/><circle r="79" fill="none" stroke="#42606b" stroke-dasharray="2 6"/>';
+ for(let i=0;i<90;i++){
+  const a=i*turn/90;
+  html+='<path d="M'+xy(i%5?105:100,a)+'L'+xy(111,a)+'" stroke="'+(i%5?'#476574':'#95acbb')+'"/>';
+ }
+ for(let i=0;i<3;i++){
+  const a=(1-i)*turn/3,c=colors[i],p=xy(117,a),v=xy(143,a);
+  html+='<path d="'+path(117,a-turn/6+.025,a+turn/6-.025)+'" fill="none" stroke="'+c+'" stroke-width="5" opacity=".74"/>';
+  html+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="7.5" fill="'+c+'" stroke="#0c202b" stroke-width="3"/>';
+  html+='<text text-anchor="middle" x="'+v[0]+'" y="'+(+v[1]+(i===1?4:i===0?-6:15))+'" font-size="13" font-weight="600" style="fill:'+c+'">'+labels[i]+'</text>';
+ }
+ const rem=ph%turn;
+ if(Math.abs(rem)>1e-8)html+='<path d="'+path(90,0,rem)+'" fill="none" stroke="#fff3dc" stroke-width="3" stroke-linecap="round"/>';
+ const tip=xy(90,ph);
+ html+='<path d="M'+xy(70,ph)+'L'+xy(103,ph)+'" stroke="#fff3dc" stroke-width="2"/><circle cx="'+tip[0]+'" cy="'+tip[1]+'" r="13" fill="#faffef" opacity=".18"/><circle cx="'+tip[0]+'" cy="'+tip[1]+'" r="6" fill="#fff8e8"/>';
+ html+='<g text-anchor="middle"><text y="-28" class="dialsub">PHASE</text><text y="12" class="dialmain">'+sign(ph*360/turn,1)+'°</text><text y="37" class="dialsub">'+sign(ph,5)+' rad</text></g>';
+ return html;
+}
+function sign(x,k){return (x>0?'+':'')+x.toFixed(k).replace('-','−')}
+function pct(x){return x===0?'0%':x>=1-1e-14?'100%':x<.0000001?'&lt;0.00001%':x>.9999999?'&gt;99.99999%':(100*x).toFixed(x>.99||x<.01?5:2)+'%'}
+let model=0,bias=0;
+function update(){
+ const g=+$('gain').value/1000,Q=[0,1,2].map(i=>trial(i,bias,g)),r=Q[model];
+ $('times').textContent=g.toFixed(3)+'×';
+ pick.forEach((el,i)=>el.setAttribute('aria-pressed',i===model));
+ biases.forEach(el=>el.setAttribute('aria-pressed',+el.dataset.bias===bias));
+ gains.forEach(el=>el.setAttribute('aria-pressed',+el.dataset.gain===g));
+ $('cost').innerHTML=r.energy.toLocaleString('en-US',{maximumFractionDigits:0})+' ħ<sub>eff</sub>';
+ $('costnote').textContent=g?'Includes rest energy. Ω = '+r.omega.toLocaleString('en-US',{maximumFractionDigits:0})+'.':'Zero gain is the mathematical limit.';
+ $('which').textContent=labels[model]+' trial';
+ $('dial').innerHTML=dial(r.phase);
+ $('dial').setAttribute('aria-label','Unwrapped phase '+sign(r.phase,6)+' radians');
+ $('integral').textContent='I = '+sign(r.I*1e7,7)+' × 10⁻⁷';
+ $('rows').innerHTML=r.p.map((p,i)=>'<div><div class="row"><span style="color:'+colors[i]+'">'+labels[i]+'</span><span class="percent">'+pct(p)+'</span></div><div class="track"><i style="width:'+p*100+'%;background:'+colors[i]+'"></i></div></div>').join('');
+ const ties=r.p.filter(x=>Math.max(...r.p)-x<1e-11).length>1;
+ $('verdict').textContent=ties?'Two labels tie':labels[r.top]+' leads';
+ $('call').className='call'+(ties||model!==r.top||!g?' bad':'');
+ $('why').textContent=!g?'Every input returns flat. This setting carries no information.':ties?'Two labels have the same probability.':r.top!==model?'The most likely label is wrong. Check the bias and phase gain.':r.p[model]<.9?'The correct label leads, but other outcomes remain plausible.':'The selected input usually gives the correct label. Compare the other trials below.';
+ $('matrix').innerHTML=Q.map((q,i)=>'<tr class="'+(i===model?'sel':'')+'"><th scope="row">'+labels[i]+'</th>'+q.p.map((p,k)=>'<td style="background:rgba('+(i===k?'68,180,141':'230,124,72')+','+(.025+.32*p)+')">'+pct(p)+'</td>').join('')+'</tr>').join('');
+ $('accuracy').innerHTML='Correct with equal prior weights &nbsp; <strong>'+pct(Q.reduce((s,q,i)=>s+q.p[i]/3,0))+'</strong>. The outline marks your selected row.';
+}
+function select(i,b,g){model=i;bias=b;$('gain').value=g*1000;update()}
+pick.forEach((el,i)=>{el.querySelector('svg').innerHTML=surface(i);el.onclick=()=>{model=i;update()}});
+biases.forEach(el=>el.onclick=()=>{bias=+el.dataset.bias;update()});
+gains.forEach(el=>el.onclick=()=>select(model,bias,+el.dataset.gain));
+$('gain').oninput=update;
+$('reset').onclick=$('control').onclick=()=>select(0,0,1);
+$('challenge').onclick=()=>select(1,1,1);
+update();
+</script></body></html>

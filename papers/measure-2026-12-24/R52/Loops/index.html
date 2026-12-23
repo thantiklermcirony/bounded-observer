@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When two paths meet · Bounded Observer R52</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#142d3d;--sub:#506673;--a:#00756c;--b:#ae421d;--line:#d4dddc}
+body{margin:0;background:#f5f5ee;color:var(--ink);font:16px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1080px;margin:auto;padding:24px}
+header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header,b.tag{font-weight:750;letter-spacing:.12em;text-transform:uppercase;font-size:12px}
+a{color:#075e5a;text-underline-offset:3px}
+h1,h2,p,figure{margin:0}
+h1,h2{font-family:Georgia,serif;letter-spacing:-.04em;font-weight:400;line-height:1.08}
+h1{font-size:clamp(35px,5.5vw,62px);margin:25px 0 12px}
+h2{font-size:26px}
+.intro{max-width:780px;color:var(--sub)}
+.tools{margin:22px 0 14px}
+label,.tools span{font-size:14px;font-weight:650}
+button,select{font:600 15px system-ui;color:inherit;cursor:pointer;border:1px solid #a7b8ba;background:white;padding:8px 13px;border-radius:8px;min-height:42px}
+button:hover,select:hover{border-color:var(--a)}
+button:focus-visible,select:focus-visible{outline:3px solid #397dc9;outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+.group{display:inline-flex}.group button{border-radius:0}
+.group button:first-child{border-radius:8px 0 0 8px}.group button:last-child{border-radius:0 8px 8px 0;margin-left:-1px}
+.grid{display:grid;grid-template-columns:31% 1fr;gap:14px}
+figure{border:1px solid var(--line);border-radius:15px;background:white;padding:20px;min-width:0}
+.diagram{background:var(--ink);color:white;display:flex;flex-direction:column;justify-content:space-between;border:0}
+.diagram svg{max-width:290px;width:100%;display:block;margin:auto}
+.diagram p{font-size:14px;color:#d9e6ea}
+svg text{fill:currentColor;font:600 13px system-ui}
+.edge{fill:none;stroke:#8cdbce;stroke-width:4;stroke-linecap:round}
+#last.rev{stroke:#ff9d72;stroke-dasharray:8 7}
+#mark{font-size:19px;fill:#ffad85}
+.scores{display:grid;grid-template-columns:1fr 1fr;margin:15px 0;gap:7px}
+.scores div{background:#f1f4f3;padding:13px;border-radius:9px}
+.scores small{display:block;font-size:13px;font-weight:650}
+.scores strong{font-size:clamp(21px,3vw,32px);letter-spacing:-.045em;font-weight:640;line-height:1.3}
+sup{font-size:.65em}
+.mean{color:var(--b)}.branch{color:var(--a)}
+.note,footer{color:var(--sub);font-size:14px}
+.chart{display:flex;height:212px;margin:26px 0 13px;padding:0 0 26px 47px;position:relative}
+#dots{display:flex;position:relative;flex:1;isolation:isolate}
+.rule{position:absolute;z-index:-2;border-top:1px dashed #cbd7db;width:100%}
+.rule span{position:absolute;transform:translateY(-50%);right:calc(100% + 7px);white-space:nowrap;font-size:11px;color:var(--sub)}
+.col{position:relative;flex:1;padding:0;border:0;background:transparent;border-radius:5px;min-width:0}
+.col[aria-pressed=true],.col:hover{background:#dcefe980;box-shadow:0 0 0 1px #97bdb8}
+.col i{position:absolute;transform:translate(-50%,50%);width:11px;height:11px;border:1px solid white;left:42%;background:var(--a);border-radius:50%}
+.col i:last-child{background:var(--b);left:58%;border-radius:2px}
+.col span{position:absolute;left:50%;bottom:-22px;transform:translateX(-50%);font-size:11px;font-weight:550;color:var(--sub)}
+.col[aria-pressed=true] span{color:var(--a);font-weight:850}
+#focus{font-size:14px;font-weight:650;color:var(--a)}
+.blurb{margin:16px 0;background:#e4ece7;border-radius:11px;padding:15px 18px}
+footer{display:grid;gap:10px}
+nav{justify-content:flex-start;font-weight:600}
+@media(max-width:830px){main{padding:16px}.grid{grid-template-columns:1fr}.diagram{display:grid;grid-template-columns:44% 1fr;gap:10px}.diagram svg{grid-row:1/3}.diagram b{align-self:end}.diagram p{align-self:start}}
+@media(max-width:520px){main{padding:13px}.tools .row{width:100%;gap:5px}button,select{font-size:14px;padding:8px 10px}figure{padding:14px}.diagram{padding:12px;grid-template-columns:46% 1fr}.diagram p{font-size:13px}.scores div{padding:10px 7px}.scores small{font-size:11px}.chart{padding-left:40px}.col span{font-size:10px}.col:nth-of-type(even) span{bottom:-32px}.chart{margin-bottom:26px}.col i{width:9px;height:9px;left:35%}.col i:last-child{left:65%}.rule span{font-size:10px}h2{font-size:23px}}
+@media(max-width:530px){svg text{font-size:18px}#mark{font-size:22px}}
+</style>
+</head>
+<body><main>
+<header>Bounded Observer · R52 <a href="../README.md">Guide ↗</a></header>
+<h1>When two paths meet</h1>
+<p class="intro">A walker starts at 0. Two paths reach the opposite corner, 2. What chance does a detector there have of finding it? Change one edge, then increase the number of squares sharing the expansion.</p>
+<div class="row tools">
+<div class="row"><span id="edge">Square</span><div class="group" role="group" aria-labelledby="edge"><button id="ordinary">Ordinary</button><button id="reversed">Reversed edge</button></div></div>
+<div class="row"><label for="copies">Copies in the source</label><select id="copies"></select></div>
+</div>
+<div class="grid">
+<figure class="diagram">
+<b class="tag" id="phase">Same phase</b>
+<svg viewBox="0 0 250 240" role="img" aria-label="Two paths around the square from site zero through sites one and three to site two">
+<path class="edge" d="M125 203 L34 116 L125 29 M125 203 L216 116"/>
+<path id="last" class="edge" d="M216 116 L125 29"/>
+<g fill="#8cdbce"><path d="M72 152l11 2-8 8zM81 65l-2 11-8-8zM178 152l-11 2 8 8z"/></g>
+<g stroke="white" stroke-width="2" fill="#142d3d"><circle cx="34" cy="116" r="17"/><circle cx="216" cy="116" r="17"/><circle cx="125" cy="203" r="17"/></g>
+<circle cx="125" cy="29" r="25" fill="none" stroke="#d5e9a4" stroke-dasharray="3 4"/><circle cx="125" cy="29" r="17" fill="#d5e9a4"/>
+<g text-anchor="middle"><text x="125" y="34" style="fill:#142d3d">2</text><text x="125" y="208">0</text><text x="34" y="121">1</text><text x="216" y="121">3</text><text id="mark" x="197" y="62"></text><text x="125" y="104" style="fill:#d5e9a4">Detector ↑</text><text x="125" y="142">Start ↓</text></g>
+</svg>
+<p id="explain"></p>
+</figure>
+<figure>
+<div class="row"><h2>Probability at corner 2</h2><span id="focus"></span></div>
+<div class="scores" aria-live="polite">
+<div class="branch"><small>● Expanding branch</small><strong id="p1"></strong></div>
+<div class="mean"><small>■ Mean source</small><strong id="p2"></strong></div>
+</div>
+<p class="note">Read just the first square at the same log scale Y = 10π√5 / 10⁶ in every run.</p>
+<div class="chart"><div id="dots" role="group" aria-label="Choose a copy count. Probability in percent on a logarithmic scale."></div></div>
+<figcaption class="note">Each column doubles the copies. Each dashed interval above the zero row divides the percentage by 1,000. Zero has its own row. Select a column for values.</figcaption>
+</figure>
+</div>
+<p class="blurb" id="insight" aria-live="polite"></p>
+<figure style="margin:16px 0">
+<h2>Can the signal come back?</h2>
+<p class="note" style="margin-top:8px">A separate comparison uses 100,000,001 ordinary squares and the expanding-branch law. The probe stays the same. Every other square has the same individual state in both preparations. Only the correlations between squares change.</p>
+<div class="scores"><div><small>Independent inputs</small><strong>&lt; 0.0003%</strong></div><div class="branch"><small>Correlated inputs</small><strong>&gt; 96.5%</strong></div></div>
+<p class="note">The shared scale can respond to large fluctuations in total energy even at the same mean. A classical mixture of different expansion histories can also give a contrast. <a href="Correlations.md">Read the bound and its limits</a></p>
+</figure>
+<footer>
+<p><b>What changes with size?</b> All squares launch independently at 0. The initial volume grows with their number. The mean law uses the conserved mean energy. The expanding branch takes a square root of the joint energy expression before evolution. The copies can become correlated. Only one is read.</p>
+<p><b>What changes with the edge?</b> The +1 or −1 is a relative phase factor. An ordinary pair of routes can represent two operations that commute. Applying X then Z on one route and Z then X on the other produces the reversed case because XZ = −ZX.</p>
+<p>These are calculated predictions under two assumed laws. The ordinary points use numerical phase integration at a fixed calibrated scale. Reversing one edge gives exact cancellation. No physical measurement is reported.</p>
+<nav><a href="README.md">One square</a><a href="Many.md">Many copies</a><a href="results.txt">Single results</a><a href="many.txt">Copy results</a></nav>
+</footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const branch=[0.9491598133,0.4804726045,0.3275680868,0.2223998609,0.1129285891,0.0439139691,0.0140841649,0.0040189856,0.0010755661,0.0002783515,0.0000708147];
+const mean=1.92097106854e-13;
+let reverse=false, index=0;
+function pair(i,rev){return rev?[0,0]:[branch[i],mean];}
+function pos(p){return p===0?0:100*(1+Math.log10(p)/18);}
+function percent(p){
+ if(!p)return '0%';
+ if(p<1e-7)return (p*1e13).toFixed(3)+'×10<sup>−11</sup>%';
+ return Number((100*p).toPrecision(5))+'%';
+}
+function render(){
+ const n=2**index, [a,b]=pair(index,reverse);
+ $('ordinary').setAttribute('aria-pressed',String(!reverse));
+ $('reversed').setAttribute('aria-pressed',String(reverse));
+ $('copies').value=String(index);
+ $('focus').textContent=n+' '+(n===1?'square':'squares');
+ $('phase').textContent=reverse?'Opposite phases':'Same phase';
+ $('last').setAttribute('class',reverse?'edge rev':'edge');
+ $('mark').textContent=reverse?'−1':'+1';
+ $('explain').textContent=reverse?'The two routes have opposite signs. Their amplitudes cancel at 2 under both laws.':'The shortest routes add with the same sign. The probability depends on how all the paths evolve.';
+ $('p1').innerHTML=percent(a);
+ $('p2').innerHTML=percent(b);
+ $('insight').textContent=reverse?'The reversed square has only two distinct energies. For each possible energy of the other copies, evolution on this square reduces to an identity term and a single hop. Neither connects 0 directly to 2.':index===0?'One square gives the largest contrast here. The expanding branch predicts a hit roughly 95 times in 100. The mean law predicts almost none. Try 1,024 squares.':'The branch probability for one square is about '+(branch[0]/a).toLocaleString('en-US',{maximumSignificantDigits:3})+' times the value for '+n.toLocaleString('en-US')+' copies. The mean prediction stays fixed. The contrast shrinks even though the detector and scale are unchanged.';
+ for(let i=0;i<branch.length;i++){
+   const button=$('c'+i), [u,v]=pair(i,reverse);
+   button.setAttribute('aria-pressed',String(index===i));
+   button.setAttribute('aria-label',2**i+' copies, expanding branch '+(u*100).toPrecision(5)+' percent, mean '+(v*100).toPrecision(5)+' percent');
+   button.innerHTML='<span>'+2**i+'</span><i style="bottom:'+pos(u)+'%"></i><i style="bottom:'+pos(v)+'%"></i>';
+ }
+}
+$('copies').innerHTML=branch.map((_,i)=>'<option value="'+i+'">'+2**i+'</option>').join('');
+$('dots').innerHTML=['100%','0.1%','10⁻⁴%','10⁻⁷%','10⁻¹⁰%','10⁻¹³%','Zero'].map((l,i)=>'<div class="rule" style="bottom:'+(100-i*100/6)+'%"><span>'+l+'</span></div>').join('')+
+branch.map((_,i)=>'<button class="col" id="c'+i+'"></button>').join('');
+for(let i=0;i<branch.length;i++)$('c'+i).addEventListener('click',()=>{index=i;render();});
+$('ordinary').addEventListener('click',()=>{reverse=false;render();});
+$('reversed').addEventListener('click',()=>{reverse=true;render();});
+$('copies').addEventListener('change',()=>{index=Number($('copies').value);render();});
+render();
+</script></body></html>

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Four shapes, one reading · R71</title>
+<style>
+*{box-sizing:border-box}
+body{background:#faf8f2;margin:0;color:#132e35;font:16px/1.42 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1100px;padding:24px 30px;margin:auto}
+header,nav,.row,.switcher,.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
+header,nav,.label,summary{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.07em;text-transform:uppercase}
+header{border-bottom:1px solid #b8c8bc;padding-bottom:14px}
+h1,h2,p{margin:0}h1{font:normal clamp(38px,5vw,62px)/1.1 Georgia,serif;letter-spacing:-.04em;margin:22px 0 9px}
+.intro{font-size:17px;color:#435e60;max-width:800px}
+.switcher{margin:21px 0 14px}
+.group{display:flex;gap:6px}
+button{border:1px solid #abc2b9;border-radius:8px;padding:11px 17px;font:600 15px system-ui;color:#204544;background:#fffcf4;cursor:pointer}
+button[aria-pressed=true]{background:#16463f;color:#fff;border-color:#16463f}
+button:hover,button:focus-visible{outline:2px solid #61a8a1}
+#match{border-color:#246956;background:#e1efe7}
+.exhibit{border-radius:14px;background:#102e35;padding:22px 26px;color:#f2f3ec}
+.row .label{color:#9dc8c0}#result{font-weight:600;color:#f6ca8a}
+#tracks{display:grid;gap:0;margin-top:14px}
+.line{display:grid;grid-template-columns:184px 1fr 110px;gap:20px;align-items:center;height:63px;border-top:1px solid #2b484e}
+.identity{display:flex;align-items:center;gap:10px}
+.identity strong{font:normal 20px/1.2 Georgia,serif}
+.identity small{color:#bfceca;display:block;font:12px ui-monospace,monospace;line-height:1.4}
+.track{position:relative;height:100%;background:repeating-linear-gradient(to right,#40606466 0 1px,transparent 1px 25%);border-right:1px solid #40606466}
+.band{position:absolute;height:18px;top:calc(50% - 9px);background:var(--ink);border:1px solid var(--ink);opacity:.48;border-radius:5px}
+.pin{position:absolute;top:50%;background:var(--ink);width:14px;height:14px;box-shadow:0 0 0 3px #102e35;border-radius:50%;transform:translate(-50%,-50%)}
+.digit{font:600 18px ui-monospace,monospace;text-align:right;color:var(--ink)}
+.spot{background:var(--ink);width:9px;height:9px;flex-shrink:0;border-radius:2px}
+.axis{display:flex;margin:0 130px 0 204px;color:#aac2c2;justify-content:space-between;font:12px ui-monospace,monospace}
+.legend{font-size:13px;color:#c0d3cd;margin-top:15px}
+#outcome{font-size:17px;border-left:3px solid #248471;margin:16px 0 20px;padding-left:14px;min-height:48px}
+.station{display:grid;grid-template-columns:1.18fr 1fr;gap:18px}
+.card{border:1px solid #c5d4cb;background:#fffefa;border-radius:12px;padding:17px 21px}
+input{accent-color:#1d7c72;height:23px;min-width:0;width:100%;cursor:pointer}
+.control{display:grid;grid-template-columns:105px 1fr 70px;gap:14px;align-items:center;font-size:14px;margin:8px 0 0}
+output{text-align:right;font:14px ui-monospace,monospace}
+#reset{padding:4px 9px;font-size:13px}
+svg{width:100%;display:block;height:auto;max-height:110px;margin:7px 0}
+#note,details p{font-size:14px;line-height:1.42;color:#45595c}
+details{margin:18px 0;border-top:1px solid #bdcac6;padding-top:14px}summary{cursor:pointer}details p{margin-top:8px}
+a{color:#185e56;text-underline-offset:4px}
+@media(max-width:780px){
+main{padding:18px 15px}.switcher{gap:9px}.switcher .group{width:100%}button{font-size:14px;padding:10px 12px}.station{grid-template-columns:1fr}.exhibit{padding:16px 14px}.line{grid-template-columns:1fr 92px;height:auto;gap:0 6px;padding-top:8px}.track{grid-column:1/3;grid-row:2;height:33px}.digit{font-size:16px}.axis{margin:3px 0 0}.identity strong{font-size:17px}.identity small{display:inline;margin-left:6px}.band{height:14px;top:calc(50% - 7px)}.card{padding:15px}.spot{width:7px;height:7px}.control{grid-template-columns:96px 1fr 60px;gap:10px}
+header,nav,.label,summary{font-size:11px}.row{gap:3px}.intro,#outcome{font-size:16px}}
+</style></head>
+<body><main>
+<header><span>Bounded Observer &nbsp; / &nbsp; R71</span><span>Model experiment</span></header>
+<h1>Four shapes, one reading</h1>
+<p class="intro">Can you tell how a field curves if you don’t know its exact launch speed? Give each model a little freedom. Then change what the memory records.</p>
+<section class="switcher">
+<div class="group"><button id="plain" aria-pressed="true">One region</button><button id="dual" aria-pressed="false">Two regions</button></div>
+<button id="match">Match all four readings</button>
+</section>
+<section class="exhibit">
+<div class="row"><span class="label" id="unit">Weighted time</span><span id="result"></span></div>
+<div id="tracks"><div class="line" style="--ink:#f7bf78"><div class="identity"><i class="spot"></i><div><strong>Spherical</strong><small>q = +1</small></div></div><div class="track"><div class="band" id="bar0"></div><span class="pin" id="pin0"></span></div><span class="digit" id="value0"></span></div>
+<div class="line" style="--ink:#a2deff"><div class="identity"><i class="spot"></i><div><strong>Flat</strong><small>q = 0</small></div></div><div class="track"><div class="band" id="bar1"></div><span class="pin" id="pin1"></span></div><span class="digit" id="value1"></span></div>
+<div class="line" style="--ink:#8af0c5"><div class="identity"><i class="spot"></i><div><strong>Hyperbolic</strong><small>q = −1</small></div></div><div class="track"><div class="band" id="bar2"></div><span class="pin" id="pin2"></span></div><span class="digit" id="value2"></span></div>
+<div class="line" style="--ink:#e4b5fe"><div class="identity"><i class="spot"></i><div><strong>Hyperbolic</strong><small>q = −2</small></div></div><div class="track"><div class="band" id="bar3"></div><span class="pin" id="pin3"></span></div><span class="digit" id="value3"></span></div>
+</div>
+<div class="axis"><span id="low"></span><span id="mid"></span><span id="high"></span></div>
+<p class="legend">Each band spans all allowed speeds. The dot marks the selected speed. Both views use log area time.</p>
+</section>
+<p id="outcome" aria-live="polite"></p>
+<div class="station">
+<section class="card"><div class="bar"><span class="label">Launch speed &nbsp; ±1%</span><button id="reset">Set all to 6</button></div>
+<label class="control"><span>q = +1</span><input type="range" id="vel0" min="5.94" max="6.06" step="0.0000001" value="6"><output id="speed0">6.0000</output></label>
+<label class="control"><span>q = 0</span><input type="range" id="vel1" min="5.94" max="6.06" step="0.0000001" value="6"><output id="speed1">6.0000</output></label>
+<label class="control"><span>q = −1</span><input type="range" id="vel2" min="5.94" max="6.06" step="0.0000001" value="6"><output id="speed2">6.0000</output></label>
+<label class="control"><span>q = −2</span><input type="range" id="vel3" min="5.94" max="6.06" step="0.0000001" value="6"><output id="speed3">6.0000</output></label>
+</section>
+<section class="card">
+<span class="label">How the memory counts</span>
+<svg viewBox="0 0 400 115" role="img" aria-label="Signed weights across the path of the source">
+<path d="M25 10V107M25 58H385" stroke="#9aaca8" fill="none"/>
+<path d="M205 7V105" stroke="#91a99b" stroke-dasharray="3 5"/>
+<path id="curve" stroke="#137265" stroke-width="2.7" fill="#9fddc378"/>
+<g font-size="13" fill="#336560" font-family="monospace"><text x="9" y="22">+</text><text x="9" y="104">−</text><text x="256" y="108">field distance</text></g></svg>
+<p id="note"></p>
+</section>
+</div>
+<details><summary>What the experiment assumes</summary>
+<p>The labels describe the geometry of the possible values of the field. The model uses one turn of spatial twist. Time is measured by the logarithm of the transverse area. The rules assigning weights to field distances are calibrated in advance.</p>
+<p>The graphs show noiseless central trajectories computed by numerical integration. The paper separately bounds how accurately a specified quantum memory can distinguish the four possibilities. That bound requires a very large finite source, a prepared register and a joint readout. Other field laws may mimic a given observation.</p>
+</details>
+<nav><a href="../Signal/Robust.md">Two-region result</a><a href="../Inverse/README.md">Unknown geometry</a><a href="../README.md">All R71 studies</a></nav>
+</main>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const laws=[1,0,-1,-2],speed=[6,6,6,6];
+function kernel(x){let z=(x/1.3)**2;return z<1?16*z*z*(1-z)**2:0}
+function path(q,v){
+  // RK4 for s in [0,1/4] and composite Simpson integration of the response.
+  let u=0,p=v,S=0,T=0;
+  const n=2400,h=.25/n;
+  function force(s,z){return -Math.exp(2*s)*(q>0?Math.sin(2*z)/2:q===0?z:Math.sinh(2*Math.sqrt(-q)*z)/(2*Math.sqrt(-q)))}
+  for(let i=0;i<=n;i++){
+    let w=(i===0||i===n)?1:i%2?4:2;
+    S+=w*kernel(u);T+=w*kernel(2*u);
+    if(i===n)break;
+    const s=i*h,b=force(s,u),c=p+h*b/2,d=force(s+h/2,u+h*p/2),e=p+h*d/2,f=force(s+h/2,u+h*c/2),g=p+h*f,j=force(s+h,u+h*e);
+    u+=h/6*(p+2*c+2*e+g);p+=h/6*(b+2*d+2*f+j);
+  }
+  return [S*h/3,(S/2-T)*h/3*1e6];
+}
+const ranges=laws.map(k=>[path(k,6.06),path(k,5.94)]);
+let mode=0;
+
+function show(){
+  const lo=mode?200:.0875,hi=mode?1100:.0917;
+  const coord=v=>100*(v-lo)/(hi-lo),vals=laws.map((k,i)=>path(k,speed[i])[mode]);
+  el("plain").setAttribute("aria-pressed",String(!mode));el("dual").setAttribute("aria-pressed",String(!!mode));
+  el("unit").textContent=mode?"Difference · millionths of a time unit":"Weighted time";
+  el("low").textContent=lo;el("high").textContent=hi;el("mid").textContent=((hi+lo)/2).toFixed(mode?0:4);
+  for(let i=0;i<4;i++){
+    let [a,b]=ranges[i].map(c=>coord(c[mode]));
+    el("bar"+i).style.left=a+"%";el("bar"+i).style.width=(b-a)+"%";el("pin"+i).style.left=coord(vals[i])+"%";
+    el("value"+i).textContent=vals[i].toFixed(mode?2:7);el("speed"+i).textContent=speed[i].toFixed(5);el("vel"+i).value=speed[i];
+  }
+  const match=vals.every(v=>v.toFixed(7)==="0.0896000");
+  el("result").textContent=mode?"Four separate bands":match?"Four identical readings":"All four bands overlap";
+  el("outcome").textContent=mode?"The second weighting cancels the part a constant speed would contribute. Move any slider. The four ranges stay separate throughout the allowed speeds.":match?"The first memory reads 0.0896000 in all four models. Keep the same launch speeds and select Two regions to tell the models apart.":"An unknown speed can hide the curvature. Select Match all four readings to find a different speed for each model that makes the first result identical.";
+  el("note").textContent=mode?"Subtract time near the start and add time farther along. The difference measures how the source slows down.":"Count time spent in one region, with the strongest weight in its interior. A fast launch spends less time there.";
+  let curve="M25 58";
+  for(let i=0;i<=300;i++){let r=1.3*i/300;curve+=" L"+(25+i*1.2).toFixed(2)+" "+(58-45*(mode?kernel(r)/2-kernel(2*r):kernel(r))).toFixed(3)}
+  el("curve").setAttribute("d",curve+" Z");
+}
+el("plain").addEventListener("click",()=>{mode=0;show()});
+el("dual").addEventListener("click",()=>{mode=1;show()});
+el("reset").addEventListener("click",()=>{speed.fill(6);show()});
+el("match").addEventListener("click",()=>{
+  for(let i=0;i<4;i++){
+    let a=5.94,b=6.06;
+    for(let j=0;j<30;j++){let c=(a+b)/2;if(path(laws[i],c)[0]>.0896)a=c;else b=c}
+    speed[i]=Number(((a+b)/2).toFixed(7))
+  }
+  mode=0;show()
+});
+for(let i=0;i<4;i++)el("vel"+i).addEventListener("input",()=>{speed[i]=Number(el("vel"+i).value);show()});
+show();
+</script></body></html>

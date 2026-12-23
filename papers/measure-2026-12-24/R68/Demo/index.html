@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The last reunion · Bounded Observer</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#153435;background:#f8f6ef;font:16px/1.5 system-ui,sans-serif}
+main{width:min(1100px,92%);margin:auto;padding:1.6rem 0 2rem}
+header,footer,.line,.buttons{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+header,footer{font-size:.8rem;border-bottom:1px solid #b2c5bb;padding-bottom:1rem}
+header strong,.tag,.legend{text-transform:uppercase;font-weight:700;letter-spacing:.1em;font-size:.76rem}
+header strong:before{content:"";display:inline-block;width:.68rem;height:.68rem;background:#bf5725;border-radius:50%;margin-right:.6rem}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font:normal clamp(2.6rem,6vw,5rem)/1.06 Georgia,serif;letter-spacing:-.04em}
+h1{margin:1.4rem 0 .7rem}
+h2{font-size:clamp(1.8rem,3vw,2.65rem);margin:.7rem 0}
+h3{font-size:1.6rem;letter-spacing:-.02em;margin:.4rem 0}
+.lede{max-width:780px;font-size:1.12rem;color:#395353}
+.grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);margin:1.5rem 0}
+.stage,.controls{padding:clamp(1rem,2.6vw,2rem)}
+.stage{background:#0f3436;color:#fbf5e6;border-radius:16px 0 0 16px}
+.controls{background:#e2ebe2;border-radius:0 16px 16px 0}
+.stage .tag,.stage .legend{color:#a3dac9}
+#orbit{width:100%;display:block;max-height:315px}
+.axis{display:flex;justify-content:space-between;font-size:.82rem;color:#405857}
+label{font-weight:650}
+input{display:block;width:100%;accent-color:#146256;margin:1.3rem 0 .3rem;cursor:pointer}
+output,.num{font-variant-numeric:tabular-nums}
+output{font-weight:700;font-size:1.15rem}
+button{cursor:pointer;font:600 .84rem system-ui;background:transparent;color:inherit;border:1px solid #89a99c;padding:.45rem .8rem;border-radius:20px}
+button:hover,button:focus-visible{background:#fefff9}
+.buttons{justify-content:flex-start;margin:.9rem 0;gap:.5rem}
+#turns{font-size:2.5rem;line-height:1.2;margin-top:1rem;font-family:Georgia,serif}
+#why{color:#314d4b;font-size:.94rem;margin:.55rem 0}
+#wait{font-size:1.1rem;font-weight:650}
+.small{font-size:.9rem;color:#425e58;margin:.5rem 0}
+.below{padding:1.3rem 0;border-top:1px solid #b2c5bb}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:1.2rem}
+.card{background:#fffdf8;border:1px solid #d6ded1;border-radius:14px;padding:1.2rem}
+.card svg{width:100%;display:block}
+.card strong{color:#096458}.card:last-child strong{color:#a14419}
+footer{margin-top:1rem;border-top:1px solid #b2c5bb;border-bottom:0;padding:1rem 0}
+a{color:inherit;text-underline-offset:4px}
+@media(max-width:720px){.grid,.cards{grid-template-columns:1fr}.stage{border-radius:14px 14px 0 0}.controls{border-radius:0 0 14px 14px}header{gap:.4rem}.lede{font-size:1rem}.cards{gap:.7rem}h1{font-size:2.7rem}}
+</style>
+</head>
+<body>
+<main>
+<header><strong>Bounded Observer</strong><span>R68 &nbsp; / &nbsp; A thought experiment in gravity</span></header>
+<h1>The last reunion</h1>
+<p class="lede">Two clocks leave the same place in opposite directions. Space wraps around, but it also expands. Can the clocks ever come together to compare what they recorded?</p>
+<div class="grid">
+<section class="stage">
+<div class="line"><span class="tag">01 &nbsp; One pair of streams</span><span>Relative travel</span></div>
+<svg id="orbit" viewBox="0 0 450 302" role="img" aria-label="Combined distance towards the first winding">
+<circle cx="225" cy="152" r="112" fill="none" stroke="#335a59" stroke-width="19"/>
+<circle cx="225" cy="152" r="112" fill="none" stroke="#8db3a7" stroke-width="5" stroke-dasharray="1.5 16.093"/>
+<circle id="arc" cx="225" cy="152" r="112" fill="none" transform="rotate(-90 225 152)" stroke="#8ae0c0" stroke-width="12"/>
+<path d="M225 18 V56" stroke="#fff9e5" stroke-width="2"/>
+<circle id="end" cx="225" cy="40" r="7" fill="#ffab70" stroke="#153435" stroke-width="2"/>
+<g text-anchor="middle" fill="#fbf5e6" font-family="system-ui">
+<text x="225" y="11" font-size="12">Start / one turn</text>
+<text id="percent" x="225" y="155" font-size="38" font-family="Georgia"></text>
+<text x="225" y="181" font-size="14">of the first turn</text>
+<text id="outcome" x="225" y="296" font-size="17" font-weight="600"></text>
+</g></svg>
+<p id="wait" aria-live="polite"></p>
+</section>
+<section class="controls">
+<div class="line"><label for="density">Launch density δ</label><output id="value" for="density"></output></div>
+<input type="range" id="density" min="1" max="25" step=".01" value="16">
+<div class="axis"><span>1</span><span>Denser →</span><span>25</span></div>
+<div class="buttons"><button id="low">δ = 4</button><button id="edge">Near cutoff</button><button id="reset">Reset</button></div>
+<div class="tag">Whole future at this density</div>
+<div id="turns" class="num"></div>
+<p id="why"></p>
+<p class="small">The cutoff is δ ≈ 15.86849. Only strictly lower values allow a finite return. One time unit is the launch circumference divided by the speed of light.</p>
+</section>
+</div>
+<section class="below">
+<div class="tag">02 &nbsp; Three pairs · a different experiment</div>
+<h2>Same gravity. Different meetings.</h2>
+<p>Three equal pairs travel in perpendicular directions in a repeating cube. Turn all three paths together. Their combined density and pressure stay identical. Their alignment with the cube changes. Each diagram tracks one pair.</p>
+<div class="line" style="margin-top:1.1rem"><label for="trip">Relative travel in box widths</label><output id="travel" for="trip"></output></div>
+<input id="trip" type="range" min="0" max="1000" step="1" value="1000">
+<div class="axis"><span>Launch</span><span>Limiting reach at δ = 20</span></div>
+<div class="cards">
+<div class="card"><div class="tag">Along a side</div><h3>First reunion at 1 width</h3><svg id="aligned" viewBox="0 0 400 170" role="img" aria-label="Coordinate distances for the axis-aligned path"></svg><strong id="yes"></strong></div>
+<div class="card"><div class="tag">Tilted in the cube</div><h3>First reunion needs 3 widths</h3><svg id="rotated" viewBox="0 0 400 170" role="img" aria-label="Coordinate distances for the rotated path"></svg><strong id="no"></strong></div>
+</div>
+<p class="small">A meeting requires whole numbers in all three rows at once. A different direction of motion can be invisible to a record of total pressure. The second experiment uses transparent crossings and a different expansion history from the first.</p>
+</section>
+<footer><a href="../README.md">Research guide</a><a href="../Return/README.md">Return calculation</a><a href="../Tensor/README.md">Why gravity agrees</a><span>Model predictions · no measured data</span></footer>
+</main>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const R=3.9835267742676976,E0=Math.sqrt(2)+Math.sqrt(5),limit=1.18638876835959;
+function rates(x,y){
+ const [z,D]=y,u=1-x,c=Math.exp(-4*z/3),q=u**4*c;
+ const f=Math.sqrt(1+q),g=Math.sqrt(4+q),W=Math.sqrt(3*(f+g)/E0+D*D*u**6/E0**2);
+ return [6*D*u*u/(E0*W),6*c*(1/f+1/g)/W,6/(u**4*W)];
+}
+function step(x,y,h){
+ const plus=(a,k)=>y.map((v,i)=>v+a*k[i]);
+ const a=rates(x,y),b=rates(x+h/2,plus(h/2,a)),c=rates(x+h/2,plus(h/2,b)),d=rates(x+h,plus(h,c));
+ return y.map((v,i)=>v+h*(a[i]+2*b[i]+2*c[i]+d[i])/6);
+}
+function time(d){
+ const goal=Math.sqrt(d);
+ if(goal>=R)return Infinity;
+ let x=0,y=[0,0,0];
+ for(let i=0;i<6000;i++){
+    const h=Math.min(.002,.02*(1-x)),next=step(x,y,h);
+    if(next[1]>=goal){
+      let a=0,b=h;
+      for(let n=0;n<32;n++){let m=(a+b)/2;if(step(x,y,m)[1]<goal)a=m;else b=m}
+      return step(x,y,b)[2]/goal;
+    }
+    y=next;x+=h;
+ }
+ throw Error("Outside display precision");
+}
+function show(){
+ const d=+el("density").value,n=R/Math.sqrt(d),r=Math.min(1,n),a=2*Math.PI*r;
+ const ok=n>1,t=time(d);
+ el("value").textContent=d.toFixed(2);
+ el("arc").setAttribute("stroke-dasharray",112*a+" 1000");
+ el("end").setAttribute("cx",225+112*Math.sin(a));el("end").setAttribute("cy",152-112*Math.cos(a));
+ el("percent").textContent=(100*r).toFixed(2)+"%";
+ el("outcome").textContent=ok?"The clocks can compare":"The clocks never reunite";
+ el("wait").textContent=ok?"First meeting after "+(t>1e5?t.toExponential(3):t.toFixed(3))+" time units.":"Even unlimited time leaves a gap.";
+ el("turns").textContent=n.toFixed(5)+" turns";
+ el("why").textContent=ok?"If they pass through each other, they can meet "+(Math.ceil(n)-1)+" time"+(n>2?"s":"")+" after launch.":"They fall short by "+((1-n)*100).toFixed(3)+"% of one turn. A light signal can still travel farther.";
+}
+function bars(id,values,color){
+ let html="";
+ for(let i=0;i<3;i++){
+   const y=34+i*52;
+   html+='<text x="6" y="'+(y+5)+'" font-size="17" fill="#364c47">'+("xyz"[i])+'</text><path d="M34 '+y+'h280" stroke="#e0e4da" stroke-width="9"/>';
+   html+='<path d="M34 '+y+'h'+(values[i]*230)+'" stroke="'+color+'" stroke-width="9"/>';
+   html+='<path d="M34 '+(y-11)+'v22 M264 '+(y-11)+'v22" stroke="#254746" stroke-width="1.5"/>';
+   html+='<circle cx="'+(34+values[i]*230)+'" cy="'+y+'" r="6" fill="'+color+'"/>';
+   html+='<text x="393" text-anchor="end" y="'+(y+6)+'" font-size="18" fill="#254746">'+values[i].toFixed(3)+'</text>';
+ }
+ el(id).innerHTML=html+'<text x="34" y="14" text-anchor="middle" font-size="12">0</text><text x="264" y="14" text-anchor="middle" font-size="12">1</text>';
+}
+function travel(){
+ const s=limit*el("trip").value/1000;
+ el("travel").textContent=s.toFixed(4);
+ bars("aligned",[s,0,0],"#076855");bars("rotated",[s/3,s*2/3,s*2/3],"#b24b17");
+ el("yes").textContent=s>=1?"One reunion since launch":"No reunion yet";
+ el("no").textContent="No reunion in the entire future";
+}
+el("density").addEventListener("input",show);
+el("trip").addEventListener("input",travel);
+for(const [id,d] of [["reset",16],["edge",15.86],["low",4]])el(id).addEventListener("click",()=>{el("density").value=d;show()});
+show();travel();
+</script>
+</body></html>

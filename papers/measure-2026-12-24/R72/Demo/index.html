@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The first arrival · R72</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f6ee;color:#122e37;font:16px/1.5 system-ui,sans-serif}
+main{margin:auto;max-width:1100px;padding:24px 32px}
+nav,footer,.row{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+nav,footer{padding:12px 0;border-block:1px solid #c7d3cf;font-size:14px}
+a{color:#006c63;text-underline-offset:3px}
+b,output{font-variant-numeric:tabular-nums}
+h1{font:normal clamp(44px,6vw,76px)/1.03 Georgia,serif;letter-spacing:-.04em;margin:24px 0 12px}
+p{margin:8px 0 16px;max-width:78ch}
+.intro{font-size:18px}
+.layout{display:grid;grid-template-columns:32% 1fr;gap:24px;margin:24px 0}
+.panel{background:#fffefa;border:1px solid #c7d3cf;border-radius:14px;padding:20px;min-width:0}
+h2{font-size:21px;margin:0 0 14px;line-height:1.25;letter-spacing:-.02em}
+input,select{width:100%;accent-color:#006c63;margin:5px 0 10px;cursor:pointer;font:inherit}
+select,button{padding:8px 10px;border:1px solid #90a9a4;color:#122e37;background:white;border-radius:7px}
+button{font:600 14px/1.35 system-ui;cursor:pointer}
+button:hover,button:focus-visible{background:#ecf5ee;color:#07372f;box-shadow:0 0 0 2px #195751}
+#match{background:#006c63;color:white;flex:1}
+.action{display:flex;gap:8px;margin:8px 0 16px}
+label,.small{font-size:14px}
+.tag{letter-spacing:.1em;text-transform:uppercase;font-weight:700;font-size:12px}
+output{font-weight:650;color:#006c63}
+.dark{border-radius:11px;padding:16px 20px;background:#122e37;color:white}
+.dark output{color:#abe6dc}
+.dark input{accent-color:#90dcc0;margin-bottom:0}
+#track{display:block;width:100%;margin:7px 0}
+#outcome{font-size:clamp(19px,2.3vw,26px);font-weight:600;color:#006c63;margin:18px 0 10px}
+.measures{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.measures div{border-left:2px solid #c7d3cf;padding-left:10px}
+.measures b{display:block;font-size:clamp(16px,2vw,24px);font-weight:550}
+#bands{margin:18px 0 8px}
+.band{display:grid;align-items:center;grid-template-columns:34px 1fr 9.9em;gap:6px;font:14px/1.9 ui-monospace,monospace}
+.bar{background:#edf1ee;position:relative;height:10px;border-radius:2px}
+.band i{background:#6d9093;position:absolute;height:10px;border-radius:2px}
+.band em{height:20px;top:-5px;position:absolute;border-left:3px solid #963e25}
+.chosen{color:#006c63;font-weight:bold}
+.chosen i{background:#10a791}
+#note{border-top:1px solid #c7d3cf;padding-top:12px}
+#matchInfo{color:#963e25}
+@media(max-width:760px){main{padding:14px}.layout{grid-template-columns:1fr;gap:12px}.panel{padding:14px}h1{font-size:44px}.band{font-size:12px}.dark{padding:14px}.measures div{padding-left:5px}.intro{font-size:16px}.measures .small{font-size:12px}.row{gap:5px}}
+.compare{margin-bottom:24px}.compare h2{margin-top:6px}.compare .tag{color:#006c63}.chart{overflow:auto}.chart table{font-variant-numeric:tabular-nums;width:100%;text-align:right;border-collapse:collapse}.chart td,.chart th{padding:10px;border-bottom:1px solid #cad5d0;white-space:nowrap}.chart th:first-child{text-align:left}.chart td:last-child{background:#dcf0e9;font-weight:bold;color:#006c63}
+@media(max-width:760px){.chart thead{display:none}.chart tr{display:grid;grid-template-columns:1fr 1fr;gap:3px}.chart td,.chart th{padding:5px;font-size:14px;text-align:left}.chart th{grid-column:1/3}.chart td:before{display:block;font-size:12px;font-weight:400}.chart td:nth-child(2):before{content:"Final lag"}.chart td:nth-child(3):before{content:"Final turn"}.chart td:nth-child(4):before{content:"Earlier turn"}.chart td:nth-child(5):before{content:"Final ÷ earlier"}}
+</style></head>
+<body><main>
+<nav><strong>BOUNDED OBSERVER &nbsp; / &nbsp; R72</strong><a href="../README.md">Research guide</a></nav>
+<h1>The first arrival</h1>
+<p class="intro">A disturbance starts out of sight. How much can one station learn from the first instant it feels a change?</p>
+<div class="layout">
+<section class="panel">
+<h2>Set up the signal</h2>
+<label for="q">Field geometry</label>
+<select id="q"><option value="1">Spherical · +1</option><option value="0">Flat · 0</option><option value="-1" selected>Hyperbolic · −1</option><option value="-2">Hyperbolic · −2</option></select>
+<div class="row"><label for="b">First changed site</label><output id="dist"></output></div>
+<input id="b" type="range" min="2" max="17" value="8">
+<div class="row"><label for="speed">Launch speed</label><output id="sv"></output></div>
+<input id="speed" type="range" min="5.94" max="6.06" value="6" step=".001">
+<div class="row"><label for="amp">Initial turn</label><output id="av"></output></div>
+<input id="amp" type="range" min=".7" max="1.3" value="1" step=".000001">
+<div class="action"><button id="match">Match two slowdowns</button><button id="reset">Reset</button></div>
+<p class="small" id="matchInfo"></p>
+<p class="small" id="note">The observer knows the starting tick and the measuring units. It has to infer the arrival time and geometry. It never sees these settings.</p>
+</section>
+<section class="panel" aria-label="Receiver">
+<div class="dark">
+<div class="row"><label for="tick" class="tag">Elapsed time</label><output id="time"></output></div>
+<svg id="track" viewBox="0 0 600 80" role="img" aria-label="Front advancing towards the receiver at left"></svg>
+<input id="tick" aria-label="Elapsed ticks" type="range" min="0" max="16" value="8">
+</div>
+<div id="outcome" aria-live="polite"></div>
+<div class="measures"><div><span class="small">Radial lag</span><b id="dx"></b></div><div><span class="small">Turn</span><b id="dy"></b></div><div><span class="small">Lag ÷ turn²</span><b id="rho"></b></div></div>
+<div id="bands"></div>
+<p id="explain" class="small"></p>
+</section></div>
+<section class="panel compare">
+<span class="tag">A harder test &nbsp; / &nbsp; Two stations</span>
+<h2>What if both readings match?</h2>
+<p>Keep the initial speed at 6. Change when the radial motion happens within each tick. At tick 16 a flat model can now give the same lag and turn as a hyperbolic one. Each row below uses its own launch strength and timing.</p>
+<div class="chart">
+<table><thead><tr><th>Law</th><th>Final lag</th><th>Final turn</th><th id="earlyHead">Earlier turn</th><th>Final ÷ earlier</th></tr></thead><tbody id="compareBody"></tbody></table>
+</div>
+<div class="action"><button id="second" aria-pressed="false">Reveal the earlier station</button></div>
+<p id="pairedResult" class="small" aria-live="polite"></p>
+<a href="../Limit/README.md">Why the two-station comparison works</a>
+</section>
+<p class="small">This is a classical simulation of the field values on a 64-site ring. The orange dot shows the first possible influence. The readout keeps the first detected change. Both readings use millionths of their own units. The ratio uses the original units. The shapes describe field values, separate from the shape of space.</p>
+<footer><span>Daniel John Murray &nbsp; / &nbsp; 24 December 2026</span><a href="../Cone/README.md">Equations</a><a href="../Cone/results.txt">Verified ranges</a><a href="../Cone/Quantum.md">Quantum assumptions</a></footer>
+</main>
+<script>
+"use strict";
+const ranges=[[[0.7514,0.7754],[0.7848,0.8104],[0.8194,0.8468],[0.8554,0.8847]],[[1.3064,1.3532],[1.3964,1.4487],[1.4918,1.55],[1.593,1.6577]],[[1.9763,2.0523],[2.173,2.2624],[2.3868,2.4912],[2.6189,2.7402]],[[2.7364,2.8464],[3.1103,3.2479],[3.528,3.6981],[3.9939,4.2018]],[[3.561,3.7084],[4.2038,4.4019],[4.9449,5.2052],[5.7968,6.133]],[[4.4242,4.6104],[5.4496,5.721],[6.6732,7.055],[8.1273,8.6495]],[[5.3007,5.5251],[6.8436,7.2021],[8.7556,9.2976],[11.1099,11.8976]],[[6.1665,6.4268],[8.3819,8.8423],[11.2415,11.9927],[14.899,16.0604]],[[6.9996,7.2912],[10.061,10.6387],[14.1885,15.2098],[19.684,21.366]],[[7.78,8.0967],[11.8772,12.5886],[17.6628,19.0296],[25.6968,28.0969]],[[8.4905,8.8245],[13.8271,14.6893],[21.7401,23.5455],[33.2196,36.6019]],[[9.1167,9.4588],[15.9073,16.9383],[26.5064,28.8651],[42.5947,47.3105]],[[9.6469,9.987],[18.1145,19.3331],[32.0595,35.1118],[54.2359,60.7494]],[[10.0725,10.4001],[20.4457,21.8715],[38.5099,42.4269],[68.6414,77.5637]],[[10.3878,10.6921],[22.8979,24.5511],[45.9821,50.9721],[86.4098,98.5405]]];
+const $=s=>document.getElementById(s), num=s=>Number($(s).value), qs=[1,0,-1,-2], names=["+1","0","−1","−2"];
+const arr=f=>Array.from({length:64},(_,i)=>f(i)), plus=i=>(i+1)%64, minus=i=>(i+63)%64;
+function sc(q,u){
+ const t=20*(u-Math.max(.1,Math.min(1.55,u))),v=Math.tanh(t),x=u+(v-t)/20,g=1-v*v;
+ if(q===1)return [Math.sin(x),g*Math.cos(x)];
+ if(q===0)return [x,g];
+ let a=Math.sqrt(-q);return [Math.sinh(a*x)/a,g*Math.cosh(a*x)];
+}
+function run(q,dist,v,amp){
+ let b=dist-1,phi=arr(i=>amp*Math.max(0,i-32-b)/64),p=arr(()=>v),l=arr(()=>0),x=arr(()=>.15),ratio=0;
+ let hist=[];
+ for(let n=0;n<=16;n++){
+    let dx=n<2?0:1e6*(hist[0]+ratio*(hist[1]-hist[0])-x[32]),dy=1e6*phi[32];
+    hist.push(x[32]);
+    if(dx>.25){
+      let score=1e6*dx/dy**2;
+      let label=ranges[n-2].findIndex(([a,b])=>score>=a&&score<=b);
+      return {n,dx,dy,score,label};
+    }
+    if(n===16)break;
+    let B=(64+n)*(n===0?.5:1),r=1/(64.5+n);
+    const s=x.map(u=>sc(q,u)),df=arr(i=>phi[plus(i)]-phi[i]+(i===63?amp*(32-b)/64:0));
+    const flux=arr(i=>s[i][0]*s[plus(i)][0]*Math.sin(df[i]));
+    for(let i=0;i<64;i++){
+      let j=plus(i),k=minus(i);
+      p[i]-=B*(2*x[i]-x[j]-x[k]+s[i][1]*(s[j][0]*(1-Math.cos(df[i]))+s[k][0]*(1-Math.cos(df[k]))));
+      l[i]-=B*(flux[k]-flux[i]);
+    }
+    for(let i=0;i<64;i++){
+      x[i]+=r*p[i]/2;
+      let [a,c]=sc(q,x[i]);
+      phi[i]+=r*l[i]/a**2;p[i]+=r*l[i]**2*c/a**3;x[i]+=r*p[i]/2;
+    }
+    ratio+=64.5*r;
+ }
+ return null;
+}
+function match(){
+ let ref=run(1,2,6,1),l=.96,r=1;
+ for(let i=0;i<40;i++){let x=(l+r)/2;if(run(-2,2,6,x).dx<ref.dx)l=x;else r=x;}
+ let a=(l+r)/2;return [ref,run(-2,2,6,a),a];
+}
+let paired=false;
+const pair=match();
+function draw(){
+ let dist=num("b"),tick=num("tick"),v=num("speed"),amp=num("amp"),q=num("q");
+ if(paired)amp=pair[2];
+ let h=run(q,dist,v,amp),seen=h&&tick>=h.n;
+ $("time").textContent=tick+" / 16 ticks";$("dist").textContent=dist===17?"Beyond range":dist+" links";
+ $("sv").textContent=v.toFixed(3);$("av").textContent=(amp*100).toFixed(paired?3:1)+"%";
+ let pos=i=>15+33.5*i,front=Math.max(0,dist-tick);
+ $("track").innerHTML='<path d="M15 36H584" stroke="#668088" stroke-width="2"/><path d="M'+pos(dist)+' 36H'+pos(front)+'" stroke="#e5ac69" stroke-width="3"/>'+
+ Array.from({length:18},(_,i)=>'<circle cx="'+pos(i)+'" cy="36" r="'+(i===0?10:i===front?8:4)+'" fill="'+(i===front?"#ffbc70":i===0?"#aeffe5":"#a8c5c6")+'"/>').join("")+
+ '<g font-family="system-ui" font-size="19" fill="#d1e6e3"><text x="4" y="72">Receiver</text><text text-anchor="end" x="592" y="72">Launch at '+dist+'</text></g>';
+ $("outcome").textContent=seen?(h.label<0?"Outside the four models":"Tick "+h.n+" · detected q = "+names[h.label]):tick<16?"No change yet":"No arrival within 16 ticks";
+ $("dx").textContent=seen?h.dx.toFixed(5):"0";$("dy").textContent=seen?h.dy.toFixed(2):"0";$("rho").textContent=seen?h.score.toFixed(4):"—";
+ $("bands").innerHTML="";
+ if(seen){
+    let row=ranges[h.n-2],x=row[0][0],w=row[3][1]-x,p=t=>100*(t-x)/w;
+    $("bands").innerHTML=row.map(([a,b],i)=>'<div class="band '+(i===h.label?"chosen":"")+'"><span>'+names[i]+'</span><div class="bar"><i style="left:'+p(a)+'%;width:'+(p(b)-p(a))+'%"></i>'+(i===h.label?'<em style="left:'+p(h.score)+'%"></em>':'')+'</div><span>'+a.toFixed(4)+'–'+b.toFixed(4)+'</span></div>').join("");
+ }
+ $("explain").textContent=seen?"The orange mark is the observed ratio. Each range includes all allowed speeds, launch angles and the specified reading errors for this arrival time.":"Move time forward to watch the disturbance approach. The first two samples provide a local estimate of free motion. Site 17 lies beyond the time window.";
+ if(paired){
+    const [a,b]=pair;
+    $("matchInfo").textContent="The spherical and −2 cases both give lag "+a.dx.toFixed(5)+". Their turns are "+a.dy.toFixed(2)+" and "+b.dy.toFixed(2)+". The display shows the second case.";
+ }else $("matchInfo").textContent="Try matching the slowdown in two different geometries. The turn reveals what the slowdown hides.";
+}
+function preset(q,b,v,a,t,p){paired=p;for(const [k,val] of Object.entries({q,b,speed:v,amp:a,tick:t}))$(k).value=String(val);draw()}
+$("reset").addEventListener("click",()=>preset(-1,8,6,1,8,false));
+$("match").addEventListener("click",()=>preset(-2,2,6,pair[2],2,true));
+for(let k of ["q","b","speed","amp","tick"])$(k).addEventListener("input",()=>{if(k!=="tick")paired=false;draw()});
+preset(-1,8,6,1,8,false);
+
+function ray(q,k,alpha){
+ let u=.15,d=0,y=alpha/64,first;
+ for(let n=0;n<16;n++){
+   let beta=.5+k/(64.5+n),m=(64+n)/(64.5+n)*(n===0?.5:1),free=6/(64.5+n);
+   let [s,c]=sc(q,u), [a]=sc(q,u-d);
+   let A=m*(d+c*a*2*Math.sin(y/2)**2),B=m*s*a*Math.sin(y);
+   let [g,b]=sc(q,u+beta*(free-A));
+   d=A-(1-beta)*B**2*b/g**3;
+   y=B/g**2;
+   u+=free;
+   if(n===7)first=y;
+ }
+ return {k,alpha,dx:1e6*d,dy:1e6*y,early:1e6*first,r:y/first};
+}
+function flatTwin(ref){
+ function tune(k){
+   let lo=.9,hi=1.05;
+   for(let i=0;i<42;i++){
+     let a=(lo+hi)/2;
+     if(ray(0,k,a).dy<ref.dy)lo=a;else hi=a;
+   }
+   return ray(0,k,(lo+hi)/2);
+ }
+ let lo=4,hi=5;
+ for(let i=0;i<42;i++){
+    let k=(lo+hi)/2;
+    if(tune(k).dx<ref.dx)lo=k;else hi=k;
+ }
+ return tune((lo+hi)/2);
+}
+const hyper=ray(-1,0,1),twin=flatTwin(hyper);
+let reveal=false;
+function compare(){
+ $("compareBody").innerHTML=[hyper,twin].map((s,i)=>"<tr><th>"+(i?"Flat":"Hyperbolic −1")+"</th><td>"+s.dx.toFixed(6)+"</td><td>"+s.dy.toFixed(6)+"</td><td>"+(reveal?s.early.toFixed(4):"—")+"</td><td>"+(reveal?s.r.toFixed(5):"—")+"</td></tr>").join("");
+ $("second").textContent=reveal?"Hide earlier reading":"Reveal the earlier station";
+ $("second").setAttribute("aria-pressed",String(reveal));
+ $("pairedResult").textContent=reveal?"At tick 8 the same disturbance passed another station. Compare the two turns. For these allowed timing changes the flat range is 0.497 to 0.546 and the hyperbolic −1 range is 0.383 to 0.441. These are classical calculations.":"The flat model uses timing parameter "+twin.k.toFixed(5)+" and launch multiplier "+twin.alpha.toFixed(5)+". The hyperbolic model uses 0 and 1. The two final readings agree to the digits shown.";
+}
+$("second").addEventListener("click",()=>{reveal=!reveal;compare()});compare();
+</script></body></html>

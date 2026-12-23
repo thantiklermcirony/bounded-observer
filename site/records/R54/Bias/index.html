@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When a tiny pulse error hides a bit · R54</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#152d3c;--rust:#ad4621;--teal:#00756c;--muted:#506570;--line:#d6dfdc;--lime:#cbeba8}
+body{background:#f6f5ef;color:var(--ink);margin:0;font:16px/1.46 system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1080px;margin:auto;padding:23px 25px 36px}
+header,.row,.buttons,.key,nav{display:flex;justify-content:space-between;align-items:center;gap:8px 14px;flex-wrap:wrap}
+header,.tag{font-size:12px;text-transform:uppercase;font-weight:750;letter-spacing:.09em}
+a{color:#065d58;text-underline-offset:3px}
+h1,h2,p{margin:0}
+h1,h2{font:normal 28px/1.08 Georgia,serif;letter-spacing:-.034em;text-wrap:balance}
+h1{font-size:clamp(37px,5.4vw,61px);margin:21px 0 10px}
+.intro{max-width:865px;color:var(--muted);margin-bottom:20px}
+.grid{display:grid;grid-template-columns:39% 1fr;gap:14px}
+.box{background:white;border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}
+.ctrl{background:var(--ink);color:white;border:0}
+button,input{cursor:pointer;font:inherit}
+button{background:transparent;color:inherit;font-size:14px;font-weight:630;min-height:40px;padding:6px 11px;border:1px solid #91a5ad;border-radius:7px}
+button:hover{border-color:currentColor}
+button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:white}
+.ctrl button[aria-pressed=true]{background:var(--lime);border-color:var(--lime);color:var(--ink)}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #549af3;outline-offset:3px}
+input{width:100%;accent-color:var(--lime);height:31px;display:block;margin:8px 0}
+.buttons{gap:6px;justify-content:flex-start}
+.ctrl .buttons button{flex:1;padding:7px 3px}
+.ctrl label{font-weight:600}
+.ctrl output{font-size:24px;font-weight:610;color:var(--lime)}
+.ctrl p,.desc,footer,.key{font-size:14px;color:var(--muted)}
+.ctrl p{color:#d4e3e8}
+.ctrl p:first-of-type{margin:10px 0 15px}
+.meter{padding-top:16px;border-top:1px solid #506775}
+.meter .row{margin:11px 0 4px;font-size:14px}
+.track{height:10px;border-radius:4px;background:#435b6b;overflow:hidden}
+.track div{height:100%;background:#f6b38c}
+#minusBar{background:#bbd7eb}
+.meter p{margin-top:13px}
+.scores{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:15px 0 6px}
+.scores div{border-radius:8px;background:#eef2f4;padding:11px 10px;font-size:13px;font-weight:560}
+.scores .fixed{color:var(--rust);background:#fff0e7}
+.scores .new{color:var(--teal);background:#e8f4ef}
+.scores strong{font-size:clamp(25px,2.8vw,32px);font-weight:610;letter-spacing:-.05em;display:block;line-height:1.25}
+.scores i,.key i{display:inline-block;margin-right:5px;width:17px;border-top:3px solid;vertical-align:middle}
+.scores .dash i,.key .old i{border-top-style:dashed}
+.graph{height:144px;margin:21px 14px 31px 47px;position:relative}
+.graph svg{display:block;width:100%;height:100%;overflow:visible}
+.graph span{position:absolute;color:var(--muted);font-size:12px;line-height:1;white-space:nowrap}
+.graph .y{right:calc(100% + 8px);transform:translateY(-50%)}
+.graph .x{top:calc(100% + 9px);transform:translateX(-50%)}
+.graph path{fill:none;stroke-width:3;vector-effect:non-scaling-stroke}
+.graph .gridlines{stroke:#d1ddde;stroke-width:1}
+.graph .guide{stroke:#94a6ab;stroke-width:1.5;stroke-dasharray:4 4}
+.graph .dot{background:white;border-radius:50%;width:12px;height:12px;border:3px solid;position:absolute;transform:translate(-50%,-50%)}
+#fixedDot{border-color:var(--rust)}#bestDot{border-color:var(--ink)}#newDot{border-color:var(--teal)}
+.note{background:#e2eee7;padding:12px 17px;border-radius:10px;margin:14px 0;font-size:15px}
+.profiles{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:26px}
+.profiles .graph{margin-top:14px;height:133px}
+.profiles p{margin-top:10px;color:var(--muted);font-size:15px}
+.key{justify-content:flex-start;margin:0 0 8px 8px;font-weight:620}
+.old{color:var(--rust)}.zero{color:var(--teal)}
+footer{margin-top:16px}
+footer b{color:var(--ink)}
+nav{justify-content:flex-start;margin-top:10px;font-weight:650}
+@media(max-width:940px){
+ .grid{grid-template-columns:1fr}
+ .ctrl{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:22px}
+ .ctrl p:first-of-type{margin-bottom:0}
+ .meter{padding:0;border:0}
+}
+@media(max-width:680px){
+ main{padding:14px}.box{padding:14px}.intro{font-size:15px;margin-bottom:14px}
+ .ctrl,.profiles{grid-template-columns:1fr;gap:14px}
+ .meter{border-top:1px solid #506775;padding-top:13px}
+ h2{font-size:25px}.grid{gap:10px}
+ .graph,.profiles .graph{height:128px;margin-left:37px;margin-right:11px}
+ .graph span{font-size:11px}
+ .scores{gap:5px}.scores div{font-size:12px;padding:8px 6px}
+ .scores strong{font-size:clamp(18px,5.2vw,25px)}
+ .scores i{display:block;margin:3px 0 5px}
+ .key{font-size:13px;margin-left:0}.note{padding:11px 14px}
+ .ctrl output{font-size:21px}header,.tag{font-size:11px}
+}
+</style>
+<meta name="description" content="The model routes 4,913 shares of a quantum phase to one receiver. Losing even one share leaves the ideal remaining registers with no information about the fair input.">
+<!-- discovery:start -->
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/records/R54/Bias/">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/records/R54/Bias/">
+<meta property="og:title" content="When a tiny pulse error hides a bit · R54">
+<meta property="og:description" content="The model routes 4,913 shares of a quantum phase to one receiver. Losing even one share leaves the ideal remaining registers with no information about the fair input.">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="When a tiny pulse error hides a bit · R54">
+<meta name="twitter:description" content="The model routes 4,913 shares of a quantum phase to one receiver. Losing even one share leaves the ideal remaining registers with no information about the fair input.">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta name="twitter:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/records/R54/Bias/",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/records/R54/Bias/",
+ "name": "When a tiny pulse error hides a bit · R54",
+ "description": "The model routes 4,913 shares of a quantum phase to one receiver. Losing even one share leaves the ideal remaining registers with no information about the fair input.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ },
+ "dateModified": "2026-12-24"
+}
+</script>
+<!-- discovery:end -->
+</head>
+<body><div style="font:500 14px/1.5 system-ui;padding:9px 4%;background:#123f38;color:white"><a style="color:white;text-decoration:underline" href="../../../records.html#R54">← R54 · All studies</a> &nbsp; / &nbsp; <a style="color:white;text-decoration:underline" href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/measure-2026-12-24/R54/Bias/index.html">Source</a></div><main>
+<header>Bounded Observer · R54 <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/measure-2026-12-24/R54/Balance.md">Balance proof ↗</a></header>
+<h1>When a tiny pulse error hides a bit</h1>
+<p class="intro">A wave carries a random sign. The original receiver reads it by measuring a phase along a fixed axis, called Y. A tiny error in the receiver’s pulse can turn both signs into the same reading. A different spatial profile cancels the unwanted phase at every station.</p>
+<div class="grid">
+<section class="box ctrl">
+<div>
+<div class="row"><label for="area">Extra pulse area ε</label><output id="value" for="area"></output></div>
+<input type="range" id="area" min="0" max="200" step="1" value="100" aria-describedby="scale">
+<div class="buttons" role="group" aria-label="Pulse error presets">
+<button id="clean">Zero</button><button id="blind">1×</button><button id="flip">2×</button>
+</div>
+<p id="scale">1× is 3π × 10⁻¹⁹ of dimensionless area. All receiving stations get the same error.</p>
+</div>
+<div class="meter">
+<div class="tag">Original · chance of reading +Y</div>
+<div class="row">When sent +1 <b id="plus"></b></div>
+<div class="track"><div id="plusBar"></div></div>
+<div class="row">When sent −1 <b id="minus"></b></div>
+<div class="track"><div id="minusBar"></div></div>
+<p id="phase"></p>
+</div>
+</section>
+<section class="box">
+<h2>How often is the sign correct?</h2>
+<div class="scores" aria-live="polite" aria-atomic="true">
+<div class="fixed"><i></i>Fixed Y<strong id="fixed"></strong></div>
+<div class="dash"><i></i>Best labels<strong id="best"></strong></div>
+<div class="new"><i></i>Balanced<strong id="new"></strong></div>
+</div>
+<div class="graph">
+<svg viewBox="0 0 1000 200" preserveAspectRatio="none" role="img" aria-label="As extra area increases, original success falls from near one to near zero. Swapping labels recovers success after the midpoint. Balanced success stays near one.">
+<path class="gridlines" d="M0 0H1000M0 100H1000M0 200H1000"/>
+<path id="balancedLine" stroke="var(--teal)"/><path id="fixedLine" stroke="var(--rust)"/><path id="bestLine" stroke="var(--ink)" stroke-dasharray="5 6"/>
+<path id="cursor" class="guide"/>
+</svg>
+<span class="y" style="top:0">100%</span><span class="y" style="top:50%">50%</span><span class="y" style="top:100%">0%</span>
+<span class="x" style="left:0">0</span><span class="x" style="left:25%">0.5×</span><span class="x" style="left:50%">1×</span><span class="x" style="left:75%">1.5×</span><span class="x" style="left:100%">2×</span>
+<i class="dot" id="newDot"></i><i class="dot" id="bestDot"></i><i class="dot" id="fixedDot"></i>
+</div>
+<p class="desc">Both signs are equally likely. Fixed Y guesses +1 on +Y. Best labels may swap those guesses while measuring along the same axis. The balanced receiver keeps its original labels.</p>
+</section>
+</div>
+<p class="note" id="verdict" aria-live="polite"></p>
+<section class="box profiles">
+<div>
+<h2>Give the receiver a negative rim</h2>
+<p>The original profile S is positive inside the ball. The new profile T has a positive center and a negative outer layer. Weight each spherical shell by its area and the two contributions to T cancel exactly.</p>
+<p>Each station uses Tⱼ = −r²Δ(SWⱼ), a spatial derivative with zero integral. This removes the direct phase from a pulse area error. The changing wave still couples to the receiver.</p>
+</div>
+<div>
+<div class="row">
+<div class="key"><span class="old"><i></i>Original</span><span class="zero"><i></i>Balanced</span></div>
+<div class="buttons" role="group" aria-label="Radial plot type"><button id="shape">Profile</button><button id="shell">Shells</button></div>
+</div>
+<div class="graph">
+<svg viewBox="0 0 1000 200" preserveAspectRatio="none" role="img" id="radial">
+<path class="gridlines" d="M0 0H1000M0 200H1000"/><path class="guide" id="zeroLine"/>
+<path id="wash" style="fill:#00756c22;stroke:none"/>
+<path id="oldShape" stroke="var(--rust)" stroke-dasharray="6 5"/>
+<path id="newShape" stroke="var(--teal)"/>
+</svg>
+<span class="y" style="top:0">+1</span><span class="y" id="axis">0</span><span class="y" id="low" style="top:100%">−1</span>
+<span class="x" style="left:0">Center</span><span class="x" style="left:50%">Half radius</span><span class="x" style="left:100%">Rim</span>
+</div>
+<div class="desc" id="units"></div>
+</div>
+</section>
+<footer>
+<p><b>Nominal model with ideal gates.</b> These curves keep the wave displacement at its nominal value and include the original receiver’s direct phase shift −A*√𝒜 ε, with 𝒜 = 10⁴⁴. The two designs use different tuned strengths. The spatial cancellation is exact for the stated profiles. The displayed probabilities use rounded coefficients and omit tiny changes in wave coupling.</p>
+<nav><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/measure-2026-12-24/R54/Balance.md">Derivation and limits ↗</a><a href="../index.html">Explore the original receiver ↗</a></nav>
+</footer>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const write=(id,text)=>{el(id).textContent=text;};
+const attr=(id,name,value)=>el(id).setAttribute(name,value);
+const pc=p=>(100*p).toFixed(3)+'%';
+const areaUnit=3*Math.PI*1e-19;
+const original={a:1/6000,b:46/3,D:-614.567534,G:34299.85497};
+const balanced={a:1/200000,b:23.5,D:-13369.5615,G:37961318};
+function forecast(ratio){
+ const epsilon=areaUnit*ratio;
+ const angle=-original.a*1e22*epsilon;
+ const phase=original.a*original.b*original.D;
+ const V=Math.exp(-original.G*original.a**2);
+ const plus=(1-V*Math.sin(phase+angle))/2;
+ const minus=(1-V*Math.sin(-phase+angle))/2;
+ const fixed=(1+plus-minus)/2;
+ const tuned=(1-Math.exp(-balanced.G*balanced.a**2)*Math.sin(balanced.a*balanced.b*balanced.D))/2;
+ return {epsilon,angle,plus,minus,fixed,best:Math.max(fixed,1-fixed),tuned};
+}
+function profile(u,shells){
+ const w=u*u;
+ const s=(1-w)**6;
+ const t=(1-w)**4*(3-13*w)/3;
+ return shells?[16*w*s,24*w*t]:[s,t];
+}
+function curve(y){
+ return Array.from({length:401},(_,i)=>(i?'L':'M')+(2.5*i)+' '+y(i/400).toFixed(4)).join('');
+}
+function drawRadial(shells){
+ const Y=v=>200*(1-v)/(shells?2:1.2);
+ const path=j=>curve(u=>Y(profile(u,shells)[j]));
+ const zero=Y(0);
+ attr('shell','aria-pressed',String(shells));
+ attr('shape','aria-pressed',String(!shells));
+ attr('zeroLine','d','M0 '+zero+'H1000');
+ attr('oldShape','d',path(0));attr('newShape','d',path(1));
+ attr('wash','d',path(1)+'L1000 '+zero+'H0Z');
+ attr('radial','aria-label',shells?'Shell contributions to the balanced profile have equal positive and negative areas.':'The balanced shape changes sign about 48% of the way from center to rim.');
+ el('axis').style.top=(zero/2)+'%';
+ write('low',shells?'−1':'−0.2');
+ write('units',shells?'For fractional radius u and center height C = S(0), the curves show 16u²S/C and 24u²T/(36C). The shaded areas above and below zero are equal.':'Both curves are scaled to one at the center. They show S/C and T/(36C), with C = S(0). The new profile changes sign at 48.04% of the radius.');
+}
+function update(){
+ const n=Number(el('area').value);
+ const x=n/100, r=forecast(x);
+ write('value',x.toFixed(2)+'×');
+ attr('area','aria-valuetext',x.toFixed(2)+' times the reference area');
+ for(const [id,k] of [['clean',0],['blind',100],['flip',200]])attr(id,'aria-pressed',String(n===k));
+ for(const id of ['plus','minus']){
+  write(id,pc(r[id]));el(id+'Bar').style.width=r[id]*100+'%';
+ }
+ write('phase','Original phase shift '+(n?'−':'')+(x*90).toFixed(1)+'°. Balanced shift 0°.');
+ for(const [id,p] of [['fixed',r.fixed],['best',r.best],['new',r.tuned]]){
+  write(id,pc(p));
+  el(id+'Dot').style.left=n/2+'%';el(id+'Dot').style.top=100*(1-p)+'%';
+ }
+ attr('cursor','d','M'+n*5+' 0V200');
+ write('verdict',n===100?'At 1× the original Y reading has the same distribution for either sign. Swapping labels cannot help. A known phase offset could be corrected by rotating the measurement axis.':n===0?'With zero pulse error the two tuned receivers are nearly tied. Choose 1× to see how their responses separate.':n>100?'The original labels now point the wrong way. Swapping them improves the odds. The balanced design keeps the same interpretation throughout.':'The pulse error brings the two original readings closer together. Their difference determines how well this measurement can distinguish the signs.');
+}
+for(const [id,key] of [['fixedLine','fixed'],['bestLine','best'],['balancedLine','tuned']])
+ attr(id,'d',curve(u=>200*(1-forecast(2*u)[key])));
+for(const [id,n] of [['clean',0],['blind',100],['flip',200]])
+ el(id).addEventListener('click',()=>{el('area').value=String(n);update();});
+el('area').addEventListener('input',update);
+el('shape').addEventListener('click',()=>drawRadial(false));
+el('shell').addEventListener('click',()=>drawRadial(true));
+drawRadial(true);update();
+</script>
+</body>
+</html>

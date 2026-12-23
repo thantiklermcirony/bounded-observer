@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two isolated labs · Bounded Observer R53</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#152d3c;--muted:#516975;--line:#d6deda;--a:#00756c;--b:#ae421f;--bright:#cdeaa2;--bg:#f6f5ef}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1130px;padding:24px 30px 45px;margin:auto}
+header,nav,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 14px}
+header,.tag{font-size:12px;text-transform:uppercase;letter-spacing:.115em;font-weight:750}
+a{color:#065e5a;text-underline-offset:3px}
+h1,h2,p,figure{margin:0}
+h1,h2{font:normal 28px/1.15 Georgia,serif;letter-spacing:-.035em}
+h1{font-size:clamp(36px,5vw,58px);margin:23px 0 10px;text-wrap:balance}
+.intro{max-width:855px;color:var(--muted);margin-bottom:22px}
+.grid{display:grid;grid-template-columns:41% 1fr;gap:15px}
+.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:20px;min-width:0}
+.setup{background:var(--ink);border:none;color:white;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.setup h2{color:var(--bright)}
+.setup p{font-size:14px;color:#d2e1e6}
+.setup b{color:white}
+.setup svg{display:block;width:100%;height:auto;margin:auto;max-width:450px}
+.control{border-top:1px solid #496170;padding-top:13px}
+button,input{font:inherit;cursor:pointer}
+button{color:white;font-weight:650;font-size:15px;border:1px solid #91abb7;padding:7px 13px;border-radius:8px;min-height:39px;background:transparent}
+button:hover{border-color:white}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #50b9f3;outline-offset:3px}
+button[aria-pressed=true]{color:var(--ink);border-color:var(--bright);background:var(--bright)}
+.switch{display:flex;gap:6px}
+.switch button{min-width:60px;font-size:17px;padding:6px}
+.control label,.control b{font-size:15px;font-weight:650}
+#kValue{color:var(--bright);font-size:22px;font-weight:600}
+input[type=range]{width:100%;margin:5px 0 0;accent-color:var(--bright);height:30px;display:block}
+.presets{display:flex;justify-content:space-between;gap:6px}
+.presets button{font-size:13px;min-height:34px;flex:1;padding:5px 2px}
+.scores{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:17px 0 15px}
+.score{background:#eef3f1;padding:12px 14px;border-radius:9px;border-top:3px solid var(--a);color:var(--a)}
+.score.fixed{background:#eff1f2;color:var(--ink);border-color:var(--ink)}
+.score small{font-size:14px;font-weight:650;display:block}
+.score strong{font-size:clamp(29px,3.5vw,45px);font-weight:560;letter-spacing:-.055em;line-height:1.24}
+#chosen{color:var(--a);font-weight:650;font-size:15px}
+#compare.minus #chosen,#compare.minus .score:first-child{color:var(--b);border-color:var(--b)}
+.sub,.explanation,footer{color:var(--muted);font-size:14px}
+.lines{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;font-weight:650;margin:12px 0 10px}
+.lines i{display:inline-block;width:20px;border-top:3px solid;margin-right:5px;vertical-align:middle}
+.lines .dark i{border-top-style:dashed}.plus{color:var(--a)}.negative{color:var(--b)}
+.graph{margin:13px 10px 30px 44px;position:relative}
+.graph svg{width:100%;display:block;height:156px;overflow:visible}
+.tick{position:absolute;color:var(--muted);font-size:12px}
+.y{right:calc(100% + 9px);transform:translateY(-50%)}
+.x{top:calc(100% + 6px);transform:translateX(-50%)}
+#dot,#other{position:absolute;width:14px;height:14px;transform:translate(-50%,-50%);border:2px solid white;box-shadow:0 0 0 1px var(--ink);border-radius:50%;background:var(--a)}
+#other{width:10px;height:10px;background:var(--b);box-shadow:none}
+#compare.minus #dot{background:var(--b)}#compare.minus #other{background:var(--a)}
+.outcomes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;padding-top:11px;border-top:1px solid var(--line);margin-top:12px}
+.outcomes small{display:block;font-size:13px;color:var(--muted)}
+.outcomes strong{font-size:20px;font-weight:620}
+#summary{padding:14px 18px;border-radius:10px;background:#e0ede6;margin:15px 0}
+.steps{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:24px}
+.steps article{display:flex;flex-direction:column;gap:5px}
+.steps .tag{color:var(--a)}
+.steps h2{font-size:23px}
+.steps svg{width:100%;height:55px;display:block}
+footer{display:grid;gap:11px;margin-top:18px}
+footer b{color:var(--ink)}
+nav{justify-content:flex-start;font-weight:650}
+@media(max-width:900px){main{padding:18px}.grid{grid-template-columns:1fr}.setup{display:grid;grid-template-columns:1fr 1fr;gap:12px 25px;align-items:center}.drawing{grid-row:1/3}.control{padding-top:10px}.control:nth-child(2){border:0}}
+@media(max-width:670px){main{padding:14px}.panel{padding:15px}.setup,.steps{display:flex;flex-direction:column;align-items:stretch;gap:16px}.setup svg{max-width:380px}.control:nth-child(2){border-top:1px solid #496170}.score{padding:10px}.score small{font-size:12px}.scores{gap:7px}.score strong{font-size:27px}.outcomes small{font-size:12px}.outcomes strong{font-size:17px}.outcomes{gap:6px}.lines{font-size:12px;gap:5px 10px}.intro{font-size:15px}.setup p{font-size:13px}h2{font-size:25px}.tag,header{font-size:11px}.steps svg{max-width:415px}}
+</style>
+<meta name="description" content="Using one expansion clock for two separated laboratories produces an apparent message outside causal reach. Restoring spatial propagation removes it in the local comparisons.">
+<!-- discovery:start -->
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/records/R53/">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/records/R53/">
+<meta property="og:title" content="Two isolated labs · Bounded Observer R53">
+<meta property="og:description" content="Using one expansion clock for two separated laboratories produces an apparent message outside causal reach. Restoring spatial propagation removes it in the local comparisons.">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Two isolated labs · Bounded Observer R53">
+<meta name="twitter:description" content="Using one expansion clock for two separated laboratories produces an apparent message outside causal reach. Restoring spatial propagation removes it in the local comparisons.">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta name="twitter:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/records/R53/",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/records/R53/",
+ "name": "Two isolated labs · Bounded Observer R53",
+ "description": "Using one expansion clock for two separated laboratories produces an apparent message outside causal reach. Restoring spatial propagation removes it in the local comparisons.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ },
+ "dateModified": "2026-12-24"
+}
+</script>
+<!-- discovery:end -->
+</head>
+<body><div style="font:500 14px/1.5 system-ui;padding:9px 4%;background:#123f38;color:white"><a style="color:white;text-decoration:underline" href="../../records.html#R53">← R53 · All studies</a> &nbsp; / &nbsp; <a style="color:white;text-decoration:underline" href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/measure-2026-12-24/R53/index.html">Source</a></div><main>
+<header>Bounded Observer · R53 <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/measure-2026-12-24/R53/README.md">Research guide ↗</a></header>
+<h1>Two labs beyond light’s reach</h1>
+<p class="intro">If Bob cannot send anything to Alice, can his choice change what her instrument records? Try two proposed laws for expansion. They can disagree even after both labs’ energy shifts have returned to zero.</p>
+<div class="grid">
+<section class="panel setup">
+<div class="drawing">
+<h2>The isolation test</h2>
+<svg viewBox="0 0 400 163" role="img" aria-label="Periodic space of length 4. Alice occupies 0.75 to 1.25 and Bob 2.75 to 3.25. The light path from Bob towards Alice extends at most 1, leaving a 0.5 gap.">
+<g font-size="14" text-anchor="middle" font-family="system-ui" fill="#fff">
+<text x="108" y="18" font-weight="600">Alice</text><text x="292" y="18" font-weight="600">Bob</text>
+<path d="M16 54H384" stroke="#90acba" stroke-width="2"/>
+<path d="M16 35V74M384 35V74" stroke="#b1c3cb" stroke-dasharray="3 3" fill="none"/>
+<rect x="85" y="31" width="46" height="46" rx="5" fill="#cae9a5"/>
+<rect x="269" y="31" width="46" height="46" rx="5" fill="#c2ddea"/>
+<g fill="#162d3b" font-weight="750" font-size="18"><text x="108" y="60">A</text><text id="bobLabel" x="292" y="60">+1</text></g>
+<path d="M269 54H177m10 -6l-10 6 10 6" fill="none" stroke="#f7c083" stroke-width="3"/>
+<path d="M177 36V72" stroke="#f7c083" stroke-width="2"/>
+<text x="223" y="42" font-size="13" fill="#ffcb91">Light ≤ 1</text>
+<path d="M131 86v9H269v-9" stroke="#cdeaa2" fill="none"/>
+<text x="200" y="113" fill="#cdeaa2">Nearest gap 1.5</text>
+<path d="M16 120v9H384v-9" stroke="#88a5b3" fill="none"/>
+<text x="200" y="150" font-size="13" fill="#d2e1e6">Periodic side 4 · each lab 0.5</text>
+</g></svg>
+<p>One axis of the assumed torus, in launch units of H₀⁻¹ with light speed 1. Since h ≥ 1, light can cover <b>at most 1</b> in comoving distance over the entire future. Going around the other way gives the same gap.</p>
+</div>
+<div class="row control"><b id="bit">Bob’s choice t</b><div class="switch" role="group" aria-labelledby="bit"><button id="positive">+1</button><button id="negative">−1</button></div></div>
+<div class="control"><div class="row"><label for="k">Volume coefficient k = A/A₀</label><output id="kValue" for="k">1.00</output></div>
+<input id="k" type="range" min="0.1" max="2" step="0.01" value="1">
+<div class="presets" aria-label="Set volume coefficient"><button id="v0">0.1</button><button id="v1">0.5</button><button id="v2">1</button><button id="v3">1.5</button><button id="v4">2</button></div>
+</div>
+</section>
+<section class="panel" id="compare">
+<div class="row"><h2>Alice records “+”</h2><span id="chosen"></span></div>
+<p class="sub">Predicted probability at the end of the write</p>
+<div class="scores" aria-live="polite">
+<div class="score"><small>One shared clock</small><strong id="pooled"></strong></div>
+<div class="score fixed"><small>Independent clocks</small><strong id="local">50%</strong></div>
+</div>
+<p class="sub">The shared law takes one square root of the combined source. The independent law applies a separate root inside each region.</p>
+<div class="lines"><span class="plus"><i></i>Shared, t = +1</span><span class="negative"><i></i>Shared, t = −1</span><span class="dark"><i></i>Independent</span></div>
+<div class="graph">
+<svg viewBox="0 0 500 156" role="img" id="forecast" preserveAspectRatio="none" aria-label="Probabilities versus the volume coefficient"></svg>
+<div id="other"></div><div id="dot"></div>
+<span class="tick y" style="top:0">100%</span><span class="tick y" style="top:50%">50%</span><span class="tick y" style="top:100%">0%</span>
+<span class="tick x" style="left:0%">0.1</span><span class="tick x" style="left:21.05263%">0.5</span><span class="tick x" style="left:47.36842%">1</span><span class="tick x" style="left:73.68421%">1.5</span><span class="tick x" style="left:100%">2</span>
+</div>
+<p class="sub">Horizontal axis · volume coefficient k</p>
+<div class="outcomes"><div><small>Phase d</small><strong id="phase"></strong></div><div><small>Contrast</small><strong id="contrast"></strong></div><div><small>Min. TV error</small><strong id="cost"></strong></div></div>
+</section>
+</div>
+<p id="summary"></p>
+<section class="panel steps">
+<article><span class="tag">01 &nbsp; / &nbsp; z from 0 to 1</span><h2>Copy the bit</h2><p class="explanation">The volume label z marks three stages. Alice starts in an equal superposition, |+X⟩. Bob copies his chosen bit onto a local qubit. Both choices have the same launch energy.</p></article>
+<article><span class="tag">02 &nbsp; / &nbsp; z from 1 to 2</span><h2>Change the energy</h2>
+<svg id="pulse" viewBox="0 0 300 56" preserveAspectRatio="none" role="img" aria-label="Two opposite energy profiles return to baseline"></svg>
+<p class="explanation">Bob’s choice is solid. The opposite choice is dashed. Both profiles finish at baseline, including the pressure. The shared law leaves a relative phase.</p></article>
+<article><span class="tag">03 &nbsp; / &nbsp; z from 2 to 3</span><h2>Write the result</h2><p class="explanation">Alice’s memory stores 1 for the negative Y outcome, displayed as “+”. Its probability is (1 + t sin d)/2 with a shared clock, and 1/2 with locally calibrated independent clocks.</p></article>
+</section>
+<footer>
+<p><b>What the error measures.</b> Contrast is the absolute gap between Alice’s two shared-clock probabilities. A causal prediction independent of Bob’s input must miss at least one by half that gap. For a binary record this is total variation (TV) distance. The 50% prediction attains the minimum worst-case error.</p>
+<p><b>Why the clocks differ.</b> Each normalized shift f(s) = (2s − 1)[4s(1 − s)]³ reverses sign halfway through the pulse, where s = z − 1. The integral of f vanishes. The shared square root still distinguishes equal qubit labels from opposite ones because the integral of f² is positive. The separate roots give identical integrated phases for either local sign.</p>
+<p><b>Calibration.</b> A₀ ≈ 2.7639265836123484 × 10¹⁶. The controls are recalibrated for each design. The curves use d ≈ πk/2 radians, with phase error below 4 × 10⁻¹³ k. Values are rounded. At k = 1 the <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/measure-2026-12-24/R53/Switch.md">analytic bound</a> on copying the wrong bit is 2.6 × 10⁻²⁶. This bound comes from the ideal equations, beyond the precision of the plot.</p>
+<p><b>Scope.</b> If the clock readings are local events and the labs are causally isolated, dependence on Bob’s choice rules out the shared law for this setup. This is a test of model assumptions. No physical faster-than-light signal has been demonstrated.</p>
+<nav><a href="Field/index.html">Restore the spatial waves →</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/measure-2026-12-24/R53/README.md">R53 guide</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/measure-2026-12-24/R53/Switch.md">Switch calculation</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/measure-2026-12-24/R53/Cells/README.md">Independent cells</a></nav>
+</footer></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const presets=[0.1,0.5,1,1.5,2];
+const eta=1e-7, A0=2*Math.PI/((eta**2)*(1024/45045));
+let bit=1;
+function pulse(s){return s<=0||s>=1?0:(2*s-1)*(4*s*(1-s))**3;}
+function prediction(k,t){
+ const d=k*Math.PI/2;
+ const shift=Math.sin(d);
+ return {d,pooled:(1+t*shift)/2,local:0.5,contrast:Math.abs(shift),cost:Math.abs(shift)/2};
+}
+function pct(v){return +(100*v).toFixed(2)+'%';}
+function chartX(k){return (k-.1)/1.9;}
+function path(fn,color,width,dash=''){
+ const points=Array.from({length:301},(_,i)=>fn(i/300).map(z=>z.toFixed(3)).join(',')).join(' ');
+ return '<polyline fill="none" stroke="'+color+'" stroke-width="'+width+'" stroke-dasharray="'+dash+'" points="'+points+'" vector-effect="non-scaling-stroke"/>';
+}
+const a='#00756c', b='#ae421f';
+const curves=[0,.25,.75,1].map(t=>path(u=>[500*u,156*t],'#d4dedc',1)).join('')+
+ path(u=>[500*u,78],'#304958',2,'5 5')+
+ [1,-1].map(t=>path(u=>[500*u,156*(1-prediction(.1+1.9*u,t).pooled)],t===1?a:b,2.7)).join('');
+function render(){
+ const k=Number($('k').value), v=prediction(k,bit);
+ const signed=bit===1?'+1':'−1', pos=chartX(k);
+ $('positive').setAttribute('aria-pressed',String(bit===1));
+ $('negative').setAttribute('aria-pressed',String(bit===-1));
+ $('bobLabel').textContent=signed;
+ $('chosen').textContent='Bob chose '+signed;
+ $('compare').className='panel'+(bit===-1?' minus':'');
+ $('kValue').textContent=k.toFixed(2);
+ $('k').setAttribute('aria-valuetext',k.toFixed(2)+' times the reference coefficient');
+ presets.forEach((q,i)=>$('v'+i).setAttribute('aria-pressed',String(k===q)));
+ $('pooled').textContent='≈'+pct(v.pooled);
+ $('local').textContent=pct(v.local);
+ $('phase').textContent=v.d.toFixed(3)+' rad';
+ $('contrast').textContent=pct(v.contrast);
+ $('cost').textContent=pct(v.cost);
+ $('forecast').innerHTML=curves+path(u=>[500*pos,156*u],'#455660',1,'3 3');
+ $('forecast').setAttribute('aria-label','At k '+k+' the shared forecast is about '+pct(v.pooled)+' for Bob '+signed+' and '+pct(1-v.pooled)+' for the opposite choice. Independent clocks give 50% throughout.');
+ $('dot').style.left=$('other').style.left=100*pos+'%';
+ $('dot').style.top=100*(1-v.pooled)+'%';
+ $('other').style.top=100*v.pooled+'%';
+ $('summary').textContent=k===2?
+  'At k = 2 the phase is almost π. Both bit choices give 50% to the precision shown. Agreement at this one setting would miss the discrepancy near k = 1.':
+  'Flip Bob’s bit. The shared prediction for Alice moves from about '+pct(v.pooled)+' to '+pct(1-v.pooled)+'. With independent clocks her chance stays at 50%.';
+ $('pulse').innerHTML=path(t=>[300*t,28],'#c1cfce',1)+
+ path(t=>[300*t,28+102*bit*pulse(t)],bit===1?b:a,1.5,'4 4')+
+ path(t=>[300*t,28-102*bit*pulse(t)],bit===1?a:b,2.7);
+ $('pulse').setAttribute('aria-label','Solid curve for Bob’s selected sign '+signed+' and dashed curve for its opposite.');
+}
+$('positive').addEventListener('click',()=>{bit=1;render();});
+$('negative').addEventListener('click',()=>{bit=-1;render();});
+$('k').addEventListener('input',render);
+presets.forEach((q,i)=>$('v'+i).addEventListener('click',()=>{$('k').value=String(q);render();}));
+render();
+</script></body></html>

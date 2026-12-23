@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What a uniform test can miss · Bounded Observer R57</title>
+<style>
+:root{--paper:#f4f5ef;--ink:#112f36;--muted:#516870;--line:#cfdbd7;--teal:#006c68;--warm:#a84022;--orange:#ffad81;--ice:#92e4d8;--pale:#c5d9d9}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.48 system-ui,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1200px,95%);padding:16px 8px 28px;margin:auto}
+a{color:var(--teal);font-weight:650;text-underline-offset:4px}
+header,footer,.row,.brand,nav,.tools,.key,.metric-label{display:flex;align-items:center}
+header,footer,.row{justify-content:space-between}
+header,footer,.row,.tools{flex-wrap:wrap;gap:10px}
+header{border-bottom:1px solid var(--line);padding-bottom:13px}
+.brand{gap:10px}
+.brand,.eyebrow{text-transform:uppercase;font-size:11.5px;font-weight:720;letter-spacing:.13em}
+.brand span{border-left:1px solid #bccbc8;padding-left:12px;color:var(--muted)}
+nav{font-size:14px;gap:20px}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{font:normal 30px/1.08 Georgia,"Times New Roman",serif;letter-spacing:-.035em}
+h1{font-size:clamp(38px,4.8vw,64px);margin:20px 0 10px}
+h2{font-size:clamp(26px,2.65vw,35px)}
+h3{font-size:23px}
+.intro{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:20px}
+.intro p{color:var(--muted);max-width:745px;font-size:17px;text-wrap:pretty}
+.tools{flex-shrink:0;gap:6px}
+button,input,summary{cursor:pointer;font:inherit}
+button{background:#fff;color:var(--ink);padding:10px 15px;min-height:42px;border-radius:9px;border:1px solid #bccbc8;font-weight:650;font-size:14px}
+button:last-child{background:var(--ink);color:#fff;border-color:var(--ink)}
+button:hover{border-color:var(--teal);box-shadow:0 0 0 1px var(--teal)}
+button:focus-visible,summary:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #488ad2;outline-offset:4px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{background:white;padding:24px 26px 20px;border:1px solid var(--line);border-radius:18px;min-width:0;display:flex;flex-direction:column}
+.dark{background:var(--ink);border-color:var(--ink);color:white;--line:#39575d;--muted:var(--pale);--teal:var(--ice);--warm:var(--orange)}
+.eyebrow{color:var(--teal);margin-bottom:6px}
+.card p,.note{font-size:14px;color:var(--muted);line-height:1.45}
+.card>p{margin-top:8px;min-height:2.9em;max-width:62ch}
+.control{margin-top:17px}
+label{font-size:15px;font-weight:640}
+output{font-size:20px;font-weight:660;line-height:1.1;color:var(--teal)}
+.dark output{color:var(--warm)}
+input[type=range]{width:100%;height:25px;display:block;margin:4px 0 0;accent-color:var(--teal)}
+.dark input{accent-color:var(--warm)}
+.ends{display:flex;gap:8px;justify-content:space-between;color:var(--muted);font-size:12px;line-height:1.1}
+.keys{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:19px 0 2px}
+.key,.metric-label{gap:7px;font-weight:625;font-size:13px}
+.aff{color:var(--teal)}
+.alt{color:var(--warm)}
+.key::before,.metric-label.aff::before,.metric-label.alt::before{content:"";display:inline-block;box-sizing:border-box;width:10px;height:10px;background:currentColor;flex:none}
+.key.alt::before,.metric-label.alt::before{border-radius:50%}
+.key.aff::before,.metric-label.aff::before{border:2px solid currentColor;background:transparent}
+figure{margin-top:4px}
+figure svg{display:block;width:100%;height:auto;overflow:visible}
+#densityPlot{cursor:crosshair;touch-action:pan-y}
+figure text{fill:var(--muted);font:13px system-ui,sans-serif;text-anchor:middle}
+figure .annotate{font-weight:620;fill:var(--ink)}
+figure .grid{stroke:var(--line);stroke-width:1}
+figure .marker{stroke:var(--teal);stroke-width:2;stroke-dasharray:5 5}
+figure .match{stroke:var(--teal);fill:none;stroke-width:3;stroke-dasharray:8 6}
+figure .other{stroke:var(--warm);fill:none;stroke-width:3}
+figure .point{fill:var(--warm);stroke:white;stroke-width:1.8}
+figure .square{fill:white;stroke:var(--teal);stroke-width:2}
+.dark figure .square{fill:var(--ink)}
+.dark figure .point{stroke:var(--ink)}
+figure .label{font-size:14px;font-weight:600;fill:white;text-anchor:start}
+figure .value{font:600 15px system-ui,sans-serif;fill:var(--warm);text-anchor:end}
+figure .offset{text-anchor:end}
+.metrics{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;padding-top:15px;margin-top:auto;border-top:1px solid var(--line)}
+.metric strong{display:block;font-size:clamp(20px,2.1vw,29px);line-height:1.1;letter-spacing:-.03em;font-weight:620;margin:6px 0 4px}
+.metric small{color:var(--muted);font-size:12px}
+.note{padding:12px 14px;background:#ebf4f1;border-radius:9px;margin-top:12px;min-height:65px;display:flex;align-items:center;color:#194e49}
+.dark .note{background:#23464d;color:#e6f4f1}
+.summary{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:16px 0 12px;padding:19px 24px;border:1px solid var(--line);background:#fcfcf8;border-radius:15px}
+.summary p,details p{font-size:14px;color:var(--muted);line-height:1.55;margin-top:7px}
+.summary strong,details strong{color:var(--ink)}
+details{padding:13px 23px 16px;border-bottom:1px solid var(--line)}
+summary{font-size:15px;font-weight:655}
+details p{max-width:98ch}
+.math{font:18px/1.45 Georgia,serif;color:var(--ink);display:block;margin:8px 0}
+footer{font-size:13px;color:var(--muted);padding-top:15px}
+@media(max-width:1050px){.card{padding:20px}.metric-label{font-size:12px}.keys{gap:11px}.intro p{font-size:16px}.intro{align-items:start}.tools{flex-direction:column;align-items:stretch}.metric small{font-size:11px}}
+@media(max-width:840px){main{max-width:650px}.intro{display:block}.tools{flex-direction:row;margin-top:15px}.cards,.summary{grid-template-columns:1fr}.metric strong{font-size:clamp(21px,5vw,29px)}.metric-label{font-size:14px}.metric small{font-size:12px}.card>p,.note{min-height:0}figure text{font-size:14px}.summary{gap:16px}}
+@media(max-width:560px){main{padding:12px 3px 18px}.brand{gap:7px}.brand span{padding-left:8px}.brand,.eyebrow{font-size:10px;letter-spacing:.09em}nav{font-size:12px;gap:12px}.brand svg{width:22px}.card,.summary{padding:16px}.metric-label{font-size:12px;gap:4px}.key{font-size:12px}.metrics{gap:5px}.metric strong{font-size:clamp(17px,5.4vw,24px)}.metric small{font-size:11px}.card p,.note{font-size:14px}figure text{font-size:17px}figure .label,figure .value{font-size:18px}figure .annotate{font-size:16px}.control{margin-top:14px}details{padding:12px}.keys{gap:8px}.card>p{margin-bottom:3px}.keys .key{gap:6px}button{font-size:13px;padding-inline:12px}}
+@media(max-width:385px){.metric-label,.key{font-size:11px}.card{padding:14px 11px}.metric small{font-size:10px}.brand span{font-size:9px}.brand svg{display:none}.metric-label.aff::before,.metric-label.alt::before{display:none}}
+@media print{.tools,input{display:none}.cards{grid-template-columns:1fr 1fr}body{print-color-adjust:exact}.card{break-inside:avoid}.summary{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="brand"><svg aria-hidden="true" width="30" height="28" viewBox="0 0 30 28"><circle cx="14" cy="14" r="12" fill="none" stroke="#006c68" stroke-width="1.7"/><path d="M2 20 L26 8 M2 20 Q14 14 26 2" stroke="#112f36" stroke-width="1.8" fill="none"/><circle cx="14" cy="14" r="3" fill="#a84022"/></svg>Bounded Observer <span>R57</span></div>
+ <nav aria-label="Local resources"><a href="README.md">Proof</a><a href="check.py">Python</a><a href="Isotropy.lean">Lean</a></nav>
+</header>
+<h1>What a uniform test can miss</h1>
+<div class="intro">
+ <p>Two models agree on the expansion rate and its slope at one density. Even their local response to a tiny directional change agrees to first order. Try a finite change to see what separates them.</p>
+ <div class="tools"><button id="align" type="button">Match the readings</button><button id="reveal" type="button">Show the split</button></div>
+</div>
+<div class="cards">
+ <section class="card" aria-labelledby="leftTitle">
+  <div class="eyebrow">01 · Uniform backgrounds</div>
+  <h2 id="leftTitle">Change the density</h2>
+  <p>Both curves meet at density 3. They share the same tangent there. Move along the density axis to compare the squared expansion rate H².</p>
+  <div class="control">
+   <div class="row"><label for="rho">Density ρ</label><output for="rho" id="rhoRead">6.00</output></div>
+   <input id="rho" type="range" min="2" max="6" step="0.05" value="6">
+   <div class="ends" aria-hidden="true"><span>2</span><span>6</span></div>
+  </div>
+  <div class="keys"><span class="key aff">Affine law</span><span class="key alt">Curved alternative</span></div>
+  <figure>
+   <svg id="densityPlot" viewBox="0 0 500 240" role="img" aria-label="Squared rate compared at the selected density"></svg>
+  </figure>
+  <div class="metrics">
+   <div class="metric"><div class="metric-label aff">Affine H²</div><strong id="affine" class="aff"></strong><small>ρ/6 − 1/4</small></div>
+   <div class="metric"><div class="metric-label alt">Curved H²</div><strong id="curved" class="alt"></strong><small>ρ²/36</small></div>
+   <div class="metric"><div class="metric-label">Gap in H²</div><strong id="gap"></strong><small>(ρ − 3)²/36</small></div>
+  </div>
+  <div id="densityMessage" class="note" aria-live="polite"></div>
+ </section>
+ <section class="card dark" aria-labelledby="rightTitle">
+  <div class="eyebrow">02 · Local momentum test</div>
+  <h2 id="rightTitle">Add a directional offset</h2>
+  <p>Add s to one axis and subtract it from another. Leave the third alone. Compare how each axis responds to the same uniform probe.</p>
+  <div class="control">
+   <div class="row"><label for="shear">Shear amplitude s</label><output for="shear" id="shearRead">+0.50</output></div>
+   <input id="shear" type="range" min="-0.5" max="0.5" step="0.025" value="0.5">
+   <div class="ends" aria-hidden="true"><span>−0.5</span><span>0</span><span>+0.5</span></div>
+  </div>
+  <div class="keys"><span class="key aff">Affine law</span><span class="key alt">Curved alternative</span></div>
+  <figure>
+   <svg id="shearPlot" viewBox="0 0 500 240" role="img" aria-label="Directional response of the two models"></svg>
+  </figure>
+  <div class="metrics">
+   <div class="metric"><div class="metric-label aff">Affine split</div><strong class="aff">0.000</strong><small>Axis 1 − axis 3</small></div>
+   <div class="metric"><div class="metric-label alt">Curved split</div><strong id="split" class="alt"></strong><small>8s²</small></div>
+   <div class="metric"><div class="metric-label">Slope at 0</div><strong>0.000</strong><small>Both models</small></div>
+  </div>
+  <div id="shearMessage" class="note" aria-live="polite"></div>
+ </section>
+</div>
+<div class="summary">
+ <section>
+  <h3>Why try both?</h3>
+  <p><strong>Density tests the prediction. Shear tests the mechanism.</strong> Here the local readings are independent of background density. Reversing the shear leaves them unchanged. Halving the shear divides the split by four.</p>
+ </section>
+ <section>
+  <h3>What this establishes</h3>
+  <p>This is an exact comparison of two mathematical models in chosen units. The local readings are coefficients in a constraint equation. <strong>No telescope data or physical detector readings enter the display.</strong></p>
+ </section>
+</div>
+<details>
+ <summary>Read the equations and the limits of this test</summary>
+ <p>For both models the uniform expansion rate H is positive. They agree at ρ = 3 with H = 1/2 and d(H²)/dρ = 1/6. The affine law is the straight line tangent to the alternative there. Its slope stays fixed. The alternative has slope ρ/18 and second derivative 1/18.</p>
+ <p>The directional plot reports the three diagonal entries of G(I), the momentum coefficient of a local bracket current acting on the uniform probe I = (1, 1, 1). A shear perturbation here is an offset to the entries of the momentum matrix. It preserves their sum. It does not hold the material density fixed. The two controls show separate calculations.</p>
+ <span class="math">S = (s, −s, 0) &nbsp; · &nbsp; c = 1 − 2s²/3</span>
+ <span class="math">G<sub>affine</sub>(I) = (−2, −2, −2)</span>
+ <span class="math">G<sub>curved</sub>(I) = (−2c², −2c², −2c² − 8s²)</span>
+ <p>In the proof’s notation the affine example has A = I − LX and D = I + LX at zero spatial curvature, where LX = tr(X)I − 2X. The additive constant is chosen so ρ = 3 when X = 0. The alternative is the smooth counterexample in section 4 of the proof. Its first directional derivatives of G agree with those of the affine example at every isotropic momentum.</p>
+ <p>The plotted split distinguishes this pair. The general result needs the two differentiated comparisons in the proof, the stated lower-order tests and a common nonzero normalization t. The full diagnostic η = 4 gives d²(H²)/dρ² = −η/(36t) = 1/18 for the alternative with t = −2. Measuring the single split here would not establish the general law.</p>
+</details>
+<footer><span>Bounded Observer research programme · Model comparison</span><a href="results.txt">Exact check results</a></footer>
+</main>
+<script>
+'use strict';
+const get=id=>document.getElementById(id);
+const put=(id,text)=>{get(id).textContent=text;};
+const fixed=(x,n=3)=>(Math.abs(x)<.5*10**(-n)?0:x).toFixed(n).replace('-','−');
+const signed=(x,n=3)=>(x>0?'+':'')+fixed(x,n);
+function model(rho,s){
+ const c=1-2*s*s/3, first=-2*c*c, split=8*s*s;
+ return {affine:rho/6-.25, curved:rho*rho/36, gap:(rho-3)**2/36, split,
+         readings:[first,first,first-split], offsets:[s,-s,0]};
+}
+const line=(x,y,u,v,cls)=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" class="'+cls+'"/>';
+const txt=(x,y,label,cls='')=>'<text x="'+x+'" y="'+y+'" class="'+cls+'">'+label+'</text>';
+const square=(x,y)=>'<rect x="'+(x-5.5)+'" y="'+(y-5.5)+'" width="11" height="11" class="square"/>';
+const circle=(x,y,r=5)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" class="point"/>';
+const px=r=>54+(r-2)*106;
+const py=h=>193-h*164;
+function densityPlot(r,m){
+ let g='';
+ for(const v of [0,.25,.5,.75,1]){
+  g+=line(54,py(v),478,py(v),'grid')+txt(24,py(v)+5,fixed(v,2));
+ }
+ for(let i=2;i<=6;i++)g+=txt(px(i),215,i);
+ g+=txt(25,11,'H²','annotate')+txt(266,236,'Density ρ');
+ const anchor=px(3), ay=py(.25), x=px(r), y=py(m.curved), v=py(m.affine);
+ // A quadratic Bezier represents H² = ρ²/36 exactly on [2,6].
+ g+='<path d="M54 '+py(4/36)+' Q266 '+py(1/3)+' 478 '+py(1)+'" class="other"/>';
+ g+=line(54,py(1/12),478,py(.75),'match');
+ g+=line(anchor,ay+6,anchor,192,'grid')+line(anchor,ay-6,anchor,ay-38,'grid');
+ g+=txt(anchor,ay-45,'Same slope','annotate');
+ g+='<circle cx="'+anchor+'" cy="'+ay+'" r="6" fill="white" stroke="#112f36" stroke-width="1.6"/>';
+ g+=line(x,193,x,y,'marker');
+ if(m.gap>0)g+=line(x,y,x,v,'other');
+ g+=square(x,v)+circle(x,y,Math.abs(v-y)<10?3.7:5.5);
+ const svg=get('densityPlot');
+ svg.innerHTML=g;
+ svg.setAttribute('aria-label','At density '+fixed(r,2)+', squared rate for the affine law is '+fixed(m.affine,5)+' and for the curved alternative is '+fixed(m.curved,5)+'.');
+}
+function shearPlot(s,m){
+ const x=v=>132+(v+3.5)*110, baseline=x(-2);
+ let g=txt(49,25,'Offsets')+txt(268,25,'Current response G(I)')+txt(456,25,'Curved');
+ for(let j=-3.5;j<=-1;j+=.5){
+  g+=line(x(j),38,x(j),193,j===-2?'marker':'grid')+txt(x(j),215,fixed(j,1));
+ }
+ for(let i=0;i<3;i++){
+  const y=63+52*i, val=m.readings[i], u=x(val);
+  g+=txt(0,y+5,'Axis '+(i+1),'label')+txt(114,y+5,signed(m.offsets[i]),'offset');
+  g+=line(126,y,412,y,'grid')+line(baseline,y,u,y,'other');
+  g+=square(baseline,y)+circle(u,y,Math.abs(u-baseline)<10?3.8:5.5);
+  g+=txt(498,y+5,fixed(val,4),'value');
+ }
+ const svg=get('shearPlot');
+ svg.innerHTML=g;
+ svg.setAttribute('aria-label','At shear '+fixed(s)+', the affine response stays at minus two on every axis. The alternative gives '+m.readings.map(x=>fixed(x,4)).join(', ')+'.');
+}
+function render(){
+ const r=Number(get('rho').value), s=Number(get('shear').value), m=model(r,s);
+ put('rhoRead',fixed(r,2)); put('shearRead',signed(s));
+ for(const key of ['affine','curved','gap'])put(key,fixed(m[key],5));
+ put('split',fixed(m.split,3));
+ put('densityMessage',r===3?'The two readings coincide here. Their slopes also agree, so a tangent alone cannot distinguish them.':
+   'Here the curved result exceeds the straight line by '+fixed(100*m.gap/m.affine,2)+'% of the affine value. The gap is quadratic in the distance from 3.');
+ put('shearMessage',s===0?'At zero shear, every axis reads −2. Both models also predict zero first derivative with respect to shear.':
+   'The third axis changes most, even though its input stayed at zero. Flip the sign of the shear and the same split returns.');
+ densityPlot(r,m); shearPlot(s,m);
+}
+function choose(r,s){
+ get('rho').value=String(r); get('shear').value=String(s); render();
+}
+for(const id of ['rho','shear'])get(id).addEventListener('input',render);
+get('align').addEventListener('click',()=>choose(3,0));
+get('reveal').addEventListener('click',()=>choose(6,.5));
+get('densityPlot').addEventListener('click',event=>{
+ const rect=get('densityPlot').getBoundingClientRect();
+ const x=500*(event.clientX-rect.left)/rect.width;
+ const r=Math.max(2,Math.min(6,Math.round(20*(2+(x-54)/106))/20));
+ get('rho').value=String(r); render();
+});
+render();
+</script>
+</body>
+</html>

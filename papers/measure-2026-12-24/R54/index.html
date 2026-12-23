@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Assembling a distributed phase · Bounded Observer R54</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#152d3c;--muted:#516773;--line:#d6dfdc;--teal:#00756c;--rust:#a64422;--mint:#cae9a5;--paper:#f6f5ef}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1120px;padding:23px 28px 44px;margin:auto}
+header,nav,.row,.presets{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 14px}
+header,.tag{font-size:12px;text-transform:uppercase;letter-spacing:.1em;font-weight:750}
+a{color:#075e5a;text-underline-offset:3px}
+h1,h2,p{margin:0}
+h1,h2{font:normal 28px/1.12 Georgia,serif;letter-spacing:-.037em;text-wrap:balance}
+h1{font-size:clamp(36px,5.2vw,60px);margin:23px 0 10px}
+.intro{color:var(--muted);max-width:840px}
+button,input{cursor:pointer;font:inherit}
+button{font-size:14px;font-weight:650;border:1px solid #a9baba;background:white;border-radius:7px;color:var(--ink);min-height:40px;padding:7px 13px}
+button:hover{border-color:var(--teal)}
+button[aria-pressed=true]{color:white;background:var(--teal);border-color:var(--teal)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #438fe3;outline-offset:3px}
+.presets{justify-content:flex-start;margin:18px 0 14px;gap:8px}
+.presets .tag{margin-right:5px}
+.grid{display:grid;grid-template-columns:41% 1fr;gap:14px}
+.panel{background:white;border:1px solid var(--line);padding:20px;border-radius:14px;min-width:0}
+.controls{background:var(--ink);border:0;color:white;display:flex;flex-direction:column;justify-content:space-between;gap:13px}
+.controls svg{display:block;width:100%;height:auto;max-width:430px;margin:auto}
+.controls .row{font-size:15px;font-weight:630}
+.controls p{font-size:13px;color:#d4e3e8}
+.controls button{color:white;background:transparent;border-color:#839ba7;min-width:54px;padding:6px 11px}
+.controls button[aria-pressed=true]{background:var(--mint);color:var(--ink);border-color:var(--mint)}
+.controls button:hover{border-color:white}
+.controls output{font-size:18px;font-weight:620;color:var(--mint)}
+.controls .field{border-top:1px solid #496270;padding-top:11px}
+.controls input{width:100%;accent-color:var(--mint);height:29px;margin:0;display:block}
+.pair{display:flex;gap:6px}
+#assembled{font-weight:620;font-size:14px;color:var(--teal)}
+#assembled.missing{color:var(--rust)}
+.scores{display:grid;grid-template-columns:1fr 1fr;margin:15px 0;gap:10px}
+.score{background:#ecf4f1;color:var(--teal);border-radius:9px;padding:11px 14px}
+.score.alt{color:var(--ink);background:#eef1f3}
+.score small{display:block;font-size:14px}
+.score strong{font-weight:590;letter-spacing:-.047em;font-size:clamp(30px,3.4vw,41px);display:block;line-height:1.2;margin-top:4px}
+.desc,.key,footer,.sub{font-size:14px;color:var(--muted)}
+.desc{min-height:42px}
+.key{display:flex;align-items:center;gap:5px 13px;flex-wrap:wrap;margin:11px 0 8px;color:var(--ink);font-weight:640;font-size:13px}
+.key i{display:inline-block;width:18px;vertical-align:middle;margin-right:5px;border-top:3px solid}
+.key .bound{color:var(--rust)}.key .signal{color:var(--teal)}
+.key .bound i,.key .random i{border-top-style:dashed}
+.graph{height:152px;position:relative;margin:18px 12px 28px 44px}
+.graph svg{display:block;width:100%;height:100%;overflow:visible}
+.graph span{position:absolute;white-space:nowrap;line-height:1;color:var(--muted);font-size:12px}
+.graph .x{top:calc(100% + 9px);transform:translateX(-50%)}
+.graph .y{right:calc(100% + 8px);transform:translateY(-50%)}
+#spot{background:var(--teal);width:14px;height:14px;position:absolute;transform:translate(-50%,-50%);border:2px solid white;box-shadow:0 0 0 1px var(--ink);border-radius:50%}
+.stats{border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr 1fr;padding-top:12px;margin-top:12px;gap:9px}
+.stats small{display:block;font-size:13px;color:var(--muted)}
+.stats strong{font-size:19px;font-weight:610}
+#callout{padding:14px 17px;margin:14px 0;background:#e2eee7;border-radius:11px}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:25px}
+.notes .tag{display:block;color:var(--teal);margin-bottom:6px}
+.notes p{margin-top:6px;color:var(--muted);font-size:15px}
+footer{margin-top:19px;display:grid;gap:10px}
+footer b{color:var(--ink)}
+nav{justify-content:flex-start;font-weight:650}
+@media(max-width:900px){main{padding:17px}.grid{grid-template-columns:1fr}.controls{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:10px 25px}.drawing{grid-row:1/5}.controls .field:nth-child(2){border:0}.desc{min-height:0}}
+@media(max-width:680px){main{padding:14px}.panel{padding:14px}.controls,.notes{display:flex;flex-direction:column;align-items:stretch;gap:11px}.controls .field:nth-child(2){border-top:1px solid #496270}.intro{font-size:15px}h2{font-size:24px}.presets{display:grid;grid-template-columns:1fr 1fr;gap:6px}.presets .tag{display:none}.presets button{padding:5px 4px;font-size:13px}.score{padding:10px}.scores{gap:7px}.score small,.stats small{font-size:12px}.score strong{font-size:clamp(23px,6.6vw,30px)}.stats{gap:5px}.stats strong{font-size:16px}.controls .row{font-size:14px}.controls button{padding:6px 9px}.graph{margin-left:32px;height:132px}.graph span{font-size:11px}.key{font-size:12px;gap:5px 9px}.key i{width:14px}header,.tag{font-size:11px}}
+</style></head>
+<body><main>
+<header>Bounded Observer · R54 <a href="README.md">Research guide ↗</a></header>
+<h1>What the last share reveals</h1>
+<p class="intro">Bob sends a sign through a field. Alice’s receiver encodes the response in a phase shared by 4,913 qubits. Even with a strong signal, leaving out one station can erase every clue to the sign. Try dropping a share, then changing the strengths.</p>
+<div class="presets" role="group" aria-label="Strength presets"><span class="tag">Compare settings</span><button id="p0">Weak sender</button><button id="p1">Tuned pair</button><button id="p2">Same phase · 25× a</button><button id="p3">Too strong · 100× a</button></div>
+<div class="grid">
+<section class="panel controls">
+<div class="drawing">
+<svg viewBox="0 0 390 177" role="img" aria-label="Bob and Alice occupy separate balls. Receiver stations return quantum shares to Alice’s center.">
+<g font-family="system-ui" text-anchor="middle" fill="white" font-size="14">
+<text x="112" y="16">Bob · sender</text><text x="278" y="16">Alice · receiver</text>
+<circle cx="112" cy="99" r="66.4" fill="#213f50" stroke="#7faaba" stroke-width="1.5"/>
+<circle cx="278" cy="99" r="66.4" fill="#20463f" stroke="#a6d5af" stroke-width="1.5"/>
+<g stroke="#8eb6c6" fill="none" stroke-width="1.6">
+<path d="M134 72Q154 99 134 126M146 63Q174 99 146 135M158 54Q194 99 158 144"/>
+</g>
+<circle cx="112" cy="99" r="21" fill="#c5e5f0"/>
+<text id="bitLabel" x="112" y="105" font-size="19" fill="#152d3c" font-weight="750">+1</text>
+<path d="M184 99H206m-6 -6 6 6-6 6" stroke="#f3bf86" fill="none" stroke-width="2.5"/>
+<g id="stations"></g><circle cx="278" cy="99" r="17" fill="#cae9a5"/>
+<text id="product" x="278" y="105" fill="#152d3c" font-weight="750" font-size="17">Π</text>
+</g></svg>
+<p>Two active balls of radius 0.02, centers 0.05 apart, in a periodic cube of side 0.2. Dots represent groups of stations. The actual grid also includes sites outside the ball.</p>
+</div>
+<div class="row field"><b id="bitTitle">Bob’s sign t</b><div class="pair" role="group" aria-labelledby="bitTitle"><button id="plus">+1</button><button id="minus">−1</button></div></div>
+<div class="row field"><b id="partsTitle">Hub receives</b><div class="pair" role="group" aria-labelledby="partsTitle"><button id="all">All shares</button><button id="miss">One missing</button></div></div>
+<div class="field"><div class="row"><label for="a">Receiver strength a</label><output id="av" for="a"></output></div><input type="range" min="0" max="1095" step="1" value="100" id="a"></div>
+<div class="field"><div class="row"><label for="b">Sender strength b</label><output id="bv" for="b"></output></div><input type="range" min="0" max="6000" step="1" value="4600" id="b"></div>
+</section>
+<section class="panel">
+<div class="row"><h2>Alice’s readout</h2><span id="assembled"></span></div>
+<div class="scores" aria-live="polite">
+<div class="score"><small>Best one-try success</small><strong id="success"></strong></div>
+<div class="score alt"><small id="rawLabel">Raw “+” probability</small><strong id="raw"></strong></div>
+</div>
+<p id="direction" class="desc"></p>
+<div class="key"><span class="signal"><i></i>All shares</span><span class="bound"><i></i>Visibility limit</span><span class="random"><i></i>Any missing</span></div>
+<div class="graph">
+<svg id="plot" viewBox="0 0 500 150" preserveAspectRatio="none" role="img" aria-label="Guessing success versus receiver strength"></svg>
+<div id="spot"></div>
+<span class="y" style="top:0">100%</span><span class="y" style="top:50%">75%</span><span class="y" style="top:100%">50%</span>
+<span class="x" style="left:0%">0</span><span class="x" style="left:22.37%">.001</span><span class="x" style="left:50.02%">.005</span><span class="x" style="left:70.74%">.01</span><span class="x" style="left:100%">.02</span>
+</div>
+<p class="sub">Receiver strength a, on a square-root scale. The curves hold b fixed. The dot shows the selected readout. The visibility limit is the best possible success at that a if the phase could be tuned freely.</p>
+<div class="stats">
+<div><small>Phase d</small><strong id="d"></strong></div>
+<div><small>Visibility V</small><strong id="vis"></strong></div>
+<div><small>Full contrast</small><strong id="contrast"></strong></div>
+</div>
+</section>
+</div>
+<p id="callout"></p>
+<section class="panel notes">
+<article><span class="tag">One phase · different costs</span><h2>Hold the phase fixed</h2><p>The tuned pair uses a = 1/6000 and b = 46/3. The 25× and 100× settings keep a × b constant. A stronger receiver leaves more information in the field, reducing the visibility of Alice’s phase.</p><p id="senderCost"></p></article>
+<article><span class="tag">One bit at the hub</span><h2>Bring the shares home</h2><p>Alice’s hub first distributes an entangled GHZ state across a 17 × 17 × 17 grid. Bob sends during z = 1 to 2. Alice senses from z = 2 to 3. Her hub retrieves the shares coherently, reverses the distribution circuit and writes a bit. Even zero-weight sites are part of the code.</p></article>
+</section>
+<footer>
+<p><b>Ideal calculation.</b> An equivalent ideal read measures −Y at one station and X at every other station, then multiplies the signs at the hub. With all shares, the probability of a positive raw result is (1 + t V sin d)/2. For equally likely inputs the best calibrated success is (1 + V |sin d|)/2. The model uses d = −614.56753453 a b and V = exp(−34299.854968 a²). The hypothetical coherent sender exponent is approximately 9392.80709 b². The curves use estimates within the finite numerical sum intervals for the chosen field profiles. The tuned ideal bound separately includes omitted modes.</p>
+<p><b>What is assumed?</b> The strengths are deliberately tuned. The display omits finite-device corrections and control errors. The missing-share result assumes no other information about Bob, including no direct access to the field by the decoder. It follows from the structure of this code. The field coefficients and physical implementation are separate questions.</p>
+<nav><a href="README.md">R54 guide</a><a href="Device.md">Device</a><a href="Wave/README.md">Wave calculation</a><a href="Cone/README.md">Parity proof</a></nav>
+</footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const settings=[[100,150],[100,4600],[500,184],[1000,46]];
+const gain=614.56753453,loss=34299.854968,senderLoss=9392.80709;
+const strengthA=s=>s*s/60000000;
+const strengthB=s=>s/300;
+let bit=1,complete=true;
+function forecast(a,b,t,all){
+ const d=-gain*a*b, V=Math.exp(-loss*a*a);
+ const u=V*Math.sin(d),contrast=Math.abs(u);
+ return {d,V,u,contrast,raw:(1+(all?t*u:0))/2,success:(1+(all?contrast:0))/2,gamma:senderLoss*b*b};
+}
+function pct(v){return +(v*100).toFixed(4)+'%';}
+function diagram(){
+ let markup='';
+ for(let i=0;i<8;i++){
+  const angle=i*Math.PI/4,x=278+46*Math.cos(angle),y=99+46*Math.sin(angle);
+  const gone=!complete&&i===7;
+  markup+='<line x1="278" y1="99" x2="'+x+'" y2="'+y+'" stroke="'+(gone?'#f6b893':'#a8d5b8')+'" stroke-width="1.8" stroke-dasharray="'+(gone?'3 5':'none')+'"/>';
+  markup+='<circle cx="'+x+'" cy="'+y+'" r="6.5" fill="'+(gone?'#a64422':'#e2efdb')+'"/>';
+  if(gone)markup+='<text x="'+x+'" y="'+(y+4)+'" font-size="13">×</text>';
+ }
+ $('stations').innerHTML=markup;
+ $('product').textContent=complete?'A':'?';
+ $('bitLabel').textContent=bit===1?'+1':'−1';
+}
+function curve(fn,n,color,width,dashed=false,phaseMax=0){
+ const ticks=Array.from({length:n+1},(_,i)=>i/n);
+ // Include each zero of sin(d) and both envelope contacts per cycle.
+ for(let j=1;j*Math.PI/2<phaseMax;j++)ticks.push(Math.sqrt(j*Math.PI/(2*phaseMax)));
+ const pts=ticks.sort((a,b)=>a-b).map(t=>(500*t).toFixed(2)+','+((1-fn(t))*300).toFixed(4));
+ return '<polyline fill="none" points="'+pts.join(' ')+'" stroke="'+color+'" stroke-width="'+width+'" vector-effect="non-scaling-stroke"'+(dashed?' stroke-dasharray="5 4"':'')+'/>';
+}
+function chart(s,b,v){
+ const x=s/1095;
+ const f=t=>forecast(strengthA(1095*t),b,1,true);
+ $('plot').innerHTML=curve(()=>1,1,'#dae0e0',1)+curve(()=>.75,1,'#dae0e0',1)+
+ curve(t=>(1+f(t).V)/2,300,'#a64422',2,true)+curve(t=>f(t).success,2400,'#00756c',2.1,false,-f(1).d)+
+ curve(()=>.5,1,'#152d3c',1.8,true)+
+ '<path stroke="#516773" stroke-dasharray="3 3" stroke-width="1.2" d="M'+500*x+' 0v150"/>';
+ $('spot').style.top=(1-v.success)*200+'%';
+ $('spot').style.left=x*100+'%';
+ $('spot').style.background=complete?'#00756c':'#152d3c';
+ $('plot').setAttribute('aria-label','Best success with all shares '+pct((1+v.contrast)/2)+', missing any share 50%.');
+}
+function render(){
+ const ai=Number($('a').value),bi=Number($('b').value);
+ const a=strengthA(ai), b=strengthB(bi), v=forecast(a,b,bit,complete);
+ const chosen=settings.findIndex(pair=>pair[0]===ai&&pair[1]===bi);
+ settings.forEach((_,i)=>$('p'+i).setAttribute('aria-pressed',String(i===chosen)));
+ $('plus').setAttribute('aria-pressed',String(bit===1));
+ $('minus').setAttribute('aria-pressed',String(bit===-1));
+ $('all').setAttribute('aria-pressed',String(complete));
+ $('miss').setAttribute('aria-pressed',String(!complete));
+ $('av').textContent=String(+a.toPrecision(6));
+ $('bv').textContent=String(+b.toPrecision(6));
+ for(const k of ['a','b'])$(k).setAttribute('aria-valuetext',$(k+'v').textContent);
+ $('assembled').textContent=complete?'4,913 of 4,913 shares':'4,912 of 4,913 shares';
+ $('assembled').className=complete?'':'missing';
+ $('success').textContent=pct(v.success);
+ $('raw').textContent=pct(v.raw);
+ $('rawLabel').textContent=complete?'Raw “+” probability':'Partial “+” probability';
+ $('d').textContent=(v.d===0?'0':v.d.toFixed(3).replace('-','−'))+' rad';
+ $('vis').textContent=pct(v.V);
+ $('contrast').textContent=pct(v.contrast);
+ $('direction').textContent=!complete?'The product of the available signs is fair for either input. Even the best guess from those shares succeeds only half the time.':
+ v.u===0?'There is no phase signal. Even with all shares present, Alice can only guess.':
+ (v.u<0?'Invert the raw bit':'Keep the raw bit')+' to decode Bob’s sign. A raw '+(bit*v.u>0?'+1':'−1')+' gives a correct guess for input '+(bit===1?'+1.':'−1.');
+ $('callout').textContent=!complete?'The phase remains in the full code. Without the last result, Alice’s available data carry no information about Bob. Restore all shares to see the calibrated success.':
+ chosen===1?'At the tuned setting, the wave calculation guarantees ideal success above 99.952%. Drop one share and the best success falls to 50%.':
+ chosen>=2?'The phase is unchanged from the tuned pair. Increasing the receiver strength by '+(chosen===2?'25':'100')+' reduces visibility to '+pct(v.V)+'.':
+ chosen===0?'A weak sender generates little phase. The receiver retains high visibility, yet the two possible input signs give nearly the same outcome statistics.':
+ 'The overall contrast is visibility multiplied by |sin d|. The phase can wrap through several cycles, so the best decoding rule depends on the settings.';
+ $('senderCost').textContent='If Bob were also coherent, his dephasing exponent Γᴮ would be about '+v.gamma.toLocaleString('en-US',{maximumSignificantDigits:5})+' here. The sender in this test supplies a classical sign.';
+ diagram();chart(ai,b,v);
+}
+settings.forEach(([a,b],i)=>$('p'+i).addEventListener('click',()=>{$('a').value=String(a);$('b').value=String(b);render();}));
+$('plus').addEventListener('click',()=>{bit=1;render();});
+$('minus').addEventListener('click',()=>{bit=-1;render();});
+$('all').addEventListener('click',()=>{complete=true;render();});
+$('miss').addEventListener('click',()=>{complete=false;render();});
+for(const id of ['a','b'])$(id).addEventListener('input',render);
+render();
+</script></body></html>

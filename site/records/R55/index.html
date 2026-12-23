@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can the recorder bring the bit home? · Bounded Observer R55</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#152d3c;--muted:#4e6470;--paper:#f6f5ef;--line:#d1deda;--teal:#006f67;--rust:#a94421;--mint:#c8eba9;--sand:#ffbd91}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+main{max-width:1100px;margin:auto;padding:22px 26px 35px}
+header,nav,.row,.keys,.buttons,.presets{display:flex;align-items:center;flex-wrap:wrap;gap:7px 15px}
+header,.row{justify-content:space-between}
+header,.tag{font-size:12px;font-weight:720;letter-spacing:.09em;text-transform:uppercase}
+a{color:#085f59;text-underline-offset:3px}
+h1,h2,p{margin:0}
+h1,h2{font:normal 28px/1.1 Georgia,serif;letter-spacing:-.035em;text-wrap:balance}
+h1{font-size:clamp(37px,5vw,58px);margin:22px 0 10px}
+.intro{color:var(--muted);max-width:910px}
+button,input{font:inherit;cursor:pointer}
+button{font-size:14px;font-weight:640;color:var(--ink);background:white;min-height:40px;padding:7px 12px;border:1px solid #abbdba;border-radius:8px}
+button:hover{border-color:var(--teal)}
+button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #368df7;outline-offset:3px}
+.buttons,.presets{gap:6px}
+.presets{margin:18px 0 13px}
+.presets .tag{margin-right:7px}
+.grid{display:grid;grid-template-columns:41% 1fr;gap:14px}
+.box{background:white;border:1px solid var(--line);border-radius:15px;padding:20px;min-width:0}
+.dark{color:white;background:var(--ink);border:0;display:flex;flex-direction:column;justify-content:space-between;gap:13px}
+.dark p{color:#d1e2e5;font-size:14px}
+.dark .tag{color:#b9dcd8}
+#score{display:block;color:var(--mint);font:normal clamp(55px,6.1vw,69px)/1.13 Georgia,serif;letter-spacing:-.057em;margin:4px 0 7px}
+#score.warn{color:var(--sand);font-size:45px}
+#result{min-height:41px}
+.dark .rule{border-top:1px solid #526c77;padding-top:12px}
+.dark output{color:var(--mint);font-weight:650;font-size:19px}
+.dark label{font-weight:610}
+input{width:100%;display:block;margin:5px 0;height:28px;accent-color:var(--mint)}
+.formula{font-family:Georgia,serif;font-size:19px;letter-spacing:.02em}
+.fragment{color:#d4e2e4;font-size:14px}
+.small,.sub,footer{font-size:14px;color:var(--muted)}
+.sub{margin-top:7px}
+.breakdown{margin:14px 0 8px;display:grid;grid-template-columns:124px auto 93px;gap:11px 10px;font-size:14px;align-items:center}
+.track{height:10px;border-radius:3px;position:relative;background:#ecf0ef}
+.track i{display:block;height:100%;border-radius:3px;background:#50887f}
+.track .major{background:var(--rust)}
+.breakdown strong{text-align:right;font-size:13px;font-weight:625}
+.axis{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.alert{font-size:14px;color:var(--ink);padding:10px 13px;border-radius:9px;background:#e6f1eb;margin-top:10px}
+#obstruction{background:#fff4eb;border-color:#ebcdba}
+#obstruction h2{color:var(--rust)}
+#obstruction p{margin-top:13px}
+#obstruction .big{color:var(--rust);font-weight:650;font-size:35px;letter-spacing:-.045em}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:14px 0}
+.vs article{padding:15px 18px;border-radius:11px;background:#e5efea;border:1px solid #cfddd5}
+.vs article:first-child{background:#f9ece1;border-color:#ecd7c6}
+.vs b{color:var(--teal)}
+.vs article:first-child b{color:var(--rust)}
+.vs p{font-size:14px;margin-top:4px}
+.stage{height:96px;margin:15px 8px 10px;position:relative}
+.stage .rail{position:absolute;top:38px;height:20px;left:0;right:0;background:#e9efee;border-radius:4px}
+.stage .block{position:absolute;top:38px;height:20px;border-radius:3px;background:#81959e}
+.stage .pulse{background:var(--rust)}
+.stage .read{background:#2b6175}
+.stage .flight{background:var(--teal)}
+.stage .selected{outline:2px solid var(--ink);outline-offset:2px}
+.stage .label,.stage .tick{font-size:13px;position:absolute;transform:translateX(-50%);line-height:1;top:7px;white-space:nowrap}
+.stage .label{font-weight:650}
+.stage .tick{top:67px;color:var(--muted)}
+.stage .tick:before{content:"";background:#749099;display:block;height:5px;width:1px;margin:0 auto 4px}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:12px;margin:10px 0 12px}
+.stats div{background:#f0f4f2;border-radius:9px;padding:10px 13px}
+.stats span{display:block;font-size:13px;color:var(--muted)}
+.stats b{font-weight:640;display:block;font-size:clamp(17px,2.1vw,22px);letter-spacing:-.025em;margin-top:4px}
+#flightNote{font-size:15px}
+footer{display:grid;gap:10px;margin-top:15px}
+footer b{color:var(--ink)}
+nav{font-weight:650}
+@media(max-width:920px){.grid{grid-template-columns:1fr}.dark{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:15px 25px}.dark .scoreBlock{grid-row:span 2}.dark .rule:nth-child(2){border:0;padding-top:0}.stats{gap:7px}.stats div{padding:9px 10px}}
+@media(max-width:700px){
+main{padding:14px}.intro{font-size:15px}.grid{gap:10px}.box{padding:15px}.dark,.vs{grid-template-columns:1fr;gap:12px}.vs{margin:10px 0}.vs article{padding:12px 14px}
+header,.tag{font-size:11px}.presets{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.presets .tag{display:none}.presets button{font-size:13px;padding:6px 3px}
+.dark .rule:nth-child(2){border-top:1px solid #526c77;padding-top:9px}#score{font-size:50px}#result{min-height:0}
+.breakdown{grid-template-columns:98px 1fr 75px;font-size:12px;gap:10px 6px}.breakdown strong{font-size:12px}.axis{font-size:10px}.axis span:nth-child(2),.axis span:nth-child(4){display:none}
+h2{font-size:25px}.stats{grid-template-columns:1fr 1fr}.stage .label,.stage .tick{font-size:11px}.stage{margin:8px 8px 5px;height:92px}.stats b{font-size:19px}#flightNote{font-size:14px}
+}
+</style>
+<meta name="description" content="A proposed handover fails a locality test even when the final bit is reliable. A different model uses collisions to transport the labels.">
+<!-- discovery:start -->
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/records/R55/">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/records/R55/">
+<meta property="og:title" content="Can the recorder bring the bit home? · Bounded Observer R55">
+<meta property="og:description" content="A proposed handover fails a locality test even when the final bit is reliable. A different model uses collisions to transport the labels.">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Can the recorder bring the bit home? · Bounded Observer R55">
+<meta name="twitter:description" content="A proposed handover fails a locality test even when the final bit is reliable. A different model uses collisions to transport the labels.">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta name="twitter:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/records/R55/",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/records/R55/",
+ "name": "Can the recorder bring the bit home? · Bounded Observer R55",
+ "description": "A proposed handover fails a locality test even when the final bit is reliable. A different model uses collisions to transport the labels.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ },
+ "dateModified": "2026-12-24"
+}
+</script>
+<!-- discovery:end -->
+</head>
+<body><div style="font:500 14px/1.5 system-ui;padding:9px 4%;background:#123f38;color:white"><a style="color:white;text-decoration:underline" href="../../records.html#R55">← R55 · All studies</a> &nbsp; / &nbsp; <a style="color:white;text-decoration:underline" href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/measure-2026-12-24/R55/index.html">Source</a></div><main>
+<header>Bounded Observer · R55 <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/measure-2026-12-24/R55/README.md">Research guide ↗</a></header>
+<h1>Can the recorder bring the bit home?</h1>
+<p class="intro">A wave carries one bit between two laboratories. To read it, 4,913 receiver qubits have to share a phase and return it to one memory. Heavier carriers help the packets stay together. The carriers also disturb the field. Change the scale to see what the calculation still guarantees.</p>
+<div class="presets" role="group" aria-label="Design presets"><span class="tag">Compare designs</span>
+<button id="light">Original mass</button><button id="smaller">Smaller scale</button><button id="full">Working design</button>
+</div>
+<div class="grid">
+<section class="box dark">
+<div class="scoreBlock" aria-live="polite" aria-atomic="true">
+<div class="tag">Correct final bit · lower bound</div>
+<strong id="score"></strong>
+<p id="result"></p>
+</div>
+<div class="rule">
+<div class="row"><span class="fragment">Carrier mass M in H₀ units</span><strong id="mass"></strong></div>
+<div class="row"><label for="scale">Action scale √𝒜</label><output for="scale" id="value"></output></div>
+<div id="sliderBlock">
+<input type="range" id="scale" min="2500" max="3200" step="5" value="3000" aria-describedby="scaleHint">
+<p id="scaleHint">From 10²⁵ to 10³². Each unit of the exponent multiplies √𝒜 by ten. Larger values reduce the disturbance bound.</p>
+</div>
+<p id="unavailable" hidden>Choose a heavier design to vary the action scale. The packet estimate needed for this calculation fails at the original mass.</p>
+</div>
+<div class="rule" id="math">
+<div class="formula">Success ≥ 1 − (0.0218 + δ)²</div>
+<p>The reference error amplitude is at most 0.0218. The extra change in state has norm at most δ. We add amplitudes before squaring.</p>
+</div>
+</section>
+<section class="box" id="terms">
+<div class="row"><h2>What disturbs the read?</h2><span class="tag">Seven bounds</span></div>
+<p class="sub">Each bar starts at 10⁻³⁶. Equal distances represent equal powers of ten. These are upper estimates of changes in state.</p>
+<div class="breakdown" id="bars"></div>
+<div class="row"><strong>Combined bound δ</strong><strong id="total"></strong></div>
+<div class="alert" id="dominant"></div>
+</section>
+<section class="box" id="obstruction" hidden>
+<h2>The packet cannot fit</h2>
+<p>At M = 10⁶, the specified narrow momentum band contains at most eight spatial modes on the periodic cube. Even their best superposition has a tiny chance of lying inside one designated port.</p>
+<p class="big">&lt; 0.00011%</p>
+<div class="small">Upper bound on single-packet presence inside one port at any chosen time.</div>
+<p>The final-bit calculation needs a reliable handoff at every exchange. This obstruction concerns the specified momentum band. A wider band or another transport law could behave differently.</p>
+</section>
+</div>
+<div class="vs">
+<article><b>Original mass · M = 10⁶</b><p>With momentum per mass within 3 × 10⁻⁵ of the target, a packet is too spread out for the port radius of 0.000625.</p></article>
+<article><b>Localized packet · M = 10¹³</b><p>A free packet within 3.6 × 10⁻⁶ of the target momentum per mass misses the central radius of 0.00005 with probability below 6.4 × 10⁻³³ at each scheduled crossing.</p></article>
+</div>
+<section class="box">
+<div class="row"><h2>Room for 29,472 exchanges</h2>
+<div class="buttons" role="group" aria-label="Show flight window">
+<button id="out">Outward</button><button id="back">Return</button>
+</div></div>
+<p class="sub">The center share stays home. Two sets of 4,912 shares travel out. One set returns. The timeline shows allowed passage windows in the material clock z, with setup and final storage in gray.</p>
+<div class="stage" id="timeline" role="img" aria-label="Setup ends at 0.25. Outward passage from 0.30 to 0.93. Sending from 1 to 2. Sensing from 2 to 3. Return from 3.04 to 4.96. Decoding starts at 5."></div>
+<div class="stats">
+<div><span>Passage window z</span><b id="window"></b></div>
+<div><span>First crossing z</span><b id="first"></b></div>
+<div><span>Travel by close</span><b id="travel"></b></div>
+<div><span>Distance left over</span><b id="spare"></b></div>
+</div>
+<p id="flightNote"></p>
+<p class="sub">Comoving distances start at the nominal first crossing. The farthest route is shorter than 0.03465. Reserve another 0.000875 for the port and position error. The classical trajectory check and the quantum packet check use different hypotheses.</p>
+</section>
+<footer>
+<p><b>Scope.</b> This is a conditional calculation in an effective quadratic field model with private channels, smooth finite-region gates and a balanced receiver. The physical scale changes across designs. At fixed Newton constant and dimensionless cube size, increasing √𝒜 decreases H₀ and increases the initial physical side length. A fixed numerical mass M in units of H₀ then represents a different physical mass.</p>
+<p>The success percentages round down to four decimal places. The seven error estimates and their sum round up independently. The arithmetic certificate uses rational upper bounds. These numbers describe the model and have no experimental error bars.</p>
+<nav><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/measure-2026-12-24/R55/README.md">R55 guide ↗</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/measure-2026-12-24/R55/Recorder.md">Recorder model ↗</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/measure-2026-12-24/R55/Arrival/README.md">Packet proof ↗</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/measure-2026-12-24/R55/budget.py">Reproduce the bounds ↗</a></nav>
+</footer>
+</main>
+<script>
+'use strict';
+const by=id=>document.getElementById(id);
+const write=(id,v)=>{by(id).textContent=v;};
+const pressed=(id,v)=>by(id).setAttribute('aria-pressed',String(v));
+const sup=s=>String(s).replace(/[-0-9]/g,c=>'⁻⁰¹²³⁴⁵⁶⁷⁸⁹'['-0123456789'.indexOf(c)]);
+function sci(x){
+ const e=Math.floor(Math.log10(x)),m=Math.ceil(x/10**(e-2));
+ if(m===1000)return '1.00 × 10'+sup(e+1);
+ return (m/100).toFixed(2)+' × 10'+sup(e);
+}
+const names=['Load on field','Load on itself','Load × signal','Load × gate','Gate on field','Gate on itself','Handoffs'];
+function budget(exp){
+ // Same upper constants and term order as budget.py. Moments from budget.txt.
+ const root=10**exp,action=root*root,E=1e5*1e13,r=E/root;
+ const N=17**3,exchanges=6*(N-1),ports=exchanges+3*(N-1)+1;
+ const pi=22/7,W=59/4000,V0=48567566.02503702,V1=2746628315714093.5;
+ const terms=[
+  5*142*(1+2*7000)*r,
+  2*E**2/action*(V0+1),
+  r*(3503*23.5+14e6/200000)/32,
+  E/action*121e6*pi*ports/2,
+  2*(1+2*7000)*4*pi*W*6e9*ports/root,
+  pi**2*(V0+5*V1)*ports**2*3/(4*action*1e-5),
+  2*exchanges*8e-17*pi
+ ];
+ const total=terms.reduce((u,v)=>u+v,0);
+ return {terms,total,lower:Math.max(0,1-(.0218+total)**2)};
+}
+function display(exp){
+ const light=exp===22;
+ pressed('light',light);pressed('smaller',exp===28);pressed('full',exp===30);
+ by('sliderBlock').hidden=light;by('scale').disabled=light;
+ by('terms').hidden=light;by('math').hidden=light;
+ by('obstruction').hidden=!light;by('unavailable').hidden=!light;
+ write('mass',light?'10⁶':'10¹³');
+ write('value',Number.isInteger(exp)?'10'+sup(exp):'10^'+exp.toFixed(2));
+ by('scale').setAttribute('aria-valuetext','10 to the power of '+exp);
+ if(light){
+  write('score','Unresolved');by('score').className='warn';
+  write('result','The narrow momentum band rules out reliable capture. There is no combined success estimate for this design.');
+  return;
+ }
+ by('scale').value=String(Math.round(100*exp));
+ const {terms,total,lower}=budget(exp);
+ write('score',lower>0?(Math.floor(lower*1e6)/1e4).toFixed(4)+'%':'No useful bound');
+ by('score').className=lower>0?'':'warn';
+ write('result',exp===30?'The rational check guarantees more than 99.9524% for either input sign.':
+  exp===28?'The rational check guarantees more than 99.947% for either input sign.':
+  lower===0?'At this scale the error allowance consumes the whole bound. The true result could be better.':
+  lower<.5?'This bound is weaker than a fair guess. A larger action scale makes the estimate more informative.':
+  'This is the lower bound after including transport, controls and the effect of the carriers on the field.');
+ const html=terms.map((v,i)=>{
+  const w=Math.max(0,Math.min(100,100*(1+Math.log10(v)/36)));
+  return '<span>'+names[i]+'</span><div class="track"><i class="'+(i===0?'major':'')+'" style="width:'+w+'%"></i></div><strong>'+sci(v)+'</strong>';
+ }).join('');
+ by('bars').innerHTML=html+'<span></span><div class="axis"><span>10⁻³⁶</span><span>10⁻²⁷</span><span>10⁻¹⁸</span><span>10⁻⁹</span><span>1</span></div><span></span>';
+ write('total',sci(total));
+ write('dominant','The carriers driving the field account for '+(terms[0]/total*100).toFixed(3)+'% of this allowance. Handoffs have a fixed cost here because the packet and port sizes in comoving units stay fixed.');
+}
+const flights=[
+ {name:'Out',start:.30,end:.93,first:.375,D:.04079,pre:.00608,edge:.05},
+ {name:'Back',start:3.04,end:4.96,first:3.1,D:.03628,pre:.00161,edge:.04}
+];
+function choose(index){
+ const f=flights[index];
+ pressed('out',index===0);pressed('back',index===1);
+ const segments=[['',0,.25,''],['Out',.30,.93,'flight'],['Send',1,2,'pulse'],['Read',2,3,'read'],['Back',3.04,4.96,'flight'],['',5,5.5,'']];
+ const at=t=>100*t/5.5+'%';
+ let rail='<div class="rail"></div>';
+ for(const [name,start,end,cls] of segments){
+  rail+='<div class="block '+cls+(f.name===name?' selected':'')+'" style="left:'+at(start)+';width:'+at(end-start)+'"></div>';
+  if(name)rail+='<span class="label" style="left:'+at((start+end)/2)+'">'+name+'</span>';
+ }
+ for(const t of [0,1,2,3,4,5,5.5])rail+='<span class="tick" style="left:'+at(t)+'">'+t+'</span>';
+ by('timeline').innerHTML=rail;
+ write('window',f.start.toFixed(2)+' – '+f.end.toFixed(2));
+ write('first',String(f.first));write('travel','> '+f.D.toFixed(5));
+ write('spare','> '+(f.D-.03465-.000875).toFixed(6));
+ write('flightNote','The first carrier travels more than '+f.pre.toFixed(5)+' from the opening of this window to the first crossing. There is at least '+f.edge.toFixed(2)+' of clock time z between this window and either neighboring operation.');
+}
+by('light').addEventListener('click',()=>display(22));
+by('smaller').addEventListener('click',()=>display(28));
+by('full').addEventListener('click',()=>display(30));
+by('scale').addEventListener('input',()=>display(Number(by('scale').value)/100));
+by('out').addEventListener('click',()=>choose(0));
+by('back').addEventListener('click',()=>choose(1));
+display(30);choose(1);
+</script>
+</body>
+</html>

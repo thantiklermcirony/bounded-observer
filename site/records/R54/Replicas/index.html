@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One wave, many readers · Bounded Observer R54</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#152d3c;--sub:#506674;--sea:#00756c;--mint:#cce9a1;--line:#d5deda;--rust:#a44221}
+body{margin:0;background:#f6f5ef;color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1110px;padding:24px 28px 42px;margin:auto}
+header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:8px 14px;flex-wrap:wrap}
+header,.tag{text-transform:uppercase;font-size:12px;letter-spacing:.1em;font-weight:750}
+a{color:#075c58;text-underline-offset:3px}
+h1,h2,p,dl,dd{margin:0}
+h1,h2{font:normal 27px/1.1 Georgia,serif;letter-spacing:-.037em;text-wrap:balance}
+h1{font-size:clamp(36px,5.3vw,61px);margin:22px 0 11px}
+.intro{max-width:805px;color:var(--sub)}
+button,input{font:inherit;cursor:pointer}
+button{border:1px solid #a1b4b7;border-radius:7px;background:white;font-size:14px;font-weight:650;color:var(--ink);padding:7px 12px;min-height:40px}
+button:hover{border-color:var(--sea)}
+button[aria-pressed=true]{background:var(--sea);color:white;border-color:var(--sea)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #3384ca;outline-offset:3px}
+.control{margin:19px 0 15px;display:grid;align-items:center;grid-template-columns:164px 1fr auto;gap:14px}
+.control label{font-weight:600}
+output{color:var(--sea);font-size:21px;font-weight:650;display:inline-block}
+input[type=range]{accent-color:var(--sea);width:100%;height:32px;margin:0}
+.group{display:flex;gap:6px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:42% 1fr;gap:14px}
+.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:19px;min-width:0}
+.display{background:var(--ink);color:white;border:none;display:flex;flex-direction:column;gap:12px;justify-content:space-between}
+.display h2{color:var(--mint)}
+.display p{font-size:14px;color:#d7e4e8}
+.display svg{width:100%;max-height:245px;display:block;margin:auto}
+.display button{background:transparent;color:white;border-color:#a1b6bf}
+.display button[aria-pressed=true]{background:var(--mint);color:var(--ink);border-color:var(--mint)}
+.display button:hover{border-color:white}
+.display .tag{color:var(--mint)}
+.mainfigure{background:#ecf4ef;border-radius:10px;padding:13px 15px;margin:12px 0;color:var(--sea)}
+.mainfigure b{display:block;font-size:clamp(33px,4.25vw,47px);line-height:1.1;font-weight:610;letter-spacing:-.04em;margin-top:5px}
+.mainfigure span{font-size:15px;font-weight:650}
+.mainfigure.pending{background:#f7e8df;color:var(--rust)}
+.sub,footer{font-size:14px;color:var(--sub)}
+#status{margin:11px 0 14px}
+.figures{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}
+.figures div{border-top:1px solid var(--line);padding-top:9px}
+.figures dt{font-size:13px;color:var(--sub)}
+.figures dd{font-size:clamp(17px,2vw,22px);letter-spacing:-.022em;font-weight:630}
+#note{padding:13px 17px;margin:14px 0;background:#e3ede6;border-radius:11px}
+.bottom{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.bottom .sub{margin-top:7px}
+.stack{display:flex;height:17px;background:#eff2f1;border-radius:6px;overflow:hidden;margin:14px 0 8px}
+.field{background:#08756b}.self{background:#db9032}.tune{background:#36669e}.op{background:#a44221}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:5px 0;border-bottom:1px solid var(--line);text-align:left;font-weight:500}
+th{text-align:right;font-weight:650}
+td i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:7px}
+.controls{margin:13px 0 8px}
+.controls b{font-weight:600}
+.compare{margin-top:14px}.compare table{margin-top:10px}.compare td{font-weight:600}.compare thead th:first-child{text-align:left}
+.compare td:not(:first-child){text-align:right}.compare tr:last-child td:last-child{color:var(--rust)}
+@media(max-width:500px){.compare td,.compare th{font-size:12px}}
+footer{margin-top:18px;display:grid;gap:10px}
+footer b,.sub b{color:var(--ink)}
+nav{justify-content:flex-start;font-weight:650}
+@media(max-width:850px){main{padding:17px}.grid{grid-template-columns:1fr}.control{grid-template-columns:164px 1fr;gap:7px}.control .group{grid-column:1/-1}.control button{flex:1}.display svg{max-height:205px}.bottom{grid-template-columns:1fr}}
+@media(max-width:540px){main{padding:14px}.panel{padding:14px}.control{grid-template-columns:auto 1fr}button{padding:6px 8px;font-size:13px}.group{gap:5px}.intro{font-size:15px}.figures dt{font-size:12px}h2{font-size:24px}header,.tag{font-size:11px}.display svg{max-height:176px}.mainfigure{padding:12px}.mainfigure span{font-size:14px}.figures dd{font-size:17px}.control label{font-size:15px}}
+</style>
+<meta name="description" content="The model routes 4,913 shares of a quantum phase to one receiver. Losing even one share leaves the ideal remaining registers with no information about the fair input.">
+<!-- discovery:start -->
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/records/R54/Replicas/">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/records/R54/Replicas/">
+<meta property="og:title" content="One wave, many readers · Bounded Observer R54">
+<meta property="og:description" content="The model routes 4,913 shares of a quantum phase to one receiver. Losing even one share leaves the ideal remaining registers with no information about the fair input.">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="One wave, many readers · Bounded Observer R54">
+<meta name="twitter:description" content="The model routes 4,913 shares of a quantum phase to one receiver. Losing even one share leaves the ideal remaining registers with no information about the fair input.">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta name="twitter:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/records/R54/Replicas/",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/records/R54/Replicas/",
+ "name": "One wave, many readers · Bounded Observer R54",
+ "description": "The model routes 4,913 shares of a quantum phase to one receiver. Losing even one share leaves the ideal remaining registers with no information about the fair input.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ },
+ "dateModified": "2026-12-24"
+}
+</script>
+<!-- discovery:end -->
+</head>
+<body><div style="font:500 14px/1.5 system-ui;padding:9px 4%;background:#123f38;color:white"><a style="color:white;text-decoration:underline" href="../../../records.html#R54">← R54 · All studies</a> &nbsp; / &nbsp; <a style="color:white;text-decoration:underline" href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/measure-2026-12-24/R54/Replicas/index.html">Source</a></div><main>
+<header>Bounded Observer · R54 <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/measure-2026-12-24/R54/README.md">Research guide ↗</a></header>
+<h1>One wave, many readers</h1>
+<p class="intro">Can a thousand readers each recover the same bit? Here they sense one wave in the same ball at the same time. Each has a separate code, return circuit and final record. Their errors can be correlated.</p>
+<div class="control">
+<label for="m">Readers M &nbsp; <output id="mValue" for="m">1,000</output></label>
+<input type="range" id="m" value="1000" min="1" max="1000" step="1">
+<div class="group" role="group" aria-label="Select the number of readers">
+<button id="n1">1</button><button id="n10">10</button><button id="n100">100</button><button id="n1000">1,000</button>
+</div></div>
+<div class="grid">
+<section class="panel display">
+<div class="row"><h2>Receiver codes</h2><span class="tag" id="intact"></span></div>
+<svg id="readers" viewBox="0 0 400 236" role="img" aria-label="Each mark represents one receiver code"></svg>
+<p>Each mark represents 4,913 shares in one code. The array counts readers. It shows neither their positions nor a simulated set of outcomes.</p>
+<div class="group" role="group" aria-label="Change the return of one share"><button id="all">All shares returned</button><button id="lost">Lose one share</button></div>
+</section>
+<section class="panel">
+<h2>Do the records agree with the sender?</h2>
+<div id="bound" class="mainfigure" aria-live="polite"><span id="claim"></span><b id="guarantee"></b></div>
+<p id="status" class="sub"></p>
+<dl class="figures">
+<div><dt>Receiver shares prepared</dt><dd id="shares"></dd></div>
+<div><dt>Sender exponent Γ<sub>B</sub></dt><dd id="gamma"></dd></div>
+<div><dt id="singleLabel">One ideal reader · at least</dt><dd id="single"></dd></div>
+<div><dt>Visibility if intact · at least</dt><dd id="visibility"></dd></div>
+</dl>
+<p class="sub" style="margin-top:12px">Bob sends a definite sign. Γ<sub>B</sub> is the negative logarithm of the visibility he would retain in a coherent superposition. This dimensionless cost grows by about 2.209 million per reader.</p>
+</section>
+</div>
+<p id="note"></p>
+<section class="bottom panel">
+<article>
+<h2>Where an error could enter</h2>
+<p class="sub">Upper bound for any error in a complete run, in parts per million. The total includes one allowance for the gates.</p>
+<div id="bar" class="stack" aria-hidden="true"></div>
+<table aria-label="Error allowances in parts per million"><tbody>
+<tr><td><i class="field"></i>Field visibility</td><th id="field"></th></tr>
+<tr><td><i class="self"></i>Shared interaction</td><th id="self"></th></tr>
+<tr><td><i class="tune"></i>Phase mismatch</td><th id="tune"></th></tr>
+<tr><td><i class="op"></i>Gate allowance</td><th id="op"></th></tr>
+<tr><td>Total · rounded up</td><th id="total"></th></tr>
+</tbody></table>
+</article>
+<article>
+<h2>What scales with M?</h2>
+<p class="sub">Each slider position represents a new design. Receiver strength a falls as 1/√M. Sender strength b grows as √M. Their product keeps the intended phase near −π/2. Preparing the shares and keeping that phase both cost more as the number of readers grows.</p>
+<div class="row controls"><b id="a"></b><b id="b"></b></div>
+<p class="sub">The readers all sample the same spatial ball during z = 2 to 3. They each write a separate record at their hub. This makes redundant records of one classical sign. It does not copy an arbitrary unknown quantum state or demonstrate reception at distant sites.</p>
+</article>
+</section>
+<section class="panel compare">
+<h2>How much does calibration matter?</h2>
+<p class="sub">Numerical examples for <b id="compareN"></b> with every share present and ideal gates. Both rows use the same field parameters. The deliberate 0.1 radian error lies outside the guaranteed range.</p>
+<table aria-label="Numerical phase sensitivity">
+<thead><tr><th>Phase error</th><th>One reader</th><th>All correct</th></tr></thead>
+<tbody><tr><td>Zero</td><td id="one0"></td><td id="all0"></td></tr>
+<tr><td>0.1 rad</td><td id="one1"></td><td id="all1"></td></tr></tbody></table>
+<p id="sensitivity" class="sub" style="margin-top:9px"></p>
+</section>
+<footer>
+<p><b>How the bound works.</b> The chance of any error is at most the sum of the individual error bounds. With Γ = 34301/6000², φ = 0.002 and δ = 0.00053 as conservative upper values, the bound is Γ/2 + 4φ² + Mδ²/4 + 2 × 10⁻⁷. It allows correlated errors. The ideal single-reader bound uses V = exp(−Γ/M) cos(4φ/M)<sup>M−1</sup> and success (1 + V cos δ)/2 before the gate allowance. The calibration examples evaluate the joint state directly, using Γ and φ at those same upper values. The <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/measure-2026-12-24/R54/Replicas/README.md">proof</a> also gives a tighter bound from joint moments.</p>
+<p><b>Scope of the loss test.</b> One returning qubit is discarded after sensing. Each reader must decode using only its own code, with equally likely inputs. No other reader supplies a replacement sign. A failure during the shared interaction would require a separate calculation.</p>
+<nav><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/measure-2026-12-24/R54/Replicas/README.md">Replication proof</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/measure-2026-12-24/R54/README.md">R54 guide</a><a href="../index.html">Single reader</a></nav>
+</footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const gamma=34301/6000**2,phi=.002,delta=.00053,gate=2e-7;
+const targets=[1,10,100,1000], colors=['field','self','tune','op'];
+let missing=false;
+const fmt=n=>n.toLocaleString('en-US');
+const pctFloor=p=>(Math.floor(p*1e7)/1e5).toFixed(5)+'%';
+const pct=p=>(p*100).toFixed(5)+'%';
+const upperPPM=p=>(Math.ceil(p*1e9)/1000).toFixed(3);
+function model(m){
+ const a=1/(6000*Math.sqrt(m)), b=3000*Math.PI*Math.sqrt(m)/614.5675;
+ const V=Math.exp(-gamma/m)*Math.cos(4*phi/m)**(m-1);
+ const terms=[gamma/2,4*phi**2,m*delta**2/4,gate];
+ const error=terms.reduce((v,c)=>v+c,0);
+ return {a,b,V,terms,error,bound:1-error,one:(1+V*Math.cos(delta))/2,
+   shares:4913*m,cost:9392.80709*b*b};
+}
+// Joint success for ideal gates. Pair equal and opposite entries of the
+// symmetric number-state density matrix. No product of marginal probabilities.
+function joint(m,e){
+ const re=[],im=[],kernel=[];
+ let weight=2**(-m),sum=0;
+ for(let i=0;i<=m;i++){
+  const s=m-2*i,angle=phi*s*s/m+e*s/2;
+  re.push(weight*Math.cos(angle));
+  im.push(weight*Math.sin(angle));
+  kernel.push(Math.exp(-gamma*i*i/m));
+  weight*= (m-i)/(i+1);
+ }
+ for(let i=0;i<=m;i++){
+  sum+=re[i]**2+im[i]**2;
+  let pairs=0;
+  for(let j=0;j<i;j++)pairs+=kernel[i-j]*(re[i]*re[j]+im[i]*im[j]);
+  sum+=2*pairs;
+ }
+ return sum;
+}
+function draw(m){
+ const cols=Math.ceil(Math.sqrt(m*1.7)),rows=Math.ceil(m/cols),d=Math.min(392/cols,228/rows);
+ const y0=118-d*(rows-1)/2;
+ let svg='';
+ for(let i=0;i<m;i++){
+  const r=Math.floor(i/cols),c=i%cols,last=missing&&i===0;
+  const w=Math.min(cols,m-r*cols);
+  const x=200+d*(c-(w-1)/2),y=y0+d*r;
+  const radius=Math.min(d*.355,22);
+  svg+='<circle cx="'+x.toFixed(2)+'" cy="'+y.toFixed(2)+'" r="'+radius.toFixed(2)+'" fill="'+(last?'#ff9c78':'#b0d9c0')+'"/>';
+  if(last){
+   const t=radius*.5;
+   svg+='<path d="M'+(x-t)+' '+(y-t)+'l'+(2*t)+' '+(2*t)+'m0 '+(-2*t)+'l'+(-2*t)+' '+(2*t)+'" stroke="#50210f" stroke-width="1.8" stroke-linecap="round"/>';
+  }
+ }
+ $('readers').innerHTML=svg;
+ $('readers').setAttribute('aria-label',m+' reader codes. '+(missing?'The first is missing one share.':'Each is complete.'));
+}
+function render(){
+ const m=Number($('m').value),v=model(m),n=m-(missing?1:0);
+ $('mValue').textContent=fmt(m);
+ targets.forEach(t=>$('n'+t).setAttribute('aria-pressed',String(t===m)));
+ $('all').setAttribute('aria-pressed',String(!missing));
+ $('lost').setAttribute('aria-pressed',String(missing));
+ $('intact').textContent=fmt(n)+' intact';
+ draw(m);
+ $('bound').className='mainfigure'+(n===0?' pending':'');
+ $('claim').textContent=n===0?'One code missing a share':n===1?'Intact record correct · at least':'All '+fmt(n)+' intact records correct · at least';
+ $('guarantee').textContent=n===0?'No intact code':pctFloor(v.bound);
+ $('status').textContent=missing?
+  (n===0?'The only reader has lost one share. Its data contain no information about a fair bit in the ideal code.':
+  'One code loses its phase information. The remaining codes keep their original statistics. The complete-run bound is conservative for this smaller group.'):
+  'This lower bound includes gate errors. It remains valid even if the readers tend to make mistakes together.';
+ $('shares').textContent=fmt(v.shares);
+ $('gamma').textContent='≈ '+v.cost.toLocaleString('en-US',{maximumSignificantDigits:5});
+ $('singleLabel').textContent=missing?'Damaged code alone · ideal':'One ideal reader · at least';
+ $('single').textContent=missing?'50%':pctFloor(v.one);
+ $('visibility').textContent=pctFloor(v.V);
+ $('note').textContent=missing?
+  'One untouched qubit left out of a code removes the phase from that code’s available shares. The missing qubit does not belong to any other code. Try restoring it.':
+  'Each reader needs all 4,913 of its own shares to recover the phase. Lose just one share after sensing and compare the damaged reader with the rest.';
+ $('a').textContent='a ≈ '+v.a.toPrecision(5);
+ $('b').textContent='b ≈ '+v.b.toPrecision(5);
+ $('bar').innerHTML=v.terms.map((x,i)=>'<span class="'+colors[i]+'" style="width:'+100*x/v.error+'%"></span>').join('');
+ v.terms.forEach((x,i)=>$(colors[i]).textContent=upperPPM(x));
+ $('total').textContent=upperPPM(v.error);
+ $('compareN').textContent=fmt(m)+(m===1?' reader':' readers');
+ [0,.1].forEach((e,i)=>{
+  $('one'+i).textContent=pct((1+v.V*Math.cos(e))/2);
+  $('all'+i).textContent=pct(joint(m,e));
+ });
+ $('sensitivity').textContent=m===1?'For one reader the two columns coincide. Increase the count to see how the collective result changes.':
+  'Even a small fixed phase error can leave each reader individually reliable while sharply reducing the chance that every reader is correct.';
+}
+targets.forEach(t=>$('n'+t).addEventListener('click',()=>{$('m').value=String(t);render();}));
+$('all').addEventListener('click',()=>{missing=false;render();});
+$('lost').addEventListener('click',()=>{missing=true;render();});
+$('m').addEventListener('input',render);
+render();
+</script></body></html>

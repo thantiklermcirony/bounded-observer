@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Follow two polarization signs as electromagnetic radiation writes a classical record in an expanding space. Change the message or turn off capture.">
+<title>Can expansion read the message? · Bounded Observer R51</title>
+<style>
+:root{--ink:#102f39;--muted:#49636a;--paper:#f2f4ee;--card:#fffefa;--rule:#cedbd6;--teal:#006c61;--green:#bfe997;--sun:#efbc61;--blue:#8dadc6;--code:ui-monospace,"Cascadia Mono",Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.48 "Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1130px;padding:0 28px 40px;margin:auto}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,.serif{font:normal 1.8rem/1.14 Georgia,"Times New Roman",serif;letter-spacing:-.035em}
+h1{font-size:clamp(2.45rem,5vw,3.8rem);line-height:1.08;letter-spacing:-.05em;text-wrap:balance}
+h3{font-size:1rem}
+p{color:var(--muted)}
+button,input{color:inherit;cursor:pointer;font:inherit}
+a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:.2em}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #d59018;outline-offset:3px}
+header,.brand,.badge,.row,.timeline,.choices,.switch,.buttons,.actions,nav{display:flex;align-items:center}
+header,.row,.actions{justify-content:space-between;gap:10px}
+header{padding:18px 0 15px;border-bottom:1px solid #c2d1cc}
+.brand{gap:10px;font-size:.8rem;font-weight:700;letter-spacing:.095em}
+.brand svg{width:32px;height:32px}
+.brand span{color:var(--muted)}
+.badge,.label,.stage,.axis,.tag{font:600 .73rem/1.36 var(--code);letter-spacing:.075em;text-transform:uppercase}
+.badge{color:#225647;gap:.6em;border-radius:5px;background:#dfecdf;padding:6px 10px}
+.badge:before{content:"";width:.52em;height:.52em;border-radius:50%;background:var(--teal)}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) 186px;gap:35px;padding:28px 0 26px;align-items:center}
+.intro p{margin-top:10px;font-size:1.045rem;max-width:740px}
+.hero-stat{border-left:1px solid #a3bbbb;padding:4px 0 5px 22px}
+.hero-stat strong{display:block;font:normal 2.62rem/1.14 Georgia,serif;letter-spacing:-.055em;color:var(--teal)}
+.hero-stat span{font-size:.91rem;line-height:1.27;display:block;color:var(--muted);margin-top:4px}
+.board{display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);gap:16px}
+.panel{min-width:0;background:var(--card);border:1px solid var(--rule);border-radius:17px;padding:21px 23px}
+.receiver{background:var(--ink);border-color:var(--ink);color:#fff;display:flex;flex-direction:column;justify-content:space-between;gap:17px}
+.label{color:var(--teal)}
+.receiver .label{color:var(--green)}
+.receiver p{color:#c4d9d9}
+h2{margin-top:6px}
+.switch{background:#09232b;padding:4px;gap:4px;border-radius:11px}
+button{border:1px solid transparent;background:transparent;border-radius:8px;font-size:.89rem;font-weight:600;line-height:1.25;min-height:40px;padding:5px 10px}
+.switch button{flex:1;color:#c2d9dd}
+.receiver button:hover{background:#27525e}
+.receiver button[aria-pressed=true],#play{color:var(--ink);background:var(--green)}
+.receiver button[aria-pressed=true]:hover,#play:hover{background:#d4f5ab}
+#modeNote{font-size:.855rem;margin-top:6px;min-height:1.46em}
+.slots{display:grid;gap:9px}
+.slot{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:11px 13px;border-radius:11px;background:#193f4a;border:1px solid #385963}
+.choices{gap:6px;margin-top:6px}
+.choices button{font-size:1.25rem;font-weight:500;border-color:#77939a;background:#173640;width:50px;height:41px;text-align:center;padding:0}
+.slot:nth-child(2) .choices button[aria-pressed=true]{background:var(--sun)}
+.stage{color:#cee2e1;font-size:.68rem}
+.tag{color:#bfd2d4;font-size:.67rem;letter-spacing:.04em}
+.readout{align-self:center;text-align:right}
+.readout strong{font:500 1.62rem/1.3 var(--code);letter-spacing:-.04em}
+.readout .unknown{font:normal 1.15rem/2.1 "Segoe UI",system-ui,sans-serif;color:#c0d2d4;letter-spacing:0}
+.gauge{margin-top:6px;position:relative;background:#345965;border-radius:4px;height:6px}
+.gauge:before{content:"";position:absolute;left:50%;top:-3px;height:12px;width:1px;background:#b2cdcd}
+.gauge i{position:absolute;border-radius:3px;height:100%;background:var(--green)}
+.slot:nth-child(2) .gauge i{background:var(--sun)}
+.slots+.row{justify-content:flex-start}
+.timeGroup{border-top:1px solid #47656c;padding-top:13px}
+#timeNow{font:500 1.22rem/1.15 var(--code);color:#fff}
+.timeline{position:relative;margin:8px 0 0}
+.gates{position:absolute;inset:0 8px auto;height:4px;pointer-events:none}
+.gates span{position:absolute;height:100%;background:var(--green);border-radius:3px;width:3.333333%}
+.gates span+span{left:33.333333%;background:var(--sun)}
+input[type=range]{width:100%;display:block;margin:5px 0 0;accent-color:#caf39e;height:29px}
+.axis{display:flex;justify-content:space-between;margin:0 5px;color:#c0d4d4;font-weight:400;letter-spacing:0}
+.actions{margin-top:11px;gap:6px}
+.actions button{border:1px solid #55757c;flex:1;padding:5px 4px;font-size:.82rem}
+#play{border-color:var(--green)}
+.energy{display:flex;flex-direction:column;justify-content:space-between;gap:13px}
+.caption{font-size:.89rem;line-height:1.45}
+.statline{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px}
+.statline>div{min-width:0}
+.statline span{display:block;color:var(--muted);font-size:.84rem;line-height:1.3}
+.statline strong{display:block;font:normal clamp(1.35rem,2.3vw,1.75rem)/1.22 Georgia,serif;letter-spacing:-.035em;margin-top:3px}
+.statline>div+div{border-left:1px solid var(--rule);padding-left:16px}
+.colorline{height:5px;border-radius:10px;display:block;background:var(--teal);margin:0 0 6px}
+#currentEnergy strong{white-space:nowrap}
+.chart{display:block;width:100%;height:auto;overflow:visible;font:12px var(--code)}
+.chart text{fill:var(--muted)}
+.chartbox{padding:2px 0}
+.chartnote{font-size:.8rem;color:var(--muted);text-align:center}
+.caption b{color:var(--ink)}
+.callout{border-radius:10px;background:#e8f2ec;padding:10px 13px;font-size:.88rem;color:#28564d;line-height:1.42}
+.compare{display:grid;grid-template-columns:minmax(0,36fr) minmax(0,64fr);gap:22px;margin-top:16px;align-items:center}
+#compareCopy{margin-top:11px;max-width:48ch}
+.compare .serif{color:var(--teal);font-size:2.15rem;line-height:1.2}
+.hubble{display:grid;grid-template-columns:1fr auto;gap:6px 14px;font-size:.92rem;margin:10px 0 0;padding-top:10px;border-top:1px solid var(--rule)}
+.hubble b{font-family:var(--code)}
+.swatch{display:inline-block;width:19px;vertical-align:middle;margin-right:7px;border-top:3px solid var(--teal)}
+.swatch.idle{border-top:3px dashed #a95c16}
+.swatch.free{border-top:2px dotted #4e6278}
+.details{display:grid;grid-template-columns:1fr 1fr;gap:18px 24px;padding:1px 0 18px;font-size:.93rem}
+.details p{margin-top:5px}
+details{margin:20px 0;border-block:1px solid #bfcfc9}
+summary{cursor:pointer;padding:15px 0;font-size:.98rem;font-weight:650}
+nav{gap:12px 20px;flex-wrap:wrap;font-size:.9rem}
+footer{font-size:.83rem;color:var(--muted);margin-top:15px;max-width:86ch}
+@media(max-width:920px){
+ .panel{padding:18px}
+ .statline>div+div{padding-left:9px}
+ .intro{gap:19px;grid-template-columns:1fr 164px}
+ .hero-stat{padding-left:16px}
+ .hero-stat strong{font-size:2.5rem}
+ .actions button{font-size:.76rem}
+ .switch button{padding:4px 6px}
+ .readout strong{font-size:1.35rem}
+}
+@media(max-width:760px){
+ main{padding:0 14px 34px}
+ .board,.compare,.details{grid-template-columns:1fr;gap:14px}
+ .compare{margin-top:14px}
+ header{padding:12px 0}
+ .brand{font-size:.67rem;gap:6px;letter-spacing:.04em}
+ .brand svg{width:26px;height:26px}
+ .badge{font-size:.63rem;letter-spacing:.03em;padding:6px 8px}
+ .intro{display:block;padding:18px 1px}
+ h1{font-size:clamp(2.1rem,9vw,2.6rem)}
+ .intro p{font-size:.95rem}
+ .hero-stat{display:flex;align-items:center;border:0;gap:12px;margin-top:12px;padding:0}
+ .hero-stat strong{font-size:1.88rem}
+ .hero-stat span{font-size:.82rem;margin:0;max-width:24ch}
+ .receiver{gap:14px}
+ h2{font-size:1.6rem}
+ .panel{padding:16px}
+ .energy .statline strong{font-size:1.44rem}
+ .compare #compareCopy{max-width:none}
+ .actions button{font-size:.8rem;min-height:42px}
+}
+@media(max-width:370px){
+ header{flex-wrap:wrap;gap:5px}
+ .actions{display:grid;grid-template-columns:1fr 1fr}
+ .statline{gap:5px}
+ .statline span{font-size:.76rem}
+ .energy .statline strong{font-size:1.2rem}
+ .readout strong{font-size:1.15rem}
+ .choices button{width:45px}
+}
+@media print{
+ body{background:white}
+ main{padding:0}
+ *{print-color-adjust:exact}
+ .actions,.timeline,.axis{display:none}
+ .panel{break-inside:avoid}
+}
+</style>
+<!-- discovery:start -->
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/records/R51/">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/records/R51/">
+<meta property="og:title" content="Can expansion read the message? · Bounded Observer R51">
+<meta property="og:description" content="Follow two polarization signs as electromagnetic radiation writes a classical record in an expanding space. Change the message or turn off capture.">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Can expansion read the message? · Bounded Observer R51">
+<meta name="twitter:description" content="Follow two polarization signs as electromagnetic radiation writes a classical record in an expanding space. Change the message or turn off capture.">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta name="twitter:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/records/R51/",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/records/R51/",
+ "name": "Can expansion read the message? · Bounded Observer R51",
+ "description": "Follow two polarization signs as electromagnetic radiation writes a classical record in an expanding space. Change the message or turn off capture.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ },
+ "dateModified": "2026-12-24"
+}
+</script>
+<!-- discovery:end -->
+</head>
+<body><div style="font:500 14px/1.5 system-ui;padding:9px 4%;background:#123f38;color:white"><a style="color:white;text-decoration:underline" href="../../records.html#R51">← R51 · All studies</a> &nbsp; / &nbsp; <a style="color:white;text-decoration:underline" href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/measure-2026-12-24/R51/index.html">Source</a></div>
+<main>
+<header>
+ <div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16" fill="none" stroke="#056b60" stroke-width="1.6"/><ellipse cx="18" cy="18" rx="7" ry="16" fill="none" stroke="#056b60" stroke-width="1.4" transform="rotate(42 18 18)"/><circle cx="18" cy="18" r="3.4" fill="#102f39"/></svg>BOUNDED OBSERVER <span>/ R51</span></div>
+ <span class="badge">Classical model</span>
+</header>
+<section class="intro">
+ <div>
+  <h1>Can expansion read the message?</h1>
+  <p>Light writes two signs into matter. Flip a sign to change the record while expansion stays the same. Turn off writing to change the expansion.</p>
+ </div>
+ <div class="hero-stat"><strong id="benchmark">+0.984%</strong><span>faster expansion with writing than with free light at scale 1.5</span></div>
+</section>
+<div class="board">
+ <section class="panel receiver" aria-labelledby="recordTitle">
+  <div>
+   <div class="row"><div class="label">01 &nbsp; Signal</div><div class="stage">Record ΔP / V</div></div>
+   <h2 id="recordTitle">Choose the two signs</h2>
+  </div>
+  <div>
+   <div class="switch" role="group" aria-label="Coupling to the recorder">
+    <button id="active" aria-pressed="true">Writing</button>
+    <button id="idle" aria-pressed="false">Idle</button>
+    <button id="free" aria-pressed="false">Free light</button>
+   </div>
+   <p id="modeNote"></p>
+  </div>
+  <div class="slots">
+   <div class="slot">
+    <div><div class="stage">Early · 0–0.01</div>
+     <div class="choices" role="group" aria-label="Early input sign">
+      <button aria-label="Early positive" aria-pressed="true" id="earlyPlus">+</button>
+      <button aria-label="Early negative" aria-pressed="false" id="earlyMinus">−</button>
+     </div>
+    </div>
+    <div class="readout"><div class="tag" id="earlyState"></div><strong id="earlyRecord"></strong><div class="gauge" aria-hidden="true"><i id="earlyGauge"></i></div></div>
+   </div>
+   <div class="slot">
+    <div><div class="stage">Late · 0.10–0.11</div>
+     <div class="choices" role="group" aria-label="Late input sign">
+      <button aria-label="Late positive" aria-pressed="false" id="latePlus">+</button>
+      <button aria-label="Late negative" aria-pressed="true" id="lateMinus">−</button>
+     </div>
+    </div>
+    <div class="readout"><div class="tag" id="lateState"></div><strong id="lateRecord"></strong><div class="gauge" aria-hidden="true"><i id="lateGauge"></i></div></div>
+   </div>
+  </div>
+  <div class="timeGroup">
+   <div class="row"><label for="time" class="label">Proper time σ</label><output for="time" id="timeNow">0.1100</output></div>
+   <div class="timeline">
+    <div class="gates" aria-hidden="true"><span></span><span></span></div>
+    <input type="range" id="time" min="0" max="0.30" step="0.0001" value="0.11" aria-label="Proper time">
+   </div>
+   <div class="axis" aria-hidden="true"><span>0</span><span>0.10</span><span>0.20</span><span>0.30</span></div>
+   <div class="actions">
+    <button id="play">Play</button><button id="start">Start</button><button id="first">First done</button><button id="second">Both done</button><button id="end">End</button>
+   </div>
+  </div>
+ </section>
+ <section class="panel energy" aria-labelledby="energyTitle">
+  <div>
+   <div class="label">02 &nbsp; Energy budget · λ = 1</div>
+   <h2 id="energyTitle">Where the light’s energy goes</h2>
+  </div>
+  <div id="currentEnergy" class="statline">
+   <div><i class="colorline" style="background:#8dadc6"></i><span>Radiation</span><strong id="radiation"></strong></div>
+   <div><i class="colorline"></i><span>Stored inside</span><strong id="stored"></strong></div>
+   <div><i class="colorline" style="background:#e4a73f"></i><span>Pressure work</span><strong id="work"></strong></div>
+  </div>
+  <figure class="chartbox">
+   <svg class="chart" role="img" id="energyChart" aria-label="Stacked shares of internal energy, remaining radiation and expansion work over proper time"></svg>
+   <figcaption class="chartnote">Proper time σ · Vertical line marks the selected time</figcaption>
+  </figure>
+  <p class="caption" id="budgetNote"></p>
+  <div class="callout"><b>Four messages, one curve.</b> Three independent electromagnetic fields balance the pressure in every direction. All four sign choices have the same stress and energy history in each setting.</div>
+ </section>
+</div>
+<section class="panel compare" aria-labelledby="compareTitle">
+ <div>
+  <div class="label">03 &nbsp; Gravitational response</div>
+  <h2 id="compareTitle">Compare at equal scale</h2>
+  <p class="caption" id="compareCopy">At a given size the three universes can have different ages. The chart shows how much faster each expands than free light at that same size.</p>
+  <div class="row" style="margin-top:13px"><span>Selected scale <i>b</i></span><span id="scale" class="serif"></span></div>
+  <div class="hubble">
+   <span><i class="swatch"></i>Writing · H/H₀</span><b id="hActive"></b>
+   <span><i class="swatch idle"></i>Idle · H/H₀</span><b id="hIdle"></b>
+   <span><i class="swatch free"></i>Free light · H/H₀</span><b id="hFree"></b>
+  </div>
+ </div>
+ <figure>
+  <svg id="expChart" class="chart" role="img" aria-label="Expansion excess over free light at equal spatial scale for writing, idle and free controls"></svg>
+  <figcaption class="chartnote">Scale b · <span id="excess"></span></figcaption>
+ </figure>
+</section>
+<details>
+ <summary>What the calculation assumes and what it measures</summary>
+ <div class="details">
+  <div><h3>Two records, one reference</h3><p>The signs are polarization choices of a single incoming field. Each record compares a displacement Pⱼ with a common reference P₀, divided by amplitude V = 4,800. A write integrates one quarter of its sign with the smooth turn 10x³ − 15x⁴ + 6x⁵ across its gate. A blank record carries no sign information. Changing an input replays the history from the start.</p></div>
+  <div><h3>Three fields</h3><p>Two beams travel in opposite directions. A third field has parallel electric and magnetic components along their axis. Their combined momentum flux vanishes and the pressure is isotropic. The model gives the receiver access to the coded field. The expansion rate alone cannot distinguish its two signs.</p></div>
+  <div><h3>Storage and work</h3><p>The initial radiation budget is one. Electromagnetic energy is converted into ordered internal motion of the recorder and stored without pressure. The work term accounts for energy lost to expansion. Idle capture keeps the background coupling 0.1. Free light removes all coupling.</p></div>
+  <div><h3>Dynamics</h3><p>With proper time σ, db/dσ = bH/H₀ and (H/H₀)² = (1 + b⁻³)² + Q/b⁴ + U/b³. The chart tracks remaining energy Q/b, internal energy U and pressure work W. Their sum is one. The calculation starts at b = 1 and uses the classical parameters in <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/measure-2026-12-24/R51/capture.py">capture.py</a>.</p></div>
+ </div>
+</details>
+<nav aria-label="Research notes">
+ <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/measure-2026-12-24/R51/README.md">R51 guide</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/measure-2026-12-24/R51/Beams.md">Fields</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/measure-2026-12-24/R51/Action.md">Action</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/measure-2026-12-24/R51/Writes.md">Writing</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/measure-2026-12-24/R51/Inverse.md">Inverse problem</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/measure-2026-12-24/R51/Quantum/README.md">Quantum limits</a>
+</nav>
+<footer>Bounded Observer · Ongoing research. These are calculated histories in a specified classical universe. The example makes no claim of a measured cosmic signal or a complete quantum receiver.</footer>
+<noscript>Enable JavaScript for the offline simulation. Both recorded signs can change independently with no change to the classical expansion history.</noscript>
+</main>
+<script>
+'use strict';
+const byId = id=>document.getElementById(id);
+const modes=['active','idle','free'];
+const names={active:'Writing',idle:'Idle',free:'Free light'};
+const note={
+  active:'Both gates write. A background channel stays open.',
+  idle:'Gates off. The background channel still stores energy.',
+  free:'No coupling. Radiation loses energy only to expansion.'
+};
+const colors={active:'#006c61',idle:'#a95c16',free:'#4e6278'};
+const clamp=x=>Math.min(1,Math.max(0,x));
+function pulse(t,start) {
+  const x=clamp((t-start)*100);
+  const amount=x>=1 ? 0.25 : 0.25*x**3*(10+x*(-15+6*x));
+  return [amount,750*x*x*(1-x)**2];
+}
+function physics(t,b,g,mode) {
+  const [left,a]=pulse(t,0), [right,c]=pulse(t,.1);
+  const on=mode==='active', floor=mode==='free'?0:.1;
+  const Q=1-(on?left+right:0)-floor*(b-1);
+  const U=g+floor*Math.log(b);
+  const h=Math.sqrt((1+b**-3)**2+(Q/b+U)/b**3);
+  return {Q,U,h,rate:on?a+c:0};
+}
+function rhs(t,X,mode) {
+  const [b,,g]=X;
+  const {Q,h,rate}=physics(t,b,g,mode);
+  const db=b*h;
+  return [db,26/b,rate/b,Q*db/b**2];
+}
+// Four RK4 substeps per slider tick. Every gate endpoint lies on the grid.
+function simulate(mode,substeps=4) {
+  const states=[],dt=.0001/substeps;
+  let X=[1,0,0,0];
+  const stage=(k,f)=>X.map((v,j)=>v+dt*f*k[j]);
+  for(let i=0;i<=3000*substeps;i++) {
+    const t=i/(10000*substeps);
+    if(i%substeps===0){
+      const [b,s,g,W]=X,{Q,U,h}=physics(t,b,g,mode);
+      states.push({t,b,s,g,W,Q,U,h,radiation:Q/b});
+    }
+    if(i===3000*substeps)break;
+    const a=rhs(t,X,mode),b=rhs(t+dt/2,stage(a,.5),mode);
+    const c=rhs(t+dt/2,stage(b,.5),mode),d=rhs(t+dt,stage(c,1),mode);
+    X=X.map((v,j)=>v+dt*(a[j]+2*b[j]+2*c[j]+d[j])/6);
+  }
+  return states;
+}
+const traces=Object.fromEntries(modes.map(m=>[m,simulate(m)]));
+// Use the actual writing history at the specified scale. The other two
+// controls have no gate terms, so their H values follow algebraically.
+function atScale(scale) {
+  const a=traces.active;
+  if(scale<1||scale>a[3000].b)throw Error('Scale outside computed interval');
+  let l=0,r=a.length-1;
+  while(l+1<r){
+    const m=(l+r)>>1;
+    if(a[m].b<scale)l=m;else r=m;
+  }
+  const w=(scale-a[l].b)/(a[r].b-a[l].b);
+  const t=a[l].t+w*(a[r].t-a[l].t),g=a[l].g+w*(a[r].g-a[l].g);
+  return {active:physics(t,scale,g,'active').h,
+          idle:physics(0,scale,0,'idle').h,free:physics(0,scale,0,'free').h};
+}
+function excess(h,m) {return 100*(h[m]/h.free-1);}
+function read(t,start,sign,mode) {
+  if(mode!=='active')return {value:null,status:'Gate off'};
+  if(t<=start)return {value:null,status:'Waiting'};
+  const done=t>=start+.01;
+  return {value:sign*(done ? .25 : pulse(t,start)[0]),status:done?'Stored':'Writing'};
+}
+function printSlot(key,start,sign) {
+  const r=read(index/10000,start,sign,mode);
+  const el=byId(key+'Record'),g=byId(key+'Gauge');
+  byId(key+'State').textContent=r.status;
+  el.className=r.value===null?'unknown':'';
+  const mag=Math.abs(r.value);
+  el.textContent=r.value===null?'Unknown':(sign===1?'+':'−')+(mag<.0005?mag.toPrecision(2):mag.toFixed(3));
+  g.style.left=(r.value<0?50-200*mag:50)+'%';
+  g.style.width=200*mag+'%';
+  byId(key+'Plus').setAttribute('aria-pressed',sign===1);
+  byId(key+'Minus').setAttribute('aria-pressed',sign===-1);
+}
+function line(x,y,X,Y,color='#d7e0dd',dash='none',width=1) {
+  return '<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="'+color+'" stroke-dasharray="'+dash+'" stroke-width="'+width+'"/>';
+}
+function label(x,y,str,align='middle') {
+  return '<text x="'+x+'" y="'+y+'" text-anchor="'+align+'">'+str+'</text>';
+}
+function point(x,y) {return x.toFixed(2)+' '+y.toFixed(2);}
+function path(pts,color,fill='none',width=2,dash='none') {
+  return '<path d="M'+pts.join('L')+'" stroke="'+color+'" stroke-width="'+width+'" fill="'+fill+'" stroke-linejoin="round" stroke-dasharray="'+dash+'"/>';
+}
+function dot(x,y,color) {
+  return '<circle cx="'+x+'" cy="'+y+'" r="5" fill="'+color+'" stroke="#fffefa" stroke-width="1.7"/>';
+}
+function setup(id,height,left,right) {
+  const svg=byId(id),width=svg.clientWidth||320;
+  svg.setAttribute('viewBox','0 0 '+width+' '+height);
+  return {svg,X:u=>left+(width-right-left)*u,Y:v=>height-30-(height-43)*v};
+}
+function overlay(id,markup) {
+  byId(id).querySelector('g').innerHTML=markup;
+}
+let energyXY,expXY;
+function drawEnergy() {
+  const {svg,X,Y}=setup('energyChart',193,42,16);
+  const samples=traces[mode].filter((_,i)=>i%6===0);
+  const base=samples.map(v=>point(X(v.t/.30),Y(v.U)));
+  const upper=samples.map(v=>point(X(v.t/.30),Y(v.U+v.radiation)));
+  let out=path([...upper,point(X(1),Y(1)),point(X(0),Y(1))],'none','#f4c777')+
+          path([...upper,...base.slice().reverse()],'none','#a3bfd3')+
+          path([...base,point(X(1),Y(0)),point(X(0),Y(0))],'none','#087565');
+  for(const val of [0,.25,.5,.75,1]){
+    out+=line(X(0),Y(val),X(1),Y(val),val===1||val===0?'#bacac9':'#ffffff80');
+    out+=label(X(0)-7,Y(val)+4,(100*val)+'%','end');
+  }
+  for(const val of [0,.1,.2,.3])out+=label(X(val/.3),Y(0)+20,val.toFixed(2));
+  svg.innerHTML=out+'<g></g>';
+  energyXY={X,Y};
+}
+const scaleMax=traces.active[3000].b;
+const scalePoints=Array.from({length:401},(_,i)=>{
+  const b=1+(scaleMax-1)*i/400;
+  return {b,h:atScale(b)};
+});
+function drawExpansion() {
+  const {svg,X:x,Y:y}=setup('expChart',229,53,16);
+  const X=b=>x((b-1)/(scaleMax-1)),Y=v=>y(v/1.25);
+  let out='';
+  for(const v of [0,.25,.5,.75,1,1.25]){
+    out+=line(X(1),Y(v),X(scaleMax),Y(v));
+    out+=label(X(1)-7,Y(v)+4,v.toFixed(2)+'%','end');
+  }
+  for(const b of [1,1.15,1.3,1.45,1.6])out+=label(X(b),Y(0)+20,b.toFixed(2));
+  for(const m of modes) {
+    const pts=scalePoints.map(z=>point(X(z.b),Y(excess(z.h,m))));
+    out+=path(pts,colors[m],'none',m==='active'?3:2.4,
+      m==='active'?'none':m==='idle'?'7 4':'2 4');
+  }
+  svg.innerHTML=out+'<g></g>';
+  expXY={X,Y};
+}
+let mode='active',index=1100,d=1,e=-1;
+const fmt=v=>(100*v).toFixed(2)+'%';
+function render() {
+  const z=traces[mode][index],h=atScale(z.b);
+  byId('time').value=z.t.toFixed(4);
+  byId('timeNow').textContent=z.t.toFixed(4);
+  byId('modeNote').textContent=note[mode];
+  modes.forEach(m=>byId(m).setAttribute('aria-pressed',m===mode));
+  printSlot('early',0,d);
+  printSlot('late',.1,e);
+  byId('radiation').textContent=fmt(z.radiation);
+  byId('stored').textContent=fmt(z.U);
+  byId('work').textContent=fmt(z.W);
+  byId('budgetNote').innerHTML='<b>'+fmt(z.g)+'</b> of the initial budget is stored by the two writes. Background capture adds <b>'+fmt(z.U-z.g)+'</b>. Shares may differ from 100% by rounding.';
+  const x=energyXY.X(z.t/.3),y=energyXY.Y;
+  overlay('energyChart',line(x,y(0)+3,x,y(1)-4,'#102f39','none',1.8)+dot(x,y(z.U),'#102f39')+dot(x,y(z.U+z.radiation),'#102f39'));
+  byId('scale').textContent=z.b.toFixed(5);
+  byId('hActive').textContent=h.active.toFixed(6);
+  byId('hIdle').textContent=h.idle.toFixed(6);
+  byId('hFree').textContent=h.free.toFixed(6);
+  const gap=excess(h,mode);
+  byId('excess').textContent=names[mode]+' at this scale '+(gap>0?'+':'')+gap.toFixed(3)+'%';
+  const cx=expXY.X(z.b),cy=expXY.Y;
+  overlay('expChart',line(cx,cy(0),cx,cy(1.25),'#304f58','3 3')+dot(cx,cy(gap),colors[mode]));
+}
+function layout(){drawEnergy();drawExpansion();render();}
+let running=false,raf=0;
+function pause() {
+  running=false;
+  if(raf)window.cancelAnimationFrame(raf);
+  raf=0;
+  byId('play').textContent=index===3000?'Replay':'Play';
+}
+function seek(i){
+  index=Math.max(0,Math.min(3000,i));
+  pause();
+  render();
+}
+byId('play').addEventListener('click',()=>{
+  if(running){pause();return;}
+  if(index===3000)index=0;
+  const origin=index;
+  let start;
+  running=true;
+  byId('play').textContent='Pause';
+  const frame=now=>{
+    if(!running)return;
+    if(start===undefined)start=now;
+    index=Math.min(3000,origin+Math.floor((now-start)/6));
+    render();
+    if(index===3000)pause();else raf=window.requestAnimationFrame(frame);
+  };
+  raf=window.requestAnimationFrame(frame);
+});
+byId('time').addEventListener('input',ev=>seek(Math.round(+ev.target.value*10000)));
+for(const [id,i] of Object.entries({start:0,first:100,second:1100,end:3000})){
+  byId(id).addEventListener('click',()=>seek(i));
+}
+for(const m of modes)byId(m).addEventListener('click',()=>{
+  pause();mode=m;drawEnergy();render();
+});
+for(const key of ['early','late'])for(const sign of [1,-1]){
+  byId(key+(sign>0?'Plus':'Minus')).addEventListener('click',()=>{
+    pause();
+    if(key==='early')d=sign;else e=sign;
+    render();
+  });
+}
+window.addEventListener('resize',layout);
+byId('benchmark').textContent='+'+excess(atScale(1.5),'active').toFixed(3)+'%';
+layout();
+</script>
+</body>
+</html>

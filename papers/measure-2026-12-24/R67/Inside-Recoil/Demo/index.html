@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What the clock retains · Bounded Observer</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f1e9;color:#172d30;font:16px/1.5 system-ui,sans-serif}
+main{width:min(1140px,94%);margin:auto;padding:1.1rem 0 2rem}
+header,nav,.row,footer,.pair,.line{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem}
+header,footer,.line{justify-content:space-between}header,footer{padding:.75rem 0}
+header{border-bottom:1px solid #b7c6bf;font-size:13px;font-weight:700;letter-spacing:.12em}
+footer{font-size:14px;color:#42595a} a{color:#11625e;text-underline-offset:4px}
+h1,h2{font-family:Georgia,serif;line-height:1.06;font-weight:400;letter-spacing:-.03em}
+h1{font-size:clamp(2.2rem,5vw,4rem);margin:1.25rem 0 .55rem}
+h2{font-size:1.65rem;margin:0 0 .7rem}
+p{margin:.25rem 0 .75rem}nav{margin:1.15rem 0}
+button,select{font:600 14px/1.4 system-ui;padding:.56rem .9rem;border-radius:6px;background:transparent;color:#193a3a;border:1px solid #9caea7;cursor:pointer}
+button:hover{background:#dce6de}button[aria-pressed=true]{background:#17394a;color:#fff;border-color:#174343}
+.grid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(285px,1fr);gap:1rem}
+.box{padding:1.15rem;background:#fffef9;border:1px solid #d3ddd1;border-radius:12px;min-width:0}
+aside.box{background:#163343;color:#f5f6ef;border:0;padding:1.45rem}
+aside p{color:#e2efe4}svg{display:block;width:100%;max-height:344px}
+.pair{align-items:stretch;margin:1.2rem 0;gap:1rem}
+.pair div{flex:1;border-top:2px solid currentColor;padding-top:.4rem}
+.pair b{font:500 clamp(1.5rem,2.3vw,2rem)/1.5 ui-monospace,monospace;display:block}
+.pair div:first-child{color:#94e7d6}.pair div:last-child{color:#ffd0a4}
+.eyebrow{font:700 12px/1.4 system-ui;letter-spacing:.095em;text-transform:uppercase}
+#controls{margin-top:1rem;padding-top:1rem;border-top:1px solid #698482}
+input{width:100%;accent-color:#95e0d4}select{background:#fff;max-width:100%}
+[hidden]{display:none!important}#caption{font:14px/1.5 system-ui;color:#405958;margin:.45rem 0}
+#figtitle{font-size:14px;font-weight:650}#explain{font-size:15px;margin:0}
+.note{background:#e5eade;padding:1rem 1.35rem;border-radius:10px;margin-top:1rem}
+[data-k]{font-variant-numeric:tabular-nums}#why{color:#f8dfb1;font-size:.94rem;margin:.45rem 0 0}
+@media(max-width:810px){.grid{grid-template-columns:minmax(0,1fr)}main{width:94%} .box,aside.box{padding:1rem}header{font-size:11px}nav{gap:.4rem}button{padding:.46rem .65rem;font-size:13px}h1{margin-top:1rem}.pair b{font-size:1.45rem}#chart{min-height:150px}.note{padding:1rem}}
+
+aside .output{font-size:1.2rem} .line label{font-weight:600}
+.rack{display:flex;align-items:center;gap:1.3rem;margin-bottom:1rem;font-size:.91rem}
+.rack svg{width:117px;min-width:97px} .rack .num{font:normal 1.8rem/1.3 ui-monospace,monospace;color:#8ce5d8}
+.pulse{color:#ffe2b0}.track{height:6px;border-radius:5px;background:#415b6c;overflow:hidden;margin:.29rem 0 .6rem}
+.fill{height:100%;background:#8ce5d8;border-radius:5px}
+aside button{color:white;border-color:#93bbb8} aside button:hover{color:#143735}input{margin:.6rem 0}
+#cert{font-variant-numeric:tabular-nums;font-size:15px}
+small{font-size:13px}
+@media(max-width:480px){.rack svg{width:104px}.rack{gap:.75rem}.box{padding:.8rem}}
+</style>
+</head>
+<body>
+<main>
+<header><span>BOUNDED OBSERVER &nbsp; / &nbsp; R67</span><span>THE MEASURING INSTRUMENT</span></header>
+<h1>A clock that feels the measurement</h1>
+<p>Three memory settings push the clock equally. Their signs change what the memory records. Choose a law, then move the switch.</p>
+<nav aria-label="Internal geometry"><button data-k="-1" aria-pressed="true">Hyperbolic</button><button data-k="0" aria-pressed="false">Flat</button><button data-k="1" aria-pressed="false">Spherical</button></nav>
+<div class="grid">
+<section class="box">
+<div class="line" id="figtitle"><span>One interaction, three sign patterns</span><span class="eyebrow">Field clock</span></div>
+<svg id="chart" role="img" aria-label="Opposite pulse signs with an equal effect on clock inertia" viewBox="0 0 620 328"></svg>
+<p id="caption">Teal and orange give opposite pushes. Their squares coincide, so all three settings trace the same clock cost. This chart shows the central measuring interval.</p>
+<div class="line"><label for="launch">Incoming momentum / charge</label><strong id="power"></strong></div>
+<input aria-label="Momentum divided by charge" id="launch" type="range" min="6" max="12" step="1" value="11">
+<div id="cert"></div>
+</section>
+<aside class="box">
+<div class="eyebrow" style="color:#9fc7d1;margin-bottom:.7rem">Memory if crossing finishes</div>
+<div class="rack"><svg id="dial" viewBox="0 0 136 136" role="img" aria-label="Final phase on a circle"></svg><div><div class="num" id="phase"></div><div id="target"></div></div></div>
+<div id="choices"></div>
+<div id="controls"><div class="line"><label for="switch">Switch position</label><strong class="pulse" id="position"></strong></div>
+<input id="switch" type="range" min="-160" max="160" step="1" value="0">
+<div class="line"><button id="reset">Restore settings</button><small>Step 0.001</small></div></div>
+<p id="why" aria-live="polite"></p></aside></div>
+<section class="note"><p id="explain"></p></section>
+<footer><span>Ideal homogeneous model · h = 1/8 · Q = 8192 · calculated values</span><span><a href="../Mix/Price.md">Phase proof</a> &nbsp; <a href="../Volume/README.md">Crossing proof</a> &nbsp; <a href="../README.md">Guide</a></span></footer>
+</main><script>
+"use strict";
+const $=id=>document.getElementById(id),names=['Hyperbolic','Flat','Spherical'],pi=Math.PI;
+let K=-1;
+const h=.125,Q=8192,a=.108068535;
+function trial(k,shift,exponent){
+ const t=.746197961+shift*.001,L=2**exponent;
+ const f=k<0?Math.tanh:k>0?Math.tan:x=>x;
+ const angle=k===0?0:2*Q*a*(2*(f((1+t)*h)-f(t*h))-f(2*h));
+ const probs=[-1,0,1].map(i=>((1+2*Math.cos(angle-2*i*pi/3))/3)**2);
+ const E=h*Q*Math.sqrt(L*L+1),v=L*h*Q/E,C=Q**2*h**4/E;
+ const M=72*C,N=30*C,T=25*C;
+ const d1=3*pi+2*M/v,d2=d1**2+2*N/v,d3=d1**3+6*d1*N/v+2*T/v;
+ const z=v*d1+M,z1=v*d2+M*d1+N,z2=v*d3+M*d2+2*N*d1+T;
+ const miss=(9*(d2+2*v*z1+z2/E+2*M*z)/(v*E))**2;
+ return {t,angle,L,probs,miss,lower:Math.max(0,probs[k+1]-miss)};
+}
+function figure(k,b){
+ const txt=(x,y,str,fill='#234247',size=17)=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" fill="'+fill+'" font-family="system-ui" text-anchor="middle">'+str+'</text>';
+ const X=s=>81+127*(s+2);
+ let html=txt(330,25,'Signed coupling in each memory setting');
+ const cut=[-2,-1-b.t,-b.t,0,b.t,1+b.t,2];
+ for(let i=0;i<3;i++){
+    html+=txt(38,68+44*i,['−1','0','+1'][i]);
+    for(let n=0;n<6;n++){
+      const j=i===0?-1:i===2?1:n<3?1:-1;
+      const plus=j*([1,4].includes(n)?1:-1)>0;
+      const x=X(cut[n]),w=X(cut[n+1])-x;
+      html+='<rect x="'+x+'" y="'+(44+44*i)+'" width="'+(w-.8)+'" height="34" rx="3" fill="'+(plus?'#147063':'#ad5028')+'"/>';
+      html+=txt(x+w/2,68+44*i,plus?'+':'−','#fff',20);
+    }
+ }
+ for(let i=-2;i<=2;i++)html+=txt(X(i),192,i===0?'0':i+'h','#4c686b',16);
+ html+=txt(330,229,'Reduction in the clock’s kinetic coefficient');
+ let d='';
+ for(let i=0;i<=200;i++){
+   const u=(i-100)/50,F=k<0?Math.cosh(h*u)**2:k>0?Math.cos(h*u)**2:1;
+   d+=(i?'L':'M')+X(u)+' '+(307-3800*a*a/F);
+ }
+ html+='<path d="'+d+'L589 307 L81 307 Z" fill="#b3ded7"/><path d="'+d+'" stroke="#176a68" fill="none" stroke-width="3"/>';
+ html+=txt(40,267,'1.2%','#176a68')+txt(40,311,'0%','#476465')+txt(335,293,'all three labels','#164d4c',15);
+ $('chart').innerHTML=html;
+ let dial='<circle cx="68" cy="68" r="53" stroke="#87a3b1" fill="none" stroke-width="1.5"/>';
+ const point=(x,r)=>[68+r*Math.sin(x),68-r*Math.cos(x)];
+ for(let i=-1;i<=1;i++){
+    const [x,y]=point(2*pi*i/3,53);
+    dial+='<circle cx="'+x+'" cy="'+y+'" r="6" fill="'+(i===k?'#ffcc8e':'#557c90')+'"/>';
+    const [tx,ty]=point(2*pi*i/3+.25,34);
+    dial+=txt(tx,ty+5,['H','F','S'][i+1],'white',14);
+ }
+ const [x,y]=point(b.angle,52);
+ $('dial').innerHTML=dial+'<path d="M68 68L'+x+' '+y+'" stroke="#9cffe8" stroke-width="3.5"/><circle cx="'+x+'" cy="'+y+'" r="4" fill="#9cffe8"/>';
+}
+function percent(x){return x>.999999?'over 99.9999%':x>0&&x<.00001?'under 0.001%':(100*x).toFixed(x>.9999?5:3)+'%'}
+function show(){
+ const b=trial(K,+$('switch').value,+$('launch').value);
+ document.querySelectorAll('[data-k]').forEach(el=>el.setAttribute('aria-pressed',String(+el.dataset.k===K)));
+ $('power').textContent=b.L.toString();
+ $('phase').textContent=(Math.atan2(Math.sin(b.angle),Math.cos(b.angle))*180/pi).toFixed(2)+'°';
+ $('target').textContent=names[K+1]+' target '+120*K+'°';
+ $('position').textContent=b.t.toFixed(9);
+ $('choices').innerHTML=b.probs.map((v,i)=>'<div class="line"><span>'+names[i]+'</span><b>'+percent(v)+'</b></div><div class="track"><div class="fill" style="width:'+v*100+'%"></div></div>').join('');
+ $('cert').textContent=b.miss>=1?'The momentum is too low for this bound to say whether the packet finishes.':'The estimated upper bound on unfinished crossings is '+(Math.ceil(1e8*b.miss)/100).toFixed(2)+' per million trials.';
+ $('why').textContent=b.lower===0?'No positive lower bound at this setting.':('Including unfinished runs, the estimated lower bound on correct decisions is '+(Math.floor(1e7*b.lower)/1e5).toFixed(5)+'%'+'.');
+ $('explain').textContent=K===0?'For a flat profile the pulse areas cancel exactly at every position of this switch. A perfectly flat answer alone cannot tell us whether the switch was calibrated.':+$('switch').value===0?'The reference setting is calculated from all three candidate profiles. Move the switch. A different law can become the most likely reading even though the clock cost has stayed the same.':'Moving the switch changes the recorded angle but preserves the coupling’s square. The gravitational background cannot detect this calibration error in the model.';
+ figure(K,b);
+}
+document.querySelectorAll('[data-k]').forEach(el=>el.addEventListener('click',()=>{K=+el.dataset.k;show()}));
+$('switch').addEventListener('input',show);$('launch').addEventListener('input',show);
+$('reset').addEventListener('click',()=>{$('switch').value='0';$('launch').value='11';show()});show();
+</script>
+</body></html>

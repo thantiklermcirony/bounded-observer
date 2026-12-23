@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two signs, one tidal reading · R61</title>
+<style>
+:root{color-scheme:dark;--night:#081922;--deep:#0e2430;--line:#284451;--slate:#abc2ce;--white:#f0f5ed;--gold:#ffc47c;--blue:#68d5db;--mint:#bbf3d7}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 70% 0%,#183945 0%,#081922 46%,#071720 100%);font:16px/1.48 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--white)}
+main{max-width:1240px;width:94%;margin:auto;padding:24px 0}
+a{color:var(--blue);text-underline-offset:4px}
+header,nav,.row,.between,.tabs,.axis,footer{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.between,.axis,nav,footer,header{justify-content:space-between}
+nav{padding-bottom:15px;border-bottom:1px solid var(--line)}
+nav .row{gap:10px}
+nav svg{width:26px;height:26px}
+.tag,.label,.kicker,.metric small{font-size:.74rem;letter-spacing:.11em;font-weight:720;text-transform:uppercase}
+.tag{border:1px solid #456671;color:var(--mint);border-radius:6px;padding:5px 9px}
+header{padding:27px 0;align-items:end}
+h1,h2,p{margin:0}
+h1,h2{font-weight:480;letter-spacing:-.04em;line-height:1.1}
+h1{font-size:clamp(2.5rem,5vw,4.4rem);font-family:Georgia,serif}
+h2{font-size:clamp(1.35rem,2.6vw,1.95rem)}
+header p{max-width:385px;color:#d2e1e7}
+.kicker{color:var(--blue);margin-bottom:8px}
+.hint,.axis,figcaption,.fine{font-size:.86rem;color:var(--slate)}
+.grid{display:grid;grid-template-columns:1fr 1.08fr;gap:16px}
+.panel,figure{margin:0;background:linear-gradient(160deg,#102d39,#0b202b);border:1px solid var(--line);border-radius:18px;min-width:0;padding:22px}
+figure,.stack{display:flex;flex-direction:column;gap:14px}
+figure{background:radial-gradient(ellipse at center,#163a47,#091b26 73%);justify-content:space-between}
+button,input{font:inherit;cursor:pointer}
+button{border:1px solid #3b5c68;background:#0a1d27;border-radius:9px;padding:9px 14px;color:var(--white);font-size:.9rem;line-height:1.25;font-weight:630}
+button:hover{background:#214554}
+button:focus-visible,summary:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+button[aria-pressed=true]{background:var(--mint);color:#0c2a2b;border-color:var(--mint)}
+.tabs{gap:6px;flex-wrap:nowrap}
+.tabs button{flex:1;white-space:nowrap}
+input[type=range]{display:block;min-width:0;flex:1;width:100%;margin:0;accent-color:var(--blue);height:24px}
+canvas{display:block;width:100%;height:auto;touch-action:pan-y;cursor:ew-resize;filter:drop-shadow(0 12px 24px #020d14)}
+.sky{position:relative;min-height:240px;display:grid;place-items:center;padding:10px 0}
+.sky:before{content:"";position:absolute;inset:0;background:radial-gradient(circle,#aec6c533 1px,transparent 1.3px);background-size:23px 23px;mask-image:linear-gradient(transparent,black,black,transparent)}
+.frame{position:relative;width:min(83%,365px);aspect-ratio:1}
+.frame:before,.frame:after{content:"";position:absolute;inset:-1%;border:1px dashed #6592a269;border-radius:50%}
+.frame:after{inset:-5%;border:1px solid #6592a228;pointer-events:none}
+.caption{font-size:.8rem;line-height:1.3;background:#0b202bdb;padding:5px 9px;position:absolute;border-radius:7px;color:var(--slate)}
+#port1{left:0;top:8%}#port2{right:0;bottom:7%}
+.legend{display:flex;justify-content:center;gap:18px;color:#d6e8ee;font-size:.87rem;flex-wrap:wrap}
+.dot{display:inline-block;width:.74em;height:.74em;border-radius:50%;margin-right:7px}
+#amber{background:var(--gold)}#cyan{background:var(--blue)}
+.axis{font-size:.78rem;gap:4px}
+.axis span{white-space:nowrap}
+.mono,output,.value,svg text{font-variant-numeric:tabular-nums}
+output,.mono{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace}
+output{color:var(--mint)}
+.line{padding-top:14px;border-top:1px solid var(--line)}
+.ports{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.port{background:#0a1f29;border:1px solid var(--line);padding:12px;border-radius:12px}
+.port .tabs{margin-top:10px}
+.port button{padding:9px 6px}
+#P1,#P2{color:var(--gold)}
+.apart{display:flex;flex-wrap:nowrap;gap:10px;align-items:center}
+.apart button{padding:7px 13px}
+.controls .hint{min-height:40px}
+.stack>.panel:first-child{flex:1}
+.reading{position:relative;overflow:hidden;background:linear-gradient(140deg,#173d45,#0d2b35);border:1px solid #31635e}
+.value{display:block;color:var(--mint);font-size:clamp(2.2rem,5.4vw,4rem);line-height:1.1;letter-spacing:-.045em;font-weight:550;margin:14px 0;overflow-wrap:anywhere}
+.reading .kicker{color:var(--mint)}
+.reading .fine{margin-top:10px}
+.signal{color:var(--gold);font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.bottom{margin-top:16px;display:grid;grid-template-columns:1.45fr .95fr;gap:16px}
+.graph svg,.radial svg{display:block;width:100%;height:auto;overflow:visible;font-size:14px}
+.graph,.radial{display:flex;flex-direction:column;gap:14px}
+.radial{justify-content:space-between}
+#sVal,#lambdaVal{font-size:1.15rem}
+.note{margin-top:16px}
+details p{max-width:95ch;color:#d1e1e6;margin-top:13px}
+summary{font-weight:630;cursor:pointer}
+footer{padding:21px 2px;color:var(--slate);font-size:.9rem}
+a:hover{text-decoration-thickness:2px}
+@media(max-width:950px){.grid,.bottom{grid-template-columns:1fr}main{max-width:730px}header p{max-width:70ch}.frame{width:min(74%,325px)}.panel,figure{padding:18px}.graph{order:1}.radial{order:2}.controls .hint{min-height:0}}
+@media(max-width:550px){main{width:95%;padding-top:14px}header{padding:20px 3px}nav{font-size:.82rem;gap:7px}.tag{font-size:.62rem}.panel,figure{padding:15px 13px}figure{gap:10px}button{font-size:.8rem;padding:8px 9px}.tabs{gap:4px}.port{padding:10px 8px}.port button{font-size:.77rem}.caption{font-size:.74rem}.legend{gap:10px}.graph svg{font-size:20px}.radial svg{font-size:17px}.frame{width:min(82%,290px)}.sky{min-height:0}.graph .tabs{width:100%}.row{gap:8px}.kicker,.label{font-size:.7rem}.ports{gap:6px}.port .between{gap:4px}}
+@media(max-width:430px){.port .tabs{display:grid;grid-template-columns:1fr}.port .between{display:grid}.port .fine{font-size:.75rem}.port button{padding:6px}.graph svg{font-size:18px}.caption{font-size:.68rem}.signal{font-size:.74rem}}
+#sign-test{grid-column:1/-1}#sign-test h2{margin:10px 0}#sign-test p{max-width:94ch;margin:13px 0}#sign-test .row{flex-wrap:wrap;margin:16px 0}.compare{display:grid;align-items:center;grid-template-columns:auto 1fr auto;gap:10px 14px;font-variant-numeric:tabular-nums}.meter{border-radius:5px;overflow:hidden;height:15px;background:#092029}.meter span{display:block;height:100%;background:#62d9df}#nmeter{background:#ffbd69}#zmeter{background:#b3f0d2}#ordering{color:#b3f0d2;font-weight:600}@media(max-width:540px){.compare{font-size:13px;gap:10px 8px}#sign-test .row button{flex:1;min-width:100px}}
+</style>
+</head>
+<body>
+<main>
+<nav><div class="row"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" stroke="#8de3d8" fill="none"/><path d="M16 2Q31 16 16 30Q1 16 16 2M2 16H30" fill="none" stroke="#8de3d8"/><circle cx="16" cy="16" r="3" fill="#ffc47c"/></svg><b>Bounded Observer</b><span class="tag">R61 · Theory</span></div><a href="../README.md">Guide</a></nav>
+<header><div><div class="kicker">A gravitational readout</div><h1>Two signs, one tidal reading</h1></div><p>At release the two preparations have the same geometry, stress and zero velocities. Flip one distant sign. A freely falling observer at the center can later tell the difference.</p></header>
+<div class="grid">
+<figure aria-labelledby="launch">
+<div class="between"><div><div class="kicker">01 / Initial matter</div><h2 id="launch">The shell around the observer</h2></div></div>
+<div class="tabs" id="layers" role="group" aria-label="Layer on the initial sphere">
+<button data-layer="ports" aria-pressed="false">Ports</button><button data-layer="C" aria-pressed="false">C</button><button data-layer="K" aria-pressed="true">K</button><button data-layer="CK" aria-pressed="false">C × K</button>
+</div>
+<div class="sky"><div class="frame"><canvas id="sphere" width="460" height="460" aria-label="Visible hemisphere of the launch shell at radius three. The rotation slider changes the viewing direction."></canvas></div>
+<div class="caption" id="port1"></div><div class="caption" id="port2"></div></div>
+<div class="legend"><span><i class="dot" id="amber"></i><span id="legend1">Positive K</span></span><span><i class="dot" id="cyan"></i><span id="legend2">Negative K</span></span><span>Dark · zero</span></div>
+<div class="apart"><label for="yaw" class="label">Rotate</label><input type="range" id="yaw" min="-180" max="180" step="1" value="27"><output id="yawVal" for="yaw">27°</output></div>
+<figcaption id="description"></figcaption>
+</figure>
+<div class="stack">
+<section class="panel stack controls" aria-labelledby="ctrl">
+<div class="between"><div><div class="kicker">02 / Change the launch</div><h2 id="ctrl">Set the two signs</h2></div><button id="reset">Reset</button></div>
+<div class="ports">
+<div class="port"><div class="between"><b>Port A</b><span class="fine">|x₁| &gt; |x₂|</span></div><div class="tabs" role="group" aria-label="First port sign"><button data-key="a" data-sign="1">+ Positive</button><button data-key="a" data-sign="-1">− Negative</button></div></div>
+<div class="port"><div class="between"><b>Port B</b><span class="fine">|x₁| &lt; |x₂|</span></div><div class="tabs" role="group" aria-label="Second port sign"><button data-key="b" data-sign="1">+ Positive</button><button data-key="b" data-sign="-1">− Negative</button></div></div>
+</div>
+<div><div class="between"><label class="label" for="lambda">Internal coupling λ</label><output id="lambdaVal" for="lambda"></output></div>
+<div class="apart"><input type="range" min="-2" max="2" step="0.1" value="1" id="lambda"><button id="off">Set to 0</button></div></div>
+<div><div class="between"><label class="label" for="time">Elapsed proper time s</label><output id="sVal" for="time"></output></div>
+<input type="range" id="time" min="0" max="3.999" step="0.001" value="3"><div class="axis"><span>0 · release</span><span>2</span><span>4</span></div></div>
+<div class="tabs" aria-label="Choose time"><button data-at="0">Release</button><button data-at="2.1">Rising edge</button><button data-at="3">Read at 3</button><button data-at="3.6">Falling edge</button></div>
+</section>
+<section class="panel reading">
+<div class="between"><div class="kicker">03 / Center · leading ℛ / ε⁴</div><span class="signal" id="status"></span></div>
+<output id="reading" for="time lambda" class="value" aria-live="polite"></output>
+<p id="meaning"></p>
+<div class="line fine">Small-strength prediction as ε → 0. The trace ℛ sums the three tidal directions. A zero coefficient leaves room for higher-order effects.</div>
+</section>
+</div>
+</div>
+<div class="bottom">
+<section class="panel graph">
+<div class="between"><h2>Tidal response</h2><div class="tabs" aria-label="Chart range"><button id="window" aria-pressed="true">Read window</button><button id="wide" aria-pressed="false">Full pulse</button></div></div>
+<svg id="plot" viewBox="0 0 610 245" role="img" aria-label="Center tidal coefficient versus elapsed proper time. The amber dot marks the selected delay.">
+<g id="axes"></g><path id="curve" fill="none" stroke="#bbf3d7" stroke-width="3" stroke-linejoin="round"/>
+<path id="marker" stroke="#ffc47c" stroke-dasharray="4 5"/><circle id="sample" fill="#ffc47c" stroke="#0d2a35" stroke-width="2" r="6"/>
+</svg>
+<div class="hint" id="scale"></div>
+<p class="hint">Near s = 3 the radial cutoffs are flat, so the adding response is λ²β²(s/3)². Reversing both signs or the sign of λ leaves this trace unchanged.</p>
+</section>
+<section class="panel radial"><div><div class="kicker">From the center outward</div><h2>Where the fields start</h2></div>
+<svg viewBox="0 0 440 186" role="img" aria-label="Initial radial envelopes of the two fields. C runs from radius one to five. K runs from two to four, inside the flat portion of C.">
+<g id="radialGrid"></g>
+<path id="shapeC" stroke="#68d5db" fill="#68d5db12" stroke-width="2.5"/>
+<path id="shapeK" stroke="#ffc47c" fill="#ffc47c19" stroke-width="2.5"/>
+<path id="radius" stroke="white" stroke-width="1.5" stroke-dasharray="5 4"/>
+<circle cx="27" cy="143" r="5" fill="#f0f5ed"/>
+</svg>
+<div class="row"><span><i class="dot" style="background:var(--blue)"></i>|C| / ε</span><span><i class="dot" style="background:var(--gold)"></i>|K| / ε</span></div>
+<p class="hint">Initial profiles along an active ray. The observer starts at radius zero. The dashed line marks r = s in the leading wave calculation. The shell shows a fixed cut at r = 3.</p>
+</section>
+</div>
+<section class="panel note" id="sign-test" aria-labelledby="sign-head">
+<div class="kicker">04 / Separate experiment · three trials at time 3</div>
+<h2 id="sign-head">Which way does the internal surface bend?</h2>
+<p>Without a reference, opposite curvatures give the same leading reading. Repeat with a known wave added, then reverse it. A third trial with opposing ports supplies the scale. All three start with identical stress and geometry.</p>
+<div class="row"><button id="negative-surface">Hyperbolic · −1</button><button id="zero-surface">Flat · 0</button><button id="positive-surface">Spherical · +1</button></div>
+<div class="compare" aria-live="polite">
+<div>Positive reference</div><div class="meter"><span id="pmeter"></span></div><strong id="pratio"></strong>
+<div>Negative reference</div><div class="meter"><span id="nmeter"></span></div><strong id="nratio"></strong>
+<div>Opposing ports</div><div class="meter"><span id="zmeter"></span></div><strong>1.0000</strong>
+</div>
+<p id="ordering"></p>
+<p>Ratios to the third reading in the weak-signal limit. This panel uses unit tangent transport and its own three preparations. The first experiment’s controls do not change it. The surface describes the internal controls. <a href="../UHL.md">Read the curvature test</a></p>
+</section>
+<details class="panel note"><summary>What the mathematics establishes</summary>
+<p>The launch defines the fields C and K on three spatial dimensions. The two lobed sets of directions are the ports. Their masks have equal spherical weight. The dark gaps keep abrupt changes of sign out of the smooth initial data. C × K shows why the two ports contribute equally or cancel at the center.</p>
+<p>The read uses the family A = λ K dC. The transfer from the controls to a receiving field comes from an internal coupling. The spatial coordinate chart used for the leading calculation is locally flat. The graph is an analytic small-strength limit with a numerical angular integral, not an observation or a finite-amplitude simulation.</p>
+<p>The angular average β ≈ <span id="beta"></span> comes from the five smooth directional cutoffs. On the interval 2.75 ≤ s ≤ 3.25 the paper proves a stronger statement at λ = 1 throughout a receiving ball of radius 0.2 for sufficiently small positive ε. Neither a numerical upper bound on ε nor the precision of an actual instrument is supplied.</p>
+</details>
+<footer><div class="row"><a href="../Drive.md">Center proof</a><a href="../Ball.md">Receiving ball</a><a href="../Exchange/README.md">Field equations</a><a href="README.md">Exhibit notes</a></div><span>Calculated model · No measured data</span></footer>
+</main>
+<script>
+"use strict";
+const by=id=>document.getElementById(id);
+const set=(id,value)=>{by(id).textContent=value};
+const put=(id,key,value)=>by(id).setAttribute(key,String(value));
+const all=s=>Array.from(document.querySelectorAll(s));
+const ports=all("[data-key]"),layers=all("[data-layer]"),moments=all("[data-at]");
+const canvas=by("sphere"),ctx=canvas.getContext("2d");
+const BETA=.58103488127875;
+let a=1,b=1,layer="K",tight=true;
+const L=z=>z<=0?0:z>=1?1:1/(1+Math.exp(1/z-1/(1-z)));
+function jet(z){
+ if(z<=0||z>=1)return [L(z),0,0];
+ const f=L(z),d=1/z**2+1/(1-z)**2,dd=-2/z**3+2/(1-z)**3;
+ return [f,f*(1-f)*d,f*(1-f)*((1-2*f)*d*d+dd)]
+}
+function response(s,lambda,p,q,beta=BETA){
+ const [u,du,ddu]=jet(2*(s-2)),[v,dv,ddv]=jet(2*(4-s));
+ const b0=u*v,d=2*(du*v-u*dv),dd=4*(ddu*v-2*du*dv+u*ddv);
+ const coeff=lambda*beta*(p+q)/2*(6*s*b0+6*s*s*d+s**3*dd)/18;
+ return coeff*coeff
+}
+const f=t=>L(16*Math.abs(t)-1);
+const angular=(x,y,z)=>f(x)*f(y)*f(z)*f((x+y)*Math.SQRT1_2)*f((x-y)*Math.SQRT1_2);
+const small=t=>L(64*Math.abs(t)-1);
+function field(mode,x,y,z,p,q){
+ const h=angular(x,y,z),first=Math.abs(x)>Math.abs(y),sg=Math.sign(x*y*z);
+ if(mode==="ports")return first?h:-h;
+ if(mode==="C")return sg*small(x)*small(y)*small(z);
+ const signed=(first?p:q)*h;
+ return mode==="K"?sg*signed:signed
+}
+function shade(mode,p,q,yaw,width,image){
+ const turn=yaw*Math.PI/180,C=Math.cos(turn),S=Math.sin(turn),ca=Math.cos(.42),sa=Math.sin(.42);
+ const rad=.48*width,mid=width/2;
+ for(let j=0;j<width;j++)for(let i=0;i<width;i++){
+  const u=(i+.5-mid)/rad,v=(mid-j-.5)/rad,d2=u*u+v*v;
+  if(d2>1)continue;
+  const depth=Math.sqrt(1-d2),z=v*ca+depth*sa,t=depth*ca-v*sa;
+  const x=t*C-u*S,y=t*S+u*C;
+  const value=field(mode,x,y,z,p,q),l=Math.abs(value),hot=value>0;
+  const lit=.64+.36*depth+.15*v-.085*u,edge=26*Math.pow(1-depth,3);
+  const graticule=(Math.abs(Math.sin(z*5*Math.PI))<.048||Math.abs(Math.sin(12*Math.atan2(y,x)))<.036)?10:0;
+  const base=14+graticule+edge+20*depth,index=(i+j*width)*4;
+  image[index]=(1-l)*(.51*base)+l*(hot?255:87)*lit;
+  image[index+1]=(1-l)*(base+11)+l*(hot?191:212)*lit;
+  image[index+2]=(1-l)*(base+26)+l*(hot?106:223)*lit;
+  image[index+3]=255
+ }
+}
+function drawSphere(){
+ const yaw=Number(by("yaw").value),size=canvas.width,pixels=ctx.createImageData(size,size);
+ shade(layer,a,b,yaw,size,pixels.data);ctx.putImageData(pixels,0,0);
+ set("yawVal",yaw+"°");set("port1","A  "+(a>0?"+":"−"));set("port2","B  "+(b>0?"+":"−"));
+ const names=layer==="ports"?["Port A","Port B"]:["Positive "+(layer==="CK"?"product":layer),"Negative "+(layer==="CK"?"product":layer)];
+ set("legend1",names[0]);set("legend2",names[1]);
+ const captions={ports:"Each port is a family of directions, separated by smooth gaps. The port labels are independent of sign.",C:"Field C changes sign by octant. It is constant wherever the initial K field is active.",K:"Field K carries both port signs. Rotate this front view, then choose C × K to see the relative sign.",CK:"At radius three the product C × K removes the shared octant sign. The two contributions "+(a===b?"reinforce.":"cancel in the spherical average.")};
+ set("description",captions[layer]);
+ for(const btn of layers)btn.setAttribute("aria-pressed",String(layer===btn.dataset.layer))
+}
+const num=s=>s===0?"0":s<1e-5?s.toExponential(3):s<10?s.toFixed(6):s.toFixed(2);
+function text(x,y,t,anchor="middle",color="#b6ced8"){
+ return '<text x="'+x+'" y="'+y+'" fill="'+color+'" text-anchor="'+anchor+'">'+t+'</text>'
+}
+function line(x,y,u,v,col="#36505d"){return '<path stroke="'+col+'" d="M'+x+' '+y+'L'+u+' '+v+'"/>'}
+function radial(){
+ let c="M27 143",k=c,g="";
+ for(let n=0;n<=5;n++)g+=line(27+77*n,20,27+77*n,143)+text(27+77*n,166,n);
+ for(let i=0;i<=500;i++){
+  const r=i/100,x=27+77*r;
+  c+="L"+x+" "+(143-73*L(2*(r-1))*L(2*(5-r)));
+  k+="L"+x+" "+(143-73*r*r/9*L(2*(r-2))*L(2*(4-r)))
+ }
+ by("radialGrid").innerHTML=g+line(27,143,412,143)+text(434,166,"r");
+ put("shapeC","d",c+"Z");put("shapeK","d",k+"Z")
+}
+function plot(s,c){
+ const xmin=tight?2.75:0,xmax=tight?3.25:4,levels=tight?[0,.4,.8,1.2,1.6]:[0,.1,1,10,100,1000,10000,100000];
+ const X=x=>63+522*(x-xmin)/(xmax-xmin),Y=y=>205-183*(tight?y/1.65:Math.log10(1+10*y)/6.1);
+ let g="",p="";
+ if(!tight)g+='<rect fill="#153d49" x="'+X(2.75)+'" y="22" width="'+(X(3.25)-X(2.75))+'" height="183"/>';
+ for(const t of levels)g+=line(63,Y(t),585,Y(t))+text(54,Y(t)+5,t>=1000?t/1000+"k":String(t),"end");
+ for(let n=0;n<=4;n++){
+  const t=xmin+(xmax-xmin)*n/4;
+  g+=text(X(t),233,tight?t.toFixed(3):String(t))
+ }
+ for(let n=0;n<=1600;n++){
+  const t=xmin+n*(xmax-xmin)/1600;
+  p+=(n?"L":"M")+X(t).toFixed(2)+" "+Y(response(t,c,a,b)).toFixed(2)
+ }
+ by("axes").innerHTML=g;put("curve","d",p);
+ const sx=X(s),sy=Y(response(s,c,a,b));
+ put("marker","d","M"+sx+" 15V205");put("sample","cx",sx);put("sample","cy",sy);
+ put("window","aria-pressed",tight);put("wide","aria-pressed",!tight);
+ set("scale",tight?"Linear scale · ℛ / ε⁴ over proper time 2.75–3.25. The larger edge peaks lie outside this view.":"Compressed scale · log₁₀(1 + 10 ℛ / ε⁴). Tick labels give the original values. The shaded strip marks the read window.")
+}
+function render(){
+ const c=Number(by("lambda").value),s=Number(by("time").value);
+ const val=response(s,c,a,b);
+ if(s<2.75||s>3.25)tight=false;
+ for(const e of ports)e.setAttribute("aria-pressed",String(Number(e.dataset.sign)===(e.dataset.key==="a"?a:b)));
+ for(const e of moments)e.setAttribute("aria-pressed",String(Number(e.dataset.at)===s));
+ set("sVal",s.toFixed(3));set("lambdaVal",c.toFixed(1));
+ set("reading",num(val));
+ let status,meaning;
+ if(c===0){status="Coupling off";meaning="The transfer term vanishes. The two controls still carry energy and gravitate."}
+ else if(a!==b){status="Opposite signs";meaning="Equal spherical contributions cancel at the center. The initial energy is still present."}
+ else if(s<=2){status="Before arrival";meaning="The inner boundary of the K field lies at radius two. No leading tidal signal has reached the center."}
+ else if(s>=2.75&&s<=3.25){status="Signs add";meaning="Both ports reinforce the transfer. Flip just one sign and the leading tidal reading disappears."}
+ else if(s>=2.5&&s<=3.5){status="Signs add";meaning="The cutoff is flat here. The finite receiving-ball bound uses the narrower read window."}
+ else{status="Cutoff region";meaning="The radial envelope changes rapidly. Its derivatives can create large peaks outside the read window."}
+ set("status",status);set("meaning",meaning);
+ put("radius","d","M"+(27+77*s)+" 10V143");plot(s,c)
+}
+for(const e of layers)e.onclick=()=>{layer=e.dataset.layer;drawSphere()};
+for(const e of ports)e.onclick=()=>{
+ if(e.dataset.key==="a")a=Number(e.dataset.sign);else b=Number(e.dataset.sign);
+ drawSphere();render()
+};
+for(const e of moments)e.onclick=()=>{by("time").value=e.dataset.at;tight=Number(e.dataset.at)===3;render()};
+by("time").oninput=render;by("lambda").oninput=render;by("yaw").oninput=drawSphere;
+by("off").onclick=()=>{by("lambda").value=0;render()};
+by("window").onclick=()=>{const s=Number(by("time").value);if(s<2.75||s>3.25)by("time").value=3;tight=true;render()};
+by("wide").onclick=()=>{tight=false;render()};
+let drag=null;
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=[e.clientX,Number(by("yaw").value)]};
+canvas.onpointermove=e=>{if(!drag)return;const value=drag[1]+(e.clientX-drag[0])*.7;by("yaw").value=((Math.round(value)+180)%360+360)%360-180;drawSphere()};
+canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=()=>{drag=null};
+by("reset").onclick=()=>{showSigned(-1);a=1;b=1;layer="K";tight=true;by("lambda").value=1;by("yaw").value=27;by("time").value=3;drawSphere();render()};
+set("beta",BETA.toFixed(10));radial();drawSphere();render();
+function showSigned(k){
+ const p=(1+k*BETA)**2,n=(1-k*BETA)**2;
+ by('pratio').textContent=p.toFixed(4);by('nratio').textContent=n.toFixed(4);
+ for(const [key,val] of [['pmeter',p],['nmeter',n],['zmeter',1]]){
+  by(key).setAttribute('style','width:'+100*val/2.55+'%')
+ }
+ for(const [key,val] of [['negative-surface',-1],['zero-surface',0],['positive-surface',1]]){
+  by(key).setAttribute('aria-pressed',String(k===val));by(key).onclick=()=>showSigned(val)
+ }
+ by('ordering').textContent=(k>0?'Positive reference is larger. ':k<0?'Negative reference is larger. ':'Both references match. ')+'Recovered curvature = '+((p-n)/(4*BETA)).toFixed(2);
+}
+showSigned(-1);
+</script>
+</body>
+</html>

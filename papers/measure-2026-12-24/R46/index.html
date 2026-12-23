@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When the detector forgets · R46</title>
+<style>
+*{box-sizing:border-box} body{margin:0;background:#f6f4ed;color:#172e35;font:16px/1.5 system-ui,sans-serif}
+main{max-width:984px;padding:32px 24px 36px;margin:auto}header,footer,.row,.settings,.value{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{font-size:12px;letter-spacing:2px;font-weight:700;border-bottom:1px solid #a7b5b4;padding-bottom:13px}
+h1{font:normal clamp(34px,5.6vw,56px)/1.05 Georgia;margin:26px 0 10px;letter-spacing:-1px}p{margin:9px 0 16px;max-width:780px}
+.box{margin-top:19px;border-radius:12px;padding:21px 24px;background:white;border:1px solid #d8dedb}
+button{background:#f4f6f4;padding:9px 17px;border:1px solid #cbd4d5;border-radius:5px;font:inherit;font-size:14px;cursor:pointer;color:inherit}
+button[aria-pressed=true]{background:#143e47;color:white;border-color:#143e47}button:hover{outline:2px solid #cb7959}
+.settings{border-bottom:1px solid #d8dedb;padding-bottom:17px}label{display:flex;gap:6px;align-items:center;font-size:14px;cursor:pointer}input{accent-color:#00685f}
+input[type=range]{width:100%;display:block;margin:10px 0 5px} .metric{font:normal 40px Georgia;color:#00685f;font-variant-numeric:tabular-nums}
+small,.note,footer{font-size:13px;color:#485f67}.value{margin:18px 0 0}.row span{font-size:13px}.row b{font-size:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:20px 0 10px}.plot{display:grid;grid-template-columns:1.35fr repeat(4,1fr);gap:9px;align-items:end;margin:9px 0}
+.bar{height:86px;position:relative;background:#eff1ef;border-radius:4px;overflow:hidden}.fill{position:absolute;bottom:0;left:0;width:100%}
+.plot span{text-align:center;font-size:13px;font-variant-numeric:tabular-nums}.plot b{font-size:13px;align-self:center}
+#verdict{background:#e4f3ee;border-left:4px solid #00685f;padding:13px 16px;margin-top:16px;min-height:72px;max-width:none}
+h2{font:normal 26px Georgia;margin:0 0 8px}.chart{display:block;width:100%;height:auto;margin-top:10px}
+a{color:#005e64;text-underline-offset:3px}footer{border-top:1px solid #a7b5b4;padding-top:13px;margin-top:20px}
+@media(max-width:660px){main{padding:18px 14px}.box{padding:16px 13px}.grid{grid-template-columns:1fr;gap:6px}.bar{height:48px}button{padding:7px 9px}.metric{font-size:33px}header{font-size:10px}}
+</style></head>
+<body><main>
+<header><span>BOUNDED OBSERVER &nbsp; / &nbsp; R46</span><span>MATHEMATICAL MODEL &nbsp; · &nbsp; 23 DEC 2026</span></header>
+<h1>When the detector forgets</h1>
+<p>Two detectors face different constant signals. Swap their first records. One wait later, even a perfect test of the detectors cannot tell them apart. Leave the signals in place and the difference returns.</p>
+<section class="box"><div class="settings"><div><button id="damage" aria-pressed="true">Swap the records</button> <button id="clean" aria-pressed="false">Keep them intact</button></div>
+<label><input type="checkbox" id="cut"> Give both the same signal after reading 2</label></div>
+<div class="value"><div><b>Best chance of identifying the source</b><br><small>One detector, equal prior odds, optimal measurement</small></div><output class="metric" id="chance" aria-live="polite"></output></div>
+<svg viewBox="0 0 700 142" class="chart" role="img" aria-label="Optimal probability of telling the two detectors apart as time changes">
+<g fill="#435d65" font-family="system-ui" font-size="15"><text x="1" y="20">100%</text><text x="10" y="128">50%</text></g>
+<path d="M54 15H686 M54 125H686 M370 15V125" stroke="#bcc8c7" stroke-dasharray="4 5" fill="none"/>
+<path id="line" stroke="#00685f" stroke-width="3" fill="none"/><circle r="6" fill="#c34a29" id="dot"/></svg>
+<div style="margin:0 1% 0 7%"><input id="step" type="range" min="1" max="3" step=".01" value="2" aria-label="Elapsed number of waits">
+<div class="row"><button data-at="1">First</button><button data-at="2">Second</button><button data-at="3">Third</button></div></div>
+<div class="value"><b id="time"></b><small>Four possible detector labels</small></div>
+<div class="grid"><div id="zero"></div><div id="one"></div></div>
+<div class="note">Bars show a specific phase measurement. The curve uses the best possible measurement. They can differ between the marked readings.</div>
+<p id="verdict"></p>
+</section>
+<section class="box"><h2>What came back?</h2>
+<p>On the damaged path, the two detectors have identical states at the second reading. Try giving both the same signal from then on. The curve stays at chance. The earlier difference returns only while the two sources still affect the detectors differently.</p>
+<p>At the third reading with the original signals, divide the label by two. The integer part gives the source. The remainder gives the record held after the possible swap. Comparing the two reveals the fault.</p>
+<details><summary>How the calculation works</summary><p>The four momenta are 52, 16, 8 and 4. The alternative squared source loads are 0 and 105. The square-root frequencies therefore differ by 1, 3, 5 and 7. An interval is π/4 in scaled log volume. These are selected model parameters. No physical measurement enters the plot.</p><p>For detector states with overlap magnitude c, optimal success is (1 + √(1 − c²))/2. The four bars project onto the Fourier basis with common free drift removed. That requires a known phase reference. The time slider shows alternative inspection times. No repeated measurements disturb the evolution.</p></details>
+</section>
+<footer><a href="Recovery/README.md">Mathematical argument</a><a href="Recovery/Free.lean">Lean calculation</a><a href="README.md">Research guide</a><span>Working research</span></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+let damaged=true;
+function peak(q){
+ let a=0,b=0;
+ for(let j=0;j<4;j++){a+=Math.cos(j*q*Math.PI/2);b+=Math.sin(j*q*Math.PI/2)}
+ return Math.max(0,Math.min(1,(a*a+b*b)/16));
+}
+function model(t,flip,cut){
+ let n=cut?Math.min(t-1,1):t-1, a=flip?1:0,b=(flip?0:1)+n;
+ let p=(1+Math.sqrt(Math.max(0,1-peak(a-b))))/2;
+ return {p,prob:[a,b].map(q=>[0,1,2,3].map(j=>peak(q-j)))};
+}
+function draw(){
+ let t=+el('step').value,cut=el('cut').checked;
+ let at=z=>model(z,damaged,cut).p;
+ let s=model(t,damaged,cut);
+ el('damage').setAttribute('aria-pressed',String(damaged));el('clean').setAttribute('aria-pressed',String(!damaged));
+ el('chance').textContent=(100*s.p).toFixed(1)+'%';
+ el('time').textContent=t.toFixed(2)+' equal waits';
+ let x=z=>54+(z-1)*316,y=z=>15+220*(1-at(z));
+ el('line').setAttribute('d',Array.from({length:201},(_,i)=>{let z=1+i/100;return (i?'L':'M')+x(z)+' '+y(z)}).join(' '));
+ el('dot').setAttribute('cx',x(t));el('dot').setAttribute('cy',y(t));
+ s.prob.forEach((p,i)=>{
+  let color=i?'#ba512e':'#00685f';
+  el(i?'one':'zero').innerHTML='<div class="plot"><b style="color:'+color+'">Source '+i+'</b>'+p.map(v=>'<div class="bar" title="'+(100*v).toFixed(2)+'%"><div class="fill" style="height:'+100*v+'%;background:'+color+'"></div></div>').join('')+'<span>Label</span>'+p.map((_,j)=>'<span>'+j+'</span>').join('')+'</div>';
+ });
+ el('verdict').textContent=cut&&t>=2?(damaged?'Both detectors now have identical states and evolve identically. No later detector measurement can distinguish them.':'The intact records were distinct at the switch. A common later evolution preserves that distinction.') :
+ t===1?(damaged?'Each detector now holds the other source’s first record. Knowing that the swap occurred lets a reader reverse it.':'Each first record identifies its source.') :
+ t===2?(damaged?'Both labels are 1. This identifies the fault, yet the detector alone gives no clue which source it faced.':'The labels are 0 and 2. Their even parity signals that the records were intact.') :
+ t===3?(damaged?'The labels are 1 and 2. The two bits in each label disagree, revealing the earlier swap.':'The labels are 0 and 3. The two bits agree, confirming the intact record.') :
+ 'Between the marked readings, the phases continue to evolve. The displayed probability assumes the inspection time is known.';
+}
+el('damage').onclick=()=>{damaged=true;draw()};el('clean').onclick=()=>{damaged=false;draw()};
+el('cut').onchange=draw;el('step').oninput=draw;
+document.querySelectorAll('[data-at]').forEach(b=>b.onclick=()=>{el('step').value=b.dataset.at;draw()});draw();
+</script></body></html>

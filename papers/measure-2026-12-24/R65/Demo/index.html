@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where the record goes · Bounded Observer R65</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f3ec;color:#122e32;margin:0;font:16px/1.55 system-ui,sans-serif}main{width:min(1140px,93vw);margin:0 auto;padding:24px 0 48px}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header,footer{border-bottom:1px solid #b4c2bd;padding:0 0 16px}.eyebrow,header,.tick{font:600 12px/1.5 ui-monospace,Consolas,monospace;text-transform:uppercase;letter-spacing:.09em}header span:last-child{color:#9f391d}h1,h2,h3,p{margin:0}h1{font:normal clamp(40px,6vw,78px)/1.02 Georgia,serif;letter-spacing:-.045em;margin:28px 0 16px}h2{font:normal clamp(23px,2.6vw,34px)/1.14 Georgia,serif;letter-spacing:-.018em;margin:10px 0 12px}h3{font-size:16px}p{max-width:76ch}main>p{font-size:18px}.panel{margin-top:22px;padding:clamp(14px,2.3vw,28px);background:#fffef9;border:1px solid #c4cec8;border-radius:14px}.grid{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(20px,3vw,46px);align-items:center}.dark{color:#fffdf4;background:#102e34;border:0}.dark p{color:#dae6e3}.dark .eyebrow,.green{color:#7ae5d5}.sky{color:#c9dcef}.eyebrow{color:#98401f}button{cursor:pointer;color:inherit;background:transparent;border:1px solid #698488;border-radius:8px;font:600 14px/1.5 system-ui;padding:9px 15px}button[aria-pressed=true]{color:#102e34;background:#85e0ce;border-color:#85e0ce}button:hover{border-color:#ffd087}input[type=range]{margin:15px 0 4px;width:100%;cursor:pointer;accent-color:#0c8272}.dark input{accent-color:#85e0ce}label{display:block;font-size:15px;font-weight:600}output,.num{font:600 18px/1.3 ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums}svg{display:block;width:100%;height:auto;overflow:visible}.chart{margin:10px 0}#lineChart{margin-bottom:14px}.tick{font-size:11px;letter-spacing:.02em}#steps{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 24px}#result{font-size:22px;color:#ffca87;margin-top:17px}#reading{margin:12px 0 4px;font-size:15px;min-height:72px}.note{font-size:14px;margin-top:15px;padding-top:14px;border-top:1px solid #c4cec8}.dark .note{border-color:#35555b}.data{margin:18px 0 0;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}.data span{display:block}.num{font-size:22px;color:#a33f1d}.fine{font-size:13px}.demo{background:#f5f3ec;padding:12px 10px;border-radius:12px}.numbers{margin:22px 0 8px}.pin{color:#08554b;font-weight:600}.guide{margin:14px 0}.guide strong{font-size:18px}a{color:#115b58;text-underline-offset:4px}footer{border:0;margin:24px 0;font-size:14px}sup{font-size:.7em}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.panel{padding:18px}header{font-size:10px}h1{font-size:46px}.tick{font-size:10px}#reading{min-height:0}main>p{font-size:16px}.num{font-size:18px}button{padding:8px 12px}}
+</style></head><body><main>
+<header><span>Bounded Observer &nbsp; / &nbsp; R65</span><span>Model experiment</span></header>
+<h1>Where the record goes</h1>
+<p>A memory can disturb the waves around it. If the waves reveal which way the apparatus moved, they can erase the interference the memory needs to tell three laws apart.</p>
+<section class="panel dark">
+<div class="grid"><div>
+<div class="eyebrow">01 &nbsp; / &nbsp; Read the memory alone</div>
+<h2>How fast must the apparatus grow?</h2>
+<p>Halve the launch strength repeatedly. Choose how much initial volume to buy at each halving.</p>
+<div id="steps" aria-label="Volume multiplier per step"><button data-power="7">128×</button><button data-power="8">256×</button><button data-power="9">512×</button><button data-power="log">256× + extra</button></div>
+<div class="row"><label for="n">Number of halvings</label><output id="nVal"></output></div>
+<input type="range" id="n" min="0" max="16" step="1" value="6">
+<div class="row tick"><span>Original</span><span>1 / 65,536 strength</span></div>
+<div aria-live="polite"><h3 id="result"></h3><p id="reading"></p></div>
+</div>
+<div><div class="row"><span class="green tick">Volume × strength⁸</span><output id="factor"></output></div><div id="lineChart" class="chart"></div>
+<div class="row tick"><span>Start</span><span>Halvings →</span><span>16</span></div>
+<p class="note">Each horizontal step halves the strength. The vertical scale counts powers of two relative to the start. The ratio must grow without bound for error to approach zero. This graph gives no finite success percentage.</p></div></div>
+</section>
+<section class="panel"><div class="grid">
+<div>
+<div class="eyebrow">02 &nbsp; / &nbsp; Inspect one wave</div>
+<h2>Different paths can look almost identical</h2>
+<p>Compare a constant coefficient with a changing one. The excursion stays at 25% while the fluctuations get faster. Watch what reaches a wave at fixed frequency.</p>
+<div class="numbers row"><label for="cycles">Oscillations in the same interval</label><output id="cycleVal"></output></div>
+<input id="cycles" type="range" min="0" max="6" step="1" value="3">
+<div class="row tick"><span>1</span><span>64</span></div>
+<div class="numbers row"><label for="wave">Wave number k</label><output id="kVal"></output></div>
+<input id="wave" type="range" min="1" max="16" step="1" value="8">
+<div class="row tick"><span>0.25</span><span>4</span></div>
+<div class="data"><div><span class="tick">Final covariance gap</span><output class="num" id="gap"></output></div><div><span class="tick">One-wave overlap</span><output class="num" id="over"></output></div></div>
+</div><div class="demo"><div id="curve"></div><div class="row tick"><span>Start</span><span>Wave coefficient b</span><span>End</span></div>
+<div id="gauss"></div><div class="fine">The dashed circle is the reference covariance. The amber ellipse shows the change in its axis lengths magnified 3×. Equal phase-space scales. The numbers use the actual wave.</div></div>
+</div>
+<p class="note">This separate calculation evolves a vacuum oscillator with b = 1 + 0.25 sin(2πNt) for one unit of time. The gap is the largest absolute eigenvalue of the change in covariance. An entire continuous frequency interval with exact data determines the directional history in this ideal model. A single wave cannot do that.</p>
+</section>
+<p class="guide"><strong>What changes when the waves are accessible?</strong> Under exact cyclic symmetry one extra three-outcome measurement can restore the answer. It can require access across the whole apparatus.</p>
+<footer><a href="../README.md">Guide</a><a href="../Coupled/Threshold.md">Size theorem</a><a href="../History/README.md">Wave derivation</a><a href="../Charge/README.md">Symmetry read</a><button id="reset">Reset</button></footer>
+</main><script>
+const $=id=>document.getElementById(id);
+const bars=Array.from(document.querySelectorAll("button[data-power]"));
+let power='8';
+const points=(count,fn)=>Array.from({length:count+1},(_,i)=>fn(i)).join(' ');
+function size(n,power){return power==='log'?Math.log2(n+1):n*(Number(power)-8)}
+function chart(){
+ const n=+$('n').value,p=size(n,power);
+ $('nVal').textContent=n;
+ $('factor').textContent=(p<0?'1 / '+(2**(-p)).toLocaleString('en-US'):(Math.round(2**p)).toLocaleString('en-US'))+' ×';
+ bars.forEach(b=>b.setAttribute('aria-pressed',String(power===b.dataset.power)));
+ const x=i=>48+26*i,y=v=>147-8*v;
+ let h='<svg viewBox="0 0 480 292" role="img" aria-label="Logarithmic growth of volume times strength to the eighth power">';
+ for(const m of [16,8,0,-8,-16]){
+ h+='<path stroke="'+(m===0?'#ffc282':'#38555a')+'" d="M48 '+y(m)+'H464"/><text fill="#c9dce1" font-size="15" text-anchor="end" x="36" y="'+(y(m)+5)+'">'+(m>0?'+':'')+m+'</text>'}
+ h+='<polyline fill="none" stroke="#7ae5d5" stroke-width="3" points="'+points(16,i=>x(i)+','+y(size(i,power)))+'"/>';
+ for(let i=0;i<=16;i++)h+='<circle r="'+(i===n?7:3)+'" fill="'+(i===n?'#ffca87':'#7ae5d5')+'" cx="'+x(i)+'" cy="'+y(size(i,power))+'"/>';
+ $('lineChart').innerHTML=h+'</svg>';
+ const facts={'7':['The ratio shrinks','Volume grows 128× per step, but the ratio halves. This family cannot reach vanishing error.'],'8':['Exactly on the boundary','A 256× increase holds the ratio constant. Even a very large fixed starting volume cannot make the limiting error vanish.'],'9':['The ratio doubles','At 512× per halving the ratio doubles each step. The coupled model has a calibrated weak drive whose error tends to zero.'],'log':['Slower growth also works','After n steps the volume multiplier from the start is 256ⁿ × (n + 1). Even that slowly growing extra factor is enough in this model.']};
+ [$('result').textContent,$('reading').textContent]=facts[power];
+}
+function transfer(n,k,scale=1){
+ const N=Math.max(512,48*n)*scale,h=1/N;
+ let a=1,b=0,c=0,d=1;
+ function dot(t,s){const v=1+.25*Math.sin(2*Math.PI*n*t);return [k*s[2],k*s[3],-k*v*s[0],-k*v*s[1]]}
+ for(let i=0;i<N;i++){
+ const t=i*h,o=[a,b,c,d],step=(v,x)=>o.map((s,j)=>s+x*h*v[j]);
+ const u=dot(t,o),v=dot(t+h/2,step(u,.5)),w=dot(t+h/2,step(v,.5)),g=dot(t+h,step(w,1));
+ [a,b,c,d]=o.map((s,j)=>s+h*(u[j]+2*v[j]+2*w[j]+g[j])/6)
+ }
+ const X=a*a+b*b,Y=a*c+b*d,Z=c*c+d*d;
+ const l=(X+Z+Math.hypot(X-Z,2*Y))/2;
+ return {a,b,c,d,l,angle:Math.atan2(2*Y,X-Z)/2,gap:(l-1)/2,over:(1+((a-d)**2+(b+c)**2)/4)**(-.25)}
+}
+function oscillate(){
+ const n=2**(+$('cycles').value),k=+$('wave').value/4;
+ $('cycleVal').textContent=n;$('kVal').textContent=k.toFixed(2);
+ const {l,angle,gap,over}=transfer(n,k);
+ $('gap').textContent=gap.toFixed(6);$('over').textContent=over.toFixed(8);
+ $('curve').innerHTML='<svg viewBox="0 0 480 105" role="img" aria-label="Constant and fluctuating histories"><path d="M0 52H480" stroke="#146759" stroke-dasharray="6 4"/><polyline fill="none" stroke="#bc5525" stroke-width="2" points="'+points(1920,i=>i/4+','+(52-42*Math.sin(2*Math.PI*n*i/1920)).toFixed(2))+'"/></svg>';
+ $('gauss').innerHTML='<svg viewBox="0 0 480 264" role="img" aria-label="Final covariance contours"><path stroke="#c4ccc4" d="M0 132H480 M240 0V264"/><circle fill="none" stroke="#146759" stroke-width="2.5" stroke-dasharray="6 4" cx="240" cy="132" r="72"/><ellipse transform="translate(240,132) rotate('+(-angle*180/Math.PI)+')" rx="'+72*(1+3*(Math.sqrt(l)-1))+'" ry="'+72*(1+3*(1/Math.sqrt(l)-1))+'" stroke="#bc5525" fill="#f1965226" stroke-width="3"/><text y="120" x="454" font-family="Georgia" font-size="18">Q</text><text y="20" x="250" font-family="Georgia" font-size="18">P</text></svg>'
+}
+bars.forEach(b=>b.onclick=()=>{power=b.dataset.power;chart()});
+$('n').oninput=chart;$('cycles').oninput=oscillate;$('wave').oninput=oscillate;
+function reset(){power='8';$('n').value=6;$('cycles').value=3;$('wave').value=8;chart();oscillate()}
+$('reset').onclick=reset;reset();
+</script></body></html>

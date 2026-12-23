@@ -8,7 +8,7 @@
     python proofs/build_index.py --find 'clock'
 """
 import argparse
-from collections import defaultdict
+from collections import Counter, defaultdict
 import hashlib
 import html
 import json
@@ -30,6 +30,7 @@ PIN = "leanprover/lean4:v4.37.0-rc2"
 RECORDS = "papers/records-2026-12-20"
 BOUNDARY = "papers/inside-2026-12-20/18-boundary"
 CURRENT = "papers/records-2026-12-22/collection"
+MEASURE = "papers/measure-2026-12-24"
 LIBS = [
     ("formal", "Composition and rescue windows", "formal", "lean",
      "The BoundedObserver library and RescueWindow share a build. The workflow audits axioms and replays both modules."),
@@ -73,6 +74,8 @@ LIBS = [
      "Follow-ups to paper 18. GapControl has nine results on the two-site operation. Balance has fourteen on a finite path, entropy comparisons and derivatives. The covariance sign, the identification of the minimum entropy and the physical interpretation rely on written arguments. Pressure and Locality give six results on the independent pressure and the response law that would recover agreement. Fronts adds five results on conserved measurements in uniform regions and three on timing with a matched reference. The finite gas, geometric reconstruction and error bounds have separate written and computational checks. Resolution adds sixteen statements about grouped streams and selected inequalities in the single-copy memory test. The general sampling theorem, channel arguments and scale-consistency proofs are written mathematics. Registers checks five statements on the algebra after the spatial face tests, including the conditional implication for the two rulers. The construction of the probes and their physical interpretation are separate. Rooms adds eight results on positive mixtures, shared readings, the scalar map and interval inversion. The spatial, quantum, clock and wave arguments have separate notes and exact checks. Signature adds sixteen results on the mode invariant, growth, signs, angular bounds, three-order stability and identifiability. Pulse adds ten results on finite duration and the plane response. Relay checks eleven results for the propagation and route comparisons. BitRecord adds five for exact terminal scores and random outcomes. Walk adds six on the finite register dynamics. Passive adds fourteen on spectral bounds, trace response and variance. QuietSpace adds twelve on local coordinates and compressed commutators. TwoMeters adds fourteen on phase, correlation and external records. Duration adds twelve on energy moments, time and the onset of entanglement. Motion adds fourteen on finite records, recoil and numerical margins. LightCone adds twenty-six on null stress contractions, the solar comparison, recoil and polynomial bounds. ReturnTest adds fifteen on spectral support, midpoint occupation and finite probability thresholds. LocalSignal adds twenty-two on reading delays, pressure, signal speed and receiver margins. MetricBody adds twenty-four on material pressure, stability and a shell reading. TwoDelays adds eight on the sharp later response. ClosedRead adds seventeen on null fronts, sealed receivers and energy references. Diamond adds twenty-five on path generation, curvature, exchange and the radial comparison. RouteLaw adds eighteen on forward exchange, charge and the split. LawPaths adds twenty-four on the original law, phase read and matched comparison. Balances adds sixteen on conservation, the shell argument and the product rule. FieldLaw adds fifteen on reciprocity, the source rank, the wave test and the Hessian argument. SkyRecord adds fifteen on the pause, secants and wave samples. AreaCorrection adds twenty on phases and matrix ranks. TripleFlight adds twelve on the rest test, its finite obstruction and its precision. WaveSources adds seven algebraic checks of the wave construction. RoomRead adds seventeen checks on the material calibration, energy, receiver errors, conditional sign and kernel bounds. Question adds nine results on continuous scores, phase response and order gaps. SelfMap adds fourteen statements on an orientation ambiguity, scheduling, role comparisons and sending a mark. Copies adds twenty-one algebraic checks for a shared phase reference, a field record and quantum clock transmission. SlowClock adds thirty-six checks for the crossing cost, reading and finite trace law. The full limiting arguments are on paper. All thirty-eight files are separate from the 951-entry supplement index."),
     ("boundary", "The Cost of a Boundary", BOUNDARY, "",
      "The two unpacked Lean files for paper 18 are searchable here. Their 31 declarations also occur in the separate 951-entry supplement. The other 920 entries are inside the downloads. The site verifies saved reports and source digests. Fresh compilation is separate."),
+    ("measure", "What can a clock measure from inside?", MEASURE, "",
+     "R41–R77. Local Lean statements on information, clocks, geometry and measuring a hidden interaction. Repeated source files retain their earlier entries. The index matches each new declaration to its saved compiler report. The studies distinguish formal implications, written arguments, calculations and proposed experiments."),
 ]
 LIBRARIES = [dict(id=i,title=t,root=d,workflow=f".github/workflows/{w}.yml" if w else "",scope=s)
              for i,t,d,w,s in LIBS]
@@ -241,21 +244,62 @@ def scan(path, lib):
     return source,results,reports
 
 
+def measure_log(path):
+    """Prefer a file-specific report when a chapter has several Lean sources."""
+    src = Path(path)
+    for log in (src.with_name(src.stem+"-log.txt"), src.with_suffix(".log"), src.with_name("Lean-log.txt")):
+        if (ROOT/log).is_file():
+            return log.as_posix()
+    raise ValueError("Missing local compiler report for "+path)
+
+
+def check_measure(path, rows, printed):
+    # A few chapters request the reports in a different order from the proofs.
+    # The names must agree one-to-one, with the log in #print order.
+    names = [row["name"] for row in rows]
+    need(names and len(set(names))==len(names) and sorted(printed)==sorted(names),
+         "Axiom print list differs: "+path)
+    log = measure_log(path)
+    lines = (ROOT/log).read_text(encoding="utf-8-sig").strip().splitlines()
+    if lines and lines[0].startswith("Lean (version "):
+        need(lines[0].startswith("Lean (version "+PIN.split(":v")[1]+",") and
+             len(lines)>1 and lines[1] in ("lean -DwarningAsError=true "+Path(path).name,
+                                            "lean -j4 -DwarningAsError=true "+Path(path).name),
+             "Unexpected compiler header: "+log)
+        lines = lines[2:]
+    need(len(lines)==len(printed), "Axiom report count differs: "+log)
+    for name,line in zip(printed,lines):
+        if line=="'"+name+"' does not depend on any axioms":
+            continue
+        report = re.fullmatch(r"'([^']+)' depends on axioms: \[([^\]]+)\]",line)
+        need(report and report[1]==name and
+             set(report[2].split(", ")) <= {"propext","Classical.choice","Quot.sound"},
+             "Unexpected axiom report for "+name+" in "+log)
+
+
 def build():
     sources, results, reports = [], [], defaultdict(list)
     discovered = sorted(files())
-    # Standalone kits bundle earlier dependencies. Compare exact bytes, keeping the
+    # Match the LF-normalized hashes stored in the directory. Preserve the
     # pre-existing public links first and then the earliest study in reading order.
     renewal = "papers/renewal-2026-12-23/"
-    editions = (renewal, "papers/motion-2026-12-23/")
+    editions = (renewal, "papers/motion-2026-12-23/", MEASURE+"/")
     paths = [p for p in discovered if not p.startswith(editions)]
-    prior = {hashlib.sha256((ROOT/p).read_bytes()).digest():p for p in paths}
+    def normalized(p):
+        return (ROOT/p).read_text(encoding="utf-8").encode("utf-8")
+    prior = {hashlib.sha256(normalized(p)).digest():p for p in paths}
     for prefix in editions:
         order = {r["folder"]:i for i,r in enumerate(json.loads((ROOT/prefix/"order.json").read_text(encoding="utf8")))}
         for p in sorted((p for p in discovered if p.startswith(prefix)), key=lambda p:order[p[len(prefix):].split("/")[0]]):
-            digest = hashlib.sha256((ROOT/p).read_bytes()).digest()
+            digest = hashlib.sha256(normalized(p)).digest()
             if digest in prior:
-                need((ROOT/p).read_bytes() == (ROOT/prior[digest]).read_bytes(), "Reused source differs: "+p)
+                need(normalized(p) == normalized(prior[digest]), "Reused source differs: "+p)
+                if prefix==MEASURE+"/" and not prior[digest].startswith("formal/"):
+                    # R56 and R57 include copies with their own transcripts.
+                    # The original BoundedObserver sources are audited in formal/.
+                    lib = next(l for l in LIBRARIES if l["id"]=="measure")
+                    _,rows,printed = scan(p,lib)
+                    check_measure(p,rows,printed)
             else:
                 paths.append(p)
                 prior[digest] = p
@@ -269,6 +313,11 @@ def build():
         for path in paths:
             if path.startswith(lib["root"]+"/"):
                 f,rows,printed = scan(path,lib)
+                if ident == "measure":
+                    check_measure(path,rows,printed)
+                    study = Path(path).parent/"README.md"
+                    if (ROOT/study).is_file() and f["title"]==f["module"]:
+                        f["title"] = clean((ROOT/study).read_text(encoding="utf-8-sig").splitlines()[0])
                 if ident in {"witness", "window", "labprotocol", "pace", "store", "timers", "contact", "phase", "internalclock"}:
                     log=(ROOT/path).with_name(Path(path).stem+"-log.txt")
                     names=[r["name"] for r in rows if r["kind"]=="theorem"]
@@ -308,6 +357,13 @@ def build():
                 sources.append(f)
                 results.extend(rows)
                 reports[ident].extend(printed)
+    # Separate workspaces may reuse a Lean namespace. Preserve old ledger names,
+    # and qualify only genuine collisions, after source deduplication and audits.
+    spellings = Counter(r["name"] for r in results)
+    for row in results:
+        if row["library"]=="measure" and spellings[row["name"]]>1:
+            row["lean_name"] = row["name"]
+            row["name"] += " ("+row["module"]+")"
     lookup = {r["name"]:r for r in results}
     need(len(lookup)==len(results),"Duplicate declaration names require source disambiguation.")
     for ident, expected in STANDALONE.items():
@@ -354,11 +410,13 @@ def landing(d):
     rows, names = d["theorems"], {t["name"]:t for t in d["theorems"]}
     private = sum(t["private"] for t in rows)
     covered = sum(bool(t["claims"]) for t in rows)
+    measure = sum(t["library"]=="measure" for t in rows)
     lines = ["# Lean proof directory","",
         f"**{len(d['files'])} source files · {len(rows)-private:,} public theorems and lemmas · {private} private helpers**","",
         "Find a precise statement, see which programme claims cite it, and identify the workflow that checks it. "
         "Every declaration link opens its first line. Read the premises in the source before using the result.","",
-        "[R37–R40 · Shared motion](../papers/motion-2026-12-23/README.md) · [89 new statements](motion.md) · [R23–R36 · What must a reader give back?](../papers/renewal-2026-12-23/README.md) · [New proof directory](renewal.md) · "
+        f"[R41–R77 · Measurement from inside](../{MEASURE}/README.md) · [{measure:,} new statements](measure.md) · "
+        "[R37–R40 · Shared motion](../papers/motion-2026-12-23/README.md) · [89 statements](motion.md) · [R23–R36 · What must a reader give back?](../papers/renewal-2026-12-23/README.md) · [Proof directory](renewal.md) · "
         "[R16–R22 · Memory, clocks and contact](../papers/memory-2026-12-23/README.md) · [22 December supplement · Lean sources](../papers/records-2026-12-22/PROOFS.md) · [Search the supplement](https://thantiklermcirony.github.io/bounded-observer/records.html#find) · "
         "[Verification receipts](receipts.md) · [Claims and their theorems](claims.md) · [Machine-readable directory](index.json) · "
         "[Separate guide to 951 boundary and memory declarations](../papers/inside-2026-12-20/PROOFS.md) · [Supplementary model statements](../papers/records-2026-12-20/PROOFS.md) · [Link echo model](echo/README.md) · [IDA models](ida/README.md) · [Corrections](../papers/from-inside-2026-12-17/CORRECTIONS.md)","",
@@ -374,6 +432,8 @@ def landing(d):
         ("What is equivalent to the gravity equation here?", "InsideKernel.FromTheLaw.gravity_in_a_lawful_web"),
         ("Can the gravity agreement also fail within the law?", "InsideKernel.FromTheLaw.the_law_does_not_decide"),
         ("Which extra premise lets us count links?", "InsideKernel.FromTheLaw.counting_links"),
+        ("When does a detected signal fix the gain in the boundary model?", "Boundary.uniqueGain"),
+        ("When do the two controls distinguish probe strength from gain?", "ScalePort.identified"),
         ("In the proposed model, how do record swaps change the overlap?", "LinkEcho.product_law"),
         ("When can an extra observation improve a decision?", "IDAGain.grouped_gain_pos_iff"),
         ("What does the two-rate model predict about the effect of an action?", "ReturnModel.elimination"),
@@ -400,6 +460,8 @@ def landing(d):
             job = "[Local replay](../papers/memory-2026-12-23/Inside-Phase/README.md)"
         if ident == "motion":
             job = "[Local replay](../papers/motion-2026-12-23/README.md#what-has-been-checked)"
+        if ident == "measure":
+            job = f"[Reports and reproduction](../{MEASURE}/CHECKS.md)"
         if ident == "renewal":
             job = "[Local replay](../papers/renewal-2026-12-23/README.md#what-has-been-checked)"
         if ident == "internalclock":
@@ -470,6 +532,12 @@ def page(d,lib):
         top.extend(["[Derivation and replay](../papers/memory-2026-12-23/Inside-Phase/README.md) · [Results](../papers/memory-2026-12-23/Inside-Phase/phase.txt)",""])
     if lib["id"]=="motion":
         top.extend(["[Four studies and reproduction](../papers/motion-2026-12-23/README.md) · [What Lean checks](../papers/motion-2026-12-23/Inside-SharedMotion/Checks.md) · [Interactive comparisons](https://thantiklermcirony.github.io/bounded-observer/records.html#motion)",""])
+    if lib["id"]=="measure":
+        top.extend([f"[Reading order](../{MEASURE}/README.md) · [Checks and limits](../{MEASURE}/CHECKS.md) · [R77 overview](../{MEASURE}/R77/README.md)", "",
+                    f"**{len(files)} new sources · {sum(f['theorems'] for f in files):,} declarations**", "",
+                    "The R numbers identify studies in reading order. R44 and R45 have no Lean files. "
+                    "Module headings include the source folder to distinguish independent builds. "
+                    "Each report records the axioms used when the study was compiled. Rebuilding this directory checks the reports against the source print lists without rerunning Lean.", ""])
     if lib["id"]=="renewal":
         top.extend(["[14 studies and reproduction](../papers/renewal-2026-12-23/README.md) · [Scope of the meter result](../papers/renewal-2026-12-23/Inside-Meter/Checks.md) · [Interactive comparisons](https://thantiklermcirony.github.io/bounded-observer/records.html#renewal)",""])
     if lib["id"]=="internalclock":
@@ -498,7 +566,13 @@ def page(d,lib):
     for f in files:
         path,module = f["path"],f["module"]
         top.append(f"| [{module}](#{anchor(module)}) | {esc(f['title'])} | {f['theorems']} |")
-        body += ["","## "+module,"",f"[Open `{path}`](../{path}) · {f['lines']:,} lines",""]
+        links = f"[Open `{path}`](../{path}) · {f['lines']:,} lines"
+        if lib["id"]=="measure":
+            chapter = Path(path).parent/"README.md"
+            if not (ROOT/chapter).is_file():
+                chapter = Path(MEASURE)/module.split(".")[0]/"README.md"
+            links += f" · [Study](../{chapter.as_posix()}) · [Compiler report](../{measure_log(path)})"
+        body += ["","## "+module,"",links,""]
         if not items[path]:
             body.append("This source has no named theorem or lemma declarations.")
             continue

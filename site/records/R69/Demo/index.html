@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The last write · Bounded Observer</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f5ef;color:#172f42;font:16px/1.53 system-ui,sans-serif}
+main{width:min(1120px,92%);margin:auto;padding:1.25rem 0 2.25rem}
+header,footer,.line,.group{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:10px}
+header,footer{font-size:.85rem;border-bottom:1px solid #b8c7ce;padding:.65rem 0 1rem}
+.tag,header strong{letter-spacing:.12em;font-size:.75rem;font-weight:750;text-transform:uppercase}
+header strong:before{display:inline-block;content:"";width:.7rem;height:.7rem;background:#ba4e2e;border-radius:100%;margin-right:.6rem}
+h1,h2,h3,p{margin:0}h1,h2,h3,.serif{font:normal clamp(3.2rem,7vw,5.4rem)/1.04 Georgia,serif;letter-spacing:-.04em}
+h1{margin:1.2rem 0 .65rem}h2{font-size:clamp(1.9rem,4vw,2.6rem);margin:.55rem 0 .75rem}
+h3,.serif{font-size:1.8rem}
+.intro{max-width:790px;font-size:1.15rem;color:#395164}
+.part{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);margin:1.6rem 0;border-radius:18px;overflow:hidden}
+.scene,.panel{padding:clamp(1rem,2.4vw,1.8rem)}.scene{background:#102f42;color:#fcfaf2}
+.panel{background:#dfeae8}
+.scene .tag,.mint{color:#8fdfcb}
+svg{width:100%;display:block;font-family:system-ui,sans-serif}
+.group{justify-content:flex-start;gap:.5rem;margin:.7rem 0 1rem}
+button{font:600 .93rem system-ui,sans-serif;color:inherit;background:transparent;border:1px solid #73949a;border-radius:8px;padding:.58rem .98rem;cursor:pointer}
+button[aria-pressed="true"]{background:#16384b;border-color:#16384b;color:#fff}
+button:hover{box-shadow:0 0 0 2px #73949a}button:focus-visible,input:focus-visible{outline:3px solid #d37d39;outline-offset:3px}
+#answer{font:normal 2.25rem Georgia,serif;margin:.3rem 0}
+#chance{color:#126049;font-weight:700}
+hr{border:0;border-top:1px solid #abc4c2;margin:1.2rem 0}
+.small{color:#38515d;font-size:.92rem;margin:.55rem 0}
+.scene p{color:#d0e5e9}
+.second{border-top:1px solid #b8c7ce;padding:1.4rem 0;margin-top:1.6rem}
+.numbers{display:grid;grid-template-columns:repeat(5,1fr);gap:.6rem;margin:1.3rem 0}
+.numbers button{font-size:.83rem;padding:.65rem .3rem;display:grid;gap:.3rem;justify-items:center}
+.numbers b{font:normal 2.65rem Georgia,serif;line-height:1.15}
+.numbers button[aria-pressed=true]{background:#176253;border-color:#176253}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+#explain{font-size:1.12rem}.well{padding:1.1rem 1.4rem;background:#eee5d7;border-radius:12px}
+#time{font-weight:700;color:#9b4223}
+footer{border:0;border-top:1px solid #b8c7ce;padding-top:1rem}a{color:inherit;text-underline-offset:4px}
+@media(max-width:770px){.part,.row{grid-template-columns:1fr}.numbers{gap:.25rem}.numbers b{font-size:1.85rem}.numbers button{font-size:.75rem;padding:.5rem .15rem}header{gap:.4rem}.intro{font-size:1.04rem}.scene p{font-size:.94rem}#track{margin:.9rem 0}}
+</style><meta name="description" content="In two expanding models the encounter record settles after a finite wait. A slowly turning pointer can destroy the guarantee without changing the meeting count.">
+<!-- discovery:start -->
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/records/R69/Demo/">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/records/R69/Demo/">
+<meta property="og:title" content="The last write · Bounded Observer">
+<meta property="og:description" content="In two expanding models the encounter record settles after a finite wait. A slowly turning pointer can destroy the guarantee without changing the meeting count.">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The last write · Bounded Observer">
+<meta name="twitter:description" content="In two expanding models the encounter record settles after a finite wait. A slowly turning pointer can destroy the guarantee without changing the meeting count.">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta name="twitter:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/records/R69/Demo/",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/records/R69/Demo/",
+ "name": "The last write · Bounded Observer",
+ "description": "In two expanding models the encounter record settles after a finite wait. A slowly turning pointer can destroy the guarantee without changing the meeting count.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ },
+ "dateModified": "2026-12-24"
+}
+</script>
+<!-- discovery:end -->
+</head>
+<body><div style="font:500 14px/1.5 system-ui;padding:9px 4%;background:#123f38;color:white"><a style="color:white;text-decoration:underline" href="../../../records.html#R69">← R69 · All studies</a> &nbsp; / &nbsp; <a style="color:white;text-decoration:underline" href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/measure-2026-12-24/R69/Demo/index.html">Source</a></div><main>
+<header><strong>Bounded Observer</strong><span>R69 &nbsp; / &nbsp; An expanding universe with memory</span></header>
+<h1>The last write</h1>
+<p class="intro">Two clocks set off together in a space that wraps around. Each time they pass, they can change a memory. If expansion prevents the next meeting, what survives?</p>
+<div class="part">
+<section class="scene">
+<div class="line"><span class="tag">01 &nbsp; One bit · two possible futures</span><span>Relative travel</span></div>
+<svg id="track" viewBox="0 0 570 298" role="img" aria-label="Combined travel on a circle and the same travel unrolled along a line">
+<circle cx="133" cy="112" r="85" stroke="#35536a" stroke-width="13" fill="none"/>
+<circle cx="133" cy="112" r="67" stroke="#35536a" stroke-width="9" fill="none"/>
+<g transform="rotate(-90 133 112)" fill="none">
+<circle id="first" cx="133" cy="112" r="85" stroke="#87e3ca" stroke-width="9"/>
+<circle id="next" cx="133" cy="112" r="67" stroke="#ffb582" stroke-width="7"/>
+</g>
+<path d="M133 9v47" stroke="#fff3db" stroke-width="2"/>
+<circle id="dot" r="6.5" fill="#fff3db" stroke="#102f42" stroke-width="2"/>
+<g fill="#fcfaf2"><text id="digit" x="133" y="123" text-anchor="middle" font-family="Georgia" font-size="46">1</text>
+<text x="133" y="146" font-size="14" text-anchor="middle">memory</text>
+<text x="264" y="70" font-size="16" fill="#a3d5d7">TOTAL FUTURE TRAVEL</text>
+<text x="261" y="121" font-size="42" font-family="Georgia" id="distance"></text>
+<text x="264" y="158" font-size="19" id="outcome"></text>
+<path d="M29 241H541" stroke="#3c5c71" stroke-width="10"/>
+<path id="leg1" stroke="#87e3ca" stroke-width="7"/><path id="leg2" stroke="#ffb582" stroke-width="7"/>
+<path d="M29 228v26 M285 228v26 M541 228v26" stroke="#fff3db" stroke-width="2"/>
+<circle id="last" cy="241" r="6" fill="#fff3db"/>
+<g font-size="16"><text x="29" y="279">Launch</text><text x="285" y="279" text-anchor="middle">First return</text><text x="541" y="279" text-anchor="end">Second return</text></g></g>
+</svg>
+<p id="why"></p>
+</section>
+<section class="panel">
+<span class="tag">Choose the initial density</span>
+<div class="group"><button id="light" aria-pressed="true">Lower · D = 2</button><button id="heavy" aria-pressed="false">Higher · D = 8</button></div>
+<div aria-live="polite"><span class="tag">Did the clocks return?</span><div id="answer"></div><div id="chance"></div></div>
+<p class="small">Model bound for one read at any time from 64 launch light-crossing times onward. The circular paths show combined travel, rounded to three decimals.</p>
+<hr><label><input id="rotate" type="checkbox"> Let the pointer rotate on its own</label>
+<p id="stable" class="small"></p>
+</section>
+</div>
+<section class="second">
+<div class="tag">02 &nbsp; A different launch · three memory states</div>
+<h2>When does the counter mislead us?</h2>
+<p>Choose the number of returns. The large digits show what the observer can read from the counter alone. This experiment gives the clocks time for several meetings.</p>
+<div class="numbers" id="choices">
+<button id="n0" aria-pressed="false">Launch<b>0</b></button>
+<button id="n1" aria-pressed="false">Visit 1<b>1</b></button>
+<button id="n2" aria-pressed="false">Visit 2<b>2</b></button>
+<button id="n3" aria-pressed="false">Visit 3<b>2</b></button>
+<button id="n4" aria-pressed="true">Visit 4<b>1</b></button>
+</div>
+<div class="row" aria-live="polite">
+<div><h3 id="label"></h3><p class="small" id="score"></p><p class="small">Each bound is for one reading in the specified time window. High reliability can accompany a misleading count.</p></div>
+<div class="well"><div id="time"></div><p id="explain"></p></div>
+</div>
+</section>
+<footer><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/measure-2026-12-24/R69/README.md">Research guide</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/measure-2026-12-24/R69/Keep/README.md">The limit at late times</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/measure-2026-12-24/R69/Counter/README.md">How counting reverses</a><span>Model calculations · no observed data</span></footer>
+</main>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+let dense=false;
+function draw(){
+ const winding=dense?.737:1.474,rot=el("rotate").checked;
+ const first=Math.min(1,winding),next=Math.max(0,winding-1),r=dense?85:67;
+ const a=2*Math.PI*winding;
+ el("light").setAttribute("aria-pressed",String(!dense));el("heavy").setAttribute("aria-pressed",String(dense));
+ el("first").setAttribute("stroke-dasharray",2*Math.PI*85*first+" 1000");
+ el("next").setAttribute("stroke-dasharray",2*Math.PI*67*next+" 1000");
+ el("dot").setAttribute("cx",133+r*Math.sin(a));el("dot").setAttribute("cy",112-r*Math.cos(a));
+ el("leg1").setAttribute("d","M29 241h"+256*first);
+ el("leg2").setAttribute("d","M285 241h"+256*next);el("last").setAttribute("cx",29+256*winding);
+ el("distance").textContent=winding.toFixed(3)+" turns";
+ el("outcome").textContent=dense?"No return":"One return";
+ el("digit").textContent=rot?"?":dense?"0":"1";
+ el("answer").textContent=rot?"Unstable":dense?"No":"Yes";
+ el("chance").textContent=rot?"No lasting advantage over chance":dense?"Error below one in a million":"Error below four in a million";
+ el("why").textContent=dense?"The clocks get less than three quarters of the way around. The first opportunity to write a return never arrives.":"The clocks meet once. They get less than halfway toward the next meeting, so the next write never arrives.";
+ el("stable").textContent=rot?"The paths still have the same return count. At late times a half-rotation exchanges the two outcomes. A fixed reading can no longer stay reliable.":"With no free rotation the bit stays readable as the interaction fades. Try changing the pointer while keeping the density fixed.";
+}
+const records=[0,1,2,2,1],floors=["99.990","99.932","99.869","99.669","99.234"],times=["0.01–0.85","0.94–1.72","1.86–2.58","2.79–3.44","3.71–4.00"];
+const notes=["The prepared memory starts at zero. The interaction is already active as the clocks leave.","The clock flips during the first trip. The encounter writes 1 and resets the clock.","The second encounter writes 2. All three labels have now been used.","The clock changes internally but the pointer stays at 2. The observer could mistake this for the second return.","The reversible mechanism runs backwards. The observer sees 1, just as after the first return."];
+function visit(i){
+ for(let j=0;j<5;j++)el("n"+j).setAttribute("aria-pressed",String(j===i));
+ el("label").textContent="The counter reads "+records[i];
+ el("score").textContent="Probability above "+floors[i]+"% for this reading.";
+ el("time").textContent="Scaled time "+times[i];el("explain").textContent=notes[i];
+}
+for(let i=0;i<5;i++)el("n"+i).addEventListener("click",()=>visit(i));
+el("light").addEventListener("click",()=>{dense=false;draw()});
+el("heavy").addEventListener("click",()=>{dense=true;draw()});
+el("rotate").addEventListener("change",draw);
+draw();visit(4);
+</script></body></html>

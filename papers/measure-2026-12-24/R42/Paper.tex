@@ -1,0 +1,418 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=24mm,bottom=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,xcolor,graphicx}
+\usepackage[colorlinks=true,urlcolor=sea]{hyperref}
+\definecolor{ink}{HTML}{132F43}
+\definecolor{sea}{HTML}{006C64}
+\definecolor{rust}{HTML}{AA431A}
+\definecolor{pale}{HTML}{EBF5F1}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\sffamily\bfseries\color{sea}\large #1}\par\nobreak}
+\newcommand{\hd}[2]{{\sffamily\bfseries\color{sea}\small #1}\par\vspace{2pt}{\sffamily\bfseries\fontsize{22}{25}\selectfont #2}\par\vspace{5pt}}
+\newcommand{\boxnote}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-20pt\relax}{\sffamily #1}}\endgroup\par\smallskip}
+\newcommand{\src}[1]{\par\smallskip{\sffamily\small\color{sea}#1}\par}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\pagestyle{empty}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\id}{\mathbb{1}}
+\newcommand{\blank}{\ket{B}\bra{B}}
+\newcommand{\mc}{\mathcal{C}}
+\newcommand{\unit}{\mathrm i}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\Var}{\operatorname{Var}}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\avg}[1]{\left\langle #1\right\rangle}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Gam}{\gamma}
+\newcommand{\ans}{P_{\rm ok}}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\dimn}{\operatorname{dim}}
+\newcommand{\err}{\varepsilon}
+\newcommand{\bb}{\overline}
+\newcommand{\td}{\widetilde}
+\newcommand{\one}{\mathbf 1}
+\begin{document}
+\color{ink}\raggedbottom\fontsize{12.0}{15.8}\selectfont\setlength{\emergencystretch}{2em}
+
+\hd{01 \quad R42 \quad / \quad QUANTUM DYNAMICS}{What a fresh experiment cannot tell you}
+{\large\color{sea}Daniel John Murray \quad $\cdot$ \quad 23 December 2026 \quad $\cdot$ \quad Research draft}
+
+Imagine two sealed devices. Choose any input, wait as long as you like and measure everything that comes out. Repeat on fresh devices as often as you like. The probabilities will always agree.
+
+Now keep the same device through two half runs. Flip one accessible bit between them. Ask a single yes-or-no question at the end. One device always answers yes. The other always answers no.
+
+\boxnote{Both examples have five qubits, the same energy levels with the same multiplicities, a constant generator each, pairwise interactions and the same final gate. Even an external reference entangled with the input cannot distinguish their fresh runs. Replacing the hidden memory between halves gives a fair coin in both.}
+
+\vspace{86mm}
+
+\sub{What can a bounded observer infer?}
+For a specific family of fresh observations we reconstruct all compatible generators under three different calibrations. The energy thresholds are sharp. The flip is optimal among all tests with two fixed waits. With pairwise qubit interactions, the extra bit identifies whether two conditional operations use the same hidden qubit. We give explicit failures at the limits of the reconstruction.
+
+\src{Mathematical result in finite quantum theory \quad / \quad No experimental data}
+
+\newpage
+\hd{02 \quad QUESTION AND RESULTS}{Which parts of a law can a record fix?}
+A record is limited by what the apparatus lets its observer do. In this paper the observer can prepare and measure three qubits. First we allow one uninterrupted wait on each fresh device. Then we allow one intervention during a run. We ask exactly what becomes identifiable.
+
+\sub{Three ways to certify the fresh predictions}
+The object inspected at a time is the \emph{whole channel} on the accessible system, including coherences. Throughout, the hidden memory is finite and initially independent. Its state has full rank for the inverse theorems. The generator is fixed. The width $D$ measures the range of its eigenvalues in turns per run. Set $h=\sqrt2/8$ and $k=1/2-2h$.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}lll@{}}
+\textbf{Times} & \textbf{Other information} & \textbf{Failure}\\ \hline
+$1/4$ & Known full finish, $D<5/2$ & $D=5/2$\\
+$1/4,\ 1/2$ & $D<3$ & $D=3$\\
+$1/2,\ h,\ k$ & Stationary memory, any width & Any two times\\
+\end{tabular}
+\end{center}
+
+Exact agreement with the family on page 3 at the indicated times fixes every fresh prediction. The last row assumes that the generator commutes with the initial memory density extended by the data identity. The first two rows allow that density to change. The failures refer to these general classes, with no limit on the number of sites in an interaction. They concern these sampling schedules or, in the last row, any shorter one.
+
+\sub{Two further boundaries}
+In all three cases the observed family requires $D\ge2$. At exactly two turns the pair on page 4 gives opposite answers under reuse. Independently, with the specified full finish and the interaction restriction on page 12, \emph{every} device below two turns behaves like a fixed classical choice of data dynamics under arbitrary data interventions. That restriction also leaves a gap in the possible scores of two overlapping clocks.
+
+\src{Construction 3--5 \quad / \quad Inverse proofs 6--10 \quad / \quad Optimal test 11\\Width and clocks 12--14 \quad / \quad Limits and context 15--18}
+
+\newpage
+\hd{03 \quad THE SYSTEM}{Three visible bits and a hidden memory}
+Each accessible site $X,Y,Z$ is a qubit. Label a basis state $i$ by its signs $(x_i,y_i,z_i)\in\{+1,-1\}^3$ in that order, starting at $+++$ and ending at $---$. Write $P$ for the diagonal matrix of $\sigma_i=x_i y_i z_i$. Use the convention
+\[
+ U(t)=\exp(2\pi\ii t F),\qquad F=F^\dagger,\qquad
+ D=\lambda_{\max}(F)-\lambda_{\min}(F).
+\]
+A scalar shift changes only an overall phase. In usual energy units $D$ is the energy range times the run duration divided by Planck's constant. A full finish means $U(1)=\ii P\otimes I_E$ up to one phase on the \emph{entire} space, including the hidden system $E$.
+
+\sub{Fresh observations}
+Initialize a density matrix $\omega$ on $E$ for every new trial. The output is
+$\Phi_t(\rho)=\Tr_E[U(t)(\rho\otimes\omega)U(t)^\dagger]$. Define
+\[
+ d_i=(1+x_i+y_i z_i)/4,\quad c_t=\cos(\pi t),\quad s_t=\sin(\pi t).
+\]
+The particular family studied here acts on each matrix unit $\ket i\bra j$ by multiplication by
+\[
+ g_{ij}(t)= e^{2\pi\ii t(d_i-d_j)}
+ \left(c_t^2+s_t^2\,\frac{x_i x_j+z_i z_j}{2}\right). \tag{1}
+\]
+After the known diagonal phases, this is just a random choice of three gates. Do nothing with probability $c_t^2$, or multiply by $x_i$ or $z_i$, each with probability $s_t^2/2$. This is a description of one wait. It gives no rule for reusing an unobserved memory.
+
+\boxnote{Here a fresh trial may use any external reference untouched by the device. Equality on all matrix units implies equality with that reference attached. Composing equal channels with any common preparation and measurement strategy preserves equality across independent fresh trials.}
+
+\newpage
+\hd{04 \quad TWO REALIZATIONS}{Two devices with identical fresh results}
+Let $S,T$ be Hermitian involutions on $E$, so $S^2=T^2=I$. Write $\avg{B}=\Tr(\omega B)$ and require $\avg{S}=\avg{T}=\avg{ST}=0$. Define a generator diagonal in the data words, with blocks
+\[
+ L_i=\tfrac12\big[(x_i+z_i)S+(x_i-z_i)T\big],\qquad
+ F_i=d_i I+\tfrac12 L_i. \tag{2}
+\]
+$L_i$ is one of $S,T,-T,-S$ as $(x_i,z_i)$ runs through $++,+-,-+,--$. The propagator block is $e^{2\pi\ii t d_i}(c_t I+\ii s_t L_i)$. Taking the trace of the product with the adjoint block for $j$ gives (1). At one run the second factor is $-I$ and $-e^{2\pi\ii d_i}=\ii\sigma_i$.
+
+\sub{Two hidden qubits, initially $I_4/4$}
+Use $\mathsf Z_a,\mathsf X_a$ for Pauli matrices on hidden qubit $a$. Choose
+\[
+ \begin{array}{c|cc}
+ &S&T\\ \hline
+ {\rm C}\quad\text{separate}&\mathsf Z_4&\mathsf Z_5\\
+ {\rm Q}\quad\text{shared}&\mathsf Z_4&\mathsf X_4
+ \end{array}
+\]
+The fifth site of Q is idle. In either expansion, every interaction touches at most two qubits. The sign product $yz$ acts only on the data. Each hidden operator multiplies a single sign at a time. The named operations $S,T$ are conditional operations. Both visible sign fields may couple to both hidden sites in C.
+
+\sub{What else agrees?}
+Each $L_i$ has two eigenvalues of each sign. Thus both full spectra are
+\[
+\begin{array}{c|rrrrr}
+\text{level}&-3/4&-1/4&1/4&3/4&5/4\\
+\text{multiplicity}&4&8&8&8&4 .
+\end{array}
+\]
+Spectroscopy of these levels alone cannot choose between C and Q.
+
+\newpage
+\hd{05 \quad THE EXTRA OPERATION}{Leave the memory in place}
+Let $u=+++$ and $v=++-$. Write $\ket{\pm}=(\ket u\pm\ket v)/\sqrt{2}$. Prepare $\ket+$, wait $t$, exchange $u$ and $v$, wait $t$ again and test for $\ket-$. In the examples the exchange is just a flip of the last qubit. The two branches encounter the same two conditional operations in reverse order.
+
+\sub{The output bit}
+Let $D_i$ be the propagator block for word $i$. The transition amplitude on the memory is $(D_uD_v-D_vD_u)/2$. In (2) both paths have the same scalar phase. The constant and linear terms in $s_t$ cancel. Up to phase the answer is
+\[
+ p_-(t)=s_t^4\kappa,\qquad
+ \kappa=\tfrac14\Tr\big(\omega[S,T]^\dagger[S,T]\big). \tag{3}
+\]
+Here $[S,T]=ST-TS$. In C the bracket vanishes. In Q it is twice a unitary. At $t=1/2$ the probabilities are therefore zero and one for \emph{any} initial hidden state. The equality of the fresh channels used a particular state.
+
+\sub{Two controls}
+If we replace $E$ between waits, each path coherence acquires $c_t^2$ per wait after the phases cancel. This gives $(1-c_t^4)/2$, hence $1/2$ halfway. If we simply wait twice without the exchange, the device undergoes uninterrupted evolution for $2t$, identical on fresh inputs in the two models.
+
+\boxnote{For a device that might leave these words, define the middle operation as the single accepted operator $M=\ket u\bra v+\ket v\bra u$. Keep coherence inside the span. Count a rejection as a failed trial. The denominator is all starts. This matters in the independent bound on page 13.}
+
+The control pulse, sign reference and final readout are supplied. The experiment uses a definite time order. It does not put a laboratory ordering of gates into superposition.
+
+\newpage
+\hd{06 \quad INVERSE THEOREM}{What every compatible device has in common}
+\textbf{Theorem 1.} Assume one of the three rows on page 2. Exact equality to (1) at the indicated times is equivalent to the following form for the generator, with one common Hermitian $K$ included in every word block,
+\[
+ F_i=d_iI+K+L_i/2,\qquad
+ [K,S]=[K,T]=0,\qquad
+ \avg S=\avg T=\avg{ST}=0 . \tag{4}
+\]
+Here $L_i$ is as in (2), $S,T$ are Hermitian involutions and there are no transitions between words. In the first row the full finish also requires $e^{2\pi\ii K}$ scalar. In the third row all three hidden operators commute with $\omega$. Sufficiency follows because the common exponential cancels from the fresh trace. It also factors out of the norm in (3).
+
+\sub{First reduction}
+Each inspected time returns every word to itself as a pure state on the data. Decompose the full-rank $\omega$ in its eigenbasis. Leakage probabilities are nonnegative and their positive weighted sum vanishes. Thus $U(t)$ leaves each entire word subspace invariant. In rows one and two, $D<4$ makes exponentiation at $1/4$ injective on the spectrum. Its projections recover $F$. In row three, integer combinations of $1/2$ and $h$ are dense. Powers, inverses and continuity recover every $U(t)$ and hence $F$.
+
+Put $H_i=F_i-d_i I$ and $V_i(t)=e^{2\pi\ii t H_i}$. The normalized coefficients in parentheses in (1) are inner products $\avg{V_j^\dagger V_i}$. This is a positive definite inner product on matrices because $\omega>0$. In particular correlation one forces equality.
+
+\sub{Remove the spectator}
+For the same $x,z$ the two $y$ values give identical $V$ at each inspected time. In the first two rows the joint spectra of their $H$ blocks span at most $D+1/2<4$. Taking the unique logarithm on this set gives the same $H$. In row three use density again. Denote the four remaining blocks by $A_+,A_-,B_+,B_-$ for $++ ,-- ,+- ,-+$ respectively.
+
+\newpage
+\hd{07 \quad THE TWO RATIONAL TIMES}{Why a width below three suffices}
+\textbf{Row two.} At time $1/2$ the normalized correlation of either opposite pair is $-1$. For $A=A_+$ and $B=A_-$ this gives $e^{\pi\ii A}=-e^{\pi\ii B}$. If $E_a,G_b$ are the respective spectral projections, multiplication on the two sides implies
+\[
+ E_aG_b\ne0\quad\Longrightarrow\quad a-b\in 2\mathbb Z+1.
+\]
+No commutation or stationarity was needed.
+
+\sub{The width after subtracting the phase}
+Let $[l,r]$ contain the spectrum of $F$, with $r-l=D$. If $a$ occurs at $x,z$, then $a+(1+x)/4\pm1/4$ both occur in $F$ by changing $y$. Thus
+\[
+ l+1/4-(1+x)/4\le a\le r-1/4-(1+x)/4.
+\]
+The union of all $H$ spectra fits in $[l-1/4,r-1/4]$. With $D<3$ only $\pm1$ are possible for supported differences.
+
+\sub{From spectral lines to an operator identity}
+Sum over the spectral resolutions in the indicated order,
+\[
+ I=\sum_{a,b}(a-b)^2 E_aG_b=A^2-2AB+B^2 .
+\]
+Taking adjoints gives $AB=BA$, so $S=A-B$ squares to the identity. It commutes with $K_A=(A+B)/2$. The same argument on the other opposite pair gives $T$ and $K_B$.
+
+In the inner product on page 6, the two sums of opposite $V$ matrices coincide. Indeed each sum has squared norm $4c_t^2$ and their inner product is $4c_t^2$ by (1). Each sum equals $2c_t$ times the exponential of its own centre $K_A$ or $K_B$. At $1/4$ the cosine is nonzero. Both centres lie in the same interval of width below three. Injectivity gives $K_A=K_B=K$.
+
+\src{For the moment conditions and the lower bound on width, see page 10.}
+
+\newpage
+\hd{08 \quad ONE RATIONAL TIME}{A calibrated finish saves one inspection}
+\textbf{Row one.} Shift the generator so that $U(1)=\ii P\otimes I$. Every eigenvalue lies in $1/4+\tfrac12\mathbb Z$, and each $H$ eigenvalue is a half-odd-integer, since $e^{2\pi\ii d_i}=-\ii\sigma_i$. The width below $5/2$ is at most two. By shifting by a whole integer, a containing interval of length two is one of
+\[
+ [-3/4,5/4]\qquad\text{or}\qquad[-5/4,3/4].
+\]
+Use the inequalities on page 7 to list the possible $H$ values.
+
+\sub{First interval}
+Only $\pm1/2$ survive at either $x$. Write $J_i=2H_i$, a Hermitian involution. At the quarter time $V_i=(I+\ii J_i)/\sqrt2$. Opposite correlations are zero. Taking real parts gives $\re\avg{J_jJ_i}=-1$, hence $\avg{(J_i+J_j)^2}=0$. Full rank gives $J_j=-J_i$. This is (4) with $K=0$ in this phase convention.
+
+\sub{Second interval}
+At $x=+$ the allowed $H$ values are $-3/2,-1/2$. At $x=-$ they are $-1/2,1/2$. Thus, writing the two signs in $V$ as $x,z$,
+\[
+ V_{+z}=(R_z-\ii I)/\sqrt2,\qquad
+ V_{-z}=(I+\ii T_z)/\sqrt2
+\]
+for Hermitian involutions $R_z,T_z$. The equal sums on page 7 give $R_+-R_-=\ii(T_+-T_-)$. A matrix both Hermitian and skew-Hermitian vanishes. This would make the two $x=+$ matrices identical, though their required correlation is $1/2$. This eliminates the second interval.
+
+\boxnote{A reduced final channel tests what is visible on the data. The full finish used here additionally specifies the action on every possible hidden input. If only a width below three is trusted, the quarter and halfway tests on the data suffice together.}
+
+\newpage
+\hd{09 \quad NO WIDTH CALIBRATION}{Three times can fix all frequencies that matter}
+\textbf{Row three.} Assume $[F,I\otimes\omega]=0$. Use the opposite pair $A,B$ from page 7. Now each spectral projection commutes with $\omega$. The normalized overlap is
+\[
+ \avg{e^{-2\pi\ii tB}e^{2\pi\ii tA}}
+   =\sum_{a,b} w_{ab} e^{2\pi\ii t(a-b)},\qquad
+ w_{ab}=\Tr(\omega G_bE_a)=\|E_aG_b\sqrt\omega\|_{\rm HS}^2 .
+\]
+The weights sum to one and are positive precisely on nonzero products. The squared norm identity follows by cycling the trace and commuting $G_b$ through $\omega$. The projections of $A$ and $B$ need not commute with one another.
+
+\sub{Measure two moments by choosing the times}
+Halfway, each supported $d=a-b$ is odd as before. Put $X_d=\cos(2\pi h d)$. Since $k=1/2-2h$,
+\[
+ \cos(2\pi k d)=1-2X_d^2.
+\]
+The real parts of the other two measurements give
+\[
+ \mathbb E_w X_d=X_1,\qquad \mathbb E_w X_d^2=X_1^2.
+\]
+The variance vanishes. Equality of cosines requires $h(d-1)$ or $h(d+1)$ to be an integer. Irrational $h$ and integer $d$ force $d=\pm1$.
+
+\sub{Common motion}
+The spectral identity on page 7 again gives two involutions with commuting centres. The equal sums at both $h$ and $k$ imply identical centre exponentials there, since both cosines are nonzero. The ratio $h/k$ is irrational. Integer combinations and continuity give $K_A=K_B$. All three hidden operators commute with $\omega$ by construction.
+
+\boxnote{Irrational sampling is an exact mathematical statement. Finite precision and an unlimited energy range together make this reconstruction unstable. Page 16 gives a concrete failure.}
+
+\newpage
+\hd{10 \quad WHAT THE EXTRA BIT MEASURES}{When two operations share a qubit}
+\textbf{Completion of Theorem 1.} At either $1/4$ or $h$, the imaginary parts of the opposite correlations are $\sin(2\pi t)\avg S$ and $\sin(2\pi t)\avg T$. They vanish. Substitution in a cross correlation then gives $\avg{ST}=0$. This completes (4).
+
+Since $\avg S=0$, the $+1$ eigenspace of $S$ occurs. Choose a simultaneous eigenvector of $K$ there, of eigenvalue $\lambda$. Using $A_+$ at $yz=+$ and $A_-$ at $yz=-$ shows the full spectrum contains $\lambda+5/4$ and $\lambda-3/4$. Thus $D\ge2$. Page 4 attains equality.
+
+\sub{A binary alternative under strict pairwise interactions}
+Assume now that $E$ consists of qubits and that each term in $F$ touches at most two qubits in total. A difference of any two diagonal data blocks cancels all helper-only terms. Its nonscalar part is a sum of operators on individual hidden qubits. This applies to $S$ and $T$ in (4).
+
+Each has both eigenvalues $+1,-1$. Two or more nonconstant summands on distinct qubits would give at least three eigenvalues by adding the ordered lists of local eigenvalues. Thus each involution acts on one hidden site as a Pauli matrix along some unit vector. On distinct sites they commute. On one site the real part of $\avg{ST}$ is the dot product of their axes. Zero dot product forces anticommutation.
+
+\boxnote{Consequently the extra bit at half time has probability exactly zero for distinct sites and exactly one for a shared site. The visible data select a discrete relation between two conditional operations under the supplied tensor factors and interaction rule. They do not set a distance between those factors.}
+
+A higher-dimensional site can interpolate. For example take a direct sum of the C and Q operations, with positive weights for both blocks. All fresh results persist, while $\kappa$ equals the weight on Q. This distinction is why the qubit assumption matters.
+
+\newpage
+\hd{11 \quad OPTIMALITY}{The flip is as good as any two-wait test}
+\textbf{Theorem 2.} In the strict qubit alternative on page 10, choose separate or shared operations with equal probability. Allow any reference, any input, any intervening operation on accessible systems, including a measurement and conditional preparation, and any final binary decision. Fix the two waits $a,b$ in advance. The greatest success probability in one trial is
+\[
+ \boxed{\displaystyle P_{\rm best}(a,b)=\frac{1+\sin^2(\pi a)\sin^2(\pi b)}{2}.}
+\]
+We count every trial. The memory is never directly controlled.
+
+\sub{Proof by expanding both histories}
+Remove the known data phases after each wait. These compensations can be included in the intervening map and the final test. The common $K$ commutes through everything and disappears on tracing out the memory.
+
+Expand the probability of one event in the data word basis on the ket and bra sides. Each path pair contains two factors from each wait. Each factor on the memory is $c_t I\pm\ii s_t L_i$. Intervening operations contribute only accessible matrix elements. Every term with fewer than four $L$ factors agrees in the two classes. To see this, replace each $L$ by its signed $S$ or $T$. Words of length one or three reduce up to sign to $S$ or $T$ and have zero mean. At length two the means are one for equal letters and zero otherwise.
+
+Thus the difference of probabilities is precisely $\sin^2(\pi a)\sin^2(\pi b)$ times the difference at two half waits with the same phase-corrected strategy. The latter difference is at most one in magnitude. Converting this event bound into binary success gives the upper bound. The page 5 exchange attains a difference of one at half waits, so the same corrected strategy attains the formula for all $a,b$.
+
+\sub{Least time for certainty}
+For $a+b=\tau\le1$, the product of the two sines is at most $\sin^2(\pi\tau/2)$ by the cosine addition identities. Equality holds at equal waits. A total half run gives $62.5\%$. Certainty first occurs at one full run. Additional pulses during either wait are outside this optimization.
+
+\newpage
+\hd{12 \quad AN INDEPENDENT WIDTH THEOREM}{Below two turns the memory can be a label}
+\textbf{Theorem 3.} Drop the fresh-channel data, stationarity and full rank. Require the full finish, $D<2$, and a generator consisting of terms on $E$, terms on at most two data sites, and couplings of one data site at a time to $E$. Treat $E$ as one arbitrary finite system. Then all matrix blocks of $F$ in the data basis are simultaneously diagonalizable on $E$.
+
+\sub{A projection with a fixed budget}
+After a scalar shift the levels alternate between $1/4+\mathbb Z$ on positive parity and $-1/4+\mathbb Z$ on negative parity. Fewer than two turns fit in four consecutive grid positions. If necessary shift by a half-integer and invert all three data signs to exchange parities. We can use the window $[-3/4,3/4]$ with the same finish, writing $P$ for $P\otimes I_E$. Then
+\[
+ [F,P]=0,\qquad F=P(I/4-\Pi),\qquad \Pi^2=\Pi=\Pi^\dagger .
+\]
+Write $R_i=\Pi_{ii}$. Absence of a three-data term gives $\sum_iR_i=2I$. For each sign coordinate $j$, the sum over its positive face and the sum over its negative face are scalar, say $c_{j,\pm}I$ with $c_{j,+}+c_{j,-}=2$. Indeed the signed difference of these sums extracts a two-data coefficient of $F$, scalar on $E$.
+
+Subtracting normalized traces, the remaining parts have the form
+\[
+ R_i^\circ=\sigma_i(A+x_iB+y_iC+z_iG)
+\]
+because only terms involving zero or one data sign act on $E$. All off-diagonal blocks vanish except possible flips of two signs. Each such block is scalar on $E$ and its value in $\Pi$ reverses sign upon changing the unflipped spectator. The corresponding term in $F$ acts on just the two flipped sites.
+
+\boxnote{It remains to prove that the eight positive blocks $R_i$ commute. The scalar sums on the faces and the common spectator rule are both needed.}
+
+\newpage
+\hd{13 \quad PROOF OF THEOREM 3}{Why the label works through interventions}
+\sub{Case 1. No double flips}
+The $R_i$ are projections. Call an axis varying if both faces contain a nonzero projection. Its two face sums are each at least the identity, hence both are exactly the identity. Projections in the same varying face are orthogonal. Indeed sandwich that face sum with any one of them and use positivity of every remaining term.
+
+For any nonzero $R_i$ there is at most one other nonzero projection with which it shares no varying face. Its word must reverse all varying coordinates and retain all fixed ones. Commuting $R_i$ with the total $2I$ gives commutation with that last possible partner too.
+
+\sub{Case 2. At least one double flip}
+Suppose a nonzero scalar block connects $i,j$ differing at $X,Y$. In the $(i,j)$ block of $\Pi^2=\Pi$, all terms except the two involving $R_i,R_j$ are scalar. Thus $R_i^\circ+R_j^\circ=0$. Both spectator signs occur, so $A=G=0$. If another pair of axes flips, it removes a second linear coefficient. Only multiples of one Hermitian matrix remain.
+
+Otherwise only $X,Y$ flip. A nonzero flip with $y=\epsilon x$ connects a disjoint two-word block for each $z$. The projection equation there gives $R_i+R_j=I$ for each block. These two blocks exhaust the total $2I$. The other four positive diagonals vanish. On $y=-\epsilon x$ the traceless formula forces $B=\epsilon C$. Again all diagonals commute. Relabeling axes gives the same proof for any pair.
+
+\sub{Operational consequence}
+Simultaneous diagonalization now puts $F$ in blocks controlled by an unchanging hidden label. With initially independent memory, any sequence of data-only interventions followed by tracing out $E$ is a mixture with the initial label probabilities. Off-diagonal label coherences never contribute to that trace. The joint state could still become entangled.
+
+Parity excludes transfers between $u,v$ in either wait. With the middle filter on page 5 the amplitude is the commutator of two diagonal word blocks divided by two. It vanishes at equal waits. Q at width two attains probability one, proving sharpness.
+
+\newpage
+\hd{14 \quad THE OVERLAPPING CLOCKS}{A forbidden interval in the earlier test}
+Use the hypotheses of Theorem 3. Halfway, test $XY$ or $YZ$ with equal odds. Purify the pair's diagonal weights $(3,1,1,3)/8$ against a reference, with the idle sign independently uniform. Project the returned pair and reference onto the same purification acted on by $e^{\ii\pi Z\otimes Z/4}$ on the pair. Denote the separate probabilities by $L,R$. Global sign inversion preserves this test.
+
+\sub{Reduce to a finite table}
+In each hidden label, $\Pi$ has rank two by the total sum. Write $b_i=1-2R_i$ for its scalar diagonals after reflection. The midpoint blocks are $e^{\ii\pi\sigma_i/4}b_i$. In word order let $b_i$ be $a,b,c,d,e,f,g,h$. Contracting each idle-sign branch with the test purification gives
+\begin{align*}
+128L&=(3a+3g+c+e)^2+(-3b-3h+d+f)^2,\\
+128R&=(3a+3d+c+b)^2+(-3e-3h+g+f)^2 .
+\end{align*}
+The face sums of $R_i$ agree across all labels. If every label has rank one per parity, its diagonal list is an average of patterns with a single marked word in each parity. Sample each mark with its diagonal probability. The mean clock score is convex in the list. Of these 16 patterns the largest mean is $9/16$, reached with both scores equal at marks $2,5$ in zero-based order.
+
+If any label has both ranks in one parity, the other sector is zero. Spectator symmetry kills all flips there and in the occupied sector. Its two marked words agree on one coordinate and differ on the others. One face therefore carries the entire budget for every label. This rules out flips in every label, since a flip either changes that coordinate or also occurs in the empty face. The other two face counts are one on each side.
+
+\boxnote{The remaining patterns have one common fixed face. Only $z=-$ and $x=-$ exceed $9/16$ in the mean, giving respectively $(1,5/16)$ and $(5/16,1)$ for every label there. The interval $(9/16,21/32)$ is empty. The best smaller clock score is $9/16$.}
+
+\src{All 28 pairs checked in Window.lean and independently in window.py.}
+
+\newpage
+\hd{15 \quad EXACT FAILURES}{What breaks at the two width limits?}
+Start with device C. Its two hidden signs are independent and fair. They give four labels $(S,T)$, each with weight $1/4$. For aligned labels $(+,+)$ and $(-,-)$ the normalized generator $H_i$ is respectively $x/2$ and $-x/2$. For the other two it is $\pm z/2$. Keep the unaligned labels and all $d_i$ phases unchanged.
+
+\sub{Width $5/2$. One inspection can miss a different law}
+Replace the two aligned functions respectively by
+\[
+ H^{++}_i=-1/2,\qquad H^{--}_i=1/2-x_i .
+\]
+On any two words with the same $x$ their contributions still agree. For $x_i=+,x_j=-$, the old two phase differences at $1/4$ gave $\ii,-\ii$. The new ones give $1,-1$. Both sums vanish, so the entire fresh channel agrees there. At $1/2$ the normalized contributions have instead changed from two minus signs to two plus signs. A matrix coefficient changes by one after weighting.
+
+All $H_i$ values remain half-odd-integers, so the full finish still holds. The spectrum runs from $-3/4$ to $7/4$. This proves sharpness for row one.
+
+\sub{Width three. Two inspections can miss it too}
+Instead change only the $(+,+)$ label from $x_i/2$ to $-3x_i/2$. The generator changes by $-2x_i$ on that label. The resulting extra phase at $1/4$ is $-1$ on every word of the label. At $1/2$ and $1$ it is $+1$. Each inspected channel agrees exactly. At $1/8$ a cross-sign coefficient changes by $1/2$. The range is $[-5/4,7/4]$.
+
+\boxnote{Both constructions use one four-level memory. They require only one data sign per memory coupling. A label projection can act jointly on two hidden qubits. These examples do not establish sharpness within the stricter pairwise-qubit subclass.}
+
+\src{window.py checks the endpoint, width, interaction form and channel discrepancies.}
+
+\newpage
+\hd{16 \quad UNLIMITED WIDTH}{Why two arbitrary times cannot suffice}
+Scale the hidden part of (2) by a real frequency $n>2$. At every time, the new normalized channel is affine in $\cos(2\pi nt)$ with coefficients independent of $n$. Mix several frequencies using a hidden diagonal label with positive weights and the same tracial two-qubit state in each block. This is a fixed generator with full-rank stationary memory.
+
+\sub{An exact imitation at any two positive times $s,t$}
+Write $v(n)=(\cos(2\pi ns),\cos(2\pi nt))$. If $s/t$ is rational, choose $n$ so that $(n-1)s$ and $(n-1)t$ are both integers. Otherwise $v(n)$ for real $n>2$ is dense in the square. Indeed fix the first phase and advance $n$ by successive multiples of $1/s$. The second phase is an irrational rotation.
+
+If $v(1)$ is interior, surround it by a small triangle inside the square. Choose actual $v(n)$ sufficiently close to the three vertices to keep it strictly inside. Its barycentric weights now match both times exactly. If one coordinate is on the boundary, fix that phase by taking $n=1+j/s$ after exchanging coordinates if necessary. Two values straddling the other coordinate suffice. Both coordinates cannot be on the boundary in the irrational case.
+
+All chosen frequencies exceed two. Their mixture changes the second derivative at zero on an opposite pair. Thus any two times admit a different fresh law. This proof allows arbitrary finite hidden dimension and stationary weights. It imposes no full finish.
+
+\sub{Approximate data change the question}
+For the actual three times, the single odd multiplier $1{,}331{,}715$ gives largest coefficient error below $0.0000027$. At time $1/(2n)$ the error exceeds $1.99$. And $n=121$ agrees exactly at all thirteen multiples of $1/12$ from zero to one.
+
+\boxnote{Exact identifiability offers no uniform error guarantee at unbounded frequencies. A physical claim needs independent information about fast motion, precision, preparation and timing.}
+
+\src{control.py also matches $h$ and $1/2$ by mixing 31 and 17. At $k$ the error exceeds 1.59.}
+
+\newpage
+\hd{17 \quad EXPERIMENT PLAN}{Three controls before drawing a conclusion}
+\textbf{Status.} The examples are calculations. A hardware comparison could test the implementation of their assumptions. Below is a prospective design.
+
+\sub{Choose the claim before measuring}
+To compare the two \emph{specified} generators, blind the device label. Verify the input, the two pulse phases and the hidden preparation separately. Check the continuous-time implementation. A compilation with different gates for each requested duration can implement the same final circuit with a different motion. For a device with unknown dynamics, report distinct bounds on width, locality, initialization, cross talk and pulse errors. Whole-channel testing requires many input and output settings.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.32}
+\begin{tabular}{@{}lcc@{}}
+\textbf{Total wait one run, sign test} &\textbf{C}&\textbf{Q}\\ \hline
+No pulse and no reset, measuring $\ket-$ &1&1\\
+Flip, replace the helper at halfway & $1/2$ & $1/2$\\
+Flip, retain the helper &0&1\\
+\end{tabular}
+\end{center}
+The no-pulse answer follows because $\sigma_u=-\sigma_v$. Randomize the control order, restart the entire device between trials and retain all rejected events. With misalignment $T=\cos\theta\,\mathsf X_4+\sin\theta\,\mathsf Z_4$ the retained result becomes $\cos^2\theta$ and fresh agreement can also fail.
+
+\sub{What would count against the model?}
+If the independent probability of an incorrect retained bit is at most $0.05$ on each trial of either ideal type, a majority decision on twelve trials with ties charged as errors fails with probability at most
+\[
+ \sum_{j=6}^{12}\binom{12}j (0.05)^j(0.95)^{12-j}<0.00001111.
+\]
+The assumed error budget must be justified elsewhere. This is a comparison of two specified devices. Correlated drift, uncertain hidden preparation or an unmodelled intermediate interaction can invalidate it.
+
+\boxnote{An intermediate retained probability incompatible with calibrated errors would challenge the binary model. It could indicate extra levels, extra couplings or a failed preparation. The three exact inverse theorems alone cannot diagnose noisy laboratory data.}
+
+\newpage
+\hd{18 \quad SCOPE AND SOURCES}{What this contributes to the programme}
+Identical fresh observations need not identify the physical history that produced them. For this family we can specify the missing operation, its optimal success at every pair of wait lengths, and the widths at which two economical reconstructions fail. Under stated local structure it becomes possible to infer whether two operations act on a common hidden system.
+
+\sub{Related work}
+The distinction between one-time dynamics and an intervened process is established. \href{https://arxiv.org/abs/quant-ph/0605241}{Saira et al.} study equivalent qubit dynamics under classical and quantum noise. \href{https://arxiv.org/abs/2101.11662}{Transfer-tensor work on multi-time statistics} compares monitored and unmonitored dynamics. \href{https://arxiv.org/abs/2307.11905}{Taranto et al.} distinguish different notions of classical memory. Our fixed-label conclusion on page 13 concerns one specific class. The pulse result alone does not exclude every classical-memory model.
+
+\href{https://arxiv.org/abs/1412.4006}{Procopio et al.} study order-sensitive quantum gates. \href{https://arxiv.org/abs/1808.08222}{Hern\'andez-G\'omez et al.} use a qubit to probe a structured environment. We make no priority claim for using order or coherence to probe hidden dynamics. The specific inverse results, sharp examples and clock restrictions here are offered for independent checking.
+
+\sub{What is supplied and what is proved}
+We use ordinary finite-dimensional quantum mechanics, tensor factors, a time parameter and a stable generator. The interaction restriction is a separate input. No spatial distance enters the test. It does not derive quantum theory, gravitational dynamics or a spacetime metric. A next task is to include the controller and model the cost of preserving its record in the same evolution.
+
+The clock question continues \href{https://thantiklermcirony.github.io/bounded-observer/records/Inside-SharedMotion/Shared-motion.pdf}{R40} and the local clock and message note R41. The latter's balanced imitation would require both clocks at $21/32$. Page 14 rules this out below two turns. Imitation using only the four scores at higher width remains open.
+
+\src{25 Lean statements cover selected algebra, trigonometry and finite checks. The inverse theorems, locality arguments and adaptive reduction are written proofs. Four numerical replays accompany the draft. AI-assisted research and writing. Independent verification pending.}
+\end{document}
