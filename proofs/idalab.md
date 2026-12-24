@@ -2,15 +2,18 @@
 
 [Proof directory](README.md) · [Claim crosswalk](claims.md) · [Source folder](../apps/ida-lab/)
 
-Conditional bounds on a binary choice. Choice uses cue laws and losses. Reach bounds the possible extra gain given fixed group sizes and two permitted actions. This research model does not establish any effect of prompting or any clinical benefit.
+Conditional bounds on a binary choice. Choice uses cue laws and losses. Reach uses group counts. Choice.Choice bounds the effect of changing offer probabilities and the possible advantage over the better constant action. Benefit to people remains an empirical question.
 
 [Lab and protocol](../apps/ida-lab/README.md) · [Earlier IDA models](ida/README.md) · [Try the lab](https://thantiklermcirony.github.io/bounded-observer/ida-lab.html)
+
+[Two limits on the value of a sensor](../apps/ida-lab/Choice/Ceiling.md) · [Compare two rules](../apps/ida-lab/Choice/README.md)
 
 These proofs have a separate mathlib environment. Rebuilding this index checks the saved dependency reports against the source print lists. The older models have their own replay.
 
 | Module | Purpose | Named results |
 | --- | --- | ---: |
 | [Choice](#choice) | Value of an additional observation for a binary decision | 23 |
+| [Choice.Choice](#choicechoice) | When could a sensor change a choice? | 7 |
 | [coverage.Reach](#coveragereach) | How much can EEG add once we know which leads work? | 9 |
 
 ## Choice
@@ -42,6 +45,20 @@ These proofs have a separate mathlib environment. Rebuilding this index checks t
 | [`Choice.asymmetric_floor`](../apps/ida-lab/Choice.lean#L282) | — | — |
 | [`Choice.asymmetric_witness`](../apps/ida-lab/Choice.lean#L294) | — | — |
 | [`Choice.opposite_decisions_same_tv`](../apps/ida-lab/Choice.lean#L302) | — | — |
+
+## Choice.Choice
+
+[Open `apps/ida-lab/Choice/Choice.lean`](../apps/ida-lab/Choice/Choice.lean) · 95 lines · [Study](../apps/ida-lab/Choice/README.md) · [Compiler report](../apps/ida-lab/Choice/Choice-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`Choice.contrast`](../apps/ida-lab/Choice/Choice.lean#L23) | — | — |
+| [`Choice.limit`](../apps/ida-lab/Choice/Choice.lean#L27) | — | — |
+| [`Choice.ceiling`](../apps/ida-lab/Choice/Choice.lean#L33) | — | — |
+| [`Choice.constantEffect`](../apps/ida-lab/Choice/Choice.lean#L41) | — | — |
+| [`Choice.retire`](../apps/ida-lab/Choice/Choice.lean#L51) | — | — |
+| [`Choice.envelope`](../apps/ida-lab/Choice/Choice.lean#L57) | Weighted average success cannot exceed one or the sum of both nonnegative potential success means. | — |
+| [`Choice.oracle`](../apps/ida-lab/Choice/Choice.lean#L74) | — | — |
 
 ## coverage.Reach
 

@@ -7,6 +7,29 @@ import json, sys
 from pathlib import Path
 site=Path(__file__).resolve().parents[2]/"site"
 edge=sys.argv[1] if len(sys.argv)>1 else None
+def check_choice(page):
+    def out(k):return page.locator('#'+k).text_content()
+    def verify(a,b,s):
+        n=max(0,a+b-100) if s else min(a,b)
+        assert [int(out(i)) for i in ('both','onlyOffer','onlyQuiet','neither')]==[n,a-n,b-n,100-a-b+n]
+        assert out('lift').split()[0]==str(min(a,b)-n)
+        assert page.locator('#outcomes i').count()==100
+    assert page.locator('#splitChoice').text_content()=='Least overlap'
+    assert page.evaluate("new Set([...document.querySelectorAll('[id]')].map(e=>e.id)).size===document.querySelectorAll('[id]').length")
+    verify(50,50,False)
+    page.click('#splitChoice')
+    verify(50,50,True)
+    page.click('#highRates')
+    verify(95,94,True)
+    for s in [False,True]:
+        page.click('#splitChoice' if s else '#nested')
+        for a,b in [(0,100),(0,0),(23,72),(100,100),(100,32),(87,44),(1,50)]:
+            page.locator('#offerRate').fill(str(a))
+            page.locator('#quietRate').fill(str(b))
+            verify(a,b,s)
+    page.click('#resetChoice')
+    verify(50,50,False)
+
 with TemporaryDirectory() as tmp, sync_playwright() as pl:
  b=pl.chromium.launch(executable_path=edge,headless=True)
  for width in [320,390,768,1240]:
@@ -17,6 +40,8 @@ with TemporaryDirectory() as tmp, sync_playwright() as pl:
     def check():
         assert not errs,errs
         assert p.evaluate('document.documentElement.scrollWidth')<=width
+    check()
+    check_choice(p)
     check()
     # Replay both archive controls before starting the separate timed task.
     from collections import Counter

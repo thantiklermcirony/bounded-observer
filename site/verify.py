@@ -41,6 +41,8 @@ def validate():
         run('papers/from-inside-2026-12-17/formal/list_theorems.py','--check')
         run('papers/from-inside-2026-12-17/make_manifest.py','--check')
         run('observatory/echo/check.py')
+    run('apps/ida-lab/Choice/check.py')
+    run('apps/ida-lab/Choice/oracle.py')
     run('branches/ida/verify.py')
     run('observatory/ida/verify_model.py')
     run('observatory/ida/transfer.py')

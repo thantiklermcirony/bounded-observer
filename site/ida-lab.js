@@ -280,3 +280,37 @@ for(const id of Object.keys(suggestions))$(id).onclick=()=>{
  };
  reportStudy();
 }
+;(() => {
+  const by = id => document.getElementById(id);
+  const board = by('outcomes');
+  if (!board) return;
+  let apart = false;
+  function draw() {
+    const a = +by('offerRate').value, b = +by('quietRate').value;
+    const both = apart ? Math.max(0, a+b-100) : Math.min(a,b);
+    const best = Math.max(a,b), oracle = a+b-both, gain = oracle-best;
+    const counts = [both,a-both,b-both,100-oracle];
+    const names = ['both','offer','quiet','none'];
+    board.replaceChildren();
+    counts.forEach((n,j) => {
+      by(['both','onlyOffer','onlyQuiet','neither'][j]).textContent = n;
+      for(let i=0; i<n; i++){
+        const tile = document.createElement('i');
+        tile.className='ida-'+names[j];
+        board.append(tile);
+      }
+    });
+    by('offerCount').textContent=a+'%';
+    by('quietCount').textContent=b+'%';
+    by('nested').setAttribute('aria-pressed',String(!apart));
+    by('splitChoice').setAttribute('aria-pressed',String(apart));
+    by('lift').textContent=gain+' more '+(gain===1 ? 'person' : 'people')+' out of 100';
+    by('explainChoice').textContent='The better fixed choice reaches '+best+'. Perfect selection reaches '+oracle+' in this example. '+(gain ? 'A real device must show it can identify who benefits.' : 'Even knowing both responses would add nothing here.');
+  }
+  by('nested').onclick=()=>{apart=false;draw();};
+  by('splitChoice').onclick=()=>{apart=true;draw();};
+  by('offerRate').oninput=by('quietRate').oninput=draw;
+  by('highRates').onclick=()=>{apart=true;by('offerRate').value=95;by('quietRate').value=94;draw();};
+  by('resetChoice').onclick=()=>{apart=false;by('offerRate').value=by('quietRate').value=50;draw();};
+  draw();
+})();

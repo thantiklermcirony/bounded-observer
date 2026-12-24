@@ -12,6 +12,8 @@ A thought can be intense because it is important. A concentrated person and some
 
 **Proposed meaning.** A person can choose to remain with a thought, set it down or turn to a different activity, at a cost they find manageable. Rest can itself be the chosen activity. Measure the person's experience and what they were able to do separately. Keep disagreement visible. A physiological return to a reference has a different meaning.
 
+**[Could a perfect sensor help?](https://thantiklermcirony.github.io/bounded-observer/ida-lab.html#choice-audit)** Two choices can each work half the time. Personalizing them could help nobody or as many as half the people. [See why](Choice/Ceiling.md) and [audit two proposed rules](Choice/README.md) before adding equipment. The examples are invented.
+
 ## A small, falsifiable bet
 
 Maybe keeping an unfinished intention active consumes attention because the person has no reliable way back to it. A voluntary reminder that preserves the next step could make it easier to leave the thought without losing it. An interruption could also make a valuable train of thought harder to resume. Both effects are possible within the framework. The practice panel offers a choice and records nothing. It is separate from the proposed study.

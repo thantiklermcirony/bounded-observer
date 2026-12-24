@@ -100,7 +100,7 @@ LIBS = [
     ("holding", "When does a measurement become a record?", HOLDING, "",
      "R117–R127. These statements concern physical readers, timing, information recovery and finite memory. The saved Lean reports cover named steps. Each study describes assumptions, written calculations and tests outside those steps."),
     ("idalab", "IDA · Value of an additional observation", "apps/ida-lab", "",
-     "Conditional bounds on a binary choice. Choice uses cue laws and losses. Reach bounds the possible extra gain given fixed group sizes and two permitted actions. This research model does not establish any effect of prompting or any clinical benefit."),
+     "Conditional bounds on a binary choice. Choice uses cue laws and losses. Reach uses group counts. Choice.Choice bounds the effect of changing offer probabilities and the possible advantage over the better constant action. Benefit to people remains an empirical question."),
 ]
 LIBRARIES = [dict(id=i,title=t,root=d,workflow=f".github/workflows/{w}.yml" if w else "",scope=s)
              for i,t,d,w,s in LIBS]
@@ -559,6 +559,8 @@ def landing(d):
         ("In the three-meter game, what advantage does delaying the measurement guarantee?", "BO100.Delay.advantage"),
         ("In the proposed model, how do record swaps change the overlap?", "LinkEcho.product_law"),
         ("When can an extra observation improve a decision?", "IDAGain.grouped_gain_pos_iff"),
+        ("How much can a sensor add if it rarely changes the offer?", "Choice.ceiling"),
+        ("How much could perfect information add over the better fixed action?", "Choice.oracle"),
         ("What does the two-rate model predict about the effect of an action?", "ReturnModel.elimination"),
         ("How far apart can two groups be after incomplete follow-up?", "IDAFollowUp.sharp_difference_bounds"),
         ("Can finite follow-up establish that an advantage lasts indefinitely?", "IDAFollowUp.finite_follow_up_cannot_decide")]:
@@ -671,6 +673,7 @@ def page(d,lib):
                     "Each report records the axioms used when the study was compiled. Rebuilding this directory checks the reports against the source print lists without rerunning Lean.", ""])
     if lib["id"]=="idalab":
         top.extend(["[Lab and protocol](../apps/ida-lab/README.md) · [Earlier IDA models](ida/README.md) · [Try the lab](https://thantiklermcirony.github.io/bounded-observer/ida-lab.html)", "",
+                    "[Two limits on the value of a sensor](../apps/ida-lab/Choice/Ceiling.md) · [Compare two rules](../apps/ida-lab/Choice/README.md)", "",
                     "These proofs have a separate mathlib environment. Rebuilding this index checks the saved dependency reports against the source print lists. The older models have their own replay.", ""])
     if lib["id"]=="holding":
         top.extend([f"[Reading order](../{HOLDING}/README.md) · [Reproduction](../{HOLDING}/CHECKS.md) · [Previous studies](observation.md)", "",

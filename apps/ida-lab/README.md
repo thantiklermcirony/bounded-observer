@@ -8,6 +8,8 @@ A busy mind and a focused one might give a device the same reading. Would the pe
 
 **This release tests measurement and prediction.** A static visual task changes what the person is doing. The independent outcome is a later choice response. The browser works without a headset and exports local event timing. Python can pair the events with prealigned recordings. A faster response is not a measure of peace of mind. The separate [centre experiment](CENTRE.md) describes how to test relief and agency directly. No clinical benefit, mind reading, diagnosis, or stimulation has been demonstrated here.
 
+**[Could a perfect sensor help?](https://thantiklermcirony.github.io/bounded-observer/ida-lab.html#choice-audit)** Two choices can each work half the time. Personalizing them could help nobody or as many as half the people. [See why](Choice/Ceiling.md) and [audit two proposed rules](Choice/README.md) before adding equipment. The examples are invented.
+
 **Calibration warning.** The generic quality filter failed a [separate test on archived recordings](PLACEMENT.md). At AF7, none of 109 eyes-open runs supplied the 12 accepted windows needed to set a reference. The power calculation can work while the quality rule discards almost everything. Do not treat the defaults as calibrated for a person or a new device.
 
 **Where the signal gets lost.** Only 23 of 109 eyes-open baselines passed on at least one of five leads. In a separate paired comparison, just 11 pairs had a common calibrated posterior lead. The simple alpha ranking got all 11 right. Even a perfect replacement cannot improve this particular score without changing the filter, reference requirement or fallback. The eye labels do not tell us whether someone feels better.
