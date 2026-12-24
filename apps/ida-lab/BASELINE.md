@@ -4,6 +4,8 @@
 
 This is a positive control for reading files, converting sensor units and estimating band power. The contrast was already known. Barry, Clarke, Johnstone, Magee and Rushby compared resting EEG under both eye conditions in an earlier study. [Clinical Neurophysiology, 2007](https://doi.org/10.1016/j.clinph.2007.07.028)
 
+A [follow-up calibration audit](PLACEMENT.md) applied the reader’s separate quality screen. At AF7 no eyes-open run met the reference count. That screen was deliberately absent from this power calculation.
+
 ## What we tested
 
 The [local analysis plan](baseline_plan.txt) was recorded before calculating outcomes. It specified all 109 pairs, R01 eyes open and R02 eyes closed, the O1, Oz and O2 channels, nonoverlapping four-second epochs after skipping four seconds, up to 14 full epochs per run, and the median over epochs of mean channel log alpha power. It called for a positive paired median and a two-sided sign test with no selection after seeing outcomes. This was a local specification without independent registration. Its file SHA-256 is `5b9c3840ffd5c06a6b8918e495aec88f45eb62637eb29db2b546967088a56ca1`.

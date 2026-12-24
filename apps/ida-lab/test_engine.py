@@ -56,6 +56,15 @@ class Lab(unittest.TestCase):
         self.assertLess(m['all_mae_s']['shape'],m['all_mae_s']['ida'])
         self.assertEqual(m['status'],'screen missed')
 
+    def test_large_clean_sinusoid_can_be_rejected(self):
+        from signals import _eeg, alpha_uv2
+        t=np.arange(640)/160
+        y=80*np.sin(2*np.pi*10*t)
+        self.assertAlmostEqual(alpha_uv2(y,160),3200.,places=3)
+        value,reasons=_eeg(list(zip(t,y,np.ones(640))),0,160)
+        self.assertIsNone(value)
+        self.assertEqual(reasons,["eeg:range"])
+
     def test_csv_path(self):
         with tempfile.TemporaryDirectory() as tmp:
             p=Path(tmp)/'run'

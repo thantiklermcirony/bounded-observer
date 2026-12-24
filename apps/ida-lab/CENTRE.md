@@ -12,6 +12,8 @@ A thought can be intense because it is important. A concentrated person and some
 
 Maybe keeping an unfinished intention active consumes attention because the person has no reliable way back to it. A voluntary reminder that preserves the next step could make it easier to leave the thought without losing it. An interruption could also make a valuable train of thought harder to resume. Both effects are possible within the framework. The practice panel offers a choice and records nothing. It is separate from the proposed study.
 
+Laboratory work on unfinished goals found that specific plans reduced interference in the tasks studied. Separate work found that the use of reminders reflected subjective confidence as well as ability. These observations motivate a test. They do not establish that this panel helps someone recover. [Masicampo and Baumeister](https://pubmed.ncbi.nlm.nih.gov/21688924/) · [Gilbert](https://pubmed.ncbi.nlm.nih.gov/25666463/)
+
 A prospective nonclinical comparison would ask a person who has already opted into a pause to choose a goal, such as returning to reading or resting for ten minutes. No disclosure of thought content is needed. Compare the **offer** of a private next-step note with the same time available for unprompted quiet. Randomize only on eligible, consenting occasions, record declines and count every assignment. Keep a person's right to stop and usual supports in both arms.
 
 * Before assignment, ask how hard it feels to turn attention where they want, from 0 to 10, and record the selected activity and whether a cue is welcome. Use ordinary low-stakes tasks. Do not elicit distressing memories.

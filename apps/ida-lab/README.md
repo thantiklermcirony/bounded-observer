@@ -8,6 +8,8 @@ A busy mind and a focused one might give a device the same reading. Would the pe
 
 **This release tests measurement and prediction.** A static visual task changes what the person is doing. The independent outcome is a later choice response. The browser works without a headset and exports local event timing. Python can pair the events with prealigned recordings. A faster response is not a measure of peace of mind. The separate [centre experiment](CENTRE.md) describes how to test relief and agency directly. No clinical benefit, mind reading, diagnosis, or stimulation has been demonstrated here.
 
+**Calibration warning.** The generic quality filter failed a [separate test on archived recordings](PLACEMENT.md). At AF7, none of 109 eyes-open runs supplied the 12 accepted windows needed to set a reference. The power calculation can work while the quality rule discards almost everything. Do not treat the defaults as calibrated for a person or a new device.
+
 ## What already works
 
 | Check | Result |

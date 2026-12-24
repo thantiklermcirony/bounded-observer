@@ -2,6 +2,8 @@
 
 [signals.py](signals.py) reads local CSV files in Python 3.10+ with NumPy. It returns one result per requested four-second window. Nothing connects to a sensor, changes a device setting or sends data anywhere.
 
+**Check coverage first.** These engineering defaults reject most windows on a [separate public EEG example](PLACEMENT.md). Missing coverage cannot be repaired by choosing a threshold that makes an outcome look favorable.
+
 ## Prepare the clocks and units
 
 Use a single layout from the [IDA Live recorder](../ida-live/ida_live/recorder.py). The [Athena source](../ida-live/ida_live/sources/athena.py) writes four EEG channels at a nominal 256 Hz. The simulator has the same column names. Record the source separately. A familiar header alone cannot authenticate a recording.
