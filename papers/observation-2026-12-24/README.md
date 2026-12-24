@@ -1,10 +1,10 @@
 # Which physical laws can a clock distinguish?
 
-**Daniel John Murray · 24 December 2026 · R102–R115 · Ongoing research**
+**Daniel John Murray · 24 December 2026 · R102–R116 · Ongoing research**
 
-[Latest guide](R115.md) · [Research map](R102-R115.md) · [Proofs and replay](CHECKS.md) · [Complete ZIP](../Bounded-Observer-R102-R115.zip) · [ZIP checksum](../Bounded-Observer-R102-R115.zip.sha256)
+[Latest guide](R116.md) · [Research map](R102-R116.md) · [Proofs and replay](CHECKS.md) · [Complete ZIP](../Bounded-Observer-R102-R116.zip) · [ZIP checksum](../Bounded-Observer-R102-R116.zip.sha256)
 
-Two proposed laws can agree on every measurement made along one axis. In [R111](Inside-R111/Inverse/README.md), the extra interaction vanishes on an entire family of histories. Looking across the plane changes the predicted speed of a wave. That result gives a reason to change the experiment even when repeating the old one would cost nothing. [Read the R115 guide](R115.md) for the latest step.
+Two proposed laws can agree on every measurement made along one axis. In [R111](Inside-R111/Inverse/README.md), the extra interaction vanishes on an entire family of histories. Looking across the plane changes the predicted speed of a wave. That result gives a reason to change the experiment even when repeating the old one would cost nothing. [Read the R116 guide](R116.md) for the latest step.
 
 The sequence starts with [what survives storing a quantum clock](R102.md). It goes on to ask how the choice of ruler changes a reading, where an observer can recover a record and how the energy of the reader changes the experiment. The equations, material laws and detection conditions are specified in each study. The models leave the physical choice of those laws open.
 
@@ -29,6 +29,7 @@ Select a study number for a plain-language introduction. The research link leads
 | [R113](R113.md) | Two clocks can hide a matter interaction. A split clock recovers the law, launch and active fraction at fixed mean stress. | [Research](Inside-R113/README.md) · [Demo](Inside-R113/index.html) · [ZIP](Bounded-Observer-R113.zip) |
 | [R114](R114.md) | A finite set of early clock readings recovers the interaction and the hidden wave spectrum. The required count depends on which alternatives are allowed. | [Research](Inside-R114/README.md) · [Demo](Inside-R114/index.html) · [ZIP](Bounded-Observer-R114.zip) |
 | [R115](R115.md) | An unknown elastic material can hide the interaction from the full metric of one run. Repeating with other waves, or testing the wave equation directly, can expose it. | [Research](Inside-R115/README.md) · [Demo](Inside-R115/index.html) · [ZIP](Bounded-Observer-R115.zip) |
+| [R116](R116.md) | A two-copy comparison tests a shared wave cone. With explicit assumptions it fixes the local gradient dependence through order four and excludes nonlinear propagation in polynomial models. | [Research](Inside-R116/README.md) · [Demo](Inside-R116/index.html) · [ZIP](Bounded-Observer-R116.zip) |
 
 ## Results that narrow the claim
 

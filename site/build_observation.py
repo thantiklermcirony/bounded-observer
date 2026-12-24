@@ -31,7 +31,17 @@ def panel(profile, total):
     page = site+'records/Inside-R112/index.html'
     proof = src+'proofs/observation.md'
     proof_label = f'{total:,} Lean statements' if total is not None else 'Lean statements'
-    short = f'''## Can a different world give the same answers?
+    short = f'''## Do both waves slow down?
+
+**R116** compares two laws that give the same speed for one signal in every direction. Bring in a second signal. In one law the two stay together. In the other the relationship between them can change. A yes-or-no comparison on two copies reveals the difference.
+
+In three spatial dimensions, **six directions suffice** to test whether all the wave modes in the model share a propagation cone at one background. Five can miss a difference. If the test passes across an open range of gradients, a regular first-gradient action for two or more scalar fields is locally determined by its response through order four. The argument allows a nonlinear law in which the signals slow together.
+
+Lean checks the central fifth-order calculation. The full classification has a written proof. The need for this particular record to survive perfectly remains an assumption.
+
+[**Try R116**]({site}records/Inside-R116/index.html) · [Guide]({root}R116.md) · [Six directions]({root}Inside-R116/Six/README.md) · [Classification]({root}Inside-R116/Material/README.md) · [What Lean checked]({root}Inside-R116/Material/Kernel.md) · [Replay]({original}Inside-R116/Checks.md)
+
+### Can a different world give the same answers?
 
 **R115** asks whether a perfect record of expansion could identify the force behind a wave. In the model an elastic material can change its response so that all three dimensions of the room stretch in exactly the same way under two different interactions.
 

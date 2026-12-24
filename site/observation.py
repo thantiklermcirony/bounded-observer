@@ -35,6 +35,8 @@ STUDIES = {
           'Four exact readings can hide the difference between two interactions. A fifth separates them. The general count depends on the allowed waves.'),
     115: ('Can a different world give the same answers?',
           'An unknown elastic material can mimic the entire metric of one run. Changing the waves or observing their local dynamics can expose the difference.'),
+    116: ('Which wave laws preserve a shared record?',
+          'Six directions test whether every mode shares a cone at one background. Agreement over a range of loads restricts the gradient law to a family determined through order four.'),
 }
 LAST = max(STUDIES)
 SPAN = f'R102–R{LAST}'
@@ -75,10 +77,12 @@ def check():
 def portal():
     return f'''<section id="observation" class="dated24">
 <div class="featured22"><div>
-<p><strong>R111 to R115 · How an instrument changes the answer</strong></p>
-<h2>Can a different world give the same answers?</h2>
+<p><strong>R111 to R116 · What can a record tell us about the law?</strong></p>
+<h2>Do both waves slow down?</h2>
+<p><strong>R116.</strong> Two laws predict exactly the same speed for one signal in every direction. Bring in a second signal. The chance that a shared quantum record changes now differs between the laws. Under specific assumptions, preserving the record on six rays at each background constrains the whole gradient dependence of the action.</p>
+<div class="rail22"><a href="records/Inside-R116/index.html">Compare both signals</a><a href="{READ_URL}R116.md">Latest guide</a><a href="{READ_URL}Inside-R116/Material/Kernel.md">What Lean checked</a></div>
 <p><strong>R115.</strong> An unknown elastic material can compensate for a different interaction along an entire expansion history. Repeat the experiment with a different mix of waves and the same material. The two responses expose the interaction under the stated conditions.</p>
-<div class="rail22"><a href="records/Inside-R115/index.html">Predict an unused reading</a><a href="{READ_URL}R115.md">Latest guide</a><a href="{READ_URL}Inside-R115/Twins/README.md">Two launches</a></div>
+<div class="rail22"><a href="records/Inside-R115/index.html">Predict an unused reading</a><a href="{READ_URL}R115.md">Earlier guide</a><a href="{READ_URL}Inside-R115/Twins/README.md">Two launches</a></div>
 <p><strong>R114.</strong> Four clock durations agree exactly in two model worlds. The fifth differs by just 6.386 × 10⁻³⁹ cycles. A second test holds the waves fixed and changes what the observer knows. The count rises from ten early readings to seventeen.</p>
 <div class="rail22"><a href="records/Inside-R114/index.html">The fifth reading</a><a href="{READ_URL}R114.md">Short guide</a><a href="{READ_URL}Inside-R114/Finite/README.md">Proof of the count</a></div>
 <p><strong>R113.</strong> If all the clocks are active in one world and only half in another, two records can match exactly even when a matter interaction exists in just one world. A split clock identifies the interaction, launch rate and active fraction within the model.</p>

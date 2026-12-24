@@ -2,7 +2,7 @@
 
 # The Bounded Observer
 
-**Daniel John Murray · Ongoing research through R115 · 24 December 2026**
+**Daniel John Murray · Ongoing research through R116 · 24 December 2026**
 
 Before writing down what the world is made of, ask what someone inside it can do. Send a signal. Receive a return. Keep a mark. Compare it with another. **What mathematical structure must those comparisons have?**
 
@@ -13,7 +13,17 @@ Before writing down what the world is made of, ask what someone inside it can do
 [**Explore the research through 24 December**](https://thantiklermcirony.github.io/bounded-observer/records.html) · [R01–R13](papers/records-2026-12-22/ORDER.md) · [R14](papers/witness-2026-12-22/README.md) · [R15](papers/window-2026-12-22/README.md) · [R16–R22](papers/memory-2026-12-23/README.md) · [R23–R36](papers/renewal-2026-12-23/README.md) · [R37–R40](papers/motion-2026-12-23/README.md) · [R41–R77](papers/measure-2026-12-24/README.md) · [R78–R101](papers/return-2026-12-24/README.md) · [Search the proofs](https://thantiklermcirony.github.io/bounded-observer/records.html#find) · [Reproduce R78–R101](papers/return-2026-12-24/CHECKS.md)
 
 <!-- observation:begin -->
-## Can a different world give the same answers?
+## Do both waves slow down?
+
+**R116** compares two laws that give the same speed for one signal in every direction. Bring in a second signal. In one law the two stay together. In the other the relationship between them can change. A yes-or-no comparison on two copies reveals the difference.
+
+In three spatial dimensions, **six directions suffice** to test whether all the wave modes in the model share a propagation cone at one background. Five can miss a difference. If the test passes across an open range of gradients, a regular first-gradient action for two or more scalar fields is locally determined by its response through order four. The argument allows a nonlinear law in which the signals slow together.
+
+Lean checks the central fifth-order calculation. The full classification has a written proof. The need for this particular record to survive perfectly remains an assumption.
+
+[**Try R116**](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R116/index.html) · [Guide](docs/observation/R116.md) · [Six directions](docs/observation/Inside-R116/Six/README.md) · [Classification](docs/observation/Inside-R116/Material/README.md) · [What Lean checked](docs/observation/Inside-R116/Material/Kernel.md) · [Replay](papers/observation-2026-12-24/Inside-R116/Checks.md)
+
+### Can a different world give the same answers?
 
 **R115** asks whether a perfect record of expansion could identify the force behind a wave. In the model an elastic material can change its response so that all three dimensions of the room stretch in exactly the same way under two different interactions.
 
@@ -37,10 +47,10 @@ The detector uses these conservative bounds over proper times 0.555 to 0.565 in 
 
 [**Try R112**](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R112/index.html) · [Two ruler readings](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R112/Meter/index.html) · [Inverse proof](docs/observation/Inside-R112/Meter/README.md) · [Short guide](docs/observation/R112.md) · [Full study](docs/observation/Inside-R112/README.md) · [Receiver](docs/observation/Inside-R112/Receiver/README.md) · [R112 source](papers/observation-2026-12-24/Inside-R112/README.md) · [R111 blind spot](docs/observation/Inside-R111/README.md) · [Directional test](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R111/index.html)
 
-[**R102–R115 in order**](docs/observation/README.md) · [All demonstrations](https://thantiklermcirony.github.io/bounded-observer/records.html#observation) · [256 Lean statements](proofs/observation.md) · [Reproduce the checks](papers/observation-2026-12-24/CHECKS.md) · [Download the collection](https://github.com/thantiklermcirony/bounded-observer/raw/refs/heads/main/papers/Bounded-Observer-R102-R115.zip)
+[**R102–R116 in order**](docs/observation/README.md) · [All demonstrations](https://thantiklermcirony.github.io/bounded-observer/records.html#observation) · [278 Lean statements](proofs/observation.md) · [Reproduce the checks](papers/observation-2026-12-24/CHECKS.md) · [Download the collection](https://github.com/thantiklermcirony/bounded-observer/raw/refs/heads/main/papers/Bounded-Observer-R102-R116.zip)
 
 <details>
-<summary>Open the guide, mathematics and demonstration for each study from R102 through R115</summary>
+<summary>Open the guide, mathematics and demonstration for each study from R102 through R116</summary>
 
 | Guide | Question | Explore |
 |---|---|---|
@@ -59,6 +69,7 @@ The detector uses these conservative bounds over proper times 0.555 to 0.565 in 
 | [R113](docs/observation/R113.md) | [Can the clocks hide the law they measure?](docs/observation/Inside-R113/README.md) | [Try it](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R113/index.html) · [Files](papers/observation-2026-12-24/Inside-R113/) |
 | [R114](docs/observation/R114.md) | [How many clocks does it take to identify a law?](docs/observation/Inside-R114/README.md) | [Try it](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R114/index.html) · [Files](papers/observation-2026-12-24/Inside-R114/) |
 | [R115](docs/observation/R115.md) | [Can a different world give the same answers?](docs/observation/Inside-R115/README.md) | [Try it](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R115/index.html) · [Files](papers/observation-2026-12-24/Inside-R115/) |
+| [R116](docs/observation/R116.md) | [Which wave laws preserve a shared record?](docs/observation/Inside-R116/README.md) | [Try it](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R116/index.html) · [Files](papers/observation-2026-12-24/Inside-R116/) |
 
 The Lean statements cover individual steps. Each paper identifies its written arguments, computational checks and remaining assumptions.
 

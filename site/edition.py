@@ -117,11 +117,13 @@ def home():
 <h1>What can you know <em>from inside?</em></h1>
 <p class="intro">Before choosing a geometry, ask what an observer inside the world can actually compare. One exchange rule gives a finite matrix description. How much further can we get when the clock and the memory have to obey the same law?</p>
 <div class="actions"><a class="button" href="records.html">Explore the research <span aria-hidden="true">→</span></a><a class="jump" href="#quick-links">Quick links <span aria-hidden="true">↓</span></a></div>
-<p class="author"><a href="records/Inside-R115/index.html">Try R115</a> · <a href="echo.html">Compare echoes</a> · <a href="observer.html">Check your map</a> · <a href="#first-result">First proof</a> · <a href="intro.pdf">Introduction (PDF)</a></p></div>
+<p class="author"><a href="records/Inside-R116/index.html">Try R116</a> · <a href="echo.html">Compare echoes</a> · <a href="observer.html">Check your map</a> · <a href="#first-result">First proof</a> · <a href="intro.pdf">Introduction (PDF)</a></p></div>
 <img class="heropic" width="620" height="610" src="media/return.svg" alt="An observer sends a signal from a ridge and receives a return from across the sky."></div>
 <div class="strip"><em>Go out. Come back. Compare.</em><span class="footnote">Working research · Independent review open</span></div></div>
 <div class="wrap">'''
-    body+=block('Can a different world give the same answers?', '''<p><strong>R115 · The unused reading.</strong> An elastic material can hide a different interaction throughout a single history, even if you record every direction of expansion. Keep the material and energy fixed and change the wavelengths. A comparison of the two runs can identify the interaction.</p>
+    body+=block('Do both waves slow down?', '''<p><strong>R116 · A shared record.</strong> Two waves can carry messages perfectly while losing track of each other. A two-copy comparison reveals whether their speeds agree. In the ideal example it takes 542 trials for a 95% chance of detecting the stronger difference.</p>
+    <p><a href="records/Inside-R116/index.html">Change the second signal.</a> At each background six directions suffice in the model. If the test passes on a neighborhood, a regular first-gradient scalar law is fixed locally by its response through order four. Lean verifies the fifth-order algebra. Why an observer should need that exact protection remains open.</p>
+    <p><strong>R115 · The unused reading.</strong> An elastic material can hide a different interaction throughout a single history, even if you record every direction of expansion. Keep the material and energy fixed and change the wavelengths. A comparison of the two runs can identify the interaction.</p>
     <p><a href="records/Inside-R115/index.html">Try a second kind of observation.</a> Measure the wave directly, leave out a mass term, then look at the reading the model missed. The experiment is a simulation with calibrated fields. The proof states what a physical instrument would have to measure.</p>
     <p><strong>R114 · The fifth reading.</strong> In two expanding model worlds the first four clock durations match exactly. The interaction strength is 1 in one world and about 7.18 in the other. The fifth reading differs by only 6.386 × 10⁻³⁹ cycles. A joint quantum comparison can reveal the difference given extreme calibration.</p>
     <p><a href="records/Inside-R114/index.html">Change what the observer knows.</a> Keep the same seven waves. With a short list of possibilities the observer needs ten early readings. A wider list can raise the count to seventeen. These are results for a specified family of equations and ideal phase durations.</p>
@@ -132,8 +134,11 @@ def home():
     <p>Can the wrong law predict exactly the right length? It can if the expansion starts a little faster. <a href="records/Inside-R112/Meter/index.html">Read the same ruler once earlier</a> to see why two measurements identify both the coupling and the starting rate in this model.</p>
     <img src="media/r112-ranges.svg" width="760" height="234" style="display:block;width:100%;max-width:760px;height:auto;margin:1.3rem 0" alt="Predicted field with offset. For η = 12 the range is 0.0076 to 0.0098. For η = 0 the range is 0.0108 to 0.0130. The threshold is 0.0103.">
     <p>The diagram shows the conservative bounds used by the receiver. The interactive experiment gives tighter bounds for the same model. The wave train and the receiver’s mean energy both enter the gravitational equations. Which interaction nature uses remains open.</p><br>'''+links([
+        ('records/Inside-R116/index.html','Try R116'),
+        (obs.READ_URL+'R116.md','Latest guide'),
+        (obs.READ_URL+'Inside-R116/Material/README.md','Classification'),
         ('records/Inside-R115/index.html','Try R115'),
-        (obs.READ_URL+'R115.md','Latest guide'),
+        (obs.READ_URL+'R115.md','Elastic material'),
         (obs.READ_URL+'Inside-R115/Law/README.md','Testing a new preparation'),
         ('records/Inside-R114/index.html','Try R114'),
         (obs.READ_URL+'R114.md','Finite readings'),

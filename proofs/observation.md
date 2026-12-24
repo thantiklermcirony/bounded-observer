@@ -24,6 +24,8 @@ Next-observation follows R110. Copies of earlier studies in a kit’s Source fol
 | [Inside-R113.Bridge](#inside-r113bridge) | When a clock can hide the law it measures | 14 |
 | [Inside-R114.Bridge](#inside-r114bridge) | How many clocks does it take to identify a law? | 17 |
 | [Inside-R115.Bridge](#inside-r115bridge) | Can an observer separate a physical law from the material used to measure it? | 14 |
+| [Inside-R116.Bridge](#inside-r116bridge) | Which wave laws preserve a shared record? | 17 |
+| [Inside-R116.Physical.Time](#inside-r116physicaltime) | A swap record in two positive-energy copies | 5 |
 | [Next-observation.Window](#next-observationwindow) | Two local observations can replace a stored prediction | 4 |
 
 ## Inside-R102.Clock
@@ -375,6 +377,42 @@ Next-observation follows R110. Copies of earlier studies in a kit’s Source fol
 | [`BO115.known_reaction`](../papers/observation-2026-12-24/Inside-R115/Bridge.lean#L115) | — | — |
 | [`BO115.local_missing_flux`](../papers/observation-2026-12-24/Inside-R115/Bridge.lean#L118) | — | — |
 | [`BO115.scan_unique`](../papers/observation-2026-12-24/Inside-R115/Bridge.lean#L124) | — | — |
+
+## Inside-R116.Bridge
+
+[Open `papers/observation-2026-12-24/Inside-R116/Bridge.lean`](../papers/observation-2026-12-24/Inside-R116/Bridge.lean) · 324 lines · [Study](../papers/observation-2026-12-24/Inside-R116/README.md) · [Compiler report](../papers/observation-2026-12-24/Inside-R116/Bridge-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`BO116.three`](../papers/observation-2026-12-24/Inside-R116/Bridge.lean#L38) | — | — |
+| [`BO116.spare`](../papers/observation-2026-12-24/Inside-R116/Bridge.lean#L41) | — | — |
+| [`BO116.outside`](../papers/observation-2026-12-24/Inside-R116/Bridge.lean#L46) | — | — |
+| [`BO116.double_cross`](../papers/observation-2026-12-24/Inside-R116/Bridge.lean#L57) | — | — |
+| [`BO116.replace_pair`](../papers/observation-2026-12-24/Inside-R116/Bridge.lean#L66) | — | — |
+| [`BO116.two_here`](../papers/observation-2026-12-24/Inside-R116/Bridge.lean#L77) | — | — |
+| [`BO116.mixed_diagonal`](../papers/observation-2026-12-24/Inside-R116/Bridge.lean#L97) | — | — |
+| [`BO116.cross_sum`](../papers/observation-2026-12-24/Inside-R116/Bridge.lean#L140) | — | — |
+| [`BO116.mixed_column`](../papers/observation-2026-12-24/Inside-R116/Bridge.lean#L149) | — | — |
+| [`BO116.two_labels`](../papers/observation-2026-12-24/Inside-R116/Bridge.lean#L157) | — | — |
+| [`BO116.same_column`](../papers/observation-2026-12-24/Inside-R116/Bridge.lean#L165) | — | — |
+| [`BO116.duplicate`](../papers/observation-2026-12-24/Inside-R116/Bridge.lean#L184) | — | — |
+| [`BO116.fifth_zero`](../papers/observation-2026-12-24/Inside-R116/Bridge.lean#L189) | The degree-five kernel vanishes for any number of field labels above one. | — |
+| [`BO116.sharp_purity`](../papers/observation-2026-12-24/Inside-R116/Bridge.lean#L227) | — | — |
+| [`BO116.attainable`](../papers/observation-2026-12-24/Inside-R116/Bridge.lean#L248) | — | — |
+| [`BO116.polynomial_branch`](../papers/observation-2026-12-24/Inside-R116/Bridge.lean#L272) | — | — |
+| [`BO116.polynomial_shear`](../papers/observation-2026-12-24/Inside-R116/Bridge.lean#L297) | — | — |
+
+## Inside-R116.Physical.Time
+
+[Open `papers/observation-2026-12-24/Inside-R116/Physical/Time.lean`](../papers/observation-2026-12-24/Inside-R116/Physical/Time.lean) · 83 lines · [Study](../papers/observation-2026-12-24/Inside-R116/Physical/README.md) · [Compiler report](../papers/observation-2026-12-24/Inside-R116/Physical/Time-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`BO116.Time.of_irrational_ratio`](../papers/observation-2026-12-24/Inside-R116/Physical/Time.lean#L14) | — | — |
+| [`BO116.Time.simultaneous_sine_zero`](../papers/observation-2026-12-24/Inside-R116/Physical/Time.lean#L24) | — | — |
+| [`BO116.Time.cosine_square_split`](../papers/observation-2026-12-24/Inside-R116/Physical/Time.lean#L40) | One port ambiguity is either a difference alias or a sum alias. | — |
+| [`BO116.Time.three_port_settings`](../papers/observation-2026-12-24/Inside-R116/Physical/Time.lean#L50) | At least two of three comparisons have the same alias type. | — |
+| [`BO116.Time.two_swap_settings`](../papers/observation-2026-12-24/Inside-R116/Physical/Time.lean#L70) | A literal swap has only difference aliases, even for signed inputs. | — |
 
 ## Next-observation.Window
 
