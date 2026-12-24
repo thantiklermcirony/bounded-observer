@@ -14,6 +14,14 @@ A busy mind and a focused one might give a device the same reading. Would the pe
 
 [Explore electrode choices](https://thantiklermcirony.github.io/bounded-observer/ida-lab.html#coverage) · [Coverage calculation](coverage/README.md) · [Paired test](coverage/Pairs.md) · [What to try before buying a sensor](coverage/Centre.md)
 
+## What does it cost to put a task down?
+
+[Explore the student data](https://thantiklermcirony.github.io/bounded-observer/ida-lab.html#return-study) · [Reproduce the counts](Return/README.md) · [First experiment](Return/First.md) · [Repeated use](Timing/README.md) · [Equipment](Return/Equipment.md)
+
+In a separate [study by Dupre and Ball](https://doi.org/10.3758/s13423-026-02985-6), two groups received the same cue and both got about 75% of later responses right. The group told to expect it with certainty mentioned the future task on 15.9% of earlier checks, versus 29.9% for the group told 50%. Our exploratory reanalysis asks how often both parts went well for the same person. A task can slip out of attention without being recoverable. Four intermittent reports cannot establish relief.
+
+From this directory run **python -B Return/check.py** for aggregate counts, **python -B Return/check.py --fetch** for a hash-checked replay of two public OSF files, **python -B Return/first.py** for single-visit operating characteristics and **python -B Timing/check.py** for synthetic repeated visits. Neither design has been tested with people using IDA.
+
 ## What already works
 
 | Check | Result |

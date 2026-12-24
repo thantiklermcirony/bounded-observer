@@ -235,3 +235,48 @@ for(const id of Object.keys(suggestions))$(id).onclick=()=>{
  rankPair();
  coverage();
 }
+
+// Session 2 aggregate matrices. Rows are mentions and columns are correct targets.
+{
+ const cells={"E3-1":[[12,1,1,0,0],[4,3,2,2,1],[6,2,1,1,1],[3,3,1,0,0],[3,2,4,1,1]],"E3-2":[[3,2,4,7,11],[1,0,2,1,5],[0,0,2,0,5],[0,0,1,3,4],[0,0,1,2,2]],"E3-3":[[3,2,4,12,14],[0,1,1,4,3],[0,0,0,0,3],[0,0,0,0,2],[0,1,0,1,1]],"E4-1":[[10,3,5,3,1],[4,2,2,3,0],[2,0,3,1,0],[1,1,0,0,0],[5,4,2,1,0]],"E4-2":[[17,0,3,2,0],[7,1,3,2,0],[2,0,1,2,0],[5,1,0,1,0],[3,0,2,1,0]],"E4-3":[[29,2,2,3,1],[4,0,1,0,1],[4,0,0,1,0],[0,1,0,0,0],[1,0,1,0,0]]};
+ function reportStudy(){
+   const cap=+$("mentions").value, goal=+$("targets").value, group=$("promise").value;
+   text("mentions-val",cap);
+   text("targets-val",goal);
+   $("joint-rows").replaceChildren();
+   for(const source of ["E3","E4"]){
+     const m=cells[source+"-"+group];
+     let n=0, within=0, both=0;
+     m.forEach((row,i)=>row.forEach((x,j)=>{
+       n+=x;
+       if(i<=cap){ within+=x; if(j>=goal)both+=x; }
+     }));
+     const head=document.createElement("div"), total=document.createElement("b");
+     head.className="line";
+     head.textContent=source==="E3"?"Reminder shown":"Reminder absent";
+     total.textContent=both+" / "+n+" · "+(100*both/n).toFixed(1)+"%";
+     head.append(total);
+     const strip=document.createElement("div"), desc=document.createElement("p");
+     strip.className="return-band";
+     strip.setAttribute("aria-hidden","true");
+     for(const v of [both,within-both,n-within]){
+       const mark=document.createElement("i");
+       mark.style.width=(100*v/n)+"%";
+       strip.append(mark);
+     }
+     desc.textContent=within+" met the mention limit. Of those, "+(within-both)+" fell short on answers.";
+     $("joint-rows").append(head,strip,desc);
+   }
+   text("joint-note",group==="3"?
+     "With a promised reminder, the group that received it scored higher on both criteria together at every slider setting. These are 20 views of the same data.":
+     "With the reminder shown, the 50% and 100% groups got about 75% of answers right. They mentioned the second job on 29.9% and 15.9% of checks respectively.");
+ }
+ $("promise").onchange=$("mentions").oninput=$("targets").oninput=reportStudy;
+ $("reset-study").onclick=()=>{
+   $("mentions").value=0;
+   $("targets").value=3;
+   $("promise").value="3";
+   reportStudy();
+ };
+ reportStudy();
+}

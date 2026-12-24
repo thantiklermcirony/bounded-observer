@@ -1,5 +1,7 @@
 # What would it mean to find centre?
 
+[What 320 students reported](Return/README.md) · [How to test felt ease](Return/First.md) · [Which equipment?](Return/Equipment.md)
+
 [How a private return cue could be tested](coverage/Centre.md) · [How often could EEG change the offer?](coverage/README.md)
 
 **IDA · 25 December 2026 · Research hypothesis**
