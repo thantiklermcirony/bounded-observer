@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Can a wave still tell two laws apart? · R112</title>
+<style>
+:root{--ink:#132f35;--muted:#51656b;--paper:#f7f6f0;--teal:#006f63;--rust:#aa3d20;--line:#d0d9d6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.52 system-ui,sans-serif}
+main{max-width:1100px;margin:auto;padding:28px 4% 54px}
+nav,.controls,.tabs,.row,.legend,.pair{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav,footer{font-size:15px}nav{border-bottom:1px solid var(--line);padding-bottom:16px}
+a{color:var(--teal);text-underline-offset:3px}a:hover{text-decoration-thickness:2px}
+h1,h2,output{font-family:Georgia,serif;font-weight:400}
+h1{font-size:clamp(35px,5vw,56px);line-height:1.04;letter-spacing:-.04em;margin:25px 0 14px;max-width:24ch}
+h2{font-size:24px;line-height:1.17;margin:0 0 10px}
+p{margin:10px 0 16px;max-width:77ch}
+.kicker,label,button{font-size:14px;font-weight:650;letter-spacing:.01em}
+.kicker{text-transform:uppercase;letter-spacing:.075em;font-size:12px}
+.muted{color:var(--muted)}
+button{cursor:pointer;border:1px solid #98afab;border-radius:7px;background:white;padding:10px 13px;color:var(--ink)}
+button:hover{background:#eef2ef}button[aria-pressed=true]{color:white;background:var(--ink)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #0058a0;outline-offset:3px}
+.tabs,.legend{justify-content:flex-start;gap:8px}
+.presets{margin:20px 0 12px}
+.box{background:white;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:16px 0 25px}
+.controls{align-items:start;padding:15px 21px 10px;gap:25px;border-bottom:1px solid var(--line)}
+.slider{flex:1;min-width:195px}
+input{display:block;width:100%;height:25px;margin:3px 0;accent-color:var(--teal);cursor:pointer}
+output{font-size:23px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.grid{display:grid;grid-template-columns:1.65fr 1fr}
+.chart{padding:20px;min-width:0}
+.legend{font-size:14px;font-weight:650;gap:15px}
+.e{color:var(--teal)}.b{color:var(--rust)}
+svg{display:block;width:100%;margin:10px auto}
+svg text{fill:var(--muted);font:13px system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.chart p{font-size:14px;margin:0}
+.panel{background:#eef2ef;padding:20px;min-width:0}
+.panel h2{font-size:29px;letter-spacing:-.02em;margin:3px 0 16px}
+.panel p{font-size:15px;margin:12px 0 0}
+.pair{padding:8px 0;border-top:1px solid #c2d0cb;font-size:14px;gap:3px 9px}
+.pair b{font-weight:650}
+.strip{border-top:1px solid var(--line);padding:13px 20px;font-size:15px}
+.lower{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.lower p{font-size:16px}
+.lower .pair{border-color:var(--line)}
+.lower output{font:600 15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+footer{margin-top:20px;padding-top:15px;border-top:1px solid var(--line)}
+@media(max-width:875px){.grid,.lower{grid-template-columns:1fr}.lower{gap:23px}.slider{flex-basis:100%}.controls{gap:6px;padding:12px 16px}.chart,.panel{padding:15px}.panel h2{margin-bottom:10px}.presets button{flex:1}.legend{gap:8px}nav{gap:6px}}
+@media(max-width:480px){main{padding-top:18px}.presets button{font-size:13px;padding:10px 7px;flex:1 0 40%}.strip{padding:12px}.chart{padding:13px}.panel{padding:14px}.legend{font-size:13px}.tabs{gap:6px}.pair{font-size:14px}.slider label{font-size:13px}output{font-size:21px}.chart p{font-size:13px}svg text{font-size:11px}}
+</style>
+</head>
+<body>
+<main>
+<nav><span class="kicker">Bounded Observer &nbsp; / &nbsp; R112</span><div class="tabs"><a href="README.md">Research</a> · <a href="Meter/index.html">Ruler test</a> · <a href="Checks.md">Checks</a></div></nav>
+<h1>Can a wave still tell two laws apart?</h1>
+<p>The same pattern starts moving in two model universes. The wave and the receiver both contribute to gravity. Change when and where the receiver samples the wave, then add an error to its reading. Does the same dividing line still work?</p>
+<div class="tabs presets" aria-label="Examples">
+<button id="early">Early reading</button><button id="late">Late reading</button><button id="low">Lowest offset</button><button id="reset">Reset</button>
+</div>
+<section class="box" aria-label="Compare two field laws">
+<div class="controls">
+<div class="slider"><div class="row"><label for="clock">Proper time</label><output id="tv" for="clock"></output></div><input id="clock" type="range" min="0.555" max="0.565" step="0.0001" value="0.56"></div>
+<div class="slider"><div class="row"><label for="shift">Position shift</label><output id="yv" for="shift"></output></div><input id="shift" type="range" min="-0.003" max="0.003" step="0.0001" value="0"></div>
+<div class="slider"><div class="row"><label for="offset">Reading offset</label><output id="dv" for="offset"></output></div><input id="offset" type="range" min="-0.0004" max="0.0004" step="0.00001" value="0"></div>
+</div>
+<div class="grid">
+<div class="chart">
+<h2>Signal during the reading window</h2>
+<div class="legend"><span class="e">● Original · η = 0</span><span class="b">◆ Extra coupling · η = 12</span></div>
+<svg id="plot" role="img" aria-label="Two signal traces and their certified intervals against proper time"></svg>
+<p class="muted">Curves show numerical predictions at the chosen position. Shading covers all allowed positions and times. The offset moves both curves and both bands.</p>
+</div>
+<div class="panel">
+<span class="kicker">At the chosen time</span>
+<h2 id="answer" role="status"></h2>
+<div class="pair"><b class="e">● Original</b><output id="read0"></output></div>
+<div class="pair"><span>Dividing line</span><output id="threshold">0.0103</output></div>
+<div class="pair"><b class="b">◆ Extra coupling</b><output id="read12"></output></div>
+<div class="pair"><span>Nearest margin</span><output id="margin"></output></div>
+<p id="meaning"></p>
+</div>
+</div>
+<div class="strip">The receiver sits at <i>y</i> = π/10 plus the selected shift, in model units. Seven sine and cosine pairs keep the total energy density uniform in space. The receiver samples a combination of fields that has moving peaks.</div>
+</section>
+<div class="lower">
+<section>
+<h2>How wide is the guarantee?</h2>
+<p>A separate <a href="Meter/cert.txt">interval calculation</a> bounds the original field between 0.011426 and 0.012317, and the other between 0.008279 and 0.009138. Here are the current values before adding the offset.</p>
+<div class="pair"><span class="e">● Original field</span><output id="raw0"></output></div>
+<div class="pair"><span class="b">◆ Extra coupling</span><output id="raw12"></output></div>
+<p id="bands"></p>
+</section>
+<section>
+<h2>A second test using rulers</h2>
+<p>Six intervals of expansion give another comparison. These figures use the entire run through time 0.60. Moving the receiver controls leaves them unchanged.</p>
+<div class="pair"><span class="e">● Original contrast</span><output id="contrast0"></output></div>
+<div class="pair"><span class="b">◆ Extra contrast</span><output id="contrast12"></output></div>
+<p>The calculation compares expansion along the third axis at two stages. The difference depends on the chosen matter laws and precise measurements of the changing geometry.</p>
+</section>
+</div>
+<footer>
+<a href="Equations/README.md">Wave and gravity equations</a> · <a href="Receiver/README.md">Quantum receiver</a> · <a href="Meter/cert.py">Interval code</a> · <a href="Meter/cert.txt">Numerical bounds</a>
+<p class="muted">This page integrates the model locally in your browser. It compares a field at one instant. The separate quantum receiver uses a finite time window. These are predictions in a prepared model. No laboratory observation is reported here.</p>
+</footer>
+</main>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const N = 7, k2 = [0,100,400,900,1600,2500,3600];
+const d = [924,1584,990,440,132,24,2].map(v=>v/4096);
+const cutoff = .0103, start = .555, stop = .565, step = .0001;
+const bands = [[.0114261842,.0123163089],[.0082795939,.0091370161]];
+
+// State 0..7 is 1/a², 1/b², 1/volume, the three expansion rates,
+// exp(−φ) and (1+D)φ̇. Then seven displacements and velocities.
+// The final three coordinates collect ∫dt/V, ∫t dt/V and log(c/c₀).
+function rate(t,s,eta) {
+  const [a,b,r,h,i,j,f,m]=s, theta=h+i+j;
+  let K=0, W=0;
+  for(let n=0;n<N;n++){
+    K+=d[n]*s[15+n]**2;
+    W+=d[n]*k2[n]*s[8+n]**2;
+  }
+  W*=b;
+  const D=eta*a*W, p=m/(1+D), y2=(r/f)**2/96, z=a/96;
+  const dust=.00075*r, speed=b*(1-eta*p*p*a/f);
+  const u = new Float64Array(25);
+  u.set([-2*h*a,-2*i*b,-theta*r,
+    -theta*h+1.5*(f*z+a/5)+dust,
+    -theta*i+1.5*f*W+dust,
+    -theta*j+1.5*D*p*p+dust,
+    -p*f,-theta*m-f*(y2+K-z-W)/2]);
+  for(let n=0;n<N;n++){
+    u[8+n]=s[15+n];
+    u[15+n]=(p-theta)*s[15+n]-speed*k2[n]*s[8+n];
+  }
+  u.set([r,t*r,j],22);
+  return u;
+}
+function advance(t,s,h,eta){
+  const tmp=new Float64Array(25);
+  function at(v,c){
+    for(let n=0;n<25;n++)tmp[n]=s[n]+c*v[n];
+    return rate(t+c,tmp,eta);
+  }
+  const a=rate(t,s,eta), b=at(a,h/2), c=at(b,h/2), e=at(c,h);
+  for(let n=0;n<25;n++)tmp[n]=s[n]+h*(a[n]+2*b[n]+2*c[n]+e[n])/6;
+  return tmp;
+}
+function run(eta){
+  let s=new Float64Array(25);
+  s.set([1/4,1/3,1/6,607/1920,1/12,1/12,1/3,Math.sqrt(217/9000)]);
+  s.fill(.1,15,22);
+  const samples=[],marks=[s];
+  for(let i=1;i<=6000;i++){
+    s=advance((i-1)*step,s,step,eta);
+    if(i>=5550&&i<=5650)samples.push(s);
+    if(i%1000===0)marks.push(s);
+  }
+  function interval(i){
+    const a=marks[i], b=marks[i+1], mass=b[22]-a[22];
+    return [(b[23]-a[23])/mass,(b[24]-a[24])/mass];
+  }
+  function slope(i){
+    const [x,y]=interval(i), [a,b]=interval(i+1);
+    return (b-y)/(a-x);
+  }
+  const contrast=slope(1)-slope(4);
+  function signal(t,shift){
+    const tick=Math.floor((t-start)/step+1e-9), base=start+tick*step;
+    const state=Math.abs(t-base)<1e-14?samples[tick]:advance(base,samples[tick],t-base,eta);
+    let x=0;
+    for(let n=0;n<N;n++)x+=d[n]*state[8+n]*Math.cos(n*(Math.PI+10*shift));
+    return x;
+  }
+  return {signal,contrast};
+}
+const original=run(0), modified=run(12);
+function sample(t,shift,offset){
+  if(!(t>=start && t<=stop && Math.abs(shift)<=.003 && Math.abs(offset)<=.0004))
+    throw RangeError('Outside the measurement window');
+  const x0=original.signal(t,shift), x12=modified.signal(t,shift);
+  const read0=x0+offset, read12=x12+offset;
+  return {x0,x12,read0,read12,margin:Math.min(read0-cutoff,cutoff-read12),
+          contrast0:original.contrast,contrast12:modified.contrast};
+}
+window.r112=Object.freeze({sample,bands,threshold:cutoff});
+function graph(t,shift,offset,out){
+  const plot=$('plot'), width=Math.max(250,Math.round(plot.getBoundingClientRect().width));
+  const small=width<400, height=small?231:265;
+  const l=small?41:48,r=width-11,top=12,bottom=height-45;
+  const x=tm=>l+(r-l)*(tm-start)/(stop-start);
+  const y=v=>top+(bottom-top)*(.013-v)/.0055;
+  plot.setAttribute('viewBox','0 0 '+width+' '+height);
+  let svg='';
+  for(const v of [.008,.009,.010,.011,.012,.013]){
+    svg+='<path d="M'+l+' '+y(v)+'H'+r+'" stroke="#dbe4df"/>';
+    svg+='<text x="'+(l-6)+'" y="'+(y(v)+4)+'" text-anchor="end">'+v.toFixed(3)+'</text>';
+  }
+  for(const tm of (small?[start,.56,stop]:[start,.5575,.56,.5625,stop])){
+    let anchor=tm===start?'start':tm===stop?'end':'middle';
+    svg+='<text x="'+x(tm)+'" y="'+(bottom+17)+'" text-anchor="'+anchor+'">'+tm.toFixed(tm===.5575||tm===.5625?4:3)+'</text>';
+  }
+  svg+='<path d="M'+l+' '+bottom+'H'+r+'" stroke="#98afab"/><text x="'+(l+r)/2+'" y="'+(height-5)+'" text-anchor="middle">Proper time</text>';
+  const colors=['#006f63','#aa3d20'];
+  for(const [idx,model] of [original,modified].entries()){
+    const [lo,hi]=bands[idx], color=colors[idx];
+    let points='';
+    for(let n=0;n<=100;n++){
+      const tm=(5550+n)/10000;
+      points+=x(tm).toFixed(2)+','+y(model.signal(tm,shift)+offset).toFixed(2)+' ';
+    }
+    svg+='<rect x="'+l+'" y="'+y(hi+offset)+'" width="'+(r-l)+'" height="'+(y(lo)-y(hi))+'" fill="'+color+'" opacity=".13"/>';
+    svg+='<polyline points="'+points+'" fill="none" stroke="'+color+'" stroke-width="2.75"/>';
+  }
+  const cursor=x(t), a=y(out.read0),b=y(out.read12), mark=y(cutoff);
+  svg+='<path d="M'+cursor+' '+top+'V'+bottom+'" stroke="#73908c" stroke-width="1.3"/>';
+  svg+='<path d="M'+l+' '+mark+'H'+r+'" stroke="#132f35" stroke-width="1.4" stroke-dasharray="5 4"/>';
+  const label=cursor>(l+r)/2?l+4:r-4;
+  svg+='<text x="'+label+'" y="'+(mark+4)+'" text-anchor="'+(label===l+4?'start':'end')+'" style="fill:#132f35;paint-order:stroke;stroke:#fff;stroke-width:5;stroke-linejoin:round">0.0103</text>';
+  svg+='<circle cx="'+cursor+'" cy="'+a+'" r="5.6" stroke="#fff" stroke-width="1.6" fill="'+colors[0]+'"/>';
+  svg+='<path d="M'+cursor+' '+(b-7)+'l7 7 -7 7 -7 -7z" stroke="#fff" stroke-width="1.6" fill="'+colors[1]+'"/>';
+  plot.innerHTML=svg;
+  plot.setAttribute('aria-label','At time '+t.toFixed(4)+' the original signal reads '+out.read0.toFixed(7)+' and the alternative reads '+out.read12.toFixed(7)+'. The dividing line is 0.0103.');
+}
+function refresh(){
+  const t=+$('clock').value,shift=+$('shift').value,offset=+$('offset').value;
+  const value=sample(t,shift,offset);
+  for(const [key,x,n] of [['tv',t,4],['yv',shift,4],['dv',offset,5]])$(key).value=x.toFixed(n);
+  for(const [key,x] of Object.entries(value)){
+    const id=key==='x0'?'raw0':key==='x12'?'raw12':key;
+    $(id).value=(Math.abs(x)<5e-11?0:x).toFixed(id.startsWith('contrast')?9:8);
+  }
+  graph(t,shift,offset,value);
+  const inside=(v,i)=>v>=bands[i][0]&&v<=bands[i][1];
+  const ok=inside(value.x0,0)&&inside(value.x12,1);
+  $('answer').textContent=!ok?'Check the calculation':value.margin>0?'One above, one below':'No clear separation';
+  $('meaning').textContent=ok?'Both values lie in their predicted bands. The margin is the distance from the dividing line to the closer reading.':'A computed value lies outside the interval. Compare with the archived calculation.';
+}
+function preset(t,shift,offset){
+  $('clock').value=t;
+  $('shift').value=shift;
+  $('offset').value=offset;
+  refresh();
+}
+$('early').onclick=()=>preset(.555,-.003,-.0004);
+$('late').onclick=()=>preset(.565,.003,.0004);
+$('low').onclick=()=>{ $('offset').value=-.0004;refresh() };
+$('reset').onclick=()=>preset(.56,0,0);
+for(const e of document.querySelectorAll('input'))e.addEventListener('input',refresh);
+window.addEventListener('resize',refresh);
+$('bands').textContent='Even with independent offsets of up to 0.0004 either way, the original stays above 0.0110 and the other below 0.0096. This margin holds throughout the control ranges.';
+refresh();
+</script>
+</body></html>

@@ -23,6 +23,7 @@ Next-observation follows R110. Copies of earlier studies in a kit’s Source fol
 | [Inside-R112.Bridge](#inside-r112bridge) | When two laws give the same length | 13 |
 | [Inside-R113.Bridge](#inside-r113bridge) | When a clock can hide the law it measures | 14 |
 | [Inside-R114.Bridge](#inside-r114bridge) | How many clocks does it take to identify a law? | 17 |
+| [Inside-R115.Bridge](#inside-r115bridge) | Can an observer separate a physical law from the material used to measure it? | 14 |
 | [Next-observation.Window](#next-observationwindow) | Two local observations can replace a stored prediction | 4 |
 
 ## Inside-R102.Clock
@@ -353,6 +354,27 @@ Next-observation follows R110. Copies of earlier studies in a kit’s Source fol
 | [`BO114.internal_phase`](../papers/observation-2026-12-24/Inside-R114/Bridge.lean#L134) | — | — |
 | [`BO114.passive_cost`](../papers/observation-2026-12-24/Inside-R114/Bridge.lean#L137) | — | — |
 | [`BO114.passive_charge`](../papers/observation-2026-12-24/Inside-R114/Bridge.lean#L139) | — | — |
+
+## Inside-R115.Bridge
+
+[Open `papers/observation-2026-12-24/Inside-R115/Bridge.lean`](../papers/observation-2026-12-24/Inside-R115/Bridge.lean) · 161 lines · [Study](../papers/observation-2026-12-24/Inside-R115/README.md) · [Compiler report](../papers/observation-2026-12-24/Inside-R115/Bridge-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`BO115.weighted_deriv`](../papers/observation-2026-12-24/Inside-R115/Bridge.lean#L19) | — | — |
+| [`BO115.wave_integral`](../papers/observation-2026-12-24/Inside-R115/Bridge.lean#L30) | — | — |
+| [`BO115.components`](../papers/observation-2026-12-24/Inside-R115/Bridge.lean#L49) | — | — |
+| [`BO115.identify`](../papers/observation-2026-12-24/Inside-R115/Bridge.lean#L55) | — | — |
+| [`BO115.read_error`](../papers/observation-2026-12-24/Inside-R115/Bridge.lean#L58) | — | — |
+| [`BO115.launch_compatibility`](../papers/observation-2026-12-24/Inside-R115/Bridge.lean#L77) | — | — |
+| [`BO115.path_gradient`](../papers/observation-2026-12-24/Inside-R115/Bridge.lean#L82) | — | — |
+| [`BO115.hidden_isotropic`](../papers/observation-2026-12-24/Inside-R115/Bridge.lean#L88) | — | — |
+| [`BO115.shear_pivot`](../papers/observation-2026-12-24/Inside-R115/Bridge.lean#L91) | — | — |
+| [`BO115.repeat_ratio`](../papers/observation-2026-12-24/Inside-R115/Bridge.lean#L99) | — | — |
+| [`BO115.two_terms`](../papers/observation-2026-12-24/Inside-R115/Bridge.lean#L105) | — | — |
+| [`BO115.known_reaction`](../papers/observation-2026-12-24/Inside-R115/Bridge.lean#L115) | — | — |
+| [`BO115.local_missing_flux`](../papers/observation-2026-12-24/Inside-R115/Bridge.lean#L118) | — | — |
+| [`BO115.scan_unique`](../papers/observation-2026-12-24/Inside-R115/Bridge.lean#L124) | — | — |
 
 ## Next-observation.Window
 

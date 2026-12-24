@@ -37,6 +37,8 @@ WHOLE = [
     (obs.SPAN+" · Reading guide", obs.ROOT+"README.md"),
     ("What can an observer rule out from inside?", obs.ROOT+"Inside-R111/README.md"),
     ("A transverse pulse in a linearized model", obs.ROOT+"Inside-R111/Across/README.md"),
+    ("Can a different world give the same answers?", obs.ROOT+"R115.md"),
+    ("Separating a law from its measuring material", obs.ROOT+"Inside-R115/README.md"),
     ("How many clocks does it take to identify a law?", obs.ROOT+"R114.md"),
     ("The number of early readings", obs.ROOT+"Inside-R114/Finite/README.md"),
     ("The pressure of keeping time", obs.ROOT+"R113.md"),
