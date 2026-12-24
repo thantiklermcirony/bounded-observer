@@ -117,14 +117,20 @@ def home():
 <h1>What can you know <em>from inside?</em></h1>
 <p class="intro">Before choosing a geometry, ask what an observer inside the world can actually compare. One exchange rule gives a finite matrix description. How much further can we get when the clock and the memory have to obey the same law?</p>
 <div class="actions"><a class="button" href="records.html">Explore the research <span aria-hidden="true">→</span></a><a class="jump" href="#quick-links">Quick links <span aria-hidden="true">↓</span></a></div>
-<p class="author"><a href="records/Inside-R112/index.html">Try R112</a> · <a href="echo.html">Compare echoes</a> · <a href="observer.html">Check your map</a> · <a href="#first-result">First proof</a> · <a href="intro.pdf">Introduction (PDF)</a></p></div>
+<p class="author"><a href="records/Inside-R113/index.html">Try R113</a> · <a href="echo.html">Compare echoes</a> · <a href="observer.html">Check your map</a> · <a href="#first-result">First proof</a> · <a href="intro.pdf">Introduction (PDF)</a></p></div>
 <img class="heropic" width="620" height="610" src="media/return.svg" alt="An observer sends a signal from a ridge and receives a return from across the sky."></div>
 <div class="strip"><em>Go out. Come back. Compare.</em><span class="footnote">Working research · Independent review open</span></div></div>
 <div class="wrap">'''
-    body+=block('What can a better clock never reveal?', '''<p><strong>R111 · The blind spot.</strong> Imagine all your experiments let fields vary only in time and along one spatial axis. Two laws give exactly the same equations in every one of those experiments. Even a perfect clock cannot tell them apart.</p>
+    body+=block('Can a clock hide the law it measures?', '''<p><strong>R113 · Same two records, different physics.</strong> In one model world every element of the clock material keeps time. In a second, only half do. The clocks change the pressure and the pressure changes expansion. Both worlds can give the same two readings even though a matter interaction is present in just one.</p>
+    <p><a href="records/Inside-R113/index.html">Split one clock into two.</a> Their rates add up to the old rate at every density, so mean energy and pressure stay fixed. The third record reveals the difference. The proof covers a specified continuum model. A physical realization remains open.</p>
+    <p><strong>R111 · The blind spot.</strong> Imagine all your experiments let fields vary only in time and along one spatial axis. Two laws give exactly the same equations in every one of those experiments. Even a perfect clock cannot tell them apart.</p>
     <p><strong>R112 · Turn the wave.</strong> Send a wave across the original direction. In a model where the wave changes gravity and the receiver adds its own energy, the two choices of interaction predict different field strengths at the same station. An offset of up to 0.0004 still leaves room for a decision.</p>
+    <p>Can the wrong law predict exactly the right length? It can if the expansion starts a little faster. <a href="records/Inside-R112/Meter/index.html">Read the same ruler once earlier</a> to see why two measurements identify both the coupling and the starting rate in this model.</p>
     <img src="media/r112-ranges.svg" width="760" height="234" style="display:block;width:100%;max-width:760px;height:auto;margin:1.3rem 0" alt="Predicted field with offset. For η = 12 the range is 0.0076 to 0.0098. For η = 0 the range is 0.0108 to 0.0130. The threshold is 0.0103.">
     <p>The diagram shows the conservative bounds used by the receiver. The interactive experiment gives tighter bounds for the same model. The wave train and the receiver’s mean energy both enter the gravitational equations. Which interaction nature uses remains open.</p><br>'''+links([
+        ('records/Inside-R113/index.html','Try R113'),
+        (obs.READ_URL+'R113.md','Latest guide'),
+        (obs.READ_URL+'Inside-R113/README.md','Three-clock study'),
         ('records/Inside-R112/index.html','Try R112'),
         (obs.READ_URL+'R112.md','Short guide'),
         (obs.READ_URL+'Inside-R112/README.md','Read the mathematics'),

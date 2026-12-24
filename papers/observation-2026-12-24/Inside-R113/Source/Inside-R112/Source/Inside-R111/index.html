@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A pulse across the plane · R111</title>
+<style>
+:root{--ink:#132f35;--muted:#51656b;--paper:#f7f6f0;--teal:#006f63;--rust:#aa3d20;--line:#d0d9d6}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.52 system-ui,sans-serif}
+main{max-width:1100px;margin:auto;padding:28px 4% 54px}nav,.controls,.tabs,.row,.legend{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}nav{border-bottom:1px solid var(--line);padding-bottom:16px}a{color:var(--teal);text-underline-offset:3px}
+h1,h2,strong,output{font-family:Georgia,serif;font-weight:400}h1{font-size:clamp(38px,6vw,65px);line-height:1.02;letter-spacing:-.04em;margin:28px 0 14px}h2{font-size:30px;line-height:1.2;margin:14px 0 10px}p{margin:10px 0 16px;max-width:75ch}
+.kicker,label,button{font-size:13px;font-weight:650;letter-spacing:.06em}label,.kicker{text-transform:uppercase}small,.muted{color:var(--muted)}
+button{cursor:pointer;border:1px solid #98afab;border-radius:7px;background:#fff;padding:9px;color:var(--ink)}button[aria-pressed=true]{color:white;background:var(--ink)}
+.tabs,.legend{justify-content:flex-start;gap:7px}.pad{padding:20px}.box{background:white;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:18px 0}.controls{border-bottom:1px solid var(--line)}input{width:100%;accent-color:var(--teal)}
+.grid{display:grid;grid-template-columns:1.8fr 1fr}.panel{background:#eef2ef;padding:20px}.slider{min-width:170px;flex:1}.legend{font-size:14px;gap:13px;font-weight:650}.e{color:var(--teal)}.b{color:var(--rust)}svg{width:100%;display:block}svg text{fill:#455b60;font:12px system-ui}
+output{font-size:24px;font-variant-numeric:tabular-nums}strong{font-size:clamp(29px,4.5vw,45px);letter-spacing:-.04em}
+.panel p{font-size:15px}.pair{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid #c2d0cb}
+footer{font-size:15px;padding-top:16px;border-top:1px solid var(--line)}.plot{min-width:0}
+@media(max-width:770px){.grid{grid-template-columns:1fr}.pad{padding:14px}.panel{padding:16px}.controls{gap:14px}}
+
+
+h1{font-size:clamp(35px,5vw,56px);max-width:22ch;margin-top:25px}h2{font-size:24px}p{max-width:78ch}.grid{grid-template-columns:1.65fr 1fr}.controls{align-items:start}.slider{min-width:205px}.slider label{font-size:13px;text-transform:none;letter-spacing:.01em}.panel h2{margin:0 0 15px}.panel p{margin-bottom:8px}.panel .pair{padding:8px 0;align-items:center;flex-wrap:wrap;font-size:14px;gap:7px}button{letter-spacing:.01em;font-size:14px}input{height:24px;margin:5px 0}.presets{margin:20px 0 12px}.kicker{font-size:12px}.chart{padding:22px;min-width:0}.chart h2{margin-top:0}.legend{justify-content:start;font-size:14px;gap:18px}.legend b{font-weight:600}.chart p{font-size:14px}#answer{font-size:29px;line-height:1.12;margin:4px 0 12px}.code{font-variant-numeric:tabular-nums}#plot{margin:8px auto}#plot text{font-size:16px}.note{font-size:15px}.small{font-size:14px}.lower{display:grid;grid-template-columns:1fr 1fr;gap:25px}.lower h2{margin:0 0 6px}.lower p{font-size:16px}.strip{border-top:1px solid var(--line);padding:15px 20px;font-size:15px}.strip p{margin:0;max-width:none}footer{margin-top:14px}
+@media(max-width:830px){.grid,.lower{grid-template-columns:1fr}.lower{gap:7px}.chart{padding:14px}.slider{flex-basis:100%}.tabs button{flex:1}#plot text{font-size:18px}nav{gap:6px}}@media(max-width:520px){#plot text{font-size:21px}.tabs button{font-size:13px;padding:7px}.legend{gap:7px}.chart p{margin-bottom:2px}.strip{padding:12px}.slider label{font-size:14px}}
+</style></head><body>
+<main>
+<nav><span class="kicker">Bounded Observer &nbsp; / &nbsp; R111</span><div class="tabs"><a href="README.md">Research</a> · <a href="Across/README.md">Pulse test</a> · <a href="Checks.md">Checks</a></div></nav>
+<h1>What if every test missed the same direction?</h1>
+<p>Two candidate laws give identical answers whenever all fields vary only in time and along one axis. Turn the experiment across that axis. One pulse can now reach a receiver before the other does.</p>
+<div class="tabs presets"><button id="along">Along the axis</button><button id="across">Across it</button><button id="before">Earlier</button><button id="after">Later</button><button id="reset">Reset</button></div>
+<section class="box">
+<div class="controls pad">
+<div class="slider"><div class="row"><label for="clock">Elapsed proper time</label><output id="tv" for="clock"></output></div><input id="clock" type="range" min="400" max="588" value="541" step="1"></div>
+<div class="slider"><div class="row"><label for="eta">Extra coupling η</label><output id="ev" for="eta"></output></div><input id="eta" type="range" min="0" max="12" value="12" step="0.1"></div>
+<div class="slider"><div class="row"><label for="distance">Transverse distance D</label><output id="dv" for="distance"></output></div><input id="distance" type="range" min="2895" max="2905" step="1" value="2900"></div>
+</div>
+<div class="grid">
+<div class="chart">
+<h2 id="mode"></h2>
+<div class="legend"><b class="e">● Original law</b><b class="b">◆ With extra coupling</b></div>
+<svg viewBox="0 0 468 206" id="plot" role="img" aria-label="Travel of two wave fronts relative to a detector"></svg>
+<p class="muted" id="explain"></p>
+</div>
+<div class="panel">
+<span class="kicker">At this instant</span>
+<h2 id="answer" role="status"></h2>
+<div class="pair"><span>Original arrival</span><output id="t0"></output></div>
+<div class="pair"><span>Other arrival</span><output id="t1"></output></div>
+<div class="pair"><span>Arrival gap</span><output id="gap"></output></div>
+<p class="muted" id="report"></p>
+</div>
+</div>
+<div class="strip"><p id="signal"></p></div>
+</section>
+<div class="lower">
+<div><h2>Try the decisive reading</h2><p>Select <b>Reset</b>. At 0.541 ± 0.009, the original law gives a signal above one third of a calibrated unit. The alternative with η = 12 gives zero. The result holds across the displayed placement range.</p></div>
+<div><h2>What this tests</h2><p>These are predictions of two mathematical models. The calculation uses a weak pulse on a prepared background. It assumes a calibrated source and detector. The times are in model units.</p></div>
+</div>
+<footer><a href="Inverse/README.md">Why the laws agree</a> · <a href="Across/results.txt">Rigorous time intervals</a> · <a href="Meter/README.md">Separate clock experiment</a> · <a href="Transfer/README.md">Transmitting the answer</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let cross=true;
+const rate=t=>2*Math.sqrt(t/3)*Math.exp(.075*(t*t-9)+(t-3)/64);
+function compare(k,d,clock){
+ const h=.0001;
+ let j=0,r=0,t0=null,now=null;
+ const speed=t=>cross?rate(t)/Math.sqrt(t)*Math.sqrt(1-k/(t*rate(t)**4)):1;
+ for(let i=0;i<2700;i++){
+  const t=3+i*h,dr=h*speed(t+h/2),dj=h*rate(t+h/2);
+  if(j<=clock&&j+dj>=clock)now=r+dr*(clock-j)/dj;
+  if(r<=d&&r+dr>=d)t0=j+dj*(d-r)/dr;
+  j+=dj;r+=dr;
+ }
+ if(t0===null||now===null)throw Error('outside interval');
+ return {now,t0};
+}
+function refresh(){
+ const eta=+$('eta').value,D=+$('distance').value/10000,clock=+$('clock').value/1000;
+ const d=cross?D:D*Math.sqrt(3)/2;
+ const p=compare(0,d,clock),q=compare(eta,d,clock);
+ for(const [id,v,n] of [['tv',clock,3],['ev',eta,1],['dv',D,4],['t0',p.t0,5],['t1',q.t0,5],['gap',q.t0-p.t0,5]])$(id).value=v.toFixed(n);
+ $('along').setAttribute('aria-pressed',!cross);$('across').setAttribute('aria-pressed',cross);
+ $('mode').innerText=cross?'Across the original axis':'Along the original axis';
+ const at=r=>Math.abs(r-d)<1e-7?0:r>d?1:-1;
+ const state=at(p.now)===0||at(q.now)===0?'At the front':at(p.now)<0?'Neither has arrived':at(q.now)<0?'Only the original has arrived':'Both have arrived';
+ $('answer').innerText=state;
+ $('report').innerText=!cross?'Both equations have the same longitudinal speed.':eta===0?'At zero coupling the two wave equations coincide.':'Arrival marks the leading edge. The signal builds up over a finite width.';
+ $('explain').innerText='Front positions in coordinate distance. The starting physical separation is the same in both directions. Arrival times use numerical integration.';
+ const x=v=>22+v*(420/.355),target=x(d);
+ let svg='<path d="M'+target+' 34v130" stroke="#2a4547" stroke-width="2" stroke-dasharray="6 4"/><text x="'+target+'" y="24" text-anchor="middle">Receiver</text>';
+ for(const [i,obj] of [p,q].entries()){
+   const y=69+65*i,color=i?'#aa3d20':'#006f63',stop=x(obj.now);
+   svg+='<path d="M22 '+y+' H442" stroke="#dae2dd" stroke-width="6"/><path d="M22 '+y+' H'+stop+'" stroke="'+color+'" stroke-width="6"/><text x="22" y="'+(y-18)+'" style="fill:'+color+'">'+obj.now.toFixed(5)+'</text>';
+   svg+=i?'<path d="M'+stop+' '+(y-10)+' l10 10 -10 10 -10 -10z" fill="'+color+'"/>':'<circle cx="'+stop+'" cy="'+y+'" r="9" fill="'+color+'"/>';
+ }
+ svg+='<path d="M22 164H442" stroke="#92aaa1"/><text x="22" y="190">Source</text><text x="'+target+'" y="190" text-anchor="middle">'+d.toFixed(4)+'</text>';
+ $('plot').innerHTML=svg;
+ const complete=r=>r>d+.006;
+ const absent=r=>r<=d;
+ $('signal').innerText=!cross?'Changing the coupling has no effect on this directional comparison.':complete(p.now)&&absent(q.now)?'A detector can report above one third for the original and exactly zero for the alternative in the ideal linear model.':complete(q.now)?'Both fronts have passed by the full pulse width. The leading edge times can still differ.':absent(p.now)?'No part of either pulse has reached the detector.':'The finite pulse width matters here. The leading edge alone does not certify a large signal.';
+}
+for(const el of document.querySelectorAll('input'))el.oninput=refresh;
+$('along').onclick=()=>{cross=false;refresh()};$('across').onclick=()=>{cross=true;refresh()};
+$('before').onclick=()=>{$('clock').value=455;refresh()};$('after').onclick=()=>{$('clock').value=588;refresh()};
+$('reset').onclick=()=>{cross=true;$('eta').value=12;$('distance').value=2900;$('clock').value=541;refresh()};
+refresh();
+</script></body></html>

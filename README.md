@@ -2,7 +2,7 @@
 
 # The Bounded Observer
 
-**Daniel John Murray · Ongoing research through R112 · 24 December 2026**
+**Daniel John Murray · Ongoing research through R113 · 24 December 2026**
 
 Before writing down what the world is made of, ask what someone inside it can do. Send a signal. Receive a return. Keep a mark. Compare it with another. **What mathematical structure must those comparisons have?**
 
@@ -13,7 +13,15 @@ Before writing down what the world is made of, ask what someone inside it can do
 [**Explore the research through 24 December**](https://thantiklermcirony.github.io/bounded-observer/records.html) · [R01–R13](papers/records-2026-12-22/ORDER.md) · [R14](papers/witness-2026-12-22/README.md) · [R15](papers/window-2026-12-22/README.md) · [R16–R22](papers/memory-2026-12-23/README.md) · [R23–R36](papers/renewal-2026-12-23/README.md) · [R37–R40](papers/motion-2026-12-23/README.md) · [R41–R77](papers/measure-2026-12-24/README.md) · [R78–R101](papers/return-2026-12-24/README.md) · [Search the proofs](https://thantiklermcirony.github.io/bounded-observer/records.html#find) · [Reproduce R78–R101](papers/return-2026-12-24/CHECKS.md)
 
 <!-- observation:begin -->
-## What can a better clock never reveal?
+## Can a clock hide the law it measures?
+
+**R113** gives two model worlds with exactly the same final pair of clock states. A matter interaction is present in one and absent in the other. In the first world all the clock material is active. In the second only half is active. The clocks exert pressure, which changes expansion.
+
+Split one clock into two that stop at different densities. The total mean energy and pressure stay the same. The three records together identify the interaction, starting expansion and active fraction across the stated family. The construction assumes a smooth material and gravity sourced by expected stress. Physical realization remains open.
+
+[**Try R113**](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R113/index.html) · [Plain-language guide](docs/observation/R113.md) · [Exact match](docs/observation/Inside-R113/Trigger/README.md) · [Recovery proof](docs/observation/Inside-R113/Decode/README.md) · [What it costs](docs/observation/Inside-R113/Material/Resources.md) · [Files and tests](papers/observation-2026-12-24/Inside-R113/README.md)
+
+### How the experiment changed
 
 **R111** studies two laws of matter. When fields vary only in time and along one spatial axis, the extra interaction drops out of the equations. Repeat any of those experiments with a better clock and the laws still agree. [Send a wave across that axis](docs/observation/Inside-R111/Across/README.md) and the predicted speeds separate.
 
@@ -27,10 +35,10 @@ The detector uses these conservative bounds over proper times 0.555 to 0.565 in 
 
 [**Try R112**](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R112/index.html) · [Two ruler readings](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R112/Meter/index.html) · [Inverse proof](docs/observation/Inside-R112/Meter/README.md) · [Short guide](docs/observation/R112.md) · [Full study](docs/observation/Inside-R112/README.md) · [Receiver](docs/observation/Inside-R112/Receiver/README.md) · [R112 source](papers/observation-2026-12-24/Inside-R112/README.md) · [R111 blind spot](docs/observation/Inside-R111/README.md) · [Directional test](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R111/index.html)
 
-[**R102–R112 in order**](docs/observation/README.md) · [All demonstrations](https://thantiklermcirony.github.io/bounded-observer/records.html#observation) · [211 Lean statements](proofs/observation.md) · [Reproduce the checks](papers/observation-2026-12-24/CHECKS.md) · [Download the collection](https://github.com/thantiklermcirony/bounded-observer/raw/refs/heads/main/papers/Bounded-Observer-R102-R112.zip)
+[**R102–R113 in order**](docs/observation/README.md) · [All demonstrations](https://thantiklermcirony.github.io/bounded-observer/records.html#observation) · [225 Lean statements](proofs/observation.md) · [Reproduce the checks](papers/observation-2026-12-24/CHECKS.md) · [Download the collection](https://github.com/thantiklermcirony/bounded-observer/raw/refs/heads/main/papers/Bounded-Observer-R102-R113.zip)
 
 <details>
-<summary>Open the guide, mathematics and demonstration for each study from R102 through R112</summary>
+<summary>Open the guide, mathematics and demonstration for each study from R102 through R113</summary>
 
 | Guide | Question | Explore |
 |---|---|---|
@@ -46,6 +54,7 @@ The detector uses these conservative bounds over proper times 0.555 to 0.565 in 
 | After R110 | [Can two readings replace a prediction?](docs/observation/Next-observation/README.md) | [Lean](papers/observation-2026-12-24/Next-observation/Window.lean) |
 | [R111](docs/observation/R111.md) | [What if every test has the same blind spot?](docs/observation/Inside-R111/README.md) | [Try it](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R111/index.html) · [Files](papers/observation-2026-12-24/Inside-R111/) |
 | [R112](docs/observation/R112.md) | [When do two readings distinguish a law from a launch condition?](docs/observation/Inside-R112/README.md) | [Try it](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R112/index.html) · [Files](papers/observation-2026-12-24/Inside-R112/) |
+| [R113](docs/observation/R113.md) | [Can the clocks hide the law they measure?](docs/observation/Inside-R113/README.md) | [Try it](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R113/index.html) · [Files](papers/observation-2026-12-24/Inside-R113/) |
 
 The Lean statements cover individual steps. Each paper identifies its written arguments, computational checks and remaining assumptions.
 

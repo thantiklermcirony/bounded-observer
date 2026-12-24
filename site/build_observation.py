@@ -31,7 +31,15 @@ def panel(profile, total):
     page = site+'records/Inside-R112/index.html'
     proof = src+'proofs/observation.md'
     proof_label = f'{total:,} Lean statements' if total is not None else 'Lean statements'
-    short = f'''## What can a better clock never reveal?
+    short = f'''## Can a clock hide the law it measures?
+
+**R113** gives two model worlds with exactly the same final pair of clock states. A matter interaction is present in one and absent in the other. In the first world all the clock material is active. In the second only half is active. The clocks exert pressure, which changes expansion.
+
+Split one clock into two that stop at different densities. The total mean energy and pressure stay the same. The three records together identify the interaction, starting expansion and active fraction across the stated family. The construction assumes a smooth material and gravity sourced by expected stress. Physical realization remains open.
+
+[**Try R113**]({site}records/Inside-R113/index.html) · [Plain-language guide]({root}R113.md) · [Exact match]({root}Inside-R113/Trigger/README.md) · [Recovery proof]({root}Inside-R113/Decode/README.md) · [What it costs]({root}Inside-R113/Material/Resources.md) · [Files and tests]({original}Inside-R113/README.md)
+
+### How the experiment changed
 
 **R111** studies two laws of matter. When fields vary only in time and along one spatial axis, the extra interaction drops out of the equations. Repeat any of those experiments with a better clock and the laws still agree. [Send a wave across that axis]({root}Inside-R111/Across/README.md) and the predicted speeds separate.
 

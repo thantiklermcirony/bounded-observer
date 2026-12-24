@@ -37,6 +37,8 @@ WHOLE = [
     (obs.SPAN+" · Reading guide", obs.ROOT+"README.md"),
     ("What can an observer rule out from inside?", obs.ROOT+"Inside-R111/README.md"),
     ("A transverse pulse in a linearized model", obs.ROOT+"Inside-R111/Across/README.md"),
+    ("The pressure of keeping time", obs.ROOT+"R113.md"),
+    ("A three-register estimate of the law and the instrument", obs.ROOT+"Inside-R113/Decode/README.md"),
     ("A wave that changes the geometry", obs.ROOT+"R112.md"),
     ("The nonlinear experiment and its limits", obs.ROOT+"Inside-R112/README.md"),
     ("R78–R101 · Reading guide", "papers/return-2026-12-24/README.md"),

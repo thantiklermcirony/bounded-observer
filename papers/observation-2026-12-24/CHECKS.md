@@ -1,8 +1,8 @@
-# Reproduce R102–R112
+# Reproduce R102–R113
 
-[Reading order](README.md) · [Portable verifier](verify.py) · [Original inventory](COLLECTION-SHA256.txt) · [Edition inventory](SHA256SUMS.txt) · [Cumulative ZIP](../Bounded-Observer-R102-R112.zip) · [Checksum](../Bounded-Observer-R102-R112.zip.sha256)
+[Reading order](README.md) · [Portable verifier](verify.py) · [Original inventory](COLLECTION-SHA256.txt) · [Edition inventory](SHA256SUMS.txt) · [Cumulative ZIP](../Bounded-Observer-R102-R113.zip) · [Checksum](../Bounded-Observer-R102-R113.zip.sha256)
 
-The primary Lean sources have **211 saved dependency reports**. A dependency report concerns one formal statement under its hypotheses. Several support a single calculation. Nested Source directories retain exact copies of earlier inputs for standalone replays and contribute no additional reports to this count. Each study describes the rest of the argument and its physical assumptions.
+The primary Lean sources have **225 saved dependency reports**. A dependency report concerns one formal statement under its hypotheses. Several support a single calculation. Nested Source directories retain exact copies of earlier inputs for standalone replays and contribute no additional reports to this count. Each study describes the rest of the argument and its physical assumptions.
 
 | Instructions | Formal record | Reproduction files |
 |---|---|---|
@@ -18,6 +18,7 @@ The primary Lean sources have **211 saved dependency reports**. A dependency rep
 | [Follow-up](Next-observation/README.md) | [4 reports](Next-observation/Window-log.txt) · [Lean](Next-observation/Window.lean) | [Calculation](Next-observation/window.py) · [Log](Next-observation/window.txt) · [Files](Next-observation/SHA256SUMS.txt) |
 | [R111](Inside-R111/Checks.md) | [22 reports](Inside-R111/Bridge-log.txt) · [Lean](Inside-R111/Bridge.lean) | [Verifier](Inside-R111/verify.py) · [Replay log](R111-checks.txt) · [Files](Inside-R111/SHA256SUMS.txt) |
 | [R112](Inside-R112/Checks.md) | [13 reports](Inside-R112/Bridge-log.txt) · [Lean](Inside-R112/Bridge.lean) | [Verifier](Inside-R112/verify.py) · [Replay log](R112-checks.txt) · [Files](Inside-R112/SHA256SUMS.txt) |
+| [R113](Inside-R113/Checks.md) | [14 reports](Inside-R113/Bridge-log.txt) · [Lean](Inside-R113/Bridge.lean) | [Verifier](Inside-R113/verify.py) · [Replay log](R113-checks.txt) · [Files](Inside-R113/SHA256SUMS.txt) |
 
 ## Verify the files
 
@@ -31,7 +32,7 @@ This compares the directory byte for byte with the cumulative ZIP and its SHA-25
 
 ## Rerun a result
 
-Open the instructions for the study in the table. Work from its Inside directory, preserving its entire structure. For example, after installing the dependencies listed for R112, run the following in Inside-R112.
+Open the instructions for the study in the table. Work from its Inside directory, preserving its entire structure. For example, after installing the dependencies listed for R113, run the following in Inside-R113.
 
 ~~~text
 python -B verify.py

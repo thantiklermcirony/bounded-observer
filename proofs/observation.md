@@ -21,6 +21,7 @@ Next-observation follows R110. Copies of earlier studies in a kit’s Source fol
 | [Inside-R110.Bridge](#inside-r110bridge) | A gravitational record from a probe present in the initial data | 23 |
 | [Inside-R111.Bridge](#inside-r111bridge) | What can an observer rule out from inside? | 22 |
 | [Inside-R112.Bridge](#inside-r112bridge) | When two laws give the same length | 13 |
+| [Inside-R113.Bridge](#inside-r113bridge) | When a clock can hide the law it measures | 14 |
 | [Next-observation.Window](#next-observationwindow) | Two local observations can replace a stored prediction | 4 |
 
 ## Inside-R102.Clock
@@ -306,6 +307,27 @@ Next-observation follows R110. Copies of earlier studies in a kit’s Source fol
 | [`BO112.exact_recovery`](../papers/observation-2026-12-24/Inside-R112/Bridge.lean#L93) | — | — |
 | [`BO112.noisy_recovery`](../papers/observation-2026-12-24/Inside-R112/Bridge.lean#L100) | — | — |
 | [`BO112.launch_shift`](../papers/observation-2026-12-24/Inside-R112/Bridge.lean#L104) | — | — |
+
+## Inside-R113.Bridge
+
+[Open `papers/observation-2026-12-24/Inside-R113/Bridge.lean`](../papers/observation-2026-12-24/Inside-R113/Bridge.lean) · 167 lines · [Study](../papers/observation-2026-12-24/Inside-R113/README.md) · [Compiler report](../papers/observation-2026-12-24/Inside-R113/Bridge-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`BO113.split_rate`](../papers/observation-2026-12-24/Inside-R113/Bridge.lean#L14) | — | — |
+| [`BO113.joint_read`](../papers/observation-2026-12-24/Inside-R113/Bridge.lean#L17) | — | — |
+| [`BO113.intersection`](../papers/observation-2026-12-24/Inside-R113/Bridge.lean#L24) | — | — |
+| [`BO113.bracket_bound`](../papers/observation-2026-12-24/Inside-R113/Bridge.lean#L52) | — | — |
+| [`BO113.distinct_third`](../papers/observation-2026-12-24/Inside-R113/Bridge.lean#L59) | — | — |
+| [`BO113.decay`](../papers/observation-2026-12-24/Inside-R113/Bridge.lean#L65) | — | — |
+| [`BO113.two_steps`](../papers/observation-2026-12-24/Inside-R113/Bridge.lean#L80) | — | — |
+| [`BO113.three_steps`](../papers/observation-2026-12-24/Inside-R113/Bridge.lean#L87) | — | — |
+| [`BO113.exact_identification`](../papers/observation-2026-12-24/Inside-R113/Bridge.lean#L98) | — | — |
+| [`BO113.decoder_from_records`](../papers/observation-2026-12-24/Inside-R113/Bridge.lean#L107) | — | — |
+| [`BO113.interpolation_sum`](../papers/observation-2026-12-24/Inside-R113/Bridge.lean#L124) | — | — |
+| [`BO113.summed_weights`](../papers/observation-2026-12-24/Inside-R113/Bridge.lean#L127) | — | — |
+| [`BO113.cubic_factor`](../papers/observation-2026-12-24/Inside-R113/Bridge.lean#L140) | — | — |
+| [`BO113.cubic_error`](../papers/observation-2026-12-24/Inside-R113/Bridge.lean#L143) | — | — |
 
 ## Next-observation.Window
 

@@ -1,10 +1,10 @@
 [All studies](README.md) · [Original source](../../papers/observation-2026-12-24/CHECKS.md) · [Interactive collection](https://thantiklermcirony.github.io/bounded-observer/records.html#observation)
 
-# Reproduce R102–R112
+# Reproduce R102–R113
 
-[Reading order](README.md) · [Portable verifier](../../papers/observation-2026-12-24/verify.py) · [Original inventory](../../papers/observation-2026-12-24/COLLECTION-SHA256.txt) · [Edition inventory](../../papers/observation-2026-12-24/SHA256SUMS.txt) · [Cumulative ZIP](../../papers/Bounded-Observer-R102-R112.zip) · [Checksum](../../papers/Bounded-Observer-R102-R112.zip.sha256)
+[Reading order](README.md) · [Portable verifier](../../papers/observation-2026-12-24/verify.py) · [Original inventory](../../papers/observation-2026-12-24/COLLECTION-SHA256.txt) · [Edition inventory](../../papers/observation-2026-12-24/SHA256SUMS.txt) · [Cumulative ZIP](../../papers/Bounded-Observer-R102-R113.zip) · [Checksum](../../papers/Bounded-Observer-R102-R113.zip.sha256)
 
-The primary Lean sources have **211 saved dependency reports**. A dependency report concerns one formal statement under its hypotheses. Several support a single calculation. Nested Source directories retain exact copies of earlier inputs for standalone replays and contribute no additional reports to this count. Each study describes the rest of the argument and its physical assumptions.
+The primary Lean sources have **225 saved dependency reports**. A dependency report concerns one formal statement under its hypotheses. Several support a single calculation. Nested Source directories retain exact copies of earlier inputs for standalone replays and contribute no additional reports to this count. Each study describes the rest of the argument and its physical assumptions.
 
 | Instructions | Formal record | Reproduction files |
 |---|---|---|
@@ -20,6 +20,7 @@ The primary Lean sources have **211 saved dependency reports**. A dependency rep
 | [Follow-up](Next-observation/README.md) | [4 reports](../../papers/observation-2026-12-24/Next-observation/Window-log.txt) · [Lean](../../papers/observation-2026-12-24/Next-observation/Window.lean) | [Calculation](../../papers/observation-2026-12-24/Next-observation/window.py) · [Log](../../papers/observation-2026-12-24/Next-observation/window.txt) · [Files](../../papers/observation-2026-12-24/Next-observation/SHA256SUMS.txt) |
 | [R111](Inside-R111/Checks.md) | [22 reports](../../papers/observation-2026-12-24/Inside-R111/Bridge-log.txt) · [Lean](../../papers/observation-2026-12-24/Inside-R111/Bridge.lean) | [Verifier](../../papers/observation-2026-12-24/Inside-R111/verify.py) · [Replay log](../../papers/observation-2026-12-24/R111-checks.txt) · [Files](../../papers/observation-2026-12-24/Inside-R111/SHA256SUMS.txt) |
 | [R112](Inside-R112/Checks.md) | [13 reports](../../papers/observation-2026-12-24/Inside-R112/Bridge-log.txt) · [Lean](../../papers/observation-2026-12-24/Inside-R112/Bridge.lean) | [Verifier](../../papers/observation-2026-12-24/Inside-R112/verify.py) · [Replay log](../../papers/observation-2026-12-24/R112-checks.txt) · [Files](../../papers/observation-2026-12-24/Inside-R112/SHA256SUMS.txt) |
+| [R113](Inside-R113/Checks.md) | [14 reports](../../papers/observation-2026-12-24/Inside-R113/Bridge-log.txt) · [Lean](../../papers/observation-2026-12-24/Inside-R113/Bridge.lean) | [Verifier](../../papers/observation-2026-12-24/Inside-R113/verify.py) · [Replay log](../../papers/observation-2026-12-24/R113-checks.txt) · [Files](../../papers/observation-2026-12-24/Inside-R113/SHA256SUMS.txt) |
 
 ## Verify the files
 
@@ -33,7 +34,7 @@ This compares the directory byte for byte with the cumulative ZIP and its SHA-25
 
 ## Rerun a result
 
-Open the instructions for the study in the table. Work from its Inside directory, preserving its entire structure. For example, after installing the dependencies listed for R112, run the following in Inside-R112.
+Open the instructions for the study in the table. Work from its Inside directory, preserving its entire structure. For example, after installing the dependencies listed for R113, run the following in Inside-R113.
 
 ~~~text
 python -B verify.py
