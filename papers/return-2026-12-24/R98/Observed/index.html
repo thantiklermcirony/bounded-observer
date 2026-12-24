@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where the qubit model falls short · R98</title>
+<style>
+*{box-sizing:border-box}
+:root{font-family:"Segoe UI",Arial,sans-serif;color:#102f36;background:#f8f6f1;--ink:#102f36;--a:#b84412;--mid:#006e65;--soft:#ccddda;--t:#79dfcc;--o:#ffc383;font-variant-numeric:tabular-nums}
+body{margin:0 auto;padding:0 3% 18px;max-width:1330px}
+header,footer,.between,.controls,.chip,.mainread{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{border-bottom:1px solid var(--soft);padding:14px 0}
+.cap{font-size:12px;text-transform:uppercase;font-weight:700;letter-spacing:1.4px}
+header span:before{content:'';display:inline-block;width:9px;height:9px;margin-right:8px;background:var(--a);border-radius:50%}
+a{color:var(--mid);font-weight:650;text-underline-offset:3px}nav,footer{font-size:14px}nav a+a{margin-left:18px}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;margin:0;letter-spacing:-.03em}
+h1{font-size:clamp(35px,4.8vw,66px);line-height:1.08;margin-top:16px}
+h2{font-size:25px}
+p{margin:0;line-height:1.45}
+.intro{font-size:18px;color:#365358;max-width:1030px;margin:10px 0 19px}
+.intro strong{color:var(--a)}
+main{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(385px,1fr);gap:16px}
+section,aside,details{border-radius:18px;padding:19px 21px;background:#fff;border:1px solid var(--soft)}
+section{background:var(--ink);color:#effaf7;border-color:var(--ink)}
+.key{display:flex;gap:15px;flex-wrap:wrap;font-size:14px;line-height:1.2}
+.a{color:var(--o)}.b{color:var(--t)}
+.key span:before{content:'';display:inline-block;width:9px;height:9px;background:currentColor;border-radius:50%;margin-right:6px}
+.key .b:before{background:none;border:1.5px solid currentColor;width:7px;height:7px}
+.chip{font-weight:600;font-size:14px}
+.mainread{justify-content:flex-start;margin-top:12px;border-top:1px solid #3c595d;padding-top:11px;gap:22px}
+#floor{font-size:47px;line-height:1.04;font-family:Georgia,serif;letter-spacing:-.04em}
+.num{font-size:21px;font-weight:600}
+.small{font-size:14px;color:#c4dadb}
+#gate{margin-left:auto;text-align:right}
+#chart{width:100%;height:342px;margin:9px 0 3px;display:block;touch-action:pan-y;cursor:crosshair}
+#chart text{font:13px "Segoe UI",sans-serif;fill:#cee2df}
+#chart .bold{font-weight:700;font-size:14px}
+#chart .gold{fill:var(--o)}
+#chart .aqua{fill:var(--t)}
+.controls{font-size:14px;display:grid;grid-template-columns:auto 81px 1fr auto;gap:12px}
+button{border:1px solid #557378;border-radius:9px;background:#26484d;color:white;width:37px;height:32px;cursor:pointer;font:19px "Segoe UI",sans-serif}
+button:hover{color:#fff;background:#40676a}
+button:disabled{opacity:.46;cursor:default}
+input{width:100%;margin:0;accent-color:var(--o);cursor:pointer;min-width:0}
+input:focus-visible,button:focus-visible{outline:2px solid var(--t);outline-offset:3px}
+#delay{font-size:18px;font-weight:600}
+.note{font-size:14px;color:#c4dadb;margin:8px 0 0}
+aside{display:flex;flex-direction:column}
+aside .cap,.sub{color:var(--mid)}
+aside h2{margin:5px 0}
+aside p{color:#35545a;font-size:14px}
+#heat{border-collapse:separate;border-spacing:3px;width:calc(100% + 6px);margin:7px -3px 5px;table-layout:fixed;font-size:14px;text-align:center}
+#heat td{padding:4px 0;border-radius:4px;font-weight:600;line-height:19px}
+#heat td:hover{outline:2px solid var(--a);outline-offset:0}
+#heat th{font-size:13px;font-weight:600;color:#285359}
+#heat tr.break th,#heat tr.break td{border-top:5px solid white}
+#heat .area{writing-mode:vertical-rl;transform:rotate(180deg);color:var(--mid);font-weight:700;font-size:12px;letter-spacing:.65px;padding-right:6px;background:#f0f5f3;border-radius:6px}
+#heat th.pref{font-size:12px}
+#heat th.corner{text-align:left;padding-left:3px}
+.scale{height:10px;width:80px;display:inline-block;border-radius:3px;background:linear-gradient(to right,#e8f4f0,#046960);vertical-align:middle;margin:0 6px}
+.asideFoot{display:flex;align-items:center;justify-content:space-between;margin-top:auto;gap:6px;font-size:13px;color:#39595a}
+.asideFoot strong{font-weight:600}
+#mode{display:flex;gap:6px;align-items:center;cursor:pointer}
+#mode input{width:16px;height:16px;accent-color:var(--mid)}
+.explain{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin:16px 0 14px;line-height:1.5;color:#304c50;font-size:15px}
+.explain strong{display:block;margin-bottom:3px;font-size:16px;color:var(--ink)}
+details{padding:11px 17px;font-size:15px}
+summary{font-weight:650;cursor:pointer}
+details p{margin-top:9px;max-width:1020px}
+footer{margin-top:13px;color:#3a595b;flex-wrap:wrap;font-size:13px}
+footer a{white-space:nowrap}
+#all{min-width:0;max-width:650px;width:100%;font-size:14px;border-collapse:collapse;margin-top:15px}
+#all td,#all th{border-top:1px solid var(--soft);padding:5px;text-align:right}
+@media(max-width:1030px){main{grid-template-columns:1fr 380px;gap:12px}section,aside{padding:16px}.between,.key{flex-wrap:wrap;gap:8px}.cap{font-size:11px}.num{font-size:18px}#floor{font-size:40px}.small{font-size:13px}.mainread{gap:15px}}
+@media(max-width:840px){body{max-width:730px}main,.explain{grid-template-columns:1fr}.intro{font-size:16px}.explain{gap:12px}.between{gap:10px}#heat td{font-size:15px}.explain{font-size:14px}aside{padding:17px}header{flex-wrap:wrap;padding:12px 0;gap:8px}}
+@media(max-width:490px){body{padding:0 10px 12px}.cap{letter-spacing:1px}.chip{font-size:13px}.key{font-size:13px}.mainread{gap:10px;flex-wrap:wrap}#floor{font-size:34px}.num{font-size:17px}.small{font-size:12px}.controls{grid-template-columns:auto 69px 1fr auto;gap:7px}#delay{font-size:16px}#heat td,#heat th{font-size:11px}#heat th.pref,#heat .area{font-size:10px}.scale{width:52px}section,aside{padding:13px}#chart{height:321px}#chart text{font-size:12px}#chart .bold{font-size:12px}.asideFoot{font-size:12px}#gate{margin-left:auto}h2{font-size:23px}.note{font-size:13px}.intro{font-size:15px}}
+</style>
+<header><span class="cap">Bounded Observer · R98</span><nav><a href="../Residual/README.md">Derivation ↗</a><a href="../Hardware/README.md">Hardware ↗</a></nav></header>
+<h1>Where the qubit model falls short</h1>
+<p class="intro">At 10 of 39 delays, from <strong>500 through 860 ns</strong>, measurements on a superconducting qubit rule out a fixed, normalized four-coordinate linear model with common readout tests, assuming independent shots.</p>
+<main>
+<section>
+<div class="between"><div class="cap">Model error · lower bound</div><div class="key"><span class="a">10 excluded</span><span class="b">29 inconclusive</span></div></div>
+<div class="mainread" aria-live="polite">
+<div><div class="a" id="floor">6.361</div><div class="small" id="legend">percentage points at 500 ns</div></div>
+<div id="gate"><div class="num" id="status">Model excluded</div><div class="small" id="stat">T ≈ 1,910.72</div></div>
+</div>
+<svg id="chart" role="img" aria-label="Lower bound on root mean square model error and the residual score against threshold 84 by delay. The first ten delays exclude the model."></svg>
+<div class="controls"><button id="prev" aria-label="Previous delay">←</button><output for="time" id="delay">500 ns</output><input type="range" min="0" max="38" step="1" value="0" id="time" aria-label="Delay after measurement"><button id="next" aria-label="Next delay">→</button></div>
+<p class="note">Select a point or move the slider to inspect its 72 circuits. A zero lower bound leaves the model unresolved.</p>
+</section>
+<aside>
+<div class="between"><span class="cap">Measured final zeros</span><strong class="sub" id="rowtime">500 ns</strong></div>
+<h2>What the detector saw</h2>
+<p>Rows give the preparation, columns the final test. Each cell shows how often the circuit ended in 0.</p>
+<table id="heat" aria-label="Final zero frequencies by preparation and test"></table>
+<div class="asideFoot"><span>0%<span class="scale"></span>100%</span><label id="mode"><input id="counts" type="checkbox">Show counts / 1,024</label></div>
+</aside>
+</main>
+<div class="explain">
+<p><strong>What fails at short delays?</strong>A fixed qubit model has three free coordinates once probabilities sum to one. The short-delay data require more. The test cannot identify extra physical levels or establish a cause.</p>
+<p><strong>How certain is the bound?</strong>The lower bounds on root-mean-square (RMS) error cover all 39 delays together with at least 99.8% confidence, assuming independent shots within and across the 72 circuits at each delay.</p>
+</div>
+<details><summary>Read the test, the circuit key and all 39 values</summary>
+<p>At each delay the two insertions are an idle and a mid-circuit measurement. The delay runs from the end of the measurement pulse to subsequent operations. The idle serves as a control. We sum both intermediate outcomes of the measurement. There is no postselection. Each of the 72 distinct circuits has 1,024 shots. Cells show percentages rounded to whole numbers by default. Use the checkbox for exact counts.</p>
+<p>Each word is a sequence of intended quarter turns X or Y. The dash means no turn. Read the row word first, then the insertion, then the column word. The 12 rows are six preparations per insertion. A common final readout means that the same six tests act on all twelve preparations, without requiring calibrated gates.</p>
+<p>Subtract the mean from each column of the 12 × 6 frequency table. The score T equals 4 × 1,024 times the sum of the three smallest squared singular values of that centered table. Any trace-preserving four-coordinate model has centered rank at most three. A score above 84 rejects it under the simultaneous noise bound. The lower bound in percentage points is 100 × max(0, √T − √84) / (2√(72 × 1,024)). Values use the certified lower endpoint for T and round down to 0.001 percentage point.</p>
+<p>This is a retrospective calculation on published data. The original study already reported short-delay deviations. The release gives counts, which cannot verify shot independence. The intervals below enclose the computed statistic with deterministic rounding bounds. They are not confidence intervals for a physical parameter. <a href="../Residual/check.py">Calculation</a> · <a href="../Residual/results.txt">Replay</a> · <a href="../Hardware/PD192v1_QILGST_Q3_ZeroDrive_200515-final.txt">Raw file</a></p>
+<table id="all"><thead><tr><th>Delay (ns)</th><th>Score T enclosure</th><th>RMS floor (pp)</th></tr></thead><tbody></tbody></table>
+</details>
+<footer><span>Measured transmon data · K. Rudinger et al. (2021) · <a href="https://doi.org/10.5281/zenodo.5146074">Zenodo dataset</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span><a href="https://arxiv.org/abs/2103.03008">Original experiment ↗</a></footer>
+<script>
+const data=[[500,1910.7163,1910.7166,6.361,[990,515,534,40,519,509,509,38,558,537,989,510,508,476,38,524,529,991,38,540,556,998,536,523,503,996,514,556,33,494,504,505,992,560,557,40,979,662,677,813,748,736,543,571,570,804,524,542,529,610,603,785,536,549,53,516,481,778,330,360,496,555,570,799,529,532,488,598,583,818,535,510]],[540,1567.2783,1567.2786,5.602,[1002,516,531,41,479,470,514,47,534,516,992,464,523,505,39,487,540,995,36,502,547,985,537,473,501,993,494,542,34,503,498,484,991,540,537,31,976,601,584,741,808,814,535,563,537,801,572,576,521,565,524,800,577,578,88,520,499,831,346,342,523,566,545,779,615,579,505,545,541,783,577,594]],[580,1370.4569,1370.4572,5.129,[1005,517,510,31,504,491,495,32,531,497,999,524,526,513,35,485,528,993,45,497,540,994,550,526,497,984,523,538,26,508,500,508,990,552,531,32,957,596,588,664,805,816,505,579,558,733,585,609,518,546,518,765,624,611,44,501,453,857,398,387,504,532,550,740,563,624,507,539,560,776,610,599]],[620,1005.2926,1005.2929,4.15,[996,510,520,34,510,491,536,29,538,496,994,490,523,481,35,486,532,987,49,495,533,991,560,515,485,1002,499,541,28,493,498,553,994,526,564,26,981,563,541,515,846,855,530,532,527,712,617,638,556,553,531,730,625,613,81,502,498,886,466,415,512,532,509,727,631,619,525,531,523,730,640,626]],[660,783.0684,783.0687,3.465,[992,534,494,40,511,495,532,47,528,483,1002,509,504,491,38,480,548,986,29,482,520,997,545,500,467,999,500,506,30,499,511,509,988,502,535,20,953,583,543,455,797,818,504,555,526,659,623,622,539,529,533,695,638,643,47,477,503,903,454,437,502,536,524,653,610,637,519,523,537,688,605,613]],[700,504.329,504.3293,2.447,[999,532,501,34,496,523,532,38,550,501,990,512,540,510,37,487,491,1009,42,507,519,991,564,509,503,1004,539,503,21,488,499,514,992,524,492,38,986,532,545,336,787,791,533,516,533,623,639,625,540,497,518,644,609,642,91,505,490,905,481,497,516,510,533,636,621,632,530,548,515,660,637,631]],[740,371.0956,371.0959,1.859,[993,527,491,38,492,498,514,37,539,498,999,481,518,506,35,513,511,995,32,492,499,992,534,495,499,996,515,558,30,537,489,522,1008,529,526,27,958,541,557,281,713,733,528,551,521,613,608,617,509,554,538,610,607,644,64,519,507,922,493,494,513,490,525,613,601,606,471,540,522,633,607,638]],[780,225.6052,225.6055,1.078,[998,510,525,32,500,495,528,32,535,515,993,506,530,475,32,491,533,990,29,493,550,994,529,500,521,998,507,559,27,500,497,496,999,554,507,38,991,524,535,229,693,700,562,514,483,577,554,599,529,510,531,582,622,606,89,525,510,942,472,480,515,515,499,614,587,594,496,525,523,588,586,580]],[820,142.587,142.5873,0.511,[982,518,521,42,503,515,539,38,553,485,990,503,508,493,44,474,514,989,37,509,520,1003,534,507,496,1002,494,535,23,523,501,509,992,556,537,29,966,512,548,188,670,630,514,520,506,547,568,579,527,519,550,565,576,590,46,499,516,942,512,516,496,511,558,565,585,592,522,520,551,559,551,588]],[860,104.0637,104.064,0.19,[1011,516,490,26,507,479,514,31,543,475,991,507,503,518,42,516,491,993,26,489,502,994,555,536,510,989,496,538,39,506,521,545,992,540,526,30,979,494,516,162,623,646,540,502,517,557,612,580,528,518,511,538,558,575,82,532,532,950,507,509,527,514,524,536,533,576,550,510,486,562,565,583]],[900,70.4948,70.4951,0.0,[997,522,549,24,495,481,529,36,549,492,992,492,530,492,30,483,539,1002,30,490,552,999,542,517,496,994,479,542,27,478,498,530,997,547,512,22,977,528,519,123,604,589,525,501,533,541,532,542,504,516,523,510,594,512,61,501,521,949,519,531,497,515,524,547,588,535,464,538,519,516,559,542]],[940,40.0427,40.043,0.0,[995,508,499,49,520,513,516,33,561,444,1003,502,506,495,26,488,528,999,34,478,508,994,528,504,498,1003,512,533,28,485,514,504,991,546,528,28,980,502,517,102,585,588,519,527,483,531,528,521,560,526,514,525,514,538,95,513,493,958,517,507,535,524,522,519,555,544,502,502,500,530,563,537]],[980,18.4488,18.4491,0.0,[991,536,502,27,507,496,492,39,537,488,996,510,513,505,40,503,513,987,35,493,544,993,540,486,522,999,513,529,27,510,478,528,992,542,549,28,975,521,508,89,540,558,499,523,476,538,538,537,497,521,530,521,548,497,76,515,497,962,495,526,497,526,508,528,527,528,520,516,540,537,515,527]],[1020,14.4492,14.4495,0.0,[999,534,548,48,508,491,520,29,540,503,993,531,502,512,37,469,538,1000,36,514,535,996,524,512,532,999,528,509,31,486,494,514,996,544,522,24,984,527,514,83,524,533,559,492,523,512,534,549,531,514,497,520,513,544,71,513,520,961,526,512,493,505,536,551,528,537,514,522,514,527,533,527]],[1060,13.7851,13.7854,0.0,[992,520,528,44,514,498,534,37,549,491,996,541,521,502,25,509,511,1004,33,519,523,1005,567,501,500,998,491,522,27,503,490,526,984,552,529,30,975,517,503,81,543,547,543,519,492,510,542,533,537,516,529,517,528,525,74,523,550,946,543,503,510,522,516,531,538,535,522,512,540,520,546,533]],[1100,25.0593,25.0596,0.0,[991,539,512,34,490,489,508,28,526,503,998,503,504,466,32,498,522,995,38,495,533,997,538,520,517,996,501,542,34,478,505,540,999,535,541,27,983,506,501,61,526,518,528,519,516,516,566,531,532,531,537,526,544,529,68,512,514,962,531,526,499,491,532,520,499,537,501,496,488,528,522,531]],[1140,12.8796,12.8799,0.0,[994,558,544,34,479,499,514,30,546,497,998,508,517,486,27,475,494,989,39,495,525,984,531,529,515,1001,497,544,29,506,531,543,995,536,513,38,971,516,525,62,510,514,491,504,534,504,521,508,536,489,496,487,531,541,66,516,504,965,491,553,513,505,519,549,499,526,529,509,518,549,498,508]],[1180,13.2712,13.2715,0.0,[998,507,511,36,523,503,520,46,541,493,991,521,538,501,35,523,522,991,36,505,517,1001,574,545,515,988,494,539,34,482,501,489,992,506,547,28,981,504,529,45,509,497,531,503,509,508,529,516,533,482,561,494,526,534,85,513,507,954,534,540,527,511,506,523,531,523,521,523,497,506,515,526]],[1220,25.5846,25.5849,0.0,[988,519,516,43,483,522,492,28,551,486,1001,513,544,492,28,457,535,1003,38,502,501,997,561,499,476,997,540,529,32,505,529,521,995,544,525,31,979,513,527,53,508,528,535,527,519,515,563,539,509,507,512,490,525,534,85,509,509,962,511,507,522,500,510,497,512,520,507,499,505,528,508,505]],[1260,17.4483,17.4486,0.0,[987,540,497,30,488,516,499,38,545,501,989,509,529,517,34,508,532,1001,33,502,502,993,555,530,495,995,484,545,37,519,532,511,988,535,517,25,979,496,550,32,506,529,513,532,517,512,497,540,532,514,535,507,513,509,80,493,521,957,497,513,505,524,536,543,525,515,511,525,541,518,521,493]],[1300,30.1275,30.1278,0.0,[1005,507,500,30,487,465,533,45,540,510,997,490,498,530,48,485,498,982,28,483,525,990,515,503,491,985,487,571,43,495,488,515,1002,544,538,39,965,508,514,52,520,487,512,480,512,459,504,512,509,491,519,492,484,515,90,499,491,958,512,542,491,533,515,510,505,506,525,520,505,498,520,511]],[1340,18.886,18.8863,0.0,[996,505,518,47,468,508,523,38,548,477,1000,506,540,494,25,498,517,998,39,491,537,1002,554,525,485,995,508,525,31,503,493,525,992,558,517,35,980,510,511,38,482,487,533,513,506,504,531,493,535,516,503,474,514,530,94,485,510,944,510,531,530,515,522,532,517,502,524,502,509,513,492,523]],[1380,15.5104,15.5107,0.0,[989,516,510,28,491,511,526,39,551,486,991,503,542,467,52,481,516,989,31,503,529,993,513,503,504,991,509,537,27,512,502,528,987,560,525,25,978,492,518,53,485,518,531,526,530,481,504,512,521,485,515,493,485,517,77,529,510,943,537,536,489,507,496,521,533,527,502,511,508,515,500,489]],[1420,26.9494,26.9497,0.0,[995,501,568,40,521,500,517,35,559,502,993,515,482,496,40,498,498,1001,42,533,533,998,518,514,483,1002,506,557,33,505,493,506,1000,517,514,33,986,536,529,42,497,463,546,526,503,471,529,515,569,518,518,512,498,507,85,528,509,948,512,508,549,502,519,529,534,507,513,511,515,534,509,518]],[1460,28.2485,28.2488,0.0,[1008,518,551,34,502,501,536,47,537,485,998,509,482,525,37,493,520,996,33,498,517,1001,520,508,489,1003,505,524,21,499,477,533,1001,556,500,26,981,524,507,44,475,521,527,516,512,491,527,476,546,539,516,505,530,519,64,502,548,943,525,538,497,518,494,523,529,531,509,492,491,525,507,487]],[1500,32.1132,32.1135,0.0,[997,541,499,39,500,500,503,46,550,483,994,511,521,487,35,502,510,992,32,493,540,996,544,519,501,1001,492,535,28,491,510,509,994,580,529,37,982,506,510,34,521,486,545,527,517,507,525,500,530,535,542,459,523,522,90,517,532,955,531,530,513,540,508,486,519,508,489,483,518,502,478,502]],[1540,20.0301,20.0304,0.0,[993,522,519,35,508,498,502,38,533,499,991,521,518,483,32,486,528,991,41,490,533,997,517,497,560,995,504,529,37,507,497,515,999,561,525,24,986,496,531,45,475,490,529,491,501,472,508,510,572,494,502,483,526,496,81,532,536,963,545,525,566,516,523,504,512,501,521,521,503,519,510,498]],[1580,18.4319,18.4322,0.0,[998,525,522,41,470,514,510,29,550,508,990,493,524,479,40,507,501,997,30,503,536,1000,544,519,546,986,484,556,24,511,505,525,1001,551,523,27,976,530,537,37,495,500,504,533,504,498,534,513,534,505,529,511,531,512,79,522,536,948,536,527,528,522,501,490,484,509,521,521,520,502,522,517]],[1620,18.9396,18.9399,0.0,[995,538,530,36,502,516,496,37,536,519,1002,503,524,486,30,501,548,993,37,510,522,994,545,459,495,997,531,554,37,476,486,507,999,528,537,30,976,497,531,41,508,480,531,499,514,500,528,506,563,501,530,504,491,518,86,501,507,952,503,517,520,544,553,511,506,501,481,527,504,526,506,509]],[1660,18.7274,18.7277,0.0,[998,523,516,30,472,524,508,35,557,520,989,493,510,512,37,484,511,994,31,463,516,996,553,513,493,997,532,536,31,498,517,527,998,523,511,39,976,491,507,38,500,459,543,524,499,500,523,489,510,512,511,520,520,501,80,502,523,944,531,497,513,527,476,541,517,525,513,515,532,521,519,505]],[1700,11.1711,11.1714,0.0,[999,526,538,22,476,504,499,36,549,498,1004,505,506,513,31,517,506,992,38,473,520,1000,554,490,505,993,484,556,32,532,507,529,996,545,513,42,968,557,518,54,473,501,505,510,523,502,501,517,509,491,514,489,511,516,80,514,527,949,525,528,532,507,500,493,509,516,535,504,513,507,538,493]],[1740,17.4821,17.4824,0.0,[999,486,525,42,506,501,543,28,527,512,996,521,511,489,35,531,528,999,30,499,556,990,551,490,490,997,541,544,25,488,500,497,998,544,549,40,978,513,505,39,508,494,521,538,524,473,500,515,530,513,511,468,543,536,87,511,520,952,554,504,531,519,519,504,515,510,540,524,488,511,488,499]],[1780,15.3026,15.3029,0.0,[998,546,508,37,490,523,514,44,525,486,1000,539,519,498,37,495,537,1003,40,513,513,981,541,519,505,995,523,527,38,513,477,538,1006,550,531,23,974,531,526,38,503,474,536,486,526,487,508,509,546,539,525,473,479,515,81,504,529,946,525,530,526,498,532,499,533,515,555,502,511,521,521,515]],[1820,22.3213,22.3216,0.0,[996,549,528,28,505,494,518,40,526,485,986,538,533,514,26,487,524,996,33,529,523,997,561,511,503,999,535,553,29,494,484,523,998,526,549,24,982,508,529,41,482,485,514,538,530,480,520,517,542,493,520,509,512,505,97,507,540,933,530,530,546,517,546,496,522,494,508,485,520,520,517,495]],[1860,23.5663,23.5666,0.0,[995,536,503,32,483,531,544,38,534,503,994,503,506,504,40,487,532,993,47,519,505,983,537,520,488,998,502,546,31,485,489,529,1004,560,554,34,980,505,522,56,485,488,517,504,517,473,497,497,551,507,517,508,492,490,65,503,524,952,534,545,529,486,514,511,533,488,541,518,504,514,481,496]],[1900,19.467,19.4673,0.0,[988,512,519,44,477,478,521,35,548,511,998,487,511,492,28,525,500,993,37,496,540,990,533,520,527,997,526,520,36,504,532,497,996,539,528,33,974,537,527,37,497,488,515,505,496,495,513,508,550,489,470,505,511,533,90,516,513,944,523,511,544,480,517,499,508,509,516,542,537,476,509,495]],[1940,20.2144,20.2147,0.0,[999,523,533,24,507,480,524,23,588,497,999,506,541,526,37,509,543,1004,37,502,495,995,564,524,496,999,497,565,24,505,507,523,1004,547,518,28,985,489,520,44,464,497,553,534,521,486,492,491,534,523,508,495,503,510,101,494,538,928,507,514,527,507,513,523,516,504,531,522,521,504,510,509]],[1980,21.9204,21.9207,0.0,[991,506,509,28,490,493,514,32,538,487,989,537,522,496,45,488,536,986,49,503,517,1001,542,510,513,993,505,551,31,497,496,545,993,532,554,27,979,513,526,34,479,505,537,509,521,476,499,464,551,496,517,484,520,547,85,512,532,950,541,551,515,528,526,504,527,484,514,505,488,495,523,522]],[2020,24.4828,24.4831,0.0,[996,497,509,29,487,498,510,41,553,476,989,522,524,496,41,497,504,1000,35,503,552,993,521,527,481,1001,536,526,28,488,532,490,995,506,508,24,980,519,539,43,483,461,537,509,523,490,497,516,546,500,505,489,517,513,77,494,493,955,503,522,525,536,517,513,531,521,537,511,494,518,516,498]]];
+const $=s=>document.getElementById(s), svg=$('chart'), words=['–','X','Y','XX','XXX','YYY'];
+let i=0, xlo=0,xhi=0;
+const fmt=t=>t.toLocaleString('en-US');
+function render(){
+ const W=Math.round(svg.clientWidth),H=Math.round(svg.clientHeight),small=W<485;
+ const L=28,R=W-17,A=25,B=H*.51,C=B+49,D=H-42;
+ const x=k=>L+(R-L)*k/38,y=q=>B-(B-A)*q/7,z=q=>D-(D-C)*Math.log(q/10)/Math.log(230);
+ xlo=L;xhi=R;
+ let a=[];
+ const rect=(x,y,w,h,fill)=>a.push('<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+fill+'"/>');
+ const line=(x,y,b,d,color='#38555a',width=1,dash='')=>a.push('<line x1="'+x+'" x2="'+b+'" y1="'+y+'" y2="'+d+'" stroke="'+color+'" stroke-width="'+width+'" stroke-dasharray="'+dash+'"/>');
+ const txt=(x,y,t,align='start',css='')=>a.push('<text x="'+x+'" y="'+y+'" text-anchor="'+align+'" class="'+css+'">'+t+'</text>');
+ const dot=(x,y,r,fill,stroke,sw=1.3)=>a.push('<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+sw+'"/>');
+ rect(L-5,A,x(9.5)-L+5,B-A,'#283e40');
+ rect(L-5,C,x(9.5)-L+5,D-C,'#283e40');
+ txt(0,14,'RMS floor · percentage points','start','bold');
+ for(const q of [0,2,4,6]){line(L-5,y(q),R+3,y(q));txt(L-11,y(q)+4,q,'end')}
+ txt(0,B+35,'Residual score T · log scale','start','bold');
+ for(const q of [10,1000]){line(L-5,z(q),R+3,z(q));txt(21,z(q)+4,q===10?'10':'1k','end')}
+ line(L-4,z(84),R+4,z(84),'#ffce96',1.25,'4 4');
+ txt(R,z(84)-6,'Threshold 84','end','gold bold');
+ const step=small?[0,10,22,38]:[0,5,10,15,20,25,30,35,38];
+ for(const k of step){line(x(k),D+2,x(k),D+5,'#759498');txt(x(k),D+18,data[k][0],'middle')}
+ txt((L+R)/2,H-5,'Delay after measurement (ns)','middle','bold');
+ const col=k=>k<10?'#ffc383':'#79dfcc';
+ const fill=k=>k<10?col(k):'#102f36';
+ const s=Math.min(4,Math.max(1.9,(R-L)/120));
+ line(x(i),A-3,x(i),B+7,col(i),1.2,'3 3');line(x(i),C-3,x(i),D,col(i),1.2,'3 3');
+ data.forEach(([time,l,h,f],k)=>{
+  if(f>0)rect(x(k)-s,y(f),2*s,B-y(f),'#d7955a');
+  dot(x(k),y(f),s,fill(k),col(k));
+  dot(x(k),z((l+h)/2),s*.84,fill(k),col(k));
+ });
+ dot(x(i),y(data[i][3]),s+3.5,'none','#fff',1.5);
+ dot(x(i),z((data[i][1]+data[i][2])/2),s+3.5,'none','#fff',1.5);
+ if(W>385){
+   line(x(9)+3,y(.19)-7,x(11)+1,y(2.7),'#eaad74',1.2);
+   txt(x(11)+5,y(2.7)-3,'860 ns · 0.190 pp','start','gold bold');
+   txt(x(11)+5,y(2.7)+15,'Last positive bound','start','');
+ }else{txt(R,y(3),'860 ns · 0.190 pp','end','gold bold')}
+ if(W>450){txt(x(0)+12,y(6.361)+3,'6.361','start','gold bold')}
+ svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.innerHTML=a.join('');
+}
+function table(){
+ const exact=$('counts').checked;
+ let h='<colgroup><col style="width:7%"><col style="width:12%"><col span="6"></colgroup><thead><tr><th class="corner" colspan="2">Prep ↓</th>'+words.map(v=>'<th scope="col">'+v+'</th>').join('')+'</tr></thead><tbody>';
+ for(let r=0;r<12;r++){
+   h+='<tr'+(r===6?' class="break"':'')+'>';
+   if(r%6===0)h+='<th rowspan="6" class="area">'+(r?'MEASURE':'IDLE')+'</th>';
+   h+='<th class="pref" scope="row">'+words[r%6]+'</th>';
+   for(let c=0;c<6;c++){
+    const n=data[i][4][6*r+c], p=n/1024;
+    let bg=(p>.70?[113-109*p,166-61*p,157-61*p]:[232-202*p,244-123*p,240-126*p]).map(Math.round).join(',');
+    h+='<td style="background:rgb('+bg+');color:'+(p>.70?'white':'#041c26')+'" title="'+n+' / 1024 · '+(100*p).toFixed(2)+'%">'+(exact?n:Math.round(100*p)+'%')+'</td>';
+   }
+   h+='</tr>';
+ }
+ $('heat').innerHTML=h+'</tbody>';
+}
+function select(k){
+ i=Math.max(0,Math.min(38,k));
+ const [t,l,h,f]=data[i], ns=fmt(t)+' ns';
+ $('legend').textContent='percentage points at '+ns;$('delay').textContent=ns;$('rowtime').textContent=ns;
+ $('time').value=i;$('time').setAttribute('aria-valuetext',ns);
+ $('floor').textContent=f.toFixed(3);$('floor').className=f?'a':'b';
+ $('status').textContent=f?'Model excluded':'Inconclusive';
+ $('stat').textContent='T ≈ '+((l+h)/2).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+ $('prev').disabled=i===0;$('next').disabled=i===38;
+ table();render();
+}
+$('prev').onclick=()=>select(i-1);$('next').onclick=()=>select(i+1);
+$('time').oninput=e=>select(Number(e.target.value));
+$('counts').onchange=table;
+function hit(e){select(Math.round((e.clientX-svg.getBoundingClientRect().left-xlo)*38/(xhi-xlo)))}
+svg.addEventListener('pointerdown',hit);svg.addEventListener('pointermove',e=>{if(e.buttons===1)hit(e)});
+$('all').querySelector('tbody').innerHTML=data.map(([t,l,h,f])=>'<tr><td>'+t+'</td><td>'+l.toFixed(4)+' – '+h.toFixed(4)+'</td><td>'+f.toFixed(3)+'</td></tr>').join('');
+window.addEventListener('resize',render);
+select(0);
+</script>
+</html>

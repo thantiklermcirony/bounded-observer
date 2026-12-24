@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>How long is the answer there? · Bounded Observer R81</title>
+<script src="model.js" defer></script><script src="app.js" defer></script>
+<style>
+:root{--paper:#f7f6f0;--ink:#103338;--quiet:#415f62;--edge:#c5d3c8;--teal:#07665b;--dark:#0d3036;--mint:#83ebcf;--gold:#ffd083;--mono:'Cascadia Mono',Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.52 'Segoe UI',system-ui,sans-serif}
+main{max-width:1180px;margin:auto;padding:0 32px}header,footer,.row,nav,.key{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+header,footer{padding:17px 0;font-size:14px;color:var(--quiet)}header{border-bottom:1px solid var(--edge)}a{color:var(--teal);text-underline-offset:3px}
+.cap,header b{font:bold 12px/1.5 'Segoe UI',system-ui,sans-serif;letter-spacing:1.45px;text-transform:uppercase}
+header b{color:var(--ink)}header span{padding-left:12px;border-left:1px solid var(--edge);color:var(--teal);margin-left:10px}
+h1,h2,p,figure{margin:0}h1,h2{font:normal clamp(35px,4.7vw,56px)/1.08 Georgia,serif;letter-spacing:-1.5px;margin:25px 0 12px}h2{font-size:clamp(27px,3vw,37px);margin-top:8px}
+em,.cap{color:var(--teal)}p{color:var(--quiet);margin:8px 0}.lead{max-width:890px;font-size:18px}
+.layout{display:grid;grid-template-columns:minmax(0,1.52fr) minmax(361px,1fr);margin:23px 0 16px}
+figure,.panel,.wide{min-width:0;padding:24px 26px}figure{border-radius:16px 0 0 16px;background:var(--dark);color:white;display:flex;flex-direction:column;justify-content:space-between}
+figure .cap,figcaption{color:#c6e6de}figcaption{font-size:14px;margin-top:10px}svg{width:100%;display:block;overflow:visible;font:14px 'Segoe UI',system-ui,sans-serif;fill:#d6e8e2}
+#plot{cursor:crosshair;touch-action:pan-y}#band{fill:#225253}.grid{stroke:#688786;stroke-width:1;stroke-opacity:.52}
+.mint{color:var(--mint);fill:var(--mint)}.gold{color:var(--gold);fill:var(--gold)}.key{font-size:13px;gap:6px;margin:8px 0 0;justify-content:flex-start}.key span{margin-right:9px}
+.panel,.wide{background:#fffefa;border:1px solid var(--edge);border-radius:0 16px 16px 0}.wide{border-radius:16px;margin:19px 0}
+output,.mono,td{font:600 16px var(--mono);font-variant-numeric:tabular-nums;color:var(--teal)}figure output{color:white}button,input{font:inherit;cursor:pointer}
+button{padding:7px;border:1px solid #abc3b4;border-radius:8px;background:#f5f8f3;font-weight:650;color:var(--teal)}
+button:hover{background:#dcf2e9}button[aria-pressed=true]{color:white;background:var(--teal);border-color:var(--teal)}
+:focus-visible{outline:3px solid #c1830b;outline-offset:3px}input[type=range]{width:100%;accent-color:var(--teal);height:24px;margin:5px 0}figure input[type=range]{accent-color:var(--mint)}
+label{font-weight:600}.big{font:normal clamp(36px,3.8vw,47px)/1.1 Georgia,serif;color:var(--teal);letter-spacing:-1px;margin:3px 0 6px}
+.big.mint{color:var(--mint)}.depths{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin:10px 0 6px}
+.rule{height:1px;background:var(--edge);margin:16px 0}.small{font-size:14px;line-height:1.46}.result{padding:12px 15px;background:#edf5ef;border-radius:10px;color:var(--teal);margin-top:12px}
+.result.low{background:#f9eedc;color:#85521b}.cols{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);gap:32px}
+table{border-collapse:collapse;width:100%;margin:6px 0}th,td{font-size:14px;text-align:right;padding:6px 7px;border-bottom:1px solid #d4e0d8}th{line-height:1.25}td:first-child,th:first-child{text-align:left}tr.sel{background:#def2e8}td button{width:100%;padding:2px}td.gain{color:#815423}.out{font-family:var(--mono);font-size:14px}
+#rangebars{display:flex;align-items:stretch;gap:4px;height:19px;margin:12px 0}#rangebars i{flex:1;border-radius:4px;background:#e3eae4}#rangebars i.on{background:#207f70}
+footer{border-top:1px solid var(--edge)}details{margin:14px 0;color:var(--quiet);font-size:14px}summary{font-size:16px;font-weight:600;color:var(--teal);cursor:pointer}
+@media(max-width:870px){.layout,.cols{grid-template-columns:1fr}figure{border-radius:16px 16px 0 0}.panel{border-radius:0 0 16px 16px}.cols{gap:13px}}
+@media(max-width:560px){main{padding:0 13px}figure,.panel,.wide{padding:16px 14px}header b{font-size:11px;letter-spacing:1px}.lead{font-size:16px}th,td{padding:5px 3px;font-size:12px}.key{font-size:12px}.row{gap:5px}svg{font-size:23px}.big{font-size:34px}button{padding:8px 2px}}
+</style><meta name="description" content="In the calibrated model, hiding three preparation signs cuts the chance of 14 successful writes and resets from certainty to less than one in three million at the same input energy.">
+<!-- discovery:start -->
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/records/R81/Demo/">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/records/R81/Demo/">
+<meta property="og:title" content="How long is the answer there? · Bounded Observer R81">
+<meta property="og:description" content="In the calibrated model, hiding three preparation signs cuts the chance of 14 successful writes and resets from certainty to less than one in three million at the same input energy.">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How long is the answer there? · Bounded Observer R81">
+<meta name="twitter:description" content="In the calibrated model, hiding three preparation signs cuts the chance of 14 successful writes and resets from certainty to less than one in three million at the same input energy.">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta name="twitter:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/records/R81/Demo/",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/records/R81/Demo/",
+ "name": "How long is the answer there? · Bounded Observer R81",
+ "description": "In the calibrated model, hiding three preparation signs cuts the chance of 14 successful writes and resets from certainty to less than one in three million at the same input energy.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ },
+ "dateModified": "2026-12-24"
+}
+</script>
+<!-- discovery:end -->
+</head><body><div style="font:500 14px/1.5 system-ui;padding:9px 4%;background:#123f38;color:white"><a style="color:white;text-decoration:underline" href="../../../records.html#R81">← R81 · All studies</a> &nbsp; / &nbsp; <a style="color:white;text-decoration:underline" href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/return-2026-12-24/R81/Demo/index.html">Source</a></div><main>
+<header><b>Bounded Observer <span>R81</span></b><nav><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/return-2026-12-24/R81/README.md">Research guide</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/return-2026-12-24/R81/Depth/README.md">Proof</a></nav></header>
+<h1>How long is the <em>answer</em> there?</h1>
+<p class="lead">A clock can be perfectly reliable at one instant and almost useless at a later reading. Give it nine energy levels, then change how many steps it must finish before anyone can read the answer.</p>
+<div class="layout">
+<figure>
+<div class="row"><div><div class="cap">Ready at this instant</div><div class="big mint" id="here"></div></div>
+<div><div class="cap">Score per launch</div><output id="score"></output></div></div>
+<svg id="plot" viewBox="0 0 560 274" role="img" aria-label="Probability of readiness across one clock period. The middle two thirds are the required window.">
+<rect id="band" x="127" y="30" width="332" height="210" rx="2"/>
+<g id="axes"></g>
+<path id="other" fill="none" stroke="#aac5c5" stroke-dasharray="5 5" stroke-width="1.7"/>
+<path id="limit" stroke="#ffd083" stroke-width="1.8" stroke-dasharray="6 5"/>
+<path id="line" fill="none" stroke="#83ebcf" stroke-width="3.5" stroke-linecap="round"/>
+<text x="293" y="18" text-anchor="middle" fill="#c6e6de">Required reading window</text>
+<line id="cursor" y1="30" y2="240" stroke="white" stroke-width="1.25"/>
+<circle id="marker" r="5.8" fill="#83ebcf" stroke="#08292c" stroke-width="2.4"/>
+</svg>
+<div class="key"><span class="mint">━ Selected clock</span><span id="compare">┄ Eight steps</span><span class="gold">┄ Score of 0.30</span></div>
+<div style="margin-top:16px"><div class="row"><label for="phase">Query time</label><output id="phaseOut"></output></div>
+<input id="phase" type="range" min="0" max="360" step="0.25" value="60">
+<figcaption id="where"></figcaption></div>
+</figure>
+<section class="panel">
+<div class="cap">Fixed budget · 8 energy gaps</div>
+<h2>Change the work</h2>
+<div class="row"><b>Required transitions</b><output id="depthOut"></output></div>
+<div id="depths" class="depths" role="group" aria-label="Required transitions"></div>
+<p class="small" id="explain"></p>
+<div class="rule"></div><div class="cap">Worst readiness in the window</div>
+<div class="big" id="minimum"></div>
+<div class="row"><b>Minimum score</b><output id="worst"></output></div>
+<div class="result small" id="verdict" aria-live="polite"></div>
+<p class="small">The average score on completed runs is √(3/32). Unfinished runs score zero. Keep all launches. Probe once on each fresh run.</p>
+</section>
+</div>
+<div class="cols wide"><section>
+<div class="cap">The price of another step</div><h2>Two steps clear the bar. Three fall short.</h2>
+<p>Only the first two clocks sustain a score of 0.30 throughout the shaded interval. Each row uses its own optimized energy distribution. Select a row to see how the clock behaves.</p>
+<p>The eight-step clock reaches 100% at half a period. Move to the window edge. Only one launch in 65,536 is ready there.</p>
+<button id="edge">Eight steps at the edge</button> <button id="peak">At the peak</button>
+<p class="small">Choose a point on the curve or use the slider. Time is measured in phase radians. One period is 2π.</p></section>
+<section><table aria-label="Worst-case results over the full reading window"><thead><tr><th>Steps</th><th>Minimum<br>ready</th><th>Minimum<br>score</th></tr></thead><tbody id="table"></tbody></table>
+<p class="small">Rounded values. The <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/return-2026-12-24/R81/Depth/results.txt">certified bounds</a> cover every time from π/3 through 5π/3.</p></section></div>
+<div class="cols wide"><section><div class="cap">One operation only</div>
+<h2>Where the bounded law appears</h2>
+<p>Allow the entire operation on the first transition. Vary the number of energy gaps while keeping the same reading window. Each additional gap applies the same bounded addition to the square root of the best guaranteed probability.</p>
+<p class="result out">u₀ = 0<br>uₙ₊₁ = (uₙ + ½) / (1 + uₙ/2)<br>Minimum ready = uₙ²</p>
+</section>
+<section><div class="row"><label for="gaps">Energy gaps</label><output id="gapOut"></output></div>
+<input id="gaps" type="range" min="1" max="12" step="1" value="8">
+<div id="rangebars" aria-hidden="true"></div>
+<div class="cap">Best minimum for one operation</div><div class="big" id="uhl"></div>
+<p class="small" id="uhlNote"></p>
+<p class="small">This slider is a separate comparison. The curve above always uses eight gaps.</p>
+</section></div>
+<details><summary>What the calculation assumes</summary>
+<p>The clock is initialized in a pure state and evolves with a fixed Hamiltonian. The top comparison permits frequencies −4 through 4. For the models shown, a depth of d excludes the first d vectors generated by successive powers of the Hamiltonian on the initial state from the ready subspace. The display uses the complementary subspace and weights from the <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/return-2026-12-24/R81/Depth/witness.json">certificate</a>. No laboratory measurements are included.</p>
+<p>The plotted paths use floating-point projections. The table uses the separate rational bounds. This is a probability at one unknown time, averaged over identically prepared trials. Watching a single clock continuously could disturb it. Storing information over many cycles requires additional resources.</p></details>
+<footer>Daniel John Murray · Bounded Observer R81 <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/return-2026-12-24/R81/Demo/checks.txt">Display checks</a></footer>
+</main></body></html>

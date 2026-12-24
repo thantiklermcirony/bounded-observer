@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can a clock tell which way it is going? · Bounded Observer R89</title>
+<style>
+:root{--ink:#102f38;--dim:#465f68;--blue:#006964;--orange:#a33e14;--edge:#c6d4d4;--cream:#f4f5ef}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1110px;padding:0 24px 40px;margin:auto}
+header,.line,.key,.rail,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--edge);padding:19px 0}
+header strong,.cap,.unit{font-size:.76rem;text-transform:uppercase;letter-spacing:.12em;font-weight:750}
+header strong:before{content:"";display:inline-block;height:.8em;width:.8em;border-radius:50%;margin-right:.65em;background:var(--orange)}
+a{color:var(--blue);text-underline-offset:3px}
+a,button,summary{font-weight:650;font-size:.88rem}
+h1{font:normal clamp(2.1rem,4.4vw,3.1rem)/1.06 Georgia,serif;letter-spacing:-.035em;margin:26px 0 8px}
+h2{font-size:1.12rem;line-height:1.25;margin:0}
+p{margin:.5em 0 0}
+.intro{color:var(--dim);max-width:875px}
+.box,details{background:white;border:1px solid var(--edge);border-radius:16px;padding:22px}
+.board{display:grid;grid-template-columns:minmax(240px,29%) minmax(0,1fr);gap:16px;margin:22px 0 16px}
+.board>*{min-width:0}
+.inputs{background:var(--ink);color:white;border-color:var(--ink)}
+.inputs p{color:#c5dfdf;font-size:.88rem}
+.inputs .cap{color:#b9dfd6}
+.group{margin-top:20px}
+label,.key,.row{font-weight:650;font-size:.92rem}
+.line output{font-size:1.14rem;color:#ffda93;font-weight:670}
+input[type=range]{width:100%;margin:2px 0;height:25px;accent-color:#f2bc61;cursor:pointer}
+input[type=checkbox]{width:18px;height:18px;accent-color:#ffca71;margin:0}
+input:disabled{cursor:default}
+.tick{display:flex;gap:9px;align-items:center;cursor:pointer}
+.rail{font-size:.78rem;color:#c6dadb;margin-top:-4px}
+.action{border-top:1px solid #547178;padding-top:15px;margin-top:19px}
+button{background:white;color:var(--ink);border:1px solid var(--edge);padding:9px 13px;cursor:pointer;border-radius:9px}
+button:hover{background:#eef3f1}
+button:disabled{opacity:.65;cursor:default}
+.reset{background:none;color:white;border:1px solid #879fa3;padding:6px 10px}
+.reset:hover{background:#25484d}
+:focus-visible{outline:3px solid #346bd8;outline-offset:4px}
+.inputs :focus-visible{outline-color:#ffd681}
+.key{justify-content:start;gap:7px 19px;margin:13px 0 16px}
+.raw{color:var(--blue)}
+.kept{color:var(--orange)}
+.key span:before{content:"";display:inline-block;width:11px;height:11px;background:currentColor;margin-right:6px}
+.key .kept:before,.keptbar{background:repeating-linear-gradient(135deg,#a33e14 0px,#a33e14 3px,#f9a974 3px,#f9a974 5px)}
+.unit{color:var(--dim);font-size:.69rem}
+.plot{height:195px;margin:25px 0 38px 44px;position:relative}
+.grid{position:absolute;width:100%;border-top:1px dashed #cfdcda}
+.grid span{position:absolute;right:calc(100% + 6px);transform:translateY(-55%);font-size:.75rem;color:var(--dim)}
+#bars{position:absolute;inset:0;display:flex;border-bottom:1px solid #789395}
+.pair{position:relative;display:flex;align-items:flex-end;justify-content:center;flex:1;min-width:0}
+.pair i{width:40%;max-width:36px}
+.rawbar{background:var(--blue)}
+.pair span{position:absolute;top:calc(100% + 4px);font-size:.77rem;color:var(--dim)}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;border-top:1px solid var(--edge);padding:15px 0 8px}
+.metrics output{font-size:clamp(1.23rem,2.65vw,1.96rem);font-weight:690;letter-spacing:-.04em}
+.metrics small{display:block;font-weight:610}
+#cost{background:#fff3df;color:#72370f;border-radius:8px;padding:10px 12px;font-size:.91rem}
+.turn{display:grid;grid-template-columns:1.15fr 1fr;gap:32px;align-items:center}
+.turn p,details{font-size:.93rem;color:var(--dim)}
+.scale{margin-top:16px;height:4px;background:linear-gradient(to right,var(--blue) 50%,#7a8791 50%);position:relative}
+.scale i{position:absolute;top:50%;border-radius:50%;border:2px solid var(--ink);width:14px;height:14px;transform:translate(-50%,-50%);background:white}
+.scale #now{background:#f4b744;z-index:1}
+.times{display:flex;justify-content:space-between;font-size:.78rem;color:var(--dim);margin:10px 0}
+#branch{font-size:.96rem;font-weight:680}
+details{margin-top:14px;padding:15px 22px}
+summary{cursor:pointer;color:var(--ink)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:12px 0}
+.eq{font:1.06rem/1.65 Georgia,serif;color:var(--ink);overflow-wrap:anywhere}
+#law{font-weight:610;color:var(--blue)}
+table{width:100%;border-collapse:collapse;margin-top:10px}
+th,td{text-align:right;border-bottom:1px solid var(--edge);padding:6px}
+th:first-child,td:first-child{text-align:left}
+@media(max-width:800px){
+ .board,.turn,.cols{grid-template-columns:1fr;gap:12px}
+ .inputs{display:grid;grid-template-columns:1fr 1fr;gap:14px 22px}
+ .group,.action{margin:0}
+ .inputs>.line,.action{grid-column:1/-1}
+ .action{display:flex;flex-wrap:wrap;gap:8px 16px}
+ .action p{margin:0}
+}
+@media(max-width:540px){
+ main{padding:0 12px 28px}
+ .box,details{padding:15px}
+ header{padding:12px 0}
+ h1{margin-top:16px}
+ .inputs{gap:10px 14px}
+ #timefield{grid-column:1/-1}
+ .line{gap:2px 7px}
+ label{font-size:.83rem}
+ .plot{height:155px;margin-left:38px}
+ .key{font-size:.81rem}
+ .metrics{grid-template-columns:1fr 1fr;gap:5px}
+ .metrics>div:last-child{grid-column:1/-1;display:flex;align-items:center;gap:9px;justify-content:space-between}
+ .unit{display:none}
+ table{font-size:.79rem}
+ th,td{padding:6px 1px}
+}
+@media(print){.board,.turn{display:block}.box{break-inside:avoid}.inputs{display:none}*{print-color-adjust:exact}}
+</style>
+<meta name="description" content="For two specified clock preparations at tolerance 0.001, the best guaranteed acceptance rises from 17.29% after counting to 32.50% with coherent access.">
+<!-- discovery:start -->
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/records/R89/Demo/">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/records/R89/Demo/">
+<meta property="og:title" content="Can a clock tell which way it is going? · Bounded Observer R89">
+<meta property="og:description" content="For two specified clock preparations at tolerance 0.001, the best guaranteed acceptance rises from 17.29% after counting to 32.50% with coherent access.">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Can a clock tell which way it is going? · Bounded Observer R89">
+<meta name="twitter:description" content="For two specified clock preparations at tolerance 0.001, the best guaranteed acceptance rises from 17.29% after counting to 32.50% with coherent access.">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta name="twitter:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/records/R89/Demo/",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/records/R89/Demo/",
+ "name": "Can a clock tell which way it is going? · Bounded Observer R89",
+ "description": "For two specified clock preparations at tolerance 0.001, the best guaranteed acceptance rises from 17.29% after counting to 32.50% with coherent access.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ },
+ "dateModified": "2026-12-24"
+}
+</script>
+<!-- discovery:end -->
+</head>
+<body><div style="font:500 14px/1.5 system-ui;padding:9px 4%;background:#123f38;color:white"><a style="color:white;text-decoration:underline" href="../../../records.html#R89">← R89 · All studies</a> &nbsp; / &nbsp; <a style="color:white;text-decoration:underline" href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/return-2026-12-24/R89/Demo/index.html">Source</a></div>
+<main>
+<header><strong>Bounded Observer · R89</strong><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/return-2026-12-24/R89/README.md">Study guide ↗</a></header>
+<h1>Can a clock tell which way it is going?</h1>
+<p class="intro">Start a clock at position 0. It reaches the far end at time <i>T</i>, then returns. Compare repeated runs at the same instant. A filter can favor higher positions by rejecting some runs. How much does that change the reading?</p>
+<noscript>This offline experiment needs JavaScript.</noscript>
+<div class="board">
+<section class="box inputs" aria-label="Clock settings">
+  <div class="line"><span class="cap">Experiment</span><button class="reset" id="reset" type="button">Reset</button></div>
+  <div class="group" id="timefield">
+    <div class="line"><label for="t">Time · t/T</label><output id="time" for="t">0.50</output></div>
+    <input id="t" type="range" value="0.5" min="0" max="2" step="0.01">
+    <div class="rail"><span>0</span><span>1 · turn</span><span>2</span></div>
+  </div>
+  <div class="group">
+    <div class="line"><label for="h">Layers · h</label><output id="layers" for="h">16</output></div>
+    <input id="h" type="range" value="16" min="1" max="32" step="1">
+    <div class="rail"><span>1</span><span>32</span></div>
+  </div>
+  <div class="group">
+    <div class="line"><label for="a">Filter · a</label><output id="gain" for="a">2.00</output></div>
+    <input id="a" type="range" value="2" min="0.25" max="4" step="0.05">
+    <div class="rail"><span>¼</span><span>4</span></div>
+  </div>
+  <div class="action">
+    <label class="tick"><input type="checkbox" id="enabled" checked>Apply filter</label>
+    <p>Below 1 favors lower positions. Above 1 favors higher positions. At 1 every run passes.</p>
+  </div>
+</section>
+<section class="box" aria-label="Probability distributions">
+  <div class="line"><h2>Where is the clock?</h2><span class="unit">Position j · probability</span></div>
+  <div class="key"><span class="raw">All runs</span><span class="kept">Passing runs only</span></div>
+  <div class="plot" role="img" id="plot" aria-describedby="cost">
+    <div id="grid" aria-hidden="true"></div>
+    <div id="bars" aria-hidden="true"></div>
+  </div>
+  <div class="metrics">
+    <div class="raw"><small>Mean position</small><output id="mean"></output></div>
+    <div class="kept"><small>Mean if passed</small><output id="given"></output></div>
+    <div><small>Pass probability</small><output id="pass"></output></div>
+  </div>
+  <div id="cost" aria-live="polite"></div>
+</section>
+</div>
+<section class="box turn">
+  <div><h2>Try the other time</h2>
+  <p>The filled dot marks the chosen time. Switch to its mirror across the turn. Each set of bars stays exactly where it was, even with the filter on. A position measurement alone cannot recover the direction.</p></div>
+  <div>
+    <div class="scale" aria-hidden="true"><i id="now"></i><i id="mirror"></i></div>
+    <div class="times" aria-hidden="true"><span>0</span><span>T</span><span>2T</span></div>
+    <div class="row"><output id="branch"></output><button type="button" id="swap">Switch</button></div>
+  </div>
+</section>
+<details open>
+  <summary>How the bounded reading changes</summary>
+  <div class="cols">
+    <div><b>1. Evolve the clock</b>
+    <p>The layer count gives <i>h + 1</i> possible positions. Each bar shows the probability at position <i>j</i> for this ideal clock.</p>
+    <p class="eq">p = sin²(πt / 2T)<br>P(j) = C(h, j) p<sup>j</sup> (1 − p)<sup>h−j</sup></p>
+    <p>Here C(h, j) counts ways to choose j of h. Position probabilities depend on time through p. Times t and 2T − t give the same p.</p></div>
+    <div><b>2. Filter once at the chosen time</b>
+    <p>Multiply the amplitude at j by a<sup>j</sup> / max(1, a<sup>h</sup>). Square its magnitude for the joint probability of position and success. Divide by total success to recover the striped bars.</p>
+    <p class="eq">Success = [(1 − p + a²p) / max(1, a²)]<sup>h</sup><br>p′ = a²p / (1 − p + a²p)</p>
+    <p>The passing runs have the same binomial form with p′ in place of p. Filtering changes the sample. The elapsed time stays fixed.</p></div>
+  </div>
+  <p>Rescale the mean position to the interval [−1, 1] with z = 2p − 1. The filter gives a bounded addition with b = (a² − 1) / (a² + 1).</p>
+  <p class="eq">z′ = 2p′ − 1 = (z + b) / (1 + zb)</p>
+  <p id="law"></p>
+</details>
+<details>
+  <summary>Position probabilities in numbers</summary>
+  <p>Each of the first two probability columns sums to one before rounding. The last column sums to the pass probability.</p>
+  <table>
+   <thead><tr><th scope="col">Position j</th><th scope="col">All</th><th scope="col">If passed</th><th scope="col">At j and passed</th></tr></thead>
+   <tbody id="table"></tbody>
+  </table>
+</details>
+</main>
+<script>
+"use strict";
+function binomial(h,p){
+  const rows=[];
+  let c=1;
+  for(let j=0;j<=h;j++){
+    rows.push(c * p**j * (1-p)**(h-j));
+    c=c*(h-j)/(j+1);
+  }
+  return rows;
+}
+function experiment(h,t,a){
+  const tick=Math.round(100*t);
+  const folded=Math.min(tick,200-tick);
+  const p=folded===50 ? 0.5 : Math.sin(Math.PI*folded/200)**2;
+  const d=1-p+a*a*p;
+  const q=a*a*p/d;
+  const success=(d/Math.max(1,a*a))**h;
+  return {p,q,success,z:2*p-1,b:(a*a-1)/(a*a+1),after:2*q-1,
+          raw:binomial(h,p),kept:binomial(h,q)};
+}
+const el=id=>document.getElementById(id);
+function pct(x){
+  if(x===0 || x>=1) return x===0 ? "0%" : "100%";
+  if(x>.99995) return ">99.99%";
+  if(x<1e-5) return (100*x).toExponential(2)+"%";
+  return Number((100*x).toPrecision(4))+"%";
+}
+function chart(m,h){
+  const peak=Math.max(...m.raw,...m.kept);
+  const top=[.2,.3,.4,.5,.6,.8,1].find(x=>x>=peak);
+  const stride=Math.ceil(h/Math.max(2,Math.floor(el("plot").clientWidth/30)));
+  el("grid").innerHTML=[0,1,2,3,4].map(k=>
+    '<div class="grid" style="bottom:'+k*25+'%"><span>'+pct(top*k/4)+'</span></div>').join("");
+  el("bars").innerHTML=m.raw.map((p,j)=>{
+    const label=(j===h || (j%stride===0 && h-j>=stride)) ? j : "";
+    return '<div class="pair" title="j = '+j+' · All '+pct(p)+' · If passed '+pct(m.kept[j])+'">'+
+      '<i class="rawbar" style="height:'+100*p/top+'%"></i>'+
+      '<i class="keptbar" style="height:'+100*m.kept[j]/top+'%"></i><span>'+label+'</span></div>';
+  }).join("");
+  el("plot").setAttribute("aria-label","Position 0 to "+h+" on the horizontal axis. Probability up to "+
+      pct(top)+" vertically. All runs average "+(m.p*h).toFixed(3)+
+      ". Passing runs average "+(m.q*h).toFixed(3)+". Full data in the table below.");
+}
+function update(){
+  const h=+el("h").value,t=+el("t").value,on=el("enabled").checked;
+  const a=on ? +el("a").value : 1;
+  const m=experiment(h,t,a);
+  el("layers").textContent=h;
+  el("time").textContent=t.toFixed(2);
+  el("gain").textContent=on ? a.toFixed(2) : "Off";
+  el("a").disabled=!on;
+  el("mean").textContent=(h*m.p).toFixed(3);
+  el("given").textContent=(h*m.q).toFixed(3);
+  el("pass").textContent=pct(m.success);
+  const n=1/m.success;
+  const odds=n>=1e6 ? n.toExponential(2) : n.toLocaleString("en-US",{maximumFractionDigits:n<2 ? 5 : n<100 ? 3 : 0});
+  el("cost").textContent=n===1 ? "Every run passes. Both distributions agree." :
+    "One success takes about "+odds+" independent runs on average. "+
+    (m.p===m.q ? "At the endpoint, rejection leaves the position unchanged." :
+     "Both samples use the same elapsed time.");
+  el("now").style.left=50*t+"%";
+  el("mirror").style.left=50*(2-t)+"%";
+  el("branch").textContent=t.toFixed(2)+"T · "+
+    (t===0 ? "start" : t===2 ? "back at start" : t===1 ? "turn" : t<1 ? "outward" : "return");
+  el("swap").disabled=t===1;
+  el("swap").textContent=t===1 ? "Times coincide" : "Switch to "+(2-t).toFixed(2)+"T";
+  el("law").textContent="At "+t.toFixed(2)+"T, z = "+m.z.toFixed(4)+", b = "+m.b.toFixed(4)+
+    " and z′ = "+m.after.toFixed(4)+".";
+  el("table").innerHTML=m.raw.map((p,j)=>'<tr><th scope="row">'+j+'</th><td>'+pct(p)+
+    '</td><td>'+pct(m.kept[j])+'</td><td>'+pct(m.kept[j]*m.success)+'</td></tr>').join("");
+  chart(m,h);
+}
+for(const key of ["t","h","a","enabled"]) el(key).addEventListener("input",update);
+el("swap").onclick=()=>{el("t").value=(2-el("t").value).toFixed(2);update();};
+el("reset").onclick=()=>{
+  for(const key of ["t","h","a"]) el(key).value=el(key).defaultValue;
+  el("enabled").checked=true;
+  update();
+};
+window.addEventListener("resize",update);
+update();
+</script>
+</body>
+</html>

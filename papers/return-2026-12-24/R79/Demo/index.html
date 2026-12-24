@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Can we spend the same phase twice? · Bounded Observer R79</title>
+<script defer src="model.js"></script>
+<script defer src="app.js"></script>
+<style>
+:root{--paper:#f6f5ef;--ink:#123438;--muted:#425d62;--edge:#c7d3ca;--teal:#07665b;--dark:#0d3036;--mint:#83ebcf;--gold:#ffd083;--pale:#c0d6e3;--mono:'Cascadia Mono',Consolas,monospace;color-scheme:light}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);margin:0;font:16px/1.5 'Segoe UI',system-ui,sans-serif}
+main{max-width:1196px;margin:auto;padding:0 32px}
+header,footer,.row,.key,.brand,.choices,.pair,.tags{display:flex;align-items:center}
+header,footer,.row,.tags{justify-content:space-between;gap:10px}
+header,footer{padding:17px 0;font-weight:600;font-size:13px}
+header{border-bottom:1px solid var(--edge)}
+footer{border-top:1px solid var(--edge);margin-top:28px;flex-wrap:wrap}
+.brand,.key,.choices,.pair{gap:12px}
+.brand,.cap{font-weight:700;text-transform:uppercase;letter-spacing:1.45px}
+.cap{font-size:12px}
+.brand b{border-left:1px solid var(--edge);padding-left:12px;color:var(--teal)}
+.badge{color:var(--muted)}
+.badge::before{content:'';display:inline-block;height:8px;width:8px;border-radius:50%;margin:0 7px 1px 0;background:#a85b22}
+a{color:var(--teal);text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+h1,h2,h3,p,figure,fieldset{margin:0}
+h1,h2{font:normal clamp(36px,4.7vw,58px)/1.08 Georgia,serif;letter-spacing:-1.5px;margin:24px 0 10px}
+h2{font-size:clamp(31px,3.45vw,41px);margin:8px 0 10px}
+em{color:var(--teal)}
+.lead{font-size:17px;max-width:985px;color:var(--muted)}
+.experiment{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(350px,1fr);margin:21px 0 18px;box-shadow:0 3px 10px #1234380c;border-radius:17px}
+figure{display:flex;flex-direction:column;background:var(--dark);color:white;min-width:0;border-radius:16px 0 0 16px;padding:23px 27px}
+figure .cap,.tags{color:#c1e2d9}
+.key{font-size:14px;gap:8px 21px;flex-wrap:wrap;margin:15px 0 4px}
+.key span{display:flex;align-items:center;gap:7px}
+.key i{width:20px;border-top:3px solid var(--gold)}
+.key .balanced{border-color:var(--mint)}
+.key .reset{border-color:var(--pale);border-top-style:dashed}
+.graph{flex:1;min-height:257px;display:grid;grid-template-columns:92px 1fr 92px;padding:34px 0 30px}
+.tags{font-size:13px;margin-top:22px;letter-spacing:.35px}
+.axis{position:relative;font:600 16px/1.2 var(--mono)}
+.axis span{position:absolute;transform:translateY(-50%)}
+.left span{left:0}.right span{right:0}
+.graph svg{overflow:visible;width:100%;height:100%}
+.graph .field{position:relative}
+.field svg{position:absolute;inset:0}
+.field b{position:absolute;width:12px;height:12px;display:block;transform:translate(-50%,-50%);border-radius:50%;border:2px solid var(--dark);background:currentColor;pointer-events:none}
+.field b:nth-child(2){left:0;top:0}.field b:nth-child(3){left:100%;top:0}
+.field b:nth-child(4){left:0}.field b:nth-child(5){left:100%}
+.field b:nth-child(6){left:100%;top:100%}
+#read[data-focus="now"] .field .gold,#read[data-focus="equal"] .field .mint,#read[data-focus="fresh"] .field .pale{box-shadow:0 0 0 1px currentColor}
+#read[data-focus="now"] .field b:nth-child(2){color:var(--gold)}
+#read[data-focus="fresh"] .field b:nth-child(2){color:var(--pale)}
+#zoom,.fine{font-size:13px;color:#c3dcd7}
+#zoom{border-top:1px solid #436064;padding-top:13px}
+.gold{color:var(--gold)}.mint{color:var(--mint)}.pale{color:var(--pale)}
+.axis .top{top:0}.axis .low{top:100%}
+#read .line{transition:opacity .17s;opacity:.62}
+#read[data-focus="now"] .now,#read[data-focus="equal"] .equal,#read[data-focus="fresh"] .fresh{opacity:1}
+.panel{padding:22px 24px;background:#fffefa;border:1px solid var(--edge);border-left:none;border-radius:0 16px 16px 0;min-width:0}
+.panel .row label,legend,.subtitle{font-weight:650}
+output,.number{font:600 16px var(--mono);font-variant-numeric:tabular-nums;color:var(--teal)}
+input[type=range]{accent-color:var(--teal);width:100%;cursor:pointer;height:28px;margin:10px 0 0;display:block}
+input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #b37613;outline-offset:4px}
+.ends{font:13px var(--mono);color:var(--muted)}
+fieldset{border:0;min-width:0;padding:0}
+legend{padding:0;margin:0 0 8px}
+.pair{gap:5px;margin:13px 0 19px;padding:4px;background:#edf0e9;border-radius:10px}
+.pair label{position:relative;flex:1;text-align:center;cursor:pointer}
+.pair span{display:block;padding:8px 1px;border-radius:7px;font-size:14px;font-weight:650}
+.pair input{position:absolute;inset:0;opacity:0;pointer-events:none}
+.pair input:checked+span{background:var(--teal);color:white}
+.pair input:focus-visible+span{outline:3px solid #b37613;outline-offset:1px}
+.choices{flex-direction:column;align-items:stretch;gap:6px}
+.choices label{cursor:pointer;padding:9px 11px;border:1px solid var(--edge);border-radius:9px;display:flex;align-items:center;gap:9px;font-size:14px;font-weight:600}
+.choices input{margin:0;accent-color:var(--teal);width:17px;height:17px}
+.choices label:has(input:checked){background:#e2f4eb;border-color:var(--teal);color:#075348}
+.choices label:hover{border-color:var(--teal)}
+.choices b{font:600 14px var(--mono);margin-left:auto}
+.response{margin-top:16px;border-top:1px solid var(--edge);padding-top:14px;min-height:98px}
+.response strong{font-weight:650;color:var(--teal)}
+.response p,.note,.copy p{color:var(--muted);font-size:15px;margin-top:5px}
+.note{margin:0 0 14px;max-width:1070px}
+details{border-block:1px solid var(--edge);padding:14px 3px;margin-top:16px}
+summary{font-weight:650;color:var(--teal);cursor:pointer}
+.copy{display:grid;grid-template-columns:1fr 1fr;gap:18px 35px;margin-top:14px}
+.copy b{font-weight:650}
+.part{margin-top:38px}
+.part>.cap{color:var(--teal)}
+.chart{display:block;width:100%;height:auto;overflow:visible;margin:7px 0 5px}
+.chart text{font:14px 'Segoe UI',system-ui,sans-serif;fill:#c8dfdc}
+.chart .tick{stroke:#5c797c;stroke-opacity:.6}
+#timeline{display:flex;justify-content:center}
+#timeline .tags{margin:0 0 6px}
+#memory{margin:20px 0 16px;border-block:1px solid var(--edge);padding:17px 0}
+#bars{display:flex;gap:4px;margin:16px 1px 9px}
+#bars span{flex:1;min-width:0;text-align:center;font:13px var(--mono)}
+#bars span::before{content:'';display:block;height:44px;margin-bottom:6px;background:#2a8c79;border-radius:4px 4px 1px 1px}
+.readout{font-size:15px;display:grid;gap:7px}
+.readout output{font:600 18px var(--mono)}
+small{display:block;color:var(--muted);font-size:13px;line-height:1.5}
+@media(max-width:900px){
+main{padding:0 20px} .experiment{grid-template-columns:minmax(0,1fr) 345px}
+figure{padding:20px 17px}.panel{padding:19px 17px}
+.graph{grid-template-columns:84px 1fr 84px}.axis{font-size:15px}.key{gap:4px 12px}
+}
+@media(max-width:765px){
+main{padding:0 15px}.lead{font-size:16px}
+.experiment,.copy{grid-template-columns:minmax(0,1fr)}
+.panel{border:1px solid var(--edge);border-top:none;border-radius:0 0 15px 15px}
+figure{border-radius:15px 15px 0 0;padding:18px}
+.tags{margin-top:19px}.graph{min-height:228px;padding:25px 0}
+.response{min-height:0}.brand{font-size:11px;letter-spacing:.9px;gap:9px}
+.badge{font-size:12px}.key{font-size:13px}.copy{gap:14px}
+.chart text{font-size:18px}
+}
+@media(max-width:400px){
+header{flex-wrap:wrap}.brand b{padding-left:8px}.badge{font-size:11px}
+figure{padding:16px 14px}.graph{grid-template-columns:75px 1fr 75px}.axis{font-size:14px}
+.panel{padding:18px 14px}.pair span{font-size:13px}.choices label{padding-inline:8px}
+.key i{width:14px}.choices b{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.prob .row{margin:17px 0 6px}.prob b{font:600 17px var(--mono)}
+.track{height:15px;background:#315054;position:relative;border-radius:3px}
+.track i{display:block;height:100%;background:currentColor;color:var(--mint);width:50%;border-radius:3px}
+.track .gold{color:var(--gold)}.track .pale{color:var(--pale)}
+.track:after{position:absolute;content:"";top:-3px;bottom:-3px;width:1px;left:50%;background:white}
+#both{color:var(--teal);background:#e2f4eb;border:1px solid var(--teal);font-family:inherit;font-size:14px;font-weight:600;padding:8px 12px;cursor:pointer;border-radius:8px;margin:16px 0}
+#both:hover{background:#cbeddd}
+@media(max-width:480px){.prob .row{font-size:13px}.prob b{font-size:14px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand">Bounded Observer <b>R79</b></div><span class="badge">Model calculations</span></header>
+<h1>Can we spend the same <em>phase twice?</em></h1>
+<p class="lead">A meter uses a reference to tell two opposite phases apart. Give it a limited number of energy levels and two fresh signals. If it takes the strongest possible reading first, how much can it still see the second time?</p>
+<noscript>This offline model needs JavaScript. The <a href="../Second/results.txt">computed results</a> are also available as text.</noscript>
+<section class="experiment" aria-label="Two readings with a finite reference">
+<figure id="read" data-focus="now">
+<figcaption class="cap" id="metric">X visibility · 2 levels</figcaption>
+<div class="key"><span><i></i>First priority</span><span><i class="balanced"></i>Balanced</span><span><i class="reset"></i>Fresh supply</span></div>
+<div class="tags"><b>First reading</b><b>Second reading</b></div>
+<div class="graph" role="img" aria-label="Comparison of the three strategies" id="graph">
+<div class="axis left"><span class="top" id="first"></span><span id="leftB" class="mint"></span></div>
+<div class="field">
+<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+<path d="M0 0V100 M100 0V100 M0 100H100" stroke="#58787a" stroke-width="1" stroke-dasharray="2 4" fill="none" vector-effect="non-scaling-stroke"/>
+<path d="M0 0H100" class="line fresh" stroke="#c0d6e3" stroke-width="3" stroke-dasharray="9 6" fill="none" vector-effect="non-scaling-stroke"/>
+<path d="M0 0L100 100" class="line now" stroke="#ffd083" stroke-width="3.5" fill="none" vector-effect="non-scaling-stroke"/>
+<path id="equalLine" class="line equal" stroke="#83ebcf" stroke-width="3.5" fill="none" vector-effect="non-scaling-stroke"/>
+</svg>
+<b></b><b class="pale"></b><b class="mint" id="lowL"></b><b class="mint" id="lowR"></b><b class="gold"></b>
+</div>
+<div class="axis right"><span class="top pale" id="top"></span><span id="rightB" class="mint"></span><span class="low gold" id="next"></span></div>
+</div>
+<p id="zoom"></p>
+</figure>
+<div class="panel">
+<div class="row"><label for="size">Reference size</label><output for="size" id="count">2 levels</output></div>
+<input type="range" min="0" max="10" value="0" step="1" id="size" aria-valuetext="2 energy levels">
+<div class="row ends"><span>2</span><span>20 levels</span></div>
+<div class="pair" role="group" aria-label="Response to display">
+<label><input type="radio" name="kind" value="X" checked><span>X visibility</span></label>
+<label><input type="radio" name="kind" value="q"><span>Equal contrast q</span></label>
+</div>
+<fieldset>
+<legend>Choose a strategy</legend>
+<div class="choices">
+<label><input type="radio" name="strategy" value="now" checked>Maximize the first<b id="optNow"></b></label>
+<label><input type="radio" name="strategy" value="equal">Balance both<b id="optEqual"></b></label>
+<label><input type="radio" name="strategy" value="fresh">Replace the reference<b id="optFresh"></b></label>
+</div>
+<small style="margin-top:6px">Numbers at right show the second reading.</small>
+</fieldset>
+<div class="response" aria-live="polite"><strong id="summary"></strong><p id="explain"></p></div>
+</div>
+</section>
+<p id="definition" class="note"></p>
+<p class="note"><b>What carries over?</b> Only the same reference passes between uses. The first record stays separate, the signal leaves, and the next input is independent. The second reading averages over equally likely, hidden first input signs and all first outcomes. Replacing the reference supplies fresh phase information. It costs a second preparation. <a href="../Second/README.md">See the two-reading proof and test</a>.</p>
+<details>
+<summary>How the two readings are calculated</summary>
+<div class="copy">
+<div><b>The first reading</b><p>A two-level signal has energies 0 and 1. The reference has D equally spaced, nondegenerate levels. Total energy is conserved. The greatest first X visibility is cos(π/(D+1)). The two inputs have identical energy probabilities and opposite relative phases. To distinguish them, the reader needs a standard for comparing phases.</p></div>
+<div><b>The next reading</b><p>When the first visibility is maximal, the remaining one is optimized over the allowed ways of returning the reference. The display solves the angle equation numerically. <a href="../Second/results.txt">See the checked values</a>.</p></div>
+<div><b>Balance both</b><p>This strategy maximizes the weaker X reading. The display uses the <a href="../Second/frontier.txt">finite optimization results</a> for the listed sizes. Neither the input sign nor the first outcome is supplied to the second meter.</p></div>
+<div><b>What q means</b><p>The optional conversion maps each visibility g to q = g / √(2 + g²) in the specified R78 model. It requires retuning a separate readout for each use. It compares response strengths, without guaranteeing the statistics of a complete sequence on entangled inputs.</p></div>
+</div>
+</details>
+<section id="echo" class="part">
+<div class="cap">Two levels · Joint readout</div>
+<h2>Can the next answer <em>give away the first input?</em></h2>
+<p class="lead">Change the first signal’s energy. Hold the second signal at the same equal mixture. Only the reference travels between the meters. Sort the second signs by the first input and a difference appears.</p>
+<div class="experiment">
+<figure class="prob">
+<figcaption class="cap">Chance of a positive second sign</figcaption>
+<div class="row"><span>Lower first energy</span><b class="mint" id="lowChance"></b></div>
+<div class="track"><i id="barL"></i></div>
+<div class="row"><span>Higher first energy</span><b class="gold" id="highChance"></b></div>
+<div class="track"><i class="gold" id="barH"></i></div>
+<div class="row"><span>Reset · either energy</span><b class="pale">50.00%</b></div>
+<div class="track"><i class="pale"></i></div>
+<div class="row fine"><span>0%</span><span>50%</span><span>100%</span></div>
+</figure>
+<div class="panel">
+<div class="row"><label for="split">Allocation angle</label><output id="degree" for="split"></output></div>
+<input type="range" id="split" min="0" max="90" step="1" value="30">
+<div class="row ends"><span>Favor first</span><span>Favor next</span></div>
+<button type="button" id="both">Balance both at 30°</button>
+<div class="readout" aria-live="polite">
+<div class="row"><span>First contrast</span><output id="qA"></output></div>
+<div class="row"><span>Next contrast</span><output id="qB"></output></div>
+<div class="row"><span>Difference in chance</span><output id="diff"></output></div>
+</div>
+</div>
+</div>
+<p class="note">This design measures the signal and reference together. At 30° both contrasts reach 0.30619, above the separate reader’s limit of 0.29277. Resetting supplies an independent copy of the average returned state. All individual readings stay the same when the first input labels are hidden. The conditional difference disappears. <a href="../Echo.md">Check the proof and experiment</a>.</p>
+</section>
+<section class="part">
+<div class="cap">A different meter · Nine levels</div>
+<h2>Same energy distribution. <em>Fainter signal.</em></h2>
+<p class="lead">This meter starts with equal amplitudes across nine levels. After every use, the energy probabilities look exactly as they did at the start. Slide forward to see what that check misses.</p>
+<div class="experiment">
+<figure id="timeline">
+<figcaption class="cap">Response on the next signal</figcaption>
+<div class="key"><span><i></i>Phase response b = v</span><span><i class="balanced"></i>Energy response a</span></div>
+<svg class="chart" role="img" aria-label="Phase response decreases over one hundred uses while the energy response is constant" viewBox="0 0 540 246">
+<g id="grid"></g>
+<path id="steady" stroke="#83ebcf" stroke-width="2.5" stroke-dasharray="6 4" fill="none"/>
+<path id="curve" stroke="#ffd083" stroke-width="3.5" fill="none"/>
+<path id="cursor" stroke="#ecf7f9" stroke-width="1.4" fill="none"/>
+<circle id="aDot" r="5" fill="#83ebcf" stroke="#0d3036" stroke-width="2"/>
+<circle id="vDot" r="6" fill="#ffd083" stroke="#0d3036" stroke-width="2"/>
+</svg>
+<div class="tags"><span>Fresh reference</span><span>Prior uses →</span></div>
+</figure>
+<div class="panel">
+<div class="row"><label for="uses">Prior uses</label><output id="prior" for="uses">28</output></div>
+<input id="uses" type="range" min="0" max="100" value="28">
+<div class="row ends"><span>0</span><span>100</span></div>
+<div id="memory">
+<div class="subtitle">Reference energy distribution</div>
+<div id="bars" role="img" aria-label="Each energy level has a probability of one ninth"></div>
+<small>Each of the nine levels still has probability 1/9.</small>
+</div>
+<div class="readout" aria-live="polite">
+<div class="row"><span>Energy response a</span><output id="energy" for="uses"></output></div>
+<div class="row"><span>Phase response b = v</span><output id="phase" for="uses"></output></div>
+<div class="row"><span>Fraction of initial phase response</span><output id="fraction" for="uses"></output></div>
+</div>
+</div>
+</div>
+<p class="note">The meter uses the relationships between neighboring energy levels. Those relationships weaken even while each level keeps its original probability. The histogram averages over equally probable input signs. If you keep the energy input labels, the conditional energy averages differ.</p>
+<p class="note">This curve is calculated for one specific interaction. It uses a different preparation and objective from the two-reading comparison above. <a href="../Return/README.md">Read the construction and its limits</a>.</p>
+</section>
+<footer><span>Daniel John Murray · Bounded Observer · R79</span><a href="../README.md">Study guide ↗</a></footer>
+</main>
+</body>
+</html>

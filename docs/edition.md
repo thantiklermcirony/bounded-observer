@@ -1,5 +1,17 @@
 # What changed through 24 December 2026
 
+[R78–R101](../papers/return-2026-12-24/README.md) add 24 studies on what a record preserves and what another observer can reconstruct. The [proof directory](../proofs/README.md) now covers 954 Lean files with 9,568 public theorems and lemmas, plus 19 private helpers. [1,131 public statements](../proofs/return.md) are additions in this edition. The counts include supporting lemmas. Local checks, the main Lean workflows and empirical replays have separate scopes.
+
+**Three ways to enter the new work**
+
+| Start with | What to look for |
+|---|---|
+| [The observer · R87](../papers/return-2026-12-24/R87/README.md) | A public account can leave several positions open for the person reading it. A personal record can distinguish them. A separate analysis of 2,976 ratings from 50 people found no clear forecasting advantage for a fifth linear summary over four. |
+| [The experiment · R98](../papers/return-2026-12-24/R98/README.md) and [R101](../papers/return-2026-12-24/R101/Map/README.md) | Published qubit counts exclude a proposed memory model at 500 ns. In a different archive the revised reconstruction placed every shuffled field on 13 circuit layouts, even though the proposed error model missed a correlation. |
+| [The dynamical question · R101](../papers/return-2026-12-24/R101/Cone/README.md) | What would motion have to preserve for an observer to keep one binary distinction through every allowed interference experiment? The conditional continuum derivation gives a shared cone. A [working reader](../papers/return-2026-12-24/R101/Engine/README.md) separately shares a gravitational constraint with the matter that powers it. |
+
+The [register](claims.md) adds nine entries. Three are conditional paper results, one is a derivation awaiting checks and one asks for an exact replication on a fresh acquisition. Four preserve failures, including a [forecast that missed on a third layout](../papers/return-2026-12-24/R100/Evidence/README.md). The register now covers 415 selected claims. [Try R101](https://thantiklermcirony.github.io/bounded-observer/records/R101/Explore/index.html) · [Reproduction guide](../papers/return-2026-12-24/CHECKS.md) · [R101 ZIP](../papers/Bounded-Observer-R101.zip)
+
 [R41–R77](../papers/measure-2026-12-24/README.md) add 37 studies, 41 interactive pages, [1,947 additional named Lean entries](../proofs/measure.md) and four selected claims. The [clock comparison](../papers/measure-2026-12-24/R77/Refinement/README.md) shows how conditioning on completed launches hides a difference between two interventions. The [six-state control](../papers/measure-2026-12-24/R77/Port/README.md) separates two gains that one whole family of measurements cannot distinguish. [Verification and archive scope](../papers/measure-2026-12-24/CHECKS.md).
 
 [R37–R40](../papers/motion-2026-12-23/README.md) add four papers and demonstrations on working readers, privacy, time selection and shared motion. The [89 new formal entries](../proofs/motion.md) include the discrete cost inequalities. The full channel and spectral reductions are written proofs. Hardware testing remains open.

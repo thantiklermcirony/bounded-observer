@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>A ring of eleven observers · R95</title>
+<style>
+:root{--ink:#102f36;--soft:#456265;--dark:#102f36;--rule:#cbdad4;--teal:#006c61;--mint:#7ce6d3;--peach:#ffbf7e;--purple:#684798;--violet:#d4bafa}
+*{box-sizing:border-box}
+body{background:#f7f6f0;color:var(--ink);margin:0;font:16px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1180px;margin:auto;padding:0 27px 34px}
+nav,.row,.tabs,.legend,.axis,.line{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between}
+nav{padding:15px 0;border-bottom:1px solid var(--rule)}
+nav span,.cap{font-size:.71rem;text-transform:uppercase;letter-spacing:.12em;font-weight:730}
+nav span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 8px 1px 0;background:#bd4b18}
+a{color:var(--teal);font-weight:650;font-size:.86rem;text-underline-offset:3px}
+h1,h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.025em;line-height:1.08}
+h1{font-size:clamp(2.44rem,5vw,4rem);margin:24px 0 8px;letter-spacing:-.04em;text-wrap:balance}
+h2{font-size:1.65rem;margin:0}
+p,figcaption{font-size:.9rem;color:var(--soft);margin:7px 0 0}
+strong{color:var(--ink)}
+.lead{max-width:910px;font-size:1.05rem}
+button,input,select,label,summary{font:inherit;cursor:pointer}
+button,select{color:inherit;border:1px solid var(--rule);background:white;padding:7px 10px;border-radius:9px;min-height:38px;font-size:.91rem;font-weight:620}
+button:hover,select:hover{border-color:var(--teal)}
+:focus-visible{outline:3px solid #e47c2d;outline-offset:3px}
+input[type=range]{accent-color:var(--teal);margin:3px 0 0;width:100%;height:23px}
+label{font-weight:660;font-size:.89rem}
+output{font-weight:710;color:var(--teal)}
+.model,.readings,.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.model{margin-top:20px;grid-template-columns:1fr 1.03fr}
+section,figure,details{margin:0;min-width:0;padding:21px;border-radius:18px;border:1px solid var(--rule);background:white}
+figure{background:var(--dark);border-color:var(--dark);display:flex;flex-direction:column;justify-content:space-between;color:white}
+.tabs{justify-content:flex-start;gap:6px}
+.tabs button{border-color:#708f90;padding:7px 14px;background:none}
+.tabs button[aria-pressed=true]{background:var(--mint);border-color:var(--mint);color:var(--dark)}
+.tabs button:hover{border-color:var(--mint)}
+.legend{gap:8px 18px;justify-content:center;font-size:.86rem;font-weight:650}
+.legend span:before,.dot:before{content:"";display:inline-block;height:10px;width:10px;background:currentColor;border-radius:50%;margin:0 6px 1px 0}
+.legend .a{color:var(--mint)}
+.legend .b{color:var(--peach)}
+.legend .d{color:var(--violet)}
+.legend .d:before{border-radius:1px;transform:rotate(45deg)}
+figcaption{border-top:1px solid #3d6267;padding-top:10px;color:#d1e1df;font-size:.86rem;min-height:55px}
+svg{display:block;width:100%;font:inherit;overflow:hidden}
+#sky{height:286px;margin:5px 0}
+#reset{font-size:.84rem;min-height:33px;color:var(--teal)}
+.fields{margin-top:14px;gap:10px 12px}
+.fields label{display:block}
+select{display:block;width:100%;margin-top:4px}
+.angle{margin-top:13px}
+.result{border-top:1px solid var(--rule);margin-top:12px;padding-top:14px}
+.result h2{font-size:1.38rem}
+#state{font-size:.75rem;font-weight:710;background:#dcf5e9;color:#00564e;padding:4px 9px;border-radius:7px}
+#state.approx{background:#fff0d7;color:#824210}
+table{font-size:.92rem;text-align:right;width:100%;border-collapse:collapse;margin-top:8px}
+td,th{padding:6px 3px;border-bottom:1px solid #dde7e3}
+th:first-child{text-align:left}
+thead th{font-weight:600;font-size:.81rem;color:var(--soft)}
+td:nth-child(2){font-weight:700}
+#answer tr:first-child .dot:before{background:#087567}
+#answer tr:last-child .dot:before{background:#b55615}
+#answer .dot:before{width:9px;height:9px}
+#reveal{width:17px;height:17px;margin:0;accent-color:var(--teal)}
+.line{justify-content:flex-start;gap:8px;margin-top:12px}
+#truth{background:#eff7f2;border-radius:7px;padding:8px 10px;color:var(--ink);font-size:.85rem}
+.readings{margin-top:16px;background:#eaf4ed;grid-template-columns:1.5fr 1fr;align-items:center;gap:22px}
+.readings>div{min-width:0}
+#series{height:184px;margin-top:4px}
+.legend.trace{justify-content:flex-start;gap:5px 19px}
+.trace span:first-child{color:var(--teal)}
+.trace span:last-child{color:var(--purple)}
+.trace span:last-child:before{border-radius:1px}
+.axis{font-size:.78rem;color:var(--soft);margin-top:-3px}
+.values{margin:10px 0 7px;padding:10px 0;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.values div{font-size:.81rem;font-weight:650}
+.values output{display:block;font:normal 1.55rem/1.3 Georgia,serif}
+#cross{color:var(--purple)}
+.readings h2{font-size:1.46rem}
+details{margin-top:15px;padding:15px 21px}
+summary{font-weight:680}
+details p{line-height:1.58;margin-top:12px;max-width:990px}
+.eq{font:1.04rem/1.6 Georgia,serif;color:var(--ink);overflow-wrap:anywhere}
+footer{font-size:.84rem;color:var(--soft);margin:14px 4px}
+@media(max-width:1000px){main{padding:0 17px 30px}.model{grid-template-columns:.96fr 1.04fr}section,figure{padding:16px}.readings{grid-template-columns:1.3fr 1fr}.result h2{font-size:1.29rem}.legend{gap:5px 11px}.tabs button{padding:6px 10px}.tabs+.cap{display:none}table{font-size:.85rem}figcaption{font-size:.82rem}}
+@media(max-width:800px){.model,.readings{grid-template-columns:1fr;gap:12px;margin-top:14px}nav{padding:13px 0}h1{margin-top:19px}.lead{font-size:.97rem}#sky{height:244px}figcaption{min-height:0}.readings>div+div{padding-top:12px;border-top:1px solid var(--rule)}.values{gap:12px}.tabs+.cap{display:block}.result h2{font-size:1.36rem}}
+@media(max-width:530px){main{padding:0 11px 25px}nav span{font-size:.66rem;letter-spacing:.055em}nav a{font-size:.8rem}.lead{font-size:.94rem}.tabs+.cap{display:none}section,figure,details{padding:13px}.tabs button{font-size:.87rem;flex:1;padding:6px}.tabs{width:100%}h2{font-size:1.4rem}#sky{height:230px}.legend{font-size:.8rem;gap:5px 12px}.fields{gap:10px}.fields label,select,label{font-size:.83rem}select{padding:6px}.dot:before{display:none}.result h2{font-size:1.19rem}table{font-size:.81rem}td,th{padding:6px 2px}p{font-size:.85rem}#series{height:163px}.values output{font-size:1.35rem}}
+@media(max-width:360px){table{font-size:.72rem}h1{font-size:2.19rem}thead th{font-size:.72rem}.legend{gap:5px 9px}.line label{font-size:.79rem}.fields{gap:6px}select{font-size:.78rem;padding:5px}}
+</style>
+<meta name="description" content="In an idealized gravity model, seven calibrated directions can reveal a decay’s fractional energy loss even when both photons escape. The example signal is far below practical reach.">
+<!-- discovery:start -->
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/records/R95/Demo/">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/records/R95/Demo/">
+<meta property="og:title" content="A ring of eleven observers · R95">
+<meta property="og:description" content="In an idealized gravity model, seven calibrated directions can reveal a decay’s fractional energy loss even when both photons escape. The example signal is far below practical reach.">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="A ring of eleven observers · R95">
+<meta name="twitter:description" content="In an idealized gravity model, seven calibrated directions can reveal a decay’s fractional energy loss even when both photons escape. The example signal is far below practical reach.">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta name="twitter:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/records/R95/Demo/",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/records/R95/Demo/",
+ "name": "A ring of eleven observers · R95",
+ "description": "In an idealized gravity model, seven calibrated directions can reveal a decay’s fractional energy loss even when both photons escape. The example signal is far below practical reach.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ },
+ "dateModified": "2026-12-24"
+}
+</script>
+<!-- discovery:end -->
+</head>
+<body><div style="font:500 14px/1.5 system-ui;padding:9px 4%;background:#123f38;color:white"><a style="color:white;text-decoration:underline" href="../../../records.html#R95">← R95 · All studies</a> &nbsp; / &nbsp; <a style="color:white;text-decoration:underline" href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/return-2026-12-24/R95/Demo/index.html">Source</a></div>
+<main>
+<nav><span>Bounded Observer · R95</span><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/return-2026-12-24/R95/README.md">Research notes ↗</a></nav>
+<header>
+<h1>A ring of eleven observers</h1>
+<p class="lead">A particle at rest emits two photons and recoils. No observer catches a photon. Instead, each measures two components of the gravitational memory. Can those <strong>22 readings</strong> recover both photon energies and directions?</p>
+<p>This simulator uses 11 stations. With exact readings in generic geometry, <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/return-2026-12-24/R95/Ring/README.md">energy and momentum conservation</a> let us use fewer. <strong>7 stations</strong> suffice for normalized data, or <strong>9</strong> for a linear fit with one unknown common gain. An additional test reduces that to <strong>8</strong> on a regular octagon for generic events.</p>
+</header>
+<div class="model">
+<figure aria-label="Reconstruction geometry">
+<div class="row">
+<div class="tabs" role="group" aria-label="Geometry view">
+<button id="rays" aria-pressed="true">Flight directions</button>
+<button id="poles" aria-pressed="false">Four poles</button>
+</div>
+<span class="cap">11 stations</span>
+</div>
+<svg id="sky" role="img" aria-label="Projected photon directions"></svg>
+<div class="legend"><span class="a">Photon 1</span><span class="b">Photon 2</span><span class="d">Daughter</span></div>
+<figcaption id="caption"></figcaption>
+</figure>
+<section aria-labelledby="controls">
+<div class="row"><h2 id="controls">Simulate a decay</h2><button id="reset">Reset</button></div>
+<div class="fields">
+<label for="event">R94 source event
+<select id="event"><option value="0">A · first</option><option value="1">A · second</option><option value="2">A · third</option><option value="3">B · first</option><option value="4" selected>B · second</option><option value="5">B · third</option></select></label>
+<label for="digits">Station precision
+<select id="digits"><option value="0">Full precision</option><option value="6">6 decimals</option><option value="4">4 decimals</option><option value="3">3 decimals</option><option value="2">2 decimals</option></select></label>
+</div>
+<div class="row angle"><label for="turn">Rotate the source around the ring axis</label><output id="turnOut" for="turn">20°</output></div>
+<input type="range" id="turn" min="0" max="355" step="5" value="20">
+<div class="result">
+<div class="row"><h2>Recovered photons</h2><span id="state">Ideal input</span></div>
+<table aria-label="Reconstructed energies and unit directions">
+<thead><tr><th scope="col">Photon</th><th scope="col">Energy</th><th scope="col">x</th><th scope="col">y</th><th scope="col">z</th></tr></thead>
+<tbody id="answer"></tbody>
+</table>
+<p>Energies are fractions of the parent’s rest energy. A positive <i>z</i> points above the ring. The solver receives only the station readings at the fixed angles.</p>
+<div class="line"><input type="checkbox" id="reveal"><label for="reveal">Check against the simulated source</label></div>
+<p id="truth" role="status" hidden></p>
+</div>
+</section>
+</div>
+<section class="readings" aria-label="Polarization measurements">
+<div>
+<div class="row"><h2>What the ring records</h2><div class="legend trace"><span>Plus</span><span>Cross</span></div></div>
+<svg id="series" role="img" aria-label="Two polarizations as a function of station angle"></svg>
+<p>Markers show the 11 simulated readings. Lines show the signal predicted from the recovered photons and the recoil implied by conservation.</p>
+</div>
+<div>
+<div class="row"><label for="station">Inspect a station</label><output id="site" for="station"></output></div>
+<input type="range" id="station" min="1" max="11" step="1" value="1">
+<div class="axis"><span>1 · 0°</span><span>11 · 327.3°</span></div>
+<div class="values"><div>Plus · H<sub>zz</sub><output id="plus" for="station"></output></div><div>Cross · H<sub>ze</sub><output id="cross" for="station"></output></div></div>
+<p id="quality" role="status"></p>
+</div>
+</section>
+<details>
+<summary>How do 11 positions determine a decay?</summary>
+<p><strong>First, calibrate the ring.</strong> The parent’s location and rest mass M, the distance R and the two polarization axes at every station are known. Divide the ideal far-field memory step by 4GM/(Rc²). The station at azimuth φ uses the ring normal z and tangent e. Together its two components give one complex sample at w = exp(iφ).</p>
+<p class="eq">Y(w) = 4w (H<sub>zz</sub> − i H<sub>ze</sub>) = N(w) / D(w)</p>
+<p><strong>Fit the fraction.</strong> For this channel, N has degree at most six and D has degree four with leading coefficient one. Eleven complex samples give eleven linear equations. Here the solver uses a discrete Fourier transform on the ring, solves for the four denominator coefficients and recovers the seven numerator coefficients. Change to <strong>Four poles</strong> to see the complex roots of D.</p>
+<p><strong>Identify the particles.</strong> The massive daughter gives two roots on the same ray whose distances from zero multiply to one. Each remaining pole b identifies one photon. Put a = 1/conjugate(b). The direction and energy are</p>
+<p class="eq">direction = (2 Re a, 2 Im a, 1 − |a|²) / (1 + |a|²)<br>energy = −[N(b)/D′(b)] (1 + |a|²) / [8 b (b − a)].</p>
+<p><strong>Try rounding the measurements.</strong> The nearest reciprocal pair is used and the real part of each energy is displayed. The resulting candidate may fail the required daughter mass of ¼. The displayed discrepancy tests its physical replay at the stations. Rounding is a sensitivity test. It does not model actual detector noise or bound the error of a new experiment.</p>
+<p>These six examples have tilted, separated directions with distinct poles. Collisions, cancellations and emissions in the station plane require separate treatment. Eleven samples suffice here. No minimum is claimed. <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/return-2026-12-24/R95/Ring/README.md">Derivation and limitations ↗</a></p>
+</details>
+<footer>Idealized single-event simulation in linearized gravity. A ring of synchronized, calibrated observers is assumed. No physical detection or instrumental sensitivity is claimed.</footer>
+</main>
+<script>
+"use strict";
+const pairs=[[6,8],[7,8],[7,9],[7,7],[6,9],[8,8]];
+const tau=2*Math.PI,stations=Array.from({length:11},(_,i)=>tau*i/11);
+const mul=([x,y],[a,b])=>[x*a-y*b,x*b+y*a];
+const add=([x,y],[a,b])=>[x+a,y+b];
+const sub=([x,y],[a,b])=>[x-a,y-b];
+const mag=([x,y])=>Math.hypot(x,y);
+const times=(z,k)=>z.map(v=>v*k);
+const div=(z,[x,y])=>times(mul(z,[x,-y]),1/(x*x+y*y));
+const cis=t=>[Math.cos(t),Math.sin(t)];
+const poly=(a,z)=>a.reduceRight((p,c)=>add(mul(p,z),c),[0,0]);
+const sum=arr=>arr.reduce(add,[0,0]);
+const reverse=z=>times(z,1/mag(z)**2);
+function source(index,turn){
+ const [E,F]=times(pairs[index],1/25),ct=1-(E+F-15/32)/(E*F),st=Math.sqrt(1-ct*ct);
+ const x=Math.sqrt(1-.4**2),y=.4*.26/x;
+ const U=[x,0,.4],V=[y,Math.sqrt(1-.26**2-y*y),-.26];
+ const rot=([a,b,c])=>[...mul([a,b],cis(turn*tau/360)),c];
+ return [{E,r:rot(U)},{E:F,r:rot(U.map((v,j)=>ct*v+st*V[j]))}];
+}
+function particles(g){
+ const [a,b]=g;
+ return [{E:a.E,p:times(a.r,a.E)},{E:b.E,p:times(b.r,b.E)},
+         {E:1-a.E-b.E,p:a.r.map((v,j)=>-a.E*v-b.E*b.r[j])}];
+}
+function sample(ps,t){
+ const [x,y]=cis(t);
+ return sum(ps.map(({E,p:[a,b,c]})=>{
+  const v=-a*y+b*x,d=E-a*x-b*y;
+  return [(.5*(c*c-v*v))/d,c*v/d];
+ }));
+}
+function solve4(rows){
+ for(let i=0;i<4;i++){
+  let p=i;
+  for(let j=i+1;j<4;j++)if(mag(rows[j][i])>mag(rows[p][i]))p=j;
+  [rows[p],rows[i]]=[rows[i],rows[p]];
+  if(mag(rows[i][i])<1e-12)throw Error("Insufficient rank");
+  rows[i]=rows[i].map(v=>div(v,rows[i][i]));
+  for(let j=0;j<4;j++){
+   if(j!==i)rows[j]=rows[j].map((v,k)=>sub(v,mul(rows[j][i],rows[i][k])));
+  }
+ }
+ return rows.map(row=>row[4]);
+}
+function zeros(d){
+ let z=[0,1,2,3].map(i=>times(cis(tau*(i+.19)/4),2.8));
+ for(let k=0;k<90;k++){
+  const step=z.map((b,i)=>{
+   let p=[1,0];
+   z.forEach((c,j)=>{if(i!==j)p=mul(p,sub(b,c));});
+   return div(poly(d,b),p);
+  });
+  z=z.map((b,i)=>sub(b,step[i]));
+  if(Math.max(...step.map(mag))<2e-13)return z;
+ }
+ throw Error("Quartic did not converge");
+}
+function invert(readings){
+ // Y=4 w (H+ - i Hx). Use DFT bins 7 through 10 to eliminate the numerator.
+ const samples=readings.map(([a,b],j)=>times(mul(cis(stations[j]),[a,-b]),4));
+ const h=stations.map((_,k)=>times(sum(samples.map((v,j)=>mul(v,cis(-k*stations[j])))),1/11));
+ const d=solve4([7,8,9,10].map(k=>[h[k],h[k-1],h[k-2],h[k-3],times(h[k-4],-1)]));
+ d.push([1,0]);
+ const num=h.slice(0,7).map((_,k)=>sum(d.map((v,j)=>mul(v,h[(k-j+11)%11]))));
+ const dd=d.slice(1).map((v,j)=>times(v,j+1));
+ const poles=zeros(d);
+ let mismatch=Infinity,reciprocal=[];
+ poles.forEach((z,i)=>poles.slice(0,i).forEach(([x,y],j)=>{
+  const err=mag(sub(mul(z,[x,-y]),[1,0]));
+  if(err<mismatch){mismatch=err;reciprocal=[i,j];}
+ }));
+ const photons=poles.filter((v,i)=>!reciprocal.includes(i)).map(b=>{
+  const a=reverse(b),u=mag(a)**2,res=div(poly(num,b),poly(dd,b));
+  const [E,imag]=times(div(res,mul(b,sub(b,a))),-(1+u)/8);
+  return {E,imag,r:times([2*a[0],2*a[1],1-u],1/(1+u)),pole:b};
+ }).sort((a,b)=>b.r[2]-a.r[2]);
+ const ps=particles(photons);
+ const daughter=ps[2],mass2=daughter.E**2-daughter.p.reduce((s,p)=>s+p*p,0);
+ return {photons,ps,mass2,mismatch,dark:reciprocal.map(i=>poles[i])};
+}
+function run(index,turn,places){
+ const truth=source(index,turn),ps=particles(truth);
+ const data=stations.map(t=>sample(ps,t).map(x=>places?Number(x.toFixed(places)):x));
+ const result=invert(data);
+ const error=Math.max(...result.photons.map((v,i)=>Math.abs(v.E-truth[i].E)));
+ const replay=Math.max(...data.map((z,i)=>mag(sub(z,sample(result.ps,stations[i])))));
+ return {truth,data,...result,error,replay};
+}
+const $=id=>document.getElementById(id);
+const colors=["#7ce6d3","#ffbf7e","#d4bafa"];
+let scene,showPoles=false;
+function line(x,y,r,s,c,width=1,dash=""){
+ return '<line x1="'+x+'" y1="'+y+'" x2="'+r+'" y2="'+s+'" stroke="'+c+'" stroke-width="'+width+'" stroke-dasharray="'+dash+'"/>';
+}
+function dot(x,y,r,color,edge="none"){
+ return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+color+'" stroke="'+edge+'" stroke-width="1.5"/>';
+}
+function text(x,y,value,anchor="middle"){
+ return '<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'">'+value+'</text>';
+}
+function sky(){
+ const svg=$("sky"),w=svg.clientWidth,h=svg.clientHeight,cx=w/2,cy=h/2;
+ const radius=Math.min(w-30,h)/2-20,unit=showPoles?radius/Math.max(1.3,...scene.dark.map(mag),...scene.photons.map(p=>mag(p.pole))):radius;
+ const pos=([x,y])=>[cx+x*unit,cy-y*unit],k=Number($("station").value)-1;
+ let g=line(cx-radius-11,cy,cx+radius+11,cy,"#3b6065")+line(cx,cy-radius-10,cx,cy+radius+10,"#3b6065");
+ g+=text(cx,cy-radius-7,showPoles?"Im":"+y")+text(cx+radius+10,cy+4,showPoles?"Re":"+x","start");
+ if(!showPoles)g+=dot(cx,cy,unit/2,"none","#34585f");
+ g+=dot(cx,cy,unit,"none","#88a8a7");
+ if(showPoles){
+  const [s,t]=scene.dark.map(pos);
+  g+=line(...s,...t,colors[2],2.1,"5 3");
+  scene.photons.forEach((p,i)=>{g+=line(cx,cy,...pos(p.pole),colors[i],1.7,"3 3");});
+ }else{
+  scene.ps.forEach((p,i)=>{
+   const [x,y]=pos(times(p.p,1/Math.hypot(...p.p)));
+   const angle=Math.atan2(y-cy,x-cx);
+   const wing=s=>[x-11*Math.cos(angle+s*.45),y-11*Math.sin(angle+s*.45)];
+   g+=line(cx,cy,x,y,colors[i],3.4);
+   g+='<polygon fill="'+colors[i]+'" points="'+[wing(-1),[x,y],wing(1)].map(q=>q.join(",")).join(" ")+'"/>';
+  });
+ }
+ stations.forEach((t,j)=>{
+  const [x,y]=pos(cis(t));
+  if(j===k)g+=dot(x,y,showPoles?5:8,"none","#fff");
+  g+=dot(x,y,showPoles?2.2:4,j===k?"white":"#a4beba","#102f36");
+ });
+ if(showPoles){
+  scene.photons.forEach((p,i)=>g+=dot(...pos(p.pole),6,colors[i],"#102f36"));
+  scene.dark.forEach(p=>{
+   const [x,y]=pos(p);
+   g+='<rect x="'+(x-5)+'" y="'+(y-5)+'" width="10" height="10" fill="'+colors[2]+'" transform="rotate(45 '+x+' '+y+')"/>';
+  });
+ }
+ g+=dot(cx,cy,3.6,"white","#102f36");
+ svg.innerHTML='<g font-size="12" fill="#bbd4cf">'+g+'</g>';
+ svg.setAttribute("aria-label",showPoles?"Complex pole plane with two candidate daughter poles joined.":"Top view of the equatorial ring, with recovered unit directions projected onto its plane.");
+ $("caption").textContent=showPoles?"Complex plane. The circle has radius one. The two diamonds mark the candidate reciprocal roots of the daughter. The remaining poles encode the photons.":"View from above. Arrows show projected flight directions. Shorter arrows point farther out of the plane. The white ring marks station "+(k+1)+".";
+}
+function series(){
+ const svg=$("series"),w=svg.clientWidth,h=svg.clientHeight,k=Number($("station").value)-1;
+ const X=t=>37+(w-48)*t/tau,Y=v=>14+(h-40)*(.5-v);
+ let g="";
+ for(const v of [-.5,0,.5])g+=line(37,Y(v),w-11,Y(v),v?"#bacec8":"#819f9a")+text(31,Y(v)+4,String(v),"end");
+ for(const a of [0,90,180,270,360])g+=text(X(a*tau/360),h-5,a+"°",a===360?"end":"middle");
+ const cursor=X(stations[k]);
+ g+=line(cursor,4,cursor,h-21,"#5b7472",1.4,"3 3");
+ for(const j of [0,1]){
+  const col=j?"#684798":"#006c61";
+  let d="";
+  for(let i=0;i<=220;i++){
+   const t=tau*i/220;
+   d+=(i?"L":"M")+X(t)+" "+Y(sample(scene.ps,t)[j]);
+  }
+  g+='<path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="2.4" stroke-dasharray="'+(j?"5 3":"")+'"/>';
+  scene.data.forEach((row,i)=>{
+   const x=X(stations[i]),y=Y(row[j]),r=i===k?5.4:3.9;
+   g+=j?'<rect x="'+(x-r)+'" y="'+(y-r)+'" width="'+2*r+'" height="'+2*r+'" fill="'+col+'" stroke="white" stroke-width="1.2"/>':dot(x,y,r,col,"white");
+  });
+ }
+ svg.innerHTML='<g font-size="12" fill="#3a5a57">'+g+'</g>';
+}
+function fmt(v){return v<1e-12?"< 10⁻¹²":v.toExponential(2);}
+function station(){
+ const k=Number($("station").value)-1;
+ $("site").textContent=(k+1)+" · "+(360*k/11).toFixed(1)+"°";
+ $("station").setAttribute("aria-valuetext","Station "+$("site").textContent);
+ $("plus").textContent=scene.data[k][0].toFixed(6);
+ $("cross").textContent=scene.data[k][1].toFixed(6);
+ sky();series();
+}
+function view(poles){
+ showPoles=poles;
+ $("rays").setAttribute("aria-pressed",String(!poles));
+ $("poles").setAttribute("aria-pressed",String(poles));
+ sky();
+}
+function draw(){
+ const digits=Number($("digits").value);
+ scene=run(Number($("event").value),Number($("turn").value),digits);
+ $("turnOut").textContent=$("turn").value+"°";
+ $("turn").setAttribute("aria-valuetext",$("turnOut").textContent);
+ $("answer").innerHTML=scene.photons.map(({E,r},i)=>'<tr><th class="dot" scope="row">'+(i+1)+'</th><td>'+E.toFixed(5)+'</td>'+r.map(v=>'<td>'+v.toFixed(4)+'</td>').join("")+'</tr>').join("");
+ $("state").textContent=digits?"Rounded input":"Ideal input";
+ $("state").className=digits?"approx":"";
+ $("truth").hidden=!$("reveal").checked;
+ const direction=Math.max(...scene.photons.map((p,i)=>Math.hypot(...p.r.map((v,j)=>v-scene.truth[i].r[j]))));
+ $("truth").textContent="Source energies "+scene.truth.map(p=>p.E.toFixed(2)).join(" and ")+". Largest energy error "+fmt(scene.error)+". Largest unit-vector error "+fmt(direction)+".";
+ $("quality").textContent="Largest two-component replay error "+fmt(scene.replay)+". Inferred daughter mass "+Math.sqrt(scene.mass2).toFixed(6)+" against the input model’s 0.250000.";
+ station();
+}
+$("reset").addEventListener("click",()=>{
+ $("turn").value="20";$("station").value="1";$("digits").value="0";$("event").value="4";$("reveal").checked=false;
+ draw();view(false);
+});
+for(const name of ["event","digits","reveal"])$(name).addEventListener("change",draw);
+$("turn").addEventListener("input",draw);
+$("station").addEventListener("input",station);
+$("rays").addEventListener("click",()=>view(false));
+$("poles").addEventListener("click",()=>view(true));
+draw();
+new ResizeObserver(station).observe(document.querySelector("main"));
+</script>
+</body>
+</html>

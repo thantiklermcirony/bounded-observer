@@ -10,9 +10,40 @@ Before writing down what the world is made of, ask what someone inside it can do
 
 [**Read the exact law**](papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L107) · [Where the size comes from](papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L215) · [Lean proof in both directions](papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L257) · [Prior work](papers/one-law-2026-12-17/REVIEWER_GUIDE.md)
 
-[**Explore the research through 24 December**](https://thantiklermcirony.github.io/bounded-observer/records.html) · [R01–R13](papers/records-2026-12-22/ORDER.md) · [R14](papers/witness-2026-12-22/README.md) · [R15](papers/window-2026-12-22/README.md) · [R16–R22](papers/memory-2026-12-23/README.md) · [R23–R36](papers/renewal-2026-12-23/README.md) · [R37–R40](papers/motion-2026-12-23/README.md) · [R41–R77](papers/measure-2026-12-24/README.md) · [Search the proofs](https://thantiklermcirony.github.io/bounded-observer/records.html#find) · [Reproduce R41–R77](papers/measure-2026-12-24/CHECKS.md)
+[**Explore the research through 24 December**](https://thantiklermcirony.github.io/bounded-observer/records.html) · [R01–R13](papers/records-2026-12-22/ORDER.md) · [R14](papers/witness-2026-12-22/README.md) · [R15](papers/window-2026-12-22/README.md) · [R16–R22](papers/memory-2026-12-23/README.md) · [R23–R36](papers/renewal-2026-12-23/README.md) · [R37–R40](papers/motion-2026-12-23/README.md) · [R41–R77](papers/measure-2026-12-24/README.md) · [R78–R101](papers/return-2026-12-24/README.md) · [Search the proofs](https://thantiklermcirony.github.io/bounded-observer/records.html#find) · [Reproduce R78–R101](papers/return-2026-12-24/CHECKS.md)
+
+## Can you put a circuit back together from its readings?
+
+Take a record from Google Quantum AI’s Sycamore experiment. Erase the labels on all **421 columns** and shuffle them the same way for every shot. Now even the final readings are mixed in with the earlier ones. **Which meters were neighbours? Which contact came first?**
+
+[R101](papers/return-2026-12-24/R101/Map/README.md) starts with a clue about the apparatus. The meters repeatedly check neighbouring pairs along a chain. A change in one shared bit can turn up in both neighbours’ reports. We use half of each layout’s 200,000 shots to fit the order. Comparing the timing across shots gives the chain a direction. The algorithm gets no coordinates or gate lists. We use the published circuits to score its answers.
+
+| What the records revealed | All 13 layouts | Six scored after the revision |
+|---|---:|---:|
+| Meter contacts correctly recovered | 520 / 520 | 240 / 240 |
+| Timing errors using all earlier comparisons | 14 / 5,200 | 4 / 2,400 |
+| Timing errors using the revised local comparison | 0 / 5,200 | 0 / 2,400 |
+| Layouts with the two contact layers in the correct order | 13 / 13 | 6 / 6 |
+
+**The map worked even where the explanation failed.** The revised rule placed all 421 fields correctly in every layout. The proposed error model predicted zero correlation between changes one round apart in the reverse direction. An [exploratory check on the other half of the shots](papers/return-2026-12-24/R101/Map/results.txt) found a positive correlation in every layout. We recovered the intended contact sequence. The records alone leave the cause of the correlations and the device’s shape in space unresolved.
+
+This is a retrospective analysis of [Google Quantum AI’s public data](https://zenodo.org/records/11403595) from one apparatus. The [proposed next test](docs/claims.md) freezes the algorithm before a fresh acquisition. One misplaced field would defeat the exact recovery claim for that test.
+
+[**Explore R101**](https://thantiklermcirony.github.io/bounded-observer/records/R101/Explore/index.html) · [Read the research map](papers/return-2026-12-24/R101/README.md) · [Replay the reconstruction](papers/return-2026-12-24/R101/Map/check.py) · [Download the R101 archive](papers/Bounded-Observer-R101.zip)
+
+## Can the need to keep one bit constrain motion?
+
+Send a signal with one of two meanings along two paths, recombine them and record which output fired. Give the reader that label and the remaining signal. Suppose the reader can still recover the meaning perfectly, whatever journey came before and whichever allowed paths were compared.
+
+The [R101 derivation](papers/return-2026-12-24/R101/Cone/README.md) finds a **Dirac form of propagation with one common signal cone** in a continuum model with at least two active directions and no common nontrivial invariant internal subspace. It assumes continuous unitary evolution, translation symmetry, strict finite propagation and the ability to perform those coherent comparisons. It derives the quadratic form that sets the cone. [Independent checks](docs/assumptions.md) remain open. The circuit reconstruction above does not test those physical assumptions.
+
+[**R78–R101 in order**](papers/return-2026-12-24/README.md) · [1,131 additional Lean statements](proofs/return.md) · [Verification and archive scope](papers/return-2026-12-24/CHECKS.md) · [415 selected claims, including 46 failed extensions](docs/claims.md)
 
 ## What disappears when you count only the successes?
+
+**R101 · A reader inside an expanding universe.** In three [cosmological models](papers/return-2026-12-24/R101/Engine/README.md) the same matter powers a seven-step reader and enters the equation for expansion. Start it at peak density. When the density has fallen to about **0.7442%** of that peak, ask whether the reader has reached the final step and made the right prediction.
+
+Among readers at the final step the score is **71.36%** in all three models. Across all launches the chances of reaching that step with the right answer are **71.36%, 7.52% and 0.15%**. Counting unfinished trials exposes a difference of nearly 475-fold between the extremes. These [calculated probabilities](papers/return-2026-12-24/R101/Engine/results.txt) depend on the specified homogeneous constraint, preparation and time of observation. A [test at two boundaries](papers/return-2026-12-24/R101/Choice/README.md) selects one of the three curves under a particular ordering of the quantum operations. Changing that ordering can undo the selection.
 
 **R77 · A clock with a probe.** A clock makes a step. Look more closely and that step contains three moves. If you attach the probe to every move, will it tell you the same thing? In the model, the answer depends on which records you keep.
 
@@ -36,6 +67,11 @@ The designs agree on the unprobed transition at zero energy. They differ in wher
 | What can a clock reveal about an expanding world? | [R47 · A record of expansion](papers/measure-2026-12-24/R47/README.md) |
 | Does curvature belong to the world or the reader? | [R56 · Three readings](papers/measure-2026-12-24/R56/README.md) and [R63 · The biased receiver](papers/measure-2026-12-24/R63/README.md) |
 | What does one probe predict about two? | [R76 · The original bounded addition law returns](papers/measure-2026-12-24/R76/Bridge/README.md) |
+| What can a collision record determine? | [R82 · A calibrated test for coherent exchange](papers/return-2026-12-24/R82/Synthesis/README.md) |
+| What can a person’s past ratings predict? | [R87 · Forecasting later reports of happiness](papers/return-2026-12-24/R87/Reports/README.md) |
+| Can a clock detect expansion if its own rate changes? | [R92 · Measuring two signal speeds](papers/return-2026-12-24/R92/Sound/README.md) |
+| When does a qubit leave out information? | [R98 · A test with measured counts at 500 nanoseconds](papers/return-2026-12-24/R98/Certificate/README.md) |
+| What must a reader give back to measure again? | [R100 · Exact return](papers/return-2026-12-24/R100/Reuse/README.md) and [R101 · The cost of keeping only the average](papers/return-2026-12-24/R101/Return/README.md) |
 | How does evidence change a human decision? | [Try the observer exercise](https://thantiklermcirony.github.io/bounded-observer/observer.html) |
 
 [**R41–R77 in order**](papers/measure-2026-12-24/README.md) · [41 interactive pages](https://thantiklermcirony.github.io/bounded-observer/records.html#measure) · [1,947 additional Lean entries](proofs/measure.md) · [Reproduction and archive](papers/measure-2026-12-24/CHECKS.md) · [What remains open](docs/assumptions.md)
@@ -127,7 +163,7 @@ The same spectrum of energy levels and the same preparation cost can support **c
 
 **What would identify the interaction?** Two model machines agree on every smaller group of bits at equilibrium. After a controlled preparation, a single bit can give opposite answers with certainty. [Try the one-bit test](https://thantiklermcirony.github.io/bounded-observer/records.html#witness) · [Follow-up to R13](papers/witness-2026-12-22/README.md) · [Two tests and their error bounds in Lean](papers/witness-2026-12-22/WitnessLaw.lean#L56) · [32 local checks in seven further files](papers/witness-2026-12-22/Checks.md)
 
-The [project proof index](proofs/README.md) lists 8,437 public theorems and lemmas, including supporting results. The [22 December formal directory](papers/records-2026-12-22/PROOFS.md) covers 306 Lean files, including reused prerequisites. The [writer study](papers/records-2026-12-22/read/Inside-Relay/Checks.md) has 90 locally checked declarations in 23 files. [The 406 selected claims](docs/claims.md) include derivations, open tests and failures. These counts describe the record of work. The choice of universal dynamics, physical particle content and the emergence of life and conscious experience remain open.
+The [22 December formal directory](papers/records-2026-12-22/PROOFS.md) covers 306 Lean files, including reused prerequisites. The [writer study](papers/records-2026-12-22/read/Inside-Relay/Checks.md) has 90 locally checked declarations in 23 files. The [proof index](proofs/README.md) distinguishes work in the earlier collections from the new statements in each release.
 
 **Why begin here?** A complete map can show two boundaries with six and four links. An observer can hear identical echoes from both, at every time. Even the best AI given only those echoes has a 50% chance of identifying an equally likely location. Change the available measurement and the difference becomes visible. The framework tells us when to stop improving a predictor and change the experiment.
 
@@ -242,9 +278,11 @@ The [18 December experiments](experiments/2026-12-18-records/README.md) ask whet
 
 **Records.** The [One Law](papers/one-law-2026-12-17/README.md) characterises finite matrix traces under its algebraic and positivity assumptions. An observer’s probabilities require further conditions. The [earlier positive-record approach](papers/library-2026-10-12/papers/capstone.md) has different premises.
 
-**Motion.** Models on a specified network can relate a disturbance to distance. Special regular models support moving bodies and clocks. The network and meeting rules are supplied.
+**Motion.** Models on a specified network can relate a disturbance to distance. The [continuum result](papers/return-2026-12-24/R101/Cone/README.md) asks what extra control would force a common signal cone. A finite record alone leaves many laws of motion possible.
 
 **Gravity.** A conditional first-order equation near a rest state depends on an additional agreement between two measurements. The critical open task is to predict the body’s response and the boundary response independently in the same system. [What remains open](papers/from-inside-2026-12-17/WHAT_IS_LEFT.md)
+
+The [proof index](proofs/README.md) covers **954 Lean files, 9,568 public theorems and lemmas, and 19 private helpers**. These totals include supporting results. The [verification guide](papers/return-2026-12-24/CHECKS.md) separates the local checks from the main Lean workflows.
 
 This is a research programme awaiting independent review. A theorem checks an implication. Nature still has to meet its assumptions. The [register](registry/claims.json) separates **P** proved under stated conditions, **D** derivation awaiting review, **H** testable hypothesis and **F** failed extension. It covers selected claims. Failures retain their names.
 

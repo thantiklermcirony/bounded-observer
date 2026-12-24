@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nine checks on a quantum clock · Bounded Observer R90</title>
+<style>
+:root{--paper:#f6f5ef;--ink:#102f36;--muted:#435f66;--green:#006d63;--orange:#ad4316;--line:#cbd9d6;--amber:#ffd37f}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);margin:0;font:16px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1160px;margin:auto;padding:0 26px 44px}
+nav,.line,.keys,.controls,.tools{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+nav{border-bottom:1px solid var(--line);padding:18px 0}
+.cap,nav strong,.num{font-size:.73rem;font-weight:760;text-transform:uppercase;letter-spacing:.12em}
+nav strong:before{content:"";display:inline-block;border-radius:50%;background:var(--orange);width:9px;height:9px;margin-right:8px}
+a{color:var(--green);text-underline-offset:4px}
+a,summary,button{font-weight:650;font-size:.88rem}
+h1{font:normal clamp(2.35rem,4.9vw,3.75rem)/1.07 Georgia,serif;letter-spacing:-.04em;margin:26px 0 9px}
+h2{font-size:1.09rem;line-height:1.25;letter-spacing:-.01em;margin:0}
+p{margin:7px 0 0}
+.sub{max-width:830px;color:var(--muted)}
+button,select{background:white;color:var(--ink);border:1px solid #a2b9b6;border-radius:8px;padding:9px 13px;cursor:pointer;font:inherit;font-size:.9rem;font-weight:620;max-width:100%}
+button:hover,select:hover{background:#e9f2ed}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #286adb;outline-offset:4px}
+.tools{margin:19px 0 14px;gap:12px}
+.controls{gap:10px 19px;justify-content:start}
+label,.keys{font-size:.87rem;font-weight:620}
+.tools label{display:flex;align-items:center;gap:8px}
+input{accent-color:var(--green)}
+input[type=checkbox]{height:18px;width:18px;flex:none;margin:0;cursor:pointer}
+.card,details{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;min-width:0}
+.board{display:grid;grid-template-columns:minmax(310px,34%) minmax(0,1fr);gap:15px}
+.clock{background:var(--ink);border-color:var(--ink);color:white}
+.clock .cap,.clock small{color:#b6dcd7}
+.clock output{font-weight:720;color:var(--amber);font-size:1.08rem}
+.clock input{width:100%;margin:4px 0;accent-color:var(--amber);height:26px;cursor:pointer}
+.clock :focus-visible{outline-color:var(--amber)}
+svg{display:block;width:100%;font-family:inherit}
+#dial{max-width:340px;margin:3px auto 0}
+.keys{justify-content:start;gap:5px 15px;color:#d1e5e3;font-size:.77rem}
+.keys i{display:inline-block;width:10px;height:10px;margin:0 5px 0 0;background:#98e0cb;border-radius:50%}
+.keys i.hollow{background:transparent;border:1.5px dashed var(--amber)}
+hr{border:0;border-top:1px solid var(--line);margin:16px 0}
+.clock hr{border-color:#547175}
+.clock button{background:#24454c;color:white;border:1px solid #63828a;padding:8px 11px}
+.clock button:hover{background:#305963}
+.clock .jump{background:var(--amber);color:var(--ink);border-color:var(--amber)}
+.clock .line:last-child{margin-top:11px}
+.clock small{font-size:.78rem}
+#verdict{color:var(--green);font-size:.79rem;font-weight:700;padding:5px 9px;background:#e2f2ec;border-radius:6px}
+#verdict.fail{color:#922e0d;background:#ffeadf}
+#curve{margin-top:4px}
+.axis,.caption,details{font-size:.865rem;color:var(--muted)}
+.axis{margin-top:12px;font-size:.8rem}
+.metrics{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;border-top:1px solid var(--line);margin:6px 0 13px;padding-top:12px}
+.metrics span{display:block;font-size:.79rem;color:var(--muted);font-weight:630}
+.metrics output{font-size:clamp(1rem,2vw,1.6rem);font-weight:680;letter-spacing:-.03em;overflow-wrap:anywhere}
+#gap{color:var(--orange)}
+#message{background:#fff1dd;color:#74320d;border-radius:9px;padding:12px 14px;font-size:.93rem}
+#message strong{display:block}
+.panels{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:15px 0}
+.plot{display:grid;grid-template-columns:repeat(17,minmax(0,1fr));height:106px;gap:3px;margin:16px 0 31px;position:relative;background:linear-gradient(transparent calc(100% - 1px),#90a9a7 0)}
+.plot>div{position:relative;cursor:crosshair;min-width:0}
+.plot>div:hover,.plot>div:focus-visible{background:#e6ece9}
+.plot b{display:block;width:80%;left:10%;position:absolute;background:var(--green);bottom:0;border-radius:3px 3px 0 0}
+.plot span{font-size:.69rem;color:var(--muted);position:absolute;top:calc(100% + 5px);left:50%;transform:translateX(-50%)}
+#leaks{background:linear-gradient(transparent calc(50% - .5px),#90a9a7 calc(50% - .5px),#90a9a7 calc(50% + .5px), transparent calc(50% + .5px))}
+#leaks b.neg{background:var(--orange);border-radius:0 0 3px 3px}
+.num{color:var(--green);margin-bottom:5px}
+.readout{font-size:.8rem;color:var(--ink);min-height:1.5em;font-weight:650}
+details{padding:16px 22px;margin-top:10px;overflow-wrap:anywhere}
+summary{cursor:pointer;color:var(--ink)}
+details p{max-width:900px}
+.formula{font:1.04rem/1.55 Georgia,serif;color:var(--ink)}
+footer{margin-top:17px;color:var(--muted);font-size:.82rem}
+@media(max-width:860px){main{padding:0 16px 28px}.board,.panels{grid-template-columns:1fr}.clock{display:grid;grid-template-columns:1fr 1fr;align-items:center;column-gap:22px}.metrics output{font-size:1.33rem}}
+@media(max-width:560px){main{padding:0 12px 26px}.card,details{padding:16px}.clock{display:block}.clock .keys{margin-bottom:17px}.tools{gap:10px}.controls{gap:9px 15px}.controls label:first-child{width:100%;justify-content:space-between}.tools button{font-size:.8rem}.metrics span{font-size:.71rem}.metrics output{font-size:clamp(.87rem,4.2vw,1.23rem)}.metrics{grid-template-columns:1fr 1fr}.metrics div:last-child{grid-column:1/-1;display:flex;align-items:center;gap:9px}.axis{font-size:.74rem}.plot{gap:1px}.plot span{font-size:.62rem}nav strong{width:100%}h1{margin-top:18px}.sub{font-size:.94rem}}
+</style>
+</head>
+<body>
+<main>
+<nav><strong>Bounded Observer · R90</strong><div class="line"><a href="../README.md">Overview</a><a href="../Recovery/README.md">Recovery proof ↗</a></div></nav>
+<h1>Can a clock hide a lost record?</h1>
+<p class="sub">A 17-position quantum clock starts at zero. We ask whether it would read zero again at selected angles. An unseen record of its energy can change that answer. Eight exact checks can miss the change. Try the ninth.</p>
+<div class="tools">
+<div class="controls">
+<label for="mode">Record <select id="mode"><option value="fit">Fit the checked angles</option><option value="rare">Tag energy zero</option></select></label>
+<label><input type="checkbox" id="erase"> Undo tag before loss</label>
+<label><input type="checkbox" id="tolerant"> Allow 62 ppm</label>
+</div>
+<button id="reset">Reset</button>
+</div>
+<div class="board">
+<section class="card clock" aria-label="Clock controls">
+<div>
+<div class="line"><span class="cap">Outbound clock</span><output id="angle" for="theta"></output></div>
+<svg id="dial" viewBox="0 0 320 175" role="img" aria-label="Half turn with nine possible checks"></svg>
+<div class="keys"><span><i></i>Checked</span><span><i class="hollow"></i>Omitted</span></div>
+</div>
+<div>
+<hr>
+<div class="line"><label for="theta">Explore an angle</label><output id="where" for="theta"></output></div>
+<input type="range" id="theta" min="0" max="1700" step="1" value="1600">
+<div class="line"><small>0° · launch</small><small>180° · far end</small></div>
+<hr>
+<div class="line"><label for="tests">Checks including launch</label><output id="count" for="tests"></output></div>
+<input id="tests" type="range" min="1" max="9" step="1" value="8">
+<div class="line"><button id="visit">Next omission</button><button class="jump" id="add">Add check 9</button></div>
+</div>
+</section>
+<section class="card">
+<div class="line"><h2>Extra chance of reading zero</h2><output id="verdict" aria-live="polite"></output></div>
+<div class="line axis"><span>Parts per million · vertical scale adjusts</span><span>0° to 180°</span></div>
+<svg id="curve" role="img" aria-label="Difference between the two return probabilities across the outbound angles"></svg>
+<div class="metrics" aria-live="polite">
+<div><span>Ideal probability</span><output id="ideal"></output></div>
+<div><span>With this setup</span><output id="actual"></output></div>
+<div><span>Difference in ppm</span><output id="gap"></output></div>
+</div>
+<div id="message" aria-live="polite"></div>
+<p class="caption" id="scale"></p>
+</section>
+</div>
+<div class="panels">
+<section class="card">
+<div class="num">01 · Where is the hand?</div>
+<h2>17 possible positions</h2>
+<p class="caption">The ideal position probabilities at this angle. The first bar gives the ideal chance of reading zero.</p>
+<div id="positions" class="plot" aria-label="Ideal position probabilities"></div>
+<div id="posRead" class="readout"></div>
+</section>
+<section class="card">
+<div class="num">02 · What escapes?</div>
+<h2>17 energy levels</h2>
+<p class="caption">A tag can favor either sign. Up means more “+” records, down means fewer. Select a level to see its odds.</p>
+<div id="leaks" class="plot" aria-label="Bias of the binary tag at each energy"></div>
+<div id="tagRead" class="readout"></div>
+</section>
+</div>
+<details>
+<summary>Why does the ninth check matter?</summary>
+<p>Assume that the original energy label survives, that launch returns zero with certainty, and that one fixed channel and return test serve all angles. Subtract the average tag bias so the remaining bias averages to zero at launch. Each further exact match adds a complex cancellation. With real tag biases, the conjugate angle cancels too. Eight further angles give 16 roots. Launch supplies the seventeenth. A nonzero polynomial of degree at most 16 cannot have all 17 roots.</p>
+<p>The fitted example is redesigned when you change the number of checks. Adding a check never repairs a physical clock. At nine exact checks the fitted model is forced to the zero tag bias. For the general recovery argument and the energy-label assumption, see the <a href="../Recovery/README.md">proof</a>.</p>
+<p>The rare-level example stays fixed. A tag knows perfectly whether the energy is zero, an event of weight 1/65,536. A tolerance of 62 parts per million lets it pass even if every outbound angle is checked. Exact recovery and recovery under finite error are different questions.</p>
+</details>
+<details>
+<summary>What does the model measure?</summary>
+<p>Let z = exp(iθ) and b<sub>k</sub> = C(16,k)/65,536. The clock amplitudes in the energy basis are √b<sub>k</sub> z<sup>k</sup>. The ideal return amplitude is a = ((1+z)/2)<sup>16</sup>. The ideal positions have a binomial distribution with parameter sin²(θ/2).</p>
+<p>For m further checks, the fitted tag uses coefficients of the polynomial below, padded to 17 entries, divided by b<sub>k</sub> and rescaled to maximum magnitude one. For m = 8 all biases are zero.</p>
+<p class="formula">P(z) = (z − 1) ∏<sub>j=1…m</sub> (z² − 2 cos(2πj/17) z + 1)</p>
+<p>At level k, split coherently into two branches with probabilities (1 ± d<sub>k</sub>)/2. A branch label stays with the detector and a copy escapes. In each branch the detector projects onto that branch’s normalized launch state. The two branch weights at launch are equal for the fitted tag. Adding their probabilities gives</p>
+<p class="formula">Pr(yes) = |a|² + |Σ b<sub>k</sub> d<sub>k</sub> z<sup>k</sup>|².</p>
+<p>For the rare tag the branches are energy zero versus all others. Projecting onto the normalized start in each block gives the extra probability |1 − a|²/65,535, bounded by 4/65,535 at every angle.</p>
+<p>“Undo tag” reverses both copies while they are still under control, then uses the original test. It cannot recover a tag already lost to an inaccessible environment. This display calculates ideal probabilities. It contains no experimental data.</p>
+</details>
+<footer>R90 · Offline calculation · Each additional check is 360°/17 farther from launch. The final check is at 169.41°.</footer>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const n=16,pi=Math.PI,b=[1/65536];
+for(let k=1;k<=n;k++) b.push(b[k-1]*(17-k)/k);
+function fitted(m){
+  if(m===8) return Array(17).fill(0);
+  let poly=[-1,1];
+  for(let j=1;j<=m;j++){
+    const c=2*Math.cos(2*pi*j/17);
+    const prev=poly;
+    poly=Array.from({length:prev.length+2},(_,k)=>(prev[k]||0)-c*(prev[k-1]||0)+(prev[k-2]||0));
+  }
+  const weights=b.map((w,k)=>(poly[k]||0)/w);
+  const scale=Math.max(...weights.map(Math.abs));
+  return weights.map(v=>v/scale);
+}
+function design(m,mode,erase){
+  if(erase) return Array(17).fill(0);
+  return mode==="rare"?b.map((_,k)=>k===0?1:-1):fitted(m);
+}
+function calculate(m,mode,erase,tick){
+  const theta=pi*tick/1700;
+  const d=design(m,mode,erase);
+  const amp=tick===1700?0:Math.cos(theta/2)**16;
+  const ideal=amp*amp;
+  let gap=0;
+  if(!erase && mode==="rare"){
+    gap=((1-amp*Math.cos(8*theta))**2+(amp*Math.sin(8*theta))**2)/65535;
+  }else if(!erase && m<8 && !(tick%200===0 && tick<=m*200)){
+    let re=0, im=0;
+    for(let k=0;k<=n;k++){
+      re+=b[k]*d[k]*Math.cos(k*theta);
+      im+=b[k]*d[k]*Math.sin(k*theta);
+    }
+    gap=re*re+im*im;
+  }
+  const p=tick===1700?1:Math.sin(theta/2)**2;
+  const positions=b.map((w,k)=>w*65536*p**k*(1-p)**(n-k));
+  return {ideal,gap,actual:ideal+gap,positions,d};
+}
+const fmt=(v,places=5)=>v===0?"0":Math.abs(v)<.0001?v.toExponential(3):String(+v.toFixed(places));
+const percent=v=>fmt(100*v,6)+"%";
+const ppm=v=>fmt(v*1e6,6);
+const number=(id,v)=>$(id).textContent=v;
+function dial(m,tick){
+  const point=(angle,r)=>[160-r*Math.cos(angle),147-r*Math.sin(angle)];
+  let out='<path d="M39 147 A121 121 0 0 1 281 147" fill="none" stroke="#59797c" stroke-width="2"/>';
+  for(let t=0;t<=34;t++){
+    const [x,y]=point(pi*t/34,100), [u,v]=point(pi*t/34,t%4===0?112:105);
+    out+='<path d="M'+x+' '+y+'L'+u+' '+v+'" stroke="#7fa1a2" stroke-width="1.4"/>';
+  }
+  for(let j=0;j<9;j++){
+    const a=2*pi*j/17,[x,y]=point(a,121),[u,v]=point(a,141),tested=j<=m;
+    out+='<circle class="checkPoint" cx="'+x+'" cy="'+y+'" r="6" fill="'+(tested?'#98e0cb':'#102f36')+'" stroke="'+(tested?'#98e0cb':'#ffd37f')+'" stroke-width="2" '+(tested?'':'stroke-dasharray="3 2"')+'/><text x="'+u+'" y="'+(v+4)+'" text-anchor="middle" font-size="12" font-weight="600" fill="'+(tested?'#c9eee3':'#ffd37f')+'">'+(j+1)+'</text>';
+  }
+  const [x,y]=point(tick*pi/1700,111);
+  out+='<path d="M160 147L'+x+' '+y+'" stroke="#ffd37f" stroke-width="3.2" stroke-linecap="round"/><circle cx="160" cy="147" r="7" fill="#ffd37f"/><circle cx="160" cy="147" r="2.7" fill="#102f36"/>';
+  $("dial").innerHTML=out;
+}
+function plot(m,mode,erase,tick,chosen){
+  const svg=$("curve"),W=Math.round(svg.getBoundingClientRect().width),H=199;
+  const left=57,right=W-9,top=13,base=164;
+  const x=t=>left+(right-left)*t/1700;
+  const ys=Array.from({length:341},(_,i)=>calculate(m,mode,erase,5*i).gap*1e6);
+  const high=Math.max(...ys,chosen.gap*1e6);
+  const cap=high?high*1.12:1;
+  const y=v=>base-(base-top)*v/cap;
+  let html="";
+  for(const fraction of [0,.5,1]){
+    const v=fraction*cap, row=y(v);
+    const label=v===0?"0":v<.001?v.toExponential(1):String(+v.toPrecision(3));
+    html+='<path d="M'+left+' '+row+'H'+right+'" stroke="#d1dedb" stroke-dasharray="3 3"/><text x="'+(left-6)+'" y="'+(row+4)+'" text-anchor="end" fill="#435f66" font-size="11">'+label+'</text>';
+  }
+  const line=ys.map((v,i)=>(i?"L":"M")+x(i*5).toFixed(2)+" "+y(v).toFixed(3)).join(" ");
+  html+='<path d="'+line+'L'+right+' '+base+'L'+left+' '+base+'Z" fill="#ffecd9"/><path d="'+line+'" stroke="#ad4316" fill="none" stroke-width="2.35"/>';
+  for(let j=0;j<=8;j++){
+    const tx=x(j*200),v=calculate(m,mode,erase,j*200).gap*1e6;
+    html+='<circle class="probe" cx="'+tx+'" cy="'+y(v)+'" r="4.2" fill="'+(j<=m?'#006d63':'white')+'" stroke="'+(j<=m?'#006d63':'#ad4316')+'" stroke-width="1.7"/><text x="'+tx+'" y="185" text-anchor="middle" fill="'+(j<=m?'#006d63':'#ad4316')+'" font-size="12" font-weight="650">'+(j+1)+'</text>';
+  }
+  html+='<path d="M'+x(tick)+' '+top+'V'+base+'" stroke="#102f36" stroke-dasharray="4 3"/><circle r="7" cx="'+x(tick)+'" cy="'+y(chosen.gap*1e6)+'" fill="none" stroke="#102f36" stroke-width="2"/>';
+  svg.setAttribute("viewBox","0 0 "+W+" "+H);svg.innerHTML=html;
+}
+let positionIndex=0,energyIndex=0;
+function bars(id,values){
+  const tag=id==="leaks",max=tag?1:Math.max(...values);
+  const dest=tag?"tagRead":"posRead";
+  const desc=k=>tag?($("erase").checked?"Energy "+k+" · no tag escapes":"Energy "+k+" · P(+) "+percent((1+values[k])/2)+" · P(−) "+percent((1-values[k])/2)):"Position "+k+" · probability "+percent(values[k]);
+  const show=k=>{if(tag)energyIndex=k;else positionIndex=k;number(dest,desc(k));};
+  if(!$(id).childElementCount){
+    values.forEach((v,k)=>{
+      const el=document.createElement("div");
+      el.tabIndex=0;el.setAttribute("role","img");
+      el.innerHTML="<b></b><span>"+k+"</span>";$(id).appendChild(el);
+    });
+  }
+  Array.from($(id).children).forEach((el,k)=>{
+    const val=values[k],bar=el.firstElementChild;
+    bar.style.height=Math.abs(val)/max*(tag?49:100)+"%";
+    bar.style.bottom=(tag?(val<0?50-49*Math.abs(val):50):0)+"%";
+    bar.className=val<0?"neg":"";
+    el.setAttribute("aria-label",desc(k));el.title=desc(k);
+    el.onpointerenter=el.onclick=el.onfocus=()=>show(k);
+  });
+  show(tag?energyIndex:positionIndex);
+}
+function render(){
+  const m=+$("tests").value-1,tick=+$("theta").value;
+  const mode=$("mode").value,erase=$("erase").checked,tol=$("tolerant").checked;
+  const val=calculate(m,mode,erase,tick);
+  const errors=Array.from({length:m+1},(_,j)=>calculate(m,mode,erase,200*j).gap);
+  const pass=errors.filter(v=>v<=(tol?62e-6:0)).length;
+  const visit=tick%200===0?"Check "+(tick/200+1)+(tick<=m*200?"":" omitted"):"Free angle";
+  number("angle",(tick*180/1700).toFixed(2)+"°");number("where",visit);
+  number("count",(m+1)+" / 9");
+  $("theta").setAttribute("aria-valuetext",$("angle").textContent);
+  $("add").disabled=$("visit").disabled=m===8;
+  number("add",m<8?"Add check "+(m+2):"All nine checked");
+  number("ideal",fmt(val.ideal,8));number("actual",fmt(val.actual,8));number("gap",ppm(val.gap));
+  number("verdict",pass+" of "+(m+1)+" pass "+(tol?"at 62 ppm":"exactly"));
+  $("verdict").className=pass===m+1?"":"fail";
+  let headline,explain;
+  if(erase){
+    headline="Both copies were undone before either escaped.";
+    explain="The return curve is ideal again. Reversing the tag requires access to every copy.";
+  }else if(mode==="rare"){
+    headline=tol?"The rare tag escapes every 62 ppm check.":m>0?"Exact checks reveal the rare tag.":"Launch alone misses the rare tag.";
+    explain="One level has weight 1/65,536. Its identity can leak completely while the error stays below 61.04 ppm across the whole turn.";
+  }else if(m===8){
+    headline="The ninth check closes the gap in the exact test.";
+    explain="The eight-check tag misses check 9 by "+ppm(calculate(7,"fit",false,1600).gap)+" ppm. Only an energy-independent tag fits all nine exactly."+(tol?" At this tolerance, try the rare tag.":"");
+  }else{
+    const next=calculate(m,"fit",false,200*(m+1));
+    headline="All selected angles agree, but a record escapes.";
+    explain="At omitted check "+(m+2)+" this tag adds "+ppm(next.gap)+" ppm. Changing the check count refits the tag."+(tol?" A small miss can pass the tolerance.":"");
+  }
+  $("message").innerHTML="<strong>"+headline+"</strong>"+explain;
+  number("scale","Dots follow the dial. Filled dots are checked. The ring marks your angle. One ppm is an absolute probability change of 0.000001.");
+  dial(m,tick);plot(m,mode,erase,tick,val);bars("positions",val.positions);bars("leaks",val.d);
+}
+for(const id of ["tests","theta","mode","erase","tolerant"]) $(id).addEventListener("input",render);
+$("visit").onclick=()=>{$("theta").value=200*Number($("tests").value);render();};
+$("add").onclick=()=>{$("theta").value=200*Number($("tests").value);$("tests").stepUp();render();};
+$("reset").onclick=()=>{
+  $("theta").value=1600;$("tests").value=8;$("mode").value="fit";
+  $("erase").checked=$("tolerant").checked=false;positionIndex=energyIndex=0;render();
+};
+window.addEventListener("resize",render);render();
+</script>
+</body>
+</html>

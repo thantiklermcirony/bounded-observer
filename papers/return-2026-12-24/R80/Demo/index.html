@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>How much crossed between the meters? · Bounded Observer R80</title>
+<script src="model.js" defer></script><script src="app.js" defer></script>
+<style>
+:root{--paper:#f7f6f0;--ink:#103338;--muted:#415f62;--edge:#c5d3c8;--teal:#07665b;--dark:#0d3036;--mint:#83ebcf;--gold:#ffd083;--mono:'Cascadia Mono',Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.52 'Segoe UI',system-ui,sans-serif}
+main{max-width:1160px;margin:auto;padding:0 32px}header,footer,.row,.pick,.presets{display:flex;align-items:center;gap:12px;justify-content:space-between}
+header,footer{border-bottom:1px solid var(--edge);padding:17px 0;font-size:13px;color:var(--muted);flex-wrap:wrap}
+.cap,header b{font:bold 12px/1.65 'Segoe UI',system-ui,sans-serif;letter-spacing:1.45px;text-transform:uppercase}
+header b{color:var(--ink)}header span{padding-left:12px;border-left:1px solid var(--edge);color:var(--teal);margin-left:10px}
+h1,h2,p,fieldset,figure{margin:0}h1,h2{font:normal clamp(36px,4.8vw,58px)/1.07 Georgia,serif;letter-spacing:-1.5px;margin:26px 0 12px}
+h2{font-size:clamp(29px,3.5vw,40px);margin-top:0}em,a,.eyebrow{color:var(--teal)}.eyebrow{margin-bottom:8px}
+p{color:var(--muted);margin:8px 0}.lead{max-width:940px;font-size:18px}.layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(360px,1fr);margin:22px 0 14px}
+figure,.panel,.wide{padding:24px 28px;min-width:0}figure{border-radius:16px 0 0 16px;background:var(--dark);color:white;display:flex;flex-direction:column;justify-content:space-between}
+figure .cap,figcaption{color:#c6e6de}figcaption{font-size:14px}svg{width:100%;display:block;margin:auto;overflow:visible;font:15px 'Segoe UI',system-ui,sans-serif;fill:white}
+#pairs{max-width:505px}.mint{fill:var(--mint);color:var(--mint)}.gold{fill:var(--gold);color:var(--gold)}
+.panel,.wide{background:#fffefa;border:1px solid var(--edge);border-radius:0 16px 16px 0}.wide{border-radius:16px;margin:20px 0}
+fieldset{min-width:0;border:none;padding:0}legend,label{font-weight:650;padding:0}button,input{font:inherit;cursor:pointer}
+.pick,.presets{gap:6px;margin:10px 0 14px}.pick{background:#edf0e9;padding:4px;border-radius:10px}
+.pick label,.presets button{flex:1;text-align:center;font-size:14px;cursor:pointer;position:relative}
+.pick span,button{display:block;border-radius:7px;padding:8px 4px}.pick input{position:absolute;opacity:0;inset:0;width:100%;margin:0}
+.pick input:checked+span{background:var(--teal);color:white}button{background:#f5f8f3;border:1px solid #abc3b4;font-weight:600;color:var(--teal)}
+button:hover{background:#dcf2e9}.pick input:focus-visible+span,:focus-visible{outline:3px solid #ad6d01;outline-offset:3px}
+.big{font:normal 46px/1.15 Georgia,serif;color:var(--teal);letter-spacing:-1px}.big small{font-size:23px;color:var(--muted)}
+#tiles{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;margin:14px 0}
+#tiles i{height:29px;border-radius:3px;background:var(--teal)}#tiles i:nth-child(n+13){background:#328570}
+#tiles.limited i:nth-child(n+13){background:repeating-linear-gradient(130deg,#e9ede5 0 4px,#becdc5 4px 6px)}
+.note,.explain{font-size:14px;color:var(--muted)}.note{border-top:1px solid var(--edge);padding-top:12px;margin-top:14px}
+section+section{border-top:1px solid var(--edge);padding-top:29px;margin-top:32px}
+#plot{max-width:356px;margin:6px auto;touch-action:none;cursor:crosshair}#plot text{font:14px var(--mono)}
+output,.mono{font:600 16px var(--mono);font-variant-numeric:tabular-nums;color:var(--teal)}input[type=range]{width:100%;accent-color:var(--teal);height:25px;margin:3px 0 10px}
+.result{padding:12px 15px;background:#edf5ef;border-radius:9px;font-size:15px}.result strong{color:var(--teal)}.result p{margin:4px 0}
+.controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}.chart{display:flex;align-items:flex-end;gap:4px;height:120px;margin:14px 0;border-bottom:1px solid #88ae9e}
+.col{flex:1;text-align:center;position:relative;background:#cbd3ce;min-height:2px}.col.on{background:var(--teal)}
+.col span{position:absolute;top:100%;left:50%;transform:translateX(-50%);font:12px/2 var(--mono)}
+table{border-collapse:collapse;width:100%;font-size:14px;text-align:right}th,td{padding:6px 3px;border-bottom:1px solid var(--edge)}th:first-child{text-align:left}
+summary{cursor:pointer;font-weight:650;color:var(--teal)}details{margin-top:14px}details p{max-width:960px}
+footer{border-top:1px solid var(--edge);margin-top:36px;border-bottom:none}a{text-underline-offset:3px}
+@media(max-width:810px){main{padding:0 18px}.layout{grid-template-columns:1fr}figure,.panel,.wide{padding:19px}figure{border-radius:15px 15px 0 0}.panel{border-radius:0 0 15px 15px}.controls{grid-template-columns:1fr;gap:0}.lead{font-size:16px}}
+@media(max-width:460px){.presets button,.pick span{font-size:13px}.col span{font-size:10px}header{gap:2px}.chart{gap:2px}.chart:has(:nth-child(15)) .col:nth-child(even) span{display:none}figure,.panel,.wide{padding:15px}.big{font-size:38px}#tiles{gap:2px}.row{gap:6px}}
+</style></head>
+<body><main>
+<header><b>Bounded Observer <span>R80</span></b> Interactive model · No lab data</header>
+<section>
+<h1>How much crossed <em>between the meters?</em></h1>
+<p class="lead">Each meter sees a random input. Keep the other half of each pair and you can test what the meters did. Change just one connection between those saved halves and eight hidden numbers become measurable.</p>
+<div class="layout">
+<figure>
+<div class="cap">01 &nbsp; / &nbsp; Three independent pairs</div>
+<svg id="pairs" viewBox="0 0 460 255" role="img" aria-label="The first signal, reference and second signal are each paired to a saved idler. An optional gate connects the two groups of idlers.">
+<g fill="#c6e6de" font-size="14"><text x="6" y="25">Meter inputs</text><text x="173" y="25">One excitation</text><text x="332" y="25">Saved idlers</text></g>
+<g stroke="#67a89e" stroke-width="2" fill="none">
+<path d="M116 65H354 M116 126H354 M116 211H354"/>
+<path d="M397 65H420V126H397" stroke="#83ebcf"/>
+<path stroke-dasharray="5 5" d="M0 168H456" stroke="#6d9291"/></g>
+<g text-anchor="end"><text x="84" y="70">Signal 1</text><text x="84" y="131">Reference</text><text x="84" y="216">Signal 2</text></g>
+<g class="mint"><circle cx="116" cy="65" r="12"/><circle cx="116" cy="126" r="12"/><circle cx="116" cy="211" r="12"/></g>
+<g fill="#0d3036"><rect x="188" y="42" width="91" height="185"/></g>
+<g text-anchor="middle"><text x="233" y="70">01 + 10</text><text x="233" y="131">01 + 10</text><text x="233" y="216">01 + 10</text>
+<text x="233" y="173" fill="#c6e6de" font-size="13">Idler cut</text></g>
+<g class="gold"><circle cx="354" cy="65" r="12"/><circle cx="354" cy="126" r="12"/><circle cx="354" cy="211" r="12"/></g>
+<g><text x="375" y="70">A₁</text><text x="375" y="131">B</text><text x="375" y="216">A₂</text></g>
+<g id="bridge" stroke="#ffd083" stroke-width="3" fill="none"><path d="M420 126V211H397"/><rect x="407" y="155" width="26" height="26" rx="5" fill="#0d3036"/><path d="M414 162L426 174M414 174L426 162"/></g>
+</svg>
+<figcaption>Each pair shares one excitation in the state (|01⟩ + |10⟩)/√2. The three incoming qubits together look like I/8.</figcaption>
+</figure>
+<div class="panel">
+<fieldset><legend>How may we compare the saved halves?</legend>
+<div class="pick"><label><input type="radio" name="read" id="local" checked><span>Separate groups</span></label>
+<label><input type="radio" name="read" id="cross"><span>One crossing gate</span></label></div></fieldset>
+<div aria-live="polite"><div class="big"><span id="known">12</span> <small>of 20 coordinates</small></div>
+<div id="tiles" class="limited" aria-hidden="true"></div>
+<p id="why"></p></div>
+<p class="note">Each coordinate is one real number needed to specify a possible outcome of an energy-conserving meter. The counts describe what repeated runs with different calibrated settings can recover.</p>
+</div></div>
+<details><summary>How does a saved half reveal a measurement?</summary>
+<p>Write Eᵧ for the operator giving the probability of notebook entry y. For that entry the unnormalized state of the three saved halves is X⊗³ Eᵧᵀ X⊗³ / 8, where X flips a bit. Its trace is the probability of y. Transposing and flipping again therefore recovers the meter effect from the joint frequencies.</p>
+<p>Total excitation splits the incoming basis into groups of size 1, 3, 3 and 1. An invariant Hermitian effect has 1² + 3² + 3² + 1² = 20 real coordinates. Reading (A₁, B) and (A₂) separately preserves the excitation of each group and recovers just 6 × 2 = 12. The other eight describe interference between alternatives that disagree on the excitation on each side.</p>
+</details></section>
+<section><div class="cap eyebrow">02 &nbsp; / &nbsp; Test the carried memory</div>
+<h2>Could one two-level system have done it?</h2>
+<p class="lead">Choose two interference contrasts. The square contains the possible targets in this example. A single two-level energy ladder carried from the first meter to the second can reach only the disk.</p>
+<div class="layout"><figure>
+<div class="row cap"><span class="mint">Disk · Two levels</span><span class="gold">Dot · Target</span></div>
+<svg id="plot" viewBox="-134 -132 268 264" role="img" aria-label="Contrast plane with a unit disk inside a square. Use the sliders to move the target.">
+<rect x="-100" y="-100" width="200" height="200" fill="#22464b" stroke="#b2ceca"/>
+<circle cx="0" cy="0" r="100" stroke="#83ebcf" fill="#185e57" stroke-width="1.6"/>
+<path d="M-100 0H100M0 -100V100" stroke="#c6e6de" opacity=".62" stroke-dasharray="3 3"/>
+<text x="108" y="4">u</text><text x="-4" y="-113">v</text>
+<text x="-110" y="119">−1</text><text x="96" y="119">1</text><text x="-116" y="-95">1</text><text x="-126" y="103">−1</text>
+<line id="gap" stroke="#fff" stroke-width="2" stroke-dasharray="3 3"/>
+<circle id="closest" r="4" fill="white"/><circle id="target" r="6" fill="#ffd083" stroke="#0d3036" stroke-width="2"/>
+</svg><figcaption>Drag the gold dot or use the sliders. Outside the disk, white marks the nearest two-level fit by worst probability error.</figcaption>
+</figure><div class="panel">
+<div class="row"><label for="u">Contrast u</label><output id="uv" for="u"></output></div>
+<input type="range" id="u" min="-100" max="100" value="100">
+<div class="row"><label for="v">Contrast v</label><output id="vv" for="v"></output></div>
+<input type="range" id="v" min="-100" max="100" value="100">
+<div class="presets"><button id="zero">No contrast</button><button id="rim">On the rim</button><button id="corner">Three levels</button></div>
+<div class="result" aria-live="polite"><strong id="status"></strong><p id="error"></p></div>
+<p id="jointLabel" class="explain"></p>
+<table id="joint"><thead><tr><th>Idler test</th><th>Sum</th><th>Difference</th></tr></thead>
+<tbody><tr><th>u</th><td id="u0"></td><td id="u1"></td></tr><tr><th>v</th><td id="v0"></td><td id="v1"></td></tr></tbody></table>
+</div></div>
+<p class="note"><b>Calibration matters.</b> The first station acts on signal 1 and the reference. Only a two-level ladder may travel to the second station, which receives signal 2 and reports the binary answer. Assume equal energy gaps, energy-conserving operations, independent stationary auxiliary systems, isolated old records and no shared side channel. The gate on the saved halves operates after the readings. A violation challenges these assumptions together.</p>
+<details><summary>Which probabilities does the disk test?</summary>
+<p>In bit order signal 1, reference, signal 2, set u = 2 Re E₊[001,010] and v = 2 Re E₊[011,110]. Our binary target has diagonal ½ everywhere and only those two real off-diagonal pairs and their transposes. Each two-state block has eigenvalues (1 ± contrast)/2. A three-level carrier suffices at (1,1). The two-level constraint is u² + v² ≤ 1 and is sufficient for this family.</p>
+<p>Test the normalized sum and difference of the complementary idler strings 110 and 101 for u, or 100 and 001 for v. The joint chances of that projection and a positive meter report are (1 ± contrast)/16. Each column counts a specific joint event per launch. Neither contrast affects the separate-group data in this family.</p>
+<p>For any binary competitor, testing both signs of each input superposition gives a lower bound on the worst total variation error of half the larger mismatch in u or v. Any diagonal offset cancels on subtraction. For a competitor in this same family that bound is attained because the difference has two independent off-diagonal blocks. Expand an axis-aligned square around the target until it meets the disk. Half the square’s radius is the least possible worst-input error. At (1,1) it equals (1 − 1/√2)/2.</p>
+</details></section>
+<section><div class="cap eyebrow">03 &nbsp; / &nbsp; A larger experiment</div><h2>How many connections are enough?</h2>
+<p>Divide a larger set of saved halves into two groups. Each allowed gate couples one mode on each side. The bars count coordinates by the change in excitation on the left between two alternatives.</p>
+<div class="wide"><div class="controls">
+<div><div class="row"><label for="L">Left modes</label><output id="Lv" for="L"></output></div><input id="L" type="range" min="1" max="10" value="2"></div>
+<div><div class="row"><label for="R">Right modes</label><output id="Rv" for="R"></output></div><input id="R" type="range" min="1" max="10" value="1"></div>
+<div><div class="row"><label for="k">Crossing gates</label><output id="kv" for="k"></output></div><input id="k" type="range" min="0" max="5" value="0"></div>
+</div><div class="chart" id="chart" aria-hidden="true"></div>
+<p class="explain" style="margin-top:30px">Green bars are recoverable. Gray bars remain hidden. Bar heights use a square-root scale.</p>
+<div aria-live="polite"><p id="rank" class="mono"></p><p id="need"></p></div>
+<div class="presets"><button id="original">Three pairs</button><button id="large">Eight pairs</button><button id="full">Reveal all</button></div>
+</div>
+<details><summary>Why does each gate cover two more steps?</summary><p>A gate can transfer one excitation on each alternative, in opposite directions. Two alternatives that end in the same local energy groups can therefore start at most 2k steps apart after allowing k crossing gates. The count assumes arbitrary calibrated local operations within energy sectors and local invariant analysis across repeated settings.</p>
+<p>For L and R modes, sum C(2L, L+m) × C(2R, R+m) over |m| ≤ 2k, ignoring out-of-range terms. C is the binomial coefficient. The full dimension is C(2L+2R, L+R). The smallest sufficient gate budget is half the smaller group size, rounded up.</p></details>
+</section>
+<footer>Daniel John Murray · Bounded Observer · R80 <a href="../README.md">Research guide</a> · <a href="../Cut/README.md">Derivation</a> · <a href="checks.txt">Numerical checks</a></footer></main>
+</body></html>

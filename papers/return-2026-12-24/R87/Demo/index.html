@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Five signs, one answer · Bounded Observer R87</title>
+<style>
+:root{--ink:#192f3a;--slate:#49636c;--green:#006356;--night:#132f3c;--mint:#91ebcb;--gold:#ffbf83;--edge:#cddbd7}
+*{box-sizing:border-box}
+body{margin:0;background:#f6f5ee;color:var(--ink);font:16px/1.48 system-ui,sans-serif}
+main{width:min(1020px,94%);margin:auto;padding:24px 0 36px}
+header,.flex{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+header{padding:0 0 13px;border-bottom:1px solid #bacac6}
+a{color:var(--green);text-underline-offset:4px}small,.tag{font-size:12px;text-transform:uppercase;letter-spacing:.11em;font-weight:740}
+h1,h2{font:400 30px/1.06 Georgia,serif;letter-spacing:-.025em;margin:8px 0}
+h1{font-size:clamp(39px,6.4vw,67px);margin:22px 0 12px;letter-spacing:-.045em}
+p{margin:7px 0 12px}.intro{max-width:760px;font-size:clamp(16px,2vw,18px);color:var(--slate)}
+.ribbon{background:#e1ece4;border-radius:10px;margin:19px 0;padding:11px 18px;display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:center}
+.ribbon div{display:flex;align-items:center;justify-content:center;gap:11px;line-height:1.2}
+.ribbon b{font:400 36px Georgia,serif;color:var(--green)}.ribbon span{font-size:14px;font-weight:590}.ribbon i{font:22px Georgia;color:#567f71}
+.wrap{display:grid;grid-template-columns:minmax(290px,.86fr) minmax(325px,1.14fr);gap:16px}
+section{padding:clamp(15px,2.25vw,24px);background:white;border:1px solid var(--edge);border-radius:13px}
+button{font:inherit;font-weight:670;cursor:pointer;color:var(--ink);border:1px solid #a2b9b4;padding:9px 13px;border-radius:7px;background:white}
+button:hover:enabled{border-color:var(--green);background:#e7f3ed}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #e37a25;outline-offset:3px}
+button:disabled{cursor:default}
+.mini{font-size:14px;color:var(--slate)}
+.sign{display:flex;justify-content:space-between;align-items:center;margin:0 0 5px;padding:6px 10px;width:100%;font-size:15px}
+.sign[aria-pressed=true]{background:#e9f5ed;color:#075b4e;border-color:#bfdad0}
+.sign[aria-pressed=false]{background:#fff0df;color:#873e1c;border-color:#f4ceaf}
+.sign span{font-size:14px}
+.box{background:#f4f6f1;padding:13px;margin-top:14px;border-radius:9px}
+.box strong{display:block;margin:6px 0;font-size:17px;line-height:1.3}
+.controls{display:flex;gap:8px;margin-top:12px}
+#ask{flex:1;background:#006356;color:white;border-color:#006356}
+#ask:hover:enabled{background:#00483f}
+#ask:disabled{background:#536b70;border-color:#536b70}
+.dark{background:var(--night);border:1px solid var(--night);color:white}.dark .tag{color:var(--mint)}
+#count{font:400 clamp(39px,5.8vw,57px)/1.1 Georgia,serif;letter-spacing:-.04em;color:var(--mint);margin-right:8px}
+.status{font-size:15px;color:#d1e6e7}
+#grid{display:grid;gap:6px;grid-template-columns:repeat(8,minmax(0,1fr));margin:13px 0}
+.tile{border-radius:5px;border:1px solid #54707b;display:flex;align-items:center;justify-content:center;gap:5%;height:34px;background:#224958}
+.tile i{display:block;background:var(--mint);height:14px;width:10%;border-radius:2px}
+.tile i.bad{height:6px;background:var(--gold)}
+.tile.off{opacity:.19;background:#0b2530}
+.tile.only{outline:2px solid var(--mint);outline-offset:2px}
+.legend{display:flex;gap:15px;font-size:13px;flex-wrap:wrap;color:#cee1e2}.legend b{color:var(--mint)}.legend em{font-style:normal;color:var(--gold)}
+#message{font-size:15px;background:#234453;padding:9px 12px;border-radius:6px;color:white;margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-weight:620;color:#bfd7d7}td,th{padding:5px 0;border-bottom:1px solid #3c5864}
+td:nth-child(2),th:nth-child(2){text-align:center}
+td:last-child,th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+tr.now{color:#ffdda3}tr.wait{color:#93aeb4}tr:last-child td{border-bottom:none}
+#answer{margin-top:11px;padding:10px;background:#d5f6e7;color:#123f36;border-radius:7px;font-size:15px}
+aside{margin-top:18px;padding:15px 0;border-top:1px solid #b6c7c5;display:flex;align-items:start;justify-content:space-between;gap:18px;font-size:14px;color:var(--slate)}aside p{max-width:670px;margin:0}aside a{white-space:nowrap}
+@media(max-width:760px){.wrap{grid-template-columns:1fr}.ribbon div{flex-direction:column;align-items:center;gap:0;text-align:center}.ribbon{padding:10px;gap:5px}.ribbon span{font-size:12px}.ribbon b{font-size:30px}main{max-width:535px;padding-top:13px}aside{flex-wrap:wrap}header{font-size:14px}.tile{height:29px}#grid{gap:5px}.sign{padding:5px 10px}.box{margin-top:10px}h2{font-size:24px}}
+</style>
+</head>
+<body>
+<main>
+<header><span class="tag">Bounded Observer · R87</span><a href="../README.md">Research guide</a></header>
+<h1>Five signs, one answer</h1>
+<p class="intro">Imagine a project with five possible outcomes. You know which look good. A second observer hears only <strong>yes</strong> when at least three look good, or <strong>no</strong> otherwise. How much can that observer work out?</p>
+<div class="ribbon" aria-label="Number of possible patterns">
+<div><b>32</b><span>before asking</span></div><i aria-hidden="true">→</i>
+<div><b>16</b><span>after one answer</span></div><i aria-hidden="true">→</i>
+<div><b>1</b><span>after six answers</span></div></div>
+<div class="wrap">
+<section aria-labelledby="choose">
+<small>01 &nbsp; / &nbsp; Your private pattern</small>
+<h2 id="choose">Choose the outcomes</h2>
+<p class="mini" id="help">Select a row to switch between good and bad. Your choices lock after the first question.</p>
+<div id="signs">
+<button class="sign" id="s0">Trust <span id="v0"></span></button>
+<button class="sign" id="s1">Time <span id="v1"></span></button>
+<button class="sign" id="s2">Cost <span id="v2"></span></button>
+<button class="sign" id="s3">Usefulness <span id="v3"></span></button>
+<button class="sign" id="s4">Support <span id="v4"></span></button>
+</div>
+<div class="box"><small id="step"></small><strong id="prompt"></strong>
+<div class="mini" id="rule">Each question starts from your original five signs. A reversal swaps good and bad just for this question.</div></div>
+<div class="controls"><button id="ask">Ask question 1</button><button id="reset">Reset</button></div>
+</section>
+<section class="dark" aria-labelledby="observer">
+<div class="tag" id="observer">02 &nbsp; / &nbsp; The second observer</div>
+<div class="flex"><div><output id="count">32</output><span id="plural"> possible patterns</span></div><span id="progress" class="status"></span></div>
+<div id="grid" aria-hidden="true"></div>
+<div class="legend"><span><b>▮</b> Good</span><span><em>▪</em> Bad</span><span>Faded = ruled out</span></div>
+<div aria-live="polite" aria-atomic="true"><div id="message"></div><div id="answer" hidden></div></div>
+<table aria-label="Fixed questions and answers">
+<thead><tr><th>Reverse these signs</th><th>Reply</th><th>Left</th></tr></thead><tbody id="history"></tbody>
+</table>
+</section>
+</div>
+<aside><p><strong>What this establishes.</strong> Six fixed majority questions distinguish every one of the 32 patterns. Some finish earlier. No fixed set of five questions of this kind works for every pattern. The rule assumes stable signs, exact reversals and truthful answers. This is a finite mathematical example. It gives no count of human traits or dimensions of reality.</p><a href="../Questions/results.txt">Enumeration checks</a></aside>
+</main>
+<script src="model.js"></script>
+<script>
+const id=k=>document.getElementById(k);
+const M=SignModel;
+let original=21,step=0;
+const names=["Trust","Time","Cost","Usefulness","Support"];
+function label(mask){return names.filter((_,i)=>mask&(1<<i)).join(" + ")||"None"}
+function draw(){
+  const run=M.history(original,step), last=run.at(-1),left=last.states;
+  for(let i=0;i<5;i++){
+    const good=Boolean(original&(1<<i));
+    id("s"+i).setAttribute("aria-pressed",String(good));
+    id("s"+i).disabled=step>0;
+    id("v"+i).textContent=good?"+ Good":"− Bad";
+  }
+  id("help").textContent=step?"Your original pattern is fixed for this run. Reset to edit it or try again.":"Select a row to switch between good and bad. Your choices lock after the first question.";
+  id("count").value=left.length;
+  id("plural").textContent=left.length===1?" possible pattern":" possible patterns";
+  id("progress").textContent=step+" / 6 answered";
+  id("grid").innerHTML=M.states.map(x=>'<span class="tile '+(!left.includes(x)?"off":left.length===1?"only":"")+'">'+names.map((_,i)=>'<i class="'+(x&(1<<i)?"":"bad")+'"></i>').join("")+'</span>').join("");
+  const diff=step?run[step-1].states.length-left.length:0;
+  const msg=!step?"Each tile is one possible set of five signs, in the order listed. The second observer has heard no answer yet.":
+    "Question "+step+" · "+(last.reply?"Yes":"No")+". "+(diff?diff+" "+(diff===1?"pattern":"patterns")+" ruled out.":"This reply confirms what was already known.")+
+    (step===1?" Both yes and no leave exactly 16 possibilities.":"");
+  id("message").textContent=msg;
+  id("answer").hidden=left.length!==1;
+  id("answer").textContent=left.length===1?"Recovered pattern · "+names.map((n,i)=>n+" "+(left[0]&(1<<i)?"good":"bad")).join("  ·  "):"";
+  id("step").textContent=step===6?"Six replies recorded":"Question "+(step+1)+" of 6";
+  id("prompt").textContent=step===6?"All five signs are now known.":step===0?"Do at least three outcomes look good?":"If you reverse "+label(M.masks[step]).toLowerCase().replace(" + "," and ")+", do at least three outcomes look good?";
+  id("rule").textContent=step===6?"Reset to choose a different pattern and compare the order of eliminations.":left.length===1?"Your pattern is already unique. You can still check the remaining questions.":"Each question starts from your original five signs. A reversal swaps good and bad just for this question.";
+  id("ask").disabled=step===6;
+  id("ask").textContent=step===6?"Complete":"Ask question "+(step+1);
+  id("history").innerHTML=M.masks.map((mask,i)=>{
+    const row=run[i+1];
+    return '<tr class="'+(i===step?"now":i>step?"wait":"")+'"><td>'+(i+1)+". "+label(mask)+'</td><td>'+(row?(row.reply?"Yes":"No"):"—")+'</td><td>'+(row?row.states.length:"—")+'</td></tr>';
+  }).join("");
+}
+for(let i=0;i<5;i++)id("s"+i).onclick=()=>{if(!step){original^=1<<i;draw()}};
+id("ask").onclick=()=>{if(step<6){step++;draw();if(step===6)id("reset").focus()}};
+id("reset").onclick=()=>{step=0;draw();id("s0").focus()};
+draw();
+</script></body></html>
+
+

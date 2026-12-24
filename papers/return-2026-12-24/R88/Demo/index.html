@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How much memory does one bit need? · Bounded Observer R88</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header>
+  <div class="eyebrow">Bounded Observer &nbsp; / &nbsp; R88</div>
+  <nav aria-label="Research"><a href="../README.md">Study guide</a><a href="../Ledger/README.md">Mathematical proof</a></nav>
+</header>
+<div class="intro">
+  <h1>How much memory does one bit need?</h1>
+  <p>A machine displays 0 or 1. <strong>Clear</strong> always displays 0. Its other command either <strong>flips</strong> the bit or <strong>holds</strong> it steady. Both machines must be able to undo each step given the command, without sending information away. Where can the old distinction go?</p>
+</div>
+<noscript>This offline illustration needs JavaScript. The mathematical proof is available through the link above.</noscript>
+<div class="sections">
+<section aria-label="Controls" class="control">
+  <div>
+    <div class="eyebrow">Steps ahead</div>
+    <div class="stepper">
+      <button id="back" type="button" aria-label="One fewer step">−</button>
+      <output id="steps" for="h">2</output>
+      <button id="forward" type="button" aria-label="One more step">+</button>
+    </div>
+  </div>
+  <div class="range-control">
+    <label for="h">How far must the machine work from either start?</label>
+    <input id="h" type="range" min="0" max="12" step="1" value="2">
+    <div class="marks" aria-hidden="true"><span>0</span><span>3</span><span>6</span><span>9</span><span>12</span></div>
+  </div>
+  <div class="budget">
+    <label for="budget" class="eyebrow">State budget</label>
+    <select id="budget">
+      <option value="2">2 states · 1 bit</option>
+      <option value="4" selected>4 states · 2 bits</option>
+      <option value="8">8 states · 3 bits</option>
+      <option value="16">16 states · 4 bits</option>
+      <option value="32">32 states · 5 bits</option>
+      <option value="64">64 states · 6 bits</option>
+      <option value="128">128 states · 7 bits</option>
+      <option value="256">256 states · 8 bits</option>
+      <option value="512">512 states · 9 bits</option>
+      <option value="1024">1,024 states · 10 bits</option>
+    </select>
+  </div>
+</section>
+<section class="summary" aria-label="Minimum reversible state counts">
+  <article class="panel card flip">
+    <h3>Flip or clear</h3>
+    <div class="stats">
+      <div><output class="number" id="count0"></output><span>states</span></div>
+      <span class="badge" id="fit0"></span>
+    </div>
+    <div class="bar" aria-hidden="true"><i id="part0"></i></div>
+    <div class="bar-label line"><span id="a0"></span><span id="b0"></span></div>
+    <p class="mini" id="bits0"></p>
+    <p class="calc" id="next0"></p>
+  </article>
+  <article class="panel card hold">
+    <h3>Hold or clear</h3>
+    <div class="stats">
+      <div><output class="number" id="count1"></output><span>states</span></div>
+      <span class="badge" id="fit1"></span>
+    </div>
+    <div class="bar" aria-hidden="true"><i id="part1"></i></div>
+    <div class="bar-label line"><span id="a1"></span><span id="b1"></span></div>
+    <p class="mini" id="bits1"></p>
+    <p class="calc" id="next1"></p>
+  </article>
+</section>
+<section class="panel" aria-labelledby="growth">
+  <div class="line">
+    <h3 id="growth">Minimum states by horizon</h3>
+    <div class="legend"><span class="flip-key">Flip</span><span class="hold-key">Hold</span><span class="limit" id="budgetLabel"></span></div>
+  </div>
+  <div id="chart" role="img" aria-label="Minimum states on a logarithmic scale">
+    <svg viewBox="0 0 720 180" preserveAspectRatio="none" aria-hidden="true">
+      <g id="grid"></g>
+      <line id="limit" x1="0" x2="720" stroke="#923811" stroke-width="2.2" stroke-dasharray="2 5"></line>
+      <line id="here" y1="0" y2="180" stroke="#8a9d9f" stroke-width="1.8"></line>
+      <polyline id="flipLine" stroke="#006755"></polyline>
+      <polyline id="holdLine" stroke="#5e4897" stroke-dasharray="7 5"></polyline>
+    </svg>
+    <div id="ticks"></div>
+    <span id="flipDot" class="dot"></span><span id="holdDot" class="dot alt"></span>
+  </div>
+  <p class="caption">Steps run from 0 to 12. Each horizontal grid interval doubles the state count. The dotted line is your budget.</p>
+  <div id="observation" class="focus" aria-live="polite"></div>
+  <p class="mini" style="margin-top:12px">Start with one state for each displayed bit. If <i>a</i> states show 0 and <i>b</i> show 1, clearing needs <i>a + b</i> distinct states showing 0 so it can be undone. Flipping needs <i>a</i> states showing 1. Holding needs <i>b</i>. The same physical states may serve different commands because the command is known on reversal.</p>
+</section>
+<section class="panel dark" aria-labelledby="bounded">
+  <div class="eyebrow">Read the counts &nbsp; / &nbsp; Flip or clear</div>
+  <h2 id="bounded">When do two answers look identical?</h2>
+  <p class="description">Take two ordered copies of the minimum state set. Count pairs whose displays agree, including each state paired with itself. From this count <i>D</i> and the next one, calculate a reading <i>z</i> between −1 and 1. Change the precision to see when different horizons share a display.</p>
+  <div class="digits">
+    <label for="digits">Decimal places
+      <select id="digits">
+        <option value="0">0</option><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option>
+      </select>
+    </label>
+    <button id="precision" type="button">Reveal the difference</button>
+  </div>
+  <div class="display" aria-label="Rounded readings compared">
+    <div><div id="leftInfo" class="mini"></div><output id="leftReading"></output></div>
+    <b id="comparison" aria-hidden="true"></b>
+    <div class="right"><div id="rightInfo" class="mini"></div><output id="rightReading"></output></div>
+  </div>
+  <div class="lookup">
+    <label for="observed">Look up a displayed reading
+      <select id="observed"></select>
+    </label>
+    <p class="mini">Choose any reading at this precision to locate its earliest matching step and highlight every match.</p>
+  </div>
+  <p id="collapse" aria-live="polite"></p>
+  <div id="horizons" role="group" aria-label="Select a horizon by number">
+    <button id="jump0" type="button" aria-pressed="false">0</button>
+    <button id="jump1" type="button" aria-pressed="false">1</button>
+    <button id="jump2" type="button" aria-pressed="true">2</button>
+    <button id="jump3" type="button" aria-pressed="false">3</button>
+    <button id="jump4" type="button" aria-pressed="false">4</button>
+    <button id="jump5" type="button" aria-pressed="false">5</button>
+    <button id="jump6" type="button" aria-pressed="false">6</button>
+    <button id="jump7" type="button" aria-pressed="false">7</button>
+    <button id="jump8" type="button" aria-pressed="false">8</button>
+    <button id="jump9" type="button" aria-pressed="false">9</button>
+    <button id="jump10" type="button" aria-pressed="false">10</button>
+    <button id="jump11" type="button" aria-pressed="false">11</button>
+    <button id="jump12" type="button" aria-pressed="false">12</button>
+  </div>
+  <div class="mini">Select any step above. Mint marks the current step. Peach marks every other step with the same rounded reading in this range. A display of 1 can result from rounding even though the exact reading stays below 1.</div>
+</section>
+<section class="panel derive" aria-labelledby="inverse">
+  <div class="eyebrow">Work backwards &nbsp; / &nbsp; Both command sets</div>
+  <h2 id="inverse">Recover the number of steps</h2>
+  <p class="description">The two machines need the same number of states through step 1. At step 2 the split is (3, 2) versus (3, 1). Compare the rules at the selected horizon <i>h</i>. The reading already looks one step ahead.</p>
+  <div class="math equation">
+    <span>D<sub>h</sub> = a² + b²</span> &nbsp; · &nbsp;
+    <span>z<sub>h</sub> = (2D<sub>h+1</sub> − 3D<sub>h</sub>) / (√5 D<sub>h</sub>)</span>
+  </div>
+  <table>
+  <thead><tr><th scope="col" id="tableH"></th><th scope="col">Flip or clear</th><th scope="col">Hold or clear</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Pairs at h</th><td id="pairs0"></td><td id="pairs1"></td></tr>
+    <tr><th scope="row">Pairs at h + 1</th><td id="pairsNext0"></td><td id="pairsNext1"></td></tr>
+    <tr><th scope="row">3D<sub>h+1</sub> − D<sub>h</sub></th><td id="expect0"></td><td id="expect1"></td></tr>
+    <tr><th scope="row">Actual D<sub>h+2</sub></th><td id="actual0"></td><td id="actual1"></td></tr>
+    <tr><th scope="row">Reading z<sub>h</sub> ≈</th><td id="z0"></td><td id="z1"></td></tr>
+    <tr><th scope="row">Rapidity increment ≈</th><td id="inc0"></td><td id="inc1"></td></tr>
+  </tbody>
+  </table>
+  <p class="mini" style="margin-top:10px">The flip pair counts satisfy D<sub>h+2</sub> = 3D<sub>h+1</sub> − D<sub>h</sub> at every step. The hold counts miss this equality. The table includes two calculated steps beyond your choice to check the rule.</p>
+  <div class="reverse">
+    <p>For flip or clear, let φ = (1 + √5) / 2. The transformed reading <i>atanh(z)</i>, called rapidity, starts at 3 ln φ and increases by exactly 2 ln φ per step.</p>
+    <p class="math equation">h = (atanh(z) − 3 ln φ) / (2 ln φ)</p>
+    <div id="full"></div>
+    <strong id="recovered"></strong>
+  </div>
+  <p class="mini">For flip or clear, set J = 2D<sub>h+1</sub> − 3D<sub>h</sub>. The identity 5D<sub>h</sub>² − J² = 4 lets the calculator evaluate atanh(z) as ln((√5 D<sub>h</sub> + J) / 2) directly from the counts. The display alone can lose information. Here rapidity is a mathematical coordinate for a count. The calculation assumes no physical speed, motion in space or universal law of nature.</p>
+</section>
+</div>
+<footer>
+  <p>The counts cover a fixed reversible machine working for every permitted command sequence through the chosen horizon. They count all machine states, including the displayed bit. The pair count is a calculation on that state set. No actual second machine is required.</p>
+  <nav><a href="../README.md">R88 research guide</a><a href="../Ledger/README.md">Derivation and proof</a><a href="checks.txt">Offline checks</a></nav>
+</footer>
+</main>
+<script src="model.js"></script>
+<script>
+"use strict";
+const node = key => document.getElementById(key);
+const text = (key, value) => {node(key).textContent = String(value)};
+const output = (key, value) => {node(key).value = String(value)};
+const fmt = n => n.toLocaleString("en-US");
+const rows = R88.hRange;
+const height = v => 180 - 20 * (Math.log2(v) - 1);
+const yLabels = [2,8,32,128,512,1024];
+const points = data => rows.map(j => (60*j) + "," + height(data[j].total)).join(" ");
+node("flipLine").setAttribute("points", points(R88.flip));
+node("holdLine").setAttribute("points", points(R88.hold));
+node("grid").innerHTML = Array.from({length:10}, (_,j) =>
+    '<line stroke="#dce6e4" x1="0" x2="720" y1="'+20*j+'" y2="'+20*j+'"></line>').join("");
+
+function observe(h, digits, budget) {
+  const view = R88.view(h, digits, budget);
+  const {flip,hold,matches,peer,readings} = view;
+  node("h").value = h;
+  node("h").setAttribute("aria-valuetext", h + (h===1?" step":" steps"));
+  output("steps", h);
+  node("back").disabled = h === 0;
+  node("forward").disabled = h === R88.end;
+  [flip,hold].forEach((r,i) => {
+    output("count"+i,fmt(r.total));
+    text("fit"+i, r.delta===0?"Exact fit":fmt(Math.abs(r.delta))+(r.delta<0?" short":" spare"));
+    node("fit"+i).className = "badge" + (r.delta<0?" over":"");
+    node("part"+i).style.width = 100*r.a/r.total+"%";
+    text("a"+i,r.a+(r.a===1?" shows":" show")+" 0");
+    text("b"+i,r.b+(r.b===1?" shows":" show")+" 1");
+    text("bits"+i,r.bits+(r.bits===1?" bit":" bits")+" of fixed binary storage");
+    text("next"+i,"Next step ("+r.a+" + "+r.b+", "+r.next.b+") → ("+r.next.a+", "+r.next.b+")");
+    text("pairs"+i,r.a+"² + "+r.b+"² = "+fmt(r.D));
+    text("pairsNext"+i,fmt(r.nextD));
+    text("expect"+i,fmt(r.predicted));
+    text("actual"+i,fmt(r.actual)+(r.actual===r.predicted?" ✓":" ✗"));
+    text("z"+i,R88.display(r,6));
+    text("inc"+i,r.increment.toFixed(6).replace("-","−"));
+    const dot = node(i?"holdDot":"flipDot");
+    dot.style.left = 100*h/R88.end+"%";
+    dot.style.top = 100*height(r.total)/180+"%";
+    dot.hidden = i===1 && flip.total===hold.total;
+  });
+  node("flipDot").className = "dot" + (h<2?" coincident":"");
+  text("budgetLabel",fmt(budget)+" available");
+  for (const k of ["y1","y2"]) node("limit").setAttribute(k,height(budget));
+  for (const k of ["x1","x2"]) node("here").setAttribute(k,60*h);
+  node("ticks").innerHTML = yLabels.map(v =>
+    '<span class="tick ytick" style="top:'+100*height(v)/180+'%">'+fmt(v)+'</span>').join("") +
+    rows.map(j => '<span class="tick xtick'+(j===h?" picked":"")+'" style="left:'+100*j/R88.end+'%">'+j+'</span>').join("");
+  node("chart").setAttribute("aria-label","Minimum states by horizon 0 to 12, logarithmic axis. Flip totals "+
+    rows.map(j=>R88.flip[j].total).join(", ")+". Hold totals "+rows.map(j=>R88.hold[j].total).join(", ")+". Budget "+budget+".");
+  const note = h===0?"Either initial bit needs a state. No command has arrived yet.":
+    h===1?"Both machines need three states. One step later they will need five and four.":
+    "At step "+h+", flipping needs "+fmt(flip.total-hold.total)+(flip.total-hold.total===1?" more state":" more states")+" than holding.";
+  const fit = flip.delta>=0?"Both fit the budget.":hold.delta>=0?"Only the hold machine fits.":"Neither fits this budget.";
+  text("observation",note+" "+fit);
+  const menu = node("observed");
+  menu.innerHTML = Array.from(new Set(readings), value =>
+    '<option value="'+value+'">'+value+'</option>').join("");
+  menu.value = readings[h];
+  menu.disabled = new Set(readings).size === 1;
+  const tied = matches.length > 1;
+  const info = j => "Step "+j+" · "+fmt(R88.flip[j].D)+" pairs";
+  text("leftInfo",info(h));
+  text("rightInfo",info(peer));
+  output("leftReading",readings[h]);
+  output("rightReading",readings[peer]);
+  text("comparison",tied?"=":"≠");
+  for (const k of ["leftReading","rightReading","comparison"]) node(k).className=tied?"same":"";
+  text("precision",tied?"Reveal the difference":"Round to whole numbers");
+  text("collapse",tied?matches.length+" horizons share the display "+readings[h]+" between steps 0 and 12.":
+    "Only step "+h+" has this display between steps 0 and 12.");
+  for (const j of rows) {
+    const el = node("jump"+j);
+    el.setAttribute("aria-pressed",String(h===j));
+    el.setAttribute("aria-label","Step "+j+", display "+readings[j]+(h===j?", selected":readings[h]===readings[j]?", same reading":""));
+    el.className = matches.includes(j) && h!==j?"shared":"";
+  }
+  text("tableH","Step "+h);
+  text("full","For "+fmt(flip.D)+" pairs, z = "+fmt(flip.J)+" / ("+fmt(flip.D)+" × √5) ≈ "+R88.display(flip,14)+".");
+  text("recovered","Rapidity ≈ "+flip.rap.toFixed(6)+"   →   recovered step "+view.recovered);
+}
+const redraw = (h=+node("h").value) => observe(h,+node("digits").value,+node("budget").value);
+node("h").oninput = () => redraw();
+node("back").onclick = () => redraw(Math.max(0,+node("h").value-1));
+node("forward").onclick = () => redraw(Math.min(R88.end,+node("h").value+1));
+node("digits").onchange = () => redraw();
+node("budget").onchange = () => redraw();
+node("observed").onchange = () => {
+  const wanted = node("observed").value, digits = +node("digits").value;
+  const first = rows.find(j => R88.display(R88.flip[j],digits) === wanted);
+  if (first !== undefined) redraw(first);
+};
+node("precision").onclick = () => {
+  const h = +node("h").value;
+  let digits = +node("digits").value;
+  const unique = p => R88.view(h,p,+node("budget").value).matches.length === 1;
+  if (unique(digits)) digits = 0;
+  else while (digits < 12 && !unique(digits)) digits++;
+  node("digits").value = String(digits);
+  redraw();
+};
+for (const j of rows) node("jump"+j).onclick = () => redraw(j);
+redraw();
+</script>
+</body>
+</html>

@@ -31,6 +31,21 @@ RECORDS = "papers/records-2026-12-20"
 BOUNDARY = "papers/inside-2026-12-20/18-boundary"
 CURRENT = "papers/records-2026-12-22/collection"
 MEASURE = "papers/measure-2026-12-24"
+RETURNS = "papers/return-2026-12-24"
+# These two studies ask Lean for more than just the local theorems and lemmas.
+# Check the additional reports without turning them into new theorem entries.
+REPORTED_DEFS = {
+    RETURNS+"/R87/Location/Location.lean": ("Location.pack", "Location.unpack", "Location.drop", "Location.publish"),
+    RETURNS+"/R87/Questions/Questions.lean": ("Questions.exactModel",),
+}
+ORIGIN = RETURNS+"/R96/Origin/Origin.lean"
+IMPORTED_LAW = "InsideKernel.Reconstruction.one_law_iff_quantum"
+RETURN_COPIES = {
+    "R79/Memory/Edge.lean": "After-R78/Edge.lean",
+    "R79/Memory/Guess.lean": "After-R78/Guess.lean",
+    "R95/Escape/Escape.lean": "R93/Escape/Escape.lean",
+    "R95/Pair/Pair.lean": "R93/Pair/Pair.lean",
+}
 LIBS = [
     ("formal", "Composition and rescue windows", "formal", "lean",
      "The BoundedObserver library and RescueWindow share a build. The workflow audits axioms and replays both modules."),
@@ -76,6 +91,8 @@ LIBS = [
      "The two unpacked Lean files for paper 18 are searchable here. Their 31 declarations also occur in the separate 951-entry supplement. The other 920 entries are inside the downloads. The site verifies saved reports and source digests. Fresh compilation is separate."),
     ("measure", "What can a clock measure from inside?", MEASURE, "",
      "R41–R77. Local Lean statements on information, clocks, geometry and measuring a hidden interaction. Repeated source files retain their earlier entries. The index matches each new declaration to its saved compiler report. The studies distinguish formal implications, written arguments, calculations and proposed experiments."),
+    ("return", "Can a record select a law of motion?", RETURNS, "",
+     "From R78 onward. These Lean statements cover individual steps in the arguments about memory, information recovery, dynamics and measurement. The study guides give the assumptions and distinguish written results, numerical tests and physical proposals."),
 ]
 LIBRARIES = [dict(id=i,title=t,root=d,workflow=f".github/workflows/{w}.yml" if w else "",scope=s)
              for i,t,d,w,s in LIBS]
@@ -144,6 +161,11 @@ def files():
                 path = (Path(root)/name).relative_to(ROOT).as_posix()
                 # Two kits reuse the same Ladder.lean and one carries the original library.
                 # Allow only exact copies to share the existing index entry.
+                if path.startswith((RETURNS+"/R96/Origin/InsideKernel/", RETURNS+"/R100/Chance/InsideKernel/")):
+                    original = ROOT/"papers/one-law-2026-12-17/formal/InsideKernel"/name
+                    need(original.read_text(encoding="utf-8") == (ROOT/path).read_text(encoding="utf-8"),
+                         "Reused source changed: "+path)
+                    continue
                 if path.startswith((RECORDS+"/05-return/source/InsideKernel/",CURRENT+"/One-Proof/InsideKernel/")):
                     original = ROOT/"papers/one-law-2026-12-17/formal/InsideKernel"/name
                 elif path.startswith("papers/memory-2026-12-23/Inside-Absorption/r20/"):
@@ -205,6 +227,7 @@ def scan(path, lib):
     raw = (ROOT/path).read_text(encoding="utf-8")
     text, docs, heads = masked(raw)
     stack, imports, results, reports = [], [], [], []
+    opened, definitions = set(), set()
     title = SPECIAL.get(module,heads[0] if heads else module)
     if module.endswith(".Audit"):
         title = SPECIAL["Audit"]
@@ -223,8 +246,17 @@ def scan(path, lib):
             stack.append(m[1])
         elif (m:=END.match(line)) and stack and stack[-1]==m[1]:
             stack.pop()
+        elif ident=="return" and not stack and (m:=re.fullmatch(r"open ([\w.]+)",line.strip())):
+            # R91 and R92 reopen a namespace to print its local names.
+            opened.add(m[1])
+        elif path in REPORTED_DEFS and (m:=re.match(r"^\s*def\s+(\w+)",line)):
+            definitions.add(".".join(stack+[m[1]]))
         elif m:=PRINT.match(line):
             name = m[1]
+            if opened and not stack and "." not in name:
+                matches = [r["name"] for r in results if r["short"]==name and r["name"].rpartition(".")[0] in opened]
+                need(len(matches)==1, f"Unresolved or ambiguous print name {name} in {path}")
+                name = matches[0]
             reports.append(".".join(stack+[name]) if "." not in name else name)
         elif m:=DECL.match(line):
             name = ".".join(stack+[m["name"]])
@@ -238,6 +270,11 @@ def scan(path, lib):
     if ident in STANDALONE:
         need(imports==["Std"],f"{path} must import only Std.")
         need(not BANNED.search(text),f"{path} contains a disallowed proof command.")
+    if ident=="return":
+        need(not BANNED.search(text),f"{path} contains a disallowed proof command.")
+        need(set(REPORTED_DEFS.get(path,())) <= definitions, "Missing reported definition: "+path)
+        if path==ORIGIN:
+            need("InsideKernel.Law" in imports, "Expected imported law: "+path)
     source = dict(path=path,library=ident,module=module,role=role,title=title,imports=imports,
                   sha256=hashlib.sha256(raw.encode()).hexdigest(),lines=len(raw.splitlines()),
                   theorems=len(results),url=BLOB+quote(path))
@@ -257,6 +294,9 @@ def check_measure(path, rows, printed):
     # A few chapters request the reports in a different order from the proofs.
     # The names must agree one-to-one, with the log in #print order.
     names = [row["name"] for row in rows]
+    names.extend(REPORTED_DEFS.get(path,()))
+    if path==ORIGIN:
+        names.append(IMPORTED_LAW)
     need(names and len(set(names))==len(names) and sorted(printed)==sorted(names),
          "Axiom print list differs: "+path)
     log = measure_log(path)
@@ -277,27 +317,41 @@ def check_measure(path, rows, printed):
              "Unexpected axiom report for "+name+" in "+log)
 
 
+def return_order(folder):
+    """Place each follow-up immediately after its numbered study."""
+    match = re.fullmatch(r"(After-)?R(\d+)",folder)
+    need(match, "Unknown study in return edition: "+folder)
+    return int(match[2]), bool(match[1])
+
+
 def build():
     sources, results, reports = [], [], defaultdict(list)
     discovered = sorted(files())
     # Match the LF-normalized hashes stored in the directory. Preserve the
     # pre-existing public links first and then the earliest study in reading order.
     renewal = "papers/renewal-2026-12-23/"
-    editions = (renewal, "papers/motion-2026-12-23/", MEASURE+"/")
+    editions = (renewal, "papers/motion-2026-12-23/", MEASURE+"/", RETURNS+"/")
     paths = [p for p in discovered if not p.startswith(editions)]
     def normalized(p):
         return (ROOT/p).read_text(encoding="utf-8").encode("utf-8")
     prior = {hashlib.sha256(normalized(p)).digest():p for p in paths}
     for prefix in editions:
-        order = {r["folder"]:i for i,r in enumerate(json.loads((ROOT/prefix/"order.json").read_text(encoding="utf8")))}
-        for p in sorted((p for p in discovered if p.startswith(prefix)), key=lambda p:order[p[len(prefix):].split("/")[0]]):
+        edition = [p for p in discovered if p.startswith(prefix)]
+        if prefix==RETURNS+"/":
+            edition.sort(key=lambda p:return_order(p[len(prefix):].split("/")[0]))
+            for copy,original in RETURN_COPIES.items():
+                need(normalized(prefix+copy)==normalized(prefix+original), "Reused source changed: "+prefix+copy)
+        else:
+            order = {r["folder"]:i for i,r in enumerate(json.loads((ROOT/prefix/"order.json").read_text(encoding="utf8")))}
+            edition.sort(key=lambda p:order[p[len(prefix):].split("/")[0]])
+        for p in edition:
             digest = hashlib.sha256(normalized(p)).digest()
             if digest in prior:
                 need(normalized(p) == normalized(prior[digest]), "Reused source differs: "+p)
-                if prefix==MEASURE+"/" and not prior[digest].startswith("formal/"):
-                    # R56 and R57 include copies with their own transcripts.
+                if prefix==RETURNS+"/" or (prefix==MEASURE+"/" and not prior[digest].startswith("formal/")):
+                    # R56, R57, R79 and R95 include copies with their own transcripts.
                     # The original BoundedObserver sources are audited in formal/.
-                    lib = next(l for l in LIBRARIES if l["id"]=="measure")
+                    lib = next(l for l in LIBRARIES if l["root"]+"/"==prefix)
                     _,rows,printed = scan(p,lib)
                     check_measure(p,rows,printed)
             else:
@@ -313,9 +367,11 @@ def build():
         for path in paths:
             if path.startswith(lib["root"]+"/"):
                 f,rows,printed = scan(path,lib)
-                if ident == "measure":
+                if ident in {"measure","return"}:
                     check_measure(path,rows,printed)
                     study = Path(path).parent/"README.md"
+                    if ident=="return" and not (ROOT/study).is_file():
+                        study = Path(RETURNS)/f["module"].split(".")[0]/"README.md"
                     if (ROOT/study).is_file() and f["title"]==f["module"]:
                         f["title"] = clean((ROOT/study).read_text(encoding="utf-8-sig").splitlines()[0])
                 if ident in {"witness", "window", "labprotocol", "pace", "store", "timers", "contact", "phase", "internalclock"}:
@@ -360,11 +416,14 @@ def build():
     # Separate workspaces may reuse a Lean namespace. Preserve old ledger names,
     # and qualify only genuine collisions, after source deduplication and audits.
     spellings = Counter(r["name"] for r in results)
+    previous = Counter(r["name"] for r in results if r["library"]!="return")
     for row in results:
-        if row["library"]=="measure" and spellings[row["name"]]>1:
+        if ((row["library"]=="measure" and previous[row["name"]]>1) or
+            (row["library"]=="return" and spellings[row["name"]]>1)):
             row["lean_name"] = row["name"]
             row["name"] += " ("+row["module"]+")"
     lookup = {r["name"]:r for r in results}
+    need(lookup.get(IMPORTED_LAW,{}).get("module")=="InsideKernel.Law", "Missing original R96 import")
     need(len(lookup)==len(results),"Duplicate declaration names require source disambiguation.")
     for ident, expected in STANDALONE.items():
         actual = tuple(f["path"] for f in sources if f["library"]==ident)
@@ -406,15 +465,52 @@ def nav(l):
     return l["id"]+".md"
 
 
+def return_guide():
+    return f"../{RETURNS}/" + ("README.md" if (ROOT/RETURNS/"README.md").is_file() else "")
+
+
+def return_checks():
+    if (ROOT/RETURNS/"CHECKS.md").is_file():
+        return f"[Reports and reproduction](../{RETURNS}/CHECKS.md)"
+    return "[Study checks](return.md#studies)"
+
+
+def return_table(files):
+    by_study = defaultdict(list)
+    for f in files:
+        by_study[f["module"].split(".")[0]].append(f)
+    lines = ["## Studies", "", "Select a study to read its assumptions or a source count to jump to its first module.", "",
+             "| Study | Question | New sources | New statements | Checks |", "| --- | --- | ---: | ---: | --- |"]
+    for folder, group in by_study.items():
+        base = Path(RETURNS)/folder
+        title = clean((ROOT/base/"README.md").read_text(encoding="utf-8-sig").splitlines()[0])
+        title = title.removeprefix(folder+" · ")
+        check = "Checks.md" if (ROOT/base/"Checks.md").is_file() else "verify.py"
+        need((ROOT/base/check).is_file(), "Missing verification guide: "+folder)
+        lines.append(f"| [{folder}](../{base.as_posix()}/README.md) | {esc(title)} | "
+                     f"[{len(group)}](#{anchor(group[0]['module'])}) | {sum(f['theorems'] for f in group)} | "
+                     f"[{check}](../{base.as_posix()}/{check}) |")
+    lines.extend(["", "### Sources counted once", "",
+                  "| Repeated source | First entry | Additional report |", "| --- | --- | --- |"])
+    for copy,original in RETURN_COPIES.items():
+        path = RETURNS+"/"+copy
+        module = original.removesuffix(".lean").replace("/",".")
+        lines.append(f"| [{copy}](../{path}) | [{module}](#{anchor(module)}) | [Report](../{measure_log(path)}) |")
+    return lines+["","## Modules",""]
+
+
 def landing(d):
     rows, names = d["theorems"], {t["name"]:t for t in d["theorems"]}
     private = sum(t["private"] for t in rows)
     covered = sum(bool(t["claims"]) for t in rows)
     measure = sum(t["library"]=="measure" for t in rows)
+    recent = [t for t in rows if t["library"]=="return"]
+    latest = max(return_order(t["module"].split(".")[0])[0] for t in recent)
     lines = ["# Lean proof directory","",
         f"**{len(d['files'])} source files · {len(rows)-private:,} public theorems and lemmas · {private} private helpers**","",
-        "Find a precise statement, see which programme claims cite it, and identify the workflow that checks it. "
+        "Find a precise statement, see which programme claims cite it, and identify its workflow or local checks. "
         "Every declaration link opens its first line. Read the premises in the source before using the result.","",
+        f"[R78–R{latest} · Recovering a record]({return_guide()}) · [{len(recent):,} new statements](return.md) · "
         f"[R41–R77 · Measurement from inside](../{MEASURE}/README.md) · [{measure:,} new statements](measure.md) · "
         "[R37–R40 · Shared motion](../papers/motion-2026-12-23/README.md) · [89 statements](motion.md) · [R23–R36 · What must a reader give back?](../papers/renewal-2026-12-23/README.md) · [Proof directory](renewal.md) · "
         "[R16–R22 · Memory, clocks and contact](../papers/memory-2026-12-23/README.md) · [22 December supplement · Lean sources](../papers/records-2026-12-22/PROOFS.md) · [Search the supplement](https://thantiklermcirony.github.io/bounded-observer/records.html#find) · "
@@ -434,6 +530,9 @@ def landing(d):
         ("Which extra premise lets us count links?", "InsideKernel.FromTheLaw.counting_links"),
         ("When does a detected signal fix the gain in the boundary model?", "Boundary.uniqueGain"),
         ("When do the two controls distinguish probe strength from gain?", "ScalePort.identified"),
+        ("Which calibration assumptions put the recovery error above 0.002?", "Guess.safeError"),
+        ("When does a device answering a yes-or-no question need at least 2ⁿ memory states?", "Questions.sharpLower"),
+        ("In the three-meter game, what advantage does delaying the measurement guarantee?", "BO100.Delay.advantage"),
         ("In the proposed model, how do record swaps change the overlap?", "LinkEcho.product_law"),
         ("When can an extra observation improve a decision?", "IDAGain.grouped_gain_pos_iff"),
         ("What does the two-rate model predict about the effect of an action?", "ReturnModel.elimination"),
@@ -462,6 +561,8 @@ def landing(d):
             job = "[Local replay](../papers/motion-2026-12-23/README.md#what-has-been-checked)"
         if ident == "measure":
             job = f"[Reports and reproduction](../{MEASURE}/CHECKS.md)"
+        if ident == "return":
+            job = return_checks()
         if ident == "renewal":
             job = "[Local replay](../papers/renewal-2026-12-23/README.md#what-has-been-checked)"
         if ident == "internalclock":
@@ -538,6 +639,24 @@ def page(d,lib):
                     "The R numbers identify studies in reading order. R44 and R45 have no Lean files. "
                     "Module headings include the source folder to distinguish independent builds. "
                     "Each report records the axioms used when the study was compiled. Rebuilding this directory checks the reports against the source print lists without rerunning Lean.", ""])
+    if lib["id"]=="return":
+        top.extend([f"[Reading order]({return_guide()}) · {return_checks()} · [Previous studies](measure.md)", "",
+                    f"**{len(files)} new sources · {sum(f['theorems'] for f in files):,} new theorems and lemmas**", "",
+                    "The counts include the follow-up to R78. The index counts the repeated sources in R79 and R95 once. "
+                    "The copies of [InsideKernel](one-law.md) used in R96 and R100 retain their original entries.", "",
+                    "The index checks the saved compiler reports against the source print lists, including reports for the repeated studies. "
+                    "It also checks reports for five R87 definitions and one theorem imported by R96. Those six reports are outside the new theorem count. "
+                    "Rebuilding this directory does not recompile the proofs. Open a study’s checks for the replay steps.", ""])
+        names = {t["name"]:t for t in d["theorems"]}
+        if "BO101.Link.choice_to_record" in names:
+            linked = names["BO101.Link.choice_to_record"]
+            top.extend(["## What R101 formalises", "",
+                        f"{loc(linked)} combines the Port, Choice and Engine results with {loc(names['BO100.Delay.before'])}. "
+                        "Under its stated recurrence, two vanishing minors and a completion bound, it forces all terms after the first to vanish "
+                        "and gives a score margin of at least 9073/12500000 in the model.", "",
+                        "The propagation argument and the circuit data analysis have separate evidence. "
+                        f"See the [R101 study](../{RETURNS}/R101/README.md) for their assumptions and checks.", ""])
+        top.extend(return_table(files))
     if lib["id"]=="renewal":
         top.extend(["[14 studies and reproduction](../papers/renewal-2026-12-23/README.md) · [Scope of the meter result](../papers/renewal-2026-12-23/Inside-Meter/Checks.md) · [Interactive comparisons](https://thantiklermcirony.github.io/bounded-observer/records.html#renewal)",""])
     if lib["id"]=="internalclock":
@@ -567,10 +686,10 @@ def page(d,lib):
         path,module = f["path"],f["module"]
         top.append(f"| [{module}](#{anchor(module)}) | {esc(f['title'])} | {f['theorems']} |")
         links = f"[Open `{path}`](../{path}) · {f['lines']:,} lines"
-        if lib["id"]=="measure":
+        if lib["id"] in {"measure","return"}:
             chapter = Path(path).parent/"README.md"
             if not (ROOT/chapter).is_file():
-                chapter = Path(MEASURE)/module.split(".")[0]/"README.md"
+                chapter = Path(src)/module.split(".")[0]/"README.md"
             links += f" · [Study](../{chapter.as_posix()}) · [Compiler report](../{measure_log(path)})"
         body += ["","## "+module,"",links,""]
         if not items[path]:
@@ -670,9 +789,10 @@ def main():
     stale = []
     for filename,text in out.items():
         path = HERE/filename
+        if path.is_file() and path.read_text(encoding="utf-8")==text:
+            continue
         if args.check or verify:
-            if not path.is_file() or path.read_text(encoding="utf-8")!=text:
-                stale.append(filename)
+            stale.append(filename)
         else:
             path.write_text(text,encoding="utf-8",newline="\n")
     need(not stale,"Stale directory: "+", ".join(stale)+". Run python proofs/build_index.py")

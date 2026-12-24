@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>What two clocks can learn together · R96</title>
+<style>
+:root{--ink:#102f36;--soft:#436163;--line:#c7d8d1;--paper:#f7f6f0;--teal:#006c61;--mint:#7ce6d3;--gold:#ffbf7e;--purple:#664993}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1200px;margin:auto;padding:0 30px 32px}
+nav,.row,.segments,.edge,.labels,.legend{display:flex;justify-content:space-between;align-items:center;gap:6px 12px;flex-wrap:wrap}
+nav{padding:16px 0;border-bottom:1px solid var(--line)}
+nav span,.cap{font-size:.71rem;letter-spacing:.12em;text-transform:uppercase;font-weight:730}
+nav span:before{content:"";display:inline-block;height:9px;width:9px;margin-right:8px;border-radius:50%;background:#b94a19}
+a{color:var(--teal);font-size:.86rem;font-weight:670;text-underline-offset:3px}
+h1,h2,h3{margin:0;font-weight:400;font-family:Georgia,serif;line-height:1.1;letter-spacing:-.024em}
+h1{font-size:clamp(2.45rem,5.1vw,4rem);margin:20px 0 8px;letter-spacing:-.042em;text-wrap:balance}
+h2{font-size:1.58rem}
+p,figcaption{margin:7px 0 0;font-size:.9rem;color:var(--soft)}
+strong{color:var(--ink)}
+.lead{font-size:1.05rem;max-width:935px}
+.top,.readout,.support{display:grid;gap:16px;grid-template-columns:1.28fr 1fr;margin-top:20px}
+section,figure,details{margin:0;padding:20px;min-width:0;border:1px solid var(--line);border-radius:18px;background:white}
+button,select,input,label,summary{font:inherit;cursor:pointer}
+button,select{border-radius:10px;border:1px solid var(--line);background:white;color:var(--ink);padding:7px 11px;font-size:.91rem;line-height:1.28;font-weight:660;min-height:38px}
+button[aria-pressed=true]{color:white;background:var(--teal);border-color:var(--teal)}
+button:hover,select:hover{border-color:var(--teal)}
+:focus-visible{outline:3px solid #e47c2d;outline-offset:3px}
+.segments{gap:7px;margin-top:12px}
+.segments button{flex:1}
+label{font-weight:660;font-size:.91rem}
+#reset{font-size:.84rem;color:var(--teal);min-height:33px}
+figure{color:white;background:var(--ink);border-color:var(--ink);display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+figure .cap{color:#a7d4cf}
+figure button{color:white;background:none;border-color:#618182}
+figure button:hover{border-color:var(--mint)}
+#new{font-size:.85rem}
+.scene{display:grid;grid-template-columns:1fr 1.42fr 1fr;align-items:center;text-align:center;margin:2px 0 4px}
+.station{position:relative}
+.station .cap{display:block;color:#d2e9e5;font-size:.72rem}
+.coin{display:grid;place-items:center;width:77px;height:77px;color:var(--mint);font:normal 2.42rem/1 Georgia,serif;border-radius:50%;border:2px solid currentColor;background:#163f45;margin:10px auto;box-shadow:0 0 0 5px #284c51}
+.coin.minus{color:var(--gold)}
+.station small{display:block;color:#c9dfdd;font-size:.81rem}
+.burst{width:100%;display:block;margin:auto;max-width:230px}
+.center{min-width:0}
+#product{font-size:.92rem;font-weight:730;display:block}
+#product.match{color:var(--mint)}
+#product.split{color:var(--gold)}
+.labels{font-size:.82rem;color:#c9dfdd;gap:3px}
+.labels span:first-child{font-weight:670;color:white}
+.history{display:grid;grid-template-columns:43px repeat(12,minmax(0,1fr));gap:5px;margin-top:8px}
+.history button,.ends{display:grid;grid-template-rows:1fr 1fr;gap:3px;min-width:0;padding:3px;line-height:1}
+.history button{border-radius:9px;background:transparent;border:1px solid transparent}
+.history button:hover{border-color:#9fbcb9}
+.history button[aria-pressed=true]{border-color:white;background:#3b6065}
+.history button span{border-radius:5px;text-align:center;display:grid;place-items:center;font-size:1.15rem;color:#e1f3ef;background:#335860;min-height:27px}
+.history button.same span{background:#225552;color:var(--mint)}
+.history button.diff span{background:#503f36;color:var(--gold)}
+.ends{padding:3px 0;color:#d8eae8;font-size:.8rem}
+.ends span{align-self:center}
+.legend{justify-content:flex-start;gap:7px 18px;font-size:.81rem;margin:7px 0 1px}
+.legend span:before{content:"";display:inline-block;width:9px;height:9px;background:currentColor;border-radius:50%;margin:0 6px 1px 0}
+.legend span:first-child{color:var(--mint)}
+.legend span:last-child{color:var(--gold)}
+.legend span:last-child:before{border-radius:2px}
+figcaption{border-top:1px solid #3c6267;color:#d1e4e1;font-size:.84rem;padding-top:10px;margin-top:0}
+.setup{display:flex;flex-direction:column;justify-content:space-between}
+#gain{font:normal 1.48rem/1.1 Georgia,serif;color:var(--teal)}
+.gainLine{display:flex;align-items:center;gap:12px;margin-top:12px;padding:11px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.gainLine p{margin:0;font-size:.83rem}
+#laws{display:grid;gap:6px;margin:8px 0}
+#laws button{display:grid;align-items:center;grid-template-columns:46px 1fr 76px;gap:3px;min-height:42px;text-align:left}
+#laws b{font-size:.87rem}
+#laws button span{font-size:.87rem;font-weight:570;text-align:center}
+#laws output{text-align:right;font-size:.91rem}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:4px;margin-top:13px;font-size:.8rem;font-weight:670;color:var(--soft)}
+.eventRow{padding-top:10px;margin-top:13px;border-top:1px solid var(--line)}
+#events{color:var(--teal)}
+.readout{margin-top:16px;grid-template-columns:1fr 1.28fr;gap:25px;background:#eaf4ed}
+.readout>div{min-width:0}
+.readout .segments button{min-width:60px}
+.results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding-top:12px;gap:7px}
+.results span{display:block;font-size:.8rem;color:var(--soft)}
+.results output{display:block;font:normal 1.53rem/1.3 Georgia,serif}
+#mean{font:normal 2rem/1 Georgia,serif;color:var(--teal)}
+.scoreline b{font-size:.96rem}
+#verdict{display:inline-block;font-size:.87rem;background:#cceae2;border-radius:8px;padding:6px 9px;font-weight:700;color:#03564d}
+#verdict.warn{color:#803916;background:#ffe6cb}
+.scale{padding:0 3px}
+.track{height:12px;position:relative;display:flex;border-radius:12px;background:#bfd6cc;margin:21px 5px 8px}
+.band{height:100%}
+.band:first-child{border-radius:8px 0 0 8px;background:#8a70ab}
+.band:nth-child(2){border-radius:0 8px 8px 0;background:#258377;flex:1}
+#cut,#marker{position:absolute;top:50%;transform:translate(-50%,-50%)}
+#marker{height:22px;width:16px;border-radius:7px;box-shadow:0 0 0 1px #123039;background:var(--ink);border:3px solid white}
+#cut{height:25px;border-left:2px dashed var(--ink)}
+.edge{font-size:.82rem;font-weight:680}
+.edge span:first-child{color:var(--purple)}
+.edge span:last-child{color:var(--teal)}
+#why{font-size:.85rem}
+.bound{background:#fff;border:1px solid #cedfd5;border-radius:8px;padding:9px 12px;margin:12px 0 0;font-size:.84rem}
+details{margin-top:16px;padding:15px 20px}
+summary{font-weight:680}
+details p{max-width:1030px;margin-top:12px;line-height:1.55}
+.eq{font:1.05rem/1.46 Georgia,serif;color:var(--ink);overflow-wrap:anywhere}
+footer{font-size:.83rem;margin:14px 4px;color:var(--soft)}
+@media(max-width:1020px){main{padding:0 18px 30px}section,figure{padding:16px}.top{grid-template-columns:1.14fr 1fr}.history{gap:2px}.history button{padding:2px}.scene{grid-template-columns:1fr 1.3fr 1fr}.station small{font-size:.76rem}#laws button{padding:6px;grid-template-columns:40px 1fr 66px}#laws button span{font-size:.8rem}.head{font-size:.77rem}.coin{width:66px;height:66px;font-size:2rem}.readout{grid-template-columns:1fr 1.2fr;gap:18px}.results output{font-size:1.34rem}}
+@media(max-width:840px){main{padding:0 14px 27px}nav{padding:13px 0}.top,.readout{grid-template-columns:1fr;gap:12px;margin-top:14px}.readout>div+div{border-top:1px solid var(--line);padding-top:14px;margin-top:4px}.lead{font-size:.96rem}h1{margin-top:18px}.history{gap:4px}.history button{padding:3px}figure{gap:11px}.station small{font-size:.82rem}}
+@media(max-width:530px){main{padding:0 11px 24px}nav span{letter-spacing:.055em;font-size:.66rem}nav a{font-size:.8rem}section,figure,details{padding:13px}.lead{font-size:.94rem}h2{font-size:1.4rem}.scene{grid-template-columns:1fr 1.14fr 1fr}.coin{width:54px;height:54px;font-size:1.78rem}.station .cap{font-size:.63rem}.station small{font-size:.69rem}.history{gap:1px;grid-template-columns:33px repeat(12,minmax(0,1fr))}.history button{padding:1px}.history button span{font-size:.94rem}.ends{font-size:.7rem}.labels,.legend{font-size:.75rem}.cap{font-size:.65rem;letter-spacing:.085em}#product{font-size:.8rem}#new{font-size:.81rem;padding:5px 8px}.head{font-size:.74rem}p,figcaption{font-size:.83rem}.segments{gap:5px}.segments button{padding:7px;font-size:.86rem}.results span{font-size:.77rem}.scoreline{gap:6px}#mean{font-size:1.8rem}.edge{font-size:.78rem}.results output{font-size:1.27rem}}
+@media(max-width:379px){h1{font-size:2.13rem}#laws button{grid-template-columns:32px 1fr 57px;gap:1px;padding:4px}#laws b,#laws button span,#laws output{font-size:.74rem}.scene{grid-template-columns:1fr 1fr 1fr}.station small{font-size:.65rem}.history{grid-template-columns:30px repeat(12,minmax(0,1fr))}.history button{padding:0}.gainLine{gap:7px}#gain{font-size:1.29rem}.row{gap:6px}.edge{font-size:.73rem}.results span{font-size:.72rem}.labels{font-size:.73rem}.results output{font-size:1.15rem}}
+.ends.second{display:none}
+@media(max-width:480px){.history{grid-template-columns:35px repeat(6,minmax(0,1fr));gap:3px}.ends.second{display:grid}.history button{padding:2px}}
+</style>
+</head>
+<body>
+<main>
+<nav><span>Bounded Observer · R96</span><a href="../README.md">Research notes ↗</a></nav>
+<header>
+<h1>What two clocks can learn together</h1>
+<p class="lead">Hundreds of decay signals can overlap in one time window. Each station saves just <strong>one random sign</strong>. Either sign is equally likely at either station. How often the signs agree can reveal the rule that pairs the photons.</p>
+</header>
+<div class="top">
+<figure aria-label="Simulation of two opposite stations">
+<div class="row"><span class="cap" id="window">Simulated window 01</span><button id="new">New run ↻</button></div>
+<div class="scene">
+<div class="station"><span class="cap">Left station</span><output class="coin" id="L"></output><small id="xL"></small><small id="probL"></small></div>
+<div class="center">
+<svg class="burst" viewBox="0 0 230 144" role="img" aria-label="Signals from an unresolved group of decays reaching opposite sides">
+<g fill="none" stroke="#518187" stroke-width="1.4" stroke-dasharray="4 4"><path d="M4 72h215"/><circle cx="115" cy="72" r="61"/></g>
+<g id="ripple" fill="none" stroke="#9ae4d8" stroke-linecap="round" stroke-width="2.1">
+<path d="M78 43Q56 72 78 101M65 36Q36 72 65 108M51 29Q16 72 51 115"/>
+<path d="M152 43Q174 72 152 101M165 36Q194 72 165 108M179 29Q214 72 179 115"/>
+</g>
+<g id="stars"></g>
+<circle cx="115" cy="72" r="12" fill="#ffbd76" opacity=".12"/>
+<path d="M115 51L118 68L134 72L118 76L115 93L112 76L96 72L112 68Z" fill="#ffe2b7"/>
+</svg>
+<output id="product"></output>
+</div>
+<div class="station"><span class="cap">Right station</span><output class="coin" id="R"></output><small id="xR"></small><small id="probR"></small></div>
+</div>
+<div>
+<div class="labels"><span>First 12 windows</span><span>Select a column to inspect</span></div>
+<div class="history" id="bits" role="group" aria-label="Inspect the first twelve simulated windows"></div>
+<div class="legend"><span>Same signs · +1</span><span>Opposite signs · −1</span></div>
+</div>
+<figcaption id="explain"></figcaption>
+</figure>
+<section class="setup" aria-labelledby="sources">
+<div>
+<div class="row"><h2 id="sources">Choose a source</h2><button id="reset">Reset</button></div>
+<div class="segments" role="group" aria-label="Photon energy table">
+<button id="old" aria-pressed="false">Original</button>
+<button id="modern" aria-pressed="true">Redesigned</button>
+</div>
+<div class="head"><span>Law</span><span id="unit">Photon pairs</span><span>Raw ρ</span></div>
+<div id="laws" role="group" aria-label="Choose a hidden pairing law">
+<button id="A" aria-pressed="true"><b>A</b><span id="pairsA"></span><output id="rhoA"></output></button>
+<button id="B" aria-pressed="false"><b>B</b><span id="pairsB"></span><output id="rhoB"></output></button>
+</div>
+<p>The laws share every single-photon energy and every pair total. Each decay independently draws one of its law’s three pairs with equal chances.</p>
+</div>
+<div class="gainLine"><span id="gain"></span><p id="raw"></p></div>
+<div class="row eventRow"><label for="events">Decays per window</label>
+<select id="events"><option selected>128</option><option>256</option><option>384</option><option>512</option></select></div>
+</section>
+</div>
+<section class="readout" aria-labelledby="compare">
+<div>
+<h2 id="compare">Compare the records</h2>
+<div class="segments" role="group" aria-label="Windows in the simulated average">
+<button id="small" aria-pressed="false">100</button>
+<button id="mid" aria-pressed="false">1,000</button>
+<button id="large" aria-pressed="true">12,000</button>
+</div>
+<div class="results">
+<div><span>Left +1</span><output id="left"></output></div>
+<div><span>Right +1</span><output id="right"></output></div>
+<div><span>Agreement</span><output id="same"></output></div>
+</div>
+<p>Percentages from this simulated run. Multiply the two signs in each window and average the products. The result is twice the agreement rate minus one.</p>
+</div>
+<div>
+<div class="row scoreline"><b>Mean product</b><output id="mean"></output><output id="verdict" role="status"></output></div>
+<div class="scale" id="scale">
+<div class="track"><div class="band" id="barB"></div><div class="band"></div><i id="cut"></i><i id="marker"></i></div>
+<div class="edge"><span>B · lower</span><span>Cutoff 0.215</span><span>Higher · A</span></div>
+</div>
+<p id="why"></p>
+<p id="bound" class="bound"></p>
+</div>
+</section>
+<details>
+<summary>How can two individually fair signs carry a signal?</summary>
+<p><strong>Before recording a bit.</strong> The opposing observers measure signed plus polarizations of the same gravitational memory in shared transverse axes. In each window the simulator draws independent random source rotations and sums the two photons’ and the massive daughter’s contributions. The parent mass is one and the daughter mass is ¼. The result identifies a population law, leaving individual decay histories unresolved. Each station divides its own sum by its root mean square, √(nP/4), where n is the number of decays. The model gives P = 0.146079082138 for the original table and 0.273525836251 for the redesign.</p>
+<p class="eq">Chance of storing +1 for a reading X = [1 + sin(2.8 X)] / 2</p>
+<p>The model uses independent local randomness for the signs. A quarter turn about the line between the stations reverses both readings without changing the distribution of the sources. Reversing X swaps the chances of +1 and −1. This makes each local sign exactly fair in the model. The signs can still depend on each other because both stations see the same events.</p>
+<p><strong>Reproducing a run.</strong> This simulation uses a seeded pseudorandom stream to draw source pairs, orientations and signs. The current seed is <span id="seed"></span>. Reset restores the initial seed. Shorter records use prefixes of the same 12,000 windows.</p>
+<p><strong>Before and after encoding.</strong> The raw correlation ρ describes the continuous readings. The 142.56-fold improvement concerns the gap between the laws’ raw correlations. It does not multiply the detection accuracy. The stored signs use a nonlinear response, so their average product has a different scale.</p>
+<p><strong>What the error guarantee assumes.</strong> For the redesign, the ideal population mean is at least 0.24430330 under A and at most 0.18660807 under B for 128 or more equally weighted events per window. The decision is A above 0.215 and B otherwise. With independent windows, a conservative margin of 0.028 and products in [−1,1], the one-sided Hoeffding bound at 12,000 windows is exp(−12000 × 0.028² / 2), about 0.906% under either law. A single simulated mean can fall outside the population bounds. <a href="../Opposite/README.md">Analytic bounds and assumptions ↗</a></p>
+</details>
+<footer>A numerical experiment with an ideal calibrated linear response. The paired records are compared after the observations. No gravitational signal has been detected here, and no real detector noise or sensitivity is modeled.</footer>
+</main>
+<script>
+"use strict";
+const tables=[
+ {unit:25,p:.146079082138,rho:[.386494677147,.386188152522],
+  rows:[[[6,8],[7,8],[7,9]],[[7,7],[6,9],[8,8]]]},
+ {unit:100,p:.273525836251,rho:[.909156780940,.865459685574],
+  rows:[[[7,40],[23,44],[24,27]],[[7,44],[23,24],[27,40]]]}
+];
+const spread=tab=>tab.rho[0]-tab.rho[1];
+const factor=spread(tables[1])/spread(tables[0]);
+function simulate(table,law,count,seed,windows){
+ const tab=tables[table],norm=Math.sqrt(count*tab.p/4);
+ const rows=tab.rows[law].map(([i,j])=>{
+  const e=i/tab.unit,f=j/tab.unit,c=1-(e+f-15/32)/(e*f);
+  return {e,f,g:1-e-f,c,s:Math.sqrt(1-c*c)};
+ });
+ let state=seed|0;
+ function rnd(){
+  state^=state<<13;state^=state>>>17;state^=state<<5;
+  return ((state>>>0)+.5)/4294967296;
+ }
+ const first=[],stats=[];
+ let left=0,right=0,agree=0;
+ for(let k=1;k<=windows;k++){
+  let l=0,r=0;
+  for(let i=0;i<count;i++){
+   const row=rows[Math.floor(3*rnd())];
+   const z=2*rnd()-1,phi=2*Math.PI*rnd(),psi=2*Math.PI*rnd();
+   const a=Math.sqrt(1-z*z),x=Math.cos(phi),y=Math.sin(phi);
+   const c=row.s*Math.cos(psi),s=row.s*Math.sin(psi),b=row.c*a+c*z;
+   const x1=row.e*a*x,y1=row.e*a*y,z1=row.e*z;
+   const x2=row.f*(b*x-s*y),y2=row.f*(b*y+s*x),z2=row.f*(row.c*z-a*c);
+   const x3=-x1-x2,y3=-y1-y2,z3=-z1-z2;
+   const q1=x1*x1-y1*y1,q2=x2*x2-y2*y2,q3=x3*x3-y3*y3;
+   l+=.5*(q1/(row.e-z1)+q2/(row.f-z2)+q3/(row.g-z3));
+   r+=.5*(q1/(row.e+z1)+q2/(row.f+z2)+q3/(row.g+z3));
+  }
+  l/=norm;r/=norm;
+  const pl=(1+Math.sin(2.8*l))/2,pr=(1+Math.sin(2.8*r))/2;
+  const u=rnd()<pl?1:-1,v=rnd()<pr?1:-1;
+  if(u===1)left++;
+  if(v===1)right++;
+  if(u===v)agree++;
+  if(k<=12)first.push({l,r,pl,pr,u,v});
+  if(k===100||k===1000||k===12000||k===windows)stats.push({k,left,right,agree,mean:(2*agree-k)/k});
+ }
+ return {first,stats};
+}
+const $=name=>document.getElementById(name);
+const pct=v=>(100*v).toFixed(2)+"%";
+const printed=u=>u===1?"+1":"−1";
+const symbol=u=>u===1?"+":"−";
+const set=(id,v)=>$(id).textContent=v;
+const press=(id,flag)=>$(id).setAttribute("aria-pressed",String(flag));
+const seed0=960604;
+let table=1,law=0,size=2,which=0,seed=seed0,run;
+function inspect(i){
+ which=i;
+ const o=run.first[i],match=o.u===o.v;
+ set("window","Simulated window "+String(i+1).padStart(2,"0"));
+ for(const [id,v,x,p] of [["L",o.u,o.l,o.pl],["R",o.v,o.r,o.pr]]){
+  set(id,printed(v));$(id).classList.toggle("minus",v<0);
+  set("x"+id,"X = "+x.toFixed(3));
+  set("prob"+id,"P(+1) = "+(100*p).toFixed(1)+"%");
+ }
+ set("product",match?"Agree · +1":"Differ · −1");
+ $("product").className=match?"match":"split";
+ run.first.forEach((v,j)=>press("col"+j,j===which));
+}
+function compare(){
+ const {left,right,agree,k,mean}=run.stats[size];
+ ["small","mid","large"].forEach((v,i)=>press(v,i===size));
+ set("left",pct(left/k));set("right",pct(right/k));set("same",pct(agree/k));
+ set("mean",mean.toFixed(4));
+ $("scale").hidden=!table;
+ const choice=mean>.215?0:1;
+ const target=law?"B":"A";
+ $("verdict").className=(!table||choice!==law)?"warn":"";
+ if(table){
+  const range=Math.max(.215,Math.abs(mean-.215)+.02),lo=.215-range,hi=.215+range;
+  const pos=x=>(100*(x-lo)/(hi-lo))+"%";
+  $("barB").style.width=$("cut").style.left=pos(.215);
+  $("marker").style.left=pos(mean);
+  set("verdict","Predict "+(choice?"B":"A")+" · "+(choice===law?"correct":"miss"));
+  set("why","Source "+target+". The model bounds the population mean under A at 0.24430330 or higher and under B at 0.18660807 or lower.");
+  if(size===2){
+   $("bound").innerHTML="<strong>Under 1% error per law.</strong> The error bound for 12,000 independent windows is 0.906%. A sample mean can fall outside the population bounds.";
+  }else{
+   $("bound").innerHTML="<strong>Short sample.</strong> The 1% guarantee uses 12,000 independent windows. Try the longer record to see what changes.";
+  }
+ }else{
+  set("verdict","No certified cutoff");
+  set("why","Source "+target+". The original laws differ by only "+spread(tables[0]).toFixed(7)+" in raw correlation. Their stored products can look alike.");
+  $("bound").innerHTML="<strong>Control experiment.</strong> The 0.215 cutoff applies only to the redesigned table. No error guarantee for the original table is used here.";
+ }
+}
+function draw(){
+ const tab=tables[table],n=Number($("events").value);
+ press("old",table===0);press("modern",table===1);press("A",law===0);press("B",law===1);
+ set("unit","Photon pairs · units of 1/"+tab.unit);
+ for(let i=0;i<2;i++){
+  const id=i?"B":"A";
+  set("pairs"+id,tab.rows[i].map(pair=>"("+pair.join(", ")+")").join("  ·  "));
+  set("rho"+id,tab.rho[i].toFixed(6));
+ }
+ set("gain",factor.toFixed(2)+"×");
+ set("raw","The redesign increases the gap in raw correlation from "+spread(tables[0]).toFixed(7)+" to "+spread(tables[1]).toFixed(7)+", before the signs are drawn.");
+ set("seed",String(seed));
+ run=simulate(table,law,n,seed,12000);
+ $("bits").innerHTML='<div class="ends"><span>Left</span><span>Right</span></div>'+run.first.map(({u,v},i)=>
+  (i===6?'<div class="ends second" aria-hidden="true"><span>Left</span><span>Right</span></div>':'')+'<button type="button" id="col'+i+'" class="'+(u===v?"same":"diff")+'" aria-label="Window '+(i+1)+', left '+printed(u)+', right '+printed(v)+'"><span>'+symbol(u)+'</span><span>'+symbol(v)+'</span></button>').join("");
+ run.first.forEach((v,j)=>$("col"+j).addEventListener("click",()=>inspect(j)));
+ set("explain","Each X is the combined reading from "+n+" decays, divided by its root mean square. P(+1) is the chance of storing +1 for that reading. Only the signs are kept for comparison.");
+ inspect(0);compare();
+}
+for(const [i,v] of ["small","mid","large"].entries())$(v).addEventListener("click",()=>{size=i;compare();});
+for(const [i,v] of ["old","modern"].entries())$(v).addEventListener("click",()=>{if(table!==i){table=i;draw();}});
+for(const [i,v] of ["A","B"].entries())$(v).addEventListener("click",()=>{if(law!==i){law=i;draw();}});
+$("events").addEventListener("change",draw);
+$("new").addEventListener("click",()=>{seed++;draw();});
+$("reset").addEventListener("click",()=>{seed=seed0;size=2;table=1;law=0;$("events").value="128";draw();});
+$("stars").innerHTML=Array.from({length:41},(_,i)=>{
+ const phi=i*2.39996,R=6+Math.sqrt(i)*4.8,x=115+R*Math.cos(phi),y=72+R*Math.sin(phi);
+ return '<circle cx="'+x+'" cy="'+y+'" r="'+(1+i%3*.55)+'" fill="'+["#91d7ca","#ffc285","#d8c7fb"][i%3]+'"/>';
+}).join("");
+draw();
+</script>
+</body>
+</html>

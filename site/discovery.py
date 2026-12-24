@@ -86,7 +86,7 @@ SHOWS = {
 
 def changed(page):
     """The day of the newest registry entry or release that the page shows, or None."""
-    if re.match(r"^records/R[4-7][0-9]/",page):
+    if re.match(r"^records/R(?:4[1-9]|[5-9][0-9]|10[01])/",page):
         return "2026-12-24"
     if page.startswith(("records/Inside-Store/","records/Inside-Pace/","records/Inside-Delay/","records/Inside-Absorption/")):
         return "2026-12-23"

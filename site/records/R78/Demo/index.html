@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Can two instruments agree and be wrong? · Bounded Observer R78</title>
+<style>
+:root{
+  --ink:#112f32;--text:#365558;--dark:#0c3034;--teal:#076a5d;--border:#c7d2c9;
+  --paper:#f5f4ee;--mint:#88e6c9;--gold:#ffc375;--rust:#9d4615;
+  --mono:'Cascadia Mono','SFMono-Regular',Consolas,monospace;
+  color-scheme:light
+}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.48 'Segoe UI',system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+main{max-width:1208px;margin:auto;padding:0 34px 25px}
+header,footer,.flex,.titlebar,.legend,.control,.barline,.faults,.footerlinks{display:flex;align-items:center}
+header,footer,.flex,.titlebar,.control{justify-content:space-between;gap:16px}
+header{padding:19px 0 15px;border-bottom:1px solid var(--border)}
+header .brand,.eyebrow,.legend,.meta,.nav,footer,button,.rate,.chip{font-weight:650}
+header .brand,.eyebrow,.legend,.nav,.chip,footer,.scale,.faults{font-size:13px}
+header .brand,.eyebrow,.chip{text-transform:uppercase;letter-spacing:1.6px}
+.brand,.nav{display:flex;gap:12px;align-items:center}
+.brand svg{flex:none}
+.brand span{color:var(--teal);border-left:1px solid #b2c7ba;padding-left:13px}
+.nav{color:var(--text);gap:16px}
+.nav span::before{content:'';display:inline-block;background:#b96c29;width:7px;height:7px;border-radius:50%;margin:0 7px 2px 0}
+a{color:var(--teal);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+h1,h2,h3,p{margin:0}
+h1,h2,.outcome{font:normal 54px/1.09 Georgia,'Times New Roman',serif;letter-spacing:-1.65px}
+h1{margin:24px 0 10px;font-size:clamp(37px,4.65vw,59px)}
+h1 em{color:var(--teal)}
+.lead{font-size:17px;color:var(--text);max-width:960px}
+.eyebrow{color:var(--teal);font-size:12px}
+.chooser{padding:0;border:none;margin:21px 0 17px;min-width:0}
+.chooser legend{padding:0;margin:0 0 8px}
+.cases{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+label,button,summary{cursor:pointer}
+.case{position:relative;display:flex;align-items:center;gap:12px;padding:13px 16px 14px;border:1px solid #bdccc3;background:#fafaf6;border-radius:10px;min-width:0}
+.case:hover,.switch:hover{border-color:#419184}
+input{margin:0;accent-color:var(--teal)}
+.case input{flex:none;width:18px;height:18px}
+.case:has(input:checked){background:#e0f0e8;border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}
+.case b,.switch b,.test strong{display:block;font-size:17px;line-height:1.27}
+.case small,.switch small,.control small{display:block;font-size:14px;color:var(--text);line-height:1.38;margin-top:3px}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,.case:has(input:focus-visible),.switch:has(input:focus-visible){outline:3px solid #ba5c0e;outline-offset:4px}
+.instrument{display:grid;grid-template-columns:minmax(302px,33%) minmax(0,1fr);border-radius:15px;box-shadow:0 2px 8px #17352d0c;overflow:hidden}
+aside{background:#fffefa;border:1px solid var(--border);border-right:none;border-radius:15px 0 0 15px;padding:24px}
+h2{font-size:29px;letter-spacing:-.65px}
+.switch{display:grid;grid-template-columns:1fr 44px;align-items:center;gap:10px;padding:17px 0;border-bottom:1px solid #d8dfd8}
+.switch small{margin-top:5px}
+.switch .lever{height:26px;width:44px;position:relative}
+.lever input{appearance:none;display:block;height:26px;width:44px;border-radius:22px;background:#738281;border:1px solid #657976;cursor:pointer}
+.lever input:checked{background:var(--teal);border-color:var(--teal)}
+.lever input::before{content:'';display:block;margin:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .15s}
+.lever input:checked::before{transform:translateX(18px)}
+#adjust{border:none;padding:0;min-width:0;margin:16px 0 0}
+#adjust legend{padding:0;font-weight:650;font-size:14px;margin-bottom:7px}
+.faults{flex-wrap:wrap;gap:8px 18px}
+.faults label{display:flex;gap:6px;align-items:center;min-height:28px}
+.faults input{width:16px;height:16px}
+#adjust:disabled,.note{color:#53686b}
+#adjust:disabled label{cursor:default}
+.note{font-size:13px;line-height:1.4;margin-top:5px}
+.board{min-width:0;padding:24px 28px 17px;color:#f8fcf7;background:var(--dark)}
+.legend{gap:15px;color:#e7f6ef}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i,.dot{display:block;width:10px;height:10px;background:var(--mint);border-radius:50%}
+.legend span+span i,.high .dot{background:var(--gold);border-radius:2px;transform:rotate(45deg)}
+.board h2{color:#fffdf6}
+.board .titlebar{margin-bottom:10px}
+.ruler,.test{display:grid;align-items:center;grid-template-columns:170px minmax(0,1fr) 47px;gap:18px}
+.scale,.value,.rate,.chip,.calc,.metric{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.scale{height:22px;position:relative;color:#bfdbd4}
+.scale span{position:absolute;transform:translateX(-50%)}
+.scale span:first-child{left:0}.scale span:nth-child(2){left:50%}.scale span:last-child{left:100%}
+.test{min-height:65px;position:relative}
+.test strong{font-size:15px;font-weight:600}
+.value{font-size:15px;color:#bee0da;display:block;line-height:1.35;margin-top:4px}
+.track{display:block;position:relative;align-self:stretch;background:linear-gradient(90deg,#426166 1px,transparent 1px) 0 center /25% 100% repeat-x;border-right:1px solid #426166}
+.track::before,.bar{content:'';position:absolute;height:5px;top:calc(50% - 2.5px);left:0;border-radius:4px}
+.track::before{background:#345359;width:100%}
+.bar{background:var(--mint);width:50%;transition:width .28s ease}
+.high .bar{background:var(--gold);width:100%}
+.dot{position:absolute;right:-7px;top:-4.5px;width:14px;height:14px;box-shadow:0 0 0 3px var(--dark)}
+.rate{font-size:20px;color:var(--mint);text-align:right}
+.high .rate{color:var(--gold)}
+.disabled .bar{display:none}.disabled .rate,.disabled .value,.disabled strong{color:#a9bdba}
+.test[data-key="C"]{border-top:1px dashed #608180}
+.cross{margin-top:9px;padding-top:13px;border-top:1px solid #557577;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#d3ebe4;font-size:14px}
+.cross b{font-weight:600}
+.chip{font-size:12px;letter-spacing:.8px;color:var(--mint);border:1px solid #498273;padding:3px 8px;border-radius:5px}
+.chip.warn{color:var(--gold);border-color:#bd8a50}
+.finding{display:grid;grid-template-columns:minmax(220px,33%) 1fr;align-items:center;gap:14px;margin:20px 0;padding:3px 5px}
+.outcome{font-size:28px;letter-spacing:-.5px}
+.finding .eyebrow{margin-bottom:6px}
+.finding p{max-width:820px;color:var(--text)}
+details{border-top:1px solid var(--border)}
+summary{font-weight:650;font-size:16px;padding:15px 0}
+summary::marker{color:var(--teal)}
+.explain{padding:0 0 20px;display:grid;grid-template-columns:1fr 1fr;gap:18px 38px;color:var(--text);font-size:15px}
+.explain h3{font-size:16px;color:var(--ink);margin-bottom:4px}
+.calc{display:block;font-size:14px;margin-top:4px;color:var(--teal);overflow-wrap:anywhere}
+footer{flex-wrap:wrap;border-top:1px solid var(--border);padding-top:15px;color:#475f61}
+.footerlinks{flex-wrap:wrap;gap:9px 17px}
+noscript{display:block;padding:15px;color:var(--rust)}
+@media(max-width:960px){
+  main{padding:0 20px 22px}.instrument{grid-template-columns:285px minmax(0,1fr)}
+  aside,.board{padding:19px}.test,.ruler{grid-template-columns:146px minmax(0,1fr) 37px;gap:14px}
+  .case{padding:11px;gap:9px}.case b{font-size:16px}.case small{font-size:13px}
+  .titlebar{flex-wrap:wrap;gap:9px}h2{font-size:26px}.test{min-height:67px}
+}
+@media(max-width:760px){
+  h1{margin-top:19px}.lead{font-size:16px}.cases{grid-template-columns:1fr;gap:7px}
+  .case{padding:10px 13px}.case span{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 11px}
+  .case small{margin-top:0}.chooser{margin:16px 0 14px}
+  .instrument{grid-template-columns:1fr}.switch{padding:13px 0}
+  .board{order:-1}aside{border:1px solid var(--border);border-top:none;border-radius:0 0 15px 15px}
+  .finding,.explain{grid-template-columns:1fr;gap:12px}
+  .finding{padding:0;margin:20px 0}.nav span{display:none}.titlebar{gap:6px}
+  .controls{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .switch{align-items:start;grid-template-columns:1fr 44px}
+  .switch small{grid-column:1/-1}
+  .test{min-height:60px}.titlebar h2{font-size:24px}#adjust{margin-top:10px}
+  .case b,.switch b{font-size:16px}
+}
+@media(max-width:540px){
+  main{padding:0 13px 22px}header{gap:4px;padding:14px 0}
+  .brand,.nav{gap:8px}.brand span{padding-left:8px}header .brand{font-size:11px;letter-spacing:.65px}
+  .brand svg{width:26px}.nav{font-size:12px}.controls{display:block}
+  .switch{align-items:center;padding:10px 0}.case small{font-size:13px}
+  aside,.board{padding:16px}.board .titlebar{margin-bottom:8px}
+  .ruler,.test{grid-template-columns:127px minmax(0,1fr) 29px;gap:11px}
+  .test strong,.value{font-size:13px}.rate{font-size:16px}
+  .test{min-height:61px}.legend{font-size:12px;gap:12px}.scale{font-size:12px}
+  .cross{gap:9px;font-size:13px}.note{font-size:12px}.outcome{font-size:25px}
+}
+@media(max-width:365px){
+  .brand svg{display:none}.case span{display:block}.case small{display:block;margin-top:2px}
+  .ruler,.test{grid-template-columns:115px minmax(0,1fr) 25px;gap:9px}
+  .value{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(forced-colors:active){
+  .lever input{appearance:auto;width:24px}.lever input::before{display:none}
+  .bar{border:1px solid CanvasText}.dot{border:2px solid CanvasText}
+}
+@media print{
+  body{background:white}main{padding:0}.board{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .instrument,.finding,.case{break-inside:avoid}details:not([open]){display:none}
+}
+</style>
+<script defer src="model.js"></script>
+<script defer src="app.js"></script>
+<meta name="description" content="With the specified filters, the largest equal response on two tests is 0.707107 with a coherent flag and 0.480169 with recorded paths, even after adaptive steps.">
+<!-- discovery:start -->
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/records/R78/Demo/">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/records/R78/Demo/">
+<meta property="og:title" content="Can two instruments agree and be wrong? · Bounded Observer R78">
+<meta property="og:description" content="With the specified filters, the largest equal response on two tests is 0.707107 with a coherent flag and 0.480169 with recorded paths, even after adaptive steps.">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Can two instruments agree and be wrong? · Bounded Observer R78">
+<meta name="twitter:description" content="With the specified filters, the largest equal response on two tests is 0.707107 with a coherent flag and 0.480169 with recorded paths, even after adaptive steps.">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta name="twitter:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/records/R78/Demo/",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/records/R78/Demo/",
+ "name": "Can two instruments agree and be wrong? · Bounded Observer R78",
+ "description": "With the specified filters, the largest equal response on two tests is 0.707107 with a coherent flag and 0.480169 with recorded paths, even after adaptive steps.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ },
+ "dateModified": "2026-12-24"
+}
+</script>
+<!-- discovery:end -->
+</head>
+
+<body><div style="font:500 14px/1.5 system-ui;padding:9px 4%;background:#123f38;color:white"><a style="color:white;text-decoration:underline" href="../../../records.html#R78">← R78 · All studies</a> &nbsp; / &nbsp; <a style="color:white;text-decoration:underline" href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/return-2026-12-24/R78/Demo/index.html">Source</a></div>
+<main>
+<header>
+  <div class="brand">
+    <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+      <circle cx="18" cy="18" r="15" stroke="#076a5d" stroke-width="1.6"/>
+      <path d="M3 18Q18 -1 33 18Q18 37 3 18Z" stroke="#076a5d" stroke-width="1.6"/>
+      <circle cx="18" cy="18" r="4.9" fill="#a35520"/>
+    </svg>
+    Bounded Observer <span>R78</span>
+  </div>
+  <div class="nav"><span>Model calculation</span><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/return-2026-12-24/R78/README.md">Study guide ↗</a></div>
+</header>
+
+<h1>Can two instruments agree <em>and be wrong?</em></h1>
+<p class="lead">One meter halves the signal. A rotation error lowers the other reading by one gain unit. Both can mistake two for one.</p>
+<noscript>Enable JavaScript locally to run the simulation. The equations and assumptions are available below.</noscript>
+
+<fieldset class="chooser">
+  <legend class="eyebrow">Choose a simulation</legend>
+  <div class="cases">
+    <label class="case"><input type="radio" name="scenario" value="unit"><span><b>1× &nbsp; Clean reference</b><small>Both instruments work as intended.</small></span></label>
+    <label class="case"><input type="radio" name="scenario" value="meter" checked><span><b>2× &nbsp; Faults in the meters</b><small>Loss stays with a sensor. Drift is shared.</small></span></label>
+    <label class="case"><input type="radio" name="scenario" value="signal"><span><b>2× &nbsp; Faults follow the signal</b><small>Loss precedes the swap. Drift is local.</small></span></label>
+  </div>
+</fieldset>
+
+<section class="instrument" aria-label="Calibration experiment">
+  <aside>
+    <h2>Run the controls</h2>
+    <div class="controls">
+      <label class="switch">
+        <span><b>Park the pulse</b><small>Send the pulse to an empty site too. The comparison cancels a rotation shared by all three addresses.</small></span>
+        <span class="lever"><input type="checkbox" id="park" role="switch" checked></span>
+      </label>
+      <label class="switch">
+        <span><b>Swap the sensors</b><small>Let each sensor read energy and current in turn. A loss tied to the sensor cancels.</small></span>
+        <span class="lever"><input type="checkbox" id="swap" role="switch" checked></span>
+      </label>
+    </div>
+    <fieldset id="adjust">
+      <legend>Faults applied</legend>
+      <div class="faults">
+        <label><input type="checkbox" id="thermal" checked>½ thermal pickup</label>
+        <label><input type="checkbox" id="drift" checked>−1 frame drift</label>
+      </div>
+    </fieldset>
+    <p class="note" id="help">Uncheck one fault to test the ordinary pair.</p>
+  </aside>
+
+  <div class="board">
+    <div class="titlebar">
+      <h2>Gain inferred from each reading</h2>
+      <div class="legend" aria-hidden="true"><span><i></i>Unit</span><span><i></i>Double</span></div>
+    </div>
+    <div class="ruler" aria-hidden="true"><span></span><span class="scale"><span>0</span><span>1</span><span>2</span></span></div>
+    <div class="test" data-key="D">
+      <div><strong>Thermal difference</strong><span class="value">D</span></div>
+      <div class="track" aria-hidden="true"><div class="bar"><span class="dot"></span></div></div>
+      <span class="rate"></span>
+    </div>
+    <div class="test" data-key="P">
+      <div><strong>Frame phase</strong><span class="value">P</span></div>
+      <div class="track" aria-hidden="true"><div class="bar"><span class="dot"></span></div></div>
+      <span class="rate"></span>
+    </div>
+    <div class="test" data-key="C">
+      <div><strong>Parked cosine</strong><span class="value">C</span></div>
+      <div class="track" aria-hidden="true"><div class="bar"><span class="dot"></span></div></div>
+      <span class="rate"></span>
+    </div>
+    <div class="test" data-key="Q">
+      <div><strong>Swapped ratio</strong><span class="value">Q(1)</span></div>
+      <div class="track" aria-hidden="true"><div class="bar"><span class="dot"></span></div></div>
+      <span class="rate"></span>
+    </div>
+    <div class="cross">
+      <span><b>Ordinary pair</b> · Joint test <span class="metric" id="cross"></span></span>
+      <span class="chip" id="agreement"></span>
+    </div>
+  </div>
+</section>
+
+<section class="finding" aria-live="polite" aria-atomic="true">
+  <div><div class="eyebrow" id="tally"></div><h2 class="outcome" id="verdict"></h2></div>
+  <p id="reason"></p>
+</section>
+
+<details>
+  <summary>How the readings are calculated</summary>
+  <div class="explain">
+    <div><h3><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/return-2026-12-24/R78/Balance/README.md">Thermal difference D</a></h3>
+      Compare transitions across two gaps. A fourth difference cancels certain unknown phases. A multiplier <i>m</i> acting only on the current changes the apparent gain to <i>t = m g</i>.
+      <span class="calc" id="thermalEq"></span>
+      <span class="calc">D = 32 / [t (1 + t²)]</span>
+    </div>
+    <div><h3><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/return-2026-12-24/R78/Frame/README.md">Frame phase P</a></h3>
+      Two opposite arms give a phase in radians. A rotation error tied to the signed command reduces the apparent gain to <i>f = g − h</i>. The scale step <i>b</i> is fixed to ln 2.
+      <span class="calc" id="frameEq"></span>
+      <span class="calc">P = 2 b f</span>
+    </div>
+    <div><h3><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/return-2026-12-24/R78/Return/README.md">Parked cosine C</a></h3>
+      Address the left site, the right site and an empty site. The sum of the two active contrasts divided by twice a nonzero parked contrast gives a cosine. For a common rotation use <i>p = g</i>. A rotation tied to the addressed site gives <i>p = g − h</i>.
+      <span class="calc">C = cos(b p)</span>
+    </div>
+    <div><h3><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/return-2026-12-24/R78/Reference/README.md">Swapped ratio Q(1)</a></h3>
+      At the reserved spectrum the centres of the two energy pairs are three gap units apart. Exchanging sensor duties gives <i>s = g</i> if the loss stays with one sensor. A loss travelling with the current before the switch gives <i>s = m g</i>.
+      <span class="calc">Q(1) = 2 × 3 / s</span>
+    </div>
+    <div><h3><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/return-2026-12-24/R78/README.md">Agreement of the ordinary pair</a></h3>
+      The displayed ratio divides the two sides of the joint test. One means that D and P admit the same effective gain. This holds for two matching errors as well as for the clean reference.
+      <span class="calc">D P (P² + 4 b²) / (256 b³)</span>
+    </div>
+    <div><h3>What remains unmeasured</h3>
+      The scenarios assign the underlying gain, fault locations and conversions between instruments. In particular, a signed frame error is assumed to become either shared or local in the separate three-site probe. The formulas alone cannot decide which. We assume stable preparations, nonzero references, correct orientation, positive gains and phases below π. The bars show exact model implications without sampling noise.
+    </div>
+  </div>
+</details>
+
+<footer>
+  <span>Daniel John Murray · Bounded Observer · Simulated data</span>
+  <nav class="footerlinks" aria-label="Source chapters">
+    <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/return-2026-12-24/R78/Balance/README.md">Balance</a>
+    <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/return-2026-12-24/R78/Frame/README.md">Frame</a>
+    <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/return-2026-12-24/R78/Return/README.md">Return</a>
+    <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/return-2026-12-24/R78/Reference/README.md">Reference</a>
+    <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/return-2026-12-24/R78/Cross.lean">Cross proof</a>
+  </nav>
+</footer>
+</main>
+</body>
+</html>

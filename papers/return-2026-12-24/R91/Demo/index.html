@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where can a broken memory hide? · Bounded Observer R91</title>
+<style>
+:root{--paper:#f6f5ef;--ink:#102f36;--muted:#435f66;--green:#006d63;--orange:#a83e16;--line:#c6d7d4;--amber:#ffd37f}
+*{box-sizing:border-box}
+body{background:var(--paper);margin:0;color:var(--ink);font:16px/1.46 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{margin:auto;padding:0 24px 36px;max-width:1140px}
+nav,.line,.legend,.buttons,.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 14px}
+nav{padding:17px 0;border-bottom:1px solid var(--line)}
+.cap,nav strong{font-size:.73rem;font-weight:760;text-transform:uppercase;letter-spacing:.12em}
+nav strong:before{content:"";display:inline-block;border-radius:50%;background:var(--orange);width:9px;height:9px;margin-right:8px}
+a{color:var(--green);text-underline-offset:3px}
+a,summary,button,label{font-weight:650;font-size:.88rem}
+h1{font:normal clamp(2.2rem,4.8vw,3.55rem)/1.04 Georgia,serif;letter-spacing:-.04em;margin:24px 0 10px}
+h2{font-size:1.13rem;line-height:1.25;margin:4px 0}
+p{margin:6px 0 0}
+.sub{color:var(--muted);max-width:905px}
+button{font-family:inherit;cursor:pointer;border:1px solid #849b9e;padding:9px 13px;border-radius:8px;color:var(--ink);background:white}
+button:hover{background:#e2f0eb}
+:focus-visible{outline:3px solid #286adb;outline-offset:4px}
+input[type=range]{width:100%;margin:5px 0;accent-color:var(--green);height:25px;cursor:pointer}
+input[type=checkbox],input[type=radio]{margin:0;width:19px;height:19px;accent-color:var(--green);cursor:pointer}
+.card,details{border:1px solid var(--line);border-radius:17px;background:white;min-width:0;padding:20px}
+.control{display:grid;grid-template-columns:1.1fr 1fr 1fr;align-items:center;gap:18px 28px;margin:20px 0 13px;background:var(--ink);color:white;border-color:var(--ink)}
+.control :focus-visible{outline-color:var(--amber)}
+.control input{accent-color:var(--amber)}
+.control output,.tail output{font-weight:740;font-size:1.06rem;color:var(--amber)}
+.rail{display:flex;justify-content:space-between;gap:6px;color:#cce0de;font-size:.77rem}
+.buttons{justify-content:start;gap:6px;margin-top:5px}
+.buttons button{background:#22474d;color:white;border:1px solid #5c8385;font-size:.78rem;padding:7px 11px}
+.buttons button:hover{background:#356169}
+.buttons button[aria-pressed=true]{background:var(--amber);color:var(--ink);border-color:var(--amber)}
+.effect{display:flex;gap:15px;align-items:center;border-left:1px solid #4a6d70;padding-left:20px}
+.effect svg{width:90px;flex:none}
+.effect small{color:#cae0da;display:block;font-size:.78rem}
+.effect output{font-size:1.52rem;letter-spacing:-.035em}
+.legend{justify-content:start;color:var(--muted);font-size:.82rem;margin:12px 3px}
+.chooser{display:flex;align-items:center;flex-wrap:wrap;gap:9px 22px;margin:12px 0}
+.chooser label{display:flex;align-items:center;gap:7px;cursor:pointer}
+.chooser .cap{color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;margin-right:5px;background:var(--green)}
+.legend .tag{background:var(--orange)}
+.cards,.cols,.trials{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card>.cap,.cols b,.text{color:var(--green)}
+.mass,.mini,.caption,details,footer{font-size:.875rem;color:var(--muted)}
+.mass strong{color:var(--orange)}
+.hist{display:grid;grid-template-columns:repeat(17,minmax(0,1fr));background:linear-gradient(transparent calc(50% - .5px),#d4e1df 50%,transparent calc(50% + .5px));position:relative;height:122px;border-top:1px dashed var(--line);border-bottom:1px solid #789496;margin:19px 0 32px 38px}
+.hist:before,.hist:after{position:absolute;right:calc(100% + 5px);font-size:.72rem;color:var(--muted)}
+.hist:before{content:"20%";top:-9px}
+.hist:after{content:"0%";bottom:-8px}
+.hist>div{position:relative}
+.hist i{background:var(--green);width:69%;position:absolute;bottom:0;left:15.5%;border-radius:3px 3px 0 0}
+.hist span{position:absolute;top:calc(100% + 4px);left:50%;transform:translateX(-50%);font-size:.74rem;color:var(--muted)}
+.hist .hit{background:repeating-linear-gradient(-45deg,#fff0df 0,#fff0df 4px,#ffdfc2 4px,#ffdfc2 5px)}
+.hist .hit i{background:var(--orange)}
+.hist .hit span{color:var(--orange);font-weight:780}
+.metrics{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:12px;border-top:1px solid var(--line);padding-top:13px}
+.metrics small{display:block;color:var(--muted);font-weight:630;font-size:.79rem}
+.metrics output{font-weight:700;font-size:clamp(1.1rem,2.55vw,1.8rem);letter-spacing:-.035em}
+.metrics>div:first-child output{color:var(--orange)}
+.message{background:#fff0d9;padding:13px 16px;border-radius:11px;margin:14px 0;color:#673215;font-size:.94rem}
+.trials{align-items:center;gap:24px}
+.trials output{font-weight:720;color:var(--green);font-size:1.16rem}
+.trials .rail{color:var(--muted)}
+.track{width:100%;height:11px;background:#dae9e5;border-radius:8px;overflow:hidden;margin:10px 0}
+.track i{display:block;height:100%;background:var(--green)}
+details{margin-top:13px;overflow-wrap:anywhere;padding:16px 20px}
+summary{cursor:pointer;color:var(--ink)}
+.cols{margin-top:14px;gap:20px}
+.eq{font:1.07rem/1.6 Georgia,serif;color:var(--ink)}
+.tail{padding-top:14px;margin-top:18px;border-top:1px solid var(--line)}
+.tail label{display:flex;align-items:center;gap:8px;color:var(--ink)}
+.tail output{color:var(--green)}
+#pairs{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+#pairs span{width:18px;height:18px;border:2px solid var(--green);border-radius:50%}
+#pairs .bad{background:var(--orange);border-color:var(--orange)}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.nums output{display:block}
+footer{margin:16px 0}
+@media(max-width:920px){
+ .control{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+ .effect{grid-column:1/-1;padding:10px 0 0;border-left:0;border-top:1px solid #4a6d70}
+ .effect svg{width:67px}
+ .hist span{font-size:.65rem}
+ .metrics output{font-size:1.23rem}
+}
+@media(max-width:740px){
+ main{padding:0 13px 27px}
+ .cards,.trials,.cols{grid-template-columns:1fr;gap:12px}
+ .hist{height:100px}
+ .metrics output{font-size:1.42rem}
+ .card,details{padding:16px}
+}
+@media(max-width:540px){
+ .control{grid-template-columns:1fr;gap:12px}
+ .sub{font-size:.93rem}
+ nav{padding:12px 0}nav strong{width:100%}
+ .line{gap:3px 7px}
+ .rail{font-size:.74rem}
+ .hist{margin-left:30px}
+ .hist span{font-size:.59rem}
+ .metrics{gap:6px}
+ .metrics small{font-size:.74rem}
+ .metrics output{font-size:clamp(1rem,5.5vw,1.36rem)}
+ .effect output{font-size:1.22rem}
+ .nums{grid-template-columns:1fr;gap:4px}
+ .nums div{display:flex;align-items:center;justify-content:space-between;gap:8px}
+ .legend{gap:4px 12px}
+ h1{margin-top:18px}
+}
+</style>
+</head>
+<body>
+<main>
+<nav><strong>Bounded Observer · R91</strong><div class="line"><a href="../README.md">Study guide</a><a href="../Inside/README.md">Internal test</a></div></nav>
+<h1>Where can a broken memory hide?</h1>
+<p class="sub">This memory keeps every energy label. It can still lose the relative phase between two levels, making two opposite signals indistinguishable. Move the damage from the edges to the center. Which test still sees it?</p>
+<noscript>This offline experiment needs JavaScript.</noscript>
+<section class="card control" aria-label="Damage controls">
+  <div>
+    <div class="line"><label for="pair">Affected levels</label><output id="levels" for="pair">0 &amp; 16</output></div>
+    <input id="pair" type="range" min="0" max="7" value="0" step="1" aria-valuetext="0 and 16">
+    <div class="buttons"><button type="button" id="edge" aria-pressed="true">Edges</button><button type="button" id="center" aria-pressed="false">Near center</button></div>
+  </div>
+  <div>
+    <div class="line"><label for="leak">Information leak</label><output id="amount" for="leak">100%</output></div>
+    <input id="leak" type="range" min="0" max="100" value="100" step="1">
+    <div class="rail"><span>None</span><span>Full</span></div>
+    <div class="buttons"><button type="button" id="repair">Remove leak</button><button type="button" id="reset">Reset</button></div>
+  </div>
+  <div class="effect">
+    <svg viewBox="0 0 100 92" role="img" aria-label="Visibility of two opposite phases after storage">
+      <circle cx="50" cy="46" r="37" fill="none" stroke="#67878b" stroke-dasharray="3 4"/>
+      <path d="M13 46H87M50 9V83" stroke="#67878b"/>
+      <line id="visibility" x1="50" x2="50" y1="46" y2="46" stroke="#ffd37f" stroke-width="3"/>
+      <circle id="plus" cx="50" cy="46" r="7" stroke="#ffd37f" fill="#102f36" stroke-width="2.5"/>
+      <circle id="minus" cx="50" cy="46" r="3.5" fill="#9ce8d3"/>
+    </svg>
+    <div><small>Best guess of the phase sign</small><output id="guess">50%</output><small id="visibilityText">The two signals coincide.</small></div>
+  </div>
+</section>
+<div class="chooser" role="radiogroup" aria-label="R91 test"><span class="cap">R91 test</span><label><input id="mub" name="scheme" type="radio" checked>Energy + Fourier</label><label><input id="delays" name="scheme" type="radio">Four clock delays</label></div>
+<div class="legend"><span><i></i>Mean energy weight</span><span><i class="tag"></i>Affected pair</span><span>Both charts use 0–20%.</span></div>
+<div class="cards">
+  <section class="card">
+    <div class="cap">R90 · Return to launch</div>
+    <h2>Start the clock at one end</h2>
+    <p class="mass">Each affected level carries <strong id="clockWeight"></strong>.</p>
+    <div class="hist" id="bin" role="img"></div>
+    <div class="metrics">
+      <div><small>Largest return bias</small><output id="bias"></output></div>
+      <div><small>Energy errors</small><output>0%</output></div>
+    </div>
+    <p class="caption">Sweep the phase. Take the largest absolute change in the probability of returning to the launch state. One ppb is one part per billion and one ppm is one part per million.</p>
+  </section>
+  <section class="card">
+    <div class="cap" id="scheme">R91 · Energy and Fourier</div>
+    <h2 id="design">Give all levels equal weight</h2>
+    <p class="mass">Each affected level averages <strong id="uniformWeight"></strong>.</p>
+    <div class="hist" id="flat" role="img"></div>
+    <div class="metrics">
+      <div><small>Mean challenge error</small><output id="error"></output></div>
+      <div><small id="metric">Phase errors</small><output id="phase"></output></div>
+    </div>
+    <p class="caption" id="how">Randomly ask for an energy label or a phase label. Each of the 17 phase signals uses every level equally. Energy labels remain perfect.</p>
+  </section>
+</div>
+<div class="message" id="finding" aria-live="polite"></div>
+<section class="card trials">
+  <div>
+    <div class="line"><label for="n">Independent R91 challenges</label><output id="sample" for="n">100</output></div>
+    <input type="range" id="n" min="1" max="500" step="1" value="100">
+    <div class="rail"><span>1</span><span>500</span></div>
+  </div>
+  <div>
+    <div class="line"><h2>Chance of seeing an error</h2><output id="detect"></output></div>
+    <div class="track" aria-hidden="true"><i id="fill"></i></div>
+    <p class="mini">At least one wrong guess in completed trials, assuming fresh independent uses of this memory and an ideal apparatus.</p>
+  </div>
+</section>
+<details>
+  <summary>Why these two tests respond differently</summary>
+  <div class="cols">
+    <div>
+      <b>The same memory in both tests</b>
+      <p>For the affected levels i and 16 − i the channel produces opposite biases −s and +s. Other levels have bias zero. The slider sets s. The memory and an inaccessible environment each receive the same binary tag. On level k its positive probability is (1 + dₖ)/2 for bias dₖ. Within each tag, amplitudes are multiplied by the square roots of these probabilities or their complements.</p>
+      <p>The two phase signs are the equal superpositions of the affected levels with a plus or minus between them. The distance between their outputs shrinks from 1 to √(1 − s²). The dots visualize the remaining distinction. For equally likely signs the best guess succeeds with probability (1 + √(1 − s²))/2.</p>
+    </div>
+    <div>
+      <b>Two questions with different answers</b>
+      <p>The R90 detector projects onto the normalized launch state in each tag. If each affected level has weight w, the change at phase θ is 4w²s² sin²((8 − i)θ). Its maximum is 4w²s². The <a href="../../R90/Blind/README.md">endpoint analysis</a> proves the full-leak endpoint bound is sharp under its hypotheses.</p>
+      <p>R91 uses a matching Fourier measurement in each tag on phase challenges. For a given phase label the two correct amplitudes each equal (15 + √(1 − s) + √(1 + s))/(17√2). Hence the mean error over all 34 challenges is</p>
+      <p class="eq">δ = ½ [1 − ((15 + √(1 − s) + √(1 + s))/17)²].</p>
+      <p>The two reported numbers answer different questions. A shift in the return probability measures bias. A wrong label measures a failed challenge.</p>
+      <p>For n independent uses the probability of any error is 1 − (1 − δ)ⁿ. This example makes no sample-size claim for the return measurement.</p>
+    </div>
+  </div>
+  <p><b>Why four delays work as a substitute</b></p>
+  <p>Choose a starting site from 0 to 16 uniformly and let the clock evolve for 0, 0.2, 0.5 or 0.7 of the transfer time, with equal probabilities. Measure in the matching basis. Free clock evolution supplies the phases without a separate Fourier gate. These 68 challenges attain the same recovery bound as the energy and Fourier test. The four bases reach a gap of ½ in the test operator. Three such delays cannot reach it, even with optimized probabilities. This concerns the recovery guarantee across channels. The observed error can change with the test.</p>
+  <p>This memory acts diagonally in energy. All four delays give the same error at a given site. The energy weights of that site are the squared entries of the symmetric 16-fold Hadamard matrix. If each affected energy carries weight w at the chosen site, the chance of a correct guess is [1 − w(2 − √(1 − s) − √(1 + s))]². The chart averages weights over sites. The score averages the 17 error probabilities.</p>
+</details>
+<details id="audit">
+  <summary>A separate test when a device can remember previous trials</summary>
+  <p>This separate experiment always uses the energy and Fourier bases. Commit all returned quantum pairs first. Keep one pair at a secret random index, then test the rest in random matching bases. Pass only with zero disagreements. Here a device has applied a phase shift to exactly k pairs. These shifts always pass the energy question and always fail the phase question.</p>
+  <div class="cols">
+    <div>
+      <div class="line"><label for="batch">Pairs in batch</label><output id="size" for="batch"></output></div>
+      <input id="batch" type="range" min="2" max="32" step="1" value="16">
+    </div>
+    <div>
+      <div class="line"><label for="bad">Phase shifts · k</label><output id="shifted" for="bad"></output></div>
+      <input id="bad" type="range" min="0" max="16" step="1" value="1">
+    </div>
+  </div>
+  <div id="pairs" role="img"></div>
+  <div class="tail"><label><input id="expose" type="checkbox">Leak the retained index before handoff</label>
+    <div class="nums">
+      <div>Pass probability<output id="pass"></output></div>
+      <div>Damaged and pass<output id="joint"></output></div>
+      <div>Damaged if passed<output id="given"></output></div>
+    </div>
+    <p id="attack" aria-live="polite"></p>
+    <p>Orange dots count shifted pairs. With a private index, the chance of both passing and keeping a shifted pair is (k/N) × 2<sup>1−k</sup>. For k = 1 or 2 this reaches 1/N. The <a href="../Inside/README.md">general bound</a> also covers arbitrary joint attacks.</p>
+  </div>
+</details>
+<footer class="foot"><span>Calculated probabilities for a model with 17 energy levels.</span><a href="../../R90/Demo/index.html">Explore the R90 clock</a></footer>
+</main>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const weights=[1];
+for(let k=1;k<=16;k++)weights.push(weights[k-1]*(17-k)/k);
+const bin=weights.map(x=>x/65536);
+const uniform=Array(17).fill(1/17);
+function choose(n,k){
+  if(k<0||k>n)return 0;
+  let v=1;
+  for(let j=1;j<=k;j++)v=v*(n+1-j)/j;
+  return v;
+}
+function siteWeight(level,site){
+  let a=0;
+  for(let r=0;r<=level;r++)a+=(-1)**r*choose(site,r)*choose(16-site,level-r);
+  return a*a*weights[site]/(65536*weights[level]);
+}
+function calculate(i,tick,n,delays=false){
+  const s=tick/100;
+  const visibility=Math.sqrt(1-s*s);
+  const sign=(1+visibility)/2;
+  const gap=4*bin[i]**2*s*s;
+  const correct=(15+Math.sqrt(1-s)+Math.sqrt(1+s))/17;
+  const loss=2-Math.sqrt(1-s)-Math.sqrt(1+s);
+  const siteErrors=weights.map((_,k)=>1-(1-loss*siteWeight(i,k))**2);
+  const error=delays ? siteErrors.reduce((x,y)=>x+y,0)/17 : (1-correct**2)/2;
+  const auxiliary=delays ? Math.max(...siteErrors) : 2*error;
+  const detection=-Math.expm1(n*Math.log1p(-error));
+  return {visibility,sign,gap,error,detection,auxiliary};
+}
+function retained(n,k,leaked){
+  const risk=leaked&&k>0 ? 1 : k/n;
+  const joint=risk*2**(1-k);
+  const pass=joint+(1-risk)*2**(-k);
+  return {joint,pass,given:joint/pass};
+}
+function pct(x){
+  if(x<=0)return "0%";
+  if(x>=1)return "100%";
+  if(x<1e-5)return (100*x).toExponential(2)+"%";
+  if(x>.99995)return ">99.995%";
+  return Number((100*x).toPrecision(4))+"%";
+}
+function pretty(x){
+  if(x===0)return "0";
+  if(x<1e-6)return Number((x*1e9).toPrecision(4))+" ppb";
+  if(x<.001)return Number((x*1e6).toPrecision(4))+" ppm";
+  return pct(x);
+}
+function chart(id,w,i){
+  const tag=j=>j===i||j===16-i;
+  el(id).innerHTML=w.map((p,j)=>'<div class="'+(tag(j)?"hit":"")+'" title="Level '+j+' · '+pct(p)+
+      '" aria-hidden="true"><i style="height:'+500*p+'%"></i><span>'+j+'</span></div>').join("");
+  el(id).setAttribute("aria-label",(id==="flat"?"Uniform":"Binomial")+" energy weights. "+
+    "Affected levels "+i+" and "+(16-i)+" carry "+pct(w[i])+" each. "+
+    (id==="flat"?"All 17 weights are equal.":"Level 8 carries the largest share of "+pct(w[8])+"."));
+}
+const original=el("how").textContent;
+function update(){
+  const i=+el("pair").value,tick=+el("leak").value,n=+el("n").value;
+  const delays=el("delays").checked;
+  el("scheme").textContent=delays ? "R91 · Four clock delays" : "R91 · Energy and Fourier";
+  el("design").textContent=delays ? "Use the clock’s own motion" : "Give all levels equal weight";
+  el("metric").textContent=delays ? "Worst site error" : "Phase errors";
+  el("how").textContent=delays ? "Choose a site and a delay of 0, 0.2, 0.5 or 0.7 of the transfer time. The average error uses all 68 challenges. The worst site is the hardest one to identify." : original;
+  const m=calculate(i,tick,n,delays),pair=i+" and "+(16-i);
+  el("pair").setAttribute("aria-valuetext",pair);
+  el("levels").textContent=i+" & "+(16-i);
+  el("amount").textContent=tick+"%";
+  el("leak").setAttribute("aria-valuetext",tick+" percent");
+  el("edge").setAttribute("aria-pressed",i===0);
+  el("center").setAttribute("aria-pressed",i===7);
+  el("guess").textContent=pct(m.sign);
+  el("visibilityText").textContent=tick===100 ? "The two signals coincide." :
+    tick===0 ? "The two signals are distinct." : "The two signals overlap.";
+  const half=37*m.visibility;
+  el("plus").setAttribute("cx",50-half);
+  el("minus").setAttribute("cx",50+half);
+  el("visibility").setAttribute("x1",50-half);
+  el("visibility").setAttribute("x2",50+half);
+  chart("bin",bin,i);
+  chart("flat",uniform,i);
+  el("clockWeight").textContent=pct(bin[i]);
+  el("uniformWeight").textContent=pct(1/17);
+  el("bias").textContent=pretty(m.gap);
+  el("phase").textContent=pct(m.auxiliary);
+  el("error").textContent=pct(m.error);
+  el("sample").textContent=n;
+  el("detect").textContent=pct(m.detection);
+  el("fill").style.width=100*m.detection+"%";
+  el("finding").textContent=tick===0 ?
+    "With the leak removed, both tests agree with a perfect memory. Reset to restore the hidden damage." :
+    delays ? "These four delays reach the same recovery bound as energy and Fourier. Here the average error is "+
+    pct(m.error)+". All delays agree for this damage, but individual sites have different errors." :
+    "Moving the affected pair from the edges to levels 7 and 9 multiplies the return bias by "+
+    (weights[7]**2).toLocaleString("en-US")+". The R91 error stays at "+pct(m.error)+
+    " because every Fourier signal uses all 17 levels equally.";
+}
+function audit(){
+  const n=+el("batch").value;
+  el("bad").max=n;
+  const k=Math.min(n,+el("bad").value),leaked=el("expose").checked;
+  const m=retained(n,k,leaked);
+  el("size").textContent=n;el("shifted").textContent=k;
+  el("pairs").innerHTML=Array.from({length:n},(_,i)=>'<span class="'+(i<k?"bad":"")+'"></span>').join("");
+  el("pairs").setAttribute("aria-label",k+" phase shifts among "+n+" pairs.");
+  el("pass").textContent=pct(m.pass);
+  el("joint").textContent=pct(m.joint);
+  el("given").textContent=pct(m.given);
+  el("attack").textContent=k===0 ? "No damage was introduced." :
+    leaked ? "The device now targets the retained pair. Every accepted batch leaves a damaged pair." :
+    "A private index bounds the joint probability by "+pct(1/n)+
+    ". The risk within passing batches can still be higher.";
+}
+for(const key of ["pair","leak","n","mub","delays"])el(key).addEventListener("input",update);
+for(const key of ["batch","bad","expose"])el(key).addEventListener("input",audit);
+el("edge").onclick=()=>{el("pair").value=0;update();};
+el("center").onclick=()=>{el("pair").value=7;update();};
+el("repair").onclick=()=>{el("leak").value=0;update();};
+el("reset").onclick=()=>{
+  for(const key of ["pair","leak","n","batch","bad"])el(key).value=el(key).defaultValue;
+  el("mub").checked=true;
+  el("bad").max=16;
+  el("expose").checked=false;
+  update();audit();
+};
+update();
+audit();
+</script>
+</body>
+</html>

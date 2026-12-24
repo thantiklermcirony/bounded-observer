@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Which photons belong together? · R94</title>
+<style>
+:root{--paper:#f7f6f0;--ink:#102f36;--soft:#466466;--rule:#cbdad4;--mint:#7ce6d3;--teal:#006c61;--plum:#694099;--dark:#102f36}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1190px;margin:auto;padding:0 30px 32px}
+nav,.row,.picks,.toggle,.choices,.axis,.key{display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap}
+nav{padding:16px 0;border-bottom:1px solid var(--rule)}
+nav span,.cap{font-weight:750;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase}
+nav span:before{content:"";display:inline-block;width:9px;height:9px;margin-right:8px;border-radius:50%;background:#bd4b18}
+a{color:var(--teal);font-size:.87rem;font-weight:650;text-underline-offset:3px}
+h1{margin:24px 0 9px;font:normal clamp(2.5rem,5.3vw,4.1rem)/1.04 Georgia,serif;letter-spacing:-.042em;text-wrap:balance}
+h2{margin:0;font:normal 1.63rem/1.14 Georgia,serif;letter-spacing:-.025em}
+p{margin:6px 0 0;color:var(--soft);font-size:.92rem}
+strong{color:var(--ink)}
+.lead{font-size:1.06rem;max-width:875px}
+.top,.bottom{display:grid;gap:16px;grid-template-columns:1.55fr 1fr;margin-top:20px}
+.bottom{grid-template-columns:1fr 1fr;gap:34px;margin-top:16px}
+section,figure,details{min-width:0;margin:0;padding:22px;border-radius:18px;background:white;border:1px solid var(--rule)}
+button,label,input,summary{font:inherit;cursor:pointer}
+button{font-weight:670;border:1px solid #668486;border-radius:10px;color:inherit;background:transparent;min-height:40px;min-width:44px;padding:5px 12px}
+button:hover{border-color:currentColor}
+button[aria-pressed="true"]{background:var(--mint);border-color:var(--mint);color:var(--dark)}
+:focus-visible{outline:3px solid #e27624;outline-offset:4px}
+#reset{color:var(--teal);border-color:var(--rule);min-height:34px;font-size:.85rem}
+figure{color:white;background:var(--dark);border-color:var(--dark);display:flex;flex-direction:column;justify-content:space-between}
+.picks{gap:6px}
+.picks .cap{margin-right:6px}
+.toggle{font-size:.91rem;gap:8px;font-weight:600;min-height:40px}
+#tags{appearance:none;margin:0;width:39px;height:23px;border-radius:16px;border:1px solid #9ab8b5;background:#2b4c54}
+#tags:checked{background:var(--mint);border-color:var(--mint)}
+#tags:before{display:block;content:"";height:15px;width:15px;margin:3px;border-radius:50%;background:white}
+#tags:checked:before{transform:translateX(16px);background:var(--dark)}
+svg{display:block;width:100%;font-family:inherit;overflow:hidden}
+#pairs{height:248px}
+figcaption{border-top:1px solid #406068;padding-top:12px;color:#d1e1df;font-size:.86rem;line-height:1.45}
+#who{color:var(--mint);font-weight:700}
+.answer{display:flex;flex-direction:column;justify-content:space-between}
+.item{border-top:1px solid var(--rule);padding-top:12px;margin-top:12px}
+.item h3{font-size:.97rem;line-height:1.3;margin:0;font-weight:680}
+.item p{font-size:.89rem;margin-top:4px}
+.choices{justify-content:flex-end;gap:4px}
+.choices span{display:grid;place-items:center;border-radius:6px;background:#dff5eb;color:#00574e;width:27px;height:27px;font-weight:750;font-size:.86rem}
+.choices .out{color:#6f7877;background:#f2f2ef;text-decoration:line-through}
+.choices .unknown{color:#4e6062;background:#f2f2ef;width:auto;padding:0 8px}
+.bottom{background:#edf5ef}
+.scale{font-weight:670;font-size:.92rem}
+input[type=range]{margin:5px 0 0;width:100%;height:25px;accent-color:var(--teal)}
+#factor{font-weight:760;color:var(--teal)}
+.axis{font-size:.77rem;color:var(--soft);margin-top:-5px}
+table{width:100%;margin-top:10px;text-align:right;border-collapse:collapse;font-size:.96rem}
+td,th{padding:5px 8px}
+thead th{font-size:.83rem;color:var(--soft);font-weight:650;border-bottom:1px solid var(--rule)}
+th:first-child{text-align:left}
+tr.active{color:#00584f;background:#d2ebdf;font-weight:680}
+tr.active th:first-child{border-radius:8px 0 0 8px}
+tr.active td:last-child{border-radius:0 8px 8px 0}
+.bottom p{font-size:.87rem}
+#gap{height:122px}
+.key{gap:6px 18px;justify-content:flex-start;font-size:.81rem;font-weight:670}
+.key span:before{content:"";display:inline-block;width:19px;vertical-align:middle;border-top:3px solid;margin:0 6px 3px 0}
+.key span:first-child{color:var(--plum)}
+.key span:last-child{color:var(--teal)}
+.key span:last-child:before{border-top-style:dashed}
+#delta{font-weight:710;color:var(--plum)}
+details{margin-top:16px;padding:15px 22px}
+summary{font-weight:650}
+details p{max-width:1000px;margin-top:14px;line-height:1.6}
+.eq{font:1.07rem/1.5 Georgia,serif;color:var(--ink);overflow-wrap:anywhere}
+footer{color:var(--soft);font-size:.83rem;margin:14px 4px}
+@media(max-width:960px){section,figure{padding:17px}.top{grid-template-columns:1.24fr 1fr}.bottom{gap:20px}.item .row{gap:5px}h2{font-size:1.44rem}.picks{gap:4px}.toggle{font-size:.87rem}.picks button{min-width:40px;padding:4px}.picks .cap{margin-right:2px}}
+@media(max-width:800px){main{padding:0 16px 28px}.top,.bottom{grid-template-columns:1fr;gap:12px;margin-top:14px}.bottom{gap:20px}.item{padding-top:9px;margin-top:9px}.item p{margin-top:1px}.lead{font-size:.97rem}h1{margin-top:18px}.bottom>div+div{padding-top:15px;border-top:1px solid var(--rule)}#pairs{height:225px}nav{padding:13px 0}}
+@media(max-width:490px){main{padding:0 12px 24px}nav span{letter-spacing:.065em;font-size:.67rem}nav a{font-size:.8rem}section,figure,details{padding:14px}#pairs{height:202px}.picks button{min-width:41px}.picks .cap{font-size:.65rem;letter-spacing:.06em}figcaption{font-size:.82rem}.toggle{font-size:.83rem;gap:6px}.lead{font-size:.94rem}.item h3{font-size:.92rem}.item p{font-size:.85rem}td,th{padding:5px}table{font-size:.87rem}thead th{font-size:.79rem}.row{gap:4px 7px}.choices span{width:23px;height:24px}.top h2{font-size:1.35rem}}
+@media(max-width:369px){h1{font-size:2.2rem}.picks .cap{display:none}.toggle{font-size:.82rem}.choices span{width:20px}.item h3{font-size:.86rem}#reset{padding:4px 6px}.bottom h2{font-size:1.26rem}}
+.gate{display:grid;grid-template-columns:1fr 1fr;gap:18px 34px;margin-top:16px;background:var(--dark);border-color:var(--dark);color:white}
+.gate p{font-size:.9rem;color:#d1e1df}
+.gate strong{color:white}
+.gate h2{font-size:1.5rem}
+.gate .scale{margin-top:14px}
+.gate .axis,.gate .cap{color:#cadfdb}
+.gate input{accent-color:var(--mint)}
+.gate output,.gate a{color:var(--mint)}
+.barRow{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:.92rem;margin:10px 0 4px}
+.barRow output{font-weight:730}
+.bar{height:12px;border-radius:7px;overflow:hidden;background:#33525a}
+.bar i{display:block;background:var(--mint);height:100%;border-radius:7px}
+#fillII{background:#ffbf7e}
+#second{color:#ffbf7e}
+#signal{margin-top:12px;color:white}
+.conditions{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px 34px;border-top:1px solid #406068;padding-top:12px}
+.conditions p{margin:0;font-size:.84rem}
+@media(max-width:960px){.gate,.conditions{column-gap:20px}}
+@media(max-width:800px){.gate,.conditions{grid-template-columns:1fr}.gate .picks button{min-width:42px}}
+@media(max-width:490px){.gate h2{font-size:1.3rem}.barRow{font-size:.84rem}.gate .scale{font-size:.87rem}.gate .cap{letter-spacing:.06em;font-size:.68rem}.gate p{font-size:.86rem}.conditions p{font-size:.8rem}}
+</style>
+</head>
+<body>
+<main>
+<nav><span>Bounded Observer · R94</span><a href="../README.md">Research notes ↗</a></nav>
+<header>
+<h1>Which photons belong together?</h1>
+<p class="lead">Three identical particles each emit two photons. Switch between <strong>A and B</strong>. Every individual energy stays the same, yet every photon gets a different partner. Can the expansion of the universe tell them apart?</p>
+</header>
+<div class="top">
+<figure aria-label="Photon detector simulation">
+<div class="row">
+<div class="picks" role="group" aria-label="Select a pairing">
+<span class="cap">Pairing</span>
+<button id="A" aria-pressed="false" aria-label="Pairing A">A</button>
+<button id="B" aria-pressed="true" aria-label="Pairing B">B</button>
+<button id="C" aria-pressed="false" aria-label="Pairing C">C</button>
+</div>
+<label class="toggle" for="tags"><input id="tags" type="checkbox" role="switch" checked>Event tags</label>
+</div>
+<svg id="pairs" role="img" aria-label="Photon pairings"></svg>
+<figcaption><span id="who"></span> Circles show photon energies at emission in units of 1/25 of the parent mass. <span id="arcHelp">A curve joins partners and shows their sum.</span></figcaption>
+</figure>
+<section class="answer" aria-labelledby="reveal">
+<div class="row"><h2 id="reveal">Which pairings fit?</h2><button id="reset" type="button">Reset</button></div>
+<div class="item">
+<div class="row"><h3>Individual energies</h3><div class="choices" id="one"></div></div>
+<p>All three give exactly the same six readings, even after a shared redshift.</p>
+</div>
+<div class="item">
+<div class="row"><h3>Add mean energy history</h3><div class="choices" id="two"></div></div>
+<p id="sums"></p>
+</div>
+<div class="item" aria-live="polite">
+<div class="row"><h3>Add event tags</h3><div class="choices" id="three"></div></div>
+<p id="partners"></p>
+</div>
+</section>
+</div>
+<section class="bottom" aria-label="Expansion and mean stress">
+<div>
+<h2>Follow the expansion</h2>
+<p>Each row averages three decays in parent mass units, including the recoiling daughters. Try <strong>C</strong> to change the distribution of pair totals.</p>
+<table aria-label="Mean energy and pressure contribution per decay">
+<thead><tr><th scope="col">Pairing</th><th scope="col">Energy</th><th scope="col">Pressure term</th></tr></thead>
+<tbody id="numbers"></tbody>
+</table>
+<p id="readout"></p>
+</div>
+<div>
+<div class="row scale"><label for="scale">Scale factor <i>a</i></label><output id="factor" for="scale">2.00 ×</output></div>
+<input id="scale" type="range" min="1" max="8" step="0.05" value="2">
+<div class="axis"><span>1 · Emission</span><span>8 · Later</span></div>
+<svg id="gap" role="img" aria-label="Difference in energy compared with A, in millionths of the parent mass"></svg>
+<div class="key"><span>C minus A</span><span>B minus A</span></div>
+<p>Energy gap in millionths of the parent mass. The gap between C and A here is <output id="delta" for="scale"></output>. A and B agree exactly.</p>
+</div>
+</section>
+<section class="gate" id="silence" aria-labelledby="gateHeading">
+<div>
+<div class="row"><h2 id="gateHeading">Can silence reveal a pair?</h2>
+<div class="picks" role="group" aria-label="Select the same pairing as above">
+<button id="gateA" aria-label="Filter test A" aria-pressed="false">A</button>
+<button id="gateB" aria-label="Filter test B" aria-pressed="true">B</button>
+<button id="gateC" aria-label="Filter test C" aria-pressed="false">C</button>
+</div></div>
+<p>Discard the event tags. A detector reports just <strong>click</strong> or <strong>empty</strong> in each time window. Both filters give the same expected number of detected photons. Compare how often the detector stays silent.</p>
+<div class="row scale"><label for="rate">Mean decays per window</label><output id="rateValue" for="rate">3.00</output></div>
+<input id="rate" type="range" min="0" max="12" step="0.25" value="3">
+<div class="axis"><span>0 · No source</span><span>12 · Busy</span></div>
+</div>
+<div>
+<div class="row"><span class="cap">Energy filter</span><span class="cap">Empty windows</span></div>
+<div class="barRow"><span>I · 6 at 80%</span><output id="first"></output></div>
+<div class="bar"><i id="fillI"></i></div>
+<div class="barRow"><span>II · 6 and 9 at 40% each</span><output id="second"></output></div>
+<div class="bar"><i id="fillII"></i></div>
+<p id="signal" role="status"></p>
+</div>
+<div class="conditions">
+<p>Each decay independently draws one of the three pairs in the selected model with equal probability. Repeats are allowed. Both photons enter the same window. The number of decays per window follows a Poisson distribution. Unlisted energies are blocked. The filters track the shared redshift. Detection is independent for each photon, with no background clicks.</p>
+<p>Among A, B and C, only B gives more empty windows with filter II. This ordering holds for any shared count distribution with a chance of emission under these assumptions. Changing the source or background between settings can mimic it. The bars show ideal probabilities. <a href="../Blank/README.md">Proof and finite counts ↗</a></p>
+</div>
+</section>
+<details>
+<summary>Why the entire mean history agrees for A and B</summary>
+<p>Take a parent at rest of mass 1 and a daughter of mass ¼, in units with light speed 1. All three pairings conserve energy and momentum. For photon energies <i>E</i> and <i>F</i> in parent mass units, the opening angle has cosine 1 − (E + F − 15/32)/(EF), strictly between −1 and 1 for every displayed pair.</p>
+<p>Write <i>S</i> = E + F. Both photon energies redshift by 1/<i>a</i>. The daughter’s momentum does too. Its later energy <i>D</i> and each event’s contributions are</p>
+<p class="eq">D = √[1/16 + ((1 − S)² − 1/16)/a²]<br>Energy = S/a + D<br>Pressure term = [S/a + D − 1/(16D)]/3</p>
+<p>Multiply each mean by the number of original decays per physical volume to get the corresponding density or pressure. Each expression uses only <i>S</i>. A and B both have sums 14, 15 and 16 in the diagram’s units, so their averages agree for every <i>a</i>. C has sums 13, 15 and 17. At emission all three energies equal 1. Later the energy is strictly convex in <i>S</i>, so the wider spread in C raises its mean.</p>
+<p><strong>One extra recorded association is enough here.</strong> The photon marked 6 has partner 8 in A, 9 in B and 7 in C. Even the usual covariance agrees between A and B when each pair is randomly ordered. The complete joint distributions differ. An event tag identifies a common decay, beyond a mere coincidence in arrival time.</p>
+</details>
+<footer>Illustrative simulation of a single emission epoch and free propagation. We compare homogeneous, isotropic mean stress. Spatial fluctuations, directional correlations, measurement error and detector selection are outside this example.</footer>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const labels=[6,7,7,8,8,9];
+const modes={
+ A:[[0,4,-1],[1,3,-.49],[2,5,.91]],
+ B:[[1,2,-.74],[0,5,1],[3,4,-.74]],
+ C:[[0,1,-.74],[2,3,.82],[4,5,-.74]]
+};
+const names=Object.keys(modes);
+const colors=["#7ce6d3","#ffbf7e","#d4bafa"];
+let active="B";
+function sumsOf(mode){
+ return modes[mode].map(([i,j])=>labels[i]+labels[j]).sort((a,b)=>a-b);
+}
+function model(mode,a){
+ let energy=0,pressure=0;
+ for (const sum of sumsOf(mode)){
+  const S=sum/25,D=Math.sqrt(1/16+((1-S)**2-1/16)/(a*a));
+  energy+=(S/a+D)/3;
+  pressure+=(S/a+D-1/(16*D))/9;
+ }
+ return {energy,pressure};
+}
+function gapAt(a){return a===1?0:1e6*(model("C",a).energy-model("A",a).energy);}
+function arcs(){
+ const svg=$("pairs"),w=svg.clientWidth,h=svg.clientHeight,mid=h/2;
+ if(!w)return;
+ const r=Math.min(27,w*.055),x=i=>r+5+i*(w-2*r-10)/5;
+ const tagged=$("tags").checked;
+ const letters=Math.min(25,Math.max(16,w/23)),size=Math.min(17,Math.max(13,w/31));
+ const bg="#102f36",v=Array(6).fill("#d8eeeb"),phrases=[];
+ let drawing="";
+ if(tagged){
+  modes[active].forEach(([i,j,f],idx)=>{
+   const stroke=colors[idx],y=mid+f*(mid-21);
+   const xm=(x(i)+x(j))/2,k=mid+(y-mid)/.75;
+   v[i]=v[j]=stroke;
+   phrases.push(labels[i]+" and "+labels[j]+" sum to "+(labels[i]+labels[j]));
+   drawing+='<path data-pair="'+labels[i]+'-'+labels[j]+'" d="M'+x(i)+' '+mid+' C'+x(i)+' '+k+' '+x(j)+' '+k+' '+x(j)+' '+mid+'" fill="none" stroke="'+stroke+'" stroke-width="2.6"/>';
+   drawing+='<rect x="'+(xm-1.3*size)+'" y="'+(y-.86*size)+'" width="'+(2.6*size)+'" height="'+(1.72*size)+'" rx="8" fill="'+bg+'" stroke="'+stroke+'" stroke-width="1.5"/>';
+   drawing+='<text x="'+xm+'" y="'+(y+.34*size)+'" font-size="'+size+'" fill="'+stroke+'">'+(labels[i]+labels[j])+'</text>';
+  });
+ }else{
+  drawing+='<text x="'+w/2+'" y="'+mid*.4+'" font-size="14" fill="#d0e0df">Six individual energies</text>';
+  drawing+='<text x="'+w/2+'" y="'+mid*1.68+'" font-size="14" fill="#d0e0df">No pair information recorded</text>';
+ }
+ labels.forEach((label,i)=>{
+  drawing+='<circle cx="'+x(i)+'" cy="'+mid+'" r="'+r+'" fill="'+v[i]+'" stroke="'+bg+'" stroke-width="2"/>';
+  drawing+='<text x="'+x(i)+'" y="'+(mid+.34*letters)+'" font-size="'+letters+'" fill="'+bg+'">'+label+'</text>';
+ });
+ svg.innerHTML='<g text-anchor="middle" font-weight="700">'+drawing+'</g>';
+ svg.setAttribute("aria-label",tagged?phrases.join(". "):"Individual energies 6, 7, 7, 8, 8, 9. No event tags.");
+}
+function choices(id,allowed){
+ const box=$(id);
+ box.innerHTML=allowed?names.map(x=>'<span aria-hidden="true" class="'+(allowed.includes(x)?"":"out")+'">'+x+'</span>').join(""):'<span class="unknown">Off</span>';
+ box.setAttribute("role","img");
+ box.setAttribute("aria-label",allowed?"Fits "+allowed.split("").join(", "):"Event tags off");
+}
+function chart(a){
+ const svg=$("gap"),w=svg.clientWidth,h=svg.clientHeight;
+ if(!w)return;
+ const X=s=>36+(w-47)*(s-1)/7,Y=e=>h-23-e*(h-36)/800;
+ let g="";
+ for (const e of [0,400,800]){
+  g+='<line x1="36" y1="'+Y(e)+'" x2="'+X(8)+'" y2="'+Y(e)+'" stroke="#bfcec7"/><text x="29" y="'+(Y(e)+4)+'" text-anchor="end">'+e+'</text>';
+ }
+ for(let s=1;s<=8;s++)g+='<text x="'+X(s)+'" y="'+(h-4)+'" text-anchor="middle">'+s+'</text>';
+ let d="";
+ for(let k=0;k<=280;k++){
+  const s=1+k/40;d+=(k?"L":"M")+X(s)+" "+Y(gapAt(s));
+ }
+ g+='<path d="'+d+'" stroke="#694099" stroke-width="2.8" fill="none"/>';
+ g+='<line x1="36" x2="'+X(8)+'" y1="'+Y(0)+'" y2="'+Y(0)+'" stroke="#006c61" stroke-width="2.3" stroke-dasharray="6 4"/>';
+ g+='<line x1="'+X(a)+'" y1="6" x2="'+X(a)+'" y2="'+Y(0)+'" stroke="#506767" stroke-dasharray="2 3"/>';
+ g+='<circle data-marker="C" cx="'+X(a)+'" cy="'+Y(gapAt(a))+'" r="5" fill="#694099" stroke="white" stroke-width="1.5"/>';
+ g+='<circle cx="'+X(a)+'" cy="'+Y(0)+'" r="3.5" fill="#006c61"/>';
+ svg.innerHTML='<g font-size="12" fill="#375755">'+g+'</g>';
+}
+function expand(){
+ const a=Number($("scale").value);
+ $("factor").textContent=a.toFixed(2)+" ×";
+ $("scale").setAttribute("aria-valuetext",a.toFixed(2)+" times the initial scale");
+ $("numbers").innerHTML=names.map(x=>{
+  const v=model(x,a);
+  return '<tr class="'+(active===x?"active":"")+'"><th scope="row">'+x+'</th><td>'+v.energy.toFixed(7)+'</td><td>'+v.pressure.toFixed(7)+'</td></tr>';
+ }).join("");
+ $("delta").textContent=gapAt(a).toFixed(2);
+ $("readout").textContent=a===1?"All three start with the same energy. C already has a different pressure term.":"The original photon marked 6 now has energy "+(6/(25*a)).toFixed(5)+" in parent mass units, regardless of its partner.";
+ chart(a);
+}
+function blank(mode,rate){
+ const intensity=(low,high)=>{
+  const miss=i=>labels[i]===6?1-low:labels[i]===9?1-high:1;
+  const one=modes[mode].reduce((s,[i,j])=>s+miss(i)*miss(j),0)/3;
+  return Math.exp(rate*(one-1));
+ };
+ return [intensity(.8,0),intensity(.4,.4)];
+}
+function counts(){
+ const rate=Number($("rate").value),[first,second]=blank(active,rate);
+ $("rateValue").textContent=rate.toFixed(2);
+ $("rate").setAttribute("aria-valuetext",rate.toFixed(2)+" mean decays per window");
+ $("first").textContent=(100*first).toFixed(2)+"%";
+ $("second").textContent=(100*second).toFixed(2)+"%";
+ $("fillI").style.width=100*first+"%";
+ $("fillII").style.width=100*second+"%";
+ $("signal").textContent=rate===0?"No emissions. Every window is empty for all three pairings.":
+   active==="B"?"B gains "+(100*(second-first)).toFixed(2)+" percentage points of silence. The 6 and the 9 arrive in one event, so two detections can share a single click.":
+   "The filters tie for "+active+". The 6 and the 9 always come from separate decays. This test alone cannot separate A from C.";
+}
+function draw(){
+ names.forEach(name=>$("gate"+name).setAttribute("aria-pressed",String(name===active)));
+ counts();
+ names.forEach(name=>$(name).setAttribute("aria-pressed",String(name===active)));
+ const tagged=$("tags").checked;
+ const partner=labels[modes[active].find(([i])=>i===0)[1]];
+ choices("one","ABC");choices("two",active==="C"?"C":"AB");choices("three",tagged?active:null);
+ $("who").textContent=tagged?"Three tagged pairs.":"Tags discarded.";
+ $("arcHelp").textContent=tagged?"Each curve joins partners and shows their sum.":"Switch pairings to see what stays fixed.";
+ $("sums").textContent=active==="C"?"C alone has a different history. Its pair totals spread farther apart.":"A and B give identical mean energy and pressure at every scale. C separates after emission.";
+ $("partners").textContent=tagged?"Only "+active+" pairs the photon marked 6 with the one marked "+partner+".":"Turn on event tags to see which two photons came from each decay.";
+ arcs();expand();
+}
+names.forEach(name=>$(name).addEventListener("click",()=>{active=name;draw();}));
+names.forEach(name=>$("gate"+name).addEventListener("click",()=>{active=name;draw();}));
+$("rate").addEventListener("input",counts);
+$("scale").addEventListener("input",expand);
+$("tags").addEventListener("change",draw);
+$("reset").addEventListener("click",()=>{active="B";$("tags").checked=true;$("scale").value="2";$("rate").value="3";draw();});
+new ResizeObserver(()=>{arcs();chart(Number($("scale").value));}).observe(document.querySelector("main"));
+draw();
+</script>
+</body>
+</html>

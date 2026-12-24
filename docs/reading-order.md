@@ -1,6 +1,8 @@
 # How far can a bounded observer get?
 
-Start with [R77](../papers/measure-2026-12-24/R77/README.md) for the latest clock test or [R41–R77 in order](../papers/measure-2026-12-24/README.md) for the route through memory, expanding worlds, curvature and measurement. [Try a control that separates the two instruments](../site/records/R77/Demo/index.html) · [Check the assumptions](assumptions.md) · [Replay](../papers/measure-2026-12-24/CHECKS.md)
+Start with [R101](../papers/return-2026-12-24/R101/README.md) to see how a reader recovers a circuit from unlabeled measurements. [Try the reconstruction and clock](../site/records/R101/Explore/index.html), follow [R78–R101 in order](../papers/return-2026-12-24/README.md) or [reproduce the results](../papers/return-2026-12-24/CHECKS.md).
+
+See [R77](../papers/measure-2026-12-24/R77/README.md) for the earlier clock test or [R41–R77 in order](../papers/measure-2026-12-24/README.md) for the route through memory, expanding worlds, curvature and measurement. [Try a control that separates the two instruments](../site/records/R77/Demo/index.html) · [Check the assumptions](assumptions.md) · [Replay](../papers/measure-2026-12-24/CHECKS.md)
 
 For the earlier shared clock result start with [R40](../papers/motion-2026-12-23/Inside-SharedMotion/README.md). Use [R37–R40 in order](../papers/motion-2026-12-23/README.md) to understand how a reusable reader leads to a test of which motion can serve two clocks.
 

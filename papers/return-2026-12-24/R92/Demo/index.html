@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One clock, two arrivals · Bounded Observer R92</title>
+<style>
+:root{--paper:#f6f5ef;--ink:#102f36;--muted:#425f65;--green:#006d63;--orange:#a63d14;--line:#c6d7d4;--amber:#ffd37f;--mint:#92e3ce;--sand:#fff0da}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.47 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1140px;margin:auto;padding:0 24px 36px}
+nav,.line,.keys,.buttons,.labels{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px}
+nav{padding:17px 0;border-bottom:1px solid var(--line)}
+.cap,nav strong{font-weight:740;font-size:.74rem;text-transform:uppercase;letter-spacing:.12em}
+nav strong:before{content:"";display:inline-block;background:var(--orange);width:9px;height:9px;margin-right:9px;border-radius:50%}
+a{color:var(--green);text-underline-offset:3px}
+a,summary,label,button{font-size:.88rem;font-weight:650}
+h1{margin:23px 0 9px;font:normal clamp(2.5rem,5vw,3.65rem)/1.06 Georgia,serif;letter-spacing:-.04em}
+h2{font-size:1.16rem;line-height:1.25;margin:0;letter-spacing:-.012em}
+p{margin:7px 0 0}
+.intro{max-width:883px;color:var(--muted);font-size:1.02rem}
+button{border:1px solid #90a6a6;padding:9px 13px;border-radius:9px;cursor:pointer;color:var(--ink);background:white;font-family:inherit}
+button:hover{background:#e2f0ec}
+input{width:100%;margin:4px 0;height:25px;accent-color:var(--green);cursor:pointer}
+:focus-visible{outline:3px solid #2766db;outline-offset:3px}
+.box,details{padding:22px;border-radius:17px;border:1px solid var(--line);background:white;min-width:0}
+.game{display:grid;grid-template-columns:31% minmax(0,1fr);gap:14px;margin:21px 0 14px}
+.setup{background:var(--ink);border-color:var(--ink);color:white}
+.setup :focus-visible{outline-color:var(--amber)}
+.setup .cap{color:var(--mint)}
+.setup input{accent-color:var(--amber)}
+.setup button{background:#25474e;border-color:#5f8186;color:#fff;padding:8px 11px}
+.setup button:hover{background:#365c62}
+.setup #play{background:var(--amber);color:var(--ink);border-color:var(--amber);min-width:87px}
+.labels{color:var(--muted);font-size:.77rem;margin-top:-5px}
+.setup .labels{color:#cfdfdf}
+.setup output,.inputs output{font-weight:700;font-size:1.05rem;color:var(--amber)}
+.dial{display:flex;gap:16px;align-items:center;margin:12px 0 17px;border-bottom:1px solid #46696e;padding-bottom:18px}
+.dial svg{width:45%;max-width:134px;flex:none}
+.dial small{display:block;color:#c7dedd}
+.dial output{font-weight:700;font-size:clamp(1.55rem,2.65vw,2.15rem);letter-spacing:-.045em}
+.dial strong{display:block;color:white;font-size:.81rem}
+.phase{margin-top:17px}
+#elapsed{font-size:.8rem}
+.buttons{justify-content:start;gap:7px;margin-top:14px}
+.mark{height:11px;width:11px;display:inline-block;border-radius:50%;margin-right:7px;background:var(--green)}
+.mark.slow{background:var(--orange);border-radius:2px;transform:rotate(45deg)}
+.keys{justify-content:start;gap:6px 24px;font-weight:630;font-size:.86rem;margin-top:15px}
+.fast{color:var(--green)}
+.slow{color:var(--orange)}
+.hint,.fine,footer,details{font-size:.88rem;color:var(--muted)}
+.pill{display:inline-block;padding:5px 9px;color:var(--green);background:#e1f2eb;font-size:.77rem;font-weight:700;border-radius:6px}
+#lane{display:block;width:100%;font-family:inherit}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;border-top:1px solid var(--line);padding-top:13px}
+.stats span{font-size:.8rem;font-weight:625;color:var(--muted);display:block}
+.stats output{font-size:clamp(1.35rem,2.5vw,1.8rem);font-weight:710;letter-spacing:-.039em}
+.stats button{display:block;border:none;background:transparent;font-size:.79rem;padding:1px 0;text-decoration:underline;text-underline-offset:3px;color:var(--green)}
+.stats .slow button{color:var(--orange)}
+.note{border-radius:10px;background:var(--sand);padding:11px 14px;color:#74320e;margin:14px 0 0;font-size:.93rem}
+#long{background:#f5e7db;margin-top:7px;padding:9px 12px;border-radius:8px;font-size:.84rem;color:#703212}
+.block{display:grid;grid-template-columns:1fr 1.3fr;gap:26px;align-items:center;margin:14px 0}
+.block .cap,.experiment .cap{color:var(--green);margin-bottom:6px}
+.response{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.response div{border-left:3px solid currentColor;padding-left:12px}
+.response strong{font-size:1.55rem;line-height:1.15}
+.response span{display:block;font-size:.8rem;font-weight:650}
+.experiment{margin-top:14px}
+.experiment p{max-width:885px}
+.experiment .buttons button{font-size:.82rem}
+.experiment button[aria-pressed=true]{color:var(--green);background:#e1f2eb;border-color:#51938a}
+.inputs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 27px;margin:18px 0 17px}
+.inputs output{color:var(--green)}
+.score{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:26px;padding-top:16px;border-top:1px solid var(--line)}
+.score .line{font-size:.85rem;font-weight:610}
+.bar{height:9px;border-radius:8px;background:#e5ecea;margin:5px 0 11px}
+.bar i{display:block;height:100%;background:var(--green);border-radius:8px}
+.bar i#floorBar{background:var(--orange)}
+#outcome{padding:12px 14px;background:#e1f2eb;border-radius:10px;color:#08574e;font-size:.9rem}
+#outcome.fail{background:var(--sand);color:#77320e}
+#outcome strong{display:block;margin-bottom:3px}
+details{margin-top:12px;padding:15px 22px;overflow-wrap:anywhere}
+summary{cursor:pointer;color:var(--ink)}
+details p{max-width:934px}
+.eq{font:1.06rem/1.55 Georgia,serif;color:var(--ink)}
+footer{margin-top:17px}
+@media(max-width:980px){.game{grid-template-columns:295px minmax(0,1fr)}.stats span{font-size:.74rem}.box{padding:18px}}
+@media(max-width:790px){.game{grid-template-columns:1fr}.setup{display:grid;grid-template-columns:.92fr 1fr;gap:22px;align-items:center}.dial{border:0;margin:10px 0 0;padding:0}.dial output{font-size:1.9rem}.inputs{grid-template-columns:1fr;gap:15px}.block{grid-template-columns:1fr;gap:14px}.score{grid-template-columns:1fr;gap:9px}}
+@media(max-width:570px){main{padding:0 12px 30px}.box,details{padding:16px}.setup{display:block}.dial{border-bottom:1px solid #46696e;margin-bottom:13px;padding-bottom:13px}.dial svg{width:34%;max-width:100px}.phase{margin-top:10px}nav strong{width:100%}h1{font-size:clamp(2.26rem,9vw,2.7rem);margin-top:19px}.intro{font-size:.96rem}.stats{grid-template-columns:1fr 1fr}.stats div:last-child{display:flex;grid-column:1/-1;align-items:center;gap:10px;border-top:1px solid var(--line);padding-top:6px;margin-top:3px}.stats output{font-size:1.35rem}.stats span{font-size:.8rem}.stats button{font-size:.82rem}.keys{gap:7px 16px}.line h2{font-size:1.09rem}.response div{padding-left:8px}.cap{font-size:.7rem}.buttons button{padding:8px 10px}}
+</style>
+</head>
+<body>
+<main>
+<nav><strong>Bounded Observer · R92</strong><div class="line"><a href="../README.md">Overview</a><a href="../Sound/README.md">Speed bound ↗</a></div></nav>
+<h1>One clock, two arrivals</h1>
+<p class="intro">Two stations move apart with the expansion of a model universe. One sends a short disturbance through the material that keeps time. Both modes reach the same receiver. The slower one takes 50% more clock phase to get there.</p>
+<div class="game">
+<section class="box setup" aria-label="Distance and playback">
+<div>
+<div class="line"><span class="cap">Receiver clock</span><button id="reset">Reset</button></div>
+<div class="dial">
+<svg viewBox="0 0 128 128" role="img" aria-label="Receiver phase with two arrival marks" id="dial">
+<circle cx="64" cy="64" r="58" fill="#183e45" stroke="#517279"/>
+<g id="ticks"></g>
+<path id="arc" fill="none" stroke="#ffd37f" stroke-width="4" stroke-linecap="round"/>
+<circle id="firstMark" r="5.5" fill="#92e3ce" stroke="#102f36" stroke-width="1.5"/>
+<rect id="secondMark" x="-5" y="-5" width="10" height="10" rx="1.5" fill="#ffab78" stroke="#102f36" stroke-width="1.5"/>
+<line x1="64" y1="64" id="needle" stroke="#ffd37f" stroke-width="3" stroke-linecap="round"/>
+<circle cx="64" cy="64" r="5" fill="#ffd37f"/>
+</svg>
+<div><small>Elapsed phase Δα</small><output id="clock" for="distance phase"></output><strong id="status"></strong></div>
+</div>
+</div>
+<div>
+<div class="line"><label for="distance">Separation χ</label><output id="chi" for="distance"></output></div>
+<input id="distance" type="range" min="0.15" max="3.10" step="0.05" value="1.2">
+<div class="labels"><span>Nearby</span><span>Almost antipodal</span></div>
+<div class="phase">
+<div class="line"><label for="phase">Follow the waves</label><output id="elapsed" for="phase"></output></div>
+<input id="phase" type="range" min="0" max="1650" step="1" value="1200">
+<div class="labels"><span>Launch</span><span>Both past</span></div>
+</div>
+<div class="buttons"><button id="play">▶ Play</button><button id="start">At launch</button></div>
+</div>
+</section>
+<section class="box scene">
+<div class="line"><h2>Direct path to the receiver</h2><span class="pill">Locked clock · α = η</span></div>
+<div class="keys"><span class="fast"><i class="mark"></i>Speed 1</span><span class="slow"><i class="mark slow"></i>Speed 2/3</span></div>
+<svg id="lane" role="img" aria-label="Two moving markers on the same comoving route"></svg>
+<div class="stats">
+<div class="fast"><span>First arrival Δα</span><output id="first" for="distance"></output><button id="toFirst">Show arrival 1</button></div>
+<div class="slow"><span>Second arrival Δα</span><output id="second" for="distance"></output><button id="toSecond">Show arrival 2</button></div>
+<div><span>Phase gap</span><output id="gap" for="distance"></output></div>
+</div>
+<div class="note" id="description"></div>
+<p class="hint">The separation χ is fixed in comoving coordinates. Clock phase follows conformal time η here. All angles are in radians. Only direct passages are drawn.</p>
+<p hidden id="long">At this separation, a fast wave following the long arc of a closed sphere could also arrive by the second direct arrival. A real comparison would need to separate the paths.</p>
+</section>
+</div>
+<section class="box block">
+<div><div class="cap">What reaches the clock?</div>
+<div class="response"><div class="fast"><strong>1/5</strong><span>Fast mode residue</span></div><div class="slow"><strong>4/5</strong><span>Slow mode residue</span></div></div>
+</div>
+<p class="fine">Both coefficients in the clock’s frequency response are nonzero. That makes both modes visible in principle. These spectral residues alone give neither the height of a recorded pulse nor its detection probability. The source, propagation and detector also matter.</p>
+</section>
+<section class="box experiment">
+<div class="cap">A separate test · necessary condition</div>
+<h2>Could both modes travel at light speed?</h2>
+<p class="fine">Hold the first speed at 1. Try to raise the second to match it while the clock stays locked. The bound compares the squared speed gap with a required minimum. These controls explore other parameters and leave the example above unchanged.</p>
+<div class="buttons" aria-label="Preset comparisons">
+<button id="locked">Locked at 2/3</button><button id="equal">Locked at 1</button><button id="free">Drift at 1</button>
+</div>
+<div class="inputs">
+<div><div class="line"><label for="speed">Second speed c₂</label><output id="c2" for="speed"></output></div>
+<input id="speed" type="range" min="60" max="600" step="1" value="400">
+<div class="labels"><span>0.1</span><span>1 · light speed</span></div></div>
+<div><div class="line"><label for="drift">Rate drift s</label><output id="s" for="drift"></output></div>
+<input id="drift" type="range" min="-2" max="1" step="0.05" value="0">
+<div class="labels"><span>−2 · free</span><span>0 · locked</span><span>1</span></div></div>
+<div><div class="line"><label for="weight">Clock weight f</label><output id="f" for="weight"></output></div>
+<input id="weight" type="range" min="0.1" max="2" step="0.1" value="1">
+<div class="labels"><span>0.1</span><span>2</span></div></div>
+</div>
+<div class="score">
+<div>
+<div class="line"><span>Squared gap</span><output id="left" for="speed"></output></div>
+<div class="bar"><i id="gapBar"></i></div>
+<div class="line"><span>Required minimum</span><output id="right" for="speed drift weight"></output></div>
+<div class="bar"><i id="floorBar"></i></div>
+</div>
+<div id="outcome" aria-live="polite"></div>
+</div>
+</section>
+<details><summary>How to read the speed test</summary>
+<p>Assume homogeneous expansion, a conserved clock charge, isotropic material and no extra evolving field coupled directly to the material. Under the <a href="../Ward/README.md">regularity and positivity assumptions</a>, the two positive longitudinal speeds must obey</p>
+<p class="eq">(c₁ − c₂)² ≥ f [ c₁c₂ − (1 − s)/3 ]².</p>
+<p>The rate r = dα/dη compares the material phase with conformal time. Its drift s = d log r / d log a describes how that rate changes with cosmic scale factor a. A constant rate has s = 0. The dimensionless weight f = y²K / (ρ + p) uses the clock’s proper-time rate y, its kinetic coefficient K, energy density ρ and pressure p. The weight is positive. It is a separate quantity from either spectral residue.</p>
+<p>At f = 1, s = 0 and c₁ = 1, the difference between the two sides is 4(2 − 3c₂)/9. Thus c₂ can be at most 2/3. If both speeds equal 1, any positive f forces s = −2, so the clock rate falls as a⁻². Satisfying the inequality alone cannot establish that a parameter choice has a physical solution.</p>
+</details>
+<details><summary>What would an observer actually measure?</summary>
+<p>Compare two stations separated by a comoving angle 0 &lt; χ &lt; π. In the example the material rate is r = 1 and the two speeds are constant. A direct short-wavelength packet obeys dχ/dη = c, giving phase intervals χ and 3χ/2 from launch. The gap is χ/2. At the first arrival the slow mode has covered exactly two thirds of the direct path.</p>
+<p>For the example, write u for squared frequency divided by squared comoving wave number. In the short-wave limit the normalized clock response has the following two terms.</p>
+<p class="eq">(u − 8/9) / [(u − 1)(u − 4/9)] = (1/5) / (u − 1) + (4/5) / (u − 4/9).</p>
+<p>The ideal calculation supposes an excitation and readout that couple to both modes. The paths above are offset for legibility. Marker sizes carry no intensity information. The display omits finite packet widths, tails, changes in the background caused by the pulse, and any additional paths. Phase intervals can be converted to proper time only with the scale history. A real observation also requires resolution finer than the gap.</p>
+</details>
+<footer>R92 · Bounded Observer programme · Model prediction and offline calculation · No experimental data</footer>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),pi=Math.PI;
+const text=(id,v)=>{$(id).textContent=v};
+const fmt=x=>Number(x).toFixed(3);
+function arrivals(chi,tick){
+  const phase=chi*tick/1000;
+  return {phase,first:chi,second:1.5*chi,gap:.5*chi,fast:tick/1000,slow:tick/1500,
+          longer:2*pi-chi<=1.5*chi,reached:Number(tick>=1000)+Number(tick>=1500)};
+}
+function bound(c2,s,f){
+  const left=(1-c2)**2,right=f*(c2-(1-s)/3)**2;
+  return {left,right,allowed:left+1e-13>=right,equal:Math.abs(left-right)<1e-13};
+}
+const point=(theta,r)=>[64+r*Math.sin(theta),64-r*Math.cos(theta)];
+$("ticks").innerHTML=Array.from({length:60},(_,k)=>{
+  const a=k*pi/30,[x,y]=point(a,k%5?51:48),[u,v]=point(a,55);
+  return '<path d="M'+x+' '+y+'L'+u+' '+v+'" stroke="'+(k%5?"#698988":"#cee9df")+'" stroke-width="'+(k%5?1:2)+'"/>';
+}).join("");
+function dial(row){
+  const [x,y]=point(row.phase,39),[u,v]=point(row.phase,44);
+  $("needle").setAttribute("x2",x);$("needle").setAttribute("y2",y);
+  $("arc").setAttribute("d",row.phase?'M64 20 A44 44 0 '+Number(row.phase>pi)+' 1 '+u+' '+v:"");
+  const [x1,y1]=point(row.first,49),[x2,y2]=point(row.second,38);
+  $("firstMark").setAttribute("cx",x1);$("firstMark").setAttribute("cy",y1);
+  $("secondMark").setAttribute("transform","translate("+x2+" "+y2+") rotate(45)");
+}
+function route(row){
+  const svg=$("lane"),W=Math.round(svg.getBoundingClientRect().width),H=185;
+  const a=25,b=W-29;
+  const xx=f=>a+f*(b-a);
+  let out='<text x="'+a+'" y="22" text-anchor="middle">Send</text><text x="'+b+'" y="22" text-anchor="middle">Read</text>';
+  for(const x of [a,b]) out+='<path d="M'+x+' 32V146" stroke="#a6bebb" stroke-dasharray="3 4"/>';
+  for(let i=1;i<6;i++){
+    const x=xx(i/6);
+    out+='<path d="M'+x+' 44V130" stroke="#daE5e3" stroke-dasharray="2 4"/>';
+  }
+  for(let i=0;i<2;i++){
+    const y=60+i*56,pos=i?row.slow:row.fast,color=i?"#a63d14":"#006d63";
+    const x=xx(Math.min(1,pos));
+    out+='<path d="M'+a+' '+y+'H'+b+'" stroke="#d7e3e1" stroke-width="4" stroke-linecap="round"/>';
+    out+='<path d="M'+a+' '+y+'H'+x+'" stroke="'+color+'" stroke-width="3" stroke-linecap="round"/>';
+    out+='<circle cx="'+a+'" cy="'+y+'" r="4" fill="'+color+'"/>';
+    out+='<circle cx="'+b+'" cy="'+y+'" r="10" fill="white" stroke="'+color+'" stroke-width="1.5"/>';
+    if(pos>1){
+      out+='<path d="M'+(b-5)+' '+y+'l3 3 7-7" fill="none" stroke="'+color+'" stroke-width="2"/>';
+    }else{
+      out+='<circle cx="'+x+'" cy="'+y+'" r="14" fill="'+color+'" opacity=".13"/>';
+      out+=i?'<rect transform="translate('+x+' '+y+') rotate(45)" x="-6" y="-6" width="12" height="12" rx="2" fill="'+color+'"/>':'<circle cx="'+x+'" cy="'+y+'" r="7.2" fill="'+color+'"/>';
+    }
+    const label=pos===1?"Arriving":pos>1?"Recorded":pos===0?"Launch":(100*pos).toFixed(1)+"%";
+    out+='<text x="'+xx(.5)+'" y="'+(y+22)+'" fill="'+color+'" text-anchor="middle" font-weight="650">'+label+'</text>';
+  }
+  out+='<path d="M'+a+' 152v10m0-5H'+b+'m0-5v10" stroke="#829f9d"/>';
+  out+='<text x="'+xx(.5)+'" y="178" text-anchor="middle">χ = '+row.first.toFixed(2)+' rad</text>';
+  svg.setAttribute("viewBox","0 0 "+W+" "+H);
+  svg.innerHTML='<g font-size="12" fill="#425f65">'+out+'</g>';
+}
+function draw(){
+  const chi=Number($("distance").value),tick=Number($("phase").value),r=arrivals(chi,tick);
+  text("chi",chi.toFixed(2)+" rad");text("elapsed",String(+(tick/10).toFixed(1))+"% of χ");
+  text("clock",fmt(r.phase));text("first",fmt(r.first));text("second",fmt(r.second));text("gap",fmt(r.gap));
+  text("status",["Waiting for both","First arrival logged","Both arrivals logged"][r.reached]);
+  $("long").hidden=!r.longer;
+  let note;
+  if(tick===0) note="Both modes leave together. Follow the markers as they move along the same direct path.";
+  else if(tick<1000) note="The fast mode leads. Its marker reaches the receiver when the elapsed clock phase equals the separation χ.";
+  else if(tick===1000) note="The fast mode arrives. The slow mode still has one third of the path to cover.";
+  else if(tick<1500) note="The first signal has arrived. The clock must advance another "+fmt(r.second-r.phase)+" radians before the second reaches it.";
+  else note="Both direct signals have arrived. The gap is "+fmt(r.gap)+" radians of clock phase, exactly half the first travel interval.";
+  text("description",note);
+  $("phase").setAttribute("aria-valuetext",fmt(r.phase)+" radians elapsed");
+  dial(r);route(r);
+}
+const presets={locked:[400,0,1],equal:[600,0,1],free:[600,-2,1]};
+function compare(){
+  const u=Number($("speed").value),s=Number($("drift").value),f=Number($("weight").value);
+  const c=u/600,r=bound(c,s,f);
+  text("s",s.toFixed(2));text("f",f.toFixed(1));
+  text("c2",u===400?"2/3":u===200?"1/3":c.toFixed(4));
+  $("speed").setAttribute("aria-valuetext",$("c2").textContent);
+  const num=x=>x===0?"0":x<.0001?x.toExponential(3):x.toFixed(5);
+  text("left",num(r.left));text("right",num(r.right));
+  const max=Math.max(r.left,r.right,.01);
+  $("gapBar").style.width=100*r.left/max+"%";$("floorBar").style.width=100*r.right/max+"%";
+  const title=!r.allowed?"Excluded by this bound.":r.equal?"Exactly on the bound.":"Passes this necessary test.";
+  const special=s===0&&f===1?"At zero drift and unit weight, 2/3 is the highest possible second speed."
+    :u===600?"Equal light speeds require a rate drift of −2, whatever the positive weight."
+    :r.allowed?"The speed gap is large enough. More conditions would be needed to build the full model."
+    :"This speed gap is too small for the selected drift and clock weight.";
+  $("outcome").className=r.allowed?"":"fail";
+  $("outcome").innerHTML="<strong>"+title+"</strong>"+special;
+  for(const [key,p] of Object.entries(presets)) $(key).setAttribute("aria-pressed",String(p[0]===u&&p[1]===s&&p[2]===f));
+}
+function preset(name){
+  const values=presets[name];
+  ["speed","drift","weight"].forEach((id,i)=>$(id).value=values[i]);compare();
+}
+let running=false,raf=0,preview=true;
+function pause(){
+  running=false;cancelAnimationFrame(raf);text("play","▶ Play");
+}
+function jump(tick){pause();preview=false;$("phase").value=tick;draw();}
+function play(){
+  if(running){pause();return;}
+  const start=performance.now(),offset=preview||Number($("phase").value)>=1650?0:Number($("phase").value);
+  preview=false;
+  running=true;text("play","Ⅱ Pause");
+  function frame(time){
+    if(!running)return;
+    const t=Math.min(1650,Math.max(0,Math.floor(offset+(time-start)*.23)));
+    $("phase").value=t;draw();
+    if(t===1650)pause();else raf=requestAnimationFrame(frame);
+  }
+  raf=requestAnimationFrame(frame);
+}
+$("play").onclick=play;
+$("start").onclick=()=>jump(0);
+$("toFirst").onclick=()=>jump(1000);
+$("toSecond").onclick=()=>jump(1500);
+$("reset").onclick=()=>{$("distance").value=1.2;jump(1200);preview=true;preset("locked");};
+for(const id of ["distance","phase"]) $(id).oninput=()=>{pause();if(id==="phase")preview=false;draw();};
+for(const id of ["speed","drift","weight"]) $(id).oninput=compare;
+for(const key of Object.keys(presets)) $(key).onclick=()=>preset(key);
+window.addEventListener("resize",draw);
+draw();compare();
+</script>
+</body>
+</html>

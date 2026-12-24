@@ -1,0 +1,81 @@
+# A clock can yield over 952 times as many guaranteed reports before counting
+
+[R90 overview](../README.md) · [Count-only optimum](../Interval/README.md) · [R89 question](../../R89/Lens/Robust.md) · [Verifier](check.py) · [Results](results.txt)
+
+A fixed detector gets one copy of a 16-stage clock at an unknown time. It may fail. When it succeeds, the reported count should look like a clock with **four times the odds**, within total variation distance 0.001 at every time. The detector can use interference between the clock layers before reading the count.
+
+**One fixed filter guarantees at least one report per 4,194,304 trials in expectation on the outward journey.** The best possible device given only the count guarantees roughly one per four billion. Their worst-case success probabilities differ by a factor exceeding 952. Even if the detector must also work on the return journey, a second fixed filter beats the count-only optimum by a factor exceeding 3.72.
+
+| Single-copy task | Minimum acceptance in units of $4^{-16}$ | Conditional TV |
+|---|---:|---:|
+| [Exact histogram](../../R89/Lens/README.md), either class | 1 | 0 |
+| Count-only optimum, tolerance 0.001 | 1.07518895219… | ≤ 0.001 |
+| Coherent example, outward | **1024** | < 0.0001 |
+| Coherent example, outward and return | **4** | < 0.001 |
+
+Both examples preserve both endpoints exactly. The comparison even allows the count-only device its full tolerance there. Its input distribution is identical on the two legs at matched positions, so requiring both legs leaves its optimum unchanged. The coherent entries are achieved lower bounds on what is possible. The best coherent value is open. These are ideal quantum-channel calculations with no laboratory data.
+
+## 1 · Preserve the direction information
+
+Use the [R89 clock](../../R89/Lens/README.md) and cancel the known, fixed phases $(-i)^j$ in its occupied basis. Write $t=2s$ for twice the **amplitude ratio**, distinct from elapsed time. Set $B_j=\binom{16}j$, $S=\mathrm{diag}(\sqrt{B_j})$, $d(t)=(1,t,\ldots,t^{16})^\top$. The input and desired count probabilities are
+
+$$
+\psi(t)=\frac{S d(t/2)}{(1+t^2/4)^8},
+\qquad b_j(t)=\frac{B_j t^{2j}}{(1+t^2)^{16}}.
+$$
+
+The outward leg has $t\ge0$. The return reverses the sign of $t$ up to a global phase. The endpoints use limits. The detector knows the basis and the promised domain. It gets no setting label, second copy or correlated timing signal.
+
+Let $D=\mathrm{diag}(2^{j-16})$. The usual diagonal gain would take the input to a multiple of $S d(t)$. Seek a **single success operator**
+
+$$
+K=S L S^{-1}D
+$$
+
+where the real matrix $L$ makes $L d(t)$ nearly a scalar multiple of $d(t)$, with a large scalar at zero. Apply $K$ as a whole, then measure the layer. Only the whole operator needs to be a contraction. Its accompanying failure operator may be $\sqrt{I-K^\dagger K}$. The 17-dimensional construction can be extended by failure on the unused orthogonal complement.
+
+## 2 · How the filter was built
+
+Try the scalar $f(t)=m+2c/(1+t^2)$. Multiplication by $f$ on monomials encounters poles at $\pm i$. For each $j$ build a degree-at-most-18 real polynomial $r_j$ small on the clock arc after normalization, satisfying $r_j(i)=2i^j$. Its conjugate gives the other pole. Define the rows of $L$ by
+
+```math
+(Ld(t))_j =
+m t^j+c\left[
+\frac{2t^j-r_j(t)}{1+t^2}+r_j(0)+[t^{18}]r_j\,t^{16}
+\right].
+```
+
+The bracket is polynomial of degree at most 16 by exact division. Its two correction terms set the first and last columns of $L$ to $(m+2c)e_0$ and $m e_{16}$. Here $[t^{18}]r_j$ denotes a coefficient. This gives the endpoint guarantees.
+
+**Outward only.** Take $m=1/2$, $c=63/4$. Form $U_0=1$, $U_1=9(1-t)$ and
+
+$$
+U_n=18(1-t)U_{n-1}-100(1+t^2)U_{n-2}.
+$$
+
+These are scaled Chebyshev polynomials. Dividing $U_n$ by $10^n(1+t^2)^{n/2}$ gives $T_n(0.9(1-t)/\sqrt{1+t^2})$. On the outward arc its argument stays in $[-0.9,0.9]$, so its magnitude is at most one. At $i$ the second recurrence term vanishes. This contrast lets us match the complex pole values with small corrections along the arc. For $R=2^{25}9^{18}$ use
+
+$$
+r_{2k}=\frac{(-1)^k 18(1+t)U_{17}}R,\qquad
+r_{2k+1}=\frac{(-1)^{k+1}U_{18}}R.
+$$
+
+The promise matters. At $t=-1$ this detector has TV **above 0.49**. A return run can have exactly the same initial count probabilities as an outward run and produce a very different result after interference.
+
+**Both directions.** Take $m=63/64$, $c=65/128$ and
+
+```math
+r_j(t)=2^{-16}\mathrm{Re}\!\left[i^j(1-it)^{18}\right]
+```
+
+where the real part acts on coefficients. Only powers of the same parity as $j$ occur. Consequently changing $t$ to $-t$ preserves all output probabilities, even without knowledge of which leg the clock is on.
+
+## 3 · Exact checks over the continuum
+
+Run `python -B check.py` with Python 3.10 or later. The [replay](results.txt) uses integer arithmetic only. All matrix entries in the monomial coordinates are generated by the formulas above.
+
+1. **Physical validity.** The verifier clears denominators and checks the 17 leading principal minors of $S^2-DL^\top S^2LD$ by fraction-free elimination. All are strictly positive. This is $S(I-K^\dagger K)S$, so the failure effect is positive.
+2. **Minimum success.** Put $`P_j=B_j(Ld(t))_j^2`$, $M=\sum_j P_j$. The success probability is $4^{-16} M/(1+t^2/4)^{16}$. With $A=(m+2c)^2$, let $g(t)=M-A(1+t^2/4)^{16}$. Both $g(1+x)$ and $(1+x)^{32}g(1/(1+x))$ have nonnegative coefficients. Together they cover $t\ge0$. Since $g(0)=0$, the minimum is exactly $4^{-16}A$.
+3. **Every accepted histogram.** Put $W=(1+t^2)^{16}$ and $H_j=P_jW-MB_jt^{2j}$. The conditional TV distance is $\sum_j|H_j|/(2MW)$. Substitute $t=x/(1-x)$ and multiply numerator and denominator by $(1-x)^{64}$. This gives polynomials on $[0,1]$ including the limiting endpoint. In the Bernstein basis of degree 64 each original coefficient at power $k$ becomes that coefficient divided by $\binom{64}k$. Subdivide by exact midpoint averaging. At every coefficient index in each piece, the sum of absolute numerator coefficients is strictly below the required tolerance times the positive denominator coefficient. Nonnegativity of the basis and the triangle inequality carry the bound to every point. Four subintervals suffice per example.
+
+These constructions test the cost of discarding phase information when matching a whole family of histograms. Uniform TV tolerance allows relatively large changes to very rare outcomes. The exact and relative-precision results in R89 are consistent with the separation here.

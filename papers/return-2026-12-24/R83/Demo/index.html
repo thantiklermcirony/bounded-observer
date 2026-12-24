@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can a spin pair leave a reliable record? · R83</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:clamp(20px,5vw,55px);max-width:1050px;font:17px/1.5 system-ui,sans-serif;background:#f7f6f0;color:#122d39}
+header{border-top:4px solid #204553;padding:14px 0}header,small{font:600 12px/1.6 system-ui;letter-spacing:.1em;text-transform:uppercase;color:#326167}
+h1{font:normal clamp(34px,5vw,55px)/1.1 Georgia,serif;max-width:760px;margin:12px 0}p{max-width:800px}h2{font-size:20px;margin:6px 0 14px}
+section{padding:24px 0;border-top:1px solid #aec0ba}article{display:grid;gap:28px;grid-template-columns:1fr 1.25fr}label{display:block}input[type=range]{width:100%;accent-color:#095d5b;margin:16px 0 22px}input[type=number]{width:100%;max-width:135px;font-size:16px;padding:8px;border:1px solid #9aada7;border-radius:3px}output,b,td{font-variant-numeric:tabular-nums}output{font-weight:650}figure{margin:0}
+.row{display:grid;grid-template-columns:90px 1fr 80px;align-items:center;gap:9px;margin:12px 0}.rail{background:#dce4df;height:19px}.ink{height:100%;background:#096763}#b2{background:#bd562c}.row b{text-align:right;font-size:16px}
+.result{background:#123944;color:#f6faf8;padding:19px;border-radius:5px}.result small{color:#a8dfd3}.result strong{font:normal 36px Georgia;display:block;margin-bottom:8px}.hint{color:#4e6164;font-size:15px}
+table{border-collapse:collapse;width:100%;max-width:550px;text-align:left}th,td{padding:5px 9px 5px 0}details{border-block:1px solid #aec0ba;padding:18px 0}summary{cursor:pointer;font-weight:600}a{color:#125d65}button{padding:7px 12px;cursor:pointer;color:#123944;background:white;font:inherit;font-size:15px;border:1px solid #9aada7;border-radius:4px;margin:0 4px 6px 0}footer{padding-top:18px}
+@media(max-width:690px){article{grid-template-columns:1fr;gap:12px}.row{grid-template-columns:76px 1fr 73px}}
+</style>
+<header>Bounded Observer &nbsp; / &nbsp; R83 &nbsp; / &nbsp; Model predictions</header>
+<h1>Can a spin pair leave a reliable record?</h1>
+<p>Four spins pass through the same device. Read them one at a time. Count a yes when spins 1 and 2 match and spins 3 and 4 match. Compare three ways of preparing and reading the spins.</p>
+<section><article><div>
+<h2>Try to fool the test</h2>
+<label>Random swaps on <output id="mixR"></output> of trials<input id="rnd" type="range" min="0" max="100" value="0"></label>
+<label>Sign errors on <output id="mixS"></output> of remaining trials<input id="bad" type="range" min="0" max="100" value="0"></label>
+<button id="ideal">Ideal writer</button><button id="trap">Sign trap</button><button id="rand">Random swaps</button>
+<p class="hint">The sign trap changes six pulse signs. The first two rates stay identical to the ideal case, even though the device now records singlets correctly only one time in four.</p>
+</div><figure><h2>Expected yes rates</h2>
+<div class="row">L · x axis<div class="rail"><div class="ink" id="b0"></div></div><b id="p0"></b></div>
+<div class="row">R · x axis<div class="rail"><div class="ink" id="b1"></div></div><b id="p1"></b></div>
+<div class="row">H · z axis<div class="rail"><div class="ink" id="b2"></div></div><b id="p2"></b></div>
+<p class="hint">Each bar runs from 0 to 100%. L and R start with one down spin in the left or right pair. H starts with one in each pair.</p>
+<div class="result" aria-live="polite"><small>Bound D = 1 + 6H − 10(R − L)</small><strong id="score"></strong><span id="note"></span></div>
+</figure></article></section>
+<details><summary>Check real counts with a 95% sampling allowance</summary>
+<p>Enter independent yes counts and trial totals. Use a prespecified sample size for each group. Entries stay in this page. No measurements are loaded.</p>
+<table><thead><tr><th>Group</th><th>Yes</th><th>Total</th></tr></thead><tbody id="fields"></tbody></table>
+<p><label>Maximum systematic bias per rate, from 0 to 1 <input id="sys" type="number" min="0" max="1" step="any" value="0"></label></p>
+<p id="out" aria-live="polite"></p>
+<p class="hint">Assumes independent trials under fixed conditions. The calculation adds simultaneous Hoeffding margins and the stated systematic allowance to D. A large upper bound is inconclusive. A negative upper bound calls for checking the assumptions.</p>
+</details>
+<footer><a href="../Calibration/README.md">Proof and assumptions</a> · <a href="../Copy/README.md">Pulse sequence</a> · <a href="../README.md">R83 overview</a></footer>
+<script src="model.js"></script><script>
+const el=id=>document.getElementById(id);
+function render(){
+ const v=prediction(+el("bad").value/100,+el("rnd").value/100);
+ el("mixR").value=el("rnd").value+"%";el("mixS").value=el("bad").value+"%";
+ [v.l,v.r,v.h].forEach((x,i)=>{el("b"+i).style.width=x*100+"%";el("p"+i).textContent=(100*x).toFixed(2)+"%"});
+ el("score").textContent=v.d.toFixed(4);
+ el("note").textContent=v.d<2?"With equal input frequencies, the mean chance of a wrong copy is at most "+(50*v.d).toFixed(2)+"% under the spin assumptions.":"The bound gives no useful guarantee at this setting.";
+}
+[["ideal",0,0],["trap",100,0],["rand",0,100]].forEach(([id,a,b])=>el(id).onclick=()=>{el("bad").value=a;el("rnd").value=b;render()});
+el("rnd").oninput=el("bad").oninput=render;render();
+for(const id of ["L","R","H"]){
+ const row=el("fields").insertRow();row.insertCell().textContent=id;
+ for(const what of ["yes","total"]){const input=document.createElement("input");input.type="number";input.min=what==="total"?1:0;input.id=id+what;input.setAttribute("aria-label",id+" "+what);row.insertCell().appendChild(input)}
+}
+function counts(){
+ const rows=["L","R","H"].map(k=>["yes","total"].map(col=>el(k+col).valueAsNumber));
+ try {
+  const v=fromCounts(rows,el("sys").valueAsNumber);
+  el("out").textContent="Estimated D = "+v.d.toFixed(4)+". Upper endpoint = "+v.upper.toFixed(4)+". "+(v.upper<0?"Check model and uncertainty assumptions.":v.upper>=2?"Inconclusive.":"Equal-prior copy error is at most "+(v.upper*50).toFixed(2)+"% under the model.");
+ }catch(e){el("out").textContent=e.message}
+}
+el("fields").oninput=el("sys").oninput=counts;
+</script></html>

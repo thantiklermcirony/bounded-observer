@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>The fraction that ignores the clock · R97</title>
+<style>
+:root{--ink:#102f36;--soft:#496165;--teal:#006c61;--mint:#7ce6d3;--amber:#ffc387;--plum:#744291;--violet:#e0bcff;--line:#cbdcd6;--off:#f7f6f0}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--off);font:16px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1180px;margin:auto;padding:0 26px 32px}
+nav,.row,.group,.key,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:7px 12px}
+nav{padding:14px 0;border-bottom:1px solid var(--line)}
+nav span,.cap{font-size:.71rem;letter-spacing:.11em;font-weight:750;text-transform:uppercase}
+nav span:before{content:"";display:inline-block;width:9px;height:9px;margin-right:8px;border-radius:50%;background:#b44a23}
+a{color:var(--teal);font-size:.86rem;font-weight:670;text-underline-offset:3px}
+h1,h2{margin:0;line-height:1.12;font-weight:400;font-family:Georgia,serif;letter-spacing:-.02em}
+h1{font-size:clamp(2.3rem,5.3vw,4rem);letter-spacing:-.042em;margin:18px 0 8px;text-wrap:balance}
+h2{font-size:1.5rem}
+p,figcaption,footer{color:var(--soft);font-size:.9rem;margin:7px 0 0}
+strong{color:var(--ink)}
+.lead{font-size:1.05rem;max-width:930px;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:minmax(0,1.72fr) minmax(0,1fr);gap:16px;margin-bottom:16px;align-items:stretch}
+section,figure,details{background:white;margin:0;min-width:0;border:1px solid var(--line);border-radius:18px;padding:20px}
+button,label,input,summary,a{cursor:pointer}
+button{font:650 .89rem/1.28 system-ui,sans-serif;color:var(--ink);background:white;border:1px solid var(--line);border-radius:10px;min-height:37px;padding:7px 10px}
+button:hover{border-color:var(--teal)}
+button[aria-pressed=true]{color:white;background:var(--teal);border-color:var(--teal)}
+:focus-visible{outline:3px solid #c6712d;outline-offset:3px}
+.group{gap:6px;margin:12px 0}
+.group button{flex:1}
+.simple{color:var(--teal);font-size:.82rem;min-height:32px}
+figure{background:var(--ink);color:white;border-color:var(--ink);display:flex;flex-direction:column;justify-content:space-between;gap:11px}
+figure .cap{color:#bcded8}
+figure .row{align-items:baseline}
+figure .row span:last-child{font-size:.82rem;color:#c5ddda}
+.key{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:10px}
+.metric{border-top:2px solid currentColor;padding-top:7px;font-size:.82rem;min-width:0}
+.metric span{display:block;color:#eef6f4}
+.metric output{display:block;font:normal clamp(1.84rem,3vw,2.5rem)/1.15 Georgia,serif;letter-spacing:-.025em}
+.occupied{color:var(--mint)}.joint{color:var(--amber)}.share{color:var(--violet);border-top-style:dashed}
+svg{width:100%;display:block;height:199px;touch-action:pan-y;cursor:crosshair}
+figcaption{color:#c0d8d6;font-size:.84rem;margin:0}
+figcaption strong{color:white}
+.settings{display:flex;flex-direction:column;justify-content:space-between}
+.settings .group{margin:10px 0}
+label{font-size:.9rem;font-weight:650;display:block}
+label span{display:flex;align-items:baseline;justify-content:space-between;gap:6px}
+label output{color:var(--teal);font-weight:700}
+input[type=range]{margin:4px 0 5px;width:100%;height:22px;accent-color:var(--teal)}
+.sample{color:var(--soft);font-size:.83rem}
+input[type=checkbox]{accent-color:var(--teal);width:16px;height:16px;margin:0 7px 0 0;vertical-align:-3px}
+.actions{border-top:1px solid var(--line);padding-top:10px;margin-top:4px}
+.actions label{font-size:.82rem}
+.tablecard{display:flex;flex-direction:column;justify-content:space-between;gap:11px}
+.tablecard h2{margin-bottom:4px}
+.sm{font-size:.82rem;color:var(--soft)}
+.cols{display:grid;grid-template-columns:.55fr .66fr .96fr .96fr 1.15fr;align-items:center;column-gap:8px;text-align:right}
+.cols>span:first-child{text-align:left}
+.head{color:var(--soft);font-size:.78rem;font-weight:650;line-height:1.18;padding:4px 0 7px}
+.record{padding:11px 0 9px;border-top:1px solid #dae3df;font-size:.94rem}
+.record .name{letter-spacing:.02em;font-weight:750}
+.record .name small{display:block;font-size:.72rem;color:var(--soft);font-weight:450;letter-spacing:0}
+.record .reading{font-weight:700;color:var(--plum)}
+.track{height:5px;display:block;border-radius:3px;background:#e7eeeb;margin:5px 0 0;overflow:hidden}
+.track i{display:block;background:#198678;height:100%}
+.changed i{background:#dd873d}
+.note{background:#f0f5f2;border-radius:10px;padding:9px 12px;color:var(--soft);font-size:.85rem}
+.note.warn{background:#fff2df;color:#833900}
+.answer .group{margin-top:10px}
+#controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#controls[hidden]{display:none}
+.answer h2{margin-bottom:2px}
+.answer .cap{color:var(--plum)}
+.score{border-radius:12px;background:#f5eff9;padding:13px 15px;margin-top:10px}
+#score{display:block;font:normal 2.67rem/1.18 Georgia,serif;color:#603979;letter-spacing:-.025em}
+#calc{font-size:.85rem;color:#603979;margin-top:4px}
+#explain{font-size:.86rem;margin-top:10px}
+.score.invalid{background:#fff2df}
+.invalid #score,.invalid #calc,.invalid .cap{color:#833900}
+details{padding:13px 19px}
+summary{font-size:.92rem;font-weight:680}
+details p{max-width:940px}
+footer{margin-top:14px;font-size:.79rem}
+@media(max-width:970px){.grid{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px}main{padding:0 16px 26px}section,figure{padding:15px}.cols{column-gap:5px}.record{font-size:.84rem}.metric{font-size:.76rem}.head{font-size:.74rem}}
+@media(max-width:790px){main{max-width:670px}.grid{grid-template-columns:1fr}figure{order:1}.settings{order:2}.record{font-size:.94rem}.key{gap:7px}svg{height:194px}.metric{font-size:.82rem}}
+@media(max-width:485px){main{padding:0 10px 22px}section,figure{padding:14px}h1{font-size:2.27rem;margin:15px 0 9px}.lead{font-size:.95rem}.record{font-size:.77rem}.head{font-size:.68rem}.record .name small{font-size:.66rem}.cols{column-gap:4px;grid-template-columns:.55fr .55fr 1fr 1fr 1.17fr}.metric{font-size:.73rem}.metric output{font-size:1.52rem}.metric span{min-height:2.8em}svg{height:176px}button{font-size:.83rem;padding:7px}.key{gap:6px}.actions{gap:10px}.answer #score{font-size:2.22rem}nav span{font-size:.64rem}.row{gap:5px}.score{padding:12px}.note{font-size:.8rem}}
+@media(max-width:359px){.metric output{font-size:1.26rem}.record{font-size:.69rem}.head{font-size:.62rem;overflow-wrap:anywhere}.record .name small{font-size:.60rem}section,figure{padding:11px}h1{font-size:2.08rem}.cols{column-gap:3px}}
+</style>
+</head>
+<body>
+<main>
+<nav><span>Bounded Observer · R97</span><a href="../README.md">Research map ↗</a></nav>
+<h1>The fraction that ignores the clock</h1>
+<p class="lead">A detector clicks when a quantum mediator is occupied. A tag on each click tells us whether the exchange changed an arrival label. Tap the chart or move the clock. What fraction of clicks carry a changed tag?</p>
+<div class="grid">
+<figure>
+<div class="row"><span class="cap">Preparation G · Probability over time</span><span id="frequency"></span></div>
+<div class="key">
+<div class="metric occupied"><span>Occupied</span><output id="raw"></output></div>
+<div class="metric joint"><span>Occupied &amp; changed</span><output id="joint"></output></div>
+<div class="metric share"><span>Changed among occupied</span><output id="share"></output></div>
+</div>
+<svg id="plot" role="img" aria-label="Occupation and changed-tag probability against time, with a flat conditional fraction wherever occupation is positive"></svg>
+<figcaption id="caption"></figcaption>
+</figure>
+<section class="settings">
+<div class="row"><h2>Set the experiment</h2><button class="simple" id="reset">Reset</button></div>
+<div class="group" aria-label="Register model" role="group">
+<button id="real" aria-pressed="true">Real · 4 modes</button><button id="complex" aria-pressed="false">Complex · 3 modes</button>
+</div>
+<label><span>Read time for G <output id="tval"></output></span><input id="time" type="range" min="0" max="8" step="0.001" value="1.25"></label>
+<label><span>Coupling g <output id="gval"></output></span><input id="g" type="range" min="0" max="0.04" step="0.001" value="0.02"></label>
+<label><span>Detuning Δ <output id="dval"></output></span><input id="delta" type="range" min="0.8" max="2.4" step="0.05" value="1"></label>
+<div class="row actions"><label><input type="checkbox" id="stagger" checked>Different times for A, B, AB</label><button class="simple" id="node" aria-pressed="false">First zero of G</button></div>
+<p class="sample">Try reading at a zero. When no system is occupied, there is no tag fraction to measure.</p>
+</section>
+</div>
+<div class="grid">
+<section class="tablecard">
+<div><h2>Four preparations, one comparison</h2><div class="sm" id="constants"></div></div>
+<div role="table" aria-label="Model probabilities by preparation">
+<div class="cols head" role="row"><span role="columnheader">State</span><span role="columnheader">Time</span><span role="columnheader">Occupied</span><span role="columnheader">Occupied<br>&amp; changed</span><span id="lastCol" role="columnheader">Tag share</span></div>
+<div id="rows" role="rowgroup"></div>
+</div>
+<div class="note" id="status"></div>
+</section>
+<section class="answer">
+<h2>What can the reader infer?</h2>
+<div class="group" aria-label="Detector calibration" role="group">
+<button id="cal" aria-pressed="true">Calibrated</button><button id="blind" aria-pressed="false">Blind</button>
+</div>
+<div id="controls" hidden>
+<label><span>Offset <output id="offval"></output></span><input type="range" id="offset" min="0" max="0.2" value="0.08" step="0.01"></label>
+<label><span>Gain <output id="gainval"></output></span><input type="range" id="gain" min="0" max="0.8" value="0.72" step="0.01"></label>
+</div>
+<div class="score" aria-live="polite"><div class="cap" id="scoreName"></div><output id="score"></output><div id="calc"></div></div>
+<p id="explain"></p>
+</section>
+</div>
+<details>
+<summary>Why the oscillation cancels</summary>
+<p>Use units with ℏ = 1. A bare preparation s starts empty. The splitting satisfies Ω² = Δ² + 4g²ξ. The probability of occupation at time t is p = (4g²ξ / Ω²) sin²(Ωt / 2). The changed path contributes a fixed strength O inside the total strength ξ. Its joint probability is pO / ξ. Dividing by p leaves q = O / ξ whenever p is positive. Open circles mark zeros where this division fails.</p>
+<p>The calibrated comparison is (1/q<sub>G</sub> − 1/q<sub>A</sub>) / (1/q<sub>G</sub> − 1/q<sub>B</sub>). The blind reader sees only y = offset + gain × q. The four-setting ratio is (y<sub>G</sub> − y<sub>A</sub>)(y<sub>B</sub> − y<sub>AB</sub>) / [(y<sub>G</sub> − y<sub>B</sub>)(y<sub>A</sub> − y<sub>AB</sub>)]. Each difference cancels the offset. A common nonzero gain cancels in the ratio. The rectangular pattern of strengths makes this result the square of the calibrated one.</p>
+<p>The time offsets for A, B and AB are 0.38, 0.94 and 1.66 when different times are enabled. The comparison uses unrounded probabilities. To recognize a zero despite floating-point rounding, the display treats a sine amplitude below 10<sup>−13</sup> in magnitude as zero. Very small probabilities require many trials. A tag-dependent loss, a changing calibration or a mixture of strengths can spoil the result.</p>
+</details>
+<footer><span>Two-level model · exact population predictions · no experimental data</span><a href="../Label/README.md">Read the derivation ↗</a></footer>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const models={real:{xi:[1672,1648,1656,1632],O:528},complex:{xi:[2172,2064,2148,2040],O:1056}};
+const names=["G","A","B","AB"], shifts=[0,.38,.94,1.66];
+const pct=(v,d=2)=>v===null?"—":v>0&&100*v<.5*10**(-d)?"<0.01%":(100*v).toFixed(d)+"%";
+const fmt=x=>x.toFixed(3).replace(/0+$/,"").replace(/\.$/,"");
+const set=(id,t)=>$(id).textContent=t;
+let mode="real",blind=false,atZero=false;
+function sample(xi,O,g,d,t,off,gain){
+  const omega=Math.sqrt(d*d+4*g*g*xi), wave=Math.sin(omega*t/2);
+  const amp=4*g*g*xi/(omega*omega), empty=g===0||Math.abs(wave)<1e-13;
+  const p=empty?0:amp*wave*wave, joint=p*O/xi;
+  const q=empty?null:joint/p, y=empty?null:off+gain*q;
+  return {xi,omega,amp,t,p,joint,q,y};
+}
+function compare(rows,blind){
+  const vals=rows.map(r=>blind?r.y:r.q);
+  if(vals.slice(0,blind?4:3).includes(null))return null;
+  const [G,A,B,AB]=vals;
+  if(!blind)return G===B?null:(1/G-1/A)/(1/G-1/B);
+  const den=(G-B)*(A-AB);
+  return den===0?null:(G-A)*(B-AB)/den;
+}
+function read(){
+  const m=models[mode],g=+$("g").value,d=+$("delta").value,off=+$("offset").value,gain=+$("gain").value;
+  const omega=Math.sqrt(d*d+4*g*g*m.xi[0]),t=atZero?2*Math.PI/omega:+$("time").value;
+  const rows=m.xi.map((x,i)=>sample(x,m.O,g,d,t+($("stagger").checked?shifts[i]:0),off,gain));
+  return {m,g,d,t,off,gain,rows,result:compare(rows,blind)};
+}
+function draw(r,m){
+  const s=$("plot"),W=s.clientWidth,H=s.clientHeight,L=38,R=W-8,T=11,D=H-26;
+  const x=t=>L+(R-L)*t/8,y=p=>D-(D-T)*p;
+  const text=(a,b,t,anchor="middle")=>'<text x="'+a+'" y="'+b+'" text-anchor="'+anchor+'" fill="#bdd5d4" style="font:11px system-ui">'+t+'</text>';
+  function line(a,b,c,d,col,more=""){return '<path d="M'+a+' '+b+'L'+c+' '+d+'" stroke="'+col+'" '+more+'/>'}
+  let html="";
+  for(const val of [0,.25,.5,.75,1]){
+    html+=line(L,y(val),R,y(val),"#35555c")+text(L-6,y(val)+4,100*val+"%","end");
+  }
+  for(let i=0;i<=8;i+=2)html+=text(x(i),D+18,i===8?"8":i,i===8?"end":"middle");
+  const q=m.O/r.xi;
+  for(const [scale,color] of [[1,"#7ce6d3"],[q,"#ffc387"]]){
+    let path="M"+L+" "+D;
+    for(let i=1;i<=500;i++){
+      const t=i*8/500;path+="L"+x(t).toFixed(2)+" "+y(scale*r.amp*Math.sin(t*r.omega/2)**2).toFixed(2);
+    }
+    html+='<path d="'+path+"L"+R+" "+D+'Z" fill="'+color+'" opacity=".085"/>';
+    html+='<path d="'+path+'" stroke="'+color+'" fill="none" stroke-width="2.3"/>';
+  }
+  function dot(t,p,col,blank=false){return '<circle cx="'+x(t)+'" cy="'+y(p)+'" r="4" stroke-width="2" stroke="'+col+'" fill="'+(blank?"#102f36":col)+'"/>'}
+  if(r.amp>0){
+    html+=line(L,y(q),R,y(q),"#e0bcff",'stroke-dasharray="6 5" stroke-width="2"');
+    for(let u=0;u<=8;u+=2*Math.PI/r.omega)html+=dot(u,q,"#e0bcff",true);
+  }
+  html+=line(x(r.t),T,x(r.t),D,"#ecf7f5",'stroke-width="1.5"');
+  if(r.q!==null)html+=dot(r.t,r.p,"#7ce6d3")+dot(r.t,r.joint,"#ffc387")+dot(r.t,r.q,"#e0bcff");
+  else html+=dot(r.t,0,"#ffffff",true);
+  s.innerHTML=html;
+}
+function render(){
+  const {m,g,d,t,off,gain,rows,result}=read(),r=rows[0];
+  if(atZero)$("time").value=t;
+  for(const [id,v] of Object.entries({real:mode==="real",complex:mode==="complex",cal:!blind,blind,node:atZero}))$(id).setAttribute("aria-pressed",String(v));
+  $("controls").hidden=!blind;
+  set("tval",fmt(t));set("gval",g.toFixed(3));set("dval",d.toFixed(2));set("offval",off.toFixed(2));set("gainval",gain.toFixed(2));
+  set("frequency","Ω = "+r.omega.toFixed(3));set("raw",pct(r.p));set("joint",pct(r.joint));set("share",pct(r.q));
+  set("caption",g===0?"At zero coupling the system stays empty. No changed-tag fraction exists.":r.q===null?"A zero of occupation. The open circle shows the missing fraction at this instant.":"The two curves rise and fall together. Their ratio stays at "+m.O+" / "+r.xi+". Open circles mark the missing readings.");
+  set("constants","Total strength ξ by state · changed strength O = "+m.O);
+  set("lastCol",blind?"Reported y":"Tag share q");
+  const cell=(p,k)=>'<span role="cell">'+pct(p)+'<span class="track '+k+'"><i style="width:'+100*p+'%"></i></span></span>';
+  $("rows").innerHTML=rows.map((s,i)=>'<div class="cols record" role="row"><span class="name" role="rowheader">'+names[i]+'<small>ξ '+s.xi+'</small></span><span role="cell">'+fmt(s.t)+'</span>'+cell(s.p,"")+cell(s.joint,"changed")+'<span class="reading" role="cell">'+pct(blind?s.y:s.q,3)+'</span></div>').join("");
+  const missing=rows.filter(s=>s.q===null).length;
+  $("status").classList.toggle("warn",!!missing);
+  set("status",missing?missing+" of 4 rows have no occupied events. A blank is a missing fraction, never a zero vote.":blind?"Only the last column reaches the blind reader. The earlier columns show the model behind the detector.":"Divide the changed count by the occupied count within each row. Different times can give very different counts.");
+  set("scoreName",blind?"Four readings · cross ratio":"Three readings · strength ratio");
+  $("score").parentElement.classList.toggle("invalid",result===null);
+  set("score",result===null?"Undefined":fmt(result));
+  set("calc",result===null?(missing?"A required tag fraction is missing.":"Zero gain erases the differences."):(blind?"From G, A, B and AB · ":"From G, A and B · ")+(mode==="real"?(blind?"9 / 4":"3 / 2"):(blind?"81 / 4":"9 / 2")));
+  set("explain",blind?"Change the common offset or gain. The reader uses four reported values to cancel both, provided the gain is nonzero. The result is the square of the calibrated ratio.":"The reader knows the tag fractions. Compare the changes in their reciprocals from G to A and from G to B. AB is a spare setting here. Switch to blind mode to see why it helps.");
+  draw(r,m);
+}
+for(const id of ["real","complex"])$(id).onclick=()=>{mode=id;render()};
+for(const id of ["cal","blind"])$(id).onclick=()=>{blind=id==="blind";render()};
+for(const id of ["time","g","delta","offset","gain","stagger"])$(id).oninput=()=>{if(id==="time")atZero=false;render()};
+$("node").onclick=()=>{atZero=!atZero;if(!atZero)$("time").value=1.25;render()};
+$("plot").onclick=e=>{const b=$("plot").getBoundingClientRect();$("time").value=8*(e.clientX-b.left-38)/(b.width-46);atZero=false;render()};
+$("reset").onclick=()=>{mode="real";blind=atZero=false;for(const n of document.querySelectorAll("input")){n.value=n.defaultValue;n.checked=n.defaultChecked}render()};
+window.addEventListener("resize",render);
+render();
+</script>
+</body>
+</html>

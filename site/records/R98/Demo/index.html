@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>The record and the reader · R98</title>
+<style>
+:root{--ink:#102f36;--soft:#456065;--teal:#006c61;--mint:#78e4cf;--orange:#ffbf7e;--rust:#a2451c;--line:#cbdcd6;--paper:#f7f6f0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.44 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1180px;margin:auto;padding:0 26px 32px}
+nav,.row,.buttons,footer{display:flex;align-items:center;justify-content:space-between;gap:7px 12px;flex-wrap:wrap}
+nav{padding:15px 0;border-bottom:1px solid var(--line)}
+main>.row{display:grid;grid-template-columns:minmax(0,1fr) auto}
+nav span,.cap{font-size:.71rem;font-weight:730;letter-spacing:.11em;text-transform:uppercase}
+nav span:before{content:"";display:inline-block;width:9px;height:9px;margin-right:8px;border-radius:50%;background:#b94a19}
+a{font-size:.87rem;font-weight:670;color:var(--teal);text-underline-offset:3px}
+h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.1;letter-spacing:-.026em;margin:0}
+h1{font-size:clamp(2.42rem,5.6vw,4.2rem);letter-spacing:-.048em;margin:16px 0 8px;text-wrap:balance}
+h2{font-size:1.58rem}
+p,figcaption,footer{color:var(--soft);font-size:.9rem;margin:7px 0 0}
+strong{color:var(--ink)}
+.lead{font-size:1.04rem;max-width:930px;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;align-items:stretch;margin-bottom:16px}
+section,figure,details{min-width:0;border-radius:18px;background:white;border:1px solid var(--line);margin:0;padding:20px}
+button,input,label,summary,select{font:inherit;cursor:pointer}
+button,select{background:white;border:1px solid var(--line);border-radius:10px;font-size:.88rem;line-height:1.25;color:var(--ink);padding:8px 11px;font-weight:650;min-height:36px}
+button:hover,select:hover{border-color:var(--teal)}
+button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:white}
+:focus-visible{outline:3px solid #cf7325;outline-offset:3px}
+.buttons{gap:7px;margin:13px 0}
+.buttons button{flex:1}
+label{font-size:.91rem;font-weight:650}
+.step{display:inline-block;color:var(--teal);font-size:.81rem;font-family:system-ui,sans-serif;vertical-align:.24em;font-weight:750;letter-spacing:.04em;margin-right:8px}
+figure{display:flex;flex-direction:column;gap:13px;justify-content:space-between;background:var(--ink);border-color:var(--ink);color:white}
+figure .cap{color:#bfded9}
+.legend{display:flex;gap:12px;font-weight:700;font-size:.86rem}
+.a{color:var(--teal)}.b{color:var(--rust)}
+figure .a{color:var(--mint)}figure .b{color:var(--orange)}
+.legend span:before{content:"";display:inline-block;border-radius:50%;width:8px;height:8px;background:currentColor;margin-right:6px}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.title{font-size:1.23rem;font-family:Georgia,serif;line-height:1.22}
+.title small{display:block;font:normal .8rem system-ui,sans-serif;color:#bdd4d5;margin:3px 0 12px}
+.pair{display:grid;grid-template-columns:26px 1fr;gap:9px;margin:11px 0;align-items:center}
+.tag{display:inline-grid;place-items:center;border-radius:7px;font-weight:650;background:#2b5056;font-size:.88rem;width:26px;height:28px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) 50px;align-items:center;font-size:.77rem;text-align:right;gap:5px}
+.track{border-radius:4px;background:#29494e;display:block;overflow:hidden}
+.fill{height:7px;display:block;border-radius:4px;background:currentColor}
+figure label{display:block}
+figure label output{font-size:1.05rem;color:var(--orange);margin-left:3px}
+input[type=range]{display:block;width:100%;height:22px;margin:4px 0;accent-color:var(--orange)}
+figcaption{color:#c1d8d6;font-size:.83rem;margin:0}
+.single,.pairing,.inverse{display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.selectrow{border-top:1px solid var(--line);padding-top:12px}
+select{max-width:100%}
+.single .buttons{display:grid;grid-template-columns:repeat(6,1fr);margin:4px 0}
+.single button{padding:7px 4px}
+.reading{padding:12px 14px;background:#edf5f2;border-radius:12px}
+.reading output{font-family:Georgia,serif;font-size:clamp(1.85rem,2.75vw,2.35rem);letter-spacing:-.03em;line-height:1.18}
+.reading .row{align-items:baseline;gap:4px;margin-top:6px;justify-content:flex-start}
+.reading small{margin-right:3px;font-size:.83rem;font-weight:750}
+#mapping{font-size:.85rem;color:var(--soft)}
+.gate{margin:4px 0;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:6px;align-items:center;text-align:center}
+.gate div{background:#ecf4f2;padding:10px 4px;border-radius:12px;line-height:1.1}
+.gate b{font:normal 1.65rem Georgia,serif;letter-spacing:-.02em}
+.gate small{display:block;color:var(--soft);font-size:.77rem;margin-top:3px}
+.gate i{font:normal 1.12rem system-ui,sans-serif;color:var(--soft)}
+.gate div:nth-child(3){background:var(--ink);color:white}
+.gate div:nth-child(3) small{color:#c1d8d6}
+.cols{display:grid;grid-template-columns:.9fr 1fr 1fr 1fr .9fr;gap:6px;text-align:right;align-items:center;font-size:.92rem}
+.cols span:first-child{text-align:left}
+.head{font-size:.78rem;font-weight:660;color:var(--soft);line-height:1.18;padding:6px}
+.data{padding:9px 6px;border-top:1px solid var(--line)}
+.data .a,.data .b{font-weight:680}
+.data small{color:var(--soft);font-size:.73rem;letter-spacing:.05em}
+.best{background:#fdf2e8;border-radius:8px;border-color:transparent}
+.best+.data{border-color:transparent}
+.note{font-size:.86rem;border-radius:12px;background:#edf5f2;color:#254d4b;padding:10px 12px}
+.warning{background:#fff1e5;color:#853b18}
+.solution{padding:11px 0;border-top:1px solid var(--line)}
+.triplet{display:grid;grid-template-columns:.8fr repeat(3,1fr);gap:4px;text-align:right;font-size:.87rem;padding-top:7px}
+.triplet span:first-child{text-align:left;font-weight:650}
+.solution .cap{font-size:.69rem}
+#residual{font-size:.8rem}
+.mini{font-size:.8rem;color:var(--teal);padding:6px 10px;min-height:31px}
+details{padding:13px 19px}
+summary{font-size:.92rem;font-weight:680}
+details p{max-width:980px}
+footer{font-size:.81rem;margin-top:15px}
+@media(max-width:990px){.grid{grid-template-columns:1.18fr 1fr;gap:12px}main{padding:0 16px 26px}section,figure{padding:16px}.single .buttons{gap:4px}.charts{gap:14px}.cols,.triplet{font-size:.82rem}.head{font-size:.74rem}.pair{gap:6px}.gate b{font-size:1.36rem}}
+@media(max-width:815px){main{max-width:655px}.grid{grid-template-columns:1fr}h1{font-size:clamp(2.45rem,8vw,3.7rem)}.reading output{font-size:2.2rem}.cols,.triplet{font-size:.92rem}.head{font-size:.79rem}}
+@media(max-width:485px){main{padding:0 10px 20px}section,figure{padding:14px}nav span{font-size:.66rem}.lead{font-size:.95rem}.title{font-size:1.07rem}.title small{font-size:.73rem}.charts{gap:12px}.pair{gap:5px;grid-template-columns:20px 1fr}.tag{width:20px;height:24px;font-size:.8rem}.bar{grid-template-columns:minmax(0,1fr) 43px;font-size:.72rem;gap:3px}.cols,.triplet{font-size:.79rem}.head{font-size:.69rem}.single button{font-size:.82rem}.reading output{font-size:1.92rem}.gate{gap:4px}.gate small{font-size:.68rem}.gate b{font-size:1.26rem}h2{font-size:1.42rem}.step{font-size:.74rem}.gate div{padding:10px 1px}.cap{font-size:.67rem}}
+@media(max-width:359px){.cols,.triplet{font-size:.71rem;gap:3px}.head{font-size:.62rem}.title{font-size:.99rem}.reading output{font-size:1.6rem}.gate b{font-size:1.12rem}.charts{gap:8px}.bar{font-size:.68rem;grid-template-columns:minmax(0,1fr) 36px}.single button{font-size:.77rem;padding:6px 2px}section,figure{padding:11px}.gate i{font-size:.82rem}}
+@media(max-width:485px){.data small{display:none}}
+</style>
+<meta name="description" content="At 500 ns in Rudinger and colleagues’ data, the root mean square error across 72 probabilities is at least 6.361 percentage points for the qubit-only model under the stated sampling assumptions.">
+<!-- discovery:start -->
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/records/R98/Demo/">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/records/R98/Demo/">
+<meta property="og:title" content="The record and the reader · R98">
+<meta property="og:description" content="At 500 ns in Rudinger and colleagues’ data, the root mean square error across 72 probabilities is at least 6.361 percentage points for the qubit-only model under the stated sampling assumptions.">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The record and the reader · R98">
+<meta name="twitter:description" content="At 500 ns in Rudinger and colleagues’ data, the root mean square error across 72 probabilities is at least 6.361 percentage points for the qubit-only model under the stated sampling assumptions.">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta name="twitter:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/records/R98/Demo/",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/records/R98/Demo/",
+ "name": "The record and the reader · R98",
+ "description": "At 500 ns in Rudinger and colleagues’ data, the root mean square error across 72 probabilities is at least 6.361 percentage points for the qubit-only model under the stated sampling assumptions.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ },
+ "dateModified": "2026-12-24"
+}
+</script>
+<!-- discovery:end -->
+</head>
+<body><div style="font:500 14px/1.5 system-ui;padding:9px 4%;background:#123f38;color:white"><a style="color:white;text-decoration:underline" href="../../../records.html#R98">← R98 · All studies</a> &nbsp; / &nbsp; <a style="color:white;text-decoration:underline" href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/return-2026-12-24/R98/Demo/index.html">Source</a></div>
+<main>
+<nav><span>Bounded Observer · R98</span><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/return-2026-12-24/R98/README.md">Research map ↗</a></nav>
+<div class="row"><h1>The record and the reader</h1><button id="reset" class="mini">Reset</button></div>
+<p class="lead">Is a tag common, or is the detector especially good at seeing it? Two explanations agree on every way to relabel a single record. Let two independent records interact and the readings can separate.</p>
+<div class="grid">
+<figure>
+<div class="row"><span class="cap">Two possible explanations</span><div class="legend"><span class="a">Model A</span><span class="b">Model B</span></div></div>
+<div class="charts">
+<div><div class="title">Source frequency<small>Chance of each tag</small></div><div id="source"></div></div>
+<div><div class="title">Detector response<small>Chance of a click per tag</small></div><div id="detector"></div></div>
+</div>
+<label>Adjust model B · scale <output id="factor">1.30</output><input id="scale" type="range" min=".65" max="1.35" step=".01" value="1.30"></label>
+<figcaption id="caption">As B’s tag frequencies spread out, its detector responses move closer together. At scale 1 the models coincide.</figcaption>
+</figure>
+<section class="single">
+<div><h2><span class="step">01</span>Read one record</h2><p>Try any of the six ways to relabel tags 0, 1 and 2 before sending one tag to the detector.</p></div>
+<div class="buttons" id="orders" role="group" aria-label="Relabeling by output order"></div>
+<div id="mapping"></div>
+<div class="reading"><div class="cap">Chance of a click</div><div class="row"><small class="a">A</small><output class="a" id="singleA"></output><span> = </span><small class="b">B</small><output class="b" id="singleB"></output></div><p id="tie"></p></div>
+<div class="row selectrow"><label for="scenario">Test conditions</label><select id="scenario">
+<option value="fresh">Independent tags</option><option value="copy">Same tag twice</option>
+<option value="flat">Flat detector</option><option value="uniform">Uniform source</option></select></div>
+</section>
+</div>
+<div class="grid">
+<section class="pairing">
+<div><h2><span class="step">02</span>Let two records interact</h2>
+<p id="intro"></p></div>
+<div class="gate" aria-label="Keep x and add x to y modulo three, then shift y before reading it">
+<div><b>x, y</b><small id="launch">Two draws</small></div><i>→</i>
+<div><b>x, y + x</b><small>Wrap at 3</small></div><i>→</i>
+<div><b>y + x + j</b><small>Read one tag</small></div></div>
+<div role="table" aria-label="Click probabilities for each shift">
+<div class="cols head" role="row"><span role="columnheader">Shift j</span><span role="columnheader">Single<br>both</span><span role="columnheader" class="a">Pair A</span><span role="columnheader" class="b">Pair B</span><span role="columnheader">Gap<br>in points</span></div>
+<div id="rows" role="rowgroup"></div>
+</div>
+<div class="note" id="verdict" aria-live="polite"></div>
+</section>
+<section class="inverse">
+<div><h2><span class="step">03</span>Recover the hidden numbers</h2>
+<p>Use just the three single readings and three pair readings for each model. The solver assumes independent draws.</p></div>
+<div id="recovered"></div>
+<div id="residual"></div>
+<div class="note" id="meaning"></div>
+</section>
+</div>
+<details>
+<summary>How the six readings identify a source and a detector</summary>
+<p>With source probabilities p and detector click probabilities e, a single relabeling π gives the sum of pᵢ e<sub>π(i)</sub> over i. In model B the source becomes ⅓ + t(pᵢ − ⅓) and the detector becomes ½ + (eᵢ − ½)/t. Each vector has the same mean as before. Its deviations scale in opposite directions, so every single-record reading stays fixed.</p>
+<p>For a cyclic shift j, write bⱼ for the single reading. With independent records the reversible change (x, y) → (x, y + x) keeps x and adds modulo 3. Subtracting x restores y. Reading the second tag after an additional shift j gives cⱼ = p₀bⱼ + p₁b<sub>j+1</sub> + p₂b<sub>j+2</sub>, with indices wrapping at 3. Thus model B gives c′ⱼ = ½ + t(cⱼ − ½).</p>
+<p>Solve the three equations for p. Then solve bⱼ = p₀eⱼ + p₁e<sub>j+1</sub> + p₂e<sub>j+2</sub> for e. For three tags the first matrix is invertible when the b values differ, and the second when p is nonuniform. Exact equality of all b values leaves ambiguity. Near equality can amplify noise.</p>
+<p>This requires independent draws from the same distribution, reliable relabeling and addition before detection, and an unchanged detector. Each reading counts clicks per trial, including failures in the denominator. Other interactions, drift and hidden losses require their own tests. The examples are exact population predictions, with displayed values rounded.</p>
+</details>
+<footer><span>Classical three-tag model · synthetic probabilities · no experimental data</span><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/return-2026-12-24/R98/Shift/README.md">Read the derivation ↗</a></footer>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),set=(id,v)=>$(id).textContent=v;
+const orders=["012","120","201","021","102","210"];
+const pct=(x,d=2)=>(100*x).toFixed(d)+"%",seq=[0,1,2];
+function solve(M,v){
+  const t=M.map((row,i)=>row.concat(v[i]));
+  for(let i=0;i<3;i++){
+    let best=i;for(let j=i+1;j<3;j++)if(Math.abs(t[j][i])>Math.abs(t[best][i]))best=j;
+    [t[i],t[best]]=[t[best],t[i]];
+    const a=t[i][i];if(Math.abs(a)<1e-11)return null;
+    t[i]=t[i].map(x=>x/a);
+    for(let j=0;j<3;j++)if(i!==j)t[j]=t[j].map((x,k)=>x-t[j][i]*t[i][k]);
+  }
+  return t.map(r=>r[3]);
+}
+function recover(b,c){
+  const p=solve(seq.map(j=>seq.map(i=>b[(j+i)%3])),c);
+  if(!p)return null;
+  const e=solve(seq.map(j=>seq.map(i=>p[(i-j+3)%3])),b);
+  return {p,e,valid:e!==null&&p.concat(e).every(x=>x>=-1e-10&&x<=1+1e-10)};
+}
+function simulate(t,scenario){
+  const p=scenario==="uniform"?[1/3,1/3,1/3]:[.6,.3,.1],e=scenario==="flat"?[.5,.5,.5]:[.8,.2,.5];
+  function run(p,e){
+    const singles=orders.map(code=>p.reduce((a,x,i)=>a+x*e[+code[i]],0));
+    const b=singles.slice(0,3), c=seq.map(j=>p.reduce((a,x,i)=>a+x*(scenario==="copy"?e[(2*i+j)%3]:b[(i+j)%3]),0));
+    return {p,e,singles,b,c,fit:recover(b,c)};
+  }
+  const A=run(p,e),B=run(p.map(x=>1/3+t*(x-1/3)),e.map(x=>.5+(x-.5)/t));
+  const gaps=seq.map(i=>Math.abs(B.c[i]-A.c[i])),best=gaps.indexOf(Math.max(...gaps));
+  return {A,B,gaps,best};
+}
+let order=0;
+$("orders").innerHTML=orders.map(code=>'<button id="p'+code+'">'+code+'</button>').join("");
+function chart(key,a,b){
+  function bar(x,c){return '<div class="bar '+c+'"><span class="track"><i class="fill" style="width:'+100*x+'%"></i></span><span>'+pct(x,1)+'</span></div>'}
+  $(key).innerHTML=seq.map(i=>'<div class="pair"><span class="tag">'+i+'</span><div>'+bar(a[i],"a")+bar(b[i],"b")+'</div></div>').join("");
+}
+function render(){
+  const scenario=$("scenario").value,t=+$("scale").value,copy=scenario==="copy";
+  const {A,B,gaps,best}=simulate(t,scenario),signal=gaps[best]>1e-10;
+  chart("source",A.p,B.p);chart("detector",A.e,B.e);set("factor",t.toFixed(2));
+  set("caption",scenario==="flat"?"The detector clicks half the time on every input. Changing the source cannot affect its output.":scenario==="uniform"?"All three tags occur equally often. Relabeling them keeps their frequencies unchanged.":"As B’s tag frequencies spread out, its detector responses move closer together. At scale 1 the models coincide.");
+  orders.forEach((s,i)=>$("p"+s).setAttribute("aria-pressed",String(i===order)));
+  set("mapping","Tag routing   "+seq.map(i=>i+" → "+orders[order][i]).join("    ·    "));
+  set("singleA",pct(A.singles[order]));set("singleB",pct(B.singles[order]));
+  set("tie",t===1?"The two models now coincide. Move the scale to separate them.":"A and B agree for each of the six routings, even as the hidden numbers change.");
+  set("intro",copy?"Reuse the first tag as the second. Doubling a tag modulo 3 only swaps tags 1 and 2.":"Draw x and y independently. Keep x and add it to y, wrapping 3 back to 0. Shift the new tag by j before reading it.");
+  set("launch",copy?"Same draw":"Two draws");
+  $("rows").innerHTML=seq.map(i=>'<div class="cols data '+(signal&&best===i?"best":"")+'" role="row"><span role="rowheader">+ '+i+'<small> · '+orders[i]+'</small></span><span role="cell">'+pct(A.b[i])+'</span><span role="cell" class="a">'+pct(A.c[i])+'</span><span role="cell" class="b">'+pct(B.c[i])+'</span><span role="cell">'+(100*gaps[i]).toFixed(3)+'</span></div>').join("");
+  $("verdict").classList.toggle("warning",copy);
+  set("verdict",copy?"No separation. Using the same tag twice gives another single-record permutation in this experiment.":signal?"Shift +"+best+" gives the clearest contrast. The two predictions differ by "+(100*gaps[best]).toFixed(3)+" percentage points.":t===1?"At scale 1, even the pair readings coincide.":"All pair readings coincide. The three baseline readings contain no contrast.");
+  const triplet=(title,vals,cls)=>'<div class="triplet '+cls+'"><span>'+title+'</span>'+vals.map(x=>'<span>'+pct(x)+'</span>').join("")+'</div>';
+  const block=(title,id)=>'<div class="solution"><div class="cap">'+title+' · tags 0, 1, 2</div>'+triplet("A",A.fit[id],"a")+triplet("B",B.fit[id],"b")+'</div>';
+  const defined=A.fit&&B.fit;
+  $("recovered").innerHTML=defined?block("Inferred source","p")+(copy?"":block("Inferred detector","e")):'<div class="solution"><h2>Underdetermined</h2><p>The three equations all say the same thing. There is no unique solution.</p></div>';
+  $("meaning").classList.toggle("warning",copy||!defined);
+  set("residual",copy?"The inferred chance of tag 1 is negative.":!defined?"All three baseline readings equal 50%.":"Both solutions reproduce all six inputs to rounding precision.");
+  set("meaning",copy?"The inferred source is impossible. The reader assumed a fresh second draw. Reusing the first broke that assumption.":!defined?"Try independent tags with a nonuniform source and a detector that responds differently to each tag.":"Compare these values with the bars above. The solver used the readings alone, without the scale or the hidden settings.");
+}
+orders.forEach((code,i)=>$("p"+code).onclick=()=>{order=i;render()});
+$("scale").oninput=render;$("scenario").onchange=render;
+$("reset").onclick=()=>{order=0;$("scale").value="1.30";$("scenario").value="fresh";render()};
+render();
+</script>
+</body>
+</html>

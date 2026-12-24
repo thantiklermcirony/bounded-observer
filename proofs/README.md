@@ -1,10 +1,10 @@
 # Lean proof directory
 
-**822 source files · 8,437 public theorems and lemmas · 19 private helpers**
+**954 source files · 9,568 public theorems and lemmas · 19 private helpers**
 
-Find a precise statement, see which programme claims cite it, and identify the workflow that checks it. Every declaration link opens its first line. Read the premises in the source before using the result.
+Find a precise statement, see which programme claims cite it, and identify its workflow or local checks. Every declaration link opens its first line. Read the premises in the source before using the result.
 
-[R41–R77 · Measurement from inside](../papers/measure-2026-12-24/README.md) · [1,947 new statements](measure.md) · [R37–R40 · Shared motion](../papers/motion-2026-12-23/README.md) · [89 statements](motion.md) · [R23–R36 · What must a reader give back?](../papers/renewal-2026-12-23/README.md) · [Proof directory](renewal.md) · [R16–R22 · Memory, clocks and contact](../papers/memory-2026-12-23/README.md) · [22 December supplement · Lean sources](../papers/records-2026-12-22/PROOFS.md) · [Search the supplement](https://thantiklermcirony.github.io/bounded-observer/records.html#find) · [Verification receipts](receipts.md) · [Claims and their theorems](claims.md) · [Machine-readable directory](index.json) · [Separate guide to 951 boundary and memory declarations](../papers/inside-2026-12-20/PROOFS.md) · [Supplementary model statements](../papers/records-2026-12-20/PROOFS.md) · [Link echo model](echo/README.md) · [IDA models](ida/README.md) · [Corrections](../papers/from-inside-2026-12-17/CORRECTIONS.md)
+[R78–R101 · Recovering a record](../papers/return-2026-12-24/README.md) · [1,131 new statements](return.md) · [R41–R77 · Measurement from inside](../papers/measure-2026-12-24/README.md) · [1,947 new statements](measure.md) · [R37–R40 · Shared motion](../papers/motion-2026-12-23/README.md) · [89 statements](motion.md) · [R23–R36 · What must a reader give back?](../papers/renewal-2026-12-23/README.md) · [Proof directory](renewal.md) · [R16–R22 · Memory, clocks and contact](../papers/memory-2026-12-23/README.md) · [22 December supplement · Lean sources](../papers/records-2026-12-22/PROOFS.md) · [Search the supplement](https://thantiklermcirony.github.io/bounded-observer/records.html#find) · [Verification receipts](receipts.md) · [Claims and their theorems](claims.md) · [Machine-readable directory](index.json) · [Separate guide to 951 boundary and memory declarations](../papers/inside-2026-12-20/PROOFS.md) · [Supplementary model statements](../papers/records-2026-12-20/PROOFS.md) · [Link echo model](echo/README.md) · [IDA models](ida/README.md) · [Corrections](../papers/from-inside-2026-12-17/CORRECTIONS.md)
 
 ## Choose a question
 
@@ -21,6 +21,9 @@ Find a precise statement, see which programme claims cite it, and identify the w
 | Which extra premise lets us count links? | [`counting_links`](../papers/from-inside-2026-12-17/formal/FromInside/FromTheLaw.lean#L954) |
 | When does a detected signal fix the gain in the boundary model? | [`uniqueGain`](../papers/measure-2026-12-24/R77/Inverse/Inverse.lean#L43) |
 | When do the two controls distinguish probe strength from gain? | [`identified`](../papers/measure-2026-12-24/R77/Port/Port.lean#L121) |
+| Which calibration assumptions put the recovery error above 0.002? | [`safeError`](../papers/return-2026-12-24/After-R78/Guess.lean#L71) |
+| When does a device answering a yes-or-no question need at least 2ⁿ memory states? | [`sharpLower`](../papers/return-2026-12-24/R87/Questions/Questions.lean#L46) |
+| In the three-meter game, what advantage does delaying the measurement guarantee? | [`advantage`](../papers/return-2026-12-24/R100/Delay/Delay.lean#L83) |
 | In the proposed model, how do record swaps change the overlap? | [`product_law`](../proofs/echo/LinkEcho.lean#L83) |
 | When can an extra observation improve a decision? | [`grouped_gain_pos_iff`](../proofs/ida/IDAGain.lean#L84) |
 | What does the two-rate model predict about the effect of an action? | [`elimination`](../proofs/ida/ReturnModel.lean#L61) |
@@ -53,8 +56,9 @@ Find a precise statement, see which programme claims cite it, and identify the w
 | [Clock and boundary tests](control.md) | 38 | 541 | 0 | [Local audit](../papers/clock-control-2026-12-20/Proof-audit.txt) |
 | [The Cost of a Boundary](boundary.md) | 2 | 31 | 0 | [Local audit](../papers/inside-2026-12-20/18-boundary/Proof-audit.txt) |
 | [What can a clock measure from inside?](measure.md) | 169 | 1947 | 0 | [Reports and reproduction](../papers/measure-2026-12-24/CHECKS.md) |
+| [Can a record select a law of motion?](return.md) | 132 | 1131 | 0 | [Reports and reproduction](../papers/return-2026-12-24/CHECKS.md) |
 
-The [programme ledger](../docs/claims.md) has 406 claims. Of these, 51 refer explicitly to 163 distinct declarations. [The crosswalk](claims.md) retains the difference between full and partial coverage. Uncited lemmas can still support a cited result. Link echo and IDA have separate checks outside the ledger.
+The [programme ledger](../docs/claims.md) has 415 claims. Of these, 51 refer explicitly to 163 distinct declarations. [The crosswalk](claims.md) retains the difference between full and partial coverage. Uncited lemmas can still support a cited result. Link echo and IDA have separate checks outside the ledger.
 
 ## Find a name or topic
 

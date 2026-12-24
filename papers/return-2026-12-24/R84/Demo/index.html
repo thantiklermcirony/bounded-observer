@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One gap, two readings · Bounded Observer R84</title>
+<style>
+*{box-sizing:border-box}body{font:17px/1.5 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;margin:0;background:#f7f6ef;color:#142e38}
+main{max-width:1010px;margin:auto;padding:clamp(16px,4vw,50px)}header,small{font:650 12px/1.55 system-ui;letter-spacing:.1em;text-transform:uppercase}
+header{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border-block:3px solid #1c4554;padding:14px 0;color:#305569}
+h1{font:normal clamp(34px,5.5vw,63px)/1.05 Georgia,serif;max-width:800px;margin:30px 0 15px}
+h2{font:normal 28px Georgia;margin:0 0 16px}p{max-width:820px;margin:12px 0 24px}a{color:#125963}label{display:block}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:28px}section{padding:25px 0;border-top:1px solid #b2bfba}
+.box{border-radius:5px;background:#fff;padding:20px;border-top:5px solid #146962}.dark{background:#153945;color:#f8f7f0;border-top-color:#ebb379}.bar{height:17px;background:#dbe4e0;border-radius:2px}.bar i{display:block;background:#138179;height:100%}
+.dark .bar{background:#315663}.dark i{background:#68ceba}.dark .second i,.second i{background:#e28a47}
+figcaption,.quiet{font-size:15px;color:#4c6068}.dark .quiet{color:#c6dbdc}
+strong{font-size:21px;font-variant-numeric:tabular-nums}output{font-weight:640;font-variant-numeric:tabular-nums}figure{margin:0 0 18px}
+.row{display:flex;justify-content:space-between;margin:15px 0 5px}
+.metric{font-size:34px;font-weight:520;display:block;letter-spacing:-1px;margin:4px 0 9px}
+input[type=range]{width:100%;accent-color:#176967}select,input[type=number]{padding:8px;background:white;border:1px solid #93aaa5;border-radius:4px;font:inherit;max-width:100%}
+input[type=number]{width:115px}table{border-collapse:collapse;text-align:left}td,th{padding:5px 6px 5px 0}details{border-block:1px solid #b2bfba;padding:20px 0}summary{cursor:pointer;font-weight:650}footer{padding-top:23px;font-size:15px}
+@media(max-width:700px){.cols{grid-template-columns:1fr;gap:16px}input[type=number]{width:95px}.box{padding:15px}.metric{font-size:29px}}
+</style></head><body><main>
+<header><span>Bounded Observer &nbsp; / &nbsp; R84</span><span>Model predictions · No experimental data</span></header>
+<h1>One gap, two readings</h1>
+<p>Can a prescribed drive mimic a moving system that responds to its own spins? Probe A compares levels 18 and 24. Probe R compares 12 and 18. Both gaps are six. The two models disagree about what that equality means.</p>
+<section class="cols">
+<div class="box">
+<h2>A common drive</h2>
+<figure><div class="row">A rate <output id="a0"></output></div><div class="bar"><i id="ab0"></i></div>
+<div class="row">Twice the R rate <output id="r0"></output></div><div class="bar second"><i id="rb0"></i></div></figure>
+<small>Difference &nbsp; 2R − A</small><strong class="metric">0.00 points</strong>
+<label>Common relative phase &nbsp; <output id="angle"></output><input type="range" id="phase" min="0" max="360" value="117"></label>
+<p class="quiet">Move the phase to match either bar on the right. The two on this side move together. Randomizing the phase in the same way for both tests preserves equality.</p></div>
+<div class="box dark">
+<h2>Responsive motion</h2>
+<figure><div class="row">A rate <output id="a1"></output></div><div class="bar"><i id="ab1"></i></div>
+<div class="row">Twice the R rate <output id="r1"></output></div><div class="bar second"><i id="rb1"></i></div></figure>
+<small>Difference in the scattering limit</small><strong class="metric" id="gap"></strong>
+<p class="quiet">Here the phase depends on the square root of each level plus a quarter. The two gaps produce different phases. The R bar shows twice the actual yes rate to match the comparison formula.</p>
+</div></section>
+<section><h2>How long does the record last?</h2>
+<div class="cols"><div>
+<label>Launch at time −T &nbsp; <select id="T"><option>128</option><option>256</option><option>512</option><option selected>1024</option><option>2048</option><option>4096</option></select></label>
+<p><label>Inspect once at &nbsp; <select id="read"><option value="1">T</option><option value="2">2T</option><option value="4">4T</option><option value="Infinity">Late limit</option></select></label></p>
+<div class="quiet">A larger T requires more initial separation. Time is in model units. The packet has infinite support on a half-line. Waiting forever leaves residual error at any fixed launch.</div>
+</div>
+<div aria-live="polite"><small>Missed triplet copies per million</small><output class="metric" id="miss"></output>
+<small>Predicted difference allowed by the finite launch</small><output class="metric" id="band"></output>
+<div class="quiet">Analytic bounds rounded for display. Only the outgoing-motion model is used here. Each read uses a fresh preparation.</div></div></section>
+<section><h2>Can a second pair affect the first?</h2>
+<p>In a separate six-spin experiment, change the second pair while inspecting only the first. The two product preparations differ by one spin. These are flip rates on the first pair in the scattering limit.</p>
+<div class="cols"><div>
+<figure><div class="row">Second pair ↑↑ <output id="high"></output></div><div class="bar"><i id="bh"></i></div>
+<div class="row">Second pair ↑↓ <output id="low"></output></div><div class="bar second"><i id="bl"></i></div></figure>
+</div><div><small>Change with shared motion</small><output id="localGap" class="metric"></output>
+<div class="quiet">Independent devices predict zero change. Here there is an actual shared mechanical degree of freedom. <a href="../Cluster/README.md">Read the six-spin test</a>.</div></div></div></section>
+<details><summary>Enter independent probe counts</summary>
+<p>Use the two direct preparations in the <a href="../Probe/README.md">protocol</a>. In group A count down-up on 34. In group R count equal signs on 13. Entries remain local.</p>
+<table><thead><tr><th>Group</th><th>Yes</th><th>Trials</th></tr></thead><tbody>
+<tr><th>A</th><td><input aria-label="A yes" type="number" id="a" min="0"></td><td><input aria-label="A trials" type="number" id="n" min="1"></td></tr>
+<tr><th>R</th><td><input aria-label="R yes" type="number" id="r" min="0"></td><td><input aria-label="R trials" type="number" id="m" min="1"></td></tr>
+</tbody></table>
+<p><label>Absolute bias bound per rate (0 to 1) <input type="number" step="any" id="bias" min="0" max="1" value="0"></label></p>
+<p id="observed" aria-live="polite">No counts entered.</p><div class="quiet">The two-sided 95% interval uses a bounded-sum inequality and adds the bias allowance. It assumes independent shots with sample sizes fixed in advance. A mismatch can also arise from calibration drift or a different spin interaction.</div>
+</details>
+<footer><a href="../README.md">Research guide</a> · <a href="../Probe/README.md">Measurement plan</a> · <a href="../Escape/README.md">Packet derivation</a> · <a href="../Read/README.md">Separate copying test</a></footer>
+</main>
+<script src="model.js"></script>
+<script>
+const id=s=>document.getElementById(s);
+function bar(k,i,p){id(k+i).value=(100*p).toFixed(2)+"%";id(k+"b"+i).style.width=(100*p)+"%"}
+function render(){
+ const a=+id("phase").value;
+ id("angle").value=a+"°";
+ const p=drive(a*Math.PI/1080);
+ bar("a",0,p);bar("r",0,p);
+ const v=solve(+id("T").value,+id("read").value);
+ bar("a",1,v.a);bar("r",1,v.r);
+ id("high").value=(v.a*100).toFixed(2)+"%";id("low").value=((v.r+v.a)*50).toFixed(2)+"%";
+ id("bh").style.width=v.a*100+"%";id("bl").style.width=(v.r+v.a)*50+"%";
+ id("localGap").value=(v.gap*50).toFixed(2)+" points";
+ id("gap").textContent=(v.gap*100).toFixed(2)+" points";
+ id("miss").value=v.miss.map(x=>(x*1e6).toFixed(4)).join(" – ");
+ id("band").value=[v.gap-v.margin,v.gap+v.margin].map(x=>(x*100).toFixed(2)).join(" – ")+" points";
+}
+for(const k of ["phase","read","T"])id(k).oninput=render;
+render();
+function update(){
+ try{
+ const v=assess(...["a","n","r","m","bias"].map(k=>id(k).valueAsNumber));
+ id("observed").textContent="Difference "+(v.x*100).toFixed(2)+" points. 95% interval from "+(v.low*100).toFixed(2)+" to "+(v.high*100).toFixed(2)+" points.";
+ }catch(e){id("observed").textContent=e.message}
+}
+for(const k of ["a","n","r","m","bias"])id(k).oninput=update;
+</script></body></html>

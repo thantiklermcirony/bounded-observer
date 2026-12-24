@@ -28,8 +28,18 @@ MEASURE_GROUPS=(
     (41,46,'Which histories can a record distinguish?'),
 )
 
-def measure_files(study):
-    directory=MEASURE_ROOT/study['folder']
+RETURN='papers/return-2026-12-24/'
+RETURNS=json.loads((d.ROOT/RETURN/'order.json').read_text(encoding='utf8'))
+RETURN_GROUPS=(
+    (97,101,'Can a record select a law of motion?'),
+    (93,96,'What clocks leave in matter and light'),
+    (89,92,'Detecting the loss of a record'),
+    (84,88,'How a clock changes a measurement'),
+    (78,83,'What a reader can keep'),
+)
+
+def measure_files(study,root):
+    directory=root/study['folder']
     return sorted((p for p in directory.rglob('*') if p.is_file()
                    and not any(part.startswith('.') or part=='__pycache__' for part in p.relative_to(directory).parts)),
                   key=lambda p:p.relative_to(directory).as_posix())
@@ -49,14 +59,15 @@ def measure_names(file):
             names.append([line_no,'.'.join([s for s in stack if s]+[declaration[1]])])
     return names
 
-def measure_listing(items):
+def measure_listing(items,release,studies,groups,prefix):
     """Scan the dated inputs, never the generated browser copies."""
+    root=d.ROOT/release
     blocks=[]
     shortcuts=[]
     text_index={}
-    by_code={s['code']:s for s in MEASURES}
-    for lo,hi,heading in MEASURE_GROUPS:
-        tag=f'measure-{lo}'
+    by_code={s['code']:s for s in studies}
+    for lo,hi,heading in groups:
+        tag=f'{prefix}-{lo}'
         label=f'R{lo}–R{hi}'
         shortcuts.append(f'<a href="#{tag}"><b>{label}</b> {esc(heading)}</a>')
         blocks.append(f'<h3 id="{tag}"><span>{label}</span> {esc(heading)}</h3>')
@@ -64,11 +75,11 @@ def measure_listing(items):
             code=f'R{number}'
             study=by_code[code]
             folder=study['folder']
-            url=d.PAGE_OF+MEASURE+folder+'/'
-            files=measure_files(study)
+            url=d.PAGE_OF+release+folder+'/'
+            files=measure_files(study,root)
             targets=[]
             for file in files:
-                part=file.relative_to(MEASURE_ROOT).as_posix()
+                part=file.relative_to(root).as_posix()
                 ext=file.suffix
                 kind={'.lean':'Lean','.md':'Writing','.html':'Interactive','.pdf':'PDF',
                       '.py':'Code','.js':'Code','.qasm':'Code'}.get(ext,'Evidence and files')
@@ -87,29 +98,33 @@ def measure_listing(items):
                     names=measure_names(file)
                 elif ext=='.html':
                     title=re.search(r'<title>(.*?)</title>',file.read_text(encoding='utf8'),re.S|re.I)[1].strip()
-                    demo_label='Try it' if file.parent.name in (folder,'Demo') else file.parent.name
+                    section=file.relative_to(root/folder).parts[0]
+                    demo_label='Try it' if section in ('index.html','Demo','Explore') else section
+                    if file.name=='backwards.html':
+                        demo_label='Read backwards'
                     targets.append(('records/'+part,demo_label))
                 elif ext=='.pdf':
                     targets.append(('records/'+part,'PDF'))
                 items.append([part,kind,title,names])
             for name in ('Checks.md','verify.py'):
-                if (MEASURE_ROOT/folder/name).is_file():
+                if (root/folder/name).is_file():
                     targets.append((url+name,'Checks' if name.endswith('.md') else 'Verifier'))
                     break
-            targets.append((d.FOLDER_OF+MEASURE+folder,'Files'))
+            targets.append((d.FOLDER_OF+release+folder,'Files'))
             links=''.join(f'<a href="{esc(u)}">{esc(t)}</a>' for u,t in targets)
             blocks.append(f'<div class="line22" id="{code}"><strong>{code}</strong><div><a href="{url}README.md">{esc(study["title"])}</a><p class="quiet22">{esc(study["summary"])}</p></div><span>{links}</span></div>')
     return ('<div class="jump24">'+''.join(shortcuts)+'</div>\n'+'\n'.join(blocks),text_index)
 
-def measure_copies():
+def measure_copies(release,studies):
     """Keep browser resources relative to each demonstration. Point research links to GitHub."""
+    root=d.ROOT/release
     assets=set()
-    for study in MEASURES:
+    for study in studies:
         code=study['code']
-        for file in measure_files(study):
+        for file in measure_files(study,root):
             if file.suffix!='.html':
                 continue
-            part=file.relative_to(MEASURE_ROOT).as_posix()
+            part=file.relative_to(root).as_posix()
             name='records/'+part
             directory=posixpath.dirname(part)
             def rewrite(m):
@@ -117,23 +132,34 @@ def measure_copies():
                 if not url or url.startswith(('#','/')) or re.match(r'^\w+:',url):
                     return m[0]
                 path=posixpath.normpath(posixpath.join(directory,url))
-                if path.split('#')[0].endswith(('.html','.pdf')):
+                resource=path.split('#')[0].split('?')[0]
+                if resource.endswith('.css'):
+                    assets.add(resource)
                     return m[0]
-                return m[1]+d.PAGE_OF+MEASURE+path+m[3]
+                if resource.endswith(('.html','.pdf')):
+                    return m[0]
+                return m[1]+d.PAGE_OF+release+path+m[3]
             html=re.sub(r"""(href=["'])([^'"]*)(["'])""",rewrite,file.read_text(encoding='utf8'),flags=re.I)
             for src in re.findall(r"""<script\b[^>]*\bsrc=["']([^'"]+\.js)["']""",html,re.I):
                 assets.add(posixpath.normpath(posixpath.join(directory,src)))
+            # Some studies use the HTML convention of omitting head and body tags.
+            # Give the site metadata and the return link an explicit home.
+            if '</head>' not in html.lower():
+                html=re.sub(r'(<html\b[^>]*>)',r'\1<head>',html,count=1,flags=re.I)
+                html=re.sub(r'(?=<(?:header|main|body)\b)','</head>',html,count=1,flags=re.I)
+            if not re.search(r'<body\b',html,re.I):
+                html=html.replace('</head>','</head><body>',1).replace('</html>','</body></html>',1)
             if not re.search(r"""<meta\b[^>]*name=["']description["']""",html,re.I):
                 desc='<meta name="description" content="'+esc(study['summary'])+'">'
                 html=html.replace('</head>',desc+'</head>',1)
             back=posixpath.relpath('records.html',posixpath.dirname(name))+'#'+code
             nav=('<div style="font:500 14px/1.5 system-ui;padding:9px 4%;background:#123f38;color:white">'
                  f'<a style="color:white;text-decoration:underline" href="{back}">← {code} · All studies</a>'
-                 f' &nbsp; / &nbsp; <a style="color:white;text-decoration:underline" href="{d.PAGE_OF+MEASURE+part}">Source</a></div>')
+                 f' &nbsp; / &nbsp; <a style="color:white;text-decoration:underline" href="{d.PAGE_OF+release+part}">Source</a></div>')
             html=re.sub(r'(<body\b[^>]*>)',lambda m:m[0]+nav,html,count=1,flags=re.I)
             yield name,d.put(html,name).rstrip()+'\n'
     for path in sorted(assets):
-        yield 'records/'+path,(MEASURE_ROOT/path).read_text(encoding='utf8')
+        yield 'records/'+path,(root/path).read_text(encoding='utf8')
 
 def new_studies(studies=STUDIES,root=NEW):
     rows=[]
@@ -155,7 +181,9 @@ def load():
 
 def portal(shell):
     data=load()
-    measure_rows,measure_text=measure_listing(data["items"])
+    return_rows,return_text=measure_listing(data["items"],RETURN,RETURNS,RETURN_GROUPS,'return')
+    measure_rows,measure_text=measure_listing(data["items"],MEASURE,MEASURES,MEASURE_GROUPS,'measure')
+    measure_text.update(return_text)
     for prefix,folder in [('Witness','witness-2026-12-22'),('Window','window-2026-12-22')]+[(n,'memory-2026-12-23/'+n) for n in ('Inside-Protocol','Inside-Pace','Inside-Store','Memory-Timers','Inside-Delay','Inside-Phase','Inside-Absorption')]+[(s['folder'],'renewal-2026-12-23/'+s['folder']) for s in STUDIES]+[(s['folder'],'motion-2026-12-23/'+s['folder']) for s in MOTIONS]:
         fresh=d.ROOT/'papers'/folder
         for file in sorted(fresh.iterdir(),key=lambda p:p.name):
@@ -199,23 +227,43 @@ def portal(shell):
 #collection .find22+div a{display:block;padding:.45rem 0}
 #collection .quiet22{color:#42695f;font-size:.95rem;line-height:1.6}
 #collection section{scroll-margin-top:2rem}
-#collection #measure h3{margin:2.4rem 0 .8rem}
-#collection #measure h3 span{display:block;font:600 .88rem/1.65 monospace;color:#176753;letter-spacing:.02em}
+#collection .dated24 h3{margin:2.4rem 0 .8rem}
+#collection .dated24 h3 span{display:block;font:600 .88rem/1.65 monospace;color:#176753;letter-spacing:.02em}
 #collection .jump24{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1rem 1.5rem;margin:1.6rem 0}
 #collection .jump24 a{display:block;line-height:1.5;color:#143f38;font-size:1rem}
 #collection .jump24 b{display:block;font:600 .85rem/1.6 monospace;color:#176753}
-#collection #measure .line22 span{justify-content:flex-end;max-width:15rem}
-#collection #measure .line22 div>a{font-size:1.08rem;font-weight:600}
-#collection #measure .line22 p{margin:.3rem 0 0}
+#collection .dated24 .line22 span{justify-content:flex-end;max-width:15rem}
+#collection .dated24 .line22 div>a{font-size:1.08rem;font-weight:600}
+#collection .dated24 .line22 p{margin:.3rem 0 0}
 #collection .line22:target{background:#e6f2e9;box-shadow:0 0 0 .44rem #e6f2e9}
-@media(max-width:735px){#collection #measure .line22 span{max-width:none;justify-content:flex-start}}
+@media(max-width:735px){#collection .dated24 .line22 span{max-width:none;justify-content:flex-start}}
 @media(max-width:735px){#collection .featured22,#collection .find22{grid-template-columns:1fr;gap:.8rem}#collection .line22{grid-template-columns:2.8rem 1fr;gap:.4rem}#collection .line22 span{grid-column:2}}
 </style>
 <div id="collection"><div class="opener"><p class="over">Daniel John Murray &nbsp; / &nbsp; Research in progress &nbsp; / &nbsp; 24 December 2026</p>
 <h1>What can a record reveal?</h1>
 <p class="lead22">A clock has to be made of something. So does the memory that counts its turns. Can the same mathematical law describe what is measured, the device that measures it and the information that survives?</p></div>
-<div class="rail22"><a href="#measure">R41–R77 · The observer inside the experiment</a><a href="#motion">R37–R40 · Shared motion</a><a href="#renewal">R23–R36 · What must a reader give back?</a><a href="#hand">R21–R22 · Can we trust the clock?</a><a href="#contact">R19–R20 · What survives mixing?</a><a href="#memory">R16–R18 · The memory test</a><a href="#R">R01–R13</a><a href="#witness">R14 · One bit</a><a href="#window">R15 · One third</a><a href="#C">52 chapters</a><a href="#S">Companions</a><a href="#find">Search proofs and files</a><a href="papers.html">Earlier editions</a></div>
-<section id="measure">
+<div class="rail22"><a href="#return">R78–R101 · What the record keeps</a><a href="#measure">R41–R77 · The observer inside the experiment</a><a href="#motion">R37–R40 · Shared motion</a><a href="#renewal">R23–R36 · What must a reader give back?</a><a href="#hand">R21–R22 · Can we trust the clock?</a><a href="#contact">R19–R20 · What survives mixing?</a><a href="#memory">R16–R18 · The memory test</a><a href="#R">R01–R13</a><a href="#witness">R14 · One bit</a><a href="#window">R15 · One third</a><a href="#C">52 chapters</a><a href="#S">Companions</a><a href="#find">Search proofs and files</a><a href="papers.html">Earlier editions</a></div>
+<section id="return" class="dated24">
+<div class="featured22"><div>
+<p><strong>R101 · A test with one bit</strong></p>
+<h2>Can a record select a law of motion?</h2>
+<p>Send one bit along two routes. Recombine the waves and record which output fired. Knowing the controls, can a reader use the output label and remaining signal to recover the bit perfectly after every prior journey?</p>
+<p>Assume a homogeneous, continuous-time unitary wave with at least two active directions, finite propagation and irreducible internal dynamics. Perfect recovery in every comparison forces a Dirac law up to a common drift. Change to discrete ticks and the conclusion can fail.</p>
+<div class="rail22"><a href="records/R101/Explore/index.html">Explore R101</a><a href="@RETURN@R101/Cone/README.md">Read the assumptions and proof</a></div></div>
+<div class="bars22"><b>Another test with archived data</b><p>40 parity contacts per layout<br>13 Sycamore layouts<br><strong>520 of 520 contacts recovered</strong></p>
+<small>The researchers hid the column names and shuffled the columns. The algorithm knew the circuit family. This tests reconstruction separately from the wave calculation.</small>
+<div class="rail22"><a href="@RETURN@R101/Map/README.md">See the method and timing errors</a></div></div></div>
+<section id="find"><h2>Find a proof or a paper</h2><p class="quiet22">Search by question, file, definition or theorem name. For R41–R101 you can also search the words in the papers. The checks for each study specify what has been verified. For all indexed libraries use the <a href="proofs.html">combined Lean directory</a>.</p>
+<div class="find22"><input type="search" id="lookup22" aria-label="Search research files" placeholder="Try Dirac, R101, Boundary.readGain or clock"><select id="kind22" aria-label="Source type"><option value="">All files</option>'''
+    for typ in ['Writing','Lean','Interactive','PDF','Code','Evidence and files']:
+        body+=f'<option value="{typ}">{typ} ({sum(x[1]==typ for x in data["items"])})</option>'
+    body+='</select></div><div id="matches22" aria-live="polite"></div></section>'
+    body+='''<h2>What can survive a measurement?</h2>
+<p class="lead22">R78–R101 · Follow a bit from a working reader to an interference experiment. Compare <a href="@RETURN@R101/Engine/README.md">three cosmological models with a seven-step quantum reader</a>. At a common density fraction, the calculated chances of finding the reader at its final step are 100%, 10.54% and 0.21%. The separate Sycamore study uses archived measurements.</p>
+<div class="rail22"><a href="@RETURN@README.md">Reading guide</a><a href="@RETURNPROOF@">Lean proof index</a><a href="@RETURN@CHECKS.md">Checks and limits</a><a href="@RETURN@R101/README.md">R101 research map</a><a href="@RETURN@After-R78/README.md">A second observer</a><a href="@RETURN@Pressure.md">Measurement pressure</a></div>
+@RETURNROWS@
+</section>
+<section id="measure" class="dated24">
 <div class="featured22"><div>
 <p><strong>R77 · Two clocks, one signal</strong></p>
 <h2>Can a stronger probe hide a weaker response?</h2>
@@ -223,14 +271,9 @@ def portal(shell):
 <div class="rail22"><a href="records/R77/Demo/index.html">Compare the clocks</a><a href="@MEASURE@R77/Port/README.md">How the test works</a><a href="@MEASURE@R77/Inverse/README.md">The inverse problem</a></div></div>
 <div class="bars22"><b>One detector, same setting</b><p>Clock A · 10.00%</p><i style="width:37.78%"></i><p>Clock B · 26.47%</p><i style="background:#ffb780"></i>
 <small>Predicted probabilities for the +X preparation with a common shift. The values assume the balanced interaction and a calibrated reference. No laboratory data.</small></div></div>
-<section id="find"><h2>Find a proof or a paper</h2><p class="quiet22">Search by question, file, definition or theorem name. For R41–R77 you can also search the words in the papers. The checks for each study specify what has been verified. For all indexed libraries use the <a href="proofs.html">combined Lean directory</a>.</p>
-<div class="find22"><input type="search" id="lookup22" aria-label="Search research files" placeholder="Try Boundary.readGain, R77, local gravity or clock"><select id="kind22" aria-label="Source type"><option value="">All files</option>'''
-    for typ in ['Writing','Lean','Interactive','PDF','Code','Evidence and files']:
-        body+=f'<option value="{typ}">{typ} ({sum(x[1]==typ for x in data["items"])})</option>'
-    body+='</select></div><div id="matches22" aria-live="polite"></div></section>'
-    body+='''<h2>From hidden histories to moving clocks</h2>
+<h2>From hidden histories to moving clocks</h2>
 <p class="lead22">R41–R77 · Ongoing research. Each title opens the study, including its assumptions. The demonstrations show model predictions. The proof index separates checked statements from the conclusions that still need a physical test.</p>
-<div class="rail22"><a href="@MEASURE@README.md">Reading guide</a><a href="@MEASUREPROOF@">Lean proof index</a><a href="@MEASURE@CHECKS.md">Checks and limits</a><a href="#R77">Latest study</a></div>
+<div class="rail22"><a href="@MEASURE@README.md">Reading guide</a><a href="@MEASUREPROOF@">Lean proof index</a><a href="@MEASURE@CHECKS.md">Checks and limits</a><a href="#R77">R77 clock study</a></div>
 @MEASUREROWS@
 </section>
 <section id="motion" style="scroll-margin-top:4rem">
@@ -365,8 +408,10 @@ def portal(shell):
     const next=['Inside-Protocol/','Inside-Pace/','Inside-Store/','Memory-Timers/','Inside-Delay/','Inside-Phase/','Inside-Absorption/'].some(folder=>p.startsWith(folder));
     const motion=@MOTIONFOLDERS@.includes(p.split('/')[0]);
     const renewal=@FOLDERS@.includes(p.split('/')[0]);
-    if(@MEASUREFOLDERS@.includes(p.split('/')[0])){
-      a.href=['Interactive','PDF'].includes(k)?'records/'+p:'@MEASURE@'+p+(hit?'#L'+hit[0]:'');
+    const folder=p.split('/')[0];
+    const release=@RETURNFOLDERS@.includes(folder)?'@RETURN@':@MEASUREFOLDERS@.includes(folder)?'@MEASURE@':'';
+    if(release){
+      a.href=['Interactive','PDF'].includes(k)?'records/'+p:release+p+(hit?'#L'+hit[0]:'');
     }else a.href=motion?(['Interactive','PDF'].includes(k)?'records/'+p:'@MOTION@'+p+(hit?'#L'+hit[0]:'')):renewal?(['Interactive','PDF'].includes(k)?'records/'+p:'@NEW@'+p+(hit?'#L'+hit[0]:'')):next?(['Interactive','PDF'].includes(k)?'records/'+p:'@MEM@'+p+(hit?'#L'+hit[0]:'')):p.startsWith('Window/')?(['Interactive','PDF'].includes(k)?'records/'+p:'@WIN@'+p.slice(7)+(hit?'#L'+hit[0]:'')):p.startsWith('Witness/')?'@WIT@'+p.slice(8)+(hit?'#L'+hit[0]:''):(['Interactive','PDF'].includes(k)?'records/':k==='Writing'?'@READ@':'@SRC@')+p+(hit?'#L'+hit[0]:'');
     a.textContent=p+(hit?' · '+hit[1]+' · line '+hit[0]:k==='Writing'?' · '+t:'');out.append(a)
    }
@@ -374,14 +419,16 @@ def portal(shell):
  input.oninput=search;type.onchange=search;search()
 })()
 </script>'''
+    body=body.replace('@RETURNROWS@',return_rows).replace('@RETURN@',d.PAGE_OF+RETURN).replace('@RETURNPROOF@',d.PAGE_OF+'proofs/return.md').replace('@RETURNFOLDERS@',json.dumps([r['folder'] for r in RETURNS]))
     body=body.replace('@MEASUREROWS@',measure_rows).replace('@MEASURE@',d.PAGE_OF+MEASURE).replace('@MEASUREPROOF@',d.PAGE_OF+'proofs/measure.md').replace('@MEASUREFOLDERS@',json.dumps([r['folder'] for r in MEASURES]))
     body=body.replace('@MOTIONROWS@',new_studies(MOTIONS,MOTION)).replace('@MOTION@',d.PAGE_OF+MOTION).replace('@MOTIONPROOF@',d.PAGE_OF+'proofs/motion.md').replace('@MOTIONFOLDERS@',json.dumps([r['folder'] for r in MOTIONS]))
     body=body.replace('@STUDIES@',new_studies()).replace('@NEW@',d.PAGE_OF+NEW).replace('@INDEX@',d.PAGE_OF+'proofs/renewal.md').replace('@FOLDERS@',json.dumps([r['folder'] for r in STUDIES]))
     body=body.replace('@MEM@',d.PAGE_OF+'papers/memory-2026-12-23/').replace('@WIN@',d.PAGE_OF+'papers/window-2026-12-22/').replace('@WIT@',d.PAGE_OF+'papers/witness-2026-12-22/').replace('@SRC@',SOURCE).replace('@READ@',READ).replace('@ROOT@',d.PAGE_OF+F).replace('@INTERNAL@',d.PAGE_OF+'papers/internal-record-2026-12-21/README.md')
-    return shell('records','What can a record reveal?', 'Search the Bounded Observer working papers, Lean proofs, calculations and interactive studies on quantum clocks, gravity, cosmology and memory.',body)
+    return shell('records','What can a record reveal?', 'Search the Bounded Observer working papers, Lean proofs, calculations and interactive studies on Dirac propagation, quantum clocks, Sycamore data, cosmology and memory.',body)
 
 def copies():
-    yield from measure_copies()
+    yield from measure_copies(RETURN,RETURNS)
+    yield from measure_copies(MEASURE,MEASURES)
     for p in sorted(C.rglob('*.html')):
         part=p.relative_to(C).as_posix()
         name='records/'+part

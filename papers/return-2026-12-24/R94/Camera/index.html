@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>What did the photon pairs retain? · R94</title>
+<style>
+:root{--paper:#f7f6f0;--ink:#102f36;--soft:#466466;--rule:#cbdad4;--mint:#7ce6d3;--teal:#006c61;--plum:#694099;--warm:#ffc583}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1210px;margin:auto;padding:0 30px 30px}
+nav,.row,.modes,.ticks{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px 10px}
+nav{padding:16px 0;border-bottom:1px solid var(--rule)}
+nav span,.cap{font-size:.72rem;font-weight:750;letter-spacing:.12em;text-transform:uppercase}
+nav span:before{content:"";display:inline-block;width:9px;height:9px;margin-right:8px;border-radius:50%;background:#bd4b18}
+nav div{display:flex;gap:16px}
+a{color:var(--teal);font-size:.87rem;font-weight:650;text-underline-offset:3px}
+h1{font:normal clamp(2.4rem,5vw,4.1rem)/1.06 Georgia,serif;letter-spacing:-.042em;margin:24px 0 9px;text-wrap:balance}
+h2{font:normal 1.58rem/1.1 Georgia,serif;letter-spacing:-.025em;margin:0}
+p{margin:7px 0 0;font-size:.92rem;color:var(--soft)}
+.lead{font-size:1.06rem;max-width:910px}
+strong{color:var(--ink)}
+.main{display:grid;grid-template-columns:minmax(0,1.64fr) minmax(338px,1fr);gap:16px;margin-top:22px}
+figure,section,details{border-radius:18px;margin:0;min-width:0;padding:22px;background:white;border:1px solid var(--rule)}
+figure{background:var(--ink);color:white;border-color:var(--ink)}
+figure p,figcaption{color:#d1e1df;font-size:.86rem}
+figure strong{color:white}
+button,input,summary,label{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #e27624;outline-offset:4px}
+button{min-height:40px;padding:5px 12px;color:inherit;background:none;border:1px solid #739193;border-radius:10px;font-size:.88rem;font-weight:660}
+button:hover{border-color:currentColor}
+button[aria-pressed="true"]{color:var(--ink);background:var(--mint);border-color:var(--mint)}
+.modes{justify-content:flex-start;gap:6px;margin-bottom:12px}
+.modes button{flex:auto}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.compare article{min-width:0}
+.titles{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 4px;line-height:1.24;margin:0 0 10px}
+.titles span{font-size:.94rem;font-weight:650}
+.titles output{font-size:clamp(1.4rem,2.3vw,1.85rem);letter-spacing:-.035em;font-weight:690;color:var(--mint)}
+article+article output{color:var(--warm)!important}
+.plot{display:grid;grid-template-columns:1fr 7fr;grid-template-rows:1fr 7fr;aspect-ratio:1;gap:4px}
+.corner{display:grid;place-items:center;line-height:1;font-size:1.1rem;color:var(--mint)}
+canvas{display:block;width:100%;height:100%;min-width:0;min-height:0;image-rendering:pixelated}
+.heat,.lines{grid-area:2 / 2}
+.heat{outline:1px solid #618486}
+.lines{position:relative;pointer-events:none;overflow:hidden}
+.lines:before,.lines:after{content:"";position:absolute;background:#fff;box-shadow:0 0 0 1px #102f3680}
+.lines:before{left:calc(var(--at) - 1px);top:0;width:2px;height:100%}
+.lines:after{top:calc(var(--at) - 1px);left:0;width:100%;height:2px}
+.axis{display:flex;justify-content:space-between;gap:4px;color:#c0dcdb;font-size:.74rem;margin:4px 0 0 13%}
+figcaption{border-top:1px solid #406068;padding-top:11px;margin-top:13px}
+.legend{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;font-size:.79rem;color:#d1e1df;margin-top:12px}
+.ramp{height:11px;border-radius:3px;background:linear-gradient(90deg,#081c2b,#16536b,#17a699,#d0f18d,#fff6cd)}
+.ticks{font-size:.72rem;gap:2px;margin-top:2px}
+section{display:flex;flex-direction:column;gap:15px;justify-content:space-between}
+#reset{font-size:.83rem;color:var(--teal);border-color:var(--rule);min-height:34px}
+input[type=range]{margin:8px 0 0;width:100%;height:24px;accent-color:var(--teal)}
+.scale{font-size:.95rem;font-weight:680;margin-top:12px}
+#time{font-size:1.06rem;color:var(--teal)}
+.scale+.ticks{color:var(--soft);margin-top:-5px}
+.bars,.answer{padding-top:13px;border-top:1px solid var(--rule)}
+.bars .row{margin:8px 0 4px;font-size:.86rem}
+.bars output{font-weight:730}
+.bar{height:9px;border-radius:10px;background:#e6efea;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--teal)}
+#ifill{background:var(--plum)}
+.bars p{font-size:.86rem}
+.toggle{font-size:.89rem;font-weight:650;display:flex;align-items:center;gap:8px;margin-top:10px}
+#restore{appearance:none;width:38px;height:23px;flex:none;border-radius:18px;border:1px solid #759992;background:#718485;margin:0}
+#restore:checked{background:var(--teal)}
+#restore:before{content:"";display:block;width:15px;height:15px;background:white;margin:3px;border-radius:50%}
+#restore:checked:before{transform:translateX(15px)}
+.answer p{font-size:.85rem}
+table{border-collapse:collapse;width:100%;text-align:right;font-size:.9rem;margin-top:7px}
+th,td{padding:6px 5px}
+th{font-weight:600;font-size:.82rem;color:var(--soft)}
+th:first-child{text-align:left}
+thead th{border-bottom:1px solid var(--rule)}
+.accent{background:#dff6ef;color:#00574e;font-weight:670;border-radius:6px}
+#recovered{color:var(--teal);font-weight:700}
+details{padding:16px 22px;margin-top:16px}
+summary{font-weight:660}
+details p{max-width:965px;line-height:1.58;margin-top:12px}
+footer{font-size:.82rem;margin:14px 2px;color:var(--soft)}
+@media(max-width:1040px){main{padding:0 20px 26px}.main{gap:12px}section,figure{padding:16px}.compare{gap:15px}.modes button{padding:4px 8px;font-size:.82rem}.legend{gap:8px}}
+@media(max-width:875px){.main{grid-template-columns:1fr;margin-top:15px}section{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:16px 22px}.controls{grid-column:1/-1}h1{margin-top:16px}.lead{font-size:.98rem}}
+@media(max-width:600px){main{padding:0 12px 24px}nav span{font-size:.66rem;letter-spacing:.07em}nav{padding:12px 0}nav div{gap:12px}a{font-size:.8rem}section{display:flex;align-items:stretch}section,figure,details{padding:14px}.modes{display:grid;grid-template-columns:1fr 1fr}.modes button{font-size:.82rem}.compare{gap:12px}.titles{flex-direction:column;align-items:start}.titles span{font-size:.84rem}.legend{display:block;margin-top:8px}.ramp{margin-top:6px}.lead{font-size:.94rem}.axis{font-size:.67rem}.plot{gap:2px}.corner{font-size:.86rem}figcaption,figure p{font-size:.81rem}h2{font-size:1.36rem}}
+@media(max-width:355px){main{padding:0 9px 20px}.compare{gap:9px}.modes button{font-size:.74rem}.titles span{font-size:.79rem}.titles output{font-size:1.25rem}.axis{font-size:.62rem}.scale{font-size:.87rem}button{padding:5px 8px}h1{font-size:2.15rem}}
+</style>
+</head>
+<body>
+<main>
+<nav><span>R94 · Recorded light</span><div><a href="../README.md">Overview</a><a href="README.md">Data &amp; proof</a></div></nav>
+<h1>Which photons arrived together?</h1>
+<p class="lead">An experiment recorded <strong>16,339,362 coincidences</strong> between a pump pulse and two photon detections. Keep each detector’s delay curve and change the pairing. How often does one arrive early and the other late?</p>
+<div class="main">
+<figure>
+ <div class="modes" role="group" aria-label="Artificial pairing for the right map">
+ <button id="ind" aria-pressed="true">Independent</button>
+ <button id="asc" aria-pressed="false">Same order</button>
+ <button id="desc" aria-pressed="false">Reverse order</button>
+ <button id="mix" aria-pressed="false">Match covariance</button>
+ </div>
+ <div class="compare">
+ <article>
+  <div class="titles"><span>Measured</span><output id="observed">—</output></div>
+  <div class="plot"><div class="corner" aria-hidden="true">↘</div>
+   <canvas aria-hidden="true" id="col0" width="800" height="110"></canvas>
+   <canvas aria-hidden="true" id="row0" width="110" height="800"></canvas>
+   <canvas id="map0" class="heat" width="800" height="800" role="img" aria-label="Measured joint delay map"></canvas><div class="lines" aria-hidden="true"></div>
+  </div><div class="axis"><span>0</span><span>Delay (ns)</span><span>64</span></div>
+ </article>
+ <article>
+  <div class="titles"><span id="kind">Independent</span><output id="artificial">—</output></div>
+  <div class="plot"><div class="corner" aria-hidden="true">↘</div>
+   <canvas aria-hidden="true" id="col1" width="800" height="110"></canvas>
+   <canvas aria-hidden="true" id="row1" width="110" height="800"></canvas>
+   <canvas id="map1" class="heat" width="800" height="800" role="img" aria-label="Artificial joint delay map"></canvas><div class="lines" aria-hidden="true"></div>
+  </div><div class="axis"><span>0</span><span>Delay (ns)</span><span>64</span></div>
+ </article>
+ </div>
+ <div class="legend"><span>Counts per square · log scale</span><div><div class="ramp"></div><div class="ticks"><span>0</span><span>31</span><span>1,000</span><span>32k</span><span>1M</span></div></div></div>
+ <p>Delay increases to the right and down. Both maps have the same green totals above and beside them. The percentages count opposite sides of the white lines, in the upper right and lower left.</p>
+ <figcaption id="explain"></figcaption>
+</figure>
+<section aria-label="Early and late comparison">
+ <div class="controls">
+  <div class="row"><h2>Move the dividing line</h2><button id="reset">Reset</button></div>
+  <div class="row scale"><label for="split">Early means before</label><output id="time" for="split">32,000 ps</output></div>
+  <input id="split" type="range" min="1" max="79" step="1" value="40">
+  <div class="ticks"><span>0.8 ns</span><span>32 ns</span><span>63.2 ns</span></div>
+ </div>
+ <div class="bars">
+  <div class="cap">One early, one late</div>
+  <div class="row">Measured <output id="realRate"></output></div><div class="bar"><i id="rfill"></i></div>
+  <div class="row">If independent <output id="indRate"></output></div><div class="bar"><i id="ifill"></i></div>
+  <p id="difference"></p>
+ </div>
+ <div class="answer">
+  <h2>Recover four counts</h2>
+  <p>Early fractions are <strong id="x"></strong> down and <strong id="y"></strong> across. Multiplying them assumes independence.</p>
+  <label class="toggle"><input type="checkbox" id="restore" checked>Use early/late covariance</label>
+  <p id="covline"></p>
+  <table aria-label="Reconstruction of the two-by-two table">
+   <thead><tr><th scope="col">Down ↓</th><th scope="col">Early →</th><th scope="col">Late →</th></tr></thead>
+   <tbody><tr><th scope="row">Early</th><td id="a"></td><td class="accent" id="b"></td></tr>
+   <tr><th scope="row">Late</th><td class="accent" id="c"></td><td id="d"></td></tr></tbody>
+  </table>
+  <p id="recovered" aria-live="polite"></p>
+ </div>
+</section>
+</div>
+<details>
+<summary>How to read the maps and check the calculation</summary>
+<p>Each square sums a 10 × 10 block of the original 800 × 800 delay bins. Its sides span 800 picoseconds, or 0.8 nanoseconds. The count scale uses log(1 + count) from zero to one million, with approximate tick labels. Green bars use a shared linear scale. The split moves on block boundaries so each four-count table uses all the original events.</p>
+<p>The right map is a constructed distribution. One option pairs equal ranks in the two ordered lists. Another reverses one list. A mixture with about 8.29% equal ranks matches the measured covariance of the original numerical delays before grouping. It can still give different early/late counts. Decimal expected counts are rounded for display.</p>
+<p>Let x and y be the fractions arriving early on each axis. Add the covariance of the two early indicators to x × y to get the fraction that arrived early on both axes. Subtract that result from each early fraction to recover the two opposite corners. The last corner is whatever remains. The indicator covariance changes as you move the line.</p>
+<p>The data describe trigger-selected down-conversion coincidences at a time-of-flight spectrometer. This exercise makes no claim about detecting the proposed R93 decay or proving entanglement from these counts. <a href="README.md">Read the methods and provenance</a>.</p>
+</details>
+<footer>Measured by Tommaso Faleo, Fabian Steinhauser, Gregor Weihs, Stefan Frick and Robert Keil · Zenodo 10.5281/zenodo.18833943 · CC BY 4.0 · Binned and analysed here.</footer>
+</main>
+<script type="application/json" id="counts">[[30,30,23,19,41,54,60,43,19,5,8,13,24,32,36,29,37,30,42,24,17,35,48,55,28,14,4,10,22,38,29,34,20,16,10,8,17,26,50,34,44,30,18,16,16,23,37,30,30,26,14,12,23,39,64,70,48,30,11,3,13,25,40,35,23,20,32,97,384,2469,8474,15298,13967,5938,905,52,35,54,35,32],[36,11,10,15,36,68,100,90,33,16,8,16,35,26,46,61,41,29,18,21,30,48,67,47,30,13,7,13,28,30,36,46,30,23,4,10,12,36,43,62,52,49,53,26,14,31,40,41,42,27,11,6,13,42,53,72,61,33,11,6,12,24,37,41,31,31,22,67,140,345,1391,2579,2097,711,107,65,104,64,41,48],[22,25,9,22,40,74,82,71,35,16,10,25,30,36,35,38,25,17,13,21,21,50,62,67,25,11,2,11,19,36,29,42,18,22,3,4,13,34,46,76,78,76,55,35,22,31,24,31,27,26,11,5,16,27,45,71,68,42,26,25,11,25,39,36,49,24,16,10,81,128,160,248,209,78,39,87,102,71,98,90],[17,6,5,9,26,62,59,58,23,8,7,16,22,33,24,26,13,9,7,8,15,43,37,52,30,8,7,5,16,14,28,16,17,11,7,5,8,27,42,36,36,40,35,14,23,24,21,23,13,25,5,2,3,14,24,35,52,57,55,42,40,31,39,32,18,19,10,5,8,39,30,45,41,21,36,79,73,176,218,180],[8,2,2,5,14,25,40,30,11,7,3,11,14,9,12,8,11,4,1,8,8,19,49,64,55,30,5,6,14,14,18,11,9,8,1,0,2,10,21,24,28,18,13,4,15,34,21,12,15,7,4,1,4,8,20,27,42,64,87,137,262,446,462,208,34,9,4,0,5,5,13,19,28,21,18,14,91,245,369,891],[18,7,5,7,22,37,49,28,18,14,22,19,30,24,18,21,12,8,4,8,22,29,59,78,63,26,15,10,22,22,32,24,20,6,5,6,4,18,33,39,34,7,3,15,33,35,49,34,38,19,8,3,3,14,27,43,67,69,154,500,1872,4043,4426,2514,669,79,14,1,2,5,20,38,35,33,17,18,73,224,1034,4662],[36,16,14,18,42,68,76,65,44,36,46,59,58,44,39,40,38,24,11,15,31,59,74,84,58,32,35,43,44,52,45,35,33,23,6,8,17,30,68,84,55,22,7,11,35,64,59,86,80,37,18,12,17,26,50,79,81,118,337,2200,8757,18861,22457,13820,4458,665,62,14,9,11,51,78,70,53,18,14,51,304,2627,14595],[58,42,23,23,57,124,160,99,69,44,58,82,110,98,86,93,44,30,18,29,56,98,148,128,73,67,56,60,77,76,83,87,59,50,17,19,22,68,120,156,106,38,13,18,32,100,126,135,89,49,37,17,13,41,79,132,121,134,803,5578,22681,50582,60891,40680,13796,2469,205,20,15,32,85,114,144,85,42,16,48,438,4486,25093],[68,32,22,48,82,137,165,120,70,46,60,69,108,120,101,107,87,46,21,35,61,100,149,170,85,51,46,72,85,100,101,102,82,43,17,17,29,65,113,155,110,53,14,18,41,84,129,89,95,75,48,32,46,61,104,159,142,140,1028,7811,33230,76321,96517,64073,22742,3951,285,29,18,31,81,137,156,102,44,20,31,424,4351,23437],[43,22,14,26,50,86,101,103,45,25,29,59,44,72,71,76,55,34,25,14,37,81,96,84,59,27,35,38,85,78,75,64,49,40,11,18,21,52,101,105,70,38,8,15,33,56,70,63,69,90,102,85,74,69,104,129,95,125,761,6121,26318,63410,81981,55200,18682,2920,207,12,14,20,62,89,101,71,30,18,38,210,2073,12278],[25,13,6,9,24,55,64,36,27,11,16,9,31,30,50,45,41,24,12,8,22,36,50,40,22,17,7,24,38,28,40,53,56,30,9,6,13,26,32,44,28,13,2,6,16,24,31,33,50,87,133,174,163,250,505,566,292,38,292,2430,11740,29720,38431,25196,7725,908,44,17,11,15,24,41,45,38,13,4,28,205,563,3350],[7,7,3,6,10,25,28,16,7,9,3,8,15,18,16,17,40,20,12,6,11,16,25,16,10,4,2,9,12,15,66,90,82,48,20,4,2,9,20,20,17,6,2,3,8,5,17,14,22,63,108,235,655,2087,4560,5316,3087,900,48,511,2726,7132,9167,5513,1330,109,45,72,24,7,13,12,16,20,8,4,7,112,303,458],[8,9,7,7,18,33,39,31,10,7,13,7,17,12,23,26,21,22,16,14,7,20,38,37,15,2,5,8,16,25,76,105,90,47,13,2,10,16,37,45,23,9,4,2,12,16,23,21,19,41,98,433,2542,10197,22396,26356,16422,5609,890,49,349,923,1179,567,82,69,111,89,37,33,26,33,37,23,7,2,7,12,128,183],[30,17,10,22,40,71,59,49,24,14,13,20,36,44,44,44,27,20,13,12,32,35,58,60,35,8,9,11,27,46,79,82,93,40,8,9,18,30,38,42,45,15,3,13,20,30,29,32,37,41,95,867,6157,24743,56513,69908,46146,16019,2889,220,18,89,73,31,47,85,132,54,101,110,86,93,107,79,22,7,13,20,23,58],[30,23,14,12,42,63,112,72,34,20,16,18,46,41,54,42,41,26,13,17,38,54,80,74,42,7,5,8,24,48,59,65,49,18,26,21,31,40,66,71,70,28,4,11,20,42,43,41,41,40,84,943,7645,32309,74631,96363,66696,24062,3968,323,21,32,34,45,55,64,59,98,192,223,336,728,790,502,109,11,11,31,29,55],[35,29,15,21,31,61,64,67,27,8,23,28,27,41,34,30,38,10,9,21,28,54,67,55,31,16,4,10,16,36,36,37,34,26,26,13,22,38,56,60,45,20,8,5,20,40,49,29,41,26,62,653,5254,22376,54390,71183,50346,17594,2621,152,16,23,40,26,31,33,55,119,239,600,2002,4866,6115,3940,1096,152,8,16,35,38],[43,32,25,31,19,49,60,48,23,9,11,20,26,41,33,35,28,9,10,9,20,36,65,37,32,14,9,12,16,41,27,24,30,19,19,23,36,47,73,60,30,17,8,4,8,27,29,32,27,23,55,198,1833,8777,21983,29227,19701,6096,678,31,28,29,35,30,27,20,22,101,340,1981,8697,20709,26715,17714,6058,872,52,17,36,24],[42,23,19,28,54,67,59,63,17,20,20,30,34,37,26,23,24,17,15,9,19,49,53,52,50,27,25,12,32,37,29,39,25,20,9,17,20,55,71,55,55,16,8,9,21,28,40,27,31,29,54,137,386,1877,5126,6390,3950,918,78,39,63,46,45,43,26,28,29,56,615,4597,20684,50149,63382,44833,16276,3008,243,18,39,43],[42,18,14,15,42,82,83,46,35,19,14,19,32,40,42,45,31,20,9,11,22,34,64,71,65,48,38,30,37,39,53,33,34,11,10,13,21,42,84,61,62,28,13,18,24,34,40,45,35,23,13,78,141,212,627,747,396,79,69,117,83,54,78,51,51,36,22,60,703,5994,27431,66075,87770,62016,23971,4470,378,32,35,36],[25,13,9,9,26,61,83,57,26,15,9,12,26,21,22,30,24,14,7,3,12,27,52,54,48,46,37,17,31,23,34,24,21,16,4,5,16,31,50,48,59,43,31,25,29,28,31,31,16,24,9,6,49,74,66,95,58,37,68,100,71,131,118,103,131,97,25,36,510,4182,19742,48097,65243,48094,18190,3348,269,29,28,42],[7,3,5,14,23,48,59,48,26,12,10,5,11,11,27,16,7,3,2,5,6,22,31,18,28,21,13,8,25,20,31,20,12,7,3,2,7,9,29,45,51,83,71,91,117,145,100,31,11,9,3,4,4,16,28,30,17,34,36,49,138,251,303,566,1022,1031,467,29,152,1456,7221,18910,26207,19136,6860,1081,61,17,25,8],[9,7,2,5,19,41,67,56,33,11,9,7,12,15,15,7,13,6,3,3,7,14,23,22,12,5,5,18,46,29,24,20,24,12,8,2,3,9,21,42,51,90,175,421,1076,1714,1434,513,84,11,6,4,5,8,14,23,23,11,9,39,157,317,1057,3837,7858,7749,3871,902,74,249,1329,3875,5292,3887,1312,189,18,18,22,11],[20,6,5,17,27,63,86,67,45,16,27,20,39,29,48,32,20,14,9,5,17,27,52,47,36,7,11,23,45,59,56,61,26,12,6,6,17,27,46,75,91,131,514,2334,6925,11422,9671,4340,948,96,13,5,7,16,49,52,51,29,9,29,119,674,3872,16307,32485,33013,17089,4540,605,50,160,441,577,418,114,27,20,28,27,36],[51,26,19,29,72,93,120,103,64,49,55,61,69,57,75,61,43,23,11,21,40,84,104,113,58,16,10,21,44,91,122,109,53,32,13,9,12,54,89,104,103,193,1441,7961,24569,39788,36545,17502,4265,517,37,6,16,47,87,116,106,61,23,18,110,1177,8988,35817,72137,76247,41451,11433,1615,118,56,150,147,98,32,11,36,45,68,76],[74,21,24,47,75,148,179,143,77,84,82,82,114,112,96,82,64,46,34,21,70,99,169,115,69,21,8,28,57,109,123,121,89,52,39,28,35,64,124,139,129,306,2520,14851,47028,81267,74476,37502,9675,1262,77,19,23,57,104,152,163,75,26,19,102,1597,11246,44837,91301,98870,55979,16126,2170,161,77,141,150,90,44,16,26,56,81,87],[63,30,25,37,73,125,144,146,126,120,123,120,103,100,82,81,70,36,17,29,56,90,124,123,63,19,11,29,56,106,90,86,81,84,71,61,60,79,123,148,115,287,2576,15437,50611,88799,86206,43053,10948,1275,77,20,22,31,101,126,123,62,18,18,75,968,7697,30785,64724,71687,40971,11623,1467,108,75,118,127,104,40,17,28,54,79,78],[37,34,36,27,55,166,272,311,331,404,356,191,114,53,61,63,44,21,13,17,30,43,82,65,38,14,6,19,30,39,47,47,65,107,131,126,107,127,223,185,67,135,1323,8760,30144,55162,53460,25739,5734,516,24,8,17,27,66,71,63,36,9,11,121,317,2697,11948,25168,28811,16120,4115,450,37,52,69,68,59,17,8,7,18,50,130],[40,41,33,41,205,508,708,767,705,651,554,298,111,57,65,76,68,27,11,7,14,22,32,54,26,9,0,8,13,18,16,23,50,100,161,247,532,1210,2008,1753,726,59,380,2572,9724,18524,17437,7497,1285,88,28,38,8,17,30,39,27,15,3,6,55,298,501,2379,5544,6122,3201,702,93,43,51,42,28,17,10,4,5,16,61,145],[30,26,37,152,581,1542,2360,1831,1019,640,403,236,94,61,96,132,74,42,9,9,14,22,38,29,25,4,1,8,18,26,12,25,36,87,175,627,2794,8356,13556,11506,5531,1255,69,407,1683,3179,2770,910,116,66,105,55,19,20,25,33,23,15,6,5,7,98,293,288,580,673,265,71,45,55,45,43,41,28,11,5,8,16,36,67],[31,27,51,332,1452,3880,5488,4234,1915,579,195,105,74,70,93,113,91,36,12,23,32,53,56,55,39,11,3,10,13,33,31,31,30,36,194,1667,8917,27931,47532,43216,20826,5372,657,19,146,302,193,68,61,108,101,50,66,79,52,66,61,22,7,5,14,26,53,105,56,59,28,23,34,42,54,46,75,40,26,5,10,17,36,52],[35,17,67,455,2235,5906,8606,6711,2848,671,113,52,40,53,67,72,65,25,18,23,39,46,83,71,43,16,13,14,32,36,43,40,34,38,262,2672,15624,48884,84899,80868,41463,10561,1352,69,22,52,56,44,62,94,63,114,189,180,239,316,254,79,14,7,16,28,63,54,48,34,20,15,13,35,36,67,98,98,34,11,15,25,48,65],[36,19,58,428,2157,5996,8712,7054,3009,642,62,25,37,63,41,67,40,38,24,28,32,57,66,70,34,12,9,16,30,47,44,48,41,40,220,2358,14093,46290,82572,81449,42515,10915,1111,49,26,46,48,31,43,38,60,171,253,539,1405,2489,2298,1019,147,9,19,43,36,42,47,33,19,9,15,20,45,77,167,135,52,12,18,26,32,53],[86,34,47,296,1398,3939,5695,4712,1918,408,50,16,31,38,31,42,35,42,22,31,38,61,65,50,24,2,3,10,29,22,30,33,40,27,88,1116,7108,23776,44414,43921,22080,4852,392,23,25,29,27,38,26,27,62,144,481,2392,7602,13804,13043,6153,1327,135,12,20,33,34,33,27,17,6,8,9,30,91,156,132,44,8,12,19,35,32],[473,152,43,116,589,1574,2438,1985,802,184,37,29,33,42,31,38,59,61,73,60,49,65,77,49,24,8,3,11,25,33,35,40,21,36,77,254,1854,7013,13180,12486,5617,967,59,54,49,32,53,30,34,21,39,146,1194,7040,24342,43434,41719,21296,5549,657,38,25,35,38,32,26,16,6,4,6,42,106,121,83,30,16,5,27,38,41],[1751,517,115,46,175,491,762,588,253,78,56,31,36,45,42,71,102,130,201,175,120,84,84,71,42,20,12,21,31,47,46,46,34,25,59,133,299,1085,2186,1846,653,99,68,116,73,62,52,44,42,39,19,169,1956,12358,41905,76620,74139,39639,10968,1490,96,31,49,59,40,30,25,4,2,16,34,80,100,54,28,10,12,23,39,49],[4369,1383,301,58,64,137,186,156,101,67,40,30,45,47,44,78,162,345,448,456,227,93,78,76,67,25,15,20,32,44,53,36,28,25,14,61,132,105,196,180,77,54,125,109,72,121,91,60,58,25,19,136,1864,11782,40251,74137,75382,40925,11414,1479,93,28,47,40,36,24,16,7,7,15,36,68,75,49,23,6,22,42,42,42],[6888,2450,520,80,34,50,62,69,51,32,16,19,31,36,38,88,209,453,674,649,333,83,61,56,53,52,48,41,56,51,48,29,26,16,10,3,26,39,52,62,39,50,53,73,164,210,236,303,356,265,45,80,887,5747,20649,39405,40580,22401,5932,708,47,21,24,33,43,30,16,5,5,17,26,43,45,34,8,9,20,37,45,36],[7131,2564,549,114,34,48,40,30,11,10,17,28,48,39,31,80,187,443,766,630,309,79,51,61,81,85,139,243,542,564,310,94,28,11,5,6,6,24,29,36,25,25,18,94,237,371,931,2477,3573,2552,879,79,192,1454,5537,11058,11697,5964,1432,147,20,21,30,25,30,25,12,3,3,9,30,30,39,29,17,8,18,25,38,41],[4783,1803,393,79,47,47,54,41,20,18,18,42,60,55,73,71,154,280,444,381,213,72,59,67,94,158,549,1942,4381,5046,3223,970,146,19,8,6,13,21,48,40,50,23,20,70,200,993,4539,13715,19910,14448,5328,1047,55,211,710,1646,1611,767,172,24,22,28,32,35,18,18,15,7,7,7,32,50,62,37,15,3,12,23,39,38],[2073,799,176,59,54,70,93,76,31,12,28,49,73,104,120,114,91,133,196,202,99,77,103,105,93,335,2052,8811,19987,25211,16455,5703,936,78,11,14,20,54,83,90,55,27,16,51,245,2424,13780,39705,59794,45620,17212,3739,345,39,118,224,196,86,28,23,29,51,63,66,49,40,28,9,4,12,48,85,96,68,20,6,13,30,48,59],[622,259,89,47,61,134,145,131,67,27,19,49,105,144,173,127,96,76,59,72,81,110,147,136,126,697,5062,21904,51668,64758,45524,16583,3207,283,31,15,27,58,131,146,103,41,13,30,413,3988,22752,65608,98180,78015,32071,6495,660,72,102,143,129,61,36,18,29,68,97,86,86,73,45,24,17,26,72,118,137,81,37,12,20,51,67,98],[164,66,42,43,87,140,150,129,48,24,25,52,89,130,136,97,84,66,51,45,64,106,167,163,122,838,6747,30528,73085,97612,68783,25953,4746,411,37,14,39,77,118,145,108,42,14,24,311,3500,20222,60068,91996,75197,31417,6398,589,62,99,155,136,68,22,24,34,76,78,115,118,89,41,22,15,30,73,135,156,103,37,18,17,45,82,91],[43,36,29,38,65,85,102,98,50,18,21,38,68,75,60,62,110,113,111,95,74,110,142,91,95,601,4870,23301,58264,78590,56901,20192,3331,212,16,12,33,50,90,98,78,27,8,45,153,1635,10000,30028,48181,39734,16015,2951,224,50,90,89,108,50,9,8,22,50,88,110,138,86,42,10,11,30,49,101,99,59,28,12,20,32,51,65],[35,21,12,16,32,40,68,58,37,38,31,27,29,37,25,48,82,150,181,207,321,592,656,418,58,210,1952,9583,25781,35544,24587,7828,975,68,20,14,17,31,45,46,38,21,4,16,201,395,2545,8607,13522,11277,4173,665,59,51,42,60,45,18,5,5,10,20,74,154,94,49,12,9,3,9,33,51,57,36,18,4,7,17,26,33],[59,21,6,12,8,31,53,72,85,94,94,66,54,15,14,26,47,145,252,692,2261,5118,6168,3936,1351,85,398,2116,5873,8167,5010,1295,131,45,58,24,9,15,25,41,17,8,4,6,64,347,349,1302,2198,1600,481,86,44,56,51,41,32,17,3,3,6,19,78,91,80,19,14,7,6,10,16,23,35,21,10,1,3,6,17,22],[69,18,6,20,12,50,79,134,210,293,316,226,115,80,35,28,58,91,412,2459,10200,23790,29852,19492,7031,1259,48,261,751,916,510,106,61,136,79,54,49,35,39,47,32,17,5,7,13,76,200,124,169,134,41,28,49,44,37,56,35,31,9,4,4,36,50,59,40,27,15,13,10,16,11,40,42,27,10,4,4,8,14,25],[51,17,20,25,42,80,130,202,420,583,610,419,208,98,50,54,36,87,775,5464,24057,56383,73769,51585,18801,3496,316,26,67,92,53,43,81,122,70,86,106,116,107,143,80,20,4,5,25,36,62,65,44,39,15,16,34,42,66,77,69,67,15,4,21,29,45,39,46,34,30,16,18,24,28,71,82,50,18,8,10,34,32,44],[33,9,25,45,45,84,160,301,492,708,717,520,289,153,77,53,41,70,807,6613,29145,71353,95689,70687,26694,4816,365,26,33,43,45,50,63,59,119,208,248,424,794,993,580,163,14,13,12,54,43,51,37,38,18,7,14,35,63,105,141,108,27,11,19,27,44,60,59,42,31,28,46,39,61,77,88,63,24,10,8,25,49,64],[34,34,48,30,47,66,115,220,398,549,592,420,247,97,57,49,39,41,497,4264,19244,49196,68038,49792,18672,3005,170,27,21,34,40,29,39,48,109,228,620,2091,5315,7096,4641,1521,193,10,18,33,40,40,40,20,10,12,7,32,52,150,171,93,29,11,16,31,43,40,38,28,17,19,52,60,49,51,72,39,16,7,12,13,28,53],[49,52,43,44,56,69,88,153,214,277,292,210,120,71,50,27,32,48,160,1373,7374,18772,26916,19007,6080,710,40,35,38,37,35,34,27,38,83,280,1881,8615,21825,29089,20612,7599,1236,106,20,32,39,29,29,16,9,7,11,17,54,142,152,74,10,9,9,21,31,33,34,25,22,28,43,34,46,59,54,33,20,3,13,13,34,38],[85,103,151,150,132,82,83,70,95,117,102,97,64,52,44,36,29,48,146,259,1455,4082,5788,3536,882,87,58,67,43,57,50,38,39,21,56,496,4103,19464,50058,66553,49298,19000,3710,342,34,32,38,39,34,30,13,5,7,25,59,95,77,53,23,11,15,37,40,42,40,30,32,14,19,20,34,61,71,57,24,2,7,23,27,33],[156,329,413,379,263,146,87,80,42,40,49,44,50,62,41,46,43,24,57,160,155,489,671,358,91,56,129,90,74,92,70,50,37,28,43,556,5249,24904,63314,87373,65416,26905,5342,490,38,43,37,45,35,24,16,10,8,24,51,86,68,31,13,11,13,47,34,65,44,23,19,5,14,20,34,104,99,69,25,8,9,25,39,37],[306,589,721,657,394,203,98,67,71,49,32,37,43,45,44,27,28,12,12,33,86,51,101,62,37,65,118,69,141,176,139,127,125,36,26,375,3362,16581,43952,62069,48175,19315,3753,311,25,28,37,34,29,25,18,3,7,15,42,61,55,32,12,12,21,51,40,39,39,32,23,5,7,10,40,90,97,70,53,12,9,17,33,46],[338,657,870,774,456,228,111,74,69,82,81,123,197,143,71,35,28,14,8,7,20,31,37,37,29,37,49,123,261,344,641,1121,1262,652,78,121,1133,5881,15985,23790,18496,7116,1222,86,16,20,20,35,23,20,8,5,5,17,34,55,39,29,7,15,23,42,38,34,23,18,8,7,5,6,29,62,97,81,51,21,5,18,29,25],[270,571,652,660,361,208,87,78,109,182,452,1177,2120,1713,752,163,16,14,10,6,14,45,38,40,22,8,33,150,324,1136,4034,8623,9134,4715,1254,100,181,1031,3097,4588,3530,1126,138,26,22,23,30,36,23,15,8,6,4,14,38,36,49,19,9,10,23,46,33,17,26,13,6,3,3,9,24,43,77,75,57,25,6,20,25,20],[137,279,347,333,196,111,112,67,107,493,2362,7464,12755,11704,5508,1238,153,28,14,14,27,64,84,64,40,13,15,105,551,3785,15832,34179,37272,19864,5603,834,47,130,362,517,347,97,21,21,31,49,45,44,56,33,11,5,13,24,43,62,49,36,12,5,17,45,48,29,46,40,19,6,11,12,36,78,89,67,50,14,6,35,33,57],[73,121,130,135,131,119,132,126,198,1301,7445,24709,42850,41219,20759,5596,712,77,22,17,33,74,145,114,61,19,9,83,990,8157,34533,72782,80745,46927,13733,1974,161,63,133,190,112,46,14,26,57,64,66,76,76,47,22,10,18,48,93,109,118,58,14,6,24,54,67,76,78,78,39,16,14,32,70,124,128,98,34,13,16,50,77,76],[76,62,45,64,75,133,173,162,272,2245,13708,44639,81591,79845,42500,11709,1617,129,24,25,56,112,137,152,64,23,14,107,1206,9884,40707,87853,99704,59825,18403,2714,167,73,131,169,111,37,27,26,51,93,83,88,96,66,29,21,30,46,109,169,136,73,24,11,30,67,95,106,110,83,50,28,15,43,81,141,151,119,48,10,25,78,100,85],[89,88,66,61,73,134,152,145,217,2112,13461,46336,84925,88032,45645,12278,1542,112,23,33,55,96,119,124,62,24,18,70,792,6296,26508,58554,69664,42036,12463,1629,108,67,116,118,100,49,10,12,40,70,89,128,97,67,28,13,11,37,88,128,112,67,21,10,36,67,72,85,106,79,66,29,12,26,71,118,148,94,33,17,24,77,84,103],[115,145,134,110,179,227,196,94,110,1005,7170,26275,50565,51318,26405,6275,624,38,23,12,23,49,71,60,34,8,10,111,239,2105,9916,21867,26392,15806,4182,440,56,42,66,58,58,22,6,8,23,58,123,141,107,35,20,7,5,28,34,84,58,34,16,4,17,32,37,47,58,58,58,31,10,19,31,56,79,48,11,12,21,36,56,42],[115,155,258,542,1477,2342,2078,955,86,278,2102,8026,15912,15891,7226,1282,91,55,42,17,14,17,41,36,14,8,7,30,315,349,1842,4614,5212,2943,650,78,33,42,35,31,30,14,3,6,20,38,97,124,58,22,11,2,3,13,25,38,28,15,5,3,9,17,19,23,30,65,38,21,3,13,15,24,27,16,8,3,16,29,33,26],[77,154,638,2830,8765,15232,13681,6825,1682,108,317,1277,2643,2359,911,139,62,102,75,21,25,21,35,27,20,8,2,9,46,288,211,535,622,265,52,37,54,35,37,41,30,14,5,3,17,38,64,55,38,19,10,4,8,9,26,32,20,8,2,3,3,15,23,18,38,35,28,6,5,14,33,31,37,32,10,6,4,15,32,20],[52,211,1449,8686,27581,50057,48182,24431,6744,864,34,114,217,204,91,46,125,125,62,73,69,60,71,59,36,13,5,14,33,57,113,51,51,29,21,38,32,59,61,53,54,19,9,15,20,41,51,47,28,33,16,9,14,29,41,59,51,28,6,5,11,32,30,33,32,34,24,7,6,26,52,72,70,34,14,4,6,24,30,35],[39,196,2300,13978,45825,84444,85798,46397,12443,1641,99,29,53,50,52,68,84,74,121,173,183,250,369,326,134,10,6,10,37,37,52,47,41,19,14,15,21,45,70,108,78,34,4,12,24,38,55,34,41,36,16,20,36,27,58,87,83,31,10,6,16,39,39,57,43,46,21,16,9,42,70,74,78,62,18,10,15,30,43,36],[36,191,1934,12172,41401,78884,81333,44550,11888,1268,69,26,46,51,50,47,53,58,156,296,589,1557,2946,2711,1294,248,15,14,33,34,40,49,28,27,6,9,18,44,91,160,154,46,13,4,21,41,38,53,47,33,23,37,47,46,61,79,61,34,10,6,12,38,35,45,43,43,36,13,11,37,68,77,76,66,18,5,10,25,39,51],[30,79,846,5842,20052,39620,41598,22137,5182,475,23,22,54,28,32,28,24,55,148,481,2287,7956,15311,14983,7535,1827,180,15,24,35,35,35,27,16,10,2,15,29,95,182,142,28,11,7,15,36,42,32,29,37,22,44,42,45,56,52,61,26,17,7,11,20,37,35,30,23,21,3,11,17,36,60,55,36,13,6,6,20,29,39],[32,82,200,1433,5812,11370,11491,5387,969,67,49,45,39,47,38,33,22,46,135,1075,6661,24237,45349,46018,24578,6881,882,57,23,29,46,42,28,20,4,10,16,31,85,138,72,29,11,9,16,31,28,30,26,21,9,16,30,41,42,80,63,25,15,6,14,29,25,37,35,38,10,10,4,14,34,56,63,58,16,6,5,26,27,39],[22,49,148,203,867,1841,1605,665,114,70,118,89,53,73,45,34,27,18,161,1686,11184,39503,75925,77789,44153,12670,1889,114,25,40,49,50,36,19,8,7,11,34,74,93,64,30,15,9,25,28,43,42,30,28,17,17,20,28,49,84,93,46,12,7,21,28,38,39,40,33,24,11,7,17,40,73,86,58,29,7,13,19,18,43],[34,13,41,124,115,217,177,94,57,107,109,85,119,112,68,57,32,20,115,1427,10068,36502,69771,75395,43134,12641,1778,110,25,43,36,40,33,23,8,5,15,27,54,73,43,22,10,11,32,41,37,36,26,28,14,5,12,27,49,97,107,55,21,10,11,20,41,48,31,30,26,4,3,16,44,48,89,47,11,8,18,23,28,40],[20,12,9,19,47,51,58,27,52,60,71,169,228,243,326,460,353,66,37,672,4596,17384,35217,38522,22083,6246,738,63,17,34,26,17,21,12,6,3,15,38,32,48,45,15,15,15,26,42,49,25,27,23,12,6,3,16,52,72,88,61,37,9,14,24,36,26,36,36,11,5,7,12,29,45,60,32,17,10,6,11,32,26],[12,8,7,8,9,42,43,28,28,23,73,249,394,1039,2737,4266,3240,1228,170,137,1094,4436,9366,10412,5677,1435,127,17,29,20,12,23,19,12,7,3,8,14,30,48,28,15,6,15,31,49,33,31,20,24,8,1,8,20,34,83,89,89,47,11,4,26,29,19,27,18,12,9,4,10,16,36,39,23,12,11,13,20,21,21],[29,17,12,10,28,41,52,55,20,23,60,222,882,4692,14452,22516,17708,7137,1691,145,156,581,1300,1349,667,122,20,24,33,32,42,34,34,13,6,7,12,31,41,57,44,10,6,7,29,48,38,37,26,23,13,4,9,18,33,70,77,74,37,15,9,29,29,35,39,27,15,10,7,15,24,50,62,28,14,12,19,37,28,31],[143,28,20,20,50,86,110,76,38,22,59,299,2358,13634,41006,64592,52951,22769,5450,776,103,110,189,191,99,27,18,20,47,59,59,49,43,36,11,7,17,58,84,103,93,31,12,22,46,58,72,61,42,36,18,13,18,38,62,93,98,77,21,13,22,59,48,49,67,40,21,7,5,15,44,99,97,71,16,14,17,40,56,59],[404,46,30,46,69,111,151,87,65,32,57,371,3580,20960,65025,102967,88935,40224,10067,1624,268,112,152,133,73,32,26,39,61,89,91,95,65,50,12,16,33,70,131,155,89,37,12,24,32,80,104,93,89,80,41,16,21,60,92,132,132,71,31,18,43,68,92,116,85,66,41,20,9,30,100,135,157,112,28,19,28,51,72,75],[507,36,24,37,85,143,154,118,58,40,43,345,3387,18831,58241,95170,83690,40346,10730,1958,359,151,170,147,64,29,21,34,62,79,106,108,84,46,16,17,31,63,128,140,117,47,14,18,49,94,98,123,114,82,41,17,20,42,105,153,149,73,34,29,54,98,101,115,99,73,41,15,14,36,102,143,156,108,40,13,22,55,73,83],[254,25,22,22,59,120,119,82,37,24,65,147,1519,9410,28884,48476,44167,21369,5862,1164,265,106,104,95,70,12,8,26,41,72,132,131,86,34,13,4,22,50,87,97,79,30,14,14,33,55,60,87,90,78,42,15,15,35,64,113,88,56,16,25,35,69,84,82,71,58,33,17,6,23,56,96,109,96,26,12,9,28,53,65],[61,31,27,22,28,78,86,71,93,79,67,246,395,2406,8151,14089,12772,6061,1685,394,100,53,54,50,17,6,4,5,25,90,163,144,57,15,7,9,12,24,47,45,31,17,6,8,10,22,28,28,61,60,48,11,8,21,36,47,45,23,9,8,22,23,48,31,30,24,13,4,3,10,24,50,59,33,18,4,6,14,36,33],[52,68,47,20,44,74,180,335,536,588,419,241,397,372,1280,2275,1892,856,284,110,48,35,35,25,17,5,3,10,23,73,97,67,28,10,9,7,3,19,22,40,17,6,6,4,8,21,20,21,37,32,29,7,4,10,31,30,35,17,4,8,11,23,31,31,16,25,14,6,1,5,20,28,32,26,5,6,2,14,20,24],[117,97,42,56,62,206,623,1418,2286,2701,2093,1180,438,304,105,182,171,70,46,51,58,52,56,48,28,11,5,7,30,43,57,47,30,24,7,9,18,22,45,51,37,10,3,6,13,32,28,35,35,23,12,7,15,29,39,63,42,17,6,5,8,18,27,36,41,34,21,7,3,11,24,51,52,30,6,3,4,18,28,37],[108,57,107,133,164,499,1425,3227,5249,6307,4875,2693,990,291,109,63,51,17,26,39,33,53,84,84,66,24,7,15,33,47,48,40,37,32,11,26,30,46,51,69,66,18,8,8,25,42,53,51,47,33,21,9,23,55,71,86,82,27,12,9,17,36,46,53,51,63,35,7,14,12,36,79,84,53,20,5,9,38,39,57]]</script>
+<script>
+"use strict";
+const el=id=>document.getElementById(id), span=80, observed=JSON.parse(el("counts").textContent);
+const total=a=>a.reduce((u,v)=>u+v,0);
+const seq=f=>Array.from({length:span},(_,i)=>f(i));
+const down=observed.map(total), across=seq(j=>total(observed.map(row=>row[j]))), N=total(down);
+const start=a=>seq(i=>total(a.slice(0,i)));
+const rc=start(down),cc=start(across);
+function paired(reverse){
+  return seq(i=>seq(j=>{
+    const p=rc[i],q=reverse?N-cc[j]-across[j]:cc[j];
+    return Math.max(0,Math.min(p+down[i],q+across[j])-Math.max(p,q));
+  }));
+}
+const asc=paired(false),desc=paired(true),w=106644462792/1286706300841;
+const maps={ind:seq(i=>seq(j=>down[i]*across[j]/N)),asc,desc,
+  mix:seq(i=>seq(j=>w*asc[i][j]+(1-w)*desc[i][j]))};
+const explanations={
+  ind:"The right map multiplies the two delay distributions. Any structure that depended on knowing which detections belonged together disappears.",
+  asc:"The right map matches the earliest delay to the earliest partner, then the next to the next. This gives the fewest possible opposite-side pairs.",
+  desc:"The right map matches the earliest delay to the latest partner and continues in reverse order. This gives the most possible opposite-side pairs.",
+  mix:"The right map matches even the covariance of the full numerical delays. Compare the percentages. Covariance of the two early/late decisions answers a different question."
+};
+const names={ind:"Independent",asc:"Same order",desc:"Reverse order",mix:"Matched delay"};
+const count=v=>Math.round(v).toLocaleString("en-US"), pct=x=>(x*100).toFixed(2)+"%";
+const palette=[[8,28,43],[22,83,107],[23,166,153],[208,241,141],[255,246,205]];
+function colour(v){
+  const t=4*Math.log1p(v)/Math.log1p(1000000), k=Math.min(3,Math.floor(t));
+  return "rgb("+palette[k].map((n,i)=>Math.round(n+(t-k)*(palette[k+1][i]-n))).join(",")+")";
+}
+function margins(side,z){
+  const top=el("col"+side).getContext("2d"),left=el("row"+side).getContext("2d");
+  top.clearRect(0,0,800,110); left.clearRect(0,0,110,800);
+  top.fillStyle=left.fillStyle="#7ce6d3";
+  const mx=Math.max(...across,...down);
+  for(let i=0;i<span;i++){
+    const a=Math.round(total(z[i])*108/mx),b=Math.round(total(z.map(r=>r[i]))*108/mx);
+    top.fillRect(i*10,110-b,10,b);left.fillRect(110-a,i*10,a,10);
+  }
+}
+function paint(side,z){
+  const ctx=el("map"+side).getContext("2d");
+  z.forEach((row,i)=>row.forEach((v,j)=>{
+    ctx.fillStyle=colour(v);ctx.fillRect(j*10,i*10,10,10);
+  }));
+}
+function sample(s,key,restore){
+  const x=rc[s]/N,y=cc[s]/N;
+  const corner=z=>total(z.slice(0,s).map(row=>total(row.slice(0,s))))/N;
+  const C=corner(observed)-x*y,guess=x*y+(restore?C:0);
+  return {x,y,C,real:x+y-2*corner(observed),sim:x+y-2*corner(maps[key]),ind:x+y-2*x*y,
+    cells:[guess,x-guess,y-guess,1-x-y+guess].map(q=>q*N)};
+}
+let current="ind",last=null;
+function update(){
+  const s=+el("split").value, restore=el("restore").checked;
+  const {x,y,C,real,sim,ind,cells}=sample(s,current,restore);
+  Object.keys(maps).forEach(id=>el(id).setAttribute("aria-pressed",String(id===current)));
+  el("time").textContent=count(s*800)+" ps";
+  el("split").setAttribute("aria-valuetext",el("time").textContent);
+  el("kind").textContent=names[current];el("explain").textContent=explanations[current];
+  el("observed").textContent=el("realRate").textContent=pct(real);
+  el("artificial").textContent=pct(sim);el("indRate").textContent=pct(ind);
+  el("rfill").style.width=pct(real);el("ifill").style.width=pct(ind);
+  el("difference").textContent="The observed share is "+(Math.abs(real-ind)*100).toFixed(2)+" percentage points "+(real>=ind?"above":"below")+" independence.";
+  el("x").textContent=pct(x);el("y").textContent=pct(y);
+  el("covline").textContent=restore?"Both early = product "+(C<0?"− ":"+ ")+Math.abs(C).toFixed(6)+" (rounded).":"Both early = product. Covariance set to zero.";
+  "abcd".split("").forEach((id,i)=>el(id).textContent=count(cells[i]));
+  el("recovered").textContent=restore?"All four measured counts recovered.": "Expected counts rounded to whole events.";
+  document.documentElement.style.setProperty("--at",pct(s/span));
+  [observed,maps[current]].forEach((z,i)=>{
+    if(last===null||(i===1&&last!==current)){margins(i,z);paint(i,z)}
+    el("map"+i).setAttribute("aria-label",(i?names[current]+" artificial":"Measured")+" delay map, "+pct(i?sim:real)+" opposite sides at "+count(s*800)+" ps");
+  });
+  last=current;
+}
+Object.keys(maps).forEach(id=>el(id).onclick=()=>{current=id;update()});
+el("split").oninput=el("restore").onchange=update;
+el("reset").onclick=()=>{el("split").value=40;el("restore").checked=true;current="ind";update()};
+update();
+</script>
+</body>
+</html>
