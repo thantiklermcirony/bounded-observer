@@ -1,5 +1,7 @@
 # What would it mean to find centre?
 
+[How a private return cue could be tested](coverage/Centre.md) · [How often could EEG change the offer?](coverage/README.md)
+
 **IDA · 25 December 2026 · Research hypothesis**
 
 [Try the lab](https://thantiklermcirony.github.io/bounded-observer/ida-lab.html#pause) · [Sensor test](PROTOCOL.md) · [Existing decision mathematics](../../branches/ida/decision.md) · [Evidence and safety](EVIDENCE.md)

@@ -1,6 +1,6 @@
 # Lean proof directory
 
-**1027 source files · 10,814 public theorems and lemmas · 19 private helpers**
+**1028 source files · 10,823 public theorems and lemmas · 19 private helpers**
 
 Find a precise statement, see which programme claims cite it, and identify its workflow or local checks. Every declaration link opens its first line. Read the premises in the source before using the result.
 
@@ -59,7 +59,7 @@ Find a precise statement, see which programme claims cite it, and identify its w
 | [Can a record select a law of motion?](return.md) | 132 | 1131 | 0 | [Reports and reproduction](../papers/return-2026-12-24/CHECKS.md) |
 | [Which laws can an observer distinguish?](observation.md) | 17 | 278 | 0 | [Reports and reproduction](../papers/observation-2026-12-24/CHECKS.md) |
 | [When does a measurement become a record?](holding.md) | 55 | 945 | 0 | [Reports and reproduction](../papers/records-2026-12-25/CHECKS.md) |
-| [IDA · Value of an additional observation](idalab.md) | 1 | 23 | 0 | [Assumptions and replay](../apps/ida-lab/README.md) |
+| [IDA · Value of an additional observation](idalab.md) | 2 | 32 | 0 | [Assumptions and replay](../apps/ida-lab/README.md) |
 
 The [programme ledger](../docs/claims.md) has 415 claims. Of these, 51 refer explicitly to 163 distinct declarations. [The crosswalk](claims.md) retains the difference between full and partial coverage. Uncited lemmas can still support a cited result. Link echo and IDA have separate checks outside the ledger.
 

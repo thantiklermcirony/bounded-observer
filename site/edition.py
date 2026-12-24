@@ -138,7 +138,7 @@ def home():
         (G+'proofs/holding.md','Lean statements'),
         (saved.URL+'CHECKS.md','Reproduce the checks')]),'first-answer')
     body+=block('What can an independent test reveal?', '''<p><strong>R125 · Ask a fifth reader.</strong> Sixteen readers each get a sign right 75% of the time. Every set of four can pass the independence test and the majority can still be right every time. Testing groups of five forces some ties or losses in this model.</p>
-    <p><strong>IDA · Recoverability Lab.</strong> Can the history of a signal predict performance on an independent visual task? Compare simulated examples. In a separate check on archived EEG, 107 of 109 participants showed higher posterior alpha power with eyes closed. That known contrast checks the signal calculation alone. The candidate missed all three synthetic prediction tests. Whether a prompt helps people remains open.</p><br>'''+links([
+    <p><strong>IDA · Recoverability Lab.</strong> Can the history of a signal predict performance on an independent visual task? Compare simulated examples. In a separate check on archived EEG, 107 of 109 participants showed higher posterior alpha power with eyes closed. But just 11 pairs passed the shared posterior reference check. Simple alpha ranked all 11 correctly. <a href="ida-lab.html#coverage">Explore the 98 pairs the reader missed.</a> The candidate missed all three synthetic prediction tests. Whether a prompt helps people remains open.</p><br>'''+links([
         ('records/Inside-R125/index.html','Change the number of readers'),
         ('records/Inside-R126/index.html','Compare two clocks'),
         ('ida-lab.html','Open the IDA lab'),

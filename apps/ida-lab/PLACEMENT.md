@@ -1,5 +1,7 @@
 # Correct band power can coexist with an unusable reference
 
+[Follow-up with the full calibration and all 31 lead combinations](coverage/README.md) · [What happens if a perfect classifier replaces the reader?](coverage/Pairs.md)
+
 **Exploratory follow-up · 25 December 2026**
 
 [Reader](README.md) · [Original analysis](BASELINE.md) · [Code](placement.py) · [Output](placement.txt) · [Quality rules](SIGNALS.md)

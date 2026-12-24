@@ -100,7 +100,7 @@ LIBS = [
     ("holding", "When does a measurement become a record?", HOLDING, "",
      "R117–R127. These statements concern physical readers, timing, information recovery and finite memory. The saved Lean reports cover named steps. Each study describes assumptions, written calculations and tests outside those steps."),
     ("idalab", "IDA · Value of an additional observation", "apps/ida-lab", "",
-     "Conditional results about a binary choice with conflicting costs. The inputs include the cue laws and losses. This research model does not establish any effect of prompting or any clinical benefit."),
+     "Conditional bounds on a binary choice. Choice uses cue laws and losses. Reach bounds the possible extra gain given fixed group sizes and two permitted actions. This research model does not establish any effect of prompting or any clinical benefit."),
 ]
 LIBRARIES = [dict(id=i,title=t,root=d,workflow=f".github/workflows/{w}.yml" if w else "",scope=s)
              for i,t,d,w,s in LIBS]

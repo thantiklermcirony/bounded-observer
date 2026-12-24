@@ -10,6 +10,10 @@ A busy mind and a focused one might give a device the same reading. Would the pe
 
 **Calibration warning.** The generic quality filter failed a [separate test on archived recordings](PLACEMENT.md). At AF7, none of 109 eyes-open runs supplied the 12 accepted windows needed to set a reference. The power calculation can work while the quality rule discards almost everything. Do not treat the defaults as calibrated for a person or a new device.
 
+**Where the signal gets lost.** Only 23 of 109 eyes-open baselines passed on at least one of five leads. In a separate paired comparison, just 11 pairs had a common calibrated posterior lead. The simple alpha ranking got all 11 right. Even a perfect replacement cannot improve this particular score without changing the filter, reference requirement or fallback. The eye labels do not tell us whether someone feels better.
+
+[Explore electrode choices](https://thantiklermcirony.github.io/bounded-observer/ida-lab.html#coverage) · [Coverage calculation](coverage/README.md) · [Paired test](coverage/Pairs.md) · [What to try before buying a sensor](coverage/Centre.md)
+
 ## What already works
 
 | Check | Result |

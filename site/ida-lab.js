@@ -186,3 +186,52 @@ for(const id of Object.keys(suggestions))$(id).onclick=()=>{
  if(!["idle","done"].includes(phase))return;
  text("cue",suggestions[id]);$("dismiss").hidden=false;
 };
+
+// Archive comparisons stay independent of live trials, timing, and export.
+{
+ const leads=Array.from($("leads").children);
+ // Mask bits in button order. The aggregate frequencies are in coverage/audit.txt.
+ const sets=[[0,86],[1,1],[7,16],[4,1],[2,2],[6,2],[22,1]];
+ function coverage(){
+   const mask=leads.reduce((m,b,i)=>b.getAttribute("aria-pressed")==="true"?m|(1<<i):m,0);
+   const groups=new Array(32).fill(0);
+   for(const [code,count] of sets)groups[code&mask]+=count;
+   const n=109-groups[0];
+   const units=groups.slice(1).reduce((total,x)=>total+Math.floor(x/2),0);
+   $("passgrid").replaceChildren(...Array.from({length:109},(_,i)=>{
+     const dot=document.createElement("i");
+     if(i<n)dot.className="ok";
+     return dot;
+   }));
+   text("passes",n+" with a reference");
+   text("without",(109-n)+" without");
+   text("maxgain",units+" of 109");
+   text("gainpoints",(100*units/109).toFixed(2));
+ }
+ for(const b of leads)b.onclick=()=>{
+   b.setAttribute("aria-pressed",String(b.getAttribute("aria-pressed")!=="true"));
+   coverage();
+ };
+ // Each row reproduces an aggregate comparison in coverage/pairs.txt.
+ const cases=[
+   [40,61,8,"The fallback ranks the run with fewer accepted windows as closed. The direction was chosen after seeing earlier results."],
+   [43,60,6,"The fallback already got eight eligible pairs right. Alpha recovered the remaining 2.5 points and got all 11 right."],
+   [43,60,6,"Swapping in the true answer for every eligible pair adds nothing over simple alpha here. The other 98 pairs stay with the fallback."],
+   [107,0,2,"The contrast survives without filtering. This does not establish that discarded windows are reliable or justify removing quality checks."]
+ ];
+ function rankPair(){
+   const row=cases[$("method").selectedIndex];
+   text("points",(row[0]+row[1]/2)+" of 109");
+   const labels=["correct","tied","wrong"];
+   $("split").replaceChildren(...labels.map((label,i)=>{
+     $("stack").children[i].style.width=(100*row[i]/109)+"%";
+     const entry=document.createElement("span");
+     entry.textContent=row[i]+" "+label;
+     return entry;
+   }));
+   text("reason",row[3]);
+ }
+ $("method").onchange=rankPair;
+ rankPair();
+ coverage();
+}

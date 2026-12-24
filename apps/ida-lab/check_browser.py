@@ -18,6 +18,38 @@ with TemporaryDirectory() as tmp, sync_playwright() as pl:
         assert not errs,errs
         assert p.evaluate('document.documentElement.scrollWidth')<=width
     check()
+    # Replay both archive controls before starting the separate timed task.
+    from collections import Counter
+    import ast
+    saved=(site.parent/'apps/ida-lab/coverage/audit.txt').read_text(encoding='utf8')
+    groups=ast.literal_eval(saved.split('usable set and count ')[1].splitlines()[0])
+    selectors=p.locator('#leads button')
+    keys=[s.upper() for s in selectors.all_text_contents()]
+    assert keys==['O1','OZ','O2','AF7','AF8']
+    oldmask=31
+    for i in range(32):
+        mask=31^(i^(i>>1))
+        if i: selectors.nth((mask^oldmask).bit_length()-1).click()
+        oldmask=mask
+        chosen={v for k,v in enumerate(keys) if mask&(1<<k)}
+        counts=Counter()
+        for names,n in groups:
+            counts[frozenset(chosen.intersection(names))]+=n
+        none=counts.pop(frozenset(),0)
+        gain=sum(n//2 for n in counts.values())
+        assert p.locator('#passgrid i').count()==109
+        assert p.locator('#passgrid .ok').count()==109-none
+        assert p.locator('#maxgain').text_content()==f'{gain} of 109'
+        assert p.locator('#gainpoints').text_content()==f'{gain*100/109:.2f}'
+        check()
+    pairs=(site.parent/'apps/ida-lab/coverage/pairs.txt').read_text(encoding='utf8')
+    for j,key in enumerate(['quality','gated','oracle','unfiltered']):
+        p.select_option('#method',index=j)
+        line=next(row.split() for row in pairs.splitlines() if row.startswith(key+' '))
+        assert float(p.locator('#points').text_content().split()[0])==float(line[-1])
+        assert [int(s.split()[0]) for s in p.locator('#split span').all_text_contents()]==[int(line[k]) for k in (2,4,6)]
+        check()
+    print(width,'OK: 32 lead sets and four comparisons against archive counts')
     for key in ['note','quiet','stay']:
         p.click('#'+key)
         assert p.locator('#dismiss').is_visible()

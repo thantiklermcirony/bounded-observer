@@ -70,12 +70,12 @@
 </script>
 <!-- discovery:end -->
 </head><body><a class="skip" href="#main">Skip to the lab</a>
-<header><a class="brand" href="ida.html"><img src="media/mark.svg" alt="" width="31" height="31">IDA <span>/ Recoverability Lab</span></a><nav><a href="#pause">Quiet pause</a><a href="#task">Visual task</a><a href="#read">Inspect a run</a><a href="https://github.com/thantiklermcirony/bounded-observer/tree/main/apps/ida-lab">Source ↗</a></nav></header>
+<header><a class="brand" href="ida.html"><img src="media/mark.svg" alt="" width="31" height="31">IDA <span>/ Recoverability Lab</span></a><nav><a href="#pause">Quiet pause</a><a href="#task">Visual task</a><a href="#read">Inspect a run</a><a href="#coverage">EEG coverage</a><a href="https://github.com/thantiklermcirony/bounded-observer/tree/main/apps/ida-lab">Source ↗</a></nav></header>
 <main id="main">
 <section class="lead"><div><div class="kicker">I Develop Awareness &nbsp; / &nbsp; 01</div>
 <h1>Same reading.<br>Same recovery?</h1>
 <p>Two people can arrive at the same reading by different paths. Can the path tell us who is ready for the next task?</p>
-<p class="small">Here “centre” means a person's own starting reference. A return to that point leaves the next response an open question.</p>
+<p class="small">The plot measures distance from a starting reference. Only the person can tell us whether changing focus felt easier.</p>
 <div class="links"><a class="go" href="#task">Try the visual task ↓</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/apps/ida-lab/PROTOCOL.md">Read the test</a></div></div>
 <div class="plot"><div class="line"><strong>Two routes back</strong><span class="badge">Invented data</span></div>
 <svg id="curve" viewBox="0 0 460 240" role="img" aria-label="Two invented trajectories end at the same displacement. The later excursion leaves a larger weighted history."></svg>
@@ -85,7 +85,7 @@
 <div class="line stats"><div>Last distance<b>0.50 both</b></div><div>Early residue<b id="early"></b></div><div>Late residue<b id="late"></b></div></div>
 <p>Residue weights earlier distances above 1. Move the slider to change how quickly history fades. The proposed test fixes it at 20 seconds.</p></div></section>
 <section class="test" id="pause"><article><div class="kicker">Optional · Outside the experiment</div>
-<h2>What would you like back?</h2><p>Space to think, a way to pick up a task later, or time to stay with what matters? You decide. Nothing in this panel is recorded. Skip it before a measured run.</p><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/apps/ida-lab/CENTRE.md">How to test whether it helps ↗</a></article>
+<h2>What would you like back?</h2><p>Space to think, a way to pick up a task later, or time to stay with what matters? You decide. Nothing in this panel is recorded. Skip it before a measured run.</p><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/apps/ida-lab/coverage/Centre.md">How to test a private return cue ↗</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/apps/ida-lab/CENTRE.md">How to test whether it helps ↗</a></article>
 <div class="inspect"><div class="controls" id="options"><button id="quiet">Quiet</button><button id="note">Leave a note</button><button id="stay">Stay with it</button></div>
 <p id="cue" aria-live="polite">Choose a pause or carry on. There is no timer or score.</p>
 <button id="dismiss" hidden>Close suggestion</button></div></section>
@@ -106,7 +106,30 @@
 <a href="https://github.com/thantiklermcirony/bounded-observer/tree/main/apps/ida-lab">Get the reader and file format ↗</a></article>
 <div class="inspect"><label for="file">Open a local analysis JSON file</label><input type="file" id="file" accept=".json,application/json">
 <p class="small">The file stays in this tab. Choose the analysis output, not the browser event log.</p>
-<div id="result" aria-live="polite">Waiting for an analysis.</div><select id="trial" hidden aria-label="Select trial"></select><div id="sample"></div></div></section><section class="lower"><div class="kicker">04 &nbsp; / &nbsp; The evidence</div><h2>What would change our minds?</h2>
+<div id="result" aria-live="polite">Waiting for an analysis.</div><select id="trial" hidden aria-label="Select trial"></select><div id="sample"></div></div></section><section id="coverage" class="test"><article>
+<div class="kicker">04 &nbsp; / &nbsp; Archived recordings</div>
+<h2>How often can EEG help choose?</h2>
+<p>Start with 109 eyes-open recordings. Pick the leads available to the reader. Each needs 12 usable windows out of 15 and a measurable spread during the first minute.</p>
+<div class="controls" id="leads" role="group" aria-label="Select available electrodes">
+<button aria-pressed="true">O1</button><button aria-pressed="true">Oz</button><button aria-pressed="true">O2</button><button aria-pressed="true">AF7</button><button aria-pressed="true">AF8</button>
+</div><p class="small">Now imagine one choice on each occasion, a reminder or quiet. Compare extra EEG information with the best rule that already knows which leads passed. Both use the same fallback on failures.</p>
+<a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/apps/ida-lab/coverage/README.md">Proof and calibration data ↗</a></article>
+<div class="plot" aria-live="polite"><div class="line"><strong>Usable references</strong><span class="badge">Archive replay</span></div>
+<div id="passgrid" aria-hidden="true"></div>
+<div class="line keys"><span id="passes"></span><span id="without"></span></div>
+<div class="line stats"><div>Maximum added successes<b id="maxgain"></b></div><div>Percentage points<b id="gainpoints"></b></div></div>
+<p>This ceiling applies to a hypothetical choice on this exact list. These recordings have eye labels. They have no ratings of relief.</p></div></section>
+<section id="paired" class="test"><article>
+<div class="kicker">05 &nbsp; / &nbsp; The paired test</div>
+<h2>What if the reader were perfect?</h2>
+<p>Compare eyes open with eyes closed for the same person. Only 11 of 109 pairs have a common posterior lead that passed on both runs. Here the lead set stays fixed at O1, Oz and O2.</p>
+<p class="small">Try a simple fallback, use alpha when eligible, or supply a perfect answer on those 11. The unfiltered calculation is a separate diagnostic.</p>
+<a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/apps/ida-lab/coverage/Pairs.md">Read the full comparison ↗</a></article>
+<div class="inspect"><label for="method">Ranking rule</label>
+<select id="method"><option>Quality alone</option><option selected>Alpha when eligible</option><option>Perfect when eligible</option><option>Unfiltered comparison</option></select>
+<div aria-live="polite"><div class="line"><strong id="points"></strong><span>Half credit for ties</span></div>
+<div id="stack" aria-hidden="true"><i></i><i></i><i></i></div><div id="split" class="line"></div><p id="reason" class="small"></p></div></div></section>
+<section class="lower"><div class="kicker">06 &nbsp; / &nbsp; The evidence</div><h2>What would change our minds?</h2>
 <div class="cards"><div><b>01 / Measurement</b><h3>Can we read a known contrast?</h3><p>In 107 of 109 public EEG pairs, posterior alpha power was higher with eyes closed. The median ratio was 3.78. The separate quality filter rejected too much data to calibrate at AF7 in any of the 109 eyes-open runs.</p><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/apps/ida-lab/BASELINE.md">Reference test ↗</a> · <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/apps/ida-lab/PLACEMENT.md">Calibration failure ↗</a></div>
 <div><b>02 / Prediction</b><h3>Does history earn its place?</h3><p>Six training sessions. Six later sessions. Every model gets the same eligible trials. In one simulated test, an ordinary model beat IDA even with an outcome built from IDA’s formula.</p><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/apps/ida-lab/PROTOCOL.md">How it can fail ↗</a></div>
 <div><b>03 / Feedback</b><h3>Does it help without the device?</h3><p>Still open. Compare real feedback with matched replay, then test a new task without prompts. No benefit in people has been demonstrated here.</p><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/apps/ida-lab/EVIDENCE.md">Evidence and limits ↗</a></div></div></section></main>

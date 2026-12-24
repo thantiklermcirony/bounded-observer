@@ -2,7 +2,7 @@
 
 [Proof directory](README.md) · [Claim crosswalk](claims.md) · [Source folder](../apps/ida-lab/)
 
-Conditional results about a binary choice with conflicting costs. The inputs include the cue laws and losses. This research model does not establish any effect of prompting or any clinical benefit.
+Conditional bounds on a binary choice. Choice uses cue laws and losses. Reach bounds the possible extra gain given fixed group sizes and two permitted actions. This research model does not establish any effect of prompting or any clinical benefit.
 
 [Lab and protocol](../apps/ida-lab/README.md) · [Earlier IDA models](ida/README.md) · [Try the lab](https://thantiklermcirony.github.io/bounded-observer/ida-lab.html)
 
@@ -11,6 +11,7 @@ These proofs have a separate mathlib environment. Rebuilding this index checks t
 | Module | Purpose | Named results |
 | --- | --- | ---: |
 | [Choice](#choice) | Value of an additional observation for a binary decision | 23 |
+| [coverage.Reach](#coveragereach) | How much can EEG add once we know which leads work? | 9 |
 
 ## Choice
 
@@ -41,3 +42,19 @@ These proofs have a separate mathlib environment. Rebuilding this index checks t
 | [`Choice.asymmetric_floor`](../apps/ida-lab/Choice.lean#L282) | — | — |
 | [`Choice.asymmetric_witness`](../apps/ida-lab/Choice.lean#L294) | — | — |
 | [`Choice.opposite_decisions_same_tv`](../apps/ida-lab/Choice.lean#L302) | — | — |
+
+## coverage.Reach
+
+[Open `apps/ida-lab/coverage/Reach.lean`](../apps/ida-lab/coverage/Reach.lean) · 54 lines · [Study](../apps/ida-lab/coverage/README.md) · [Compiler report](../apps/ida-lab/coverage/Reach-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`Reach.group`](../apps/ida-lab/coverage/Reach.lean#L10) | — | — |
+| [`Reach.half`](../apps/ida-lab/coverage/Reach.lean#L13) | — | — |
+| [`Reach.gainLimit`](../apps/ida-lab/coverage/Reach.lean#L17) | — | — |
+| [`Reach.sharper`](../apps/ida-lab/coverage/Reach.lean#L23) | — | — |
+| [`Reach.refine`](../apps/ida-lab/coverage/Reach.lean#L25) | — | — |
+| [`Reach.oddLoss`](../apps/ida-lab/coverage/Reach.lean#L28) | — | — |
+| [`Reach.roster`](../apps/ida-lab/coverage/Reach.lean#L30) | — | — |
+| [`Reach.margin`](../apps/ida-lab/coverage/Reach.lean#L35) | — | — |
+| [`Reach.rangeCost`](../apps/ida-lab/coverage/Reach.lean#L39) | — | — |
