@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What survives a change of record? · R124</title>
+<style>
+*{box-sizing:border-box}body{--ink:#152f32;--dim:#455e5c;--teal:#006456;--line:#bccdc6;--orange:#ae3f21;--yellow:#f6d889;background:#f5f5ee;color:var(--ink);font:16px/1.57 system-ui,sans-serif;margin:0}main,header,footer{width:min(1080px,92vw);margin:auto}
+header,footer,.row,.buttons,.read{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header,footer{padding:23px 0;border-bottom:1px solid var(--line)}footer{border-top:1px solid var(--line);padding:26px 0 45px}a{color:var(--teal);text-underline-offset:4px}button,input{cursor:pointer;accent-color:var(--teal)}button{color:var(--ink);border:1px solid var(--line);background:transparent;padding:9px 15px;border-radius:7px;font:600 14px system-ui}button:hover{border-color:var(--teal)}button[aria-pressed=true]{color:white;background:var(--teal);border-color:var(--teal)}input{display:block;width:100%;margin:12px 0 18px}button:focus-visible,input:focus-visible{outline:3px solid #ec9543;outline-offset:3px}
+h1,h2,h3,p{margin:0}h1,h2{text-wrap:balance;font-family:Georgia,serif;line-height:1.08;font-weight:400;letter-spacing:-.035em}h1{font-size:clamp(48px,7.2vw,88px);margin:14px 0}h2{font-size:clamp(30px,4vw,43px);margin:9px 0 18px}h3{font-size:18px}p{color:var(--dim);margin:10px 0 16px}strong{color:var(--ink)}.intro{max-width:790px;padding:44px 0 30px}.intro p{font-size:19px;max-width:740px}.tag,.small{font:700 12px/1.5 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--teal)}.small{color:var(--dim);font-size:11px}.buttons{justify-content:flex-start;gap:7px}.module{display:grid;grid-template-columns:1fr 1.28fr;gap:5%;align-items:center;padding:42px 0;border-top:1px solid var(--line)}.module>*{min-width:0}.dark{background:#0c3839;color:#fafbf6;padding:25px;border-radius:16px}.dark .small{color:#acd2cc}.dark p{color:#d2e2df;margin-bottom:0;font-size:14px}.big{font:500 clamp(32px,4vw,53px)/1.18 Georgia,serif;letter-spacing:-.025em;font-variant-numeric:tabular-nums}.dark .big{color:var(--yellow)}svg{width:100%;display:block;overflow:visible}svg text{font:13px ui-monospace,monospace;fill:#c8deda}.box{background:#e5ede6;border-radius:14px;padding:25px}.read{margin:18px 0 6px}.read b,.row b{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}.number{color:var(--teal);font-size:25px}.bar{background:#c5d7cb;height:10px;border-radius:10px;margin:15px 0;overflow:hidden}.bar i{background:var(--teal);height:100%;display:block}.pair{display:grid;grid-template-columns:1fr 1fr;gap:24px}.pair>div{min-width:0;padding:24px;background:#e7ede6;border-radius:12px}.pair p{font-size:15px}.note{font-size:14px}.last{padding:38px 0;border-top:1px solid var(--line)}.last>p{max-width:780px}.minor{font-size:14px}.narrow{max-width:650px}.warn{color:var(--orange)}.unit{font-weight:650}.rlabel{font-size:14px}
+@media(max-width:750px){.module,.pair{grid-template-columns:1fr;gap:22px}.module{padding:27px 0}.intro{padding:24px 0 14px}.intro p{font-size:17px}.dark,.box,.pair>div{padding:18px}.read b{font-size:19px}.row b{font-size:19px}.buttons{gap:6px}button{padding:9px 11px}.dark svg text{font-size:17px}header{gap:6px}header,footer{font-size:14px}}
+
+.legend{display:flex;flex-wrap:wrap;gap:20px}.legend b{font-size:19px;display:block;font-weight:600;font-variant-numeric:tabular-nums}.legend div{flex:1;min-width:105px}.legend div:nth-child(1){color:var(--yellow)}.legend div:nth-child(2){color:#84e3d0}.dark p{min-height:3em}
+h1{font-size:clamp(44px,6.5vw,82px)}.intro{max-width:1000px}.intro p{max-width:780px}.dark{background:#102f35}.dark p{font-size:15px}.dark .big{font-size:clamp(27px,3vw,38px);margin-top:6px;min-height:2.4em}.box .big{color:var(--teal)}.tab{color:var(--ink);min-width:0;text-align:center;font-variant-numeric:tabular-nums}.tab small{display:block;color:var(--dim);font-size:14px}.tab b{font:500 clamp(21px,3vw,30px) Georgia}.compare{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin:18px 0}.pair{gap:15px}.pair a{font-weight:600}.meter{height:12px;background:#c5d6cb;margin:8px 0 12px;border-radius:2px;position:relative}.meter span{position:absolute;height:100%;border-radius:2px}.faint{border-top:1px solid var(--line);padding-top:14px;margin-top:15px}.buttons{margin:14px 0}.buttons button{flex-wrap:nowrap}#rWalk{height:auto;margin:0 0 6px}#rWalk text{font:15px ui-monospace,monospace}.key{display:flex;font:14px system-ui;color:#b8dbd6;gap:15px;margin:7px 0 10px;flex-wrap:wrap}.key span:before{content:"";display:inline-block;width:.7em;height:.7em;border-radius:50%;background:var(--c);margin-right:6px}.stat{color:var(--teal);font-weight:600;font-size:19px}.mini{font-size:14px}#reading{min-height:5em}.more{border-left:3px solid #b34b26;padding:0 0 0 14px;margin:28px 0}.sub{font-size:14px;color:var(--dim);margin-top:6px}#condition{min-height:4.2em}.axis{display:flex;justify-content:space-between;font:13px ui-monospace,monospace;color:var(--dim)}.dark .read b{font-size:18px}
+@media(max-width:750px){.module{grid-template-columns:1fr}#rWalk text{font-size:18px}.dark .big{min-height:1.5em}.intro{padding-top:28px}.dark p{font-size:14px}.key{gap:10px;font-size:12px}#reading{min-height:0}.tab small{font-size:12px}}@media(max-width:400px){#rWalk text{font-size:20px}.dark .read b{font-size:15px}.tab b{font-size:19px}.read b{font-size:17px}}
+
+#chart text{font-size:15px}.dark .big{min-height:0}#story{min-height:6em}.dark .small{color:#b6d9d0}.axis small{font-size:12px}.mini span{display:inline-block}.mini{margin:0}.score{padding:14px 0 6px}.score .bar{margin:7px 0 11px}.bar i{background:#007967}.bar.alt i{background:#ad4a25}label{display:block;font-weight:600}#notice{min-height:4.8em}.stat{font-size:17px}.big{font-size:clamp(29px,4vw,42px)}.intro p{margin-bottom:6px}.key{margin-top:15px}.bar i{transition:width .15s}.legend{margin:16px 0}.intro{padding-top:32px}.pill{background:#f3dfad;padding:2px 6px;border-radius:3px;font-weight:600}.muted{font-size:14px;color:var(--dim)}.dark a{color:white}.dark .read{margin:11px 0 0}.dark .read b{color:#f6d889}.panel{background:#123e42;padding:10px 16px;border-radius:10px}#collect{font-size:clamp(24px,3vw,36px)}.num{font-variant-numeric:tabular-nums}nav{display:flex;gap:15px;flex-wrap:wrap}
+@media(max-width:750px){#chart text{font-size:19px}#story,#notice{min-height:0}.dark .big{font-size:28px}.legend{margin:10px 0}.legend b{font-size:17px}.row b{font-size:17px}.module{gap:16px}.intro p{margin-bottom:11px}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+select{font:inherit;color:inherit;background:#fff;border:1px solid var(--line);border-radius:5px;padding:4px 12px}#tokens{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:16px 0 22px}#tokens div{display:flex;flex-wrap:wrap;gap:5px}#tokens span{display:block;flex:1;min-width:19%;text-align:center;border-radius:5px;font:bold 19px monospace;padding:11px 0;color:#102f35;background:#f6d889}#tokens div+div span{background:#84e3d0}.dark .bar{background:#295057}.dark .bar i{background:#f6d889}.dark .bar.alt i{background:#84e3d0}.read span{max-width:78%}.labnum{font-size:21px;color:var(--yellow)}#graph{margin:10px 0 3px}#graph text{font-size:17px}#paths text{font-size:19px;fill:var(--ink)}.buttons[role=group]{gap:6px}.dark p{min-height:0}.row select{max-width:100px}.box .buttons{margin-top:10px}.module{grid-template-columns:1fr 1.18fr}.box .sub{margin-top:9px}@media(max-width:750px){.module{grid-template-columns:1fr}#graph text{font-size:20px}}
+@media(max-width:470px){#tokens span{min-width:35%;font-size:14px}}
+</style><meta name="description" content="An extra independent bit halves a squared distance while leaving decisions intact. A capped decision cost gives a different test.">
+<!-- discovery:start -->
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R124/">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R124/">
+<meta property="og:title" content="What survives a change of record? · R124">
+<meta property="og:description" content="An extra independent bit halves a squared distance while leaving decisions intact. A capped decision cost gives a different test.">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What survives a change of record? · R124">
+<meta name="twitter:description" content="An extra independent bit halves a squared distance while leaving decisions intact. A capped decision cost gives a different test.">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta name="twitter:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R124/",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R124/",
+ "name": "What survives a change of record? · R124",
+ "description": "An extra independent bit halves a squared distance while leaving decisions intact. A capped decision cost gives a different test.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ },
+ "dateModified": "2026-12-25"
+}
+</script>
+<!-- discovery:end -->
+</head>
+<body><div style="font:500 14px/1.5 system-ui;padding:9px 4%;background:#123f38;color:white"><a style="color:white;text-decoration:underline" href="../../records.html#R124">← R124 · All studies</a> &nbsp; / &nbsp; <a style="color:white;text-decoration:underline" href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-25/Inside-R124/index.html">Source</a></div><header><b>Bounded Observer &nbsp; / &nbsp; R124</b><nav><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/holding/Inside-R124/README.md">Papers in order</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/holding/Inside-R124/Checks.md">Proofs &amp; checks</a></nav></header>
+<main><section class="intro"><div class="tag">Research notebook &nbsp; · &nbsp; 25 December 2026</div><h1>What survives a change of record?</h1><p>Write a single bit. Copy it onto a larger device. You can still recover the original perfectly. How much has changed? The answer depends on what you ask the device to preserve.</p></section>
+<section class="module"><div><div class="tag">01 &nbsp; / &nbsp; Two rules</div><h2>Add a coin. Keep the bit.</h2>
+<p>The first digit is the message. Append independent fair coins. Ignore those extra digits to read the original. The squared-distance price of forgetting it changes each time.</p>
+<div class="buttons" id="coins" role="group" aria-label="Extra coins"><button id="coin0">None</button><button id="coin1">1 coin</button><button id="coin2">2 coins</button><button id="coin3">3 coins</button></div>
+<p class="note">Both scores start at one for a fair bit. The left and right groups always remain perfectly distinguishable.</p>
+<a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/holding/Inside-R124/Shape/Merge.md">Why squared distance appears</a> · <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/holding/Inside-R124/Shape/Split.md">Why entropy survives</a></div>
+<div class="dark"><div class="small">Possible codes &nbsp; / &nbsp; zero and one</div><div id="tokens"></div>
+<div class="read"><span>Balanced squared loss</span><b id="outcome" aria-live="polite"></b></div><div class="bar"><i id="price"></i></div>
+<div class="read"><span>Recoverable information</span><b>1 bit</b></div><div class="bar alt"><i style="width:100%"></i></div>
+<p>Recovering the original needs only the first digit. The spare coins can be freshly sampled.</p></div></section>
+<section class="module"><div><div class="tag">02 &nbsp; / &nbsp; An exact limit</div><h2>Put a ceiling on mistakes.</h2><p>Give an observer a maximum penalty for any wrong report. Even the best possible scoring rule then misses the ideal information value somewhere. One set of distinguishable preparations forces the error.</p><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/holding/Inside-R124/Shape/Cap.md">Derivation and finite-device bound</a></div>
+<div class="box"><div class="row"><label for="dim">State dimension</label><select id="dim"><option>2</option><option>4</option><option>8</option><option>16</option><option>64</option><option>256</option></select></div>
+<div class="read"><label for="cap">Maximum penalty</label><b id="B"></b></div><input id="cap" type="range" min="0" max="16" value="8"><div class="axis"><span>0</span><span>16</span></div>
+<div class="faint small">Smallest worst error · bits</div><div class="big" id="bound" aria-live="polite"></div><div class="sub" id="rare"></div>
+<p class="note">Assumes a free report for every known state and unrestricted report count. Finitely many reports force a larger error for positive caps.</p></div></section>
+<section class="module"><div><div class="tag">03 &nbsp; / &nbsp; Quantum phase</div><h2>Every pair agrees.</h2><p>Three marked paths lead to a hub or a ring. Each edge costs a tick. Ask for the phase symbol and minimize the mean squared distance the record moves. Compare two paths, then three.</p>
+<div class="buttons" id="modes" role="group" aria-label="Paths and required success"><button id="two">2 · perfect</button><button id="near">3 · 99%</button><button id="perfect">3 · perfect</button></div>
+<a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/holding/Inside-R124/Move/README.md">Reader model</a> · <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/holding/Inside-R124/Shape/Examples.md">Optimal prices</a></div><div class="box">
+<svg id="paths" viewBox="0 0 450 174" role="img" aria-label="Three outer vertices around one midpoint, and three alternating vertices on a ring"></svg>
+<div class="row"><span>Hub</span><b id="hub"></b></div><div class="bar"><i id="hbar"></i></div>
+<div class="row"><span>Ring</span><b id="ring" aria-live="polite"></b></div><div class="bar alt"><i id="rbar"></i></div>
+<div class="sub">Minimum squared ticks. The ring has a different midpoint for each marked pair.</div></div></section>
+<section class="module"><div><div class="tag">04 &nbsp; / &nbsp; Memory</div><h2>Has the sign really gone?</h2><p>A finite register rotates a spin. Three checks at scales 4, 14 and 25 all suggest a coin flip. Look between them. A narrow return makes the sign almost perfectly readable.</p>
+<a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/holding/Inside-R124/Lines/README.md">Finite clock</a> · <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/holding/Inside-R124/Reference/README.md">How to keep the sign</a></div>
+<div class="box"><div class="small">4,096 levels &nbsp; / &nbsp; choose a scale</div><div class="buttons" id="times" role="group" aria-label="Observation scale"><button id="at4">4</button><button id="return">11.88574547</button><button id="at14">14</button><button id="at25">25</button></div><div class="big" id="read" aria-live="polite"></div><div class="bar"><i id="sbar"></i></div><div class="axis"><span>Chance · 50%</span><span>100%</span></div><p class="note">Best spin-only success at selected calculated times. For this evenly spaced family, 10,144 levels are needed to stay at or below 51% throughout the interval.</p></div></section>
+<section class="module"><div><div class="tag">05 &nbsp; / &nbsp; Published data</div><h2>The timing was close. The depth was off.</h2><p>In a clock interference experiment, a simple model fitted through 36 microseconds places the later minimum near 47.36 with an extrapolated control. The lowest measured point is at 48. Switch the control to see the error.</p>
+<div class="buttons" id="controls" role="group" aria-label="Control curve"><button id="extend">Extrapolated</button><button id="measure">Measured</button></div><p class="note">Retrospective comparison of plotted centers from Margalit et al., Fig. 3. The complete figure was visible before fitting. Magnetic gradients simulated clock differences.</p><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/holding/Inside-R124/Lab/README.md">Method and original source</a> · <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-25/Inside-R124/Lab/figure3.csv">Points</a></div>
+<div class="dark"><div class="small">Visibility &nbsp; / &nbsp; pulse length in μs</div>
+<svg id="graph" role="img" aria-label="Fit and later clock visibility measurements, with a measured dip well below the curve at 48 microseconds" viewBox="0 0 500 290"></svg>
+<div class="key"><span style="--c:#f6d889">Clock data</span><span style="--c:#84e3d0">Model</span><span style="--c:#95a6b3">Control data</span></div>
+<div class="read"><span>Measured at 48 μs</span><b>0.1977</b></div><div class="read"><span>Model at 48 μs</span><b id="lab" aria-live="polite"></b></div></div></section>
+<section class="last"><h2>Where does this leave the observer?</h2><p>Costs depend on the available actions. Information depends on what can still be recovered. The clock experiment supplies a real comparison for one interference model. It does not test the proposed gravitational dynamics or identify a unique law of nature.</p><div class="pair"><div><h3>Follow the record</h3><p>Can a reader store the sign, pass it on, then undo the experiment?</p><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/holding/Inside-R124/Axis/README.md">Autonomous readers</a> · <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/holding/Inside-R124/Cycle/README.md">A clock that returns</a></div><div><h3>Check the arguments</h3><p>Inspect the assumptions, failures and distinction between written proofs and individual Lean steps.</p><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/holding/Inside-R124/Checks.md">Verification guide</a> · <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/holding/Inside-R124/README.md">All papers</a></div></div></section></main>
+<footer><b>Daniel John Murray</b><span>Research draft &nbsp; · &nbsp; Bounded Observer R124</span></footer><script>
+const $=x=>document.getElementById(x),label=(k,v)=>$(k).textContent=v,width=(k,v)=>$(k).style.width=v+'%';
+function choice(id,start,action){
+ const bs=[...$(id).querySelectorAll('button')];
+ bs.forEach((b,i)=>b.onclick=()=>{bs.forEach(j=>j.setAttribute('aria-pressed',j===b));action(i)});
+ bs[start].click()
+}
+choice('coins',1,i=>{
+ let k=2**i;
+ $('tokens').innerHTML=[0,1].map(m=>'<div>'+Array.from({length:k},(_,j)=>'<span>'+m+(i?j.toString(2).padStart(i,'0'):'')+'</span>').join('')+'</div>').join('');
+ label('outcome',i?'1/'+k:'1');width('price',100/k)
+});
+function penalty(){let b=+$('cap').value,d=+$('dim').value,z=1+(d-1)*2**(-b);
+ label('B',b);label('bound',Math.log2(z).toFixed(6));label('rare',d===2?'Worst-case probabilities of '+(100/z).toFixed(4)+'% and '+(100-100/z).toFixed(4)+'%.':'One preparation has weight '+(100/z).toFixed(4)+'%. The remaining '+(100-100/z).toFixed(4)+'% is shared equally by the other '+(d-1)+' preparations.')}
+$('dim').onchange=$('cap').oninput=penalty;penalty();
+function circle(x,y,r,c){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'}
+function tx(x,y,m){return '<text text-anchor="middle" x="'+x+'" y="'+y+'">'+m+'</text>'}
+function line(p,c,w){return '<polyline fill="none" points="'+p.map(a=>a.join(',')).join(' ')+'" stroke="'+c+'" stroke-width="'+w+'"/>'}
+choice('modes',2,i=>{
+ let h=[1,.982,1][i],r=[1,2.2781,2.6667][i];
+ label('hub',h);label('ring',r);width('hbar',100*h/3);width('rbar',100*r/3);
+ let s='';
+ for(let x of [106,344]){
+  let pts=Array.from({length:6},(_,j)=>[x+68*Math.sin(j*Math.PI/3),89-68*Math.cos(j*Math.PI/3)]);
+  if(x===344)s+=line([...pts,pts[0]],'#6e928e',3);
+  else{s+=pts.filter((a,j)=>j%2===0).map(a=>line([a,[x,89]],'#6e928e',3)).join('')+circle(x,89,8,'#6e928e')}
+  pts.forEach(([u,v],j)=>{if(j%2===0){s+=circle(u,v,17,!i&&j===4?'#ced9d4':'#f6d889')+tx(u,v+6,'ABC'[j/2])}else if(x===344)s+=circle(u,v,8,'#6e928e')})
+ }$('paths').innerHTML=s
+});
+choice('times',0,i=>{label('read',i===1?'99.99999%':'50.0000%');width('sbar',i===1?99.99998:0)});
+const rows=[[0.0, 0.43844, 0.60458, 0.472630845, 0.459744922], [2.0, 0.37483, 0.58101, 0.399355147, 0.373993247], [4.0, 0.30412, 0.61487, 0.31632067, 0.314060204], [6.0, 0.23661, 0.62678, 0.227672777, 0.230839881], [8.0, 0.14554, 0.61831, 0.141630053, 0.141915646], [10.0, 0.08741, 0.60618, 0.088631979, 0.087226018], [12.0, 0.1357, 0.64256, 0.126045244, 0.131728872], [14.0, 0.19268, 0.63593, 0.205794471, 0.213241679], [16.0, 0.28421, 0.6119, 0.288616757, 0.288284148], [18.0, 0.35744, 0.63936, 0.365006876, 0.381642209], [20.0, 0.44531, 0.63089, 0.431107772, 0.445596693], [22.0, 0.51396, 0.6103, 0.484693945, 0.485520362], [24.0, 0.52975, 0.61922, 0.524437435, 0.533986918], [26.0, 0.55583, 0.61053, 0.549729999, 0.552898406], [28.0, 0.56087, 0.60252, 0.560628893, 0.557486344], [30.0, 0.54851, 0.60298, 0.557832404, 0.556152387], [32.0, 0.52769, 0.60526, 0.542662772, 0.544077175], [34.0, 0.51533, 0.56865, 0.517054769, 0.487947304], [36.0, 0.43364, 0.5865, 0.483555355, 0.471530574], [38.0, 0.43112, 0.55538, 0.445337888, 0.411984931], [40.0, 0.3746, 0.52128, 0.406213345, 0.353373521], [42.0, 0.33227, 0.56865, 0.370554509, 0.352301673], [44.0, 0.23638, 0.5508, 0.342918179, 0.3163824], [46.0, 0.26133, 0.54073, 0.327080953, 0.29680788], [48.0, 0.19771, 0.55789, 0.324623614, 0.304496107], [50.0, 0.25629, 0.5357, 0.334121682, 0.301504808], [52.0, 0.27025, 0.52975, 0.351895777, 0.314607713], [54.0, 0.34005, 0.50091, 0.373647877, 0.316464146], [56.0, 0.36751, 0.55744, 0.395678175, 0.373647437], [58.0, 0.42471, 0.51167, 0.415318657, 0.360673487], [60.0, 0.44485, 0.49085, 0.430907399, 0.359664989], [62.0, 0.49359, 0.52357, 0.441618398, 0.393923133], [64.0, 0.52243, 0.51098, 0.447283354, 0.390123339], [66.0, 0.51098, 0.48101, 0.448238365, 0.368727663], [68.0, 0.52952, 0.4659, 0.44519299, 0.355395966], [70.0, 0.51282, 0.47185, 0.439111865, 0.3556977]];
+choice('controls',0,i=>{
+ const X=x=>47+6.15*x,Y=y=>248-310*y;
+ let s='<rect x="'+X(36)+'" y="23" width="'+(X(70)-X(36))+'" height="225" fill="#1a4448"/>';
+ for(let y of [0,.2,.4,.6])s+=line([[X(0),Y(y)],[X(70),Y(y)]],'#446467',1)+tx(22,Y(y)+6,y.toFixed(1));
+ for(let x of [0,12,24,36,48,60,70])s+=tx(X(x),277,x);
+ s+=tx(157,21,'Fit')+tx(370,21,'Later points');
+ s+=line(rows.map(r=>[X(r[0]),Y(r[3+i])]),'#84e3d0',3.5);
+ rows.forEach(r=>{s+=circle(X(r[0]),Y(r[2]),3.4,'#95a6b3')+circle(X(r[0]),Y(r[1]),4.2,'#f6d889')});
+ s+=line([[X(48),Y(rows[24][1])-7],[X(48),Y(rows[24][3+i])]],'#f6d889',2);
+ $('graph').innerHTML=s;label('lab',rows[24][3+i].toFixed(4))
+});
+</script></body></html>

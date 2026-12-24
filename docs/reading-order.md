@@ -1,5 +1,13 @@
 # How far can a bounded observer get?
 
+**25 December 2026 · [R117–R127](holding/README.md).** Start with [two detectors that agree at first](holding/Inside-R127/Bench/README.md). Then ask what it takes to [keep the very first answer](holding/Inside-R127/Visits/README.md). Compare the [stationary reading](holding/Inside-R127/Plateau/README.md) with the [finite guarantee](holding/Inside-R127/Return/README.md).
+
+Follow the argument back through [a common event for two clocks](holding/R126.md), [the fifth reader](holding/R125.md), [a redundant bit](holding/R124.md), [arrival and memory](holding/R123.md), [the reply](holding/R122.md), [lasting records](holding/R121.md) and [the gravity comparison](holding/R120.md). The first three steps study [a detector that looks reset](holding/R117.md), [a reader that returns the input](holding/R118.md) and [an unknown offset](holding/R119.md).
+
+[Check the named Lean statements](../proofs/holding.md) · [Replay the studies](../papers/records-2026-12-25/CHECKS.md) · [Try the IDA lab](https://thantiklermcirony.github.io/bounded-observer/ida-lab.html)
+
+## Earlier tests of the laws
+
 [R113](observation/R113.md) gives an exact two-clock ambiguity and a three-clock way to resolve it in the gravitating fluid model. [Read the proof](observation/Inside-R113/Trigger/README.md).
 
 Start with [R111](observation/Inside-R111/README.md) for a question about scientific method. Two laws agree on every history the apparatus can prepare. [Turn the wave](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R111/index.html) to see what breaks the symmetry. Then [try R112](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R112/index.html) and read its [short guide](observation/R112.md), [full model](observation/Inside-R112/README.md) or [formal steps](../proofs/observation.md). To see how the apparatus developed, [follow R102–R113 in order](observation/README.md).

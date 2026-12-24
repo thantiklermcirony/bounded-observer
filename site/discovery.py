@@ -36,7 +36,7 @@ CARD_WORDS = "The Bounded Observer. An observer sends a signal across a night sk
 PROGRAMME = ("A research programme about what a finite observer can infer from records. Its theorems have explicit "
              "premises. The connection between the motion of bodies and gravity remains open.")
 MADE = ("Daniel John Murray set the questions and the framework. Claude assisted with the original proofs, code, "
-        "illustrations and manuscripts. OpenAI Codex assisted with the new presentation, audit and echo example. "
+        "illustrations and manuscripts. OpenAI Codex assisted with the later research, manuscripts, code, formal proofs, audit and presentation. "
         "The author is responsible for the claims. These are research materials awaiting independent review.")
 
 # ---------------------------------------------------------------- dates, without a clock
@@ -86,6 +86,8 @@ SHOWS = {
 
 def changed(page):
     """The day of the newest registry entry or release that the page shows, or None."""
+    if re.match(r"^records/Inside-R(?:11[7-9]|12[0-7])/",page) or page in {"ida.html","ida-lab.html","ida-return.html"}:
+        return "2026-12-25"
     if re.match(r"^records/Inside-R[0-9]+/",page):
         return "2026-12-24"
     if re.match(r"^records/R(?:4[1-9]|[5-9][0-9]|10[01])/",page):
@@ -95,8 +97,8 @@ def changed(page):
     if page.startswith("records/"):
         return "2026-12-22"
     if page in {"index.html","observer.html","proofs.html","claims.html","papers.html","labs.html","history.html","records.html"}:
-        return "2026-12-24"
-    if page in {"project.html","echo.html","perspective.html","ida.html","ida-return.html"}:
+        return "2026-12-25"
+    if page in {"project.html","echo.html","perspective.html"}:
         return "2026-12-18"
     if page in PAPERS:
         return LAW.name[-10:]
@@ -205,12 +207,19 @@ def special(page):
             "distribution": {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": BASE + "library-data.json"}}}
     if page == "labs.html":
         return {"@type": "CollectionPage"}
+    if page == "ida-lab.html":
+        return {"@type":"WebPage", "mainEntity":{
+            "@type":"WebApplication", "name":"IDA · Recoverability Lab",
+            "applicationCategory":"EducationalApplication", "operatingSystem":"Web browser",
+            "description":"Compare an independent visual task with the signal history. A separate archived EEG check tests the signal calculation. No clinical benefit is established.",
+            "url":BASE+"ida-lab.html", "author":person()}}
     if page == "ida.html":
         return {"@type":"CollectionPage", "mainEntity":{
             "@type":"ResearchProject", "name":"IDA · I Develop Awareness",
             "description":"Open hypotheses about optional support, lasting function and the limits of finite follow-up. Synthetic examples only. No clinical benefit has been established.",
             "url":BASE+"ida.html", "founder":person(),
-            "subjectOf":[{"@type":"DigitalDocument","name":"IDA questions and tests","url":BASE+"ida-research.json"},
+            "subjectOf":[{"@type":"WebApplication","name":"IDA · Recoverability Lab","url":BASE+"ida-lab.html"},
+                         {"@type":"DigitalDocument","name":"IDA questions and tests","url":BASE+"ida-research.json"},
                          {"@type":"DigitalDocument","name":"IDA research brief","url":BASE+"ida-brief.pdf"}]}}
     return {}
 

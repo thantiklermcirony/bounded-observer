@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two clocks, one record · R126</title>
+<style>
+*{box-sizing:border-box}body{--ink:#152f32;--dim:#455e5c;--teal:#006456;--line:#bccdc6;--orange:#ae3f21;--yellow:#f6d889;background:#f5f5ee;color:var(--ink);font:16px/1.57 system-ui,sans-serif;margin:0}main,header,footer{width:min(1080px,92vw);margin:auto}
+header,footer,.row,.buttons,.read{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header,footer{padding:23px 0;border-bottom:1px solid var(--line)}footer{border-top:1px solid var(--line);padding:26px 0 45px}a{color:var(--teal);text-underline-offset:4px}button,input{cursor:pointer;accent-color:var(--teal)}button{color:var(--ink);border:1px solid var(--line);background:transparent;padding:9px 15px;border-radius:7px;font:600 14px system-ui}button:hover{border-color:var(--teal)}button[aria-pressed=true]{color:white;background:var(--teal);border-color:var(--teal)}input{display:block;width:100%;margin:12px 0 18px}button:focus-visible,input:focus-visible{outline:3px solid #ec9543;outline-offset:3px}
+h1,h2,h3,p{margin:0}h1,h2{text-wrap:balance;font-family:Georgia,serif;line-height:1.08;font-weight:400;letter-spacing:-.035em}h1{font-size:clamp(48px,7.2vw,88px);margin:14px 0}h2{font-size:clamp(30px,4vw,43px);margin:9px 0 18px}h3{font-size:18px}p{color:var(--dim);margin:10px 0 16px}strong{color:var(--ink)}.intro{max-width:790px;padding:44px 0 30px}.intro p{font-size:19px;max-width:740px}.tag,.small{font:700 12px/1.5 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--teal)}.small{color:var(--dim);font-size:11px}.buttons{justify-content:flex-start;gap:7px}.module{display:grid;grid-template-columns:1fr 1.28fr;gap:5%;align-items:center;padding:42px 0;border-top:1px solid var(--line)}.module>*{min-width:0}.dark{background:#0c3839;color:#fafbf6;padding:25px;border-radius:16px}.dark .small{color:#acd2cc}.dark p{color:#d2e2df;margin-bottom:0;font-size:14px}.big{font:500 clamp(32px,4vw,53px)/1.18 Georgia,serif;letter-spacing:-.025em;font-variant-numeric:tabular-nums}.dark .big{color:var(--yellow)}svg{width:100%;display:block;overflow:visible}svg text{font:13px ui-monospace,monospace;fill:#c8deda}.box{background:#e5ede6;border-radius:14px;padding:25px}.read{margin:18px 0 6px}.read b,.row b{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}.number{color:var(--teal);font-size:25px}.bar{background:#c5d7cb;height:10px;border-radius:10px;margin:15px 0;overflow:hidden}.bar i{background:var(--teal);height:100%;display:block}.pair{display:grid;grid-template-columns:1fr 1fr;gap:24px}.pair>div{min-width:0;padding:24px;background:#e7ede6;border-radius:12px}.pair p{font-size:15px}.note{font-size:14px}.last{padding:38px 0;border-top:1px solid var(--line)}.last>p{max-width:780px}nav{display:flex;flex-wrap:wrap;gap:17px;font-size:14px}.intro{max-width:1020px}.intro p{font-size:clamp(18px,2vw,21px);max-width:870px}.dark .row{margin:8px 0}.gold{color:#f6d889}button{padding:9px 12px}.buttons{margin:16px 0 20px}.dark .small{letter-spacing:.07em}.key{display:flex;gap:16px;flex-wrap:wrap;margin:6px 0;font-size:14px}.tag{font-size:13px}#grid{display:grid;grid-template-columns:repeat(17,1fr);gap:3px;padding:15px 0 1px}#grid i{height:49px;background:#c5d7cb;border-radius:4px}#grid .on{background:var(--teal)}#strips{display:grid;grid-template-columns:repeat(28,1fr);gap:3px;margin:15px 0 9px}#strips i{background:#74ccbb;display:block;height:52px;border-radius:4px}#strips .on{background:#f6d889;transform:translateY(-5px)}.sep{border-top:1px solid #719394;margin-top:20px;padding-top:14px}#schedule{margin-top:10px}.limit{font-family:Georgia,serif;font-size:26px;margin-top:8px}#pos{font-size:38px}.dark label{color:#e6f0ea}.status{min-height:46px}#window{accent-color:var(--yellow)}.note{line-height:1.55}.module{grid-template-columns:1fr 1.21fr}.intro h1{font-size:clamp(48px,7.25vw,87px)}.round{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+@media(max-width:760px){.module,.pair{grid-template-columns:1fr;gap:19px}.module{padding:28px 0}.intro{padding:28px 0 16px}.dark,.box,.pair>div{padding:17px}.row.detail{font-size:12px}svg text{font-size:18px}.buttons{gap:5px}.key{gap:8px}button{font-size:13px;padding:8px}.row b{font-size:18px}.tag{font-size:12px}.dark .big{font-size:33px}#grid,#strips{gap:2px}}
+</style></head><body>
+<header><b>Bounded Observer &nbsp; / &nbsp; R126</b><nav><a href="README.md">Read the papers</a><a href="Checks.md">Verify the results</a></nav></header>
+<main>
+<section class="intro"><div class="tag">Daniel John Murray &nbsp; · &nbsp; Research draft &nbsp; / &nbsp; 25 December 2026</div><h1>Two clocks, one record</h1>
+<p>What if the clock, the meter and the observer’s memory all had to live inside the experiment? Follow a signal through a small model universe. Then ask how often its own clock can show the moment we wanted to see.</p></section>
+<section class="module">
+<div><div class="tag">01 &nbsp; / &nbsp; A change in timing</div><h2>Can the meter count through a shared clock?</h2><p>Sixteen switches hold zeros or ones. Both the switches and the meter make small contributions to the energy of one expanding cell. Give each a positive pulse and a negative pulse.</p>
+<div class="row"><label for="zeros">Zeros among 16</label><b id="znum"></b></div><input id="zeros" type="range" min="0" max="16" value="13">
+<div class="buttons" id="program" role="group" aria-label="Pulse schedule"><button id="same">Together</button><button id="reverse">Reversed</button><button id="apart">Separated</button></div>
+<a href="Device/Switches.md">Three-schedule calculation</a></div>
+<div class="dark"><div class="key"><span><i class="round" style="background:#83dfce"></i>Switches</span><span><i class="round" style="background:#f6d889"></i>Meter</span></div>
+<svg id="schedule" viewBox="0 0 460 195" role="img" aria-label="Two rows of signed pulse settings over four intervals"></svg>
+<div class="row sep"><div><div class="small">Count minus eight</div><div class="big" id="j"></div></div><div><div class="small">Ideal meter label</div><div class="big" id="outcome" aria-live="polite"></div></div></div>
+<p class="status" id="why"></p></div></section>
+<section class="module"><div><div class="tag">02 &nbsp; / &nbsp; Locating the answer</div><h2>Has the report arrived?</h2><p>One clock measures the size of the cell. A second uses a radiation component as its time standard. Move the second clock to see where the evolving state should lie.</p>
+<div class="row"><label for="clock">Radiation time T</label><b id="t"></b></div><input id="clock" type="range" min="0" max="76" value="75" step=".25">
+<div class="buttons" id="times" role="group" aria-label="Time preset"><button id="begin">Start</button><button id="middle">During pulses</button><button id="before">Before readout</button><button id="end">Check record</button></div>
+<a href="Packet/README.md">Positive-volume proof</a> · <a href="Time/README.md">Arrival times</a></div>
+<div class="box"><div class="small">Nominal scale at packet center</div><div class="big" id="pos"></div>
+<svg id="track" viewBox="0 0 460 115" role="img" aria-label="A moving packet in a box with a comparison mark at 100"></svg>
+<div class="limit" id="stage"></div><p class="note" id="where"></p>
+<div class="small">The same event, measured two ways</div><p class="note">Add the net flow past scale 100 to any starting mass beyond it. The result equals the probability of finding the report on that side at the selected time. Individual crossings can reverse.</p></div></section>
+<section class="module"><div><div class="tag">03 &nbsp; / &nbsp; A finite clock</div><h2>How rare is the right moment?</h2><p>Keep every clock label representing a time from 74 to 76. The same two-unit window fits into 28 disjoint positions along the journey. Slide the highlighted interval back in time.</p>
+<p>In a stationary history each position must accommodate at least the weight of those labels, up to a tiny packet error. All 28 weights must fit into one probability budget.</p>
+<a href="Finite/README.md">Why the bound holds</a></div>
+<div class="dark"><div class="row"><label for="window">Shifted time window</label><b id="span"></b></div><div id="strips" aria-hidden="true"></div><input type="range" min="0" max="27" id="window" value="27" aria-label="Position of shifted time window">
+<div class="small sep">Maximum share of exact labels in 74–76</div><div class="big">Below 3.572%</div>
+<p>This upper bound applies to a clock-only measurement of the specified stationary history. The answer can still be correct almost every time that window appears.</p></div></section>
+<section class="module"><div><div class="tag">04 &nbsp; / &nbsp; A stronger quantum test</div><h2>How many levels must be entangled?</h2><p>Prepare all 17 counts coherently. Compare the registers in two different bases. Add their probabilities of agreeing. A score higher than 33/17 requires all 17 levels under the trusted measurement assumptions.</p>
+<div class="small">Increase the bank’s pulse strength</div>
+<div class="buttons" id="drift" role="group" aria-label="Pulse calibration error"><button id="d0">0%</button><button id="d1">1%</button><button id="d2">2%</button><button id="d3">3%</button><button id="d4">4%</button><button id="d5">5%</button></div>
+<a href="Device/switches.txt">Simulated scores</a></div>
+<div class="box"><div class="small">Simulated score · together</div><div class="big" id="score"></div>
+<div id="grid" aria-hidden="true"></div><div class="read"><span>Minimum certified levels</span><b id="rank"></b></div><p class="note">This lower bound comes from the two measurements. A lower score alone cannot tell us whether any entanglement was lost.</p></div></section>
+<section class="last"><div class="tag">05 &nbsp; / &nbsp; What would fool us?</div><h2>Two ways to misread the result</h2><div class="pair">
+<div><h3>A second mechanism</h3><p>A direct interaction can reproduce all three ideal readings. Independent evidence about the actual couplings is needed before attributing the result to gravity.</p><a href="Rivals.md">Compare the mechanisms</a></div>
+<div><h3>Only keeping late arrivals</h3><p>In a constructed example, fewer than one in a hundred million reports are wrong overall. More than 99.998% of a carefully selected late sample are wrong.</p><a href="Time/README.md">Check the counterexample</a></div></div>
+<p>This offline guide describes a mathematical model with a specified matter law, controls and quantum probabilities. No laboratory observations are shown.</p></section>
+</main><footer><b>Bounded Observer &nbsp; / &nbsp; R126</b><nav><a href="README.md">All papers</a><a href="Checks.md">Proof map</a></nav></footer>
+<script>
+const $=s=>document.getElementById(s),say=(s,v)=>$(s).textContent=v,seq=n=>Array.from({length:n},(_,i)=>i);
+function active(id,k){[...$(id).querySelectorAll('button')].forEach((b,i)=>b.setAttribute('aria-pressed',k===i))}
+function choice(id,k,act){let bs=[...$(id).querySelectorAll('button')];bs.forEach((b,i)=>b.onclick=()=>{active(id,i);act(i)});bs[k].click()}
+function line(x,y,w,z,c,t){return '<line x1="'+x+'" y1="'+y+'" x2="'+w+'" y2="'+z+'" stroke="'+c+'" stroke-width="'+t+'"/>'}
+function txt(x,y,a,c='#c8deda'){return '<text x="'+x+'" y="'+y+'" style="fill:'+c+'" text-anchor="middle">'+a+'</text>'}
+function pulse(base,arr,col){
+ let s=line(15,base,443,base,'#527578',1);
+ arr.forEach((sg,j)=>{
+ let points=seq(51).map(i=>{let u=i/50;return (15+107*(j+u))+','+(base-sg*37*64*u**3*(1-u)**3)}).join(' ');
+ s+='<polyline points="'+points+'" fill="'+col+'" fill-opacity=".13" stroke="'+col+'" stroke-width="3.5"/>'});
+ return s}
+let mode=0;
+function show(){
+ const n=+$('zeros').value,j=n-8;
+ say('znum',n);say('j',j);say('outcome',j*[1,-1,0][mode]);
+ let s=seq(5).map(i=>line(15+i*107,3,15+i*107,168,'#375c5c',1)+txt(15+i*107,190,4+15*i)).join('');
+ $('schedule').innerHTML=s+pulse(42,[1,-1,0,0],'#83dfce')+pulse(128,[[1,-1,0,0],[-1,1,0,0],[0,0,1,-1]][mode],'#f6d889');
+ say('why',['The pulse settings align. A shared nonlinear response sends the centered count to the meter.','The meter gets the opposite pulse first. The direction of its reading reverses.','The two profiles never overlap. The calibrated meter always returns zero.'][mode])}
+$('zeros').oninput=show;choice('program',0,i=>{mode=i;show()});
+let moments=[0,18,46,75];
+function track(){
+ let t=+$('clock').value,a=1+Math.SQRT2*t,x=a=>20+420*a/128;
+ active('times',moments.indexOf(t));say('t',t);say('pos',a.toFixed(2));
+ let s=line(20,57,440,57,'#9bb5a9',5)+line(x(4),57,x(64),57,'#61b7a7',9)+line(x(68),57,x(78),57,'#b14d2e',9);
+ for(let k of [0,32,64,100,128])s+=line(x(k),48,x(k),67,'#425f59',1)+txt(x(k),88,k,'#193e3f');
+ $('track').innerHTML=s+line(x(100),25,x(100),70,'#103b3d',2)+txt(x(100),18,'Check','#103b3d')+'<circle cx="'+x(a)+'" cy="57" r="10" fill="#006557" stroke="#fff" stroke-width="3"/>';
+ let i=a<4?0:a<64?1:a<68?2:a<78?3:a<99.499?4:a<100.501?5:6;
+ say('stage',['Launch and preparation','Energy pulse slots','Before readout','Writing into memory','Carrying the record','Crossing the mark','Beyond the mark'][i]);
+ say('where',['The state starts wholly at positive scale before spectral filtering.','The two pulse pairs can overlap or stay apart on the green stretch.','At time 46 the two sides can be tested before analysis begins.','Separate operations copy the readings into clean memories.','The report is stored. The packet has yet to cross scale 100.','Part of the packet can lie on either side of the mark.','The comparison packet is wholly past scale 100. The selected deadline range is 74 to 76.'][i])}
+$('clock').oninput=track;choice('times',3,i=>{$('clock').value=moments[i];track()});
+function strips(){let k=+$('window').value,t=74*k/27;say('span',t.toFixed(2)+' – '+(t+2).toFixed(2));$('strips').innerHTML=seq(28).map(i=>'<i class="'+(i==k?'on':'')+'"></i>').join('')}
+$('window').oninput=strips;strips();
+choice('drift',0,i=>{let s=[2,1.97506844,1.90249273,1.78916998,1.64582670,1.48537441][i],rank=Math.ceil(17*(s-1));say('score',s.toFixed(5));say('rank',rank+' of 17');$('grid').innerHTML=seq(17).map(j=>'<i class="'+(j<rank?'on':'')+'"></i>').join('')})
+</script></body></html>

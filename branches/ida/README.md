@@ -10,6 +10,12 @@ You have read a paragraph six times. A good question might free you from a worry
 
 IDA is the measurement and action branch of [The Bounded Observer](../../README.md). The observer has a limited record. Two situations can look identical in that record but respond differently to the same action. The practical test is to find such a pair, name what separates them, and show that acting on the distinction improves something the person values.
 
+## Active work · 25 December 2026
+
+[Open the Recoverability Lab](https://thantiklermcirony.github.io/bounded-observer/ida-lab.html) · [Clone and run](../../apps/ida-lab/README.md) · [What centre means](../../apps/ida-lab/CENTRE.md) · [Corrections to the June mathematics](../../apps/ida-lab/ORIGINAL.md)
+
+The lab pairs static visual tasks and a later response with offline EEG and optional pulse input. The [recorded EEG benchmark](../../apps/ida-lab/BASELINE.md) checks a known eye-condition contrast. The [prediction protocol](../../apps/ida-lab/PROTOCOL.md) is open. No signal or task score establishes a benefit to the person.
+
 ## Two experiments and a longer ambition
 
 | Question | What would change our minds? | Research files |

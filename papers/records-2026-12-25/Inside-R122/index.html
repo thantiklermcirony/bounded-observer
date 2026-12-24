@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Will the answer get back? · R122</title>
+<style>
+*{box-sizing:border-box}body{--ink:#152f32;--dim:#455e5c;--teal:#006456;--line:#bccdc6;--orange:#ae3f21;--yellow:#f6d889;background:#f5f5ee;color:var(--ink);font:16px/1.57 system-ui,sans-serif;margin:0}main,header,footer{width:min(1080px,92vw);margin:auto}
+header,footer,.row,.buttons,.read{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header,footer{padding:23px 0;border-bottom:1px solid var(--line)}footer{border-top:1px solid var(--line);padding:26px 0 45px}a{color:var(--teal);text-underline-offset:4px}button,input{cursor:pointer;accent-color:var(--teal)}button{color:var(--ink);border:1px solid var(--line);background:transparent;padding:9px 15px;border-radius:7px;font:600 14px system-ui}button:hover{border-color:var(--teal)}button[aria-pressed=true]{color:white;background:var(--teal);border-color:var(--teal)}input{display:block;width:100%;margin:12px 0 18px}button:focus-visible,input:focus-visible{outline:3px solid #ec9543;outline-offset:3px}
+h1,h2,h3,p{margin:0}h1,h2{text-wrap:balance;font-family:Georgia,serif;line-height:1.08;font-weight:400;letter-spacing:-.035em}h1{font-size:clamp(48px,7.2vw,88px);margin:14px 0}h2{font-size:clamp(30px,4vw,43px);margin:9px 0 18px}h3{font-size:18px}p{color:var(--dim);margin:10px 0 16px}strong{color:var(--ink)}.intro{max-width:790px;padding:44px 0 30px}.intro p{font-size:19px;max-width:740px}.tag,.small{font:700 12px/1.5 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--teal)}.small{color:var(--dim);font-size:11px}.buttons{justify-content:flex-start;gap:7px}.module{display:grid;grid-template-columns:1fr 1.28fr;gap:5%;align-items:center;padding:42px 0;border-top:1px solid var(--line)}.module>*{min-width:0}.dark{background:#0c3839;color:#fafbf6;padding:25px;border-radius:16px}.dark .small{color:#acd2cc}.dark p{color:#d2e2df;margin-bottom:0;font-size:14px}.big{font:500 clamp(32px,4vw,53px)/1.18 Georgia,serif;letter-spacing:-.025em;font-variant-numeric:tabular-nums}.dark .big{color:var(--yellow)}svg{width:100%;display:block;overflow:visible}svg text{font:13px ui-monospace,monospace;fill:#c8deda}.box{background:#e5ede6;border-radius:14px;padding:25px}.read{margin:18px 0 6px}.read b,.row b{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}.number{color:var(--teal);font-size:25px}.bar{background:#c5d7cb;height:10px;border-radius:10px;margin:15px 0;overflow:hidden}.bar i{background:var(--teal);height:100%;display:block}.pair{display:grid;grid-template-columns:1fr 1fr;gap:24px}.pair>div{min-width:0;padding:24px;background:#e7ede6;border-radius:12px}.pair p{font-size:15px}.note{font-size:14px}.last{padding:38px 0;border-top:1px solid var(--line)}.last>p{max-width:780px}.minor{font-size:14px}.narrow{max-width:650px}.warn{color:var(--orange)}.unit{font-weight:650}.rlabel{font-size:14px}
+@media(max-width:750px){.module,.pair{grid-template-columns:1fr;gap:22px}.module{padding:27px 0}.intro{padding:24px 0 14px}.intro p{font-size:17px}.dark,.box,.pair>div{padding:18px}.read b{font-size:19px}.row b{font-size:19px}.buttons{gap:6px}button{padding:9px 11px}.dark svg text{font-size:17px}header{gap:6px}header,footer{font-size:14px}}
+
+.legend{display:flex;flex-wrap:wrap;gap:20px}.legend b{font-size:19px;display:block;font-weight:600;font-variant-numeric:tabular-nums}.legend div{flex:1;min-width:105px}.legend div:nth-child(1){color:var(--yellow)}.legend div:nth-child(2){color:#84e3d0}.dark p{min-height:3em}
+h1{font-size:clamp(44px,6.5vw,82px)}.intro{max-width:1000px}.intro p{max-width:780px}.dark{background:#102f35}.dark p{font-size:15px}.dark .big{font-size:clamp(27px,3vw,38px);margin-top:6px;min-height:2.4em}.box .big{color:var(--teal)}.tab{color:var(--ink);min-width:0;text-align:center;font-variant-numeric:tabular-nums}.tab small{display:block;color:var(--dim);font-size:14px}.tab b{font:500 clamp(21px,3vw,30px) Georgia}.compare{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin:18px 0}.pair{gap:15px}.pair a{font-weight:600}.meter{height:12px;background:#c5d6cb;margin:8px 0 12px;border-radius:2px;position:relative}.meter span{position:absolute;height:100%;border-radius:2px}.faint{border-top:1px solid var(--line);padding-top:14px;margin-top:15px}.buttons{margin:14px 0}.buttons button{flex-wrap:nowrap}#rWalk{height:auto;margin:0 0 6px}#rWalk text{font:15px ui-monospace,monospace}.key{display:flex;font:14px system-ui;color:#b8dbd6;gap:15px;margin:7px 0 10px;flex-wrap:wrap}.key span:before{content:"";display:inline-block;width:.7em;height:.7em;border-radius:50%;background:var(--c);margin-right:6px}.stat{color:var(--teal);font-weight:600;font-size:19px}.mini{font-size:14px}#reading{min-height:5em}.more{border-left:3px solid #b34b26;padding:0 0 0 14px;margin:28px 0}.sub{font-size:14px;color:var(--dim);margin-top:6px}#condition{min-height:4.2em}.axis{display:flex;justify-content:space-between;font:13px ui-monospace,monospace;color:var(--dim)}.dark .read b{font-size:18px}
+@media(max-width:750px){.module{grid-template-columns:1fr}#rWalk text{font-size:18px}.dark .big{min-height:1.5em}.intro{padding-top:28px}.dark p{font-size:14px}.key{gap:10px;font-size:12px}#reading{min-height:0}.tab small{font-size:12px}}@media(max-width:400px){#rWalk text{font-size:20px}.dark .read b{font-size:15px}.tab b{font-size:19px}.read b{font-size:17px}}
+</style></head>
+<body><header><span class="tag">Bounded Observer &nbsp; / &nbsp; R122</span><span class="small">25 Dec 2026 &nbsp; · &nbsp; Research edition</span></header>
+<main><section class="intro"><div class="tag">Daniel John Murray</div>
+<h1>Will the answer get back?</h1>
+<p>Send a sign to another observer. Ask them to store it and send it back. In an expanding universe, they can receive your message even when no reply can ever reach you.</p>
+<a href="README.md">Read the paper</a> &nbsp; · &nbsp; <a href="Checks.md">Reproduce the checks</a></section>
+<section class="module"><div>
+<div class="tag">01 &nbsp; / &nbsp; Simulated relay</div><h2>More light cuts both ways</h2>
+<p>A denser beam writes the sign into a detector more quickly. The extra radiation also speeds expansion. Find the range where the full exchange fits.</p>
+<label class="row" for="flux">Radiation density <b id="r"></b></label>
+<input type="range" min="-100" max="900" step="1" id="flux" value="100">
+<div class="buttons"><button id="weak">0.5</button><button id="good">2</button><button id="best">Best reach</button><button id="late">12</button><button id="dark">512</button></div>
+<label class="row" for="gap">Distance between faces <b id="d"></b></label>
+<input type="range" min="100" max="500" step="1" id="gap" value="350">
+<div class="compare"><div class="tab"><small>Travel left</small><b id="limit"></b></div><div class="tab"><small>Store by</small><b id="store"></b></div><div class="tab"><small>Reply by</small><b id="echo"></b></div></div>
+<p class="note">The two deadlines are completion times this apparatus requires, measured in conformal units. The path length left for a light ray is in the same units.</p>
+<a href="Relay/README.md">Protocol</a> · <a href="Relay/Action.md">Gravitational accounting</a></div>
+<div class="dark">
+<div class="small">Result of the exchange</div><div class="big" id="outcome" aria-live="polite"></div>
+<svg id="rWalk" viewBox="0 0 460 339" role="img" aria-label="Conformal spacetime diagram with future travel limit, full outgoing packet and reply"></svg>
+<div class="key"><span style="--c:#78e4ca">Outgoing</span><span style="--c:#ffd780">Reply</span><span style="--c:#f79977">Future limit</span></div>
+<p id="reading"></p>
+</div></section>
+<section class="module"><div><span class="tag">02 &nbsp; / &nbsp; Inferring dimension</span><h2>What can one line of observers know?</h2>
+<p>The ratio of two late echo intervals is near two. Among models with a constant density, dust and radiation, only three expanding spatial dimensions fit the selected readings.</p>
+<div class="buttons"><button id="two">2D</button><button id="three">3D</button><button id="four">4D or more</button><button id="mimic">2D with other matter</button></div>
+<a href="Relay/Inverse.md">See the test and its counterexample</a></div>
+<div class="box"><div class="small">Ratio of successive intervals</div><div class="big" id="ratio"></div>
+<div class="faint"></div><div class="row"><span>Allowed by readings</span><b>1.94–2.07</b></div>
+<div class="meter"><span style="background:#006456;left:47%;width:6.5%"></span></div>
+<div class="row"><span id="model"></span><b id="bracket"></b></div>
+<div class="meter"><span id="modelBand"></span></div>
+<div class="axis"><span>1.0</span><span>2.0</span><span>3.0</span></div>
+<p id="condition" aria-live="polite"></p>
+<div class="small">An extra reading can break the tie</div><p class="note">At 0.8% of initial material density, the energy per freely travelling particle would be <strong>20%</strong> of its original value in 3D, and <strong>8.94%</strong> in the 2D alternative.</p></div></section>
+<section class="module"><div><div class="tag">03 &nbsp; / &nbsp; Measured distances</div><h2>Can the sky settle it?</h2>
+<p>Thirteen DESI DR2 distance measurements restrict expansion in the observed past. Try two assumptions about how the constant-looking contribution behaves in the future.</p>
+<div class="buttons"><button id="fixed">Stays constant</button><button id="evolves">Becomes matter-like</button></div>
+<a href="Sky/README.md">Data and forecasts</a> · <a href="Sky/Proof.md">Bound over all fits</a></div>
+<div class="box"><div class="small">Future light distance · ruler lengths</div><div class="big" id="reach"></div>
+<p id="reachNote"></p><div class="faint"></div>
+<div class="row"><span>Instant reply radius</span><b id="return"></b></div>
+<div class="row"><span>Clock integral length</span><b id="clock"></b></div>
+<p class="note">Both families can pass the same distance test. Neither a signal from the future nor a quantum clock phase was measured by the survey.</p></div></section>
+<section class="last"><div class="tag">04 &nbsp; / &nbsp; Independent checks</div><h2>What changes when the reader is physical?</h2>
+<div class="pair"><div><h3>Two gravitating receivers</h3><p>Three paired energy records can recover gravity in a clear gap. An unseen absorber fools even a clock comparison. The pressure holding up one receiver reveals the difference.</p><a href="Shell/README.md">Gravitating shells</a></div>
+<div><h3>A quantum signal, 100 readers</h3><p>A field can write many separated memories. The interaction also disturbs the vacuum. That cost limits how far a fixed design can scale.</p><a href="Quantum/README.md">Quantum propagation</a></div>
+<div><h3>The clock test that cancels itself</h3><p>A pair of clocks can erase the predicted phase difference when their energies enter the same gravitational equation. An alternative uses three kinds of energy.</p><a href="Background/README.md">Physical phase comparison</a></div>
+<div><h3>Light and time</h3><p>In 3D a finite light horizon limits a particular clock error under the null energy condition. Even a stable-looking scalar potential can defeat the reverse inference.</p><a href="Background/Matter.md">Sharp bounds on clock error</a></div></div>
+<p class="more">These models address different parts of the same question. The quantum stations use a fixed spacetime. The gravitating relays are classical. Combining both in one dynamical apparatus remains open.</p></section>
+</main><footer><span class="small">R122 &nbsp; / &nbsp; Local research edition</span><a href="Checks.md">Proof and calculation index</a></footer>
+<script>
+const $=id=>document.getElementById(id),set=(id,v)=>$(id).textContent=v,press=(id,v)=>$(id).setAttribute('aria-pressed',String(v));
+const f=x=>x.toFixed(3),cases={weak:.5,good:2,best:2.12454179,late:12,dark:512};
+let power=2;
+function relay(){
+const s=power,d=+$('gap').value/1000;
+for(let id of Object.keys(cases))press(id,s==cases[id]);
+set('r',+s.toFixed(4));set('d',f(d));
+let l=0;for(let i=0;i<4096;i++){let x=(i+.5)/4096;l+=1/Math.sqrt(1+x*x*x+s*x**4)/4096}
+let a=.01,b=.06/s,B=d+2*a+b,A=2*B;
+set('limit',f(l));set('store',f(B));set('echo',f(A));
+let state=A<l?0:d>=l?4:B>=l?3:2*d>=l?2:1;
+set('outcome',['The answer gets back','Full reply misses the limit','No reply can return','Storage falls short','Out of contact'][state]);
+set('reading',[
+'All four stages finish. The receiver uses the sign in its own memory to write the reply.',
+'The receiver stores the sign. The full return packet misses the deadline, although a faster design might work.',
+'The receiver stores the sign. Even an immediate answer moving at the speed of light could never get back.',
+'The full rotation cannot finish across the receiver. A partial signal may still carry information.',
+'Even the shortest gap exceeds all remaining light travel. The sign cannot reach the receiver.'
+][state]);
+let top=Math.max(l,A)+.125, y=t=>290-258*t/top, x=t=>80+300*t/d;
+const line=(a,b,c,d,color,width=1,dash='')=>'<path d="M'+a+' '+b+'L'+c+' '+d+'" fill="none" stroke="'+color+'" stroke-width="'+width+'" stroke-dasharray="'+dash+'"/>';
+const text=(a,b,v,k='middle')=>'<text x="'+a+'" y="'+b+'" text-anchor="'+k+'">'+v+'</text>';
+const poly=(v,c)=>'<polygon points="'+v.map(([i,j])=>x(i)+','+y(j)).join(' ')+'" fill="'+c+'" opacity=".52"/>';
+let p='<defs><clipPath id="arrive"><rect x="0" y="'+y(l)+'" width="460" height="300"/></clipPath></defs>';
+p+=text(230,17,'Future ↑')+text(80,316,'Source')+text(380,316,'Receiver');
+p+=line(x(-a),290,x(-a),30,'#526b6d',2)+line(80,290,80,30,'#526b6d',2)+line(380,290,380,30,'#526b6d',2)+line(x(d+a),290,x(d+a),30,'#526b6d',2);
+let j=a+b+2*(d+a);
+const wave=(w,c)=>{
+ let u=w?a:j,v=w?1:-1,h=w?-a:d+a,k=w?d+a:-a;
+ return poly([[h,u+v*h],[h,u+b+v*h],[k,u+b+v*k],[k,u+v*k]],c)+line(x(h),y(u+b+v*h),x(k),y(u+b+v*k),c,2.6)
+};
+let sig=wave(true,'#78e4ca')+wave(false,'#ffd780');
+p+='<g opacity=".18">'+sig+'</g><g clip-path="url(#arrive)">'+sig+'</g>';
+p+=line(12,y(l),448,y(l),'#f79977',2,'7 5')+text(230,y(l)-9,'Limit '+f(l))+line(18,290,442,290,'#89a7a3');
+$('rWalk').innerHTML=p;
+}
+for(let id of Object.keys(cases))$(id).onclick=()=>{power=cases[id];$('flux').value=Math.round(Math.log2(power)*100);relay()};
+$('flux').oninput=()=>{power=2**(+$('flux').value/100);relay()};
+$('gap').oninput=relay;relay();
+const models={
+two:['Ruled out','2D','> 2.15',57.5,42.5,'The first return limits how quickly the density can change later. Even the smallest ratio allowed here is too high.'],
+three:['Fits','3D example','≈ 1.996',49.5,1,'The calibrated three-dimensional example reproduces all six synthetic returns. The bar marks its ratio.'],
+four:['Ruled out','4D and above','< 1.70',0,35,'The largest ratio in these dimensions falls short of the measured interval in the simulation.'],
+mimic:['Fits every echo','2D alternative','≈ 1.996',49.5,1,'Other positive energy components can reproduce the entire density history. Echoes alone cannot separate these two models.']};
+for(let id of Object.keys(models))$(id).onclick=()=>{
+ for(let k of Object.keys(models))press(k,id==k);
+ let [result,title,range,start,width,note]=models[id];
+ set('ratio',result);set('model',title);set('bracket',range);set('condition',note);
+ Object.assign($('modelBand').style,{left:start+'%',width:width+'%',background:width>1?'#ae3f21':'#006456'});
+};
+$('three').click();
+function sky(b){
+ press('fixed',b);press('evolves',!b);
+ set('reach',b?'31.50 – 35.07':'Unbounded');
+ set('return',b?'15.75 – 17.535':'Unbounded');
+ set('clock',b?'30.49 – 33.40':'Unbounded');
+ set('reachNote',b?'Bounds across the full allowed region when density has constant, matter and radiation terms in flat space. An 18-ruler separation is too large for a reply.':'A slowly changing component can match the measured past extremely closely and still remove the future horizon. Even an 18-ruler reply would eventually arrive.');
+}
+$('fixed').onclick=()=>sky(true);$('evolves').onclick=()=>sky(false);sky(true);
+</script></body></html>

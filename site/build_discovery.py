@@ -27,6 +27,7 @@ from urllib.parse import quote, unquote
 sys.dont_write_bytecode = True  # no __pycache__ in the folder that goes online
 import discovery as d
 import observation as obs
+import holding as new
 from formulas import with_dollars
 
 BUILT_BY = {p+".html":"build_programme.py" for p in ("index","project","labs","papers","history","claims","proofs","perspective","observer","echo","records")}
@@ -34,6 +35,14 @@ BUILT_BY["evidence.html"]="build_evidence.py"
 # Read current limits before the original release. Keep model context concise.
 WHOLE = [
     ("Current orientation", "README.md"),
+    (new.SPAN+" · Reading guide", new.ROOT+"README.md"),
+    ("Which record survives the return?", new.ROOT+"R127.md"),
+    ("The cost of retaining the first answer", new.ROOT+"Inside-R127/Visits/README.md"),
+    ("Net crossings and the clock", new.ROOT+"R126.md"),
+    ("When agreement among readers can mislead", new.ROOT+"R125.md"),
+    ("IDA · Recoverability Lab", "apps/ida-lab/README.md"),
+    ("EEG baseline and limits", "apps/ida-lab/BASELINE.md"),
+    ("What would count as recovery?", "apps/ida-lab/CENTRE.md"),
     (obs.SPAN+" · Reading guide", obs.ROOT+"README.md"),
     ("What can an observer rule out from inside?", obs.ROOT+"Inside-R111/README.md"),
     ("A transverse pulse in a linearized model", obs.ROOT+"Inside-R111/Across/README.md"),
@@ -309,7 +318,7 @@ def llms_full():
     out = [f"# {d.NAME}: the key documents in one file", "",
            "> This file holds the key documents of The Bounded Observer in full, one after the other, as plain Markdown. It is for "
            "language models, and for anyone who wants to search all of it at once. "
-           f"This edition includes research through R{obs.LAST} on 24 December 2026. The original scientific releases retain their own dates. Independent review remains open.", "",
+           f"This edition includes research through R{new.LAST} on 25 December 2026. The original scientific releases retain their own dates. Independent review remains open.", "",
            f"Author: {d.AUTHOR}, ORCID {d.ORCID.rsplit('/', 1)[1]}, Independent Researcher, Melbourne, Australia. "
            f"Repository: {d.REPO}. Site: {d.BASE}. A short guide with links: {d.BASE}llms.txt. Text: CC BY 4.0.", "",
            d.MADE, "",

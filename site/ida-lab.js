@@ -1,0 +1,188 @@
+"use strict";
+const $=id=>document.getElementById(id), text=(id,s)=>$(id).textContent=s;
+const clock=()=>performance.now()/1000;
+function draw(){
+ const tau=+$("memory").value, a=Math.exp(-4/tau);
+ text("tau",tau+" seconds");
+ let g="";
+ for(let n=0;n<=3;n++){
+  const y=195-52*n;
+  g+='<path d="M34 '+y+'H438" stroke="#45606a"/><text x="8" y="'+(y+5)+'">'+n+'</text>';
+ }
+ g+='<text x="34" y="23">Distance from reference</text><text x="34" y="222">4 s</text><text x="402" y="222">28 s</text>';
+ const paths=[[1,3,2,1,.5,.5,.5],[1,.5,.5,1,2,3,.5]];
+ paths.forEach((v,i)=>{
+  const col=i?"#f9c785":"#7ce3c6", points=v.map((x,j)=>[40+65*j,195-52*x]);
+  g+='<polyline points="'+points.map(t=>t.join(",")).join(" ")+'" stroke="'+col+'" fill="none" stroke-width="3" stroke-linejoin="round"/>';
+  for(let [x,y] of points)g+='<circle cx="'+x+'" cy="'+y+'" r="'+(i?4:6)+'" fill="'+col+'"/>';
+  text(i?"late":"early",v.reduce((r,x)=>a*r+(1-a)*Math.max(0,x-1),0).toFixed(3));
+ });
+ $("curve").innerHTML=g;
+}
+$("memory").oninput=draw;draw();
+let phase="idle",run=null,trial=null,token=0,plan=[];
+function random(n){return Math.floor(crypto.getRandomValues(new Uint32Array(1))[0]/4294967296*n)}
+function schedule(){
+ let order=[];
+ for(let hard of [0,1])for(let target of ["L","R"])for(let odd of ["L","R"])order.push({hard,target,odd});
+ for(let i=7;i>0;i--){let j=random(i+1);[order[i],order[j]]=[order[j],order[i]]}
+ return order;
+}
+function screen(p,msg,controls,note,markup='<span class="mark">+</span>'){
+ phase=p;
+ for(const id of ["ratings","arrows","start","done"])$(id).hidden=controls!==id;
+ $("stop").hidden=["idle","done"].includes(p);
+ text("prompt",msg);text("tasknote",note);$("picture").innerHTML=markup;
+ for(const id of ["left","right"])$(id).disabled=false;
+}
+function onFrame(name,when,fn){
+ const stamp=token;
+ function tick(){
+   if(stamp!==token)return;
+   if(clock()<when){requestAnimationFrame(tick);return}
+   const now=clock();
+   run.events.push({name,scheduled:when,callback:now,index:run.trials.length});
+   fn(now);
+ }
+ requestAnimationFrame(tick);
+}
+function rating(){
+ text("round","Round "+(run.trials.length+1)+" of "+plan.length);
+ screen("rate","How ready do you feel?","ratings","1 = not ready · 5 = very ready");
+}
+function start(mode){
+ if(phase!=="idle")return;
+ token++;clearCue();$("pause").hidden=true;
+ plan=schedule().slice(0,mode==="full"?8:1);
+ const now=clock();
+ run={version:"ida-read-1",mode,run:Array.from(crypto.getRandomValues(new Uint32Array(4))).join("-"),
+      complete:false,interruptions:[],trials:[],events:[],plan,originMs:performance.timeOrigin};
+ $("console").scrollIntoView({block:"center"});
+ screen("setup","Starting…",null,"Escape stops the run.");
+ onFrame("baseline",now,t=>{
+   run.base=t;
+   text("round",mode==="full"?"Baseline · 60 seconds":"Preview · short timings");
+   screen("baseline","Look at the centre mark",null,"Keep your eyes open. Wait for the readiness question.");
+   onFrame("rating",t+(mode==="full"?60:1.2),rating);
+ });
+}
+function pattern(tr){
+ const j=random(5)*6+random(3)+(tr.odd==="R"?3:0);
+ const tilt=random(2)?1:-1;tr.pattern={j,tilt};
+ let g='<svg viewBox="0 0 300 200" role="img" aria-label="Visual search, choose the half containing the odd line">';
+ for(let k=0;k<30;k++){
+  const x=30+k%6*46+(k%6>=3?10:0),y=20+40*Math.floor(k/6),angle=(k===j?(tr.hard?15:-35):35)*tilt;
+  g+='<path d="M'+x+' '+(y-12)+'v24" stroke="#102f3a" stroke-width="5" stroke-linecap="round" transform="rotate('+angle+' '+x+' '+y+')"/>';
+ }
+ return g+'</svg>';
+}
+function rate(n){
+ if(phase!=="rate")return;
+ const short=run.mode==="preview";
+ trial={...plan[run.trials.length],rating:n,search:null,searchRT:null,choice:null,rt:null};
+ const pic=pattern(trial);
+ screen("setup","Ready",null,"");
+ onFrame("challenge",clock()+.35,t=>{
+    trial.start=t;
+    screen("search","Which half contains the odd line?","arrows","Choose once. The picture stays until the end of the interval.",pic);
+    onFrame("return",t+(short?3:8),u=>{
+      trial.returnAt=u;
+      screen("rest","Look at the centre mark",null,"Choose the direction of the next arrow when it appears.");
+      onFrame("probe",u+(short?2:20.25),p=>{
+        trial.probe=p;
+        screen("probe","Which way does the arrow point?","arrows","Two seconds to respond.",'<span class="mark">'+(trial.target==="L"?"←":"→")+'</span>');
+        onFrame("end",p+2,finish);
+      });
+    });
+ });
+}
+function respond(side){
+ if(!["search","probe"].includes(phase))return;
+ const search=phase==="search",field=search?"search":"choice";
+ if(trial[field]!==null)return;
+ const dt=clock()-(search?trial.start:trial.probe);
+ if(dt>=(search?(run.mode==="preview"?3:8):2))return;
+ trial[field]=side;
+ trial[search?"searchRT":"rt"]=dt;
+ $("left").disabled=$("right").disabled=true;
+}
+function finish(){
+ run.trials.push(trial);
+ if(run.trials.length<plan.length){rating();return}
+ run.complete=true;
+ summary();
+}
+function summary(){
+ token++;$("pause").hidden=false;
+ const n=run.trials.length, correct=run.trials.filter(x=>x.choice===x.target).length;
+ text("round",run.complete?(run.mode==="full"?"Completed":"Preview only"):"Stopped · incomplete");
+ screen("done",n?correct+" of "+n+" arrow responses correct":"No completed rounds","done",
+    !run.complete?"This interrupted run is ineligible for analysis.":run.mode==="full"?"Save this log to pair it with separate sensor files. Timing and data quality still need checks.":"Preview timing is too short for the analysis.");
+}
+function stop(reason){
+ if(!run||["idle","done"].includes(phase))return;
+ run.interruptions.push({time:clock(),reason,phase});
+ summary();
+}
+document.addEventListener("visibilitychange",()=>{if(document.hidden)stop("tab hidden")});
+window.addEventListener("blur",()=>stop("window focus lost"));
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape")stop("manual");
+ if(!e.repeat&&["ArrowLeft","ArrowRight"].includes(e.key)&&["search","probe"].includes(phase)){
+    e.preventDefault();respond(e.key==="ArrowLeft"?"L":"R")
+ }
+});
+for(let i=1;i<=5;i++){
+ const b=document.createElement("button");b.textContent=String(i);b.onclick=()=>rate(i);$("ratings").append(b);
+}
+$("preview").onclick=()=>start("preview");$("full").onclick=()=>start("full");
+$("left").onclick=()=>respond("L");$("right").onclick=()=>respond("R");
+$("stop").onclick=()=>stop("manual");
+$("again").onclick=()=>{run=trial=null;text("round","Ready to try");screen("idle","Choose a run","start","Nothing is uploaded. Saving the event log is optional.")};
+$("save").onclick=()=>{
+ const url=URL.createObjectURL(new Blob([JSON.stringify(run,null,2)],{type:"application/json"}));
+ const a=document.createElement("a");a.href=url;a.download="events.json";a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),2000);
+};
+$("file").onchange=async e=>{
+ const file=e.target.files[0];$("trial").hidden=true;$("trial").replaceChildren();text("sample","");text("result","");
+ if(!file)return;
+ try{
+  if(file.size>5000000)throw Error();
+  const obj=JSON.parse(await file.text());
+  if(![1,12].includes(obj.sessions.length))throw Error();
+  const rows=obj.sessions.flatMap(s=>s.rows);
+  if(rows.length!==8*obj.sessions.length)throw Error();
+  for(const x of rows){
+    if(!Number.isFinite(x.y)||!Number.isInteger(x.session)||!Number.isInteger(x.trial)||!Array.isArray(x.reasons))throw Error();
+    if(x.z!==null&&![x.distance,x.residue].every(a=>a.length===7&&a.every(Number.isFinite)))throw Error();
+    $("trial").add(new Option("Session "+x.session+" · trial "+(x.trial+1)));
+  }
+  let result=rows.filter(x=>x.z!==null).length+" of "+rows.length+" trials with usable signals.";
+  if(obj.report)result+="\nScreen · "+String(obj.report.status).slice(0,40);
+  if(obj.report?.all_mae_s)for(let k of ["context","present","history","ordinary","shape","ida"]){
+    result+="\n"+k+" · "+(obj.report.all_mae_s[k]*1000).toFixed(1)+" ms mean absolute error";
+  }
+  text("result",result);
+  $("trial").onchange=()=>{
+    const x=rows[$("trial").selectedIndex];
+    text("sample",(x.z===null?"No signal estimate · "+x.reasons.join(", ").slice(0,300):
+      "Distance · "+x.distance.map(d=>d.toFixed(2)).join(" → ")+"\nFinal residue · "+x.residue[6].toFixed(3))+
+      "\nLater response cost · "+x.y.toFixed(3)+" s");
+  };
+  $("trial").hidden=false;$("trial").onchange();
+ }catch{ text("result","Could not read this file. Choose the local analysis output from engine.py."); }
+};
+
+const suggestions={quiet:"Let the screen go. Take whatever quiet time you want. You can stop here.",
+note:"If something feels unfinished, use your own paper to write one small next step and when you might return to it. Leave the details off this screen. You can stop at any time.",
+stay:"Keep going with the activity you chose. No interruption is needed."};
+function clearCue(){
+ text("cue","Choose a pause or carry on. There is no timer or score.");
+ $("dismiss").hidden=true;
+}
+$("dismiss").onclick=clearCue;
+for(const id of Object.keys(suggestions))$(id).onclick=()=>{
+ if(!["idle","done"].includes(phase))return;
+ text("cue",suggestions[id]);$("dismiss").hidden=false;
+};

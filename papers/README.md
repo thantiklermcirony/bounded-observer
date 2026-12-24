@@ -1,5 +1,13 @@
 # Current papers
 
+**[25 December 2026 · R117–R127 · When does a measurement become a record?](records-2026-12-25/README.md)**
+
+[R127 guide](../docs/holding/R127.md) · [Eleven interactive studies](https://thantiklermcirony.github.io/bounded-observer/records.html#holding) · [Lean directory](../proofs/holding.md) · [Checks and reproduction](records-2026-12-25/CHECKS.md) · [Full collection](Bounded-Observer-R117-R127.zip)
+
+**24 December 2026** · [R102–R116 · What an experiment can distinguish](observation-2026-12-24/README.md) · [R78–R101 · Dynamics and recovery](return-2026-12-24/README.md) · [R41–R77 · Measurement](measure-2026-12-24/README.md)
+
+**23 December 2026** · [R37–R40 · Shared motion](motion-2026-12-23/README.md) · [R23–R36 · Return and renewal](renewal-2026-12-23/README.md) · [R16–R22 · Timers and contact](memory-2026-12-23/README.md)
+
 **[22 December 2026 · What does it take to keep a record?](records-2026-12-22/README.md)**
 
 [Ordered papers and checks](records-2026-12-22/ORDER.md) · [Source files](records-2026-12-22/PROOFS.md) · [21 December companion](internal-record-2026-12-21/README.md) · [Earlier editions and results](../docs/reading-order.md)

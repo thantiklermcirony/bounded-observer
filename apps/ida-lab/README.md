@@ -1,0 +1,68 @@
+# IDA · Recoverability Lab
+
+**I Develop Awareness · Daniel John Murray · 25 December 2026 · Active research software**
+
+[Open the lab](https://thantiklermcirony.github.io/bounded-observer/ida-lab.html) · [What would count as finding centre?](CENTRE.md) · [Experiment](PROTOCOL.md) · [June corrections](ORIGINAL.md) · [EEG benchmark](BASELINE.md) · [Signal format](SIGNALS.md) · [Evidence](EVIDENCE.md)
+
+A busy mind and a focused one might give a device the same reading. Would the person welcome a prompt? Could they leave an unfinished thought and return to a chosen activity? Ask first. A sensor earns a role only if it helps answer a question that remains unresolved.
+
+**This release tests measurement and prediction.** A static visual task changes what the person is doing. The independent outcome is a later choice response. The browser works without a headset and exports local event timing. Python can pair the events with prealigned recordings. A faster response is not a measure of peace of mind. The separate [centre experiment](CENTRE.md) describes how to test relief and agency directly. No clinical benefit, mind reading, diagnosis, or stimulation has been demonstrated here.
+
+## What already works
+
+| Check | Result |
+|---|---|
+| [June reference engine](original_check.txt) | Seven of 68 simulated advances occurred during rising residue. A missing slow window must remain unknown. |
+| [Published EEG recordings](baseline.txt) | 107 of 109 paired baselines showed higher posterior alpha power with eyes closed. A reference check only. |
+| [Prediction replay](demo.txt) | All three synthetic screens missed. Even when the target included residue, a competing representation scored better. |
+| [Decision rule](CENTRE.md) | A bound on the price worth paying for a new observation under specified competing losses. |
+
+## Run locally
+
+Clone the repository and open **site/ida-lab.html** locally, or use the page above. No account or uploads. For offline analysis use Python 3.10+ with NumPy. From the repository root run the following in a fresh environment.
+
+~~~sh
+cd apps/ida-lab
+python -m pip install numpy
+python -B -m unittest discover
+python -B original_check.py --demo
+python -B engine.py --demo
+~~~
+
+To see the full pipeline with invented EEG, pulse and event logs, choose a **new** directory outside the checkout. These commands work with explicit paths on Windows and Unix.
+
+~~~sh
+python -B simulate.py ../../../ida-demo
+python -B engine.py --pulse ../../../ida-demo/run01 --output ../../../ida-demo/one.json
+python -B engine.py --pulse ../../../ida-demo/run01 ../../../ida-demo/run02 ../../../ida-demo/run03 ../../../ida-demo/run04 ../../../ida-demo/run05 ../../../ida-demo/run06 ../../../ida-demo/run07 ../../../ida-demo/run08 ../../../ida-demo/run09 ../../../ida-demo/run10 ../../../ida-demo/run11 ../../../ida-demo/run12 --output ../../../ida-demo/report.json
+~~~
+
+Open either analysis output in the lab's local inspector. Exclude **--pulse** for EEG alone. The reader never overwrites a result. All illustrated timings in the generated files are synthetic. The [reference benchmark](BASELINE.md) has a separate optional download and replay.
+
+For the optional accelerated browser test install Python Playwright and Chromium. Run **python -B check_browser.py** with an optional path to a local Chromium executable. The test advances a simulated clock, exercises eight rounds, downloads the event log and checks that the offline pipeline can read it alongside synthetic sensor files. It cannot certify real display timing.
+
+An [earlier analysis on 34 people](../../observatory/ida/Earlier-evidence.md) found that adding a different physiological residue measure increased mean absolute error from 185.75 to 188.16 in that task's units. It supports keeping behavior and simple history as serious comparators.
+
+## A recorded session
+
+Keep each session in a separate private directory outside Git. Include the full browser **events.json**, [eeg.csv](SIGNALS.md), optional **pulse.csv** and an **alignment.json** such as the schema below. The values are illustrative. The reader rejects unchecked alignment.
+
+~~~json
+{
+  "session": 1, "channel": "EEG_TP9", "fs": 256, "units": "uV",
+  "rate": 1.0, "offset_s": 0.0, "sync_error_s": 0.0, "checked": false
+}
+~~~
+
+Map browser seconds to recorder seconds by adding **offset_s** after any rate correction. Establish the offset independently with shared time markers before and after the run. Check drift and residual error against independent markers. Use **checked** only after verifying this mapping, with a documented maximum error in seconds. Shared files or two unrelated wall clocks cannot establish synchrony. The device test needs verified units, latency and quality. The automatic browser-to-headset connection and calibration have not been built. The reader accepts one recording layout at a time. See the [earlier IDA Live acquisition software](../ida-live/README.md) and [historical scoring audit](../../observatory/ida/Instrument-audit.md).
+
+Run the same reader on one folder for a data check or on twelve ordered sessions from one person for the fixed exploratory screen. One run cannot evaluate the hypothesis. Keep calibration files, timestamps, physiological traces, responses and output private. Human research requires appropriate review, consent and a data plan. There is no actuator in this lab.
+
+## Development order
+
+1. Reproduce the [signal](test_signals.py), [engine](test_engine.py) and reference checks when changing the reader. Keep [previous failures](../../observatory/ida/Earlier-evidence.md) visible.
+2. Verify a synchronized physical acquisition against known timing markers and independently assessed artifacts. Determine how often the reader must abstain.
+3. Freeze the [prediction test](PROTOCOL.md) and obtain independent later outcomes. Compare the declared EEG and pulse subsets without selecting the winner afterwards.
+4. Test a voluntary cue against quiet in a separate study, then compare a locked adaptive rule with the person's own choice and matched replay. Evaluate carry-over without assistance.
+
+This is a continuing branch. Earlier software, the synthetic headband and the [StateAtlas workbench](https://github.com/thantiklermcirony/ida-stateatlas) remain distinct projects.

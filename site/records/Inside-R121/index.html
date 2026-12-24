@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How long can a record last? · R121</title>
+<style>
+*{box-sizing:border-box}body{--ink:#152f32;--dim:#455e5c;--teal:#036959;--line:#bccdc6;--orange:#ae3f21;--yellow:#f6d889;background:#f5f5ee;color:var(--ink);font:16px/1.57 system-ui,sans-serif;margin:0}main,header,footer{width:min(1080px,92vw);margin:auto}
+header,footer,.row,.buttons,.read{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header,footer{padding:23px 0;border-bottom:1px solid var(--line)}footer{border-top:1px solid var(--line);padding:26px 0 45px}a{color:var(--teal);text-underline-offset:4px}button,input{cursor:pointer;accent-color:var(--teal)}button{color:var(--ink);border:1px solid var(--line);background:transparent;padding:9px 15px;border-radius:7px;font:600 14px system-ui}button:hover{border-color:var(--teal)}button[aria-pressed=true]{color:white;background:var(--teal);border-color:var(--teal)}input{display:block;width:100%;margin:12px 0 18px}button:focus-visible,input:focus-visible{outline:3px solid #ec9543;outline-offset:3px}
+h1,h2,h3,p{margin:0}h1,h2{text-wrap:balance;font-family:Georgia,serif;line-height:1.08;font-weight:400;letter-spacing:-.035em}h1{font-size:clamp(48px,7.2vw,88px);margin:14px 0}h2{font-size:clamp(30px,4vw,43px);margin:9px 0 18px}h3{font-size:18px}p{color:var(--dim);margin:10px 0 16px}strong{color:var(--ink)}.intro{max-width:790px;padding:44px 0 30px}.intro p{font-size:19px;max-width:740px}.tag,.small{font:700 12px/1.5 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--teal)}.small{color:var(--dim);font-size:11px}.buttons{justify-content:flex-start;gap:7px}.module{display:grid;grid-template-columns:1fr 1.34fr;gap:5%;align-items:center;padding:42px 0;border-top:1px solid var(--line)}.module>*{min-width:0}.dark{background:#0c3839;color:#fafbf6;padding:25px;border-radius:16px}.dark .small{color:#acd2cc}.dark p{color:#d2e2df;margin-bottom:0;font-size:14px}.big{font:500 clamp(32px,4vw,53px)/1.18 Georgia,serif;letter-spacing:-.025em;font-variant-numeric:tabular-nums}.dark .big{color:var(--yellow)}svg{width:100%;display:block;overflow:visible}svg text{font:13px ui-monospace,monospace;fill:#c8deda}.box{background:#e5ede6;border-radius:14px;padding:25px}.read{margin:18px 0 6px}.read b,.row b{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}.number{color:var(--teal);font-size:25px}.bar{background:#c5d7cb;height:10px;border-radius:10px;margin:15px 0;overflow:hidden}.bar i{background:var(--teal);height:100%;display:block}.pair{display:grid;grid-template-columns:1fr 1fr;gap:24px}.pair>div{min-width:0;padding:24px;background:#e7ede6;border-radius:12px}.pair p{font-size:15px}.note{font-size:14px}.last{padding:38px 0;border-top:1px solid var(--line)}.last>p{max-width:780px}.minor{font-size:14px}.narrow{max-width:650px}.warn{color:var(--orange)}.unit{font-weight:650}.rlabel{font-size:14px}
+@media(max-width:750px){.module,.pair{grid-template-columns:1fr;gap:22px}.module{padding:27px 0}.intro{padding:24px 0 14px}.intro p{font-size:17px}.dark,.box,.pair>div{padding:18px}.read b{font-size:19px}.row b{font-size:19px}.buttons{gap:6px}button{padding:9px 11px}.dark svg text{font-size:17px}header{gap:6px}header,footer{font-size:14px}}
+
+.legend{display:flex;flex-wrap:wrap;gap:20px}.legend b{font-size:19px;display:block;font-weight:600;font-variant-numeric:tabular-nums}.legend div{flex:1;min-width:105px}.legend div:nth-child(1){color:var(--yellow)}.legend div:nth-child(2){color:#84e3d0}.dark p{min-height:3em}
+strong.stat{font-size:24px;color:var(--teal);font-weight:550}.rule{height:1px;background:var(--line);margin:18px 0}.read{align-items:baseline}.big{overflow-wrap:anywhere}.small{text-transform:uppercase}.pair a{font-weight:600}.sub{color:var(--dim);font-size:14px}.dark .sub{color:#acd2cc}.pair{gap:12px}.verdict{font:bold 21px Georgia;line-height:1.45;color:var(--ink)}.limit{border-left:4px solid #ba4f2c;padding-left:18px;margin:25px 0 0}.axis{display:flex;justify-content:space-between;color:var(--dim);font:13px system-ui}.axis span{min-width:0}.track{position:relative;margin:40px 0 26px;height:13px;border-radius:4px;background:#c2cec6}.region{background:#037765;position:absolute;height:13px;border-radius:4px}.mark{position:absolute;height:29px;top:-8px;border-left:3px solid #a64213}.out{padding-top:5px}.intro{max-width:960px}.tag{letter-spacing:.12em}.track:before{position:absolute;content:attr(data-label);top:-28px;font-size:15px;font-weight:600}.note{max-width:800px}.offer{min-height:96px}.dark svg{margin:12px 0}svg text{font:15px ui-monospace,monospace}a:hover{color:#a64213}
+@media(max-width:390px){.read b{font-size:16px}.legend div{min-width:88px}.legend{gap:10px}.legend b{font-size:16px}.dark svg text{font-size:18px}.row b{font-size:18px}h1{font-size:43px}}
+</style><meta name="description" content="Material pointers can keep moving after a signal slows down. Supplying more readers costs resources in this homogeneous model.">
+<!-- discovery:start -->
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R121/">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R121/">
+<meta property="og:title" content="How long can a record last? · R121">
+<meta property="og:description" content="Material pointers can keep moving after a signal slows down. Supplying more readers costs resources in this homogeneous model.">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How long can a record last? · R121">
+<meta name="twitter:description" content="Material pointers can keep moving after a signal slows down. Supplying more readers costs resources in this homogeneous model.">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta name="twitter:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R121/",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R121/",
+ "name": "How long can a record last? · R121",
+ "description": "Material pointers can keep moving after a signal slows down. Supplying more readers costs resources in this homogeneous model.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ },
+ "dateModified": "2026-12-25"
+}
+</script>
+<!-- discovery:end -->
+</head>
+<body><div style="font:500 14px/1.5 system-ui;padding:9px 4%;background:#123f38;color:white"><a style="color:white;text-decoration:underline" href="../../records.html#R121">← R121 · All studies</a> &nbsp; / &nbsp; <a style="color:white;text-decoration:underline" href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-25/Inside-R121/index.html">Source</a></div>
+<header><span class="tag">Bounded Observer &nbsp; / &nbsp; R121</span><span class="small">25 Dec 2026 &nbsp; · &nbsp; Research draft</span></header>
+<main>
+<section class="intro"><span class="tag">Daniel John Murray</span><h1>How long can a record last?</h1>
+<p>A wave moves past a marker. The universe expands. The wave slows almost to a stop, but the hands of a material clock can keep moving. Can they tell us what happened, however late we look?</p>
+<a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/holding/Inside-R121/README.md">Read the research guide</a> &nbsp; · &nbsp; <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/holding/Inside-R121/Checks.md">Reproduce the results</a></section>
+<section class="module">
+<div><span class="tag">01 &nbsp; / &nbsp; The encounter</span><h2>Which side did the wave reach?</h2>
+<p>Change only the gravitational coupling. The wave travels a different distance before expansion slows it down. Two pointers approach complementary gates controlled by one angle in the wave.</p>
+<div class="buttons"><button id="bigK" aria-pressed="true">κ = 0.8</button><button id="smallK" aria-pressed="false">κ = 0.4</button></div>
+<p class="note">A alone means that pointer A reached the far side and B stayed behind. Double crossings and unfinished readings count against A alone.</p><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/holding/Inside-R121/Latch/README.md">Model and assumptions</a> · <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/holding/Inside-R121/Latch/Proof.md">Proof</a></div>
+<div class="dark">
+<span class="small">Probability of A alone · late reading</span>
+<div id="outcome" class="big" aria-live="polite"></div>
+<svg viewBox="0 0 460 170" role="img" aria-label="Two possible packet centers and the marker at 1.46">
+<line x1="230" x2="230" y1="32" y2="151" stroke="#c5dbd0" stroke-dasharray="5 4"/><text x="230" y="20" text-anchor="middle">marker 1.46</text>
+<g id="e1"><text x="0" y="63">0.8</text><path d="M49 58H456" stroke="#668984"/><path d="M100.5 58h29" stroke="#f6d889" stroke-width="5" stroke-linecap="round"/><circle cx="115" cy="58" r="9" fill="#f6d889"/><text x="115" y="88" text-anchor="middle">1.210</text></g>
+<g id="e2"><text x="0" y="121">0.4</text><path d="M49 116H456" stroke="#668984"/><path d="M327.5 116h37" stroke="#84e3d0" stroke-width="5" stroke-linecap="round"/><circle cx="346" cy="116" r="9" fill="#84e3d0"/><text x="346" y="149" text-anchor="middle">1.711</text></g></svg>
+<div class="legend"><div>Packet center<b id="center"></b></div><div>Angular sign +<b id="angle"></b></div></div>
+<p>Dots mark comparison centers. Bars show an upper estimate of RMS spread. The angular probability comes from a Fourier calculation. The large figure is a bound on the full pointer model.</p></div>
+</section>
+<section class="module"><div><span class="tag">02 &nbsp; / &nbsp; Shared evidence</span>
+<h2>Give more readers a copy.</h2>
+<p>Each reader gets two new pointers. All see the same angular sign, so even a thousand copies give just one trial. Move the slider to see what this construction costs.</p>
+<label class="row" for="readers">Pairs of pointers <b id="count"></b></label>
+<input type="range" id="readers" min="1" max="20" step="1" value="1">
+<a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/holding/Inside-R121/Latch/Many.md">Scaling proof</a> · <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/holding/Inside-R121/Copies/README.md">A different copying mechanism</a></div>
+<div class="box"><div class="small">All readers agree with the sign</div><div class="big">Above 97%</div>
+<div class="rule"></div>
+<div class="read"><span>Material energy scale</span><b id="mass"></b></div>
+<div class="read"><span>Log volume growth</span><b id="time"></b></div>
+<div class="read"><span>Volume ratio at least</span><b id="volume"></b></div>
+<p class="note">The growth shown is sufficient for this proof. Its minimum is unknown. Each reading is at one chosen late volume.</p></div>
+</section><section class="module"><div><span class="tag">03 &nbsp; / &nbsp; A shared clock</span><h2>One dial for three energy levels</h2><p>Changing the dial can hide one timing error. The difference between adjacent energy gaps tests for a second error that no shared time adjustment can remove.</p>
+<label for="beta" class="row">Expansion exponent β <b id="power"></b></label>
+<input id="beta" type="range" min="30" max="66" value="40" step="1">
+<div class="buttons"><button id="edge">At ⅔</button><button id="vac">At 1</button><button id="log">With log correction</button></div>
+<p class="note">Select the number of spatial dimensions for the light comparison.</p>
+<div class="buttons"><button id="d2">2D</button><button id="d3">3D</button><button id="d4">4D</button></div></div>
+<div class="box"><span class="small">Finite accumulated error or distance</span>
+<div id="powerPlot">
+<div data-label="Clock error" class="track"><i class="region" style="left:27.77778%;width:72.22222%"></i><i class="mark"></i></div>
+<div data-label="Light distance" class="track"><i class="region" id="ld"></i><i class="mark"></i></div>
+<div class="axis"><span>β = 0.5</span><span>1.1</span></div>
+<p class="note">Green starts just above each threshold. The orange cursor is your power law, D = V<sup>β</sup>.</p></div>
+<p id="loginfo" hidden>Use D = V<sup>⅔</sup> √(1 + log V). In three dimensions this puts the clock and light on different sides of the test.</p>
+<div class="rule"></div><div class="read">Clock phase error <b id="cost"></b></div><div class="read">Light distance <b id="dist"></b></div><div class="read">Time remaining <b id="duration"></b></div>
+<p class="verdict" aria-live="polite" id="compare"></p><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/holding/Inside-R121/Horizon/README.md">Three-level theorem and counterexample</a>
+</div></section>
+<section class="last"><span class="tag">04 &nbsp; / &nbsp; The limits</span><h2>What could fool the observer?</h2>
+<div class="pair"><div><h3>An unknown launch phase</h3><p>One final record can hide a change in gravity. Changing the initial winding while holding the incident state fixed gives a second way to recover the coupling.</p><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/holding/Inside-R121/Freeze/README.md">Study the inverse problem</a></div>
+<div><h3>A switch that looks stable</h3><p>The mean energy can stay constant while small ripples become unstable. A different material design recovers stability at a cost that rises as the switch narrows.</p><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/holding/Inside-R121/Stability/README.md">Read the wave test</a></div></div>
+<p class="limit">These examples assume an expanding homogeneous model, a choice of quantum evolution and a probability rule. The numbers are theoretical. The analysis does not derive these inputs or report a measurement of the universe.</p></section>
+</main>
+<footer><span class="small">R121 &nbsp; / &nbsp; Local research edition</span><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/holding/Inside-R121/Checks.md">Calculations and Lean proofs</a></footer>
+<script>
+const $=x=>document.getElementById(x), set=(id,v)=>$(id).textContent=v, on=(id,v)=>$(id).setAttribute('aria-pressed',String(v));
+function pick(b){
+ on('bigK',b); on('smallK',!b);set('outcome',b?'Above 77%':'Below 36%');
+ set('center',b?'1.20983':'1.71096');set('angle',b?'81.83%':'30.90%');
+ $('e1').style.opacity=b?1:.42; $('e2').style.opacity=b ? .42 : 1;
+}
+$('bigK').onclick=()=>pick(true);$('smallK').onclick=()=>pick(false);pick(true);
+function scale(){let n=Number($('readers').value),u=350*n*n;set('count',n);set('time','u ≥ '+u.toLocaleString('en-US'));set('mass',(n*(2+2000*n*n)/2002).toLocaleString('en-US',{maximumFractionDigits:2})+'×');
+ $('volume').innerHTML='10<sup>'+Math.floor(u/Math.LN10).toLocaleString('en-US')+'</sup>';
+}
+$('readers').oninput=scale;scale();
+let dim=3,log=false;
+function update(){
+ let b=Number($('beta').value), l=60-60/dim;
+ for(let d of [2,3,4])on('d'+d,d==dim);
+ on('log',log);on('edge',!log&&b==40);on('vac',!log&&b==60);
+ $('powerPlot').hidden=log;$('loginfo').hidden=!log;
+ set('power',log?'⅔ + log factor':b==40?'⅔':(b/60).toFixed(3));
+ let edge=(l-30)/36*100;
+ $('ld').style.left=edge+'%';$('ld').style.width=(100-edge)+'%';
+ for(const el of document.querySelectorAll('.mark'))el.style.left=(b-30)/36*100+'%';
+ let clock=log||b>40,light=log?dim==2:b>l,runs=log||b<=60;
+ set('cost',clock?'Finite':'Unbounded');set('dist',light?'Finite':'Unbounded');set('duration',runs?'Infinite':'Finite');
+ set('compare',!runs?'The clock has only finite time left.':clock!=light?'The two tests give different answers.':dim==3&&!log?'The thresholds coincide for pure powers in 3D.':'Both tests agree here, though their thresholds differ.');
+}
+$('beta').oninput=()=>{log=false;update()};
+for(const d of [2,3,4])$('d'+d).onclick=()=>{dim=d;update()};
+$('edge').onclick=()=>{log=false;$('beta').value=40;update()};
+$('vac').onclick=()=>{log=false;$('beta').value=60;update()};
+$('log').onclick=()=>{log=true;$('beta').value=40;update()};update();
+</script>
+</body></html>

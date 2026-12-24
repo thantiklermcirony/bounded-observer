@@ -2,7 +2,7 @@
 
 # The Bounded Observer
 
-**Daniel John Murray · Ongoing research through R116 · 24 December 2026**
+**Daniel John Murray · Ongoing research through R127 · 25 December 2026**
 
 Before writing down what the world is made of, ask what someone inside it can do. Send a signal. Receive a return. Keep a mark. Compare it with another. **What mathematical structure must those comparisons have?**
 
@@ -10,9 +10,56 @@ Before writing down what the world is made of, ask what someone inside it can do
 
 [**Read the exact law**](papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L107) · [Where the size comes from](papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L215) · [Lean proof in both directions](papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L257) · [Prior work](papers/one-law-2026-12-17/REVIEWER_GUIDE.md)
 
-[**Explore the research through 24 December**](https://thantiklermcirony.github.io/bounded-observer/records.html) · [R01–R13](papers/records-2026-12-22/ORDER.md) · [R14](papers/witness-2026-12-22/README.md) · [R15](papers/window-2026-12-22/README.md) · [R16–R22](papers/memory-2026-12-23/README.md) · [R23–R36](papers/renewal-2026-12-23/README.md) · [R37–R40](papers/motion-2026-12-23/README.md) · [R41–R77](papers/measure-2026-12-24/README.md) · [R78–R101](papers/return-2026-12-24/README.md) · [Search the proofs](https://thantiklermcirony.github.io/bounded-observer/records.html#find) · [Reproduce R78–R101](papers/return-2026-12-24/CHECKS.md)
+[**Explore the research through 25 December**](https://thantiklermcirony.github.io/bounded-observer/records.html) · [R01–R13](papers/records-2026-12-22/ORDER.md) · [R14](papers/witness-2026-12-22/README.md) · [R15](papers/window-2026-12-22/README.md) · [R16–R22](papers/memory-2026-12-23/README.md) · [R23–R36](papers/renewal-2026-12-23/README.md) · [R37–R40](papers/motion-2026-12-23/README.md) · [R41–R77](papers/measure-2026-12-24/README.md) · [R78–R101](papers/return-2026-12-24/README.md) · [R102–R116](docs/observation/README.md) · [R117–R127](docs/holding/README.md) · [Search the proofs](https://thantiklermcirony.github.io/bounded-observer/records.html#find) · [Reproduce R117–R127](papers/records-2026-12-25/CHECKS.md)
 
 <!-- observation:begin -->
+## Can a detector tell you what happened first?
+
+A click looks like a simple fact. But a signal can come back, hit the detector a second time and undo the first mark. **R127** separates two questions that a successful first reading leaves open.
+
+| Question | What the mathematics establishes |
+|---|---|
+| **What will I see if I look at an unknown time?** | In one stationary model, a controlled register reports the correct count on more than 99.99% of inspections. The example needs at least 10,485 distinct occupied energies. [Clock and controls](docs/holding/Inside-R127/Plateau/README.md) · [Energy cost](docs/holding/Inside-R127/Plateau/Cost.md) |
+| **Can I still recover the first answer on visit 10,000?** | With 17 possible answers, an initially blank pure state and fixed reversible updates, **170,001 levels** are necessary and sufficient for perfect retention through 10,000 visits. [Lower bound and construction](docs/holding/Inside-R127/Visits/README.md) · [Detector model](docs/holding/Inside-R127/Return/README.md) |
+
+The two results use different devices. Both assume quantum dynamics. A [separate lattice test](docs/holding/Inside-R127/Bench/README.md) shows why a short test can mislead. Both first-click probabilities exceed 99.97%. In the largest box their long-time means are 50% and 88.25%.
+
+[![R127 simulation. In a box of length 512 both averages start near 77%. After 100,000 round trips one is at 50.00% and the other at 76.52%.](site/media/r127-time.svg)](docs/holding/Inside-R127/Bench/README.md)
+
+For a box of length 512, each point averages from launch to the labelled time. [Read the six comparisons](papers/records-2026-12-25/Inside-R127/Bench/chain.txt).
+
+[**Try R127**](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R127/index.html) · [Plain-language guide](docs/holding/R127.md) · [R117–R127 in order](docs/holding/README.md) · [945 Lean statements](proofs/holding.md) · [Check the files](papers/records-2026-12-25/CHECKS.md) · [Collection ZIP](https://github.com/thantiklermcirony/bounded-observer/raw/refs/heads/main/papers/Bounded-Observer-R117-R127.zip)
+
+### Three steps along the way
+
+* **[R122 · Will the reply arrive?](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R122/index.html)** A signal can reach its destination after the chance of an answer has passed. [Compare the assumed expansion histories](docs/holding/Inside-R122/Sky/README.md).
+* **[R125 · Why ask a fifth reader?](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R125/index.html)** With sixteen readers each 75% accurate, every group of four can look independent while a majority is always right. Testing groups of five forces a chance of a tie or loss. [Check the probabilities](docs/holding/Inside-R125/Copies/README.md).
+* **[R126 · What did the clock count?](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R126/index.html)** Two clocks agree on a specified net crossing. A late record alone can miss the first crossing. [Inspect rival explanations](docs/holding/Inside-R126/Rivals.md).
+
+**[IDA · Recoverability Lab](https://thantiklermcirony.github.io/bounded-observer/ida-lab.html)** explores a related question with simulated examples. Can signal history predict performance on an independent visual task? [Read the workflow](apps/ida-lab/README.md) and the [decision theorem](proofs/idalab.md). In a separate [check on archived EEG](apps/ida-lab/BASELINE.md), 107 of 109 participants showed higher posterior alpha power with eyes closed. This known contrast checks the calculation. The candidate missed [all three synthetic prediction tests](apps/ida-lab/demo.txt). Whether [a prompt helps a person](apps/ida-lab/CENTRE.md) remains open.
+
+<details>
+<summary>R117–R127 · All eleven papers, proofs and interactive studies</summary>
+
+| Guide | Study | Check or explore |
+|---|---|---|
+| [R117](docs/holding/R117.md) | [When a detector returns to normal, has the observer changed?](docs/holding/Inside-R117/README.md) | [Try it](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R117/index.html) · [Checks](docs/holding/Inside-R117/Checks.md) · [ZIP](papers/records-2026-12-25/Bounded-Observer-R117.zip) |
+| [R118](docs/holding/R118.md) | [Can a signal be read and returned?](docs/holding/Inside-R118/README.md) | [Try it](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R118/index.html) · [Checks](docs/holding/Inside-R118/Checks.md) · [ZIP](papers/records-2026-12-25/Bounded-Observer-R118.zip) |
+| [R119](docs/holding/R119.md) | [What can one instrument measure?](docs/holding/Inside-R119/README.md) | [Try it](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R119/index.html) · [Checks](docs/holding/Inside-R119/Checks.md) · [ZIP](papers/records-2026-12-25/Bounded-Observer-R119.zip) |
+| [R120](docs/holding/R120.md) | [Can two readings test gravity?](docs/holding/Inside-R120/README.md) | [Try it](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R120/index.html) · [Checks](docs/holding/Inside-R120/Checks.md) · [ZIP](papers/records-2026-12-25/Bounded-Observer-R120.zip) |
+| [R121](docs/holding/R121.md) | [How long can a record last?](docs/holding/Inside-R121/README.md) | [Try it](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R121/index.html) · [Checks](docs/holding/Inside-R121/Checks.md) · [ZIP](papers/records-2026-12-25/Bounded-Observer-R121.zip) |
+| [R122](docs/holding/R122.md) | [Will the answer get back?](docs/holding/Inside-R122/README.md) | [Try it](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R122/index.html) · [Checks](docs/holding/Inside-R122/Checks.md) · [ZIP](papers/records-2026-12-25/Bounded-Observer-R122.zip) |
+| [R123](docs/holding/R123.md) | [What lasts after the message?](docs/holding/Inside-R123/README.md) | [Try it](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R123/index.html) · [Checks](docs/holding/Inside-R123/Checks.md) · [ZIP](papers/records-2026-12-25/Bounded-Observer-R123.zip) |
+| [R124](docs/holding/R124.md) | [What survives a change of record?](docs/holding/Inside-R124/README.md) | [Try it](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R124/index.html) · [Checks](docs/holding/Inside-R124/Checks.md) · [ZIP](papers/records-2026-12-25/Bounded-Observer-R124.zip) |
+| [R125](docs/holding/R125.md) | [What does a fifth reader expose?](docs/holding/Inside-R125/README.md) | [Try it](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R125/index.html) · [Checks](docs/holding/Inside-R125/Checks.md) · [ZIP](papers/records-2026-12-25/Bounded-Observer-R125.zip) |
+| [R126](docs/holding/R126.md) | [When do two clocks agree?](docs/holding/Inside-R126/README.md) | [Try it](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R126/index.html) · [Checks](docs/holding/Inside-R126/Checks.md) · [ZIP](papers/records-2026-12-25/Bounded-Observer-R126.zip) |
+| [R127](docs/holding/R127.md) | [Can a detector keep an answer without choosing when to look?](docs/holding/Inside-R127/README.md) | [Try it](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R127/index.html) · [Checks](docs/holding/Inside-R127/Checks.md) · [ZIP](papers/records-2026-12-25/Bounded-Observer-R127.zip) |
+
+</details>
+
+<details>
+<summary>R102–R116 · Earlier clock studies and wave tests</summary>
+
 ## Do both waves slow down?
 
 **R116** compares two laws that give the same speed for one signal in every direction. Bring in a second signal. In one law the two stay together. In the other the relationship between them can change. A yes-or-no comparison on two copies reveals the difference.
@@ -72,6 +119,8 @@ The detector uses these conservative bounds over proper times 0.555 to 0.565 in 
 | [R116](docs/observation/R116.md) | [Which wave laws preserve a shared record?](docs/observation/Inside-R116/README.md) | [Try it](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R116/index.html) · [Files](papers/observation-2026-12-24/Inside-R116/) |
 
 The Lean statements cover individual steps. Each paper identifies its written arguments, computational checks and remaining assumptions.
+
+</details>
 
 </details>
 <!-- observation:end -->
@@ -346,7 +395,7 @@ The [18 December experiments](experiments/2026-12-18-records/README.md) ask whet
 
 **Gravity.** A conditional first-order equation near a rest state depends on an additional agreement between two measurements. The critical open task is to predict the body’s response and the boundary response independently in the same system. [What remains open](papers/from-inside-2026-12-17/WHAT_IS_LEFT.md)
 
-The [proof index](proofs/README.md) counts public theorems, lemmas and private helpers separately. The [new studies](proofs/observation.md) link each Lean source to its saved report. The [R78–R101 verification guide](papers/return-2026-12-24/CHECKS.md) separates the local checks from the main Lean workflows.
+The [proof index](proofs/README.md) covers **10,814 public theorems and lemmas across 1,027 Lean files** and lists 19 private helpers separately. The [new studies](proofs/holding.md) link each Lean source to its saved report. Several statements can support a single result. The [R78–R101 verification guide](papers/return-2026-12-24/CHECKS.md) separates the local checks from the main Lean workflows.
 
 This is a research programme awaiting independent review. A theorem checks an implication. Nature still has to meet its assumptions. The [register](registry/claims.json) separates **P** proved under stated conditions, **D** derivation awaiting review, **H** testable hypothesis and **F** failed extension. It covers selected claims. Failures retain their names.
 
@@ -354,6 +403,6 @@ This is a research programme awaiting independent review. A theorem checks an im
 
 [Daniel John Murray](https://github.com/thantiklermcirony) · Independent researcher, Melbourne, Australia · [ORCID](https://orcid.org/0009-0005-1794-5945)
 
-Murray set the questions and the framework. Claude assisted with the original proofs, code, figures and manuscripts. OpenAI Codex assisted with this edition, the audit and the new example. The author is responsible for the claims.
+Murray set the questions and the framework. Claude assisted with the original proofs, code, figures and manuscripts. OpenAI Codex assisted with the later research, manuscripts, code, formal proofs, audit and presentation. The author is responsible for the claims.
 
 [Edition and history](docs/edition.md) · [Contribute](CONTRIBUTING.md) · [Verify or update](PUBLISH.md) · [Cite](CITATION.cff) · [Code licence](LICENSE) · [Text and figures](LICENSE-CONTENT) · [Third-party sources](papers/one-law-2026-12-17/NOTICE.md)

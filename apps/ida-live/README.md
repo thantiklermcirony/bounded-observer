@@ -6,6 +6,8 @@ This earlier acquisition and replay tool is separate from the proposed everyday 
 
 The software can read signals from a Muse S Athena over Bluetooth and place a feature vector on a hyperbolic map relative to a fixed reference. A plotted point has no validated mental or diagnostic interpretation. The audit above includes a scoring artefact that can affect a comparison of maps.
 
+**December update.** The separate [Recoverability Lab](../ida-lab/README.md) now provides a fixed visual task, an independent response and a forward session screen. It accepts prealigned EEG CSV and optional pulse estimates offline. The original Live scorer is preserved for replication.
+
 **Version 0.10.0.** This is the working research instrument, with tests configured to run in CI.
 Raw session recordings are excluded from this repository. What it does not yet have is the Recoverability Instrument —
 a fixed perturbation battery, an independent behavioural outcome and a leave-session-out read

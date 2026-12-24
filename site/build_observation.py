@@ -17,9 +17,50 @@ import sys
 sys.dont_write_bytecode = True
 import discovery as d
 import observation as obs
+import holding as saved
 
 START = '<!-- observation:begin -->'
 END = '<!-- observation:end -->'
+
+
+def headline(profile, counts):
+    source=d.PAGE_OF if profile else ''
+    read=source+saved.READ
+    lab=source+'apps/ida-lab/README.md'
+    site=d.BASE
+    figure=(d.RAW if profile else '')+'site/media/r127-time.svg'
+    proofs=source+'proofs/holding.md'
+    text=f"""## Can a detector tell you what happened first?
+
+A click looks like a simple fact. But a signal can come back, hit the detector a second time and undo the first mark. **R127** separates two questions that a successful first reading leaves open.
+
+| Question | What the mathematics establishes |
+|---|---|
+| **What will I see if I look at an unknown time?** | In one stationary model, a controlled register reports the correct count on more than 99.99% of inspections. The example needs at least 10,485 distinct occupied energies. [Clock and controls]({read}Inside-R127/Plateau/README.md) · [Energy cost]({read}Inside-R127/Plateau/Cost.md) |
+| **Can I still recover the first answer on visit 10,000?** | With 17 possible answers, an initially blank pure state and fixed reversible updates, **170,001 levels** are necessary and sufficient for perfect retention through 10,000 visits. [Lower bound and construction]({read}Inside-R127/Visits/README.md) · [Detector model]({read}Inside-R127/Return/README.md) |
+
+The two results use different devices. Both assume quantum dynamics. A [separate lattice test]({read}Inside-R127/Bench/README.md) shows why a short test can mislead. Both first-click probabilities exceed 99.97%. In the largest box their long-time means are 50% and 88.25%.
+
+[![R127 simulation. In a box of length 512 both averages start near 77%. After 100,000 round trips one is at 50.00% and the other at 76.52%.]({figure})]({read}Inside-R127/Bench/README.md)
+
+For a box of length 512, each point averages from launch to the labelled time. [Read the six comparisons]({source}{saved.ROOT}Inside-R127/Bench/chain.txt).
+
+[**Try R127**]({site}records/Inside-R127/index.html) · [Plain-language guide]({read}R127.md) · [R117–R127 in order]({read}README.md) · [{counts:,} Lean statements]({proofs}) · [Check the files]({source}{saved.ROOT}CHECKS.md) · [Collection ZIP]({saved.DOWNLOAD})
+
+### Three steps along the way
+
+* **[R122 · Will the reply arrive?]({site}records/Inside-R122/index.html)** A signal can reach its destination after the chance of an answer has passed. [Compare the assumed expansion histories]({read}Inside-R122/Sky/README.md).
+* **[R125 · Why ask a fifth reader?]({site}records/Inside-R125/index.html)** With sixteen readers each 75% accurate, every group of four can look independent while a majority is always right. Testing groups of five forces a chance of a tie or loss. [Check the probabilities]({read}Inside-R125/Copies/README.md).
+* **[R126 · What did the clock count?]({site}records/Inside-R126/index.html)** Two clocks agree on a specified net crossing. A late record alone can miss the first crossing. [Inspect rival explanations]({read}Inside-R126/Rivals.md).
+
+**[IDA · Recoverability Lab]({site}ida-lab.html)** explores a related question with simulated examples. Can signal history predict performance on an independent visual task? [Read the workflow]({lab}) and the [decision theorem]({source}proofs/idalab.md). In a separate [check on archived EEG]({source}apps/ida-lab/BASELINE.md), 107 of 109 participants showed higher posterior alpha power with eyes closed. This known contrast checks the calculation. The candidate missed [all three synthetic prediction tests]({source}apps/ida-lab/demo.txt). Whether [a prompt helps a person]({source}apps/ida-lab/CENTRE.md) remains open."""
+    if profile:
+        return text
+    rows=[text, '', '<details>', '<summary>R117–R127 · All eleven papers, proofs and interactive studies</summary>', '', '| Guide | Study | Check or explore |','|---|---|---|']
+    for entry in saved.ENTRIES:
+        c,f=entry['code'],entry['folder']
+        rows.append(f"| [{c}]({read}{c}.md) | [{entry['title']}]({read}{f}/README.md) | [Try it]({site}records/{f}/index.html) · [Checks]({read}{f}/Checks.md) · [ZIP]({saved.ROOT}Bounded-Observer-{c}.zip) |")
+    return '\n'.join(rows+['','</details>'])
 
 
 def panel(profile, total):
@@ -79,15 +120,26 @@ The detector uses these conservative bounds over proper times 0.555 to 0.565 in 
     return '\n'.join(lines)
 
 
-def update(target, profile, total, check):
+def update(target, profile, total, count25, index, check):
     raw = target.read_text(encoding='utf8')
     if raw.count(START)!=1 or raw.count(END)!=1 or raw.index(START)>raw.index(END):
         raise ValueError(f'Expected exactly one observation panel in {target}')
     before, after = raw.split(START)[0], raw.split(END)[1]
-    before, count = re.subn(r'Ongoing research through R[0-9]+',f'Ongoing research through R{obs.LAST}',before)
+    before, count = re.subn(r'Ongoing research through R[0-9]+ · [0-9]+ December 2026',f'Ongoing research through R{saved.LAST} · 25 December 2026',before)
     if count!=1:
         raise ValueError(f'Check edition heading in {target}')
-    text = before + START + '\n' + panel(profile,total) + '\n' + END + after
+    public = sum(not t['private'] for t in index['theorems'])
+    sources = len(index['files'])
+    after, n = re.subn(r'[\d,]+ public theorems and lemmas (in|across) [\d,]+ Lean files',
+                       lambda m:f"{public:,} public theorems and lemmas {m[1]} {sources:,} Lean files",after)
+    if n!=1:
+        raise ValueError(f'Check proof totals in {target}')
+    latest = headline(profile,count25)
+    if profile:
+        previous = f'[R102–R116 · Earlier clock studies]({obs.READ_URL}README.md) · [Research catalogue]({d.BASE}records.html#holding)'
+    else:
+        previous = '<details>\n<summary>R102–R116 · Earlier clock studies and wave tests</summary>\n\n'+panel(profile,total)+'\n\n</details>'
+    text = before + START + '\n' + latest + '\n\n' + previous + '\n' + END + after
     if text!=raw:
         if check:
             raise SystemExit(f'Refresh the observation links in {target}')
@@ -95,10 +147,11 @@ def update(target, profile, total, check):
         print(f'Updated {target}')
 
 
-def readings(check):
+def readings(check,obs=obs):
     """Render GitHub math without changing the checksummed paper files."""
     source = d.ROOT/obs.ROOT
     live = d.ROOT/obs.READ
+    anchor = 'holding' if obs is saved else 'observation'
     render = runpy.run_path(str(d.ROOT/'.github/scripts/formulas.py'))['to_github']
     def view(part):
         return 'Series.md' if re.fullmatch(r'R102-R[0-9]+\.md',part) else obs.original(part)
@@ -138,12 +191,15 @@ def readings(check):
         guide=relative(obs.READ+'README.md')
         research=relative(obs.ROOT+part)
         head='' if part=='README.md' else f'[All studies]({guide}) · '
-        text=head+f'[Original source]({research}) · [Interactive collection]({d.BASE}records.html#observation)\n\n'+text
+        text=head+f'[Original source]({research}) · [Interactive collection]({d.BASE}records.html#{anchor})\n\n'+text
         for _ in range(3):
             converted=render(text)
             if text==converted:
                 break
             text=converted
+        if obs is saved:
+            # Preserve the TeX space without trailing whitespace in reading copies.
+            text=text.replace(r'\boxed{\ '+'\n',r'\boxed{\space'+'\n').rstrip()+'\n'
         if text!=render(text):
             raise ValueError('Unstable math formatting '+part)
         if not target.is_file() or target.read_text('utf8')!=text:
@@ -163,14 +219,19 @@ def main():
     parser.add_argument('--profile',type=Path)
     args=parser.parse_args()
     obs.check()
+    saved.check()
     readings(args.check)
+    readings(args.check,saved)
     index=json.loads((d.ROOT/'proofs/index.json').read_text('utf8'))
     proofs=[t for t in index['theorems'] if t['library']=='observation' and not t['private']]
     if not all(any('/'+s['folder']+'/' in t['path'] for t in proofs) for s in obs.ENTRIES+[obs.NEXT]):
         raise ValueError('Missing observation proof sources. Rebuild proofs/build_index.py first.')
-    update(d.ROOT/'README.md',False,len(proofs),args.check)
+    current=[t for t in index['theorems'] if t['library']=='holding' and not t['private']]
+    if not all(any('/'+s['folder']+'/' in t['path'] for t in current) for s in saved.ENTRIES):
+        raise ValueError('Missing 25 December proof sources. Rebuild proofs/build_index.py first.')
+    update(d.ROOT/'README.md',False,len(proofs),len(current),index,args.check)
     if args.profile:
-        update(args.profile,True,len(proofs),args.check)
+        update(args.profile,True,len(proofs),len(current),index,args.check)
 
 
 if __name__=='__main__':

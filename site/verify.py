@@ -68,6 +68,7 @@ def validate():
     assert (R/'papers/window-2026-12-22/Which-law.pdf').read_bytes()==(R/'site/records/Window/Which-law.pdf').read_bytes()
     run('papers/return-2026-12-24/verify.py','--portable')
     run('papers/observation-2026-12-24/verify.py','--portable')
+    run('papers/records-2026-12-25/verify.py','--portable')
     measure='papers/measure-2026-12-24'
     run(measure+'/verify.py','--portable')
     for pdf in (R/measure).rglob('*.pdf'):

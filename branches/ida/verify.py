@@ -70,7 +70,7 @@ def main():
     for doc in [*B.glob('*.md'), *(R / 'observatory/ida').glob('*.md'), R / 'proofs/ida/README.md']:
         for link in re.findall(r'\]\(([^)\s]+)\)', doc.read_text(encoding='utf8')):
             destination(link, doc.parent)
-    for name in ('ida.html', 'ida-return.html'):
+    for name in ('ida.html', 'ida-return.html', 'ida-lab.html'):
         text = (S / name).read_text(encoding='utf8')
         html = Page(text)
         assert len(html.ids) == len(set(html.ids)), name
@@ -81,7 +81,7 @@ def main():
             else:
                 destination(link, S)
     assert (S / 'ida-brief.pdf').read_bytes().startswith(b'%PDF-')
-    print(f'IDA checked {len(ids)} research questions, supporting files and both demonstrations.')
+    print(f'IDA checked {len(ids)} research questions, supporting files and three pages.')
 
 
 if __name__ == '__main__':

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The returning detector · Bounded Observer R117</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f7f2;color:#142f34;font:16px/1.5 system-ui,sans-serif;--sea:#006b64;--clay:#ae451f;--line:#c9d5d0;--dark:#113138}
+main{width:min(1080px,91%);margin:auto;padding:26px 0 32px}
+a{color:var(--sea);text-decoration-thickness:1px;text-underline-offset:4px}nav,footer,.flex{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 15px;align-items:center}nav,footer{border-block:1px solid var(--line);padding:12px 0}
+.mono,output,nav,footer,.k{font:600 .78rem/1.6 Consolas,monospace;letter-spacing:.06em;text-transform:uppercase}
+nav span,.k{color:var(--sea)}nav a,footer a{margin-left:8px}nav a:first-child,footer a:first-child{margin-left:0}
+h1,h2,h3,big{font:normal clamp(2.35rem,5.2vw,4.6rem)/1.06 Georgia,serif;letter-spacing:-.035em;margin:.2em 0}h2{font-size:clamp(2.1rem,4vw,3.15rem)}h3{font-size:1.53rem;letter-spacing:-.02em}
+header{margin:38px 0 24px}header p,section>p{max-width:800px;font-size:1.08rem}p{margin:.4rem 0 .85rem}small,.note{font-size:.89rem;color:#445d5f;line-height:1.5}
+.grid{display:grid;grid-template-columns:1fr 1.12fr;border:1px solid var(--line);background:white;border-radius:12px;overflow:hidden}
+.board{background:var(--dark);color:#f7f7e9;display:flex;flex-direction:column;justify-content:space-between;padding:24px;align-items:center;gap:7px}.board .mono{color:#a2e1d0}.board small{color:#d2e3df;max-width:400px}.board div{width:100%}svg{width:min(100%,370px);display:block;overflow:visible}svg text{fill:#f9f7ec;font:600 13px system-ui}svg .gridline{stroke:#386067;stroke-width:1;fill:none}
+.panel{padding:clamp(19px,3vw,34px)}.panel+.panel{border-left:1px solid var(--line);background:#edf3ee}
+button{background:transparent;border:1px solid #87a5a1;font:600 .9rem system-ui;color:var(--dark);padding:10px 14px;border-radius:5px;cursor:pointer}
+button[aria-pressed=true]{color:white;background:var(--sea);border-color:var(--sea)}button:hover{box-shadow:inset 0 0 0 1px var(--sea)}
+label{cursor:pointer;font-weight:600}input{accent-color:var(--sea)}input[type=range]{width:100%;margin:10px 0 13px;cursor:pointer}input[type=checkbox]{width:18px;height:18px;vertical-align:-4px;margin-right:8px}
+output{font-size:1rem;letter-spacing:0}.stats{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:12px 0}big{display:block;font-size:clamp(1.58rem,3.1vw,2.63rem);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.teal{color:var(--sea)}.rust{color:var(--clay)}.rule{height:1px;background:var(--line);margin:18px 0}
+.track{position:relative;height:10px;background:#e4eae7;border-radius:15px;margin:8px 0 14px}.track:after{content:"";position:absolute;left:50%;top:-3px;height:16px;border-left:1.5px solid var(--dark)}.track div{height:100%;border-radius:10px;transition:width .15s}
+#bar1{background:var(--sea)}#bar2{background:var(--clay)}.flex strong{font-variant-numeric:tabular-nums}
+section{margin:38px 0 20px}#bits{display:flex;gap:6px;margin:15px 0 20px}.bit{flex:1;min-width:0;text-align:center}.shaft{height:88px;display:flex;align-items:flex-end;background:#d5e3da}.fill{background:var(--sea);width:100%}.bit span{font:.81rem Consolas,monospace}summary{cursor:pointer;font-weight:600;color:var(--sea)}details{max-width:850px;padding:14px 0}.call{background:#e5f2ee;border-left:3px solid var(--sea);padding:12px 15px;margin-top:15px;font-size:.94rem}.panel p:last-child{margin-bottom:0}footer{margin-top:24px}
+@media(max-width:760px){main{width:92%;padding-top:12px}.grid{grid-template-columns:1fr}.panel+.panel{border-left:0;border-top:1px solid var(--line)}.board{padding:18px}.board svg{width:min(90%,300px)}header{margin:22px 0}h1{font-size:clamp(1.8rem,8.4vw,2.35rem)}nav,footer{font-size:.72rem}.stats{gap:7px}.bit span{font-size:.69rem}.mono,.k{font-size:.72rem;letter-spacing:.035em}.panel{padding:17px}}
+</style></head>
+<body><main>
+<nav><span>Bounded Observer &nbsp; / &nbsp; R117</span><div><a href="README.md">Paper</a> <a href="Checks.md">Checks</a> <button id="reset">Reset</button></div></nav>
+<header>
+<div class="k">01 &nbsp; / &nbsp; A thought experiment in three steps</div>
+<h1>The detector comes back.<br>Does the memory?</h1>
+<p>Two carriers share a qubit. Three readings bring the detector back to its starting probabilities. Reverse the first two steps and the qubit rotates the other way. An extra phase gate lets the same detector tell the difference.</p>
+</header>
+<div class="grid"><div class="board">
+<div class="flex mono"><span>Comparison coordinates</span><span id="order">1 → 2 → close</span></div>
+<svg viewBox="-168 -168 336 336" role="img" aria-label="Two comparison paths, both closing at the center. The brighter path shows the selected order.">
+<circle class="gridline" r="143"/><circle class="gridline" r="71.5" stroke-dasharray="3 4"/><path class="gridline" d="M-143 0 H143 M0 -143 V143"/>
+<text x="-3" y="-151">2</text><text x="151" y="5">1</text>
+<path id="shadow" fill="none" stroke="#739298" stroke-width="2" stroke-dasharray="5 4"/>
+<path id="trace" fill="none" stroke="#6bdfc4" stroke-width="3.5" stroke-linejoin="round"/>
+<g id="dots"></g><circle r="6" fill="#faf6df" stroke="#113138" stroke-width="2"/><text x="-9" text-anchor="end" y="18">start / return</text>
+</svg>
+<div class="flex"><button id="ab" aria-pressed="true">1 then 2</button><button id="ba" aria-pressed="false" style="background:#f9f8f4">2 then 1</button></div>
+<small>Both paths return to zero. The axes name two settings inside the apparatus. Local speeds stay at 1 and 2 throughout.</small>
+</div>
+<div class="panel">
+<div class="flex"><label for="t">Contrast of the first two readings</label><output id="tv"></output></div>
+<input id="t" type="range" min="0" max=".94" step=".01" value=".5">
+<div class="stats"><div><small>Closing contrast</small><big id="closeval"></big></div><div><small>Three positive ports</small><big id="herald"></big></div></div>
+<p class="note">Follow the runs with three positive ports. The probability above counts how often this path occurs among all runs.</p>
+<div class="rule"></div>
+<label><input id="gate" type="checkbox" checked>Use the phase gate before the final probe</label>
+<p class="note">Chance the probe reads positive on the selected path</p>
+<div class="flex teal"><b>1 then 2</b><strong id="p1"></strong></div><div class="track"><div id="bar1"></div></div>
+<div class="flex rust"><b>2 then 1</b><strong id="p2"></strong></div><div class="track"><div id="bar2"></div></div>
+<div class="call" id="conclusion" aria-live="polite"></div>
+</div></div>
+<details><summary>How can the readings miss a change?</summary>
+<p>The original measurements have the same probabilities for every encoded qubit. The normalized response along one direction follows (z + t) / (1 + zt). A loop in two directions can rotate the qubit even when z returns to zero. The phase gate converts a component of the stored qubit into a count the detector can see. The initial qubit is |0⟩ and the probe contrast is one half.</p><a href="Geometry/README.md">Derivation and exact analyzer frequencies</a></details>
+<section>
+<div class="k">02 &nbsp; / &nbsp; A different experiment</div>
+<h2>What does it cost to repair a phase?</h2>
+<p>Here no second carrier compensates the energy. A clock is prepared before one of several wavelengths is chosen at random. Each successive choice doubles the energy gap. The reader may spend the clock once to restore a known phase.</p>
+<div class="grid"><div class="panel">
+<div class="k">Limit the number of clock energies</div>
+<div class="rule"></div>
+<div class="flex"><label for="m">Possible settings</label><output id="mv"></output></div><input type="range" min="1" max="8" id="m" value="3">
+<div class="flex"><label for="l">Occupied clock energies</label><output id="lv"></output></div><input type="range" min="0" max="3" id="l" value="2">
+<div class="stats"><div><small>For perfect return</small><big id="need"></big></div><div><small>Best mean error</small><big class="teal" id="err"></big></div></div>
+<div class="call"><b id="tries"></b> <span id="ending"></span></div>
+<p class="note">A sealed copy checks the result. Its exchange sign changes with half the phase error. The trial count assumes fresh, independent, ideal runs. This slider uses powers of two, where the bound is exact.</p>
+<a href="Menu/Witness.md">Read the verification protocol</a>
+</div>
+<div class="panel"><div class="k">Limit mean energy instead</div><div class="rule"></div>
+<div class="flex"><label for="u">Budget in smallest gaps</label><output id="uv"></output></div><input type="range" min="0" max="3.5" step=".025" id="u" value="1">
+<div class="stats"><div><small>For perfect return</small><big id="price"></big></div><div><small>Best mean error</small><big id="floor" class="teal"></big></div></div>
+<small>Optimal excitation probability by gap, up to ½</small><div id="bits"></div>
+<p class="note">All clock levels are allowed in this panel. Larger gaps usually receive less of the budget. Bar labels give the gap in units of the smallest one.</p>
+<a href="Menu/Energy.md">See the energy allocation proof</a>
+</div></div>
+<p class="note">Both clock calculations use speeds √(3/4) and 1, comparison parameter π/4 and path offset π/8. Change the number of settings to update both panels. Each panel varies one resource independently.</p>
+</section>
+<footer><span>Finite model · No experimental data</span><div><a href="Model.md">Wave assumptions</a><a href="Clock/README.md">Repeated repair</a><a href="Clock/Batch.md">Joint return</a></div></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id), put=(id,x)=>$(id).textContent=x
+const pct=x=>(x*100).toFixed(3)+'%'
+let rev=false
+function loop(){
+ let t=+$('t').value,gate=$('gate').checked,a=t*t/(2-t*t),d=gate?a/4:0
+ put('tv',t.toFixed(2));put('order',rev?'2 → 1 → close':'1 → 2 → close')
+ put('closeval',(t*Math.sqrt(2-t*t)).toFixed(4));put('herald',pct((1-t*t)**2/8))
+ for(let i=1;i<=2;i++){let v=.5+(i===1?-d:d);put('p'+i,pct(v));$('bar'+i).style.width=v*100+'%'}
+ put('conclusion',!t?'At zero contrast the qubit stays put.':!gate?'Both orders read 50%. The stored rotation is invisible to this probe.':
+ t===.5?'The exact rates are 13/28 and 15/28. Without the phase gate both read 1/2.':'The gap between the two rates is '+(200*d).toFixed(3)+' percentage points.')
+ for(let [id,on] of [['ab',!rev],['ba',rev]]){let e=$(id);e.setAttribute('aria-pressed',on);e.style.background=on?'#9be8d8':'#254952';e.style.color=on?'#113138':'#f7faf8'}
+ function path(back,show){
+ let co=(x,y)=>back?[143*y,-143*x]:[143*x,-143*y],s='M0 0',p,dots=''
+ for(let i=0;i<=60;i++){let v=i*t/60;p=co(t*Math.sqrt(1-v*v),v);s+=' L'+p.join(' ')
+ if(i===0||i===60)dots+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="5" fill="#ffbe82" stroke="#113138"/>'
+ }
+ if(show)$('dots').innerHTML=dots
+ return s+' Z'
+ }
+ $('trace').setAttribute('d',path(rev,true));$('shadow').setAttribute('d',path(!rev,false))
+}
+const v=Math.sqrt(.75),theta=x=>Math.PI/8+Math.PI*x/4
+const f=[v,1].map(x=>Math.cos(theta(x))**2),pars=[f,f.map(x=>1-x)].map(([c,d])=>[(c+d)/2,((c-d)/(c+d))**2])
+const G=b=>pars.reduce((r,[q,a])=>r+.5*q*(1-Math.sqrt(1-a*b*b)),0)
+const der=b=>pars.reduce((r,[q,a])=>r+q*a*b/Math.sqrt(1-a*b*b),0)
+function alloc(m,u){
+ const cap=der(1),arr=Array.from({length:m},(_,i)=>2**i)
+ if(u===0||u>=(2**m-1)/2)return arr.map(()=>u===0?0:.5)
+ let lo=0,hi=cap,T
+ for(let k=0;k<47;k++){const L=(lo+hi)/2
+ T=arr.map(g=>{if(g*L>=cap)return 0
+ let p=0,q=1;for(let j=0;j<45;j++){let b=(p+q)/2;if(der(b)<g*L)p=b;else q=b}
+ return (1-(p+q)/2)/2})
+ if(T.reduce((s,t,i)=>s+t*arr[i],0)>u)lo=L;else hi=L}
+ return T
+}
+function clocks(){
+ const m=+$('m').value,price=(2**m-1)/2
+ $('l').max=m;$('u').max=price
+ const l=+$('l').value,u=+$('u').value,err=G(1)*(1-l/m)
+ put('mv',m);put('lv',2**l);put('need',2**m);put('err',pct(err));put('price',price);put('uv',+u.toFixed(3))
+ put('tries',err?Math.ceil(Math.log(.05)/Math.log1p(-err/2)).toLocaleString('en-US'):'No finite guarantee.')
+ put('ending',err?'trials give at least a 95% chance of seeing a change at this error rate.':'The best clock removes every phase error in this model.')
+ const T=alloc(m,u);put('floor',pct(T.reduce((s,t)=>s+G(1-2*t),0)/m))
+ $('bits').innerHTML=T.map((t,i)=>'<div class="bit" title="Gap '+2**i+', probability '+t.toFixed(6)+'"><div class="shaft"><div class="fill" style="height:'+200*t+'%"></div></div><span>'+2**i+'</span></div>').join('')
+}
+$('reset').onclick=()=>{rev=false;$('gate').checked=true;$('t').value=.5;$('m').value=3;$('l').max=3;$('l').value=2;$('u').max=3.5;$('u').value=1;loop();clocks()}
+$('ab').onclick=()=>{rev=false;loop()};$('ba').onclick=()=>{rev=true;loop()}
+for(let id of ['t','gate'])$(id).oninput=loop
+for(let id of ['l','m','u'])$(id).oninput=clocks
+loop();clocks()
+</script></body></html>

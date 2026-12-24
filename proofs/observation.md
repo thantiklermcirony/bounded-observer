@@ -2,7 +2,7 @@
 
 [Proof directory](README.md) · [Claim crosswalk](claims.md) · [Source folder](../papers/observation-2026-12-24/)
 
-From R102 onward. The formal results concern specific implications in studies of clocks, gravity and directional probes. Each declaration is matched to its saved axiom report. The field equations, numerical enclosures and physical interpretation require their own checks.
+R102–R116. The formal results concern specific implications in studies of clocks, gravity and directional probes. Each declaration is matched to its saved axiom report. The field equations, numerical enclosures and physical interpretation require their own checks.
 
 [Reading order](../papers/observation-2026-12-24/README.md) · [Reproduction](../papers/observation-2026-12-24/CHECKS.md) · [Previous studies](return.md)
 

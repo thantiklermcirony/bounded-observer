@@ -1,6 +1,16 @@
 # What follows from the law?
 
-**24 December 2026 · [R102–R112](observation/README.md).** What can a reader exclude by changing the experiment?
+**25 December 2026 · [R117–R127](holding/README.md).** Which physical ingredients does the record need?
+
+| Question | Inputs and limits |
+|---|---|
+| [Can an instrument return what it reads?](holding/Inside-R118/Rates/Joint.md) | The signal states, energy reference, available controls and test of return are specified. |
+| [How far can a reply travel?](holding/Inside-R122/Sky/README.md) | The finite range depends on continuing three components in a flat model. A smooth alternative can change the future without spoiling earlier agreement. |
+| [Do two clocks count the same event?](holding/Inside-R126/README.md) | Net flux includes initial exterior probability. A late reading can miss an earlier crossing. The model supplies the clocks and dynamics. |
+| [Can a record be read without knowing the time?](holding/Inside-R127/README.md) | A stationary sampling rule, a finite holding interval and a first-event guarantee are different requirements. Each uses its own apparatus. |
+| [How much memory is unavoidable?](holding/Inside-R127/Visits/README.md) | Fixed reversible updates, one initially pure blank and an exact read at any visit through the chosen horizon give one blank plus one dimension per answer per visit. Open channels have different costs. |
+
+**24 December 2026 · [R102–R116](observation/README.md).** What can a reader exclude by changing the experiment?
 
 | Question | Inputs and limits |
 |---|---|

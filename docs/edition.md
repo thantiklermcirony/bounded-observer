@@ -1,8 +1,20 @@
-# What changed through 24 December 2026
+# What changed through 25 December 2026
+
+## When does a measurement become a record?
+
+[R117–R127](holding/README.md) follow the state left by an instrument, the arrival of a message and the memory that survives a return. [R127](holding/R127.md) separates a randomly timed inspection from a guarantee that the first answer survives every subsequent visit through a chosen horizon. The models specify the quantum dynamics, available controls and, where used, gravitational equations.
+
+[Eleven demonstrations](https://thantiklermcirony.github.io/bounded-observer/records.html#holding) · [945 formal statements](../proofs/holding.md) · [Reproduction guide](../papers/records-2026-12-25/CHECKS.md) · [The new IDA lab](../apps/ida-lab/README.md)
+
+The [proof directory](../proofs/README.md) gives current totals and separates the 945 statements in R117–R127 from the [IDA decision study](../proofs/idalab.md). Open each file for its exact assumptions. Several statements may support one conclusion.
+
+## Which experiments reveal hidden interactions?
+
+[R114](observation/R114.md) counts readings in a specified wave model. [R115](observation/R115.md) allows unknown material response. [R116](observation/R116.md) identifies a shared wave cone from tests in six directions at each background.
 
 [R113](observation/R113.md) gives an exact two-clock ambiguity and a three-clock way to resolve it in the gravitating fluid model. [Read the proof](observation/Inside-R113/Trigger/README.md).
 
-[R102–R113](observation/README.md) follow a clock from recovery of its quantum state to a detector whose energy enters the gravitational equations. [R111](observation/Inside-R111/README.md) identifies a matter interaction that every planar test in the specified family misses. [A transverse pulse](observation/Inside-R111/Across/README.md) exposes it in a linearized experiment. [R112](observation/R112.md) compares two couplings in a different nonlinear experiment, with a finite wave train and a [local receiver](observation/Inside-R112/Receiver/README.md). The outputs are model calculations. The [Lean directory](../proofs/observation.md) and [reproduction guide](../papers/observation-2026-12-24/CHECKS.md) distinguish formal implications from the field calculations and proposed measurements.
+[R102–R116](observation/README.md) follow a clock from recovery of its quantum state to a detector whose energy enters the gravitational equations. [R111](observation/Inside-R111/README.md) identifies a matter interaction that every planar test in the specified family misses. [A transverse pulse](observation/Inside-R111/Across/README.md) exposes it in a linearized experiment. [R112](observation/R112.md) compares two couplings in a different nonlinear experiment, with a finite wave train and a [local receiver](observation/Inside-R112/Receiver/README.md). The outputs are model calculations. The [Lean directory](../proofs/observation.md) and [reproduction guide](../papers/observation-2026-12-24/CHECKS.md) distinguish formal implications from the field calculations and proposed measurements.
 
 [Open all demonstrations](https://thantiklermcirony.github.io/bounded-observer/records.html#observation) · [Read the R112 mathematics](observation/Inside-R112/README.md)
 

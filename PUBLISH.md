@@ -1,5 +1,9 @@
 # Maintaining the public edition
 
+For [R117–R127](papers/records-2026-12-25/README.md), run **python -B papers/records-2026-12-25/verify.py --portable** from the repository root. The [reproduction directory](papers/records-2026-12-25/CHECKS.md) lists each source and saved report. Keep every individual study together with its ZIP, digest, guide and replay log. The full collection has its own [receipt](papers/Bounded-Observer-R117-R127.zip.sha256).
+
+**site/holding.py** describes the 25 December reading routes. After rebuilding **proofs/build_index.py**, the same **site/build_observation.py** command below refreshes both dated editions and the profile. The 25 December formatted copies live in [docs/holding](docs/holding/README.md). The [IDA lab](apps/ida-lab/README.md) has its own scope and reproduction instructions.
+
 For [the observation series](papers/observation-2026-12-24/README.md), verify the release with **python -B papers/observation-2026-12-24/verify.py --portable**. The [scope of each replay](papers/observation-2026-12-24/CHECKS.md) is distinct from the integrity checks. Preserve the complete ZIP and digest.
 
 Add completed study titles and summaries in **site/observation.py**. After rebuilding the proof index, **python site/build_observation.py** refreshes the marked introduction in README.md and renders the [GitHub reading copies](docs/observation/README.md) with safe math delimiters. The archived texts retain their original bytes. The formula checker scans the reading copies, and the portable verifier checks the source digests. To refresh a separate checked-out profile, add **--profile ../profile/README.md**. Check the study numbers, date, limits and front-page illustration when extending the series. The optional **--check** flag verifies the generated text without writing.
@@ -25,7 +29,7 @@ The repository serves [The Bounded Observer](https://thantiklermcirony.github.io
 | Claims and outcomes | registry/claims.json | docs/claims.md and searchable evidence |
 | Theorems | Original Lean packages and separate proofs/echo/ and proofs/ida/ models | proofs/index.json, proof guides and searchable declarations |
 | Applications | registry/branches.json and observatory/catalog.json | Observatory and branch routes |
-| IDA | branches/ida/questions.json, site/ida.html, site/ida.js, site/ida.css, site/ida-return.html and branches/ida/ | Run **python branches/ida/verify.py --sync** before rebuilding. Check the PDF, figures, links and examples against the current research record. |
+| IDA | branches/ida/questions.json, site/ida.html, site/ida.js, site/ida.css, site/ida-return.html, site/ida-lab.html, apps/ida-lab/ and branches/ida/ | Run **python branches/ida/verify.py --sync** before rebuilding. Check the PDF, figures, links and examples against the current research record. |
 | AI and discovery | llms.txt, site/discovery.py and site/build_discovery.py | Canonical URLs, sharing cards, sitemap and current reading context |
 
 Keep the paper archives in place. The [edition notes](docs/edition.md) link the dated corrections and previous snapshot. For a new mathematical release, follow [AGENTS.md](AGENTS.md) and the relevant manifest policy. Keep checksum receipts and private working material out of the public web export.

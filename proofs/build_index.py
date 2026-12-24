@@ -33,6 +33,7 @@ CURRENT = "papers/records-2026-12-22/collection"
 MEASURE = "papers/measure-2026-12-24"
 RETURNS = "papers/return-2026-12-24"
 OBSERVATION = "papers/observation-2026-12-24"
+HOLDING = "papers/records-2026-12-25"
 # These two studies ask Lean for more than just the local theorems and lemmas.
 # Check the additional reports without turning them into new theorem entries.
 REPORTED_DEFS = {
@@ -95,7 +96,11 @@ LIBS = [
     ("return", "Can a record select a law of motion?", RETURNS, "",
      "From R78 onward. These Lean statements cover individual steps in the arguments about memory, information recovery, dynamics and measurement. The study guides give the assumptions and distinguish written results, numerical tests and physical proposals."),
     ("observation", "Which laws can an observer distinguish?", OBSERVATION, "",
-     "From R102 onward. The formal results concern specific implications in studies of clocks, gravity and directional probes. Each declaration is matched to its saved axiom report. The field equations, numerical enclosures and physical interpretation require their own checks."),
+     "R102–R116. The formal results concern specific implications in studies of clocks, gravity and directional probes. Each declaration is matched to its saved axiom report. The field equations, numerical enclosures and physical interpretation require their own checks."),
+    ("holding", "When does a measurement become a record?", HOLDING, "",
+     "R117–R127. These statements concern physical readers, timing, information recovery and finite memory. The saved Lean reports cover named steps. Each study describes assumptions, written calculations and tests outside those steps."),
+    ("idalab", "IDA · Value of an additional observation", "apps/ida-lab", "",
+     "Conditional results about a binary choice with conflicting costs. The inputs include the cue laws and losses. This research model does not establish any effect of prompting or any clinical benefit."),
 ]
 LIBRARIES = [dict(id=i,title=t,root=d,workflow=f".github/workflows/{w}.yml" if w else "",scope=s)
              for i,t,d,w,s in LIBS]
@@ -282,7 +287,7 @@ def scan(path, lib):
     if ident in STANDALONE:
         need(imports==["Std"],f"{path} must import only Std.")
         need(not BANNED.search(text),f"{path} contains a disallowed proof command.")
-    if ident in {"return", "observation"}:
+    if ident in {"return", "observation", "holding", "idalab"}:
         need(not BANNED.search(text),f"{path} contains a disallowed proof command.")
         need(set(REPORTED_DEFS.get(path,())) <= definitions, "Missing reported definition: "+path)
         if path==ORIGIN:
@@ -379,7 +384,7 @@ def build():
         for path in paths:
             if path.startswith(lib["root"]+"/"):
                 f,rows,printed = scan(path,lib)
-                if ident in {"measure","return","observation"}:
+                if ident in {"measure","return","observation","holding","idalab"}:
                     check_measure(path,rows,printed)
                     study = Path(path).parent/"README.md"
                     if ident=="return" and not (ROOT/study).is_file():
@@ -428,10 +433,12 @@ def build():
     # Separate workspaces may reuse a Lean namespace. Preserve old ledger names,
     # and qualify only genuine collisions, after source deduplication and audits.
     spellings = Counter(r["name"] for r in results)
-    previous = Counter(r["name"] for r in results if r["library"]!="return")
+    through_return = Counter(r["name"] for r in results if r["library"] not in {"holding","idalab"})
+    previous = Counter(r["name"] for r in results if r["library"] not in {"return","holding","idalab"})
     for row in results:
         if ((row["library"]=="measure" and previous[row["name"]]>1) or
-            (row["library"]=="return" and spellings[row["name"]]>1)):
+            (row["library"]=="return" and through_return[row["name"]]>1) or
+            (row["library"] in {"holding","idalab"} and spellings[row["name"]]>1)):
             row["lean_name"] = row["name"]
             row["name"] += " ("+row["module"]+")"
     lookup = {r["name"]:r for r in results}
@@ -516,6 +523,7 @@ def landing(d):
     private = sum(t["private"] for t in rows)
     covered = sum(bool(t["claims"]) for t in rows)
     measure = sum(t["library"]=="measure" for t in rows)
+    holding = [t for t in rows if t["library"]=="holding"]
     observations = [t for t in rows if t["library"]=="observation"]
     last = max(int(t["module"].split(".")[0][8:]) for t in observations if t["module"].startswith("Inside-R"))
     recent = [t for t in rows if t["library"]=="return"]
@@ -524,13 +532,14 @@ def landing(d):
         f"**{len(d['files'])} source files · {len(rows)-private:,} public theorems and lemmas · {private} private helpers**","",
         "Find a precise statement, see which programme claims cite it, and identify its workflow or local checks. "
         "Every declaration link opens its first line. Read the premises in the source before using the result.","",
+        f"[R117–R127 · Measurement and memory](../{HOLDING}/README.md) · [{len(holding):,} new statements](holding.md) · "
         f"[R102–R{last} · Which laws can an observer distinguish?](../{OBSERVATION}/README.md) · [{len(observations):,} new statements](observation.md) · "
         f"[R78–R{latest} · Recovering a record]({return_guide()}) · [{len(recent):,} new statements](return.md) · "
         f"[R41–R77 · Measurement from inside](../{MEASURE}/README.md) · [{measure:,} new statements](measure.md) · "
         "[R37–R40 · Shared motion](../papers/motion-2026-12-23/README.md) · [89 statements](motion.md) · [R23–R36 · What must a reader give back?](../papers/renewal-2026-12-23/README.md) · [Proof directory](renewal.md) · "
         "[R16–R22 · Memory, clocks and contact](../papers/memory-2026-12-23/README.md) · [22 December supplement · Lean sources](../papers/records-2026-12-22/PROOFS.md) · [Search the supplement](https://thantiklermcirony.github.io/bounded-observer/records.html#find) · "
         "[Verification receipts](receipts.md) · [Claims and their theorems](claims.md) · [Machine-readable directory](index.json) · "
-        "[Separate guide to 951 boundary and memory declarations](../papers/inside-2026-12-20/PROOFS.md) · [Supplementary model statements](../papers/records-2026-12-20/PROOFS.md) · [Link echo model](echo/README.md) · [IDA models](ida/README.md) · [Corrections](../papers/from-inside-2026-12-17/CORRECTIONS.md)","",
+        "[Separate guide to 951 boundary and memory declarations](../papers/inside-2026-12-20/PROOFS.md) · [Supplementary model statements](../papers/records-2026-12-20/PROOFS.md) · [Link echo model](echo/README.md) · [IDA models](ida/README.md) · [Recoverability Lab](idalab.md) · [Corrections](../papers/from-inside-2026-12-17/CORRECTIONS.md)","",
         "## Choose a question","",
         "| Question | Open the declaration |","| --- | --- |"]
     for q,name in [
@@ -578,6 +587,10 @@ def landing(d):
             job = f"[Reports and reproduction](../{MEASURE}/CHECKS.md)"
         if ident == "return":
             job = return_checks()
+        if ident == "idalab":
+            job = "[Assumptions and replay](../apps/ida-lab/README.md)"
+        if ident == "holding":
+            job = f"[Reports and reproduction](../{HOLDING}/CHECKS.md)"
         if ident == "observation":
             job = f"[Reports and reproduction](../{OBSERVATION}/CHECKS.md)"
         if ident == "renewal":
@@ -656,6 +669,12 @@ def page(d,lib):
                     "The R numbers identify studies in reading order. R44 and R45 have no Lean files. "
                     "Module headings include the source folder to distinguish independent builds. "
                     "Each report records the axioms used when the study was compiled. Rebuilding this directory checks the reports against the source print lists without rerunning Lean.", ""])
+    if lib["id"]=="idalab":
+        top.extend(["[Lab and protocol](../apps/ida-lab/README.md) · [Earlier IDA models](ida/README.md) · [Try the lab](https://thantiklermcirony.github.io/bounded-observer/ida-lab.html)", "",
+                    "These proofs have a separate mathlib environment. Rebuilding this index checks the saved dependency reports against the source print lists. The older models have their own replay.", ""])
+    if lib["id"]=="holding":
+        top.extend([f"[Reading order](../{HOLDING}/README.md) · [Reproduction](../{HOLDING}/CHECKS.md) · [Previous studies](observation.md)", "",
+                    f"**{len(files)} sources · {sum(f['theorems'] for f in files):,} theorems and lemmas**", ""])
     if lib["id"]=="observation":
         top.extend([f"[Reading order](../{OBSERVATION}/README.md) · [Reproduction](../{OBSERVATION}/CHECKS.md) · [Previous studies](return.md)", "",
                     "Next-observation follows R110. Copies of earlier studies in a kit’s Source folder share the entries for the originals.", ""])
@@ -706,7 +725,7 @@ def page(d,lib):
         path,module = f["path"],f["module"]
         top.append(f"| [{module}](#{anchor(module)}) | {esc(f['title'])} | {f['theorems']} |")
         links = f"[Open `{path}`](../{path}) · {f['lines']:,} lines"
-        if lib["id"] in {"measure","return","observation"}:
+        if lib["id"] in {"measure","return","observation","holding","idalab"}:
             chapter = Path(path).parent/"README.md"
             if not (ROOT/chapter).is_file():
                 chapter = Path(src)/module.split(".")[0]/"README.md"
@@ -784,7 +803,7 @@ def main():
     parser.add_argument("--check",action="store_true",help="Compare with disk and write nothing.")
     parser.add_argument("--find",metavar="TEXT",help="Search source names, topics and claim IDs without writing.")
     parser.add_argument("--verify-echo",action="store_true",help="Run the pinned Lean toolchain on the echo model.")
-    parser.add_argument("--verify-ida",action="store_true",help="Run the pinned Lean toolchain on all three IDA files.")
+    parser.add_argument("--verify-ida",action="store_true",help="Run the pinned Lean toolchain on the three standalone IDA models.")
     args = parser.parse_args()
     verify = [key for key in STANDALONE if getattr(args,"verify_"+key)]
     if args.find is not None and (args.check or verify):

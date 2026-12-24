@@ -1,0 +1,167 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What can a finite clock read? · R118</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#172f39;background:#f9f8f3;font:16px/1.5 system-ui,sans-serif;--sea:#086b65;--rust:#9f4317;--lines:#c9d5cf}
+main{width:min(1110px,92%);margin:auto;padding:24px 0}
+header{margin:36px 0 24px}nav,footer,.spread,.buttons{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:10px}nav,footer{padding:10px 0;border-block:1px solid var(--lines)}a{color:var(--sea);text-decoration-thickness:1px;text-underline-offset:4px}
+nav,footer,.k,.mono{font:600 .8rem/1.4 Consolas,monospace;letter-spacing:.065em;text-transform:uppercase}nav,.k{color:var(--sea)}
+h1,h2,h3,.value{font:normal clamp(2.45rem,5.4vw,4.6rem)/1.04 Georgia,serif;letter-spacing:-.035em;margin:.15em 0}h2{font-size:clamp(2rem,4.5vw,3.3rem)}h3{font-size:1.7rem}
+p{margin:.5rem 0 1rem}header p,.intro{max-width:840px;font-size:1.07rem}
+.frame{display:grid;grid-template-columns:1.08fr 1fr;border:1px solid var(--lines);border-radius:12px;background:white;overflow:hidden}
+.panel{padding:clamp(18px,2.6vw,31px)}.ocean{background:#102f38;color:white;display:flex;flex-direction:column;justify-content:space-between;gap:13px}
+svg{width:100%;display:block}svg text{font:15px system-ui,sans-serif;fill:#ecf3f0}
+.ocean .k{color:#a6ddd2}.ocean p{color:#daebe6;font-size:.91rem;margin:0}.ocean .mono{color:#d0e6e4}
+button{background:white;border:1px solid #99b8b1;font:600 .9rem/1.3 system-ui;color:#173e44;padding:8px 13px;border-radius:5px;cursor:pointer}button[aria-pressed=true]{color:white;background:#11645e}button:hover{border-color:#172f39;box-shadow:0 0 0 1px #172f39}
+label{font-weight:600}input{accent-color:var(--sea);width:100%;margin:14px 0;cursor:pointer}
+output{font-weight:600;font-variant-numeric:tabular-nums}.limits{font:.83rem Consolas,monospace;color:#546a6b;margin-top:-8px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}
+.value{display:block;font-size:clamp(1.4rem,3vw,2.63rem);font-variant-numeric:tabular-nums}
+.pair .value{font-size:clamp(1.34rem,2.8vw,2.38rem)}
+.green{color:var(--sea)}.amber{color:var(--rust)}.rule{height:1px;background:var(--lines);margin:18px 0}
+.caption,small,figcaption{font-size:.89rem;color:#446069;line-height:1.5}
+.box{padding:13px 17px;background:#edf3ec;border-left:3px solid var(--sea);font-size:.95rem;margin-top:18px}.box p{margin:0}.tag{color:#bddbd6}
+details{padding:15px 0;max-width:890px}summary{cursor:pointer;font-weight:600;color:var(--sea)}.chapter{margin:32px 0 25px}.chapter .frame{grid-template-columns:1fr 1.1fr}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#weights{font-size:.84rem;line-height:1.6;word-break:break-word;white-space:normal}
+@media(max-width:820px){main{padding:12px 0}.frame,.chapter .frame{grid-template-columns:1fr}.panel{padding:19px}header{margin:22px 0}nav,footer,.k,.mono{font-size:.73rem}header p,.intro{font-size:1rem}.pair .value{font-size:clamp(1.18rem,6.4vw,2.18rem)}h1{font-size:clamp(2rem,9.1vw,4rem)}.buttons{gap:7px}nav button{padding:6px 9px}svg text{font-size:17px}.ocean{gap:12px}}
+</style><meta name="description" content="The energy distribution on correct answers decides when the best phase reader can also restore the input in this model.">
+<!-- discovery:start -->
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R118/">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R118/">
+<meta property="og:title" content="What can a finite clock read? · R118">
+<meta property="og:description" content="The energy distribution on correct answers decides when the best phase reader can also restore the input in this model.">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What can a finite clock read? · R118">
+<meta name="twitter:description" content="The energy distribution on correct answers decides when the best phase reader can also restore the input in this model.">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta name="twitter:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R118/",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R118/",
+ "name": "What can a finite clock read? · R118",
+ "description": "The energy distribution on correct answers decides when the best phase reader can also restore the input in this model.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ },
+ "dateModified": "2026-12-25"
+}
+</script>
+<!-- discovery:end -->
+</head><body><div style="font:500 14px/1.5 system-ui;padding:9px 4%;background:#123f38;color:white"><a style="color:white;text-decoration:underline" href="../../records.html#R118">← R118 · All studies</a> &nbsp; / &nbsp; <a style="color:white;text-decoration:underline" href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-25/Inside-R118/index.html">Source</a></div><main>
+<nav><span>Bounded Observer &nbsp; / &nbsp; R118</span><div class="buttons"><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/holding/Inside-R118/README.md">Overview</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/holding/Inside-R118/Rates/Decision.md">Proof</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/holding/Inside-R118/Checks.md">Replay</a><button id="reset">Reset</button></div></nav>
+<header><div class="k">01 &nbsp; / &nbsp; Reading a quantum phase</div>
+<h1>How much can a clock tell you?</h1>
+<p>A source secretly picks a plus or minus sign. It sends one quantum signal, or two copies carrying the same sign. A reader has to name the sign using a clock with a limited range of energies. Change that range to see the best accuracy the model allows.</p></header>
+<div class="frame">
+<div class="panel ocean"><div class="spread"><span class="k">Optimal clock populations</span><span class="mono" id="levels"></span></div>
+<svg viewBox="0 0 500 342" role="img" aria-label="Optimal energy probabilities for reading one and two signals. Taller bars represent more probability." id="chart"></svg>
+<p>Each bar is the probability of one clock energy. The two rows use the same scale. The reader also needs coherence between the levels.</p></div>
+<div class="panel"><div class="spread"><label for="energy">Clock width</label><output id="w"></output></div>
+<input id="energy" type="range" min="0" max="13" value="5" step="1"><div class="spread limits"><span>1 gap</span><span>128 gaps</span></div>
+<div class="rule"></div><div class="k">Least chance of a wrong sign</div>
+<div class="pair"><div><small>One signal</small><span class="value amber" id="one"></span></div><div><small>Two signals</small><span class="value green" id="two"></span></div></div>
+<div class="caption" id="factor"></div>
+<div class="box" aria-live="polite"><p id="outcome"></p></div>
+<div class="rule"></div>
+<h3>What survives the read?</h3>
+<p class="caption" id="joint"></p>
+<div class="row"><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/holding/Inside-R118/Rates/Joint.md">When can it return the signal?</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/holding/Inside-R118/Gate/README.md">How a moving reader works</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/holding/Inside-R118/Gate/Speed.md">How fast it can write</a></div></div></div>
+<details><summary>Try the same calculation or inspect the clock</summary>
+<p>The energy gap of one signal is the unit. The clock is prepared before the equal-probability choice. All other sources of time coherence have to be counted. The two readers can tune their clocks separately. Each trial uses a new preparation.</p>
+<p id="weights"></p><p>Numbers above are rounded. At eight gaps, Lean verifies the population bound and an explicit witness. At other slider settings, a rational calculation brackets the two-signal optimum within 10⁻¹³. The numerical search supplies candidates.</p>
+<div class="row"><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-25/Inside-R118/Rates/Decision.lean">Lean file</a> <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/records-2026-12-25/Inside-R118/Rates/decision.txt">Table</a> <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/holding/Inside-R118/Rates/Two.md">The limiting shape</a></div>
+</details>
+<section class="chapter"><div class="k">02 &nbsp; / &nbsp; What triggers the comparison?</div><h2>Two speeds can still work together</h2>
+<p class="intro">One device acts at a chosen time. Another acts whenever two packets meet. Watch the same two signals moving on a line. The distinction decides whether a late arrival counts as a failure.</p>
+<div class="frame">
+<div class="panel"><div class="row"><button id="timed" aria-pressed="true">At the chosen time</button><button id="contact" aria-pressed="false">At contact</button></div>
+<div class="rule"></div><div class="spread"><label for="arrival">Time from encounter</label><output id="when"></output></div>
+<input type="range" id="arrival" min="-12" max="12" value="7"><div class="spread limits"><span>Before</span><span>After</span></div>
+<div class="box"><p aria-live="polite" id="detail"></p></div>
+<p class="caption" id="expl"></p><a id="read" href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/holding/Inside-R118/Access/README.md">Spatial access proof</a></div>
+<div class="panel ocean"><div class="spread"><span class="k" id="mode">Chosen instant</span><span class="mono">Speeds 1 &amp; 3</span></div>
+<svg id="tracks" viewBox="0 0 480 238" role="img" aria-label="Two packet centers travel along a line, meeting at time zero. The shaded area shows the available interaction region."></svg>
+<p>Diagram of packet centers. The sharp access calculation assumes point positions here. The separate collision proof uses waves on a lattice and an asymptotic scattering limit.</p></div></div>
+<details><summary>Why different speeds do not settle the geometry</summary>
+<p>Free signals need matching group velocities to stay jointly accessible during arbitrarily long, suitably prepared flights in an apparatus whose width grows more slowly than time. An encounter requires just a crossing. A bound pair can also move as a unit. These observations concern different experimental conditions.</p>
+<div class="row"><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/holding/Inside-R118/Transport/README.md">Flight test</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/holding/Inside-R118/Collision/README.md">Continuous-time collision</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/holding/Inside-R118/Access/Records.md">Exact records</a></div>
+</details></section>
+<footer><span>Conditional predictions · No laboratory data</span><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/holding/Inside-R118/Rates/README.md">Energy assumptions</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/holding/Inside-R118/Information/README.md">Information limits</a></footer></main>
+<script>
+const data=[{"m":1,"r":[0.4999999999999999,0.5000000000000001],"p":0.14644660940672627,"j":0.1609886726580413},{"m":2,"r":[0.25,0.4999999999999999,0.25],"p":0.07322330470336313,"j":0.0822593606461337},{"m":3,"r":[0.125,0.375,0.375,0.125],"p":0.04072067322815412,"j":0.04557491623292831},{"m":4,"r":[0.0671630464002381,0.2500000000000001,0.3656739071995238,0.2500000000000001,0.0671630464002381],"p":0.024592250080079425,"j":0.027316402848309163},{"m":6,"r":[0.0235541071557472,0.1056624327025935,0.2264458928442527,0.288675134594813,0.2264458928442527,0.1056624327025935,0.0235541071557472],"p":0.010660865983997844,"j":0.011666533636248033},{"m":8,"r":[0.0099966682532012,0.0479881555387719,0.1202981306060446,0.2020118444612281,0.2394104022815084,0.2020118444612281,0.1202981306060446,0.0479881555387719,0.0099966682532012],"p":0.0054025211743762595,"j":0.0058410575252776376},{"m":12,"r":[0.00258399971476,0.01295560494063,0.0360843484573048,0.0741160821255486,0.1215189372658727,0.1629283129338213,0.1796254291241248,0.1629283129338213,0.1215189372658727,0.0741160821255486,0.0360843484573048,0.01295560494063,0.00258399971476],"p":0.0018473265135123772,"j":0.001963575467843981},{"m":16,"r":[0.0009019225960421,0.0045772282662738,0.0131304438031955,0.028600996649391,0.0519017018832411,0.0813974338944238,0.1119024070817769,0.1354243411899114,0.1443270492714888,0.1354243411899114,0.1119024070817769,0.0813974338944238,0.0519017018832411,0.028600996649391,0.0131304438031955,0.0045772282662738,0.0009019225960421],"p":0.000800276906554943,"j":0.0008412796145422785},{"m":24,"r":[0.0001826458033208,0.0009328955529241,0.0027177021566392,0.0061040121384192,0.0116901381843771,0.0199885464785704,0.0312499483616523,0.0452463205662476,0.0610739623835668,0.0770832565074029,0.0910514244406039,0.1006449687564358,0.1040683573396801,0.1006449687564358,0.0910514244406039,0.0770832565074029,0.0610739623835668,0.0452463205662476,0.0312499483616523,0.0199885464785704,0.0116901381843771,0.0061040121384192,0.0027177021566392,0.0009328955529241,0.0001826458033208],"p":0.0002242959103341677,"j":0.00023266512891084723},{"m":32,"r":[5.48898373164e-05,0.0002807796835675,0.0008208560701624,0.0018564724744302,0.0035987534298448,0.0062747257747464,0.0101046644679268,0.0152685706791326,0.0218616198356524,0.029842063528481,0.03898043602676,0.048824836899752,0.058700845204043,0.0677625150911515,0.0750999621191314,0.0798900358687388,0.0815559460183256,0.0798900358687388,0.0750999621191314,0.0677625150911515,0.058700845204043,0.048824836899752,0.03898043602676,0.029842063528481,0.0218616198356524,0.0152685706791326,0.0101046644679268,0.0062747257747464,0.0035987534298448,0.0018564724744302,0.0008208560701624,0.0002807796835675,5.48898373164e-05],"p":8.594933235331826e-05,"j":8.847127340072536e-05},{"m":48,"r":[9.3128876587e-06,4.76715464979e-05,0.0001395923493622,0.0003166959628517,0.0006172441801778,0.0010855722086753,0.0017711666761853,0.0027272344671723,0.0040086065676476,0.0056688284524638,0.0077563230892871,0.0103095880477971,0.0133515160155995,0.0168831137832463,0.0208771318117234,0.025272378926005,0.0299697340926056,0.0348310053464893,0.0396817374171399,0.0443187579154064,0.0485226456141153,0.0520744518538274,0.0547750543485575,0.0564647014895674,0.0570398698998805,0.0564647014895674,0.0547750543485575,0.0520744518538274,0.0485226456141153,0.0443187579154064,0.0396817374171399,0.0348310053464893,0.0299697340926056,0.025272378926005,0.0208771318117234,0.0168831137832463,0.0133515160155995,0.0103095880477971,0.0077563230892871,0.0056688284524638,0.0040086065676476,0.0027272344671723,0.0017711666761853,0.0010855722086753,0.0006172441801778,0.0003166959628517,0.0001395923493622,4.76715464979e-05,9.3128876587e-06],"p":2.0838660335180378e-05,"j":2.1267288821347208e-05},{"m":64,"r":[2.5272056847e-06,1.29382984752e-05,3.78984866189e-05,8.60351632096e-05,0.0001678641445545,0.0002957326966301,0.0004837330353245,0.000747569105049,0.0011043601903595,0.0015723634581944,0.0021705963330279,0.0029183394674155,0.0038345026509563,0.0049368400163219,0.006241008096114,0.0077594713393409,0.0095002750743598,0.0114657256434489,0.0136510408956441,0.0160430598456552,0.0186191254045309,0.0213462748127839,0.024180883943548,0.0270689087476769,0.0299468450214987,0.0327434833326956,0.0353824693276478,0.0377855949244767,0.0398766518968771,0.0415855890398807,0.0428526428279171,0.0436320741087456,0.0438951509306724,0.0436320741087456,0.0428526428279171,0.0415855890398807,0.0398766518968771,0.0377855949244767,0.0353824693276478,0.0327434833326956,0.0299468450214987,0.0270689087476769,0.024180883943548,0.0213462748127839,0.0186191254045309,0.0160430598456552,0.0136510408956441,0.0114657256434489,0.0095002750743598,0.0077594713393409,0.006241008096114,0.0049368400163219,0.0038345026509563,0.0029183394674155,0.0021705963330279,0.0015723634581944,0.0011043601903595,0.000747569105049,0.0004837330353245,0.0002957326966301,0.0001678641445545,8.60351632096e-05,3.78984866189e-05,1.29382984752e-05,2.5272056847e-06],"p":7.346808724503827e-06,"j":7.463183759659486e-06},{"m":96,"r":[3.826992613e-07,1.9593870302e-06,5.7401692482e-06,1.30344564766e-05,2.54430370017e-05,4.48554706983e-05,7.34471121083e-05,0.0001136747690162,0.000168270389627,0.0002402321733272,0.0003328124389759,0.0004495015113098,0.0005940068138662,0.0007702262931128,0.0009822152499562,0.0012341456290907,0.0015302568225625,0.0018747970915362,0.0022719548107019,0.0027257789048914,0.0032400880892058,0.0038183688534143,0.0044636625577583,0.0051784425363428,0.0059644827366558,0.0068227201529695,0.0077531141219301,0.0087545064140379,0.009824486935999,0.0109592707038808,0.0121535924904608,0.0134006261157704,0.0146919356536788,0.0160174657835124,0.0173655780438839,0.0187231387808805,0.0200756630847562,0.0214075169746067,0.0227021775607421,0.0239425479828684,0.0251113207354309,0.0261913797456562,0.02716622849952,0.0280204288715629,0.0287400333592542,0.0293129923753313,0.0297295182796539,0.0299823890226766,0.0300671766155221,0.0299823890226766,0.0297295182796539,0.0293129923753313,0.0287400333592542,0.0280204288715629,0.02716622849952,0.0261913797456562,0.0251113207354309,0.0239425479828684,0.0227021775607421,0.0214075169746067,0.0200756630847562,0.0187231387808805,0.0173655780438839,0.0160174657835124,0.0146919356536788,0.0134006261157704,0.0121535924904608,0.0109592707038808,0.009824486935999,0.0087545064140379,0.0077531141219301,0.0068227201529695,0.0059644827366558,0.0051784425363428,0.0044636625577583,0.0038183688534143,0.0032400880892058,0.0027257789048914,0.0022719548107019,0.0018747970915362,0.0015302568225625,0.0012341456290907,0.0009822152499562,0.0007702262931128,0.0005940068138662,0.0004495015113098,0.0003328124389759,0.0002402321733272,0.000168270389627,0.0001136747690162,7.34471121083e-05,4.48554706983e-05,2.54430370017e-05,1.30344564766e-05,5.7401692482e-06,1.9593870302e-06,3.826992613e-07],"p":1.6239510068062241e-06,"j":1.6415791508350708e-06},{"m":128,"r":[9.76076083e-08,4.997481201e-07,1.4640868414e-06,3.3247299113e-06,6.4903553356e-06,1.1443829847e-05,1.87419195332e-05,2.90149132871e-05,4.29660903846e-05,6.1370977974e-05,8.50763427251e-05,0.0001149988556163,0.0001521233624654,0.0001975006860869,0.0002522448792101,0.0003175298407627,0.0003945852020413,0.000484691383925,0.0005891737219522,0.0007093955531294,0.000846750157198,0.001002651446197,0.0011785233000605,0.0013757874532124,0.0015958498482627,0.0018400853885655,0.0021098210421591,0.0024063172760329,0.0027307478322515,0.0030841778965866,0.0034675407562081,0.0038816130956807,0.0043269891397722,0.0048040539168391,0.005312955986891,0.0058535800524565,0.0064255199462664,0.0070280525651577,0.0076601133916522,0.0083202743100176,0.0090067244785123,0.0097172550598286,0.010449248633197,0.0111996741098703,0.0119650879447171,0.0127416423768184,0.0135251013385206,0.0143108645436699,0.0150940001015103,0.0158692858044078,0.0166312590085391,0.0173742747723534,0.018092571645448,0.0187803442198716,0.0194318212778492,0.0200413481067722,0.0206034713169559,0.0211130243030208,0.0215652113478509,0.0219556882893616,0.0222806376627488,0.0225368362993952,0.0227217135094144,0.022833398195224,0.0228707535318352,0.022833398195224,0.0227217135094144,0.0225368362993952,0.0222806376627488,0.0219556882893616,0.0215652113478509,0.0211130243030208,0.0206034713169559,0.0200413481067722,0.0194318212778492,0.0187803442198716,0.018092571645448,0.0173742747723534,0.0166312590085391,0.0158692858044078,0.0150940001015103,0.0143108645436699,0.0135251013385206,0.0127416423768184,0.0119650879447171,0.0111996741098703,0.010449248633197,0.0097172550598286,0.0090067244785123,0.0083202743100176,0.0076601133916522,0.0070280525651577,0.0064255199462664,0.0058535800524565,0.005312955986891,0.0048040539168391,0.0043269891397722,0.0038816130956807,0.0034675407562081,0.0030841778965866,0.0027307478322515,0.0024063172760329,0.0021098210421591,0.0018400853885655,0.0015958498482627,0.0013757874532124,0.0011785233000605,0.001002651446197,0.000846750157198,0.0007093955531294,0.0005891737219522,0.000484691383925,0.0003945852020413,0.0003175298407627,0.0002522448792101,0.0001975006860869,0.0001521233624654,0.0001149988556163,8.50763427251e-05,6.1370977974e-05,4.29660903846e-05,2.90149132871e-05,1.87419195332e-05,1.1443829847e-05,6.4903553356e-06,3.3247299113e-06,1.4640868414e-06,4.997481201e-07,9.76076083e-08],"p":5.444860394056982e-07,"j":5.489824684845601e-07}]
+const $=s=>document.getElementById(s),put=(i,s)=>$(i).textContent=s,fmt=x=>(x*100).toFixed(x<.0001?6:4)+'%'
+function lab(x,y,s,color,anchor='start'){return '<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" style="fill:'+color+'">'+s+'</text>'}
+function line(x,y,x2,y2,c,w=1){return '<line x1="'+x+'" x2="'+x2+'" y1="'+y+'" y2="'+y2+'" stroke="'+c+'" stroke-width="'+w+'"/>'}
+function rect(x,y,w,h,c){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+Math.min(3,w*.12)+'" fill="'+c+'"/>'}
+function clock(){
+ const {m,r,p,j}=data[+$('energy').value],a=Math.sin(Math.PI/(2*(m+2)))**2
+ const q=r.map((_,i)=>2/(m+2)*Math.sin(Math.PI*(i+1)/(m+2))**2)
+ const top=Math.max(...r,...q),dx=468/r.length
+ let html=''
+ for(let k=0;k<2;k++){
+ const v=k?r:q,c=k?'#71e1c3':'#ffba7e',y=k?302:142
+ html+=lab(16,y-115,k?'Two signals':'One signal',c)+lab(484,y-115,'peak '+(100*Math.max(...v)).toFixed(2)+'%',c,'end')
+ html+=line(16,y,484,y,'#9ab8ba')+line(16,y-48,484,y-48,'#32545c')
+ v.forEach((val,i)=>{let h=95*val/top;html+='<g><title>Energy '+i+' · '+fmt(val)+'</title>'+rect(16+dx*(i+.1),y-h,.8*dx,h,c)+'</g>'})
+ }
+ html+=lab(16,330,'0','#d2e6e1')+lab(250,330,'Energy in signal gaps','#d2e6e1','middle')+lab(484,330,m,'#d2e6e1','end')
+ $('chart').innerHTML=html;put('levels',(m+1)+' levels')
+ put('w',m+(m==1?' gap':' gaps'));put('one',fmt(a));put('two',fmt(p))
+ put('factor','With two copies the best error falls by a factor of '+(a/p).toFixed(2)+'. The source has to supply that extra copy.')
+ const trials=Math.ceil(Math.log(.05)/Math.log1p(-p))
+ put('outcome','At the two-signal optimum, '+trials.toLocaleString('en-US')+' independent trials give at least a 95% chance of seeing a wrong answer.')
+ put('joint','The two-signal reader can get the sign right and pass a joint check of both signals and the clock with error at most about '+fmt(j)+'. This bound uses a particular operation.'+(m===8?' Retuning for full return brings the minimum error to 0.58144%.':''))
+ put('weights','Two-signal clock, lowest energy first. Probabilities in percent. '+r.map(v=>(100*v).toFixed(4)).join(' · '))
+}
+let contact=false
+function draw(){
+ let t=+$('arrival').value,a=240+5*t,b=240+15*t,c=(a+b)/2,inside=Math.abs(t)<=3
+ put('when',(t>0?'+':'')+t);put('mode',contact?'Self-triggered':'Chosen instant')
+ let html=rect(contact?228:c-15,34,contact?24:30,167,'#28605f')
+ for(let k=-4;k<=4;k++)html+=line(240+k*50,38,240+k*50,203,'#395b62')
+ html+=line(30,87,450,87,'#94b1b6',1.5)+line(30,165,450,165,'#94b1b6',1.5)
+ html+=lab(25,62,'Slow','#ffba7e')+lab(25,140,'Fast','#71e1c3')
+ for(let [x,y,col] of [[a,87,'#ffba7e'],[b,165,'#71e1c3']]){
+ html+='<circle cx="'+x+'" cy="'+y+'" r="9" fill="'+col+'"/>'+line(x+13,y,x+30,y,col,2)+line(x+23,y-5,x+30,y,col,2)+line(x+23,y+5,x+30,y,col,2)
+ }
+ html+=lab(240,227,'Separation '+Math.abs(2*t)+' sites','#edefdf','middle');$('tracks').innerHTML=html
+ for(let id of ['timed','contact'])$(id).setAttribute('aria-pressed',(id==='contact')===contact)
+ if(contact){
+ put('detail',t<0?'The packets will meet at zero. The contact acts whenever they reach one another.':t>0?'The encounter has already happened. The two signals can now separate.':'The packets meet here. Their relative motion triggers the interaction.')
+ put('expl','The exact result concerns the outgoing state after a matched encounter. Translating the arrival time does not switch the operation off. The diagram marks the crossing, without resolving the internal gates.')
+ $('read').href='https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/holding/Inside-R118/Collision/README.md';put('read','How the contact works')
+ }else{
+ put('detail',inside?'Both point packets are in the six-site span. Ideal local control can restore the assignment.':'At least one packet is out of reach. Even unrestricted control inside the window gives at most 93.30% return fidelity.')
+ put('expl','The window follows the midpoint. This illustration uses the assignment overlap cos(π/12). The spatial ceiling alone does not guarantee a conserving device can reach it.')
+ $('read').href='https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/holding/Inside-R118/Access/README.md';put('read','Spatial access proof')
+ }
+}
+$('energy').oninput=clock;$('arrival').oninput=draw
+$('timed').onclick=()=>{contact=false;draw()};$('contact').onclick=()=>{contact=true;draw()}
+$('reset').onclick=()=>{$('energy').value=5;$('arrival').value=7;contact=false;clock();draw()}
+clock();draw()
+</script></body></html>
