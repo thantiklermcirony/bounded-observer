@@ -2,7 +2,7 @@
 
 # The Bounded Observer
 
-**Daniel John Murray · Ongoing research through R113 · 24 December 2026**
+**Daniel John Murray · Ongoing research through R114 · 24 December 2026**
 
 Before writing down what the world is made of, ask what someone inside it can do. Send a signal. Receive a return. Keep a mark. Compare it with another. **What mathematical structure must those comparisons have?**
 
@@ -13,7 +13,15 @@ Before writing down what the world is made of, ask what someone inside it can do
 [**Explore the research through 24 December**](https://thantiklermcirony.github.io/bounded-observer/records.html) · [R01–R13](papers/records-2026-12-22/ORDER.md) · [R14](papers/witness-2026-12-22/README.md) · [R15](papers/window-2026-12-22/README.md) · [R16–R22](papers/memory-2026-12-23/README.md) · [R23–R36](papers/renewal-2026-12-23/README.md) · [R37–R40](papers/motion-2026-12-23/README.md) · [R41–R77](papers/measure-2026-12-24/README.md) · [R78–R101](papers/return-2026-12-24/README.md) · [Search the proofs](https://thantiklermcirony.github.io/bounded-observer/records.html#find) · [Reproduce R78–R101](papers/return-2026-12-24/CHECKS.md)
 
 <!-- observation:begin -->
-## Can a clock hide the law it measures?
+## How many clocks does it take to identify a law?
+
+**R114** lets the waves themselves be unknown. Two expanding worlds with different interaction strengths give exactly the same first four clock durations. The fifth differs by just 6.386 × 10⁻³⁹ cycles. An ideal comparison of two clocks can reveal that difference even when each clock viewed alone looks identical.
+
+For the same seven waves, the exact count rises from ten early readings to seventeen as the list of alternatives grows. The proof specifies the launch conditions, gravity, recording material and allowed wave numbers. The required precision can be extreme.
+
+[**Try R114**](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R114/index.html) · [Plain-language guide](docs/observation/R114.md) · [Counting theorem](docs/observation/Inside-R114/Finite/README.md) · [Exact pair](docs/observation/Inside-R114/Alias/README.md) · [Quantum comparison](docs/observation/Inside-R114/Relative/README.md) · [Verification](papers/observation-2026-12-24/Inside-R114/Checks.md)
+
+### Can a clock hide the law it measures?
 
 **R113** gives two model worlds with exactly the same final pair of clock states. A matter interaction is present in one and absent in the other. In the first world all the clock material is active. In the second only half is active. The clocks exert pressure, which changes expansion.
 
@@ -35,10 +43,10 @@ The detector uses these conservative bounds over proper times 0.555 to 0.565 in 
 
 [**Try R112**](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R112/index.html) · [Two ruler readings](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R112/Meter/index.html) · [Inverse proof](docs/observation/Inside-R112/Meter/README.md) · [Short guide](docs/observation/R112.md) · [Full study](docs/observation/Inside-R112/README.md) · [Receiver](docs/observation/Inside-R112/Receiver/README.md) · [R112 source](papers/observation-2026-12-24/Inside-R112/README.md) · [R111 blind spot](docs/observation/Inside-R111/README.md) · [Directional test](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R111/index.html)
 
-[**R102–R113 in order**](docs/observation/README.md) · [All demonstrations](https://thantiklermcirony.github.io/bounded-observer/records.html#observation) · [225 Lean statements](proofs/observation.md) · [Reproduce the checks](papers/observation-2026-12-24/CHECKS.md) · [Download the collection](https://github.com/thantiklermcirony/bounded-observer/raw/refs/heads/main/papers/Bounded-Observer-R102-R113.zip)
+[**R102–R114 in order**](docs/observation/README.md) · [All demonstrations](https://thantiklermcirony.github.io/bounded-observer/records.html#observation) · [242 Lean statements](proofs/observation.md) · [Reproduce the checks](papers/observation-2026-12-24/CHECKS.md) · [Download the collection](https://github.com/thantiklermcirony/bounded-observer/raw/refs/heads/main/papers/Bounded-Observer-R102-R114.zip)
 
 <details>
-<summary>Open the guide, mathematics and demonstration for each study from R102 through R113</summary>
+<summary>Open the guide, mathematics and demonstration for each study from R102 through R114</summary>
 
 | Guide | Question | Explore |
 |---|---|---|
@@ -55,6 +63,7 @@ The detector uses these conservative bounds over proper times 0.555 to 0.565 in 
 | [R111](docs/observation/R111.md) | [What if every test has the same blind spot?](docs/observation/Inside-R111/README.md) | [Try it](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R111/index.html) · [Files](papers/observation-2026-12-24/Inside-R111/) |
 | [R112](docs/observation/R112.md) | [When do two readings distinguish a law from a launch condition?](docs/observation/Inside-R112/README.md) | [Try it](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R112/index.html) · [Files](papers/observation-2026-12-24/Inside-R112/) |
 | [R113](docs/observation/R113.md) | [Can the clocks hide the law they measure?](docs/observation/Inside-R113/README.md) | [Try it](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R113/index.html) · [Files](papers/observation-2026-12-24/Inside-R113/) |
+| [R114](docs/observation/R114.md) | [How many clocks does it take to identify a law?](docs/observation/Inside-R114/README.md) | [Try it](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R114/index.html) · [Files](papers/observation-2026-12-24/Inside-R114/) |
 
 The Lean statements cover individual steps. Each paper identifies its written arguments, computational checks and remaining assumptions.
 

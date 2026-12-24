@@ -57,13 +57,13 @@ def main():
     ap.add_argument("--portable",action="store_true",help="standard-library integrity check (default)")
     ap.parse_args()
     root = Path(__file__).resolve().parent
-    archive = root.parent / "Bounded-Observer-R102-R113.zip"
+    archive = root.parent / "Bounded-Observer-R102-R114.zip"
     raw = archive.read_bytes()
-    require(hashlib.sha256(raw).hexdigest() == "5cb6508987b5c42226f76be7c95b6e34907be54e7dd13f2f218075f364919093",archive.name)
+    require(hashlib.sha256(raw).hexdigest() == "b8f91d42306dd192986f098864decddedec58bca82cf3edb5afda006a91272cd",archive.name)
     receipt = Path(str(archive)+".sha256")
     manifest(receipt.read_bytes(),{archive.name:raw})
     with zipfile.ZipFile(io.BytesIO(raw)) as z:
-        data = inventory(z,"R102-R113/")
+        data = inventory(z,"R102-R114/")
     manifest(data["COLLECTION-SHA256.txt"],{k:v for k,v in data.items() if k!="COLLECTION-SHA256.txt"})
     local = {}
     for p in root.rglob("*"):
@@ -112,7 +112,7 @@ def main():
             n = lean(name,data)
             if "Source" not in PurePosixPath(name).parts:
                 reports[name] = n
-    print("R102-R113 archive and",len(data),"published source files match.")
+    print("R102-R114 archive and",len(data),"published source files match.")
     print(count,"local link targets checked.",len(reports),"primary Lean files,",
           sum(reports.values()),"saved dependency reports.")
     print("PASS. This integrity check does not rerun the mathematics or compile Lean.")

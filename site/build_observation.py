@@ -31,7 +31,15 @@ def panel(profile, total):
     page = site+'records/Inside-R112/index.html'
     proof = src+'proofs/observation.md'
     proof_label = f'{total:,} Lean statements' if total is not None else 'Lean statements'
-    short = f'''## Can a clock hide the law it measures?
+    short = f'''## How many clocks does it take to identify a law?
+
+**R114** lets the waves themselves be unknown. Two expanding worlds with different interaction strengths give exactly the same first four clock durations. The fifth differs by just 6.386 × 10⁻³⁹ cycles. An ideal comparison of two clocks can reveal that difference even when each clock viewed alone looks identical.
+
+For the same seven waves, the exact count rises from ten early readings to seventeen as the list of alternatives grows. The proof specifies the launch conditions, gravity, recording material and allowed wave numbers. The required precision can be extreme.
+
+[**Try R114**]({site}records/Inside-R114/index.html) · [Plain-language guide]({root}R114.md) · [Counting theorem]({root}Inside-R114/Finite/README.md) · [Exact pair]({root}Inside-R114/Alias/README.md) · [Quantum comparison]({root}Inside-R114/Relative/README.md) · [Verification]({original}Inside-R114/Checks.md)
+
+### Can a clock hide the law it measures?
 
 **R113** gives two model worlds with exactly the same final pair of clock states. A matter interaction is present in one and absent in the other. In the first world all the clock material is active. In the second only half is active. The clocks exert pressure, which changes expansion.
 

@@ -148,6 +148,9 @@ def measure_copies(release,studies):
                     assets.add(resource)
                     return m[0]
                 if resource.endswith(('.html','.pdf')):
+                    if release==obs.ROOT and obs.original(resource)!=resource:
+                        target=posixpath.relpath(obs.original(resource),directory)
+                        return m[1]+target+path[len(resource):]+m[3]
                     return m[0]
                 if release==obs.ROOT and resource.endswith('.md'):
                     return m[1]+obs.READ_URL+obs.original(path)+m[3]

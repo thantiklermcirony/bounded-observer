@@ -22,6 +22,7 @@ Next-observation follows R110. Copies of earlier studies in a kit’s Source fol
 | [Inside-R111.Bridge](#inside-r111bridge) | What can an observer rule out from inside? | 22 |
 | [Inside-R112.Bridge](#inside-r112bridge) | When two laws give the same length | 13 |
 | [Inside-R113.Bridge](#inside-r113bridge) | When a clock can hide the law it measures | 14 |
+| [Inside-R114.Bridge](#inside-r114bridge) | How many clocks does it take to identify a law? | 17 |
 | [Next-observation.Window](#next-observationwindow) | Two local observations can replace a stored prediction | 4 |
 
 ## Inside-R102.Clock
@@ -328,6 +329,30 @@ Next-observation follows R110. Copies of earlier studies in a kit’s Source fol
 | [`BO113.summed_weights`](../papers/observation-2026-12-24/Inside-R113/Bridge.lean#L127) | — | — |
 | [`BO113.cubic_factor`](../papers/observation-2026-12-24/Inside-R113/Bridge.lean#L140) | — | — |
 | [`BO113.cubic_error`](../papers/observation-2026-12-24/Inside-R113/Bridge.lean#L143) | — | — |
+
+## Inside-R114.Bridge
+
+[Open `papers/observation-2026-12-24/Inside-R114/Bridge.lean`](../papers/observation-2026-12-24/Inside-R114/Bridge.lean) · 159 lines · [Study](../papers/observation-2026-12-24/Inside-R114/README.md) · [Compiler report](../papers/observation-2026-12-24/Inside-R114/Bridge-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`BO114.shift`](../papers/observation-2026-12-24/Inside-R114/Bridge.lean#L11) | — | — |
+| [`BO114.load_unique`](../papers/observation-2026-12-24/Inside-R114/Bridge.lean#L14) | — | — |
+| [`BO114.scalar_unique`](../papers/observation-2026-12-24/Inside-R114/Bridge.lean#L19) | — | — |
+| [`BO114.pivot_formula`](../papers/observation-2026-12-24/Inside-R114/Bridge.lean#L24) | — | — |
+| [`BO114.pivot_negative`](../papers/observation-2026-12-24/Inside-R114/Bridge.lean#L28) | — | — |
+| [`BO114.recover`](../papers/observation-2026-12-24/Inside-R114/Bridge.lean#L36) | — | — |
+| [`BO114.fourth_only`](../papers/observation-2026-12-24/Inside-R114/Bridge.lean#L49) | — | — |
+| [`BO114.spectral_pivot`](../papers/observation-2026-12-24/Inside-R114/Bridge.lean#L53) | — | — |
+| [`BO114.no_gradient`](../papers/observation-2026-12-24/Inside-R114/Bridge.lean#L58) | — | — |
+| [`BO114.widen`](../papers/observation-2026-12-24/Inside-R114/Bridge.lean#L66) | — | — |
+| [`BO114.step_from_root`](../papers/observation-2026-12-24/Inside-R114/Bridge.lean#L74) | — | — |
+| [`BO114.last_zero`](../papers/observation-2026-12-24/Inside-R114/Bridge.lean#L97) | — | — |
+| [`BO114.exclusion`](../papers/observation-2026-12-24/Inside-R114/Bridge.lean#L110) | — | — |
+| [`BO114.pair_bound`](../papers/observation-2026-12-24/Inside-R114/Bridge.lean#L117) | — | — |
+| [`BO114.internal_phase`](../papers/observation-2026-12-24/Inside-R114/Bridge.lean#L134) | — | — |
+| [`BO114.passive_cost`](../papers/observation-2026-12-24/Inside-R114/Bridge.lean#L137) | — | — |
+| [`BO114.passive_charge`](../papers/observation-2026-12-24/Inside-R114/Bridge.lean#L139) | — | — |
 
 ## Next-observation.Window
 

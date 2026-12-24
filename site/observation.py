@@ -31,6 +31,8 @@ STUDIES = {
           'A single ruler reading has an exact match under a different law. An earlier reading resolves the ambiguity. A separate receiver records the wave.'),
     113: ('Can the clocks hide the law they measure?',
           'Two identical records can conceal a change in both the law and the measuring material. Splitting one clock preserves mean pressure and reveals the difference.'),
+    114: ('How many clocks does it take to identify a law?',
+          'Four exact readings can hide the difference between two interactions. A fifth separates them. The general count depends on the allowed waves.'),
 }
 LAST = max(STUDIES)
 SPAN = f'R102–R{LAST}'
@@ -71,8 +73,10 @@ def check():
 def portal():
     return f'''<section id="observation" class="dated24">
 <div class="featured22"><div>
-<p><strong>R111 to R113 · How an instrument changes the answer</strong></p>
-<h2>Can a clock hide the law it measures?</h2>
+<p><strong>R111 to R114 · How an instrument changes the answer</strong></p>
+<h2>How many clocks does it take to identify a law?</h2>
+<p><strong>R114.</strong> Four clock durations agree exactly in two model worlds. The fifth differs by just 6.386 × 10⁻³⁹ cycles. A second test holds the waves fixed and changes what the observer knows. The count rises from ten early readings to seventeen.</p>
+<div class="rail22"><a href="records/Inside-R114/index.html">The fifth reading</a><a href="{READ_URL}R114.md">Short guide</a><a href="{READ_URL}Inside-R114/Finite/README.md">Proof of the count</a></div>
 <p><strong>R113.</strong> If all the clocks are active in one world and only half in another, two records can match exactly even when a matter interaction exists in just one world. A split clock identifies the interaction, launch rate and active fraction within the model.</p>
 <div class="rail22"><a href="records/Inside-R113/index.html">Split the clock</a><a href="{READ_URL}R113.md">Start here</a><a href="{READ_URL}Inside-R113/Trigger/README.md">Exact match</a></div>
 <p>Suppose all the fields in an experiment vary only in time and along one spatial axis. Two different matter laws give identical equations on every such history. Changing the direction of a wave exposes the extra interaction.</p>
