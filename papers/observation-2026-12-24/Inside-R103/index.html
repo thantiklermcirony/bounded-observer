@@ -1,0 +1,70 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Three clocks · The Bounded Observer R103</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f4ee;color:#123440;font:17px/1.55 system-ui,sans-serif}main{margin:auto;padding:28px 4%;max-width:1020px}
+a{color:#00685e;text-underline-offset:4px}header,nav,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header,footer{font-size:14px;font-weight:600}nav{justify-content:flex-start;margin:20px 0;border-bottom:1px solid #bbc7c5;padding-bottom:15px}
+h1,h2{font:normal clamp(30px,5vw,48px)/1.12 Georgia,serif;letter-spacing:-.03em;margin:24px 0 12px}p{max-width:80ch;margin:12px 0 18px}
+button,select{font:600 15px system-ui;padding:11px 14px;background:transparent;color:inherit;border:1px solid #abc0bc;border-radius:8px;cursor:pointer;max-width:100%}
+button[aria-pressed=true],button:hover{background:#123440;color:white}
+.card{border-radius:14px;padding:clamp(14px,3vw,26px);border:1px solid #d3ded7;background:white}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}
+label,output{font-weight:630;font-variant-numeric:tabular-nums}input{width:100%;margin:13px 0 18px;accent-color:#00756b}
+svg{width:100%;height:auto;display:block}strong{color:#00675d}
+.big{font:36px Georgia,serif;color:#00675d;display:block}small{font-size:14px;color:#455f67}
+aside{border-left:4px solid #c6542c;padding-left:16px;margin:20px 0}
+footer{border-top:1px solid #bccfc5;padding-top:18px;margin-top:30px}#bar{display:flex;height:36px;margin:17px 0 9px;border-radius:7px;overflow:hidden;background:#c16438}#frac{background:#00776c}
+@media(max-width:680px){.cols{grid-template-columns:1fr;gap:12px}body{font-size:16px}button{font-size:14px;padding:9px}header{font-size:13px}}
+</style></head>
+<body><main>
+<header><span>THE BOUNDED OBSERVER &nbsp; / &nbsp; R103</span><a href="README.md">Read the paper ↗</a></header>
+<nav aria-label="Models"><button id="t0" aria-pressed="true">1 · Three clocks</button><button id="t1" aria-pressed="false">2 · Expanding world</button></nav>
+<section id="s0"><h1>Can we adjust away the difference?</h1>
+<p>Three observers exchange ticks in pairs. Turn up the speed of clock A. Every comparison involving A changes. Now multiply the three frequency ratios going around the triangle. Can you make both directions agree?</p>
+<div class="card cols">
+<div><svg viewBox="0 0 370 310" role="img" aria-label="Clock triangle. The three outer labels show clockwise rates and the inner labels show reverse rates.">
+<defs><marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path fill="#00776c" d="M0 0 L6 3 0 6z"/></marker>
+<marker id="rev" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path fill="#b44e26" d="M0 0 L6 3 0 6z"/></marker></defs>
+<g stroke="#00776c" stroke-width="3" marker-end="url(#arrow)"><path d="M208 44 L323 232"/><path d="M308 265 H62"/><path d="M47 232 L162 44"/></g>
+<g stroke="#b44e26" stroke-width="3" marker-end="url(#rev)"><path d="M296 230 L195 64"/><path d="M69 244 H301"/><path d="M175 64 L74 230"/></g>
+<g fill="#123440"><circle cx="185" cy="34" r="24"/><circle cx="337" cy="265" r="24"/><circle cx="33" cy="265" r="24"/></g>
+<g fill="white" font-size="21" text-anchor="middle"><text x="185" y="42">A</text><text x="337" y="273">B</text><text x="33" y="273">C</text></g>
+<g text-anchor="middle" font-size="16" font-family="monospace" font-weight="bold"><g fill="#00776c"><text x="307" y="116" id="a0"></text><text x="185" y="293" id="a1"></text><text x="63" y="116" id="a2"></text></g>
+<g fill="#b44e26"><text x="224" y="178" id="b0"></text><text x="185" y="232" id="b1"></text><text x="146" y="178" id="b2"></text></g></g></svg>
+<small>Green goes A → B → C → A. Orange goes the other way. Each number is marks received per receiver tick.</small></div>
+<div><div class="row"><label for="r">Record contrast</label><output id="rt"></output></div><input id="r" type="range" min="100" max="300" value="200">
+<div class="row"><label for="rate">Rate of clock A</label><output id="speed"></output></div><input type="range" id="rate" min="25" max="300" value="100">
+<small>Green product ÷ orange product</small><output class="big" id="loop" aria-live="polite"></output>
+<output id="answer"></output></div></div>
+<aside>In this three-component example, each observer carries the same three weights in a different order. At contrast 2 the weights are 4, 2 and 1. Changing a clock multiplies one factor and divides another. The ratio of products stays at one eighth.</aside>
+<p>The diagram connects separate frequency comparisons. It does not describe a single pulse flying round a triangle. At contrast 1 the three records coincide.</p>
+<a href="Cone/README.md">Why a common calibration selects an ellipsoid</a></section>
+<section id="s1" hidden><h2>When has the reader arrived?</h2>
+<p>In this model a reader overtakes eight moving carriers and keeps their record. The finish can be checked later. Compare three candidate expansion laws at the same final density, then see what changing the clock rate hides.</p>
+<div class="card"><div class="row"><label for="tail">Expansion parameter q</label><select id="tail"><option value="-1">−1/3</option><option value="0" selected>0</option><option value="1">+1/3</option></select></div>
+<div class="row" style="margin-top:18px"><label for="mode">Reader calibration</label><select id="mode"><option value="fixed">Common rate</option><option value="adjust">Match final reading</option><option value="local">Rate varies with density</option></select></div>
+<svg viewBox="0 0 660 178" id="chart" role="img" aria-label="Apparatus times compared with completion settings at 2.5 and 4"></svg>
+<div class="row"><div><small>Apparatus time</small><output id="time" class="big"></output></div><div><small>Two records</small><output id="bits" class="big"></output></div><div><small>First interval share</small><output id="ratio" class="big"></output></div></div>
+<div id="bar"><div id="frac"></div></div><small>Green spans z = 0 to π/2. Orange spans π/2 to π. The density fraction is sech²(z). Time is expressed in units of the common apparatus scale.</small>
+</div><aside id="explain"></aside>
+<p>Each bit comes from a separate preparation. Zero means the reader is still blank, one means it has collected the record. The example needs an independent density measurement. These are model calculations.</p>
+<a href="Window/README.md">Read the two-interval test</a></section>
+<footer><a href="Carrier/README.md">Moving apparatus</a><a href="Reference/README.md">Reference cost</a><a href="Checks.md">Proof coverage</a></footer>
+</main><script>
+const $=x=>document.getElementById(x);
+for(let i=0;i<2;i++)$('t'+i).onclick=()=>{for(let j=0;j<2;j++){$('t'+j).setAttribute('aria-pressed',i===j);$('s'+j).hidden=i!==j}};
+function tri(){let r=+$('r').value/100,u=+$('rate').value/100,a=[u,1,1/u],f=1,b=1;
+$('rt').textContent=r.toFixed(2);$('speed').textContent=u.toFixed(2)+'×';
+a.forEach((x,i)=>{let y=x/r**2,z=1/(x*r);$('a'+i).textContent=y.toFixed(3);$('b'+i).textContent=z.toFixed(3);f*=y;b*=z});
+$('loop').textContent=(f/b).toFixed(5);$('answer').textContent=r==1?'Identical records':'At least one pair differs by '+r.toFixed(2)+'× or more.'}
+function plot(){
+let q=+$('tail').value/3,h=Math.sqrt(Math.abs(((1+q)/(1-q))**2-1)),mode=$('mode').value;
+function x(z){let t=h*Math.tanh(z);return z+h*(q<0?-Math.atanh(t):Math.atan(t))}
+function t(z){return mode=='fixed'?x(z):mode=='adjust'?Math.PI*x(z)/x(Math.PI):z}
+let T=t(Math.PI),first=t(Math.PI/2),r=first/T;
+$('bits').textContent=[2.5,4].map(z=>+(T>=z)).join('');$('ratio').textContent=r.toFixed(5);$('time').textContent=T.toFixed(5);$('frac').style.width=100*r+'%';
+let px=z=>36+z*115;
+$('chart').innerHTML='<g font-size="19" fill="#143947" font-family="system-ui" text-anchor="middle"><path d="M36 114 H624" stroke="#8c9d9c" stroke-width="3"/>'+[0,2.5,4,5].map(z=>'<path d="M'+px(z)+' 63 v60" stroke="#143947" stroke-width="2" stroke-dasharray="4 3"/><text x="'+px(z)+'" y="149">'+z+'</text>').join('')+'<path d="M36 93 H'+px(T)+'" stroke="#00776c" stroke-width="9"/><circle fill="#b74b23" cx="'+px(T)+'" cy="93" r="11"/><text x="'+Math.min(580,px(T))+'" y="43">Final reading</text></g>';
+$('explain').textContent=mode=='fixed'?'With the same clock rate, the three laws give three different pairs of records. Change q and compare.':mode=='adjust'?'All three candidates now give the same final reading. The interval share still distinguishes them because a single constant cancels in the ratio.':'Allow a separately chosen speed at every density and both tests become identical for all q. A physical law for clock coupling is essential.'}
+$('r').oninput=$('rate').oninput=tri;$('mode').onchange=$('tail').onchange=plot;tri();plot()
+</script></body></html>

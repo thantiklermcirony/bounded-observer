@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A clock with a reference · R110</title>
+<style>
+:root{--ink:#132f35;--muted:#51656b;--paper:#f7f6f0;--teal:#006f63;--rust:#aa3d20;--line:#d0d9d6}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.52 system-ui,sans-serif}
+main{max-width:1100px;margin:auto;padding:28px 4% 54px}nav,.controls,.tabs,.row,.legend{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}nav{border-bottom:1px solid var(--line);padding-bottom:16px}a{color:var(--teal);text-underline-offset:3px}
+h1,h2,strong,output{font-family:Georgia,serif;font-weight:400}h1{font-size:clamp(38px,6vw,65px);line-height:1.02;letter-spacing:-.04em;margin:28px 0 14px}h2{font-size:30px;line-height:1.2;margin:14px 0 10px}p{margin:10px 0 16px;max-width:75ch}
+.kicker,label,button{font-size:13px;font-weight:650;letter-spacing:.06em}label,.kicker{text-transform:uppercase}small,.muted{color:var(--muted)}
+button{cursor:pointer;border:1px solid #98afab;border-radius:7px;background:#fff;padding:9px;color:var(--ink)}button[aria-pressed=true]{color:white;background:var(--ink)}
+.tabs,.legend{justify-content:flex-start;gap:7px}.pad{padding:20px}.box{background:white;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:18px 0}.controls{border-bottom:1px solid var(--line)}input{width:100%;accent-color:var(--teal)}
+.grid{display:grid;grid-template-columns:1.8fr 1fr}.panel{background:#eef2ef;padding:20px}.slider{min-width:170px;flex:1}.legend{font-size:14px;gap:13px;font-weight:650}.e{color:var(--teal)}.b{color:var(--rust)}svg{width:100%;display:block}svg text{fill:#455b60;font:12px system-ui}
+output{font-size:24px;font-variant-numeric:tabular-nums}strong{font-size:clamp(29px,4.5vw,45px);letter-spacing:-.04em}
+.panel p{font-size:15px}.pair{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid #c2d0cb}
+footer{font-size:15px;padding-top:16px;border-top:1px solid var(--line)}.plot{min-width:0}
+@media(max-width:770px){.grid{grid-template-columns:1fr}.pad{padding:14px}.panel{padding:16px}.controls{gap:14px}}
+
+
+h1{font-size:clamp(36px,5vw,56px);margin:24px 0 12px}.lead{max-width:78ch}.controls{display:grid;grid-template-columns:1fr 1fr;gap:30px}.pad{padding:18px 24px}.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.tabs{margin-top:16px}.tabs button{letter-spacing:0;font-size:14px;padding:9px 14px}label{font-size:14px;letter-spacing:0;text-transform:none}input{margin:4px 0 0;min-height:26px}.slider small{display:block;font-size:13px}.cards{display:grid;grid-template-columns:1fr 1fr 1fr}.card{padding:18px 19px;min-width:0}.card:nth-child(2){background:#e6f1e9}.card h2{font-size:25px;margin:4px 0 6px}.card p{font-size:15px;line-height:1.43;min-height:4.2em;margin:0 0 8px}.card .pair{align-items:center;padding:8px 0;flex-wrap:wrap;gap:5px}.card .pair span{font-size:14px}.card output{font-size:22px}.card .status{font:26px Georgia;margin:5px 0 10px}.caps{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em}.summary{border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:30px}.summary p{font-size:15px;margin:0}.summary h2{font-size:22px;margin:0 0 6px}#answer{font-family:Georgia,serif;font-size:22px;line-height:1.25;max-width:68ch;margin:0}.annotation{border-bottom:1px solid var(--line);background:#fafaf7}.legend{justify-content:flex-start;gap:18px;margin:8px 0 0;font-size:13px}.dash{border-bottom:4px solid currentColor;display:inline-block;margin:0 5px 3px 0;width:18px}svg text{font-size:14px}.card small{font-size:13px}footer{margin-top:22px}svg{margin:2px 0 8px}.meter{font-variant-numeric:tabular-nums}.box{margin:18px 0}
+@media(max-width:900px){.cards{grid-template-columns:1fr 1fr}.card:nth-child(3){border-top:1px solid var(--line);grid-column:1/3}.card svg{max-width:385px;margin:0 auto}.card p{min-height:0}.summary{gap:16px}.card{padding:16px}}
+@media(max-width:650px){.controls,.summary,.cards{grid-template-columns:1fr;gap:0}.slider+.slider,.summary div+div{margin-top:14px}.card:nth-child(3){grid-column:auto}.tabs button{padding:7px 10px}.pad{padding:15px}nav{gap:6px}.legend{gap:6px 14px}.card h2{font-size:27px}.lead{font-size:16px}main{padding-top:14px}.caps{font-size:10px}}
+</style><meta name="description" content="A gravitating clock detects a stored sign. A second reading suppresses a shared calibration error.">
+<!-- discovery:start -->
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R110/">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R110/">
+<meta property="og:title" content="A clock with a reference · R110">
+<meta property="og:description" content="A gravitating clock detects a stored sign. A second reading suppresses a shared calibration error.">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="A clock with a reference · R110">
+<meta name="twitter:description" content="A gravitating clock detects a stored sign. A second reading suppresses a shared calibration error.">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta name="twitter:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R110/",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R110/",
+ "name": "A clock with a reference · R110",
+ "description": "A gravitating clock detects a stored sign. A second reading suppresses a shared calibration error.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ },
+ "dateModified": "2026-12-24"
+}
+</script>
+<!-- discovery:end -->
+</head><body><div style="font:500 14px/1.5 system-ui;padding:9px 4%;background:#123f38;color:white"><a style="color:white;text-decoration:underline" href="../../records.html#R110">← R110 · All studies</a> &nbsp; / &nbsp; <a style="color:white;text-decoration:underline" href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/observation-2026-12-24/Inside-R110/index.html">Source</a></div>
+<main>
+<nav><span class="kicker">Bounded Observer &nbsp; / &nbsp; R110</span><div class="tabs" style="margin:0"><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/observation/Inside-R110/README.md">Paper</a> &nbsp; <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/observation/Inside-R110/Through/Reference.md">Derivation</a> &nbsp; <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/observation/Inside-R110/Checks.md">Checks</a></div></nav>
+<h1>Can a clock trust its own reading?</h1>
+<p class="lead">A hidden sign changes a clock’s duration by just 0.000416 in model units. Give the same clock an earlier interval to subtract. How much error in the clock’s rate can it tolerate now?</p>
+<div class="tabs" aria-label="Examples">
+<button id="ideal">Ideal clock</button><button id="split">140 ppm</button><button id="common">15% shared</button><button id="drift">Add drift</button><button id="reset">Reset</button>
+</div>
+<section class="box">
+<div class="controls pad">
+<div class="slider"><div class="line"><label for="gain">Gain uncertainty</label><output id="gv" for="gain"></output></div>
+<input id="gain" type="range" min="0" max="400" step="1" value="350">
+<small>First half covers 0–200 ppm. Second half reaches 20%.</small></div>
+<div class="slider"><div class="line"><label for="dr">Mismatch between clock stages</label><output id="dv" for="dr"></output></div>
+<input id="dr" type="range" min="0" max="200" step="1" value="0">
+<small>Applies to the reference clock only. A ppm is one part per million.</small></div>
+</div>
+<div class="pad annotation"><p id="answer" role="status"></p>
+<div class="legend"><span class="e"><i class="dash"></i>Plus seed</span><span class="b"><i class="dash"></i>Minus seed</span><span class="muted">Possible readings before phase encoding · Each chart rescales</span></div></div>
+<div class="cards" id="cards"></div>
+<div class="summary pad">
+<div><h2>Reading the ranges</h2><p>Each line spans all allowed inputs for one sign. The dashed line marks the nominal midpoint. Compare the lines horizontally. Overlap permits the same number under two different calibrations. Signs switch order on the moving reader. Very narrow ranges appear as a hairline. The verdict uses full precision.</p></div>
+<div><h2>Reading the error bound</h2><p>Each spin converts its number into a periodic phase. Separate input ranges alone cannot guarantee a reliable answer. A bound of 100% gives no useful assurance. These are calculated limits with ideal coherence and readout.</p></div>
+</div></section>
+<p>With a shared gain the reference clock subtracts the large part common to both histories. Drift between the two stages can bring the ambiguity back. At unit signal gain the limiting mismatch is about <b>139.17 ppm</b>.</p>
+<footer>These are alternative model experiments. The stationary clock responds to geometry. The moving spin interacts directly with a second field. No laboratory measurements are shown. <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/observation/Inside-R110/Main/Bounds.md">Calibration</a> · <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/observation/Inside-R110/Main/Carrier.md">Moving contact</a> · <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/observation/Inside-R110/Through/README.md">Stationary experiment</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id),a=1.49290518539,b=1.49332091282,r=7e-8,m=(a+b)/2;
+const data=[
+ ['Unreferenced clock','The clock records the whole duration. Gain uncertainty acts on a number close to 1.493.',a,b,r,false,true],
+ ['Reference clock','The spin runs backwards first, subtracting a preset midpoint before its phase is read.',a,b,r,true,true],
+ ['Moving reader','A pulse responds directly to the stored field. It carries a different signal in a separate experiment.',.009206600,.012291827,1e-9+.0123*.0001/4.9399,false,false]
+];
+const percent=p=>p>=1?'100%':p===0?'0%':(Math.ceil(p*1e7)/1e5).toFixed(5)+'%';
+$('cards').innerHTML=data.map(([name,desc],i)=>'<article class="card"><span class="caps">0'+(i+1)+' &nbsp; / &nbsp; '+(i===2?'Direct contact':'Geometry')+'</span><h2>'+name+'</h2><p>'+desc+'</p><svg id="plot'+i+'" role="img" viewBox="0 0 286 95"></svg><div class="status" id="state'+i+'"></div><div class="pair"><span>One-spin error ≤</span><output id="err'+i+'"></output></div><div class="pair"><span>Range scale</span><output id="scale'+i+'"></output></div><small>One unit is half the nominal gap.</small></article>').join('');
+function showPlot(i,ranges,big){
+ const pos=x=>143+119*x/big;
+ let svg='<path d="M143 3V65" stroke="#738e8b" stroke-dasharray="4 3"/>';
+ ranges.forEach(([l,h],j)=>{
+  const y=16+33*j,color=j?'#aa3d20':'#006f63';
+  svg+='<path d="M'+pos(l)+' '+y+' H'+Math.max(pos(h),pos(l)+0.85)+'" stroke="'+color+'" stroke-width="9" stroke-linecap="butt"/><text x="0" y="'+(y+5)+'" style="fill:'+color+';font-weight:700">'+(j?'−':'+')+'</text>';
+ });
+ svg+='<path d="M24 66H262 M24 62v8 M262 62v8" stroke="#9aaba5"/>';
+ for(const n of [-1,0,1])svg+='<text x="'+pos(n*big)+'" y="88" text-anchor="middle">'+(n===0?'0':(n>0?'+':'−')+big)+'</text>';
+ const el=$('plot'+i);el.innerHTML=svg;
+ el.setAttribute('aria-label','Plus and minus intervals in half gaps from centre, '+ranges.map(z=>z.map(k=>k.toPrecision(5)).join(' to ')).join(' and '));
+}
+function update(){
+ const k=+$('gain').value,u=k<=200?k*1e-6:(k-200)*.001,v=+$('dr').value*1e-6;
+ $('gv').value=k<=200?k+' ppm':(100*u).toFixed(1)+'%';$('dv').value=$('dr').value+' ppm';
+ $('gain').setAttribute('aria-valuetext',$('gv').value);$('dr').setAttribute('aria-valuetext',$('dv').value);
+ let separated=[];
+ data.forEach(([name,desc,l,h,t,ref,hiPlus],i)=>{
+   const mid=(l+h)/2,q=(h-l)/2;
+   const spans=[l,h].map(x=>{
+     let vals=[];
+     for(const gain of [1-u,1+u])for(const noise of [-t,t])for(const drift of [-v,v]){
+       vals.push((ref?gain*(x-mid+noise)+drift*mid:gain*(x+noise)-mid)/q);
+     }
+     return [Math.min(...vals),Math.max(...vals)];
+   });
+   let yes=spans[0][1]<spans[1][0];separated.push(yes);
+   const R=ref?u*q+(1+u)*t+v*mid:t+u*(h+t);
+   const p=Math.min(1,(Math.PI*R/(4*q))**2);
+   const maximum=Math.max(...spans.flat().map(Math.abs)),big=Math.ceil(maximum*1.03);
+   const state=$('state'+i);
+   state.textContent=yes?'Ranges separate':'Ranges overlap';state.style.color=yes?'var(--teal)':'var(--rust)';
+   const err=$('err'+i);err.value=percent(p);err.dataset.raw=String(p);
+   const scale=$('scale'+i);scale.value='±'+big;scale.dataset.extent=String(maximum);
+   showPlot(i,hiPlus?spans.slice().reverse():spans,big);
+ });
+ const safe=+$('scale1').dataset.extent<2;
+ $('answer').textContent=!separated[1]?'Drift can erase the sign even after the reference is subtracted.':!safe?'The reference ranges separate, but the phase can cross the decision boundary.':separated[0]?'Both clock designs separate the inputs here. Try increasing the gain uncertainty.':'The clock with a reference separates the durations. The unreferenced clock loses the distinction.';
+ for(const [id,x,y] of presets)$(id).setAttribute('aria-pressed',k===x&&+$('dr').value===y);
+}
+const presets=[['ideal',0,0],['split',140,0],['common',350,0],['drift',350,140]];
+function set(x,y){$('gain').value=x;$('dr').value=y;update()}
+for(const [id,x,y] of presets)$(id).onclick=()=>set(x,y);
+$('reset').onclick=()=>set(350,0);
+$('gain').oninput=$('dr').oninput=update;update();
+</script></body></html>

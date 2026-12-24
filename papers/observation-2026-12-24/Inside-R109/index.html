@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When a record becomes visible · R109</title>
+<style>
+:root{--ink:#132f35;--muted:#51656b;--paper:#f7f6f0;--teal:#006f63;--rust:#aa3d20;--line:#d0d9d6}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.52 system-ui,sans-serif}
+main{max-width:1100px;margin:auto;padding:28px 4% 54px}nav,.controls,.tabs,.row,.legend{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}nav{border-bottom:1px solid var(--line);padding-bottom:16px}a{color:var(--teal);text-underline-offset:3px}
+h1,h2,strong,output{font-family:Georgia,serif;font-weight:400}h1{font-size:clamp(38px,6vw,65px);line-height:1.02;letter-spacing:-.04em;margin:28px 0 14px}h2{font-size:30px;line-height:1.2;margin:14px 0 10px}p{margin:10px 0 16px;max-width:75ch}
+.kicker,label,button{font-size:13px;font-weight:650;letter-spacing:.06em}label,.kicker{text-transform:uppercase}small,.muted{color:var(--muted)}
+button{cursor:pointer;border:1px solid #98afab;border-radius:7px;background:#fff;padding:9px;color:var(--ink)}button[aria-pressed=true]{color:white;background:var(--ink)}
+.tabs,.legend{justify-content:flex-start;gap:7px}.pad{padding:20px}.box{background:white;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:18px 0}.controls{border-bottom:1px solid var(--line)}input{width:100%;accent-color:var(--teal)}
+.grid{display:grid;grid-template-columns:1.8fr 1fr}.panel{background:#eef2ef;padding:20px}.slider{min-width:170px;flex:1}.legend{font-size:14px;gap:13px;font-weight:650}.e{color:var(--teal)}.b{color:var(--rust)}svg{width:100%;display:block}svg text{fill:#455b60;font:12px system-ui}
+output{font-size:24px;font-variant-numeric:tabular-nums}strong{font-size:clamp(29px,4.5vw,45px);letter-spacing:-.04em}
+.panel p{font-size:15px}.pair{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid #c2d0cb}
+footer{font-size:15px;padding-top:16px;border-top:1px solid var(--line)}.plot{min-width:0}
+@media(max-width:770px){.grid{grid-template-columns:1fr}.pad{padding:14px}.panel{padding:16px}.controls{gap:14px}}
+
+h1{font-size:clamp(33px,5.4vw,59px)}.num{color:var(--teal);font:30px Georgia}b{font-weight:650}label{font-size:12px}.row{gap:6px}.pair{align-items:center;gap:5px;padding:7px 0;flex-wrap:wrap;font-size:15px}.panel strong{font-size:clamp(32px,4vw,43px)}.key{border-radius:50%;width:10px;height:10px;display:inline-block;margin-right:5px}.small{font-size:14px}.plot{padding-bottom:20px}.panel{display:flex;justify-content:center;flex-direction:column}.panel p{line-height:1.35}.wide{display:grid;grid-template-columns:1fr 1fr;gap:18px}.wide h2{font-size:24px}.wide p{font-size:16px}#weight{max-width:380px;margin:auto}button{min-height:42px}input{min-height:24px;margin:0}button:hover{border-color:var(--teal)}.top{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.09em}.big{font:24px Georgia}.panel .muted{font-size:14px}.legend{font-size:13px}#effect{margin-bottom:0}
+@media(max-width:770px){.wide{grid-template-columns:1fr;gap:0}.legend{gap:7px}main{padding-top:14px}h1{margin-top:20px}.tabs button{flex:1;font-size:12px}nav{gap:6px}.controls .slider{flex-basis:100%}.controls button{margin:auto}#graph text{font-size:17px}#weight text{font-size:14px}}
+
+#plot text{font-size:15px}.legend{margin:14px 0;gap:11px}.legend span{display:flex;align-items:center}.sample{flex:1;display:grid;gap:2px;text-align:center}.sample label{font-size:11px}#answer{margin-top:6px;font-size:32px;line-height:1.1}.panel{justify-content:flex-start}.panel h2{font-size:24px}.panel output{font-size:22px}.pair{padding:10px 0}.topline{border-top:1px solid var(--line);padding-top:14px}.within{font-weight:600}.status{font-size:14px;line-height:1.35;max-width:66ch}.panel .kicker{margin-top:10px}.light{background:#e8f2ef;border-radius:6px;padding:6px}.row br{display:none}button{padding:10px 14px}.stamp{padding-top:6px}#flag{font:27px Georgia}#plot{margin-top:8px}h1{max-width:19ch}hr{border:0;border-top:1px solid var(--line);margin:14px 0}p{max-width:80ch}.grid{grid-template-columns:1.5fr 1fr}
+@media(max-width:800px){.grid{grid-template-columns:1fr}#plot text{font-size:19px}#plot .numlabel{font-size:17px}.controls .slider{flex-basis:100%}}@media(max-width:470px){.sample output{font-size:18px}#plot text{font-size:21px}.sample label{font-size:10px}.tabs{align-items:stretch}.tabs button{padding:8px 6px}.sample{min-width:0}.top{font-size:11px}}
+
+h1{max-width:none;font-size:clamp(36px,5vw,55px)}.lead{font-size:18px}.pair{padding:8px 0}.panel output{font-size:21px}.panel{background:#eaf1ed}.panel .kicker{margin:0 0 6px}.panel .pair{font-size:14px}.panel p{margin:6px 0 14px}label{text-transform:none;letter-spacing:0;font-size:15px}.num{font-size:24px}.legend{font-size:14px}#plot text{font-size:14px}#answer{font-size:31px}.readings{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.readings div{padding:9px 0;border-top:1px solid var(--line)}.readings small{display:block;font-size:13px}.readings output{font-size:22px}#critical{font-size:25px}#verdict{font-size:15px;min-height:2.8em}.dot{border-radius:50%;display:inline-block;background:currentColor;width:10px;height:10px;margin-right:6px}.stroke{width:20px;border-top:3px dashed;display:inline-block;margin-right:6px}.intro{max-width:66ch}.cases button{letter-spacing:0;font-size:14px}.cases{display:flex;gap:6px;flex-wrap:wrap}.panel .pair:last-child{border-bottom:1px solid var(--line)}#bottom{font:20px Georgia;line-height:1.3;margin:0 0 22px}
+@media(max-width:480px){.cases button{flex:1;padding:6px;font-size:13px}#plot text{font-size:22px}.readings output{font-size:18px}.lead{font-size:16px}}
+
+.legend .orange{color:#a03c1b}.readings{grid-template-columns:1fr 1fr}.control{padding:12px 20px}.intro{max-width:79ch}.status{margin-top:12px}.keyline{border-top:3px solid;display:inline-block;width:20px;margin-right:6px}.plot .small{margin-bottom:5px}.bar{font-size:14px}svg text{font-size:14px}#answer{font-size:29px}.sample{min-width:110px}.cases button{min-width:75px}
+</style></head><body><main>
+<nav><span class="top">Bounded Observer &nbsp; / &nbsp; R109</span><div class="legend"><a href="README.md">Guide</a><a href="Finite.md">Interval proof</a><a href="Response.md">Inverse test</a></div></nav>
+<h1>A record that gravity can’t see yet</h1>
+<p class="lead intro">Two pulses leave different values in a field. Every gravitational reading agrees until an observer probes the stored values. Give the two regions the same pattern of motion and watch one curvature reading split in two.</p>
+<div class="cases"><button id="passive">Leave alone</button><button id="probe">Apply probe</button><button id="reset">Reset</button></div>
+<section class="box"><div class="controls pad">
+<div class="slider"><div class="row"><label for="time">Time since preparation</label><output id="tv" class="num"></output></div><input type="range" id="time" min="0" max="100" value="100"></div>
+<div class="slider"><div class="row"><label for="eps">Absolute reading error</label><output id="ev" class="num"></output></div><input type="range" id="eps" min="0" max="30" value="10"></div></div>
+<div class="grid"><div class="pad plot">
+<div class="legend"><span class="e"><i class="keyline"></i>Stored +1</span><span class="orange"><i class="stroke"></i>Stored −1</span></div>
+<svg id="plot" viewBox="0 0 510 280" role="img" aria-label="Longitudinal Ricci readings in the two states as a function of elapsed area time"></svg>
+<div class="readings"><div><small>Stored +1</small><output id="up" class="e"></output></div><div><small>Stored −1</small><output id="down" class="b"></output></div></div>
+<p class="small muted">Vertical axis shows normalized longitudinal curvature. The dashed line lies exactly over the solid line when both histories agree. The marker selects a time on each curve.</p>
+</div>
+<aside class="panel" aria-live="polite"><div class="kicker">Can one reading tell them apart?</div>
+<strong id="answer"></strong><p id="note"></p><div class="pair">Gap between readings<output id="gap"></output></div><div class="pair">Twice the error<output id="width"></output></div>
+<div class="legend">Possible readings at this precision</div>
+<svg id="window" viewBox="0 0 310 112" role="img" aria-label="Magnified possible reading intervals"></svg>
+<p class="muted" id="status"></p>
+</aside></div></section>
+<div class="wide"><section><h2>What changed?</h2><p>The probe turns motion in different directions at neighbouring points. Both preparations keep the same starting energy. The two stored values sit in regions of field space with different curvature, so their responses differ.</p></section>
+<section><h2>What’s proved?</h2><p>At time 1, an error up to 0.001 still permits a decision using 0.042 as the dividing line. The two endpoint bounds use integer interval arithmetic. The plotted curves are numerical illustrations of the model.</p></section></div>
+<footer>The probe is a prepared change to initial velocities. A device that makes this change on its own remains open. Time is measured from the area slice T = 4. <a href="Checks.md">Verification details</a></footer>
+</main><script>
+const el=id=>document.getElementById(id),put=(id,s)=>el(id).textContent=s;
+function curve(K){
+ let p=[.25,0,.5,0,1,1],h=.001;
+ const deriv=(t,[U,u,v,s,c,H])=>[-U*u,-u/t-U*(v*v-s*s)/2,-v/t+u*v-s*c,c*v,-K*s*v,H*(.5/t-1.5*t*(u*u+U*(v*v+s*s)))];
+ const add=(p,q,d)=>p.map((v,i)=>v+d*q[i]);
+ let values=[0];
+ for(let j=0;j<1000;j++){
+  let t=4+h*j,a=deriv(t,p),b=deriv(t+h/2,add(p,a,h/2)),c=deriv(t+h/2,add(p,b,h/2)),d=deriv(t+h,add(p,c,h));
+  p=p.map((v,i)=>v+h*(a[i]+2*b[i]+2*c[i]+d[i])/6);
+  if(j%10===9)values.push(1.5*p[5]*p[0]*p[3]**2);
+ }
+ return values;
+}
+const series=[curve(-1),curve(1)],color=['#006f63','#aa3d20'];
+let active=true;
+function update(){
+ el('probe').setAttribute('aria-pressed',active);el('passive').setAttribute('aria-pressed',!active);
+ let j=+el('time').value,e=el('eps').value/10000;
+ let nums=series.map(a=>active?a[j]:0),gap=Math.abs(nums[0]-nums[1]);
+ put('tv',(j/100).toFixed(2));put('ev',e.toFixed(4));put('gap',gap.toFixed(7));put('width',(2*e).toFixed(4));
+ put('up',nums[0].toFixed(7));put('down',nums[1].toFixed(7));
+ put('answer',!gap?'Same reading':gap>2*e?'Yes, separated':'Ranges overlap');
+ put('note',!gap?'There is no difference for a curvature detector to see.':gap>2*e?'Even the two closest allowed readings leave a gap.':'One observed value could still be consistent with either sign.');
+ put('status',active&&j===100&&e<=.001?'The proof covers this setting, including the chosen reading error.':'This view uses the calculated curves. Reset to see the checked endpoint.');
+ const x=i=>65+i*4.19,y=v=>236-4250*v;
+ let a='';
+ for(let i=0;i<=5;i++)a+='<path d="M62 '+y(i/100)+'H492" stroke="#d1dcda"/><text x="51" y="'+(5+y(i/100))+'" text-anchor="end">'+(i/100).toFixed(2)+'</text>';
+ for(let i=0;i<=4;i++)a+='<text x="'+x(i*25)+'" y="267" text-anchor="middle">'+(i/4).toFixed(2)+'</text>';
+ a+='<path d="M'+x(j)+' 13V239" stroke="#637a7b" stroke-width="1.5"/>';
+ let zoom='',mx=Math.max(.0000001,gap/2+e),scale=z=>167+117*(z-(nums[0]+nums[1])/2)/mx;
+ series.forEach((v,i)=>{
+  a+='<polyline fill="none" stroke="'+color[i]+'" stroke-width="'+(i?2.6:4)+'" stroke-dasharray="'+(i?'8 5':'none')+'" points="'+v.map((z,l)=>x(l)+','+y(active?z:0)).join(' ')+'"/><circle cx="'+x(j)+'" cy="'+y(nums[i])+'" r="'+(i?4:6.5)+'" stroke="white" fill="'+color[i]+'"/>';
+  let b=26+i*43,m=nums[i];
+  zoom+='<text x="4" y="'+(b+5)+'">'+(i?'−1':'+1')+'</text><path d="M42 '+b+'H296" stroke="#c4d1cc"/><path d="M'+scale(m-e)+' '+b+'H'+scale(m+e)+'" stroke="'+color[i]+'" stroke-width="13" opacity=".55"/><circle cx="'+scale(m)+'" cy="'+b+'" r="5" fill="'+color[i]+'"/>';
+ });
+ el('plot').innerHTML=a;
+ el('window').innerHTML=zoom+'<path d="M167 9V85" stroke="#607877" stroke-dasharray="3 4"/><text x="167" y="106" text-anchor="middle">Midpoint</text>';
+}
+el('passive').onclick=()=>{active=false;update()};el('probe').onclick=()=>{active=true;update()};
+el('reset').onclick=()=>{active=true;el('time').value=100;el('eps').value=10;update()};
+el('time').oninput=el('eps').oninput=update;update()
+</script></body></html>

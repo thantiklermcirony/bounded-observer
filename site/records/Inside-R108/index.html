@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The uncertain clock · R108</title>
+<style>
+:root{--ink:#132f35;--muted:#51656b;--paper:#f7f6f0;--teal:#006f63;--rust:#aa3d20;--line:#d0d9d6}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.52 system-ui,sans-serif}
+main{max-width:1100px;margin:auto;padding:28px 4% 54px}nav,.controls,.tabs,.row,.legend{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}nav{border-bottom:1px solid var(--line);padding-bottom:16px}a{color:var(--teal);text-underline-offset:3px}
+h1,h2,strong,output{font-family:Georgia,serif;font-weight:400}h1{font-size:clamp(38px,6vw,65px);line-height:1.02;letter-spacing:-.04em;margin:28px 0 14px}h2{font-size:30px;line-height:1.2;margin:14px 0 10px}p{margin:10px 0 16px;max-width:75ch}
+.kicker,label,button{font-size:13px;font-weight:650;letter-spacing:.06em}label,.kicker{text-transform:uppercase}small,.muted{color:var(--muted)}
+button{cursor:pointer;border:1px solid #98afab;border-radius:7px;background:#fff;padding:9px;color:var(--ink)}button[aria-pressed=true]{color:white;background:var(--ink)}
+.tabs,.legend{justify-content:flex-start;gap:7px}.pad{padding:20px}.box{background:white;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:18px 0}.controls{border-bottom:1px solid var(--line)}input{width:100%;accent-color:var(--teal)}
+.grid{display:grid;grid-template-columns:1.8fr 1fr}.panel{background:#eef2ef;padding:20px}.slider{min-width:170px;flex:1}.legend{font-size:14px;gap:13px;font-weight:650}.e{color:var(--teal)}.b{color:var(--rust)}svg{width:100%;display:block}svg text{fill:#455b60;font:12px system-ui}
+output{font-size:24px;font-variant-numeric:tabular-nums}strong{font-size:clamp(29px,4.5vw,45px);letter-spacing:-.04em}
+.panel p{font-size:15px}.pair{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid #c2d0cb}
+footer{font-size:15px;padding-top:16px;border-top:1px solid var(--line)}.plot{min-width:0}
+@media(max-width:770px){.grid{grid-template-columns:1fr}.pad{padding:14px}.panel{padding:16px}.controls{gap:14px}}
+
+h1{font-size:clamp(33px,5.4vw,59px)}.num{color:var(--teal);font:30px Georgia}b{font-weight:650}label{font-size:12px}.row{gap:6px}.pair{align-items:center;gap:5px;padding:7px 0;flex-wrap:wrap;font-size:15px}.panel strong{font-size:clamp(32px,4vw,43px)}.key{border-radius:50%;width:10px;height:10px;display:inline-block;margin-right:5px}.small{font-size:14px}.plot{padding-bottom:20px}.panel{display:flex;justify-content:center;flex-direction:column}.panel p{line-height:1.35}.wide{display:grid;grid-template-columns:1fr 1fr;gap:18px}.wide h2{font-size:24px}.wide p{font-size:16px}#weight{max-width:380px;margin:auto}button{min-height:42px}input{min-height:24px;margin:0}button:hover{border-color:var(--teal)}.top{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.09em}.big{font:24px Georgia}.panel .muted{font-size:14px}.legend{font-size:13px}#effect{margin-bottom:0}
+@media(max-width:770px){.wide{grid-template-columns:1fr;gap:0}.legend{gap:7px}main{padding-top:14px}h1{margin-top:20px}.tabs button{flex:1;font-size:12px}nav{gap:6px}.controls .slider{flex-basis:100%}.controls button{margin:auto}#graph text{font-size:17px}#weight text{font-size:14px}}
+
+#plot text{font-size:15px}.legend{margin:14px 0;gap:11px}.legend span{display:flex;align-items:center}.sample{flex:1;display:grid;gap:2px;text-align:center}.sample label{font-size:11px}#answer{margin-top:6px;font-size:32px;line-height:1.1}.panel{justify-content:flex-start}.panel h2{font-size:24px}.panel output{font-size:22px}.pair{padding:10px 0}.topline{border-top:1px solid var(--line);padding-top:14px}.within{font-weight:600}.status{font-size:14px;line-height:1.35;max-width:66ch}.panel .kicker{margin-top:10px}.light{background:#e8f2ef;border-radius:6px;padding:6px}.row br{display:none}button{padding:10px 14px}.stamp{padding-top:6px}#flag{font:27px Georgia}#plot{margin-top:8px}h1{max-width:19ch}hr{border:0;border-top:1px solid var(--line);margin:14px 0}p{max-width:80ch}.grid{grid-template-columns:1.5fr 1fr}
+@media(max-width:800px){.grid{grid-template-columns:1fr}#plot text{font-size:19px}#plot .numlabel{font-size:17px}.controls .slider{flex-basis:100%}}@media(max-width:470px){.sample output{font-size:18px}#plot text{font-size:21px}.sample label{font-size:10px}.tabs{align-items:stretch}.tabs button{padding:8px 6px}.sample{min-width:0}.top{font-size:11px}}
+
+h1{max-width:none;font-size:clamp(36px,5vw,55px)}.lead{font-size:18px}.pair{padding:8px 0}.panel output{font-size:21px}.panel{background:#eaf1ed}.panel .kicker{margin:0 0 6px}.panel .pair{font-size:14px}.panel p{margin:6px 0 14px}label{text-transform:none;letter-spacing:0;font-size:15px}.num{font-size:24px}.legend{font-size:14px}#plot text{font-size:14px}#answer{font-size:31px}.readings{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.readings div{padding:9px 0;border-top:1px solid var(--line)}.readings small{display:block;font-size:13px}.readings output{font-size:22px}#critical{font-size:25px}#verdict{font-size:15px;min-height:2.8em}.dot{border-radius:50%;display:inline-block;background:currentColor;width:10px;height:10px;margin-right:6px}.stroke{width:20px;border-top:3px dashed;display:inline-block;margin-right:6px}.intro{max-width:66ch}.cases button{letter-spacing:0;font-size:14px}.cases{display:flex;gap:6px;flex-wrap:wrap}.panel .pair:last-child{border-bottom:1px solid var(--line)}#bottom{font:20px Georgia;line-height:1.3;margin:0 0 22px}
+@media(max-width:480px){.cases button{flex:1;padding:6px;font-size:13px}#plot text{font-size:22px}.readings output{font-size:18px}.lead{font-size:16px}}
+</style><meta name="description" content="An echo carries a decision between stations. A separate inverse test bounds the differences that clock error can hide.">
+<!-- discovery:start -->
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R108/">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R108/">
+<meta property="og:title" content="The uncertain clock · R108">
+<meta property="og:description" content="An echo carries a decision between stations. A separate inverse test bounds the differences that clock error can hide.">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The uncertain clock · R108">
+<meta name="twitter:description" content="An echo carries a decision between stations. A separate inverse test bounds the differences that clock error can hide.">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta name="twitter:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R108/",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R108/",
+ "name": "The uncertain clock · R108",
+ "description": "An echo carries a decision between stations. A separate inverse test bounds the differences that clock error can hide.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ },
+ "dateModified": "2026-12-24"
+}
+</script>
+<!-- discovery:end -->
+</head><body><div style="font:500 14px/1.5 system-ui;padding:9px 4%;background:#123f38;color:white"><a style="color:white;text-decoration:underline" href="../../records.html#R108">← R108 · All studies</a> &nbsp; / &nbsp; <a style="color:white;text-decoration:underline" href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/observation-2026-12-24/Inside-R108/index.html">Source</a></div>
+<main><nav><span class="top">Bounded Observer &nbsp; / &nbsp; R108</span><div class="legend"><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/observation/Inside-R108/README.md">Guide</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/observation/Inside-R108/Order.md">Proof</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/observation/Inside-R108/Coupled.md">Receiver</a></div></nav>
+<h1>How much can the clock hide?</h1>
+<p class="lead intro">You have three readings of a ruler that stretches with the room. Keep those readings fixed and let the clock intervals change. Can a different expansion history explain what you saw?</p>
+<div class="cases" aria-label="Examples"><button id="dip">A deep dip</button><button id="edge">A close call</button><button id="fits">An easy fit</button><button id="reset">Reset</button></div>
+<section class="box">
+<div class="controls pad">
+<div class="slider"><div class="row"><label for="w">Middle epoch</label><output id="wv" for="w" class="num"></output></div><input id="w" type="range" min="-300" max="300" value="150"></div>
+<div class="slider"><div class="row"><label for="v">Sample spacing</label><output id="vv" for="v" class="num"></output></div><input id="v" type="range" min="200" max="300" step="5" value="200"></div>
+<div class="slider"><div class="row"><label for="k">Interval ratio limit</label><output id="kv" for="k" class="num"></output></div><input id="k" type="range" min="100" max="500" step="1" value="100"></div>
+</div>
+<div class="grid"><div class="pad plot">
+<div class="legend"><span class="e"><i class="dot"></i>Recorded log length</span><span class="b"><i class="stroke"></i>Chord between ends</span></div>
+<svg id="plot" aria-label="Three log ruler readings on the most favourable admissible time axis for an Einstein fit" role="img" viewBox="0 0 510 274"></svg>
+<div class="readings"><div><small>First length</small><output id="x0"></output></div><div><small>Second</small><output id="x1"></output></div><div><small>Third</small><output id="x2"></output></div></div>
+<p class="small muted">The first length sets the unit. The middle point moves to the time that helps the competing model most. Its height stays fixed when only the interval ratio changes.</p>
+</div>
+<aside class="panel" aria-live="polite"><div class="kicker">Flat Einstein fit</div><strong id="answer"></strong><p id="verdict"></p>
+<div class="pair">Minimum error factor<output id="fac"></output></div>
+<div class="pair">Allowed factor<output>1.001×</output></div>
+<div class="pair">Smallest ratio for a fit<output id="critical"></output></div>
+<div class="pair">With order alone<output id="ord"></output></div>
+<hr><div class="kicker">The narrower comparison</div>
+<p>Every example here comes from the turning family. The calibrated three-tick test still selects that family over the stiff Einstein template.</p>
+<div class="pair">Score, threshold 1.03<output id="score"></output></div></aside></div></section>
+
+<div class="wide"><section><h2>Why the chord matters</h2><p>In a flat homogeneous Einstein model satisfying the null energy condition, the log of the scale must bend down or stay straight. A middle reading below the chord costs at least half the gap in log error. The instrument allows a factor of 1.001 per reading.</p></section>
+<section><h2>Forget the timestamps</h2><p>With only the order left, a dip below both ends still matters. Select <b>A deep dip</b>. Even a very uneven clock cannot turn that valley into a peak. <b>An easy fit</b> shows what the same test leaves undecided.</p></section></div>
+<footer>Illustrative, unloaded templates in the model. A fit permits different matter. Exclusion applies to the specified flat class and calibrated ruler. <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/observation/Inside-R108/Checks.md">Reproduce the checks</a></footer>
+</main><script>
+const el=id=>document.getElementById(id),put=(id,s)=>el(id).textContent=s;
+function update(){
+ const w=el('w').value/100,v=el('v').value/100,k=el('k').value/100;
+ const a=[-1,0,1].map(i=>Math.log((1+(w+v*i)**2)/(1+(w-v)**2))/6);
+ const l=Math.min(a[0],a[2]),h=Math.max(a[0],a[2]),m=a[1],c=(k*l+h)/(1+k),eps=Math.log(1.001);
+ const factor=Math.exp(Math.max(0,c-m)/2),ok=factor<=1.001;
+ const crit=m-l+2*eps>0?Math.max(1,(h-m-2*eps)/(m-l+2*eps)):Infinity;
+ const q=((Math.exp(3*a[0])+Math.exp(3*a[2]))/(2*Math.exp(3*m)))**2;
+ put("wv",w.toFixed(2));put("vv",v.toFixed(2));put("kv",k.toFixed(2)+'×');
+ for(let i=0;i<3;i++)put("x"+i,Math.exp(a[i]).toFixed(5));
+ put("fac",factor.toFixed(6)+'×');put("critical",Number.isFinite(crit)?crit.toFixed(5)+'×':'None');
+ put("score",q.toFixed(5));put("ord",l-m>2*eps?'Excluded':'Within limit');
+ put("answer",ok?'A fit exists':'No fit');
+ el("answer").className=ok?'e':'b';
+ put("verdict",ok?'A concave log history fits all three readings within the allowed error.':'Even with the most favourable timing, the dip is too deep for this class of models.');
+ const low=Math.min(...a),high=Math.max(...a),span=Math.max(.1,high-low),lo=(high+low)/2-.64*span,hi=lo+1.28*span;
+ const y=t=>226-(t-lo)*205/(hi-lo),xs=[68,68+411*(a[2]>=a[0]?1:k)/(k+1),479];
+ let s='<title>Log ruler length against adjusted time</title>';
+ for(let j=0;j<5;j++){let t=lo+(hi-lo)*j/4;s+='<path d="M58 '+y(t)+'H491" stroke="#d7e0df"/><text x="51" y="'+(y(t)+5)+'" text-anchor="end">'+t.toFixed(2)+'</text>'}
+ s+='<path d="M68 '+y(0)+' L479 '+y(a[2])+'" stroke="#aa3d20" stroke-dasharray="8 5" stroke-width="2.6"/>';
+ s+='<path d="M'+xs[1]+' '+y(c)+'V'+y(m)+'" stroke="#cd6435" stroke-width="4"/><circle cx="'+xs[1]+'" cy="'+y(c)+'" r="5" stroke="#aa3d20" stroke-width="2" fill="white"/>';
+ xs.forEach((x,i)=>{s+='<path d="M'+x+' 226V'+y(a[i])+'" stroke="#006f63" stroke-dasharray="2 3"/><circle cx="'+x+'" cy="'+y(a[i])+'" r="7.2" stroke="white" stroke-width="2" fill="#006f63"/><text text-anchor="middle" x="'+x+'" y="254">'+['First','Middle','Last'][i]+'</text>'});
+ el("plot").innerHTML=s;
+}
+for(const id of ['w','v','k'])el(id).oninput=update;
+for(const [id,n] of Object.entries({dip:0,edge:150,fits:300,reset:150}))el(id).onclick=()=>{el('w').value=n;el('v').value=200;el('k').value=100;update()};
+update()
+</script></body></html>

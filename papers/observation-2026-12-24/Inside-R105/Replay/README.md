@@ -1,0 +1,11 @@
+# Numerical cross-checks of the quantum reader
+
+[R105](../README.md) · [Analysis](../Clock/README.md) · [Script](check.py) · [Output](results.txt)
+
+These tests examine different parts of the construction. None propagates the full certified model.
+
+1. **Direct integration.** Integrate each pulse with 48 Gauss nodes. Exercise both geometries, both energy responses, 51 packet offsets and nine calibration combinations. The largest sampled deviation from the B target is below 0.029 in units of half a turn. The uniform argument is in Clock.
+2. **Two-bit readout.** A periodic clock advances by one site per step with scalar increment $2\pi/n$. Keep the relative complex amplitude at every initially occupied position. At each midpoint apply the two diagonal conditional phase gates or the copy operation in the X basis. Sum probabilities over final clock sites and probe outcomes. This uses a discrete translation and split unitary gates, with a linearized response. It approximates the comparison dynamics without solving the nonlinear matrix equation. Initial scalar support, pulse shape and the two recorded bits are explicit. Gain offsets are +0.01 and −0.01, with opposite slopes of the displayed magnitude. The 8192 and 16384 site versions agree in reported probabilities to within $10^{-7}$. A printed probability of one includes rounding.
+3. **Nonlinear matrix equation.** Separately project the operators to seven scalar modes and four binary registers. Use quadrature for the projected pulse matrix elements and diagonalization for fractional powers. In this 112-dimensional example the two normalized source matrices do not commute. At each of three geometric factors and three charges the positive fixed point has residual below $10^{-12}$ in the spectral norm. The largest linearization error falls by about ten for each tenfold increase of charge. These are instantaneous generators. Seven scalar modes would be inadequate to localize the certified packet.
+
+All numbers are calculated. The small examples test signs, normalizations and convergence. The analytic estimates in [Clock](../Clock/README.md) bear the finite-band claim.

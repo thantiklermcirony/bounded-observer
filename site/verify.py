@@ -54,6 +54,7 @@ def validate():
     run('papers/inside-2026-12-20/check_release.py')
     run('papers/clock-control-2026-12-20/verify.py','--portable')
     run('proofs/build_index.py','--check')
+    run('site/build_observation.py','--check')
     run('.github/scripts/formulas.py','--check')
     run('docs/link_theorems.py','--check')
     run('site/build_programme.py','--check')
@@ -66,6 +67,7 @@ def validate():
     run('papers/window-2026-12-22/verify.py','--portable')
     assert (R/'papers/window-2026-12-22/Which-law.pdf').read_bytes()==(R/'site/records/Window/Which-law.pdf').read_bytes()
     run('papers/return-2026-12-24/verify.py','--portable')
+    run('papers/observation-2026-12-24/verify.py','--portable')
     measure='papers/measure-2026-12-24'
     run(measure+'/verify.py','--portable')
     for pdf in (R/measure).rglob('*.pdf'):

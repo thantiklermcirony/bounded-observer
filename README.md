@@ -2,7 +2,7 @@
 
 # The Bounded Observer
 
-**Daniel John Murray · Ongoing research · 24 December 2026**
+**Daniel John Murray · Ongoing research through R112 · 24 December 2026**
 
 Before writing down what the world is made of, ask what someone inside it can do. Send a signal. Receive a return. Keep a mark. Compare it with another. **What mathematical structure must those comparisons have?**
 
@@ -11,6 +11,46 @@ Before writing down what the world is made of, ask what someone inside it can do
 [**Read the exact law**](papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L107) · [Where the size comes from](papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L215) · [Lean proof in both directions](papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L257) · [Prior work](papers/one-law-2026-12-17/REVIEWER_GUIDE.md)
 
 [**Explore the research through 24 December**](https://thantiklermcirony.github.io/bounded-observer/records.html) · [R01–R13](papers/records-2026-12-22/ORDER.md) · [R14](papers/witness-2026-12-22/README.md) · [R15](papers/window-2026-12-22/README.md) · [R16–R22](papers/memory-2026-12-23/README.md) · [R23–R36](papers/renewal-2026-12-23/README.md) · [R37–R40](papers/motion-2026-12-23/README.md) · [R41–R77](papers/measure-2026-12-24/README.md) · [R78–R101](papers/return-2026-12-24/README.md) · [Search the proofs](https://thantiklermcirony.github.io/bounded-observer/records.html#find) · [Reproduce R78–R101](papers/return-2026-12-24/CHECKS.md)
+
+<!-- observation:begin -->
+## What can a better clock never reveal?
+
+**R111** studies two laws of matter. When fields vary only in time and along one spatial axis, the extra interaction drops out of the equations. Repeat any of those experiments with a better clock and the laws still agree. [Send a wave across that axis](docs/observation/Inside-R111/Across/README.md) and the predicted speeds separate.
+
+**R112** shows how even a perfect measurement can give the right number for the wrong reason. Two different laws give exactly the same final separation of two marks if we change how fast the expansion started. [Measure the same marks once earlier](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R112/Meter/index.html) and the two measurements together identify both unknowns throughout the specified model family.
+
+A separate calculation includes a gravitating receiver that reads the wave itself. During the chosen interval, even a measurement offset of ±0.0004 leaves one reading above 0.0103 and the other below.
+
+[![R112 · Model field with offset. At coupling 12 the range is 0.0076 to 0.0098. At coupling zero the range is 0.0108 to 0.0130.](site/media/r112-ranges.svg)](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R112/index.html)
+
+The detector uses these conservative bounds over proper times 0.555 to 0.565 in model units. The interactive plot uses tighter bounds. They assume a prescribed wave train, classical gravity and an ideal receiver whose mean energy enters the equations. Choosing between the laws in nature still requires an experiment.
+
+[**Try R112**](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R112/index.html) · [Two ruler readings](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R112/Meter/index.html) · [Inverse proof](docs/observation/Inside-R112/Meter/README.md) · [Short guide](docs/observation/R112.md) · [Full study](docs/observation/Inside-R112/README.md) · [Receiver](docs/observation/Inside-R112/Receiver/README.md) · [R112 source](papers/observation-2026-12-24/Inside-R112/README.md) · [R111 blind spot](docs/observation/Inside-R111/README.md) · [Directional test](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R111/index.html)
+
+[**R102–R112 in order**](docs/observation/README.md) · [All demonstrations](https://thantiklermcirony.github.io/bounded-observer/records.html#observation) · [211 Lean statements](proofs/observation.md) · [Reproduce the checks](papers/observation-2026-12-24/CHECKS.md) · [Download the collection](https://github.com/thantiklermcirony/bounded-observer/raw/refs/heads/main/papers/Bounded-Observer-R102-R112.zip)
+
+<details>
+<summary>Open the guide, mathematics and demonstration for each study from R102 through R112</summary>
+
+| Guide | Question | Explore |
+|---|---|---|
+| [R102](docs/observation/R102.md) | [What survives in a quantum clock?](docs/observation/Inside-R102/README.md) | [Try it](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R102/index.html) · [Files](papers/observation-2026-12-24/Inside-R102/) |
+| [R103](docs/observation/R103.md) | [Can three clocks agree without a master clock?](docs/observation/Inside-R103/README.md) | [Try it](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R103/index.html) · [Files](papers/observation-2026-12-24/Inside-R103/) |
+| [R104](docs/observation/R104.md) | [Is the room expanding, or is the ruler changing?](docs/observation/Inside-R104/README.md) | [Try it](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R104/index.html) · [Files](papers/observation-2026-12-24/Inside-R104/) |
+| [R105](docs/observation/R105.md) | [Can a finite device record the difference?](docs/observation/Inside-R105/README.md) | [Try it](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R105/index.html) · [Files](papers/observation-2026-12-24/Inside-R105/) |
+| [R106](docs/observation/R106.md) | [How local is a bit?](docs/observation/Inside-R106/README.md) | [Try it](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R106/index.html) · [Files](papers/observation-2026-12-24/Inside-R106/) |
+| [R107](docs/observation/R107.md) | [How much can three readings prove?](docs/observation/Inside-R107/README.md) | [Try it](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R107/index.html) · [Files](papers/observation-2026-12-24/Inside-R107/) |
+| [R108](docs/observation/R108.md) | [What survives the trip to another observer?](docs/observation/Inside-R108/README.md) | [Try it](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R108/index.html) · [Files](papers/observation-2026-12-24/Inside-R108/) |
+| [R109](docs/observation/R109.md) | [Can gravity miss a stored record?](docs/observation/Inside-R109/README.md) | [Try it](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R109/index.html) · [Files](papers/observation-2026-12-24/Inside-R109/) |
+| [R110](docs/observation/R110.md) | [Can the clock carry its own reference?](docs/observation/Inside-R110/README.md) | [Try it](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R110/index.html) · [Files](papers/observation-2026-12-24/Inside-R110/) |
+| After R110 | [Can two readings replace a prediction?](docs/observation/Next-observation/README.md) | [Lean](papers/observation-2026-12-24/Next-observation/Window.lean) |
+| [R111](docs/observation/R111.md) | [What if every test has the same blind spot?](docs/observation/Inside-R111/README.md) | [Try it](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R111/index.html) · [Files](papers/observation-2026-12-24/Inside-R111/) |
+| [R112](docs/observation/R112.md) | [When do two readings distinguish a law from a launch condition?](docs/observation/Inside-R112/README.md) | [Try it](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R112/index.html) · [Files](papers/observation-2026-12-24/Inside-R112/) |
+
+The Lean statements cover individual steps. Each paper identifies its written arguments, computational checks and remaining assumptions.
+
+</details>
+<!-- observation:end -->
 
 ## Can you put a circuit back together from its readings?
 
@@ -282,7 +322,7 @@ The [18 December experiments](experiments/2026-12-18-records/README.md) ask whet
 
 **Gravity.** A conditional first-order equation near a rest state depends on an additional agreement between two measurements. The critical open task is to predict the body’s response and the boundary response independently in the same system. [What remains open](papers/from-inside-2026-12-17/WHAT_IS_LEFT.md)
 
-The [proof index](proofs/README.md) covers **954 Lean files, 9,568 public theorems and lemmas, and 19 private helpers**. These totals include supporting results. The [verification guide](papers/return-2026-12-24/CHECKS.md) separates the local checks from the main Lean workflows.
+The [proof index](proofs/README.md) counts public theorems, lemmas and private helpers separately. The [new studies](proofs/observation.md) link each Lean source to its saved report. The [R78–R101 verification guide](papers/return-2026-12-24/CHECKS.md) separates the local checks from the main Lean workflows.
 
 This is a research programme awaiting independent review. A theorem checks an implication. Nature still has to meet its assumptions. The [register](registry/claims.json) separates **P** proved under stated conditions, **D** derivation awaiting review, **H** testable hypothesis and **F** failed extension. It covers selected claims. Failures retain their names.
 

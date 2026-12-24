@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Three pulses, two bits · R105</title>
+<style>
+:root{--ink:#132f35;--muted:#51656b;--paper:#f7f6f0;--teal:#006f63;--rust:#aa3d20;--line:#d0d9d6}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.52 system-ui,sans-serif}
+main{max-width:1100px;margin:auto;padding:28px 4% 54px}nav,.controls,.tabs,.row,.legend{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}nav{border-bottom:1px solid var(--line);padding-bottom:16px}a{color:var(--teal);text-underline-offset:3px}
+h1,h2,strong,output{font-family:Georgia,serif;font-weight:400}h1{font-size:clamp(38px,6vw,65px);line-height:1.02;letter-spacing:-.04em;margin:28px 0 14px}h2{font-size:30px;line-height:1.2;margin:14px 0 10px}p{margin:10px 0 16px;max-width:75ch}
+.kicker,label,button{font-size:13px;font-weight:650;letter-spacing:.06em}label,.kicker{text-transform:uppercase}small,.muted{color:var(--muted)}
+button{cursor:pointer;border:1px solid #98afab;border-radius:7px;background:#fff;padding:9px;color:var(--ink)}button[aria-pressed=true]{color:white;background:var(--ink)}
+.tabs,.legend{justify-content:flex-start;gap:7px}.pad{padding:20px}.box{background:white;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:18px 0}.controls{border-bottom:1px solid var(--line)}input{width:100%;accent-color:var(--teal)}
+.grid{display:grid;grid-template-columns:1.8fr 1fr}.panel{background:#eef2ef;padding:20px}.slider{min-width:170px;flex:1}.legend{font-size:14px;gap:13px;font-weight:650}.e{color:var(--teal)}.b{color:var(--rust)}svg{width:100%;display:block}svg text{fill:#455b60;font:12px system-ui}
+output{font-size:24px;font-variant-numeric:tabular-nums}strong{font-size:clamp(29px,4.5vw,45px);letter-spacing:-.04em}
+.panel p{font-size:15px}.pair{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid #c2d0cb}
+footer{font-size:15px;padding-top:16px;border-top:1px solid var(--line)}.plot{min-width:0}
+@media(max-width:770px){.grid{grid-template-columns:1fr}.pad{padding:14px}.panel{padding:16px}.controls{gap:14px}}
+
+.chips{display:flex;gap:9px;align-items:center;margin-top:6px}
+.bit{display:grid;place-items:center;background:#123b3c;color:#fff;font:44px Georgia;border-radius:10px;width:68px;height:70px}
+.key{font-size:14px;line-height:1.4}.status{min-height:2.9em;margin-top:8px}
+.panel strong{font-size:clamp(24px,3vw,31px)}.small{letter-spacing:.02em;font-size:14px}
+@media(max-width:470px){.slider{min-width:190px}.tabs button{padding:8px;font-size:12px}}
+</style></head><body><main>
+<nav><span class="kicker">Bounded Observer &nbsp; / &nbsp; R105</span><a href="README.md">Research guide</a></nav>
+<h1>Three pulses, two bits</h1>
+<p>Put two quantum probes inside a changing room. The first responds to a resting mass. The second responds to light. Each accumulates a phase at three marks of the same clock. The middle pulse acts on the opposite state. <b>Do the three contributions cancel?</b></p>
+<div class="box">
+<div class="controls pad"><div><div class="kicker">Volume law</div><div class="tabs" style="margin-top:7px">
+<button id="e" data-id="0" aria-pressed="true">Expanding</button><button id="b" data-id="1" aria-pressed="false">Bouncing</button></div></div>
+<div class="slider"><div class="row"><label for="offset">Arrival offset</label><output for="offset" id="u"></output></div><input type="range" min="-200" max="200" value="0" id="offset"></div>
+<div class="slider"><div class="row"><label for="slope">Log drift</label><output for="slope" id="d"></output></div><input type="range" min="-100" max="100" value="0" id="slope"></div>
+<button id="reset">Reset</button></div>
+<div class="grid"><div class="plot pad">
+<div class="legend"><span class="e">■ Rest energy</span><span class="b">■ Light energy</span></div>
+<svg id="graph" role="img" aria-label="Signed contributions to the phase of each probe, and their sum"></svg>
+<small>Bar height measures the signed phase in units of π. Opposite signs arise from switching which state receives the energy. The last group shows the sum.</small>
+</div><div class="panel" aria-live="polite">
+<div class="kicker">Most likely record</div>
+<div class="chips"><div class="bit" id="mass"></div><div class="bit" id="light"></div><div class="key">Rest first<br>Light second</div></div>
+<p class="key">With the chosen calibration, expansion targets 00. A turn targets 11.</p>
+<div class="pair"><span class="small">Target chance</span><strong id="chance"></strong></div>
+<div class="pair"><span class="e small">Rest phase / π</span><output id="m"></output></div>
+<div class="pair"><span class="b small">Light phase / π</span><output id="l"></output></div>
+<p class="status" id="status"></p></div></div>
+</div>
+<h2>What would the clock remember?</h2>
+<p>The bars show one arrival offset in the ideal translation model, with pulses of finite width. Drag the offset or change the rate at which both gains drift. The full quantum calculation bounds errors for a packet of offsets, including the energy needed for the readings. This display is a calculation for two proposed worlds.</p>
+<p><a href="Clock/README.md">How the clock writes the bits</a> &nbsp; · &nbsp; <a href="Echo/README.md">What cancellation proves</a> &nbsp; · &nbsp; <a href="Sky/README.md">What actual spectra tell us</a></p><p><a href="Fixed/README.md">A trace outside the clock</a> &nbsp; The light-energy response can also be realized with stored electric fields. A further wave detects the switching even when the clock records zero.</p>
+<footer>Daniel John Murray · Local research draft · 24 December 2026 &nbsp; / &nbsp; <a href="Checks.md">Reproduce the study</a></footer></main>
+<script>
+const el=id=>document.getElementById(id), svg=el("graph"), h=Math.LN2, w=.05;
+let B=0;
+function test(a,u,d){
+ const r=Math.exp(a*h),S=(r+1/r)*Math.cosh(h)**a-2, p=[];
+ for(let j=-1;j<2;j++){
+  let v=0;
+  for(let i=0;i<400;i++){
+   let t=w*((i+.5)/200-1),s=t+j*h,x=s-u;
+   v+=(B?Math.cosh(x):Math.exp(x)/2)**a*Math.exp(d*s)*Math.cos(Math.PI*t/(2*w))**4/150;
+  }
+  p.push((j==-1?r:j==0?-2:1/r)*v/S);
+ }
+ p.push(p[0]+p[1]+p[2]);return p;
+}
+function render(){
+ const u=Number(el("offset").value)/1000,d=Number(el("slope").value)/1000;
+ el('u').value=u.toFixed(3);el('d').value=d.toFixed(3);
+ const m=test(1,u,d),l=test(2/3,u,d);
+ const p=[m,l].map(q=>Math.sin(Math.PI*q[3]/2)**2);
+ el('mass').textContent=Number(p[0]>.5);el('light').textContent=Number(p[1]>.5);
+ const chance=B?p[0]*p[1]:(1-p[0])*(1-p[1]);
+ el("chance").textContent=chance>.99999?'>99.999%':(100*chance).toFixed(3)+'%';
+ el("m").value=m[3].toFixed(5);el("l").value=l[3].toFixed(5);
+ el("status").textContent=(Math.abs(u)<=.006&&Math.abs(d)<=.01)?'Inside the offset and drift limits of the two-bit calculation.':'Outside the tested limits. The guarantee no longer applies.';
+ document.querySelectorAll('[data-id]').forEach(t=>t.setAttribute("aria-pressed",String(+t.dataset.id===B)));
+ const W=Math.max(240,svg.clientWidth),X=i=>30+(i+.5)*(W-35)/4;
+ const r=Math.ceil(Math.max(2,...m.map(Math.abs),...l.map(Math.abs)));
+ const Y=q=>141-108*q/r,b=Math.min(31,(W-35)/10);
+ svg.setAttribute('viewBox','0 0 '+W+' 295');
+ let s='<rect x="'+(X(3)-(W-35)/8)+'" y="16" width="'+(W-35)/4+'" height="252" fill="#f1f4ef" rx="7"/>';
+ for(let i=-r;i<=r;i++){
+   s+='<path d="M26 '+Y(i)+'H'+(W-3)+'" stroke="'+(i?'#dce4df':'#587069')+'"/><text x="20" y="'+(Y(i)+4)+'" text-anchor="end">'+i+'</text>';}
+ for(let i=0;i<4;i++){
+  for(let [q,c,x] of [[m[i],"#006f63",X(i)-b-1],[l[i],"#aa3d20",X(i)+1]]){
+    s+='<rect x="'+x+'" y="'+Math.min(Y(0),Y(q))+'" width="'+b+'" height="'+Math.max(1,Math.abs(Y(q)-Y(0)))+'" rx="2" fill="'+c+'"/>';
+  }
+  s+='<text x="'+X(i)+'" y="285" text-anchor="middle">'+["Early","Middle","Late","Sum"][i]+'</text>';
+ }
+ svg.innerHTML=s;
+}
+document.querySelectorAll('[data-id]').forEach(t=>t.onclick=()=>{B=+t.dataset.id;render()});
+el('reset').onclick=()=>{B=0;el('slope').value=el('offset').value=0;render()};
+el('slope').oninput=el('offset').oninput=render;addEventListener('resize',render);render();
+</script></body></html>

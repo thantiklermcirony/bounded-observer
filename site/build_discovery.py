@@ -26,6 +26,7 @@ from urllib.parse import quote, unquote
 
 sys.dont_write_bytecode = True  # no __pycache__ in the folder that goes online
 import discovery as d
+import observation as obs
 from formulas import with_dollars
 
 BUILT_BY = {p+".html":"build_programme.py" for p in ("index","project","labs","papers","history","claims","proofs","perspective","observer","echo","records")}
@@ -33,6 +34,11 @@ BUILT_BY["evidence.html"]="build_evidence.py"
 # Read current limits before the original release. Keep model context concise.
 WHOLE = [
     ("Current orientation", "README.md"),
+    (obs.SPAN+" · Reading guide", obs.ROOT+"README.md"),
+    ("What can an observer rule out from inside?", obs.ROOT+"Inside-R111/README.md"),
+    ("A transverse pulse in a linearized model", obs.ROOT+"Inside-R111/Across/README.md"),
+    ("A wave that changes the geometry", obs.ROOT+"R112.md"),
+    ("The nonlinear experiment and its limits", obs.ROOT+"Inside-R112/README.md"),
     ("R78–R101 · Reading guide", "papers/return-2026-12-24/README.md"),
     ("Can one retained bit select the propagation law?", "papers/return-2026-12-24/R101/Cone/README.md"),
     ("A reader that pays for its own clock", "papers/return-2026-12-24/R101/Engine/README.md"),
@@ -294,7 +300,7 @@ def llms_full():
     out = [f"# {d.NAME}: the key documents in one file", "",
            "> This file holds the key documents of The Bounded Observer in full, one after the other, as plain Markdown. It is for "
            "language models, and for anyone who wants to search all of it at once. "
-           f"This edition includes research through R101 on 24 December 2026. The original scientific releases retain their own dates. Independent review remains open.", "",
+           f"This edition includes research through R{obs.LAST} on 24 December 2026. The original scientific releases retain their own dates. Independent review remains open.", "",
            f"Author: {d.AUTHOR}, ORCID {d.ORCID.rsplit('/', 1)[1]}, Independent Researcher, Melbourne, Australia. "
            f"Repository: {d.REPO}. Site: {d.BASE}. A short guide with links: {d.BASE}llms.txt. Text: CC BY 4.0.", "",
            d.MADE, "",

@@ -32,6 +32,7 @@ BOUNDARY = "papers/inside-2026-12-20/18-boundary"
 CURRENT = "papers/records-2026-12-22/collection"
 MEASURE = "papers/measure-2026-12-24"
 RETURNS = "papers/return-2026-12-24"
+OBSERVATION = "papers/observation-2026-12-24"
 # These two studies ask Lean for more than just the local theorems and lemmas.
 # Check the additional reports without turning them into new theorem entries.
 REPORTED_DEFS = {
@@ -93,6 +94,8 @@ LIBS = [
      "R41–R77. Local Lean statements on information, clocks, geometry and measuring a hidden interaction. Repeated source files retain their earlier entries. The index matches each new declaration to its saved compiler report. The studies distinguish formal implications, written arguments, calculations and proposed experiments."),
     ("return", "Can a record select a law of motion?", RETURNS, "",
      "From R78 onward. These Lean statements cover individual steps in the arguments about memory, information recovery, dynamics and measurement. The study guides give the assumptions and distinguish written results, numerical tests and physical proposals."),
+    ("observation", "Which laws can an observer distinguish?", OBSERVATION, "",
+     "From R102 onward. The formal results concern specific implications in studies of clocks, gravity and directional probes. Each declaration is matched to its saved axiom report. The field equations, numerical enclosures and physical interpretation require their own checks."),
 ]
 LIBRARIES = [dict(id=i,title=t,root=d,workflow=f".github/workflows/{w}.yml" if w else "",scope=s)
              for i,t,d,w,s in LIBS]
@@ -159,6 +162,15 @@ def files():
         for name in names:
             if name.endswith(".lean"):
                 path = (Path(root)/name).relative_to(ROOT).as_posix()
+                if path.startswith(OBSERVATION+"/") and "/Source/" in path:
+                    # Some standalone kits embed an earlier study for independent reproduction.
+                    # Count it once only after comparing both the Lean file and its report.
+                    prior = OBSERVATION+"/"+path.rsplit("/Source/",1)[1]
+                    need((ROOT/path).read_text("utf8") == (ROOT/prior).read_text("utf8"),
+                         "Reused source changed: "+path)
+                    need((ROOT/measure_log(path)).read_text("utf8") == (ROOT/measure_log(prior)).read_text("utf8"),
+                         "Reused compiler report changed: "+path)
+                    continue
                 # Two kits reuse the same Ladder.lean and one carries the original library.
                 # Allow only exact copies to share the existing index entry.
                 if path.startswith((RETURNS+"/R96/Origin/InsideKernel/", RETURNS+"/R100/Chance/InsideKernel/")):
@@ -270,7 +282,7 @@ def scan(path, lib):
     if ident in STANDALONE:
         need(imports==["Std"],f"{path} must import only Std.")
         need(not BANNED.search(text),f"{path} contains a disallowed proof command.")
-    if ident=="return":
+    if ident in {"return", "observation"}:
         need(not BANNED.search(text),f"{path} contains a disallowed proof command.")
         need(set(REPORTED_DEFS.get(path,())) <= definitions, "Missing reported definition: "+path)
         if path==ORIGIN:
@@ -367,7 +379,7 @@ def build():
         for path in paths:
             if path.startswith(lib["root"]+"/"):
                 f,rows,printed = scan(path,lib)
-                if ident in {"measure","return"}:
+                if ident in {"measure","return","observation"}:
                     check_measure(path,rows,printed)
                     study = Path(path).parent/"README.md"
                     if ident=="return" and not (ROOT/study).is_file():
@@ -504,12 +516,15 @@ def landing(d):
     private = sum(t["private"] for t in rows)
     covered = sum(bool(t["claims"]) for t in rows)
     measure = sum(t["library"]=="measure" for t in rows)
+    observations = [t for t in rows if t["library"]=="observation"]
+    last = max(int(t["module"].split(".")[0][8:]) for t in observations if t["module"].startswith("Inside-R"))
     recent = [t for t in rows if t["library"]=="return"]
     latest = max(return_order(t["module"].split(".")[0])[0] for t in recent)
     lines = ["# Lean proof directory","",
         f"**{len(d['files'])} source files · {len(rows)-private:,} public theorems and lemmas · {private} private helpers**","",
         "Find a precise statement, see which programme claims cite it, and identify its workflow or local checks. "
         "Every declaration link opens its first line. Read the premises in the source before using the result.","",
+        f"[R102–R{last} · Which laws can an observer distinguish?](../{OBSERVATION}/README.md) · [{len(observations):,} new statements](observation.md) · "
         f"[R78–R{latest} · Recovering a record]({return_guide()}) · [{len(recent):,} new statements](return.md) · "
         f"[R41–R77 · Measurement from inside](../{MEASURE}/README.md) · [{measure:,} new statements](measure.md) · "
         "[R37–R40 · Shared motion](../papers/motion-2026-12-23/README.md) · [89 statements](motion.md) · [R23–R36 · What must a reader give back?](../papers/renewal-2026-12-23/README.md) · [Proof directory](renewal.md) · "
@@ -563,6 +578,8 @@ def landing(d):
             job = f"[Reports and reproduction](../{MEASURE}/CHECKS.md)"
         if ident == "return":
             job = return_checks()
+        if ident == "observation":
+            job = f"[Reports and reproduction](../{OBSERVATION}/CHECKS.md)"
         if ident == "renewal":
             job = "[Local replay](../papers/renewal-2026-12-23/README.md#what-has-been-checked)"
         if ident == "internalclock":
@@ -639,6 +656,9 @@ def page(d,lib):
                     "The R numbers identify studies in reading order. R44 and R45 have no Lean files. "
                     "Module headings include the source folder to distinguish independent builds. "
                     "Each report records the axioms used when the study was compiled. Rebuilding this directory checks the reports against the source print lists without rerunning Lean.", ""])
+    if lib["id"]=="observation":
+        top.extend([f"[Reading order](../{OBSERVATION}/README.md) · [Reproduction](../{OBSERVATION}/CHECKS.md) · [Previous studies](return.md)", "",
+                    "Next-observation follows R110. Copies of earlier studies in a kit’s Source folder share the entries for the originals.", ""])
     if lib["id"]=="return":
         top.extend([f"[Reading order]({return_guide()}) · {return_checks()} · [Previous studies](measure.md)", "",
                     f"**{len(files)} new sources · {sum(f['theorems'] for f in files):,} new theorems and lemmas**", "",
@@ -686,7 +706,7 @@ def page(d,lib):
         path,module = f["path"],f["module"]
         top.append(f"| [{module}](#{anchor(module)}) | {esc(f['title'])} | {f['theorems']} |")
         links = f"[Open `{path}`](../{path}) · {f['lines']:,} lines"
-        if lib["id"] in {"measure","return"}:
+        if lib["id"] in {"measure","return","observation"}:
             chapter = Path(path).parent/"README.md"
             if not (ROOT/chapter).is_file():
                 chapter = Path(src)/module.split(".")[0]/"README.md"

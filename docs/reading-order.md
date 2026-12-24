@@ -1,5 +1,7 @@
 # How far can a bounded observer get?
 
+Start with [R111](observation/Inside-R111/README.md) for a question about scientific method. Two laws agree on every history the apparatus can prepare. [Turn the wave](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R111/index.html) to see what breaks the symmetry. Then [try R112](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R112/index.html) and read its [short guide](observation/R112.md), [full model](observation/Inside-R112/README.md) or [formal steps](../proofs/observation.md). To see how the apparatus developed, [follow R102–R112 in order](observation/README.md).
+
 Start with [R101](../papers/return-2026-12-24/R101/README.md) to see how a reader recovers a circuit from unlabeled measurements. [Try the reconstruction and clock](../site/records/R101/Explore/index.html), follow [R78–R101 in order](../papers/return-2026-12-24/README.md) or [reproduce the results](../papers/return-2026-12-24/CHECKS.md).
 
 See [R77](../papers/measure-2026-12-24/R77/README.md) for the earlier clock test or [R41–R77 in order](../papers/measure-2026-12-24/README.md) for the route through memory, expanding worlds, curvature and measurement. [Try a control that separates the two instruments](../site/records/R77/Demo/index.html) · [Check the assumptions](assumptions.md) · [Replay](../papers/measure-2026-12-24/CHECKS.md)

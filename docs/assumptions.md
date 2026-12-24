@@ -1,5 +1,14 @@
 # What follows from the law?
 
+**24 December 2026 · [R102–R112](observation/README.md).** What can a reader exclude by changing the experiment?
+
+| Question | Inputs and limits |
+|---|---|
+| [What is the clock measuring?](observation/Inside-R104/README.md) | A change of volume coordinate can reproduce the shape of a history. Its interpretation requires a choice of matter coupling and an actual ruler. |
+| [Why is a matter interaction invisible?](observation/Inside-R111/README.md) | When all three field differentials lie in the same two-dimensional span, their alternating product vanishes. The first variation of its square also vanishes. This exact degeneracy applies on those histories. |
+| [What breaks the degeneracy?](observation/Inside-R111/Across/README.md) | The transverse pulse is a linearized calculation on a prepared background. Its signal and timing bounds require the specified launch, geometry and calibration. |
+| [Does the signal survive gravitational response?](observation/Inside-R112/README.md) | The nonlinear wave train uses paired sine and cosine modes on a torus. The receiver contributes mean stress. The predicted ranges refer to two choices of coupling, one observation window and the stated error allowance. This supplies no empirical choice of matter law. |
+
 **24 December 2026 · [R78–R101](../papers/return-2026-12-24/README.md).** Four comparisons illustrate how the assumptions change with the question.
 
 | Question | Inputs and limits |

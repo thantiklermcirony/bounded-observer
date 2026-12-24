@@ -1,5 +1,9 @@
 # Maintaining the public edition
 
+For [the observation series](papers/observation-2026-12-24/README.md), verify the release with **python -B papers/observation-2026-12-24/verify.py --portable**. The [scope of each replay](papers/observation-2026-12-24/CHECKS.md) is distinct from the integrity checks. Preserve the complete ZIP and digest.
+
+Add completed study titles and summaries in **site/observation.py**. After rebuilding the proof index, **python site/build_observation.py** refreshes the marked introduction in README.md and renders the [GitHub reading copies](docs/observation/README.md) with safe math delimiters. The archived texts retain their original bytes. The formula checker scans the reading copies, and the portable verifier checks the source digests. To refresh a separate checked-out profile, add **--profile ../profile/README.md**. Check the study numbers, date, limits and front-page illustration when extending the series. The optional **--check** flag verifies the generated text without writing.
+
 For [R78–R101](papers/return-2026-12-24/README.md), run `python -B papers/return-2026-12-24/verify.py --portable` from the repository root. Use [CHECKS.md](papers/return-2026-12-24/CHECKS.md) for the scope of that check and separate replay instructions. Preserve the [R101 archive](papers/Bounded-Observer-R101.zip), the dated research paths and the [interactive entry](site/records/R101/Explore/index.html). Rebuild [the proof index](proofs/README.md) after the complete source tree is in place.
 
 The [R101 circuit analysis](papers/return-2026-12-24/R101/Map/README.md) has two levels of replay. From its directory, run `python -B check.py` on the packaged moments or `python -B check.py --source PATH` on the original archive or extracted data directory. Keep the Google Quantum AI attribution, CC BY 4.0 notice, transformation notes, member hashes and separate circuit answers together. Preserve the initial plan, revision and failed timing and reverse-correlation tests. The [R98 study](papers/return-2026-12-24/R98/Hardware/README.md) has different source data and credits.
@@ -35,6 +39,7 @@ node --test site/mapmaker.test.mjs
 python registry/validate_claims.py
 python docs/link_theorems.py
 python proofs/build_index.py
+python site/build_observation.py
 python site/build_evidence.py
 python site/build_programme.py
 python site/build_reading.py

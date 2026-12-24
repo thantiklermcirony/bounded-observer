@@ -117,6 +117,11 @@ def pages():
         # in the original build notes must stay literal. Check the live guides.
         if name.startswith(("papers/records-2026-12-20/", "experiments/2026-12-19-measurements/")) and "/source/" in name:
             continue
+        # R102 onward. Source Markdown matches the checksummed ZIP byte for byte.
+        # site/build_observation.py renders and checks the live docs/observation/
+        # copies. Check these copies and the two public wrapper guides as usual.
+        if name.startswith("papers/observation-2026-12-24/") and name.split("/",2)[2] not in {"README.md","CHECKS.md"}:
+            continue
         if not name.startswith(FROZEN) and not any(part.startswith(".") and part != ".github" or part in ("node_modules", ".lake") for part in path.parts[len(ROOT.parts):]):
             yield name, path
 

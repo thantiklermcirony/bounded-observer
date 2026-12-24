@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can a note replace a clock? · R102</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ee;color:#102e39;font:17px/1.5 system-ui,sans-serif}main{max-width:900px;padding:30px 5%;margin:auto}header,.line,footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}header,footer{font-size:14px;font-weight:600}header{border-bottom:1px solid #b0c1bf;padding-bottom:15px}h1{font:400 clamp(33px,5vw,52px)/1.1 Georgia,serif;letter-spacing:-.035em;margin:28px 0 18px}a{color:#006962;text-underline-offset:4px}article{background:white;border:1px solid #d8deda;border-radius:12px;padding:clamp(14px,4vw,30px);margin:25px 0}input{width:100%;margin:18px 0 8px;accent-color:#087268}label{font-weight:650}output{font-weight:700;font-variant-numeric:tabular-nums}.track{width:100%;height:20px;border-radius:4px;overflow:hidden;background:#eef0ed;margin:8px 0 17px}.bar{height:100%;background:#00766c}#notes{background:#bc522d}#moving{background:#344d77}.hint{font-size:14px;color:#445d66}button,select{color:inherit;border:1px solid #a3b6b5;background:transparent;border-radius:6px;padding:9px;font:600 15px system-ui;max-width:100%}button{cursor:pointer}button:hover{background:#ecf8f4}aside{border-left:4px solid #be5634;padding-left:16px;margin-top:20px}footer{border-top:1px solid #b0c1bf;padding-top:16px}.stats{margin-top:26px}h2{font:normal 27px Georgia,serif}</style></head>
+<body><main><header><span>THE BOUNDED OBSERVER &nbsp; / &nbsp; R102</span><a href="README.md">Read the argument ↗</a></header>
+<h1>Can a note replace a clock?</h1>
+<p>Someone hands you an eight-level quantum clock. Write down the time and throw away the clock. If I ask only for the time, your note can match the best possible answer. What happens if I might instead ask whether the clock started on its lowest level?</p>
+<article>
+<div class="line"><label for="err">Allowed error on each level</label><output id="e"></output></div>
+<input id="err" type="range" min="0" max="500" value="10" aria-label="Allowed error in tenths of a percent">
+<div class="line"><span class="hint">0% · perfect</span><button id="reset">Reset to 1%</button><span class="hint">50% · guess</span></div>
+<div class="stats"><div class="line"><strong>Intact clock</strong><output id="s"></output></div><div class="track"><div id="full" class="bar"></div></div>
+<div class="line"><strong>Best classical notes</strong><output id="c"></output></div><div class="track"><div id="notes" class="bar"></div></div>
+<div class="line"><label for="model">Moving clock</label><output id="m"></output></div><div class="track"><div id="moving" class="bar"></div></div></div>
+<div class="line"><select id="model"><option value="1">Positive energy · real ports</option><option value="2">Positive energy · quadrature</option><option value="0">R101 · common spin</option></select></div>
+<p class="hint">Timing score is the mean cosine of the error. The bars show the range from random guessing (0) to exact time (1). All values are theoretical.</p>
+<aside id="gap" aria-live="polite"></aside></article>
+<h2>Why the second question matters</h2>
+<p>A classical reader can decide how much effort to spend on recognizing the lowest level. The more reliably it must answer that question, the less accurately its notes can report the time. A reader that retained the full state can wait until it knows which reading you want.</p>
+<p>The blue clock has passed through a detector. Its timing score depends on how the moving state was prepared and which exit was recorded. Each idealized moving example can still recognize the energy labels exactly. The orange bound uses the error allowance you chose.</p>
+<footer><a href="Test.md">Proposed 9,800-trial test</a><a href="Motion.md">Detector assumptions</a><a href="results.txt">Calculation log</a></footer>
+</main><script>
+const el=id=>document.getElementById(id),sq=Math.sqrt,w=[884,3094,4760,4250,2380,833,168,15].map(x=>x/16384);
+const c=w.slice(1).map((x,i)=>sq(x*w[i])),s=c.reduce((a,b)=>a+b);
+function bar(key,txt,x){el(key).style.width=(100*x)+'%';el(txt).textContent=x.toFixed(6)}
+function render(){
+const eps=+el('err').value/1000, cap=s-c[0]*(1-2*sq(eps*(1-eps))),k=sq(65/3),t=Math.PI/(2*sq(77/3)),mode=+el('model').value;
+const p=w.map((_,j)=>{let m=j+2,E=Math.hypot(k,m);return mode===0?(k*Math.sin(t*E)/E)**2:mode===1?(1-m/E)/2:.5});
+const score=c.reduce((v,x,i)=>v+x*(sq(p[i]*p[i+1])+sq((1-p[i])*(1-p[i+1]))),0);
+el('e').textContent=(100*eps).toFixed(1)+'%';bar('full','s',s);bar('notes','c',cap);bar('moving','m',score);
+el('gap').textContent=score>cap+1e-10?'The moving clock exceeds the classical limit by '+(score-cap).toFixed(6)+' at this error allowance.':'At this allowance the timing score alone would fit within the classical limit.';
+}
+el('reset').onclick=()=>{el('err').value=10;render()};el('model').onchange=el('err').oninput=render;render();
+</script></body></html>

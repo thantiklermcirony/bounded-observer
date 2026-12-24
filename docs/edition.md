@@ -1,6 +1,12 @@
 # What changed through 24 December 2026
 
-[R78–R101](../papers/return-2026-12-24/README.md) add 24 studies on what a record preserves and what another observer can reconstruct. The [proof directory](../proofs/README.md) now covers 954 Lean files with 9,568 public theorems and lemmas, plus 19 private helpers. [1,131 public statements](../proofs/return.md) are additions in this edition. The counts include supporting lemmas. Local checks, the main Lean workflows and empirical replays have separate scopes.
+[R102–R112](observation/README.md) follow a clock from recovery of its quantum state to a detector whose energy enters the gravitational equations. [R111](observation/Inside-R111/README.md) identifies a matter interaction that every planar test in the specified family misses. [A transverse pulse](observation/Inside-R111/Across/README.md) exposes it in a linearized experiment. [R112](observation/R112.md) compares two couplings in a different nonlinear experiment, with a finite wave train and a [local receiver](observation/Inside-R112/Receiver/README.md). The outputs are model calculations. The [Lean directory](../proofs/observation.md) and [reproduction guide](../papers/observation-2026-12-24/CHECKS.md) distinguish formal implications from the field calculations and proposed measurements.
+
+[Open all demonstrations](https://thantiklermcirony.github.io/bounded-observer/records.html#observation) · [Read the R112 mathematics](observation/Inside-R112/README.md)
+
+## Previous editions
+
+[R78–R101](../papers/return-2026-12-24/README.md) add 24 studies on what a record preserves and what another observer can reconstruct. Through R101 the [proof directory](../proofs/README.md) covered 954 Lean files with 9,568 public theorems and lemmas, plus 19 private helpers. [1,131 public statements](../proofs/return.md) are additions in this edition. The counts include supporting lemmas. Local checks, the main Lean workflows and empirical replays have separate scopes.
 
 **Three ways to enter the new work**
 
