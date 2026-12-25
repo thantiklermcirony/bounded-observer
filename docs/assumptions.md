@@ -1,5 +1,14 @@
 # What follows from the law?
 
+**25 December 2026 · [R128–R140](signal/README.md).** What does a working instrument have to assume?
+
+| Question | Inputs and limits |
+|---|---|
+| [What fixes a hidden chain?](signal/R129.md) | An endpoint perturbation, a specified class of finite symmetric chains and exact energy shifts. |
+| [Can three observers test a flat map?](signal/R135.md) | The measured quantity is relative kinetic cost. A failure of a squared Euclidean distance model is specific to those comparisons. |
+| [Does the reaction list force motion?](signal/R137.md) | Seven labels and stipulated reaction rules constrain the balance equations. Additional conditions on current are needed to fix speeds. |
+| [Can a clock write an answer?](signal/R140.md) | Bosonic modes, two matched paths, degenerate counters and a fixed resonant Hamiltonian. The sign is readable for a time. A durable local record and a derivation from the nonlinear field remain open. |
+
 **25 December 2026 · [R117–R127](holding/README.md).** Which physical ingredients does the record need?
 
 | Question | Inputs and limits |

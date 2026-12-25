@@ -1,0 +1,191 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>A clock made of waves · R138</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ed;color:#162e34;font:17px/1.58 system-ui,sans-serif}header,main,footer{width:min(1100px,90%);margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding:1.5rem 0;border-bottom:1px solid #aab7b5}a{color:#116359;text-underline-offset:.2em}
+header b,.eyebrow{font:700 .76rem/1.5 system-ui;letter-spacing:.15em;text-transform:uppercase}nav a{margin-right:1em}nav{font-size:.92rem}
+h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.03;letter-spacing:-.045em;margin:.35em 0}
+h1{font-size:clamp(2.9rem,6.25vw,5.6rem)}h2{font-size:clamp(2.1rem,4vw,3.25rem)}.eyebrow{color:#a04b31}section{padding:clamp(2rem,5vw,4.8rem) 0;border-bottom:1px solid #aab7b5}
+.pair{display:grid;grid-template-columns:1fr 1.18fr;gap:clamp(1.5rem,5vw,5rem);align-items:center}.pair>*{min-width:0}p{max-width:65ch}small,.explain{font-size:.9rem}
+.lab{background:#102f36;color:#f3f2e9;padding:clamp(1rem,3.1vw,2rem);border-radius:18px;box-shadow:0 15px 30px #0a272414}
+label{font-weight:650;font-size:.93rem;display:block;margin-top:.7rem}select,input{display:block;width:100%;margin:.4rem 0 1rem;accent-color:#72dcc5}
+select{border:1px solid #8ba3a7;background:#1b4048;color:#fff;padding:.6rem;font:inherit;border-radius:6px}
+svg{width:100%;display:block;margin:.6rem 0 1.35rem}.lab text{font:16px system-ui;fill:#e8f1ed}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:.5em}
+.metrics div{border-top:1px solid #70898b;padding-top:.8rem;font-size:.86rem}
+.metrics b{font:500 clamp(1.23rem,3vw,2.06rem) ui-monospace,monospace;display:block;color:#ffbb93;letter-spacing:-.03em}.metrics div+div b{color:#92ead8}
+#gap{font:500 2.75rem Georgia,serif;color:#92ead8;display:block}
+output{float:right;color:#92ead8;font-variant-numeric:tabular-nums}button{cursor:pointer;padding:.56rem .8rem;border:1px solid #95aba8;background:transparent;font:inherit;font-size:.9rem;color:white;border-radius:6px}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:2em}.cols h3{font-size:1.1rem;line-height:1.3}.cols p{font-size:.96rem}
+footer{padding:2rem 0 4rem;font-size:.87rem}footer a{margin-right:.9em}
+@media(max-width:800px){.pair,.cols{grid-template-columns:1fr}.cols{gap:.6rem}select{font-size:.95rem}nav a{display:inline-block}h1 br{display:none}}
+
+.lab h3{margin:.1rem 0;font-size:1.1rem;font-weight:570}.lab .eyebrow{color:#a1e3d4;font-size:.76rem}
+.chip{display:inline-block;color:#f4f1e6;font-weight:600;background:#215252;padding:.27em .72em;border-radius:6px;font-size:.85rem;margin:.2em 0}
+.lab span#verdict,.lab span#fallverdict{display:block;padding-top:1rem;font-size:.97rem;font-weight:600}
+button:hover,button[aria-pressed=true]{background:#255563;color:white}
+button{margin:.16rem 0}.readout{margin:1rem 0;padding:1rem 0;border-block:1px solid #719196}
+.readout b{font:500 clamp(1.6rem,3vw,2.4rem) ui-monospace,monospace;display:block;color:#99e8d7}
+strong{font-weight:670}svg{margin:1rem 0}.lab label{margin:.8rem 0 0}
+#real{background:#ffcf99;border:none;color:#243745}
+.sec{display:flex;flex-wrap:wrap;gap:.5rem}
+#states text{font:500 17px system-ui}.lab input{cursor:pointer}
+#offsetViz text{font:500 17px system-ui}
+@media(max-width:400px){.metrics div{font-size:.77rem}header{gap:.45rem}#states text,#offsetViz text{font-size:20px}}
+
+h1{font-size:clamp(2.55rem,5.3vw,4.8rem)}.pair{align-items:center;grid-template-columns:.96fr 1.04fr;gap:clamp(1.8rem,5.4vw,6rem)}
+.panel{border-radius:18px;border:1px solid #b2bfba;padding:clamp(.9rem,2.4vw,1.65rem);background:#fffcf5}
+.digits{font-family:ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.panel p,.lab p{font-size:.94rem}.lab p{color:#ecf5f2}.lab h3{font-size:1.2rem;margin:.6rem 0}
+#eq{display:grid;gap:.4rem;margin-top:.9rem}#eq div{display:flex;justify-content:space-between;gap:.4em;font-size:clamp(.88rem,1.5vw,1.1rem);border-bottom:1px solid #40646c;padding:.46em .05em}
+#eq span:nth-child(2){color:#9de8d6}#eq .fail span:nth-child(2){color:#ffb58a}
+.panel button{color:#1a413f;border-color:#768d84}.panel button[aria-pressed=true],.panel button:hover{color:white;background:#154948}
+button{font-weight:560;min-height:41px}.panel svg text{fill:#17484b;font:500 17px system-ui}
+.panel .metrics div{border-color:#9faba6}.panel .metrics b{color:#184d4b}.panel .metrics div+div b{color:#a14628}
+#measures{margin-top:1.5rem}.ticks{display:flex;gap:.4em;flex-wrap:wrap;margin:1em 0}
+#bill{color:#9b462d;font-size:1.2rem;font-weight:640}
+.line{height:1.5rem;background:#234e55;border-radius:4px;margin:.3rem 0 1.05rem}
+.line span{display:block;background:#9de8d6;height:100%;border-radius:4px}#altbar{background:#f4af7b}
+label span{float:right;color:#9de8d6}
+.lead{font-size:1.1rem}#bits{font-size:1.65rem}.lab .metrics{margin-top:1.15rem}
+@media(max-width:800px){.pair{grid-template-columns:1fr}}@media(max-width:480px){.panel svg text{font-size:20px}.lab,.panel{padding:.95rem}header{gap:.6rem}button{font-size:.84rem}.lead{font-size:1rem}#eq div{font-size:.84rem}}
+
+.lab svg text{font:16px system-ui}.panel label span{color:#10554e}.panel input{accent-color:#11645b}
+.panel button{margin:.16em .1em .16em 0}.lab button{margin-right:.25em}
+#ruling{min-height:4.6em}.line{position:relative;height:12px;margin:.4em 0 .8em}
+.pair{gap:clamp(1.2rem,4vw,4rem)}.metric{font:550 1.6rem ui-monospace,monospace;color:#175b55}.top{font-size:.92rem}
+.panel h3{font:400 1.85rem/1.15 Georgia;margin:.2em 0}
+#signal{max-width:10em}h1{max-width:13ch}header nav{display:flex;gap:.7rem;flex-wrap:wrap}
+@media(max-width:490px){.metrics b{font-size:1.2rem}.lab svg text{font-size:20px}header nav{font-size:.85rem;gap:.1rem}}
+</style><meta name="description" content="Nine balances fix a common wave speed in a three-field model. The model supports a moving clock whose response to a probe can grow long after the first reading.">
+<!-- discovery:start -->
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R138/">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R138/">
+<meta property="og:title" content="A clock made of waves · R138">
+<meta property="og:description" content="Nine balances fix a common wave speed in a three-field model. The model supports a moving clock whose response to a probe can grow long after the first reading.">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="A clock made of waves · R138">
+<meta name="twitter:description" content="Nine balances fix a common wave speed in a three-field model. The model supports a moving clock whose response to a probe can grow long after the first reading.">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta name="twitter:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R138/",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R138/",
+ "name": "A clock made of waves · R138",
+ "description": "Nine balances fix a common wave speed in a three-field model. The model supports a moving clock whose response to a probe can grow long after the first reading.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ },
+ "dateModified": "2026-12-24"
+}
+</script>
+<!-- discovery:end -->
+</head><body><div style="font:500 14px/1.5 system-ui;padding:9px 4%;background:#123f38;color:white"><a style="color:white;text-decoration:underline" href="../../records.html#R138">← R138 · All studies</a> &nbsp; / &nbsp; <a style="color:white;text-decoration:underline" href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/signal-2026-12-25/Inside-R138/index.html">Source</a></div>
+<header><b>Bounded Observer &nbsp; / &nbsp; R138</b><nav><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/signal/Inside-R138/README.md">Paper</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/signal/Inside-R138/Checks.md">Reproduce</a><a href="Choice/index.html">IDA · Two choices</a></nav></header>
+<main>
+<section class="pair"><div><div class="eyebrow">01 &nbsp; / &nbsp; A classical model</div><h1>A clock made of waves</h1>
+<p class="lead">Can the same law carry a signal, move a clock and let another wave read it?</p>
+<p>In one model, yes. Two overlapping patterns of weak waves determine a shared speed for all three fields. They leave room for very different answers to a harder question.</p>
+<p><strong>What happens to the clock after you read it?</strong></p>
+<a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/signal/Inside-R138/Resonance/README.md">See the assumptions and proof</a></div>
+<div class="lab"><div class="eyebrow">Exact clock &nbsp; / &nbsp; No probe</div>
+<svg id="wavePlot" viewBox="0 0 460 208" role="img" aria-label="Trace at the centre of a resting and moving clock over two lab periods"></svg>
+<div class="top">Two periods on a resting clock</div>
+<label for="speed">Speed as a fraction of the signal speed <output id="frac" for="speed"></output></label>
+<input type="range" id="speed" min="0" max="95" step="1" value="60">
+<div class="metrics" aria-live="polite"><div>Moving clock rate<b id="rate"></b></div><div>Energy at rest / moving<b id="energy"></b></div></div>
+<p>The traces show each oscillator at its own centre, starting together. A moving solution is part of the same field equation.</p></div></section>
+<section class="pair"><div><div class="eyebrow">02 &nbsp; / &nbsp; An extra output</div><h2>An extra resonance</h2>
+<p>Two waves can excite another at their combined frequency. The first two high-frequency tests allow a hidden fourth field to take turns matching the answers.</p>
+<p>Try a third pair. Both inputs are already available. If their sum hits a free oscillation, the weak response builds with time. If it misses, the response stays bounded.</p>
+<p><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/signal/Inside-R138/Spectrum/README.md">See all eleven outputs and the test</a></p></div>
+<div class="panel"><h3>Which frequencies match?</h3>
+<p>Choose two inputs. The graph shows frequency vertically and wave number horizontally. The circle marks their sum.</p>
+<div id="pairs"><button id="pair0">First pair</button><button id="pair1">Second pair</button><button id="pair2">Extra pair</button></div>
+<svg id="spectrum" viewBox="0 0 430 215" role="img" aria-label="Free frequencies versus signed wave number for the chosen pair and two alternatives"></svg>
+<div class="metrics"><div>Sum frequency<b id="omega"></b></div><div>Nearest rival miss<b id="miss"></b></div></div>
+<p id="ruling" aria-live="polite"></p></div></section>
+<section class="pair"><div><div class="eyebrow">03 &nbsp; / &nbsp; Simulated pulse</div><h2>After the reading</h2>
+<p>Both models have the same untouched clock, the same weak resonances and the same wave speeds. In each, send in one small pulse. At first both send back a signal.</p>
+<p>The bars compare the clock to an untouched copy at the same time. Each bar shows the largest difference in the field across the grid. The scale is logarithmic.</p>
+<p>At cycle 16, the original clock has changed substantially. The effect later shrinks. A short observation could have missed most of it.</p>
+<a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/signal/Inside-R138/Time/README.md">Read the delayed failure and early test</a></div>
+<div class="lab">
+<div class="eyebrow">Simulated difference &nbsp; / &nbsp; 32 cells per unit</div>
+<svg id="late" viewBox="0 0 460 240" role="img" aria-label="Paired field differences on a logarithmic scale for the two models across five sampled cycles"></svg>
+<label for="sample">Cycles since launch <output id="period" for="sample"></output></label><input type="range" id="sample" min="1" max="5" step="1" value="4">
+<div class="metrics" aria-live="polite"><div>Original potential<b id="orig"></b></div><div>Added coupling<b id="changed"></b></div></div>
+<p>Five sampled times. One pulse of height 0.005. The second coupling was chosen after exploratory runs. Its long-term stability remains open.</p>
+</div></section>
+<section><div class="eyebrow">04 &nbsp; / &nbsp; What is still open?</div><h2>Three independent checks</h2><div class="cols">
+<div><h3><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/signal/Inside-R138/Model/README.md">A quantum clock</a></h3><p>A local quantum model passes the first slow-motion check. The next term fails. The successful continuum clock above is classical.</p></div>
+<div><h3><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/signal/Inside-R138/Moment/README.md">Where the energy is</a></h3><p>Two energy distributions with the same total and centre can respond differently to a curved external field.</p></div>
+<div><h3><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/signal/Inside-R138/Evidence/README.md">A real beam</a></h3><p>Muon lifetimes and motion test one consequence of the familiar law. They give no direct evidence of the three-field construction.</p></div></div></section></main>
+<footer>Daniel John Murray · Ongoing research · December 2026 &nbsp; <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/signal/Inside-R138/Motion/README.md">Six background tests</a> <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/signal/Inside-R138/Clock/README.md">How it ticks</a> <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/signal/Inside-R138/Evidence/Middle.md">Intermediate speeds</a></footer><script>
+const el=k=>document.getElementById(k), put=(k,t)=>el(k).textContent=t;
+const mint='#96e7d1',orange='#f4af7b',green='#105b56',rust='#a34624';
+const line=(x,y,u,v,c,w=1)=>'<path d="M'+x+' '+y+'L'+u+' '+v+'" stroke="'+c+'" stroke-width="'+w+'"/>';
+const text=(x,y,s)=>'<text x="'+x+'" y="'+y+'">'+s+'</text>';
+const draw=(fn,color,n=260)=>'<polyline fill="none" stroke="'+color+'" stroke-width="3" points="'+Array.from({length:n+1},(_,i)=>fn(i/n).join(',')).join(' ')+'"/>';
+function tick(){
+ const b=+el('speed').value/100, f=Math.sqrt(1-b*b);
+ put('frac',b.toFixed(2));put('energy','32 / '+(32/f).toFixed(1));put('rate',f.toFixed(3));
+ const trace=(r,c)=>draw(t=>[9+t*441,126-80*Math.atan(Math.sin(4*Math.PI*r*t))],c);
+ el('wavePlot').innerHTML=line(8,126,451,126,'#668184')+line(9,19,40,19,orange,4)+text(50,25,'Rest')+line(178,19,209,19,mint,4)+text(219,25,'Moving')+trace(1,orange)+trace(f,mint);
+}
+function pair(i){
+ const k=[1,3.5,7.75][i], om=[3,4.5,8.25][i];
+ const a=x=>Math.sqrt(7+2*x*x), b=x=>Math.sqrt(15/8+1.5*x*x), m=x=>Math.sqrt(8+x*x);
+ const miss=Math.min(Math.abs(a(k)-om),Math.abs(b(k)-om));
+ for(let j=0;j<3;j++) el('pair'+j).setAttribute('aria-pressed',String(j===i));
+ put('omega',om); put('miss',miss.toFixed(3));
+ put('ruling',i===2?'Both alternatives miss at wave number 7.75. A free mode at this sum distinguishes the three-field model from this particular rival.':'At wave number '+k+' one of the rival branches also matches. These data alone leave both models possible.');
+ let v=line(16,174,414,174,'#b5c1ba')+line(16,13,16,174,'#b5c1ba')+line(16+49*k,12,16+49*k,174,'#9a8e75');
+ for(const [fn,c] of [[a,rust],[b,rust],[m,green]]) v+=draw(t=>[16+392*t,174-13*fn(t*8)],c);
+ v+='<circle cx="'+(16+49*k)+'" cy="'+(174-13*om)+'" r="6" fill="#fff" stroke="'+green+'" stroke-width="4"/>';
+ el('spectrum').innerHTML=v+line(19,199,47,199,green,4)+text(55,205,'Three fields')+line(202,199,230,199,rust,4)+text(238,205,'Two rival branches');
+}
+const changes=[[.0003876,.0102549,.1907427,2.1570133,.3756077],[.0000112,.0000298,.0000471,.0000643,.0000803]];
+function late(){
+ const i=+el('sample').value-1;
+ put('period',4*(i+1));put('orig',changes[0][i].toFixed(7));put('changed',changes[1][i].toFixed(7));
+ let v='';
+ for(let j=0;j<=6;j+=2) v+=line(84,196-27*j,454,196-27*j,'#668184')+text(2,201-27*j,['0.00001','','0.001','','0.1','','10'][j]);
+ for(let j=0;j<5;j++){
+   const x=119+73*j;
+   if(i===j)v+='<rect x="'+(x-33)+'" y="13" width="65" height="220" rx="6" fill="#ffffff16"/>';
+   v+=text(x-(j>1?10:5),222,4*(j+1));
+   for(let k=0;k<2;k++){
+    const a=x+(k?11:-11),h=27*(5+Math.log10(changes[k][j]));
+    v+=line(a,196,a,196-h,k?mint:orange,17);
+   }
+ }
+ el('late').innerHTML=v;
+}
+el('speed').oninput=tick; el('sample').oninput=late;
+for(let j=0;j<3;j++) el('pair'+j).onclick=()=>pair(j);
+tick();pair(2);late();
+</script></body></html>

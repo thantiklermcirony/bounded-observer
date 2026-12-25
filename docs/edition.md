@@ -1,5 +1,11 @@
 # What changed through 25 December 2026
 
+## When can two counters read a sign?
+
+[R128–R140](signal/README.md) move from identifying a chain with a calibrated load to relative motion, a clock built from waves and the energy budget of a measurement. The final example has an instant of perfect joint readout. The energy can flow back into the source and erase the answer. The calibrated paths and quantum dynamics are explicit assumptions.
+
+[Thirteen studies](https://thantiklermcirony.github.io/bounded-observer/records.html#signal) · [655 additional statements](../proofs/signal.md) · [Originals and checks](../papers/signal-2026-12-25/CHECKS.md) · [Source note](../papers/signal-2026-12-25/EDITORIAL.md). The proof index counts the three earlier IDA files once.
+
 ## When does a measurement become a record?
 
 [R117–R127](holding/README.md) follow the state left by an instrument, the arrival of a message and the memory that survives a return. [R127](holding/R127.md) separates a randomly timed inspection from a guarantee that the first answer survives every subsequent visit through a chosen horizon. The models specify the quantum dynamics, available controls and, where used, gravitational equations.

@@ -1,0 +1,219 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>The cost of a reading · R139</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ed;color:#162e34;font:17px/1.58 system-ui,sans-serif}header,main,footer{width:min(1100px,90%);margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding:1.5rem 0;border-bottom:1px solid #aab7b5}a{color:#116359;text-underline-offset:.2em}
+header b,.eyebrow{font:700 .76rem/1.5 system-ui;letter-spacing:.15em;text-transform:uppercase}nav a{margin-right:1em}nav{font-size:.92rem}
+h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.03;letter-spacing:-.045em;margin:.35em 0}
+h1{font-size:clamp(2.9rem,6.25vw,5.6rem)}h2{font-size:clamp(2.1rem,4vw,3.25rem)}.eyebrow{color:#a04b31}section{padding:clamp(2rem,5vw,4.8rem) 0;border-bottom:1px solid #aab7b5}
+.pair{display:grid;grid-template-columns:1fr 1.18fr;gap:clamp(1.5rem,5vw,5rem);align-items:center}.pair>*{min-width:0}p{max-width:65ch}small,.explain{font-size:.9rem}
+.lab{background:#102f36;color:#f3f2e9;padding:clamp(1rem,3.1vw,2rem);border-radius:18px;box-shadow:0 15px 30px #0a272414}
+label{font-weight:650;font-size:.93rem;display:block;margin-top:.7rem}select,input{display:block;width:100%;margin:.4rem 0 1rem;accent-color:#72dcc5}
+select{border:1px solid #8ba3a7;background:#1b4048;color:#fff;padding:.6rem;font:inherit;border-radius:6px}
+svg{width:100%;display:block;margin:.6rem 0 1.35rem}.lab text{font:16px system-ui;fill:#e8f1ed}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:.5em}
+.metrics div{border-top:1px solid #70898b;padding-top:.8rem;font-size:.86rem}
+.metrics b{font:500 clamp(1.23rem,3vw,2.06rem) ui-monospace,monospace;display:block;color:#ffbb93;letter-spacing:-.03em}.metrics div+div b{color:#92ead8}
+#gap{font:500 2.75rem Georgia,serif;color:#92ead8;display:block}
+output{float:right;color:#92ead8;font-variant-numeric:tabular-nums}button{cursor:pointer;padding:.56rem .8rem;border:1px solid #95aba8;background:transparent;font:inherit;font-size:.9rem;color:white;border-radius:6px}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:2em}.cols h3{font-size:1.1rem;line-height:1.3}.cols p{font-size:.96rem}
+footer{padding:2rem 0 4rem;font-size:.87rem}footer a{margin-right:.9em}
+@media(max-width:800px){.pair,.cols{grid-template-columns:1fr}.cols{gap:.6rem}select{font-size:.95rem}nav a{display:inline-block}h1 br{display:none}}
+
+.lab h3{margin:.1rem 0;font-size:1.1rem;font-weight:570}.lab .eyebrow{color:#a1e3d4;font-size:.76rem}
+.chip{display:inline-block;color:#f4f1e6;font-weight:600;background:#215252;padding:.27em .72em;border-radius:6px;font-size:.85rem;margin:.2em 0}
+.lab span#verdict,.lab span#fallverdict{display:block;padding-top:1rem;font-size:.97rem;font-weight:600}
+button:hover,button[aria-pressed=true]{background:#255563;color:white}
+button{margin:.16rem 0}.readout{margin:1rem 0;padding:1rem 0;border-block:1px solid #719196}
+.readout b{font:500 clamp(1.6rem,3vw,2.4rem) ui-monospace,monospace;display:block;color:#99e8d7}
+strong{font-weight:670}svg{margin:1rem 0}.lab label{margin:.8rem 0 0}
+#real{background:#ffcf99;border:none;color:#243745}
+.sec{display:flex;flex-wrap:wrap;gap:.5rem}
+#states text{font:500 17px system-ui}.lab input{cursor:pointer}
+#offsetViz text{font:500 17px system-ui}
+@media(max-width:400px){.metrics div{font-size:.77rem}header{gap:.45rem}#states text,#offsetViz text{font-size:20px}}
+
+h1{font-size:clamp(2.55rem,5.3vw,4.8rem)}.pair{align-items:center;grid-template-columns:.96fr 1.04fr;gap:clamp(1.8rem,5.4vw,6rem)}
+.panel{border-radius:18px;border:1px solid #b2bfba;padding:clamp(.9rem,2.4vw,1.65rem);background:#fffcf5}
+.digits{font-family:ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.panel p,.lab p{font-size:.94rem}.lab p{color:#ecf5f2}.lab h3{font-size:1.2rem;margin:.6rem 0}
+#eq{display:grid;gap:.4rem;margin-top:.9rem}#eq div{display:flex;justify-content:space-between;gap:.4em;font-size:clamp(.88rem,1.5vw,1.1rem);border-bottom:1px solid #40646c;padding:.46em .05em}
+#eq span:nth-child(2){color:#9de8d6}#eq .fail span:nth-child(2){color:#ffb58a}
+.panel button{color:#1a413f;border-color:#768d84}.panel button[aria-pressed=true],.panel button:hover{color:white;background:#154948}
+button{font-weight:560;min-height:41px}.panel svg text{fill:#17484b;font:500 17px system-ui}
+.panel .metrics div{border-color:#9faba6}.panel .metrics b{color:#184d4b}.panel .metrics div+div b{color:#a14628}
+#measures{margin-top:1.5rem}.ticks{display:flex;gap:.4em;flex-wrap:wrap;margin:1em 0}
+#bill{color:#9b462d;font-size:1.2rem;font-weight:640}
+.line{height:1.5rem;background:#234e55;border-radius:4px;margin:.3rem 0 1.05rem}
+.line span{display:block;background:#9de8d6;height:100%;border-radius:4px}#altbar{background:#f4af7b}
+label span{float:right;color:#9de8d6}
+.lead{font-size:1.1rem}#bits{font-size:1.65rem}.lab .metrics{margin-top:1.15rem}
+@media(max-width:800px){.pair{grid-template-columns:1fr}}@media(max-width:480px){.panel svg text{font-size:20px}.lab,.panel{padding:.95rem}header{gap:.6rem}button{font-size:.84rem}.lead{font-size:1rem}#eq div{font-size:.84rem}}
+
+.lab svg text{font:16px system-ui}.panel label span{color:#10554e}.panel input{accent-color:#11645b}
+.panel button{margin:.16em .1em .16em 0}.lab button{margin-right:.25em}
+#ruling{min-height:4.6em}.line{position:relative;height:12px;margin:.4em 0 .8em}
+.pair{gap:clamp(1.2rem,4vw,4rem)}.metric{font:550 1.6rem ui-monospace,monospace;color:#175b55}.top{font-size:.92rem}
+.panel h3{font:400 1.85rem/1.15 Georgia;margin:.2em 0}
+#signal{max-width:10em}h1{max-width:13ch}header nav{display:flex;gap:.7rem;flex-wrap:wrap}
+@media(max-width:490px){.metrics b{font-size:1.2rem}.lab svg text{font-size:20px}header nav{font-size:.85rem;gap:.1rem}}
+
+h1{max-width:none;font-size:clamp(2.8rem,5.6vw,4.8rem)}
+.rail{display:flex;flex-wrap:wrap;gap:.2rem;margin:.8rem 0 1.3rem}.rail button{font-variant-numeric:tabular-nums}
+.panel .flag{color:#8a452d;font-weight:630;letter-spacing:.01em}.panel label{margin-top:1rem}
+.lab .fade{color:#d2e5e0;font-size:.87rem}.panel .digits{font-size:.98rem}
+.lab h3,.panel h3{font:normal 1.85rem/1.08 Georgia,serif;letter-spacing:-.02em}
+small{display:block;margin-top:.9rem}.lab .digits{color:#a5e7de;font-weight:600}
+#balance{height:18px;background:#2c5962;display:flex;gap:2px;border-radius:3px;overflow:hidden;margin-top:1rem}
+#balance span{display:block;background:#95e5cd}
+#balance i{display:block;background:#f5b58b}
+@media(max-width:500px){.rail button{font-size:.77rem;padding:.4rem .6rem}.lab svg text{font-size:19px}}
+</style><meta name="description" content="The stronger the phase-conjugating response, the more quanta a receiver must expect even without a probe. A weak model clock can run short of energy.">
+<!-- discovery:start -->
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R139/">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R139/">
+<meta property="og:title" content="The cost of a reading · R139">
+<meta property="og:description" content="The stronger the phase-conjugating response, the more quanta a receiver must expect even without a probe. A weak model clock can run short of energy.">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The cost of a reading · R139">
+<meta name="twitter:description" content="The stronger the phase-conjugating response, the more quanta a receiver must expect even without a probe. A weak model clock can run short of energy.">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta name="twitter:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R139/",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R139/",
+ "name": "The cost of a reading · R139",
+ "description": "The stronger the phase-conjugating response, the more quanta a receiver must expect even without a probe. A weak model clock can run short of energy.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ },
+ "dateModified": "2026-12-24"
+}
+</script>
+<!-- discovery:end -->
+</head><body><div style="font:500 14px/1.5 system-ui;padding:9px 4%;background:#123f38;color:white"><a style="color:white;text-decoration:underline" href="../../records.html#R139">← R139 · All studies</a> &nbsp; / &nbsp; <a style="color:white;text-decoration:underline" href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/signal-2026-12-25/Inside-R139/index.html">Source</a></div>
+<header><b>Bounded Observer &nbsp; / &nbsp; R139</b><nav><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/signal/Inside-R139/README.md">Read the paper</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/signal/Inside-R139/Checks.md">Reproduce</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/signal/Inside-R139/Evidence/README.md">Experiment</a></nav></header>
+<main>
+<section class="pair">
+<div><div class="eyebrow">01 &nbsp; / &nbsp; Follow the clock</div>
+<h1>The cost of<br> a reading</h1>
+<p class="lead">At cycle 24 a disturbance in our model looked almost gone. The longer run changed the answer.</p>
+<p>Measure only every other cycle and the reading approaches zero. Then a slower growing disturbance takes over. The short dip can hide that growth.</p>
+<p>Move the marker or show every sample. The graph is a simulation of the clock’s sensitivity to a small pulse. It measures the change per unit input at the centre.</p>
+<a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/signal/Inside-R139/Floquet/README.md">How we checked the growing mode</a></div>
+<div class="lab"><div class="eyebrow">Original clock &nbsp; / &nbsp; Added coupling 2</div>
+<div class="rail"><button id="even">Even cycles</button><button id="all">Every cycle</button></div>
+<svg viewBox="0 0 460 225" role="img" aria-label="Simulated signed response through cycle 180" id="late"></svg>
+<label for="cycle">Observe at cycle <output id="n" for="cycle"></output></label>
+<input type="range" id="cycle" min="2" max="180" step="2" value="24">
+<div class="metrics" aria-live="polite"><div>Centre response<b id="value"></b></div><div>At cycle 180<b>−0.293395</b></div></div>
+<p class="fade">Signed field response above or below zero. The slow mode grows about 2.97% per cycle in a separate numerical calculation.</p></div>
+</section>
+<section class="pair">
+<div><div class="eyebrow">02 &nbsp; / &nbsp; A second measurement</div><h2>Five clocks.<br>One spectrum.</h2>
+<p>All five theories agree on the weak waves and the leading interactions that make them resonate. They also give the same tick rate at a given clock width.</p>
+<p>They disagree about how much energy is inside that width. Measure the resting energy divided by the inverse width. With the conversion strength fixed here, the threshold is <strong>16</strong>.</p>
+<p>Below it the limiting wave response is bounded. At 16, specially prepared packets can grow in proportion to the observation time. Above it there is an exponentially growing packet.</p>
+<a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/signal/Inside-R139/Rule/README.md">Which assumptions give this threshold?</a></div>
+<div class="panel"><h3>Change the binding</h3><p>Choose a resting energy per inverse width. Only the higher terms of the potential change. Bar lengths show the response in the field calculation. Green ticks mark the predicted limit.</p>
+<div id="values" class="rail"></div>
+<svg viewBox="0 0 435 174" role="img" id="chart" aria-label="Simulated and predicted response amplitudes at slow time 12"></svg>
+<div aria-live="polite"><div id="status" class="flag"></div><div class="metrics"><div>Field calculation<b id="calc"></b></div><div>Weak limit<b id="limit"></b></div></div>
+<p>Response to a normalized packet at slow time 12. The finite calculation uses inverse width 1/32. The precise threshold applies in the weak limit.</p></div></div>
+</section>
+<section class="pair"><div><div class="eyebrow">03 &nbsp; / &nbsp; A different receiver</div><h2>Get the energy back. Keep the answer.</h2>
+<p>Give a finite receiver access to both paths. It can reunite them, restore its excitation and store a sign in a fresh file.</p>
+<p>What does the object lose? If the two possibilities start in a quantum superposition, stronger records make it harder for those possibilities to interfere. The receiver has a limited reading window before the evolution reverses.</p>
+<p>This is a separately constructed quantum model. It requires prepared memory, a moving control and a calibrated interaction. How to build it out of the wave theory remains open.</p>
+<a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/signal/Inside-R139/Clock/README.md">See the autonomous recorder</a></div>
+<div class="lab"><div class="eyebrow">Ideal quantum model &nbsp; / &nbsp; Completed file</div>
+<h3>Choose how strongly to read</h3>
+<label for="pc">Single-file accuracy <output id="acc" for="pc"></output></label>
+<input type="range" id="pc" min="50" max="100" step="1" value="75">
+<label for="count">Repeated files <output id="k" for="count"></output></label>
+<input type="range" id="count" min="1" max="10" step="1" value="2">
+<div id="balance" aria-hidden="true"><span id="rest"></span><i id="lost"></i></div>
+<div class="metrics" aria-live="polite"><div>Coherence lost<b id="spent"></b></div><div>Coherence left<b id="retained"></b></div></div>
+<p class="fade">Green shows what remains. The sign being read is unchanged. The phase between possible signs can disappear. Each pass uses a blank file.</p>
+</div></section>
+<section><div class="eyebrow">04 &nbsp; / &nbsp; What can we test?</div><h2>Three checks on the interpretation</h2><div class="cols">
+<div><h3><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/signal/Inside-R139/Readout/README.md">Count the empty runs</a></h3><p>If a receiver turns a wave into its phase conjugate, test how much appears without an incident probe. The response sets a lower bound.</p></div>
+<div><h3><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/signal/Inside-R139/Reference/README.md">Include the reference</a></h3><p>Access to the source can make a sign readable. The same two paths can look identical when the receiver lacks the reference.</p></div>
+<div><h3><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/signal/Inside-R139/Evidence/README.md">Compare real qubits</a></h3><p>A calibration on one pulse shape predicts loss of coherence on another to 2.1 percentage points RMS. Eleven of twelve residuals point the same way.</p></div></div></section>
+</main><footer>Daniel John Murray · Ongoing research · December 2026 &nbsp; <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/signal/Inside-R139/Gain/README.md">Threshold proof</a> <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/signal/Inside-R139/Packets/README.md">Field approximation</a> <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/signal-2026-12-25/Inside-R139/Floquet/curve.txt">All 180 samples</a></footer>
+<script>
+const series=[-0.093254, 0.128336, -0.104665, 0.097526, -0.087454, 0.078305, -0.071864, 0.063191, -0.058973, 0.050973, -0.04845, 0.041033, -0.039894, 0.032925, -0.032954, 0.0263, -0.027335, 0.020875, -0.022796, 0.016424, -0.019138, 0.012763, -0.016201, 0.009742, -0.013853, 0.00724, -0.011987, 0.005157, -0.010516, 0.003412, -0.00937, 0.00194, -0.00849, 0.000687, -0.007831, -0.000391, -0.007354, -0.00133, -0.00703, -0.00216, -0.006833, -0.002904, -0.006743, -0.003583, -0.006746, -0.004213, -0.006828, -0.004808, -0.006979, -0.005379, -0.007191, -0.005935, -0.007458, -0.006486, -0.007776, -0.007037, -0.008142, -0.007595, -0.008551, -0.008166, -0.009004, -0.008753, -0.009499, -0.009361, -0.010036, -0.009994, -0.010616, -0.010655, -0.011238, -0.011348, -0.011904, -0.012077, -0.012615, -0.012844, -0.013373, -0.013654, -0.01418, -0.014508, -0.015039, -0.015411, -0.015952, -0.016366, -0.016921, -0.017377, -0.01795, -0.018447, -0.019043, -0.01958, -0.020202, -0.02078, -0.021432, -0.022052, -0.022736, -0.0234, -0.02412, -0.024828, -0.025587, -0.026342, -0.027143, -0.027946, -0.028794, -0.029648, -0.030543, -0.031451, -0.032399, -0.033363, -0.034367, -0.03539, -0.036453, -0.037539, -0.038665, -0.039818, -0.041011, -0.042234, -0.043499, -0.044796, -0.046136, -0.047512, -0.048933, -0.050392, -0.051898, -0.053446, -0.055043, -0.056684, -0.058377, -0.060118, -0.061912, -0.063759, -0.065661, -0.067619, -0.069636, -0.071713, -0.073851, -0.076053, -0.078321, -0.080656, -0.08306, -0.085536, -0.088086, -0.090711, -0.093415, -0.096198, -0.099065, -0.102017, -0.105057, -0.108187, -0.111411, -0.11473, -0.118148, -0.121667, -0.125291, -0.129024, -0.132867, -0.136824, -0.140899, -0.145096, -0.149417, -0.153867, -0.158449, -0.163167, -0.168026, -0.17303, -0.178182, -0.183487, -0.188951, -0.194577, -0.20037, -0.206335, -0.212479, -0.218804, -0.225318, -0.232026, -0.238934, -0.246047, -0.253371, -0.260914, -0.268681, -0.276679, -0.284914, -0.293395];
+const data=[[2.0, 4.0, 0.25, 0.35877, 0.35638, 0.35575, 0.35559], [1.25, 10.24, 0.4, 0.66317, 0.65771, 0.65624, 0.65583], [1.0, 16.0, 0.5, 0.95304, 0.94351, 0.94091, 0.94013], [0.8, 25.0, 0.625, 1.49648, 1.4765, 1.47105, 1.46929], [0.5, 64.0, 1.0, 6.97437, 6.72926, 6.66736, 6.64445]];
+const get=k=>document.getElementById(k),put=(k,v)=>get(k).textContent=v;
+function line(x,y,u,v,c,w=1){return '<path d="M'+x+' '+y+'L'+u+' '+v+'" stroke="'+c+'" stroke-width="'+w+'"/>'}
+function txt(x,y,s){return '<text x="'+x+'" y="'+y+'">'+s+'</text>'}
+const mint='#9cead4',orange='#ffb786',green='#145552',rust='#a54b2b';
+let stride=2;
+function track(){
+ let t=+get('cycle').value;
+ const X=i=>64+2.12*i,Y=y=>69-430*y;
+ let svg='';
+ for(let z of [.1,0,-.1,-.2,-.3])svg+=line(57,Y(z),450,Y(z),z?'#46666d':'#9dbbbc')+txt(6,Y(z)+5,z.toFixed(1));
+ for(let i=0;i<181;i+=60)svg+=txt(X(i)-10,220,i);
+ const pts=[];
+ for(let i=stride;i<=180;i+=stride)pts.push(X(i)+','+Y(series[i-1]));
+ svg+='<polyline fill="none" stroke="'+mint+'" stroke-width="2.4" points="'+pts.join(' ')+'"/>';
+ svg+=line(X(t),8,X(t),199,orange,1.5)+'<circle cx="'+X(t)+'" cy="'+Y(series[t-1])+'" r="5" fill="'+orange+'"/>';
+ get('late').innerHTML=svg;
+ put('n',t);put('value',series[t-1].toFixed(6));
+ for(const key of ['even','all'])get(key).setAttribute('aria-pressed',String((key==='even')===(stride===2)));
+}
+for(const key of ['even','all'])get(key).onclick=()=>{
+ stride=key==='even'?2:1;
+ get('cycle').min=stride;get('cycle').step=stride;
+ get('cycle').value=Math.max(stride,Math.floor(+get('cycle').value/stride)*stride);
+ track();
+};
+get('cycle').oninput=track;
+function select(i){
+ let svg='';
+ data.forEach((d,j)=>{
+  const y=18+j*34;
+  get('s'+j).setAttribute('aria-pressed',String(i===j));
+  svg+=txt(0,y+6,d[1])+line(69,y,415,y,'#cbd6cf')+
+    line(69,y,69+49*d[5],y,i===j?rust:'#91aca7',13)+
+    line(69+49*d[6],y-11,69+49*d[6],y+11,green,3);
+ });
+ get('chart').innerHTML=svg;
+ put('status',(i===2?'At':i<2?'Below':'Above')+' the threshold');
+ put('calc',data[i][5].toFixed(5));put('limit',data[i][6].toFixed(5));
+}
+data.forEach((d,j)=>{
+ let b=document.createElement('button');b.id='s'+j;b.textContent=d[1];b.onclick=()=>select(j);get('values').append(b);
+});
+function file(){
+ const p=+get('pc').value, k=+get('count').value;
+ const c=Math.pow(Math.max(0,1-(p/50-1)**2),k/2);
+ put('k',k);put('acc',p+'%');put('spent',(100*(1-c)).toFixed(2)+'%');put('retained',(100*c).toFixed(2)+'%');
+ get('rest').style.width=(100*c)+'%';get('lost').style.width=(100*(1-c))+'%';
+}
+get('pc').oninput=get('count').oninput=file;track();select(2);file();
+</script></body></html>

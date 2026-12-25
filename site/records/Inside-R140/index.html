@@ -1,0 +1,180 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>When the answer disappears · R140</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ed;color:#162e34;font:17px/1.58 system-ui,sans-serif}header,main,footer{width:min(1100px,90%);margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding:1.5rem 0;border-bottom:1px solid #aab7b5}a{color:#116359;text-underline-offset:.2em}
+header b,.eyebrow{font:700 .76rem/1.5 system-ui;letter-spacing:.15em;text-transform:uppercase}nav a{margin-right:1em}nav{font-size:.92rem}
+h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.03;letter-spacing:-.045em;margin:.35em 0}
+h1{font-size:clamp(2.9rem,6.25vw,5.6rem)}h2{font-size:clamp(2.1rem,4vw,3.25rem)}.eyebrow{color:#a04b31}section{padding:clamp(2rem,5vw,4.8rem) 0;border-bottom:1px solid #aab7b5}
+.pair{display:grid;grid-template-columns:1fr 1.18fr;gap:clamp(1.5rem,5vw,5rem);align-items:center}.pair>*{min-width:0}p{max-width:65ch}small,.explain{font-size:.9rem}
+.lab{background:#102f36;color:#f3f2e9;padding:clamp(1rem,3.1vw,2rem);border-radius:18px;box-shadow:0 15px 30px #0a272414}
+label{font-weight:650;font-size:.93rem;display:block;margin-top:.7rem}select,input{display:block;width:100%;margin:.4rem 0 1rem;accent-color:#72dcc5}
+select{border:1px solid #8ba3a7;background:#1b4048;color:#fff;padding:.6rem;font:inherit;border-radius:6px}
+svg{width:100%;display:block;margin:.6rem 0 1.35rem}.lab text{font:16px system-ui;fill:#e8f1ed}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:.5em}
+.metrics div{border-top:1px solid #70898b;padding-top:.8rem;font-size:.86rem}
+.metrics b{font:500 clamp(1.23rem,3vw,2.06rem) ui-monospace,monospace;display:block;color:#ffbb93;letter-spacing:-.03em}.metrics div+div b{color:#92ead8}
+#gap{font:500 2.75rem Georgia,serif;color:#92ead8;display:block}
+output{float:right;color:#92ead8;font-variant-numeric:tabular-nums}button{cursor:pointer;padding:.56rem .8rem;border:1px solid #95aba8;background:transparent;font:inherit;font-size:.9rem;color:white;border-radius:6px}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:2em}.cols h3{font-size:1.1rem;line-height:1.3}.cols p{font-size:.96rem}
+footer{padding:2rem 0 4rem;font-size:.87rem}footer a{margin-right:.9em}
+@media(max-width:800px){.pair,.cols{grid-template-columns:1fr}.cols{gap:.6rem}select{font-size:.95rem}nav a{display:inline-block}h1 br{display:none}}
+
+.lab h3{margin:.1rem 0;font-size:1.1rem;font-weight:570}.lab .eyebrow{color:#a1e3d4;font-size:.76rem}
+.chip{display:inline-block;color:#f4f1e6;font-weight:600;background:#215252;padding:.27em .72em;border-radius:6px;font-size:.85rem;margin:.2em 0}
+.lab span#verdict,.lab span#fallverdict{display:block;padding-top:1rem;font-size:.97rem;font-weight:600}
+button:hover,button[aria-pressed=true]{background:#255563;color:white}
+button{margin:.16rem 0}.readout{margin:1rem 0;padding:1rem 0;border-block:1px solid #719196}
+.readout b{font:500 clamp(1.6rem,3vw,2.4rem) ui-monospace,monospace;display:block;color:#99e8d7}
+strong{font-weight:670}svg{margin:1rem 0}.lab label{margin:.8rem 0 0}
+#real{background:#ffcf99;border:none;color:#243745}
+.sec{display:flex;flex-wrap:wrap;gap:.5rem}
+#states text{font:500 17px system-ui}.lab input{cursor:pointer}
+#offsetViz text{font:500 17px system-ui}
+@media(max-width:400px){.metrics div{font-size:.77rem}header{gap:.45rem}#states text,#offsetViz text{font-size:20px}}
+
+h1{font-size:clamp(2.55rem,5.3vw,4.8rem)}.pair{align-items:center;grid-template-columns:.96fr 1.04fr;gap:clamp(1.8rem,5.4vw,6rem)}
+.panel{border-radius:18px;border:1px solid #b2bfba;padding:clamp(.9rem,2.4vw,1.65rem);background:#fffcf5}
+.digits{font-family:ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.panel p,.lab p{font-size:.94rem}.lab p{color:#ecf5f2}.lab h3{font-size:1.2rem;margin:.6rem 0}
+#eq{display:grid;gap:.4rem;margin-top:.9rem}#eq div{display:flex;justify-content:space-between;gap:.4em;font-size:clamp(.88rem,1.5vw,1.1rem);border-bottom:1px solid #40646c;padding:.46em .05em}
+#eq span:nth-child(2){color:#9de8d6}#eq .fail span:nth-child(2){color:#ffb58a}
+.panel button{color:#1a413f;border-color:#768d84}.panel button[aria-pressed=true],.panel button:hover{color:white;background:#154948}
+button{font-weight:560;min-height:41px}.panel svg text{fill:#17484b;font:500 17px system-ui}
+.panel .metrics div{border-color:#9faba6}.panel .metrics b{color:#184d4b}.panel .metrics div+div b{color:#a14628}
+#measures{margin-top:1.5rem}.ticks{display:flex;gap:.4em;flex-wrap:wrap;margin:1em 0}
+#bill{color:#9b462d;font-size:1.2rem;font-weight:640}
+.line{height:1.5rem;background:#234e55;border-radius:4px;margin:.3rem 0 1.05rem}
+.line span{display:block;background:#9de8d6;height:100%;border-radius:4px}#altbar{background:#f4af7b}
+label span{float:right;color:#9de8d6}
+.lead{font-size:1.1rem}#bits{font-size:1.65rem}.lab .metrics{margin-top:1.15rem}
+@media(max-width:800px){.pair{grid-template-columns:1fr}}@media(max-width:480px){.panel svg text{font-size:20px}.lab,.panel{padding:.95rem}header{gap:.6rem}button{font-size:.84rem}.lead{font-size:1rem}#eq div{font-size:.84rem}}
+
+.lab svg text{font:16px system-ui}.panel label span{color:#10554e}.panel input{accent-color:#11645b}
+.panel button{margin:.16em .1em .16em 0}.lab button{margin-right:.25em}
+#ruling{min-height:4.6em}.line{position:relative;height:12px;margin:.4em 0 .8em}
+.pair{gap:clamp(1.2rem,4vw,4rem)}.metric{font:550 1.6rem ui-monospace,monospace;color:#175b55}.top{font-size:.92rem}
+.panel h3{font:400 1.85rem/1.15 Georgia;margin:.2em 0}
+#signal{max-width:10em}h1{max-width:13ch}header nav{display:flex;gap:.7rem;flex-wrap:wrap}
+@media(max-width:490px){.metrics b{font-size:1.2rem}.lab svg text{font-size:20px}header nav{font-size:.85rem;gap:.1rem}}
+
+h1{max-width:none;font-size:clamp(2.8rem,5.6vw,4.8rem)}
+.rail{display:flex;flex-wrap:wrap;gap:.2rem;margin:.8rem 0 1.3rem}.rail button{font-variant-numeric:tabular-nums}
+.panel .flag{color:#8a452d;font-weight:630;letter-spacing:.01em}.panel label{margin-top:1rem}
+.lab .fade{color:#d2e5e0;font-size:.87rem}.panel .digits{font-size:.98rem}
+.lab h3,.panel h3{font:normal 1.85rem/1.08 Georgia,serif;letter-spacing:-.02em}
+small{display:block;margin-top:.9rem}.lab .digits{color:#a5e7de;font-weight:600}
+#balance{height:18px;background:#2c5962;display:flex;gap:2px;border-radius:3px;overflow:hidden;margin-top:1rem}
+#balance span{display:block;background:#95e5cd}
+#balance i{display:block;background:#f5b58b}
+@media(max-width:500px){.rail button{font-size:.77rem;padding:.4rem .6rem}.lab svg text{font-size:19px}}
+
+#time{width:100%}.math{font:500 clamp(1.1rem,2vw,1.4rem) ui-monospace,monospace;color:#b5f6dc}.matrix{display:grid;grid-template-columns:1fr 1fr;gap:.65rem}
+.matrix div{background:#e6f2ea;border-radius:9px;padding:.8rem}.matrix div b{display:block;font:1.5rem ui-monospace,monospace;color:#10534b}.result{min-height:3.5em;font-size:1rem}
+.panel .metrics b{font-size:clamp(1.15rem,2vw,1.45rem)}.lab #read{font-size:1rem}.axis{font-size:.84rem;display:flex;justify-content:space-between}
+.lab #clock{margin-top:.5rem}.cardline{font-weight:650}.lab .metrics div{padding:.5rem 0}
+</style><meta name="description" content="In a finite quantum model, two counters together reveal a sign that neither can read alone. The source can reclaim the energy and erase the answer.">
+<!-- discovery:start -->
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R140/">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R140/">
+<meta property="og:title" content="When the answer disappears · R140">
+<meta property="og:description" content="In a finite quantum model, two counters together reveal a sign that neither can read alone. The source can reclaim the energy and erase the answer.">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="When the answer disappears · R140">
+<meta name="twitter:description" content="In a finite quantum model, two counters together reveal a sign that neither can read alone. The source can reclaim the energy and erase the answer.">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta name="twitter:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R140/",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R140/",
+ "name": "When the answer disappears · R140",
+ "description": "In a finite quantum model, two counters together reveal a sign that neither can read alone. The source can reclaim the energy and erase the answer.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ },
+ "dateModified": "2026-12-24"
+}
+</script>
+<!-- discovery:end -->
+</head>
+<body><div style="font:500 14px/1.5 system-ui;padding:9px 4%;background:#123f38;color:white"><a style="color:white;text-decoration:underline" href="../../records.html#R140">← R140 · All studies</a> &nbsp; / &nbsp; <a style="color:white;text-decoration:underline" href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/signal-2026-12-25/Inside-R140/index.html">Source</a></div><header><b>The Bounded Observer &nbsp; / &nbsp; R140</b><nav><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/signal/Inside-R140/README.md">The paper</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/signal/Inside-R140/Memory/README.md">The certificate</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/signal/Inside-R140/Checks.md">Reproduce</a></nav></header>
+<main>
+<section class="pair"><article><div class="eyebrow">01 &nbsp; / &nbsp; A reversible instrument</div>
+<h1>When the answer disappears</h1>
+<p class="lead">One source can release a pair of waves. Each wave leaves a mark on a different counter. The marks either agree or point in opposite directions. Together they reveal a hidden sign.</p>
+<p>Scrub through time. At one instant every run has an answer. Later, some waves put their energy back in the source and both marks vanish.</p>
+<small>Three sites, one pump quantum, two paths. These are exact model probabilities displayed to finite precision. Each time shown assumes no earlier inspection.</small></article>
+<div class="lab"><div class="eyebrow">Chance of a readable sign</div>
+<div class="metrics"><div><b id="chance"></b>Answer available</div><div><b id="back"></b>Source occupied</div></div>
+<svg id="clock" viewBox="0 0 420 187" role="img" aria-label="Probability of an answer over 30 model time units"><g stroke="#45686c"><path d="M6 9H414 M6 91H414 M6 173H414"/></g><path id="fill" fill="#295554"/><polyline id="curve" fill="none" stroke="#a5efda" stroke-width="3"/><line id="pointer" y1="4" y2="178" stroke="#ffb58b" stroke-width="1.6"/><circle id="dot" r="5" fill="#ffb58b"/></svg>
+<div class="axis"><span>0</span><span>15</span><span>30</span></div>
+<label for="time">Model time <output id="t"></output></label><input id="time" type="range" min="0" max="30" step="any" value="6">
+<div class="rail"><button id="peak">Perfect instant</button><button id="late">Later · 20</button><button id="zero">Start</button></div>
+<p class="fade" id="read"></p></div></section>
+<section class="pair"><article><div class="eyebrow">02 &nbsp; / &nbsp; The same source, two readings</div><h2>A tie can hide the answer.</h2>
+<p>Now consider a source with many pairs. Each row in the example represents a different wave shape. Read the two signed differences in a row. Equal nonzero values mean the paths agree. Opposite signs mean they cross.</p>
+<p>The top row can tell you one thing and the bottom row can point the other way on each counter. Add the columns too soon and the answer vanishes.</p>
+<small>Constructed outcomes with perfectly matched waves. These examples use the ideal linear limit. The finite source requires a separate analysis.</small></article>
+<div class="panel">
+<h3>Two wave shapes</h3><div class="rail"><button id="same">Agree</button><button id="opposite">Cross</button></div>
+<div class="matrix"><div>First · R<b id="r0"></b></div><div>First · A<b id="a0"></b></div><div>Second · R<b id="r1"></b></div><div>Second · A<b id="a1"></b></div></div>
+<label for="diff">Second R difference<span id="delta"></span></label><input type="range" id="diff" min="-4" max="4" value="-2">
+<div class="metrics"><div>Keep totals<b id="raw"></b></div><div>Keep shapes<b id="fine"></b></div></div>
+<p id="reason" class="result"></p></div></section>
+<section><div class="eyebrow">03 &nbsp; / &nbsp; What the tests establish</div>
+<div class="cols"><div><h3>One quantum can suffice.</h3><p>Two matched paths can show a relative sign after a single conversion. One path on its own loses the sign if the source started at a definite number and remains inaccessible.</p><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/signal/Inside-R140/Pair/README.md">Read the assumptions →</a></div>
+<div><h3>The ideal count has a cost.</h3><p>The waves in the critical model demand a broad range of pair counts. Even a source carrying the average can miss at least 29% of the ideal probability at long times.</p><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/signal/Inside-R140/Cost/README.md">See the bound →</a></div>
+<div><h3>A test with real data</h3><p>Two optical experiments help check the relationship between a response and the noise it costs. Neither tests this two-path clock or identifies a fundamental law of nature.</p><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/signal/Inside-R140/Evidence/README.md">Review the evidence →</a></div></div>
+</section></main><footer>Daniel John Murray · Conditional models · 25 December 2026 &nbsp; / &nbsp; <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/signal/Inside-R140/Transport/README.md">Critical waves</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/signal/Inside-R140/Window/README.md">Detector limits</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/signal/Inside-R140/Signs/README.md">Another reference</a></footer>
+<script>
+const el=id=>document.getElementById(id),show=(id,val)=>el(id).textContent=val;
+// Cosine weights of the 19-dimensional one-pump propagator in Memory/check.py.
+const spec=[[.18060933479509877,.7052020359713606],[.3819735375012136,.186458135539707],[.7129151718343912,.042512316439412536],[1.0565608036908705,.01733210448223491],[1.429172379303612,.048495407567284876]];
+const q=t=>Math.min(1,spec.reduce((a,[w,c])=>a+c*Math.cos(w*t),0)**2);
+const point=t=>[6+408*t/30,9+164*q(t)];
+const path=Array.from({length:901},(_,i)=>point(i/30).join(',')).join(' ');
+el('curve').setAttribute('points',path);
+el('fill').setAttribute('d','M6 173L'+path+'L414 173Z');
+function read(){
+ const t=+el('time').value,Q=q(t),[x,y]=point(t);
+ show('t',t.toFixed(6));show('chance',((1-Q)*100).toFixed(4)+'%');show('back',(100*Q).toFixed(4)+'%');
+ for(let k of ['x1','x2'])el('pointer').setAttribute(k,x);
+ el('dot').setAttribute('cx',x); el('dot').setAttribute('cy',y);
+ show('read',Math.abs(t-7.27270023)<1e-7?'Showing the middle of the certified interval. A zero lies between 7.27270022 and 7.27270024.':t===0?'Before release, both counters are blank.':'When the source is occupied the detector reports “unresolved”. Percentages are rounded.');
+}
+for(const [id,t] of [['peak',7.27270023],['late',20],['zero',0]]) el(id).onclick=()=>{el('time').value=t;read()};
+el('time').oninput=read;read();
+let s=1;
+function render(){
+ const d=+el('diff').value,name=s===1?'Agree':'Cross';
+ const signed=x=>x>0?'+'+x:String(x);
+ for(let [id,num] of Object.entries({r0:2,r1:d,a0:s*2,a1:s*d,delta:d}))show(id,signed(num));
+ show('raw',d===-2?'Tie':name);show('fine',name);
+ show('reason',d===-2?'Both totals are zero. Keeping even the first shape resolves the sign.':'The totals are '+signed(2+d)+' and '+signed(s*(2+d))+'. Both methods recover the sign. Set the second difference to −2 to hide it.');
+ el('same').setAttribute('aria-pressed',s===1); el('opposite').setAttribute('aria-pressed',s===-1);
+}
+el('same').onclick=()=>{s=1;render()};el('opposite').onclick=()=>{s=-1;render()};el('diff').oninput=render;render();
+</script></body></html>

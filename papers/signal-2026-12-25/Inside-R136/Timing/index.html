@@ -1,0 +1,99 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Choosing the moment · IDA</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ed;color:#162e34;font:17px/1.58 system-ui,sans-serif}header,main,footer{width:min(1100px,90%);margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding:1.5rem 0;border-bottom:1px solid #aab7b5}a{color:#116359;text-underline-offset:.2em}
+header b,.eyebrow{font:700 .76rem/1.5 system-ui;letter-spacing:.15em;text-transform:uppercase}nav a{margin-right:1em}nav{font-size:.92rem}
+h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.03;letter-spacing:-.045em;margin:.35em 0}
+h1{font-size:clamp(2.9rem,6.25vw,5.6rem)}h2{font-size:clamp(2.1rem,4vw,3.25rem)}.eyebrow{color:#a04b31}section{padding:clamp(2rem,5vw,4.8rem) 0;border-bottom:1px solid #aab7b5}
+.pair{display:grid;grid-template-columns:1fr 1.18fr;gap:clamp(1.5rem,5vw,5rem);align-items:center}.pair>*{min-width:0}p{max-width:65ch}small,.explain{font-size:.9rem}
+.lab{background:#102f36;color:#f3f2e9;padding:clamp(1rem,3.1vw,2rem);border-radius:18px;box-shadow:0 15px 30px #0a272414}
+label{font-weight:650;font-size:.93rem;display:block;margin-top:.7rem}select,input{display:block;width:100%;margin:.4rem 0 1rem;accent-color:#72dcc5}
+select{border:1px solid #8ba3a7;background:#1b4048;color:#fff;padding:.6rem;font:inherit;border-radius:6px}
+svg{width:100%;display:block;margin:.6rem 0 1.35rem}.lab text{font:16px system-ui;fill:#e8f1ed}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:.5em}
+.metrics div{border-top:1px solid #70898b;padding-top:.8rem;font-size:.86rem}
+.metrics b{font:500 clamp(1.23rem,3vw,2.06rem) ui-monospace,monospace;display:block;color:#ffbb93;letter-spacing:-.03em}.metrics div+div b{color:#92ead8}
+#gap{font:500 2.75rem Georgia,serif;color:#92ead8;display:block}
+output{float:right;color:#92ead8;font-variant-numeric:tabular-nums}button{cursor:pointer;padding:.56rem .8rem;border:1px solid #95aba8;background:transparent;font:inherit;font-size:.9rem;color:white;border-radius:6px}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:2em}.cols h3{font-size:1.1rem;line-height:1.3}.cols p{font-size:.96rem}
+footer{padding:2rem 0 4rem;font-size:.87rem}footer a{margin-right:.9em}
+@media(max-width:800px){.pair,.cols{grid-template-columns:1fr}.cols{gap:.6rem}select{font-size:.95rem}nav a{display:inline-block}h1 br{display:none}}
+
+.lab h3{margin:.1rem 0;font-size:1.1rem;font-weight:570}.lab .eyebrow{color:#a1e3d4;font-size:.76rem}
+.chip{display:inline-block;color:#f4f1e6;font-weight:600;background:#215252;padding:.27em .72em;border-radius:6px;font-size:.85rem;margin:.2em 0}
+.lab span#verdict,.lab span#fallverdict{display:block;padding-top:1rem;font-size:.97rem;font-weight:600}
+button:hover,button[aria-pressed=true]{background:#255563;color:white}
+button{margin:.16rem 0}.readout{margin:1rem 0;padding:1rem 0;border-block:1px solid #719196}
+.readout b{font:500 clamp(1.6rem,3vw,2.4rem) ui-monospace,monospace;display:block;color:#99e8d7}
+strong{font-weight:670}svg{margin:1rem 0}.lab label{margin:.8rem 0 0}
+body{font-size:16px}h2{font-size:2rem}.test{display:grid;grid-template-columns:1fr 1.15fr;gap:4%;padding:2.5em 0}h2{margin-top:1em}header b,.kicker{font:700 .79rem/1.5 system-ui;letter-spacing:.10em;text-transform:uppercase}@media(max-width:800px){.test{grid-template-columns:1fr;gap:1rem}}#real{background:#ffcf99;border:none;color:#243745}
+.sec{display:flex;flex-wrap:wrap;gap:.5rem}
+#states text{font:500 17px system-ui}.lab input{cursor:pointer}
+#offsetViz text{font:500 17px system-ui}
+@media(max-width:400px){.metrics div{font-size:.77rem}header{gap:.45rem}#states text,#offsetViz text{font-size:20px}}
+
+#match-test{scroll-margin-top:2rem;align-items:start}
+#match-test>*{min-width:0}
+#match-test h2{font:500 clamp(2.2rem,4.3vw,3.7rem)/1.01 Georgia,serif;letter-spacing:-.038em;margin:.42em 0}
+.timing-card{background:#113c40;color:#f8f6ec;padding:clamp(1.1rem,3vw,2rem);border-radius:18px}
+#match-test .timing-card .kicker{color:#94e3ce}
+#match-test h3{font:500 clamp(1.6rem,3.3vw,2rem)/1.1 Georgia,serif;letter-spacing:-.02em;margin:.65em 0}
+.timing-card p{color:#edf6ef;font:400 .955rem/1.5 system-ui;margin:.8rem 0}
+#match-test label{display:flex;justify-content:space-between;align-items:center;font:600 1rem system-ui;color:#fff;margin-top:1.3rem}
+#sign-n{font:600 1.3rem system-ui;color:#a9f4dc}
+#signs-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin:.65rem 0}
+#signs-grid i{display:grid;place-items:center;aspect-ratio:1.24;font:600 .88rem system-ui;background:#fccea7;color:#4a2e17;border-radius:5px}
+#signs-grid .matched{background:#a5ecd7;color:#11413d}
+#match-test input{width:100%;margin:.5rem 0 0;padding:0;accent-color:#9ff3df;height:24px;cursor:pointer}
+#match-test .timing-hint{font-size:.84rem;color:#d0e7e1}
+.timing-stat{border-top:1px solid #709291;padding-top:1rem;font-size:.89rem}
+.timing-stat strong{display:block;color:#a9f4dc;font:500 clamp(1.5rem,3.3vw,2rem) system-ui;letter-spacing:-.03em}
+.timing-presets{display:flex;flex-wrap:wrap;gap:.4rem}
+#match-test button{cursor:pointer;border:1px solid #95bdb5;background:transparent;color:#fff;font:600 .85rem/1.3 system-ui;padding:.58rem .74rem;margin:0;border-radius:1.2rem}
+#match-test button:hover,#match-test button[aria-pressed=true]{color:#163e39;background:#ccf4e6}
+</style></head><body><header><b>IDA &nbsp; / &nbsp; I Develop Awareness</b><nav><a href="../index.html">Physics</a><a href="README.md">Method</a></nav></header><main><section id="match-test" class="test" aria-labelledby="match-title">
+<article>
+<div class="kicker">IDA &nbsp; / &nbsp; Timing experiment</div>
+<h2 id="match-title">When should a message arrive?</h2>
+<p>Imagine someone has saved your place in a puzzle. Would knowing that now make it easier to enjoy a break? Everyone gets the same confirmation, either early or late.</p>
+<p>A reader recommends a time in advance. An independent coin chooses the actual time. During the break, before the late confirmation, ask whether the person could attend to what they chose with acceptable effort.</p>
+<p>Compare the reader with shuffling its recommendations among similar visits. This preserves the number of each kind of message. A reader might predict who feels at ease perfectly and gain nothing by choosing the time.</p>
+<a href="README.md">Protocol and calculator ↗</a> · <a href="Evidence.md">Five studies ↗</a>
+</article>
+<div class="timing-card">
+<div class="kicker">Invented answers &nbsp; / &nbsp; No human trial</div>
+<h3>How much could timing add?</h3>
+<p>Borrow the group sizes of 109 archived EEG recordings. Imagine a rule that can split 20 visits evenly within their groups. The other 89 use the same timing under both policies.</p>
+<label for="signs">Positive signs out of 20 <output id="sign-n" for="signs">19</output></label>
+<div id="signs-grid" aria-hidden="true"></div>
+<input type="range" id="signs" min="0" max="20" value="19" step="1">
+<p class="timing-hint">A positive sign means a yes when the coin agrees with the reader or a no when they differ. We cannot see both answers for one person.</p>
+<div aria-live="polite" class="timing-stat"><span>Estimated gain over a shuffle</span><strong id="match-points"></strong><span id="sign-range"></span><p id="five"></p></div>
+<div class="timing-presets"><button type="button" id="halfSigns">Even split</button><button type="button" id="highSigns">19 positive</button><button type="button" id="allSigns">All positive</button></div>
+</div></section></main><footer>Daniel John Murray · IDA · Offline illustration with invented answers · No sensor connection or personal data</footer><script>
+// Precomputed integer lower limits, independently regenerated by Match/exact.py.
+(() => {
+  const at = id => document.getElementById(id);
+  const limits = [-20,-19,-18,-17,-16,-15,-13,-12,-10,-9,-7,-6,-4,-2,-1,1,4,6,9,12,15];
+  const format = j => (100*j/218).toFixed(2);
+  const presets = {halfSigns:10,highSigns:19,allSigns:20};
+  function refresh() {
+    const k = Number(at('signs').value), low = limits[k], high = -limits[20-k];
+    at('sign-n').textContent = k;
+    at('signs-grid').replaceChildren(...Array.from({length:20},(_,i)=>{
+      const tile = document.createElement('i');
+      tile.className=i<k?'matched':'';
+      tile.textContent=i<k?'+':'−';
+      return tile;
+    }));
+    at('match-points').textContent = format(2*k-20)+' percentage points';
+    at('sign-range').textContent = 'Exact 95% interval from '+format(low)+' to '+format(high)+' points';
+    at('five').textContent = low*100>5*218 ? 'Clears an illustrative five-point target in this example.' :
+      high*100<5*218 ? 'Falls short of five points under this design.' : 'The interval still includes five points.';
+    for (const [id,n] of Object.entries(presets)) at(id).setAttribute('aria-pressed',String(k===n));
+  }
+  for (const [id,n] of Object.entries(presets)) at(id).onclick=()=>{ at('signs').value=n; refresh(); };
+  at('signs').oninput=refresh;
+  refresh();
+})();
+</script></body></html>

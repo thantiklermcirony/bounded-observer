@@ -42,6 +42,8 @@ The old atlas classifies earlier composition work. New branch membership is trac
 
 The [separate echo proof](proofs/echo/README.md) belongs to the proposed network example. It is outside the existing ledger. Changing its model requires reviewing the physical assumptions separately.
 
+The [signal collection](docs/signal/README.md) covers R128–R140. Preserve the [source edition](papers/signal-2026-12-25/README.md), its original archives, the R133 name correction, and the [IDA exclusions](proofs/signal.md). Use the build sequence in [PUBLISH.md](PUBLISH.md).
+
 The [25 December guide](docs/holding/README.md) indexes R117–R127. Its [formal sources](proofs/holding.md) link to saved compiler reports. Keep the [dated collection](papers/records-2026-12-25/README.md) byte-for-byte intact. Refresh formatted copies via **python site/build_observation.py**. Reproduce the original checks as described [in the inventory](papers/records-2026-12-25/CHECKS.md).
 
 The [IDA research branch](branches/ida/README.md) keeps clinical hypotheses separate from illustrations and [conditional proofs](proofs/ida/README.md). Update branches/ida/questions.json first and use python branches/ida/verify.py --sync to refresh the browser copy. The IDA pages keep their own navigation. The IDA application, StateAtlas and this research simulation have distinct capabilities. Never treat a synthetic score as a medical observation.

@@ -28,6 +28,7 @@ sys.dont_write_bytecode = True  # no __pycache__ in the folder that goes online
 import discovery as d
 import observation as obs
 import holding as new
+import signals140 as signal
 from formulas import with_dollars
 
 BUILT_BY = {p+".html":"build_programme.py" for p in ("index","project","labs","papers","history","claims","proofs","perspective","observer","echo","records")}
@@ -35,6 +36,14 @@ BUILT_BY["evidence.html"]="build_evidence.py"
 # Read current limits before the original release. Keep model context concise.
 WHOLE = [
     ("Current orientation", "README.md"),
+    (signal.SPAN+" · From a record to its energy cost", signal.ROOT+"README.md"),
+    ("When the answer disappears", signal.ROOT+"R140.md"),
+    ("One source and two paths", signal.ROOT+"Inside-R140/Pair/README.md"),
+    ("When the ideal wave outspends the source", signal.ROOT+"Inside-R140/Cost/README.md"),
+    ("An optical check and its limits", signal.ROOT+"Inside-R140/Evidence/README.md"),
+    ("Resonance and a moving clock", signal.ROOT+"R138.md"),
+    ("Recovering a reaction law", signal.ROOT+"R137.md"),
+    ("IDA · Expecting a delayed reminder", "apps/ida-lab/NextStep/README.md"),
     (new.SPAN+" · Reading guide", new.ROOT+"README.md"),
     ("Which record survives the return?", new.ROOT+"R127.md"),
     ("The cost of retaining the first answer", new.ROOT+"Inside-R127/Visits/README.md"),
@@ -318,7 +327,7 @@ def llms_full():
     out = [f"# {d.NAME}: the key documents in one file", "",
            "> This file holds the key documents of The Bounded Observer in full, one after the other, as plain Markdown. It is for "
            "language models, and for anyone who wants to search all of it at once. "
-           f"This edition includes research through R{new.LAST} on 25 December 2026. The original scientific releases retain their own dates. Independent review remains open.", "",
+           f"This edition includes research through R{signal.LAST} on 25 December 2026. The original scientific releases retain their own dates. Independent review remains open.", "",
            f"Author: {d.AUTHOR}, ORCID {d.ORCID.rsplit('/', 1)[1]}, Independent Researcher, Melbourne, Australia. "
            f"Repository: {d.REPO}. Site: {d.BASE}. A short guide with links: {d.BASE}llms.txt. Text: CC BY 4.0.", "",
            d.MADE, "",

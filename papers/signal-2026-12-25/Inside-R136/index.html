@@ -1,0 +1,104 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Four moves from rest · Bounded Observer R136</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ed;color:#162e34;font:17px/1.58 system-ui,sans-serif}header,main,footer{width:min(1100px,90%);margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding:1.5rem 0;border-bottom:1px solid #aab7b5}a{color:#116359;text-underline-offset:.2em}
+header b,.eyebrow{font:700 .76rem/1.5 system-ui;letter-spacing:.15em;text-transform:uppercase}nav a{margin-right:1em}nav{font-size:.92rem}
+h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.03;letter-spacing:-.045em;margin:.35em 0}
+h1{font-size:clamp(2.9rem,6.25vw,5.6rem)}h2{font-size:clamp(2.1rem,4vw,3.25rem)}.eyebrow{color:#a04b31}section{padding:clamp(2rem,5vw,4.8rem) 0;border-bottom:1px solid #aab7b5}
+.pair{display:grid;grid-template-columns:1fr 1.18fr;gap:clamp(1.5rem,5vw,5rem);align-items:center}.pair>*{min-width:0}p{max-width:65ch}small,.explain{font-size:.9rem}
+.lab{background:#102f36;color:#f3f2e9;padding:clamp(1rem,3.1vw,2rem);border-radius:18px;box-shadow:0 15px 30px #0a272414}
+label{font-weight:650;font-size:.93rem;display:block;margin-top:.7rem}select,input{display:block;width:100%;margin:.4rem 0 1rem;accent-color:#72dcc5}
+select{border:1px solid #8ba3a7;background:#1b4048;color:#fff;padding:.6rem;font:inherit;border-radius:6px}
+svg{width:100%;display:block;margin:.6rem 0 1.35rem}.lab text{font:16px system-ui;fill:#e8f1ed}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:.5em}
+.metrics div{border-top:1px solid #70898b;padding-top:.8rem;font-size:.86rem}
+.metrics b{font:500 clamp(1.23rem,3vw,2.06rem) ui-monospace,monospace;display:block;color:#ffbb93;letter-spacing:-.03em}.metrics div+div b{color:#92ead8}
+#gap{font:500 2.75rem Georgia,serif;color:#92ead8;display:block}
+output{float:right;color:#92ead8;font-variant-numeric:tabular-nums}button{cursor:pointer;padding:.56rem .8rem;border:1px solid #95aba8;background:transparent;font:inherit;font-size:.9rem;color:white;border-radius:6px}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:2em}.cols h3{font-size:1.1rem;line-height:1.3}.cols p{font-size:.96rem}
+footer{padding:2rem 0 4rem;font-size:.87rem}footer a{margin-right:.9em}
+@media(max-width:800px){.pair,.cols{grid-template-columns:1fr}.cols{gap:.6rem}select{font-size:.95rem}nav a{display:inline-block}h1 br{display:none}}
+
+.lab h3{margin:.1rem 0;font-size:1.1rem;font-weight:570}.lab .eyebrow{color:#a1e3d4;font-size:.76rem}
+.chip{display:inline-block;color:#f4f1e6;font-weight:600;background:#215252;padding:.27em .72em;border-radius:6px;font-size:.85rem;margin:.2em 0}
+.lab span#verdict,.lab span#fallverdict{display:block;padding-top:1rem;font-size:.97rem;font-weight:600}
+button:hover,button[aria-pressed=true]{background:#255563;color:white}
+button{margin:.16rem 0}.readout{margin:1rem 0;padding:1rem 0;border-block:1px solid #719196}
+.readout b{font:500 clamp(1.6rem,3vw,2.4rem) ui-monospace,monospace;display:block;color:#99e8d7}
+strong{font-weight:670}svg{margin:1rem 0}.lab label{margin:.8rem 0 0}
+#real{background:#ffcf99;border:none;color:#243745}
+.sec{display:flex;flex-wrap:wrap;gap:.5rem}
+#states text{font:500 17px system-ui}.lab input{cursor:pointer}
+#offsetViz text{font:500 17px system-ui}
+@media(max-width:400px){.metrics div{font-size:.77rem}header{gap:.45rem}#states text,#offsetViz text{font-size:20px}}
+
+.readout em{font-style:normal;color:#ffd196}#moves{text-align:center;font-size:1.4rem;letter-spacing:.17em;padding:.6em 0}.lab p{font-size:.96rem;margin:.6em 0}
+.ray{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font:1.3rem/1.5 ui-monospace,monospace;text-align:center}
+.ray span{background:#26525a;padding:.55em;border-radius:.34em}
+.ray #target{background:#ffd199;color:#16363a;font-weight:700}
+.bill{color:#ffcf99;font:500 1.3rem Georgia,serif;margin-top:1em}
+#scale path{stroke:#94afa7;fill:none}#scale line{stroke:#fff;stroke-dasharray:6 4}
+@media(max-width:460px){#scale text{font-size:19px}.lab{padding:1rem}}
+</style></head><body>
+<header><b>Bounded Observer &nbsp; / &nbsp; R136</b><nav><a href="README.md">Paper</a><a href="Timing/index.html">IDA lab</a><a href="Checks.md">Checks</a></nav></header><main>
+<section class="pair">
+<div><div class="eyebrow">01 &nbsp; / &nbsp; Kinetic energy</div>
+<h1>Four moves<br> from rest</h1>
+<p>Start a body moving. Apply exactly the same change again. How much energy does it now have above rest?</p>
+<p>For ordinary addition of velocities with Newtonian kinetic energy the answer is four times the first cost. A minimum at rest allows two other answers. An extra comparison can tell them apart.</p>
+<a href="Shared/README.md">Read the argument</a></div>
+<div class="lab"><div class="eyebrow">Choose a law · Synthetic examples</div>
+<div class="sec"><button id="ellipse">Ellipse</button><button id="flat">Parabola</button><button id="hyper">Hyperbola</button></div>
+<svg id="scale" viewBox="0 0 370 209" role="img" aria-label="Kinetic cost from rest, shown in units of the first launch">
+<path d="M42 15V167H357"/><line x1="42" y1="47" x2="355" y2="47"/>
+<text x="2" y="52">4×</text><text x="4" y="171">0</text>
+<rect x="100" y="137" width="66" height="30" fill="#82ddc5" rx="3"/>
+<rect id="cost" x="246" y="32" width="66" height="135" fill="#ffbf8d" rx="3"/>
+<text x="133" y="194" text-anchor="middle">Once</text><text x="279" y="194" text-anchor="middle">Twice</text>
+</svg>
+<div class="metrics" aria-live="polite"><div>Final / first<b id="ratio"></b></div><div>Unit ray retained<b id="beam"></b></div></div><p id="why"></p></div></section>
+
+<section class="pair"><div><div class="eyebrow">02 &nbsp; / &nbsp; Test the reverse</div>
+<h2>What did three moves miss?</h2>
+<p>Suppose two channels carry signed transfers. One move multiplies the channels by 2 and <i>b</i> before adding fixed amounts 3 and −(1 + <i>b</i>). Its reflection swaps the channels.</p>
+<p>Try the examples. All shorter sequences have nonnegative energy at these three settings. A negative fourth result contradicts the starting minimum. The reverse test starts from rest as well.</p>
+<a href="Rest/README.md">Four readings and their error limits</a></div>
+<div class="lab"><div class="eyebrow">Two reflected moves, then two original moves</div>
+<div id="moves" aria-label="B then B then A then A">B → B → A → A</div>
+<div class="sec"><button id="under">b = 0.4</button><button id="right">b = 0.5</button><button id="over">b = 0.6</button></div>
+<div class="readout" aria-live="polite">Product of the two gains<b id="product"></b>After two moves, both ways<b>0</b></div>
+<div class="metrics"><div>Four forward<b id="forward"></b></div><div>Four inverse<b id="back"></b></div></div><p id="explain" aria-live="polite"></p></div></section>
+
+<section class="pair"><div><div class="eyebrow">03 &nbsp; / &nbsp; A separate geometry test</div>
+<h2>What shape fits all nine crossings?</h2>
+<p>Three rays meet three others. A flat model of straight, freely propagating light permits every four-corner comparison in the first example, taken separately. The eight outer measurements around the missing comparison predict 6 at the bottom right.</p>
+<p>The example assumes exact calibration and consistent ray identities. A failed fit puts those assumptions on trial too.</p>
+<a href="Transport/README.md">Why the ninth reading matters</a></div>
+<div class="lab"><div class="eyebrow">Simulated frequency comparisons</div>
+<div class="ray"><span>10</span><span>10</span><span>10</span><span>10</span><span>9</span><span>8</span><span>10</span><span>8</span><span id="target">5</span></div>
+<label for="last">Last reading <output id="lastValue" for="last">5</output></label>
+<input id="last" type="range" min="4.5" max="6.5" step=".05" value="5">
+<button id="predict">Set to prediction</button><button id="reset">Restore 5</button>
+<div aria-live="polite"><div class="bill" id="det"></div><p id="fit"></p></div></div></section>
+<section><div class="eyebrow">Beyond the algebra</div><div class="cols">
+<div><h3><a href="Packets/README.md">How far can a finite machine go?</a></h3><p>Every sequence of four launches works. Extending the same rule to the fifth step fails in 124 cases.</p></div>
+<div><h3><a href="Apparatus/README.md">Which clock actually moved?</a></h3><p>Two resonances can reach the same level with different recoil. A separate line distinguishes them. <a href="Data/README.md">Compare with physical calibrations.</a></p></div>
+<div><h3><a href="Timing/index.html">IDA · Choosing the moment</a></h3><p>Independent study design. Does knowing you can recover an unfinished task make a break easier? See what a reading would need to add.</p></div></div></section>
+</main><footer>Daniel John Murray · 25 December 2026 · Ongoing research. Interactive numbers are examples.</footer>
+<script>
+const el=id=>document.getElementById(id), set=(id,t)=>el(id).textContent=t;
+const press=(labels,id)=>labels.forEach(k=>el(k).setAttribute("aria-pressed",String(k===id)));
+const laws={ellipse:[3.2,"No","This bounded part of an ellipse permits a lower cost than four."], flat:[4,"No","This law passes the minimum test even though it changes the ratio carried by the proposed ray."],hyper:[4.5,"Yes","One independent packet retains its momentum per unit energy. Its reflected partner must then do so as well under the tested assumptions."]};
+for(const [key,[c,beam,why]] of Object.entries(laws))el(key).onclick=()=>{
+ press(Object.keys(laws),key);set('ratio',c.toFixed(2)+'×');set('beam',beam);set('why',why);
+ el('cost').setAttribute('height',30*c);el('cost').setAttribute('y',167-30*c);
+};
+const bs={under:.4,right:.5,over:.6};
+for(const [key,b] of Object.entries(bs))el(key).onclick=()=>{
+ const s=2*b,q=2*(1-s)*(2-b),r=-q/(s*s);
+ press(Object.keys(bs),key);set('product',s.toFixed(1));set('forward',q.toFixed(2));set('back',r.toFixed(2));
+ set('explain',s===1?'Both tests pass. The reflected operation now undoes the original.':(s>1?'The forward':'The inverse')+' sequence would leave less energy than the stated minimum. This response fails.');
+};
+function cross(){const q=Number(el('last').value);set('lastValue',q.toFixed(2));set('target',Number(q.toFixed(2)));set('det','Determinant  '+(10*(6-q)).toFixed(2));set('fit',q===6?'All nine fit the flat construction. This does not prove space is flat.':'No exact flat fit with these eight other readings.'+(q===5?' Allow a change of 10/199 to every entry and a flat fit becomes possible.':''));}
+el('last').oninput=cross;el('predict').onclick=()=>{el('last').value=6;cross();};el('reset').onclick=()=>{el('last').value=5;cross();};el('hyper').click();el('over').click();cross();
+</script></body></html>

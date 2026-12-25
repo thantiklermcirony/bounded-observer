@@ -18,9 +18,46 @@ sys.dont_write_bytecode = True
 import discovery as d
 import observation as obs
 import holding as saved
+import signals140 as signal
 
 START = '<!-- observation:begin -->'
 END = '<!-- observation:end -->'
+
+
+def signal_panel(profile):
+    base=d.PAGE_OF if profile else ''
+    read=base+signal.READ
+    site=d.BASE
+    figure=(d.RAW if profile else '')+'site/media/r140-record.svg'
+    text=f"""## Can the same physics make a signal and keep the answer?
+
+A source has just enough energy to make one pair of waves. Each wave leaves a mark. Give either observer their own mark and they cannot tell which way the source was set. Let them compare and, at one instant, **every run gives the right answer**. A little later, the source can take the energy back and both marks can vanish.
+
+[![One-quantum model. The probability of a readable sign rises to one near time 7.273 and falls to about 58 percent at time 20.]({figure})]({site}records/Inside-R140/index.html)
+
+**[Move through time in R140]({site}records/Inside-R140/index.html)** · [Check the exact crossing]({read}Inside-R140/Memory/README.md) · [Read the paper]({read}Inside-R140/README.md) · [What the optical data test]({read}Inside-R140/Evidence/README.md)
+
+This is a finite quantum model with calibrated paths. Each point assumes no earlier inspection. The [ideal wave calculation]({read}Inside-R140/Window/README.md) asks a different question. How much information vanishes if a detector adds two opposite readings before comparing them? We can now calculate that loss. Whether a local observer can keep the answer after the energy returns remains open.
+
+### How the pieces connect
+
+| Question | What the comparison settles |
+|---|---|
+| [Can a meter check its own scale?]({read}R129.md) | A single moving energy level identifies a finite chain under specified conditions. [Nine readings]({read}R130.md) can also hide an infinite system behind five effective levels. |
+| [What shape does motion have?]({read}R135.md) | Three observers can rule out a flat squared-distance map of their relative kinetic costs. This tests motion, leaving spatial curvature open. |
+| [Can reactions select a law of motion?]({read}R137.md) | Two reaction patterns survive the stated constraints. The same reaction probabilities can still hide different speeds. |
+| [What does it cost to read a clock?]({read}R138.md) | Waves form a moving clock. [A disturbance returns]({read}R139.md) after appearing to fade. A separate quantum calculation bounds the cost of amplification. |
+
+[**R128–R140 in order**]({read}README.md) · [All demonstrations]({site}records.html#signal) · [655 additional Lean statements]({base}proofs/signal.md) · [Reproduce]({base}{signal.ROOT}CHECKS.md) · [Download the collection]({signal.DOWNLOAD})
+
+The checks distinguish proofs under stated assumptions, numerical examples and observations from published experiments. A common microscopic law connecting the models to matter and gravity is still missing."""
+    if profile:
+        return text
+    lines=[text,'','<details>','<summary>R128–R140 · All thirteen papers, demonstrations and archives</summary>','','| Guide | Paper | Explore |','|---|---|---|']
+    for entry in signal.ENTRIES:
+        c,f=entry['code'],entry['folder']
+        lines.append(f"| [{c}]({read}{c}.md) | [{entry['title']}]({read}{f}/README.md) | [Try it]({site}records/{f}/index.html) · [Checks]({read}{f}/Checks.md) · [ZIP]({signal.ROOT}Bounded-Observer-{c}.zip) |")
+    return '\n'.join(lines+['','</details>'])
 
 
 def headline(profile, counts):
@@ -131,7 +168,7 @@ def update(target, profile, total, count25, index, check):
     if raw.count(START)!=1 or raw.count(END)!=1 or raw.index(START)>raw.index(END):
         raise ValueError(f'Expected exactly one observation panel in {target}')
     before, after = raw.split(START)[0], raw.split(END)[1]
-    before, count = re.subn(r'Ongoing research through R[0-9]+ · [0-9]+ December 2026',f'Ongoing research through R{saved.LAST} · 25 December 2026',before)
+    before, count = re.subn(r'Ongoing research through R[0-9]+ · [0-9]+ December 2026',f'Ongoing research through R{signal.LAST} · 25 December 2026',before)
     if count!=1:
         raise ValueError(f'Check edition heading in {target}')
     public = sum(not t['private'] for t in index['theorems'])
@@ -140,7 +177,10 @@ def update(target, profile, total, count25, index, check):
                        lambda m:f"{public:,} public theorems and lemmas {m[1]} {sources:,} Lean files",after)
     if n!=1:
         raise ValueError(f'Check proof totals in {target}')
-    latest = headline(profile,count25)
+    if not profile and signal.READ+'README.md' not in before:
+        before = before.replace(' · [Search the proofs]',f' · [{signal.SPAN}]({signal.READ}README.md) · [Search the proofs]')
+    old, lab = headline(profile,count25).split('**[IDA · Recoverability Lab]',1)
+    latest = signal_panel(profile)+'\n\n### How would a person use a record?\n\n**[IDA · Recoverability Lab]'+lab+'\n\n<details>\n<summary>R117–R127 · The cost of keeping the first answer</summary>\n\n'+old.strip()+'\n\n</details>'
     if profile:
         previous = f'[R102–R116 · Earlier clock studies]({obs.READ_URL}README.md) · [Research catalogue]({d.BASE}records.html#holding)'
     else:
@@ -157,7 +197,7 @@ def readings(check,obs=obs):
     """Render GitHub math without changing the checksummed paper files."""
     source = d.ROOT/obs.ROOT
     live = d.ROOT/obs.READ
-    anchor = 'holding' if obs is saved else 'observation'
+    anchor = 'signal' if obs is signal else 'holding' if obs is saved else 'observation'
     render = runpy.run_path(str(d.ROOT/'.github/scripts/formulas.py'))['to_github']
     def view(part):
         return 'Series.md' if re.fullmatch(r'R102-R[0-9]+\.md',part) else obs.original(part)
@@ -203,6 +243,11 @@ def readings(check,obs=obs):
             if text==converted:
                 break
             text=converted
+        if obs is signal and re.fullmatch(r'R\d+\.md',part):
+            text=text.replace('\n\n','\n\n*This guide preserves the state of work on the day it was written. The [collected edition]('+guide+') now includes R128–R140.*\n\n',1)
+        if obs is signal:
+            text=re.sub(r'\\ +\n',r'\\space\n',text)
+            text='\n'.join(row.rstrip() for row in text.splitlines()).rstrip()+'\n'
         if obs is saved:
             # Preserve the TeX space without trailing whitespace in reading copies.
             text=text.replace(r'\boxed{\ '+'\n',r'\boxed{\space'+'\n').rstrip()+'\n'
@@ -226,6 +271,8 @@ def main():
     args=parser.parse_args()
     obs.check()
     saved.check()
+    signal.check()
+    readings(args.check,signal)
     readings(args.check)
     readings(args.check,saved)
     index=json.loads((d.ROOT/'proofs/index.json').read_text('utf8'))
@@ -235,6 +282,9 @@ def main():
     current=[t for t in index['theorems'] if t['library']=='holding' and not t['private']]
     if not all(any('/'+s['folder']+'/' in t['path'] for t in current) for s in saved.ENTRIES):
         raise ValueError('Missing 25 December proof sources. Rebuild proofs/build_index.py first.')
+    fresh = [t for t in index['theorems'] if t['library']=='signal' and not t['private']]
+    if len(fresh)!=655 or not all(any('/'+s['folder']+'/' in t['path'] for t in fresh) for s in signal.ENTRIES):
+        raise ValueError('Check the combined source index and IDA exclusions')
     update(d.ROOT/'README.md',False,len(proofs),len(current),index,args.check)
     if args.profile:
         update(args.profile,True,len(proofs),len(current),index,args.check)

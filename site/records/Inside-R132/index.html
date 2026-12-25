@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When can a reading change a choice? · R132</title>
+<style>
+*{box-sizing:border-box}body{--ink:#152f32;--dim:#455e5c;--teal:#006456;--line:#bccdc6;--orange:#ae3f21;--yellow:#f6d889;background:#f5f5ee;color:var(--ink);font:16px/1.57 system-ui,sans-serif;margin:0}main,header,footer{width:min(1080px,92vw);margin:auto}
+header,footer,.row,.buttons,.read{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header,footer{padding:23px 0;border-bottom:1px solid var(--line)}footer{border-top:1px solid var(--line);padding:26px 0 45px}a{color:var(--teal);text-underline-offset:4px}button,input{cursor:pointer;accent-color:var(--teal)}button{color:var(--ink);border:1px solid var(--line);background:transparent;padding:9px 15px;border-radius:7px;font:600 14px system-ui}button:hover{border-color:var(--teal)}button[aria-pressed=true]{color:white;background:var(--teal);border-color:var(--teal)}input{display:block;width:100%;margin:12px 0 18px}button:focus-visible,input:focus-visible{outline:3px solid #ec9543;outline-offset:3px}
+h1,h2,h3,p{margin:0}h1,h2{text-wrap:balance;font-family:Georgia,serif;line-height:1.08;font-weight:400;letter-spacing:-.035em}h1{font-size:clamp(48px,7.2vw,88px);margin:14px 0}h2{font-size:clamp(30px,4vw,43px);margin:9px 0 18px}h3{font-size:18px}p{color:var(--dim);margin:10px 0 16px}strong{color:var(--ink)}.intro{max-width:790px;padding:44px 0 30px}.intro p{font-size:19px;max-width:740px}.tag,.small{font:700 12px/1.5 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--teal)}.small{color:var(--dim);font-size:11px}.buttons{justify-content:flex-start;gap:7px}.module{display:grid;grid-template-columns:1fr 1.28fr;gap:5%;align-items:center;padding:42px 0;border-top:1px solid var(--line)}.module>*{min-width:0}.dark{background:#0c3839;color:#fafbf6;padding:25px;border-radius:16px}.dark .small{color:#acd2cc}.dark p{color:#d2e2df;margin-bottom:0;font-size:14px}.big{font:500 clamp(32px,4vw,53px)/1.18 Georgia,serif;letter-spacing:-.025em;font-variant-numeric:tabular-nums}.dark .big{color:var(--yellow)}svg{width:100%;display:block;overflow:visible}svg text{font:13px ui-monospace,monospace;fill:#c8deda}.box{background:#e5ede6;border-radius:14px;padding:25px}.read{margin:18px 0 6px}.read b,.row b{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}.number{color:var(--teal);font-size:25px}.bar{background:#c5d7cb;height:10px;border-radius:10px;margin:15px 0;overflow:hidden}.bar i{background:var(--teal);height:100%;display:block}.pair{display:grid;grid-template-columns:1fr 1fr;gap:24px}.pair>div{min-width:0;padding:24px;background:#e7ede6;border-radius:12px}.pair p{font-size:15px}.note{font-size:14px}.last{padding:38px 0;border-top:1px solid var(--line)}.last>p{max-width:780px}nav{display:flex;gap:17px;flex-wrap:wrap;font-size:14px}
+.intro{max-width:980px}.intro p{max-width:805px}.tag{letter-spacing:.09em}.gold{color:var(--yellow)}.dark h3{color:#fff}.buttons{margin:18px 0}.dark .small{letter-spacing:.07em}.bar{margin:10px 0 18px;background:#476768;height:12px}.bar i{background:var(--yellow)}.dark .read{margin-top:8px}.dark .big{margin-top:7px}.row{margin:6px 0}.read b{font-size:17px}input{margin-bottom:14px}.mall{margin-top:15px;color:var(--teal);font-weight:600}footer{font-size:14px}.key{color:#b4dbd5;font-size:13px;display:flex;gap:15px;flex-wrap:wrap;margin:8px 0 15px}#policy{font-size:23px;line-height:1.28}.val{color:var(--yellow);font-weight:600}.pair a{font-size:14px}.rows{display:grid;grid-template-columns:auto auto auto;gap:8px;text-align:right;align-items:center;font-variant-numeric:tabular-nums}.rows>span:nth-child(3n+1){text-align:left}#status{min-height:3.5em}.dark strong{color:#fff}button{padding:9px 12px}
+@media(max-width:780px){.module,.pair{grid-template-columns:1fr;gap:25px}.intro{padding-top:30px}.module{padding:31px 0}.dark,.box,.pair>div{padding:19px}.intro p{font-size:17px}.read{gap:6px}.tag{font-size:12px}h1{font-size:clamp(40px,9vw,56px)}}
+@media(max-width:380px){.rows,.dark .row{font-size:14px}.dark{padding:15px}.row b{font-size:17px}.dark .small{font-size:10px}}
+</style><style>
+h1{font-size:clamp(43px,6.8vw,79px)}.intro{max-width:1010px}.intro p{max-width:815px}
+#dots{display:grid;grid-template-columns:repeat(22,1fr);gap:5px;margin:20px 0}
+#dots i{aspect-ratio:1;background:#436364;border-radius:50%}#dots .on{background:#f6d889}
+#dots .miss{box-shadow:inset 0 0 0 1px #92afab}
+.key{justify-content:space-between}.key span:first-child{color:#f6d889}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:10px;border-top:1px solid #456566;margin-top:22px;padding-top:14px}
+.mini .big{font-size:clamp(28px,4vw,43px)}.grade{border-top:1px solid #496b6a;padding-top:12px}
+.dark .bar{margin:6px 0 16px;height:10px}.bar i.dim{background:#9ed5cb}.bar i.muted{background:#cbd3ce}
+#chooser{margin-bottom:7px}#chooser button{min-width:51px}
+#headroom{font-size:21px;line-height:1.25;margin:10px 0 0}label{font-weight:600}
+#evidence .big{font-size:38px}.box .read b{color:var(--teal)}
+#levels text{font-size:13px;fill:#d2e6e3}.pair a{font-size:16px;font-weight:600}
+@media(max-width:480px){#dots{gap:3px}.mini{gap:5px}#chooser button{padding:8px;min-width:40px}nav{gap:11px}.key{gap:5px}.small{font-size:10px}.mini .big{font-size:27px}}
+</style>
+<meta name="description" content="In this model, if a second independent copy never costs more than the first at any launch, it must cost exactly as much. A separate EEG audit checks signal coverage.">
+<!-- discovery:start -->
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R132/">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R132/">
+<meta property="og:title" content="When can a reading change a choice? · R132">
+<meta property="og:description" content="In this model, if a second independent copy never costs more than the first at any launch, it must cost exactly as much. A separate EEG audit checks signal coverage.">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="When can a reading change a choice? · R132">
+<meta name="twitter:description" content="In this model, if a second independent copy never costs more than the first at any launch, it must cost exactly as much. A separate EEG audit checks signal coverage.">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta name="twitter:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R132/",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R132/",
+ "name": "When can a reading change a choice? · R132",
+ "description": "In this model, if a second independent copy never costs more than the first at any launch, it must cost exactly as much. A separate EEG audit checks signal coverage.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ },
+ "dateModified": "2026-12-24"
+}
+</script>
+<!-- discovery:end -->
+</head>
+<body><div style="font:500 14px/1.5 system-ui;padding:9px 4%;background:#123f38;color:white"><a style="color:white;text-decoration:underline" href="../../records.html#R132">← R132 · All studies</a> &nbsp; / &nbsp; <a style="color:white;text-decoration:underline" href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/signal-2026-12-25/Inside-R132/index.html">Source</a></div>
+<header><span class="tag">Bounded Observer &nbsp; / &nbsp; R132</span>
+<nav><a href="#ida">IDA</a><a href="#pair">Eye test</a><a href="#records">Physics</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/signal/Inside-R132/README.md">Papers</a></nav></header>
+<main>
+<div class="intro"><div class="tag">I Develop Awareness &nbsp; · &nbsp; Measurement lab</div>
+<h1>When can a reading<br>change a choice?</h1>
+<p>Being absorbed in a problem can feel wonderful. The difficulty may arrive when you want to put it down. Can you switch by choice, confident you can come back? Start with what the person wants. Then ask how often a sensor could add anything.</p>
+<a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/signal/Inside-R132/Reach/Centre.md">Read the proposed test of a private return cue →</a></div>
+<section class="module" id="ida">
+<div><div class="tag">01 &nbsp; / &nbsp; 109 eyes-open recordings</div>
+<h2>Which leads are available?</h2>
+<p>Pick any set of electrodes. We replayed the first minute of each recording through the existing IDA calibration. A lead needs 12 usable windows out of 15 and a measurable spread.</p>
+<div class="buttons" id="chooser" role="group" aria-label="Installed leads">
+<button aria-pressed="true">O1</button><button aria-pressed="true">Oz</button><button aria-pressed="true">O2</button><button aria-pressed="true">AF7</button><button aria-pressed="true">AF8</button></div>
+<div class="buttons"><button id="front">Frontal pair</button><button id="back">Posterior three</button><button id="all">All five</button></div>
+<p class="note">Imagine one choice per recording, offer a voluntary reminder or leave the pause uninterrupted. No such choices or feelings were recorded here.</p>
+<a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/signal/Inside-R132/Reach/README.md">Read the assumptions and proof →</a>
+</div>
+<div class="dark" aria-live="polite"><div class="small">At least one usable reference</div>
+<div id="outcome" class="big"></div>
+<div id="dots" aria-hidden="true"></div>
+<div class="key"><span id="good"></span><span id="bad"></span></div>
+<div class="mini"><div><div class="small">Extra successes</div><div id="units" class="big"></div></div><div><div class="small">Ceiling in points</div><div id="points" class="big"></div></div></div>
+<p id="headroom"></p><p>Fixed list, two choices. The comparison rule already knows which leads passed and chooses optimally in each group. Both rules use the same fallback when no lead passes. Each dot represents one recording, sorted by availability.</p></div>
+</section>
+<section class="module" id="pair">
+<div><div class="tag">02 &nbsp; / &nbsp; An observed label</div>
+<h2>What if the reader were perfect?</h2>
+<p>Each person has a second recording with eyes closed. Can we tell which is which? Only 11 pairs had a posterior lead calibrated in both runs. A simple alpha comparison ranked all 11 correctly.</p>
+<p>On the other 98 pairs the fallback counts rejected windows. Swap the ranking method and see where the score stops moving.</p>
+<div class="buttons" id="rules" role="group" aria-label="Ranking method">
+<button aria-pressed="false">Quality alone</button><button aria-pressed="true">Alpha if usable</button><button aria-pressed="false">Perfect if usable</button><button aria-pressed="false">No filter</button></div>
+<a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/signal/Inside-R132/Reach/Pairs.md">Inspect the comparison →</a>
+</div>
+<div class="dark" aria-live="polite"><div class="small">Points out of 109 &nbsp; · &nbsp; A tie earns half</div>
+<div id="score" class="big"></div>
+<div class="read"><span>Correct</span><b id="correct"></b></div><div class="bar"><i id="bar0"></i></div>
+<div class="read"><span>Tied</span><b id="tie"></b></div><div class="bar"><i class="dim" id="bar1"></i></div>
+<div class="read"><span>Wrong</span><b id="wrong"></b></div><div class="bar"><i class="muted" id="bar2"></i></div>
+<p id="take"></p></div>
+</section>
+<section class="pair" id="evidence"><div><div class="tag">What to measure next</div><h3>Ease and freedom to choose</h3><p>Compare a private next-step note with the same time in quiet. Ask about ease of switching, later return and unwanted interruption separately. Keep the option to decline.</p><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/signal/Inside-R132/Reach/Centre.md">Study design</a></div>
+<div><div class="tag">Where this stops</div><h3>Calibration is only a first check</h3><p>This is an exploratory archive replay. Eye condition is different from relief. No treatment, remote sensor access, personal notes or stimulation are part of this page.</p><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/signal-2026-12-25/Inside-R132/Reach/audit.txt">Aggregate data</a></div></section>
+<section class="module" id="records">
+<div><div class="tag">03 &nbsp; / &nbsp; Independent physics result</div>
+<h2>Can the next copy always cost less?</h2>
+<p>Suppose an unread memory shifts a system one step either way with equal probability. If a second copy never adds more mean charge than the first at any starting point, a lower limit on charge forces a quadratic response.</p>
+<p>In a ring with bounded charge that rule must fail somewhere if the charge changes. Move the starting point to see why.</p>
+<label for="phase">Starting site &nbsp; <output id="site" for="phase"></output></label>
+<input type="range" id="phase" min="0" max="15" step="1" value="0">
+<div class="buttons"><button id="zero">Lowest charge</button><button id="high">Highest charge</button></div>
+<a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/signal/Inside-R132/Record/README.md">Read the theorem and limits →</a></div>
+<div class="dark"><div class="small">Model &nbsp; / &nbsp; 16 sites on a ring</div>
+<svg id="levels" viewBox="0 0 410 190" role="img" aria-label="Charge per site follows a cosine, with selected starting site in gold"></svg>
+<div class="mini"><div><div class="small">First change</div><div class="big" id="change1"></div></div><div><div class="small">Second change</div><div class="big" id="change2"></div></div></div>
+<p id="verdict" aria-live="polite"></p><p>Charge is a dimensionless observable here. Its change can be negative. This model makes no claim about human memory.</p></div>
+</section>
+<section class="last"><div class="tag">04 &nbsp; / &nbsp; The clock problem</div><h2>When two laws look the same</h2>
+<p>Six travel times can be reproduced by a competing law with hidden matter. The research tests what further readings would separate them. All three results depend on stated assumptions about the clock and preparation.</p>
+<nav><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/signal/Inside-R132/Mixture/README.md">Hidden gain</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/signal/Inside-R132/Radiation/README.md">A second clock</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/signal/Inside-R132/Dispersion/README.md">One bit per trial</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/signal/Inside-R132/Record/Local.md">Kinetic law</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/signal/Inside-R132/Record/Finite.md">Finite test</a></nav></section>
+</main>
+<footer><span>Daniel John Murray &nbsp; · &nbsp; Research in progress</span><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/signal/Inside-R132/Checks.md">Reproduce the calculations</a></footer><script>
+const el=id=>document.getElementById(id), show=(id,v)=>el(id).textContent=v;
+const keys=[...el('chooser').children], menus=[[0,86],[1,1],[7,16],[4,1],[2,2],[6,2],[22,1]];
+let mask=31;
+function update(m){
+ mask=m;
+ keys.forEach((b,i)=>b.setAttribute('aria-pressed',String(!!(mask&(1<<i)))));
+ let n=0,u=0,g={};
+ for (const [code,v] of menus){let k=mask&code;if(k){n+=v;g[k]=(g[k]||0)+v;}}
+ for(const count of Object.values(g))u+=Math.floor(count/2);
+ show('outcome',n+' of 109');show('good',n+' pass');show('bad',(109-n)+' without a reference');
+ el('dots').innerHTML='<i class="on"></i>'.repeat(n)+'<i class="miss"></i>'.repeat(109-n);
+ show('units',u+' of 109');show('points',(100*u/109).toFixed(2));
+ show('headroom',n?'Even a perfect additional reader can add at most '+u+' equivalent '+(u===1?'success.':'successes.'):'No reading is available to change the choice.');
+}
+keys.forEach((b,i)=>b.onclick=()=>update(mask^(1<<i)));
+el('front').onclick=()=>update(24);el('back').onclick=()=>update(7);el('all').onclick=()=>update(31);
+update(31);
+const methods=[[40,61,8,'The rule ranks the run with fewer accepted windows as closed. We already knew the general pattern when choosing this rule.'],
+[43,60,6,'On these 11 eligible pairs the fallback got eight right, tied one and missed two. Alpha recovered the remaining 2.5 points.'],
+[43,60,6,'Even substituting the true answer on all 11 eligible pairs adds nothing over simple alpha. The remaining 98 are locked to the fallback.'],
+[107,0,2,'Ignoring all rejections reveals a strong contrast. This diagnostic comparison cannot establish that a rejected input is reliable. Keep quality checks.']];
+const choices=[...el('rules').children];
+function rank(j){
+ choices.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===j)));
+ let x=methods[j];show('score',x[0]+x[1]/2);
+ ['correct','tie','wrong'].forEach((k,i)=>{show(k,x[i]);el('bar'+i).style.width=100*x[i]/109+'%'});
+ show('take',x[3]);
+}
+choices.forEach((b,i)=>b.onclick=()=>rank(i));rank(1);
+const f=i=>(1-Math.cos(i*Math.PI/8))/2,g=i=>(f(i-1)+f(i+1))/2-f(i);
+function draw(k){
+ el('phase').value=k;show('site',k+' / 15');
+ const ys=i=>149-116*f(i), xs=i=>13+24*i;
+ let svg='<path d="M13 149 H397" stroke="#628281"/><polyline fill="none" stroke-width="2" stroke="#a8d3c7" points="';
+ for(let i=0;i<17;i++)svg+=xs(i)+','+ys(i)+' ';
+ svg+='"/>';
+ for(let i=0;i<17;i++) svg+='<circle cx="'+xs(i)+'" cy="'+ys(i)+'" r="'+(i===k?8:3)+'" fill="'+(i===k?'#f6d889':'#a8d3c7')+'"/>';
+ el('levels').innerHTML=svg+'<text x="10" y="175">0</text><text x="201" y="175">8</text><text x="397" y="175" text-anchor="end">0 again</text>';
+ let a=g(k),b=(g(k-1)+g(k+1))/2, fmt=v=>Math.abs(v)<1e-10?'0.00000':v.toFixed(5);
+ show('change1',fmt(a));show('change2',fmt(b));
+ show('verdict',Math.abs(b-a)<1e-10?'The increments agree here.':b>a?'The second change exceeds the first by '+fmt(b-a)+'. This site breaks the proposed rule.':'The second change is smaller by '+fmt(a-b)+'. This site passes. Try the opposite site.');
+}
+el('phase').oninput=e=>draw(+e.target.value);el('zero').onclick=()=>draw(0);el('high').onclick=()=>draw(8);draw(0);
+</script></body></html>

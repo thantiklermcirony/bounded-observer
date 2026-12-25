@@ -34,6 +34,14 @@ MEASURE = "papers/measure-2026-12-24"
 RETURNS = "papers/return-2026-12-24"
 OBSERVATION = "papers/observation-2026-12-24"
 HOLDING = "papers/records-2026-12-25"
+SIGNAL = "papers/signal-2026-12-25"
+# The IDA lab already publishes these three Lean files and their reports.
+# Match full paths: the R128 Offer study also has a file called Choice.lean.
+SIGNAL_COPIES = {
+    SIGNAL+"/Inside-R132/Reach/Reach.lean": "apps/ida-lab/coverage/Reach.lean",
+    SIGNAL+"/Inside-R134/Choice/Choice.lean": "apps/ida-lab/Choice/Choice.lean",
+    SIGNAL+"/Inside-R136/Timing/Timing.lean": "apps/ida-lab/Match/Timing.lean",
+}
 # These two studies ask Lean for more than just the local theorems and lemmas.
 # Check the additional reports without turning them into new theorem entries.
 REPORTED_DEFS = {
@@ -99,6 +107,8 @@ LIBS = [
      "R102–R116. The formal results concern specific implications in studies of clocks, gravity and directional probes. Each declaration is matched to its saved axiom report. The field equations, numerical enclosures and physical interpretation require their own checks."),
     ("holding", "When does a measurement become a record?", HOLDING, "",
      "R117–R127. These statements concern physical readers, timing, information recovery and finite memory. The saved Lean reports cover named steps. Each study describes assumptions, written calculations and tests outside those steps."),
+    ("signal", "What can a physical signal tell its reader?", SIGNAL, "",
+     "R128–R140. The studies ask which observations distinguish models, when reaction rules constrain motion and how a finite source can supply a signal. The Lean statements check specific implications under their stated premises. The wave calculations, numerical examples and physical tests have separate evidence."),
     ("idalab", "IDA · Value of an additional observation", "apps/ida-lab", "",
      "Conditional bounds on a binary choice. Choice uses cue laws and losses. Reach uses group counts. Choice.Choice bounds the effect of changing offer probabilities and the possible advantage over the better constant action. Match.Timing compares a timing rule with a random schedule that matches the probability of an early offer within each group. Benefit to people remains an empirical question."),
 ]
@@ -287,7 +297,7 @@ def scan(path, lib):
     if ident in STANDALONE:
         need(imports==["Std"],f"{path} must import only Std.")
         need(not BANNED.search(text),f"{path} contains a disallowed proof command.")
-    if ident in {"return", "observation", "holding", "idalab"}:
+    if ident in {"return", "observation", "holding", "signal", "idalab"}:
         need(not BANNED.search(text),f"{path} contains a disallowed proof command.")
         need(set(REPORTED_DEFS.get(path,())) <= definitions, "Missing reported definition: "+path)
         if path==ORIGIN:
@@ -348,9 +358,14 @@ def build():
     # pre-existing public links first and then the earliest study in reading order.
     renewal = "papers/renewal-2026-12-23/"
     editions = (renewal, "papers/motion-2026-12-23/", MEASURE+"/", RETURNS+"/")
-    paths = [p for p in discovered if not p.startswith(editions)]
     def normalized(p):
         return (ROOT/p).read_text(encoding="utf-8").encode("utf-8")
+    for copy,original in SIGNAL_COPIES.items():
+        need(copy in discovered and original in discovered, "Missing IDA source or copy: "+copy)
+        need(normalized(copy)==normalized(original), "Reused IDA source changed: "+copy)
+        need(normalized(measure_log(copy))==normalized(measure_log(original)),
+             "Reused IDA compiler report changed: "+copy)
+    paths = [p for p in discovered if not p.startswith(editions) and p not in SIGNAL_COPIES]
     prior = {hashlib.sha256(normalized(p)).digest():p for p in paths}
     for prefix in editions:
         edition = [p for p in discovered if p.startswith(prefix)]
@@ -384,7 +399,7 @@ def build():
         for path in paths:
             if path.startswith(lib["root"]+"/"):
                 f,rows,printed = scan(path,lib)
-                if ident in {"measure","return","observation","holding","idalab"}:
+                if ident in {"measure","return","observation","holding","signal","idalab"}:
                     check_measure(path,rows,printed)
                     study = Path(path).parent/"README.md"
                     if ident=="return" and not (ROOT/study).is_file():
@@ -433,12 +448,14 @@ def build():
     # Separate workspaces may reuse a Lean namespace. Preserve old ledger names,
     # and qualify only genuine collisions, after source deduplication and audits.
     spellings = Counter(r["name"] for r in results)
-    through_return = Counter(r["name"] for r in results if r["library"] not in {"holding","idalab"})
-    previous = Counter(r["name"] for r in results if r["library"] not in {"return","holding","idalab"})
+    before_signal = Counter(r["name"] for r in results if r["library"]!="signal")
+    through_return = Counter(r["name"] for r in results if r["library"] not in {"holding","signal","idalab"})
+    previous = Counter(r["name"] for r in results if r["library"] not in {"return","holding","signal","idalab"})
     for row in results:
         if ((row["library"]=="measure" and previous[row["name"]]>1) or
             (row["library"]=="return" and through_return[row["name"]]>1) or
-            (row["library"] in {"holding","idalab"} and spellings[row["name"]]>1)):
+            (row["library"] in {"holding","idalab"} and before_signal[row["name"]]>1) or
+            (row["library"]=="signal" and spellings[row["name"]]>1)):
             row["lean_name"] = row["name"]
             row["name"] += " ("+row["module"]+")"
     lookup = {r["name"]:r for r in results}
@@ -524,6 +541,7 @@ def landing(d):
     covered = sum(bool(t["claims"]) for t in rows)
     measure = sum(t["library"]=="measure" for t in rows)
     holding = [t for t in rows if t["library"]=="holding"]
+    signal = [t for t in rows if t["library"]=="signal"]
     observations = [t for t in rows if t["library"]=="observation"]
     last = max(int(t["module"].split(".")[0][8:]) for t in observations if t["module"].startswith("Inside-R"))
     recent = [t for t in rows if t["library"]=="return"]
@@ -532,6 +550,7 @@ def landing(d):
         f"**{len(d['files'])} source files · {len(rows)-private:,} public theorems and lemmas · {private} private helpers**","",
         "Find a precise statement, see which programme claims cite it, and identify its workflow or local checks. "
         "Every declaration link opens its first line. Read the premises in the source before using the result.","",
+        f"[R128–R140 · From readings to signals](../docs/signal/README.md) · [{len(signal):,} new statements](signal.md) · "
         f"[R117–R127 · Measurement and memory](../{HOLDING}/README.md) · [{len(holding):,} new statements](holding.md) · "
         f"[R102–R{last} · Which laws can an observer distinguish?](../{OBSERVATION}/README.md) · [{len(observations):,} new statements](observation.md) · "
         f"[R78–R{latest} · Recovering a record]({return_guide()}) · [{len(recent):,} new statements](return.md) · "
@@ -556,6 +575,9 @@ def landing(d):
         ("When do the two controls distinguish probe strength from gain?", "ScalePort.identified"),
         ("Which calibration assumptions put the recovery error above 0.002?", "Guess.safeError"),
         ("When does a device answering a yes-or-no question need at least 2ⁿ memory states?", "Questions.sharpLower"),
+        ("Which energy and momentum relation follows from the calibrated reaction chain?", "Law.fromReactions"),
+        ("When do calibrated wave balances fix the dispersion polynomial in the three-field model?", "Resonance.fromRows"),
+        ("When does a nonzero count difference make the relative sign unique?", "PairCost.uniqueRead"),
         ("In the three-meter game, what advantage does delaying the measurement guarantee?", "BO100.Delay.advantage"),
         ("In the proposed model, how do record swaps change the overlap?", "LinkEcho.product_law"),
         ("When can an extra observation improve a decision?", "IDAGain.grouped_gain_pos_iff"),
@@ -595,6 +617,8 @@ def landing(d):
             job = "[Assumptions and replay](../apps/ida-lab/README.md)"
         if ident == "holding":
             job = f"[Reports and reproduction](../{HOLDING}/CHECKS.md)"
+        if ident == "signal":
+            job = f"[Reports and reproduction](../{SIGNAL}/CHECKS.md)"
         if ident == "observation":
             job = f"[Reports and reproduction](../{OBSERVATION}/CHECKS.md)"
         if ident == "renewal":
@@ -682,6 +706,15 @@ def page(d,lib):
     if lib["id"]=="holding":
         top.extend([f"[Reading order](../{HOLDING}/README.md) · [Reproduction](../{HOLDING}/CHECKS.md) · [Previous studies](observation.md)", "",
                     f"**{len(files)} sources · {sum(f['theorems'] for f in files):,} theorems and lemmas**", ""])
+    if lib["id"]=="signal":
+        top.extend([f"[Reading order](../docs/signal/README.md) · [Reproduction](../{SIGNAL}/CHECKS.md) · "
+                    f"[Source note](../{SIGNAL}/EDITORIAL.md) · [Previous studies](holding.md)", "",
+                    f"**{len(files)} new sources · {sum(f['theorems'] for f in files):,} new theorems and lemmas**", "",
+                    "The index matches each declaration to the saved compiler report. Rebuilding it does not recompile Lean. "
+                    "The combined edition distinguishes R133 Echo.quadraticDifference133 from R125 Echo.quadratic.", "",
+                    "Three studies include copies of IDA proofs. The index compares both the sources and the reports, "
+                    "then keeps the existing entries for [R132 Reach](idalab.md#coveragereach), "
+                    "[R134 Choice](idalab.md#choicechoice) and [R136 Timing](idalab.md#matchtiming).", ""])
     if lib["id"]=="observation":
         top.extend([f"[Reading order](../{OBSERVATION}/README.md) · [Reproduction](../{OBSERVATION}/CHECKS.md) · [Previous studies](return.md)", "",
                     "Next-observation follows R110. Copies of earlier studies in a kit’s Source folder share the entries for the originals.", ""])
@@ -732,7 +765,10 @@ def page(d,lib):
         path,module = f["path"],f["module"]
         top.append(f"| [{module}](#{anchor(module)}) | {esc(f['title'])} | {f['theorems']} |")
         links = f"[Open `{path}`](../{path}) · {f['lines']:,} lines"
-        if lib["id"] in {"measure","return","observation","holding","idalab"}:
+        if lib["id"]=="signal":
+            code = module.split(".")[0].removeprefix("Inside-")
+            links += f" · [{code} guide](../docs/signal/{code}.md)"
+        if lib["id"] in {"measure","return","observation","holding","signal","idalab"}:
             chapter = Path(path).parent/"README.md"
             if not (ROOT/chapter).is_file():
                 chapter = Path(src)/module.split(".")[0]/"README.md"

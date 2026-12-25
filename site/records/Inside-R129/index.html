@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How much can one line reveal? · R129</title>
+<style>
+*{box-sizing:border-box}body{--ink:#152f32;--dim:#455e5c;--teal:#006456;--line:#bccdc6;--orange:#ae3f21;--yellow:#f6d889;background:#f5f5ee;color:var(--ink);font:16px/1.57 system-ui,sans-serif;margin:0}main,header,footer{width:min(1080px,92vw);margin:auto}
+header,footer,.row,.buttons,.read{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header,footer{padding:23px 0;border-bottom:1px solid var(--line)}footer{border-top:1px solid var(--line);padding:26px 0 45px}a{color:var(--teal);text-underline-offset:4px}button,input{cursor:pointer;accent-color:var(--teal)}button{color:var(--ink);border:1px solid var(--line);background:transparent;padding:9px 15px;border-radius:7px;font:600 14px system-ui}button:hover{border-color:var(--teal)}button[aria-pressed=true]{color:white;background:var(--teal);border-color:var(--teal)}input{display:block;width:100%;margin:12px 0 18px}button:focus-visible,input:focus-visible{outline:3px solid #ec9543;outline-offset:3px}
+h1,h2,h3,p{margin:0}h1,h2{text-wrap:balance;font-family:Georgia,serif;line-height:1.08;font-weight:400;letter-spacing:-.035em}h1{font-size:clamp(48px,7.2vw,88px);margin:14px 0}h2{font-size:clamp(30px,4vw,43px);margin:9px 0 18px}h3{font-size:18px}p{color:var(--dim);margin:10px 0 16px}strong{color:var(--ink)}.intro{max-width:790px;padding:44px 0 30px}.intro p{font-size:19px;max-width:740px}.tag,.small{font:700 12px/1.5 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--teal)}.small{color:var(--dim);font-size:11px}.buttons{justify-content:flex-start;gap:7px}.module{display:grid;grid-template-columns:1fr 1.28fr;gap:5%;align-items:center;padding:42px 0;border-top:1px solid var(--line)}.module>*{min-width:0}.dark{background:#0c3839;color:#fafbf6;padding:25px;border-radius:16px}.dark .small{color:#acd2cc}.dark p{color:#d2e2df;margin-bottom:0;font-size:14px}.big{font:500 clamp(32px,4vw,53px)/1.18 Georgia,serif;letter-spacing:-.025em;font-variant-numeric:tabular-nums}.dark .big{color:var(--yellow)}svg{width:100%;display:block;overflow:visible}svg text{font:13px ui-monospace,monospace;fill:#c8deda}.box{background:#e5ede6;border-radius:14px;padding:25px}.read{margin:18px 0 6px}.read b,.row b{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}.number{color:var(--teal);font-size:25px}.bar{background:#c5d7cb;height:10px;border-radius:10px;margin:15px 0;overflow:hidden}.bar i{background:var(--teal);height:100%;display:block}.pair{display:grid;grid-template-columns:1fr 1fr;gap:24px}.pair>div{min-width:0;padding:24px;background:#e7ede6;border-radius:12px}.pair p{font-size:15px}.note{font-size:14px}.last{padding:38px 0;border-top:1px solid var(--line)}.last>p{max-width:780px}nav{display:flex;gap:17px;flex-wrap:wrap;font-size:14px}
+.intro{max-width:980px}.intro p{max-width:805px}.tag{letter-spacing:.09em}.gold{color:var(--yellow)}.dark h3{color:#fff}.buttons{margin:18px 0}.dark .small{letter-spacing:.07em}.bar{margin:10px 0 18px;background:#476768;height:12px}.bar i{background:var(--yellow)}.dark .read{margin-top:8px}.dark .big{margin-top:7px}.row{margin:6px 0}.read b{font-size:17px}input{margin-bottom:14px}.mall{margin-top:15px;color:var(--teal);font-weight:600}footer{font-size:14px}.key{color:#b4dbd5;font-size:13px;display:flex;gap:15px;flex-wrap:wrap;margin:8px 0 15px}#policy{font-size:23px;line-height:1.28}.val{color:var(--yellow);font-weight:600}.pair a{font-size:14px}.rows{display:grid;grid-template-columns:auto auto auto;gap:8px;text-align:right;align-items:center;font-variant-numeric:tabular-nums}.rows>span:nth-child(3n+1){text-align:left}#status{min-height:3.5em}.dark strong{color:#fff}button{padding:9px 12px}
+@media(max-width:780px){.module,.pair{grid-template-columns:1fr;gap:25px}.intro{padding-top:30px}.module{padding:31px 0}.dark,.box,.pair>div{padding:19px}.intro p{font-size:17px}.read{gap:6px}.tag{font-size:12px}h1{font-size:clamp(40px,9vw,56px)}}
+@media(max-width:380px){.rows,.dark .row{font-size:14px}.dark{padding:15px}.row b{font-size:17px}.dark .small{font-size:10px}}
+</style><style>
+h1{font-size:clamp(42px,6.4vw,76px)}.intro{max-width:930px}.intro p{max-width:850px}.big{font-variant-numeric:tabular-nums}#factual{font-size:24px;color:var(--yellow);margin-top:10px;line-height:1.3}
+#chain text{fill:#d3ebe7;font-size:14px}.pairs{display:grid;grid-template-columns:1fr 1fr;gap:15px}.pairs p{font-size:16px}.pairs .big{margin:9px 0}.lamp{display:flex;gap:8px}.lamp i{display:block;width:18px;height:18px;border:2px solid #56877d;border-radius:50%}.lamp .lit{background:var(--yellow);border-color:var(--yellow)}.dark .read{align-items:baseline}.data{font-variant-numeric:tabular-nums;letter-spacing:.015em}.row{gap:6px}#counts .val{font-size:16px}.small{letter-spacing:.06em}.intro p{font-size:19px}#deduce{min-height:4.6em;margin-top:5px}.dark .bar{margin:7px 0 15px}#clock{margin-top:18px}.space{margin-top:24px}#hidden{min-height:75px}
+@media(max-width:430px){.pairs{grid-template-columns:1fr}.dark .read{gap:7px}.dark .data{font-size:14px}.read b{font-size:16px}.buttons{gap:5px}button{padding:8px 10px}.intro p{font-size:17px}.tag{letter-spacing:.04em}.big{font-size:31px}}
+</style><meta name="description" content="In a positive-coupling chain model with n sites, the starting energy and 2n exact shifts of the highest line under an endpoint load identify the chain and dial gain.">
+<!-- discovery:start -->
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R129/">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R129/">
+<meta property="og:title" content="How much can one line reveal? · R129">
+<meta property="og:description" content="In a positive-coupling chain model with n sites, the starting energy and 2n exact shifts of the highest line under an endpoint load identify the chain and dial gain.">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How much can one line reveal? · R129">
+<meta name="twitter:description" content="In a positive-coupling chain model with n sites, the starting energy and 2n exact shifts of the highest line under an endpoint load identify the chain and dial gain.">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta name="twitter:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R129/",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R129/",
+ "name": "How much can one line reveal? · R129",
+ "description": "In a positive-coupling chain model with n sites, the starting energy and 2n exact shifts of the highest line under an endpoint load identify the chain and dial gain.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ },
+ "dateModified": "2026-12-24"
+}
+</script>
+<!-- discovery:end -->
+</head>
+<body><div style="font:500 14px/1.5 system-ui;padding:9px 4%;background:#123f38;color:white"><a style="color:white;text-decoration:underline" href="../../records.html#R129">← R129 · All studies</a> &nbsp; / &nbsp; <a style="color:white;text-decoration:underline" href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/signal-2026-12-25/Inside-R129/index.html">Source</a></div>
+<header><span class="tag">Bounded Observer &nbsp; / &nbsp; R129</span><nav><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/signal/Inside-R129/README.md">Guide</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/signal/Inside-R129/Edge/README.md">Hidden chain</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/signal/Inside-R129/Intent/README.md">IDA</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/signal/Inside-R129/Checks.md">Checks</a></nav></header>
+<main>
+<section class="intro"><div class="tag">25 December 2026 &nbsp; · &nbsp; Daniel John Murray</div>
+<h1>How much can one<br>visible line reveal?</h1>
+<p>Touch the first site of a hidden chain. Follow one energy as it moves. With enough exact readings you can recover every coupled energy, even those you could never observe directly.</p>
+<div class="small">Constructed examples &nbsp; · &nbsp; Conditional results &nbsp; · &nbsp; Offline</div>
+</section>
+<section class="module">
+<div><div class="tag">01 &nbsp; / &nbsp; The hidden chain</div><h2>What lies beyond the band?</h2>
+<p>The starting line sits at zero. Only energies from −⅞ to ⅞ are visible. Choose how much is known about the world outside, then reveal successive readings.</p>
+<div class="buttons" id="bounds"><button id="edge">Known highest line</button><button id="gap">Known gap only</button></div>
+<div class="row"><label for="samples">Positive settings</label><b id="N"></b></div>
+<input id="samples" type="range" min="1" max="7" value="6">
+<p id="deduce"></p>
+<a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/signal/Inside-R129/Edge/Gap.md">Why one more reading matters</a></div>
+<div class="dark"><div class="small">Chain consistent with every reading so far</div>
+<svg id="chain" viewBox="0 0 420 178" role="img" aria-label="Three sites connected in a line, with a highlight at the left end. An energy axis marks the visible band and two inferred energies.">
+<path d="M75 45H345" stroke="#a4cac2" stroke-width="3"/>
+<g fill="#154748" stroke="#a4cac2" stroke-width="2"><circle cx="75" cy="45" r="28" fill="#f6d889" stroke="#f6d889"/><circle cx="210" cy="45" r="28"/><circle cx="345" cy="45" r="28"/></g>
+<g text-anchor="middle"><text x="75" y="50" style="fill:#0c3839">−1</text><text x="210" y="50">−2</text><text x="345" y="50">−1</text><text x="75" y="95">Probe</text>
+<rect x="223" y="109" width="154" height="42" rx="5" fill="#245855"/><path d="M20 130H403" stroke="#a1c7bf"/>
+<g fill="#f6d889"><circle cx="36" cy="130" r="5"/><circle cx="212" cy="130" r="5"/><circle cx="300" cy="130" r="5"/></g>
+<path id="observed" d="M0 111v26" stroke="#fff" stroke-width="3"/>
+<text x="36" y="150">−3</text><text x="197" y="150">−1</text><text x="300" y="150">0</text>
+<text x="300" y="170">visible band</text></g></svg>
+<div class="small">Highest shifted energy observed</div>
+<div class="big" id="outcome"></div><div class="big" id="factual"></div>
+<p id="hidden"></p></div>
+</section>
+
+<section class="module"><div>
+<div class="tag">02 &nbsp; / &nbsp; Four lights</div>
+<h2>A prediction before the last switch.</h2>
+<p>Two lights respond in each of two different regions. Each can miss events and turn on by mistake. The first light alone puts two settings in the wrong order. Their joint patterns recover how often the two regions are occupied relative to each other.</p>
+<div class="buttons" id="loads"><button id="none">Neither</button><button id="one">A</button><button id="two">B</button><button id="all">A + B</button></div>
+<p id="forecast"></p><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/signal/Inside-R129/Readout/README.md">Read the interval test</a></div>
+<div class="dark">
+<div class="row"><div class="small">Probability of light 1</div><span class="val" id="light"></span></div>
+<div class="bar"><i id="brightness"></i></div>
+<div class="small">Recovered ratio at the synthetic centre</div><div class="big" id="ratio"></div>
+<svg viewBox="0 0 400 152" role="img" aria-label="Normalized reciprocal predictions for both switches. The held-out reading fits the square-root interval and misses the logarithm interval.">
+<g fill="#94dcca"><rect x="140.9" y="23" width="99.1" height="15" rx="4"/></g>
+<rect x="245.8" y="63" width="123.9" height="15" rx="4" fill="#e99165"/>
+<rect id="answer" x="141.9" y="103" width="97.7" height="15" rx="4" fill="#f6d889"/>
+<text x="0" y="35">Square root</text><text x="0" y="75">Logarithm</text><text x="0" y="115">Both on</text>
+<path d="M111 130H396" stroke="#9cb5ad"/><text x="110" y="149">1.9</text><text x="185" y="149">2.0</text><text x="265" y="149">2.1</text><text x="345" y="149">2.2</text></svg>
+<p>Intervals for the normalized reciprocal with both switches on. A reference reading is divided by the measured ratio.</p>
+</div></section>
+<section class="module"><div>
+<div class="tag">03 &nbsp; / &nbsp; The common mistake</div><h2>What if both lights fail together?</h2>
+<p>Region X accounts for 10% of a toy history and region Y for 20%. Let a shared failure make Y look blank some of the time. Individual brightness checks cannot reveal the substitution.</p>
+<div class="row"><label for="loss">Shared misses in Y</label><b id="miss"></b></div>
+<input id="loss" type="range" min="0" max="90" value="50" step="1">
+<a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/signal/Inside-R129/Clock/README.md">Compare with the clock shifts</a></div>
+<div class="dark"><div class="pairs"><div><div class="small">Physical X / Y</div><div class="big">0.50</div></div><div><div class="small">Apparent X / Y</div><div class="big" id="apparent"></div></div></div>
+<p id="lesson"></p>
+<p>Tracking the energy shifts of the same regions provides another comparison. It needs reliable line identification and a repeatable ratio of applied strengths.</p>
+</div></section>
+
+<section class="module"><div>
+<div class="tag">04 &nbsp; / &nbsp; I Develop Awareness</div><h2>Did the person still want to return?</h2>
+<p>In both synthetic worlds, 16 of 20 people would still want to resume the same task with a reminder. The same number would still want to resume in quiet. But the people who keep that goal can differ.</p>
+<div class="buttons" id="world"><button id="left">World A</button><button id="right">World B</button></div>
+<p>A person can have excellent reasons to change their mind. This comparison asks about those who would still want the original goal either way.</p>
+<a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/signal/Inside-R129/Intent/README.md">See both hidden tables and the sharp bound</a></div>
+<div class="dark"><div class="small">Visible in both worlds</div>
+<div class="read">Success with reminder <b>11 of 16</b></div>
+<div class="read">Success in quiet <b>9 of 16</b></div>
+<div class="small space">Among the 12 keeping their goal either way</div>
+<div class="big" id="effect"></div><p id="explain"></p><p>These constructed comparisons give no evidence of therapeutic benefit.</p></div>
+</section>
+<section class="last"><h2>Where the result ends</h2><div class="pair"><div><h3>Exact readings and finite precision</h3><p>In the three-site example a six-site rival agrees at five settings. At the sixth, the gap is only about 0.00000017. Real measurements need uncertainty bounds.</p><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/signal/Inside-R129/Edge/README.md">Check the reconstruction</a></div><div><h3>Invisible directions</h3><p>An entire sector can remain invisible if the probe never couples to it. Under a broader class of controls, even whole readings in a finite band can be preserved by a different kinetic law.</p><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/signal/Inside-R129/Rival/README.md">Examine the rival law</a></div></div></section>
+</main><footer><b>R129 · Research in progress</b><nav><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/signal/Inside-R129/Meter/README.md">Apparatus</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/signal/Inside-R129/Cube/README.md">Six readings</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/signal/Inside-R129/Checks.md">Reproduce</a></nav></footer>
+<script>
+const $=s=>document.getElementById(s),show=(s,v)=>$(s).textContent=v
+function bind(g,fn,initial){
+ const buttons=[...$(g).querySelectorAll('button')]
+ for(let b of buttons)b.onclick=()=>{for(let x of buttons)x.setAttribute('aria-pressed',String(b===x));fn(b.id)}
+ $(initial).click()
+}
+let local=false
+function read(){
+ let n=+$('samples').value,limit=local?7:6
+ show('N',n+' of 7');show('outcome',(n/8).toFixed(3))
+ $('observed').setAttribute('transform','translate('+(300+11*n)+' 0)')
+ show('factual',n>=limit?'Three coupled levels identified':'Longer chains still fit')
+ show('deduce',local?'The starting line is followed through a verified empty interval. There may be energies above it. Seven settings suffice here.':'The starting line is the highest energy. Six settings suffice for this chain, with no prior size limit on a rival.')
+ show('hidden',n>=limit?'The inferred energies are 0, −1 and −3. The control gain is 6. No uncoupled levels can be counted.':local?'A seven-site rival with an extra level at 2 matches all six initial shifts.':'A six-site rival matches the first five shifts. The sixth tests the candidate against every longer endpoint chain.')
+}
+bind('bounds',id=>{local=id==='gap';read()},'edge')
+$('samples').oninput=read
+
+bind('loads',id=>{
+ const j=['none','one','two','all'].indexOf(id),v=[10,10.0553,8.0489,6.6256][j]
+ show('light',v.toFixed(4)+'%');$('brightness').style.width=v+'%'
+ show('ratio',(1/Math.sqrt(j+1)).toFixed(6))
+ show('forecast',j===3?'The held-out interval is 1.939865 to 2.061974. It misses the logarithmic forecast. This test uses a ten-part-per-million error envelope.':'Using the first three rows, the square root predicts 1.938630 to 2.062525. The logarithm predicts 2.069763 to 2.224669. Select A + B to reveal the last row.')
+ $('answer').style.visibility=j===3?'visible':'hidden'
+},'none')
+function lose(){
+ const m=+$('loss').value
+ show('miss',m+'%');show('apparent',(.5/(1-m/100)).toFixed(2))
+ show('lesson',m===0?'No shared misses. The two ratios agree.':'Every one of the 16 output probabilities also fits an independent reporter with Y present '+(20*(1-m/100)).toFixed(1)+'% of the time.')
+}
+$('loss').oninput=lose;lose()
+bind('world',id=>{
+ show('effect',id==='left'?'−16.7 points':'+50.0 points')
+ show('explain',id==='left'?'7 of 12 succeed with the reminder and 9 of 12 succeed in quiet.':'11 of 12 succeed with the reminder and 5 of 12 succeed in quiet.')
+},'left')
+</script></body></html>

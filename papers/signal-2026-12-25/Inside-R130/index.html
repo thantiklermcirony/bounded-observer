@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One moving line · R130</title>
+<style>
+*{box-sizing:border-box}body{--ink:#152f32;--dim:#455e5c;--teal:#006456;--line:#bccdc6;--orange:#ae3f21;--yellow:#f6d889;background:#f5f5ee;color:var(--ink);font:16px/1.57 system-ui,sans-serif;margin:0}main,header,footer{width:min(1080px,92vw);margin:auto}
+header,footer,.row,.buttons,.read{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header,footer{padding:23px 0;border-bottom:1px solid var(--line)}footer{border-top:1px solid var(--line);padding:26px 0 45px}a{color:var(--teal);text-underline-offset:4px}button,input{cursor:pointer;accent-color:var(--teal)}button{color:var(--ink);border:1px solid var(--line);background:transparent;padding:9px 15px;border-radius:7px;font:600 14px system-ui}button:hover{border-color:var(--teal)}button[aria-pressed=true]{color:white;background:var(--teal);border-color:var(--teal)}input{display:block;width:100%;margin:12px 0 18px}button:focus-visible,input:focus-visible{outline:3px solid #ec9543;outline-offset:3px}
+h1,h2,h3,p{margin:0}h1,h2{text-wrap:balance;font-family:Georgia,serif;line-height:1.08;font-weight:400;letter-spacing:-.035em}h1{font-size:clamp(48px,7.2vw,88px);margin:14px 0}h2{font-size:clamp(30px,4vw,43px);margin:9px 0 18px}h3{font-size:18px}p{color:var(--dim);margin:10px 0 16px}strong{color:var(--ink)}.intro{max-width:790px;padding:44px 0 30px}.intro p{font-size:19px;max-width:740px}.tag,.small{font:700 12px/1.5 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--teal)}.small{color:var(--dim);font-size:11px}.buttons{justify-content:flex-start;gap:7px}.module{display:grid;grid-template-columns:1fr 1.28fr;gap:5%;align-items:center;padding:42px 0;border-top:1px solid var(--line)}.module>*{min-width:0}.dark{background:#0c3839;color:#fafbf6;padding:25px;border-radius:16px}.dark .small{color:#acd2cc}.dark p{color:#d2e2df;margin-bottom:0;font-size:14px}.big{font:500 clamp(32px,4vw,53px)/1.18 Georgia,serif;letter-spacing:-.025em;font-variant-numeric:tabular-nums}.dark .big{color:var(--yellow)}svg{width:100%;display:block;overflow:visible}svg text{font:13px ui-monospace,monospace;fill:#c8deda}.box{background:#e5ede6;border-radius:14px;padding:25px}.read{margin:18px 0 6px}.read b,.row b{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}.number{color:var(--teal);font-size:25px}.bar{background:#c5d7cb;height:10px;border-radius:10px;margin:15px 0;overflow:hidden}.bar i{background:var(--teal);height:100%;display:block}.pair{display:grid;grid-template-columns:1fr 1fr;gap:24px}.pair>div{min-width:0;padding:24px;background:#e7ede6;border-radius:12px}.pair p{font-size:15px}.note{font-size:14px}.last{padding:38px 0;border-top:1px solid var(--line)}.last>p{max-width:780px}nav{display:flex;gap:17px;flex-wrap:wrap;font-size:14px}
+.intro{max-width:980px}.intro p{max-width:805px}.tag{letter-spacing:.09em}.gold{color:var(--yellow)}.dark h3{color:#fff}.buttons{margin:18px 0}.dark .small{letter-spacing:.07em}.bar{margin:10px 0 18px;background:#476768;height:12px}.bar i{background:var(--yellow)}.dark .read{margin-top:8px}.dark .big{margin-top:7px}.row{margin:6px 0}.read b{font-size:17px}input{margin-bottom:14px}.mall{margin-top:15px;color:var(--teal);font-weight:600}footer{font-size:14px}.key{color:#b4dbd5;font-size:13px;display:flex;gap:15px;flex-wrap:wrap;margin:8px 0 15px}#policy{font-size:23px;line-height:1.28}.val{color:var(--yellow);font-weight:600}.pair a{font-size:14px}.rows{display:grid;grid-template-columns:auto auto auto;gap:8px;text-align:right;align-items:center;font-variant-numeric:tabular-nums}.rows>span:nth-child(3n+1){text-align:left}#status{min-height:3.5em}.dark strong{color:#fff}button{padding:9px 12px}
+@media(max-width:780px){.module,.pair{grid-template-columns:1fr;gap:25px}.intro{padding-top:30px}.module{padding:31px 0}.dark,.box,.pair>div{padding:19px}.intro p{font-size:17px}.read{gap:6px}.tag{font-size:12px}h1{font-size:clamp(40px,9vw,56px)}}
+@media(max-width:380px){.rows,.dark .row{font-size:14px}.dark{padding:15px}.row b{font-size:17px}.dark .small{font-size:10px}}
+</style><style>
+h1{font-size:clamp(44px,7.1vw,85px)}.intro{padding-bottom:40px}.intro p{max-width:760px}.module{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:6%}.chip{color:#7b3419;background:#f5e3d2;border-radius:4px;padding:4px 8px;font-weight:600;font-size:13px}.dark .row b{color:var(--yellow)}.dots{height:57px;display:flex;align-items:center;gap:9px}.dots i{width:clamp(14px,3.4vw,31px);height:clamp(14px,3.4vw,31px);border-radius:50%;border:1px dashed #8ba9a5}.dots i.on{background:var(--yellow);border:0}.dots i:first-child{background:#66d7bb}.small{letter-spacing:.08em}.dark hr{margin:15px 0;border:0;border-top:1px solid #487071}.dark input{accent-color:var(--yellow)}.read b{font-size:18px}.note a{display:inline-block}.number{font-size:22px}.lab{background:#e6eee5;padding:30px;border-radius:15px}.lab .module{border:0;padding:14px 0}.lab .read{margin-top:10px}.lab h2{max-width:690px}.lab .row b{font-size:19px}.lab p{max-width:730px}.lab .dark{align-self:stretch}.fine{font-size:14px}.pink{color:#b65431}.pill{font-size:12px;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--line);padding:4px 9px;border-radius:15px}header nav{font-weight:600}.axis{display:flex;justify-content:space-between;font-size:12px}.bar i{transition:width .15s}.lab svg{margin-top:15px}.box h3{margin-bottom:12px}.metrics{font-variant-numeric:tabular-nums}#readRow{min-height:3em}.points{font-size:13px}svg{font-variant-numeric:tabular-nums}.kicker{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.dark .axis{color:#c8e2dc}
+@media(max-width:780px){.module{grid-template-columns:1fr;gap:20px}.lab{padding:18px}.lab .dark{padding:15px}.dots{gap:6px}.dots i{width:18px;height:18px}.lab .dark .row b{font-size:16px}.lab .buttons{gap:6px}.lab button{padding:8px 10px}.lab .big{font-size:36px}.lab .module{padding:5px 0}header,footer{gap:10px}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style></head>
+<body>
+<header><div class="tag">Bounded Observer &nbsp; / &nbsp; R130</div><nav><a href="README.md">Research guide</a><a href="Checks.md">Proofs</a><a href="Receipt/README.md">IDA study</a></nav></header>
+<main>
+<section class="intro"><div class="kicker"><span class="chip">Mathematical model</span><span class="small">25 December 2026 &nbsp; / &nbsp; Daniel John Murray</span></div>
+<h1>One moving line.<br>How much is hidden?</h1>
+<p>Watch a single energy move as a dial turns. Nine readings can force a model to contain at least five distinct levels. They can also make a system with infinitely many levels look exactly like five.</p>
+<a href="Probe/Example.md">Read the counting argument</a> &nbsp; · &nbsp; <a href="#ida">Explore the separate mind experiment</a></section>
+
+<section class="module">
+<div><span class="tag">01 &nbsp; / &nbsp; Calibrate</span><h2>Wait for a second line to arrive.</h2>
+<p>Start at a visible energy. As the local load rises, that line moves up. The first time the original energy appears again, a lower line has reached it. This marks one full turn of the boundary response.</p>
+<label class="read" for="knob">Fraction of first return <b id="percent"></b></label>
+<input id="knob" type="range" min="0" max="100" step="1" value="65">
+<div class="buttons"><button id="start">Start</button><button id="next">First return</button></div>
+<a href="Probe/README.md">Why the return sets the scale</a></div>
+<div class="dark"><div class="small">Two neighbouring lines &nbsp; / &nbsp; schematic</div>
+<svg viewBox="0 0 390 210" role="img" aria-label="Two rising lines. As the first moves away, its neighbour arrives at the starting energy.">
+<path d="M30 101H366" stroke="#bae1da" stroke-dasharray="4 5"/><text x="35" y="58">Starting energy</text><path d="M37 66V96" stroke="#c3dbd6" fill="none"/>
+<path d="M30 101L360 21" stroke="#f6d889" fill="none" stroke-width="2"/><path d="M30 181L360 101" stroke="#69cfb6" fill="none" stroke-width="2"/>
+<path id="guide" stroke="#acc5bf" stroke-width="1"/><circle id="up" r="7" fill="#f6d889"/><circle id="down" r="7" fill="#69cfb6"/>
+<text x="30" y="205">0</text><text x="193" y="205" text-anchor="middle">Dial setting</text><text x="360" y="205" text-anchor="end">100%</text></svg>
+<p id="readRow" aria-live="polite"></p></div></section>
+<section class="module">
+<div><span class="tag">02 &nbsp; / &nbsp; Count</span><h2>Turn down the precision.</h2>
+<p>Use the same nine simulated shifts at a tenth through nine tenths of the return. Which small models can the measurements rule out?</p>
+<div class="buttons"><button id="energy" aria-pressed="true">Round the shifts</button><button id="ratio" aria-pressed="false">Vary dial error</button></div>
+<label for="precision" class="read"><span id="unit"></span> <b id="val"></b></label>
+<input id="precision" type="range" min="0" max="8" value="6">
+<p id="limits" class="fine"></p><a href="Probe/check.txt">See the interval tests</a></div>
+<div class="dark"><div class="small">Certified minimum from this test</div>
+<div class="big">At least <span id="outcome"></span> levels</div><div class="dots" id="dots" aria-hidden="true"></div>
+<div class="key"><span>● Starting pole</span><span class="gold">● Further poles required</span></div>
+<hr><p id="explain"></p><p>At exact precision, five poles plus a constant can reproduce all nine shifts. This counts the response of the hidden part, excluding the probe.</p></div>
+</section>
+
+<section class="module">
+<div><span class="tag">03 &nbsp; / &nbsp; Predict</span><h2>Hide the fourth reading.</h2>
+<p>The dial is at 40%. Bound the shift from the other settings and a gap bound from the ninth. Increase the number of training readings and compare the prediction with the hidden value.</p>
+<div class="buttons"><button id="n3">3 readings</button><button id="n5">5 readings</button><button id="n7">7 readings</button></div>
+<a href="Probe/predict.py">Inspect the inputs</a> &nbsp; · &nbsp; <a href="Interior/README.md">Interval proof</a></div>
+<div class="box metrics"><span class="small">Energy shift × 10⁹ &nbsp; / &nbsp; cell units</span>
+<div class="read"><b id="bracket"></b></div>
+<p id="rangeText" class="fine"></p>
+<button id="reveal" aria-expanded="false">Reveal fourth reading</button>
+<div id="truth" hidden><p><strong>188.313927</strong> rounded. The entire bin is inside the interval. The example is nearly linear. The test certifies a range for other compatible interiors too.</p></div></div></section>
+<section class="lab" id="ida"><span class="tag">IDA &nbsp; / &nbsp; A separate question about attention</span>
+<h2>Would a reliable way back help you let go?</h2>
+<p>Imagine a game. Losing a task label costs one point. A guaranteed backup has a price. A forecast arrives either before or after you choose. The chance of losing the automatic copy starts at 40% and updates to either 10% or 70%, each equally likely.</p>
+<div class="module"><div>
+<label for="cost" class="read">Price of a backup <b id="price"></b></label>
+<input type="range" min="0" max="100" value="25" id="cost" step="1">
+<div class="buttons"><button id="cheap">0.25</button><button id="peak">0.40</button><button id="dear">0.55</button></div>
+<p class="fine">The player minimizes expected lost points and skips buying at a tie. The choice of tie rule can change the backup rate. It leaves the expected score unchanged.</p>
+<a href="Receipt/README.md">Read the proposed experiment</a></div>
+<div class="dark"><div class="small">Expected points saved by early information</div>
+<div class="big" id="gain" aria-live="polite"></div>
+<div class="read">Backup use with late forecast <b id="late"></b></div><div class="bar"><i id="latebar"></i></div>
+<div class="read">Backup use with early forecast <b id="early"></b></div><div class="bar"><i id="earlybar"></i></div>
+<p id="meaning"></p></div></div>
+<p><strong>Try 0.25 and 0.55.</strong> Both save the same number of points. The direction of the behaviour change reverses. To learn whether someone actually finds it easier to pause, ask them and measure what they could choose to do. This calculator has no human data, sensors or therapeutic function.</p></section>
+<section class="last"><div class="pair"><div><h3>What if the probe is tiny?</h3><p>Even a very narrow load can give a detectable error compared with a point contact.</p><a href="Point/README.md">Width and material limits</a></div><div><h3>What if we use several sites?</h3><p>Two graphs can agree at every site yet disagree when two sites are driven together.</p><a href="Ports/README.md">The three-energy check</a></div></div></section>
+</main><footer><span>Ongoing research · Synthetic examples</span><nav><a href="Checks.md">Verification</a><a href="README.md">All results</a></nav></footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),set=(id,t)=>$(id).textContent=t,press=(id,t)=>$(id).setAttribute('aria-pressed',String(t));
+function draw(){
+ let v=+$('knob').value,x=30+3.3*v;
+ set('percent',v+'%');$('guide').setAttribute('d','M'+x+' 15V184');
+ ['up','down'].forEach((k,i)=>{$(k).setAttribute('cx',x);$(k).setAttribute('cy',101+80*i-.8*v)});
+ set('readRow',v===0?'The gold line starts at the reference energy.':v===100?'The green neighbour has arrived. The gold line continued upwards.':'Neither visible line is at the starting energy. A missed crossing would spoil the calibration.');
+}
+$('knob').oninput=draw;
+$('start').onclick=()=>{$('knob').value=0;draw()};
+$('next').onclick=()=>{$('knob').value=100;draw()};
+let mode='energy';
+function count(){
+ const n=+$('precision').value, k=[2,2,3,3,4,4,5,5,5][n],e=mode==='energy';
+ press('energy',e);press('ratio',!e);set('unit',e?'Shift decimal places':'Absolute ratio error');set('val',e?n+8:'10^−'+(n+2));
+ set('limits',e?'Exact dial ratios. The shift error is at most half a unit in the last place.':'Shifts rounded to 18 decimal places. Each dial ratio can vary within the selected error.');
+ set('outcome',k);$('dots').replaceChildren();
+ for(let i=0;i<5;i++){let dot=document.createElement('i');if(i<k)dot.className='on';$('dots').append(dot)}
+ set('explain',k===5?'The lower and upper bounds meet. Five is the smallest compatible finite response.':'A weaker certificate leaves room for uncertainty. An unresolved level may still be present.');
+}
+for(const k of ['energy','ratio'])$(k).onclick=()=>{mode=k;count()};
+$('precision').oninput=count;
+function show(k){
+ const bounds={3:'177.71754520 – 198.91030780',5:'187.25428837 – 189.37356463',7:'188.30862830 – 188.31922470'};
+ for(let i of [3,5,7])press('n'+i,i===k);set('bracket',bounds[k]);
+ set('rangeText','The residual has opposite signs at these trial bounds using settings '+({3:'2, 3, 5',5:'1, 2, 3, 5, 6',7:'1, 2, 3, 5, 6, 7, 8'})[k]+'.');
+}
+for(let i of [3,5,7])$('n'+i).onclick=()=>show(i);
+$('reveal').onclick=()=>{let visible=$('truth').hidden;$('truth').hidden=!visible;$('reveal').setAttribute('aria-expanded',String(visible));set('reveal',visible?'Hide fourth reading':'Reveal fourth reading')};
+function cost(){
+ const c=+$('cost').value,late=c<40?100:0,early=c<10?100:c<70?50:0;
+ const g=Math.max(0,Math.min(c-10,70-c))/200;
+ set('gain',g.toFixed(3));set('price',(c/100).toFixed(2));
+ for(let [k,v] of [['late',late],['early',early]]){set(k,v+'%');$(k+'bar').style.width=v+'%'}
+ set('meaning',g===0?'No strict improvement in this game. A tie can still change behaviour.':(early>late?'More':'Fewer')+' backups, fewer points lost. The game has no measure of calm.');
+ for(let [k,n] of [['cheap',25],['peak',40],['dear',55]])press(k,c===n);
+}
+for(let [k,n] of [['cheap',25],['peak',40],['dear',55]])$(k).onclick=()=>{$('cost').value=n;cost()};
+$('cost').oninput=cost;
+draw();count();show(7);cost();
+</script></body></html>

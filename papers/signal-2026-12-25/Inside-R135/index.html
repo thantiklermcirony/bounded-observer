@@ -1,0 +1,141 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Three observers · Bounded Observer R135</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ed;color:#162e34;font:17px/1.58 system-ui,sans-serif}header,main,footer{width:min(1100px,90%);margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding:1.5rem 0;border-bottom:1px solid #aab7b5}a{color:#116359;text-underline-offset:.2em}
+header b,.eyebrow{font:700 .76rem/1.5 system-ui;letter-spacing:.15em;text-transform:uppercase}nav a{margin-right:1em}nav{font-size:.92rem}
+h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.03;letter-spacing:-.045em;margin:.35em 0}
+h1{font-size:clamp(2.9rem,6.25vw,5.6rem)}h2{font-size:clamp(2.1rem,4vw,3.25rem)}.eyebrow{color:#a04b31}section{padding:clamp(2rem,5vw,4.8rem) 0;border-bottom:1px solid #aab7b5}
+.pair{display:grid;grid-template-columns:1fr 1.18fr;gap:clamp(1.5rem,5vw,5rem);align-items:center}.pair>*{min-width:0}p{max-width:65ch}small,.explain{font-size:.9rem}
+.lab{background:#102f36;color:#f3f2e9;padding:clamp(1rem,3.1vw,2rem);border-radius:18px;box-shadow:0 15px 30px #0a272414}
+label{font-weight:650;font-size:.93rem;display:block;margin-top:.7rem}select,input{display:block;width:100%;margin:.4rem 0 1rem;accent-color:#72dcc5}
+select{border:1px solid #8ba3a7;background:#1b4048;color:#fff;padding:.6rem;font:inherit;border-radius:6px}
+svg{width:100%;display:block;margin:.6rem 0 1.35rem}.lab text{font:16px system-ui;fill:#e8f1ed}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:.5em}
+.metrics div{border-top:1px solid #70898b;padding-top:.8rem;font-size:.86rem}
+.metrics b{font:500 clamp(1.23rem,3vw,2.06rem) ui-monospace,monospace;display:block;color:#ffbb93;letter-spacing:-.03em}.metrics div+div b{color:#92ead8}
+#gap{font:500 2.75rem Georgia,serif;color:#92ead8;display:block}
+output{float:right;color:#92ead8;font-variant-numeric:tabular-nums}button{cursor:pointer;padding:.56rem .8rem;border:1px solid #95aba8;background:transparent;font:inherit;font-size:.9rem;color:white;border-radius:6px}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:2em}.cols h3{font-size:1.1rem;line-height:1.3}.cols p{font-size:.96rem}
+footer{padding:2rem 0 4rem;font-size:.87rem}footer a{margin-right:.9em}
+@media(max-width:800px){.pair,.cols{grid-template-columns:1fr}.cols{gap:.6rem}select{font-size:.95rem}nav a{display:inline-block}h1 br{display:none}}
+
+.lab h3{margin:.1rem 0;font-size:1.1rem;font-weight:570}.lab .eyebrow{color:#a1e3d4;font-size:.76rem}
+.chip{display:inline-block;color:#f4f1e6;font-weight:600;background:#215252;padding:.27em .72em;border-radius:6px;font-size:.85rem;margin:.2em 0}
+.lab span#verdict,.lab span#fallverdict{display:block;padding-top:1rem;font-size:.97rem;font-weight:600}
+button:hover,button[aria-pressed=true]{background:#255563;color:white}
+button{margin:.16rem 0}.readout{margin:1rem 0;padding:1rem 0;border-block:1px solid #719196}
+.readout b{font:500 clamp(1.6rem,3vw,2.4rem) ui-monospace,monospace;display:block;color:#99e8d7}
+strong{font-weight:670}svg{margin:1rem 0}.lab label{margin:.8rem 0 0}
+#real{background:#ffcf99;border:none;color:#243745}
+.sec{display:flex;flex-wrap:wrap;gap:.5rem}
+#states text{font:500 17px system-ui}.lab input{cursor:pointer}
+#offsetViz text{font:500 17px system-ui}
+@media(max-width:400px){.metrics div{font-size:.77rem}header{gap:.45rem}#states text,#offsetViz text{font-size:20px}}
+</style></head>
+<body><header><b>Bounded Observer &nbsp; / &nbsp; R135</b><nav><a href="README.md">Paper</a><a href="Frame/Joined.md">Combined theorem</a><a href="Checks.md">Reproduce</a></nav></header>
+<main>
+<section class="pair">
+<div>
+<div class="eyebrow">01 &nbsp; / &nbsp; A test of motion</div>
+<h1>Three observers. <br>One missing <br>reading.</h1>
+<p>Two identical bodies move in opposite directions. The middle observer says each cost the same energy <em>K</em> to set in motion.</p>
+<p><strong>How much energy would one moving observer assign to matching the motion of the other?</strong></p>
+<p>If energy cost is squared distance on a flat map of these states, the answer cannot exceed four times <em>K</em>. The two legs of a triangle cannot add up to less than the third.</p>
+<p>Try the laser readings from a real experiment. Then change the precision to see what would hide the difference.</p>
+<a href="Frame/README.md">Check the assumptions</a>
+</div>
+<div class="lab">
+<div class="eyebrow" id="mode">Lithium-ion optical input</div>
+<svg id="states" viewBox="0 0 440 176" role="img" aria-label="Three observers. Each side costs K from the central observer. The outer pair has a cost to predict.">
+<path d="M49 76H391M66 107Q220 196 374 107" fill="none" stroke="#86afa9" stroke-width="2"/>
+<path d="M24 44H80M24 44L35 35M24 44L35 53M416 44H360M416 44L405 35M416 44L405 53" stroke="#ffbe87" stroke-width="2.4" fill="none"/>
+<g stroke="#112e37" stroke-width="5"><circle cx="52" cy="76" r="18" fill="#f1ad80"/><circle cx="220" cy="76" r="18" fill="#8adcc7"/><circle cx="388" cy="76" r="18" fill="#f1ad80"/></g>
+<g text-anchor="middle"><text x="220" y="33">Middle</text><text x="130" y="64">K</text><text x="310" y="64">K</text><text x="220" y="132" id="arc"></text></g>
+</svg>
+<div class="metrics"><div>Flat upper limit<b>4 × K</b></div><div>Predicted ratio<b id="ratio"></b></div></div>
+<svg id="bars" viewBox="0 0 440 62" role="img" aria-label="Flat limit in orange and predicted comparison in green">
+<rect fill="#ffc096" x="2" y="5" rx="5" width="288" height="18"/>
+<rect id="top" fill="#94e2ce" x="2" y="36" rx="5" width="320" height="18"/>
+<path stroke="#eeefe3" stroke-width="1.5" stroke-dasharray="4 3" d="M290 0V62"/>
+</svg>
+<label for="amount">Predicted excess over four <output id="excess" for="amount"></output></label>
+<input type="range" id="amount" min="0" max="50" step=".01" value="3.13">
+<div class="sec"><button id="flat" type="button">Flat case</button><button type="button" id="real">Lithium data</button><button id="large" type="button">Large contrast</button></div>
+<label for="noise">Error bound on each cost <output for="noise" id="no"></output></label>
+<input type="range" id="noise" min="0" max="20" step=".05" value="1">
+<div aria-live="polite"><span id="verdict"></span><small id="cut"></small></div>
+</div></section>
+<section class="pair">
+<div><div class="eyebrow">02 &nbsp; / &nbsp; What was observed</div>
+<h2>Four frequencies set the target.</h2>
+<p>Lithium ions in a storage ring interacted with beams travelling in opposite directions. The two measured resonance ratios almost exactly multiply to one.</p>
+<p>In the proposed comparison, the two ratios <em>added</em> together, plus two, predict the missing energy ratio. That connection requires the optical readings to measure the same gains that govern energy transfer, as well as reflection and reciprocal energy readings.</p>
+<a href="Frame/README.md">Measurements, source and uncertainty</a></div>
+<div>
+<p class="eyebrow">Reference frequency / laboratory frequency</p>
+<h2 style="font-size:clamp(1.55rem,3vw,2.85rem)">0.70309815 &nbsp;+&nbsp; 1.42227653<br>+ 2 &nbsp;=&nbsp; 4.12537468</h2>
+<p><strong>The energy comparison remains unmeasured in that experiment.</strong> This number is also predicted by special relativity. No new particle or departure from relativity is claimed.</p>
+<p class="explain">The controls show hypothetical central energy readings and symmetric bounds. Real errors in matching motion, clock response and energy transfer would need their own budgets.</p>
+</div></section><section class="pair">
+<div><div class="eyebrow">03 &nbsp; / &nbsp; Changing what gravity sees</div>
+<h2>An offset that follows the material.</h2>
+<p>Two particles of inertia 10 become one particle of inertia 19. Two rays carry away the remaining unit. Add a hidden energy to each initial particle and twice as much to the product.</p>
+<p>The conversion still balances. Could the two kinds of matter fall differently? That depends on which quantity the field responds to.</p>
+<p>Try removing the binding energy. Even a field that sees the proposed offsets can then give identical accelerations.</p>
+<a href="Frame/Joined.md">Read the combined implication</a></div>
+<div class="lab">
+<div class="eyebrow">Illustrative model &nbsp; / &nbsp; Scaled units</div>
+<svg id="offsetViz" viewBox="0 0 440 138" role="img" aria-label="Two particles combine into one particle and optional outgoing rays"><g fill="#8edecb"><circle cx="44" cy="35" r="27"/><circle cx="44" cy="101" r="27"/></g>
+<path d="M83 35L174 68 83 101M173 68H221" fill="none" stroke="#a2c9c6" stroke-width="2"/><circle cx="267" cy="68" r="42" fill="#fac08f"/>
+<path id="rays" d="M318 66L397 22M318 71L397 113" stroke="#fac08f" fill="none" stroke-width="2"/>
+<g text-anchor="middle" style="font-weight:700"><text x="44" y="41" style="fill:#0c3842">10</text><text x="44" y="107" style="fill:#0c3842">10</text><text id="mass" x="267" y="74" style="fill:#0c3842">19</text><text x="380" y="74" id="release">+ 1</text></g></svg>
+<label for="field">What couples to gravity?</label>
+<select id="field"><option value="rest">Rest energy with the offset</option><option value="inertia">Measured inertia alone</option></select>
+<label for="shift">Offset per initial particle <output id="add" for="shift"></output></label>
+<input type="range" min="-2" max="2" step=".05" value="1" id="shift">
+<div class="sec"><button id="binding" aria-pressed="true" type="button">One unit released</button><button id="none" aria-pressed="false" type="button">No release</button></div>
+<div class="readout" aria-live="polite">Relative difference in fall magnitude<b id="eta"></b><span id="fallverdict"></span></div>
+<small>Two possible coupling laws shown separately. Neither is established by this illustration.</small>
+</div></section>
+<section>
+<div class="eyebrow">04 &nbsp; / &nbsp; Check the evidence</div>
+<h2>Three different kinds of result</h2>
+<div class="cols">
+<article><h3><a href="Ledger/README.md">A geometry reconstructed</a></h3><p>Use a table of costs to predict missing entries. The calculation recovered 216 hidden pairs on synthetic tables. Failing the flat test concerns states of motion, not the shape of the cosmos.</p></article>
+<article><h3><a href="Ticks/README.md">A clock can mislead</a></h3><p>Even a very clear quantum signal can give a biased estimate. A second experiment looks for a transfer with no net change in energy.</p></article>
+<article><h3><a href="Evidence/README.md">Comparing real ions</a></h3><p>Five reported frequency ratios and binding inputs constrain one proposed offset. The sensitivity range includes zero. <a href="Evidence/Scale.md">Two recoil calibrations disagree</a> at the tabulated widths.</p></article>
+</div></section>
+</main><footer>Daniel John Murray · Bounded Observer · 25 December 2026 · Conditional research. No new laboratory measurements.</footer>
+<script>
+const find=id=>document.getElementById(id),put=(id,s)=>find(id).textContent=s;
+const ratio=2+546455143/777210326.98+546474960.7/384225534.98;
+let useData=true,bound=true;
+function draw(){
+ const r=useData?ratio:4*(1+Number(find('amount').value)/100);
+ const f=Number(find('noise').value)/100;
+ const cutoff=(r-4)/(r+4);
+ put('mode',useData?'Lithium-ion optical input':'Hypothetical energy comparison');
+ put('no',(f*100).toFixed(2)+'%');put('ratio',r.toFixed(5));put('arc',r.toFixed(4)+' × K');put('excess',((r/4-1)*100).toFixed(3)+'%');
+ find('top').setAttribute('width',72*r);
+ put('verdict',r*(1-f)>4*(1+f)?'The ranges exclude the flat upper limit.':'The flat upper limit remains possible.');
+ put('cut',cutoff>0?'Each error bound must be below '+(cutoff*100).toFixed(4)+'% for separation in this example.':'At exactly four, the models agree on this comparison.');
+}
+find('amount').oninput=()=>{useData=false;draw()};
+find('noise').oninput=draw;
+find('real').onclick=()=>{useData=true;find('amount').value=(ratio/4-1)*100;draw()};
+find('flat').onclick=()=>{useData=false;find('amount').value=0;draw()};
+find('large').onclick=()=>{useData=false;find('amount').value=40;draw()};
+function fall(){
+ const q=bound?1:0,m=20-q,t=+find('shift').value;
+ const r=find('field').value==='rest'?t:0;
+ const a=1+r/10,b=1+2*r/m,v=2*Math.abs(a-b)/(a+b);
+ put('mass',m);put('release','+ '+q);put('add',t.toFixed(2));put('eta',(v*100).toFixed(5)+'%');
+ find('rays').style.visibility=bound?'visible':'hidden';
+ find('binding').setAttribute('aria-pressed',String(bound));find('none').setAttribute('aria-pressed',String(!bound));
+ put('fallverdict',v>1e-10?'An ideal fall comparison could see the offset.':!t?'No offset has been added.':!q?'The offset is the same fraction of each inertia.':'This coupling is blind to the offset.');
+}
+find('shift').oninput=find('field').onchange=fall;
+find('binding').onclick=()=>{bound=true;fall()};
+find('none').onclick=()=>{bound=false;fall()};
+draw();fall();
+</script></body></html>

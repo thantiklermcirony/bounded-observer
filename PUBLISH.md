@@ -1,5 +1,7 @@
 # Maintaining the public edition
 
+The [R128–R140 collection](papers/signal-2026-12-25/README.md) includes its own [verifier](papers/signal-2026-12-25/verify.py) and an [editorial record](papers/signal-2026-12-25/EDITORIAL.md). Keep the original study archives and combined copy distinct. Run **python -B papers/signal-2026-12-25/verify.py --portable**. The [proof directory](proofs/signal.md) counts the already indexed IDA copies only once. Rebuild the proof index before running **python site/build_observation.py --profile ../profile/README.md**. The study metadata and chart are in **site/signals140.py**. The publication build generates navigable copies in [docs/signal](docs/signal/README.md).
+
 For [R117–R127](papers/records-2026-12-25/README.md), run **python -B papers/records-2026-12-25/verify.py --portable** from the repository root. The [reproduction directory](papers/records-2026-12-25/CHECKS.md) lists each source and saved report. Keep every individual study together with its ZIP, digest, guide and replay log. The full collection has its own [receipt](papers/Bounded-Observer-R117-R127.zip.sha256).
 
 **site/holding.py** describes the 25 December reading routes. After rebuilding **proofs/build_index.py**, the same **site/build_observation.py** command below refreshes both dated editions and the profile. The 25 December formatted copies live in [docs/holding](docs/holding/README.md). The [IDA lab](apps/ida-lab/README.md) has its own scope and reproduction instructions.

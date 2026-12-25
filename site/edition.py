@@ -7,6 +7,7 @@ import navigation as nav
 import record_pages
 import observation as obs
 import holding as saved
+import signals140 as signal
 import discovery as d
 
 S=Path(__file__).resolve().parent
@@ -73,6 +74,7 @@ def quick_links():
     groups=[
         ("Start here", '<circle cx="16" cy="16" r="13"/><path d="M5 19Q14 5 26 12Q25 24 5 19Z"/><circle class="dot" cx="23" cy="11" r="3"/>', [
             ('records.html','25 December · All new papers, proofs and models'),
+            ('records.html#signal',signal.SPAN+' · The cost of a signal'),
             ('records.html#holding',saved.SPAN+' · Keeping the first answer'),
             ('records.html#observation',obs.SPAN+' · Which laws can a detector see?'),
             ('records.html#return','R78–R101 · What the record keeps'),
@@ -120,17 +122,27 @@ def home():
 <h1>What can you know <em>from inside?</em></h1>
 <p class="intro">Before choosing a geometry, ask what an observer inside the world can actually compare. One exchange rule gives a finite matrix description. How much further can we get when the clock and the memory have to obey the same law?</p>
 <div class="actions"><a class="button" href="records.html">Explore the research <span aria-hidden="true">→</span></a><a class="jump" href="#quick-links">Quick links <span aria-hidden="true">↓</span></a></div>
-<p class="author"><a href="records/Inside-R127/index.html">Try R127</a> · <a href="ida-lab.html">IDA lab</a> · <a href="ida-card.html">Try a bookmark</a> · <a href="ida-lab.html#return-study">The reminder study</a> · <a href="ida-lab.html#choice-audit">What can a sensor add?</a> · <a href="ida-lab.html#two-ways">Can I stay, too?</a> · <a href="ida-lab.html#match-test">Test the timing</a> · <a href="echo.html">Compare echoes</a> · <a href="observer.html">Check your map</a> · <a href="#first-result">First proof</a> · <a href="intro.pdf">Introduction (PDF)</a></p></div>
+<p class="author"><a href="records/Inside-R140/index.html">Try R140</a> · <a href="ida-lab.html">IDA lab</a> · <a href="ida-card.html">Try a bookmark</a> · <a href="ida-lab.html#return-study">The reminder study</a> · <a href="ida-lab.html#choice-audit">What can a sensor add?</a> · <a href="ida-lab.html#two-ways">Can I stay, too?</a> · <a href="ida-lab.html#match-test">Test the timing</a> · <a href="echo.html">Compare echoes</a> · <a href="observer.html">Check your map</a> · <a href="#first-result">First proof</a> · <a href="intro.pdf">Introduction (PDF)</a></p></div>
 <img class="heropic" width="620" height="610" src="media/return.svg" alt="An observer sends a signal from a ridge and receives a return from across the sky."></div>
 <div class="strip"><em>Go out. Come back. Compare.</em><span class="footnote">Working research · Independent review open</span></div></div>
 <div class="wrap">'''
+    body+=block('When does a perfect answer disappear?', '''<p><strong>R140 · One source, two paths.</strong> A single quantum can produce two waves. Neither counter alone can tell which sign was set at the source. Together, at one instant, they give the right answer on every run. The energy can flow back and erase both marks.</p>
+    <figure style="margin:1.5em 0"><a href="records/Inside-R140/index.html"><img src="media/r140-record.svg" width="800" height="370" style="width:100%;max-width:800px;height:auto" alt="The chance of a readable sign reaches 100% near time 7.273, then falls to 57.6% at time 20."/></a><figcaption>Each point is a first inspection in a finite quantum model. Choose a time to try the two counters.</figcaption></figure>
+    <p><strong>What did we put in?</strong> A quantum law, calibrated paths and two blank registers. What comes out is the time at which their comparison is perfect and a bound on how long it is useful. A separate wave calculation shows how combining counts too early can hide the answer.</p>
+    <p>Follow the route from <a href="records/Inside-R129/index.html">one moving spectral line</a> to <a href="records/Inside-R135/index.html">the geometry of motion</a>, <a href="records/Inside-R137/index.html">seven particle labels</a> and <a href="records/Inside-R138/index.html">a clock built from waves</a>. Each step names its own assumptions. Deriving them all from one physical law remains open.</p>'''+links([
+        ('records/Inside-R140/index.html','Try the counters'),
+        (signal.READ_URL+'Inside-R140/Memory/README.md','Check the perfect instant'),
+        (signal.READ_URL+'Inside-R140/Evidence/README.md','Compare optical data'),
+        ('records.html#signal',signal.SPAN+' in order'),
+        (G+'proofs/signal.md','655 Lean statements'),
+        (signal.URL+'CHECKS.md','Reproduce the results')]),'shared-sign')
     body+=block('Will the first answer still be there?', '''<p><strong>R127 · A record without choosing the time.</strong> A signal passes a detector, reflects and passes it again. The second visit can undo the first mark. A correct reading on the outward journey tells us surprisingly little about what a later visitor will see.</p>
     <p>In a two-lane simulation, both detectors click with probability above <strong>99.97%</strong> on the first pass. A phase applied before the switch separates their histories. In the largest box the long-time click fractions are <strong>50% and 88.25%</strong>.</p>
     <figure style="margin:1.5em 0"><a href="media/r127-time.svg"><img src="media/r127-time.svg" width="800" height="352" style="width:100%;max-width:800px;height:auto" alt="Over one trip both means are 76.81%. Over 100,000 trips the means are 50.00% and 76.52%."/></a><figcaption>For a box of length 512, both runs average 76.81% over the first trip. After 100,000 trips they average 50.00% and 76.52%. Open the chart for a larger view.</figcaption></figure>
     <p>Now require the first answer to survive 10,000 visits, even when the later signals change. With seventeen possible answers, a pure blank and fixed reversible updates, the smallest exact memory has <strong>170,001 distinguishable levels</strong>. The proof gives a matching construction.</p>
     <p>A separate stationary counter exceeds 99.99% accuracy in one engineered example. Its energy cost, the construction for the first answer and the simulation belong to three distinct calculations. Quantum dynamics and calibrated controls are supplied.</p><br>'''+links([
         ('records/Inside-R127/index.html','Try R127'),
-        (saved.READ_URL+'R127.md','Latest guide'),
+        (saved.READ_URL+'R127.md','R127 guide'),
         (saved.READ_URL+'Inside-R127/Bench/README.md','Compare the detectors'),
         (saved.READ_URL+'Inside-R127/Visits/README.md','Prove the memory cost'),
         (saved.READ_URL+'Inside-R127/Plateau/Cost.md','Count the energies'),
@@ -201,7 +213,7 @@ def home():
     body+=block('Which measurement makes the difference?', '<p>In archived qubit readings, saving both inputs helped a forecast. Saving the selected bit lost that advantage. In a separate wave model, seven complete spectra decide whether two speed limits coincide.</p><br>'+links([('papers.html#measurements','21 working papers and notes'),(G+'papers/records-2026-12-20/FINDINGS.md','Findings and corrections'),(G+'papers/records-2026-12-20/CHECKS.md','Reproduce the checks')]),'measurements')
     body+=block('What would change our minds?',f'''<p>The key open question is whether one account of a physical system can predict both how a body moves and how its boundary records change. The mathematics gives conditional results. A distinct physical prediction still needs to face an independent measurement.</p>
     <div class="shelf">'''+''.join(f'<a href="claims.html?kind={k}"><em>{marks[k]}</em>{v}</a>' for k,v in zip(kinds,["Proved under premises","Derivations under review","Hypotheses","Failed extensions"]))+f'''</div><p class="quiet">The register covers {len(claims)} selected claims. The proof directory counts formal statements separately.</p>'''+links([('proofs.html','Find a Lean statement'),('claims.html?kind=F','Read the failures'),('papers.html','Read the papers')]),'failed')
-    return shell('index','What can you know from inside?', 'Daniel John Murray’s Bounded Observer asks when a detector keeps the first answer. Explore physical clocks, exact memory costs, quantum models, Lean proofs and open tests through R127.',body+'</div>')
+    return shell('index','What can you know from inside?', 'Daniel John Murray’s Bounded Observer asks what an observer inside the world can infer from a finite record. Explore quantum clocks, geometry, memory, evidence and Lean proofs through R140.',body+'</div>')
 
 def observer():
     law=G+O+'formal/InsideKernel/Law.lean'
@@ -269,7 +281,7 @@ def perspective():
 
 def labs():
     body=op('Models and experiments','The Observatory','Every extension starts with a question. What record is available, which comparison would change the answer, and what happened when the idea was tested?')
-    body+=links([('records.html','25 December · Interactive collection'),('records/Inside-R127/index.html','Try R127'),('records/Inside-R112/index.html','Try R112'),('records/Inside-R111/index.html','Turn the wave'),('records/R101/Explore/index.html','Explore R101'),('records/00-RELAY.html','Copy a record'),('records/00-ODDS.html','Remember a lap'),('records/00-ATLAS.html','Test two-way influence')])
+    body+=links([('records.html','25 December · Interactive collection'),('records/Inside-R140/index.html','Try R140'),('records/Inside-R127/index.html','Try R127'),('records/Inside-R112/index.html','Try R112'),('records/Inside-R111/index.html','Turn the wave'),('records/R101/Explore/index.html','Explore R101'),('records/00-RELAY.html','Copy a record'),('records/00-ODDS.html','Remember a lap'),('records/00-ATLAS.html','Test two-way influence')])
     body+=links([(G+'experiments/2026-12-19-measurements/README.md','Measurement studies'),('#boundary','The two observers'),('ida-lab.html','IDA · Recoverability Lab'),('ida.html','IDA · Try the headband'),('#tools','Interactive labs and software'),('#extensions','Eight extensions'),('claims.html?kind=F','Failed claims')])
     body+='<br>'+block('Can you count a boundary?', '''<p>Two observers, 14 places and the same passive echoes. The extra comparison prepares matching records across a neighbourhood and exchanges them. It requires synchronised control, clean memory and repeated measurements. A classical procedure can match the averages.</p>
 <p><strong>Proposed demonstration.</strong> The algebra of the exchange has a Lean proof. The observer’s access to those operations is assumed. The demonstration leaves physical gravity open.</p><div class="actions"><a class="button" href="echo.html">Try the two observers →</a>'''+a(G+cat['echo']['href'],'Derivation and checks')+a('proofs.html?q=LinkEcho','Formal result')+'</div>','boundary')
@@ -285,7 +297,7 @@ def browse(mode):
         title='Lean proof index'
         desc='Search the formal statements by name, source file, library or claim. Follow each result to its exact line in the repository.'
         body=op('Verification','Find a proof',desc)
-        body+=links([(G+'proofs/holding.md',saved.SPAN+' · Proof guide'),(G+'proofs/observation.md',obs.SPAN+' · Proof guide'),(G+'proofs/return.md','R78–R101 · Proof guide'),(G+'proofs/measure.md','R41–R77 · 1,947 new entries'),(G+'proofs/motion.md','R37–R40 · 89 new statements'),(G+'proofs/renewal.md','R23–R36 · 562 new statements'),(G+'proofs/internalclock.md','R22 · 41 new statements'),(G+'proofs/phase.md','R21 · 7 statements'),(G+'proofs/contact.md','R20 · 51 statements'),(G+'proofs/timers.md','R19 · 10 statements'),(G+'proofs/store.md','R18 · 32 statements'),(G+'proofs/pace.md','R17 · 34 statements'),(G+'proofs/labprotocol.md','R16 · 9 statements'),(G+'proofs/window.md','R15 · 72 statements'),('records.html#find','Search the collection'),(G+'papers/records-2026-12-22/PROOFS.md','306 Lean source files'),(G+'papers/records-2026-12-22/collection/Inside-Relay/RelayLaw.lean#L100','Writer theorem'),(G+'papers/witness-2026-12-22/WitnessLaw.lean#L56','Interaction test theorem')])
+        body+=links([(G+'proofs/signal.md',signal.SPAN+' · Proof guide'),(G+'proofs/holding.md',saved.SPAN+' · Proof guide'),(G+'proofs/observation.md',obs.SPAN+' · Proof guide'),(G+'proofs/return.md','R78–R101 · Proof guide'),(G+'proofs/measure.md','R41–R77 · 1,947 new entries'),(G+'proofs/motion.md','R37–R40 · 89 new statements'),(G+'proofs/renewal.md','R23–R36 · 562 new statements'),(G+'proofs/internalclock.md','R22 · 41 new statements'),(G+'proofs/phase.md','R21 · 7 statements'),(G+'proofs/contact.md','R20 · 51 statements'),(G+'proofs/timers.md','R19 · 10 statements'),(G+'proofs/store.md','R18 · 32 statements'),(G+'proofs/pace.md','R17 · 34 statements'),(G+'proofs/labprotocol.md','R16 · 9 statements'),(G+'proofs/window.md','R15 · 72 statements'),('records.html#find','Search the collection'),(G+'papers/records-2026-12-22/PROOFS.md','306 Lean source files'),(G+'papers/records-2026-12-22/collection/Inside-Relay/RelayLaw.lean#L100','Writer theorem'),(G+'papers/witness-2026-12-22/WitnessLaw.lean#L56','Interaction test theorem')])
         body+='<p>The directory below includes the new studies and the earlier libraries. Reused sources are indexed once. The 22–25 December papers have separate local checks.</p>'
         body+=f'<p>The directory covers {len(proof["files"])} Lean files. Search returns {len(public):,} public declarations, including helper results. A formal proof checks a statement under its assumptions. The physical interpretation needs its own evidence.</p><br>'
         body+=links([(G+'proofs/README.md','Complete guide'),(G+'papers/inside-2026-12-20/PROOFS.md','951 statements in a separate guide'),(G+'papers/records-2026-12-20/PROOFS.md','19–20 December models'),(G+'proofs/receipts.md','Verification receipts'),(G+'proofs/index.json','JSON index'),('proofs.html?q=LinkEcho','Echo example'),('proofs.html?kind=ida','IDA models'),('proofs.html?kind=idalab','Recoverability Lab')])
@@ -320,6 +332,7 @@ def browse(mode):
 
 def reading():
     body=op('Reading guide','Read in the right order','Start with the question. Read the current limits before the original arguments. Each paper keeps its original date and wording.')
+    body+=row('25 December · When the answer disappears',signal.SPAN+' follow a calibrated signal into an apparatus. The last study tests whether two counters can recover a sign once the source is out of reach.',[('records.html#signal','13 studies'),('records/Inside-R140/index.html','Try R140'),(signal.READ_URL+'README.md','Guide'),(G+'proofs/signal.md','Lean statements'),(signal.URL+'CHECKS.md','Checks'),(signal.DOWNLOAD,'Collection ZIP')])
     body+=row('25 December · When does a measurement become a record?', saved.SPAN+' follow a signal from the reader to a stored decision and back. A late record and a memory of the first event require different tests. The models assume calibrated controls and quantum dynamics.', [('records.html#holding','11 studies'),('records/Inside-R127/index.html','Try R127'),(saved.READ_URL+'README.md','Reading order'),(G+'proofs/holding.md','Lean statements'),(saved.URL+'CHECKS.md','Check the results'),(saved.DOWNLOAD,'Collection ZIP')])
     body+=row('24 December · Which laws can an observer distinguish?', obs.SPAN+' follow the clock into the apparatus. Two matter laws agree on every planar history in R111. R112 tests a transverse wave and accounts for its gravitational effect.', [('records.html#observation',f'{len(obs.ENTRIES)} studies'),('records/Inside-R112/index.html','Try R112'),(obs.READ_URL+'README.md','Reading order'),(G+'proofs/observation.md','Lean proofs'),(obs.URL+'CHECKS.md','Check the results'),(obs.DOWNLOAD,'Collection ZIP')])
     body+=row('24 December · Can a record select a law of motion?', 'R78–R101 follow the reader through measurement, timekeeping and interference. R101 derives a Dirac law under explicit assumptions, models a seven-step quantum reader in three cosmologies and reconstructs parity contacts from archived Sycamore measurements.', [('records.html#return','24 studies'),('records/R101/Explore/index.html','Explore R101'),(G+'papers/return-2026-12-24/README.md','Reading order'),(G+'proofs/return.md','Proof guide'),(G+'papers/return-2026-12-24/CHECKS.md','Reproduction')])
@@ -346,6 +359,7 @@ def reading():
 
 def history():
     body=op('History and provenance','Earlier work, in context','Past editions keep their dates and original verdicts. Use the reading guide for the current account and this page to trace what changed.')
+    body+=row('25 December · When the answer disappears',signal.SPAN+' follow a calibrated signal into an apparatus. The last study tests whether two counters can recover a sign once the source is out of reach.',[('records.html#signal','13 studies'),('records/Inside-R140/index.html','Try R140'),(signal.READ_URL+'README.md','Guide'),(G+'proofs/signal.md','Lean statements'),(signal.URL+'CHECKS.md','Checks'),(signal.DOWNLOAD,'Collection ZIP')])
     body+=row('25 December 2026 · What the reader retains','R117–R127 compare the physical costs of acquiring, storing and reading a result. The stationary and first-event studies test different requirements.',[('records.html#holding','Studies and demonstrations'),(G+'proofs/holding.md','Checked steps'),('ida-lab.html','IDA · Recoverability Lab')])
     body+=row('23–24 December 2026 · Motion and measurement','From a record that must travel to an apparatus whose gravity enters the calculation. The later studies test how much the experiment can tell us about the interaction.',[('records.html#renewal','R23–R36'),('records.html#motion','R37–R40'),('records.html#measure','R41–R77'),('records.html#return','R78–R101'),('records.html#observation','R102–R116')])
     body+=row('20 December 2026 · Boundary and memory','A separate collection of 18 papers examines which records an observer can use. A phase counterexample shows that local weights alone cannot determine entanglement.',[(G+'papers/inside-2026-12-20/README.md','Reading order'),(G+'papers/inside-2026-12-20/CORRECTION.md','Area correction'),(G+'papers/inside-2026-12-20/RESEARCH.md','Research map')])
@@ -385,6 +399,7 @@ def cuts():
 def build(check=False):
     outputs={'media/cuts.svg':cuts(),'index.html':home(),'observer.html':observer(),'project.html':idea(),'perspective.html':perspective(),
              'labs.html':labs(),'papers.html':reading(),'history.html':history(),'proofs.html':browse('proofs'),'claims.html':browse('claims')}
+    outputs['media/r140-record.svg']=signal.chart()
     outputs['media/r127-time.svg']=saved.chart()
     outputs['records.html']=record_pages.portal(shell)
     outputs.update(record_pages.copies())

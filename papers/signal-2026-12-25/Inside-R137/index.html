@@ -1,0 +1,161 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Seven states · Bounded Observer R137</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ed;color:#162e34;font:17px/1.58 system-ui,sans-serif}header,main,footer{width:min(1100px,90%);margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding:1.5rem 0;border-bottom:1px solid #aab7b5}a{color:#116359;text-underline-offset:.2em}
+header b,.eyebrow{font:700 .76rem/1.5 system-ui;letter-spacing:.15em;text-transform:uppercase}nav a{margin-right:1em}nav{font-size:.92rem}
+h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.03;letter-spacing:-.045em;margin:.35em 0}
+h1{font-size:clamp(2.9rem,6.25vw,5.6rem)}h2{font-size:clamp(2.1rem,4vw,3.25rem)}.eyebrow{color:#a04b31}section{padding:clamp(2rem,5vw,4.8rem) 0;border-bottom:1px solid #aab7b5}
+.pair{display:grid;grid-template-columns:1fr 1.18fr;gap:clamp(1.5rem,5vw,5rem);align-items:center}.pair>*{min-width:0}p{max-width:65ch}small,.explain{font-size:.9rem}
+.lab{background:#102f36;color:#f3f2e9;padding:clamp(1rem,3.1vw,2rem);border-radius:18px;box-shadow:0 15px 30px #0a272414}
+label{font-weight:650;font-size:.93rem;display:block;margin-top:.7rem}select,input{display:block;width:100%;margin:.4rem 0 1rem;accent-color:#72dcc5}
+select{border:1px solid #8ba3a7;background:#1b4048;color:#fff;padding:.6rem;font:inherit;border-radius:6px}
+svg{width:100%;display:block;margin:.6rem 0 1.35rem}.lab text{font:16px system-ui;fill:#e8f1ed}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:.5em}
+.metrics div{border-top:1px solid #70898b;padding-top:.8rem;font-size:.86rem}
+.metrics b{font:500 clamp(1.23rem,3vw,2.06rem) ui-monospace,monospace;display:block;color:#ffbb93;letter-spacing:-.03em}.metrics div+div b{color:#92ead8}
+#gap{font:500 2.75rem Georgia,serif;color:#92ead8;display:block}
+output{float:right;color:#92ead8;font-variant-numeric:tabular-nums}button{cursor:pointer;padding:.56rem .8rem;border:1px solid #95aba8;background:transparent;font:inherit;font-size:.9rem;color:white;border-radius:6px}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:2em}.cols h3{font-size:1.1rem;line-height:1.3}.cols p{font-size:.96rem}
+footer{padding:2rem 0 4rem;font-size:.87rem}footer a{margin-right:.9em}
+@media(max-width:800px){.pair,.cols{grid-template-columns:1fr}.cols{gap:.6rem}select{font-size:.95rem}nav a{display:inline-block}h1 br{display:none}}
+
+.lab h3{margin:.1rem 0;font-size:1.1rem;font-weight:570}.lab .eyebrow{color:#a1e3d4;font-size:.76rem}
+.chip{display:inline-block;color:#f4f1e6;font-weight:600;background:#215252;padding:.27em .72em;border-radius:6px;font-size:.85rem;margin:.2em 0}
+.lab span#verdict,.lab span#fallverdict{display:block;padding-top:1rem;font-size:.97rem;font-weight:600}
+button:hover,button[aria-pressed=true]{background:#255563;color:white}
+button{margin:.16rem 0}.readout{margin:1rem 0;padding:1rem 0;border-block:1px solid #719196}
+.readout b{font:500 clamp(1.6rem,3vw,2.4rem) ui-monospace,monospace;display:block;color:#99e8d7}
+strong{font-weight:670}svg{margin:1rem 0}.lab label{margin:.8rem 0 0}
+#real{background:#ffcf99;border:none;color:#243745}
+.sec{display:flex;flex-wrap:wrap;gap:.5rem}
+#states text{font:500 17px system-ui}.lab input{cursor:pointer}
+#offsetViz text{font:500 17px system-ui}
+@media(max-width:400px){.metrics div{font-size:.77rem}header{gap:.45rem}#states text,#offsetViz text{font-size:20px}}
+
+h1{font-size:clamp(2.55rem,5.3vw,4.8rem)}.pair{align-items:center;grid-template-columns:.96fr 1.04fr;gap:clamp(1.8rem,5.4vw,6rem)}
+.panel{border-radius:18px;border:1px solid #b2bfba;padding:clamp(.9rem,2.4vw,1.65rem);background:#fffcf5}
+.digits{font-family:ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.panel p,.lab p{font-size:.94rem}.lab p{color:#ecf5f2}.lab h3{font-size:1.2rem;margin:.6rem 0}
+#eq{display:grid;gap:.4rem;margin-top:.9rem}#eq div{display:flex;justify-content:space-between;gap:.4em;font-size:clamp(.88rem,1.5vw,1.1rem);border-bottom:1px solid #40646c;padding:.46em .05em}
+#eq span:nth-child(2){color:#9de8d6}#eq .fail span:nth-child(2){color:#ffb58a}
+.panel button{color:#1a413f;border-color:#768d84}.panel button[aria-pressed=true],.panel button:hover{color:white;background:#154948}
+button{font-weight:560;min-height:41px}.panel svg text{fill:#17484b;font:500 17px system-ui}
+.panel .metrics div{border-color:#9faba6}.panel .metrics b{color:#184d4b}.panel .metrics div+div b{color:#a14628}
+#measures{margin-top:1.5rem}.ticks{display:flex;gap:.4em;flex-wrap:wrap;margin:1em 0}
+#bill{color:#9b462d;font-size:1.2rem;font-weight:640}
+.line{height:1.5rem;background:#234e55;border-radius:4px;margin:.3rem 0 1.05rem}
+.line span{display:block;background:#9de8d6;height:100%;border-radius:4px}#altbar{background:#f4af7b}
+label span{float:right;color:#9de8d6}
+.lead{font-size:1.1rem}#bits{font-size:1.65rem}.lab .metrics{margin-top:1.15rem}
+@media(max-width:800px){.pair{grid-template-columns:1fr}}@media(max-width:480px){.panel svg text{font-size:20px}.lab,.panel{padding:.95rem}header{gap:.6rem}button{font-size:.84rem}.lead{font-size:1rem}#eq div{font-size:.84rem}}
+</style></head><body>
+<header><b>Bounded Observer &nbsp; / &nbsp; R137</b><nav><a href="README.md">Paper</a><a href="Rank/README.md">Classification</a><a href="Checks.md">Proofs</a></nav></header>
+<main><section class="pair">
+<div>
+<div class="eyebrow">01 &nbsp; / &nbsp; Start with what can happen</div>
+<h1>Seven states.<br> Five reactions.</h1>
+<p class="lead">A detector sees a state split in two. Sometimes the same state can split another way. Can the list of possibilities tell us how much energy each one carries?</p>
+<p>Assume the seven states have the specified reflection symmetry, positive energies and distinct additive records. Two patterns survive. Both force one reading to double and its partner to halve.</p>
+<p>Set the first two independent readings to <strong>x = 2</strong> and <strong>w = 1</strong>. Every remaining value follows. Try changing one of them.</p>
+<a href="Rank/README.md">Why two patterns survive</a>
+</div>
+<div class="lab">
+<div class="eyebrow">Each row must balance</div>
+<div class="ticks"><button id="upper">Upper centre</button><button id="lower">Lower centre</button></div>
+<div class="digits" id="eq"></div>
+<label for="gain">Reading on z <output id="zval" for="gain"></output></label>
+<input id="gain" type="range" value="4" min="2" max="6" step=".25">
+<div class="metrics" aria-live="polite"><div>Rows balanced<b id="balanced"></b></div><div>z divided by x<b id="zx"></b></div></div>
+<p id="report"></p><button id="fix">Restore balance</button>
+</div></section>
+<section class="pair">
+<div>
+<div class="eyebrow">02 &nbsp; / &nbsp; Repeat the reactions</div>
+<h2>What does a different reader see?</h2>
+<p>Let each observer balance the two portions at their own station and call the total one. Keep the measured station fixed while changing the reader. Both patterns above give this same curve.</p>
+<p>The energy above rest for two steps is <strong>4½ times</strong> the cost of one. If these costs were squared distances in Euclidean space, the triangle inequality would allow at most four times.</p>
+<a href="Law/README.md">From reactions to the energy law</a>
+</div>
+<div class="panel">
+<div class="eyebrow">Reader at station</div><div class="ticks"><button id="r0">0</button><button id="r1">1</button><button id="r2">2</button></div>
+<svg viewBox="0 0 416 244" role="img" aria-label="Energy versus signed reading, relative to a selected observer">
+<path d="M18 200H398 M208 4V211" fill="none" stroke="#9aaba6"/>
+<path d="M18 122H398" fill="none" stroke="#9aaba6" stroke-dasharray="4 5"/>
+<path id="curve" fill="none" stroke="#49847a" stroke-width="3"/>
+<text x="15" y="113">Rest</text><text x="208" y="236" text-anchor="middle">Signed reading</text>
+<g id="dots"></g></svg>
+<label for="station">Measure station <b id="sval"></b></label>
+<input type="range" id="station" min="0" max="2" step="1" value="2">
+<div class="metrics" aria-live="polite"><div>Energy<b id="e"></b></div><div>Signed reading<b id="p"></b></div></div>
+<p id="identity"></p></div></section>
+<section class="pair">
+<div><div class="eyebrow">03 &nbsp; / &nbsp; A second measurement</div>
+<h2>Does the energy travel that way?</h2>
+<p>Two synthetic quantum machines have the same reactions and conserve the same quantities. Only the streaming speed of one reflected pair differs. Follow the centre of energy for one tick.</p>
+<p>The proposed extra test compares the mean movement for each prepared input with its free motion. The machines disagree even when the separate reaction outcomes are hidden.</p>
+<a href="Flight/README.md">How to distinguish the two machines</a>
+</div>
+<div class="lab"><div class="eyebrow">Advance from the upper centre · sites</div>
+<div class="ticks"><button id="avg">Average</button><button id="pair">Affected outcome</button></div>
+<label>First machine <span>5</span></label><div class="line"><span style="width:100%"></span></div>
+<label>Second machine <span id="move"></span></label><div class="line"><span id="altbar"></span></div>
+<p id="explain"></p></div></section>
+<section class="pair"><div><div class="eyebrow">04 &nbsp; / &nbsp; Bounded precision</div>
+<h2>Small changes can be expensive.</h2>
+<p>Add one more reaction pattern. Double a gain when it is at most one. Otherwise divide it by three. The body stays below twice its resting energy while the gain can get very close to one.</p>
+<p>Suppose all packet readings are multiples of a common unit. A near return can demand an enormous number of units in each rest portion. This is a limit on that choice of representation.</p>
+<a href="Extension/README.md">The exact price of finer control</a></div>
+<div class="panel"><div class="eyebrow">Choose a near return</div>
+<div class="ticks" id="choices"></div>
+<div id="bill"></div><p id="size"></p><div class="metrics"><div>Kinetic / rest<b id="small"></b></div><div>Bits for count<b id="bits"></b></div></div>
+<p id="scale"></p></div></section>
+<section class="cols">
+<div><h3><a href="Directions/README.md">How many directions?</a></h3><p>Why testing every pair separately can still miss a failure in three directions.</p></div>
+<div><h3><a href="Local/README.md">A failed quantum model</a></h3><p>Two collisions select a hyperbola. Two conversions from the same rule break its accounting.</p></div>
+<div><h3><a href="Evidence/README.md">A real calcium beam</a></h3><p>What two instruments can tell us about electrical work and moving light.</p></div>
+</section></main><footer>Daniel John Murray · 25 December 2026 · The interactive examples are mathematical models. No measured particle is claimed to follow this particular reaction list.</footer>
+<script>
+const el=id=>document.getElementById(id), put=(id,x)=>el(id).textContent=x;
+function mark(ids,sel){ids.forEach(k=>el(k).setAttribute('aria-pressed',String(k===sel)))}
+let hi=true, reader=0;
+function balance(){
+ const z=Number(el('gain').value),v={x:2,w:1,y:2,z:z,A:4,C:z+1,B:hi?6:3};
+ const rules=hi?['Axy','Czw','BAx','BCw','Bzy']:['Axy','Czw','ABw','CBx','Bxw'];
+ let pass=0;el('eq').replaceChildren();
+ for(const [a,b,c] of rules){
+   const ok=v[a]===v[b]+v[c];pass+=Number(ok);
+   const d=document.createElement('div');if(!ok)d.className='fail';
+   for(const t of [a+' ↔ '+b+' + '+c,v[a]+(ok?' = ':' ≠ ')+v[b]+' + '+v[c]]){const u=document.createElement('span');u.textContent=t;d.appendChild(u);}
+   el('eq').appendChild(d)
+ }
+ mark(['upper','lower'],hi?'upper':'lower');put('zval',z);put('balanced',pass+' / 5');put('zx',(z/2).toFixed(3));
+ put('report',pass===5?'Both daughters of C are now fixed. The value on y is twice the value on w.':'Holding x, y, w and B fixed, updating C cannot rescue every reaction.');
+}
+el('upper').onclick=()=>{hi=true;balance()};el('lower').onclick=()=>{hi=false;balance()};
+el('gain').oninput=balance;el('fix').onclick=()=>{el('gain').value=4;balance()};balance();
+let curve='';
+for(let k=-209;k<=209;k++){const x=k/100;curve+=(curve?'L':'M')+(208+x*88)+' '+(200-78*Math.sqrt(1+x*x))}
+el('curve').setAttribute('d',curve);
+function rest(){
+ const s=Number(el('station').value);put('sval',s);let html='';
+ mark(['r0','r1','r2'],'r'+reader);
+ for(let i=0;i<3;i++){
+ const a=2**(i-reader),e=(a+1/a)/2,p=(a-1/a)/2,x=208+p*88,y=200-78*e;
+ if(i===s){put('e',e.toFixed(3));put('p',p.toFixed(3));put('identity','Energy squared minus the signed reading squared equals '+(e*e-p*p).toFixed(3)+'.')}
+ html+='<circle cx="'+x+'" cy="'+y+'" r="'+(i===s?9:6)+'" fill="'+(i===s?'#b74b2b':'#185850')+'"/><text x="'+x+'" y="'+(y-14)+'" text-anchor="middle">'+i+'</text>'
+ }el('dots').innerHTML=html;
+}
+for(let i=0;i<3;i++)el('r'+i).onclick=()=>{reader=i;rest()};el('station').oninput=rest;rest();
+function go(avg){mark(['avg','pair'],avg?'avg':'pair');const v=avg?75/16:2.5;
+put('move',v);el('altbar').style.width=(v*20)+'%';put('explain',avg?'The machines differ by 5/16 of a site per trial on average.':'One outcome in eight on average sends a slower packet into the second machine’s output.');}
+el('avg').onclick=()=>go(true);el('pair').onclick=()=>go(false);go(true);
+const steps=[5,13,31,137,791];
+function walk(n){
+ let a=1n,b=1n,i=0,j=0;
+ for(let k=0;k<n;k++)if(a<=b){a*=2n;i++}else{b*=3n;j++}
+ mark(steps.map(k=>'n'+k),'n'+n);put('bill',i+' doublings · '+j+' divisions by three');
+ const N=a*b;put('bits',N.toString(2).length);put('small',(Number((a-b)**2n)/Number(2n*N)).toExponential(3));
+ put('size','Minimum count per rest portion');put('scale',N.toString().length>25?'The count has '+N.toString().length+' decimal digits.':N.toLocaleString('en-US')+' units.');
+}
+for(const n of steps){const b=document.createElement('button');b.id='n'+n;b.textContent=n+' moves';b.onclick=()=>walk(n);el('choices').appendChild(b)}walk(31);
+</script></body></html>
