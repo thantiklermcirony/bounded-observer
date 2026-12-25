@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Equal at both ends · Bounded Observer R185</title>
+<style>
+:root{--paper:#f6f4ec;--ink:#132e34;--teal:#006d60;--rust:#a64420;--line:#cccec3;--deep:#112f36;--blue:#81decb;--orange:#ffb486}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 'Segoe UI',Arial,sans-serif}
+main{max-width:1120px;margin:auto;padding:0 32px}
+header,footer,.controls,.tabs,.key,.legend{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+header,footer{padding:21px 0;border-bottom:1px solid var(--line);justify-content:space-between}
+.eyebrow,small,.unit,th{font:600 12px/1.5 Consolas,monospace;letter-spacing:.075em;text-transform:uppercase}
+header span:first-child{display:flex;align-items:center;gap:10px}
+header svg{width:28px}
+h1,h2,p{margin:0}
+h1{font:normal clamp(38px,5.5vw,64px)/1.06 Georgia,serif;letter-spacing:-.035em;margin:32px 0 12px}
+h2{font:normal 28px/1.17 Georgia,serif;letter-spacing:-.012em}
+p{max-width:76ch}
+.intro{font-size:18px;color:#3d5656}
+button,select{font:600 15px 'Segoe UI',Arial,sans-serif;cursor:pointer;border:1px solid #a6b4ad;padding:10px 14px;background:transparent;border-radius:5px;color:var(--ink)}
+button:hover,select:hover{background:#e4e9de}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #cc681c;outline-offset:3px}
+.tabs{border-bottom:1px solid #a8b7b0;margin:23px 0 20px;gap:25px}
+.tabs button{border:none;border-radius:0;padding:12px 0;border-bottom:3px solid transparent;color:#4e6464;font-size:16px}
+.tabs button[aria-pressed=true]{border-color:var(--teal);color:var(--teal)}
+.grid{display:grid;grid-template-columns:1.7fr 1fr;gap:30px;margin-top:20px}
+.figure{background:var(--deep);color:white;padding:24px;border-radius:12px;min-width:0}
+.figure small{color:#b1d0c8}
+.figure h2{margin-top:6px}
+.figure svg{display:block;width:100%;height:auto;margin:10px auto 0;overflow:visible}
+.key{font-size:14px;justify-content:space-between;gap:5px 14px}
+.dot{display:inline-block;background:var(--blue);border-radius:50%;width:10px;height:10px;margin-right:7px}
+.dash{display:inline-block;border-top:2px dashed var(--orange);width:25px;vertical-align:middle;margin-right:7px}
+.aside{align-self:center}
+.aside label{font-weight:600;display:block;margin-top:16px}
+.aside h2{margin:1px 0 8px}
+input[type=range],select{width:100%;margin:7px 0 0;accent-color:var(--teal)}
+select{background:#fffef7}
+.controls{margin-top:12px;gap:8px}
+button.primary{background:var(--teal);color:white;border-color:var(--teal)}
+button.primary:hover{background:#004e46}
+output,.mono,td{font-family:Consolas,monospace;font-variant-numeric:tabular-nums}
+label output{float:right;color:var(--teal)}
+.reading{display:flex;gap:24px;align-items:baseline;flex-wrap:wrap;margin:16px 0 10px}
+.reading strong{display:block;font:normal 35px/1.1 Consolas,monospace;letter-spacing:-.05em}
+.note{margin:19px 0 29px;padding:16px 20px;border-left:4px solid var(--teal);background:#e6efe7}
+.warn{border-color:var(--rust);background:#f6e5d4}
+.warn b{color:#8a391c}
+table{border-collapse:collapse;width:100%;text-align:right;margin-top:9px}
+th,td{padding:9px 5px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+.explain{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+.explain p{margin:10px 0}
+a{color:var(--teal);text-underline-offset:3px}
+footer{margin:26px 0 12px;border-top:1px solid var(--line);border-bottom:none;font-size:14px}
+.legend{gap:16px}
+.path{display:flex;align-items:center;gap:7px;margin:9px 0;font-size:13px}
+.track{display:flex;flex:1;overflow:hidden;border-radius:4px;background:#47646a;min-height:10px}
+.track>b{background:var(--blue)}
+#echo .track>i{background:var(--orange)}
+[hidden]{display:none!important}
+@media(max-width:815px){main{padding:0 20px}.grid,.explain{grid-template-columns:1fr;gap:19px}.aside{min-width:0}.figure svg{max-width:530px}.intro{font-size:16px}.figure{padding:18px}.explain{gap:12px}}
+@media(max-width:490px){main{padding:0 14px}header{gap:5px;padding:12px 0}header span:last-child{font-size:11px}.figure{padding:14px}.figure h2,h2{font-size:24px}.tabs{gap:16px}.tabs button{font-size:14px}.key{font-size:12px}td,th{font-size:12px}th{letter-spacing:0}.controls button{padding:9px 11px;font-size:14px}.reading{gap:15px}.reading strong{font-size:30px}h1{margin-top:21px}select{font-size:14px}}
+
+
+.figure h2{margin-bottom:8px}
+.figure .mono{color:var(--blue)}
+.paneltext{color:#d8e7e4;font-size:15px;max-width:61ch}
+.figure .result{display:flex;flex-wrap:wrap;gap:10px 32px;border-top:1px solid #416265;padding-top:15px;margin-top:20px}
+.result output{font-size:22px;display:block;color:white}
+.result div:nth-child(2) output{color:var(--orange)}
+.grid{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:28px;margin-bottom:25px}
+#levels,#curve{margin:12px 0 4px}.mode{display:flex;gap:9px;flex-wrap:wrap;margin:10px 0 18px}
+.mode button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:white}
+.explain h2{margin:0 0 8px}
+#showMoment,#forecast{font:23px/1.2 Consolas,monospace;color:var(--teal);margin:9px 0}
+@media(max-width:815px){.grid{grid-template-columns:1fr;gap:22px}}
+.figure .result{gap:18px 35px;margin-top:8px}.aside p{margin:9px 0}.hot{color:var(--teal)}.track{height:14px;background:#dadbd1;margin:5px 0 16px}.track>b{background:var(--teal)}.line{display:flex;justify-content:space-between}.half{background:var(--rust)!important}#status{min-height:4.7em}.tabs{margin-bottom:8px}
+@media(max-width:490px){.result output{font-size:18px}.figure .result{gap:10px 16px}.figure small{font-size:11px}.grid{gap:17px}.aside p{font-size:15px}#status{min-height:0}}</style>
+<meta name="description" content="Each bit has two states whose energies coincide at preparation and again at readout. The two clock rules predict 98.03% and 50.00% sign agreement in this model.">
+<!-- discovery:start -->
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R185/">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R185/">
+<meta property="og:title" content="Equal at both ends · Bounded Observer R185">
+<meta property="og:description" content="Each bit has two states whose energies coincide at preparation and again at readout. The two clock rules predict 98.03% and 50.00% sign agreement in this model.">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Equal at both ends · Bounded Observer R185">
+<meta name="twitter:description" content="Each bit has two states whose energies coincide at preparation and again at readout. The two clock rules predict 98.03% and 50.00% sign agreement in this model.">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta name="twitter:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R185/",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R185/",
+ "name": "Equal at both ends · Bounded Observer R185",
+ "description": "Each bit has two states whose energies coincide at preparation and again at readout. The two clock rules predict 98.03% and 50.00% sign agreement in this model.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ },
+ "dateModified": "2026-12-26"
+}
+</script>
+<!-- discovery:end -->
+</head>
+<body><div style="font:500 14px/1.5 system-ui;padding:9px 4%;background:#123f38;color:white"><a style="color:white;text-decoration:underline" href="../../records.html#R185">← R185 · All studies</a> &nbsp; / &nbsp; <a style="color:white;text-decoration:underline" href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-25/Inside-R185/index.html">Source</a></div>
+<main>
+<header class="eyebrow"><span><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="none" stroke="#006d60" stroke-width="2"/><path d="M1 15H29M15 1V29" stroke="#006d60"/><circle cx="15" cy="15" r="5" fill="#006d60"/></svg>Bounded Observer</span><span>R185 &nbsp; / &nbsp; Model experiment</span></header>
+<h1>Equal at both ends</h1>
+<p class="intro">Two alternatives cost the same energy when the experiment starts and ends. Can their journey leave a record? Change the rule for time, then follow the pair through an expanding model universe.</p>
+<div class="tabs"><button id="first" aria-pressed="true">01 &nbsp; Follow the pair</button><button id="second" aria-pressed="false">02 &nbsp; Forget a label</button></div>
+<section id="pair">
+<div class="grid">
+<div class="figure">
+<small>Free interval &nbsp; / &nbsp; Scale 1 to 2</small>
+<h2 id="caption">The gap closes. A phase remains.</h2>
+<svg id="graph" viewBox="0 0 536 280" role="img" aria-label="Energy difference dips below zero and returns. Accumulated joint phase depends on the rule for time."></svg>
+<div class="result" aria-live="polite"><div><small>Energy gap / g</small><output id="gap"></output></div><div><small>Joint phase</small><output id="phase"></output></div><div><small>Concurrence</small><output id="ent"></output></div></div>
+</div>
+<div class="aside">
+<h2>Which clock sets the pace?</h2>
+<div class="mode"><button id="reduced" aria-pressed="true">Square root</button><button id="mean" aria-pressed="false">Common rate</button></div>
+<p id="rule"></p>
+<label for="scale">Expansion scale <output id="value"></output></label>
+<input type="range" id="scale" min="0" max="1000" step="1" value="1000">
+<div class="controls"><button id="reset">Start</button><button id="middle">Midpoint</button><button id="finish" class="primary">End</button></div>
+<p id="status"></p>
+<small>Predicted sign agreement at the end</small>
+<div class="reading" style="margin-top:3px"><strong id="arrival" class="hot"></strong><span>Ideal readout</span></div>
+</div></div>
+<div class="explain">
+<div><h2>What survives the crossing?</h2>
+<p>The two bits start in a product state. Each bit can acquire its own phase. The lower curve tracks the extra phase that cannot be erased by adjusting either bit alone. Concurrence runs from zero for a product to one for a maximally entangled pure pair.</p></div>
+<div><h2>Read just two signs</h2>
+<p>Choose X on one bit and Z on the other, swapping their roles with a fair coin. Count matching signs. With trusted settings and an independent choice, every separable pair averages at most 75%.</p>
+<div class="line"><b>Square root</b><output id="redscore"></output></div><div class="track"><b id="redbar"></b></div>
+<div class="line"><b>Common rate</b><output>50.00%</output></div><div class="track"><b class="half" style="width:50%"></b></div>
+</div></div></section>
+<section id="label" hidden>
+<div class="grid"><div class="figure">
+<small>Same initial density matrix &nbsp; / &nbsp; First bit</small>
+<h2>Two recipes for an even mixture</h2>
+<p class="paneltext">Each recipe chooses one of two opposite pure states with equal chances. The average is at the centre of each circle. The second bit stays at zero.</p>
+<svg viewBox="0 0 480 219" id="discs" role="img" aria-label="Two pairs of opposite states with the same centre"></svg>
+<div class="result" aria-live="polite"><div><small>Mean rule by label</small><output id="distance"></output></div><div><small>Linear evolution</small><output>0.0000</output></div></div>
+</div><div class="aside">
+<h2>Does the recipe matter?</h2>
+<p>Recipe A uses the two basis states. Recipe B uses two opposite superpositions. Vary the probability of a one in the first superposition.</p>
+<label for="pop">Probability <output id="pv"></output></label>
+<input type="range" min="0" max="500" value="250" id="pop">
+<div class="controls"><button id="basis">Same recipe</button><button class="primary" id="quarter">One quarter</button><button id="equal">One half</button></div>
+<p>The numbers give the final trace distance between the mixtures. Zero means every measurement has identical statistics. A positive distance gives the largest difference in probability for a single yes or no question.</p>
+<p class="hot" id="note"></p>
+</div></div>
+<div class="note"><b>What counts as a record?</b> Evolving each hidden pure preparation separately can make the labels matter. A classical pressure record could carry that information. The stronger test in <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-25/Inside-R185/Plateau.md">Plateau</a> removes even the free pressure difference around both endpoints.</div>
+</section>
+<div class="note warn"><b>Model predictions.</b> These calculations use selected energy levels, a homogeneous cell, a calibrated scale and ideal measurements. No laboratory trials were run. The first display shows the free interval. The separate four-pulse simulation includes both preparations and pointers.</div>
+<footer><div class="legend"><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-25/Inside-R185/README.md">Research guide</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-25/Inside-R185/Return.md">Derivation</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-25/Inside-R185/Forget.md">Label test</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-25/Inside-R185/readout.txt">Four pulses</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-25/Inside-R185/Checks.md">Checks</a></div><span>Daniel John Murray · R185</span></footer>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id), put=(id,t)=>el(id).textContent=t;
+const press=(id,t)=>el(id).setAttribute('aria-pressed',String(t));
+const steps=1000, lam=165325, pi=Math.PI, root=Math.sqrt;
+function data(a){
+ const q=2*(16561/4176+159049/(29928*a)+1531441/(727272*a*a))+6/a;
+ const d=(a-1)*(a-2)/(a*a), x=root(q),y=root(q+d),z=root(q+2*d);
+ return [d/a,lam*d/(x+y),lam*2*d*d/((x+y)*(y+z)*(x+z)),q,d];
+}
+const tab=[data(1)], total=[0,0,0], pts=[data(1)];
+for(let j=1;j<=steps;j++){
+ const a=data(1+j/steps),m=data(1+(j-.5)/steps),b=pts[pts.length-1];
+ pts.push(m,a);
+ for(let k=1;k<=2;k++)total[k]+=(b[k]+4*m[k]+a[k])/(6*steps);
+ tab.push([a[0],total[1],total[2]]);
+}
+const L=total[1],delta=total[2],red=.5+(Math.cos(L)-Math.cos(L-delta))/4;
+const percent=x=>(100*x).toFixed(2)+'%';
+put('redscore',percent(red));el('redbar').style.width=100*red+'%';
+let reduced=true;
+const svgText=(x,y,s,fill='#c6deda',anchor='start')=>'<text x="'+x+'" y="'+y+'" fill="'+fill+'" text-anchor="'+anchor+'" font-family="Segoe UI,Arial" font-size="16">'+s+'</text>';
+const line=(x,y,u,v,color,extra='')=>'<path d="M'+x+' '+y+' L'+u+' '+v+'" stroke="'+color+'" '+extra+'/>';
+const dot=(x,y,color)=>'<circle cx="'+x+'" cy="'+y+'" r="5.6" fill="'+color+'" stroke="#112f36" stroke-width="1.5"/>';
+function draw(){
+ const j=+el('scale').value, a=1+j/steps, [gap,_,D]=tab[j], d=reduced?D:0;
+ put('value',a.toFixed(3));put('gap',gap.toFixed(5));put('phase',d.toFixed(4)+' rad');put('ent',Math.abs(Math.sin(d/2)).toFixed(4));put('arrival',percent(reduced?red:.5));
+ put('caption',reduced?'The gap closes. A phase remains.':'The gap closes. The bits stay separate.');
+ put('rule',reduced?'Each possible total energy sets a phase through its square root. The resulting evolution can link the bits.':'The mean energy sets one shared rate. The two bits evolve separately along that history.');
+ put('status',j===0?'The alternatives have equal energies. Both bits start in an even superposition.':j===1000?(reduced?'The energies match again. The joint phase has reached almost exactly half a turn.':'The energies match again. Individual phases can change, with no joint phase.'):(reduced?'The energy gap is open. The joint phase keeps growing, even as the gap starts to shrink.':'The energy gap is open. A single shared rate keeps the mixed phase at zero.'));
+ press('reduced',reduced);press('mean',!reduced);
+ const X=i=>50+466*i/steps, G=i=>36-tab[i][0]*826, P=i=>238-(reduced?tab[i][2]:0)*82/pi;
+ let s=svgText(4,18,'Energy gap / g','#81decb')+svgText(4,144,'Joint phase','#ffb486');
+ for(const [y,v] of [[36,'0'],[118,'−0.1'],[156,'π'],[238,'0']]){
+  s+=line(50,y,516,y,'#416267')+svgText(37,y+5,v,undefined,'end');
+ }
+ for(let i=0;i<=4;i++)s+=svgText(X(i*250),266,String(1+i/4),undefined,'middle');
+ s+=line(X(j),29,X(j),245,'#dde4d8','stroke-dasharray="3,4"');
+ for(const [f,c] of [[G,'#81decb'],[P,'#ffb486']]){
+  let path='M';
+  for(let i=0;i<=steps;i+=5)path+=X(i).toFixed(2)+' '+f(i).toFixed(3)+' ';
+  s+='<path d="'+path+'" fill="none" stroke="'+c+'" stroke-width="3.2" stroke-linecap="round"/>'+dot(X(j),f(j),c);
+ }
+ el('graph').innerHTML=s;
+}
+function mixture(){
+ const p=+el('pop').value/1000, amp=root(p*(1-p));put('pv',p.toFixed(3));
+ let phase=0;
+ for(let j=0;j<=2*steps;j++){
+  const [,,,q,d]=pts[j],u=root(q+p*d),v=root(q+(1-p)*d);
+  phase+=(j===0||j===2*steps?1:j%2?4:2)*lam*(1-2*p)*d*d/(2*u*v*(u+v))/(6*steps);
+ }
+ const dist=amp*Math.abs(Math.sin(phase/2));
+ put('distance',dist.toFixed(4));put('note',p===0?'The recipes coincide.':p===.5?'The two superpositions have the same energy populations and rotate together.':'For the chosen recipes, the largest probability difference under the label-dependent rule is '+percent(dist)+'.');
+ let s='';
+ for(const [x,dx,dy,t,c] of [[121,0,76,'A · Basis','#81decb'],[359,152*amp,76*(1-2*p),'B · Variable','#ffb486']]){
+  s+='<circle cx="'+x+'" cy="94" r="76" fill="#183b41" stroke="#5b807f"/>'+line(x-76,94,x+76,94,'#48686a')+line(x,18,x,170,'#48686a')+line(x-dx,94+dy,x+dx,94-dy,c,'stroke-width="2"')+dot(x-dx,94+dy,c)+dot(x+dx,94-dy,c)+dot(x,94,'#fff')+svgText(x,203,t,c,'middle');
+ }
+ el('discs').innerHTML=s;
+}
+function tabMode(label){el('label').hidden=!label;el('pair').hidden=label;press('first',!label);press('second',label)}
+el('first').onclick=()=>tabMode(false);el('second').onclick=()=>tabMode(true);
+el('scale').oninput=draw;el('pop').oninput=mixture;
+for(const [id,i] of [['reset',0],['middle',500],['finish',1000]])el(id).onclick=()=>{el('scale').value=i;draw()};
+for(const [id,i] of [['basis',0],['quarter',250],['equal',500]])el(id).onclick=()=>{el('pop').value=i;mixture()};
+el('reduced').onclick=()=>{reduced=true;draw()};el('mean').onclick=()=>{reduced=false;draw()};
+draw();mixture();
+</script>
+</body>
+</html>

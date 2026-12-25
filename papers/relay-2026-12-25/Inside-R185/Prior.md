@@ -1,0 +1,12 @@
+# Inputs from R184
+
+[Guide](README.md) · [Arrival calculation](Tail.md)
+
+This identifies the earlier results used by the arrival extension. They are premises of that extension. The two-register and label calculations are independent of these spectral optimization results. The full proofs are in the preceding research archive, Bounded-Observer-R184.zip, in the files named below.
+
+* **Price.md §§2–3.** On a finite positive generator with edges between adjacent layers or within one layer, transfer in dimensionless time one from layer zero to $L$ implies $`\int x^j e^{ix}\,d\mu(x)=0`$ for $`j<L`$ by orthogonality. In the cyclic spectral representation of a finite launch law, the successive polynomial degrees through $L-1$ give the first layers. The orthogonal complement gives a full last layer. The output $e^{-ix}$ belongs there. Layer-dependent unitary conjugation attaches gate sequences and commutes with application of any scalar spectral function in the sense of unitary covariance.
+* **Price.md §§4–5 and Spread.md §2.** At fixed $L\ge2$ the mean has unattained block infimum $`3.07422779<C<3.07422780`$. The limiting three-point law minimizes the mean plus the modulus of the first complex phase moment among the normalized phase-balanced triangles. Its first complex moment $`v_*`$ is nonzero. Set $`e^{i\theta}=-v_*/|v_*|`$ and $D(x)=C(1-\cos x)+B\sin x$ by interpolation at the three nodes. The slack $G(x)=x(1-\cos(x-\theta))-D(x)$ is nonnegative and has just those three zeros. Its interior zeros are double. Its integral on an admissible launch law is the excess mean since the phase moments of orders zero and one vanish. Near-minimal laws tend weakly to this triangle. A small probability carries a finite amount of the mean to large energy.
+* **Band.md and Rigidity.md.** Optimizing under growing spectral cuts or relaxing variance constraints gives examples within this limiting class. The uniform argument in Tail uses convergence of the mean to the block infimum at fixed $L$. It does not assume one unique optimizing path.
+* **Scale.md.** The homogeneous matter terms are a sharp sector $E/a$ and a positive transfer generator $K/a^3$. The full origin of the energy enters the scale equation. The common-rate prescription uses the expectation on the actual state.
+
+The numerical replay in this edition checks its own enclosures. It does not re-prove the R184 optimization theorems.

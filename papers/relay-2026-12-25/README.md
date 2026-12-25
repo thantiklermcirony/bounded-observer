@@ -1,8 +1,16 @@
 # From two marks to a common geometry
 
-**Daniel John Murray · The Bounded Observer · R141–R181 · 25 December 2026 · Ongoing research**
+**Daniel John Murray · The Bounded Observer · R141–R187 · 26 December 2026 · Ongoing research**
 
 [Interactive collection](https://thantiklermcirony.github.io/bounded-observer/records.html#relay) · [Proof directory](../../proofs/relay141.md) · [Previous collection](../signal-2026-12-25/README.md) · [Programme](../../README.md)
+
+**Two rules for time. One change of sign.** [Try the R187 comparison](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R187/index.html). Change two bits and read a third. Both clock rules predict a first score near 2. Now change the starting balance of the third bit slightly. The second reading is near **+1** when each energy has its own square-root phase and near **−1** when mean energy sets one common rate.
+
+The [test](Inside-R187/Three.md) also bounds the first score by 1 for the specified additive linear fields, even with independent drift. A [wave on a ring](Inside-R187/Field.md) can reproduce the earlier quadratic signal. A nonlinear interaction can imitate the new readings. These are model calculations. No physical experiment has been run.
+
+[R182–R187 in order](R182-R187.md) · [Six-study archive](../Bounded-Observer-R182-R187.zip) · [SHA-256](../Bounded-Observer-R182-R187.zip.sha256) · [R187 proof scope and replay](Inside-R187/Checks.md)
+
+**Follow the clock into the experiment.** [Wait eight ticks](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R182/index.html) to see what the device must remember. [Shift just one clock](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R183/index.html) to find a record hidden from either dial alone. [Follow the carrier](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R184/index.html) as it supplies its own timing. Then [compare the two bits](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R185/index.html) when the clock contributes to the energy budget, and [keep half the pointers](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R186/index.html) to see what remains. R187 asks [which signals must arrive](Inside-R187/Cone.md) for one observer to read the answer.
 
 **What every pair can miss.** [Try a third clock](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R181/index.html). In two six-oscillator models, every experiment using at most two contacts before a reset gives the same answers. A third contact reveals a sign around a loop. With a clock on every axis of a real quadratic system, the [worst case](Inside-R181/Signs.md) needs half the contacts rounded down, with a minimum of one. This counts distinct contacts in a run. It assumes ideal data and fresh vacuum preparations.
 
@@ -53,8 +61,11 @@ There is a second route to the result. Give a fast particle three shares of mome
 9. **Check the route to a common geometry.** [R165–R175](R165-R175.md) follows physical readers through signal exchange and detector calibration to one material clock.
 10. **Ask which fields respond.** [R176](Inside-R176/Matched.md) compares expansion with a tensor wave. [R177](R177.md) adds a field that can stay constant. [R178](Inside-R178/Pulse.md) changes the clock rate in a quantum model. [R179](Inside-R179/Pairing.md) tests which mode has which coupling.
 11. **Change what the clock touches.** [R180](Inside-R180/Layer.md) reconstructs periodic layers from one contact. [R181](Inside-R181/Network.md) asks when readings from several contacts determine a network.
+12. **Include the reference.** [R182](Inside-R182/Late.md) infers a record of elapsed steps. [R183](Inside-R183/Relative.md) includes a second clock in the energy account.
+13. **Let the device do the work.** [R184](Inside-R184/Main.md) runs a comparison under one fixed Hamiltonian. [R185](Inside-R185/Return.md) asks how two readings can disagree when the alternatives cost the same at both ends.
+14. **Count what reaches the observer.** [R186](Inside-R186/Sampling.md) bounds the price of lost records. [R187](Inside-R187/Horizon.md) contrasts the global prediction with the information available at one event.
 
-## All 41 studies
+## All 47 studies
 
 Each title opens the paper. Each numbered guide links to the archive and saved checks. Where an interactive example is included, extract the study’s ZIP and open its `index.html` beside the other files.
 
@@ -164,7 +175,30 @@ Each title opens the paper. Each numbered guide links to the archive and saved c
 | [R180](R180.md) | [How much of a world can one clock reconstruct?](Inside-R180/README.md) | One contact can recover the directions and periods of a specified layered model from ideal data. A ring and a cut wire can give identical readings in a wider class. |
 | [R181](R181.md) | [What every pair can miss](Inside-R181/README.md) | In a six-oscillator model every pair of contacts agrees across two alternatives. A third contact in the same experiment reveals the sign around a loop. |
 
+### What does a timed reversal require?
+
+| Guide | Paper | What the comparison shows |
+|---|---|---|
+| [R182](R182.md) | [When does a wait become a clock?](Inside-R182/README.md) | Two pulse orders agree through seven ticks and reverse at eight. Under a repeatable quantum step the pattern needs at least nine occupied phases. Minimum mean waiting energy forces a cycle. |
+| [R183](R183.md) | [Two quiet clocks](Inside-R183/README.md) | At the minimum initial energy in a relative delay test, the joint state records nine distinct stages. Each clock on its own can look exactly the same at every stage. |
+
+### What if the clock itself affects the expansion?
+
+| Guide | Paper | What the comparison shows |
+|---|---|---|
+| [R184](R184.md) | [A clock that schedules its own comparison](Inside-R184/README.md) | One fixed Hamiltonian carries a comparison to a readable output. In an expanding model, counting the energy of the device can change whether it can finish with certainty. |
+| [R185](R185.md) | [Equal at both ends](Inside-R185/README.md) | Each bit has two states whose energies coincide at preparation and again at readout. The two clock rules predict 98.03% and 50.00% sign agreement in this model. |
+
+### Who can collect the record?
+
+| Guide | Paper | What the comparison shows |
+|---|---|---|
+| [R186](R186.md) | [How much of a record can an observer lose?](Inside-R186/README.md) | A small sample can approach a blank record while the full group still shows a change. In the limiting count model a mixture of Poisson rates can match 22 factorial moments. The 23rd separates them. |
+| [R187](R187.md) | [When can a shared clock be read?](Inside-R187/README.md) | Three bits give two clock rules almost the same score. Change the probe preparation slightly and the next comparison has opposite signs. Can a local observer collect the record? |
+
 ## What has been checked?
+
+The [R182–R187 guide](R182-R187.md) follows the change from an externally timed pulse to a comparison scheduled by matter. Each study lists its formal results, written arguments and calculations separately. Open the verification notes for [R182](Inside-R182/Checks.md) · [R183](Inside-R183/Checks.md) · [R184](Inside-R184/Checks.md) · [R185](Inside-R185/Checks.md) · [R186](Inside-R186/Checks.md) · [R187](Inside-R187/Checks.md). The choice of gravitational dynamics and the physical realization of the proposed apparatus remain open.
 
 The [six-study guide](R176-R181.md) links the assumptions and results. Each study distinguishes the calculations and written arguments from the statements checked in Lean. See [R176](Inside-R176/Checks.md), [R177](Inside-R177/Checks.md), [R178](Inside-R178/Checks.md), [R179](Inside-R179/Checks.md), [R180](Inside-R180/Checks.md) and [R181](Inside-R181/Checks.md). The examples do not establish that the proposed fields exist or that a physical instrument can implement every control.
 

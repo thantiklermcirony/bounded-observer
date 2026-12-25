@@ -145,9 +145,24 @@ RELAY_STUDIES=[dict(code='R141',folder='Inside-R141',title='Both marks are there
     dict(code='R180',folder='Inside-R180',title='How much of a world can one clock reconstruct?',
          summary='One contact can recover the directions and periods of a specified layered model from ideal data. A ring and a cut wire can give identical readings in a wider class.'),
     dict(code='R181',folder='Inside-R181',title='What every pair can miss',
-         summary='In a six-oscillator model every pair of contacts agrees across two alternatives. A third contact in the same experiment reveals the sign around a loop.')]
+         summary='In a six-oscillator model every pair of contacts agrees across two alternatives. A third contact in the same experiment reveals the sign around a loop.'),
+    dict(code='R182',folder='Inside-R182',title='When does a wait become a clock?',
+         summary='Two pulse orders agree through seven ticks and reverse at eight. Under a repeatable quantum step the pattern needs at least nine occupied phases. Minimum mean waiting energy forces a cycle.'),
+    dict(code='R183',folder='Inside-R183',title='Two quiet clocks',
+         summary='At the minimum initial energy in a relative delay test, the joint state records nine distinct stages. Each clock on its own can look exactly the same at every stage.'),
+    dict(code='R184',folder='Inside-R184',title='A clock that schedules its own comparison',
+         summary='One fixed Hamiltonian carries a comparison to a readable output. In an expanding model, counting the energy of the device can change whether it can finish with certainty.'),
+    dict(code='R185',folder='Inside-R185',title='Equal at both ends',
+         summary='Each bit has two states whose energies coincide at preparation and again at readout. The two clock rules predict 98.03% and 50.00% sign agreement in this model.'),
+    dict(code='R186',folder='Inside-R186',title='How much of a record can an observer lose?',
+         summary='A small sample can approach a blank record while the full group still shows a change. In the limiting count model a mixture of Poisson rates can match 22 factorial moments. The 23rd separates them.'),
+    dict(code='R187',folder='Inside-R187',title='When can a shared clock be read?',
+         summary='Three bits give two clock rules almost the same score. Change the probe preparation slightly and the next comparison has opposite signs. Can a local observer collect the record?')]
 
 RELAY_GROUPS=(
+    (186,187,'Who can collect the record?'),
+    (184,185,'What if the clock itself affects the expansion?'),
+    (182,183,'What does a timed reversal require?'),
     (180,181,'How much can local clocks reconstruct?'),
     (178,179,'Which hidden modes can a clock excite?'),
     (176,177,'Can matched regions still hide a field?'),
@@ -380,12 +395,21 @@ def portal(shell):
 @media(max-width:735px){#collection .dated24 .line22 span{max-width:none;justify-content:flex-start}}
 @media(max-width:735px){#collection .featured22,#collection .find22{grid-template-columns:1fr;gap:.8rem}#collection .line22{grid-template-columns:2.8rem 1fr;gap:.4rem}#collection .line22 span{grid-column:2}}
 </style>
-<div id="collection"><div class="opener"><p class="over">Daniel John Murray &nbsp; / &nbsp; Research in progress &nbsp; / &nbsp; 25 December 2026</p>
+<div id="collection"><div class="opener"><p class="over">Daniel John Murray &nbsp; / &nbsp; Research in progress &nbsp; / &nbsp; 26 December 2026</p>
 <h1>What can a record reveal?</h1>
 <p class="lead22">A clock has to be made of something. So does the memory that counts its turns. Can the same mathematical law describe what is measured, the device that measures it and the information that survives?</p></div>
-<div class="rail22"><a href="#relay">R141–@LATEST@ · Clocks, signals and hidden dynamics</a><a href="ida-silence.html">IDA · When silence is a message</a><a href="ida-invitation.html">IDA · The value of a signal</a><a href="ida-pause.html">IDA · Four ways to pause</a><a href="ida-lab.html#next-cue">IDA · Paired outcomes</a><a href="#signal">R128–R140 · Paying for a signal</a><a href="#holding">R117–R127 · Keeping the first answer</a><a href="#observation">@OBSPAN@ · Which laws can a detector see?</a><a href="#return">R78–R101 · What the record keeps</a><a href="#measure">R41–R77 · The observer inside the experiment</a><a href="#motion">R37–R40 · Shared motion</a><a href="#renewal">R23–R36 · What must a reader give back?</a><a href="#hand">R21–R22 · Can we trust the clock?</a><a href="#contact">R19–R20 · What survives mixing?</a><a href="#memory">R16–R18 · The memory test</a><a href="#R">R01–R13</a><a href="#witness">R14 · One bit</a><a href="#window">R15 · One third</a><a href="#C">52 chapters</a><a href="#S">Companions</a><a href="#find">Search proofs and files</a><a href="papers.html">Earlier editions</a></div>
+<div class="rail22"><a href="#relay">R141–@LATEST@ · Clocks, gravity and readable records</a><a href="ida-silence.html">IDA · When silence is a message</a><a href="ida-invitation.html">IDA · The value of a signal</a><a href="ida-pause.html">IDA · Four ways to pause</a><a href="ida-lab.html#next-cue">IDA · Paired outcomes</a><a href="#signal">R128–R140 · Paying for a signal</a><a href="#holding">R117–R127 · Keeping the first answer</a><a href="#observation">@OBSPAN@ · Which laws can a detector see?</a><a href="#return">R78–R101 · What the record keeps</a><a href="#measure">R41–R77 · The observer inside the experiment</a><a href="#motion">R37–R40 · Shared motion</a><a href="#renewal">R23–R36 · What must a reader give back?</a><a href="#hand">R21–R22 · Can we trust the clock?</a><a href="#contact">R19–R20 · What survives mixing?</a><a href="#memory">R16–R18 · The memory test</a><a href="#R">R01–R13</a><a href="#witness">R14 · One bit</a><a href="#window">R15 · One third</a><a href="#C">52 chapters</a><a href="#S">Companions</a><a href="#find">Search proofs and files</a><a href="papers.html">Earlier editions</a></div>
 <section id="relay" class="dated24">
-<h2>What every pair can miss</h2>
+<h2>Which clock rule can the observer read?</h2>
+<p class="lead22">Change two bits and read a third. Two rules for time give almost the same score, close to 2. Now change how the third bit starts. The next comparison comes out near +1 for the square root of total energy and near −1 for a clock driven by mean energy.</p>
+<p>In R187, switch between <strong>Square root</strong> and <strong>Mean energy</strong>. Watch the second reading change sign. Then choose <strong>Linear field</strong>. The first score cannot exceed 1 for the specified additive fields. Try <strong>Erase contrast</strong> to see how timing fluctuations can hide the signal.</p>
+<div class="rail22"><a href="records/Inside-R187/index.html">R187 · Try the two readings</a><a href="@RELAYSRC@Inside-R187/Three.md">How the test works</a><a href="@RELAYSRC@Inside-R187/Budget.md">What timing can spoil</a><a href="@RELAYSRC@Inside-R187/Cone.md">Which signals must arrive?</a><a href="@RELAYSRC@Inside-R187/Checks.md">Reproduce R187</a></div>
+<p>These are predictions in a model with one shared expansion rate for the mean rule and a quantum phase for each energy under the square-root rule. No experiment has been run. A nonlinear interaction can imitate the readings. Even a large difference across the whole system can leave one local observer with almost no evidence.</p>
+<h3>Where does the clock come from?</h3>
+<p>First ask what a device must remember to reverse a signal at just the right tick. Put its reference, timing and energy inside the model. Finally ask whether the observer can gather enough records to tell two predictions apart.</p>
+<div class="rail22"><a href="records/Inside-R182/index.html">R182 · Wait eight ticks</a><a href="records/Inside-R183/index.html">R183 · Shift one clock</a><a href="records/Inside-R184/index.html">R184 · Follow the carrier</a><a href="records/Inside-R185/index.html">R185 · Compare the pair</a><a href="records/Inside-R186/index.html">R186 · Keep half the record</a><a href="@RELAYSRC@R182-R187.md">R182–R187 in order</a><a href="@RELAYSRC@README.md">All @RELAYTOTAL@ studies</a></div>
+<div class="rail22"><a href="@RELAYPAPERS@Bounded-Observer-R182-R187.zip">R182–R187 archive</a><a href="@RELAYPAPERS@Bounded-Observer-R182-R187.zip.sha256">SHA-256</a><a href="#relay-186">Browse the studies</a><a href="#find">Search the proofs</a></div>
+<h3>What every pair can miss</h3>
 <p class="lead22">Choose any two of six clocks. Reset the apparatus and repeat with every other pair. Two models agree on every result. Connect a third clock before resetting the apparatus and the models give different answers.</p>
 <p>R181 shows how the sign around a loop can escape every pair in a quadratic model. A separate example adds an interaction that needs three excited oscillators. Both comparisons use calculated responses. In the quadratic model, ideal clock histories determine the wave operator on the accessible part of the system, up to a choice of coordinates.</p>
 <div class="rail22"><a href="records/Inside-R181/index.html">R181 · Try the third clock</a><a href="@RELAYSRC@Inside-R181/Signs.md">How many contacts?</a><a href="@RELAYSRC@Inside-R181/Echo.md">Test the interaction</a><a href="@RELAYSRC@Inside-R181/Clocks.md">Reconstruct the wave law</a><a href="@RELAYSRC@Inside-R181/Records.md">What survives without a wave model?</a><a href="@RELAYSRC@Inside-R181/Checks.md">Reproduce R181</a></div>
@@ -626,6 +650,7 @@ def portal(shell):
     sources=[r['folder'] for r in obs.ENTRIES+[obs.NEXT]]+[r['code']+'.md' for r in obs.ENTRIES]
     body=body.replace('@OBSERVATION@',obs.portal()).replace('@OBSERVATIONROWS@',observation_rows)
     body=body.replace('@OBSFOLDERS@',json.dumps(sources)).replace('@OBSURL@',obs.URL).replace('@OBSREAD@',obs.READ_URL)
+    body=body.replace('@RELAYPAPERS@',d.PAGE_OF+'papers/')
     body=body.replace('@RELAYTOTAL@',str(len(RELAY_STUDIES)))
     body=body.replace('@OBSPAN@',obs.SPAN).replace('@LATEST@',RELAY_STUDIES[-1]['code'])
     body=body.replace('@RETURNROWS@',return_rows).replace('@RETURN@',d.PAGE_OF+RETURN).replace('@RETURNPROOF@',d.PAGE_OF+'proofs/return.md').replace('@RETURNFOLDERS@',json.dumps([r['folder'] for r in RETURNS]))
@@ -633,7 +658,7 @@ def portal(shell):
     body=body.replace('@MOTIONROWS@',new_studies(MOTIONS,MOTION)).replace('@MOTION@',d.PAGE_OF+MOTION).replace('@MOTIONPROOF@',d.PAGE_OF+'proofs/motion.md').replace('@MOTIONFOLDERS@',json.dumps([r['folder'] for r in MOTIONS]))
     body=body.replace('@STUDIES@',new_studies()).replace('@NEW@',d.PAGE_OF+NEW).replace('@INDEX@',d.PAGE_OF+'proofs/renewal.md').replace('@FOLDERS@',json.dumps([r['folder'] for r in STUDIES]))
     body=body.replace('@MEM@',d.PAGE_OF+'papers/memory-2026-12-23/').replace('@WIN@',d.PAGE_OF+'papers/window-2026-12-22/').replace('@WIT@',d.PAGE_OF+'papers/witness-2026-12-22/').replace('@SRC@',SOURCE).replace('@READ@',READ).replace('@ROOT@',d.PAGE_OF+F).replace('@INTERNAL@',d.PAGE_OF+'papers/internal-record-2026-12-21/README.md')
-    return shell('records','What can a record reveal?', 'Explore what local clocks can reveal about hidden interactions, wave motion and gravity. Search the Bounded Observer papers, Lean proofs, simulations and evidence.',body)
+    return shell('records','What can a record reveal?', 'Compare two rules for a quantum clock in an expanding universe. Explore which records an observer can read. Search the Bounded Observer papers, Lean proofs and calculations.',body)
 
 def copies():
     yield from measure_copies(RELAY,RELAY_STUDIES)

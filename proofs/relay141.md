@@ -1,8 +1,8 @@
-# R141–R181 · Clocks, records and signal geometry
+# R141–R187 · Clocks, records and signal geometry
 
 [Proof directory](README.md) · [Claim crosswalk](claims.md) · [Source folder](../papers/relay-2026-12-25/)
 
-R141–R147 cover reader timing, records of a route, return costs and transmission with decay. R148–R151 compare energy splits, recoil, pulse order and reflections. R152–R155 test finite records, pulse preparation, reaction thresholds and conditions for a common signal cone. R156 asks which states one preparation can reach. R157 tests a candidate law with a fixed detector and compares energy gaps in motion. R158 asks when three tracked levels determine a mass scale. R159 studies the cost of a local reading and the conditions under which gaps imply a shared geometry. R160 reads return probabilities with equal weight on every state. R161 starts from one state and tests how far the result extends. R162 bounds the preparation needed for two moving copies. R163 separates models with identical energy spectra by switching settings. R164 reverses three pulses to test orientation and asks which interactions can remain hidden. R165–R168 study the physical register, equilibrium and the delivery of a record. R169–R172 test common speeds, finite exchanges and time to a record. R173–R175 compare rods, signal weights and material clocks. R176 compares expansion and waves with a material clock. R177 asks which fields can remain quiet. R178 and R179 compare controlled pulses with a clock that exchanges energy. R180 studies infinitely many modes and a layered medium. R181 asks which dynamics a history of clock readings can identify. Lean checks individual implications under stated assumptions. The apparatus, numerical tests and physical interpretation have separate arguments.
+R141–R147 cover reader timing, records of a route, return costs and transmission with decay. R148–R151 compare energy splits, recoil, pulse order and reflections. R152–R155 test finite records, pulse preparation, reaction thresholds and conditions for a common signal cone. R156 asks which states one preparation can reach. R157 tests a candidate law with a fixed detector and compares energy gaps in motion. R158 asks when three tracked levels determine a mass scale. R159 studies the cost of a local reading and the conditions under which gaps imply a shared geometry. R160 reads return probabilities with equal weight on every state. R161 starts from one state and tests how far the result extends. R162 bounds the preparation needed for two moving copies. R163 separates models with identical energy spectra by switching settings. R164 reverses three pulses to test orientation and asks which interactions can remain hidden. R165–R168 study the physical register, equilibrium and the delivery of a record. R169–R172 test common speeds, finite exchanges and time to a record. R173–R175 compare rods, signal weights and material clocks. R176 compares expansion and waves with a material clock. R177 asks which fields can remain quiet. R178 and R179 compare controlled pulses with a clock that exchanges energy. R180 studies infinitely many modes and a layered medium. R181 asks which dynamics a history of clock readings can identify. R182–R184 place timing and records inside the apparatus. R185–R187 compare clock prescriptions, partial readout and causal access. Lean checks individual implications under stated assumptions. The apparatus, numerical tests and physical interpretation have separate arguments.
 
 ## Guides and checks
 
@@ -49,6 +49,12 @@ R141–R147 cover reader timing, records of a route, return costs and transmissi
 | [R179](../papers/relay-2026-12-25/R179.md) | [The missing pairing](../papers/relay-2026-12-25/Inside-R179/README.md) | [Checks](../papers/relay-2026-12-25/Inside-R179/Checks.md) | 17 |
 | [R180](../papers/relay-2026-12-25/R180.md) | [How much of a world can one clock reconstruct?](../papers/relay-2026-12-25/Inside-R180/README.md) | [Checks](../papers/relay-2026-12-25/Inside-R180/Checks.md) | 23 |
 | [R181](../papers/relay-2026-12-25/R181.md) | [What every pair can miss](../papers/relay-2026-12-25/Inside-R181/README.md) | [Checks](../papers/relay-2026-12-25/Inside-R181/Checks.md) | 15 |
+| [R182](../papers/relay-2026-12-25/R182.md) | [When does a wait become a clock?](../papers/relay-2026-12-25/Inside-R182/README.md) | [Checks](../papers/relay-2026-12-25/Inside-R182/Checks.md) | 10 |
+| [R183](../papers/relay-2026-12-25/R183.md) | [R183 · Can the clock be read only in the comparison?](../papers/relay-2026-12-25/Inside-R183/README.md) | [Checks](../papers/relay-2026-12-25/Inside-R183/Checks.md) | 13 |
+| [R184](../papers/relay-2026-12-25/R184.md) | [R184 · Can the device supply its own timing?](../papers/relay-2026-12-25/Inside-R184/README.md) | [Checks](../papers/relay-2026-12-25/Inside-R184/Checks.md) | 18 |
+| [R185](../papers/relay-2026-12-25/R185.md) | [R185 · Equal at both ends](../papers/relay-2026-12-25/Inside-R185/README.md) | [Checks](../papers/relay-2026-12-25/Inside-R185/Checks.md) | 18 |
+| [R186](../papers/relay-2026-12-25/R186.md) | [R186 · How much of a record can an observer lose?](../papers/relay-2026-12-25/Inside-R186/README.md) | [Checks](../papers/relay-2026-12-25/Inside-R186/Checks.md) | 15 |
+| [R187](../papers/relay-2026-12-25/R187.md) | [R187 · When can a shared clock be read?](../papers/relay-2026-12-25/Inside-R187/README.md) | [Checks](../papers/relay-2026-12-25/Inside-R187/Checks.md) | 23 |
 
 ## From one preparation to one detector
 
@@ -94,9 +100,17 @@ In [R180](../papers/relay-2026-12-25/Inside-R180/Readout.md), [`LayerLaw.missedV
 
 [R181](../papers/relay-2026-12-25/Inside-R181/Records.md) asks when short histories predict every longer history. [`ClockWeb.plateau`](../papers/relay-2026-12-25/Inside-R181/ClockWeb.lean#L36) and [`ClockWeb.predicts`](../papers/relay-2026-12-25/Inside-R181/ClockWeb.lean#L47) establish the linear span and prediction steps. [`ClockWeb.echoMargin`](../papers/relay-2026-12-25/Inside-R181/ClockWeb.lean#L127) checks an error margin in the [three-clock comparison](../papers/relay-2026-12-25/Inside-R181/Echo.md). The [wave operator reconstruction](../papers/relay-2026-12-25/Inside-R181/Clocks.md) and the [tree and cyclic graph with identical readings](../papers/relay-2026-12-25/Inside-R181/Paths.md) are written proofs.
 
+## When the clock belongs to the experiment
+
+[R182–R187 in order](../papers/relay-2026-12-25/R182-R187.md) · [Reproduce R187](../papers/relay-2026-12-25/Inside-R187/Checks.md)
+
+[`InnerTick.lateRank`](../papers/relay-2026-12-25/Inside-R182/InnerTick.lean#L39) checks the rank step for [a late reversal](../papers/relay-2026-12-25/Inside-R182/Late.md). [`RelativeTick.gridWeights`](../papers/relay-2026-12-25/Inside-R183/RelativeTick.lean#L48) fixes the finite weights used in the [two-clock comparison](../papers/relay-2026-12-25/Inside-R183/Relative.md). [`InsideClock.arrival`](../papers/relay-2026-12-25/Inside-R184/InsideClock.lean#L57) verifies arrival in the [seven-position example](../papers/relay-2026-12-25/Inside-R184/Seven.md).
+
+[`ScaleClock.localPhase`](../papers/relay-2026-12-25/Inside-R185/ScaleClock.lean#L29) checks local phase cancellation in [R185](../papers/relay-2026-12-25/Inside-R185/Return.md). [`DensityClock.noMeasureMatch23`](../papers/relay-2026-12-25/Inside-R186/DensityClock.lean#L95) rules out the proposed rate measure at reference strength four in [R186](../papers/relay-2026-12-25/Inside-R186/Sampling.md). [`CausalClock.pairPhase`](../papers/relay-2026-12-25/Inside-R187/CausalClock.lean#L69) and [`CausalClock.driftBound`](../papers/relay-2026-12-25/Inside-R187/CausalClock.lean#L136) check steps in [R187](../papers/relay-2026-12-25/Inside-R187/Three.md). The field dynamics, limiting distributions, proposed laboratory procedures and physical interpretations require separate arguments.
+
 ## Lean sources
 
-**93 sources · 804 theorems and lemmas**
+**99 sources · 901 theorems and lemmas**
 
 | Module | Purpose | Named results |
 | --- | --- | ---: |
@@ -193,6 +207,12 @@ In [R180](../papers/relay-2026-12-25/Inside-R180/Readout.md), [`LayerLaw.missedV
 | [Inside-R179.ReturnLaw](#inside-r179returnlaw) | The missing pairing | 17 |
 | [Inside-R180.LayerLaw](#inside-r180layerlaw) | How much of a world can one clock reconstruct? | 23 |
 | [Inside-R181.ClockWeb](#inside-r181clockweb) | What every pair can miss | 15 |
+| [Inside-R182.InnerTick](#inside-r182innertick) | When does a wait become a clock? | 10 |
+| [Inside-R183.RelativeTick](#inside-r183relativetick) | R183 · Can the clock be read only in the comparison? | 13 |
+| [Inside-R184.InsideClock](#inside-r184insideclock) | R184 · Can the device supply its own timing? | 18 |
+| [Inside-R185.ScaleClock](#inside-r185scaleclock) | R185 · Equal at both ends | 18 |
+| [Inside-R186.DensityClock](#inside-r186densityclock) | R186 · How much of a record can an observer lose? | 15 |
+| [Inside-R187.CausalClock](#inside-r187causalclock) | R187 · When can a shared clock be read? | 23 |
 
 ## Inside-R141.Delay.RelayGap
 
@@ -1648,3 +1668,142 @@ In [R180](../papers/relay-2026-12-25/Inside-R180/Readout.md), [`LayerLaw.missedV
 | [`ClockWeb.squeeze`](../papers/relay-2026-12-25/Inside-R181/ClockWeb.lean#L124) | — | — |
 | [`ClockWeb.echoMargin`](../papers/relay-2026-12-25/Inside-R181/ClockWeb.lean#L127) | — | — |
 | [`ClockWeb.earlyLate`](../papers/relay-2026-12-25/Inside-R181/ClockWeb.lean#L130) | — | — |
+
+## Inside-R182.InnerTick
+
+[Open `papers/relay-2026-12-25/Inside-R182/InnerTick.lean`](../papers/relay-2026-12-25/Inside-R182/InnerTick.lean) · 130 lines · [Study](../papers/relay-2026-12-25/Inside-R182/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R182/InnerTick-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`InnerTick.diagonalRank`](../papers/relay-2026-12-25/Inside-R182/InnerTick.lean#L18) | — | — |
+| [`InnerTick.lateRank`](../papers/relay-2026-12-25/Inside-R182/InnerTick.lean#L39) | — | — |
+| [`InnerTick.opposite`](../papers/relay-2026-12-25/Inside-R182/InnerTick.lean#L59) | — | — |
+| [`InnerTick.conditionalVariance`](../papers/relay-2026-12-25/Inside-R182/InnerTick.lean#L64) | — | — |
+| [`InnerTick.reflect`](../papers/relay-2026-12-25/Inside-R182/InnerTick.lean#L74) | — | — |
+| [`InnerTick.lowerEdge`](../papers/relay-2026-12-25/Inside-R182/InnerTick.lean#L78) | — | — |
+| [`InnerTick.positiveGap`](../papers/relay-2026-12-25/Inside-R182/InnerTick.lean#L90) | — | — |
+| [`InnerTick.oneShift`](../papers/relay-2026-12-25/Inside-R182/InnerTick.lean#L101) | — | — |
+| [`InnerTick.width`](../papers/relay-2026-12-25/Inside-R182/InnerTick.lean#L114) | — | — |
+| [`InnerTick.timing`](../papers/relay-2026-12-25/Inside-R182/InnerTick.lean#L117) | — | — |
+
+## Inside-R183.RelativeTick
+
+[Open `papers/relay-2026-12-25/Inside-R183/RelativeTick.lean`](../papers/relay-2026-12-25/Inside-R183/RelativeTick.lean) · 137 lines · [Study](../papers/relay-2026-12-25/Inside-R183/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R183/RelativeTick-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`RelativeTick.gridZero`](../papers/relay-2026-12-25/Inside-R183/RelativeTick.lean#L16) | — | — |
+| [`RelativeTick.gridWeights`](../papers/relay-2026-12-25/Inside-R183/RelativeTick.lean#L48) | — | — |
+| [`RelativeTick.shiftFactor`](../papers/relay-2026-12-25/Inside-R183/RelativeTick.lean#L57) | — | — |
+| [`RelativeTick.splitSum`](../papers/relay-2026-12-25/Inside-R183/RelativeTick.lean#L63) | — | — |
+| [`RelativeTick.constantSupport`](../papers/relay-2026-12-25/Inside-R183/RelativeTick.lean#L68) | — | — |
+| [`RelativeTick.energyPrice`](../papers/relay-2026-12-25/Inside-R183/RelativeTick.lean#L71) | — | — |
+| [`RelativeTick.deltaPairs`](../papers/relay-2026-12-25/Inside-R183/RelativeTick.lean#L79) | — | — |
+| [`RelativeTick.halfPhase`](../papers/relay-2026-12-25/Inside-R183/RelativeTick.lean#L85) | — | — |
+| [`RelativeTick.mixture`](../papers/relay-2026-12-25/Inside-R183/RelativeTick.lean#L88) | — | — |
+| [`RelativeTick.bandTest`](../papers/relay-2026-12-25/Inside-R183/RelativeTick.lean#L101) | — | — |
+| [`RelativeTick.noiseTest`](../papers/relay-2026-12-25/Inside-R183/RelativeTick.lean#L105) | — | — |
+| [`RelativeTick.pooledLoss`](../papers/relay-2026-12-25/Inside-R183/RelativeTick.lean#L114) | — | — |
+| [`RelativeTick.trialFloor`](../papers/relay-2026-12-25/Inside-R183/RelativeTick.lean#L119) | — | — |
+
+## Inside-R184.InsideClock
+
+[Open `papers/relay-2026-12-25/Inside-R184/InsideClock.lean`](../papers/relay-2026-12-25/Inside-R184/InsideClock.lean) · 185 lines · [Study](../papers/relay-2026-12-25/Inside-R184/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R184/InsideClock-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`InsideClock.eigen`](../papers/relay-2026-12-25/Inside-R184/InsideClock.lean#L47) | — | — |
+| [`InsideClock.spectrum`](../papers/relay-2026-12-25/Inside-R184/InsideClock.lean#L49) | — | — |
+| [`InsideClock.endpoint`](../papers/relay-2026-12-25/Inside-R184/InsideClock.lean#L51) | — | — |
+| [`InsideClock.initial`](../papers/relay-2026-12-25/Inside-R184/InsideClock.lean#L54) | — | — |
+| [`InsideClock.arrival`](../papers/relay-2026-12-25/Inside-R184/InsideClock.lean#L57) | — | — |
+| [`InsideClock.energyClasses`](../papers/relay-2026-12-25/Inside-R184/InsideClock.lean#L64) | — | — |
+| [`InsideClock.blind`](../papers/relay-2026-12-25/Inside-R184/InsideClock.lean#L67) | — | — |
+| [`InsideClock.fifth`](../papers/relay-2026-12-25/Inside-R184/InsideClock.lean#L70) | — | — |
+| [`InsideClock.tail`](../papers/relay-2026-12-25/Inside-R184/InsideClock.lean#L73) | — | — |
+| [`InsideClock.priceCertificate`](../papers/relay-2026-12-25/Inside-R184/InsideClock.lean#L80) | — | — |
+| [`InsideClock.finiteSpread`](../papers/relay-2026-12-25/Inside-R184/InsideClock.lean#L97) | — | — |
+| [`InsideClock.doublePenalty`](../papers/relay-2026-12-25/Inside-R184/InsideClock.lean#L121) | — | — |
+| [`InsideClock.bandPenalty`](../papers/relay-2026-12-25/Inside-R184/InsideClock.lean#L126) | — | — |
+| [`InsideClock.fifthReadout`](../papers/relay-2026-12-25/Inside-R184/InsideClock.lean#L133) | — | — |
+| [`InsideClock.challengeOverlap`](../papers/relay-2026-12-25/Inside-R184/InsideClock.lean#L136) | — | — |
+| [`InsideClock.dualCurve`](../papers/relay-2026-12-25/Inside-R184/InsideClock.lean#L144) | — | — |
+| [`InsideClock.tradeoffCost`](../papers/relay-2026-12-25/Inside-R184/InsideClock.lean#L153) | — | — |
+| [`InsideClock.ratioPenalty`](../papers/relay-2026-12-25/Inside-R184/InsideClock.lean#L159) | — | — |
+
+## Inside-R185.ScaleClock
+
+[Open `papers/relay-2026-12-25/Inside-R185/ScaleClock.lean`](../papers/relay-2026-12-25/Inside-R185/ScaleClock.lean) · 139 lines · [Study](../papers/relay-2026-12-25/Inside-R185/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R185/ScaleClock-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`ScaleClock.triple`](../papers/relay-2026-12-25/Inside-R185/ScaleClock.lean#L17) | — | — |
+| [`ScaleClock.potentials`](../papers/relay-2026-12-25/Inside-R185/ScaleClock.lean#L25) | — | — |
+| [`ScaleClock.localPhase`](../papers/relay-2026-12-25/Inside-R185/ScaleClock.lean#L29) | — | — |
+| [`ScaleClock.affineGap`](../papers/relay-2026-12-25/Inside-R185/ScaleClock.lean#L34) | — | — |
+| [`ScaleClock.curvature`](../papers/relay-2026-12-25/Inside-R185/ScaleClock.lean#L37) | — | — |
+| [`ScaleClock.strictGap`](../papers/relay-2026-12-25/Inside-R185/ScaleClock.lean#L46) | — | — |
+| [`ScaleClock.twoPowers`](../papers/relay-2026-12-25/Inside-R185/ScaleClock.lean#L57) | — | — |
+| [`ScaleClock.charges`](../papers/relay-2026-12-25/Inside-R185/ScaleClock.lean#L64) | — | — |
+| [`ScaleClock.scaledGap`](../papers/relay-2026-12-25/Inside-R185/ScaleClock.lean#L70) | — | — |
+| [`ScaleClock.between`](../papers/relay-2026-12-25/Inside-R185/ScaleClock.lean#L74) | — | — |
+| [`ScaleClock.pulse`](../papers/relay-2026-12-25/Inside-R185/ScaleClock.lean#L77) | — | — |
+| [`ScaleClock.bloch`](../papers/relay-2026-12-25/Inside-R185/ScaleClock.lean#L79) | — | — |
+| [`ScaleClock.separable`](../papers/relay-2026-12-25/Inside-R185/ScaleClock.lean#L82) | — | — |
+| [`ScaleClock.oppositeSign`](../papers/relay-2026-12-25/Inside-R185/ScaleClock.lean#L95) | — | — |
+| [`ScaleClock.finiteError`](../papers/relay-2026-12-25/Inside-R185/ScaleClock.lean#L98) | — | — |
+| [`ScaleClock.phaseWindow`](../papers/relay-2026-12-25/Inside-R185/ScaleClock.lean#L106) | — | — |
+| [`ScaleClock.traceSquared`](../papers/relay-2026-12-25/Inside-R185/ScaleClock.lean#L110) | — | — |
+| [`ScaleClock.support`](../papers/relay-2026-12-25/Inside-R185/ScaleClock.lean#L115) | — | — |
+
+## Inside-R186.DensityClock
+
+[Open `papers/relay-2026-12-25/Inside-R186/DensityClock.lean`](../papers/relay-2026-12-25/Inside-R186/DensityClock.lean) · 200 lines · [Study](../papers/relay-2026-12-25/Inside-R186/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R186/DensityClock-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`DensityClock.negative`](../papers/relay-2026-12-25/Inside-R186/DensityClock.lean#L47) | — | — |
+| [`DensityClock.positiveRates`](../papers/relay-2026-12-25/Inside-R186/DensityClock.lean#L49) | — | — |
+| [`DensityClock.noMatch23`](../papers/relay-2026-12-25/Inside-R186/DensityClock.lean#L84) | — | — |
+| [`DensityClock.noMeasureMatch23`](../papers/relay-2026-12-25/Inside-R186/DensityClock.lean#L95) | — | — |
+| [`DensityClock.scoreSign`](../papers/relay-2026-12-25/Inside-R186/DensityClock.lean#L141) | — | — |
+| [`DensityClock.scorePower`](../papers/relay-2026-12-25/Inside-R186/DensityClock.lean#L147) | — | — |
+| [`DensityClock.shear`](../papers/relay-2026-12-25/Inside-R186/DensityClock.lean#L150) | — | — |
+| [`DensityClock.tilt`](../papers/relay-2026-12-25/Inside-R186/DensityClock.lean#L155) | — | — |
+| [`DensityClock.testBudget`](../papers/relay-2026-12-25/Inside-R186/DensityClock.lean#L159) | — | — |
+| [`DensityClock.pulseBudget`](../papers/relay-2026-12-25/Inside-R186/DensityClock.lean#L160) | — | — |
+| [`DensityClock.doubleCounting`](../papers/relay-2026-12-25/Inside-R186/DensityClock.lean#L162) | — | — |
+| [`DensityClock.concentration`](../papers/relay-2026-12-25/Inside-R186/DensityClock.lean#L165) | — | — |
+| [`DensityClock.squareRootSlope`](../papers/relay-2026-12-25/Inside-R186/DensityClock.lean#L168) | — | — |
+| [`DensityClock.energyGrouping`](../papers/relay-2026-12-25/Inside-R186/DensityClock.lean#L174) | — | — |
+| [`DensityClock.fixedSample`](../papers/relay-2026-12-25/Inside-R186/DensityClock.lean#L179) | — | — |
+
+## Inside-R187.CausalClock
+
+[Open `papers/relay-2026-12-25/Inside-R187/CausalClock.lean`](../papers/relay-2026-12-25/Inside-R187/CausalClock.lean) · 208 lines · [Study](../papers/relay-2026-12-25/Inside-R187/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R187/CausalClock-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`CausalClock.vanish`](../papers/relay-2026-12-25/Inside-R187/CausalClock.lean#L21) | — | — |
+| [`CausalClock.packetBound`](../papers/relay-2026-12-25/Inside-R187/CausalClock.lean#L29) | — | — |
+| [`CausalClock.roundTrip`](../papers/relay-2026-12-25/Inside-R187/CausalClock.lean#L53) | — | — |
+| [`CausalClock.pairPhase`](../papers/relay-2026-12-25/Inside-R187/CausalClock.lean#L69) | — | — |
+| [`CausalClock.cubicResponse`](../papers/relay-2026-12-25/Inside-R187/CausalClock.lean#L76) | — | — |
+| [`CausalClock.phaseModulus`](../papers/relay-2026-12-25/Inside-R187/CausalClock.lean#L82) | — | — |
+| [`CausalClock.causalGap`](../papers/relay-2026-12-25/Inside-R187/CausalClock.lean#L88) | — | — |
+| [`CausalClock.testSigns`](../papers/relay-2026-12-25/Inside-R187/CausalClock.lean#L93) | — | — |
+| [`CausalClock.gramCost`](../papers/relay-2026-12-25/Inside-R187/CausalClock.lean#L97) | — | — |
+| [`CausalClock.linearField`](../papers/relay-2026-12-25/Inside-R187/CausalClock.lean#L100) | — | — |
+| [`CausalClock.pulseSafety`](../papers/relay-2026-12-25/Inside-R187/CausalClock.lean#L105) | — | — |
+| [`CausalClock.patchTest`](../papers/relay-2026-12-25/Inside-R187/CausalClock.lean#L108) | — | — |
+| [`CausalClock.patchThreshold`](../papers/relay-2026-12-25/Inside-R187/CausalClock.lean#L111) | — | — |
+| [`CausalClock.patchNoise`](../papers/relay-2026-12-25/Inside-R187/CausalClock.lean#L116) | — | — |
+| [`CausalClock.fieldGram`](../papers/relay-2026-12-25/Inside-R187/CausalClock.lean#L119) | — | — |
+| [`CausalClock.recordFloor`](../papers/relay-2026-12-25/Inside-R187/CausalClock.lean#L126) | — | — |
+| [`CausalClock.varianceStep`](../papers/relay-2026-12-25/Inside-R187/CausalClock.lean#L130) | — | — |
+| [`CausalClock.driftBound`](../papers/relay-2026-12-25/Inside-R187/CausalClock.lean#L136) | — | — |
+| [`CausalClock.extreme`](../papers/relay-2026-12-25/Inside-R187/CausalClock.lean#L142) | — | — |
+| [`CausalClock.robustDecision`](../papers/relay-2026-12-25/Inside-R187/CausalClock.lean#L149) | — | — |
+| [`CausalClock.forcedInfluence`](../papers/relay-2026-12-25/Inside-R187/CausalClock.lean#L162) | — | — |
+| [`CausalClock.forcedFloors`](../papers/relay-2026-12-25/Inside-R187/CausalClock.lean#L176) | — | — |
+| [`CausalClock.hiddenChoice`](../papers/relay-2026-12-25/Inside-R187/CausalClock.lean#L181) | — | — |

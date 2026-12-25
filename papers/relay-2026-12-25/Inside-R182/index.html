@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The late reversal · Bounded Observer R182</title>
+<style>
+:root{--paper:#f6f4ec;--ink:#132e34;--teal:#006d60;--rust:#a64420;--line:#cccec3;--deep:#112f36;--blue:#81decb;--orange:#ffb486}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 'Segoe UI',Arial,sans-serif}
+main{max-width:1120px;margin:auto;padding:0 32px}
+header,footer,.controls,.tabs,.key,.legend{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+header,footer{padding:21px 0;border-bottom:1px solid var(--line);justify-content:space-between}
+.eyebrow,small,.unit,th{font:600 12px/1.5 Consolas,monospace;letter-spacing:.075em;text-transform:uppercase}
+header span:first-child{display:flex;align-items:center;gap:10px}
+header svg{width:28px}
+h1,h2,p{margin:0}
+h1{font:normal clamp(38px,5.5vw,64px)/1.06 Georgia,serif;letter-spacing:-.035em;margin:32px 0 12px}
+h2{font:normal 28px/1.17 Georgia,serif;letter-spacing:-.012em}
+p{max-width:76ch}
+.intro{font-size:18px;color:#3d5656}
+button,select{font:600 15px 'Segoe UI',Arial,sans-serif;cursor:pointer;border:1px solid #a6b4ad;padding:10px 14px;background:transparent;border-radius:5px;color:var(--ink)}
+button:hover,select:hover{background:#e4e9de}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #cc681c;outline-offset:3px}
+.tabs{border-bottom:1px solid #a8b7b0;margin:23px 0 20px;gap:25px}
+.tabs button{border:none;border-radius:0;padding:12px 0;border-bottom:3px solid transparent;color:#4e6464;font-size:16px}
+.tabs button[aria-pressed=true]{border-color:var(--teal);color:var(--teal)}
+.grid{display:grid;grid-template-columns:1.7fr 1fr;gap:30px;margin-top:20px}
+.figure{background:var(--deep);color:white;padding:24px;border-radius:12px;min-width:0}
+.figure small{color:#b1d0c8}
+.figure h2{margin-top:6px}
+.figure svg{display:block;width:100%;height:auto;margin:10px auto 0;overflow:visible}
+.key{font-size:14px;justify-content:space-between;gap:5px 14px}
+.dot{display:inline-block;background:var(--blue);border-radius:50%;width:10px;height:10px;margin-right:7px}
+.dash{display:inline-block;border-top:2px dashed var(--orange);width:25px;vertical-align:middle;margin-right:7px}
+.aside{align-self:center}
+.aside label{font-weight:600;display:block;margin-top:16px}
+.aside h2{margin:1px 0 8px}
+input[type=range],select{width:100%;margin:7px 0 0;accent-color:var(--teal)}
+select{background:#fffef7}
+.controls{margin-top:12px;gap:8px}
+button.primary{background:var(--teal);color:white;border-color:var(--teal)}
+button.primary:hover{background:#004e46}
+output,.mono,td{font-family:Consolas,monospace;font-variant-numeric:tabular-nums}
+label output{float:right;color:var(--teal)}
+.reading{display:flex;gap:24px;align-items:baseline;flex-wrap:wrap;margin:16px 0 10px}
+.reading strong{display:block;font:normal 35px/1.1 Consolas,monospace;letter-spacing:-.05em}
+.note{margin:19px 0 29px;padding:16px 20px;border-left:4px solid var(--teal);background:#e6efe7}
+.warn{border-color:var(--rust);background:#f6e5d4}
+.warn b{color:#8a391c}
+table{border-collapse:collapse;width:100%;text-align:right;margin-top:9px}
+th,td{padding:9px 5px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+.explain{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+.explain p{margin:10px 0}
+a{color:var(--teal);text-underline-offset:3px}
+footer{margin:26px 0 12px;border-top:1px solid var(--line);border-bottom:none;font-size:14px}
+.legend{gap:16px}
+.path{display:flex;align-items:center;gap:7px;margin:9px 0;font-size:13px}
+.track{display:flex;flex:1;overflow:hidden;border-radius:4px;background:#47646a;min-height:10px}
+.track>b{background:var(--blue)}
+#echo .track>i{background:var(--orange)}
+[hidden]{display:none!important}
+@media(max-width:815px){main{padding:0 20px}.grid,.explain{grid-template-columns:1fr;gap:19px}.aside{min-width:0}.figure svg{max-width:530px}.intro{font-size:16px}.figure{padding:18px}.explain{gap:12px}}
+@media(max-width:490px){main{padding:0 14px}header{gap:5px;padding:12px 0}header span:last-child{font-size:11px}.figure{padding:14px}.figure h2,h2{font-size:24px}.tabs{gap:16px}.tabs button{font-size:14px}.key{font-size:12px}td,th{font-size:12px}th{letter-spacing:0}.controls button{padding:9px 11px;font-size:14px}.reading{gap:15px}.reading strong{font-size:30px}h1{margin-top:21px}select{font-size:14px}}
+
+
+.figure h2{margin-bottom:8px}
+.figure .mono{color:var(--blue)}
+.paneltext{color:#d8e7e4;font-size:15px;max-width:61ch}
+.figure .result{display:flex;flex-wrap:wrap;gap:10px 32px;border-top:1px solid #416265;padding-top:15px;margin-top:20px}
+.result output{font-size:22px;display:block;color:white}
+.result div:nth-child(2) output{color:var(--orange)}
+#row{display:grid;grid-template-columns:repeat(auto-fit,minmax(29px,1fr));gap:4px;margin:15px 0}
+#row span{padding:10px 0;background:#214047;color:#9ab6b3;font:14px Consolas,monospace;text-align:center;border-radius:4px}
+#row .read{background:var(--blue);color:var(--deep)}
+#row .diff{background:var(--orange);color:var(--deep)}
+#row .next{outline:1px dashed #c8ddda}
+#diagrams{display:flex;flex-wrap:wrap;gap:24px;margin:17px auto 8px}
+#diagrams svg{margin:0;width:115px}
+.stage{margin-top:32px}#info{min-height:75px}button:disabled{opacity:.68;cursor:default}
+select{padding-right:3px}
+@media(max-width:490px){.tabs{gap:12px}.figure .result{gap:10px 20px}.result output{font-size:19px}#diagrams{gap:8px}#diagrams svg{width:97px}}
+.result output{font-size:21px}.aside p{margin-bottom:8px}.figure .result{margin-top:9px;gap:13px 24px}#dial{max-width:520px;margin:0 auto}#bars{margin-top:0}#result{min-height:92px}.stage{margin:26px 0}#ticks{display:flex;gap:6px;flex-wrap:wrap}.num{font-size:23px;color:var(--teal);font-family:Consolas, monospace}
+</style>
+</head>
+<body>
+<main>
+<header class="eyebrow"><span><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="none" stroke="#006d60" stroke-width="2"/><path d="M1 15H29M15 1V29" stroke="#006d60"/><circle cx="15" cy="15" r="5" fill="#006d60"/></svg>Bounded Observer</span><span>R182 &nbsp; / &nbsp; Model experiment</span></header>
+<h1>When does a wait become a clock?</h1>
+<p class="intro">Run a pulse, then wait. Switch their order. What can the first disagreement reveal about how the apparatus keeps time?</p>
+<div class="tabs" role="group" aria-label="Choose a comparison"><button id="first" aria-pressed="true">01 &nbsp; The late reversal</button><button id="second" aria-pressed="false">02 &nbsp; Three waits</button></div>
+<section class="grid" id="cycle">
+<div class="figure"><small>One possible realization &nbsp; / &nbsp; ideal comparison</small>
+<h2 id="headline"></h2>
+<svg id="dial" viewBox="0 0 470 300" role="img" aria-label="Cyclic shift through basis states. Only the last state reverses the pulse."></svg>
+<div class="key"><span><i class="dot"></i>Stage after waiting</span><span><i class="dot" style="background:var(--orange)"></i>Pulse reverses sign here</span></div>
+<div class="result" aria-live="polite"><div><small>Pulse first</small><output>+1</output></div><div><small>Wait first</small><output id="sign"></output></div><div><small>Minus port</small><output id="prob"></output></div></div>
+</div>
+<div class="aside">
+<h2>Move the pulse</h2>
+<p>The example advances one position per tick. The pulse flips the sign of just one position. The register compares the two paths.</p>
+<label for="d">First reversal <output id="late"></output></label>
+<input type="range" min="2" max="16" value="8" id="d">
+<label for="step">Elapsed ticks <output id="tick"></output></label>
+<input type="range" min="0" max="9" value="7" id="step">
+<div class="controls"><button class="primary" id="next">Next tick</button><button id="reset">Reset</button></div>
+<div class="note" id="result" aria-live="polite"></div>
+<small>Minimum mean energy above the floor</small>
+<div class="num"><output id="energy"></output> ℏ / tick duration</div>
+<p>Bound for the full perfect pattern, averaged over both waiting histories.</p>
+</div></section>
+<section class="grid" id="triple" hidden>
+<div class="figure">
+<small>Stationary initial state &nbsp; / &nbsp; exact range</small>
+<h2>What can happen on the third wait?</h2>
+<p class="paneltext">Measure the minus probability after one tick and two. The shaded band shows every possible third reading as the second changes, holding the first fixed.</p>
+<svg id="envelope" viewBox="0 0 480 287" role="img" aria-label="Allowed third probability as a function of second probability"></svg>
+<div class="key"><span><i class="dot"></i>Allowed region</span><span><i class="dash"></i>Selected second reading</span></div>
+<div class="result" aria-live="polite"><div><small>Third · minimum</small><output id="low"></output></div><div><small>Third · maximum</small><output id="high"></output></div></div>
+</div>
+<div class="aside">
+<h2>Set the first two readings</h2><p>Both arms use a common repeatable tick, a fixed pulse and a phase reference. The initial state here must be unchanged by a tick.</p>
+<label for="a">One tick <output id="aval"></output></label><input type="range" id="a" min="1" max="99" value="25">
+<label for="c">Two ticks <output id="cval"></output></label><input type="range" id="c" min="0" max="100" step="1" value="50">
+<div class="controls"><button id="peak">Widest range</button><button id="pin">Force a value</button></div>
+<div class="note"><b>Try to rule the model out.</b> A third reading outside this interval after accounting for errors challenges the joint assumptions. All values inside it have a stationary realization.</div>
+</div></section>
+<div class="explain stage">
+<section><h2>When the apparatus must change</h2>
+<p>In the first experiment a perfect reversal after earlier exact agreement forces a sequence of distinguishable states, even if the clock face is hidden. The drawn cycle attains the lowest mean energy. The reading alone does not imply a literal ring.</p></section>
+<section><h2>What distinguishes the tests?</h2>
+<p>A stationary apparatus registering zero after one tick must keep returning zero. That makes the first experiment impossible from a stationary start. This is a consistency check on a quantum model. Both views show calculations, with no experimental data.</p></section></div>
+<footer><span>Daniel John Murray · R182 · Time and energy</span><div class="legend"><a href="README.md">Guide</a><a href="Late.md">Timing</a><a href="Energy.md">Energy</a><a href="Sharp.md">Errors</a><a href="Checks.md">Checks</a></div></footer></main>
+<script>
+const el=id=>document.getElementById(id),v=id=>Number(el(id).value),out=(id,t)=>el(id).textContent=t;
+const teal='#81decb',rust='#ffb486',pale='#d8e7e4',ink='#112f36';
+const text=(x,y,t,c=pale,s=16)=>'<text x="'+x+'" y="'+y+'" fill="'+c+'" font-size="'+s+'" font-family="Segoe UI,Arial,sans-serif" text-anchor="middle">'+t+'</text>';
+const dot=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>';
+function dial(){
+ const d=v('d'),n=d+1,j=v('step'),k=j%n,flip=d===k;
+ let svg='<circle cx="235" cy="150" r="119" stroke="#51747a" fill="none" stroke-width="2"/>';
+ for(let i=0;i<n;i++){
+   const a=2*Math.PI*i/n,x=235+119*Math.sin(a),y=150-119*Math.cos(a);
+   if(i===d)svg+=dot(x,y,20,rust)+dot(x,y,17,ink);
+   svg+=dot(x,y,15,i===k?teal:i===d?rust:'#2d4d51')+text(x,y+5,i,i===k||i===d?ink:pale);
+ }
+ el('dial').innerHTML=svg+text(235,148,flip?'Opposite':'Same',flip?rust:teal,32)+text(235,179,'relative sign');
+ out('late',d);out('tick',j);out('headline',n+' stages · one changed sign');out('sign',flip?'−1':'+1');out('prob',flip?'100%':'0%');
+ out('energy',(Math.PI*d/n).toFixed(4));
+ el('result').innerHTML=flip?'<b>The two orders disagree.</b> Given exact agreement at all earlier ticks, this forces at least '+n+' distinct phases of the common step.':j===n?'<b>One full cycle.</b> This example resets on tick '+n+'. The first disagreement alone would not force an exact reset.':'<b>Both orders agree.</b> The apparatus advances even though nothing shows at the minus port. Try tick '+d+'.';
+}
+function reset(){el('step').max=v('d')+1;el('step').value=v('d')-1;dial()}
+function plot(){
+ const a=v('a')/100,max=4*a*(1-a),c=max*v('c')/100;
+ const X=x=>60+400*x/max,Y=y=>240-210*y,lo=x=>(x-a)**2/a,hi=x=>1-(x+a-1)**2/(1-a);
+ const pct=x=>(Math.max(0,x)*100).toFixed(2)+'%';
+ let g=text(158,18,'Three-tick probability',pale,15),p=[],q=[];
+ for(let i=0;i<=4;i++){
+   const y=Y(i/4);
+   g+='<path d="M60 '+y+' H460" stroke="#456366"/>'+text(28,y+5,i*25+'%',pale,14);
+ }
+ for(let i=0;i<=200;i++){
+   const x=max*i/200;
+   p.push(X(x)+','+Y(lo(x)));q.unshift(X(x)+','+Y(hi(x)));
+ }
+ g+='<polygon fill="#81decb55" stroke="'+teal+'" stroke-width="2" points="'+p.concat(q).join(' ')+'"/><path d="M'+X(c)+' 30V240" stroke="'+rust+'" stroke-width="2" stroke-dasharray="6 4"/>';
+ el('envelope').innerHTML=g+dot(X(c),Y(lo(c)),5,rust)+dot(X(c),Y(hi(c)),5,rust)+text(60,263,'0%')+text(426,263,pct(max))+text(245,280,'Two-tick probability');
+ out('aval',pct(a));out('cval',pct(c));out('low',pct(lo(c)));out('high',pct(hi(c)));
+}
+function mode(on){el('cycle').hidden=on;el('triple').hidden=!on;el('first').setAttribute('aria-pressed',!on);el('second').setAttribute('aria-pressed',on)}
+el('first').onclick=()=>mode(false);el('second').onclick=()=>mode(true);
+el('a').oninput=el('c').oninput=plot;
+el('peak').onclick=()=>{el('c').value=50;plot()};
+el('pin').onclick=()=>{el('c').value=100;plot()};
+el('step').oninput=dial;el('d').oninput=reset;
+el('next').onclick=()=>{el('step').value=(v('step')+1)%(v('d')+2);dial()};
+el('reset').onclick=()=>{el('d').value=8;reset()};
+reset();plot();
+</script></body></html>

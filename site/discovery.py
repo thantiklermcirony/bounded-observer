@@ -52,7 +52,8 @@ def releases(prefix=""):
 
 
 LAW = releases("one-law")[-1]           # the folder of the One Law release
-NEWEST = releases()[-1].name[-10:]      # nothing here is younger than the newest release
+RELAY_DAY = "2026-12-26"  # R182–R187 extend the dated relay collection
+NEWEST = max(releases()[-1].name[-10:], RELAY_DAY)
 
 
 def days_in(text):
@@ -86,6 +87,8 @@ SHOWS = {
 
 def changed(page):
     """The day of the newest registry entry or release that the page shows, or None."""
+    if re.match(r"^records/Inside-R18[2-7]/",page) or page in {"index.html","proofs.html","claims.html","papers.html","labs.html","history.html","records.html"}:
+        return RELAY_DAY
     if re.match(r"^records/Inside-R(?:11[7-9]|1[2-5][0-9]|16[01])/",page) or page in {"ida.html","ida-lab.html","ida-return.html","ida-silence.html"}:
         return "2026-12-25"
     if re.match(r"^records/Inside-R[0-9]+/",page):
@@ -96,7 +99,7 @@ def changed(page):
         return "2026-12-23"
     if page.startswith("records/"):
         return "2026-12-22"
-    if page in {"index.html","observer.html","proofs.html","claims.html","papers.html","labs.html","history.html","records.html"}:
+    if page == "observer.html":
         return "2026-12-25"
     if page in {"project.html","echo.html","perspective.html"}:
         return "2026-12-18"

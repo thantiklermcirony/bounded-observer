@@ -42,18 +42,20 @@ def validate():
         run('papers/from-inside-2026-12-17/make_manifest.py','--check')
         run('observatory/echo/check.py')
     run('papers/relay-2026-12-25/Inside-R141/verify.py','--portable')
-    for number in range(145,182):
+    for number in range(145,188):
         run(f'papers/relay-2026-12-25/Inside-R{number}/verify.py','--portable')
     run('papers/relay-2026-12-25/Inside-R144/verify.py','--portable')
     run('papers/relay-2026-12-25/Inside-R143/verify.py','--portable')
     run('papers/relay-2026-12-25/Inside-R142/verify.py','--portable')
     edition=R/'papers/relay-2026-12-25'
     ida=R/'apps/ida-lab'
-    added=[(edition,edition/f'Bounded-Observer-R{n}.zip.sha256') for n in range(148,182)]
+    added=[(edition,edition/f'Bounded-Observer-R{n}.zip.sha256') for n in range(148,188)]
     added.append((edition.parent,edition.parent/'Bounded-Observer-R165-R175.zip.sha256'))
     added.append((edition.parent,edition.parent/'Bounded-Observer-R176-R181.zip.sha256'))
     assert (edition/'R176-R181.md').is_file()
-    for number in range(176,182):
+    added.append((edition.parent,edition.parent/'Bounded-Observer-R182-R187.zip.sha256'))
+    assert (edition/'R182-R187.md').is_file()
+    for number in range(176,188):
         assert (edition/f'R{number}.md').is_file()
         lab = Path(f'Inside-R{number}/index.html')
         if number == 177 and not (edition/lab).is_file():

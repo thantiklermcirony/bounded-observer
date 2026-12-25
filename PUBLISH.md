@@ -1,8 +1,8 @@
 # Maintaining the public edition
 
-For [R141–R181](proofs/relay141.md) keep every study, its guide, archive and digest together in papers/relay-2026-12-25. From each Inside-R directory run **python -B verify.py --portable** for the inventory. Use each Checks.md for replay instructions and the scope of the Lean checks.
+For [R141–R187](proofs/relay141.md) keep every study, its guide, archive and digest together in papers/relay-2026-12-25. From each Inside-R directory run **python -B verify.py --portable** for the inventory. Use each Checks.md for replay instructions and the scope of the Lean checks.
 
-Keep both combined releases under papers. [R176–R181](papers/relay-2026-12-25/R176-R181.md) has a [ZIP](papers/Bounded-Observer-R176-R181.zip) and [digest](papers/Bounded-Observer-R176-R181.zip.sha256). Preserve the [R165–R175 guide](papers/relay-2026-12-25/R165-R175.md), [archive](papers/Bounded-Observer-R165-R175.zip) and [digest](papers/Bounded-Observer-R165-R175.zip.sha256) alongside it.
+Keep the combined releases under papers. [R182–R187](papers/relay-2026-12-25/R182-R187.md) has six experiments, a [ZIP](papers/Bounded-Observer-R182-R187.zip) and [digest](papers/Bounded-Observer-R182-R187.zip.sha256). Preserve the original study files and recreate the six navigable copies with **python -B site/build_programme.py**. [R176–R181](papers/relay-2026-12-25/R176-R181.md) has a [ZIP](papers/Bounded-Observer-R176-R181.zip) and [digest](papers/Bounded-Observer-R176-R181.zip.sha256). Preserve the [R165–R175 guide](papers/relay-2026-12-25/R165-R175.md), [archive](papers/Bounded-Observer-R165-R175.zip) and [digest](papers/Bounded-Observer-R165-R175.zip.sha256) alongside it.
 
 For R176–R181 mirror each supplied index.html under the matching Inside-R directory in site/records. Keep its experiment script intact when adding navigation and discovery metadata. [R177](papers/relay-2026-12-25/Inside-R177/Checks.md) includes a separate exact replay. After placing all six studies and guides, run **python -B proofs/build_index.py** to regenerate the proof directory. Run **python -B site/verify.py** after the site builds below.
 

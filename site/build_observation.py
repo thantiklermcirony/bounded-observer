@@ -30,7 +30,28 @@ def signal_panel(profile):
     site=d.BASE
     figure=(d.RAW if profile else '')+'site/media/r140-record.svg'
     relay=base+'papers/relay-2026-12-25/'
-    text=f"""## Two worlds. Every pair of clocks agrees. What does a third clock see?
+    text=f"""## Can a clock test the law that makes it tick?
+
+Give an observer three quantum registers in a model of an expanding world. Two act as switches. The third reads how their energies affect its timing. **Two rival laws predict almost the same first reading.** Change the preparation of the reader slightly and the second reading flips sign between the laws.
+
+[**Try the two readings**]({site}records/Inside-R187/index.html) · [How the test works]({relay}Inside-R187/Three.md) · [Read R182–R187 in order]({relay}R182-R187.md) · [Reproduce the checks]({relay}Inside-R187/Checks.md)
+
+| Model at nominal calibration | Joint response | Second reading |
+|---|---:|---:|
+| [One rate from the mean energy]({relay}Inside-R187/Three.md) | ≈ 2 | −0.99944 |
+| [Square root applied to the energy operator]({relay}Inside-R187/Three.md) | ≈ 2 | +0.99946 |
+| [Specified additive linear drives]({relay}Inside-R187/Three.md) | ≤ 1 | Depends on visibility |
+
+The scores are **model predictions**. A [propagating wave]({relay}Inside-R187/Field.md) can imitate the earlier quadratic signal. Other nonlinear interactions could imitate both readings here. [Timing variations]({relay}Inside-R187/Budget.md) can erase the difference. No physical test has been run.
+
+**How we got here.** [R182]({site}records/Inside-R182/index.html) asks what a wait costs. [R183]({site}records/Inside-R183/index.html) stores time in the relation between two clocks. [R184]({site}records/Inside-R184/index.html) gives the device its own controls. [R185]({site}records/Inside-R185/index.html) compares two clock rules. [R186]({site}records/Inside-R186/index.html) asks who can see a shared record.
+
+[Assumptions]({base}docs/assumptions.md) · [Lean coverage]({base}proofs/relay141.md) · [Six studies with offline experiments]({base}papers/Bounded-Observer-R182-R187.zip) · [SHA-256]({base}papers/Bounded-Observer-R182-R187.zip.sha256)
+
+<details>
+<summary>R176–R181 · What every pair can miss</summary>
+
+## Two worlds. Every pair of clocks agrees. What does a third clock see?
 
 Take six coupled oscillators. Put a clock at every site. In two explicit models, **every one-clock and two-clock experiment gives the same answer**, even with perfect timing. Three contacts in a single experiment reveal a sign around a loop that no choice of axes can hide.
 
@@ -44,7 +65,9 @@ Take six coupled oscillators. Put a clock at every site. In two explicit models,
 | [An interaction invisible to pairs]({relay}Inside-R181/Echo.md) | A separate three-clock calculation gives an error below 0.32% under either of two candidate laws after 900 independent trials with ideal controls. This is a prediction awaiting experiment. |
 | [From gravity to the clock itself]({site}records/Inside-R176/index.html) | R176 tests a gravitational wave prediction. [R177]({relay}R177.md), [R178]({relay}R178.md) and [R179]({site}records/Inside-R179/index.html) ask what a clock can expose in matter that appears quiet. |
 
-[**Where the assumptions enter**]({base}docs/assumptions.md) · [Lean and written arguments]({base}proofs/relay141.md) · [All 41 studies in this collection]({relay}README.md)
+[**Where the assumptions enter**]({base}docs/assumptions.md) · [Lean and written arguments]({base}proofs/relay141.md) · [All 47 studies in this collection]({relay}README.md)
+
+</details>
 
 <details>
 <summary>R165–R175 · The physical record and gravity</summary>
@@ -63,7 +86,7 @@ Take six coupled oscillators. Put a clock at every site. In two explicit models,
 | [R173 · Can a moving rod fool a clock?]({site}records/Inside-R173/index.html) | Two distinct signal comparisons recover a spacetime interval under [explicit hypotheses]({relay}Inside-R173/Interval.lean). |
 | [R174 · What counts as balance?]({site}records/Inside-R174/index.html) | Two opposite signals can give a false balance. [Take the box apart and put it back together]({relay}Inside-R174/Assembly.md) to test the detector weights. |
 
-[**R165–R175 in order**]({relay}R165-R175.md) · [Lean index]({base}proofs/relay141.md) · [Replay R175]({relay}Inside-R175/Checks.md) · [All 41 studies]({relay}README.md)
+[**R165–R175 in order**]({relay}R165-R175.md) · [Lean index]({base}proofs/relay141.md) · [Replay R175]({relay}Inside-R175/Checks.md) · [All 47 studies]({relay}README.md)
 
 </details>
 
@@ -355,7 +378,7 @@ def update(target, profile, total, count25, index, check):
     if raw.count(START)!=1 or raw.count(END)!=1 or raw.index(START)>raw.index(END):
         raise ValueError(f'Expected exactly one observation panel in {target}')
     before, after = raw.split(START)[0], raw.split(END)[1]
-    before, count = re.subn(r'Ongoing research through R[0-9]+ · [0-9]+ December 2026',f'Ongoing research through R{signal.CURRENT} · 25 December 2026',before)
+    before, count = re.subn(r'Ongoing research through R[0-9]+ · [0-9]+ December 2026',f'Ongoing research through R{signal.CURRENT} · 26 December 2026',before)
     if count!=1:
         raise ValueError(f'Check edition heading in {target}')
     public = sum(not t['private'] for t in index['theorems'])

@@ -1,5 +1,15 @@
 # What follows from the law?
 
+**[R182–R187 · When the clock belongs to the experiment](../papers/relay-2026-12-25/R182-R187.md)**
+
+| Inference | Required input |
+|---|---|
+| [Occupied phases](../papers/relay-2026-12-25/R182.md) and [joint records](../papers/relay-2026-12-25/R183.md) | Calibrated coherent comparisons, a unitary wait and stated energy conditions. Common and relative shifts are different operations. |
+| [Self-timed device](../papers/relay-2026-12-25/R184.md) | Specified Hamiltonian, launch state, local couplings and arrival readout. |
+| [Two-bit phase](../papers/relay-2026-12-25/R185.md) | Homogeneous gravitational constraint, two prescribed evolution rules, control windows and energy sectors. |
+| [Partial counts](../papers/relay-2026-12-25/R186.md) | Conserved density and collective mode. The moment argument first takes the large-system limit. |
+| [Two comparisons](../papers/relay-2026-12-25/Inside-R187/Three.md) | Three calibrated internal labels, a shared homogeneous mode and the specified controls. The linear alternative has additive drives, fixed propagation and no postselection. [Timing](../papers/relay-2026-12-25/Inside-R187/Budget.md) and nonlinear alternatives matter. |
+
 **[R176–R181 · Which laws can the observer tell apart?](../papers/relay-2026-12-25/R176-R181.md)**
 
 | Inference | Required input |

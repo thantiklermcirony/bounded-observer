@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One test can be fooled · Bounded Observer R187</title>
+<style>
+:root{--paper:#f6f4ec;--ink:#132e34;--teal:#006d60;--rust:#a64420;--line:#cccec3;--deep:#112f36;--blue:#81decb;--orange:#ffb486}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 'Segoe UI',Arial,sans-serif}
+main{max-width:1120px;margin:auto;padding:0 32px}
+header,footer,.controls,.tabs,.key,.legend{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+header,footer{padding:21px 0;border-bottom:1px solid var(--line);justify-content:space-between}
+.eyebrow,small,.unit,th{font:600 12px/1.5 Consolas,monospace;letter-spacing:.075em;text-transform:uppercase}
+header span:first-child{display:flex;align-items:center;gap:10px}
+header svg{width:28px}
+h1,h2,p{margin:0}
+h1{font:normal clamp(38px,5.5vw,64px)/1.06 Georgia,serif;letter-spacing:-.035em;margin:32px 0 12px}
+h2{font:normal 28px/1.17 Georgia,serif;letter-spacing:-.012em}
+p{max-width:76ch}
+.intro{font-size:18px;color:#3d5656}
+button,select{font:600 15px 'Segoe UI',Arial,sans-serif;cursor:pointer;border:1px solid #a6b4ad;padding:10px 14px;background:transparent;border-radius:5px;color:var(--ink)}
+button:hover,select:hover{background:#e4e9de}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #cc681c;outline-offset:3px}
+.tabs{border-bottom:1px solid #a8b7b0;margin:23px 0 20px;gap:25px}
+.tabs button{border:none;border-radius:0;padding:12px 0;border-bottom:3px solid transparent;color:#4e6464;font-size:16px}
+.tabs button[aria-pressed=true]{border-color:var(--teal);color:var(--teal)}
+.grid{display:grid;grid-template-columns:1.7fr 1fr;gap:30px;margin-top:20px}
+.figure{background:var(--deep);color:white;padding:24px;border-radius:12px;min-width:0}
+.figure small{color:#b1d0c8}
+.figure h2{margin-top:6px}
+.figure svg{display:block;width:100%;height:auto;margin:10px auto 0;overflow:visible}
+.key{font-size:14px;justify-content:space-between;gap:5px 14px}
+.dot{display:inline-block;background:var(--blue);border-radius:50%;width:10px;height:10px;margin-right:7px}
+.dash{display:inline-block;border-top:2px dashed var(--orange);width:25px;vertical-align:middle;margin-right:7px}
+.aside{align-self:center}
+.aside label{font-weight:600;display:block;margin-top:16px}
+.aside h2{margin:1px 0 8px}
+input[type=range],select{width:100%;margin:7px 0 0;accent-color:var(--teal)}
+select{background:#fffef7}
+.controls{margin-top:12px;gap:8px}
+button.primary{background:var(--teal);color:white;border-color:var(--teal)}
+button.primary:hover{background:#004e46}
+output,.mono,td{font-family:Consolas,monospace;font-variant-numeric:tabular-nums}
+label output{float:right;color:var(--teal)}
+.reading{display:flex;gap:24px;align-items:baseline;flex-wrap:wrap;margin:16px 0 10px}
+.reading strong{display:block;font:normal 35px/1.1 Consolas,monospace;letter-spacing:-.05em}
+.note{margin:19px 0 29px;padding:16px 20px;border-left:4px solid var(--teal);background:#e6efe7}
+.warn{border-color:var(--rust);background:#f6e5d4}
+.warn b{color:#8a391c}
+table{border-collapse:collapse;width:100%;text-align:right;margin-top:9px}
+th,td{padding:9px 5px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+.explain{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+.explain p{margin:10px 0}
+a{color:var(--teal);text-underline-offset:3px}
+footer{margin:26px 0 12px;border-top:1px solid var(--line);border-bottom:none;font-size:14px}
+.legend{gap:16px}
+.path{display:flex;align-items:center;gap:7px;margin:9px 0;font-size:13px}
+.track{display:flex;flex:1;overflow:hidden;border-radius:4px;background:#47646a;min-height:10px}
+.track>b{background:var(--blue)}
+#echo .track>i{background:var(--orange)}
+[hidden]{display:none!important}
+@media(max-width:815px){main{padding:0 20px}.grid,.explain{grid-template-columns:1fr;gap:19px}.aside{min-width:0}.figure svg{max-width:530px}.intro{font-size:16px}.figure{padding:18px}.explain{gap:12px}}
+@media(max-width:490px){main{padding:0 14px}header{gap:5px;padding:12px 0}header span:last-child{font-size:11px}.figure{padding:14px}.figure h2,h2{font-size:24px}.tabs{gap:16px}.tabs button{font-size:14px}.key{font-size:12px}td,th{font-size:12px}th{letter-spacing:0}.controls button{padding:9px 11px;font-size:14px}.reading{gap:15px}.reading strong{font-size:30px}h1{margin-top:21px}select{font-size:14px}}
+
+
+.figure h2{margin-bottom:8px}
+.figure .mono{color:var(--blue)}
+.paneltext{color:#d8e7e4;font-size:15px;max-width:61ch}
+.figure .result{display:flex;flex-wrap:wrap;gap:10px 32px;border-top:1px solid #416265;padding-top:15px;margin-top:20px}
+.result output{font-size:22px;display:block;color:white}
+.result div:nth-child(2) output{color:var(--orange)}
+.grid{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:28px;margin-bottom:25px}
+#levels,#curve{margin:12px 0 4px}.mode{display:flex;gap:9px;flex-wrap:wrap;margin:10px 0 18px}
+.mode button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:white}
+.explain h2{margin:0 0 8px}
+#showMoment,#forecast{font:23px/1.2 Consolas,monospace;color:var(--teal);margin:9px 0}
+@media(max-width:815px){.grid{grid-template-columns:1fr;gap:22px}}
+.figure .result{gap:18px 35px;margin-top:8px}.aside p{margin:9px 0}.hot{color:var(--teal)}.track{height:14px;background:#dadbd1;margin:5px 0 16px}.track>b{background:var(--teal)}.line{display:flex;justify-content:space-between}.half{background:var(--rust)!important}#status{min-height:4.7em}.tabs{margin-bottom:8px}
+@media(max-width:490px){.result output{font-size:18px}.figure .result{gap:10px 16px}.figure small{font-size:11px}.grid{gap:17px}.aside p{font-size:15px}#status{min-height:0}}.grid{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start;margin-top:24px}
+.figure{padding:24px 26px}.aside h2{margin-bottom:12px}.mode button{padding:9px 12px}.mode{gap:8px}.meter{position:relative;height:20px;margin:7px 0 16px;background:#295057;border-radius:4px}.meter i{display:block;height:100%;border-radius:3px;position:absolute;background:var(--blue)}.meter b{display:block;position:absolute;top:-3px;height:26px;width:2px;background:var(--orange);z-index:2}.pair{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:13px}.pair output{font-size:21px;color:#abf3e4}
+.scale{display:flex;justify-content:space-between;font:13px Consolas,monospace;color:#b1d0c8}.figure p{margin-top:9px}.key{margin-top:21px}.result{margin-top:15px!important}#decision{font-size:19px;color:var(--orange)}#desc{min-height:5em}#lab{margin:24px 0 20px}#chart{height:auto;width:100%}.controls button{padding:9px 12px}input[disabled]{opacity:.45}.intro{max-width:80ch}.side{display:flex;flex-wrap:wrap;gap:12px}.aside p{margin:6px 0}#state{min-height:4.4em}
+@media(max-width:815px){.grid{grid-template-columns:1fr}.figure{padding:18px}.mode button{padding:8px}.figure .result{gap:12px}.pair{flex-wrap:wrap}#desc,#state{min-height:0}}
+@media(max-width:490px){.pair output{font-size:17px}.pair{font-size:14px}.figure{padding:16px}#decision{font-size:16px}.controls button{font-size:13px}}</style>
+<meta name="description" content="Three bits give two clock rules almost the same score. Change the probe preparation slightly and the next comparison has opposite signs. Can a local observer collect the record?">
+<!-- discovery:start -->
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R187/">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R187/">
+<meta property="og:title" content="One test can be fooled · Bounded Observer R187">
+<meta property="og:description" content="Three bits give two clock rules almost the same score. Change the probe preparation slightly and the next comparison has opposite signs. Can a local observer collect the record?">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="One test can be fooled · Bounded Observer R187">
+<meta name="twitter:description" content="Three bits give two clock rules almost the same score. Change the probe preparation slightly and the next comparison has opposite signs. Can a local observer collect the record?">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta name="twitter:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R187/",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R187/",
+ "name": "One test can be fooled · Bounded Observer R187",
+ "description": "Three bits give two clock rules almost the same score. Change the probe preparation slightly and the next comparison has opposite signs. Can a local observer collect the record?",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ },
+ "dateModified": "2026-12-26"
+}
+</script>
+<!-- discovery:end -->
+</head>
+<body><div style="font:500 14px/1.5 system-ui;padding:9px 4%;background:#123f38;color:white"><a style="color:white;text-decoration:underline" href="../../records.html#R187">← R187 · All studies</a> &nbsp; / &nbsp; <a style="color:white;text-decoration:underline" href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-25/Inside-R187/index.html">Source</a></div>
+<main>
+<header class="eyebrow"><span><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="none" stroke="#006d60" stroke-width="2"/><path d="M1 15H29M15 1V29" stroke="#006d60"/><circle cx="15" cy="15" r="5" fill="#006d60"/></svg>Bounded Observer</span><span>R187 &nbsp; / &nbsp; Model experiment</span></header>
+<h1>One test can be fooled</h1>
+<p class="intro">Three bits share a clock. Change two of them and read the third. Two different rules for time give almost the same first answer. A small change in the probe’s preparation separates them.</p>
+<div class="grid">
+<section class="figure">
+<small>Three registers &nbsp; / &nbsp; Predicted readings</small>
+<h2 id="caption">Shared square root</h2>
+<div id="lab">
+<div class="pair"><span>1 &nbsp; Three-register score R</span><output id="R"></output></div>
+<div class="scale"><span>0</span><span>Pass above 1.5 →</span><span>2</span></div>
+<div class="meter"><i id="barR"></i><b style="left:75%"></b></div>
+<div class="pair"><span>2 &nbsp; Population test Re L</span><output id="L"></output></div>
+<div class="scale"><span>−1</span><span>Pass above 0.5 →</span><span>1</span></div>
+<div class="meter"><i id="barL"></i><b style="left:75%"></b><b style="left:50%;background:#bdd0c5;width:1px"></b></div>
+</div>
+<p class="paneltext" id="desc"></p>
+<div class="result" aria-live="polite"><div><small>Original Re T</small><output id="T"></output></div><div><small>Joint rule</small><output id="decision"></output></div></div>
+</section>
+<div class="aside">
+<h2>Choose the dynamics</h2>
+<div class="mode"><button id="square" aria-pressed="true">Square root</button><button id="mean" aria-pressed="false">Mean energy</button><button id="field" aria-pressed="false">Linear field</button></div>
+<p id="state"></p>
+<label for="fixed">Fixed calibration shift <output id="f"></output></label>
+<input type="range" min="-1000" max="1000" step="10" id="fixed" value="0">
+<label for="noise">Timing jitter <output id="n"></output></label>
+<input type="range" min="0" max="120000" step="1" id="noise" value="0">
+<div class="controls"><button class="primary" id="reset">Reset timing</button><button id="erase">Erase contrast</button></div>
+<p>Units are parts per million. The fixed offset affects every operation. Jitter adds or subtracts the same fractional amount in the middle window with equal probability.</p>
+</div></div>
+<div class="note" id="story"></div>
+<div class="explain">
+<div><h2>What each test asks</h2><p>The first score combines four readings. It checks whether two other bits together change the probe in a way that a mixture of additive linear responses cannot explain.</p><p>The second compares two nearly equal superpositions. Under the square root the phase stays fixed. Under the mean rule it turns almost halfway around.</p></div>
+<div><h2>What could imitate it?</h2><p>A nonlinear material interaction or a device that carries the bit count to a gate and back can reproduce the same response. These models can only be separated with additional measurements.</p><p>The bars show expected values with ideal linearized preparation and copying. The paper bounds the physical pulse errors. No random trials or experimental data are shown.</p></div>
+</div>
+<div class="note warn"><b>Scope.</b> The linear-field example uses a fitted affine phase with unit visibility before jitter. The decision marks a predicted pattern for the specified hypotheses. The statistical error guarantee requires the paper’s sampling and calibration conditions. Random timing jitter deliberately tests a failure outside them.</div>
+<footer><div class="legend"><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-25/Inside-R187/README.md">Guide</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-25/Inside-R187/Three.md">Derivation</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-25/Inside-R187/Budget.md">Error bounds</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-25/Inside-R187/Network.md">Causal alternatives</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-25/Inside-R187/Checks.md">Checks</a></div><span>Daniel John Murray · R187</span></footer>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id), put=(id,t)=>el(id).textContent=t;
+const lam=768768,N=3,r=1/43;
+let mode='square';
+const moments=[1];
+for(let j=1;j<=21;j++){
+ const k=3*j;
+ moments.push(moments[j-1]*64*[k,k-1,k-2].reduce((a,b)=>a*b*b,1)/[2*k+1,2*k,2*k-1,2*k-2,2*k-3,2*k-4].reduce((a,b)=>a*b,1))
+}
+function value(m,mean){
+ let a=1,u=m/108,s=mean?moments[1]:0;
+ for(let i=1;i<=18;i++){
+   a*=((mean?-.5:.5)-i+1)*u/i;
+   s+=a*moments[i+(mean?1:0)]
+ }
+ return mean?(-2*lam/36)*s:-2*N*lam*s
+}
+const d=m=>value(m+1,false)-value(m-1,false);
+const mag=z=>Math.hypot(...z),times=([a,b],[c,d])=>[a*c-b*d,b*c+a*d],dot=([a,b],[c,d])=>a*c+b*d;
+function calc(mode,h,j){
+ function z(s,r){
+  const t=h*Math.acos(r),a=Math.cos(t);
+  const angle=h*(mode==='square'?d(s):mode==='mean'?value(s+a,true):d(0)+s*(d(2)-d(-2))/4);
+  const v=Math.sin(t)*Math.cos(angle*j);
+  return [v*Math.cos(angle),v*Math.sin(angle)]
+ }
+ const p=times(z(2,0),z(-2,0)),q=times(z(0,0),z(0,0));
+ return [(mag(p)+mag(q)+mag([p[0]-q[0],p[1]-q[1]]))/2,dot(z(0,r),z(0,-r)),dot(p,q)]
+}
+const fmt=x=>(Math.abs(x)<.00005?0:x).toFixed(4);
+function render(){
+ const u=+el('fixed').value,n=+el('noise').value;
+ put('f',u+' ppm');put('n',(n/1000).toFixed(3)+' ppm');
+ const [R,L,T]=calc(mode,1+u/1e6,n/1e9);
+ put('R',fmt(R));put('L',fmt(L));put('T',fmt(T));
+ el('barR').style.width=50*R+'%';el('barL').style.width=50*Math.abs(L)+'%';el('barL').style.left=(50+50*Math.min(0,L))+'%';
+ el('barL').style.background=L<0?'#ffb486':'#81decb';
+ put('caption',{square:'Shared square root',mean:'Mean energy',field:'Additive linear field'}[mode]);
+ put('decision',R>1.5&&L>.5?'Both pass':R>1.5?'First only':L>.5?'Second only':'Neither passes');
+ put('desc',R>1.5&&L>.5?'The joint signature survives here. This pattern tests a restricted family of explanations.':R>1.5?'The full three-register response survives, but the result depends on how the probe was prepared.':L>.5?'The second reading is stable. The first is compatible with an additive linear response.':'The two measurements do not identify the proposed signature at this setting.');
+ put('state',{square:'Each possible total energy sets its own phase. The same phase applies to that energy regardless of its probability.',mean:'The mean energy of the prepared state sets a single rate. Changing the probe population changes that rate.',field:'A freely evolving linear mediator adds one contribution from each source. Its phase is affine in the two control signs.'}[mode]);
+ put('story',n?'The chart averages the two possible timings before forming the scores. At 80.453 ppm and zero fixed shift, the square-root probe loses almost all its contrast for opposite control signs.':mode==='square'?'Try Mean energy. The first bar barely moves. The second almost completely reverses.':mode==='mean'?'Switch to Square root to see why the population test matters. The first reading alone cannot decide between these two laws.':'A linear field can imitate the earlier two-register count. This three-register score stays at or below one for the stated additive class.');
+ for(const k of ['square','mean','field'])el(k).setAttribute('aria-pressed',String(mode===k))
+}
+for(const k of ['square','mean','field'])el(k).onclick=()=>{mode=k;render()};
+el('noise').oninput=render;el('fixed').oninput=render;
+el('erase').onclick=()=>{mode='square';el('fixed').value=0;el('noise').value=80453;render()};
+el('reset').onclick=()=>{el('fixed').value=0;el('noise').value=0;render()};
+render()
+</script></body></html>

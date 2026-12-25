@@ -1,4 +1,8 @@
-# What changed through 25 December 2026
+# What changed through 26 December 2026
+
+## When the clock belongs to the experiment
+
+[R182–R187](../papers/relay-2026-12-25/R182-R187.md) add six studies, six experiments and [97 Lean statements](../proofs/relay141.md). A device that orders its own interactions leads to a sharper question. Can its records distinguish two rules for the contribution of energy to the clock? [Try the test](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R187/index.html). A [linear field](../papers/relay-2026-12-25/Inside-R187/Field.md) defeats the earlier quadratic interpretation. A [timing failure](../papers/relay-2026-12-25/Inside-R187/Budget.md) can remove the new distinction. No model has been selected by observation.
 
 ## What an observer can reconstruct
 

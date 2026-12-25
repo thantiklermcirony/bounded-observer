@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The hidden answer · Bounded Observer R184</title>
+<style>
+:root{--paper:#f6f4ec;--ink:#132e34;--teal:#006d60;--rust:#a64420;--line:#cccec3;--deep:#112f36;--blue:#81decb;--orange:#ffb486}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 'Segoe UI',Arial,sans-serif}
+main{max-width:1120px;margin:auto;padding:0 32px}
+header,footer,.controls,.tabs,.key,.legend{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+header,footer{padding:21px 0;border-bottom:1px solid var(--line);justify-content:space-between}
+.eyebrow,small,.unit,th{font:600 12px/1.5 Consolas,monospace;letter-spacing:.075em;text-transform:uppercase}
+header span:first-child{display:flex;align-items:center;gap:10px}
+header svg{width:28px}
+h1,h2,p{margin:0}
+h1{font:normal clamp(38px,5.5vw,64px)/1.06 Georgia,serif;letter-spacing:-.035em;margin:32px 0 12px}
+h2{font:normal 28px/1.17 Georgia,serif;letter-spacing:-.012em}
+p{max-width:76ch}
+.intro{font-size:18px;color:#3d5656}
+button,select{font:600 15px 'Segoe UI',Arial,sans-serif;cursor:pointer;border:1px solid #a6b4ad;padding:10px 14px;background:transparent;border-radius:5px;color:var(--ink)}
+button:hover,select:hover{background:#e4e9de}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #cc681c;outline-offset:3px}
+.tabs{border-bottom:1px solid #a8b7b0;margin:23px 0 20px;gap:25px}
+.tabs button{border:none;border-radius:0;padding:12px 0;border-bottom:3px solid transparent;color:#4e6464;font-size:16px}
+.tabs button[aria-pressed=true]{border-color:var(--teal);color:var(--teal)}
+.grid{display:grid;grid-template-columns:1.7fr 1fr;gap:30px;margin-top:20px}
+.figure{background:var(--deep);color:white;padding:24px;border-radius:12px;min-width:0}
+.figure small{color:#b1d0c8}
+.figure h2{margin-top:6px}
+.figure svg{display:block;width:100%;height:auto;margin:10px auto 0;overflow:visible}
+.key{font-size:14px;justify-content:space-between;gap:5px 14px}
+.dot{display:inline-block;background:var(--blue);border-radius:50%;width:10px;height:10px;margin-right:7px}
+.dash{display:inline-block;border-top:2px dashed var(--orange);width:25px;vertical-align:middle;margin-right:7px}
+.aside{align-self:center}
+.aside label{font-weight:600;display:block;margin-top:16px}
+.aside h2{margin:1px 0 8px}
+input[type=range],select{width:100%;margin:7px 0 0;accent-color:var(--teal)}
+select{background:#fffef7}
+.controls{margin-top:12px;gap:8px}
+button.primary{background:var(--teal);color:white;border-color:var(--teal)}
+button.primary:hover{background:#004e46}
+output,.mono,td{font-family:Consolas,monospace;font-variant-numeric:tabular-nums}
+label output{float:right;color:var(--teal)}
+.reading{display:flex;gap:24px;align-items:baseline;flex-wrap:wrap;margin:16px 0 10px}
+.reading strong{display:block;font:normal 35px/1.1 Consolas,monospace;letter-spacing:-.05em}
+.note{margin:19px 0 29px;padding:16px 20px;border-left:4px solid var(--teal);background:#e6efe7}
+.warn{border-color:var(--rust);background:#f6e5d4}
+.warn b{color:#8a391c}
+table{border-collapse:collapse;width:100%;text-align:right;margin-top:9px}
+th,td{padding:9px 5px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+.explain{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+.explain p{margin:10px 0}
+a{color:var(--teal);text-underline-offset:3px}
+footer{margin:26px 0 12px;border-top:1px solid var(--line);border-bottom:none;font-size:14px}
+.legend{gap:16px}
+.path{display:flex;align-items:center;gap:7px;margin:9px 0;font-size:13px}
+.track{display:flex;flex:1;overflow:hidden;border-radius:4px;background:#47646a;min-height:10px}
+.track>b{background:var(--blue)}
+#echo .track>i{background:var(--orange)}
+[hidden]{display:none!important}
+@media(max-width:815px){main{padding:0 20px}.grid,.explain{grid-template-columns:1fr;gap:19px}.aside{min-width:0}.figure svg{max-width:530px}.intro{font-size:16px}.figure{padding:18px}.explain{gap:12px}}
+@media(max-width:490px){main{padding:0 14px}header{gap:5px;padding:12px 0}header span:last-child{font-size:11px}.figure{padding:14px}.figure h2,h2{font-size:24px}.tabs{gap:16px}.tabs button{font-size:14px}.key{font-size:12px}td,th{font-size:12px}th{letter-spacing:0}.controls button{padding:9px 11px;font-size:14px}.reading{gap:15px}.reading strong{font-size:30px}h1{margin-top:21px}select{font-size:14px}}
+
+
+.figure h2{margin-bottom:8px}
+.figure .mono{color:var(--blue)}
+.paneltext{color:#d8e7e4;font-size:15px;max-width:61ch}
+.figure .result{display:flex;flex-wrap:wrap;gap:10px 32px;border-top:1px solid #416265;padding-top:15px;margin-top:20px}
+.result output{font-size:22px;display:block;color:white}
+.result div:nth-child(2) output{color:var(--orange)}
+#row{display:grid;grid-template-columns:repeat(auto-fit,minmax(29px,1fr));gap:4px;margin:15px 0}
+#row span{padding:10px 0;background:#214047;color:#9ab6b3;font:14px Consolas,monospace;text-align:center;border-radius:4px}
+#row .read{background:var(--blue);color:var(--deep)}
+#row .diff{background:var(--orange);color:var(--deep)}
+#row .next{outline:1px dashed #c8ddda}
+#diagrams{display:flex;flex-wrap:wrap;gap:24px;margin:17px auto 8px}
+#diagrams svg{margin:0;width:115px}
+.stage{margin-top:32px}#info{min-height:75px}button:disabled{opacity:.68;cursor:default}
+select{padding-right:3px}
+@media(max-width:490px){.tabs{gap:12px}.figure .result{gap:10px 20px}.result output{font-size:19px}#diagrams{gap:8px}#diagrams svg{width:97px}}
+.result output{font-size:21px}.aside p{margin-bottom:8px}.figure .result{margin-top:9px;gap:13px 24px}#dial{max-width:520px;margin:0 auto}#bars{margin-top:0}#result{min-height:92px}.stage{margin:26px 0}#ticks{display:flex;gap:6px;flex-wrap:wrap}.num{font-size:23px;color:var(--teal);font-family:Consolas, monospace}
+
+#face{max-width:372px;margin:0 auto}
+.tabs button{padding:10px 0}.tabs{gap:12px 23px;margin-top:17px}
+#bias{max-width:100%}.grid{grid-template-columns:1.2fr 1fr;gap:34px}
+.track{height:13px;background:#dadbd1;margin:5px 0 16px}
+.track>b{background:var(--teal)}
+#outcome{font-weight:600;color:var(--teal)}
+#rule{font-size:21px;margin:4px 0 10px;color:var(--teal)}
+@media(max-width:815px){.grid{grid-template-columns:1fr;gap:20px}.tabs{gap:8px 17px}}
+
+.grid{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:28px;margin-bottom:25px}
+#levels,#curve{margin:12px 0 4px}.mode{display:flex;gap:9px;flex-wrap:wrap;margin:10px 0 18px}
+.mode button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:white}
+#stops{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;align-items:end;margin:15px 0}
+#stops>div{font:15px Consolas,monospace;text-align:center}
+#stops div div{height:68px;position:relative;display:flex;align-items:flex-end;background:#24474e;border-radius:4px}
+#stops b{display:block;width:100%;background:var(--blue);border-radius:4px}
+#stops span{display:block;margin-top:4px;color:#bcd4d2}
+#stops>div:last-child b{background:var(--orange)}
+#stops>div:last-child span{color:var(--orange)}
+.dot.alt{background:var(--orange)}
+.explain h2{margin:0 0 8px}
+#showMoment,#forecast{font:23px/1.2 Consolas,monospace;color:var(--teal);margin:9px 0}
+@media(max-width:815px){.grid{grid-template-columns:1fr;gap:22px}}
+</style>
+</head>
+<body>
+<main>
+<header class="eyebrow"><span><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="none" stroke="#006d60" stroke-width="2"/><path d="M1 15H29M15 1V29" stroke="#006d60"/><circle cx="15" cy="15" r="5" fill="#006d60"/></svg>Bounded Observer</span><span>R184 &nbsp; / &nbsp; Model experiment</span></header>
+<h1>The hidden answer</h1>
+<p class="intro">Two clock preparations give opposite answers. Every position probability is the same in both runs. Which observation tells them apart?</p>
+<nav class="tabs" aria-label="Models"><button id="first" aria-pressed="true">Inside the device</button><button id="second" aria-pressed="false">Expanding space</button></nav>
+<div id="machine">
+<div class="grid">
+<section class="figure">
+<small>01 &nbsp; / &nbsp; Same average, different levels</small>
+<h2>Energy of the controller</h2>
+<svg id="levels" role="img" viewBox="0 0 520 210" aria-label="Two sets of energy probabilities, one on integer and one on half-integer energies. Both average 5.25."></svg>
+<div class="key"><span><i class="dot"></i>Whole steps · minus</span><span><i class="dot alt"></i>Half-integers · plus</span></div>
+<div id="stops" aria-label="Position probabilities"></div>
+<p class="paneltext">The carrier starts at 0. At 6 the local answer is ready. T is the first time arrival is certain.</p>
+<div class="result"><div><small>Mean energy</small><output>5.25 g</output></div><div><small>Arrival chance</small><output id="arrival"></output></div><div><small>If arrived</small><output id="answer"></output></div></div>
+</section>
+<section class="aside">
+<small>02 &nbsp; / &nbsp; Eight relative steps</small>
+<h2>Choose the input</h2>
+<p>The two clocks have nine possible offsets. Only the first input reaches zero offset after eight steps, reversing the order signal.</p>
+<div class="mode"><button id="minus" aria-pressed="true">Offset 1</button><button id="plus" aria-pressed="false">Offset 2</button></div>
+<label for="time">Elapsed time <output id="labelT"></output></label>
+<input id="time" type="range" min="0" max="200" value="65" step="1">
+<div class="controls"><button id="finish" class="primary">First arrival</button><button id="reset">Restart</button></div>
+<label for="moment">Energy moment <output id="degree"></output></label>
+<input id="moment" type="range" min="1" max="5" value="1">
+<p id="showMoment" aria-live="polite"></p>
+<p id="explanation"></p>
+</section>
+</div>
+<div class="note"><b>How to read it.</b> Each stem shows the probability of one energy in units of g. The dashed line marks the mean. Toggle the offset at first arrival. The bit changes while the arrival probability stays fixed. At launch the energy class already encodes the answer.</div>
+</div>
+<div id="space" hidden>
+<div class="grid">
+<section class="figure">
+<small>01 &nbsp; / &nbsp; A three-position device</small>
+<h2>Will the record ever arrive?</h2>
+<svg id="curve" viewBox="0 0 520 306" role="img" aria-label="Arrival chance as space expands, with and without the controller counted in gravity"></svg>
+<div class="key"><span><i class="dot"></i>All energy counted</span><span><i class="dash"></i>Controller omitted</span></div>
+<div class="result"><div><small>Scale ratio</small><output id="ratio"></output></div><div><small>Full model</small><output id="pfull"></output></div><div><small>If omitted</small><output id="pmiss"></output></div></div>
+</section>
+<section class="aside">
+<small>02 &nbsp; / &nbsp; Prediction from two readings</small>
+<h2>Choose a launch volume</h2>
+<p>Here the pulse carrier slows faster than the two clocks as space expands. The carrier’s energy also contributes to the expansion.</p>
+<label for="example">First observed arrival chance</label>
+<select id="example"><option value="12">0.45% · slower transfer</option><option value="8">2.14% · boundary</option><option value="6">6.25% · faster transfer</option></select>
+<label for="size">Scale ratio <output id="at"></output></label>
+<input id="size" type="range" min="0" max="500" value="237">
+<div class="controls"><button id="pilot1">Reading 1</button><button id="pilot2">Reading 2</button><button id="pilot3">Prediction</button></div>
+<p id="forecast" aria-live="polite"></p><p id="detail"></p>
+</section>
+</div>
+<div class="note"><b>Model assumption.</b> The data energy declines as 1/a and the controller energy as 1/a³, where a is the scale ratio. Only their means drive the expansion in this example. The dashed curve deliberately leaves part of the energy out of the source.</div>
+</div>
+<div class="explain"><section><h2>What the observer gains</h2><p>After launch the device needs no external instructions to reach its output. It can deliver an answer even if the observer missed the exact arrival time.</p></section><section><h2>What remains open</h2><p>The interactions and initial state are specified by design. No laboratory readings were used. Whether gravity responds to the fluctuations hidden by the mean is an open physical question here.</p></section></div>
+<footer><span>Daniel John Murray · Bounded Observer · Research edition</span><div class="legend"><a href="Seven.md">Seven positions</a><a href="Scale.md">Expansion</a><a href="Checks.md">Reproduce</a></div></footer>
+<script>
+const el=id=>document.getElementById(id),pi=Math.PI;
+const nodes=[0,1,2,3,4,5,8],weights=[21,120,280,336,210,56,1].map(x=>x/1024);
+const blue='#81decb',orange='#ffb486',white='#d7e8e5';
+let sign=-1;
+function press(id,on){el(id).setAttribute('aria-pressed',String(on))}
+function line(x,y,X,Y,c,w=1,d=''){return '<line x1="'+x+'" x2="'+X+'" y1="'+y+'" y2="'+Y+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+d+'"/>'}
+function text(x,y,t,side='middle'){return '<text font-size="15" x="'+x+'" y="'+y+'" text-anchor="'+side+'" font-family="Consolas,monospace" fill="'+white+'">'+t+'</text>'}
+function pct(p){return (p*100).toFixed(2)+'%'}
+function distribution(u){
+ const a=[0,Math.sqrt(21/16),Math.sqrt(2.5),Math.sqrt(6),Math.sqrt(6),Math.sqrt(2.5),Math.sqrt(21/16)];
+ const d=[2.75,2.75,3.5,5,3.5,2.75,2.75],re=Array(7).fill(0),im=re.slice();
+ nodes.forEach((x,i)=>{
+   let prev=0,v=1;
+   for(let k=0;k<7;k++){
+    re[k]+=v*weights[i]*Math.cos(x*u);im[k]-=v*weights[i]*Math.sin(x*u);
+    if(k<6){const w=((d[k]-x)*v-a[k]*prev)/a[k+1];prev=v;v=w}
+   }
+ });
+ return re.map((x,i)=>x*x+im[i]*im[i]);
+}
+function render(){
+ press("minus",sign<0);press("plus",sign>0);
+ let x=e=>51+e*42,axis=line(51,174,500,174,white);
+ for(let i=0;i<11;i++)axis+=text(x(i),195,i);
+ for(let i=1;i<4;i++)axis+=text(40,178-i*41,i*10+'%','end')+line(51,174-i*41,500,174-i*41,'#30545c');
+ axis+=line(x(5.25),28,x(5.25),175,white,1.2,"4 4")+text(x(5.25),19,"Mean 5.25");
+ for(const s of [-1,1]){
+   let c=s<0?blue:orange;
+   axis+='<g opacity="'+(s===sign?1:.34)+'">';
+   nodes.forEach((k,i)=>{
+    const X=x(5.25+s*(k-2.75)),Y=174-410*weights[i];
+    axis+=line(X,174,X,Y,c,4)+'<circle cx="'+X+'" cy="'+Y+'" r="4" fill="'+c+'"/>';
+   });
+   axis+='</g>';
+ }
+ el('levels').innerHTML=axis;
+ const n=+el('moment').value,k=+el('time').value/100,p=distribution(pi*k);
+ el('labelT').textContent=k.toFixed(2)+' T';
+ el('stops').innerHTML=p.map((v,i)=>'<div title="'+pct(v)+'"><div><b style="height:'+Math.min(100,v*100)+'%"></b></div><span>'+i+'</span></div>').join('');
+ el('arrival').textContent=pct(p[6]);
+ el('answer').textContent=k===0||k===2?'—':sign===1?'Plus':'Minus';
+ el('degree').textContent=n+' of 5';
+ const m=nodes.reduce((t,x,i)=>t+weights[i]*(5.25+sign*(x-2.75))**n,0);
+ el('showMoment').textContent=String(m);
+ el('explanation').textContent=n<5?'This average of energy raised to power '+n+' is the same for both inputs. Try the fifth.':'The fifth moments differ by 4.921875. A trip to the first sensitive contact and back takes four hops and one interaction.';
+}
+el('minus').onclick=()=>{sign=-1;render()};
+el('plus').onclick=()=>{sign=1;render()};
+el('time').oninput=el('moment').oninput=render;
+el('finish').onclick=()=>{el('time').value=100;render()};
+el('reset').onclick=()=>{el('time').value=0;el('moment').value=1;render()};
+const ratios=[85/42,17/4,85/8];
+function plot(a=2**(+el('size').value/100)){
+ const d=+el('example').value,r=255/32,k=pi/d/Math.LN2;
+ const full=a=>Math.sin(k*(Math.asinh(r)-Math.asinh(r/a)))**4,miss=a=>Math.sin(k*r*(1-1/a))**4;
+ let X=a=>57+88*Math.log2(a),Y=p=>267-240*p,svg='';
+ for(let i=0;i<=4;i++)svg+=text(48,Y(i/4)+5,25*i+'%','end')+line(57,Y(i/4),497,Y(i/4),'#426466');
+ for(let i=0;i<=5;i++)svg+=text(X(2**i),291,(2**i)+'×');
+ for(const f of [miss,full]){
+  let pts=[];
+  for(let j=0;j<=500;j++){let x=2**(j/100);pts.push(X(x)+','+Y(f(x)))}
+  svg+='<polyline points="'+pts.join(' ')+'" fill="none" stroke="'+(f===full?blue:orange)+'" stroke-width="3" stroke-dasharray="'+(f===full?'none':'6 5')+'"/>';
+ }
+ svg+=line(X(a),19,X(a),267,white,1.2,'4 4');
+ for(const f of [miss,full])svg+='<circle cx="'+X(a)+'" cy="'+Y(f(a))+'" r="6" stroke="#112f36" stroke-width="2" fill="'+(f===full?blue:orange)+'"/>';
+ el('curve').innerHTML=svg;
+ el('ratio').dataset.at=a;el('ratio').textContent=el('at').textContent=a.toFixed(3)+'×';
+ el('pfull').textContent=pct(full(a));el('pmiss').textContent=pct(miss(a));
+ el('forecast').textContent=d===12?'Always below 56.25%':d===8?'Approaches 100%':'Reaches 100% at 10.625×';
+ el('detail').textContent='At scale ratios 2.024 and 4.25, the two pilot readings are '+pct(full(ratios[0]))+' and '+pct(full(ratios[1]))+'. The predicted third reading at 10.625 is '+pct(full(ratios[2]))+'.';
+}
+el('size').oninput=()=>plot();
+el('example').onchange=()=>plot(+(el('ratio').dataset.at||2**(+el('size').value/100)));
+ratios.forEach((a,i)=>el('pilot'+(i+1)).onclick=()=>{el('size').value=Math.log2(a)*100;plot(a)});
+function tab(first){
+ el('machine').hidden=!first;el('space').hidden=first;
+ press('first',first);press('second',!first)
+}
+el('first').onclick=()=>tab(true);el('second').onclick=()=>tab(false);
+render();plot();
+</script>
+</body>
+</html>

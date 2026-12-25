@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How much survives? · Bounded Observer R186</title>
+<style>
+:root{--paper:#f6f4ec;--ink:#132e34;--teal:#006d60;--rust:#a64420;--line:#cccec3;--deep:#112f36;--blue:#81decb;--orange:#ffb486}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 'Segoe UI',Arial,sans-serif}
+main{max-width:1120px;margin:auto;padding:0 32px}
+header,footer,.controls,.tabs,.key,.legend{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+header,footer{padding:21px 0;border-bottom:1px solid var(--line);justify-content:space-between}
+.eyebrow,small,.unit,th{font:600 12px/1.5 Consolas,monospace;letter-spacing:.075em;text-transform:uppercase}
+header span:first-child{display:flex;align-items:center;gap:10px}
+header svg{width:28px}
+h1,h2,p{margin:0}
+h1{font:normal clamp(38px,5.5vw,64px)/1.06 Georgia,serif;letter-spacing:-.035em;margin:32px 0 12px}
+h2{font:normal 28px/1.17 Georgia,serif;letter-spacing:-.012em}
+p{max-width:76ch}
+.intro{font-size:18px;color:#3d5656}
+button,select{font:600 15px 'Segoe UI',Arial,sans-serif;cursor:pointer;border:1px solid #a6b4ad;padding:10px 14px;background:transparent;border-radius:5px;color:var(--ink)}
+button:hover,select:hover{background:#e4e9de}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #cc681c;outline-offset:3px}
+.tabs{border-bottom:1px solid #a8b7b0;margin:23px 0 20px;gap:25px}
+.tabs button{border:none;border-radius:0;padding:12px 0;border-bottom:3px solid transparent;color:#4e6464;font-size:16px}
+.tabs button[aria-pressed=true]{border-color:var(--teal);color:var(--teal)}
+.grid{display:grid;grid-template-columns:1.7fr 1fr;gap:30px;margin-top:20px}
+.figure{background:var(--deep);color:white;padding:24px;border-radius:12px;min-width:0}
+.figure small{color:#b1d0c8}
+.figure h2{margin-top:6px}
+.figure svg{display:block;width:100%;height:auto;margin:10px auto 0;overflow:visible}
+.key{font-size:14px;justify-content:space-between;gap:5px 14px}
+.dot{display:inline-block;background:var(--blue);border-radius:50%;width:10px;height:10px;margin-right:7px}
+.dash{display:inline-block;border-top:2px dashed var(--orange);width:25px;vertical-align:middle;margin-right:7px}
+.aside{align-self:center}
+.aside label{font-weight:600;display:block;margin-top:16px}
+.aside h2{margin:1px 0 8px}
+input[type=range],select{width:100%;margin:7px 0 0;accent-color:var(--teal)}
+select{background:#fffef7}
+.controls{margin-top:12px;gap:8px}
+button.primary{background:var(--teal);color:white;border-color:var(--teal)}
+button.primary:hover{background:#004e46}
+output,.mono,td{font-family:Consolas,monospace;font-variant-numeric:tabular-nums}
+label output{float:right;color:var(--teal)}
+.reading{display:flex;gap:24px;align-items:baseline;flex-wrap:wrap;margin:16px 0 10px}
+.reading strong{display:block;font:normal 35px/1.1 Consolas,monospace;letter-spacing:-.05em}
+.note{margin:19px 0 29px;padding:16px 20px;border-left:4px solid var(--teal);background:#e6efe7}
+.warn{border-color:var(--rust);background:#f6e5d4}
+.warn b{color:#8a391c}
+table{border-collapse:collapse;width:100%;text-align:right;margin-top:9px}
+th,td{padding:9px 5px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+.explain{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+.explain p{margin:10px 0}
+a{color:var(--teal);text-underline-offset:3px}
+footer{margin:26px 0 12px;border-top:1px solid var(--line);border-bottom:none;font-size:14px}
+.legend{gap:16px}
+.path{display:flex;align-items:center;gap:7px;margin:9px 0;font-size:13px}
+.track{display:flex;flex:1;overflow:hidden;border-radius:4px;background:#47646a;min-height:10px}
+.track>b{background:var(--blue)}
+#echo .track>i{background:var(--orange)}
+[hidden]{display:none!important}
+@media(max-width:815px){main{padding:0 20px}.grid,.explain{grid-template-columns:1fr;gap:19px}.aside{min-width:0}.figure svg{max-width:530px}.intro{font-size:16px}.figure{padding:18px}.explain{gap:12px}}
+@media(max-width:490px){main{padding:0 14px}header{gap:5px;padding:12px 0}header span:last-child{font-size:11px}.figure{padding:14px}.figure h2,h2{font-size:24px}.tabs{gap:16px}.tabs button{font-size:14px}.key{font-size:12px}td,th{font-size:12px}th{letter-spacing:0}.controls button{padding:9px 11px;font-size:14px}.reading{gap:15px}.reading strong{font-size:30px}h1{margin-top:21px}select{font-size:14px}}
+
+
+.figure h2{margin-bottom:8px}
+.figure .mono{color:var(--blue)}
+.paneltext{color:#d8e7e4;font-size:15px;max-width:61ch}
+.figure .result{display:flex;flex-wrap:wrap;gap:10px 32px;border-top:1px solid #416265;padding-top:15px;margin-top:20px}
+.result output{font-size:22px;display:block;color:white}
+.result div:nth-child(2) output{color:var(--orange)}
+.grid{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:28px;margin-bottom:25px}
+#levels,#curve{margin:12px 0 4px}.mode{display:flex;gap:9px;flex-wrap:wrap;margin:10px 0 18px}
+.mode button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:white}
+.explain h2{margin:0 0 8px}
+#showMoment,#forecast{font:23px/1.2 Consolas,monospace;color:var(--teal);margin:9px 0}
+@media(max-width:815px){.grid{grid-template-columns:1fr;gap:22px}}
+.figure .result{gap:18px 35px;margin-top:8px}.aside p{margin:9px 0}.hot{color:var(--teal)}.track{height:14px;background:#dadbd1;margin:5px 0 16px}.track>b{background:var(--teal)}.line{display:flex;justify-content:space-between}.half{background:var(--rust)!important}#status{min-height:4.7em}.tabs{margin-bottom:8px}
+@media(max-width:490px){.result output{font-size:18px}.figure .result{gap:10px 16px}.figure small{font-size:11px}.grid{gap:17px}.aside p{font-size:15px}#status{min-height:0}}#bars{margin:24px 0 8px}#bars .bar{display:grid;grid-template-columns:38px 1fr 72px;align-items:center;gap:10px;font:15px/1.3 Consolas,monospace;margin-bottom:10px}#bars .rail{background:#234950;border-radius:3px;height:19px}#bars i{display:block;height:100%;background:var(--blue);border-radius:3px}#bars .odd i{background:var(--orange)}#bars output{text-align:right}.grid{margin-top:24px}.aside h2{margin:20px 0 12px}.figure .result{margin-top:18px}.intro{max-width:79ch}#scoreline{font:19px/1.4 Consolas,monospace;color:var(--teal)}.controls button{padding:9px 12px}.figure .result{gap:12px 23px}.rule{margin:8px 0 15px}.key{gap:4px}.reading{gap:10px 26px}.reading small{display:block}.aside{align-self:start}#sample{margin-top:12px}#threshold{margin:6px 0}.figure .result output{font-size:21px}@media(max-width:490px){#bars .bar{font-size:13px;grid-template-columns:24px 1fr 63px;gap:5px}.figure .result output{font-size:18px}.figure .result{gap:12px}.figure .result small{font-size:10px}.reading strong{font-size:27px}}</style>
+</head>
+<body>
+<main>
+<header class="eyebrow"><span><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="none" stroke="#006d60" stroke-width="2"/><path d="M1 15H29M15 1V29" stroke="#006d60"/><circle cx="15" cy="15" r="5" fill="#006d60"/></svg>Bounded Observer</span><span>R186 &nbsp; / &nbsp; Model experiment</span></header>
+<script>const model64=[0.4455175804233652, 9.694606737682958e-25, 0.1817325427394408, 5.9902172262789825e-24, 0.1106041063114529, 1.3963148407511545e-23, 0.07437080944929296, 2.2294930608076728e-23, 0.05219144290716901, 2.909103112409032e-23, 0.03743095288200966, 3.3384469763592057e-23, 0.02715415494372378, 3.4980897458214394e-23, 0.0198076257388841, 3.417575053117431e-23, 0.014471944797929818, 3.153241946782919e-23, 0.010560717519898193, 2.7715804856586836e-23, 0.007680011540476748, 2.332296581170314e-23, 0.005555230163259625, 1.8854676462782095e-23, 0.003989809712134398, 1.466628599365371e-23, 0.002840333689504662, 1.0991633691593351e-23, 0.0020007399267537177, 7.9291735239363e-24, 0.0013918663009137259, 5.506213708807156e-24, 0.0009542871988166682, 3.670800662151566e-24, 0.0006432634033661584, 2.343147516379964e-24, 0.0004250986371677173, 1.427696035140023e-24, 0.0002744598869982177, 8.259561385675809e-25, 0.00017237734338589842, 4.50940144225246e-25, 0.00010473237705280535, 2.2999547630656863e-25, 6.110404381437703e-05, 1.0929030885978246e-25, 3.388500131982412e-05, 4.7775782589221894e-26, 1.759598489260451e-05, 1.8915565148031978e-26, 8.357604111468022e-06, 6.6099085440171e-27, 3.4967577753219013e-06, 1.988570922434513e-27, 1.1724455766746214e-06, 4.471446759841602e-28, 2.6499625454614754e-07, 5.58589771113067e-29, 3.332503617288567e-08, 3.0207607670444186e-30, 1.911259465211514e-09, 1.0873585841717635e-31, 3.686260888468026e-11, 1.946322182892337e-32, 1.0002715473898561e-13];</script>
+<h1>How much survives?</h1>
+<p class="intro">Count the pointers that changed after the matter supplied its own timing. The full count is almost always even. Hide some of the records and watch odd counts appear.</p>
+<div class="grid">
+<div class="figure"><small>Predicted count distribution</small>
+<h2 id="caption">All 64 records</h2>
+<div class="key"><span><i class="dot"></i>Even count</span><span><i class="dot" style="background:var(--orange)"></i>Odd count</span><span>Bar length &nbsp; 0–100%</span></div>
+<div id="bars" aria-label="Probabilities for each number of changed pointers"></div>
+<div class="result" aria-live="polite">
+<div><small>None changed</small><output id="empty"></output></div><div><small>Odd count</small><output id="odd"></output></div><div><small>Any change</small><output id="any"></output></div>
+</div>
+</div>
+<div class="aside">
+<small>Choose an experiment</small>
+<div class="mode"><button id="first" aria-pressed="true">64 pointers</button><button id="second" aria-pressed="false">Large-group limit</button></div>
+<label for="sample">Records retained <output id="show"></output></label>
+<input id="sample" type="range" min="0" max="32" step="1" value="32">
+<div class="controls"><button id="none">None</button><button id="half">Half</button><button id="edge">Near ⅔</button><button class="primary" id="all">All</button></div>
+<h2>Would the simple test work?</h2>
+<p>Award +1 for an even count between the endpoints, −1 for any odd count and zero at the endpoints. Mixtures of identical, independent bits cannot average above zero.</p>
+<div class="reading"><div><small>Mean score</small><strong id="score" class="hot"></strong></div><div><small>Common rate</small><strong>0.0000</strong></div></div>
+<p id="status"></p>
+</div></div>
+<div class="note" id="compare"></div>
+<div class="explain"><div>
+<h2>One bit can miss the change</h2>
+<p>In a very large group, a fixed number of pointers becomes indistinguishable from a blank sample. Across the whole group the chance of at least one change approaches 55.28%. The material passes through five density windows and carries its answer out of the last one.</p>
+<p>With 64 pointers, the display uses the complete five-operation simulation and samples without replacement. In the large-group limit it uses the derived count distribution. The last bar pools all counts of ten or more. Calculations of parity use the full distribution.</p>
+</div><div>
+<h2>A harder question than parity</h2>
+<p>Even when this score fails, a different weighting of rare counts can distinguish the models. In the limit, a mixture of independent counts can match 22 factorial moments. The 23rd rules that out at this calibration.</p>
+<p>When very little is visible, the mathematical cost of collecting enough trials grows as the inverse 23rd power of the retained fraction. This is a small-fraction scaling law. It gives no absolute trial count for a finite instrument.</p>
+</div></div>
+<div class="note warn"><b>Model predictions.</b> The calculations assume a shared homogeneous scale, chosen matter couplings and unbiased sampling. No laboratory observations are shown. A direct collective interaction or a fault that always flips two particular bits can also give a positive score.</div>
+<footer><div class="legend"><a href="README.md">Research guide</a><a href="Main.md">Matter law</a><a href="Errors.md">Finite test</a><a href="Limit.md">Large groups</a><a href="Sampling.md">23 moments</a><a href="Checks.md">Checks</a></div><span>Daniel John Murray · R186</span></footer>
+<script>
+'use strict';
+const el=id=>document.getElementById(id),put=(id,t)=>el(id).textContent=t,percent=x=>(100*Math.max(0,x)).toFixed(2)+'%';
+const choose=(n,r)=>{if(r<0||r>n)return 0;let a=1;for(let i=1;i<=Math.min(r,n-r);i++)a=a*(n+1-i)/i;return a};
+const chi=768768*(Math.PI/(2*768768*(16/35)))**2*(1024/3003)/8,nu=(2-4*chi+32*chi**2)**2;
+let large=false;
+function render(){
+ const j=+el('sample').value,m=2*j,f=j/32;
+ let prob=Array(10).fill(0),odd=0,full=0;
+ if(large){
+  const H=t=>1/Math.sqrt(1+nu*(1-(1-f+f*t)**2)), c=H(0)**2;
+  prob[0]=H(0);odd=(1-H(-1))/2;
+  for(let i=0;i<9;i++)prob[i+1]=nu*c*((2*i+1)*f*(1-f)*prob[i]+i*f*f*(i?prob[i-1]:0))/(i+1);
+ }else{
+  for(let i=0;i<=m;i++){
+    let r=0;
+    for(let t=0;t<=64;t++)r+=model64[t]*choose(t,i)*choose(64-t,m-i)/choose(64,m);
+    if(i<10)prob[i]=r;
+    if(i%2)odd+=r;
+    if(i===m&&m>0)full=r;
+  }
+ }
+ const score=j===0?0:1-2*odd-prob[0]-full;
+ let bars='';
+ for(let k=0;k<=10;k++){
+   const x=Math.max(0,k===10?1-prob.reduce((x,y)=>x+y,0):prob[k]);
+   bars+='<div class="bar '+(k%2?'odd':'')+'"><span>'+(k<10?k:'10+')+'</span><div class="rail"><i style="width:'+x*100+'%;'+(k===10?'background:#c7cfca':'')+'"></i></div><output>'+percent(x)+'</output></div>';
+ }
+ el('bars').innerHTML=bars;
+ put('show',large?percent(f):m+' / 64');put('caption',large?percent(f)+' of a large group':m===64?'All 64 records':m+' of 64 records');
+ put('empty',percent(prob[0]));put('odd',percent(odd));put('any',percent(1-prob[0]));put('score',(score>0.00005?'+':'')+(Math.abs(score)<.00005?0:score).toFixed(4));
+ el('score').style.color=score>0?'var(--teal)':'var(--rust)';
+ put('status',j===0?'With no records retained the experiment gives no information.':score>0?'The predicted mean clears the zero bound. A finite run still needs a decision rule and an error budget.':'The simple score loses the distinction at this setting. A more detailed count can retain information.');
+ put('compare',large?'In the large-group limit, the simple score becomes positive exactly above two thirds retained. The slider advances in steps of 1/32.':m===32?'With half the records the parity test fails. A second test using counts one through five still has a certified positive mean above 0.00559.':m===64?'With every record retained, the five-window model predicts an even count between the endpoints in 55.45% of trials. The common-rate model predicts an empty record every time.':'The sample is chosen independently of the answers. Missing one member of an even group can turn it into an odd count.');
+ el('first').setAttribute('aria-pressed',String(!large));el('second').setAttribute('aria-pressed',String(large))
+}
+el('first').onclick=()=>{large=false;render()};el('second').onclick=()=>{large=true;render()};el('sample').oninput=render;
+for(const [id,j] of [['none',0],['half',16],['edge',21],['all',32]])el(id).onclick=()=>{el('sample').value=j;render()};
+render()
+</script></body></html>
