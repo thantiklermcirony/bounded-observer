@@ -100,7 +100,7 @@ LIBS = [
     ("holding", "When does a measurement become a record?", HOLDING, "",
      "R117–R127. These statements concern physical readers, timing, information recovery and finite memory. The saved Lean reports cover named steps. Each study describes assumptions, written calculations and tests outside those steps."),
     ("idalab", "IDA · Value of an additional observation", "apps/ida-lab", "",
-     "Conditional bounds on a binary choice. Choice uses cue laws and losses. Reach uses group counts. Choice.Choice bounds the effect of changing offer probabilities and the possible advantage over the better constant action. Benefit to people remains an empirical question."),
+     "Conditional bounds on a binary choice. Choice uses cue laws and losses. Reach uses group counts. Choice.Choice bounds the effect of changing offer probabilities and the possible advantage over the better constant action. Match.Timing compares a timing rule with a random schedule that matches the probability of an early offer within each group. Benefit to people remains an empirical question."),
 ]
 LIBRARIES = [dict(id=i,title=t,root=d,workflow=f".github/workflows/{w}.yml" if w else "",scope=s)
              for i,t,d,w,s in LIBS]
@@ -561,6 +561,8 @@ def landing(d):
         ("When can an extra observation improve a decision?", "IDAGain.grouped_gain_pos_iff"),
         ("How much can a sensor add if it rarely changes the offer?", "Choice.ceiling"),
         ("How much could perfect information add over the better fixed action?", "Choice.oracle"),
+        ("How much can matching the timing help at a fixed early-offer rate?", "Timing.ceiling"),
+        ("How much weight does a missing binary outcome carry in the timing score?", "Timing.missing"),
         ("What does the two-rate model predict about the effect of an action?", "ReturnModel.elimination"),
         ("How far apart can two groups be after incomplete follow-up?", "IDAFollowUp.sharp_difference_bounds"),
         ("Can finite follow-up establish that an advantage lasts indefinitely?", "IDAFollowUp.finite_follow_up_cannot_decide")]:
@@ -674,6 +676,8 @@ def page(d,lib):
     if lib["id"]=="idalab":
         top.extend(["[Lab and protocol](../apps/ida-lab/README.md) · [Earlier IDA models](ida/README.md) · [Try the lab](https://thantiklermcirony.github.io/bounded-observer/ida-lab.html)", "",
                     "[Two limits on the value of a sensor](../apps/ida-lab/Choice/Ceiling.md) · [Compare two rules](../apps/ida-lab/Choice/README.md)", "",
+                    "[Timing at a matched offer rate](../apps/ida-lab/Match/README.md) · [Synthetic checks](../apps/ida-lab/Match/check.py) · [Exact interval checks](../apps/ida-lab/Match/exact.py)", "",
+                    "The seven Timing results cover the score, the comparison at a fixed offer rate, the sharp gain bound and the weight of unresolved outcomes. The Python checks separately test random assignments and interval calculations on finite examples.", "",
                     "These proofs have a separate mathlib environment. Rebuilding this index checks the saved dependency reports against the source print lists. The older models have their own replay.", ""])
     if lib["id"]=="holding":
         top.extend([f"[Reading order](../{HOLDING}/README.md) · [Reproduction](../{HOLDING}/CHECKS.md) · [Previous studies](observation.md)", "",

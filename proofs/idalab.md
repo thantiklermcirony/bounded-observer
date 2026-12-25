@@ -2,11 +2,15 @@
 
 [Proof directory](README.md) · [Claim crosswalk](claims.md) · [Source folder](../apps/ida-lab/)
 
-Conditional bounds on a binary choice. Choice uses cue laws and losses. Reach uses group counts. Choice.Choice bounds the effect of changing offer probabilities and the possible advantage over the better constant action. Benefit to people remains an empirical question.
+Conditional bounds on a binary choice. Choice uses cue laws and losses. Reach uses group counts. Choice.Choice bounds the effect of changing offer probabilities and the possible advantage over the better constant action. Match.Timing compares a timing rule with a random schedule that matches the probability of an early offer within each group. Benefit to people remains an empirical question.
 
 [Lab and protocol](../apps/ida-lab/README.md) · [Earlier IDA models](ida/README.md) · [Try the lab](https://thantiklermcirony.github.io/bounded-observer/ida-lab.html)
 
 [Two limits on the value of a sensor](../apps/ida-lab/Choice/Ceiling.md) · [Compare two rules](../apps/ida-lab/Choice/README.md)
+
+[Timing at a matched offer rate](../apps/ida-lab/Match/README.md) · [Synthetic checks](../apps/ida-lab/Match/check.py) · [Exact interval checks](../apps/ida-lab/Match/exact.py)
+
+The seven Timing results cover the score, the comparison at a fixed offer rate, the sharp gain bound and the weight of unresolved outcomes. The Python checks separately test random assignments and interval calculations on finite examples.
 
 These proofs have a separate mathlib environment. Rebuilding this index checks the saved dependency reports against the source print lists. The older models have their own replay.
 
@@ -14,6 +18,7 @@ These proofs have a separate mathlib environment. Rebuilding this index checks t
 | --- | --- | ---: |
 | [Choice](#choice) | Value of an additional observation for a binary decision | 23 |
 | [Choice.Choice](#choicechoice) | When could a sensor change a choice? | 7 |
+| [Match.Timing](#matchtiming) | Can the reading choose a better moment? | 7 |
 | [coverage.Reach](#coveragereach) | How much can EEG add once we know which leads work? | 9 |
 
 ## Choice
@@ -59,6 +64,20 @@ These proofs have a separate mathlib environment. Rebuilding this index checks t
 | [`Choice.retire`](../apps/ida-lab/Choice/Choice.lean#L51) | — | — |
 | [`Choice.envelope`](../apps/ida-lab/Choice/Choice.lean#L57) | Weighted average success cannot exceed one or the sum of both nonnegative potential success means. | — |
 | [`Choice.oracle`](../apps/ida-lab/Choice/Choice.lean#L74) | — | — |
+
+## Match.Timing
+
+[Open `apps/ida-lab/Match/Timing.lean`](../apps/ida-lab/Match/Timing.lean) · 54 lines · [Study](../apps/ida-lab/Match/README.md) · [Compiler report](../apps/ida-lab/Match/Timing-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`Timing.coin`](../apps/ida-lab/Match/Timing.lean#L14) | — | — |
+| [`Timing.compare`](../apps/ida-lab/Match/Timing.lean#L19) | — | — |
+| [`Timing.centered`](../apps/ida-lab/Match/Timing.lean#L23) | — | — |
+| [`Timing.ceiling`](../apps/ida-lab/Match/Timing.lean#L26) | — | — |
+| [`Timing.sharp`](../apps/ida-lab/Match/Timing.lean#L36) | — | — |
+| [`Timing.squares`](../apps/ida-lab/Match/Timing.lean#L38) | — | — |
+| [`Timing.missing`](../apps/ida-lab/Match/Timing.lean#L41) | — | — |
 
 ## coverage.Reach
 

@@ -37,6 +37,13 @@ jobs:
           python -B original_check.py --demo
           python -B engine.py --demo > /tmp/ida-demo.txt
           diff -u demo.txt /tmp/ida-demo.txt
+      - name: Replay IDA timing comparisons and exact intervals offline
+        working-directory: apps/ida-lab/Match
+        run: |
+          python -B -W error check.py > "$RUNNER_TEMP/ida-match.txt"
+          diff -u check.txt "$RUNNER_TEMP/ida-match.txt"
+          python -B -W error exact.py > "$RUNNER_TEMP/ida-exact.txt"
+          diff -u exact.txt "$RUNNER_TEMP/ida-exact.txt"
 
   toolkit:
     runs-on: ubuntu-latest

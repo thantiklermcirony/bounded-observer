@@ -43,6 +43,8 @@ def validate():
         run('observatory/echo/check.py')
     run('apps/ida-lab/Choice/check.py')
     run('apps/ida-lab/Choice/oracle.py')
+    run('apps/ida-lab/Match/check.py')
+    run('apps/ida-lab/Match/exact.py')
     run('branches/ida/verify.py')
     run('observatory/ida/verify_model.py')
     run('observatory/ida/transfer.py')

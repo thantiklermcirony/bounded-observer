@@ -1,6 +1,6 @@
 # Lean proof directory
 
-**1029 source files · 10,830 public theorems and lemmas · 19 private helpers**
+**1030 source files · 10,837 public theorems and lemmas · 19 private helpers**
 
 Find a precise statement, see which programme claims cite it, and identify its workflow or local checks. Every declaration link opens its first line. Read the premises in the source before using the result.
 
@@ -28,6 +28,8 @@ Find a precise statement, see which programme claims cite it, and identify its w
 | When can an extra observation improve a decision? | [`grouped_gain_pos_iff`](../proofs/ida/IDAGain.lean#L84) |
 | How much can a sensor add if it rarely changes the offer? | [`ceiling`](../apps/ida-lab/Choice/Choice.lean#L33) |
 | How much could perfect information add over the better fixed action? | [`oracle`](../apps/ida-lab/Choice/Choice.lean#L74) |
+| How much can matching the timing help at a fixed early-offer rate? | [`ceiling`](../apps/ida-lab/Match/Timing.lean#L26) |
+| How much weight does a missing binary outcome carry in the timing score? | [`missing`](../apps/ida-lab/Match/Timing.lean#L41) |
 | What does the two-rate model predict about the effect of an action? | [`elimination`](../proofs/ida/ReturnModel.lean#L61) |
 | How far apart can two groups be after incomplete follow-up? | [`sharp_difference_bounds`](../proofs/ida/FollowUp.lean#L108) |
 | Can finite follow-up establish that an advantage lasts indefinitely? | [`finite_follow_up_cannot_decide`](../proofs/ida/FollowUp.lean#L40) |
@@ -61,7 +63,7 @@ Find a precise statement, see which programme claims cite it, and identify its w
 | [Can a record select a law of motion?](return.md) | 132 | 1131 | 0 | [Reports and reproduction](../papers/return-2026-12-24/CHECKS.md) |
 | [Which laws can an observer distinguish?](observation.md) | 17 | 278 | 0 | [Reports and reproduction](../papers/observation-2026-12-24/CHECKS.md) |
 | [When does a measurement become a record?](holding.md) | 55 | 945 | 0 | [Reports and reproduction](../papers/records-2026-12-25/CHECKS.md) |
-| [IDA · Value of an additional observation](idalab.md) | 3 | 39 | 0 | [Assumptions and replay](../apps/ida-lab/README.md) |
+| [IDA · Value of an additional observation](idalab.md) | 4 | 46 | 0 | [Assumptions and replay](../apps/ida-lab/README.md) |
 
 The [programme ledger](../docs/claims.md) has 415 claims. Of these, 51 refer explicitly to 163 distinct declarations. [The crosswalk](claims.md) retains the difference between full and partial coverage. Uncited lemmas can still support a cited result. Link echo and IDA have separate checks outside the ledger.
 

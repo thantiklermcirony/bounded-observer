@@ -7,6 +7,23 @@ import json, sys
 from pathlib import Path
 site=Path(__file__).resolve().parents[2]/"site"
 edge=sys.argv[1] if len(sys.argv)>1 else None
+def check_match(page):
+    sys.path.insert(0, str(Path(__file__).resolve().parent/'Match'))
+    from exact import lower
+    sys.path.pop(0)
+    def out(k):return page.locator('#'+k).text_content()
+    for i in range(21):
+        page.locator('#signs').fill(str(i))
+        assert page.locator('#signs-grid .matched').count()==i==int(out('sign-n'))
+        assert out('match-points').split()[0]==f'{100*(2*i-20)/218:.2f}'
+        lo=lower(20,2*i-20)
+        hi=-lower(20,20-2*i)
+        assert out('sign-range')==f'Exact 95% interval from {100*lo/218:.2f} to {100*hi/218:.2f} points'
+        assert out('five').split()[0]==('Clears' if lo>10.9 else 'Falls' if hi<10.9 else 'The')
+    for name,n in [('halfSigns',10),('allSigns',20),('highSigns',19)]:
+        page.click('#'+name)
+        assert int(out('sign-n'))==n
+
 def check_choice(page):
     def out(k):return page.locator('#'+k).text_content()
     def verify(a,b,s):
@@ -41,6 +58,7 @@ with TemporaryDirectory() as tmp, sync_playwright() as pl:
         assert not errs,errs
         assert p.evaluate('document.documentElement.scrollWidth')<=width
     check()
+    check_match(p)
     check_choice(p)
     check()
     # Replay both archive controls before starting the separate timed task.
