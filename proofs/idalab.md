@@ -2,9 +2,11 @@
 
 [Proof directory](README.md) · [Claim crosswalk](claims.md) · [Source folder](../apps/ida-lab/)
 
-Conditional bounds on a binary choice. Choice uses cue laws and losses. Reach uses group counts. Choice.Choice bounds the effect of changing offer probabilities and the possible advantage over the better constant action. Match.Timing compares a timing rule with a random schedule that matches the probability of an early offer within each group. ReturnChoice checks the ceiling on selective prompting and inequalities used with published correlations. ReturnCode counts the answers recoverable from a fixed note and a finite state. Benefit to people remains an empirical question.
+Conditional bounds on a binary choice. Choice uses cue laws and losses. Reach uses group counts. Choice.Choice bounds the effect of changing offer probabilities and the possible advantage over the better constant action. Match.Timing compares a timing rule with a random schedule that matches the probability of an early offer within each group. ReturnChoice checks the ceiling on selective prompting and inequalities used with published correlations. ReturnCode counts the answers recoverable from a fixed note and a finite state. SideRecord checks exact reconstruction when either coordinate may return. The timing replay uses synthetic events. Benefit to people remains an empirical question.
 
 [Lab and protocol](../apps/ida-lab/README.md) · [Earlier IDA models](ida/README.md) · [Try the lab](https://thantiklermcirony.github.io/bounded-observer/ida-lab.html)
+
+[Which digit will return?](../apps/ida-lab/Coordination/README.md) · [Replay disclosure timing with synthetic events](../apps/ida-lab/TimingReplay/README.md)
 
 [Which digits need to survive?](../apps/ida-lab/ReturnCode/README.md) · [Try the puzzle](https://thantiklermcirony.github.io/bounded-observer/ida-code.html)
 
@@ -20,6 +22,7 @@ These proofs have a separate mathlib environment. Rebuilding this index checks t
 | --- | --- | ---: |
 | [Choice](#choice) | Value of an additional observation for a binary decision | 23 |
 | [Choice.Choice](#choicechoice) | When could a sensor change a choice? | 7 |
+| [Coordination.SideRecord](#coordinationsiderecord) | Does the card need to say in advance which digit it will give back? | 5 |
 | [Match.Timing](#matchtiming) | Can the reading choose a better moment? | 7 |
 | [NextStep.Mechanism.ReturnCue](#nextstepmechanismreturncue) | Does a less reliable reminder make us keep a better backup? | 5 |
 | [ReturnCode.ReturnCode](#returncodereturncode) | What can I set down? | 3 |
@@ -69,6 +72,18 @@ These proofs have a separate mathlib environment. Rebuilding this index checks t
 | [`Choice.retire`](../apps/ida-lab/Choice/Choice.lean#L51) | — | — |
 | [`Choice.envelope`](../apps/ida-lab/Choice/Choice.lean#L57) | Weighted average success cannot exceed one or the sum of both nonnegative potential success means. | — |
 | [`Choice.oracle`](../apps/ida-lab/Choice/Choice.lean#L74) | — | — |
+
+## Coordination.SideRecord
+
+[Open `apps/ida-lab/Coordination/SideRecord.lean`](../apps/ida-lab/Coordination/SideRecord.lean) · 48 lines · [Study](../apps/ida-lab/Coordination/README.md) · [Compiler report](../apps/ida-lab/Coordination/SideRecord-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`SideRecord.rows`](../apps/ida-lab/Coordination/SideRecord.lean#L11) | — | — |
+| [`SideRecord.cols`](../apps/ida-lab/Coordination/SideRecord.lean#L16) | — | — |
+| [`SideRecord.atLeast`](../apps/ida-lab/Coordination/SideRecord.lean#L21) | — | — |
+| [`SideRecord.decoders`](../apps/ida-lab/Coordination/SideRecord.lean#L25) | — | — |
+| [`SideRecord.sumWorks`](../apps/ida-lab/Coordination/SideRecord.lean#L34) | — | — |
 
 ## Match.Timing
 

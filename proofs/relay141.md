@@ -1,10 +1,12 @@
-# R141–R144 · Reading and comparing records
+# R141–R147 · Reading and comparing records
 
 [Proof directory](README.md) · [Claim crosswalk](claims.md) · [Source folder](../papers/relay-2026-12-25/)
 
-Selected implications for two readers, an internal comparison and the effects of recording a route. See each study for the boundary between Lean statements, written arguments, calculations and physical interpretation.
+Selected implications for two readers, an internal comparison and the effects of recording a route. The later studies check steps in a return-time bound, conditions for a shared signal cone and estimates for transmission with decay. See each study for the boundary between Lean statements, written arguments, calculations and physical interpretation.
 
-[R141 guide](../papers/relay-2026-12-25/R141.md) · [R142 guide](../papers/relay-2026-12-25/R142.md) · [R142 checks](../papers/relay-2026-12-25/Inside-R142/Checks.md) · [R143 guide](../papers/relay-2026-12-25/R143.md) · [R143 checks](../papers/relay-2026-12-25/Inside-R143/Checks.md) · [R144 guide](../papers/relay-2026-12-25/R144.md) · [R144 checks](../papers/relay-2026-12-25/Inside-R144/Checks.md)
+[R141 guide](../papers/relay-2026-12-25/R141.md) · [R141 checks](../papers/relay-2026-12-25/Inside-R141/Checks.md) · [R142 guide](../papers/relay-2026-12-25/R142.md) · [R142 checks](../papers/relay-2026-12-25/Inside-R142/Checks.md) · [R143 guide](../papers/relay-2026-12-25/R143.md) · [R143 checks](../papers/relay-2026-12-25/Inside-R143/Checks.md) · [R144 guide](../papers/relay-2026-12-25/R144.md) · [R144 checks](../papers/relay-2026-12-25/Inside-R144/Checks.md) · [R145 guide](../papers/relay-2026-12-25/R145.md) · [R145 checks](../papers/relay-2026-12-25/Inside-R145/Checks.md) · [R146 guide](../papers/relay-2026-12-25/R146.md) · [R146 checks](../papers/relay-2026-12-25/Inside-R146/Checks.md) · [R147 guide](../papers/relay-2026-12-25/R147.md) · [R147 checks](../papers/relay-2026-12-25/Inside-R147/Checks.md)
+
+**10 sources · 70 theorems and lemmas**
 
 | Module | Purpose | Named results |
 | --- | --- | ---: |
@@ -15,6 +17,9 @@ Selected implications for two readers, an internal comparison and the effects of
 | [Inside-R143.Speed.Arrival](#inside-r143speedarrival) | How fast can an answer come home? | 4 |
 | [Inside-R143.Time.TimeCost](#inside-r143timetimecost) | How soon can a distant change be read at home? | 6 |
 | [Inside-R144.Echo.SpinEcho](#inside-r144echospinecho) | A switch heard in half the single-carrier time | 6 |
+| [Inside-R145.Budget.ReturnBudget](#inside-r145budgetreturnbudget) | What would an early answer cost? | 6 |
+| [Inside-R146.Stability](#inside-r146stability) | When does stability force a common signal cone? | 11 |
+| [Inside-R147.Escape](#inside-r147escape) | Can a wave carry a message even if it always decays? | 12 |
 
 ## Inside-R141.Delay.RelayGap
 
@@ -105,3 +110,53 @@ Selected implications for two readers, an internal comparison and the effects of
 | [`SpinEcho.generator`](../papers/relay-2026-12-25/Inside-R144/Echo/SpinEcho.lean#L28) | Adjoint dynamics of an arbitrary finite set of active spin bonds. | — |
 | [`SpinEcho.squared`](../papers/relay-2026-12-25/Inside-R144/Echo/SpinEcho.lean#L51) | Orthogonal weighted strings. Absorb the real coefficients into the summands. | — |
 | [`SpinEcho.readout`](../papers/relay-2026-12-25/Inside-R144/Echo/SpinEcho.lean#L66) | — | — |
+
+## Inside-R145.Budget.ReturnBudget
+
+[Open `papers/relay-2026-12-25/Inside-R145/Budget/ReturnBudget.lean`](../papers/relay-2026-12-25/Inside-R145/Budget/ReturnBudget.lean) · 68 lines · [Study](../papers/relay-2026-12-25/Inside-R145/Budget/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R145/Budget/ReturnBudget-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`ReturnBudget.cancel`](../papers/relay-2026-12-25/Inside-R145/Budget/ReturnBudget.lean#L11) | Subtract a term invisible on the common idle algebra. | — |
+| [`ReturnBudget.support`](../papers/relay-2026-12-25/Inside-R145/Budget/ReturnBudget.lean#L16) | — | — |
+| [`ReturnBudget.entropy`](../papers/relay-2026-12-25/Inside-R145/Budget/ReturnBudget.lean#L29) | — | — |
+| [`ReturnBudget.binary`](../papers/relay-2026-12-25/Inside-R145/Budget/ReturnBudget.lean#L33) | — | — |
+| [`ReturnBudget.price`](../papers/relay-2026-12-25/Inside-R145/Budget/ReturnBudget.lean#L48) | Resource inequality after data processing and the two propagation estimates. | — |
+| [`ReturnBudget.deficit`](../papers/relay-2026-12-25/Inside-R145/Budget/ReturnBudget.lean#L58) | — | — |
+
+## Inside-R146.Stability
+
+[Open `papers/relay-2026-12-25/Inside-R146/Stability.lean`](../papers/relay-2026-12-25/Inside-R146/Stability.lean) · 150 lines · [Study](../papers/relay-2026-12-25/Inside-R146/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R146/Stability-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`Stability.opening`](../papers/relay-2026-12-25/Inside-R146/Stability.lean#L16) | Exact energy and momentum matching on an arbitrary continuous energy path. | — |
+| [`Stability.protectedCost`](../papers/relay-2026-12-25/Inside-R146/Stability.lean#L32) | Exclude only crossings with strict endpoint inequalities, so that threshold equalities alone need not count as open channels. | — |
+| [`Stability.orderAt`](../papers/relay-2026-12-25/Inside-R146/Stability.lean#L43) | — | — |
+| [`Stability.along`](../papers/relay-2026-12-25/Inside-R146/Stability.lean#L47) | — | — |
+| [`Stability.shared`](../papers/relay-2026-12-25/Inside-R146/Stability.lean#L54) | — | — |
+| [`Stability.triangle`](../papers/relay-2026-12-25/Inside-R146/Stability.lean#L59) | — | — |
+| [`Stability.crossing`](../papers/relay-2026-12-25/Inside-R146/Stability.lean#L65) | Affine leading ray energies, in units of the incoming momentum. Incoming slope x, forward emission slope y and backward slope z. | — |
+| [`Stability.unresolved`](../papers/relay-2026-12-25/Inside-R146/Stability.lean#L75) | When a continuous finite-scale residual at zero backward fraction differs by at most eps from its leading value, a failed crossing bounds the possible slope gap. | — |
+| [`Stability.scalarSquare`](../papers/relay-2026-12-25/Inside-R146/Stability.lean#L87) | A basis with two opposite eigenvalues forces a scalar square. | — |
+| [`Stability.clifford`](../papers/relay-2026-12-25/Inside-R146/Stability.lean#L98) | Polarization of the scalar-square law. | — |
+| [`Stability.allRays`](../papers/relay-2026-12-25/Inside-R146/Stability.lean#L107) | Basis and pair sums suffice for all real linear combinations. Apply with S the subspace of scalar matrices. | — |
+
+## Inside-R147.Escape
+
+[Open `papers/relay-2026-12-25/Inside-R147/Escape.lean`](../papers/relay-2026-12-25/Inside-R147/Escape.lean) · 120 lines · [Study](../papers/relay-2026-12-25/Inside-R147/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R147/Escape-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`Escape.pair`](../papers/relay-2026-12-25/Inside-R147/Escape.lean#L10) | — | — |
+| [`Escape.resolvent`](../papers/relay-2026-12-25/Inside-R147/Escape.lean#L15) | — | — |
+| [`Escape.noExterior`](../papers/relay-2026-12-25/Inside-R147/Escape.lean#L19) | — | — |
+| [`Escape.pointwise`](../papers/relay-2026-12-25/Inside-R147/Escape.lean#L26) | The square-root numerator, after division by two, lies in \[0,1\]. | — |
+| [`Escape.cap`](../papers/relay-2026-12-25/Inside-R147/Escape.lean#L33) | Uniform L1 estimate for normalized distributions under a one-sided cap. | — |
+| [`Escape.loss`](../papers/relay-2026-12-25/Inside-R147/Escape.lean#L53) | Loss bound after rescaling. Here u=q^3 and e bounds the approximation error. | — |
+| [`Escape.highCost`](../papers/relay-2026-12-25/Inside-R147/Escape.lean#L60) | — | — |
+| [`Escape.aperture`](../papers/relay-2026-12-25/Inside-R147/Escape.lean#L65) | A probability cannot evade loss by mixing many different frequencies. | — |
+| [`Escape.compare`](../papers/relay-2026-12-25/Inside-R147/Escape.lean#L83) | — | — |
+| [`Escape.shared`](../papers/relay-2026-12-25/Inside-R147/Escape.lean#L88) | — | — |
+| [`Escape.line`](../papers/relay-2026-12-25/Inside-R147/Escape.lean#L97) | — | — |
+| [`Escape.work`](../papers/relay-2026-12-25/Inside-R147/Escape.lean#L102) | — | — |

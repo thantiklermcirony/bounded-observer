@@ -71,7 +71,13 @@ RELAY_STUDIES=[dict(code='R141',folder='Inside-R141',title='Both marks are there
     dict(code='R143',folder='Inside-R143',title='The earliest possible return',
          summary='A finite quantum receiver approaches the speed limit for a distant change to become readable. A weak entrance can improve the reading.'),
     dict(code='R144',folder='Inside-R144',title='Which echo came back?',
-         summary='A switch changes the sign of a spin pattern. Changing what propagates can halve the leading round-trip time.')]
+         summary='A switch changes the sign of a spin pattern. Changing what propagates can halve the leading round-trip time.'),
+    dict(code='R145',folder='Inside-R145',title='Can a clock inside the experiment read both returns?',
+         summary='One connected spin chain carries two patterns with different speeds. A programmed clock writes both answers into separate pointers.'),
+    dict(code='R146',folder='Inside-R146',title='When does stability force a common signal cone?',
+         summary='Forbidding strict energy crossings on a connected network of transitions can force equal speeds. In a three-dimensional matrix model, six lines can then settle the shape of the cone.'),
+    dict(code='R147',folder='Inside-R147',title='Can a wave carry a message even if it always decays?',
+         summary='A faster signal can survive the trip if the sender changes the packet and both ends grow with distance. Try changing the available space.')]
 
 def measure_listing(items,release,studies,groups,prefix):
     """Scan the dated inputs, never the generated browser copies."""
@@ -220,7 +226,7 @@ def portal(shell):
     obs.check()
     saved.check()
     signal.check()
-    relay_rows,relay_text=measure_listing(data["items"],RELAY,RELAY_STUDIES,[(141,144,'Who compares the records?')],'relay')
+    relay_rows,relay_text=measure_listing(data["items"],RELAY,RELAY_STUDIES,[(145,147,'Must reliable signals travel at the same speed?'),(141,144,'Who compares the records?')],'relay')
     signal_rows,signal_text=measure_listing(data["items"],signal.ROOT,signal.ENTRIES,signal.GROUPS,'signal')
     saved_rows,saved_text=measure_listing(data["items"],saved.ROOT,saved.ENTRIES,saved.GROUPS,'holding')
     observation_rows,observation_text=measure_listing(data["items"],obs.ROOT,obs.ENTRIES,obs.GROUPS,'observation')
@@ -290,9 +296,13 @@ def portal(shell):
 <div id="collection"><div class="opener"><p class="over">Daniel John Murray &nbsp; / &nbsp; Research in progress &nbsp; / &nbsp; 25 December 2026</p>
 <h1>What can a record reveal?</h1>
 <p class="lead22">A clock has to be made of something. So does the memory that counts its turns. Can the same mathematical law describe what is measured, the device that measures it and the information that survives?</p></div>
-<div class="rail22"><a href="#relay">R141–R144 · The readers</a><a href="ida-lab.html#next-cue">IDA · Paired outcomes</a><a href="#signal">R128–R140 · Paying for a signal</a><a href="#holding">R117–R127 · Keeping the first answer</a><a href="#observation">@OBSPAN@ · Which laws can a detector see?</a><a href="#return">R78–R101 · What the record keeps</a><a href="#measure">R41–R77 · The observer inside the experiment</a><a href="#motion">R37–R40 · Shared motion</a><a href="#renewal">R23–R36 · What must a reader give back?</a><a href="#hand">R21–R22 · Can we trust the clock?</a><a href="#contact">R19–R20 · What survives mixing?</a><a href="#memory">R16–R18 · The memory test</a><a href="#R">R01–R13</a><a href="#witness">R14 · One bit</a><a href="#window">R15 · One third</a><a href="#C">52 chapters</a><a href="#S">Companions</a><a href="#find">Search proofs and files</a><a href="papers.html">Earlier editions</a></div>
+<div class="rail22"><a href="#relay">R141–R147 · Readers and signals</a><a href="ida-lab.html#next-cue">IDA · Paired outcomes</a><a href="#signal">R128–R140 · Paying for a signal</a><a href="#holding">R117–R127 · Keeping the first answer</a><a href="#observation">@OBSPAN@ · Which laws can a detector see?</a><a href="#return">R78–R101 · What the record keeps</a><a href="#measure">R41–R77 · The observer inside the experiment</a><a href="#motion">R37–R40 · Shared motion</a><a href="#renewal">R23–R36 · What must a reader give back?</a><a href="#hand">R21–R22 · Can we trust the clock?</a><a href="#contact">R19–R20 · What survives mixing?</a><a href="#memory">R16–R18 · The memory test</a><a href="#R">R01–R13</a><a href="#witness">R14 · One bit</a><a href="#window">R15 · One third</a><a href="#C">52 chapters</a><a href="#S">Companions</a><a href="#find">Search proofs and files</a><a href="papers.html">Earlier editions</a></div>
 <section id="relay" class="dated24">
-<h2>Who compares the records?</h2>
+<h2>What can a return time tell us?</h2>
+<p>R145 gives one clock two different return times. R146 finds conditions that would force waves to agree on a speed. R147 tests the idea that sending a reliable message is enough. In this model a wave that eventually decays can still get there first, if the sender and receiver have enough room.</p>
+<div class="rail22"><a href="records/Inside-R147/index.html">Change the space at both ends</a><a href="@RELAYSRC@R147.md">R147 guide and archive</a><a href="records/Inside-R146/index.html">Test six directions</a><a href="@RELAYSRC@R146.md">R146 guide and archive</a><a href="records/Inside-R145/index.html">Compare two returns</a><a href="@RELAYSRC@R145.md">R145 guide and archive</a></div>
+<p>In the separate IDA studies, a note can change what someone needs to remember. A synthetic replay tests whether the experiment revealed an answer too soon. Effects on people remain open.</p>
+<div class="rail22"><a href="@IDASRC@Coordination/README.md">IDA · What must the note say?</a><a href="@IDASRC@TimingReplay/README.md">IDA · Check the disclosure time</a></div>
 <p>Two instruments can agree on every snapshot, yet one loses the answer when the delay is unknown. R141 asks what remains readable. R142 puts a comparison inside the apparatus and asks what it costs to keep track of arrival order. R143 asks how soon a distant sign can be read locally. R144 changes what travels.</p>
 <div class="rail22"><a href="records/Inside-R144/index.html">Explore R144</a><a href="@RELAYSRC@R144.md">R144 guide and archive</a><a href="records/Inside-R143/index.html">Explore R143</a><a href="@RELAYSRC@R143.md">R143 guide and archive</a><a href="records/Inside-R142/index.html">Explore R142</a><a href="@RELAYSRC@R142.md">R142 guide and archive</a><a href="records/Inside-R141/index.html">Move the delay</a><a href="@RELAYSRC@R141.md">R141 guide and archive</a><a href="@RELAYSRC@Inside-R141/Delay/RelayGap.lean">R141 in Lean</a><a href="ida-lab.html#next-cue">Separate IDA findings</a></div>
 @RELAYROWS@
@@ -466,7 +476,7 @@ def portal(shell):
     const motion=@MOTIONFOLDERS@.includes(p.split('/')[0]);
     const renewal=@FOLDERS@.includes(p.split('/')[0]);
     const folder=p.split('/')[0];
-    const release=['Inside-R141','Inside-R142','Inside-R143','Inside-R144'].includes(folder)?'@RELAYSRC@':@SIGNALFOLDERS@.includes(folder)?(k==='Writing'?'@SIGNALREAD@':'@SIGNALURL@'):@SAVEFOLDERS@.includes(folder)?(k==='Writing'?'@SAVEREAD@':'@SAVEURL@'):@OBSFOLDERS@.includes(folder)?(k==='Writing'?'@OBSREAD@':'@OBSURL@'):@RETURNFOLDERS@.includes(folder)?'@RETURN@':@MEASUREFOLDERS@.includes(folder)?'@MEASURE@':'';
+    const release=@RELAYFOLDERS@.includes(folder)?'@RELAYSRC@':@SIGNALFOLDERS@.includes(folder)?(k==='Writing'?'@SIGNALREAD@':'@SIGNALURL@'):@SAVEFOLDERS@.includes(folder)?(k==='Writing'?'@SAVEREAD@':'@SAVEURL@'):@OBSFOLDERS@.includes(folder)?(k==='Writing'?'@OBSREAD@':'@OBSURL@'):@RETURNFOLDERS@.includes(folder)?'@RETURN@':@MEASUREFOLDERS@.includes(folder)?'@MEASURE@':'';
     if(release){
       a.href=['Interactive','PDF'].includes(k)?'records/'+p:release+p+(hit?'#L'+hit[0]:'');
     }else a.href=motion?(['Interactive','PDF'].includes(k)?'records/'+p:'@MOTION@'+p+(hit?'#L'+hit[0]:'')):renewal?(['Interactive','PDF'].includes(k)?'records/'+p:'@NEW@'+p+(hit?'#L'+hit[0]:'')):next?(['Interactive','PDF'].includes(k)?'records/'+p:'@MEM@'+p+(hit?'#L'+hit[0]:'')):p.startsWith('Window/')?(['Interactive','PDF'].includes(k)?'records/'+p:'@WIN@'+p.slice(7)+(hit?'#L'+hit[0]:'')):p.startsWith('Witness/')?'@WIT@'+p.slice(8)+(hit?'#L'+hit[0]:''):(['Interactive','PDF'].includes(k)?'records/':k==='Writing'?'@READ@':'@SRC@')+p+(hit?'#L'+hit[0]:'');
@@ -477,6 +487,7 @@ def portal(shell):
 })()
 </script>'''
     body=body.replace('@RELAYROWS@',relay_rows).replace('@RELAYSRC@',d.PAGE_OF+RELAY)
+    body=body.replace('@RELAYFOLDERS@',json.dumps([r['folder'] for r in RELAY_STUDIES])).replace('@IDASRC@',d.PAGE_OF+'apps/ida-lab/')
     signal_files=[r['folder'] for r in signal.ENTRIES]+[r['code']+'.md' for r in signal.ENTRIES]
     body=body.replace('@SIGNAL@',signal.portal()).replace('@SIGNALROWS@',signal_rows)
     body=body.replace('@SIGNALFOLDERS@',json.dumps(signal_files)).replace('@SIGNALURL@',signal.URL).replace('@SIGNALREAD@',signal.READ_URL)
@@ -486,7 +497,7 @@ def portal(shell):
     sources=[r['folder'] for r in obs.ENTRIES+[obs.NEXT]]+[r['code']+'.md' for r in obs.ENTRIES]
     body=body.replace('@OBSERVATION@',obs.portal()).replace('@OBSERVATIONROWS@',observation_rows)
     body=body.replace('@OBSFOLDERS@',json.dumps(sources)).replace('@OBSURL@',obs.URL).replace('@OBSREAD@',obs.READ_URL)
-    body=body.replace('@OBSPAN@',obs.SPAN).replace('@LATEST@',f'R{signal.CURRENT}')
+    body=body.replace('@OBSPAN@',obs.SPAN).replace('@LATEST@',RELAY_STUDIES[-1]['code'])
     body=body.replace('@RETURNROWS@',return_rows).replace('@RETURN@',d.PAGE_OF+RETURN).replace('@RETURNPROOF@',d.PAGE_OF+'proofs/return.md').replace('@RETURNFOLDERS@',json.dumps([r['folder'] for r in RETURNS]))
     body=body.replace('@MEASUREROWS@',measure_rows).replace('@MEASURE@',d.PAGE_OF+MEASURE).replace('@MEASUREPROOF@',d.PAGE_OF+'proofs/measure.md').replace('@MEASUREFOLDERS@',json.dumps([r['folder'] for r in MEASURES]))
     body=body.replace('@MOTIONROWS@',new_studies(MOTIONS,MOTION)).replace('@MOTION@',d.PAGE_OF+MOTION).replace('@MOTIONPROOF@',d.PAGE_OF+'proofs/motion.md').replace('@MOTIONFOLDERS@',json.dumps([r['folder'] for r in MOTIONS]))

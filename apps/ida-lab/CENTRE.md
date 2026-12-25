@@ -12,6 +12,10 @@ A thought can be intense because it is important. A concentrated person and some
 
 **Proposed meaning.** A person can choose to remain with a thought, set it down or turn to a different activity, at a cost they find manageable. Rest can itself be the chosen activity. Measure the person's experience and what they were able to do separately. Keep disagreement visible. A physiological return to a reference has a different meaning.
 
+**[Does knowing which digit will come back make the break easier?](Coordination/README.md)** A two-digit puzzle separates how much information must be kept from the work of using it. A person might prefer copying one digit to calculating a sum even when each strategy needs the same storage. That preference and any relief need direct testing.
+
+**[How could the comparison go wrong?](TimingReplay/README.md)** The [timing proposal](Timing/README.md) asks about ease before the later message appears. Run the offline rehearsal to see how an early disclosure could escape a check of the answers alone. All visits are invented. The program cannot verify what a person saw.
+
 **[What can I set down?](https://thantiklermcirony.github.io/bounded-observer/ida-code.html)** A two-digit note can leave 64, eight or one possible answer. [How to test a useful note against an equally long irrelevant one](ReturnCode/README.md).
 
 **[Do you already have a way back?](https://thantiklermcirony.github.io/bounded-observer/ida-card.html)** A person with a plan may want to leave it alone. Try the temporary bookmark or choose quiet. [Two human studies](NextStep/Study/README.md) suggest why relief needs its own test. [A prediction about late reminders](NextStep/README.md) comes with a calculator for aggregate results.

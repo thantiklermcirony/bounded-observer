@@ -1,5 +1,13 @@
 # What follows from the law?
 
+**25 December 2026 · [R141–R147](../proofs/relay141.md).** Return time depends on what propagates, the initial state and what can be read. The last three studies test a proposed step toward a common signal law.
+
+| Question | Inputs and limits |
+|---|---|
+| [One clock, two returns](../papers/relay-2026-12-25/R145.md) | A specified spin medium, passive propagation and calibrated write times. An early-readout bound needs agreement while idle and a budget for the available initial organization. |
+| [One cone](../papers/relay-2026-12-25/R146.md) | Additive energies, a network of allowed channels and absence of strict crossings constrain slopes. The extension to all directions also needs a complete first-order matrix wave law and spectral hypotheses. |
+| [A fading carrier](../papers/relay-2026-12-25/R147.md) | One excitation with one-sided momentum, an explicit coupling to two waves and a spatial test of the original mode. Receivers do not recover the radiation. These assumptions determine the width cost. |
+
 **25 December 2026 · [R128–R140](signal/README.md).** What does a working instrument have to assume?
 
 | Question | Inputs and limits |

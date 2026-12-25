@@ -36,6 +36,17 @@ BUILT_BY["evidence.html"]="build_evidence.py"
 # Read current limits before the original release. Keep model context concise.
 WHOLE = [
     ("Current orientation", "README.md"),
+    ("R147 · Can a wave carry a message even if it always decays?", "papers/relay-2026-12-25/Inside-R147/README.md"),
+    ("R147 · How much room does the signal need?", "papers/relay-2026-12-25/Inside-R147/Aperture.md"),
+    ("R147 · Which waves must share the lowest energy?", "papers/relay-2026-12-25/Inside-R147/Edge.md"),
+    ("R146 · When does stability force a common signal cone?", "papers/relay-2026-12-25/Inside-R146/README.md"),
+    ("R145 · One clock and two returns", "papers/relay-2026-12-25/Inside-R145/README.md"),
+    ("R145 · The cost of an early answer", "papers/relay-2026-12-25/Inside-R145/Budget/README.md"),
+    ("R145 · A failed propagation estimate", "papers/relay-2026-12-25/Inside-R145/Failure/Counterexample.md"),
+    ("R145 · Two speeds on one chain", "papers/relay-2026-12-25/Inside-R145/Medium/README.md"),
+    ("R145 · A clock inside the laboratory", "papers/relay-2026-12-25/Inside-R145/Clock/README.md"),
+    ("IDA · When must the note say which digit will return?", "apps/ida-lab/Coordination/README.md"),
+    ("IDA · A synthetic replay of disclosure timing", "apps/ida-lab/TimingReplay/README.md"),
     ("R144 · Which echo came back?", "papers/relay-2026-12-25/Inside-R144/README.md"),
     ("R144 · Spin transfer bound", "papers/relay-2026-12-25/Inside-R144/Echo/README.md"),
     ("IDA · Return codes", "apps/ida-lab/ReturnCode/README.md"),

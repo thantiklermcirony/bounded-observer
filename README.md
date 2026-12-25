@@ -2,7 +2,7 @@
 
 # The Bounded Observer
 
-**Daniel John Murray · Ongoing research through R144 · 25 December 2026**
+**Daniel John Murray · Ongoing research through R147 · 25 December 2026**
 
 Before writing down what the world is made of, ask what someone inside it can do. Send a signal. Receive a return. Keep a mark. Compare it with another. **What mathematical structure must those comparisons have?**
 
@@ -10,10 +10,24 @@ Before writing down what the world is made of, ask what someone inside it can do
 
 [**Read the exact law**](papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L107) · [Where the size comes from](papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L215) · [Lean proof in both directions](papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L257) · [Prior work](papers/one-law-2026-12-17/REVIEWER_GUIDE.md)
 
-[**Explore the research through 25 December**](https://thantiklermcirony.github.io/bounded-observer/records.html) · [R01–R13](papers/records-2026-12-22/ORDER.md) · [R14](papers/witness-2026-12-22/README.md) · [R15](papers/window-2026-12-22/README.md) · [R16–R22](papers/memory-2026-12-23/README.md) · [R23–R36](papers/renewal-2026-12-23/README.md) · [R37–R40](papers/motion-2026-12-23/README.md) · [R41–R77](papers/measure-2026-12-24/README.md) · [R78–R101](papers/return-2026-12-24/README.md) · [R102–R116](docs/observation/README.md) · [R117–R127](docs/holding/README.md) · [R128–R140](docs/signal/README.md) · [R141](papers/relay-2026-12-25/R141.md) · [R142](papers/relay-2026-12-25/R142.md) · [R143](papers/relay-2026-12-25/R143.md) · [R144](papers/relay-2026-12-25/R144.md) · [Search the proofs](https://thantiklermcirony.github.io/bounded-observer/records.html#find) · [Reproduce R117–R127](papers/records-2026-12-25/CHECKS.md)
+[**Explore the research through 25 December**](https://thantiklermcirony.github.io/bounded-observer/records.html) · [R01–R13](papers/records-2026-12-22/ORDER.md) · [R14](papers/witness-2026-12-22/README.md) · [R15](papers/window-2026-12-22/README.md) · [R16–R22](papers/memory-2026-12-23/README.md) · [R23–R36](papers/renewal-2026-12-23/README.md) · [R37–R40](papers/motion-2026-12-23/README.md) · [R41–R77](papers/measure-2026-12-24/README.md) · [R78–R101](papers/return-2026-12-24/README.md) · [R102–R116](docs/observation/README.md) · [R117–R127](docs/holding/README.md) · [R128–R140](docs/signal/README.md) · [R141](papers/relay-2026-12-25/R141.md) · [R142](papers/relay-2026-12-25/R142.md) · [R143](papers/relay-2026-12-25/R143.md) · [R144](papers/relay-2026-12-25/R144.md) · [R145](papers/relay-2026-12-25/R145.md) · [R146](papers/relay-2026-12-25/R146.md) · [R147](papers/relay-2026-12-25/R147.md) · [Search the proofs](https://thantiklermcirony.github.io/bounded-observer/records.html#find) · [Reproduce R117–R127](papers/records-2026-12-25/CHECKS.md)
 
 <!-- observation:begin -->
-## What does a return time measure?
+## What does a successful signal prove?
+
+**[R147 · Try sending a fading wave](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R147/index.html)**. Every fixed wavelength in this model eventually loses the original signal. Yet a message can reach a distant receiver almost perfectly, at twice the speed of the stable waves. How? Retune the packet for each journey and give both ends more space. The [calculation](papers/relay-2026-12-25/Inside-R147/Aperture.md) gives the cost. For the example coupling, both widths must grow faster than the cube root of the journey time to make the error vanish.
+
+| Study | What it establishes under its assumptions |
+|---|---|
+| [R145 · One clock, two returns](papers/relay-2026-12-25/R145.md) | A single connected quantum model supports two different arrival times. A programmed internal clock can record both. [Try the clock](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R145/index.html) |
+| [R146 · A common signal cone](papers/relay-2026-12-25/R146.md) | If the specified transitions are available but have no strict energy crossings, slopes must agree on a connected directed network with paths both ways. The wave law needs further assumptions. [Try six lines](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R146/index.html) |
+| [R147 · Where the inference fails](papers/relay-2026-12-25/R147.md) | Reliable delivery alone does not forbid such a crossing. A cheaper carrier can travel more slowly. [Which waves must agree?](papers/relay-2026-12-25/Inside-R147/Edge.md) |
+
+[Lean statements and reports](proofs/relay141.md) · [What remains a written derivation](papers/relay-2026-12-25/Inside-R147/Checks.md). These are models. A common vacuum speed has yet to be derived from the observer assumptions.
+
+**[IDA · Can knowing the way back change the break?](apps/ida-lab/TimingReplay/README.md)** A rehearsal catches a reminder shown too early, even with exactly the same recorded answers. A [second test](apps/ida-lab/Coordination/README.md) separates what a note stores from the effort of using it. The timing records are synthetic. Whether a person feels freer to pause remains open.
+
+### What does a return time measure?
 
 **[R144 · Try the spin echo](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R144/index.html)**. A switch connects one extra spin at the far end of a chain. The returning pattern reverses sign. With a local preparation on a maximally mixed background under a stated resource limit, the best leading time for a useful answer is d/(2J). The single-carrier model in R143 needs d/J. Here d counts layers and J limits the interaction across each layer, with ℏ = 1. Specifying the allowed physical carriers matters.
 
@@ -484,7 +498,7 @@ The [18 December experiments](experiments/2026-12-18-records/README.md) ask whet
 
 **Gravity.** A conditional first-order equation near a rest state depends on an additional agreement between two measurements. The critical open task is to predict the body’s response and the boundary response independently in the same system. [What remains open](papers/from-inside-2026-12-17/WHAT_IS_LEFT.md)
 
-The [proof index](proofs/README.md) covers **11,547 public theorems and lemmas across 1,094 Lean files** and lists 19 private helpers separately. The [new studies](proofs/signal.md) link each Lean source to its saved report. Several statements can support a single result. The [R78–R101 verification guide](papers/return-2026-12-24/CHECKS.md) separates the local checks from the main Lean workflows.
+The [proof index](proofs/README.md) covers **11,581 public theorems and lemmas across 1,098 Lean files** and lists 19 private helpers separately. The [new studies](proofs/signal.md) link each Lean source to its saved report. Several statements can support a single result. The [R78–R101 verification guide](papers/return-2026-12-24/CHECKS.md) separates the local checks from the main Lean workflows.
 
 This is a research programme awaiting independent review. A theorem checks an implication. Nature still has to meet its assumptions. The [register](registry/claims.json) separates **P** proved under stated conditions, **D** derivation awaiting review, **H** testable hypothesis and **F** failed extension. It covers selected claims. Failures retain their names.
 

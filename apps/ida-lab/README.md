@@ -6,6 +6,10 @@
 
 A busy mind and a focused one might give a device the same reading. Would the person welcome a prompt? Could they leave an unfinished thought and return to a chosen activity? Ask first. A sensor earns a role only if it helps answer a question that remains unresolved.
 
+**[Which digit will the note give back?](Coordination/README.md)** You can keep one digit. If all you can do is copy, knowing which digit will return matters. If you can keep a sum, you can recover both digits either way. [Five Lean statements](Coordination/SideRecord.lean) check parts of the coding argument. How the two strategies feel remains open. [Download the puzzle and proofs](IDA-Coordination.zip) · [SHA-256](IDA-Coordination.zip.sha256)
+
+**[Did the answer arrive too soon?](TimingReplay/README.md)** In a synthetic rehearsal, the timing of one message spoils the comparison even though every recorded answer stays the same. The audit catches it in the [event log](TimingReplay/events.csv) when the log faithfully records the disclosure. Run **python -B TimingReplay/replay.py** from this directory. [Download the rehearsal and calculator](IDA-Timing-Replay.zip) · [SHA-256](IDA-Timing-Replay.zip.sha256)
+
 **[What can I set down?](https://thantiklermcirony.github.io/bounded-observer/ida-code.html)** Try keeping the amount of saved information fixed while changing which part you need. The [proof and protocol](ReturnCode/README.md) separate the memory requirement from the feeling of relief. [Download](IDA-Return-Code.zip) · [Digest](IDA-Return-Code.zip.sha256)
 
 **[What would count as helping a busy mind?](WhatChanges.md)** Four studies separate mood, brain signals, workload and later independence. A decision calculation shows when even a perfectly accurate sensor adds no value to a choice between quiet and a bookmark.

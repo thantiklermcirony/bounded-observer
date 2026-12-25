@@ -1,5 +1,11 @@
 # What changed through 25 December 2026
 
+## Must all the signals a clock can use travel at the same speed?
+
+In the [first four relay studies](../proofs/relay141.md), an internal reader, its clock and the physical carriers change what can be recorded and when. [R145](../papers/relay-2026-12-25/R145.md) lets one clock write two returns. [R146](../papers/relay-2026-12-25/R146.md) gives sufficient conditions for a common cone. [R147](../papers/relay-2026-12-25/R147.md) finds a limit to that route. A mode can radiate and still deliver an arbitrarily reliable message if the sender is allowed to retune it and both ends grow appropriately. The cost is model-dependent.
+
+The [IDA timing rehearsal](../apps/ida-lab/TimingReplay/README.md) checks whether a proposed study hides a return cue until the break has been rated. A [coding example](../apps/ida-lab/Coordination/README.md) separates storage from the work of using a note. Both leave the human question open.
+
 ## When can two counters read a sign?
 
 [R128–R140](signal/README.md) move from identifying a chain with a calibrated load to relative motion, a clock built from waves and the energy budget of a measurement. The final example has an instant of perfect joint readout. The energy can flow back into the source and erase the answer. The calibrated paths and quantum dynamics are explicit assumptions.

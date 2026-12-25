@@ -42,11 +42,18 @@ def validate():
         run('papers/from-inside-2026-12-17/make_manifest.py','--check')
         run('observatory/echo/check.py')
     run('papers/relay-2026-12-25/Inside-R141/verify.py','--portable')
+    for number in (145,146,147):
+        run(f'papers/relay-2026-12-25/Inside-R{number}/verify.py','--portable')
     run('papers/relay-2026-12-25/Inside-R144/verify.py','--portable')
     run('papers/relay-2026-12-25/Inside-R143/verify.py','--portable')
     run('papers/relay-2026-12-25/Inside-R142/verify.py','--portable')
     edition=R/'papers/relay-2026-12-25'
     for src,listing in [(edition,edition/'Bounded-Observer-R141.zip.sha256'),
+                        (edition,edition/'Bounded-Observer-R145.zip.sha256'),
+                        (edition,edition/'Bounded-Observer-R146.zip.sha256'),
+                        (edition,edition/'Bounded-Observer-R147.zip.sha256'),
+                        (R/'apps/ida-lab',R/'apps/ida-lab/IDA-Coordination.zip.sha256'),
+                        (R/'apps/ida-lab',R/'apps/ida-lab/IDA-Timing-Replay.zip.sha256'),
                         (edition,edition/'Bounded-Observer-R144.zip.sha256'),
                         (R/'apps/ida-lab',R/'apps/ida-lab/IDA-Return-Code.zip.sha256'),
                         (edition,edition/'Bounded-Observer-R143.zip.sha256'),
@@ -58,6 +65,10 @@ def validate():
     data=R/'apps/ida-lab/ReturnEvidence'
     result=subprocess.check_output([sys.executable,'-B',str(data/'field.py')],encoding='utf8')
     assert result.strip()==(data/'field.txt').read_text(encoding='utf8').strip()
+    for group,script in [('Coordination','check.py'),('TimingReplay','replay.py')]:
+        new=R/'apps/ida-lab'/group
+        result=subprocess.check_output([sys.executable,'-B',str(new/script)],encoding='utf8')
+        assert result.strip()==(new/'check.txt').read_text(encoding='utf8').strip()
     rc=R/'apps/ida-lab/ReturnCode'
     assert subprocess.check_output([sys.executable,'-B',str(rc/'check.py')],encoding='utf8').strip()==(rc/'check.txt').read_text(encoding='utf8').strip()
     for tag in ('<main>','<script>'):
