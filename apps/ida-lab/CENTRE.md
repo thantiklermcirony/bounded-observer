@@ -12,6 +12,12 @@ A thought can be intense because it is important. A concentrated person and some
 
 **Proposed meaning.** A person can choose to remain with a thought, set it down or turn to a different activity, at a cost they find manageable. Rest can itself be the chosen activity. Measure the person's experience and what they were able to do separately. Keep disagreement visible. A physiological return to a reference has a different meaning.
 
+## When should the bookmark stay closed?
+
+**[H] The first reading to try.** If the person welcomes either a quiet break or an offer to check the bookmark, a change to their task might make an offer more useful. With permission, a single flag can record whether the next step changed, without copying the note itself. The [proposed test](Invitation/README.md) keeps the return aid available either way. Ask about the pause before restarting. Faster resumption alone would support a different use for the tool.
+
+**[P] What a rule chosen in advance can guarantee.** In an [invented example](Invitation/Choice.md), an extra reading separates three groups. Offering helps in one and gets in the way in another. In the third group, unanswered questions leave both effects possible. Either fixed yes-or-no choice in that group can cost five percentage points overall compared with the better simple rule. A half chance of offering there guarantees an expected gain of 2.5 points before costs under the model. [Vary the missing answers and burden](https://thantiklermcirony.github.io/bounded-observer/ida-invitation.html). This example gives no personal recommendation. A refusal always stands.
+
 ## Would knowing the next step is safe help you let go?
 
 **[Try A pause by the water](https://thantiklermcirony.github.io/bounded-observer/ida-pause.html)**. Leave a small parcel puzzle. On all four routes the same instruction card is waiting at return. Compare A and C to change when the card is confirmed. Compare A and B to add or remove a question during the pause. You can also stay with the task or change your plan. The walkthrough reveals all four routes up front and saves no answers.

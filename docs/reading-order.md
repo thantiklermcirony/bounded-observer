@@ -2,6 +2,10 @@
 
 **25 December 2026 · [From two marks to a common geometry](../papers/relay-2026-12-25/README.md)**
 
+[Compare two short waves](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R159/index.html). Increase the error allowance from 0.006 to 0.007 and watch a proposed rejection become inconclusive. See [the six synthetic readings](../papers/relay-2026-12-25/Inside-R159/Trial.md), [the test using opposite directions](../papers/relay-2026-12-25/Inside-R159/Width.md) and [what a published graph can settle](../papers/relay-2026-12-25/Inside-R159/Evidence.md).
+
+[Try the third change of momentum](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R158/index.html). Two assignments of mass agree on every earlier reading. See [why at most one can survive](../papers/relay-2026-12-25/Inside-R158/README.md) under the proposed law, then ask [how the two bodies acquire their momentum labels](../papers/relay-2026-12-25/Inside-R158/Pair.md).
+
 [Move the detector](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R157/index.html). Two models have the same long-run average. A ratio of two energy gaps moves in opposite directions. [Why this can happen](../papers/relay-2026-12-25/Inside-R157/Motion.md) leads back to [one fixed network](../papers/relay-2026-12-25/R157.md) and [what the third preparation step reveals](../papers/relay-2026-12-25/R156.md).
 
 For the earlier spectral test, follow the comparisons below.
@@ -9,6 +13,8 @@ For the earlier spectral test, follow the comparisons below.
 Start with [the nineteenth reading](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R155/index.html). [R155](../papers/relay-2026-12-25/Inside-R155/README.md) asks whether a particle can give up some momentum and create a pair. The proposed condition has a finite check under a complete affine matrix model. Work back through [two beams](../papers/relay-2026-12-25/R154.md), [what a source can prepare](../papers/relay-2026-12-25/R153.md) and [what a finite record can miss](../papers/relay-2026-12-25/R152.md). The earlier [signal collection](signal/README.md) connects clocks, waves and the distinction between a reading and its source.
 
 **A separate human question.** [IDA](../apps/ida-lab/README.md) asks what helps someone pause and return by choice. [Asking](../apps/ida-lab/Asking/README.md) explains why measuring the pause could change the return. [Wear](../apps/ida-lab/Wear/README.md) asks how often equipment could improve a decision. Both are proposed tests.
+
+[Try a decision with missing answers](https://thantiklermcirony.github.io/bounded-observer/ida-invitation.html). Vary the cost of a reading and see when it uses up the possible gain. The [invitation study](../apps/ida-lab/Invitation/README.md) begins with someone who welcomes either quiet or an offer of help.
 
 [Walk through four versions of a pause](https://thantiklermcirony.github.io/bounded-observer/ida-pause.html), then see [what we can infer about an uninterrupted experience](../apps/ida-lab/Pause/README.md). The walkthrough collects no answers.
 

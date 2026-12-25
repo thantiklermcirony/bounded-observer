@@ -1,0 +1,94 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>A short wave · R159</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ed;color:#162e34;font:17px/1.58 system-ui,sans-serif}header,main,footer{width:min(1100px,90%);margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding:1.5rem 0;border-bottom:1px solid #aab7b5}a{color:#116359;text-underline-offset:.2em}
+header b,.eyebrow{font:700 .76rem/1.5 system-ui;letter-spacing:.15em;text-transform:uppercase}nav a{margin-right:1em}nav{font-size:.92rem}
+h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.03;letter-spacing:-.045em;margin:.35em 0}
+h1{font-size:clamp(2.9rem,6.25vw,5.6rem)}h2{font-size:clamp(2.1rem,4vw,3.25rem)}.eyebrow{color:#a04b31}section{padding:clamp(2rem,5vw,4.8rem) 0;border-bottom:1px solid #aab7b5}
+.pair{display:grid;grid-template-columns:1fr 1.18fr;gap:clamp(1.5rem,5vw,5rem);align-items:center}.pair>*{min-width:0}p{max-width:65ch}small,.explain{font-size:.9rem}
+.lab{background:#102f36;color:#f3f2e9;padding:clamp(1rem,3.1vw,2rem);border-radius:18px;box-shadow:0 15px 30px #0a272414}
+label{font-weight:650;font-size:.93rem;display:block;margin-top:.7rem}select,input{display:block;width:100%;margin:.4rem 0 1rem;accent-color:#72dcc5}
+select{border:1px solid #8ba3a7;background:#1b4048;color:#fff;padding:.6rem;font:inherit;border-radius:6px}
+button{font:inherit;font-size:.9rem;padding:.57em .83em;border:1px solid #9bb9bb;border-radius:.4em;background:#14363e;color:white;cursor:pointer}button:hover,button[aria-pressed=true]{background:#b3eadd;color:#133a40}button:focus-visible,input:focus-visible{outline:3px solid #ffb687;outline-offset:3px}
+.rail{display:flex;gap:.42em;flex-wrap:wrap;margin:.8em 0}input{cursor:pointer}h1{font-size:clamp(2.7rem,5.6vw,4.9rem)}
+.lab .eyebrow,.lab output{color:#a7ebd8}output{font:550 1.1rem ui-monospace,monospace;float:right}small{display:block;padding-top:.9rem}footer{padding:2rem 0 3rem}
+.bars{display:flex;height:14px;border-radius:2px;overflow:hidden;margin:.48rem 0}.bars span{width:0}.bars span:nth-child(1){background:#88e2c9}.bars span:nth-child(2){background:#ffad7a}.bars span:nth-child(3){background:#738991}
+.item{margin-top:1.2em}.numbers{display:flex;gap:.6rem;flex-wrap:wrap;color:#ecf7f6;font:500 .91rem ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.numbers span:first-child{color:#a7ebd8}.numbers span:nth-child(2){color:#ffb78d}
+.lab small{color:#d4e5e6}.paper{border:1px solid #9db0ac;background:#fcfbf6;padding:clamp(.9rem,2.6vw,2rem);border-radius:16px}
+.paper input{accent-color:#116359}.paper output{color:#116359}
+table{border-collapse:collapse;width:100%;font-size:.95rem;text-align:right;font-variant-numeric:tabular-nums}td,th{padding:.87em 0;border-bottom:1px solid #ccd3ce}td:first-child,th:first-child{text-align:left}
+td:last-child{color:#126157;font-weight:700}.lead{font-size:1.14rem}.tag{font-weight:600;color:#a04b31}
+@media(max-width:840px){.pair{grid-template-columns:1fr}header{gap:.46rem}.lead{font-size:1.05rem}}
+@media(max-width:470px){.lab{padding:.91rem}.numbers{font-size:.79rem;gap:.6rem}button{font-size:.8rem;padding:.57em .59em}table{font-size:.83rem}nav{font-size:.84rem}}
+
+h1{max-width:17ch}.big{font:400 clamp(2rem,4vw,3rem)/1.1 Georgia,serif;letter-spacing:-.02em}
+svg{display:block;width:100%}.rule{border-top:1px solid #496265;margin:1rem 0;padding-top:1rem}
+.cap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.25rem;font-size:.92rem}
+#verdict{margin:1.2em 0 0;font-weight:650;color:#ffbf90}
+.positive{color:#a7ebd8}.negative{color:#ffb78d}section{padding:clamp(2rem,4vw,3.2rem) 0}
+@media(max-width:470px){output{font-size:1rem}.lab label{font-size:.82rem}}
+</style></head><body><header><b>Bounded Observer &nbsp; / &nbsp; R159</b><nav><a href="README.md">Paper</a><a href="Trial.md">Trial</a><a href="Width.md">Gap test</a><a href="Checks.md">Checks</a></nav></header>
+<main><section class="pair"><div><div class="eyebrow">01 &nbsp; / &nbsp; Measuring motion</div>
+<h1>A short wave can answer a long question</h1>
+<p class="lead">What would a wave spanning the whole ring tell us? Prepare two short waves. Flip the sign on alternate blocks of the second. Combine the readings.</p>
+<p>For measurements reaching at most nine sites to either side, the two patterns recover the answer exactly. Longer patches reduce the noise cost.</p>
+<div class="tag">Model calculation · no physical measurements</div></div>
+<div class="lab"><label for="blocks">Blocks of nine sites <output for="blocks" id="m">2</output></label>
+<input type="range" id="blocks" min="2" max="10" step="1" value="2">
+<div class="cap positive"><span>First envelope</span><span id="plus"></span></div><svg id="wave1" viewBox="0 0 460 104" role="img" aria-label="Same sign in each block"></svg>
+<div class="cap negative"><span>Alternating envelope</span><span id="minus"></span></div><svg id="wave2" viewBox="0 0 460 104" role="img" aria-label="Sign changes on alternate blocks"></svg>
+<div class="rule"><div class="eyebrow">Worst-case error multiplier</div><span class="big" id="mult"></span><small id="space"></small></div>
+<small>The target phase is removed to show the envelope. Its vertical scale is relative to the largest block. Lengthening the patch can require a larger ring.</small>
+</div></section>
+<section class="pair"><div class="paper">
+<div class="eyebrow">02 &nbsp; / &nbsp; Full contact calculation</div>
+<h2>Six readings</h2><p>On a 30-site ring, the patch occupies 18 sites. Each of two specimens moves in the presence of a second body. Read the probability that an internal pair returns to its starting state.</p>
+<label for="spec">Specimen</label><select id="spec"><option value="1">First · mass label 1</option><option value="2">Second · mass label 2</option></select>
+<div class="rail"><button id="n0">Rest</button><button id="n1">One step</button><button id="n2">Two steps</button></div>
+<table><thead><tr><th>Packet</th><th>Weight</th><th>Reading</th></tr></thead>
+<tbody><tr><td>First</td><td>+1.5</td><td id="a"></td></tr><tr><td>Alternating</td><td>−0.5</td><td id="b"></td></tr><tr><td>Combined</td><td></td><td id="out"></td></tr></tbody></table><small>Fixed two-block trial. Each entry is rounded separately. The model bounds the error from using local packets and contact by 0.000005409.</small></div>
+<div><div class="eyebrow">03 &nbsp; / &nbsp; Can the law fail?</div><h2>Give the clock some slack</h2>
+<p>A shared quadratic law for the squared splittings requires a contrast of zero. Clock rates may change by setting if both specimens share the rate and the phase branch is known.</p>
+<div class="lab"><label for="err">Tolerance per reading <output id="error" for="err"></output></label>
+<input type="range" min="0.0001" max=".01" value=".006" step=".0001" id="err">
+<div class="eyebrow">Largest contrast allowed</div><div id="upper" class="big"></div>
+<div id="verdict" role="status"></div><small>All six combined readings enter the test. The buttons only select which pair of packets to inspect.</small></div>
+<p class="explain">This display uses rounded inputs and floating point. See the <a href="trial.txt">rational bounds</a> at three tolerances.</p></div></section>
+<section><div class="eyebrow">04 &nbsp; / &nbsp; What can be lost</div>
+<h2>When a higher setting hides the defect</h2>
+<p>A positive energy surplus exposes a problem with the proposed comparison. At the higher setting the particle alone passes. Its hole counterpart catches what it missed. These are two invented spectra at the same refinement index of 100.</p>
+<table><thead><tr><th>Source</th><th>Lower<br>particle</th><th>Higher<br>particle</th><th>Higher<br>hole</th></tr></thead>
+<tbody><tr><td>Spacing</td><td>+0.7547</td><td>−0.3333</td><td>+2.3333</td></tr><tr><td>Heavy levels</td><td>+0.7547</td><td>−0.3333</td><td>+2.3333</td></tr></tbody></table>
+<p>Both readings can fail farther out. Measuring the width within each group of levels extends the test again. <a href="Width.md">Read the proof and the counterexample</a>.</p></section>
+</main><footer><a href="Local.md">The cost of moving a wave</a> · <a href="Evidence.md">A published scan</a> · <a href="Witness.md">A finite exclusion</a> · <a href="Dual.md">Two tags</a></footer>
+<script>
+const el=id=>document.getElementById(id);
+function draw(){
+ const m=+el('blocks').value, t=Math.PI/(m+1), C=1/Math.cos(t);
+ el('m').textContent=m;el('mult').textContent=C.toFixed(5)+' ×';
+ el('plus').textContent='Weight +'+((1+C)/2).toFixed(5); el('minus').textContent='Weight −'+((C-1)/2).toFixed(5);
+ el('space').textContent=(m*9)+' occupied sites · '+((m+1)*9)+' minimum ring sites for these lags';
+ for(let j=0;j<2;j++){
+ let svg='<path d="M0 52H460" stroke="#71888b"/>';
+ for(let i=0;i<m;i++){
+ let w=460/m,h=42*Math.sin((i+1)*t)/Math.sin(Math.ceil(m/2)*t),y=(j&&i%2)?52:52-h;
+ svg+='<rect x="'+(i*w+1)+'" y="'+y+'" width="'+(w-2)+'" height="'+h+'" rx="2" fill="'+(j?'#ffad7a':'#88e2c9')+'"/>';
+ }
+ el('wave'+(j+1)).innerHTML=svg;
+ }}
+const runs=[[[.75055412,.71136006,.77015115],[.57184790,.55960000,.57797185],[.30144605,.32048499,.29192658]],[[.28199761,.26213968,.29192658],[.18901741,.18432510,.19136356],[.06495877,.07444505,.06021563]]];
+let n=0;
+function show(){let row=runs[+el('spec').value-1][n];['a','b','out'].forEach((k,i)=>el(k).textContent=row[i].toFixed(8));for(let i=0;i<3;i++)el('n'+i).setAttribute('aria-pressed',i===n)}
+function test(){
+ let e=+el('err').value;el('error').textContent='±'+e.toFixed(4);
+ const angle=x=>Math.acos(2*x-1)**2;
+ function q(n,s){let a=angle(runs[0][n][2]-s),b=angle(runs[1][n][2]+s);return a/(b-a)}
+ let u=q(2,e)-4*q(1,-e)+3*q(0,e);
+ el('upper').textContent=u.toFixed(6);
+ el('verdict').textContent=u<0?'Zero excluded under these assumptions.':'This upper bound leaves zero open.';
+}
+for(let i=0;i<3;i++)el('n'+i).onclick=()=>{n=i;show()};
+el('blocks').oninput=draw;el('spec').onchange=show;el('err').oninput=test;draw();show();test();
+</script></body></html>

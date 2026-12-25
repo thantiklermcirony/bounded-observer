@@ -1,5 +1,14 @@
 # What follows from the law?
 
+**[R158–R159 · What two gaps can tell us](../papers/relay-2026-12-25/R159.md)**
+
+| Result | Assumptions and limits |
+|---|---|
+| [At most one mass assignment in rest-gap units](../papers/relay-2026-12-25/Inside-R158/README.md) | A common square-root law, three identified levels at the same momentum, rest and three distinct known positive multiples of one momentum. Each run can have its own clock rate. The [two-body example](../papers/relay-2026-12-25/Inside-R158/Pair.md) leaves ambiguity about continuum momentum. |
+| [Two short waves](../papers/relay-2026-12-25/Inside-R159/README.md) | Exact phase preparation, translation invariance, a bound on Fourier degree and a patch that fits on the ring. The [finite-time test](../papers/relay-2026-12-25/Inside-R159/Trial.md) allows a bounded error for hopping and a sufficiently distant contact interaction. |
+| [One quadratic form from gaps](../papers/relay-2026-12-25/Inside-R159/Width.md) | Finite-range hopping with bounded transport, a separated group of resolved levels, nonscalar limiting slopes, strongly connected comparisons and controlled scales. The test requires bounds on sums around cycles or narrowing spreads within both groups of levels. Opposite directions remove energy offsets. Gap units must remain comparable. A common drift cannot be inferred. |
+| [IDA invitation](../apps/ida-lab/Invitation/Choice.md) | People welcome either option before assignment. Category frequencies and the meaning of a successful pause are fixed. Bounds allow unobserved answers to differ between conditions. Sampling uncertainty and the burden of a device need separate checks. |
+
 **[R156–R157 · The instrument](../papers/relay-2026-12-25/R157.md)**
 
 | Result | What is still supplied |

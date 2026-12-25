@@ -29,7 +29,26 @@ def signal_panel(profile):
     read=base+signal.READ
     site=d.BASE
     figure=(d.RAW if profile else '')+'site/media/r140-record.svg'
-    text=f"""## Can a moving instrument test its own law of motion?
+    text=f"""## Can two short waves tell us what a whole ring would read?
+
+**[R159 · Try the two waves]({site}records/Inside-R159/index.html)**. Give the second half of one wave a minus sign. Multiply the first reading by 1.5 and subtract half the second. For measurements whose Fourier range fits one block, the result is exactly the reading of a wave spanning the ring. **The worst-case error doubles.** On two blocks, no unbiased linear combination of these local measurements can do better.
+
+[The paper]({base}papers/relay-2026-12-25/Inside-R159/README.md) shows how a nearby moving body changes the error budget. In a [30-site simulation]({base}papers/relay-2026-12-25/Inside-R159/Trial.md) six readings rule out a proposed energy law even with ±0.006 uncertainty per combined probability, under the stated clock and phase assumptions. A [published lattice simulation]({base}papers/relay-2026-12-25/Inside-R159/Evidence.md) leaves the direction of a related gap ratio unresolved.
+
+**What if every instrument loses its energy zero?** Compare gaps in opposite directions. In a [specified limit of lattice models]({base}papers/relay-2026-12-25/Inside-R159/Width.md), comparisons across systems and narrowing within groups of levels force a shared geometry of motion. The instruments still cannot establish a common drift. [Where the test can fail]({base}papers/relay-2026-12-25/Inside-R159/Dual.md) · [20 Lean steps and their scope]({base}papers/relay-2026-12-25/Inside-R159/Checks.md) · [R159 files and download]({base}papers/relay-2026-12-25/R159.md)
+
+### How can a third step break a tie?
+
+**[R158 · Try the next reading]({site}records/Inside-R158/index.html)**. Three energy levels give gap ratios of 2 at rest, 2.05 after one momentum step and 2.15 after two. Two different sets of masses fit exactly. At three steps they predict **2.26186** and **2.24132**. A reading of 2.25 would exclude both. Under the common square-root law, rest and three known positive multiples of the same momentum can identify at most one mass assignment in rest-gap units. [Proof]({base}papers/relay-2026-12-25/Inside-R158/README.md) · [How to set the momentum]({base}papers/relay-2026-12-25/Inside-R158/Pair.md) · [R158 checks and download]({base}papers/relay-2026-12-25/R158.md)
+
+### IDA · Would another reading help someone take a break?
+
+**[Compare quiet with an optional offer]({site}ida-invitation.html)**. Start with the person's choice. When either option is welcome, could a signal help decide when to offer a reminder? In an invented example the signal is worth ten percentage points if the group effects are known. With some outcomes missing, the best fixed yes-or-no rule can lose five points. A planned chance of offering in the uncertain group guarantees a gain of 2.5 points before the cost of measuring. This calculation gives no evidence of a health benefit. [Proposed experiment]({base}apps/ida-lab/Invitation/README.md) · [Decision proof]({base}apps/ida-lab/Invitation/Choice.md) · [Lean and checks]({base}apps/ida-lab/Invitation/Checks.md)
+
+<details>
+<summary>R156–R157 · A moving detector and the IDA pause experiment</summary>
+
+### Can a moving instrument test its own law of motion?
 
 **[R157 · Try the moving detector]({site}records/Inside-R157/index.html)**. In a simulation, two proposed energy laws give the same long-run alarm probability, **3.295%**. Timing separates them. Take three labelled energy levels and divide the widest gap by the gap between the two lowest levels. As momentum doubles along one direction, one ratio rises from **5.18 to 5.45**. The other falls from **4.87 to 4.77**.
 
@@ -47,6 +66,8 @@ def signal_panel(profile):
 **[IDA · Take a pause by the water]({site}ida-pause.html)**. Leave a parcel puzzle and come back. Four routes vary when a reminder is confirmed and whether a question interrupts the break. The same card is available on return. This walkthrough saves no answers.
 
 Who would report being able to focus as they chose with acceptable effort if asked, **and** return to the puzzle if left in quiet? In [two invented populations]({base}apps/ida-lab/Pause/Strata.md), all the pooled rates agree. Keep one detail recorded before assignment and the possible shares separate into **0–20%** and **30–50%**. [Why a report can still differ from a quiet experience]({base}apps/ida-lab/Pause/README.md) · [Lean proof of the mismatch bound]({base}apps/ida-lab/Pause/Quiet.lean)
+
+</details>
 
 <details>
 <summary>R148–R155 · From moving observers to a common geometry, plus earlier IDA comparisons</summary>
@@ -361,7 +382,7 @@ def readings(check,obs=obs):
 
 
 def ida_tools(check):
-    for name in ('Wear', 'Pairings', 'Asking', 'Pause'):
+    for name in ('Wear', 'Pairings', 'Asking', 'Pause', 'Invitation'):
         source = f'apps/ida-lab/{name}/'
         target = d.ROOT / 'site' / f'ida-{name.lower()}.html'
         page = (d.ROOT / source / 'index.html').read_text('utf8')
@@ -372,11 +393,17 @@ def ida_tools(check):
             return f'href="{d.PAGE_OF}{source}{local}"'
         page = re.sub(r'href="([^#:"]+)"', href, page)
         descriptions = {
+            'Invitation': 'Can one extra reading help decide when to offer a reminder? Try an invented example with missing responses and measurement costs.',
             'Wear': 'Can the decisions a sensor might change justify wearing it? Explore the maximum possible benefit in a proposed IDA experiment.',
             'Pairings': 'How many people could both pause and return? Compare different ways of pairing outcomes in the IDA research lab.',
         }
         if name in descriptions:
             page = page.replace('<title>', f'<meta name="description" content="{descriptions[name]}"><title>', 1)
+        if name == 'Invitation':
+            nav = ('<div style="font:500 14px/1.5 system-ui;padding:9px 4%;background:#123f38">'
+                   '<a style="color:white" href="ida-lab.html">← IDA lab</a>'
+                   ' &nbsp; <a style="color:white" href="ida-pause.html">Try the pause</a></div>')
+            page = page.replace('<body>', '<body>'+nav, 1)
         page = d.put(page,target.name)
         if check:
             if target.read_text('utf8') != page:

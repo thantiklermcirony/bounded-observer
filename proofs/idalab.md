@@ -2,9 +2,13 @@
 
 [Proof directory](README.md) · [Claim crosswalk](claims.md) · [Source folder](../apps/ida-lab/)
 
-Conditional bounds on a binary choice. Choice uses cue laws and losses. Reach uses group counts. Choice.Choice bounds the effect of changing offer probabilities and the possible advantage over the better constant action. Match.Timing compares a timing rule with a random schedule that matches the probability of an early offer within each group. ReturnChoice checks the ceiling on selective prompting and inequalities used with published correlations. ReturnCode counts the answers recoverable from a fixed note and a finite state. SideRecord checks exact reconstruction when either coordinate may return. The timing replay uses synthetic events. Pairings bounds what separate outcome counts can tell us about the same people. Wear includes the cost of wearing a device. Asking allows the question itself to change who returns. Pause bounds what follows when a possible report can differ from the experience in quiet. Benefit to people remains an empirical question.
+Conditional bounds on a binary choice. Choice uses cue laws and losses. Reach uses group counts. Choice.Choice bounds the effect of changing offer probabilities and the possible advantage over the better constant action. Match.Timing compares a timing rule with a random schedule that matches the probability of an early offer within each group. ReturnChoice checks the ceiling on selective prompting and inequalities used with published correlations. ReturnCode counts the answers recoverable from a fixed note and a finite state. SideRecord checks exact reconstruction when either coordinate may return. The timing replay uses synthetic events. Pairings bounds what separate outcome counts can tell us about the same people. Wear includes the cost of wearing a device. Asking allows the question itself to change who returns. Pause bounds what follows when a possible report can differ from the experience in quiet. Invitation compares rules chosen before missing outcomes are known. Benefit to people remains an empirical question.
 
 [Lab and protocol](../apps/ida-lab/README.md) · [Earlier IDA models](ida/README.md) · [Try the lab](https://thantiklermcirony.github.io/bounded-observer/ida-lab.html)
+
+## Choosing before the answers are known
+
+In [Invitation](../apps/ida-lab/Invitation/README.md) the person first agrees that either an optional offer or quiet is acceptable. [`Invitation.attained`](../apps/ida-lab/Invitation/Invitation.lean#L37) gives the worst gain of a fixed rule across all allowed completions of missing outcomes. [`Invitation.best`](../apps/ida-lab/Invitation/Invitation.lean#L63) bounds the guarantee when one group is uncertain. The [paper](../apps/ida-lab/Invitation/Choice.md) derives the allocation across groups. [Checks](../apps/ida-lab/Invitation/Checks.md) use invented values.
 
 ## Four tests of the measurement
 
@@ -31,7 +35,7 @@ The seven Timing results cover the score, the comparison at a fixed offer rate, 
 
 ## Lean sources
 
-**12 sources · 89 theorems and lemmas**
+**13 sources · 97 theorems and lemmas**
 
 These proofs have a separate mathlib environment. Rebuilding this index checks the saved dependency reports against the source print lists. The older models have their own replay.
 
@@ -41,6 +45,7 @@ These proofs have a separate mathlib environment. Rebuilding this index checks t
 | [Choice](#choice) | Value of an additional observation for a binary decision | 23 |
 | [Choice.Choice](#choicechoice) | When could a sensor change a choice? | 7 |
 | [Coordination.SideRecord](#coordinationsiderecord) | Does the card need to say in advance which digit it will give back? | 5 |
+| [Invitation.Invitation](#invitationinvitation) | The smallest useful reading | 8 |
 | [Match.Timing](#matchtiming) | Can the reading choose a better moment? | 7 |
 | [NextStep.Mechanism.ReturnCue](#nextstepmechanismreturncue) | Does a less reliable reminder make us keep a better backup? | 5 |
 | [Pairings.Choice](#pairingschoice) | Who could set it down and still come back? | 5 |
@@ -119,6 +124,21 @@ These proofs have a separate mathlib environment. Rebuilding this index checks t
 | [`SideRecord.atLeast`](../apps/ida-lab/Coordination/SideRecord.lean#L21) | — | — |
 | [`SideRecord.decoders`](../apps/ida-lab/Coordination/SideRecord.lean#L25) | — | — |
 | [`SideRecord.sumWorks`](../apps/ida-lab/Coordination/SideRecord.lean#L34) | — | — |
+
+## Invitation.Invitation
+
+[Open `apps/ida-lab/Invitation/Invitation.lean`](../apps/ida-lab/Invitation/Invitation.lean) · 92 lines · [Study](../apps/ida-lab/Invitation/README.md) · [Compiler report](../apps/ida-lab/Invitation/Invitation-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`Invitation.better`](../apps/ida-lab/Invitation/Invitation.lean#L17) | Both comparisons keep the same assignment, including people who later decline. | — |
+| [`Invitation.floor`](../apps/ida-lab/Invitation/Invitation.lean#L29) | A lower bound for every completion of the missing labels. | — |
+| [`Invitation.attained`](../apps/ida-lab/Invitation/Invitation.lean#L37) | — | — |
+| [`Invitation.price`](../apps/ida-lab/Invitation/Invitation.lean#L47) | — | — |
+| [`Invitation.balance`](../apps/ida-lab/Invitation/Invitation.lean#L52) | — | — |
+| [`Invitation.best`](../apps/ida-lab/Invitation/Invitation.lean#L63) | — | — |
+| [`Invitation.sharp`](../apps/ida-lab/Invitation/Invitation.lean#L70) | — | — |
+| [`Invitation.missing`](../apps/ida-lab/Invitation/Invitation.lean#L78) | — | — |
 
 ## Match.Timing
 

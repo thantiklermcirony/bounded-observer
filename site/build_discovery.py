@@ -36,6 +36,18 @@ BUILT_BY["evidence.html"]="build_evidence.py"
 # Read current limits before the original release. Keep model context concise.
 WHOLE = [
     ("Current orientation", "README.md"),
+    ("R159 · Can a finite patch read a law of motion?", "papers/relay-2026-12-25/Inside-R159/README.md"),
+    ("R159 · Six readings in a room of thirty sites", "papers/relay-2026-12-25/Inside-R159/Trial.md"),
+    ("R159 · The price of one momentum step", "papers/relay-2026-12-25/Inside-R159/Local.md"),
+    ("R159 · Testing a short-range lattice", "papers/relay-2026-12-25/Inside-R159/Witness.md"),
+    ("R159 · Which limit can reveal a common law?", "papers/relay-2026-12-25/Inside-R159/Scale.md"),
+    ("R159 · Going faster by testing the hole as well", "papers/relay-2026-12-25/Inside-R159/Dual.md"),
+    ("R159 · The test that needs no absolute energy", "papers/relay-2026-12-25/Inside-R159/Width.md"),
+    ("R159 · What a published momentum scan can distinguish", "papers/relay-2026-12-25/Inside-R159/Evidence.md"),
+    ("R158 · Three levels, three changes of momentum", "papers/relay-2026-12-25/Inside-R158/README.md"),
+    ("R158 · Two bodies on seven sites", "papers/relay-2026-12-25/Inside-R158/Pair.md"),
+    ("IDA · The smallest useful reading", "apps/ida-lab/Invitation/README.md"),
+    ("IDA · When would one more reading earn its place?", "apps/ida-lab/Invitation/Choice.md"),
     ("R157 · One alarm for a candidate energy law", "papers/relay-2026-12-25/Inside-R157/README.md"),
     ("R157 · Comparing three levels without a shared clock", "papers/relay-2026-12-25/Inside-R157/Motion.md"),
     ("R157 · A finite clock", "papers/relay-2026-12-25/Inside-R157/Apparatus.md"),

@@ -42,14 +42,16 @@ def validate():
         run('papers/from-inside-2026-12-17/make_manifest.py','--check')
         run('observatory/echo/check.py')
     run('papers/relay-2026-12-25/Inside-R141/verify.py','--portable')
-    for number in range(145,158):
+    for number in range(145,160):
         run(f'papers/relay-2026-12-25/Inside-R{number}/verify.py','--portable')
     run('papers/relay-2026-12-25/Inside-R144/verify.py','--portable')
     run('papers/relay-2026-12-25/Inside-R143/verify.py','--portable')
     run('papers/relay-2026-12-25/Inside-R142/verify.py','--portable')
     edition=R/'papers/relay-2026-12-25'
     ida=R/'apps/ida-lab'
-    added=[(edition,edition/f'Bounded-Observer-R{n}.zip.sha256') for n in range(148,158)]
+    added=[(edition,edition/f'Bounded-Observer-R{n}.zip.sha256') for n in range(148,160)]
+    run('apps/ida-lab/Invitation/verify.py','--portable')
+    added.append((ida,ida/'IDA-Choice.zip.sha256'))
     for name in ('Pairings','Asking','Wear','Pause'):
         run(f'apps/ida-lab/{name}/verify.py','--portable')
         added.append((ida,ida/f'IDA-{name}.zip.sha256'))

@@ -1,8 +1,8 @@
-# R141–R157 · Readers, recoil and signal geometry
+# R141–R159 · Readers, recoil and signal geometry
 
 [Proof directory](README.md) · [Claim crosswalk](claims.md) · [Source folder](../papers/relay-2026-12-25/)
 
-R141–R147 cover reader timing, records of a route, return costs and transmission with decay. R148–R151 compare energy splits, recoil, pulse order and reflections. R152–R155 test finite records, pulse preparation, reaction thresholds and conditions for a common signal cone. R156 asks which states one preparation can reach. R157 tests a candidate law with a fixed detector and compares energy gaps in motion. Lean checks individual implications under stated assumptions. The apparatus, numerical tests and physical interpretation have separate arguments.
+R141–R147 cover reader timing, records of a route, return costs and transmission with decay. R148–R151 compare energy splits, recoil, pulse order and reflections. R152–R155 test finite records, pulse preparation, reaction thresholds and conditions for a common signal cone. R156 asks which states one preparation can reach. R157 tests a candidate law with a fixed detector and compares energy gaps in motion. R158 asks when three tracked levels determine a mass scale. R159 studies the cost of a local reading and the conditions under which gaps imply a shared geometry. Lean checks individual implications under stated assumptions. The apparatus, numerical tests and physical interpretation have separate arguments.
 
 ## Guides and checks
 
@@ -25,6 +25,8 @@ R141–R147 cover reader timing, records of a route, return costs and transmissi
 | [R155](../papers/relay-2026-12-25/R155.md) | [Can the ability to shed a pair select a common geometry?](../papers/relay-2026-12-25/Inside-R155/README.md) | [Checks](../papers/relay-2026-12-25/Inside-R155/Checks.md) | 22 |
 | [R156](../papers/relay-2026-12-25/R156.md) | [How many turns reveal a hidden energy law?](../papers/relay-2026-12-25/Inside-R156/README.md) | [Checks](../papers/relay-2026-12-25/Inside-R156/Checks.md) | 21 |
 | [R157](../papers/relay-2026-12-25/R157.md) | [One alarm for a candidate energy law](../papers/relay-2026-12-25/Inside-R157/README.md) | [Checks](../papers/relay-2026-12-25/Inside-R157/Checks.md) | 23 |
+| [R158](../papers/relay-2026-12-25/R158.md) | [Three levels, three changes of momentum](../papers/relay-2026-12-25/Inside-R158/README.md) | [Checks](../papers/relay-2026-12-25/Inside-R158/Checks.md) | 11 |
+| [R159](../papers/relay-2026-12-25/R159.md) | [Can a finite patch read a law of motion?](../papers/relay-2026-12-25/Inside-R159/README.md) | [Checks](../papers/relay-2026-12-25/Inside-R159/Checks.md) | 20 |
 
 ## From one preparation to one detector
 
@@ -32,9 +34,15 @@ R156 uses [`Turn.certify`](../papers/relay-2026-12-25/Inside-R156/Turn.lean#L49)
 
 R157 uses [`Port.portLaw`](../papers/relay-2026-12-25/Inside-R157/Port.lean#L276) to relate vanishing alarm amplitudes at every power to identities on the reachable space. The [study](../papers/relay-2026-12-25/Inside-R157/README.md) supplies the detector construction, recursion and coverage arguments. [`Port.ratioGrowth`](../papers/relay-2026-12-25/Inside-R157/Port.lean#L332) checks a separate [three-level motion test](../papers/relay-2026-12-25/Inside-R157/Motion.md) under equal positive increments of squared energy.
 
+## What an observer can read locally
+
+In [R158](../papers/relay-2026-12-25/Inside-R158/README.md), two mass assignments can agree at rest and two moving settings. [`Ray.thirdReading`](../papers/relay-2026-12-25/Inside-R158/Ray.lean#L94) checks the contradiction at an interior setting given continuity and a curvature bound. The paper derives those conditions for the inverse curves.
+
+In [R159](../papers/relay-2026-12-25/Inside-R159/README.md), [`Patch.recover`](../papers/relay-2026-12-25/Inside-R159/Patch.lean#L62) and [`Patch.optimal`](../papers/relay-2026-12-25/Inside-R159/Patch.lean#L101) check the two-block formula and its error cost. [`Patch.gaps`](../papers/relay-2026-12-25/Inside-R159/Patch.lean#L228) removes the separate energy origins. The [proof using widths](../papers/relay-2026-12-25/Inside-R159/Width.md) requires additional spectral and limit arguments. The [published scan](../papers/relay-2026-12-25/Inside-R159/Evidence.md) leaves even the direction of change of the ratios unresolved.
+
 ## Lean sources
 
-**22 sources · 254 theorems and lemmas**
+**24 sources · 285 theorems and lemmas**
 
 | Module | Purpose | Named results |
 | --- | --- | ---: |
@@ -60,6 +68,8 @@ R157 uses [`Port.portLaw`](../papers/relay-2026-12-25/Inside-R157/Port.lean#L276
 | [Inside-R156.Turn](#inside-r156turn) | How many turns reveal a hidden energy law? | 15 |
 | [Inside-R156.Words](#inside-r156words) | Sorting words with one exceptional letter | 6 |
 | [Inside-R157.Port](#inside-r157port) | One alarm for a candidate energy law | 23 |
+| [Inside-R158.Ray](#inside-r158ray) | Three levels, three changes of momentum | 11 |
+| [Inside-R159.Patch](#inside-r159patch) | Can a finite patch read a law of motion? | 20 |
 
 ## Inside-R141.Delay.RelayGap
 
@@ -468,3 +478,48 @@ R157 uses [`Port.portLaw`](../papers/relay-2026-12-25/Inside-R157/Port.lean#L276
 | [`Port.lowerGain`](../papers/relay-2026-12-25/Inside-R157/Port.lean#L323) | Lower positive levels gain more under an equal squared increment. | — |
 | [`Port.ratioGrowth`](../papers/relay-2026-12-25/Inside-R157/Port.lean#L332) | The ratio of two anchored gaps strictly increases along a ray. | — |
 | [`Port.squaredOffset`](../papers/relay-2026-12-25/Inside-R157/Port.lean#L358) | — | — |
+
+## Inside-R158.Ray
+
+[Open `papers/relay-2026-12-25/Inside-R158/Ray.lean`](../papers/relay-2026-12-25/Inside-R158/Ray.lean) · 135 lines · [Study](../papers/relay-2026-12-25/Inside-R158/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R158/Ray-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`Ray.gapIdentity`](../papers/relay-2026-12-25/Inside-R158/Ray.lean#L11) | — | — |
+| [`Ray.scaledRadius`](../papers/relay-2026-12-25/Inside-R158/Ray.lean#L17) | — | — |
+| [`Ray.splitNumerator`](../papers/relay-2026-12-25/Inside-R158/Ray.lean#L24) | — | — |
+| [`Ray.splitFirst`](../papers/relay-2026-12-25/Inside-R158/Ray.lean#L28) | — | — |
+| [`Ray.distanceOrder`](../papers/relay-2026-12-25/Inside-R158/Ray.lean#L31) | — | — |
+| [`Ray.reciprocalCubes`](../papers/relay-2026-12-25/Inside-R158/Ray.lean#L35) | — | — |
+| [`Ray.poleBound`](../papers/relay-2026-12-25/Inside-R158/Ray.lean#L45) | — | — |
+| [`Ray.curvature`](../papers/relay-2026-12-25/Inside-R158/Ray.lean#L70) | — | — |
+| [`Ray.chordGap`](../papers/relay-2026-12-25/Inside-R158/Ray.lean#L77) | — | — |
+| [`Ray.thirdReading`](../papers/relay-2026-12-25/Inside-R158/Ray.lean#L94) | A three-point comparison rejects a second fitted curve with a constant offset, given the displayed differential bound for their difference. | — |
+| [`Ray.commonRatio`](../papers/relay-2026-12-25/Inside-R158/Ray.lean#L116) | — | — |
+
+## Inside-R159.Patch
+
+[Open `papers/relay-2026-12-25/Inside-R159/Patch.lean`](../papers/relay-2026-12-25/Inside-R159/Patch.lean) · 259 lines · [Study](../papers/relay-2026-12-25/Inside-R159/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R159/Patch-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`Patch.count`](../papers/relay-2026-12-25/Inside-R159/Patch.lean#L29) | Divide the overlapping positions into the two within-block pieces and the piece crossing the sign change. | — |
+| [`Patch.normalization`](../papers/relay-2026-12-25/Inside-R159/Patch.lean#L54) | — | — |
+| [`Patch.recover`](../papers/relay-2026-12-25/Inside-R159/Patch.lean#L62) | Reproduce the value of every real demodulated response through lag r. | — |
+| [`Patch.twoPoint`](../papers/relay-2026-12-25/Inside-R159/Patch.lean#L76) | — | — |
+| [`Patch.lastLag`](../papers/relay-2026-12-25/Inside-R159/Patch.lean#L85) | — | — |
+| [`Patch.optimal`](../papers/relay-2026-12-25/Inside-R159/Patch.lean#L101) | Any finite collection of envelopes on these 2r sites reproducing every coefficient vector must pay at least two in absolute weights. | — |
+| [`Patch.twoWaves`](../papers/relay-2026-12-25/Inside-R159/Patch.lean#L120) | — | — |
+| [`Patch.transfer`](../papers/relay-2026-12-25/Inside-R159/Patch.lean#L130) | Finite-order transfer with independent errors in packet readouts and the last omitted terms of the target. | — |
+| [`Patch.meeting`](../papers/relay-2026-12-25/Inside-R159/Patch.lean#L142) | The best possible overlap with any final register fixes the success bound when two freely evolved waves differ on an untouched arc. | — |
+| [`Patch.unitFree`](../papers/relay-2026-12-25/Inside-R159/Patch.lean#L153) | Two split doublets result in a ratio independent of the clock factor. | — |
+| [`Patch.quadraticTest`](../papers/relay-2026-12-25/Inside-R159/Patch.lean#L159) | — | — |
+| [`Patch.intervalRefutation`](../papers/relay-2026-12-25/Inside-R159/Patch.lean#L162) | — | — |
+| [`Patch.sixReadings`](../papers/relay-2026-12-25/Inside-R159/Patch.lean#L169) | An explicit rational certificate for the six synthetic probability intervals after the inverse-angle calculation in trial.py. | — |
+| [`Patch.spread`](../papers/relay-2026-12-25/Inside-R159/Patch.lean#L179) | Rayleigh comparisons for S = X+Y, T = X-Y, Z = 2S+T. Each parameter is an extreme of a compressed Hermitian block. | — |
+| [`Patch.loop`](../papers/relay-2026-12-25/Inside-R159/Patch.lean#L186) | A loop of comparisons pays for all internal spreads even when the baseline levels on different vertices have no rate of convergence. | — |
+| [`Patch.compression`](../papers/relay-2026-12-25/Inside-R159/Patch.lean#L204) | Recover the rest block from the two signed observations. | — |
+| [`Patch.centre`](../papers/relay-2026-12-25/Inside-R159/Patch.lean#L214) | Subtracting the signed errors from the three comparisons cancels every affine scalar shift at one node. | — |
+| [`Patch.paired`](../papers/relay-2026-12-25/Inside-R159/Patch.lean#L220) | The paired tag suppresses a leading even correction to the pencil. | — |
+| [`Patch.gaps`](../papers/relay-2026-12-25/Inside-R159/Patch.lean#L228) | Add both tags and orientations. The four unobservable origins disappear. | — |
+| [`Patch.twoRadii`](../papers/relay-2026-12-25/Inside-R159/Patch.lean#L233) | At two radii the terms of degrees one, two and three cancel exactly. | — |

@@ -1,8 +1,14 @@
 # From two marks to a common geometry
 
-**Daniel John Murray · The Bounded Observer · R141–R157 · 25 December 2026 · Ongoing research**
+**Daniel John Murray · The Bounded Observer · R141–R159 · 25 December 2026 · Ongoing research**
 
 [Interactive collection](https://thantiklermcirony.github.io/bounded-observer/records.html#relay) · [Proof directory](../../proofs/relay141.md) · [Previous collection](../signal-2026-12-25/README.md) · [Programme](../../README.md)
+
+**Can a short wave tell you what a wave around the whole ring would do?** Prepare two short waves. Flip the sign on the second half of one. Take one and a half times the first reading and subtract half the second. For a specified class of measurements this recovers the long-wave answer exactly. The two-block design doubles the worst-case error. [Try the short waves](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R159/index.html) · [See the proof](Inside-R159/README.md) · [Test six readings on a 30-site ring](Inside-R159/Trial.md)
+
+The readings in that example are synthetic. A [published lattice simulation](Inside-R159/Evidence.md) gives a useful check on what measurements can settle. Its 24 plotted intervals allow the gap ratios to rise, stay fixed or fall. The [test with opposite directions](Inside-R159/Width.md) can recover a common quadratic form in a specified limit, given sufficient accuracy and access to the required levels. It cannot establish a shared drift.
+
+**How many readings distinguish two mass assignments?** In [R158](Inside-R158/README.md) the ratio of two gaps is 2 at rest, 2.05 at one step of momentum and 2.15 at two steps. Two assignments fit exactly. At the third step they predict 2.26186 and 2.24132. A reading of 2.25 would exclude both. [Compare the predictions](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R158/index.html) · [Check the error allowances](Inside-R158/finite.txt)
 
 **Can you reconstruct the shape of motion without synchronized clocks?** Follow three energy levels of a moving instrument. Divide the larger gap from the lowest level by the smaller one. Under a common positive squared increment, the ratio must rise. A second model with the same average alarm reading turns down. [Move the instrument](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R157/index.html) · [See the three-level proof](Inside-R157/Motion.md) · [How six directions give the shape](Inside-R157/shell.txt)
 
@@ -23,8 +29,9 @@ There is a second route to the result. Give a fast particle three shares of mome
 3. **Let the mirror move.** In [R151](Inside-R151/README.md) a pulse changes the motion of the body used to measure it. Four reflections test a calibration rule. If the rule holds throughout an interval, it fixes the shape of the body's energy curve.
 4. **Let the beams make matter.** [R154](Inside-R154/Six.md) gives a way to predict the missing threshold in a table of beam pairs. [R155](Inside-R155/README.md) asks when one geometry must describe the energies of all the participating systems.
 5. **Put the instrument inside the picture.** [R156](Inside-R156/README.md) changes what can be prepared. [R157](Inside-R157/README.md) builds one fixed alarm, then [puts it in motion](Inside-R157/Motion.md). An exact null and a finite stretch of silence have different implications.
+6. **Read the motion locally.** [R158](Inside-R158/README.md) uses one more change of momentum to distinguish two mass assignments. [R159](Inside-R159/README.md) uses two short waves to recover a reading. [Opposite directions](Inside-R159/Width.md) reveal which conclusions survive when the energy origin is unknown.
 
-## All seventeen studies
+## All nineteen studies
 
 Each title opens the paper. Each numbered guide links to its interactive example, archive and saved checks. For offline use, extract a study's ZIP and open its `index.html` with the other files beside it.
 
@@ -74,9 +81,11 @@ Each title opens the paper. Each numbered guide links to its interactive example
 |---|---|---|
 | [R156](R156.md) | [How many turns reveal a hidden energy law?](Inside-R156/README.md) | Common preparation histories, calibrated changes and energy moments. A third step can be essential in three dimensions. |
 | [R157](R157.md) | [One alarm for a candidate energy law](Inside-R157/README.md) | Coherent couplings to the whole generator. A [finite clock](Inside-R157/Apparatus.md) can write a reading, while a [weakly reached branch](Inside-R157/Limit.md) can make a real difference hard to see. See the [11-level simulator proposal](Inside-R157/Bench.md). |
+| [R158](R158.md) | [Three levels, three changes of momentum](Inside-R158/README.md) | Track the levels at rest and at three known positive multiples of one momentum. Under a shared square-root law the data allow at most one solution in rest-gap units. [Two bodies on seven sites](Inside-R158/Pair.md) illustrate the calibration problem. |
+| [R159](R159.md) | [Can a finite patch read a law of motion?](Inside-R159/README.md) | Prepare two coherent packets and sum over position. Compare the [cost of changing a wave](Inside-R159/Local.md), [the finite exclusion test](Inside-R159/Witness.md) and [the limits on high momentum](Inside-R159/Scale.md) even when [both particles and holes are measured](Inside-R159/Dual.md). |
 
 ## What has been checked?
 
-The papers contain written derivations under explicit assumptions. The [proof directory](../../proofs/relay141.md) distinguishes the Lean statements from the wider arguments. For example, [R155's verification notes](Inside-R155/Checks.md) explain which identities Lean checks and where the written proof takes over. The results leave the masses, interactions and physical applicability of the assumptions open.
+The papers contain written derivations under explicit assumptions. The [proof directory](../../proofs/relay141.md) distinguishes the Lean statements from the wider arguments. [R158](Inside-R158/Checks.md) and [R159](Inside-R159/Checks.md) add 11 and 20 checked statements respectively. The full spectral and limiting arguments appear in the papers. [R155's verification notes](Inside-R155/Checks.md) explain the earlier division of work. The results leave the masses, interactions and physical applicability of the assumptions open.
 
 From an individual study directory, run `python -B verify.py --portable` for the offline inventory check. Follow its `Checks.md` for the numerical replay, compiler requirements and browser tests. The [R154 detector analysis](Inside-R154/Evidence.md) and [R155 astronomical comparison](Inside-R155/Sky.md) explain what existing observations can constrain and which further assumptions enter. The interactive examples illustrate the models.

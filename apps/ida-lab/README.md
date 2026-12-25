@@ -6,6 +6,14 @@
 
 A busy mind and a focused one might give a device the same reading. Would the person welcome a prompt? Could they leave an unfinished thought and return to a chosen activity? Ask first. A sensor earns a role only if it helps answer a question that remains unresolved.
 
+## Would one extra reading change the decision?
+
+**[Try the invitation calculator](https://thantiklermcirony.github.io/bounded-observer/ida-invitation.html)**. Someone is happy with either quiet or an offer to check a bookmark. Would knowing that the task changed help decide when to offer? A request or a refusal settles the choice. The calculator works offline with invented numbers and no sensors.
+
+In the example, complete knowledge of response rates would make the signal worth ten percentage points over the better of always offering and always leaving quiet. Missing answers change what we can guarantee in advance. Try giving the offer a half chance in the uncertain group, then raise the burden of the device. At **2.5 points** the guaranteed advantage disappears. These numbers illustrate the mathematics. There is no measured IDA benefit yet.
+
+[Proposed experiment](Invitation/README.md) · [Decision bounds](Invitation/Choice.md) · [Lean steps](Invitation/Invitation.lean) · [Reproduce](Invitation/Checks.md) · [Saved checks](IDA-Choice-checks.txt) · [Invitation ZIP](IDA-Choice.zip) · [Digest](IDA-Choice.zip.sha256)
+
 ## Can someone set a task down and still come back?
 
 **[Try the four routes in A pause by the water](https://thantiklermcirony.github.io/bounded-observer/ida-pause.html)**. Sort parcels for a ferry. Step away, stay with the puzzle or change your plan. Every return offers the same instruction card. Vary when you hear about it and whether a question interrupts the break. This offline rehearsal saves no answers. Knowing the design in advance means you cannot test the effect of real uncertainty here.

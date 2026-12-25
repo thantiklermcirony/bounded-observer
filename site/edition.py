@@ -74,7 +74,7 @@ def quick_links():
     groups=[
         ("Start here", '<circle cx="16" cy="16" r="13"/><path d="M5 19Q14 5 26 12Q25 24 5 19Z"/><circle class="dot" cx="23" cy="11" r="3"/>', [
             ('records.html','25 December · All new papers, proofs and models'),
-            ('records.html#relay','R141–R157 · From clocks to moving detectors'),
+            ('records.html#relay','R141–R159 · From clocks to local measurements'),
             ('records.html#signal',signal.SPAN+' · The cost of a signal'),
             ('records.html#holding',saved.SPAN+' · Keeping the first answer'),
             ('records.html#observation',obs.SPAN+' · Which laws can a detector see?'),
@@ -92,6 +92,7 @@ def quick_links():
             ('inside.html','Inside the valley'),
             ('radiation.html','Radiation model'),
             ('ida-lab.html','IDA · Recoverability Lab'),
+            ('ida-invitation.html','IDA · Is an extra signal useful?'),
             ('ida-pause.html','IDA · Four ways to pause'),
             ('ida.html','IDA · Awareness'),
             ('labs.html#tools','All labs and tools')]),
@@ -124,16 +125,31 @@ def home():
 <h1>What can you know <em>from inside?</em></h1>
 <p class="intro">Before choosing a geometry, ask what an observer inside the world can actually compare. One exchange rule gives a finite matrix description. How much further can we get when the clock and the memory have to obey the same law?</p>
 <div class="actions"><a class="button" href="records.html">Explore the research <span aria-hidden="true">→</span></a><a class="jump" href="#quick-links">Quick links <span aria-hidden="true">↓</span></a></div>
-<p class="author"><a href="records/Inside-R157/index.html">Move the detector</a> · <a href="#first-result">First proof</a> · <a href="ida-pause.html">IDA · Four ways to pause</a> · <a href="intro.pdf">Introduction (PDF)</a></p></div>
+<p class="author"><a href="records/Inside-R159/index.html">Try two short waves</a> · <a href="#first-result">First proof</a> · <a href="ida-invitation.html">IDA · Test a signal</a> · <a href="intro.pdf">Introduction (PDF)</a></p></div>
 <img class="heropic" width="620" height="610" src="media/return.svg" alt="An observer sends a signal from a ridge and receives a return from across the sky."></div>
 <div class="strip"><em>Go out. Come back. Compare.</em><span class="footnote">Working research · Independent review open</span></div></div>
 <div class="wrap">'''
-    body+=block('What does an average hide?', """<p><strong>Two different laws give a moving detector exactly the same long-run average.</strong> Look at the timing of its signal. Three energy levels give two gaps measured from the lowest level. Divide the larger gap by the smaller one. Even if the clock runs at a different rate on the next run, that rate cancels.</p><p>In R157, increasing momentum along one direction must increase this ratio under the square-root energy law. In the simulation it rises from 5.183 to 5.445. A rival law gives a fall from 4.874 to 4.766. The test depends on tracking the same three levels and giving them equal momentum in each run. How could an instrument verify those conditions for itself?</p>"""+links([
-        ('records/Inside-R157/index.html','Compare the two laws'),
+    body+=block('What can two short waves tell us?', """<p><strong>An observer can reconstruct a reading from a wave that spans a ring without preparing that wave.</strong> Start with a short wave covering two blocks. Repeat with a sign change halfway along it. Take one and a half times the first reading and subtract half the second. The answer is exact when the measurement’s Fourier range fits one block. The worst-case error doubles, and that cost is optimal for linear unbiased estimates on this patch.</p>
+    <p>Try six readings on a simulated ring of 30 sites. A proposed motion law fails even with an error of ±0.006 per combined probability, under the stated clock and phase assumptions. A separate analysis of 24 intervals in a published lattice simulation shows why the direction of a gap ratio is harder to settle.</p>"""+links([
+        ('records/Inside-R159/index.html','R159 · Combine the waves'),
+        (G+'papers/relay-2026-12-25/Inside-R159/README.md','Read the proof'),
+        (G+'papers/relay-2026-12-25/Inside-R159/Width.md','Which geometry can gaps reveal?'),
+        (G+'papers/relay-2026-12-25/Inside-R159/Evidence.md','Check the published intervals'),
+        (G+'papers/relay-2026-12-25/Inside-R159/Checks.md','What Lean checks')]),'short-waves')
+    body+=block('Would an extra signal help someone pause?', """<p>Someone setting a task aside may want quiet or a reminder. Respect that choice. If either would be welcome, would one more piece of information help decide when to offer a reminder?</p>
+    <p>Explore an invented example in which missing responses leave the best yes-or-no rule at risk of losing five percentage points. Change the chance of an offer and the cost of gathering a signal. These are planning calculations. Whether IDA helps people remains open.</p>"""+links([
+        ('ida-invitation.html','Try the decision'),
+        (G+'apps/ida-lab/Invitation/README.md','What to measure first'),
+        (G+'apps/ida-lab/Invitation/Choice.md','Why missing answers matter'),
+        ('ida-lab.html','Visit the IDA lab')]),'ida-invitation')
+    body+=block('What does an average hide?', """<p><strong>Two different laws give a moving detector exactly the same long-run average.</strong> Look at the timing of its signal. Three energy levels give two gaps measured from the lowest level. Divide the larger gap by the smaller one. Even if the clock runs at a different rate on the next run, that rate cancels.</p><p>In R157, increasing momentum along one direction must increase this ratio under the square-root energy law. In the simulation it rises from 5.183 to 5.445. A rival law gives a fall from 4.874 to 4.766. The test depends on tracking the same three levels and giving them equal momentum in each run. How could an instrument verify those conditions for itself?</p><p>In R158, the same three levels let us put a number on the next reading. Two sets of masses fit the first three ratios exactly. At the next step one predicts 2.26186 and the other 2.24132. A reading of 2.25 would rule out both.</p>"""+links([
+        ('records/Inside-R158/index.html','R158 · Break the tie'),
+        (G+'papers/relay-2026-12-25/Inside-R158/README.md','What three steps can identify'),
+        ('records/Inside-R157/index.html','R157 · Compare the two laws'),
         (G+'papers/relay-2026-12-25/Inside-R157/Motion.md','Three levels and six directions'),
         (G+'papers/relay-2026-12-25/Inside-R157/README.md','How the detector works'),
         ('records/Inside-R156/index.html','R156 · Try the third turn'),
-        ('records.html#relay','All 17 relay studies')]),'moving-detector')
+        ('records.html#relay','All 19 relay studies')]),'moving-detector')
     body+=block('Can you set a task aside?', """<p>Imagine sorting parcels for a ferry. Would it be easier to take a break if you knew the next instruction would be waiting? Try four versions of the same pause. Change when you hear about the reminder and whether anyone interrupts to ask how the break feels.</p><p>The IDA walkthrough uses a fictional task and saves no answers. The accompanying proof asks how much a report given when prompted can tell us about an uninterrupted pause. Whether the reminder helps anyone remains open.</p>"""+links([
         ('ida-pause.html','Try all four routes'),
         (G+'apps/ida-lab/Pause/README.md','What can we learn about a quiet pause?'),
@@ -144,7 +160,7 @@ def home():
         (G+'papers/relay-2026-12-25/Inside-R155/README.md','Read the theorem'),
         (G+'papers/relay-2026-12-25/Inside-R155/Finite.md','Why 19 suffice'),
         ('records/Inside-R154/index.html','Try two beams'),
-        (G+'papers/relay-2026-12-25/README.md','R141–R157 in order')]),'geometry-test')
+        (G+'papers/relay-2026-12-25/README.md','R141–R159 in order')]),'geometry-test')
     body+=block('Could asking change who returns?', """<p>If you interrupt a pause to ask how it feels, the question itself might bring the task back to mind. Equal return rates can hide different people coming back. Explore what the numbers allow, what a sensor could add and what the published experiments actually tested. IDA remains a research proposal.</p>"""+links([
         ('ida-asking.html','Test the interruption'),
         ('ida-wear.html','Weigh a sensor'),
@@ -176,7 +192,7 @@ def home():
         (G+'papers/relay-2026-12-25/R142.md','R142 guide and files'),
         (G+'papers/relay-2026-12-25/Inside-R142/Probe/Rays.md','Two readings or three?'),
         (G+'papers/relay-2026-12-25/Inside-R142/Trace/README.md','The return test'),
-        (G+'proofs/relay141.md','R141–R157 · Lean coverage')]),'arrival-order')
+        (G+'proofs/relay141.md','R141–R159 · Lean coverage')]),'arrival-order')
     body+=block('Both marks are there. Is the answer?', """<p><strong>R141 · Readers who arrive at different times.</strong> Three finite quantum devices look identical if you always read the marks together. Let the second reader wait an unknown time. Two designs both yield readable pairs about 97% of the time. Among those pairs, one preserves the answer and the other falls to chance.</p>
     <p>The calculation uses flat links, 512 steps and independent time windows in the long-time limit. Move the delay in the separate timed example to see what changes when someone reads the first mark.</p>
     <p><strong>In the IDA lab</strong>, a separate study asks whether a cue telling people what to do next reduces workload. Six of the 22 who reported less work in a fatigue session also reported lower awareness. The experiment did not test relief during a break.</p>"""+links([
@@ -271,7 +287,7 @@ def home():
     body+=block('Which measurement makes the difference?', '<p>In archived qubit readings, saving both inputs helped a forecast. Saving the selected bit lost that advantage. In a separate wave model, seven complete spectra decide whether two speed limits coincide.</p><br>'+links([('papers.html#measurements','21 working papers and notes'),(G+'papers/records-2026-12-20/FINDINGS.md','Findings and corrections'),(G+'papers/records-2026-12-20/CHECKS.md','Reproduce the checks')]),'measurements')
     body+=block('What would change our minds?',f'''<p>The key open question is whether one account of a physical system can predict both how a body moves and how its boundary records change. The mathematics gives conditional results. A distinct physical prediction still needs to face an independent measurement.</p>
     <div class="shelf">'''+''.join(f'<a href="claims.html?kind={k}"><em>{marks[k]}</em>{v}</a>' for k,v in zip(kinds,["Proved under premises","Derivations under review","Hypotheses","Failed extensions"]))+f'''</div><p class="quiet">The register covers {len(claims)} selected claims. The proof directory counts formal statements separately.</p>'''+links([('proofs.html','Find a Lean statement'),('claims.html?kind=F','Read the failures'),('papers.html','Read the papers')]),'failed')
-    return shell('index','What can you know from inside?', 'Explore Daniel John Murray’s Bounded Observer through R157. Move a model detector, compare energy gaps, explore the IDA pause and check the mathematical proofs.',body+'</div>')
+    return shell('index','What can you know from inside?', 'Explore Daniel John Murray’s Bounded Observer through R159. Combine short waves, compare energy gaps, test the value of a reminder and inspect the proofs.',body+'</div>')
 
 def observer():
     law=G+O+'formal/InsideKernel/Law.lean'
@@ -339,7 +355,7 @@ def perspective():
 
 def labs():
     body=op('Models and experiments','The Observatory','Every extension starts with a question. What record is available, which comparison would change the answer, and what happened when the idea was tested?')
-    body+=links([('records.html','25 December · Interactive collection'),('records/Inside-R157/index.html','Try R157'),('records/Inside-R156/index.html','Try R156'),('ida-pause.html','IDA · Four ways to pause'),('records/Inside-R155/index.html','Try R155'),('ida-asking.html','IDA interruptions'),('records/Inside-R147/index.html','Try R147'),('records/Inside-R144/index.html','Try R144'),('records/Inside-R143/index.html','Try R143'),('records/Inside-R142/index.html','Try R142'),('records/Inside-R141/index.html','Try R141'),('records/Inside-R140/index.html','Try R140'),('records/Inside-R127/index.html','Try R127'),('records/Inside-R112/index.html','Try R112'),('records/Inside-R111/index.html','Turn the wave'),('records/R101/Explore/index.html','Explore R101'),('records/00-RELAY.html','Copy a record'),('records/00-ODDS.html','Remember a lap'),('records/00-ATLAS.html','Test two-way influence')])
+    body+=links([('records.html','25 December · Interactive collection'),('records/Inside-R159/index.html','Try R159'),('records/Inside-R158/index.html','Try R158'),('ida-invitation.html','IDA · An extra signal'),('records/Inside-R157/index.html','Try R157'),('records/Inside-R156/index.html','Try R156'),('ida-pause.html','IDA · Four ways to pause'),('records/Inside-R155/index.html','Try R155'),('ida-asking.html','IDA interruptions'),('records/Inside-R147/index.html','Try R147'),('records/Inside-R144/index.html','Try R144'),('records/Inside-R143/index.html','Try R143'),('records/Inside-R142/index.html','Try R142'),('records/Inside-R141/index.html','Try R141'),('records/Inside-R140/index.html','Try R140'),('records/Inside-R127/index.html','Try R127'),('records/Inside-R112/index.html','Try R112'),('records/Inside-R111/index.html','Turn the wave'),('records/R101/Explore/index.html','Explore R101'),('records/00-RELAY.html','Copy a record'),('records/00-ODDS.html','Remember a lap'),('records/00-ATLAS.html','Test two-way influence')])
     body+=links([(G+'experiments/2026-12-19-measurements/README.md','Measurement studies'),('#boundary','The two observers'),('ida-lab.html','IDA · Recoverability Lab'),('ida.html','IDA · Try the headband'),('#tools','Interactive labs and software'),('#extensions','Eight extensions'),('claims.html?kind=F','Failed claims')])
     body+='<br>'+block('Can you count a boundary?', '''<p>Two observers, 14 places and the same passive echoes. The extra comparison prepares matching records across a neighbourhood and exchanges them. It requires synchronised control, clean memory and repeated measurements. A classical procedure can match the averages.</p>
 <p><strong>Proposed demonstration.</strong> The algebra of the exchange has a Lean proof. The observer’s access to those operations is assumed. The demonstration leaves physical gravity open.</p><div class="actions"><a class="button" href="echo.html">Try the two observers →</a>'''+a(G+cat['echo']['href'],'Derivation and checks')+a('proofs.html?q=LinkEcho','Formal result')+'</div>','boundary')
@@ -388,6 +404,16 @@ def browse(mode):
         body+=block('Every source file',''.join(library(x) for x in proof['libraries']))
     return shell(mode,title,desc,body,True)
 
+def patch_reading():
+    return row('25 December · Two short waves', 'Which law can a local instrument test? Explore three levels, two short waves and a published momentum scan. In a separate IDA study, weigh the cost of an extra signal.', [
+        ('records/Inside-R159/index.html','R159 · Try the waves'),
+        (G+'papers/relay-2026-12-25/Inside-R159/Width.md','Geometry from gaps'),
+        (G+'papers/relay-2026-12-25/Inside-R159/Evidence.md','A published figure'),
+        ('records/Inside-R158/index.html','R158 · Compare two fits'),
+        (G+'proofs/relay141.md','Lean coverage'),
+        ('ida-invitation.html','IDA · Try the comparison'),
+        (G+'apps/ida-lab/Invitation/README.md','IDA · The proposed experiment')])
+
 def detector_reading():
     return row('25 December · A moving detector', 'What does the timing of a signal tell us that its average hides? A separate IDA study asks how much a prompted report can reveal about a quiet pause.', [
         ('records/Inside-R157/index.html','R157 · Compare motion laws'),
@@ -399,8 +425,9 @@ def detector_reading():
 
 def reading():
     body=op('Reading guide','Read in the right order','Start with the question. Read the current limits before the original arguments. Each paper keeps its original date and wording.')
+    body+=patch_reading()
     body+=detector_reading()
-    body+=row('25 December · The nineteenth reading', 'Can finite spectra test a common law of motion?', [('records/Inside-R155/index.html','Try R155'), (G+'papers/relay-2026-12-25/README.md','R141–R157'), (G+'proofs/relay141.md','Proofs'), ('ida-asking.html','IDA · Asking')])
+    body+=row('25 December · The nineteenth reading', 'Can finite spectra test a common law of motion?', [('records/Inside-R155/index.html','Try R155'), (G+'papers/relay-2026-12-25/README.md','R141–R159'), (G+'proofs/relay141.md','Proofs'), ('ida-asking.html','IDA · Asking')])
     body+=row('25 December · Two speeds and a fading wave', 'When does a successful transmission establish a common speed?', [(G+'papers/relay-2026-12-25/R145.md','R145 · Clock'),(G+'papers/relay-2026-12-25/R146.md','R146 · Stability'),(G+'papers/relay-2026-12-25/R147.md','R147 · Decay'),('records/Inside-R147/index.html','Try the experiment'),(G+'apps/ida-lab/Coordination/README.md','IDA · Memory'),(G+'apps/ida-lab/TimingReplay/README.md','IDA · Timing')])
     body+=row('25 December · A spin echo and an IDA puzzle', 'Two independent studies ask what must travel and what must be retained.', [('records/Inside-R144/index.html','Try R144'),(G+'papers/relay-2026-12-25/R144.md','Guide and archive'),('ida-code.html','IDA puzzle'),(G+'apps/ida-lab/ReturnCode/README.md','Protocol')])
     body+=row('25 December · Earliest return', 'R143 bounds the time needed for local evidence and constructs a receiver that approaches the limit.', [('records/Inside-R143/index.html','Try R143'),(G+'papers/relay-2026-12-25/R143.md','Guide and archive'),(G+'proofs/relay141.md','Lean'),(G+'papers/relay-2026-12-25/Inside-R143/Checks.md','Checks')])
@@ -433,8 +460,9 @@ def reading():
 
 def history():
     body=op('History and provenance','Earlier work, in context','Past editions keep their dates and original verdicts. Use the reading guide for the current account and this page to trace what changed.')
+    body+=patch_reading()
     body+=detector_reading()
-    body+=row('25 December · The nineteenth reading', 'Can finite spectra test a common law of motion?', [('records/Inside-R155/index.html','Try R155'), (G+'papers/relay-2026-12-25/README.md','R141–R157'), (G+'proofs/relay141.md','Proofs'), ('ida-asking.html','IDA · Asking')])
+    body+=row('25 December · The nineteenth reading', 'Can finite spectra test a common law of motion?', [('records/Inside-R155/index.html','Try R155'), (G+'papers/relay-2026-12-25/README.md','R141–R159'), (G+'proofs/relay141.md','Proofs'), ('ida-asking.html','IDA · Asking')])
     body+=row('25 December · Two speeds and a fading wave', 'When does a successful transmission establish a common speed?', [(G+'papers/relay-2026-12-25/R145.md','R145 · Clock'),(G+'papers/relay-2026-12-25/R146.md','R146 · Stability'),(G+'papers/relay-2026-12-25/R147.md','R147 · Decay'),('records/Inside-R147/index.html','Try the experiment'),(G+'apps/ida-lab/Coordination/README.md','IDA · Memory'),(G+'apps/ida-lab/TimingReplay/README.md','IDA · Timing')])
     body+=row('25 December · A spin echo and an IDA puzzle', 'Two independent studies ask what must travel and what must be retained.', [('records/Inside-R144/index.html','Try R144'),(G+'papers/relay-2026-12-25/R144.md','Guide and archive'),('ida-code.html','IDA puzzle'),(G+'apps/ida-lab/ReturnCode/README.md','Protocol')])
     body+=row('25 December · Earliest return', 'R143 bounds the time needed for local evidence and constructs a receiver that approaches the limit.', [('records/Inside-R143/index.html','Try R143'),(G+'papers/relay-2026-12-25/R143.md','Guide and archive'),(G+'proofs/relay141.md','Lean'),(G+'papers/relay-2026-12-25/Inside-R143/Checks.md','Checks')])

@@ -1,5 +1,11 @@
 # What changed through 25 December 2026
 
+## What survives when calibration is incomplete?
+
+[R158](../papers/relay-2026-12-25/R158.md) follows three energy levels. Two different mass assignments fit the first three readings, including rest. At a third moving setting their predictions split. [R159](../papers/relay-2026-12-25/R159.md) reconstructs a reading from two short waves, then asks [which geometry can be inferred from gaps](../papers/relay-2026-12-25/Inside-R159/Width.md). The [30-site trial](../papers/relay-2026-12-25/Inside-R159/Trial.md) uses synthetic inputs. A [published lattice simulation](../papers/relay-2026-12-25/Inside-R159/Evidence.md) leaves the direction of change in the gap ratios unresolved at the displayed precision.
+
+[IDA · The smallest useful reading](../apps/ida-lab/Invitation/README.md) asks whether knowing that a task changed would help decide when to offer a reminder. The [calculation](../apps/ida-lab/Invitation/Choice.md) distinguishes what a signal could be worth if all response rates were known from what a rule chosen today can guarantee. All figures in this comparison are invented.
+
 ## Measuring with a finite instrument
 
 [R156](../papers/relay-2026-12-25/R156.md) and [R157](../papers/relay-2026-12-25/R157.md) replace the requirement to see every energy level with explicit preparation or coupling assumptions. [Three tracked levels](../papers/relay-2026-12-25/Inside-R157/Motion.md) let a moving instrument test the order of two readings without transferring a clock rate. The tests use constructed systems.

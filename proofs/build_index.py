@@ -36,7 +36,7 @@ OBSERVATION = "papers/observation-2026-12-24"
 HOLDING = "papers/records-2026-12-25"
 SIGNAL = "papers/signal-2026-12-25"
 RELAY = "papers/relay-2026-12-25"
-RELAY_STUDIES = range(141, 158)
+RELAY_STUDIES = range(141, 160)
 RELAY_TITLE = f"R{RELAY_STUDIES[0]}–R{RELAY_STUDIES[-1]} · Readers, recoil and signal geometry"
 # The IDA lab already publishes these three Lean files and their reports.
 # Match full paths: the R128 Offer study also has a file called Choice.lean.
@@ -113,9 +113,9 @@ LIBS = [
     ("signal", "What can a physical signal tell its reader?", SIGNAL, "",
      "R128–R140. The studies ask which observations distinguish models, when reaction rules constrain motion and how a finite source can supply a signal. The Lean statements check specific implications under their stated premises. The wave calculations, numerical examples and physical tests have separate evidence."),
     ("relay141", RELAY_TITLE, RELAY, "",
-     "R141–R147 cover reader timing, records of a route, return costs and transmission with decay. R148–R151 compare energy splits, recoil, pulse order and reflections. R152–R155 test finite records, pulse preparation, reaction thresholds and conditions for a common signal cone. R156 asks which states one preparation can reach. R157 tests a candidate law with a fixed detector and compares energy gaps in motion. Lean checks individual implications under stated assumptions. The apparatus, numerical tests and physical interpretation have separate arguments."),
+     "R141–R147 cover reader timing, records of a route, return costs and transmission with decay. R148–R151 compare energy splits, recoil, pulse order and reflections. R152–R155 test finite records, pulse preparation, reaction thresholds and conditions for a common signal cone. R156 asks which states one preparation can reach. R157 tests a candidate law with a fixed detector and compares energy gaps in motion. R158 asks when three tracked levels determine a mass scale. R159 studies the cost of a local reading and the conditions under which gaps imply a shared geometry. Lean checks individual implications under stated assumptions. The apparatus, numerical tests and physical interpretation have separate arguments."),
     ("idalab", "IDA · Value of an additional observation", "apps/ida-lab", "",
-     "Conditional bounds on a binary choice. Choice uses cue laws and losses. Reach uses group counts. Choice.Choice bounds the effect of changing offer probabilities and the possible advantage over the better constant action. Match.Timing compares a timing rule with a random schedule that matches the probability of an early offer within each group. ReturnChoice checks the ceiling on selective prompting and inequalities used with published correlations. ReturnCode counts the answers recoverable from a fixed note and a finite state. SideRecord checks exact reconstruction when either coordinate may return. The timing replay uses synthetic events. Pairings bounds what separate outcome counts can tell us about the same people. Wear includes the cost of wearing a device. Asking allows the question itself to change who returns. Pause bounds what follows when a possible report can differ from the experience in quiet. Benefit to people remains an empirical question."),
+     "Conditional bounds on a binary choice. Choice uses cue laws and losses. Reach uses group counts. Choice.Choice bounds the effect of changing offer probabilities and the possible advantage over the better constant action. Match.Timing compares a timing rule with a random schedule that matches the probability of an early offer within each group. ReturnChoice checks the ceiling on selective prompting and inequalities used with published correlations. ReturnCode counts the answers recoverable from a fixed note and a finite state. SideRecord checks exact reconstruction when either coordinate may return. The timing replay uses synthetic events. Pairings bounds what separate outcome counts can tell us about the same people. Wear includes the cost of wearing a device. Asking allows the question itself to change who returns. Pause bounds what follows when a possible report can differ from the experience in quiet. Invitation compares rules chosen before missing outcomes are known. Benefit to people remains an empirical question."),
 ]
 LIBRARIES = [dict(id=i,title=t,root=d,workflow=f".github/workflows/{w}.yml" if w else "",scope=s)
              for i,t,d,w,s in LIBS]
@@ -577,7 +577,7 @@ def landing(d):
         f"**{len(d['files'])} source files · {len(rows)-private:,} public theorems and lemmas · {private} private helpers**","",
         "Find a precise statement, see which programme claims cite it, and identify its workflow or local checks. "
         "Every declaration link opens its first line. Read the premises in the source before using the result.","",
-        f"[{RELAY_TITLE}](relay141.md) · [IDA · Paired outcomes, wear, questions and the quiet pause](idalab.md#four-tests-of-the-measurement)","",
+        f"[{RELAY_TITLE}](relay141.md) · [IDA · When to offer a reminder](idalab.md#choosing-before-the-answers-are-known) · [Four tests of the measurement](idalab.md#four-tests-of-the-measurement)","",
         "[IDA · Return cues](../apps/ida-lab/ReturnEvidence/README.md) · [Which digit returns?](../apps/ida-lab/Coordination/README.md) · [Synthetic timing replay](../apps/ida-lab/TimingReplay/README.md) · "
         f"[R128–R140 · From readings to signals](../docs/signal/README.md) · [{len(signal):,} new statements](signal.md) · "
         f"[R117–R127 · Measurement and memory](../{HOLDING}/README.md) · [{len(holding):,} new statements](holding.md) · "
@@ -619,6 +619,10 @@ def landing(d):
         ("How do swaps and repeated letters reduce the final word layer?", "Words.leading"),
         ("When does a vanishing alarm at every power certify the rule on the reachable space?", "Port.portLaw"),
         ("Why does the ratio of two gaps grow when all three squared energies rise equally?", "Port.ratioGrowth"),
+        ("How can curvature distinguish two fits at a third moving setting?", "Ray.thirdReading"),
+        ("Which two short waves recover every lag in the stated range?", "Patch.recover"),
+        ("What error cost is unavoidable on the same two blocks?", "Patch.optimal"),
+        ("Why does reversing a paired comparison remove the energy origins?", "Patch.gaps"),
         ("Can one sum recover two digits when either one is supplied later?", "SideRecord.sumWorks"),
         ("In the three-meter game, what advantage does delaying the measurement guarantee?", "BO100.Delay.advantage"),
         ("In the proposed model, how do record swaps change the overlap?", "LinkEcho.product_law"),
@@ -632,6 +636,8 @@ def landing(d):
         ("If asking can change who returns, which joint rates remain possible?", "Asking.identified"),
         ("What if a report and the experience in quiet can disagree?", "Quiet.sharp"),
         ("What remains identifiable without a limit on that disagreement?", "Quiet.unrestricted"),
+        ("Which completions give the worst gain of a fixed invitation rule?", "Invitation.attained"),
+        ("How much uncertainty can a balanced choice absorb in one group?", "Invitation.price"),
         ("What does the two-rate model predict about the effect of an action?", "ReturnModel.elimination"),
         ("How far apart can two groups be after incomplete follow-up?", "IDAFollowUp.sharp_difference_bounds"),
         ("Can finite follow-up establish that an advantage lasts indefinitely?", "IDAFollowUp.finite_follow_up_cannot_decide")]:
@@ -754,10 +760,23 @@ def page(d,lib):
                     f"R157 uses {loc(names['Port.portLaw'])} to relate vanishing alarm amplitudes at every power to identities on the reachable space. "
                     f"The [study](../{RELAY}/Inside-R157/README.md) supplies the detector construction, recursion and coverage arguments. "
                     f"{loc(names['Port.ratioGrowth'])} checks a separate [three-level motion test](../{RELAY}/Inside-R157/Motion.md) under equal positive increments of squared energy.", "",
+                    "## What an observer can read locally", "",
+                    f"In [R158](../{RELAY}/Inside-R158/README.md), two mass assignments can agree at rest and two moving settings. "
+                    f"{loc(names['Ray.thirdReading'])} checks the contradiction at an interior setting given continuity and a curvature bound. "
+                    "The paper derives those conditions for the inverse curves.", "",
+                    f"In [R159](../{RELAY}/Inside-R159/README.md), {loc(names['Patch.recover'])} and {loc(names['Patch.optimal'])} check the two-block formula and its error cost. "
+                    f"{loc(names['Patch.gaps'])} removes the separate energy origins. The [proof using widths](../{RELAY}/Inside-R159/Width.md) "
+                    f"requires additional spectral and limit arguments. The [published scan](../{RELAY}/Inside-R159/Evidence.md) leaves even the direction of change of the ratios unresolved.", "",
                     "## Lean sources", "",
                     f"**{len(files)} sources · {sum(f['theorems'] for f in files):,} theorems and lemmas**", ""])
     if lib["id"]=="idalab":
+        names = {t["name"]:t for t in d["theorems"] if t["library"]=="idalab"}
         top.extend(["[Lab and protocol](../apps/ida-lab/README.md) · [Earlier IDA models](ida/README.md) · [Try the lab](https://thantiklermcirony.github.io/bounded-observer/ida-lab.html)", "",
+                    "## Choosing before the answers are known", "",
+                    "In [Invitation](../apps/ida-lab/Invitation/README.md) the person first agrees that either an optional offer or quiet is acceptable. "
+                    f"{loc(names['Invitation.attained'])} gives the worst gain of a fixed rule across all allowed completions of missing outcomes. "
+                    f"{loc(names['Invitation.best'])} bounds the guarantee when one group is uncertain. "
+                    "The [paper](../apps/ida-lab/Invitation/Choice.md) derives the allocation across groups. [Checks](../apps/ida-lab/Invitation/Checks.md) use invented values.", "",
                     "## Four tests of the measurement", "",
                     "| Study | Question | Lean result | Replay |", "| --- | --- | --- | --- |",
                     "| [Pairings](../apps/ida-lab/Pairings/README.md) | What can two separate outcome rates tell us about their overlap? | [Attainable bounds](#pairingschoice) | [Checks](../apps/ida-lab/Pairings/Checks.md) |",
