@@ -8,6 +8,12 @@ A busy mind and a focused one might give a device the same reading. Would the pe
 
 ## Can someone set a task down and still come back?
 
+**[Try the four routes in A pause by the water](https://thantiklermcirony.github.io/bounded-observer/ida-pause.html)**. Sort parcels for a ferry. Step away, stay with the puzzle or change your plan. Every return offers the same instruction card. Vary when you hear about it and whether a question interrupts the break. This offline rehearsal saves no answers. Knowing the design in advance means you cannot test the effect of real uncertainty here.
+
+**What can the numbers tell us?** In [two invented populations](Pause/Strata.md), half would report chosen attention with acceptable effort if asked. Half would return to the task if left quiet. How many would do both under those alternatives? Keeping one detail from before assignment narrows the possible overlap from **0–50%** to **0–20%** in the first example and **30–50%** in the second. Even an exact report leaves a separate question about experience in quiet.
+
+[Study proposal and limits](Pause/README.md) · [Lean proof of the mismatch bound](Pause/Quiet.lean) · [Reproduce the checks](Pause/Checks.md) · [Pause ZIP](IDA-Pause.zip) · [Digest](IDA-Pause.zip.sha256)
+
 A person might welcome a reminder but find a question about their attention distracting. We want to know whether they could give attention to what they chose, at an effort they found acceptable, and return if they wanted to. Three [interactive comparisons](https://thantiklermcirony.github.io/bounded-observer/ida-lab.html#centre-checks) show why those questions need separate measurements.
 
 | Try the comparison | What the evidence allows | Offline visual, code and checks |

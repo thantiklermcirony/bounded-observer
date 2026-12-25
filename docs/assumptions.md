@@ -1,5 +1,14 @@
 # What follows from the law?
 
+**[R156–R157 · The instrument](../papers/relay-2026-12-25/R157.md)**
+
+| Result | What is still supplied |
+|---|---|
+| [One starting state](../papers/relay-2026-12-25/Inside-R156/README.md) | Calibrated controls, a common rich mixture and exact energy moments. Only the reachable space is covered. |
+| [One alarm](../papers/relay-2026-12-25/Inside-R157/README.md) | Candidate coefficients, coherent access to all affine generators and an ideal probability on an interval. Finite resolution can miss an arbitrarily weak signal. |
+| [Three levels](../papers/relay-2026-12-25/Inside-R157/Motion.md) | Common momentum across mass branches, identified gaps, calibrated additive changes. Equality of ratios can give the shape of a quadratic form up to scale. A monotone radial relabelling can pass that shape test. |
+| [IDA pause](../apps/ida-lab/Pause/README.md) | The report a person would give if interrupted need not describe their unprompted experience. A quantitative link needs a bound on disagreement. The demonstration has no participant results. |
+
 **[R148–R155 · Interactions and geometry](../papers/relay-2026-12-25/README.md)**
 
 | Result | Additional assumptions or limits |

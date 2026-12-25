@@ -1,8 +1,8 @@
-# R141–R155 · Readers, recoil and signal geometry
+# R141–R157 · Readers, recoil and signal geometry
 
 [Proof directory](README.md) · [Claim crosswalk](claims.md) · [Source folder](../papers/relay-2026-12-25/)
 
-R141–R147 cover reader timing, records of a route, return costs and transmission with decay. R148–R151 compare energy splits, recoil, pulse order and reflections. R152–R155 test finite records, pulse preparation, reaction thresholds and conditions for a common signal cone. Lean checks particular implications under stated assumptions. Each study distinguishes these from written arguments, numerical tests and proposed physical interpretations.
+R141–R147 cover reader timing, records of a route, return costs and transmission with decay. R148–R151 compare energy splits, recoil, pulse order and reflections. R152–R155 test finite records, pulse preparation, reaction thresholds and conditions for a common signal cone. R156 asks which states one preparation can reach. R157 tests a candidate law with a fixed detector and compares energy gaps in motion. Lean checks individual implications under stated assumptions. The apparatus, numerical tests and physical interpretation have separate arguments.
 
 ## Guides and checks
 
@@ -23,10 +23,18 @@ R141–R147 cover reader timing, records of a route, return costs and transmissi
 | [R153](../papers/relay-2026-12-25/R153.md) | [Can a finite instrument prepare what it predicts?](../papers/relay-2026-12-25/Inside-R153/README.md) | [Checks](../papers/relay-2026-12-25/Inside-R153/Checks.md) | 7 |
 | [R154](../papers/relay-2026-12-25/R154.md) | [Can a threshold fix the geometry of waves and matter together?](../papers/relay-2026-12-25/Inside-R154/README.md) | [Checks](../papers/relay-2026-12-25/Inside-R154/Checks.md) | 26 |
 | [R155](../papers/relay-2026-12-25/R155.md) | [Can the ability to shed a pair select a common geometry?](../papers/relay-2026-12-25/Inside-R155/README.md) | [Checks](../papers/relay-2026-12-25/Inside-R155/Checks.md) | 22 |
+| [R156](../papers/relay-2026-12-25/R156.md) | [How many turns reveal a hidden energy law?](../papers/relay-2026-12-25/Inside-R156/README.md) | [Checks](../papers/relay-2026-12-25/Inside-R156/Checks.md) | 21 |
+| [R157](../papers/relay-2026-12-25/R157.md) | [One alarm for a candidate energy law](../papers/relay-2026-12-25/Inside-R157/README.md) | [Checks](../papers/relay-2026-12-25/Inside-R157/Checks.md) | 23 |
+
+## From one preparation to one detector
+
+R156 uses [`Turn.certify`](../papers/relay-2026-12-25/Inside-R156/Turn.lean#L49) for the finite quadratic test and [`Words.leading`](../papers/relay-2026-12-25/Inside-R156/Words.lean#L122) for the last layer of spatial words. The [paper](../papers/relay-2026-12-25/Inside-R156/README.md) explains how the preparation and energy moments give these inputs.
+
+R157 uses [`Port.portLaw`](../papers/relay-2026-12-25/Inside-R157/Port.lean#L276) to relate vanishing alarm amplitudes at every power to identities on the reachable space. The [study](../papers/relay-2026-12-25/Inside-R157/README.md) supplies the detector construction, recursion and coverage arguments. [`Port.ratioGrowth`](../papers/relay-2026-12-25/Inside-R157/Port.lean#L332) checks a separate [three-level motion test](../papers/relay-2026-12-25/Inside-R157/Motion.md) under equal positive increments of squared energy.
 
 ## Lean sources
 
-**19 sources · 210 theorems and lemmas**
+**22 sources · 254 theorems and lemmas**
 
 | Module | Purpose | Named results |
 | --- | --- | ---: |
@@ -49,6 +57,9 @@ R141–R147 cover reader timing, records of a route, return costs and transmissi
 | [Inside-R153.Pulse](#inside-r153pulse) | Can a finite instrument prepare what it predicts? | 7 |
 | [Inside-R154.Pair](#inside-r154pair) | Can a threshold fix the geometry of waves and matter together? | 26 |
 | [Inside-R155.Triples](#inside-r155triples) | Can the ability to shed a pair select a common geometry? | 22 |
+| [Inside-R156.Turn](#inside-r156turn) | How many turns reveal a hidden energy law? | 15 |
+| [Inside-R156.Words](#inside-r156words) | Sorting words with one exceptional letter | 6 |
+| [Inside-R157.Port](#inside-r157port) | One alarm for a candidate energy law | 23 |
 
 ## Inside-R141.Delay.RelayGap
 
@@ -392,3 +403,68 @@ R141–R147 cover reader timing, records of a route, return costs and transmissi
 | [`Triples.converse`](../papers/relay-2026-12-25/Inside-R155/Triples.lean#L221) | — | — |
 | [`Triples.exchange`](../papers/relay-2026-12-25/Inside-R155/Triples.lean#L225) | Squared mismatch at a rebalanced threshold after subtracting the drift. | — |
 | [`Triples.noSurplus`](../papers/relay-2026-12-25/Inside-R155/Triples.lean#L231) | — | — |
+
+## Inside-R156.Turn
+
+[Open `papers/relay-2026-12-25/Inside-R156/Turn.lean`](../papers/relay-2026-12-25/Inside-R156/Turn.lean) · 217 lines · [Study](../papers/relay-2026-12-25/Inside-R156/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R156/Turn-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`Turn.evenPart`](../papers/relay-2026-12-25/Inside-R156/Turn.lean#L22) | The even part of the quartic of the traceless square. | — |
+| [`Turn.fiveReadings`](../papers/relay-2026-12-25/Inside-R156/Turn.lean#L30) | — | — |
+| [`Turn.twoDiagonals`](../papers/relay-2026-12-25/Inside-R156/Turn.lean#L42) | — | — |
+| [`Turn.certify`](../papers/relay-2026-12-25/Inside-R156/Turn.lean#L49) | A finite certificate for the entire vector-valued quadratic. Each diagonal pair is written as e\_i+e\_j, e\_i-e\_j. | — |
+| [`Turn.closes`](../papers/relay-2026-12-25/Inside-R156/Turn.lean#L74) | If a real linear operator kills a subspace containing the cyclic span and the cyclic span contains the support, the identity is global there. | — |
+| [`Turn.invariant`](../papers/relay-2026-12-25/Inside-R156/Turn.lean#L90) | — | — |
+| [`Turn.variance`](../papers/relay-2026-12-25/Inside-R156/Turn.lean#L112) | — | — |
+| [`Turn.detects`](../papers/relay-2026-12-25/Inside-R156/Turn.lean#L115) | — | — |
+| [`Turn.prefixSum`](../papers/relay-2026-12-25/Inside-R156/Turn.lean#L124) | Propagate the anticommutator through the earlier letters. | — |
+| [`Turn.applyWord`](../papers/relay-2026-12-25/Inside-R156/Turn.lean#L132) | — | — |
+| [`Turn.swap`](../papers/relay-2026-12-25/Inside-R156/Turn.lean#L139) | — | — |
+| [`Turn.liftInv`](../papers/relay-2026-12-25/Inside-R156/Turn.lean#L160) | — | — |
+| [`Turn.liftSq`](../papers/relay-2026-12-25/Inside-R156/Turn.lean#L168) | — | — |
+| [`Turn.liftMixed`](../papers/relay-2026-12-25/Inside-R156/Turn.lean#L175) | — | — |
+| [`Turn.liftConstant`](../papers/relay-2026-12-25/Inside-R156/Turn.lean#L187) | — | — |
+
+## Inside-R156.Words
+
+[Open `papers/relay-2026-12-25/Inside-R156/Words.lean`](../papers/relay-2026-12-25/Inside-R156/Words.lean) · 155 lines · [Study](../papers/relay-2026-12-25/Inside-R156/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R156/Words-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`Words.swap_decreases`](../papers/relay-2026-12-25/Inside-R156/Words.lean#L23) | Removing an adjacent inversion strictly lowers the weight. | — |
+| [`Words.index_bound`](../papers/relay-2026-12-25/Inside-R156/Words.lean#L39) | Such a word reaches B by index d if it has that many letters. | — |
+| [`Words.final_block`](../papers/relay-2026-12-25/Inside-R156/Words.lean#L50) | Every letter remaining after the first d positions must be B. | — |
+| [`Words.all_words`](../papers/relay-2026-12-25/Inside-R156/Words.lean#L66) | The rules apply only at the cutoff length. An inverted pair may be swapped in the premise, an adjacent spatial square suffices, and the final 2s copies of B may be reduced at the root. No confluence assumption is used. | — |
+| [`Words.first_zero`](../papers/relay-2026-12-25/Inside-R156/Words.lean#L99) | Enumerate a preferred spatial letter first. A strictly increasing full list starts there. | — |
+| [`Words.leading`](../papers/relay-2026-12-25/Inside-R156/Words.lean#L122) | The sharp-depth argument. Here every letter is spatial, including the last. | — |
+
+## Inside-R157.Port
+
+[Open `papers/relay-2026-12-25/Inside-R157/Port.lean`](../papers/relay-2026-12-25/Inside-R157/Port.lean) · 386 lines · [Study](../papers/relay-2026-12-25/Inside-R157/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R157/Port-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`Port.armElimination`](../papers/relay-2026-12-25/Inside-R157/Port.lean#L34) | — | — |
+| [`Port.compare`](../papers/relay-2026-12-25/Inside-R157/Port.lean#L42) | — | — |
+| [`Port.commuteSquare`](../papers/relay-2026-12-25/Inside-R157/Port.lean#L46) | — | — |
+| [`Port.noLower`](../papers/relay-2026-12-25/Inside-R157/Port.lean#L62) | — | — |
+| [`Port.earlier`](../papers/relay-2026-12-25/Inside-R157/Port.lean#L83) | — | — |
+| [`Port.leadingResponse`](../papers/relay-2026-12-25/Inside-R157/Port.lean#L86) | — | — |
+| [`Port.reveal`](../papers/relay-2026-12-25/Inside-R157/Port.lean#L93) | — | — |
+| [`Port.follow`](../papers/relay-2026-12-25/Inside-R157/Port.lean#L101) | — | — |
+| [`Port.sensor`](../papers/relay-2026-12-25/Inside-R157/Port.lean#L118) | — | — |
+| [`Port.prefixTest`](../papers/relay-2026-12-25/Inside-R157/Port.lean#L124) | Exact equivalence up to any finite cutoff. | — |
+| [`Port.dark`](../papers/relay-2026-12-25/Inside-R157/Port.lean#L142) | — | — |
+| [`Port.moveSquare`](../papers/relay-2026-12-25/Inside-R157/Port.lean#L156) | — | — |
+| [`Port.productSquare`](../papers/relay-2026-12-25/Inside-R157/Port.lean#L171) | The centered square after removing the shift. | — |
+| [`Port.survives`](../papers/relay-2026-12-25/Inside-R157/Port.lean#L177) | — | — |
+| [`Port.budget`](../papers/relay-2026-12-25/Inside-R157/Port.lean#L184) | — | — |
+| [`Port.liftInv`](../papers/relay-2026-12-25/Inside-R157/Port.lean#L202) | — | — |
+| [`Port.liftSq`](../papers/relay-2026-12-25/Inside-R157/Port.lean#L210) | — | — |
+| [`Port.liftMixed`](../papers/relay-2026-12-25/Inside-R157/Port.lean#L217) | — | — |
+| [`Port.liftConstant`](../papers/relay-2026-12-25/Inside-R157/Port.lean#L229) | — | — |
+| [`Port.portLaw`](../papers/relay-2026-12-25/Inside-R157/Port.lean#L276) | A complete transfer theorem under the triangular and spatial coverage lemmas. U is the reachable space, L the last word layer. | — |
+| [`Port.lowerGain`](../papers/relay-2026-12-25/Inside-R157/Port.lean#L323) | Lower positive levels gain more under an equal squared increment. | — |
+| [`Port.ratioGrowth`](../papers/relay-2026-12-25/Inside-R157/Port.lean#L332) | The ratio of two anchored gaps strictly increases along a ray. | — |
+| [`Port.squaredOffset`](../papers/relay-2026-12-25/Inside-R157/Port.lean#L358) | — | — |

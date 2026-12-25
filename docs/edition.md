@@ -1,5 +1,11 @@
 # What changed through 25 December 2026
 
+## Measuring with a finite instrument
+
+[R156](../papers/relay-2026-12-25/R156.md) and [R157](../papers/relay-2026-12-25/R157.md) replace the requirement to see every energy level with explicit preparation or coupling assumptions. [Three tracked levels](../papers/relay-2026-12-25/Inside-R157/Motion.md) let a moving instrument test the order of two readings without transferring a clock rate. The tests use constructed systems.
+
+[IDA · A pause by the water](../apps/ida-lab/Pause/README.md) makes four versions of an interruption visible. The [group bound](../apps/ida-lab/Pause/Strata.md) shows how the same average can hide opposite changes. No equipment or health benefit is inferred.
+
 ## From moving laboratories to nineteen readings
 
 [R148–R155](../papers/relay-2026-12-25/README.md) follow hidden recoil through to a comparison of individual particle energies. [R155](../papers/relay-2026-12-25/Inside-R155/README.md) connects a network of emission conditions with a common geometry of motion. In the finite matrix model, complete spectra at 19 settings suffice in three dimensions. It leaves the physical reach of the comparisons open. See [what Lean verifies](../papers/relay-2026-12-25/Inside-R155/Checks.md).

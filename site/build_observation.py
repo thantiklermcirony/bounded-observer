@@ -29,7 +29,29 @@ def signal_panel(profile):
     read=base+signal.READ
     site=d.BASE
     figure=(d.RAW if profile else '')+'site/media/r140-record.svg'
-    text=f"""## Can a finite set of readings reveal a common geometry?
+    text=f"""## Can a moving instrument test its own law of motion?
+
+**[R157 · Try the moving detector]({site}records/Inside-R157/index.html)**. In a simulation, two proposed energy laws give the same long-run alarm probability, **3.295%**. Timing separates them. Take three labelled energy levels and divide the widest gap by the gap between the two lowest levels. As momentum doubles along one direction, one ratio rises from **5.18 to 5.45**. The other falls from **4.87 to 4.77**.
+
+**The fall rules out the relativistic square-root law for the second example.** The ratio must rise if all three levels share the same momentum in each run and follow that law. The clocks can run at different rates between runs. In three dimensions, matching the ratio along six specified directions gives a candidate geometry of the momentum settings up to scale. Establishing the common momentum and identifying the levels independently are open experimental problems.
+
+[Why the ratio must rise]({base}papers/relay-2026-12-25/Inside-R157/Motion.md) · [Lean proof]({base}papers/relay-2026-12-25/Inside-R157/Port.lean) · [What was checked]({base}papers/relay-2026-12-25/Inside-R157/Checks.md) · [R157 files and download]({base}papers/relay-2026-12-25/R157.md)
+
+### How much of a system can one starting state reveal?
+
+* **[R156 · Try the third turn]({site}records/Inside-R156/index.html)**. Two preparation steps can still hide a difference. In three dimensions, histories of up to three steps suffice for [this test]({base}papers/relay-2026-12-25/Inside-R156/README.md) on the reachable states of a finite quantum model with a generator linear in momentum plus a constant. It needs a specified mixture of histories and exact energy moments through order four at 19 final settings. [R156 download and checks]({base}papers/relay-2026-12-25/R156.md) · [Cost at finite precision]({base}papers/relay-2026-12-25/Inside-R157/Limit.md)
+* **[R157 · One alarm]({base}papers/relay-2026-12-25/Inside-R157/README.md)**. With coherent access to the generators of that model, one fixed network stays exactly dark throughout a time interval if and only if the proposed energy identities hold on every reachable state. A long hidden chain can make a defect arbitrarily difficult to see in a finite trial.
+
+### What can a quiet break tell us?
+
+**[IDA · Take a pause by the water]({site}ida-pause.html)**. Leave a parcel puzzle and come back. Four routes vary when a reminder is confirmed and whether a question interrupts the break. The same card is available on return. This walkthrough saves no answers.
+
+Who would report being able to focus as they chose with acceptable effort if asked, **and** return to the puzzle if left in quiet? In [two invented populations]({base}apps/ida-lab/Pause/Strata.md), all the pooled rates agree. Keep one detail recorded before assignment and the possible shares separate into **0–20%** and **30–50%**. [Why a report can still differ from a quiet experience]({base}apps/ida-lab/Pause/README.md) · [Lean proof of the mismatch bound]({base}apps/ida-lab/Pause/Quiet.lean)
+
+<details>
+<summary>R148–R155 · From moving observers to a common geometry, plus earlier IDA comparisons</summary>
+
+### Can a finite set of readings reveal a common geometry?
 
 **[Try the nineteenth reading]({site}records/Inside-R155/index.html)**. Two theories agree at 18 momentum settings, down to every energy level. Reverse one direction at setting 19. One predicts squared energies 12 and 15. The other predicts 9 and 18. These are constructed examples. Why can any finite check decide a law over infinitely many momenta?
 
@@ -44,6 +66,8 @@ def signal_panel(profile):
 | [R153 · Preparing the pulse]({base}papers/relay-2026-12-25/R153.md) and [R154 · Two beams]({site}records/Inside-R154/index.html) | The energy to create two particles can conceal the individual motion laws. R155 supplies those laws with additional assumptions. |
 
 **[IDA · Can asking change who returns?]({site}ida-asking.html)** A break can end with the same number returning to a task and different people doing so. Try the [bounds and study replay]({base}apps/ida-lab/Asking/README.md), [compare possible pairings]({site}ida-pairings.html) or [test whether a sensor could help enough]({site}ida-wear.html). The calculators use invented examples. Whether IDA helps people settle remains open.
+
+</details>
 
 <details>
 <summary>R141–R147 · How a signal reaches a clock</summary>
@@ -246,9 +270,11 @@ def update(target, profile, total, count25, index, check):
         raise ValueError(f'Check proof totals in {target}')
     if not profile and signal.READ+'README.md' not in before:
         before = before.replace(' · [Search the proofs]',f' · [{signal.SPAN}]({signal.READ}README.md) · [Search the proofs]')
-    if not profile and '[R141–R155]' not in before:
+    if not profile:
+        # Replace the previous collected range as well as early single-study links.
+        before = re.sub(r' · \[R141–R\d+\]\(papers/relay-2026-12-25/README.md\)', '', before)
         before = re.sub(r' · \[R141\]\(papers/relay-2026-12-25/R141.md\).*? · \[Search the proofs\]', ' · [Search the proofs]', before)
-        before = before.replace(' · [Search the proofs]', ' · [R141–R155](papers/relay-2026-12-25/README.md) · [Search the proofs]')
+        before = before.replace(' · [Search the proofs]', f' · [R141–R{signal.CURRENT}](papers/relay-2026-12-25/README.md) · [Search the proofs]')
     old, lab = headline(profile,count25).split('**[IDA · Recoverability Lab]',1)
     latest = signal_panel(profile)+'\n\n### How would a person use a record?\n\n**[IDA · Recoverability Lab]'+lab+'\n\n<details>\n<summary>R117–R127 · The cost of keeping the first answer</summary>\n\n'+old.strip()+'\n\n</details>'
     if profile:
@@ -335,7 +361,7 @@ def readings(check,obs=obs):
 
 
 def ida_tools(check):
-    for name in ('Wear', 'Pairings', 'Asking'):
+    for name in ('Wear', 'Pairings', 'Asking', 'Pause'):
         source = f'apps/ida-lab/{name}/'
         target = d.ROOT / 'site' / f'ida-{name.lower()}.html'
         page = (d.ROOT / source / 'index.html').read_text('utf8')
@@ -354,7 +380,7 @@ def ida_tools(check):
         page = d.put(page,target.name)
         if check:
             if target.read_text('utf8') != page:
-                raise ValueError(f'Stale IDA calculator {target}')
+                raise ValueError(f'Stale IDA page {target}')
         elif not target.exists() or target.read_text('utf8') != page:
             target.write_text(page, encoding='utf8', newline='\n')
 

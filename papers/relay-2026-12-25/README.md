@@ -1,8 +1,12 @@
 # From two marks to a common geometry
 
-**Daniel John Murray · The Bounded Observer · R141–R155 · 25 December 2026 · Ongoing research**
+**Daniel John Murray · The Bounded Observer · R141–R157 · 25 December 2026 · Ongoing research**
 
 [Interactive collection](https://thantiklermcirony.github.io/bounded-observer/records.html#relay) · [Proof directory](../../proofs/relay141.md) · [Previous collection](../signal-2026-12-25/README.md) · [Programme](../../README.md)
+
+**Can you reconstruct the shape of motion without synchronized clocks?** Follow three energy levels of a moving instrument. Divide the larger gap from the lowest level by the smaller one. Under a common positive squared increment, the ratio must rise. A second model with the same average alarm reading turns down. [Move the instrument](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R157/index.html) · [See the three-level proof](Inside-R157/Motion.md) · [How six directions give the shape](Inside-R157/shell.txt)
+
+That comparison assumes we can identify the levels and give them the same momentum. [R156](Inside-R156/README.md) and [R157](Inside-R157/README.md) ask how to test internal energy laws starting from just one state. The two designs require different access to the system. How to establish the necessary control and calibration in nature remains open.
 
 Two models of matter give **exactly the same list of energies at 18 settings**. At the nineteenth, one gives squared energies of 12 and 15. The other gives 9 and 18. The difference tells us whether the same rule for measuring momentum works for both kinds of particle in this example.
 
@@ -18,8 +22,9 @@ There is a second route to the result. Give a fast particle three shares of mome
 2. **Put the clock to one side.** A pulse that starts later and finishes earlier took less time. [R150](Inside-R150/Machine.md) turns that observation into a comparison between moving laboratories.
 3. **Let the mirror move.** In [R151](Inside-R151/README.md) a pulse changes the motion of the body used to measure it. Four reflections test a calibration rule. If the rule holds throughout an interval, it fixes the shape of the body's energy curve.
 4. **Let the beams make matter.** [R154](Inside-R154/Six.md) gives a way to predict the missing threshold in a table of beam pairs. [R155](Inside-R155/README.md) asks when one geometry must describe the energies of all the participating systems.
+5. **Put the instrument inside the picture.** [R156](Inside-R156/README.md) changes what can be prepared. [R157](Inside-R157/README.md) builds one fixed alarm, then [puts it in motion](Inside-R157/Motion.md). An exact null and a finite stretch of silence have different implications.
 
-## All fifteen studies
+## All seventeen studies
 
 Each title opens the paper. Each numbered guide links to its interactive example, archive and saved checks. For offline use, extract a study's ZIP and open its `index.html` with the other files beside it.
 
@@ -62,6 +67,13 @@ Each title opens the paper. Each numbered guide links to its interactive example
 |---|---|---|
 | [R154](R154.md) | [Can a threshold fix the geometry of waves and matter together?](Inside-R154/README.md) | At each threshold, increasing one beam's momentum and decreasing the other's by equal fractions must leave no surplus. [Stable matter can violate this premise](Inside-R154/Contact.md). A [second comparison](Inside-R154/Split.md) helps separate the individual particle laws. |
 | [R155](R155.md) | [Can the ability to shed a pair select a common geometry?](Inside-R155/README.md) | One route rules out persistent energy surpluses at high momentum across a connected network. The [finite route](Inside-R155/Finite.md) needs complete spectra. An allowed transition can remain [invisible to particular probes](Inside-R155/Rate.md). |
+
+### Can the instrument test the law?
+
+| Guide | Paper | What the instrument needs |
+|---|---|---|
+| [R156](R156.md) | [How many turns reveal a hidden energy law?](Inside-R156/README.md) | Common preparation histories, calibrated changes and energy moments. A third step can be essential in three dimensions. |
+| [R157](R157.md) | [One alarm for a candidate energy law](Inside-R157/README.md) | Coherent couplings to the whole generator. A [finite clock](Inside-R157/Apparatus.md) can write a reading, while a [weakly reached branch](Inside-R157/Limit.md) can make a real difference hard to see. See the [11-level simulator proposal](Inside-R157/Bench.md). |
 
 ## What has been checked?
 

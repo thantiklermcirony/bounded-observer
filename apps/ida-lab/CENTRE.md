@@ -12,6 +12,14 @@ A thought can be intense because it is important. A concentrated person and some
 
 **Proposed meaning.** A person can choose to remain with a thought, set it down or turn to a different activity, at a cost they find manageable. Rest can itself be the chosen activity. Measure the person's experience and what they were able to do separately. Keep disagreement visible. A physiological return to a reference has a different meaning.
 
+## Would knowing the next step is safe help you let go?
+
+**[Try A pause by the water](https://thantiklermcirony.github.io/bounded-observer/ida-pause.html)**. Leave a small parcel puzzle. On all four routes the same instruction card is waiting at return. Compare A and C to change when the card is confirmed. Compare A and B to add or remove a question during the pause. You can also stay with the task or change your plan. The walkthrough reveals all four routes up front and saves no answers.
+
+**[H] A reason to test this.** Sometimes rehearsing a thought may be a way to keep it available. The [proposed experiment](Pause/README.md) varies actual card timing, truthful disclosure and interruption independently. The walkthrough shows the four combinations with immediate access on return. Test attention and effort before the later disclosure. A card that only improves restarting would leave the claim about the pause unsupported.
+
+**[P] What an earlier record can resolve.** In [two invented populations](Pause/Strata.md) the pooled reports and return rates agree. Keeping a detail recorded before assignment puts the fraction who would report chosen attention with acceptable effort if asked and return if left quiet at **0–20%** in one and **30–50%** in the other. Neither range measures how quiet felt. If up to five in a hundred possible reports could disagree with the quiet experience in each population, the ranges for that experience together with return already touch. The [Lean proof](Pause/Quiet.lean) checks how any assumed mismatch widens the bounds. Five in a hundred comes from this example alone.
+
 ## Could the question itself be a reminder?
 
 Imagine putting down a puzzle to read a story. Someone asks whether you can give the story your attention. The question could bring the puzzle back to mind. In a separate [metronome experiment](Asking/README.md), people reported less mind-wandering on average when they could see exactly when questions were coming, yet their timing became more variable just before the questions. Both blocks contained questions. We still need a comparison with quiet.

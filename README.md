@@ -2,7 +2,7 @@
 
 # The Bounded Observer
 
-**Daniel John Murray · Ongoing research through R155 · 25 December 2026**
+**Daniel John Murray · Ongoing research through R157 · 25 December 2026**
 
 Before writing down what the world is made of, ask what someone inside it can do. Send a signal. Receive a return. Keep a mark. Compare it with another. **What mathematical structure must those comparisons have?**
 
@@ -10,10 +10,32 @@ Before writing down what the world is made of, ask what someone inside it can do
 
 [**Read the exact law**](papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L107) · [Where the size comes from](papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L215) · [Lean proof in both directions](papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L257) · [Prior work](papers/one-law-2026-12-17/REVIEWER_GUIDE.md)
 
-[**Explore the research through 25 December**](https://thantiklermcirony.github.io/bounded-observer/records.html) · [R01–R13](papers/records-2026-12-22/ORDER.md) · [R14](papers/witness-2026-12-22/README.md) · [R15](papers/window-2026-12-22/README.md) · [R16–R22](papers/memory-2026-12-23/README.md) · [R23–R36](papers/renewal-2026-12-23/README.md) · [R37–R40](papers/motion-2026-12-23/README.md) · [R41–R77](papers/measure-2026-12-24/README.md) · [R78–R101](papers/return-2026-12-24/README.md) · [R102–R116](docs/observation/README.md) · [R117–R127](docs/holding/README.md) · [R128–R140](docs/signal/README.md) · [R141–R155](papers/relay-2026-12-25/README.md) · [Search the proofs](https://thantiklermcirony.github.io/bounded-observer/records.html#find) · [Reproduce R117–R127](papers/records-2026-12-25/CHECKS.md)
+[**Explore the research through 25 December**](https://thantiklermcirony.github.io/bounded-observer/records.html) · [R01–R13](papers/records-2026-12-22/ORDER.md) · [R14](papers/witness-2026-12-22/README.md) · [R15](papers/window-2026-12-22/README.md) · [R16–R22](papers/memory-2026-12-23/README.md) · [R23–R36](papers/renewal-2026-12-23/README.md) · [R37–R40](papers/motion-2026-12-23/README.md) · [R41–R77](papers/measure-2026-12-24/README.md) · [R78–R101](papers/return-2026-12-24/README.md) · [R102–R116](docs/observation/README.md) · [R117–R127](docs/holding/README.md) · [R128–R140](docs/signal/README.md) · [R141–R157](papers/relay-2026-12-25/README.md) · [Search the proofs](https://thantiklermcirony.github.io/bounded-observer/records.html#find) · [Reproduce R117–R127](papers/records-2026-12-25/CHECKS.md)
 
 <!-- observation:begin -->
-## Can a finite set of readings reveal a common geometry?
+## Can a moving instrument test its own law of motion?
+
+**[R157 · Try the moving detector](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R157/index.html)**. In a simulation, two proposed energy laws give the same long-run alarm probability, **3.295%**. Timing separates them. Take three labelled energy levels and divide the widest gap by the gap between the two lowest levels. As momentum doubles along one direction, one ratio rises from **5.18 to 5.45**. The other falls from **4.87 to 4.77**.
+
+**The fall rules out the relativistic square-root law for the second example.** The ratio must rise if all three levels share the same momentum in each run and follow that law. The clocks can run at different rates between runs. In three dimensions, matching the ratio along six specified directions gives a candidate geometry of the momentum settings up to scale. Establishing the common momentum and identifying the levels independently are open experimental problems.
+
+[Why the ratio must rise](papers/relay-2026-12-25/Inside-R157/Motion.md) · [Lean proof](papers/relay-2026-12-25/Inside-R157/Port.lean) · [What was checked](papers/relay-2026-12-25/Inside-R157/Checks.md) · [R157 files and download](papers/relay-2026-12-25/R157.md)
+
+### How much of a system can one starting state reveal?
+
+* **[R156 · Try the third turn](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R156/index.html)**. Two preparation steps can still hide a difference. In three dimensions, histories of up to three steps suffice for [this test](papers/relay-2026-12-25/Inside-R156/README.md) on the reachable states of a finite quantum model with a generator linear in momentum plus a constant. It needs a specified mixture of histories and exact energy moments through order four at 19 final settings. [R156 download and checks](papers/relay-2026-12-25/R156.md) · [Cost at finite precision](papers/relay-2026-12-25/Inside-R157/Limit.md)
+* **[R157 · One alarm](papers/relay-2026-12-25/Inside-R157/README.md)**. With coherent access to the generators of that model, one fixed network stays exactly dark throughout a time interval if and only if the proposed energy identities hold on every reachable state. A long hidden chain can make a defect arbitrarily difficult to see in a finite trial.
+
+### What can a quiet break tell us?
+
+**[IDA · Take a pause by the water](https://thantiklermcirony.github.io/bounded-observer/ida-pause.html)**. Leave a parcel puzzle and come back. Four routes vary when a reminder is confirmed and whether a question interrupts the break. The same card is available on return. This walkthrough saves no answers.
+
+Who would report being able to focus as they chose with acceptable effort if asked, **and** return to the puzzle if left in quiet? In [two invented populations](apps/ida-lab/Pause/Strata.md), all the pooled rates agree. Keep one detail recorded before assignment and the possible shares separate into **0–20%** and **30–50%**. [Why a report can still differ from a quiet experience](apps/ida-lab/Pause/README.md) · [Lean proof of the mismatch bound](apps/ida-lab/Pause/Quiet.lean)
+
+<details>
+<summary>R148–R155 · From moving observers to a common geometry, plus earlier IDA comparisons</summary>
+
+### Can a finite set of readings reveal a common geometry?
 
 **[Try the nineteenth reading](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R155/index.html)**. Two theories agree at 18 momentum settings, down to every energy level. Reverse one direction at setting 19. One predicts squared energies 12 and 15. The other predicts 9 and 18. These are constructed examples. Why can any finite check decide a law over infinitely many momenta?
 
@@ -28,6 +50,8 @@ Before writing down what the world is made of, ask what someone inside it can do
 | [R153 · Preparing the pulse](papers/relay-2026-12-25/R153.md) and [R154 · Two beams](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R154/index.html) | The energy to create two particles can conceal the individual motion laws. R155 supplies those laws with additional assumptions. |
 
 **[IDA · Can asking change who returns?](https://thantiklermcirony.github.io/bounded-observer/ida-asking.html)** A break can end with the same number returning to a task and different people doing so. Try the [bounds and study replay](apps/ida-lab/Asking/README.md), [compare possible pairings](https://thantiklermcirony.github.io/bounded-observer/ida-pairings.html) or [test whether a sensor could help enough](https://thantiklermcirony.github.io/bounded-observer/ida-wear.html). The calculators use invented examples. Whether IDA helps people settle remains open.
+
+</details>
 
 <details>
 <summary>R141–R147 · How a signal reaches a clock</summary>
@@ -519,7 +543,7 @@ The [18 December experiments](experiments/2026-12-18-records/README.md) ask whet
 
 **Gravity.** A conditional first-order equation near a rest state depends on an additional agreement between two measurements. The critical open task is to predict the body’s response and the boundary response independently in the same system. [What remains open](papers/from-inside-2026-12-17/WHAT_IS_LEFT.md)
 
-The [proof index](proofs/README.md) covers **11,741 public theorems and lemmas across 1,110 Lean files** and lists 19 private helpers separately. The [new studies](proofs/signal.md) link each Lean source to its saved report. Several statements can support a single result. The [R78–R101 verification guide](papers/return-2026-12-24/CHECKS.md) separates the local checks from the main Lean workflows.
+The [proof index](proofs/README.md) covers **11,789 public theorems and lemmas across 1,114 Lean files** and lists 19 private helpers separately. The [new studies](proofs/signal.md) link each Lean source to its saved report. Several statements can support a single result. The [R78–R101 verification guide](papers/return-2026-12-24/CHECKS.md) separates the local checks from the main Lean workflows.
 
 This is a research programme awaiting independent review. A theorem checks an implication. Nature still has to meet its assumptions. The [register](registry/claims.json) separates **P** proved under stated conditions, **D** derivation awaiting review, **H** testable hypothesis and **F** failed extension. It covers selected claims. Failures retain their names.
 

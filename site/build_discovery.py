@@ -36,6 +36,14 @@ BUILT_BY["evidence.html"]="build_evidence.py"
 # Read current limits before the original release. Keep model context concise.
 WHOLE = [
     ("Current orientation", "README.md"),
+    ("R157 · One alarm for a candidate energy law", "papers/relay-2026-12-25/Inside-R157/README.md"),
+    ("R157 · Comparing three levels without a shared clock", "papers/relay-2026-12-25/Inside-R157/Motion.md"),
+    ("R157 · A finite clock", "papers/relay-2026-12-25/Inside-R157/Apparatus.md"),
+    ("R157 · Eleven levels on the bench", "papers/relay-2026-12-25/Inside-R157/Bench.md"),
+    ("R157 · The observation cost of a hidden branch", "papers/relay-2026-12-25/Inside-R157/Limit.md"),
+    ("R156 · The third preparation step", "papers/relay-2026-12-25/Inside-R156/README.md"),
+    ("IDA · How much can we know about a quiet pause?", "apps/ida-lab/Pause/README.md"),
+    ("IDA · The group calculation", "apps/ida-lab/Pause/Strata.md"),
     ("R155 · Can the ability to shed a pair select a common geometry?", "papers/relay-2026-12-25/Inside-R155/README.md"),
     ("R154 · Can a threshold fix the geometry of waves and matter together?", "papers/relay-2026-12-25/Inside-R154/README.md"),
     ("R153 · Can a finite instrument prepare what it predicts?", "papers/relay-2026-12-25/Inside-R153/README.md"),

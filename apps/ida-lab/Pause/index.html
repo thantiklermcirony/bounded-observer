@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>A pause by the water · IDA</title>
+<meta name="description" content="Walk through four possible versions of a puzzle and a break. An offline design rehearsal for I Develop Awareness.">
+<style>
+:root{--paper:#f6f4ed;--ink:#173838;--soft:#435c5e;--line:#a7b7ad;--sea:#12665d;--tint:#e0efe7;--brick:#984423}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.55 system-ui,sans-serif;background:var(--paper);color:var(--ink)}
+header,main,footer{width:min(1080px,92%);margin:auto}
+header,footer,.actions,.identity,.stamp,.choices label{display:flex;flex-wrap:wrap;gap:.7em;align-items:center}
+header,footer{justify-content:space-between;padding:1.2rem 0}
+header{border-bottom:1px solid var(--line)}
+.identity svg{width:42px;height:42px}
+.identity b,.kicker,.label{font-size:.75rem;letter-spacing:.15em;font-weight:720;text-transform:uppercase}
+.identity b{display:block;letter-spacing:.1em}
+.identity span{font:1.12rem Georgia,serif}
+footer,.hint,small{font-size:.89rem;color:var(--soft)}
+footer{border-top:1px solid var(--line);gap:.4em 2em}
+h1,h2,p{margin:0}
+h1,h2{font:400 clamp(2.3rem,5vw,4rem)/1.05 Georgia,serif;text-wrap:balance;letter-spacing:-.04em}
+h1:focus{outline:none}
+h2{font-size:clamp(1.6rem,3vw,2.1rem)}
+p{max-width:66ch;text-wrap:pretty}
+button{font:inherit;font-weight:600;color:var(--ink);border:1px solid var(--line);border-radius:.54em;background:#fffef9;cursor:pointer;line-height:1.35;padding:.75em 1em}
+button:hover,.choices label:hover{border-color:var(--sea);background:var(--tint)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--brick);outline-offset:3px}
+button.primary{background:var(--sea);color:white;border-color:var(--sea)}
+button.primary:hover{background:var(--ink)}
+button.text{font-size:.92rem;text-decoration:underline;text-underline-offset:4px;background:transparent;border:0;padding:.65em .23em}
+button.text:hover{color:var(--brick)}
+[hidden]{display:none!important}
+main{padding:clamp(1.5rem,4vw,3rem) 0}
+main > *+*,.stack > *+*{margin-top:1rem}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.6rem,4vw,3rem);align-items:center}
+.kicker{color:var(--brick)}
+.lead{font-size:1.09rem}
+.box{background:#fffefa;border:1px solid var(--line);padding:clamp(1rem,2.5vw,1.9rem);border-radius:1rem}
+.box .kicker{margin-bottom:.45rem}
+.routes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.72rem}
+.route{text-align:left;padding:1rem .92rem;display:grid;gap:.38em;background:#f3f6ed;position:relative}
+.route:hover{background:#dcf1e8}
+.route .letter{display:flex;align-items:center;justify-content:space-between;color:var(--sea);font-size:.81rem;font-weight:700;letter-spacing:.1em}
+.route .letter::after{content:"→";font-size:1.4rem;line-height:1}
+.route .timing{font:1.43rem Georgia,serif;letter-spacing:-.025em}
+.route .visit{font-size:.91rem;color:var(--soft);font-weight:500}
+.postcard{display:block;width:100%;height:auto;border-radius:1rem;background:#e9efd7}
+.feature{background:var(--tint);border-left:4px solid var(--sea);padding:1em 1.2em;border-radius:0 .58em .58em 0}
+.feature .label{display:block;color:var(--sea);margin-bottom:.4em}
+.rule{display:flex;align-items:center;gap:.85rem;flex-wrap:wrap}
+.stamp{flex-wrap:nowrap;gap:.3rem}
+.stamp svg{width:42px;height:auto}
+.rule .stamp{background:#fcf5e4;padding:.45rem;border-radius:.45rem}
+.actions{gap:.68rem}
+.options{display:flex;flex-direction:column;align-items:stretch;gap:.6rem}
+.options button{text-align:left}
+.parcels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.9rem}
+.parcel{padding:1.05rem .3rem;background:#f4e3bc;border:1px solid #ad8a5e;background-image:linear-gradient(90deg,transparent 47%,#dfbf90 47% 53%,transparent 53%)}
+.parcel:hover{background:#edcf9e}
+.parcel .stamp{background:#fffbec;justify-content:center;padding:.63em .35em;max-width:9em;margin:auto;border-radius:.3em}
+.parcel .stamp svg{width:min(44%,54px)}
+.parcel .name{display:block;background:#fffbec;padding:.25em .3em;border-radius:.29em;width:max-content;max-width:95%;margin:.6rem auto 0}
+fieldset{margin:0;padding:0;border:none;min-width:0}
+legend{padding:0;font-weight:600}
+.choices{display:flex;gap:.6em;flex-wrap:wrap;margin-top:.6em}
+.choices label{gap:.5rem;padding:.5rem .8rem;border-radius:2em;border:1px solid var(--line);cursor:pointer}
+input{margin:0;width:1.1rem;height:1.1rem;accent-color:var(--sea)}
+.choices label:has(:checked){background:var(--tint);border-color:var(--sea)}
+.summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem;padding-top:1.5rem;border-top:1px solid var(--line);margin-top:2rem}
+.summary h2{font-size:1.5rem;margin-bottom:.6rem}
+.summary p{font-size:.95rem}
+#end{color:var(--brick)}
+@media(max-width:830px){.grid,.summary{grid-template-columns:1fr}.grid{gap:1.35rem}.postcard{max-height:260px;object-fit:cover}header{padding:.75rem 0}.identity span{font-size:.97rem}.identity svg{width:34px;height:34px}}
+@media(max-width:500px){body{font-size:16px}.identity{gap:.47em}.identity b,.kicker,.label{font-size:.68rem}.identity span{font-size:.89rem}.route{padding:.75rem .63rem}.route .timing{font-size:1.23rem}.route .visit{font-size:.8rem}.routes,.parcels{gap:.5rem}.parcel .name{font-size:.85rem}.actions button{font-size:.94rem}.lead{font-size:1.01rem}.box{padding:.88rem}.identity svg{width:30px;height:30px}.identity span{display:none}header small{font-size:.8rem}}
+@media(max-width:350px){.route .timing{font-size:1.09rem}.route{padding:.65rem .5rem}.parcel .name{font-size:.74rem}.parcel .stamp{padding:.5em .2em}}
+</style>
+</head>
+<body>
+<header>
+<div class="identity">
+<svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="20" fill="#12665d"/><circle cx="21" cy="15" r="6" fill="#f7c88d"/><path d="M6 22q7-3 15 0t15 0M9 27q5-3 12 0t12 0M14 32q4-2 7 0t7 0" stroke="#e5efdd" stroke-width="2" fill="none"/></svg>
+<div><b>IDA · Design lab</b><span>I Develop Awareness</span></div>
+</div>
+<small id="tag">Offline walkthrough</small>
+<button id="end" class="text" hidden>Stop &amp; reset</button>
+</header>
+<main id="view">
+<noscript>This offline walkthrough needs JavaScript. Four routes vary when a reminder is confirmed and whether a pause includes a question. An unanswered question cannot tell us what a break felt like.</noscript>
+</main>
+<footer><span>Bounded Observer · IDA</span><span>No account, saved responses or network features.</span></footer>
+<script>
+'use strict';
+const view=document.getElementById('view'), stopButton=document.getElementById('end');
+const routes=[
+  {code:"A",early:true,ask:true},
+  {code:"B",early:true,ask:false},
+  {code:"C",early:false,ask:true},
+  {code:"D",early:false,ask:false}
+];
+const symbols={
+  leaf:'<path d="M7 36Q3 11 37 6Q38 37 7 36" fill="#327662"/><path d="M4 40L29 15M14 30L15 19M20 24L30 23" stroke="#eeddb7" stroke-width="2.2" fill="none"/>',
+  moon:'<path d="M30 4A19 19 0 1 0 40 32A18 18 0 0 1 30 4" fill="#324362"/>',
+  sun:'<circle cx="22" cy="22" r="10" fill="#aa4e24"/><path d="M22 2V8M22 36V42M2 22H8M36 22H42M8 8L12 12M8 36L12 32M36 8L32 12M36 36L32 32" stroke="#aa4e24" stroke-width="3"/>'
+};
+const parcels=[['leaf','sun'],['moon','leaf'],['sun','moon']];
+function stamp(pair){
+  return '<span class="stamp" aria-hidden="true">'+pair.map(name=>'<svg viewBox="0 0 44 44">'+symbols[name]+'</svg>').join('')+'</span>';
+}
+function bay(second=false){
+  return '<svg class="postcard" role="img" aria-label="A ferry crossing a sheltered bay below a wooded headland." viewBox="0 0 560 300">'+
+  '<path fill="#e6ead4" d="M0 0H560V300H0Z"/><circle cx="369" cy="94" r="51" fill="#f6bf84"/>'+
+  '<path d="M276 58q9-6 17 2q4-10 15-8M232 89q9-3 15 5q6-10 15-8M321 38q6-2 10 3q3-6 10-5" fill="none" stroke="#355352" stroke-width="2.6" stroke-linecap="round"/>'+
+  '<path fill="#a3c1ac" d="M0 123L75 99L166 125L240 92L322 126L415 101L560 118V173H0Z"/>'+
+  '<path fill="#71a197" d="M0 98L126 127L210 156L356 124L396 131L463 100L560 79V188H0Z"/>'+
+  '<path fill="#c1dfcf" d="M0 151H560V300H0Z"/><path fill="#93c9bb" d="M0 191Q189 166 356 180T560 170V300H0Z"/>'+
+  '<path fill="#3a766b" d="M0 107L28 110L83 137L148 151L190 168L0 172ZM560 100L539 103L472 141L425 163L560 166Z"/>'+
+  '<path fill="#184743" d="M0 77L8 67L22 111L31 81L46 126L57 96L74 139L92 109L104 145L127 146L162 166H0ZM560 72L544 105L532 77L514 119L505 95L489 132L476 121L460 145L449 133L435 154L420 156L410 164H560Z"/>'+
+  '<path fill="#387d76" d="M0 202Q148 198 274 223T560 204V300H0Z"/><path fill="#235e5a" d="M0 241Q137 251 233 267T560 246V300H0Z"/>'+
+  '<g stroke="#dfefdb" fill="none" stroke-width="2" stroke-linecap="round"><path d="M54 196h83M36 202h65M368 207h78M405 214h72M61 223h34M328 250h47M349 256h19M469 242h29M123 273h108M234 278h40M76 254h31M423 273h64M158 180h66M476 176h29"/></g>'+
+  '<g transform="translate('+(second?307:165)+' 153)"><path d="M-66 67L27 57L107 59L118 68Z" fill="#d2e4c7"/><path d="M3 45H121L100 61H20Z" fill="#153f40"/>'+
+  '<path d="M14 23H93L104 46H14Z" fill="#fff2ce"/><path fill="#a54629" d="M11 20H95V26H11ZM18 42H107V47H18ZM30 5H42V20H30Z"/>'+
+  '<path d="M21 29H33V37H21ZM38 29H50V37H38ZM55 29H67V37H55ZM72 29H89L92 37H72Z" fill="#205657"/>'+
+  '<path d="M68-7V20" stroke="#153f40" stroke-width="2"/><path d="M67-7L45-1L67 4Z" fill="#aa4829"/></g></svg>';
+}
+function button(id,text,cls=''){return '<button class="'+cls+'" id="'+id+'">'+text+'</button>';}
+function heading(kicker,title){return '<div class="kicker">'+kicker+'</div><h1 tabindex="-1">'+title+'</h1>';}
+function pair(left,right){return '<div class="grid"><div class="stack">'+left+'</div><div class="stack box">'+right+'</div></div>';}
+function render(stage,html,actions,initial=false){
+  view.dataset.stage=stage;
+  view.innerHTML=html;
+  const home=stage==='menu';
+  stopButton.hidden=home;
+  document.getElementById('tag').hidden=!home;
+  for(const [id,callback] of Object.entries(actions)) document.getElementById(id).onclick=callback;
+  if(!initial){view.querySelector('h1').focus({preventScroll:true});window.scrollTo(0,0);}
+}
+function menu(initial=false){
+  const buttons=routes.map(r=>'<button class="route" id="route'+r.code+'"><span class="letter">'+r.code+'</span><span class="timing">'+(r.early?'Early':'Later')+'</span><span class="visit">'+(r.ask?'With questions':'Quiet pause')+'</span></button>').join('');
+  const intro=heading('The ferry post · Design rehearsal','Can you put a task down?')+
+  '<p class="lead">Try a parcel puzzle and a pause. Would knowing a reminder is waiting make it easier to turn away? Could asking that question change what happens next?</p>'+bay();
+  const pick='<h2>Choose a route</h2><p>Each route offers the same reminder at return. Change when it is confirmed and whether the pause includes two brief questions.</p><div class="routes">'+buttons+'</div>'+
+    '<p class="hint">You can see the design in advance. This rehearsal cannot test genuine uncertainty or measure an effect. No one is randomly assigned.</p>';
+  render('menu',pair(intro,pick)+
+    '<div class="summary"><div><h2>Early or later</h2><p>Compare A with C or B with D. Only the timing of confirmation changes within each pair.</p></div>'+
+    '<div><h2>Ask or leave quiet</h2><p>Compare A with B or C with D. The questions themselves might interrupt the pause or bring the task to mind.</p></div>'+
+    '<div><h2>What stays unknown</h2><p>Returning tells us little about what the pause felt like. In quiet there is no report. This demo gives no health advice or personal rating.</p></div></div>',
+    Object.fromEntries(routes.map(r=>['route'+r.code,()=>plan(r)])),initial);
+}
+const rule='<div class="feature rule">'+stamp(['leaf','moon'])+'<p><strong>Send the parcel with both a leaf and a moon.</strong> The order of the stamps is irrelevant.</p></div>';
+function plan(r){
+  render('plan',pair(heading('The puzzle','One parcel for the ferry')+
+    '<p>Three parcels are waiting at the pier. Keep this one instruction in mind.</p>'+rule,
+    '<h2>What would you like to do?</h2><p>Stay with the puzzle, switch to a view of the bay or take time away from the screen.</p>'+
+    '<div class="options">'+button('bay','Pause by the water','primary')+button('away','Pause away from the screen')+button('stay','Stay with the puzzle')+'</div><p class="hint">Stop and reset at any time. Only use this page for the imaginary parcels.</p>'),
+    {bay:()=>before(r,true),away:()=>before(r,false),stay:()=>choose(r,'stay')});
+}
+const confirmCue='The instruction card will be available to open at the start of the return puzzle while this page stays open.';
+function before(r,scene){
+  const message=r.early?confirmCue:'You will find out after the pause when the instruction card is available. Keep this page open to continue.';
+  render('before',pair(heading('Before the pause','A message from the pier')+
+    '<p class="feature" id="message">'+message+'</p>',
+    '<h2>'+(scene?'Look across the bay':'Step away when ready')+'</h2><p>Move through the pause at your own pace. There is no timer. Some routes include optional questions.</p>'+
+    button('begin','Begin the pause','primary')),
+    {begin:()=>pause(r,scene,false)});
+}
+function pause(r,scene,second){
+  const content=scene?bay(second):'<p>You can look away. This page will wait until you choose to continue.</p>';
+  render(second?'pause2':'pause1',pair(heading('The pause',scene?'Out on the water':'Time away')+
+    '<p>'+(second?'Finish whenever you choose.':'Turn the page whenever you choose.')+'</p>'+
+    button('next',second?'Finish the pause':'Turn the page','primary'),content),
+    {next:()=>second?after(r):r.ask?question(r,scene):pause(r,scene,true)});
+}
+function field(id,question){
+  return '<fieldset><legend>'+question+'</legend><div class="choices">'+['Yes','No','Skip'].map(a=>'<label><input autocomplete="off" type="radio" name="'+id+'" value="'+a+'">'+a+'</label>').join('')+'</div></fieldset>';
+}
+function question(r,scene){
+  render('question',pair(heading('Optional interruption','Just before this question…')+
+    '<p>Try the example controls or leave them blank. They disappear when you continue. The page never reads the selections.</p>',
+    field('attention','Could you give your attention to what you chose?')+
+    field('effort','Was the effort acceptable to you?')+
+    button('continue','Continue the pause','primary')),
+    {continue:()=>pause(r,scene,true)});
+}
+function after(r){
+  render('after',pair(heading('After the pause','Back at the pier')+
+    '<p class="feature" id="message">'+(r.early?'The pause is over. Keep this page open to choose whether to return to the puzzle.':confirmCue)+'</p>',
+    '<h2>Keep the plan or change it</h2><p>You can go back, leave the puzzle unfinished or stop. A change of mind can be the right choice.</p>'+
+    '<div class="actions">'+button('return','Return to the puzzle','primary')+button('change','Leave it here')+'</div>'),
+    {return:()=>choose(r,'closed'),change:()=>review(r,'changed')});
+}
+function choose(r,mode){
+  const folded=mode==='closed',stay=mode==='stay';
+  const prompt=folded?'<p>Pick a parcel with the card closed, or open the card first. This is the same choice on all four routes.</p>'+button('open','Open the instruction card','primary'):rule;
+  const options=parcels.map((p,i)=>'<button class="parcel" aria-label="Parcel '+(i+1)+', '+p.join(' and ')+'" id="parcel'+i+'">'+stamp(p)+'<span class="name">Parcel '+(i+1)+'</span></button>').join('');
+  const actions={change:()=>review(r,'changed')};
+  if(folded)actions.open=()=>choose(r,'opened');
+  parcels.forEach((p,i)=>{actions['parcel'+i]=()=>review(r,mode,i);});
+  render(mode,pair(heading(stay?'No pause':folded?'Return · Card closed':'Return · Card opened','Which parcel goes next?')+prompt,
+    '<h2>At the pier</h2><div class="parcels">'+options+'</div>'+button('change','Leave the puzzle unfinished','text')),actions);
+}
+function review(r,mode,i){
+  let note,record='';
+  if(mode==='changed') note='The plan changed. A decision to stop does not tell us whether the instruction could be recalled.';
+  else {
+    record='<p class="feature">Parcel '+(i+1)+' carries a '+parcels[i].join(' and a ')+'. The instruction called for a leaf and a moon, in either order.</p>';
+    if(mode==='stay')note='The instruction stayed visible. This path skips the pause, so it says nothing about resuming a task.';
+    else if(mode==='closed')note='The choice came with the card still closed. A match could reflect recall or a guess. It cannot tell us how easy the pause felt.';
+    else note='The card was opened before the choice. We cannot tell whether it was needed or whether the same choice would have been made without it.';
+  }
+  const discussion=mode==='stay'?'Try another run with a pause to see when the instruction card is confirmed.':r.ask?'This route includes optional questions. Asking can change the experience or remind someone of the task. Even a clear answer would leave the quiet alternative unknown.':'Quiet leaves the experience unreported. We cannot fill in that gap from a later action.';
+  render('review',pair(heading('Route '+r.code+' · Rehearsal complete','What can we tell?')+record+'<p id="outcome">'+note+'</p>',
+    '<h2>One route at a time</h2><p>'+discussion+'</p><p class="hint">Compare the design by changing one condition. Repeating a puzzle also changes familiarity. These runs cannot establish benefit.</p>'+
+    button('again','Back to the four routes','primary')),{again:()=>menu()});
+}
+stopButton.onclick=()=>menu();
+window.addEventListener('pageshow',e=>{if(e.persisted)menu();});
+menu(true);
+</script>
+</body>
+</html>

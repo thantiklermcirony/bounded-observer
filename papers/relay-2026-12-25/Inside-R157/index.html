@@ -1,0 +1,118 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>A clock of three tones · R157</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ed;color:#162e34;font:17px/1.58 system-ui,sans-serif}header,main,footer{width:min(1100px,90%);margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding:1.5rem 0;border-bottom:1px solid #aab7b5}a{color:#116359;text-underline-offset:.2em}
+header b,.eyebrow{font:700 .76rem/1.5 system-ui;letter-spacing:.15em;text-transform:uppercase}nav a{margin-right:1em}nav{font-size:.92rem}
+h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.03;letter-spacing:-.045em;margin:.35em 0}
+h1{font-size:clamp(2.9rem,6.25vw,5.6rem)}h2{font-size:clamp(2.1rem,4vw,3.25rem)}.eyebrow{color:#a04b31}section{padding:clamp(2rem,5vw,4.8rem) 0;border-bottom:1px solid #aab7b5}
+.pair{display:grid;grid-template-columns:1fr 1.18fr;gap:clamp(1.5rem,5vw,5rem);align-items:center}.pair>*{min-width:0}p{max-width:65ch}small,.explain{font-size:.9rem}
+.lab{background:#102f36;color:#f3f2e9;padding:clamp(1rem,3.1vw,2rem);border-radius:18px;box-shadow:0 15px 30px #0a272414}
+label{font-weight:650;font-size:.93rem;display:block;margin-top:.7rem}select,input{display:block;width:100%;margin:.4rem 0 1rem;accent-color:#72dcc5}
+select{border:1px solid #8ba3a7;background:#1b4048;color:#fff;padding:.6rem;font:inherit;border-radius:6px}
+button{font:inherit;font-size:.9rem;padding:.57em .83em;border:1px solid #9bb9bb;border-radius:.4em;background:#14363e;color:white;cursor:pointer}button:hover,button[aria-pressed=true]{background:#b3eadd;color:#133a40}button:focus-visible,input:focus-visible{outline:3px solid #ffb687;outline-offset:3px}
+.rail{display:flex;gap:.42em;flex-wrap:wrap;margin:.8em 0}input{cursor:pointer}h1{font-size:clamp(2.7rem,5.6vw,4.9rem)}
+.lab .eyebrow,.lab output{color:#a7ebd8}output{font:550 1.1rem ui-monospace,monospace;float:right}small{display:block;padding-top:.9rem}footer{padding:2rem 0 3rem}
+.bars{display:flex;height:14px;border-radius:2px;overflow:hidden;margin:.48rem 0}.bars span{width:0}.bars span:nth-child(1){background:#88e2c9}.bars span:nth-child(2){background:#ffad7a}.bars span:nth-child(3){background:#738991}
+.item{margin-top:1.2em}.numbers{display:flex;gap:.6rem;flex-wrap:wrap;color:#ecf7f6;font:500 .91rem ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.numbers span:first-child{color:#a7ebd8}.numbers span:nth-child(2){color:#ffb78d}
+.lab small{color:#d4e5e6}.paper{border:1px solid #9db0ac;background:#fcfbf6;padding:clamp(.9rem,2.6vw,2rem);border-radius:16px}
+.paper input{accent-color:#116359}.paper output{color:#116359}
+table{border-collapse:collapse;width:100%;font-size:.95rem;text-align:right;font-variant-numeric:tabular-nums}td,th{padding:.87em 0;border-bottom:1px solid #ccd3ce}td:first-child,th:first-child{text-align:left}
+td:last-child{color:#126157;font-weight:700}.lead{font-size:1.14rem}.tag{font-weight:600;color:#a04b31}
+@media(max-width:840px){.pair{grid-template-columns:1fr}header{gap:.46rem}.lead{font-size:1.05rem}}
+@media(max-width:470px){.lab{padding:.91rem}.numbers{font-size:.79rem;gap:.6rem}button{font-size:.8rem;padding:.57em .59em}table{font-size:.83rem}nav{font-size:.84rem}}
+
+svg{display:block;width:100%;overflow:visible}.lab svg{margin:.75em 0}
+.lab p,.paper p{margin:.4rem 0}.key{display:flex;justify-content:space-between;font-size:.92rem;line-height:1.6;gap:.5em;align-items:center}
+.key b{font:600 1rem ui-monospace,monospace}.root{color:#a7ebd8}.rival{color:#ffb78d}.line{display:inline-block;border-top:3px solid;width:1.25em;margin:0 .45em .2em 0}.rival .line{border-top-style:dashed}
+.top{font-size:.86rem;color:#d4e5e6;display:flex;justify-content:space-between}
+.paper .key{color:#104f49}.paper .rival{color:#a64620}.paper{min-width:0}.paper svg{margin:1.25rem 0}
+@media(max-width:470px){.key,.top{font-size:.8rem}.key b{font-size:.87rem}h1{font-size:2.55rem}.paper{padding:.85rem}.pair{gap:1em}}
+</style></head><body>
+<header><b>Bounded Observer &nbsp; / &nbsp; R157</b><nav><a href="README.md">The alarm</a><a href="Motion.md">The proof</a><a href="Checks.md">Verify</a></nav></header>
+<main><section class="pair">
+<article><div class="eyebrow">01 &nbsp; / &nbsp; Moving instrument</div>
+<h1>Same average.<br>Different laws.</h1>
+<p class="lead">An instrument with eleven energy levels sends out one bit at a time. Two laws of motion give the same long-run probability of hearing its alarm. Look at <em>when</em> it sounds.</p>
+<p>At rest the two curves coincide. Increase the momentum to see them separate. The horizontal line gives the mean over arbitrarily long times. A short run can miss it entirely.</p>
+<span class="tag">Simulation · No experimental data</span></article>
+<div class="lab">
+<div class="top"><span>Alarm probability</span><span>0 to 25 time units</span></div>
+<svg id="chart" role="img" viewBox="0 0 430 196" aria-label="Two computed alarm probabilities over time and their shared long-run mean"></svg>
+<div class="key root"><span><i class="line"></i>Square root</span><b id="ar"></b></div>
+<div class="key rival"><span><i class="line"></i>Distorted</span><b id="ad"></b></div>
+<div class="key"><span>Long-run mean</span><b id="mu"></b></div>
+<label for="time">Read at time <output id="tv" for="time"></output></label>
+<input type="range" id="time" min="0" max="25" step=".1" value="21.5">
+<label for="momentum">Momentum <output id="pv" for="momentum"></output></label>
+<input type="range" id="momentum" min="0" max="24" step="1" value="6">
+<div class="rail"><button id="rest">Rest</button><button id="initial">Original example</button></div>
+</div></section>
+<section class="pair">
+<article><div class="eyebrow">02 &nbsp; / &nbsp; One direction, three levels</div>
+<h2>Watch for a turn.</h2>
+<p>Follow three levels at the same momentum. Divide the larger gap from the lowest level by the smaller gap. Changing the clock rate multiplies both gaps by the same factor, so the ratio stays the same.</p>
+<p>Under the square-root law the ratio must rise as momentum grows along a ray. The rival bends back. Compare 12 with 24. Even allowing ±0.05 on each ratio, the rival still falls.</p>
+<p class="explain">The model supplies the identities of the three levels. In a real test we would have to establish them and rule out mismatched momenta.</p>
+</article><div class="paper">
+<div class="eyebrow">Gap ratio against momentum</div>
+<svg id="ratio" role="img" viewBox="0 0 430 214" aria-label="Square-root ratio rises, distorted ratio eventually falls"></svg>
+<div class="key root"><span><i class="line"></i>Square root</span><b id="rr"></b></div>
+<div class="key rival"><span><i class="line"></i>Distorted</span><b id="rd"></b></div>
+<label for="ray">Momentum <output id="rv" for="ray"></output></label>
+<input type="range" id="ray" min="0" max="24" step="1" value="24">
+<div class="rail"><button id="p12">Compare at 12</button><button id="p24">Compare at 24</button></div>
+</div></section>
+<section class="pair"><article><div class="eyebrow">03 &nbsp; / &nbsp; An extra check</div><h2>Save one level.</h2>
+<p>At momentum 6, the first four selected levels of either model admit a square-root fit. Use each fit and the fifth rest level to predict its moving ratio. The rival misses.</p></article>
+<div><table><thead><tr><th>Model</th><th>Predicted</th><th>Computed</th></tr></thead><tbody><tr><td>Square root</td><td>6.8560714</td><td>6.8560714</td></tr><tr><td>Distorted</td><td>6.7616729</td><td>6.7745251</td></tr></tbody></table>
+<small>The model was chosen to test discrimination. The <a href="motion.txt">numerical report</a> includes error boxes and a second momentum. See also the <a href="shell.txt">reconstruction from six directions</a>.</small></div>
+</section></main>
+<footer>Daniel John Murray · Research edition &nbsp; / &nbsp; <a href="Bench.md">11-level construction</a> · <a href="motion.py">Calculation</a> · <a href="Port.lean">Lean</a></footer>
+<script>
+"use strict";
+const input={"e":[-3.1081882769525393,-2.9719293205480044,-2.643291426605968,-1.6121089146322585,-1.4110600394766122,2.7309505494027824e-17,1.4116230126629332,2.2996314340747963,2.6434278103663518,3.0474609416073006,4.344434779503992],"a":[[0.013922916103157906,-0.01493791867219021,-0.000006409532407225139,0.0007860139995214742,0.00004017477510861221,1.9841975704820027e-19,-0.000007676918513113019,-0.002233252378481713,0.000003987701458620211,0.004042437545708073,-0.0016102726233624227],[-0.01493791867219021,0.01608527004759891,-0.000007533788317033672,-0.0009916368720467583,0.0000387068944792944,2.184359251766747e-19,-0.00000805026692355006,0.002454345740186449,0.000009497181790099037,-0.0043436646123375935,0.0017009843477603928],[-0.000006409532407225139,-0.000007533788317033672,0.000017862518377273607,-0.0000033718002871704115,4.11490901808566e-9,7.418445760414348e-23,-2.0260668801779997e-9,0.000013549051409932506,-0.00001703951077529033,-4.5097670658495015e-7,0.000003391949863960476],[0.0007860139995214742,-0.0009916368720467583,-0.0000033718002871704115,0.0006983866658468499,-0.0004486234532712825,-7.01371124407392e-19,0.00008924133280498642,-0.00036288336651421984,0.0000030035335053506767,0.0002452932304988731,-0.0000154232700581026],[0.00004017477510861221,0.0000387068944792944,4.11490901808566e-9,-0.0004486234532712825,0.0003523770320535554,-3.5255740945802935e-21,-0.0000700492474903779,0.00012905324959351205,4.164902330156551e-8,0.000002307658353899574,-0.00004399267275953268],[1.9841975704820027e-19,2.184359251766747e-19,7.418445760414348e-23,-7.01371124407392e-19,-3.5255740945802935e-21,6.748649398573284e-33,3.2549726238697765e-22,5.426369776039852e-19,1.5051963953058204e-22,7.571324212167805e-21,-2.62717486898584e-19],[-0.000007676918513113019,-0.00000805026692355006,-2.0260668801779997e-9,0.00008924133280498642,-0.0000700492474903779,3.2549726238697765e-22,0.000013925161426622826,-0.000025737723743557744,-7.188568737960516e-9,-3.6613044566014623e-7,0.000008723007520267721],[-0.002233252378481713,0.002454345740186449,0.000013549051409932506,-0.00036288336651421984,0.00012905324959351205,5.426369776039852e-19,-0.000025737723743557744,0.0004682712296077082,-0.00001254295523231998,-0.0006553051704498902,0.00022450232362409862],[0.000003987701458620211,0.000009497181790099037,-0.00001703951077529033,0.0000030035335053506767,4.164902330156551e-8,1.5051963953058204e-22,-7.188568737960516e-9,-0.00001254295523231998,0.00001625476474991329,-1.9054943397025957e-7,-0.000003004626516966246],[0.004042437545708073,-0.0043436646123375935,-4.5097670658495015e-7,0.0002452932304988731,0.000002307658353899574,7.571324212167805e-21,-3.6613044566014623e-7,-0.0006553051704498902,-1.9054943397025957e-7,0.001174431120777054,-0.0004644921159642008],[-0.0016102726233624227,0.0017009843477603928,0.000003391949863960476,-0.0000154232700581026,-0.00004399267275953268,-2.62717486898584e-19,0.000008723007520267721,0.00022450232362409862,-0.000003004626516966246,-0.0004644921159642008,0.00019958367989250542]]};
+const $=k=>document.getElementById(k), m=input.e.map(x=>x+6), avg=input.a.reduce((s,row,i)=>s+row[i],0);
+function rates(p,d){return m.map(x=>Math.hypot(p,x)+(d?.002*p*p/(36+p*p)*(x-6)**3:0))}
+function ratio(p,d){let e=rates(p,d);return (e[7]-e[0])/(e[3]-e[0])}
+function signal(p,d){
+ const f=rates(p,d), theta=m.map(x=>Math.atan2(p,x)/2);
+ let terms=[];for(let i=0;i<m.length;i++)for(let j=0;j<i;j++)
+ terms.push([2*input.a[i][j]*Math.cos(theta[i]-theta[j]),f[i]-f[j]]);
+ return t=>Math.max(0,terms.reduce((s,[a,b])=>s+a*Math.cos(b*t),avg));
+}
+function draw(name,funcs,cur,range,lo,hi,ys,xs,mean){
+ let light=name==='ratio', c=light?['#116359','#b04b24']:['#a7ebd8','#ffb78d'];
+ let g=light?'#476363':'#c3dddd';
+ let X=x=>44+376*x/range,Y=y=>163-152*(y-lo)/(hi-lo);
+ let res='';
+ for(let y of ys)res+='<path stroke="'+g+'" opacity=".28" d="M44 '+Y(y)+'H420"/><text x="36" y="'+(Y(y)+5)+'" text-anchor="end" font-size="15" fill="'+g+'">'+y+'</text>';
+ for(let x of xs)res+='<text x="'+X(x)+'" y="187" font-size="15" fill="'+g+'" text-anchor="middle">'+x+'</text>';
+ if(mean!=null)res+='<path stroke="#eef7f6" stroke-dasharray="2 4" d="M44 '+Y(mean)+'H420"/>';
+ res+='<path stroke="'+g+'" opacity=".65" d="M'+X(cur)+' 6V163"/>';
+ funcs.forEach((f,k)=>{
+ let pts=Array.from({length:501},(_,i)=>{let x=i*range/500;return X(x).toFixed(2)+' '+Y(f(x)).toFixed(2)}).join('L');
+ res+='<path fill="none" stroke="'+c[k]+'" stroke-width="2.6" stroke-dasharray="'+(k?'6 4':'none')+'" d="M'+pts+'"/>';
+ res+='<circle cx="'+X(cur)+'" cy="'+Y(f(cur))+'" r="4" fill="'+c[k]+'"/>';
+ });
+ $(name).innerHTML=res;
+}
+function alarm(){
+ let p=+$('momentum').value, t=+$('time').value;
+ let f=[signal(p,0),signal(p,1)]; $('tv').textContent=t.toFixed(1);$('pv').textContent=p;
+ $('ar').textContent=f[0](t).toFixed(9);$('ad').textContent=f[1](t).toFixed(9);$('mu').textContent=avg.toFixed(9);
+ draw('chart',f,t,25,0,.105,[0,.05,.1],[0,5,10,15,20,25],avg);
+}
+function gaps(){
+ let p=+$('ray').value;$('rv').textContent=p;
+ $('rr').textContent=ratio(p,0).toFixed(9);$('rd').textContent=ratio(p,1).toFixed(9);
+ draw('ratio',[x=>ratio(x,0),x=>ratio(x,1)],p,24,3.5,5.6,[3.5,4,4.5,5,5.5],[0,6,12,18,24],null);
+}
+$('momentum').oninput=$('time').oninput=alarm;
+$('rest').onclick=()=>{$('momentum').value=0;alarm()};
+$('initial').onclick=()=>{$('time').value=21.5;$('momentum').value=6;alarm()};
+$('ray').oninput=gaps;
+for(let p of [12,24])$('p'+p).onclick=()=>{$('ray').value=p;gaps()};
+alarm();gaps();
+</script></body></html>

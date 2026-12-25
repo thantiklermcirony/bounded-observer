@@ -1,10 +1,10 @@
 # Lean proof directory
 
-**1110 source files · 11,741 public theorems and lemmas · 19 private helpers**
+**1114 source files · 11,789 public theorems and lemmas · 19 private helpers**
 
 Find a precise statement, see which programme claims cite it, and identify its workflow or local checks. Every declaration link opens its first line. Read the premises in the source before using the result.
 
-[R141–R155 · Readers, recoil and signal geometry](relay141.md) · [IDA · Paired outcomes, wearing a device and asking a question](idalab.md#three-tests-of-the-measurement)
+[R141–R157 · Readers, recoil and signal geometry](relay141.md) · [IDA · Paired outcomes, wear, questions and the quiet pause](idalab.md#four-tests-of-the-measurement)
 
 [IDA · Return cues](../apps/ida-lab/ReturnEvidence/README.md) · [Which digit returns?](../apps/ida-lab/Coordination/README.md) · [Synthetic timing replay](../apps/ida-lab/TimingReplay/README.md) · [R128–R140 · From readings to signals](../docs/signal/README.md) · [655 new statements](signal.md) · [R117–R127 · Measurement and memory](../papers/records-2026-12-25/README.md) · [945 new statements](holding.md) · [R102–R116 · Which laws can an observer distinguish?](../papers/observation-2026-12-24/README.md) · [278 new statements](observation.md) · [R78–R101 · Recovering a record](../papers/return-2026-12-24/README.md) · [1,131 new statements](return.md) · [R41–R77 · Measurement from inside](../papers/measure-2026-12-24/README.md) · [1,947 new statements](measure.md) · [R37–R40 · Shared motion](../papers/motion-2026-12-23/README.md) · [89 statements](motion.md) · [R23–R36 · What must a reader give back?](../papers/renewal-2026-12-23/README.md) · [Proof directory](renewal.md) · [R16–R22 · Memory, clocks and contact](../papers/memory-2026-12-23/README.md) · [22 December supplement · Lean sources](../papers/records-2026-12-22/PROOFS.md) · [Search the supplement](https://thantiklermcirony.github.io/bounded-observer/records.html#find) · [Verification receipts](receipts.md) · [Claims and their theorems](claims.md) · [Machine-readable directory](index.json) · [Separate guide to 951 boundary and memory declarations](../papers/inside-2026-12-20/PROOFS.md) · [Supplementary model statements](../papers/records-2026-12-20/PROOFS.md) · [Link echo model](echo/README.md) · [IDA models](ida/README.md) · [Recoverability Lab](idalab.md) · [Corrections](../papers/from-inside-2026-12-17/CORRECTIONS.md)
 
@@ -36,6 +36,10 @@ Find a precise statement, see which programme claims cite it, and identify its w
 | When do reciprocal tables force five of six states to fit a bilinear relation? | [`fiveOfSix`](../papers/relay-2026-12-25/Inside-R152/Channels.lean#L103) |
 | Which threshold comparisons imply the parallelogram law? | [`cone`](../papers/relay-2026-12-25/Inside-R154/Pair.lean#L297) |
 | When do directed pair comparisons force the slopes to agree? | [`network`](../papers/relay-2026-12-25/Inside-R155/Triples.lean#L52) |
+| Which readings certify a constant vector quadratic? | [`certify`](../papers/relay-2026-12-25/Inside-R156/Turn.lean#L49) |
+| How do swaps and repeated letters reduce the final word layer? | [`leading`](../papers/relay-2026-12-25/Inside-R156/Words.lean#L122) |
+| When does a vanishing alarm at every power certify the rule on the reachable space? | [`portLaw`](../papers/relay-2026-12-25/Inside-R157/Port.lean#L276) |
+| Why does the ratio of two gaps grow when all three squared energies rise equally? | [`ratioGrowth`](../papers/relay-2026-12-25/Inside-R157/Port.lean#L332) |
 | Can one sum recover two digits when either one is supplied later? | [`sumWorks`](../apps/ida-lab/Coordination/SideRecord.lean#L34) |
 | In the three-meter game, what advantage does delaying the measurement guarantee? | [`advantage`](../papers/return-2026-12-24/R100/Delay/Delay.lean#L83) |
 | In the proposed model, how do record swaps change the overlap? | [`product_law`](../proofs/echo/LinkEcho.lean#L83) |
@@ -47,6 +51,8 @@ Find a precise statement, see which programme claims cite it, and identify its w
 | Which joint outcomes can produce the same two binary rates? | [`binaryAttainable`](../apps/ida-lab/Pairings/Choice.lean#L26) |
 | How much room for improvement remains after the cost of wearing a device? | [`headroom`](../apps/ida-lab/Wear/Wear.lean#L22) |
 | If asking can change who returns, which joint rates remain possible? | [`identified`](../apps/ida-lab/Asking/Asking.lean#L103) |
+| What if a report and the experience in quiet can disagree? | [`sharp`](../apps/ida-lab/Pause/Quiet.lean#L12) |
+| What remains identifiable without a limit on that disagreement? | [`unrestricted`](../apps/ida-lab/Pause/Quiet.lean#L26) |
 | What does the two-rate model predict about the effect of an action? | [`elimination`](../proofs/ida/ReturnModel.lean#L61) |
 | How far apart can two groups be after incomplete follow-up? | [`sharp_difference_bounds`](../proofs/ida/FollowUp.lean#L108) |
 | Can finite follow-up establish that an advantage lasts indefinitely? | [`finite_follow_up_cannot_decide`](../proofs/ida/FollowUp.lean#L40) |
@@ -81,10 +87,10 @@ Find a precise statement, see which programme claims cite it, and identify its w
 | [Which laws can an observer distinguish?](observation.md) | 17 | 278 | 0 | [Reports and reproduction](../papers/observation-2026-12-24/CHECKS.md) |
 | [When does a measurement become a record?](holding.md) | 55 | 945 | 0 | [Reports and reproduction](../papers/records-2026-12-25/CHECKS.md) |
 | [What can a physical signal tell its reader?](signal.md) | 54 | 655 | 0 | [Reports and reproduction](../papers/signal-2026-12-25/CHECKS.md) |
-| [R141–R155 · Readers, recoil and signal geometry](relay141.md) | 19 | 210 | 0 | [Guides and checks](relay141.md#guides-and-checks) |
-| [IDA · Value of an additional observation](idalab.md) | 11 | 85 | 0 | [Assumptions and replay](../apps/ida-lab/README.md) |
+| [R141–R157 · Readers, recoil and signal geometry](relay141.md) | 22 | 254 | 0 | [Guides and checks](relay141.md#guides-and-checks) |
+| [IDA · Value of an additional observation](idalab.md) | 12 | 89 | 0 | [Assumptions and replay](../apps/ida-lab/README.md) |
 
-The [programme ledger](../docs/claims.md) has 422 claims. Of these, 51 refer explicitly to 163 distinct declarations. [The crosswalk](claims.md) retains the difference between full and partial coverage. Uncited lemmas can still support a cited result. Link echo and IDA have separate checks outside the ledger.
+The [programme ledger](../docs/claims.md) has 426 claims. Of these, 51 refer explicitly to 163 distinct declarations. [The crosswalk](claims.md) retains the difference between full and partial coverage. Uncited lemmas can still support a cited result. Link echo and IDA have separate checks outside the ledger.
 
 ## Find a name or topic
 

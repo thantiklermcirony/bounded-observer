@@ -2,17 +2,20 @@
 
 [Proof directory](README.md) · [Claim crosswalk](claims.md) · [Source folder](../apps/ida-lab/)
 
-Conditional bounds on a binary choice. Choice uses cue laws and losses. Reach uses group counts. Choice.Choice bounds the effect of changing offer probabilities and the possible advantage over the better constant action. Match.Timing compares a timing rule with a random schedule that matches the probability of an early offer within each group. ReturnChoice checks the ceiling on selective prompting and inequalities used with published correlations. ReturnCode counts the answers recoverable from a fixed note and a finite state. SideRecord checks exact reconstruction when either coordinate may return. The timing replay uses synthetic events. Pairings bounds what separate outcome counts can tell us about the same people. Wear includes the cost of wearing a device. Asking allows the question itself to change who returns. Benefit to people remains an empirical question.
+Conditional bounds on a binary choice. Choice uses cue laws and losses. Reach uses group counts. Choice.Choice bounds the effect of changing offer probabilities and the possible advantage over the better constant action. Match.Timing compares a timing rule with a random schedule that matches the probability of an early offer within each group. ReturnChoice checks the ceiling on selective prompting and inequalities used with published correlations. ReturnCode counts the answers recoverable from a fixed note and a finite state. SideRecord checks exact reconstruction when either coordinate may return. The timing replay uses synthetic events. Pairings bounds what separate outcome counts can tell us about the same people. Wear includes the cost of wearing a device. Asking allows the question itself to change who returns. Pause bounds what follows when a possible report can differ from the experience in quiet. Benefit to people remains an empirical question.
 
 [Lab and protocol](../apps/ida-lab/README.md) · [Earlier IDA models](ida/README.md) · [Try the lab](https://thantiklermcirony.github.io/bounded-observer/ida-lab.html)
 
-## Three tests of the measurement
+## Four tests of the measurement
 
 | Study | Question | Lean result | Replay |
 | --- | --- | --- | --- |
 | [Pairings](../apps/ida-lab/Pairings/README.md) | What can two separate outcome rates tell us about their overlap? | [Attainable bounds](#pairingschoice) | [Checks](../apps/ida-lab/Pairings/Checks.md) |
 | [Wear](../apps/ida-lab/Wear/README.md) | Can a change of decision offset the cost of wearing a device? | [Gain bounds](#wearwear) | [Checks](../apps/ida-lab/Wear/Checks.md) |
 | [Asking](../apps/ida-lab/Asking/README.md) | What if the question itself changes the chance of a return? | [Exact interval](#askingasking) | [Checks](../apps/ida-lab/Asking/Checks.md) |
+| [Pause](../apps/ida-lab/Pause/README.md) | How does a possible mismatch between a report and quiet experience widen the interval? | [Sharp bounds](#pausequiet) | [Checks](../apps/ida-lab/Pause/Checks.md) |
+
+Pause starts from a supplied interval for the share who would answer yes if asked and return in quiet. The [group calculation](../apps/ida-lab/Pause/Strata.md) derives that input in writing. The four Lean results check the effect of an assumed mismatch, including the unrestricted case and the threshold in an invented example.
 
 ## Earlier lab studies
 
@@ -28,7 +31,7 @@ The seven Timing results cover the score, the comparison at a fixed offer rate, 
 
 ## Lean sources
 
-**11 sources · 85 theorems and lemmas**
+**12 sources · 89 theorems and lemmas**
 
 These proofs have a separate mathlib environment. Rebuilding this index checks the saved dependency reports against the source print lists. The older models have their own replay.
 
@@ -41,6 +44,7 @@ These proofs have a separate mathlib environment. Rebuilding this index checks t
 | [Match.Timing](#matchtiming) | Can the reading choose a better moment? | 7 |
 | [NextStep.Mechanism.ReturnCue](#nextstepmechanismreturncue) | Does a less reliable reminder make us keep a better backup? | 5 |
 | [Pairings.Choice](#pairingschoice) | Who could set it down and still come back? | 5 |
+| [Pause.Quiet](#pausequiet) | How much can we know about the quiet pause? | 4 |
 | [ReturnCode.ReturnCode](#returncodereturncode) | What can I set down? | 3 |
 | [ReturnEvidence.ReturnChoice](#returnevidencereturnchoice) | How much could a sensor improve a simple cue? | 6 |
 | [Wear.Wear](#wearwear) | Could equipment help enough to justify wearing it? | 8 |
@@ -153,6 +157,17 @@ These proofs have a separate mathlib environment. Rebuilding this index checks t
 | [`IDAChoice.binaryBounds`](../apps/ida-lab/Pairings/Choice.lean#L20) | A binary score with joint cells a (both), b (first), c (second), d (neither). | — |
 | [`IDAChoice.binaryAttainable`](../apps/ida-lab/Pairings/Choice.lean#L26) | — | — |
 | [`IDAChoice.sample`](../apps/ida-lab/Pairings/Choice.lean#L38) | Specialize only after separately verifying that the two couplings exist. | — |
+
+## Pause.Quiet
+
+[Open `apps/ida-lab/Pause/Quiet.lean`](../apps/ida-lab/Pause/Quiet.lean) · 46 lines · [Study](../apps/ida-lab/Pause/README.md) · [Compiler report](../apps/ida-lab/Pause/Quiet-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`Quiet.sharp`](../apps/ida-lab/Pause/Quiet.lean#L12) | — | — |
+| [`Quiet.unrestricted`](../apps/ida-lab/Pause/Quiet.lean#L26) | — | — |
+| [`Quiet.strictSeparation`](../apps/ida-lab/Pause/Quiet.lean#L32) | — | — |
+| [`Quiet.touch`](../apps/ida-lab/Pause/Quiet.lean#L39) | — | — |
 
 ## ReturnCode.ReturnCode
 
