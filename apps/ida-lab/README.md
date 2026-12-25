@@ -10,6 +10,8 @@ A busy mind and a focused one might give a device the same reading. Would the pe
 
 **[When should a message arrive?](https://thantiklermcirony.github.io/bounded-observer/ida-lab.html#match-test)** A signal can predict every answer and still choose the wrong time to interrupt. Compare timing against a shuffle that preserves the number of offers. [Study design and exact interval](Match/README.md) · [Evidence from five studies](Match/Evidence.md) · [Run the calculator](Match/check.py). The demonstration uses archived group sizes with invented answers.
 
+**[Can I stay, too?](https://thantiklermcirony.github.io/bounded-observer/ida-lab.html#two-ways)** Two cues can help equally when someone wants to switch tasks. One can make it harder to stay when they want to. Try the invented examples, then [test both directions](TwoWays/README.md). The [offline calculator](TwoWays/check.py) keeps changed intentions, ease and harm separate.
+
 **[Could a perfect sensor help?](https://thantiklermcirony.github.io/bounded-observer/ida-lab.html#choice-audit)** Two choices can each work half the time. Personalizing them could help nobody or as many as half the people. [See why](Choice/Ceiling.md) and [audit two proposed rules](Choice/README.md) before adding equipment. The examples are invented.
 
 **Calibration warning.** The generic quality filter failed a [separate test on archived recordings](PLACEMENT.md). At AF7, none of 109 eyes-open runs supplied the 12 accepted windows needed to set a reference. The power calculation can work while the quality rule discards almost everything. Do not treat the defaults as calibrated for a person or a new device.

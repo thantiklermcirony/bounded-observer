@@ -7,6 +7,21 @@ import json, sys
 from pathlib import Path
 site=Path(__file__).resolve().parents[2]/"site"
 edge=sys.argv[1] if len(sys.argv)>1 else None
+def check_both(page):
+    def out(k):return page.locator('#tw-'+k).text_content()
+    for k,val in [('b','-20'),('c','-5 to +10'),('a','+20')]:
+        page.click('#tw-'+k)
+        assert out('delta')==val+' percentage points'
+    for m,x,y in [(0,0,100),(0,80,60),(0,61,100),(16,84,51),(20,40,40),(20,80,80),(1,59,92)]:
+        for key,n in [('missing',m),('leave',x),('stay',y)]:
+            page.locator('#tw-'+key).fill(str(n))
+        assert out('l')==f'{x} / 100' and out('s')==f'{y} / 100'
+        lo=min(x,y)-60
+        def sign(a):return '+'+str(a) if a>0 else str(a)
+        assert out('delta').split(' percentage')[0]==sign(lo)+(f' to {sign(lo+m)}' if m else '')
+        assert out('answer').startswith('Both' if lo>0 else 'At least' if lo+m<0 else 'These' if lo+m==0 else 'Missing')
+    page.click('#tw-a')
+
 def check_match(page):
     sys.path.insert(0, str(Path(__file__).resolve().parent/'Match'))
     from exact import lower
@@ -58,6 +73,7 @@ with TemporaryDirectory() as tmp, sync_playwright() as pl:
         assert not errs,errs
         assert p.evaluate('document.documentElement.scrollWidth')<=width
     check()
+    check_both(p)
     check_match(p)
     check_choice(p)
     check()

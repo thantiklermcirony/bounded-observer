@@ -340,3 +340,41 @@ for(const id of Object.keys(suggestions))$(id).onclick=()=>{
   at('signs').oninput=refresh;
   refresh();
 })();
+
+/* Synthetic intention and behaviour comparison. No storage, sensing or delivery. */
+;(() => {
+  const at = key => document.getElementById("tw-"+key);
+  const sets = {a:[80,80,0], b:[80,40,0], c:[75,55,15]};
+  const keys = ['leave','stay','missing'];
+  function render(){
+    const m = +at('missing').value;
+    at('m').textContent=m;
+    for (const k of keys.slice(0,2)){
+      at(k).max=100-m;
+      const n = +at(k).value;
+      at(k[0]).textContent=n+' / 100';
+      const bar = at(k+'-bar');
+      bar.style.width=n+'%';
+      bar.nextElementSibling.style.width=m+'%';
+    }
+    const counts = keys.map(k=>+at(k).value);
+    const lo = Math.min(counts[0],counts[1])-60, hi = lo+m;
+    const signed = x => (x>0?'+':'')+x;
+    at('delta').textContent=signed(lo)+(m?' to '+signed(hi):'')+' percentage '+(!m && Math.abs(lo)===1?'point':'points');
+    at('answer').textContent = lo>0 ? 'Both groups do better in these counts.' :
+      hi<0 ? 'At least one group does worse.' :
+      hi===0 ? 'These counts rule out improvement in both groups together.' :
+      'Missing answers could change the conclusion.';
+    for(const [k,s] of Object.entries(sets)) at(k).setAttribute('aria-pressed',String(s.every((n,i)=>n===counts[i])));
+  }
+  for(const [k,s] of Object.entries(sets)) at(k).onclick=()=>{
+    at('missing').value=s[2];
+    for(const [i,t] of keys.slice(0,2).entries()){
+      at(t).max=100-s[2];
+      at(t).value=s[i];
+    }
+    render();
+  };
+  for(const k of keys) at(k).oninput=render;
+  render();
+})();

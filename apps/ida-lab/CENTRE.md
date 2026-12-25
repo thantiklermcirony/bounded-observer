@@ -12,6 +12,8 @@ A thought can be intense because it is important. A concentrated person and some
 
 **Proposed meaning.** A person can choose to remain with a thought, set it down or turn to a different activity, at a cost they find manageable. Rest can itself be the chosen activity. Measure the person's experience and what they were able to do separately. Keep disagreement visible. A physiological return to a reference has a different meaning.
 
+**[Can I stay, too?](https://thantiklermcirony.github.io/bounded-observer/ida-lab.html#two-ways)** Two cues can help equally when someone wants to switch tasks. One can make it harder to stay when they want to. Try the invented examples, then [test both directions](TwoWays/README.md). The [offline calculator](TwoWays/check.py) keeps changed intentions, ease and harm separate.
+
 **[Could a perfect sensor help?](https://thantiklermcirony.github.io/bounded-observer/ida-lab.html#choice-audit)** Two choices can each work half the time. Personalizing them could help nobody or as many as half the people. [See why](Choice/Ceiling.md) and [audit two proposed rules](Choice/README.md) before adding equipment. The examples are invented.
 
 ## A small, falsifiable bet
