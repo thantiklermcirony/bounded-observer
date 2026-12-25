@@ -1,5 +1,9 @@
 # How far can a bounded observer get?
 
+**25 December 2026 · [What can observers reconstruct from inside their world?](../papers/relay-2026-12-25/R176-R181.md)**
+
+[Connect a third clock](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R181/index.html) and try to match the two signs around the loop. Read [Signs](../papers/relay-2026-12-25/Inside-R181/Signs.md) for the exact number of contacts required. [Count hidden directions](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R180/index.html) for the importance of a known architecture. [R176](../papers/relay-2026-12-25/R176.md) returns to the relation between a material clock and a gravitational wave. The [verification notes](../papers/relay-2026-12-25/Inside-R181/Checks.md) separate formal statements from written arguments and computed predictions.
+
 **25 December 2026 · [From a record to a running clock](../papers/relay-2026-12-25/R165-R175.md)**
 
 Start by trying to fool the observer. [Swap two carriers](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R169/index.html) without making their speeds equal. [Race a six-step record](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R172/index.html) against its energy bound. [Compare two signals](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R173/index.html) and [check how the box weighs them](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R174/index.html). Finally [hide a current](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R175/index.html) by changing the rule for advancing a clock.

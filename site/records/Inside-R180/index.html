@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The hidden direction · Bounded Observer R180</title>
+<style>
+:root{--paper:#f6f4ec;--ink:#132e34;--teal:#006d60;--rust:#a64420;--line:#cccec3;--deep:#112f36;--blue:#81decb;--orange:#ffb486}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 'Segoe UI',Arial,sans-serif}
+main{max-width:1120px;margin:auto;padding:0 32px}
+header,footer,.controls,.tabs,.key,.legend{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+header,footer{padding:21px 0;border-bottom:1px solid var(--line);justify-content:space-between}
+.eyebrow,small,.unit,th{font:600 12px/1.5 Consolas,monospace;letter-spacing:.075em;text-transform:uppercase}
+header span:first-child{display:flex;align-items:center;gap:10px}
+header svg{width:28px}
+h1,h2,p{margin:0}
+h1{font:normal clamp(38px,5.5vw,64px)/1.06 Georgia,serif;letter-spacing:-.035em;margin:32px 0 12px}
+h2{font:normal 28px/1.17 Georgia,serif;letter-spacing:-.012em}
+p{max-width:76ch}
+.intro{font-size:18px;color:#3d5656}
+button,select{font:600 15px 'Segoe UI',Arial,sans-serif;cursor:pointer;border:1px solid #a6b4ad;padding:10px 14px;background:transparent;border-radius:5px;color:var(--ink)}
+button:hover,select:hover{background:#e4e9de}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #cc681c;outline-offset:3px}
+.tabs{border-bottom:1px solid #a8b7b0;margin:23px 0 20px;gap:25px}
+.tabs button{border:none;border-radius:0;padding:12px 0;border-bottom:3px solid transparent;color:#4e6464;font-size:16px}
+.tabs button[aria-pressed=true]{border-color:var(--teal);color:var(--teal)}
+.grid{display:grid;grid-template-columns:1.7fr 1fr;gap:30px;margin-top:20px}
+.figure{background:var(--deep);color:white;padding:24px;border-radius:12px;min-width:0}
+.figure small{color:#b1d0c8}
+.figure h2{margin-top:6px}
+.figure svg{display:block;width:100%;height:auto;margin:10px auto 0;overflow:visible}
+.key{font-size:14px;justify-content:space-between;gap:5px 14px}
+.dot{display:inline-block;background:var(--blue);border-radius:50%;width:10px;height:10px;margin-right:7px}
+.dash{display:inline-block;border-top:2px dashed var(--orange);width:25px;vertical-align:middle;margin-right:7px}
+.aside{align-self:center}
+.aside label{font-weight:600;display:block;margin-top:16px}
+.aside h2{margin:1px 0 8px}
+input[type=range],select{width:100%;margin:7px 0 0;accent-color:var(--teal)}
+select{background:#fffef7}
+.controls{margin-top:12px;gap:8px}
+button.primary{background:var(--teal);color:white;border-color:var(--teal)}
+button.primary:hover{background:#004e46}
+output,.mono,td{font-family:Consolas,monospace;font-variant-numeric:tabular-nums}
+label output{float:right;color:var(--teal)}
+.reading{display:flex;gap:24px;align-items:baseline;flex-wrap:wrap;margin:16px 0 10px}
+.reading strong{display:block;font:normal 35px/1.1 Consolas,monospace;letter-spacing:-.05em}
+.note{margin:19px 0 29px;padding:16px 20px;border-left:4px solid var(--teal);background:#e6efe7}
+.warn{border-color:var(--rust);background:#f6e5d4}
+.warn b{color:#8a391c}
+table{border-collapse:collapse;width:100%;text-align:right;margin-top:9px}
+th,td{padding:9px 5px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+.explain{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+.explain p{margin:10px 0}
+a{color:var(--teal);text-underline-offset:3px}
+footer{margin:26px 0 12px;border-top:1px solid var(--line);border-bottom:none;font-size:14px}
+.legend{gap:16px}
+.path{display:flex;align-items:center;gap:7px;margin:9px 0;font-size:13px}
+.track{display:flex;flex:1;overflow:hidden;border-radius:4px;background:#47646a;min-height:10px}
+.track>b{background:var(--blue)}
+#echo .track>i{background:var(--orange)}
+[hidden]{display:none!important}
+@media(max-width:815px){main{padding:0 20px}.grid,.explain{grid-template-columns:1fr;gap:19px}.aside{min-width:0}.figure svg{max-width:530px}.intro{font-size:16px}.figure{padding:18px}.explain{gap:12px}}
+@media(max-width:490px){main{padding:0 14px}header{gap:5px;padding:12px 0}header span:last-child{font-size:11px}.figure{padding:14px}.figure h2,h2{font-size:24px}.tabs{gap:16px}.tabs button{font-size:14px}.key{font-size:12px}td,th{font-size:12px}th{letter-spacing:0}.controls button{padding:9px 11px;font-size:14px}.reading{gap:15px}.reading strong{font-size:30px}h1{margin-top:21px}select{font-size:14px}}
+
+
+.figure h2{margin-bottom:8px}
+.figure .mono{color:var(--blue)}
+.paneltext{color:#d8e7e4;font-size:15px;max-width:61ch}
+.figure .result{display:flex;flex-wrap:wrap;gap:10px 32px;border-top:1px solid #416265;padding-top:15px;margin-top:20px}
+.result output{font-size:22px;display:block;color:white}
+.result div:nth-child(2) output{color:var(--orange)}
+#row{display:grid;grid-template-columns:repeat(auto-fit,minmax(29px,1fr));gap:4px;margin:15px 0}
+#row span{padding:10px 0;background:#214047;color:#9ab6b3;font:14px Consolas,monospace;text-align:center;border-radius:4px}
+#row .read{background:var(--blue);color:var(--deep)}
+#row .diff{background:var(--orange);color:var(--deep)}
+#row .next{outline:1px dashed #c8ddda}
+#diagrams{display:flex;flex-wrap:wrap;gap:24px;margin:17px auto 8px}
+#diagrams svg{margin:0;width:115px}
+.stage{margin-top:32px}#info{min-height:75px}button:disabled{opacity:.68;cursor:default}
+select{padding-right:3px}
+@media(max-width:490px){.tabs{gap:12px}.figure .result{gap:10px 20px}.result output{font-size:19px}#diagrams{gap:8px}#diagrams svg{width:97px}}
+</style>
+<meta name="description" content="One contact can recover the directions and periods of a specified layered model from ideal data. A ring and a cut wire can give identical readings in a wider class.">
+<!-- discovery:start -->
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R180/">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R180/">
+<meta property="og:title" content="The hidden direction · Bounded Observer R180">
+<meta property="og:description" content="One contact can recover the directions and periods of a specified layered model from ideal data. A ring and a cut wire can give identical readings in a wider class.">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The hidden direction · Bounded Observer R180">
+<meta name="twitter:description" content="One contact can recover the directions and periods of a specified layered model from ideal data. A ring and a cut wire can give identical readings in a wider class.">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta name="twitter:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R180/",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R180/",
+ "name": "The hidden direction · Bounded Observer R180",
+ "description": "One contact can recover the directions and periods of a specified layered model from ideal data. A ring and a cut wire can give identical readings in a wider class.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ },
+ "dateModified": "2026-12-24"
+}
+</script>
+<!-- discovery:end -->
+</head>
+<body><div style="font:500 14px/1.5 system-ui;padding:9px 4%;background:#123f38;color:white"><a style="color:white;text-decoration:underline" href="../../records.html#R180">← R180 · All studies</a> &nbsp; / &nbsp; <a style="color:white;text-decoration:underline" href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-25/Inside-R180/index.html">Source</a></div>
+<main>
+<header class="eyebrow"><span><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="none" stroke="#006d60" stroke-width="2"/><path d="M1 15H29M15 1V29" stroke="#006d60"/><circle cx="15" cy="15" r="5" fill="#006d60"/></svg>Bounded Observer</span><span>R180 &nbsp; / &nbsp; Model experiment</span></header>
+<h1>How many directions can a clock hear?</h1>
+<p class="intro">Stay at one point. Change the momentum of a clock, then compare its two histories. In one family of materials, their interference carries a record of every connected layer.</p>
+<div class="tabs" role="group" aria-label="Choose an experiment">
+<button id="first" aria-pressed="true">01 &nbsp; Count the layers</button>
+<button id="second" aria-pressed="false">02 &nbsp; Find the length</button></div>
+<section class="grid" id="count">
+<div class="figure">
+<small>Point impedance &nbsp; / &nbsp; model comparison</small>
+<h2 id="compare"></h2>
+<p class="paneltext">The extra spring is hidden by reducing the restoring force at the point where model B gains a layer. How deep into the signal must you look?</p>
+<svg id="chains" viewBox="0 0 500 148" role="img" aria-label="Two spring chains with one extra layer on the lower chain"></svg>
+<div class="key"><span><i class="dot"></i>Matching orders</span><span><i class="dot" style="background:var(--orange)"></i>First difference</span></div>
+<div id="row" aria-label="Coefficient orders, starting with the constant"></div>
+<div class="result" aria-live="polite">
+<div><small>Last order read</small><output id="term"></output></div>
+<div><small>Difference B − A</small><output id="delta"></output></div></div>
+</div>
+<div class="aside">
+<h2>Look one order further</h2>
+<p>Each layer adds one periodic direction. Read the coefficients of the point response in powers of 1/s, after removing the common s² term.</p>
+<label for="depth">Dimensions of model A</label>
+<select id="depth">
+<option value="0">0 · Point</option><option value="1">1 · Point → wire</option>
+<option value="2">2 · Point → wire → sheet</option>
+<option value="3" selected>3 · Point → wire → sheet → volume</option>
+<option value="4">4 · Four connected directions</option>
+</select>
+<label for="power">Orders included <output id="order"></output></label>
+<input id="power" type="range" min="0" max="10" value="9">
+<div class="controls"><button class="primary" id="reveal">Read next order</button><button id="reset">Reset</button></div>
+<div class="note" id="info" aria-live="polite"></div>
+</div></section>
+<section class="grid" id="length" hidden>
+<div class="figure">
+<small>Changing one circumference &nbsp; / &nbsp; large s</small>
+<h2>The part every power misses</h2>
+<p class="paneltext">The lines show the leading size of the change at the point if the shorter trip takes time T. Lower lines mean a smaller signal. All springs and speeds equal one.</p>
+<svg viewBox="0 0 485 260" id="chart" role="img" aria-label="Base ten logarithm of the leading change in impedance by transform parameter"></svg>
+<div class="key"><span><i class="dot"></i>Wire</span><span><i class="dash"></i>Sheet</span><span>···· &nbsp; Volume</span></div>
+<div class="result" aria-live="polite"><div><small>Selected direction</small><output id="which"></output></div>
+<div><small>Leading log₁₀ |change|</small><output id="scale"></output></div></div>
+</div>
+<div class="aside">
+<h2>Change the travel time</h2>
+<p>Any two positive lengths give identical coefficients at every order. The full curve still distinguishes them within this family.</p>
+<label for="layer">Changed direction</label>
+<select id="layer"><option value="1">1 · Wire</option><option value="2">2 · Sheet</option><option selected value="3">3 · Volume</option></select>
+<label for="travel">Shorter trip T <output id="tval"></output></label>
+<input id="travel" type="range" min="5" max="30" step="1" value="10">
+<label for="sample">Transform parameter s <output id="sval"></output></label>
+<input id="sample" type="range" min="10" max="100" value="32">
+<div class="note"><b id="formula"></b><p>Leading asymptotic scale only. A finite value of s can have a substantial correction. The separate interval calculation bounds this effect.</p></div>
+</div></section>
+<div class="stage explain">
+<section><h2>What the clock cannot tell</h2>
+<div id="diagrams"><svg viewBox="0 0 110 72" role="img" aria-label="Ring with one contact"><circle cx="55" cy="34" r="29" fill="none" stroke="#006d60" stroke-width="3"/><circle cx="55" cy="63" r="6" fill="#a64420"/></svg>
+<svg viewBox="0 0 110 72" role="img" aria-label="Open wire with midpoint contact"><path d="M4 5Q4 63 55 63Q106 63 106 5" fill="none" stroke="#006d60" stroke-width="3"/><circle cx="55" cy="63" r="6" fill="#a64420"/></svg></div>
+<p>Cut a ring opposite the contact and leave both ends free. The waves that would reveal the cut have a node at the contact. The clock gives <b>exactly the same readings</b> in both worlds, at every order and every duration.</p></section>
+<section><h2>What went into the calculation</h2>
+<p>The derivation assumes a gapped wave system, unit kinetic density, a point contact and a rest vacuum. A calibrated static reading and a full weak response are ideal inputs. The power index counts terms in a transformed response, as distinct from laboratory trials.</p>
+<p>In the first example each speed and spring is one. All squared mass parameters are two except for the reduced one in model B, which is one. The diagram is schematic. No observed data are plotted.</p>
+</section></div>
+<footer><span>Daniel John Murray · R180 · Inverse geometry</span>
+<div class="legend"><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-25/Inside-R180/README.md">Guide</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-25/Inside-R180/Layer.md">Derivation</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-25/Inside-R180/Series.md">Coefficients</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-25/Inside-R180/Length.md">Length bounds</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-25/Inside-R180/Checks.md">Checks</a></div></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+const out=(id,v)=>{el(id).textContent=v};
+const val=id=>Number(el(id).value);
+const names=['Point','Wire','Sheet','Volume','4D','5D'];
+const teal='#81decb',rust='#ffb486',white='#e8f3f0';
+function label(x,y,t,c=white,size=14,align='middle'){
+ return '<text x="'+x+'" y="'+y+'" font-family="Segoe UI,Arial,sans-serif" fill="'+c+'" font-size="'+size+'" text-anchor="'+align+'">'+t+'</text>';
+}
+function line(x,y,u,v,c,dash='',width=1){
+ return '<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+c+'" stroke-dasharray="'+dash+'" stroke-width="'+width+'"/>';
+}
+function dot(x,y,r,c){
+ return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>';
+}
+function inv(a){
+ const b=[1/a[0]];
+ for(let i=1;i<a.length;i++){
+  let z=0; for(let k=1;k<=i;k++) z+=a[k]*b[i-k]; b.push(-z/a[0]);
+ }
+ return b;
+}
+function responses(depth,longer){
+ const n=3*depth+1, C=[0,0,.5,1/Math.PI];
+ for(let i=4;i<=n+2;i++) C[i]=C[i-2]*(i-3)/(i-2);
+ let r=Array(n+1).fill(0);r[0]=2;
+ for(let j=depth+Number(longer);j>0;j--){
+   const g=inv([1,0,...r]);
+   const a=[1]; for(let i=1;i<=n;i++) a.push(g[i-1]*C[i+1]);
+   r=inv(a);r[0]+=j===depth+1?1:2;
+ }
+ return r;
+}
+function compare(){
+ const d=val('depth'), n=val('power'), last=3*d+1, seen=n===last;
+ const a=responses(d,false), b=responses(d,true);
+ out('compare',d+'D and '+(d+1)+'D at the same contact');
+ let pic='';
+ for(let i=0;i<2;i++){
+   const y=33+i*70;
+   pic+=label(12,y+5,i?'B':'A',white,17);
+   for(let j=0;j<=d+i;j++){
+     const x=59+80*j, c=j>d?rust:teal;
+     if(j) pic+=line(x-70,y,x-10,y,c,'4 3',2);
+     pic+=dot(x,y,10,c)+dot(x,y,5,'#112f36')+label(x,y+31,names[j],c,15);
+   }
+ }
+ el('chains').innerHTML=pic;
+ el('row').innerHTML=a.map((_,k)=>'<span class="'+(k<=n?(k===last?'diff':'read'):k===n+1?'next':'')+'">'+k+'</span>').join('');
+ out('term',n?'1/s^'+n:'constant');out('order','0 – '+n);
+ out('delta',seen?(b[n]-a[n]).toExponential(5):'0');
+ el('info').innerHTML=seen?'<b>The extra direction is visible.</b> Order '+last+' is the first to change. Three powers are spent at each spring.':'<b>Still indistinguishable.</b> Both models give the same '+(n?'first '+(n+1)+' coefficients.':'constant term.')+' A match through this order leaves room for an extra direction.';
+ el('reveal').disabled=seen;
+ out('reveal',seen?'Difference found':'Read next order');
+}
+function reset(){
+ el('power').max=3*val('depth')+1;el('power').value=3*val('depth');compare();
+}
+function plot(){
+ const j=val('layer'),s=val('sample'),t=val('travel')/10;
+ const F=(x,i)=>-(t*x+(1+3.5*(i-1))*Math.log(x)+.5*(i-1)*Math.log(2*Math.PI*t))/Math.LN10;
+ const low=Math.ceil(-F(100,3)/20)*20;
+ const X=x=>53+411*(x-10)/90,Y=y=>31-184*y/low;
+ let g=label(53,16,'log₁₀ |change|',white,14,'start');
+ for(let k=0;k<=4;k++){
+   let y=-k*low/4;g+=line(53,Y(y),464,Y(y),'#38595c')+label(44,Y(y)+5,y,white,14,'end');
+ }
+ for(let x of [10,25,40,55,70,85,100])g+=label(X(x),235,x);
+ g+=label(259,256,'s')+line(X(s),31,X(s),215,'#a9bfbc','2 3');
+ for(let i=1;i<=3;i++){
+   const color=[teal,rust,white][i-1];let points=[];
+   for(let x=10;x<=100;x++)points.push(X(x)+','+Y(F(x,i)));
+   g+='<polyline fill="none" stroke="'+color+'" stroke-width="'+(i===j?3:2)+'" stroke-dasharray="'+['','7 4','2 4'][i-1]+'" points="'+points.join(' ')+'"/>';
+   if(i===j) g+=dot(X(s),Y(F(s,i)),6,color);
+ }
+ el('chart').innerHTML=g;
+ out('sval',s);out('tval',t.toFixed(1));out('which',names[j]);out('scale',F(s,j).toFixed(3));
+ out('formula','Exponential decay × 1/s^'+(1+3.5*(j-1)));
+}
+function mode(second){
+ el('count').hidden=second;el('length').hidden=!second;
+ el('first').setAttribute('aria-pressed',!second);el('second').setAttribute('aria-pressed',second);
+ if(second)plot();else compare();
+}
+el('first').onclick=()=>mode(false);el('second').onclick=()=>mode(true);
+el('reset').onclick=reset;el('power').oninput=compare;el('depth').onchange=reset;
+el('reveal').onclick=()=>{el('power').stepUp();compare()};
+for(let id of ['layer','sample','travel']) el(id).oninput=plot;
+reset();plot();
+</script></body></html>

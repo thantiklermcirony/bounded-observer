@@ -42,15 +42,27 @@ def validate():
         run('papers/from-inside-2026-12-17/make_manifest.py','--check')
         run('observatory/echo/check.py')
     run('papers/relay-2026-12-25/Inside-R141/verify.py','--portable')
-    for number in range(145,176):
+    for number in range(145,182):
         run(f'papers/relay-2026-12-25/Inside-R{number}/verify.py','--portable')
     run('papers/relay-2026-12-25/Inside-R144/verify.py','--portable')
     run('papers/relay-2026-12-25/Inside-R143/verify.py','--portable')
     run('papers/relay-2026-12-25/Inside-R142/verify.py','--portable')
     edition=R/'papers/relay-2026-12-25'
     ida=R/'apps/ida-lab'
-    added=[(edition,edition/f'Bounded-Observer-R{n}.zip.sha256') for n in range(148,176)]
+    added=[(edition,edition/f'Bounded-Observer-R{n}.zip.sha256') for n in range(148,182)]
     added.append((edition.parent,edition.parent/'Bounded-Observer-R165-R175.zip.sha256'))
+    added.append((edition.parent,edition.parent/'Bounded-Observer-R176-R181.zip.sha256'))
+    assert (edition/'R176-R181.md').is_file()
+    for number in range(176,182):
+        assert (edition/f'R{number}.md').is_file()
+        lab = Path(f'Inside-R{number}/index.html')
+        if number == 177 and not (edition/lab).is_file():
+            continue
+        original = (edition/lab).read_text(encoding='utf8')
+        mirror = (R/'site/records'/lab).read_text(encoding='utf8')
+        # Discovery adds metadata to the pages. Preserve each inline experiment.
+        scripts = [item.partition('</script>')[0] for item in original.split('<script>')[1:]]
+        assert scripts and all('<script>'+code+'</script>' in mirror for code in scripts),lab
     run('apps/ida-lab/Invitation/verify.py','--portable')
     added.append((ida,ida/'IDA-Choice.zip.sha256'))
     for name in ('Pairings','Asking','Wear','Pause','Frozen','Silence'):

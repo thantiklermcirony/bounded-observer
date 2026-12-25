@@ -1,10 +1,10 @@
 # Lean proof directory
 
-**1182 source files · 12,251 public theorems and lemmas · 19 private helpers**
+**1188 source files · 12,360 public theorems and lemmas · 19 private helpers**
 
 Find a precise statement, see which programme claims cite it, and identify its workflow or local checks. Every declaration link opens its first line. Read the premises in the source before using the result.
 
-[R141–R175 · Readers, recoil and signal geometry](relay141.md) · [IDA · What silence reveals](idalab.md#what-silence-reveals) · [When to offer a reminder](idalab.md#choosing-before-the-answers-are-known) · [Four tests of the measurement](idalab.md#four-tests-of-the-measurement)
+[R141–R181 · Clocks, records and signal geometry](relay141.md) · [IDA · What silence reveals](idalab.md#what-silence-reveals) · [When to offer a reminder](idalab.md#choosing-before-the-answers-are-known) · [Four tests of the measurement](idalab.md#four-tests-of-the-measurement)
 
 [IDA · Return cues](../apps/ida-lab/ReturnEvidence/README.md) · [Which digit returns?](../apps/ida-lab/Coordination/README.md) · [Synthetic timing replay](../apps/ida-lab/TimingReplay/README.md) · [R128–R140 · From readings to signals](../docs/signal/README.md) · [655 new statements](signal.md) · [R117–R127 · Measurement and memory](../papers/records-2026-12-25/README.md) · [945 new statements](holding.md) · [R102–R116 · Which laws can an observer distinguish?](../papers/observation-2026-12-24/README.md) · [278 new statements](observation.md) · [R78–R101 · Recovering a record](../papers/return-2026-12-24/README.md) · [1,131 new statements](return.md) · [R41–R77 · Measurement from inside](../papers/measure-2026-12-24/README.md) · [1,947 new statements](measure.md) · [R37–R40 · Shared motion](../papers/motion-2026-12-23/README.md) · [89 statements](motion.md) · [R23–R36 · What must a reader give back?](../papers/renewal-2026-12-23/README.md) · [Proof directory](renewal.md) · [R16–R22 · Memory, clocks and contact](../papers/memory-2026-12-23/README.md) · [22 December supplement · Lean sources](../papers/records-2026-12-22/PROOFS.md) · [Search the supplement](https://thantiklermcirony.github.io/bounded-observer/records.html#find) · [Verification receipts](receipts.md) · [Claims and their theorems](claims.md) · [Machine-readable directory](index.json) · [Separate guide to 951 boundary and memory declarations](../papers/inside-2026-12-20/PROOFS.md) · [Supplementary model statements](../papers/records-2026-12-20/PROOFS.md) · [Link echo model](echo/README.md) · [IDA models](ida/README.md) · [Recoverability Lab](idalab.md) · [Corrections](../papers/from-inside-2026-12-17/CORRECTIONS.md)
 
@@ -49,6 +49,15 @@ Find a precise statement, see which programme claims cite it, and identify its w
 | When do ordered preparations give a space invariant under every earlier control? | [`ordered`](../papers/relay-2026-12-25/Inside-R161/Reach.lean#L109) |
 | How do three cycle counts recover the constant term of an even quartic? | [`threeCycles`](../papers/relay-2026-12-25/Inside-R161/Reach.lean#L217) |
 | How much can the three-count calculation amplify errors? | [`cost`](../papers/relay-2026-12-25/Inside-R161/Reach.lean#L222) |
+| How does the ordering of squared expansion rates fix a sign in matched regions? | [`finiteSign`](../papers/relay-2026-12-25/Inside-R176/ClockSlice.lean#L42) |
+| When do tests on a set of directions determine a linear response everywhere? | [`spanning`](../papers/relay-2026-12-25/Inside-R177/QuietSector.lean#L48) |
+| When does equality at the middle of three settings force the two normalized profiles to agree? | [`threeSettings`](../papers/relay-2026-12-25/Inside-R178/PulseLaw.lean#L257) |
+| How can two assignments agree on every sum over coupling times frequency? | [`matchedProducts`](../papers/relay-2026-12-25/Inside-R179/ReturnLaw.lean#L122) |
+| Which weighted sum still separates those assignments? | [`differentJointMoment`](../papers/relay-2026-12-25/Inside-R179/ReturnLaw.lean#L129) |
+| Which variance can be lost when hidden coordinates are averaged out? | [`missedVariance`](../papers/relay-2026-12-25/Inside-R180/LayerLaw.lean#L100) |
+| When do matching coefficients determine every joint in the layered model? | [`fullDepth`](../papers/relay-2026-12-25/Inside-R180/LayerLaw.lean#L201) |
+| Why does a stable span of histories contain every later word? | [`plateau`](../papers/relay-2026-12-25/Inside-R181/ClockWeb.lean#L36) |
+| When does a linear map that matches short histories match every word? | [`predicts`](../papers/relay-2026-12-25/Inside-R181/ClockWeb.lean#L47) |
 | Can one sum recover two digits when either one is supplied later? | [`sumWorks`](../apps/ida-lab/Coordination/SideRecord.lean#L34) |
 | In the three-meter game, what advantage does delaying the measurement guarantee? | [`advantage`](../papers/return-2026-12-24/R100/Delay/Delay.lean#L83) |
 | In the proposed model, how do record swaps change the overlap? | [`product_law`](../proofs/echo/LinkEcho.lean#L83) |
@@ -102,10 +111,10 @@ Find a precise statement, see which programme claims cite it, and identify its w
 | [Which laws can an observer distinguish?](observation.md) | 17 | 278 | 0 | [Reports and reproduction](../papers/observation-2026-12-24/CHECKS.md) |
 | [When does a measurement become a record?](holding.md) | 55 | 945 | 0 | [Reports and reproduction](../papers/records-2026-12-25/CHECKS.md) |
 | [What can a physical signal tell its reader?](signal.md) | 54 | 655 | 0 | [Reports and reproduction](../papers/signal-2026-12-25/CHECKS.md) |
-| [R141–R175 · Readers, recoil and signal geometry](relay141.md) | 87 | 695 | 0 | [Guides and checks](relay141.md#guides-and-checks) |
+| [R141–R181 · Clocks, records and signal geometry](relay141.md) | 93 | 804 | 0 | [Guides and checks](relay141.md#guides-and-checks) |
 | [IDA · Value of an additional observation](idalab.md) | 15 | 110 | 0 | [Assumptions and replay](../apps/ida-lab/README.md) |
 
-The [programme ledger](../docs/claims.md) has 453 claims. Of these, 51 refer explicitly to 163 distinct declarations. [The crosswalk](claims.md) retains the difference between full and partial coverage. Uncited lemmas can still support a cited result. Link echo and IDA have separate checks outside the ledger.
+The [programme ledger](../docs/claims.md) has 458 claims. Of these, 51 refer explicitly to 163 distinct declarations. [The crosswalk](claims.md) retains the difference between full and partial coverage. Uncited lemmas can still support a cited result. Link echo and IDA have separate checks outside the ledger.
 
 ## Find a name or topic
 

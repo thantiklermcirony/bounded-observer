@@ -2,7 +2,7 @@
 
 # The Bounded Observer
 
-**Daniel John Murray · Ongoing research through R175 · 25 December 2026**
+**Daniel John Murray · Ongoing research through R181 · 25 December 2026**
 
 Before writing down what the world is made of, ask what someone inside it can do. Send a signal. Receive a return. Keep a mark. Compare it with another. **What mathematical structure must those comparisons have?**
 
@@ -10,9 +10,28 @@ Before writing down what the world is made of, ask what someone inside it can do
 
 [**Read the exact law**](papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L107) · [Where the size comes from](papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L215) · [Lean proof in both directions](papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L257) · [Prior work](papers/one-law-2026-12-17/REVIEWER_GUIDE.md)
 
-[**Explore the research through 25 December**](https://thantiklermcirony.github.io/bounded-observer/records.html) · [R01–R13](papers/records-2026-12-22/ORDER.md) · [R14](papers/witness-2026-12-22/README.md) · [R15](papers/window-2026-12-22/README.md) · [R16–R22](papers/memory-2026-12-23/README.md) · [R23–R36](papers/renewal-2026-12-23/README.md) · [R37–R40](papers/motion-2026-12-23/README.md) · [R41–R77](papers/measure-2026-12-24/README.md) · [R78–R101](papers/return-2026-12-24/README.md) · [R102–R116](docs/observation/README.md) · [R117–R127](docs/holding/README.md) · [R128–R140](docs/signal/README.md) · [R141–R175](papers/relay-2026-12-25/README.md) · [Search the proofs](https://thantiklermcirony.github.io/bounded-observer/records.html#find) · [Reproduce R117–R127](papers/records-2026-12-25/CHECKS.md)
+[**Explore the research through 25 December**](https://thantiklermcirony.github.io/bounded-observer/records.html) · [R01–R13](papers/records-2026-12-22/ORDER.md) · [R14](papers/witness-2026-12-22/README.md) · [R15](papers/window-2026-12-22/README.md) · [R16–R22](papers/memory-2026-12-23/README.md) · [R23–R36](papers/renewal-2026-12-23/README.md) · [R37–R40](papers/motion-2026-12-23/README.md) · [R41–R77](papers/measure-2026-12-24/README.md) · [R78–R101](papers/return-2026-12-24/README.md) · [R102–R116](docs/observation/README.md) · [R117–R127](docs/holding/README.md) · [R128–R140](docs/signal/README.md) · [R141–R181](papers/relay-2026-12-25/README.md) · [Search the proofs](https://thantiklermcirony.github.io/bounded-observer/records.html#find) · [Reproduce R117–R127](papers/records-2026-12-25/CHECKS.md)
 
 <!-- observation:begin -->
+## Two worlds. Every pair of clocks agrees. What does a third clock see?
+
+Take six coupled oscillators. Put a clock at every site. In two explicit models, **every one-clock and two-clock experiment gives the same answer**, even with perfect timing. Three contacts in a single experiment reveal a sign around a loop that no choice of axes can hide.
+
+[**Try the third clock**](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R181/index.html) · [See the sharp count](papers/relay-2026-12-25/Inside-R181/Signs.md) · [Read R176–R181 in order](papers/relay-2026-12-25/R176-R181.md) · [Check the proofs](papers/relay-2026-12-25/Inside-R181/Checks.md)
+
+| What can an observer recover? | Result and limit |
+|---|---|
+| [The accessible dynamics](papers/relay-2026-12-25/Inside-R181/Records.md) | Complex comparisons of histories fix the evolution on the states the observer can reach, under reversible quantum dynamics and the stated energy conditions. |
+| [Connections without a map](papers/relay-2026-12-25/Inside-R181/Network.md) | Two contacts recover every weight of an eight-site ladder in one example. [Waves on wires](papers/relay-2026-12-25/Inside-R181/Paths.md) show how a slower link can hide behind a faster route. |
+| [The number of directions](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R180/index.html) | Within a specified family of periodic materials, the tenth inverse power can reveal a fourth direction. The lengths escape every power coefficient. |
+| [An interaction invisible to pairs](papers/relay-2026-12-25/Inside-R181/Echo.md) | A separate three-clock calculation gives an error below 0.32% under either of two candidate laws after 900 independent trials with ideal controls. This is a prediction awaiting experiment. |
+| [From gravity to the clock itself](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R176/index.html) | R176 tests a gravitational wave prediction. [R177](papers/relay-2026-12-25/R177.md), [R178](papers/relay-2026-12-25/R178.md) and [R179](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R179/index.html) ask what a clock can expose in matter that appears quiet. |
+
+[**Where the assumptions enter**](docs/assumptions.md) · [Lean and written arguments](proofs/relay141.md) · [All 41 studies in this collection](papers/relay-2026-12-25/README.md)
+
+<details>
+<summary>R165–R175 · The physical record and gravity</summary>
+
 ## What can a clock tell us about gravity?
 
 **Keep the system fixed. Change the clock rule. A current of 0.5 disappears from the balance test.** [Try the two readings](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R175/index.html). Select *Hide current* and then *Unit advance*. The current stays the same. The error goes from zero to −1 in the model’s units. A clock can hide the very effect it was supposed to reveal.
@@ -27,7 +46,9 @@ Before writing down what the world is made of, ask what someone inside it can do
 | [R173 · Can a moving rod fool a clock?](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R173/index.html) | Two distinct signal comparisons recover a spacetime interval under [explicit hypotheses](papers/relay-2026-12-25/Inside-R173/Interval.lean). |
 | [R174 · What counts as balance?](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R174/index.html) | Two opposite signals can give a false balance. [Take the box apart and put it back together](papers/relay-2026-12-25/Inside-R174/Assembly.md) to test the detector weights. |
 
-[**R165–R175 in order**](papers/relay-2026-12-25/R165-R175.md) · [Lean index](proofs/relay141.md) · [Replay R175](papers/relay-2026-12-25/Inside-R175/Checks.md) · [All 35 studies](papers/relay-2026-12-25/README.md)
+[**R165–R175 in order**](papers/relay-2026-12-25/R165-R175.md) · [Lean index](proofs/relay141.md) · [Replay R175](papers/relay-2026-12-25/Inside-R175/Checks.md) · [All 41 studies](papers/relay-2026-12-25/README.md)
+
+</details>
 
 <details>
 <summary>R128–R164 · Signals, moving laboratories, quantum controls and hidden interactions</summary>
@@ -624,7 +645,7 @@ The [18 December experiments](experiments/2026-12-18-records/README.md) ask whet
 
 **Gravity.** A conditional first-order equation near a rest state depends on an additional agreement between two measurements. The critical open task is to predict the body’s response and the boundary response independently in the same system. [What remains open](papers/from-inside-2026-12-17/WHAT_IS_LEFT.md)
 
-The [proof index](proofs/README.md) covers **12,251 public theorems and lemmas across 1,182 Lean files** and lists 19 private helpers separately. The [new studies](proofs/signal.md) link each Lean source to its saved report. Several statements can support a single result. The [R78–R101 verification guide](papers/return-2026-12-24/CHECKS.md) separates the local checks from the main Lean workflows.
+The [proof index](proofs/README.md) covers **12,360 public theorems and lemmas across 1,188 Lean files** and lists 19 private helpers separately. The [new studies](proofs/signal.md) link each Lean source to its saved report. Several statements can support a single result. The [R78–R101 verification guide](papers/return-2026-12-24/CHECKS.md) separates the local checks from the main Lean workflows.
 
 This is a research programme awaiting independent review. A theorem checks an implication. Nature still has to meet its assumptions. The [register](registry/claims.json) separates **P** proved under stated conditions, **D** derivation awaiting review, **H** testable hypothesis and **F** failed extension. It covers selected claims. Failures retain their names.
 

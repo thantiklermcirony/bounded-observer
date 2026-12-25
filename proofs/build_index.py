@@ -36,8 +36,8 @@ OBSERVATION = "papers/observation-2026-12-24"
 HOLDING = "papers/records-2026-12-25"
 SIGNAL = "papers/signal-2026-12-25"
 RELAY = "papers/relay-2026-12-25"
-RELAY_STUDIES = range(141, 176)
-RELAY_TITLE = f"R{RELAY_STUDIES[0]}–R{RELAY_STUDIES[-1]} · Readers, recoil and signal geometry"
+RELAY_STUDIES = range(141, 182)
+RELAY_TITLE = f"R{RELAY_STUDIES[0]}–R{RELAY_STUDIES[-1]} · Clocks, records and signal geometry"
 # The IDA lab already publishes these three Lean files and their reports.
 # Match full paths: the R128 Offer study also has a file called Choice.lean.
 SIGNAL_COPIES = {
@@ -114,7 +114,7 @@ LIBS = [
      "R128–R140. The studies ask which observations distinguish models, when reaction rules constrain motion and how a finite source can supply a signal. The Lean statements check specific implications under their stated premises. The wave calculations, numerical examples and physical tests have separate evidence."),
     ("relay141", RELAY_TITLE, RELAY, "",
      "R141–R147 cover reader timing, records of a route, return costs and transmission with decay. R148–R151 compare energy splits, recoil, pulse order and reflections. R152–R155 test finite records, pulse preparation, reaction thresholds and conditions for a common signal cone. R156 asks which states one preparation can reach. R157 tests a candidate law with a fixed detector and compares energy gaps in motion. R158 asks when three tracked levels determine a mass scale. R159 studies the cost of a local reading and the conditions under which gaps imply a shared geometry. R160 reads return probabilities with equal weight on every state. R161 starts from one state and tests how far the result extends. "
-     "R162 bounds the preparation needed for two moving copies. R163 separates models with identical energy spectra by switching settings. R164 reverses three pulses to test orientation and asks which interactions can remain hidden. R165–R168 study the physical register, equilibrium and the delivery of a record. R169–R172 test common speeds, finite exchanges and time to a record. R173–R175 compare rods, signal weights and material clocks. Lean checks individual implications under stated assumptions. The apparatus, numerical tests and physical interpretation have separate arguments."),
+     "R162 bounds the preparation needed for two moving copies. R163 separates models with identical energy spectra by switching settings. R164 reverses three pulses to test orientation and asks which interactions can remain hidden. R165–R168 study the physical register, equilibrium and the delivery of a record. R169–R172 test common speeds, finite exchanges and time to a record. R173–R175 compare rods, signal weights and material clocks. R176 compares expansion and waves with a material clock. R177 asks which fields can remain quiet. R178 and R179 compare controlled pulses with a clock that exchanges energy. R180 studies infinitely many modes and a layered medium. R181 asks which dynamics a history of clock readings can identify. Lean checks individual implications under stated assumptions. The apparatus, numerical tests and physical interpretation have separate arguments."),
     ("idalab", "IDA · Value of an additional observation", "apps/ida-lab", "",
      "Conditional bounds on a binary choice. Choice uses cue laws and losses. Reach uses group counts. Choice.Choice bounds the effect of changing offer probabilities and the possible advantage over the better constant action. Match.Timing compares a timing rule with a random schedule that matches the probability of an early offer within each group. ReturnChoice checks the ceiling on selective prompting and inequalities used with published correlations. ReturnCode counts the answers recoverable from a fixed note and a finite state. SideRecord checks exact reconstruction when either coordinate may return. The timing replay uses synthetic events. Pairings bounds what separate outcome counts can tell us about the same people. Wear includes the cost of wearing a device. Asking allows the question itself to change who returns. Pause bounds what follows when a possible report can differ from the experience in quiet. Invitation compares rules chosen before missing outcomes are known. Frozen treats the uncertainty in a sample. Silence asks what a person can infer from the absence of an offer. Benefit to people remains an empirical question."),
 ]
@@ -633,6 +633,15 @@ def landing(d):
         ("When do ordered preparations give a space invariant under every earlier control?", "Reach.ordered"),
         ("How do three cycle counts recover the constant term of an even quartic?", "Reach.threeCycles"),
         ("How much can the three-count calculation amplify errors?", "Reach.cost"),
+        ("How does the ordering of squared expansion rates fix a sign in matched regions?", "ClockSlice.finiteSign"),
+        ("When do tests on a set of directions determine a linear response everywhere?", "QuietSector.spanning"),
+        ("When does equality at the middle of three settings force the two normalized profiles to agree?", "PulseLaw.threeSettings"),
+        ("How can two assignments agree on every sum over coupling times frequency?", "ReturnLaw.matchedProducts"),
+        ("Which weighted sum still separates those assignments?", "ReturnLaw.differentJointMoment"),
+        ("Which variance can be lost when hidden coordinates are averaged out?", "LayerLaw.missedVariance"),
+        ("When do matching coefficients determine every joint in the layered model?", "LayerLaw.fullDepth"),
+        ("Why does a stable span of histories contain every later word?", "ClockWeb.plateau"),
+        ("When does a linear map that matches short histories match every word?", "ClockWeb.predicts"),
         ("Can one sum recover two digits when either one is supplied later?", "SideRecord.sumWorks"),
         ("In the three-meter game, what advantage does delaying the measurement guarantee?", "BO100.Delay.advantage"),
         ("In the proposed model, how do record swaps change the overlap?", "LinkEcho.product_law"),
@@ -809,6 +818,29 @@ def page(d,lib):
                     f"{loc(names['Spectrum.shell'])} proves a quadratic invariant on a calibrated path. "
                     f"{loc(names['Transverse.rigid'])} fixes the form of a six by six symmetric matrix under the prescribed tests. "
                     f"The passage to a [material clock](../{RELAY}/Inside-R175/One.md) and the [analytic argument](../{RELAY}/Inside-R175/Freedom.md) are written derivations.", "",
+                    "## What clocks can reconstruct", "",
+                    f"[R176–R181 in order](../{RELAY}/R176-R181.md) · [Replay the final study](../{RELAY}/Inside-R181/Checks.md)", "",
+                    f"In [R176](../{RELAY}/Inside-R176/Matched.md), {loc(names['ClockSlice.chord'])} eliminates a shared term from two matched equations. "
+                    f"{loc(names['ClockSlice.finiteSign'])} reads the sign from the ordering of two squared expansion rates. "
+                    f"The [choice of clock and preparation](../{RELAY}/Inside-R176/README.md) matters to this comparison.", "",
+                    f"[R177](../{RELAY}/Inside-R177/README.md) constructs an extra classical field that can stay quiet. "
+                    f"{loc(names['QuietSector.invisible'])} checks why a change in one direction leaves orthogonal tests unchanged. "
+                    f"{loc(names['QuietSector.spanning'])} proves that two linear maps agreeing on a spanning set agree everywhere.", "",
+                    f"[R178](../{RELAY}/Inside-R178/Blind.md) asks whether one speed can imitate several when the mode list is unknown. "
+                    f"{loc(names['PulseLaw.threeSettings'])} checks the inequality and equality condition for three settings. "
+                    f"The [finite pulse construction](../{RELAY}/Inside-R178/Short.md) supplies the link to the measurements.", "",
+                    f"[R179](../{RELAY}/Inside-R179/Pairing.md) compares two ways of assigning couplings to frequencies. "
+                    f"{loc(names['ReturnLaw.matchedProducts'])} verifies equal sums over the products. "
+                    f"{loc(names['ReturnLaw.differentJointMoment'])} separates the assignments by weighting frequencies with squared couplings. "
+                    f"The [dynamics of a resonant comparison](../{RELAY}/Inside-R179/Resonance.md) require a separate proof.", "",
+                    f"In [R180](../{RELAY}/Inside-R180/Readout.md), {loc(names['LayerLaw.missedVariance'])} checks a finite variance identity. "
+                    f"The [continuum limit](../{RELAY}/Inside-R180/Limit.md) and [reconstruction at one contact](../{RELAY}/Inside-R180/Contact.md) are written arguments. "
+                    f"{loc(names['LayerLaw.fullDepth'])} recovers a list of joints and its terminal parameter under the coefficient rules. "
+                    f"[The layer model](../{RELAY}/Inside-R180/Layer.md) explains why those rules apply and how the lengths are recovered.", "",
+                    f"[R181](../{RELAY}/Inside-R181/Records.md) asks when short histories predict every longer history. "
+                    f"{loc(names['ClockWeb.plateau'])} and {loc(names['ClockWeb.predicts'])} establish the linear span and prediction steps. "
+                    f"{loc(names['ClockWeb.echoMargin'])} checks an error margin in the [three-clock comparison](../{RELAY}/Inside-R181/Echo.md). "
+                    f"The [wave operator reconstruction](../{RELAY}/Inside-R181/Clocks.md) and the [tree and cyclic graph with identical readings](../{RELAY}/Inside-R181/Paths.md) are written proofs.", "",
                     "## Lean sources", "",
                     f"**{len(files)} sources · {sum(f['theorems'] for f in files):,} theorems and lemmas**", ""])
     if lib["id"]=="idalab":

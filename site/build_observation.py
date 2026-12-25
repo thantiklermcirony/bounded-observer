@@ -30,7 +30,26 @@ def signal_panel(profile):
     site=d.BASE
     figure=(d.RAW if profile else '')+'site/media/r140-record.svg'
     relay=base+'papers/relay-2026-12-25/'
-    text=f"""## What can a clock tell us about gravity?
+    text=f"""## Two worlds. Every pair of clocks agrees. What does a third clock see?
+
+Take six coupled oscillators. Put a clock at every site. In two explicit models, **every one-clock and two-clock experiment gives the same answer**, even with perfect timing. Three contacts in a single experiment reveal a sign around a loop that no choice of axes can hide.
+
+[**Try the third clock**]({site}records/Inside-R181/index.html) · [See the sharp count]({relay}Inside-R181/Signs.md) · [Read R176–R181 in order]({relay}R176-R181.md) · [Check the proofs]({relay}Inside-R181/Checks.md)
+
+| What can an observer recover? | Result and limit |
+|---|---|
+| [The accessible dynamics]({relay}Inside-R181/Records.md) | Complex comparisons of histories fix the evolution on the states the observer can reach, under reversible quantum dynamics and the stated energy conditions. |
+| [Connections without a map]({relay}Inside-R181/Network.md) | Two contacts recover every weight of an eight-site ladder in one example. [Waves on wires]({relay}Inside-R181/Paths.md) show how a slower link can hide behind a faster route. |
+| [The number of directions]({site}records/Inside-R180/index.html) | Within a specified family of periodic materials, the tenth inverse power can reveal a fourth direction. The lengths escape every power coefficient. |
+| [An interaction invisible to pairs]({relay}Inside-R181/Echo.md) | A separate three-clock calculation gives an error below 0.32% under either of two candidate laws after 900 independent trials with ideal controls. This is a prediction awaiting experiment. |
+| [From gravity to the clock itself]({site}records/Inside-R176/index.html) | R176 tests a gravitational wave prediction. [R177]({relay}R177.md), [R178]({relay}R178.md) and [R179]({site}records/Inside-R179/index.html) ask what a clock can expose in matter that appears quiet. |
+
+[**Where the assumptions enter**]({base}docs/assumptions.md) · [Lean and written arguments]({base}proofs/relay141.md) · [All 41 studies in this collection]({relay}README.md)
+
+<details>
+<summary>R165–R175 · The physical record and gravity</summary>
+
+## What can a clock tell us about gravity?
 
 **Keep the system fixed. Change the clock rule. A current of 0.5 disappears from the balance test.** [Try the two readings]({site}records/Inside-R175/index.html). Select *Hide current* and then *Unit advance*. The current stays the same. The error goes from zero to −1 in the model’s units. A clock can hide the very effect it was supposed to reveal.
 
@@ -44,7 +63,9 @@ def signal_panel(profile):
 | [R173 · Can a moving rod fool a clock?]({site}records/Inside-R173/index.html) | Two distinct signal comparisons recover a spacetime interval under [explicit hypotheses]({relay}Inside-R173/Interval.lean). |
 | [R174 · What counts as balance?]({site}records/Inside-R174/index.html) | Two opposite signals can give a false balance. [Take the box apart and put it back together]({relay}Inside-R174/Assembly.md) to test the detector weights. |
 
-[**R165–R175 in order**]({relay}R165-R175.md) · [Lean index]({base}proofs/relay141.md) · [Replay R175]({relay}Inside-R175/Checks.md) · [All 35 studies]({relay}README.md)
+[**R165–R175 in order**]({relay}R165-R175.md) · [Lean index]({base}proofs/relay141.md) · [Replay R175]({relay}Inside-R175/Checks.md) · [All 41 studies]({relay}README.md)
+
+</details>
 
 <details>
 <summary>R128–R164 · Signals, moving laboratories, quantum controls and hidden interactions</summary>

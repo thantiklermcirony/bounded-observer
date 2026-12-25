@@ -1,5 +1,16 @@
 # What follows from the law?
 
+**[R176–R181 · Which laws can the observer tell apart?](../papers/relay-2026-12-25/R176-R181.md)**
+
+| Inference | Required input |
+|---|---|
+| [Gravitational wave calibration](../papers/relay-2026-12-25/R176.md) | Smooth canonical class, matched matter and clock states, signed curvature information and the positive wave branch. |
+| [Invisible field](../papers/relay-2026-12-25/R177.md) | Classical derivative coupling, constant hidden initial fields and access restricted to the visible channel. [Quantum comparisons](../papers/relay-2026-12-25/R178.md) use a different preparation. |
+| [Mode assignments](../papers/relay-2026-12-25/R179.md) | Prepared vacuum and coherent pulses. A [continuum response](../papers/relay-2026-12-25/R180.md) needs control of the weighted high-frequency sum. |
+| [Counting directions](../papers/relay-2026-12-25/Inside-R180/Layer.md) | Nested periodic materials, inherited speeds and ideal contact response. A ring and an interval can agree outside this family. |
+| [History test](../papers/relay-2026-12-25/Inside-R181/Records.md) | Complex overlaps, consistent reference and unitary settings with generator lower bounds. Exact finite rank saturation concerns a fixed operation menu. |
+| [Number of contacts](../papers/relay-2026-12-25/Inside-R181/Signs.md) | Full orthogonal contact basis, real gapped quadratic dynamics and a fresh vacuum. [Adding an interaction](../papers/relay-2026-12-25/Inside-R181/Echo.md) changes the comparison. |
+
 **[R165–R175 · What has to be true of the measuring apparatus?](../papers/relay-2026-12-25/R165-R175.md)**
 
 | Result | Assumptions and limits |

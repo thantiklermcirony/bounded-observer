@@ -1,8 +1,18 @@
 # From two marks to a common geometry
 
-**Daniel John Murray · The Bounded Observer · R141–R175 · 25 December 2026 · Ongoing research**
+**Daniel John Murray · The Bounded Observer · R141–R181 · 25 December 2026 · Ongoing research**
 
 [Interactive collection](https://thantiklermcirony.github.io/bounded-observer/records.html#relay) · [Proof directory](../../proofs/relay141.md) · [Previous collection](../signal-2026-12-25/README.md) · [Programme](../../README.md)
+
+**What every pair can miss.** [Try a third clock](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R181/index.html). In two six-oscillator models, every experiment using at most two contacts before a reset gives the same answers. A third contact reveals a sign around a loop. With a clock on every axis of a real quadratic system, the [worst case](Inside-R181/Signs.md) needs half the contacts rounded down, with a minimum of one. This counts distinct contacts in a run. It assumes ideal data and fresh vacuum preparations.
+
+A [different three-clock experiment](Inside-R181/Echo.md) asks whether the dynamics are quadratic at all. The [general argument](Inside-R181/Records.md) starts from calibrated comparisons between histories. It recovers the dynamics on the states those histories reach, up to an isometry. A unique spatial layout or list of particles does not follow. The browser examples show calculated predictions.
+
+[R176–R181 in order](R176-R181.md) · [Six-study archive](../Bounded-Observer-R176-R181.zip) · [SHA-256](../Bounded-Observer-R176-R181.zip.sha256) · [R181 proof scope and replay](Inside-R181/Checks.md)
+
+**Where the assumptions change.** The [R175 clock argument](Inside-R175/One.md) starts in a canonical model of gravity. R176 allows the [full spatial Ricci tensor](Inside-R176/Control.md). [Match three regions](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R176/index.html) and see why equal energy can be insufficient. A [quiet classical field](Inside-R177/README.md) then shows why a successful gravity test can leave the matter content unsettled.
+
+R178 introduces quantum fluctuations and an external drive. [Try a false positive](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R178/index.html) outside the assumed frequency band. In R179 the kinetic energy of the clocks changes how the modes evolve. [Compare two assignments](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R179/index.html) with the same static readings. R180 changes the geometry of the coupling. [Look one order further](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R180/index.html) to count directions in a specified layered model. R181 drops that layout and uses [several local clocks](Inside-R181/Clocks.md) to identify the part of the wave operator they reach.
 
 **Can one physical clock constrain gravity?** [R165–R175 in order](R165-R175.md) starts with the physical limits of a reader and ends with a clock made from the matter it measures. [Balance two signals](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R174/index.html), then [try to hide a current](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R175/index.html). A single material timing rule tested across many preparations fixes the shape of the gravitational kinetic term in a smooth canonical model. The [paper](Inside-R175/One.md) states the access assumptions. The [mechanical test](Inside-R175/Balance.md) needs independent calibration.
 
@@ -40,8 +50,11 @@ There is a second route to the result. Give a fast particle three shares of mome
 6. **Read the motion locally.** [R158](Inside-R158/README.md) uses one more change of momentum to distinguish two mass assignments. [R159](Inside-R159/README.md) uses two short waves to recover a reading. [Opposite directions](Inside-R159/Width.md) reveal which conclusions survive when the energy origin is unknown.
 7. **Check which states were reached.** [R160](Inside-R160/README.md) starts with a preparation covering every level of interest. [R161](Inside-R161/README.md) derives coverage of the reachable space from what the tests require.
 8. **Change the order.** [R162](Inside-R162/README.md) fixes the number of preparation steps. [R163](Inside-R163/README.md) tests what switching can reveal. [R164](Inside-R164/README.md) asks how to distinguish shared rotation from interaction.
+9. **Check the route to a common geometry.** [R165–R175](R165-R175.md) follows physical readers through signal exchange and detector calibration to one material clock.
+10. **Ask which fields respond.** [R176](Inside-R176/Matched.md) compares expansion with a tensor wave. [R177](R177.md) adds a field that can stay constant. [R178](Inside-R178/Pulse.md) changes the clock rate in a quantum model. [R179](Inside-R179/Pairing.md) tests which mode has which coupling.
+11. **Change what the clock touches.** [R180](Inside-R180/Layer.md) reconstructs periodic layers from one contact. [R181](Inside-R181/Network.md) asks when readings from several contacts determine a network.
 
-## All 24 studies
+## All 41 studies
 
 Each title opens the paper. Each numbered guide links to the archive and saved checks. Where an interactive example is included, extract the study’s ZIP and open its `index.html` beside the other files.
 
@@ -103,19 +116,57 @@ Each title opens the paper. Each numbered guide links to the archive and saved c
 | [R162](R162.md) | [Two moving copies, a fixed number of holds](Inside-R162/README.md) | The preparation length is independent of the number of hidden states. [Using only the reference switches](Inside-R162/Fixed.md) costs extra holds. The test needs exact derivatives. |
 | [R163](R163.md) | [Four clock ticks can separate identical energy spectra](Inside-R163/README.md) | Compare the [three-reading test](Inside-R163/Triple.md), [finite precision](Inside-R163/Errors.md) and [shorter preparations](Inside-R163/Shorter.md). The [plane condition](Inside-R163/Plane.md) also yields a [distance on positive records](Inside-R163/Geometry.md). |
 | [R164](R164.md) | [Turn the same three controls around](Inside-R164/README.md) | [Two pooled readings](Inside-R164/Response.md) test a response law with a supplied gap limit. [Allowing errors](Inside-R164/Residual.md) changes the dimension test. [Pair exchanges](Inside-R164/Exchange.md) and [two control profiles](Inside-R164/Profiles.md) require different local access. |
+
+### What can a physical reader recover?
+
+| Guide | Paper | What the comparison shows |
+|---|---|---|
 | [R165](R165.md) | [What one shared reference can tell us about every interaction](Inside-R165/README.md) | Two profiles identify interaction strengths in a specified spin register while leaving sign and energy ambiguities. |
 | [R166](R166.md) | [How many parts can an observer discover from inside?](Inside-R166/README.md) | Return comparisons constrain the number of distinguishable states without a supplied particle list. |
 | [R167](R167.md) | [What equilibrium remembers, and what only a change can tell us](Inside-R167/README.md) | A controlled comparison distinguishes motions with the same equilibrium. |
 | [R168](R168.md) | [When can an observer know enough to predict?](Inside-R168/README.md) | A signal can traverse a wire without delivering a reliable record. Limited data can hide which reader wins. |
+
+### When do signals share a speed limit?
+
+| Guide | Paper | What the comparison shows |
+|---|---|---|
 | [R169](R169.md) | [When do different carriers measure the same spacetime?](Inside-R169/README.md) | Efficient signal conversion can coexist with different propagation speeds. |
 | [R170](R170.md) | [Can fields at rest tell us how waves move?](Inside-R170/README.md) | Counterflows expose energy discrepancies. With strong exchange and stability conditions they also constrain wave speeds. |
 | [R171](R171.md) | [Can a finite apparatus reveal the law of a wave?](Inside-R171/README.md) | A three-copy exchange on a bounded range fixes the active wave law under stated calibration assumptions. |
 | [R172](R172.md) | [How fast can a record appear?](Inside-R172/README.md) | A sharp time bound depends on the occupied energy range and the number of elementary changes needed. |
+
+### What can a running clock tell us about gravity?
+
+| Guide | Paper | What the comparison shows |
+|---|---|---|
 | [R173](R173.md) | [Can a clock and a rod agree for the wrong reason?](Inside-R173/README.md) | Two signal comparisons can break a clock-and-rod ambiguity and recover the spacetime interval. |
 | [R174](R174.md) | [Can an observer’s apparatus pick out a common geometry?](Inside-R174/README.md) | Reassembly gives an operational calibration. Four local lapse settings constrain gravity and matter. |
 | [R175](R175.md) | [One running clock](Inside-R175/README.md) | One material timing rule suffices on a smooth class of initial data. A separate analytic route allows an unknown rate. |
 
+### Can matched regions still hide a field?
+
+| Guide | Paper | What the comparison shows |
+|---|---|---|
+| [R176](R176.md) | [Three regions and a wave](Inside-R176/README.md) | With matched matter and clock states, two regions predict the expansion in a third and the tensor wave speed on the positive branch. Matching energy alone can fail. |
+| [R177](R177.md) | [What can stay invisible for an entire history?](Inside-R177/README.md) | An extra classical field can remain constant under every allowed clock and metric intervention. Disturbing that field directly can reveal a different signal speed. |
+
+### Which hidden modes can a clock excite?
+
+| Guide | Paper | What the comparison shows |
+|---|---|---|
+| [R178](R178.md) | [What a clock can reveal about a hidden field](Inside-R178/README.md) | Changing the rate of a clock can excite pairs of quanta. A fast mode outside the assumed frequency band can fool a three-pulse test. |
+| [R179](R179.md) | [The missing pairing](Inside-R179/README.md) | Two assignments of couplings to modes pass the same static checks. A timed comparison of two clocks separates them with less than 1.5% error in the specified example. |
+
+### How much can local clocks reconstruct?
+
+| Guide | Paper | What the comparison shows |
+|---|---|---|
+| [R180](R180.md) | [How much of a world can one clock reconstruct?](Inside-R180/README.md) | One contact can recover the directions and periods of a specified layered model from ideal data. A ring and a cut wire can give identical readings in a wider class. |
+| [R181](R181.md) | [What every pair can miss](Inside-R181/README.md) | In a six-oscillator model every pair of contacts agrees across two alternatives. A third contact in the same experiment reveals the sign around a loop. |
+
 ## What has been checked?
+
+The [six-study guide](R176-R181.md) links the assumptions and results. Each study distinguishes the calculations and written arguments from the statements checked in Lean. See [R176](Inside-R176/Checks.md), [R177](Inside-R177/Checks.md), [R178](Inside-R178/Checks.md), [R179](Inside-R179/Checks.md), [R180](Inside-R180/Checks.md) and [R181](Inside-R181/Checks.md). The examples do not establish that the proposed fields exist or that a physical instrument can implement every control.
 
 The papers contain written derivations under explicit assumptions. The [proof directory](../../proofs/relay141.md) distinguishes the Lean statements from the wider arguments. [R162](Inside-R162/Checks.md), [R163](Inside-R163/Checks.md) and [R164](Inside-R164/Checks.md) add 13, 22 and 15 checked statements respectively. The full spectral and limiting arguments appear in the papers. [R155's verification notes](Inside-R155/Checks.md) explain the earlier division of work. The values of masses and couplings and the physical applicability of the assumptions remain open.
 

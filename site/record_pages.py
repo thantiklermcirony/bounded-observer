@@ -133,9 +133,24 @@ RELAY_STUDIES=[dict(code='R141',folder='Inside-R141',title='Both marks are there
     dict(code='R174',folder='Inside-R174',title='What fixes the first moment?',
          summary='Reassembly gives an operational calibration. Four local lapse settings constrain gravity and matter.'),
     dict(code='R175',folder='Inside-R175',title='Is one clock sufficient?',
-         summary='One material timing rule suffices on a smooth class of initial data. A separate analytic route allows an unknown rate.')]
+         summary='One material timing rule suffices on a smooth class of initial data. A separate analytic route allows an unknown rate.'),
+    dict(code='R176',folder='Inside-R176',title='Three regions and a wave',
+         summary='With matched matter and clock states, two regions predict the expansion in a third and the tensor wave speed on the positive branch. Matching energy alone can fail.'),
+    dict(code='R177',folder='Inside-R177',title='What can stay invisible for an entire history?',
+         summary='An extra classical field can remain constant under every allowed clock and metric intervention. Disturbing that field directly can reveal a different signal speed.'),
+    dict(code='R178',folder='Inside-R178',title='What a clock can reveal about a hidden field',
+         summary='Changing the rate of a clock can excite pairs of quanta. A fast mode outside the assumed frequency band can fool a three-pulse test.'),
+    dict(code='R179',folder='Inside-R179',title='The missing pairing',
+         summary='Two assignments of couplings to modes pass the same static checks. A timed comparison of two clocks separates them with less than 1.5% error in the specified example.'),
+    dict(code='R180',folder='Inside-R180',title='How much of a world can one clock reconstruct?',
+         summary='One contact can recover the directions and periods of a specified layered model from ideal data. A ring and a cut wire can give identical readings in a wider class.'),
+    dict(code='R181',folder='Inside-R181',title='What every pair can miss',
+         summary='In a six-oscillator model every pair of contacts agrees across two alternatives. A third contact in the same experiment reveals the sign around a loop.')]
 
 RELAY_GROUPS=(
+    (180,181,'How much can local clocks reconstruct?'),
+    (178,179,'Which hidden modes can a clock excite?'),
+    (176,177,'Can matched regions still hide a field?'),
     (173,175,'What can a running clock tell us about gravity?'),
     (169,172,'When do signals share a speed limit?'),
     (165,168,'What can a physical reader recover?'),
@@ -256,7 +271,7 @@ def measure_copies(release,studies):
                 assets.add(posixpath.normpath(posixpath.join(directory,src)))
             # Some studies use the HTML convention of omitting head and body tags.
             # Give the site metadata and the return link an explicit home.
-            if release==signal.ROOT:
+            if release==signal.ROOT or directory in ('Inside-R179','Inside-R180','Inside-R181'):
                 html=re.sub(r'(?m)^ +$', '', html)
             if '</head>' not in html.lower():
                 html=re.sub(r'(<html\b[^>]*>)',r'\1<head>',html,count=1,flags=re.I)
@@ -368,20 +383,27 @@ def portal(shell):
 <div id="collection"><div class="opener"><p class="over">Daniel John Murray &nbsp; / &nbsp; Research in progress &nbsp; / &nbsp; 25 December 2026</p>
 <h1>What can a record reveal?</h1>
 <p class="lead22">A clock has to be made of something. So does the memory that counts its turns. Can the same mathematical law describe what is measured, the device that measures it and the information that survives?</p></div>
-<div class="rail22"><a href="#relay">R141–@LATEST@ · Readers, signals and matter</a><a href="ida-silence.html">IDA · When silence is a message</a><a href="ida-invitation.html">IDA · The value of a signal</a><a href="ida-pause.html">IDA · Four ways to pause</a><a href="ida-lab.html#next-cue">IDA · Paired outcomes</a><a href="#signal">R128–R140 · Paying for a signal</a><a href="#holding">R117–R127 · Keeping the first answer</a><a href="#observation">@OBSPAN@ · Which laws can a detector see?</a><a href="#return">R78–R101 · What the record keeps</a><a href="#measure">R41–R77 · The observer inside the experiment</a><a href="#motion">R37–R40 · Shared motion</a><a href="#renewal">R23–R36 · What must a reader give back?</a><a href="#hand">R21–R22 · Can we trust the clock?</a><a href="#contact">R19–R20 · What survives mixing?</a><a href="#memory">R16–R18 · The memory test</a><a href="#R">R01–R13</a><a href="#witness">R14 · One bit</a><a href="#window">R15 · One third</a><a href="#C">52 chapters</a><a href="#S">Companions</a><a href="#find">Search proofs and files</a><a href="papers.html">Earlier editions</a></div>
+<div class="rail22"><a href="#relay">R141–@LATEST@ · Clocks, signals and hidden dynamics</a><a href="ida-silence.html">IDA · When silence is a message</a><a href="ida-invitation.html">IDA · The value of a signal</a><a href="ida-pause.html">IDA · Four ways to pause</a><a href="ida-lab.html#next-cue">IDA · Paired outcomes</a><a href="#signal">R128–R140 · Paying for a signal</a><a href="#holding">R117–R127 · Keeping the first answer</a><a href="#observation">@OBSPAN@ · Which laws can a detector see?</a><a href="#return">R78–R101 · What the record keeps</a><a href="#measure">R41–R77 · The observer inside the experiment</a><a href="#motion">R37–R40 · Shared motion</a><a href="#renewal">R23–R36 · What must a reader give back?</a><a href="#hand">R21–R22 · Can we trust the clock?</a><a href="#contact">R19–R20 · What survives mixing?</a><a href="#memory">R16–R18 · The memory test</a><a href="#R">R01–R13</a><a href="#witness">R14 · One bit</a><a href="#window">R15 · One third</a><a href="#C">52 chapters</a><a href="#S">Companions</a><a href="#find">Search proofs and files</a><a href="papers.html">Earlier editions</a></div>
 <section id="relay" class="dated24">
-<h2>Can a clock test the law that makes it tick?</h2>
+<h2>What every pair can miss</h2>
+<p class="lead22">Choose any two of six clocks. Reset the apparatus and repeat with every other pair. Two models agree on every result. Connect a third clock before resetting the apparatus and the models give different answers.</p>
+<p>R181 shows how the sign around a loop can escape every pair in a quadratic model. A separate example adds an interaction that needs three excited oscillators. Both comparisons use calculated responses. In the quadratic model, ideal clock histories determine the wave operator on the accessible part of the system, up to a choice of coordinates.</p>
+<div class="rail22"><a href="records/Inside-R181/index.html">R181 · Try the third clock</a><a href="@RELAYSRC@Inside-R181/Signs.md">How many contacts?</a><a href="@RELAYSRC@Inside-R181/Echo.md">Test the interaction</a><a href="@RELAYSRC@Inside-R181/Clocks.md">Reconstruct the wave law</a><a href="@RELAYSRC@Inside-R181/Records.md">What survives without a wave model?</a><a href="@RELAYSRC@Inside-R181/Checks.md">Reproduce R181</a></div>
+<h3>How does the clock reach the hidden system?</h3>
+<p>R176 extends the material clock argument of R175 to a model with more general spatial curvature. R177 gives a classical field that stays quiet. R178 changes the assumptions by introducing quantum fluctuations and an external drive. In R179 the clocks and the hidden modes affect each other. R180 assumes a particular stack of layers. R181 drops that architecture and asks what the clocks can still identify.</p>
+<div class="rail22"><a href="records/Inside-R176/index.html">R176 · Match three regions</a><a href="@RELAYSRC@Inside-R177/README.md">R177 · Find the quiet field</a><a href="records/Inside-R178/index.html">R178 · Try a false positive</a><a href="records/Inside-R179/index.html">R179 · Exchange two clocks</a><a href="records/Inside-R180/index.html">R180 · Find the hidden direction</a><a href="@RELAYSRC@R176-R181.md">R176–R181 in order</a><a href="@RELAYSRC@README.md">R141–@LATEST@ guide</a></div>
+<h3>Can a clock test the law that makes it tick?</h3>
 <p class="lead22">Imagine two pulses leaving a box in opposite directions. Your instrument says the box balances. Change what the detector counts. Does the balance survive?</p>
 <p>R173 compares two moving instruments. R174 asks how to weight their signals. R175 tests a single clock rule on different preparations. In the stated model this restricts the gravitational law. A clock that adjusts its own rate can still conceal a current.</p>
 <div class="rail22"><a href="records/Inside-R175/index.html">Hide a current</a><a href="records/Inside-R174/index.html">Balance the box</a><a href="records/Inside-R173/index.html">Try two signals</a><a href="@RELAYSRC@R165-R175.md">R165–R175 guide</a><a href="@RELAYSRC@Inside-R175/One.md">Read the derivation</a><a href="@RELAYSRC@Inside-R175/Checks.md">Reproduce the tests</a></div>
 <h3>Which interactions can shared measurements miss?</h3>
 <p class="lead22">Two spins can exchange their states while an instrument that compares their common motion sees nothing change. Let a control act more strongly on one site than another. That same exchange can now produce orthogonal states.</p>
 <p>R162 counts the preparation steps in an ideal experiment. R163 finds a single-carrier law that fails on two copies and a geometry that survives. In R164, reversing three pulses tests whether another direction can obey that geometry. A separate experiment finds which parts move independently. The calculations use finite quantum models and synthetic data.</p>
-<div class="rail22"><a href="records/Inside-R163/index.html">Try four clock ticks</a><a href="@RELAYSRC@Inside-R164/README.md">Reverse three pulses</a><a href="@RELAYSRC@Inside-R164/Profiles.md">Find hidden interactions</a><a href="@RELAYSRC@Inside-R164/Exchange.md">Recover signed couplings</a><a href="@RELAYSRC@Inside-R163/Geometry.md">Compare two records</a><a href="@RELAYSRC@Inside-R162/README.md">Count the steps</a><a href="@RELAYSRC@README.md">All 35 studies</a></div>
+<div class="rail22"><a href="records/Inside-R163/index.html">Try four clock ticks</a><a href="@RELAYSRC@Inside-R164/README.md">Reverse three pulses</a><a href="@RELAYSRC@Inside-R164/Profiles.md">Find hidden interactions</a><a href="@RELAYSRC@Inside-R164/Exchange.md">Recover signed couplings</a><a href="@RELAYSRC@Inside-R163/Geometry.md">Compare two records</a><a href="@RELAYSRC@Inside-R162/README.md">Count the steps</a><a href="@RELAYSRC@README.md">All @RELAYTOTAL@ studies</a></div>
 <h3>How far can one detector see?</h3>
 <p class="lead22">Prepare a system in three steps. Does it return to that state? In R161 two models agree on the leading signal at high momentum. Change the measurement. At one chosen time the first model predicts a certain return, the second about a 57% chance. Try the extra connection that makes the difference.</p>
 <p>In a finite quantum model with repeatable controls, can one starting state reveal a shared quadratic law across the entire space accessible from that state? The exact test uses four preparation steps in three dimensions, or three with a more demanding measurement near zero time. The twenty-trial rule only distinguishes the two specific models in the example.</p>
-<div class="rail22"><a href="records/Inside-R161/index.html">R161 · Find the hidden state</a><a href="@RELAYSRC@Inside-R161/README.md">The main argument</a><a href="@RELAYSRC@Inside-R161/Short.md">Three steps</a><a href="@RELAYSRC@Inside-R161/Echo.md">Test the controls</a><a href="@RELAYSRC@Inside-R161/Frame.md">Two moving copies</a><a href="@RELAYSRC@Inside-R161/Tip.md">Twenty trials</a><a href="@RELAYSRC@Inside-R161/Checks.md">What Lean checks</a><a href="@RELAYSRC@README.md">All 24 studies and archives</a></div>
+<div class="rail22"><a href="records/Inside-R161/index.html">R161 · Find the hidden state</a><a href="@RELAYSRC@Inside-R161/README.md">The main argument</a><a href="@RELAYSRC@Inside-R161/Short.md">Three steps</a><a href="@RELAYSRC@Inside-R161/Echo.md">Test the controls</a><a href="@RELAYSRC@Inside-R161/Frame.md">Two moving copies</a><a href="@RELAYSRC@Inside-R161/Tip.md">Twenty trials</a><a href="@RELAYSRC@Inside-R161/Checks.md">What Lean checks</a><a href="@RELAYSRC@README.md">All @RELAYTOTAL@ studies and archives</a></div>
 <h3>Why vary the delay?</h3>
 <p>R160 assumes the preparation represents all relevant states equally. A single late reading can hide a split in energy levels. Varying the delay reveals the split in the example. A calibrated clock and repeated trials are essential to this limiting test.</p>
 <div class="rail22"><a href="records/Inside-R160/index.html">R160 · Change the timing</a><a href="@RELAYSRC@Inside-R160/README.md">The detector test</a><a href="@RELAYSRC@Inside-R160/NoTag.md">Without an idle reference</a><a href="@RELAYSRC@Inside-R160/Checks.md">Checks and assumptions</a></div>
@@ -604,13 +626,14 @@ def portal(shell):
     sources=[r['folder'] for r in obs.ENTRIES+[obs.NEXT]]+[r['code']+'.md' for r in obs.ENTRIES]
     body=body.replace('@OBSERVATION@',obs.portal()).replace('@OBSERVATIONROWS@',observation_rows)
     body=body.replace('@OBSFOLDERS@',json.dumps(sources)).replace('@OBSURL@',obs.URL).replace('@OBSREAD@',obs.READ_URL)
+    body=body.replace('@RELAYTOTAL@',str(len(RELAY_STUDIES)))
     body=body.replace('@OBSPAN@',obs.SPAN).replace('@LATEST@',RELAY_STUDIES[-1]['code'])
     body=body.replace('@RETURNROWS@',return_rows).replace('@RETURN@',d.PAGE_OF+RETURN).replace('@RETURNPROOF@',d.PAGE_OF+'proofs/return.md').replace('@RETURNFOLDERS@',json.dumps([r['folder'] for r in RETURNS]))
     body=body.replace('@MEASUREROWS@',measure_rows).replace('@MEASURE@',d.PAGE_OF+MEASURE).replace('@MEASUREPROOF@',d.PAGE_OF+'proofs/measure.md').replace('@MEASUREFOLDERS@',json.dumps([r['folder'] for r in MEASURES]))
     body=body.replace('@MOTIONROWS@',new_studies(MOTIONS,MOTION)).replace('@MOTION@',d.PAGE_OF+MOTION).replace('@MOTIONPROOF@',d.PAGE_OF+'proofs/motion.md').replace('@MOTIONFOLDERS@',json.dumps([r['folder'] for r in MOTIONS]))
     body=body.replace('@STUDIES@',new_studies()).replace('@NEW@',d.PAGE_OF+NEW).replace('@INDEX@',d.PAGE_OF+'proofs/renewal.md').replace('@FOLDERS@',json.dumps([r['folder'] for r in STUDIES]))
     body=body.replace('@MEM@',d.PAGE_OF+'papers/memory-2026-12-23/').replace('@WIN@',d.PAGE_OF+'papers/window-2026-12-22/').replace('@WIT@',d.PAGE_OF+'papers/witness-2026-12-22/').replace('@SRC@',SOURCE).replace('@READ@',READ).replace('@ROOT@',d.PAGE_OF+F).replace('@INTERNAL@',d.PAGE_OF+'papers/internal-record-2026-12-21/README.md')
-    return shell('records','What can a record reveal?', 'Search the Bounded Observer working papers, Lean proofs, calculations and interactive studies on directional wave tests, gravity, quantum clocks, Sycamore data and memory.',body)
+    return shell('records','What can a record reveal?', 'Explore what local clocks can reveal about hidden interactions, wave motion and gravity. Search the Bounded Observer papers, Lean proofs, simulations and evidence.',body)
 
 def copies():
     yield from measure_copies(RELAY,RELAY_STUDIES)

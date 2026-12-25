@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The third clock · Bounded Observer R181</title>
+<style>
+:root{--paper:#f6f4ec;--ink:#132e34;--teal:#006d60;--rust:#a64420;--line:#cccec3;--deep:#112f36;--blue:#81decb;--orange:#ffb486}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 'Segoe UI',Arial,sans-serif}
+main{max-width:1120px;margin:auto;padding:0 32px}
+header,footer,.controls,.tabs,.key,.legend{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+header,footer{padding:21px 0;border-bottom:1px solid var(--line);justify-content:space-between}
+.eyebrow,small,.unit,th{font:600 12px/1.5 Consolas,monospace;letter-spacing:.075em;text-transform:uppercase}
+header span:first-child{display:flex;align-items:center;gap:10px}
+header svg{width:28px}
+h1,h2,p{margin:0}
+h1{font:normal clamp(38px,5.5vw,64px)/1.06 Georgia,serif;letter-spacing:-.035em;margin:32px 0 12px}
+h2{font:normal 28px/1.17 Georgia,serif;letter-spacing:-.012em}
+p{max-width:76ch}
+.intro{font-size:18px;color:#3d5656}
+button,select{font:600 15px 'Segoe UI',Arial,sans-serif;cursor:pointer;border:1px solid #a6b4ad;padding:10px 14px;background:transparent;border-radius:5px;color:var(--ink)}
+button:hover,select:hover{background:#e4e9de}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #cc681c;outline-offset:3px}
+.tabs{border-bottom:1px solid #a8b7b0;margin:23px 0 20px;gap:25px}
+.tabs button{border:none;border-radius:0;padding:12px 0;border-bottom:3px solid transparent;color:#4e6464;font-size:16px}
+.tabs button[aria-pressed=true]{border-color:var(--teal);color:var(--teal)}
+.grid{display:grid;grid-template-columns:1.7fr 1fr;gap:30px;margin-top:20px}
+.figure{background:var(--deep);color:white;padding:24px;border-radius:12px;min-width:0}
+.figure small{color:#b1d0c8}
+.figure h2{margin-top:6px}
+.figure svg{display:block;width:100%;height:auto;margin:10px auto 0;overflow:visible}
+.key{font-size:14px;justify-content:space-between;gap:5px 14px}
+.dot{display:inline-block;background:var(--blue);border-radius:50%;width:10px;height:10px;margin-right:7px}
+.dash{display:inline-block;border-top:2px dashed var(--orange);width:25px;vertical-align:middle;margin-right:7px}
+.aside{align-self:center}
+.aside label{font-weight:600;display:block;margin-top:16px}
+.aside h2{margin:1px 0 8px}
+input[type=range],select{width:100%;margin:7px 0 0;accent-color:var(--teal)}
+select{background:#fffef7}
+.controls{margin-top:12px;gap:8px}
+button.primary{background:var(--teal);color:white;border-color:var(--teal)}
+button.primary:hover{background:#004e46}
+output,.mono,td{font-family:Consolas,monospace;font-variant-numeric:tabular-nums}
+label output{float:right;color:var(--teal)}
+.reading{display:flex;gap:24px;align-items:baseline;flex-wrap:wrap;margin:16px 0 10px}
+.reading strong{display:block;font:normal 35px/1.1 Consolas,monospace;letter-spacing:-.05em}
+.note{margin:19px 0 29px;padding:16px 20px;border-left:4px solid var(--teal);background:#e6efe7}
+.warn{border-color:var(--rust);background:#f6e5d4}
+.warn b{color:#8a391c}
+table{border-collapse:collapse;width:100%;text-align:right;margin-top:9px}
+th,td{padding:9px 5px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+.explain{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+.explain p{margin:10px 0}
+a{color:var(--teal);text-underline-offset:3px}
+footer{margin:26px 0 12px;border-top:1px solid var(--line);border-bottom:none;font-size:14px}
+.legend{gap:16px}
+.path{display:flex;align-items:center;gap:7px;margin:9px 0;font-size:13px}
+.track{display:flex;flex:1;overflow:hidden;border-radius:4px;background:#47646a;min-height:10px}
+.track>b{background:var(--blue)}
+#echo .track>i{background:var(--orange)}
+[hidden]{display:none!important}
+@media(max-width:815px){main{padding:0 20px}.grid,.explain{grid-template-columns:1fr;gap:19px}.aside{min-width:0}.figure svg{max-width:530px}.intro{font-size:16px}.figure{padding:18px}.explain{gap:12px}}
+@media(max-width:490px){main{padding:0 14px}header{gap:5px;padding:12px 0}header span:last-child{font-size:11px}.figure{padding:14px}.figure h2,h2{font-size:24px}.tabs{gap:16px}.tabs button{font-size:14px}.key{font-size:12px}td,th{font-size:12px}th{letter-spacing:0}.controls button{padding:9px 11px;font-size:14px}.reading{gap:15px}.reading strong{font-size:30px}h1{margin-top:21px}select{font-size:14px}}
+ 
+
+.figure h2{margin-bottom:8px}
+.figure .mono{color:var(--blue)}
+.paneltext{color:#d8e7e4;font-size:15px;max-width:61ch}
+.figure .result{display:flex;flex-wrap:wrap;gap:10px 32px;border-top:1px solid #416265;padding-top:15px;margin-top:20px}
+.result output{font-size:22px;display:block;color:white}
+.result div:nth-child(2) output{color:var(--orange)}
+#row{display:grid;grid-template-columns:repeat(auto-fit,minmax(29px,1fr));gap:4px;margin:15px 0}
+#row span{padding:10px 0;background:#214047;color:#9ab6b3;font:14px Consolas,monospace;text-align:center;border-radius:4px}
+#row .read{background:var(--blue);color:var(--deep)}
+#row .diff{background:var(--orange);color:var(--deep)}
+#row .next{outline:1px dashed #c8ddda}
+#diagrams{display:flex;flex-wrap:wrap;gap:24px;margin:17px auto 8px}
+#diagrams svg{margin:0;width:115px}
+.stage{margin-top:32px}#info{min-height:75px}button:disabled{opacity:.68;cursor:default}
+select{padding-right:3px}
+@media(max-width:490px){.tabs{gap:12px}.figure .result{gap:10px 20px}.result output{font-size:19px}#diagrams{gap:8px}#diagrams svg{width:97px}}
+
+.tick{padding:10px 13px}
+.tick[aria-pressed=true]{background:var(--deep);color:white}
+.figure .result{margin-top:12px}
+#explanation{min-height:80px}
+#legend{color:#b1d0c8}
+#count .reading strong{font-size:27px}
+#order{margin-top:8px}
+@media(max-width:420px){.tick{padding:8px 9px}.tabs button{font-size:13px}}
+</style>
+</head>
+<body>
+<main>
+<header class="eyebrow"><span><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="none" stroke="#006d60" stroke-width="2"/><path d="M1 15H29M15 1V29" stroke="#006d60"/><circle cx="15" cy="15" r="5" fill="#006d60"/></svg>Bounded Observer</span><span>R181 &nbsp; / &nbsp; Model experiment</span></header>
+<h1>What every pair can miss</h1>
+<p class="intro">Two worlds can agree on every one-clock and two-clock experiment. Connect a third clock before resetting the apparatus, and a difference becomes visible.</p>
+<div class="tabs" role="group" aria-label="Choose a comparison">
+<button id="first" aria-pressed="true">01 &nbsp; A hidden sign</button>
+<button id="second" aria-pressed="false">02 &nbsp; A hidden interaction</button></div>
+<section class="grid" id="count">
+<div class="figure">
+<small>Six oscillators &nbsp; / &nbsp; Three selected contacts</small>
+<h2 id="compare">One changed connection</h2>
+<p class="paneltext">The links show entries of the frequency operator between one contact from each group. Try reversing a local axis in world B to match world A.</p>
+<svg id="map" role="img" aria-label="Two signed triangles. Unobserved links appear faded." viewBox="0 0 500 245"></svg>
+<div class="key"><span><i class="dot"></i>Negative link</span><span><i class="dash"></i>Positive link</span><span id="legend">Magnitude 12/25</span></div>
+<div class="result" aria-live="polite"><div><small>Active contacts</small><output id="active"></output></div><div><small>Mismatch after best flips</small><output id="best"></output></div></div>
+</div>
+<div class="aside">
+<h2>Can a change of axes hide it?</h2>
+<p>Each clock couples to a squared momentum. Reversing an axis changes two incident signs without changing that clock’s readings.</p>
+<div class="controls"><button class="primary" id="connect">Connect third clock</button><button id="reset">Reset</button></div>
+<label>Reverse an axis in B</label>
+<div class="controls" role="group" aria-label="Reverse axes">
+<button class="tick" id="flip0" aria-pressed="false">1</button>
+<button class="tick" id="flip1" aria-pressed="false">2</button>
+<button class="tick" id="flip2" aria-pressed="false">3</button><button id="fit">Best match</button></div>
+<div class="note" id="explanation" aria-live="polite"></div>
+<small>Complete access · worst case</small>
+<label for="dimension">Oscillators <output id="size"></output></label>
+<input type="range" min="1" max="24" value="6" id="dimension">
+<p id="order">Required contacts &nbsp; <b id="needed"></b></p>
+</div></section>
+<section id="trial" class="grid" hidden>
+<div class="figure">
+<small>Independent experiment &nbsp; / &nbsp; calculated bounds</small>
+<h2>Prepare early or late</h2>
+<svg role="img" aria-label="One path waits before the common pulse and the other after it" viewBox="0 0 500 137">
+<g stroke="#9fc4bf" stroke-width="2" fill="none"><path d="M15 68L75 29H425L485 68L425 107H75Z"/></g>
+<g fill="#81decb"><rect x="78" y="12" width="85" height="34" rx="4"/><rect x="337" y="90" width="85" height="34" rx="4"/></g>
+<g font-family="Segoe UI, sans-serif" font-size="16" text-anchor="middle"><text x="120" y="34" fill="#132e34">Pulse</text><text x="380" y="112" fill="#132e34">Pulse</text><text x="305" y="20" fill="white">Wait</text><text x="192" y="98" fill="white">Wait</text></g>
+</svg>
+<p class="paneltext">In the free model the two paths return in step. In the rival, an extra phase applies only when all three oscillators are excited. Watch the minus port for a mismatch.</p>
+<div class="result" aria-live="polite"><div><small>Free · false alarm below</small><output id="false"></output></div><div><small>Joint · miss below</small><output id="miss"></output></div></div>
+<svg viewBox="0 0 500 96" id="bars" role="img" aria-label="Error ceilings shown on a linear scale from zero to one percent"></svg>
+</div>
+<div class="aside">
+<h2>How many trials?</h2>
+<p>Prepare fresh copies each time. Choose the joint model if the minus detector fires even once. Otherwise choose the free model.</p>
+<label for="runs">Independent runs <output id="number"></output></label>
+<input id="runs" type="range" min="100" max="1800" step="10" value="900">
+<label for="noise">Extra state norm error</label>
+<select id="noise"><option value="0">0 · Specified packet error only</option><option value="0.001">0.001 · Additional allowance</option></select>
+<div class="controls"><button id="baseline">Return to 900</button></div>
+<div class="note"><b>These are upper bounds.</b> More runs reduce the chance of missing the interaction and increase the allowance for a false alarm. Neither curve represents observations.</div>
+</div></section>
+<div class="stage explain">
+<section><h2>Two different reasons to look again</h2>
+<p>The signed network is entirely quadratic. The only change is a sign around a loop. In the second experiment the rival contains an extra energy term that vanishes when one oscillator stays in its vacuum.</p></section>
+<section><h2>What the counts mean</h2><p>The first count measures distinct contacts used before a reset, with ideal time and phase data. The second counts repetitions of a specific finite protocol. Both tests assume the stated instruments and preparation. Neither measures a property of our universe directly.</p></section></div>
+<footer><span>Daniel John Murray · R181 · Model comparisons</span>
+<div class="legend"><a href="README.md">Guide</a><a href="Signs.md">Signs</a><a href="Echo.md">Three clocks</a><a href="Checks.md">Checks</a></div></footer></main>
+<script>
+const el=id=>document.getElementById(id),out=(id,v)=>el(id).textContent=v;
+let full=false,mask=0;
+const teal='#81decb',rust='#ffb486',white='#f4f8f4';
+const label=(x,y,t,c=white,s=16)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" fill="'+c+'" font-family="Segoe UI,Arial,sans-serif" font-size="'+s+'">'+t+'</text>';
+const edges=[[0,1],[1,2],[2,0]];
+function sign(i,m){const [u,v]=edges[i];return ((m>>u&1)^(m>>v&1))?-(i===0?1:-1):(i===0?1:-1)}
+function diff(m){return edges.filter((e,i)=>(full||!i)&&sign(i,m)>0).length}
+function fit(){let r=0;for(let i=1;i<8;i++)if(diff(i)<diff(r))r=i;return r}
+function draw(){
+ let svg='';
+ for(let k=0;k<=1;k++){
+   const x=123+k*254, pts=[[x-80,185],[x+80,185],[x,51]];
+   svg+=label(x,19,k?'WORLD B':'WORLD A',white,15);
+   edges.forEach(([u,v],i)=>{
+     const [a,b]=pts[u],[c,d]=pts[v],visible=full||i===0,z=k?sign(i,mask):-1;
+     const color=visible?(z===1?rust:teal):'#416265';
+     svg+='<line stroke-width="3" x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" stroke="'+color+'" stroke-dasharray="'+(visible&&z===1?'7 5':'')+'"/>';
+     if(visible)svg+=label((a+c)/2+(i===1?19:i===2?-19:0),(b+d)/2+(i?4:-9),z===1?'+':'−',color,24);
+   });
+   pts.forEach(([a,b],i)=>{
+     const visible=full||i!==2;
+     svg+='<circle cx="'+a+'" cy="'+b+'" r="16" stroke-width="2" fill="#112f36" stroke="'+(visible?white:'#416265')+'"/>'+label(a,b+6,i+1,visible?white:'#95aaa7',18);
+   });
+   svg+=label(x,232,full?(k?'Loop sign +':'Loop sign −'):'No closed loop',full&&k?rust:teal,16);
+ }
+ el('map').innerHTML=svg;
+ out('active',full?'1 · 2 · 3':'1 · 2');out('best',diff(fit()));
+ out('connect',full?'Disconnect third':'Connect third clock');
+ for(let j=0;j<3;j++){el('flip'+j).setAttribute('aria-pressed',Boolean((mask>>j)&1));el('flip'+j).disabled=(j===2&&!full)}
+ el('explanation').innerHTML=full?'<b>The loop signs disagree.</b> '+diff(mask)+' of 3 links differ now. Every axis reversal preserves the loop sign. No choice can match all three.':diff(mask)?'<b>The signs look different.</b> Try reversing axis 1. With only two contacts there is no closed loop to fix the sign.':'<b>Exact match on this pair.</b> The two worlds agree on every experiment with this pair. Connect the third clock to test whether the match holds.';
+ const d=+el('dimension').value;out('size',d);out('needed',Math.max(1,Math.floor(d/2)));
+}
+function calc(){
+ const n=+el('runs').value,eps=+el('noise').value;
+ const a=n*(.00017+eps)**2,b=Math.exp(-n*(.08-eps)**2);
+ const fmt=z=>(Math.ceil(z*1e6)/10000).toFixed(4)+'%';
+ out('number',n);out('false',fmt(a));out('miss',fmt(b));
+ let p='';
+ [a,b].forEach((z,i)=>{
+   const y=8+34*i;
+   p+='<rect x="7" y="'+y+'" width="486" height="17" rx="2" fill="#39575a"/><rect x="7" y="'+y+'" width="'+486*Math.min(1,100*z)+'" height="17" rx="2" fill="'+(i?rust:teal)+'"/>';
+ });
+ el('bars').innerHTML=p+label(250,86,'Scale 0 to 1% · larger bounds clipped',white,14);
+}
+function mode(on){el('first').setAttribute('aria-pressed',!on);el('second').setAttribute('aria-pressed',on);el('count').hidden=on;el('trial').hidden=!on}
+el('first').onclick=()=>mode(false);el('second').onclick=()=>mode(true);
+el('connect').onclick=()=>{full=!full;draw()};
+el('fit').onclick=()=>{mask=fit();draw()};
+el('reset').onclick=()=>{mask=0;full=false;el('dimension').value=6;draw()};
+for(let i=0;i<3;i++)el('flip'+i).onclick=()=>{mask^=1<<i;draw()};
+el('dimension').oninput=draw;el('runs').oninput=calc;el('noise').onchange=calc;
+el('baseline').onclick=()=>{el('runs').value=900;el('noise').value='0';calc()};
+draw();calc();
+</script></body></html>

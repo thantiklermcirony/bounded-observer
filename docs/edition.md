@@ -1,5 +1,9 @@
 # What changed through 25 December 2026
 
+## What an observer can reconstruct
+
+[R176–R181](../papers/relay-2026-12-25/R176-R181.md) bring gravitational calibration, hidden fields and local records into one inverse problem. Two systems can agree at every pair of sites and disagree at three. The [general reconstruction](../papers/relay-2026-12-25/Inside-R181/Records.md) identifies the dynamics accessible to the specified preparations. The physical interpretation still needs evidence. The six additions have five browser experiments and six [Lean sources](../proofs/relay141.md).
+
 ## From a record to a running clock
 
 [R165–R175](../papers/relay-2026-12-25/R165-R175.md) add eleven studies and ten experiments. Start with [the fastest certain record](../papers/relay-2026-12-25/Inside-R172/README.md). Then ask how a moving instrument can mistake two different laws for one another. [R173](../papers/relay-2026-12-25/R173.md) breaks one ambiguity with two signal comparisons. [R174](../papers/relay-2026-12-25/R174.md) tests how to weight energy and momentum. [R175](../papers/relay-2026-12-25/R175.md) reduces four gravitational timing settings to one specified material clock rule across a family of preparations.
