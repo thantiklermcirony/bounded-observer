@@ -43,6 +43,10 @@ def validate():
         run('observatory/echo/check.py')
     run('apps/ida-lab/Choice/check.py')
     run('apps/ida-lab/Choice/oracle.py')
+    for k in ('Study/check','Study/prior','Mechanism/check','Mechanism/audit'):
+        path = R/'apps/ida-lab/NextStep'/k
+        result = subprocess.check_output([sys.executable,'-B',str(path)+'.py'], encoding='utf8')
+        assert result.strip()==path.with_suffix('.txt').read_text(encoding='utf8').strip(),k
     run('apps/ida-lab/TwoWays/check.py')
     run('apps/ida-lab/Match/check.py')
     run('apps/ida-lab/Match/exact.py')

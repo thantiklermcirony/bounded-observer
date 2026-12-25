@@ -19,6 +19,7 @@ These proofs have a separate mathlib environment. Rebuilding this index checks t
 | [Choice](#choice) | Value of an additional observation for a binary decision | 23 |
 | [Choice.Choice](#choicechoice) | When could a sensor change a choice? | 7 |
 | [Match.Timing](#matchtiming) | Can the reading choose a better moment? | 7 |
+| [NextStep.Mechanism.ReturnCue](#nextstepmechanismreturncue) | Does a less reliable reminder make us keep a better backup? | 5 |
 | [coverage.Reach](#coveragereach) | How much can EEG add once we know which leads work? | 9 |
 
 ## Choice
@@ -78,6 +79,18 @@ These proofs have a separate mathlib environment. Rebuilding this index checks t
 | [`Timing.sharp`](../apps/ida-lab/Match/Timing.lean#L36) | — | — |
 | [`Timing.squares`](../apps/ida-lab/Match/Timing.lean#L38) | — | — |
 | [`Timing.missing`](../apps/ida-lab/Match/Timing.lean#L41) | — | — |
+
+## NextStep.Mechanism.ReturnCue
+
+[Open `apps/ida-lab/NextStep/Mechanism/ReturnCue.lean`](../apps/ida-lab/NextStep/Mechanism/ReturnCue.lean) · 58 lines · [Study](../apps/ida-lab/NextStep/Mechanism/README.md) · [Compiler report](../apps/ida-lab/NextStep/Mechanism/ReturnCue-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`ReturnCue.slope`](../apps/ida-lab/NextStep/Mechanism/ReturnCue.lean#L13) | The two comparisons the observer must satisfy if either strategy is feasible. | — |
+| [`ReturnCue.price`](../apps/ida-lab/NextStep/Mechanism/ReturnCue.lean#L19) | The interval forced for the unobservable difference in costs. | — |
+| [`ReturnCue.endpoints`](../apps/ida-lab/NextStep/Mechanism/ReturnCue.lean#L26) | Endpoints cannot prefer each other's strategy if both prefer theirs to the middle one, and the middle one is optimal at the intermediate chance. | — |
+| [`ReturnCue.falsify`](../apps/ida-lab/NextStep/Mechanism/ReturnCue.lean#L38) | If the lower and upper limits cross in this order, simultaneous coverage rules out every fit. Errors need not be identical across groups. | — |
+| [`ReturnCue.missing`](../apps/ida-lab/NextStep/Mechanism/ReturnCue.lean#L46) | A missing answer can move a late-minus-timely error gap in either direction. | — |
 
 ## coverage.Reach
 

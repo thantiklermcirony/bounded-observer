@@ -10,6 +10,8 @@ A busy mind and a focused one might give a device the same reading. Would the pe
 
 **[When should a message arrive?](https://thantiklermcirony.github.io/bounded-observer/ida-lab.html#match-test)** A signal can predict every answer and still choose the wrong time to interrupt. Compare timing against a shuffle that preserves the number of offers. [Study design and exact interval](Match/README.md) · [Evidence from five studies](Match/Evidence.md) · [Run the calculator](Match/check.py). The demonstration uses archived group sizes with invented answers.
 
+**[Do you already have a way back?](https://thantiklermcirony.github.io/bounded-observer/ida-card.html)** A person with a plan may want to leave it alone. Try the temporary bookmark or choose quiet. [Two human studies](NextStep/Study/README.md) suggest why relief needs its own test. [A prediction about late reminders](NextStep/README.md) comes with a calculator for aggregate results.
+
 **[Can I stay, too?](https://thantiklermcirony.github.io/bounded-observer/ida-lab.html#two-ways)** Two cues can help equally when someone wants to switch tasks. One can make it harder to stay when they want to. Try the invented examples, then [test both directions](TwoWays/README.md). The [offline calculator](TwoWays/check.py) keeps changed intentions, ease and harm separate.
 
 **[Could a perfect sensor help?](https://thantiklermcirony.github.io/bounded-observer/ida-lab.html#choice-audit)** Two choices can each work half the time. Personalizing them could help nobody or as many as half the people. [See why](Choice/Ceiling.md) and [audit two proposed rules](Choice/README.md) before adding equipment. The examples are invented.
