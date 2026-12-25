@@ -65,7 +65,9 @@ def measure_names(file):
 
 RELAY='papers/relay-2026-12-25/'
 RELAY_STUDIES=[dict(code='R141',folder='Inside-R141',title='Both marks are there. Is the answer?',
-    summary='Every simultaneous snapshot agrees. Reading one file and then the other reveals which apparatus preserves the sign.')]
+    summary='Every simultaneous snapshot agrees. Reading one file and then the other reveals which apparatus preserves the sign.'),
+    dict(code='R142',folder='Inside-R142',title='Can a reader remember which message came first?',
+         summary='A reversible comparison can preserve the motion. In this model, recording the order changes it. An exact return test detects route dependence for one preparation.')]
 
 def measure_listing(items,release,studies,groups,prefix):
     """Scan the dated inputs, never the generated browser copies."""
@@ -214,7 +216,7 @@ def portal(shell):
     obs.check()
     saved.check()
     signal.check()
-    relay_rows,relay_text=measure_listing(data["items"],RELAY,RELAY_STUDIES,[(141,141,'What survives a delay?')],'relay')
+    relay_rows,relay_text=measure_listing(data["items"],RELAY,RELAY_STUDIES,[(141,142,'Who compares the records?')],'relay')
     signal_rows,signal_text=measure_listing(data["items"],signal.ROOT,signal.ENTRIES,signal.GROUPS,'signal')
     saved_rows,saved_text=measure_listing(data["items"],saved.ROOT,saved.ENTRIES,saved.GROUPS,'holding')
     observation_rows,observation_text=measure_listing(data["items"],obs.ROOT,obs.ENTRIES,obs.GROUPS,'observation')
@@ -284,11 +286,11 @@ def portal(shell):
 <div id="collection"><div class="opener"><p class="over">Daniel John Murray &nbsp; / &nbsp; Research in progress &nbsp; / &nbsp; 25 December 2026</p>
 <h1>What can a record reveal?</h1>
 <p class="lead22">A clock has to be made of something. So does the memory that counts its turns. Can the same mathematical law describe what is measured, the device that measures it and the information that survives?</p></div>
-<div class="rail22"><a href="#relay">R141 · Two observers</a><a href="ida-lab.html#next-cue">IDA · Paired outcomes</a><a href="#signal">R128–R140 · Paying for a signal</a><a href="#holding">R117–R127 · Keeping the first answer</a><a href="#observation">@OBSPAN@ · Which laws can a detector see?</a><a href="#return">R78–R101 · What the record keeps</a><a href="#measure">R41–R77 · The observer inside the experiment</a><a href="#motion">R37–R40 · Shared motion</a><a href="#renewal">R23–R36 · What must a reader give back?</a><a href="#hand">R21–R22 · Can we trust the clock?</a><a href="#contact">R19–R20 · What survives mixing?</a><a href="#memory">R16–R18 · The memory test</a><a href="#R">R01–R13</a><a href="#witness">R14 · One bit</a><a href="#window">R15 · One third</a><a href="#C">52 chapters</a><a href="#S">Companions</a><a href="#find">Search proofs and files</a><a href="papers.html">Earlier editions</a></div>
+<div class="rail22"><a href="#relay">R141–R142 · The readers</a><a href="ida-lab.html#next-cue">IDA · Paired outcomes</a><a href="#signal">R128–R140 · Paying for a signal</a><a href="#holding">R117–R127 · Keeping the first answer</a><a href="#observation">@OBSPAN@ · Which laws can a detector see?</a><a href="#return">R78–R101 · What the record keeps</a><a href="#measure">R41–R77 · The observer inside the experiment</a><a href="#motion">R37–R40 · Shared motion</a><a href="#renewal">R23–R36 · What must a reader give back?</a><a href="#hand">R21–R22 · Can we trust the clock?</a><a href="#contact">R19–R20 · What survives mixing?</a><a href="#memory">R16–R18 · The memory test</a><a href="#R">R01–R13</a><a href="#witness">R14 · One bit</a><a href="#window">R15 · One third</a><a href="#C">52 chapters</a><a href="#S">Companions</a><a href="#find">Search proofs and files</a><a href="papers.html">Earlier editions</a></div>
 <section id="relay" class="dated24">
-<h2>What if one observer arrives tomorrow?</h2>
-<p>Two instruments can agree on every snapshot, yet one loses the answer when the delay is unknown. Compare their records and check the cost of keeping both readable.</p>
-<div class="rail22"><a href="records/Inside-R141/index.html">Move the delay</a><a href="@RELAYSRC@R141.md">Guide and archive</a><a href="@RELAYSRC@Inside-R141/Delay/RelayGap.lean">Lean</a><a href="ida-lab.html#next-cue">Separate IDA findings</a></div>
+<h2>Who compares the records?</h2>
+<p>Two instruments can agree on every snapshot, yet one loses the answer when the delay is unknown. R141 asks what remains readable. R142 puts a comparison inside the apparatus and asks what it costs to keep track of arrival order.</p>
+<div class="rail22"><a href="records/Inside-R142/index.html">Explore R142</a><a href="@RELAYSRC@R142.md">R142 guide and archive</a><a href="records/Inside-R141/index.html">Move the delay</a><a href="@RELAYSRC@R141.md">R141 guide and archive</a><a href="@RELAYSRC@Inside-R141/Delay/RelayGap.lean">R141 in Lean</a><a href="ida-lab.html#next-cue">Separate IDA findings</a></div>
 @RELAYROWS@
 </section>
 @SIGNAL@
@@ -460,7 +462,7 @@ def portal(shell):
     const motion=@MOTIONFOLDERS@.includes(p.split('/')[0]);
     const renewal=@FOLDERS@.includes(p.split('/')[0]);
     const folder=p.split('/')[0];
-    const release=folder==='Inside-R141'?'@RELAYSRC@':@SIGNALFOLDERS@.includes(folder)?(k==='Writing'?'@SIGNALREAD@':'@SIGNALURL@'):@SAVEFOLDERS@.includes(folder)?(k==='Writing'?'@SAVEREAD@':'@SAVEURL@'):@OBSFOLDERS@.includes(folder)?(k==='Writing'?'@OBSREAD@':'@OBSURL@'):@RETURNFOLDERS@.includes(folder)?'@RETURN@':@MEASUREFOLDERS@.includes(folder)?'@MEASURE@':'';
+    const release=['Inside-R141','Inside-R142'].includes(folder)?'@RELAYSRC@':@SIGNALFOLDERS@.includes(folder)?(k==='Writing'?'@SIGNALREAD@':'@SIGNALURL@'):@SAVEFOLDERS@.includes(folder)?(k==='Writing'?'@SAVEREAD@':'@SAVEURL@'):@OBSFOLDERS@.includes(folder)?(k==='Writing'?'@OBSREAD@':'@OBSURL@'):@RETURNFOLDERS@.includes(folder)?'@RETURN@':@MEASUREFOLDERS@.includes(folder)?'@MEASURE@':'';
     if(release){
       a.href=['Interactive','PDF'].includes(k)?'records/'+p:release+p+(hit?'#L'+hit[0]:'');
     }else a.href=motion?(['Interactive','PDF'].includes(k)?'records/'+p:'@MOTION@'+p+(hit?'#L'+hit[0]:'')):renewal?(['Interactive','PDF'].includes(k)?'records/'+p:'@NEW@'+p+(hit?'#L'+hit[0]:'')):next?(['Interactive','PDF'].includes(k)?'records/'+p:'@MEM@'+p+(hit?'#L'+hit[0]:'')):p.startsWith('Window/')?(['Interactive','PDF'].includes(k)?'records/'+p:'@WIN@'+p.slice(7)+(hit?'#L'+hit[0]:'')):p.startsWith('Witness/')?'@WIT@'+p.slice(8)+(hit?'#L'+hit[0]:''):(['Interactive','PDF'].includes(k)?'records/':k==='Writing'?'@READ@':'@SRC@')+p+(hit?'#L'+hit[0]:'');

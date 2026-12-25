@@ -29,13 +29,23 @@ def signal_panel(profile):
     read=base+signal.READ
     site=d.BASE
     figure=(d.RAW if profile else '')+'site/media/r140-record.svg'
-    text=f"""## Can both marks survive while the answer disappears?
+    text=f"""## Can a reader remember which message came first?
+
+**[R142 · Compare two arrivals]({site}records/Inside-R142/index.html)**. In a finite quantum apparatus, the reader can tell whether two incoming bits agree while leaving the motion unchanged. If an extra bit can distinguish the two direct arrival orders in separate trials, the leading probability of completing the comparison is halved when the routes interfere. Later reversals can erase the record.
+
+**How could you tell from the starting point?** In a finite connected simple graph with positive hopping strengths and reversible unitary updates, set the launch site to the lowest energy, strictly below every other site. At most 2R−1 exact return probabilities, where R is the largest shortest distance in hops from the launch, then reveal whether different routes to the same place ever leave different memory vectors for the prepared input. A phase difference alone can also change that trace. The finite test can require extreme precision. The final inspection remains an external operation.
+
+**Can a phase imitate a record?** In a separate single-loop test, one reading can always be fooled. [Two readings suffice in a calibrated range]({base}papers/relay-2026-12-25/Inside-R142/Probe/Rays.md). We give the case where two fail and three work.
+
+[Inside the reader]({base}papers/relay-2026-12-25/Inside-R142/Readers/README.md) · [The return test]({base}papers/relay-2026-12-25/Inside-R142/Trace/README.md) · [Evidence and limits]({base}papers/relay-2026-12-25/Inside-R142/Evidence/README.md) · [Lean directory]({base}proofs/relay141.md) · [R142 guide and download]({base}papers/relay-2026-12-25/R142.md)
+
+### Can both marks survive while the answer disappears?
 
 **[R141 · Read the marks at different times]({site}records/Inside-R141/index.html)**. Three finite quantum devices agree on every simultaneous snapshot. Read one mark and make the other observer wait an unknown time. On a uniform 512-step path, in the limit of long independent time windows, two designs both give readable pairs about **97%** of the time. One preserves the answer whenever both marks are present. The other falls to **50%** correct.
 
-[Why they differ]({base}papers/relay-2026-12-25/Inside-R141/Delay/README.md) · [Exact count]({base}papers/relay-2026-12-25/Inside-R141/Limits/README.md) · [Eight Lean statements]({base}proofs/relay141.md) · [Laboratory comparison]({base}papers/relay-2026-12-25/Inside-R141/Evidence/README.md) · [R141 guide and download]({base}papers/relay-2026-12-25/R141.md)
+[Why they differ]({base}papers/relay-2026-12-25/Inside-R141/Delay/README.md) · [Exact count]({base}papers/relay-2026-12-25/Inside-R141/Limits/README.md) · [R141 Lean source]({base}papers/relay-2026-12-25/Inside-R141/Delay/RelayGap.lean) · [Laboratory comparison]({base}papers/relay-2026-12-25/Inside-R141/Evidence/README.md) · [R141 guide and download]({base}papers/relay-2026-12-25/R141.md)
 
-**[IDA · A separate study of 25 people]({site}ida-lab.html#next-cue)**. In an interrupted computer task with induced fatigue, 22 rated workload lower with a next-action cue than without one. Six of those 22 also rated their awareness lower. [Reproduce the paired counts]({base}apps/ida-lab/ReturnEvidence/README.md) and see how much a sensor could still improve on those scores. The study did not test IDA or relief during a break.
+**[IDA · A separate study of 25 people]({site}ida-lab.html#next-cue)**. In an interrupted computer task with induced fatigue, 22 rated workload lower with a next-action cue than without one. Six of those 22 also rated their awareness lower. [Reproduce the paired counts]({base}apps/ida-lab/ReturnEvidence/README.md) and see how much a sensor could still improve on those scores. The study did not test IDA or relief during a break. [What would count as helping a busy mind?]({base}apps/ida-lab/WhatChanges.md)
 
 ### Where the physics question began
 
@@ -189,6 +199,8 @@ def update(target, profile, total, count25, index, check):
         before = before.replace(' · [Search the proofs]',f' · [{signal.SPAN}]({signal.READ}README.md) · [Search the proofs]')
     if not profile and 'papers/relay-2026-12-25/R141.md' not in before:
         before = before.replace(' · [Search the proofs]',' · [R141](papers/relay-2026-12-25/R141.md) · [Search the proofs]')
+    if not profile and 'papers/relay-2026-12-25/R142.md' not in before:
+        before = before.replace(' · [Search the proofs]', ' · [R142](papers/relay-2026-12-25/R142.md) · [Search the proofs]')
     old, lab = headline(profile,count25).split('**[IDA · Recoverability Lab]',1)
     latest = signal_panel(profile)+'\n\n### How would a person use a record?\n\n**[IDA · Recoverability Lab]'+lab+'\n\n<details>\n<summary>R117–R127 · The cost of keeping the first answer</summary>\n\n'+old.strip()+'\n\n</details>'
     if profile:

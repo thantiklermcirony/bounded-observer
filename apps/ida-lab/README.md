@@ -6,6 +6,8 @@
 
 A busy mind and a focused one might give a device the same reading. Would the person welcome a prompt? Could they leave an unfinished thought and return to a chosen activity? Ask first. A sensor earns a role only if it helps answer a question that remains unresolved.
 
+**[What would count as helping a busy mind?](WhatChanges.md)** Four studies separate mood, brain signals, workload and later independence. A decision calculation shows when even a perfectly accurate sensor adds no value to a choice between quiet and a bookmark.
+
 **This release tests measurement and prediction.** A static visual task changes what the person is doing. The independent outcome is a later choice response. The browser works without a headset and exports local event timing. Python can pair the events with prealigned recordings. A faster response is not a measure of peace of mind. The separate [centre experiment](CENTRE.md) describes how to test relief and agency directly. No clinical benefit, mind reading, diagnosis, or stimulation has been demonstrated here.
 
 **[What should a cue tell you?](https://thantiklermcirony.github.io/bounded-observer/ida-lab.html#next-cue)** In a study of interrupted work, 22 of 25 participants in the fatigue session rated workload lower with next-action cues than without a cue. Six of those 22 also gave a lower situation awareness rating. [Paired calculations and a mismatch with one reported test](ReturnEvidence/README.md) · [How much could a sensor add?](ReturnEvidence/ceiling.txt) · [Separate workplace evidence](ReturnEvidence/Field.md). These studies did not use IDA or test relief during a chosen break.

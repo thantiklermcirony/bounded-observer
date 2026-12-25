@@ -36,6 +36,9 @@ BUILT_BY["evidence.html"]="build_evidence.py"
 # Read current limits before the original release. Keep model context concise.
 WHOLE = [
     ("Current orientation", "README.md"),
+    ("R142 · A comparison inside the apparatus", "papers/relay-2026-12-25/Inside-R142/README.md"),
+    ("R142 · Two readings or three?", "papers/relay-2026-12-25/Inside-R142/Probe/Rays.md"),
+    ("R142 · The return test", "papers/relay-2026-12-25/Inside-R142/Trace/README.md"),
     ("R141 · Two readings at different times", "papers/relay-2026-12-25/Inside-R141/README.md"),
     ("R141 · Exact availability", "papers/relay-2026-12-25/Inside-R141/Limits/README.md"),
     ("IDA · Replaying the next-action cue", "apps/ida-lab/ReturnEvidence/README.md"),
@@ -53,6 +56,7 @@ WHOLE = [
     ("The cost of retaining the first answer", new.ROOT+"Inside-R127/Visits/README.md"),
     ("Net crossings and the clock", new.ROOT+"R126.md"),
     ("When agreement among readers can mislead", new.ROOT+"R125.md"),
+    ("IDA · What would count as helping a busy mind?", "apps/ida-lab/WhatChanges.md"),
     ("IDA · Recoverability Lab", "apps/ida-lab/README.md"),
     ("EEG baseline and limits", "apps/ida-lab/BASELINE.md"),
     ("What would count as recovery?", "apps/ida-lab/CENTRE.md"),

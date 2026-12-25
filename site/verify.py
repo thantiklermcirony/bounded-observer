@@ -42,8 +42,10 @@ def validate():
         run('papers/from-inside-2026-12-17/make_manifest.py','--check')
         run('observatory/echo/check.py')
     run('papers/relay-2026-12-25/Inside-R141/verify.py','--portable')
+    run('papers/relay-2026-12-25/Inside-R142/verify.py','--portable')
     edition=R/'papers/relay-2026-12-25'
     for src,listing in [(edition,edition/'Bounded-Observer-R141.zip.sha256'),
+                        (edition,edition/'Bounded-Observer-R142.zip.sha256'),
                         (R/'apps/ida-lab/ReturnEvidence',R/'apps/ida-lab/ReturnEvidence/SHA256SUMS.txt')]:
         for line in listing.read_text(encoding='ascii').splitlines():
             digest,name=line.split('  ',1)

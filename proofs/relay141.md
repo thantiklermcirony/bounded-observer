@@ -1,12 +1,17 @@
-# R141 · Reading at different times
+# R141–R142 · Reading and comparing records
 
 [Proof directory](README.md) · [Claim crosswalk](claims.md) · [Source folder](../papers/relay-2026-12-25/)
 
-Implications of a determinant recurrence and scalar bounds for the two readers. The dynamics, averaging, visibility counts and interpretation are written arguments.
+Selected implications for two readers, an internal comparison and the effects of recording a route. See each study for the boundary between Lean statements, written arguments, calculations and physical interpretation.
+
+[R141 guide](../papers/relay-2026-12-25/R141.md) · [R142 guide](../papers/relay-2026-12-25/R142.md) · [R142 checks](../papers/relay-2026-12-25/Inside-R142/Checks.md)
 
 | Module | Purpose | Named results |
 | --- | --- | ---: |
 | [Inside-R141.Delay.RelayGap](#inside-r141delayrelaygap) | Two records taken at different times | 8 |
+| [Inside-R142.Probe.RayRead](#inside-r142proberayread) | How much can a one-port spectrum tell us about a hidden record? | 4 |
+| [Inside-R142.Probe.ReadingCost](#inside-r142probereadingcost) | How much can a one-port spectrum tell us about a hidden record? | 8 |
+| [Inside-R142.Trace.RouteTest](#inside-r142traceroutetest) | A finite test for hidden histories | 5 |
 
 ## Inside-R141.Delay.RelayGap
 
@@ -22,3 +27,41 @@ Implications of a determinant recurrence and scalar bounds for the two readers. 
 | [`RelayGap.chanceAfterDelay`](../papers/relay-2026-12-25/Inside-R141/Delay/RelayGap.lean#L52) | — | — |
 | [`RelayGap.twoLookCost`](../papers/relay-2026-12-25/Inside-R141/Delay/RelayGap.lean#L58) | Late failures of the second inspection plus those of the first. | — |
 | [`RelayGap.waitingCost`](../papers/relay-2026-12-25/Inside-R141/Delay/RelayGap.lean#L62) | An endpoint plus m-1 interior slots in an averaged uniform path. | — |
+
+## Inside-R142.Probe.RayRead
+
+[Open `papers/relay-2026-12-25/Inside-R142/Probe/RayRead.lean`](../papers/relay-2026-12-25/Inside-R142/Probe/RayRead.lean) · 56 lines · [Study](../papers/relay-2026-12-25/Inside-R142/Probe/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R142/Probe/RayRead-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`RayRead.harmonic`](../papers/relay-2026-12-25/Inside-R142/Probe/RayRead.lean#L12) | A reciprocal mean is the optimal constant in a weighted squared error. | — |
+| [`RayRead.inside`](../papers/relay-2026-12-25/Inside-R142/Probe/RayRead.lean#L29) | A bias of at most c times the variance keeps the estimated radius at most one. | — |
+| [`RayRead.two`](../papers/relay-2026-12-25/Inside-R142/Probe/RayRead.lean#L35) | Two perpendicular readings give a relative bound after controlling the radial error. | — |
+| [`RayRead.three`](../papers/relay-2026-12-25/Inside-R142/Probe/RayRead.lean#L46) | Three projections of a centred planar vector at 120 degree spacings. | — |
+
+## Inside-R142.Probe.ReadingCost
+
+[Open `papers/relay-2026-12-25/Inside-R142/Probe/ReadingCost.lean`](../papers/relay-2026-12-25/Inside-R142/Probe/ReadingCost.lean) · 75 lines · [Study](../papers/relay-2026-12-25/Inside-R142/Probe/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R142/Probe/ReadingCost-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`ReadingCost.join`](../papers/relay-2026-12-25/Inside-R142/Probe/ReadingCost.lean#L12) | Intermediate sites combine as series resistances in each real coordinate. | — |
+| [`ReadingCost.minimize`](../papers/relay-2026-12-25/Inside-R142/Probe/ReadingCost.lean#L20) | The optimal loop potential and cost, one real quadrature at a time. | — |
+| [`ReadingCost.chord`](../papers/relay-2026-12-25/Inside-R142/Probe/ReadingCost.lean#L28) | Pointwise chord, with equality at both endpoints. | — |
+| [`ReadingCost.tangent`](../papers/relay-2026-12-25/Inside-R142/Probe/ReadingCost.lean#L34) | Pointwise supporting line at the mean. | — |
+| [`ReadingCost.sixSettings`](../papers/relay-2026-12-25/Inside-R142/Probe/ReadingCost.lean#L42) | — | — |
+| [`ReadingCost.toggle`](../papers/relay-2026-12-25/Inside-R142/Probe/ReadingCost.lean#L47) | A pair of independent arrivals toggles the bit in either order. | — |
+| [`ReadingCost.schedule`](../papers/relay-2026-12-25/Inside-R142/Probe/ReadingCost.lean#L52) | The residual bound after sampling a truncated response. | — |
+| [`ReadingCost.tagLoss`](../papers/relay-2026-12-25/Inside-R142/Probe/ReadingCost.lean#L60) | — | — |
+
+## Inside-R142.Trace.RouteTest
+
+[Open `papers/relay-2026-12-25/Inside-R142/Trace/RouteTest.lean`](../papers/relay-2026-12-25/Inside-R142/Trace/RouteTest.lean) · 86 lines · [Study](../papers/relay-2026-12-25/Inside-R142/Trace/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R142/Trace/RouteTest-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`RouteTest.chain`](../papers/relay-2026-12-25/Inside-R142/Trace/RouteTest.lean#L18) | — | — |
+| [`RouteTest.pull`](../papers/relay-2026-12-25/Inside-R142/Trace/RouteTest.lean#L26) | Transport a test state backwards. Coming back to the initial state identifies the test state. | — |
+| [`RouteTest.closePair`](../papers/relay-2026-12-25/Inside-R142/Trace/RouteTest.lean#L42) | Checking loops of length n+m enforces agreement of two arrivals. | — |
+| [`RouteTest.allArrivals`](../papers/relay-2026-12-25/Inside-R142/Trace/RouteTest.lean#L51) | A finite loop test controls arrivals by arbitrarily long walks. | — |
+| [`RouteTest.pathIndependent`](../papers/relay-2026-12-25/Inside-R142/Trace/RouteTest.lean#L68) | — | — |

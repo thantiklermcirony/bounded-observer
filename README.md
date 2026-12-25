@@ -2,7 +2,7 @@
 
 # The Bounded Observer
 
-**Daniel John Murray · Ongoing research through R141 · 25 December 2026**
+**Daniel John Murray · Ongoing research through R142 · 25 December 2026**
 
 Before writing down what the world is made of, ask what someone inside it can do. Send a signal. Receive a return. Keep a mark. Compare it with another. **What mathematical structure must those comparisons have?**
 
@@ -10,16 +10,26 @@ Before writing down what the world is made of, ask what someone inside it can do
 
 [**Read the exact law**](papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L107) · [Where the size comes from](papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L215) · [Lean proof in both directions](papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L257) · [Prior work](papers/one-law-2026-12-17/REVIEWER_GUIDE.md)
 
-[**Explore the research through 25 December**](https://thantiklermcirony.github.io/bounded-observer/records.html) · [R01–R13](papers/records-2026-12-22/ORDER.md) · [R14](papers/witness-2026-12-22/README.md) · [R15](papers/window-2026-12-22/README.md) · [R16–R22](papers/memory-2026-12-23/README.md) · [R23–R36](papers/renewal-2026-12-23/README.md) · [R37–R40](papers/motion-2026-12-23/README.md) · [R41–R77](papers/measure-2026-12-24/README.md) · [R78–R101](papers/return-2026-12-24/README.md) · [R102–R116](docs/observation/README.md) · [R117–R127](docs/holding/README.md) · [R128–R140](docs/signal/README.md) · [R141](papers/relay-2026-12-25/R141.md) · [Search the proofs](https://thantiklermcirony.github.io/bounded-observer/records.html#find) · [Reproduce R117–R127](papers/records-2026-12-25/CHECKS.md)
+[**Explore the research through 25 December**](https://thantiklermcirony.github.io/bounded-observer/records.html) · [R01–R13](papers/records-2026-12-22/ORDER.md) · [R14](papers/witness-2026-12-22/README.md) · [R15](papers/window-2026-12-22/README.md) · [R16–R22](papers/memory-2026-12-23/README.md) · [R23–R36](papers/renewal-2026-12-23/README.md) · [R37–R40](papers/motion-2026-12-23/README.md) · [R41–R77](papers/measure-2026-12-24/README.md) · [R78–R101](papers/return-2026-12-24/README.md) · [R102–R116](docs/observation/README.md) · [R117–R127](docs/holding/README.md) · [R128–R140](docs/signal/README.md) · [R141](papers/relay-2026-12-25/R141.md) · [R142](papers/relay-2026-12-25/R142.md) · [Search the proofs](https://thantiklermcirony.github.io/bounded-observer/records.html#find) · [Reproduce R117–R127](papers/records-2026-12-25/CHECKS.md)
 
 <!-- observation:begin -->
-## Can both marks survive while the answer disappears?
+## Can a reader remember which message came first?
+
+**[R142 · Compare two arrivals](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R142/index.html)**. In a finite quantum apparatus, the reader can tell whether two incoming bits agree while leaving the motion unchanged. If an extra bit can distinguish the two direct arrival orders in separate trials, the leading probability of completing the comparison is halved when the routes interfere. Later reversals can erase the record.
+
+**How could you tell from the starting point?** In a finite connected simple graph with positive hopping strengths and reversible unitary updates, set the launch site to the lowest energy, strictly below every other site. At most 2R−1 exact return probabilities, where R is the largest shortest distance in hops from the launch, then reveal whether different routes to the same place ever leave different memory vectors for the prepared input. A phase difference alone can also change that trace. The finite test can require extreme precision. The final inspection remains an external operation.
+
+**Can a phase imitate a record?** In a separate single-loop test, one reading can always be fooled. [Two readings suffice in a calibrated range](papers/relay-2026-12-25/Inside-R142/Probe/Rays.md). We give the case where two fail and three work.
+
+[Inside the reader](papers/relay-2026-12-25/Inside-R142/Readers/README.md) · [The return test](papers/relay-2026-12-25/Inside-R142/Trace/README.md) · [Evidence and limits](papers/relay-2026-12-25/Inside-R142/Evidence/README.md) · [Lean directory](proofs/relay141.md) · [R142 guide and download](papers/relay-2026-12-25/R142.md)
+
+### Can both marks survive while the answer disappears?
 
 **[R141 · Read the marks at different times](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R141/index.html)**. Three finite quantum devices agree on every simultaneous snapshot. Read one mark and make the other observer wait an unknown time. On a uniform 512-step path, in the limit of long independent time windows, two designs both give readable pairs about **97%** of the time. One preserves the answer whenever both marks are present. The other falls to **50%** correct.
 
-[Why they differ](papers/relay-2026-12-25/Inside-R141/Delay/README.md) · [Exact count](papers/relay-2026-12-25/Inside-R141/Limits/README.md) · [Eight Lean statements](proofs/relay141.md) · [Laboratory comparison](papers/relay-2026-12-25/Inside-R141/Evidence/README.md) · [R141 guide and download](papers/relay-2026-12-25/R141.md)
+[Why they differ](papers/relay-2026-12-25/Inside-R141/Delay/README.md) · [Exact count](papers/relay-2026-12-25/Inside-R141/Limits/README.md) · [R141 Lean source](papers/relay-2026-12-25/Inside-R141/Delay/RelayGap.lean) · [Laboratory comparison](papers/relay-2026-12-25/Inside-R141/Evidence/README.md) · [R141 guide and download](papers/relay-2026-12-25/R141.md)
 
-**[IDA · A separate study of 25 people](https://thantiklermcirony.github.io/bounded-observer/ida-lab.html#next-cue)**. In an interrupted computer task with induced fatigue, 22 rated workload lower with a next-action cue than without one. Six of those 22 also rated their awareness lower. [Reproduce the paired counts](apps/ida-lab/ReturnEvidence/README.md) and see how much a sensor could still improve on those scores. The study did not test IDA or relief during a break.
+**[IDA · A separate study of 25 people](https://thantiklermcirony.github.io/bounded-observer/ida-lab.html#next-cue)**. In an interrupted computer task with induced fatigue, 22 rated workload lower with a next-action cue than without one. Six of those 22 also rated their awareness lower. [Reproduce the paired counts](apps/ida-lab/ReturnEvidence/README.md) and see how much a sensor could still improve on those scores. The study did not test IDA or relief during a break. [What would count as helping a busy mind?](apps/ida-lab/WhatChanges.md)
 
 ### Where the physics question began
 
@@ -460,7 +470,7 @@ The [18 December experiments](experiments/2026-12-18-records/README.md) ask whet
 
 **Gravity.** A conditional first-order equation near a rest state depends on an additional agreement between two measurements. The critical open task is to predict the body’s response and the boundary response independently in the same system. [What remains open](papers/from-inside-2026-12-17/WHAT_IS_LEFT.md)
 
-The [proof index](proofs/README.md) covers **11,511 public theorems and lemmas across 1,087 Lean files** and lists 19 private helpers separately. The [new studies](proofs/signal.md) link each Lean source to its saved report. Several statements can support a single result. The [R78–R101 verification guide](papers/return-2026-12-24/CHECKS.md) separates the local checks from the main Lean workflows.
+The [proof index](proofs/README.md) covers **11,528 public theorems and lemmas across 1,090 Lean files** and lists 19 private helpers separately. The [new studies](proofs/signal.md) link each Lean source to its saved report. Several statements can support a single result. The [R78–R101 verification guide](papers/return-2026-12-24/CHECKS.md) separates the local checks from the main Lean workflows.
 
 This is a research programme awaiting independent review. A theorem checks an implication. Nature still has to meet its assumptions. The [register](registry/claims.json) separates **P** proved under stated conditions, **D** derivation awaiting review, **H** testable hypothesis and **F** failed extension. It covers selected claims. Failures retain their names.
 
