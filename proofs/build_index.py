@@ -109,7 +109,7 @@ LIBS = [
      "R117–R127. These statements concern physical readers, timing, information recovery and finite memory. The saved Lean reports cover named steps. Each study describes assumptions, written calculations and tests outside those steps."),
     ("signal", "What can a physical signal tell its reader?", SIGNAL, "",
      "R128–R140. The studies ask which observations distinguish models, when reaction rules constrain motion and how a finite source can supply a signal. The Lean statements check specific implications under their stated premises. The wave calculations, numerical examples and physical tests have separate evidence."),
-    ("relay141", "R141–R142 · Reading and comparing records", "papers/relay-2026-12-25", "",
+    ("relay141", "R141–R143 · Reading and comparing records", "papers/relay-2026-12-25", "",
      "Selected implications for two readers, an internal comparison and the effects of recording a route. See each study for the boundary between Lean statements, written arguments, calculations and physical interpretation."),
     ("idalab", "IDA · Value of an additional observation", "apps/ida-lab", "",
      "Conditional bounds on a binary choice. Choice uses cue laws and losses. Reach uses group counts. Choice.Choice bounds the effect of changing offer probabilities and the possible advantage over the better constant action. Match.Timing compares a timing rule with a random schedule that matches the probability of an early offer within each group. ReturnChoice checks the ceiling on selective prompting and inequalities used with published correlations. Benefit to people remains an empirical question."),
@@ -552,7 +552,7 @@ def landing(d):
         f"**{len(d['files'])} source files · {len(rows)-private:,} public theorems and lemmas · {private} private helpers**","",
         "Find a precise statement, see which programme claims cite it, and identify its workflow or local checks. "
         "Every declaration link opens its first line. Read the premises in the source before using the result.","",
-        "[R141–R142 · Reading and comparing records](relay141.md) · [IDA · Return cues](../apps/ida-lab/ReturnEvidence/README.md) · "
+        "[R141–R143 · Reading and comparing records](relay141.md) · [IDA · Return cues](../apps/ida-lab/ReturnEvidence/README.md) · "
         f"[R128–R140 · From readings to signals](../docs/signal/README.md) · [{len(signal):,} new statements](signal.md) · "
         f"[R117–R127 · Measurement and memory](../{HOLDING}/README.md) · [{len(holding):,} new statements](holding.md) · "
         f"[R102–R{last} · Which laws can an observer distinguish?](../{OBSERVATION}/README.md) · [{len(observations):,} new statements](observation.md) · "
@@ -617,7 +617,7 @@ def landing(d):
         if ident == "return":
             job = return_checks()
         if ident == "relay141":
-            job = "[R141 checks](../papers/relay-2026-12-25/Inside-R141/Checks.md) · [R142 checks](../papers/relay-2026-12-25/Inside-R142/Checks.md)"
+            job = "[R141 checks](../papers/relay-2026-12-25/Inside-R141/Checks.md) · [R142 checks](../papers/relay-2026-12-25/Inside-R142/Checks.md) · [R143 guide](../papers/relay-2026-12-25/R143.md) · [R143 checks](../papers/relay-2026-12-25/Inside-R143/Checks.md)"
         if ident == "idalab":
             job = "[Assumptions and replay](../apps/ida-lab/README.md)"
         if ident == "holding":
@@ -703,7 +703,7 @@ def page(d,lib):
                     "Module headings include the source folder to distinguish independent builds. "
                     "Each report records the axioms used when the study was compiled. Rebuilding this directory checks the reports against the source print lists without rerunning Lean.", ""])
     if lib["id"]=="relay141":
-        top.extend(["[R141 guide](../papers/relay-2026-12-25/R141.md) · [R142 guide](../papers/relay-2026-12-25/R142.md) · [R142 checks](../papers/relay-2026-12-25/Inside-R142/Checks.md)", ""])
+        top.extend(["[R141 guide](../papers/relay-2026-12-25/R141.md) · [R142 guide](../papers/relay-2026-12-25/R142.md) · [R142 checks](../papers/relay-2026-12-25/Inside-R142/Checks.md) · [R143 guide](../papers/relay-2026-12-25/R143.md) · [R143 checks](../papers/relay-2026-12-25/Inside-R143/Checks.md)", ""])
     if lib["id"]=="idalab":
         top.extend(["[Lab and protocol](../apps/ida-lab/README.md) · [Earlier IDA models](ida/README.md) · [Try the lab](https://thantiklermcirony.github.io/bounded-observer/ida-lab.html)", "",
                     "[Two limits on the value of a sensor](../apps/ida-lab/Choice/Ceiling.md) · [Compare two rules](../apps/ida-lab/Choice/README.md)", "",

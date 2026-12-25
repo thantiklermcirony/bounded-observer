@@ -29,7 +29,13 @@ def signal_panel(profile):
     read=base+signal.READ
     site=d.BASE
     figure=(d.RAW if profile else '')+'site/media/r140-record.svg'
-    text=f"""## Can a reader remember which message came first?
+    text=f"""## How fast can an answer come home?
+
+**[R143 · Try the four-lane receiver]({site}records/Inside-R143/index.html)**. A single excitation travels out to a distant switch and brings its sign back. In a class of quantum networks with coupling across each layer bounded by J, useful evidence cannot return in a fixed fraction less than d/J for large distance d in hops, with ℏ = 1. A time-independent receiver approaches that limit. It can give a blank. In the calibrated model the wrong output stays dark.
+
+**A slower launch can improve the reading.** At 1,024 hops and the same inspection time, weakening the first coupling raises the simulated chance of the right answer from 57.52% to 97.56%. Each output has 546 storage modes beyond its entrance. An error in the reference can produce a wrong sign. These are model predictions. [Time bound]({base}papers/relay-2026-12-25/Inside-R143/Time/README.md) · [Construction and limits]({base}papers/relay-2026-12-25/Inside-R143/Speed/README.md) · [R143 guide, checks and download]({base}papers/relay-2026-12-25/R143.md) · [Lean directory]({base}proofs/relay141.md)
+
+### Can a reader remember which message came first?
 
 **[R142 · Compare two arrivals]({site}records/Inside-R142/index.html)**. In a finite quantum apparatus, the reader can tell whether two incoming bits agree while leaving the motion unchanged. If an extra bit can distinguish the two direct arrival orders in separate trials, the leading probability of completing the comparison is halved when the routes interfere. Later reversals can erase the record.
 
@@ -201,6 +207,8 @@ def update(target, profile, total, count25, index, check):
         before = before.replace(' · [Search the proofs]',' · [R141](papers/relay-2026-12-25/R141.md) · [Search the proofs]')
     if not profile and 'papers/relay-2026-12-25/R142.md' not in before:
         before = before.replace(' · [Search the proofs]', ' · [R142](papers/relay-2026-12-25/R142.md) · [Search the proofs]')
+    if not profile and 'papers/relay-2026-12-25/R143.md' not in before:
+        before = before.replace(' · [Search the proofs]', ' · [R143](papers/relay-2026-12-25/R143.md) · [Search the proofs]')
     old, lab = headline(profile,count25).split('**[IDA · Recoverability Lab]',1)
     latest = signal_panel(profile)+'\n\n### How would a person use a record?\n\n**[IDA · Recoverability Lab]'+lab+'\n\n<details>\n<summary>R117–R127 · The cost of keeping the first answer</summary>\n\n'+old.strip()+'\n\n</details>'
     if profile:

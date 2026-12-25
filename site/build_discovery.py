@@ -36,6 +36,8 @@ BUILT_BY["evidence.html"]="build_evidence.py"
 # Read current limits before the original release. Keep model context concise.
 WHOLE = [
     ("Current orientation", "README.md"),
+    ("R143 · The earliest possible return", "papers/relay-2026-12-25/Inside-R143/README.md"),
+    ("R143 · The speed proof", "papers/relay-2026-12-25/Inside-R143/Speed/README.md"),
     ("R142 · A comparison inside the apparatus", "papers/relay-2026-12-25/Inside-R142/README.md"),
     ("R142 · Two readings or three?", "papers/relay-2026-12-25/Inside-R142/Probe/Rays.md"),
     ("R142 · The return test", "papers/relay-2026-12-25/Inside-R142/Trace/README.md"),

@@ -1,10 +1,10 @@
-# R141–R142 · Reading and comparing records
+# R141–R143 · Reading and comparing records
 
 [Proof directory](README.md) · [Claim crosswalk](claims.md) · [Source folder](../papers/relay-2026-12-25/)
 
 Selected implications for two readers, an internal comparison and the effects of recording a route. See each study for the boundary between Lean statements, written arguments, calculations and physical interpretation.
 
-[R141 guide](../papers/relay-2026-12-25/R141.md) · [R142 guide](../papers/relay-2026-12-25/R142.md) · [R142 checks](../papers/relay-2026-12-25/Inside-R142/Checks.md)
+[R141 guide](../papers/relay-2026-12-25/R141.md) · [R142 guide](../papers/relay-2026-12-25/R142.md) · [R142 checks](../papers/relay-2026-12-25/Inside-R142/Checks.md) · [R143 guide](../papers/relay-2026-12-25/R143.md) · [R143 checks](../papers/relay-2026-12-25/Inside-R143/Checks.md)
 
 | Module | Purpose | Named results |
 | --- | --- | ---: |
@@ -12,6 +12,8 @@ Selected implications for two readers, an internal comparison and the effects of
 | [Inside-R142.Probe.RayRead](#inside-r142proberayread) | How much can a one-port spectrum tell us about a hidden record? | 4 |
 | [Inside-R142.Probe.ReadingCost](#inside-r142probereadingcost) | How much can a one-port spectrum tell us about a hidden record? | 8 |
 | [Inside-R142.Trace.RouteTest](#inside-r142traceroutetest) | A finite test for hidden histories | 5 |
+| [Inside-R143.Speed.Arrival](#inside-r143speedarrival) | How fast can an answer come home? | 4 |
+| [Inside-R143.Time.TimeCost](#inside-r143timetimecost) | How soon can a distant change be read at home? | 6 |
 
 ## Inside-R141.Delay.RelayGap
 
@@ -65,3 +67,27 @@ Selected implications for two readers, an internal comparison and the effects of
 | [`RouteTest.closePair`](../papers/relay-2026-12-25/Inside-R142/Trace/RouteTest.lean#L42) | Checking loops of length n+m enforces agreement of two arrivals. | — |
 | [`RouteTest.allArrivals`](../papers/relay-2026-12-25/Inside-R142/Trace/RouteTest.lean#L51) | A finite loop test controls arrivals by arbitrarily long walks. | — |
 | [`RouteTest.pathIndependent`](../papers/relay-2026-12-25/Inside-R142/Trace/RouteTest.lean#L68) | — | — |
+
+## Inside-R143.Speed.Arrival
+
+[Open `papers/relay-2026-12-25/Inside-R143/Speed/Arrival.lean`](../papers/relay-2026-12-25/Inside-R143/Speed/Arrival.lean) · 71 lines · [Study](../papers/relay-2026-12-25/Inside-R143/Speed/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R143/Speed/Arrival-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`Arrival.deficit`](../papers/relay-2026-12-25/Inside-R143/Speed/Arrival.lean#L12) | Every position before k contributes at least the threshold deficit. | — |
+| [`Arrival.before`](../papers/relay-2026-12-25/Inside-R143/Speed/Arrival.lean#L27) | Tail bound from a lower second moment and a bound on the excess above M. | — |
+| [`Arrival.moment`](../papers/relay-2026-12-25/Inside-R143/Speed/Arrival.lean#L40) | Remove the unknown boundary occupation p from a supplied moment estimate. | — |
+| [`Arrival.late`](../papers/relay-2026-12-25/Inside-R143/Speed/Arrival.lean#L52) | A single inequality for the probability that the excitation lies below k at inspection. | — |
+
+## Inside-R143.Time.TimeCost
+
+[Open `papers/relay-2026-12-25/Inside-R143/Time/TimeCost.lean`](../papers/relay-2026-12-25/Inside-R143/Time/TimeCost.lean) · 112 lines · [Study](../papers/relay-2026-12-25/Inside-R143/Time/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R143/Time/TimeCost-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`TimeCost.step`](../papers/relay-2026-12-25/Inside-R143/Time/TimeCost.lean#L16) | — | — |
+| [`TimeCost.cont`](../papers/relay-2026-12-25/Inside-R143/Time/TimeCost.lean#L24) | — | — |
+| [`TimeCost.zero`](../papers/relay-2026-12-25/Inside-R143/Time/TimeCost.lean#L28) | — | — |
+| [`TimeCost.leg`](../papers/relay-2026-12-25/Inside-R143/Time/TimeCost.lean#L32) | Iterating a cut inequality costs one time integral per layer. | — |
+| [`TimeCost.twoLegs`](../papers/relay-2026-12-25/Inside-R143/Time/TimeCost.lean#L53) | Each integration moves one transfer from the return leg to the outward leg. | — |
+| [`TimeCost.twoWay`](../papers/relay-2026-12-25/Inside-R143/Time/TimeCost.lean#L76) | A derivative given by a controlled time integral bounds the full change. | — |
