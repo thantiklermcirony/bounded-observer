@@ -6,6 +6,20 @@
 
 A busy mind and a focused one might give a device the same reading. Would the person welcome a prompt? Could they leave an unfinished thought and return to a chosen activity? Ask first. A sensor earns a role only if it helps answer a question that remains unresolved.
 
+## Can someone set a task down and still come back?
+
+A person might welcome a reminder but find a question about their attention distracting. We want to know whether they could give attention to what they chose, at an effort they found acceptable, and return if they wanted to. Three [interactive comparisons](https://thantiklermcirony.github.io/bounded-observer/ida-lab.html#centre-checks) show why those questions need separate measurements.
+
+| Try the comparison | What the evidence allows | Offline visual, code and checks |
+|---|---|---|
+| [Who benefited?](https://thantiklermcirony.github.io/bounded-observer/ida-pairings.html) | [Two student groups](Pairings/README.md) received the same reminder. In the group told it was certain, 26 of 52 never mentioned the intention on four checks and got at least three of four targets right. In the group told the chance was 50%, 18 of 56 did both. We cannot see how each person would have responded to the other message. | [Pairings ZIP](IDA-Pairings.zip) · [Digest](IDA-Pairings.zip.sha256) |
+| [Could asking change who returns?](https://thantiklermcirony.github.io/bounded-observer/ida-asking.html) | In our [exploratory comparison of a metronome experiment](Asking/README.md), 74 of 121 reported less mind-wandering when they could see when the questions would arrive. Of those 74, 40 kept less consistent time just before the questions and 34 kept more consistent time. Both conditions included questions. [Counts and block order](Asking/study.txt) | [Asking ZIP](IDA-Asking.zip) · [Digest](IDA-Asking.zip.sha256) |
+| [Would a wearable earn its place?](https://thantiklermcirony.github.io/bounded-observer/ida-wear.html) | In [two invented examples](Wear/README.md) a sensor changes 120 of 400 offers. In one it reaches only 20 failures and in the other it reaches 100. If unchanged offers preserve outcomes, even perfect results on changed offers could leave the first rule five points behind going without equipment. | [Wear ZIP](IDA-Wear.zip) · [Digest](IDA-Wear.zip.sha256) |
+
+The two outside experiments did not test IDA or measure relief during a chosen break. The [next comparison](CENTRE.md#could-the-question-itself-be-a-reminder) would check whether asking about the break changes later behaviour. To reproduce the mathematical examples from this directory run **python -B Pairings/witness.py**, **python -B Asking/check.py** and **python -B Wear/check.py**. The [Asking study](Asking/README.md) explains the optional replay using the authors' published data.
+
+## Puzzles, practice and earlier tests
+
 **[Which digit will the note give back?](Coordination/README.md)** You can keep one digit. If all you can do is copy, knowing which digit will return matters. If you can keep a sum, you can recover both digits either way. [Five Lean statements](Coordination/SideRecord.lean) check parts of the coding argument. How the two strategies feel remains open. [Download the puzzle and proofs](IDA-Coordination.zip) · [SHA-256](IDA-Coordination.zip.sha256)
 
 **[Did the answer arrive too soon?](TimingReplay/README.md)** In a synthetic rehearsal, the timing of one message spoils the comparison even though every recorded answer stays the same. The audit catches it in the [event log](TimingReplay/events.csv) when the log faithfully records the disclosure. Run **python -B TimingReplay/replay.py** from this directory. [Download the rehearsal and calculator](IDA-Timing-Replay.zip) · [SHA-256](IDA-Timing-Replay.zip.sha256)

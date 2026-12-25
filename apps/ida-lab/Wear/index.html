@@ -1,0 +1,95 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Would a sensor help? · IDA</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ed;color:#162e34;font:17px/1.58 system-ui,sans-serif}header,main,footer{width:min(1100px,90%);margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding:1.5rem 0;border-bottom:1px solid #aab7b5}a{color:#116359;text-underline-offset:.2em}
+header b,.eyebrow{font:700 .76rem/1.5 system-ui;letter-spacing:.15em;text-transform:uppercase}nav a{margin-right:1em}nav{font-size:.92rem}
+h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.03;letter-spacing:-.045em;margin:.35em 0}
+h1{font-size:clamp(2.9rem,6.25vw,5.6rem)}h2{font-size:clamp(2.1rem,4vw,3.25rem)}.eyebrow{color:#a04b31}section{padding:clamp(2rem,5vw,4.8rem) 0;border-bottom:1px solid #aab7b5}
+.pair{display:grid;grid-template-columns:1fr 1.18fr;gap:clamp(1.5rem,5vw,5rem);align-items:center}.pair>*{min-width:0}p{max-width:65ch}small,.explain{font-size:.9rem}
+.lab{background:#102f36;color:#f3f2e9;padding:clamp(1rem,3.1vw,2rem);border-radius:18px;box-shadow:0 15px 30px #0a272414}
+label{font-weight:650;font-size:.93rem;display:block;margin-top:.7rem}select,input{display:block;width:100%;margin:.4rem 0 1rem;accent-color:#72dcc5}
+select{border:1px solid #8ba3a7;background:#1b4048;color:#fff;padding:.6rem;font:inherit;border-radius:6px}
+button{font:inherit;font-size:.9rem;padding:.57em .83em;border:1px solid #9bb9bb;border-radius:.4em;background:#14363e;color:white;cursor:pointer}button:hover,button[aria-pressed=true]{background:#b3eadd;color:#133a40}button:focus-visible,input:focus-visible{outline:3px solid #ffb687;outline-offset:3px}
+.rail{display:flex;gap:.42em;flex-wrap:wrap;margin:.8em 0}input{cursor:pointer}h1{font-size:clamp(2.7rem,5.6vw,4.9rem)}
+.lab .eyebrow,.lab output{color:#a7ebd8}output{font:550 1.1rem ui-monospace,monospace;float:right}small{display:block;padding-top:.9rem}footer{padding:2rem 0 3rem}
+.bars{display:flex;height:14px;border-radius:2px;overflow:hidden;margin:.48rem 0}.bars span{width:0}.bars span:nth-child(1){background:#88e2c9}.bars span:nth-child(2){background:#ffad7a}.bars span:nth-child(3){background:#738991}
+.item{margin-top:1.2em}.numbers{display:flex;gap:.6rem;flex-wrap:wrap;color:#ecf7f6;font:500 .91rem ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.numbers span:first-child{color:#a7ebd8}.numbers span:nth-child(2){color:#ffb78d}
+.lab small{color:#d4e5e6}.paper{border:1px solid #9db0ac;background:#fcfbf6;padding:clamp(.9rem,2.6vw,2rem);border-radius:16px}
+.paper input{accent-color:#116359}.paper output{color:#116359}
+table{border-collapse:collapse;width:100%;font-size:.95rem;text-align:right;font-variant-numeric:tabular-nums}td,th{padding:.87em 0;border-bottom:1px solid #ccd3ce}td:first-child,th:first-child{text-align:left}
+td:last-child{color:#126157;font-weight:700}.lead{font-size:1.14rem}.tag{font-weight:600;color:#a04b31}
+@media(max-width:840px){.pair{grid-template-columns:1fr}header{gap:.46rem}.lead{font-size:1.05rem}}
+@media(max-width:470px){.lab{padding:.91rem}.numbers{font-size:.79rem;gap:.6rem}button{font-size:.8rem;padding:.57em .59em}table{font-size:.83rem}nav{font-size:.84rem}}
+
+h1{font-size:clamp(2.6rem,5.3vw,4.5rem)}.pair{align-items:start;grid-template-columns:1.04fr 1fr}
+input[type=number]{font:1rem ui-monospace,monospace;background:#fffdf9;color:#14373e;cursor:text;border:1px solid #bcc9c7;padding:.55rem;border-radius:5px;margin:.2rem 0 .45rem;min-width:0}
+input[type=range]{margin-top:1rem}label{font-size:.88rem;margin:.4rem 0}fieldset{border:0;margin-top:1.1rem;padding:0;min-width:0}legend{font-weight:bold;color:#99e2d4;margin:0 0 .25rem;padding:0}
+.inputs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 .55rem}.wide{grid-column:1/-1}
+.label{font-size:.87rem;font-weight:600}#ceiling{font:3.5rem Georgia,serif;color:#106859}#answer{padding-top:1.35rem}#status{font-weight:650}
+#strip{display:flex;overflow:hidden;border-radius:.3rem;height:1.27rem;margin:.5rem 0 1rem}#strip span{display:block}
+ul{padding:0;list-style:none;font-size:.9rem}li{display:flex;justify-content:space-between;padding:.3rem 0;border-bottom:1px solid #cccfc8}li b{font-variant-numeric:tabular-nums}
+li i{display:inline-block;margin-right:.55rem;width:.72rem;height:.72rem;border-radius:.14rem}
+#warning{color:#852d1c}.lab .rail{margin:.6rem 0 1.4rem} .rail button{font-size:.8rem}
+@media(max-width:840px){.pair{grid-template-columns:1fr}#answer{padding-top:0}}@media(max-width:425px){.inputs{grid-template-columns:repeat(2,minmax(0,1fr))}.inputs :nth-child(3):last-child{grid-column:1/-1}.lab label{font-size:.8rem}output{font-size:.9rem}}
+</style></head><body><header><b>I Develop Awareness · IDA</b><nav><a href="README.md">Study design</a><a href="Wear.lean">Proof</a><a href="Checks.md">Checks</a></nav></header>
+<main><section class="pair"><div><div class="eyebrow">An experiment before activation</div>
+<h1>Would a sensor be worth wearing?</h1>
+<p class="lead">During a break, could you give your attention to what you chose, at an effort you found acceptable?</p>
+<p>Imagine comparing two groups. One uses a simple rule that asks about preferences and offers an optional reminder. The other uses the same rule while wearing a sensor. A second recommendation based on its readings stays hidden.</p>
+<p>If the two rules would do exactly the same thing, switching them may leave the experience unchanged. Which failures could a better decision still reach?</p>
+</div><div class="paper"><div class="eyebrow">Two invented groups · no IDA trial</div>
+<h2>Same success rates, different possibilities</h2>
+<p>Imagine 80% success without the sensor, 70% while wearing it. The rules differ on 30% of occasions. If they differ mostly on successes, very little can improve.</p><p>Try the first two presets. Only the overlap between failure and disagreement changes. Both groups keep the same success rates.</p><a href="#controls">Compare the examples ↓</a></div></section>
+<section class="pair" id="controls"><div class="lab">
+<div class="eyebrow">Aggregate counts · offline only</div>
+<div class="rail"><button id="ex0">Few reachable</button><button id="ex1">Many reachable</button><button id="ex2">Small study</button><button id="ex3">Missing reports</button></div>
+<fieldset><legend>Without equipment</legend><div class="inputs">
+<label>Yes<input type="number" id="c0"></label><label>No<input type="number" id="c1"></label><label>Unknown<input type="number" id="c2"></label></div></fieldset>
+<fieldset><legend>Wearing the sensor</legend><div class="inputs">
+<label>Same offer, yes<input type="number" id="w0"></label><label>Same offer, no<input type="number" id="w1"></label><label>Unknown<input type="number" id="w4"></label>
+<label>Different, yes<input type="number" id="w2"></label><label>Different, no<input type="number" id="w3"></label></div></fieldset>
+<small>Count each assigned person once. Include every unknown or unverified combination in its own group’s unknown count.</small>
+<label for="k">Possible change on agreements <output for="k" id="kv"></output></label><input id="k" type="range" min="0" max="100" value="0">
+<label for="t">Minimum useful gain <output for="t" id="tv"></output></label><input id="t" type="range" min="0" max="100" value="5">
+<small>Both sliders use percentage points of a whole group. Try allowing a three-point change just from knowing the sensor is active. The target is illustrative.</small>
+</div>
+<div id="answer" aria-live="polite"><p id="warning"></p><div id="result">
+<div class="eyebrow">Upper limit on improvement</div><div id="ceiling"></div><div class="label">Percentage points over no equipment · one-sided 95% bound</div>
+<p id="status"></p><div class="paper"><div class="label" id="n"></div><div id="strip" aria-hidden="true"></div><ul id="key"></ul>
+<div class="explain" id="story"></div></div>
+<table><tbody><tr><td>Range using entered rates</td><td id="range"></td></tr><tr><td>Sampling allowance</td><td id="eps"></td></tr></tbody></table>
+<small>The range treats entered rates as fixed. The confidence bound adds sampling uncertainty to an unclipped upper estimate, then limits the answer to 100 points. A high upper limit cannot establish a benefit.</small>
+</div></div></section>
+<section class="pair"><div><div class="eyebrow">Before any real comparison</div><h2>Ask before the return cue.</h2></div>
+<div><p>Use one voluntary, low-stakes visit per person. Protect refusal, quiet and stopping. Keep the same timing, interface and fallback when the two rules agree. Record effort during the break separately from success returning afterward.</p>
+<p>The confidence calculation assumes independent people, randomized comparable groups, fixed sample sizes, a single prespecified comparison and an appropriate limit on changes when the rules agree. Reusing visits, choosing the rule after viewing answers or searching for a passing threshold invalidates that interpretation.</p>
+<p>This is research software for planning. It connects to no devices and stores no answers. It cannot assess a person's mental health or recommend treatment.</p><a href="README.md">Read the assumptions and stopping rule →</a></div></section></main>
+<footer>Daniel John Murray · Bounded Observer &nbsp; / &nbsp; <a href="check.py">Python calculator</a></footer>
+<script>
+const el=id=>document.getElementById(id),names=['c0','c1','c2','w0','w1','w2','w3','w4'];
+const sets=[[320,80,0,180,100,100,20,0],[320,80,0,260,20,20,100,0],[80,20,0,45,25,25,5,0],[320,80,0,180,68,100,20,32]];
+const labels=['Same offer, yes','Same offer, no','Different, yes','Different, no','Unknown'],colors=['#30766d','#843e2f','#83c6b6','#df954a','#b8b5ae'];
+const fmt=x=>((x>0?'+':'')+(100*x).toFixed(2)).replace('-0.00','0.00'), pct=x=>(100*x).toFixed(1)+'%';
+function run(){
+ let raw=names.map(i=>el(i).value),values=raw.map(Number),[yes,no,miss,a,b,c,d,e]=values;
+ sets.forEach((s,i)=>el('ex'+i).setAttribute('aria-pressed',s.every((v,j)=>v===values[j])&&raw.every(Boolean)));
+ let N=yes+no+miss,M=a+b+c+d+e,k=el('k').value/100,t=el('t').value/100;
+ el('kv').textContent=el('k').value+' pp';el('tv').textContent=el('t').value+' pp';
+ let bad=raw.some((s,i)=>!s.trim()||!Number.isInteger(values[i])||values[i]<0||values[i]>1e7)||!N||!M;
+ el('warning').textContent=bad?'Use whole counts between 0 and 10,000,000. Each group needs at least one person.':'';
+ el('result').hidden=!!bad;if(bad)return;
+ let lo=Math.max(0,a/M-k)+no/N-1,hi=Math.min(1,1-b/M+k)-yes/N,eps=Math.sqrt(.5*(1/M+1/N)*Math.log(20)),upper=Math.min(1,1-b/M+k-yes/N+eps);
+ el('n').textContent=N+' without equipment · '+M+' wearing it';
+ el('range').textContent=fmt(lo)+' to '+fmt(hi);el('eps').textContent=fmt(eps);
+ el('ceiling').textContent=fmt(upper);
+ el('status').textContent=upper+1e-12<t?'Target excluded under the stated assumptions. Reconsider this rule for this purpose.':'Inconclusive. A useful gain has neither been demonstrated nor ruled out.';
+ let rows=[a,b,c,d,e];el('strip').innerHTML=rows.map((x,i)=>'<span style="width:'+100*x/M+'%;background:'+colors[i]+'"></span>').join('');
+ el('key').innerHTML=rows.map((x,i)=>'<li><span><i style="background:'+colors[i]+'"></i>'+labels[i]+'</span><b>'+pct(x/M)+'</b></li>').join('');
+ el('story').textContent=d+' of '+M+' wearable visits had both a failed outcome and a different offer. '+(e?'There are also '+e+' unknown visits. The upper limit gives each the most favorable interpretation.':'If agreement outcomes stay fixed, even a perfect decision on every different offer could raise wearable success only from '+pct((a+c)/M)+' to '+pct(1-b/M)+'.')
+}
+function preset(i){sets[i].forEach((v,j)=>el(names[j]).value=v);el('k').value=0;el('t').value=5;run()}
+for(let i of names){el(i).min=0;el(i).max=1e7;el(i).step=1;el(i).autocomplete='off'}
+sets.forEach((_,i)=>el('ex'+i).onclick=()=>preset(i));document.querySelectorAll('input').forEach(x=>x.oninput=run);preset(0);
+</script></body></html>

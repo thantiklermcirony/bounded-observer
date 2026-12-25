@@ -2,9 +2,19 @@
 
 [Proof directory](README.md) · [Claim crosswalk](claims.md) · [Source folder](../apps/ida-lab/)
 
-Conditional bounds on a binary choice. Choice uses cue laws and losses. Reach uses group counts. Choice.Choice bounds the effect of changing offer probabilities and the possible advantage over the better constant action. Match.Timing compares a timing rule with a random schedule that matches the probability of an early offer within each group. ReturnChoice checks the ceiling on selective prompting and inequalities used with published correlations. ReturnCode counts the answers recoverable from a fixed note and a finite state. SideRecord checks exact reconstruction when either coordinate may return. The timing replay uses synthetic events. Benefit to people remains an empirical question.
+Conditional bounds on a binary choice. Choice uses cue laws and losses. Reach uses group counts. Choice.Choice bounds the effect of changing offer probabilities and the possible advantage over the better constant action. Match.Timing compares a timing rule with a random schedule that matches the probability of an early offer within each group. ReturnChoice checks the ceiling on selective prompting and inequalities used with published correlations. ReturnCode counts the answers recoverable from a fixed note and a finite state. SideRecord checks exact reconstruction when either coordinate may return. The timing replay uses synthetic events. Pairings bounds what separate outcome counts can tell us about the same people. Wear includes the cost of wearing a device. Asking allows the question itself to change who returns. Benefit to people remains an empirical question.
 
 [Lab and protocol](../apps/ida-lab/README.md) · [Earlier IDA models](ida/README.md) · [Try the lab](https://thantiklermcirony.github.io/bounded-observer/ida-lab.html)
+
+## Three tests of the measurement
+
+| Study | Question | Lean result | Replay |
+| --- | --- | --- | --- |
+| [Pairings](../apps/ida-lab/Pairings/README.md) | What can two separate outcome rates tell us about their overlap? | [Attainable bounds](#pairingschoice) | [Checks](../apps/ida-lab/Pairings/Checks.md) |
+| [Wear](../apps/ida-lab/Wear/README.md) | Can a change of decision offset the cost of wearing a device? | [Gain bounds](#wearwear) | [Checks](../apps/ida-lab/Wear/Checks.md) |
+| [Asking](../apps/ida-lab/Asking/README.md) | What if the question itself changes the chance of a return? | [Exact interval](#askingasking) | [Checks](../apps/ida-lab/Asking/Checks.md) |
+
+## Earlier lab studies
 
 [Which digit will return?](../apps/ida-lab/Coordination/README.md) · [Replay disclosure timing with synthetic events](../apps/ida-lab/TimingReplay/README.md)
 
@@ -16,18 +26,39 @@ Conditional bounds on a binary choice. Choice uses cue laws and losses. Reach us
 
 The seven Timing results cover the score, the comparison at a fixed offer rate, the sharp gain bound and the weight of unresolved outcomes. The Python checks separately test random assignments and interval calculations on finite examples.
 
+## Lean sources
+
+**11 sources · 85 theorems and lemmas**
+
 These proofs have a separate mathlib environment. Rebuilding this index checks the saved dependency reports against the source print lists. The older models have their own replay.
 
 | Module | Purpose | Named results |
 | --- | --- | ---: |
+| [Asking.Asking](#askingasking) | Could asking change who returns? | 7 |
 | [Choice](#choice) | Value of an additional observation for a binary decision | 23 |
 | [Choice.Choice](#choicechoice) | When could a sensor change a choice? | 7 |
 | [Coordination.SideRecord](#coordinationsiderecord) | Does the card need to say in advance which digit it will give back? | 5 |
 | [Match.Timing](#matchtiming) | Can the reading choose a better moment? | 7 |
 | [NextStep.Mechanism.ReturnCue](#nextstepmechanismreturncue) | Does a less reliable reminder make us keep a better backup? | 5 |
+| [Pairings.Choice](#pairingschoice) | Who could set it down and still come back? | 5 |
 | [ReturnCode.ReturnCode](#returncodereturncode) | What can I set down? | 3 |
 | [ReturnEvidence.ReturnChoice](#returnevidencereturnchoice) | How much could a sensor improve a simple cue? | 6 |
+| [Wear.Wear](#wearwear) | Could equipment help enough to justify wearing it? | 8 |
 | [coverage.Reach](#coveragereach) | How much can EEG add once we know which leads work? | 9 |
+
+## Asking.Asking
+
+[Open `apps/ida-lab/Asking/Asking.lean`](../apps/ida-lab/Asking/Asking.lean) · 142 lines · [Study](../apps/ida-lab/Asking/README.md) · [Compiler report](../apps/ida-lab/Asking/Asking-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`Asking.floorCost`](../apps/ida-lab/Asking/Asking.lean#L23) | No joint law can spend less than the absolute change within a stratum. | — |
+| [`Asking.nest`](../apps/ida-lab/Asking/Asking.lean#L31) | Nesting the smaller return set inside the larger one attains that cost. No conditioning by division is needed, even for an empty stratum. | — |
+| [`Asking.budget`](../apps/ida-lab/Asking/Asking.lean#L40) | The two signed changes add to h. The absolute changes share one budget. | — |
+| [`Asking.bounds`](../apps/ida-lab/Asking/Asking.lean#L66) | Any feasible table respects both the net change and the clipped interval. | — |
+| [`Asking.sharp`](../apps/ida-lab/Asking/Asking.lean#L85) | For each proposed x in the interval, the two nested tables witness an admissible law. The four prompt-cell inequalities are the data checks. | — |
+| [`Asking.identified`](../apps/ida-lab/Asking/Asking.lean#L103) | Exact characterization without any implicit assumption on the margins. | — |
+| [`Asking.feasible`](../apps/ida-lab/Asking/Asking.lean#L118) | Given valid observed margins, the net change is the only obstacle to a nonempty interval. In particular its lower endpoint is feasible. | — |
 
 ## Choice
 
@@ -111,6 +142,18 @@ These proofs have a separate mathlib environment. Rebuilding this index checks t
 | [`ReturnCue.falsify`](../apps/ida-lab/NextStep/Mechanism/ReturnCue.lean#L38) | If the lower and upper limits cross in this order, simultaneous coverage rules out every fit. Errors need not be identical across groups. | — |
 | [`ReturnCue.missing`](../apps/ida-lab/NextStep/Mechanism/ReturnCue.lean#L46) | A missing answer can move a late-minus-timely error gap in either direction. | — |
 
+## Pairings.Choice
+
+[Open `apps/ida-lab/Pairings/Choice.lean`](../apps/ida-lab/Pairings/Choice.lean) · 47 lines · [Study](../apps/ida-lab/Pairings/README.md) · [Compiler report](../apps/ida-lab/Pairings/Choice-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`IDAChoice.commonReport`](../apps/ida-lab/Pairings/Choice.lean#L9) | Both possible scores are attached to the same pair of marginal tables. | — |
+| [`IDAChoice.midpoint`](../apps/ida-lab/Pairings/Choice.lean#L14) | If the extremes are compatible with the same data, the midpoint radius is sharp. | — |
+| [`IDAChoice.binaryBounds`](../apps/ida-lab/Pairings/Choice.lean#L20) | A binary score with joint cells a (both), b (first), c (second), d (neither). | — |
+| [`IDAChoice.binaryAttainable`](../apps/ida-lab/Pairings/Choice.lean#L26) | — | — |
+| [`IDAChoice.sample`](../apps/ida-lab/Pairings/Choice.lean#L38) | Specialize only after separately verifying that the two couplings exist. | — |
+
 ## ReturnCode.ReturnCode
 
 [Open `apps/ida-lab/ReturnCode/ReturnCode.lean`](../apps/ida-lab/ReturnCode/ReturnCode.lean) · 40 lines · [Study](../apps/ida-lab/ReturnCode/README.md) · [Compiler report](../apps/ida-lab/ReturnCode/ReturnCode-log.txt)
@@ -133,6 +176,21 @@ These proofs have a separate mathlib environment. Rebuilding this index checks t
 | [`ReturnChoice.costBox`](../apps/ida-lab/ReturnEvidence/ReturnChoice.lean#L31) | Upper bound from the rounded correlation box. | — |
 | [`ReturnChoice.failedPairs`](../apps/ida-lab/ReturnEvidence/ReturnChoice.lean#L39) | Fewer than 195 unsuccessful ordered cross-group comparisons. | — |
 | [`ReturnChoice.roster`](../apps/ida-lab/ReturnEvidence/ReturnChoice.lean#L47) | — | — |
+
+## Wear.Wear
+
+[Open `apps/ida-lab/Wear/Wear.lean`](../apps/ida-lab/Wear/Wear.lean) · 102 lines · [Study](../apps/ida-lab/Wear/README.md) · [Compiler report](../apps/ida-lab/Wear/Wear-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`Wear.bounds`](../apps/ida-lab/Wear/Wear.lean#L15) | Exact agreement on the outcome leaves only the disagreement mass free. | — |
+| [`Wear.headroom`](../apps/ida-lab/Wear/Wear.lean#L22) | Gain over the masked rule is bounded by failures on disagreement. The cost of wearing it is included in the comparison with p. | — |
+| [`Wear.sharp`](../apps/ida-lab/Wear/Wear.lean#L28) | For every net gain in the interval, split both disagreement cells into active successes and residual failures. Agreement outcomes are fixed. | — |
+| [`Wear.sensitivity`](../apps/ida-lab/Wear/Wear.lean#L37) | Allow a change in agreement success mass, clipping success to \[0,1\]. | — |
+| [`Wear.sensitivitySharp`](../apps/ida-lab/Wear/Wear.lean#L51) | Even the stronger limit on total mass flipping either way permits every gain in the clipped interval. The witnesses are active success masses inside the four original masked cells a,b,c,d in that order. | — |
+| [`Wear.flips`](../apps/ida-lab/Wear/Wear.lean#L72) | A limit on flips among agreements implies the net-mass limit. | — |
+| [`Wear.incomplete`](../apps/ida-lab/Wear/Wear.lean#L80) | Unknown outcomes cannot increase the upper bound beyond this expression. f and g count only confirmed agreement failures and comparator successes. Use full denominators. These inequalities require comparable rates. | — |
+| [`Wear.exclude`](../apps/ida-lab/Wear/Wear.lean#L88) | A joint error allowance must be established separately before using observed rates for population decisions. | — |
 
 ## coverage.Reach
 

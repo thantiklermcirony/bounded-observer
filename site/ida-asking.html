@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An offline IDA calculator showing how asking about a pause could change who returns to a task. Explore the assumptions behind a joint percentage.">
+<title>Could asking change who returns? · IDA</title>
+<style>
+:root{--ink:#162e34;--teal:#116359;--rust:#974328;--paper:#fcfbf6;--line:#aab7b5;--mint:#a7ebd8;--orange:#ffb78d}
+*{box-sizing:border-box}
+body{margin:0;background:#f5f3ed;color:var(--ink);font:17px/1.57 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header,main,footer{width:min(1100px,90%);margin:auto}
+header,footer,nav,.row,.rail,.key{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem 1rem}
+header,footer,.row{justify-content:space-between}
+header{padding:1.45rem 0;border-bottom:1px solid var(--line)}
+a{color:var(--teal);text-underline-offset:.23em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+nav,footer,small,.hint,.key{font-size:.89rem}
+header b,.eyebrow{font:700 .76rem/1.5 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.eyebrow{color:var(--rust)}
+h1,h2,h3,.big{font-family:Georgia,serif;font-weight:400;line-height:1.04;letter-spacing:-.042em;margin:.28em 0}
+h1{font-size:clamp(2.65rem,5.55vw,4.7rem);text-wrap:balance}
+h2{font-size:clamp(2rem,3.85vw,3.1rem)}
+h3{font-size:clamp(1.7rem,3vw,2.3rem)}
+p{margin:.85em 0;max-width:64ch}
+.lead{font-size:1.1rem}
+section{padding:clamp(2.25rem,4.8vw,4.7rem) 0;border-bottom:1px solid var(--line)}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:clamp(1.75rem,4.6vw,4.5rem);align-items:center}
+.paper,.lab{border-radius:18px;padding:clamp(1rem,2.7vw,2rem);margin:0}
+.paper{border:1px solid #9db0ac;background:var(--paper)}
+.paper p:last-child,.lab p:last-child{margin-bottom:0}
+.key{margin:1.15rem 0 .9rem;gap:.35rem .95rem}
+.key span{display:inline-flex;align-items:center;gap:.4rem}
+.key i{width:.8rem;height:.8rem;border-radius:.15rem}
+.yes{background:#21766b}.other{background:repeating-linear-gradient(120deg,#d9884f 0 5px,#f3b88c 5px 8px)}.away{background:#dfe2dc}
+.bar{display:flex;position:relative;overflow:hidden;border-radius:.3rem;height:1.25rem;margin:.3rem 0 .85rem;background:#dfe2dc}
+.bar::after{content:"";position:absolute;inset:0;background:linear-gradient(to left,#fcfbf6 2px,transparent 2px) 0 0/10% 100%}
+.bar .yes{width:var(--y)}.bar .other{width:calc(60% - var(--y))}
+.row{font-size:.9rem;gap:.15rem .5rem}
+.row b{color:var(--teal)}
+figcaption{border-top:1px solid #d0d7d1;margin-top:1.25rem;padding-top:.85rem;font-size:.94rem}
+#controls{align-items:start}
+.lab{background:#102f36;color:#f3f2e9;box-shadow:0 14px 30px #0a272414}
+.lab .eyebrow,output,legend{color:var(--mint)}
+.rail{gap:.48rem;margin:.8rem 0 1.55rem}
+button{font:600 .83rem/1.35 system-ui,sans-serif;padding:.7em .85em;border:1px solid #9bb9bb;border-radius:.48em;background:#14363e;color:#fff;cursor:pointer;min-height:42px}
+button:hover,button[aria-pressed=true]{background:#b3eadd;color:#133a40}
+:focus-visible{outline:3px solid var(--teal);outline-offset:4px}
+.lab :focus-visible{outline-color:var(--orange)}
+fieldset{border:0;margin:0;min-width:0;padding:0}
+legend{font-weight:650;padding:0;margin-bottom:.5rem}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+label{display:block;font-size:.9rem;font-weight:630;min-width:0}
+.fields label{display:flex;flex-direction:column;justify-content:space-between;gap:.32rem}
+input[type=number]{display:block;font:1.05rem ui-monospace,monospace;width:100%;min-width:0;color:#14373e;background:#fffdf9;border:1px solid #bcc9c7;border-radius:6px;padding:.64rem}
+input[aria-invalid=true]{outline:3px solid var(--orange)}
+.lab .hint{color:#d4e5e6;font-size:.85rem}
+.setting{border-top:1px solid #46636a;padding-top:1.05rem;margin-top:1.3rem}
+.setting label{display:flex;justify-content:space-between;align-items:center;gap:.65rem}
+output{font:600 1.1rem ui-monospace,monospace}
+input[type=range]{display:block;cursor:pointer;width:100%;height:2rem;margin:.25rem 0;accent-color:#7bdec4}
+.setting p{margin:0}
+#answer{padding-top:.65rem;min-width:0}
+.big{font-size:clamp(2.55rem,5.1vw,4.45rem);color:var(--teal);letter-spacing:-.05em}
+#status,#warning{font-weight:650}
+#warning{color:#852d1c;margin:0 0 1rem}
+#warning:empty{display:none}
+.track{background:#d2d9d4;position:relative;height:.96rem;margin:1.65rem .25rem .35rem;border-radius:.25rem}
+#band{position:absolute;background:#21766b;top:0;bottom:0;border-radius:.24rem}
+#band.point{width:4px!important;transform:translateX(-2px)}
+#target{position:absolute;background:var(--rust);height:1.96rem;width:3px;top:-.5rem;transform:translateX(-1.5px);box-shadow:0 0 0 1px var(--paper)}
+.scale{display:flex;justify-content:space-between;align-items:baseline;gap:.4rem;font-size:.83rem;margin-bottom:1rem}
+.scale b{font-weight:650;color:var(--rust)}
+#need{color:var(--teal)}
+.result-card{margin-top:1.15rem;padding:clamp(1rem,2vw,1.4rem)}
+#why,#capstory{font-size:.93rem}
+table{width:100%;border-collapse:collapse;font-size:.89rem;text-align:right;margin-top:1.2rem}
+th,td{border-bottom:1px solid #ccd3ce;padding:.62em .18em}
+tbody th,th:first-child{text-align:left;font-weight:500}
+thead th{font-weight:650}thead th:not(:first-child){color:var(--teal)}
+td{white-space:nowrap}
+caption{text-align:left;font-weight:650;margin-bottom:.15rem}
+footer{padding:2rem 0 3.2rem}
+@media(max-width:840px){
+.pair{grid-template-columns:minmax(0,1fr)}
+#answer{padding-top:0}
+header{gap:.55rem}
+.lead{font-size:1.05rem}
+}
+@media(max-width:475px){
+nav,footer,.row,.key{font-size:.82rem}
+.rail{gap:.4rem}
+button{font-size:.79rem;padding:.62em .67em}
+label,table{font-size:.83rem}
+.fields{gap:.7rem}
+h1{font-size:2.7rem}
+}
+@media(max-width:355px){.fields{grid-template-columns:1fr}.scale,table{font-size:.77rem}h1{font-size:2.43rem}}
+@media print{.lab{background:white;color:var(--ink);box-shadow:none;border:1px solid var(--line)}.lab .hint,.lab .eyebrow,.lab output,legend{color:var(--ink)}.rail,nav,input[type=range]{display:none}.track,.bar,.key i{print-color-adjust:exact}}
+</style>
+<!-- discovery:start -->
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/ida-asking.html">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/ida-asking.html">
+<meta property="og:title" content="Could asking change who returns? · IDA">
+<meta property="og:description" content="An offline IDA calculator showing how asking about a pause could change who returns to a task. Explore the assumptions behind a joint percentage.">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Could asking change who returns? · IDA">
+<meta name="twitter:description" content="An offline IDA calculator showing how asking about a pause could change who returns to a task. Explore the assumptions behind a joint percentage.">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta name="twitter:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/ida-asking.html",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/ida-asking.html",
+ "name": "Could asking change who returns? · IDA",
+ "description": "An offline IDA calculator showing how asking about a pause could change who returns to a task. Explore the assumptions behind a joint percentage.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ }
+}
+</script>
+<!-- discovery:end -->
+</head>
+<body>
+<header><b>I Develop Awareness · IDA</b><nav aria-label="Study links"><a href="#controls">Calculator</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/apps/ida-lab/Asking/README.md">Study design</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/apps/ida-lab/Asking/Checks.md">Checks</a></nav></header>
+<main>
+<section class="pair" aria-labelledby="title">
+<div>
+<div class="eyebrow">A question before the return cue</div>
+<h1 id="title">Could asking change who returns?</h1>
+<p class="lead">Imagine a short pause. Just before the cue to resume your task, someone asks whether you could give your attention to what you chose with an effort you found acceptable.</p>
+<p>Out of 100 people, 60 would say yes. With the question, 60 return on time and 50 do both. If the pause stays quiet, 60 still return. They could be different people.</p>
+<p>How many would <strong>say yes if asked</strong> and <strong>return if left in quiet</strong>?</p>
+<a href="#controls">Try changing the assumptions ↓</a>
+</div>
+<figure class="paper">
+<div class="eyebrow">Illustration · 100 people</div>
+<h2>60 return each time.</h2>
+<div class="key"><span><i class="yes"></i>Would say yes</span><span><i class="other"></i>Would say no</span><span><i class="away"></i>Didn’t return</span></div>
+<div class="row"><span>Asked</span><b>50 yes · 10 no</b></div>
+<div class="bar" aria-hidden="true" style="--y:50%"><span class="yes"></span><span class="other"></span></div>
+<div class="row"><span>Quiet · possibility A</span><b>40 yes · 20 no</b></div>
+<div class="bar" aria-hidden="true" style="--y:40%"><span class="yes"></span><span class="other"></span></div>
+<div class="row"><span>Quiet · possibility B</span><b>60 yes · 0 no</b></div>
+<div class="bar" aria-hidden="true" style="--y:60%"><span class="yes"></span><span class="other"></span></div>
+<figcaption>In each quiet scenario, 10 people who returned when asked stay away and 10 others take their place. The same observed totals fit both <strong>40</strong> and <strong>60</strong> people meeting both conditions.</figcaption>
+</figure>
+</section>
+<section class="pair" id="controls" aria-label="Calculate the possible share">
+<div class="lab">
+<div class="eyebrow">Invented rates · offline calculator</div>
+<div class="rail" role="group" aria-label="Load an example">
+<button type="button" id="ex0">Equal rates</button>
+<button type="button" id="ex1">Tighter cap</button>
+<button type="button" id="ex2">No cap</button>
+<button type="button" id="ex3">Unequal rates</button>
+</div>
+<fieldset aria-describedby="ratesHelp">
+<legend>Percent of each group</legend>
+<div class="fields">
+<label>Say yes when asked<input id="y" type="number" min="0" max="100" step="1" value="60" autocomplete="off"></label>
+<label>Return when asked<input id="s" type="number" min="0" max="100" step="1" value="60" autocomplete="off"></label>
+<label>Say yes and return when asked<input id="a" type="number" min="0" max="100" step="1" value="50" autocomplete="off"></label>
+<label>Return in quiet<input id="r" type="number" min="0" max="100" step="1" value="60" autocomplete="off"></label>
+</div>
+<p class="hint" id="ratesHelp">Enter whole percentages from 0 to 100. Count “yes and return” as a share of everyone asked, including those who say no in the denominator.</p>
+</fieldset>
+<div class="setting">
+<label for="k">Maximum share switching either way <output id="kv" for="k">20%</output></label>
+<input id="k" type="range" min="0" max="100" step="1" value="20" aria-describedby="capHelp">
+<p class="hint" id="capHelp">Count people who switch either way between conditions. At 100% the cap imposes no restriction.</p>
+</div>
+<div class="setting">
+<label for="t">Minimum share meeting both conditions <output id="tv" for="t">45%</output></label>
+<input id="t" type="range" min="0" max="100" step="1" value="45" aria-describedby="targetHelp">
+<p class="hint" id="targetHelp">Pick the target before interpreting any real comparison. The examples use an illustrative target.</p>
+</div>
+</div>
+<div id="answer" aria-live="polite" aria-atomic="true">
+<p id="warning"></p>
+<div id="result">
+<div class="eyebrow">Would say yes and return in quiet</div>
+<div class="big" id="range"></div>
+<p class="hint">Every share in this range fits the rates and cap.</p>
+<div aria-hidden="true"><div class="track"><div id="band"></div><div id="target"></div></div>
+<div class="scale"><span>0%</span><b id="mark"></b><span>100%</span></div></div>
+<p id="status"></p>
+<div class="paper result-card">
+<div class="eyebrow">How strong an assumption?</div>
+<h3 id="need"></h3><p id="capstory"></p>
+</div>
+<table>
+<caption id="witness">At the limits of the range</caption>
+<thead><tr><th scope="col">In quiet</th><th scope="col">Low end</th><th scope="col">High end</th></tr></thead>
+<tbody>
+<tr><th scope="row">Return and would say yes</th><td id="lo"></td><td id="hi"></td></tr>
+<tr><th scope="row">Return and would say no</th><td id="noLo"></td><td id="noHi"></td></tr>
+<tr><th scope="row">Fewest who change</th><td id="minLo"></td><td id="minHi"></td></tr>
+</tbody>
+</table>
+<p id="why"></p>
+</div>
+</div>
+<noscript><p>Turn on JavaScript to calculate a range. The illustration above works without it.</p></noscript>
+</section>
+<section class="pair" aria-labelledby="limits">
+<div><div class="eyebrow">What the calculation assumes</div><h2 id="limits">A quiet pause has no answer to record.</h2></div>
+<div>
+<p>One person can experience only one version of the same pause. The calculation combines how they would answer in one version with how they would act in the other. It cannot tell us how a quiet pause actually felt.</p>
+<p>Use comparable randomized groups, the same cue and a fixed return deadline. Here the rates are treated as known exactly, with complete yes or no reports and return records. Missing responses and variation from sampling require separate analysis.</p>
+<p>Protect the option to decline or stop. This page uses invented rates for research planning. It saves no answers, connects to no device and offers no medical assessment.</p>
+<a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/apps/ida-lab/Asking/README.md">Read the reasoning and assumptions →</a>
+</div>
+</section>
+</main>
+<footer><span>Daniel John Murray · Bounded Observer</span><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/apps/ida-lab/Asking/Checks.md">How the bounds were checked →</a></footer>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const ids = ['y','s','a','r','k','t'];
+const examples = [[60,60,50,60,20,45],[60,60,50,60,10,45],[60,60,50,60,100,45],[60,65,50,55,20,40]];
+const percent = n => n + '%';
+const write = (id,value) => { $(id).textContent = value; };
+function showError(message,field){
+  write('warning',message);
+  $(field).setAttribute('aria-invalid','true');
+  $('result').hidden=true;
+}
+function run(){
+  const raw=ids.map(id=>$(id).value);
+  const values=raw.map(Number);
+  const [y,s,a,r,k,t]=values;
+  for (const id of ids) $(id).removeAttribute('aria-invalid');
+  examples.forEach((row,i)=>$('ex'+i).setAttribute('aria-pressed',String(row.every((v,j)=>raw[j].trim()!=='' && values[j]===v))));
+  write('kv',percent(k)); write('tv',percent(t));
+  $('k').setAttribute('aria-valuetext',percent(k)); $('t').setAttribute('aria-valuetext',percent(t));
+  const bad=values.findIndex((v,i)=>raw[i].trim()==='' || !Number.isInteger(v) || v<0 || v>100);
+  if(bad>=0) return showError('Enter a whole percentage from 0 to 100 in each field.',ids[bad]);
+  const lowA=Math.max(0,y+s-100), highA=Math.min(y,s);
+  if(a<lowA || a>highA) return showError('The share who say yes and return when asked must be between '+percent(lowA)+' and '+percent(highA)+' for these rates.','a');
+  const h=r-s, minimum=Math.abs(h);
+  if(k<minimum) return showError('These return rates require at least '+percent(minimum)+' of people to change. Raise the cap to '+percent(minimum)+' or more.','k');
+  write('warning',''); $('result').hidden=false;
+  const floor=Math.max(0,y+r-100), ceiling=Math.min(y,r);
+  const lo=Math.max(floor,a+(h-k)/2), hi=Math.min(ceiling,a+(h+k)/2);
+  const required=x=>Math.abs(x-a)+Math.abs(h-(x-a));
+  write('range',lo===hi ? percent(lo) : percent(lo)+' to '+percent(hi));
+  $('band').style.left=percent(lo); $('band').style.width=percent(hi-lo);
+  $('band').classList.toggle('point',lo===hi);
+  $('target').style.left=percent(t);
+  write('mark','Target '+percent(t));
+  write('status',lo>=t ? 'Every possibility reaches at least '+percent(t)+' under these assumptions.' :
+    hi<t ? 'Even the highest possible share falls short of '+percent(t)+' with this cap.' :
+    'Some possibilities reach '+percent(t)+' and others fall short. The rates and this cap leave the answer open.');
+  const maximum=2*(a-t)+h;
+  if(t<=floor){
+    write('need','No cap needed');
+    write('capstory','Even without limiting how many change, the two rates alone force at least '+percent(floor)+' to meet both conditions.');
+  } else if(t>ceiling){
+    write('need','The target is out of reach');
+    write('capstory','At most '+percent(ceiling)+' can meet both conditions, even if everyone in the smaller group also belongs to the other.');
+  } else if(maximum<minimum){
+    write('need','No compatible cap is enough');
+    write('capstory','These return rates require at least '+percent(minimum)+' to change. Even at this tightest cap, the lower end is only '+percent(Math.max(floor,a+(h-minimum)/2))+'.');
+  } else {
+    write('need',maximum===0 ? 'A cap of zero' : 'A cap of '+percent(maximum)+' or less');
+    write('capstory','To guarantee at least '+percent(t)+', you would need independent evidence that '+(maximum===0?'nobody changes their return.':'no more than '+percent(maximum)+' change their return in either direction combined.')+' The two return rates alone cannot establish that limit.');
+  }
+  write('witness',lo===hi ? 'Both ends coincide' : 'Two ways the same rates could arise');
+  for(const [suffix,x] of [['Lo',lo],['Hi',hi]]){
+    write(suffix.toLowerCase(),percent(x));write('no'+suffix,percent(r-x));write('min'+suffix,percent(required(x)));
+  }
+  write('why',minimum===0 ?
+    'Equal return rates allow switches in opposite directions to cancel. The last row counts the smallest total share who would have to switch to reach each end.' :
+    'The return rates alone require at least '+percent(minimum)+' to switch. The last row counts the smallest total share who would have to switch to reach each end.');
+}
+function preset(i){
+  examples[i].forEach((value,j)=>{ $(ids[j]).value=String(value); });
+  run();
+}
+examples.forEach((_,i)=>$('ex'+i).addEventListener('click',()=>preset(i)));
+ids.forEach(id=>$(id).addEventListener('input',run));
+preset(0);
+</script>
+</body>
+</html>

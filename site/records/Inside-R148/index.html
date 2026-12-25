@@ -1,0 +1,107 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Do the two observers agree? · R148</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ed;color:#162e34;font:17px/1.58 system-ui,sans-serif}header,main,footer{width:min(1100px,90%);margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding:1.5rem 0;border-bottom:1px solid #aab7b5}a{color:#116359;text-underline-offset:.2em}
+header b,.eyebrow{font:700 .76rem/1.5 system-ui;letter-spacing:.15em;text-transform:uppercase}nav a{margin-right:1em}nav{font-size:.92rem}
+h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.03;letter-spacing:-.045em;margin:.35em 0}
+h1{font-size:clamp(2.9rem,6.25vw,5.6rem)}h2{font-size:clamp(2.1rem,4vw,3.25rem)}.eyebrow{color:#a04b31}section{padding:clamp(2rem,5vw,4.8rem) 0;border-bottom:1px solid #aab7b5}
+.pair{display:grid;grid-template-columns:1fr 1.18fr;gap:clamp(1.5rem,5vw,5rem);align-items:center}.pair>*{min-width:0}p{max-width:65ch}small,.explain{font-size:.9rem}
+.lab{background:#102f36;color:#f3f2e9;padding:clamp(1rem,3.1vw,2rem);border-radius:18px;box-shadow:0 15px 30px #0a272414}
+label{font-weight:650;font-size:.93rem;display:block;margin-top:.7rem}select,input{display:block;width:100%;margin:.4rem 0 1rem;accent-color:#72dcc5}
+select{border:1px solid #8ba3a7;background:#1b4048;color:#fff;padding:.6rem;font:inherit;border-radius:6px}
+button{font:inherit;font-size:.9rem;padding:.57em .83em;border:1px solid #9bb9bb;border-radius:.4em;background:#14363e;color:white;cursor:pointer}button:hover,button[aria-pressed=true]{background:#b3eadd;color:#133a40}button:focus-visible,input:focus-visible{outline:3px solid #ffb687;outline-offset:3px}
+.rail{display:flex;gap:.42em;flex-wrap:wrap;margin:.8em 0}input{cursor:pointer}h1{font-size:clamp(2.7rem,5.6vw,4.9rem)}
+.lab .eyebrow,.lab output{color:#a7ebd8}output{font:550 1.1rem ui-monospace,monospace;float:right}small{display:block;padding-top:.9rem}footer{padding:2rem 0 3rem}
+.bars{display:flex;height:14px;border-radius:2px;overflow:hidden;margin:.48rem 0}.bars span{width:0}.bars span:nth-child(1){background:#88e2c9}.bars span:nth-child(2){background:#ffad7a}.bars span:nth-child(3){background:#738991}
+.item{margin-top:1.2em}.numbers{display:flex;gap:.6rem;flex-wrap:wrap;color:#ecf7f6;font:500 .91rem ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.numbers span:first-child{color:#a7ebd8}.numbers span:nth-child(2){color:#ffb78d}
+.lab small{color:#d4e5e6}.paper{border:1px solid #9db0ac;background:#fcfbf6;padding:clamp(.9rem,2.6vw,2rem);border-radius:16px}
+.paper input{accent-color:#116359}.paper output{color:#116359}
+table{border-collapse:collapse;width:100%;font-size:.95rem;text-align:right;font-variant-numeric:tabular-nums}td,th{padding:.87em 0;border-bottom:1px solid #ccd3ce}td:first-child,th:first-child{text-align:left}
+td:last-child{color:#126157;font-weight:700}.lead{font-size:1.14rem}.tag{font-weight:600;color:#a04b31}
+@media(max-width:840px){.pair{grid-template-columns:1fr}header{gap:.46rem}.lead{font-size:1.05rem}}
+@media(max-width:470px){.lab{padding:.91rem}.numbers{font-size:.79rem;gap:.6rem}button{font-size:.8rem;padding:.57em .59em}table{font-size:.83rem}nav{font-size:.84rem}}
+svg{display:block;width:100%;margin-top:1.4rem}.results{display:flex;justify-content:space-between;gap:1em;flex-wrap:wrap}.results strong{display:block;font:normal clamp(1.9rem,4vw,3.1rem) Georgia;color:#9ce7cf}.results div+div strong{color:#ffb182}.lab p{font-size:.92rem}.numbers{font-size:.86rem}
+h1{max-width:15ch}.lab .results strong{font-variant-numeric:tabular-nums}.bar{background:#dddcd3;border-radius:.36em;height:1.1rem;overflow:hidden;display:flex}.bar span{display:block}.row{margin:1.1em 0}.row b{float:right;font-variant-numeric:tabular-nums}.inside{background:#11675b}.outside{background:#efb773}.lost{background:#a54432}#curve text{fill:#d5e5e6;font:14px system-ui}.lab output{float:none;display:inline-block}h2{line-height:1.13}summary{cursor:pointer}.sub{color:#516b69}.hero{padding-top:3rem}label{display:flex;justify-content:space-between;align-items:baseline;gap:1em}.result{font:400 clamp(3.4rem,8vw,6rem)/1.15 Georgia;color:#126157}.paper{padding:clamp(1rem,3.2vw,2rem)}.paper p{margin:.45em 0}#room .item{margin-top:1.4rem}.key{display:flex;flex-wrap:wrap;gap:.8rem;font-size:.86rem}.key i{width:.7em;height:.7em;display:inline-block;margin-right:.25em}.lab p{margin-bottom:0}.rail{margin-top:1.5em}.rail button{flex:1;background:#f9f5ed;color:#133a40;border:1px solid #afbbb5}.rail button[aria-pressed=true],.rail button:hover{background:#15675c;color:white}.spaced{margin-top:1.7em}#read{font-variant-numeric:tabular-nums}.plain{font-size:1rem}
+#axis{height:4px;background:#a5d8d1;margin:4.5rem 1rem 4rem;position:relative}
+#axis .tick{position:absolute;top:-8px;height:20px;border-left:2px solid #c4e6df}
+.tick span{position:absolute;transform:translateX(-50%);top:-1.7rem;white-space:nowrap;font:500 .9rem ui-monospace,monospace}
+#point{position:absolute;top:-6px;border-radius:50%;border:2px solid #102f36;background:#ffb182;height:17px;width:17px;transform:translateX(-50%)}
+#value{position:absolute;top:1.6rem;color:#ffb182;font-weight:600;left:50%;transform:translateX(-50%)}
+#delta,#deficit{font-size:2.3rem}.rail{margin-top:1rem}.rail button{flex:1;min-width:6em}
+</style><meta name="description" content="When one wave splits in two, conservation limits how the energy can divide. In a four-line example, even renaming the waves cannot account for a seven-to-one split.">
+<!-- discovery:start -->
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R148/">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R148/">
+<meta property="og:title" content="Do the two observers agree? · R148">
+<meta property="og:description" content="When one wave splits in two, conservation limits how the energy can divide. In a four-line example, even renaming the waves cannot account for a seven-to-one split.">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Do the two observers agree? · R148">
+<meta name="twitter:description" content="When one wave splits in two, conservation limits how the energy can divide. In a four-line example, even renaming the waves cannot account for a seven-to-one split.">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta name="twitter:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R148/",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R148/",
+ "name": "Do the two observers agree? · R148",
+ "description": "When one wave splits in two, conservation limits how the energy can divide. In a four-line example, even renaming the waves cannot account for a seven-to-one split.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ },
+ "dateModified": "2026-12-24"
+}
+</script>
+<!-- discovery:end -->
+</head><body><div style="font:500 14px/1.5 system-ui;padding:9px 4%;background:#123f38;color:white"><a style="color:white;text-decoration:underline" href="../../records.html#R148">← R148 · All studies</a> &nbsp; / &nbsp; <a style="color:white;text-decoration:underline" href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-25/Inside-R148/index.html">Source</a></div><header><b>Bounded Observer · R148</b><nav><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-25/Inside-R148/README.md">Paper</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-25/Inside-R148/Doppler.lean">Lean</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-25/Inside-R148/check.txt">Checks</a></nav></header>
+<main><section class="pair"><div><div class="eyebrow">A two-observer test</div><h1>Where did the energy go?</h1>
+<p class="lead">One fast wave becomes two slower waves going in opposite directions. A second observer reports a different energy split. Can both observers still use the same four lines?</p>
+<p>Each line is a signed momentum divided by energy. The orange dot shows where the parent must lie if both daughters stay on the outer two lines. Drag the slider to change how much energy the second observer assigns to the left one.</p>
+<p class="sub">The example assumes additive energy and momentum with no missing recoil. It compares mathematical records. No physical data were taken.</p></div>
+<div class="lab"><div class="eyebrow">Four possible readings</div>
+<div id="axis" aria-hidden="true"><div class="tick" style="left:0%"><span>−1.50</span></div><div class="tick" style="left:25%"><span>−0.75</span></div><div class="tick" style="left:75%"><span>+0.75</span></div><div class="tick" style="left:100%"><span>+1.50</span></div><div id="point"><span id="value"></span></div></div>
+<label for="ratio">Left to right energy <output id="split" for="ratio"></output></label><input type="range" min="10" max="120" step="1" value="70" id="ratio">
+<div class="rail" id="jumps"><button data-r="20">2 to 1</button><button data-r="30">3 to 1</button><button data-r="70">7 to 1</button><button data-r="120">12 to 1</button></div>
+<div class="results" aria-live="polite"><div>Nearest line<strong id="delta"></strong></div><div>Any relabelling<strong id="deficit"></strong></div></div>
+<p id="meaning"></p><small>Left shows the dot's distance to the nearest line. Right shows the smallest balance error after trying every assignment to three distinct lines. Both numbers use the horizontal scale above.</small></div></section>
+<section><div class="eyebrow">Two different questions</div><h2>Can the labels change?</h2>
+<p>At 3 to 1 the dot sits on a line. At 2 to 1 it misses, but a different assignment of parent and daughters fits. At 7 to 1 the dot is as far as possible from either neighbour in the left gap. No relabelling works. Moving the dot closer to the left edge makes that particular visual gap smaller. The distinct-line requirement still rules out an exact fit.</p>
+<p>The conclusion changes if the observers count different waves, miss momentum, or allow a continuum of readings. See the <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-25/Inside-R148/README.md">error budget and counterexamples</a>.</p></section></main>
+<footer>Research draft · <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-25/Inside-R148/Checks.md">What the checks cover</a></footer>
+<script>
+const get=id=>document.getElementById(id),S=[-1.5,-.75,.75,1.5];
+function update(){
+ let r=+get('ratio').value/10,v=(1-r)*1.5/(1+r),d=Math.min(...S.map(x=>Math.abs(x-v))),z=Infinity;
+ for(let x of S)for(let y of S)for(let t of S)if(x!==y&&y!==t&&x!==t)z=Math.min(z,Math.abs(y-(r*x+t)/(1+r)));
+ get('point').style.left=(100/(r+1))+'%';get('value').textContent=v.toFixed(3);get('split').textContent=r.toFixed(1)+' : 1';
+ get('delta').textContent=d.toFixed(4);get('deficit').textContent=z.toFixed(4);
+ get('meaning').textContent=d<1e-9?'The original endpoints work.':z<1e-9?'The endpoints miss. A different assignment works.':'No three distinct lines give an exact fit.';
+ for(let b of get('jumps').children)b.setAttribute('aria-pressed',b.dataset.r===get('ratio').value)
+}
+for(let b of get('jumps').children)b.onclick=()=>{get('ratio').value=b.dataset.r;update()};
+get('ratio').oninput=update;update()
+</script></body></html>

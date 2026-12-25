@@ -1,0 +1,128 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Two beams at the edge · R154</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ed;color:#162e34;font:17px/1.58 system-ui,sans-serif}header,main,footer{width:min(1100px,90%);margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding:1.5rem 0;border-bottom:1px solid #aab7b5}a{color:#116359;text-underline-offset:.2em}
+header b,.eyebrow{font:700 .76rem/1.5 system-ui;letter-spacing:.15em;text-transform:uppercase}nav a{margin-right:1em}nav{font-size:.92rem}
+h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.03;letter-spacing:-.045em;margin:.35em 0}
+h1{font-size:clamp(2.9rem,6.25vw,5.6rem)}h2{font-size:clamp(2.1rem,4vw,3.25rem)}.eyebrow{color:#a04b31}section{padding:clamp(2rem,5vw,4.8rem) 0;border-bottom:1px solid #aab7b5}
+.pair{display:grid;grid-template-columns:1fr 1.18fr;gap:clamp(1.5rem,5vw,5rem);align-items:center}.pair>*{min-width:0}p{max-width:65ch}small,.explain{font-size:.9rem}
+.lab{background:#102f36;color:#f3f2e9;padding:clamp(1rem,3.1vw,2rem);border-radius:18px;box-shadow:0 15px 30px #0a272414}
+label{font-weight:650;font-size:.93rem;display:block;margin-top:.7rem}select,input{display:block;width:100%;margin:.4rem 0 1rem;accent-color:#72dcc5}
+select{border:1px solid #8ba3a7;background:#1b4048;color:#fff;padding:.6rem;font:inherit;border-radius:6px}
+button{font:inherit;font-size:.9rem;padding:.57em .83em;border:1px solid #9bb9bb;border-radius:.4em;background:#14363e;color:white;cursor:pointer}button:hover,button[aria-pressed=true]{background:#b3eadd;color:#133a40}button:focus-visible,input:focus-visible{outline:3px solid #ffb687;outline-offset:3px}
+.rail{display:flex;gap:.42em;flex-wrap:wrap;margin:.8em 0}input{cursor:pointer}h1{font-size:clamp(2.7rem,5.6vw,4.9rem)}
+.lab .eyebrow,.lab output{color:#a7ebd8}output{font:550 1.1rem ui-monospace,monospace;float:right}small{display:block;padding-top:.9rem}footer{padding:2rem 0 3rem}
+.bars{display:flex;height:14px;border-radius:2px;overflow:hidden;margin:.48rem 0}.bars span{width:0}.bars span:nth-child(1){background:#88e2c9}.bars span:nth-child(2){background:#ffad7a}.bars span:nth-child(3){background:#738991}
+.item{margin-top:1.2em}.numbers{display:flex;gap:.6rem;flex-wrap:wrap;color:#ecf7f6;font:500 .91rem ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.numbers span:first-child{color:#a7ebd8}.numbers span:nth-child(2){color:#ffb78d}
+.lab small{color:#d4e5e6}.paper{border:1px solid #9db0ac;background:#fcfbf6;padding:clamp(.9rem,2.6vw,2rem);border-radius:16px}
+.paper input{accent-color:#116359}.paper output{color:#116359}
+table{border-collapse:collapse;width:100%;font-size:.95rem;text-align:right;font-variant-numeric:tabular-nums}td,th{padding:.87em 0;border-bottom:1px solid #ccd3ce}td:first-child,th:first-child{text-align:left}
+td:last-child{color:#126157;font-weight:700}.lead{font-size:1.14rem}.tag{font-weight:600;color:#a04b31}
+@media(max-width:840px){.pair{grid-template-columns:1fr}header{gap:.46rem}.lead{font-size:1.05rem}}
+@media(max-width:470px){.lab{padding:.91rem}.numbers{font-size:.79rem;gap:.6rem}button{font-size:.8rem;padding:.57em .59em}table{font-size:.83rem}nav{font-size:.84rem}}
+
+.big{font:clamp(2.1rem,4vw,3.5rem) Georgia,serif;color:#acf2df;font-variant-numeric:tabular-nums}.paper .big{color:#116359}
+svg{display:block;width:100%;height:auto;margin-top:.8rem}svg text{font:14px system-ui,sans-serif;fill:currentColor}
+#result{min-height:4rem;margin-bottom:0}#hot{color:#b84d2e}.reveal{display:flex;gap:1rem;flex-wrap:wrap;justify-content:space-between;padding:.8rem 0}.reveal b{display:block;font-size:1.25rem}.lab label{margin-top:1.25rem}
+</style></head><body><header><b>The Bounded Observer · R154</b><nav><a href="README.md">Paper</a><a href="Split.md">Hidden motion</a><a href="Checks.md">Checks</a></nav></header>
+<main><section class="pair"><div><div class="eyebrow">01 / The wave test</div>
+<h1>Two beams at the edge.</h1>
+<p class="lead">Start with just enough energy to create a pair of particles. Increase one incoming momentum and reduce the other by the same percentage.</p>
+<p>The pair now has a different total momentum. Is there energy left over after paying the new minimum?</p>
+<p>Try both geometries with the beams head on. Then let the beams meet at an angle. Only one geometry keeps the input at or below the threshold in every comparison.</p>
+<small>Calculated examples with a threshold of one at rest. Each setting starts from its own threshold. Horizontally the fraction runs from −⅓ to +⅓. The energy scale adjusts to the selected model.</small></div>
+<div class="lab"><div class="eyebrow">Energy left over</div><div id="surplus" class="big" aria-live="polite"></div>
+<div class="rail"><button id="quadratic">Quadratic norm</button><button id="taxi">Sum of absolute values</button></div>
+<div class="rail"><button id="line">Head on</button><button id="angle">At an angle</button></div>
+<svg viewBox="0 0 440 218" role="img" aria-label="Input energy and pair threshold versus percentage change. A moving line indicates the selected comparison.">
+<path stroke="#77989b" stroke-dasharray="4 5" d="M220 14V177"/><path stroke="#77989b" d="M25 177H415"/>
+<path id="wave" stroke="#93ebd6" fill="none" stroke-width="3"/><path id="edge" stroke="#ffb386" fill="none" stroke-width="3"/>
+<path id="mark" stroke="#fff" stroke-width="1.8"/><circle id="dot1" r="5" fill="#93ebd6"/><circle id="dot2" r="5" fill="#ffb386"/>
+<text x="25" y="198">−⅓</text><text x="220" y="198" text-anchor="middle">0</text><text x="415" y="198" text-anchor="end">+⅓</text></svg>
+<div class="numbers"><span id="in"></span><span id="out"></span></div>
+<label for="h">Fraction changed <output id="hv" for="h"></output></label>
+<input id="h" type="range" min="-20" max="20" step="1" value="20">
+<p id="result"></p></div></section>
+<section class="pair"><div><div class="eyebrow">02 / The particle test</div><h2>Two particles can hide each other's errors.</h2>
+<p>In both models the pair’s threshold is exactly √(4 + P²) for every total momentum P. The hidden model gives one particle extra momentum and the other an equal shortfall while leaving their combined energy unchanged.</p>
+<p>Cross two events and compare the least total energy needed with the sum of the original thresholds. A positive difference exposes the hidden change.</p>
+<p>Move to <b>P = 2</b>. Even this test misses the difference there. Then try <b>P = 1</b>.</p>
+<a href="Split.md">How the two events are compared →</a></div>
+<div class="paper"><div class="eyebrow">Excess in the crossed test</div><div id="extra" class="big"></div>
+<div class="rail"><button id="plain">Equal particles</button><button id="rival">Hidden change</button></div>
+<svg viewBox="0 0 440 202" role="img" aria-label="Excess energy in the crossed experiment, from zero to three units of momentum.">
+<path fill="none" stroke="#9caba9" d="M25 12V164H415"/><path stroke="#a24c31" fill="none" stroke-width="3" id="curve"/><text x="410" y="21" text-anchor="end">0.0034</text>
+<path stroke="#81948d" stroke-dasharray="4 4" d="M285 14V164"/><circle r="6" fill="#15665c" id="at"/>
+<text x="25" y="187">0</text><text x="155" y="187">1</text><text x="285" y="187">2</text><text x="415" y="187" text-anchor="end">3</text></svg>
+<label for="p">Total momentum <output id="pv" for="p"></output></label><input type="range" id="p" min="0" max="60" step="1" value="20">
+<div class="reveal"><span>Pair threshold<b id="total"></b></span><span>A share minus P/2<b id="shift"></b></span></div>
+<small>The plot uses the symmetric crossing at P and −P. The full theorem uses an anchor at zero.</small></div></section>
+<section class="pair"><div><div class="eyebrow">03 / A withheld result</div><h2>Six beams.<br>One missing pair.</h2>
+<p>Six beam settings give fifteen possible pairs. Each entry is the reciprocal of the two beam multipliers’ product at threshold. All fourteen known entries in this example constrain the missing one.</p>
+<p>Try shifting the last entry by 1%. The test allows every reading to be wrong within the selected tolerance. A rejection applies even with extra spatial dimensions.</p>
+<table><thead><tr><th>Beam</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead><tbody>
+<tr><td>1</td><td>2</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>2</td><td>1</td><td>1</td><td></td><td></td><td></td></tr>
+<tr><td>3</td><td>1</td><td>1</td><td>1</td><td></td><td></td></tr>
+<tr><td>4</td><td>0.5</td><td>2</td><td>0.65</td><td>0.45</td><td></td></tr>
+<tr><td>5</td><td>2</td><td>0.5</td><td>1.85</td><td>0.45</td><td>?</td></tr>
+</tbody></table><p><a href="Six.md">How to predict the fifteenth →</a></p></div>
+<div class="lab"><div class="eyebrow">Beam 4 × 5 · synthetic prediction</div><div class="big">1.845</div>
+<label for="err">Error in every entry <output id="ev" for="err"></output></label>
+<input type="range" id="err" min="0" max="50" value="10">
+<label for="bias">Shift of the last entry <output id="bv" for="bias"></output></label>
+<input type="range" id="bias" min="-20" max="20" value="10">
+<p>Prediction from the other fourteen</p><div class="numbers"><span id="band"></span></div>
+<p>Possible measured range</p><div class="numbers"><span style="color:#ffb78d" id="observed"></span></div>
+<p id="verdict" aria-live="polite"></p><small>Ranges displayed to five decimals. The decision uses unrounded bounds. The full calculator works with exact fractions and accepts a separate table of observations.</small></div></section>
+<section class="pair"><div><div class="eyebrow">04 / A real detector</div><h2>Can we see the edge?</h2></div><div>
+<p>In an idealized calculation using published beam and detector scales, accepting positrons only above 200 MeV moves the first accessible event away from the edge. The inferred threshold product changes by <b id="hot">10.45%</b> across the band, even with a constant true product.</p>
+<p>This is an illustrative calculation. The experiment reported commissioning data.</p><a href="Evidence.md">Inspect the apparatus and calculation →</a>
+</div></section></main><footer>Daniel John Murray · R154 · Offline research model &nbsp; / &nbsp; <a href="Contact.md">What could make this fail?</a></footer>
+<script>
+const el=s=>document.getElementById(s),sel=(x,s)=>el(x).setAttribute('aria-pressed',s),fmt=(x,n=6)=>(Math.abs(x)<1e-12?0:x).toFixed(n);
+function point(id,x,y){el(id).setAttribute('cx',x);el(id).setAttribute('cy',y)}
+let box=true,angle=true,rival=true;
+function model(h){
+ let norm=(a,b)=>box?Math.abs(a)+Math.abs(b):Math.hypot(a,b),k=angle?1:0,
+ A=norm(1,k),B=norm(-2,0),s=Math.sqrt((A+B)**2-norm(-1,k)**2);
+ return [((1+h)*A+(1-h)*B)/s,Math.hypot(1,norm(3*h-1,(1+h)*k)/s)]
+}
+function beam(){
+ let h=+el('h').value/60,[a,b]=model(h),arr=Array.from({length:121},(_,i)=>model((i-60)/180)),
+ lo=Math.min(...arr.flat()),hi=Math.max(...arr.flat()),Y=u=>162-134*(u-lo)/(hi-lo),x=220+585*h;
+ for(let j=0;j<2;j++)el(j?'edge':'wave').setAttribute('d',arr.map((v,i)=>(i?'L':'M')+(25+3.25*i)+' '+Y(v[j])).join(' '));
+ el('mark').setAttribute('d','M'+x+' 14V177');point('dot1',x,Y(a));point('dot2',x,Y(b));
+ el('hv').textContent=fmt(100*h,2)+'%';el('surplus').textContent=(a-b>1e-12?'+':'')+fmt(a-b);
+ el('in').textContent='Input  '+fmt(a,4);el('out').textContent='Threshold  '+fmt(b,4);
+ el('result').textContent=a>b+1e-12?'Positive surplus. The new momentum would allow energy above the threshold. The proposed rule fails here.':Math.abs(a-b)<1e-12?'Exactly at threshold. Move the slider to compare a redistribution.':'Below threshold. The new momenta need more energy than the input supplies.';
+ sel('quadratic',!box);sel('taxi',box);sel('angle',angle);sel('line',!angle)
+}
+function energy(k,s){
+ let a=-1,b=1,v;
+ for(let j=0;j<55;j++){v=(a+b)/2;if(v/Math.sqrt(1-v*v)+s*v*(1-2*v*v)<k)a=v;else b=v}
+ return 1/Math.sqrt(1-v*v)+s*v*v*(1-3*v*v)/2
+}
+function cost(p){return rival?2*(energy(p/2,1/6)+energy(p/2,-1/6)-Math.hypot(p,2)):0}
+function pair(){
+ let p=+el('p').value/20,t=Math.hypot(2,p),v=p/t,Y=u=>164-42000*cost(u);
+ el('curve').setAttribute('d',Array.from({length:181},(_,i)=>(i?'L':'M')+(25+i*130/60)+' '+Y(i/60)).join(' '));
+ point('at',25+130*p,Y(p));el('pv').textContent=fmt(p,2);el('total').textContent=fmt(t,5);
+ el('shift').textContent=fmt(rival?v*(1-2*v*v)/6:0);el('extra').textContent=fmt(cost(p),7);
+ sel('rival',rival);sel('plain',!rival)
+}
+function predict(){
+ let e=+el('err').value/10000,b=+el('bias').value/1000;
+ el('ev').textContent=fmt(100*e,2)+'%';el('bv').textContent=fmt(100*b,1)+'%';
+ let lo=(1476-7164*e-(196*e)**2/(4*(1-e)))/800,hi=(1476+4428*e+(200*e)**2/(4*(1-e)))/800;
+ let x=1.845*(1+b)*(1-e),y=1.845*(1+b)*(1+e);
+ el('band').textContent=fmt(lo,5)+' – '+fmt(hi,5);el('observed').textContent=fmt(x,5)+' – '+fmt(y,5);
+ el('verdict').textContent=(x>hi+1e-12||y<lo-1e-12)?'Rejected. No common geometry can fit these intervals under the stated assumptions.':'Inconclusive. The two constraints leave an overlap. A joint fit still needs checking.'
+}
+el('err').oninput=el('bias').oninput=predict;predict();
+el('h').oninput=beam;el('p').oninput=pair;
+for(let b of ['taxi','quadratic','line','angle'])el(b).onclick=()=>{if(b==='line'||b==='angle')angle=b==='angle';else box=b==='taxi';beam()};
+for(let b of ['rival','plain'])el(b).onclick=()=>{rival=b==='rival';pair()};beam();pair();
+</script></body></html>

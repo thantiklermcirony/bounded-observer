@@ -1,5 +1,11 @@
 # What changed through 25 December 2026
 
+## From moving laboratories to nineteen readings
+
+[R148–R155](../papers/relay-2026-12-25/README.md) follow hidden recoil through to a comparison of individual particle energies. [R155](../papers/relay-2026-12-25/Inside-R155/README.md) connects a network of emission conditions with a common geometry of motion. In the finite matrix model, complete spectra at 19 settings suffice in three dimensions. It leaves the physical reach of the comparisons open. See [what Lean verifies](../papers/relay-2026-12-25/Inside-R155/Checks.md).
+
+The [IDA lab](../apps/ida-lab/README.md) adds possible pairings, the cost of wearing equipment and a question that can change who returns after a pause. The public data comparison is exploratory. No therapeutic outcome has been tested here.
+
 ## Must all the signals a clock can use travel at the same speed?
 
 In the [first four relay studies](../proofs/relay141.md), an internal reader, its clock and the physical carriers change what can be recorded and when. [R145](../papers/relay-2026-12-25/R145.md) lets one clock write two returns. [R146](../papers/relay-2026-12-25/R146.md) gives sufficient conditions for a common cone. [R147](../papers/relay-2026-12-25/R147.md) finds a limit to that route. A mode can radiate and still deliver an arbitrarily reliable message if the sender is allowed to retune it and both ends grow appropriately. The cost is model-dependent.

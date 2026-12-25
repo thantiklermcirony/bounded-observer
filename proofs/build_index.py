@@ -35,6 +35,9 @@ RETURNS = "papers/return-2026-12-24"
 OBSERVATION = "papers/observation-2026-12-24"
 HOLDING = "papers/records-2026-12-25"
 SIGNAL = "papers/signal-2026-12-25"
+RELAY = "papers/relay-2026-12-25"
+RELAY_STUDIES = range(141, 156)
+RELAY_TITLE = f"R{RELAY_STUDIES[0]}–R{RELAY_STUDIES[-1]} · Readers, recoil and signal geometry"
 # The IDA lab already publishes these three Lean files and their reports.
 # Match full paths: the R128 Offer study also has a file called Choice.lean.
 SIGNAL_COPIES = {
@@ -109,10 +112,10 @@ LIBS = [
      "R117–R127. These statements concern physical readers, timing, information recovery and finite memory. The saved Lean reports cover named steps. Each study describes assumptions, written calculations and tests outside those steps."),
     ("signal", "What can a physical signal tell its reader?", SIGNAL, "",
      "R128–R140. The studies ask which observations distinguish models, when reaction rules constrain motion and how a finite source can supply a signal. The Lean statements check specific implications under their stated premises. The wave calculations, numerical examples and physical tests have separate evidence."),
-    ("relay141", "R141–R147 · Reading and comparing records", "papers/relay-2026-12-25", "",
-     "Selected implications for two readers, an internal comparison and the effects of recording a route. The later studies check steps in a return-time bound, conditions for a shared signal cone and estimates for transmission with decay. See each study for the boundary between Lean statements, written arguments, calculations and physical interpretation."),
+    ("relay141", RELAY_TITLE, RELAY, "",
+     "R141–R147 cover reader timing, records of a route, return costs and transmission with decay. R148–R151 compare energy splits, recoil, pulse order and reflections. R152–R155 test finite records, pulse preparation, reaction thresholds and conditions for a common signal cone. Lean checks particular implications under stated assumptions. Each study distinguishes these from written arguments, numerical tests and proposed physical interpretations."),
     ("idalab", "IDA · Value of an additional observation", "apps/ida-lab", "",
-     "Conditional bounds on a binary choice. Choice uses cue laws and losses. Reach uses group counts. Choice.Choice bounds the effect of changing offer probabilities and the possible advantage over the better constant action. Match.Timing compares a timing rule with a random schedule that matches the probability of an early offer within each group. ReturnChoice checks the ceiling on selective prompting and inequalities used with published correlations. ReturnCode counts the answers recoverable from a fixed note and a finite state. SideRecord checks exact reconstruction when either coordinate may return. The timing replay uses synthetic events. Benefit to people remains an empirical question."),
+     "Conditional bounds on a binary choice. Choice uses cue laws and losses. Reach uses group counts. Choice.Choice bounds the effect of changing offer probabilities and the possible advantage over the better constant action. Match.Timing compares a timing rule with a random schedule that matches the probability of an early offer within each group. ReturnChoice checks the ceiling on selective prompting and inequalities used with published correlations. ReturnCode counts the answers recoverable from a fixed note and a finite state. SideRecord checks exact reconstruction when either coordinate may return. The timing replay uses synthetic events. Pairings bounds what separate outcome counts can tell us about the same people. Wear includes the cost of wearing a device. Asking allows the question itself to change who returns. Benefit to people remains an empirical question."),
 ]
 LIBRARIES = [dict(id=i,title=t,root=d,workflow=f".github/workflows/{w}.yml" if w else "",scope=s)
              for i,t,d,w,s in LIBS]
@@ -346,13 +349,26 @@ def check_measure(path, rows, printed):
              "Unexpected axiom report for "+name+" in "+log)
 
 
-def relay_guides():
-    """Use the same reading routes in the main directory and in the study index."""
-    base = "../papers/relay-2026-12-25"
-    return " · ".join(
-        f"[R{n} guide]({base}/R{n}.md) · [R{n} checks]({base}/Inside-R{n}/Checks.md)"
-        for n in range(141, 148)
-    )
+def relay_guides(files):
+    """Group every source by study, including modules in nested directories."""
+    totals = Counter()
+    for source in files:
+        totals[source["module"].split(".")[0]] += source["theorems"]
+    need(set(totals)=={f"Inside-R{n}" for n in RELAY_STUDIES},
+         "Relay studies and proof sources differ.")
+    lines = ["## Guides and checks", "",
+             "| Guide | Study | Replay | Named results |", "| --- | --- | --- | ---: |"]
+    for n in RELAY_STUDIES:
+        folder = f"Inside-R{n}"
+        guide = f"{RELAY}/R{n}.md"
+        study = f"{RELAY}/{folder}/README.md"
+        checks = f"{RELAY}/{folder}/Checks.md"
+        for path in (guide,study,checks):
+            need((ROOT/path).is_file(), "Missing relay document: "+path)
+        title = clean((ROOT/study).read_text(encoding="utf-8-sig").splitlines()[0])
+        lines.append(f"| [R{n}](../{guide}) | [{esc(title)}](../{study}) | "
+                     f"[Checks](../{checks}) | {totals[folder]} |")
+    return "\n".join(lines)
 
 
 def return_order(folder):
@@ -561,7 +577,8 @@ def landing(d):
         f"**{len(d['files'])} source files · {len(rows)-private:,} public theorems and lemmas · {private} private helpers**","",
         "Find a precise statement, see which programme claims cite it, and identify its workflow or local checks. "
         "Every declaration link opens its first line. Read the premises in the source before using the result.","",
-        "[R141–R147 · Reading and comparing records](relay141.md) · [IDA · Return cues](../apps/ida-lab/ReturnEvidence/README.md) · [Which digit returns?](../apps/ida-lab/Coordination/README.md) · [Synthetic timing replay](../apps/ida-lab/TimingReplay/README.md) · "
+        f"[{RELAY_TITLE}](relay141.md) · [IDA · Paired outcomes, wearing a device and asking a question](idalab.md#three-tests-of-the-measurement)","",
+        "[IDA · Return cues](../apps/ida-lab/ReturnEvidence/README.md) · [Which digit returns?](../apps/ida-lab/Coordination/README.md) · [Synthetic timing replay](../apps/ida-lab/TimingReplay/README.md) · "
         f"[R128–R140 · From readings to signals](../docs/signal/README.md) · [{len(signal):,} new statements](signal.md) · "
         f"[R117–R127 · Measurement and memory](../{HOLDING}/README.md) · [{len(holding):,} new statements](holding.md) · "
         f"[R102–R{last} · Which laws can an observer distinguish?](../{OBSERVATION}/README.md) · [{len(observations):,} new statements](observation.md) · "
@@ -594,6 +611,10 @@ def landing(d):
         ("How do tests on axes and pair sums extend to arbitrary directions?", "Stability.allRays"),
         ("How does pointwise loss bound an average survival probability?", "Escape.aperture"),
         ("When do two charge sectors have the same minimum energy?", "Escape.shared"),
+        ("Which pulse orders rule out the proposed affine return laws?", "Common.strictLaunch"),
+        ("When do reciprocal tables force five of six states to fit a bilinear relation?", "Channels.fiveOfSix"),
+        ("Which threshold comparisons imply the parallelogram law?", "Pair.cone"),
+        ("When do directed pair comparisons force the slopes to agree?", "Triples.network"),
         ("Can one sum recover two digits when either one is supplied later?", "SideRecord.sumWorks"),
         ("In the three-meter game, what advantage does delaying the measurement guarantee?", "BO100.Delay.advantage"),
         ("In the proposed model, how do record swaps change the overlap?", "LinkEcho.product_law"),
@@ -602,6 +623,9 @@ def landing(d):
         ("How much could perfect information add over the better fixed action?", "Choice.oracle"),
         ("How much can matching the timing help at a fixed early-offer rate?", "Timing.ceiling"),
         ("How much weight does a missing binary outcome carry in the timing score?", "Timing.missing"),
+        ("Which joint outcomes can produce the same two binary rates?", "IDAChoice.binaryAttainable"),
+        ("How much room for improvement remains after the cost of wearing a device?", "Wear.headroom"),
+        ("If asking can change who returns, which joint rates remain possible?", "Asking.identified"),
         ("What does the two-rate model predict about the effect of an action?", "ReturnModel.elimination"),
         ("How far apart can two groups be after incomplete follow-up?", "IDAFollowUp.sharp_difference_bounds"),
         ("Can finite follow-up establish that an advantage lasts indefinitely?", "IDAFollowUp.finite_follow_up_cannot_decide")]:
@@ -631,7 +655,7 @@ def landing(d):
         if ident == "return":
             job = return_checks()
         if ident == "relay141":
-            job = relay_guides()
+            job = "[Guides and checks](relay141.md#guides-and-checks)"
         if ident == "idalab":
             job = "[Assumptions and replay](../apps/ida-lab/README.md)"
         if ident == "holding":
@@ -717,15 +741,23 @@ def page(d,lib):
                     "Module headings include the source folder to distinguish independent builds. "
                     "Each report records the axioms used when the study was compiled. Rebuilding this directory checks the reports against the source print lists without rerunning Lean.", ""])
     if lib["id"]=="relay141":
-        top.extend([relay_guides(), "",
+        top.extend([relay_guides(files), "", "## Lean sources", "",
                     f"**{len(files)} sources · {sum(f['theorems'] for f in files):,} theorems and lemmas**", ""])
     if lib["id"]=="idalab":
         top.extend(["[Lab and protocol](../apps/ida-lab/README.md) · [Earlier IDA models](ida/README.md) · [Try the lab](https://thantiklermcirony.github.io/bounded-observer/ida-lab.html)", "",
+                    "## Three tests of the measurement", "",
+                    "| Study | Question | Lean result | Replay |", "| --- | --- | --- | --- |",
+                    "| [Pairings](../apps/ida-lab/Pairings/README.md) | What can two separate outcome rates tell us about their overlap? | [Attainable bounds](#pairingschoice) | [Checks](../apps/ida-lab/Pairings/Checks.md) |",
+                    "| [Wear](../apps/ida-lab/Wear/README.md) | Can a change of decision offset the cost of wearing a device? | [Gain bounds](#wearwear) | [Checks](../apps/ida-lab/Wear/Checks.md) |",
+                    "| [Asking](../apps/ida-lab/Asking/README.md) | What if the question itself changes the chance of a return? | [Exact interval](#askingasking) | [Checks](../apps/ida-lab/Asking/Checks.md) |", "",
+                    "## Earlier lab studies", "",
                     "[Which digit will return?](../apps/ida-lab/Coordination/README.md) · [Replay disclosure timing with synthetic events](../apps/ida-lab/TimingReplay/README.md)", "",
                     "[Which digits need to survive?](../apps/ida-lab/ReturnCode/README.md) · [Try the puzzle](https://thantiklermcirony.github.io/bounded-observer/ida-code.html)", "",
                     "[Two limits on the value of a sensor](../apps/ida-lab/Choice/Ceiling.md) · [Compare two rules](../apps/ida-lab/Choice/README.md)", "",
                     "[Timing at a matched offer rate](../apps/ida-lab/Match/README.md) · [Synthetic checks](../apps/ida-lab/Match/check.py) · [Exact interval checks](../apps/ida-lab/Match/exact.py)", "",
                     "The seven Timing results cover the score, the comparison at a fixed offer rate, the sharp gain bound and the weight of unresolved outcomes. The Python checks separately test random assignments and interval calculations on finite examples.", "",
+                    "## Lean sources", "",
+                    f"**{len(files)} sources · {sum(f['theorems'] for f in files):,} theorems and lemmas**", "",
                     "These proofs have a separate mathlib environment. Rebuilding this index checks the saved dependency reports against the source print lists. The older models have their own replay.", ""])
     if lib["id"]=="holding":
         top.extend([f"[Reading order](../{HOLDING}/README.md) · [Reproduction](../{HOLDING}/CHECKS.md) · [Previous studies](observation.md)", "",

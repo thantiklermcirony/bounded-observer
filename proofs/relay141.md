@@ -1,12 +1,32 @@
-# R141–R147 · Reading and comparing records
+# R141–R155 · Readers, recoil and signal geometry
 
 [Proof directory](README.md) · [Claim crosswalk](claims.md) · [Source folder](../papers/relay-2026-12-25/)
 
-Selected implications for two readers, an internal comparison and the effects of recording a route. The later studies check steps in a return-time bound, conditions for a shared signal cone and estimates for transmission with decay. See each study for the boundary between Lean statements, written arguments, calculations and physical interpretation.
+R141–R147 cover reader timing, records of a route, return costs and transmission with decay. R148–R151 compare energy splits, recoil, pulse order and reflections. R152–R155 test finite records, pulse preparation, reaction thresholds and conditions for a common signal cone. Lean checks particular implications under stated assumptions. Each study distinguishes these from written arguments, numerical tests and proposed physical interpretations.
 
-[R141 guide](../papers/relay-2026-12-25/R141.md) · [R141 checks](../papers/relay-2026-12-25/Inside-R141/Checks.md) · [R142 guide](../papers/relay-2026-12-25/R142.md) · [R142 checks](../papers/relay-2026-12-25/Inside-R142/Checks.md) · [R143 guide](../papers/relay-2026-12-25/R143.md) · [R143 checks](../papers/relay-2026-12-25/Inside-R143/Checks.md) · [R144 guide](../papers/relay-2026-12-25/R144.md) · [R144 checks](../papers/relay-2026-12-25/Inside-R144/Checks.md) · [R145 guide](../papers/relay-2026-12-25/R145.md) · [R145 checks](../papers/relay-2026-12-25/Inside-R145/Checks.md) · [R146 guide](../papers/relay-2026-12-25/R146.md) · [R146 checks](../papers/relay-2026-12-25/Inside-R146/Checks.md) · [R147 guide](../papers/relay-2026-12-25/R147.md) · [R147 checks](../papers/relay-2026-12-25/Inside-R147/Checks.md)
+## Guides and checks
 
-**10 sources · 70 theorems and lemmas**
+| Guide | Study | Replay | Named results |
+| --- | --- | --- | ---: |
+| [R141](../papers/relay-2026-12-25/R141.md) | [Both marks are there. Is the answer?](../papers/relay-2026-12-25/Inside-R141/README.md) | [Checks](../papers/relay-2026-12-25/Inside-R141/Checks.md) | 8 |
+| [R142](../papers/relay-2026-12-25/R142.md) | [What changes when the reader is inside the experiment?](../papers/relay-2026-12-25/Inside-R142/README.md) | [Checks](../papers/relay-2026-12-25/Inside-R142/Checks.md) | 17 |
+| [R143](../papers/relay-2026-12-25/R143.md) | [The earliest possible return](../papers/relay-2026-12-25/Inside-R143/README.md) | [Checks](../papers/relay-2026-12-25/Inside-R143/Checks.md) | 10 |
+| [R144](../papers/relay-2026-12-25/R144.md) | [Which echo came back?](../papers/relay-2026-12-25/Inside-R144/README.md) | [Checks](../papers/relay-2026-12-25/Inside-R144/Checks.md) | 6 |
+| [R145](../papers/relay-2026-12-25/R145.md) | [Can a clock inside the experiment read both returns?](../papers/relay-2026-12-25/Inside-R145/README.md) | [Checks](../papers/relay-2026-12-25/Inside-R145/Checks.md) | 6 |
+| [R146](../papers/relay-2026-12-25/R146.md) | [When does stability force a common signal cone?](../papers/relay-2026-12-25/Inside-R146/README.md) | [Checks](../papers/relay-2026-12-25/Inside-R146/Checks.md) | 11 |
+| [R147](../papers/relay-2026-12-25/R147.md) | [Can a wave carry a message even if it always decays?](../papers/relay-2026-12-25/Inside-R147/README.md) | [Checks](../papers/relay-2026-12-25/Inside-R147/Checks.md) | 12 |
+| [R148](../papers/relay-2026-12-25/R148.md) | [Can two observers agree on every wave but disagree on one split?](../papers/relay-2026-12-25/Inside-R148/README.md) | [Checks](../papers/relay-2026-12-25/Inside-R148/Checks.md) | 13 |
+| [R149](../papers/relay-2026-12-25/R149.md) | [Which recoil can hide a disagreement between observers?](../papers/relay-2026-12-25/Inside-R149/README.md) | [Checks](../papers/relay-2026-12-25/Inside-R149/Checks.md) | 11 |
+| [R150](../papers/relay-2026-12-25/R150.md) | [Can two moving laboratories share a third signal speed?](../papers/relay-2026-12-25/Inside-R150/README.md) | [Checks](../papers/relay-2026-12-25/Inside-R150/Checks.md) | 28 |
+| [R151](../papers/relay-2026-12-25/R151.md) | [What can four reflections tell us about matter?](../papers/relay-2026-12-25/Inside-R151/README.md) | [Checks](../papers/relay-2026-12-25/Inside-R151/Checks.md) | 25 |
+| [R152](../papers/relay-2026-12-25/R152.md) | [When does a finite record force a relativistic energy law?](../papers/relay-2026-12-25/Inside-R152/README.md) | [Checks](../papers/relay-2026-12-25/Inside-R152/Checks.md) | 8 |
+| [R153](../papers/relay-2026-12-25/R153.md) | [Can a finite instrument prepare what it predicts?](../papers/relay-2026-12-25/Inside-R153/README.md) | [Checks](../papers/relay-2026-12-25/Inside-R153/Checks.md) | 7 |
+| [R154](../papers/relay-2026-12-25/R154.md) | [Can a threshold fix the geometry of waves and matter together?](../papers/relay-2026-12-25/Inside-R154/README.md) | [Checks](../papers/relay-2026-12-25/Inside-R154/Checks.md) | 26 |
+| [R155](../papers/relay-2026-12-25/R155.md) | [Can the ability to shed a pair select a common geometry?](../papers/relay-2026-12-25/Inside-R155/README.md) | [Checks](../papers/relay-2026-12-25/Inside-R155/Checks.md) | 22 |
+
+## Lean sources
+
+**19 sources · 210 theorems and lemmas**
 
 | Module | Purpose | Named results |
 | --- | --- | ---: |
@@ -20,6 +40,15 @@ Selected implications for two readers, an internal comparison and the effects of
 | [Inside-R145.Budget.ReturnBudget](#inside-r145budgetreturnbudget) | What would an early answer cost? | 6 |
 | [Inside-R146.Stability](#inside-r146stability) | When does stability force a common signal cone? | 11 |
 | [Inside-R147.Escape](#inside-r147escape) | Can a wave carry a message even if it always decays? | 12 |
+| [Inside-R148.Doppler](#inside-r148doppler) | Can two observers agree on every wave but disagree on one split? | 13 |
+| [Inside-R149.Recoil](#inside-r149recoil) | Which recoil can hide a disagreement between observers? | 11 |
+| [Inside-R150.Coincidence](#inside-r150coincidence) | Can two moving laboratories share a third signal speed? | 19 |
+| [Inside-R150.Common](#inside-r150common) | Can two moving laboratories share a third signal speed? | 9 |
+| [Inside-R151.Mirror](#inside-r151mirror) | What can four reflections tell us about matter? | 25 |
+| [Inside-R152.Channels](#inside-r152channels) | When does a finite record force a relativistic energy law? | 8 |
+| [Inside-R153.Pulse](#inside-r153pulse) | Can a finite instrument prepare what it predicts? | 7 |
+| [Inside-R154.Pair](#inside-r154pair) | Can a threshold fix the geometry of waves and matter together? | 26 |
+| [Inside-R155.Triples](#inside-r155triples) | Can the ability to shed a pair select a common geometry? | 22 |
 
 ## Inside-R141.Delay.RelayGap
 
@@ -160,3 +189,206 @@ Selected implications for two readers, an internal comparison and the effects of
 | [`Escape.shared`](../papers/relay-2026-12-25/Inside-R147/Escape.lean#L88) | — | — |
 | [`Escape.line`](../papers/relay-2026-12-25/Inside-R147/Escape.lean#L97) | — | — |
 | [`Escape.work`](../papers/relay-2026-12-25/Inside-R147/Escape.lean#L102) | — | — |
+
+## Inside-R148.Doppler
+
+[Open `papers/relay-2026-12-25/Inside-R148/Doppler.lean`](../papers/relay-2026-12-25/Inside-R148/Doppler.lean) · 111 lines · [Study](../papers/relay-2026-12-25/Inside-R148/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R148/Doppler-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`Doppler.shares`](../papers/relay-2026-12-25/Inside-R148/Doppler.lean#L11) | If left and right energies are L,R then the measured ratios obey a balance. | — |
+| [`Doppler.receipt`](../papers/relay-2026-12-25/Inside-R148/Doppler.lean#L21) | — | — |
+| [`Doppler.shift`](../papers/relay-2026-12-25/Inside-R148/Doppler.lean#L26) | — | — |
+| [`Doppler.gap`](../papers/relay-2026-12-25/Inside-R148/Doppler.lean#L32) | — | — |
+| [`Doppler.forbidden`](../papers/relay-2026-12-25/Inside-R148/Doppler.lean#L44) | — | — |
+| [`Doppler.best`](../papers/relay-2026-12-25/Inside-R148/Doppler.lean#L50) | — | — |
+| [`Doppler.optimum`](../papers/relay-2026-12-25/Inside-R148/Doppler.lean#L55) | — | — |
+| [`Doppler.unique`](../papers/relay-2026-12-25/Inside-R148/Doppler.lean#L63) | — | — |
+| [`Doppler.robust`](../papers/relay-2026-12-25/Inside-R148/Doppler.lean#L73) | — | — |
+| [`Doppler.instanceTest`](../papers/relay-2026-12-25/Inside-R148/Doppler.lean#L80) | — | — |
+| [`Doppler.separation`](../papers/relay-2026-12-25/Inside-R148/Doppler.lean#L84) | The split itself prices the required third ray, with arbitrary relabelling. | — |
+| [`Doppler.ratioTest`](../papers/relay-2026-12-25/Inside-R148/Doppler.lean#L89) | — | — |
+| [`Doppler.balancedRatio`](../papers/relay-2026-12-25/Inside-R148/Doppler.lean#L95) | — | — |
+
+## Inside-R149.Recoil
+
+[Open `papers/relay-2026-12-25/Inside-R149/Recoil.lean`](../papers/relay-2026-12-25/Inside-R149/Recoil.lean) · 142 lines · [Study](../papers/relay-2026-12-25/Inside-R149/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R149/Recoil-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`Recoil.add`](../papers/relay-2026-12-25/Inside-R149/Recoil.lean#L19) | — | — |
+| [`Recoil.calibrate`](../papers/relay-2026-12-25/Inside-R149/Recoil.lean#L25) | — | — |
+| [`Recoil.middle`](../papers/relay-2026-12-25/Inside-R149/Recoil.lean#L33) | — | — |
+| [`Recoil.cost`](../papers/relay-2026-12-25/Inside-R149/Recoil.lean#L37) | — | — |
+| [`Recoil.equalGain`](../papers/relay-2026-12-25/Inside-R149/Recoil.lean#L42) | — | — |
+| [`Recoil.gapTest`](../papers/relay-2026-12-25/Inside-R149/Recoil.lean#L47) | — | — |
+| [`Recoil.separated`](../papers/relay-2026-12-25/Inside-R149/Recoil.lean#L56) | — | — |
+| [`Recoil.count`](../papers/relay-2026-12-25/Inside-R149/Recoil.lean#L65) | For any fixed initial sector at most one word per final sector can be allowed. | — |
+| [`Recoil.packed`](../papers/relay-2026-12-25/Inside-R149/Recoil.lean#L82) | A bound on the sum of success probabilities, allowing unavailable starting sectors. | — |
+| [`Recoil.scaleExample`](../papers/relay-2026-12-25/Inside-R149/Recoil.lean#L98) | — | — |
+| [`Recoil.strictCount`](../papers/relay-2026-12-25/Inside-R149/Recoil.lean#L101) | There is no diagonal transition for a strictly positive request. | — |
+
+## Inside-R150.Coincidence
+
+[Open `papers/relay-2026-12-25/Inside-R150/Coincidence.lean`](../papers/relay-2026-12-25/Inside-R150/Coincidence.lean) · 176 lines · [Study](../papers/relay-2026-12-25/Inside-R150/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R150/Coincidence-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`Coincidence.elapsed`](../papers/relay-2026-12-25/Inside-R150/Coincidence.lean#L14) | Two affine response readings with an unknown common offset. | — |
+| [`Coincidence.recover`](../papers/relay-2026-12-25/Inside-R150/Coincidence.lean#L18) | From the two interval records to both rest-line slopes. | — |
+| [`Coincidence.unresolved`](../papers/relay-2026-12-25/Inside-R150/Coincidence.lean#L25) | — | — |
+| [`Coincidence.noThird`](../papers/relay-2026-12-25/Inside-R150/Coincidence.lean#L31) | — | — |
+| [`Coincidence.ratioInjective`](../papers/relay-2026-12-25/Inside-R150/Coincidence.lean#L36) | — | — |
+| [`Coincidence.margin`](../papers/relay-2026-12-25/Inside-R150/Coincidence.lean#L46) | A finite error bound needs only the two measured return gaps. | — |
+| [`Coincidence.sample`](../papers/relay-2026-12-25/Inside-R150/Coincidence.lean#L53) | — | — |
+| [`Coincidence.cells`](../papers/relay-2026-12-25/Inside-R150/Coincidence.lean#L57) | Four cells with weights 2,1,1,2. The interior slope in raw coordinates is 1/3. | — |
+| [`Coincidence.weighted`](../papers/relay-2026-12-25/Inside-R150/Coincidence.lean#L73) | Coupling weights transfer a local inequality to a comparison of total readings. | — |
+| [`Coincidence.midpoint`](../papers/relay-2026-12-25/Inside-R150/Coincidence.lean#L83) | — | — |
+| [`Coincidence.recursiveBound`](../papers/relay-2026-12-25/Inside-R150/Coincidence.lean#L89) | — | — |
+| [`Coincidence.targetForm`](../papers/relay-2026-12-25/Inside-R150/Coincidence.lean#L97) | The general index r is the ratio of the two stationary echo durations. | — |
+| [`Coincidence.relaySide`](../papers/relay-2026-12-25/Inside-R150/Coincidence.lean#L102) | A stationary relay's 3/2 echo ratio forces this inequality in the relay's description, for every positive leading stretch. | — |
+| [`Coincidence.senderSide`](../papers/relay-2026-12-25/Inside-R150/Coincidence.lean#L112) | — | — |
+| [`Coincidence.nested`](../papers/relay-2026-12-25/Inside-R150/Coincidence.lean#L123) | — | — |
+| [`Coincidence.orderTest`](../papers/relay-2026-12-25/Inside-R150/Coincidence.lean#L131) | — | — |
+| [`Coincidence.exchange`](../papers/relay-2026-12-25/Inside-R150/Coincidence.lean#L139) | Compare two routes with exchanged near/far delays. | — |
+| [`Coincidence.duration`](../papers/relay-2026-12-25/Inside-R150/Coincidence.lean#L142) | — | — |
+| [`Coincidence.travel`](../papers/relay-2026-12-25/Inside-R150/Coincidence.lean#L146) | — | — |
+
+## Inside-R150.Common
+
+[Open `papers/relay-2026-12-25/Inside-R150/Common.lean`](../papers/relay-2026-12-25/Inside-R150/Common.lean) · 111 lines · [Study](../papers/relay-2026-12-25/Inside-R150/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R150/Common-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`Common.affineGap`](../papers/relay-2026-12-25/Inside-R150/Common.lean#L14) | The fast and intermediate replies start at the same two local events. | — |
+| [`Common.fourth`](../papers/relay-2026-12-25/Inside-R150/Common.lean#L23) | — | — |
+| [`Common.fifth`](../papers/relay-2026-12-25/Inside-R150/Common.lean#L27) | — | — |
+| [`Common.bracket`](../papers/relay-2026-12-25/Inside-R150/Common.lean#L33) | Either orientation of relative motion is covered, including the tied case. | — |
+| [`Common.incompatible`](../papers/relay-2026-12-25/Inside-R150/Common.lean#L49) | A finite witness only needs gap laws at the three compared return pairs. | — |
+| [`Common.commonLaunch`](../papers/relay-2026-12-25/Inside-R150/Common.lean#L61) | No auxiliary equal-duration operation and no sign test for recession. | — |
+| [`Common.strictLaunch`](../papers/relay-2026-12-25/Inside-R150/Common.lean#L73) | The intermediate launch interval can itself lie inside the fast one. No measured equalities between launch events and no sign of motion. | — |
+| [`Common.handicap`](../papers/relay-2026-12-25/Inside-R150/Common.lean#L89) | A later start and earlier finish forces a shorter duration. | — |
+| [`Common.races`](../papers/relay-2026-12-25/Inside-R150/Common.lean#L93) | Convert both strict duration comparisons into the local bracket. | — |
+
+## Inside-R151.Mirror
+
+[Open `papers/relay-2026-12-25/Inside-R151/Mirror.lean`](../papers/relay-2026-12-25/Inside-R151/Mirror.lean) · 288 lines · [Study](../papers/relay-2026-12-25/Inside-R151/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R151/Mirror-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`Mirror.kick`](../papers/relay-2026-12-25/Inside-R151/Mirror.lean#L10) | — | — |
+| [`Mirror.attainable`](../papers/relay-2026-12-25/Inside-R151/Mirror.lean#L13) | — | — |
+| [`Mirror.factor`](../papers/relay-2026-12-25/Inside-R151/Mirror.lean#L24) | — | — |
+| [`Mirror.test`](../papers/relay-2026-12-25/Inside-R151/Mirror.lean#L29) | — | — |
+| [`Mirror.interpolate`](../papers/relay-2026-12-25/Inside-R151/Mirror.lean#L37) | — | — |
+| [`Mirror.twoFail`](../papers/relay-2026-12-25/Inside-R151/Mirror.lean#L44) | — | — |
+| [`Mirror.onePair`](../papers/relay-2026-12-25/Inside-R151/Mirror.lean#L58) | — | — |
+| [`Mirror.floor`](../papers/relay-2026-12-25/Inside-R151/Mirror.lean#L69) | — | — |
+| [`Mirror.rectangle`](../papers/relay-2026-12-25/Inside-R151/Mirror.lean#L75) | — | — |
+| [`Mirror.chord`](../papers/relay-2026-12-25/Inside-R151/Mirror.lean#L84) | — | — |
+| [`Mirror.shell`](../papers/relay-2026-12-25/Inside-R151/Mirror.lean#L89) | — | — |
+| [`Mirror.anchorError`](../papers/relay-2026-12-25/Inside-R151/Mirror.lean#L98) | — | — |
+| [`Mirror.fit`](../papers/relay-2026-12-25/Inside-R151/Mirror.lean#L114) | The two parameters solve the two linear intercept equations. | — |
+| [`Mirror.identity`](../papers/relay-2026-12-25/Inside-R151/Mirror.lean#L125) | — | — |
+| [`Mirror.recover`](../papers/relay-2026-12-25/Inside-R151/Mirror.lean#L133) | Three anchors and one test for each other state. No smoothness. | — |
+| [`Mirror.positiveBranch`](../papers/relay-2026-12-25/Inside-R151/Mirror.lean#L143) | — | — |
+| [`Mirror.expandShell`](../papers/relay-2026-12-25/Inside-R151/Mirror.lean#L161) | Energy graph in conventional coordinates, keeping both translations. | — |
+| [`Mirror.energyLaw`](../papers/relay-2026-12-25/Inside-R151/Mirror.lean#L165) | — | — |
+| [`Mirror.phase`](../papers/relay-2026-12-25/Inside-R151/Mirror.lean#L179) | The first derivative of the shell fixes both phase factors. | — |
+| [`Mirror.nullSteps`](../papers/relay-2026-12-25/Inside-R151/Mirror.lean#L193) | — | — |
+| [`Mirror.observed`](../papers/relay-2026-12-25/Inside-R151/Mirror.lean#L205) | — | — |
+| [`Mirror.fromImpacts`](../papers/relay-2026-12-25/Inside-R151/Mirror.lean#L215) | An arbitrary set of states with three fixed anchors. Every additional state is reached from either of the first two anchors. | — |
+| [`Mirror.singleStart`](../papers/relay-2026-12-25/Inside-R151/Mirror.lean#L240) | Single starting state. The affine response is a separate test. | — |
+| [`Mirror.responseLine`](../papers/relay-2026-12-25/Inside-R151/Mirror.lean#L246) | — | — |
+| [`Mirror.interior`](../papers/relay-2026-12-25/Inside-R151/Mirror.lean#L255) | Coefficients of the adjacent secants force the middle one to lie between. | — |
+
+## Inside-R152.Channels
+
+[Open `papers/relay-2026-12-25/Inside-R152/Channels.lean`](../papers/relay-2026-12-25/Inside-R152/Channels.lean) · 134 lines · [Study](../papers/relay-2026-12-25/Inside-R152/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R152/Channels-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`Channels.inverted`](../papers/relay-2026-12-25/Inside-R152/Channels.lean#L14) | — | — |
+| [`Channels.eliminate`](../papers/relay-2026-12-25/Inside-R152/Channels.lean#L20) | — | — |
+| [`Channels.duplicate`](../papers/relay-2026-12-25/Inside-R152/Channels.lean#L26) | — | — |
+| [`Channels.rowOrColumn`](../papers/relay-2026-12-25/Inside-R152/Channels.lean#L59) | — | — |
+| [`Channels.twoStarts`](../papers/relay-2026-12-25/Inside-R152/Channels.lean#L82) | — | — |
+| [`Channels.reversed`](../papers/relay-2026-12-25/Inside-R152/Channels.lean#L98) | — | — |
+| [`Channels.fiveOfSix`](../papers/relay-2026-12-25/Inside-R152/Channels.lean#L103) | — | — |
+| [`Channels.surplus`](../papers/relay-2026-12-25/Inside-R152/Channels.lean#L116) | — | — |
+
+## Inside-R153.Pulse
+
+[Open `papers/relay-2026-12-25/Inside-R153/Pulse.lean`](../papers/relay-2026-12-25/Inside-R153/Pulse.lean) · 79 lines · [Study](../papers/relay-2026-12-25/Inside-R153/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R153/Pulse-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`Pulse.fourChords`](../papers/relay-2026-12-25/Inside-R153/Pulse.lean#L14) | — | — |
+| [`Pulse.equalInputs`](../papers/relay-2026-12-25/Inside-R153/Pulse.lean#L31) | — | — |
+| [`Pulse.unequalInputs`](../papers/relay-2026-12-25/Inside-R153/Pulse.lean#L43) | — | — |
+| [`Pulse.response`](../papers/relay-2026-12-25/Inside-R153/Pulse.lean#L48) | — | — |
+| [`Pulse.strictGain`](../papers/relay-2026-12-25/Inside-R153/Pulse.lean#L54) | — | — |
+| [`Pulse.finiteFailure`](../papers/relay-2026-12-25/Inside-R153/Pulse.lean#L60) | — | — |
+| [`Pulse.binError`](../papers/relay-2026-12-25/Inside-R153/Pulse.lean#L66) | — | — |
+
+## Inside-R154.Pair
+
+[Open `papers/relay-2026-12-25/Inside-R154/Pair.lean`](../papers/relay-2026-12-25/Inside-R154/Pair.lean) · 402 lines · [Study](../papers/relay-2026-12-25/Inside-R154/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R154/Pair-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`Pair.grid`](../papers/relay-2026-12-25/Inside-R154/Pair.lean#L17) | — | — |
+| [`Pair.flat`](../papers/relay-2026-12-25/Inside-R154/Pair.lean#L30) | — | — |
+| [`Pair.rays`](../papers/relay-2026-12-25/Inside-R154/Pair.lean#L47) | — | — |
+| [`Pair.exchange`](../papers/relay-2026-12-25/Inside-R154/Pair.lean#L52) | — | — |
+| [`Pair.ledger`](../papers/relay-2026-12-25/Inside-R154/Pair.lean#L58) | — | — |
+| [`Pair.shellCost`](../papers/relay-2026-12-25/Inside-R154/Pair.lean#L67) | — | — |
+| [`Pair.wholeRay`](../papers/relay-2026-12-25/Inside-R154/Pair.lean#L80) | — | — |
+| [`Pair.shuffle`](../papers/relay-2026-12-25/Inside-R154/Pair.lean#L96) | — | — |
+| [`Pair.costsZero`](../papers/relay-2026-12-25/Inside-R154/Pair.lean#L105) | — | — |
+| [`Pair.anchor`](../papers/relay-2026-12-25/Inside-R154/Pair.lean#L118) | — | — |
+| [`Pair.lowerStep`](../papers/relay-2026-12-25/Inside-R154/Pair.lean#L127) | — | — |
+| [`Pair.partCost`](../papers/relay-2026-12-25/Inside-R154/Pair.lean#L137) | — | — |
+| [`Pair.increments`](../papers/relay-2026-12-25/Inside-R154/Pair.lean#L148) | — | — |
+| [`Pair.twoBodies`](../papers/relay-2026-12-25/Inside-R154/Pair.lean#L159) | The two operational assumptions on one ray. | — |
+| [`Pair.workError`](../papers/relay-2026-12-25/Inside-R154/Pair.lean#L191) | — | — |
+| [`Pair.splitError`](../papers/relay-2026-12-25/Inside-R154/Pair.lean#L203) | — | — |
+| [`Pair.scaledThreshold`](../papers/relay-2026-12-25/Inside-R154/Pair.lean#L209) | Balanced exchange transfers the same fraction of opposite ray amounts. | — |
+| [`Pair.balancedCost`](../papers/relay-2026-12-25/Inside-R154/Pair.lean#L227) | — | — |
+| [`Pair.doubling`](../papers/relay-2026-12-25/Inside-R154/Pair.lean#L243) | — | — |
+| [`Pair.parallelogram`](../papers/relay-2026-12-25/Inside-R154/Pair.lean#L280) | — | — |
+| [`Pair.cone`](../papers/relay-2026-12-25/Inside-R154/Pair.lean#L297) | — | — |
+| [`Pair.polarAdd`](../papers/relay-2026-12-25/Inside-R154/Pair.lean#L319) | — | — |
+| [`Pair.gram`](../papers/relay-2026-12-25/Inside-R154/Pair.lean#L351) | — | — |
+| [`Pair.omitted`](../papers/relay-2026-12-25/Inside-R154/Pair.lean#L356) | — | — |
+| [`Pair.fifteenth`](../papers/relay-2026-12-25/Inside-R154/Pair.lean#L362) | — | — |
+| [`Pair.sixExample`](../papers/relay-2026-12-25/Inside-R154/Pair.lean#L370) | — | — |
+
+## Inside-R155.Triples
+
+[Open `papers/relay-2026-12-25/Inside-R155/Triples.lean`](../papers/relay-2026-12-25/Inside-R155/Triples.lean) · 256 lines · [Study](../papers/relay-2026-12-25/Inside-R155/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R155/Triples-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`Triples.crossing`](../papers/relay-2026-12-25/Inside-R155/Triples.lean#L17) | — | — |
+| [`Triples.firstBound`](../papers/relay-2026-12-25/Inside-R155/Triples.lean#L31) | — | — |
+| [`Triples.slope`](../papers/relay-2026-12-25/Inside-R155/Triples.lean#L36) | — | — |
+| [`Triples.along`](../papers/relay-2026-12-25/Inside-R155/Triples.lean#L45) | — | — |
+| [`Triples.network`](../papers/relay-2026-12-25/Inside-R155/Triples.lean#L52) | — | — |
+| [`Triples.ranks`](../papers/relay-2026-12-25/Inside-R155/Triples.lean#L68) | — | — |
+| [`Triples.spreadBound`](../papers/relay-2026-12-25/Inside-R155/Triples.lean#L72) | — | — |
+| [`Triples.vanishing`](../papers/relay-2026-12-25/Inside-R155/Triples.lean#L77) | — | — |
+| [`Triples.scalarSquare`](../papers/relay-2026-12-25/Inside-R155/Triples.lean#L85) | A basis with two opposite eigenvalues forces a scalar square. | — |
+| [`Triples.clifford`](../papers/relay-2026-12-25/Inside-R155/Triples.lean#L96) | Polarization of the scalar-square law. | — |
+| [`Triples.allRays`](../papers/relay-2026-12-25/Inside-R155/Triples.lean#L105) | Basis and pair sums suffice for all real linear combinations. Apply with S the subspace of scalar matrices. | — |
+| [`Triples.compressed`](../papers/relay-2026-12-25/Inside-R155/Triples.lean#L138) | Equal scalar compressions of the centered block imply a scalar anticommutator. | — |
+| [`Triples.offset`](../papers/relay-2026-12-25/Inside-R155/Triples.lean#L152) | — | — |
+| [`Triples.mass`](../papers/relay-2026-12-25/Inside-R155/Triples.lean#L157) | — | — |
+| [`Triples.evenPart`](../papers/relay-2026-12-25/Inside-R155/Triples.lean#L168) | The even part of the quartic of the traceless square. | — |
+| [`Triples.fiveReadings`](../papers/relay-2026-12-25/Inside-R155/Triples.lean#L176) | — | — |
+| [`Triples.twoDiagonals`](../papers/relay-2026-12-25/Inside-R155/Triples.lean#L188) | — | — |
+| [`Triples.certify`](../papers/relay-2026-12-25/Inside-R155/Triples.lean#L195) | A finite certificate for the entire vector-valued quadratic. Each diagonal pair is written as e\_i+e\_j, e\_i-e\_j. | — |
+| [`Triples.fourthError`](../papers/relay-2026-12-25/Inside-R155/Triples.lean#L218) | The measured even differences control each fourth coefficient. | — |
+| [`Triples.converse`](../papers/relay-2026-12-25/Inside-R155/Triples.lean#L221) | — | — |
+| [`Triples.exchange`](../papers/relay-2026-12-25/Inside-R155/Triples.lean#L225) | Squared mismatch at a rebalanced threshold after subtracting the drift. | — |
+| [`Triples.noSurplus`](../papers/relay-2026-12-25/Inside-R155/Triples.lean#L231) | — | — |

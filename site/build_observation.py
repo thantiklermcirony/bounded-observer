@@ -29,7 +29,26 @@ def signal_panel(profile):
     read=base+signal.READ
     site=d.BASE
     figure=(d.RAW if profile else '')+'site/media/r140-record.svg'
-    text=f"""## What does a successful signal prove?
+    text=f"""## Can a finite set of readings reveal a common geometry?
+
+**[Try the nineteenth reading]({site}records/Inside-R155/index.html)**. Two theories agree at 18 momentum settings, down to every energy level. Reverse one direction at setting 19. One predicts squared energies 12 and 15. The other predicts 9 and 18. These are constructed examples. Why can any finite check decide a law over infinitely many momenta?
+
+**R155 gives three equivalent tests inside one model.** Start with finite Hermitian matrices that depend linearly on momentum plus a constant, with a fixed division of the bands. In a connected network, the absence of a persistent energy surplus for a specified particle emitting a pair at high momentum forces a common quadratic geometry and relativistic energy laws. In three dimensions, complete signed spectra at 19 settings per system can certify the same result in exact arithmetic. The law does not determine the masses or guarantee access to those bands in nature.
+
+[**Read the proof**]({base}papers/relay-2026-12-25/Inside-R155/README.md) · [19 settings and error bounds]({base}papers/relay-2026-12-25/Inside-R155/Finite.md) · [What Lean checks]({base}papers/relay-2026-12-25/Inside-R155/Checks.md) · [Astronomical constraints]({base}papers/relay-2026-12-25/Inside-R155/Sky.md)
+
+| Route to R155 | What the comparison can miss |
+|---|---|
+| [R148–R150 · Moving observers]({site}records/Inside-R148/index.html) | Agreement on waves can hide a disagreement about how a signal splits. [Recoil]({base}papers/relay-2026-12-25/R149.md) and [a third speed]({base}papers/relay-2026-12-25/R150.md) test that freedom. |
+| [R151 · Four reflections]({site}records/Inside-R151/index.html) and [R152 · Finite records]({base}papers/relay-2026-12-25/R152.md) | Which information is available to a detector matters. Extra access can defeat a bound based on the final record. |
+| [R153 · Preparing the pulse]({base}papers/relay-2026-12-25/R153.md) and [R154 · Two beams]({site}records/Inside-R154/index.html) | The energy to create two particles can conceal the individual motion laws. R155 supplies those laws with additional assumptions. |
+
+**[IDA · Can asking change who returns?]({site}ida-asking.html)** A break can end with the same number returning to a task and different people doing so. Try the [bounds and study replay]({base}apps/ida-lab/Asking/README.md), [compare possible pairings]({site}ida-pairings.html) or [test whether a sensor could help enough]({site}ida-wear.html). The calculators use invented examples. Whether IDA helps people settle remains open.
+
+<details>
+<summary>R141–R147 · How a signal reaches a clock</summary>
+
+### What does a successful signal prove?
 
 **[R147 · Try sending a fading wave]({site}records/Inside-R147/index.html)**. Every fixed wavelength in this model eventually loses the original signal. Yet a message can reach a distant receiver almost perfectly, at twice the speed of the stable waves. How? Retune the packet for each journey and give both ends more space. The [calculation]({base}papers/relay-2026-12-25/Inside-R147/Aperture.md) gives the cost. For the example coupling, both widths must grow faster than the cube root of the journey time to make the error vanish.
 
@@ -74,6 +93,8 @@ At 1,024 links the model gives more than 99.74% correct for either setting at th
 [Why they differ]({base}papers/relay-2026-12-25/Inside-R141/Delay/README.md) · [Exact count]({base}papers/relay-2026-12-25/Inside-R141/Limits/README.md) · [R141 Lean source]({base}papers/relay-2026-12-25/Inside-R141/Delay/RelayGap.lean) · [Laboratory comparison]({base}papers/relay-2026-12-25/Inside-R141/Evidence/README.md) · [R141 guide and download]({base}papers/relay-2026-12-25/R141.md)
 
 **[IDA · A separate study of 25 people]({site}ida-lab.html#next-cue)**. In an interrupted computer task with induced fatigue, 22 rated workload lower with a next-action cue than without one. Six of those 22 also rated their awareness lower. [Reproduce the paired counts]({base}apps/ida-lab/ReturnEvidence/README.md) and see how much a sensor could still improve on those scores. The study did not test IDA or relief during a break. [What would count as helping a busy mind?]({base}apps/ida-lab/WhatChanges.md)
+
+</details>
 
 ### Where the physics question began
 
@@ -225,16 +246,9 @@ def update(target, profile, total, count25, index, check):
         raise ValueError(f'Check proof totals in {target}')
     if not profile and signal.READ+'README.md' not in before:
         before = before.replace(' · [Search the proofs]',f' · [{signal.SPAN}]({signal.READ}README.md) · [Search the proofs]')
-    if not profile and 'papers/relay-2026-12-25/R141.md' not in before:
-        before = before.replace(' · [Search the proofs]',' · [R141](papers/relay-2026-12-25/R141.md) · [Search the proofs]')
-    if not profile and 'papers/relay-2026-12-25/R142.md' not in before:
-        before = before.replace(' · [Search the proofs]', ' · [R142](papers/relay-2026-12-25/R142.md) · [Search the proofs]')
-    if not profile and 'papers/relay-2026-12-25/R143.md' not in before:
-        before = before.replace(' · [Search the proofs]', ' · [R143](papers/relay-2026-12-25/R143.md) · [Search the proofs]')
-    if not profile and 'papers/relay-2026-12-25/R144.md' not in before:
-        before = before.replace(' · [Search the proofs]', ' · [R144](papers/relay-2026-12-25/R144.md) · [Search the proofs]')
-    if not profile and 'papers/relay-2026-12-25/R147.md' not in before:
-        before = before.replace(' · [Search the proofs]', ' · [R145](papers/relay-2026-12-25/R145.md) · [R146](papers/relay-2026-12-25/R146.md) · [R147](papers/relay-2026-12-25/R147.md) · [Search the proofs]')
+    if not profile and '[R141–R155]' not in before:
+        before = re.sub(r' · \[R141\]\(papers/relay-2026-12-25/R141.md\).*? · \[Search the proofs\]', ' · [Search the proofs]', before)
+        before = before.replace(' · [Search the proofs]', ' · [R141–R155](papers/relay-2026-12-25/README.md) · [Search the proofs]')
     old, lab = headline(profile,count25).split('**[IDA · Recoverability Lab]',1)
     latest = signal_panel(profile)+'\n\n### How would a person use a record?\n\n**[IDA · Recoverability Lab]'+lab+'\n\n<details>\n<summary>R117–R127 · The cost of keeping the first answer</summary>\n\n'+old.strip()+'\n\n</details>'
     if profile:
@@ -320,11 +334,37 @@ def readings(check,obs=obs):
     print(len(expected),'GitHub formula views matched to the observation release.')
 
 
+def ida_tools(check):
+    for name in ('Wear', 'Pairings', 'Asking'):
+        source = f'apps/ida-lab/{name}/'
+        target = d.ROOT / 'site' / f'ida-{name.lower()}.html'
+        page = (d.ROOT / source / 'index.html').read_text('utf8')
+        def href(m):
+            local = m.group(1)
+            if not (d.ROOT / source / local).is_file():
+                raise ValueError(local)
+            return f'href="{d.PAGE_OF}{source}{local}"'
+        page = re.sub(r'href="([^#:"]+)"', href, page)
+        descriptions = {
+            'Wear': 'Can the decisions a sensor might change justify wearing it? Explore the maximum possible benefit in a proposed IDA experiment.',
+            'Pairings': 'How many people could both pause and return? Compare different ways of pairing outcomes in the IDA research lab.',
+        }
+        if name in descriptions:
+            page = page.replace('<title>', f'<meta name="description" content="{descriptions[name]}"><title>', 1)
+        page = d.put(page,target.name)
+        if check:
+            if target.read_text('utf8') != page:
+                raise ValueError(f'Stale IDA calculator {target}')
+        elif not target.exists() or target.read_text('utf8') != page:
+            target.write_text(page, encoding='utf8', newline='\n')
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check',action='store_true')
     parser.add_argument('--profile',type=Path)
     args=parser.parse_args()
+    ida_tools(args.check)
     obs.check()
     saved.check()
     signal.check()

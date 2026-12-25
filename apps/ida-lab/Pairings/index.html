@@ -1,0 +1,114 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>A way back · IDA</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ed;color:#162e34;font:17px/1.58 system-ui,sans-serif}header,main,footer{width:min(1100px,90%);margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding:1.5rem 0;border-bottom:1px solid #aab7b5}a{color:#116359;text-underline-offset:.2em}
+header b,.eyebrow{font:700 .76rem/1.5 system-ui;letter-spacing:.15em;text-transform:uppercase}nav a{margin-right:1em}nav{font-size:.92rem}
+h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.03;letter-spacing:-.045em;margin:.35em 0}
+h1{font-size:clamp(2.9rem,6.25vw,5.6rem)}h2{font-size:clamp(2.1rem,4vw,3.25rem)}.eyebrow{color:#a04b31}section{padding:clamp(2rem,5vw,4.8rem) 0;border-bottom:1px solid #aab7b5}
+.pair{display:grid;grid-template-columns:1fr 1.18fr;gap:clamp(1.5rem,5vw,5rem);align-items:center}.pair>*{min-width:0}p{max-width:65ch}small,.explain{font-size:.9rem}
+.lab{background:#1e3047;color:#f3f2e9;padding:clamp(1rem,3.1vw,2rem);border-radius:18px;box-shadow:0 15px 30px #0a272414}
+label{font-weight:650;font-size:.93rem;display:block;margin-top:.7rem}select,input{display:block;width:100%;margin:.4rem 0 1rem;accent-color:#72dcc5}
+select{border:1px solid #8ba3a7;background:#1b4048;color:#fff;padding:.6rem;font:inherit;border-radius:6px}
+button{font:inherit;font-size:.9rem;padding:.57em .83em;border:1px solid #9bb9bb;border-radius:.4em;background:#14363e;color:white;cursor:pointer}button:hover,button[aria-pressed=true]{background:#b3eadd;color:#133a40}button:focus-visible,input:focus-visible{outline:3px solid #ffb687;outline-offset:3px}
+.rail{display:flex;gap:.42em;flex-wrap:wrap;margin:.8em 0}input{cursor:pointer}h1{font-size:clamp(2.7rem,5.6vw,4.9rem)}
+.lab .eyebrow,.lab output{color:#a7ebd8}output{font:550 1.1rem ui-monospace,monospace;float:right}small{display:block;padding-top:.9rem}footer{padding:2rem 0 3rem}
+.bars{display:flex;height:14px;border-radius:2px;overflow:hidden;margin:.48rem 0}.bars span{width:0}.bars span:nth-child(1){background:#88e2c9}.bars span:nth-child(2){background:#ffad7a}.bars span:nth-child(3){background:#738991}
+.item{margin-top:1.2em}.numbers{display:flex;gap:.6rem;flex-wrap:wrap;color:#ecf7f6;font:500 .91rem ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.numbers span:first-child{color:#a7ebd8}.numbers span:nth-child(2){color:#ffb78d}
+.lab small{color:#d4e5e6}.paper{border:1px solid #9db0ac;background:#fcfbf6;padding:clamp(.9rem,2.6vw,2rem);border-radius:16px}
+.paper input{accent-color:#116359}.paper output{color:#116359}
+table{border-collapse:collapse;width:100%;font-size:.95rem;text-align:right;font-variant-numeric:tabular-nums}td,th{padding:.87em 0;border-bottom:1px solid #ccd3ce}td:first-child,th:first-child{text-align:left}
+td:last-child{color:#126157;font-weight:700}.lead{font-size:1.14rem}.tag{font-weight:600;color:#a04b31}
+@media(max-width:840px){.pair{grid-template-columns:1fr}header{gap:.46rem}.lead{font-size:1.05rem}}
+@media(max-width:470px){.lab{padding:.91rem}.numbers{font-size:.79rem;gap:.6rem}button{font-size:.8rem;padding:.57em .59em}table{font-size:.83rem}nav{font-size:.84rem}}
+
+.lab .eyebrow,.lab output{color:#a7eada}
+.num{font:400 clamp(3rem,6vw,5.3rem)/1.2 Georgia,serif;letter-spacing:-.04em;color:#a7eada;display:block;margin-top:.18em}
+.lab p{margin:0 0 .82em}.dotgrid{display:grid;grid-template-columns:repeat(28,1fr);gap:3px;margin:1.2rem 0}.dotgrid i{display:block;aspect-ratio:1;border-radius:50%;background:#495b72}
+.dotgrid .yes{background:#a7eada}.rail button{flex:1;font-size:.85rem}.paper .rail button{background:#e9efea;color:#15353b}.paper .rail button[aria-pressed=true]{background:#116359;color:white}
+h1{font-size:clamp(2.6rem,5.1vw,4.8rem)}.numline{display:flex;justify-content:space-between;align-items:baseline;gap:.75rem;flex-wrap:wrap}
+#hits{font:500 .9rem ui-monospace,monospace}.range{font-variant-numeric:tabular-nums;font-size:.93rem}
+#diff{font:normal 2.2em Georgia,serif;display:block;letter-spacing:-.045em}
+.meter{background:#dde4df;height:12px;margin:.33em 0 1em}.meter div{height:100%;background:#116359}
+.meter .alt{background:#be6746}#compare{border-top:1px solid #c0cbc4;margin:.5rem 0;padding-top:1em}
+details{margin:1em 0}summary{cursor:pointer;font-weight:bold}.paper output{float:none}
+@media(max-width:400px){.dotgrid{gap:2px}.num{font-size:2.7rem}}
+</style></head><body>
+<header><b>IDA · I Develop Awareness</b><nav><a href="README.md">Study</a><a href="Analysis.md">Data</a><a href="pairs.csv">Pairings</a><a href="Checks.md">Checks</a></nav></header>
+<main>
+<section class="pair"><div><div class="eyebrow">01 / What the study cannot tell us</div>
+<h1>Who could let go and still remember?</h1>
+<p class="lead">Two groups got the same reminder. One had been told it was certain. The other had been told it was a coin toss.</p>
+<p>Imagine we could see the same person under both instructions. Would they mention the task less often with certainty, get at least three of four answers right and do at least as well as before?</p>
+<p><strong>Switch between two possible answers.</strong> Both reproduce every entry in the two published group tables of mentions and correct returns. Different people took part in each group, so we never saw their answers under both instructions.</p>
+<small>These are hypothetical pairings. No one was assessed for relief or used IDA. <a href="README.md">Why 728 dots?</a></small></div>
+<div class="lab"><div class="eyebrow">Same observations · different pairings</div>
+<div class="rail"><button id="lower" aria-pressed="true">Lowest possible</button><button id="upper" aria-pressed="false">Highest possible</button></div>
+<div class="numline" aria-live="polite"><strong id="rate" class="num"></strong><span id="hits"></span></div>
+<p>meet all three conditions</p>
+<div id="dots" class="dotgrid" aria-hidden="true"></div>
+<small>Each dot is an equal share of an artificial table. The dots are grouped by outcome. They do not represent individual participants.</small>
+</div></section>
+<section class="pair"><div><div class="eyebrow">02 / What the study did record</div>
+<h2>Choose what counts as success</h2>
+<p>On four occasions, students reported their thoughts. Later, they could respond to four targets. Set a ceiling on mentions of the future task and a minimum number of correct returns. These are <strong>observed group fractions</strong>.</p>
+<p>Try requiring all four answers, then move the allowed mentions from two to three. With reminders shown, the sign changes. The same data can support different priorities.</p>
+<details><summary>Who is being compared?</summary><p>Dupre and Ball, session two. The sample shown reminders compares 52 with 56 people. The separate sample without reminders compares 51 with 53. The controls were given no reminder instructions and are excluded here. <a href="Analysis.md">All six groups and uncertainty</a></p></details></div>
+<div class="paper">
+<div class="rail"><button id="shown" aria-pressed="true">Shown</button><button id="absent" aria-pressed="false">Absent</button></div>
+<label for="cap">Maximum mentions · <output id="max" for="cap"></output> of 4</label>
+<input id="cap" type="range" min="0" max="4" value="0">
+<label for="cut">Minimum correct · <output id="min" for="cut"></output> of 4</label>
+<input id="cut" type="range" min="1" max="4" value="3">
+<div class="range" aria-live="polite">
+<div class="numline">Told 100% <b id="sure"></b></div><div class="meter"><div id="first"></div></div>
+<div class="numline">Told 50% <b id="maybe"></b></div><div class="meter"><div class="alt" id="second"></div></div>
+<div id="compare"><strong id="diff"></strong> percentage points, 100% minus 50%</div></div>
+<small>This comparison uses separate groups. It does not estimate how many individuals benefited. The choices here leave the first panel fixed.</small></div></section>
+<section><div class="eyebrow">03 / Next experiment</div><h2>Ask before the reminder arrives</h2>
+<p>“Could you turn to what you wanted to do, with an amount of effort that felt acceptable?” Then check the return separately. A quiet interval could mean someone forgot. Good recall could mean they spent the entire break rehearsing.</p>
+<p><a href="README.md">Read the design and limits</a> · <a href="Choice.lean">Formal bounds</a> · <a href="match.txt">All ranges</a></p></section>
+</main><footer>Daniel John Murray · Research software · Aggregate counts from Dupre and Ball (2026) · No data leaves this page</footer>
+<script id="observations" type="application/json">{"E3-1":[[12,1,1,0,0],[4,3,2,2,1],[6,2,1,1,1],[3,3,1,0,0],[3,2,4,1,1]],"E3-2":[[3,2,4,7,11],[1,0,2,1,5],[0,0,2,0,5],[0,0,1,3,4],[0,0,1,2,2]],"E3-3":[[3,2,4,12,14],[0,1,1,4,3],[0,0,0,0,3],[0,0,0,0,2],[0,1,0,1,1]],"E4-1":[[10,3,5,3,1],[4,2,2,3,0],[2,0,3,1,0],[1,1,0,0,0],[5,4,2,1,0]],"E4-2":[[17,0,3,2,0],[7,1,3,2,0],[2,0,1,2,0],[5,1,0,1,0],[3,0,2,1,0]],"E4-3":[[29,2,2,3,1],[4,0,1,0,1],[4,0,0,1,0],[0,1,0,0,0],[1,0,1,0,0]]}</script>
+<script id="tables" type="application/json">{"lower":[[0,0,3,3,31],[0,0,3,4,11],[0,1,3,4,28],[0,2,3,4,13],[0,2,4,2,13],[0,2,4,3,26],[0,2,4,4,4],[0,3,0,3,60],[0,3,0,4,86],[0,3,4,4,22],[0,4,0,0,39],[0,4,0,1,26],[0,4,0,2,52],[0,4,0,3,22],[0,4,0,4,57],[1,1,1,0,13],[1,1,1,2,1],[1,2,1,2,14],[1,3,1,2,11],[1,3,1,3,13],[1,3,1,4,32],[1,4,0,3,9],[1,4,1,4,33],[2,4,2,2,26],[2,4,2,4,16],[3,4,2,4,28],[4,1,2,4,14],[4,3,2,4,7],[4,3,3,2,7],[4,4,3,2,6],[4,4,3,3,8]],"upper":[[0,0,0,0,39],[0,0,0,1,3],[0,1,0,1,23],[0,1,0,2,5],[0,2,0,2,47],[0,2,0,3,9],[0,3,1,0,13],[0,3,1,2,26],[0,3,1,3,13],[0,3,2,2,26],[0,3,3,2,13],[0,3,3,3,39],[0,3,4,2,13],[0,3,4,3,25],[0,4,1,4,65],[0,4,2,4,65],[0,4,3,4,52],[0,4,4,3,1],[0,4,4,4,13],[1,1,0,3,14],[1,2,0,3,14],[1,3,0,3,54],[1,3,0,4,2],[1,4,0,4,29],[1,4,4,4,13],[2,4,0,4,42],[3,4,0,4,28],[4,1,0,4,14],[4,3,0,4,14],[4,4,0,4,14]]}</script>
+<script>
+const el=id=>document.getElementById(id), data=JSON.parse(el('observations').textContent), tables=JSON.parse(el('tables').textContent)
+let sample='E3'
+function draw(k){
+  let total=0, hits=0
+  for (const [i,j,u,v,z] of tables[k]) {
+    total+=z
+    if(i<u && j>=3 && j>=v)hits+=z
+  }
+  el('lower').setAttribute('aria-pressed',k==='lower')
+  el('upper').setAttribute('aria-pressed',k==='upper')
+  el('dots').innerHTML='<i class="yes"></i>'.repeat(hits)+'<i></i>'.repeat(total-hits)
+  el('rate').textContent=(100*hits/total).toFixed(2)+'%'
+  el('hits').textContent=hits+' / '+total
+}
+function compare(){
+ const cap=+el('cap').value, cut=+el('cut').value
+ el('max').textContent=cap
+ el('min').textContent=cut
+ el('shown').setAttribute('aria-pressed',sample==='E3')
+ el('absent').setAttribute('aria-pressed',sample==='E4')
+ function score(group,out,bar){
+   let all=0,yes=0
+   data[sample+'-'+group].forEach((row,i)=>row.forEach((z,j)=>{all+=z;if(i<=cap && j>=cut)yes+=z}))
+   const x=100*yes/all
+   el(out).textContent=yes+'/'+all+' · '+x.toFixed(1)+'%'
+   el(bar).style.width=x+'%'
+   return x
+ }
+ const diff=score('3','sure','first')-score('2','maybe','second')
+ el('diff').textContent=(diff>0?'+':'')+diff.toFixed(2)
+}
+el('lower').onclick=()=>draw('lower')
+el('upper').onclick=()=>draw('upper')
+el('shown').onclick=()=>{sample='E3';compare()}
+el('absent').onclick=()=>{sample='E4';compare()}
+el('cut').oninput=el('cap').oninput=compare
+draw('lower')
+compare()
+</script></body></html>

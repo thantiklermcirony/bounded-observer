@@ -1,0 +1,95 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Send the pulse back · R152</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ed;color:#162e34;font:17px/1.58 system-ui,sans-serif}header,main,footer{width:min(1100px,90%);margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding:1.5rem 0;border-bottom:1px solid #aab7b5}a{color:#116359;text-underline-offset:.2em}
+header b,.eyebrow{font:700 .76rem/1.5 system-ui;letter-spacing:.15em;text-transform:uppercase}nav a{margin-right:1em}nav{font-size:.92rem}
+h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.03;letter-spacing:-.045em;margin:.35em 0}
+h1{font-size:clamp(2.9rem,6.25vw,5.6rem)}h2{font-size:clamp(2.1rem,4vw,3.25rem)}.eyebrow{color:#a04b31}section{padding:clamp(2rem,5vw,4.8rem) 0;border-bottom:1px solid #aab7b5}
+.pair{display:grid;grid-template-columns:1fr 1.18fr;gap:clamp(1.5rem,5vw,5rem);align-items:center}.pair>*{min-width:0}p{max-width:65ch}small,.explain{font-size:.9rem}
+.lab{background:#102f36;color:#f3f2e9;padding:clamp(1rem,3.1vw,2rem);border-radius:18px;box-shadow:0 15px 30px #0a272414}
+label{font-weight:650;font-size:.93rem;display:block;margin-top:.7rem}select,input{display:block;width:100%;margin:.4rem 0 1rem;accent-color:#72dcc5}
+select{border:1px solid #8ba3a7;background:#1b4048;color:#fff;padding:.6rem;font:inherit;border-radius:6px}
+button{font:inherit;font-size:.9rem;padding:.57em .83em;border:1px solid #9bb9bb;border-radius:.4em;background:#14363e;color:white;cursor:pointer}button:hover,button[aria-pressed=true]{background:#b3eadd;color:#133a40}button:focus-visible,input:focus-visible{outline:3px solid #ffb687;outline-offset:3px}
+.rail{display:flex;gap:.42em;flex-wrap:wrap;margin:.8em 0}input{cursor:pointer}h1{font-size:clamp(2.7rem,5.6vw,4.9rem)}
+.lab .eyebrow,.lab output{color:#a7ebd8}output{font:550 1.1rem ui-monospace,monospace;float:right}small{display:block;padding-top:.9rem}footer{padding:2rem 0 3rem}
+.bars{display:flex;height:14px;border-radius:2px;overflow:hidden;margin:.48rem 0}.bars span{width:0}.bars span:nth-child(1){background:#88e2c9}.bars span:nth-child(2){background:#ffad7a}.bars span:nth-child(3){background:#738991}
+.item{margin-top:1.2em}.numbers{display:flex;gap:.6rem;flex-wrap:wrap;color:#ecf7f6;font:500 .91rem ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.numbers span:first-child{color:#a7ebd8}.numbers span:nth-child(2){color:#ffb78d}
+.lab small{color:#d4e5e6}.paper{border:1px solid #9db0ac;background:#fcfbf6;padding:clamp(.9rem,2.6vw,2rem);border-radius:16px}
+.paper input{accent-color:#116359}.paper output{color:#116359}
+table{border-collapse:collapse;width:100%;font-size:.95rem;text-align:right;font-variant-numeric:tabular-nums}td,th{padding:.87em 0;border-bottom:1px solid #ccd3ce}td:first-child,th:first-child{text-align:left}
+td:last-child{color:#126157;font-weight:700}.lead{font-size:1.14rem}.tag{font-weight:600;color:#a04b31}
+@media(max-width:840px){.pair{grid-template-columns:1fr}header{gap:.46rem}.lead{font-size:1.05rem}}
+@media(max-width:470px){.lab{padding:.91rem}.numbers{font-size:.79rem;gap:.6rem}button{font-size:.8rem;padding:.57em .59em}table{font-size:.83rem}nav{font-size:.84rem}}
+
+.ranks{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.ranks b{display:block;color:#a7ebd8;font:3.2rem Georgia,serif}.ranks div+div b{color:#ffb78d}
+.grid{display:grid;gap:3px;aspect-ratio:1;margin:1rem 0}.tile{border-radius:3px}.read{line-height:1.3;color:#f6f1e7;font-size:.88rem}
+#note{min-height:6em}#n{width:100%}.fine{padding-top:.6rem;border-top:1px solid #50666b;font-size:.85rem;color:#d7e9ec}select{font-size:.94rem}
+</style></head><body><header><b>Bounded Observer · R152</b><nav><a href="README.md">Paper</a><a href="Noise.md">Precision</a><a href="Checks.md">Checks</a></nav></header>
+<main><section class="pair"><div><div class="eyebrow">A moving mirror &nbsp; / &nbsp; 02</div>
+<h1>Send the<br>pulse back.</h1>
+<p class="lead">A pulse hits a mirror and changes its momentum. Now reverse the exchange. How many independent rows of readings do we need in each direction?</p>
+<p>Each square shows returned momentum divided by incoming momentum in one experiment. Brighter means a larger ratio within that panel. The reverse panel turns each fraction upside down.</p>
+<p class="tag" id="note" aria-live="polite"></p>
+</div><div class="lab"><div class="eyebrow">Synthetic measurements</div>
+<label for="kind">Energy curve in the two signal coordinates</label><select id="kind">
+<option value="p">Parabola · Y = (3 − X)²</option>
+<option value="h">Relativistic · Y = 1 / X</option>
+<option value="x">Relativistic with one changed site</option>
+</select>
+<label for="n">States on each side <output id="num" for="n"></output></label>
+<input type="range" id="n" min="3" max="10" step="1" value="6">
+<div class="ranks"><div class="read">Forward rank<b id="f"></b><div class="grid" id="left" aria-hidden="true"></div></div><div class="read">Reverse rank<b id="r"></b><div class="grid" id="right" aria-hidden="true"></div></div></div>
+<div id="corner" class="fine"></div><small id="rounded"></small></div></section>
+<section class="pair"><div><div class="eyebrow">Two directions · One constraint</div><h2>Where the extra rows come from</h2>
+<p>On the parabola the forward ratio is 6 − Xᵢ − Xⱼ. Two terms describe all the entries, however large the table grows. Reversing it gives 1 / (6 − Xᵢ − Xⱼ). Each new row has its own denominator and adds a new independent function.</p>
+<p>On the relativistic curve each entry is 1 / (Xᵢ Xⱼ). Its reciprocal also splits into one factor per state. Move just one point and a second independent row can appear on both sides.</p></div>
+<div class="paper"><b>Try the six-state test</b>
+<p>Set the slider to three. If both ranks are at most two, at least five of the six states must share a single relativistic curve under the paper’s assumptions. The third example shows why all six cannot be promised.</p>
+<table><thead><tr><th>Pair</th><th>Forward</th><th>Reverse</th></tr></thead><tbody id="pairs"></tbody></table>
+<small>The table displays three pairs from the first column. Ranks above use exact fractions. Try comparing them with the ranks after independent rounding to three decimal places.</small></div></section>
+<section class="pair"><div><div class="eyebrow">What the observer has to do</div><h2>Count every attempt.</h2></div><div>
+<p>A fixed finite record passed from preparation to readout limits the rank of an average score when nothing else about the preparation reaches the reader. Dropping failures, consulting the source repeatedly or taking ratios of two averages can evade the limit.</p>
+<p>These are calculated tables. To test a physical claim we still need a source, a mirror and a reader that satisfy the separation and give unbiased readings in both directions.</p>
+<a href="Channels.md">See a small instrument that escapes the test →</a></div></section></main>
+<footer>Daniel John Murray · R152 · Offline demonstration &nbsp; / &nbsp; <a href="check.txt">Exact results</a></footer>
+<script>
+const el=id=>document.getElementById(id),abs=x=>x<0n?-x:x;
+function gcd(a,b){a=abs(a);b=abs(b);while(b){[a,b]=[b,a%b]}return a||1n}
+function q(a,b=1n){let g=gcd(a,b)*(b<0n?-1n:1n);return [a/g,b/g]}
+function sub([a,b],[c,d]){return q(a*d-b*c,b*d)}
+function div([a,b],[c,d]){return q(a*d,b*c)}
+function val([a,b]){return Number(a)/Number(b)}
+function rank(A){
+ let B=A.map(row=>{let p=row.reduce((m,[a,b])=>m*b,1n);return row.map(([a,b])=>p/b*a)}),k=0;
+ for(let j=0;j<B.length;++j){
+  let t=B.findIndex((r,i)=>i>=k&&r[j]!=0n);if(t<0)continue;
+  [B[k],B[t]]=[B[t],B[k]];
+  for(let i=k+1;i<B.length;++i){
+   let r=B[i].map((e,l)=>B[k][j]*e-B[i][j]*B[k][l]),g=r.reduce(gcd,0n);
+   B[i]=r.map(e=>e/g)
+  }k++;
+ }return k
+}
+function draw(id,A,c){
+ const v=A.flat().map(val),lo=Math.min(...v),hi=Math.max(...v),box=el(id);
+ box.style.gridTemplateColumns='repeat('+A.length+',1fr)';box.replaceChildren();
+ for(let u of v){let d=document.createElement('span');d.className='tile';d.style.background=c;d.style.opacity=.24+.76*(u-lo)/(hi-lo||1);d.title=u.toFixed(6);box.append(d)}
+}
+function run(){
+ let n=+el('n').value,H=BigInt(2*n+1),kind=el('kind').value;
+ let X=Array.from({length:2*n},(_,i)=>q(H+BigInt(i+1),H));
+ let Y=X.map(([a,b],i)=>kind==='p'?q((3n*b-a)**2n,b*b):kind==='x'&&i===1?sub(q(b,a),q(-1n,32n*H*H)):q(b,a));
+ const A=X.slice(0,n).map((x,i)=>X.slice(n).map((u,j)=>div(sub(Y[i],Y[j+n]),sub(u,x))));
+ const B=A.map(row=>row.map(([a,b])=>[b,a]));
+ el('num').textContent=n;el('f').textContent=rank(A);el('r').textContent=rank(B);
+ draw('left',A,'#8cead1');draw('right',B,'#ffb27c');
+ el('note').textContent=kind==='p'?'Two independent rows suffice going out. Coming back, all '+n+' count. Increase the number of states to see the gap grow.':kind==='h'?'Both directions reduce to one independent row. More states change the entries but leave the ranks alone.':'Changing the second starting state affects just one row. Both tables pass a rank-two test even though one point misses the curve.';
+ let round=M=>rank(M.map(row=>row.map(([a,b])=>q((2000n*a+b)/(2n*b)))));
+ el('corner').textContent=(2*n)+' states · '+n*n+' pairs · X evenly spaced inside (1, 2)';
+ el('rounded').textContent='After rounding to 0.001, the ranks are '+round(A)+' and '+round(B)+'. Rounding alone can create new independent rows.';
+ el('pairs').innerHTML=[0,1,2].map(i=>'<tr><td>'+(i+1)+' → '+(n+1)+'</td><td>'+val(A[i][0]).toFixed(6)+'</td><td>'+val(B[i][0]).toFixed(6)+'</td></tr>').join('')
+}
+el('n').oninput=run;el('kind').onchange=run;run();
+</script></body></html>

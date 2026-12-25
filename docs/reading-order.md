@@ -1,5 +1,11 @@
 # How far can a bounded observer get?
 
+**25 December 2026 · [From two marks to a common geometry](../papers/relay-2026-12-25/README.md)**
+
+Start with [the nineteenth reading](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R155/index.html). [R155](../papers/relay-2026-12-25/Inside-R155/README.md) asks whether a particle can give up some momentum and create a pair. The proposed condition has a finite check under a complete affine matrix model. Work back through [two beams](../papers/relay-2026-12-25/R154.md), [what a source can prepare](../papers/relay-2026-12-25/R153.md) and [what a finite record can miss](../papers/relay-2026-12-25/R152.md). The earlier [signal collection](signal/README.md) connects clocks, waves and the distinction between a reading and its source.
+
+**A separate human question.** [IDA](../apps/ida-lab/README.md) asks what helps someone pause and return by choice. [Asking](../apps/ida-lab/Asking/README.md) explains why measuring the pause could change the return. [Wear](../apps/ida-lab/Wear/README.md) asks how often equipment could improve a decision. Both are proposed tests.
+
 **25 December 2026 · [R117–R127](holding/README.md).** Start with [two detectors that agree at first](holding/Inside-R127/Bench/README.md). Then ask what it takes to [keep the very first answer](holding/Inside-R127/Visits/README.md). Compare the [stationary reading](holding/Inside-R127/Plateau/README.md) with the [finite guarantee](holding/Inside-R127/Return/README.md).
 
 Follow the argument back through [a common event for two clocks](holding/R126.md), [the fifth reader](holding/R125.md), [a redundant bit](holding/R124.md), [arrival and memory](holding/R123.md), [the reply](holding/R122.md), [lasting records](holding/R121.md) and [the gravity comparison](holding/R120.md). The first three steps study [a detector that looks reset](holding/R117.md), [a reader that returns the input](holding/R118.md) and [an unknown offset](holding/R119.md).

@@ -12,6 +12,21 @@ A thought can be intense because it is important. A concentrated person and some
 
 **Proposed meaning.** A person can choose to remain with a thought, set it down or turn to a different activity, at a cost they find manageable. Rest can itself be the chosen activity. Measure the person's experience and what they were able to do separately. Keep disagreement visible. A physiological return to a reference has a different meaning.
 
+## Could the question itself be a reminder?
+
+Imagine putting down a puzzle to read a story. Someone asks whether you can give the story your attention. The question could bring the puzzle back to mind. In a separate [metronome experiment](Asking/README.md), people reported less mind-wandering on average when they could see exactly when questions were coming, yet their timing became more variable just before the questions. Both blocks contained questions. We still need a comparison with quiet.
+
+**[H] A proposed check.** With consent and independent review, use a made-up task. Explain beforehand that a brief question might come during the break. Randomly ask once at an undisclosed time or leave the break quiet. Keep the same actual return cue in this comparison. In the question group record attention to the chosen activity and acceptable effort separately, before revealing any late information. In both groups check return and keep changed intentions, declines and missing outcomes visible. Never infer relief from silence.
+
+**[P] A limit on the answer.** In the [invented example](https://thantiklermcirony.github.io/bounded-observer/ida-asking.html), 60% would answer yes to both questions, 60% would return when asked, and 50% would do both. In quiet 60% would also return. Even if at most 20% change their return outcome because of the question, the share who would say yes if asked and return in quiet could be **40% to 60%**. Ten returners could drop out and ten others take their place. [Proof and assumptions](Asking/README.md) · [Lean](Asking/Asking.lean)
+
+Two other decisions follow.
+
+* **Which person benefited?** In [two groups given the same reminder](Pairings/README.md), consider the person who would mention the task less often under certainty, get at least three targets right and lose no correct answers compared with a 50% promise. Holding the observed tables fixed, [different pairings](https://thantiklermcirony.github.io/bounded-observer/ida-pairings.html) allow anywhere from zero to 51.79% to meet all three conditions. This is an exact range for those tables, with no sampling allowance. Mentioning the task less often is only a proposed proxy.
+* **Should someone wear a sensor?** Compare the same ordinary offer rule with and without equipment. While it is worn, log the alternative recommendation before the offer and leave it inactive. [Count which failures it could change](https://thantiklermcirony.github.io/bounded-observer/ida-wear.html). If the [upper limit](Wear/README.md) rules out a worthwhile improvement after allowing for uncertainty and possible effects of activation, drop that rule. If the question stays open, a direct randomized comparison is still needed to show benefit.
+
+## What can a reminder hold?
+
 **[Does knowing which digit will come back make the break easier?](Coordination/README.md)** A two-digit puzzle separates how much information must be kept from the work of using it. A person might prefer copying one digit to calculating a sum even when each strategy needs the same storage. That preference and any relief need direct testing.
 
 **[How could the comparison go wrong?](TimingReplay/README.md)** The [timing proposal](Timing/README.md) asks about ease before the later message appears. Run the offline rehearsal to see how an early disclosure could escape a check of the answers alone. All visits are invented. The program cannot verify what a person saw.

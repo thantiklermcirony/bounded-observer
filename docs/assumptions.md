@@ -1,5 +1,15 @@
 # What follows from the law?
 
+**[R148–R155 · Interactions and geometry](../papers/relay-2026-12-25/README.md)**
+
+| Result | Additional assumptions or limits |
+|---|---|
+| [Moving laboratories](../papers/relay-2026-12-25/R150.md) | Check the availability of the same processes, recoil, straight propagation and repeatability before comparing clocks. |
+| [Reflection](../papers/relay-2026-12-25/R152.md) | A finite separated record constrains gain only with the stated access and scoring rules. Retries and conditional readouts can defeat the argument. |
+| [Production threshold](../papers/relay-2026-12-25/R154.md) | The threshold comparison is an extra physical hypothesis. Constituent energies need additional information. |
+| [Nineteen settings](../papers/relay-2026-12-25/Inside-R155/Finite.md) | Finite affine Hermitian systems, nonscalar directional slopes, fixed sign split, access to all signed energies with multiplicities and exact comparisons. A low-energy fit alone is insufficient. |
+| [IDA](../apps/ida-lab/Asking/README.md) | The proposed comparison uses randomized assignment and a sensitivity assumption on how many return outcomes change with a question. No observed score establishes relief. |
+
 **25 December 2026 · [R141–R147](../proofs/relay141.md).** Return time depends on what propagates, the initial state and what can be read. The last three studies test a proposed step toward a common signal law.
 
 | Question | Inputs and limits |

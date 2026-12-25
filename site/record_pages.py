@@ -77,7 +77,31 @@ RELAY_STUDIES=[dict(code='R141',folder='Inside-R141',title='Both marks are there
     dict(code='R146',folder='Inside-R146',title='When does stability force a common signal cone?',
          summary='Forbidding strict energy crossings on a connected network of transitions can force equal speeds. In a three-dimensional matrix model, six lines can then settle the shape of the cone.'),
     dict(code='R147',folder='Inside-R147',title='Can a wave carry a message even if it always decays?',
-         summary='A faster signal can survive the trip if the sender changes the packet and both ends grow with distance. Try changing the available space.')]
+         summary='A faster signal can survive the trip if the sender changes the packet and both ends grow with distance. Try changing the available space.'),
+    dict(code='R148',folder='Inside-R148',title='Can two observers agree on every wave but disagree on one split?',
+         summary='When one wave splits in two, conservation limits how the energy can divide. In a four-line example, even renaming the waves cannot account for a seven-to-one split.'),
+    dict(code='R149',folder='Inside-R149',title='Which recoil can hide a disagreement between observers?',
+         summary='A moving target can absorb the missing momentum. Compare the same event in two laboratories to find which transfers cancel after calibration and which could still change the result.'),
+    dict(code='R150',folder='Inside-R150',title='Can two moving laboratories share a third signal speed?',
+         summary='A pulse that starts later and finishes earlier wins without a stopwatch. With repeatable straight paths, the order of arrivals can distinguish two moving laboratories.'),
+    dict(code='R151',folder='Inside-R151',title='What can four reflections tell us about matter?',
+         summary='Four reflections test whether the initial and final states of a mirror each supply one calibration factor. If that rule holds throughout an interval, it fixes the shape of the energy curve.'),
+    dict(code='R152',folder='Inside-R152',title='When does a finite record force a relativistic energy law?',
+         summary='A fixed finite message that lets each end score the reflection ratio exactly on average forces the square-root law in this model. Repeated access to both settings can evade the result.'),
+    dict(code='R153',folder='Inside-R153',title='Can a finite instrument prepare what it predicts?',
+         summary='A message that predicts a reflection may still be too small to aim the pulse. Try one full pulse and two reduced pulses to test whether the same reduction works in both directions.'),
+    dict(code='R154',folder='Inside-R154',title='Can a threshold fix the geometry of waves and matter together?',
+         summary='Two beams just suffice to make a particle pair. If opposite fractional changes in their momenta never leave energy to spare at any threshold, the waves and the pair share one geometry.'),
+    dict(code='R155',folder='Inside-R155',title='Can the ability to shed a pair select a common geometry?',
+         summary='In a connected family of finite matrix models, a limit on the energy available to create pairs forces the same geometry across systems. A second test uses complete energy readings at 19 settings in three dimensions.')]
+
+RELAY_GROUPS=(
+    (154,155,'When do waves and matter share one geometry?'),
+    (151,153,'What can a moving mirror tell us?'),
+    (148,150,'Can moving laboratories agree on the same event?'),
+    (145,147,'Must reliable signals travel at the same speed?'),
+    (141,144,'Who compares the records?'),
+)
 
 def measure_listing(items,release,studies,groups,prefix):
     """Scan the dated inputs, never the generated browser copies."""
@@ -102,9 +126,10 @@ def measure_listing(items,release,studies,groups,prefix):
             read_url=series.READ_URL+folder+'/' if series else url
             files=measure_files(study,root)
             targets=[]
-            if series and code.startswith('R'):
+            if (series or release==RELAY) and code.startswith('R'):
                 files.append(root/(code+'.md'))
-                targets.append((series.READ_URL+code+'.md','Guide'))
+                guide_url=series.READ_URL if series else d.PAGE_OF+release
+                targets.append((guide_url+code+'.md','Guide'))
             for file in files:
                 part=file.relative_to(root).as_posix()
                 ext=file.suffix
@@ -226,7 +251,7 @@ def portal(shell):
     obs.check()
     saved.check()
     signal.check()
-    relay_rows,relay_text=measure_listing(data["items"],RELAY,RELAY_STUDIES,[(145,147,'Must reliable signals travel at the same speed?'),(141,144,'Who compares the records?')],'relay')
+    relay_rows,relay_text=measure_listing(data["items"],RELAY,RELAY_STUDIES,RELAY_GROUPS,'relay')
     signal_rows,signal_text=measure_listing(data["items"],signal.ROOT,signal.ENTRIES,signal.GROUPS,'signal')
     saved_rows,saved_text=measure_listing(data["items"],saved.ROOT,saved.ENTRIES,saved.GROUPS,'holding')
     observation_rows,observation_text=measure_listing(data["items"],obs.ROOT,obs.ENTRIES,obs.GROUPS,'observation')
@@ -296,15 +321,16 @@ def portal(shell):
 <div id="collection"><div class="opener"><p class="over">Daniel John Murray &nbsp; / &nbsp; Research in progress &nbsp; / &nbsp; 25 December 2026</p>
 <h1>What can a record reveal?</h1>
 <p class="lead22">A clock has to be made of something. So does the memory that counts its turns. Can the same mathematical law describe what is measured, the device that measures it and the information that survives?</p></div>
-<div class="rail22"><a href="#relay">R141–R147 · Readers and signals</a><a href="ida-lab.html#next-cue">IDA · Paired outcomes</a><a href="#signal">R128–R140 · Paying for a signal</a><a href="#holding">R117–R127 · Keeping the first answer</a><a href="#observation">@OBSPAN@ · Which laws can a detector see?</a><a href="#return">R78–R101 · What the record keeps</a><a href="#measure">R41–R77 · The observer inside the experiment</a><a href="#motion">R37–R40 · Shared motion</a><a href="#renewal">R23–R36 · What must a reader give back?</a><a href="#hand">R21–R22 · Can we trust the clock?</a><a href="#contact">R19–R20 · What survives mixing?</a><a href="#memory">R16–R18 · The memory test</a><a href="#R">R01–R13</a><a href="#witness">R14 · One bit</a><a href="#window">R15 · One third</a><a href="#C">52 chapters</a><a href="#S">Companions</a><a href="#find">Search proofs and files</a><a href="papers.html">Earlier editions</a></div>
+<div class="rail22"><a href="#relay">R141–@LATEST@ · Readers, signals and matter</a><a href="ida-lab.html#next-cue">IDA · Paired outcomes</a><a href="#signal">R128–R140 · Paying for a signal</a><a href="#holding">R117–R127 · Keeping the first answer</a><a href="#observation">@OBSPAN@ · Which laws can a detector see?</a><a href="#return">R78–R101 · What the record keeps</a><a href="#measure">R41–R77 · The observer inside the experiment</a><a href="#motion">R37–R40 · Shared motion</a><a href="#renewal">R23–R36 · What must a reader give back?</a><a href="#hand">R21–R22 · Can we trust the clock?</a><a href="#contact">R19–R20 · What survives mixing?</a><a href="#memory">R16–R18 · The memory test</a><a href="#R">R01–R13</a><a href="#witness">R14 · One bit</a><a href="#window">R15 · One third</a><a href="#C">52 chapters</a><a href="#S">Companions</a><a href="#find">Search proofs and files</a><a href="papers.html">Earlier editions</a></div>
 <section id="relay" class="dated24">
-<h2>What can a return time tell us?</h2>
-<p>R145 gives one clock two different return times. R146 finds conditions that would force waves to agree on a speed. R147 tests the idea that sending a reliable message is enough. In this model a wave that eventually decays can still get there first, if the sender and receiver have enough room.</p>
-<div class="rail22"><a href="records/Inside-R147/index.html">Change the space at both ends</a><a href="@RELAYSRC@R147.md">R147 guide and archive</a><a href="records/Inside-R146/index.html">Test six directions</a><a href="@RELAYSRC@R146.md">R146 guide and archive</a><a href="records/Inside-R145/index.html">Compare two returns</a><a href="@RELAYSRC@R145.md">R145 guide and archive</a></div>
-<p>In the separate IDA studies, a note can change what someone needs to remember. A synthetic replay tests whether the experiment revealed an answer too soon. Effects on people remain open.</p>
-<div class="rail22"><a href="@IDASRC@Coordination/README.md">IDA · What must the note say?</a><a href="@IDASRC@TimingReplay/README.md">IDA · Check the disclosure time</a></div>
-<p>Two instruments can agree on every snapshot, yet one loses the answer when the delay is unknown. R141 asks what remains readable. R142 puts a comparison inside the apparatus and asks what it costs to keep track of arrival order. R143 asks how soon a distant sign can be read locally. R144 changes what travels.</p>
-<div class="rail22"><a href="records/Inside-R144/index.html">Explore R144</a><a href="@RELAYSRC@R144.md">R144 guide and archive</a><a href="records/Inside-R143/index.html">Explore R143</a><a href="@RELAYSRC@R143.md">R143 guide and archive</a><a href="records/Inside-R142/index.html">Explore R142</a><a href="@RELAYSRC@R142.md">R142 guide and archive</a><a href="records/Inside-R141/index.html">Move the delay</a><a href="@RELAYSRC@R141.md">R141 guide and archive</a><a href="@RELAYSRC@Inside-R141/Delay/RelayGap.lean">R141 in Lean</a><a href="ida-lab.html#next-cue">Separate IDA findings</a></div>
+<h2>What changes at the nineteenth setting?</h2>
+<p class="lead22">Two models give exactly the same energy readings at 18 momentum settings. At the nineteenth, one gives squared energies of 12 and 15. The other gives 9 and 18. Only the first has a common rule for measuring momentum across both kinds of particle.</p>
+<p>R155 shows why these 19 settings per system suffice in three dimensions. It assumes a finite matrix that depends linearly on momentum plus a constant, and a complete list of signed energy levels at every setting. A detector that misses a level can miss the difference.</p>
+<div class="rail22"><a href="records/Inside-R155/index.html">Try the two models</a><a href="@RELAYSRC@Inside-R155/Finite.md">Why 19 settings work</a><a href="@RELAYSRC@Inside-R155/Rate.md">Can the detector see the change?</a><a href="@RELAYSRC@README.md">All 15 papers and archives</a></div>
+<p><a href="#relay-145">What can a return time tell us?</a> Start with two pulses racing to the same clock. Let the reflector move, then change the question. How much energy do two beams need to make a pair of particles?</p>
+<div class="rail22"><a href="records/Inside-R150/index.html">R150 · Race two pulses</a><a href="records/Inside-R151/index.html">R151 · Move the mirror</a><a href="records/Inside-R153/index.html">R153 · Reduce the pulse</a><a href="records/Inside-R154/index.html">R154 · Compare two beams</a></div>
+<p class="quiet22">The separate IDA studies ask whether carrying equipment or asking a question could change the very outcome being measured. Both use invented examples for study planning.</p>
+<div class="rail22"><a href="@IDASRC@Wear/README.md">IDA · Wearing a sensor</a><a href="@IDASRC@Asking/README.md">IDA · Asking before the cue</a><a href="@IDASRC@Coordination/README.md">IDA · What must the note say?</a><a href="@IDASRC@TimingReplay/README.md">IDA · Check the disclosure time</a></div>
 @RELAYROWS@
 </section>
 @SIGNAL@
@@ -487,7 +513,8 @@ def portal(shell):
 })()
 </script>'''
     body=body.replace('@RELAYROWS@',relay_rows).replace('@RELAYSRC@',d.PAGE_OF+RELAY)
-    body=body.replace('@RELAYFOLDERS@',json.dumps([r['folder'] for r in RELAY_STUDIES])).replace('@IDASRC@',d.PAGE_OF+'apps/ida-lab/')
+    relay_files=[r['folder'] for r in RELAY_STUDIES]+[r['code']+'.md' for r in RELAY_STUDIES]
+    body=body.replace('@RELAYFOLDERS@',json.dumps(relay_files)).replace('@IDASRC@',d.PAGE_OF+'apps/ida-lab/')
     signal_files=[r['folder'] for r in signal.ENTRIES]+[r['code']+'.md' for r in signal.ENTRIES]
     body=body.replace('@SIGNAL@',signal.portal()).replace('@SIGNALROWS@',signal_rows)
     body=body.replace('@SIGNALFOLDERS@',json.dumps(signal_files)).replace('@SIGNALURL@',signal.URL).replace('@SIGNALREAD@',signal.READ_URL)
