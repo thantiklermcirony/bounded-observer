@@ -6,6 +6,16 @@
 
 A busy mind and a focused one might give a device the same reading. Would the person welcome a prompt? Could they leave an unfinished thought and return to a chosen activity? Ask first. A sensor earns a role only if it helps answer a question that remains unresolved.
 
+## What if the quiet break has a deadline?
+
+**[Try the silence experiment](https://thantiklermcirony.github.io/bounded-observer/ida-silence.html)**. You know an offer is more likely when the next step in a puzzle changes. The deadline passes. No offer appears. What have you learned, and did waiting get in the way of the break?
+
+A rule can seem to help when calculated from an existing table, yet work less well once a person knows how it is being used. [The test](Silence/README.md) compares an adaptive offer with a matched coin and a break without an early offer window. [The uncertainty calculation](Frozen/README.md) explains why even a correct table needs a separate check after the rule has been chosen. Both examples use synthetic outcomes. A person can decline at any point.
+
+[Silence code](Silence/silence.py) · [Proof](Silence/Silence.lean) · [Checks](IDA-Silence-checks.txt) · [ZIP](IDA-Silence.zip) · [Digest](IDA-Silence.zip.sha256)
+
+[Frozen rule code](Frozen/frozen.py) · [Proof](Frozen/Frozen.lean) · [Checks](IDA-Frozen-checks.txt) · [ZIP](IDA-Frozen.zip) · [Digest](IDA-Frozen.zip.sha256)
+
 ## Would one extra reading change the decision?
 
 **[Try the invitation calculator](https://thantiklermcirony.github.io/bounded-observer/ida-invitation.html)**. Someone is happy with either quiet or an offer to check a bookmark. Would knowing that the task changed help decide when to offer? A request or a refusal settles the choice. The calculator works offline with invented numbers and no sensors.

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When silence is also a message · IDA</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f6f0;color:#192e30;font:16px/1.55 "Segoe UI",Arial,sans-serif}
+main{width:min(1100px,91%);margin:auto}a{color:#125c5d;text-underline-offset:4px}
+header,footer,.line{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline}header,footer{padding:22px 0 25px}
+header{border-bottom:1px solid #bbc8c5}nav{display:flex;gap:18px;font-size:.9rem}
+.kicker,header b{font-size:.73rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.kicker{color:#9e482d;margin-bottom:16px}h1,h2,.large{font:normal clamp(2.1rem,4.5vw,3.8rem)/1.04 Georgia,serif;letter-spacing:-.04em;margin:0 0 20px}
+h2{font-size:clamp(2rem,3.5vw,2.8rem)}p{margin:12px 0}small,.small{font-size:.89rem}
+section{display:grid;grid-template-columns: .95fr 1.05fr;align-items:center;gap:6%;padding:54px 0;border-bottom:1px solid #bbc8c5}
+.card{min-width:0;padding:clamp(16px,3vw,32px);border:1px solid #b5c4be;background:#fffdf7;border-radius:18px}
+.dark{background:#123e40;color:#f8f7ec;border:0}
+.dark .kicker{color:#fbc395}.dark b,.dark output{color:#b0ebcf}
+.gauge{height:11px;margin:7px 0 19px;border-radius:6px;background:#dae5e0;overflow:hidden}
+.gauge i{display:block;height:100%;background:#21756b;border-radius:6px}
+.dark .gauge{background:#345f5d}.dark .gauge i{background:#a8e5c9}
+.gauge i.warm, .dark .gauge i.warm{background:#e89165}
+input{width:100%;min-height:28px;cursor:pointer;margin:6px 0;accent-color:#16706c}
+.dark input{accent-color:#ffc08e}
+output,.num{font-variant-numeric:tabular-nums;font-weight:650}
+button{font:inherit;font-size:.872rem;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;border-radius:8px;padding:7px 12px}
+button:hover{background:#cce6dd;color:#123e40}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 18px}
+.call{border-left:3px solid #d58455;padding:7px 0 7px 14px}
+hr{height:1px;border:0;background:#becdc8;margin:19px 0}
+svg{width:100%;display:block;height:auto}svg text{font:13px "Segoe UI",sans-serif;fill:currentColor}
+#value{font:2.6rem Georgia,serif;color:#14635c;letter-spacing:-.03em}
+:focus-visible{outline:3px solid #cd763b;outline-offset:3px}
+@media(max-width:760px){section{grid-template-columns:1fr;gap:18px;padding:34px 0}footer{padding:20px 0}}
+</style></head>
+<body><main>
+<header><b>I Develop Awareness &nbsp; / &nbsp; IDA</b><nav><a href="README.md">Study</a><a href="silence.py">Calculator</a><a href="silence.txt">Checks</a></nav></header>
+<section><div><div class="kicker">01 &nbsp; A puzzle on hold</div>
+<h1>What did the silence tell you?</h1>
+<p>Take a break. Your next step will be there when you return. There’s a 50% chance it changed. The app may offer you a peek at noon.</p>
+<p>It’s now a minute past noon. <b>No offer appeared.</b> How likely is it that the step changed?</p>
+<p class="call">A fair coin tells you nothing. An app that offers more often after a change can tell you something even when it stays quiet.</p>
+<small>Two invented examples. No device access, data collection or treatment.</small></div>
+<div class="card dark">
+<div class="kicker">The rule you know in advance</div>
+<div class="line"><label for="after">Offer if changed</label><output id="oa" for="after"></output></div>
+<input id="after" type="range" min="50" max="100" value="80" step="1">
+<div class="line small">Offer if unchanged <output id="ob" for="after"></output></div>
+<p class="small">Both rules offer half the time on average. Assume one deadline and reliable delivery.</p>
+<div class="btns"><button id="coin">Fair coin</button><button id="adapt">Adaptive offer</button></div>
+<div class="line">Chance of change after an offer <output id="yes" for="after"></output></div>
+<div class="gauge"><i id="yesbar"></i></div>
+<div class="line">Chance of change after silence <output id="no" for="after"></output></div>
+<div class="gauge"><i id="nobar" class="warm"></i></div>
+<p id="learn" class="small" aria-live="polite"></p>
+</div></section>
+<section><div><div class="kicker">02 &nbsp; Same puzzle, different experience</div>
+<h2>Are you enjoying the break or watching the clock?</h2>
+<p>Call it a success if the person could give their attention to what they chose with acceptable effort. Suppose under a fair coin, success is 70% when the offer matches a change or silence matches no change, and 30% otherwise.</p>
+<p>What if waiting for the adaptive app makes a quiet break less successful? Try a drop in each silent group. Keep the offer responses the same.</p>
+<p class="small">This is a sensitivity check. We do not know how people would respond. The first slider also changes this calculation.</p></div>
+<div class="card">
+<div class="line"><label for="loss">Drop during silence</label><output id="drop" for="loss"></output></div>
+<input id="loss" type="range" min="0" max="30" value="0">
+<div class="btns"><button id="none">No drop</button><button id="tie">Example tie</button><button id="flip">Reversal</button></div>
+<div class="line">Independent coin <b>50%</b></div><div class="gauge"><i style="width:50%"></i></div>
+<div class="line">If responses carry over <output id="nom" for="after"></output></div><div class="gauge"><i id="nomBar"></i></div>
+<div class="line">With the assumed drop <output id="real" for="after loss"></output></div><div class="gauge"><i id="realBar" class="warm"></i></div>
+<div class="call" id="verdict" aria-live="polite"></div>
+</div></section>
+<section><div><div class="kicker">03 &nbsp; A different puzzle</div>
+<h2>Can the app adapt without giving away the change?</h2>
+<p>Now it sees one of three categories, A, B or C. If the step changed, they occur 50%, 40% and 10% of the time. Otherwise they occur 10%, 20% and 70% of the time.</p>
+<p>Assume an offer improves success in A by 60 points, lowers it in B by 60 points and lowers it in C by 15 points. The person knows the rule and sees only the offer or its absence.</p>
+<p class="call">Set the gap to zero. Both states get offers equally often. The rule can still respond to useful differences within each state.</p>
+<p class="small">This balances one fact at one deadline. Other knowledge can change the answer. No actual sensor has been shown to work this way.</p>
+</div>
+<div class="card">
+<div class="line"><label for="cap">Allowed offer rate gap</label><output id="allow" for="cap"></output></div>
+<input id="cap" type="range" min="0" max="50" value="0">
+<div class="btns"><button id="even">Equal rates</button><button id="free">Full gain</button></div>
+<svg viewBox="0 0 320 150" role="img" aria-label="Maximum gain rises from 14 percentage points at no gap to 18 at a 40 point gap, then stays level.">
+<path d="M34 20H302 M34 68H302 M34 116H302" stroke="#cad9d2"/>
+<text x="6" y="25">18</text><text x="6" y="73">16</text><text x="6" y="121">14</text>
+<path d="M34 116L248.4 20H302" stroke="#207465" fill="none" stroke-width="3.5"/>
+<path id="guide" stroke="#aa4b29" stroke-dasharray="3 3" /><circle id="dot" r="6" fill="#ae4f29" stroke="#fffdf7" stroke-width="2"/>
+<text x="32" y="140">0</text><text x="132" y="140">20</text><text x="237" y="140">40</text><text x="286" y="140">50</text></svg>
+<div class="line"><span>Best gain over quiet</span><output id="value" for="cap"></output></div>
+<div class="small">Percentage points under the stated assumptions</div><hr>
+<div class="line">Offer rates in A / B / C <output id="policy" for="cap"></output></div>
+<div class="line">If changed <output id="changed" for="cap"></output></div>
+<div class="line">If unchanged <output id="unchanged" for="cap"></output></div>
+</div></section>
+<footer><span class="small">Test the whole experience, including a break with no early offer window.</span><a href="README.md">Read the proposed experiment</a></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id), write=(id,v)=>el(id).textContent=v, pct=v=>+(v.toFixed(2))+'%', points=v=>+v.toFixed(2)+' points';
+function first(){
+ let a=+el('after').value,d=+el('loss').value;
+ let nom=30+.4*a,real=nom-d/2,adv=+(real-50).toFixed(2);
+ write('oa',pct(a));write('ob',pct(100-a));write('drop',points(d));
+ for(let [id,v,b] of [['yes',a,'yesbar'],['no',100-a,'nobar'],['nom',nom,'nomBar'],['real',real,'realBar']]){
+  write(id,pct(v));el(b).style.width=pct(v);
+ }
+ write('learn',a===50?'Silence leaves the chance at 50%.':'Silence moves the chance down by '+points(a-50)+'.');
+ write('verdict',adv===0?'The rules tie at 50%.':'The adaptive rule is '+points(Math.abs(adv))+(adv>0?' above':' below')+' the coin.');
+}
+function third(){
+ let t=+el('cap').value,c=Math.max(0,(40-t)/60),gain=18-6*c,x=34+t*5.36,y=20+24*(18-gain);
+ write('allow',points(t));write('value','+'+gain.toFixed(1));write('policy','100% / 0% / '+pct(c*100));
+ write('changed',pct(50+10*c));write('unchanged',pct(10+70*c));
+ el('dot').setAttribute('cx',x);el('dot').setAttribute('cy',y);el('guide').setAttribute('d','M'+x+' '+y+'V120');
+}
+for(let k of ['after','loss'])el(k).oninput=first;
+el('cap').oninput=third;
+for(let [id,a] of [['coin',50],['adapt',80]])el(id).onclick=()=>{el('after').value=a;first()};
+for(let [id,d] of [['none',0],['tie',24],['flip',27]])el(id).onclick=()=>{el('after').value=80;el('loss').value=d;first()};
+for(let [id,t] of [['even',0],['free',40]])el(id).onclick=()=>{el('cap').value=t;third()};
+first();third();
+</script></body></html>

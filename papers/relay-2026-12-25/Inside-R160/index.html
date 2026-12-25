@@ -1,0 +1,100 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>One bit at a time · R160</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ed;color:#162e34;font:17px/1.58 system-ui,sans-serif}header,main,footer{width:min(1100px,90%);margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding:1.5rem 0;border-bottom:1px solid #aab7b5}a{color:#116359;text-underline-offset:.2em}
+header b,.eyebrow{font:700 .76rem/1.5 system-ui;letter-spacing:.15em;text-transform:uppercase}nav a{margin-right:1em}nav{font-size:.92rem}
+h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.03;letter-spacing:-.045em;margin:.35em 0}
+h1{font-size:clamp(2.9rem,6.25vw,5.6rem)}h2{font-size:clamp(2.1rem,4vw,3.25rem)}.eyebrow{color:#a04b31}section{padding:clamp(2rem,5vw,4.8rem) 0;border-bottom:1px solid #aab7b5}
+.pair{display:grid;grid-template-columns:1fr 1.18fr;gap:clamp(1.5rem,5vw,5rem);align-items:center}.pair>*{min-width:0}p{max-width:65ch}small,.explain{font-size:.9rem}
+.lab{background:#102f36;color:#f3f2e9;padding:clamp(1rem,3.1vw,2rem);border-radius:18px;box-shadow:0 15px 30px #0a272414}
+label{font-weight:650;font-size:.93rem;display:block;margin-top:.7rem}select,input{display:block;width:100%;margin:.4rem 0 1rem;accent-color:#72dcc5}
+select{border:1px solid #8ba3a7;background:#1b4048;color:#fff;padding:.6rem;font:inherit;border-radius:6px}
+button{font:inherit;font-size:.9rem;padding:.57em .83em;border:1px solid #9bb9bb;border-radius:.4em;background:#14363e;color:white;cursor:pointer}button:hover,button[aria-pressed=true]{background:#b3eadd;color:#133a40}button:focus-visible,input:focus-visible{outline:3px solid #ffb687;outline-offset:3px}
+.rail{display:flex;gap:.42em;flex-wrap:wrap;margin:.8em 0}input{cursor:pointer}h1{font-size:clamp(2.7rem,5.6vw,4.9rem)}
+.lab .eyebrow,.lab output{color:#a7ebd8}output{font:550 1.1rem ui-monospace,monospace;float:right}small{display:block;padding-top:.9rem}footer{padding:2rem 0 3rem}
+.bars{display:flex;height:14px;border-radius:2px;overflow:hidden;margin:.48rem 0}.bars span{width:0}.bars span:nth-child(1){background:#88e2c9}.bars span:nth-child(2){background:#ffad7a}.bars span:nth-child(3){background:#738991}
+.item{margin-top:1.2em}.numbers{display:flex;gap:.6rem;flex-wrap:wrap;color:#ecf7f6;font:500 .91rem ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.numbers span:first-child{color:#a7ebd8}.numbers span:nth-child(2){color:#ffb78d}
+.lab small{color:#d4e5e6}.paper{border:1px solid #9db0ac;background:#fcfbf6;padding:clamp(.9rem,2.6vw,2rem);border-radius:16px}
+.paper input{accent-color:#116359}.paper output{color:#116359}
+table{border-collapse:collapse;width:100%;font-size:.95rem;text-align:right;font-variant-numeric:tabular-nums}td,th{padding:.87em 0;border-bottom:1px solid #ccd3ce}td:first-child,th:first-child{text-align:left}
+td:last-child{color:#126157;font-weight:700}.lead{font-size:1.14rem}.tag{font-weight:600;color:#a04b31}
+@media(max-width:840px){.pair{grid-template-columns:1fr}header{gap:.46rem}.lead{font-size:1.05rem}}
+@media(max-width:470px){.lab{padding:.91rem}.numbers{font-size:.79rem;gap:.6rem}button{font-size:.8rem;padding:.57em .59em}table{font-size:.83rem}nav{font-size:.84rem}}
+
+h1{max-width:17ch}section{padding:clamp(1.7rem,4vw,3.3rem) 0}
+.lab table{font-size:1rem}.lab td:last-child{color:#ffba8f}.lab th:nth-child(2){color:#a7ebd8}.lab th:last-child{color:#ffba8f}
+svg{width:100%;display:block;margin:.5rem 0}.lab td,.lab th{border-color:#49616a}.lab td{font: .95rem ui-monospace,monospace}
+@media(max-width:480px){.lab table,.lab td{font-size:.76rem}}
+</style></head><body>
+<header><b>Bounded Observer &nbsp; / &nbsp; R160</b><nav><a href="README.md">Read the theorem</a><a href="Checks.md">Checks</a><a href="ReturnBand.lean">Lean</a></nav></header>
+<main><section class="pair"><div><div class="eyebrow">One detector · six levels</div>
+<h1>Two worlds agree at the bell</h1>
+<p class="lead">A detector answers one question. Did the joint state return? Compare two models that give <em>exactly</em> the same answer at the end of the waiting period, however fast they move.</p>
+<p>The second model quietly shifts some energies. Read the same detector earlier and the difference appears.</p>
+<div class="tag">Constructed spectra · no experimental data</div></div>
+<div class="lab">
+<div class="eyebrow">Probability of return</div>
+<svg id="plot" viewBox="0 0 480 242" role="img" aria-label="Two return curves coincide at the end of the time window"></svg>
+<div class="cap">0 <span style="float:right">End of window · 8π/3</span></div>
+<label for="time">Read at <output id="where" for="time"></output></label>
+<input id="time" type="range" min="0" max="100" value="100">
+<div class="rail"><button id="mid">Halfway</button><button id="end">At the bell</button></div>
+<div class="numbers"><span id="v1"></span><span id="v2"></span></div>
+<small>The plot uses a fixed momentum label of 4. In the second model the three doublets have energy shifts of ½, −¼ and −¼. At the bell all three phases line up.</small>
+</div></section>
+<section class="pair"><div><div class="eyebrow">The random delay</div><h2>Read once each run. Vary the time.</h2>
+<p>Pick two times from a clock at random and wait for the difference. Average the detector bit over repeated preparations. The two chances of returning approach <strong>50%</strong> and <strong>27.78%</strong>.</p>
+<p>The first two rows test the leading motion. They approach the same numbers in both models. The last row is sensitive to a split inside each group of levels.</p>
+<p>Switch to an incomplete preparation. The detector then sees only the first doublet. It misses the split every time.</p>
+</div><div class="lab">
+<label for="r">Momentum label <output id="step" for="r"></output></label>
+<input id="r" type="range" min="1" max="10" step="1" value="4">
+<label for="tag">What is prepared?</label>
+<select id="tag"><option value="3">All three doublets equally</option><option value="1">Only the first doublet</option></select>
+<table><thead><tr><th>When</th><th>Common</th><th>Split</th></tr></thead><tbody id="tab"></tbody></table>
+<small id="grid"></small>
+<small>The rows show probabilities under the model. Finite samples would have uncertainty. The first two times use a separate calibrated timer.</small></div></section>
+<section class="pair"><div><div class="eyebrow">An alternative preparation</div><h2>Can the tag go?</h2>
+<p>Yes, for the specified controls. Prepare equal amplitudes with random phases in some runs and a single basis state in others. Count leakage in the second branch. A classical record tells the observer which test to apply.</p>
+<p><a href="NoTag.md">How it works and why the error cost is optimal</a></p></div>
+<div class="paper"><label for="size">Sector dimension <output id="count" for="size"></output></label>
+<input id="size" type="range" min="2" max="32" step="1" value="6">
+<table><tbody><tr><td>Random phases</td><td id="chance"></td></tr><tr><td>Single basis state</td><td id="other"></td></tr><tr><td>Error multiplier</td><td id="cost"></td></tr></tbody></table>
+<small>The extra preparation can remove a quantum reference. It still needs coherent control of the whole chosen sector. This slider is separate from the six-level example above.</small></div></section></main>
+<footer><a href="return_test.py">Calculator</a> · <a href="return_test.txt">Numerical examples</a> · <a href="README.md">Assumptions and failure cases</a></footer>
+<script>
+const $=id=>document.getElementById(id), T=8*Math.PI/3, fixed=Math.sqrt(17), pct=x=>(100*x).toFixed(3)+'%';
+function point(t,u,split){return Math.cos(u*t)**2*(split?(5+4*Math.cos(.75*t))/9:1)}
+function show(){
+ const p=+$('time').value;
+ let s='<path stroke="#44636a" d="M0 10H480M0 120H480M0 230H480"/>';
+ for(let j=0;j<2;j++){
+ let path='';
+ for(let i=0;i<=960;i++) path+=(i?' L':'M')+(i/2)+' '+(230-220*point(i*T/960,fixed,j)).toFixed(3);
+ s+='<path stroke="'+(j?'#ffad7a':'#88e2c9')+'" fill="none" stroke-width="2.2" d="'+path+'"/>';
+ $('v'+(j+1)).textContent=(j?'Split ':'Common ')+pct(point(p*T/100,fixed,j));
+ }
+ const x=.7+4.786*p;
+ $('plot').innerHTML=s+'<path stroke="white" d="M'+x+' 3v236" stroke-dasharray="4 3" stroke-width="1.6"/>';
+ $('where').textContent=p+'%';
+}
+function average(r){
+ let u=Math.hypot(1,r),M=Math.ceil(T*(2*u+.75)/Math.PI)+1;
+ $('grid').textContent='The randomized delay uses '+M.toLocaleString('en-US')+' evenly spaced clock positions. Each trial draws two positions independently.';
+ const both=+$('tag').value===3,vals=[];
+ for(let j=0;j<2;j++){
+ const split=both&&j>0;
+ let s=M;
+ for(let i=1;i<M;i++)s+=2*(M-i)*point(i*T/M,u,split);
+ vals.push([point(.4/r,u,split),point(.8/r,u,split),point(T,u,split),s/(M*M)]);
+ }
+ $('tab').innerHTML=['Early','Double time','At the bell','Random delay'].map((x,i)=>'<tr><td>'+x+'</td><td id="a'+i+'">'+pct(vals[0][i])+'</td><td id="b'+i+'">'+pct(vals[1][i])+'</td></tr>').join('');
+}
+function table(){let r=2**(+$('r').value);$('step').textContent=r;average(r)}
+$('r').oninput=table;$('tag').onchange=table;$('time').oninput=show;
+$('mid').onclick=()=>{$('time').value=50;show()};$('end').onclick=()=>{$('time').value=100;show()};
+function dim(){let n=+$('size').value;$('count').textContent=n;$('chance').textContent=pct(n/(n+1));$('other').textContent=pct(1/(n+1));$('cost').textContent=((n+1)/n).toFixed(4)+' ×'}
+$('size').oninput=dim;dim();show();table();
+</script></body></html>

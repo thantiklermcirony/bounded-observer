@@ -12,6 +12,12 @@ A thought can be intense because it is important. A concentrated person and some
 
 **Proposed meaning.** A person can choose to remain with a thought, set it down or turn to a different activity, at a cost they find manageable. Rest can itself be the chosen activity. Measure the person's experience and what they were able to do separately. Keep disagreement visible. A physiological return to a reference has a different meaning.
 
+## What counts as a quiet break?
+
+**[D]** If an offer is more likely after a hidden change, silence at a known deadline can itself carry information. An offer that never arrives might still have occupied the person's attention. [Calculate the possible difference](Silence/README.md).
+
+**[H]** A return card with no early offer window may make it easier to leave a thought alone. Compare the whole experience with an optional early offer, with the same eventual card. Measure chosen attention, effort and unwanted waiting before returning, then later resumption separately. Retire the claim about ease during a pause if meaningful gains there are ruled out, even if resumption improves.
+
 ## When should the bookmark stay closed?
 
 **[H] The first reading to try.** If the person welcomes either a quiet break or an offer to check the bookmark, a change to their task might make an offer more useful. With permission, a single flag can record whether the next step changed, without copying the note itself. The [proposed test](Invitation/README.md) keeps the return aid available either way. Ask about the pause before restarting. Faster resumption alone would support a different use for the tool.

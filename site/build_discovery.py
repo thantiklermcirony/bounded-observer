@@ -33,9 +33,22 @@ from formulas import with_dollars
 
 BUILT_BY = {p+".html":"build_programme.py" for p in ("index","project","labs","papers","history","claims","proofs","perspective","observer","echo","records")}
 BUILT_BY["evidence.html"]="build_evidence.py"
+BUILT_BY["ida-silence.html"]="build_observation.py"
 # Read current limits before the original release. Keep model context concise.
 WHOLE = [
     ("Current orientation", "README.md"),
+    ("R161 · One preparation can test a law on everything it can reach", "papers/relay-2026-12-25/Inside-R161/README.md"),
+    ("R161 · A state hidden at the last corner", "papers/relay-2026-12-25/Inside-R161/Tip.md"),
+    ("R161 · Three preparations in three dimensions", "papers/relay-2026-12-25/Inside-R161/Short.md"),
+    ("R161 · Can the observer test linearity itself?", "papers/relay-2026-12-25/Inside-R161/Echo.md"),
+    ("R161 · What two moving copies can tell each other", "papers/relay-2026-12-25/Inside-R161/Frame.md"),
+    ("R161 · Two copies with an unread clock", "papers/relay-2026-12-25/Inside-R161/Clock.md"),
+    ("R161 · Preparing a useful state by random motion", "papers/relay-2026-12-25/Inside-R161/Mixing.md"),
+    ("R161 · From exchanged loops to a calibrated return", "papers/relay-2026-12-25/Inside-R161/Loops.md"),
+    ("R160 · One return detector can test a common geometry", "papers/relay-2026-12-25/Inside-R160/README.md"),
+    ("R160 · Removing the idle reference", "papers/relay-2026-12-25/Inside-R160/NoTag.md"),
+    ("IDA · When silence is also a message", "apps/ida-lab/Silence/README.md"),
+    ("IDA · What evidence should an extra reading have to earn?", "apps/ida-lab/Frozen/README.md"),
     ("R159 · Can a finite patch read a law of motion?", "papers/relay-2026-12-25/Inside-R159/README.md"),
     ("R159 · Six readings in a room of thirty sites", "papers/relay-2026-12-25/Inside-R159/Trial.md"),
     ("R159 · The price of one momentum step", "papers/relay-2026-12-25/Inside-R159/Local.md"),

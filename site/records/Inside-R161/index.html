@@ -1,0 +1,211 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>One state, one detector · R161</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ed;color:#162e34;font:17px/1.58 system-ui,sans-serif}header,main,footer{width:min(1100px,90%);margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding:1.5rem 0;border-bottom:1px solid #aab7b5}a{color:#116359;text-underline-offset:.2em}
+header b,.eyebrow{font:700 .76rem/1.5 system-ui;letter-spacing:.15em;text-transform:uppercase}nav a{margin-right:1em}nav{font-size:.92rem}
+h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.03;letter-spacing:-.045em;margin:.35em 0}
+h1{font-size:clamp(2.9rem,6.25vw,5.6rem)}h2{font-size:clamp(2.1rem,4vw,3.25rem)}.eyebrow{color:#a04b31}section{padding:clamp(2rem,5vw,4.8rem) 0;border-bottom:1px solid #aab7b5}
+.pair{display:grid;grid-template-columns:1fr 1.18fr;gap:clamp(1.5rem,5vw,5rem);align-items:center}.pair>*{min-width:0}p{max-width:65ch}small,.explain{font-size:.9rem}
+.lab{background:#102f36;color:#f3f2e9;padding:clamp(1rem,3.1vw,2rem);border-radius:18px;box-shadow:0 15px 30px #0a272414}
+label{font-weight:650;font-size:.93rem;display:block;margin-top:.7rem}select,input{display:block;width:100%;margin:.4rem 0 1rem;accent-color:#72dcc5}
+select{border:1px solid #8ba3a7;background:#1b4048;color:#fff;padding:.6rem;font:inherit;border-radius:6px}
+button{font:inherit;font-size:.9rem;padding:.57em .83em;border:1px solid #9bb9bb;border-radius:.4em;background:#14363e;color:white;cursor:pointer}button:hover,button[aria-pressed=true]{background:#b3eadd;color:#133a40}button:focus-visible,input:focus-visible{outline:3px solid #ffb687;outline-offset:3px}
+.rail{display:flex;gap:.42em;flex-wrap:wrap;margin:.8em 0}input{cursor:pointer}h1{font-size:clamp(2.7rem,5.6vw,4.9rem)}
+.lab .eyebrow,.lab output{color:#a7ebd8}output{font:550 1.1rem ui-monospace,monospace;float:right}small{display:block;padding-top:.9rem}footer{padding:2rem 0 3rem}
+.bars{display:flex;height:14px;border-radius:2px;overflow:hidden;margin:.48rem 0}.bars span{width:0}.bars span:nth-child(1){background:#88e2c9}.bars span:nth-child(2){background:#ffad7a}.bars span:nth-child(3){background:#738991}
+.item{margin-top:1.2em}.numbers{display:flex;gap:.6rem;flex-wrap:wrap;color:#ecf7f6;font:500 .91rem ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.numbers span:first-child{color:#a7ebd8}.numbers span:nth-child(2){color:#ffb78d}
+.lab small{color:#d4e5e6}.paper{border:1px solid #9db0ac;background:#fcfbf6;padding:clamp(.9rem,2.6vw,2rem);border-radius:16px}
+.paper input{accent-color:#116359}.paper output{color:#116359}
+table{border-collapse:collapse;width:100%;font-size:.95rem;text-align:right;font-variant-numeric:tabular-nums}td,th{padding:.87em 0;border-bottom:1px solid #ccd3ce}td:first-child,th:first-child{text-align:left}
+td:last-child{color:#126157;font-weight:700}.lead{font-size:1.14rem}.tag{font-weight:600;color:#a04b31}
+@media(max-width:840px){.pair{grid-template-columns:1fr}header{gap:.46rem}.lead{font-size:1.05rem}}
+@media(max-width:470px){.lab{padding:.91rem}.numbers{font-size:.79rem;gap:.6rem}button{font-size:.8rem;padding:.57em .59em}table{font-size:.83rem}nav{font-size:.84rem}}
+
+header a{margin-right:.9rem}section{padding:clamp(2.35rem,4vw,3.8rem) 0}
+svg{display:block;width:100%}.cap{font-size:.8rem;color:#c1d7d3;display:flex;justify-content:space-between;align-items:center;gap:.4rem}
+.big{font:400 clamp(2.15rem,4.6vw,3.7rem)/1 Georgia,serif;letter-spacing:-.03em;margin:.4em 0 .25em;color:#a7ebd8}
+.lab strong,.warm{color:#ffb78d}.lead b{font-weight:660}#state{font-size:.93rem;min-height:3.1em}
+.meters div{height:16px;border-radius:2px;background:#365159;margin:.42em 0 1em}.meters i{display:block;height:100%;border-radius:2px;background:#88e2c9}
+.meters div:last-child i{background:#ffad7a}.paper .rail button{background:#fcfbf6;border-color:#35766a;color:#145750}.paper .rail button:hover{background:#e6f2ed}
+table td{font-size:.96rem}.under{border-top:1px solid #5c7779;margin-top:1em;padding:.75rem 0 0}
+summary{cursor:pointer;font-weight:600;color:#105d53}.lab label{margin-top:1rem}
+h1{max-width:15ch}.mono{font:500 .94rem ui-monospace,monospace}
+@media(max-width:460px){table td{font-size:.85rem}.cap{font-size:.76rem}.lab output{font-size:1rem}}
+</style><meta name="description" content="One repeatable preparation can test a law on the states it can reach in a finite model. A timing change exposes a hidden connection in two synthetic examples.">
+<!-- discovery:start -->
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R161/">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R161/">
+<meta property="og:title" content="One state, one detector · R161">
+<meta property="og:description" content="One repeatable preparation can test a law on the states it can reach in a finite model. A timing change exposes a hidden connection in two synthetic examples.">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="One state, one detector · R161">
+<meta name="twitter:description" content="One repeatable preparation can test a law on the states it can reach in a finite model. A timing change exposes a hidden connection in two synthetic examples.">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta name="twitter:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R161/",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R161/",
+ "name": "One state, one detector · R161",
+ "description": "One repeatable preparation can test a law on the states it can reach in a finite model. A timing change exposes a hidden connection in two synthetic examples.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ },
+ "dateModified": "2026-12-25"
+}
+</script>
+<!-- discovery:end -->
+</head>
+<body><div style="font:500 14px/1.5 system-ui;padding:9px 4%;background:#123f38;color:white"><a style="color:white;text-decoration:underline" href="../../records.html#R161">← R161 · All studies</a> &nbsp; / &nbsp; <a style="color:white;text-decoration:underline" href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-25/Inside-R161/index.html">Source</a></div>
+<header><b>Bounded Observer &nbsp; / &nbsp; R161</b><nav><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-25/Inside-R161/README.md">Main proof</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-25/Inside-R161/Echo.md">Control test</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-25/Inside-R161/Checks.md">Reproduce</a></nav></header>
+<main>
+<section class="pair">
+<div><div class="eyebrow">01 &nbsp; / &nbsp; A hidden connection</div>
+<h1>Can one detector see the last state?</h1>
+<p class="lead">Start at the left. A pulse can take you to the next column. Two models agree through three preparation steps. One has an extra connection at the far end.</p>
+<p>How soon can you tell them apart? It depends on what you keep from the final measurement.</p>
+<div class="tag">17 states · synthetic example</div></div>
+<div class="lab"><div class="cap"><span>State connections</span><span>Extra state &nbsp; X</span></div>
+<svg viewBox="0 0 510 285" id="web" role="img" aria-label="Network of sixteen subset states joined to one extra state on the right. Brighter nodes are occupied."></svg>
+<div class="cap"><span>● &nbsp; Occupied</span><span style="color:#ffb78d">━ &nbsp; Extra coupling</span></div>
+<div class="rail" aria-label="Preparation steps"><button id="s0">Seed</button><button id="s1">Rest</button><button id="s2">Axis 1</button><button id="s3">Axis 2</button><button id="s4">Axis 3</button></div>
+<div id="state" aria-live="polite"></div>
+<small>Each button shows the state after all steps up to that point. Columns count toggled labels. The drawing shows connections, without their signs.</small>
+</div>
+</section>
+<section class="pair">
+<div><div class="eyebrow">02 &nbsp; / &nbsp; What the first test keeps</div>
+<h2>A fourth pulse exposes the extra state</h2>
+<p>After the first three pulses, the extra state has zero weight. The leading signal at large settings has the same two groups in both models. Try the fourth pulse and see whether a third group appears.</p>
+<p><b>The deficit</b> measures how far the model falls short of a two-group equality. Zero means the leading test cannot see the extra coupling in this example.</p>
+<details><summary>What is being calculated?</summary><p>With a generic fixed delay, let b be the limiting mean of the return probabilities over successive integer settings and K their mean square. The deficit is (1 − b)²/2 − (K − b²). It equals p(1 − p)³ here, where p is the weight on X. The reference gives zero throughout. <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-25/Inside-R161/Tip.md">Derivation</a></p></details>
+</div>
+<div class="lab"><label for="pulse">Fourth pulse <output id="frac" for="pulse"></output></label>
+<input id="pulse" type="range" min="0" max="100" value="0">
+<div class="rail"><button id="off">No fourth pulse</button><button id="peak">At peak</button></div>
+<div class="cap"><span>Negative slope</span><span class="warm">X</span><span>Positive slope</span></div>
+<div class="bars"><span id="left"></span><span id="center"></span><span id="right" style="background:#88e2c9"></span></div>
+<div class="cap mono"><span id="lo"></span><span class="warm" id="weight"></span><span id="hi"></span></div>
+<div class="eyebrow under">Deficit at large settings</div>
+<div class="big" id="gap"></div><small>The pulse duration ranges from zero to π/√3. All three previous preparation pulses are fixed in this calculation.</small></div>
+</section>
+<section class="pair">
+<div class="lab">
+<div class="eyebrow">Finite-time return probability</div>
+<div class="meters">
+<p class="cap">Reference <span class="mono" id="pure"></span></p><div><i id="barA"></i></div>
+<p class="cap">With attachment <span class="mono warm" id="other"></span></p><div><i id="barB"></i></div>
+</div>
+<svg id="curves" viewBox="0 0 490 175" role="img" aria-label="Two return curves from time zero through five half periods of the reference amplitude."></svg>
+<label for="t">Readout time <output id="when" for="t"></output></label>
+<input type="range" min="0" max="500" id="t" value="500">
+<div class="rail"><button id="start">At zero</button><button id="rule">Preset time</button></div>
+<small>These are exact-model probabilities drawn numerically. The detector tests return to the state after three pulses. The fourth pulse above is absent.</small>
+</div>
+<div><div class="eyebrow">03 &nbsp; / &nbsp; Keep a different reading</div>
+<h2>Three pulses can be enough</h2>
+<p>Return to the three-pulse preparation. Instead of going to very large settings, keep one fixed setting and change how long you wait. At the preset time, one system is certain to return and the other has only about a 57% chance.</p>
+<p>There is also a more general test at short times. It reads how sharply the probability bends near the start, up to the sixth derivative. The attached state leaves a 4.5 in a calculation that gives zero for the reference.</p>
+<p><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-25/Inside-R161/Short.md">How derivatives find the missing term</a></p>
+</div></section>
+<section class="pair">
+<div><div class="eyebrow">04 &nbsp; / &nbsp; A limited decision</div><h2>Twenty runs at the preset time</h2>
+<p>Assume one of these two models, independent runs and at most two percentage points of total error per probability. Fix the time at 5π/√2. Choose the attached model if at least four returns fail.</p>
+<p>An intermediate coupling or extra noise can defeat this rule. It cannot establish a general law of nature.</p></div>
+<div class="paper"><label for="fails">Invented failed returns <output id="count" for="fails"></output></label><input type="range" id="fails" min="0" max="20" value="4"><div class="tag" id="decision" role="status"></div>
+<table><thead><tr><th>True model</th><th>Error bound</th></tr></thead><tbody>
+<tr><td>Reference</td><td>Below 0.061%</td></tr>
+<tr><td>Attachment</td><td>Below 1.368%</td></tr></tbody></table>
+<small>Bounds for the fixed decision rule, independent of the slider. No observations have been made. <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-25/Inside-R161/finite.txt">Binomial checks</a></small></div>
+</section>
+</main><footer><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-25/Inside-R161/Tip.md">Example</a> · <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-25/Inside-R161/Clock.md">An unread clock</a> · <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-25/Inside-R161/Mixing.md">Random control</a> · <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-25/Inside-R161/Loops.md">Exchanged paths</a> · <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-25/Inside-R161/Reach.lean">Lean file</a></footer>
+<script>
+const $=id=>document.getElementById(id), percent=x=>(100*x).toFixed(3)+'%', pi=Math.PI, cos=Math.cos, sin=Math.sin;
+const weight=f=>(1-cos(pi*f))**2/36,pop=i=>i.toString(2).replaceAll('0','').length;
+function distribution(k,f){
+ let v=Array(17).fill(0);
+ if(k<2)v[k]=1;
+ else if(k===2)v[0]=v[3]=.5;
+ else{
+  let t=(k===4?f:0)*pi/Math.sqrt(3), c=cos(Math.sqrt(2)*t), b=(1+2*cos(Math.sqrt(3)*t))/3;
+  let odd=Array(16).fill(0);odd[1]=odd[4]=.5;odd[2]=-.5;odd[7]=odd[14]=-.25;
+  for(let j=0;j<16;j++){
+   let re=odd[j]*c+(j===14?b/4:j===7?-b/4:0);
+   let im=sin(Math.sqrt(2)*t)/Math.sqrt(2)*(odd[j^1]+(-1)**pop(j%8)*odd[j^8]);
+   if(j===15)im+=sin(Math.sqrt(3)*t)/(2*Math.sqrt(3));
+   v[j]=re*re+im*im;
+  }
+  v[16]=weight(k===4?f:0);
+ }
+ return v;
+}
+let points=[],num=[1,4,6,4,1],seen=[0,0,0,0,0];
+for(let i=0;i<16;i++){let k=pop(i);points.push([24+92*k,143+(seen[k]++-(num[k]-1)/2)*47])}points.push([480,143]);
+function graph(k){
+ for(let i=0;i<5;i++)$('s'+i).setAttribute('aria-pressed',k===i);
+ let s='',p=distribution(k,+$('pulse').value/100);
+ for(let j=0;j<16;j++)for(let l=0;l<4;l++){
+ let i=j^(1<<l);if(i<j)continue;
+ s+='<path d="M'+points[i].join(' ')+'L'+points[j].join(' ')+'" stroke="#45666d" stroke-width="1.45"/>';
+ }
+ s+='<path d="M392 143H480" stroke="#ffad7a" stroke-width="3.3"/>';
+ points.forEach(([x,y],j)=>{let on=p[j]>1e-10,fill=j===16?'#ffad7a':'#88e2c9';
+ s+='<circle cx="'+x+'" cy="'+y+'" r="'+(9+10*Math.sqrt(p[j]))+'" stroke="'+(on||j===16?fill:'#77999f')+'" fill="'+(on?fill:'#102f36')+'" stroke-width="2"><title>'+(j===16?'X':'State '+j)+' · '+percent(p[j])+'</title></circle>'});
+ $('web').innerHTML=s+'<text x="480" y="109" text-anchor="middle" font-size="17" font-weight="700" fill="#ffb78d">X</text>';
+ $('state').textContent=['The seed occupies just one state.','The rest pulse toggles one label.','The first axis spreads the amplitude over two states.','Four states are occupied. None has reached X.','Fourth pulse applied. Probability on X is '+percent(p[16])+'.'][k];
+}
+function update(){
+ let f=+$('pulse').value/100, p=weight(f);
+ $('frac').textContent=Math.round(100*f)+'%';
+ for(let k of ['lo','hi'])$(k).textContent=percent((1-p)/2);
+ for(let k of ['left','right'])$(k).style.width=percent((1-p)/2);
+ $('center').style.width=percent(p);$('weight').textContent=percent(p);
+ $('gap').textContent=(p*(1-p)**3).toFixed(6);graph(f===0?3:4);
+}
+const probs=u=>[cos(pi*u)**2,(7*cos(pi*u)/8+(1+2*cos(Math.sqrt(1.5)*pi*u))/24)**2];
+let path='<path d="M0 9H490M0 87H490M0 165H490" stroke="#49676a"/>';
+for(let j=0;j<2;j++){
+ let d='';for(let i=0;i<=600;i++)d+=(i?' L':'M')+(i*490/600).toFixed(2)+' '+(165-156*probs(i/120)[j]).toFixed(3);
+ path+='<path d="'+d+'" stroke="'+(j?'#ffad7a':'#88e2c9')+'" fill="none" stroke-width="2.4"/>';
+}
+function show(){
+ let u=+$('t').value/100,[a,b]=probs(u);
+ $('pure').textContent=percent(a);$('barA').style.width=percent(a);
+ $('other').textContent=percent(b);$('barB').style.width=percent(b);
+ $('when').textContent=u.toFixed(2)+' π/√2';
+ $('curves').innerHTML=path+'<path d="M'+(1+97.6*u)+' 4v163" stroke="white" stroke-width="1.8" stroke-dasharray="4 4"/>';
+}
+function vote(){
+ let n=+$('fails').value;$('count').textContent=n+' / 20';$('decision').textContent=n>=4?'Choose attachment.':'Choose reference.';
+}
+for(let k=0;k<5;k++)$('s'+k).onclick=()=>{if(k>=3){$('pulse').value=k===4?100:0;update()}else graph(k)};
+$('pulse').oninput=update;$('t').oninput=show;$('fails').oninput=vote;
+$('off').onclick=()=>{$('pulse').value=0;update()};$('peak').onclick=()=>{$('pulse').value=100;update()};
+$('start').onclick=()=>{$('t').value=0;show()};$('rule').onclick=()=>{$('t').value=500;show()};
+update();show();vote();
+</script></body></html>

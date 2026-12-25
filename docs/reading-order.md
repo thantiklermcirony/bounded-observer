@@ -2,6 +2,10 @@
 
 **25 December 2026 · [From two marks to a common geometry](../papers/relay-2026-12-25/README.md)**
 
+[Try to find the hidden state](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R161/index.html). Read [R160](../papers/relay-2026-12-25/R160.md) first for the binary detector, then [R161](../papers/relay-2026-12-25/R161.md) for the proof of what can be reached. Compare [three preparation steps](../papers/relay-2026-12-25/Inside-R161/Short.md) with [four](../papers/relay-2026-12-25/Inside-R161/Tip.md). The difference is which part of the return curve survives in the record.
+
+[Try IDA's missing message](https://thantiklermcirony.github.io/bounded-observer/ida-silence.html). See [why an apparently useful rule can fail](../apps/ida-lab/Silence/README.md) and [how to test one chosen in advance](../apps/ida-lab/Frozen/README.md). The examples are hypothetical.
+
 [Compare two short waves](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R159/index.html). Increase the error allowance from 0.006 to 0.007 and watch a proposed rejection become inconclusive. See [the six synthetic readings](../papers/relay-2026-12-25/Inside-R159/Trial.md), [the test using opposite directions](../papers/relay-2026-12-25/Inside-R159/Width.md) and [what a published graph can settle](../papers/relay-2026-12-25/Inside-R159/Evidence.md).
 
 [Try the third change of momentum](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R158/index.html). Two assignments of mass agree on every earlier reading. See [why at most one can survive](../papers/relay-2026-12-25/Inside-R158/README.md) under the proposed law, then ask [how the two bodies acquire their momentum labels](../papers/relay-2026-12-25/Inside-R158/Pair.md).

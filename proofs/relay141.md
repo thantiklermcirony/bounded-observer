@@ -1,8 +1,8 @@
-# R141–R159 · Readers, recoil and signal geometry
+# R141–R161 · Readers, recoil and signal geometry
 
 [Proof directory](README.md) · [Claim crosswalk](claims.md) · [Source folder](../papers/relay-2026-12-25/)
 
-R141–R147 cover reader timing, records of a route, return costs and transmission with decay. R148–R151 compare energy splits, recoil, pulse order and reflections. R152–R155 test finite records, pulse preparation, reaction thresholds and conditions for a common signal cone. R156 asks which states one preparation can reach. R157 tests a candidate law with a fixed detector and compares energy gaps in motion. R158 asks when three tracked levels determine a mass scale. R159 studies the cost of a local reading and the conditions under which gaps imply a shared geometry. Lean checks individual implications under stated assumptions. The apparatus, numerical tests and physical interpretation have separate arguments.
+R141–R147 cover reader timing, records of a route, return costs and transmission with decay. R148–R151 compare energy splits, recoil, pulse order and reflections. R152–R155 test finite records, pulse preparation, reaction thresholds and conditions for a common signal cone. R156 asks which states one preparation can reach. R157 tests a candidate law with a fixed detector and compares energy gaps in motion. R158 asks when three tracked levels determine a mass scale. R159 studies the cost of a local reading and the conditions under which gaps imply a shared geometry. R160 reads return probabilities with equal weight on every state. R161 starts from one state and tests how far the result extends. Lean checks individual implications under stated assumptions. The apparatus, numerical tests and physical interpretation have separate arguments.
 
 ## Guides and checks
 
@@ -27,6 +27,8 @@ R141–R147 cover reader timing, records of a route, return costs and transmissi
 | [R157](../papers/relay-2026-12-25/R157.md) | [One alarm for a candidate energy law](../papers/relay-2026-12-25/Inside-R157/README.md) | [Checks](../papers/relay-2026-12-25/Inside-R157/Checks.md) | 23 |
 | [R158](../papers/relay-2026-12-25/R158.md) | [Three levels, three changes of momentum](../papers/relay-2026-12-25/Inside-R158/README.md) | [Checks](../papers/relay-2026-12-25/Inside-R158/Checks.md) | 11 |
 | [R159](../papers/relay-2026-12-25/R159.md) | [Can a finite patch read a law of motion?](../papers/relay-2026-12-25/Inside-R159/README.md) | [Checks](../papers/relay-2026-12-25/Inside-R159/Checks.md) | 20 |
+| [R160](../papers/relay-2026-12-25/R160.md) | [One return detector can test a common geometry](../papers/relay-2026-12-25/Inside-R160/README.md) | [Checks](../papers/relay-2026-12-25/Inside-R160/Checks.md) | 12 |
+| [R161](../papers/relay-2026-12-25/R161.md) | [One preparation can test a law on everything it can reach](../papers/relay-2026-12-25/Inside-R161/README.md) | [Checks](../papers/relay-2026-12-25/Inside-R161/Checks.md) | 23 |
 
 ## From one preparation to one detector
 
@@ -40,9 +42,15 @@ In [R158](../papers/relay-2026-12-25/Inside-R158/README.md), two mass assignment
 
 In [R159](../papers/relay-2026-12-25/Inside-R159/README.md), [`Patch.recover`](../papers/relay-2026-12-25/Inside-R159/Patch.lean#L62) and [`Patch.optimal`](../papers/relay-2026-12-25/Inside-R159/Patch.lean#L101) check the two-block formula and its error cost. [`Patch.gaps`](../papers/relay-2026-12-25/Inside-R159/Patch.lean#L228) removes the separate energy origins. The [proof using widths](../papers/relay-2026-12-25/Inside-R159/Width.md) requires additional spectral and limit arguments. The [published scan](../papers/relay-2026-12-25/Inside-R159/Evidence.md) leaves even the direction of change of the ratios unresolved.
 
+## How far one return detector can see
+
+[R160](../papers/relay-2026-12-25/Inside-R160/README.md) compares the return at two early times with a later average. [`ReturnBand.exact`](../papers/relay-2026-12-25/Inside-R160/ReturnBand.lean#L20) checks the equality condition for the aligned variance. [`ReturnBand.untagged`](../papers/relay-2026-12-25/Inside-R160/ReturnBand.lean#L59) checks the cancellation used in the [alternative preparation](../papers/relay-2026-12-25/Inside-R160/NoTag.md). The full reconstruction and the optimal contrast argument are written proofs.
+
+[R161](../papers/relay-2026-12-25/Inside-R161/README.md) replaces equal sampling of states with a repeatable preparation from a seed. [`Reach.ordered`](../papers/relay-2026-12-25/Inside-R161/Reach.lean#L109) establishes invariance from local operator identities. [`Reach.allReached`](../papers/relay-2026-12-25/Inside-R161/Reach.lean#L139) uses minimality to identify the reachable space. The [three-interval version in three dimensions](../papers/relay-2026-12-25/Inside-R161/Short.md) needs derivatives through order six. [`Reach.threeCycles`](../papers/relay-2026-12-25/Inside-R161/Reach.lean#L217) and [`Reach.cost`](../papers/relay-2026-12-25/Inside-R161/Reach.lean#L222) check the [interpolation formula](../papers/relay-2026-12-25/Inside-R161/Echo.md) and its error factor. Inferring operator identities from return data and the [comparison of two moving copies](../papers/relay-2026-12-25/Inside-R161/Frame.md) remain written arguments.
+
 ## Lean sources
 
-**24 sources · 285 theorems and lemmas**
+**26 sources · 320 theorems and lemmas**
 
 | Module | Purpose | Named results |
 | --- | --- | ---: |
@@ -70,6 +78,8 @@ In [R159](../papers/relay-2026-12-25/Inside-R159/README.md), [`Patch.recover`](.
 | [Inside-R157.Port](#inside-r157port) | One alarm for a candidate energy law | 23 |
 | [Inside-R158.Ray](#inside-r158ray) | Three levels, three changes of momentum | 11 |
 | [Inside-R159.Patch](#inside-r159patch) | Can a finite patch read a law of motion? | 20 |
+| [Inside-R160.ReturnBand](#inside-r160returnband) | One return detector can test a common geometry | 12 |
+| [Inside-R161.Reach](#inside-r161reach) | One preparation can test a law on everything it can reach | 23 |
 
 ## Inside-R141.Delay.RelayGap
 
@@ -523,3 +533,52 @@ In [R159](../papers/relay-2026-12-25/Inside-R159/README.md), [`Patch.recover`](.
 | [`Patch.paired`](../papers/relay-2026-12-25/Inside-R159/Patch.lean#L220) | The paired tag suppresses a leading even correction to the pencil. | — |
 | [`Patch.gaps`](../papers/relay-2026-12-25/Inside-R159/Patch.lean#L228) | Add both tags and orientations. The four unobservable origins disappear. | — |
 | [`Patch.twoRadii`](../papers/relay-2026-12-25/Inside-R159/Patch.lean#L233) | At two radii the terms of degrees one, two and three cancel exactly. | — |
+
+## Inside-R160.ReturnBand
+
+[Open `papers/relay-2026-12-25/Inside-R160/ReturnBand.lean`](../papers/relay-2026-12-25/Inside-R160/ReturnBand.lean) · 91 lines · [Study](../papers/relay-2026-12-25/Inside-R160/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R160/ReturnBand-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`ReturnBand.doubleTime`](../papers/relay-2026-12-25/Inside-R160/ReturnBand.lean#L15) | x and y are the components of the second moment after aligning the first. v is the variance of the aligned real part. | — |
+| [`ReturnBand.exact`](../papers/relay-2026-12-25/Inside-R160/ReturnBand.lean#L20) | — | — |
+| [`ReturnBand.equalParts`](../papers/relay-2026-12-25/Inside-R160/ReturnBand.lean#L27) | — | — |
+| [`ReturnBand.twoSigns`](../papers/relay-2026-12-25/Inside-R160/ReturnBand.lean#L33) | — | — |
+| [`ReturnBand.equalCounts`](../papers/relay-2026-12-25/Inside-R160/ReturnBand.lean#L40) | — | — |
+| [`ReturnBand.loss`](../papers/relay-2026-12-25/Inside-R160/ReturnBand.lean#L45) | — | — |
+| [`ReturnBand.width`](../papers/relay-2026-12-25/Inside-R160/ReturnBand.lean#L48) | — | — |
+| [`ReturnBand.ifSmall`](../papers/relay-2026-12-25/Inside-R160/ReturnBand.lean#L52) | — | — |
+| [`ReturnBand.untagged`](../papers/relay-2026-12-25/Inside-R160/ReturnBand.lean#L59) | — | — |
+| [`ReturnBand.simple`](../papers/relay-2026-12-25/Inside-R160/ReturnBand.lean#L65) | — | — |
+| [`ReturnBand.contrast`](../papers/relay-2026-12-25/Inside-R160/ReturnBand.lean#L67) | — | — |
+| [`ReturnBand.countLeakage`](../papers/relay-2026-12-25/Inside-R160/ReturnBand.lean#L74) | — | — |
+
+## Inside-R161.Reach
+
+[Open `papers/relay-2026-12-25/Inside-R161/Reach.lean`](../papers/relay-2026-12-25/Inside-R161/Reach.lean) · 258 lines · [Study](../papers/relay-2026-12-25/Inside-R161/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R161/Reach-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`Reach.inside`](../papers/relay-2026-12-25/Inside-R161/Reach.lean#L23) | — | — |
+| [`Reach.nextMem`](../papers/relay-2026-12-25/Inside-R161/Reach.lean#L25) | — | — |
+| [`Reach.split`](../papers/relay-2026-12-25/Inside-R161/Reach.lean#L28) | — | — |
+| [`Reach.squareCloses`](../papers/relay-2026-12-25/Inside-R161/Reach.lean#L34) | — | — |
+| [`Reach.mixedCloses`](../papers/relay-2026-12-25/Inside-R161/Reach.lean#L42) | Covers both earlier spatial letters (u=0) and the intercept. | — |
+| [`Reach.step`](../papers/relay-2026-12-25/Inside-R161/Reach.lean#L55) | If the pulse space contains the old space, contains its new letter, and is generated by the pulse B+X, the column exhausts it. | — |
+| [`Reach.mixedInside`](../papers/relay-2026-12-25/Inside-R161/Reach.lean#L71) | Get the mixed vector in the pulse space before knowing its value. | — |
+| [`Reach.liftSquare`](../papers/relay-2026-12-25/Inside-R161/Reach.lean#L80) | — | — |
+| [`Reach.across`](../papers/relay-2026-12-25/Inside-R161/Reach.lean#L87) | Extend a relation between earlier spatial letters, or one such letter and the centered intercept, to the last column. | — |
+| [`Reach.ordered`](../papers/relay-2026-12-25/Inside-R161/Reach.lean#L109) | Ascending through a single prescribed setting order covers the full cyclic space if the tested relations hold on the prefix spaces. Submodules are over real scalars, so this includes realifications. | — |
+| [`Reach.allReached`](../papers/relay-2026-12-25/Inside-R161/Reach.lean#L139) | Equality with the least space invariant under the reference generators. | — |
+| [`Reach.singleGap`](../papers/relay-2026-12-25/Inside-R161/Reach.lean#L150) | — | — |
+| [`Reach.alignment`](../papers/relay-2026-12-25/Inside-R161/Reach.lean#L170) | — | — |
+| [`Reach.moments`](../papers/relay-2026-12-25/Inside-R161/Reach.lean#L180) | — | — |
+| [`Reach.gapPower`](../papers/relay-2026-12-25/Inside-R161/Reach.lean#L183) | — | — |
+| [`Reach.residual`](../papers/relay-2026-12-25/Inside-R161/Reach.lean#L187) | — | — |
+| [`Reach.minimize`](../papers/relay-2026-12-25/Inside-R161/Reach.lean#L192) | — | — |
+| [`Reach.blockFactor`](../papers/relay-2026-12-25/Inside-R161/Reach.lean#L197) | — | — |
+| [`Reach.outside`](../papers/relay-2026-12-25/Inside-R161/Reach.lean#L200) | — | — |
+| [`Reach.hidden`](../papers/relay-2026-12-25/Inside-R161/Reach.lean#L209) | — | — |
+| [`Reach.threeCycles`](../papers/relay-2026-12-25/Inside-R161/Reach.lean#L217) | — | — |
+| [`Reach.cost`](../papers/relay-2026-12-25/Inside-R161/Reach.lean#L222) | — | — |
+| [`Reach.fourth`](../papers/relay-2026-12-25/Inside-R161/Reach.lean#L227) | — | — |

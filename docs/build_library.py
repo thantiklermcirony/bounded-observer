@@ -21,6 +21,11 @@ INSIDE = "papers/inside-2026-12-20/"
 CONTROL = "papers/clock-control-2026-12-20/"
 OCT = "papers/library-2026-10-12/"
 SHELVES = {
+    "papers/relay-2026-12-25/": "25 December · R141–R161 · From two marks to a common geometry",
+    "papers/signal-2026-12-25/": "25 December · R128–R140 · What a signal can tell us",
+    "papers/records-2026-12-25/": "25 December · R117–R127 · Records and clocks",
+    "papers/observation-2026-12-24/": "24 December · R102–R116 · Observation",
+    "apps/ida-lab/": "IDA · Recoverability Lab",
     "papers/return-2026-12-24/": "24 December · R78–R101 · Can a record select a law of motion?",
     "papers/measure-2026-12-24/": "24 December · R41–R77 · What can an observer measure from inside?",
     "papers/motion-2026-12-23/": "23 December · R37–R40 · Shared motion",
@@ -50,7 +55,7 @@ SHELVES = {
     "compare/": "Comparisons",
 }
 LABS = {
-    "echo", "ida", "ida-return", "inside", "labs", "nobody-outside",
+    "ida-lab", "echo", "ida", "ida-return", "inside", "labs", "nobody-outside",
     "one-law", "one-loop", "perspective", "radiation", "what-a-loop-leaves",
 }
 TYPES = {
@@ -92,6 +97,8 @@ def kind_of(name, path):
     if path.suffix == ".html":
         if name.startswith("site/") and not name.startswith("site/pictures/") and path.stem not in LABS:
             return None
+        if name.startswith("apps/ida-lab/") and path.name == "index.html":
+            return "Interactive"
         if name.startswith(("apps/", "papers/one-law-")) or path.name == "template.html":
             return None
     kind = TYPES.get(path.suffix.lower())
@@ -189,6 +196,22 @@ def reading_order():
     def inline(value):
         def link(match):
             title,path=match.groups()
+            public = "https://thantiklermcirony.github.io/bounded-observer/"
+            if path.startswith(public):
+                # Prefer the original, self-contained study to its hosted copy.
+                local = path[len(public):]
+                app = {"ida-invitation.html":"Invitation", "ida-pause.html":"Pause",
+                       "ida-silence.html":"Silence"}.get(local)
+                if app:
+                    path = f"../apps/ida-lab/{app}/index.html"
+                elif re.fullmatch(r"records/Inside-R[0-9]+/index.html",local):
+                    study = local.split("/",1)[1]
+                    found = list((ROOT/"papers").glob("*/"+study))
+                    if len(found) != 1:
+                        raise ValueError("No unique archived study for "+local)
+                    path = "../"+found[0].relative_to(ROOT).as_posix()
+                else:
+                    path = "../site/"+local
             if path.startswith("#"):
                 anchors.add(path[1:])
             else:

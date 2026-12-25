@@ -2,13 +2,19 @@
 
 [Proof directory](README.md) · [Claim crosswalk](claims.md) · [Source folder](../apps/ida-lab/)
 
-Conditional bounds on a binary choice. Choice uses cue laws and losses. Reach uses group counts. Choice.Choice bounds the effect of changing offer probabilities and the possible advantage over the better constant action. Match.Timing compares a timing rule with a random schedule that matches the probability of an early offer within each group. ReturnChoice checks the ceiling on selective prompting and inequalities used with published correlations. ReturnCode counts the answers recoverable from a fixed note and a finite state. SideRecord checks exact reconstruction when either coordinate may return. The timing replay uses synthetic events. Pairings bounds what separate outcome counts can tell us about the same people. Wear includes the cost of wearing a device. Asking allows the question itself to change who returns. Pause bounds what follows when a possible report can differ from the experience in quiet. Invitation compares rules chosen before missing outcomes are known. Benefit to people remains an empirical question.
+Conditional bounds on a binary choice. Choice uses cue laws and losses. Reach uses group counts. Choice.Choice bounds the effect of changing offer probabilities and the possible advantage over the better constant action. Match.Timing compares a timing rule with a random schedule that matches the probability of an early offer within each group. ReturnChoice checks the ceiling on selective prompting and inequalities used with published correlations. ReturnCode counts the answers recoverable from a fixed note and a finite state. SideRecord checks exact reconstruction when either coordinate may return. The timing replay uses synthetic events. Pairings bounds what separate outcome counts can tell us about the same people. Wear includes the cost of wearing a device. Asking allows the question itself to change who returns. Pause bounds what follows when a possible report can differ from the experience in quiet. Invitation compares rules chosen before missing outcomes are known. Frozen treats the uncertainty in a sample. Silence asks what a person can infer from the absence of an offer. Benefit to people remains an empirical question.
 
 [Lab and protocol](../apps/ida-lab/README.md) · [Earlier IDA models](ida/README.md) · [Try the lab](https://thantiklermcirony.github.io/bounded-observer/ida-lab.html)
 
 ## Choosing before the answers are known
 
 In [Invitation](../apps/ida-lab/Invitation/README.md) the person first agrees that either an optional offer or quiet is acceptable. [`Invitation.attained`](../apps/ida-lab/Invitation/Invitation.lean#L37) gives the worst gain of a fixed rule across all allowed completions of missing outcomes. [`Invitation.best`](../apps/ida-lab/Invitation/Invitation.lean#L63) bounds the guarantee when one group is uncertain. The [paper](../apps/ida-lab/Invitation/Choice.md) derives the allocation across groups. [Checks](../apps/ida-lab/Invitation/Checks.md) use invented values.
+
+In [Frozen](../apps/ida-lab/Frozen/README.md), [`Frozen.weighted`](../apps/ida-lab/Frozen/Frozen.lean#L12) bounds one contribution when a response is missing. [`Frozen.onlyOne`](../apps/ida-lab/Frozen/Frozen.lean#L22) relates failure of a lower bound to failure against a fixed population comparator. The sampling argument assumes independent people and a rule chosen in advance.
+
+## What silence reveals
+
+[Silence](../apps/ida-lab/Silence/README.md) considers one known deadline. [`Silence.quiet`](../apps/ida-lab/Silence/Silence.lean#L13) checks the change in joint probability when no offer arrives. [`Silence.twoBuckets`](../apps/ida-lab/Silence/Silence.lean#L20) rules out differential targeting in the specified two-category case. [`Silence.certificate`](../apps/ida-lab/Silence/Silence.lean#L33) bounds gain under a constraint on offer rates. [`Silence.reversal`](../apps/ida-lab/Silence/Silence.lean#L55) gives the threshold in an [invented example](../apps/ida-lab/Silence/silence.txt). Whether people experience silence differently under two rules needs a comparison of the full procedures.
 
 ## Four tests of the measurement
 
@@ -35,7 +41,7 @@ The seven Timing results cover the score, the comparison at a fixed offer rate, 
 
 ## Lean sources
 
-**13 sources · 97 theorems and lemmas**
+**15 sources · 110 theorems and lemmas**
 
 These proofs have a separate mathlib environment. Rebuilding this index checks the saved dependency reports against the source print lists. The older models have their own replay.
 
@@ -45,6 +51,7 @@ These proofs have a separate mathlib environment. Rebuilding this index checks t
 | [Choice](#choice) | Value of an additional observation for a binary decision | 23 |
 | [Choice.Choice](#choicechoice) | When could a sensor change a choice? | 7 |
 | [Coordination.SideRecord](#coordinationsiderecord) | Does the card need to say in advance which digit it will give back? | 5 |
+| [Frozen.Frozen](#frozenfrozen) | What evidence should an extra reading have to earn? | 4 |
 | [Invitation.Invitation](#invitationinvitation) | The smallest useful reading | 8 |
 | [Match.Timing](#matchtiming) | Can the reading choose a better moment? | 7 |
 | [NextStep.Mechanism.ReturnCue](#nextstepmechanismreturncue) | Does a less reliable reminder make us keep a better backup? | 5 |
@@ -52,6 +59,7 @@ These proofs have a separate mathlib environment. Rebuilding this index checks t
 | [Pause.Quiet](#pausequiet) | How much can we know about the quiet pause? | 4 |
 | [ReturnCode.ReturnCode](#returncodereturncode) | What can I set down? | 3 |
 | [ReturnEvidence.ReturnChoice](#returnevidencereturnchoice) | How much could a sensor improve a simple cue? | 6 |
+| [Silence.Silence](#silencesilence) | When silence is also a message | 9 |
 | [Wear.Wear](#wearwear) | Could equipment help enough to justify wearing it? | 8 |
 | [coverage.Reach](#coveragereach) | How much can EEG add once we know which leads work? | 9 |
 
@@ -124,6 +132,17 @@ These proofs have a separate mathlib environment. Rebuilding this index checks t
 | [`SideRecord.atLeast`](../apps/ida-lab/Coordination/SideRecord.lean#L21) | — | — |
 | [`SideRecord.decoders`](../apps/ida-lab/Coordination/SideRecord.lean#L25) | — | — |
 | [`SideRecord.sumWorks`](../apps/ida-lab/Coordination/SideRecord.lean#L34) | — | — |
+
+## Frozen.Frozen
+
+[Open `apps/ida-lab/Frozen/Frozen.lean`](../apps/ida-lab/Frozen/Frozen.lean) · 43 lines · [Study](../apps/ida-lab/Frozen/README.md) · [Compiler report](../apps/ida-lab/Frozen/Frozen-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`Frozen.weighted`](../apps/ida-lab/Frozen/Frozen.lean#L12) | — | — |
+| [`Frozen.onlyOne`](../apps/ida-lab/Frozen/Frozen.lean#L22) | Failure of a lower limit for the minimum implies failure at a population minimizer. | — |
+| [`Frozen.mix`](../apps/ida-lab/Frozen/Frozen.lean#L29) | Any prespecified convex mixture bounds the gain over the better rule. | — |
+| [`Frozen.ambiguous`](../apps/ida-lab/Frozen/Frozen.lean#L37) | — | — |
 
 ## Invitation.Invitation
 
@@ -211,6 +230,22 @@ These proofs have a separate mathlib environment. Rebuilding this index checks t
 | [`ReturnChoice.costBox`](../apps/ida-lab/ReturnEvidence/ReturnChoice.lean#L31) | Upper bound from the rounded correlation box. | — |
 | [`ReturnChoice.failedPairs`](../apps/ida-lab/ReturnEvidence/ReturnChoice.lean#L39) | Fewer than 195 unsuccessful ordered cross-group comparisons. | — |
 | [`ReturnChoice.roster`](../apps/ida-lab/ReturnEvidence/ReturnChoice.lean#L47) | — | — |
+
+## Silence.Silence
+
+[Open `apps/ida-lab/Silence/Silence.lean`](../apps/ida-lab/Silence/Silence.lean) · 67 lines · [Study](../apps/ida-lab/Silence/README.md) · [Compiler report](../apps/ida-lab/Silence/Silence-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`Silence.offered`](../apps/ida-lab/Silence/Silence.lean#L10) | Joint mass minus the mass under an independent offer of the same frequency. | — |
+| [`Silence.quiet`](../apps/ida-lab/Silence/Silence.lean#L13) | — | — |
+| [`Silence.advantage`](../apps/ida-lab/Silence/Silence.lean#L16) | — | — |
+| [`Silence.twoBuckets`](../apps/ida-lab/Silence/Silence.lean#L20) | — | — |
+| [`Silence.perTerm`](../apps/ida-lab/Silence/Silence.lean#L25) | — | — |
+| [`Silence.certificate`](../apps/ida-lab/Silence/Silence.lean#L33) | — | — |
+| [`Silence.frontier`](../apps/ida-lab/Silence/Silence.lean#L46) | — | — |
+| [`Silence.attain`](../apps/ida-lab/Silence/Silence.lean#L50) | — | — |
+| [`Silence.reversal`](../apps/ida-lab/Silence/Silence.lean#L55) | — | — |
 
 ## Wear.Wear
 

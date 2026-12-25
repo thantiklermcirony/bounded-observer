@@ -1,5 +1,11 @@
 # What changed through 25 December 2026
 
+## Can one detector tell whether it missed something?
+
+[R160](../papers/relay-2026-12-25/R160.md) replaces identification of individual energy levels with a binary return measurement. [R161](../papers/relay-2026-12-25/R161.md) starts from a single initial state. Under explicit conditions the very identities the test checks force the accessible space to close under its dynamics. [Changing the comparison](../papers/relay-2026-12-25/Inside-R161/Frame.md) to two moving copies leaves a whole common motion undetermined. These are conditional results, with 35 Lean statements covering parts of the arguments.
+
+[IDA · What did silence say?](../apps/ida-lab/Silence/README.md) shows why a missed offer can be informative. [Uncertainty after choosing a rule](../apps/ida-lab/Frozen/README.md) separates a true advantage in a population table from the evidence a small sample could supply. The calculations use invented outcomes.
+
 ## What survives when calibration is incomplete?
 
 [R158](../papers/relay-2026-12-25/R158.md) follows three energy levels. Two different mass assignments fit the first three readings, including rest. At a third moving setting their predictions split. [R159](../papers/relay-2026-12-25/R159.md) reconstructs a reading from two short waves, then asks [which geometry can be inferred from gaps](../papers/relay-2026-12-25/Inside-R159/Width.md). The [30-site trial](../papers/relay-2026-12-25/Inside-R159/Trial.md) uses synthetic inputs. A [published lattice simulation](../papers/relay-2026-12-25/Inside-R159/Evidence.md) leaves the direction of change in the gap ratios unresolved at the displayed precision.

@@ -1,5 +1,15 @@
 # What follows from the law?
 
+**[R160–R161 · What does the detector miss?](../papers/relay-2026-12-25/R161.md)**
+
+| Result | Assumptions and limits |
+|---|---|
+| [One binary detector](../papers/relay-2026-12-25/Inside-R160/README.md) | Repeated trials at calibrated early and random late times, finite affine generators and preparation covering every relevant level. A fixed late delay can miss a split. |
+| [One repeatable preparation](../papers/relay-2026-12-25/Inside-R161/README.md) | Start from one seed and draw a generic sequence of durations once for a fixed device. Agreement in the ideal test forces the law on its reachable sector. Unreachable sectors remain arbitrary. |
+| [Fewer holds](../papers/relay-2026-12-25/Inside-R161/Short.md) | Use derivatives through order six. [Testing affine control](../papers/relay-2026-12-25/Inside-R161/Echo.md) still requires common timing and projective dynamics. |
+| [Two moving copies](../papers/relay-2026-12-25/Inside-R161/Frame.md) | The simultaneous comparison loses any common independent motion. Exact ranks and limiting derivatives are required. |
+| [IDA and silence](../apps/ida-lab/Silence/README.md) | The offer window can change the meaning of quiet. The numerical advantage of a rule assumes responses transfer. The proposed comparison of whole procedures tests that assumption. |
+
 **[R158–R159 · What two gaps can tell us](../papers/relay-2026-12-25/R159.md)**
 
 | Result | Assumptions and limits |
