@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can a rod hide a clock error? · R173</title>
+<style>
+:root{--ink:#172c45;--slate:#495f72;--edge:#cfd8df;--paper:#f2f5f7;--blue:#224aaa;--orange:#be451c}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:16px/1.48 system-ui,sans-serif;margin:0}
+main{width:min(1120px,94%);margin:auto;padding:22px 0 36px}
+header,nav,.row,footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:center}
+header{padding-bottom:17px;border-bottom:1px solid var(--ink)}
+small{font:600 .76rem/1.4 ui-monospace,Consolas,monospace;text-transform:uppercase;letter-spacing:.08em}
+nav{font-size:.91rem;gap:17px}a{color:var(--blue);text-underline-offset:4px}
+h1,h2,p,h3{margin:0}h1{font:normal clamp(2.38rem,5.4vw,4.8rem)/1.04 Georgia,serif;margin:26px 0 14px;letter-spacing:-.045em}
+h2{font:normal 1.64rem/1.2 Georgia,serif;letter-spacing:-.024em}
+p{color:var(--slate)}.lead{font-size:1.08rem;max-width:82ch;margin-bottom:25px}
+.stage{display:grid;grid-template-columns:minmax(260px,1fr) 2fr;gap:17px}
+.card{border:1px solid var(--edge);border-radius:10px;padding:clamp(15px,2vw,26px);background:#fff;min-width:0}
+.controls{background:#122b49;color:white;border-color:#122b49}
+.controls p{color:#d0ddeb;font-size:.9rem}.controls small{color:#abc5f7}
+.controls label{display:flex;justify-content:space-between;align-items:baseline;gap:.25em;margin:20px 0 4px}
+output{font:600 1.16rem/1.3 ui-monospace,Consolas,monospace;color:#fbc09b}
+input[type=range]{margin:4px 0 0;width:100%;height:28px;accent-color:#ffa16d;cursor:pointer}
+button{cursor:pointer;padding:7px 11px;font-size:.86rem;color:#fff;background:transparent;border:1px solid #88a2c2;border-radius:6px}
+button[aria-pressed=true],button:hover{background:white;color:var(--ink)}
+:focus-visible{outline:3px solid #f2a276;outline-offset:3px}
+.controls .row{justify-content:flex-start;gap:8px;margin-top:17px}
+.legend{margin:13px 0 0;display:flex;gap:15px;flex-wrap:wrap;font-size:.9rem}
+.legend span:before{display:inline-block;content:'';width:23px;margin-right:6px;vertical-align:middle;border-top:3px solid var(--orange)}
+.legend .base:before{border-top:3px dashed var(--blue)}
+#graph{width:100%;display:block;margin:5px 0 0}
+svg text{font-size:13px;fill:#455a70}
+.numbers{border-top:1px solid var(--edge);padding-top:16px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:11px}
+.value{display:block;font:normal clamp(1.65rem,3.3vw,2.6rem) Georgia,serif;font-variant-numeric:tabular-nums;margin-bottom:3px}
+#gap{color:var(--orange)}.minor{font-size:.88rem}.result{margin-top:14px;padding:13px 14px;border-radius:6px;background:#fff3e8;color:#653012}
+.results{display:grid;grid-template-columns:1.15fr 1fr;gap:17px;margin:17px 0}
+.results p{margin:9px 0}.results small{color:var(--blue)}
+footer{border-top:1px solid var(--edge);padding-top:15px;color:var(--slate);font-size:.88rem}
+@media(max-width:850px){.stage{grid-template-columns:1fr}.controls label{margin-top:11px}.controls .row{margin-top:10px}.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls>small{grid-column:1/-1}}
+@media(max-width:610px){.controls,.results{display:block}.results .card{margin:12px 0}.stage{gap:12px}.lead{font-size:1rem;margin-bottom:14px}h1{margin-top:15px}nav{gap:11px}h2{font-size:1.35rem}.numbers{grid-template-columns:1fr 1fr}.numbers div:last-child{grid-column:1/-1}.value{font-size:1.65rem}small{font-size:.69rem}.legend{gap:9px;font-size:.8rem}}
+</style></head>
+<body><main>
+<header><small>Bounded Observer &nbsp; / &nbsp; R173</small>
+<nav><a href="README.md">Overview</a><a href="Phases.md">Derivation</a><a href="Motion.lean">Lean proof</a><a href="Checks.md">Checks</a></nav></header>
+<h1>Can a rod hide a clock error?</h1>
+<p class="lead">Send two signals out and back. The moving rod adjusts to keep the first reading exactly right, even when the clock changes. The second signal tests whether that adjustment works for both.</p>
+<div class="stage">
+<section class="card controls" aria-label="Laboratory controls"><small>Choose the moving apparatus</small>
+<div><label for="speed">Speed <output id="beta"></output></label><input type="range" id="speed" min="0" max="90" value="60"><p>Fraction of the reference signal speed in this direction.</p></div>
+<div><label for="clock">Clock adjustment <output id="mix"></output></label><input type="range" id="clock" min="0" max="100" value="100"><p>Move from the predicted time dilation at 0% to a clock that keeps its rest rate at 100%. The slider interpolates squared rates.</p></div>
+<div><label for="ratio">Second gap ratio <output id="nu"></output></label><input type="range" id="ratio" min="0" max="90" value="64"><p>Rest energy squared divided by source energy squared. The first signal has zero gap.</p></div>
+<div class="row"><button id="cover">Hide the error</button><button id="rel">Fit both</button><button id="same">Equal gaps</button></div>
+</section>
+<section class="card">
+<h2>One reading always agrees at zero gap</h2>
+<div class="legend"><span class="base">At rest</span><span>In motion</span></div>
+<svg id="graph" role="img" aria-label="Squared return phase relative to the gapless rest measurement, by gap ratio"></svg>
+<div class="numbers" aria-live="polite">
+<div><small>Clock rate</small><span class="value" id="rate"></span><p class="minor" id="expected"></p></div>
+<div><small>Rod response</small><span class="value" id="length"></span><p class="minor">Effective squared length ratio</p></div>
+<div><small>Second reading</small><span class="value" id="gap"></span><p class="minor">Excess in normalized squared phase</p></div>
+</div>
+<p class="result" id="message"></p>
+</section></div>
+<div class="results"><section class="card"><small>The comparison</small><h2>What the slope measures</h2>
+<p>The graph shows squared phase after dividing out source frequency and reference length. At gap ratio <i>n</i>, the rest value is 1 − <i>n</i>. In motion it is (<i>R</i> − <i>n</i>)<i>H</i>. Here <i>R</i> is the squared clock rate divided by the predicted squared rate, and <i>H</i> is the effective squared length ratio.</p>
+<p>The first reading fixes <i>RH</i> = 1. With two distinct gaps, agreement fixes each factor separately.</p>
+<a href="Phases.md">Read the argument and counterexamples →</a></section>
+<section class="card"><small>What a real test needs</small><h2>Precision matters</h2>
+<p id="precision"></p>
+<p>The calculation assumes the quadratic wave law, shared apparatus response and a free signal region. A medium carried with the apparatus can conceal other laws. This demonstration contains simulated readings.</p>
+<a href="Rotation.md">Compare a related experiment with data →</a></section></div>
+<footer><span>Daniel John Murray · Ongoing research</span><nav><a href="Carriage.md">Recoil</a><a href="Bulk.md">Fields</a><a href="Matter.md">Matter</a></nav></footer>
+</main>
+<script>
+'use strict';
+const el=i=>document.getElementById(i), set=(i,s)=>el(i).textContent=s,
+ ids=['speed','clock','ratio'], buttons={cover:[60,100,64],rel:[60,0,64],same:[60,100,0]};
+function draw(){
+ const [b,k,n]=ids.map(i=>+el(i).value/100), d=1-b*b, r2=d+k*b*b,H=d/r2, excess=n*(1-H),R=r2/d;
+ set('beta',b.toFixed(2));set('mix',Math.round(100*k)+'%');set('nu',n.toFixed(2));
+ set('rate',Math.sqrt(r2).toFixed(4));set('length',H.toFixed(4));set('gap',(excess>0?'+':'')+excess.toFixed(4));
+ set('expected','Predicted '+Math.sqrt(d).toFixed(4));
+ el('graph').dataset.values=JSON.stringify([Math.sqrt(r2),H,excess,1-n,(R-n)*H]);
+ set('message',!n?'Both signals repeat the same test. The clock and length cannot be separated.':
+ !b?'At rest, both curves coincide for every clock setting. Motion is required to test the response.':
+ !k?'Both readings agree. The clock and effective length now match the joint prediction.':
+ 'The first test still passes. The second reads '+((R-n)*H).toFixed(4)+' instead of '+(1-n).toFixed(4)+'.');
+ set('precision',n?'If each normalized squared reading can be off by 0.001, the effective length factor H can be off by up to '+(.002/n).toFixed(5)+' for these gaps. Closer gaps amplify the uncertainty.':'Equal gaps give no finite bound on the inferred length. Move the second gap away from zero to make the test informative.');
+ for(const [id,vals] of Object.entries(buttons))el(id).setAttribute('aria-pressed',vals.every((v,i)=>+el(ids[i]).value===v));
+ const svg=el('graph'),w=Math.max(200,svg.clientWidth),h=w>460?268:217,X=x=>36+x*(w-54),Y=y=>h-48-y*(h-70);
+ const ln=(x,y,a,b,c,s=1,dash='')=>'<line x1="'+X(x)+'" y1="'+Y(y)+'" x2="'+X(a)+'" y2="'+Y(b)+'" stroke="'+c+'" stroke-width="'+s+'" stroke-dasharray="'+dash+'"/>';
+ const dot=(x,y,c)=>'<circle cx="'+X(x)+'" cy="'+Y(y)+'" r="5" stroke="white" stroke-width="1.4" fill="'+c+'"/>';
+ const txt=(x,y,t,A='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+A+'">'+t+'</text>';
+ let body='';
+ for(const x of [0,.25,.5,.75,1]){
+    body+=ln(0,x,1,x,'#d4dfe3')+txt(29,Y(x)+4,x,'end')+txt(X(x),h-28,x);
+ }
+ body+=txt(X(.5),h-5,'Gap ratio')+ln(n,0,n,1,'#728398',1,'3 4');
+ const blue='#224aaa',red='#be451c';
+ body+=ln(0,1,1,1-H,red,3)+ln(0,1,1,0,blue,3,'7 5')+ln(n,1-n,n,1-n*H,'#253953',2)+dot(0,1,blue)+dot(n,1-n,blue)+dot(n,1-n*H,red);
+ svg.setAttribute('viewBox','0 0 '+w+' '+h);
+ svg.innerHTML=body;
+}
+for(const id of ids) el(id).oninput=draw;
+for(const [id,vals] of Object.entries(buttons))el(id).onclick=()=>{ids.forEach((v,j)=>el(v).value=vals[j]);draw()};
+window.addEventListener('resize',draw);draw();
+</script></body></html>

@@ -1,5 +1,16 @@
 # What follows from the law?
 
+**[R165–R175 · What has to be true of the measuring apparatus?](../papers/relay-2026-12-25/R165-R175.md)**
+
+| Result | Assumptions and limits |
+|---|---|
+| [Register and reader](../papers/relay-2026-12-25/R165.md) | Calibrated spin controls and access to chosen preparations. [Return tests](../papers/relay-2026-12-25/R166.md) address dimension separately. [Equilibrium](../papers/relay-2026-12-25/R167.md) and [successful transmission](../papers/relay-2026-12-25/R168.md) each leave ambiguities. |
+| [Conversion at unequal speeds](../papers/relay-2026-12-25/Inside-R169/Hybrid.md) | Reversible conversion can be arbitrarily efficient. [Exchange stability](../papers/relay-2026-12-25/R170.md) and [finite three-copy access](../papers/relay-2026-12-25/R171.md) impose further restrictions. |
+| [Fastest record](../papers/relay-2026-12-25/Inside-R172/Record.md) | Fixed finite quantum generator, occupied energy range, specified forbidden transitions and a single final test. |
+| [Spacetime comparison](../papers/relay-2026-12-25/Inside-R173/Interval.lean) | Two distinct calibrated returns with the stated positivity and speed conditions. |
+| [Mechanical calibration](../papers/relay-2026-12-25/Inside-R174/Assembly.md) | Reassembly and access to independent variations test how energy contributes to the measured first moment. |
+| [One clock](../papers/relay-2026-12-25/Inside-R175/One.md) | Three spatial dimensions, canonical metric and scalar fields, specified dependence on scalar curvature, independent admissible variations and one unit-rate material reading. [Feedback](../papers/relay-2026-12-25/Inside-R175/Feedback.md) can conceal a current. [Balance](../papers/relay-2026-12-25/Inside-R175/Balance.md) needs the same material law in the two experiments. |
+
 **[R162–R164 · What can a change of order reveal?](../papers/relay-2026-12-25/R164.md)**
 
 | Result | Assumptions and limits |

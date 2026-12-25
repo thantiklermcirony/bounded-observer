@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>What the axes miss · R169</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#f8f6ef;--ink:#122f34;--muted:#466165;--main:#006857;--hot:#aa420f;--grid:#d4ded7;--paper:#fffefa;--edge:#c2d2c9;--lime:#cdf897}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.54 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(92%,1150px);margin:auto;padding-bottom:1.5rem}
+header,footer,.row,.key,.values,.title{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer{border-bottom:1px solid var(--edge);padding:16px 0}
+header,footer,.label{font-size:.75rem;text-transform:uppercase;font-weight:700;letter-spacing:.12em}
+.title{padding:32px 0;align-items:end}
+h1,h2,h3,p{margin:0}
+h1,h2,h3,.big{font:normal clamp(2.4rem,5.7vw,4.7rem)/1.06 Georgia,serif;letter-spacing:-.042em}
+.title p{max-width:29em;color:var(--muted)}
+h2{font-size:clamp(1.85rem,3vw,2.6rem)}
+h3{font-size:1.5rem;letter-spacing:-.02em}
+.key{justify-content:flex-start;gap:10px}
+.label{display:block}
+.card{background:var(--paper);border:1px solid var(--edge);border-radius:18px;box-shadow:0 9px 22px #243b3310}
+.plot{display:grid;grid-template-columns:minmax(0,1fr) minmax(305px,31%);overflow:hidden}
+.chart,.panel,.field{padding:clamp(18px,2.4vw,30px);min-width:0}
+.chart{display:flex;flex-direction:column;justify-content:space-between;gap:15px}
+.green{color:var(--main)}
+.rust{color:var(--hot)}
+.values{align-items:start}
+.values>div{flex:1;min-width:0}
+.values>div+div{padding-left:6%;border-left:1px solid var(--grid)}
+.values .key{font-weight:650;font-size:.96rem;line-height:1.25;gap:6px}
+.line{display:inline-block;width:30px;border-top:3px solid currentColor}
+.rust .line{border-top-style:dashed}
+.big{display:block;font-size:clamp(2.5rem,4.3vw,4rem);margin-top:6px}
+#plot{width:100%;height:300px;touch-action:pan-y;cursor:crosshair;display:block}
+#plot text{font-size:13px;fill:var(--muted)}
+.small{font-size:.9rem;color:var(--muted)}
+.panel{display:flex;flex-direction:column;justify-content:space-between;gap:20px;background:var(--ink);color:white}
+.panel .small{color:#d6e4df}
+.panel .big{color:var(--lime);font-size:clamp(2rem,3.3vw,3.3rem)}
+.panel hr{border:0;border-top:1px solid #527174;width:100%;margin:0}
+.panel h3{color:var(--lime);margin-bottom:8px}
+button,input{font:inherit;cursor:pointer}
+button{font-size:.93rem;font-weight:650;min-height:43px;flex:1;border:1px solid #799397;border-radius:8px;color:inherit;background:none;padding:3px}
+button:hover{background:#275457}
+button[aria-pressed=true]{color:var(--ink);background:var(--lime)}
+input[type=range]{display:block;width:100%;height:30px;margin:9px 0;accent-color:var(--main)}
+.panel input[type=range]{accent-color:var(--lime)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #cd8327;outline-offset:3px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin:30px 0}
+.facts>div{padding-top:15px;border-top:1px solid var(--edge)}
+.facts p,.field p{margin-top:10px;color:var(--muted);font-size:.95rem}
+.field{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7%;align-items:center;margin-bottom:24px}
+#rOut{font-size:1.1rem}
+.meter{height:12px;position:relative;background:#edf0eb;margin:7px 0 12px;border-radius:4px}
+.meter:after{content:"";background:#678180;position:absolute;left:30%;height:18px;top:-3px;width:1px}
+.meter i{display:block;height:100%;position:absolute;border-radius:3px}
+#ba{background:var(--main)}
+#bb{background:var(--hot)}
+#result{font-size:1.2rem;font-weight:650;margin-top:10px}
+a{color:var(--main);text-underline-offset:3px}
+footer{border-top:1px solid var(--edge);border-bottom:none}
+nav{display:flex;gap:17px;flex-wrap:wrap}
+@media(max-width:855px){main{width:min(93%,670px)}.plot,.facts,.field{grid-template-columns:minmax(0,1fr)}.facts,.field{gap:19px}.title{padding:22px 0}.title p{max-width:none}.facts{margin:22px 0}#plot{height:245px}.row{gap:8px}}
+@media(max-width:440px){header,footer,.label{font-size:.68rem}.values .key{font-size:.84rem}.values>div+div{padding-left:4%}.line{width:19px}.values{gap:7px}#plot text{font-size:11px}button{font-size:.85rem}}
+</style>
+</head>
+<body><main>
+<header><div class="key"><svg width="36" height="26" viewBox="0 0 36 26" aria-hidden="true"><g stroke-width="1.6" fill="none"><path stroke="#006857" d="M1 4L35 4M1 4L14 23H35Z"/><path stroke="#aa420f" d="M11 4L35 23M1 4L25 23" stroke-dasharray="3 2"/></g></svg>The Bounded Observer</div><span>R169 · Geometry</span></header>
+<div class="title"><h1>What the axes miss</h1><p>Two laws agree when you change one momentum coordinate at a time. Combine the coordinates and they predict different energies. Move the middle setting to see where they part.</p></div>
+<section class="card plot" aria-label="Two possible geometries">
+<div class="chart">
+<div class="label">Increase in squared energy from rest</div>
+<div class="values">
+<div class="green"><div class="key"><span class="line"></span>Measured angles</div><output class="big" id="geo" for="tilt">24</output></div>
+<div class="rust"><div class="key"><span class="line"></span>Right angles</div><output class="big" id="flat" for="tilt">56</output></div>
+</div>
+<svg id="plot" role="img" aria-label="Squared energy by middle momentum coordinate. Two upward-opening curves agree at zero and diverge on either side."></svg>
+<p class="small">Middle momentum coordinate, <i>h</i>. The two other coordinates stay at 1 and 3. Select a point on the chart or use the slider.</p>
+</div>
+<aside class="panel">
+<div><label class="label" for="tilt">Momentum setting</label><output id="vec" class="big" for="tilt">(1, −2, 3)</output>
+<input type="range" id="tilt" min="-4" max="4" step=".1" value="-2">
+<div class="row"><button type="button" data-h="-2">−2</button><button type="button" data-h="0">0</button><button type="button" data-h="2">+2</button></div></div>
+<hr>
+<div aria-live="polite"><h3 id="decision"></h3><p id="explain"></p></div>
+<p class="small">The measured angles are inferred from a constructed table of energy costs. Both geometries are quadratic. The coordinate axes need not be perpendicular.</p>
+</aside></section>
+<div class="facts">
+<div><h3>What was supplied?</h3><p>Every individual axis has squared speed 4. Motion in the first direction also tells us what a sideways change costs.</p></div>
+<div><h3>What was inferred?</h3><p>Two pairs of axes have a cross term. Together they contribute 16<i>h</i> to the first prediction. Leaving that term out gives the second curve.</p></div>
+<div><h3>What could fail?</h3><p>After measuring the costs, hold the prediction fixed. If another particle gives a different squared increase, a shared assumption has failed.</p></div>
+</div>
+<section class="card field">
+<div>
+<h2>Reverse the phase</h2>
+<p>Two fields have the same limiting speed. They oscillate a quarter cycle apart. When the order is reversed, a hidden coupling changes the energy cost at the edge of the allowed motion.</p>
+<p>In this second model one orientation drops below zero above wavenumber 5. A negative cost rules out the assumed stability at that edge.</p>
+</div>
+<div>
+<div class="row"><label class="label" for="wave">Wavenumber</label><strong id="rOut">6</strong></div>
+<input type="range" id="wave" min="0" max="10" step=".1" value="6">
+<div class="small">Moving cost × 4</div>
+<div class="row green"><b>First orientation</b><output id="low" for="wave"></output></div>
+<div class="meter"><i id="ba"></i></div>
+<div class="row rust"><b>Reversed</b><output id="high" for="wave"></output></div>
+<div class="meter"><i id="bb"></i></div>
+<div id="result" aria-live="polite"></div>
+</div></section>
+<footer><span>Model calculations</span><nav><a href="README.md">Study</a><a href="Joint.md">Geometry</a><a href="Hand.md">Phase</a><a href="Evidence.md">Data</a></nav></footer>
+</main>
+<script>
+"use strict";
+const el=k=>document.getElementById(k),tilt=el("tilt"),wave=el("wave"),plot=el("plot");
+const fmt=x=>String(Math.round(x*100)/100).replace("-","−");
+function output(id,v){el(id).dataset.value=v;el(id).textContent=fmt(v)}
+const measured=h=>40+4*h*h+16*h, flat=h=>40+4*h*h;
+let start,end,width;
+function draw(){
+ const h=Number(tilt.value),a=measured(h),b=flat(h),g=a-b;
+ output("geo",a);output("flat",b);
+ el("vec").textContent="(1, "+fmt(h)+", 3)";
+ el("decision").textContent=h===0?"The predictions agree":fmt(Math.abs(g))+" units apart";
+ el("explain").textContent=h===0?"Both predict 40. This setting cannot tell which law is correct.":"With squared rest energies of 1 and 9, the first law predicts "+fmt(a+1)+" and "+fmt(a+9)+". The right-angle assumption gives "+fmt(b+1)+" and "+fmt(b+9)+".";
+ document.querySelectorAll("[data-h]").forEach(x=>x.setAttribute("aria-pressed",String(Number(x.dataset.h)===h)));
+ width=plot.clientWidth;const height=plot.clientHeight;
+ start=width<340?29:39;end=width-10;
+ const top=9,bottom=height-28;
+ const x=t=>start+(t+4)*(end-start)/8,y=z=>bottom-z*(bottom-top)/175;
+ let s="";
+ for(let v=0;v<=160;v+=40)s+='<path stroke="#d4ded7" d="M'+start+' '+y(v)+'H'+end+'"/><text text-anchor="end" x="'+(start-6)+'" y="'+(y(v)+4)+'">'+v+'</text>';
+ for(let v=-4;v<=4;v+=width<385?2:1)s+='<text text-anchor="middle" x="'+x(v)+'" y="'+(bottom+19)+'">'+fmt(v)+'</text>';
+ const pts=(fn,dir)=>Array.from({length:161},(_,j)=>{const t=dir*(j-80)/20;return x(t)+" "+y(fn(t))}).join(" L");
+ const u=pts(measured,1),v=pts(flat,-1);
+ s+='<path fill="#e8eee5" fill-rule="evenodd" d="M'+u+' L'+v+' Z"/>';
+ s+='<path fill="none" stroke="#006857" stroke-width="3" d="M'+u+'"/><path fill="none" stroke="#aa420f" stroke-width="3" stroke-dasharray="7 4" d="M'+v+'"/>';
+ s+='<path stroke="#466165" d="M'+x(h)+' '+top+'V'+bottom+'"/><rect x="'+(x(h)-5)+'" y="'+(y(b)-5)+'" width="10" height="10" fill="#aa420f" stroke="white"/><circle cx="'+x(h)+'" cy="'+y(a)+'" r="5" fill="#006857" stroke="white"/>';
+ plot.innerHTML=s;
+}
+function flip(){
+ const r=Number(wave.value),a=2-2*r/5,b=2+2*r/5;
+ output("rOut",r);output("low",a);output("high",b);
+ for(const [k,v] of [["ba",a],["bb",b]]){
+  el(k).style.left=(30+Math.min(0,v)*11)+"%";
+  el(k).style.width=(Math.abs(v)*11)+"%";
+ }
+ el("result").textContent=r>5?"A negative cost appears":r===5?"One cost reaches zero":"Both costs stay positive";
+ el("result").className=r>5?"rust":"green";
+}
+plot.addEventListener("pointerdown",e=>{
+ const local=e.clientX-plot.getBoundingClientRect().left;
+ tilt.value=Math.max(-4,Math.min(4,Math.round((8*(local-start)/(end-start)-4)*10)/10));draw();
+});
+document.querySelectorAll("[data-h]").forEach(x=>x.onclick=()=>{tilt.value=x.dataset.h;draw()});
+tilt.addEventListener("input",draw);wave.addEventListener("input",flip);
+draw();flip();new ResizeObserver(draw).observe(plot);
+</script></body></html>

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One running clock · Bounded Observer R175</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f7fa;color:#172c4d;font:16px/1.46 system-ui, sans-serif;margin:0}
+main{max-width:1160px;margin:auto;padding:26px 32px 36px}
+nav,header,.line,footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+nav{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:730;border-bottom:1px solid #bcc3bd;padding-bottom:15px}
+a{color:#155c63;text-decoration-thickness:1px;text-underline-offset:3px}
+header{margin:24px 0 25px}h1{margin:0;font:normal clamp(36px,5vw,65px)/1.13 Georgia,serif;letter-spacing:-.04em}
+header p{max-width:399px;margin:0;color:#435d63}h2{font-size:18px;margin:0}
+.grid{display:grid;grid-template-columns:1.8fr 1fr;gap:18px}
+article{padding:24px;background:#16294a;border-radius:16px;color:#fff;min-width:0}
+.small{font-size:12px;letter-spacing:.11em;text-transform:uppercase;font-weight:700}
+article .small{color:#bbd3da}article svg{display:block;width:100%;margin:14px 0}
+svg text{font:16px system-ui,sans-serif;fill:#f9fbf9}
+.meters{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #446069;padding-top:18px;gap:12px}
+.meters output{display:block;font:normal clamp(29px,4vw,45px) Georgia,serif;font-variant-numeric:tabular-nums}
+#truth{color:#ffca79}#seen{color:#80e4dc}
+article p{margin:14px 0 0;color:#deeaec;font-size:15px}
+aside{padding:21px;border-radius:16px;border:1px solid #d6d9d0;background:#fffefa}
+.controls{display:flex;flex-wrap:wrap;gap:6px;margin:13px 0 20px}
+button{padding:8px 10px;border:1px solid #9fb5b3;background:#edf6f4;border-radius:7px;color:#143c43;font:600 14px system-ui;cursor:pointer}
+button:hover{background:#d4ece7}button:focus-visible,input:focus-visible{outline:3px solid #c65b19;outline-offset:3px}
+label{font-weight:650;font-size:15px}aside output{font-weight:700;color:#026964;font-variant-numeric:tabular-nums}
+input{display:block;width:100%;margin:10px 0 18px;accent-color:#10716c}
+aside p{font-size:14px;color:#445e63;margin:8px 0 0}.notes{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:22px 0;font-size:15px}.notes p{margin:6px 0}
+footer{border-top:1px solid #bcc3bd;padding-top:16px;font-size:14px}footer div{display:flex;gap:17px;flex-wrap:wrap}
+@media(max-width:840px){.grid{grid-template-columns:1fr}header p{max-width:650px}main{padding:18px}.notes{grid-template-columns:1fr;gap:12px}}
+@media(max-width:520px){main{padding:13px}article,aside{padding:16px}header{margin:16px 0}nav{letter-spacing:.07em}.small{letter-spacing:.035em;font-size:11px}svg text{font-size:20px}article p{font-size:14px}}
+</style><meta name="description" content="One material timing rule suffices on a smooth class of initial data. A separate analytic route allows an unknown rate.">
+<!-- discovery:start -->
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R175/">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R175/">
+<meta property="og:title" content="One running clock · Bounded Observer R175">
+<meta property="og:description" content="One material timing rule suffices on a smooth class of initial data. A separate analytic route allows an unknown rate.">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="One running clock · Bounded Observer R175">
+<meta name="twitter:description" content="One material timing rule suffices on a smooth class of initial data. A separate analytic route allows an unknown rate.">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta name="twitter:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R175/",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R175/",
+ "name": "One running clock · Bounded Observer R175",
+ "description": "One material timing rule suffices on a smooth class of initial data. A separate analytic route allows an unknown rate.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ },
+ "dateModified": "2026-12-24"
+}
+</script>
+<!-- discovery:end -->
+</head><body><div style="font:500 14px/1.5 system-ui;padding:9px 4%;background:#123f38;color:white"><a style="color:white;text-decoration:underline" href="../../records.html#R175">← R175 · All studies</a> &nbsp; / &nbsp; <a style="color:white;text-decoration:underline" href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-25/Inside-R175/index.html">Source</a></div>
+<main>
+<nav><span>Bounded Observer &nbsp; / &nbsp; R175</span><span>Clock response · Model test</span></nav>
+<header><h1>One running clock</h1><p>A current can circulate without building up anywhere. Change how one clock runs and the hidden current can become visible.</p></header>
+<div class="grid">
+<article>
+<div class="line"><span class="small" style="color:#ffca79">Current J</span><span class="small" style="color:#80e4dc">Weighted flow N²J</span></div>
+<svg viewBox="0 0 560 244" id="graph" role="img" aria-label="Profiles of the current and its clock-weighted value at positions along one axis. Vertical line marks the centre.">
+<path d="M54 18V197H539 M54 108H539 M296 18V197" fill="none" stroke="#526588" stroke-width="1.2"/>
+<text x="43" text-anchor="end" y="26">2</text>
+<text x="43" text-anchor="end" y="114">1</text>
+<text x="43" text-anchor="end" y="203">0</text>
+<text x="54" y="226">−¼</text><text x="296" text-anchor="middle" y="226">Centre</text><text x="539" text-anchor="end" y="226">+¼</text>
+<path id="flow" stroke="#80e4dc" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path id="current" stroke="#ffca79" stroke-dasharray="8 5" stroke-width="3" fill="none" stroke-linecap="round"/>
+<circle id="wc" cx="296" fill="#80e4dc" r="8"/><circle id="jc" cx="296" fill="#ffca79" stroke="#16294a" stroke-width="1.5" r="6"/>
+</svg>
+<div class="meters" aria-live="polite">
+<div><div class="small">Current at centre</div><output id="truth"></output></div>
+<div><div class="small">Balance error</div><output id="seen"></output></div>
+</div>
+<p id="story"></p></article>
+<aside><h2>Change the clock rule</h2>
+<div class="controls"><button id="unit">Unit advance</button><button id="flat">Fixed rate</button><button id="hide">Hide current</button></div>
+<div class="line"><label for="power">Exponent p</label><output for="power" id="p"></output></div>
+<input id="power" type="range" min="-100" max="100" step="1" value="100">
+<div class="line"><label for="tilt">Initial tilt h</label><output for="tilt" id="h"></output></div>
+<input id="tilt" type="range" min="0" max="200" step="1" value="100">
+<div class="line"><label for="bend">Change of tilt b</label><output for="bend" id="b"></output></div>
+<input id="bend" type="range" min="-200" max="200" step="1" value="100">
+<p>At position z the field response is s = √(1 + (h + bz)²). The rate rule is N = s<sup>p</sup>. Unit advance uses p = −1. The current is 1/s².</p></aside></div>
+<div class="notes">
+<section><h2>What the clock tests</h2><p>The balance error is the slope of the weighted flow at the centre divided by N² there. It equals 2(p − 1)hb / (1 + h²)². A zero slope can hide a nonzero current.</p></section>
+<section><h2>What a second test adds</h2><p>In a separate compact preparation of this model the clock-weighted integral vanishes while the energy dipole changes at about 0.5000 per tick. The mechanical test catches it.</p></section></div>
+<footer><span>Dimensionless model · No experimental data</span><div><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-25/Inside-R175/README.md">Guide</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-25/Inside-R175/Feedback.md">Feedback</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-25/Inside-R175/Balance.md">Mechanical test</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-25/Inside-R175/Checks.md">Checks</a></div></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+function update(){
+ const h=+el('tilt').value/100,p=+el('power').value/100,b=+el('bend').value/100;
+ for (const [id,v] of [['p',p],['h',h],['b',b]])el(id).textContent=v.toFixed(2);
+ const j=1/(1+h*h),d=2*(p-1)*h*b*j*j, w=j**(1-p);
+ const y=a=>197-89*a;
+ let path='',weighted='';
+ for(let r=0;r<=160;r++){
+  const z=(r-80)/320,x=54+484*r/160,a=1/(1+(h+b*z)**2);
+  path+=(r?'L':'M')+x+' '+y(a);weighted+=(r?'L':'M')+x+' '+y(a**(1-p));
+ }
+ el('flow').setAttribute('d',weighted);el('current').setAttribute('d',path);
+ el('jc').setAttribute('cy',y(j));el('wc').setAttribute('cy',y(w));
+ el('graph').dataset.values=JSON.stringify([j,w,d]);
+ el('truth').textContent=j.toFixed(4);el('seen').textContent=Math.abs(d)<.00005?"0.0000":d.toFixed(4);
+ el('story').textContent=p===1?"The weighted flow is flat throughout. This clock misses the current.":(h*b===0?"The centre alone cannot distinguish the clock rules. Set h and b above zero.":Math.abs(d)<.00005?"The error is smaller than the displayed precision.":"This clock detects a failure of balance at the centre.");
+}
+function preset(n){el('power').value=n;el('tilt').value=100;el('bend').value=100;update()}
+el('unit').onclick=()=>preset(-100);el('flat').onclick=()=>preset(0);el('hide').onclick=()=>preset(100);
+for(const s of document.querySelectorAll('input'))s.addEventListener('input',update);
+update();
+</script></body></html>

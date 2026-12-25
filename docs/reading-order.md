@@ -1,5 +1,11 @@
 # How far can a bounded observer get?
 
+**25 December 2026 · [From a record to a running clock](../papers/relay-2026-12-25/R165-R175.md)**
+
+Start by trying to fool the observer. [Swap two carriers](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R169/index.html) without making their speeds equal. [Race a six-step record](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R172/index.html) against its energy bound. [Compare two signals](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R173/index.html) and [check how the box weighs them](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R174/index.html). Finally [hide a current](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R175/index.html) by changing the rule for advancing a clock.
+
+Read [One](../papers/relay-2026-12-25/Inside-R175/One.md) for the smooth gravitational calculation and [Balance](../papers/relay-2026-12-25/Inside-R175/Balance.md) for what a second mechanical test adds. Use [the verification notes](../papers/relay-2026-12-25/Inside-R175/Checks.md) to separate the formal lemmas from the written argument.
+
 **25 December 2026 · [From two marks to a common geometry](../papers/relay-2026-12-25/README.md)**
 
 [Try the four clock ticks](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R163/index.html). Two models with the same energy levels disagree once the settings change. Start with [the preparation problem](../papers/relay-2026-12-25/R162.md), then check [the prediction and its failure on combined systems](../papers/relay-2026-12-25/R163.md).

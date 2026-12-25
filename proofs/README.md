@@ -1,10 +1,10 @@
 # Lean proof directory
 
-**1125 source files · 11,926 public theorems and lemmas · 19 private helpers**
+**1182 source files · 12,251 public theorems and lemmas · 19 private helpers**
 
 Find a precise statement, see which programme claims cite it, and identify its workflow or local checks. Every declaration link opens its first line. Read the premises in the source before using the result.
 
-[R141–R164 · Readers, recoil and signal geometry](relay141.md) · [IDA · What silence reveals](idalab.md#what-silence-reveals) · [When to offer a reminder](idalab.md#choosing-before-the-answers-are-known) · [Four tests of the measurement](idalab.md#four-tests-of-the-measurement)
+[R141–R175 · Readers, recoil and signal geometry](relay141.md) · [IDA · What silence reveals](idalab.md#what-silence-reveals) · [When to offer a reminder](idalab.md#choosing-before-the-answers-are-known) · [Four tests of the measurement](idalab.md#four-tests-of-the-measurement)
 
 [IDA · Return cues](../apps/ida-lab/ReturnEvidence/README.md) · [Which digit returns?](../apps/ida-lab/Coordination/README.md) · [Synthetic timing replay](../apps/ida-lab/TimingReplay/README.md) · [R128–R140 · From readings to signals](../docs/signal/README.md) · [655 new statements](signal.md) · [R117–R127 · Measurement and memory](../papers/records-2026-12-25/README.md) · [945 new statements](holding.md) · [R102–R116 · Which laws can an observer distinguish?](../papers/observation-2026-12-24/README.md) · [278 new statements](observation.md) · [R78–R101 · Recovering a record](../papers/return-2026-12-24/README.md) · [1,131 new statements](return.md) · [R41–R77 · Measurement from inside](../papers/measure-2026-12-24/README.md) · [1,947 new statements](measure.md) · [R37–R40 · Shared motion](../papers/motion-2026-12-23/README.md) · [89 statements](motion.md) · [R23–R36 · What must a reader give back?](../papers/renewal-2026-12-23/README.md) · [Proof directory](renewal.md) · [R16–R22 · Memory, clocks and contact](../papers/memory-2026-12-23/README.md) · [22 December supplement · Lean sources](../papers/records-2026-12-22/PROOFS.md) · [Search the supplement](https://thantiklermcirony.github.io/bounded-observer/records.html#find) · [Verification receipts](receipts.md) · [Claims and their theorems](claims.md) · [Machine-readable directory](index.json) · [Separate guide to 951 boundary and memory declarations](../papers/inside-2026-12-20/PROOFS.md) · [Supplementary model statements](../papers/records-2026-12-20/PROOFS.md) · [Link echo model](echo/README.md) · [IDA models](ida/README.md) · [Recoverability Lab](idalab.md) · [Corrections](../papers/from-inside-2026-12-17/CORRECTIONS.md)
 
@@ -102,10 +102,10 @@ Find a precise statement, see which programme claims cite it, and identify its w
 | [Which laws can an observer distinguish?](observation.md) | 17 | 278 | 0 | [Reports and reproduction](../papers/observation-2026-12-24/CHECKS.md) |
 | [When does a measurement become a record?](holding.md) | 55 | 945 | 0 | [Reports and reproduction](../papers/records-2026-12-25/CHECKS.md) |
 | [What can a physical signal tell its reader?](signal.md) | 54 | 655 | 0 | [Reports and reproduction](../papers/signal-2026-12-25/CHECKS.md) |
-| [R141–R164 · Readers, recoil and signal geometry](relay141.md) | 30 | 370 | 0 | [Guides and checks](relay141.md#guides-and-checks) |
+| [R141–R175 · Readers, recoil and signal geometry](relay141.md) | 87 | 695 | 0 | [Guides and checks](relay141.md#guides-and-checks) |
 | [IDA · Value of an additional observation](idalab.md) | 15 | 110 | 0 | [Assumptions and replay](../apps/ida-lab/README.md) |
 
-The [programme ledger](../docs/claims.md) has 447 claims. Of these, 51 refer explicitly to 163 distinct declarations. [The crosswalk](claims.md) retains the difference between full and partial coverage. Uncited lemmas can still support a cited result. Link echo and IDA have separate checks outside the ledger.
+The [programme ledger](../docs/claims.md) has 453 claims. Of these, 51 refer explicitly to 163 distinct declarations. [The crosswalk](claims.md) retains the difference between full and partial coverage. Uncited lemmas can still support a cited result. Link echo and IDA have separate checks outside the ledger.
 
 ## Find a name or topic
 

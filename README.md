@@ -2,7 +2,7 @@
 
 # The Bounded Observer
 
-**Daniel John Murray · Ongoing research through R164 · 25 December 2026**
+**Daniel John Murray · Ongoing research through R175 · 25 December 2026**
 
 Before writing down what the world is made of, ask what someone inside it can do. Send a signal. Receive a return. Keep a mark. Compare it with another. **What mathematical structure must those comparisons have?**
 
@@ -10,9 +10,28 @@ Before writing down what the world is made of, ask what someone inside it can do
 
 [**Read the exact law**](papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L107) · [Where the size comes from](papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L215) · [Lean proof in both directions](papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L257) · [Prior work](papers/one-law-2026-12-17/REVIEWER_GUIDE.md)
 
-[**Explore the research through 25 December**](https://thantiklermcirony.github.io/bounded-observer/records.html) · [R01–R13](papers/records-2026-12-22/ORDER.md) · [R14](papers/witness-2026-12-22/README.md) · [R15](papers/window-2026-12-22/README.md) · [R16–R22](papers/memory-2026-12-23/README.md) · [R23–R36](papers/renewal-2026-12-23/README.md) · [R37–R40](papers/motion-2026-12-23/README.md) · [R41–R77](papers/measure-2026-12-24/README.md) · [R78–R101](papers/return-2026-12-24/README.md) · [R102–R116](docs/observation/README.md) · [R117–R127](docs/holding/README.md) · [R128–R140](docs/signal/README.md) · [R141–R164](papers/relay-2026-12-25/README.md) · [Search the proofs](https://thantiklermcirony.github.io/bounded-observer/records.html#find) · [Reproduce R117–R127](papers/records-2026-12-25/CHECKS.md)
+[**Explore the research through 25 December**](https://thantiklermcirony.github.io/bounded-observer/records.html) · [R01–R13](papers/records-2026-12-22/ORDER.md) · [R14](papers/witness-2026-12-22/README.md) · [R15](papers/window-2026-12-22/README.md) · [R16–R22](papers/memory-2026-12-23/README.md) · [R23–R36](papers/renewal-2026-12-23/README.md) · [R37–R40](papers/motion-2026-12-23/README.md) · [R41–R77](papers/measure-2026-12-24/README.md) · [R78–R101](papers/return-2026-12-24/README.md) · [R102–R116](docs/observation/README.md) · [R117–R127](docs/holding/README.md) · [R128–R140](docs/signal/README.md) · [R141–R175](papers/relay-2026-12-25/README.md) · [Search the proofs](https://thantiklermcirony.github.io/bounded-observer/records.html#find) · [Reproduce R117–R127](papers/records-2026-12-25/CHECKS.md)
 
 <!-- observation:begin -->
+## What can a clock tell us about gravity?
+
+**Keep the system fixed. Change the clock rule. A current of 0.5 disappears from the balance test.** [Try the two readings](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R175/index.html). Select *Hide current* and then *Unit advance*. The current stays the same. The error goes from zero to −1 in the model’s units. A clock can hide the very effect it was supposed to reveal.
+
+[R175 · One running clock](papers/relay-2026-12-25/Inside-R175/One.md) asks how to rule that out. Use one material clock rule across many different preparations. In a smooth canonical model with three spatial dimensions, consistency fixes the shape of the gravitational kinetic term. The [independent mechanical test](papers/relay-2026-12-25/Inside-R175/Balance.md) can fix its sign and relative scale under shared calibration. Whether a physical apparatus can meet all these conditions remains open.
+
+| What leads to this question? | What the model gives us |
+|---|---|
+| [R165–R168 · What can a reader learn?](papers/relay-2026-12-25/R165-R175.md) | Changing the measurement can expose an interaction invisible at equilibrium. A signal reaching a wire can still fail to deliver a record. |
+| [R169–R171 · Do carriers share a speed?](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R169/index.html) | Almost perfect conversion is possible even at speeds 2 and 6. [Finite exchanges](papers/relay-2026-12-25/Inside-R171/README.md) give a stronger test. |
+| [R172 · How quickly can a record appear?](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R172/index.html) | At the earliest possible certain finish for six required steps, the chance of finishing by halfway is exactly **1 in 64** in the stated quantum model. |
+| [R173 · Can a moving rod fool a clock?](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R173/index.html) | Two distinct signal comparisons recover a spacetime interval under [explicit hypotheses](papers/relay-2026-12-25/Inside-R173/Interval.lean). |
+| [R174 · What counts as balance?](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R174/index.html) | Two opposite signals can give a false balance. [Take the box apart and put it back together](papers/relay-2026-12-25/Inside-R174/Assembly.md) to test the detector weights. |
+
+[**R165–R175 in order**](papers/relay-2026-12-25/R165-R175.md) · [Lean index](proofs/relay141.md) · [Replay R175](papers/relay-2026-12-25/Inside-R175/Checks.md) · [All 35 studies](papers/relay-2026-12-25/README.md)
+
+<details>
+<summary>R128–R164 · Signals, moving laboratories, quantum controls and hidden interactions</summary>
+
 ## What can a shared measurement miss?
 
 **Two spins can become entangled while an observer comparing only their common motion sees no change.** [R164 · Hidden interactions](papers/relay-2026-12-25/Inside-R164/Profiles.md) shows what changes when one field acts more strongly at some sites than others. In a six-spin model, **44 exact probabilities** can reveal which groups evolve independently. Each probability takes repeated trials to estimate. The calculation assumes calibrated controls, independent preparations and two copies.
@@ -182,6 +201,8 @@ This is a finite quantum model with calibrated paths. Each point assumes no earl
 
 The checks distinguish proofs under stated assumptions, numerical examples and observations from published experiments. A common microscopic law connecting the models to matter and gravity is still missing.
 
+</details>
+
 <details>
 <summary>R128–R140 · All thirteen papers, demonstrations and archives</summary>
 
@@ -202,6 +223,9 @@ The checks distinguish proofs under stated assumptions, numerical examples and o
 | [R140](docs/signal/R140.md) | [How long can two counters keep a perfect answer?](docs/signal/Inside-R140/README.md) | [Try it](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R140/index.html) · [Checks](docs/signal/Inside-R140/Checks.md) · [ZIP](papers/signal-2026-12-25/Bounded-Observer-R140.zip) |
 
 </details>
+
+<details>
+<summary>IDA · Human decisions and the recoverability lab</summary>
 
 ### How would a person use a record?
 
@@ -229,6 +253,8 @@ The checks distinguish proofs under stated assumptions, numerical examples and o
 | [R125](docs/holding/R125.md) | [What does a fifth reader expose?](docs/holding/Inside-R125/README.md) | [Try it](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R125/index.html) · [Checks](docs/holding/Inside-R125/Checks.md) · [ZIP](papers/records-2026-12-25/Bounded-Observer-R125.zip) |
 | [R126](docs/holding/R126.md) | [When do two clocks agree?](docs/holding/Inside-R126/README.md) | [Try it](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R126/index.html) · [Checks](docs/holding/Inside-R126/Checks.md) · [ZIP](papers/records-2026-12-25/Bounded-Observer-R126.zip) |
 | [R127](docs/holding/R127.md) | [Can a detector keep an answer without choosing when to look?](docs/holding/Inside-R127/README.md) | [Try it](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R127/index.html) · [Checks](docs/holding/Inside-R127/Checks.md) · [ZIP](papers/records-2026-12-25/Bounded-Observer-R127.zip) |
+
+</details>
 
 </details>
 
@@ -598,7 +624,7 @@ The [18 December experiments](experiments/2026-12-18-records/README.md) ask whet
 
 **Gravity.** A conditional first-order equation near a rest state depends on an additional agreement between two measurements. The critical open task is to predict the body’s response and the boundary response independently in the same system. [What remains open](papers/from-inside-2026-12-17/WHAT_IS_LEFT.md)
 
-The [proof index](proofs/README.md) covers **11,926 public theorems and lemmas across 1,125 Lean files** and lists 19 private helpers separately. The [new studies](proofs/signal.md) link each Lean source to its saved report. Several statements can support a single result. The [R78–R101 verification guide](papers/return-2026-12-24/CHECKS.md) separates the local checks from the main Lean workflows.
+The [proof index](proofs/README.md) covers **12,251 public theorems and lemmas across 1,182 Lean files** and lists 19 private helpers separately. The [new studies](proofs/signal.md) link each Lean source to its saved report. Several statements can support a single result. The [R78–R101 verification guide](papers/return-2026-12-24/CHECKS.md) separates the local checks from the main Lean workflows.
 
 This is a research programme awaiting independent review. A theorem checks an implication. Nature still has to meet its assumptions. The [register](registry/claims.json) separates **P** proved under stated conditions, **D** derivation awaiting review, **H** testable hypothesis and **F** failed extension. It covers selected claims. Failures retain their names.
 

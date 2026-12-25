@@ -1,8 +1,8 @@
-# R141–R164 · Readers, recoil and signal geometry
+# R141–R175 · Readers, recoil and signal geometry
 
 [Proof directory](README.md) · [Claim crosswalk](claims.md) · [Source folder](../papers/relay-2026-12-25/)
 
-R141–R147 cover reader timing, records of a route, return costs and transmission with decay. R148–R151 compare energy splits, recoil, pulse order and reflections. R152–R155 test finite records, pulse preparation, reaction thresholds and conditions for a common signal cone. R156 asks which states one preparation can reach. R157 tests a candidate law with a fixed detector and compares energy gaps in motion. R158 asks when three tracked levels determine a mass scale. R159 studies the cost of a local reading and the conditions under which gaps imply a shared geometry. R160 reads return probabilities with equal weight on every state. R161 starts from one state and tests how far the result extends. R162 bounds the preparation needed for two moving copies. R163 separates models with identical energy spectra by switching settings. R164 reverses three pulses to test orientation and asks which interactions can remain hidden. Lean checks individual implications under stated assumptions. The apparatus, numerical tests and physical interpretation have separate arguments.
+R141–R147 cover reader timing, records of a route, return costs and transmission with decay. R148–R151 compare energy splits, recoil, pulse order and reflections. R152–R155 test finite records, pulse preparation, reaction thresholds and conditions for a common signal cone. R156 asks which states one preparation can reach. R157 tests a candidate law with a fixed detector and compares energy gaps in motion. R158 asks when three tracked levels determine a mass scale. R159 studies the cost of a local reading and the conditions under which gaps imply a shared geometry. R160 reads return probabilities with equal weight on every state. R161 starts from one state and tests how far the result extends. R162 bounds the preparation needed for two moving copies. R163 separates models with identical energy spectra by switching settings. R164 reverses three pulses to test orientation and asks which interactions can remain hidden. R165–R168 study the physical register, equilibrium and the delivery of a record. R169–R172 test common speeds, finite exchanges and time to a record. R173–R175 compare rods, signal weights and material clocks. Lean checks individual implications under stated assumptions. The apparatus, numerical tests and physical interpretation have separate arguments.
 
 ## Guides and checks
 
@@ -32,6 +32,17 @@ R141–R147 cover reader timing, records of a route, return costs and transmissi
 | [R162](../papers/relay-2026-12-25/R162.md) | [Two moving copies, a fixed number of holds](../papers/relay-2026-12-25/Inside-R162/README.md) | [Checks](../papers/relay-2026-12-25/Inside-R162/Checks.md) | 13 |
 | [R163](../papers/relay-2026-12-25/R163.md) | [Four clock ticks can separate identical energy spectra](../papers/relay-2026-12-25/Inside-R163/README.md) | [Checks](../papers/relay-2026-12-25/Inside-R163/Checks.md) | 22 |
 | [R164](../papers/relay-2026-12-25/R164.md) | [Turn the same three controls around](../papers/relay-2026-12-25/Inside-R164/README.md) | [Checks](../papers/relay-2026-12-25/Inside-R164/Checks.md) | 15 |
+| [R165](../papers/relay-2026-12-25/R165.md) | [What one shared reference can tell us about every interaction](../papers/relay-2026-12-25/Inside-R165/README.md) | [Checks](../papers/relay-2026-12-25/Inside-R165/Checks.md) | 9 |
+| [R166](../papers/relay-2026-12-25/R166.md) | [How many parts can an observer discover from inside?](../papers/relay-2026-12-25/Inside-R166/README.md) | [Checks](../papers/relay-2026-12-25/Inside-R166/Checks.md) | 46 |
+| [R167](../papers/relay-2026-12-25/R167.md) | [What equilibrium remembers, and what only a change can tell us](../papers/relay-2026-12-25/Inside-R167/README.md) | [Checks](../papers/relay-2026-12-25/Inside-R167/Checks.md) | 46 |
+| [R168](../papers/relay-2026-12-25/R168.md) | [When can an observer know enough to predict?](../papers/relay-2026-12-25/Inside-R168/README.md) | [Checks](../papers/relay-2026-12-25/Inside-R168/Checks.md) | 29 |
+| [R169](../papers/relay-2026-12-25/R169.md) | [When do different carriers measure the same spacetime?](../papers/relay-2026-12-25/Inside-R169/README.md) | [Checks](../papers/relay-2026-12-25/Inside-R169/Checks.md) | 22 |
+| [R170](../papers/relay-2026-12-25/R170.md) | [Can fields at rest tell us how waves move?](../papers/relay-2026-12-25/Inside-R170/README.md) | [Checks](../papers/relay-2026-12-25/Inside-R170/Checks.md) | 30 |
+| [R171](../papers/relay-2026-12-25/R171.md) | [Can a finite apparatus reveal the law of a wave?](../papers/relay-2026-12-25/Inside-R171/README.md) | [Checks](../papers/relay-2026-12-25/Inside-R171/Checks.md) | 26 |
+| [R172](../papers/relay-2026-12-25/R172.md) | [How fast can a record appear?](../papers/relay-2026-12-25/Inside-R172/README.md) | [Checks](../papers/relay-2026-12-25/Inside-R172/Checks.md) | 24 |
+| [R173](../papers/relay-2026-12-25/R173.md) | [Can a clock and a rod agree for the wrong reason?](../papers/relay-2026-12-25/Inside-R173/README.md) | [Checks](../papers/relay-2026-12-25/Inside-R173/Checks.md) | 40 |
+| [R174](../papers/relay-2026-12-25/R174.md) | [Can an observer’s apparatus pick out a common geometry?](../papers/relay-2026-12-25/Inside-R174/README.md) | [Checks](../papers/relay-2026-12-25/Inside-R174/Checks.md) | 28 |
+| [R175](../papers/relay-2026-12-25/R175.md) | [One running clock](../papers/relay-2026-12-25/Inside-R175/README.md) | [Checks](../papers/relay-2026-12-25/Inside-R175/Checks.md) | 25 |
 
 ## From one preparation to one detector
 
@@ -59,9 +70,11 @@ In [R163](../papers/relay-2026-12-25/Inside-R163/README.md), [`FourPaths.law`](.
 
 In [R164](../papers/relay-2026-12-25/Inside-R164/README.md), [`Turn.measurement`](../papers/relay-2026-12-25/Inside-R164/Turn.lean#L89) relates the difference in return probabilities for opposite pulse orders to the real part of a trace. [`Turn.cancellation`](../papers/relay-2026-12-25/Inside-R164/Turn.lean#L73) shows that the orientation operator has zero trace if it anticommutes with an invertible operator. The dimension test, [exchange classification](../papers/relay-2026-12-25/Inside-R164/Exchange.md) and [recovery of interactions from two control profiles](../papers/relay-2026-12-25/Inside-R164/Profiles.md) are written proofs.
 
+[R165–R175](../papers/relay-2026-12-25/R165-R175.md) follow a record from preparation to a running clock. [`Interval.spacetime`](../papers/relay-2026-12-25/Inside-R173/Interval.lean#L121) uses two distinct return comparisons to recover an interval. [`Spectrum.shell`](../papers/relay-2026-12-25/Inside-R174/Spectrum.lean#L56) proves a quadratic invariant on a calibrated path. [`Transverse.rigid`](../papers/relay-2026-12-25/Inside-R175/Transverse.lean#L81) fixes the form of a six by six symmetric matrix under the prescribed tests. The passage to a [material clock](../papers/relay-2026-12-25/Inside-R175/One.md) and the [analytic argument](../papers/relay-2026-12-25/Inside-R175/Freedom.md) are written derivations.
+
 ## Lean sources
 
-**30 sources · 370 theorems and lemmas**
+**87 sources · 695 theorems and lemmas**
 
 | Module | Purpose | Named results |
 | --- | --- | ---: |
@@ -95,6 +108,63 @@ In [R164](../papers/relay-2026-12-25/Inside-R164/README.md), [`Turn.measurement`
 | [Inside-R163.FourPaths](#inside-r163fourpaths) | Four clock ticks can separate identical energy spectra | 14 |
 | [Inside-R163.Plane](#inside-r163plane) | Four clock ticks can separate identical energy spectra | 8 |
 | [Inside-R164.Turn](#inside-r164turn) | Turn the same three controls around | 15 |
+| [Inside-R165.SharedTrace](#inside-r165sharedtrace) | What one shared reference can tell us about every interaction | 9 |
+| [Inside-R166.Cuts](#inside-r166cuts) | How many parts can an observer discover from inside? | 8 |
+| [Inside-R166.FromReturns](#inside-r166fromreturns) | How many parts can an observer discover from inside? | 4 |
+| [Inside-R166.Orientation](#inside-r166orientation) | How many parts can an observer discover from inside? | 10 |
+| [Inside-R166.Parts](#inside-r166parts) | How many parts can an observer discover from inside? | 8 |
+| [Inside-R166.Source](#inside-r166source) | How many parts can an observer discover from inside? | 8 |
+| [Inside-R166.Turns](#inside-r166turns) | How many parts can an observer discover from inside? | 8 |
+| [Inside-R167.Balance](#inside-r167balance) | What equilibrium remembers, and what only a change can tell us | 6 |
+| [Inside-R167.Edge](#inside-r167edge) | What equilibrium remembers, and what only a change can tell us | 5 |
+| [Inside-R167.Internal](#inside-r167internal) | What equilibrium remembers, and what only a change can tell us | 7 |
+| [Inside-R167.Ledger](#inside-r167ledger) | What equilibrium remembers, and what only a change can tell us | 9 |
+| [Inside-R167.Rate](#inside-r167rate) | What equilibrium remembers, and what only a change can tell us | 6 |
+| [Inside-R167.Rotor](#inside-r167rotor) | What equilibrium remembers, and what only a change can tell us | 7 |
+| [Inside-R167.Twin](#inside-r167twin) | What equilibrium remembers, and what only a change can tell us | 6 |
+| [Inside-R168.Echo](#inside-r168echo) | When can an observer know enough to predict? | 5 |
+| [Inside-R168.Front](#inside-r168front) | When can an observer know enough to predict? | 6 |
+| [Inside-R168.Future](#inside-r168future) | When can an observer know enough to predict? | 5 |
+| [Inside-R168.Memory](#inside-r168memory) | When can an observer know enough to predict? | 4 |
+| [Inside-R168.Tilt](#inside-r168tilt) | When can an observer know enough to predict? | 9 |
+| [Inside-R169.Hand](#inside-r169hand) | When do different carriers measure the same spacetime? | 4 |
+| [Inside-R169.Joint](#inside-r169joint) | When do different carriers measure the same spacetime? | 3 |
+| [Inside-R169.Scatter](#inside-r169scatter) | When do different carriers measure the same spacetime? | 6 |
+| [Inside-R169.Shell](#inside-r169shell) | When do different carriers measure the same spacetime? | 4 |
+| [Inside-R169.Tangent](#inside-r169tangent) | When do different carriers measure the same spacetime? | 5 |
+| [Inside-R170.Edge](#inside-r170edge) | Can fields at rest tell us how waves move? | 8 |
+| [Inside-R170.Orbit](#inside-r170orbit) | Can fields at rest tell us how waves move? | 7 |
+| [Inside-R170.Ray](#inside-r170ray) | Can fields at rest tell us how waves move? | 5 |
+| [Inside-R170.RestTest](#inside-r170resttest) | Can fields at rest tell us how waves move? | 6 |
+| [Inside-R170.Work](#inside-r170work) | Can fields at rest tell us how waves move? | 4 |
+| [Inside-R171.Gate](#inside-r171gate) | Can a finite apparatus reveal the law of a wave? | 4 |
+| [Inside-R171.Modes](#inside-r171modes) | Can a finite apparatus reveal the law of a wave? | 2 |
+| [Inside-R171.Moves](#inside-r171moves) | Can a finite apparatus reveal the law of a wave? | 4 |
+| [Inside-R171.Quanta](#inside-r171quanta) | Can a finite apparatus reveal the law of a wave? | 6 |
+| [Inside-R171.RestTest](#inside-r171resttest) | Can a finite apparatus reveal the law of a wave? | 6 |
+| [Inside-R171.Wave](#inside-r171wave) | Can a finite apparatus reveal the law of a wave? | 4 |
+| [Inside-R172.Arrival](#inside-r172arrival) | How fast can a record appear? | 3 |
+| [Inside-R172.Flight](#inside-r172flight) | How fast can a record appear? | 6 |
+| [Inside-R172.Law](#inside-r172law) | How fast can a record appear? | 5 |
+| [Inside-R172.Moment](#inside-r172moment) | How fast can a record appear? | 5 |
+| [Inside-R172.RecordLaw](#inside-r172recordlaw) | How fast can a record appear? | 5 |
+| [Inside-R173.Beats](#inside-r173beats) | Can a clock and a rod agree for the wrong reason? | 5 |
+| [Inside-R173.Interval](#inside-r173interval) | Can a clock and a rod agree for the wrong reason? | 6 |
+| [Inside-R173.Motion](#inside-r173motion) | Can a clock and a rod agree for the wrong reason? | 7 |
+| [Inside-R173.Phase](#inside-r173phase) | Can a clock and a rod agree for the wrong reason? | 7 |
+| [Inside-R173.Relay](#inside-r173relay) | Can a clock and a rod agree for the wrong reason? | 4 |
+| [Inside-R173.Routes](#inside-r173routes) | Can a clock and a rod agree for the wrong reason? | 6 |
+| [Inside-R173.Shell](#inside-r173shell) | Can a clock and a rod agree for the wrong reason? | 5 |
+| [Inside-R174.Holds](#inside-r174holds) | Can an observer’s apparatus pick out a common geometry? | 5 |
+| [Inside-R174.Material](#inside-r174material) | Can an observer’s apparatus pick out a common geometry? | 3 |
+| [Inside-R174.Reassembly](#inside-r174reassembly) | Can an observer’s apparatus pick out a common geometry? | 11 |
+| [Inside-R174.Slice](#inside-r174slice) | Can an observer’s apparatus pick out a common geometry? | 5 |
+| [Inside-R174.Spectrum](#inside-r174spectrum) | Can an observer’s apparatus pick out a common geometry? | 4 |
+| [Inside-R175.Curvature](#inside-r175curvature) | One running clock | 5 |
+| [Inside-R175.Feedback](#inside-r175feedback) | One running clock | 7 |
+| [Inside-R175.LocalRate](#inside-r175localrate) | One running clock | 4 |
+| [Inside-R175.Match](#inside-r175match) | One running clock | 6 |
+| [Inside-R175.Transverse](#inside-r175transverse) | One running clock | 3 |
 
 ## Inside-R141.Delay.RelayGap
 
@@ -675,3 +745,727 @@ In [R164](../papers/relay-2026-12-25/Inside-R164/README.md), [`Turn.measurement`
 | [`Turn.count`](../papers/relay-2026-12-25/Inside-R164/Turn.lean#L97) | — | — |
 | [`Turn.finite`](../papers/relay-2026-12-25/Inside-R164/Turn.lean#L100) | — | — |
 | [`Turn.pooledVariance`](../papers/relay-2026-12-25/Inside-R164/Turn.lean#L106) | — | — |
+
+## Inside-R165.SharedTrace
+
+[Open `papers/relay-2026-12-25/Inside-R165/SharedTrace.lean`](../papers/relay-2026-12-25/Inside-R165/SharedTrace.lean) · 81 lines · [Study](../papers/relay-2026-12-25/Inside-R165/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R165/SharedTrace-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`SharedTrace.readTagged`](../papers/relay-2026-12-25/Inside-R165/SharedTrace.lean#L8) | — | — |
+| [`SharedTrace.link`](../papers/relay-2026-12-25/Inside-R165/SharedTrace.lean#L13) | — | — |
+| [`SharedTrace.cancelSafe`](../papers/relay-2026-12-25/Inside-R165/SharedTrace.lean#L17) | — | — |
+| [`SharedTrace.twoProducts`](../papers/relay-2026-12-25/Inside-R165/SharedTrace.lean#L26) | — | — |
+| [`SharedTrace.transport`](../papers/relay-2026-12-25/Inside-R165/SharedTrace.lean#L31) | — | — |
+| [`SharedTrace.ambiguity`](../papers/relay-2026-12-25/Inside-R165/SharedTrace.lean#L39) | — | — |
+| [`SharedTrace.bracket`](../papers/relay-2026-12-25/Inside-R165/SharedTrace.lean#L57) | — | — |
+| [`SharedTrace.entry`](../papers/relay-2026-12-25/Inside-R165/SharedTrace.lean#L62) | — | — |
+| [`SharedTrace.select`](../papers/relay-2026-12-25/Inside-R165/SharedTrace.lean#L67) | — | — |
+
+## Inside-R166.Cuts
+
+[Open `papers/relay-2026-12-25/Inside-R166/Cuts.lean`](../papers/relay-2026-12-25/Inside-R166/Cuts.lean) · 159 lines · [Study](../papers/relay-2026-12-25/Inside-R166/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R166/Cuts-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`Cuts.flip`](../papers/relay-2026-12-25/Inside-R166/Cuts.lean#L11) | The reverse word tests whether V reverses H. V need not be a midpoint. | — |
+| [`Cuts.sideSquare`](../papers/relay-2026-12-25/Inside-R166/Cuts.lean#L40) | — | — |
+| [`Cuts.sideComm`](../papers/relay-2026-12-25/Inside-R166/Cuts.lean#L50) | — | — |
+| [`Cuts.halfTrace`](../papers/relay-2026-12-25/Inside-R166/Cuts.lean#L55) | — | — |
+| [`Cuts.keep`](../papers/relay-2026-12-25/Inside-R166/Cuts.lean#L70) | — | — |
+| [`Cuts.transfer`](../papers/relay-2026-12-25/Inside-R166/Cuts.lean#L98) | — | — |
+| [`Cuts.join`](../papers/relay-2026-12-25/Inside-R166/Cuts.lean#L118) | — | — |
+| [`Cuts.divide`](../papers/relay-2026-12-25/Inside-R166/Cuts.lean#L123) | The flip for a later split may scramble all untested questions. | — |
+
+## Inside-R166.FromReturns
+
+[Open `papers/relay-2026-12-25/Inside-R166/FromReturns.lean`](../papers/relay-2026-12-25/Inside-R166/FromReturns.lean) · 126 lines · [Study](../papers/relay-2026-12-25/Inside-R166/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R166/FromReturns-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`FromReturns.capacity`](../papers/relay-2026-12-25/Inside-R166/FromReturns.lean#L13) | The One Law and a finite table of squared returns imply divisibility of the absolute count at the identity. No matrix representation is supplied. | — |
+| [`FromReturns.binary`](../papers/relay-2026-12-25/Inside-R166/FromReturns.lean#L24) | In particular 4^n labels require the count of the whole to be a multiple of 2^n. The label group need not be commutative. | — |
+| [`FromReturns.pattern`](../papers/relay-2026-12-25/Inside-R166/FromReturns.lean#L40) | Reconstruct the axes and their signs using only word equalities, scalar readings, and the Law. No sites, coordinates, dimension or phases supplied. | — |
+| [`FromReturns.triangular`](../papers/relay-2026-12-25/Inside-R166/FromReturns.lean#L82) | Triangular record. Only previously split questions must be preserved. The flip controls need no pairing, fourth powers or mutual commutation. | — |
+
+## Inside-R166.Orientation
+
+[Open `papers/relay-2026-12-25/Inside-R166/Orientation.lean`](../papers/relay-2026-12-25/Inside-R166/Orientation.lean) · 79 lines · [Study](../papers/relay-2026-12-25/Inside-R166/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R166/Orientation-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`Orientation.difference`](../papers/relay-2026-12-25/Inside-R166/Orientation.lean#L10) | — | — |
+| [`Orientation.order`](../papers/relay-2026-12-25/Inside-R166/Orientation.lean#L15) | — | — |
+| [`Orientation.exclude`](../papers/relay-2026-12-25/Inside-R166/Orientation.lean#L21) | — | — |
+| [`Orientation.robust`](../papers/relay-2026-12-25/Inside-R166/Orientation.lean#L28) | — | — |
+| [`Orientation.mixedInjective`](../papers/relay-2026-12-25/Inside-R166/Orientation.lean#L36) | — | — |
+| [`Orientation.thermalGap`](../papers/relay-2026-12-25/Inside-R166/Orientation.lean#L45) | — | — |
+| [`Orientation.fullGap`](../papers/relay-2026-12-25/Inside-R166/Orientation.lean#L49) | — | — |
+| [`Orientation.exampleValues`](../papers/relay-2026-12-25/Inside-R166/Orientation.lean#L53) | — | — |
+| [`Orientation.combined`](../papers/relay-2026-12-25/Inside-R166/Orientation.lean#L58) | — | — |
+| [`Orientation.lock`](../papers/relay-2026-12-25/Inside-R166/Orientation.lean#L62) | — | — |
+
+## Inside-R166.Parts
+
+[Open `papers/relay-2026-12-25/Inside-R166/Parts.lean`](../papers/relay-2026-12-25/Inside-R166/Parts.lean) · 129 lines · [Study](../papers/relay-2026-12-25/Inside-R166/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R166/Parts-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`Parts.pairMul`](../papers/relay-2026-12-25/Inside-R166/Parts.lean#L18) | — | — |
+| [`Parts.pairEcho`](../papers/relay-2026-12-25/Inside-R166/Parts.lean#L23) | — | — |
+| [`Parts.pairTrace`](../papers/relay-2026-12-25/Inside-R166/Parts.lean#L30) | — | — |
+| [`Parts.same`](../papers/relay-2026-12-25/Inside-R166/Parts.lean#L35) | — | — |
+| [`Parts.whole`](../papers/relay-2026-12-25/Inside-R166/Parts.lean#L42) | — | — |
+| [`Parts.average`](../papers/relay-2026-12-25/Inside-R166/Parts.lean#L49) | — | — |
+| [`Parts.square`](../papers/relay-2026-12-25/Inside-R166/Parts.lean#L79) | — | — |
+| [`Parts.table`](../papers/relay-2026-12-25/Inside-R166/Parts.lean#L92) | — | — |
+
+## Inside-R166.Source
+
+[Open `papers/relay-2026-12-25/Inside-R166/Source.lean`](../papers/relay-2026-12-25/Inside-R166/Source.lean) · 77 lines · [Study](../papers/relay-2026-12-25/Inside-R166/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R166/Source-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`Source.left`](../papers/relay-2026-12-25/Inside-R166/Source.lean#L14) | — | — |
+| [`Source.right`](../papers/relay-2026-12-25/Inside-R166/Source.lean#L17) | — | — |
+| [`Source.cancel`](../papers/relay-2026-12-25/Inside-R166/Source.lean#L27) | — | — |
+| [`Source.chain`](../papers/relay-2026-12-25/Inside-R166/Source.lean#L32) | — | — |
+| [`Source.signs`](../papers/relay-2026-12-25/Inside-R166/Source.lean#L39) | — | — |
+| [`Source.oneTerm`](../papers/relay-2026-12-25/Inside-R166/Source.lean#L44) | — | — |
+| [`Source.twoSigns`](../papers/relay-2026-12-25/Inside-R166/Source.lean#L50) | — | — |
+| [`Source.returned`](../papers/relay-2026-12-25/Inside-R166/Source.lean#L60) | — | — |
+
+## Inside-R166.Turns
+
+[Open `papers/relay-2026-12-25/Inside-R166/Turns.lean`](../papers/relay-2026-12-25/Inside-R166/Turns.lean) · 163 lines · [Study](../papers/relay-2026-12-25/Inside-R166/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R166/Turns-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`Turns.reflect`](../papers/relay-2026-12-25/Inside-R166/Turns.lean#L21) | — | — |
+| [`Turns.midpoint`](../papers/relay-2026-12-25/Inside-R166/Turns.lean#L49) | — | — |
+| [`Turns.crossed`](../papers/relay-2026-12-25/Inside-R166/Turns.lean#L73) | — | — |
+| [`Turns.agree (Inside-R166.Turns)`](../papers/relay-2026-12-25/Inside-R166/Turns.lean#L84) | — | — |
+| [`Turns.oppose`](../papers/relay-2026-12-25/Inside-R166/Turns.lean#L99) | — | — |
+| [`Turns.scaleAxis`](../papers/relay-2026-12-25/Inside-R166/Turns.lean#L115) | — | — |
+| [`Turns.scaledZero`](../papers/relay-2026-12-25/Inside-R166/Turns.lean#L130) | — | — |
+| [`Turns.pairTest`](../papers/relay-2026-12-25/Inside-R166/Turns.lean#L134) | — | — |
+
+## Inside-R167.Balance
+
+[Open `papers/relay-2026-12-25/Inside-R167/Balance.lean`](../papers/relay-2026-12-25/Inside-R167/Balance.lean) · 89 lines · [Study](../papers/relay-2026-12-25/Inside-R167/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R167/Balance-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`Balance.strict`](../papers/relay-2026-12-25/Inside-R167/Balance.lean#L11) | — | — |
+| [`Balance.nonneg`](../papers/relay-2026-12-25/Inside-R167/Balance.lean#L23) | — | — |
+| [`Balance.account`](../papers/relay-2026-12-25/Inside-R167/Balance.lean#L32) | — | — |
+| [`Balance.equality`](../papers/relay-2026-12-25/Inside-R167/Balance.lean#L51) | — | — |
+| [`Balance.localTest`](../papers/relay-2026-12-25/Inside-R167/Balance.lean#L67) | — | — |
+| [`Balance.productLog`](../papers/relay-2026-12-25/Inside-R167/Balance.lean#L78) | — | — |
+
+## Inside-R167.Edge
+
+[Open `papers/relay-2026-12-25/Inside-R167/Edge.lean`](../papers/relay-2026-12-25/Inside-R167/Edge.lean) · 48 lines · [Study](../papers/relay-2026-12-25/Inside-R167/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R167/Edge-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`Edge.tilt`](../papers/relay-2026-12-25/Inside-R167/Edge.lean#L8) | The scalar two-tilt witness. The entropy loss and global supports are hypotheses. No commutation or spectral calculus is encoded here. | — |
+| [`Edge.radial`](../papers/relay-2026-12-25/Inside-R167/Edge.lean#L17) | Treat a radial response in the normalized trace metric. | — |
+| [`Edge.edgeGap`](../papers/relay-2026-12-25/Inside-R167/Edge.lean#L26) | — | — |
+| [`Edge.sampled`](../papers/relay-2026-12-25/Inside-R167/Edge.lean#L37) | — | — |
+| [`Edge.sampledSmall`](../papers/relay-2026-12-25/Inside-R167/Edge.lean#L40) | — | — |
+
+## Inside-R167.Internal
+
+[Open `papers/relay-2026-12-25/Inside-R167/Internal.lean`](../papers/relay-2026-12-25/Inside-R167/Internal.lean) · 77 lines · [Study](../papers/relay-2026-12-25/Inside-R167/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R167/Internal-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`Internal.mulMirror`](../papers/relay-2026-12-25/Inside-R167/Internal.lean#L12) | — | — |
+| [`Internal.adjMirror`](../papers/relay-2026-12-25/Inside-R167/Internal.lean#L16) | — | — |
+| [`Internal.listMirror`](../papers/relay-2026-12-25/Inside-R167/Internal.lean#L20) | — | — |
+| [`Internal.sameRecord`](../papers/relay-2026-12-25/Inside-R167/Internal.lean#L29) | — | — |
+| [`Internal.reverseGenerator`](../papers/relay-2026-12-25/Inside-R167/Internal.lean#L37) | — | — |
+| [`Internal.spread`](../papers/relay-2026-12-25/Inside-R167/Internal.lean#L46) | — | — |
+| [`Internal.hiddenTime`](../papers/relay-2026-12-25/Inside-R167/Internal.lean#L61) | — | — |
+
+## Inside-R167.Ledger
+
+[Open `papers/relay-2026-12-25/Inside-R167/Ledger.lean`](../papers/relay-2026-12-25/Inside-R167/Ledger.lean) · 162 lines · [Study](../papers/relay-2026-12-25/Inside-R167/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R167/Ledger-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`Ledger.complete`](../papers/relay-2026-12-25/Inside-R167/Ledger.lean#L12) | — | — |
+| [`Ledger.positive (Inside-R167.Ledger)`](../papers/relay-2026-12-25/Inside-R167/Ledger.lean#L38) | — | — |
+| [`Ledger.empty`](../papers/relay-2026-12-25/Inside-R167/Ledger.lean#L41) | — | — |
+| [`Ledger.adjoint`](../papers/relay-2026-12-25/Inside-R167/Ledger.lean#L46) | — | — |
+| [`Ledger.splitMass`](../papers/relay-2026-12-25/Inside-R167/Ledger.lean#L50) | — | — |
+| [`Ledger.sumColumn`](../papers/relay-2026-12-25/Inside-R167/Ledger.lean#L58) | — | — |
+| [`Ledger.sumRow`](../papers/relay-2026-12-25/Inside-R167/Ledger.lean#L66) | — | — |
+| [`Ledger.conserved`](../papers/relay-2026-12-25/Inside-R167/Ledger.lean#L75) | — | — |
+| [`Ledger.fromLaw`](../papers/relay-2026-12-25/Inside-R167/Ledger.lean#L100) | From the One Law, labelled sharp questions with a complete count, local log-probability tests, and a reversible word. No transition law is supplied. | — |
+
+## Inside-R167.Rate
+
+[Open `papers/relay-2026-12-25/Inside-R167/Rate.lean`](../papers/relay-2026-12-25/Inside-R167/Rate.lean) · 121 lines · [Study](../papers/relay-2026-12-25/Inside-R167/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R167/Rate-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`Rate.outside`](../papers/relay-2026-12-25/Inside-R167/Rate.lean#L11) | — | — |
+| [`Rate.interior`](../papers/relay-2026-12-25/Inside-R167/Rate.lean#L21) | — | — |
+| [`Rate.bound`](../papers/relay-2026-12-25/Inside-R167/Rate.lean#L34) | — | — |
+| [`Rate.tends`](../papers/relay-2026-12-25/Inside-R167/Rate.lean#L59) | — | — |
+| [`Rate.step`](../papers/relay-2026-12-25/Inside-R167/Rate.lean#L70) | — | — |
+| [`Rate.convergence`](../papers/relay-2026-12-25/Inside-R167/Rate.lean#L93) | The entropy proof supplies these scalar conditions. The discrete conclusion needs no uniform spectral gap for full density matrices near the boundary. | — |
+
+## Inside-R167.Rotor
+
+[Open `papers/relay-2026-12-25/Inside-R167/Rotor.lean`](../papers/relay-2026-12-25/Inside-R167/Rotor.lean) · 84 lines · [Study](../papers/relay-2026-12-25/Inside-R167/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R167/Rotor-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`Rotor.changeBase`](../papers/relay-2026-12-25/Inside-R167/Rotor.lean#L14) | Rebase a complete schedule at any initial phase. | — |
+| [`Rotor.rephase`](../papers/relay-2026-12-25/Inside-R167/Rotor.lean#L18) | — | — |
+| [`Rotor.nextStep`](../papers/relay-2026-12-25/Inside-R167/Rotor.lean#L25) | — | — |
+| [`Rotor.orbit`](../papers/relay-2026-12-25/Inside-R167/Rotor.lean#L30) | — | — |
+| [`Rotor.uniform`](../papers/relay-2026-12-25/Inside-R167/Rotor.lean#L37) | On a transitive shell, every input gets the same complete-cycle score. | — |
+| [`Rotor.fullCycle`](../papers/relay-2026-12-25/Inside-R167/Rotor.lean#L51) | — | — |
+| [`Rotor.series`](../papers/relay-2026-12-25/Inside-R167/Rotor.lean#L64) | Equality of the first two costs and all adjacent fusion balances. | — |
+
+## Inside-R167.Twin
+
+[Open `papers/relay-2026-12-25/Inside-R167/Twin.lean`](../papers/relay-2026-12-25/Inside-R167/Twin.lean) · 77 lines · [Study](../papers/relay-2026-12-25/Inside-R167/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R167/Twin-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`Twin.prop`](../papers/relay-2026-12-25/Inside-R167/Twin.lean#L11) | Zero exchange disagreement forces the two tables to differ only by scale. | — |
+| [`Twin.sameSize`](../papers/relay-2026-12-25/Inside-R167/Twin.lean#L17) | — | — |
+| [`Twin.rigid`](../papers/relay-2026-12-25/Inside-R167/Twin.lean#L27) | — | — |
+| [`Twin.amplitude`](../papers/relay-2026-12-25/Inside-R167/Twin.lean#L52) | — | — |
+| [`Twin.detection`](../papers/relay-2026-12-25/Inside-R167/Twin.lean#L56) | — | — |
+| [`Twin.calibrate`](../papers/relay-2026-12-25/Inside-R167/Twin.lean#L63) | Opposite references eliminate the unknown common timing scale. | — |
+
+## Inside-R168.Echo
+
+[Open `papers/relay-2026-12-25/Inside-R168/Echo.lean`](../papers/relay-2026-12-25/Inside-R168/Echo.lean) · 67 lines · [Study](../papers/relay-2026-12-25/Inside-R168/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R168/Echo-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`Echo.defect (Inside-R168.Echo)`](../papers/relay-2026-12-25/Inside-R168/Echo.lean#L12) | Compression of a local isometric dilation into the part which is read back and the part which goes to an unobserved register. | — |
+| [`Echo.insertion`](../papers/relay-2026-12-25/Inside-R168/Echo.lean#L22) | — | — |
+| [`Echo.slack`](../papers/relay-2026-12-25/Inside-R168/Echo.lean#L31) | — | — |
+| [`Echo.error`](../papers/relay-2026-12-25/Inside-R168/Echo.lean#L37) | — | — |
+| [`Echo.pair`](../papers/relay-2026-12-25/Inside-R168/Echo.lean#L48) | The first-order cost of the hidden register is absorbed by the slack of the visible contraction. The estimate is uniform in M. | — |
+
+## Inside-R168.Front
+
+[Open `papers/relay-2026-12-25/Inside-R168/Front.lean`](../papers/relay-2026-12-25/Inside-R168/Front.lean) · 72 lines · [Study](../papers/relay-2026-12-25/Inside-R168/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R168/Front-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`Front.path`](../papers/relay-2026-12-25/Inside-R168/Front.lean#L11) | Each step updates a weighted norm. The step maps and rates may vary. | — |
+| [`Front.detect`](../papers/relay-2026-12-25/Inside-R168/Front.lean#L21) | — | — |
+| [`Front.optimize`](../papers/relay-2026-12-25/Inside-R168/Front.lean#L32) | — | — |
+| [`Front.excludes`](../papers/relay-2026-12-25/Inside-R168/Front.lean#L39) | — | — |
+| [`Front.productLower`](../papers/relay-2026-12-25/Inside-R168/Front.lean#L48) | — | — |
+| [`Front.witnesses`](../papers/relay-2026-12-25/Inside-R168/Front.lean#L58) | — | — |
+
+## Inside-R168.Future
+
+[Open `papers/relay-2026-12-25/Inside-R168/Future.lean`](../papers/relay-2026-12-25/Inside-R168/Future.lean) · 70 lines · [Study](../papers/relay-2026-12-25/Inside-R168/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R168/Future-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`Future.below`](../papers/relay-2026-12-25/Inside-R168/Future.lean#L5) | — | — |
+| [`Future.above`](../papers/relay-2026-12-25/Inside-R168/Future.lean#L9) | — | — |
+| [`Future.bounds`](../papers/relay-2026-12-25/Inside-R168/Future.lean#L27) | — | — |
+| [`Future.gap`](../papers/relay-2026-12-25/Inside-R168/Future.lean#L49) | — | — |
+| [`Future.robust`](../papers/relay-2026-12-25/Inside-R168/Future.lean#L57) | — | — |
+
+## Inside-R168.Memory
+
+[Open `papers/relay-2026-12-25/Inside-R168/Memory.lean`](../papers/relay-2026-12-25/Inside-R168/Memory.lean) · 62 lines · [Study](../papers/relay-2026-12-25/Inside-R168/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R168/Memory-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`Memory.hidden`](../papers/relay-2026-12-25/Inside-R168/Memory.lean#L9) | — | — |
+| [`Memory.iff_closed`](../papers/relay-2026-12-25/Inside-R168/Memory.lean#L18) | — | — |
+| [`Memory.noHistory`](../papers/relay-2026-12-25/Inside-R168/Memory.lean#L27) | — | — |
+| [`Memory.total`](../papers/relay-2026-12-25/Inside-R168/Memory.lean#L42) | A switch-dependent accumulated error bound. | — |
+
+## Inside-R168.Tilt
+
+[Open `papers/relay-2026-12-25/Inside-R168/Tilt.lean`](../papers/relay-2026-12-25/Inside-R168/Tilt.lean) · 108 lines · [Study](../papers/relay-2026-12-25/Inside-R168/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R168/Tilt-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`Tilt.plane`](../papers/relay-2026-12-25/Inside-R168/Tilt.lean#L13) | The eigenvalue bound for the real two by two comparison. | — |
+| [`Tilt.band`](../papers/relay-2026-12-25/Inside-R168/Tilt.lean#L28) | — | — |
+| [`Tilt.rotated`](../papers/relay-2026-12-25/Inside-R168/Tilt.lean#L38) | — | — |
+| [`Tilt.bilinear`](../papers/relay-2026-12-25/Inside-R168/Tilt.lean#L45) | — | — |
+| [`Tilt.parts`](../papers/relay-2026-12-25/Inside-R168/Tilt.lean#L51) | — | — |
+| [`Tilt.cross`](../papers/relay-2026-12-25/Inside-R168/Tilt.lean#L56) | — | — |
+| [`Tilt.half`](../papers/relay-2026-12-25/Inside-R168/Tilt.lean#L61) | — | — |
+| [`Tilt.comparison`](../papers/relay-2026-12-25/Inside-R168/Tilt.lean#L70) | A tilted real symmetric nearest-layer step has growth at most p\*c + sqrt(a^2+(p\*s)^2). Inputs Q,H,K are the centered operator, its off-diagonal sum and the signed off-diagonal difference. | — |
+| [`Tilt.grows`](../papers/relay-2026-12-25/Inside-R168/Tilt.lean#L89) | — | — |
+
+## Inside-R169.Hand
+
+[Open `papers/relay-2026-12-25/Inside-R169/Hand.lean`](../papers/relay-2026-12-25/Inside-R169/Hand.lean) · 56 lines · [Study](../papers/relay-2026-12-25/Inside-R169/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R169/Hand-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`Hand.cap`](../papers/relay-2026-12-25/Inside-R169/Hand.lean#L7) | Combined mass term M, handed slope J and nonnegative quadratic allowance D. | — |
+| [`Hand.edge`](../papers/relay-2026-12-25/Inside-R169/Hand.lean#L18) | — | — |
+| [`Hand.separate`](../papers/relay-2026-12-25/Inside-R169/Hand.lean#L24) | — | — |
+| [`Hand.planes`](../papers/relay-2026-12-25/Inside-R169/Hand.lean#L35) | Values on the coordinate planes determine all but the cubic term. | — |
+
+## Inside-R169.Joint
+
+[Open `papers/relay-2026-12-25/Inside-R169/Joint.lean`](../papers/relay-2026-12-25/Inside-R169/Joint.lean) · 69 lines · [Study](../papers/relay-2026-12-25/Inside-R169/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R169/Joint-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`Joint.contact`](../papers/relay-2026-12-25/Inside-R169/Joint.lean#L11) | — | — |
+| [`Joint.gram`](../papers/relay-2026-12-25/Inside-R169/Joint.lean#L23) | — | — |
+| [`Joint.common`](../papers/relay-2026-12-25/Inside-R169/Joint.lean#L32) | Recover one form for an affine square law and every tested field polarization. The last two inputs identify where the calibrated velocity bounds touch. | — |
+
+## Inside-R169.Scatter
+
+[Open `papers/relay-2026-12-25/Inside-R169/Scatter.lean`](../papers/relay-2026-12-25/Inside-R169/Scatter.lean) · 81 lines · [Study](../papers/relay-2026-12-25/Inside-R169/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R169/Scatter-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`Scatter.odd`](../papers/relay-2026-12-25/Inside-R169/Scatter.lean#L17) | — | — |
+| [`Scatter.split`](../papers/relay-2026-12-25/Inside-R169/Scatter.lean#L29) | — | — |
+| [`Scatter.zero_of_squares`](../papers/relay-2026-12-25/Inside-R169/Scatter.lean#L38) | — | — |
+| [`Scatter.certify`](../papers/relay-2026-12-25/Inside-R169/Scatter.lean#L45) | — | — |
+| [`Scatter.persistent`](../papers/relay-2026-12-25/Inside-R169/Scatter.lean#L64) | — | — |
+| [`Scatter.error`](../papers/relay-2026-12-25/Inside-R169/Scatter.lean#L70) | — | — |
+
+## Inside-R169.Shell
+
+[Open `papers/relay-2026-12-25/Inside-R169/Shell.lean`](../papers/relay-2026-12-25/Inside-R169/Shell.lean) · 90 lines · [Study](../papers/relay-2026-12-25/Inside-R169/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R169/Shell-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`Shell.mix`](../papers/relay-2026-12-25/Inside-R169/Shell.lean#L13) | — | — |
+| [`Shell.contract`](../papers/relay-2026-12-25/Inside-R169/Shell.lean#L23) | — | — |
+| [`Shell.from_readings`](../papers/relay-2026-12-25/Inside-R169/Shell.lean#L28) | Q is the centered symmetric product. The two numbers pool all tested directions. | — |
+| [`Shell.square_law`](../papers/relay-2026-12-25/Inside-R169/Shell.lean#L65) | — | — |
+
+## Inside-R169.Tangent
+
+[Open `papers/relay-2026-12-25/Inside-R169/Tangent.lean`](../papers/relay-2026-12-25/Inside-R169/Tangent.lean) · 92 lines · [Study](../papers/relay-2026-12-25/Inside-R169/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R169/Tangent-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`Tangent.floor_and_bias`](../papers/relay-2026-12-25/Inside-R169/Tangent.lean#L8) | — | — |
+| [`Tangent.zero_slope`](../papers/relay-2026-12-25/Inside-R169/Tangent.lean#L22) | — | — |
+| [`Tangent.mixed`](../papers/relay-2026-12-25/Inside-R169/Tangent.lean#L29) | — | — |
+| [`Tangent.all_entries`](../papers/relay-2026-12-25/Inside-R169/Tangent.lean#L42) | One pooled static equality under positivity for both ends and supported tilts. i,j are basis directions and k ranges over the tested polarizations. | — |
+| [`Tangent.spread`](../papers/relay-2026-12-25/Inside-R169/Tangent.lean#L71) | — | — |
+
+## Inside-R170.Edge
+
+[Open `papers/relay-2026-12-25/Inside-R170/Edge.lean`](../papers/relay-2026-12-25/Inside-R170/Edge.lean) · 147 lines · [Study](../papers/relay-2026-12-25/Inside-R170/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R170/Edge-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`Edge.lower`](../papers/relay-2026-12-25/Inside-R170/Edge.lean#L12) | — | — |
+| [`Edge.expand`](../papers/relay-2026-12-25/Inside-R170/Edge.lean#L38) | — | — |
+| [`Edge.cost`](../papers/relay-2026-12-25/Inside-R170/Edge.lean#L53) | — | — |
+| [`Edge.ratio`](../papers/relay-2026-12-25/Inside-R170/Edge.lean#L67) | — | — |
+| [`Edge.cones`](../papers/relay-2026-12-25/Inside-R170/Edge.lean#L81) | — | — |
+| [`Edge.zero_slope`](../papers/relay-2026-12-25/Inside-R170/Edge.lean#L91) | — | — |
+| [`Edge.shift`](../papers/relay-2026-12-25/Inside-R170/Edge.lean#L98) | — | — |
+| [`Edge.rigid`](../papers/relay-2026-12-25/Inside-R170/Edge.lean#L105) | — | — |
+
+## Inside-R170.Orbit
+
+[Open `papers/relay-2026-12-25/Inside-R170/Orbit.lean`](../papers/relay-2026-12-25/Inside-R170/Orbit.lean) · 126 lines · [Study](../papers/relay-2026-12-25/Inside-R170/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R170/Orbit-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`Orbit.separate`](../papers/relay-2026-12-25/Inside-R170/Orbit.lean#L34) | — | — |
+| [`Orbit.launch`](../papers/relay-2026-12-25/Inside-R170/Orbit.lean#L39) | — | — |
+| [`Orbit.impulse`](../papers/relay-2026-12-25/Inside-R170/Orbit.lean#L43) | — | — |
+| [`Orbit.step`](../papers/relay-2026-12-25/Inside-R170/Orbit.lean#L63) | — | — |
+| [`Orbit.start`](../papers/relay-2026-12-25/Inside-R170/Orbit.lean#L72) | — | — |
+| [`Orbit.transport`](../papers/relay-2026-12-25/Inside-R170/Orbit.lean#L76) | — | — |
+| [`Orbit.tangent`](../papers/relay-2026-12-25/Inside-R170/Orbit.lean#L104) | — | — |
+
+## Inside-R170.Ray
+
+[Open `papers/relay-2026-12-25/Inside-R170/Ray.lean`](../papers/relay-2026-12-25/Inside-R170/Ray.lean) · 71 lines · [Study](../papers/relay-2026-12-25/Inside-R170/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R170/Ray-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`Ray.euler`](../papers/relay-2026-12-25/Inside-R170/Ray.lean#L11) | — | — |
+| [`Ray.scale`](../papers/relay-2026-12-25/Inside-R170/Ray.lean#L15) | — | — |
+| [`Ray.linear`](../papers/relay-2026-12-25/Inside-R170/Ray.lean#L31) | — | — |
+| [`Ray.energy`](../papers/relay-2026-12-25/Inside-R170/Ray.lean#L45) | — | — |
+| [`Ray.closure`](../papers/relay-2026-12-25/Inside-R170/Ray.lean#L62) | — | — |
+
+## Inside-R170.RestTest
+
+[Open `papers/relay-2026-12-25/Inside-R170/RestTest.lean`](../papers/relay-2026-12-25/Inside-R170/RestTest.lean) · 152 lines · [Study](../papers/relay-2026-12-25/Inside-R170/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R170/RestTest-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`RestTest.factor (Inside-R170.RestTest)`](../papers/relay-2026-12-25/Inside-R170/RestTest.lean#L12) | — | — |
+| [`RestTest.descent (Inside-R170.RestTest)`](../papers/relay-2026-12-25/Inside-R170/RestTest.lean#L37) | — | — |
+| [`RestTest.extremum (Inside-R170.RestTest)`](../papers/relay-2026-12-25/Inside-R170/RestTest.lean#L65) | — | — |
+| [`RestTest.bound (Inside-R170.RestTest)`](../papers/relay-2026-12-25/Inside-R170/RestTest.lean#L81) | — | — |
+| [`RestTest.recover (Inside-R170.RestTest)`](../papers/relay-2026-12-25/Inside-R170/RestTest.lean#L130) | — | — |
+| [`RestTest.exact_rest (Inside-R170.RestTest)`](../papers/relay-2026-12-25/Inside-R170/RestTest.lean#L140) | — | — |
+
+## Inside-R170.Work
+
+[Open `papers/relay-2026-12-25/Inside-R170/Work.lean`](../papers/relay-2026-12-25/Inside-R170/Work.lean) · 101 lines · [Study](../papers/relay-2026-12-25/Inside-R170/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R170/Work-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`Work.second`](../papers/relay-2026-12-25/Inside-R170/Work.lean#L11) | — | — |
+| [`Work.slope`](../papers/relay-2026-12-25/Inside-R170/Work.lean#L52) | — | — |
+| [`Work.stable`](../papers/relay-2026-12-25/Inside-R170/Work.lean#L61) | — | — |
+| [`Work.from_work`](../papers/relay-2026-12-25/Inside-R170/Work.lean#L95) | — | — |
+
+## Inside-R171.Gate
+
+[Open `papers/relay-2026-12-25/Inside-R171/Gate.lean`](../papers/relay-2026-12-25/Inside-R171/Gate.lean) · 53 lines · [Study](../papers/relay-2026-12-25/Inside-R171/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R171/Gate-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`Gate.oneWay`](../papers/relay-2026-12-25/Inside-R171/Gate.lean#L16) | — | — |
+| [`Gate.budget`](../papers/relay-2026-12-25/Inside-R171/Gate.lean#L22) | — | — |
+| [`Gate.noGain`](../papers/relay-2026-12-25/Inside-R171/Gate.lean#L36) | — | — |
+| [`Gate.equal`](../papers/relay-2026-12-25/Inside-R171/Gate.lean#L44) | — | — |
+
+## Inside-R171.Modes
+
+[Open `papers/relay-2026-12-25/Inside-R171/Modes.lean`](../papers/relay-2026-12-25/Inside-R171/Modes.lean) · 40 lines · [Study](../papers/relay-2026-12-25/Inside-R171/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R171/Modes-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`Modes.square`](../papers/relay-2026-12-25/Inside-R171/Modes.lean#L14) | — | — |
+| [`Modes.acceleration`](../papers/relay-2026-12-25/Inside-R171/Modes.lean#L23) | — | — |
+
+## Inside-R171.Moves
+
+[Open `papers/relay-2026-12-25/Inside-R171/Moves.lean`](../papers/relay-2026-12-25/Inside-R171/Moves.lean) · 84 lines · [Study](../papers/relay-2026-12-25/Inside-R171/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R171/Moves-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`Moves.along`](../papers/relay-2026-12-25/Inside-R171/Moves.lean#L37) | — | — |
+| [`Moves.inside`](../papers/relay-2026-12-25/Inside-R171/Moves.lean#L40) | — | — |
+| [`Moves.slope`](../papers/relay-2026-12-25/Inside-R171/Moves.lean#L45) | — | — |
+| [`Moves.mixed`](../papers/relay-2026-12-25/Inside-R171/Moves.lean#L53) | — | — |
+
+## Inside-R171.Quanta
+
+[Open `papers/relay-2026-12-25/Inside-R171/Quanta.lean`](../papers/relay-2026-12-25/Inside-R171/Quanta.lean) · 66 lines · [Study](../papers/relay-2026-12-25/Inside-R171/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R171/Quanta-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`Quanta.charges`](../papers/relay-2026-12-25/Inside-R171/Quanta.lean#L11) | — | — |
+| [`Quanta.gap`](../papers/relay-2026-12-25/Inside-R171/Quanta.lean#L14) | — | — |
+| [`Quanta.residual`](../papers/relay-2026-12-25/Inside-R171/Quanta.lean#L28) | — | — |
+| [`Quanta.quadratic`](../papers/relay-2026-12-25/Inside-R171/Quanta.lean#L33) | — | — |
+| [`Quanta.rotor_phase`](../papers/relay-2026-12-25/Inside-R171/Quanta.lean#L38) | — | — |
+| [`Quanta.mirror`](../papers/relay-2026-12-25/Inside-R171/Quanta.lean#L47) | — | — |
+
+## Inside-R171.RestTest
+
+[Open `papers/relay-2026-12-25/Inside-R171/RestTest.lean`](../papers/relay-2026-12-25/Inside-R171/RestTest.lean) · 154 lines · [Study](../papers/relay-2026-12-25/Inside-R171/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R171/RestTest-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`RestTest.factor (Inside-R171.RestTest)`](../papers/relay-2026-12-25/Inside-R171/RestTest.lean#L14) | — | — |
+| [`RestTest.descent (Inside-R171.RestTest)`](../papers/relay-2026-12-25/Inside-R171/RestTest.lean#L39) | — | — |
+| [`RestTest.extremum (Inside-R171.RestTest)`](../papers/relay-2026-12-25/Inside-R171/RestTest.lean#L67) | — | — |
+| [`RestTest.bound (Inside-R171.RestTest)`](../papers/relay-2026-12-25/Inside-R171/RestTest.lean#L83) | — | — |
+| [`RestTest.recover (Inside-R171.RestTest)`](../papers/relay-2026-12-25/Inside-R171/RestTest.lean#L132) | — | — |
+| [`RestTest.exact_rest (Inside-R171.RestTest)`](../papers/relay-2026-12-25/Inside-R171/RestTest.lean#L142) | — | — |
+
+## Inside-R171.Wave
+
+[Open `papers/relay-2026-12-25/Inside-R171/Wave.lean`](../papers/relay-2026-12-25/Inside-R171/Wave.lean) · 59 lines · [Study](../papers/relay-2026-12-25/Inside-R171/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R171/Wave-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`Wave.separate`](../papers/relay-2026-12-25/Inside-R171/Wave.lean#L13) | — | — |
+| [`Wave.impulse`](../papers/relay-2026-12-25/Inside-R171/Wave.lean#L18) | — | — |
+| [`Wave.same`](../papers/relay-2026-12-25/Inside-R171/Wave.lean#L38) | — | — |
+| [`Wave.common`](../papers/relay-2026-12-25/Inside-R171/Wave.lean#L46) | — | — |
+
+## Inside-R172.Arrival
+
+[Open `papers/relay-2026-12-25/Inside-R172/Arrival.lean`](../papers/relay-2026-12-25/Inside-R172/Arrival.lean) · 64 lines · [Study](../papers/relay-2026-12-25/Inside-R172/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R172/Arrival-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`Arrival.finish`](../papers/relay-2026-12-25/Inside-R172/Arrival.lean#L17) | — | — |
+| [`Arrival.pairing`](../papers/relay-2026-12-25/Inside-R172/Arrival.lean#L25) | — | — |
+| [`Arrival.record`](../papers/relay-2026-12-25/Inside-R172/Arrival.lean#L39) | — | — |
+
+## Inside-R172.Flight
+
+[Open `papers/relay-2026-12-25/Inside-R172/Flight.lean`](../papers/relay-2026-12-25/Inside-R172/Flight.lean) · 105 lines · [Study](../papers/relay-2026-12-25/Inside-R172/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R172/Flight-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`Flight.derivative`](../papers/relay-2026-12-25/Inside-R172/Flight.lean#L20) | — | — |
+| [`Flight.solves`](../papers/relay-2026-12-25/Inside-R172/Flight.lean#L38) | — | — |
+| [`Flight.bound`](../papers/relay-2026-12-25/Inside-R172/Flight.lean#L54) | — | — |
+| [`Flight.launch`](../papers/relay-2026-12-25/Inside-R172/Flight.lean#L66) | — | — |
+| [`Flight.unique`](../papers/relay-2026-12-25/Inside-R172/Flight.lean#L70) | — | — |
+| [`Flight.transfer`](../papers/relay-2026-12-25/Inside-R172/Flight.lean#L89) | — | — |
+
+## Inside-R172.Law
+
+[Open `papers/relay-2026-12-25/Inside-R172/Law.lean`](../papers/relay-2026-12-25/Inside-R172/Law.lean) · 78 lines · [Study](../papers/relay-2026-12-25/Inside-R172/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R172/Law-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`Law.expand`](../papers/relay-2026-12-25/Inside-R172/Law.lean#L9) | — | — |
+| [`Law.collapse`](../papers/relay-2026-12-25/Inside-R172/Law.lean#L31) | — | — |
+| [`Law.shape`](../papers/relay-2026-12-25/Inside-R172/Law.lean#L49) | — | — |
+| [`Law.chord`](../papers/relay-2026-12-25/Inside-R172/Law.lean#L54) | — | — |
+| [`Law.probability`](../papers/relay-2026-12-25/Inside-R172/Law.lean#L68) | — | — |
+
+## Inside-R172.Moment
+
+[Open `papers/relay-2026-12-25/Inside-R172/Moment.lean`](../papers/relay-2026-12-25/Inside-R172/Moment.lean) · 121 lines · [Study](../papers/relay-2026-12-25/Inside-R172/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R172/Moment-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`Moment.step`](../papers/relay-2026-12-25/Inside-R172/Moment.lean#L13) | — | — |
+| [`Moment.sign`](../papers/relay-2026-12-25/Inside-R172/Moment.lean#L26) | — | — |
+| [`Moment.grid`](../papers/relay-2026-12-25/Inside-R172/Moment.lean#L67) | — | — |
+| [`Moment.filled`](../papers/relay-2026-12-25/Inside-R172/Moment.lean#L80) | — | — |
+| [`Moment.speed`](../papers/relay-2026-12-25/Inside-R172/Moment.lean#L110) | — | — |
+
+## Inside-R172.RecordLaw
+
+[Open `papers/relay-2026-12-25/Inside-R172/RecordLaw.lean`](../papers/relay-2026-12-25/Inside-R172/RecordLaw.lean) · 134 lines · [Study](../papers/relay-2026-12-25/Inside-R172/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R172/RecordLaw-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`RecordLaw.algebra`](../papers/relay-2026-12-25/Inside-R172/RecordLaw.lean#L15) | — | — |
+| [`RecordLaw.spectral`](../papers/relay-2026-12-25/Inside-R172/RecordLaw.lean#L47) | — | — |
+| [`RecordLaw.falling`](../papers/relay-2026-12-25/Inside-R172/RecordLaw.lean#L72) | — | — |
+| [`RecordLaw.convertMoments`](../papers/relay-2026-12-25/Inside-R172/RecordLaw.lean#L85) | — | — |
+| [`RecordLaw.optimum`](../papers/relay-2026-12-25/Inside-R172/RecordLaw.lean#L101) | — | — |
+
+## Inside-R173.Beats
+
+[Open `papers/relay-2026-12-25/Inside-R173/Beats.lean`](../papers/relay-2026-12-25/Inside-R173/Beats.lean) · 64 lines · [Study](../papers/relay-2026-12-25/Inside-R173/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R173/Beats-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`Beats.anchored`](../papers/relay-2026-12-25/Inside-R173/Beats.lean#L11) | — | — |
+| [`Beats.envelope`](../papers/relay-2026-12-25/Inside-R173/Beats.lean#L19) | — | — |
+| [`Beats.direction`](../papers/relay-2026-12-25/Inside-R173/Beats.lean#L28) | — | — |
+| [`Beats.mass`](../papers/relay-2026-12-25/Inside-R173/Beats.lean#L37) | — | — |
+| [`Beats.conjugates`](../papers/relay-2026-12-25/Inside-R173/Beats.lean#L53) | — | — |
+
+## Inside-R173.Interval
+
+[Open `papers/relay-2026-12-25/Inside-R173/Interval.lean`](../papers/relay-2026-12-25/Inside-R173/Interval.lean) · 140 lines · [Study](../papers/relay-2026-12-25/Inside-R173/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R173/Interval-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`Interval.fit`](../papers/relay-2026-12-25/Inside-R173/Interval.lean#L42) | — | — |
+| [`Interval.value`](../papers/relay-2026-12-25/Inside-R173/Interval.lean#L47) | — | — |
+| [`Interval.gap`](../papers/relay-2026-12-25/Inside-R173/Interval.lean#L55) | — | — |
+| [`Interval.toShot`](../papers/relay-2026-12-25/Inside-R173/Interval.lean#L72) | — | — |
+| [`Interval.reduce`](../papers/relay-2026-12-25/Inside-R173/Interval.lean#L108) | — | — |
+| [`Interval.spacetime`](../papers/relay-2026-12-25/Inside-R173/Interval.lean#L121) | — | — |
+
+## Inside-R173.Motion
+
+[Open `papers/relay-2026-12-25/Inside-R173/Motion.lean`](../papers/relay-2026-12-25/Inside-R173/Motion.lean) · 96 lines · [Study](../papers/relay-2026-12-25/Inside-R173/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R173/Motion-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`Motion.center`](../papers/relay-2026-12-25/Inside-R173/Motion.lean#L22) | — | — |
+| [`Motion.square`](../papers/relay-2026-12-25/Inside-R173/Motion.lean#L27) | — | — |
+| [`Motion.positive`](../papers/relay-2026-12-25/Inside-R173/Motion.lean#L37) | — | — |
+| [`Motion.reading`](../papers/relay-2026-12-25/Inside-R173/Motion.lean#L46) | — | — |
+| [`Motion.pair`](../papers/relay-2026-12-25/Inside-R173/Motion.lean#L58) | — | — |
+| [`Motion.interval`](../papers/relay-2026-12-25/Inside-R173/Motion.lean#L72) | — | — |
+| [`Motion.other`](../papers/relay-2026-12-25/Inside-R173/Motion.lean#L82) | — | — |
+
+## Inside-R173.Phase
+
+[Open `papers/relay-2026-12-25/Inside-R173/Phase.lean`](../papers/relay-2026-12-25/Inside-R173/Phase.lean) · 113 lines · [Study](../papers/relay-2026-12-25/Inside-R173/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R173/Phase-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`Phase.first`](../papers/relay-2026-12-25/Inside-R173/Phase.lean#L10) | — | — |
+| [`Phase.second`](../papers/relay-2026-12-25/Inside-R173/Phase.lean#L20) | — | — |
+| [`Phase.support`](../papers/relay-2026-12-25/Inside-R173/Phase.lean#L33) | — | — |
+| [`Phase.response`](../papers/relay-2026-12-25/Inside-R173/Phase.lean#L60) | — | — |
+| [`Phase.diagonal`](../papers/relay-2026-12-25/Inside-R173/Phase.lean#L78) | — | — |
+| [`Phase.factor`](../papers/relay-2026-12-25/Inside-R173/Phase.lean#L88) | — | — |
+| [`Phase.carrier`](../papers/relay-2026-12-25/Inside-R173/Phase.lean#L99) | — | — |
+
+## Inside-R173.Relay
+
+[Open `papers/relay-2026-12-25/Inside-R173/Relay.lean`](../papers/relay-2026-12-25/Inside-R173/Relay.lean) · 63 lines · [Study](../papers/relay-2026-12-25/Inside-R173/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R173/Relay-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`Relay.close`](../papers/relay-2026-12-25/Inside-R173/Relay.lean#L11) | — | — |
+| [`Relay.bound (Inside-R173.Relay)`](../papers/relay-2026-12-25/Inside-R173/Relay.lean#L25) | — | — |
+| [`Relay.transfer`](../papers/relay-2026-12-25/Inside-R173/Relay.lean#L34) | — | — |
+| [`Relay.movingPair`](../papers/relay-2026-12-25/Inside-R173/Relay.lean#L47) | — | — |
+
+## Inside-R173.Routes
+
+[Open `papers/relay-2026-12-25/Inside-R173/Routes.lean`](../papers/relay-2026-12-25/Inside-R173/Routes.lean) · 97 lines · [Study](../papers/relay-2026-12-25/Inside-R173/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R173/Routes-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`Routes.extend`](../papers/relay-2026-12-25/Inside-R173/Routes.lean#L39) | — | — |
+| [`Routes.recover`](../papers/relay-2026-12-25/Inside-R173/Routes.lean#L45) | — | — |
+| [`Routes.reverse`](../papers/relay-2026-12-25/Inside-R173/Routes.lean#L51) | — | — |
+| [`Routes.stable`](../papers/relay-2026-12-25/Inside-R173/Routes.lean#L56) | — | — |
+| [`Routes.along`](../papers/relay-2026-12-25/Inside-R173/Routes.lean#L78) | — | — |
+| [`Routes.symmetric`](../papers/relay-2026-12-25/Inside-R173/Routes.lean#L84) | — | — |
+
+## Inside-R173.Shell
+
+[Open `papers/relay-2026-12-25/Inside-R173/Shell.lean`](../papers/relay-2026-12-25/Inside-R173/Shell.lean) · 75 lines · [Study](../papers/relay-2026-12-25/Inside-R173/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R173/Shell-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`Shell.inverse`](../papers/relay-2026-12-25/Inside-R173/Shell.lean#L19) | — | — |
+| [`Shell.velocity`](../papers/relay-2026-12-25/Inside-R173/Shell.lean#L24) | — | — |
+| [`Shell.derivative`](../papers/relay-2026-12-25/Inside-R173/Shell.lean#L29) | — | — |
+| [`Shell.constant`](../papers/relay-2026-12-25/Inside-R173/Shell.lean#L40) | — | — |
+| [`Shell.dispersion`](../papers/relay-2026-12-25/Inside-R173/Shell.lean#L53) | — | — |
+
+## Inside-R174.Holds
+
+[Open `papers/relay-2026-12-25/Inside-R174/Holds.lean`](../papers/relay-2026-12-25/Inside-R174/Holds.lean) · 91 lines · [Study](../papers/relay-2026-12-25/Inside-R174/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R174/Holds-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`Holds.zero`](../papers/relay-2026-12-25/Inside-R174/Holds.lean#L22) | — | — |
+| [`Holds.rest`](../papers/relay-2026-12-25/Inside-R174/Holds.lean#L29) | — | — |
+| [`Holds.increment`](../papers/relay-2026-12-25/Inside-R174/Holds.lean#L58) | — | — |
+| [`Holds.differential`](../papers/relay-2026-12-25/Inside-R174/Holds.lean#L64) | — | — |
+| [`Holds.transfer`](../papers/relay-2026-12-25/Inside-R174/Holds.lean#L72) | — | — |
+
+## Inside-R174.Material
+
+[Open `papers/relay-2026-12-25/Inside-R174/Material.lean`](../papers/relay-2026-12-25/Inside-R174/Material.lean) · 56 lines · [Study](../papers/relay-2026-12-25/Inside-R174/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R174/Material-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`Material.zeroRate`](../papers/relay-2026-12-25/Inside-R174/Material.lean#L7) | — | — |
+| [`Material.gradient`](../papers/relay-2026-12-25/Inside-R174/Material.lean#L13) | — | — |
+| [`Material.four`](../papers/relay-2026-12-25/Inside-R174/Material.lean#L36) | — | — |
+
+## Inside-R174.Reassembly
+
+[Open `papers/relay-2026-12-25/Inside-R174/Reassembly.lean`](../papers/relay-2026-12-25/Inside-R174/Reassembly.lean) · 151 lines · [Study](../papers/relay-2026-12-25/Inside-R174/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R174/Reassembly-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`Reassembly.twice`](../papers/relay-2026-12-25/Inside-R174/Reassembly.lean#L45) | — | — |
+| [`Reassembly.slide`](../papers/relay-2026-12-25/Inside-R174/Reassembly.lean#L50) | — | — |
+| [`Reassembly.gather`](../papers/relay-2026-12-25/Inside-R174/Reassembly.lean#L60) | — | — |
+| [`Reassembly.concentrate`](../papers/relay-2026-12-25/Inside-R174/Reassembly.lean#L73) | — | — |
+| [`Reassembly.same`](../papers/relay-2026-12-25/Inside-R174/Reassembly.lean#L89) | — | — |
+| [`Reassembly.twins`](../papers/relay-2026-12-25/Inside-R174/Reassembly.lean#L94) | — | — |
+| [`Reassembly.calibrate`](../papers/relay-2026-12-25/Inside-R174/Reassembly.lean#L108) | — | — |
+| [`Reassembly.balance`](../papers/relay-2026-12-25/Inside-R174/Reassembly.lean#L115) | — | — |
+| [`Reassembly.mean`](../papers/relay-2026-12-25/Inside-R174/Reassembly.lean#L120) | — | — |
+| [`Reassembly.paired`](../papers/relay-2026-12-25/Inside-R174/Reassembly.lean#L126) | — | — |
+| [`Reassembly.viaTwin`](../papers/relay-2026-12-25/Inside-R174/Reassembly.lean#L132) | — | — |
+
+## Inside-R174.Slice
+
+[Open `papers/relay-2026-12-25/Inside-R174/Slice.lean`](../papers/relay-2026-12-25/Inside-R174/Slice.lean) · 70 lines · [Study](../papers/relay-2026-12-25/Inside-R174/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R174/Slice-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`Slice.rates`](../papers/relay-2026-12-25/Inside-R174/Slice.lean#L6) | — | — |
+| [`Slice.hessian`](../papers/relay-2026-12-25/Inside-R174/Slice.lean#L15) | — | — |
+| [`Slice.factor`](../papers/relay-2026-12-25/Inside-R174/Slice.lean#L21) | — | — |
+| [`Slice.scalar`](../papers/relay-2026-12-25/Inside-R174/Slice.lean#L29) | — | — |
+| [`Slice.exchange`](../papers/relay-2026-12-25/Inside-R174/Slice.lean#L59) | — | — |
+
+## Inside-R174.Spectrum
+
+[Open `papers/relay-2026-12-25/Inside-R174/Spectrum.lean`](../papers/relay-2026-12-25/Inside-R174/Spectrum.lean) · 67 lines · [Study](../papers/relay-2026-12-25/Inside-R174/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R174/Spectrum-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`Spectrum.step`](../papers/relay-2026-12-25/Inside-R174/Spectrum.lean#L19) | — | — |
+| [`Spectrum.edge`](../papers/relay-2026-12-25/Inside-R174/Spectrum.lean#L33) | — | — |
+| [`Spectrum.symmetry`](../papers/relay-2026-12-25/Inside-R174/Spectrum.lean#L47) | — | — |
+| [`Spectrum.shell`](../papers/relay-2026-12-25/Inside-R174/Spectrum.lean#L56) | — | — |
+
+## Inside-R175.Curvature
+
+[Open `papers/relay-2026-12-25/Inside-R175/Curvature.lean`](../papers/relay-2026-12-25/Inside-R175/Curvature.lean) · 78 lines · [Study](../papers/relay-2026-12-25/Inside-R175/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R175/Curvature-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`Curvature.interpolate`](../papers/relay-2026-12-25/Inside-R175/Curvature.lean#L15) | — | — |
+| [`Curvature.coefficient`](../papers/relay-2026-12-25/Inside-R175/Curvature.lean#L20) | — | — |
+| [`Curvature.vanish`](../papers/relay-2026-12-25/Inside-R175/Curvature.lean#L39) | — | — |
+| [`Curvature.scale`](../papers/relay-2026-12-25/Inside-R175/Curvature.lean#L47) | — | — |
+| [`Curvature.eliminates`](../papers/relay-2026-12-25/Inside-R175/Curvature.lean#L64) | — | — |
+
+## Inside-R175.Feedback
+
+[Open `papers/relay-2026-12-25/Inside-R175/Feedback.lean`](../papers/relay-2026-12-25/Inside-R175/Feedback.lean) · 86 lines · [Study](../papers/relay-2026-12-25/Inside-R175/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R175/Feedback-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`Feedback.slope`](../papers/relay-2026-12-25/Inside-R175/Feedback.lean#L16) | — | — |
+| [`Feedback.obstruction`](../papers/relay-2026-12-25/Inside-R175/Feedback.lean#L27) | — | — |
+| [`Feedback.necessary`](../papers/relay-2026-12-25/Inside-R175/Feedback.lean#L40) | — | — |
+| [`Feedback.hidden`](../papers/relay-2026-12-25/Inside-R175/Feedback.lean#L54) | — | — |
+| [`Feedback.power`](../papers/relay-2026-12-25/Inside-R175/Feedback.lean#L62) | — | — |
+| [`Feedback.inverseRule`](../papers/relay-2026-12-25/Inside-R175/Feedback.lean#L67) | — | — |
+| [`Feedback.estimate`](../papers/relay-2026-12-25/Inside-R175/Feedback.lean#L73) | — | — |
+
+## Inside-R175.LocalRate
+
+[Open `papers/relay-2026-12-25/Inside-R175/LocalRate.lean`](../papers/relay-2026-12-25/Inside-R175/LocalRate.lean) · 58 lines · [Study](../papers/relay-2026-12-25/Inside-R175/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R175/LocalRate-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`LocalRate.constant`](../papers/relay-2026-12-25/Inside-R175/LocalRate.lean#L15) | — | — |
+| [`LocalRate.detect`](../papers/relay-2026-12-25/Inside-R175/LocalRate.lean#L21) | — | — |
+| [`LocalRate.same`](../papers/relay-2026-12-25/Inside-R175/LocalRate.lean#L34) | — | — |
+| [`LocalRate.dense`](../papers/relay-2026-12-25/Inside-R175/LocalRate.lean#L39) | — | — |
+
+## Inside-R175.Match
+
+[Open `papers/relay-2026-12-25/Inside-R175/Match.lean`](../papers/relay-2026-12-25/Inside-R175/Match.lean) · 69 lines · [Study](../papers/relay-2026-12-25/Inside-R175/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R175/Match-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`Match.inject`](../papers/relay-2026-12-25/Inside-R175/Match.lean#L15) | — | — |
+| [`Match.onto`](../papers/relay-2026-12-25/Inside-R175/Match.lean#L24) | — | — |
+| [`Match.curlZero`](../papers/relay-2026-12-25/Inside-R175/Match.lean#L34) | — | — |
+| [`Match.isolate`](../papers/relay-2026-12-25/Inside-R175/Match.lean#L42) | — | — |
+| [`Match.calibration`](../papers/relay-2026-12-25/Inside-R175/Match.lean#L47) | — | — |
+| [`Match.identify`](../papers/relay-2026-12-25/Inside-R175/Match.lean#L56) | — | — |
+
+## Inside-R175.Transverse
+
+[Open `papers/relay-2026-12-25/Inside-R175/Transverse.lean`](../papers/relay-2026-12-25/Inside-R175/Transverse.lean) · 119 lines · [Study](../papers/relay-2026-12-25/Inside-R175/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R175/Transverse-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`Transverse.converse`](../papers/relay-2026-12-25/Inside-R175/Transverse.lean#L72) | — | — |
+| [`Transverse.rigid`](../papers/relay-2026-12-25/Inside-R175/Transverse.lean#L81) | — | — |
+| [`Transverse.quadratic`](../papers/relay-2026-12-25/Inside-R175/Transverse.lean#L108) | — | — |

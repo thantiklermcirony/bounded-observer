@@ -1,8 +1,10 @@
 # From two marks to a common geometry
 
-**Daniel John Murray · The Bounded Observer · R141–R164 · 25 December 2026 · Ongoing research**
+**Daniel John Murray · The Bounded Observer · R141–R175 · 25 December 2026 · Ongoing research**
 
 [Interactive collection](https://thantiklermcirony.github.io/bounded-observer/records.html#relay) · [Proof directory](../../proofs/relay141.md) · [Previous collection](../signal-2026-12-25/README.md) · [Programme](../../README.md)
+
+**Can one physical clock constrain gravity?** [R165–R175 in order](R165-R175.md) starts with the physical limits of a reader and ends with a clock made from the matter it measures. [Balance two signals](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R174/index.html), then [try to hide a current](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R175/index.html). A single material timing rule tested across many preparations fixes the shape of the gravitational kinetic term in a smooth canonical model. The [paper](Inside-R175/One.md) states the access assumptions. The [mechanical test](Inside-R175/Balance.md) needs independent calibration.
 
 **Can equal energy spectra conceal different dynamics?** [Try four clock ticks](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R163/index.html). Two models agree at every fixed setting, yet one reaches zero in a comparison where the proposed class requires at least one ninth. [R163](R163.md) also shows why the inequality can fail when systems combine.
 
@@ -101,6 +103,17 @@ Each title opens the paper. Each numbered guide links to the archive and saved c
 | [R162](R162.md) | [Two moving copies, a fixed number of holds](Inside-R162/README.md) | The preparation length is independent of the number of hidden states. [Using only the reference switches](Inside-R162/Fixed.md) costs extra holds. The test needs exact derivatives. |
 | [R163](R163.md) | [Four clock ticks can separate identical energy spectra](Inside-R163/README.md) | Compare the [three-reading test](Inside-R163/Triple.md), [finite precision](Inside-R163/Errors.md) and [shorter preparations](Inside-R163/Shorter.md). The [plane condition](Inside-R163/Plane.md) also yields a [distance on positive records](Inside-R163/Geometry.md). |
 | [R164](R164.md) | [Turn the same three controls around](Inside-R164/README.md) | [Two pooled readings](Inside-R164/Response.md) test a response law with a supplied gap limit. [Allowing errors](Inside-R164/Residual.md) changes the dimension test. [Pair exchanges](Inside-R164/Exchange.md) and [two control profiles](Inside-R164/Profiles.md) require different local access. |
+| [R165](R165.md) | [What one shared reference can tell us about every interaction](Inside-R165/README.md) | Two profiles identify interaction strengths in a specified spin register while leaving sign and energy ambiguities. |
+| [R166](R166.md) | [How many parts can an observer discover from inside?](Inside-R166/README.md) | Return comparisons constrain the number of distinguishable states without a supplied particle list. |
+| [R167](R167.md) | [What equilibrium remembers, and what only a change can tell us](Inside-R167/README.md) | A controlled comparison distinguishes motions with the same equilibrium. |
+| [R168](R168.md) | [When can an observer know enough to predict?](Inside-R168/README.md) | A signal can traverse a wire without delivering a reliable record. Limited data can hide which reader wins. |
+| [R169](R169.md) | [When do different carriers measure the same spacetime?](Inside-R169/README.md) | Efficient signal conversion can coexist with different propagation speeds. |
+| [R170](R170.md) | [Can fields at rest tell us how waves move?](Inside-R170/README.md) | Counterflows expose energy discrepancies. With strong exchange and stability conditions they also constrain wave speeds. |
+| [R171](R171.md) | [Can a finite apparatus reveal the law of a wave?](Inside-R171/README.md) | A three-copy exchange on a bounded range fixes the active wave law under stated calibration assumptions. |
+| [R172](R172.md) | [How fast can a record appear?](Inside-R172/README.md) | A sharp time bound depends on the occupied energy range and the number of elementary changes needed. |
+| [R173](R173.md) | [Can a clock and a rod agree for the wrong reason?](Inside-R173/README.md) | Two signal comparisons can break a clock-and-rod ambiguity and recover the spacetime interval. |
+| [R174](R174.md) | [Can an observer’s apparatus pick out a common geometry?](Inside-R174/README.md) | Reassembly gives an operational calibration. Four local lapse settings constrain gravity and matter. |
+| [R175](R175.md) | [One running clock](Inside-R175/README.md) | One material timing rule suffices on a smooth class of initial data. A separate analytic route allows an unknown rate. |
 
 ## What has been checked?
 

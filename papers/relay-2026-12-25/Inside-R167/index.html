@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Same equilibrium, different motion · The Bounded Observer · R167</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#102f36;--light:#f5f3eb;--paper:#fffef9;--quiet:#435e61;--line:#c7d3cb;--teal:#006c60;--sky:#b9d5d1;--orange:#ffbc7d;--mint:#81efcd}
+body{background:var(--light);color:var(--ink);margin:0;font:16px/1.5 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1180px;width:92%;margin:auto;padding-bottom:40px}
+.mast,.brand,.spread,.scoreline,.name,.control label,.foot{display:flex;align-items:center;gap:12px}
+.mast,.spread,.control label,.foot{justify-content:space-between}
+.mast,.foot{flex-wrap:wrap;border-bottom:1px solid var(--line);padding:17px 0}
+.kicker,.tag,.mast,.foot{font-size:.74rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.tag,.foot,.mast>span{color:var(--quiet)}
+.brand svg{width:37px;height:28px;flex:none}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3,.large,.number,.fraction{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.08;letter-spacing:-.035em}
+h1{font-size:clamp(2.25rem,5vw,4.25rem)}
+h2{font-size:clamp(1.85rem,3vw,2.5rem)}
+h3{font-size:1.5rem;margin-bottom:.42em;letter-spacing:-.02em}
+.intro{padding:clamp(21px,2.8vw,37px) 0 26px}
+.intro p{font-size:clamp(1rem,1.55vw,1.18rem);color:var(--quiet);margin-top:12px;max-width:870px}
+.experiment{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(345px,1fr);background:var(--paper);border-radius:20px;box-shadow:0 1px 2px #18312b20,0 18px 45px #133c3408}
+.dark,.settings{padding:clamp(19px,2.7vw,33px);min-width:0}
+.dark{color:var(--paper);background:#10343b;border-radius:20px 0 0 20px;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.dark .tag{color:#d2e7df}
+.scoreline{display:grid;grid-template-columns:1fr 1fr;margin-top:14px;gap:20px}
+.score+.score{border-left:1px solid #48686d;padding-left:clamp(12px,2vw,25px)}
+.name{gap:8px;font-size:.96rem;font-weight:650}
+.name svg{width:35px;height:16px;flex:none}
+.testA{color:var(--orange)}.testB{color:var(--mint)}
+.value{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.number{font-size:clamp(2.55rem,4.6vw,3.85rem)}
+.fraction{font-size:clamp(1.1rem,1.9vw,1.4rem);color:#deeee7;letter-spacing:0}
+#chart{display:block;width:100%;height:auto;overflow:visible;touch-action:pan-y;cursor:crosshair;user-select:none}
+#chart text{font:14px "Segoe UI",Arial,sans-serif;fill:#d1e4df}
+.grid path{stroke:#3c5d63;fill:none;stroke-width:1}
+.curve{stroke-width:3.5;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.axis{text-align:center;font-size:.9rem;color:#e1eee9;margin-top:2px}
+.bandKey{display:flex;align-items:center;gap:10px;color:#d1e4df;font-size:.9rem;line-height:1.42}
+.swatch{width:29px;flex:none;height:13px;background:#295956;border-top:2px dotted var(--mint)}
+.settings{display:flex;flex-direction:column;gap:17px;justify-content:space-between;border:1px solid #d6dfd6;border-left:0;border-radius:0 20px 20px 0}
+button,input{font:inherit}
+button{background:none;color:var(--teal);border:1px solid #92aaa2;font-size:.9rem;font-weight:650;border-radius:8px;min-height:42px;padding:8px 15px;cursor:pointer}
+button:hover{background:#e0f2e7}
+:focus-visible{outline:3px solid #a54b09;outline-offset:3px}
+.control label{font-weight:650;font-size:1rem}
+.control label span i{font-family:Georgia,serif;font-size:1.12rem;font-weight:400}
+.control output{font-weight:700;color:var(--teal);font-size:1.04rem;text-align:right}
+.control input{display:block;min-height:31px;width:100%;margin:4px 0;accent-color:var(--teal);cursor:pointer}
+.note,.small{font-size:.9rem;color:var(--quiet);line-height:1.4}
+.note strong{color:var(--ink)}
+.callout{background:#e7f2e9;padding:17px 19px;border-radius:12px;line-height:1.43}
+.callout h3{margin:0 0 5px;font-size:1.45rem}
+#decision{font-size:.92rem}
+#gap,#minGap{font-weight:700}
+.method{margin-top:clamp(32px,4vw,53px)}
+.method>h2{margin-bottom:20px}
+.cards{display:grid;grid-template-columns:1.05fr 1fr 1fr;gap:clamp(20px,3vw,38px)}
+.card{border-top:1px solid #adbfba;padding-top:16px;min-width:0}
+.card p,.formula p{color:var(--quiet);font-size:.95rem;margin:.65em 0}
+.bitrow{display:flex;align-items:center;gap:12px;margin:12px 0;flex-wrap:wrap}
+.bits{font:600 1.05rem/1.4 Consolas,monospace;background:#e4e9e0;padding:4px 8px;border-radius:5px;letter-spacing:.09em;white-space:nowrap}
+.bits b{color:var(--teal)}
+.bitrow span:last-child{font-size:.86rem;color:var(--quiet)}
+.form{font:1.08rem/1.4 Georgia,serif;color:var(--ink)}
+.track{display:flex;height:14px;border-radius:4px;overflow:hidden;background:#d8e5dc;margin:.9em 0 .6em}
+.track i:nth-child(1){background:#637982}.track i:nth-child(2){background:var(--teal)}.track i:nth-child(3){background:#b65c2f}
+.weights{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.weights span{font-size:.8rem;color:var(--quiet)}
+.weights output{display:block;font-weight:650;font-size:.99rem;color:var(--ink)}
+details{margin:26px 0 15px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:650;padding:15px 0;color:var(--teal)}
+.formula{max-width:900px;padding-bottom:12px}
+.foot{font-size:.68rem;border:0}
+.sr{position:absolute;width:1px;height:1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:900px){
+ .experiment{grid-template-columns:minmax(0,1.12fr) minmax(315px,1fr)}
+ .settings{gap:12px}.cards{grid-template-columns:1fr 1fr}.card:last-child{grid-column:1/-1}
+ .fraction{display:none}.number{font-size:clamp(2rem,4.8vw,3rem)}
+ #chart text{font-size:17px}
+}
+@media(max-width:730px){
+ main{width:min(93%,600px)}.experiment,.cards{grid-template-columns:minmax(0,1fr)}
+ .dark{border-radius:17px 17px 0 0;gap:12px}
+ .settings{border:1px solid #d6dfd6;border-top:0;border-radius:0 0 17px 17px;gap:19px}
+ .intro{padding:22px 0}.mast{font-size:.67rem;gap:8px;padding:12px 0}.brand{gap:7px}.brand svg{width:29px}
+ .intro p{margin-top:9px}.card:last-child{grid-column:auto}.fraction{display:block}
+ .scoreline{gap:8px}.number{font-size:clamp(2.15rem,9vw,3.5rem)}
+ .bandKey,.axis{font-size:.82rem}#chart text{font-size:18px}
+}
+@media(max-width:460px){
+ .mast .extra,.fraction{display:none}.dark,.settings{padding:17px}.name{font-size:.9rem}
+ .dark .tag{font-size:.68rem}.control label{font-size:.96rem}.control output{font-size:.96rem}
+ .callout{padding:14px}.intro h1{font-size:2.35rem}.value{gap:5px}.name svg{width:24px}
+ #chart text{font-size:21px}.brand{letter-spacing:.07em}.score+.score{padding-left:12px}
+}
+@media(max-width:350px){.number{font-size:1.85rem}.control label{gap:5px}.settings{padding:13px}.dark{padding:13px}.intro h1{font-size:2rem}.control label,.control output{font-size:.88rem}.settings h2{font-size:1.42rem}.dark .tag{letter-spacing:.08em}}
+@media print{
+ body{background:white}main{width:100%}.dark{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ button,input[type=range]{display:none}.experiment{break-inside:avoid;box-shadow:none}.method{break-before:auto}.card{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<main>
+<header class="mast">
+ <div class="brand"><svg aria-hidden="true" viewBox="0 0 40 30" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="15" cy="15" r="12.5"/><circle cx="25" cy="15" r="12.5"/><circle cx="20" cy="15" r="3.4" fill="#006c60" stroke="none"/></svg>The Bounded Observer</div>
+ <span>R167 <span class="extra">· Interactive figure</span></span>
+</header>
+<section class="intro" aria-labelledby="headline">
+ <h1 id="headline">Same equilibrium, different motion</h1>
+ <p>Two laws preserve the same equilibrium across four bits. A fifth bit tests how they move. The elapsed time can be unknown as long as the reference and test pairs sample the same mix of times.</p>
+</section>
+<noscript>Enable JavaScript to adjust the figure. At the initial settings the meter reads one in 50% of test runs under Law A and in one sixth under Law B.</noscript>
+<section class="experiment" aria-label="Conditional predictions and experimental settings">
+ <figure class="dark" aria-labelledby="chartLabel">
+  <div>
+   <div class="tag" id="chartLabel">Test pair · Q = 1 &nbsp; / &nbsp; Meter reads 1</div>
+   <div class="scoreline">
+    <div class="score testA">
+     <span class="name"><svg aria-hidden="true" viewBox="0 0 35 16"><path d="M1 8H34" stroke="currentColor" stroke-width="3"/><circle cx="17.5" cy="8" r="6" fill="currentColor"/></svg> Law A</span>
+     <div class="value"><span id="lawA" class="number">50%</span><span id="fractionA" class="fraction">1/2</span></div>
+    </div>
+    <div class="score testB">
+     <span class="name"><svg aria-hidden="true" viewBox="0 0 35 16"><path d="M1 8H34" stroke="currentColor" stroke-width="3" stroke-dasharray="6 4"/><path d="M17.5 1L24.5 8L17.5 15L10.5 8Z" fill="currentColor"/></svg> Law B</span>
+     <div class="value"><span id="lawB" class="number">16.7%</span><span id="fractionB" class="fraction">1/6</span></div>
+    </div>
+   </div>
+  </div>
+  <div>
+   <svg id="chart" viewBox="0 0 560 285" role="img" aria-labelledby="chartTitle chartDesc">
+    <title id="chartTitle">Predictions for the test pair as the reference change rate varies</title>
+    <desc id="chartDesc">Law A rises with the reference rate. Law B stays at or below its curved upper bound.</desc>
+    <g class="grid"><path d="M63 18H541M63 76H541M63 134H541M63 192H541M63 250H541M63 18V250M182.5 18V250M302 18V250M421.5 18V250M541 18V250"/></g>
+    <g text-anchor="end"><text x="52" y="24">100%</text><text x="52" y="82">75%</text><text x="52" y="140">50%</text><text x="52" y="198">25%</text><text x="52" y="256">0%</text></g>
+    <g text-anchor="middle"><text x="63" y="278">0</text><text x="182.5" y="278">¼</text><text x="302" y="278">½</text><text x="421.5" y="278">¾</text><text x="541" y="278">1</text></g>
+    <path id="band" fill="#295956" d="M63 226.8Q302 134 541 226.8Z"/>
+    <path id="bLimit" d="M63 226.8Q302 134 541 226.8" stroke="#92d2c0" stroke-width="1.8" stroke-dasharray="2 5" fill="none"/>
+    <path id="aCurve" class="curve" d="M63 226.8L541 41.2" stroke="#ffbc7d"/>
+    <path id="bCurve" class="curve" d="M63 226.8Q302 195.866667 541 226.8" stroke="#81efcd" stroke-dasharray="8 6"/>
+    <path id="cursor" d="M302 18V250" stroke="#dcece7" opacity=".62" stroke-dasharray="3 5"/>
+    <path id="bridge" d="M302 134V211.333333" stroke="#fffdf6" stroke-width="2"/>
+    <circle id="dotA" cx="302" cy="134" r="8" fill="#ffbc7d" stroke="#10343b" stroke-width="2.5"/>
+    <path id="dotB" d="M302 203.333333l8 8 -8 8 -8 -8Z" fill="#81efcd" stroke="#10343b" stroke-width="2.5"/>
+   </svg>
+   <div class="axis">Reference change probability <i>c</i> &nbsp;·&nbsp; Q = 6</div>
+  </div>
+  <figcaption class="bandKey"><span class="swatch" aria-hidden="true"></span><span id="bandNote">The shaded band covers every prediction of Law B as the spread varies.</span></figcaption>
+ </figure>
+ <div class="settings">
+  <div class="spread"><h2>Set the conditions</h2><button type="button" id="reset">Reset</button></div>
+  <div class="control">
+   <label for="c"><span>Reference change <i>c</i></span><output for="c" id="cValue">50%</output></label>
+   <input type="range" id="c" min="0" max="1" step="any" value="0.5" aria-describedby="cHelp">
+   <p class="note" id="cHelp">Under either law the reference meter reads 1 in <strong id="reference">50%</strong> of runs.</p>
+  </div>
+  <div class="control">
+   <label for="v"><span>Spread <i>v</i></span><output for="v" id="vValue">2/3</output></label>
+   <input type="range" id="v" min="0" max="1" step="any" value="0.6666666666666666" aria-describedby="vHelp">
+   <p class="note" id="vHelp">Vary the hidden times from run to run. Both pairs must sample the same distribution.</p>
+  </div>
+  <div class="control">
+   <label for="a"><span>Meter polarization <i>a</i></span><output for="a" id="aValue">80%</output></label>
+   <input type="range" id="a" min="0" max="1" step="any" value="0.8" aria-describedby="aHelp">
+   <p class="note" id="aHelp">The bit starts at 0 in <strong id="startZero">90%</strong> of runs. At 100% polarization it records a change exactly.</p>
+  </div>
+  <section class="callout" aria-labelledby="verdict">
+   <h3 id="verdict">The two laws separate</h3>
+   <p id="reason" hidden></p><p id="decision">The gap is <span id="gap">33.3</span> percentage points. Even without knowing the spread, the gap is at least <span id="minGap">20</span> points.</p>
+  </section>
+  <p class="sr" id="announcement" role="status" aria-live="polite" aria-atomic="true"></p>
+ </div>
+</section>
+<section class="method" aria-labelledby="methodTitle">
+ <h2 id="methodTitle">How the comparison works</h2>
+ <div class="cards">
+  <article class="card">
+   <h3>Two pairs of states</h3>
+   <p>Each of the four places carries a weight, in order 1, 1, 2 and 3. Add the weights under the ones to get the conserved charge <i>Q</i>.</p>
+   <div class="bitrow"><span class="bits" aria-label="0100 and 1000"><b>01</b>00 ↔ <b>10</b>00</span><span>Q = 1 · Test</span></div>
+   <div class="bitrow"><span class="bits" aria-label="0111 and 1011"><b>01</b>11 ↔ <b>10</b>11</span><span>Q = 6 · Reference</span></div>
+   <p>At equilibrium each configuration has weight proportional to 2<sup>−<i>Q</i></sup>. The two laws agree on these weights.</p>
+  </article>
+  <article class="card">
+   <h3>One prepared bit</h3>
+   <p>Before and after the motion, flip the meter if the first place is 1. Two flips cancel. A single flip records a change.</p>
+   <p>Read the meter once and sort the results by charge. The predictions above are conditional on the pair selected.</p>
+   <p class="form">R = (1 − a) / 2 + a × change probability</p>
+   <p>At zero polarization the meter starts equally often at 0 and 1. The final reading then hides the motion.</p>
+  </article>
+  <article class="card">
+   <h3>One possible timing mix</h3>
+   <p>At a hidden time <i>t</i>, write <i>x</i> = sin²(0.3<i>t</i>). This is the reference change probability. These three choices of <i>x</i> reproduce the selected mean and spread.</p>
+   <div id="distribution" aria-hidden="true" class="track"><i id="mass0" style="width:33.3333%"></i><i id="massC" style="width:33.3333%"></i><i id="mass1" style="width:33.3333%"></i></div>
+   <div class="weights">
+    <div><span>x = 0</span><output id="weight0">33.3%</output></div>
+    <div><span>x = c</span><output id="weightC">33.3%</output></div>
+    <div><span>x = 1</span><output id="weight1">33.3%</output></div>
+   </div>
+   <p id="timingNote">The three weights are equal in the starting example. Other timing distributions can give the same readings.</p>
+  </article>
+ </div>
+</section>
+<details id="math">
+ <summary>Why the gap survives unknown times</summary>
+ <div class="formula">
+  <p>In the reference pair both laws give <i>x</i>. In the test pair Law A gives <i>x</i> and Law B gives <i>x</i>(1 − <i>x</i>). These are transition probabilities before meter noise. Let <i>c</i> be the mean of <i>x</i>. For <i>a</i> &gt; 0 the reference meter rate determines it by <span class="form">c = (R<sub>6</sub> − (1 − a)/2) / a</span>.</p>
+  <p>For 0 &lt; <i>c</i> &lt; 1 the normalized spread is <span class="form">v = Var(x) / [c(1 − c)]</span>. Since 0 ≤ <i>x</i> ≤ 1, this varies between zero and one. At either endpoint of <i>c</i> the variance must vanish and the spread setting is irrelevant.</p>
+  <p class="form">d = mean of x(1 − x) = c(1 − c) − Var(x) = (1 − v)c(1 − c)</p>
+  <p>The test pair changes with probability <strong id="transitionA">50%</strong> under Law A and <strong id="d">8.3%</strong> under Law B. The latter can never exceed <strong id="limitD">25%</strong> at the selected mean.</p>
+  <p class="form">R<sub>A</sub> − R<sub>B</sub> = a(c − d) = a[c² + Var(x)] ≥ ac²</p>
+  <p>For the timing mix shown, choose <i>x</i> = <i>c</i> with probability 1 − <i>v</i>. Otherwise choose 1 with probability <i>c</i> and 0 with probability 1 − <i>c</i>. Any such <i>x</i> is realized by a nonnegative time, for example <span class="form">t = arcsin(√x) / 0.3</span>. The observer need never read that time.</p>
+  <p>The gap assumes the same timing distribution for both charges and a known, independent meter preparation. Different timing distributions can defeat the comparison. Finite samples add uncertainty. At the stated equilibrium only 4 of every 405 runs on average fall in the reference pair, compared with 128 of 405 in the test pair.</p>
+ </div>
+</details>
+<footer class="foot"><span>Finite quantum model · Calculated predictions</span><span>R167 · No experimental data</span></footer>
+</main>
+<script>
+(() => {
+ "use strict";
+ const get = id => document.getElementById(id);
+ const cControl=get("c"), vControl=get("v"), aControl=get("a"), plot=get("chart");
+ const defaults=[.5,2/3,.8], controls=[cControl,vControl,aControl];
+ const clamp=x=>Math.max(0,Math.min(1,x));
+ const X=x=>63+478*x, Y=y=>250-232*y;
+ const near=(x,y)=>Math.abs(x-y)<1e-10;
+ const content=(id,text)=>{get(id).textContent=text};
+ const fraction=x=>{
+   for (let k=2;k<=12;k++) {
+     const n=Math.round(k*x);
+     if(n>0 && n<k && near(n/k,x)) return n+"/"+k;
+   }
+   return "";
+ };
+ const percent=x=>number(100*clamp(x))+"%";
+ function number(x) {
+   if(x>0 && x<.001) return x.toExponential(1).replace("e-","e−");
+   if(x>99.95 && x<100-1e-10) return String(Number(x.toFixed(2)));
+   return String(Number(x.toFixed(x<1?3:1)));
+ }
+ function metric(id,value,text=percent(value)) {
+   const el=get(id);
+   el.dataset.value=String(value);
+   el.textContent=text;
+ }
+ function draw() {
+   const [c,v,a]=controls.map(el=>clamp(Number(el.value)));
+   const floor=(1-a)/2, meter=x=>floor+a*x;
+   const variance=v*c*(1-c), d=(1-v)*c*(1-c);
+   const A=meter(c), B=meter(d), low=a*c*c, gap=low+a*variance;
+   const endpoint=c===0||c===1;
+   metric("cValue",c);
+   metric("vValue",v,fraction(v)||percent(v));
+   metric("aValue",a);
+   metric("lawA",A);metric("lawB",B);metric("reference",A);
+   metric("startZero",(1+a)/2);
+   metric("transitionA",c);metric("d",d);metric("limitD",c*(1-c));
+   metric("gap",gap,number(100*gap));metric("minGap",low,number(100*low));
+   content("fractionA",fraction(A));content("fractionB",fraction(B));
+   controls.forEach(el=>el.setAttribute("aria-valuetext",percent(Number(el.value))));
+   content("vHelp",endpoint?"At this endpoint the change rate is fixed. Spread has no effect.":"Zero fixes the rate on every run. At full spread the rate is either zero or one.");
+   const x=X(c), yA=Y(A), yB=Y(B);
+   const curve=k=>"M63 "+Y(floor)+"Q302 "+Y(floor+a*k/2)+" 541 "+Y(floor);
+   const path=(id,coords)=>get(id).setAttribute("d",coords);
+   path("aCurve","M63 "+Y(floor)+"L541 "+Y(meter(1)));
+   path("bCurve",curve(1-v));path("bLimit",curve(1));path("band",curve(1)+"Z");
+   path("cursor","M"+x+" 18V250");path("bridge","M"+x+" "+yA+"V"+yB);
+   get("dotA").setAttribute("cx",x);get("dotA").setAttribute("cy",yA);
+   get("dotA").setAttribute("r",gap<.04?12:8);
+   path("dotB","M"+x+" "+(yB-8)+"l8 8 -8 8 -8 -8Z");
+   content("bandNote",a===0?"The curves coincide at 50% for every reference rate.":"The shaded band covers every prediction of Law B as the spread varies.");
+   const title=a===0?"A random bit hides the motion":c===0?"Neither pair changes":"The two laws separate";
+   content("verdict",title);
+   get("decision").hidden=gap===0;
+   const reason=a===0?"The bit reads 1 half the time under either law. Increase polarization to reveal a difference.":c===0?"Both laws predict only the starting meter bias. Raise the reference change rate.":"";
+   get("reason").hidden=gap!==0;content("reason",reason);
+   const desc="Reference change "+percent(c)+". The reference meter reads 1 in "+percent(A)+" of runs under both laws. For the test pair Law A predicts "+percent(A)+" and Law B predicts "+percent(B)+". ";
+   content("chartDesc",desc+get("bandNote").textContent);
+   content("announcement",desc+(gap===0?reason:"The minimum gap over all spreads is "+number(low*100)+" percentage points."));
+   const weights=[v*(1-c),1-v,v*c];
+   ["0","C","1"].forEach((suffix,i)=>{
+     get("mass"+suffix).style.width=weights[i]*100+"%";
+     metric("weight"+suffix,weights[i]);
+   });
+   content("timingNote",endpoint?"At this endpoint two labels mean the same value of x. Combine their weights.":near(v,2/3)&&near(c,.5)?"The three weights are equal. Other timing distributions can give the same readings.":"The mix is one exact realization of these settings. The clock itself is never read.");
+ }
+ controls.forEach(el=>{
+   el.addEventListener("input",draw);
+   el.addEventListener("change",draw);
+   el.addEventListener("keydown",event=>{
+     const steps={ArrowLeft:-.01,ArrowRight:.01,ArrowDown:-.01,ArrowUp:.01,PageDown:-.1,PageUp:.1};
+     if(!Object.prototype.hasOwnProperty.call(steps,event.key))return;
+     event.preventDefault();
+     el.value=String(clamp(Number((Number(el.value)+steps[event.key]).toFixed(12))));
+     draw();
+   });
+ });
+ get("reset").addEventListener("click",()=>{
+   controls.forEach((el,i)=>{el.value=String(defaults[i])});
+   draw();
+ });
+ function adjust(e){
+   const box=plot.getBoundingClientRect();
+   cControl.value=String(Math.round(clamp(((e.clientX-box.left)*560/box.width-63)/478)*100)/100);
+   draw();
+ }
+ plot.addEventListener("pointerdown",e=>{
+   if(e.button!==0||!e.isPrimary)return;
+   plot.setPointerCapture(e.pointerId);
+   adjust(e);
+ });
+ plot.addEventListener("pointermove",e=>{
+   if(e.isPrimary&&plot.hasPointerCapture(e.pointerId)) adjust(e);
+ });
+ draw();
+})();
+</script>
+</body>
+</html>

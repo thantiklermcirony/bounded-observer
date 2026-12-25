@@ -36,7 +36,7 @@ OBSERVATION = "papers/observation-2026-12-24"
 HOLDING = "papers/records-2026-12-25"
 SIGNAL = "papers/signal-2026-12-25"
 RELAY = "papers/relay-2026-12-25"
-RELAY_STUDIES = range(141, 165)
+RELAY_STUDIES = range(141, 176)
 RELAY_TITLE = f"R{RELAY_STUDIES[0]}–R{RELAY_STUDIES[-1]} · Readers, recoil and signal geometry"
 # The IDA lab already publishes these three Lean files and their reports.
 # Match full paths: the R128 Offer study also has a file called Choice.lean.
@@ -114,7 +114,7 @@ LIBS = [
      "R128–R140. The studies ask which observations distinguish models, when reaction rules constrain motion and how a finite source can supply a signal. The Lean statements check specific implications under their stated premises. The wave calculations, numerical examples and physical tests have separate evidence."),
     ("relay141", RELAY_TITLE, RELAY, "",
      "R141–R147 cover reader timing, records of a route, return costs and transmission with decay. R148–R151 compare energy splits, recoil, pulse order and reflections. R152–R155 test finite records, pulse preparation, reaction thresholds and conditions for a common signal cone. R156 asks which states one preparation can reach. R157 tests a candidate law with a fixed detector and compares energy gaps in motion. R158 asks when three tracked levels determine a mass scale. R159 studies the cost of a local reading and the conditions under which gaps imply a shared geometry. R160 reads return probabilities with equal weight on every state. R161 starts from one state and tests how far the result extends. "
-     "R162 bounds the preparation needed for two moving copies. R163 separates models with identical energy spectra by switching settings. R164 reverses three pulses to test orientation and asks which interactions can remain hidden. Lean checks individual implications under stated assumptions. The apparatus, numerical tests and physical interpretation have separate arguments."),
+     "R162 bounds the preparation needed for two moving copies. R163 separates models with identical energy spectra by switching settings. R164 reverses three pulses to test orientation and asks which interactions can remain hidden. R165–R168 study the physical register, equilibrium and the delivery of a record. R169–R172 test common speeds, finite exchanges and time to a record. R173–R175 compare rods, signal weights and material clocks. Lean checks individual implications under stated assumptions. The apparatus, numerical tests and physical interpretation have separate arguments."),
     ("idalab", "IDA · Value of an additional observation", "apps/ida-lab", "",
      "Conditional bounds on a binary choice. Choice uses cue laws and losses. Reach uses group counts. Choice.Choice bounds the effect of changing offer probabilities and the possible advantage over the better constant action. Match.Timing compares a timing rule with a random schedule that matches the probability of an early offer within each group. ReturnChoice checks the ceiling on selective prompting and inequalities used with published correlations. ReturnCode counts the answers recoverable from a fixed note and a finite state. SideRecord checks exact reconstruction when either coordinate may return. The timing replay uses synthetic events. Pairings bounds what separate outcome counts can tell us about the same people. Wear includes the cost of wearing a device. Asking allows the question itself to change who returns. Pause bounds what follows when a possible report can differ from the experience in quiet. Invitation compares rules chosen before missing outcomes are known. Frozen treats the uncertainty in a sample. Silence asks what a person can infer from the absence of an offer. Benefit to people remains an empirical question."),
 ]
@@ -475,15 +475,19 @@ def build():
                 reports[ident].extend(printed)
     # Separate workspaces may reuse a Lean namespace. Preserve old ledger names,
     # and qualify only genuine collisions, after source deduplication and audits.
-    spellings = Counter(r["name"] for r in results)
-    before_signal = Counter(r["name"] for r in results if r["library"]!="signal")
+    def new_relay(row):
+        return row["library"] == "relay141" and int(row["module"].split(".")[0].split("-R")[-1]) >= 165
+    all_names = Counter(r["name"] for r in results)
+    spellings = Counter(r["name"] for r in results if not new_relay(r))
+    before_signal = Counter(r["name"] for r in results if r["library"]!="signal" and not new_relay(r))
     through_return = Counter(r["name"] for r in results if r["library"] not in {"holding","signal","relay141","idalab"})
     previous = Counter(r["name"] for r in results if r["library"] not in {"return","holding","signal","relay141","idalab"})
     for row in results:
         if ((row["library"]=="measure" and previous[row["name"]]>1) or
             (row["library"]=="return" and through_return[row["name"]]>1) or
             (row["library"] in {"holding","idalab"} and before_signal[row["name"]]>1) or
-            (row["library"]=="signal" and spellings[row["name"]]>1)):
+            (row["library"]=="signal" and spellings[row["name"]]>1) or
+            (new_relay(row) and all_names[row["name"]]>1)):
             row["lean_name"] = row["name"]
             row["name"] += " ("+row["module"]+")"
     lookup = {r["name"]:r for r in results}
@@ -800,6 +804,11 @@ def page(d,lib):
                     f"In [R164](../{RELAY}/Inside-R164/README.md), {loc(names['Turn.measurement'])} relates the difference in return probabilities for opposite pulse orders to the real part of a trace. "
                     f"{loc(names['Turn.cancellation'])} shows that the orientation operator has zero trace if it anticommutes with an invertible operator. "
                     f"The dimension test, [exchange classification](../{RELAY}/Inside-R164/Exchange.md) and [recovery of interactions from two control profiles](../{RELAY}/Inside-R164/Profiles.md) are written proofs.", "",
+                    f"[R165–R175](../{RELAY}/R165-R175.md) follow a record from preparation to a running clock. "
+                    f"{loc(names['Interval.spacetime'])} uses two distinct return comparisons to recover an interval. "
+                    f"{loc(names['Spectrum.shell'])} proves a quadratic invariant on a calibrated path. "
+                    f"{loc(names['Transverse.rigid'])} fixes the form of a six by six symmetric matrix under the prescribed tests. "
+                    f"The passage to a [material clock](../{RELAY}/Inside-R175/One.md) and the [analytic argument](../{RELAY}/Inside-R175/Freedom.md) are written derivations.", "",
                     "## Lean sources", "",
                     f"**{len(files)} sources · {sum(f['theorems'] for f in files):,} theorems and lemmas**", ""])
     if lib["id"]=="idalab":

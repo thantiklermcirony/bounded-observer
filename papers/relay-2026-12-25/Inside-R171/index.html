@@ -1,0 +1,73 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The price of separating two photons · R171</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f1e9;color:#162f3a;font:17px/1.48 "Segoe UI",sans-serif}main{max-width:1100px;margin:auto;padding:22px 36px 48px}header,footer,.line{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}header,footer{border-block:1px solid #bbc2bc;padding:11px 0}header,footer,.index{font:600 12px/1.5 Consolas,monospace;text-transform:uppercase;letter-spacing:.09em}
+h1,h2,.measure{font:normal clamp(36px,5vw,60px)/1.09 Georgia,serif;letter-spacing:-.035em;margin:26px 0 14px}h2,.measure{font-size:clamp(26px,3.4vw,38px);margin:8px 0 13px}p{margin:6px 0 15px;max-width:850px}.dim,small{font-size:14px;color:#485d60}small{display:block}
+a{color:#136557}b{color:#156658}.hero{background:#122f3d;color:#fffef5;padding:23px 26px;border-radius:6px;display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center;margin:23px 0}.hero svg{width:100%;height:auto;display:block}.hero .measure{color:#8ee9d4;font-size:clamp(33px,4.5vw,53px);font-variant-numeric:tabular-nums}.hero .index,.hero small{color:#c0d5db}.cap{display:flex;justify-content:space-between;color:#dae5e6;font-size:14px;margin-top:7px}
+svg text{fill:#f9f5e8;font:16px "Segoe UI",sans-serif}svg .key{fill:#c2d5dd;font:13px Consolas,monospace;letter-spacing:.05em}
+.panes{display:grid;grid-template-columns:1fr 1fr;gap:20px}.card{min-width:0;border:1px solid #b6c3ba;padding:24px;background:#fffef9;border-radius:6px}.index{color:#126855}label,output{font-variant-numeric:tabular-nums}label{font-size:16px}.line{margin-top:14px}.line output{font-weight:600}input{display:block;width:100%;margin:6px 0;accent-color:#147563;min-height:26px;cursor:pointer}
+.track{height:14px;background:#dde5e1;position:relative;border-radius:4px;margin:9px 0;overflow:hidden}.amount{background:#13816d;height:100%}.base{position:absolute;inset:0 auto 0 0;background:#91b3ac;width:40.74074074%;border-right:2px solid #fff}.scale{display:flex;font:13px Consolas,monospace;color:#475d65;justify-content:space-between}.bar{display:flex;height:18px;align-items:center;margin:13px 0 4px;position:relative;background:#f3f1eb}.bar i{position:absolute;width:2px;left:50%;height:26px;background:#192e37}.bar div{height:100%;position:absolute;background:#b84c1e}
+.pill{padding:8px 14px;border-radius:20px;border:1px solid #87a398;background:transparent;color:#21594d;cursor:pointer;font:600 14px "Segoe UI",sans-serif;margin:12px 6px 0 0}.pill:hover{background:#e4eee8}:focus-visible{outline:3px solid #c65723;outline-offset:4px}.foot{padding-top:18px}.money{font-feature-settings:"tnum";color:#963f20}
+@media(max-width:760px){main{padding:12px}.hero,.panes{grid-template-columns:1fr;gap:16px}.hero,.card{padding:16px}.hero svg{max-width:440px;margin:auto}body{font-size:16px}header,footer,.index{font-size:11px}.cap{font-size:12px}h1{margin-top:19px}}
+</style></head><body><main>
+<header><span>Bounded Observer &nbsp; / &nbsp; R171</span><b>Proposed experiment</b></header>
+<h1>The price of separating two photons</h1>
+<p>Start with two photons in one cavity. Divide the signal among three identical cavities. If the pair costs less energy together than apart, where does the extra energy come from?</p>
+<section class="hero">
+<div>
+<svg viewBox="0 0 380 182" role="img" aria-label="Two photons at one input. An ideal mixer sends each to one of three ports with probabilities one ninth, four ninths and four ninths.">
+<g fill="none" stroke="#6f969f" stroke-width="2"><path d="M25 92H118M160 92C210 92 200 32 252 32H301M160 92H301M160 92C210 92 200 152 252 152H301"/></g>
+<text x="7" y="57" class="key">INPUT</text><g fill="#f8ba68"><circle cx="24" cy="92" r="10"/><circle cx="52" cy="92" r="10"/></g>
+<rect x="100" y="45" width="68" height="94" rx="8" fill="#244753" stroke="#77b7bc"/>
+<path d="M111 70H121L147 114H157M111 114H121L147 70H157M111 92H157" fill="none" stroke="#9adacc" stroke-width="2"/>
+<g stroke="#85d7c3" stroke-width="2" fill="#204b51"><circle cx="286" cy="32" r="10"/><circle cx="286" cy="92" r="20"/><circle cx="286" cy="152" r="20"/></g>
+<text x="321" y="38">1 / 9</text><text x="321" y="98">4 / 9</text><text x="321" y="158">4 / 9</text>
+</svg>
+<div class="cap"><span>Together &nbsp; 11 / 27</span><span>Separate &nbsp; 16 / 27</span></div></div>
+<div><div class="index">Ideal added energy divided by h</div>
+<div class="measure">192.6 kHz</div>
+<p>The sign of the first amplitude is reversed. The three probabilities in the diagram are for each photon. The pair separates on 16 of every 27 trials on average.</p>
+<small>Model inputs &nbsp; 9.2747 GHz cavity frequency and 325 kHz shift. The added energy is expressed in frequency units.</small></div></section>
+<div class="panes">
+<section class="card"><div class="index">01 &nbsp; Exactly two photons</div>
+<h2>Give the device a budget</h2>
+<p>Limit the average energy it can contribute on each run. How closely could it reproduce the desired state?</p>
+<label for="budget" class="line">Available energy / h <output id="energy"></output></label><input type="range" id="budget" min="0" max="100" value="0">
+<div class="line">Maximum squared overlap <output id="bound"></output></div>
+<div class="track"><div class="amount" id="fill"></div><div class="base"></div></div>
+<div class="scale"><span>0%</span><span>100%</span></div>
+<small id="status" aria-live="polite"></small>
+<button class="pill" id="empty">No reserve</button><button class="pill" id="full">Full cost</button>
+</section>
+<section class="card"><div class="index">02 &nbsp; Allow missing pairs</div>
+<h2>Hide the cost in the mean</h2>
+<p>Replace a small fraction of ideal outputs with vacuum. These trials still count in the energy account.</p>
+<label for="lost" class="line">Missing pairs per million <output id="ppm"></output></label><input id="lost" type="range" min="0" max="2000" value="800">
+<div class="line">Mean change / h <output class="money" id="change"></output></div>
+<div class="bar"><div id="residue"></div><i></i></div>
+<div class="scale"><span>Decrease</span><span>0</span><span>Increase</span></div>
+<small>At 10.38276 missing pairs per million the mean cost disappears. This energy balance alone says nothing about how a device could produce that mixture.</small>
+<button class="pill" id="perfect">No loss</button><button class="pill" id="balance">Near balance</button>
+</section></div>
+<p class="dim foot">The two panels test different assumptions. The first uses only the two-photon sector. The second deliberately leaves it. The cavity parameters come from <a href="https://arxiv.org/pdf/1211.2228#page=2">Kirchmair and colleagues</a>. Their spectroscopy did not test this three-port operation. <a href="Cavity.md">See the derivation and limitations.</a></p>
+<footer><a href="README.md">Guide</a><a href="Fock.md">Quantum result</a><a href="Exchange.md">Wave result</a><a href="Checks.md">Verification</a></footer>
+</main>
+<script>
+const e=id=>document.getElementById(id),p=16/27,K=325,cost=p*K;
+function update(id,x,t){e(id).dataset.value=x;e(id).textContent=t}
+function budget(){
+ const r=Number(e('budget').value)/100,b=p*r,f=Math.pow(Math.sqrt((1-p)*(1-b))+Math.sqrt(p*b),2);
+ update('energy',r*cost,(r*cost).toFixed(2)+' kHz');update('bound',f,(100*f).toFixed(3)+'%');
+ e('fill').style.width=(100*f)+'%';
+ e('status').textContent=r===1?'The energy account allows the ideal state. Making it is a separate question.':r===0?'Without additional energy the pair must stay together. The best squared overlap is 11 / 27.':'This upper bound assumes exact photon number. The lighter part of the bar is the zero-budget limit.';
+}
+function loss(){
+ const x=Number(e('lost').value)/100,d=cost-x*(2*9274700-(1-p)*K)/1e6;
+ update('ppm',x,x.toFixed(2));update('change',d,(d>0?'+':'')+d.toFixed(3)+' kHz');
+ let s=e('residue').style;s.width=(Math.abs(d)/cost*50)+'%';s.left=(50+Math.min(0,d)/cost*50)+'%';s.background=d>=0?'#bf5223':'#147563';
+}
+e('budget').oninput=budget;e('lost').oninput=loss;
+for(const [id,k,n,f] of [['empty','budget',0,budget],['full','budget',100,budget],['perfect','lost',0,loss],['balance','lost',1038,loss]])e(id).onclick=()=>{e(k).value=n;f()};
+budget();loss();
+</script></body></html>

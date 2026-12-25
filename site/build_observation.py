@@ -29,7 +29,27 @@ def signal_panel(profile):
     read=base+signal.READ
     site=d.BASE
     figure=(d.RAW if profile else '')+'site/media/r140-record.svg'
-    text=f"""## What can a shared measurement miss?
+    relay=base+'papers/relay-2026-12-25/'
+    text=f"""## What can a clock tell us about gravity?
+
+**Keep the system fixed. Change the clock rule. A current of 0.5 disappears from the balance test.** [Try the two readings]({site}records/Inside-R175/index.html). Select *Hide current* and then *Unit advance*. The current stays the same. The error goes from zero to −1 in the model’s units. A clock can hide the very effect it was supposed to reveal.
+
+[R175 · One running clock]({relay}Inside-R175/One.md) asks how to rule that out. Use one material clock rule across many different preparations. In a smooth canonical model with three spatial dimensions, consistency fixes the shape of the gravitational kinetic term. The [independent mechanical test]({relay}Inside-R175/Balance.md) can fix its sign and relative scale under shared calibration. Whether a physical apparatus can meet all these conditions remains open.
+
+| What leads to this question? | What the model gives us |
+|---|---|
+| [R165–R168 · What can a reader learn?]({relay}R165-R175.md) | Changing the measurement can expose an interaction invisible at equilibrium. A signal reaching a wire can still fail to deliver a record. |
+| [R169–R171 · Do carriers share a speed?]({site}records/Inside-R169/index.html) | Almost perfect conversion is possible even at speeds 2 and 6. [Finite exchanges]({relay}Inside-R171/README.md) give a stronger test. |
+| [R172 · How quickly can a record appear?]({site}records/Inside-R172/index.html) | At the earliest possible certain finish for six required steps, the chance of finishing by halfway is exactly **1 in 64** in the stated quantum model. |
+| [R173 · Can a moving rod fool a clock?]({site}records/Inside-R173/index.html) | Two distinct signal comparisons recover a spacetime interval under [explicit hypotheses]({relay}Inside-R173/Interval.lean). |
+| [R174 · What counts as balance?]({site}records/Inside-R174/index.html) | Two opposite signals can give a false balance. [Take the box apart and put it back together]({relay}Inside-R174/Assembly.md) to test the detector weights. |
+
+[**R165–R175 in order**]({relay}R165-R175.md) · [Lean index]({base}proofs/relay141.md) · [Replay R175]({relay}Inside-R175/Checks.md) · [All 35 studies]({relay}README.md)
+
+<details>
+<summary>R128–R164 · Signals, moving laboratories, quantum controls and hidden interactions</summary>
+
+## What can a shared measurement miss?
 
 **Two spins can become entangled while an observer comparing only their common motion sees no change.** [R164 · Hidden interactions]({base}papers/relay-2026-12-25/Inside-R164/Profiles.md) shows what changes when one field acts more strongly at some sites than others. In a six-spin model, **44 exact probabilities** can reveal which groups evolve independently. Each probability takes repeated trials to estimate. The calculation assumes calibrated controls, independent preparations and two copies.
 
@@ -196,7 +216,7 @@ This is a finite quantum model with calibrated paths. Each point assumes no earl
 
 [**R128–R140 in order**]({read}README.md) · [All demonstrations]({site}records.html#signal) · [655 additional Lean statements]({base}proofs/signal.md) · [Reproduce]({base}{signal.ROOT}CHECKS.md) · [Download the collection]({signal.DOWNLOAD})
 
-The checks distinguish proofs under stated assumptions, numerical examples and observations from published experiments. A common microscopic law connecting the models to matter and gravity is still missing."""
+The checks distinguish proofs under stated assumptions, numerical examples and observations from published experiments. A common microscopic law connecting the models to matter and gravity is still missing.\n\n</details>"""
     if profile:
         return text
     lines=[text,'','<details>','<summary>R128–R140 · All thirteen papers, demonstrations and archives</summary>','','| Guide | Paper | Explore |','|---|---|---|']
@@ -331,7 +351,7 @@ def update(target, profile, total, count25, index, check):
         before = re.sub(r' · \[R141\]\(papers/relay-2026-12-25/R141.md\).*? · \[Search the proofs\]', ' · [Search the proofs]', before)
         before = before.replace(' · [Search the proofs]', f' · [R141–R{signal.CURRENT}](papers/relay-2026-12-25/README.md) · [Search the proofs]')
     old, lab = headline(profile,count25).split('**[IDA · Recoverability Lab]',1)
-    latest = signal_panel(profile)+'\n\n### How would a person use a record?\n\n**[IDA · Recoverability Lab]'+lab+'\n\n<details>\n<summary>R117–R127 · The cost of keeping the first answer</summary>\n\n'+old.strip()+'\n\n</details>'
+    latest = signal_panel(profile)+'\n\n<details>\n<summary>IDA · Human decisions and the recoverability lab</summary>\n\n### How would a person use a record?\n\n**[IDA · Recoverability Lab]'+lab+'\n\n</details>\n\n<details>\n<summary>R117–R127 · The cost of keeping the first answer</summary>\n\n'+old.strip()+'\n\n</details>'
     if profile:
         previous = f'[R102–R116 · Earlier clock studies]({obs.READ_URL}README.md) · [Research catalogue]({d.BASE}records.html#holding)'
     else:

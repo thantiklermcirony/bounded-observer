@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>What a half-step reveals · The Bounded Observer · R166</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#f5f3eb;--ink:#102f39;--muted:#445f62;--edge:#c5d0c9;--sheet:#fffef8;--sea:#09685c;--mint:#76e5c1;--red:#a04120;--peach:#ffad78;--night:#102f39}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.55 "Segoe UI",Arial,sans-serif}
+main{width:min(1120px,92vw);margin:auto;padding-bottom:32px}
+header,footer,.row,.keys,.words,.legend,.reading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header{padding:20px 0;border-bottom:1px solid var(--edge)}
+.brand{display:flex;gap:11px;align-items:center}
+.tag,.brand,.label{font-size:.73rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
+.tag{color:var(--muted)}
+h1,h2,.value,.angle{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.05;letter-spacing:-.04em;margin:0}
+h1{font-size:clamp(2.45rem,5.1vw,4.35rem);margin:0 0 .24em}
+h2{font-size:clamp(1.85rem,3.4vw,2.75rem)}
+p{margin:0}
+.intro{padding:clamp(24px,3.25vw,44px) 0 26px}
+.intro p{max-width:810px;font-size:clamp(1.02rem,1.6vw,1.21rem);color:var(--muted)}
+.intro strong{color:var(--ink)}
+button,input{font:inherit}
+button{padding:9px 15px;min-height:43px;border:1px solid #9cafaa;border-radius:9px;color:inherit;background:transparent;cursor:pointer;font-weight:600;font-size:.9rem}
+button:hover:enabled{background:#d9eee6;border-color:var(--sea)}
+button:disabled{opacity:.42;cursor:default}
+:focus-visible{outline:3px solid #db703a;outline-offset:4px}
+output,.formula,.numeric{font-variant-numeric:tabular-nums}
+.lab,.practice,.split{display:grid;grid-template-columns:minmax(0,1.24fr) minmax(0,1fr);align-items:stretch}
+.lab{background:var(--sheet);border-radius:22px;overflow:hidden;box-shadow:0 1px 0 var(--edge),0 14px 35px #193c3909}
+.plot,.readings,.editor{padding:clamp(19px,2.9vw,36px);min-width:0}
+.plot{background:var(--night);color:#fffdf2;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.plot .label{color:#bcd3cd}
+.plot .row{flex-wrap:nowrap}
+.angle{font-size:clamp(2.35rem,4vw,3.4rem);color:#fffdf2}
+.legend{justify-content:flex-start;gap:10px 24px;font-size:.85rem}
+.key{display:inline-flex;gap:8px;align-items:center;font-weight:650}
+.key::before{content:"";display:block;flex:none;width:10px;height:10px;background:currentColor}
+.bare::before{transform:rotate(45deg);width:9px;height:9px;margin:0 1px}
+.direct::before{border-radius:50%;background:var(--peach)}
+.echo::before{background:var(--mint)}
+.readings .direct::before{background:var(--red)}
+.readings .echo::before{background:var(--sea)}
+figure{margin:0}
+#chart{display:block;width:100%;height:auto;overflow:visible;touch-action:pan-y;cursor:crosshair}
+#chart text{font:14px "Segoe UI",Arial,sans-serif;fill:#c5dcd7}
+#chart .grid{stroke:#426069;stroke-width:1}
+#chart .series{stroke-width:3.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#chart .dot{stroke:var(--night);stroke-width:2.3}
+#theta{width:100%;min-height:38px;display:block;margin:0;accent-color:var(--peach);cursor:pointer}
+.presets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.presets button{border-color:#59767b;color:#f7fcf7;padding:8px 4px;line-height:1.3}
+.presets button span{font-weight:400;font-size:.8rem;display:block;margin-top:3px}
+.presets button[aria-pressed="true"],.presets button:hover:enabled{background:#d7f6ea;color:var(--ink);border-color:#d7f6ea}
+.plot :focus-visible{outline-color:#ffd2a2}
+.hint{color:#c4d7d4;font-size:.85rem;line-height:1.42}
+.readings{border:1px solid #d4dbd5;border-left:0;border-radius:0 22px 22px 0;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.readings .label{color:var(--muted)}
+.readout{display:grid;gap:8px}
+.reading{flex-wrap:nowrap;gap:6px}
+.reading .key{font-size:1rem}
+.formula{font:1rem/1.45 Georgia,serif;white-space:nowrap;letter-spacing:.025em}
+.reading .formula{margin-left:18px;color:var(--muted)}
+.value{font-size:clamp(1.8rem,3.3vw,2.7rem);white-space:nowrap}
+#directP{color:var(--red)}
+#echoP{color:var(--sea)}
+.meter{height:6px;background:#edf0e9;border-radius:10px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--ink)}
+#directBar{background:#c95c32}
+#echoBar{background:#198779}
+.verdict{background:#ecf2e9;padding:16px 18px;border-radius:13px}
+.verdict h3{font:normal 1.35rem/1.18 Georgia,serif;margin:8px 0 6px}
+.verdict p{font-size:.92rem;line-height:1.46;color:#284d50}
+.verdict .row{font-size:.84rem;gap:2px 10px}
+#amplitude{font-weight:700}
+.split,.practice{gap:clamp(22px,5vw,68px);padding:clamp(34px,5vw,62px) 0}
+.split{grid-template-columns:minmax(0,.97fr) minmax(0,1.03fr);align-items:center}
+.label.section{margin-bottom:13px;color:var(--red)}
+.copy p{margin-top:14px;color:var(--muted)}
+.copy strong{color:var(--ink)}
+.calibration{border-top:1px solid var(--edge);border-bottom:1px solid var(--edge);padding:16px 0}
+table{border-collapse:collapse;width:100%;text-align:left}
+td,th{padding:10px 2px;vertical-align:middle}
+th{font-size:.86rem;color:var(--muted);font-weight:600}
+td{border-top:1px solid var(--edge);font-size:.93rem}
+td:last-child,th:last-child{text-align:right}
+td:last-child{font-weight:700}
+.small{font-size:.9rem;color:var(--muted)}
+.calibration p{margin-top:8px}
+.practice{border-top:1px solid var(--edge);grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);align-items:center}
+.editor{background:var(--sheet);border:1px solid var(--edge);border-radius:18px}
+.words{align-items:stretch;gap:7px;justify-content:flex-start}
+.words button{font-size:.85rem;flex:auto;padding:7px 10px}
+.words #addX,.words #addY{font:600 1.05rem "Segoe UI",sans-serif;min-width:54px}
+#addX{color:#0a5c4c;background:#d8eee5;border-color:#b0d0c8}
+#addY{color:#913514;background:#fce2d0;border-color:#deb197}
+#addX:hover:enabled,#addY:hover:enabled{border-color:var(--ink)}
+#word{margin:13px 0 20px;display:block;font:600 1.32rem/1.3 Consolas,"Courier New",monospace;word-break:break-all;letter-spacing:.08em}
+#wordCount{color:var(--muted);font-size:.85rem}
+.editor td,.editor th{font-variant-numeric:tabular-nums}
+.editor td:nth-child(2),.editor th:nth-child(2){text-align:center}
+#wordNote{margin-top:14px;color:var(--sea);font-weight:600}
+details{border-block:1px solid var(--edge);padding:20px 0}
+summary{font:normal clamp(1.45rem,2.3vw,1.85rem)/1.4 Georgia,serif;cursor:pointer}
+article{max-width:810px;margin-top:20px}
+article p{margin:12px 0}
+.math{display:grid;gap:9px;padding:16px 18px;margin:16px 0;border-left:3px solid var(--sea);background:#e7eee7;font:1.12rem/1.5 Georgia,serif;overflow-wrap:anywhere}
+footer{font-size:.85rem;color:var(--muted);padding:18px 0}
+a{color:var(--sea);text-underline-offset:3px}
+@media(max-width:840px){
+ .lab,.split,.practice{grid-template-columns:minmax(0,1fr)}
+ main{width:min(650px,92vw)}
+ .readings{border:1px solid var(--edge);border-top:0;border-radius:0 0 22px 22px}
+ .plot{gap:10px}
+ .legend{gap:8px 18px}
+ .split,.practice{gap:20px}
+ .readings .readout{gap:5px}
+ .reading .key{font-size:.94rem}
+ .value{font-size:2rem}
+}
+@media(max-width:470px){
+ header{padding:14px 0;gap:6px}
+ .tag,.brand,.label{font-size:.67rem;letter-spacing:.1em}
+ .intro{padding:20px 0}
+ .intro h1{font-size:2.3rem}
+ .intro p{font-size:1rem}
+ .plot,.readings,.editor{padding:17px 15px}
+ .presets{gap:6px}
+ .presets button span{font-size:.74rem}
+ .legend{font-size:.79rem;gap:7px 16px}
+ .hint{font-size:.8rem}
+ #chart text{font-size:17px}
+ .value{font-size:1.65rem}
+ .reading .formula{font-size:.92rem}
+ .verdict{padding:13px}
+ .editor td,.editor th{font-size:.82rem}
+}
+@media(max-width:360px){.reading{flex-wrap:wrap}.presets button span{font-size:.69rem}.legend{gap:8px 10px}}
+@media print{main{width:100%}.plot{print-color-adjust:exact;-webkit-print-color-adjust:exact}.lab,.editor,article{break-inside:avoid}.words,#theta,footer a{display:none}}
+</style>
+</head>
+<body>
+<main id="top">
+<header>
+  <div class="brand"><svg width="37" height="25" viewBox="0 0 37 25" aria-hidden="true"><circle cx="12.5" cy="12.5" r="10.5" fill="none" stroke="#09685c" stroke-width="2.6"/><circle cx="24.5" cy="12.5" r="10.5" fill="none" stroke="#b54c25" stroke-width="2.6"/></svg>The Bounded Observer &nbsp;/&nbsp; R166</div>
+  <span class="tag">Synthetic experiment · Four levels</span>
+</header>
+<div class="intro">
+  <h1>What a half-step reveals</h1>
+  <p>Two devices give <strong>the same return probability for every sequence</strong> of the toggles X and Y. A calibrated half-step makes one return with certainty and the other miss completely.</p>
+</div>
+<noscript><p>Enable JavaScript to vary the angle and test sequences. The readings shown here start at 0°. The calculation below also works on paper.</p></noscript>
+<section class="lab" aria-label="Explore a family of four-level devices">
+  <div class="plot">
+    <div class="row"><label for="theta" class="label">Model angle θ</label><output id="angle" class="angle" for="theta">0°</output></div>
+    <div class="legend" aria-hidden="true"><span class="key bare">Whole toggles</span><span class="key direct">Direct</span><span class="key echo">Echo</span></div>
+    <figure>
+      <svg id="chart" viewBox="0 0 490 251" role="img" aria-labelledby="plotTitle plotDesc">
+        <title id="plotTitle">Three return probabilities by model angle</title>
+        <desc id="plotDesc">The whole-toggle reading starts at one, reaches zero halfway and ends at one. Direct rises from zero to one and echo falls from one to zero. Both are a quarter at 45 degrees.</desc>
+        <path class="grid" d="M52 17H468 M52 66H468 M52 115H468 M52 164H468 M52 213H468 M52 17V213 M260 17V213 M468 17V213"/>
+        <g text-anchor="end"><text x="44" y="22">100%</text><text x="44" y="120">50%</text><text x="44" y="218">0%</text></g>
+        <g text-anchor="middle"><text x="52" y="241">0°</text><text x="260" y="241">45°</text><text x="468" y="241">90°</text></g>
+        <path class="series" id="bareCurve" stroke="#fffcf1" stroke-dasharray="6 7"/>
+        <path class="series" id="directCurve" stroke="#ffad78"/>
+        <path class="series" id="echoCurve" stroke="#76e5c1"/>
+        <path id="marker" stroke="#fffdf2" stroke-width="1.5" stroke-dasharray="2 3"/>
+        <path id="bareDot" class="dot" d="M0 -10 L10 0 L0 10 L-10 0Z" fill="#fffcf1"/>
+        <rect id="echoDot" class="dot" x="-7" y="-7" width="14" height="14" rx="1" fill="#76e5c1"/>
+        <circle id="directDot" class="dot" cx="0" cy="0" r="5.5" fill="#ffad78"/>
+      </svg>
+    </figure>
+    <div>
+      <input id="theta" type="range" min="0" max="90" step="1" value="0" aria-describedby="guide">
+      <div class="presets" role="group" aria-label="Choose a model">
+        <button id="commute" data-deg="0" aria-pressed="true">0°<span>Independent</span></button>
+        <button id="middle" data-deg="45" aria-pressed="false">45°<span>Neither rule</span></button>
+        <button id="oppose" data-deg="90" aria-pressed="false">90°<span>Opposite sign</span></button>
+      </div>
+    </div>
+    <p class="hint" id="guide">Compare the two endpoints, then slide between them. The angle changes the model of Y. It is separate from how far you turn each toggle.</p>
+  </div>
+  <div class="readings">
+    <h2 class="label">Return probabilities</h2>
+    <div class="readout">
+      <div class="reading">
+        <div><strong class="key bare">Whole toggles</strong><div class="formula">X Y X Y</div></div>
+        <output class="value" id="bareP" for="theta" aria-label="Whole toggles">100%</output>
+      </div>
+      <div class="meter" aria-hidden="true"><i id="bareBar" style="width:100%"></i></div>
+    </div>
+    <div class="readout">
+      <div class="reading">
+        <div><strong class="key direct">Direct</strong><div class="formula">B C² B C²</div></div>
+        <output class="value" id="directP" for="theta" aria-label="Direct">0%</output>
+      </div>
+      <div class="meter" aria-hidden="true"><i id="directBar" style="width:0%"></i></div>
+    </div>
+    <div class="readout">
+      <div class="reading">
+        <div><strong class="key echo">Echo</strong><div class="formula">B C² B† C²</div></div>
+        <output class="value" id="echoP" for="theta" aria-label="Echo">100%</output>
+      </div>
+      <div class="meter" aria-hidden="true"><i id="echoBar" style="width:100%"></i></div>
+    </div>
+    <div class="verdict">
+      <div class="row"><span>Signed amplitude of XYXY</span><output id="amplitude" for="theta">+1</output></div>
+      <h3 id="rule">The toggles commute.</h3>
+      <p id="explain">Each acts on a different two-level part. XY and YX agree. Doing XY twice gives +I, so the return is certain.</p>
+    </div>
+  </div>
+</section>
+<section class="split">
+  <div class="copy">
+    <div class="label section">01 &nbsp; The extra move</div>
+    <h2>Stop halfway through X.</h2>
+    <p>Call the half-steps <strong>B</strong> for X and <strong>C</strong> for Y. Applying one twice gives the corresponding whole toggle up to a phase. The echo reverses one B, written B†. The direct test uses two forward Bs.</p>
+    <p>The return probability is the squared size of the average amplitude across all four levels. Squaring makes +1 and −1 look identical. A half-step lets the two contributions add or cancel <strong>before</strong> the result is squared.</p>
+  </div>
+  <div class="calibration">
+    <h3 class="label">Calibration at every model angle</h3>
+    <table aria-label="Return probabilities for individual half-steps and their squares">
+      <thead><tr><th scope="col">Move</th><th scope="col">Sequence</th><th scope="col">Return</th></tr></thead>
+      <tbody>
+        <tr><td>One half-step</td><td>B or C</td><td id="halfP">50%</td></tr>
+        <tr><td>Two half-steps</td><td>B² or C²</td><td id="doubleP">0%</td></tr>
+      </tbody>
+    </table>
+    <p class="small">These readings stay fixed as θ moves. At θ = 45° the direct and echo tests both give 25%. The controls neither commute nor anticommute there.</p>
+  </div>
+</section>
+<section class="practice">
+  <div class="copy">
+    <div class="label section">02 &nbsp; Try to tell them apart</div>
+    <h2>Can whole toggles ever win?</h2>
+    <p>Build a sequence and compare the two endpoints. The signed amplitudes come from the model. The instrument sees only the final column.</p>
+    <p><strong>Here is why the probabilities always agree.</strong> Put all the Xs before the Ys. Each swap costs a minus sign at 90° and nothing at 0°. Identical pairs cancel. If either letter occurs an odd number of times, the leftover X, Y or XY has trace zero. Otherwise only a sign remains, giving a certain return at both endpoints.</p>
+  </div>
+  <div class="editor">
+    <div class="row"><span class="label">Endpoint challenge</span><span id="wordCount">4 / 24</span></div>
+    <output id="word" aria-label="Your toggle sequence">XYXY</output>
+    <div class="words" role="group" aria-label="Edit the toggle sequence">
+      <button id="addX" aria-label="Append X">+ X</button>
+      <button id="addY" aria-label="Append Y">+ Y</button>
+      <button id="undo">Undo</button>
+      <button id="clear">Clear</button>
+      <button id="reset">Reset XYXY</button>
+    </div>
+    <table aria-label="The same sequence on the two endpoint devices" style="margin-top:12px">
+      <thead><tr><th scope="col">Device</th><th scope="col">Amplitude</th><th scope="col">Return</th></tr></thead>
+      <tbody>
+        <tr><td>0°</td><td id="amp0">+1</td><td id="return0">100%</td></tr>
+        <tr><td>90°</td><td id="amp90">−1</td><td id="return90">100%</td></tr>
+      </tbody>
+    </table>
+    <p id="wordNote" aria-live="polite" class="small">The sign changed. Both devices return with certainty.</p>
+  </div>
+</section>
+<details id="math">
+  <summary>Check the four-level calculation</summary>
+  <article>
+    <p>Use two qubits, with σₓ the Pauli flip, σ<sub>z</sub> the diagonal matrix with entries +1 and −1, and I the identity of the appropriate size. The symbol ⊗ combines the two parts. The label Y names a control, independent of the usual Pauli letter. Matrix products act from right to left.</p>
+    <div class="math">
+      <span>X = σₓ ⊗ I</span>
+      <span>Y(θ) = cos θ (I ⊗ σ<sub>z</sub>) + sin θ (σ<sub>z</sub> ⊗ σₓ)</span>
+      <span>τ(U) = Tr(U) / 4 &nbsp; and &nbsp; p(U) = |τ(U)|²</span>
+    </div>
+    <p>Both terms of Y square to I and anticommute with one another, so Y² = I. Also X² = I. At 0° we have XY = YX. At 90° we have XY = −YX. At 90° a change of basis makes the pair two Pauli axes on one two-level factor with an identity on the other. The same action occurs twice, so the second factor is invisible to these controls.</p>
+    <p>Conjugation by X leaves the first term in Y unchanged and reverses the second. Their cross products have zero trace. Thus the signed amplitude is t = τ(XYXY) = cos² θ − sin² θ = cos(2θ).</p>
+    <div class="math">
+      <span>B = (I + iX) / √2 &nbsp; and &nbsp; C = (I + iY) / √2</span>
+      <span>B² = iX &nbsp; and &nbsp; C² = iY</span>
+      <span>p(B) = p(C) = ½ &nbsp; and &nbsp; p(B²) = p(C²) = 0</span>
+    </div>
+    <p>Expand the sequences using C² = iY and τ(X) = τ(YXY) = 0. The direct amplitude is (t − 1) / 2 and the echo amplitude is −(1 + t) / 2. Taking their squared magnitudes gives all three curves.</p>
+    <div class="math">
+      <span>p(XYXY) = cos²(2θ)</span>
+      <span>p(BC²BC²) = sin⁴ θ</span>
+      <span>p(BC²B†C²) = cos⁴ θ</span>
+    </div>
+    <p>The equality for every whole-toggle sequence compares the two endpoints only. The half-steps and the inverse B† are additional calibrated operations. They recover the sign distinction without measuring a signed amplitude directly.</p>
+  </article>
+</details>
+<footer><span>Synthetic quantum models. These readings do not determine a unique spatial arrangement.</span><a href="#top">Back to top ↑</a></footer>
+</main>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const theta = byId('theta');
+const presets = document.querySelectorAll('[data-deg]');
+const series = ['bare', 'direct', 'echo'];
+const exact = n => Math.abs(n) < 1e-13 ? 0 : Math.abs(1 - n) < 1e-13 ? 1 : Math.abs(1 + n) < 1e-13 ? -1 : n;
+const signed = n => n === 0 ? '0' : (n < 0 ? '−' : '+') + Number(Math.abs(n).toFixed(4));
+const percent = p => {
+  if (p > 0 && p < 0.0001) return '<0.01%';
+  if (p < 1 && p > 0.9999) return '>99.99%';
+  return Number((100*p).toFixed(2)) + '%';
+};
+function read(deg) {
+  const a = deg*Math.PI/180;
+  return {
+    t: exact(Math.cos(2*a)),
+    bare: exact(Math.cos(2*a)**2),
+    direct: exact(Math.sin(a)**4),
+    echo: exact(Math.cos(a)**4)
+  };
+}
+const px = d => 52 + 416*d/90;
+const py = p => 213 - 196*p;
+for (const key of series) {
+  const coords = [];
+  for (let i=0; i<=360; i++) {
+    const deg = i/4;
+    coords.push((i ? 'L' : 'M') + px(deg).toFixed(3) + ' ' + py(read(deg)[key]).toFixed(3));
+  }
+  byId(key+'Curve').setAttribute('d', coords.join(' '));
+}
+function setAngle(deg) {
+  const d = Math.min(90, Math.max(0, Math.round(deg)));
+  theta.value = d;
+  theta.setAttribute('aria-valuetext', d+' degrees');
+  byId('angle').textContent = d+'°';
+  for (const button of presets) button.setAttribute('aria-pressed', String(+button.dataset.deg===d));
+  const m = read(d);
+  byId('marker').setAttribute('d','M'+px(d)+' 8V222');
+  for (const key of series) {
+    byId(key+'P').textContent = percent(m[key]);
+    byId(key+'P').dataset.probability = m[key];
+    byId(key+'Bar').style.width = 100*m[key]+'%';
+    byId(key+'Dot').setAttribute('transform','translate('+px(d)+' '+py(m[key])+')');
+  }
+  byId('amplitude').textContent = signed(m.t);
+  let rule, detail;
+  if (d===0) {
+    rule = 'The toggles commute.';
+    detail = 'Each acts on a different two-level part. XY and YX agree. Doing XY twice gives +I, so the return is certain.';
+  } else if (d===90) {
+    rule = 'The toggles anticommute.';
+    detail = 'Reversing the order changes the sign. XYXY gives −I. Both controls now act like axes on one two-level part, repeated twice. The other part is hidden.';
+  } else if (d===45) {
+    rule = 'Neither sign fits.';
+    detail = 'XY is neither YX nor −YX. The whole sequence has zero return. Direct and echo tie at 25%, even though the controls still differ.';
+  } else {
+    rule = 'Neither sign fits.';
+    detail = 'XY is neither YX nor −YX. The signed amplitude is '+(m.t>0 ? 'positive, so the echo' : 'negative, so the direct test')+' gives the larger return probability.';
+  }
+  byId('rule').textContent = rule;
+  byId('explain').textContent = detail;
+}
+theta.addEventListener('input', () => setAngle(Number(theta.value)));
+for (const button of presets) button.addEventListener('click', () => setAngle(Number(button.dataset.deg)));
+byId('chart').addEventListener('click', event => {
+  const chart = event.currentTarget;
+  const point = chart.createSVGPoint();
+  point.x = event.clientX;
+  point.y = event.clientY;
+  const local = point.matrixTransform(chart.getScreenCTM().inverse());
+  setAngle((local.x-52)*90/416);
+});
+setAngle(Number(theta.value));
+
+// Independently multiply the actual four-by-four matrices for the endpoint challenge.
+const id4 = [[1,0,0,0],[0,1,0,0],[0,0,1,0],[0,0,0,1]];
+const X = [[0,0,1,0],[0,0,0,1],[1,0,0,0],[0,1,0,0]];
+const Y0 = [[1,0,0,0],[0,-1,0,0],[0,0,1,0],[0,0,0,-1]];
+const Y90 = [[0,1,0,0],[1,0,0,0],[0,0,0,-1],[0,0,-1,0]];
+function multiply(left, right) {
+  return left.map(row => row.map((_,j) => row.reduce((acc,v,k) => acc+v*right[k][j], 0)));
+}
+function amplitude(seq, y) {
+  let state = id4;
+  for (const letter of seq) state = multiply(state, letter==='X' ? X : y);
+  return state.reduce((acc,row,i) => acc+row[i], 0)/4;
+}
+let sequence = 'XYXY';
+function showWord(seq) {
+  sequence = seq.slice(0,24);
+  const a = amplitude(sequence,Y0);
+  const b = amplitude(sequence,Y90);
+  byId('word').textContent = sequence || 'I';
+  byId('wordCount').textContent = sequence.length+' / 24';
+  byId('amp0').textContent = signed(a);
+  byId('amp90').textContent = signed(b);
+  byId('return0').textContent = percent(a*a);
+  byId('return90').textContent = percent(b*b);
+  byId('undo').disabled = byId('clear').disabled = !sequence.length;
+  byId('addX').disabled = byId('addY').disabled = sequence.length===24;
+  byId('wordNote').textContent = !sequence.length ? 'No moves. Both devices return with certainty.' :
+    a===0 ? 'An odd letter count makes both return probabilities zero.' :
+    a===b ? 'The signs agree. Both devices return with certainty.' :
+    'The sign changed. Both devices return with certainty.';
+}
+byId('addX').addEventListener('click', () => showWord(sequence+'X'));
+byId('addY').addEventListener('click', () => showWord(sequence+'Y'));
+byId('clear').addEventListener('click', () => showWord(''));
+byId('undo').addEventListener('click', () => showWord(sequence.slice(0,-1)));
+byId('reset').addEventListener('click', () => showWord('XYXY'));
+showWord(sequence);
+</script>
+</body>
+</html>

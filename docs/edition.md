@@ -1,5 +1,11 @@
 # What changed through 25 December 2026
 
+## From a record to a running clock
+
+[R165–R175](../papers/relay-2026-12-25/R165-R175.md) add eleven studies and ten experiments. Start with [the fastest certain record](../papers/relay-2026-12-25/Inside-R172/README.md). Then ask how a moving instrument can mistake two different laws for one another. [R173](../papers/relay-2026-12-25/R173.md) breaks one ambiguity with two signal comparisons. [R174](../papers/relay-2026-12-25/R174.md) tests how to weight energy and momentum. [R175](../papers/relay-2026-12-25/R175.md) reduces four gravitational timing settings to one specified material clock rule across a family of preparations.
+
+The collection includes 57 Lean source files. The [index](../proofs/relay141.md) distinguishes repeated names across studies. The written gravitational argument depends on the form of the constraint and which initial data are available. A common microscopic realization and experimental confirmation remain open.
+
 ## Can changing the order expose a hidden interaction?
 
 [R162](../papers/relay-2026-12-25/R162.md) fixes a preparation length without knowing the number of hidden levels. [R163](../papers/relay-2026-12-25/R163.md) supplies two models that agree at every fixed setting yet separate after four clock ticks with switching. A proposed inequality fails when two independent carriers are combined. A [weaker response law](../papers/relay-2026-12-25/Inside-R163/Plane.md) survives under shared calibration.
