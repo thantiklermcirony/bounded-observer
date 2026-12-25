@@ -42,10 +42,13 @@ def validate():
         run('papers/from-inside-2026-12-17/make_manifest.py','--check')
         run('observatory/echo/check.py')
     run('papers/relay-2026-12-25/Inside-R141/verify.py','--portable')
+    run('papers/relay-2026-12-25/Inside-R144/verify.py','--portable')
     run('papers/relay-2026-12-25/Inside-R143/verify.py','--portable')
     run('papers/relay-2026-12-25/Inside-R142/verify.py','--portable')
     edition=R/'papers/relay-2026-12-25'
     for src,listing in [(edition,edition/'Bounded-Observer-R141.zip.sha256'),
+                        (edition,edition/'Bounded-Observer-R144.zip.sha256'),
+                        (R/'apps/ida-lab',R/'apps/ida-lab/IDA-Return-Code.zip.sha256'),
                         (edition,edition/'Bounded-Observer-R143.zip.sha256'),
                         (edition,edition/'Bounded-Observer-R142.zip.sha256'),
                         (R/'apps/ida-lab/ReturnEvidence',R/'apps/ida-lab/ReturnEvidence/SHA256SUMS.txt')]:
@@ -55,6 +58,11 @@ def validate():
     data=R/'apps/ida-lab/ReturnEvidence'
     result=subprocess.check_output([sys.executable,'-B',str(data/'field.py')],encoding='utf8')
     assert result.strip()==(data/'field.txt').read_text(encoding='utf8').strip()
+    rc=R/'apps/ida-lab/ReturnCode'
+    assert subprocess.check_output([sys.executable,'-B',str(rc/'check.py')],encoding='utf8').strip()==(rc/'check.txt').read_text(encoding='utf8').strip()
+    for tag in ('<main>','<script>'):
+        end='</'+tag[1:]
+        assert (R/'site/ida-code.html').read_text(encoding='utf8').split(tag)[1].split(end)[0]==(rc/'index.html').read_text(encoding='utf8').split(tag)[1].split(end)[0]
     run('apps/ida-lab/Choice/check.py')
     run('apps/ida-lab/Choice/oracle.py')
     for k in ('Study/check','Study/prior','Mechanism/check','Mechanism/audit'):

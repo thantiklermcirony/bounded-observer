@@ -6,6 +6,8 @@
 
 A busy mind and a focused one might give a device the same reading. Would the person welcome a prompt? Could they leave an unfinished thought and return to a chosen activity? Ask first. A sensor earns a role only if it helps answer a question that remains unresolved.
 
+**[What can I set down?](https://thantiklermcirony.github.io/bounded-observer/ida-code.html)** Try keeping the amount of saved information fixed while changing which part you need. The [proof and protocol](ReturnCode/README.md) separate the memory requirement from the feeling of relief. [Download](IDA-Return-Code.zip) · [Digest](IDA-Return-Code.zip.sha256)
+
 **[What would count as helping a busy mind?](WhatChanges.md)** Four studies separate mood, brain signals, workload and later independence. A decision calculation shows when even a perfectly accurate sensor adds no value to a choice between quiet and a bookmark.
 
 **This release tests measurement and prediction.** A static visual task changes what the person is doing. The independent outcome is a later choice response. The browser works without a headset and exports local event timing. Python can pair the events with prealigned recordings. A faster response is not a measure of peace of mind. The separate [centre experiment](CENTRE.md) describes how to test relief and agency directly. No clinical benefit, mind reading, diagnosis, or stimulation has been demonstrated here.

@@ -36,6 +36,9 @@ BUILT_BY["evidence.html"]="build_evidence.py"
 # Read current limits before the original release. Keep model context concise.
 WHOLE = [
     ("Current orientation", "README.md"),
+    ("R144 · Which echo came back?", "papers/relay-2026-12-25/Inside-R144/README.md"),
+    ("R144 · Spin transfer bound", "papers/relay-2026-12-25/Inside-R144/Echo/README.md"),
+    ("IDA · Return codes", "apps/ida-lab/ReturnCode/README.md"),
     ("R143 · The earliest possible return", "papers/relay-2026-12-25/Inside-R143/README.md"),
     ("R143 · The speed proof", "papers/relay-2026-12-25/Inside-R143/Speed/README.md"),
     ("R142 · A comparison inside the apparatus", "papers/relay-2026-12-25/Inside-R142/README.md"),

@@ -1,10 +1,10 @@
-# R141–R143 · Reading and comparing records
+# R141–R144 · Reading and comparing records
 
 [Proof directory](README.md) · [Claim crosswalk](claims.md) · [Source folder](../papers/relay-2026-12-25/)
 
 Selected implications for two readers, an internal comparison and the effects of recording a route. See each study for the boundary between Lean statements, written arguments, calculations and physical interpretation.
 
-[R141 guide](../papers/relay-2026-12-25/R141.md) · [R142 guide](../papers/relay-2026-12-25/R142.md) · [R142 checks](../papers/relay-2026-12-25/Inside-R142/Checks.md) · [R143 guide](../papers/relay-2026-12-25/R143.md) · [R143 checks](../papers/relay-2026-12-25/Inside-R143/Checks.md)
+[R141 guide](../papers/relay-2026-12-25/R141.md) · [R142 guide](../papers/relay-2026-12-25/R142.md) · [R142 checks](../papers/relay-2026-12-25/Inside-R142/Checks.md) · [R143 guide](../papers/relay-2026-12-25/R143.md) · [R143 checks](../papers/relay-2026-12-25/Inside-R143/Checks.md) · [R144 guide](../papers/relay-2026-12-25/R144.md) · [R144 checks](../papers/relay-2026-12-25/Inside-R144/Checks.md)
 
 | Module | Purpose | Named results |
 | --- | --- | ---: |
@@ -14,6 +14,7 @@ Selected implications for two readers, an internal comparison and the effects of
 | [Inside-R142.Trace.RouteTest](#inside-r142traceroutetest) | A finite test for hidden histories | 5 |
 | [Inside-R143.Speed.Arrival](#inside-r143speedarrival) | How fast can an answer come home? | 4 |
 | [Inside-R143.Time.TimeCost](#inside-r143timetimecost) | How soon can a distant change be read at home? | 6 |
+| [Inside-R144.Echo.SpinEcho](#inside-r144echospinecho) | A switch heard in half the single-carrier time | 6 |
 
 ## Inside-R141.Delay.RelayGap
 
@@ -91,3 +92,16 @@ Selected implications for two readers, an internal comparison and the effects of
 | [`TimeCost.leg`](../papers/relay-2026-12-25/Inside-R143/Time/TimeCost.lean#L32) | Iterating a cut inequality costs one time integral per layer. | — |
 | [`TimeCost.twoLegs`](../papers/relay-2026-12-25/Inside-R143/Time/TimeCost.lean#L53) | Each integration moves one transfer from the return leg to the outward leg. | — |
 | [`TimeCost.twoWay`](../papers/relay-2026-12-25/Inside-R143/Time/TimeCost.lean#L76) | A derivative given by a controlled time integral bounds the full change. | — |
+
+## Inside-R144.Echo.SpinEcho
+
+[Open `papers/relay-2026-12-25/Inside-R144/Echo/SpinEcho.lean`](../papers/relay-2026-12-25/Inside-R144/Echo/SpinEcho.lean) · 76 lines · [Study](../papers/relay-2026-12-25/Inside-R144/Echo/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R144/Echo/SpinEcho-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`SpinEcho.start`](../papers/relay-2026-12-25/Inside-R144/Echo/SpinEcho.lean#L11) | — | — |
+| [`SpinEcho.finish`](../papers/relay-2026-12-25/Inside-R144/Echo/SpinEcho.lean#L16) | — | — |
+| [`SpinEcho.other`](../papers/relay-2026-12-25/Inside-R144/Echo/SpinEcho.lean#L22) | — | — |
+| [`SpinEcho.generator`](../papers/relay-2026-12-25/Inside-R144/Echo/SpinEcho.lean#L28) | Adjoint dynamics of an arbitrary finite set of active spin bonds. | — |
+| [`SpinEcho.squared`](../papers/relay-2026-12-25/Inside-R144/Echo/SpinEcho.lean#L51) | Orthogonal weighted strings. Absorb the real coefficients into the summands. | — |
+| [`SpinEcho.readout`](../papers/relay-2026-12-25/Inside-R144/Echo/SpinEcho.lean#L66) | — | — |

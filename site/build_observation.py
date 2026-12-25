@@ -29,7 +29,15 @@ def signal_panel(profile):
     read=base+signal.READ
     site=d.BASE
     figure=(d.RAW if profile else '')+'site/media/r140-record.svg'
-    text=f"""## How fast can an answer come home?
+    text=f"""## What does a return time measure?
+
+**[R144 · Try the spin echo]({site}records/Inside-R144/index.html)**. A switch connects one extra spin at the far end of a chain. The returning pattern reverses sign. With a local preparation on a maximally mixed background under a stated resource limit, the best leading time for a useful answer is d/(2J). The single-carrier model in R143 needs d/J. Here d counts layers and J limits the interaction across each layer, with ℏ = 1. Specifying the allowed physical carriers matters.
+
+At 1,024 links the model gives more than 99.74% correct for either setting at the chosen time. A separate example changes how soon evidence appears by moving a signal that was already there. [Derivation and resources]({base}papers/relay-2026-12-25/Inside-R144/Echo/README.md) · [Background]({base}papers/relay-2026-12-25/Inside-R144/Background/README.md) · [Scope of six Lean statements]({base}papers/relay-2026-12-25/Inside-R144/Checks.md) · [R144 archive]({base}papers/relay-2026-12-25/R144.md)
+
+**[IDA · What can I set down?]({site}ida-code.html)** Try a separate experiment in finite memory. A card saves two digits. Depending on which ones matter, that leaves 64, eight or one possible answer. Can saving the right information make a pause easier before the card appears? [Counting proof and proposed test]({base}apps/ida-lab/ReturnCode/README.md) · [Offline puzzle and code]({base}apps/ida-lab/IDA-Return-Code.zip). The human effect remains open.
+
+### How fast can an answer come home?
 
 **[R143 · Try the four-lane receiver]({site}records/Inside-R143/index.html)**. A single excitation travels out to a distant switch and brings its sign back. In a class of quantum networks with coupling across each layer bounded by J, useful evidence cannot return in a fixed fraction less than d/J for large distance d in hops, with ℏ = 1. A time-independent receiver approaches that limit. It can give a blank. In the calibrated model the wrong output stays dark.
 
@@ -209,6 +217,8 @@ def update(target, profile, total, count25, index, check):
         before = before.replace(' · [Search the proofs]', ' · [R142](papers/relay-2026-12-25/R142.md) · [Search the proofs]')
     if not profile and 'papers/relay-2026-12-25/R143.md' not in before:
         before = before.replace(' · [Search the proofs]', ' · [R143](papers/relay-2026-12-25/R143.md) · [Search the proofs]')
+    if not profile and 'papers/relay-2026-12-25/R144.md' not in before:
+        before = before.replace(' · [Search the proofs]', ' · [R144](papers/relay-2026-12-25/R144.md) · [Search the proofs]')
     old, lab = headline(profile,count25).split('**[IDA · Recoverability Lab]',1)
     latest = signal_panel(profile)+'\n\n### How would a person use a record?\n\n**[IDA · Recoverability Lab]'+lab+'\n\n<details>\n<summary>R117–R127 · The cost of keeping the first answer</summary>\n\n'+old.strip()+'\n\n</details>'
     if profile:

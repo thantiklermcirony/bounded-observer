@@ -2,9 +2,11 @@
 
 [Proof directory](README.md) · [Claim crosswalk](claims.md) · [Source folder](../apps/ida-lab/)
 
-Conditional bounds on a binary choice. Choice uses cue laws and losses. Reach uses group counts. Choice.Choice bounds the effect of changing offer probabilities and the possible advantage over the better constant action. Match.Timing compares a timing rule with a random schedule that matches the probability of an early offer within each group. ReturnChoice checks the ceiling on selective prompting and inequalities used with published correlations. Benefit to people remains an empirical question.
+Conditional bounds on a binary choice. Choice uses cue laws and losses. Reach uses group counts. Choice.Choice bounds the effect of changing offer probabilities and the possible advantage over the better constant action. Match.Timing compares a timing rule with a random schedule that matches the probability of an early offer within each group. ReturnChoice checks the ceiling on selective prompting and inequalities used with published correlations. ReturnCode counts the answers recoverable from a fixed note and a finite state. Benefit to people remains an empirical question.
 
 [Lab and protocol](../apps/ida-lab/README.md) · [Earlier IDA models](ida/README.md) · [Try the lab](https://thantiklermcirony.github.io/bounded-observer/ida-lab.html)
+
+[Which digits need to survive?](../apps/ida-lab/ReturnCode/README.md) · [Try the puzzle](https://thantiklermcirony.github.io/bounded-observer/ida-code.html)
 
 [Two limits on the value of a sensor](../apps/ida-lab/Choice/Ceiling.md) · [Compare two rules](../apps/ida-lab/Choice/README.md)
 
@@ -20,6 +22,7 @@ These proofs have a separate mathlib environment. Rebuilding this index checks t
 | [Choice.Choice](#choicechoice) | When could a sensor change a choice? | 7 |
 | [Match.Timing](#matchtiming) | Can the reading choose a better moment? | 7 |
 | [NextStep.Mechanism.ReturnCue](#nextstepmechanismreturncue) | Does a less reliable reminder make us keep a better backup? | 5 |
+| [ReturnCode.ReturnCode](#returncodereturncode) | What can I set down? | 3 |
 | [ReturnEvidence.ReturnChoice](#returnevidencereturnchoice) | How much could a sensor improve a simple cue? | 6 |
 | [coverage.Reach](#coveragereach) | How much can EEG add once we know which leads work? | 9 |
 
@@ -92,6 +95,16 @@ These proofs have a separate mathlib environment. Rebuilding this index checks t
 | [`ReturnCue.endpoints`](../apps/ida-lab/NextStep/Mechanism/ReturnCue.lean#L26) | Endpoints cannot prefer each other's strategy if both prefer theirs to the middle one, and the middle one is optimal at the intermediate chance. | — |
 | [`ReturnCue.falsify`](../apps/ida-lab/NextStep/Mechanism/ReturnCue.lean#L38) | If the lower and upper limits cross in this order, simultaneous coverage rules out every fit. Errors need not be identical across groups. | — |
 | [`ReturnCue.missing`](../apps/ida-lab/NextStep/Mechanism/ReturnCue.lean#L46) | A missing answer can move a late-minus-timely error gap in either direction. | — |
+
+## ReturnCode.ReturnCode
+
+[Open `apps/ida-lab/ReturnCode/ReturnCode.lean`](../apps/ida-lab/ReturnCode/ReturnCode.lean) · 40 lines · [Study](../apps/ida-lab/ReturnCode/README.md) · [Compiler report](../apps/ida-lab/ReturnCode/ReturnCode-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`ReturnCode.ceiling`](../apps/ida-lab/ReturnCode/ReturnCode.lean#L10) | Hold the promised note and all side information fixed. Each retained state can yield one answer. Even a set of targets on which some allowed encoding works cannot be larger than the state space. | — |
+| [`ReturnCode.codebook`](../apps/ida-lab/ReturnCode/ReturnCode.lean#L21) | A codebook of states with a left inverse covers its whole image. | — |
+| [`ReturnCode.perfect`](../apps/ida-lab/ReturnCode/ReturnCode.lean#L32) | Every residual target is possible on a perfect return. | — |
 
 ## ReturnEvidence.ReturnChoice
 
