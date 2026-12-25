@@ -21,7 +21,7 @@ INSIDE = "papers/inside-2026-12-20/"
 CONTROL = "papers/clock-control-2026-12-20/"
 OCT = "papers/library-2026-10-12/"
 SHELVES = {
-    "papers/relay-2026-12-25/": "25 December · R141–R161 · From two marks to a common geometry",
+    "papers/relay-2026-12-25/": "25 December · R141–R164 · From two marks to a common geometry",
     "papers/signal-2026-12-25/": "25 December · R128–R140 · What a signal can tell us",
     "papers/records-2026-12-25/": "25 December · R117–R127 · Records and clocks",
     "papers/observation-2026-12-24/": "24 December · R102–R116 · Observation",

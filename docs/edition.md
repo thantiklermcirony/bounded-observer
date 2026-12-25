@@ -1,5 +1,11 @@
 # What changed through 25 December 2026
 
+## Can changing the order expose a hidden interaction?
+
+[R162](../papers/relay-2026-12-25/R162.md) fixes a preparation length without knowing the number of hidden levels. [R163](../papers/relay-2026-12-25/R163.md) supplies two models that agree at every fixed setting yet separate after four clock ticks with switching. A proposed inequality fails when two independent carriers are combined. A [weaker response law](../papers/relay-2026-12-25/Inside-R163/Plane.md) survives under shared calibration.
+
+[R164](../papers/relay-2026-12-25/R164.md) reverses three pulses. With common motion removed and rotation symmetry assumed, unequal trace return probabilities imply exactly three control directions. Those readings can still miss interactions. On a known register, [two calibrated fields](../papers/relay-2026-12-25/Inside-R164/Profiles.md) can expose what the collective measurement missed. The examples are synthetic. Fifty Lean statements check selected parts of the three studies. The physical origin of the couplings remains open.
+
 ## Can one detector tell whether it missed something?
 
 [R160](../papers/relay-2026-12-25/R160.md) replaces identification of individual energy levels with a binary return measurement. [R161](../papers/relay-2026-12-25/R161.md) starts from a single initial state. Under explicit conditions the very identities the test checks force the accessible space to close under its dynamics. [Changing the comparison](../papers/relay-2026-12-25/Inside-R161/Frame.md) to two moving copies leaves a whole common motion undetermined. These are conditional results, with 35 Lean statements covering parts of the arguments.

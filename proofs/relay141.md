@@ -1,8 +1,8 @@
-# R141–R161 · Readers, recoil and signal geometry
+# R141–R164 · Readers, recoil and signal geometry
 
 [Proof directory](README.md) · [Claim crosswalk](claims.md) · [Source folder](../papers/relay-2026-12-25/)
 
-R141–R147 cover reader timing, records of a route, return costs and transmission with decay. R148–R151 compare energy splits, recoil, pulse order and reflections. R152–R155 test finite records, pulse preparation, reaction thresholds and conditions for a common signal cone. R156 asks which states one preparation can reach. R157 tests a candidate law with a fixed detector and compares energy gaps in motion. R158 asks when three tracked levels determine a mass scale. R159 studies the cost of a local reading and the conditions under which gaps imply a shared geometry. R160 reads return probabilities with equal weight on every state. R161 starts from one state and tests how far the result extends. Lean checks individual implications under stated assumptions. The apparatus, numerical tests and physical interpretation have separate arguments.
+R141–R147 cover reader timing, records of a route, return costs and transmission with decay. R148–R151 compare energy splits, recoil, pulse order and reflections. R152–R155 test finite records, pulse preparation, reaction thresholds and conditions for a common signal cone. R156 asks which states one preparation can reach. R157 tests a candidate law with a fixed detector and compares energy gaps in motion. R158 asks when three tracked levels determine a mass scale. R159 studies the cost of a local reading and the conditions under which gaps imply a shared geometry. R160 reads return probabilities with equal weight on every state. R161 starts from one state and tests how far the result extends. R162 bounds the preparation needed for two moving copies. R163 separates models with identical energy spectra by switching settings. R164 reverses three pulses to test orientation and asks which interactions can remain hidden. Lean checks individual implications under stated assumptions. The apparatus, numerical tests and physical interpretation have separate arguments.
 
 ## Guides and checks
 
@@ -29,6 +29,9 @@ R141–R147 cover reader timing, records of a route, return costs and transmissi
 | [R159](../papers/relay-2026-12-25/R159.md) | [Can a finite patch read a law of motion?](../papers/relay-2026-12-25/Inside-R159/README.md) | [Checks](../papers/relay-2026-12-25/Inside-R159/Checks.md) | 20 |
 | [R160](../papers/relay-2026-12-25/R160.md) | [One return detector can test a common geometry](../papers/relay-2026-12-25/Inside-R160/README.md) | [Checks](../papers/relay-2026-12-25/Inside-R160/Checks.md) | 12 |
 | [R161](../papers/relay-2026-12-25/R161.md) | [One preparation can test a law on everything it can reach](../papers/relay-2026-12-25/Inside-R161/README.md) | [Checks](../papers/relay-2026-12-25/Inside-R161/Checks.md) | 23 |
+| [R162](../papers/relay-2026-12-25/R162.md) | [Two moving copies, a fixed number of holds](../papers/relay-2026-12-25/Inside-R162/README.md) | [Checks](../papers/relay-2026-12-25/Inside-R162/Checks.md) | 13 |
+| [R163](../papers/relay-2026-12-25/R163.md) | [Four clock ticks can separate identical energy spectra](../papers/relay-2026-12-25/Inside-R163/README.md) | [Checks](../papers/relay-2026-12-25/Inside-R163/Checks.md) | 22 |
+| [R164](../papers/relay-2026-12-25/R164.md) | [Turn the same three controls around](../papers/relay-2026-12-25/Inside-R164/README.md) | [Checks](../papers/relay-2026-12-25/Inside-R164/Checks.md) | 15 |
 
 ## From one preparation to one detector
 
@@ -48,9 +51,17 @@ In [R159](../papers/relay-2026-12-25/Inside-R159/README.md), [`Patch.recover`](.
 
 [R161](../papers/relay-2026-12-25/Inside-R161/README.md) replaces equal sampling of states with a repeatable preparation from a seed. [`Reach.ordered`](../papers/relay-2026-12-25/Inside-R161/Reach.lean#L109) establishes invariance from local operator identities. [`Reach.allReached`](../papers/relay-2026-12-25/Inside-R161/Reach.lean#L139) uses minimality to identify the reachable space. The [three-interval version in three dimensions](../papers/relay-2026-12-25/Inside-R161/Short.md) needs derivatives through order six. [`Reach.threeCycles`](../papers/relay-2026-12-25/Inside-R161/Reach.lean#L217) and [`Reach.cost`](../papers/relay-2026-12-25/Inside-R161/Reach.lean#L222) check the [interpolation formula](../papers/relay-2026-12-25/Inside-R161/Echo.md) and its error factor. Inferring operator identities from return data and the [comparison of two moving copies](../papers/relay-2026-12-25/Inside-R161/Frame.md) remain written arguments.
 
+## What changes when the order changes
+
+[R162](../papers/relay-2026-12-25/Inside-R162/README.md) compares two moving copies after a common preparation. [`Moves.commuteThrough`](../papers/relay-2026-12-25/Inside-R162/Moves.lean#L41) moves a reflected generator through a power of the first generator. [`Moves.ordered`](../papers/relay-2026-12-25/Inside-R162/Moves.lean#L98) proves invariance as each axis is added under the stated local identities. The paper derives the preparation bound and explains how the [fixed switches](../papers/relay-2026-12-25/Inside-R162/Fixed.md) supply the required inputs.
+
+In [R163](../papers/relay-2026-12-25/Inside-R163/README.md), [`FourPaths.law`](../papers/relay-2026-12-25/Inside-R163/FourPaths.lean#L89) proves that the mean of three squared overlaps is at least one ninth under the inverse and commutation hypotheses. [`FourPaths.decision`](../papers/relay-2026-12-25/Inside-R163/FourPaths.lean#L110) converts that bound into a limit on the mean probability of an antisymmetric outcome. [`Plane.addDouble`](../papers/relay-2026-12-25/Inside-R163/Plane.lean#L45) checks how the [double commutator](../papers/relay-2026-12-25/Inside-R163/Plane.md) adds across commuting systems. The equal-spectrum example and the statistical design have separate arguments.
+
+In [R164](../papers/relay-2026-12-25/Inside-R164/README.md), [`Turn.measurement`](../papers/relay-2026-12-25/Inside-R164/Turn.lean#L89) relates the difference in return probabilities for opposite pulse orders to the real part of a trace. [`Turn.cancellation`](../papers/relay-2026-12-25/Inside-R164/Turn.lean#L73) shows that the orientation operator has zero trace if it anticommutes with an invertible operator. The dimension test, [exchange classification](../papers/relay-2026-12-25/Inside-R164/Exchange.md) and [recovery of interactions from two control profiles](../papers/relay-2026-12-25/Inside-R164/Profiles.md) are written proofs.
+
 ## Lean sources
 
-**26 sources · 320 theorems and lemmas**
+**30 sources · 370 theorems and lemmas**
 
 | Module | Purpose | Named results |
 | --- | --- | ---: |
@@ -80,6 +91,10 @@ In [R159](../papers/relay-2026-12-25/Inside-R159/README.md), [`Patch.recover`](.
 | [Inside-R159.Patch](#inside-r159patch) | Can a finite patch read a law of motion? | 20 |
 | [Inside-R160.ReturnBand](#inside-r160returnband) | One return detector can test a common geometry | 12 |
 | [Inside-R161.Reach](#inside-r161reach) | One preparation can test a law on everything it can reach | 23 |
+| [Inside-R162.Moves](#inside-r162moves) | Two moving copies, a fixed number of holds | 13 |
+| [Inside-R163.FourPaths](#inside-r163fourpaths) | Four clock ticks can separate identical energy spectra | 14 |
+| [Inside-R163.Plane](#inside-r163plane) | Four clock ticks can separate identical energy spectra | 8 |
+| [Inside-R164.Turn](#inside-r164turn) | Turn the same three controls around | 15 |
 
 ## Inside-R141.Delay.RelayGap
 
@@ -582,3 +597,81 @@ In [R159](../papers/relay-2026-12-25/Inside-R159/README.md), [`Patch.recover`](.
 | [`Reach.threeCycles`](../papers/relay-2026-12-25/Inside-R161/Reach.lean#L217) | — | — |
 | [`Reach.cost`](../papers/relay-2026-12-25/Inside-R161/Reach.lean#L222) | — | — |
 | [`Reach.fourth`](../papers/relay-2026-12-25/Inside-R161/Reach.lean#L227) | — | — |
+
+## Inside-R162.Moves
+
+[Open `papers/relay-2026-12-25/Inside-R162/Moves.lean`](../papers/relay-2026-12-25/Inside-R162/Moves.lean) · 143 lines · [Study](../papers/relay-2026-12-25/Inside-R162/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R162/Moves-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`Moves.word`](../papers/relay-2026-12-25/Inside-R162/Moves.lean#L21) | — | — |
+| [`Moves.start`](../papers/relay-2026-12-25/Inside-R162/Moves.lean#L24) | — | — |
+| [`Moves.byWords`](../papers/relay-2026-12-25/Inside-R162/Moves.lean#L27) | — | — |
+| [`Moves.raiseLeft`](../papers/relay-2026-12-25/Inside-R162/Moves.lean#L34) | — | — |
+| [`Moves.commuteThrough`](../papers/relay-2026-12-25/Inside-R162/Moves.lean#L41) | — | — |
+| [`Moves.raiseRight`](../papers/relay-2026-12-25/Inside-R162/Moves.lean#L51) | — | — |
+| [`Moves.stay`](../papers/relay-2026-12-25/Inside-R162/Moves.lean#L66) | — | — |
+| [`Moves.extend`](../papers/relay-2026-12-25/Inside-R162/Moves.lean#L68) | — | — |
+| [`Moves.decompose`](../papers/relay-2026-12-25/Inside-R162/Moves.lean#L71) | — | — |
+| [`Moves.exchange`](../papers/relay-2026-12-25/Inside-R162/Moves.lean#L77) | — | — |
+| [`Moves.previous`](../papers/relay-2026-12-25/Inside-R162/Moves.lean#L85) | — | — |
+| [`Moves.current`](../papers/relay-2026-12-25/Inside-R162/Moves.lean#L91) | — | — |
+| [`Moves.ordered`](../papers/relay-2026-12-25/Inside-R162/Moves.lean#L98) | A constructive closure from a two-block core, then one new axis at a time. | — |
+
+## Inside-R163.FourPaths
+
+[Open `papers/relay-2026-12-25/Inside-R163/FourPaths.lean`](../papers/relay-2026-12-25/Inside-R163/FourPaths.lean) · 127 lines · [Study](../papers/relay-2026-12-25/Inside-R163/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R163/FourPaths-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`FourPaths.swap`](../papers/relay-2026-12-25/Inside-R163/FourPaths.lean#L15) | — | — |
+| [`FourPaths.sandwich`](../papers/relay-2026-12-25/Inside-R163/FourPaths.lean#L20) | The odd term in one pulse reverses sign across the commutator. | — |
+| [`FourPaths.reverseHold`](../papers/relay-2026-12-25/Inside-R163/FourPaths.lean#L31) | — | — |
+| [`FourPaths.four`](../papers/relay-2026-12-25/Inside-R163/FourPaths.lean#L38) | — | — |
+| [`FourPaths.threeSquares`](../papers/relay-2026-12-25/Inside-R163/FourPaths.lean#L50) | — | — |
+| [`FourPaths.floorBound`](../papers/relay-2026-12-25/Inside-R163/FourPaths.lean#L54) | — | — |
+| [`FourPaths.overlaps`](../papers/relay-2026-12-25/Inside-R163/FourPaths.lean#L62) | — | — |
+| [`FourPaths.ninth`](../papers/relay-2026-12-25/Inside-R163/FourPaths.lean#L72) | — | — |
+| [`FourPaths.against`](../papers/relay-2026-12-25/Inside-R163/FourPaths.lean#L76) | — | — |
+| [`FourPaths.slide`](../papers/relay-2026-12-25/Inside-R163/FourPaths.lean#L82) | — | — |
+| [`FourPaths.law`](../papers/relay-2026-12-25/Inside-R163/FourPaths.lean#L89) | Directly from the two ring identities and inverses to the measured bound. | — |
+| [`FourPaths.parallel`](../papers/relay-2026-12-25/Inside-R163/FourPaths.lean#L101) | — | — |
+| [`FourPaths.imperfect`](../papers/relay-2026-12-25/Inside-R163/FourPaths.lean#L105) | — | — |
+| [`FourPaths.decision`](../papers/relay-2026-12-25/Inside-R163/FourPaths.lean#L110) | — | — |
+
+## Inside-R163.Plane
+
+[Open `papers/relay-2026-12-25/Inside-R163/Plane.lean`](../papers/relay-2026-12-25/Inside-R163/Plane.lean) · 76 lines · [Study](../papers/relay-2026-12-25/Inside-R163/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R163/Plane-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`Plane.commonScale`](../papers/relay-2026-12-25/Inside-R163/Plane.lean#L10) | — | — |
+| [`Plane.lossOfSquare`](../papers/relay-2026-12-25/Inside-R163/Plane.lean#L14) | — | — |
+| [`Plane.jacobi`](../papers/relay-2026-12-25/Inside-R163/Plane.lean#L20) | — | — |
+| [`Plane.clifford`](../papers/relay-2026-12-25/Inside-R163/Plane.lean#L25) | — | — |
+| [`Plane.addCommute`](../papers/relay-2026-12-25/Inside-R163/Plane.lean#L39) | — | — |
+| [`Plane.addDouble`](../papers/relay-2026-12-25/Inside-R163/Plane.lean#L45) | — | — |
+| [`Plane.angular`](../papers/relay-2026-12-25/Inside-R163/Plane.lean#L62) | — | — |
+| [`Plane.ladder`](../papers/relay-2026-12-25/Inside-R163/Plane.lean#L65) | — | — |
+
+## Inside-R164.Turn
+
+[Open `papers/relay-2026-12-25/Inside-R164/Turn.lean`](../papers/relay-2026-12-25/Inside-R164/Turn.lean) · 124 lines · [Study](../papers/relay-2026-12-25/Inside-R164/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R164/Turn-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`Turn.zero`](../papers/relay-2026-12-25/Inside-R164/Turn.lean#L9) | — | — |
+| [`Turn.across`](../papers/relay-2026-12-25/Inside-R164/Turn.lean#L22) | — | — |
+| [`Turn.odd`](../papers/relay-2026-12-25/Inside-R164/Turn.lean#L26) | — | — |
+| [`Turn.expand`](../papers/relay-2026-12-25/Inside-R164/Turn.lean#L30) | — | — |
+| [`Turn.traceZero`](../papers/relay-2026-12-25/Inside-R164/Turn.lean#L42) | — | — |
+| [`Turn.traceProduct`](../papers/relay-2026-12-25/Inside-R164/Turn.lean#L48) | — | — |
+| [`Turn.signals`](../papers/relay-2026-12-25/Inside-R164/Turn.lean#L54) | — | — |
+| [`Turn.leakage`](../papers/relay-2026-12-25/Inside-R164/Turn.lean#L64) | — | — |
+| [`Turn.anticommute`](../papers/relay-2026-12-25/Inside-R164/Turn.lean#L68) | — | — |
+| [`Turn.cancellation`](../papers/relay-2026-12-25/Inside-R164/Turn.lean#L73) | — | — |
+| [`Turn.difference`](../papers/relay-2026-12-25/Inside-R164/Turn.lean#L83) | — | — |
+| [`Turn.measurement`](../papers/relay-2026-12-25/Inside-R164/Turn.lean#L89) | — | — |
+| [`Turn.count`](../papers/relay-2026-12-25/Inside-R164/Turn.lean#L97) | — | — |
+| [`Turn.finite`](../papers/relay-2026-12-25/Inside-R164/Turn.lean#L100) | — | — |
+| [`Turn.pooledVariance`](../papers/relay-2026-12-25/Inside-R164/Turn.lean#L106) | — | — |

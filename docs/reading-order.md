@@ -2,6 +2,10 @@
 
 **25 December 2026 · [From two marks to a common geometry](../papers/relay-2026-12-25/README.md)**
 
+[Try the four clock ticks](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R163/index.html). Two models with the same energy levels disagree once the settings change. Start with [the preparation problem](../papers/relay-2026-12-25/R162.md), then check [the prediction and its failure on combined systems](../papers/relay-2026-12-25/R163.md).
+
+[Reverse three pulses](../papers/relay-2026-12-25/R164.md). Follow [the test of the response law](../papers/relay-2026-12-25/Inside-R164/Response.md) to see what a common rotation can reveal. Then compare [local readings of a pair exchange](../papers/relay-2026-12-25/Inside-R164/Exchange.md) with [two fields that distinguish the sites](../papers/relay-2026-12-25/Inside-R164/Profiles.md).
+
 [Try to find the hidden state](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R161/index.html). Read [R160](../papers/relay-2026-12-25/R160.md) first for the binary detector, then [R161](../papers/relay-2026-12-25/R161.md) for the proof of what can be reached. Compare [three preparation steps](../papers/relay-2026-12-25/Inside-R161/Short.md) with [four](../papers/relay-2026-12-25/Inside-R161/Tip.md). The difference is which part of the return curve survives in the record.
 
 [Try IDA's missing message](https://thantiklermcirony.github.io/bounded-observer/ida-silence.html). See [why an apparently useful rule can fail](../apps/ida-lab/Silence/README.md) and [how to test one chosen in advance](../apps/ida-lab/Frozen/README.md). The examples are hypothetical.

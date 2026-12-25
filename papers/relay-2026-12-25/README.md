@@ -1,8 +1,12 @@
 # From two marks to a common geometry
 
-**Daniel John Murray · The Bounded Observer · R141–R161 · 25 December 2026 · Ongoing research**
+**Daniel John Murray · The Bounded Observer · R141–R164 · 25 December 2026 · Ongoing research**
 
 [Interactive collection](https://thantiklermcirony.github.io/bounded-observer/records.html#relay) · [Proof directory](../../proofs/relay141.md) · [Previous collection](../signal-2026-12-25/README.md) · [Programme](../../README.md)
+
+**Can equal energy spectra conceal different dynamics?** [Try four clock ticks](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R163/index.html). Two models agree at every fixed setting, yet one reaches zero in a comparison where the proposed class requires at least one ninth. [R163](R163.md) also shows why the inequality can fail when systems combine.
+
+**What can three pulses tell us?** In [R164](R164.md) the same three operations return a state perfectly in one order and give an orthogonal state in reverse. With common motion removed, the stated symmetry and trace measurement make this a test for exactly three control directions. [Pair exchanges](Inside-R164/Exchange.md) can remain hidden until a [relative measurement](Inside-R164/Profiles.md) distinguishes the sites. Both examples are mathematical constructions.
 
 **How far can one detector see?** Start at [R160](R160.md) to find out why a fixed reading can miss a real difference. In [R161](R161.md) a single reproducible preparation tests a law throughout the reachable sector under ideal conditions. [Try to expose a hidden state](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R161/index.html) and compare [what two moving copies miss](Inside-R161/Frame.md).
 
@@ -33,10 +37,11 @@ There is a second route to the result. Give a fast particle three shares of mome
 5. **Put the instrument inside the picture.** [R156](Inside-R156/README.md) changes what can be prepared. [R157](Inside-R157/README.md) builds one fixed alarm, then [puts it in motion](Inside-R157/Motion.md). An exact null and a finite stretch of silence have different implications.
 6. **Read the motion locally.** [R158](Inside-R158/README.md) uses one more change of momentum to distinguish two mass assignments. [R159](Inside-R159/README.md) uses two short waves to recover a reading. [Opposite directions](Inside-R159/Width.md) reveal which conclusions survive when the energy origin is unknown.
 7. **Check which states were reached.** [R160](Inside-R160/README.md) starts with a preparation covering every level of interest. [R161](Inside-R161/README.md) derives coverage of the reachable space from what the tests require.
+8. **Change the order.** [R162](Inside-R162/README.md) fixes the number of preparation steps. [R163](Inside-R163/README.md) tests what switching can reveal. [R164](Inside-R164/README.md) asks how to distinguish shared rotation from interaction.
 
-## All nineteen studies
+## All 24 studies
 
-Each title opens the paper. Each numbered guide links to its interactive example, archive and saved checks. For offline use, extract a study's ZIP and open its `index.html` with the other files beside it.
+Each title opens the paper. Each numbered guide links to the archive and saved checks. Where an interactive example is included, extract the study’s ZIP and open its `index.html` beside the other files.
 
 ### Who can read the answer?
 
@@ -89,8 +94,16 @@ Each title opens the paper. Each numbered guide links to its interactive example
 | [R160](R160.md) | [One return detector](Inside-R160/README.md) | Calibrated early times and a random delay. [What a reference costs](Inside-R160/NoTag.md). |
 | [R161](R161.md) | [One preparation and everything it reaches](Inside-R161/README.md) | Compare [three holds](Inside-R161/Short.md) with [four](Inside-R161/Tip.md), [test the control labels](Inside-R161/Echo.md), then remove the stationary reference in [the paired experiment](Inside-R161/Frame.md). |
 
+### What can a change of order reveal?
+
+| Guide | Paper | What changes the answer? |
+|---|---|---|
+| [R162](R162.md) | [Two moving copies, a fixed number of holds](Inside-R162/README.md) | The preparation length is independent of the number of hidden states. [Using only the reference switches](Inside-R162/Fixed.md) costs extra holds. The test needs exact derivatives. |
+| [R163](R163.md) | [Four clock ticks can separate identical energy spectra](Inside-R163/README.md) | Compare the [three-reading test](Inside-R163/Triple.md), [finite precision](Inside-R163/Errors.md) and [shorter preparations](Inside-R163/Shorter.md). The [plane condition](Inside-R163/Plane.md) also yields a [distance on positive records](Inside-R163/Geometry.md). |
+| [R164](R164.md) | [Turn the same three controls around](Inside-R164/README.md) | [Two pooled readings](Inside-R164/Response.md) test a response law with a supplied gap limit. [Allowing errors](Inside-R164/Residual.md) changes the dimension test. [Pair exchanges](Inside-R164/Exchange.md) and [two control profiles](Inside-R164/Profiles.md) require different local access. |
+
 ## What has been checked?
 
-The papers contain written derivations under explicit assumptions. The [proof directory](../../proofs/relay141.md) distinguishes the Lean statements from the wider arguments. [R160](Inside-R160/Checks.md) and [R161](Inside-R161/Checks.md) add 12 and 23 checked statements respectively. The full spectral and limiting arguments appear in the papers. [R155's verification notes](Inside-R155/Checks.md) explain the earlier division of work. The results leave the masses, interactions and physical applicability of the assumptions open.
+The papers contain written derivations under explicit assumptions. The [proof directory](../../proofs/relay141.md) distinguishes the Lean statements from the wider arguments. [R162](Inside-R162/Checks.md), [R163](Inside-R163/Checks.md) and [R164](Inside-R164/Checks.md) add 13, 22 and 15 checked statements respectively. The full spectral and limiting arguments appear in the papers. [R155's verification notes](Inside-R155/Checks.md) explain the earlier division of work. The values of masses and couplings and the physical applicability of the assumptions remain open.
 
 From an individual study directory, run `python -B verify.py --portable` for the offline inventory check. Follow its `Checks.md` for the numerical replay, compiler requirements and browser tests. The [R154 detector analysis](Inside-R154/Evidence.md) and [R155 astronomical comparison](Inside-R155/Sky.md) explain what existing observations can constrain and which further assumptions enter. The interactive examples illustrate the models.

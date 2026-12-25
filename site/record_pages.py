@@ -105,9 +105,16 @@ RELAY_STUDIES=[dict(code='R141',folder='Inside-R141',title='Both marks are there
     dict(code='R160',folder='Inside-R160',title='One return detector can test a common geometry',
          summary='A repeated yes-or-no measurement at two early times and a randomized delay tests a law in a finite model with calibrated timing and full preparation.'),
     dict(code='R161',folder='Inside-R161',title='How far can one detector see?',
-         summary='One repeatable preparation can test a law on the states it can reach in a finite model. A timing change exposes a hidden connection in two synthetic examples.')]
+         summary='One repeatable preparation can test a law on the states it can reach in a finite model. A timing change exposes a hidden connection in two synthetic examples.'),
+    dict(code='R162',folder='Inside-R162',title='Two moving copies, a fixed number of holds',
+         summary='A fixed preparation length suffices for an ideal test of one geometry on the accessible states. The number of trials is a separate cost.'),
+    dict(code='R163',folder='Inside-R163',title='Four clock ticks can separate identical energy spectra',
+         summary='Order separates two systems in a simulation. A single-carrier inequality fails on joint carriers. A response law can still preserve the metric.'),
+    dict(code='R164',folder='Inside-R164',title='How much of an interaction can an observer see?',
+         summary='Compare three pulses in reverse order. Then vary which sites a field distinguishes. In a six-spin model 44 exact probabilities can identify the independently evolving groups.')]
 
 RELAY_GROUPS=(
+    (162,164,'Which interactions can shared measurements miss?'),
     (160,161,'Can one detector see the entire reachable system?'),
     (158,159,'How much of a law can a local instrument measure?'),
     (156,157,'What can a detector test from one starting state?'),
@@ -338,10 +345,14 @@ def portal(shell):
 <p class="lead22">A clock has to be made of something. So does the memory that counts its turns. Can the same mathematical law describe what is measured, the device that measures it and the information that survives?</p></div>
 <div class="rail22"><a href="#relay">R141–@LATEST@ · Readers, signals and matter</a><a href="ida-silence.html">IDA · When silence is a message</a><a href="ida-invitation.html">IDA · The value of a signal</a><a href="ida-pause.html">IDA · Four ways to pause</a><a href="ida-lab.html#next-cue">IDA · Paired outcomes</a><a href="#signal">R128–R140 · Paying for a signal</a><a href="#holding">R117–R127 · Keeping the first answer</a><a href="#observation">@OBSPAN@ · Which laws can a detector see?</a><a href="#return">R78–R101 · What the record keeps</a><a href="#measure">R41–R77 · The observer inside the experiment</a><a href="#motion">R37–R40 · Shared motion</a><a href="#renewal">R23–R36 · What must a reader give back?</a><a href="#hand">R21–R22 · Can we trust the clock?</a><a href="#contact">R19–R20 · What survives mixing?</a><a href="#memory">R16–R18 · The memory test</a><a href="#R">R01–R13</a><a href="#witness">R14 · One bit</a><a href="#window">R15 · One third</a><a href="#C">52 chapters</a><a href="#S">Companions</a><a href="#find">Search proofs and files</a><a href="papers.html">Earlier editions</a></div>
 <section id="relay" class="dated24">
-<h2>How far can one detector see?</h2>
+<h2>Which interactions can shared measurements miss?</h2>
+<p class="lead22">Two spins can exchange their states while an instrument that compares their common motion sees nothing change. Let a control act more strongly on one site than another. That same exchange can now produce orthogonal states.</p>
+<p>R162 counts the preparation steps in an ideal experiment. R163 finds a single-carrier law that fails on two copies and a geometry that survives. In R164, reversing three pulses tests whether another direction can obey that geometry. A separate experiment finds which parts move independently. The calculations use finite quantum models and synthetic data.</p>
+<div class="rail22"><a href="records/Inside-R163/index.html">Try four clock ticks</a><a href="@RELAYSRC@Inside-R164/README.md">Reverse three pulses</a><a href="@RELAYSRC@Inside-R164/Profiles.md">Find hidden interactions</a><a href="@RELAYSRC@Inside-R164/Exchange.md">Recover signed couplings</a><a href="@RELAYSRC@Inside-R163/Geometry.md">Compare two records</a><a href="@RELAYSRC@Inside-R162/README.md">Count the steps</a><a href="@RELAYSRC@README.md">All 24 studies</a></div>
+<h3>How far can one detector see?</h3>
 <p class="lead22">Prepare a system in three steps. Does it return to that state? In R161 two models agree on the leading signal at high momentum. Change the measurement. At one chosen time the first model predicts a certain return, the second about a 57% chance. Try the extra connection that makes the difference.</p>
 <p>In a finite quantum model with repeatable controls, can one starting state reveal a shared quadratic law across the entire space accessible from that state? The exact test uses four preparation steps in three dimensions, or three with a more demanding measurement near zero time. The twenty-trial rule only distinguishes the two specific models in the example.</p>
-<div class="rail22"><a href="records/Inside-R161/index.html">R161 · Find the hidden state</a><a href="@RELAYSRC@Inside-R161/README.md">The main argument</a><a href="@RELAYSRC@Inside-R161/Short.md">Three steps</a><a href="@RELAYSRC@Inside-R161/Echo.md">Test the controls</a><a href="@RELAYSRC@Inside-R161/Frame.md">Two moving copies</a><a href="@RELAYSRC@Inside-R161/Tip.md">Twenty trials</a><a href="@RELAYSRC@Inside-R161/Checks.md">What Lean checks</a><a href="@RELAYSRC@README.md">All 21 papers and archives</a></div>
+<div class="rail22"><a href="records/Inside-R161/index.html">R161 · Find the hidden state</a><a href="@RELAYSRC@Inside-R161/README.md">The main argument</a><a href="@RELAYSRC@Inside-R161/Short.md">Three steps</a><a href="@RELAYSRC@Inside-R161/Echo.md">Test the controls</a><a href="@RELAYSRC@Inside-R161/Frame.md">Two moving copies</a><a href="@RELAYSRC@Inside-R161/Tip.md">Twenty trials</a><a href="@RELAYSRC@Inside-R161/Checks.md">What Lean checks</a><a href="@RELAYSRC@README.md">All 24 studies and archives</a></div>
 <h3>Why vary the delay?</h3>
 <p>R160 assumes the preparation represents all relevant states equally. A single late reading can hide a split in energy levels. Varying the delay reveals the split in the example. A calibrated clock and repeated trials are essential to this limiting test.</p>
 <div class="rail22"><a href="records/Inside-R160/index.html">R160 · Change the timing</a><a href="@RELAYSRC@Inside-R160/README.md">The detector test</a><a href="@RELAYSRC@Inside-R160/NoTag.md">Without an idle reference</a><a href="@RELAYSRC@Inside-R160/Checks.md">Checks and assumptions</a></div>

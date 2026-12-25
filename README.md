@@ -2,7 +2,7 @@
 
 # The Bounded Observer
 
-**Daniel John Murray · Ongoing research through R161 · 25 December 2026**
+**Daniel John Murray · Ongoing research through R164 · 25 December 2026**
 
 Before writing down what the world is made of, ask what someone inside it can do. Send a signal. Receive a return. Keep a mark. Compare it with another. **What mathematical structure must those comparisons have?**
 
@@ -10,9 +10,22 @@ Before writing down what the world is made of, ask what someone inside it can do
 
 [**Read the exact law**](papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L107) · [Where the size comes from](papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L215) · [Lean proof in both directions](papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L257) · [Prior work](papers/one-law-2026-12-17/REVIEWER_GUIDE.md)
 
-[**Explore the research through 25 December**](https://thantiklermcirony.github.io/bounded-observer/records.html) · [R01–R13](papers/records-2026-12-22/ORDER.md) · [R14](papers/witness-2026-12-22/README.md) · [R15](papers/window-2026-12-22/README.md) · [R16–R22](papers/memory-2026-12-23/README.md) · [R23–R36](papers/renewal-2026-12-23/README.md) · [R37–R40](papers/motion-2026-12-23/README.md) · [R41–R77](papers/measure-2026-12-24/README.md) · [R78–R101](papers/return-2026-12-24/README.md) · [R102–R116](docs/observation/README.md) · [R117–R127](docs/holding/README.md) · [R128–R140](docs/signal/README.md) · [R141–R161](papers/relay-2026-12-25/README.md) · [Search the proofs](https://thantiklermcirony.github.io/bounded-observer/records.html#find) · [Reproduce R117–R127](papers/records-2026-12-25/CHECKS.md)
+[**Explore the research through 25 December**](https://thantiklermcirony.github.io/bounded-observer/records.html) · [R01–R13](papers/records-2026-12-22/ORDER.md) · [R14](papers/witness-2026-12-22/README.md) · [R15](papers/window-2026-12-22/README.md) · [R16–R22](papers/memory-2026-12-23/README.md) · [R23–R36](papers/renewal-2026-12-23/README.md) · [R37–R40](papers/motion-2026-12-23/README.md) · [R41–R77](papers/measure-2026-12-24/README.md) · [R78–R101](papers/return-2026-12-24/README.md) · [R102–R116](docs/observation/README.md) · [R117–R127](docs/holding/README.md) · [R128–R140](docs/signal/README.md) · [R141–R164](papers/relay-2026-12-25/README.md) · [Search the proofs](https://thantiklermcirony.github.io/bounded-observer/records.html#find) · [Reproduce R117–R127](papers/records-2026-12-25/CHECKS.md)
 
 <!-- observation:begin -->
+## What can a shared measurement miss?
+
+**Two spins can become entangled while an observer comparing only their common motion sees no change.** [R164 · Hidden interactions](papers/relay-2026-12-25/Inside-R164/Profiles.md) shows what changes when one field acts more strongly at some sites than others. In a six-spin model, **44 exact probabilities** can reveal which groups evolve independently. Each probability takes repeated trials to estimate. The calculation assumes calibrated controls, independent preparations and two copies.
+
+| Question | Result and limit |
+|---|---|
+| [How much preparation is enough?](papers/relay-2026-12-25/Inside-R162/README.md) | R162 gives a bound even when the number of hidden states is unknown. [R163 sharpens it](papers/relay-2026-12-25/Inside-R163/Shorter.md) for a specified way of covering the accessible states. |
+| [Can identical spectra hide different dynamics?](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R163/index.html) | **Try four clock ticks.** Two simulated systems agree on the return signal at every fixed setting. Switching the order separates them. [A rule for one fails for two](papers/relay-2026-12-25/Inside-R163/README.md). |
+| [What survives composition?](papers/relay-2026-12-25/Inside-R163/Plane.md) | A common response geometry survives combining independent systems with matched calibration. It also predicts [a distance between records](papers/relay-2026-12-25/Inside-R163/Geometry.md). |
+| [Why reverse three pulses?](papers/relay-2026-12-25/Inside-R164/README.md) | Under a rotation symmetry, unequal return probabilities select **three control directions**. Identifying those with physical space is an open step. |
+
+[Recover signed exchange strengths](papers/relay-2026-12-25/Inside-R164/Exchange.md) · [See the Lean proof](papers/relay-2026-12-25/Inside-R164/Turn.lean) · [What remains conditional](papers/relay-2026-12-25/Inside-R164/Checks.md)
+
 ## How far can one detector see?
 
 **[R161 · Find the hidden state](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R161/index.html)**. Start from a single state. Prepare the system in three steps. One model has a connection to an extra state. Keep only the leading signal at high momentum and the two models agree. At a chosen finite time, their chances of returning to the prepared state are **100% and about 57%**. [Twenty trials](papers/relay-2026-12-25/Inside-R161/Tip.md) can distinguish this particular pair with less than 1.4% error under the stated independence and accuracy assumptions.
@@ -585,7 +598,7 @@ The [18 December experiments](experiments/2026-12-18-records/README.md) ask whet
 
 **Gravity.** A conditional first-order equation near a rest state depends on an additional agreement between two measurements. The critical open task is to predict the body’s response and the boundary response independently in the same system. [What remains open](papers/from-inside-2026-12-17/WHAT_IS_LEFT.md)
 
-The [proof index](proofs/README.md) covers **11,876 public theorems and lemmas across 1,121 Lean files** and lists 19 private helpers separately. The [new studies](proofs/signal.md) link each Lean source to its saved report. Several statements can support a single result. The [R78–R101 verification guide](papers/return-2026-12-24/CHECKS.md) separates the local checks from the main Lean workflows.
+The [proof index](proofs/README.md) covers **11,926 public theorems and lemmas across 1,125 Lean files** and lists 19 private helpers separately. The [new studies](proofs/signal.md) link each Lean source to its saved report. Several statements can support a single result. The [R78–R101 verification guide](papers/return-2026-12-24/CHECKS.md) separates the local checks from the main Lean workflows.
 
 This is a research programme awaiting independent review. A theorem checks an implication. Nature still has to meet its assumptions. The [register](registry/claims.json) separates **P** proved under stated conditions, **D** derivation awaiting review, **H** testable hypothesis and **F** failed extension. It covers selected claims. Failures retain their names.
 

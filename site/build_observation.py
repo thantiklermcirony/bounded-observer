@@ -29,7 +29,20 @@ def signal_panel(profile):
     read=base+signal.READ
     site=d.BASE
     figure=(d.RAW if profile else '')+'site/media/r140-record.svg'
-    text=f"""## How far can one detector see?
+    text=f"""## What can a shared measurement miss?
+
+**Two spins can become entangled while an observer comparing only their common motion sees no change.** [R164 · Hidden interactions]({base}papers/relay-2026-12-25/Inside-R164/Profiles.md) shows what changes when one field acts more strongly at some sites than others. In a six-spin model, **44 exact probabilities** can reveal which groups evolve independently. Each probability takes repeated trials to estimate. The calculation assumes calibrated controls, independent preparations and two copies.
+
+| Question | Result and limit |
+|---|---|
+| [How much preparation is enough?]({base}papers/relay-2026-12-25/Inside-R162/README.md) | R162 gives a bound even when the number of hidden states is unknown. [R163 sharpens it]({base}papers/relay-2026-12-25/Inside-R163/Shorter.md) for a specified way of covering the accessible states. |
+| [Can identical spectra hide different dynamics?]({site}records/Inside-R163/index.html) | **Try four clock ticks.** Two simulated systems agree on the return signal at every fixed setting. Switching the order separates them. [A rule for one fails for two]({base}papers/relay-2026-12-25/Inside-R163/README.md). |
+| [What survives composition?]({base}papers/relay-2026-12-25/Inside-R163/Plane.md) | A common response geometry survives combining independent systems with matched calibration. It also predicts [a distance between records]({base}papers/relay-2026-12-25/Inside-R163/Geometry.md). |
+| [Why reverse three pulses?]({base}papers/relay-2026-12-25/Inside-R164/README.md) | Under a rotation symmetry, unequal return probabilities select **three control directions**. Identifying those with physical space is an open step. |
+
+[Recover signed exchange strengths]({base}papers/relay-2026-12-25/Inside-R164/Exchange.md) · [See the Lean proof]({base}papers/relay-2026-12-25/Inside-R164/Turn.lean) · [What remains conditional]({base}papers/relay-2026-12-25/Inside-R164/Checks.md)
+
+## How far can one detector see?
 
 **[R161 · Find the hidden state]({site}records/Inside-R161/index.html)**. Start from a single state. Prepare the system in three steps. One model has a connection to an extra state. Keep only the leading signal at high momentum and the two models agree. At a chosen finite time, their chances of returning to the prepared state are **100% and about 57%**. [Twenty trials]({base}papers/relay-2026-12-25/Inside-R161/Tip.md) can distinguish this particular pair with less than 1.4% error under the stated independence and accuracy assumptions.
 

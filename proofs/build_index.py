@@ -36,7 +36,7 @@ OBSERVATION = "papers/observation-2026-12-24"
 HOLDING = "papers/records-2026-12-25"
 SIGNAL = "papers/signal-2026-12-25"
 RELAY = "papers/relay-2026-12-25"
-RELAY_STUDIES = range(141, 162)
+RELAY_STUDIES = range(141, 165)
 RELAY_TITLE = f"R{RELAY_STUDIES[0]}–R{RELAY_STUDIES[-1]} · Readers, recoil and signal geometry"
 # The IDA lab already publishes these three Lean files and their reports.
 # Match full paths: the R128 Offer study also has a file called Choice.lean.
@@ -113,7 +113,8 @@ LIBS = [
     ("signal", "What can a physical signal tell its reader?", SIGNAL, "",
      "R128–R140. The studies ask which observations distinguish models, when reaction rules constrain motion and how a finite source can supply a signal. The Lean statements check specific implications under their stated premises. The wave calculations, numerical examples and physical tests have separate evidence."),
     ("relay141", RELAY_TITLE, RELAY, "",
-     "R141–R147 cover reader timing, records of a route, return costs and transmission with decay. R148–R151 compare energy splits, recoil, pulse order and reflections. R152–R155 test finite records, pulse preparation, reaction thresholds and conditions for a common signal cone. R156 asks which states one preparation can reach. R157 tests a candidate law with a fixed detector and compares energy gaps in motion. R158 asks when three tracked levels determine a mass scale. R159 studies the cost of a local reading and the conditions under which gaps imply a shared geometry. R160 reads return probabilities with equal weight on every state. R161 starts from one state and tests how far the result extends. Lean checks individual implications under stated assumptions. The apparatus, numerical tests and physical interpretation have separate arguments."),
+     "R141–R147 cover reader timing, records of a route, return costs and transmission with decay. R148–R151 compare energy splits, recoil, pulse order and reflections. R152–R155 test finite records, pulse preparation, reaction thresholds and conditions for a common signal cone. R156 asks which states one preparation can reach. R157 tests a candidate law with a fixed detector and compares energy gaps in motion. R158 asks when three tracked levels determine a mass scale. R159 studies the cost of a local reading and the conditions under which gaps imply a shared geometry. R160 reads return probabilities with equal weight on every state. R161 starts from one state and tests how far the result extends. "
+     "R162 bounds the preparation needed for two moving copies. R163 separates models with identical energy spectra by switching settings. R164 reverses three pulses to test orientation and asks which interactions can remain hidden. Lean checks individual implications under stated assumptions. The apparatus, numerical tests and physical interpretation have separate arguments."),
     ("idalab", "IDA · Value of an additional observation", "apps/ida-lab", "",
      "Conditional bounds on a binary choice. Choice uses cue laws and losses. Reach uses group counts. Choice.Choice bounds the effect of changing offer probabilities and the possible advantage over the better constant action. Match.Timing compares a timing rule with a random schedule that matches the probability of an early offer within each group. ReturnChoice checks the ceiling on selective prompting and inequalities used with published correlations. ReturnCode counts the answers recoverable from a fixed note and a finite state. SideRecord checks exact reconstruction when either coordinate may return. The timing replay uses synthetic events. Pairings bounds what separate outcome counts can tell us about the same people. Wear includes the cost of wearing a device. Asking allows the question itself to change who returns. Pause bounds what follows when a possible report can differ from the experience in quiet. Invitation compares rules chosen before missing outcomes are known. Frozen treats the uncertainty in a sample. Silence asks what a person can infer from the absence of an offer. Benefit to people remains an empirical question."),
 ]
@@ -787,6 +788,18 @@ def page(d,lib):
                     f"The [three-interval version in three dimensions](../{RELAY}/Inside-R161/Short.md) needs derivatives through order six. "
                     f"{loc(names['Reach.threeCycles'])} and {loc(names['Reach.cost'])} check the [interpolation formula](../{RELAY}/Inside-R161/Echo.md) and its error factor. "
                     f"Inferring operator identities from return data and the [comparison of two moving copies](../{RELAY}/Inside-R161/Frame.md) remain written arguments.", "",
+                    "## What changes when the order changes", "",
+                    f"[R162](../{RELAY}/Inside-R162/README.md) compares two moving copies after a common preparation. "
+                    f"{loc(names['Moves.commuteThrough'])} moves a reflected generator through a power of the first generator. "
+                    f"{loc(names['Moves.ordered'])} proves invariance as each axis is added under the stated local identities. "
+                    f"The paper derives the preparation bound and explains how the [fixed switches](../{RELAY}/Inside-R162/Fixed.md) supply the required inputs.", "",
+                    f"In [R163](../{RELAY}/Inside-R163/README.md), {loc(names['FourPaths.law'])} proves that the mean of three squared overlaps is at least one ninth under the inverse and commutation hypotheses. "
+                    f"{loc(names['FourPaths.decision'])} converts that bound into a limit on the mean probability of an antisymmetric outcome. "
+                    f"{loc(names['Plane.addDouble'])} checks how the [double commutator](../{RELAY}/Inside-R163/Plane.md) adds across commuting systems. "
+                    "The equal-spectrum example and the statistical design have separate arguments.", "",
+                    f"In [R164](../{RELAY}/Inside-R164/README.md), {loc(names['Turn.measurement'])} relates the difference in return probabilities for opposite pulse orders to the real part of a trace. "
+                    f"{loc(names['Turn.cancellation'])} shows that the orientation operator has zero trace if it anticommutes with an invertible operator. "
+                    f"The dimension test, [exchange classification](../{RELAY}/Inside-R164/Exchange.md) and [recovery of interactions from two control profiles](../{RELAY}/Inside-R164/Profiles.md) are written proofs.", "",
                     "## Lean sources", "",
                     f"**{len(files)} sources · {sum(f['theorems'] for f in files):,} theorems and lemmas**", ""])
     if lib["id"]=="idalab":

@@ -1,5 +1,15 @@
 # What follows from the law?
 
+**[R162–R164 · What can a change of order reveal?](../papers/relay-2026-12-25/R164.md)**
+
+| Result | Assumptions and limits |
+|---|---|
+| [Fixed preparation length](../papers/relay-2026-12-25/Inside-R162/README.md) | For a finite affine quantum model the number of holds can be chosen before counting hidden levels. The [shorter schedules](../papers/relay-2026-12-25/Inside-R163/Shorter.md) still require generic durations and exact derivatives. |
+| [The four-path inequality](../papers/relay-2026-12-25/Inside-R163/README.md) | Compare two pure copies with reproducible switches and a joint measurement. Independent carriers can pass separately and fail together. The [plane condition](../papers/relay-2026-12-25/Inside-R163/Plane.md) survives addition under common calibration. |
+| [Three directions](../papers/relay-2026-12-25/Inside-R164/README.md) | With rotation symmetry, full trace weighting and common motion removed, different return probabilities in reverse order imply exactly three control directions. An uncorrected drift can fake this signal. Identifying these with physical space is a further hypothesis. [Error test](../papers/relay-2026-12-25/Inside-R164/Residual.md). |
+| [Pair exchanges](../papers/relay-2026-12-25/Inside-R164/Exchange.md) | On a known qubit register, preservation of the collective spin space and the mixed local response test select a common field and pair exchanges. With local access and a rate bound one can recover the signed couplings at one duration. |
+| [Two control profiles](../papers/relay-2026-12-25/Inside-R164/Profiles.md) | On a known qubit register, a calibrated common field and a gradient, independent product preparations and equal-time comparisons identify a fixed drift up to a scalar from ideal data. Hidden factors or restricted preparations can invalidate the inference. |
+
 **[R160–R161 · What does the detector miss?](../papers/relay-2026-12-25/R161.md)**
 
 | Result | Assumptions and limits |

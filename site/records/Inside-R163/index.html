@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Four clock ticks · The Bounded Observer</title>
+<style>
+
+*{box-sizing:border-box}
+body{margin:0;background:#f8f6f0;color:#192e30;font:16px/1.55 "Segoe UI",Arial,sans-serif}
+main{width:min(1100px,91%);margin:auto}a{color:#125c5d;text-underline-offset:4px}
+header,footer,.line{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline}header,footer{padding:22px 0 25px}
+header{border-bottom:1px solid #bbc8c5}nav{display:flex;gap:18px;font-size:.9rem}
+.kicker,header b{font-size:.73rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.kicker{color:#9e482d;margin-bottom:16px}h1,h2,.large{font:normal clamp(2.1rem,4.5vw,3.8rem)/1.04 Georgia,serif;letter-spacing:-.04em;margin:0 0 20px}
+h2{font-size:clamp(2rem,3.5vw,2.8rem)}p{margin:12px 0}small,.small{font-size:.89rem}
+section{display:grid;grid-template-columns: .95fr 1.05fr;align-items:center;gap:6%;padding:54px 0;border-bottom:1px solid #bbc8c5}
+.card{min-width:0;padding:clamp(16px,3vw,32px);border:1px solid #b5c4be;background:#fffdf7;border-radius:18px}
+.dark{background:#123e40;color:#f8f7ec;border:0}
+.dark .kicker{color:#fbc395}.dark b,.dark output{color:#b0ebcf}
+.gauge{height:11px;margin:7px 0 19px;border-radius:6px;background:#dae5e0;overflow:hidden}
+.gauge i{display:block;height:100%;background:#21756b;border-radius:6px}
+.dark .gauge{background:#345f5d}.dark .gauge i{background:#a8e5c9}
+.gauge i.warm, .dark .gauge i.warm{background:#e89165}
+input{width:100%;min-height:28px;cursor:pointer;margin:6px 0;accent-color:#16706c}
+.dark input{accent-color:#ffc08e}
+output,.num{font-variant-numeric:tabular-nums;font-weight:650}
+button{font:inherit;font-size:.872rem;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;border-radius:8px;padding:7px 12px}
+button:hover{background:#cce6dd;color:#123e40}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 18px}
+.call{border-left:3px solid #d58455;padding:7px 0 7px 14px}
+hr{height:1px;border:0;background:#becdc8;margin:19px 0}
+svg{width:100%;display:block;height:auto}svg text{font:13px "Segoe UI",sans-serif;fill:currentColor}
+#value{font:2.6rem Georgia,serif;color:#14635c;letter-spacing:-.03em}
+:focus-visible{outline:3px solid #cd763b;outline-offset:3px}
+@media(max-width:760px){section{grid-template-columns:1fr;gap:18px;padding:34px 0}footer{padding:20px 0}}
+
+body{background:#f6f4ed;color:#142e3e}
+h1{font-size:clamp(2.45rem,5.2vw,4.2rem)}
+.dark{background:#102e3e}
+.sectiontag{color:#783e27}
+#demo .gauge i{background:#8bdfc4}
+#demo .gauge{background:#405864;height:15px;position:relative;margin-bottom:12px}
+#demo .gauge:after{content:'';position:absolute;top:0;bottom:0;left:11.111111%;width:2px;background:white}
+#demo #second{background:#ffaf7e}
+.track{display:grid;grid-template-columns: 22px repeat(4,1fr) minmax(40px,auto);gap:5px;align-items:center;margin-block:6px;font-size:.88rem}
+.track i{font:600 .84rem/2 'Segoe UI',sans-serif;text-align:center;background:#d4eae2;color:#103e3a;border-radius:5px;font-style:normal}
+.track i.b{background:#f6d5b8;color:#6e3118}
+.track span{text-align:right;font-variant-numeric:tabular-nums}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.number{display:block;font-family:Georgia,serif;font-size:clamp(1.6rem,3.5vw,2.5rem);font-weight:400;line-height:1.3}
+#demo #two{color:#ffb082}
+.swatch{background:#e0ebe6;padding:12px 15px;border-radius:9px}
+.result{margin:0;font-size:.93rem}
+.spec{font-size:12px;fill:currentColor}
+#order{background:#fffdf8;border:1px solid #bbcac5;padding:14px;border-radius:12px}
+svg text{font-size:13px}
+.note{display:block;margin-top:12px}
+button{padding:7px 11px}
+.linkrow{display:flex;flex-wrap:wrap;gap:7px 20px}
+@media(max-width:460px){.track{grid-template-columns:18px repeat(4,1fr) minmax(35px,auto)} .two{gap:6px}.swatch{padding:9px}}
+</style><meta name="description" content="Order separates two systems in a simulation. A single-carrier inequality fails on joint carriers. A response law can still preserve the metric.">
+<!-- discovery:start -->
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R163/">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R163/">
+<meta property="og:title" content="Four clock ticks · The Bounded Observer">
+<meta property="og:description" content="Order separates two systems in a simulation. A single-carrier inequality fails on joint carriers. A response law can still preserve the metric.">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Four clock ticks · The Bounded Observer">
+<meta name="twitter:description" content="Order separates two systems in a simulation. A single-carrier inequality fails on joint carriers. A response law can still preserve the metric.">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta name="twitter:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R163/",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R163/",
+ "name": "Four clock ticks · The Bounded Observer",
+ "description": "Order separates two systems in a simulation. A single-carrier inequality fails on joint carriers. A response law can still preserve the metric.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ },
+ "dateModified": "2026-12-24"
+}
+</script>
+<!-- discovery:end -->
+</head><body><div style="font:500 14px/1.5 system-ui;padding:9px 4%;background:#123f38;color:white"><a style="color:white;text-decoration:underline" href="../../records.html#R163">← R163 · All studies</a> &nbsp; / &nbsp; <a style="color:white;text-decoration:underline" href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-25/Inside-R163/index.html">Source</a></div>
+<main>
+<header><b>The Bounded Observer &nbsp; / &nbsp; R163</b><nav><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-25/Inside-R163/README.md">Paper</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-25/Inside-R163/Geometry.md">Geometry</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-25/Inside-R163/Checks.md">Checks</a></nav></header>
+<section>
+<div>
+<div class="kicker">01 &nbsp; The hidden difference</div>
+<h1>Four ticks change the verdict.</h1>
+<p>Two simulated devices have the same energy levels at every setting. Pick a setting and leave it alone. Even an unlimited series of return readings from our chosen starting state looks identical.</p>
+<p><b>What happens when you change the order?</b> Give each device four clock ticks and just two settings, A and B.</p>
+<p class="small">Constructed quantum models. All numbers on this page are calculated from the models.</p>
+</div>
+<div class="card dark">
+<div class="kicker">One setting held fixed</div>
+<svg viewBox="0 0 380 183" role="img" aria-label="Identical simulated return probabilities for the two devices, which range between zero and one.">
+<path stroke="#446373" d="M31 14H364 M31 84H364 M31 154H364"/>
+<path id="line" fill="none" stroke="#8fe6c9" stroke-width="3"/>
+<path id="lineb" fill="none" stroke="#ffb787" stroke-dasharray="4 6" stroke-width="2"/>
+<text fill="#b5d8de" x="9" y="19">1</text><text x="9" y="158">0</text>
+<text x="30" y="176">0</text><text x="297" y="176">3 time units</text>
+<path id="marker" stroke="white" stroke-dasharray="4 4"/>
+<circle id="dot" r="5" fill="#ffe3b9" stroke="#102e3e" stroke-width="2"/>
+</svg>
+<div class="line"><label for="wait">Elapsed time at A</label><output id="elapsed" for="wait"></output></div>
+<input type="range" id="wait" min="0" max="300" value="100">
+<div class="two"><div>Device I<output class="number" id="staticI" for="wait"></output></div><div>Device II<output class="number" id="staticII" for="wait"></output></div></div>
+<p class="small">The solid and dashed lines coincide. The two models differ in how states at one setting connect to those at another.</p>
+</div></section>
+<section><div>
+<div class="kicker">02 &nbsp; Compare the paths</div>
+<h2>Same clock. Different order.</h2>
+<p>Run path 1 on one copy and one of the other paths on a second copy. Measure their squared overlap. A value of 100% means the states agree up to a phase. Zero means they are orthogonal.</p>
+<div id="order"><div class="line"><b>Clock ticks →</b><small>Device II vs path 1</small></div>
+<div id="tracks"></div></div>
+<p class="small">The first setting is on the left. All paths use the same tick length. The right-hand panel averages the last three comparisons for each device.</p>
+</div>
+<div class="card dark" id="demo">
+<div class="kicker">A lower bound for one carrier</div>
+<div class="line"><label for="tick">Time per tick</label><output id="duration" for="tick"></output></div>
+<input id="tick" type="range" min="0" max="150" step="1" value="100">
+<div class="btns"><button id="reset">Zero time</button><button id="half">Half tick</button><button id="unit">Decisive setting</button></div>
+<div class="line">I · Common controls<output id="one" for="tick"></output></div>
+<div class="gauge"><i id="first"></i></div>
+<div class="line">II · Same spectrum<output id="two" for="tick"></output></div>
+<div class="gauge"><i id="second"></i></div>
+<small>White mark &nbsp; 1/9 ≈ 11.11%</small>
+<p id="decision" class="call" aria-live="polite"></p>
+<details><summary>How is this calculated?</summary>
+<p class="small">Each device has a 12-dimensional active space and an equally large reference included in the input. The two settings in Device I rotate pairs of levels. In Device II, a unit tick permutes twelve labels in groups of three. We compute the relative trace of each pair of paths and square its normalized magnitude.</p>
+</details></div></section>
+<section><div>
+<div class="kicker">03 &nbsp; What counts as one?</div>
+<h2>Put two carriers together.</h2>
+<p>A different example exactly reaches the lower bound. Now combine independent copies of it and give them all the same instructions. Each extra factor multiplies the squared overlap by another ninth.</p>
+<p class="call">Already at two, the combined system would fail the original test. This rules out applying that single-carrier law indiscriminately to everything built from it.</p>
+<a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-25/Inside-R163/Plane.md">What the shared response still preserves</a>
+</div>
+<div class="card">
+<div class="line"><label for="copies">Independent carriers per arm</label><output id="cn" for="copies"></output></div>
+<input id="copies" type="range" min="1" max="5" value="2">
+<div class="two"><div class="swatch">Mean overlap<output class="number" id="product" for="copies"></output></div><div class="swatch">Swap minus<output class="number" id="antisym" for="copies"></output></div></div>
+<p id="limit"></p>
+<small>The two arms are still compared as wholes. The swap minus outcome is the antisymmetric detector result.</small>
+</div></section>
+<section><div>
+<div class="kicker">04 &nbsp; A geometry of records</div>
+<h2>Why a flat map works nearby.</h2>
+<p>Take two positive records represented by matrix exponentials. Their response obeys the plane condition explained in the paper. Give both the same radius and vary the angle.</p>
+<p>The straight line is the local approximation. The curved comparison uses ratios between the records. The first correction vanishes for directions on the same line.</p>
+<p class="small">This models distinguishability. It does not measure the curvature of space. The filters and the time response must correspond to the same generators.</p>
+<a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-25/Inside-R163/Geometry.md">How the filter probabilities determine the angle</a></div>
+<div class="card"><div class="line"><label for="radius">Common radius</label><output id="radiusValue"></output></div><input id="radius" type="range" min="0" max="300" value="150">
+<div class="line"><label for="angle">Angle</label><output id="degrees"></output></div><input id="angle" type="range" min="0" max="180" value="90">
+<svg id="distancePlot" viewBox="0 0 340 140" role="img" aria-label="Flat and normalized projective distances as the radius increases from zero to three."></svg>
+<div class="two"><div class="swatch">Flat<output id="flat" class="number"></output></div><div class="swatch">Projective ÷ 2n<output id="hyp" class="number"></output></div></div>
+<hr><div class="line"><label for="n">Largest integer n</label><output id="integer"></output></div><input id="n" type="range" min="1" max="8" value="2">
+<div class="line">Top filter along Y<output id="plus"></output></div>
+<div class="line">Top filter opposite Y<output id="minus"></output></div>
+<div class="line">Full projective distance<output id="full"></output></div>
+<small class="note">The probabilities come from separate trials on the top state along X. Other levels can account for missing weight.</small></div></section>
+<footer><b>R163 · Research in progress</b><div class="linkrow"><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-25/Inside-R163/Errors.md">Trial budgets</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-25/Inside-R163/Triple.md">Three-tick test</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-25/Inside-R163/Shorter.md">Preparation proof</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-25/Inside-R163/FourPaths.lean">Lean</a></div></footer>
+</main><script>
+const $=id=>document.getElementById(id), show=(id,text)=>$(id).textContent=text;
+const pi=Math.PI, low=2*pi/3, high=2*pi, {sqrt,sin,cos,asinh,sinh}=Math;
+const pct=v=>(100*Math.min(1,Math.max(0,v))).toFixed(2)+'%';
+const orders=['ABAA','AABA','BBAB','BABB'];
+$('tracks').innerHTML=orders.map((w,i)=>'<div class="track"><b>'+(i+1)+'</b>'+Array.from(w,x=>'<i class="'+x.toLowerCase()+'">'+x+'</i>').join('')+'<span id="p'+i+'"></span></div>').join('');
+const fixed=t=>((2*cos(low*t)+cos(high*t))/3)**2;
+let curve='';
+for(let j=0;j<=600;j++)curve+=(j?'L':'M')+(31+333*j/600)+' '+(154-140*fixed(j/200));
+for(let id of ['line','lineb'])$(id).setAttribute('d',curve);
+function wait(){
+ const t=+$('wait').value/100,p=fixed(t),x=31+111*t;
+ show('elapsed',t.toFixed(2));show('staticI',pct(p));show('staticII',pct(p));
+ $('marker').setAttribute('d','M'+x+' 14V154');$('dot').setAttribute('cx',x);$('dot').setAttribute('cy',154-140*p)
+}
+// Unit quaternions in the basis I,iX,iY,-iZ
+function mul([a,b,c,d],[e,f,g,h]){return [a*e-b*f-c*g-d*h,a*f+b*e+c*h-d*g,a*g-b*h+c*e+d*f,a*h+b*g-c*f+d*e]}
+function spin(t,E){
+ const c=cos(E*t),s=sin(E*t)/E,m=sqrt(E*E-1)*s;
+ const a=[c,-s,0,m],b=[c,0,-s,m];
+ const vec=orders.map(w=>Array.from(w).reduce((v,x)=>mul(x==='A'?a:b,v),[1,0,0,0]));
+ return vec.map(v=>v.reduce((sum,x,j)=>sum+x*vec[0][j],0))
+}
+let even=['0123'];
+const P=([a,b,c,d],v)=>Array.from(v,i=>[a,b,c,d][+i]).join('');
+for(let v of even)for(let g of ['0231','1203']){
+ let w=P(g,v);if(!even.includes(w))even.push(w)
+}
+function orbits(g){
+ let dest=even.map(v=>even.indexOf(P(g,v))),out=[],done=new Set();
+ for(let i=0;i<12;i++)if(!done.has(i)){
+    let o=[i,dest[i],dest[dest[i]]];out.push(o);for(let x of o)done.add(x)
+ }
+ return out
+}
+const cycles={A:orbits('0231'),B:orbits('1203')};
+function permute(z,t,c){
+ let out=new Float64Array(288);
+ for(let g=0;g<4;g++){
+   let orb=c[g],imag=(g<2?-1:1)*sin(high*t)/3;
+   for(let k=0;k<3;k++){
+     let real=(cos(high*t)+2*cos(low*(t-k)))/3;
+     for(let r=0;r<3;r++)for(let j=0;j<12;j++){
+       let u=24*orb[r]+2*j,v=24*orb[(r+k)%3]+2*j;
+       out[v]+=real*z[u]-imag*z[u+1];out[v+1]+=imag*z[u]+real*z[u+1]
+     }
+   }
+ }
+ return out
+}
+function paths(t){
+ const a=spin(t,low),b=spin(t,high),I=a.map((u,j)=>((2*u+b[j])/3)**2);
+ let z=new Float64Array(288);
+ for(let i=0;i<12;i++)z[26*i]=1;
+ const vs=orders.map(w=>Array.from(w).reduce((v,x)=>permute(v,t,cycles[x]),z)),v=vs[0];
+ const II=vs.map(w=>{
+  let re=0,im=0;
+  for(let i=0;i<v.length;i+=2){re+=v[i]*w[i]+v[i+1]*w[i+1];im+=v[i]*w[i+1]-v[i+1]*w[i]}
+  return (re*re+im*im)/144
+ });
+ return [I,II]
+}
+function pulse(){
+ let t=+$('tick').value/100,[I,II]=paths(t);
+ const mean=x=>(x[1]+x[2]+x[3])/3;
+ show('duration',t.toFixed(2));II.forEach((p,i)=>show('p'+i,pct(p)));
+ show('one',pct(mean(I)));show('two',pct(mean(II)));
+ $('first').style.width=pct(mean(I));$('second').style.width=pct(mean(II));
+ show('decision',mean(II)<1/9-1e-12?'Device II falls below the bound. This setting separates the two laws.':'Both readings meet the bound here. Passing alone cannot identify the law.')
+}
+function joint(){
+ let c=+$('copies').value,x=9**(-c);show('cn',c);
+ show('product',(100*x).toFixed(c>3?4:2)+'%');show('antisym',pct((1-x)/2));
+ show('limit',c===1?'One carrier reaches exactly 1/9.':'The combined overlap is 1/'+9**c+', below the single-carrier minimum.')
+}
+function geometry(){
+ let r=+$('radius').value/100,a=+$('angle').value,n=+$('n').value;
+ let s=sin(pi*a/360), flat=t=>2*t*s,hyp=t=>2*asinh(s*sinh(t));
+ show('degrees',a+'°');show('radiusValue',r.toFixed(2));show('integer',n);
+ show('flat',flat(r).toFixed(4));show('hyp',hyp(r).toFixed(4));show('full',(2*n*hyp(r)).toFixed(4));
+ show('plus',pct((1-s*s)**n));show('minus',pct((s*s)**n));
+ let plot='<path d="M14 9H321M14 62H321M14 115H321" stroke="#ccd8d0"/>';
+ for(let [f,c] of [[hyp,'#bd5325'],[flat,'#186457']]){
+    let d='';for(let j=0;j<=150;j++)d+=(j?'L':'M')+(14+307*j/150)+' '+(115-106*f(j/50)/6);
+    plot+='<path d="'+d+'" fill="none" stroke-width="2.6" stroke="'+c+'"/><circle cx="'+(14+307*r/3)+'" cy="'+(115-106*f(r)/6)+'" r="4" fill="'+c+'"/>'
+ }
+ $('distancePlot').innerHTML=plot+'<text x="14" y="134">0</text><text x="63" y="134" style="fill:#186457">Flat</text><text x="153" y="134" style="fill:#ad461f">Projective ÷ 2n</text><text x="315" y="134">3</text>'
+}
+$('tick').oninput=pulse;$('wait').oninput=wait;$('copies').oninput=joint;
+for(let id of ['angle','radius','n'])$(id).oninput=geometry;
+for(let [id,v] of [['reset',0],['half',50],['unit',100]])$(id).onclick=()=>{$('tick').value=v;pulse()};
+wait();pulse();joint();geometry();
+</script></body></html>
