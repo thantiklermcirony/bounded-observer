@@ -29,7 +29,15 @@ def signal_panel(profile):
     read=base+signal.READ
     site=d.BASE
     figure=(d.RAW if profile else '')+'site/media/r140-record.svg'
-    text=f"""## Can the same physics make a signal and keep the answer?
+    text=f"""## Can both marks survive while the answer disappears?
+
+**[R141 · Read the marks at different times]({site}records/Inside-R141/index.html)**. Three finite quantum devices agree on every simultaneous snapshot. Read one mark and make the other observer wait an unknown time. On a uniform 512-step path, in the limit of long independent time windows, two designs both give readable pairs about **97%** of the time. One preserves the answer whenever both marks are present. The other falls to **50%** correct.
+
+[Why they differ]({base}papers/relay-2026-12-25/Inside-R141/Delay/README.md) · [Exact count]({base}papers/relay-2026-12-25/Inside-R141/Limits/README.md) · [Eight Lean statements]({base}proofs/relay141.md) · [Laboratory comparison]({base}papers/relay-2026-12-25/Inside-R141/Evidence/README.md) · [R141 guide and download]({base}papers/relay-2026-12-25/R141.md)
+
+**[IDA · A separate study of 25 people]({site}ida-lab.html#next-cue)**. In an interrupted computer task with induced fatigue, 22 rated workload lower with a next-action cue than without one. Six of those 22 also rated their awareness lower. [Reproduce the paired counts]({base}apps/ida-lab/ReturnEvidence/README.md) and see how much a sensor could still improve on those scores. The study did not test IDA or relief during a break.
+
+### Where the physics question began
 
 A source has just enough energy to make one pair of waves. Each wave leaves a mark. Give either observer their own mark and they cannot tell which way the source was set. Let them compare and, at one instant, **every run gives the right answer**. A little later, the source can take the energy back and both marks can vanish.
 
@@ -37,7 +45,7 @@ A source has just enough energy to make one pair of waves. Each wave leaves a ma
 
 **[Move through time in R140]({site}records/Inside-R140/index.html)** · [Check the exact crossing]({read}Inside-R140/Memory/README.md) · [Read the paper]({read}Inside-R140/README.md) · [What the optical data test]({read}Inside-R140/Evidence/README.md)
 
-This is a finite quantum model with calibrated paths. Each point assumes no earlier inspection. The [ideal wave calculation]({read}Inside-R140/Window/README.md) asks a different question. How much information vanishes if a detector adds two opposite readings before comparing them? We can now calculate that loss. Whether a local observer can keep the answer after the energy returns remains open.
+This is a finite quantum model with calibrated paths. Each point assumes no earlier inspection. The [ideal wave calculation]({read}Inside-R140/Window/README.md) asks a different question. How much information vanishes if a detector adds two opposite readings before comparing them? We can now calculate that loss. R141 replaces the counters with local files. The comparison still requires a reader who can retain the first answer.
 
 ### How the pieces connect
 
@@ -168,7 +176,7 @@ def update(target, profile, total, count25, index, check):
     if raw.count(START)!=1 or raw.count(END)!=1 or raw.index(START)>raw.index(END):
         raise ValueError(f'Expected exactly one observation panel in {target}')
     before, after = raw.split(START)[0], raw.split(END)[1]
-    before, count = re.subn(r'Ongoing research through R[0-9]+ · [0-9]+ December 2026',f'Ongoing research through R{signal.LAST} · 25 December 2026',before)
+    before, count = re.subn(r'Ongoing research through R[0-9]+ · [0-9]+ December 2026',f'Ongoing research through R{signal.CURRENT} · 25 December 2026',before)
     if count!=1:
         raise ValueError(f'Check edition heading in {target}')
     public = sum(not t['private'] for t in index['theorems'])
@@ -179,6 +187,8 @@ def update(target, profile, total, count25, index, check):
         raise ValueError(f'Check proof totals in {target}')
     if not profile and signal.READ+'README.md' not in before:
         before = before.replace(' · [Search the proofs]',f' · [{signal.SPAN}]({signal.READ}README.md) · [Search the proofs]')
+    if not profile and 'papers/relay-2026-12-25/R141.md' not in before:
+        before = before.replace(' · [Search the proofs]',' · [R141](papers/relay-2026-12-25/R141.md) · [Search the proofs]')
     old, lab = headline(profile,count25).split('**[IDA · Recoverability Lab]',1)
     latest = signal_panel(profile)+'\n\n### How would a person use a record?\n\n**[IDA · Recoverability Lab]'+lab+'\n\n<details>\n<summary>R117–R127 · The cost of keeping the first answer</summary>\n\n'+old.strip()+'\n\n</details>'
     if profile:

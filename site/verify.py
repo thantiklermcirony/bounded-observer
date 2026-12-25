@@ -41,6 +41,16 @@ def validate():
         run('papers/from-inside-2026-12-17/formal/list_theorems.py','--check')
         run('papers/from-inside-2026-12-17/make_manifest.py','--check')
         run('observatory/echo/check.py')
+    run('papers/relay-2026-12-25/Inside-R141/verify.py','--portable')
+    edition=R/'papers/relay-2026-12-25'
+    for src,listing in [(edition,edition/'Bounded-Observer-R141.zip.sha256'),
+                        (R/'apps/ida-lab/ReturnEvidence',R/'apps/ida-lab/ReturnEvidence/SHA256SUMS.txt')]:
+        for line in listing.read_text(encoding='ascii').splitlines():
+            digest,name=line.split('  ',1)
+            assert hashlib.sha256((src/name).read_bytes()).hexdigest()==digest,name
+    data=R/'apps/ida-lab/ReturnEvidence'
+    result=subprocess.check_output([sys.executable,'-B',str(data/'field.py')],encoding='utf8')
+    assert result.strip()==(data/'field.txt').read_text(encoding='utf8').strip()
     run('apps/ida-lab/Choice/check.py')
     run('apps/ida-lab/Choice/oracle.py')
     for k in ('Study/check','Study/prior','Mechanism/check','Mechanism/audit'):

@@ -2,7 +2,7 @@
 
 [Proof directory](README.md) · [Claim crosswalk](claims.md) · [Source folder](../apps/ida-lab/)
 
-Conditional bounds on a binary choice. Choice uses cue laws and losses. Reach uses group counts. Choice.Choice bounds the effect of changing offer probabilities and the possible advantage over the better constant action. Match.Timing compares a timing rule with a random schedule that matches the probability of an early offer within each group. Benefit to people remains an empirical question.
+Conditional bounds on a binary choice. Choice uses cue laws and losses. Reach uses group counts. Choice.Choice bounds the effect of changing offer probabilities and the possible advantage over the better constant action. Match.Timing compares a timing rule with a random schedule that matches the probability of an early offer within each group. ReturnChoice checks the ceiling on selective prompting and inequalities used with published correlations. Benefit to people remains an empirical question.
 
 [Lab and protocol](../apps/ida-lab/README.md) · [Earlier IDA models](ida/README.md) · [Try the lab](https://thantiklermcirony.github.io/bounded-observer/ida-lab.html)
 
@@ -20,6 +20,7 @@ These proofs have a separate mathlib environment. Rebuilding this index checks t
 | [Choice.Choice](#choicechoice) | When could a sensor change a choice? | 7 |
 | [Match.Timing](#matchtiming) | Can the reading choose a better moment? | 7 |
 | [NextStep.Mechanism.ReturnCue](#nextstepmechanismreturncue) | Does a less reliable reminder make us keep a better backup? | 5 |
+| [ReturnEvidence.ReturnChoice](#returnevidencereturnchoice) | How much could a sensor improve a simple cue? | 6 |
 | [coverage.Reach](#coveragereach) | How much can EEG add once we know which leads work? | 9 |
 
 ## Choice
@@ -91,6 +92,19 @@ These proofs have a separate mathlib environment. Rebuilding this index checks t
 | [`ReturnCue.endpoints`](../apps/ida-lab/NextStep/Mechanism/ReturnCue.lean#L26) | Endpoints cannot prefer each other's strategy if both prefer theirs to the middle one, and the middle one is optimal at the intermediate chance. | — |
 | [`ReturnCue.falsify`](../apps/ida-lab/NextStep/Mechanism/ReturnCue.lean#L38) | If the lower and upper limits cross in this order, simultaneous coverage rules out every fit. Errors need not be identical across groups. | — |
 | [`ReturnCue.missing`](../apps/ida-lab/NextStep/Mechanism/ReturnCue.lean#L46) | A missing answer can move a late-minus-timely error gap in either direction. | — |
+
+## ReturnEvidence.ReturnChoice
+
+[Open `apps/ida-lab/ReturnEvidence/ReturnChoice.lean`](../apps/ida-lab/ReturnEvidence/ReturnChoice.lean) · 59 lines · [Study](../apps/ida-lab/ReturnEvidence/README.md) · [Compiler report](../apps/ida-lab/ReturnEvidence/ReturnChoice-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`ReturnChoice.savingBound`](../apps/ida-lab/ReturnEvidence/ReturnChoice.lean#L10) | Workload saving on a fixed row from selectively withholding the cue. | — |
+| [`ReturnChoice.bestAfter`](../apps/ida-lab/ReturnEvidence/ReturnChoice.lean#L17) | The saving bound is sharp with hindsight. | — |
+| [`ReturnChoice.oneMiss`](../apps/ida-lab/ReturnEvidence/ReturnChoice.lean#L24) | Quadratic witness for a tie or a loss on either of two outcomes. | — |
+| [`ReturnChoice.costBox`](../apps/ida-lab/ReturnEvidence/ReturnChoice.lean#L31) | Upper bound from the rounded correlation box. | — |
+| [`ReturnChoice.failedPairs`](../apps/ida-lab/ReturnEvidence/ReturnChoice.lean#L39) | Fewer than 195 unsuccessful ordered cross-group comparisons. | — |
+| [`ReturnChoice.roster`](../apps/ida-lab/ReturnEvidence/ReturnChoice.lean#L47) | — | — |
 
 ## coverage.Reach
 

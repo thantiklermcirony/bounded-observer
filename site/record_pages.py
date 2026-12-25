@@ -63,6 +63,10 @@ def measure_names(file):
             names.append([line_no,'.'.join([s for s in stack if s]+[declaration[1]])])
     return names
 
+RELAY='papers/relay-2026-12-25/'
+RELAY_STUDIES=[dict(code='R141',folder='Inside-R141',title='Both marks are there. Is the answer?',
+    summary='Every simultaneous snapshot agrees. Reading one file and then the other reveals which apparatus preserves the sign.')]
+
 def measure_listing(items,release,studies,groups,prefix):
     """Scan the dated inputs, never the generated browser copies."""
     root=d.ROOT/release
@@ -73,7 +77,7 @@ def measure_listing(items,release,studies,groups,prefix):
     by_code={s['code']:s for s in studies}
     for lo,hi,heading in groups:
         tag=f'{prefix}-{lo}'
-        label=f'R{lo}–R{hi}'
+        label=f'R{lo}–R{hi}' if lo!=hi else f'R{lo}'
         shortcuts.append(f'<a href="#{tag}"><b>{label}</b> {esc(heading)}</a>')
         blocks.append(f'<h3 id="{tag}"><span>{label}</span> {esc(heading)}</h3>')
         ordered=[by_code[f'R{number}'] for number in range(lo,hi+1)]
@@ -210,6 +214,7 @@ def portal(shell):
     obs.check()
     saved.check()
     signal.check()
+    relay_rows,relay_text=measure_listing(data["items"],RELAY,RELAY_STUDIES,[(141,141,'What survives a delay?')],'relay')
     signal_rows,signal_text=measure_listing(data["items"],signal.ROOT,signal.ENTRIES,signal.GROUPS,'signal')
     saved_rows,saved_text=measure_listing(data["items"],saved.ROOT,saved.ENTRIES,saved.GROUPS,'holding')
     observation_rows,observation_text=measure_listing(data["items"],obs.ROOT,obs.ENTRIES,obs.GROUPS,'observation')
@@ -219,6 +224,7 @@ def portal(shell):
     measure_text.update(observation_text)
     measure_text.update(saved_text)
     measure_text.update(signal_text)
+    measure_text.update(relay_text)
     for prefix,folder in [('Witness','witness-2026-12-22'),('Window','window-2026-12-22')]+[(n,'memory-2026-12-23/'+n) for n in ('Inside-Protocol','Inside-Pace','Inside-Store','Memory-Timers','Inside-Delay','Inside-Phase','Inside-Absorption')]+[(s['folder'],'renewal-2026-12-23/'+s['folder']) for s in STUDIES]+[(s['folder'],'motion-2026-12-23/'+s['folder']) for s in MOTIONS]:
         fresh=d.ROOT/'papers'/folder
         for file in sorted(fresh.iterdir(),key=lambda p:p.name):
@@ -278,7 +284,13 @@ def portal(shell):
 <div id="collection"><div class="opener"><p class="over">Daniel John Murray &nbsp; / &nbsp; Research in progress &nbsp; / &nbsp; 25 December 2026</p>
 <h1>What can a record reveal?</h1>
 <p class="lead22">A clock has to be made of something. So does the memory that counts its turns. Can the same mathematical law describe what is measured, the device that measures it and the information that survives?</p></div>
-<div class="rail22"><a href="#signal">R128–R140 · Paying for a signal</a><a href="#holding">R117–R127 · Keeping the first answer</a><a href="#observation">@OBSPAN@ · Which laws can a detector see?</a><a href="#return">R78–R101 · What the record keeps</a><a href="#measure">R41–R77 · The observer inside the experiment</a><a href="#motion">R37–R40 · Shared motion</a><a href="#renewal">R23–R36 · What must a reader give back?</a><a href="#hand">R21–R22 · Can we trust the clock?</a><a href="#contact">R19–R20 · What survives mixing?</a><a href="#memory">R16–R18 · The memory test</a><a href="#R">R01–R13</a><a href="#witness">R14 · One bit</a><a href="#window">R15 · One third</a><a href="#C">52 chapters</a><a href="#S">Companions</a><a href="#find">Search proofs and files</a><a href="papers.html">Earlier editions</a></div>
+<div class="rail22"><a href="#relay">R141 · Two observers</a><a href="ida-lab.html#next-cue">IDA · Paired outcomes</a><a href="#signal">R128–R140 · Paying for a signal</a><a href="#holding">R117–R127 · Keeping the first answer</a><a href="#observation">@OBSPAN@ · Which laws can a detector see?</a><a href="#return">R78–R101 · What the record keeps</a><a href="#measure">R41–R77 · The observer inside the experiment</a><a href="#motion">R37–R40 · Shared motion</a><a href="#renewal">R23–R36 · What must a reader give back?</a><a href="#hand">R21–R22 · Can we trust the clock?</a><a href="#contact">R19–R20 · What survives mixing?</a><a href="#memory">R16–R18 · The memory test</a><a href="#R">R01–R13</a><a href="#witness">R14 · One bit</a><a href="#window">R15 · One third</a><a href="#C">52 chapters</a><a href="#S">Companions</a><a href="#find">Search proofs and files</a><a href="papers.html">Earlier editions</a></div>
+<section id="relay" class="dated24">
+<h2>What if one observer arrives tomorrow?</h2>
+<p>Two instruments can agree on every snapshot, yet one loses the answer when the delay is unknown. Compare their records and check the cost of keeping both readable.</p>
+<div class="rail22"><a href="records/Inside-R141/index.html">Move the delay</a><a href="@RELAYSRC@R141.md">Guide and archive</a><a href="@RELAYSRC@Inside-R141/Delay/RelayGap.lean">Lean</a><a href="ida-lab.html#next-cue">Separate IDA findings</a></div>
+@RELAYROWS@
+</section>
 @SIGNAL@
 @HOLDING@
 @OBSERVATION@
@@ -448,7 +460,7 @@ def portal(shell):
     const motion=@MOTIONFOLDERS@.includes(p.split('/')[0]);
     const renewal=@FOLDERS@.includes(p.split('/')[0]);
     const folder=p.split('/')[0];
-    const release=@SIGNALFOLDERS@.includes(folder)?(k==='Writing'?'@SIGNALREAD@':'@SIGNALURL@'):@SAVEFOLDERS@.includes(folder)?(k==='Writing'?'@SAVEREAD@':'@SAVEURL@'):@OBSFOLDERS@.includes(folder)?(k==='Writing'?'@OBSREAD@':'@OBSURL@'):@RETURNFOLDERS@.includes(folder)?'@RETURN@':@MEASUREFOLDERS@.includes(folder)?'@MEASURE@':'';
+    const release=folder==='Inside-R141'?'@RELAYSRC@':@SIGNALFOLDERS@.includes(folder)?(k==='Writing'?'@SIGNALREAD@':'@SIGNALURL@'):@SAVEFOLDERS@.includes(folder)?(k==='Writing'?'@SAVEREAD@':'@SAVEURL@'):@OBSFOLDERS@.includes(folder)?(k==='Writing'?'@OBSREAD@':'@OBSURL@'):@RETURNFOLDERS@.includes(folder)?'@RETURN@':@MEASUREFOLDERS@.includes(folder)?'@MEASURE@':'';
     if(release){
       a.href=['Interactive','PDF'].includes(k)?'records/'+p:release+p+(hit?'#L'+hit[0]:'');
     }else a.href=motion?(['Interactive','PDF'].includes(k)?'records/'+p:'@MOTION@'+p+(hit?'#L'+hit[0]:'')):renewal?(['Interactive','PDF'].includes(k)?'records/'+p:'@NEW@'+p+(hit?'#L'+hit[0]:'')):next?(['Interactive','PDF'].includes(k)?'records/'+p:'@MEM@'+p+(hit?'#L'+hit[0]:'')):p.startsWith('Window/')?(['Interactive','PDF'].includes(k)?'records/'+p:'@WIN@'+p.slice(7)+(hit?'#L'+hit[0]:'')):p.startsWith('Witness/')?'@WIT@'+p.slice(8)+(hit?'#L'+hit[0]:''):(['Interactive','PDF'].includes(k)?'records/':k==='Writing'?'@READ@':'@SRC@')+p+(hit?'#L'+hit[0]:'');
@@ -458,6 +470,7 @@ def portal(shell):
  input.oninput=search;type.onchange=search;search()
 })()
 </script>'''
+    body=body.replace('@RELAYROWS@',relay_rows).replace('@RELAYSRC@',d.PAGE_OF+RELAY)
     signal_files=[r['folder'] for r in signal.ENTRIES]+[r['code']+'.md' for r in signal.ENTRIES]
     body=body.replace('@SIGNAL@',signal.portal()).replace('@SIGNALROWS@',signal_rows)
     body=body.replace('@SIGNALFOLDERS@',json.dumps(signal_files)).replace('@SIGNALURL@',signal.URL).replace('@SIGNALREAD@',signal.READ_URL)
@@ -467,7 +480,7 @@ def portal(shell):
     sources=[r['folder'] for r in obs.ENTRIES+[obs.NEXT]]+[r['code']+'.md' for r in obs.ENTRIES]
     body=body.replace('@OBSERVATION@',obs.portal()).replace('@OBSERVATIONROWS@',observation_rows)
     body=body.replace('@OBSFOLDERS@',json.dumps(sources)).replace('@OBSURL@',obs.URL).replace('@OBSREAD@',obs.READ_URL)
-    body=body.replace('@OBSPAN@',obs.SPAN).replace('@LATEST@',f'R{signal.LAST}')
+    body=body.replace('@OBSPAN@',obs.SPAN).replace('@LATEST@',f'R{signal.CURRENT}')
     body=body.replace('@RETURNROWS@',return_rows).replace('@RETURN@',d.PAGE_OF+RETURN).replace('@RETURNPROOF@',d.PAGE_OF+'proofs/return.md').replace('@RETURNFOLDERS@',json.dumps([r['folder'] for r in RETURNS]))
     body=body.replace('@MEASUREROWS@',measure_rows).replace('@MEASURE@',d.PAGE_OF+MEASURE).replace('@MEASUREPROOF@',d.PAGE_OF+'proofs/measure.md').replace('@MEASUREFOLDERS@',json.dumps([r['folder'] for r in MEASURES]))
     body=body.replace('@MOTIONROWS@',new_studies(MOTIONS,MOTION)).replace('@MOTION@',d.PAGE_OF+MOTION).replace('@MOTIONPROOF@',d.PAGE_OF+'proofs/motion.md').replace('@MOTIONFOLDERS@',json.dumps([r['folder'] for r in MOTIONS]))
@@ -476,6 +489,7 @@ def portal(shell):
     return shell('records','What can a record reveal?', 'Search the Bounded Observer working papers, Lean proofs, calculations and interactive studies on directional wave tests, gravity, quantum clocks, Sycamore data and memory.',body)
 
 def copies():
+    yield from measure_copies(RELAY,RELAY_STUDIES)
     yield from measure_copies(signal.ROOT,signal.ENTRIES)
     yield from measure_copies(saved.ROOT,saved.ENTRIES)
     yield from measure_copies(obs.ROOT,obs.ENTRIES)

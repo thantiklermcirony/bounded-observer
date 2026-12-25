@@ -378,3 +378,25 @@ for(const id of Object.keys(suggestions))$(id).onclick=()=>{
   for(const k of keys) at(k).oninput=render;
   render();
 })();
+// Chen et al. Experiment 2. Aggregate ratings only. See ReturnEvidence/paired.txt.
+{
+  const scores=[
+    [[11.88,15,1,6,1,2],[8.04,12,4,3,1,5]],
+    [[2,9,0,5,0,11],[1.88,9,0,0,4,12]]
+  ];
+  let session=0;
+  function pairedCues(){
+    const other=$("nc-vs").selectedIndex;
+    const [difference,up,tie,down,flat,worse]=scores[session][other];
+    const count=up+tie+down;
+    text("nc-work",count+" of 25 rated workload lower, "+flat+" the same and "+worse+" higher. The average was "+difference.toFixed(2)+" points lower.");
+    text("nc-both","Among those "+count+", awareness was higher for "+up+", unchanged for "+tie+" and lower for "+down+".");
+    text("nc-other","Green shows higher awareness with lower workload, cream unchanged awareness and orange lower awareness. Grey covers everyone else.");
+    [...$("nc-bar").children].forEach((bar,i)=>bar.style.width=[up,tie,down,flat+worse][i]*4+"%");
+    text("nc-max",other?"These are comparisons between two cues on the same people. The conditions can differ in how many arrows appear.":"Even knowing the scores in advance, selectively withholding the cue could save at most "+(session?"2.96":"0.28")+" additional workload points on average on these rows.");
+    ["nc-fat","nc-rest"].forEach((id,i)=>$(id).setAttribute("aria-pressed",String(i===session)));
+  }
+  ["nc-fat","nc-rest"].forEach((id,i)=>$(id).onclick=()=>{session=i;pairedCues()});
+  $("nc-vs").onchange=pairedCues;
+  pairedCues();
+}

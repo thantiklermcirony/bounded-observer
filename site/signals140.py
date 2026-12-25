@@ -6,6 +6,7 @@ READ = 'docs/signal/'
 URL = d.PAGE_OF + ROOT
 READ_URL = d.PAGE_OF + READ
 LAST = 140
+CURRENT = 141
 SPAN = 'R128–R140'
 ARCHIVE = 'papers/Bounded-Observer-R128-R140.zip'
 DOWNLOAD = d.REPO + '/raw/refs/heads/main/' + ARCHIVE
@@ -66,7 +67,7 @@ def portal():
 <p><strong>25 December 2026 · {SPAN}</strong></p>
 <h2>When does a perfect answer disappear?</h2>
 <p><strong>R140.</strong> A source starts with one quantum of energy. It can send out a pair of waves along two paths. Each counter alone tells you nothing about the relative sign of those paths. Compare the counters and you can read the sign whenever the pair is present.</p>
-<div class="rail22"><a href="records/Inside-R140/index.html">Choose when to look</a><a href="{READ_URL}R140.md">Latest guide</a><a href="{READ_URL}Inside-R140/Pair/README.md">Follow the energy</a></div>
+<div class="rail22"><a href="records/Inside-R140/index.html">Choose when to look</a><a href="{READ_URL}R140.md">R140 guide</a><a href="{READ_URL}Inside-R140/Pair/README.md">Follow the energy</a></div>
 <p>At one instant near 7.273 in the model’s time units, the two counters give the right answer with certainty. A single look within 0.1 of that instant succeeds at least 99.8% of the time. Wait until time 20 without looking earlier and only about 57.6% of runs yield an answer. The same interaction that writes the record can undo it.</p>
 <div class="rail22"><a href="{READ_URL}Inside-R140/Memory/README.md">Check the perfect instant</a><a href="{READ_URL}Inside-R140/Cost/README.md">Test the source budget</a><a href="{READ_URL}Inside-R140/Evidence/README.md">Compare two optical experiments</a></div>
 </div><div class="bars22">

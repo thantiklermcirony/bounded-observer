@@ -109,8 +109,10 @@ LIBS = [
      "R117–R127. These statements concern physical readers, timing, information recovery and finite memory. The saved Lean reports cover named steps. Each study describes assumptions, written calculations and tests outside those steps."),
     ("signal", "What can a physical signal tell its reader?", SIGNAL, "",
      "R128–R140. The studies ask which observations distinguish models, when reaction rules constrain motion and how a finite source can supply a signal. The Lean statements check specific implications under their stated premises. The wave calculations, numerical examples and physical tests have separate evidence."),
+    ("relay141", "R141 · Reading at different times", "papers/relay-2026-12-25", "",
+     "Implications of a determinant recurrence and scalar bounds for the two readers. The dynamics, averaging, visibility counts and interpretation are written arguments."),
     ("idalab", "IDA · Value of an additional observation", "apps/ida-lab", "",
-     "Conditional bounds on a binary choice. Choice uses cue laws and losses. Reach uses group counts. Choice.Choice bounds the effect of changing offer probabilities and the possible advantage over the better constant action. Match.Timing compares a timing rule with a random schedule that matches the probability of an early offer within each group. Benefit to people remains an empirical question."),
+     "Conditional bounds on a binary choice. Choice uses cue laws and losses. Reach uses group counts. Choice.Choice bounds the effect of changing offer probabilities and the possible advantage over the better constant action. Match.Timing compares a timing rule with a random schedule that matches the probability of an early offer within each group. ReturnChoice checks the ceiling on selective prompting and inequalities used with published correlations. Benefit to people remains an empirical question."),
 ]
 LIBRARIES = [dict(id=i,title=t,root=d,workflow=f".github/workflows/{w}.yml" if w else "",scope=s)
              for i,t,d,w,s in LIBS]
@@ -297,7 +299,7 @@ def scan(path, lib):
     if ident in STANDALONE:
         need(imports==["Std"],f"{path} must import only Std.")
         need(not BANNED.search(text),f"{path} contains a disallowed proof command.")
-    if ident in {"return", "observation", "holding", "signal", "idalab"}:
+    if ident in {"return", "observation", "holding", "signal", "relay141", "idalab"}:
         need(not BANNED.search(text),f"{path} contains a disallowed proof command.")
         need(set(REPORTED_DEFS.get(path,())) <= definitions, "Missing reported definition: "+path)
         if path==ORIGIN:
@@ -399,7 +401,7 @@ def build():
         for path in paths:
             if path.startswith(lib["root"]+"/"):
                 f,rows,printed = scan(path,lib)
-                if ident in {"measure","return","observation","holding","signal","idalab"}:
+                if ident in {"measure","return","observation","holding","signal","relay141","idalab"}:
                     check_measure(path,rows,printed)
                     study = Path(path).parent/"README.md"
                     if ident=="return" and not (ROOT/study).is_file():
@@ -449,8 +451,8 @@ def build():
     # and qualify only genuine collisions, after source deduplication and audits.
     spellings = Counter(r["name"] for r in results)
     before_signal = Counter(r["name"] for r in results if r["library"]!="signal")
-    through_return = Counter(r["name"] for r in results if r["library"] not in {"holding","signal","idalab"})
-    previous = Counter(r["name"] for r in results if r["library"] not in {"return","holding","signal","idalab"})
+    through_return = Counter(r["name"] for r in results if r["library"] not in {"holding","signal","relay141","idalab"})
+    previous = Counter(r["name"] for r in results if r["library"] not in {"return","holding","signal","relay141","idalab"})
     for row in results:
         if ((row["library"]=="measure" and previous[row["name"]]>1) or
             (row["library"]=="return" and through_return[row["name"]]>1) or
@@ -550,6 +552,7 @@ def landing(d):
         f"**{len(d['files'])} source files · {len(rows)-private:,} public theorems and lemmas · {private} private helpers**","",
         "Find a precise statement, see which programme claims cite it, and identify its workflow or local checks. "
         "Every declaration link opens its first line. Read the premises in the source before using the result.","",
+        "[R141 · Reading at different times](relay141.md) · [IDA · Return cues](../apps/ida-lab/ReturnEvidence/README.md) · "
         f"[R128–R140 · From readings to signals](../docs/signal/README.md) · [{len(signal):,} new statements](signal.md) · "
         f"[R117–R127 · Measurement and memory](../{HOLDING}/README.md) · [{len(holding):,} new statements](holding.md) · "
         f"[R102–R{last} · Which laws can an observer distinguish?](../{OBSERVATION}/README.md) · [{len(observations):,} new statements](observation.md) · "
@@ -613,6 +616,8 @@ def landing(d):
             job = f"[Reports and reproduction](../{MEASURE}/CHECKS.md)"
         if ident == "return":
             job = return_checks()
+        if ident == "relay141":
+            job = "[Reproduction](../papers/relay-2026-12-25/Inside-R141/Checks.md)"
         if ident == "idalab":
             job = "[Assumptions and replay](../apps/ida-lab/README.md)"
         if ident == "holding":
@@ -768,7 +773,7 @@ def page(d,lib):
         if lib["id"]=="signal":
             code = module.split(".")[0].removeprefix("Inside-")
             links += f" · [{code} guide](../docs/signal/{code}.md)"
-        if lib["id"] in {"measure","return","observation","holding","signal","idalab"}:
+        if lib["id"] in {"measure","return","observation","holding","signal","relay141","idalab"}:
             chapter = Path(path).parent/"README.md"
             if not (ROOT/chapter).is_file():
                 chapter = Path(src)/module.split(".")[0]/"README.md"

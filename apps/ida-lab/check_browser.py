@@ -7,6 +7,23 @@ import json, sys
 from pathlib import Path
 site=Path(__file__).resolve().parents[2]/"site"
 edge=sys.argv[1] if len(sys.argv)>1 else None
+def check_next_action(page):
+    # Same 25 people, two sessions and two within-session comparisons.
+    for mode,index,n,diff,up,down in [('fat',0,22,'11.88',15,6),('fat',1,19,'8.04',12,3),
+                                     ('rest',0,14,'2.00',9,5),('rest',1,9,'1.88',9,0)]:
+        page.click('#nc-'+mode)
+        page.select_option('#nc-vs',index=index)
+        work=page.locator('#nc-work').inner_text()
+        both=page.locator('#nc-both').inner_text()
+        assert work.startswith(f'{n} of 25') and diff in work
+        assert f'higher for {up},' in both and both.endswith(f'lower for {down}.')
+        widths=page.locator('#nc-bar i').evaluate_all('a=>a.map(x=>parseInt(x.style.width))')
+        assert widths==[4*up,4*(n-up-down),4*down,4*(25-n)]
+        if index==0:
+            assert ('0.28' if mode=='fat' else '2.96') in page.locator('#nc-max').inner_text()
+    page.select_option('#nc-vs',index=0)
+    page.click('#nc-fat')
+
 def check_both(page):
     def out(k):return page.locator('#tw-'+k).text_content()
     for k,val in [('b','-20'),('c','-5 to +10'),('a','+20')]:
@@ -73,6 +90,7 @@ with TemporaryDirectory() as tmp, sync_playwright() as pl:
         assert not errs,errs
         assert p.evaluate('document.documentElement.scrollWidth')<=width
     check()
+    check_next_action(p)
     check_both(p)
     check_match(p)
     check_choice(p)
