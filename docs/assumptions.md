@@ -1,5 +1,15 @@
 # What follows from the law?
 
+**[R188–R191 · Which clocks obey the same law?](../papers/relay-2026-12-25/R188-R191.md)**
+
+| Inference | Required input |
+|---|---|
+| [Probe test](../papers/relay-2026-12-25/Inside-R188/Blind.md) | Independent probes, trusted control operations and a specified causal model. |
+| [Energy threshold](../papers/relay-2026-12-25/Inside-R190/Work.md) | The R189 cap excludes the target as well. It cannot select gravity in that example. |
+| [Two-port recovery](../papers/relay-2026-12-25/Inside-R190/Two.md) | Known load scale and finite spectral bound, fixed detectors, distinct compression data. Ordered predictions require common physical input registration. |
+| [Restart threshold](../papers/relay-2026-12-25/Inside-R191/Main.md) | Exchange positivity for the original and normalized starting weights on the same journeys. Continuous motion also needs an additive stationary coherent clock, continuity and admissible restarts near zero. |
+| [Joint comparison](../papers/relay-2026-12-25/Inside-R191/Compare.md) | Fixed unitary powers, known relative phase, common record, uniform tick and input sampling. No generator bound between ticks follows. |
+
 **[R182–R187 · When the clock belongs to the experiment](../papers/relay-2026-12-25/R182-R187.md)**
 
 | Inference | Required input |

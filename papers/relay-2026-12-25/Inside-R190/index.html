@@ -1,0 +1,142 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two views, one reconstructed clock · R190</title><style>
+:root{--ink:#122b33;--muted:#465e63;--page:#f7f5ef;--line:#c6ceca;--a:#03665c;--b:#a23b21;--blue:#23465b}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:16px/1.48 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums}main,header,footer{width:min(1130px,92%);margin:auto}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:14px}header{padding:22px 0 14px;border-bottom:2px solid var(--ink)}.tag,header,small{font:600 12px/1.4 Consolas,monospace;letter-spacing:1.3px;text-transform:uppercase}.tag{color:var(--a)}h1,h2,p{margin:0}h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.07}h1{font-size:clamp(35px,4.8vw,61px);letter-spacing:-1.6px;margin:30px 0 12px}h2{font-size:27px;letter-spacing:-.45px;margin:9px 0 12px}p{color:var(--muted)}.intro{max-width:80ch;font-size:17px}.body{margin:27px 0 0;display:grid;grid-template-columns:1.17fr 1fr;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}section{padding:22px 0}.first{padding-right:34px;border-right:1px solid var(--line)}.second{padding-left:34px}strong{font-weight:650}svg{width:100%;display:block;overflow:visible;margin:12px 0 0}svg text{font:14px Consolas,monospace;fill:var(--muted)}.tick{font-size:12px;letter-spacing:.25px}.measure{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;gap:10px}.measure output{font:500 26px Georgia,serif;color:var(--a)}input{width:100%;margin:9px 0 4px;accent-color:var(--a);cursor:pointer}button{color:var(--blue);background:transparent;border:1px solid #779096;padding:7px 11px;font:600 13px "Segoe UI",sans-serif;cursor:pointer;border-radius:4px}button:hover{color:white;background:var(--a)}.buttons{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.box{border-top:1px solid var(--line);padding-top:10px}.big{font:400 32px Georgia,serif}.value{font:600 18px Consolas,monospace}.bar{height:11px;background:#e2e6e2;margin:6px 0 18px}.bar span{height:100%;display:block}.a{color:var(--a)}.b{color:var(--b)}.result{margin-top:12px;background:#173842;padding:17px 20px;color:#fff}.result h2{font-size:23px;margin:0 0 7px}.result p{font-size:15px;color:#eff4f3}.desc{font-size:14px;color:var(--muted)}.second .measure{margin:15px 0 0}.second p.desc{margin-top:10px}details{padding:15px 0;border-bottom:1px solid var(--line)}summary{cursor:pointer;color:var(--blue);font-weight:650}details p{margin:10px 0}a{color:var(--a);text-decoration-thickness:1px;text-underline-offset:3px}footer{padding:20px 0 28px;flex-wrap:wrap;font-size:14px}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #cc8924;outline-offset:3px}
+@media(max-width:790px){.body{display:block}.first{border:0;border-bottom:1px solid var(--line);padding-right:0}.second{padding-left:0}.intro{font-size:16px}header{font-size:11px}h1{margin-top:18px}.body{margin-top:19px}.value{font-size:16px}.buttons{gap:5px}button{padding:7px 8px}.tag{font-size:11px}.big{font-size:27px}}
+
+header{letter-spacing:.08em}h1{font-size:clamp(38px,4.2vw,57px)}.accent{color:var(--a)}.second .measure{margin:18px 0 1px}
+.bar{height:15px;position:relative}.bar span{min-width:0}
+.chartarea{background:#f0efe8;padding:10px 14px;margin:14px 0;border:1px solid #d0d6cd}
+svg{margin:0}.tag{font-size:12px}.num{font:16px Consolas,monospace}
+.caption{font-size:14px;color:var(--muted);margin:8px 0 4px}.choice{display:flex;gap:6px}
+.choice button{flex:1}button[aria-pressed=true]{background:var(--ink);color:white}
+.result{padding:17px 19px;background:#153841}.row.control{flex-wrap:wrap}
+.tip{margin:14px 0 4px}.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:16px}
+.tiles div{border-top:1px solid var(--line);padding-top:10px}#rows{font:14px/1.5 Consolas,monospace;overflow:auto;max-height:330px;padding:14px;background:#eaece7}
+#explain{font-size:15px}summary{padding:2px}details p{max-width:90ch}.warn{font-size:13px;color:#694935}
+</style></head><body><header><span>BOUNDED OBSERVER &nbsp; / &nbsp; R190</span><span>Synthetic data</span></header>
+<main><h1>Same energies. <span class="accent">What changes with order?</span></h1>
+<p class="intro">The two controls have identical energy levels. Measure each control separately, then use their returns to predict an experiment that uses both. Reverse the order and compare.</p>
+<div class="body"><section class="first">
+<div class="tag">01 &nbsp; / &nbsp; Set up the hidden system</div><h2>Two controls, fifteen mixtures</h2>
+<div class="measure"><label for="angle">Angle of the B basis</label><output for="angle" id="deg"></output></div>
+<input type="range" id="angle" min="0" max="40" value="22.62" step=".001">
+<div class="buttons"><button id="same">Same basis</button><button id="contrast">High contrast</button><button id="second">Wider angle</button></div>
+<div class="chartarea">
+<svg role="img" aria-labelledby="plotTitle" viewBox="0 0 500 239">
+<title id="plotTitle">Two possible output probabilities as the hidden basis rotates, with reconstructed values marked.</title>
+<g fill="none" stroke="#b7c1bc" stroke-dasharray="4 4"><path d="M59 23H470 M59 106H470 M59 189H470"/></g>
+<g text-anchor="end"><text x="48" y="28">100%</text><text x="48" y="111">50%</text><text x="48" y="194">0%</text></g>
+<path id="graph0" fill="none" stroke="#03665c" stroke-width="3.5"/><path id="graph1" fill="none" stroke="#a23b21" stroke-width="3.5"/>
+<path id="cursor" fill="none" stroke="#153841" stroke-width="1.5" stroke-dasharray="3 3"/>
+<circle id="pin0" r="6" fill="#03665c" stroke="white" stroke-width="2"/>
+<circle id="pin1" r="6" fill="#a23b21" stroke="white" stroke-width="2"/>
+<g text-anchor="middle"><text x="59" y="218">0°</text><text x="162" y="218">10°</text><text x="265" y="218">20°</text><text x="367" y="218">30°</text><text x="470" y="218">40°</text></g></svg>
+<div class="row desc"><strong class="a">A then B</strong><span>Control angle</span><strong class="b">B then A</strong></div></div>
+<p class="desc">Lines show the reference calculation. Dots are reconstructed from separate scans. The inverse receives no basis angle, physical input map or detector coefficients.</p>
+<div class="measure"><label for="fixture">Detector variation</label><output id="level" for="fixture"></output></div>
+<input id="fixture" type="range" min="0" max="100" step="1" value="75">
+<p class="desc">Change the instruments. They can differ between mixtures but stay fixed through each five-point scan.</p>
+</section><section class="second"><div class="tag">02 &nbsp; / &nbsp; Reconstruct from 150 values</div><h2>Probability of the same outcome</h2>
+<p class="desc">The input and final measurement below were left out of the fit. Both orders use equal durations.</p>
+<div class="measure a"><span>A then B</span><span class="value" id="prob0"></span></div><div class="bar"><span id="bar0" style="background:var(--a)"></span></div>
+<div class="measure b"><span>B then A</span><span class="value" id="prob1"></span></div><div class="bar"><span id="bar1" style="background:var(--b)"></span></div>
+<div class="result" role="status"><h2 id="gap"></h2><p id="explain"></p></div>
+<div class="tiles"><div><p class="desc">Recovered energies</p><span class="num" id="energy"></span></div><div><p class="desc">Input overlap squared</p><span class="num" id="overlap"></span></div></div>
+<p class="caption">The inputs are close together. Assuming a right angle between them would assign zero overlap.</p>
+<div class="box tip"><div class="row"><span class="desc">Largest prediction error</span><span class="num" id="err"></span></div></div>
+<p class="warn">An exact synthetic example, with ordinary browser rounding. The contrast is deliberately designed. Laboratory noise and drift are outside this demonstration.</p></section></div>
+<details><summary>Inspect all 150 synthetic readings</summary><p>The first two columns identify the control and the complex coefficient of the second input. Each row gives five observed scalar values at loads 0, 2, 3, 4 and 6.25. Each fixture is an invertible fractional-linear readout.</p><pre id="rows"></pre></details>
+<details><summary>How the reconstruction works</summary><p>Each five-point row determines the ratio of two quadratic polynomials. Two rows with different spectral weights isolate the common energy polynomial. Each row now supplies a mean energy. Their dependence on the known input mixtures determines the physical overlap matrix and each control’s energy matrix in the same coordinates.</p><p>The reconstruction uses those matrices to predict the unseen order experiment. For each step the two levels accumulate a relative phase of half a turn. The independent reference uses the original rotation and input map directly. Only the reference and the data generator know the hidden basis angle.</p></details>
+<details><summary>What this says about the original clock test</summary><p>The upper energy is 5 in these units. That rules out a proposed ceiling of 3.75 on this accessible system. A different ordinary clock with an allowance of 5 reproduces the same readings. The test can determine the relative energies. It cannot identify a unique physical origin for them or detect a completely disconnected state.</p></details>
+</main><footer><span>Daniel John Murray · Research in progress</span><span><a href="README.md">Guide</a> &nbsp; <a href="Geometry.md">Proof</a> &nbsp; <a href="Example.md">Worked examples</a> &nbsp; <a href="Checks.md">Checks</a></span></footer>
+<script>
+'use strict';
+const el=id=>document.getElementById(id),set=(id,x)=>el(id).textContent=x;
+const add=(x,y)=>[x[0]+y[0],x[1]+y[1]],times=(s,v)=>[s*v[0],s*v[1]];
+const mul=([a,b],[c,d])=>[a*c-b*d,a*d+b*c],conj=([a,b])=>[a,-b],norm=z=>mul(z,conj(z))[0];
+const dot=(u,v)=>add(mul(conj(u[0]),v[0]),mul(conj(u[1]),v[1]));
+const act=([a,b,c,d],[x,y])=>[add(times(a,x),mul([c,d],y)),add(mul([c,-d],x),times(b,y))];
+const settings=[0,2,3,4,6.25],grid=[];
+for(let t=0;t<=4;t++)for(let u=0;u<=4-t;u++)grid.push([t,u]);
+function generate(angle,amount,j){
+ const c=Math.cos(j*angle),s=Math.sin(j*angle);
+ return grid.map(([t,u],i)=>{
+  const x=[1+t-u,t+u],y=[1+2*t,2*u];
+  const p=norm(add(times(c,x),times(s,y)))/(norm(x)+norm(y));
+  return settings.map(k=>{
+   let f=p/(1.25-k)+(1-p)/(5-k);
+   let a=1+amount*(i+1)/15,b=amount*(3-i+j)/12,h=.2*amount*(i+1)/15;
+   return (a*f+b)/(1+h*f);
+  });
+ });
+}
+function solve(rows){
+ let n=rows.length,a=rows.map(r=>r.slice());
+ for(let i=0;i<n;i++){
+  let k=i;
+  for(let j=i+1;j<n;j++)if(Math.abs(a[j][i])>Math.abs(a[k][i]))k=j;
+  [a[i],a[k]]=[a[k],a[i]];
+  if(Math.abs(a[i][i])<1e-13)throw Error("Singular observation");
+  a[i]=a[i].map(x=>x/a[i][i]);
+  for(let j=0;j<n;j++)if(i!==j)a[j]=a[j].map((x,h)=>x-a[j][i]*a[i][h]);
+ }
+ return a.map(r=>r[n]);
+}
+function reconstruct(data){
+ let lines=data.map(row=>{
+  const [a,b,c,d,e]=solve(row.map((y,i)=>{let t=settings[i];return [1,t,t*t,-y,-t*y,y*t*t]}));
+  return [d,e,(a-c*d)/(b-c*e)];
+ });
+ let [d,e,h]=lines[0], [f,g,l]=lines.reduce((a,b)=>Math.abs(a[2]-h)>Math.abs(b[2]-h)?a:b);
+ let alpha=(f-d-(g-e)*l)/(h-l),T=-e-alpha,det=d+h*alpha;
+ let rows=lines.map(([, , r],i)=>{
+  let [t,u]=grid[i],p=t*t+u*u,m=T+r;
+  return [-m*p,-2*m*t,2*m*u,1,p,2*t,-2*u,m];
+ });
+ let fitted=solve(Array.from({length:7},(_,j)=>rows[0].map((_,k)=>rows.reduce((v,row)=>v+row[j]*row[k],0))));
+ let x=Math.sqrt(T*T-4*det);
+ return {E:[(T-x)/2,(T+x)/2],G:[1,...fitted.slice(0,3)],H:fitted.slice(3)};
+}
+function predict(a,b){
+ const z=[[2,0],[-1,0]],r=[[3,1],[-2,0]],G=a.G,[p,q,u,v]=G;
+ const inv=[q,p,-u,-v].map(x=>x/(p*q-u*u-v*v));
+ function step(m,w){
+  let y=act(inv,act(m.H,w));
+  let k=m.E[1]+m.E[0],d=m.E[1]-m.E[0];
+  return w.map((x,i)=>times(1/d,add(times(k,x),times(-2,y[i]))));
+ }
+ const gV=w=>dot(w,act(G,w))[0];
+ return norm(dot(r,act(G,step(b,step(a,z)))))/(gV(r)*gV(z));
+}
+const ref=(a,i)=>(1+(i===0?-1:1)*Math.sin(4*a))/2;
+const X=t=>59+t*411/40,Y=p=>189-166*p;
+for(let i=0;i<2;i++){
+ let path='';
+ for(let j=0;j<=160;j++)path+=(j?'L':'M')+X(j/4)+' '+Y(ref(j*Math.PI/720,i));
+ el('graph'+i).setAttribute('d',path);
+}
+let theta=Math.atan(5/12);
+function redraw(){
+ const deg=theta*180/Math.PI,amount=+el('fixture').value/100;
+ let A=generate(theta,amount,0),B=generate(theta,amount,1),a=reconstruct(A),b=reconstruct(B);
+ let probs=[predict(a,b),predict(b,a)],err=Math.max(...probs.map((p,j)=>Math.abs(p-ref(theta,j))));
+ set('deg',deg.toFixed(3)+'°');set('level',Math.round(amount*100)+'%');
+ set('energy',a.E.map(x=>x.toFixed(3)).join(' / '));
+ set('overlap',((a.G[2]**2+a.G[3]**2)/a.G[1]).toFixed(6));
+ set('err',err.toExponential(2));
+ el('cursor').setAttribute('d','M'+X(deg)+' 22V190');
+ probs.forEach((v,i)=>{
+   let p=Math.min(1,Math.max(0,v));set('prob'+i,(p*100).toFixed(5)+'%');
+   el('bar'+i).style.width=(100*p)+'%';el('pin'+i).setAttribute('cx',X(deg));el('pin'+i).setAttribute('cy',Y(p));
+ });
+ const gap=100*Math.abs(probs[0]-probs[1]);
+ set('gap',gap<.001?'The orders agree':gap.toFixed(3)+' percentage points apart');
+ set('explain',gap<.001?'In the same basis the controls commute. Reversing their order leaves this reading unchanged.':gap>99?'The order nearly decides the outcome. Each control alone has exactly the same two energy levels.':'The level lists agree. The orientations of the controls relative to the prepared state reveal which happened first.');
+ set('rows',[A,B].map((table,j)=>table.map((row,i)=>('AB'[j]+'  '+grid[i].join('+')+'i  '+row.map(x=>x.toFixed(7).padStart(12)).join(' '))).join('\n')).join('\n\n'));
+}
+function preset(value){theta=value;el('angle').value=value*180/Math.PI;redraw()}
+el('angle').oninput=()=>{theta=+el('angle').value*Math.PI/180;redraw()};
+el('fixture').oninput=redraw;el('same').onclick=()=>preset(0);
+el('contrast').onclick=()=>preset(Math.atan(5/12));el('second').onclick=()=>preset(Math.atan(3/4));preset(theta);
+</script></body></html>

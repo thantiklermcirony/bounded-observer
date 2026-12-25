@@ -73,8 +73,9 @@ def quick_links():
     # use the same catalogue and anchors as the extension pages.
     groups=[
         ("Start here", '<circle cx="16" cy="16" r="13"/><path d="M5 19Q14 5 26 12Q25 24 5 19Z"/><circle class="dot" cx="23" cy="11" r="3"/>', [
-            ('records.html','25 December · All new papers, proofs and models'),
-            ('records.html#relay','R141–R187 · From clocks to local measurements'),
+            ('records.html','26 December · All new papers, proofs and models'),
+            (G+'papers/relay-2026-12-25/R188-R191.md','R188–R191 · What can a clock establish?'),
+            ('records.html#relay','R141–R191 · From clocks to local measurements'),
             ('records.html#signal',signal.SPAN+' · The cost of a signal'),
             ('records.html#holding',saved.SPAN+' · Keeping the first answer'),
             ('records.html#observation',obs.SPAN+' · Which laws can a detector see?'),
@@ -88,6 +89,12 @@ def quick_links():
             ('pictures/index.html','Moving pictures'),
             ('philosophy/book.html','Six essays')]),
         ("Observatory", '<path d="M5 25h22M7 25V15h18v10M7 15a9 9 0 0 1 18 0M16 15l11-11"/><circle class="dot" cx="16" cy="15" r="3"/>', [
+            ('records/Inside-R191/index.html','R191 · Compare two clocks'),
+            ('records/Inside-R190/index.html','R190 · Reverse the order'),
+            ('records/Inside-R187/index.html','R187 · Try two clock rules'),
+            ('#clock-test','R187 · The prediction'),
+            ('#third-clock','R181 · Hidden interactions'),
+            ('#one-clock','R175 · Gravity'),
             ('echo.html','Two observers'),
             ('inside.html','Inside the valley'),
             ('radiation.html','Radiation model'),
@@ -99,6 +106,8 @@ def quick_links():
             ('labs.html#tools','All labs and tools')]),
         ("Evidence", '<path d="M6 6h16M6 12h11M6 18h7M6 24h5M16 21l4 4 8-11"/><circle class="dot" cx="26" cy="6" r="3"/>', [
             ('proofs.html','Search Lean proofs'),
+            (G+'papers/relay-2026-12-25/Inside-R191/Checks.md','R191 · What Lean checks'),
+            (G+'papers/relay-2026-12-25/R190.md','R189 · Corrected interpretation'),
             ('claims.html','Search claims'),
             ('claims.html?kind=F','Failed tests'),
             (G+'docs/assumptions.md','Assumptions'),
@@ -126,13 +135,35 @@ def home():
 <h1>What can you know <em>from inside?</em></h1>
 <p class="intro">Before choosing a geometry, ask what an observer inside the world can actually compare. One exchange rule gives a finite matrix description. How much further can we get when the clock and the memory have to obey the same law?</p>
 <div class="actions"><a class="button" href="records.html">Explore the research <span aria-hidden="true">→</span></a><a class="jump" href="#quick-links">Quick links <span aria-hidden="true">↓</span></a></div>
-<p class="author"><a href="records/Inside-R187/index.html">Try the two clock rules</a> · <a href="#clock-test">R187 · The prediction</a> · <a href="#third-clock">R181 · Hidden interactions</a> · <a href="#one-clock">R175 · Gravity</a> · <a href="#first-result">First proof</a> · <a href="intro.pdf">Introduction (PDF)</a></p></div>
+<p class="author"><a href="records/Inside-R191/index.html">Try the hidden rotation</a> · <a href="#restart">R191 · Restarting a clock</a> · <a href="#order-test">R190 · Order matters</a> · <a href="#first-result">First proof</a> · <a href="intro.pdf">Introduction (PDF)</a></p></div>
 <img class="heropic" width="620" height="610" src="media/return.svg" alt="An observer sends a signal from a ridge and receives a return from across the sky."></div>
 <div class="strip"><em>Go out. Come back. Compare.</em><span class="footnote">Working research · Independent review open</span></div></div>
 <div class="wrap">'''
+    body+=block('What changes when a clock restarts?', """<p><strong>R191 · Can a short wait make one part of a record count for more?</strong> The exchange law assigns whole counts. If the same law holds when the observer starts again, a change in relative weights must clear a minimum. A continuous clock can take steps smaller than that.</p>
+    <p>Take one coherent clock with continuous advances that compose by adding elapsed times. If restarts obey the law at arbitrarily short positive times, removing a common gain leaves unitary motion. This preserves the overlaps between states. Every finite Hermitian generator still fits. The law leaves open which interactions occur in nature.</p>
+    <p>Lean checks the finite threshold. The continuous argument is on paper. In a separate simulation, two clocks have identical frequencies. Rotate one by 45 degrees and a detector that was silent clicks in 25% of the comparisons on average over eight ticks.</p>"""+links([
+        ('records/Inside-R191/index.html','Try the hidden rotation'),
+        (G+'papers/relay-2026-12-25/Inside-R191/Main.md','The finite threshold'),
+        (G+'papers/relay-2026-12-25/Inside-R191/Clock.md','From counting to motion'),
+        (G+'papers/relay-2026-12-25/Inside-R191/Checks.md','What Lean checks'),
+        (G+'papers/relay-2026-12-25/R188-R191.md','R188–R191 in order')]),'restart')
+    body+=block('Can separate readings predict what happens together?', """<p><strong>R190 · Reverse the order of two controls.</strong> In one designed example, 150 simulated readings taken separately predict a probability of 1 in 57,122 for an outcome in one order and 57,121 in 57,122 for that same outcome in the other.</p>
+    <p>R191 asks what made that prediction possible. Change the alignment between the two controls and all 150 readings still agree while the predictions swap places. Allow extra energy levels and both probabilities can come within 0.001 of a coin toss. A shared preparation and a bound on the accessible levels matter.</p>"""+links([
+        ('records/Inside-R190/index.html','Reverse the order'),
+        (G+'papers/relay-2026-12-25/Inside-R190/Geometry.md','Recover the input geometry'),
+        (G+'papers/relay-2026-12-25/Inside-R191/Calibration.md','Two ways the prediction can fail'),
+        (G+'papers/relay-2026-12-25/Inside-R191/Compare.md','Compare both paths directly')]),'order-test')
+    body+=block('How can an ordinary clock imitate a gravity test?', """<p><strong>R188 · A wave can reproduce both preferred R187 decisions.</strong> Two fresh probes can separate the proposed timing laws in a model where the probes contribute energy and have no direct interaction. An extra coupling can imitate that signal too.</p>
+    <p><strong>R189, corrected in R190.</strong> In the ring example a limit of 3.75 energy units rules out an exact copy. It also rules out the target. At 5 units an ordinary positive clock copies the selected channels exactly. The bound holds, but the comparison cannot identify gravity.</p>"""+links([
+        ('records/Inside-R188/index.html','Try two fresh probes'),
+        ('records/Inside-R189/index.html','Change the energy allowance'),
+        (G+'papers/relay-2026-12-25/R190.md','Read the correction'),
+        (G+'papers/relay-2026-12-25/Inside-R190/Work.md','Test the energy transfer'),
+        (G+'papers/relay-2026-12-25/Inside-R191/Field.md','A local three-reading test')]),'clock-copy')
     body+=block('Can a clock test the law that makes it tick?', """<p><strong>The first reading is almost identical. The second changes sign.</strong> Try a model of an expanding world with three quantum registers. Two act as switches. Change the preparation of the third and watch what happens to the comparison.</p>
-    <p>One shared rate based on the mean energy predicts a second score of −0.99944. Applying the square root to each energy component gives +0.99946. These are model predictions. Other interactions could imitate them. Select the timing error in the experiment to see how the signal can disappear.</p>"""+links([
+    <p>One shared rate based on the mean energy predicts a second score of −0.99944. Applying the square root to each energy component gives +0.99946. These are model predictions. The R188 wave construction imitates both decisions. Select the timing error in the experiment to see how the signal can disappear.</p>"""+links([
         ('records/Inside-R187/index.html','Compare the two laws'),
+        (G+'papers/relay-2026-12-25/Inside-R188/Carrier.md','The R188 imitation'),
         (G+'papers/relay-2026-12-25/Inside-R187/Three.md','Read the calculation'),
         (G+'papers/relay-2026-12-25/Inside-R187/Field.md','How a wave can fool us'),
         (G+'papers/relay-2026-12-25/R182-R187.md','R182–R187 in order'),
@@ -206,7 +237,7 @@ def home():
         (G+'papers/relay-2026-12-25/Inside-R155/README.md','Read the theorem'),
         (G+'papers/relay-2026-12-25/Inside-R155/Finite.md','Why 19 suffice'),
         ('records/Inside-R154/index.html','Try two beams'),
-        (G+'papers/relay-2026-12-25/README.md','R141–R187 in order')]),'geometry-test')
+        (G+'papers/relay-2026-12-25/README.md','R141–R191 in order')]),'geometry-test')
     body+=block('Could asking change who returns?', """<p>If you interrupt a pause to ask how it feels, the question itself might bring the task back to mind. Equal return rates can hide different people coming back. Explore what the numbers allow, what a sensor could add and what the published experiments actually tested. IDA remains a research proposal.</p>"""+links([
         ('ida-asking.html','Test the interruption'),
         ('ida-wear.html','Weigh a sensor'),
@@ -238,7 +269,7 @@ def home():
         (G+'papers/relay-2026-12-25/R142.md','R142 guide and files'),
         (G+'papers/relay-2026-12-25/Inside-R142/Probe/Rays.md','Two readings or three?'),
         (G+'papers/relay-2026-12-25/Inside-R142/Trace/README.md','The return test'),
-        (G+'proofs/relay141.md','R141–R187 · Lean coverage')]),'arrival-order')
+        (G+'proofs/relay141.md','R141–R191 · Lean coverage')]),'arrival-order')
     body+=block('Both marks are there. Is the answer?', """<p><strong>R141 · Readers who arrive at different times.</strong> Three finite quantum devices look identical if you always read the marks together. Let the second reader wait an unknown time. Two designs both yield readable pairs about 97% of the time. Among those pairs, one preserves the answer and the other falls to chance.</p>
     <p>The calculation uses flat links, 512 steps and independent time windows in the long-time limit. Move the delay in the separate timed example to see what changes when someone reads the first mark.</p>
     <p><strong>In the IDA lab</strong>, a separate study asks whether a cue telling people what to do next reduces workload. Six of the 22 who reported less work in a fatigue session also reported lower awareness. The experiment did not test relief during a break.</p>"""+links([
@@ -333,7 +364,7 @@ def home():
     body+=block('Which measurement makes the difference?', '<p>In archived qubit readings, saving both inputs helped a forecast. Saving the selected bit lost that advantage. In a separate wave model, seven complete spectra decide whether two speed limits coincide.</p><br>'+links([('papers.html#measurements','21 working papers and notes'),(G+'papers/records-2026-12-20/FINDINGS.md','Findings and corrections'),(G+'papers/records-2026-12-20/CHECKS.md','Reproduce the checks')]),'measurements')
     body+=block('What would change our minds?',f'''<p>The key open question is whether one account of a physical system can predict both how a body moves and how its boundary records change. The mathematics gives conditional results. A distinct physical prediction still needs to face an independent measurement.</p>
     <div class="shelf">'''+''.join(f'<a href="claims.html?kind={k}"><em>{marks[k]}</em>{v}</a>' for k,v in zip(kinds,["Proved under premises","Derivations under review","Hypotheses","Failed extensions"]))+f'''</div><p class="quiet">The register covers {len(claims)} selected claims. The proof directory counts formal statements separately.</p>'''+links([('proofs.html','Find a Lean statement'),('claims.html?kind=F','Read the failures'),('papers.html','Read the papers')]),'failed')
-    return shell('index','What can you know from inside?', 'Explore Daniel John Murray’s Bounded Observer through R187. Compare two clock laws in an expanding world, test a competing wave model and check the proofs.',body+'</div>')
+    return shell('index','What can you know from inside?', 'Explore Daniel John Murray’s Bounded Observer through R191. See when a clock restart forces unitary motion, try two simulations and check the proofs.',body+'</div>')
 
 def observer():
     law=G+O+'formal/InsideKernel/Law.lean'
@@ -401,7 +432,13 @@ def perspective():
 
 def labs():
     body=op('Models and experiments','The Observatory','Every extension starts with a question. What record is available, which comparison would change the answer, and what happened when the idea was tested?')
-    body+=links([('records.html','26 December · Interactive collection'),('records/Inside-R187/index.html','R187 · Compare the laws'),('records/Inside-R181/index.html','R181 · The third clock'),('records/Inside-R180/index.html','R180 · Hidden directions'),('records/Inside-R175/index.html','R175 · Hide a current'),('records/Inside-R174/index.html','R174 · Balance the box'),('records/Inside-R172/index.html','R172 · Race the record'),('records/Inside-R163/index.html','R163 · Four clock ticks'),(G+'papers/relay-2026-12-25/Inside-R164/README.md','R164 · Reverse three pulses'),('records/Inside-R161/index.html','R161 · Find the hidden state'),('records/Inside-R160/index.html','R160 · Test the return'),('ida-silence.html','IDA · What silence tells us'),('records/Inside-R159/index.html','Try R159'),('records/Inside-R158/index.html','Try R158'),('ida-invitation.html','IDA · An extra signal'),('records/Inside-R157/index.html','Try R157'),('records/Inside-R156/index.html','Try R156'),('ida-pause.html','IDA · Four ways to pause'),('records/Inside-R155/index.html','Try R155'),('ida-asking.html','IDA interruptions'),('records/Inside-R147/index.html','Try R147'),('records/Inside-R144/index.html','Try R144'),('records/Inside-R143/index.html','Try R143'),('records/Inside-R142/index.html','Try R142'),('records/Inside-R141/index.html','Try R141'),('records/Inside-R140/index.html','Try R140'),('records/Inside-R127/index.html','Try R127'),('records/Inside-R112/index.html','Try R112'),('records/Inside-R111/index.html','Turn the wave'),('records/R101/Explore/index.html','Explore R101'),('records/00-RELAY.html','Copy a record'),('records/00-ODDS.html','Remember a lap'),('records/00-ATLAS.html','Test two-way influence')])
+    body+=links([('records.html','26 December · Interactive collection'),
+                 ('records/Inside-R191/index.html','R191 · Try the hidden rotation'),
+                 ('records/Inside-R190/index.html','R190 · Reverse the order'),
+                 ('records/Inside-R189/index.html','R189 · Change the allowance'),
+                 (G+'papers/relay-2026-12-25/R190.md','R189 · Corrected interpretation'),
+                 ('records/Inside-R188/index.html','R188 · Two fresh probes'),
+                 ('records/Inside-R187/index.html','R187 · Compare the laws'),('records/Inside-R181/index.html','R181 · The third clock'),('records/Inside-R180/index.html','R180 · Hidden directions'),('records/Inside-R175/index.html','R175 · Hide a current'),('records/Inside-R174/index.html','R174 · Balance the box'),('records/Inside-R172/index.html','R172 · Race the record'),('records/Inside-R163/index.html','R163 · Four clock ticks'),(G+'papers/relay-2026-12-25/Inside-R164/README.md','R164 · Reverse three pulses'),('records/Inside-R161/index.html','R161 · Find the hidden state'),('records/Inside-R160/index.html','R160 · Test the return'),('ida-silence.html','IDA · What silence tells us'),('records/Inside-R159/index.html','Try R159'),('records/Inside-R158/index.html','Try R158'),('ida-invitation.html','IDA · An extra signal'),('records/Inside-R157/index.html','Try R157'),('records/Inside-R156/index.html','Try R156'),('ida-pause.html','IDA · Four ways to pause'),('records/Inside-R155/index.html','Try R155'),('ida-asking.html','IDA interruptions'),('records/Inside-R147/index.html','Try R147'),('records/Inside-R144/index.html','Try R144'),('records/Inside-R143/index.html','Try R143'),('records/Inside-R142/index.html','Try R142'),('records/Inside-R141/index.html','Try R141'),('records/Inside-R140/index.html','Try R140'),('records/Inside-R127/index.html','Try R127'),('records/Inside-R112/index.html','Try R112'),('records/Inside-R111/index.html','Turn the wave'),('records/R101/Explore/index.html','Explore R101'),('records/00-RELAY.html','Copy a record'),('records/00-ODDS.html','Remember a lap'),('records/00-ATLAS.html','Test two-way influence')])
     body+=links([(G+'experiments/2026-12-19-measurements/README.md','Measurement studies'),('#boundary','The two observers'),('ida-lab.html','IDA · Recoverability Lab'),('ida.html','IDA · Try the headband'),('#tools','Interactive labs and software'),('#extensions','Eight extensions'),('claims.html?kind=F','Failed claims')])
     body+='<br>'+block('Can you count a boundary?', '''<p>Two observers, 14 places and the same passive echoes. The extra comparison prepares matching records across a neighbourhood and exchanges them. It requires synchronised control, clean memory and repeated measurements. A classical procedure can match the averages.</p>
 <p><strong>Proposed demonstration.</strong> The algebra of the exchange has a Lean proof. The observer’s access to those operations is assumed. The demonstration leaves physical gravity open.</p><div class="actions"><a class="button" href="echo.html">Try the two observers →</a>'''+a(G+cat['echo']['href'],'Derivation and checks')+a('proofs.html?q=LinkEcho','Formal result')+'</div>','boundary')
@@ -417,8 +454,17 @@ def browse(mode):
         title='Lean proof index'
         desc='Search the formal statements by name, source file, library or claim. Follow each result to its exact line in the repository.'
         body=op('Verification','Find a proof',desc)
+        body+=links([(G+'proofs/relay141.md','R141–R191 · Proof guide'),
+                     ('proofs.html?q=LoadLaw.originThreshold','R191 · Finite restart threshold'),
+                     ('proofs.html?q=TwoViews.twoObservers','R190 · Two views of one spectrum'),
+                     (G+'papers/relay-2026-12-25/Inside-R189/Checks.md','R189 · Energy bound'),
+                     (G+'papers/relay-2026-12-25/Inside-R188/Checks.md','R188 · Probe checks')])
+        body+='<p>R191 uses the exchange law to prove a finite gap in the change of relative weights. The extension to continuous clocks is a separate written proof.</p>'+links([
+            (G+'papers/relay-2026-12-25/Inside-R191/Checks.md','R191 formal scope and replay'),
+            (G+'papers/relay-2026-12-25/Inside-R191/Clock.md','Continuous argument'),
+            (G+'papers/relay-2026-12-25/Inside-R190/Checks.md','R190 formal scope and replay')])
         body+=links([(G+'proofs/signal.md',signal.SPAN+' · Proof guide'),(G+'proofs/holding.md',saved.SPAN+' · Proof guide'),(G+'proofs/observation.md',obs.SPAN+' · Proof guide'),(G+'proofs/return.md','R78–R101 · Proof guide'),(G+'proofs/measure.md','R41–R77 · 1,947 new entries'),(G+'proofs/motion.md','R37–R40 · 89 new statements'),(G+'proofs/renewal.md','R23–R36 · 562 new statements'),(G+'proofs/internalclock.md','R22 · 41 new statements'),(G+'proofs/phase.md','R21 · 7 statements'),(G+'proofs/contact.md','R20 · 51 statements'),(G+'proofs/timers.md','R19 · 10 statements'),(G+'proofs/store.md','R18 · 32 statements'),(G+'proofs/pace.md','R17 · 34 statements'),(G+'proofs/labprotocol.md','R16 · 9 statements'),(G+'proofs/window.md','R15 · 72 statements'),('records.html#find','Search the collection'),(G+'papers/records-2026-12-22/PROOFS.md','306 Lean source files'),(G+'papers/records-2026-12-22/collection/Inside-Relay/RelayLaw.lean#L100','Writer theorem'),(G+'papers/witness-2026-12-22/WitnessLaw.lean#L56','Interaction test theorem')])
-        body+='<p>The directory below includes the new studies and the earlier libraries. Reused sources are indexed once. The 22–25 December papers have separate local checks.</p>'
+        body+='<p>The directory below includes the new studies and the earlier libraries. Reused sources are indexed once. The 22–26 December papers have separate local checks.</p>'
         body+=f'<p>The directory covers {len(proof["files"])} Lean files. Search returns {len(public):,} public declarations, including helper results. A formal proof checks a statement under its assumptions. The physical interpretation needs its own evidence.</p><br>'
         body+=links([(G+'proofs/README.md','Complete guide'),(G+'papers/inside-2026-12-20/PROOFS.md','951 statements in a separate guide'),(G+'papers/records-2026-12-20/PROOFS.md','19–20 December models'),(G+'proofs/receipts.md','Verification receipts'),(G+'proofs/index.json','JSON index'),('proofs.html?q=LinkEcho','Echo example'),('proofs.html?kind=ida','IDA models'),('proofs.html?kind=idalab','Recoverability Lab')])
         source='proofs/README.md'
@@ -428,6 +474,9 @@ def browse(mode):
         title='Evidence and tests'
         desc='See what is proved, under review, open to a test or already ruled out. Each assessment belongs to the model and operations named in its source.'
         body=op('Evidence','What stands up?',desc)
+        body+=links([(G+'papers/relay-2026-12-25/R188-R191.md','R188–R191 · Results and limits'),
+                     (G+'papers/relay-2026-12-25/R190.md','R189 · Why the energy limit also excludes the target'),
+                     (G+'papers/relay-2026-12-25/Inside-R191/Calibration.md','R191 · Counterexamples to weaker assumptions')])
         body+=f'<p>The register covers {len(claims)} selected claims. Its scope is smaller than the proof libraries. Some proofs are on paper, some are checked only in part and some have complete formal statements. A failed extension keeps its original verdict.</p><br>'
         body+=links([(G+'docs/claims.md','Full ledger'),(G+'registry/claims.json','JSON records'),('claims.html?kind=F','Failures'),('claims.html?q=2026-12-18-records','18 December tests'),(G+'papers/inside-2026-12-20/CORRECTION.md','Area rule and phases'),(G+'papers/records-2026-12-20/FINDINGS.md','19–20 December findings'),('labs.html','Experiments')])
         items=claims
@@ -451,7 +500,16 @@ def browse(mode):
     return shell(mode,title,desc,body,True)
 
 def return_reading():
-    return row('26 December · When the clock belongs to the experiment', 'Give the device control of its own timing. Change how its energy enters a model of expansion and test the record that survives.', [
+    return row('26 December · When a clock restarts', 'R190 reconstructs a clock from two views. R191 asks when restarting it forces unitary motion, then tests which predictions depend on a shared preparation.', [
+        (G+'papers/relay-2026-12-25/R188-R191.md','R188–R191 in order'),
+        ('records/Inside-R190/index.html','R190 · Reverse the order'),
+        ('records/Inside-R191/index.html','R191 · Compare clocks'),
+        (G+'papers/relay-2026-12-25/Inside-R191/Main.md','Finite theorem'),
+        (G+'papers/relay-2026-12-25/Inside-R191/Checks.md','Formal scope')])+row('26 December · What a copy can teach us', 'A wave passes both R187 decisions. R188 tries fresh probes. R189 bounds copies under an energy cap. R190 shows that enforcing the cap excludes the target too.', [
+        ('records/Inside-R188/index.html','R188 · Two probes'),
+        ('records/Inside-R189/index.html','R189 · Copy a clock'),
+        (G+'papers/relay-2026-12-25/R190.md','Read the correction'),
+        (G+'papers/relay-2026-12-25/Inside-R190/Work.md','Battery test')])+row('26 December · When the clock belongs to the experiment', 'Give the device control of its own timing. Change how its energy enters a model of expansion and test the record that survives.', [
         (G+'papers/relay-2026-12-25/R182-R187.md','R182–R187 in order'),
         ('records/Inside-R187/index.html','Try R187'),
         ('records/Inside-R184/index.html','Try a self-timed device'),
@@ -502,7 +560,7 @@ def reading():
     body+=return_reading()
     body+=patch_reading()
     body+=detector_reading()
-    body+=row('25 December · The nineteenth reading', 'Can finite spectra test a common law of motion?', [('records/Inside-R155/index.html','Try R155'), (G+'papers/relay-2026-12-25/README.md','R141–R187'), (G+'proofs/relay141.md','Proofs'), ('ida-asking.html','IDA · Asking')])
+    body+=row('25 December · The nineteenth reading', 'Can finite spectra test a common law of motion?', [('records/Inside-R155/index.html','Try R155'), (G+'papers/relay-2026-12-25/README.md','R141–R191'), (G+'proofs/relay141.md','Proofs'), ('ida-asking.html','IDA · Asking')])
     body+=row('25 December · Two speeds and a fading wave', 'When does a successful transmission establish a common speed?', [(G+'papers/relay-2026-12-25/R145.md','R145 · Clock'),(G+'papers/relay-2026-12-25/R146.md','R146 · Stability'),(G+'papers/relay-2026-12-25/R147.md','R147 · Decay'),('records/Inside-R147/index.html','Try the experiment'),(G+'apps/ida-lab/Coordination/README.md','IDA · Memory'),(G+'apps/ida-lab/TimingReplay/README.md','IDA · Timing')])
     body+=row('25 December · A spin echo and an IDA puzzle', 'Two independent studies ask what must travel and what must be retained.', [('records/Inside-R144/index.html','Try R144'),(G+'papers/relay-2026-12-25/R144.md','Guide and archive'),('ida-code.html','IDA puzzle'),(G+'apps/ida-lab/ReturnCode/README.md','Protocol')])
     body+=row('25 December · Earliest return', 'R143 bounds the time needed for local evidence and constructs a receiver that approaches the limit.', [('records/Inside-R143/index.html','Try R143'),(G+'papers/relay-2026-12-25/R143.md','Guide and archive'),(G+'proofs/relay141.md','Lean'),(G+'papers/relay-2026-12-25/Inside-R143/Checks.md','Checks')])
@@ -538,7 +596,7 @@ def history():
     body+=return_reading()
     body+=patch_reading()
     body+=detector_reading()
-    body+=row('25 December · The nineteenth reading', 'Can finite spectra test a common law of motion?', [('records/Inside-R155/index.html','Try R155'), (G+'papers/relay-2026-12-25/README.md','R141–R187'), (G+'proofs/relay141.md','Proofs'), ('ida-asking.html','IDA · Asking')])
+    body+=row('25 December · The nineteenth reading', 'Can finite spectra test a common law of motion?', [('records/Inside-R155/index.html','Try R155'), (G+'papers/relay-2026-12-25/README.md','R141–R191'), (G+'proofs/relay141.md','Proofs'), ('ida-asking.html','IDA · Asking')])
     body+=row('25 December · Two speeds and a fading wave', 'When does a successful transmission establish a common speed?', [(G+'papers/relay-2026-12-25/R145.md','R145 · Clock'),(G+'papers/relay-2026-12-25/R146.md','R146 · Stability'),(G+'papers/relay-2026-12-25/R147.md','R147 · Decay'),('records/Inside-R147/index.html','Try the experiment'),(G+'apps/ida-lab/Coordination/README.md','IDA · Memory'),(G+'apps/ida-lab/TimingReplay/README.md','IDA · Timing')])
     body+=row('25 December · A spin echo and an IDA puzzle', 'Two independent studies ask what must travel and what must be retained.', [('records/Inside-R144/index.html','Try R144'),(G+'papers/relay-2026-12-25/R144.md','Guide and archive'),('ida-code.html','IDA puzzle'),(G+'apps/ida-lab/ReturnCode/README.md','Protocol')])
     body+=row('25 December · Earliest return', 'R143 bounds the time needed for local evidence and constructs a receiver that approaches the limit.', [('records/Inside-R143/index.html','Try R143'),(G+'papers/relay-2026-12-25/R143.md','Guide and archive'),(G+'proofs/relay141.md','Lean'),(G+'papers/relay-2026-12-25/Inside-R143/Checks.md','Checks')])

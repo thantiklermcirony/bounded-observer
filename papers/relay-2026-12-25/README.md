@@ -1,8 +1,18 @@
 # From two marks to a common geometry
 
-**Daniel John Murray · The Bounded Observer · R141–R187 · 26 December 2026 · Ongoing research**
+**Daniel John Murray · The Bounded Observer · R141–R191 · 26 December 2026 · Ongoing research**
 
 [Interactive collection](https://thantiklermcirony.github.io/bounded-observer/records.html#relay) · [Proof directory](../../proofs/relay141.md) · [Previous collection](../signal-2026-12-25/README.md) · [Programme](../../README.md)
+
+**Can a moment of waiting change which records count most?** [R191 returns to the original exchange law](Inside-R191/Main.md). Suppose a wait can serve as a fresh start under the same law on the same tests, after adjusting a common gain. Whole-number counts then put a lower bound on any nonzero change in relative weights. [Lean checks the finite obstruction](Inside-R191/LoadLaw.lean).
+
+The [continuous argument](Inside-R191/Clock.md) adds a single coherent advance, stationary additive timing, continuity and admissible restarts arbitrarily close to zero. The resulting motion is **unitary after removing common gain**. Every finite Hermitian generator still qualifies. The argument leaves the specific interactions and the law of gravity open.
+
+[R188–R191 in order](R188-R191.md) · [Four-study archive](../Bounded-Observer-R188-R191.zip) · [SHA-256](../Bounded-Observer-R188-R191.zip.sha256) · [R191 proof scope and replay](Inside-R191/Checks.md)
+
+**Try to fool the prediction.** [Reverse the two controls in R190](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R190/index.html). With a common input reference and a bound on the number of levels, the example predicts probabilities of 1/57122 and 57121/57122. [Keep all 150 simulated readings](Inside-R191/Calibration.md) but allow an unnoticed change of input alignment. The predictions swap. Allow extra levels instead and both outcomes can fall within 0.001 of a coin toss. [Test the alignment in R191](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R191/index.html). With eight ticks and a phase of 90° per tick, rotating one clock’s axes by 45° makes the normally dark detector click on average one time in four.
+
+**Recheck the energy budget.** [Give the clock two isolated probes](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R188/index.html), then [change the energy available to a copy](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R189/index.html). The R189 limit at 3.75 units holds for its comparison class. [R190 shows why the interpretation changes](Inside-R190/Work.md). In the ring example that limit excludes the target too. At 5 units an ordinary positive clock can copy the selected record exactly. The proposed comparison alone cannot identify gravity.
 
 **Two rules for time. One change of sign.** [Try the R187 comparison](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R187/index.html). Change two bits and read a third. Both clock rules predict a first score near 2. Now change the starting balance of the third bit slightly. The second reading is near **+1** when each energy has its own square-root phase and near **−1** when mean energy sets one common rate.
 
@@ -64,8 +74,10 @@ There is a second route to the result. Give a fast particle three shares of mome
 12. **Include the reference.** [R182](Inside-R182/Late.md) infers a record of elapsed steps. [R183](Inside-R183/Relative.md) includes a second clock in the energy account.
 13. **Let the device do the work.** [R184](Inside-R184/Main.md) runs a comparison under one fixed Hamiltonian. [R185](Inside-R185/Return.md) asks how two readings can disagree when the alternatives cost the same at both ends.
 14. **Count what reaches the observer.** [R186](Inside-R186/Sampling.md) bounds the price of lost records. [R187](Inside-R187/Horizon.md) contrasts the global prediction with the information available at one event.
+15. **Try to copy the result.** [R188](Inside-R188/Blind.md) reads two probes after discarding the clock. [R189](Inside-R189/Curve.md) prices a stationary copy. [R190](Inside-R190/Work.md) tests the same allowance against the target.
+16. **Check the starting point.** [R190](Inside-R190/Two.md) recovers accessible energies from two views. [R191](Inside-R191/Clock.md) constructs the response from timed returns, then asks how to [calibrate the settings](Inside-R191/Dial.md) and [test the relative alignment](Inside-R191/Compare.md).
 
-## All 47 studies
+## All 51 studies
 
 Each title opens the paper. Each numbered guide links to the archive and saved checks. Where an interactive example is included, extract the study’s ZIP and open its `index.html` beside the other files.
 
@@ -196,7 +208,23 @@ Each title opens the paper. Each numbered guide links to the archive and saved c
 | [R186](R186.md) | [How much of a record can an observer lose?](Inside-R186/README.md) | A small sample can approach a blank record while the full group still shows a change. In the limiting count model a mixture of Poisson rates can match 22 factorial moments. The 23rd separates them. |
 | [R187](R187.md) | [When can a shared clock be read?](Inside-R187/README.md) | Three bits give two clock rules almost the same score. Change the probe preparation slightly and the next comparison has opposite signs. Can a local observer collect the record? |
 
+### Can a clock imitate gravity?
+
+| Guide | Paper | What the comparison shows |
+|---|---|---|
+| [R188](R188.md) | [What do two untouched probes remember?](Inside-R188/README.md) | Two isolated probes distinguish two clock rules in the model, even when the clock is discarded. Direct interaction can imitate the signal. |
+| [R189](R189.md) | [The energy cost of copying a clock](Inside-R189/README.md) | In the ring example a stationary copy reaches 80% at 3.75 energy units and 100% at 5. R190 shows that the lower cap also excludes the target. |
+
+### What do two clocks have to share?
+
+| Guide | Paper | What the comparison shows |
+|---|---|---|
+| [R190](R190.md) | [What can two observers learn from the same clock?](Inside-R190/README.md) | Two suitable views recover the accessible energy levels in a finite model. Predicting what happens when two controls act together also requires a shared input reference. |
+| [R191](R191.md) | [When can an observer restart a clock?](Inside-R191/README.md) | A gap in possible changes of relative weights links the exchange law to unitary motion under continuous, coherent advances with admissible restarts. Every finite Hermitian generator remains possible. |
+
 ## What has been checked?
+
+Read the [R188–R191 guide](R188-R191.md) alongside the verification notes for [R188](Inside-R188/Checks.md), [R189](Inside-R189/Checks.md), [R190](Inside-R190/Checks.md) and [R191](Inside-R191/Checks.md). The order and alignment examples use synthetic data. A separate [public microwave trace](Inside-R190/Data.md) shows departures from the ideal detector response beyond rounding. The measurement uncertainty is unknown. No physical test of the proposed gravity law is reported here.
 
 The [R182–R187 guide](R182-R187.md) follows the change from an externally timed pulse to a comparison scheduled by matter. Each study lists its formal results, written arguments and calculations separately. Open the verification notes for [R182](Inside-R182/Checks.md) · [R183](Inside-R183/Checks.md) · [R184](Inside-R184/Checks.md) · [R185](Inside-R185/Checks.md) · [R186](Inside-R186/Checks.md) · [R187](Inside-R187/Checks.md). The choice of gravitational dynamics and the physical realization of the proposed apparatus remain open.
 

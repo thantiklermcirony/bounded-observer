@@ -157,9 +157,19 @@ RELAY_STUDIES=[dict(code='R141',folder='Inside-R141',title='Both marks are there
     dict(code='R186',folder='Inside-R186',title='How much of a record can an observer lose?',
          summary='A small sample can approach a blank record while the full group still shows a change. In the limiting count model a mixture of Poisson rates can match 22 factorial moments. The 23rd separates them.'),
     dict(code='R187',folder='Inside-R187',title='When can a shared clock be read?',
-         summary='Three bits give two clock rules almost the same score. Change the probe preparation slightly and the next comparison has opposite signs. Can a local observer collect the record?')]
+         summary='Three bits give two clock rules almost the same score. Change the probe preparation slightly and the next comparison has opposite signs. Can a local observer collect the record?'),
+    dict(code='R188',folder='Inside-R188',title='What do two untouched probes remember?',
+         summary='Two isolated probes distinguish two clock rules in the model, even when the clock is discarded. Direct interaction can imitate the signal.'),
+    dict(code='R189',folder='Inside-R189',title='The energy cost of copying a clock',
+         summary='In the ring example a stationary copy reaches 80% at 3.75 energy units and 100% at 5. R190 shows that the lower cap also excludes the target.'),
+    dict(code='R190',folder='Inside-R190',title='What can two observers learn from the same clock?',
+         summary='Two suitable views recover the accessible energy levels in a finite model. Predicting what happens when two controls act together also requires a shared input reference.'),
+    dict(code='R191',folder='Inside-R191',title='When can an observer restart a clock?',
+         summary='A gap in possible changes of relative weights links the exchange law to unitary motion under continuous, coherent advances with admissible restarts. Every finite Hermitian generator remains possible.')]
 
 RELAY_GROUPS=(
+    (190,191,'What do two clocks have to share?'),
+    (188,189,'Can a clock imitate gravity?'),
     (186,187,'Who can collect the record?'),
     (184,185,'What if the clock itself affects the expansion?'),
     (182,183,'What does a timed reversal require?'),
@@ -300,6 +310,11 @@ def measure_copies(release,studies):
             nav=('<div style="font:500 14px/1.5 system-ui;padding:9px 4%;background:#123f38;color:white">'
                  f'<a style="color:white;text-decoration:underline" href="{back}">← {code} · All studies</a>'
                  f' &nbsp; / &nbsp; <a style="color:white;text-decoration:underline" href="{d.PAGE_OF+release+part}">Source</a></div>')
+            if code == 'R189':
+                note=d.PAGE_OF+'papers/relay-2026-12-25/Inside-R190/Work.md'
+                nav+=(f'<aside style="font:500 15px/1.5 system-ui;padding:12px 4%;background:#faebcd;color:#152b34">'
+                      f'<strong>R190 correction.</strong> The 3.75 cap also excludes the target. At 5 units a positive clock copies the record. '
+                      f'<a style="color:inherit;text-decoration:underline" href="{note}">See the energy check</a></aside>')
             html=re.sub(r'(<body\b[^>]*>)',lambda m:m[0]+nav,html,count=1,flags=re.I)
             yield name,d.put(html,name).rstrip()+'\n'
     for path in sorted(assets):
@@ -400,7 +415,18 @@ def portal(shell):
 <p class="lead22">A clock has to be made of something. So does the memory that counts its turns. Can the same mathematical law describe what is measured, the device that measures it and the information that survives?</p></div>
 <div class="rail22"><a href="#relay">R141–@LATEST@ · Clocks, gravity and readable records</a><a href="ida-silence.html">IDA · When silence is a message</a><a href="ida-invitation.html">IDA · The value of a signal</a><a href="ida-pause.html">IDA · Four ways to pause</a><a href="ida-lab.html#next-cue">IDA · Paired outcomes</a><a href="#signal">R128–R140 · Paying for a signal</a><a href="#holding">R117–R127 · Keeping the first answer</a><a href="#observation">@OBSPAN@ · Which laws can a detector see?</a><a href="#return">R78–R101 · What the record keeps</a><a href="#measure">R41–R77 · The observer inside the experiment</a><a href="#motion">R37–R40 · Shared motion</a><a href="#renewal">R23–R36 · What must a reader give back?</a><a href="#hand">R21–R22 · Can we trust the clock?</a><a href="#contact">R19–R20 · What survives mixing?</a><a href="#memory">R16–R18 · The memory test</a><a href="#R">R01–R13</a><a href="#witness">R14 · One bit</a><a href="#window">R15 · One third</a><a href="#C">52 chapters</a><a href="#S">Companions</a><a href="#find">Search proofs and files</a><a href="papers.html">Earlier editions</a></div>
 <section id="relay" class="dated24">
-<h2>Which clock rule can the observer read?</h2>
+<h2>What must stay the same when a clock restarts?</h2>
+<p class="lead22">Wait a moment and use that instant as the new starting point. Can the wait quietly give one possible record more weight than another? R191 takes this question back to the original exchange law.</p>
+<p>The law gives whole counts. If a new starting point obeys that same law on the same tests after a common change of gain, a nonzero shift in relative weights has a minimum size. Lean checks the finite obstruction. The paper then considers a single coherent, continuous advance with stationary, additive timing. If restarts work arbitrarily close to zero, removing the common gain leaves <strong>unitary motion</strong>. Every finite Hermitian generator still fits.</p>
+<div class="rail22"><a href="@RELAYSRC@Inside-R191/Main.md">R191 · The counting argument</a><a href="@RELAYSRC@Inside-R191/LoadLaw.lean">Read the Lean proof</a><a href="@RELAYSRC@Inside-R191/Clock.md">From counts to motion</a><a href="@RELAYSRC@Inside-R191/Checks.md">What was verified?</a></div>
+<h3>When do two clocks agree?</h3>
+<p>Choose <strong>High contrast</strong> in R190. In the model, reversing two controls changes the probability of one outcome from almost zero to almost one. All 150 separate readings can survive a hidden rotation that swaps those predictions. To test alignment in R191, keep the phase at 90° per tick and the window at eight ticks. Switch from <strong>Aligned</strong> to <strong>45°</strong>. The mean probability of a click in the normally dark detector rises from zero to 25%, with every frequency unchanged.</p>
+<div class="rail22"><a href="records/Inside-R190/index.html">R190 · Reverse two controls</a><a href="@RELAYSRC@Inside-R191/Calibration.md">Three fits to the same data</a><a href="records/Inside-R191/index.html">R191 · Turn one clock</a><a href="@RELAYSRC@Inside-R191/Compare.md">Read the comparison</a><a href="@RELAYSRC@Inside-R191/Dial.md">Calibrate a dial</a></div>
+<h3>Can a clock imitate gravity?</h3>
+<p>Try <strong>Direct coupling</strong> in R188 to see how the probes can give a misleading signal. Then compare <strong>Base case</strong> and <strong>Exact copy</strong> in R189. The energy cap of 3.75 limits the copy in the ring model, but R190 shows that the target also violates that cap. At 5 units a positive clock copies the selected record exactly. These simulations leave the gravitational law open.</p>
+<div class="rail22"><a href="records/Inside-R188/index.html">R188 · Isolate two probes</a><a href="records/Inside-R189/index.html">R189 · Change the budget</a><a href="@RELAYSRC@Inside-R190/Work.md">R190 · Check the target’s energy</a><a href="@RELAYSRC@Inside-R190/Data.md">Check a public instrument trace</a></div>
+<div class="rail22"><a href="@RELAYSRC@R188-R191.md">R188–R191 in order</a><a href="@RELAYPAPERS@Bounded-Observer-R188-R191.zip">Four-study archive</a><a href="@RELAYPAPERS@Bounded-Observer-R188-R191.zip.sha256">SHA-256</a><a href="#relay-190">Browse the studies</a><a href="@RELAYSRC@README.md">All @RELAYTOTAL@ studies</a><a href="#find">Search proofs and files</a></div>
+<h3>Which clock rule can the observer read?</h3>
 <p class="lead22">Change two bits and read a third. Two rules for time give almost the same score, close to 2. Now change how the third bit starts. The next comparison comes out near +1 for the square root of total energy and near −1 for a clock driven by mean energy.</p>
 <p>In R187, switch between <strong>Square root</strong> and <strong>Mean energy</strong>. Watch the second reading change sign. Then choose <strong>Linear field</strong>. The first score cannot exceed 1 for the specified additive fields. Try <strong>Erase contrast</strong> to see how timing fluctuations can hide the signal.</p>
 <div class="rail22"><a href="records/Inside-R187/index.html">R187 · Try the two readings</a><a href="@RELAYSRC@Inside-R187/Three.md">How the test works</a><a href="@RELAYSRC@Inside-R187/Budget.md">What timing can spoil</a><a href="@RELAYSRC@Inside-R187/Cone.md">Which signals must arrive?</a><a href="@RELAYSRC@Inside-R187/Checks.md">Reproduce R187</a></div>
@@ -658,7 +684,7 @@ def portal(shell):
     body=body.replace('@MOTIONROWS@',new_studies(MOTIONS,MOTION)).replace('@MOTION@',d.PAGE_OF+MOTION).replace('@MOTIONPROOF@',d.PAGE_OF+'proofs/motion.md').replace('@MOTIONFOLDERS@',json.dumps([r['folder'] for r in MOTIONS]))
     body=body.replace('@STUDIES@',new_studies()).replace('@NEW@',d.PAGE_OF+NEW).replace('@INDEX@',d.PAGE_OF+'proofs/renewal.md').replace('@FOLDERS@',json.dumps([r['folder'] for r in STUDIES]))
     body=body.replace('@MEM@',d.PAGE_OF+'papers/memory-2026-12-23/').replace('@WIN@',d.PAGE_OF+'papers/window-2026-12-22/').replace('@WIT@',d.PAGE_OF+'papers/witness-2026-12-22/').replace('@SRC@',SOURCE).replace('@READ@',READ).replace('@ROOT@',d.PAGE_OF+F).replace('@INTERNAL@',d.PAGE_OF+'papers/internal-record-2026-12-21/README.md')
-    return shell('records','What can a record reveal?', 'Compare two rules for a quantum clock in an expanding universe. Explore which records an observer can read. Search the Bounded Observer papers, Lean proofs and calculations.',body)
+    return shell('records','What can a record reveal?', 'Follow the Bounded Observer exchange law to a conditional derivation of unitary motion. Compare two quantum clocks and explore the papers, Lean proofs and simulations.',body)
 
 def copies():
     yield from measure_copies(RELAY,RELAY_STUDIES)

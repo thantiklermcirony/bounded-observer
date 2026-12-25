@@ -1,8 +1,8 @@
-# R141–R187 · Clocks, records and signal geometry
+# R141–R191 · Clocks, records and signal geometry
 
 [Proof directory](README.md) · [Claim crosswalk](claims.md) · [Source folder](../papers/relay-2026-12-25/)
 
-R141–R147 cover reader timing, records of a route, return costs and transmission with decay. R148–R151 compare energy splits, recoil, pulse order and reflections. R152–R155 test finite records, pulse preparation, reaction thresholds and conditions for a common signal cone. R156 asks which states one preparation can reach. R157 tests a candidate law with a fixed detector and compares energy gaps in motion. R158 asks when three tracked levels determine a mass scale. R159 studies the cost of a local reading and the conditions under which gaps imply a shared geometry. R160 reads return probabilities with equal weight on every state. R161 starts from one state and tests how far the result extends. R162 bounds the preparation needed for two moving copies. R163 separates models with identical energy spectra by switching settings. R164 reverses three pulses to test orientation and asks which interactions can remain hidden. R165–R168 study the physical register, equilibrium and the delivery of a record. R169–R172 test common speeds, finite exchanges and time to a record. R173–R175 compare rods, signal weights and material clocks. R176 compares expansion and waves with a material clock. R177 asks which fields can remain quiet. R178 and R179 compare controlled pulses with a clock that exchanges energy. R180 studies infinitely many modes and a layered medium. R181 asks which dynamics a history of clock readings can identify. R182–R184 place timing and records inside the apparatus. R185–R187 compare clock prescriptions, partial readout and causal access. Lean checks individual implications under stated assumptions. The apparatus, numerical tests and physical interpretation have separate arguments.
+R141–R147 cover reader timing, records of a route, return costs and transmission with decay. R148–R151 compare energy splits, recoil, pulse order and reflections. R152–R155 test finite records, pulse preparation, reaction thresholds and conditions for a common signal cone. R156 asks which states one preparation can reach. R157 tests a candidate law with a fixed detector and compares energy gaps in motion. R158 asks when three tracked levels determine a mass scale. R159 studies the cost of a local reading and the conditions under which gaps imply a shared geometry. R160 reads return probabilities with equal weight on every state. R161 starts from one state and tests how far the result extends. R162 bounds the preparation needed for two moving copies. R163 separates models with identical energy spectra by switching settings. R164 reverses three pulses to test orientation and asks which interactions can remain hidden. R165–R168 study the physical register, equilibrium and the delivery of a record. R169–R172 test common speeds, finite exchanges and time to a record. R173–R175 compare rods, signal weights and material clocks. R176 compares expansion and waves with a material clock. R177 asks which fields can remain quiet. R178 and R179 compare controlled pulses with a clock that exchanges energy. R180 studies infinitely many modes and a layered medium. R181 asks which dynamics a history of clock readings can identify. R182–R184 place timing and records inside the apparatus. R185–R187 compare clock prescriptions, partial readout and causal access. R188–R191 test imitations, energy limits and spectral calibration, then return to the original law to derive a finite restart threshold. Lean checks individual implications under stated assumptions. The apparatus, numerical tests and physical interpretation have separate arguments.
 
 ## Guides and checks
 
@@ -55,6 +55,10 @@ R141–R147 cover reader timing, records of a route, return costs and transmissi
 | [R185](../papers/relay-2026-12-25/R185.md) | [R185 · Equal at both ends](../papers/relay-2026-12-25/Inside-R185/README.md) | [Checks](../papers/relay-2026-12-25/Inside-R185/Checks.md) | 18 |
 | [R186](../papers/relay-2026-12-25/R186.md) | [R186 · How much of a record can an observer lose?](../papers/relay-2026-12-25/Inside-R186/README.md) | [Checks](../papers/relay-2026-12-25/Inside-R186/Checks.md) | 15 |
 | [R187](../papers/relay-2026-12-25/R187.md) | [R187 · When can a shared clock be read?](../papers/relay-2026-12-25/Inside-R187/README.md) | [Checks](../papers/relay-2026-12-25/Inside-R187/Checks.md) | 23 |
+| [R188](../papers/relay-2026-12-25/R188.md) | [R188 · What do two untouched probes remember?](../papers/relay-2026-12-25/Inside-R188/README.md) | [Checks](../papers/relay-2026-12-25/Inside-R188/Checks.md) | 24 |
+| [R189](../papers/relay-2026-12-25/R189.md) | [R189 · The energy cost of copying a clock](../papers/relay-2026-12-25/Inside-R189/README.md) | [Checks](../papers/relay-2026-12-25/Inside-R189/Checks.md) | 39 |
+| [R190](../papers/relay-2026-12-25/R190.md) | [R190 · What can two observers learn from the same clock?](../papers/relay-2026-12-25/Inside-R190/README.md) | [Checks](../papers/relay-2026-12-25/Inside-R190/Checks.md) | 25 |
+| [R191](../papers/relay-2026-12-25/R191.md) | [R191 · When can an observer restart a clock?](../papers/relay-2026-12-25/Inside-R191/README.md) | [Checks](../papers/relay-2026-12-25/Inside-R191/Checks.md) | 19 |
 
 ## From one preparation to one detector
 
@@ -100,6 +104,14 @@ In [R180](../papers/relay-2026-12-25/Inside-R180/Readout.md), [`LayerLaw.missedV
 
 [R181](../papers/relay-2026-12-25/Inside-R181/Records.md) asks when short histories predict every longer history. [`ClockWeb.plateau`](../papers/relay-2026-12-25/Inside-R181/ClockWeb.lean#L36) and [`ClockWeb.predicts`](../papers/relay-2026-12-25/Inside-R181/ClockWeb.lean#L47) establish the linear span and prediction steps. [`ClockWeb.echoMargin`](../papers/relay-2026-12-25/Inside-R181/ClockWeb.lean#L127) checks an error margin in the [three-clock comparison](../papers/relay-2026-12-25/Inside-R181/Echo.md). The [wave operator reconstruction](../papers/relay-2026-12-25/Inside-R181/Clocks.md) and the [tree and cyclic graph with identical readings](../papers/relay-2026-12-25/Inside-R181/Paths.md) are written proofs.
 
+## Which clocks obey the same law?
+
+[R188–R191 in order](../papers/relay-2026-12-25/R188-R191.md) · [Reproduce R191](../papers/relay-2026-12-25/Inside-R191/Checks.md)
+
+[`LoadLaw.integerOrigin`](../papers/relay-2026-12-25/Inside-R191/LoadLaw.lean#L136) derives integer level counts using two instances of the original exchange law. [`LoadLaw.originThreshold`](../papers/relay-2026-12-25/Inside-R191/LoadLaw.lean#L239) proves the sharp small-defect implication for every cut. The [continuous clock argument](../papers/relay-2026-12-25/Inside-R191/Clock.md) and [randomized comparison](../papers/relay-2026-12-25/Inside-R191/Compare.md) are separate proofs on paper.
+
+[`ProbeClock.robustScore`](../papers/relay-2026-12-25/Inside-R188/ProbeClock.lean#L94) checks a probe inequality. [`LoadClock.belowBudget`](../papers/relay-2026-12-25/Inside-R189/LoadClock.lean#L87) uses a specified cap. Read the [energy correction](../papers/relay-2026-12-25/Inside-R190/Work.md) with [`TwoViews.chargeHigh`](../papers/relay-2026-12-25/Inside-R190/TwoViews.lean#L193). [`TwoViews.twoObservers`](../papers/relay-2026-12-25/Inside-R190/TwoViews.lean#L249) verifies the two-port polynomial step under the crossing conditions.
+
 ## When the clock belongs to the experiment
 
 [R182–R187 in order](../papers/relay-2026-12-25/R182-R187.md) · [Reproduce R187](../papers/relay-2026-12-25/Inside-R187/Checks.md)
@@ -110,7 +122,7 @@ In [R180](../papers/relay-2026-12-25/Inside-R180/Readout.md), [`LayerLaw.missedV
 
 ## Lean sources
 
-**99 sources · 901 theorems and lemmas**
+**103 sources · 1,008 theorems and lemmas**
 
 | Module | Purpose | Named results |
 | --- | --- | ---: |
@@ -213,6 +225,10 @@ In [R180](../papers/relay-2026-12-25/Inside-R180/Readout.md), [`LayerLaw.missedV
 | [Inside-R185.ScaleClock](#inside-r185scaleclock) | R185 · Equal at both ends | 18 |
 | [Inside-R186.DensityClock](#inside-r186densityclock) | R186 · How much of a record can an observer lose? | 15 |
 | [Inside-R187.CausalClock](#inside-r187causalclock) | R187 · When can a shared clock be read? | 23 |
+| [Inside-R188.ProbeClock](#inside-r188probeclock) | R188 · What do two untouched probes remember? | 24 |
+| [Inside-R189.LoadClock](#inside-r189loadclock) | R189 · The energy cost of copying a clock | 39 |
+| [Inside-R190.TwoViews](#inside-r190twoviews) | R190 · What can two observers learn from the same clock? | 25 |
+| [Inside-R191.LoadLaw](#inside-r191loadlaw) | R191 · When can an observer restart a clock? | 19 |
 
 ## Inside-R141.Delay.RelayGap
 
@@ -1807,3 +1823,138 @@ In [R180](../papers/relay-2026-12-25/Inside-R180/Readout.md), [`LayerLaw.missedV
 | [`CausalClock.forcedInfluence`](../papers/relay-2026-12-25/Inside-R187/CausalClock.lean#L162) | — | — |
 | [`CausalClock.forcedFloors`](../papers/relay-2026-12-25/Inside-R187/CausalClock.lean#L176) | — | — |
 | [`CausalClock.hiddenChoice`](../papers/relay-2026-12-25/Inside-R187/CausalClock.lean#L181) | — | — |
+
+## Inside-R188.ProbeClock
+
+[Open `papers/relay-2026-12-25/Inside-R188/ProbeClock.lean`](../papers/relay-2026-12-25/Inside-R188/ProbeClock.lean) · 245 lines · [Study](../papers/relay-2026-12-25/Inside-R188/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R188/ProbeClock-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`ProbeClock.productBound`](../papers/relay-2026-12-25/Inside-R188/ProbeClock.lean#L15) | — | — |
+| [`ProbeClock.mixedUpper`](../papers/relay-2026-12-25/Inside-R188/ProbeClock.lean#L22) | — | — |
+| [`ProbeClock.mixedLower`](../papers/relay-2026-12-25/Inside-R188/ProbeClock.lean#L29) | — | — |
+| [`ProbeClock.squareRootWindow`](../papers/relay-2026-12-25/Inside-R188/ProbeClock.lean#L40) | — | — |
+| [`ProbeClock.bendProduct`](../papers/relay-2026-12-25/Inside-R188/ProbeClock.lean#L46) | — | — |
+| [`ProbeClock.bendInterval`](../papers/relay-2026-12-25/Inside-R188/ProbeClock.lean#L57) | — | — |
+| [`ProbeClock.spectralAngle`](../papers/relay-2026-12-25/Inside-R188/ProbeClock.lean#L78) | — | — |
+| [`ProbeClock.idealScore`](../papers/relay-2026-12-25/Inside-R188/ProbeClock.lean#L86) | — | — |
+| [`ProbeClock.robustScore`](../papers/relay-2026-12-25/Inside-R188/ProbeClock.lean#L94) | — | — |
+| [`ProbeClock.allBins`](../papers/relay-2026-12-25/Inside-R188/ProbeClock.lean#L109) | — | — |
+| [`ProbeClock.separable`](../papers/relay-2026-12-25/Inside-R188/ProbeClock.lean#L119) | — | — |
+| [`ProbeClock.decision`](../papers/relay-2026-12-25/Inside-R188/ProbeClock.lean#L126) | — | — |
+| [`ProbeClock.peak`](../papers/relay-2026-12-25/Inside-R188/ProbeClock.lean#L134) | — | — |
+| [`ProbeClock.forceCost`](../papers/relay-2026-12-25/Inside-R188/ProbeClock.lean#L137) | — | — |
+| [`ProbeClock.reflection`](../papers/relay-2026-12-25/Inside-R188/ProbeClock.lean#L150) | — | — |
+| [`ProbeClock.signedInterval`](../papers/relay-2026-12-25/Inside-R188/ProbeClock.lean#L154) | — | — |
+| [`ProbeClock.readError`](../papers/relay-2026-12-25/Inside-R188/ProbeClock.lean#L161) | — | — |
+| [`ProbeClock.logTail`](../papers/relay-2026-12-25/Inside-R188/ProbeClock.lean#L167) | — | — |
+| [`ProbeClock.filterCost`](../papers/relay-2026-12-25/Inside-R188/ProbeClock.lean#L182) | — | — |
+| [`ProbeClock.inverseMinor`](../papers/relay-2026-12-25/Inside-R188/ProbeClock.lean#L186) | — | — |
+| [`ProbeClock.averageCos`](../papers/relay-2026-12-25/Inside-R188/ProbeClock.lean#L194) | — | — |
+| [`ProbeClock.unobserved`](../papers/relay-2026-12-25/Inside-R188/ProbeClock.lean#L207) | — | — |
+| [`ProbeClock.shiftedClock`](../papers/relay-2026-12-25/Inside-R188/ProbeClock.lean#L211) | — | — |
+| [`ProbeClock.spectrumWidth`](../papers/relay-2026-12-25/Inside-R188/ProbeClock.lean#L217) | — | — |
+
+## Inside-R189.LoadClock
+
+[Open `papers/relay-2026-12-25/Inside-R189/LoadClock.lean`](../papers/relay-2026-12-25/Inside-R189/LoadClock.lean) · 305 lines · [Study](../papers/relay-2026-12-25/Inside-R189/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R189/LoadClock-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`LoadClock.positiveForm`](../papers/relay-2026-12-25/Inside-R189/LoadClock.lean#L14) | — | — |
+| [`LoadClock.graphLower`](../papers/relay-2026-12-25/Inside-R189/LoadClock.lean#L20) | — | — |
+| [`LoadClock.eliminate`](../papers/relay-2026-12-25/Inside-R189/LoadClock.lean#L25) | — | — |
+| [`LoadClock.current`](../papers/relay-2026-12-25/Inside-R189/LoadClock.lean#L30) | — | — |
+| [`LoadClock.detuned`](../papers/relay-2026-12-25/Inside-R189/LoadClock.lean#L35) | — | — |
+| [`LoadClock.shiftedRoot`](../papers/relay-2026-12-25/Inside-R189/LoadClock.lean#L41) | — | — |
+| [`LoadClock.boundedKinetic`](../papers/relay-2026-12-25/Inside-R189/LoadClock.lean#L48) | — | — |
+| [`LoadClock.threeLines`](../papers/relay-2026-12-25/Inside-R189/LoadClock.lean#L52) | — | — |
+| [`LoadClock.positiveRay`](../papers/relay-2026-12-25/Inside-R189/LoadClock.lean#L57) | — | — |
+| [`LoadClock.weightedFloor`](../papers/relay-2026-12-25/Inside-R189/LoadClock.lean#L67) | — | — |
+| [`LoadClock.commonCap`](../papers/relay-2026-12-25/Inside-R189/LoadClock.lean#L76) | — | — |
+| [`LoadClock.complementaryDet`](../papers/relay-2026-12-25/Inside-R189/LoadClock.lean#L84) | — | — |
+| [`LoadClock.belowBudget`](../papers/relay-2026-12-25/Inside-R189/LoadClock.lean#L87) | — | — |
+| [`LoadClock.row`](../papers/relay-2026-12-25/Inside-R189/LoadClock.lean#L90) | — | — |
+| [`LoadClock.recordBound`](../papers/relay-2026-12-25/Inside-R189/LoadClock.lean#L94) | — | — |
+| [`LoadClock.threshold`](../papers/relay-2026-12-25/Inside-R189/LoadClock.lean#L101) | — | — |
+| [`LoadClock.ringTarget`](../papers/relay-2026-12-25/Inside-R189/LoadClock.lean#L103) | — | — |
+| [`LoadClock.sharpRecord`](../papers/relay-2026-12-25/Inside-R189/LoadClock.lean#L107) | — | — |
+| [`LoadClock.shiftedChannel`](../papers/relay-2026-12-25/Inside-R189/LoadClock.lean#L112) | — | — |
+| [`LoadClock.residualOverlap`](../papers/relay-2026-12-25/Inside-R189/LoadClock.lean#L115) | — | — |
+| [`LoadClock.gramRows`](../papers/relay-2026-12-25/Inside-R189/LoadClock.lean#L121) | — | — |
+| [`LoadClock.gramDual`](../papers/relay-2026-12-25/Inside-R189/LoadClock.lean#L143) | — | — |
+| [`LoadClock.finiteScan`](../papers/relay-2026-12-25/Inside-R189/LoadClock.lean#L152) | — | — |
+| [`LoadClock.packetEstimate`](../papers/relay-2026-12-25/Inside-R189/LoadClock.lean#L158) | — | — |
+| [`LoadClock.dilation`](../papers/relay-2026-12-25/Inside-R189/LoadClock.lean#L164) | — | — |
+| [`LoadClock.stress`](../papers/relay-2026-12-25/Inside-R189/LoadClock.lean#L166) | — | — |
+| [`LoadClock.scaledRow`](../papers/relay-2026-12-25/Inside-R189/LoadClock.lean#L169) | — | — |
+| [`LoadClock.pairedCauchy`](../papers/relay-2026-12-25/Inside-R189/LoadClock.lean#L176) | — | — |
+| [`LoadClock.selector`](../papers/relay-2026-12-25/Inside-R189/LoadClock.lean#L186) | — | — |
+| [`LoadClock.selectorMargin`](../papers/relay-2026-12-25/Inside-R189/LoadClock.lean#L193) | — | — |
+| [`LoadClock.incidentBand`](../papers/relay-2026-12-25/Inside-R189/LoadClock.lean#L196) | — | — |
+| [`LoadClock.detectorGain`](../papers/relay-2026-12-25/Inside-R189/LoadClock.lean#L205) | — | — |
+| [`LoadClock.fluxError`](../papers/relay-2026-12-25/Inside-R189/LoadClock.lean#L214) | — | — |
+| [`LoadClock.flippedUpper`](../papers/relay-2026-12-25/Inside-R189/LoadClock.lean#L225) | — | — |
+| [`LoadClock.flippedLower`](../papers/relay-2026-12-25/Inside-R189/LoadClock.lean#L234) | — | — |
+| [`LoadClock.budgetCurve`](../papers/relay-2026-12-25/Inside-R189/LoadClock.lean#L244) | — | — |
+| [`LoadClock.curveDual`](../papers/relay-2026-12-25/Inside-R189/LoadClock.lean#L248) | — | — |
+| [`LoadClock.curveBound`](../papers/relay-2026-12-25/Inside-R189/LoadClock.lean#L255) | — | — |
+| [`LoadClock.curveDeficit`](../papers/relay-2026-12-25/Inside-R189/LoadClock.lean#L262) | — | — |
+
+## Inside-R190.TwoViews
+
+[Open `papers/relay-2026-12-25/Inside-R190/TwoViews.lean`](../papers/relay-2026-12-25/Inside-R190/TwoViews.lean) · 285 lines · [Study](../papers/relay-2026-12-25/Inside-R190/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R190/TwoViews-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`TwoViews.rationalSample`](../papers/relay-2026-12-25/Inside-R190/TwoViews.lean#L18) | — | — |
+| [`TwoViews.lawAndReadings`](../papers/relay-2026-12-25/Inside-R190/TwoViews.lean#L36) | The original law supplies the integer n. The rational degree assumption tying the physical port to that same n is explicit in the conclusion. | — |
+| [`TwoViews.intersect`](../papers/relay-2026-12-25/Inside-R190/TwoViews.lean#L51) | Normalization of the common leading coefficient removes the two unrelated offsets. | — |
+| [`TwoViews.polynomialIntersection`](../papers/relay-2026-12-25/Inside-R190/TwoViews.lean#L58) | — | — |
+| [`TwoViews.twoRoots`](../papers/relay-2026-12-25/Inside-R190/TwoViews.lean#L67) | — | — |
+| [`TwoViews.pairedRoots`](../papers/relay-2026-12-25/Inside-R190/TwoViews.lean#L70) | — | — |
+| [`TwoViews.translatedPair`](../papers/relay-2026-12-25/Inside-R190/TwoViews.lean#L77) | — | — |
+| [`TwoViews.oppositeOrder`](../papers/relay-2026-12-25/Inside-R190/TwoViews.lean#L85) | — | — |
+| [`TwoViews.pairFactor`](../papers/relay-2026-12-25/Inside-R190/TwoViews.lean#L99) | — | — |
+| [`TwoViews.pairSign`](../papers/relay-2026-12-25/Inside-R190/TwoViews.lean#L103) | — | — |
+| [`TwoViews.linearFractional`](../papers/relay-2026-12-25/Inside-R190/TwoViews.lean#L119) | — | — |
+| [`TwoViews.robustFour`](../papers/relay-2026-12-25/Inside-R190/TwoViews.lean#L126) | — | — |
+| [`TwoViews.twoModeClock`](../papers/relay-2026-12-25/Inside-R190/TwoViews.lean#L133) | — | — |
+| [`TwoViews.releaseGap`](../papers/relay-2026-12-25/Inside-R190/TwoViews.lean#L138) | — | — |
+| [`TwoViews.measuredMetric0`](../papers/relay-2026-12-25/Inside-R190/TwoViews.lean#L148) | — | — |
+| [`TwoViews.measuredMetric1`](../papers/relay-2026-12-25/Inside-R190/TwoViews.lean#L160) | — | — |
+| [`TwoViews.orderedContrast`](../papers/relay-2026-12-25/Inside-R190/TwoViews.lean#L171) | — | — |
+| [`TwoViews.releaseMass`](../papers/relay-2026-12-25/Inside-R190/TwoViews.lean#L176) | — | — |
+| [`TwoViews.charge`](../papers/relay-2026-12-25/Inside-R190/TwoViews.lean#L182) | — | — |
+| [`TwoViews.releaseHigh`](../papers/relay-2026-12-25/Inside-R190/TwoViews.lean#L188) | — | — |
+| [`TwoViews.chargeHigh`](../papers/relay-2026-12-25/Inside-R190/TwoViews.lean#L193) | — | — |
+| [`TwoViews.equalLevel`](../papers/relay-2026-12-25/Inside-R190/TwoViews.lean#L211) | — | — |
+| [`TwoViews.smallPencil`](../papers/relay-2026-12-25/Inside-R190/TwoViews.lean#L221) | — | — |
+| [`TwoViews.onePort`](../papers/relay-2026-12-25/Inside-R190/TwoViews.lean#L226) | — | — |
+| [`TwoViews.twoObservers`](../papers/relay-2026-12-25/Inside-R190/TwoViews.lean#L249) | — | — |
+
+## Inside-R191.LoadLaw
+
+[Open `papers/relay-2026-12-25/Inside-R191/LoadLaw.lean`](../papers/relay-2026-12-25/Inside-R191/LoadLaw.lean) · 301 lines · [Study](../papers/relay-2026-12-25/Inside-R191/README.md) · [Compiler report](../papers/relay-2026-12-25/Inside-R191/LoadLaw-log.txt)
+
+| Declaration | Source comment excerpt | Ledger |
+| --- | --- | --- |
+| [`LoadLaw.scalarGram`](../papers/relay-2026-12-25/Inside-R191/LoadLaw.lean#L14) | — | — |
+| [`LoadLaw.measuredAdvance`](../papers/relay-2026-12-25/Inside-R191/LoadLaw.lean#L26) | — | — |
+| [`LoadLaw.noBias`](../papers/relay-2026-12-25/Inside-R191/LoadLaw.lean#L39) | — | — |
+| [`LoadLaw.originIdentity`](../papers/relay-2026-12-25/Inside-R191/LoadLaw.lean#L50) | — | — |
+| [`LoadLaw.rotated`](../papers/relay-2026-12-25/Inside-R191/LoadLaw.lean#L55) | — | — |
+| [`LoadLaw.centralOrigin`](../papers/relay-2026-12-25/Inside-R191/LoadLaw.lean#L63) | — | — |
+| [`LoadLaw.gainOnly`](../papers/relay-2026-12-25/Inside-R191/LoadLaw.lean#L79) | — | — |
+| [`LoadLaw.spectrum`](../papers/relay-2026-12-25/Inside-R191/LoadLaw.lean#L91) | — | — |
+| [`LoadLaw.removeLevels`](../papers/relay-2026-12-25/Inside-R191/LoadLaw.lean#L98) | — | — |
+| [`LoadLaw.separateLevels`](../papers/relay-2026-12-25/Inside-R191/LoadLaw.lean#L113) | — | — |
+| [`LoadLaw.integerOrigin`](../papers/relay-2026-12-25/Inside-R191/LoadLaw.lean#L136) | — | — |
+| [`LoadLaw.subsetBound`](../papers/relay-2026-12-25/Inside-R191/LoadLaw.lean#L164) | — | — |
+| [`LoadLaw.nearInteger`](../papers/relay-2026-12-25/Inside-R191/LoadLaw.lean#L180) | — | — |
+| [`LoadLaw.spectralGap`](../papers/relay-2026-12-25/Inside-R191/LoadLaw.lean#L189) | — | — |
+| [`LoadLaw.originThreshold`](../papers/relay-2026-12-25/Inside-R191/LoadLaw.lean#L239) | — | — |
+| [`LoadLaw.noIntermediate`](../papers/relay-2026-12-25/Inside-R191/LoadLaw.lean#L260) | — | — |
+| [`LoadLaw.signedSetting`](../papers/relay-2026-12-25/Inside-R191/LoadLaw.lean#L271) | — | — |
+| [`LoadLaw.complexSetting`](../papers/relay-2026-12-25/Inside-R191/LoadLaw.lean#L274) | — | — |
+| [`LoadLaw.orderedBound`](../papers/relay-2026-12-25/Inside-R191/LoadLaw.lean#L277) | — | — |

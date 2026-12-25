@@ -1,5 +1,9 @@
 # How far can a bounded observer get?
 
+**26 December 2026 · [Which clocks obey the same law?](../papers/relay-2026-12-25/R188-R191.md)**
+
+Start with the [hidden rotation](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R191/index.html). Then read the [restart proof](../papers/relay-2026-12-25/Inside-R191/Main.md) and the [clock construction](../papers/relay-2026-12-25/Inside-R191/Clock.md). Go back to [R188](../papers/relay-2026-12-25/R188.md) for what a clock can imitate. Read [the energy correction](../papers/relay-2026-12-25/Inside-R190/Work.md) before using R189.
+
 **26 December 2026 · [When the clock belongs to the experiment](../papers/relay-2026-12-25/R182-R187.md)**
 
 [Compare two laws](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R187/index.html), then see how a [wave](../papers/relay-2026-12-25/Inside-R187/Field.md) imitates an earlier result. For the construction, start at [the first wait](../papers/relay-2026-12-25/R182.md), follow the [self-timed apparatus](../papers/relay-2026-12-25/R184.md) and ask [how many records suffice](../papers/relay-2026-12-25/R186.md).

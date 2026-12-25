@@ -30,7 +30,34 @@ def signal_panel(profile):
     site=d.BASE
     figure=(d.RAW if profile else '')+'site/media/r140-record.svg'
     relay=base+'papers/relay-2026-12-25/'
-    text=f"""## Can a clock test the law that makes it tick?
+    text=f"""## What changes when a clock restarts?
+
+**R191 · Can waiting make one part of a record count for more?** The exchange law assigns whole counts. If the clock can start again under the same law, a change in the relative weights must clear a minimum. A continuous clock can take steps smaller than that.
+
+Take one coherent clock with continuous advances that compose by adding elapsed times. If restarts obey the law at arbitrarily short positive times, **removing a common gain leaves unitary motion**. This preserves the overlaps between states. Every finite Hermitian generator still fits. The result leaves open which interactions occur in nature.
+
+[**Compare two clocks**]({site}records/Inside-R191/index.html) · [Finite threshold in Lean]({relay}Inside-R191/LoadLaw.lean) · [Continuous argument on paper]({relay}Inside-R191/Clock.md) · [What was checked]({relay}Inside-R191/Checks.md)
+
+### What can 150 separate readings predict?
+
+[R190]({site}records/Inside-R190/index.html) measures two controls separately in a simulation, then predicts the probability of one outcome when both controls act. [R191]({relay}Inside-R191/Calibration.md) gives two other models that match all 150 readings by relaxing different assumptions. A [direct comparison]({site}records/Inside-R191/index.html) shows why two clocks with the same frequencies can disagree.
+
+| Model | A then B | B then A |
+|---|---:|---:|
+| Shared inputs and two accessible levels | 1 / 57,122 | 57,121 / 57,122 |
+| A hidden change in input alignment | 57,121 / 57,122 | 1 / 57,122 |
+| Extra levels between sampled settings | Within 0.001 of ½ | Within 0.001 of ½ |
+
+[Try reversing the order]({site}records/Inside-R190/index.html) · [Recover the input geometry]({relay}Inside-R190/Geometry.md) · [Compare the paths directly]({relay}Inside-R191/Compare.md) · [Check a local wave model]({relay}Inside-R191/Field.md)
+
+**What changed in the gravity tests?** A [wave]({relay}Inside-R188/Carrier.md) reproduces both preferred decisions in R187. [R188]({site}records/Inside-R188/index.html) tests two fresh probes under isolation assumptions. [R189]({site}records/Inside-R189/index.html) limits how well a clock can copy the target at a fixed energy allowance. [R190 corrects the interpretation]({relay}R190.md). In the ring example the 3.75-unit cap excludes the target too. At 5 units a positive clock copies the selected channels exactly. These calculations leave the physical law of gravity open.
+
+[**R188–R191 in order**]({relay}R188-R191.md) · [Assumptions]({base}docs/assumptions.md) · [Lean coverage]({base}proofs/relay141.md) · [Four studies with offline simulations]({base}papers/Bounded-Observer-R188-R191.zip) · [SHA-256]({base}papers/Bounded-Observer-R188-R191.zip.sha256)
+
+<details>
+<summary>R182–R187 · When the clock belongs to the experiment</summary>
+
+## Can a clock test the law that makes it tick?
 
 Give an observer three quantum registers in a model of an expanding world. Two act as switches. The third reads how their energies affect its timing. **Two rival laws predict almost the same first reading.** Change the preparation of the reader slightly and the second reading flips sign between the laws.
 
@@ -42,11 +69,13 @@ Give an observer three quantum registers in a model of an expanding world. Two a
 | [Square root applied to the energy operator]({relay}Inside-R187/Three.md) | ≈ 2 | +0.99946 |
 | [Specified additive linear drives]({relay}Inside-R187/Three.md) | ≤ 1 | Depends on visibility |
 
-The scores are **model predictions**. A [propagating wave]({relay}Inside-R187/Field.md) can imitate the earlier quadratic signal. Other nonlinear interactions could imitate both readings here. [Timing variations]({relay}Inside-R187/Budget.md) can erase the difference. No physical test has been run.
+The scores are **model predictions**. A [propagating wave]({relay}Inside-R187/Field.md) can imitate the earlier quadratic signal. The [R188 construction]({relay}Inside-R188/Carrier.md) passes both decisions here. [Timing variations]({relay}Inside-R187/Budget.md) can erase the difference. No physical test has been run.
 
 **How we got here.** [R182]({site}records/Inside-R182/index.html) asks what a wait costs. [R183]({site}records/Inside-R183/index.html) stores time in the relation between two clocks. [R184]({site}records/Inside-R184/index.html) gives the device its own controls. [R185]({site}records/Inside-R185/index.html) compares two clock rules. [R186]({site}records/Inside-R186/index.html) asks who can see a shared record.
 
 [Assumptions]({base}docs/assumptions.md) · [Lean coverage]({base}proofs/relay141.md) · [Six studies with offline experiments]({base}papers/Bounded-Observer-R182-R187.zip) · [SHA-256]({base}papers/Bounded-Observer-R182-R187.zip.sha256)
+
+</details>
 
 <details>
 <summary>R176–R181 · What every pair can miss</summary>
@@ -65,7 +94,7 @@ Take six coupled oscillators. Put a clock at every site. In two explicit models,
 | [An interaction invisible to pairs]({relay}Inside-R181/Echo.md) | A separate three-clock calculation gives an error below 0.32% under either of two candidate laws after 900 independent trials with ideal controls. This is a prediction awaiting experiment. |
 | [From gravity to the clock itself]({site}records/Inside-R176/index.html) | R176 tests a gravitational wave prediction. [R177]({relay}R177.md), [R178]({relay}R178.md) and [R179]({site}records/Inside-R179/index.html) ask what a clock can expose in matter that appears quiet. |
 
-[**Where the assumptions enter**]({base}docs/assumptions.md) · [Lean and written arguments]({base}proofs/relay141.md) · [All 47 studies in this collection]({relay}README.md)
+[**Where the assumptions enter**]({base}docs/assumptions.md) · [Lean and written arguments]({base}proofs/relay141.md) · [All {signal.CURRENT-140} studies in this collection]({relay}README.md)
 
 </details>
 
@@ -86,7 +115,7 @@ Take six coupled oscillators. Put a clock at every site. In two explicit models,
 | [R173 · Can a moving rod fool a clock?]({site}records/Inside-R173/index.html) | Two distinct signal comparisons recover a spacetime interval under [explicit hypotheses]({relay}Inside-R173/Interval.lean). |
 | [R174 · What counts as balance?]({site}records/Inside-R174/index.html) | Two opposite signals can give a false balance. [Take the box apart and put it back together]({relay}Inside-R174/Assembly.md) to test the detector weights. |
 
-[**R165–R175 in order**]({relay}R165-R175.md) · [Lean index]({base}proofs/relay141.md) · [Replay R175]({relay}Inside-R175/Checks.md) · [All 47 studies]({relay}README.md)
+[**R165–R175 in order**]({relay}R165-R175.md) · [Lean index]({base}proofs/relay141.md) · [Replay R175]({relay}Inside-R175/Checks.md) · [All {signal.CURRENT-140} studies]({relay}README.md)
 
 </details>
 

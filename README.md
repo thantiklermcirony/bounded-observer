@@ -2,7 +2,7 @@
 
 # The Bounded Observer
 
-**Daniel John Murray · Ongoing research through R187 · 26 December 2026**
+**Daniel John Murray · Ongoing research through R191 · 26 December 2026**
 
 Before writing down what the world is made of, ask what someone inside it can do. Send a signal. Receive a return. Keep a mark. Compare it with another. **What mathematical structure must those comparisons have?**
 
@@ -10,9 +10,36 @@ Before writing down what the world is made of, ask what someone inside it can do
 
 [**Read the exact law**](papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L107) · [Where the size comes from](papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L215) · [Lean proof in both directions](papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L257) · [Prior work](papers/one-law-2026-12-17/REVIEWER_GUIDE.md)
 
-[**Explore the research through 26 December**](https://thantiklermcirony.github.io/bounded-observer/records.html) · [R01–R13](papers/records-2026-12-22/ORDER.md) · [R14](papers/witness-2026-12-22/README.md) · [R15](papers/window-2026-12-22/README.md) · [R16–R22](papers/memory-2026-12-23/README.md) · [R23–R36](papers/renewal-2026-12-23/README.md) · [R37–R40](papers/motion-2026-12-23/README.md) · [R41–R77](papers/measure-2026-12-24/README.md) · [R78–R101](papers/return-2026-12-24/README.md) · [R102–R116](docs/observation/README.md) · [R117–R127](docs/holding/README.md) · [R128–R140](docs/signal/README.md) · [R141–R187](papers/relay-2026-12-25/README.md) · [Search the proofs](https://thantiklermcirony.github.io/bounded-observer/records.html#find) · [Reproduce R117–R127](papers/records-2026-12-25/CHECKS.md)
+[**Explore the research through 26 December**](https://thantiklermcirony.github.io/bounded-observer/records.html) · [R01–R13](papers/records-2026-12-22/ORDER.md) · [R14](papers/witness-2026-12-22/README.md) · [R15](papers/window-2026-12-22/README.md) · [R16–R22](papers/memory-2026-12-23/README.md) · [R23–R36](papers/renewal-2026-12-23/README.md) · [R37–R40](papers/motion-2026-12-23/README.md) · [R41–R77](papers/measure-2026-12-24/README.md) · [R78–R101](papers/return-2026-12-24/README.md) · [R102–R116](docs/observation/README.md) · [R117–R127](docs/holding/README.md) · [R128–R140](docs/signal/README.md) · [R141–R191](papers/relay-2026-12-25/README.md) · [Search the proofs](https://thantiklermcirony.github.io/bounded-observer/records.html#find) · [Reproduce R117–R127](papers/records-2026-12-25/CHECKS.md)
 
 <!-- observation:begin -->
+## What changes when a clock restarts?
+
+**R191 · Can waiting make one part of a record count for more?** The exchange law assigns whole counts. If the clock can start again under the same law, a change in the relative weights must clear a minimum. A continuous clock can take steps smaller than that.
+
+Take one coherent clock with continuous advances that compose by adding elapsed times. If restarts obey the law at arbitrarily short positive times, **removing a common gain leaves unitary motion**. This preserves the overlaps between states. Every finite Hermitian generator still fits. The result leaves open which interactions occur in nature.
+
+[**Compare two clocks**](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R191/index.html) · [Finite threshold in Lean](papers/relay-2026-12-25/Inside-R191/LoadLaw.lean) · [Continuous argument on paper](papers/relay-2026-12-25/Inside-R191/Clock.md) · [What was checked](papers/relay-2026-12-25/Inside-R191/Checks.md)
+
+### What can 150 separate readings predict?
+
+[R190](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R190/index.html) measures two controls separately in a simulation, then predicts the probability of one outcome when both controls act. [R191](papers/relay-2026-12-25/Inside-R191/Calibration.md) gives two other models that match all 150 readings by relaxing different assumptions. A [direct comparison](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R191/index.html) shows why two clocks with the same frequencies can disagree.
+
+| Model | A then B | B then A |
+|---|---:|---:|
+| Shared inputs and two accessible levels | 1 / 57,122 | 57,121 / 57,122 |
+| A hidden change in input alignment | 57,121 / 57,122 | 1 / 57,122 |
+| Extra levels between sampled settings | Within 0.001 of ½ | Within 0.001 of ½ |
+
+[Try reversing the order](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R190/index.html) · [Recover the input geometry](papers/relay-2026-12-25/Inside-R190/Geometry.md) · [Compare the paths directly](papers/relay-2026-12-25/Inside-R191/Compare.md) · [Check a local wave model](papers/relay-2026-12-25/Inside-R191/Field.md)
+
+**What changed in the gravity tests?** A [wave](papers/relay-2026-12-25/Inside-R188/Carrier.md) reproduces both preferred decisions in R187. [R188](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R188/index.html) tests two fresh probes under isolation assumptions. [R189](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R189/index.html) limits how well a clock can copy the target at a fixed energy allowance. [R190 corrects the interpretation](papers/relay-2026-12-25/R190.md). In the ring example the 3.75-unit cap excludes the target too. At 5 units a positive clock copies the selected channels exactly. These calculations leave the physical law of gravity open.
+
+[**R188–R191 in order**](papers/relay-2026-12-25/R188-R191.md) · [Assumptions](docs/assumptions.md) · [Lean coverage](proofs/relay141.md) · [Four studies with offline simulations](papers/Bounded-Observer-R188-R191.zip) · [SHA-256](papers/Bounded-Observer-R188-R191.zip.sha256)
+
+<details>
+<summary>R182–R187 · When the clock belongs to the experiment</summary>
+
 ## Can a clock test the law that makes it tick?
 
 Give an observer three quantum registers in a model of an expanding world. Two act as switches. The third reads how their energies affect its timing. **Two rival laws predict almost the same first reading.** Change the preparation of the reader slightly and the second reading flips sign between the laws.
@@ -25,11 +52,13 @@ Give an observer three quantum registers in a model of an expanding world. Two a
 | [Square root applied to the energy operator](papers/relay-2026-12-25/Inside-R187/Three.md) | ≈ 2 | +0.99946 |
 | [Specified additive linear drives](papers/relay-2026-12-25/Inside-R187/Three.md) | ≤ 1 | Depends on visibility |
 
-The scores are **model predictions**. A [propagating wave](papers/relay-2026-12-25/Inside-R187/Field.md) can imitate the earlier quadratic signal. Other nonlinear interactions could imitate both readings here. [Timing variations](papers/relay-2026-12-25/Inside-R187/Budget.md) can erase the difference. No physical test has been run.
+The scores are **model predictions**. A [propagating wave](papers/relay-2026-12-25/Inside-R187/Field.md) can imitate the earlier quadratic signal. The [R188 construction](papers/relay-2026-12-25/Inside-R188/Carrier.md) passes both decisions here. [Timing variations](papers/relay-2026-12-25/Inside-R187/Budget.md) can erase the difference. No physical test has been run.
 
 **How we got here.** [R182](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R182/index.html) asks what a wait costs. [R183](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R183/index.html) stores time in the relation between two clocks. [R184](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R184/index.html) gives the device its own controls. [R185](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R185/index.html) compares two clock rules. [R186](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R186/index.html) asks who can see a shared record.
 
 [Assumptions](docs/assumptions.md) · [Lean coverage](proofs/relay141.md) · [Six studies with offline experiments](papers/Bounded-Observer-R182-R187.zip) · [SHA-256](papers/Bounded-Observer-R182-R187.zip.sha256)
+
+</details>
 
 <details>
 <summary>R176–R181 · What every pair can miss</summary>
@@ -48,7 +77,7 @@ Take six coupled oscillators. Put a clock at every site. In two explicit models,
 | [An interaction invisible to pairs](papers/relay-2026-12-25/Inside-R181/Echo.md) | A separate three-clock calculation gives an error below 0.32% under either of two candidate laws after 900 independent trials with ideal controls. This is a prediction awaiting experiment. |
 | [From gravity to the clock itself](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R176/index.html) | R176 tests a gravitational wave prediction. [R177](papers/relay-2026-12-25/R177.md), [R178](papers/relay-2026-12-25/R178.md) and [R179](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R179/index.html) ask what a clock can expose in matter that appears quiet. |
 
-[**Where the assumptions enter**](docs/assumptions.md) · [Lean and written arguments](proofs/relay141.md) · [All 47 studies in this collection](papers/relay-2026-12-25/README.md)
+[**Where the assumptions enter**](docs/assumptions.md) · [Lean and written arguments](proofs/relay141.md) · [All 51 studies in this collection](papers/relay-2026-12-25/README.md)
 
 </details>
 
@@ -69,7 +98,7 @@ Take six coupled oscillators. Put a clock at every site. In two explicit models,
 | [R173 · Can a moving rod fool a clock?](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R173/index.html) | Two distinct signal comparisons recover a spacetime interval under [explicit hypotheses](papers/relay-2026-12-25/Inside-R173/Interval.lean). |
 | [R174 · What counts as balance?](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R174/index.html) | Two opposite signals can give a false balance. [Take the box apart and put it back together](papers/relay-2026-12-25/Inside-R174/Assembly.md) to test the detector weights. |
 
-[**R165–R175 in order**](papers/relay-2026-12-25/R165-R175.md) · [Lean index](proofs/relay141.md) · [Replay R175](papers/relay-2026-12-25/Inside-R175/Checks.md) · [All 47 studies](papers/relay-2026-12-25/README.md)
+[**R165–R175 in order**](papers/relay-2026-12-25/R165-R175.md) · [Lean index](proofs/relay141.md) · [Replay R175](papers/relay-2026-12-25/Inside-R175/Checks.md) · [All 51 studies](papers/relay-2026-12-25/README.md)
 
 </details>
 
@@ -668,7 +697,7 @@ The [18 December experiments](experiments/2026-12-18-records/README.md) ask whet
 
 **Gravity.** A conditional first-order equation near a rest state depends on an additional agreement between two measurements. The critical open task is to predict the body’s response and the boundary response independently in the same system. [What remains open](papers/from-inside-2026-12-17/WHAT_IS_LEFT.md)
 
-The [proof index](proofs/README.md) covers **12,457 public theorems and lemmas across 1,194 Lean files** and lists 19 private helpers separately. The [new studies](proofs/signal.md) link each Lean source to its saved report. Several statements can support a single result. The [R78–R101 verification guide](papers/return-2026-12-24/CHECKS.md) separates the local checks from the main Lean workflows.
+The [proof index](proofs/README.md) covers **12,564 public theorems and lemmas across 1,198 Lean files** and lists 19 private helpers separately. The [new studies](proofs/signal.md) link each Lean source to its saved report. Several statements can support a single result. The [R78–R101 verification guide](papers/return-2026-12-24/CHECKS.md) separates the local checks from the main Lean workflows.
 
 This is a research programme awaiting independent review. A theorem checks an implication. Nature still has to meet its assumptions. The [register](registry/claims.json) separates **P** proved under stated conditions, **D** derivation awaiting review, **H** testable hypothesis and **F** failed extension. It covers selected claims. Failures retain their names.
 
