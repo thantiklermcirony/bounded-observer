@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One beam in reverse · R192</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f3ec;color:#172b32;font:16px/1.5 system-ui,sans-serif;margin:0}
+main{max-width:1040px;padding:24px 22px;margin:auto}header,footer,.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+header,footer{padding:12px 0;border-block:1px solid #b7c4bd}header span,.tag,small{font:600 12px/1.4 ui-monospace,monospace;letter-spacing:1.5px;text-transform:uppercase}
+a{color:#095e59;text-underline-offset:4px}h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.03}
+h1{font-size:clamp(40px,6vw,68px);margin:26px 0 14px;letter-spacing:-1.5px}h2{font-size:32px;margin:12px 0}
+.lead{font-size:18px;max-width:770px;margin:0 0 22px}section{border:1px solid #bacac4;background:#fffefa;margin:18px 0 24px;border-radius:15px;padding:clamp(14px,3vw,28px)}
+.grid{display:grid;grid-template-columns:1.38fr 1fr;gap:26px;align-items:center}
+figure{margin:0;min-width:0}svg{display:block;width:100%;height:auto}svg text{font:14px system-ui,sans-serif;fill:#546568}
+button{font:inherit;font-weight:600;color:#17443f;background:transparent;padding:8px 14px;border:1px solid #94ada6;border-radius:22px;cursor:pointer}
+button[aria-pressed=true]{color:#fff;background:#075d56;border-color:#075d56}
+button:focus-visible,input:focus-visible{outline:3px solid #c57c23;outline-offset:3px}
+#choices{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 20px}
+.data{display:grid;grid-template-columns:1fr auto;gap:5px;align-items:baseline}
+.data b,.qty{font:600 24px/1.35 ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.green{color:#006961}.red{color:#aa471b}
+#verdict{padding:12px 0 0;border-top:1px solid #ced8d3;min-height:84px}
+.hint,figcaption{color:#485d60;font-size:14px}figcaption{margin:8px 0}
+.dark{color:#f5f3ec;background:#102e37}.dark .hint,.dark .tag{color:#b6d4d0}input{width:100%;accent-color:#f7a45e}
+.box{border-left:3px solid #f4a357;padding-left:20px}.num{font:500 40px/1.2 ui-monospace,monospace;color:#ffc68d}
+@media(max-width:760px){.grid{grid-template-columns:1fr;gap:12px}main{padding:16px 12px}.data b{font-size:21px}#verdict{min-height:0}}
+</style>
+<main>
+<header><span>Bounded Observer &nbsp; / &nbsp; R192</span><a href="README.md">Study guide</a></header>
+<h1>One beam in reverse</h1>
+<p class="lead">Two wave equations agree at rest and along three forward directions. They even agree on the direction and size of the current. What happens when a beam goes the other way?</p>
+<section>
+<div class="tag">01 &nbsp; / &nbsp; Synthetic comparison in energy units</div>
+<div class="grid">
+<figure><svg id="plot" viewBox="0 0 490 315" role="img" aria-label="Two predicted positive energies along the x direction. Curves touch at zero and plus four, then separate at minus four."></svg>
+<figcaption>The solid curve is the Dirac model. The dashed curve is the rival. The two other axes have identical single-axis curves in this example.</figcaption></figure>
+<div>
+<h2>Choose a beam</h2>
+<div id="choices"><button data-i="0">Rest</button><button data-i="1">+x</button><button data-i="2">+y</button><button data-i="3">+z</button><button data-i="4">−x</button></div>
+<div class="data" aria-live="polite"><span class="green">Dirac model</span><b id="dirac" class="green"></b>
+<span class="red">Rival model</span><b id="rival" class="red"></b><span>Energy gap</span><b id="gap"></b></div>
+<p id="verdict" aria-live="polite"></p>
+<a href="Components.md">Read the five-setting proof</a>
+</div></div>
+</section>
+<section class="dark">
+<div class="tag">02 &nbsp; / &nbsp; Another rival that matches every positive energy</div>
+<div class="grid"><div>
+<h2>Change the observer</h2>
+<p>A different model hides two components with zero axial current. A moving observer would have to shift those two values while keeping the spectrum of the same matrix intact.</p>
+<div class="row"><label for="speed">Relative speed in signal units</label><output class="qty" id="beta"></output></div>
+<input id="speed" type="range" min="0" max="95" value="60" aria-label="Relative speed in percent of signal speed">
+</div><div class="box">
+<div class="tag">Minimum axial current error</div>
+<div class="num" id="floor"></div>
+<p id="reason" aria-live="polite"></p>
+<div class="hint">Operator norm in calibrated units. The bound applies to an invertible transformation of the entire local record.</div>
+</div></div></section>
+<footer><a href="Unknown.md">How the geometry emerges</a><a href="FrameErrors.md">Error bounds</a><a href="Checks.md">Reproduce</a></footer>
+<p class="hint">All curves and readings are model calculations. No laboratory measurements enter this display.</p>
+</main>
+<script>
+const el=id=>document.getElementById(id), X=p=>251+45*p,Y=e=>266-(e-2.7)*62;
+const first=p=>Math.hypot(3,p), other=p=>{let d=-2.04+.16*p;return (3+d)/2+Math.hypot((3-d)/2,Math.sqrt(.8)*p)};
+function render(i){
+  let p=[0,4,4,4,-4][i],a=first(p),b=other(p);
+  for(let x of document.querySelectorAll('button'))x.setAttribute("aria-pressed",Number(x.dataset.i)===i);
+  let s='';
+  for(let j=3;j<=6;j++)s+='<path d="M40 '+Y(j)+' H467" stroke="#d7e0db"/><text x="16" y="'+(Y(j)+5)+'">'+j+'</text>';
+  s+='<text x="40" y="23">Energy</text>';
+  for(let j of [-4,-2,0,2,4])s+='<text text-anchor="middle" x="'+X(j)+'" y="283">'+j+'</text>';
+  s+='<text x="251" y="309" text-anchor="middle">Signed momentum</text>';
+  for(let [f,color,dash] of [[first,'#006961','none'],[other,'#b74915','6 6']]){
+    let d='';for(let k=-90;k<=90;k++)d+=(k===-90?'M':'L')+X(k/20)+' '+Y(f(k/20));
+    s+='<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="3.5" stroke-dasharray="'+dash+'"/>';
+  }
+  s+='<line x1="'+X(p)+'" x2="'+X(p)+'" y1="49" y2="264" stroke="#627775" stroke-dasharray="3 4"/>';
+  s+='<circle cx="'+X(p)+'" cy="'+Y(a)+'" r="8" fill="#006961" stroke="white" stroke-width="1.5"/>';
+  s+='<circle cx="'+X(p)+'" cy="'+Y(b)+'" r="5" fill="#b74915" stroke="white" stroke-width="2"/>';
+  el('plot').innerHTML=s;
+  for(let [id,n] of [['dirac',a],['rival',b],['gap',Math.abs(a-b)]])el(id).textContent=n.toFixed(5);
+  el('verdict').textContent=i===4?'Reversal separates the models. The rival falls below the required energy by 5.44%.':'Both predict the same energy and current here. Try the reversed beam (−x).';
+}
+function frame(){
+  const v=Number(el('speed').value)/100;
+  el('beta').textContent=v.toFixed(2);
+  el('floor').textContent=(v/Math.sqrt(1-v*v)).toFixed(4);
+  el('reason').textContent=v?'Both zero readings would have to move to '+v.toFixed(2)+'. An invertible change of basis cannot move either eigenvalue.':'At rest the two observers coincide. This test cannot distinguish the models.';
+}
+for(let x of document.querySelectorAll('button'))x.addEventListener('click',()=>render(Number(x.dataset.i)));
+el('speed').addEventListener('input',frame);
+render(4);frame();
+</script></html>

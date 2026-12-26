@@ -1,0 +1,102 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A clock in motion · R216</title><style>
+:root{--ink:#102c37;--green:#007267;--rust:#aa411c;--paper:#f8f7f1;--soft:#e5ece8;--rule:#b5c9c6;--grey:#48646b}*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1110px;margin:auto;padding:0 4% 32px}header,footer,.spread{display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center;gap:10px}header,footer{padding:20px 0;border-bottom:1px solid}footer{border-bottom:none;border-top:1px solid;margin-top:30px}
+.tag,.label,dt{font:600 12px/1.5 Consolas,monospace;letter-spacing:.1em;text-transform:uppercase}.brand{display:flex;align-items:center;gap:11px}h1,h2,.big{margin:8px 0;font:normal clamp(36px,5.5vw,62px)/1.05 Georgia,serif;letter-spacing:-.035em}h2{font-size:clamp(27px,3.5vw,37px)}
+h1{margin-top:27px}a{color:inherit;text-underline-offset:4px}a:hover{color:var(--rust)}p{margin:7px 0 13px}.lead{max-width:810px;font-size:18px;color:var(--grey);margin-bottom:24px}
+.demo{display:grid;grid-template-columns:1.25fr 1fr;border:1px solid var(--rule);border-top:2px solid var(--ink);background:#fffefa}
+.scene{background:#102e39;color:#fff;display:flex;flex-direction:column;justify-content:space-between;min-width:0}.scene svg{width:100%;max-height:354px;display:block}.scene,.controls,article{padding:clamp(15px,2.5vw,27px)}.scene .label{color:#9be2cf}.scene p{color:#dce8eb;font-size:14px;margin:0}.controls{min-width:0}
+label{font-weight:600}input{display:block;accent-color:var(--green);width:100%;margin:9px 0 15px;min-height:23px;cursor:pointer}button{background:none;border:1px solid var(--rule);color:inherit;font:600 14px "Segoe UI",Arial,sans-serif;padding:8px 13px;cursor:pointer}button:hover{background:var(--soft)}:focus-visible{outline:3px solid #d47842;outline-offset:3px}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:14px;border-block:1px solid var(--rule);margin:20px 0 10px;padding:13px 0}dt{font-size:11px;letter-spacing:.04em}.big{display:block;font-size:clamp(26px,3.8vw,42px);margin:3px 0 0;color:var(--green)}.rust{color:var(--rust)}.note{font-size:14px;color:var(--grey)}#band{margin:0}.bar{height:8px;background:var(--soft);margin:5px 0 15px}.bar i{display:block;height:100%;background:var(--green)}.bar i.copper{background:var(--rust)}
+section+section{margin-top:33px}.half{display:grid;grid-template-columns:1fr 1fr;border-block:1px solid var(--rule)}.half article:first-child{padding-left:0;border-right:1px solid var(--rule)}.half article:last-child{padding-right:0}strong{font-weight:650}output{color:var(--green);font-weight:600}
+@media(max-width:730px){.demo,.half{grid-template-columns:1fr}.half article:first-child{border-bottom:1px solid var(--rule);border-right:none;padding-right:0}.half article:last-child{padding-left:0}.scene svg{max-height:290px}.lead{font-size:16px}}
+
+.metrics .label{font-size:12px}.big{font-size:clamp(26px,3.5vw,39px)}.scene svg{max-height:385px}button[aria-pressed=true]{color:white;background:var(--green)}.read{font-size:17px;padding:11px 0;border-block:1px solid var(--rule)}#force{color:var(--rust)}#position{font:14px Consolas,monospace}#plot{background:#102e39} .controls{align-self:center}
+
+.choices{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 18px}.scene{gap:12px}.scene canvas{width:100%;display:block}.scene #bars{max-height:330px}
+.big{font-size:clamp(24px,3vw,34px)}.controls{padding:20px}.controls p:last-child{margin-bottom:0}.legend{font:14px/1.4 "Segoe UI",Arial,sans-serif;color:#ceeee7}.legend b{color:#ffb283}button{border-radius:4px}button[aria-pressed=true]{background:#146958}.small{font-size:14px;color:var(--grey)}h2{margin:10px 0}.stripe{height:7px;background:linear-gradient(to right,#0d2538,#076a78,#73c8bb,#ffe888,#e17546);margin:7px 0}.scene .tag{color:#a4ded2}.panel{margin-top:32px}#status{color:#ffd6b1}#sky{cursor:crosshair;touch-action:manipulation}#tighter,#peak{color:#a43c1a}#skyRead{min-height:45px}.stamp{border:1px solid var(--rule);padding:9px;background:var(--soft);font-size:14px}
+
+#match{font-size:20px;font-family:Georgia,serif;margin:3px 0}.up{color:#7ee2c7}.dn{color:#ffb589}.focus{font:600 13px/1.45 Consolas,monospace}.scene .small{font-size:14px}.scene svg{max-height:325px}.axis{font:14px Consolas,monospace;fill:#daeceb}.key{display:flex;gap:5px 18px;flex-wrap:wrap;font-size:14px}.key b{font-weight:500}.scene{gap:6px}.controls{padding:21px}.controls .metrics{margin:13px 0}.controls .note{line-height:1.4}#speed{margin:5px 0}.choices{margin:5px 0 16px}.choices button{flex:1;padding:7px 3px}.choice{font-variant-numeric:tabular-nums}#settings{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}#settings button{padding:6px 1px;font:15px Consolas,monospace}#answer{margin-top:9px}.half article{min-width:0}p.summary{margin-bottom:10px}.nudge{font-size:15px;font-weight:600;margin:13px 0 4px}.texture{display:grid;grid-template-columns:repeat(2,1fr);align-items:start;margin:19px 0 12px;gap:12px}.texture span{border-top:3px solid var(--green);padding-top:7px}.texture span+span{border-color:var(--rust)}@media(max-width:400px){.scene,.controls{padding:13px}.choices button{font-size:13px}.labels{font-size:11px}.texture{gap:6px}.texture .big{font-size:23px}.scene .small{font-size:13px}}
+</style></head><body><main>
+<header><span class="tag">The Bounded Observer &nbsp; / &nbsp; R216</span><a href="README.md">Research guide ↗</a></header>
+<h1>Can two clocks travel as one?</h1>
+<p class="lead">Two bound fields move together. One carries signals twice as fast as the other. Change their speed to see which rotation rates can stay together, and when matching rates become impossible.</p>
+<section class="demo"><div class="scene">
+<div class="spread"><span class="tag">Rate of field 2 / rate of field 1</span><span class="focus" id="sample"></span></div>
+<svg id="plot" viewBox="0 0 482 304" role="img" aria-label="Possible rate ratios and equal-charge limit as the speed of the bound pair increases"></svg>
+<div class="key"><span class="up">▧ &nbsp;Allowed pairs</span><b class="dn">● &nbsp;Equal-charge limit</b><span>┄ &nbsp;Matched rates</span></div>
+<p id="match" aria-live="polite"></p><p class="small">The shaded region excludes its edges. The dashed line leaves it at √(4/7), about 75.59% of the slower front speed.</p></div>
+<div class="controls">
+<div class="spread"><label for="speed">Speed of the pair</label><output id="pct" for="speed">80%</output></div>
+<input type="range" id="speed" min="0" max="90" step="0.01" value="80">
+<div class="choices" id="shortcuts"><button>Rest</button><button>50%</button><button>Cutoff</button><button>80%</button></div>
+<div class="label">Rate limits · edges excluded</div><span class="big" id="band"></span>
+<div class="metrics"><div><div class="label">Equal-charge limit</div><span class="big rust" id="z"></span></div><div><div class="label">Signal ratio J</div><span class="big" id="j"></span></div></div>
+<p class="summary">Fix both charges at 10¹⁰ model units. The minimum-cost pair has a rate ratio within <strong id="box"></strong> by the finite-size estimate.</p>
+<p class="note">Independent rotations with attraction ¼. The two fields interact through intensity. Reading the rotations requires phase comparisons. <a href="Pair.md">Derivation&nbsp;↗</a></p></div></section>
+<section class="half"><article><div class="label">01 &nbsp; / &nbsp; Signals and clocks</div><h2>Two ways to test a prediction</h2>
+<p class="summary">Four stations exchange signals of each kind. Round-trip times along their six edges give two matrices. The ratio of their determinants, J, cancels the shape of the array and the units of its clocks.</p>
+<div class="texture"><span><small class="label">From signals</small><b class="big" id="measured"></b><small>Fourth root of J / 64</small></span><span><small class="label">From rotations</small><b class="big rust" id="centre"></b><small>Product of rate limits</small></span></div>
+<p class="note">In this example the two calculations must agree. Both use the same model here. Independent measurements could put their agreement to the test.</p>
+<a href="Bridge.md">What would force agreement? ↗</a></article>
+<article><div class="label">02 &nbsp; / &nbsp; A different pair of fields</div><h2>Eight tests can miss a difference</h2>
+<p class="summary">Here a directional term mixes the y and z axes. Try nine motions of a reference laboratory. For identical geometry each comparison would read 1.</p>
+<div id="settings" aria-label="Nine test velocities"></div><p class="stamp" id="answer" aria-live="polite"></p>
+<a href="Radar.md">Read the four-site test ↗</a></article></section>
+<section><h2>What if charge can pass between fields?</h2>
+<p class="slim">Adding a phase-sensitive interaction changes the prediction. With sufficient charge, the two fields can rotate together at any speed below the slower front. Near that limit the minimum charge grows without bound. The graph above applies only to the independent rotations.</p>
+<a href="Law.md">Finite charge theorem ↗</a> &nbsp; · &nbsp; <a href="Limit.md">The cost of motion ↗</a> &nbsp; · &nbsp; <a href="Beats.md">The two-wave counterexample ↗</a></section>
+<footer><span class="tag">Analytical draft · Model calculations</span><a href="Checks.md">Verification</a></footer>
+</main><script>
+const el=id=>document.getElementById(id), crit=Math.sqrt(4/7), presets=[0,.5,crit,.8];
+function values(b){
+ const s=b*b, t=Math.sqrt(1-s), u=Math.sqrt(1-s/4), c=u*u/(t*t);
+ let l=0,h=1,p,x,y;
+ for(let n=0;n<56;n++){
+  p=(l+h)/2;x=Math.sqrt(1-p*p/2);y=Math.sqrt(1-(1-p)**2/2);
+  if(t*p*y<u*(1-p)*x)l=p;else h=p;
+ }
+ const K=Math.PI**2/2*((3-s)*t/x+(12-s)*u/y),L=(8*K*1e10/.75)**.2;
+ const eps=K/L**2+.25*L**3/(4e10), e=Math.sqrt(2*eps/t),f=Math.sqrt(2*eps/u);
+ if(eps>=t*(1-x)+u*(1-y))throw Error("insufficient charge");
+ const lower=u*Math.max(Math.SQRT1_2,y-f)/(t*Math.min(1,x+e));
+ const upper=u*Math.min(1,y+f)/(t*Math.max(Math.SQRT1_2,x-e));
+ return {b,c,z:u*y/(t*x),lo:Math.sqrt(c/2),hi:Math.sqrt(2*c),j:((4-s)/(1-s))**4/4,lower,upper};
+}
+
+const path=Array.from({length:181},(_,i)=>values(i/200)),X=x=>40+460*x,Y=y=>258-79*(y-.5);
+function draw(b){
+ const v=values(b),fix=x=>x.toFixed(3);
+ const points=(k,n=path)=>n.map(r=>X(r.b)+','+Y(r[k])).join(' ');
+ let html='<g class="axis">';
+ for(let y=.5;y<=3;y+=.5)html+='<path stroke="#46616d" d="M40 '+Y(y)+'h414"/><text x="30" y="'+(Y(y)+4)+'" text-anchor="end">'+y.toFixed(1)+'</text>';
+ for(let a=0;a<=90;a+=15)html+='<text x="'+X(a/100)+'" y="280" text-anchor="middle">'+a+'%</text>';
+ html+='<text x="248" text-anchor="middle" y="302">Speed relative to slower front</text></g>';
+ html+='<polygon points="'+points('lo')+' '+points('hi',[...path].reverse())+'" fill="#237064"/>';
+ for(let k of ['hi','lo','z'])html+='<polyline stroke="'+(k=='z'?'#ffb589':'#86dac7')+'" points="'+points(k)+'" stroke-width="'+(k=='z'?3:1.5)+'" fill="none"/>';
+ html+='<path stroke="#fff" stroke-width="1.5" stroke-dasharray="5 4" d="M40 '+Y(1)+'h414"/>';
+ html+='<path stroke="#a6cfc8" stroke-dasharray="2 4" d="M'+X(crit)+' 24V258"/>';
+ html+='<text class="axis" x="'+(X(crit)-9)+'" y="37" text-anchor="end">cutoff</text>';
+ html+='<path stroke="#fff" d="M'+X(b)+' '+Y(v.hi)+'V'+Y(v.lo)+'"/>';
+ for(let k of ['hi','lo','z'])html+='<circle stroke="'+(k=='z'?'#102e39':'#9becd7')+'" stroke-width="2" r="'+(k=='z'?6:4)+'" cx="'+X(b)+'" cy="'+Y(v[k])+'" fill="'+(k=='z'?'#ffb589':'#102e39')+'"/>';
+ el('plot').innerHTML=html;
+ el('pct').textContent=(b*100).toFixed(2)+'%';el('sample').textContent='b = '+b.toFixed(4);
+ el('band').textContent=fix(v.lo)+' – '+fix(v.hi);el('z').textContent=fix(v.z);el('j').textContent=v.j.toFixed(2);
+ el('box').textContent=(Math.floor(v.lower*100)/100).toFixed(2)+' to '+(Math.ceil(v.upper*100)/100).toFixed(2);
+ el('measured').textContent=fix((v.j/64)**.25);el('centre').textContent=fix(v.hi*v.lo);
+ el('match').className=b<crit?'up':'dn';
+ el('match').textContent=b<crit?'A matched pair is possible.':(b===crit?'The edge itself is excluded.':'The two rates must differ.');
+ document.querySelectorAll('#shortcuts button').forEach((o,i)=>o.setAttribute('aria-pressed',Math.abs(presets[i]-b)<1e-10));
+}
+document.querySelectorAll('#shortcuts button').forEach((o,i)=>o.onclick=()=>{el('speed').value=100*presets[i];draw(presets[i])});
+el('speed').oninput=e=>draw(+e.target.value/100);
+const names=['+x','−x','+y','−y','+z','−z','x + y','x + z','y + z'];
+function pick(i){
+ const x=[.1,-.1,0,0,0,0,.1,.1,0][i],y=[0,0,.1,-.1,0,0,.1,0,.1][i],z=[0,0,0,0,.1,-.1,0,.1,.1][i];
+ const result=1-.6*y*z/(1-x*x-y*y-z*z);
+ el('answer').textContent='Setting '+(i+1)+' of 9  ·  '+result.toFixed(6)+(result===1?'  ·  No difference detected.':'  ·  The mixed direction reveals the difference.');
+ document.querySelectorAll('#settings button').forEach((o,j)=>o.setAttribute('aria-pressed',i===j));
+}
+names.forEach((n,i)=>{const o=document.createElement('button');o.textContent=n;o.onclick=()=>pick(i);el('settings').append(o)});
+draw(.8);pick(0);
+</script></body></html>

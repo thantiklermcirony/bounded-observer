@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which gravity wrote this record? · R228</title>
+<style>
+:root{--ink:#172c32;--paper:#f6f4ee;--muted:#52656b;--e:#036e70;--f:#ad461e;--line:#c7cfcc}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1060px;padding:28px clamp(15px,4vw,48px) 70px;margin:auto}header{border-top:4px solid var(--ink);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:12px}
+header,small,.cap{font:bold 12px/1.5 system-ui;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.05;letter-spacing:-.035em;margin:26px 0 12px}
+h1{font-size:clamp(36px,6vw,62px)}h2{font-size:clamp(27px,4vw,36px)}
+p{margin:10px 0;max-width:77ch}.lead{font-size:18px}.row{display:flex;gap:10px;flex-wrap:wrap;margin:25px 0 16px}
+button{font:600 15px system-ui;border:1px solid var(--line);color:var(--ink);background:transparent;cursor:pointer;padding:11px 14px;border-radius:5px}
+button:hover{border-color:var(--e)}button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
+label{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:15px;font-weight:600;flex-wrap:wrap}
+output,b,.number{font-variant-numeric:tabular-nums}
+input[type=range]{accent-color:var(--e);width:100%;margin:14px 0;cursor:pointer}
+.grid,.duo{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.grid{grid-template-columns:1.55fr 1fr;align-items:start}
+.grid>*,.duo>*{min-width:0}
+.chart{border:1px solid var(--line);background:#fffefa;border-radius:9px;padding:18px}
+.pair{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.e{color:var(--e)}.f{color:var(--f)}
+.number{font:600 clamp(17px,2.3vw,22px)/1.5 ui-monospace,monospace}
+aside{padding:3px 0}
+.caption,footer{font-size:14px;color:var(--muted)}
+#axis{width:100%;display:block;margin-bottom:4px}
+#gap{font:600 24px/1.5 ui-monospace,monospace}
+section{margin-top:30px;border-top:1px solid var(--line);padding-top:3px}
+.track{height:10px;border-radius:5px;background:#dde4df;margin:12px 0 8px;overflow:hidden}
+.fill{height:100%}.dark{background:var(--ink);border-radius:8px;color:white;padding:14px 18px;margin:14px 0}
+.dark strong{color:#a9e1d6}a{color:var(--e)}
+footer{margin-top:28px;border-top:1px solid var(--line);padding-top:18px}
+@media(max-width:720px){.grid,.duo{grid-template-columns:1fr;gap:12px}.row{gap:6px}button{font-size:14px;padding:9px}.chart{padding:12px}}
+</style>
+<main>
+<header><span>The Bounded Observer &nbsp; / &nbsp; R228</span><span>Simulated histories · 26 Dec 2026</span></header>
+<h1>Which gravity wrote this record?</h1>
+<p class="lead">Two expanding worlds begin with the same geometry and initial stress. Each contains waves that leave a mark in matter. Change how the mark is written and see whether a reader could tell the worlds apart.</p>
+<div class="row" aria-label="Select instrument">
+<button id="m0" aria-pressed="true">Use material density</button>
+<button id="m1" aria-pressed="false">Add wave readings</button>
+<button id="m2" aria-pressed="false">Reverse the early sign</button>
+</div>
+<div class="grid">
+<div class="chart">
+<div class="pair e"><strong>Einstein</strong><span class="number" id="ev"></span></div>
+<svg viewBox="0 0 480 155" role="img" id="axis" aria-label="Two phase readings and their possible ranges in radians"></svg>
+<div class="pair f"><strong>Curvature squared</strong><span class="number" id="fv"></span></div>
+<p class="caption">Horizontal position shows the final phase in radians. Pale bands span 41 simulated starting angles per law. The scale changes with the detector.</p>
+</div>
+<aside>
+<label class="e" for="a">Einstein angle <output id="ao"></output></label>
+<input id="a" type="range" min="-20" max="20" value="0" step="1">
+<label class="f" for="b">Second law angle <output id="bo"></output></label>
+<input id="b" type="range" min="-20" max="20" value="0" step="1">
+<div class="pair"><button id="match">Make the records match</button><button id="reset">Reset</button></div>
+<p class="caption">These angles change the initial motion of the waves while preserving their total energy. The match uses an extra calculation between slider steps.</p>
+</aside></div>
+<div class="dark" aria-live="polite"><div class="pair"><strong>Phase separation</strong><span id="gap"></span></div><p id="why"></p></div>
+<section>
+<h2>How many tags does it take?</h2>
+<p>The density detector stops writing as the fluid expands. Each sampled tag gives one yes or no result. Choose the second law when at least two tags click. Otherwise choose Einstein.</p>
+<p class="caption">This panel always uses the density detector at the two selected angles, with independent tags and no extra phase error. The curves above may use a different detector.</p>
+<div class="grid" style="margin-top:18px">
+<div class="chart">
+<label for="n">Tags read <output id="no"></output></label>
+<input id="n" type="range" min="1" max="1536" value="768" step="1">
+<div class="pair e"><strong>Correct if Einstein</strong><b id="ea"></b></div>
+<div class="track"><div class="fill" style="background:var(--e)" id="eb"></div></div>
+<div class="pair f"><strong>Correct if curvature squared</strong><b id="fa"></b></div>
+<div class="track"><div class="fill" style="background:var(--f)" id="fb"></div></div>
+<button id="restore">Use 768 tags</button>
+</div>
+<aside><small>Separate worst-case bound</small><h2 style="margin:6px 0">Above 99.22%</h2>
+<p>With 768 tags the lower bound holds for either model at every allowed angle, even with up to 0.01 radian of final phase error per tag. The calculation uses interval arithmetic over the full angle range.</p>
+</aside></div>
+</section>
+<footer>These tests compare two specified mathematical models under classical mean feedback. They have no measured data. A broader family can be arbitrarily hard to distinguish. Changing tag count changes the sample used for reading, with enough tags assumed available. The paper gives a consistent matter budget for 768.
+<p><a href="Experiment.md">Read the experiment</a> · <a href="OneLine.md">Ideal law selection</a> · <a href="Checks.md">Audit and limitations</a></p></footer>
+</main>
+<script type="application/json" id="records">{"path":[[[0.9757311701,0.7680555947,-0.2752885821,0.858939565],[0.9754341318,0.7673688248,-0.2752885373,0.8591388356],[0.9751355911,0.7666783601,-0.2752881672,0.8593400836],[0.974835576,0.7659842686,-0.2752874723,0.8595432927],[0.974534115,0.7652866186,-0.2752864532,0.8597484459],[0.9742312362,0.7645854789,-0.2752851108,0.8599555261],[0.9739269685,0.7638809185,-0.2752834456,0.8601645163],[0.9736213403,0.7631730066,-0.2752814585,0.8603753987],[0.9733143806,0.762461813,-0.2752791503,0.8605881559],[0.9730061183,0.7617474077,-0.2752765218,0.8608027698],[0.9726965826,0.7610298609,-0.2752735739,0.8610192223],[0.9723858027,0.7603092432,-0.2752703075,0.861237495],[0.9720738079,0.7595856254,-0.2752667236,0.8614575694],[0.9717606277,0.7588590789,-0.2752628232,0.8616794266],[0.9714462918,0.758129675,-0.2752586074,0.8619030477],[0.9711308298,0.7573974854,-0.2752540772,0.8621284133],[0.9708142718,0.7566625822,-0.2752492337,0.8623555041],[0.9704966475,0.7559250376,-0.275244078,0.8625843004],[0.9701779872,0.755184924,-0.2752386115,0.8628147822],[0.969858321,0.7544423144,-0.2752328352,0.8630469295],[0.9695376793,0.7536972817,-0.2752267505,0.863280722],[0.9692160925,0.7529498991,-0.2752203586,0.8635161391],[0.968893591,0.75220024,-0.275213661,0.86375316],[0.9685702056,0.7514483783,-0.2752066588,0.8639917639],[0.968245967,0.7506943877,-0.2751993536,0.8642319295],[0.967920906,0.7499383423,-0.2751917468,0.8644736355],[0.9675950536,0.7491803166,-0.2751838399,0.8647168603],[0.9672684408,0.7484203849,-0.2751756342,0.8649615821],[0.9669410986,0.747658622,-0.2751671315,0.8652077789],[0.9666130583,0.7468951028,-0.2751583332,0.8654554284],[0.9662843513,0.7461299022,-0.2751492409,0.8657045083],[0.9659550088,0.7453630955,-0.2751398563,0.8659549959],[0.9656250623,0.744594758,-0.2751301811,0.8662068685],[0.9652945434,0.7438249653,-0.2751202168,0.8664601029],[0.9649634837,0.743053793,-0.2751099653,0.866714676],[0.9646319148,0.7422813169,-0.2750994282,0.8669705643],[0.9642998686,0.741507613,-0.2750886074,0.8672277442],[0.9639673768,0.7407327572,-0.2750775047,0.867486192],[0.9636344713,0.7399568257,-0.2750661218,0.8677458835],[0.9633011841,0.7391798949,-0.2750544607,0.8680067945],[0.9629675473,0.7384020411,-0.2750425232,0.8682689008]],[[1.1957812993,0.759426851,-0.2803828919,1.3426147567],[1.1952561403,0.7587095234,-0.2803954676,1.3426997307],[1.1947280909,0.7579884782,-0.2804076832,1.3427855755],[1.1941972034,0.7572637865,-0.2804195382,1.3428722829],[1.1936635304,0.7565355198,-0.2804310317,1.3429598445],[1.1931271245,0.7558037502,-0.2804421634,1.3430482517],[1.1925880388,0.7550685498,-0.2804529325,1.3431374959],[1.1920463266,0.7543299911,-0.2804633388,1.3432275684],[1.1915020415,0.753588147,-0.2804733817,1.3433184604],[1.1909552372,0.7528430906,-0.2804830609,1.343410163],[1.1904059678,0.7520948955,-0.2804923761,1.3435026673],[1.1898542876,0.7513436353,-0.280501327,1.3435959642],[1.189300251,0.7505893841,-0.2805099133,1.3436900444],[1.1887439128,0.7498322162,-0.2805181349,1.3437848988],[1.188185328,0.7490722061,-0.2805259917,1.3438805181],[1.1876245517,0.7483094288,-0.2805334837,1.3439768927],[1.1870616393,0.7475439592,-0.2805406107,1.3440740132],[1.1864966465,0.7467758727,-0.2805473728,1.34417187],[1.1859296289,0.7460052449,-0.2805537702,1.3442704533],[1.1853606426,0.7452321517,-0.2805598029,1.3443697536],[1.1847897438,0.744456669,-0.280565471,1.3444697608],[1.1842169887,0.7436788732,-0.2805707749,1.344570465],[1.1836424341,0.7428988407,-0.2805757148,1.3446718564],[1.1830661365,0.7421166482,-0.280580291,1.3447739247],[1.1824881528,0.7413323725,-0.2805845039,1.3448766598],[1.1819085402,0.7405460908,-0.2805883538,1.3449800514],[1.1813273557,0.7397578804,-0.2805918413,1.3450840893],[1.1807446568,0.7389678186,-0.2805949668,1.3451887629],[1.180160501,0.7381759831,-0.2805977309,1.345294062],[1.1795749459,0.7373824516,-0.2806001342,1.3453999758],[1.1789880493,0.736587302,-0.2806021772,1.3455064939],[1.1783998691,0.7357906126,-0.2806038608,1.3456136054],[1.1778104634,0.7349924614,-0.2806051856,1.3457212997],[1.1772198902,0.7341929268,-0.2806061523,1.3458295659],[1.176628208,0.7333920873,-0.2806067619,1.345938393],[1.1760354749,0.7325900215,-0.280607015,1.3460477702],[1.1754417496,0.7317868081,-0.2806069127,1.3461576865],[1.1748470907,0.7309825259,-0.2806064559,1.3462681306],[1.1742515567,0.7301772538,-0.2806056455,1.3463790914],[1.1736552065,0.7293710709,-0.2806044826,1.3464905578],[1.1730580988,0.7285640563,-0.2806029682,1.3466025184]]],"tie":[1.1915821229,0.7536972817,-0.2804719298,1.3433050629]}</script>
+<script>
+const $=id=>document.getElementById(id),data=JSON.parse($('records').textContent);
+let mode=0,tie=false;
+function draw(){
+ const i=+$('a').value,j=+$('b').value;
+ const a=data.path[0][20+i],b=tie?data.tie:data.path[1][20+j];
+ const rows=[a,b],bins=data.path.map(h=>h.map(z=>z[mode]));
+ $('ao').textContent=(i/100).toFixed(2)+' rad';
+ $('bo').textContent=(tie?'−0.121468…':(j/100).toFixed(2))+' rad';
+ for(let m=0;m<=2;m++)$('m'+m).setAttribute('aria-pressed',String(mode===m));
+ let low=Math.min(...bins.flat()),high=Math.max(...bins.flat());
+ const x=v=>60+360*(v-low)/(high-low);
+ let svg='<line x1="18" x2="462" y1="77" y2="77" stroke="#aabbb8"/>';
+ for(let k=0;k<=3;k++){
+  let t=low+(high-low)*k/3,u=x(t);
+  svg+='<text x="'+u+'" y="86" fill="#3e555b" font-family="monospace" font-size="20" text-anchor="middle" stroke="#fffefa" stroke-width="7" paint-order="stroke">'+t.toFixed(4)+'</text>';
+ }
+ for(let k=0;k<=1;k++){
+  let key=k?'f':'e',col=k?'#ad461e':'#036e70',h=k?125:30;
+  let r=rows[k][mode],left=x(Math.min(...bins[k])),right=x(Math.max(...bins[k]));
+  $(key+'v').textContent=r.toFixed(7);
+  svg+='<rect x="'+left+'" width="'+(right-left)+'" y="'+(h-10)+'" rx="8" height="20" fill="'+col+'" opacity=".19"/>';
+  svg+='<line x1="'+x(r)+'" x2="'+x(r)+'" y1="'+h+'" y2="'+(k?99:56)+'" stroke="'+col+'" stroke-width="2"/><circle r="9" cx="'+x(r)+'" cy="'+h+'" fill="'+col+'"/>';
+ }
+ $('axis').innerHTML=svg;
+ let gap=Math.abs(a[mode]-b[mode]);
+ $('gap').textContent=gap<1e-8?'0 at the match':gap.toFixed(7)+' rad';
+ $('why').textContent=mode===0?'A change in local density closes the record. The two ranges stay apart even when the wave motion is uncertain.':mode===2?'Flipping the early sign separates the two ranges, including the pair that defeated ordinary addition.':tie?'An allowed change of the starting motion exactly cancels the difference. Keep these angles and switch detectors.':'The ranges overlap. Try the matching pair to see why one accumulated phase can be ambiguous.';
+ let n=+$('n').value;
+ $('no').textContent=n;
+ for(let k=0;k<2;k++){
+  let key=k?'f':'e',p=Math.sin((rows[k][0]-.97)/2)**2;
+  let miss=(1-p)**(n-1)*(1+(n-1)*p),correct=100*(k?1-miss:miss);
+  $(key+'a').textContent=correct.toFixed(3)+'%';
+  $(key+'b').style.width=correct+'%';
+ }
+}
+for(let m=0;m<=2;m++)$('m'+m).onclick=()=>{mode=m;draw()};
+for(let key of ['a','b'])$(key).oninput=()=>{tie=false;draw()};
+$('n').oninput=draw;
+$('restore').onclick=()=>{$('n').value=768;draw()};
+$('match').onclick=()=>{mode=1;tie=true;$('a').value=0;$('b').value=-12;draw()};
+$('reset').onclick=()=>{mode=0;tie=false;$('a').value=$('b').value=0;$('n').value=768;draw()};
+draw();
+</script></html>

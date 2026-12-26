@@ -1,0 +1,110 @@
+<!doctype html><html lang="en"><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When does gravity leave enough clues? · R229</title>
+<style>
+:root{--ink:#132c36;--gray:#4d656a;--line:#baccc9;--sea:#006d6c;--rust:#aa4527}
+*{box-sizing:border-box}body{background:#f4f4ef;margin:0;color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{margin:auto;max-width:1110px;padding:28px clamp(14px,4vw,46px) 55px}h1,h2{font-weight:500;letter-spacing:-.035em;font-family:Georgia,serif;line-height:1.07;margin:20px 0 12px}
+h1{font-size:clamp(36px,5vw,58px)}h2{font-size:clamp(28px,4vw,36px)}
+p{max-width:78ch;margin:8px 0 15px}a{color:var(--sea)}
+.top,small{color:var(--gray);font:700 12px/1.6 system-ui;text-transform:uppercase;letter-spacing:.1em}
+.top,.row{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px}
+.top{border-top:4px solid var(--ink);padding-top:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start;margin-top:26px}
+.grid>*{min-width:0}.card{background:#fffefa;border:1px solid var(--line);border-radius:8px;padding:clamp(12px,2vw,22px)}
+label{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;font-weight:600}
+input{width:100%;margin:16px 0;accent-color:var(--sea)}output,b,.num{font-variant-numeric:tabular-nums}
+button{background:transparent;font:600 14px system-ui;padding:9px 11px;border:1px solid #a4bcb8;border-radius:5px;color:var(--ink);cursor:pointer}
+button:hover,button:focus-visible{outline:2px solid var(--sea)}button[aria-pressed=true]{background:var(--ink);color:white}
+.modes{display:flex;flex-wrap:wrap;gap:6px}
+.meta,footer{font-size:14px;color:var(--gray)}.figures{background:var(--ink);color:white;padding:15px 18px;border-radius:8px;margin:18px 0}
+#rank{font-size:38px;font-weight:600;line-height:1.3;color:#a8e9d7}
+#note{font-size:15px;margin:8px 0 0}
+#mat{display:grid;grid-template-columns:1.16fr repeat(10,1fr);gap:2px;width:100%;align-items:center;margin:14px 0;font:500 clamp(10px,1.5vw,13px) ui-monospace,monospace;text-align:center}
+#mat button{aspect-ratio:1.26;border-radius:2px;padding:0;border:0;font-weight:700;display:block;font-family:monospace;width:100%;line-height:1}
+#mat button:hover,#mat button:focus-visible,#mat button.on{outline:2px solid var(--ink);z-index:1}
+#detail{background:#eff1eb;font:14px/1.45 ui-monospace,monospace;padding:8px 10px;border-radius:4px}
+#key{font-size:13px;color:var(--gray);line-height:1.5}
+.teal{color:var(--sea)}.orange{color:var(--rust)}
+#probe{padding:12px 0;border-block:1px solid var(--line);margin-top:20px}
+#probe p{margin:5px 0}.stamp{padding:4px 7px;font-size:13px;border-radius:4px;background:#d8efe6;color:#07594f}
+footer{border-top:1px solid var(--line);padding-top:16px;margin-top:36px}
+@media(max-width:780px){.grid{grid-template-columns:1fr;gap:18px}#mat{font-size:clamp(10px,2.6vw,14px)}#mat button{max-height:38px}}
+</style>
+<main>
+<div class="top"><span>The Bounded Observer / R229</span><span>Mathematical experiment · 26 December 2026</span></div>
+<h1>When does gravity leave enough clues?</h1>
+<p>Keep the starting expansion at the centre fixed. Change how it varies across the room. Which terms of a proposed gravity law could an ideal local observer tell apart?</p>
+<div class="grid">
+<div>
+<label for="s">Spatial variation <output id="sval"></output></label>
+<input id="s" type="range" min="0" max="400" step="1" value="100">
+<div class="modes">
+<button id="flat">Uniform</button><button id="first">First loss</button><button id="ref">Reference</button><button id="second">Second loss</button>
+</div>
+<div class="figures" aria-live="polite">
+<div class="row"><strong>Independent equations</strong><span id="rank"></span></div>
+<p id="note"></p></div>
+<div class="row"><span>Scalar curvature R</span><b>−0.375</b></div>
+<div class="row"><span>Oriented curvature P</span><b id="pv"></b></div>
+<div class="row"><span>Two-variable test</span><b id="minor"></b></div>
+<div id="probe"></div>
+<p class="meta">The special settings select exact roots. The displayed strengths and matrix entries are rounded. Rank comes from an exact polynomial calculation, including the roots.</p>
+</div>
+<div class="card">
+<div class="row"><strong>Response at the centre</strong><small>10 × 10</small></div>
+<div id="mat" aria-label="Gravity response matrix"></div>
+<div class="row" id="key"><span class="orange">− Negative</span><span>Blank is zero</span><span class="teal">+ Positive</span></div>
+<p class="meta">Rows are spacetime components. Columns are possible contributions to the field equation. Colour intensity is relative to each column. Select a square for its value.</p>
+<div id="detail"></div>
+</div>
+</div>
+<h2>What a full set of clues buys</h2>
+<p>The record distinguishes seven nonlinear derivative terms from the Einstein term and two contributions of the recording material. The exact reference data are generated in Einstein gravity. All seven nonlinear terms recover as zero there.</p>
+<p>With full rank on an open patch, any matching action in the specified two-variable family reduces there to Einstein’s form, a constant and a term with no local force. The calculation assumes a shared wave law, ideal measurements and no extra directional stress.</p>
+<p class="meta">Exact rank can overstate practical precision. At the reference setting the column-scaled inverse has a maximum absolute row sum above 1,856. The display does not simulate measurement noise.</p>
+<footer><a href="Position.md">Two exceptional settings</a> · <a href="Action.md">Derivation and limits</a> · <a href="Event.md">Initial data</a> · <a href="Checks.md">Run the checks</a></footer>
+</main>
+<script type="application/json" id="data">{"center":[[[1.0],[10.8125],[-801.0,0.0,80.0],[0.0,-7084.0,0.0,32.0],[0.0,0.0,-512.0,0.0,-512.0],[0.0,0.0,-72.0],[0.0,0.0,0.0,4448.0],[0.0,0.0,0.0,0.0,-124928.0],[0.0,0.0,0.0,0.0,0.0,-8192.0],[1.0]],[[],[],[0.0,-30.0],[0.0,0.0,-1306.6666666666667],[0.0,0.0,0.0,72961.33333333333],[0.0,-267.0],[0.0,0.0,-16168.0],[0.0,0.0,0.0,302464.0],[0.0,0.0,0.0,0.0,3614720.0],[]],[[],[],[0.0,122.0],[0.0,0.0,-8250.666666666666],[0.0,0.0,0.0,-52042.666666666664],[0.0,1068.0],[0.0,0.0,-31048.0],[0.0,0.0,0.0,-625280.0],[0.0,0.0,0.0,0.0,-2158592.0],[]],[[],[],[0.0,-36.0],[0.0,0.0,-4208.0],[0.0,0.0,0.0,64500.0],[0.0,-267.0],[0.0,0.0,-24624.0],[0.0,0.0,0.0,197888.0],[0.0,0.0,0.0,0.0,2951168.0],[]],[[-1.0],[3.7291666666666665],[-1586.9453125,0.0,16.0],[0.0,-16809.552083333332,0.0,1930.6666666666667],[0.0,0.0,159101.0,0.0,-12074.666666666666],[-17822.25,0.0,68.0],[0.0,-246174.0,0.0,-5856.0],[0.0,0.0,-119280.0,0.0,198656.0],[0.0,0.0,0.0,5872640.0,0.0,106496.0],[]],[[],[0.25],[0.0,0.0,-4.0],[0.0,11028.947916666666,0.0,-600.0],[0.0,0.0,206320.16666666666,0.0,-12330.666666666666],[0.0,0.0,16.0],[0.0,73825.5,0.0,64.0],[0.0,0.0,1562552.0,0.0,-32256.0],[0.0,0.0,0.0,8051200.0,0.0,-303104.0],[]],[[],[0.25],[0.0,0.0,-2.0],[0.0,22535.895833333332,0.0,-1200.0],[0.0,0.0,115134.33333333333,0.0,-16469.333333333332],[0.0,0.0,-4.0],[0.0,159666.0,0.0,96.0],[0.0,0.0,1856080.0,0.0,-66560.0],[0.0,0.0,0.0,3902464.0,0.0,663552.0],[]],[[-1.0],[3.7291666666666665],[-1720.4453125,0.0,40.0],[0.0,-49164.895833333336,0.0,2794.6666666666665],[0.0,0.0,-285975.3333333333,0.0,22613.333333333332],[-17822.25,0.0,8.0],[0.0,-458706.0,0.0,1056.0],[0.0,0.0,-3922336.0,0.0,38912.0],[0.0,0.0,0.0,-11139072.0,0.0,106496.0],[]],[[],[0.25],[0.0,0.0,-4.0],[0.0,9803.947916666666,0.0,-600.0],[0.0,0.0,144404.16666666666,0.0,-9770.666666666666],[0.0,0.0,16.0],[0.0,73024.5,0.0,576.0],[0.0,0.0,1316216.0,0.0,-64000.0],[0.0,0.0,0.0,5929472.0,0.0,-73728.0],[]],[[-1.0],[3.7291666666666665],[-1853.9453125,0.0,48.0],[0.0,-21003.552083333332,0.0,2442.6666666666665],[0.0,0.0,126362.33333333333,0.0,-11050.666666666666],[-17822.25,0.0,68.0],[0.0,-243504.0,0.0,-6112.0],[0.0,0.0,-163952.0,0.0,184320.0],[0.0,0.0,0.0,5266432.0,0.0,-221184.0],[]]],"offset":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,7.301153154005639e+29,0.0,-1.0803907850766273e+30,0.0,4.673058287066044e+29,0.0,-1.844380343472546e+29,0.0,2.2728732612045656e+28]}</script>
+<script>
+const $=id=>document.getElementById(id),data=JSON.parse($('data').textContent);
+const rows=['TT','Tx','Ty','Tz','xx','xy','xz','yy','yz','zz'],cols=['g','R','RR','RP','PP','R³','R²P','RP²','P³','UU'];
+const meanings=['isotropic term','Ricci tensor','F_RR','F_RP','F_PP','F_RRR','F_RRP','F_RPP','F_PPP','flow term'];
+const settings={flat:0,first:.714131116549412,ref:1,second:3.44985500276206};
+let loc='ref',selected=41,vals=[];
+function focus(k){
+  selected=k;
+  document.querySelectorAll('#mat .on').forEach(n=>n.classList.remove('on'));
+  $('c'+k).classList.add('on');
+  const r=Math.floor(k/10),c=k%10;
+  $('detail').textContent=rows[r]+' · '+meanings[c]+' = '+Number(vals[r][c].toPrecision(8));
+}
+function draw(){
+ const s=loc?settings[loc]:+($('s').value)/100,loss=loc==='first'||loc==='second',flat=s===0;
+ for(let name in settings)$(name).setAttribute('aria-pressed',String(loc===name));
+ $('sval').textContent=s.toFixed(loss?8:2)+(loss?'…':'');
+ $('pv').textContent=(s*48).toFixed(4);$('minor').textContent=flat?'Fails':'Passes';
+ $('rank').textContent=(flat?4:loss?9:10)+' / 10';
+ $('note').textContent=flat?'At this uniform preparation a change to the squared oriented curvature leaves all these records unchanged.':loss?'One combination disappears at the centre, even though both curvature measurements vary independently.':'All ten contributions are independent here. A full neighbourhood of readings is needed to constrain the law over a range of curvatures.';
+ $('probe').innerHTML=flat?'<strong>No spatial signal</strong><p>Try moving the slider away from zero. Even a small change of the preparation can change exact rank.</p>':loss?'<div class="row"><strong>Move along the initial slice</strong><span class="stamp">10 / 10 restored</span></div><p>At x = '+(-.5/s).toFixed(4)+' the same solution gives full rank. Full rank also occurs arbitrarily close to the centre.</p>':'<strong>Two exceptional strengths</strong><p>Choose either loss setting to see where even a nonuniform preparation leaves a local ambiguity.</p>';
+ const poly=co=>co.reduceRight((v,x)=>s*v+x,0);
+ vals=data.center.map(r=>r.map(poly));
+ const scales=cols.map((_,j)=>Math.max(...vals.map(r=>Math.abs(r[j])))||1);
+ let html='<span></span>'+cols.map(x=>'<span>'+x+'</span>').join('');
+ vals.forEach((r,i)=>{
+  html+='<span>'+rows[i]+'</span>';
+  r.forEach((x,j)=>{
+    let k=i*10+j,f=x?0.16+0.84*Math.sqrt(Math.abs(x)/scales[j]):0;
+    let bg=x===0?'#eef1ed':(x>0?'rgba(0,108,105,':'rgba(180,63,28,')+f+')';
+    let desc=rows[i]+' '+meanings[j]+' '+x.toPrecision(6);
+    html+='<button id="c'+k+'" title="'+desc+'" aria-label="'+desc+'" style="color:'+(f>.64?'white':'#102631')+';background:'+bg+'">'+(x===0?'':x>0?'+':'−')+'</button>';
+  })
+ });
+ $('mat').innerHTML=html;
+ for(let k=0;k<100;k++)$('c'+k).onclick=()=>focus(k);
+ focus(selected)
+}
+for(let key in settings)$(key).onclick=()=>{loc=key;$('s').value=Math.round(settings[key]*100);draw()};
+$('s').oninput=()=>{loc=+$('s').value===0?'flat':+$('s').value===100?'ref':'';draw()};
+draw()
+</script></html>

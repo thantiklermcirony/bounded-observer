@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can a stable clock follow every signal? · R203</title>
+<style>
+:root{--ink:#142f39;--green:#006e62;--line:#cdd4cc}
+*{box-sizing:border-box}
+body{margin:auto;padding:0 5% 28px;background:#f6f5ef;color:var(--ink);font:16px/1.5 system-ui,sans-serif;max-width:1230px}
+header,footer,label,nav,.key{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{border-bottom:1px solid #829393;padding:22px 0 14px}
+.small,header,dt,figcaption{font:600 12px/1.45 Consolas,monospace;letter-spacing:1.3px;text-transform:uppercase}
+header b,.small{color:var(--green)} h1{font:normal clamp(33px,4.2vw,61px)/1.06 Georgia,serif;letter-spacing:-.035em;margin:25px 0 10px}
+p{margin:.5em 0} .intro{max-width:81ch;margin-bottom:22px;color:#405762}
+main{display:grid;grid-template-columns:1.16fr 1fr;gap:4%;align-items:start}
+figure{margin:0;background:#102e39;color:#e2efee;border-radius:5px;padding:15px 18px 10px}
+svg{display:block;width:100%;max-height:435px;margin:auto}
+figcaption,.key{color:#bed6d9}.key{font-size:13px;justify-content:center;gap:16px;margin:0 0 6px}
+.key span:before{content:"";display:inline-block;height:10px;width:10px;border-radius:2px;margin-right:5px;background:#89ead1}
+.key span+span:before{background:#ffc080}
+nav{gap:5px;background:#e4e8e1;border-radius:6px;padding:5px}
+button{border:0;flex:1 1 auto;padding:9px 6px;font:600 14px/1.3 system-ui;color:#28454e;background:transparent;cursor:pointer;border-radius:4px}
+button[aria-pressed=true]{background:var(--ink);color:#fff}
+input{width:100%;accent-color:var(--green);margin:4px 0 13px;cursor:pointer}
+label{margin-top:8px;font-size:15px;font-weight:600}
+output{font:600 17px Consolas,monospace;color:var(--green)}
+dl{display:grid;grid-template-columns:1fr 1fr;margin:10px 0 15px;border-block:1px solid var(--line);padding:10px 0;gap:10px}
+dd{margin:0;font:normal clamp(27px,3.5vw,44px) Georgia,serif;color:var(--green);font-variant-numeric:tabular-nums}
+dl div+div dd{color:#a14821}dt{letter-spacing:.9px}
+h2{font:normal 26px/1.12 Georgia,serif;margin:0 0 8px}
+#explain{font-size:15px} .after{border-top:1px solid var(--line);margin-top:24px;padding-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:6%;font-size:15px}
+footer{border-top:1px solid var(--line);margin-top:16px;padding-top:15px;font-size:14px}
+a{color:var(--green);text-underline-offset:3px}
+@media(max-width:780px){main,.after{display:block}figure{margin-bottom:18px}svg{max-height:360px}.after div+div{margin-top:15px}.key{gap:9px}header{gap:6px}}
+@media(max-width:430px){figure{padding:12px 6px}.key{font-size:12px}header,.small,figcaption,dt{font-size:11px}h1{font-size:35px}button{font-size:13px;padding:9px 4px}}
+</style><meta name="description" content="A signal can move too fast for a stable laboratory to follow it. Compare the bounds on signals and clocks in a two-field model.">
+<!-- discovery:start -->
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R203/">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R203/">
+<meta property="og:title" content="Can a stable clock follow every signal? · R203">
+<meta property="og:description" content="A signal can move too fast for a stable laboratory to follow it. Compare the bounds on signals and clocks in a two-field model.">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Can a stable clock follow every signal? · R203">
+<meta name="twitter:description" content="A signal can move too fast for a stable laboratory to follow it. Compare the bounds on signals and clocks in a two-field model.">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta name="twitter:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R203/",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R203/",
+ "name": "Can a stable clock follow every signal? · R203",
+ "description": "A signal can move too fast for a stable laboratory to follow it. Compare the bounds on signals and clocks in a two-field model.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ },
+ "dateModified": "2026-12-26"
+}
+</script>
+<!-- discovery:end -->
+</head><body><div style="font:500 14px/1.5 system-ui;padding:9px 4%;background:#123f38;color:white"><a style="color:white;text-decoration:underline" href="../../records.html#R203">← R203 · All studies</a> &nbsp; / &nbsp; <a style="color:white;text-decoration:underline" href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-26/Inside-R203/index.html">Source</a></div>
+<header><b>The Bounded Observer</b><span>R203 &nbsp; / &nbsp; Translation geometry</span></header>
+<h1>Can a stable clock follow every signal?</h1>
+<p class="intro">Two fields share one direction of travel. Look across it, then turn the measuring line. Even when both fields have familiar wave equations, the fastest signal can outrun the limits of stable motion.</p>
+<main><figure>
+<figcaption>Transverse velocities &nbsp; / &nbsp; Time = 1</figcaption>
+<svg viewBox="0 0 430 430" role="img" aria-labelledby="plotTitle plotDesc"><title id="plotTitle">Stability and propagation</title><desc id="plotDesc"></desc>
+<g fill="none" stroke="#395661">
+<circle cx="215" cy="215" r="77"/><circle cx="215" cy="215" r="154"/>
+<path d="M20 215H410M215 20V410M77 77L353 353M77 353L353 77" stroke-dasharray="4 5"/></g>
+<g fill="#b5cdd0" font-family="Consolas,monospace" font-size="14"><text x="399" y="234">y</text><text x="229" y="27">z</text><text x="367" y="233">2</text><text x="285" y="233">1</text></g>
+<path id="bound" fill="#edab65" fill-opacity=".17" stroke="#ffc080" stroke-width="2.6"/>
+<path id="stable" fill="#28c9a6" fill-opacity=".32" stroke="#89ead1" stroke-width="2.6"/>
+<g fill="none" stroke="#f6f5ef" stroke-opacity=".75" stroke-dasharray="3 5" stroke-width="1.3"><path id="one"/><path id="two"/></g>
+<path id="ray" fill="none" stroke="#fff" stroke-width="1.5"/>
+<path id="gap" fill="none" stroke="#ffc080" stroke-width="5" stroke-linecap="round"/>
+<circle cx="215" cy="215" r="3" fill="#fff"/><circle id="far" r="8" fill="#ffc080" stroke="#102e39" stroke-width="1.5"/>
+<circle id="near" r="5.4" fill="#89ead1" stroke="#102e39" stroke-width="1.5"/>
+</svg>
+<div class="key"><span>Stable motion</span><span>Convex propagation bound</span></div></figure>
+<section><nav aria-label="Wave speeds"><button data-mode="cross" aria-pressed="true">Crossed</button><button data-mode="nested" aria-pressed="false">Nested</button><button data-mode="same" aria-pressed="false">Matched</button></nav>
+<label for="a">Fast axis speed <output id="aval"></output></label><input type="range" id="a" min="10" max="24" value="20">
+<label for="theta">Angle from the y axis <output id="angle"></output></label><input type="range" id="theta" min="0" max="90" value="20">
+<dl><div><dt>Stability limit</dt><dd id="low"></dd></div><div><dt>Propagation bound</dt><dd id="high"></dd></div></dl>
+<div aria-live="polite"><h2 id="title"></h2><p id="explain"></p></div>
+</section></main>
+<div class="after"><div><span class="small">Read the diagram</span><p>Dashed curves trace the two fields. Stable motion must lie inside both. The outer envelope is the smallest convex bound covering both. Along the selected line the fastest single field reaches <strong id="direct"></strong>. Reaching further by relays would require a way to switch fields.</p></div>
+<div><span class="small">What the proof needs</span><p>Three independent shared boundary directions, under the wedge assumptions, force the stable cone into Lorentz form. The nested example shows why a matching propagation cone needs a separate argument. All speeds here are model values in units of the common longitudinal speed.</p></div></div>
+<footer><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-26/Inside-R203/README.md">Guide</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-26/Inside-R203/Cone.md">Two-wedge proof</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-26/Inside-R203/Clocks.md">Stability and signals</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-26/Inside-R203/Checks.md">Reproduce</a></footer>
+<script>
+const el=id=>document.getElementById(id), put=(id,value)=>el(id).textContent=value;
+const buttons=document.querySelectorAll('button');
+let mode='cross', last='';
+function readings(m,a,degrees){
+ const t=degrees*Math.PI/180, y=Math.abs(Math.cos(t)),z=Math.abs(Math.sin(t));
+ const r=1/Math.hypot(y/a,z),s=1/Math.hypot(y,z/a);
+ const p=m==='nested'?1:r,q=m==='same'?r:s;
+ const slow=Math.min(p,q),fast=Math.max(p,q);
+ const hull=m==='cross' && Math.min(y,z)*a*a>=Math.max(y,z)?Math.hypot(a,1)/(y+z):fast;
+ return [slow,hull,p,q,fast]
+}
+function point(r,d){
+ const t=d*Math.PI/180;
+ return [215+77*r*Math.cos(t),215-77*r*Math.sin(t)]
+}
+function render(){
+ const a=Number(el('a').value)/10, d=Number(el('theta').value);
+ if(last!==mode+a){
+   const curves=['M','M','M','M'];
+   for(let j=0;j<720;j++){
+    const values=readings(mode,a,j/2);
+    for(let i=0;i<4;i++)curves[i]+=point(values[i],j/2).map(x=>x.toFixed(3)).join(' ')+' ';
+   }
+   ['stable','bound','one','two'].forEach((id,i)=>el(id).setAttribute('d',curves[i]+'Z'));
+   last=mode+a;
+ }
+ const [l,h,p,q,f]=readings(mode,a,d);
+ const z=point(l,d),w=point(h,d);
+ el('gap').setAttribute('d','M'+z+'L'+w);
+ el('ray').setAttribute('d','M215,215L'+point(2.52,d));
+ for(const [id,v] of [['near',z],['far',w]]){
+  el(id).setAttribute('cx',v[0]);el(id).setAttribute('cy',v[1]);
+ }
+ put('aval',a.toFixed(1));put('angle',d+'°');put('low',l.toFixed(4));put('high',h.toFixed(4));put('direct',f.toFixed(4));
+ put('plotDesc','At '+d+' degrees the stability radius is '+l.toFixed(4)+' and the convex bound is '+h.toFixed(4)+'.');
+ const same=mode==='same'||a===1;
+ put('title',same?'One shared cone':mode==='nested'?'A smooth cone can still miss signals':'Two smooth cones can make a crease');
+ put('explain',same?'Both fields have the same speeds. The two readings coincide in all directions. Rescaling the spatial units turns the common section into a circle.':mode==='nested'?'The slower field sets a round stability limit. The faster field extends the signal front along z. Turn the line to 90° for the largest separation, then back to 0° where they agree.':'One field is faster along y, the other along z. The stability limit switches fields at 45°. There the dashed curves meet and the outer bound bridges them with a straight segment.');
+ return [l,h,p,q,f];
+}
+buttons.forEach(b=>b.onclick=()=>{
+ mode=b.dataset.mode;
+ buttons.forEach(a=>a.setAttribute('aria-pressed',String(a===b)));render()
+});
+['theta','a'].forEach(id=>el(id).oninput=render);render();
+</script></body></html>

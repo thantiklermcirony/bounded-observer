@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The first opening · Bounded Observer R196</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#192e39;background:#f5f4ee;font:16px/1.5 system-ui,sans-serif}
+main{margin:auto;max-width:1160px;padding:26px 4%}a{color:#11645f;text-underline-offset:4px}
+nav,footer,.row,.key{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}nav,footer{font-size:.85rem;border-bottom:1px solid #afbab6;padding:0 0 15px}
+nav strong,.tag{font:700 .78rem/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.09em}
+h1,h2,p{margin:0}h1,h2{font:normal clamp(2.4rem,5.4vw,4.35rem)/1.03 Georgia,serif;letter-spacing:-.045em}
+h1{margin:28px 0 15px}h2{font-size:2.1rem;letter-spacing:-.03em;line-height:1.07}.lede{font-size:1.09rem;max-width:770px}
+section{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(290px,1fr);margin:28px 0 22px;border:1px solid #c4cbc6}
+article{background:#fffefa;padding:22px;min-width:0}aside{background:#183641;color:white;padding:26px 24px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.key{font-size:.86rem;gap:6px;justify-content:start;column-gap:20px}.key span:before{display:inline-block;content:"";width:21px;border-bottom:3px solid #0b776b;margin:0 7px 3px 0}
+.key span+span:before{border-bottom:3px dashed #ae4e24}svg{display:block;width:100%;height:auto;overflow:visible}
+.buttons{display:flex;gap:6px;flex-wrap:wrap}button{font:600 .86rem system-ui;color:#234449;background:transparent;border:1px solid #a6b7b3;padding:9px 12px;border-radius:5px;cursor:pointer}
+button[aria-pressed=true]{background:#135f5b;color:white;border-color:#135f5b}button:hover{outline:1px solid #135f5b}
+input{width:100%;accent-color:#146760;cursor:pointer;margin:9px 0 14px;height:24px}
+output{font:500 1.45rem ui-monospace,monospace;color:#13625a}#detail{font-size:.97rem;color:#e0eee9}
+aside .tag{color:#aeddd4}dl{margin:0}dt{font-size:.83rem;color:#c2d8d7}dd{font:normal 1.85rem/1.3 ui-monospace,monospace;margin:2px 0 13px;border-bottom:1px solid #547077;padding-bottom:10px}
+dd:first-of-type{color:#a8ead4}dd:last-child{color:#ffc29e}
+#split{display:flex;height:14px;overflow:hidden;border-radius:3px;gap:2px;background:#183641}
+#split i{background:#f5bc87}#split i+i{background:#8ed7c8}#split i+i+i{background:#66b5ab}
+.small{font-size:.86rem;color:#48605f}.sub{font-size:.86rem;color:#e3eceb}footer{margin-top:22px;border-top:1px solid #afbab6;border-bottom:none;padding-top:14px}
+@media(max-width:830px){section{grid-template-columns:minmax(0,1fr)}main{max-width:700px}aside{padding:20px}article{padding:18px}dd{font-size:1.5rem}}
+@media(max-width:435px){article{padding:14px}button{padding:8px}.key{font-size:.77rem;gap:10px}nav{font-size:.77rem}.lede{font-size:.96rem}}
+</style></head>
+<body><main>
+<nav><strong>Bounded Observer &nbsp; / &nbsp; R196</strong><div><a href="README.md">Guide</a> &nbsp; <a href="Opening.md">Derivation</a> &nbsp; <a href="opening.py">Code</a></div></nav>
+<h1>When can the clock lose energy?</h1>
+<p class="lede">A moving clock can recoil and emit two particles. How soon does that become possible? Compare splitting momentum equally with letting the three particles find the least expensive split.</p>
+<section><article>
+<div class="row"><div class="tag">Limiting speeds</div><div class="buttons"><button data-mode="1">2 and 1</button><button data-mode="2">2 and 2</button></div></div>
+<p class="small" style="margin:18px 0 6px">Outgoing energy minus clock energy</p>
+<div class="key"><span>Least cost</span><span>Equal sharing</span></div>
+<svg id="plot" viewBox="0 0 570 293" role="img" aria-label="Energy cost of the two momentum splits. Below zero, emission is energetically allowed."></svg>
+<div class="row"><label for="P"><b>Total momentum</b></label><output id="read" for="P"></output></div>
+<input id="P" type="range" min="0" max="3" value="1.8" step="0.001">
+<div class="buttons"><button data-p="1.5">1.50</button><button data-p="1.8">1.80</button><button data-p="2.1">2.10</button><button data-p="3">3.00</button></div>
+</article>
+<aside aria-live="polite"><div class="tag" id="opening"></div><h2 id="state"></h2>
+<p id="detail"></p>
+<dl><dt>Minimum cost minus clock</dt><dd id="score"></dd><dt>Equal split minus clock</dt><dd id="equal"></dd></dl>
+<div class="tag">Least-cost split</div>
+<div id="split"><i></i><i></i><i></i></div>
+<div id="shares" class="sub"></div>
+</aside></section>
+<p><b>What zero means.</b> When the least cost reaches zero on this chart, there is just enough energy for the outgoing particles. Once below zero, they can carry the surplus by changing their relative motion. The shaded strip marks where equal sharing misses the opening.</p>
+<p class="small" style="margin-top:10px">One spatial dimension, unit rest energies, no drift. Kinematics alone cannot say whether emission occurs. For the strictly positive coupling in the <a href="Transport.md">worked example</a>, a sharp line at the proposed energy is impossible at and above the first opening. A <a href="Carrier.md">protected source</a> can behave differently.</p>
+<footer><span>Daniel John Murray · The Bounded Observer</span><a href="Checks.md">Reproduction and limits</a></footer></main>
+<script>
+const el=id=>document.getElementById(id),all=s=>document.querySelectorAll(s)
+let b=1
+const w=(c,p)=>Math.hypot(1,c*p)
+function costs(P){
+ let lo=0,hi=P
+ for(let i=0;i<52;i++){
+  const q=(lo+hi)/2,p=(P-q)/2
+  if(4*q/w(2,q)<b*b*p/w(b,p))lo=q;else hi=q
+ }
+ const q=(lo+hi)/2,p=(P-q)/2
+ const cost=x=>w(2,x)+2*w(b,(P-x)/2)-w(2,P)
+ return [cost(q),cost(P/3),q,p]
+}
+const x=t=>45+169*t,y=v=>148-54*v,fmt=x=>(x>=0?'+':'−')+Math.abs(x).toFixed(5)
+function chart(){
+ const line=(a,h,c,d,s)=>'<line x1="'+a+'" y1="'+h+'" x2="'+c+'" y2="'+d+'" stroke="'+s+'"/>'
+ const txt=(a,h,t)=>'<text x="'+a+'" y="'+h+'" text-anchor="middle" font-family="system-ui" font-size="17" fill="#435963">'+t+'</text>'
+ let s=b===1?'<rect x="'+x(1.723064542)+'" width="'+(169*(1.949358869-1.723064542))+'" y="24" height="237" fill="#f4e8ce"/>':''
+ for(let i=-2;i<=2;i++)s+=line(x(0),y(i),x(3),y(i),i?'#dfe4df':'#728380')+txt(20,y(i)+5,i)
+ for(let i=0;i<=3;i++)s+=txt(x(i),282,i)
+ const pts=Array.from({length:151},(_,i)=>costs(i/50))
+ for(let j=0;j<2;j++)s+='<polyline fill="none" stroke="'+(j?'#ae4e24':'#0b776b')+'" stroke-width="3.7" stroke-dasharray="'+(j?'9 6':'none')+'" points="'+pts.map((v,i)=>x(i/50)+','+y(v[j])).join(' ')+'"/>'
+ el('plot').innerHTML=s+'<g id="cursor"></g>'
+}
+function run(){
+ const P=Number(el('P').value),[m,n,q,p]=costs(P),on=m<=0
+ el('read').value=P.toFixed(3)
+ el('opening').textContent=b===1?'First opening at 1.72306':'No finite opening'
+ el('state').textContent=!on?'Too little energy':n>0?'Equal sharing misses it':'Both splits allow it'
+ el('detail').textContent=!on?(b===1?'Even the cheapest split costs more than the clock can supply.':'With matching speeds, the extra rest energy keeps this channel closed at every momentum.'):
+  (n>0?'The recoil takes a small share. That leaves more for the slower pair, making emission possible.':'There is enough energy for the three particles even with an equal split.')
+ el('score').textContent=fmt(m);el('equal').textContent=fmt(n)
+ el('shares').textContent='Recoil '+q.toFixed(4)+'  ·  Pair '+p.toFixed(4)+' each'
+ all('#split i').forEach((t,i)=>t.style.width=(100*(P?(i?p:q)/P:0))+'%')
+ el('cursor').innerHTML='<path d="M'+x(P)+' 24 V261" stroke="#1c3542" stroke-dasharray="3 3" stroke-width="1.7"/>'+[m,n].map((v,j)=>'<circle cx="'+x(P)+'" cy="'+y(v)+'" r="6" stroke="white" stroke-width="2" fill="'+(j?'#ae4e24':'#0b776b')+'"/>').join('')
+ all('[data-mode]').forEach(t=>t.setAttribute('aria-pressed',Number(t.dataset.mode)===b))
+ all('[data-p]').forEach(t=>t.setAttribute('aria-pressed',Number(t.dataset.p)===P))
+}
+el('P').addEventListener('input',run)
+all('[data-p]').forEach(t=>t.onclick=()=>{el('P').value=t.dataset.p;run()})
+all('[data-mode]').forEach(t=>t.onclick=()=>{b=Number(t.dataset.mode);chart();run()})
+chart();run()
+</script></body></html>

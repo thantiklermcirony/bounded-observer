@@ -29,8 +29,9 @@ REFRESH = re.compile(r"""(?:^|;)\s*url\s*=\s*['"]?([^'"]+)""", re.I)
 
 
 class Page(HTMLParser):
-    def __init__(self):
+    def __init__(self, *, search_page=False):
         super().__init__()
+        self.search_page = search_page
         self.targets = set()
         self.canonical = []
         self.base = None
@@ -71,7 +72,8 @@ class Page(HTMLParser):
             if a.get("http-equiv", "").lower() == "refresh":
                 if match := REFRESH.search(a["content"]):
                     self.collect(match[1])
-        if tag == "script" and a.get("type") == "application/json" and a.get("id") == "records":
+        # R227 and R228 also use id="records" for their own numerical data.
+        if self.search_page and tag == "script" and a.get("type") == "application/json" and a.get("id") == "records":
             self.inline = "records"
         elif tag in ("style", "script"):
             self.inline = CSS if tag == "style" else MODULE
@@ -164,7 +166,7 @@ def main():
         if any(part.startswith(".") for part in name.split("/")) or not file.is_file():
             continue
         if file.suffix.lower() == ".html":
-            page = pages[file] = Page()
+            page = pages[file] = Page(search_page=name in {"proofs.html", "claims.html"})
             page.feed(file.read_text(encoding="utf-8-sig"))
             page.close()
             expected = quote(d.address(name), safe=":/")

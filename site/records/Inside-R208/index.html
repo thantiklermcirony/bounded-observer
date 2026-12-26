@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What closes the loop? · The Bounded Observer R208</title>
+<style>
+*{box-sizing:border-box} :root{--ink:#142b44;--muted:#445a6c;--red:#ac401d;--sea:#006960;--line:#c8d2d5;--paper:#f8f7f2;--panel:#fffefa}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}main{max-width:1110px;margin:auto;padding:0 4% 30px}header,footer,.row,.links,nav,.meters,.key,.outcomes{display:flex;align-items:center;justify-content:space-between;gap:14px}header{border-bottom:1px solid var(--ink);padding:21px 0 15px}a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}a:hover{color:var(--red)}.tag,.brand,.label{font:600 12px/1.4 Consolas,monospace;letter-spacing:.09em;text-transform:uppercase}.tag{color:var(--sea)}.brand{display:flex;align-items:center;gap:10px;font-size:13px}.brand svg{width:33px}.intro{margin:30px 0 22px}h1,h2,h3{margin:0;font:normal 52px/1.08 Georgia,serif;letter-spacing:-.035em}h1{font-size:clamp(38px,5.2vw,60px);margin:8px 0 13px}h2{font-size:32px;margin:8px 0 10px}h3{font-size:24px}p{margin:7px 0}.intro p{font-size:18px;max-width:880px;color:var(--muted)}.detail,.note,footer{color:var(--muted);font-size:14px}nav{justify-content:flex-start;gap:0;border-bottom:1px solid var(--ink);padding-left:1px}button{cursor:pointer;border:0;font:600 15px/1.3 "Segoe UI",sans-serif;background:transparent;color:var(--muted);padding:13px 20px}button:hover{background:#e2e7e8}button[aria-pressed=true]{color:white;background:var(--ink)}.lab{display:grid;grid-template-columns:1.08fr 1fr;background:var(--panel);border:1px solid var(--line);border-top:0}.left,.right{padding:25px}.left{border-right:1px solid var(--line);background:#eef0ed}.plot{background:var(--ink);color:white;padding:16px 17px 13px;margin:15px 0}.plot svg{display:block;width:100%;max-height:194px;overflow:visible}.key{font-size:13px;justify-content:flex-start;flex-wrap:wrap;gap:4px 18px;color:#dce5e9}.key span:before{content:"";display:inline-block;width:14px;margin-right:6px;border-bottom:3px solid #88e2d4;vertical-align:middle}.key span+span:before{border-color:#ffe5b0;border-bottom-style:dashed}label.row{font-size:15px;margin:10px 0 4px}output{font:600 16px Consolas,monospace;color:var(--sea)}input{accent-color:var(--sea);width:100%;margin:4px 0 6px;cursor:pointer}label:has(+input:disabled){color:#657785}input:disabled{cursor:default}.meters{align-items:flex-start;gap:22px;margin:17px 0 20px}.meters>div{flex:1;font-size:14px}.meters>div>strong{font-size:15px}.label{display:block;font-size:11px}.result{border-top:1px solid var(--line);margin-top:16px;padding-top:17px;min-height:154px}.result h3{font-size:30px;color:var(--sea);margin:5px 0 8px}.result .detail{margin-top:6px}strong{font-weight:600}.note{margin:14px 0 32px}.experiment{padding-top:24px;border-top:1px solid var(--ink)}.experiment>p{max-width:900px}.collision{display:grid;grid-template-columns:1fr 1.2fr;gap:24px;padding:21px 24px;background:#fffefa;border:1px solid var(--line);margin:16px 0}.dial{display:flex;align-items:center;gap:13px}.dial svg{flex-shrink:0;width:135px}.dial b{display:block;font:600 14px Consolas,monospace;margin:4px 0}.readout{padding:8px 0}.outcomes{align-items:flex-start;gap:10px;margin:12px 0}.outcomes>div{flex:1;text-align:center;font:14px Consolas,monospace}.track{height:112px;background:#e9eeee;position:relative;margin:6px auto;max-width:78px}.track span{display:block;position:absolute;background:var(--sea);bottom:0;width:100%}.track:after{content:"";position:absolute;left:-3px;right:-3px;border-top:2px dashed var(--red);bottom:var(--base)}footer{margin-top:20px;padding-top:15px;border-top:1px solid var(--line);flex-wrap:wrap}.links{flex-wrap:wrap}a:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid #df7037;outline-offset:3px}
+@media(max-width:820px){.left,.right{padding:18px}.lab{grid-template-columns:1fr 1fr}.collision{grid-template-columns:1fr 1fr}.dial{flex-wrap:wrap}.meters{gap:12px}button{padding:11px 15px}.meters>div>strong{font-size:14px}}
+@media(max-width:695px){.lab,.collision{grid-template-columns:100%}.left{border-right:0;border-bottom:1px solid var(--line)}.collision{gap:8px}.result{min-height:0}.brand{font-size:11px;gap:5px;letter-spacing:.05em}.brand svg{width:25px}header{font-size:13px}main{padding:0 4% 22px}.intro{margin:22px 0 15px}.intro p{font-size:16px}nav{align-items:stretch}button{padding:10px 7px;font-size:13px;flex:1}.plot{padding:12px}.tag,.label{letter-spacing:.055em;font-size:11px}.left,.right,.collision{padding:15px}.matrix{font-size:14px}.meters{margin-bottom:14px}.result h3{font-size:27px}.dial{gap:7px}.dial svg{width:114px}.key{font-size:12px}.outcomes>div{font-size:13px}.dial b{font-size:13px}}
+
+.lab{border-top:1px solid var(--ink)}.left{background:#e7efed}.plot{padding:16px 17px;margin:4px 0 18px}.plot svg{max-height:none}
+.key span+span+span:before{border-color:#ffab9d;border-bottom-style:dotted}
+.nums{display:flex;align-items:center;justify-content:space-between;font-size:15px;margin:15px 0 8px;gap:10px}.nums strong{font:normal 25px/1 Georgia,serif;color:var(--sea)}
+.bar{height:7px;background:#e8ecee}.bar i{display:block;background:var(--sea);height:100%}
+#pm{background:#bf7a19}#ch{background:#ae4938}.threshold{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:16px}
+.right h2{margin-top:2px}.right p,.left p,.collision p{font-size:15px}.shortcut{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap}
+.shortcut button{border:1px solid #9ab3b3;padding:5px 9px;font-size:13px;border-radius:4px;color:#133d43;flex:auto}
+.shortcut button:hover{background:white}label.row{font-weight:600}.dial{justify-content:flex-start;gap:20px}.dial svg{width:124px}.dial b{color:var(--sea);font-size:20px}
+.rule{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}.result{min-height:0;margin-top:10px;padding-top:8px}.result h3{font-size:27px}.meters{margin:10px 0 8px}
+@media(max-width:430px){.nums{font-size:14px}.nums strong{font-size:21px}.plot{padding:10px}.dial{gap:10px}.dial svg{width:94px}.dial b{font-size:17px}}
+
+.lab{grid-template-columns:1.35fr 1fr}.plot{padding:14px 12px 6px}.plot svg{width:100%;display:block;margin:8px 0 0}.key{margin-left:6px}.key span+span:before{border-bottom:7px dotted #ffd594;width:7px}.options{display:flex;gap:7px;margin-top:15px}.options button{border:1px solid var(--sea);border-radius:5px;padding:10px 6px;flex:1;color:var(--sea);font-size:14px}.options button[aria-pressed=true]{background:var(--sea);color:#fff}.options button:hover{border-color:var(--ink)}.numbers{display:flex;gap:12px;justify-content:space-between;margin:17px 0 4px}.numbers span{flex:1;min-width:0}.numbers b{display:block;color:var(--sea);font:normal 30px Georgia,serif;margin-top:3px}.numbers .rust{color:#a2421d}.circuit{max-width:270px;display:block;margin:8px auto;max-height:183px}.circuit text{font:600 13px Consolas,monospace}.result{border-top:1px solid var(--line)}.result p{min-height:44px}.formula{font-family:Georgia,serif;font-size:23px;letter-spacing:-.015em}.lab .right h2{font-size:30px}.bottom h2{margin-top:10px}.intro p{max-width:930px}.collision{grid-template-columns:1fr 1fr;margin-top:19px}.nrow{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);gap:8px}.nrow b{color:var(--ink);font-family:Consolas,monospace}.readouts{border-left:1px solid var(--line);padding-left:23px}.bar i{height:100%;display:block}.axis{display:flex;justify-content:space-between;font:12px Consolas,monospace}.bar .timed{background:#b76a17}.caption{color:var(--muted);font-size:14px;margin:12px 0 28px}.big{color:var(--sea);font:normal 24px Georgia,serif}.tag{margin-bottom:4px}.result .label{margin-bottom:3px}
+@media(max-width:845px){.lab{grid-template-columns:1.1fr 1fr}.numbers b{font-size:25px}.lab .right h2{font-size:26px}.collision{padding:17px}.nums strong{font-size:21px}}
+@media(max-width:700px){.lab,.collision{grid-template-columns:100%}.readouts{border-left:0;padding:0}.brand{font-size:10px;letter-spacing:0}header{gap:5px;font-size:12px}.numbers b{font-size:24px}.numbers{gap:4px}.plot{padding:10px 6px 5px}.label{font-size:10px;letter-spacing:.025em}.options button{font-size:13px}.left,.right{padding:14px}h2{font-size:27px}.circuit{max-height:142px}.intro{margin:23px 0 15px}.key{font-size:12px;gap:6px 10px}.nums strong{font-size:19px}.nrow{font-size:13px}.result p{min-height:0}}
+</style><meta name="description" content="A known link between probe energy and coupling helps separate the stopping time from the dynamics in a quantum model.">
+<!-- discovery:start -->
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R208/">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R208/">
+<meta property="og:title" content="What closes the loop? · The Bounded Observer R208">
+<meta property="og:description" content="A known link between probe energy and coupling helps separate the stopping time from the dynamics in a quantum model.">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What closes the loop? · The Bounded Observer R208">
+<meta name="twitter:description" content="A known link between probe energy and coupling helps separate the stopping time from the dynamics in a quantum model.">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta name="twitter:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R208/",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R208/",
+ "name": "What closes the loop? · The Bounded Observer R208",
+ "description": "A known link between probe energy and coupling helps separate the stopping time from the dynamics in a quantum model.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ },
+ "dateModified": "2026-12-26"
+}
+</script>
+<!-- discovery:end -->
+</head><body><div style="font:500 14px/1.5 system-ui;padding:9px 4%;background:#123f38;color:white"><a style="color:white;text-decoration:underline" href="../../records.html#R208">← R208 · All studies</a> &nbsp; / &nbsp; <a style="color:white;text-decoration:underline" href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-26/Inside-R208/index.html">Source</a></div><main>
+<header><div class="brand"><svg viewBox="0 0 42 31" aria-hidden="true"><g fill="none" stroke="#006e63" stroke-width="1.8"><ellipse cx="16" cy="15" rx="14" ry="14"/><ellipse cx="26" cy="15" rx="14" ry="14"/></g><circle cx="21" cy="15" r="4" fill="#ae4318"/></svg>Bounded Observer · R208</div><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-26/Inside-R208/README.md">Study guide ↗</a></header>
+<section class="intro"><div class="tag">R208 &nbsp; / &nbsp; Quantum measurements</div>
+<h1>What closes the loop?</h1>
+<p>A particle can travel from left to right by two routes. Change the sign of just one link and the paths can cancel. Compare a model with measurements from two superconducting circuits, then try a separate model in which the answer stays behind.</p></section>
+<div class="lab">
+<section class="left"><div class="tag">01 &nbsp;/&nbsp; Published experiment</div>
+<div class="options"><button id="zero" aria-pressed="true">Zero flux device</button><button id="neg" aria-pressed="false">π flux device</button></div>
+<div class="plot"><div class="key"><span>Calculated</span><span>Measured · right site</span></div>
+<svg id="plot" role="img" aria-label="Right site population against time in nanoseconds" viewBox="0 0 495 248"></svg></div>
+<label class="row" for="phase">Model loop phase <output id="ph" for="phase"></output></label><input type="range" id="phase" value="0" min="0" max="180">
+<div class="shortcut"><button data-val="same">Reported phase</button><button data-val="flip">Reverse sign</button><button data-val="half">90° phase</button></div>
+<label class="row" for="point">Read the trace <output id="pt" for="point"></output></label><input type="range" id="point" value="9" min="0" max="141">
+<div class="numbers"><span><small class="label">Measured</small><b id="obs"></b></span><span><small class="label">Calculated</small><b id="pred"></b></span><span><small class="label">Difference</small><b class="rust" id="diff"></b></span></div>
+</section>
+<section class="right">
+<h2>Two paths, one reading</h2>
+<p>Each device has four measured link strengths. Only the phase on the bottom right changes as you move the slider.</p>
+<svg class="circuit" viewBox="0 0 275 177" role="img" aria-label="Four-site circuit with tunnelling strengths in MHz">
+<path d="M28 86L137 21L246 86M28 86L137 151" fill="none" stroke="#006960" stroke-width="3"/>
+<path d="M137 151L246 86" stroke="#ae4318" stroke-width="3" id="edge"/>
+<g fill="#142b44"><circle cx="28" cy="86" r="17"/><circle cx="137" cy="21" r="17"/><circle cx="137" cy="151" r="17"/><circle cx="246" cy="86" r="17" fill="#006960"/></g>
+<g fill="white" text-anchor="middle"><text x="28" y="90">L</text><text x="137" y="25">T</text><text x="137" y="155">B</text><text x="246" y="90">R</text></g>
+<g text-anchor="middle" fill="#142b44"><text x="58" y="43" id="e0"></text><text x="58" y="140" id="e1"></text><text x="216" y="43" id="e2"></text><text x="216" y="140" id="e3" fill="#ae4318"></text><text x="137" y="80" style="font:24px Georgia,serif" id="deg"></text><text x="137" y="99" fill="#52687b" style="font-size:11px">loop phase</text></g></svg>
+<div class="nrow"><span>Link strengths in MHz</span><b>142 samples</b></div>
+<div class="result"><div class="label">Root mean square error</div><div class="nums"><span>Selected phase</span><strong id="rmse"></strong></div><div class="bar"><i id="score"></i></div><div class="nums"><span>Opposite of reported</span><strong id="reverse"></strong></div><div class="bar"><i id="against" style="background:#ac401d"></i></div></div>
+<p id="meaning" class="detail rule"></p></section></div>
+<p class="caption">Martinez, Chiu, Smitham &amp; Houck · Fig. 2 and Table S2. Dots transcribed from the upper experimental panels. No curve fitting. Differences are in percentage points of site population. <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-26/Inside-R208/LoopData.md">Source, method and limits</a></p>
+<section class="experiment bottom"><div class="tag">02 &nbsp;/&nbsp; Separate theoretical experiment</div><h2>Can the reader wait?</h2>
+<p>A four-level target hides a sign from any two of three specified contacts. Connect all three. The timed device writes the answer and then undoes it. The second lets a moving excitation leave while a stationary spin keeps the answer.</p>
+<div class="collision"><div>
+<label class="row" for="time">Time in hopping units <output id="now"></output></label><input type="range" min="0" max="80" step=".001" value="7.695" id="time">
+<div class="shortcut"><button data-time="3.848">First peak</button><button data-time="7.695">First return</button><button data-time="40">Wait longer</button></div>
+<p class="detail rule">Both signs start equally likely. Each score is the chance of choosing the right one after reading the apparatus once. Guessing gives 50%.</p></div>
+<div class="readouts"><div class="nums"><span>Timed registers</span><strong id="timed"></strong></div><div class="bar"><i class="timed" id="timedbar"></i></div><div class="nums"><span>Exit and spin</span><strong id="passive"></strong></div><div class="bar"><i id="passivebar"></i></div><div class="axis"><span>50%</span><span>100%</span></div></div></div>
+<p class="detail">The exit curve assumes a half-infinite chain. A sufficiently long finite chain matches it over a chosen window. This is a calculation under stated Hamiltonians. The devices in the first plot did not run this test. <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-26/Inside-R208/Triangle.md">Why the third contact matters</a></p></section>
+<footer><div class="links"><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-26/Inside-R208/Static.md">Fixed probes</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-26/Inside-R208/World.md">Identification</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-26/Inside-R208/Checks.md">Replay</a></div><span>Daniel John Murray · R208</span></footer>
+</main><script>
+const el=id=>document.getElementById(id), pi=Math.PI, percent=(v,d=2)=>(100*v).toFixed(d)+'%', data=[[0.0,0.000189,0.014862],[0.00232524,-0.0,0.012059],[0.004650479,0.005134,0.010035],[0.006975419,0.038601,0.013889],[0.009300659,0.098687,0.021753],[0.011625898,0.24206,0.015479],[0.013950838,0.44286,0.022661],[0.016276078,0.662292,0.029956],[0.018601317,0.845217,0.027495],[0.020926557,0.933066,0.029802],[0.023251497,0.950561,0.029239],[0.025576736,0.845597,0.030069],[0.027901976,0.656967,0.022618],[0.030226915,0.454647,0.018972],[0.032552155,0.252328,0.016096],[0.034877395,0.10363,0.016433],[0.037202334,0.035176,0.014943],[0.039527574,0.007796,0.020567],[0.041852814,0.003991,0.021332],[0.044178053,0.002851,0.029322],[0.046502993,0.001711,0.022569],[0.048828232,0.033276,0.014199],[0.051153472,0.084235,0.014385],[0.053478412,0.222286,0.018769],[0.055803651,0.364896,0.018554],[0.058128891,0.596121,0.022841],[0.060454131,0.78855,0.016077],[0.06277907,0.922036,0.023674],[0.06510431,0.952841,0.02469],[0.06742955,0.880964,0.031777],[0.069754789,0.728844,0.023927],[0.072079729,0.508272,0.029694],[0.074404969,0.310514,0.027428],[0.076730208,0.160676,0.023569],[0.079055148,0.067123,0.024024],[0.081380388,0.007796,0.021901],[0.083705627,0.002471,0.019106],[0.086030567,0.001711,0.014687],[0.088355807,0.008936,0.018503],[0.090681046,0.024148,0.014463],[0.093006286,0.061798,0.011776],[0.095331226,0.173226,0.017958],[0.097656465,0.349686,0.019271],[0.099981705,0.548584,0.021211],[0.102306945,0.738354,0.02154],[0.104631884,0.912911,0.04354],[0.106957124,0.969196,0.038064],[0.109282364,0.916334,0.034602],[0.111607303,0.772581,0.03195],[0.113932543,0.570641,0.029196],[0.116257782,0.366799,0.019996],[0.118583022,0.183494,0.022208],[0.120907962,0.067883,0.017961],[0.123233201,0.012358,0.013924],[0.125558441,-0.0,0.017554],[0.127883681,0.004374,0.027204],[0.13020862,0.005514,0.024671],[0.13253386,0.018823,0.028336],[0.1348591,0.062178,0.02984],[0.137184039,0.155731,0.032039],[0.139509279,0.29264,0.026388],[0.141834518,0.47024,0.030759],[0.144159758,0.680927,0.028204],[0.146484698,0.864612,0.030449],[0.148809937,0.952841,0.01871],[0.151135177,0.919376,0.019058],[0.153460117,0.79844,0.020055],[0.155785356,0.592318,0.020993],[0.158110596,0.424985,0.015398],[0.160435536,0.22989,0.025188],[0.162760775,0.105532,0.035326],[0.165086015,0.029093,0.034593],[0.167410955,0.013121,0.044308],[0.169736194,0.019203,0.040385],[0.172061434,0.010459,0.042611],[0.174386374,0.021106,0.040845],[0.176711613,0.043923,0.032015],[0.179036853,0.104392,0.018142],[0.181362093,0.246625,0.019767],[0.183687032,0.405208,0.011299],[0.186012272,0.587753,0.015086],[0.188337512,0.785131,0.024143],[0.190662451,0.917094,0.036068],[0.192987691,0.936868,0.038951],[0.195312931,0.84864,0.048987],[0.19763787,0.677124,0.054454],[0.19996311,0.486595,0.048254],[0.20228835,0.286177,0.044702],[0.204613289,0.118845,0.038471],[0.206938529,0.034798,0.031136],[0.209263769,0.003994,0.035046],[0.211588708,0.001331,0.019645],[0.213913948,-0.0,0.023205],[0.216239188,0.003994,0.024205],[0.218564127,0.029473,0.027568],[0.220889367,0.078153,0.038598],[0.223214607,0.183494,0.041851],[0.225539846,0.359574,0.048183],[0.227864786,0.559991,0.056702],[0.230190026,0.745199,0.058125],[0.232515265,0.897319,0.047076],[0.234840205,0.946378,0.048415],[0.237165444,0.869937,0.036189],[0.239490684,0.726944,0.021343],[0.241815624,0.519679,0.010857],[0.244140863,0.309754,0.018158],[0.246466103,0.148887,0.015697],[0.248791043,0.045066,0.025954],[0.251116282,0.005894,0.042837],[0.253441522,-0.0,0.064953],[0.255766462,0.003231,0.073774],[0.258091701,0.003614,0.085275],[0.260416941,0.023008,0.086318],[0.26274218,0.059518,0.072122],[0.26506712,0.146227,0.055578],[0.26739236,0.28922,0.034459],[0.269717599,0.490777,0.027509],[0.272042539,0.680927,0.01612],[0.274367779,0.837232,0.011105],[0.276693018,0.917474,0.015298],[0.279017958,0.889332,0.031893],[0.281343198,0.766876,0.047583],[0.283668437,0.585093,0.055449],[0.285993377,0.359194,0.071658],[0.288318617,0.185396,0.069098],[0.290643856,0.07511,0.075067],[0.292968796,0.018446,0.074878],[0.295294036,0.000571,0.059984],[0.297619275,0.011978,0.057012],[0.299944215,0.011598,0.031117],[0.302269455,0.024148,0.033753],[0.304594694,0.045066,0.031365],[0.306919934,0.110097,0.032225],[0.309244874,0.234835,0.038188],[0.311570113,0.434113,0.052498],[0.313895353,0.636433,0.067077],[0.316220293,0.807188,0.082774],[0.318545532,0.907206,0.082982],[0.320870772,0.904924,0.082419],[0.323195712,0.791215,0.080602],[0.325520951,0.649362,0.064802],[0.327846191,0.421183,0.040401]];
+const links=[[11.879,11.792,11.587,11.734],[11.781,11.884,11.736,11.238]];
+let dev=0;
+function formula(h,deg){
+ const [a,b,c,d]=h,u=a*a+b*b,v=c*c+d*d,g=(a*c-b*d)**2+4*a*b*c*d*Math.cos(deg*pi/360)**2, m=(u+v)/2, r=Math.sqrt(((u-v)/2)**2+g);
+ const h1=2*pi*Math.sqrt(m+r),h2=2*pi*Math.sqrt(Math.max(0,m-r));
+ return t=>g*((Math.cos(t*h1)-Math.cos(t*h2))/(2*r))**2;
+}
+function num(id,x,txt){el(id).textContent=txt;el(id).dataset.value=x}
+function paint(){
+ const h=links[dev],phase=+el('phase').value,idx=+el('point').value,t=data[idx][0],model=formula(h,phase),reported=dev*180;
+ const rms=f=>Math.sqrt(data.reduce((v,z)=>v+(f(z[0])-z[1+dev])**2,0)/data.length),cur=rms(model),other=rms(formula(h,180-reported));
+ const obs=data[idx][1+dev],pred=model(t);
+ for(let j=0;j<4;j++)el('e'+j).textContent=h[j].toFixed(3);
+ el('edge').setAttribute('stroke-dasharray',phase===0?'none':(13-10*phase/180)+' 4');
+ el('ph').textContent=el('deg').textContent=phase+'°';
+ el('pt').textContent=(t*1000).toFixed(2)+' ns';
+ el('point').setAttribute('aria-valuetext',el('pt').textContent);
+ num('obs',obs,percent(obs,1));num('pred',pred,percent(pred,1));num('diff',Math.abs(pred-obs),(100*Math.abs(pred-obs)).toFixed(1)+' pp');
+ num('rmse',cur,cur.toFixed(4));num('reverse',other,other.toFixed(4));
+ el('score').style.width=percent(cur);el('against').style.width=percent(other);
+ el('meaning').textContent=phase===reported?'The reported phase assignment gives a smaller error than its reversal. The remaining discrepancies are visible in the trace.':phase===90?'The two path amplitudes are a quarter turn apart. Check the error on both devices.':phase===180-reported?'The sign is reversed. The plotted measurements are unchanged.':'Intermediate phases test the model. The real device settings stay fixed.';
+ const X=t=>35+450*t/data[141][0],Y=y=>204-185*y;
+ let a='<g font-family="Consolas,monospace" font-size="14" fill="#dbe8ee">';
+ for(let i of [0,.25,.5,.75,1])a+='<path d="M35 '+Y(i)+'H485" stroke="#3e576b"/><text x="29" y="'+(Y(i)+5)+'" text-anchor="end">'+(100*i)+'</text>';
+ for(let j=0;j<=300;j+=50)a+='<text text-anchor="middle" x="'+X(j/1000)+'" y="223">'+j+'</text>';
+ a+='<text x="254" y="244" text-anchor="middle">Time (ns)</text><text x="35" y="13">Right site (%)</text></g>';
+ a+='<path d="M'+X(t)+' 18V204" stroke="#ffffff" stroke-dasharray="4 3"/>';
+ a+='<path fill="none" stroke="#88e2d4" stroke-width="2.2" d="'+Array.from({length:801},(_,j)=>{let x=j/800*data[141][0];return (j?'L':'M')+X(x).toFixed(2)+' '+Y(model(x)).toFixed(2)}).join('')+'"/>';
+ a+=data.map(r=>'<circle fill="#ffcf7d" r="2.05" cx="'+X(r[0])+'" cy="'+Y(r[1+dev])+'"/>').join('');
+ a+='<circle stroke="white" stroke-width="2" fill="none" r="5" cx="'+X(t)+'" cy="'+Y(obs)+'"/>';
+ el('plot').innerHTML=a;
+}
+function select(d){
+ dev=d;el('zero').setAttribute('aria-pressed',d===0);el('neg').setAttribute('aria-pressed',d===1);
+ el('phase').value=d*180;el('point').value=9;paint();
+}
+el('zero').onclick=()=>select(0);el('neg').onclick=()=>select(1);
+for(let id of ['phase','point'])el(id).oninput=paint;
+for(let btn of document.querySelectorAll('[data-val]'))btn.onclick=()=>{el('phase').value=({same:180*dev,flip:180*(1-dev),half:90})[btn.dataset.val];paint()};
+function score(t){
+ let sum=0;
+ const n=256;
+ for(let j=1;j<=4;j++){
+  let a=0,b=0;
+  for(let k=1;k<n;k++){
+    const p=k*pi/n,w=2*Math.sin(p)*Math.sin(j*p)/n,v=2*t*Math.cos(p);
+    a+=w*Math.cos(v);b+=w*Math.sin(v);
+  }
+  sum+=a*a+b*b;
+ }
+ return Math.min(1,Math.max(.5,1-sum/2));
+}
+function wait(){
+ const t=+el('time').value,p=.5+.5*Math.sin(t/Math.sqrt(6))**4,q=score(t);
+ el('now').textContent=t.toFixed(3);
+ for(const [id,v] of [['timed',p],['passive',q]]){
+  num(id,v,percent(v,4));el(id+'bar').style.width=percent(2*v-1);
+ }
+}
+el('time').oninput=wait;
+for(let btn of document.querySelectorAll('[data-time]'))btn.onclick=()=>{el('time').value=btn.dataset.time;wait()};
+select(0);wait();
+</script></body></html>

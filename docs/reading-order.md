@@ -1,5 +1,9 @@
 # How far can a bounded observer get?
 
+**26 December 2026 · [Clocks, gravity and the cost of a record](../papers/relay-2026-12-26/README.md)**
+
+Read [the first 35 studies](../papers/relay-2026-12-26/Main-physics-R192-R226.md) for the journey from interacting fields to clock calibration. Try [the four-sign test](../papers/relay-2026-12-26/R225.md). Compare [density clocks](../papers/relay-2026-12-26/R232.md) with [moving observers](../papers/relay-2026-12-26/R233.md) and [short clock routes](../papers/relay-2026-12-26/R235.md). End with [the detector](../papers/relay-2026-12-26/R236.md), the [correction](../papers/relay-2026-12-26/CORRECTIONS.md) and the [assumptions](assumptions.md).
+
 **26 December 2026 · [Which clocks obey the same law?](../papers/relay-2026-12-25/R188-R191.md)**
 
 Start with the [hidden rotation](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R191/index.html). Then read the [restart proof](../papers/relay-2026-12-25/Inside-R191/Main.md) and the [clock construction](../papers/relay-2026-12-25/Inside-R191/Clock.md). Go back to [R188](../papers/relay-2026-12-25/R188.md) for what a clock can imitate. Read [the energy correction](../papers/relay-2026-12-25/Inside-R190/Work.md) before using R189.

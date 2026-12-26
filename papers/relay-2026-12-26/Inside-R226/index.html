@@ -1,0 +1,113 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Two clocks, one particle count · R226</title><style>
+:root{--ink:#102c37;--green:#007267;--rust:#aa411c;--paper:#f8f7f1;--soft:#e5ece8;--rule:#b5c9c6;--grey:#48646b}*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1110px;margin:auto;padding:0 4% 32px}header,footer,.spread{display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center;gap:10px}header,footer{padding:20px 0;border-bottom:1px solid}footer{border-bottom:none;border-top:1px solid;margin-top:30px}
+.tag,.label,dt{font:600 12px/1.5 Consolas,monospace;letter-spacing:.1em;text-transform:uppercase}.brand{display:flex;align-items:center;gap:11px}h1,h2,.big{margin:8px 0;font:normal clamp(36px,5.5vw,62px)/1.05 Georgia,serif;letter-spacing:-.035em}h2{font-size:clamp(27px,3.5vw,37px)}
+h1{margin-top:27px}a{color:inherit;text-underline-offset:4px}a:hover{color:var(--rust)}p{margin:7px 0 13px}.lead{max-width:810px;font-size:18px;color:var(--grey);margin-bottom:24px}
+.demo{display:grid;grid-template-columns:1.25fr 1fr;border:1px solid var(--rule);border-top:2px solid var(--ink);background:#fffefa}
+.scene{background:#102e39;color:#fff;display:flex;flex-direction:column;justify-content:space-between;min-width:0}.scene svg{width:100%;max-height:354px;display:block}.scene,.controls,article{padding:clamp(15px,2.5vw,27px)}.scene .label{color:#9be2cf}.scene p{color:#dce8eb;font-size:14px;margin:0}.controls{min-width:0}
+label{font-weight:600}input{display:block;accent-color:var(--green);width:100%;margin:9px 0 15px;min-height:23px;cursor:pointer}button{background:none;border:1px solid var(--rule);color:inherit;font:600 14px "Segoe UI",Arial,sans-serif;padding:8px 13px;cursor:pointer}button:hover{background:var(--soft)}:focus-visible{outline:3px solid #d47842;outline-offset:3px}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:14px;border-block:1px solid var(--rule);margin:20px 0 10px;padding:13px 0}dt{font-size:11px;letter-spacing:.04em}.big{display:block;font-size:clamp(26px,3.8vw,42px);margin:3px 0 0;color:var(--green)}.rust{color:var(--rust)}.note{font-size:14px;color:var(--grey)}#band{margin:0}.bar{height:8px;background:var(--soft);margin:5px 0 15px}.bar i{display:block;height:100%;background:var(--green)}.bar i.copper{background:var(--rust)}
+section+section{margin-top:33px}.half{display:grid;grid-template-columns:1fr 1fr;border-block:1px solid var(--rule)}.half article:first-child{padding-left:0;border-right:1px solid var(--rule)}.half article:last-child{padding-right:0}strong{font-weight:650}output{color:var(--green);font-weight:600}
+@media(max-width:730px){.demo,.half{grid-template-columns:1fr}.half article:first-child{border-bottom:1px solid var(--rule);border-right:none;padding-right:0}.half article:last-child{padding-left:0}.scene svg{max-height:290px}.lead{font-size:16px}}
+
+.metrics .label{font-size:12px}.big{font-size:clamp(26px,3.5vw,39px)}.scene svg{max-height:385px}button[aria-pressed=true]{color:white;background:var(--green)}.read{font-size:17px;padding:11px 0;border-block:1px solid var(--rule)}#force{color:var(--rust)}#position{font:14px Consolas,monospace}#plot{background:#102e39} .controls{align-self:center}
+
+.choices{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 18px}.scene{gap:12px}.scene canvas{width:100%;display:block}.scene #bars{max-height:330px}
+.big{font-size:clamp(24px,3vw,34px)}.controls{padding:20px}.controls p:last-child{margin-bottom:0}.legend{font:14px/1.4 "Segoe UI",Arial,sans-serif;color:#ceeee7}.legend b{color:#ffb283}button{border-radius:4px}button[aria-pressed=true]{background:#146958}.small{font-size:14px;color:var(--grey)}h2{margin:10px 0}.stripe{height:7px;background:linear-gradient(to right,#0d2538,#076a78,#73c8bb,#ffe888,#e17546);margin:7px 0}.scene .tag{color:#a4ded2}.panel{margin-top:32px}#status{color:#ffd6b1}#sky{cursor:crosshair;touch-action:manipulation}#tighter,#peak{color:#a43c1a}#skyRead{min-height:45px}.stamp{border:1px solid var(--rule);padding:9px;background:var(--soft);font-size:14px}
+
+ 
+h1{font-size:clamp(38px,5.5vw,59px)}.menu{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+#plot{max-height:none}.scene{justify-content:center}.legend{display:flex;flex-wrap:wrap;gap:16px}
+fieldset{border:0;margin:0;padding:0;min-width:0}fieldset:disabled{opacity:.5}.stats{margin-top:15px}.stats div{display:flex;justify-content:space-between;gap:8px;align-items:baseline;border-top:1px solid var(--rule);padding:9px 0}
+.stats output{font:normal 29px Georgia,serif}.stats .error{color:#a43c1a}
+table{border-collapse:collapse;text-align:right;width:100%;margin:12px 0;font-variant-numeric:tabular-nums}
+th,td{font-weight:normal;border-block:1px solid var(--rule);padding:9px 4px}th{font-weight:600}th:first-child,td:first-child{text-align:left}.reading{color:var(--green);font-weight:bold}
+.sub{padding-top:12px}.wrap{max-width:770px}#explain{min-height:2.9em}.more{margin:28px auto}
+@media(max-width:510px){td,th{padding:7px 3px;font-size:13px}.scene{padding:14px}.demo input{margin-bottom:8px}.controls{padding:15px}header{padding:15px 0}.label{font-size:11px}}
+</style></head><body>
+<main><header><div class="brand"><svg width="37" height="28" viewBox="0 0 37 28" aria-hidden="true"><path d="M2 2L35 26H2L35 2Z" fill="none" stroke="#007267" stroke-width="2"/><circle fill="#aa411c" cx="18.5" cy="14" r="4"/></svg><strong>The Bounded Observer</strong></div><span class="tag">R226 &nbsp; / &nbsp; Field notes</span></header>
+<h1>Two clocks, one particle count</h1>
+<p class="lead">Two models agree on every wave reading in this example. Yet they disagree about elapsed time. Can the second clock also account for the particles crossing the same surfaces?</p>
+<section class="demo"><div class="scene">
+<div class="label">01 &nbsp; / &nbsp; Scaled curvature at three events</div>
+<div class="legend"><span>● &nbsp;Wave requirement</span><b>◇ &nbsp;<span id="key">Second model with matter</span></b></div>
+<svg id="plot" viewBox="0 0 466 324" role="img" aria-label="Scaled curvature for the reference and second model at three relative scales"></svg>
+<p id="explain"></p></div>
+<div class="controls">
+<div class="label">Which records must agree?</div>
+<div class="menu"><button type="button" id="only" aria-pressed="false">Wave readings</button><button type="button" id="both" aria-pressed="true">Add particle counts</button></div>
+<fieldset id="fit">
+<div class="spread"><label for="vacuum">Cosmological term Λ′</label><output id="lval" for="vacuum"></output></div>
+<input type="range" id="vacuum" min="-60" max="60" step="1" value="-25">
+<div class="spread"><label for="gravity">Relative coupling c</label><output id="cval" for="gravity"></output></div>
+<input type="range" id="gravity" min="-120" max="120" step="1" value="-72">
+<div class="menu"><button id="edges">Fit endpoints</button><button id="best">Best possible fit</button></div>
+</fieldset>
+<div class="stats" aria-live="polite"><div><span>Largest absolute miss</span><output class="error" id="miss"></output></div><div><span>Smallest possible miss</span><output id="lower"></output></div></div>
+<p class="small">Try either sign for both constants. Even allowing negative coupling gives the second clock no exact fit once the count is included.</p></div></section>
+<section><h2>Where the clocks disagree</h2>
+<p class="wrap">The proposed second metric multiplies the first by a factor <i>s</i> that changes with the event. One reference tick then lasts √<i>s</i> ticks on the second scale. The two clocks agree at B.</p>
+<table><thead><tr><th>Event</th><th>Scale <i>s</i></th><th>Ticks</th><th>Required</th><th>Second fit</th><th>Miss</th></tr></thead><tbody id="rows"></tbody></table>
+<p class="small">Events are ordered by scale. Curvature and time are expressed in the reference model’s units. All values are synthetic.</p></section>
+<section class="half"><article><span class="tag">02 &nbsp; / &nbsp; The reason</span><h2>Volume changes the count per unit.</h2><p>Stretch a local ruler by two and a comoving box has eight times the assigned volume. The same particles now contribute one eighth of the mass density for fixed mass. Their gravitational effect has to agree with the proposed geometry.</p>
+<p>Here the wave data require 3 − <i>s</i>. The counted matter requires 4Λ′<i>s</i> − <i>c</i>(1 + <i>s</i>)/√<i>s</i>. Two adjustable constants can fit the ends, leaving a mismatch of 0.6 at B.</p></article>
+<article><span class="tag">03 &nbsp; / &nbsp; An exact test</span><h2>One number cancels both constants.</h2><p>Multiply the three fitted values by −44, 75 and −16, then add. Any count-based fit gives zero. The wave values give 45.</p>
+<p>The weights have absolute sum 135. At least one miss must reach 45 / 135 = ⅓. Try <b>Best possible fit</b> to reach this limit.</p>
+<p class="small">The bound assumes exact scale and count inputs. It tests these two fits to a pressureless matter model. It gives no estimate for a real instrument.</p></article></section>
+<section class="more"><div class="label">04 &nbsp; / &nbsp; A different wave experiment</div>
+<h2>Four rulers can look identical</h2>
+<p class="wrap">In a second example, four curved geometries reproduce both linear wave equations. Change the reference curvature and see what a constant cubic or quintic force would add. Normalize the clocks and nonlinear coefficients to one at the middle event.</p>
+<div class="spread"><label for="curvature">Reference curvature R</label><output for="curvature" id="curvatureValue"></output></div>
+<input id="curvature" type="range" min="-299" max="-101" value="-130" step="1">
+<table><thead><tr><th>Ruler</th><th>Ticks</th><th>Linear row 2</th><th>Cubic</th><th>Quintic</th></tr></thead><tbody id="powers"></tbody></table>
+<p class="small">The first linear row is always 1. The second is 2 + R and is shown without normalization. The cubic stays unchanged. A nonzero parallel quintic separates the readings away from the middle. Letting the coupling drift removes that inference.</p></section>
+<footer><span class="tag">Research model · no observational data</span><span><a href="README.md">Guide</a> &nbsp; <a href="Carrier.md">Particle proof</a> &nbsp; <a href="Joint.md">Surviving pair</a> &nbsp; <a href="Scale.md">Four rulers</a></span></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id), fixed=x=>(Math.abs(x)<.0000001?0:x).toFixed(3);
+let counts=true;
+function refresh(){
+ const l=+el('vacuum').value/100,c=+el('gravity').value/60, events=[.25,1,4], names=['A','B','C'];
+ const observed=events.map(s=>3-s), prediction=s=>counts?4*l*s-c*(1+s)/Math.sqrt(s):3-s, trial=events.map(prediction);
+ el('lval').textContent=fixed(l);el('cval').textContent=fixed(c);
+ el('only').setAttribute('aria-pressed',String(!counts)); el('both').setAttribute('aria-pressed',String(counts));
+ el('fit').disabled=!counts;
+ el('rows').innerHTML=events.map((s,i)=>'<tr><td>'+names[i]+'</td><td>'+s+'</td><td>'+Math.sqrt(s)+'</td><td>'+fixed(observed[i])+'</td><td class="reading">'+fixed(trial[i])+'</td><td>'+fixed(Math.abs(trial[i]-observed[i]))+'</td></tr>').join('');
+ const peak=Math.max(...trial.map((v,i)=>Math.abs(v-observed[i])));
+ el('miss').textContent=fixed(peak);el('lower').textContent=counts?'⅓':'0';
+ el('key').textContent=counts?'Second model with matter':'Second model, waves alone';
+ el('explain').textContent=!counts?'The wave predictions overlap at every scale. Add particle counts to test the two geometries.':peak<.333334?'Every event misses by exactly one third. No other pair of constants can make the largest miss smaller.':Math.abs(trial[0]-2.75)+Math.abs(trial[2]+1)<1e-7?'Events A and C match exactly. The count-based fit falls short by 0.6 at the middle event.':'The vertical gaps show the errors. Move either slider and compare all three events.';
+ const lo=Math.min(-1.5, ...trial)-.36,hi=Math.max(3,...trial)+.36;
+ const ky=y=>265-242*(y-lo)/(hi-lo), kx=x=>55+176*(Math.log(x)/Math.log(4)+1);
+ let g='<g font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#ddf1f2">';
+ const grid=hi-lo<7?1:hi-lo<14?2:5;
+ for(let v=Math.ceil(lo/grid)*grid;v<=hi;v+=grid){
+   const y=ky(v);g+='<path d="M39 '+y+'H439" stroke="#'+(v===0?'8ba7ad':'375561')+'"/><text x="30" y="'+(y+5)+'" text-anchor="end">'+v+'</text>';
+ }
+ for(let series=0;series<2;series++){
+  let path='';
+  for(let i=0;i<=200;i++){
+    const x=4**(i/100-1);path+=(i?'L':'M')+kx(x)+' '+ky(series?prediction(x):3-x)+' ';
+  }
+  g+='<path d="'+path+'" fill="none" stroke="'+(series?'#ffbb7e':'#effafa')+'" stroke-width="2.6" '+(series?'stroke-dasharray="7 5"':'')+'/>';
+ }
+ events.forEach((s,i)=>{
+  const x=kx(s),y=ky(observed[i]),z=ky(trial[i]);
+  g+='<path d="M'+x+' 20V270" stroke="#b5d7de" opacity=".35" stroke-dasharray="2 5"/><path d="M'+x+' '+y+'V'+z+'" stroke="#ffbd85" stroke-width="4" opacity=".6"/><circle cx="'+x+'" cy="'+y+'" r="5.5" fill="#effafa"/><path d="M'+x+' '+(z-10)+'l10 10 -10 10 -10 -10Z" stroke="#ffbb7e" stroke-width="3" fill="none"/><text x="'+x+'" y="295" text-anchor="middle">'+names[i]+' · '+s+'</text>';
+ });
+ el('plot').innerHTML=g+'<text x="232" y="321" text-anchor="middle" fill="#a7d3d1" font-size="14">Relative scale s · log spacing</text></g>';
+}
+function preset(v){counts=true;el('vacuum').value=-25;el('gravity').value=v;refresh()}
+el('only').onclick=()=>{counts=false;refresh()};el('both').onclick=()=>{counts=true;refresh()};
+el('edges').onclick=()=>preset(-72);el('best').onclick=()=>preset(-80);
+el('vacuum').oninput=el('gravity').oninput=refresh;refresh();
+function four(){
+ let r=+el('curvature').value/100;el('curvatureValue').textContent=r.toFixed(2);
+ el('powers').innerHTML=[0,4,5,6].map(k=>{
+ const s=k?(r+k)/(k-2):1;
+ return '<tr><td>'+(k?'R + '+k:'1')+'</td><td>'+fixed(Math.sqrt(s))+'</td><td>'+fixed(2+r)+'</td><td>1.000</td><td class="reading">'+fixed(1/s)+'</td></tr>';
+ }).join('');
+}
+el('curvature').oninput=four;four();
+</script></body></html>

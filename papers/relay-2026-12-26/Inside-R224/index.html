@@ -1,0 +1,96 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A signal at the wrong time · R224</title><style>
+:root{--ink:#102c37;--green:#007267;--rust:#aa411c;--paper:#f8f7f1;--soft:#e5ece8;--rule:#b5c9c6;--grey:#48646b}*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1110px;margin:auto;padding:0 4% 32px}header,footer,.spread{display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center;gap:10px}header,footer{padding:20px 0;border-bottom:1px solid}footer{border-bottom:none;border-top:1px solid;margin-top:30px}
+.tag,.label,dt{font:600 12px/1.5 Consolas,monospace;letter-spacing:.1em;text-transform:uppercase}.brand{display:flex;align-items:center;gap:11px}h1,h2,.big{margin:8px 0;font:normal clamp(36px,5.5vw,62px)/1.05 Georgia,serif;letter-spacing:-.035em}h2{font-size:clamp(27px,3.5vw,37px)}
+h1{margin-top:27px}a{color:inherit;text-underline-offset:4px}a:hover{color:var(--rust)}p{margin:7px 0 13px}.lead{max-width:810px;font-size:18px;color:var(--grey);margin-bottom:24px}
+.demo{display:grid;grid-template-columns:1.25fr 1fr;border:1px solid var(--rule);border-top:2px solid var(--ink);background:#fffefa}
+.scene{background:#102e39;color:#fff;display:flex;flex-direction:column;justify-content:space-between;min-width:0}.scene svg{width:100%;max-height:354px;display:block}.scene,.controls,article{padding:clamp(15px,2.5vw,27px)}.scene .label{color:#9be2cf}.scene p{color:#dce8eb;font-size:14px;margin:0}.controls{min-width:0}
+label{font-weight:600}input{display:block;accent-color:var(--green);width:100%;margin:9px 0 15px;min-height:23px;cursor:pointer}button{background:none;border:1px solid var(--rule);color:inherit;font:600 14px "Segoe UI",Arial,sans-serif;padding:8px 13px;cursor:pointer}button:hover{background:var(--soft)}:focus-visible{outline:3px solid #d47842;outline-offset:3px}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:14px;border-block:1px solid var(--rule);margin:20px 0 10px;padding:13px 0}dt{font-size:11px;letter-spacing:.04em}.big{display:block;font-size:clamp(26px,3.8vw,42px);margin:3px 0 0;color:var(--green)}.rust{color:var(--rust)}.note{font-size:14px;color:var(--grey)}#band{margin:0}.bar{height:8px;background:var(--soft);margin:5px 0 15px}.bar i{display:block;height:100%;background:var(--green)}.bar i.copper{background:var(--rust)}
+section+section{margin-top:33px}.half{display:grid;grid-template-columns:1fr 1fr;border-block:1px solid var(--rule)}.half article:first-child{padding-left:0;border-right:1px solid var(--rule)}.half article:last-child{padding-right:0}strong{font-weight:650}output{color:var(--green);font-weight:600}
+@media(max-width:730px){.demo,.half{grid-template-columns:1fr}.half article:first-child{border-bottom:1px solid var(--rule);border-right:none;padding-right:0}.half article:last-child{padding-left:0}.scene svg{max-height:290px}.lead{font-size:16px}}
+
+.metrics .label{font-size:12px}.big{font-size:clamp(26px,3.5vw,39px)}.scene svg{max-height:385px}button[aria-pressed=true]{color:white;background:var(--green)}.read{font-size:17px;padding:11px 0;border-block:1px solid var(--rule)}#force{color:var(--rust)}#position{font:14px Consolas,monospace}#plot{background:#102e39} .controls{align-self:center}
+
+.choices{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 18px}.scene{gap:12px}.scene canvas{width:100%;display:block}.scene #bars{max-height:330px}
+.big{font-size:clamp(24px,3vw,34px)}.controls{padding:20px}.controls p:last-child{margin-bottom:0}.legend{font:14px/1.4 "Segoe UI",Arial,sans-serif;color:#ceeee7}.legend b{color:#ffb283}button{border-radius:4px}button[aria-pressed=true]{background:#146958}.small{font-size:14px;color:var(--grey)}h2{margin:10px 0}.stripe{height:7px;background:linear-gradient(to right,#0d2538,#076a78,#73c8bb,#ffe888,#e17546);margin:7px 0}.scene .tag{color:#a4ded2}.panel{margin-top:32px}#status{color:#ffd6b1}#sky{cursor:crosshair;touch-action:manipulation}#tighter,#peak{color:#a43c1a}#skyRead{min-height:45px}.stamp{border:1px solid var(--rule);padding:9px;background:var(--soft);font-size:14px}
+
+ 
+.axis{font-size:14px;fill:#c4dedf}.caption{font-weight:600;color:#9fe3cd}#vector{display:flex;gap:5px;justify-content:space-between}#vector b{flex:1;text-align:center;padding:9px 1px;background:#e2f1e9;color:#00594a;font:16px Consolas,monospace}#vector b.neg{background:#f7e2d5;color:#8c3610}
+.metrics{margin:14px 0;grid-template-columns:1fr 1fr}dd{margin:0}.sfield{padding:10px 0;border-block:1px solid var(--rule)}.scene svg{overflow:visible}.scene .legend{margin:0} .badge{color:#98421b}#verdict{font-size:17px;min-height:52px}.lead{max-width:930px}
+@media(max-width:380px){#vector b{font-size:13px}.metrics{gap:6px}.controls{padding:14px}.axis{font-size:18px}}
+</style></head><body><main>
+<header><div class="brand"><span class="tag">The Bounded Observer</span></div><span class="tag">R224 &nbsp; / &nbsp; Model experiment</span></header>
+<h1>A signal at the wrong time</h1>
+<p class="lead">Two events happen at the same time in one laboratory, at different places. A local influence with any finite speed must give zero response. Try a competing model of motion that already passes many collision tests.</p>
+<section class="demo">
+<div class="scene">
+<div class="spread"><span class="label">Predicted response &nbsp; F / (2i)</span><span class="tag" id="mode">3 + 1</span></div>
+<svg id="plot" viewBox="0 0 480 324" role="img" aria-label="The commutator response versus the product of the four absolute displacement components, using logarithmic horizontal scale"></svg>
+<p class="legend"><span class="caption">Green line</span> &nbsp; Calculated response &nbsp; · &nbsp; <b>Gold band</b> &nbsp; Analytic bounds<br>Dashed line &nbsp; Required response at equal time</p>
+</div>
+<div class="controls">
+<div class="label">Choose a displacement</div>
+<div class="choices" role="group" aria-label="Signs of the displacement coordinates">
+<button id="three" aria-pressed="true">+ + + −</button><button id="two" aria-pressed="false">+ + − −</button><button id="one" aria-pressed="false">+ − − −</button></div>
+<div class="spread"><label for="radius">Product of magnitudes</label><output id="prod" for="radius"></output></div>
+<input id="radius" type="range" min="-4000" max="-1398" value="-2000" step="1">
+<div id="vector"></div>
+<p class="note">The four components sum to zero. Their sum is laboratory time. Values shown are rounded.</p>
+<dl class="metrics" aria-live="polite"><div><dt>Local requirement</dt><dd class="big">0</dd></div><div><dt>Product model</dt><dd class="big rust" id="value"></dd></div></dl>
+<div class="note" id="interval"></div>
+<p id="verdict" aria-live="polite"></p>
+</div></section>
+<section class="half">
+<article><div class="label">What fails</div><h2>One direction can fool us</h2><p>The four signs describe a separation in coordinates adapted to the alternative particle law. With two positive and two negative signs its response cancels. Change the direction while keeping laboratory time at zero and that cancellation can disappear.</p></article>
+<article><div class="label">What was assumed</div><h2>This is a calculation</h2><p>The example gives equal weight to equal volumes in three logarithmic frequency coordinates. Mass and coupling are set to one. The numbers depend on this choice. A separate proof excludes a wider class when moving detectors agree on a ground state and on which signals can be transferred.</p></article>
+</section><footer><span>Daniel John Murray &nbsp; · &nbsp; Ongoing research</span><a href="Leak.md">Calculation and scope</a><a href="README.md">Research guide</a></footer>
+</main><script>
+'use strict';
+const $=id=>document.getElementById(id), pi=Math.PI, gamma=0.5772156649015329;
+let mode=1;
+function calc(u){
+ const r=10**u,g=-Math.log(r)-4*gamma, c=pi*g*g/2+pi**3/6, delta=8*pi*Math.sqrt(r);
+ let s=0,h=0,h2=0,w=1;
+ for(let j=0;j<=7;j++){
+   if(j){h+=1/j;h2+=1/j**2;w*=-r/j**4}
+   s+=w*(pi/2*(g+4*h)**2+pi**3/6+2*pi*h2)
+ }
+ return [mode*s,mode*c-Math.abs(mode)*delta,mode*c+Math.abs(mode)*delta]
+}
+function refresh(){
+ let u=$('radius').value/1000,r=10**u,a=(r/3)**.25,b=r**.25;
+ const pos=mode===1?[a,a,a,-3*a]:mode===0?[b,b,-b,-b]:[3*a,-a,-a,-a];
+ $('vector').innerHTML=pos.map(t=>'<b class="'+(t<0?'neg':'')+'">'+(t>0?'+':'−')+Math.abs(t).toFixed(3)+'</b>').join('');
+ $('prod').textContent=r.toPrecision(4);$('mode').textContent=(2+mode)+' positive / '+(2-mode)+' negative';
+ let [val,low,high]=calc(u);
+ $('value').textContent=val.toFixed(4);$('value').classList.toggle('rust',!!mode);
+ $('interval').textContent=mode?'Analytic interval  ['+low.toFixed(3)+', '+high.toFixed(3)+']':'Exact cancellation by symmetry';
+ $('verdict').innerHTML=mode?'<strong class="badge">Outside the front.</strong> The entire interval excludes zero for these simultaneous events.':'<strong>Silent in this direction.</strong> Switch signs to check a different pair of simultaneous events.';
+ const X=u=>52+402*(u+4)/2.602,Y=v=>mode<0?28-v*2.91:mode>0?267-v*2.91:148-v*1.47;
+ let s='';
+ const line=(x,y,x1,y1,style)=>'<line x1="'+x+'" x2="'+x1+'" y1="'+y+'" y2="'+y1+'" '+style+'/>';
+ const txt=(x,y,t,an='middle')=>'<text class="axis" x="'+x+'" y="'+y+'" text-anchor="'+an+'">'+t+'</text>';
+ for(let h of (mode?[0,20*mode,40*mode,60*mode,80*mode]:[-80,-40,0,40,80])){
+ s+=txt(40,Y(h)+5,h,'end')+line(51,Y(h),455,Y(h),h?'stroke="#39545c"':'stroke="#fff" stroke-width="2" stroke-dasharray="6 5"')}
+ for(let t of [-4,-3,-2,-1.398])s+=line(X(t),17,X(t),270,'stroke="#39545c"')+txt(X(t),293,(10**t).toPrecision(1));
+ s+=txt(247,319,'Product of magnitudes  ·  log scale');
+ const points=[[],[],[]];
+ for(let i=0;i<=220;i++){
+  const t=-4+2.602*i/220,vals=calc(t);
+  for(let j=0;j<3;j++) points[j].push(X(t).toFixed(3)+','+Y(vals[j]).toFixed(3))
+ }
+ s+='<polygon points="'+points[1].concat(points[2].reverse()).join(' ')+'" fill="#f4bb79" opacity=".6"/>';
+ s+='<polyline points="'+points[0].join(' ')+'" fill="none" stroke="#79ebcf" stroke-width="3.5"/>';
+ s+=line(X(u),11,X(u),270,'stroke="#f9d598" stroke-dasharray="3 4"');
+ s+='<circle cx="'+X(u)+'" cy="'+Y(val)+'" r="6" stroke="#102e39" stroke-width="2" fill="#fff"/>';
+ $('plot').innerHTML=s;
+}
+['three','two','one'].forEach((id,i)=>$(id).onclick=()=>{
+ mode=1-i;
+ document.querySelectorAll('button').forEach(el=>el.setAttribute('aria-pressed',el.id===id));
+ refresh()
+});
+$('radius').oninput=refresh; refresh();
+</script></body></html>

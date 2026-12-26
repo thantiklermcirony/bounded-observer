@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When two speeds look the same · Bounded Observer R195</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f4ee;color:#152e34;font:16px/1.5 system-ui,sans-serif}main{max-width:1130px;margin:auto;padding:26px 4.5% 40px}header,footer,.row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}a{color:#145659;text-underline-offset:4px}header,footer{font-size:.86rem;border-bottom:1px solid #aab9b4;padding-bottom:14px}header strong,.eyebrow{font:700 .76rem/1.45 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.085em}h1{font:normal clamp(2.25rem,5vw,4.3rem)/1.02 Georgia,serif;letter-spacing:-.043em;margin:30px 0 12px}p{margin:.55rem 0}.intro{max-width:810px;font-size:1.07rem;margin-bottom:26px}.grid{display:grid;gap:0;grid-template-columns:minmax(0,1.8fr) minmax(275px,1fr);border-radius:14px;overflow:hidden;border:1px solid #b5c7bf}section,aside{padding:24px;min-width:0}section{background:#102c32;color:#fff}aside{background:#fffefa}button,input{font:inherit;cursor:pointer}button{border:1px solid #abbfb9;border-radius:6px;padding:9px 11px;background:transparent;color:inherit;font-size:.9rem;text-align:left}button[aria-pressed=true]{background:#165855;color:white;border-color:#165855}button:hover{box-shadow:0 0 0 2px #e9a054}button:focus-visible,input:focus-visible{outline:3px solid #e9a054;outline-offset:4px}input{accent-color:#78e0c3;width:100%;margin:10px 0}svg{width:100%;display:block;margin:.7rem 0}.legend{display:flex;flex-wrap:wrap;gap:15px;font-size:.8rem}.mint{color:#80e1c6}.sand{color:#ffb46a}#steps{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}#steps button{padding:6px 9px;font-size:.84rem}#steps button[aria-pressed=true]{background:#8ce9cb;color:#102c32}#options{display:grid;gap:7px;margin:10px 0 23px}.score{display:block;font:normal 2.75rem/1.25 Georgia,serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.explain{padding-top:13px;border-top:1px solid #b8c8bd;margin-top:16px;font-size:.94rem}#now,#lines{font-variant-numeric:tabular-nums}.note{margin:20px 0;max-width:920px;font-size:.94rem}footer{border-top:1px solid #aab9b4;border-bottom:none;padding-top:15px}#lines{font-size:.87rem}#now{font:1.02rem monospace}#slope{min-height:20px}@media(max-width:790px){.grid{grid-template-columns:1fr}section,aside{padding:20px}.intro{font-size:1rem}.score{font-size:2.45rem}}@media(max-width:440px){section,aside{padding:15px}main{padding:18px 12px}#steps button{padding:7px;font-size:.8rem}.legend{gap:9px}h1{margin-top:20px}#plot{margin:.3rem 0}}
+</style></head><body><main>
+<header><strong>Bounded Observer &nbsp; / &nbsp; R195</strong><span>Daniel John Murray &nbsp; · &nbsp; Model experiment</span></header>
+<h1>When two speeds look the same</h1>
+<p class="intro">Two families of waves have different limiting speeds. At rest their frequencies are in a ratio of two to one. At the far end of the experiment they have traded places. Can one observer catch the switch?</p>
+<div class="grid">
+<section aria-label="Frequency graph and controls">
+<div class="row"><span class="eyebrow">Frequency magnitude</span><span id="lines"></span></div>
+<svg id="plot" viewBox="0 0 510 276" role="img" aria-labelledby="plotTitle"></svg>
+<div class="legend"><span class="mint">● &nbsp;Family A</span><span class="sand">◆ &nbsp;Family B</span><span>│ &nbsp;Selected slope</span></div>
+<div class="row" style="margin-top:22px"><label for="slope">Slope in the wave table</label><output for="slope" id="now"></output></div>
+<input type="range" id="slope" min="0" max="1" step="any" value="1">
+<div id="steps"><button data-s="0">Rest</button><button data-s="0.5">Halfway</button><button data-s="cross">Crossing</button><button data-s="1">Outer</button></div>
+</section>
+<aside><div class="eyebrow">Choose the measurement</div>
+<div id="options"><button data-mode="0">Two speeds · full detector</button><button data-mode="1">Two speeds · family A only</button><button data-mode="2">One speed · full detector</button></div>
+<div class="eyebrow">Spectral score</div>
+<div aria-live="polite"><output class="score" id="score"></output><div id="delta"></div>
+<p class="explain" id="verdict"></p></div></aside>
+</div>
+<p class="note">Each curve stands for a positive and a negative frequency of the same magnitude. The score divides the geometric mean of the inverse squared frequencies by their arithmetic mean. Multiplying all frequencies at one setting by the same number leaves the score unchanged. Both slope signs give the same answer in these examples. A general test needs both signs and the full spectrum.</p>
+<footer><a href="Spectrum.md">Read the two-slope proof</a><a href="spectrum.py">Inspect the calculations</a><a href="README.md">Explore all of R195</a></footer>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+let mode=0;
+const cross=Math.sqrt(25/29);
+const slope=x=>x==='cross'?cross:Number(x);
+const amp=(x,i)=> (i+1)/Math.sqrt(1-x*x*((i || mode===2) ? .36 : .96));
+const fx=x=>36+x*456,fy=y=>242-44*y;
+function paint(){
+ let x=Number(el('slope').value),a=amp(x,0),b=amp(x,1),base=mode===1?1:.8;
+ let c= mode===1?1:2*a*b/(a*a+b*b);
+ let html='<title id="plotTitle">Wave frequencies against slope, family A '+a.toFixed(4)+(mode===1?', family B hidden':', family B '+b.toFixed(4))+'</title>';
+ for(let i=0;i<=5;i++)html+='<path stroke="#34545b" d="M36 '+fy(i)+' H492"/><text fill="#d5e6e3" x="11" y="'+(fy(i)+5)+'" font-size="16">'+i+'</text>';
+ for(let i=0;i<=4;i++)html+='<text text-anchor="middle" x="'+fx(i/4)+'" y="267" fill="#d5e6e3" font-size="16">'+i/4+'</text>';
+ html+='<path stroke="#d5e6e3" stroke-width="1.5" stroke-dasharray="4 5" d="M'+fx(x)+' 10V242"/>';
+ for(let i=0;i<2;i++){
+  let color=i?'#ffb46a':'#80e1c6',hidden=i===1&&mode===1;
+  let points=Array.from({length:401},(_,k)=>fx(k/400).toFixed(2)+','+fy(amp(k/400,i)).toFixed(2));
+  html+='<polyline points="'+points.join(' ')+'" fill="none" stroke="'+color+'" stroke-width="3.6" '+(hidden?'opacity=".23" stroke-dasharray="5 7"':'')+'/>';
+  if(!hidden)html+='<g transform="translate('+fx(x)+' '+fy(amp(x,i))+')" fill="'+color+'" stroke="#102c32" stroke-width="2">'+(i?'<path d="M0 -8L8 0L0 8L-8 0Z"/>':'<circle r="7"/>')+'</g>';
+ }
+ el('plot').innerHTML=html;
+ el('now').textContent=x.toFixed(4);
+ el('lines').textContent='A '+a.toFixed(3)+'  ·  B '+(mode===1?'hidden':b.toFixed(3));
+ el('score').textContent=c.toFixed(6);
+ el('delta').textContent='At rest '+base.toFixed(6);
+ el('verdict').textContent=mode===1?'The detector loses family B. One opposite-frequency pair always scores one. The dotted curve shows what was missed.':
+ mode===2?'The two families keep their ratio at every setting. A full detector now records a genuine match.':
+ x<1e-10?'The two frequencies start at 1 and 2. Select Outer to see how a second matching score can conceal two different speeds.':
+ x>1-1e-10?'A false match. The frequencies are now 5 and 2.5. Their ratio has reversed. Select Halfway to catch it.':
+ Math.abs(x-cross)<1e-7?'Both families have exactly the same frequency magnitude here. The change from the rest score is largest at this crossing.':
+ 'The score has shifted. This one reading rules out a shared limiting speed in the complete, centered model shown here.';
+ document.querySelectorAll('[data-mode]').forEach(q=>q.setAttribute('aria-pressed',Number(q.dataset.mode)===mode));
+ document.querySelectorAll('[data-s]').forEach(q=>q.setAttribute('aria-pressed',Math.abs(slope(q.dataset.s)-x)<1e-7));
+}
+document.querySelectorAll('[data-mode]').forEach(q=>q.onclick=()=>{mode=Number(q.dataset.mode);paint()});
+document.querySelectorAll('[data-s]').forEach(q=>q.onclick=()=>{el('slope').value=slope(q.dataset.s);paint()});
+el('slope').oninput=paint;
+paint();
+</script></body></html>

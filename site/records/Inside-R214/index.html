@@ -1,0 +1,187 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>What one field can reveal · R214</title><style>
+:root{--ink:#102c37;--green:#007267;--rust:#aa411c;--paper:#f8f7f1;--soft:#e5ece8;--rule:#b5c9c6;--grey:#48646b}*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1110px;margin:auto;padding:0 4% 32px}header,footer,.spread{display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center;gap:10px}header,footer{padding:20px 0;border-bottom:1px solid}footer{border-bottom:none;border-top:1px solid;margin-top:30px}
+.tag,.label,dt{font:600 12px/1.5 Consolas,monospace;letter-spacing:.1em;text-transform:uppercase}.brand{display:flex;align-items:center;gap:11px}h1,h2,.big{margin:8px 0;font:normal clamp(36px,5.5vw,62px)/1.05 Georgia,serif;letter-spacing:-.035em}h2{font-size:clamp(27px,3.5vw,37px)}
+h1{margin-top:27px}a{color:inherit;text-underline-offset:4px}a:hover{color:var(--rust)}p{margin:7px 0 13px}.lead{max-width:810px;font-size:18px;color:var(--grey);margin-bottom:24px}
+.demo{display:grid;grid-template-columns:1.25fr 1fr;border:1px solid var(--rule);border-top:2px solid var(--ink);background:#fffefa}
+.scene{background:#102e39;color:#fff;display:flex;flex-direction:column;justify-content:space-between;min-width:0}.scene svg{width:100%;max-height:354px;display:block}.scene,.controls,article{padding:clamp(15px,2.5vw,27px)}.scene .label{color:#9be2cf}.scene p{color:#dce8eb;font-size:14px;margin:0}.controls{min-width:0}
+label{font-weight:600}input{display:block;accent-color:var(--green);width:100%;margin:9px 0 15px;min-height:23px;cursor:pointer}button{background:none;border:1px solid var(--rule);color:inherit;font:600 14px "Segoe UI",Arial,sans-serif;padding:8px 13px;cursor:pointer}button:hover{background:var(--soft)}:focus-visible{outline:3px solid #d47842;outline-offset:3px}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:14px;border-block:1px solid var(--rule);margin:20px 0 10px;padding:13px 0}dt{font-size:11px;letter-spacing:.04em}.big{display:block;font-size:clamp(26px,3.8vw,42px);margin:3px 0 0;color:var(--green)}.rust{color:var(--rust)}.note{font-size:14px;color:var(--grey)}#band{margin:0}.bar{height:8px;background:var(--soft);margin:5px 0 15px}.bar i{display:block;height:100%;background:var(--green)}.bar i.copper{background:var(--rust)}
+section+section{margin-top:33px}.half{display:grid;grid-template-columns:1fr 1fr;border-block:1px solid var(--rule)}.half article:first-child{padding-left:0;border-right:1px solid var(--rule)}.half article:last-child{padding-right:0}strong{font-weight:650}output{color:var(--green);font-weight:600}
+@media(max-width:730px){.demo,.half{grid-template-columns:1fr}.half article:first-child{border-bottom:1px solid var(--rule);border-right:none;padding-right:0}.half article:last-child{padding-left:0}.scene svg{max-height:290px}.lead{font-size:16px}}
+
+.metrics .label{font-size:12px}.big{font-size:clamp(26px,3.5vw,39px)}.scene svg{max-height:385px}button[aria-pressed=true]{color:white;background:var(--green)}.read{font-size:17px;padding:11px 0;border-block:1px solid var(--rule)}#force{color:var(--rust)}#position{font:14px Consolas,monospace}#plot{background:#102e39} .controls{align-self:center}
+
+.choices{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 18px}.scene{gap:12px}.scene canvas{width:100%;display:block}.scene #bars{max-height:330px}
+.big{font-size:clamp(24px,3vw,34px)}.controls{padding:20px}.controls p:last-child{margin-bottom:0}.legend{font:14px/1.4 "Segoe UI",Arial,sans-serif;color:#ceeee7}.legend b{color:#ffb283}button{border-radius:4px}button[aria-pressed=true]{background:#146958}.small{font-size:14px;color:var(--grey)}h2{margin:10px 0}.stripe{height:7px;background:linear-gradient(to right,#0d2538,#076a78,#73c8bb,#ffe888,#e17546);margin:7px 0}.scene .tag{color:#a4ded2}.panel{margin-top:32px}#status{color:#ffd6b1}#sky{cursor:crosshair;touch-action:manipulation}#tighter,#peak{color:#a43c1a}#skyRead{min-height:45px}.stamp{border:1px solid var(--rule);padding:9px;background:var(--soft);font-size:14px}
+
+#labels{display:grid;grid-template-columns:repeat(3,1fr)}#labels button{padding:10px 4px}#labels button small{display:block;font-weight:400;font-size:13px;margin-top:3px}
+#labels button.hit{background:#fbe2d5;color:#822c12;border-color:#eab399}#labels button.hit[aria-pressed=true]{background:#a34420;color:#fff}
+#result{color:var(--rust)}.scale button{flex:1}.slim{max-width:850px}.summary{font-size:15px;line-height:1.5}.scene #trace{max-height:240px}#lines{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:4px;color:#cce5e7;font:14px/1.5 Consolas,monospace}#lines span{padding:6px 0;border-bottom:1px solid #456270}#lines .warm{color:#ffb785}.heading{font:22px/1.25 Georgia,serif}#pairs{display:grid;grid-template-columns:repeat(3,1fr)}#pairs button{padding-inline:2px;font:600 14px/1.6 Consolas,monospace}
+#alias label{color:#a4ded2}#map{height:auto;max-height:265px}.readout{border-top:1px solid var(--rule);padding-top:13px}.scene a{color:#b7efdf}#theta{width:100%}
+@media(max-width:400px){.controls,.scene{padding:14px}#lines{font-size:12px}h1{font-size:35px}}
+</style><meta name="description" content="A field at the end of a linear chain can reveal the propagation laws and coupling magnitudes of hidden fields.">
+<!-- discovery:start -->
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R214/">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R214/">
+<meta property="og:title" content="What one field can reveal · R214">
+<meta property="og:description" content="A field at the end of a linear chain can reveal the propagation laws and coupling magnitudes of hidden fields.">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What one field can reveal · R214">
+<meta name="twitter:description" content="A field at the end of a linear chain can reveal the propagation laws and coupling magnitudes of hidden fields.">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta name="twitter:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R214/",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R214/",
+ "name": "What one field can reveal · R214",
+ "description": "A field at the end of a linear chain can reveal the propagation laws and coupling magnitudes of hidden fields.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ },
+ "dateModified": "2026-12-26"
+}
+</script>
+<!-- discovery:end -->
+</head><body><div style="font:500 14px/1.5 system-ui;padding:9px 4%;background:#123f38;color:white"><a style="color:white;text-decoration:underline" href="../../records.html#R214">← R214 · All studies</a> &nbsp; / &nbsp; <a style="color:white;text-decoration:underline" href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-26/Inside-R214/index.html">Source</a></div><main>
+<header><div class="tag">The Bounded Observer &nbsp; / &nbsp; R214</div><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-26/Inside-R214/README.md">Research guide</a></header>
+<h1>What one field can reveal</h1>
+<p class="lead">Give the first of three interacting fields a push. Listen only to its response. Can you tell if the last field follows a different geometry?</p>
+<div class="tag">01 &nbsp; / &nbsp; A controlled experiment</div>
+<h2>Five directions can miss a difference</h2>
+<p class="slim">Change a single spatial coefficient in the third field. Choose a direction for the incoming wave. A zero score means all three wave fronts agree along that line.</p>
+<section class="demo"><div class="scene">
+<div class="spread"><span class="tag">Response of field one</span><span id="axis"></span></div>
+<svg viewBox="0 0 520 227" id="trace" role="img" aria-label="Cosine response over time. Eight points mark the early samples from the ideal reconstruction."></svg>
+<p>Dots mark the first eight time samples. The exact reconstruction uses both the cosine response shown here and a separate sine trial.</p>
+<div><div class="spread"><span class="tag">Signed frequencies</span><span>model units</span></div><div id="lines"></div></div>
+<p>All six frequencies can be distinct even with one shared geometry. To separate propagation from coupling, the score combines measurements at three wave scales.</p>
+</div><div class="controls">
+<div class="spread"><label for="theta">Third field · yz coefficient</label><output id="thetaVal"></output></div>
+<input type="range" min="-80" max="80" step="5" value="35" id="theta">
+<div class="spread"><div class="label">Direction and score</div><button id="reset">Reset</button></div>
+<div class="choices" id="labels"></div>
+<div class="label">Wave scale for graph</div><div class="choices scale" id="scales"><button>1×</button><button>2×</button><button>3×</button></div>
+<div class="readout"><div class="label">Selected direction · mean square residual</div><output class="big" id="result" aria-live="polite"></output></div>
+<p class="summary" id="meaning"></p>
+<a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-26/Inside-R214/Chain.md">Geometry test</a> · <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-26/Inside-R214/Sampling.md">Sampling proof</a></div></section>
+<div class="panel tag">02 &nbsp; / &nbsp; When fast signals look slow</div>
+<h2>Two clocks reveal what each misses</h2>
+<p class="slim">In a separate experiment each clock groups six frequencies into just three phases. Pair their readings. Each occupied cell identifies one frequency in this exact model.</p>
+<section class="demo" id="alias"><div class="scene">
+<div class="spread"><span class="tag">Paired phases</span><span>6 occupied cells</span></div>
+<svg id="map" role="img" viewBox="0 0 464 288" aria-label="Three by three phase grid, six occupied cells. Selected frequency highlighted."></svg>
+<p>The rows show the first clock’s phases. The columns show the second clock’s phases. Both use turns, with one turn equal to a complete cycle.</p>
+</div><div class="controls">
+<div class="label">Select a signed frequency</div><div class="choices" id="pairs"></div>
+<div class="metrics"><div><div class="label">Clock 1 · turns</div><output class="big" id="c1"></output></div><div><div class="label">Clock 2 · turns</div><output class="big" id="c2"></output></div></div>
+<p class="summary" id="clockText"></p>
+<p class="note">The intervals are 2π and 2π/√2. This exact test uses integrated readings. Finite precision limits how reliably one can separate very fast signals.</p>
+<a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-26/Inside-R214/alias.txt">Six recovered frequencies</a> · <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-26/Inside-R214/alias.py">Calculation</a></div></section>
+<p class="stamp"><strong>Scope.</strong> These demonstrations use synthetic signals with known preparation. A passive point trace can be compatible with many different laws. <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-26/Inside-R214/Design.md">See the counterexample</a>.</p>
+<footer><span class="tag">26 December 2026 &nbsp; / &nbsp; Research in progress</span><div><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-26/Inside-R214/Interaction.md">Unknown interactions</a> · <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-26/Inside-R214/Finite.md">Limits</a> · <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-26/Inside-R214/Checks.md">Verification</a></div></footer>
+<script>
+const el=id=>document.getElementById(id);
+const {cos,sin,sqrt,abs,PI}=Math;
+const dirs=[[1,0,0],[0,1,0],[0,0,1],[1,1,0],[1,0,1],[0,1,1]],names=['x','y','z','x + y','x + z','y + z'];
+let dir=5,scale=1;
+function spectrum(d,s,t){
+ const [x,y,z]=dirs[d].map(v=>s*v),b=x*x+y*y+z*z,a=.12*x-.08*y+.10*z;
+ const A=2+b,B=3+b,C=4+b+2*y*z*t;
+ const m=(A+B+C)/3,u=A-m,v=B-m,w=C-m;
+ const l=sqrt((u*u+v*v+w*w+2*(.64+.49))/6);
+ const p=Math.acos(Math.min(1,Math.max(-1,(u*v*w-.64*w-.49*u)/(2*l**3))))/3;
+ return [0,1,2].map(j=>{
+   const val=m+2*l*cos(p+2*PI*j/3),q=(val-A)/.8,r=((val-B)*q-.8)/.7;
+   return [a/2,sqrt(val+a*a/4),1/(1+q*q+r*r)];
+ });
+}
+function roots(modes){return modes.flatMap(([a,f])=>[a-f,a+f]).sort((a,b)=>a-b)}
+function signal(modes,t){return modes.reduce((out,[a,f,w])=>out+w*cos(a*t)*sin(f*t)/f,0)}
+function score(d,theta){
+ const S=[0,0,0,0,0];
+ for(const s of [1,2,3]){
+   const weight=[0,1/24,-16/15,81/40][s];
+   for(const r of roots(spectrum(d,s,theta))) for(let j=0;j<5;j++)S[j]+=weight*(r/s)**j;
+ }
+ const [n,p,q,r,t]=S,D=n*q-p*p,a=(n*r-p*q)/D,b=(q*q-r*p)/D;
+ return Math.max(0,(t-a*r-b*q)/n);
+}
+function buttons(id,labels,f){
+ labels.forEach((text,i)=>{const b=document.createElement('button');b.textContent=text;b.onclick=()=>f(i);el(id).append(b)});
+}
+function select(id,choice){[...el(id).children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===choice)))}
+function display(){
+ const t=+el('theta').value/100,modes=spectrum(dir,scale,t);
+ select('labels',dir);select('scales',scale-1);
+ el('thetaVal').textContent=t.toFixed(2);el('axis').textContent=names[dir]+'  ·  '+scale+'×';
+ [...el('labels').children].forEach((b,i)=>{
+   const z=score(i,t);b.innerHTML=names[i]+'<small>'+z.toFixed(4)+'</small>';b.className=z>1e-8?'hit':'';
+ });
+ el('result').textContent=score(dir,t).toFixed(6);
+ el('meaning').textContent=!t?"All six directions agree. In this class that fixes the shared geometry.":dir===5?"This direction sees the difference. Both the y and z components are nonzero, so their product contributes to the wave speed.":"This direction misses the change. Select y + z to test the altered coefficient.";
+ el('lines').innerHTML=roots(modes).map((r,i)=>'<span class="'+(i<3?'':'warm')+'">'+(r>0?'+':'')+r.toFixed(5)+'</span>').join('');
+ const px=v=>45+38.5*v,py=v=>98-142*v;
+ let svg='<g fill="#cbe4e5" font-size="15">';
+ for(let z of [-.5,0,.5])svg+='<path d="M42 '+py(z)+'H511" stroke="#496876"/><text x="3" y="'+(5+py(z))+'">'+z+'</text>';
+ for(let j=0;j<=12;j+=2)svg+='<text x="'+px(j)+'" y="197" text-anchor="middle">'+j+'</text>';
+ svg+='<text x="277" y="222" text-anchor="middle">Time in model units</text>';
+ let path='';
+ for(let j=0;j<=600;j++)path+=(j?'L':'M')+px(j/50)+' '+py(signal(modes,j/50));
+ svg+='<path d="'+path+'" stroke="#91e2cf" fill="none" stroke-width="2.6"/>';
+ for(let j=0;j<8;j++)svg+='<circle r="4.6" fill="#ffb380" stroke="#133445" cx="'+px(.4*j)+'" cy="'+py(signal(modes,.4*j))+'"/>';
+ el('trace').innerHTML=svg+'</g>';
+}
+buttons('labels',names,i=>{dir=i;display()});
+[...el('scales').children].forEach((b,i)=>b.onclick=()=>{scale=i+1;display()});
+el('theta').oninput=display;el('reset').onclick=()=>{dir=5;scale=1;el('theta').value=35;display()};
+display();
+const freq=[-1-sqrt(2),-sqrt(2),-1,1,sqrt(2),1+sqrt(2)];
+const sign=x=>(x>0?'+':'')+x.toFixed(4);
+function turn(v){return abs(v-Math.round(v))<1e-10?0:v-Math.floor(v)}
+const A=[0,sqrt(2)-1,2-sqrt(2)],B=[0,1-1/sqrt(2),1/sqrt(2)];
+const cell=f=>[A.findIndex(x=>abs(turn(f)-x)<1e-10),B.findIndex(x=>abs(turn(f/sqrt(2))-x)<1e-10)];
+function clocks(j){
+ select('pairs',j);
+ const [r,c]=cell(freq[j]);
+ el('c1').textContent=A[r].toFixed(4);el('c2').textContent=B[c].toFixed(4);
+ const peers=(k,n)=>freq.filter((f,i)=>i!==j&&cell(f)[k]===n).map(sign).join(', ');
+ el('clockText').textContent='Clock 1 also puts '+peers(0,r)+' in this row. Clock 2 also puts '+peers(1,c)+' in this column. Only '+sign(freq[j])+' lands in both.';
+ let svg='<g text-anchor="middle" font-size="17" fill="#cbe4e5">';
+ for(let i=0;i<3;i++){
+   svg+='<text x="'+(148+122*i)+'" y="27">'+B[i].toFixed(4)+'</text><text x="42" y="'+(86+80*i)+'">'+A[i].toFixed(4)+'</text>';
+   for(let k=0;k<3;k++){
+    const l=freq.findIndex(f=>cell(f)[0]===i&&cell(f)[1]===k);
+    svg+='<rect width="118" height="76" rx="3" x="'+(89+k*122)+'" y="'+(41+i*80)+'" fill="'+(l===j?'#ffb380':l<0?'#0b2330':i===r||k===c?'#206d73':'#244b57')+'"/>';
+    if(l>=0)svg+='<text x="'+(148+122*k)+'" y="'+(86+80*i)+'" fill="'+(l===j?'#0b2632':'#fff')+'">'+sign(freq[l])+'</text>';
+   }
+ }
+ el('map').innerHTML=svg+'</g>';
+}
+buttons('pairs',freq.map(sign),clocks);clocks(5);
+</script></main></body></html>

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading a collision from inside · The Bounded Observer R207</title>
+<style>
+*{box-sizing:border-box} :root{--ink:#142b44;--muted:#445a6c;--red:#ac401d;--sea:#006960;--line:#c8d2d5;--paper:#f8f7f2;--panel:#fffefa}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}main{max-width:1110px;margin:auto;padding:0 4% 30px}header,footer,.row,.links,nav,.meters,.key,.outcomes{display:flex;align-items:center;justify-content:space-between;gap:14px}header{border-bottom:1px solid var(--ink);padding:21px 0 15px}a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}a:hover{color:var(--red)}.tag,.brand,.label{font:600 12px/1.4 Consolas,monospace;letter-spacing:.09em;text-transform:uppercase}.tag{color:var(--sea)}.brand{display:flex;align-items:center;gap:10px;font-size:13px}.brand svg{width:33px}.intro{margin:30px 0 22px}h1,h2,h3{margin:0;font:normal 52px/1.08 Georgia,serif;letter-spacing:-.035em}h1{font-size:clamp(38px,5.2vw,60px);margin:8px 0 13px}h2{font-size:32px;margin:8px 0 10px}h3{font-size:24px}p{margin:7px 0}.intro p{font-size:18px;max-width:880px;color:var(--muted)}.detail,.note,footer{color:var(--muted);font-size:14px}nav{justify-content:flex-start;gap:0;border-bottom:1px solid var(--ink);padding-left:1px}button{cursor:pointer;border:0;font:600 15px/1.3 "Segoe UI",sans-serif;background:transparent;color:var(--muted);padding:13px 20px}button:hover{background:#e2e7e8}button[aria-pressed=true]{color:white;background:var(--ink)}.lab{display:grid;grid-template-columns:1.08fr 1fr;background:var(--panel);border:1px solid var(--line);border-top:0}.left,.right{padding:25px}.left{border-right:1px solid var(--line);background:#eef0ed}.plot{background:var(--ink);color:white;padding:16px 17px 13px;margin:15px 0}.plot svg{display:block;width:100%;max-height:194px;overflow:visible}.key{font-size:13px;justify-content:flex-start;flex-wrap:wrap;gap:4px 18px;color:#dce5e9}.key span:before{content:"";display:inline-block;width:14px;margin-right:6px;border-bottom:3px solid #88e2d4;vertical-align:middle}.key span+span:before{border-color:#ffe5b0;border-bottom-style:dashed}label.row{font-size:15px;margin:10px 0 4px}output{font:600 16px Consolas,monospace;color:var(--sea)}input{accent-color:var(--sea);width:100%;margin:4px 0 6px;cursor:pointer}label:has(+input:disabled){color:#657785}input:disabled{cursor:default}.meters{align-items:flex-start;gap:22px;margin:17px 0 20px}.meters>div{flex:1;font-size:14px}.meters>div>strong{font-size:15px}.label{display:block;font-size:11px}.result{border-top:1px solid var(--line);margin-top:16px;padding-top:17px;min-height:154px}.result h3{font-size:30px;color:var(--sea);margin:5px 0 8px}.result .detail{margin-top:6px}strong{font-weight:600}.note{margin:14px 0 32px}.experiment{padding-top:24px;border-top:1px solid var(--ink)}.experiment>p{max-width:900px}.collision{display:grid;grid-template-columns:1fr 1.2fr;gap:24px;padding:21px 24px;background:#fffefa;border:1px solid var(--line);margin:16px 0}.dial{display:flex;align-items:center;gap:13px}.dial svg{flex-shrink:0;width:135px}.dial b{display:block;font:600 14px Consolas,monospace;margin:4px 0}.readout{padding:8px 0}.outcomes{align-items:flex-start;gap:10px;margin:12px 0}.outcomes>div{flex:1;text-align:center;font:14px Consolas,monospace}.track{height:112px;background:#e9eeee;position:relative;margin:6px auto;max-width:78px}.track span{display:block;position:absolute;background:var(--sea);bottom:0;width:100%}.track:after{content:"";position:absolute;left:-3px;right:-3px;border-top:2px dashed var(--red);bottom:var(--base)}footer{margin-top:20px;padding-top:15px;border-top:1px solid var(--line);flex-wrap:wrap}.links{flex-wrap:wrap}a:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid #df7037;outline-offset:3px}
+@media(max-width:820px){.left,.right{padding:18px}.lab{grid-template-columns:1fr 1fr}.collision{grid-template-columns:1fr 1fr}.dial{flex-wrap:wrap}.meters{gap:12px}button{padding:11px 15px}.meters>div>strong{font-size:14px}}
+@media(max-width:695px){.lab,.collision{grid-template-columns:100%}.left{border-right:0;border-bottom:1px solid var(--line)}.collision{gap:8px}.result{min-height:0}.brand{font-size:11px;gap:5px;letter-spacing:.05em}.brand svg{width:25px}header{font-size:13px}main{padding:0 4% 22px}.intro{margin:22px 0 15px}.intro p{font-size:16px}nav{align-items:stretch}button{padding:10px 7px;font-size:13px;flex:1}.plot{padding:12px}.tag,.label{letter-spacing:.055em;font-size:11px}.left,.right,.collision{padding:15px}.matrix{font-size:14px}.meters{margin-bottom:14px}.result h3{font-size:27px}.dial{gap:7px}.dial svg{width:114px}.key{font-size:12px}.outcomes>div{font-size:13px}.dial b{font-size:13px}}
+
+.lab{border-top:1px solid var(--ink)}.left{background:#e7efed}.plot{padding:16px 17px;margin:4px 0 18px}.plot svg{max-height:none}
+.key span+span+span:before{border-color:#ffab9d;border-bottom-style:dotted}
+.nums{display:flex;align-items:center;justify-content:space-between;font-size:15px;margin:15px 0 8px;gap:10px}.nums strong{font:normal 25px/1 Georgia,serif;color:var(--sea)}
+.bar{height:7px;background:#e8ecee}.bar i{display:block;background:var(--sea);height:100%}
+#pm{background:#bf7a19}#ch{background:#ae4938}.threshold{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:16px}
+.right h2{margin-top:2px}.right p,.left p,.collision p{font-size:15px}.shortcut{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap}
+.shortcut button{border:1px solid #9ab3b3;padding:5px 9px;font-size:13px;border-radius:4px;color:#133d43;flex:auto}
+.shortcut button:hover{background:white}label.row{font-weight:600}.dial{justify-content:flex-start;gap:20px}.dial svg{width:124px}.dial b{color:var(--sea);font-size:20px}
+.rule{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}.result{min-height:0;margin-top:10px;padding-top:8px}.result h3{font-size:27px}.meters{margin:10px 0 8px}
+@media(max-width:430px){.nums{font-size:14px}.nums strong{font-size:21px}.plot{padding:10px}.dial{gap:10px}.dial svg{width:94px}.dial b{font-size:17px}}
+
+.signal{display:grid;grid-template-columns:100px 1fr 64px;align-items:center;gap:7px;margin-top:8px;font-size:14px}.signal strong{text-align:right;color:var(--sea)}.signal .bar{height:10px}#pybar{background:#b36b23}.key span:before{border-width:7px}.key span+span:before{border-bottom:7px solid #ffce7c}.plot{margin:0 0 14px}.plot .label{color:#f6f7f5;margin:12px 0 4px}.strip{display:flex;height:32px;gap:0;background:#324960}.strip i{display:block;height:100%}.axis{display:flex;align-items:center;justify-content:space-between;font:12px Consolas,monospace;color:#dce5e9;margin-top:5px}
+.dial svg{width:145px}.dial{flex-wrap:nowrap;margin:15px 0}.dial b{font:600 16px/1.4 Consolas,monospace}.dial p{font-size:14px}.right h2{margin-top:5px}.nums{border-top:1px solid var(--line);padding-top:13px}.nums strong{font-size:32px}.result{min-height:56px}.collision{display:grid;grid-template-columns:1.2fr 1fr;gap:24px}.resrow{display:grid;grid-template-columns:21px 1fr;align-items:center;gap:8px;margin:2px 0;font:13px Consolas,monospace}.resrow span{text-align:right}.range{height:21px;background:#f2f3ed;position:relative}.range:before{content:"";position:absolute;height:100%;left:50%;width:1px;background:#516476;z-index:1}.extent{position:absolute;height:9px;top:6px;background:#64b7ad}.uncertain .extent{background:#e6ac67}.point{position:absolute;top:5px;transform:translateX(-50%);width:11px;height:11px;background:#142b44;border-radius:50%;z-index:2}.ticks{margin:6px 0 0 29px;display:flex;justify-content:space-between;color:var(--muted);font:12px Consolas,monospace}.witness{display:flex;gap:8px;margin:14px 0}.witness strong{flex:1;background:#e7efed;color:var(--sea);font:normal 25px/1 Georgia,serif;padding:13px 5px;text-align:center}.witness strong:first-child{background:#faf0e3;color:#913b17}.collision p{margin:12px 0}.legend{display:flex;gap:12px;font-size:13px;flex-wrap:wrap;margin:5px 0 9px}.legend i{display:inline-block;width:12px;height:8px;margin-right:5px}.legend .dot{height:10px;width:10px;border-radius:50%;background:#142b44}.row output{white-space:nowrap}
+@media(max-width:820px){.dial svg{width:113px}.dial{gap:10px}.dial b{font-size:14px}.nums strong{font-size:26px}.collision{gap:16px}}
+@media(max-width:695px){.collision{grid-template-columns:100%}.plot{padding:13px}.dial svg{width:122px}h2{font-size:29px}}
+@media(max-width:390px){.brand{font-size:10px}header{gap:5px;font-size:12px}.dial svg{width:102px}.signal{grid-template-columns:84px 1fr 52px;font-size:13px}.dial b{font-size:13px}.dial p{font-size:13px}.collision{padding:12px}.nums strong{font-size:24px}.left,.right{padding:14px}.key{font-size:12px}.row{gap:7px}.legend{gap:7px}}
+</style></head><body><main>
+<header><div class="brand"><svg viewBox="0 0 42 31" aria-hidden="true"><g fill="none" stroke="#006e63" stroke-width="1.8"><ellipse cx="16" cy="15" rx="14" ry="14"/><ellipse cx="26" cy="15" rx="14" ry="14"/></g><circle cx="21" cy="15" r="4" fill="#ae4318"/></svg>Bounded Observer · R207</div><a href="README.md">Study guide ↗</a></header>
+<section class="intro"><div class="tag">Physics &nbsp;/&nbsp; Scattering · Solvable model</div>
+<h1>Reading a collision from inside</h1>
+<p>A collision can shift a wave’s phase and leave its momentum counts unchanged. Send a patterned copy alongside it as a reference. How much detail must a detector keep to see the difference?</p></section>
+<div class="lab">
+<section class="left">
+<div class="plot">
+<div class="key"><span>Positive</span><span>Negative</span></div>
+<div class="label">Pattern on the comparison wave</div><div class="strip" id="input" role="img" aria-label="Exact positive and negative signs"></div>
+<div class="label">Average sign in each detector bin</div><div class="strip" id="measured" role="img" aria-label="Signs averaged over the incoming density"></div>
+<div class="axis"><span>0</span><span>Relative energy coordinate</span><span>1</span></div>
+</div>
+<label class="row" for="theta">Collision phase <output id="angle" for="theta"></output></label>
+<input id="theta" type="range" min="0" max="360" value="180" step="1">
+<label class="row" for="n">Pattern cycles <output id="cycles" for="n"></output></label>
+<input id="n" type="range" min="1" max="32" value="4" step="1">
+<label class="row" for="bins">Detector bins <output id="number" for="bins"></output></label>
+<input id="bins" type="range" min="0" max="7" value="3" step="1">
+<div class="shortcut"><button data-val="3">8 bins · coarse</button><button data-val="4">16 bins · resolved</button><button data-val="0">1 bin · blind</button></div>
+<p class="detail rule">The shortcuts reset the phase to 180° and the pattern to four cycles. Dim stripes against the dark background mean opposite signs have nearly cancelled.</p>
+</section>
+<section class="right">
+<div class="tag">01 &nbsp;/&nbsp; One bit per trial</div><h2>Which collision took place?</h2>
+<p>Choose between the selected phase and no shift. Each starts equally likely. The reader picks the best source phase for this detector.</p>
+<div aria-live="polite"><div class="nums"><span>Chance of a correct answer</span><strong id="success"></strong></div>
+<div class="bar"><i id="bar"></i></div><div class="axis" style="color:var(--muted)"><span>50% · guess</span><span>100%</span></div></div>
+<div class="dial">
+<svg viewBox="0 0 150 150" aria-label="True phase and uncorrected complex estimate" role="img">
+<g stroke="#b4c3cc" fill="none"><circle cx="75" cy="75" r="63"/><path d="M5 75H145M75 5V145"/></g>
+<path id="arrow" stroke="#b55d1e" stroke-width="2.5" stroke-dasharray="4 3"/><circle id="truth" r="5.5" fill="#b55d1e"/>
+<path id="sample" stroke="#006960" stroke-width="3"/><circle id="dot" r="4.5" fill="#006960"/>
+</svg>
+<div><p style="color:#9e4818">● True phase factor</p><b id="s" style="color:#9e4818"></b><p style="color:#006960">● Raw estimate</p><b id="z"></b></div></div>
+<div class="tag">Positive bit on two fixed settings</div>
+<div class="signal"><span>Real part</span><div class="bar"><i id="pxbar"></i></div><strong id="px"></strong></div>
+<div class="signal"><span>Imaginary</span><div class="bar"><i id="pybar"></i></div><strong id="py"></strong></div>
+<p id="explain" class="detail rule"></p></section></div>
+<p class="note">Synthetic experiment. The detector weights each bin by its average sign. The dial conjugates the measured complex number. The two settings above estimate that number over repeated trials. The one-trial comparison uses a separately optimized setting. <a href="Tests.md">Derivation and limits</a></p>
+<section class="experiment"><div class="tag">02 &nbsp;/&nbsp; What a published histogram leaves out</div><h2>Can the recorded sign reverse?</h2>
+<p>For a three-particle energy coordinate, a KLOE detector simulation shows how often reconstruction missed the true value. The plot gives a range of possible sign correlations at each pattern frequency. Each point assumes a uniform spread inside each published bin.</p>
+<div class="collision">
+<div><div class="label">Pattern cycles &nbsp; / &nbsp; mean sign product</div><div class="legend"><span><i style="background:#64b7ad"></i>Positive</span><span><i style="background:#e6ac67"></i>Both signs possible</span><span><i class="dot"></i>Uniform</span></div><div id="ranges"></div><div class="ticks"><span>−1</span><span>0</span><span>+1</span></div></div>
+<div><h3>Same plot, opposite answers</h3>
+<p>At ten cycles, two constructed error distributions fit all 51 digitized bin weights, the printed mean and the reported spread. One reverses the sign more often than it preserves it.</p>
+<div class="witness"><strong>−0.706</strong><strong>+0.727</strong></div>
+<p class="detail">The bars use the plotted bins alone. The two examples above also impose the moments. These are possible distributions, not measurements of the proposed effect.</p>
+<a href="Resolution.md">Read the calibration test ↗</a></div></div>
+<p class="note">KLOE studied a decay. It did not prepare the comparison wave. Predicting an actual result would require event-specific calibration and a separate test of coherence.</p></section>
+<footer><div class="links"><a href="Reconstruction.md">Scattering argument</a><a href="Rooms.md">Local counters</a><a href="Checks.md">Replay</a></div><span>Daniel John Murray · R207</span></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+const pct=v=>(100*v).toFixed(2)+'%';
+function show(id,v){el(id).dataset.p=v;el(id).textContent=pct(v)}
+function strip(id,pairs){
+ el(id).innerHTML=pairs.map(([w,v])=>'<i style="width:'+w*100+'%;opacity:'+Math.abs(v)+';background:'+(v>=0?'#88e2d4':'#ffce7c')+'"></i>').join('');
+}
+function dial(line,dot,label,x,y){
+ const u=75+63*x,v=75-63*y;
+ el(line).setAttribute('d','M75 75L'+u+' '+v);
+ el(dot).setAttribute('cx',u); el(dot).setAttribute('cy',v);
+ el(label).textContent=(Math.abs(x)<.0005?0:x).toFixed(3)+(y<-.0005?' − ':' + ')+Math.abs(y).toFixed(3)+'i';
+}
+function paint(){
+ const n=+el('n').value,b=2**(+el('bins').value),d=+el('theta').value,t=d*Math.PI/180;
+ el('angle').textContent=d+'°';el('cycles').textContent=n;el('number').textContent=b;
+ el('bins').setAttribute('aria-valuetext',b+' bins');
+ const P=x=>4*(x-.5)**3, cuts=[0,...Array.from({length:2*n},(_,k)=>(2*k+1)/(4*n)),1];
+ const parts=cuts.slice(1).map((hi,j)=>[hi-cuts[j],j%2?-1:1]);
+ strip('input',parts);
+ let A=0; const coarse=[];
+ for(let i=0;i<b;i++){
+   const l=i/b,h=(i+1)/b,p=P(h)-P(l);
+   let m=0;
+   parts.forEach((pair,j)=>{
+    const a=Math.max(cuts[j],l),u=Math.min(cuts[j+1],h);
+    if(u>a)m+=pair[1]*(P(u)-P(a));
+   });
+   A+=m*m/p;coarse.push([1/b,m/p]);
+ }
+ strip('measured',coarse);
+ const offset=(.75/n**2)**2, gain=Math.max(0,A-offset);
+ const x=Math.cos(t),y=Math.sin(t),u=offset+gain*x,v=gain*y;
+ const success=.5+.5*gain*Math.abs(Math.sin(t/2));
+ show('success',success);el('bar').style.width=(200*success-100)+'%';
+ dial('arrow','truth','s',x,y);dial('sample','dot','z',u,v);
+ show('px',(1+u)/2);show('py',(1-v)/2);
+ el('pxbar').style.width=pct((1+u)/2);el('pybar').style.width=pct((1-v)/2);
+ const msg=d===0||d===360?'The candidate phases coincide.':gain<1e-12?'This binning cancels the entire phase signal.':gain<.1?'Correcting for the detector would amplify errors by '+(1/gain).toLocaleString('en-US',{maximumFractionDigits:1})+'×.':A>.9999999?'All pattern switches are resolved. The comparison itself still interacts slightly.':'Some bins contain both signs. Their contributions partly cancel.';
+ el('explain').dataset.gain=gain;el('explain').textContent=msg;
+}
+for(const button of document.querySelectorAll('button'))button.onclick=()=>{el('bins').value=button.dataset.val;el('theta').value=180;el('n').value=4;paint()};
+for(const e of document.querySelectorAll('input'))e.oninput=paint;
+paint();
+const rows=[[.615551,.715551,.815551],[.281496,.481496,.681496],[.014370,.307234,.602904],[-.183858,.193307,.570472],[-.380167,.119833,.619833],[-.452657,.072703,.623917],[-.551526,.050513,.660433],[-.632087,.029675,.753150],[-.795768,.013539,.844980],[-1,0,1]];
+el('ranges').innerHTML=rows.map(([a,q,b],j)=>'<div class="resrow '+(a<0?'uncertain':'')+'"><span>'+(j+1)+'</span><div class="range" role="img" aria-label="'+a+' to '+b+', uniform '+q+'" title="'+a+' to '+b+', uniform '+q+'"><i class="extent" style="left:'+50*(a+1)+'%;width:'+50*(b-a)+'%"></i><i class="point" style="left:'+50*(q+1)+'%"></i></div></div>').join('');
+</script></body></html>

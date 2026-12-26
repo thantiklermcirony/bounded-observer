@@ -1,0 +1,111 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Two worlds and a clock · R223</title><style>
+:root{--ink:#102c37;--green:#007267;--rust:#aa411c;--paper:#f8f7f1;--soft:#e5ece8;--rule:#b5c9c6;--grey:#48646b}*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1110px;margin:auto;padding:0 4% 32px}header,footer,.spread{display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center;gap:10px}header,footer{padding:20px 0;border-bottom:1px solid}footer{border-bottom:none;border-top:1px solid;margin-top:30px}
+.tag,.label,dt{font:600 12px/1.5 Consolas,monospace;letter-spacing:.1em;text-transform:uppercase}.brand{display:flex;align-items:center;gap:11px}h1,h2,.big{margin:8px 0;font:normal clamp(36px,5.5vw,62px)/1.05 Georgia,serif;letter-spacing:-.035em}h2{font-size:clamp(27px,3.5vw,37px)}
+h1{margin-top:27px}a{color:inherit;text-underline-offset:4px}a:hover{color:var(--rust)}p{margin:7px 0 13px}.lead{max-width:810px;font-size:18px;color:var(--grey);margin-bottom:24px}
+.demo{display:grid;grid-template-columns:1.25fr 1fr;border:1px solid var(--rule);border-top:2px solid var(--ink);background:#fffefa}
+.scene{background:#102e39;color:#fff;display:flex;flex-direction:column;justify-content:space-between;min-width:0}.scene svg{width:100%;max-height:354px;display:block}.scene,.controls,article{padding:clamp(15px,2.5vw,27px)}.scene .label{color:#9be2cf}.scene p{color:#dce8eb;font-size:14px;margin:0}.controls{min-width:0}
+label{font-weight:600}input{display:block;accent-color:var(--green);width:100%;margin:9px 0 15px;min-height:23px;cursor:pointer}button{background:none;border:1px solid var(--rule);color:inherit;font:600 14px "Segoe UI",Arial,sans-serif;padding:8px 13px;cursor:pointer}button:hover{background:var(--soft)}:focus-visible{outline:3px solid #d47842;outline-offset:3px}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:14px;border-block:1px solid var(--rule);margin:20px 0 10px;padding:13px 0}dt{font-size:11px;letter-spacing:.04em}.big{display:block;font-size:clamp(26px,3.8vw,42px);margin:3px 0 0;color:var(--green)}.rust{color:var(--rust)}.note{font-size:14px;color:var(--grey)}#band{margin:0}.bar{height:8px;background:var(--soft);margin:5px 0 15px}.bar i{display:block;height:100%;background:var(--green)}.bar i.copper{background:var(--rust)}
+section+section{margin-top:33px}.half{display:grid;grid-template-columns:1fr 1fr;border-block:1px solid var(--rule)}.half article:first-child{padding-left:0;border-right:1px solid var(--rule)}.half article:last-child{padding-right:0}strong{font-weight:650}output{color:var(--green);font-weight:600}
+@media(max-width:730px){.demo,.half{grid-template-columns:1fr}.half article:first-child{border-bottom:1px solid var(--rule);border-right:none;padding-right:0}.half article:last-child{padding-left:0}.scene svg{max-height:290px}.lead{font-size:16px}}
+
+.metrics .label{font-size:12px}.big{font-size:clamp(26px,3.5vw,39px)}.scene svg{max-height:385px}button[aria-pressed=true]{color:white;background:var(--green)}.read{font-size:17px;padding:11px 0;border-block:1px solid var(--rule)}#force{color:var(--rust)}#position{font:14px Consolas,monospace}#plot{background:#102e39} .controls{align-self:center}
+
+.choices{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 18px}.scene{gap:12px}.scene canvas{width:100%;display:block}.scene #bars{max-height:330px}
+.big{font-size:clamp(24px,3vw,34px)}.controls{padding:20px}.controls p:last-child{margin-bottom:0}.legend{font:14px/1.4 "Segoe UI",Arial,sans-serif;color:#ceeee7}.legend b{color:#ffb283}button{border-radius:4px}button[aria-pressed=true]{background:#146958}.small{font-size:14px;color:var(--grey)}h2{margin:10px 0}.stripe{height:7px;background:linear-gradient(to right,#0d2538,#076a78,#73c8bb,#ffe888,#e17546);margin:7px 0}.scene .tag{color:#a4ded2}.panel{margin-top:32px}#status{color:#ffd6b1}#sky{cursor:crosshair;touch-action:manipulation}#tighter,#peak{color:#a43c1a}#skyRead{min-height:45px}.stamp{border:1px solid var(--rule);padding:9px;background:var(--soft);font-size:14px}
+
+
+.hint{color:#49676e;font-size:14px}.scene svg{overflow:visible}.stat{font:normal clamp(32px,4vw,48px)/1.14 Georgia,serif;margin:4px 0;color:var(--green)}.controls .label{font-size:12px}.scene .legend{color:#c2ebe3}.controls .metrics{margin-top:15px}.metric{font:normal clamp(24px,3vw,36px) Georgia;color:var(--green)}h1{font-size:clamp(34px,5vw,57px)}.big small{font-size:16px}.impact{border-left:4px solid #bd5422;padding:4px 0 4px 16px}.scene #ring{max-height:347px}.tag{letter-spacing:.07em}.teal{color:#87e8d7}.peach{color:#ffc08e}.scene p{font-size:15px}.controls select{font:inherit;width:100%;padding:8px 4px;margin:9px 0 18px;background:white;color:var(--ink);border:1px solid var(--rule)}
+footer{gap:18px}footer nav{display:flex;flex-wrap:wrap;gap:15px}.demo{margin-top:18px}.sub{margin:28px 0 12px}#table{display:grid;gap:12px;grid-template-columns:1fr 1fr;padding-top:13px}#table>div{border-top:1px solid #829b99;padding-top:10px}@media(max-width:460px){#table{grid-template-columns:1fr}.tag{font-size:11px}.scene{padding:12px}.metrics{gap:6px} .scene p{font-size:14px}}
+</style></head><body><main>
+<header><div class="tag brand"><svg width="35" height="32" viewBox="0 0 36 32" aria-hidden="true"><path d="M18 2L35 30H1Z" fill="none" stroke="#a44a23" stroke-width="1.7"/><circle cx="18" cy="20.5" r="9.5" fill="none" stroke="#007267" stroke-width="2"/></svg>The Bounded Observer</div><div class="tag">R223 &nbsp; / &nbsp; Ongoing research</div></header>
+<h1>Two worlds and a clock</h1>
+<p class="lead">Imagine two worlds where observers can exchange some motions and agree on which collisions are possible. Under one set of assumptions, just two shapes of allowed motion survive. A trip around a ring could tell them apart.</p>
+<div class="spread"><div class="tag">01 &nbsp; / &nbsp; A straight flight can hide the difference</div><a href="Ring.md">Read the assumptions</a></div>
+<section class="demo">
+<div class="scene"><div class="label">Allowed velocity in the plane of the ring</div>
+<svg id="ring" viewBox="-192 -168 384 336" role="img" aria-label="Circular velocity limit against a cross section through the tetrahedral alternative"></svg>
+<p class="legend"><span class="teal">—— &nbsp;Massive square root</span> &nbsp;&nbsp; <span class="peach">—— &nbsp;Positive product</span></p>
+<p>Each dot shows one of 24 required directions at the nominal speed. Orange dots lie beyond the product model’s limit. A particle can change speed on the way around.</p></div>
+<div class="controls">
+<div class="tag">Rotate the competing geometry</div>
+<div class="spread"><label for="tilt">Tilt</label><output for="tilt" id="tval"></output></div>
+<input id="tilt" type="range" min="0" max="90" value="34">
+<div class="spread"><label for="turn">Azimuth</label><output for="turn" id="aval"></output></div>
+<input id="turn" type="range" min="0" max="90" value="23">
+<div class="choices"><button id="axis">Axis view</button><button id="edge">Edge view</button><button id="reset">Reset</button></div>
+<div class="label">Lap time bound at this orientation</div><div class="stat" id="time" aria-live="polite"></div>
+<div class="metrics"><div><div class="label">All orientations</div><div class="metric">≥154.11 ns</div></div><div><div class="label">Published scale</div><div class="metric">149.2 ns</div></div></div>
+<p class="hint" id="counts"></p><p class="hint">Conditional lower bounds rounded to 0.01 ns. The calculation assumes zero drift, a calibrated velocity scale equal to c, free velocity limits during steering, a 7.112 m radius and a 45 mm path tolerance.</p>
+</div></section>
+<p class="impact"><b>Why the difference matters.</b> The published muon storage-ring numbers set a scale for this test. They do not independently establish the calibration or path assumptions. This is a sensitivity estimate. <a href="Ring.md">Sources and caveats</a></p>
+<section><div class="tag sub">02 &nbsp; / &nbsp; Change the direction</div><h2>What happens when the observers trade places?</h2>
+<p>At the reference state, compare the excess energy of another preparation with the cost of the reverse comparison. Divide each by its own tangent intercept. In the square-root model the results always match.</p>
+<div class="demo">
+<div class="scene">
+<div class="label">Directed cost in the product model</div>
+<svg id="bars" viewBox="0 0 460 253" role="img" aria-label="Forward and reverse costs"></svg>
+<p>Each of the first six directions hides a possible difference. The seventh samples all three coordinates together. The displayed directions belong to this specific example.</p></div>
+<div class="controls">
+<label for="direction">Direction of departure</label>
+<select id="direction"><option value="0">1 · First axis</option><option value="1">2 · Second axis</option><option value="2">3 · Third axis</option><option value="3">4 · First and second</option><option value="4">5 · First and third</option><option value="5">6 · Second and third</option><option value="6" selected>7 · All three together</option></select>
+<div class="spread"><label for="step">Step in log coordinates</label><output id="hval"></output></div>
+<input type="range" min="5" max="65" value="30" id="step">
+<div class="label">Forward minus reverse</div><div id="difference" class="stat" aria-live="polite"></div>
+<p id="statusText"></p><a href="Product.md">Inspect the counterexample</a>
+</div></div></section>
+<section class="half">
+<article><div class="tag">03 &nbsp; / &nbsp; Collisions</div><h2>25 pair records</h2><p>Ten named states are forced onto an ellipse by a network of pair collisions. The positive product surface cannot contain all ten points. The example uses 27 additional states to make the required transfers in pairs.</p><a href="Web.md">See the proof</a> · <a href="events.csv">Synthetic records</a></article>
+<article><div class="tag">04 &nbsp; / &nbsp; A gas</div><h2>Two pressure ratios</h2><p>A pressure curve for one ideal gas gives a dimensionless ratio. A common pressure gain and a fixed change of temperature units cancel.</p><div id="table"><div><div class="tag">Square root</div><div class="metric">352.8</div></div><div><div class="tag">Product</div><div class="metric">311.1696</div></div></div>
+<a href="Pressure.md">See the 39-temperature test</a></article>
+</section>
+<footer><div class="tag">Analytical draft · Model calculations</div><nav><a href="README.md">Guide</a><a href="Exchange.md">Assumptions</a><a href="Identity.md">The connection</a><a href="Checks.md">Verification</a></nav></footer>
+</main>
+<script>
+const el=s=>document.getElementById(s),put=(s,x)=>el(s).textContent=x,π=Math.PI;
+const U=[[1,1,1],[1,-1,-1],[-1,1,-1],[-1,-1,1]];
+function ring(){
+ let t=Number(el('tilt').value)*π/180,a=Number(el('turn').value)*π/180;
+ put('tval',el('tilt').value+'°');put('aval',el('turn').value+'°');
+ const normals=U.map(([x,y,z])=>[(x*Math.cos(a)+y*Math.sin(a))*Math.cos(t)-z*Math.sin(t),y*Math.cos(a)-x*Math.sin(a)]);
+ const support=(x,y)=>Math.max(...normals.map(n=>n[0]*x+n[1]*y));
+ let poly=[[-3,-3],[3,-3],[3,3],[-3,3]];
+ for(let [nx,ny] of normals){
+  let next=[];
+  for(let i=0;i<poly.length;i++){
+   let p=poly[i],q=poly[(i+1)%poly.length],d=1-nx*p[0]-ny*p[1],e=1-nx*q[0]-ny*q[1];
+   if(d>=0)next.push(p);
+   if((d>=0)!=(e>=0))next.push(p.map((k,j)=>k+d/(d-e)*(q[j]-k)));
+  }
+  poly=next;
+ }
+ let s='<g fill="none" stroke="#41616a"><circle r="46"/><circle r="138"/><path d="M-176 0H176M0 -160V160"/></g>';
+ s+='<polygon points="'+poly.map(p=>[92*p[0],-92*p[1]].join(',')).join(' ')+'" stroke="#ffa56f" stroke-width="2.6" fill="#eda775" fill-opacity=".14"/>';
+ s+='<circle r="92" stroke="#78e6d7" stroke-width="2.4" fill="#78e6d7" fill-opacity=".09"/>';
+ const n=24,R=7.112,c=299792458,r=2*π*R/(149.2e-9*c);let sum=0,dark=0;
+ for(let i=0;i<n;i++){
+  const x=Math.cos(2*π*i/n),y=Math.sin(2*π*i/n),z=support(x,y);
+  sum+=z;dark+=Number(z*r>1);
+  s+='<circle r="3.4" cx="'+92*r*x+'" cy="'+(-92*r*y)+'" stroke="#102e39" fill="'+(z*r>1?'#ff9944':'#b7f5ed')+'"/>';
+ }
+ el('ring').innerHTML=s;
+ const lower=(sum*2*R*Math.sin(π/n)-.045*(8*Math.sqrt(2)+2*Math.sqrt(3)))/c*1e9;
+ put('time','≥ '+lower.toFixed(2)+' ns');
+ put('counts',dark+' of 24 directions exclude the nominal speed in this orientation. The lap bound allows variable speed.');
+}
+function show(){
+ const i=Number(el('direction').value), h=Number(el('step').value)/100;
+ const k=[[1,0,0],[0,1,0],[0,0,1],[-2,-1,0],[-1,0,-1],[0,-1,-1],[1,1,1]][i];
+ const vals=U.map(n=>h*n.reduce((s,a,j)=>s+a*k[j],0));
+ const costs=[1,-1].map(t=>vals.reduce((s,x)=>s+Math.exp(t*x)/4,0)-1);
+ const m=Math.max(...costs);
+ el('bars').innerHTML=costs.map((z,j)=>'<g transform="translate(8 '+(j*108+23)+')"><text fill="#e7f5ee" font-size="18" y="15">'+['Forward','Reverse'][j]+'</text><text x="436" text-anchor="end" y="15" font-size="20" fill="#f8f7f1">'+z.toFixed(6)+'</text><rect y="34" width="436" height="22" fill="#284956"/><rect y="34" height="22" width="'+436*z/m+'" fill="'+['#ffb280','#82e4d5'][j]+'"/></g>').join('');
+ put('hval',h.toFixed(2));put('difference',Math.abs(costs[0]-costs[1]).toFixed(7));
+ put('statusText',i===6?'The extra direction rules out this exchange in the product model.':'This direction admits a swap in both models.');
+}
+function preset(t,a){el('tilt').value=t;el('turn').value=a;ring()}
+el('axis').onclick=()=>preset(0,0);el('edge').onclick=()=>preset(90,45);el('reset').onclick=()=>preset(34,23);
+el('tilt').oninput=el('turn').oninput=ring;el('direction').onchange=el('step').oninput=show;ring();show();
+</script></body></html>

@@ -1,0 +1,108 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>How much can one record tell us? · R219</title><style>
+:root{--ink:#102c37;--green:#007267;--rust:#aa411c;--paper:#f8f7f1;--soft:#e5ece8;--rule:#b5c9c6;--grey:#48646b}*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1110px;margin:auto;padding:0 4% 32px}header,footer,.spread{display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center;gap:10px}header,footer{padding:20px 0;border-bottom:1px solid}footer{border-bottom:none;border-top:1px solid;margin-top:30px}
+.tag,.label,dt{font:600 12px/1.5 Consolas,monospace;letter-spacing:.1em;text-transform:uppercase}.brand{display:flex;align-items:center;gap:11px}h1,h2,.big{margin:8px 0;font:normal clamp(36px,5.5vw,62px)/1.05 Georgia,serif;letter-spacing:-.035em}h2{font-size:clamp(27px,3.5vw,37px)}
+h1{margin-top:27px}a{color:inherit;text-underline-offset:4px}a:hover{color:var(--rust)}p{margin:7px 0 13px}.lead{max-width:810px;font-size:18px;color:var(--grey);margin-bottom:24px}
+.demo{display:grid;grid-template-columns:1.25fr 1fr;border:1px solid var(--rule);border-top:2px solid var(--ink);background:#fffefa}
+.scene{background:#102e39;color:#fff;display:flex;flex-direction:column;justify-content:space-between;min-width:0}.scene svg{width:100%;max-height:354px;display:block}.scene,.controls,article{padding:clamp(15px,2.5vw,27px)}.scene .label{color:#9be2cf}.scene p{color:#dce8eb;font-size:14px;margin:0}.controls{min-width:0}
+label{font-weight:600}input{display:block;accent-color:var(--green);width:100%;margin:9px 0 15px;min-height:23px;cursor:pointer}button{background:none;border:1px solid var(--rule);color:inherit;font:600 14px "Segoe UI",Arial,sans-serif;padding:8px 13px;cursor:pointer}button:hover{background:var(--soft)}:focus-visible{outline:3px solid #d47842;outline-offset:3px}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:14px;border-block:1px solid var(--rule);margin:20px 0 10px;padding:13px 0}dt{font-size:11px;letter-spacing:.04em}.big{display:block;font-size:clamp(26px,3.8vw,42px);margin:3px 0 0;color:var(--green)}.rust{color:var(--rust)}.note{font-size:14px;color:var(--grey)}#band{margin:0}.bar{height:8px;background:var(--soft);margin:5px 0 15px}.bar i{display:block;height:100%;background:var(--green)}.bar i.copper{background:var(--rust)}
+section+section{margin-top:33px}.half{display:grid;grid-template-columns:1fr 1fr;border-block:1px solid var(--rule)}.half article:first-child{padding-left:0;border-right:1px solid var(--rule)}.half article:last-child{padding-right:0}strong{font-weight:650}output{color:var(--green);font-weight:600}
+@media(max-width:730px){.demo,.half{grid-template-columns:1fr}.half article:first-child{border-bottom:1px solid var(--rule);border-right:none;padding-right:0}.half article:last-child{padding-left:0}.scene svg{max-height:290px}.lead{font-size:16px}}
+
+.metrics .label{font-size:12px}.big{font-size:clamp(26px,3.5vw,39px)}.scene svg{max-height:385px}button[aria-pressed=true]{color:white;background:var(--green)}.read{font-size:17px;padding:11px 0;border-block:1px solid var(--rule)}#force{color:var(--rust)}#position{font:14px Consolas,monospace}#plot{background:#102e39} .controls{align-self:center}
+
+.choices{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 18px}.scene{gap:12px}.scene canvas{width:100%;display:block}.scene #bars{max-height:330px}
+.big{font-size:clamp(24px,3vw,34px)}.controls{padding:20px}.controls p:last-child{margin-bottom:0}.legend{font:14px/1.4 "Segoe UI",Arial,sans-serif;color:#ceeee7}.legend b{color:#ffb283}button{border-radius:4px}button[aria-pressed=true]{background:#146958}.small{font-size:14px;color:var(--grey)}h2{margin:10px 0}.stripe{height:7px;background:linear-gradient(to right,#0d2538,#076a78,#73c8bb,#ffe888,#e17546);margin:7px 0}.scene .tag{color:#a4ded2}.panel{margin-top:32px}#status{color:#ffd6b1}#sky{cursor:crosshair;touch-action:manipulation}#tighter,#peak{color:#a43c1a}#skyRead{min-height:45px}.stamp{border:1px solid var(--rule);padding:9px;background:var(--soft);font-size:14px}
+
+
+button{min-width:45px}#report{font-size:clamp(24px,3.2vw,36px)}.scene svg{max-height:344px}.scene{gap:14px}.big sup,.controls sup{font-size:.65em}.controls{padding:22px}#decision{font-weight:600;margin-top:14px}.controls .label{color:var(--green)}.choices{margin:6px 0 14px}.scene line{stroke:#86a4aa;stroke-dasharray:4 5}.scene svg text{font:15px "Segoe UI",Arial,sans-serif;fill:#d9edeb}#zoom{fill:#ffba96}.demo .tag{font-size:11.5px}.scene .tag{letter-spacing:.05em}#nodes{display:flex;align-items:center}.dot{display:block;height:15px;width:15px;border:1px solid #ade6d0;border-radius:50%;background:#4ac7a7}.dot:last-child{border:2px solid #ffad7d;background:none}.wire{display:block;width:22px;height:1px;background:#aed1ca}.wire:nth-last-child(2){background:#ffad7d}.rec{width:13px;height:18px;border:2px solid #ddfcf2;border-right:4px solid #ddfcf2}
+h1{font-size:clamp(34px,5vw,57px)}#report{margin-bottom:12px}#reading{padding-top:10px;border-top:1px solid var(--rule)}#detail{margin-top:5px;min-height:3em}.scene p{font-size:14px}#equal{font-size:16px;color:#ffbc91}button[aria-pressed=true]{background:#096c60}#nodelead{display:flex;align-items:center;gap:8px;font-size:13px}
+</style></head><body><main>
+<header><div class="tag brand"><svg width="32" height="28" aria-hidden="true"><g fill="none" stroke-width="2"><path d="M2 14H30M5 5V23" stroke="#0b7367"/><path d="M5 14Q10 -5 15 14 T25 14" stroke="#ae4828"/></g></svg>Bounded Observer</div><span class="tag">R219 &nbsp; / &nbsp; Mechanical memory</span></header>
+<h1>How much can one record tell us?</h1>
+<p class="lead">A recorder sends a pulse into a chain of waves. It stores the returning motion along a string. Can the finished record tell us whether the last link was connected?</p>
+<section class="demo"><div class="scene"><div class="spread"><span class="tag">One final snapshot</span><div id="nodelead">Recorder<div id="nodes" aria-hidden="true"></div></div></div>
+<svg viewBox="0 0 468 330" role="img" aria-label="Two string displacement profiles and a magnified plot of their difference. The recorder is on the left and the launch edge is on the right.">
+<text x="12" y="23">Stored displacement</text><text id="peak" text-anchor="end" x="456" y="23"></text>
+<g fill="none"><line x1="14" x2="454" y1="129" y2="129"/><line x1="14" x2="454" y1="289" y2="289"/>
+<path id="trace" stroke="#7ae1ca" fill="#64d6bd" fill-opacity=".12" stroke-width="3"/>
+<path id="short" stroke="#f6f3da" stroke-width="1.8" stroke-dasharray="4 6"/>
+<path id="diff" fill="#ffb482" fill-opacity=".24" stroke="#ffb482" stroke-width="2.5"/></g>
+<text x="12" y="179" id="zoom">Last link’s contribution</text><text x="456" y="179" id="mag" text-anchor="end"></text>
+<text x="12" y="314">Recorder · latest</text><text x="456" y="314" text-anchor="end">Launch edge · earliest</text>
+</svg>
+<p>The full chain is green. The dashed line shows the shorter chain. Their traces almost coincide. The orange curve magnifies the difference. Both plots span the written length.</p>
+<p id="equal"></p></div>
+<div class="controls"><span class="label">Number of waves with link connected</span>
+<div class="choices" role="group" aria-label="Chain depth"><button data-n="1">1</button><button data-n="2">2</button><button data-n="3">3</button><button data-n="4">4</button></div>
+<div class="spread"><label for="time">Trial duration</label><output id="timeLabel" for="time"></output></div><input id="time" type="range" min="1" max="100" value="50">
+<div class="spread"><label for="noise">Maximum recording error</label><output id="noiseLabel" for="noise"></output></div>
+<input id="noise" type="range" min="2" max="54" value="15">
+<div id="reading"><span class="label">Distance between complete records</span><div class="big" id="report"></div>
+<div class="small spread"><span>Proved upper bound</span><strong id="limit"></strong></div>
+<p id="decision" aria-live="polite"></p><p class="small" id="detail"></p></div>
+</div></section>
+<section class="half"><article><div class="tag">01 / Energy cost</div><h2 id="factor"></h2>
+<p id="cost"></p><a href="Price.md">Follow the proof and experimental test</a></article>
+<article><div class="tag">02 / The instrument</div><h2>The string keeps time</h2>
+<p>A displacement travels down the string while the recorder moves. This stores the history and consumes some of the launch energy. Changing all time scales together can leave the whole snapshot unchanged.</p><a href="Clock.md">See what the recorder can recover</a></article></section>
+<p class="note">Calculated spatially uniform mode in dimensionless units. Unit launch speed, gain, string speed, damping and couplings. The energy is fixed at one half. Error and record distance use the same integrated squared-amplitude norm with a square root. No physical data are used.</p>
+<footer class="small"><a href="README.md">Research guide</a><a href="Apparatus.md">Device equations</a><a href="Experiment.md">Data and units</a><a href="Checks.md">Replay checks</a></footer></main>
+<script>
+const el=id=>document.getElementById(id),buttons=[...document.querySelectorAll('button')];
+let n=3,base,alt,dif,weights;
+function response(len){
+ let u=Array(len+1).fill(0),v=u.slice(),r=[0,1];v[0]=1;
+ for(let i=2;i<=42;i++){
+   let w=u.map((x,j)=>-3*x+(u[j-1]||0)+(u[j+1]||0));
+   w[0]-=v[0];r.push(w[0]);u=v;v=w;
+ }
+ let f=1;return r.map((v,i)=>{f*=i||1;return v/f});
+}
+function poly(arr,t){return arr.reduceRight((s,x)=>s*t+x,0)}
+function fmt(x){
+ const [v,e]=x.toExponential(3).split('e');
+ return v+' × 10<sup>'+e.replace('-','−')+'</sup>';
+}
+function line(arr,T,peak){
+ let pts=[];for(let k=0;k<=160;k++){
+  let x=k/160;
+  pts.push((k?'L':'M')+(14+440*x).toFixed(3)+' '+(peak-86*poly(arr,T*(1-x))/poly(arr,T)).toFixed(3));
+ }
+ return pts.join(' ');
+}
+function update(){
+ const t=+el('time').value/100, err=+el('noise').value,degree=4*n+1;
+ const diff=t**(degree+.5)*Math.sqrt(poly(weights,t));
+ const bound=dif[degree]*t**(degree+.5)/Math.sqrt(2*degree+1);
+ el('timeLabel').textContent=t.toFixed(2);
+ el('noiseLabel').innerHTML='10<sup>−'+err+'</sup>';
+ el('trace').setAttribute('d',line(base,t,129)+'L14 129Z');
+ const pts=[];for(let i=0;i<=160;i++)pts.push((i?'L':'M')+(14+440*i/160)+' '+(129-86*poly(alt,t*(1-i/160))/poly(base,t)));
+ el('short').setAttribute('d',pts.join(' '));
+ el('diff').setAttribute('d',line(dif,t,289)+'L14 289Z');
+ el('peak').textContent='at recorder '+poly(base,t).toFixed(4);
+ el('mag').textContent='× '+(poly(base,t)/poly(dif,t)).toExponential(2);
+ el('report').innerHTML=fmt(diff);el('report').dataset.value=diff;
+ el('limit').innerHTML=fmt(bound);el('limit').dataset.value=bound;
+ const sep=diff>2*10**(-err);
+ el('decision').textContent=sep?'These two records can be distinguished.':'An allowed error can hide the link.';
+ el('decision').className=sep?'':'rust';
+ el('detail').textContent=sep?'For these known records, the distance exceeds twice the error allowance.':'The two error regions overlap. Both systems could produce the same reported record.';
+ el('equal').textContent='The calculated difference here reaches '+(100*diff/bound).toFixed(2)+'% of the theoretical limit.';
+ el('factor').textContent='Half the time, '+(2**(8*n+3)).toLocaleString('en-US')+'× the energy bound';
+ el('cost').textContent='For '+n+(n===1?' wave':' waves')+', the upper bound on record distance grows with duration to the power '+(degree+.5)+'. Halving the time raises the necessary energy bound at fixed error. This comparison holds the apparatus constant.';
+}
+function select(a){
+ n=a;buttons.forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.n===n)));
+ base=response(n);alt=response(n-1);dif=base.map((v,j)=>v-alt[j]);
+ let degree=4*n+1,c=dif.slice(degree);
+ weights=Array(2*c.length-1).fill(0);
+ c.forEach((x,i)=>c.forEach((y,j)=>weights[i+j]+=x*y/(i+j+2*degree+1)));
+ el('nodes').innerHTML='<i class="rec"></i>'+'<i class="wire"></i><i class="dot"></i>'.repeat(n);
+ update();
+}
+buttons.forEach(b=>b.onclick=()=>select(+b.dataset.n));el('time').oninput=el('noise').oninput=update;select(3);
+</script></body></html>

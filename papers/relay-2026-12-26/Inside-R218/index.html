@@ -1,0 +1,84 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Where the third field shows up · R218</title><style>
+:root{--ink:#102c37;--green:#007267;--rust:#aa411c;--paper:#f8f7f1;--soft:#e5ece8;--rule:#b5c9c6;--grey:#48646b}*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1110px;margin:auto;padding:0 4% 32px}header,footer,.spread{display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center;gap:10px}header,footer{padding:20px 0;border-bottom:1px solid}footer{border-bottom:none;border-top:1px solid;margin-top:30px}
+.tag,.label,dt{font:600 12px/1.5 Consolas,monospace;letter-spacing:.1em;text-transform:uppercase}.brand{display:flex;align-items:center;gap:11px}h1,h2,.big{margin:8px 0;font:normal clamp(36px,5.5vw,62px)/1.05 Georgia,serif;letter-spacing:-.035em}h2{font-size:clamp(27px,3.5vw,37px)}
+h1{margin-top:27px}a{color:inherit;text-underline-offset:4px}a:hover{color:var(--rust)}p{margin:7px 0 13px}.lead{max-width:810px;font-size:18px;color:var(--grey);margin-bottom:24px}
+.demo{display:grid;grid-template-columns:1.25fr 1fr;border:1px solid var(--rule);border-top:2px solid var(--ink);background:#fffefa}
+.scene{background:#102e39;color:#fff;display:flex;flex-direction:column;justify-content:space-between;min-width:0}.scene svg{width:100%;max-height:354px;display:block}.scene,.controls,article{padding:clamp(15px,2.5vw,27px)}.scene .label{color:#9be2cf}.scene p{color:#dce8eb;font-size:14px;margin:0}.controls{min-width:0}
+label{font-weight:600}input{display:block;accent-color:var(--green);width:100%;margin:9px 0 15px;min-height:23px;cursor:pointer}button{background:none;border:1px solid var(--rule);color:inherit;font:600 14px "Segoe UI",Arial,sans-serif;padding:8px 13px;cursor:pointer}button:hover{background:var(--soft)}:focus-visible{outline:3px solid #d47842;outline-offset:3px}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:14px;border-block:1px solid var(--rule);margin:20px 0 10px;padding:13px 0}dt{font-size:11px;letter-spacing:.04em}.big{display:block;font-size:clamp(26px,3.8vw,42px);margin:3px 0 0;color:var(--green)}.rust{color:var(--rust)}.note{font-size:14px;color:var(--grey)}#band{margin:0}.bar{height:8px;background:var(--soft);margin:5px 0 15px}.bar i{display:block;height:100%;background:var(--green)}.bar i.copper{background:var(--rust)}
+section+section{margin-top:33px}.half{display:grid;grid-template-columns:1fr 1fr;border-block:1px solid var(--rule)}.half article:first-child{padding-left:0;border-right:1px solid var(--rule)}.half article:last-child{padding-right:0}strong{font-weight:650}output{color:var(--green);font-weight:600}
+@media(max-width:730px){.demo,.half{grid-template-columns:1fr}.half article:first-child{border-bottom:1px solid var(--rule);border-right:none;padding-right:0}.half article:last-child{padding-left:0}.scene svg{max-height:290px}.lead{font-size:16px}}
+
+.metrics .label{font-size:12px}.big{font-size:clamp(26px,3.5vw,39px)}.scene svg{max-height:385px}button[aria-pressed=true]{color:white;background:var(--green)}.read{font-size:17px;padding:11px 0;border-block:1px solid var(--rule)}#force{color:var(--rust)}#position{font:14px Consolas,monospace}#plot{background:#102e39} .controls{align-self:center}
+
+.choices{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 18px}.scene{gap:12px}.scene canvas{width:100%;display:block}.scene #bars{max-height:330px}
+.big{font-size:clamp(24px,3vw,34px)}.controls{padding:20px}.controls p:last-child{margin-bottom:0}.legend{font:14px/1.4 "Segoe UI",Arial,sans-serif;color:#ceeee7}.legend b{color:#ffb283}button{border-radius:4px}button[aria-pressed=true]{background:#146958}.small{font-size:14px;color:var(--grey)}h2{margin:10px 0}.stripe{height:7px;background:linear-gradient(to right,#0d2538,#076a78,#73c8bb,#ffe888,#e17546);margin:7px 0}.scene .tag{color:#a4ded2}.panel{margin-top:32px}#status{color:#ffd6b1}#sky{cursor:crosshair;touch-action:manipulation}#tighter,#peak{color:#a43c1a}#skyRead{min-height:45px}.stamp{border:1px solid var(--rule);padding:9px;background:var(--soft);font-size:14px}
+
+
+h1{font-size:clamp(36px,5.1vw,59px)}button{padding:7px 11px}.scene svg{max-height:360px}.controls .tag{color:var(--green)}
+svg text{font:15px "Segoe UI",Arial,sans-serif;fill:#d1ece7}#readout{margin:15px 0}#decision{font-weight:650}
+#marks{display:grid;gap:4px;grid-template-columns:repeat(31,1fr);margin:19px 0 9px}#marks span{background:#c4d7cf;border-bottom:3px solid var(--green);aspect-ratio:1}
+#marks .hit{background:var(--rust);border-color:#632810;position:relative}#key{font-size:14px}#mag{font-size:clamp(22px,3vw,34px)}sup{font-size:.62em}#which{color:#ffbf92}#angleLabel{min-width:46px;text-align:right}
+@media(max-width:480px){#marks{gap:1px}#marks span{aspect-ratio:1/2}}.choices{margin-bottom:8px}.mono{font:14px Consolas,monospace}
+</style></head><body><main>
+<header><div class="brand tag"><svg width="34" height="31" aria-hidden="true"><g fill="none" stroke-width="2"><ellipse cx="17" cy="15" rx="15" ry="7" stroke="#007267" transform="rotate(45 17 15)"/><ellipse cx="17" cy="15" rx="15" ry="7" stroke="#aa411c" transform="rotate(-45 17 15)"/></g></svg>Bounded Observer</div><span class="tag">R218 &nbsp; / &nbsp; Calculated example</span></header>
+<h1>Where the third field shows up</h1>
+<p class="lead">Two models give identical answers to 30 of 31 measurements. The one that separates them looks diagonally across the experiment. Rotate the measurement to see why.</p>
+<section class="demo"><div class="scene">
+<div class="spread"><span class="tag">Directional difference</span><span class="tag" id="which">Split shapes</span></div>
+<svg viewBox="0 0 440 370" aria-label="Polar plot of excess in the fourth spatial moment. Radius measures the difference between the three-field and two-field models." role="img">
+<g transform="translate(220 185)">
+<g stroke="#a1cdc8" fill="none" stroke-opacity=".28"><circle r="143"/><circle r="107.25"/><circle r="71.5"/><circle r="35.75"/><path d="M-162 0H162 M0 -162V162 M-105 -105L105 105 M-105 105L105 -105" stroke-dasharray="3 4"/></g>
+<path id="outline" stroke="#74e3c9" fill="#59e6cb" fill-opacity=".22" stroke-width="2"/>
+<g id="needle"><path d="M-151 0H151" stroke="#ffb583" stroke-width="2" stroke-dasharray="5 4"/><path d="M149 -5L160 0 149 5Z" fill="#ffb583"/><circle id="point" cx="143" r="6.5" fill="#ffb583" stroke="#122d38" stroke-width="2"/></g>
+<circle r="3" fill="#ffedd7"/>
+<g text-anchor="middle"><text y="-169">90°</text><text x="182" y="5">0°</text><text y="178">270°</text><text x="-186" y="5">180°</text></g></g></svg>
+<p>The green radius gives the difference at each angle, scaled to the largest value in the split example. The orange line shows the selected direction.</p></div>
+<div class="controls"><div class="tag">Choose the hidden fields</div>
+<div class="choices"><button data-mode="1">Split shapes</button><button data-mode="0">Invisible copy</button></div>
+<p class="small" id="desc"></p>
+<div class="spread"><label for="angle">Direction</label><output id="angleLabel" for="angle"></output></div>
+<input type="range" min="0" max="180" value="45" id="angle">
+<div class="spread"><label for="precision">Error allowance</label><output id="tol" for="precision"></output></div>
+<input type="range" min="20" max="28" value="24" id="precision">
+<div class="read" id="readout" aria-live="polite"><div class="label">Fourth moment difference</div><div class="big" id="mag"></div><span id="decision"></span></div>
+<p class="small" id="why"></p>
+</div></section>
+<section><div class="spread"><h2>The 31 separate readings</h2><span class="tag rust" id="match"></span></div>
+<div id="marks" aria-hidden="true"></div><p id="key"></p>
+<p class="note">The strip uses the fixed directions of the proof. The diagonal there is (1, 1, 0). The dial uses a direction of length one, giving one quarter of that diagonal difference at 45° because this is a fourth power. The error slider applies to the dial.</p>
+</section>
+<section class="half"><article><span class="tag">01 / Recovery</span><h2>What 21 readings buy</h2>
+<p>Within the two-field family, one drive and 21 calibrated readings determine the mass terms, coupling and both propagation geometries. A third field can give all the same answers.</p><a href="Windows.md">Read the reconstruction</a></article>
+<article><span class="tag">02 / Checking the fit</span><h2>Why look beyond 21?</h2>
+<p>Three more fixed readings test the entire response law inside a larger class. A tighter theorem combines them into one when the parameter range is constrained. Some extra fields remain invisible to every possible input here.</p><a href="Single.md">Read the 22-report theorem</a></article></section>
+<footer class="small"><a href="README.md">Guide</a><a href="Example.md">Data and derivation</a><a href="Accuracy.md">When precision fails</a><a href="Checks.md">Replay checks</a></footer></main>
+<script>
+const el=id=>document.getElementById(id),buttons=Array.from(document.querySelectorAll('button')),peak=1.312034152418826e-23;
+let mode=1;
+const shape=degrees=>degrees%90===0?0:Math.sin(degrees*Math.PI/90)**2;
+const polar=Array.from({length:721},(_,i)=>{const t=i*Math.PI/360;let r=143*shape(i/2);return (i?'L':'M')+(r*Math.cos(t)).toFixed(4)+' '+(-r*Math.sin(t)).toFixed(4)}).join('')+'Z';
+function update(){
+ const a=+el('angle').value,n=+el('precision').value,f=mode*shape(a),d=peak*f;
+ el('angleLabel').textContent=a+'°';el('tol').innerHTML='10<sup>−'+n+'</sup>';
+ el('needle').setAttribute('transform','rotate('+(-a)+')');
+ el('point').setAttribute('cx',143*f);el('mag').dataset.value=String(d);
+ const [mant,exp]=d.toExponential(3).split('e');
+ el('mag').innerHTML=d===0?'0':mant+' × 10<sup>'+exp.replace('-','−')+'</sup>';
+ el('decision').textContent=d>10**(-n)?'Above the allowance':'Within the allowance';
+ el('why').textContent=mode===0?'Only one combination reaches the receiver. No angle can reveal the other.':d===0?'These axes give no difference even at ideal precision. Try 45°.':d>10**(-n)?'This reading could reject the two-field prediction if the combined error stays within this allowance.':'The laws differ here, but this tolerance can hide the difference.';
+}
+function select(i){
+ mode=i;buttons.forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.mode===mode)));
+ el('which').textContent=i?'Split shapes':'Invisible copy';
+ el('desc').textContent=i?'Two hidden waves have slightly different shapes. Their average agrees with the proposed model.':'The two hidden waves have identical shapes. Only their shared component interacts with the first field.';
+ el('outline').setAttribute('d',i?polar:'M0 0');
+ el('marks').innerHTML=Array.from({length:31},(_,k)=>'<span class="'+(k===28&&i?'hit':'')+'"></span>').join('');
+ el('match').textContent=i?'30 agree · 1 differs':'31 agree';
+ el('key').textContent=i?'Reading 29 is the only difference, about 5.25 × 10⁻²³ in the chosen model units.':'All 31 readings agree. This extra degree of freedom stays invisible even with perfect measurements.';
+ update();
+}
+buttons.forEach(b=>b.onclick=()=>select(+b.dataset.mode));el('angle').oninput=el('precision').oninput=update;select(1);
+</script></body></html>

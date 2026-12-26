@@ -1,0 +1,164 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>What the observers can see · R222</title><style>
+:root{--ink:#102c37;--green:#007267;--rust:#aa411c;--paper:#f8f7f1;--soft:#e5ece8;--rule:#b5c9c6;--grey:#48646b}*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1110px;margin:auto;padding:0 4% 32px}header,footer,.spread{display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center;gap:10px}header,footer{padding:20px 0;border-bottom:1px solid}footer{border-bottom:none;border-top:1px solid;margin-top:30px}
+.tag,.label,dt{font:600 12px/1.5 Consolas,monospace;letter-spacing:.1em;text-transform:uppercase}.brand{display:flex;align-items:center;gap:11px}h1,h2,.big{margin:8px 0;font:normal clamp(36px,5.5vw,62px)/1.05 Georgia,serif;letter-spacing:-.035em}h2{font-size:clamp(27px,3.5vw,37px)}
+h1{margin-top:27px}a{color:inherit;text-underline-offset:4px}a:hover{color:var(--rust)}p{margin:7px 0 13px}.lead{max-width:810px;font-size:18px;color:var(--grey);margin-bottom:24px}
+.demo{display:grid;grid-template-columns:1.25fr 1fr;border:1px solid var(--rule);border-top:2px solid var(--ink);background:#fffefa}
+.scene{background:#102e39;color:#fff;display:flex;flex-direction:column;justify-content:space-between;min-width:0}.scene svg{width:100%;max-height:354px;display:block}.scene,.controls,article{padding:clamp(15px,2.5vw,27px)}.scene .label{color:#9be2cf}.scene p{color:#dce8eb;font-size:14px;margin:0}.controls{min-width:0}
+label{font-weight:600}input{display:block;accent-color:var(--green);width:100%;margin:9px 0 15px;min-height:23px;cursor:pointer}button{background:none;border:1px solid var(--rule);color:inherit;font:600 14px "Segoe UI",Arial,sans-serif;padding:8px 13px;cursor:pointer}button:hover{background:var(--soft)}:focus-visible{outline:3px solid #d47842;outline-offset:3px}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:14px;border-block:1px solid var(--rule);margin:20px 0 10px;padding:13px 0}dt{font-size:11px;letter-spacing:.04em}.big{display:block;font-size:clamp(26px,3.8vw,42px);margin:3px 0 0;color:var(--green)}.rust{color:var(--rust)}.note{font-size:14px;color:var(--grey)}#band{margin:0}.bar{height:8px;background:var(--soft);margin:5px 0 15px}.bar i{display:block;height:100%;background:var(--green)}.bar i.copper{background:var(--rust)}
+section+section{margin-top:33px}.half{display:grid;grid-template-columns:1fr 1fr;border-block:1px solid var(--rule)}.half article:first-child{padding-left:0;border-right:1px solid var(--rule)}.half article:last-child{padding-right:0}strong{font-weight:650}output{color:var(--green);font-weight:600}
+@media(max-width:730px){.demo,.half{grid-template-columns:1fr}.half article:first-child{border-bottom:1px solid var(--rule);border-right:none;padding-right:0}.half article:last-child{padding-left:0}.scene svg{max-height:290px}.lead{font-size:16px}}
+
+.metrics .label{font-size:12px}.big{font-size:clamp(26px,3.5vw,39px)}.scene svg{max-height:385px}button[aria-pressed=true]{color:white;background:var(--green)}.read{font-size:17px;padding:11px 0;border-block:1px solid var(--rule)}#force{color:var(--rust)}#position{font:14px Consolas,monospace}#plot{background:#102e39} .controls{align-self:center}
+
+.choices{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 18px}.scene{gap:12px}.scene canvas{width:100%;display:block}.scene #bars{max-height:330px}
+.big{font-size:clamp(24px,3vw,34px)}.controls{padding:20px}.controls p:last-child{margin-bottom:0}.legend{font:14px/1.4 "Segoe UI",Arial,sans-serif;color:#ceeee7}.legend b{color:#ffb283}button{border-radius:4px}button[aria-pressed=true]{background:#146958}.small{font-size:14px;color:var(--grey)}h2{margin:10px 0}.stripe{height:7px;background:linear-gradient(to right,#0d2538,#076a78,#73c8bb,#ffe888,#e17546);margin:7px 0}.scene .tag{color:#a4ded2}.panel{margin-top:32px}#status{color:#ffd6b1}#sky{cursor:crosshair;touch-action:manipulation}#tighter,#peak{color:#a43c1a}#skyRead{min-height:45px}.stamp{border:1px solid var(--rule);padding:9px;background:var(--soft);font-size:14px}
+
+
+.chart{font:15px "Segoe UI",Arial}.scene .legend{color:#cae1dd}.metric{font:normal clamp(27px,3.6vw,42px)/1.2 Georgia;color:var(--green);margin:2px 0}.metrics dd{margin:0}.scene svg{overflow:visible}.score{border-top:1px solid var(--rule);padding-top:14px}.panel{margin-top:38px}.report{display:grid;gap:12px;grid-template-columns:repeat(3,1fr);margin:18px 0}.report strong{display:block;font:normal clamp(20px,2.8vw,32px) Georgia;color:#863a20}.report div{border-top:2px solid #bd6544;padding-top:7px}.mini{color:#4d676e;font-size:14px}#evaluations{font-family:Consolas,monospace;font-size:14px}button{min-height:38px}.scene{background:#102e39}.stamp{margin-top:12px}
+@media(max-width:560px){.report{grid-template-columns:1fr}.report strong{font-size:28px}.brand{font-size:11px}.scene{padding:13px}.demo{margin-inline:-3px}.metrics{gap:8px}.chart{font-size:18px}}
+</style><meta name="description" content="An identical counterweight can make two rival motion laws pass the same test. Sharing the recoil reveals the difference in the model.">
+<!-- discovery:start -->
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R222/">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R222/">
+<meta property="og:title" content="What the observers can see · R222">
+<meta property="og:description" content="An identical counterweight can make two rival motion laws pass the same test. Sharing the recoil reveals the difference in the model.">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What the observers can see · R222">
+<meta name="twitter:description" content="An identical counterweight can make two rival motion laws pass the same test. Sharing the recoil reveals the difference in the model.">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta name="twitter:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R222/",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R222/",
+ "name": "What the observers can see · R222",
+ "description": "An identical counterweight can make two rival motion laws pass the same test. Sharing the recoil reveals the difference in the model.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ },
+ "dateModified": "2026-12-26"
+}
+</script>
+<!-- discovery:end -->
+</head><body><div style="font:500 14px/1.5 system-ui;padding:9px 4%;background:#123f38;color:white"><a style="color:white;text-decoration:underline" href="../../records.html#R222">← R222 · All studies</a> &nbsp; / &nbsp; <a style="color:white;text-decoration:underline" href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-26/Inside-R222/index.html">Source</a></div><main>
+<header><div class="brand tag"><svg width="34" height="24" viewBox="0 0 34 24" aria-hidden="true"><g fill="none" stroke="#007267" stroke-width="2"><circle cx="11" cy="12" r="9"/><circle cx="23" cy="12" r="9"/></g><circle cx="17" cy="12" r="3" fill="#aa411c"/></svg> The Bounded Observer</div><div class="tag">R222 &nbsp; / &nbsp; model experiments</div></header>
+<h1>What survives the journey?</h1>
+<p class="lead">Three observers each send a particle on a slightly different path. Their readings look scattered. Combine the three phases from the same trial and a pattern can return.</p>
+<section class="demo">
+<div class="scene">
+<div class="label">01 &nbsp; / &nbsp; Phase of a moving particle</div>
+<svg id="rings" role="img" aria-label="Three separate phase distributions and their joint phase" viewBox="0 0 480 353" class="chart"></svg>
+<p class="legend">Each dot marks an angle on the dial. The orange line is the average. A long line means the trials agree. Add the three angles in each trial to obtain the fourth dial.</p></div>
+<div class="controls">
+<div class="tag">Energy as a function of momentum</div>
+<div class="choices"><button id="simple" aria-pressed="true">Square root</button><button id="extra" aria-pressed="false">Add a second term</button></div>
+<p id="formula" class="small"></p>
+<label for="recoil">Who takes the recoil?</label>
+<select style="display:block;margin:5px 0 17px;padding:8px;width:100%;font:inherit;color:inherit;background:#fff;border:1px solid #89a3a0" id="recoil">
+<option value="none">Ideal reference</option>
+<option value="one">One identical particle</option>
+<option value="half">Two equal shares</option>
+<option value="signed">Three signed shares</option></select>
+<div class="spread"><label for="delta">Momentum scale δ</label><output id="amount" for="delta"></output></div>
+<input id="delta" type="range" min="2" max="6" step="0.25" value="4">
+<div class="spread small"><span>Wider offset</span><span>Longer flight</span></div>
+<div class="metrics" aria-live="polite"><div><dt>Combined contrast</dt><div class="metric" id="joint"></div></div><div><dt>Average first</dt><div class="metric" id="wrong"></div></div></div>
+<p id="why"></p>
+<p class="mini">One angular test in an ideal free model. The centre rays include the full energy difference. Packet width, timer error and noise are omitted.</p>
+</div></section>
+<section class="half"><article><div class="tag">What the test can select</div><h2>A common clock law</h2><p>At one momentum, seven balanced triples in three dimensions constrain the third derivatives of energy. If the tests pass everywhere, positive curvature and bounded speed select a massive square root with possible shifts. Comparing pairs at three velocities then checks for the same velocity ellipsoid.</p><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-26/Inside-R222/Motion.md">Read the conditions</a> · <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-26/Inside-R222/Separate.md">Separate stations</a></article>
+<article><div class="tag">A control that fails</div><h2>Same speed, same world?</h2><p>Two copies of the second model agree in every comparison of identical pairs. Each has bounded speed. The three-particle test still detects the extra term. A single setting cannot establish a global law.</p><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-26/Inside-R222/Recoil.md">Account for recoil</a> · <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-26/Inside-R222/Patch.md">What two measurements fix</a></article></section>
+<section class="panel">
+<div class="tag">02 &nbsp; / &nbsp; A second experiment</div><h2>A quiet signal, a decisive return</h2>
+<p class="lead">A particle has one of two internal labels. A single check at a random time rarely flags the difference. Send the returning amplitude back at regular intervals and the two labels can give opposite answers.</p>
+<div class="spread"><label for="N">Free intervals in the same flight time</label><output id="count" for="N"></output></div>
+<input type="range" min="2" max="64" value="8" step="1" id="N">
+<div class="report" aria-live="polite">
+<div><span class="mini">Flag probability per launch</span><strong id="passive"></strong></div>
+<div><span class="mini">Launches for 95% chance of a flag</span><strong id="needed"></strong></div>
+<div><span class="mini">Final energy ÷ launch energy, red</span><strong id="ratio"></strong></div>
+</div>
+<div class="spread"><span>Red ends outside the port</span><b>100%</b></div><div class="bar"><i class="copper" style="width:100%"></i></div>
+<div class="spread"><span>Blue ends outside the port</span><b>0%</b></div><div class="bar"></div>
+<p class="mini" id="evaluations"></p>
+<p>Each slider position constructs a different spectrum with one high band per label. The signal weight is tuned to the interval count. The energy needed in flight grows quickly. This example assumes ideal reflections.</p>
+<div class="stamp"><b>Keep the energy capped throughout.</b> The threshold for a nonvanishing difference changes from order 1/N⁵ to order 1/N³ at fixed port dimension and fixed positive budgets. A different example stores the signal in phase. At 2,048 intervals the event probability rises from 50% to about 51.54% while the peak mean energy times flight time stays below 0.432 in the model.</div>
+</section>
+<footer><div class="tag">Analytical draft &nbsp; · &nbsp; No physical data</div><div><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-26/Inside-R222/README.md">Guide</a> &nbsp; <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-26/Inside-R222/Echo.md">Reflections</a> &nbsp; <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-26/Inside-R222/Ceiling.md">Energy ceiling</a> &nbsp; <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-26/Inside-R222/Checks.md">Replay</a></div></footer>
+</main><script>
+const el=id=>document.getElementById(id), say=(id,v)=>{el(id).textContent=v};
+let extra=false;
+function odd(x,y,m){
+ const a=x*x+y*y, s=m*m+1, f=Math.sqrt(s), p=Math.sqrt(s+a+2*x), n=Math.sqrt(s+a-2*x);
+ const increase=2*(a+(2*s*a+a*a-4*x*x)/(p*n+s))/(p+n+2*f);
+ return -2*x*increase/((p+n)*f)
+}
+function draw(){
+ const d=10**(-Number(el('delta').value)), T=d**(-3.5);
+ const a=2**(-1.5)+(extra?4*5**(-1.5):0),b=2**(-.5), n=32768;
+ const X=[0,0,0,0],Y=[0,0,0,0],dots=['','','',''];
+ const ratio=1/n, mode=el('recoil').value,gamma=1/(2-Math.cbrt(2));
+ const raw=(x,y)=>odd(x,y,1)+(extra?odd(x,0,2):0);
+ function phaseAt(x,y){
+  if(mode==='one')return 0;
+  if(mode==='half')return raw(x,y)-2*raw(x/2,y/2);
+  if(mode==='signed')return raw(x,y)-2*raw(x*gamma,y*gamma)-raw(x*(1-2*gamma),y*(1-2*gamma));
+  return raw(x,y);
+ }
+ for(let i=0;i<n;i++){
+  const u=d*(1+(i+.5)/n), x=u/Math.sqrt(a),y=u*Math.sqrt(.75/b);
+  const r=T*phaseAt(x,0),s=T*phaseAt(-x/2,y);
+  const phase=[r,s,s,r+2*s];
+  for(let j=0;j<4;j++){
+   const c=Math.cos(phase[j]),k=-Math.sin(phase[j]);
+   X[j]+=c*ratio;Y[j]+=k*ratio;
+   if(i%128===0)dots[j]+='<circle r="2.4" cx="'+(c*60).toFixed(2)+'" cy="'+(k*60).toFixed(2)+'"/>';
+  }
+ }
+ const mod=X.map((v,i)=>Math.hypot(v,Y[i]));
+ let g='';
+ for(let j=0;j<4;j++){
+  const dx=60*X[j],dy=60*Y[j];
+  g+='<g transform="translate('+(118+244*(j%2))+' '+(68+182*Math.floor(j/2))+')"><circle fill="none" r="60" stroke="#67878a"/><path d="M-55 0 H55 M0 -55 V55" stroke="#35535b"/><g fill="'+(j===3?'#fff1af':'#7fe2ce')+'" opacity=".66">'+dots[j]+'</g><path d="M0 0 L'+dx+' '+dy+'" stroke="#ff9b64" stroke-width="5"/><circle r="4.4" cx="'+dx+'" cy="'+dy+'" fill="#ffaf76"/><text fill="#f2f6ef" text-anchor="middle" y="87">'+(j===3?'Together':'Station '+(j+1))+' · '+mod[j].toFixed(3)+'</text></g>';
+ }
+ el('rings').innerHTML=g;
+ say('amount',d.toPrecision(3));say('joint',mod[3].toFixed(5));say('wrong',(mod[0]*mod[1]*mod[2]).toFixed(5));
+ say('formula',extra?'E(p) = √(1 + |p|²) + √(4 + p₁²)':'E(p) = √(1 + |p|²)');
+ say('why',mode==='one'?'One recoil particle simply swaps momenta with the target. Both models now appear perfect. This apparatus erases the difference.':extra?'The extra term leaves a residual phase. Its average tends to zero as the offset shrinks and flight time grows.':'The leading changes cancel trial by trial. Averaging at each station first loses the common pattern.');
+ for(const id of ['simple','extra'])el(id).setAttribute('aria-pressed',String((id==='extra')===extra));
+}
+function run(){
+ const n=Number(el('N').value),w=Math.sin(Math.PI/(4*n))**2,p=w*w/(2*n),e=3*Math.PI*n*n;
+ say('count',n);say('needed',Math.ceil(Math.log(.05)/Math.log1p(-p)).toLocaleString('en-US'));
+ say('passive',p.toPrecision(5));say('ratio',((1-w)/w).toLocaleString('en-US',{maximumFractionDigits:1})+'×');
+ say('evaluations','Energy × flight time in units of ℏ  ·  launch '+(e*w).toFixed(3)+'  /  red final '+(e*(1-w)).toFixed(3));
+}
+el('simple').onclick=()=>{extra=false;draw()};el('extra').onclick=()=>{extra=true;draw()};
+el('recoil').onchange=draw;el('delta').oninput=draw;el('N').oninput=run;draw();run();
+</script></body></html>

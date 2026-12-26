@@ -1,0 +1,135 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One collision, two records · R200</title>
+<style>
+:root{--ink:#112938;--paper:#f6f4ed;--green:#26665a;--orange:#a6381c;--ice:#c0ebe8;--salmon:#ffb190;--line:#c9d1ca}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,Arial,sans-serif;font-size:16px}
+main{width:min(1120px,94%);margin:auto;padding:24px 0}
+header,footer,.row,.key,nav{display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+header{padding:0 0 14px;border-bottom:1px solid var(--line)}
+a{color:var(--green);text-underline-offset:4px}
+a:hover{color:var(--orange)}
+.eyebrow,small{font-size:.74rem;font-weight:750;letter-spacing:.12em;text-transform:uppercase}
+h1{font:normal clamp(2.1rem,5vw,3.8rem)/1.05 Georgia,serif;letter-spacing:-.03em;margin:22px 0 12px}
+p{margin:6px 0 12px;line-height:1.5}
+.lead{max-width:830px;color:#3e5360;font-size:1.03rem}
+nav{justify-content:start;margin:22px 0 13px}
+button{color:var(--ink);background:transparent;border:1px solid #8c9e9e;border-radius:30px;padding:9px 18px;font-weight:650;cursor:pointer;font-size:.86rem}
+button:hover{background:#dbe9de}
+button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+article{display:grid;grid-template-columns:minmax(0,1.43fr) minmax(348px,1fr);gap:16px;align-items:stretch}
+section,aside{padding:21px 24px;border-radius:16px}
+section{background:#fffefa;border:1px solid var(--line)}
+aside{background:var(--ink);color:white;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+#note,.fine,footer,header{font-size:.86rem}
+h2{font-weight:650;font-size:1.06rem;margin:0 0 5px}
+label{font-size:.86rem;color:#364956;font-weight:550}
+.key{justify-content:flex-start;gap:16px;font-size:.84rem}
+.key span:before{display:inline-block;content:"";width:9px;height:9px;background:var(--orange);border-radius:50%;margin-right:6px}
+.key span:last-child:before{background:var(--green);border-radius:1px}
+svg{display:block;width:100%;max-width:565px;margin:0 auto;overflow:visible;font-family:system-ui,sans-serif;font-size:14px;font-variant-numeric:tabular-nums}
+.controls,.metrics{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding-top:13px;border-top:1px solid var(--line)}
+input{width:100%;accent-color:var(--green);cursor:pointer;margin:10px 0}
+input:disabled{cursor:default}
+output,.value,b{font-variant-numeric:tabular-nums}
+output,.value{font-family:Consolas,monospace}
+#law{min-height:3em;color:#415660;margin-bottom:0}
+#ratio{font-family:Georgia,serif;color:var(--salmon);font-size:clamp(2.8rem,7vw,4.3rem);line-height:1.1;letter-spacing:-.02em}
+#ratio.equal{color:var(--ice)}
+aside p{font-size:.9rem;line-height:1.5;color:#e3ecf1}
+aside .eyebrow{color:#b3c5c9}
+.signal{margin-bottom:12px}
+.track{height:10px;border-radius:8px;background:#405461;margin-top:7px;overflow:hidden}
+.track div{height:100%;border-radius:8px;background:var(--salmon)}
+#tb{background:var(--ice)}
+.metrics{border-color:#47606c}
+.metrics p{margin:0 0 3px}
+.metrics b{font-size:1.04rem;font-weight:590}
+#note{border-top:1px solid #47606c;padding-top:13px;margin:0}
+footer{color:#415660;margin-top:16px;line-height:1.55}
+@media(max-width:825px){article{grid-template-columns:1fr}aside,section{padding:17px}.controls{gap:14px}}
+@media(max-width:470px){button{font-size:.74rem;padding:9px 10px}nav{gap:5px}section,aside{padding:14px}.lead{font-size:.96rem}svg{font-size:17px}.key{font-size:.8rem}.controls{gap:14px}.metrics{gap:8px}label{font-size:.8rem}}
+</style></head>
+<body><main>
+<header><div class="eyebrow">The Bounded Observer &nbsp; / &nbsp; R200</div><a href="Collision.md">Read the argument ↗</a></header>
+<h1>Same energy. Same momentum.<br>Same record?</h1>
+<p class="lead">Compare a pair of particles moving along the same axis with a pair spreading sideways. Match the total energy and momentum exactly. Can you still tell which pair leaves a stronger signal of the difference between its members?</p>
+<nav aria-label="Choose an energy law"><button data-mode="root">Square root</button><button data-mode="extra">Perturbed law</button><button data-mode="bound">R199 bounds</button></nav>
+<article>
+<section>
+<h2>Two ways to share the momentum</h2>
+<div class="key"><span>Axial pair</span><span>Transverse pair</span></div>
+<svg id="plot" viewBox="0 0 520 254" role="img" aria-label="The axial and transverse momentum splittings share the same center."></svg>
+<div class="controls">
+<div><div class="row"><label for="center">Center p</label><output id="C" for="center"></output></div><input id="center" type="range" min="20" max="75" step="1" value="65"></div>
+<div><div class="row"><label for="split">Axial split r</label><output id="R" for="split"></output></div><input id="split" type="range" min="2" max="18" step="1" value="10"></div>
+</div>
+<p id="law" class="fine"></p>
+</section>
+<aside>
+<div aria-live="polite"><div class="eyebrow">Axial / transverse contrast</div><div id="ratio"></div><p id="status"></p></div>
+<div style="font-size:.88rem">
+<div class="signal"><div class="row">Axial contrast <span class="value" id="an"></span></div><div class="track"><div id="ab"></div></div></div>
+<div class="signal"><div class="row">Transverse contrast <span class="value" id="tn"></span></div><div class="track"><div id="tb"></div></div></div>
+</div>
+<div class="metrics">
+<div><p>Total momentum</p><b id="P"></b></div><div><p>Energy per particle¹</p><b id="E"></b></div>
+</div>
+<p id="note"></p>
+</aside>
+</article>
+<footer><span>¹ Pair energy divided by two. Model units. Diagram centered at p, with a shared scale for both axes.</span><div><a href="Finite.md">Finite test</a> &nbsp; <a href="Evidence.md">Data</a> &nbsp; <a href="Checks.md">Replay</a></div></footer>
+</main><script>
+const el=id=>document.getElementById(id);
+let mode="root";
+function solve(){
+ const fixed=mode==="bound",k=mode==="extra"?.2:0;
+ const p=fixed?.91:+el("center").value/100,r=fixed?.08:+el("split").value/100;
+ if(fixed)return {p,r,t:.07552246,E:.243951478,A:.00410206,B:.00338424};
+ const e=s=>Math.hypot(1,s)+k*s*s/2,v=s=>s/Math.hypot(1,s)+k*s;
+ const E=(e(p-r)+e(p+r))/2;
+ let l=p,h=p+r;
+ for(let j=0;j<60;j++){const s=(l+h)/2;if(e(s)>E)h=s;else l=s}
+ const q=(l+h)/2,t=Math.sqrt(q*q-p*p);
+ const f=x=>x/Math.tanh(x)-1,A=f(Math.atanh(v(p+r))-Math.atanh(v(p-r)));
+ const B=f(2*Math.asinh(v(q)*t/(q*Math.sqrt(1-v(q)**2))));
+ return {p,r,t,E,A,B}
+}
+function update(){
+ const {p,r,t,E,A,B}=solve(),fixed=mode==="bound",eq=mode==="root";
+ const txt=(id,v)=>{el(id).textContent=v};
+ for(const b of document.querySelectorAll("button"))b.setAttribute("aria-pressed",b.dataset.mode===mode);
+ el("center").disabled=el("split").disabled=fixed;
+ txt("C",p.toFixed(2));txt("R",r.toFixed(2));
+ txt("P",(fixed?"≈ ":"")+(p*2).toFixed(2));txt("E",fixed?"≈ 0.24395148":E.toFixed(7));
+ txt("an",(fixed?"> ":"")+A.toFixed(8));txt("tn",(fixed?"< ":"")+B.toFixed(8));
+ el("ab").style.width=(100*A/Math.max(A,B))+"%";
+ el("tb").style.width=(100*B/Math.max(A,B))+"%";
+ txt("ratio",fixed?"> 1.212":(A/B).toFixed(4));el("ratio").classList.toggle("equal",eq);
+ txt("status",eq?"The records are equally distinguishable. The energy law fixes their relative rapidity.":fixed?"The axial contrast is over 21.2% larger. The bounds already separate, so more precise readings cannot restore equality.":"The axial contrast is "+((A/B-1)*100).toFixed(2)+"% larger even though both pairs share the same totals.");
+ txt("law",eq?"E(p) = √(1 + p²). The field records use group velocity. Try changing either control, then switch the energy law.":fixed?"Controls fixed to the certified R199 example. Center and splits are representative values inside the allowed intervals.":"E(p) = √(1 + p²) + 0.10 p². The transverse split is recalculated after each change to match the energy.");
+ txt("note",fixed?"Bars show a lower bound for one contrast and an upper bound for the other. These are kinematically matched model states. Whether a physical collision connects them remains open.":"Contrast is the negative log of the ideal record overlap divided by a common calibration. Bar lengths are relative to the larger reading. This is a model calculation.");
+ const cx=260,cy=126,s=82/Math.max(r,t),dx=s*r,dy=s*t;
+ let a='<defs><pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0 H0 V20" fill="none" stroke="#eef1ed" stroke-width="1.6"/></pattern></defs><rect x="20" y="10" width="480" height="232" fill="url(#g)" rx="9"/>';
+ function line(x,y,X,Y,c,w){a+='<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="'+c+'" stroke-width="'+w+'"/>'}
+ function tag(x,y,t,col,at="middle"){a+='<text x="'+x+'" y="'+y+'" text-anchor="'+at+'" fill="'+col+'">'+t+'</text>'}
+ const green="#26665a",orange="#a6381c";
+ line(cx-dx,cy,cx+dx,cy,"#bdc8c6",1);
+ line(cx-dx,cy,cx+dx,cy,orange,3);line(cx,cy-dy,cx,cy+dy,green,3);
+ for(const j of [-1,1]){
+ a+='<circle cx="'+(cx+j*dx)+'" cy="'+cy+'" r="7" fill="'+orange+'"/>';
+ a+='<rect x="'+(cx-7)+'" y="'+(cy+j*dy-7)+'" width="14" height="14" rx="2" fill="'+green+'"/>';
+ }
+ a+='<circle cx="260" cy="126" r="5" fill="#112938" stroke="white" stroke-width="1.5"/>';
+ tag(cx-dx-15,cy+5,"p − "+r.toFixed(2),orange,"end");
+ tag(cx+dx+15,cy+5,"p + "+r.toFixed(2),orange,"start");
+ tag(cx,cy-dy-15,"+"+t.toFixed(5),green);
+ tag(cx,cy+dy+26,"−"+t.toFixed(5),green);
+ tag(cx+13,cy+21,"p","#112938","start");
+ el("plot").innerHTML=a;
+}
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;update()});
+for(const id of ["center","split"])el(id).oninput=update;
+update();
+</script></body></html>

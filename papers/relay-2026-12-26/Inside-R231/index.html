@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The energy left over · Bounded Observer R231</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f5ed;color:#162e33;font:16px/1.55 system-ui,sans-serif}main{width:min(1060px,92%);margin:auto;padding:24px 0 50px}
+header,footer,.line{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header,footer{border-block:1px solid #afc1b9;padding:10px 0}header,.key,small{font:600 12px/1.55 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.1em}
+h1,h2{font:normal clamp(36px,5.2vw,66px)/1.06 Georgia,serif;margin:32px 0 16px;letter-spacing:-.035em;text-wrap:balance}h2{font-size:clamp(29px,3.7vw,40px)}p{max-width:76ch;margin:12px 0 20px}a{color:#0c6260;text-underline-offset:.22em}
+.sheet{display:grid;grid-template-columns:1.7fr 1fr;background:white;border-radius:12px;overflow:hidden;border:1px solid #ccd3c9}section,aside{min-width:0;padding:clamp(14px,2.2vw,28px)}
+aside{background:#12373c;color:white;display:flex;flex-direction:column;justify-content:space-between}aside p{font-size:14px;color:#d2e4e1;margin:8px 0}strong{font-variant-numeric:tabular-nums}
+svg{display:block;width:100%;height:auto;overflow:visible;margin:16px auto}
+.large{font:normal clamp(26px,3.2vw,38px)/1.3 Georgia,serif;font-variant-numeric:tabular-nums;display:block;overflow-wrap:anywhere}
+.orange{color:#ffb384}.aqua{color:#82dfcd}.mute{font-size:14px;color:#50646a}.legend{font-size:13px;display:flex;flex-wrap:wrap;gap:6px 16px}.legend b:first-child{color:#ac491a}.legend b+b{color:#09675f}
+input{width:100%;margin:14px 0;accent-color:#0a6866}button{cursor:pointer;border:1px solid #77918a;padding:10px;background:#f7f5ed;border-radius:5px;font:inherit;font-size:14px;color:inherit}
+button:hover,button[aria-pressed=true]{background:#14494a;color:white}button:focus-visible,input:focus-visible{outline:3px solid #ec9040;outline-offset:3px}
+.marks{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0}.row{margin:20px 0}#detail{font-size:15px;min-height:52px}footer{font-size:14px;margin-top:24px}.tip{border-left:3px solid #b95120;padding:4px 14px;margin:18px 0}
+@media(max-width:780px){.sheet{grid-template-columns:1fr}header{font-size:10px}.large{font-size:29px}}@media(max-width:480px){body{font-size:15px}svg{margin:10px 0 12px}.legend{font-size:12px}}
+.panel{display:grid;gap:26px;grid-template-columns:1fr 1fr;padding:12px 0}
+aside{gap:15px}aside b{font-weight:550}.bound{margin:8px 0;padding:8px 0;border-top:1px solid #467477}
+#status{line-height:1.35;font-size:20px;font-weight:550}
+#settings{display:flex;gap:6px;flex-wrap:wrap}#detail{min-height:3em}
+.positive{color:#86e0c7}.negative{color:#ffac87}
+.output{color:#154b4e;font:600 19px/1.4 ui-monospace,monospace}
+@media(max-width:530px){.panel{grid-template-columns:1fr;gap:2px}}@media(min-width:900px){svg{max-width:626px}} 
+</style></head><body><main>
+<header><span>Bounded Observer / R231</span><span>Gravity · Calculated example</span></header>
+<h1>How much energy is left?</h1>
+<p>Fourteen streams of matter and a working model of a clock contribute to gravity. The clock lets us reconstruct the geometry and count its own energy. Can another gravity equation explain the same record with positive energy left for everything else?</p>
+<div class="sheet"><section>
+<div class="line"><span class="key">Energy available for other matter</span><span class="mute">Model units</span></div>
+<svg id="chart" viewBox="0 0 548 310" role="img" aria-label="Energy left for unseen matter as a function of the fourth metric derivative. The shaded lower region violates nonnegative energy."></svg>
+<div class="legend"><b>● Trial equation</b><b>— Einstein reference</b></div>
+<div class="panel">
+<div><div class="line"><label for="l">Fine structure <i>L</i></label><output class="output" id="lv"></output></div><input type="range" min="-100" max="100" step="1" id="l" value="-100">
+<div class="line mute"><span>−100</span><span>100</span></div></div>
+<div><div class="line"><label for="b">Correction β</label><output id="bv" class="output"></output></div>
+<input type="range" min="-0.015" max="0.015" step="0.0001" id="b" value="0.010">
+<div class="line mute"><span>−0.015</span><span>0.015</span></div></div></div>
+<div id="settings">
+<button id="ref">Einstein</button><button id="test">Failing case</button><button id="small">Smaller change</button><button id="flip">Opposite sign</button></div>
+</section><aside aria-live="polite"><div><small>Trial law</small><strong class="large" id="eq"></strong></div>
+<div><small>Total energy required</small><strong id="total" class="large"></strong></div>
+<div><small>Known recorder energy</small><strong id="rec" class="large"></strong></div>
+<div class="bound"><small>Left for other matter</small><strong class="large" id="res"></strong></div>
+<div><div id="status"></div><p id="detail"></p></div></aside></div>
+<p class="mute">Change <i>L</i> to vary a fourth metric derivative while preserving curvature and its first derivatives at the event. Change β to vary the trial action <i>R</i> + β<i>R</i>². Every number above comes from the same local formula. The slider represents different possible preparations.</p>
+<h2>Can one law explain both ends?</h2>
+<div id="ends" class="tip"></div>
+<p>Nonnegative energy at both ends requires approximately <b>−0.004426 ≤ β ≤ 0.004325</b>. This bound belongs to the worked model. It does not constrain a measured constant of nature. A passing value may still fail another component of the equations.</p>
+<p>Einstein gravity generated these examples. The test lets the competing theory replace the unseen streams with any matter obeying the energy bound. The comparison assumes that the recorder obeys the same laws in both descriptions.</p>
+<footer><a href="Witness.md">Exact calculation</a><a href="Law.md">Main theorem</a><a href="Windows.md">Finite measurements</a><a href="README.md">Full guide</a></footer>
+</main>
+<script id="data" type="application/json">{"rec": 0.24169921875, "dust": 0.875, "base": -2.290991187095642}</script>
+<script>
+const el=id=>document.getElementById(id),d=JSON.parse(el('data').textContent);
+const x=L=>64+2.25*(L+100), y=r=>149-33*r;
+const line=(a,b,u,v,color='#c3ccc9',w=1,extra='')=>'<line x1="'+a+'" y1="'+b+'" x2="'+u+'" y2="'+v+'" stroke="'+color+'" stroke-width="'+w+'" '+extra+'/>';
+const txt=(a,b,value,anchor='middle',color='#4a5b60')=>'<text font-size="16" font-family="system-ui" x="'+a+'" y="'+b+'" text-anchor="'+anchor+'" fill="'+color+'">'+value+'</text>';
+function update(){
+ const L=+el('l').value,b=+el('b').value,other=l=>d.dust+b*(d.base+2*l);
+ const r=other(L),lft=other(-100),rt=other(100);
+ el('lv').textContent=L;el('bv').textContent=b.toFixed(4);
+ el('eq').textContent=b?'R '+(b>0?'+':'−')+' '+Math.abs(b).toFixed(4)+' R²':'R';
+ el('total').textContent=(r+d.rec).toFixed(6);el('rec').textContent=d.rec.toFixed(6);
+ el('res').textContent=r.toFixed(6);el('res').className='large '+(r<0?'negative':'positive');
+ el('status').textContent=r<0?'Fails the energy test':'Passes this energy test';
+ el('detail').textContent=r<0?(r+d.rec<0?'The entire source would have negative energy at this event.':'Even with a positive total, the recorder alone uses more energy than the law allows.'):'The remaining energy is nonnegative. The full matter equations still need to be checked.';
+ let g='<rect x="64" y="149" width="450" height="99" fill="#fff1e9"/>';
+ for(let i=-3;i<=4;i++)g+=line(64,y(i),514,y(i),i?'#d4dfdb':'#162e33',i?1:1.5)+txt(52,y(i)+5,i,'end');
+ for(let i=-100;i<=100;i+=50)g+=txt(x(i),273,i);
+ g+=txt(289,302,'Fourth derivative parameter L')+txt(509,232,'Negative energy','end','#a84315');
+ g+=line(x(-100),y(lft),x(100),y(rt),'#b54c18',3);
+ g+=line(64,y(d.dust),514,y(d.dust),'#166d66',2.5,'stroke-dasharray="6 5"');
+ g+=line(x(L),12,x(L),248,'#748385',1.3)+
+ '<circle cx="'+x(L)+'" cy="'+y(r)+'" r="8" fill="#b54c18" stroke="white" stroke-width="2"/>';
+ el('chart').innerHTML=g;
+ const both=Math.min(lft,rt)>=0;
+ el('ends').textContent=(both?'Both ends pass this test.':'At least one end fails.')+' With the current β, the remaining energies are '+lft.toFixed(6)+' and '+rt.toFixed(6)+' at L = −100 and +100 respectively.';
+}
+el('l').oninput=el('b').oninput=update;
+for(const [id,L,b] of [['ref',-100,0],['test',-100,.01],['small',-100,.004],['flip',100,-.01]]){
+ el(id).onclick=()=>{el('l').value=L;el('b').value=b;update()}
+}
+update()
+</script></body></html>

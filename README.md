@@ -2,7 +2,7 @@
 
 # The Bounded Observer
 
-**Daniel John Murray · Ongoing research through R191 · 26 December 2026**
+**Daniel John Murray · Ongoing research through R236 · 26 December 2026**
 
 Before writing down what the world is made of, ask what someone inside it can do. Send a signal. Receive a return. Keep a mark. Compare it with another. **What mathematical structure must those comparisons have?**
 
@@ -10,9 +10,28 @@ Before writing down what the world is made of, ask what someone inside it can do
 
 [**Read the exact law**](papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L107) · [Where the size comes from](papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L215) · [Lean proof in both directions](papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L257) · [Prior work](papers/one-law-2026-12-17/REVIEWER_GUIDE.md)
 
-[**Explore the research through 26 December**](https://thantiklermcirony.github.io/bounded-observer/records.html) · [R01–R13](papers/records-2026-12-22/ORDER.md) · [R14](papers/witness-2026-12-22/README.md) · [R15](papers/window-2026-12-22/README.md) · [R16–R22](papers/memory-2026-12-23/README.md) · [R23–R36](papers/renewal-2026-12-23/README.md) · [R37–R40](papers/motion-2026-12-23/README.md) · [R41–R77](papers/measure-2026-12-24/README.md) · [R78–R101](papers/return-2026-12-24/README.md) · [R102–R116](docs/observation/README.md) · [R117–R127](docs/holding/README.md) · [R128–R140](docs/signal/README.md) · [R141–R191](papers/relay-2026-12-25/README.md) · [Search the proofs](https://thantiklermcirony.github.io/bounded-observer/records.html#find) · [Reproduce R117–R127](papers/records-2026-12-25/CHECKS.md)
+[**Explore the research through 26 December**](https://thantiklermcirony.github.io/bounded-observer/records.html) · [R01–R13](papers/records-2026-12-22/ORDER.md) · [R14](papers/witness-2026-12-22/README.md) · [R15](papers/window-2026-12-22/README.md) · [R16–R22](papers/memory-2026-12-23/README.md) · [R23–R36](papers/renewal-2026-12-23/README.md) · [R37–R40](papers/motion-2026-12-23/README.md) · [R41–R77](papers/measure-2026-12-24/README.md) · [R78–R101](papers/return-2026-12-24/README.md) · [R102–R116](docs/observation/README.md) · [R117–R127](docs/holding/README.md) · [R128–R140](docs/signal/README.md) · [R141–R191](papers/relay-2026-12-25/README.md) · [R192–R236](papers/relay-2026-12-26/README.md) · [Search the proofs](https://thantiklermcirony.github.io/bounded-observer/records.html#find) · [Reproduce R117–R127](papers/records-2026-12-25/CHECKS.md)
 
 <!-- observation:begin -->
+## What can a detector learn when it also gravitates?
+
+**R236 · Two waves begin with the same energy.** One changes the shape of space. The other travels in a material field. A detector interacts with the material wave. That changes the motion of the wave and the geometry the detector inhabits.
+
+In this reduced quantum model, **the detector can keep a reliable bit while the effect of switching on its sensitivity tends to zero**. The cost grows. With bounded sensitivity to squared material amplitude and a fixed energy density budget, doubling the wave number multiplies the lower bound on reference action by four. A construction reaches the same scaling. It assumes a collective phase reference. Whether one local observer can prepare and read it remains open.
+
+[**Try the detector**](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R236/index.html) · [Construction](papers/relay-2026-12-26/Inside-R236/Record.md) · [Cost bound](papers/relay-2026-12-26/Inside-R236/Cost.md) · [Normalization correction](papers/relay-2026-12-26/CORRECTIONS.md) · [What Lean checks](papers/relay-2026-12-26/Inside-R236/Checks.md)
+
+| Three ways to challenge the argument | What the test shows |
+|---|---|
+| [Can every pair agree while an instrument misses information?](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R204/index.html) | In [published qubit tables](papers/relay-2026-12-26/Inside-R204/Data.md), removing a setting preserves 48 pair scores. Predicted accuracy for mixtures drops from 66.90% to 51.13%. The mixture trials are calculated. |
+| [Does moving the observer select a geometry?](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R223/index.html) | A tetrahedral rival survives some motion comparisons. [R224](papers/relay-2026-12-26/Inside-R224/Matter.md) excludes it under explicit assumptions about collisions and local response. |
+| [Can clocks determine the form of gravity?](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R235/index.html) | [R234](papers/relay-2026-12-26/Inside-R234/Resolution.md) and [R235](papers/relay-2026-12-26/Inside-R235/Clocks.md) recover the Einstein energy expression up to constants under assumptions about geometry, locality and resolution. Rapid waves can evade finite sampling. |
+
+[**R192–R236 in order**](papers/relay-2026-12-26/README.md) · [All 44 interactive studies](https://thantiklermcirony.github.io/bounded-observer/records.html#waves) · [Lean coverage](proofs/relay192.md) · [Download all 45 studies](papers/Bounded-Observer-R192-R236.zip) · [SHA-256](papers/Bounded-Observer-R192-R236.zip.sha256)
+
+<details>
+<summary>R188–R191 · When can a clock restart?</summary>
+
 ## What changes when a clock restarts?
 
 **R191 · Can waiting make one part of a record count for more?** The exchange law assigns whole counts. If the clock can start again under the same law, a change in the relative weights must clear a minimum. A continuous clock can take steps smaller than that.
@@ -36,6 +55,8 @@ Take one coherent clock with continuous advances that compose by adding elapsed 
 **What changed in the gravity tests?** A [wave](papers/relay-2026-12-25/Inside-R188/Carrier.md) reproduces both preferred decisions in R187. [R188](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R188/index.html) tests two fresh probes under isolation assumptions. [R189](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R189/index.html) limits how well a clock can copy the target at a fixed energy allowance. [R190 corrects the interpretation](papers/relay-2026-12-25/R190.md). In the ring example the 3.75-unit cap excludes the target too. At 5 units a positive clock copies the selected channels exactly. These calculations leave the physical law of gravity open.
 
 [**R188–R191 in order**](papers/relay-2026-12-25/R188-R191.md) · [Assumptions](docs/assumptions.md) · [Lean coverage](proofs/relay141.md) · [Four studies with offline simulations](papers/Bounded-Observer-R188-R191.zip) · [SHA-256](papers/Bounded-Observer-R188-R191.zip.sha256)
+
+</details>
 
 <details>
 <summary>R182–R187 · When the clock belongs to the experiment</summary>
@@ -697,7 +718,7 @@ The [18 December experiments](experiments/2026-12-18-records/README.md) ask whet
 
 **Gravity.** A conditional first-order equation near a rest state depends on an additional agreement between two measurements. The critical open task is to predict the body’s response and the boundary response independently in the same system. [What remains open](papers/from-inside-2026-12-17/WHAT_IS_LEFT.md)
 
-The [proof index](proofs/README.md) covers **12,564 public theorems and lemmas across 1,198 Lean files** and lists 19 private helpers separately. The [new studies](proofs/signal.md) link each Lean source to its saved report. Several statements can support a single result. The [R78–R101 verification guide](papers/return-2026-12-24/CHECKS.md) separates the local checks from the main Lean workflows.
+The [proof index](proofs/README.md) covers **13,948 public theorems and lemmas across 1,345 Lean files** and lists 19 private helpers separately. The [new studies](proofs/signal.md) link each Lean source to its saved report. Several statements can support a single result. The [R78–R101 verification guide](papers/return-2026-12-24/CHECKS.md) separates the local checks from the main Lean workflows.
 
 This is a research programme awaiting independent review. A theorem checks an implication. Nature still has to meet its assumptions. The [register](registry/claims.json) separates **P** proved under stated conditions, **D** derivation awaiting review, **H** testable hypothesis and **F** failed extension. It covers selected claims. Failures retain their names.
 

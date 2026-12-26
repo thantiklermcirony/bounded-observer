@@ -1,0 +1,144 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where the signal goes · R202</title>
+<style>
+:root{--ink:#112938;--paper:#f6f4ed;--green:#26665a;--orange:#a6381c;--ice:#c0ebe8;--salmon:#ffb190;--line:#c9d1ca}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,Arial,sans-serif;font-size:16px}
+main{width:min(1120px,94%);margin:auto;padding:24px 0}
+header,footer,.row,.key,nav{display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+header{padding:0 0 14px;border-bottom:1px solid var(--line)}
+a{color:var(--green);text-underline-offset:4px}
+a:hover{color:var(--orange)}
+.eyebrow,small{font-size:.74rem;font-weight:750;letter-spacing:.12em;text-transform:uppercase}
+h1{font:normal clamp(2.1rem,5vw,3.8rem)/1.05 Georgia,serif;letter-spacing:-.03em;margin:22px 0 12px}
+p{margin:6px 0 12px;line-height:1.5}
+.lead{max-width:830px;color:#3e5360;font-size:1.03rem}
+nav{justify-content:start;margin:22px 0 13px}
+button{color:var(--ink);background:transparent;border:1px solid #8c9e9e;border-radius:30px;padding:9px 18px;font-weight:650;cursor:pointer;font-size:.86rem}
+button:hover{background:#dbe9de}
+button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+article{display:grid;grid-template-columns:minmax(0,1.43fr) minmax(348px,1fr);gap:16px;align-items:stretch}
+section,aside{padding:21px 24px;border-radius:16px}
+section{background:#fffefa;border:1px solid var(--line)}
+aside{background:var(--ink);color:white;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+#note,.fine,footer,header{font-size:.86rem}
+h2{font-weight:650;font-size:1.06rem;margin:0 0 5px}
+label{font-size:.86rem;color:#364956;font-weight:550}
+.key{justify-content:flex-start;gap:16px;font-size:.84rem}
+.key span:before{display:inline-block;content:"";width:9px;height:9px;background:var(--orange);border-radius:50%;margin-right:6px}
+.key span:last-child:before{background:var(--green);border-radius:1px}
+svg{display:block;width:100%;max-width:565px;margin:0 auto;overflow:visible;font-family:system-ui,sans-serif;font-size:14px;font-variant-numeric:tabular-nums}
+.controls,.metrics{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding-top:13px;border-top:1px solid var(--line)}
+input{width:100%;accent-color:var(--green);cursor:pointer;margin:10px 0}
+input:disabled{cursor:default}
+output,.value,b{font-variant-numeric:tabular-nums}
+output,.value{font-family:Consolas,monospace}
+#law{min-height:3em;color:#415660;margin-bottom:0}
+#ratio{font-family:Georgia,serif;color:var(--salmon);font-size:clamp(2.8rem,7vw,4.3rem);line-height:1.1;letter-spacing:-.02em}
+#ratio.equal{color:var(--ice)}
+aside p{font-size:.9rem;line-height:1.5;color:#e3ecf1}
+aside .eyebrow{color:#b3c5c9}
+.signal{margin-bottom:12px}
+.track{height:10px;border-radius:8px;background:#405461;margin-top:7px;overflow:hidden}
+.track div{height:100%;border-radius:8px;background:var(--salmon)}
+#tb{background:var(--ice)}
+.metrics{border-color:#47606c}
+.metrics p{margin:0 0 3px}
+.metrics b{font-size:1.04rem;font-weight:590}
+#note{border-top:1px solid #47606c;padding-top:13px;margin:0}
+footer{color:#415660;margin-top:16px;line-height:1.55}
+@media(max-width:825px){article{grid-template-columns:1fr}aside,section{padding:17px}.controls{gap:14px}}
+@media(max-width:470px){button{font-size:.74rem;padding:9px 10px}nav{gap:5px}section,aside{padding:14px}.lead{font-size:.96rem}svg{font-size:17px}.key{font-size:.8rem}.controls{gap:14px}.metrics{gap:8px}label{font-size:.8rem}}
+</style>
+<style>
+.key span:first-child:before{background:var(--ink);border-radius:1px}
+.key span:last-child:before{border-radius:50%}
+svg{max-width:660px}
+#at{font-size:.86rem;padding:6px 0 12px;color:#435961}
+#plot text{fill:#4e626a;font-variant-numeric:tabular-nums}
+#ratio{color:var(--ice);font-size:clamp(2.55rem,6.8vw,4.15rem)}
+aside .track{background:#395360}
+.fill{transition:width .15s ease}
+@media(max-width:470px){#plot text{font-size:18px}#at{font-size:.8rem}.key{gap:9px}.controls{grid-template-columns:1fr;gap:0}}
+</style></head>
+<body><main>
+<header><div class="eyebrow">The Bounded Observer &nbsp; / &nbsp; R202</div><a href="Opening.md">Read the proof ↗</a></header>
+<h1>Where did the new signal go?</h1>
+<p class="lead">A second channel opens at zero energy in this model. Its gain can almost exactly cancel the loss in the first one. Compare the total on both sides to find the change that survives.</p>
+<nav aria-label="Model settings">
+<button data-mode="1" aria-pressed="true">Hidden above</button>
+<button data-mode="0" aria-pressed="false">Hidden below</button>
+<button data-mode="-0.5" aria-pressed="false">Both sides</button>
+<button data-mode="none" aria-pressed="false">No new channel</button>
+</nav>
+<article>
+<section><h2>Response near the opening</h2>
+<div class="key"><span>Total</span><span>Old channel</span><span>New channel</span></div>
+<svg id="plot" viewBox="0 0 562 286" role="img" aria-label="Total response, old channel and new channel by energy relative to the opening"></svg>
+<div id="at"></div>
+<div class="controls">
+<div><label for="a">Site offset <i>a</i> &nbsp; <output id="ao"></output></label><input id="a" type="range" min="-20" max="20" value="10"></div>
+<div><label for="l">New coupling λ &nbsp; <output id="lo"></output></label><input id="l" type="range" min="0" max="20" value="10"></div>
+</div>
+<p class="fine" id="law">Old coupling γ = 1. Both bands end at +4. The dashed line shows old loss alone. Below zero it coincides with the total.</p>
+</section>
+<aside aria-live="polite">
+<div><div class="eyebrow">Combined strength of the cusp</div><div id="ratio"></div><h2 id="answer"></h2>
+<p id="why"></p></div>
+<div>
+<div class="signal"><div class="row">Below zero <b id="left"></b></div><div class="track"><div id="lb" class="fill"></div></div></div>
+<div class="signal"><div class="row">Above zero <b id="right"></b></div><div class="track"><div id="tb" class="fill"></div></div></div>
+<p class="fine">The bars show the magnitudes of the two square-root coefficients relative to their combined strength.</p></div>
+<p id="note">Exact equations for a synthetic detector in model units. The threshold is specified. This calculation does not establish a physical mass law.</p>
+</aside></article>
+<footer><span>Daniel John Murray &nbsp; · &nbsp; Main physics &nbsp; · &nbsp; 26 December 2026</span>
+<span><a href="Bands.md">Equations</a> &nbsp; / &nbsp; <a href="Signals.md">Measured channels</a> &nbsp; / &nbsp; <a href="README.md">Guide</a></span></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id), pi=Math.PI;
+function band(x,a,l){
+ const r=Math.sqrt(Math.abs(x)), beta=1+(x>0?l*r:0);
+ const t=a-x-Math.log((4-x)/(4+x))/pi+l*(x<=0?r-2*r*Math.atan(r/2)/pi:2*r*Math.atanh(r/2)/pi);
+ const old=1/(t*t+beta*beta);
+ return [beta*old,old,(beta-1)*old]
+}
+function num(x){return Math.abs(x)<1e-10?'0.0000':x.toFixed(4)}
+function render(){
+ const a=Number(el('a').value)/10,l=Number(el('l').value)/10;
+ const size=l/(1+a*a), u=-2*a*size/(1+a*a),v=(a*a-1)*size/(1+a*a);
+ const table=Array.from({length:401},(_,i)=>band((i-200)/2000,a,l));
+ const top=Math.max(...table.map(row=>row[0]))*1.07;
+ const X=i=>54+1.21*i,Y=w=>228-w/top*201;
+ let s='<rect x="296" y="23" width="242" height="205" fill="#e9f3ef"/>';
+ for(let j=0;j<=4;j++){
+  const h=j*top/4;
+  s+='<path stroke="#d1d8d7" d="M54 '+Y(h)+'H538"/><text x="44" y="'+(Y(h)+4)+'" text-anchor="end">'+h.toFixed(2)+'</text>';
+  s+='<text x="'+X(100*j)+'" y="251" text-anchor="middle">'+((j-2)*.05).toFixed(2)+'</text>'
+ }
+ s+='<path stroke="#839099" stroke-dasharray="4 5" d="M296 23V228"/><text x="296" y="15" text-anchor="middle">Opening</text><text x="296" y="279" text-anchor="middle">Energy relative to threshold</text>';
+ ['#112938','#a6381c','#26665a'].forEach((color,j)=>{
+  const d=table.map((row,i)=>(i?'L':'M')+X(i)+' '+Y(row[j])).join(' ');
+  s+='<path d="'+d+'" stroke="'+color+'" fill="none" stroke-width="'+(j===0?4.6:2.8)+'" '+(j===1?'stroke-dasharray="8 6"':'')+'/>';
+  s+='<circle cx="'+X(220)+'" cy="'+Y(table[220][j])+'" r="'+(j?3.5:5)+'" fill="'+color+'" stroke="#fff" stroke-width="1.2"/>'
+ });
+ el('plot').innerHTML=s;
+ const y=table[220];
+ el('at').innerHTML='At +0.01 &nbsp; · &nbsp; Total <b>'+num(y[0])+'</b> &nbsp; Old <b>'+num(y[1])+'</b> &nbsp; New <b>'+num(y[2])+'</b>';
+ el('ao').textContent=a.toFixed(1);el('lo').textContent=l.toFixed(1);
+ el('left').textContent=num(u);el('right').textContent=num(v);el('ratio').textContent=num(size);
+ el('lb').style.width=(size?100*Math.abs(u)/size:0)+'%';
+ el('tb').style.width=(size?100*Math.abs(v)/size:0)+'%';
+ const side=!l?'none':!u?'above':!v?'below':'both';
+ el('answer').textContent={none:'No opening in this signal',above:'The cusp appears above zero',below:'The cusp appears below zero',both:'Both sides carry a signal'}[side];
+ el('why').textContent={none:'The old response changes smoothly with energy. No energy enters the second band.',above:'The old signal drops faster than the new one grows just above the opening.',below:'The leading changes cancel above the opening. The old channel still bends sharply as the energy approaches zero from below.',both:'The two numbers change as the coupling changes. Their length together equals the leading strength of the new channel.'}[side];
+ document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode==='none'?l===0:l===1&&a===Number(b.dataset.mode))));
+ return [a,l,size,u,v,...y]
+}
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ const mode=b.dataset.mode;el('a').value=mode==='none'?10:10*Number(mode);
+ el('l').value=mode==='none'?0:10;render()
+});
+el('a').oninput=el('l').oninput=render;
+render();
+</script></body></html>

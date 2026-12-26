@@ -30,7 +30,27 @@ def signal_panel(profile):
     site=d.BASE
     figure=(d.RAW if profile else '')+'site/media/r140-record.svg'
     relay=base+'papers/relay-2026-12-25/'
-    text=f"""## What changes when a clock restarts?
+    waves=base+'papers/relay-2026-12-26/'
+    text=f"""## What can a detector learn when it also gravitates?
+
+**R236 · Two waves begin with the same energy.** One changes the shape of space. The other travels in a material field. A detector interacts with the material wave. That changes the motion of the wave and the geometry the detector inhabits.
+
+In this reduced quantum model, **the detector can keep a reliable bit while the effect of switching on its sensitivity tends to zero**. The cost grows. With bounded sensitivity to squared material amplitude and a fixed energy density budget, doubling the wave number multiplies the lower bound on reference action by four. A construction reaches the same scaling. It assumes a collective phase reference. Whether one local observer can prepare and read it remains open.
+
+[**Try the detector**]({site}records/Inside-R236/index.html) · [Construction]({waves}Inside-R236/Record.md) · [Cost bound]({waves}Inside-R236/Cost.md) · [Normalization correction]({waves}CORRECTIONS.md) · [What Lean checks]({waves}Inside-R236/Checks.md)
+
+| Three ways to challenge the argument | What the test shows |
+|---|---|
+| [Can every pair agree while an instrument misses information?]({site}records/Inside-R204/index.html) | In [published qubit tables]({waves}Inside-R204/Data.md), removing a setting preserves 48 pair scores. Predicted accuracy for mixtures drops from 66.90% to 51.13%. The mixture trials are calculated. |
+| [Does moving the observer select a geometry?]({site}records/Inside-R223/index.html) | A tetrahedral rival survives some motion comparisons. [R224]({waves}Inside-R224/Matter.md) excludes it under explicit assumptions about collisions and local response. |
+| [Can clocks determine the form of gravity?]({site}records/Inside-R235/index.html) | [R234]({waves}Inside-R234/Resolution.md) and [R235]({waves}Inside-R235/Clocks.md) recover the Einstein energy expression up to constants under assumptions about geometry, locality and resolution. Rapid waves can evade finite sampling. |
+
+[**R192–R236 in order**]({waves}README.md) · [All 44 interactive studies]({site}records.html#waves) · [Lean coverage]({base}proofs/relay192.md) · [Download all 45 studies]({base}papers/Bounded-Observer-R192-R236.zip) · [SHA-256]({base}papers/Bounded-Observer-R192-R236.zip.sha256)
+
+<details>
+<summary>R188–R191 · When can a clock restart?</summary>
+
+## What changes when a clock restarts?
 
 **R191 · Can waiting make one part of a record count for more?** The exchange law assigns whole counts. If the clock can start again under the same law, a change in the relative weights must clear a minimum. A continuous clock can take steps smaller than that.
 
@@ -53,6 +73,8 @@ Take one coherent clock with continuous advances that compose by adding elapsed 
 **What changed in the gravity tests?** A [wave]({relay}Inside-R188/Carrier.md) reproduces both preferred decisions in R187. [R188]({site}records/Inside-R188/index.html) tests two fresh probes under isolation assumptions. [R189]({site}records/Inside-R189/index.html) limits how well a clock can copy the target at a fixed energy allowance. [R190 corrects the interpretation]({relay}R190.md). In the ring example the 3.75-unit cap excludes the target too. At 5 units a positive clock copies the selected channels exactly. These calculations leave the physical law of gravity open.
 
 [**R188–R191 in order**]({relay}R188-R191.md) · [Assumptions]({base}docs/assumptions.md) · [Lean coverage]({base}proofs/relay141.md) · [Four studies with offline simulations]({base}papers/Bounded-Observer-R188-R191.zip) · [SHA-256]({base}papers/Bounded-Observer-R188-R191.zip.sha256)
+
+</details>
 
 <details>
 <summary>R182–R187 · When the clock belongs to the experiment</summary>
@@ -94,7 +116,7 @@ Take six coupled oscillators. Put a clock at every site. In two explicit models,
 | [An interaction invisible to pairs]({relay}Inside-R181/Echo.md) | A separate three-clock calculation gives an error below 0.32% under either of two candidate laws after 900 independent trials with ideal controls. This is a prediction awaiting experiment. |
 | [From gravity to the clock itself]({site}records/Inside-R176/index.html) | R176 tests a gravitational wave prediction. [R177]({relay}R177.md), [R178]({relay}R178.md) and [R179]({site}records/Inside-R179/index.html) ask what a clock can expose in matter that appears quiet. |
 
-[**Where the assumptions enter**]({base}docs/assumptions.md) · [Lean and written arguments]({base}proofs/relay141.md) · [All {signal.CURRENT-140} studies in this collection]({relay}README.md)
+[**Where the assumptions enter**]({base}docs/assumptions.md) · [Lean and written arguments]({base}proofs/relay141.md) · [All 51 studies in this collection]({relay}README.md)
 
 </details>
 
@@ -115,7 +137,7 @@ Take six coupled oscillators. Put a clock at every site. In two explicit models,
 | [R173 · Can a moving rod fool a clock?]({site}records/Inside-R173/index.html) | Two distinct signal comparisons recover a spacetime interval under [explicit hypotheses]({relay}Inside-R173/Interval.lean). |
 | [R174 · What counts as balance?]({site}records/Inside-R174/index.html) | Two opposite signals can give a false balance. [Take the box apart and put it back together]({relay}Inside-R174/Assembly.md) to test the detector weights. |
 
-[**R165–R175 in order**]({relay}R165-R175.md) · [Lean index]({base}proofs/relay141.md) · [Replay R175]({relay}Inside-R175/Checks.md) · [All {signal.CURRENT-140} studies]({relay}README.md)
+[**R165–R175 in order**]({relay}R165-R175.md) · [Lean index]({base}proofs/relay141.md) · [Replay R175]({relay}Inside-R175/Checks.md) · [All 51 studies]({relay}README.md)
 
 </details>
 
@@ -422,7 +444,8 @@ def update(target, profile, total, count25, index, check):
         # Replace the previous collected range as well as early single-study links.
         before = re.sub(r' · \[R141–R\d+\]\(papers/relay-2026-12-25/README.md\)', '', before)
         before = re.sub(r' · \[R141\]\(papers/relay-2026-12-25/R141.md\).*? · \[Search the proofs\]', ' · [Search the proofs]', before)
-        before = before.replace(' · [Search the proofs]', f' · [R141–R{signal.CURRENT}](papers/relay-2026-12-25/README.md) · [Search the proofs]')
+        before = re.sub(r' · \[R192–R\d+\]\(papers/relay-2026-12-26/README.md\)', '', before)
+        before = before.replace(' · [Search the proofs]', f' · [R141–R191](papers/relay-2026-12-25/README.md) · [R192–R{signal.CURRENT}](papers/relay-2026-12-26/README.md) · [Search the proofs]')
     old, lab = headline(profile,count25).split('**[IDA · Recoverability Lab]',1)
     latest = signal_panel(profile)+'\n\n<details>\n<summary>IDA · Human decisions and the recoverability lab</summary>\n\n### How would a person use a record?\n\n**[IDA · Recoverability Lab]'+lab+'\n\n</details>\n\n<details>\n<summary>R117–R127 · The cost of keeping the first answer</summary>\n\n'+old.strip()+'\n\n</details>'
     if profile:

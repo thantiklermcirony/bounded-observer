@@ -74,6 +74,7 @@ def quick_links():
     groups=[
         ("Start here", '<circle cx="16" cy="16" r="13"/><path d="M5 19Q14 5 26 12Q25 24 5 19Z"/><circle class="dot" cx="23" cy="11" r="3"/>', [
             ('records.html','26 December · All new papers, proofs and models'),
+            ('records.html#waves','R192–R236 · Geometry, matter and gravity'),
             (G+'papers/relay-2026-12-25/R188-R191.md','R188–R191 · What can a clock establish?'),
             ('records.html#relay','R141–R191 · From clocks to local measurements'),
             ('records.html#signal',signal.SPAN+' · The cost of a signal'),
@@ -89,6 +90,10 @@ def quick_links():
             ('pictures/index.html','Moving pictures'),
             ('philosophy/book.html','Six essays')]),
         ("Observatory", '<path d="M5 25h22M7 25V15h18v10M7 15a9 9 0 0 1 18 0M16 15l11-11"/><circle class="dot" cx="16" cy="15" r="3"/>', [
+            ('records/Inside-R236/index.html','R236 · A detector that gravitates'),
+            ('records/Inside-R235/index.html','R235 · Two clocks in a wave'),
+            ('records/Inside-R223/index.html','R223 · Two geometries'),
+            ('records/Inside-R204/index.html','R204 · What every pair can miss'),
             ('records/Inside-R191/index.html','R191 · Compare two clocks'),
             ('records/Inside-R190/index.html','R190 · Reverse the order'),
             ('records/Inside-R187/index.html','R187 · Try two clock rules'),
@@ -106,6 +111,8 @@ def quick_links():
             ('labs.html#tools','All labs and tools')]),
         ("Evidence", '<path d="M6 6h16M6 12h11M6 18h7M6 24h5M16 21l4 4 8-11"/><circle class="dot" cx="26" cy="6" r="3"/>', [
             ('proofs.html','Search Lean proofs'),
+            (G+'proofs/relay192.md','R192–R236 · Formal coverage'),
+            (G+'papers/relay-2026-12-26/CORRECTIONS.md','R236 · Normalization correction'),
             (G+'papers/relay-2026-12-25/Inside-R191/Checks.md','R191 · What Lean checks'),
             (G+'papers/relay-2026-12-25/R190.md','R189 · Corrected interpretation'),
             ('claims.html','Search claims'),
@@ -135,10 +142,27 @@ def home():
 <h1>What can you know <em>from inside?</em></h1>
 <p class="intro">Before choosing a geometry, ask what an observer inside the world can actually compare. One exchange rule gives a finite matrix description. How much further can we get when the clock and the memory have to obey the same law?</p>
 <div class="actions"><a class="button" href="records.html">Explore the research <span aria-hidden="true">→</span></a><a class="jump" href="#quick-links">Quick links <span aria-hidden="true">↓</span></a></div>
-<p class="author"><a href="records/Inside-R191/index.html">Try the hidden rotation</a> · <a href="#restart">R191 · Restarting a clock</a> · <a href="#order-test">R190 · Order matters</a> · <a href="#first-result">First proof</a> · <a href="intro.pdf">Introduction (PDF)</a></p></div>
+<p class="author"><a href="records/Inside-R236/index.html">Try the detector</a> · <a href="#detector-gravity">R236 · One bit</a> · <a href="#restart">R191 · Restarting a clock</a> · <a href="#first-result">First proof</a> · <a href="intro.pdf">Introduction (PDF)</a></p></div>
 <img class="heropic" width="620" height="610" src="media/return.svg" alt="An observer sends a signal from a ridge and receives a return from across the sky."></div>
 <div class="strip"><em>Go out. Come back. Compare.</em><span class="footnote">Working research · Independent review open</span></div></div>
 <div class="wrap">'''
+    current=G+'papers/relay-2026-12-26/'
+    body+=block('Can a detector learn without disturbing the wave?', """<p><strong>R236 · Two waves start with the same energy.</strong> One changes the shape of space. The other travels in a material field. The detector reacts to the second wave and adds its own gravity to both histories.</p>
+    <p>In this reduced quantum model the detector can keep a reliable bit while the remaining system approaches the state it would have reached with sensitivity switched off. The bit lives in a relative phase. Take away that phase and the distinction vanishes.</p>
+    <p><strong>Double the wave number and the lower bound on reference action rises fourfold.</strong> The construction reaches this scaling with bounded coupling to squared material amplitude and a fixed energy density budget. It requires a collective phase reference. Can a local observer prepare and read it?</p>"""+links([
+        ('records/Inside-R236/index.html','Try the detector'),
+        (current+'Inside-R236/Record.md','Read the construction'),
+        (current+'Inside-R236/Cost.md','Check the bound'),
+        (current+'CORRECTIONS.md','Normalization correction'),
+        (current+'Inside-R236/Checks.md','What Lean checks')]),'detector-gravity')
+    body+=block('From measuring motion to testing gravity', """<p><strong>R192–R236 · 45 studies.</strong> Start with an instrument that misses something even when every pair comparison agrees. Then see how matter can distinguish two candidate geometries. Finally ask which gravity laws let a clock infer energy from its travels.</p>
+    <p>Under specific assumptions about spacetime, locality and resolution, the clock argument selects the Einstein energy expression up to constants. Rapid waves show why finite readings alone can fail. The argument is a mathematical proposal under review.</p>"""+links([
+        ('records/Inside-R204/index.html','R204 · Published qubit data'),
+        ('records/Inside-R223/index.html','R223 · A rival geometry'),
+        (current+'Inside-R224/Matter.md','R224 · A material test'),
+        ('records/Inside-R235/index.html','R235 · The clock comparison'),
+        ('records.html#waves','Browse all 45 studies'),
+        (G+'proofs/relay192.md','Formal proofs and limits')]),'motion-gravity')
     body+=block('What changes when a clock restarts?', """<p><strong>R191 · Can a short wait make one part of a record count for more?</strong> The exchange law assigns whole counts. If the same law holds when the observer starts again, a change in relative weights must clear a minimum. A continuous clock can take steps smaller than that.</p>
     <p>Take one coherent clock with continuous advances that compose by adding elapsed times. If restarts obey the law at arbitrarily short positive times, removing a common gain leaves unitary motion. This preserves the overlaps between states. Every finite Hermitian generator still fits. The law leaves open which interactions occur in nature.</p>
     <p>Lean checks the finite threshold. The continuous argument is on paper. In a separate simulation, two clocks have identical frequencies. Rotate one by 45 degrees and a detector that was silent clicks in 25% of the comparisons on average over eight ticks.</p>"""+links([
@@ -226,7 +250,7 @@ def home():
         (G+'papers/relay-2026-12-25/Inside-R157/Motion.md','Three levels and six directions'),
         (G+'papers/relay-2026-12-25/Inside-R157/README.md','How the detector works'),
         ('records/Inside-R156/index.html','R156 · Try the third turn'),
-        ('records.html#relay','All 35 relay studies')]),'moving-detector')
+        ('records.html#relay','R141–R191 · All 51 studies')]),'moving-detector')
     body+=block('Can you set a task aside?', """<p>Imagine sorting parcels for a ferry. Would it be easier to take a break if you knew the next instruction would be waiting? Try four versions of the same pause. Change when you hear about the reminder and whether anyone interrupts to ask how the break feels.</p><p>The IDA walkthrough uses a fictional task and saves no answers. The accompanying proof asks how much a report given when prompted can tell us about an uninterrupted pause. Whether the reminder helps anyone remains open.</p>"""+links([
         ('ida-pause.html','Try all four routes'),
         (G+'apps/ida-lab/Pause/README.md','What can we learn about a quiet pause?'),
@@ -364,7 +388,7 @@ def home():
     body+=block('Which measurement makes the difference?', '<p>In archived qubit readings, saving both inputs helped a forecast. Saving the selected bit lost that advantage. In a separate wave model, seven complete spectra decide whether two speed limits coincide.</p><br>'+links([('papers.html#measurements','21 working papers and notes'),(G+'papers/records-2026-12-20/FINDINGS.md','Findings and corrections'),(G+'papers/records-2026-12-20/CHECKS.md','Reproduce the checks')]),'measurements')
     body+=block('What would change our minds?',f'''<p>The key open question is whether one account of a physical system can predict both how a body moves and how its boundary records change. The mathematics gives conditional results. A distinct physical prediction still needs to face an independent measurement.</p>
     <div class="shelf">'''+''.join(f'<a href="claims.html?kind={k}"><em>{marks[k]}</em>{v}</a>' for k,v in zip(kinds,["Proved under premises","Derivations under review","Hypotheses","Failed extensions"]))+f'''</div><p class="quiet">The register covers {len(claims)} selected claims. The proof directory counts formal statements separately.</p>'''+links([('proofs.html','Find a Lean statement'),('claims.html?kind=F','Read the failures'),('papers.html','Read the papers')]),'failed')
-    return shell('index','What can you know from inside?', 'Explore Daniel John Murray’s Bounded Observer through R191. See when a clock restart forces unitary motion, try two simulations and check the proofs.',body+'</div>')
+    return shell('index','What can you know from inside?', 'Explore Daniel John Murray’s Bounded Observer through R236. Test a detector that gravitates, trace the assumptions behind gravity and check the proofs.',body+'</div>')
 
 def observer():
     law=G+O+'formal/InsideKernel/Law.lean'
@@ -433,6 +457,10 @@ def perspective():
 def labs():
     body=op('Models and experiments','The Observatory','Every extension starts with a question. What record is available, which comparison would change the answer, and what happened when the idea was tested?')
     body+=links([('records.html','26 December · Interactive collection'),
+                 ('records.html#waves','R192–R236 · Geometry, matter and gravity'),
+                 ('records/Inside-R236/index.html','R236 · Test the detector'),
+                 ('records/Inside-R235/index.html','R235 · Compare two clocks'),
+                 ('records/Inside-R204/index.html','R204 · Inspect the qubit data'),
                  ('records/Inside-R191/index.html','R191 · Try the hidden rotation'),
                  ('records/Inside-R190/index.html','R190 · Reverse the order'),
                  ('records/Inside-R189/index.html','R189 · Change the allowance'),
@@ -454,7 +482,11 @@ def browse(mode):
         title='Lean proof index'
         desc='Search the formal statements by name, source file, library or claim. Follow each result to its exact line in the repository.'
         body=op('Verification','Find a proof',desc)
-        body+=links([(G+'proofs/relay141.md','R141–R191 · Proof guide'),
+        body+=links([(G+'proofs/relay192.md','R192–R236 · Proof guide'),
+                     ('proofs.html?q=Record236.resource','R236 · Resource inequality'),
+                     (G+'papers/relay-2026-12-26/Inside-R236/Checks.md','R236 · Scope of the checks'),
+                     (G+'papers/relay-2026-12-26/CORRECTIONS.md','R236 · Normalization correction'),
+                     (G+'proofs/relay141.md','R141–R191 · Proof guide'),
                      ('proofs.html?q=LoadLaw.originThreshold','R191 · Finite restart threshold'),
                      ('proofs.html?q=TwoViews.twoObservers','R190 · Two views of one spectrum'),
                      (G+'papers/relay-2026-12-25/Inside-R189/Checks.md','R189 · Energy bound'),
@@ -474,7 +506,10 @@ def browse(mode):
         title='Evidence and tests'
         desc='See what is proved, under review, open to a test or already ruled out. Each assessment belongs to the model and operations named in its source.'
         body=op('Evidence','What stands up?',desc)
-        body+=links([(G+'papers/relay-2026-12-25/R188-R191.md','R188–R191 · Results and limits'),
+        body+=links([(G+'papers/relay-2026-12-26/README.md','R192–R236 · Assumptions and results'),
+                     (G+'papers/relay-2026-12-26/CORRECTIONS.md','R236 · Normalization correction'),
+                     (G+'papers/relay-2026-12-26/Inside-R204/Data.md','R204 · Published data analysis'),
+                     (G+'papers/relay-2026-12-25/R188-R191.md','R188–R191 · Results and limits'),
                      (G+'papers/relay-2026-12-25/R190.md','R189 · Why the energy limit also excludes the target'),
                      (G+'papers/relay-2026-12-25/Inside-R191/Calibration.md','R191 · Counterexamples to weaker assumptions')])
         body+=f'<p>The register covers {len(claims)} selected claims. Its scope is smaller than the proof libraries. Some proofs are on paper, some are checked only in part and some have complete formal statements. A failed extension keeps its original verdict.</p><br>'
@@ -500,7 +535,12 @@ def browse(mode):
     return shell(mode,title,desc,body,True)
 
 def return_reading():
-    return row('26 December · When a clock restarts', 'R190 reconstructs a clock from two views. R191 asks when restarting it forces unitary motion, then tests which predictions depend on a shared preparation.', [
+    return row('26 December · When the detector gravitates', 'R192–R236 follow moving clocks, collisions and material records to a test of gravity. R236 asks how much action a detector needs to keep one bit when it also changes the wave.', [
+        ('records.html#waves','Browse 45 studies'),
+        (G+'papers/relay-2026-12-26/README.md','Source edition'),
+        ('records/Inside-R236/index.html','Try the detector'),
+        (G+'papers/relay-2026-12-26/CORRECTIONS.md','R236 correction'),
+        (G+'proofs/relay192.md','Lean coverage')])+row('26 December · When a clock restarts', 'R190 reconstructs a clock from two views. R191 asks when restarting it forces unitary motion, then tests which predictions depend on a shared preparation.', [
         (G+'papers/relay-2026-12-25/R188-R191.md','R188–R191 in order'),
         ('records/Inside-R190/index.html','R190 · Reverse the order'),
         ('records/Inside-R191/index.html','R191 · Compare clocks'),

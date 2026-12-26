@@ -1,0 +1,210 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Where a shared speed limit breaks · R213</title><style>
+:root{--ink:#102c37;--green:#007267;--rust:#aa411c;--paper:#f8f7f1;--soft:#e5ece8;--rule:#b5c9c6;--grey:#48646b}*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1110px;margin:auto;padding:0 4% 32px}header,footer,.spread{display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center;gap:10px}header,footer{padding:20px 0;border-bottom:1px solid}footer{border-bottom:none;border-top:1px solid;margin-top:30px}
+.tag,.label,dt{font:600 12px/1.5 Consolas,monospace;letter-spacing:.1em;text-transform:uppercase}.brand{display:flex;align-items:center;gap:11px}h1,h2,.big{margin:8px 0;font:normal clamp(36px,5.5vw,62px)/1.05 Georgia,serif;letter-spacing:-.035em}h2{font-size:clamp(27px,3.5vw,37px)}
+h1{margin-top:27px}a{color:inherit;text-underline-offset:4px}a:hover{color:var(--rust)}p{margin:7px 0 13px}.lead{max-width:810px;font-size:18px;color:var(--grey);margin-bottom:24px}
+.demo{display:grid;grid-template-columns:1.25fr 1fr;border:1px solid var(--rule);border-top:2px solid var(--ink);background:#fffefa}
+.scene{background:#102e39;color:#fff;display:flex;flex-direction:column;justify-content:space-between;min-width:0}.scene svg{width:100%;max-height:354px;display:block}.scene,.controls,article{padding:clamp(15px,2.5vw,27px)}.scene .label{color:#9be2cf}.scene p{color:#dce8eb;font-size:14px;margin:0}.controls{min-width:0}
+label{font-weight:600}input{display:block;accent-color:var(--green);width:100%;margin:9px 0 15px;min-height:23px;cursor:pointer}button{background:none;border:1px solid var(--rule);color:inherit;font:600 14px "Segoe UI",Arial,sans-serif;padding:8px 13px;cursor:pointer}button:hover{background:var(--soft)}:focus-visible{outline:3px solid #d47842;outline-offset:3px}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:14px;border-block:1px solid var(--rule);margin:20px 0 10px;padding:13px 0}dt{font-size:11px;letter-spacing:.04em}.big{display:block;font-size:clamp(26px,3.8vw,42px);margin:3px 0 0;color:var(--green)}.rust{color:var(--rust)}.note{font-size:14px;color:var(--grey)}#band{margin:0}.bar{height:8px;background:var(--soft);margin:5px 0 15px}.bar i{display:block;height:100%;background:var(--green)}.bar i.copper{background:var(--rust)}
+section+section{margin-top:33px}.half{display:grid;grid-template-columns:1fr 1fr;border-block:1px solid var(--rule)}.half article:first-child{padding-left:0;border-right:1px solid var(--rule)}.half article:last-child{padding-right:0}strong{font-weight:650}output{color:var(--green);font-weight:600}
+@media(max-width:730px){.demo,.half{grid-template-columns:1fr}.half article:first-child{border-bottom:1px solid var(--rule);border-right:none;padding-right:0}.half article:last-child{padding-left:0}.scene svg{max-height:290px}.lead{font-size:16px}}
+
+.metrics .label{font-size:12px}.big{font-size:clamp(26px,3.5vw,39px)}.scene svg{max-height:385px}button[aria-pressed=true]{color:white;background:var(--green)}.read{font-size:17px;padding:11px 0;border-block:1px solid var(--rule)}#force{color:var(--rust)}#position{font:14px Consolas,monospace}#plot{background:#102e39} .controls{align-self:center}
+
+.choices{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 18px}.scene{gap:12px}.scene canvas{width:100%;display:block}.scene #bars{max-height:330px}
+.big{font-size:clamp(24px,3vw,34px)}.controls{padding:20px}.controls p:last-child{margin-bottom:0}.legend{font:14px/1.4 "Segoe UI",Arial,sans-serif;color:#ceeee7}.legend b{color:#ffb283}button{border-radius:4px}button[aria-pressed=true]{background:#146958}.small{font-size:14px;color:var(--grey)}h2{margin:10px 0}.stripe{height:7px;background:linear-gradient(to right,#0d2538,#076a78,#73c8bb,#ffe888,#e17546);margin:7px 0}.scene .tag{color:#a4ded2}.panel{margin-top:32px}#status{color:#ffd6b1}#sky{cursor:crosshair;touch-action:manipulation}#tighter,#peak{color:#a43c1a}#skyRead{min-height:45px}.stamp{border:1px solid var(--rule);padding:9px;background:var(--soft);font-size:14px}
+#recordTable table{width:100%;border-collapse:collapse;font:600 clamp(13px,1.6vw,18px) "Segoe UI",sans-serif}#recordTable th{text-align:left;font-weight:500;color:#c7dfe5}#recordTable td,#recordTable th{padding:11px 1px;border-bottom:1px solid #66818a}#recordTable small{font:14px/1.5 Consolas,monospace}.pass{color:#93f0cd}.miss{color:#ffb18a}#records .controls{align-self:center}
+</style><meta name="description" content="A travelling pulse can reveal that two interacting fields have different limiting speeds. The test requires calibrated detectors.">
+<!-- discovery:start -->
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R213/">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R213/">
+<meta property="og:title" content="Where a shared speed limit breaks · R213">
+<meta property="og:description" content="A travelling pulse can reveal that two interacting fields have different limiting speeds. The test requires calibrated detectors.">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Where a shared speed limit breaks · R213">
+<meta name="twitter:description" content="A travelling pulse can reveal that two interacting fields have different limiting speeds. The test requires calibrated detectors.">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta name="twitter:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R213/",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R213/",
+ "name": "Where a shared speed limit breaks · R213",
+ "description": "A travelling pulse can reveal that two interacting fields have different limiting speeds. The test requires calibrated detectors.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ },
+ "dateModified": "2026-12-26"
+}
+</script>
+<!-- discovery:end -->
+</head><body><div style="font:500 14px/1.5 system-ui;padding:9px 4%;background:#123f38;color:white"><a style="color:white;text-decoration:underline" href="../../records.html#R213">← R213 · All studies</a> &nbsp; / &nbsp; <a style="color:white;text-decoration:underline" href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-26/Inside-R213/index.html">Source</a></div><main>
+<header><div class="tag">The Bounded Observer &nbsp; / &nbsp; R213</div><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-26/Inside-R213/README.md">Research guide</a></header>
+<h1>Where a shared speed limit breaks</h1>
+<p class="lead">Send one wave through another. If their speeds differ, a new wave can appear. The experiment below looks for its signature. See what the fields can learn about each other, then explore a related question with six sources of gamma rays.</p>
+<div class="tag">01 &nbsp; / &nbsp; Laboratory model</div>
+<h2>Follow the incoming wave</h2>
+<p>Each station samples at the same phase of the incoming wave. Any change along the array reveals a second component. The spacing doubles at every step.</p>
+<section class="demo"><div class="scene">
+<div class="spread"><span class="tag">Change from first station</span><span id="status"></span></div>
+<svg id="bars" viewBox="0 0 480 320" role="img" aria-label="Vertical bars show changes in the two-phase signal at doubling spacetime offsets."></svg>
+<div class="legend">Teal bars show the calculated response. <b>The dashed line</b> is the minimum peak for a split at least as large as the target gap. Offsets are in model time units.</div>
+</div><div class="controls">
+<div class="label">Wave speeds</div><div class="choices"><button id="split" aria-pressed="true">2 and 1</button><button id="same" aria-pressed="false">Both 1</button></div>
+<div class="spread"><label for="power">Gap to test</label><output id="target"></output></div>
+<input type="range" id="power" min="1" max="6" value="1">
+<div class="metrics"><div><div class="label">Stations</div><output class="big" id="sites"></output></div><div><div class="label">Peak change</div><output class="big" id="peak"></output></div></div>
+<p id="labText"></p><p class="note">The slider changes the pulse strength and incoming wavelength. The actual speeds stay fixed. The bars use the linear response with point samples.</p>
+<a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-26/Inside-R213/Readout.md">Detector design</a> · <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-26/Inside-R213/Exchange.md">Coupled simulation</a>
+</div></section>
+<div class="panel tag">02 &nbsp; / &nbsp; Two-way records</div>
+<h2>Can the fields read each other?</h2>
+<p class="lead">Give each field a low or high value. Their speeds are 2 and 1. A small ripple can fool a reader that uses velocity at a single point. The second reader uses a short history across a region, accounting for the field’s own motion.</p>
+<section class="demo" id="records"><div class="scene">
+<div class="spread"><span class="tag">Recovered partner level</span><span>Ripple present</span></div>
+<div id="recordTable" aria-live="polite"></div>
+<p>Each row uses only the receiving field to infer its partner. The numbers are the scores before conversion to Low or High. Each method has its own threshold.</p></div>
+<div class="controls">
+<div class="label">Initial levels &nbsp; X / Y</div>
+<div class="choices" id="pairs"><button>Low / Low</button><button>Low / High</button><button>High / Low</button><button>High / High</button></div>
+<p id="recNote"></p><p class="note">Scores from a radial simulation with 256 intervals per unit. The point threshold is 2.883 and the history threshold is 2.</p>
+<a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-26/Inside-R213/Record.md">Readout proof</a> · <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-26/Inside-R213/Cost.md">Energy and time</a> · <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-26/Inside-R213/record.txt">Replay</a>
+</div></section>
+<div class="panel tag">03 &nbsp; / &nbsp; Published observations</div>
+<h2>Which direction adds the most information?</h2>
+<p class="lead">Four high-energy sources nearly line up on a circle in the sky. Add a lower-energy source away from that circle and see how the largest allowed discrepancy changes.</p>
+<section class="demo"><div class="scene">
+<div class="spread"><span class="tag">Equatorial sky</span><span>360° &nbsp; ← &nbsp; RA &nbsp; ← &nbsp; 0°</span></div>
+<canvas id="sky" width="1080" height="540" role="img" aria-label="Equatorial map of the most extreme model consistent with the selected measurements. Choose a direction for its predicted threshold."></canvas>
+<div><div class="stripe"></div><div class="spread legend"><span>Smaller mismatch</span><span>Larger</span></div></div>
+<div class="legend" id="skyRead" aria-live="polite"></div>
+<p>Dots are the selected directions. The diamond marks M87. Tap any position to inspect the model. Colours are relative to the maximum for each selection.</p></div>
+<div class="controls"><div class="label">Directional inputs</div>
+<div class="choices" id="sources"><button>Galactic four</button><button>+ Mrk 421</button><button>+ Mrk 501</button><button>All six</button><button>Six + M87 scenario</button></div>
+<div class="spread"><div><div class="label">Worst discrepancy Q</div><output class="big" id="qmax"></output></div><div><div class="label">Tighter</div><output class="big" id="tighter"></output></div></div>
+<p id="skyNote"></p>
+<p class="note">One model attaining the worst case is drawn for each set. This is a calculated pattern, not a map of measured speed differences.</p>
+<a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-26/Inside-R213/Sky.md">Data and assumptions</a> · <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-26/Inside-R213/Width.md">Decay calculation</a></div></section>
+<p class="stamp"><strong>Interpretation.</strong> The sky test assumes that the electron front is nowhere faster than the photon front and that an open pair channel removes photons rapidly. The published limits use different statistical conventions. The M87 scenario uses 19.4 TeV as a hypothetical cutoff constraint. No joint confidence level is assigned.</p>
+<footer><span class="tag">26 December 2026 &nbsp; / &nbsp; Ongoing research</span><div><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-26/Inside-R213/Alignment.md">Nine comparisons</a> · <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-26/Inside-R213/Poles.md">Quantum test</a> · <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-26/Inside-R213/Checks.md">Verification</a></div></footer>
+<script>
+const el=id=>document.getElementById(id);
+const {PI,cos,sin,abs,sqrt,hypot}=Math;
+function mode(d){
+ const T=1/sqrt(3),nu=d*sqrt(3)/4,M=d/(2*sqrt(3)),n=240,dt=T/n;
+ function f(t,v){const a=-nu*nu-M/T*8/3*sin(PI*t/T)**4;return [v[2],v[3],a*v[0],a*v[1]]}
+ const step=(v,a,r)=>v.map((x,i)=>x+a[i]*r);
+ let v=[1,0,0,-nu];
+ for(let j=0;j<n;j++){
+  const t=j*dt,a=f(t,v),b=f(t+dt/2,step(v,a,dt/2)),c=f(t+dt/2,step(v,b,dt/2)),w=f(t+dt,step(v,c,dt));
+  v=v.map((x,i)=>x+dt/6*(a[i]+2*b[i]+2*c[i]+w[i]));
+ }
+ return hypot(v[0]+v[3]/nu,v[1]-v[2]/nu)/2;
+}
+let split=true;
+function plot(){
+ const j=+el('power').value,d=2**-j,B=split?mode(d):0;
+ const readings=Array.from({length:j+4},(_,i)=>[2**(i-2),2*B*abs(sin(3*d/4*2**(i-2)))]);
+ const peak=Math.max(...readings.map(x=>x[1]));
+ const y=r=>262-225*r/.75;
+ let out='<g font-size="15" fill="#cbe4e5">';
+ for(let v of [0,.25,.50,.75])out+='<text x="4" y="'+(y(v)+5)+'">'+v.toFixed(2)+'</text><path stroke="#41606e" d="M48 '+y(v)+'H477"/>';
+ const gap=425/readings.length;
+ readings.forEach(([t,r],i)=>{
+  const x=50+gap*(i+.5);
+  out+='<rect fill="#8bdfc9" rx="2" x="'+(x-.30*gap)+'" width="'+gap*.6+'" y="'+y(r)+'" height="'+(262-y(r))+'"/><text text-anchor="middle" x="'+x+'" y="286">'+t+'</text>';
+  if(r===peak&&split)out+='<text text-anchor="middle" fill="white" x="'+x+'" y="'+(y(r)-9)+'">'+r.toFixed(3)+'</text>';
+ });
+ out+='<path stroke="#ffb384" stroke-width="2" stroke-dasharray="6 5" d="M48 '+y(3/64)+'H477"/><text x="263" y="315" text-anchor="middle">Offset from base</text></g>';
+ el("bars").innerHTML=out;
+ el("status").textContent=split?"Split speeds":"Equal speeds";
+ el("target").textContent=d;el("sites").textContent=readings.length+1;el("peak").textContent=peak.toFixed(5);
+ el("split").setAttribute("aria-pressed",String(split));el("same").setAttribute("aria-pressed",String(!split));
+ el("labText").textContent=split?(j===1?"The separate nonlinear simulation gave 0.66009 with the weakest seed. The linear prediction is 0.66013.":"A smaller target gap requires a longer baseline. Last offset "+readings.at(-1)[0]+"."):"The signal acquires a phase. It is constant along the detector line, so every difference vanishes.";
+ return readings;
+}
+el("split").onclick=()=>{split=true;plot()};el("same").onclick=()=>{split=false;plot()};el("power").oninput=plot;
+const models=[[4.971536384787915e-13, [-3.818579657881038e-08, -5.908197493795823e-07, -1.0152344542357348e-07, 2.9221202401576797e-07]], [1.6282638441959795e-14, [-7.415029230324838e-09, -1.1216239758563092e-07, -1.8637426267765826e-08, 3.895507032364188e-08]], [2.504562907424516e-14, [-1.6009256745784727e-08, -1.3377119890454158e-07, -1.3945302215321864e-08, 4.6319875500537005e-08]], [1.6282638441959795e-14, [-7.415029230324838e-09, -1.1216239758563092e-07, -1.8637426267765826e-08, 3.895507032364188e-08]], [4.577777305197174e-15, [-3.6811863425238306e-09, 4.722356292974455e-08, 1.4559486859677211e-08, -4.0634370879654235e-08]]];
+const rays=[[276.41,-13.45],[286.95,6.25],[83.6,22.04],[304.94,36.74],[166.11,38.2],[253.47,39.70],[187.73,12.44]];
+const groups=[[0,1,2,3],[0,1,2,3,4],[0,1,2,3,5],[0,1,2,3,4,5],[0,1,2,3,4,5,6]];
+const colors=[[13,37,56],[7,106,120],[115,200,187],[255,232,136],[225,117,70]];
+const buttons=[...el("sources").children],canvas=el('sky'),ctx=canvas.getContext('2d');
+let active=3;
+function calcSky(ra,dec,a=active){
+ const [Q,[v0,x,y,z]]=models[a],r=ra*PI/180,d=dec*PI/180;
+ return (v0-cos(d)*(x*cos(r)+y*sin(r))-z*sin(d))**2;
+}
+function probe(ra,dec,name=''){
+ const q=calcSky(ra,dec),t=2*.51099895069e-6/sqrt(q);
+ el('skyRead').textContent=(name?name+" · ":"")+"RA "+ra.toFixed(2)+"° · Dec "+dec.toFixed(2)+"° · Pair threshold "+(t<1e5?t.toFixed(2):t.toExponential(2))+" TeV";
+}
+function map(a){
+ active=a;
+ buttons.forEach((btn,j)=>btn.setAttribute("aria-pressed",String(a===j)));
+ const Q=models[a][0],W=canvas.width,H=canvas.height,img=ctx.createImageData(W,H);
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+   const p=4*Math.min(calcSky(360-(x+.5)/3,90-(y+.5)/3)/Q,1),i=Math.min(3,Math.floor(p)),f=p-i,k=4*(x+y*W);
+   for(let j=0;j<3;j++)img.data[k+j]=colors[i][j]*(1-f)+colors[i+1][j]*f;
+   img.data[k+3]=255;
+ }
+ ctx.putImageData(img,0,0);ctx.beginPath();ctx.strokeStyle="#ffffff47";ctx.lineWidth=2;
+ for(let i=1;i<12;i++){ctx.moveTo(90*i,0);ctx.lineTo(90*i,H)}
+ for(let i=1;i<6;i++){ctx.moveTo(0,90*i);ctx.lineTo(W,90*i)}
+ ctx.stroke();
+ for(const i of new Set([...groups[a],6])){
+  const [r,d]=rays[i],x=(360-r)*3,y=(90-d)*3;ctx.save();ctx.translate(x,y);
+  ctx.lineWidth=5;ctx.strokeStyle="#0b2834";ctx.fillStyle="#fff";ctx.beginPath();
+  if(i===6){ctx.font="bold 33px Arial";ctx.strokeText("M87",23,13);ctx.fillText("M87",23,13);ctx.rotate(PI/4);ctx.rect(-10,-10,20,20);ctx.fillStyle=a===4?"white":"#ffb589"}
+  else ctx.arc(0,0,10,0,2*PI);
+  ctx.fill();ctx.stroke();ctx.restore();
+ }
+ el('qmax').textContent=Q.toExponential(3);el('tighter').textContent=(models[0][0]/Q).toFixed(2)+"×";
+ el('skyNote').textContent=[
+  "The four strongest energy limits leave a poorly measured direction. Its location depends on the pattern of sources.",
+  "Adding the 9 TeV direction alone makes the largest allowed mismatch 30.53 times smaller.",
+  "Adding the 12 TeV direction instead has a smaller effect. The geometry matters as much as the energy here.",
+  "Adding Mrk 501 to the first five leaves the maximum unchanged. At M87, this particular model opens the pair channel above 8.06 TeV.",
+  "If 19.4 TeV were a firm lower bound on a cutoff at M87, this would be the revised maximum. The reported energy alone cannot establish that bound."
+ ][a];probe(...rays[6],"M87");
+}
+buttons.forEach((btn,j)=>btn.onclick=()=>map(j));
+canvas.onclick=e=>{const b=canvas.getBoundingClientRect();probe(360-360*(e.clientX-b.left)/b.width,90-180*(e.clientY-b.top)/b.height)};
+const scores=[[2.424390,0.046242,0.998170,0.986851],[5.351672,0.998381,3.987642,0.973703],[3.396349,2.979764,0.985014,3.964821],[9.191065,6.779547,3.935189,3.912411]];
+const pairButtons=[...el('pairs').children];
+function records(k){
+ pairButtons.forEach((b,i)=>b.setAttribute("aria-pressed",String(i===k)));
+ function cell(i){
+  const score=scores[k][i],high=score>(i<2?1476/512:2),match=high===!!(k&(1<<(i%2)));
+  return '<td class="'+(match?'pass':'miss')+'">'+(high?'High':'Low')+(match?' ✓':' ×')+'<br><small>'+score.toFixed(3)+'</small></td>';
+ }
+ el("recordTable").innerHTML='<table><thead><tr><th>Reader</th><th>Point</th><th>History</th></tr></thead><tbody><tr><th>X reads Y</th>'+cell(0)+cell(2)+'</tr><tr><th>Y reads X</th>'+cell(1)+cell(3)+'</tr></tbody></table>';
+ el("recNote").textContent=k===2?"X misreads Y as high when the ripple changes its velocity. Using its own history, X recovers low. Y also recovers the correct level.":"Both methods read both levels correctly here. Try High / Low to see the point reader fail.";
+}
+pairButtons.forEach((b,i)=>b.onclick=()=>records(i));records(2);
+plot();map(3);
+</script></main></body></html>

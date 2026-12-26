@@ -29,6 +29,7 @@ import discovery as d
 import observation as obs
 import holding as new
 import signals140 as signal
+import relay192 as waves
 from formulas import with_dollars
 
 BUILT_BY = {p+".html":"build_programme.py" for p in ("index","project","labs","papers","history","claims","proofs","perspective","observer","echo","records")}
@@ -37,6 +38,8 @@ BUILT_BY["ida-silence.html"]="build_observation.py"
 # Read current limits before the original release. Keep model context concise.
 WHOLE = [
     ("Current orientation", "README.md"),
+    ("R236 · Normalization correction", waves.ROOT + "CORRECTIONS.md"),
+    *waves.documents(),
     ("R188–R191 · Which clocks obey the same law?", "papers/relay-2026-12-25/R188-R191.md"),
     ("R191 · When can an observer restart a clock?", "papers/relay-2026-12-25/Inside-R191/README.md"),
     ("R191 · What separate scans can miss when two controls meet", "papers/relay-2026-12-25/Inside-R191/Calibration.md"),

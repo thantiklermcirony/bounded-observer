@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two clocks in a wave · R235</title>
+<style>
+:root{--pine:#075a53;--ink:#122d36;--sub:#49616a;--edge:#c6d4d1;--warm:#ac4025;--mint:#d0ede4;--paper:#f6f5ef}
+*{box-sizing:border-box}html{font:17px/1.48 system-ui,sans-serif;background:var(--paper);color:var(--ink)}
+body{margin:0}main{max-width:1000px;margin:auto;padding:1.5rem clamp(.85rem,4vw,2.5rem) 3rem}
+header{display:flex;justify-content:space-between;gap:.6rem;align-items:center;flex-wrap:wrap;padding-bottom:1rem;border-bottom:1px solid var(--edge)}
+a{color:var(--pine);text-underline-offset:4px}h1,h2,h3{margin:0;line-height:1.1;font-family:Georgia,serif;font-weight:400}
+h1{font-size:clamp(2.4rem,5.8vw,4.3rem);margin-top:1.1rem;letter-spacing:-.043em}h2{font-size:clamp(1.6rem,3.5vw,2.3rem);letter-spacing:-.025em}
+p{max-width:74ch;margin:.8rem 0}small,.small{color:var(--sub);font-size:.87rem}
+b,output,strong{font-variant-numeric:tabular-nums}.cap{font:bold .73rem/1.4 system-ui;letter-spacing:.11em;text-transform:uppercase;color:var(--pine)}
+section{padding:1.4rem 0;border-top:1px solid var(--edge);margin-top:1.4rem}
+.panel{background:white;border:1px solid var(--edge);border-radius:14px;margin-top:1.15rem;padding:clamp(.8rem,2.7vw,1.5rem)}
+.row,.tools,.foot{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}.row,.foot{justify-content:space-between}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.cols>*{min-width:0}
+input[type=range]{width:100%;accent-color:var(--pine);margin:1rem 0 .6rem}
+button,select,input[type=number]{font:inherit;font-size:.9rem;background:var(--paper);color:var(--ink);border:1px solid #9bafac;padding:.48rem .68rem;border-radius:7px;max-width:100%}
+button,select{cursor:pointer}button:hover,button:focus-visible{background:var(--mint)}
+strong,output{color:var(--pine)}.track{height:19px;border-radius:3px;background:#e5edeb;overflow:hidden;position:relative;margin:.65rem 0}
+.fill{height:100%;background:var(--pine)}.floor{position:absolute;width:3px;height:100%;left:0;background:#d76032;top:0}
+.num{font:2.25rem/1.3 Georgia,serif;font-variant-numeric:tabular-nums;display:block;overflow-wrap:anywhere}
+#rings{display:grid;grid-template-columns:repeat(auto-fit,minmax(33px,1fr));gap:.22rem;margin:.8rem 0}
+.dial{font-size:.74rem;text-align:center;font-variant-numeric:tabular-nums;color:var(--sub)}
+.dial svg{width:100%;display:block;aspect-ratio:1;max-width:52px;margin:auto}
+#note[data-warn="true"]{color:var(--warm)}.callout{background:var(--ink);color:#fff;padding:1.1rem 1.3rem;border-radius:12px}
+.callout strong{color:#9ee5c8}.callout a{color:#c3ece1}.foot{font-size:.84rem}
+@media(max-width:620px){.cols{grid-template-columns:1fr}.num{font-size:1.95rem}html{font-size:16px}}
+
+h1{max-width:850px} .lead{font-size:1.1rem;margin-bottom:1.35rem} svg{width:100%;display:block;border-radius:8px}
+
+main{max-width:1080px}h1{font-size:clamp(2.4rem,5.5vw,4.3rem)}
+.lead{margin-bottom:1.15rem}.dark{background:var(--ink);border-radius:15px;color:white;padding:clamp(.8rem,2vw,1.4rem)}
+.dark .cap,.dark strong{color:#95e6d1}.dark .small{color:#d5e1ea}
+.plots{display:grid;grid-template-columns:1fr 2.5fr;gap:1.2rem;align-items:center;padding:.6rem 0}
+.panel{margin-top:.85rem} .knobs{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}.knobs label{font-size:.87rem}
+.knobs .row{gap:.14rem;font-size:.98rem}input{margin:.4rem 0 .5rem!important}
+.nums{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.65rem;margin-top:.85rem}
+.value{padding:.88rem 1rem;background:white;border:1px solid var(--edge);border-radius:11px;overflow-wrap:anywhere}
+.num{font-size:clamp(1.35rem,3.7vw,2rem);margin:.22rem 0;color:var(--ink)}.cap{font-size:.71rem}
+#compare{font:500 clamp(1.45rem,3vw,2.05rem)/1.25 Georgia,serif;letter-spacing:-.02em;margin:.7rem 0}
+#compare[data-low=true]{color:var(--warm)}.circle{max-width:225px;margin:auto}
+#status{padding:1rem;border-left:4px solid var(--pine);background:#e3f0e9;margin:1rem 0}
+#status:has([data-low=true]){border-color:var(--warm);background:#fcf0e6}
+#status p{margin:.4rem 0}button{font-size:.83rem}summary{cursor:pointer;font-weight:600;color:var(--pine)}
+.notes{padding:.9rem 0}.notes p{max-width:85ch;font-size:.94rem}
+@media(max-width:810px){.knobs{grid-template-columns:1fr 1fr;gap:.6rem}.plots{grid-template-columns:1fr 2fr}.panel{padding:.9rem}.value{padding:.65rem}}
+@media(max-width:590px){.plots,.nums{grid-template-columns:1fr}.circle{max-width:157px}.value{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:.45rem}.value .small{grid-column:span 2}.value .num{text-align:right;margin:0}.knobs .row{display:block}output{display:block} .dark{text-align:center}}
+</style><meta name="description" content="A clock comparison must control errors on the scale of the squared route size in the proposed test. Rapid waves can escape finite sampling.">
+<!-- discovery:start -->
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R235/">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R235/">
+<meta property="og:title" content="Two clocks in a wave · R235">
+<meta property="og:description" content="A clock comparison must control errors on the scale of the squared route size in the proposed test. Rapid waves can escape finite sampling.">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Two clocks in a wave · R235">
+<meta name="twitter:description" content="A clock comparison must control errors on the scale of the squared route size in the proposed test. Rapid waves can escape finite sampling.">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta name="twitter:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R235/",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R235/",
+ "name": "Two clocks in a wave · R235",
+ "description": "A clock comparison must control errors on the scale of the squared route size in the proposed test. Rapid waves can escape finite sampling.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ },
+ "dateModified": "2026-12-26"
+}
+</script>
+<!-- discovery:end -->
+</head><body><div style="font:500 14px/1.5 system-ui;padding:9px 4%;background:#123f38;color:white"><a style="color:white;text-decoration:underline" href="../../records.html#R235">← R235 · All studies</a> &nbsp; / &nbsp; <a style="color:white;text-decoration:underline" href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-26/Inside-R235/index.html">Source</a></div><main>
+<header><span class="cap">Bounded Observer &nbsp; / &nbsp; R235</span><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-26/Inside-R235/README.md">Research guide ↗</a></header>
+<h1>Two clocks in a wave</h1>
+<p class="lead">One world carries a smooth stream of light. In the other, a gravitational wave accounts for some or all of the same focusing. Can two travelling clocks tell which world they are in?</p>
+<div class="dark">
+<div class="row"><span class="cap">Distortion and the two measured legs</span><span class="small" id="waveCaption"></span></div>
+<div class="plots">
+<div><svg class="circle" id="orbit" viewBox="0 0 240 218" role="img" aria-label="Circular path of the transverse distortion, shrinking with frequency on a fixed radius scale"></svg>
+<div class="small" style="text-align:center">Orbit radius &nbsp;<strong id="radius"></strong></div></div>
+<div>
+<svg viewBox="0 0 650 222" id="trace" role="img" aria-label="Transverse wave phase with adjacent observation windows"></svg>
+<div class="row"><span class="small" style="color:#9cf0db">● Earlier leg</span><span class="small" style="color:#ffc499">● Later leg</span><span class="small">Time →</span></div>
+</div></div>
+<p class="small">The left diagram shows a path through possible shapes of space. At fixed strength its speed stays the same as the path shrinks at higher frequency. The wave trace shows the cosine of the phase, normalized to unit height.</p>
+</div>
+
+<div class="panel">
+<div class="knobs">
+<div><div class="row"><label for="freq">Wave number</label><output id="n"></output></div><input type="range" id="freq" min="4" max="10" step="1" value="6"></div>
+<div><div class="row"><label for="power">Wave strength</label><output id="c"></output></div><input type="range" id="power" min="0" max="100" step="5" value="100"></div>
+<div><div class="row"><label for="length">Cycles per leg</label><output id="k"></output></div><input type="range" id="length" min="1" max="24" value="4"></div>
+<div><div class="row"><label for="phase">Starting phase</label><output id="phi"></output></div><input type="range" id="phase" min="0" max="345" step="15" value="0"></div>
+</div>
+<div class="tools"><button id="short">Quarter cycle</button><button id="whole">Whole cycle</button><button id="fast">Fast wave</button><button id="reset">Reset</button></div>
+</div>
+
+<div class="nums" aria-live="polite">
+<div class="value"><span class="cap">Material energy gap</span><strong class="num" id="gap"></strong><span class="small">Background 1, wave world <b id="source"></b></span></div>
+<div class="value"><span class="cap">Timing difference</span><strong class="num" id="raw"></strong><span class="small">Signed, in model time units</span></div>
+<div class="value"><span class="cap">Scaled difference</span><strong class="num" id="scaled"></strong><span class="small">Timing difference ÷ leg duration scale²</span></div>
+</div>
+<div id="status">
+<div class="row"><label for="precision">Maximum error per stored duration</label><select id="precision">
+<option value="0.001">0.001</option><option value="0.00001" selected>0.00001</option><option value="0.0000001">0.0000001</option><option value="0.000000001">0.000000001</option>
+</select></div>
+<p id="compare" role="status"></p>
+<p class="small" id="why"></p>
+</div>
+<details class="notes"><summary>How the comparison works</summary>
+<p>Two clocks travel between the same start and finish. One takes the transverse leg first and then a rest leg. The other takes those legs in reverse. They keep their transverse durations and compare them at reunion. We subtract the background prediction from the wave prediction.</p>
+<p>The duration scale for each leg is <b id="ell"></b>. Its endpoints are fixed in shared labels, with transverse displacement half the time displacement. A freely falling clock maximizes the proper time between them. Each prediction for the comparison has an error band twice the individual error. The bands separate if the absolute timing difference exceeds four times that error.</p>
+<p>The calculation integrates the inverse transverse metric using Simpson quadrature. A quarter cycle at zero starting phase gives a strong leading signal. A full cycle cancels it, leaving smaller terms. This is a test for two specified models, with ideal positioning. The clocks are test particles. All quantities are dimensionless or in fixed model units.</p>
+</details>
+<section>
+<h2>What the clocks miss</h2><p>In a second family, an observer can choose a finite list of measurements, see the answers and ask for more. Smooth worlds can still agree on every selected endpoint while their mean material energies differ by almost the full range.</p>
+<p><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-26/Inside-R235/Inversion.md">Read the exact ambiguity argument</a> · <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-26/Inside-R235/Sampling.md">Try random sampling</a></p>
+</section>
+<footer class="foot"><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-26/Inside-R235/Waves.md">Equations</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-26/Inside-R235/Clocks.md">Timing threshold</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-26/Inside-R235/Device.md">A gravitating detector</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-26/Inside-R235/Force.md">Quantum limit</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-26/Inside-R235/Checks.md">Checks</a></footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),val=id=>+$(id).value,put=(id,s)=>$(id).textContent=s;
+const {PI,cos,sin,sqrt,abs}=Math;
+function orbit(c,n,phi,k){
+ const r=Math.asinh(c/n),R=r/Math.asinh(1/16)*92,scale=2*PI*k;
+ const circle=(rad,color,width)=>'<circle cx="120" cy="109" r="'+rad+'" fill="none" stroke="'+color+'" stroke-width="'+width+'"/>';
+ const line=angle=>'L'+(120+R*cos(angle))+' '+(109-R*sin(angle));
+ let s='<path d="M22 109 H218 M120 11 V207" stroke="#53737a"/>'+circle(92,'#53737a',1)+circle(46,'#53737a',1)+circle(R,'#dbefed',1.8);
+ for(let m=0;m<3;m++){
+  const th=phi+m*scale,color=['#95e6d1','#ffc499','#f9faf9'][m];
+  s+='<path d="M120 109 '+line(th)+'" stroke="'+color+'" stroke-width="1.8"/>';
+  s+='<circle cx="'+(120+R*cos(th))+'" cy="'+(109-R*sin(th))+'" r="'+(6-m*1.6)+'" fill="'+color+'"/>'
+ }
+ $('orbit').innerHTML=s;put('radius',r.toFixed(5));
+ let z='',wave='';
+ const span=Math.max(1,2*k),left=14,w=622;
+ for(let m=0;m<2;m++){
+  const a=left+m*w*k/span,dx=w*k/span;
+  z+='<rect x="'+a+'" y="21" width="'+dx+'" height="178" rx="3" fill="'+(m?'#ffc499':'#95e6d1')+'" opacity=".19"/>'
+ }
+ for(let i=0;i<=512;i++)wave+=(i?'L':'M')+(left+w*i/512)+' '+(110-76*cos(phi+2*PI*span*i/512));
+ z+='<path d="M14 110 H636" stroke="#73989b"/><path d="'+wave+'" fill="none" stroke="#e4eeef" stroke-width="2.8"/>';
+ for(let m=0;m<2;m++){
+  const a=left+m*w*k/span,dx=w*k/span;
+  z+='<path d="M'+a+' 201 h'+dx+'" stroke="'+(m?'#ffc499':'#95e6d1')+'" stroke-width="6"/>'
+ }
+ $('trace').innerHTML=z;
+}
+function getRate(u,h,n,c){
+ const d=c/n,r=Math.hypot(1,d),M=512;
+ let x=0,y=0,b=0;
+ for(let i=0;i<=M;i++){
+   const s=u+h*i/M,w=(i===0||i===M?1:(i%2?4:2))/(3*M*cos(s)**2);
+   b+=w;x+=w*cos(2*n*s);y+=w*sin(2*n*s)
+ }
+ const xx=r*b-d*x,yy=r*b+d*x,det=xx*yy-d*d*y*y;
+ return sqrt(1-.25*yy/det)-sqrt(1-.25/b)
+}
+const pretty=x=>x===0?'0':abs(x)<.0001?x.toExponential(4):x.toFixed(7);
+function draw(){
+ const n=2**val('freq'),c=val('power')/100,k=val('length')/16,phi=val('phase')*PI/180;
+ const u=phi/(2*n),h=PI*k/n,ell=sqrt(2)*h,noise=val('precision');
+ const raw=c===0?0:ell*(getRate(u+h,h,n,c)-getRate(u,h,n,c));
+ put('n',n);put('c',c.toFixed(2));put('k',k);put('phi',val('phase')+'°');
+ put('gap',(c*c).toFixed(4));put('source',(1-c*c).toFixed(4));put('raw',pretty(raw));put('scaled',pretty(raw/(ell*ell)));put('ell',pretty(ell));
+ put('waveCaption','Path speed '+(2*c).toFixed(2));orbit(c,n,phi,k);
+ const low=abs(raw)<=4*noise;
+ $('compare').dataset.low=low;
+ put('compare',c===0?'The two worlds coincide.':low?'These readings can overlap.':'These readings separate the two worlds.');
+ put('why',c===0?'Raise wave strength to compare different sources.':
+   'The gap is '+(abs(raw)/(4*noise)).toPrecision(3)+' times the combined error allowance. '+
+   (k===1?'A full cycle cancels the leading signal.':low?'Try a lower wave number or a finer clock.':'The stated timing errors alone cannot hide this difference.'));
+}
+document.querySelectorAll('input,select').forEach(e=>e.oninput=draw);
+function preset(n,k){$('freq').value=n;$('power').value=100;$('length').value=k;$('phase').value=0;draw()}
+$('reset').onclick=()=>{$('precision').selectedIndex=1;preset(6,4)};
+$('whole').onclick=()=>preset(val('freq'),16);$('short').onclick=()=>preset(val('freq'),4);$('fast').onclick=()=>preset(10,4);
+draw();
+</script></body></html>

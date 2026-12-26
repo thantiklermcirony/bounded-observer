@@ -1,0 +1,163 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Reverse the collision · R225</title><style>
+:root{--ink:#102c37;--green:#007267;--rust:#aa411c;--paper:#f8f7f1;--soft:#e5ece8;--rule:#b5c9c6;--grey:#48646b}*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1110px;margin:auto;padding:0 4% 32px}header,footer,.spread{display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center;gap:10px}header,footer{padding:20px 0;border-bottom:1px solid}footer{border-bottom:none;border-top:1px solid;margin-top:30px}
+.tag,.label,dt{font:600 12px/1.5 Consolas,monospace;letter-spacing:.1em;text-transform:uppercase}.brand{display:flex;align-items:center;gap:11px}h1,h2,.big{margin:8px 0;font:normal clamp(36px,5.5vw,62px)/1.05 Georgia,serif;letter-spacing:-.035em}h2{font-size:clamp(27px,3.5vw,37px)}
+h1{margin-top:27px}a{color:inherit;text-underline-offset:4px}a:hover{color:var(--rust)}p{margin:7px 0 13px}.lead{max-width:810px;font-size:18px;color:var(--grey);margin-bottom:24px}
+.demo{display:grid;grid-template-columns:1.25fr 1fr;border:1px solid var(--rule);border-top:2px solid var(--ink);background:#fffefa}
+.scene{background:#102e39;color:#fff;display:flex;flex-direction:column;justify-content:space-between;min-width:0}.scene svg{width:100%;max-height:354px;display:block}.scene,.controls,article{padding:clamp(15px,2.5vw,27px)}.scene .label{color:#9be2cf}.scene p{color:#dce8eb;font-size:14px;margin:0}.controls{min-width:0}
+label{font-weight:600}input{display:block;accent-color:var(--green);width:100%;margin:9px 0 15px;min-height:23px;cursor:pointer}button{background:none;border:1px solid var(--rule);color:inherit;font:600 14px "Segoe UI",Arial,sans-serif;padding:8px 13px;cursor:pointer}button:hover{background:var(--soft)}:focus-visible{outline:3px solid #d47842;outline-offset:3px}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:14px;border-block:1px solid var(--rule);margin:20px 0 10px;padding:13px 0}dt{font-size:11px;letter-spacing:.04em}.big{display:block;font-size:clamp(26px,3.8vw,42px);margin:3px 0 0;color:var(--green)}.rust{color:var(--rust)}.note{font-size:14px;color:var(--grey)}#band{margin:0}.bar{height:8px;background:var(--soft);margin:5px 0 15px}.bar i{display:block;height:100%;background:var(--green)}.bar i.copper{background:var(--rust)}
+section+section{margin-top:33px}.half{display:grid;grid-template-columns:1fr 1fr;border-block:1px solid var(--rule)}.half article:first-child{padding-left:0;border-right:1px solid var(--rule)}.half article:last-child{padding-right:0}strong{font-weight:650}output{color:var(--green);font-weight:600}
+@media(max-width:730px){.demo,.half{grid-template-columns:1fr}.half article:first-child{border-bottom:1px solid var(--rule);border-right:none;padding-right:0}.half article:last-child{padding-left:0}.scene svg{max-height:290px}.lead{font-size:16px}}
+
+.metrics .label{font-size:12px}.big{font-size:clamp(26px,3.5vw,39px)}.scene svg{max-height:385px}button[aria-pressed=true]{color:white;background:var(--green)}.read{font-size:17px;padding:11px 0;border-block:1px solid var(--rule)}#force{color:var(--rust)}#position{font:14px Consolas,monospace}#plot{background:#102e39} .controls{align-self:center}
+
+.choices{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 18px}.scene{gap:12px}.scene canvas{width:100%;display:block}.scene #bars{max-height:330px}
+.big{font-size:clamp(24px,3vw,34px)}.controls{padding:20px}.controls p:last-child{margin-bottom:0}.legend{font:14px/1.4 "Segoe UI",Arial,sans-serif;color:#ceeee7}.legend b{color:#ffb283}button{border-radius:4px}button[aria-pressed=true]{background:#146958}.small{font-size:14px;color:var(--grey)}h2{margin:10px 0}.stripe{height:7px;background:linear-gradient(to right,#0d2538,#076a78,#73c8bb,#ffe888,#e17546);margin:7px 0}.scene .tag{color:#a4ded2}.panel{margin-top:32px}#status{color:#ffd6b1}#sky{cursor:crosshair;touch-action:manipulation}#tighter,#peak{color:#a43c1a}#skyRead{min-height:45px}.stamp{border:1px solid var(--rule);padding:9px;background:var(--soft);font-size:14px}
+
+
+:root{--sky:#9ae8d0;--amber:#ffc07b}
+.demo{grid-template-columns:1.22fr 1fr}.scene{gap:8px;justify-content:space-evenly}.stage{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px;text-align:center}
+.rose svg{display:block;max-height:260px}.rose,.pair{min-width:0}.ticks{font:13px Consolas,monospace;color:#b3caca;margin-top:8px}
+.ruler{height:8px;display:flex;border-radius:3px;background:var(--amber);overflow:hidden}.ruler i{background:var(--sky);display:block;height:100%}
+.scene strong{color:var(--sky)}.scene .B{color:var(--amber)}.scene .caption{color:#b8d5db;margin-top:10px}.scene .label{font-size:13px;letter-spacing:.06em}
+h1{margin-top:21px}.lead{max-width:910px}.metrics{margin:8px 0 12px;gap:10px}dd{margin:0}#ratio{color:#ad421d}.mini{font:14px Consolas,monospace}
+.controls .label{font-size:12px}.controls{padding:20px}.tag b{font-weight:normal}
+.evidence{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:28px}.plate{background:white;border-block:1px solid var(--rule);padding:15px}table{width:100%;text-align:center;border-collapse:collapse}td,th{padding:6px;border:1px solid var(--rule)}td{font:600 22px Consolas;color:var(--green)}.neg{background:#ffe9da;color:#93390e}th{font-size:14px}.plate button{padding:5px 10px}.plate .spread{padding:10px 0}
+@media(max-width:780px){.demo,.evidence{grid-template-columns:1fr}.controls{padding:17px}.stage{gap:10px}.rose{font-size:14px}.rose .label{font-size:11px}.ticks{font-size:11px}.scene p{font-size:13px}}
+@media(max-width:390px){.stage{gap:6px}.stage .spread{font-size:11px}.ticks{font-size:10px}.rose .label{font-size:10px;letter-spacing:0}.plate button{font-size:13px}.tag{font-size:11px}}
+</style><meta name="description" content="A proposed sign test on a response and its frequency spectrum selects a Lorentz interval up to scale under spanning and regularity conditions.">
+<!-- discovery:start -->
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R225/">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R225/">
+<meta property="og:title" content="Reverse the collision · R225">
+<meta property="og:description" content="A proposed sign test on a response and its frequency spectrum selects a Lorentz interval up to scale under spanning and regularity conditions.">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Reverse the collision · R225">
+<meta name="twitter:description" content="A proposed sign test on a response and its frequency spectrum selects a Lorentz interval up to scale under spanning and regularity conditions.">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta name="twitter:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R225/",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R225/",
+ "name": "Reverse the collision · R225",
+ "description": "A proposed sign test on a response and its frequency spectrum selects a Lorentz interval up to scale under spanning and regularity conditions.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ },
+ "dateModified": "2026-12-26"
+}
+</script>
+<!-- discovery:end -->
+</head><body><div style="font:500 14px/1.5 system-ui;padding:9px 4%;background:#123f38;color:white"><a style="color:white;text-decoration:underline" href="../../records.html#R225">← R225 · All studies</a> &nbsp; / &nbsp; <a style="color:white;text-decoration:underline" href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-26/Inside-R225/index.html">Source</a></div><main>
+<header><span class="tag">The Bounded Observer</span><span class="tag">R225 &nbsp; / &nbsp; Model comparison</span></header>
+<h1>Reverse the collision</h1>
+<p class="lead">Two laws give exactly the same energy along the line of motion. Their scattering patterns can still reveal which law is operating. Count events in two fixed directions, reverse the motion and compare the counts again.</p>
+<section class="demo">
+<div class="scene">
+<div class="spread"><span class="label">Outgoing directions</span><span class="mini" id="model"></span></div>
+<div class="stage" id="stage"></div>
+<p><strong>A</strong> and <strong class="B">B</strong> are detector windows, 90° apart. The bars show each window’s share of events counted in the two windows together.</p>
+<p class="caption">The white curve shows relative angular density in the transverse plane. Each plot is scaled to its own maximum. The counts use the full three-dimensional windows.</p>
+</div>
+<div class="controls">
+<div class="label">Choose the law of motion</div>
+<div class="choices"><button id="product" aria-pressed="true">Four-factor rival</button><button id="lorentz" aria-pressed="false">Relativistic</button></div>
+<div class="spread"><label for="h">Centre momentum</label><output for="h" id="hOut"></output></div>
+<input type="range" id="h" min="0" max="110" value="75">
+<div class="spread"><label for="sine">Window half-angle</label><output for="sine" id="angle"></output></div>
+<input type="range" id="sine" min="1" max="30" value="10">
+<dl class="metrics" aria-live="polite"><div><dt>Energy, either law</dt><dd id="energy" class="big"></dd></div><div><dt>Reversal ratio</dt><dd id="ratio" class="big"></dd></div></dl>
+<div class="spread"><p class="note" id="equation"></p><button id="reset">Reset</button></div>
+<p class="note">A ratio of 1 means reversal left the relative counts unchanged. The calculation assumes equal or calibrated sensitivity in each window.</p>
+</div></section>
+<section class="evidence">
+<div><span class="label">A second test</span><h2>Can a change of sign fix it?</h2>
+<p>Take two frequencies and two separations from the rival model. Flip whichever rows and columns you like. Each flip changes two signs. The product stays negative, so the four readings cannot share a consistent orientation.</p>
+<p class="note">These readings use the product spectrum in Tests §1, with a common positive factor removed. They are independent of the collision sliders.</p></div>
+<div class="plate"><table aria-label="Signed phase readings"><thead><tr><th scope="col">Flip</th><th><button id="x">Column x</button></th><th><button id="z">Column z</button></th></tr></thead>
+<tbody><tr><th><button id="p">Row p</button></th><td></td><td></td></tr><tr><th><button id="q">Row q</button></th><td></td><td></td></tr></tbody></table>
+<div class="spread"><strong id="check"></strong><button id="clear">Restore signs</button></div>
+<p class="note">A single negative product rules out the proposed common ordering for those support labels.</p></div>
+</section>
+<section class="half"><article><h2>What is assumed?</h2><p>Two distinguishable copies of one band scatter just above the two-body threshold. Incoming relative momentum is close to the first axis. Detector windows are centred on two transverse diagonals. Momentum units, origin and axes are fixed.</p></article>
+<article><h2>What is predicted?</h2><p>Every centred relativistic square-root law gives a reversal ratio of one in this limit. The display uses the round representative. The four-factor case uses a mass-one tetrahedral energy surface. These are predictions for a model, with no measured events.</p></article></section>
+<footer><span>Daniel John Murray &nbsp; · &nbsp; Ongoing research</span><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-26/Inside-R225/SelfTest.md">Scattering argument</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-26/Inside-R225/Tests.md">Sign test</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-26/Inside-R225/README.md">Guide</a></footer>
+</main><script>
+'use strict';
+const $=id=>document.getElementById(id),pi=Math.PI;
+let product=true;
+function cap(a,b,c,sine){
+ const S=[.1252334085114689,.3678314989981802,.5873179542866175,.7699026741943047,.9041172563704749,.9815606342467192],
+ W=[.2491470458134028,.2334925365383548,.2031674267230659,.1600783285433462,.1069393259953184,.0471753363865118];
+ let f=0;
+ for(let j=0;j<6;j++)for(let k of [-1,1]){
+  const u=1-(1-S[j]*k)*(1-Math.sqrt(1-sine*sine))/2;
+  for(let l=0;l<96;l++){
+   const phi=l*pi/48,t=Math.cos(phi)**2;
+   f+=W[j]*(b*u*u+(1-u*u)*(a*t+c*(1-t)))**(-1.5)
+  }
+ }
+ return f;
+}
+function rose(b,c,angle,r,title){
+ function xy(t,f){return (112+f*Math.cos(t)).toFixed(3)+','+(112-f*Math.sin(t)).toFixed(3)}
+ function arc(t,color){
+   return '<path d="M112,112 L'+xy(t-angle,94)+' A94,94 0 0 0 '+xy(t+angle,94)+' Z" fill="'+color+'" opacity=".68"/>'
+ }
+ let s='<div class="rose"><div class="label">'+title+'</div><svg viewBox="0 0 224 224" role="img" aria-label="'+title+' differential angular density">';
+ for(let j=1;j<=3;j++)s+='<circle cx="112" cy="112" r="'+30*j+'" fill="none" stroke="#48676e"/>';
+ for(let i=0;i<8;i++)s+='<path d="M112,112L'+xy(pi*i/4,90)+'" stroke="#48676e"/>';
+ let path='';
+ for(let i=0;i<=480;i++){let t=2*pi*i/480,rad=89*(Math.min(b,c)/(b*Math.cos(t)**2+c*Math.sin(t)**2))**1.5;path+=(i?' L':'M')+xy(t,rad)}
+ const p=100*r/(1+r);
+ s+='<path d="'+path+' Z" fill="#88d4dd" fill-opacity=".31" stroke="#f6f6eb" stroke-width="1.8"/>'+arc(0,'#90ffcb')+arc(pi/2,'#ffb964')+'<g font-size="16" text-anchor="middle" font-weight="bold"><text x="215" y="118" fill="#9ae8d0">A</text><text x="112" y="14" fill="#ffc07b">B</text></g></svg>';
+ return s+'<div class="ruler"><i style="width:'+p+'%"></i></div><div class="spread"><strong>A '+p.toFixed(2)+'%</strong><strong class="B">B '+(100-p).toFixed(2)+'%</strong></div><div class="ticks">A / B = '+r.toPrecision(4)+'</div></div>'
+}
+function refresh(){
+ const h=+$('h').value/100, sine=+$('sine').value/100, angle=Math.asin(sine), e=Math.hypot(1,h);
+ const a=e**(-3),b=product?(e-h)**2/e:1/e,c=product?(e+h)**2/e:1/e;
+ const r=cap(a,b,c,sine)/cap(a,c,b,sine);
+ $('angle').textContent=(angle*180/pi).toFixed(2)+'°'; $('hOut').textContent=h.toFixed(2);
+ $('model').textContent=product?'Four-factor':'Relativistic';
+ $('energy').textContent=e.toFixed(4); $('ratio').textContent=(r*r).toFixed(2);
+ $('ratio').dataset.raw=r*r;$('equation').textContent=r.toPrecision(5)+' ÷ '+(1/r).toPrecision(5);
+ $('stage').innerHTML=rose(b,c,angle,r,'Forward · +p')+rose(c,b,angle,1/r,'Reverse · −p');
+ $('product').setAttribute('aria-pressed',product);$('lorentz').setAttribute('aria-pressed',!product)
+}
+$('h').oninput=$('sine').oninput=refresh;
+$('product').onclick=()=>{product=true;refresh()};$('lorentz').onclick=()=>{product=false;refresh()};
+$('reset').onclick=()=>{product=true;$('h').value=75;$('sine').value=10;refresh()};
+let readings=[-3,1,1,1];
+function show(){
+ document.querySelectorAll('td').forEach((el,i)=>{let v=readings[i]; el.textContent=v;el.classList.toggle('neg',v<0)});
+ $('check').textContent='Product = '+readings.reduce((a,b)=>a*b,1)
+}
+for(const [id,pair] of Object.entries({p:[0,1],q:[2,3],x:[0,2],z:[1,3]}))$(id).onclick=()=>{for(const i of pair)readings[i]*=-1;show()};
+$('clear').onclick=()=>{readings=[-3,1,1,1];show()}; show();refresh();
+</script></body></html>

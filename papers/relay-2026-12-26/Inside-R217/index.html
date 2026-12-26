@@ -1,0 +1,73 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Can both records be read? · R217</title><style>
+:root{--ink:#102c37;--green:#007267;--rust:#aa411c;--paper:#f8f7f1;--soft:#e5ece8;--rule:#b5c9c6;--grey:#48646b}*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1110px;margin:auto;padding:0 4% 32px}header,footer,.spread{display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center;gap:10px}header,footer{padding:20px 0;border-bottom:1px solid}footer{border-bottom:none;border-top:1px solid;margin-top:30px}
+.tag,.label,dt{font:600 12px/1.5 Consolas,monospace;letter-spacing:.1em;text-transform:uppercase}.brand{display:flex;align-items:center;gap:11px}h1,h2,.big{margin:8px 0;font:normal clamp(36px,5.5vw,62px)/1.05 Georgia,serif;letter-spacing:-.035em}h2{font-size:clamp(27px,3.5vw,37px)}
+h1{margin-top:27px}a{color:inherit;text-underline-offset:4px}a:hover{color:var(--rust)}p{margin:7px 0 13px}.lead{max-width:810px;font-size:18px;color:var(--grey);margin-bottom:24px}
+.demo{display:grid;grid-template-columns:1.25fr 1fr;border:1px solid var(--rule);border-top:2px solid var(--ink);background:#fffefa}
+.scene{background:#102e39;color:#fff;display:flex;flex-direction:column;justify-content:space-between;min-width:0}.scene svg{width:100%;max-height:354px;display:block}.scene,.controls,article{padding:clamp(15px,2.5vw,27px)}.scene .label{color:#9be2cf}.scene p{color:#dce8eb;font-size:14px;margin:0}.controls{min-width:0}
+label{font-weight:600}input{display:block;accent-color:var(--green);width:100%;margin:9px 0 15px;min-height:23px;cursor:pointer}button{background:none;border:1px solid var(--rule);color:inherit;font:600 14px "Segoe UI",Arial,sans-serif;padding:8px 13px;cursor:pointer}button:hover{background:var(--soft)}:focus-visible{outline:3px solid #d47842;outline-offset:3px}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:14px;border-block:1px solid var(--rule);margin:20px 0 10px;padding:13px 0}dt{font-size:11px;letter-spacing:.04em}.big{display:block;font-size:clamp(26px,3.8vw,42px);margin:3px 0 0;color:var(--green)}.rust{color:var(--rust)}.note{font-size:14px;color:var(--grey)}#band{margin:0}.bar{height:8px;background:var(--soft);margin:5px 0 15px}.bar i{display:block;height:100%;background:var(--green)}.bar i.copper{background:var(--rust)}
+section+section{margin-top:33px}.half{display:grid;grid-template-columns:1fr 1fr;border-block:1px solid var(--rule)}.half article:first-child{padding-left:0;border-right:1px solid var(--rule)}.half article:last-child{padding-right:0}strong{font-weight:650}output{color:var(--green);font-weight:600}
+@media(max-width:730px){.demo,.half{grid-template-columns:1fr}.half article:first-child{border-bottom:1px solid var(--rule);border-right:none;padding-right:0}.half article:last-child{padding-left:0}.scene svg{max-height:290px}.lead{font-size:16px}}
+
+.metrics .label{font-size:12px}.big{font-size:clamp(26px,3.5vw,39px)}.scene svg{max-height:385px}button[aria-pressed=true]{color:white;background:var(--green)}.read{font-size:17px;padding:11px 0;border-block:1px solid var(--rule)}#force{color:var(--rust)}#position{font:14px Consolas,monospace}#plot{background:#102e39} .controls{align-self:center}
+
+.choices{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 18px}.scene{gap:12px}.scene canvas{width:100%;display:block}.scene #bars{max-height:330px}
+.big{font-size:clamp(24px,3vw,34px)}.controls{padding:20px}.controls p:last-child{margin-bottom:0}.legend{font:14px/1.4 "Segoe UI",Arial,sans-serif;color:#ceeee7}.legend b{color:#ffb283}button{border-radius:4px}button[aria-pressed=true]{background:#146958}.small{font-size:14px;color:var(--grey)}h2{margin:10px 0}.stripe{height:7px;background:linear-gradient(to right,#0d2538,#076a78,#73c8bb,#ffe888,#e17546);margin:7px 0}.scene .tag{color:#a4ded2}.panel{margin-top:32px}#status{color:#ffd6b1}#sky{cursor:crosshair;touch-action:manipulation}#tighter,#peak{color:#a43c1a}#skyRead{min-height:45px}.stamp{border:1px solid var(--rule);padding:9px;background:var(--soft);font-size:14px}
+
+button{padding:8px 10px}svg text{font:15px "Segoe UI",Arial,sans-serif;fill:#c5dfde}.scene svg{max-height:320px}.scene .legend{display:flex;justify-content:space-between;flex-wrap:wrap;gap:7px}.metric{min-width:0}.big{font-size:clamp(22px,3vw,36px)}.bar{margin-bottom:6px}#claim{min-height:4.5em}.metrics{margin:12px 0}body{overflow-wrap:break-word}h1{font-size:clamp(35px,5.5vw,60px)}#m1{background:var(--rust)}#slide{margin-bottom:5px}
+</style></head><body>
+<main><header><div class="brand tag"><svg width="35" height="30" aria-hidden="true"><path stroke="#007267" stroke-width="2" fill="none" d="M18 2L33 15 18 28 3 15Z"/><path stroke="#aa411c" stroke-width="2" fill="none" d="M18 2L24 10 18 28 12 20Z"/></svg>Bounded Observer</div><span class="tag">R217 &nbsp; / &nbsp; Model experiment</span></header>
+<h1>Can both records be read?</h1><p class="lead">Two fields carry the same bit. Each reader gets one field and a limited sensitivity. Move the lab towards the slower wave’s speed, then change which paths can carry a reply.</p>
+<section class="demo"><div class="scene"><div class="spread"><span class="label">The reach of a round trip</span><span id="status" class="tag"></span></div>
+<svg viewBox="0 0 480 320" role="img" aria-labelledby="dia"><title id="dia">Regions that can exchange a message between the start and finish of the trial</title>
+<defs><pattern id="grid" width="50" height="30" patternUnits="userSpaceOnUse" x="40" y="10"><path d="M0 30V0H50" stroke="#afefeb" stroke-opacity=".15" fill="none"/></pattern></defs>
+<rect x="40" y="40" width="400" height="240" fill="url(#grid)"/>
+<g stroke="#95b2b6" stroke-dasharray="3,5"><path d="M24 160H456 M240 40V280"/></g>
+<polygon id="second" fill="#42dbc1" fill-opacity=".21" stroke="#75e9d5" stroke-width="3.7"/>
+<polygon id="first" fill="#ff915d" fill-opacity=".24" stroke="#ffaf7d" stroke-dasharray="7 4" stroke-width="2.5"/>
+<g fill="#ffffff"><circle cx="240" cy="40" r="4"/><circle cx="240" cy="280" r="4"/></g>
+<g text-anchor="middle"><text x="240" y="23">Finish</text><text x="240" y="307">Start</text>
+<text x="21" y="155">−2</text><text x="460" y="155">+2</text></g></svg>
+<div class="legend"><b>– – Reader 1</b><span style="color:#75e9d5">━━ Reader 2</span></div>
+<p>Time rises from start to finish, scaled to each trial. Across the page is distance from the moving centre. This slice shows one of three spatial directions.</p></div>
+<div class="controls"><div class="label">Choose the signal paths</div>
+<div class="choices" role="group" aria-label="Signal rule"><button data-mode="1">Separate</button><button data-mode="2">Fast relay</button><button data-mode="0">Common speed</button></div>
+<div class="spread"><label for="slide">Lab speed</label><output id="speed" for="slide">0.90</output></div>
+<input type="range" id="slide" min="0" max="99" step="1" value="90">
+<p class="small">The slower wave travels at 1.</p>
+<div class="label">Chance of reading the bit correctly</div>
+<div aria-live="polite" class="metrics"><div class="metric"><span class="label">Reader 1</span><span class="big rust" id="p1"></span><div class="bar"><i id="m1"></i></div></div><div class="metric"><span class="label">Reader 2</span><span class="big" id="p2"></span><div class="bar"><i id="m2"></i></div></div></div>
+<p class="small">50% is a blind guess. Each bar starts there.</p><p id="claim"></p>
+<div class="stamp spread"><span>Lab duration</span><strong id="duration"></strong></div></div></section>
+<section class="half"><article><span class="tag">01 / The experiment</span><h2>Time buys a larger view</h2>
+<p>When both fields share one speed, a moving lab can use the same preparation in its own frame. The longer lab duration and the smaller spatial reach compensate exactly. Both readers keep the same odds at every speed.</p>
+<a href="Signal.md">See the exact calculation</a></article><article><span class="tag">02 / The assumption</span><h2>Who can carry the reply?</h2>
+<p>A faster return path can rescue the slow reading. In this example we grant it. Whether the fields can carry that reply through their own interactions is a separate physical question.</p>
+<a href="Budget.md">Read the general theorem and its limits</a></article></section>
+<p class="note">Illustrative free waves with calibrated phase and Gaussian noise. These numbers come from the model. They describe particular preparations and ideal readers.</p>
+<footer class="small"><a href="README.md">Research guide</a><a href="Binding.md">The counterexample</a><a href="Checks.md">Verification</a></footer></main>
+<script>
+const el=id=>document.getElementById(id), buttons=[...document.querySelectorAll('button')];
+let mode=1;
+function normal(x){
+ let n=96,h=x/n,a=1+Math.exp(-x*x/2);
+ for(let i=1;i<n;i++) a+=(i%2===1?4:2)*Math.exp(-i*i*h*h/2);
+ return .5+a*h/(3*Math.sqrt(2*Math.PI));
+}
+function update(){
+ let b=+el('slide').value/100,T=mode===0?2/Math.sqrt(1-b*b):2,cs=[[1,1],[1,2],[2,2]][mode];
+ buttons.forEach(btn=>btn.setAttribute('aria-pressed',String(+btn.dataset.mode===mode)));
+ el('status').textContent=mode===1?'Two paths':'Paths overlap';
+ el('speed').textContent=b.toFixed(2);el('duration').textContent=T.toFixed(3);
+ cs.forEach((c,i)=>{
+  let w=c*(1-(b/c)**2)*T/2,dy=120*b/c;
+  el(i?'second':'first').setAttribute('points',[240,280,240+100*w,160-dy,240,40,240-100*w,160+dy].join(' '));
+  let p=normal(c**1.5*T*T*(1-(b/c)**2)/4);
+  el('p'+(i+1)).textContent=(100*p).toFixed(2)+'%';el('m'+(i+1)).style.width=100*(2*p-1)+'%';
+ });
+ el('claim').textContent=['Both speeds are 1. The trial lasts longer in lab time as speed increases. Both readers keep the same odds.','Each field must carry its own reply. As the lab approaches speed 1, the first reader has less and less to go on.','Both readers can use the path at speed 2. A relay makes the same region available to each, even near speed 1.'][mode];
+}
+buttons.forEach(btn=>btn.onclick=()=>{mode=+btn.dataset.mode;update()});el('slide').oninput=update;update();
+</script></body></html>

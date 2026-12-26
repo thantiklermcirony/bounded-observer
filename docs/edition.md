@@ -1,5 +1,9 @@
 # What changed through 26 December 2026
 
+## What can the observer actually measure?
+
+[R192–R236](../papers/relay-2026-12-26/README.md) add 45 studies and 44 interactive experiments. Start with [two universes that agree on a clock](../papers/relay-2026-12-26/R232.md), then compare [two routes to the Einstein form](../papers/relay-2026-12-26/R234.md) and [what the clock has to resolve](../papers/relay-2026-12-26/R235.md). The [gravitating detector](../papers/relay-2026-12-26/R236.md) gives a construction and a resource bound in a reduced theory. Read the [normalization correction](../papers/relay-2026-12-26/CORRECTIONS.md). [Formal scope](../proofs/relay192.md) and [checks](../papers/relay-2026-12-26/CHECKS.md) distinguish the supported steps from the open physical interpretation.
+
 ## Which clocks obey the same law?
 
 [R188–R191](../papers/relay-2026-12-25/R188-R191.md) add four interactive studies and [107 named Lean results](../proofs/relay141.md). A restart of the original count gives a sharp [finite threshold](../papers/relay-2026-12-25/Inside-R191/Main.md). The continuous argument gives unitary motion under explicit hypotheses and leaves the choice of generator free. The [R190 correction](../papers/relay-2026-12-25/Inside-R190/Work.md) explains why enforcing the R189 cap would also exclude the intended target.

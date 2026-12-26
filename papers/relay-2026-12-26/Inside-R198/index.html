@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direction and speed · Bounded Observer R198</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#192e39;background:#f5f4ee;font:16px/1.5 system-ui,sans-serif}
+main{margin:auto;max-width:1160px;padding:26px 4%}a{color:#11645f;text-underline-offset:4px}
+nav,footer,.row,.key{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}nav,footer{font-size:.85rem;border-bottom:1px solid #afbab6;padding:0 0 15px}
+nav strong,.tag{font:700 .78rem/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.09em}
+h1,h2,p{margin:0}h1,h2{font:normal clamp(2.4rem,5.4vw,4.35rem)/1.03 Georgia,serif;letter-spacing:-.045em}
+h1{margin:28px 0 15px}h2{font-size:2.1rem;letter-spacing:-.03em;line-height:1.07}.lede{font-size:1.09rem;max-width:770px}
+section{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(290px,1fr);margin:28px 0 22px;border:1px solid #c4cbc6}
+article{background:#fffefa;padding:22px;min-width:0}aside{background:#183641;color:white;padding:26px 24px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.key{font-size:.86rem;gap:6px;justify-content:start;column-gap:20px}.key span:before{display:inline-block;content:"";width:21px;border-bottom:3px solid #0b776b;margin:0 7px 3px 0}
+.key span+span:before{border-bottom:3px dashed #ae4e24}svg{display:block;width:100%;height:auto;overflow:visible}
+.buttons{display:flex;gap:6px;flex-wrap:wrap}button{font:600 .86rem system-ui;color:#234449;background:transparent;border:1px solid #a6b7b3;padding:9px 12px;border-radius:5px;cursor:pointer}
+button[aria-pressed=true]{background:#135f5b;color:white;border-color:#135f5b}button:hover{outline:1px solid #135f5b}
+input{width:100%;accent-color:#146760;cursor:pointer;margin:9px 0 14px;height:24px}
+output{font:500 1.45rem ui-monospace,monospace;color:#13625a}#detail{font-size:.97rem;color:#e0eee9}
+aside .tag{color:#aeddd4}dl{margin:0}dt{font-size:.83rem;color:#c2d8d7}dd{font:normal 1.85rem/1.3 ui-monospace,monospace;margin:2px 0 13px;border-bottom:1px solid #547077;padding-bottom:10px}
+dd:first-of-type{color:#a8ead4}dd:last-child{color:#ffc29e}
+#split{display:flex;height:14px;overflow:hidden;border-radius:3px;gap:2px;background:#183641}
+#split i{background:#f5bc87}#split i+i{background:#8ed7c8}#split i+i+i{background:#66b5ab}
+.small{font-size:.86rem;color:#48605f}.sub{font-size:.86rem;color:#e3eceb}footer{margin-top:22px;border-top:1px solid #afbab6;border-bottom:none;padding-top:14px}
+@media(max-width:830px){section{grid-template-columns:minmax(0,1fr)}main{max-width:700px}aside{padding:20px}article{padding:18px}dd{font-size:1.5rem}}
+@media(max-width:435px){article{padding:14px}button{padding:8px}.key{font-size:.77rem;gap:10px}nav{font-size:.77rem}.lede{font-size:.96rem}}
+aside .tag{font-size:.75rem}#score{font-size:2.5rem}#flag{font:600 1rem ui-monospace,monospace}.note{font-size:.85rem;color:#c2d8d7}button{font-variant-numeric:tabular-nums}.key{margin:6px 0}svg{margin-bottom:3px} #gap{font-size:1.35rem} 
+#read,#angleout{font:500 1.2rem ui-monospace,monospace;color:#13625a} #score{color:#a8ead4} #equal{color:#ffc29e} #velocity{font:normal 2.2rem ui-monospace,monospace} aside dd{font-size:1.3rem} .key span+span:before{border-bottom-style:solid} input{margin:4px 0 10px} .plotnote{font-size:.8rem;color:#48605f;text-align:center;margin:-3px 0 10px}
+</style></head>
+<body><main>
+<nav><strong>Bounded Observer &nbsp; / &nbsp; R198</strong><div><a href="README.md">Guide</a> &nbsp; <a href="Edge.md">Derivation</a> &nbsp; <a href="recover.py">Code</a></div></nav>
+<h1>Which way is the clock moving?</h1>
+<p class="lede">Two detectors face opposite directions. Change their shared sensitivity, rotate the pair or reverse the motion. See what the readings reveal even when the clock has no sharp line.</p>
+<section><article>
+<div class="row"><div class="tag">Common gain</div><div class="buttons"><button data-mode="0.1">0.1×</button><button data-mode="1">1×</button><button data-mode="10">10×</button></div></div>
+<div class="key"><span>Detector A</span><span>Detector B</span></div>
+<svg id="plot" viewBox="0 0 520 316" role="img" aria-label="Angular response pattern, with the radial lengths showing the directional coefficients relative to their maximum."></svg>
+<p class="plotnote">Radius shows response relative to the brightest direction.</p>
+<div class="row"><label for="P"><b>Velocity along the horizontal</b></label><output id="read" for="P"></output></div>
+<input id="P" type="range" min="-0.95" max=".95" value=".60" step="0.01">
+<div class="row"><label for="angle"><b>Detector A angle</b></label><output id="angleout" for="angle"></output></div>
+<input id="angle" type="range" min="0" max="180" value="45" step="1">
+<div class="buttons"><button data-p="45">45°</button><button data-p="90">Across</button><button data-p="0">Blind axis</button><button id="flip">Reverse motion</button></div>
+</article>
+<aside aria-live="polite"><div class="tag">In radiation units</div><h2 id="state"></h2>
+<dl><dt>Detector A coefficient</dt><dd id="score"></dd><dt>Detector B coefficient</dt><dd id="equal"></dd></dl>
+<div class="tag">Velocity along A</div><div id="velocity"></div>
+<p id="detail"></p>
+<div class="note">Subtract the square roots of the two readings and divide by their sum. This requires equal gain in the paired directions. A vanished signal gives no ratio.</div>
+</aside></section>
+<p><b>Try the blind axis.</b> The response comes from the part of motion transverse to a ray. Directly ahead and behind, that part vanishes. Rotating the detectors can recover the missing information.</p>
+<p class="small" style="margin-top:10px">Ideal angular coefficients of the low-energy model. The graphic is a planar cut through the three-dimensional pattern. A <a href="Detector.md">finite detector</a> needs a calibration and error budget. See the <a href="Four.md">four-setting reconstruction</a> and the <a href="Evidence.md">neutron-decay comparison</a>.</p>
+<footer><span>Daniel John Murray · The Bounded Observer</span><a href="Checks.md">Reproduction and limits</a></footer></main>
+<script>
+const el=id=>document.getElementById(id),all=s=>document.querySelectorAll(s)
+let gain=1
+const pi=Math.PI
+function run(){
+ const v=Number(el('P').value),deg=Number(el('angle').value),angle=pi*deg/180
+ const power=t=>gain*(v*Math.sin(t)/(1-v*Math.cos(t)))**2
+ const blind=deg===0||deg===180||v===0
+ const f=blind?0:power(angle),b=blind?0:power(angle+pi)
+ const z=(Math.sqrt(f)-Math.sqrt(b))/(Math.sqrt(f)+Math.sqrt(b))
+ el('read').value=v.toFixed(2);el('angleout').value=deg+'°'
+ el('score').textContent=f.toFixed(9);el('equal').textContent=b.toFixed(9)
+ el('velocity').textContent=blind?'Unavailable':(Math.abs(z)<1e-10?0:z).toFixed(6)
+ el('state').textContent=blind?'No directional ratio':Math.abs(z)<1e-10?'Equal readings':z>0?'Stronger toward A':'Stronger toward B'
+ el('detail').textContent=blind?(v===0?'The motion is zero. All directions have zero leading coefficient.':'Both rays lie along the motion. Turn the pair to obtain a reading.'):'The projected velocity stays the same when a shared gain changes. The individual readings scale with the gain.'
+ const pos=(t,r)=>[260+r*Math.cos(t),158-r*Math.sin(t)]
+ const line=(a,h,c,d,s)=>'<line x1="'+a+'" y1="'+h+'" x2="'+c+'" y2="'+d+'" stroke="'+s+'"/>'
+ let s=line(10,158,510,158,'#bbcbc5')+line(260,8,260,308,'#bbcbc5')
+ for(let r of [40,80,120])s+='<circle cx="260" cy="158" r="'+r+'" fill="none" stroke="#d7dedb" stroke-dasharray="3 5"/>'
+ const radius=t=>v===0?0:120*power(t)*(1-v*v)/(gain*v*v)
+ const curve=Array.from({length:721},(_,i)=>pos(i*pi/360,radius(i*pi/360)).join(',')).join(' ')
+ s+='<polygon points="'+curve+'" fill="#92bfc64f" stroke="#2e667d" stroke-width="2.6"/>'
+ s+='<text font-size="15" x="14" y="28" fill="#405d67" font-family="system-ui">'+(v>0?'Moving right →':v<0?'← Moving left':'At rest')+'</text>'
+ for(let i=0;i<2;i++){
+   let t=angle+i*pi,clr=i?'#ae4e24':'#0b776b'
+   s+=line(260,158,...pos(t,129),clr)
+   let [a,b]=pos(t,143)
+   s+='<text x="'+a+'" y="'+(b+6)+'" fill="'+clr+'" font-family="system-ui" font-weight="700" font-size="18" text-anchor="middle">'+(i?'B':'A')+'</text>'
+   ;[a,b]=pos(t,radius(t))
+   if(!blind)s+='<circle cx="'+a+'" cy="'+b+'" r="6" stroke="white" stroke-width="2" fill="'+clr+'"/>'
+ }
+ el('plot').innerHTML=s+'<circle cx="260" cy="158" r="3.5" fill="#183641"/>'
+ all('[data-mode]').forEach(t=>t.setAttribute('aria-pressed',Number(t.dataset.mode)===gain))
+ all('[data-p]').forEach(t=>t.setAttribute('aria-pressed',Number(t.dataset.p)===deg))
+}
+el('P').addEventListener('input',run);el('angle').addEventListener('input',run)
+all('[data-p]').forEach(t=>t.onclick=()=>{el('angle').value=t.dataset.p;run()})
+all('[data-mode]').forEach(t=>t.onclick=()=>{gain=Number(t.dataset.mode);run()})
+el('flip').onclick=()=>{el('P').value=-Number(el('P').value);run()}
+run()
+</script></body></html>

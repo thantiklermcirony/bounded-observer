@@ -3,6 +3,7 @@ from pathlib import Path
 from collections import Counter
 import json
 import hashlib
+import re
 import subprocess
 import sys
 import os
@@ -67,6 +68,23 @@ def validate():
         # Discovery adds metadata to the pages. Preserve each inline experiment.
         scripts = [item.partition('</script>')[0] for item in original.split('<script>')[1:]]
         assert scripts and all('<script>'+code+'</script>' in mirror for code in scripts),lab
+    waves=R/'papers/relay-2026-12-26'
+    for doc in ('README.md','CORRECTIONS.md','CHECKS.md'):
+        assert (waves/doc).is_file(),doc
+    added.append((waves.parent,waves.parent/'Bounded-Observer-R192-R236.zip.sha256'))
+    for number in range(192,237):
+        run(f'papers/relay-2026-12-26/Inside-R{number}/verify.py','--portable')
+        added.append((waves,waves/f'Bounded-Observer-R{number}.zip.sha256'))
+        assert (waves/f'R{number}.md').is_file() and (waves/f'R{number}-checks.txt').is_file(), number
+        if number==194:
+            continue  # The battery study has no interactive page.
+        lab=Path(f'Inside-R{number}/index.html')
+        original=(waves/lab).read_text(encoding='utf8')
+        mirror=(R/'site/records'/lab).read_text(encoding='utf8')
+        # Preserve embedded simulation tables as well as executable JavaScript.
+        scripts=re.findall(r'<script\b[^>]*>.*?</script>',original,re.S | re.I)
+        assert scripts and all(tag in mirror for tag in scripts),lab
+        assert f'../../records.html#R{number}' in mirror and f'relay-2026-12-26/Inside-R{number}/index.html' in mirror,lab
     run('apps/ida-lab/Invitation/verify.py','--portable')
     added.append((ida,ida/'IDA-Choice.zip.sha256'))
     for name in ('Pairings','Asking','Wear','Pause','Frozen','Silence'):

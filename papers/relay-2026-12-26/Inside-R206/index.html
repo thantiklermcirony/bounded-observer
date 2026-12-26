@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The price of telling two laws apart · The Bounded Observer R206</title>
+<style>
+*{box-sizing:border-box} :root{--ink:#142b44;--muted:#445a6c;--red:#ac401d;--sea:#006960;--line:#c8d2d5;--paper:#f8f7f2;--panel:#fffefa}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}main{max-width:1110px;margin:auto;padding:0 4% 30px}header,footer,.row,.links,nav,.meters,.key,.outcomes{display:flex;align-items:center;justify-content:space-between;gap:14px}header{border-bottom:1px solid var(--ink);padding:21px 0 15px}a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}a:hover{color:var(--red)}.tag,.brand,.label{font:600 12px/1.4 Consolas,monospace;letter-spacing:.09em;text-transform:uppercase}.tag{color:var(--sea)}.brand{display:flex;align-items:center;gap:10px;font-size:13px}.brand svg{width:33px}.intro{margin:30px 0 22px}h1,h2,h3{margin:0;font:normal 52px/1.08 Georgia,serif;letter-spacing:-.035em}h1{font-size:clamp(38px,5.2vw,60px);margin:8px 0 13px}h2{font-size:32px;margin:8px 0 10px}h3{font-size:24px}p{margin:7px 0}.intro p{font-size:18px;max-width:880px;color:var(--muted)}.detail,.note,footer{color:var(--muted);font-size:14px}nav{justify-content:flex-start;gap:0;border-bottom:1px solid var(--ink);padding-left:1px}button{cursor:pointer;border:0;font:600 15px/1.3 "Segoe UI",sans-serif;background:transparent;color:var(--muted);padding:13px 20px}button:hover{background:#e2e7e8}button[aria-pressed=true]{color:white;background:var(--ink)}.lab{display:grid;grid-template-columns:1.08fr 1fr;background:var(--panel);border:1px solid var(--line);border-top:0}.left,.right{padding:25px}.left{border-right:1px solid var(--line);background:#eef0ed}.plot{background:var(--ink);color:white;padding:16px 17px 13px;margin:15px 0}.plot svg{display:block;width:100%;max-height:194px;overflow:visible}.key{font-size:13px;justify-content:flex-start;flex-wrap:wrap;gap:4px 18px;color:#dce5e9}.key span:before{content:"";display:inline-block;width:14px;margin-right:6px;border-bottom:3px solid #88e2d4;vertical-align:middle}.key span+span:before{border-color:#ffe5b0;border-bottom-style:dashed}label.row{font-size:15px;margin:10px 0 4px}output{font:600 16px Consolas,monospace;color:var(--sea)}input{accent-color:var(--sea);width:100%;margin:4px 0 6px;cursor:pointer}label:has(+input:disabled){color:#657785}input:disabled{cursor:default}.meters{align-items:flex-start;gap:22px;margin:17px 0 20px}.meters>div{flex:1;font-size:14px}.meters>div>strong{font-size:15px}.label{display:block;font-size:11px}.result{border-top:1px solid var(--line);margin-top:16px;padding-top:17px;min-height:154px}.result h3{font-size:30px;color:var(--sea);margin:5px 0 8px}.result .detail{margin-top:6px}strong{font-weight:600}.note{margin:14px 0 32px}.experiment{padding-top:24px;border-top:1px solid var(--ink)}.experiment>p{max-width:900px}.collision{display:grid;grid-template-columns:1fr 1.2fr;gap:24px;padding:21px 24px;background:#fffefa;border:1px solid var(--line);margin:16px 0}.dial{display:flex;align-items:center;gap:13px}.dial svg{flex-shrink:0;width:135px}.dial b{display:block;font:600 14px Consolas,monospace;margin:4px 0}.readout{padding:8px 0}.outcomes{align-items:flex-start;gap:10px;margin:12px 0}.outcomes>div{flex:1;text-align:center;font:14px Consolas,monospace}.track{height:112px;background:#e9eeee;position:relative;margin:6px auto;max-width:78px}.track span{display:block;position:absolute;background:var(--sea);bottom:0;width:100%}.track:after{content:"";position:absolute;left:-3px;right:-3px;border-top:2px dashed var(--red);bottom:var(--base)}footer{margin-top:20px;padding-top:15px;border-top:1px solid var(--line);flex-wrap:wrap}.links{flex-wrap:wrap}a:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid #df7037;outline-offset:3px}
+@media(max-width:820px){.left,.right{padding:18px}.lab{grid-template-columns:1fr 1fr}.collision{grid-template-columns:1fr 1fr}.dial{flex-wrap:wrap}.meters{gap:12px}button{padding:11px 15px}.meters>div>strong{font-size:14px}}
+@media(max-width:695px){.lab,.collision{grid-template-columns:100%}.left{border-right:0;border-bottom:1px solid var(--line)}.collision{gap:8px}.result{min-height:0}.brand{font-size:11px;gap:5px;letter-spacing:.05em}.brand svg{width:25px}header{font-size:13px}main{padding:0 4% 22px}.intro{margin:22px 0 15px}.intro p{font-size:16px}nav{align-items:stretch}button{padding:10px 7px;font-size:13px;flex:1}.plot{padding:12px}.tag,.label{letter-spacing:.055em;font-size:11px}.left,.right,.collision{padding:15px}.matrix{font-size:14px}.meters{margin-bottom:14px}.result h3{font-size:27px}.dial{gap:7px}.dial svg{width:114px}.key{font-size:12px}.outcomes>div{font-size:13px}.dial b{font-size:13px}}
+
+.lab{border-top:1px solid var(--ink)}.left{background:#e7efed}.plot{padding:16px 17px;margin:4px 0 18px}.plot svg{max-height:none}
+.key span+span+span:before{border-color:#ffab9d;border-bottom-style:dotted}
+.nums{display:flex;align-items:center;justify-content:space-between;font-size:15px;margin:15px 0 8px;gap:10px}.nums strong{font:normal 25px/1 Georgia,serif;color:var(--sea)}
+.bar{height:7px;background:#e8ecee}.bar i{display:block;background:var(--sea);height:100%}
+#pm{background:#bf7a19}#ch{background:#ae4938}.threshold{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:16px}
+.right h2{margin-top:2px}.right p,.left p,.collision p{font-size:15px}.shortcut{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap}
+.shortcut button{border:1px solid #9ab3b3;padding:5px 9px;font-size:13px;border-radius:4px;color:#133d43;flex:auto}
+.shortcut button:hover{background:white}label.row{font-weight:600}.dial{justify-content:flex-start;gap:20px}.dial svg{width:124px}.dial b{color:var(--sea);font-size:20px}
+.rule{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}.result{min-height:0;margin-top:10px;padding-top:8px}.result h3{font-size:27px}.meters{margin:10px 0 8px}
+@media(max-width:430px){.nums{font-size:14px}.nums strong{font-size:21px}.plot{padding:10px}.dial{gap:10px}.dial svg{width:94px}.dial b{font-size:17px}}
+</style></head><body><main>
+<header><div class="brand"><svg viewBox="0 0 42 31" aria-hidden="true"><g fill="none" stroke="#006e63" stroke-width="1.8"><ellipse cx="16" cy="15" rx="14" ry="14"/><ellipse cx="26" cy="15" rx="14" ry="14"/></g><circle cx="21" cy="15" r="4" fill="#ae4318"/></svg>Bounded Observer · R206</div><a href="README.md">Study guide ↗</a></header>
+<section class="intro"><div class="tag">R206 &nbsp;/&nbsp; Theoretical limits &nbsp;·&nbsp; 1 + 1 dimensional scattering</div>
+<h1>The price of telling two laws apart</h1>
+<p>Two interactions leave identical internal records. If a reader can compare different waves, how much incoming energy does it take to identify the true interaction?</p></section>
+<div class="lab">
+<section class="left">
+<div class="plot"><div class="key"><span>Reuse memory</span><span>One pass</span><span>Hard cap</span></div>
+<svg id="chart" role="img" aria-label="Best chance of identifying the correct interaction as energy increases" viewBox="0 0 418 240"></svg></div>
+<label class="row" for="budget">Scaled energy budget <output id="bt" for="budget"></output></label>
+<input id="budget" type="range" min="0" max="1.35" value="0.4" step="0.001">
+<div class="shortcut"><button data-val="0.1">Small budget</button><button data-val="0.6">Compare limits</button><button data-val="1.3">All succeed</button></div>
+<p class="detail rule">One unit is m√A in natural units. The common particle mass is m. The scale A sets how far apart the particles must be in rapidity before a pair phase reverses.</p>
+</section>
+<section class="right">
+<div class="tag">01 &nbsp;/&nbsp; Equal prior chances</div><h2>Which law did we see?</h2>
+<p>Best probability of a correct answer. Guessing gives 50%. The bars start at that baseline.</p>
+<div aria-live="polite">
+<div class="nums"><span>Reuse memory · mean cost</span><strong id="reuse"></strong></div><div class="bar"><i id="ad"></i></div>
+<div class="nums"><span>One pass · mean cost</span><strong id="parallel"></strong></div><div class="bar"><i id="pm"></i></div>
+<div class="nums"><span>One pass · hard cap</span><strong id="hard"></strong></div><div class="bar"><i id="ch"></i></div>
+<div class="result"><h3 id="status"></h3><p class="detail" id="why"></p></div></div>
+<p class="detail rule">Perfect distinction in the limit requires 0.58738 with reuse, 0.62666 for one mean budget, or 1.25331 with a cap on every branch.</p>
+</section></div>
+<p class="note">These are limiting predictions as A grows. A mean budget permits rare, expensive branches. Coherent controls and readout are idealized and uncharged. <a href="Energy.md">Read the energy proof</a> · <a href="Adaptive.md">See the general theorem</a></p>
+<section class="experiment"><div class="tag">02 &nbsp;/&nbsp; A separate record experiment</div>
+<h2>One bit, many readers</h2><p>A moving particle carries a bit in its internal label. Each reader uses k particles. Change the common phase b while watching the copy accuracy and the reading from two different paths.</p>
+<div class="collision">
+<div>
+<label class="row" for="a">Label interaction a <output id="av" for="a"></output></label><input type="range" id="a" min=".05" max="1" step=".01" value="1">
+<label class="row" for="k">Particles per reader k <output id="kv" for="k"></output></label><input type="range" id="k" min="1" max="6" step="1" value="1">
+<label class="row" for="R">Rapidity ceiling R <output id="rv" for="R"></output></label><input type="range" id="R" min=".01" max="1.2" step=".01" value=".42">
+<label class="row" for="b">Common phase parameter b <output id="bv" for="b"></output></label><input type="range" id="b" min=".05" max="1" step=".01" value=".5">
+</div>
+<div><div class="tag">Reading only the internal labels</div>
+<div class="nums"><span>Best marginal success</span><strong id="copy"></strong></div>
+<p id="limit" class="detail"></p>
+<div class="rule"><div class="tag">Comparing two velocity packets</div><div class="dial">
+<svg viewBox="0 0 132 132" role="img" aria-label="Complex phase ratio for the two paths"><circle cx="66" cy="66" r="52" fill="#f2f5f2" stroke="#94acac"/><path d="M8 66H124 M66 8V124" stroke="#94acac"/><path id="ray" stroke-width="2.5" stroke="#006960"/><circle id="bead" r="5.5" fill="#ae4318"/></svg>
+<div><b id="interfere"></b><p class="detail">Chance of the plus result for equal labels. The dot gives the relative phase at gaps 0 and asinh(1), in the narrow-packet limit.</p></div>
+</div></div></div></div></section>
+<p class="note">The second test uses a separate calibration run with fixed gaps, independent of R. Both tests assume precise coherent preparation. They are mathematical examples, with no experimental observations entered. <a href="Models.md">See both measurements</a> · <a href="Records.md">Derive the threshold</a></p>
+<section class="experiment"><div class="tag">03 &nbsp;/&nbsp; Conserved total energy and momentum</div>
+<h2>What if the equipment can be reused?</h2>
+<p>Give the observer one reservoir and count every pass through the interaction. The energy held at any one time is capped. It can return for the next collision.</p>
+<div class="collision"><div><label class="row" for="passes">Number of passes <output id="nt" for="passes"></output></label>
+<input type="range" id="passes" min="1" max="64" step="1" value="4"><p class="detail">The reservoir can exchange energy and momentum with the reader. Routing, timing and control remain idealized.</p></div>
+<div aria-live="polite"><div class="nums"><span>Required peak energy in units of m√A</span><strong id="stored"></strong></div>
+<div class="bar"><i id="storebar"></i></div><p id="share" class="detail"></p></div></div>
+<p class="note">The limit is for arbitrarily accurate identification as A grows. This counts stored energy once. The first experiment counts the energy sent through every pass. <a href="Storage.md">See the conservation proof</a></p></section>
+<section class="experiment"><div class="tag">04 &nbsp;/&nbsp; Fixed total energy and momentum</div>
+<h2>Why the third particle matters</h2>
+<p>Two particles of equal mass have a fixed relative speed once total energy and momentum are given. Three can share the same totals in different ways. Recombine the two possibilities and the hidden phase can appear.</p>
+<div class="collision"><div>
+<label class="row" for="gap">First triple’s rapidity gap x <output id="gt" for="gap"></output></label>
+<input id="gap" type="range" min=".01" max="1.5" step=".01" value=".15">
+<label class="row" for="scale">Alternative interaction A <output id="at" for="scale"></output></label>
+<input id="scale" type="range" min=".1" max="10" step=".1" value="1">
+<p id="motion" class="detail"></p></div>
+<div aria-live="polite"><div class="tag">Best chance of identifying the law</div>
+<div class="nums"><span>Two particles at fixed totals</span><strong>50.000%</strong></div><div class="bar"></div>
+<div class="nums"><span>These two triples</span><strong id="three"></strong></div><div class="bar"><i id="threebar"></i></div>
+<p class="detail">Bars start at guessing. One choice of the gap can miss a signal that appears at another gap.</p></div></div>
+<p class="note">Each branch contains three particles. The second uses a limiting pair of nearly coincident velocities. No separate reference particle is needed. Coherent comparison within a fixed total is assumed. <a href="Triples.md">Read the proof and its exceptions</a></p></section>
+<footer><span>Daniel John Murray · Ongoing research · R206</span><div class="links"><a href="README.md">Study guide</a><a href="Pairs.md">One species</a><a href="Checks.md">Reproduce</a></div></footer>
+</main>
+<script>
+"use strict";
+const el=id=>document.getElementById(id), val=id=>Number(el(id).value);
+const {sqrt,sin,cos,tan,PI,atan,sinh,asinh,tanh,min,max}=Math;
+const score=(id,x)=>{el(id).textContent=(x<1 && x>.99995?" >99.995":(100*x).toFixed(3))+"%";el(id).dataset.p=x};
+function parallel(x){
+ if(x<=0)return 0;
+ if(x>=sqrt(PI/8))return 1;
+ let lo=max(4*x*x,1.39324907532),hi=PI/2;
+ for(let i=0;i<46;i++){
+  let s=(lo+hi)/2,q=x/sqrt(s);
+  if(4*s/tan(s)>(1-2*q)/(1-q))lo=s;else hi=s;
+ }
+ let s=(lo+hi)/2,q=x/sqrt(s);
+ return 2*sqrt(q*(1-q))*sin(s);
+}
+const K=2*sin(1.1655611852072113)/sqrt(1.1655611852072113);
+const curves=[x=>sqrt(1-max(0,1-K*x)**2),parallel,x=>sin(min(x*x,PI/2))];
+const sx=x=>48+352*x/1.35,sy=y=>195-164*y,colors=["#88e2d4","#ffe5b0","#ffab9d"];
+let chart='<g fill="#dae6ec" font-family="Segoe UI, Arial" font-size="14">';
+for(let y of [0,.5,1]){
+ chart+='<path stroke="#566d81" d="M48 '+sy(y)+'h352"/><text x="41" text-anchor="end" y="'+(sy(y)+5)+'">'+(50+50*y)+'%</text>';
+}
+for(let x of [0,.3,.6,.9,1.2]){
+ chart+='<text x="'+sx(x)+'" text-anchor="middle" y="216">'+x.toFixed(1)+'</text>';
+}
+chart+='<text x="224" y="238" text-anchor="middle">Energy in units of m√A</text></g>';
+for(let i of [2,1,0]){
+ let d="";
+ for(let k=0;k<=480;k++){let x=1.35*(k/480)**2;d+=(k?"L":"M")+sx(x)+","+sy(curves[i](x));}
+ chart+='<path d="'+d+'" stroke="'+colors[i]+'" stroke-width="2.9" fill="none" stroke-dasharray="'+["none","8 5","3 4"][i]+'"/>';
+}
+el("chart").innerHTML=chart+'<path id="cursor" stroke="#fff" opacity=".7"/>'+colors.map((c,i)=>'<circle id="dot'+i+'" r="4.8" fill="'+c+'" stroke="#142b44" stroke-width="1.6"/>').join("");
+function energy(){
+ let x=val("budget");el("bt").textContent=x.toFixed(3);
+ el("cursor").setAttribute("d","M"+sx(x)+" 15V195");
+ curves.forEach((fn,i)=>{
+  const y=fn(x),dot=el("dot"+i);
+  dot.setAttribute("cx",sx(x));dot.setAttribute("cy",sy(y));
+  score(["reuse","parallel","hard"][i],(1+y)/2);
+  el(["ad","pm","ch"][i]).style.width=100*y+"%";
+ });
+ let t=x===0?0:x<1/K?1:x<sqrt(PI/8)?2:x<sqrt(PI/2)?3:4;
+ el("status").textContent=["No information","All three have a limit","Memory makes the difference","A hard cap still matters","All three reach certainty"][t];
+ el("why").textContent=["Only vacuum is available. The two interactions agree on it.","A small chance of a costly collision can help. Coherent memory lets each new experiment build on the last one.","In this narrow range only the strategy that reuses memory can make the error arbitrarily small.","Both mean budgets allow vanishing error. The hard cap excludes every sufficiently energetic branch.","All three strategies can approach a perfectly reliable answer in this model."][t];
+}
+function records(){
+ let a=val("a"),b=val("b"),r=val("R"),k=val("k");
+ for(let [i,v] of Object.entries({av:a,bv:b,rv:r,kv:k}))el(i).textContent=v.toFixed(i==="kv"?0:2);
+ const threshold=asinh(a*tan(PI/(4*k))),angle=-4*atan(b);
+ score("copy",(1+sin(min(PI/2,2*k*atan(sinh(r)/a))))/2);
+ el("limit").textContent="The threshold is R = "+threshold.toFixed(4)+", or "+(100*tanh(threshold)).toFixed(2)+"% of light speed in relative motion. "+(r>=threshold?"All readers can approach certainty.":"Each reader faces a positive error floor.");
+ const x=66+52*cos(angle),y=66-52*sin(angle);
+ el("ray").setAttribute("d","M66 66L"+x+" "+y);
+ el("bead").setAttribute("cx",x);el("bead").setAttribute("cy",y);
+ score("interfere",(1+cos(angle))/2);
+}
+el("budget").oninput=energy;
+for(let id of ["a","b","k","R"])el(id).oninput=records;
+for(let btn of document.querySelectorAll("button"))btn.onclick=()=>{el("budget").value=btn.dataset.val;energy()};
+function reserve(){
+ const n=val("passes");
+ el("nt").textContent=n;
+ el("stored").textContent=sqrt(PI/(2*n)).toFixed(5);
+ el("storebar").style.width=(100/sqrt(n))+"%";
+ el("share").textContent=(100/sqrt(n)).toFixed(2)+"% of the peak energy needed for one pass.";
+}
+el("passes").oninput=reserve;
+function triple(){
+ const x=val("gap"),A=val("scale"),c=Math.cosh(x);
+ const z=Math.acosh(c+sinh(x)**2),f=r=>4*atan(sinh(r)/A);
+ const D=Math.abs(sin((2*f(x)+f(2*x)-2*f(z))/2));
+ el("gt").textContent=x.toFixed(2);el("at").textContent=A.toFixed(1);
+ el("motion").textContent="The gaps are ("+x.toFixed(3)+", "+x.toFixed(3)+") and (0, "+z.toFixed(3)+"). Both triples have zero total momentum and energy "+(1+2*c).toFixed(4)+" m.";
+ score("three",(1+D)/2);
+ el("threebar").style.width=(100*D)+"%";
+}
+el("gap").oninput=triple;el("scale").oninput=triple;
+energy();records();reserve();triple();
+</script></body></html>

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What a particle count can miss · The Bounded Observer R205</title>
+<style>
+*{box-sizing:border-box} :root{--ink:#142b44;--muted:#445a6c;--red:#ac401d;--sea:#006960;--line:#c8d2d5;--paper:#f8f7f2;--panel:#fffefa}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}main{max-width:1110px;margin:auto;padding:0 4% 30px}header,footer,.row,.links,nav,.meters,.key,.outcomes{display:flex;align-items:center;justify-content:space-between;gap:14px}header{border-bottom:1px solid var(--ink);padding:21px 0 15px}a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}a:hover{color:var(--red)}.tag,.brand,.label{font:600 12px/1.4 Consolas,monospace;letter-spacing:.09em;text-transform:uppercase}.tag{color:var(--sea)}.brand{display:flex;align-items:center;gap:10px;font-size:13px}.brand svg{width:33px}.intro{margin:30px 0 22px}h1,h2,h3{margin:0;font:normal 52px/1.08 Georgia,serif;letter-spacing:-.035em}h1{font-size:clamp(38px,5.2vw,60px);margin:8px 0 13px}h2{font-size:32px;margin:8px 0 10px}h3{font-size:24px}p{margin:7px 0}.intro p{font-size:18px;max-width:880px;color:var(--muted)}.detail,.note,footer{color:var(--muted);font-size:14px}nav{justify-content:flex-start;gap:0;border-bottom:1px solid var(--ink);padding-left:1px}button{cursor:pointer;border:0;font:600 15px/1.3 "Segoe UI",sans-serif;background:transparent;color:var(--muted);padding:13px 20px}button:hover{background:#e2e7e8}button[aria-pressed=true]{color:white;background:var(--ink)}.lab{display:grid;grid-template-columns:1.08fr 1fr;background:var(--panel);border:1px solid var(--line);border-top:0}.left,.right{padding:25px}.left{border-right:1px solid var(--line);background:#eef0ed}.plot{background:var(--ink);color:white;padding:16px 17px 13px;margin:15px 0}.plot svg{display:block;width:100%;max-height:194px;overflow:visible}.key{font-size:13px;justify-content:flex-start;flex-wrap:wrap;gap:4px 18px;color:#dce5e9}.key span:before{content:"";display:inline-block;width:14px;margin-right:6px;border-bottom:3px solid #88e2d4;vertical-align:middle}.key span+span:before{border-color:#ffe5b0;border-bottom-style:dashed}label.row{font-size:15px;margin:10px 0 4px}output{font:600 16px Consolas,monospace;color:var(--sea)}input{accent-color:var(--sea);width:100%;margin:4px 0 6px;cursor:pointer}label:has(+input:disabled){color:#657785}input:disabled{cursor:default}.matrix{display:grid;grid-template-columns:1fr 1fr;gap:4px;font:600 16px/1.2 Consolas,monospace;margin-top:6px}.matrix span{padding:11px 2px;text-align:center;background:#edf0f0;color:#526470}.matrix span.on{background:#c4e5df;color:#004b47}.matrix span.soft{background:#fff0d4;color:#883413}.meters{align-items:flex-start;gap:22px;margin:17px 0 20px}.meters>div{flex:1;font-size:14px}.meters>div>strong{font-size:15px}.label{display:block;font-size:11px}.result{border-top:1px solid var(--line);margin-top:16px;padding-top:17px;min-height:154px}.result h3{font-size:30px;color:var(--sea);margin:5px 0 8px}.result .detail{margin-top:6px}strong{font-weight:600}.note{margin:14px 0 32px}.experiment{padding-top:24px;border-top:1px solid var(--ink)}.experiment>p{max-width:900px}.collision{display:grid;grid-template-columns:1fr 1.2fr;gap:24px;padding:21px 24px;background:#fffefa;border:1px solid var(--line);margin:16px 0}.dial{display:flex;align-items:center;gap:13px}.dial svg{flex-shrink:0;width:135px}.dial b{display:block;font:600 14px Consolas,monospace;margin:4px 0}.readout{padding:8px 0}.outcomes{align-items:flex-start;gap:10px;margin:12px 0}.outcomes>div{flex:1;text-align:center;font:14px Consolas,monospace}.track{height:112px;background:#e9eeee;position:relative;margin:6px auto;max-width:78px}.track span{display:block;position:absolute;background:var(--sea);bottom:0;width:100%}.track:after{content:"";position:absolute;left:-3px;right:-3px;border-top:2px dashed var(--red);bottom:var(--base)}footer{margin-top:20px;padding-top:15px;border-top:1px solid var(--line);flex-wrap:wrap}.links{flex-wrap:wrap}a:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid #df7037;outline-offset:3px}
+@media(max-width:820px){.left,.right{padding:18px}.lab{grid-template-columns:1fr 1fr}.collision{grid-template-columns:1fr 1fr}.dial{flex-wrap:wrap}.meters{gap:12px}button{padding:11px 15px}.meters>div>strong{font-size:14px}}
+@media(max-width:695px){.lab,.collision{grid-template-columns:100%}.left{border-right:0;border-bottom:1px solid var(--line)}.collision{gap:8px}.result{min-height:0}.brand{font-size:11px;gap:5px;letter-spacing:.05em}.brand svg{width:25px}header{font-size:13px}main{padding:0 4% 22px}.intro{margin:22px 0 15px}.intro p{font-size:16px}nav{align-items:stretch}button{padding:10px 7px;font-size:13px;flex:1}.plot{padding:12px}.tag,.label{letter-spacing:.055em;font-size:11px}.left,.right,.collision{padding:15px}.matrix{font-size:14px}.meters{margin-bottom:14px}.result h3{font-size:27px}.dial{gap:7px}.dial svg{width:114px}.key{font-size:12px}.outcomes>div{font-size:13px}.dial b{font-size:13px}}
+</style></head><body><main>
+<header><div class="brand"><svg viewBox="0 0 42 31" aria-hidden="true"><g fill="none" stroke="#006e63" stroke-width="1.8"><ellipse cx="16" cy="15" rx="14" ry="14"/><ellipse cx="26" cy="15" rx="14" ry="14"/></g><circle cx="21" cy="15" r="4" fill="#ae4318"/></svg>Bounded Observer · R205</div><a href="README.md">Study guide ↗</a></header>
+<section class="intro"><div class="tag">01 &nbsp;/&nbsp; Particle content &nbsp;·&nbsp; Synthetic example</div>
+<h1>What a particle count can miss</h1>
+<p>Two probes both give a signal. Did they see two independent fields, or two ways the same field can move? Choose a world, then match the motion in both readings and compare what remains.</p></section>
+<nav aria-label="Choose a model"><button data-id="0">One field</button><button data-id="1" aria-pressed="true">Two equal masses</button><button data-id="2">Two close masses</button></nav>
+<div class="lab"><div class="left">
+<div class="label">The model · Spin zero</div>
+<p id="story"></p>
+<div class="plot">
+<svg viewBox="0 0 400 162" role="img" aria-label="Two schematic mass responses with instrumental broadening">
+<g fill="none" stroke="#638198" stroke-width=".8"><path d="M10 130 H390 M105 12 V130 M200 12 V130 M295 12 V130"/></g>
+<path id="first" fill="none" stroke="#88e2d4" stroke-width="3.5"/>
+<path id="second" fill="none" stroke="#ffe5b0" stroke-width="3.5" stroke-dasharray="8 6"/>
+<g fill="#e9f0f1" font-family="Consolas,monospace" font-size="13" text-anchor="middle"><text x="10" y="150" text-anchor="start">0.8</text><text x="105" y="150">0.9</text><text x="200" y="150">1.0</text><text x="295" y="150">1.1</text><text x="390" y="150" text-anchor="end">1.2</text></g></svg>
+<div class="key"><span>Probe A</span><span>Probe B</span>Relative mass</div></div>
+<label class="row" for="gap">Mass difference <output id="gapt"></output></label><input type="range" min="1" max="14" value="6" id="gap">
+<label class="row" for="couple">Second probe overlap <output id="couplet"></output></label><input type="range" min="0" max="10" value="9" id="couple">
+<label class="row" for="error">Error per table entry <output id="errort"></output></label><input type="range" min="0" max="24" value="2" id="error">
+</div><div class="right">
+<div class="tag">What the records establish</div><div class="meters">
+<div><strong>Before matching</strong><div class="matrix"><span class="on">0.2500</span><span>0</span><span>0</span><span class="on">0.2500</span></div></div>
+<div><strong>Same wave packet</strong><div class="matrix"><span class="on">0.2500</span><span>0</span><span>0</span><span id="signal"></span></div></div></div>
+<p class="detail">The diagonal entries give the two signal strengths. The zeros indicate orthogonal responses. To certify both directions, each diagonal must exceed twice the error allowance.</p>
+<div class="result" aria-live="polite"><span class="label">Certified lower bound in this band</span><h3 id="count"></h3><p id="finding"></p><p class="detail" id="mass"></p></div></div></div>
+<p class="note">The curves are schematic detector profiles. The matrices are ideal example readings with adjustable uncertainty. The mass test assumes the detected directions span the selected sector. One equal mixture of masses 0.8 and 1.2 could otherwise return a compressed value of 1.0. <a href="Resolution.md">Example and assumptions</a> · <a href="Rank.md">Rank test</a></p>
+<section class="experiment"><div class="tag">02 &nbsp;/&nbsp; Collisions &nbsp;·&nbsp; One spatial dimension</div>
+<h2>An interaction that leaves momenta unchanged</h2>
+<p>The free and interacting models give the same outgoing momentum probabilities. Combine the early and late waves at four different phases. Each setting now has a different chance of a “yes” reading.</p>
+<div class="collision"><div>
+<label class="row" for="rap">Rapidity difference <output id="rapt"></output></label><input id="rap" type="range" min="40" max="80" value="60">
+<div class="dial"><svg viewBox="0 0 142 142" role="img" aria-label="Free amplitude to the right and interacting amplitude on the unit circle"><circle cx="71" cy="71" r="60" fill="#f6f7f5" stroke="#b2c4c8"/><path d="M4 71 H138 M71 4 V138" stroke="#b2c4c8"/><path d="M71 71 H131" stroke="#ac401d" stroke-width="2" stroke-dasharray="5 3"/><circle cx="131" cy="71" r="4" fill="#ac401d"/><line x1="71" y1="71" id="ray" stroke="#006960" stroke-width="2.5"/><circle id="dot" r="5" fill="#006960"/></svg>
+<div class="detail">Free amplitude<b style="color:#ac401d">1 + 0i</b>Interacting<b style="color:#006960" id="amp"></b></div></div></div>
+<div class="readout"><div class="label">Yes probability by reference phase</div>
+<div class="outcomes" id="bars"></div><div class="detail">Dashed marks give the free predictions.</div></div></div>
+<p class="note">Ideal limit for a narrow pair of wave packets at the chosen relative rapidity in the factorizing scalar model. The phase reading recovers a complex amplitude. Laboratory trials would also require finite-time corrections and coherent control. <a href="Scattering.md">Collision model</a> · <a href="Phase.md">Four readings</a></p></section>
+<footer><span>Daniel John Murray &nbsp;·&nbsp; 26 December 2026</span><div class="links"><a href="Modes.md">Particle filter</a><a href="Finite.md">Frame settings</a><a href="Checks.md">Reproduce</a></div></footer>
+</main><script>
+"use strict";
+const el=id=>document.getElementById(id), num=id=>Number(el(id).value);
+let mode=1;
+function curve(dm){
+ return Array.from({length:191},(_,i)=>{
+  const p=(i-95)/475-dm;
+  return (i?'L':'M')+(10+2*i)+' '+(130-115*Math.exp(-.5*(p/.028)**2)).toFixed(3);
+ }).join(' ');
+}
+el('first').setAttribute('d',curve(0));
+function paint(){
+ const g=mode===2?num('gap'):0,b=mode?num('couple'):0,f=num('error');
+ const gap=g/100,over=b/10,e=f/4000,s=b*b/400;
+ const two=10*b*b>2*f;
+ const split=two && g*b*b>90*f;
+ const width=two?4.5*e/s:null;
+ el('gap').disabled=mode!==2;el('couple').disabled=!mode;
+ el('gapt').textContent=gap.toFixed(2);
+ el('couplet').textContent=over.toFixed(1);
+ el('errort').textContent=e.toFixed(5);
+ el('second').setAttribute('d',curve(gap));
+ el('story').textContent=['The two probes excite different wave packets of the same field. Only the first matches the selected packet.',
+ 'Each probe excites a different field of mass 1. Their peaks overlap exactly.',
+ 'The second field is slightly heavier. Adjust the mass difference to move its peak.'][mode];
+ el('signal').textContent=s.toFixed(4);el('signal').className=two?'on':s===0?'':'soft';
+ el('count').textContent=two?'At least two modes':'At least one mode';
+ el('finding').textContent=!mode?'The second signal disappears when motion is matched. The raw table counted two wave packets.':
+ !two?'The second response is too weak for the test. The second field still exists in this model.':
+ split?'The two directions survive matching and the inferred masses have disjoint error intervals.':
+ 'Two directions survive matching. These readings do not establish a nonzero mass difference.';
+ el('mass').textContent=!two?'This result gives a lower bound. Another field could be undetected.':
+ 'With the second mass-weighted table, the two estimates are 1.00 and '+(1+gap).toFixed(2)+'. The uncertainty bound on each is ±'+(Math.ceil(width*10000)/10000).toFixed(4)+'.';
+ return [s,two,split,width];
+}
+for(const button of document.querySelectorAll('nav button')){
+ button.addEventListener('click',()=>{
+  mode=Number(button.dataset.id);
+  for(const x of document.querySelectorAll('nav button'))x.setAttribute('aria-pressed',x===button?'true':'false');
+  paint();
+ });
+}
+for(const id of ['gap','couple','error'])el(id).addEventListener('input',paint);
+function phase(){
+ const r=num('rap')/100,z=Math.sinh(r),x=(z*z-1)/(z*z+1),y=-2*z/(z*z+1);
+ el('rapt').textContent=r.toFixed(2);
+ el('amp').textContent=x.toFixed(3)+' − '+Math.abs(y).toFixed(3)+'i';
+ for(const [a,t] of [['x',71+60*x],['y',71-60*y]]){
+  el('ray').setAttribute(a+'2',t);el('dot').setAttribute('c'+a,t);
+ }
+ const prob=[x,-x,y,-y].map(v=>(1+v)/2);
+ el('bars').innerHTML=prob.map((p,i)=>'<div>'+['+1','−1','−i','+i'][i]+'<div class="track" style="--base:'+ [100,0,50,50][i]+'%"><span style="height:'+(100*p)+'%"></span></div>'+(100*p).toFixed(1)+'%</div>').join('');
+ return prob;
+}
+el('rap').addEventListener('input',phase);
+paint();phase();
+</script></body></html>

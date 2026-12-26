@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The clocks and the room · Bounded Observer R230</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f5ed;color:#162e33;font:16px/1.55 system-ui,sans-serif}main{width:min(1060px,92%);margin:auto;padding:24px 0 50px}
+header,footer,.line{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header,footer{border-block:1px solid #afc1b9;padding:10px 0}header,.key,small{font:600 12px/1.55 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.1em}
+h1,h2{font:normal clamp(36px,5.2vw,66px)/1.06 Georgia,serif;margin:32px 0 16px;letter-spacing:-.035em;text-wrap:balance}h2{font-size:clamp(29px,3.7vw,40px)}p{max-width:76ch;margin:12px 0 20px}a{color:#0c6260;text-underline-offset:.22em}
+.sheet{display:grid;grid-template-columns:1.7fr 1fr;background:white;border-radius:12px;overflow:hidden;border:1px solid #ccd3c9}section,aside{min-width:0;padding:clamp(14px,2.2vw,28px)}
+aside{background:#12373c;color:white;display:flex;flex-direction:column;justify-content:space-between}aside p{font-size:14px;color:#d2e4e1;margin:8px 0}strong{font-variant-numeric:tabular-nums}
+svg{display:block;width:100%;height:auto;overflow:visible;margin:16px auto}
+.large{font:normal clamp(26px,3.2vw,38px)/1.3 Georgia,serif;font-variant-numeric:tabular-nums;display:block;overflow-wrap:anywhere}
+.orange{color:#ffb384}.aqua{color:#82dfcd}.mute{font-size:14px;color:#50646a}.legend{font-size:13px;display:flex;flex-wrap:wrap;gap:6px 16px}.legend b:first-child{color:#ac491a}.legend b+b{color:#09675f}
+input{width:100%;margin:14px 0;accent-color:#0a6866}button{cursor:pointer;border:1px solid #77918a;padding:10px;background:#f7f5ed;border-radius:5px;font:inherit;font-size:14px;color:inherit}
+button:hover,button[aria-pressed=true]{background:#14494a;color:white}button:focus-visible,input:focus-visible{outline:3px solid #ec9040;outline-offset:3px}
+.marks{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0}.row{margin:20px 0}#detail{font-size:15px;min-height:52px}footer{font-size:14px;margin-top:24px}.tip{border-left:3px solid #b95120;padding:4px 14px;margin:18px 0}
+@media(max-width:780px){.sheet{grid-template-columns:1fr}header{font-size:10px}.large{font-size:29px}}@media(max-width:480px){body{font-size:15px}svg{margin:10px 0 12px}.legend{font-size:12px}}
+</style></head><body><main>
+<header><span>Bounded Observer / R230</span><span>Gravity · Numerical experiment</span></header>
+<h1>Same launch. Different averages.</h1>
+<p>Release a cloud of clocks at rest. A weak disturbance nudges them. A later disturbance makes the energy required by an <i>R</i>² gravity law alternate rapidly across space. Does each clock get one vote, or does each unit of volume?</p>
+<div class="sheet"><section>
+<div class="line"><span class="key">Absolute response · log scale</span><span class="mute">7 calculated settings</span></div>
+<svg id="chart" viewBox="0 0 540 292" role="img" aria-label="As frequency increases, the absolute clock average rises from about eight to 512. The volume average falls towards zero."></svg>
+<div class="legend"><b>● Per initial clock</b><b>◆ Per spacetime volume</b></div>
+<div class="row"><div class="line"><label for="s">Spatial frequency <i>n</i></label><strong id="freq"></strong></div>
+<input type="range" min="0" max="6" id="s" value="2" step="1">
+<div class="line mute"><span>256</span><span>4,294,967,296</span></div></div>
+<p class="mute">Move the slider through simulated runs. Each step makes the pattern 16 times finer. Both readings are negative here. The chart shows magnitudes in fixed model units.</p>
+</section><aside aria-live="polite">
+<div><small>Mean per clock</small><strong id="clock" class="large orange"></strong><p>The first disturbance shifts the clocks towards one sign of the later response.</p></div>
+<div><small>Mean per volume</small><strong id="space" class="large aqua"></strong><p>In the static frame, opposite signs almost cancel when averaged over spacetime volume.</p></div>
+<div><small>Clock mean ÷ n<sup>¼</sup></small><strong class="large" id="ratio"></strong><p>The predicted limit is −2. Weighting by volume still gives a vanishing limit if the same falling velocities are used.</p></div>
+</aside></div>
+<p class="tip"><b>Control at n = 65,536.</b> With the earlier pulse removed, the scaled clock mean is about 0.000000393. Reversing the later pulse with the earlier one present gives +1.9961.</p>
+<h2>Can four clocks stand in for the cloud?</h2>
+<p>Place four point markers a quarter turn apart on the original circle. Which parts of the fine pattern they sample depends on the frequency. Choose a setting to see why.</p>
+<div class="sheet"><section>
+<div class="marks" id="modes"></div>
+<svg id="markers" viewBox="0 0 540 206" role="img" aria-label="Four phase samples on a cosine wave"></svg>
+<p class="mute">One spatial cycle at launch. The dots show phases before the clocks move. Vertical position encodes cosine. A ring around a dot indicates coincident samples.</p>
+</section><aside><div><small id="setting"></small><div class="large orange" id="sample"></div></div><p id="detail"></p><p>These are ideal points. A detector with finite width or uncertain relative placement can give a different answer.</p></aside></div>
+<h2>What this tests</h2>
+<p>This calculation compares how an equation weights a prescribed geometry. It has no measured energy data. A separate inverse experiment shows what four neighbourhoods of gravitating recorders can distinguish. Its marks serve a different purpose from the four point markers above.</p>
+<footer><a href="Example.md">Geodesic calculation</a><a href="Motion.md">Conditional theorem</a><a href="Experiment.md">Four-region inverse</a><a href="README.md">All results</a></footer>
+</main>
+<script type="application/json" id="data">{"main":[[256.0,-7.75148,-1.93787,0.25,-0.25],[4096.0,-15.8752984,-1.9844123,0.25,-0.25],[65536.0,-31.9375571,-1.9960973,0.25,-0.25],[1048576.0,-63.9687644,-1.9990239,0.25,-0.25],[16777216.0,-127.9843802,-1.9997559,0.25,-0.25],[268435456.0,-255.9921899,-1.999939,0.25,-0.25],[4294967296.0,-511.9960949,-1.9999847,0.25,-0.25]],"odd":[[625.0,-1.9460775,-1.9621409],[83521.0,-1.9953079,-1.9967152],[17850625.0,-1.9996788,-1.9997752],[4362470401.0,-1.9999795,-1.9999856]]}</script>
+<script>
+const $=s=>document.getElementById(s),data=JSON.parse($('data').textContent);
+const text=(x,y,value,size=15,anchor="middle")=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" fill="#435960" text-anchor="'+anchor+'">'+value+'</text>';
+const line=(x,y,u,v,color='#ced9d4')=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+color+'"/>';
+const dot=(x,y,color,r=5)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+color+'"/>';
+const pos=i=>66+74*i, py=x=>18+(4-Math.log10(Math.abs(x)))*6.8;
+const vol=r=>r[4]/r[0]**3;
+function refresh(){
+ let i=+$('s').value,r=data.main[i],g='';
+ for(let k=0;k>=-30;k-=5){let y=py(10**k);g+=line(62,y,520,y)+text(53,y+5,'10^'+k,15,'end')}
+ g+=line(pos(i),14,pos(i),258,'#667b78');
+ for(const [f,col,circle] of [[r=>r[1],'#b54c18',true],[vol,'#0d7367',false]]){
+  g+='<polyline stroke="'+col+'" fill="none" stroke-width="3" points="'+data.main.map((r,j)=>pos(j)+','+py(f(r))).join(' ')+'"/>';
+  data.main.forEach((r,j)=>{let x=pos(j),y=py(f(r));if(j===i)g+=dot(x,y,col+'33',13);g+=circle?dot(x,y,col):'<path d="M'+x+' '+(y-6)+'l6 6 -6 6 -6 -6Z" fill="'+col+'"/>'});
+ }
+ data.main.forEach((r,j)=>g+=text(pos(j),280,'2^'+(8+4*j),15));
+ $('chart').innerHTML=g;$('freq').textContent=r[0].toLocaleString('en-US');$('s').setAttribute('aria-valuetext',$('freq').textContent);
+ $('clock').textContent=r[1].toFixed(5);$('ratio').textContent=r[2].toFixed(7);$('space').textContent=vol(r).toExponential(3);
+}
+$('s').oninput=refresh;refresh();
+function phase(n){
+ const odd=n%2===1;
+ const h=(x)=>97-62*Math.cos(2*Math.PI*x/432);
+ let g=line(54,97,486,97)+'<polyline stroke="#0b756a" stroke-width="3" fill="none" points="'+Array.from({length:217},(_,j)=>(54+2*j)+','+h(2*j)).join(' ')+'"/>';
+ for(let j=0;j<=4;j++)g+=text(54+108*j,196,['0','π/2','π','3π/2','2π'][j],17);
+ for(let j=0;j<4;j++){let x=108*((n*j)%4);g+=dot(54+x,h(x),'#b54c18',8)}
+ if(!odd)g+='<circle cx="54" cy="35" r="15" fill="none" stroke="#b54c18" stroke-width="2"/>'+text(88,23,'×4',18);
+ $('markers').innerHTML=g;
+ $('setting').textContent='n = '+n.toLocaleString('en-US')+(odd?' · Smooth gate':' · Exact phase alignment');
+ $('sample').textContent=odd?data.odd.find(r=>r[0]===n)[1].toFixed(6):'Sign reversal';
+ $('detail').textContent=odd?'Four-marker mean divided by the fourth root of n. The corresponding 48-phase calculation gives '+data.odd.find(r=>r[0]===n)[2].toFixed(6)+'.':'All four see the same crest. Their mean is positive to leading order, about +2√n, while the cloud mean is negative.';
+ for (const b of $('modes').children)b.setAttribute('aria-pressed',String(+b.value===n))
+}
+for(let n of [625,83521,17850625,4362470401,65536]){
+ let b=document.createElement('button');b.value=n;b.textContent=n.toLocaleString('en-US');b.onclick=()=>phase(n);$('modes').append(b)
+}
+phase(625);
+</script></body></html>

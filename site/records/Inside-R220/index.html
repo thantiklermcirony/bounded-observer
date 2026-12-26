@@ -1,0 +1,181 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>How much gets back? · R220</title><style>
+:root{--ink:#102c37;--green:#007267;--rust:#aa411c;--paper:#f8f7f1;--soft:#e5ece8;--rule:#b5c9c6;--grey:#48646b}*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1110px;margin:auto;padding:0 4% 32px}header,footer,.spread{display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center;gap:10px}header,footer{padding:20px 0;border-bottom:1px solid}footer{border-bottom:none;border-top:1px solid;margin-top:30px}
+.tag,.label,dt{font:600 12px/1.5 Consolas,monospace;letter-spacing:.1em;text-transform:uppercase}.brand{display:flex;align-items:center;gap:11px}h1,h2,.big{margin:8px 0;font:normal clamp(36px,5.5vw,62px)/1.05 Georgia,serif;letter-spacing:-.035em}h2{font-size:clamp(27px,3.5vw,37px)}
+h1{margin-top:27px}a{color:inherit;text-underline-offset:4px}a:hover{color:var(--rust)}p{margin:7px 0 13px}.lead{max-width:810px;font-size:18px;color:var(--grey);margin-bottom:24px}
+.demo{display:grid;grid-template-columns:1.25fr 1fr;border:1px solid var(--rule);border-top:2px solid var(--ink);background:#fffefa}
+.scene{background:#102e39;color:#fff;display:flex;flex-direction:column;justify-content:space-between;min-width:0}.scene svg{width:100%;max-height:354px;display:block}.scene,.controls,article{padding:clamp(15px,2.5vw,27px)}.scene .label{color:#9be2cf}.scene p{color:#dce8eb;font-size:14px;margin:0}.controls{min-width:0}
+label{font-weight:600}input{display:block;accent-color:var(--green);width:100%;margin:9px 0 15px;min-height:23px;cursor:pointer}button{background:none;border:1px solid var(--rule);color:inherit;font:600 14px "Segoe UI",Arial,sans-serif;padding:8px 13px;cursor:pointer}button:hover{background:var(--soft)}:focus-visible{outline:3px solid #d47842;outline-offset:3px}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:14px;border-block:1px solid var(--rule);margin:20px 0 10px;padding:13px 0}dt{font-size:11px;letter-spacing:.04em}.big{display:block;font-size:clamp(26px,3.8vw,42px);margin:3px 0 0;color:var(--green)}.rust{color:var(--rust)}.note{font-size:14px;color:var(--grey)}#band{margin:0}.bar{height:8px;background:var(--soft);margin:5px 0 15px}.bar i{display:block;height:100%;background:var(--green)}.bar i.copper{background:var(--rust)}
+section+section{margin-top:33px}.half{display:grid;grid-template-columns:1fr 1fr;border-block:1px solid var(--rule)}.half article:first-child{padding-left:0;border-right:1px solid var(--rule)}.half article:last-child{padding-right:0}strong{font-weight:650}output{color:var(--green);font-weight:600}
+@media(max-width:730px){.demo,.half{grid-template-columns:1fr}.half article:first-child{border-bottom:1px solid var(--rule);border-right:none;padding-right:0}.half article:last-child{padding-left:0}.scene svg{max-height:290px}.lead{font-size:16px}}
+
+.metrics .label{font-size:12px}.big{font-size:clamp(26px,3.5vw,39px)}.scene svg{max-height:385px}button[aria-pressed=true]{color:white;background:var(--green)}.read{font-size:17px;padding:11px 0;border-block:1px solid var(--rule)}#force{color:var(--rust)}#position{font:14px Consolas,monospace}#plot{background:#102e39} .controls{align-self:center}
+
+.choices{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 18px}.scene{gap:12px}.scene canvas{width:100%;display:block}.scene #bars{max-height:330px}
+.big{font-size:clamp(24px,3vw,34px)}.controls{padding:20px}.controls p:last-child{margin-bottom:0}.legend{font:14px/1.4 "Segoe UI",Arial,sans-serif;color:#ceeee7}.legend b{color:#ffb283}button{border-radius:4px}button[aria-pressed=true]{background:#146958}.small{font-size:14px;color:var(--grey)}h2{margin:10px 0}.stripe{height:7px;background:linear-gradient(to right,#0d2538,#076a78,#73c8bb,#ffe888,#e17546);margin:7px 0}.scene .tag{color:#a4ded2}.panel{margin-top:32px}#status{color:#ffd6b1}#sky{cursor:crosshair;touch-action:manipulation}#tighter,#peak{color:#a43c1a}#skyRead{min-height:45px}.stamp{border:1px solid var(--rule);padding:9px;background:var(--soft);font-size:14px}
+
+
+.scene svg{max-height:none}.hint{font:13px/1.4 Consolas,monospace;color:var(--grey)}.selector{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.controls .big{font-size:clamp(29px,3.5vw,43px)}.demo{grid-template-columns:1.34fr 1fr}.kicker{color:var(--green)}.figure{margin-top:31px;border-top:1px solid var(--rule);padding-top:22px}.table{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin:14px 0}.mini{display:flex;justify-content:space-between;align-items:baseline;gap:15px;font-size:15px}.mini strong{font:25px Georgia,serif;color:var(--green)}.mini span{max-width:70%}.line{border-bottom:1px solid var(--rule);padding:10px 0}.shape{width:100%;display:block}.frame{margin:12px 0 0;background:#edf0e9;padding:14px;border-left:3px solid var(--green)}a{font-weight:600}.tag{letter-spacing:.07em}.scene p{max-width:48ch}
+@media(max-width:760px){.demo,.table{grid-template-columns:1fr}.table{gap:7px}.scene svg{max-height:290px}}@media(max-width:440px){.scene{padding:14px}.controls{padding:16px}.brand{font-size:11px}h1{font-size:38px}}
+</style><meta name="description" content="In the short-time limit of a three-link model, retaining the arriving wave shape raises decision accuracy from 69.68% to 89.34%.">
+<!-- discovery:start -->
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R220/">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R220/">
+<meta property="og:title" content="How much gets back? · R220">
+<meta property="og:description" content="In the short-time limit of a three-link model, retaining the arriving wave shape raises decision accuracy from 69.68% to 89.34%.">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How much gets back? · R220">
+<meta name="twitter:description" content="In the short-time limit of a three-link model, retaining the arriving wave shape raises decision accuracy from 69.68% to 89.34%.">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta name="twitter:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R220/",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R220/",
+ "name": "How much gets back? · R220",
+ "description": "In the short-time limit of a three-link model, retaining the arriving wave shape raises decision accuracy from 69.68% to 89.34%.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ },
+ "dateModified": "2026-12-26"
+}
+</script>
+<!-- discovery:end -->
+</head><body><div style="font:500 14px/1.5 system-ui;padding:9px 4%;background:#123f38;color:white"><a style="color:white;text-decoration:underline" href="../../records.html#R220">← R220 · All studies</a> &nbsp; / &nbsp; <a style="color:white;text-decoration:underline" href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-26/Inside-R220/index.html">Source</a></div><main>
+<header><div class="tag brand"><svg viewBox="0 0 40 30" width="38" aria-hidden="true"><path fill="none" stroke="#007267" stroke-width="2" d="M1 15 Q20 -12 39 15 Q20 42 1 15Z"/><circle cx="20" cy="15" r="7" fill="#007267"/><circle cx="22" cy="13" r="2.5" fill="white"/></svg>Bounded Observer &nbsp; / &nbsp; R220</div><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-26/Inside-R220/README.md">Research guide ↗</a></header>
+<h1>How much gets back?</h1>
+<p class="lead">One link at the far end of a quantum chain may be missing. A recorder at the near end has a single chance to find out. How much more must it spend to decide in half the time?</p>
+<section class="demo">
+<div class="scene">
+<div class="spread"><span class="label">01 &nbsp; / &nbsp; The returning signal</span><span id="hop" class="legend"></span></div>
+<svg id="path" role="img" aria-label="Hidden chain with a broken final link and normalized return difference by elapsed time" viewBox="0 0 500 328"></svg>
+<p id="graphText"></p>
+</div>
+<div class="controls">
+<div class="spread"><label for="links">Hidden links</label><output id="nval" for="links"></output></div>
+<input type="range" id="links" min="1" max="4" step="1" value="3">
+<div class="label">What survives at the deadline?</div>
+<div class="selector" id="pick"><button data-k="0" aria-pressed="true">Direct emission</button><button data-k="1" aria-pressed="false">Stored mode</button><button data-k="2" aria-pressed="false">Filtered emission</button></div>
+<div aria-live="polite"><div class="metrics"><div><span class="label">Half-time cost</span><span id="cost" class="big"></span></div><div><span class="label">Deadline law</span><span id="law" class="big rust"></span></div></div>
+<p id="detail"></p></div>
+<p class="note">Short-time limit at fixed decision accuracy. This counts prepared quanta, including a reference. Construction and readout costs are separate.</p>
+<a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-26/Inside-R220/Bandwidth.md">Detector equations ↗</a>
+</div></section>
+<section class="figure"><div class="label kicker">02 &nbsp; / &nbsp; Direct emission only</div>
+<h2>Counting or comparing?</h2>
+<div class="table"><div>
+<p>Two signals can have nearly the same total count and different shapes. Give each reader the same scaled signal strength and compare its chance of choosing the right chain.</p>
+<div class="spread"><label for="signal">Scaled evidence &nbsp; λ = N d²</label><output id="lval" for="signal"></output></div>
+<input id="signal" type="range" min=".1" max="3" step=".1" value="1">
+<p class="note" id="model"></p>
+<p><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-26/Inside-R220/Curve.md">Read the limiting calculation ↗</a></p></div>
+<div id="meters" aria-live="polite"></div></div></section>
+<section class="figure"><div class="label kicker">03 &nbsp; / &nbsp; Large reference limit</div>
+<h2>A common shape for a local reference</h2>
+<div class="table"><div><svg id="density" class="shape" viewBox="0 0 470 235" role="img" aria-label="Normalized density of a certified near-optimal trial as a function of reference number divided by its mean"></svg>
+<p class="note">A trial distribution from the upper certificate, rescaled to mean one. Its information cost is within 0.003% of the minimum. The exact density has an infinite tail.</p></div>
+<div><p>As the available supply grows, the best reference has a predictable scale. Once expressed relative to its mean, the target shape is the same across these direct-emission chains.</p>
+<div class="line mini"><span>Target mean ÷ (N σ⁴)¹⁄⁵</span><strong id="ratio"></strong></div>
+<p class="note">σ = √(Np), the short-time count fluctuation scale. The displayed estimate uses J = 477.90 inside the certified interval and varies with the controls above.</p>
+<p><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-26/Inside-R220/Sharp.md">Reference design</a> &nbsp; · &nbsp; <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-26/Inside-R220/Certificate.md">Exact bounds</a></p></div></div>
+<div class="frame"><strong>Where the shape leads.</strong> The draft connects this optimization to the longest interval on which a real solution of Painlevé I can remain regular starting from the far left. The endpoint falls between 3.00016645 and 3.00018141. <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-26/Inside-R220/Endpoint.md">Follow both directions of the proof ↗</a></div></section>
+<footer><div class="note">Model predictions · Analytical research draft · No experimental data</div><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-26/Inside-R220/Checks.md">Reproduce the checks ↗</a><button id="reset">Reset</button></footer>
+</main><script>
+"use strict";
+const $=id=>document.getElementById(id);
+const range=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join("");
+let mode=0;
+const line=(x,y,X,Y,c,more='')=>'<path stroke="'+c+'" stroke-width="2" d="M'+x+' '+y+'L'+X+' '+Y+'" '+more+'/>';
+const label=(x,y,s,c,anchor='start',size=16)=>'<text x="'+x+'" y="'+y+'" font-family="Segoe UI, sans-serif" font-size="'+size+'" fill="'+c+'" text-anchor="'+anchor+'">'+s+'</text>';
+function draw(n,k) {
+const cream="#edf8f6",mint="#78e5cb",amber="#ffb37b",gray="#abc8cc",x=i=>50+393*i/n;
+let d=label(25,25,"Recorder",mint)+label(476,25,"Last link?",amber,"end");
+d+=range(n,i=>line(x(i),64,x(i+1),64,i==n-1?amber:gray,i==n-1?'stroke-dasharray="7 7"':''));
+d+=range(n+1,i=>'<circle cx="'+x(i)+'" cy="64" r="16" fill="'+(!i?mint:i==n?'#64351f':'#294d55')+'" stroke="'+(i==n?amber:cream)+'" stroke-width="2"/>'+label(x(i),70,i,!i?'#0d3031':cream,'middle',17));
+d+=label(25,127,"Relative change in amplitude",cream)+label(471,127,"100%",mint,"end");
+for(let i=0;i<=4;i++)d+=line(26,279-i*34,473,279-i*34,"#31515a");
+let path="M26 279";for(let i=1;i<=200;i++)path+=" L"+(26+447*i/200)+" "+(279-136*(i/200)**k);
+d+='<path fill="#1f655f" d="'+path+' L473 279 Z"/><path fill="none" d="'+path+'" stroke="'+mint+'" stroke-width="3.5"/>';
+d+=line(249.5,143,249.5,279,amber,'stroke-dasharray="4 6"')+'<circle cx="249.5" cy="'+(279-136*2**-k)+'" r="5" fill="'+amber+'"/>';
+d+=label(26,307,"Start",gray)+label(249.5,307,"Halfway",amber,"middle")+label(473,307,"Deadline",gray,"end");
+$("path").innerHTML=d;
+}
+const normal=x=>.3989422804014327*Math.exp(-x*x/2);
+function stats(n,L){
+const eta=(4*n+1)/(2*n+1)**2,a=Math.sqrt(L*eta),v2=Math.exp(-L);
+let count=0,fock=0,pair=0;
+for(let j=0;j<4800;j++){
+ const x=-11+(j+.5)*.005,h=(normal(x-a)+normal(x+a))/2,f=normal(x);
+ const h2=h/2+(normal(x-2-a)+normal(x-2+a))/4, f2=(f+normal(x-2))/2;
+ count+=.005*Math.abs(normal(x-a)-normal(x+a))/2;
+ fock+=.005*Math.sqrt(Math.max(0,h*h-v2*f*f));
+ pair+=.005*Math.sqrt(Math.max(0,h2*h2-v2*f2*f2));
+}
+return [count,fock,pair,Math.sqrt(1-v2)].map(z=>(1+z)/2);
+}
+const weights=[195610177945,990168432335,2762083693950,8317547301091,6593792535622,44677185550852,11838465971801,52008398689299,187882866518180,100,52353072560276,470522143132223,100,102,109,113643652182421,25408741041312,105,101,103,20303896712441,100,100,100,100,2050760299257,238842763993,100,100,103,90814277765,106144555423,101,100,100,100,12538909154,1978419578,100,100,100,815652574,364291027,100,100,25971858,79894484,100,100,9227506,451744,675839,107551];
+function trial(x){
+ let m=weights.length+7,z=0,s=0;
+ for(let i=0;i<weights.length;i++){z+=weights[i];s+=(i+5)*weights[i]/(m+2)}
+ const mu=s/z,t=x*mu;
+ if(t>=1)return 0;
+ let f=0,binom=1;
+ for(let i=0;i<=m;i++){
+ if(i>=4&&i<=m-4)f+=weights[i-4]*binom*t**i*(1-t)**(m-i);
+ binom*=(m-i)/(i+1)}
+ return f*(m+1)*mu/z;
+}
+function shape(){
+const c="#007267",dark="#16414a";let d="",path="M25 190";
+for(let i=0;i<=400;i++){const h=trial(i/100);path+=" L"+(25+i*1.05)+" "+(190-111*h)}
+d+='<path d="'+path+' L445 190 Z" fill="#c3e7dd"/><path d="'+path+'" fill="none" stroke="'+c+'" stroke-width="3"/>';
+d+=line(25,190,445,190,dark)+line(130,29,130,190,"#aa411c",'stroke-dasharray="5 5"')+label(144,29,"Mean","#aa411c");
+d+=range(5,i=>label(25+i*105,216,i+"×",dark,"middle"));
+$("density").innerHTML=d}
+function update(){
+const n=+$("links").value,L=+$("signal").value,k=2*n+(mode?1:0),power=4*n+1+mode;
+$("nval").textContent=n;$("lval").textContent=L.toFixed(1);
+$("cost").textContent=(2**power).toLocaleString("en-US")+"×";
+$("law").innerHTML="T<sup>−"+power+"</sup>";
+$("hop").textContent=2*n+" hops out and back";
+$("graphText").textContent="At half the deadline, the leading change is 1/"+2**k+" of its final size. The graph shows the magnitude relative to the endpoint.";
+$("detail").textContent=["Collect the entire returning waveform. Each extra hidden link adds a trip out and back.","A nearby memory has to fill. Only its final state is available at the deadline.","A filter has to fill and then emit. Its rate is fixed and only the emitted waveform survives."][mode];
+document.querySelectorAll("#pick button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.k===mode));
+draw(n,k);
+$("model").textContent="Direct port with "+n+" hidden "+(n==1?"link":"links")+". Equal prior probabilities. The pair uses equal weights at reference counts near 0 and 2σ in a coherent superposition.";
+const v=stats(n,L),names=["Arrival count only","Waveform, no reference","Waveform and a pair of reference counts","Limiting ceiling"];
+$("meters").innerHTML=range(4,i=>'<div class="mini"><span>'+names[i]+'</span><strong>'+(v[i]*100).toFixed(2)+'%</strong></div><div class="bar"><i class="'+(i==0?"copper":"")+'" style="width:'+100*v[i]+'%"></i></div>');
+const eta=(4*n+1)/(2*n+1)**2;
+$("ratio").textContent=(477.90*eta*eta*L/(1-Math.exp(-L)))**.2;
+$("ratio").textContent=Number($("ratio").textContent).toFixed(3);
+}
+document.querySelectorAll("#pick button").forEach(b=>b.onclick=()=>{mode=+b.dataset.k;update()});
+$("links").oninput=$("signal").oninput=update;
+$("reset").onclick=()=>{$("links").value=3;$("signal").value=1;mode=0;update()};
+shape();update();
+</script></body></html>

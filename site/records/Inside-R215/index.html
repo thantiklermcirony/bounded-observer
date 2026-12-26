@@ -1,0 +1,137 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Can the record stay put? · R215</title><style>
+:root{--ink:#102c37;--green:#007267;--rust:#aa411c;--paper:#f8f7f1;--soft:#e5ece8;--rule:#b5c9c6;--grey:#48646b}*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1110px;margin:auto;padding:0 4% 32px}header,footer,.spread{display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center;gap:10px}header,footer{padding:20px 0;border-bottom:1px solid}footer{border-bottom:none;border-top:1px solid;margin-top:30px}
+.tag,.label,dt{font:600 12px/1.5 Consolas,monospace;letter-spacing:.1em;text-transform:uppercase}.brand{display:flex;align-items:center;gap:11px}h1,h2,.big{margin:8px 0;font:normal clamp(36px,5.5vw,62px)/1.05 Georgia,serif;letter-spacing:-.035em}h2{font-size:clamp(27px,3.5vw,37px)}
+h1{margin-top:27px}a{color:inherit;text-underline-offset:4px}a:hover{color:var(--rust)}p{margin:7px 0 13px}.lead{max-width:810px;font-size:18px;color:var(--grey);margin-bottom:24px}
+.demo{display:grid;grid-template-columns:1.25fr 1fr;border:1px solid var(--rule);border-top:2px solid var(--ink);background:#fffefa}
+.scene{background:#102e39;color:#fff;display:flex;flex-direction:column;justify-content:space-between;min-width:0}.scene svg{width:100%;max-height:354px;display:block}.scene,.controls,article{padding:clamp(15px,2.5vw,27px)}.scene .label{color:#9be2cf}.scene p{color:#dce8eb;font-size:14px;margin:0}.controls{min-width:0}
+label{font-weight:600}input{display:block;accent-color:var(--green);width:100%;margin:9px 0 15px;min-height:23px;cursor:pointer}button{background:none;border:1px solid var(--rule);color:inherit;font:600 14px "Segoe UI",Arial,sans-serif;padding:8px 13px;cursor:pointer}button:hover{background:var(--soft)}:focus-visible{outline:3px solid #d47842;outline-offset:3px}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:14px;border-block:1px solid var(--rule);margin:20px 0 10px;padding:13px 0}dt{font-size:11px;letter-spacing:.04em}.big{display:block;font-size:clamp(26px,3.8vw,42px);margin:3px 0 0;color:var(--green)}.rust{color:var(--rust)}.note{font-size:14px;color:var(--grey)}#band{margin:0}.bar{height:8px;background:var(--soft);margin:5px 0 15px}.bar i{display:block;height:100%;background:var(--green)}.bar i.copper{background:var(--rust)}
+section+section{margin-top:33px}.half{display:grid;grid-template-columns:1fr 1fr;border-block:1px solid var(--rule)}.half article:first-child{padding-left:0;border-right:1px solid var(--rule)}.half article:last-child{padding-right:0}strong{font-weight:650}output{color:var(--green);font-weight:600}
+@media(max-width:730px){.demo,.half{grid-template-columns:1fr}.half article:first-child{border-bottom:1px solid var(--rule);border-right:none;padding-right:0}.half article:last-child{padding-left:0}.scene svg{max-height:290px}.lead{font-size:16px}}
+
+.metrics .label{font-size:12px}.big{font-size:clamp(26px,3.5vw,39px)}.scene svg{max-height:385px}button[aria-pressed=true]{color:white;background:var(--green)}.read{font-size:17px;padding:11px 0;border-block:1px solid var(--rule)}#force{color:var(--rust)}#position{font:14px Consolas,monospace}#plot{background:#102e39} .controls{align-self:center}
+
+.choices{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 18px}.scene{gap:12px}.scene canvas{width:100%;display:block}.scene #bars{max-height:330px}
+.big{font-size:clamp(24px,3vw,34px)}.controls{padding:20px}.controls p:last-child{margin-bottom:0}.legend{font:14px/1.4 "Segoe UI",Arial,sans-serif;color:#ceeee7}.legend b{color:#ffb283}button{border-radius:4px}button[aria-pressed=true]{background:#146958}.small{font-size:14px;color:var(--grey)}h2{margin:10px 0}.stripe{height:7px;background:linear-gradient(to right,#0d2538,#076a78,#73c8bb,#ffe888,#e17546);margin:7px 0}.scene .tag{color:#a4ded2}.panel{margin-top:32px}#status{color:#ffd6b1}#sky{cursor:crosshair;touch-action:manipulation}#tighter,#peak{color:#a43c1a}#skyRead{min-height:45px}.stamp{border:1px solid var(--rule);padding:9px;background:var(--soft);font-size:14px}
+
+#labels{display:grid;grid-template-columns:repeat(3,1fr)}#labels button{padding:10px 4px}#labels button small{display:block;font-weight:400;font-size:13px;margin-top:3px}
+#labels button.hit{background:#fbe2d5;color:#822c12;border-color:#eab399}#labels button.hit[aria-pressed=true]{background:#a34420;color:#fff}
+#result{color:var(--rust)}.scale button{flex:1}.slim{max-width:850px}.summary{font-size:15px;line-height:1.5}.scene #trace{max-height:240px}#lines{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:4px;color:#cce5e7;font:14px/1.5 Consolas,monospace}#lines span{padding:6px 0;border-bottom:1px solid #456270}#lines .warm{color:#ffb785}.heading{font:22px/1.25 Georgia,serif}#pairs{display:grid;grid-template-columns:repeat(3,1fr)}#pairs button{padding-inline:2px;font:600 14px/1.6 Consolas,monospace}
+#alias label{color:#a4ded2}#map{height:auto;max-height:265px}.readout{border-top:1px solid var(--rule);padding-top:13px}.scene a{color:#b7efdf}#theta{width:100%}
+@media(max-width:400px){.controls,.scene{padding:14px}#lines{font-size:12px}h1{font-size:35px}}
+
+.key{font-size:14px;font-weight:600}.key span{color:#8bdfc9}.key b{color:#ffb380;margin-left:16px}#plot{max-height:310px}.read{min-height:85px}.scene .tag{display:block}#verdict{min-height:66px}#amplitude{font-family:Consolas,monospace;font-size:15px}.small{font-size:14px}
+</style><meta name="description" content="Two bound fields can share a bit while exchanging charge and allowing disturbances to travel at different speeds.">
+<!-- discovery:start -->
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R215/">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R215/">
+<meta property="og:title" content="Can the record stay put? · R215">
+<meta property="og:description" content="Two bound fields can share a bit while exchanging charge and allowing disturbances to travel at different speeds.">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Can the record stay put? · R215">
+<meta name="twitter:description" content="Two bound fields can share a bit while exchanging charge and allowing disturbances to travel at different speeds.">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta name="twitter:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R215/",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R215/",
+ "name": "Can the record stay put? · R215",
+ "description": "Two bound fields can share a bit while exchanging charge and allowing disturbances to travel at different speeds.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ },
+ "dateModified": "2026-12-26"
+}
+</script>
+<!-- discovery:end -->
+</head><body><div style="font:500 14px/1.5 system-ui;padding:9px 4%;background:#123f38;color:white"><a style="color:white;text-decoration:underline" href="../../records.html#R215">← R215 · All studies</a> &nbsp; / &nbsp; <a style="color:white;text-decoration:underline" href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-26/Inside-R215/index.html">Source</a></div><main>
+<header><strong class="tag">The Bounded Observer &nbsp; / &nbsp; R215</strong><a class="small" href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-26/Inside-R215/README.md">Research guide ↗</a></header>
+<h1>Can a record stay put?</h1>
+<p class="lead">Two fields travel at different speeds. Each can turn in either direction. Could a small part of that world keep an answer to a simple question — which way did they turn?</p>
+<section class="demo">
+<div class="scene"><div class="spread"><span class="tag">Local charge magnitude &nbsp; |Q| / Q₀</span><span class="key"><span>● u &nbsp; speed 1</span><b>◆ v &nbsp; speed 2</b></span></div>
+<svg id="plot" role="img" aria-label="Charge magnitudes at radius 80 over 400 time units" viewBox="0 0 480 260"></svg>
+<p>Simulation inside radius 80. Points are samples every 40 time units. Lines connect samples. The vertical scale starts at 0.70. <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-26/Inside-R215/run.txt">Full diagnostics</a></p></div>
+<div class="controls"><div class="label">Choose a preparation</div>
+<div class="choices" id="modes"><button>Independent signs</button><button>Free control</button><button>Shared sign</button></div>
+<div class="spread"><label for="time">Model time</label><output id="clock" for="time"></output></div><input type="range" id="time" min="0" max="10" step="1" value="10">
+<div class="metrics" aria-live="polite"><div><div class="label">Signed u / Q₀</div><span class="big" id="a"></span></div><div><div class="label">Signed v / Q₀</div><span class="big rust" id="b"></span></div></div>
+<p class="summary" id="story"></p><p class="small">Only the first two trials start identically. Q₀ is a reference charge. These ratios can exceed one.</p></div>
+</section>
+<section class="half"><article><div class="label">01 &nbsp; / &nbsp; The lifetime claim</div>
+<h2>A finite reading radius</h2>
+<p>With attraction and mixing, the two fields can exchange charge. Enough binding forces both local signs to survive together. The argument covers every time for a radially symmetric preparation with a known centre.</p>
+<p>At attraction ¼ the proof gives radius <strong>7,226</strong> for the shared sign. The much smaller radius 80 above has only been tested up to time 400.</p>
+<a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-26/Inside-R215/Bind.md">Follow the inequalities ↗</a></article>
+<article><div class="label">02 &nbsp; / &nbsp; A separate trial</div><h2>Can we predict it first?</h2>
+<p class="small">Move a synthetic reading of the first field at time ½. Assume total error at most two millionths. The slider moves in millionths around the reference.</p>
+<div class="spread"><label for="offset">Amplitude</label><output id="amplitude" for="offset"></output></div>
+<input type="range" id="offset" min="-6" max="6" value="0" step="1">
+<p class="stamp" id="verdict" aria-live="polite"></p><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-26/Inside-R215/Forecast.md">Check the calibration ↗</a></article></section>
+<section><h2>What survives the test?</h2><p class="slim">A stored bit can persist even with two distinct propagation speeds. This example starts with both signs present. An apparatus that can write, compare and repair its records using only these laws is still an open problem.</p></section>
+<footer><span class="tag">Analytical draft · Synthetic data</span><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-26/Inside-R215/Escape.md">Why simpler waves disperse</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-26/Inside-R215/Checks.md">Verification</a></footer>
+</main><script>
+const rows=[[[1.0, -1.0], [0.99988598, -0.99763219], [0.99941876, -0.99661374], [0.99904059, -0.9965137], [0.99883575, -0.99617093], [0.99867374, -0.99579923], [0.99855556, -0.99548026], [0.99847396, -0.9952296], [0.99832297, -0.99464974], [0.99791213, -0.99434481], [0.99791203, -0.9941195]], [[1.0, -1.0], [0.99988025, -0.99237357], [0.99896713, -0.95934854], [0.99658651, -0.92173229], [0.99191522, -0.88488682], [0.98512774, -0.85432826], [0.9769597, -0.8055973], [0.96803266, -0.78549371], [0.95873958, -0.78062523], [0.9491971, -0.76096389], [0.93953535, -0.71968823]], [[1.05, 0.95], [1.03490296, 0.96307881], [1.0048458, 0.99132712], [0.99409497, 1.00137488], [1.00686358, 0.98815732], [1.02529557, 0.96955069], [1.02813724, 0.96590492], [1.02209712, 0.97212018], [1.00958192, 0.98451405], [0.99587803, 0.99480018], [0.99644015, 0.98962709]]];
+const notes=[
+ 'Both signs are conserved globally. Attraction keeps the two fields together. Conjugating one field reverses its sign without changing the other.',
+ 'Switch off attraction. Both global signs survive while charge leaves the reading region. Even the faster field still has a local sign at time 400.',
+ 'The signs agree at launch. Mixing lets charge move between fields. The total is conserved, and both signs stay readable in this run.'
+];
+const el=id=>document.getElementById(id),buttons=[...document.querySelectorAll('#modes button')];
+let mode=2;
+const signed=x=>(x<0?'−':'+')+Math.abs(x).toFixed(5);
+function draw(){
+ const i=+el('time').value, data=rows[mode],point=data[i];
+ buttons.forEach((b,j)=>b.setAttribute('aria-pressed',j===mode));
+ el('story').textContent=notes[mode];el('a').textContent=signed(point[0]);el('b').textContent=signed(point[1]);
+ el('clock').textContent=40*i;el('time').setAttribute('aria-valuetext',String(40*i));
+ const X=j=>49+40*j,Y=v=>222-530*(Math.abs(v)-.7);
+ let s='<g font-family="Consolas, monospace" font-size="14" fill="#c4d9dd">';
+ for(const v of [.70,.80,.90,1,1.05]){
+   let y=Y(v);s+='<path stroke="#476170" d="M49 '+y+'h400"/><text x="40" text-anchor="end" y="'+(y+5)+'">'+v.toFixed(2)+'</text>';
+ }
+ for(let j=0;j<=10;j+=2)s+='<text text-anchor="middle" x="'+X(j)+'" y="246">'+(40*j)+'</text>';
+ s+='</g><path stroke="white" opacity=".75" stroke-dasharray="3 4" d="M'+X(i)+' 19V222"/>';
+ for(const k of [0,1]){
+  let c=k?'#ffb380':'#8bdfc9';
+  s+='<polyline stroke="'+c+'" stroke-width="2.2" fill="none" '+(k?'stroke-dasharray="5 3"':'')+' points="'+data.map((r,j)=>X(j)+','+Y(r[k])).join(' ')+'"/>';
+  data.forEach((r,j)=>{const x=X(j),y=Y(r[k]),z=i===j?7:3;
+   s+='<g transform="translate('+x+' '+y+')" fill="'+c+'" stroke="#102e39">'+(k?'<path d="M0 -'+z+'L'+z+' 0 0 '+z+' -'+z+' 0Z"/>':'<circle r="'+z+'"/>')+'</g>';
+  });
+ }
+ el('plot').innerHTML=s;
+}
+function forecast(){
+ let d=+el('offset').value;
+ el('amplitude').textContent=((762742558414+d*1000000)/1e12).toFixed(12);
+ el('verdict').textContent=Math.abs(d)<=2?'Within the test band. Attraction lies between 0.20 and 0.30. Both signs are protected at radius 10,000 in the specified later trial.':'Inconclusive under this test. A reading outside the band does not prove that either sign will be lost.';
+}
+buttons.forEach((b,j)=>b.onclick=()=>{mode=j;draw()});
+el('time').oninput=draw;el('offset').oninput=forecast;draw();forecast();
+</script></body></html>

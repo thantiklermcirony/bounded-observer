@@ -1,8 +1,10 @@
 # Lean proof directory
 
-**1198 source files · 12,564 public theorems and lemmas · 19 private helpers**
+**1345 source files · 13,948 public theorems and lemmas · 19 private helpers**
 
 Find a precise statement, see which programme claims cite it, and identify its workflow or local checks. Every declaration link opens its first line. Read the premises in the source before using the result.
+
+[R192–R236 · From shared geometry to a detector that gravitates](relay192.md) · [1,384 named results](relay192.md#lean-sources) · [Study guides and checks](relay192.md#guides-and-checks) · [R236 detector cost](../papers/relay-2026-12-26/Inside-R236/Cost.md)
 
 [R141–R191 · Clocks, records and signal geometry](relay141.md) · [IDA · What silence reveals](idalab.md#what-silence-reveals) · [When to offer a reminder](idalab.md#choosing-before-the-answers-are-known) · [Four tests of the measurement](idalab.md#four-tests-of-the-measurement)
 
@@ -70,6 +72,13 @@ Find a precise statement, see which programme claims cite it, and identify its w
 | Which terms cancel when local phases are removed? | [`localPhase`](../papers/relay-2026-12-25/Inside-R185/ScaleClock.lean#L29) |
 | Can a nonnegative rate match all moments through 23? | [`noMeasureMatch23`](../papers/relay-2026-12-25/Inside-R186/DensityClock.lean#L95) |
 | What happens to a pair phase in the three-register comparison? | [`pairPhase`](../papers/relay-2026-12-25/Inside-R187/CausalClock.lean#L69) |
+| When do current measurements determine one symmetric form? | [`currentsSelectForm`](../papers/relay-2026-12-26/Inside-R192/CurrentLaw.lean#L107) |
+| How does a gap between approximable probes bound the readout distance? | [`separation`](../papers/relay-2026-12-26/Inside-R207/Bridge.lean#L60) |
+| When do two directional wave speeds agree? | [`two_way_iff`](../papers/relay-2026-12-26/Inside-R213/Alignment.lean#L54) |
+| Which five-point conditions fix the quartic coefficients? | [`quartic_rigidity`](../papers/relay-2026-12-26/Inside-R226/Rulers.lean#L86) |
+| When is robust finite coding on every compact set possible? | [`communication`](../papers/relay-2026-12-26/Inside-R234/Record.lean#L113) |
+| When can finitely many probes control the error on a compact family? | [`finite_probes`](../papers/relay-2026-12-26/Inside-R235/Record.lean#L19) |
+| Given the gap bound, what budget does 75% success require? | [`resource`](../papers/relay-2026-12-26/Inside-R236/Record.lean#L64) |
 | Can one sum recover two digits when either one is supplied later? | [`sumWorks`](../apps/ida-lab/Coordination/SideRecord.lean#L34) |
 | In the three-meter game, what advantage does delaying the measurement guarantee? | [`advantage`](../papers/return-2026-12-24/R100/Delay/Delay.lean#L83) |
 | In the proposed model, how do record swaps change the overlap? | [`product_law`](../proofs/echo/LinkEcho.lean#L83) |
@@ -124,9 +133,10 @@ Find a precise statement, see which programme claims cite it, and identify its w
 | [When does a measurement become a record?](holding.md) | 55 | 945 | 0 | [Reports and reproduction](../papers/records-2026-12-25/CHECKS.md) |
 | [What can a physical signal tell its reader?](signal.md) | 54 | 655 | 0 | [Reports and reproduction](../papers/signal-2026-12-25/CHECKS.md) |
 | [R141–R191 · Clocks, records and signal geometry](relay141.md) | 103 | 1008 | 0 | [Guides and checks](relay141.md#guides-and-checks) |
+| [R192–R236 · From shared geometry to a detector that gravitates](relay192.md) | 147 | 1384 | 0 | [Guides and checks](relay192.md#guides-and-checks) |
 | [IDA · Value of an additional observation](idalab.md) | 15 | 110 | 0 | [Assumptions and replay](../apps/ida-lab/README.md) |
 
-The [programme ledger](../docs/claims.md) has 472 claims. Of these, 51 refer explicitly to 163 distinct declarations. [The crosswalk](claims.md) retains the difference between full and partial coverage. Uncited lemmas can still support a cited result. Link echo and IDA have separate checks outside the ledger.
+The [programme ledger](../docs/claims.md) has 480 claims. Of these, 51 refer explicitly to 163 distinct declarations. [The crosswalk](claims.md) retains the difference between full and partial coverage. Uncited lemmas can still support a cited result. Link echo and IDA have separate checks outside the ledger.
 
 ## Find a name or topic
 

@@ -1,5 +1,18 @@
 # What follows from the law?
 
+**[R192–R236 · What does the instrument have to supply?](../papers/relay-2026-12-26/README.md)**
+
+| Inference | Required input and boundary |
+|---|---|
+| [Shared propagation geometry](../papers/relay-2026-12-26/R216.md) | Specified interacting fields and a uniform charge budget for minimum-cost records across velocities. Sharing a bit near rest is weaker. |
+| [Lorentz cone up to scale](../papers/relay-2026-12-26/Inside-R225/Signs.md) | Tempered response in at least three translation dimensions, both supports spanning, and the universal sign condition. The time orientation is free. |
+| [Relative clock scale](../papers/relay-2026-12-26/R226.md) | Two independent wave records, four dimensions, counted dust and Einstein dynamics. This route assumes the gravity law. |
+| [Einstein form from pressure](../papers/relay-2026-12-26/Inside-R233/Intrinsic.md) | Four-dimensional Lorentzian geometry, local energy and momentum on nearby slices, six independent pressure changes. |
+| [Einstein energy from stability](../papers/relay-2026-12-26/Inside-R235/Clocks.md) | Smooth natural local rule over trial metrics, accessible labelled events, ordinary durations and quadratic-scale differences in root mean square. Constant response is allowed. Identifying a tensor requires further agreement with matter across observers. |
+| [Quadratic resource cost](../papers/relay-2026-12-26/Inside-R236/Cost.md) | Amplitude-square channel, finite sensitivity, bounded integrated mean energy per reference volume, equal baseline detector outputs. The collective register needs preparation and readout. |
+
+These premises are separate. A laboratory that realizes all of them together remains to be constructed.
+
 **[R188–R191 · Which clocks obey the same law?](../papers/relay-2026-12-25/R188-R191.md)**
 
 | Inference | Required input |

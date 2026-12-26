@@ -1,0 +1,149 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Beyond the boundary · R221</title><style>
+:root{--ink:#102c37;--green:#007267;--rust:#aa411c;--paper:#f8f7f1;--soft:#e5ece8;--rule:#b5c9c6;--grey:#48646b}*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1110px;margin:auto;padding:0 4% 32px}header,footer,.spread{display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center;gap:10px}header,footer{padding:20px 0;border-bottom:1px solid}footer{border-bottom:none;border-top:1px solid;margin-top:30px}
+.tag,.label,dt{font:600 12px/1.5 Consolas,monospace;letter-spacing:.1em;text-transform:uppercase}.brand{display:flex;align-items:center;gap:11px}h1,h2,.big{margin:8px 0;font:normal clamp(36px,5.5vw,62px)/1.05 Georgia,serif;letter-spacing:-.035em}h2{font-size:clamp(27px,3.5vw,37px)}
+h1{margin-top:27px}a{color:inherit;text-underline-offset:4px}a:hover{color:var(--rust)}p{margin:7px 0 13px}.lead{max-width:810px;font-size:18px;color:var(--grey);margin-bottom:24px}
+.demo{display:grid;grid-template-columns:1.25fr 1fr;border:1px solid var(--rule);border-top:2px solid var(--ink);background:#fffefa}
+.scene{background:#102e39;color:#fff;display:flex;flex-direction:column;justify-content:space-between;min-width:0}.scene svg{width:100%;max-height:354px;display:block}.scene,.controls,article{padding:clamp(15px,2.5vw,27px)}.scene .label{color:#9be2cf}.scene p{color:#dce8eb;font-size:14px;margin:0}.controls{min-width:0}
+label{font-weight:600}input{display:block;accent-color:var(--green);width:100%;margin:9px 0 15px;min-height:23px;cursor:pointer}button{background:none;border:1px solid var(--rule);color:inherit;font:600 14px "Segoe UI",Arial,sans-serif;padding:8px 13px;cursor:pointer}button:hover{background:var(--soft)}:focus-visible{outline:3px solid #d47842;outline-offset:3px}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:14px;border-block:1px solid var(--rule);margin:20px 0 10px;padding:13px 0}dt{font-size:11px;letter-spacing:.04em}.big{display:block;font-size:clamp(26px,3.8vw,42px);margin:3px 0 0;color:var(--green)}.rust{color:var(--rust)}.note{font-size:14px;color:var(--grey)}#band{margin:0}.bar{height:8px;background:var(--soft);margin:5px 0 15px}.bar i{display:block;height:100%;background:var(--green)}.bar i.copper{background:var(--rust)}
+section+section{margin-top:33px}.half{display:grid;grid-template-columns:1fr 1fr;border-block:1px solid var(--rule)}.half article:first-child{padding-left:0;border-right:1px solid var(--rule)}.half article:last-child{padding-right:0}strong{font-weight:650}output{color:var(--green);font-weight:600}
+@media(max-width:730px){.demo,.half{grid-template-columns:1fr}.half article:first-child{border-bottom:1px solid var(--rule);border-right:none;padding-right:0}.half article:last-child{padding-left:0}.scene svg{max-height:290px}.lead{font-size:16px}}
+
+.metrics .label{font-size:12px}.big{font-size:clamp(26px,3.5vw,39px)}.scene svg{max-height:385px}button[aria-pressed=true]{color:white;background:var(--green)}.read{font-size:17px;padding:11px 0;border-block:1px solid var(--rule)}#force{color:var(--rust)}#position{font:14px Consolas,monospace}#plot{background:#102e39} .controls{align-self:center}
+
+.choices{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 18px}.scene{gap:12px}.scene canvas{width:100%;display:block}.scene #bars{max-height:330px}
+.big{font-size:clamp(24px,3vw,34px)}.controls{padding:20px}.controls p:last-child{margin-bottom:0}.legend{font:14px/1.4 "Segoe UI",Arial,sans-serif;color:#ceeee7}.legend b{color:#ffb283}button{border-radius:4px}button[aria-pressed=true]{background:#146958}.small{font-size:14px;color:var(--grey)}h2{margin:10px 0}.stripe{height:7px;background:linear-gradient(to right,#0d2538,#076a78,#73c8bb,#ffe888,#e17546);margin:7px 0}.scene .tag{color:#a4ded2}.panel{margin-top:32px}#status{color:#ffd6b1}#sky{cursor:crosshair;touch-action:manipulation}#tighter,#peak{color:#a43c1a}#skyRead{min-height:45px}.stamp{border:1px solid var(--rule);padding:9px;background:var(--soft);font-size:14px}
+
+
+.scene{justify-content:flex-start;gap:9px}.scene svg{max-height:none}.scene .result{font:normal clamp(39px,5vw,58px)/1 Georgia,serif;color:#91ead4;margin:4px 0}.pale{color:#abc8ce}.kicker{color:#007267}.nudge{margin:20px 0;padding:14px 18px;background:#e5eee9;border-left:3px solid var(--green)}.dim{font-size:14px;color:var(--grey)}
+.labelling{font:13px Consolas,monospace;color:#a9d5dc}.under{margin-top:auto}.demo{grid-template-columns:1.18fr 1fr}.controls{padding:22px}.choices{margin:9px 0 15px}.controls label{font-size:15px}.meter{height:8px;background:#2c5157;margin-top:8px}.meter i{height:100%;background:#72ddc5;display:block}
+.output{font:normal 25px/1.2 Georgia,serif;color:var(--green)}.strip{border-block:1px solid var(--rule);padding:14px 0;margin:18px 0}.pathway{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin:16px 0}.pathway div{padding-top:10px;border-top:3px solid var(--green)}.pathway div:nth-child(2){border-color:var(--rust)}.pathway b{font:normal clamp(26px,3vw,35px) Georgia,serif;display:block;margin-bottom:5px}
+ol{padding-left:22px}li{margin-bottom:5px}.modes{margin:16px 0}#digits{font-family:Consolas,monospace;font-size:13px}#budget{font-size:18px}.tier{display:grid;grid-template-columns:1fr minmax(42px,35%) 76px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--rule)}.tier span{font-size:14px}.tier b{font:14px Consolas,monospace;text-align:right}.tier div{background:#dce6e2;height:11px}.tier i{display:block;background:#007267;height:100%}
+@media(max-width:760px){.demo,.pathway{grid-template-columns:1fr}.controls{padding:17px}.tier{grid-template-columns:auto 28% 68px}.scene{padding:15px}.brand{letter-spacing:.04em}h1{font-size:37px}}
+</style></head><body><main>
+<header><div class="tag brand"><svg viewBox="0 0 42 30" width="38" aria-hidden="true"><path fill="none" stroke="#007267" stroke-width="2" d="M1 15 Q20 -12 39 15 Q20 42 1 15Z"/><circle cx="20" cy="15" r="7" fill="#007267"/><circle cx="22" cy="13" r="2.5" fill="white"/></svg>Bounded Observer &nbsp; / &nbsp; R221</div><a href="README.md">Research guide ↗</a></header>
+<h1>Beyond the boundary</h1>
+<p class="lead">A laboratory can touch the hidden world through one connection. How many independent directions can receive a particle on the other side? Try to certify the last one before the signal returns.</p>
+<section class="demo"><div class="scene">
+<div class="spread"><span class="label">01 &nbsp; / &nbsp; A single contact</span><span class="labelling">unit links</span></div>
+<svg id="web" viewBox="0 0 470 190" role="img" aria-label="Laboratory sites joined to hidden sites by one contact"></svg>
+<div class="under" aria-live="polite">
+<div class="label">Chance of a positive flag</div>
+<div class="result" id="prob"></div>
+<div class="meter"><i id="fill"></i></div></div>
+<p id="meaning"></p>
+</div><div class="controls">
+<div class="spread"><label for="n">Directions to test</label><output for="n" id="nval"></output></div>
+<input id="n" type="range" min="2" max="4" value="3">
+<div class="label">Hidden system</div><div class="choices"><button id="full" aria-pressed="true">Connected</button><button id="cut" aria-pressed="false">Last link cut</button></div>
+<div class="spread"><label for="t">Trial duration</label><output for="t" id="tval"></output></div>
+<input id="t" type="range" min="0" max="4" value="3">
+<div class="spread"><label for="m">Signal particles</label><output for="m" id="budget"></output></div>
+<input id="m" type="range" min="0" max="29" step=".01" value="7.62">
+<div class="choices"><button id="reach">Set for 95%</button><button id="half">Halve time</button><button id="reset">Reset</button></div>
+<div class="strip"><div class="label">Signal supply for 95%</div><div id="need" class="output"></div></div>
+<p class="note">One instantaneous decision. The shared implementation adds one reference particle per signal particle. Time is in inverse hopping units.</p></div></section>
+<section><div class="label kicker">02 &nbsp; / &nbsp; What gets through</div>
+<h2>The weakest direction sets the price</h2>
+<p>These probabilities describe independent input combinations that can leave the laboratory. The last can be much harder to see. Each bar spans a logarithmic range from 10⁻³² to one.</p>
+<div class="modes" id="tiers"></div>
+<div class="nudge" id="note"></div>
+<p class="dim">The display uses the finite probability law for ideal noninteracting bosons with identical internal dynamics. At a cut, it shows the other directions for the shorter hidden chain. <a href="Words.md">Exact formula</a> · <a href="Leakage.md">Contact model</a></p></section>
+<section><div class="label kicker">03 &nbsp; / &nbsp; From signal to memory</div>
+<h2>What remains after the signal leaves?</h2>
+<p>A separate simulation uses two probes and a 721-position internal clock. A pulse takes the system briefly into a state the detector can recognize. By the deadline it has already returned.</p>
+<div class="pathway"><div><b>25%</b>Peak probability of the bare flag in this example.</div><div><b>0%</b>Bare flag at the deadline, after the return.</div><div><b>18.09%</b>Probability that the coupled memory still says yes.</div></div>
+<p class="dim">This fast-return example demonstrates transfer at low success probability. The high-confidence result needs many more particles. <a href="Flag.md">Physical write process</a> · <a href="clock.txt">Replay output</a></p></section>
+<section class="half"><article><div class="label kicker">One necessary assumption</div><h2>The labels must agree</h2><p>If two internal labels travel differently, a single spatial site can produce a false extra direction. In one explicit example it does so once in eight trials on average.</p><a href="Failure.md">See the counterexample ↗</a></article>
+<article><div class="label kicker">One physical restriction</div><h2>A display has neighbours</h2><p>Combining many probes into one local answer takes time. A tree of small devices can do it at a higher cost. A gap remains between the required and sufficient strengths.</p><a href="Local.md">See the local alternative ↗</a></article></section>
+<footer><div class="note">Model predictions · No experimental data · R221</div><a href="Checks.md">Verification ↗</a></footer>
+</main><script>
+"use strict";
+const grid={"2":[[0.009950153861476935,6.951369901928262e-9],[0.039209788818373344,4.462026107731133e-7],[0.14781182194008063,0.00002887878922273021],[0.4708658530348408,0.0019130596244188963],[0.901671399825301,0.11639493365269572]],"3":[[0.009950159376490937,6.944422098993719e-9,1.9303899212125734e-16],[0.039210134096810526,4.444214900263062e-7,1.9809475911165684e-13],[0.14783204798059213,0.000028420659067739473,2.0457522421767688e-10],[0.47176850824953537,0.0017952527020397354,2.1644844975702963e-7],[0.9152751530513934,0.09237999212755732,0.00024734687317276913]],"4":[[0.00995015937550618,6.94442358726634e-9,1.929011580197789e-16,9.84736737264635e-25],[0.039210133850249594,4.4442301448417397e-7,1.9752961002979175e-13,1.6160799806134327e-20],[0.1478319902542949,0.000028422220799295206,2.0225105577355963e-10,2.6653926595428245e-16],[0.47175823854577,0.0017968336048945518,2.0678920114079734e-7,4.482185093454958e-12],[0.9146797575001512,0.0936231259292505,0.00020650464377086112,8.085750193906477e-8]]};
+const $=id=>document.getElementById(id);
+let cut=false,chosen=null;
+const times=[.1,.2,.4,.8,1.6];
+function multiply(a,b){
+ const n=a.length;
+ return a.map((r,i)=>{
+   const v=r.map((_,j)=>j<i?0:r.reduce((z,x,k)=>z+x*b[k][j],0));
+   const s=v.reduce((q,x)=>q+x,0);
+   return v.map(x=>x/s)
+ })
+}
+function prob(q,m){
+ const n=q.length,zero=()=>Array.from({length:n+1},()=>Array(n+1).fill(0));
+ if(m<n||q[n-1]===0)return 0;
+ let A=zero(),B=zero();
+ for(let i=0;i<=n;i++){
+   B[i][i]=1;
+   if(i===n){A[i][i]=1;break}
+   const p=q[n-1-i]/n; A[i][i]=1-p; A[i][i+1]=p;
+ }
+ while(m>=1){
+   if(m%2===1) B=multiply(B,A);
+   A=multiply(A,A); m=Math.floor(m/2)
+ }
+ return B[0][n]
+}
+function need(q){
+ if(q[q.length-1]===0)return Infinity;
+ let l=0,r=Math.log10(10*q.length*q.length/q[q.length-1]);
+ for(let i=0;i<42;i++){
+   const z=(l+r)/2;
+   if(prob(q,Math.floor(10**z))>=.95) r=z; else l=z
+ }
+ return Math.floor(10**r)
+}
+function fmt(m){
+ if(m===Infinity)return "Impossible with this cut";
+ if(m<1e6)return m.toLocaleString("en-US");
+ if(m<1e9)return (m/1e6).toPrecision(4)+" million";
+ if(m<1e12)return (m/1e9).toPrecision(4)+" billion";
+ if(m<1e15)return (m/1e12).toPrecision(4)+" trillion";
+ return m.toExponential(3)
+}
+const broken={"2":[[0.00995842764892277,0],[0.039339344877660054,0],[0.14971184339360388,0],[0.4920447452141005,0],[0.9672455768427544,0]],"3":[[0.009950156618983061,6.947895049302564e-9,0],[0.039209961456713266,4.453110751566876e-7,0],[0.1478219341327219,0.000028648721405007563,0],[0.4713165885688312,0.0018531311850674855,0],[0.9083669375143346,0.10360554121446143,0]],"4":[[0.009950159375998559,6.944422843129977e-9,1.9297006221715407e-16,0],[0.039210133973530056,4.4442225225437995e-7,1.9781197377547262e-13,0],[0.14783201911743377,0.000028421439919396265,2.0340967322677548e-10,0],[0.471763373282694,0.00179604292366279,2.1156127124497988e-7,0],[0.9149770588615501,0.09299864943330785,0.00022596469472191134,0]]};
+function web(n){
+ let s='<rect x="237" y="7" width="226" height="144" rx="8" fill="#213f49"/><path stroke="#d4e4de" stroke-dasharray="4 5" d="M235 8V149"/>';
+ const txt=(x,y,t,c)=>'<text x="'+x+'" y="'+y+'" fill="'+c+'" text-anchor="middle" font-size="17" font-family="Segoe UI,Arial,sans-serif">'+t+'</text>';
+ const x=i=>235+(i-n+.5)*217/n;
+ s+=txt(111,38,"Laboratory","#8ee1cf")+txt(350,38,"Hidden","#ffb98b");
+ for(let i=0;i<2*n;i++){
+    if(i<2*n-1){
+       let off=cut&&i===2*n-2;
+       s+='<path d="M'+x(i)+' 91H'+x(i+1)+'" stroke="'+(off?"#ee9464":i===n-1?"#fff":"#7db1ae")+'" stroke-width="3" '+(off?'stroke-dasharray="4 5"':'')+'/>';
+    }
+ }
+ for(let i=0;i<2*n;i++){
+    let c=i<n?"#8ee1cf":"#ffb98b",off=cut&&i===2*n-1;
+    s+='<circle cx="'+x(i)+'" cy="91" r="17" stroke="'+c+'" stroke-width="2" fill="'+(off?"#213f49":c)+'"/>';
+    s+=txt(x(i),97,i<n?n-i:i+1-n,off?c:"#102e39")
+ }
+ $("web").innerHTML=s+txt(235,177,cut?"Last link disconnected":"One link crosses the boundary","#d6e6ec");
+}
+function update(){
+ const n=+$("n").value,j=+$("t").value,q=(cut?broken:grid)[n][j];
+ const target=need(q);
+ const m=chosen===null?Math.round(10**(+$("m").value)):chosen;
+ const y=prob(q,m);
+ $("nval").textContent=n;$("tval").textContent=times[j];$("budget").textContent=fmt(m);
+ $("need").textContent=fmt(target);
+ $("prob").textContent=(y===0?"0":y<.0001?(100*y).toExponential(2):y>.99995?">99.99":(100*y).toFixed(2))+"%";
+ $("meaning").textContent=cut?"The last direction cannot receive a particle. A positive flag is forbidden in this model.":"A positive flag certifies all "+n+" directions. Silence alone cannot establish that a direction is missing.";
+ $("fill").style.width=100*y+"%";
+ $("full").setAttribute("aria-pressed",!cut);$("cut").setAttribute("aria-pressed",cut);
+ $("reach").disabled=cut;$("half").disabled=j===0;
+ $("tiers").innerHTML=q.map((z,i)=>'<div class="tier"><span>Direction '+(i+1)+'</span><div><i style="width:'+(z?Math.max(0,100*(32+Math.log10(z))/32):0)+'%"></i></div><b>'+(z?z.toExponential(2):"0")+'</b></div>').join("");
+ $("note").textContent="At sufficiently short times, halving the deadline multiplies the required collective supply by about "+(2**(4*n-2)).toLocaleString("en-US")+" for "+n+" connected directions. The small-component construction uses a different signal budget.";
+ web(n)
+}
+for(let i of ["m","t","n"])$(i).oninput=()=>{if(i==="m")chosen=null;update()};
+$("full").onclick=()=>{cut=false;update()};$("cut").onclick=()=>{cut=true;update()};
+$("half").onclick=()=>{$("t").value=+$("t").value-1;update()};
+$("reach").onclick=()=>{chosen=need(grid[+$("n").value][+$("t").value]);$("m").value=Math.log10(chosen);update()};
+$("reset").onclick=()=>{cut=false;chosen=null;$("n").value=3;$("t").value=3;$("m").value=7.62;update()};
+update();
+</script></body></html>

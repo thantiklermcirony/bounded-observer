@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A detector inside its universe · R236</title>
+<style>
+:root{--pine:#075a53;--ink:#122d36;--sub:#49616a;--edge:#c6d4d1;--warm:#ac4025;--mint:#d0ede4;--paper:#f6f5ef}
+*{box-sizing:border-box}html{font:17px/1.48 system-ui,sans-serif;background:var(--paper);color:var(--ink)}
+body{margin:0}main{max-width:1000px;margin:auto;padding:1.5rem clamp(.85rem,4vw,2.5rem) 3rem}
+header{display:flex;justify-content:space-between;gap:.6rem;align-items:center;flex-wrap:wrap;padding-bottom:1rem;border-bottom:1px solid var(--edge)}
+a{color:var(--pine);text-underline-offset:4px}h1,h2,h3{margin:0;line-height:1.1;font-family:Georgia,serif;font-weight:400}
+h1{font-size:clamp(2.4rem,5.8vw,4.3rem);margin-top:1.1rem;letter-spacing:-.043em}h2{font-size:clamp(1.6rem,3.5vw,2.3rem);letter-spacing:-.025em}
+p{max-width:74ch;margin:.8rem 0}small,.small{color:var(--sub);font-size:.87rem}
+b,output,strong{font-variant-numeric:tabular-nums}.cap{font:bold .73rem/1.4 system-ui;letter-spacing:.11em;text-transform:uppercase;color:var(--pine)}
+section{padding:1.4rem 0;border-top:1px solid var(--edge);margin-top:1.4rem}
+.panel{background:white;border:1px solid var(--edge);border-radius:14px;margin-top:1.15rem;padding:clamp(.8rem,2.7vw,1.5rem)}
+.row,.tools,.foot{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}.row,.foot{justify-content:space-between}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.cols>*{min-width:0}
+input[type=range]{width:100%;accent-color:var(--pine);margin:1rem 0 .6rem}
+button,select,input[type=number]{font:inherit;font-size:.9rem;background:var(--paper);color:var(--ink);border:1px solid #9bafac;padding:.48rem .68rem;border-radius:7px;max-width:100%}
+button,select{cursor:pointer}button:hover,button:focus-visible{background:var(--mint)}
+strong,output{color:var(--pine)}.track{height:19px;border-radius:3px;background:#e5edeb;overflow:hidden;position:relative;margin:.65rem 0}
+.fill{height:100%;background:var(--pine)}.floor{position:absolute;width:3px;height:100%;left:0;background:#d76032;top:0}
+.num{font:2.25rem/1.3 Georgia,serif;font-variant-numeric:tabular-nums;display:block;overflow-wrap:anywhere}
+#rings{display:grid;grid-template-columns:repeat(auto-fit,minmax(33px,1fr));gap:.22rem;margin:.8rem 0}
+.dial{font-size:.74rem;text-align:center;font-variant-numeric:tabular-nums;color:var(--sub)}
+.dial svg{width:100%;display:block;aspect-ratio:1;max-width:52px;margin:auto}
+#note[data-warn="true"]{color:var(--warm)}.callout{background:var(--ink);color:#fff;padding:1.1rem 1.3rem;border-radius:12px}
+.callout strong{color:#9ee5c8}.callout a{color:#c3ece1}.foot{font-size:.84rem}
+@media(max-width:620px){.cols{grid-template-columns:1fr}.num{font-size:1.95rem}html{font-size:16px}}
+
+h1{max-width:850px} .lead{font-size:1.1rem;margin-bottom:1.35rem} svg{width:100%;display:block;border-radius:8px}
+
+main{max-width:1080px}h1{font-size:clamp(2.4rem,5.5vw,4.3rem)}
+.lead{margin-bottom:1.15rem}.dark{background:var(--ink);border-radius:15px;color:white;padding:clamp(.8rem,2vw,1.4rem)}
+.dark .cap,.dark strong{color:#95e6d1}.dark .small{color:#d5e1ea}
+.plots{display:grid;grid-template-columns:1fr 2.5fr;gap:1.2rem;align-items:center;padding:.6rem 0}
+.panel{margin-top:.85rem} .knobs{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}.knobs label{font-size:.87rem}
+.knobs .row{gap:.14rem;font-size:.98rem}input{margin:.4rem 0 .5rem!important}
+.nums{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.65rem;margin-top:.85rem}
+.value{padding:.88rem 1rem;background:white;border:1px solid var(--edge);border-radius:11px;overflow-wrap:anywhere}
+.num{font-size:clamp(1.35rem,3.7vw,2rem);margin:.22rem 0;color:var(--ink)}.cap{font-size:.71rem}
+#compare{font:500 clamp(1.45rem,3vw,2.05rem)/1.25 Georgia,serif;letter-spacing:-.02em;margin:.7rem 0}
+#compare[data-low=true]{color:var(--warm)}.circle{max-width:225px;margin:auto}
+#status{padding:1rem;border-left:4px solid var(--pine);background:#e3f0e9;margin:1rem 0}
+#status:has([data-low=true]){border-color:var(--warm);background:#fcf0e6}
+#status p{margin:.4rem 0}button{font-size:.83rem}summary{cursor:pointer;font-weight:600;color:var(--pine)}
+.notes{padding:.9rem 0}.notes p{max-width:85ch;font-size:.94rem}
+@media(max-width:810px){.knobs{grid-template-columns:1fr 1fr;gap:.6rem}.plots{grid-template-columns:1fr 2fr}.panel{padding:.9rem}.value{padding:.65rem}}
+@media(max-width:590px){.plots,.nums{grid-template-columns:1fr}.circle{max-width:157px}.value{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:.45rem}.value .small{grid-column:span 2}.value .num{text-align:right;margin:0}.knobs .row{display:block}output{display:block} .dark{text-align:center}}
+
+figure{margin:.75rem auto}
+#needle{max-width:263px;margin:auto}.compare{display:grid;grid-template-columns:1fr 1.4fr;gap:1.4rem;align-items:center}
+label{font-weight:500}.dark input{accent-color:#8ce0c9}.dark output{color:#b4f6d9}
+.meter{width:100%;border-radius:4px;height:18px;background:#3c525a;overflow:hidden;margin:.48rem 0 .7rem}
+.meter i{display:block;width:0;height:100%;background:#8fe2c8}
+.foot{font-size:.87rem;margin-top:1.4rem;padding-top:1rem;border-top:1px solid var(--edge)}
+.num{font-size:1.8rem;line-height:1.25}.hint{color:var(--sub);font-size:.88rem}
+#source{background:#fdf3e6;border-left:4px solid #b7663b;padding:.75rem 1rem}
+#resources{font-size:clamp(1.16rem,3vw,1.8rem);overflow-wrap:anywhere}
+#curve{background:#f4f7f5;border-radius:8px}
+#cases button[aria-pressed=true]{background:var(--ink);color:white}
+@media(max-width:680px){.compare{grid-template-columns:1fr;gap:.6rem}.num{font-size:1.55rem}#needle{max-width:205px}.value .num{font-size:1.25rem}}
+</style><meta name="description" content="In a reduced quantum model, the detector’s phase records which wave was present. At fixed sensitivity and bounded energy density the required action scales as the square of the wave number.">
+<!-- discovery:start -->
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R236/">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R236/">
+<meta property="og:title" content="A detector inside its universe · R236">
+<meta property="og:description" content="In a reduced quantum model, the detector’s phase records which wave was present. At fixed sensitivity and bounded energy density the required action scales as the square of the wave number.">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="A detector inside its universe · R236">
+<meta name="twitter:description" content="In a reduced quantum model, the detector’s phase records which wave was present. At fixed sensitivity and bounded energy density the required action scales as the square of the wave number.">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta name="twitter:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R236/",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R236/",
+ "name": "A detector inside its universe · R236",
+ "description": "In a reduced quantum model, the detector’s phase records which wave was present. At fixed sensitivity and bounded energy density the required action scales as the square of the wave number.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ },
+ "dateModified": "2026-12-26"
+}
+</script>
+<!-- discovery:end -->
+</head><body><div style="font:500 14px/1.5 system-ui;padding:9px 4%;background:#123f38;color:white"><a style="color:white;text-decoration:underline" href="../../records.html#R236">← R236 · All studies</a> &nbsp; / &nbsp; <a style="color:white;text-decoration:underline" href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-26/Inside-R236/index.html">Source</a></div><aside style="font:500 15px/1.5 system-ui;padding:10px 4%;background:#faebcd;color:#152b34"><a style="color:inherit;text-decoration:underline" href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-26/CORRECTIONS.md">R236 · Radial normalization correction</a></aside><main>
+<header><span class="cap">Bounded Observer &nbsp;/&nbsp; R236</span><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-26/Inside-R236/README.md">Research guide ↗</a></header>
+<h1>A detector inside its universe</h1>
+<p class="lead">Two waves start with the same energy. One is a changing shape of space. The other is a material field. A detector responds to the material wave and changes its motion. Can it keep a reliable record while barely disturbing the system?</p>
+<div class="dark"><div class="row"><span class="cap">01 &nbsp; Predicted phase</span><span class="small">Large wave number limit</span></div>
+<div class="compare"><figure><svg id="needle" viewBox="0 0 270 180" role="img" aria-label="Ideal relative phase from zero to half a turn"></svg></figure>
+<div><div class="row"><label for="share">Initial material share</label><output id="r"></output></div><input type="range" id="share" min="0" max="100" value="100">
+<div class="row"><label for="time">Area clock</label><output id="t"></output></div><input type="range" id="time" min="100" max="200" value="200">
+<div class="row"><label for="visibility">Detector visibility</label><output id="v"></output></div><input type="range" id="visibility" min="0" max="100" value="100">
+</div></div>
+<div class="row"><span>Probability of the minus outcome</span><output class="num" id="prob"></output></div>
+<div class="meter"><i id="bar"></i></div>
+<div class="tools"><button id="shape">Shape wave</button><button id="matter">Material wave</button><button id="mix">Half each</button><button id="lost">Lose coherence</button></div>
+<p class="small">The minus outcome marks the material input in the binary test. At equal shares a single bit cannot determine the mixture. Visibility zero makes every input a coin toss.</p></div>
+<section><span class="cap">02 &nbsp; Direct simulation</span>
+<h2>What a finite detector sees</h2>
+<p>At the final area reading of 2, the detector’s answer is less certain than in the limit above. Choose a simulated wave number to see how often each input gives a minus outcome. These simulations start with full visibility.</p>
+<div class="panel"><div id="cases" class="tools"></div>
+<div id="series"></div><div class="row"><span>Larger error for the two pure inputs</span><output id="worst" class="num"></output></div>
+<p class="small">Computed from the nonlinear quantum equation with two grid resolutions. The three bars show separate preparations. These are model results.</p></div></section>
+<section><span class="cap">03 &nbsp; Analytical guarantees</span>
+<h2>What the reliability costs</h2>
+<p>Each doubling of the wave number uses four times as much reference action in this construction. The conservative error guarantees become useful at large wave numbers.</p>
+<div class="panel">
+<div class="row"><label for="bits">Wave number N</label><output id="n"></output></div>
+<input id="bits" type="range" min="12" max="24" value="20">
+<div class="nums">
+<div class="value"><span class="cap">Reference action</span><strong class="num" id="resources"></strong><span class="small">In units of ℏ</span></div>
+<div class="value"><span class="cap">Wrong outcome</span><strong class="num" id="port"></strong><span class="small">Upper bound at the final area</span></div>
+<div class="value"><span class="cap">Disturbance</span><strong class="num" id="rest"></strong><span class="small">Upper bound for a change in outcome probability</span></div>
+</div>
+<p class="small">Disturbance compares the remaining system with the same input and an insensitive detector after the bit is ignored. The bound applies to any one measurement at any stated time.</p>
+</div>
+<p id="source">The model assumes a prepared collective phase, a particular material field and a coherent readout. It describes a symmetry-reduced universe. The full cost of assembling the detector and reading its bit locally is unknown.</p></section>
+<footer class="foot"><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-26/Inside-R236/Record.md">Derivation</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-26/Inside-R236/Cost.md">Lower bound</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-26/Inside-R236/Latch.md">Internal clock</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-26/Inside-R236/Checks.md">Checks</a></footer>
+</main>
+<script type="application/json" id="data">[[16, 0.036701, 0.539799, 0.682305, 0.317695, 0.367259], [32, 0.009527, 0.543846, 0.779786, 0.220214, 0.560005], [64, 0.002403, 0.533218, 0.868445, 0.131555, 0.738075], [128, 0.000602, 0.521681, 0.928123, 0.071877, 0.857098]]</script><script>
+const $=s=>document.getElementById(s),put=(s,v)=>$(s).textContent=v;
+const data=JSON.parse($('data').textContent),pi=Math.PI,pct=(x,n=2)=>(100*x).toFixed(n)+'%';
+function phase(){
+ const r=+$('share').value/100,t=+$('time').value/100,v=+$('visibility').value/100;
+ const a=2*pi*r*(1-1/t),p=(1-v*Math.cos(a))/2;
+ put('r',pct(r,0));put('t',t.toFixed(2));put('v',pct(v,0));put('prob',pct(p));
+ $('bar').style.width=pct(p,5);
+ const X=135-104*Math.cos(a),Y=132-104*Math.sin(a);
+ let marks='';
+ for(let j=0;j<=16;j++){
+ const u=j*pi/16,x=Math.cos(u),y=Math.sin(u),q=j%4===0?89:96;
+ marks+='<path d="M'+(135-103*x)+' '+(132-103*y)+' L'+(135-q*x)+' '+(132-q*y)+'" stroke="#91b8b5" stroke-width="2"/>'}
+ $('needle').innerHTML='<path d="M31 132 A104 104 0 0 1 239 132" fill="none" stroke="#557982" stroke-width="9"/>'+marks+
+ '<path d="M135 132 L'+X+' '+Y+'" stroke="#96ebce" stroke-linecap="round" stroke-width="4"/><circle cx="135" cy="132" fill="#d4f6f2" r="7"/><circle cx="'+X+'" cy="'+Y+'" r="7" fill="#ffaa86"/><g fill="#e0e9ed" text-anchor="middle" font-family="system-ui" font-size="14"><text x="30" y="162">0</text><text x="238" y="162">π</text><text x="135" y="163" font-size="19">'+(a/pi).toFixed(3)+' π</text></g>'
+}
+function choose(n){
+ const row=data.find(x=>x[0]===n);
+ const labels=['Shape wave','Half each','Material wave'];let html='';
+ for(let j=0;j<3;j++){
+  html+='<div style="padding-top:1rem"><div class="row">'+labels[j]+'<b>'+pct(row[j+1])+'</b></div><div class="track"><div class="fill" style="width:'+pct(row[j+1],5)+'"></div></div></div>'
+ }
+ $('series').innerHTML=html;put('worst',pct(row[4]));
+ document.querySelectorAll('#cases button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.n===n)))
+}
+for(let row of data){const b=document.createElement('button');b.textContent='N = '+row[0];b.dataset.n=row[0];b.onclick=()=>choose(row[0]);$('cases').append(b)}
+function cost(){const n=2**+$('bits').value;
+ put('n',n.toLocaleString('en-US'));put('resources',(n*n).toLocaleString('en-US'));
+ const bound=x=>'≤ '+(Math.ceil(1e5*x)/1000).toFixed(3)+'%';
+ put('port',bound(2809/(4*n)));put('rest',bound(53/(2*Math.sqrt(n))))
+}
+function input(r,v){$('share').value=r;$('time').value=200;$('visibility').value=v;phase()}
+$('shape').onclick=()=>input(0,100);$('mix').onclick=()=>input(50,100);
+$('matter').onclick=()=>input(100,100);$('lost').onclick=()=>{$('visibility').value=0;phase()};
+for(const i of ['share','time','visibility'])$(i).oninput=phase;
+$('bits').oninput=cost;
+phase();cost();choose(128)
+</script></body></html>
