@@ -31,7 +31,31 @@ def signal_panel(profile):
     figure=(d.RAW if profile else '')+'site/media/r140-record.svg'
     relay=base+'papers/relay-2026-12-25/'
     waves=base+'papers/relay-2026-12-26/'
-    text=f"""## What can a detector learn when it also gravitates?
+    latest=base+'papers/relay-2026-12-27/'
+    text=f"""## Can two worlds agree at rest and disagree in motion?
+
+**R251 · Yes, in an explicit family of finite quantum rings.** Every measurement on the ground state agrees. So does the mean energy cost of every local charge twist. Yet one travelling response can become so slow that a detector sees only its partner.
+
+[**Try the two rings**]({site}records/Inside-R251/index.html) · [How the example works]({latest}Inside-R251/Clocks.md) · [Three readings that separate them]({latest}Inside-R251/Static.md) · [Lean and numerical checks]({latest}Inside-R251/Checks.md)
+
+**R250 · How much space does silence require?** Two receivers give the same answer for a prepared wave. One uses nearly 80 times as many carrier positions. A different launch separates them. With access to each step, a return test puts a lower bound on hidden memory. The smaller design changes which paths can rejoin the signal.
+
+[**Change the launch**]({site}records/Inside-R250/index.html) · [Return theorem]({latest}Inside-R250/Return.md) · [When the bound is exact]({latest}Inside-R250/Sharp.md) · [Two-step experiment]({latest}Inside-R250/Test.md)
+
+| Follow the argument | What changes |
+|---|---|
+| [R237–R244 · The measuring instrument]({latest}R244.md) | A wave can pass while a change remains in the material used to measure it. |
+| [R245–R248 · The light cone]({latest}Inside-R245/Review.md) | A finite record, a finite field of view and finite spectral weight impose different restrictions. [Read the short paper]({site}records/Inside-R245/Detector.pdf). |
+| [R249 · The clock and the receiver]({site}records/Inside-R249/index.html) | A single excitation carries a quantum message through an array that also keeps time. |
+
+**Research status.** These are model results. The 15 studies include 343 Lean statements covering selected steps. The complete arguments need independent review. A universal speed and the particle content of nature remain open.
+
+[**R237–R251 in order**]({latest}README.md) · [15 interactive studies]({site}records.html#records237) · [Proof guide]({base}proofs/relay237.md) · [Full archive]({base}papers/Bounded-Observer-R237-R251.zip) · [SHA-256]({base}papers/Bounded-Observer-R237-R251.zip.sha256)
+
+<details>
+<summary>R192–R236 · Geometry, matter, gravity and the cost of a record</summary>
+
+## What can a detector learn when it also gravitates?
 
 **R236 · Two waves begin with the same energy.** One changes the shape of space. The other travels in a material field. A detector interacts with the material wave. That changes the motion of the wave and the geometry the detector inhabits.
 
@@ -46,6 +70,8 @@ In this reduced quantum model, **the detector can keep a reliable bit while the 
 | [Can clocks determine the form of gravity?]({site}records/Inside-R235/index.html) | [R234]({waves}Inside-R234/Resolution.md) and [R235]({waves}Inside-R235/Clocks.md) recover the Einstein energy expression up to constants under assumptions about geometry, locality and resolution. Rapid waves can evade finite sampling. |
 
 [**R192–R236 in order**]({waves}README.md) · [All 44 interactive studies]({site}records.html#waves) · [Lean coverage]({base}proofs/relay192.md) · [Download all 45 studies]({base}papers/Bounded-Observer-R192-R236.zip) · [SHA-256]({base}papers/Bounded-Observer-R192-R236.zip.sha256)
+
+</details>
 
 <details>
 <summary>R188–R191 · When can a clock restart?</summary>
@@ -429,7 +455,7 @@ def update(target, profile, total, count25, index, check):
     if raw.count(START)!=1 or raw.count(END)!=1 or raw.index(START)>raw.index(END):
         raise ValueError(f'Expected exactly one observation panel in {target}')
     before, after = raw.split(START)[0], raw.split(END)[1]
-    before, count = re.subn(r'Ongoing research through R[0-9]+ · [0-9]+ December 2026',f'Ongoing research through R{signal.CURRENT} · 26 December 2026',before)
+    before, count = re.subn(r'Ongoing research through R[0-9]+ · [0-9]+ December 2026',f'Ongoing research through R{signal.CURRENT} · 27 December 2026',before)
     if count!=1:
         raise ValueError(f'Check edition heading in {target}')
     public = sum(not t['private'] for t in index['theorems'])
@@ -445,7 +471,9 @@ def update(target, profile, total, count25, index, check):
         before = re.sub(r' · \[R141–R\d+\]\(papers/relay-2026-12-25/README.md\)', '', before)
         before = re.sub(r' · \[R141\]\(papers/relay-2026-12-25/R141.md\).*? · \[Search the proofs\]', ' · [Search the proofs]', before)
         before = re.sub(r' · \[R192–R\d+\]\(papers/relay-2026-12-26/README.md\)', '', before)
-        before = before.replace(' · [Search the proofs]', f' · [R141–R191](papers/relay-2026-12-25/README.md) · [R192–R{signal.CURRENT}](papers/relay-2026-12-26/README.md) · [Search the proofs]')
+        before = re.sub(r' · \[R237–R\d+\]\(papers/relay-2026-12-27/README.md\)', '', before)
+        before = re.sub(r'Explore the research through \d+ December','Explore the research through 27 December',before)
+        before = before.replace(' · [Search the proofs]', f' · [R141–R191](papers/relay-2026-12-25/README.md) · [R192–R236](papers/relay-2026-12-26/README.md) · [R237–R{signal.CURRENT}](papers/relay-2026-12-27/README.md) · [Search the proofs]')
     old, lab = headline(profile,count25).split('**[IDA · Recoverability Lab]',1)
     latest = signal_panel(profile)+'\n\n<details>\n<summary>IDA · Human decisions and the recoverability lab</summary>\n\n### How would a person use a record?\n\n**[IDA · Recoverability Lab]'+lab+'\n\n</details>\n\n<details>\n<summary>R117–R127 · The cost of keeping the first answer</summary>\n\n'+old.strip()+'\n\n</details>'
     if profile:

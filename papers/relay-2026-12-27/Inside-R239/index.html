@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>R239 · The same message, three different mechanisms</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5f0;color:#112e34;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1050px;padding:clamp(15px,4vw,44px);margin:auto}
+header,footer,.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer{border-bottom:1px solid #afc4c0;padding-bottom:15px;font-weight:650;font-size:.9rem}
+a{color:#125d63;text-underline-offset:4px}h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.05;letter-spacing:-.03em}
+h1{font-size:clamp(2.45rem,6vw,4.8rem);max-width:800px;margin:.53em 0 .3em}
+h2{font-size:clamp(1.75rem,4vw,2.6rem);margin:10px 0}
+p{max-width:74ch}section{margin:32px 0}
+.kicker{letter-spacing:.13em;text-transform:uppercase;font-weight:740;font-size:.72rem}
+.grid{display:grid;grid-template-columns:1.2fr 1fr;gap:22px;margin-top:22px}
+.stage,.control{border-radius:14px;padding:clamp(14px,2.5vw,24px);min-width:0}
+.stage{background:#0c343b;color:#f4fffc}.control{background:#fff;border:1px solid #d0dcd7}
+output,.number{font:600 1.04rem/1.4 ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.stage output{color:#95ead0}.figure{width:100%;display:block;margin:12px 0}
+input[type=range]{width:100%;margin:12px 0 22px;accent-color:#00675f;cursor:pointer}
+label{font-weight:600}button{color:#084844;background:#e0eeea;border:1px solid #9abfba;padding:10px 13px;font:600 .9rem system-ui;border-radius:8px;cursor:pointer}
+button[aria-pressed=true]{background:#0b6a64;color:white}
+button:focus-visible,input:focus-visible{outline:3px solid #d88323;outline-offset:4px}
+.bars{margin:24px 0 6px}.track{position:relative;height:16px;background:#265158;margin:6px 0 18px;border-radius:5px}
+.track:before{content:'';position:absolute;left:50%;top:-4px;height:24px;border-left:1px solid white}
+.track span{display:block;position:absolute;height:100%;border-radius:4px;background:#95ead0}
+.note{font-size:.9rem;margin:10px 0 0} .gold{color:#ffe1a6}.seam{border:0;border-top:1px solid #afc4c0;margin:32px 0}
+footer{border-top:1px solid #afc4c0;padding-top:16px;border-bottom:0}.math{font-family:Georgia,serif;font-size:1.1em}
+@media(max-width:720px){.grid{grid-template-columns:1fr;gap:12px}.row{gap:8px}main{max-width:560px}.note{font-size:.86rem}}
+</style></head><body><main>
+<header><span>BO &nbsp; / &nbsp; R239 &nbsp; · &nbsp; Research in progress</span><a href="README.md">Research guide</a></header>
+<h1>The same message can hide different laws.</h1>
+<p>A receiver can tell whether two passing signals turned the same way. Each message ends exactly where it started. What does the receiver remember, and which laws could have delivered it?</p>
+<section>
+<div class="kicker">01 &nbsp; / &nbsp; The memory</div>
+<div class="grid">
+<div class="stage">
+<div class="row"><strong>Two incoming turns</strong><span class="gold">Equal energy</span></div>
+<svg class="figure" viewBox="0 0 390 168" role="img" aria-label="The two signed turns feed the same local memory.">
+<g fill="none" stroke="#588486" stroke-width="2"><path d="M90 68H300"/><circle cx="64" cy="68" r="43"/><circle cx="326" cy="68" r="43"/></g>
+<g fill="#95ead0" font-size="66" text-anchor="middle"><text x="64" y="88" id="a1">↻</text><text x="326" y="88" id="a2">↻</text></g>
+<path fill="#ffe1a6" d="M132 63l9 5-9 5zM258 63l-9 5 9 5z"/>
+<rect x="154" y="27" width="82" height="82" rx="18" fill="#ffe1a6"/>
+<g text-anchor="middle" font-size="15" fill="#f4fffc"><text x="64" y="139">First</text><text x="326" y="139">Second</text><text x="195" y="139">Flag</text>
+<text id="flag" x="195" y="81" font-size="38" font-weight="700" fill="#0c343b">1</text></g>
+</svg>
+<div class="row"><span>Flag 1 population</span><output id="pop">100%</output></div>
+<p class="note" id="story" aria-live="polite"></p>
+</div>
+<div class="control">
+<div class="row"><button id="flip">Reverse one turn</button><button id="both">Reverse both</button></div>
+<p class="row"><label for="gain">Receiver gain</label><output id="gainV"></output></p>
+<input id="gain" type="range" min="60" max="140" value="100">
+<div class="row"><button id="late" aria-pressed="true">Copy after both</button><button id="early" aria-pressed="false">Copy between</button></div>
+<p class="note">After both signals the stored population is sin² of their combined angle. Copying between them freezes the first result. Each calibrated turn supplies an internal rotation of π/4.</p>
+</div></div>
+</section><hr class="seam">
+<section><div class="kicker">02 &nbsp; / &nbsp; The test</div>
+<h2>Separate the explanations.</h2>
+<p>At launch, compare a scalar wave, an electromagnetic wave polarized along x and an area-sensitive material. Each begins with the same null data. Change the material clock or stretch the transverse axes unequally.</p>
+<div class="grid">
+<div class="stage">
+<strong>First departure from pure travel</strong>
+<div class="bars">
+<div class="row"><span>Scalar</span><output id="sVal"></output></div><div class="track"><span id="sBar"></span></div>
+<div class="row"><span>Electromagnetic</span><output id="mVal"></output></div><div class="track"><span id="mBar"></span></div>
+<div class="row"><span>Area-sensitive</span><output id="bVal"></output></div><div class="track"><span id="bBar"></span></div>
+</div>
+<div class="row gold"><small>−0.50</small><small>0</small><small>+0.50</small></div>
+<p class="note" id="test" aria-live="polite"></p>
+</div>
+<div class="control">
+<div class="row"><label for="rate">Clock rate λ</label><output id="rateV"></output></div>
+<input type="range" id="rate" min="50" max="150" value="120" step="5">
+<div class="row"><label for="stretch">Unequal stretch h</label><output id="stretchV"></output></div>
+<input type="range" id="stretch" min="-50" max="50" value="0" step="5">
+<div class="row"><button id="baseline">Matched</button><button id="rateOnly">Clock only</button><button id="shapeOnly">Stretch only</button></div>
+<p class="note">The numbers are the initial growth of the opposite travelling component per unit initial slope. They are dimensionless in the chosen launch units. No bit error is inferred.</p>
+</div></div>
+</section>
+<section><div class="kicker">03 &nbsp; / &nbsp; The failed repair</div>
+<h2>Test the other direction.</h2>
+<p>The area response cancels both launch errors. A transverse disturbance reveals a faster mode. Strengthening the projection removes that problem for the tested transverse mode at full projection, while an axial disturbance grows exponentially.</p>
+<div class="control">
+<div class="row"><label for="amp">Normalized background amplitude g</label><output id="ampV"></output></div>
+<input id="amp" type="range" min="0" max="100" value="50">
+<div class="row"><span>Original material, fast speed in light units</span><output id="speed"></output></div>
+<div class="row"><span>Full projection, growth per unit wave number</span><output id="growth"></output></div>
+<p class="note">Balanced counterpropagating gradients. Zero amplitude removes the test signal. The two readings refer to different proposed material actions.</p>
+</div></section>
+<footer><a href="Receiver.md">Memory</a><a href="Rigidity.md">Hyperbolic result</a><a href="Forms.md">Field comparison</a><a href="Material.md">Failed repair</a><a href="Checks.md">Reproduce</a></footer>
+<p class="note">Daniel John Murray · Bounded Observer · Theoretical calculations under specified assumptions. These are model outputs, without experimental measurements.</p>
+</main><script>
+const el=id=>document.getElementById(id), put=(id,s)=>el(id).textContent=s, val=id=>Number(el(id).value)/100;
+let first=1, second=1, late=true;
+function refresh(){
+  put('a1',first===1?'↻':'↺'); put('a2',second===1?'↻':'↺');
+  let gain=val('gain'),pop=Math.sin(gain*Math.PI/4*(first+(late?second:0)))**2;
+  put('gainV',el('gain').value+'%');put('flag',pop>.99999999?'1':pop<.00000001?'0':'?');
+  put('pop',(100*pop).toFixed(3)+'%');
+  put('story',late?('The signs '+(first===second?'agree. ':'differ. ')+(gain===1?'The flag gives the exact answer.':'Check whether the gain changes this answer.')):'The second sign cannot affect the stored result. The record cannot distinguish agreement.');
+  for(const b of ['late','early']) el(b).setAttribute('aria-pressed',String(late===(b==='late')));
+  let rate=val('rate'),h=val('stretch'),s=rate-1;
+  put('rateV',rate.toFixed(2));put('stretchV',h.toFixed(2));
+  for(const [id,v] of [['s',s],['m',h],['b',0]]){
+    put(id+'Val',(v>0?'+':'')+v.toFixed(2));
+    let bar=el(id+'Bar');bar.style.width=Math.abs(v)*100+'%';bar.style.left=50+Math.min(v,0)*100+'%';bar.style.background=v<0?'#ffe1a6':'#95ead0';
+  }
+  put('test',Math.abs(s-h)<1e-9?(Math.abs(s)<1e-9?'All three agree here. One successful delivery leaves the mechanism undecided.':'The first two match on this reading. Change just one control.'):'The first two now differ. A measurement of the emerging component could separate these model predictions.');
+  let g=val('amp');put('ampV',g.toFixed(2));put('speed',((Math.hypot(2,g)+g)/2).toFixed(5));put('growth',(g/Math.hypot(1,g)).toFixed(5));
+}
+for(const input of document.querySelectorAll('input'))input.oninput=refresh;
+el('flip').onclick=()=>{second*=-1;refresh()};el('both').onclick=()=>{first*=-1;second*=-1;refresh()};
+for(const b of ['early','late'])el(b).onclick=()=>{late=b==='late';refresh()};
+for(const [id,x,y] of [['baseline',100,0],['rateOnly',120,0],['shapeOnly',100,20]])el(id).onclick=()=>{el('rate').value=x;el('stretch').value=y;refresh()};
+refresh()
+</script></body></html>

@@ -1,5 +1,27 @@
 # How far can a bounded observer get?
 
+**27 December 2026 · [Detectors, records and hidden motion](../papers/relay-2026-12-27/README.md)**
+
+Start with [the two receivers](../papers/relay-2026-12-27/R250.md) or [the rings](../papers/relay-2026-12-27/R251.md). For the derivation, follow the order below. The [assumptions](assumptions.md), [formal coverage](../proofs/relay237.md) and [reproduction guide](../papers/relay-2026-12-27/CHECKS.md) separate the analytical and computational claims.
+
+| Study | Question and result |
+|---|---|
+| [R237](../papers/relay-2026-12-27/R237.md) | In a quantum field model, knowing a wave’s initial sign gives no clue which field carried it. Yet that knowledge can shorten the wait for a reliable local decision. |
+| [R238](../papers/relay-2026-12-27/R238.md) | A clock and a memory compare two rotations that leave the same gravitational record. Preparing the instruments together can improve the comparison at fixed reference energy. |
+| [R239](../papers/relay-2026-12-27/R239.md) | Two models give the same signal, memory and spacetime geometry. Changing the clock rate can distinguish them. The hyperbolic geometry in one derivation describes field values. |
+| [R240](../papers/relay-2026-12-27/R240.md) | One bit answers a question chosen in advance. In the eight-signal example, choosing any of sixteen comparisons after the signals disappear requires seven bits. |
+| [R241](../papers/relay-2026-12-27/R241.md) | If the channel is causal and passive, an exchange between signals can force a positive delay. This conflicts with a prediction of the proposed quantum reduction. |
+| [R242](../papers/relay-2026-12-27/R242.md) | A tilted signal destabilizes an earlier model of the measuring grid. Under the revised assumptions, reaching the speed bound at one density can force equality across a range. |
+| [R243](../papers/relay-2026-12-27/R243.md) | How far the dial travels before it returns sets the minimum memory dimension for a family of phase comparisons. A finite set of settings can test the requirement. |
+| [R244](../papers/relay-2026-12-27/R244.md) | In a model with gravity, the relative motion of two rods can identify which law governed a pulse after the pulse has stopped. The clock pays more as the candidate list grows. |
+| [R245](../papers/relay-2026-12-27/R245.md) | A finite detector can imitate a causal boundary at selected points. A test using 49 readings can exclude a specified class of detectors with at most thirteen dimensions. The data are hypothetical. |
+| [R246](../papers/relay-2026-12-27/R246.md) | For a restricted family of waves, two corrected moments bound the distance from an ellipsoid. Measurements in a few directions can leave large deviations between them. |
+| [R247](../papers/relay-2026-12-27/R247.md) | A moving detector can charge its battery while the change in its motion is hard to detect. In a discrete example, recording one parity bit exposes the loss on every trial. |
+| [R248](../papers/relay-2026-12-27/R248.md) | A fixed finite sender eventually loses the fastest route. In the same model, widening the sender and receiver with distance can make arrival at the earliest deadline nearly certain. |
+| [R249](../papers/relay-2026-12-27/R249.md) | A carrier acts as its own clock and delivers an unknown qubit to a single memory. In a 256-step model, one inspection anywhere in the stated time window succeeds with probability above 99%. |
+| [R250](../papers/relay-2026-12-27/R250.md) | Two receivers agree for a prepared wave. Change the launch or monitor returns and the difference becomes visible. The minimum number of hidden modes depends on which tests are allowed. |
+| [R251](../papers/relay-2026-12-27/R251.md) | Two rings can have the same ground state and the same mean cost for every local phase kick while their waves travel at different speeds. A finite detector can miss the slower wave. |
+
 **26 December 2026 · [Clocks, gravity and the cost of a record](../papers/relay-2026-12-26/README.md)**
 
 Read [the first 35 studies](../papers/relay-2026-12-26/Main-physics-R192-R226.md) for the journey from interacting fields to clock calibration. Try [the four-sign test](../papers/relay-2026-12-26/R225.md). Compare [density clocks](../papers/relay-2026-12-26/R232.md) with [moving observers](../papers/relay-2026-12-26/R233.md) and [short clock routes](../papers/relay-2026-12-26/R235.md). End with [the detector](../papers/relay-2026-12-26/R236.md), the [correction](../papers/relay-2026-12-26/CORRECTIONS.md) and the [assumptions](assumptions.md).

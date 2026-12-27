@@ -21,7 +21,8 @@ import discovery as d
 FROZEN = "philosophy/"
 HOST = urlsplit(d.BASE)
 GITHUB = {urlsplit(url): kind for url, kind in (
-    (d.PAGE_OF, "blob"), (d.FOLDER_OF, "tree"), (d.RAW, "raw")
+    (d.PAGE_OF, "blob"), (d.FOLDER_OF, "tree"), (d.RAW, "raw"),
+    (d.REPO + "/raw/refs/heads/main/", "raw")
 )}
 CSS = re.compile(r"""(?:url\(\s*['"]?|@import\s+['"])([^'")\s]+)""", re.I)
 MODULE = re.compile(r"""(?:\bfrom\s*|\bimport\s*\(?\s*)['"]((?:\.\.?/|/|https?://)[^'"]+)['"]""")

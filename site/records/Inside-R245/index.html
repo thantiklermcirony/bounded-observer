@@ -1,0 +1,166 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Counting the missing turn · R245</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ee;color:#102e36;font:16px/1.54 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1080px;margin:auto;padding:30px clamp(12px,3.6vw,46px)}header{padding:6px 0 24px}
+.kick,.eyebrow{font-size:12px;font-weight:750;letter-spacing:.12em;text-transform:uppercase;color:#446a67}h1,h2,h3{margin:.32em 0 .4em;font-weight:500;line-height:1.08;letter-spacing:-.025em;text-wrap:balance;font-family:Georgia,serif}h1{font-size:clamp(40px,6.8vw,72px)}h2{font-size:clamp(28px,4vw,40px)}h3{font:700 18px/1.35 system-ui}p{max-width:78ch;margin:8px 0 16px}
+.lead{font-size:clamp(16px,2.1vw,20px);line-height:1.45;max-width:72ch}nav,.chips,.legend{display:flex;flex-wrap:wrap;align-items:center;gap:9px 12px}nav{gap:7px 22px;font-size:15px}a{color:#05685b;text-underline-offset:3px}
+section{background:#fffefa;padding:clamp(15px,3vw,30px);border:1px solid #d5ded9;border-radius:17px;margin-bottom:20px}label{display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap;font-weight:650}
+output{color:#016653;font-weight:700}input{width:100%;height:22px;margin:9px 0 14px;accent-color:#00725d;cursor:pointer}
+button{border-radius:22px;padding:7px 14px;border:1px solid #bbcbc4;color:#16423f;background:#f1f6f3;font:600 14px/1.5 system-ui;cursor:pointer}button:hover{background:#d9ece5}button:focus-visible,input:focus-visible{outline:3px solid #a45b1a;outline-offset:2px}.chips{margin:0 0 18px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(15px,3vw,30px);margin:16px 0;align-items:center}
+.dark{padding:20px 23px;border-radius:12px;background:#12373d;color:white}
+.dark small,.dark .eyebrow{color:#bedad3}.big{display:block;font:normal clamp(44px,6vw,70px)/1.1 Georgia;color:#bef4d7;margin:4px 0 10px}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.metrics>div,.read{background:#eff3ed;border-radius:10px;padding:10px 14px;min-width:0}
+.metrics b,.read b{display:block;font-size:14px}.metrics output,.read output{font-size:clamp(21px,3vw,29px)}
+figcaption,small,footer,.legend,.hint{font-size:14px;color:#425f60}.legend{font-weight:650}.legend span:before{content:"";display:inline-block;width:10px;height:10px;background:currentColor;border-radius:3px;margin-right:6px}
+.green{color:#006957}.gold{color:#ac500f}.slate{color:#56529b}figure{margin:0}svg{display:block;width:100%;height:auto}figcaption{margin:6px 0 12px}
+.alert{padding:12px 15px;background:#e6f3eb;border-left:4px solid #057660;border-radius:4px;max-width:none}.bad{border-color:#b55412;background:#fff2e7}
+hr{border:none;border-top:1px solid #d5ded9;margin:22px 0}
+
+
+#tab{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;text-align:center;gap:5px}
+#tab b{font-size:14px;padding:7px 1px;color:#325451}
+#tab output{background:#def0e6;padding:14px 2px;font-size:30px;border-radius:6px;font-family:Georgia}
+#tab output.minus{color:#953600;background:#f8dfcd}
+.chips button[aria-pressed=true]{color:white;background:#113e43}
+.waves{display:flex;gap:5px;margin:12px 0}
+.waves i{height:34px;background:#176a5b;border-radius:5px;flex:1}
+.waves i.off{background:#e0e5df}
+.bars{display:flex;flex-direction:column;gap:7px;margin-top:14px}
+.bars div{background:#edf0ea;border-radius:5px;height:21px}
+.bars span{display:block;height:100%;border-radius:5px;background:#006957}
+.bars .other{background:#b25518}
+table{border-collapse:collapse;width:100%}
+td,th{padding:9px 7px;text-align:left;border-bottom:1px solid #dbe0d9}
+@media(max-width:700px){.grid,.metrics{grid-template-columns:1fr}.metrics{gap:5px}.metrics>div{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}.plot{padding:9px}.dark{padding:15px}.big{font-size:40px}th,td{padding:7px 4px;font-size:14px}}
+</style><meta name="description" content="A finite detector can imitate a causal boundary at selected points. A test using 49 readings can exclude a specified class of detectors with at most thirteen dimensions. The data are hypothetical.">
+<!-- discovery:start -->
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R245/">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R245/">
+<meta property="og:title" content="Counting the missing turn · R245">
+<meta property="og:description" content="A finite detector can imitate a causal boundary at selected points. A test using 49 readings can exclude a specified class of detectors with at most thirteen dimensions. The data are hypothetical.">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Counting the missing turn · R245">
+<meta name="twitter:description" content="A finite detector can imitate a causal boundary at selected points. A test using 49 readings can exclude a specified class of detectors with at most thirteen dimensions. The data are hypothetical.">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta name="twitter:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R245/",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R245/",
+ "name": "Counting the missing turn · R245",
+ "description": "A finite detector can imitate a causal boundary at selected points. A test using 49 readings can exclude a specified class of detectors with at most thirteen dimensions. The data are hypothetical.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ },
+ "dateModified": "2026-12-27"
+}
+</script>
+<!-- discovery:end -->
+</head><body><div style="font:500 14px/1.5 system-ui;padding:9px 4%;background:#123f38;color:white"><a style="color:white;text-decoration:underline" href="../../records.html#R245">← R245 · All studies</a> &nbsp; / &nbsp; <a style="color:white;text-decoration:underline" href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-27/Inside-R245/index.html">Source</a></div><main>
+<header><div class="kick">The Bounded Observer &nbsp; / &nbsp; R245 &nbsp; / &nbsp; Mathematical experiment</div>
+<h1>Where did the whole turn go?</h1>
+<p class="lead">On the same 81-point grid, one way of reading phase passes every test. A different reading fails more than 65,000 times. Try changing just the way the observer counts a turn.</p>
+<nav><a href="Detector.pdf">Eight-page paper</a><a href="#match">A finite replica</a><a href="#cost">Growing the grid</a><a href="#search">Error bars</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-27/Inside-R245/Review.md">What changed</a></nav></header>
+<section><div class="eyebrow">01 &nbsp; / &nbsp; Two frequencies, two steps</div>
+<h2>Keep the wave fixed</h2>
+<p>A full turn is three units. Two units forward and one backward reach the same phase. A record of the path can tell them apart. A reading of the final angle alone cannot.</p>
+<div class="chips"><button id="coord">Count by coordinate</button><button id="phase">Read the final phase</button></div>
+<div class="grid"><div>
+<div id="tab"><b></b><b>Step X</b><b>Step Z</b><b>Wave P</b><output id="a"></output><output id="b"></output><b>Wave Q</b><output id="c"></output><output id="d"></output></div>
+<p class="alert" id="sign" aria-live="polite"></p></div>
+<div class="dark"><div class="eyebrow">Negative products</div><output id="neg" class="big"></output><small>of 360,000 ordered rectangles drawn from 30 occupied steps and 20 occupied frequencies. Each count is calculated here.</small></div></div>
+<p>Multiply the four entries. A negative answer breaks the sign rule. Under coordinate counting the product is positive in this example. Reading the final phase changes just one sign.</p>
+<small>The steps are (1,0,0,0) and (1,1,0,0). The waves are (1,1,0,0) and (1,0,1,0). Neither convention makes a nonzero additive real phase on the entire finite group. <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-27/Inside-R245/grid.txt">Exact enumeration</a></small></section>
+<section id="match"><div class="eyebrow">02 &nbsp; / &nbsp; One more measurement</div>
+<h2>When does the replica give itself away?</h2>
+<p>Thirteen quantum states reproduce 80 selected readings of an ideal four-dimensional wave model. Some readings are dependent. Use the slider to ask for a higher radial moment, which gives more weight to high frequencies.</p>
+<div class="grid"><div><label for="power">Moment order <output id="order"></output></label><input id="power" type="range" min="0" max="4" value="4">
+<div class="chips"><button id="pass">Last match</button><button id="fail">First miss</button></div>
+<small>The readings use a Gaussian window and are divided by π. The bars rescale together.</small></div>
+<div class="bars"><label>Ideal spectrum <output id="ideal"></output></label><div><span id="ref"></span></div><label>Finite replica <output id="atom"></output></label><div><span class="other" id="fake"></span></div></div></div>
+<p id="miss" class="alert"></p>
+<small>One more test separates this particular replica. A different apparatus could be designed for a larger finite list. <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-27/Inside-R245/moments.txt">Exact calculation</a></small></section>
+<section id="cost"><div class="eyebrow">03 &nbsp; / &nbsp; From finite records to a continuum</div>
+<h2>What has to grow?</h2>
+<p>In the construction on page 7, the detector’s operator norm stays at one. Increasing resolution adds states and increases the multiplier required to recover the signal.</p>
+<label for="n">Resolution N <output id="N"></output></label><input type="range" min="2" max="24" value="8" id="n">
+<div class="metrics"><div><b>Sites per axis</b><output id="axis"></output></div><div><b>Basis states</b><output id="states"></output></div><div><b>Multiplier</b><output id="gain"></output></div></div>
+<small>These are the resources of one construction. Its convergence concerns fixed smooth tests. The number of states shown here is not a universal minimum. <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-27/Inside-R245/limit.txt">Numerical checks</a></small>
+<hr><p>Use the same representation rule with one propagation speed and the limiting model has a light cone. Combine two speeds and a rectangle using the faster front and the slower frequencies gives a negative product of −3/16.</p>
+</section><section id="search"><div class="eyebrow">04 &nbsp; / &nbsp; A test with error bars</div>
+<h2>How quiet is too quiet?</h2>
+<p>Imagine a reference signal of 1. Measure 24 steps forward and 24 backward. Every measured magnitude is at most 0.03. What size of stationary quantum system could give those readings?</p>
+<div class="grid"><div>
+<label for="dim">Pure-state dimension <output id="dval"></output></label><input id="dim" type="range" min="2" max="13" value="13">
+<label for="err">Absolute error bound <output id="eval"></output></label><input id="err" type="range" min="0" max="50" value="10">
+</div><div class="dark"><div class="eyebrow">Required peak at an offset, at least</div><output id="floor" class="big"></output><small id="window"></small></div></div>
+<p class="alert" id="reject" aria-live="polite"></p>
+<small>Hypothetical data. This test uses the first d steps each way, with d = 2 × (dimension − 1). Extra measurements can give a stronger test. The rule assumes an isolated finite system, a stationary pure reference, a commutator reading and equal translation increments. <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-27/Inside-R245/leak.txt">Sharp examples</a></small>
+</section><footer>Daniel John Murray · Research in progress · No laboratory data. <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-27/Inside-R245/README.md">Full guide</a> · <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-27/Inside-R245/Checks.md">Verification</a></footer>
+</main><script>
+const e=id=>document.getElementById(id)
+const P=Array.from({length:16},(_,j)=>[0,1,2,3].map(k=>j>>k&1)).filter(p=>[2,3].includes(p.reduce((a,b)=>a+b)))
+const X=Array.from({length:81},(_,j)=>[0,1,2,3].map(k=>Math.floor(j/3**k)%3-1))
+const dot=(x,p)=>x.reduce((a,b,i)=>a+b*p[i],0),wrap=k=>((k+1)%3+3)%3-1
+const rows=X.filter(x=>P.reduce((a,p)=>a+wrap(dot(x,p)),0)!==0)
+const cols=P.concat(P.map(p=>p.map(i=>-i)))
+function rect(principal){
+ const val=k=>principal?wrap(k):k
+ const v=rows.map(x=>cols.map(p=>val(dot(x,p))))
+ let neg=0
+ for(let a of v)for(let b of v)for(let i=0;i<20;i++)for(let j=0;j<20;j++)if(a[i]*a[j]*b[i]*b[j]<0)neg++
+ e('coord').setAttribute('aria-pressed',String(!principal));e('phase').setAttribute('aria-pressed',String(principal))
+ ;['a','b','c','d'].forEach((id,i)=>{let y=val([1,2,1,1][i]);e(id).textContent=y;e(id).classList.toggle('minus',y<0)})
+ e('sign').textContent=principal?'Product −1. The final phase turns +2 into −1.':'Product +2. Both waves agree on both steps.'
+ e('sign').classList.toggle('bad',principal);e('neg').textContent=neg.toLocaleString('en-US')
+}
+function moment(){
+ let k=+e('power').value
+ let ideal=1,x=1,y=1
+ for(let i=1;i<=k;i++){ideal*=i;if(i>=2)[x,y]=[y,4*y-2*x]}
+ e('ideal').textContent=ideal;e('atom').textContent=y;e('order').textContent=k
+ e('ref').style.width='100%';e('fake').style.width=100*y/ideal+'%'
+ e('miss').textContent=k===4?'The values separate. An absolute error below 2 in these units leaves a clear decision boundary at 22.':'Both models give '+ideal+'. At this order every one of the 20 listed angular tests agrees.'
+ e('miss').classList.toggle('bad',k===4)
+}
+function sizeGrid(){
+ let n=+e('n').value;e('N').textContent=n;e('axis').textContent=4*n*n;e('states').textContent=(1+4*n**4).toLocaleString('en-US');e('gain').textContent=(Math.PI*n*n).toFixed(2)
+}
+e('coord').onclick=()=>rect(false);e('phase').onclick=()=>rect(true)
+e('power').oninput=moment;e('pass').onclick=()=>{e('power').value=3;moment()};e('fail').onclick=()=>{e('power').value=4;moment()}
+e('n').oninput=sizeGrid;rect(false);moment();sizeGrid()
+function search(){
+ const D=+e('dim').value,h=+e('err').value,d=2*(D-1)
+ e('dval').textContent=D;e('eval').textContent=(h/1000).toFixed(3)
+ e('floor').textContent=((1000-h)/(1000*d)).toFixed(5)
+ const upper=((30+h)/1000).toFixed(3),exclude=1000-h>d*(30+h)
+ e('window').textContent='Using '+d+' steps each way. The measurements allow a true magnitude up to '+upper+'.'
+ e('reject').textContent=exclude?'Excluded. At least one reading would have to exceed the allowed maximum.':'This bound alone leaves the model open. A fit to all the data is a separate question.'
+ e('reject').classList.toggle('bad',exclude)
+}
+e('dim').oninput=search;e('err').oninput=search;search()
+</script></body></html>

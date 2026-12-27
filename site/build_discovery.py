@@ -30,6 +30,7 @@ import observation as obs
 import holding as new
 import signals140 as signal
 import relay192 as waves
+import relay237 as records237
 from formulas import with_dollars
 
 BUILT_BY = {p+".html":"build_programme.py" for p in ("index","project","labs","papers","history","claims","proofs","perspective","observer","echo","records")}
@@ -38,6 +39,7 @@ BUILT_BY["ida-silence.html"]="build_observation.py"
 # Read current limits before the original release. Keep model context concise.
 WHOLE = [
     ("Current orientation", "README.md"),
+    *records237.documents(),
     ("R236 · Normalization correction", waves.ROOT + "CORRECTIONS.md"),
     *waves.documents(),
     ("R188–R191 · Which clocks obey the same law?", "papers/relay-2026-12-25/R188-R191.md"),
@@ -652,7 +654,7 @@ def llms_full():
     out = [f"# {d.NAME}: the key documents in one file", "",
            "> This file holds the key documents of The Bounded Observer in full, one after the other, as plain Markdown. It is for "
            "language models, and for anyone who wants to search all of it at once. "
-           f"This edition includes research through R{signal.CURRENT} on 26 December 2026. The original scientific releases retain their own dates. Independent review remains open.", "",
+           f"This edition includes research through R{signal.CURRENT} on 27 December 2026. The original scientific releases retain their own dates. Independent review remains open.", "",
            f"Author: {d.AUTHOR}, ORCID {d.ORCID.rsplit('/', 1)[1]}, Independent Researcher, Melbourne, Australia. "
            f"Repository: {d.REPO}. Site: {d.BASE}. A short guide with links: {d.BASE}llms.txt. Text: CC BY 4.0.", "",
            d.MADE, "",

@@ -1,0 +1,106 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The missing payment · R247</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ee;color:#102e36;font:16px/1.54 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1080px;margin:auto;padding:30px clamp(12px,3.6vw,46px)}header{padding:6px 0 24px}
+.kick,.eyebrow{font-size:12px;font-weight:750;letter-spacing:.12em;text-transform:uppercase;color:#446a67}h1,h2,h3{margin:.32em 0 .4em;font-weight:500;line-height:1.08;letter-spacing:-.025em;text-wrap:balance;font-family:Georgia,serif}h1{font-size:clamp(40px,6.8vw,72px)}h2{font-size:clamp(28px,4vw,40px)}h3{font:700 18px/1.35 system-ui}p{max-width:78ch;margin:8px 0 16px}
+.lead{font-size:clamp(16px,2.1vw,20px);line-height:1.45;max-width:72ch}nav,.chips,.legend{display:flex;flex-wrap:wrap;align-items:center;gap:9px 12px}nav{gap:7px 22px;font-size:15px}a{color:#05685b;text-underline-offset:3px}
+section{background:#fffefa;padding:clamp(15px,3vw,30px);border:1px solid #d5ded9;border-radius:17px;margin-bottom:20px}label{display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap;font-weight:650}
+output{color:#016653;font-weight:700}input{width:100%;height:22px;margin:9px 0 14px;accent-color:#00725d;cursor:pointer}
+button{border-radius:22px;padding:7px 14px;border:1px solid #bbcbc4;color:#16423f;background:#f1f6f3;font:600 14px/1.5 system-ui;cursor:pointer}button:hover{background:#d9ece5}button:focus-visible,input:focus-visible{outline:3px solid #a45b1a;outline-offset:2px}.chips{margin:0 0 18px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(15px,3vw,30px);margin:16px 0;align-items:center}
+.dark{padding:20px 23px;border-radius:12px;background:#12373d;color:white}
+.dark small,.dark .eyebrow{color:#bedad3}.big{display:block;font:normal clamp(44px,6vw,70px)/1.1 Georgia;color:#bef4d7;margin:4px 0 10px}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.metrics>div,.read{background:#eff3ed;border-radius:10px;padding:10px 14px;min-width:0}
+.metrics b,.read b{display:block;font-size:14px}.metrics output,.read output{font-size:clamp(21px,3vw,29px)}
+figcaption,small,footer,.legend,.hint{font-size:14px;color:#425f60}.legend{font-weight:650}.legend span:before{content:"";display:inline-block;width:10px;height:10px;background:currentColor;border-radius:3px;margin-right:6px}
+.green{color:#006957}.gold{color:#ac500f}.slate{color:#56529b}figure{margin:0}svg{display:block;width:100%;height:auto}figcaption{margin:6px 0 12px}
+.alert{padding:12px 15px;background:#e6f3eb;border-left:4px solid #057660;border-radius:4px;max-width:none}.bad{border-color:#b55412;background:#fff2e7}
+hr{border:none;border-top:1px solid #d5ded9;margin:22px 0}
+
+
+
+
+.chips button[aria-pressed=true]{background:#12373d;color:white}
+#score{font-size:clamp(40px,5vw,58px)}.scale{margin:8px 0 14px}.track{background:#e5ede7;border-radius:4px;height:20px;overflow:hidden}.fill{height:100%;background:#007464}
+.split{display:flex;align-items:baseline;justify-content:space-between;gap:5px;flex-wrap:wrap}
+.slab{background:#eff3ed;border-radius:11px;padding:15px 17px}
+.weight{display:flex;gap:2px;align-items:stretch;height:76px}.weight span{flex:1;border-radius:3px;min-width:0}#curve text{font:13px system-ui;fill:#294c50}
+#ladder{border-radius:12px;border:1px solid #d9e6dd;padding:12px;margin:8px 0 14px}.step{font-size:14px;margin:8px 0 5px;font-weight:600}
+@media(max-width:700px){.grid,.metrics{grid-template-columns:1fr}.metrics>div{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}.dark{padding:16px}.weight{height:50px;gap:1px}}
+</style></head><body><main>
+<header><div class="kick">The Bounded Observer &nbsp; / &nbsp; R247 &nbsp; / &nbsp; Motion and memory</div>
+<h1>Who paid for the light?</h1>
+<p class="lead">A moving body emits a wave and charges a battery. Afterwards the body can look almost unchanged. Keep one bit about its starting motion and the same event becomes easy to spot.</p>
+<nav><a href="#body">Vibrating body</a><a href="#delays">Unknown loss</a><a href="Recoil.md">Energy account</a><a href="README.md">Guide</a></nav></header>
+<section><div class="eyebrow">01 &nbsp; / &nbsp; An exact finite example</div>
+<h2>The body loses one step</h2><p>Every run starts at a randomly chosen momentum. On success it moves down one step. Bar height shows probability. Try keeping a copy of whether the starting step was odd or even.</p>
+<div class="grid"><div>
+<label for="count">Available steps <output id="num"></output></label><input id="count" type="range" min="1" max="40" value="12">
+<label for="chance">Success probability <output id="prob"></output></label><input id="chance" type="range" min="0" max="100" value="100">
+<div class="chips"><button id="bare">Body alone</button><button id="tag">Keep one bit</button></div>
+<div class="dark"><div class="eyebrow">Trace distance</div><output id="score" class="big"></output><small id="tip" aria-live="polite"></small></div></div>
+<figure><div id="ladder"><div class="step">Before</div><div id="old" class="weight"></div><div class="step">After</div><div id="new" class="weight"></div><div class="split"><small>Least momentum</small><small>Most</small></div></div>
+<figcaption id="legend"></figcaption></figure></div>
+<p>Trace distance bounds the largest change in the probability of one yes-or-no answer. A distance of 1 means a perfect distinction is possible. In this example, the body supplies all the energy. Restoring the original motion costs the energy it lost.</p>
+<small><a href="Recoil.md">Sharp bound</a> · <a href="Tag.md">Why the bit works</a></small></section>
+<section id="body"><div class="eyebrow">02 &nbsp; / &nbsp; One million sites</div>
+<h2>One atom couples to a slower wave</h2>
+<p>In a second model, vibrations can carry a record too. Including them, the following conservative bounds come from a calculation with integer arithmetic. This is a theoretical example.</p>
+<div class="scale"><div class="split">Body alone, at most <output id="maxD"></output></div><div class="track"><div class="fill" id="low" style="background:#b95420"></div></div></div>
+<div class="scale"><div class="split">With parity, at least <output id="minD"></output></div><div class="track"><div class="fill" id="high"></div></div></div>
+<div class="metrics"><div><b>Charge on success</b><output>0.25</output></div><div><b>Wave on success</b><output>0.50</output></div><div><b>Mean motion spent</b><output>≥ 0.7483</output></div></div>
+<small>Energy units are chosen for the model. The magnitude of the mean switching work is below 0.0001. The body retains its vibrations and can lose motion even when the marginal difference is small. <a href="Crystal.md">Derivation</a> · <a href="certificate.txt">Checked bounds</a></small></section>
+<section id="delays"><div class="eyebrow">03 &nbsp; / &nbsp; A one-qubit experiment</div><h2>What if the size of the loss is unknown?</h2>
+<p>Choose one delay per trial at random. A recorded phase difference can flag an energy change. In the green interval the flag probability is at least one half. Just beyond it, all the phases can complete whole turns.</p>
+<div class="grid"><div>
+<label for="m">Delay settings <output id="settings"></output></label><input id="m" type="range" min="1" max="8" value="2">
+<label for="x">Loss / minimum cost <output id="ratio"></output></label><input id="x" type="range" min="0" step=".01" max="6" value="2">
+<div class="chips"><button id="edge">Last guaranteed point</button><button id="zero">First blind point</button></div>
+<div class="slab"><div class="split">Guaranteed range <output id="band"></output></div><div class="split">Flag probability <output id="flag" aria-live="polite"></output></div></div>
+</div><figure><svg viewBox="0 0 420 255" id="curve" role="img" aria-label="Probability of detecting a change as a function of its size"></svg>
+<figcaption>Horizontal axis shows the loss in units of the minimum cost. The dotted line marks 50%. <a href="Tag.md">Read the timing proof</a></figcaption></figure></div>
+</section><footer>Daniel John Murray · Constructed examples · <a href="Evidence.md">Data and limits</a> · <a href="Checks.md">Verification</a></footer></main>
+<script>
+const e=id=>document.getElementById(id),π=Math.PI
+let keep=false
+function ladder(){
+ const n=+e('count').value,p=e('chance').value/100
+ e('num').textContent=n;e('prob').textContent=(100*p).toFixed(0)+'%'
+ e('bare').setAttribute('aria-pressed',String(!keep));e('tag').setAttribute('aria-pressed',String(keep))
+ e('score').textContent=(keep?p:p/n).toFixed(5)
+ e('tip').textContent=keep?'A changed parity flags every success.':'Only the lowest and highest probabilities change.'
+ const empty='#ecf0ec',move=keep?'#bc551f':'#007464'
+ function bar(stay,down){let c=stay*100,b=c+down*100
+ return '<span style="background:linear-gradient(to top,#007464 0% '+c+'%,'+move+' '+c+'% '+b+'%,'+empty+' '+b+'% 100%)"></span>'}
+ e('old').innerHTML=bar(0,0)+bar(1,0).repeat(n)
+ e('new').innerHTML=bar(0,p)+bar(1-p,p).repeat(n-1)+bar(1-p,0)
+ e('legend').textContent=keep?'Orange marks weight with a parity mismatch. Green stays in its original class.':'Green shows the probability at each momentum. The interior bars keep their height.'
+}
+function mean(m,x){
+ let num=0,den=0
+ for(let j=1;j<=m;j++){const a=j*π/(m+1),w=Math.sin(a);num+=w*Math.sin(a*x/2)**2;den+=w}
+ return num/den
+}
+function curve(){
+ const m=+e('m').value,stop=2*m+2
+ e('x').max=stop
+ const x=+e('x').value,y=mean(m,x)
+ e('settings').textContent=m;e('ratio').textContent=x.toFixed(2);e('band').textContent='1 to '+(stop-1);e('flag').textContent=(y*100).toFixed(2)+'%'
+ const l=a=>48+350*a/stop,t=b=>211-b*188
+ let svg='<rect x="'+l(1)+'" y="23" width="'+(l(stop-1)-l(1))+'" height="188" fill="#e0f1e6"/>'
+ for(const b of [0,.5,1])svg+='<path stroke="#91a9a5" stroke-dasharray="4 3" d="M48 '+t(b)+'h350"/><text x="42" text-anchor="end" y="'+(t(b)+4)+'">'+b*100+'%</text>'
+ for(const u of [0,1,stop-1,stop])svg+='<text x="'+l(u)+'" text-anchor="middle" y="233">'+u+'</text>'
+ let pts=[];for(let i=0;i<=540;i++){let u=i*stop/540;pts.push(l(u)+','+t(mean(m,u)))}
+ e('curve').innerHTML=svg+'<polyline fill="none" stroke="#007464" stroke-width="2.8" points="'+pts.join(' ')+'"/><path stroke="#b95420" d="M'+l(x)+' 23V211"/><circle r="5.5" cx="'+l(x)+'" cy="'+t(y)+'" fill="#b95420"/>'
+}
+for(let id of ['count','chance'])e(id).oninput=ladder
+e('tag').onclick=()=>{keep=true;ladder()};e('bare').onclick=()=>{keep=false;ladder()}
+e('edge').onclick=()=>{e('x').value=2*e('m').value+1;curve()};e('zero').onclick=()=>{e('x').value=e('x').max;curve()}
+e('m').oninput=curve;e('x').oninput=curve
+const topD=0.01201454,botD=0.99787559
+e('maxD').textContent=(Math.ceil(topD*100000)/1000).toFixed(3)+'%'
+e('minD').textContent=(Math.floor(botD*100000)/1000).toFixed(3)+'%'
+e('low').style.width=topD*100+'%';e('high').style.width=botD*100+'%'
+ladder();curve()
+</script></body></html>

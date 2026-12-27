@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One ground state, different clocks · R251</title><style>
+
+*{box-sizing:border-box}body{margin:0;background:#f5f3ee;color:#102e36;font:16px/1.54 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1080px;margin:auto;padding:30px clamp(12px,3.6vw,46px)}header{padding:6px 0 24px}
+.kick,.eyebrow{font-size:12px;font-weight:750;letter-spacing:.12em;text-transform:uppercase;color:#446a67}h1,h2,h3{margin:.32em 0 .4em;font-weight:500;line-height:1.08;letter-spacing:-.025em;text-wrap:balance;font-family:Georgia,serif}h1{font-size:clamp(40px,6.8vw,72px)}h2{font-size:clamp(28px,4vw,40px)}h3{font:700 18px/1.35 system-ui}p{max-width:78ch;margin:8px 0 16px}
+.lead{font-size:clamp(16px,2.1vw,20px);line-height:1.45;max-width:72ch}nav,.chips,.legend{display:flex;flex-wrap:wrap;align-items:center;gap:9px 12px}nav{gap:7px 22px;font-size:15px}a{color:#05685b;text-underline-offset:3px}
+section{background:#fffefa;padding:clamp(15px,3vw,30px);border:1px solid #d5ded9;border-radius:17px;margin-bottom:20px}label{display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap;font-weight:650}
+output{color:#016653;font-weight:700}input{width:100%;height:22px;margin:9px 0 14px;accent-color:#00725d;cursor:pointer}
+button{border-radius:22px;padding:7px 14px;border:1px solid #bbcbc4;color:#16423f;background:#f1f6f3;font:600 14px/1.5 system-ui;cursor:pointer}button:hover{background:#d9ece5}button:focus-visible,input:focus-visible{outline:3px solid #a45b1a;outline-offset:2px}.chips{margin:0 0 18px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(15px,3vw,30px);margin:16px 0;align-items:center}
+.dark{padding:20px 23px;border-radius:12px;background:#12373d;color:white}
+.dark small,.dark .eyebrow{color:#bedad3}.big{display:block;font:normal clamp(44px,6vw,70px)/1.1 Georgia;color:#bef4d7;margin:4px 0 10px}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.metrics>div,.read{background:#eff3ed;border-radius:10px;padding:10px 14px;min-width:0}
+.metrics b,.read b{display:block;font-size:14px}.metrics output,.read output{font-size:clamp(21px,3vw,29px)}
+figcaption,small,footer,.legend,.hint{font-size:14px;color:#425f60}.legend{font-weight:650}.legend span:before{content:"";display:inline-block;width:10px;height:10px;background:currentColor;border-radius:3px;margin-right:6px}
+.green{color:#006957}.gold{color:#ac500f}.slate{color:#56529b}figure{margin:0}svg{display:block;width:100%;height:auto}figcaption{margin:6px 0 12px}
+
+.dark output{color:#bef4d7}.dark .big{font-size:clamp(32px,4vw,49px)}
+#spec{width:100%;height:232px;display:block}.grid{grid-template-columns:1fr 1fr}
+#seen{border-left:4px solid #157760;background:#eaf3ed;padding:12px 15px;margin-top:12px}
+#seen[data-one=yes]{background:#fff1e5;border-color:#ae5117}
+.metrics output{font-size:clamp(18px,2.3vw,28px)}
+@media(max-width:740px){.grid,.metrics{grid-template-columns:1fr}.dark{padding:15px}h1{font-size:40px}}
+</style></head>
+<body><main><header>
+<div class="kick">The Bounded Observer &nbsp; / &nbsp; R251 &nbsp; / &nbsp; 27 Dec 2026</div>
+<h1>One ground state, different clocks</h1>
+<p class="lead">Change how the particles travel around the ring. Every ground-state reading stays the same. So does the mean energy cost of every site-by-site charge twist. Can a detector still tell which world it is in?</p>
+<nav><a href="README.md">Guide</a><a href="Clocks.md">Construction</a><a href="Balance.md">Spectral proof</a><a href="Static.md">Three readings</a><a href="Matter.md">Matter</a><a href="Checks.md">Checks</a></nav></header>
+<section><div class="eyebrow">01 &nbsp; / &nbsp; Change the dynamics</div>
+<h2>Two waves, one energy budget</h2>
+<div class="grid"><div>
+<label for="split">Second hop strength λ <output id="lambda"></output></label>
+<input type="range" min="0" max="1000" value="1000" id="split">
+<label for="length">Sites on the ring <output id="sites"></output></label>
+<input type="range" min="3" max="10" value="6" id="length">
+<div class="chips"><button id="equal">Equal speeds</button><button id="half">Split</button><button id="slow">Slow partner</button></div>
+<small>The first and second neighbours are linked. A half turn on the ring keeps the finite ground state unique. The plotted frequencies are divided by the first wave number.</small></div>
+<div class="dark"><div class="eyebrow">Sum of opposite kick costs</div>
+<output class="big" id="cost"></output><small>At fixed ring size, this number stays constant as you change λ. It equals the sum of the two excitation energies in this example.</small></div></div>
+<div class="metrics"><div><b>Forward ratio</b><output id="forward"></output></div><div><b>Reverse ratio</b><output id="backward"></output></div><div><b>Inverse moment X</b><output id="inverse"></output></div></div></section>
+<section><div class="eyebrow">02 &nbsp; / &nbsp; Change the observer</div>
+<h2>Where did the other wave go?</h2>
+<p>Each direction carries exactly one unit of response. The shaded band falls below the detector’s lower threshold. Slide it left to reveal the slower wave.</p>
+<label for="resolution">Lowest visible ratio <output id="floor"></output></label>
+<input id="resolution" type="range" min="-6" max="-1" step=".1" value="-2">
+<figure><canvas id="spec" role="img" aria-label="Two lines on a logarithmic scale compared with the chosen lower threshold."></canvas>
+<figcaption>The horizontal scale is logarithmic. Equal distances represent equal factors. A dot in the shaded region is hidden from this detector.</figcaption></figure>
+<div id="seen" aria-live="polite"></div>
+<p><button id="reveal">Include both waves</button></p>
+<small>The detector is an ideal frequency filter. The inverse moment uses the full response. It cannot be inferred from a detector that misses a line without extra information.</small></section>
+<section><h2>What the two tests establish</h2><p>The energy-weighted measurement limits what can hide at high frequency. The inverse measurement limits what can hide at low frequency. Together they test whether one line scale fits everything the probe reaches.</p><p>Different response speeds in this model do not establish different causal limits in nature. The calculation supplies a ring, a clock and the Hamiltonian.</p>
+<nav><a href="twins.txt">1152 twist comparisons</a><a href="dressed.txt">Dressed systems</a><a href="absorb.txt">Interacting response</a><a href="kicks.txt">Kicks</a></nav></section>
+<footer>Analytical illustration of the first wave on the h = 1 ring. Model units. No laboratory data.</footer></main>
+<script>
+const el=id=>document.getElementById(id),put=(id,x)=>el(id).textContent=x
+function chart(v,w,b){
+ const c=el("spec"),width=c.clientWidth,height=c.clientHeight,scale=window.devicePixelRatio||1
+ c.width=width*scale;c.height=height*scale
+ const p=c.getContext('2d');p.scale(scale,scale)
+ const x=u=>18+(Math.log10(u)+6)/6.4*(width-36)
+ p.fillStyle="#f8ebde";p.fillRect(18,20,x(b)-18,171)
+ p.font='12px system-ui';p.textAlign='center'
+ for(let j=-6;j<=0;j+=(width>440?1:2)){
+   let a=x(10**j)
+   p.strokeStyle='#c9d5cf';p.beginPath();p.moveTo(a,20);p.lineTo(a,191);p.stroke()
+   p.fillStyle='#355755';p.fillText(j===0?'1':'10^'+j,a,214)
+ }
+ p.strokeStyle='#925533';p.setLineDash([3,4]);p.beginPath();p.moveTo(x(b),15);p.lineTo(x(b),194);p.stroke();p.setLineDash([])
+ for(let [name,t,y,color] of [['Forward',v,76,'#056854'],['Reverse',w,156,'#ac500f']]){
+  p.fillStyle=color;p.font="bold 14px system-ui";p.textAlign='left';p.fillText(name,23,y-20)
+  p.strokeStyle=color;p.beginPath();p.moveTo(18,y);p.lineTo(width-18,y);p.stroke()
+  p.beginPath();p.arc(x(t),y,8,0,2*Math.PI);p.fill()
+ }
+}
+function draw(){
+ let L=2**Number(el('length').value),x=Math.PI/L,t=Number(el('split').value)/1000,z=t*Math.cos(x),a=Math.sin(x)/x
+ let u=a*(1+z),v=a*(1-z),b=10**Number(el('resolution').value)
+ put('sites',L);put('lambda',t.toFixed(3));put('cost',(4*Math.sin(x)).toFixed(7))
+ put('forward',u.toFixed(7));put('backward',v.toFixed(7));put('inverse',(1/u+1/v).toFixed(3))
+ put('floor',b.toPrecision(3))
+ put('seen',v<b?"Only the forward response is visible. The reverse signal still carries half the total weight.":"Both responses are visible. Their signed weights cancel exactly.")
+ el('seen').dataset.one=v<b?'yes':'no';chart(u,v,b)
+}
+for(let [id,i] of [['equal',0],['half',500],['slow',1000]])el(id).onclick=()=>{el('split').value=i;draw()}
+for(let id of ['length','split','resolution'])el(id).oninput=draw
+el('reveal').onclick=()=>{el('resolution').value=-6;draw()}
+window.addEventListener('resize',draw);draw()
+</script></body></html>

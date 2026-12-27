@@ -1,8 +1,10 @@
 # Lean proof directory
 
-**1345 source files · 13,948 public theorems and lemmas · 19 private helpers**
+**1360 source files · 14,291 public theorems and lemmas · 19 private helpers**
 
 Find a precise statement, see which programme claims cite it, and identify its workflow or local checks. Every declaration link opens its first line. Read the premises in the source before using the result.
+
+[R237–R251 · What a finite detector can distinguish](relay237.md) · [343 named results](relay237.md#lean-sources) · [Study guides and checks](relay237.md#guides-and-checks) · [R251 three readings](../papers/relay-2026-12-27/Inside-R251/Static.md)
 
 [R192–R236 · From shared geometry to a detector that gravitates](relay192.md) · [1,384 named results](relay192.md#lean-sources) · [Study guides and checks](relay192.md#guides-and-checks) · [R236 detector cost](../papers/relay-2026-12-26/Inside-R236/Cost.md)
 
@@ -79,6 +81,11 @@ Find a precise statement, see which programme claims cite it, and identify its w
 | When is robust finite coding on every compact set possible? | [`communication`](../papers/relay-2026-12-26/Inside-R234/Record.lean#L113) |
 | When can finitely many probes control the error on a compact family? | [`finite_probes`](../papers/relay-2026-12-26/Inside-R235/Record.lean#L19) |
 | Given the gap bound, what budget does 75% success require? | [`resource`](../papers/relay-2026-12-26/Inside-R236/Record.lean#L64) |
+| How do the two decision curves compare for a partly distinguishable signal? | [`reference_gap`](../papers/relay-2026-12-27/Inside-R237/Record.lean#L96) |
+| How many distinct values do the required shifts force? | [`excursion_count`](../papers/relay-2026-12-27/Inside-R243/Record.lean#L387) |
+| How large must a neighbouring response be for a fixed number of modes? | [`ray_leak`](../papers/relay-2026-12-27/Inside-R245/Record.lean#L241) |
+| What lower bound on hidden dimension follows from monitored survival? | [`capacity_bound`](../papers/relay-2026-12-27/Inside-R250/Record.lean#L53) |
+| When does a vanishing spread force one scale on every visible line? | [`exact_speed`](../papers/relay-2026-12-27/Inside-R251/Record.lean#L80) |
 | Can one sum recover two digits when either one is supplied later? | [`sumWorks`](../apps/ida-lab/Coordination/SideRecord.lean#L34) |
 | In the three-meter game, what advantage does delaying the measurement guarantee? | [`advantage`](../papers/return-2026-12-24/R100/Delay/Delay.lean#L83) |
 | In the proposed model, how do record swaps change the overlap? | [`product_law`](../proofs/echo/LinkEcho.lean#L83) |
@@ -134,9 +141,10 @@ Find a precise statement, see which programme claims cite it, and identify its w
 | [What can a physical signal tell its reader?](signal.md) | 54 | 655 | 0 | [Reports and reproduction](../papers/signal-2026-12-25/CHECKS.md) |
 | [R141–R191 · Clocks, records and signal geometry](relay141.md) | 103 | 1008 | 0 | [Guides and checks](relay141.md#guides-and-checks) |
 | [R192–R236 · From shared geometry to a detector that gravitates](relay192.md) | 147 | 1384 | 0 | [Guides and checks](relay192.md#guides-and-checks) |
+| [R237–R251 · What a finite detector can distinguish](relay237.md) | 15 | 343 | 0 | [Guides and checks](relay237.md#guides-and-checks) |
 | [IDA · Value of an additional observation](idalab.md) | 15 | 110 | 0 | [Assumptions and replay](../apps/ida-lab/README.md) |
 
-The [programme ledger](../docs/claims.md) has 480 claims. Of these, 51 refer explicitly to 163 distinct declarations. [The crosswalk](claims.md) retains the difference between full and partial coverage. Uncited lemmas can still support a cited result. Link echo and IDA have separate checks outside the ledger.
+The [programme ledger](../docs/claims.md) has 486 claims. Of these, 51 refer explicitly to 163 distinct declarations. [The crosswalk](claims.md) retains the difference between full and partial coverage. Uncited lemmas can still support a cited result. Link echo and IDA have separate checks outside the ledger.
 
 ## Find a name or topic
 

@@ -1,0 +1,98 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When can I read the message? · R249</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ee;color:#102e36;font:16px/1.54 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1080px;margin:auto;padding:30px clamp(12px,3.6vw,46px)}header{padding:6px 0 24px}
+.kick,.eyebrow{font-size:12px;font-weight:750;letter-spacing:.12em;text-transform:uppercase;color:#446a67}h1,h2,h3{margin:.32em 0 .4em;font-weight:500;line-height:1.08;letter-spacing:-.025em;text-wrap:balance;font-family:Georgia,serif}h1{font-size:clamp(40px,6.8vw,72px)}h2{font-size:clamp(28px,4vw,40px)}h3{font:700 18px/1.35 system-ui}p{max-width:78ch;margin:8px 0 16px}
+.lead{font-size:clamp(16px,2.1vw,20px);line-height:1.45;max-width:72ch}nav,.chips,.legend{display:flex;flex-wrap:wrap;align-items:center;gap:9px 12px}nav{gap:7px 22px;font-size:15px}a{color:#05685b;text-underline-offset:3px}
+section{background:#fffefa;padding:clamp(15px,3vw,30px);border:1px solid #d5ded9;border-radius:17px;margin-bottom:20px}label{display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap;font-weight:650}
+output{color:#016653;font-weight:700}input{width:100%;height:22px;margin:9px 0 14px;accent-color:#00725d;cursor:pointer}
+button{border-radius:22px;padding:7px 14px;border:1px solid #bbcbc4;color:#16423f;background:#f1f6f3;font:600 14px/1.5 system-ui;cursor:pointer}button:hover{background:#d9ece5}button:focus-visible,input:focus-visible{outline:3px solid #a45b1a;outline-offset:2px}.chips{margin:0 0 18px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(15px,3vw,30px);margin:16px 0;align-items:center}
+.dark{padding:20px 23px;border-radius:12px;background:#12373d;color:white}
+.dark small,.dark .eyebrow{color:#bedad3}.big{display:block;font:normal clamp(44px,6vw,70px)/1.1 Georgia;color:#bef4d7;margin:4px 0 10px}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.metrics>div,.read{background:#eff3ed;border-radius:10px;padding:10px 14px;min-width:0}
+.metrics b,.read b{display:block;font-size:14px}.metrics output,.read output{font-size:clamp(21px,3vw,29px)}
+figcaption,small,footer,.legend,.hint{font-size:14px;color:#425f60}.legend{font-weight:650}.legend span:before{content:"";display:inline-block;width:10px;height:10px;background:currentColor;border-radius:3px;margin-right:6px}
+.green{color:#006957}.gold{color:#ac500f}.slate{color:#56529b}figure{margin:0}svg{display:block;width:100%;height:auto}figcaption{margin:6px 0 12px}
+.alert{padding:12px 15px;background:#e6f3eb;border-left:4px solid #057660;border-radius:4px;max-width:none}.bad{border-color:#b55412;background:#fff2e7}
+hr{border:none;border-top:1px solid #d5ded9;margin:22px 0}
+
+
+
+
+svg text{font:14px system-ui;fill:#294b4f}.big{font-size:clamp(36px,4.6vw,54px)}.read{margin:8px 0}
+.stage{display:grid;grid-template-columns:160fr 256fr 160fr;gap:3px;margin:18px 0 10px}.stage span{display:block;padding:10px;background:#e8f0e8;border-radius:6px;text-align:center;font-size:14px}.stage span:nth-child(2){background:#12373d;color:#fff}.stage b{display:block}.stage i{font-style:normal;font-size:13px}.alert{font-size:15px;margin:.8em 0}
+@media(max-width:700px){.grid,.metrics{grid-template-columns:1fr}.metrics>div{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}.dark{padding:16px}.stage span{padding:8px 2px;font-size:12px}.stage i{font-size:11px}}
+</style></head>
+<body><main><header><div class="kick">Bounded Observer &nbsp; / &nbsp; R249 &nbsp; / &nbsp; One local memory</div>
+<h1>When can I read the message?</h1>
+<p class="lead">An unknown qubit starts at one site. The same fixed rule spreads the carrier, moves it across the array and gathers it into a single memory. Once it starts, nobody switches the couplings.</p>
+<nav><a href="#limit">Time and reliability</a><a href="Apparatus.md">Device</a><a href="Deadline.md">Theorem</a><a href="Checks.md">Reproduce</a></nav></header>
+<section><div class="eyebrow">01 &nbsp; / &nbsp; A finite example</div>
+<h2>Choose a time to look</h2>
+<p>The device passes through 577 layers before the memory is written. These layers describe positions. The clock can move both ways, so elapsed time and layer number are different.</p>
+<div class="stage"><span><b>Spread</b><i>160 layers</i></span><span><b>Travel</b><i>256 layers</i></span><span><b>Collect</b><i>160 layers</i></span></div>
+<small>One final step writes the qubit. Additional positions beyond that step keep the record available.</small>
+<div class="grid"><div><label for="time">Inspection time <output id="now"></output></label>
+<input type="range" id="time" min="240" max="577" value="336">
+<div class="chips"><button id="early">Early</button><button id="start">Window opens</button><button id="end">Last check</button></div>
+<div class="dark"><div class="eyebrow">Estimated intact delivery</div><output id="p" class="big"></output><small id="text" aria-live="polite"></small></div></div>
+<figure><svg viewBox="0 0 448 272" role="img" id="curve" aria-label="Calculated success probability against inspection time. Shading marks the certified window."></svg>
+<figcaption>Time in model units. Shading marks the interval covered by the proof. The curve uses numerical samples.</figcaption></figure></div>
+<p class="alert">From time 336 through 577, a single inspection gives at least <b>99.2657%</b> probability of an intact qubit, including its correlations with a reference. The bound covers all times between plotted points.</p>
+<div class="metrics"><div><b>Moving carriers</b><output>1</output></div><div><b>Memory sites</b><output>1</output></div><div><b>Carrier positions</b><output>232,337,573</output></div></div>
+<small>Each end spans up to 321 active sites. Most positions provide space for waves that miss the receiving port. <a href="Finite.md">Check the finite guarantee</a></small></section>
+<section id="limit"><div class="eyebrow">02 &nbsp; / &nbsp; The large-distance limit</div><h2>What does more time buy?</h2>
+<p>Give the instruments extra time proportional to the square root of the flight length. Compare splitting that time equally with giving one end three times as much as the other.</p>
+<div class="grid"><div>
+<label for="tau">Extra time coefficient <output id="delay"></output></label>
+<input type="range" id="tau" min="0" max="100" value="10">
+<label for="drift">Scaled phase drift <output id="slope"></output></label>
+<input type="range" id="drift" min="0" max="100" value="0">
+<div class="chips"><button id="clear">No drift</button><button id="five">Drift 5</button><button id="long">More time</button></div>
+<div class="read"><b>Equal split</b><output id="equal"></output></div>
+<div class="read"><b>Three to one</b><output id="unequal"></output></div>
+</div><figure>
+<div class="legend"><span class="green">Equal split</span><span class="gold">Three to one</span></div>
+<svg viewBox="0 0 448 272" role="img" id="plot" aria-label="Limiting delivery probability versus extra time coefficient, comparing two allocations"></svg>
+<figcaption>The horizontal axis shows the extra time coefficient. The dashed line gives the ceiling imposed by drift.</figcaption></figure></div>
+<p id="detail" class="alert"></p>
+<small>For n flight steps the deadline is n/2 plus the coefficient times √n. The change in phase per step is the scaled drift divided by n√n, in radians. The sender and collector match the mean phase. These curves describe a mathematical limit. <a href="Deadline.md">Read the proof</a></small></section>
+<footer>Daniel John Murray · R249 · Model predictions · <a href="README.md">Research guide</a></footer></main>
+<script>
+const data=[[0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,1e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,2e-10,3e-10,4e-10,8e-10,2.7e-09,1.01e-08,3.79e-08,1.38e-07,4.829e-07,1.6163e-06,5.1676e-06,1.57667e-05,4.58625e-05,0.0001270564,0.0003348806,0.0008387679,0.0019939927,0.0044934085,0.0095854301,0.0193295639,0.0367950146,0.0660243646,0.1115325785,0.1771770521,0.264493502,0.3710186481,0.4894978094,0.6088388239,0.7169663016,0.8045650282,0.8678598428,0.9089095045,0.9334244808,0.9477088044,0.9565687226,0.9627927955,0.9675268784,0.9708416523,0.9724862483,0.9727801338,0.9728911532,0.9739969778,0.9762331076,0.978766686,0.9808276659,0.9823389851,0.9836976937,0.9854155074,0.9878613131,0.9908547721,0.9935973248,0.9953949285,0.9962810058,0.9967214328,0.9970982331,0.9976122985,0.9982207287,0.9986443809,0.9987620788,0.9987634375,0.9987792747,0.9987829298,0.9987900513,0.9988019903,0.99880561,0.9988899782,0.9990549685,0.9991574801,0.999176066,0.9991779247,0.9991971835,0.9992920662,0.9994273979,0.9994878898,0.9994913095,0.9994913346,0.9994988183,0.9995466456,0.9995931956,0.9995974315,0.999604699,0.9996106287,0.999613868,0.9996325741,0.9996363014,0.9996451999,0.9996662362,0.9996683671,0.999674116,0.9996778518,0.9996829214,0.9997053119,0.9997116428,0.9997141587,0.9997189675,0.9997206974,0.9997370679,0.9997428481,0.9997452945,0.9997515718,0.9997520497,0.9997630082,0.9997663287,0.9997698888,0.9997767695,0.999777067,0.9997850324,0.9997862847,0.9997914332,0.9997971684,0.9997978503,0.9998041992,0.9998043645,0.9998108303,0.999813946,0.9998159789,0.9998206167,0.9998210245,0.9998275438,0.9998281415,0.9998322313,0.9998343777,0.9998365606,0.9998410436,0.9998413441,0.9998462558,0.9998464129,0.9998506337,0.9998518934,0.9998544843,0.9998573199,0.9998582487,0.9998620273,0.9998621482,0.9998663032,0.9998664931,0.9998698338,0.9998707159,0.9998730973,0.9998750792,0.999876231,0.9998789639,0.9998793493,0.9998826109,0.9998826339,0.9998858057,0.9998859337,0.9998887209,0.9998892813,0.9998914123,0.9998925449,0.9998939717,0.9998956588,0.9998964729,0.9998986142,0.9998989605,0.9999013433,0.999901429,0.9999039089,0.9999039071,0.9999062822,0.9999063391,0.9999085275,0.9999087475,0.9999106478,0.9999110783,0.9999126802,0.9999133461,0.9999146384,0.9999155233,0.9999165364,0.9999176161,0.9999183841,0.9999196213,0.9999201855,0.9999215394,0.9999219428,0.9999233801,0.9999236582,0.999925142,0.999925329,0.9999268376,0.9999269578,0.9999284661,0.999928541,0.9999300375,0.9999300814,0.9999315524,0.9999315766,0.9999330173,0.9999330291,0.9999344337,0.9999344385,0.9999358052,0.9999358067,0.9999371338,0.9999371349,0.999938421,0.9999384246,0.9999396689,0.999939678,0.9999408778,0.9999408966,0.9999420496,0.9999420829,0.9999431841,0.9999432382,0.9999442828,0.9999443651,0.9999453458,0.9999454649,0.999946374,0.9999465394,0.9999473681,0.9999475897,0.9999483294,0.9999486167,0.9999492592,0.9999496209,0.9999501594,0.9999506018,0.9999510326,0.9999515587,0.9999518815,0.9999524902,0.9999527097,0.9999533941,0.9999535211,0.9999542681,0.9999543197,0.9999551098,0.9999551092,0.9999559171,0.9999558931,0.9999566883,0.9999566736,0.9999574234,0.9999574516,0.9999581235,0.9999582261,0.9999587918,0.9999589942,0.9999594336,0.999959751,0.9999600556,0.99996049,0.999960666,0.9999612039,0.9999612731,0.9999618858,0.9999618842,0.9999625301,0.9999625047,0.9999631343,0.9999631362,0.9999636994,0.9999637763,0.9999642309,0.9999644184,0.9999647384,0.9999650522,0.9999652339,0.9999656658,0.9999657303,0.9999662476,0.9999662388,0.9999667891,0.9999667659,0.9999672875,0.9999673119,0.9999677467,0.9999678699,0.9999681776,0.9999684271,0.9999685958,0.9999689674,0.999969018,0.9999694752,0.9999694585,0.9999699402,0.9999699241,0.9999703607,0.9999704123,0.9999707446,0.999970911,0.9999711083,0.9999714017,0.9999714723,0.9999718647,0.9999718548,0.9999722856,0.999972266,0.9999726603,0.9999727041,0.9999729976,0.9999731552,0.9999733164,0.9999735974,0.9999736401,0.9999740088,0.9999739883,0.999974375,0.999974369,0.999974696,0.9999747751,0.9999749863,0.9999751866],0.99408512306,[0.0,0.0248025377,0.0920001441,0.1845088679,0.2845215539,0.3797411691,0.4642936651,0.5367216,0.5977580573,0.6489115735,0.6917913057,0.7278507504,0.758319195,0.7842058672,0.8063281071,0.8253443441,0.8417846862,0.8560768703,0.868567356,0.8795381053,0.8892197951,0.8978021772,0.9054422023,0.9122704,0.9183959076,0.9239104504,0.9288915055,0.9334048303,0.9375064931,0.9412445118,0.9446601837,0.9477891695,0.9506623813,0.9533067137,0.9557456484,0.9579997562,0.9600871157,0.9620236641,0.9638234927,0.965499095,0.9670615787,0.9685208442,0.9698857382,0.9711641847,0.9723632974,0.9734894764,0.9745484923,0.9755455588,0.9764853953,0.977372282,0.978210108,0.9790024132,0.9797524248,0.9804630902,0.9811371052,0.9817769396,0.9823848589,0.9829629448,0.9835131124,0.984037126,0.984536613,0.9850130766,0.9854679069,0.9859023908,0.9863177213,0.9867150051,0.9870952707,0.9874594742,0.9878085058,0.988143195,0.9884643153,0.9887725892,0.9890686915,0.9893532534,0.989626866,0.989890083,0.9901434234,0.9903873744,0.9906223938,0.9908489114,0.991067332,0.9912780363,0.9914813829,0.9916777102,0.9918673369,0.9920505642,0.9922276764,0.9923989423,0.9925646161,0.9927249384,0.9928801368,0.9930304272,0.9931760141,0.9933170916,0.9934538436,0.9935864452,0.9937150624,0.9938398531,0.9939609674,0.9940785482,0.9941927314],[0.0,0.0184809611,0.0673368795,0.1317785152,0.1982713465,0.2597307793,0.3146252258,0.3638622614,0.4086557044,0.4498302351,0.4878411642,0.5229440422,0.555317451,0.58512222,0.6125219492,0.63768586,0.6607853957,0.6819896393,0.7014614164,0.7193545583,0.7358122721,0.7509663983,0.7649373186,0.7778343029,0.7897561292,0.8007918527,0.811021636,0.8205175823,0.829344537,0.8375608355,0.8452189892,0.8523663063,0.85904545,0.865294936,0.871149577,0.8766408765,0.8817973792,0.8866449822,0.8912072101,0.8955054612,0.8995592239,0.9033862712,0.907002832,0.9104237445,0.9136625925,0.9167318274,0.9196428762,0.9224062387,0.9250315744,0.9275277801,0.9299030595,0.9321649859,0.9343205581,0.9363762512,0.938338062,0.9402115504,0.9420018761,0.9437138321,0.9453518757,0.9469201552,0.9484225354,0.9498626201,0.9512437727,0.952569135,0.9538416442,0.9550640486,0.9562389221,0.9573686764,0.9584555741,0.9595017384,0.960509164,0.961479726,0.962415188,0.9633172105,0.9641873575,0.9650271033,0.9658378385,0.9666208757,0.9673774545,0.9681087463,0.9688158589,0.9694998405,0.9701616833,0.9708023272,0.971422663,0.9720235354,0.9726057461,0.9731700557,0.9737171871,0.9742478269,0.9747626281,0.9752622115,0.9757471683,0.9762180611,0.9766754259,0.9771197735,0.9775515909,0.9779713425,0.9783794715,0.978776401,0.9791625352]]
+const e=id=>document.getElementById(id)
+const pct=v=>(100*v).toFixed(4)+'%'
+function draw(id,rows,idx,labels,shade,cap){
+ const X=i=>54+368*i/(rows[0].length-1),Y=p=>232-210*p
+ let s=shade?'<rect fill="#dceee4" x="'+X(shade)+'" y="22" width="'+(422-X(shade))+'" height="210"/>':''
+ for(let p of [0,.25,.5,.75,1])s+='<path stroke="#a7b9b5" stroke-dasharray="3 4" d="M54 '+Y(p)+'H422"/><text x="47" y="'+(Y(p)+5)+'" text-anchor="end">'+p*100+'%</text>'
+ for(let [i,l] of labels)s+='<text x="'+X(i)+'" y="255" text-anchor="middle">'+l+'</text>'
+ if(cap!==null)s+='<path stroke="#535094" stroke-width="1.6" stroke-dasharray="7 4" d="M54 '+Y(cap)+'H422"/>'
+ s+='<path stroke="#173e43" d="M'+X(idx)+' 16V232"/>'
+ rows.forEach((v,i)=>{
+ let c=i?'#b55217':'#00715f'
+ s+='<polyline fill="none" stroke="'+c+'" stroke-width="2.7" points="'+v.map((p,j)=>X(j)+','+Y(p)).join(' ')+'"/>'
+ s+='<circle r="5.6" fill="'+c+'" stroke="#fff" stroke-width="1.5" cx="'+X(idx)+'" cy="'+Y(v[idx])+'"/>'
+ })
+ e(id).innerHTML=s
+}
+function time(){
+ const t=+e('time').value
+ e('now').textContent=t;e('p').textContent=pct(data[0][t]*data[1])
+ e('text').textContent=t>=336?'Inside the proven inspection window.':'Earlier than the proven inspection window.'
+ draw('curve',[data[0].slice(240).map(v=>v*data[1])],t-240,[[0,240],[96,336],[210,450],[337,577]],96,null)
+}
+function limit(){
+ const a=+e('tau').value,b=e('drift').value/10,c=Math.exp(-b*b/48)
+ e('delay').textContent=(a/10).toFixed(1);e('slope').textContent=b.toFixed(1)
+ e('equal').textContent=pct(c*data[2][a]);e('unequal').textContent=pct(c*data[3][a])
+ e('detail').textContent=b===0?'With matched phases, increasing the available time can bring the limiting probability arbitrarily close to one.':'Even with unlimited extra width, the limiting probability cannot exceed '+pct(c)+' under this drift.'
+ draw('plot',[data[2].map(x=>x*c),data[3].map(x=>x*c)],a,[[0,0],[20,2],[40,4],[60,6],[80,8],[100,10]],0,c)
+}
+for(const [id,n] of [['early',300],['start',336],['end',577]])e(id).onclick=()=>{e('time').value=n;time()}
+for(const [id,n] of [['clear',0],['five',50]])e(id).onclick=()=>{e('drift').value=n;limit()}
+e('long').onclick=()=>{e('tau').value=85;limit()}
+e('time').oninput=time;e('drift').oninput=limit;e('tau').oninput=limit;time();limit()
+</script></body></html>

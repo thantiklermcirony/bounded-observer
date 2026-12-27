@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>R240 · What a receiver must remember</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f2e9;color:#162f37;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1100px;margin:auto;padding:clamp(14px,4vw,42px)}
+header,footer,.spread{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+header,footer{font-size:.9rem;font-weight:620;border-bottom:1px solid #b2bfb5;padding:12px 0}
+a{color:#075254;text-underline-offset:4px}h1,h2{font:500 clamp(2.5rem,5.2vw,4.4rem)/1 Georgia,serif;margin:32px 0 18px;letter-spacing:-.035em;max-width:870px}
+h2{font-size:clamp(1.9rem,4vw,3rem);margin:9px 0 17px}p{max-width:74ch}
+.sub{font-size:.75rem;color:#23615c;font-weight:780;letter-spacing:.14em;text-transform:uppercase}
+section{border-top:1px solid #b2bfb5;margin:34px 0;padding-top:26px}
+.grid{display:grid;grid-template-columns:1.17fr 1fr;gap:18px}
+.dark,.light{border-radius:14px;padding:clamp(14px,2.2vw,26px);min-width:0}
+.dark{background:#123843;color:#faf8f2}.light{background:white;border:1px solid #d1dbd7}
+strong,label{font-weight:650}output,.num{font:650 1.01rem/1.4 ui-monospace,monospace}
+.dark output{color:#a9f1d4}
+.small,.caption{font-size:.88rem}.caption{color:#375b5e}
+button{font:600 .95rem system-ui;padding:9px 12px;color:#174b50;border-radius:8px;border:1px solid #98b9b3;cursor:pointer;background:#edf4f0}
+button[aria-pressed=true]{background:#145559;color:#fff}
+button:hover{filter:brightness(.94)}
+button:focus-visible,input:focus-visible{outline:3px solid #f79545;outline-offset:3px}
+input{accent-color:#116663;width:100%;margin:13px 0 20px;cursor:pointer}
+.chart{width:100%;display:block;margin:10px 0 5px}
+.scale{display:flex;gap:18px;flex-wrap:wrap;font-size:.84rem}
+.mint{color:#a9f1d4}.amber{color:#ffd395}
+.big{font:500 2.45rem/1.1 Georgia,serif;display:block;margin:7px 0}
+#matrix{display:grid;gap:5px;width:min(100%,365px);margin:18px auto}
+#matrix button,#matrix span{min-width:0;display:grid;place-items:center;aspect-ratio:1;font-size:clamp(16px,3vw,23px);padding:1px;border-radius:7px;border:0}
+#matrix button{color:white;background:#34606c}
+#matrix span{background:#9ce8cb;color:#143d46}
+#matrix .unlike{background:#ffcc8a}
+#matrix .corner{background:transparent;color:#cadfe7;font-size:.75rem}
+.note{border-left:3px solid #db9547;padding:0 0 0 13px;margin:18px 0 3px}
+.line{border-top:1px solid #d0ded9;margin:15px 0}
+.triplet{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.triplet div{background:#eff5ed;border-radius:9px;padding:12px;min-width:0}
+.triplet b{font:600 1.8rem Georgia,serif;display:block}.triplet span{font-size:.82rem}
+footer{border-top:1px solid #b2bfb5;border-bottom:0}
+@media(max-width:740px){.grid{grid-template-columns:1fr}main{max-width:560px}.triplet{gap:6px}.triplet div{padding:8px}.triplet b{font-size:1.5rem}.triplet span{font-size:.75rem}.dark,.light{padding:15px}}
+</style><meta name="description" content="One bit answers a question chosen in advance. In the eight-signal example, choosing any of sixteen comparisons after the signals disappear requires seven bits.">
+<!-- discovery:start -->
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R240/">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R240/">
+<meta property="og:title" content="R240 · What a receiver must remember">
+<meta property="og:description" content="One bit answers a question chosen in advance. In the eight-signal example, choosing any of sixteen comparisons after the signals disappear requires seven bits.">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="R240 · What a receiver must remember">
+<meta name="twitter:description" content="One bit answers a question chosen in advance. In the eight-signal example, choosing any of sixteen comparisons after the signals disappear requires seven bits.">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta name="twitter:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R240/",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R240/",
+ "name": "R240 · What a receiver must remember",
+ "description": "One bit answers a question chosen in advance. In the eight-signal example, choosing any of sixteen comparisons after the signals disappear requires seven bits.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ },
+ "dateModified": "2026-12-27"
+}
+</script>
+<!-- discovery:end -->
+</head>
+<body><div style="font:500 14px/1.5 system-ui;padding:9px 4%;background:#123f38;color:white"><a style="color:white;text-decoration:underline" href="../../records.html#R240">← R240 · All studies</a> &nbsp; / &nbsp; <a style="color:white;text-decoration:underline" href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-27/Inside-R240/index.html">Source</a></div><main>
+<header><span>BO &nbsp; / &nbsp; R240 &nbsp; · &nbsp; Research in progress</span><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-27/Inside-R240/README.md">Read the results</a></header>
+<h1>What must you remember if the question comes later?</h1>
+<p>Two senders each make a series of turns. Each turn comes back to its starting point. Gravity records the energy and loses the direction. A physical memory can keep just enough to compare any two turns.</p>
+<section>
+<div class="sub">01 &nbsp; / &nbsp; The receiver</div>
+<h2>Flip a turn. Watch every answer it changes.</h2>
+<div class="grid">
+<div class="dark"><div class="spread"><strong>Agreement table</strong><button id="reverse">Reverse all</button></div>
+<div id="matrix" aria-label="Comparisons between two lists of turns"></div>
+<div class="scale"><span class="mint">= &nbsp; Agree</span><span class="amber">≠ &nbsp; Differ</span></div>
+<p class="small" id="matrixExplain">Left turns run down the side. Right turns run across the top. Reversing every turn leaves all the answers unchanged.</p></div>
+<div class="light">
+<div class="spread"><label for="n">Turns on each side</label><output id="nV"></output></div>
+<input id="n" type="range" min="1" max="6" value="4">
+<div class="spread"><button id="before" aria-pressed="false">One known pair</button><button id="after" aria-pressed="true">Any pair later</button></div>
+<div class="triplet">
+<div><b id="questions"></b><span>Questions</span></div>
+<div><b id="bits"></b><span>Bits needed</span></div>
+<div><b id="states"></b><span>States</span></div></div>
+<p class="small" id="explain" aria-live="polite"></p>
+<div class="line"></div>
+<div class="spread"><label for="reserve">Minimum axial speed</label><output id="reserveV"></output></div>
+<input id="reserve" type="range" min="0" max="90" step="5" value="0">
+<span class="small">Minimum area cost in single-pair units</span>
+<span class="big" id="budget"></span>
+<span class="caption">The same trains must cross even if only one question matters. The bound is an infimum for ideal turn shapes.</span>
+</div></div></section>
+<section>
+<div class="sub">02 &nbsp; / &nbsp; The physical law</div>
+<h2>How much freedom is left?</h2>
+<p>Keeping signals inside the light cone limits the material response from above. Requiring the material to carry a given load limits it from below. At full capacity the two curves meet.</p>
+<div class="grid"><div class="dark">
+<strong>Allowed material response</strong>
+<svg viewBox="0 0 410 252" class="chart" role="img" aria-label="Load and causality bounds over the tested bias range">
+<g fill="none" stroke="#476773" stroke-width="1"><path d="M42 20V214H393M42 71H393M42 143H393"/></g>
+<path id="fill" fill="#95dfbe" opacity=".20"/><path id="upper" fill="none" stroke="#a9f1d4" stroke-width="3.5"/><path id="lower" fill="none" stroke="#ffd395" stroke-width="2.5" stroke-dasharray="7 4"/>
+<path id="cursor" stroke="#f2efe5" stroke-width="1" stroke-dasharray="3 3"/>
+<circle id="top" r="4" fill="#a9f1d4"/><circle id="bottom" r="3" fill="#ffd395"/>
+<g font-family="system-ui" font-size="13" fill="#cce4e7"><text x="10" y="75">1.0</text><text x="10" y="147">0.5</text><text x="38" y="234">−0.8</text><text x="210" y="234">0</text><text x="367" y="234">0.8</text><text x="160" y="250">Signal bias Q</text></g></svg>
+<div class="scale"><span class="mint">━ &nbsp; Light cone</span><span class="amber">┄ &nbsp; Required load</span></div>
+<p class="small">The response is tested at tension T = 1. The horizontal range ends at the smaller of 0.8 and the load threshold.</p>
+</div>
+<div class="light">
+<div class="spread"><label for="load">Required capacity</label><output id="loadV"></output></div>
+<input id="load" type="range" min="55" max="100" value="90">
+<div class="spread"><label for="bias">Signal bias Q</label><output id="biasV"></output></div>
+<input id="bias" type="range" min="-80" max="80" value="50" step="1">
+<strong>Allowed response at this bias</strong>
+<p class="num" id="interval" aria-live="polite"></p>
+<div class="spread"><button id="full">Full capacity</button><button id="partial">Allow 10% spare</button></div>
+<p class="note small" id="message"></p>
+</div></div></section>
+
+<section>
+<div class="sub">03 &nbsp; / &nbsp; A prediction to check</div>
+<h2>Same gravity. Different probe speeds.</h2>
+<p>Both models deliver the same prepared signals. A weak additional wave travelling along the signals can distinguish their response. Compare its squared speed in the frame where the signals balance.</p>
+<div class="light">
+<div class="spread"><label for="strength">Balanced load S / T</label><output id="strengthV"></output></div>
+<input type="range" min="0" max="99" id="strength" value="50">
+<div class="spread"><span>Square-root law</span><output id="square"></output></div>
+<div class="line"></div>
+<div class="spread"><span>Quadratic alternative</span><output id="alt"></output></div>
+<p id="slow" class="small"></p>
+<div class="note small">The alternative uses V² = 1 − Q − 0.1 Q². An additional quartic term alone would remain invisible at zero bias. The measurements are predictions for specified models. No laboratory data are plotted.</div>
+</div></section>
+<footer><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-27/Inside-R240/Archive.md">Memory and area</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-27/Inside-R240/Selection.md">Selection</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-27/Inside-R240/Gravity.md">Gravity</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-27/Inside-R240/Test.md">Probe test</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-27/Inside-R240/Checks.md">Reproduce</a></footer>
+<p class="caption">Daniel John Murray · The Bounded Observer · R240 · Mathematical models under review</p>
+</main><script>
+const el=id=>document.getElementById(id),put=(id,s)=>el(id).textContent=s,num=id=>Number(el(id).value),fixed=(x,n=3)=>x.toFixed(n);
+let late=true,left=[1,-1,-1,1,-1,1],right=[-1,-1,1,1,-1,1];
+function matrix(){
+ const N=num('n'),grid=el('matrix'),bits=late?2*N-1:1,v=num('reserve')/100;
+ put('nV',N);put('questions',late?N*N:1);put('bits',bits);put('states',2**bits);
+ put('reserveV',fixed(v,2)+' c');put('budget',fixed(N*N*(1+v*v)/(1-v*v),2)+' ×');
+ put('explain',late?'The first row and first column determine the whole table. Their shared corner counts once.':'Only the top-left comparison is requested. The receiver can forget all other answers.');
+ el('before').setAttribute('aria-pressed',String(!late));el('after').setAttribute('aria-pressed',String(late));
+ grid.replaceChildren();grid.style.gridTemplateColumns='repeat('+(N+1)+',1fr)';grid.style.maxWidth=Math.min(365,(N+1)*77)+'px';
+ function tile(s,cls=''){let node=document.createElement('span');node.textContent=s;node.className=cls;grid.append(node);return node}
+ function turn(a,i,t){
+   let node=document.createElement('button');node.textContent=a[i]>0?'↻':'↺';node.id=t+i;
+   node.setAttribute('aria-label',t+' '+(i+1)+(a[i]>0?' clockwise':' counterclockwise')+'. Reverse turn');
+   node.onclick=()=>{a[i]*=-1;matrix();el(t+i).focus({preventScroll:true})};grid.append(node)
+ }
+ tile('L / R','corner');
+ for(let j=0;j<N;j++)turn(right,j,'right')
+ for(let i=0;i<N;i++){
+   turn(left,i,'left')
+   for(let j=0;j<N;j++){
+     let yes=left[i]===right[j],cell=tile(yes?'=':'≠',yes?'like':'unlike');
+     cell.style.opacity=late||i+j===0?'1':'.34';
+     cell.setAttribute('aria-label','Left '+(i+1)+' and right '+(j+1)+(yes?' agree':' differ'))
+   }
+ }
+}
+function law(){
+ const L=num('load')/100;
+ el('bias').max=Math.min(80,num('load')-1);
+ let q=num('bias')/100;
+ const X=q=>42+(q+.8)*351/1.6,Y=y=>214-143*y,hi=q=>Math.sqrt(1-q),lo=q=>1-L+Math.sqrt(Math.max(0,L*(L-q)));
+ let path=f=>Array.from({length:161},(_,i)=>{let z=-.8+(Math.min(.8,L)+.8)*i/160;return fixed(X(z),2)+' '+fixed(Y(f(z)),2)});
+ let a=path(hi),b=path(lo);el('upper').setAttribute('d','M'+a.join('L'));el('lower').setAttribute('d','M'+b.join('L'));
+ el('fill').setAttribute('d','M'+a.concat(b.reverse()).join('L')+'Z')
+ el('cursor').setAttribute('d','M'+X(q)+' 20V214');
+ for(let [id,f] of [['top',hi],['bottom',lo]]){el(id).setAttribute('cx',X(q));el(id).setAttribute('cy',Y(f(q)))}
+ put('loadV',Math.round(100*L)+'%');put('biasV',fixed(q,2));
+ put('interval',fixed(lo(q),6)+' – '+fixed(hi(q),6));
+ put('message',L===1?'One response survives these two tests throughout this interval. The assumed class of materials still matters.':q===0?'All curves coincide at zero bias because they share the same background calibration.':'There is room for more than one response. The width here is '+fixed(hi(q)-lo(q),6)+'.');
+}
+function probe(){
+ const x=num('strength')/100,y=1.4*x;
+ put('strengthV',fixed(x,2));put('square',fixed((1-x)/(1+x),6));put('alt',y<1?fixed((1-y)/(1+y),6):'Unstable')
+ put('slow',y>=1?'The alternative has crossed its stability threshold. The first model remains below its own threshold.':'Values are squared speeds in light units. The slower mode loses speed as the load increases.');
+}
+el('before').onclick=()=>{late=false;matrix()};el('after').onclick=()=>{late=true;matrix()};
+el('reverse').onclick=()=>{left=left.map(v=>-v);right=right.map(v=>-v);matrix()};
+for(let id of ['n','reserve'])el(id).oninput=matrix;
+for(let id of ['bias','load'])el(id).oninput=law;
+el('strength').oninput=probe;
+el('full').onclick=()=>{el('load').value=100;law()};el('partial').onclick=()=>{el('load').value=90;law()};
+matrix();law();probe()
+</script></body></html>

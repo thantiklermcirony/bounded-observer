@@ -1,0 +1,88 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Between the measured directions · R246</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ee;color:#102e36;font:16px/1.54 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1080px;margin:auto;padding:30px clamp(12px,3.6vw,46px)}header{padding:6px 0 24px}
+.kick,.eyebrow{font-size:12px;font-weight:750;letter-spacing:.12em;text-transform:uppercase;color:#446a67}h1,h2,h3{margin:.32em 0 .4em;font-weight:500;line-height:1.08;letter-spacing:-.025em;text-wrap:balance;font-family:Georgia,serif}h1{font-size:clamp(40px,6.8vw,72px)}h2{font-size:clamp(28px,4vw,40px)}h3{font:700 18px/1.35 system-ui}p{max-width:78ch;margin:8px 0 16px}
+.lead{font-size:clamp(16px,2.1vw,20px);line-height:1.45;max-width:72ch}nav,.chips,.legend{display:flex;flex-wrap:wrap;align-items:center;gap:9px 12px}nav{gap:7px 22px;font-size:15px}a{color:#05685b;text-underline-offset:3px}
+section{background:#fffefa;padding:clamp(15px,3vw,30px);border:1px solid #d5ded9;border-radius:17px;margin-bottom:20px}label{display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap;font-weight:650}
+output{color:#016653;font-weight:700}input{width:100%;height:22px;margin:9px 0 14px;accent-color:#00725d;cursor:pointer}
+button{border-radius:22px;padding:7px 14px;border:1px solid #bbcbc4;color:#16423f;background:#f1f6f3;font:600 14px/1.5 system-ui;cursor:pointer}button:hover{background:#d9ece5}button:focus-visible,input:focus-visible{outline:3px solid #a45b1a;outline-offset:2px}.chips{margin:0 0 18px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(15px,3vw,30px);margin:16px 0;align-items:center}
+.dark{padding:20px 23px;border-radius:12px;background:#12373d;color:white}
+.dark small,.dark .eyebrow{color:#bedad3}.big{display:block;font:normal clamp(44px,6vw,70px)/1.1 Georgia;color:#bef4d7;margin:4px 0 10px}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.metrics>div,.read{background:#eff3ed;border-radius:10px;padding:10px 14px;min-width:0}
+.metrics b,.read b{display:block;font-size:14px}.metrics output,.read output{font-size:clamp(21px,3vw,29px)}
+figcaption,small,footer,.legend,.hint{font-size:14px;color:#425f60}.legend{font-weight:650}.legend span:before{content:"";display:inline-block;width:10px;height:10px;background:currentColor;border-radius:3px;margin-right:6px}
+.green{color:#006957}.gold{color:#ac500f}.slate{color:#56529b}figure{margin:0}svg{display:block;width:100%;height:auto}figcaption{margin:6px 0 12px}
+.alert{padding:12px 15px;background:#e6f3eb;border-left:4px solid #057660;border-radius:4px;max-width:none}.bad{border-color:#b55412;background:#fff2e7}
+hr{border:none;border-top:1px solid #d5ded9;margin:22px 0}
+
+
+
+#tip{font-size:15px}.big{font-size:43px}svg text{font:12px system-ui;fill:#163c41}
+#range{font-size:clamp(28px,4vw,41px)}.chips button[aria-pressed=true]{background:#12373d;color:white}
+@media(max-width:700px){.grid,.metrics{grid-template-columns:1fr}.metrics>div{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}.dark{padding:14px}.big{font-size:34px}}
+</style></head><body><main>
+<header><div class="kick">Bounded Observer &nbsp; / &nbsp; R246 &nbsp; / &nbsp; Geometry</div>
+<h1>Between the measured directions</h1>
+<p class="lead">A square can pass two tests of roundness along both diagonals. Turn the instrument halfway to the next corner and the missing width becomes visible.</p>
+<nav><a href="Shape.md">Read the proof</a><a href="Finite.md">Sampling limits</a><a href="Checks.md">Verify</a></nav></header>
+<section><div class="eyebrow">01 &nbsp; / &nbsp; Find the hidden corners</div>
+<div class="grid"><figure><svg viewBox="-180 -180 360 360" role="img" aria-label="A regular polygon inside its comparison circle with two parallel supporting lines and a projection arrow">
+<circle r="125" fill="#eef4ee" stroke="#6f918d" stroke-dasharray="4 4"/>
+<polygon id="poly" fill="#b9e5ce" stroke="#006957" stroke-width="2"/>
+<g id="dots"></g><g id="turn">
+<g id="ends" stroke="#ad510c" stroke-width="2"></g>
+<path id="stick" stroke="#113e43" stroke-width="3"/><path id="head" fill="#113e43"/>
+</g><circle r="3" fill="#113e43"/></svg>
+<figcaption>Green dots carry equal weight. The orange lines enclose the projection along the arrow. The dashed circle has the same mean and covariance.</figcaption></figure>
+<div><label for="sides">Sides <output id="m"></output></label><input type="range" min="4" max="40" step="2" value="4" id="sides">
+<label for="angle">Rotation <output id="deg"></output></label><input type="range" min="0" max="100" step="1" value="0" id="angle">
+<div class="chips"><button id="vertex">Through a vertex</button><button id="side">Across a side</button></div>
+<div class="dark"><div class="eyebrow">Missing width</div><output class="big" id="miss"></output><small id="tip" aria-live="polite"></small></div></div></div>
+<div class="metrics"><div><b>Half-width</b><output id="radius"></output></div><div><b>First moment A</b><output id="one"></output></div><div><b>Second contrast B</b><output id="two"></output></div></div>
+<p>The calculation projects each dot separately. These are the two limiting moments of the specified wave model. Other measurements can still reveal the polygon.</p></section>
+<section><div class="eyebrow">02 &nbsp; / &nbsp; What full coverage would buy</div>
+<h2>How close to an ellipsoid?</h2>
+<p>Now suppose every direction has been checked. Give both corrected moments the same bound, including errors in the detector and the frequency filter. This is a separate hypothetical example.</p>
+<div class="chips"><button id="plane">Two spatial dimensions</button><button id="space">Three spatial dimensions</button></div>
+<label for="bound">Maximum absolute moment <output id="val"></output></label><input id="bound" type="range" min="0" max="25" step="1" value="1">
+<div class="dark"><div class="eyebrow">Allowed support relative to the fitted ellipsoid</div><output id="range" class="big"></output><small id="cost"></small></div>
+<p>Exact zero forces the convex section to be an ellipsoid. It still leaves freedom in how much weight each direction carries. The result assumes positive angular weights, known projection endpoints and a specific frequency law.</p>
+</section><footer>Daniel John Murray · Research draft · Constructed examples · <a href="README.md">Research guide</a></footer></main>
+<script>
+const e=id=>document.getElementById(id),π=Math.PI
+function choose(a,b,value){e(a).setAttribute('aria-pressed',String(value));e(b).setAttribute('aria-pressed',String(!value))}
+function draw(){
+ const n=+e('sides').value,f=+e('angle').value/100,angle=π*f/n
+ const dots=Array.from({length:n},(_,k)=>[Math.cos(2*π*k/n),Math.sin(2*π*k/n)])
+ const xs=dots.map(([x,y])=>x*Math.cos(angle)+y*Math.sin(angle)),h=Math.max(...xs),l=Math.min(...xs)
+ const r=(h-l)/2,mu=(h+l)/2,us=xs.map(x=>(x-mu)/r)
+ const moment=g=>Math.abs(us.reduce((s,u)=>s+g(u)/n,0))
+ e('poly').setAttribute('points',dots.map(([x,y])=>[125*x,125*y].join(',')).join(' '))
+ e('dots').innerHTML=dots.map(([x,y])=>'<circle r="3.4" cx="'+125*x+'" cy="'+125*y+'" fill="#006957"/>').join('')
+ e('turn').setAttribute('transform','rotate('+angle*180/π+')')
+ e('ends').innerHTML=[h,l].map(t=>'<line x1="'+125*t+'" x2="'+125*t+'" y1="-102" y2="102"/>').join('')
+ e('stick').setAttribute('d','M0 0 H'+(125*h-5));e('head').setAttribute('d','M'+125*h+' 0 l-12 6 v-12 Z')
+ e('m').textContent=n;e('deg').textContent=(180*f/n).toFixed(2)+'°'
+ e('radius').textContent=r.toFixed(5);e('one').textContent=moment(u=>u).toFixed(5)
+ e('two').textContent=moment(u=>2*u*u-1).toFixed(5)
+ e('miss').textContent=(100*(1-r)).toFixed(3)+'%'
+ e('tip').textContent=f===0?'Both moments agree with the circle in this direction.':f===1?'The missing width is largest in this direction.':'The centre agrees. The second reading detects the lost width.'
+ e('vertex').setAttribute('aria-pressed',String(f===0));e('side').setAttribute('aria-pressed',String(f===1))
+}
+function show(s){
+ choose('plane','space',s===2)
+ const a=+e('bound').value/100
+ const l=(1-a)/Math.sqrt(1+(s-1)*a),u=(1+a)/Math.sqrt(1-(s-1)*a-s*a*a)
+ e('val').textContent=a.toFixed(2);e('range').textContent=(100*l).toFixed(2)+'% to '+(100*u).toFixed(2)+'%'
+ const k=s===2?π/Math.acos(l/u):2/(1-l/u)
+ e('cost').textContent=a===0?'No finite set of rays can give that convex body.':'At least '+Math.ceil(k)+' distinct rays would be needed by the cap area bound.'
+}
+let s=3
+for(const i of ['sides','angle'])e(i).oninput=draw
+e('side').onclick=()=>{e('angle').value=100;draw()};e('vertex').onclick=()=>{e('angle').value=0;draw()}
+e('plane').onclick=()=>show(s=2);e('space').onclick=()=>show(s=3);e('bound').oninput=()=>show(s)
+draw();show(s)
+</script></body></html>

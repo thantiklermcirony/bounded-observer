@@ -1,5 +1,16 @@
 # What follows from the law?
 
+**[R237–R251 · What changes when the observer changes the experiment?](../papers/relay-2026-12-27/README.md)**
+
+| Inference | What the calculation needs |
+|---|---|
+| [Finite detector obstruction](../papers/relay-2026-12-27/Inside-R245/Review.md) | Real translation space, the global sign rule, a nonzero finite spectral measure and independent frequency directions. A finite local record alone places no bound on total space. |
+| [One clock and one receiver](../papers/relay-2026-12-27/Inside-R249/Apparatus.md) | A supplied layered array, static couplings, a known initial preparation and a blank memory. |
+| [Capacity from monitored returns](../papers/relay-2026-12-27/Inside-R250/Return.md) | Reversible steps, a calibrated visible sector, uniform fresh starts and measurements after each step. The [exact large example](../papers/relay-2026-12-27/Inside-R250/Sharp.md) allows unrestricted hidden rotations. |
+| [Balance in a frequency band](../papers/relay-2026-12-27/Inside-R251/Balance.md) | Commuting local counts, passive state, conserved local charge, upper bounds on the two discarded ends and separate accounting for zero-energy transitions. Charge assignments and a universal speed remain open. |
+
+[Lean coverage for the 15 studies](../proofs/relay237.md) · [What the same ground state can hide](../papers/relay-2026-12-27/Inside-R251/Clocks.md)
+
 **[R192–R236 · What does the instrument have to supply?](../papers/relay-2026-12-26/README.md)**
 
 | Inference | Required input and boundary |

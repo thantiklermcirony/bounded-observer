@@ -1,4 +1,10 @@
-# What changed through 26 December 2026
+# What changed through 27 December 2026
+
+## A signal that goes missing
+
+[R237–R251](../papers/relay-2026-12-27/README.md) add 15 studies, 15 interactive models and 343 Lean statements. Begin with the [receiver](../papers/relay-2026-12-27/R250.md) and the [two rings](../papers/relay-2026-12-27/R251.md). The same prepared signal can hide very different memory requirements. The same ground state can hide very different dynamics. The new [finite light-cone analysis](../papers/relay-2026-12-27/Inside-R245/Review.md) identifies exactly what a finite detector can rule out in the R225 argument.
+
+[Evidence and limits](../papers/relay-2026-12-27/CHECKS.md) · [Formal coverage](../proofs/relay237.md) · [Source archive](../papers/Bounded-Observer-R237-R251.zip)
 
 ## What can the observer actually measure?
 

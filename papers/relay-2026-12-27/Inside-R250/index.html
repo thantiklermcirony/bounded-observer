@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How much space does silence require? · R250</title><style>
+
+*{box-sizing:border-box}body{margin:0;background:#f5f3ee;color:#102e36;font:16px/1.54 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1080px;margin:auto;padding:30px clamp(12px,3.6vw,46px)}header{padding:6px 0 24px}
+.kick,.eyebrow{font-size:12px;font-weight:750;letter-spacing:.12em;text-transform:uppercase;color:#446a67}h1,h2,h3{margin:.32em 0 .4em;font-weight:500;line-height:1.08;letter-spacing:-.025em;text-wrap:balance;font-family:Georgia,serif}h1{font-size:clamp(40px,6.8vw,72px)}h2{font-size:clamp(28px,4vw,40px)}h3{font:700 18px/1.35 system-ui}p{max-width:78ch;margin:8px 0 16px}
+.lead{font-size:clamp(16px,2.1vw,20px);line-height:1.45;max-width:72ch}nav,.chips,.legend{display:flex;flex-wrap:wrap;align-items:center;gap:9px 12px}nav{gap:7px 22px;font-size:15px}a{color:#05685b;text-underline-offset:3px}
+section{background:#fffefa;padding:clamp(15px,3vw,30px);border:1px solid #d5ded9;border-radius:17px;margin-bottom:20px}label{display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap;font-weight:650}
+output{color:#016653;font-weight:700}input{width:100%;height:22px;margin:9px 0 14px;accent-color:#00725d;cursor:pointer}
+button{border-radius:22px;padding:7px 14px;border:1px solid #bbcbc4;color:#16423f;background:#f1f6f3;font:600 14px/1.5 system-ui;cursor:pointer}button:hover{background:#d9ece5}button:focus-visible,input:focus-visible{outline:3px solid #a45b1a;outline-offset:2px}.chips{margin:0 0 18px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(15px,3vw,30px);margin:16px 0;align-items:center}
+.dark{padding:20px 23px;border-radius:12px;background:#12373d;color:white}
+.dark small,.dark .eyebrow{color:#bedad3}.big{display:block;font:normal clamp(44px,6vw,70px)/1.1 Georgia;color:#bef4d7;margin:4px 0 10px}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.metrics>div,.read{background:#eff3ed;border-radius:10px;padding:10px 14px;min-width:0}
+.metrics b,.read b{display:block;font-size:14px}.metrics output,.read output{font-size:clamp(21px,3vw,29px)}
+figcaption,small,footer,.legend,.hint{font-size:14px;color:#425f60}.legend{font-weight:650}.legend span:before{content:"";display:inline-block;width:10px;height:10px;background:currentColor;border-radius:3px;margin-right:6px}
+.green{color:#006957}.gold{color:#ac500f}.slate{color:#56529b}figure{margin:0}svg{display:block;width:100%;height:auto}figcaption{margin:6px 0 12px}
+
+.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+button[aria-pressed="true"]{background:#10534f;color:white}
+.rail{height:22px;background:#e0e3dc;border-radius:5px;overflow:hidden;margin:5px 0 14px}
+.rail>div{background:#096d5c;height:100%}#bar2{background:#b5571e}
+.barhead{display:flex;justify-content:space-between;flex-wrap:wrap;font-weight:600;font-size:14px}
+.barhead output{color:inherit}.chips{gap:7px}
+.dark output{color:#bef4d7}.big{font-size:clamp(30px,5vw,60px);letter-spacing:-.03em}
+#curve{width:100%;height:250px}#cap{font-size:22px}#shown{margin-top:12px}
+#verdict{padding:13px;border-radius:7px;background:#e8f3ec;color:#153934;line-height:1.45;font-size:15px}
+#verdict[data-test="out"]{background:#ffebdc;color:#753613}
+@media(max-width:740px){.grid,.metrics{grid-template-columns:1fr}.dark{padding:16px}.chips{gap:6px}h1{font-size:38px}}
+</style></head>
+<body><main>
+<header><div class="kick">The Bounded Observer &nbsp; / &nbsp; R250 &nbsp; / &nbsp; 27 Dec 2026</div>
+<h1>How much space does silence require?</h1>
+<p class="lead">Two receivers deliver the same message. One has nearly 80 times as many possible carrier positions. What can the observer do to tell them apart?</p>
+<nav><a href="README.md">Guide</a><a href="Launch.md">Two machines</a><a href="Return.md">Theorem</a><a href="Sharp.md">Proof of equality</a><a href="Test.md">Experiment</a><a href="Reverse.md">Reversible test</a><a href="Checks.md">Checks</a></nav></header>
+<section><div class="eyebrow">01 &nbsp; / &nbsp; Change the launch</div>
+<h2>One wave hides the difference</h2>
+<div class="grid">
+<div><p>Send a wave through 256 steps, then count anything on the fast output before collection. The compact device carries its hidden rails alongside the front.</p>
+<div class="chips"><button id="wave" aria-pressed="true">Prepared wave</button><button id="site" aria-pressed="false">Middle site</button></div>
+<small>Both starts are at the flight entrance. No intermediate measurements. The compact layout changes the route geometry.</small></div>
+<div class="read" aria-live="polite">
+<div class="barhead green">Fresh escapes <output id="fast1"></output></div><div class="rail"><div id="bar1"></div></div>
+<div class="barhead gold">Reused rails <output id="fast2"></output></div><div class="rail"><div id="bar2"></div></div>
+<div id="diff"></div></div></div></section>
+<section><div class="eyebrow">02 &nbsp; / &nbsp; Watch for a return</div>
+<h2>How small could the device be?</h2>
+<p>Insert a signal at a uniformly random step and port. If it goes hidden immediately, watch for its first return. All other trials score zero. The graph gives the smallest possible return rate for each hidden dimension with free internal mixing.</p>
+<div class="grid"><div>
+<label for="capacity">Hidden modes <output id="cap"></output></label>
+<input type="range" id="capacity" min="269" max="68864" value="538">
+<div class="chips"><button id="few">538</button><button id="half">Half</button><button id="almost">90%</button><button id="all">Full</button></div>
+<label for="trials">Trials with no return <output id="sample"></output></label>
+<input type="range" id="trials" min="0" max="9" value="1">
+<small>Choose the trial count before testing. Assumes ideal monitoring and independent resets. No laboratory observations are shown.</small>
+</div><div class="dark" aria-live="polite"><div class="eyebrow">Minimum return per trial</div><output class="big" id="floor"></output>
+<div>Chance of all quiet at most <output id="miss"></output></div>
+<p id="shown">A quiet run sets a 95% lower bound of <output id="limit"></output> hidden modes.</p>
+<div id="verdict"></div></div></div>
+<figure><canvas id="curve" role="img" aria-label="Minimum return probability falls from just below 50 percent to zero as hidden dimension increases."></canvas><figcaption>The curve uses 269 visible modes and 256 steps. The dashed vertical marks the lower bound after a quiet run. The dot marks your chosen device. Extra locality conditions can raise the minimum. The last missing modes are difficult to resolve.</figcaption></figure>
+</section>
+<section><div class="eyebrow">03 &nbsp; / &nbsp; A smaller test</div><h2>Two paths, two steps</h2>
+<p>For the smaller clipped device, the first return has a simple minimum. The same tester can distinguish two, three and four hidden dimensions if it has access to the individual steps.</p>
+<div class="metrics"><div><b>Two hidden modes</b><output>15.625%</output><br>18 silent trials</div><div><b>Three hidden modes</b><output>2.9841%</output><br>99 silent trials</div><div><b>Four hidden modes</b><output>0%</output><br>Silence possible</div></div>
+<small>Each trial total is the first for which silence rejects that upper capacity at 5% under ideal conditions. <a href="Test.md">Calibration, apparatus and finite errors</a></small></section>
+<footer>Numerical illustration of a finite unitary model. The clock and tester require additional hardware. <a href="bounds.txt">Certified values</a> · <a href="bench.txt">Small-device simulation</a></footer>
+</main><script>
+
+const el=s=>document.getElementById(s), put=(id,value)=>el(id).textContent=value, fmt=x=>x.toLocaleString("en-US")
+const n=256,W=269,N=n*W,b=[0],B=[0],P=[0],modes=[1,5,10,25,50,100,500,1000,10000,1000000]
+for(let i=1;i<=W;i++){b[i]=-2*Math.log(Math.cos(i*Math.PI/539)); B[i]=B[i-1]+b[i];P[i]=P[i-1]-Math.expm1(-b[i])}
+function rate(D){
+ if(D>=N)return 0
+ for(let r=W;r>=1;r--){
+   let d=D-n*(W-r),h=n*B[r]/d
+   if(b[r]<=h)return Math.max(0,(n*P[r]+d*Math.expm1(-h))/N)
+ }
+ throw Error("Invalid budget")
+}
+function threshold(m){
+ let l=W-1,r=N
+ while(r-l>1){let j=Math.floor((r+l)/2);if(m*Math.log1p(-rate(j))<=Math.log(.05))l=j;else r=j}
+ return r
+}
+function launch(site){
+ el('wave').setAttribute('aria-pressed',!site);el('site').setAttribute('aria-pressed',site)
+ let a=site?[3.5244635,25.6181311]:[99.1340805,99.1340805]
+ a.forEach((v,i)=>{put('fast'+(i+1),v.toFixed(4)+'%');el('bar'+(i+1)).style.width=v+'%'})
+ put('diff',site?'The two outputs differ by 22.09 percentage points.':'Both designs agree for the prepared launch.')
+}
+function plot(D,t){
+ let c=el('curve'),w=c.clientWidth,h=c.clientHeight,k=window.devicePixelRatio||1
+ c.width=w*k;c.height=h*k
+ let p=c.getContext('2d');p.scale(k,k)
+ let x=d=>46+(w-60)*(d-W)/(N-W),y=r=>h-48-r*370
+ p.font='12px system-ui';p.fillStyle='#466065';p.textAlign='right'
+ for(let i=0;i<=5;i++){let l=y(i/10)
+ p.fillText(i*10+'%',39,l+4);p.strokeStyle='#d1dad6';p.beginPath();p.moveTo(46,l);p.lineTo(w-14,l);p.stroke()}
+ p.textAlign="left";p.fillText('269',46,h-28);p.textAlign="right";p.fillText('68,864',w-14,h-28)
+ p.textAlign="center";p.fillText("Hidden modes",w/2+10,h-7)
+ p.lineWidth=3;p.strokeStyle='#006957';p.beginPath()
+ for(let i=0;i<=360;i++){
+   let d=Math.round(W+i*(N-W)/360);p.lineTo(x(d),y(rate(d)))
+ }
+ p.stroke();p.strokeStyle='#775694';p.setLineDash([5,4]);p.lineWidth=2;p.beginPath()
+ p.moveTo(x(t),8);p.lineTo(x(t),h-43);p.stroke()
+ p.fillStyle='#ac500f';p.beginPath();p.arc(x(D),y(rate(D)),6,0,2*Math.PI);p.fill()
+}
+function draw(){
+ let D=Number(el("capacity").value),m=modes[Number(el("trials").value)],r=rate(D),t=threshold(m),q=Math.exp(m*Math.log1p(-r))
+ put("cap",fmt(D));put("sample",fmt(m));put("limit",fmt(t))
+ put("floor",r===0?"0%":r<1e-6?"<0.0001%":(100*r).toFixed(4)+"%")
+ put("miss",q<1e-6?"<0.0001%":(q*100).toFixed(4)+"%")
+ put('verdict',D<t?'Silence would rule out this capacity at the 5% level.':'Silence is compatible with this capacity at the 5% level.')
+ el("verdict").dataset.test=D<t?'out':'in'
+ plot(D,t)
+}
+el('wave').onclick=()=>launch(false);el('site').onclick=()=>launch(true)
+for(let [id,d] of [['few',538],['half',34432],['almost',61977],['all',68864]])el(id).onclick=()=>{el("capacity").value=d;draw()}
+el('trials').oninput=el("capacity").oninput=draw
+window.addEventListener("resize",draw)
+launch(false);draw()
+</script></body></html>

@@ -2,7 +2,7 @@
 
 # The Bounded Observer
 
-**Daniel John Murray · Ongoing research through R236 · 26 December 2026**
+**Daniel John Murray · Ongoing research through R251 · 27 December 2026**
 
 Before writing down what the world is made of, ask what someone inside it can do. Send a signal. Receive a return. Keep a mark. Compare it with another. **What mathematical structure must those comparisons have?**
 
@@ -10,9 +10,32 @@ Before writing down what the world is made of, ask what someone inside it can do
 
 [**Read the exact law**](papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L107) · [Where the size comes from](papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L215) · [Lean proof in both directions](papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L257) · [Prior work](papers/one-law-2026-12-17/REVIEWER_GUIDE.md)
 
-[**Explore the research through 26 December**](https://thantiklermcirony.github.io/bounded-observer/records.html) · [R01–R13](papers/records-2026-12-22/ORDER.md) · [R14](papers/witness-2026-12-22/README.md) · [R15](papers/window-2026-12-22/README.md) · [R16–R22](papers/memory-2026-12-23/README.md) · [R23–R36](papers/renewal-2026-12-23/README.md) · [R37–R40](papers/motion-2026-12-23/README.md) · [R41–R77](papers/measure-2026-12-24/README.md) · [R78–R101](papers/return-2026-12-24/README.md) · [R102–R116](docs/observation/README.md) · [R117–R127](docs/holding/README.md) · [R128–R140](docs/signal/README.md) · [R141–R191](papers/relay-2026-12-25/README.md) · [R192–R236](papers/relay-2026-12-26/README.md) · [Search the proofs](https://thantiklermcirony.github.io/bounded-observer/records.html#find) · [Reproduce R117–R127](papers/records-2026-12-25/CHECKS.md)
+[**Explore the research through 27 December**](https://thantiklermcirony.github.io/bounded-observer/records.html) · [R01–R13](papers/records-2026-12-22/ORDER.md) · [R14](papers/witness-2026-12-22/README.md) · [R15](papers/window-2026-12-22/README.md) · [R16–R22](papers/memory-2026-12-23/README.md) · [R23–R36](papers/renewal-2026-12-23/README.md) · [R37–R40](papers/motion-2026-12-23/README.md) · [R41–R77](papers/measure-2026-12-24/README.md) · [R78–R101](papers/return-2026-12-24/README.md) · [R102–R116](docs/observation/README.md) · [R117–R127](docs/holding/README.md) · [R128–R140](docs/signal/README.md) · [R141–R191](papers/relay-2026-12-25/README.md) · [R192–R236](papers/relay-2026-12-26/README.md) · [R237–R251](papers/relay-2026-12-27/README.md) · [Search the proofs](https://thantiklermcirony.github.io/bounded-observer/records.html#find) · [Reproduce R117–R127](papers/records-2026-12-25/CHECKS.md)
 
 <!-- observation:begin -->
+## Can two worlds agree at rest and disagree in motion?
+
+**R251 · Yes, in an explicit family of finite quantum rings.** Every measurement on the ground state agrees. So does the mean energy cost of every local charge twist. Yet one travelling response can become so slow that a detector sees only its partner.
+
+[**Try the two rings**](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R251/index.html) · [How the example works](papers/relay-2026-12-27/Inside-R251/Clocks.md) · [Three readings that separate them](papers/relay-2026-12-27/Inside-R251/Static.md) · [Lean and numerical checks](papers/relay-2026-12-27/Inside-R251/Checks.md)
+
+**R250 · How much space does silence require?** Two receivers give the same answer for a prepared wave. One uses nearly 80 times as many carrier positions. A different launch separates them. With access to each step, a return test puts a lower bound on hidden memory. The smaller design changes which paths can rejoin the signal.
+
+[**Change the launch**](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R250/index.html) · [Return theorem](papers/relay-2026-12-27/Inside-R250/Return.md) · [When the bound is exact](papers/relay-2026-12-27/Inside-R250/Sharp.md) · [Two-step experiment](papers/relay-2026-12-27/Inside-R250/Test.md)
+
+| Follow the argument | What changes |
+|---|---|
+| [R237–R244 · The measuring instrument](papers/relay-2026-12-27/R244.md) | A wave can pass while a change remains in the material used to measure it. |
+| [R245–R248 · The light cone](papers/relay-2026-12-27/Inside-R245/Review.md) | A finite record, a finite field of view and finite spectral weight impose different restrictions. [Read the short paper](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R245/Detector.pdf). |
+| [R249 · The clock and the receiver](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R249/index.html) | A single excitation carries a quantum message through an array that also keeps time. |
+
+**Research status.** These are model results. The 15 studies include 343 Lean statements covering selected steps. The complete arguments need independent review. A universal speed and the particle content of nature remain open.
+
+[**R237–R251 in order**](papers/relay-2026-12-27/README.md) · [15 interactive studies](https://thantiklermcirony.github.io/bounded-observer/records.html#records237) · [Proof guide](proofs/relay237.md) · [Full archive](papers/Bounded-Observer-R237-R251.zip) · [SHA-256](papers/Bounded-Observer-R237-R251.zip.sha256)
+
+<details>
+<summary>R192–R236 · Geometry, matter, gravity and the cost of a record</summary>
+
 ## What can a detector learn when it also gravitates?
 
 **R236 · Two waves begin with the same energy.** One changes the shape of space. The other travels in a material field. A detector interacts with the material wave. That changes the motion of the wave and the geometry the detector inhabits.
@@ -28,6 +51,8 @@ In this reduced quantum model, **the detector can keep a reliable bit while the 
 | [Can clocks determine the form of gravity?](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R235/index.html) | [R234](papers/relay-2026-12-26/Inside-R234/Resolution.md) and [R235](papers/relay-2026-12-26/Inside-R235/Clocks.md) recover the Einstein energy expression up to constants under assumptions about geometry, locality and resolution. Rapid waves can evade finite sampling. |
 
 [**R192–R236 in order**](papers/relay-2026-12-26/README.md) · [All 44 interactive studies](https://thantiklermcirony.github.io/bounded-observer/records.html#waves) · [Lean coverage](proofs/relay192.md) · [Download all 45 studies](papers/Bounded-Observer-R192-R236.zip) · [SHA-256](papers/Bounded-Observer-R192-R236.zip.sha256)
+
+</details>
 
 <details>
 <summary>R188–R191 · When can a clock restart?</summary>
@@ -718,7 +743,7 @@ The [18 December experiments](experiments/2026-12-18-records/README.md) ask whet
 
 **Gravity.** A conditional first-order equation near a rest state depends on an additional agreement between two measurements. The critical open task is to predict the body’s response and the boundary response independently in the same system. [What remains open](papers/from-inside-2026-12-17/WHAT_IS_LEFT.md)
 
-The [proof index](proofs/README.md) covers **13,948 public theorems and lemmas across 1,345 Lean files** and lists 19 private helpers separately. The [new studies](proofs/signal.md) link each Lean source to its saved report. Several statements can support a single result. The [R78–R101 verification guide](papers/return-2026-12-24/CHECKS.md) separates the local checks from the main Lean workflows.
+The [proof index](proofs/README.md) covers **14,291 public theorems and lemmas across 1,360 Lean files** and lists 19 private helpers separately. The [new studies](proofs/signal.md) link each Lean source to its saved report. Several statements can support a single result. The [R78–R101 verification guide](papers/return-2026-12-24/CHECKS.md) separates the local checks from the main Lean workflows.
 
 This is a research programme awaiting independent review. A theorem checks an implication. Nature still has to meet its assumptions. The [register](registry/claims.json) separates **P** proved under stated conditions, **D** derivation awaiting review, **H** testable hypothesis and **F** failed extension. It covers selected claims. Failures retain their names.
 
