@@ -52,7 +52,7 @@ def releases(prefix=""):
 
 
 LAW = releases("one-law")[-1]           # the folder of the One Law release
-RELAY_DAY = "2026-12-27"  # R237–R251 and public entry points
+RELAY_DAY = "2026-12-28"  # R252–R308 and public entry points
 NEWEST = max(releases()[-1].name[-10:], RELAY_DAY)
 
 

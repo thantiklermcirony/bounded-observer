@@ -32,7 +32,37 @@ def signal_panel(profile):
     relay=base+'papers/relay-2026-12-25/'
     waves=base+'papers/relay-2026-12-26/'
     latest=base+'papers/relay-2026-12-27/'
-    text=f"""## Can two worlds agree at rest and disagree in motion?
+    reader=base+'papers/relay-2026-12-28/'
+    image=(d.RAW if profile else '')+'site/media/r308-timing.svg'
+    text=f"""## What would a theory of everything have to show?
+
+**The goal is to explain the world and the observers it contains from one mathematical starting point.** Every clock, memory and measuring instrument must be possible under the laws it helps us discover. The programme asks which features of reality follow from that requirement and where an extra physical assumption still enters.
+
+[**The whole programme in one guide**]({base}docs/programme-overview.md) · [The starting law]({base}papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L257) · [Assumptions]({base}docs/assumptions.md) · [Claims and failures]({base}docs/claims.md)
+
+## Can a reader learn more by looking less often?
+
+**R308 · Three bursts reach 92.79% at the same deadline where continuous visits reach 62.20%.** A moving reader takes a sample from a 32-site quantum ring. Each visit changes the field. At the chosen clock rate three waves look almost alike. Pauses let their phases separate.
+
+[![Bell recovery at 403,070 ticks. Three bursts reach 92.79 percent and visits on every tick reach 62.20 percent.]({image})]({site}records/Inside-R308/index.html)
+
+[**Try both schedules**]({site}records/Inside-R308/index.html) · [Why timing matters]({base}docs/relay252/Inside-R308/Scaling.md) · [Proposed experiment]({base}docs/relay252/Inside-R308/Timing.md) · [Reproduce the calculation]({base}docs/relay252/Inside-R308/Checks.md)
+
+| Follow the question | What the mathematics establishes |
+|---|---|
+| [Can one clock reveal geometry?]({reader}Inside-R254/README.md) | In three spatial dimensions, a family of round-trip agreements in relatively moving laboratories forces a Lorentz cone under explicit relay assumptions. Finite samples leave rivals. |
+| [Can memory constrain motion?]({base}docs/relay252/Inside-R300/README.md) | Optimal storage for a late choice of question forces three anticommuting readouts in one device. Turning those answers into motion needs an additional rule. |
+| [How much of the past must one reader hold?]({base}docs/relay252/Inside-R307/README.md) | Across 6,336 boundary comparisons on eight states, every choice of six qubits falls short of a 90% Bell score. Every seven can pass. |
+| [Can several people ask together?]({base}docs/relay252/Inside-R308/Tight.md) | With two old and two fresh qubits the best score for either requested partner is 75%. Requiring both outputs together reduces the best guarantee per partner to 62.5%. |
+
+**Research status.** R252–R308 add 57 studies with 1,629 selected Lean statements. The clock and memory results are calculations in specified models. The programme has yet to derive one universal dynamics, the contents of our universe or subjective experience. Independent tests and reviews are welcome.
+
+[**Read all 57 studies**]({reader}README.md) · [Typeset mathematics for R298–R308]({base}docs/relay252/README.md) · [Interactive collection]({site}records.html#records252) · [Proof directory]({base}proofs/relay252.md) · [Checks]({reader}CHECKS.md) · [Download ZIP]({d.REPO}/raw/refs/heads/main/papers/Bounded-Observer-R252-R308.zip) · [SHA-256]({base}papers/Bounded-Observer-R252-R308.zip.sha256)
+
+<details>
+<summary>R237–R251 · Detectors, hidden signals and the cost of a record</summary>
+
+## Can two worlds agree at rest and disagree in motion?
 
 **R251 · Yes, in an explicit family of finite quantum rings.** Every measurement on the ground state agrees. So does the mean energy cost of every local charge twist. Yet one travelling response can become so slow that a detector sees only its partner.
 
@@ -51,6 +81,8 @@ def signal_panel(profile):
 **Research status.** These are model results. The 15 studies include 343 Lean statements covering selected steps. The complete arguments need independent review. A universal speed and the particle content of nature remain open.
 
 [**R237–R251 in order**]({latest}README.md) · [15 interactive studies]({site}records.html#records237) · [Proof guide]({base}proofs/relay237.md) · [Full archive]({base}papers/Bounded-Observer-R237-R251.zip) · [SHA-256]({base}papers/Bounded-Observer-R237-R251.zip.sha256)
+
+</details>
 
 <details>
 <summary>R192–R236 · Geometry, matter, gravity and the cost of a record</summary>
@@ -455,7 +487,7 @@ def update(target, profile, total, count25, index, check):
     if raw.count(START)!=1 or raw.count(END)!=1 or raw.index(START)>raw.index(END):
         raise ValueError(f'Expected exactly one observation panel in {target}')
     before, after = raw.split(START)[0], raw.split(END)[1]
-    before, count = re.subn(r'Ongoing research through R[0-9]+ · [0-9]+ December 2026',f'Ongoing research through R{signal.CURRENT} · 27 December 2026',before)
+    before, count = re.subn(r'Ongoing research through R[0-9]+ · [0-9]+ December 2026',f'Ongoing research through R{signal.CURRENT} · 28 December 2026',before)
     if count!=1:
         raise ValueError(f'Check edition heading in {target}')
     public = sum(not t['private'] for t in index['theorems'])
@@ -472,8 +504,9 @@ def update(target, profile, total, count25, index, check):
         before = re.sub(r' · \[R141\]\(papers/relay-2026-12-25/R141.md\).*? · \[Search the proofs\]', ' · [Search the proofs]', before)
         before = re.sub(r' · \[R192–R\d+\]\(papers/relay-2026-12-26/README.md\)', '', before)
         before = re.sub(r' · \[R237–R\d+\]\(papers/relay-2026-12-27/README.md\)', '', before)
-        before = re.sub(r'Explore the research through \d+ December','Explore the research through 27 December',before)
-        before = before.replace(' · [Search the proofs]', f' · [R141–R191](papers/relay-2026-12-25/README.md) · [R192–R236](papers/relay-2026-12-26/README.md) · [R237–R{signal.CURRENT}](papers/relay-2026-12-27/README.md) · [Search the proofs]')
+        before = re.sub(r' · \[R252–R\d+\]\(papers/relay-2026-12-28/README.md\)', '', before)
+        before = re.sub(r'Explore the research through \d+ December','Explore the research through 28 December',before)
+        before = before.replace(' · [Search the proofs]', f' · [R141–R191](papers/relay-2026-12-25/README.md) · [R192–R236](papers/relay-2026-12-26/README.md) · [R237–R251](papers/relay-2026-12-27/README.md) · [R252–R{signal.CURRENT}](papers/relay-2026-12-28/README.md) · [Search the proofs]')
     old, lab = headline(profile,count25).split('**[IDA · Recoverability Lab]',1)
     latest = signal_panel(profile)+'\n\n<details>\n<summary>IDA · Human decisions and the recoverability lab</summary>\n\n### How would a person use a record?\n\n**[IDA · Recoverability Lab]'+lab+'\n\n</details>\n\n<details>\n<summary>R117–R127 · The cost of keeping the first answer</summary>\n\n'+old.strip()+'\n\n</details>'
     if profile:

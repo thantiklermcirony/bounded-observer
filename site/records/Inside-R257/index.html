@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What carries the winding? · R257</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ee;color:#102e36;font:16px/1.54 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1080px;margin:auto;padding:30px clamp(12px,3.6vw,46px)}header{padding:6px 0 24px}
+.kick,.eyebrow{font-size:12px;font-weight:750;letter-spacing:.12em;text-transform:uppercase;color:#446a67}h1,h2,h3{margin:.32em 0 .4em;font-weight:500;line-height:1.08;letter-spacing:-.025em;text-wrap:balance;font-family:Georgia,serif}h1{font-size:clamp(40px,6.8vw,72px)}h2{font-size:clamp(28px,4vw,40px)}h3{font:700 18px/1.35 system-ui}p{max-width:78ch;margin:8px 0 16px}
+.lead{font-size:clamp(16px,2.1vw,20px);line-height:1.45;max-width:72ch}nav,.chips,.legend{display:flex;flex-wrap:wrap;align-items:center;gap:9px 12px}nav{gap:7px 22px;font-size:15px}a{color:#05685b;text-underline-offset:3px}
+section{background:#fffefa;padding:clamp(15px,3vw,30px);border:1px solid #d5ded9;border-radius:17px;margin-bottom:20px}label{display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap;font-weight:650}
+output{color:#016653;font-weight:700}input{width:100%;height:22px;margin:9px 0 14px;accent-color:#00725d;cursor:pointer}
+button{border-radius:22px;padding:7px 14px;border:1px solid #bbcbc4;color:#16423f;background:#f1f6f3;font:600 14px/1.5 system-ui;cursor:pointer}button:hover{background:#d9ece5}button:focus-visible,input:focus-visible{outline:3px solid #a45b1a;outline-offset:2px}.chips{margin:0 0 18px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(15px,3vw,30px);margin:16px 0;align-items:center}
+.dark{padding:20px 23px;border-radius:12px;background:#12373d;color:white}
+.dark small,.dark .eyebrow{color:#bedad3}.big{display:block;font:normal clamp(44px,6vw,70px)/1.1 Georgia;color:#bef4d7;margin:4px 0 10px}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.metrics>div,.read{background:#eff3ed;border-radius:10px;padding:10px 14px;min-width:0}
+.metrics b,.read b{display:block;font-size:14px}.metrics output,.read output{font-size:clamp(21px,3vw,29px)}
+figcaption,small,footer,.legend,.hint{font-size:14px;color:#425f60}.legend{font-weight:650}.legend span:before{content:"";display:inline-block;width:10px;height:10px;background:currentColor;border-radius:3px;margin-right:6px}
+.green{color:#006957}.gold{color:#ac500f}.slate{color:#56529b}figure{margin:0}svg{display:block;width:100%;height:auto}figcaption{margin:6px 0 12px}
+
+main{max-width:1040px}.dark{padding:20px}.dark p{margin-bottom:2px;font-size:15px;color:#e6f0ea}.big{font-size:clamp(34px,5.7vw,56px)}
+.metrics output{font-size:clamp(18px,2.45vw,25px)}output{white-space:nowrap}.grid{align-items:stretch}
+.chips button[aria-pressed=true]{background:#006957;color:white;border-color:#006957}
+#route{border-radius:14px;background:#eef3ee;margin-top:6px}
+#mark{font-weight:700}.meter{display:flex;overflow:hidden;border-radius:8px;background:#ddd;height:18px;margin-top:6px}.meter span{display:block}
+.smallnum{font-size:14px}.text{align-self:center}.status{padding:12px 15px;background:#f4f1e9;border-left:4px solid #996124;margin:12px 0}
+.status[data-match="yes"]{background:#e2f1e9;border-color:#006957}
+.status output{display:block;color:inherit;white-space:normal}
+footer{margin:24px 0}.math{font-family:Georgia,serif;font-size:20px}
+@media(max-width:740px){.grid{grid-template-columns:minmax(0,1fr)}.metrics{grid-template-columns:minmax(0,1fr);gap:6px}.metrics>div{display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;align-items:center}.dark{padding:17px}h1{font-size:clamp(35px,8.5vw,49px)}}
+
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:22px;align-items:center}
+figure{background:#f3f4ef;border-radius:14px;padding:10px}
+svg text{font:600 15px system-ui;fill:#13454b}
+svg .tag{font-size:13px}svg .h{fill:#fff}
+.chips{margin-top:14px}.dark output{color:#bdf7dc}.dark .big{font-size:38px}.dark p{margin:8px 0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.pair>div{padding:14px;background:#eef3ed;border-radius:10px}
+.pair>div:nth-child(2){background:#fff0df}
+.pair b{display:block}.pair output{font-size:24px}.pair>div:nth-child(2) output{color:#934400}
+.bar{height:18px;background:#ebece6;border-radius:6px;position:relative;overflow:hidden;margin:6px 0 14px}.bar:after{content:'';position:absolute;left:16.66667%;inset-block:0;width:1px;background:#618083}
+.bar i{position:absolute;top:0;bottom:0;left:58.333333%;width:2px;background:#203739}.bar span{display:block;position:absolute;height:100%;background:#08785f;width:50%}#zbar{background:#a95317}
+.nums{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.nums b{font-size:15px}
+@media(max-width:740px){.layout,.pair{grid-template-columns:minmax(0,1fr)}.pair output{font-size:22px}}
+</style><meta name="description" content="Networks with three loops can agree on a signed projector and disagree on the energy needed to add a particle.">
+<!-- discovery:start -->
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R257/">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R257/">
+<meta property="og:title" content="What carries the winding? · R257">
+<meta property="og:description" content="Networks with three loops can agree on a signed projector and disagree on the energy needed to add a particle.">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What carries the winding? · R257">
+<meta name="twitter:description" content="Networks with three loops can agree on a signed projector and disagree on the energy needed to add a particle.">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta name="twitter:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R257/",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R257/",
+ "name": "What carries the winding? · R257",
+ "description": "Networks with three loops can agree on a signed projector and disagree on the energy needed to add a particle.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ },
+ "dateModified": "2026-12-24"
+}
+</script>
+<!-- discovery:end -->
+</head><body><div style="font:500 14px/1.5 system-ui;padding:9px 4%;background:#123f38;color:white"><a style="color:white;text-decoration:underline" href="../../records.html#R257">← R257 · All studies</a> &nbsp; / &nbsp; <a style="color:white;text-decoration:underline" href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28/Inside-R257/index.html">Source</a></div><main>
+<header><div class="kick">The Bounded Observer &nbsp; / &nbsp; R257 &nbsp; / &nbsp; Three loops</div>
+<h1>What carries the winding?</h1>
+<p class="lead">The same pattern appears on two networks. In one, a particle costs zero energy at a special setting. In the other, two parts of the response cancel. An observer can tell the difference with a timed measurement.</p>
+<nav><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28/Inside-R257/README.md">Overview</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28/Inside-R257/Web.md">Proof</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28/Inside-R257/Pair.md">Models</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28/Inside-R257/Zero.md">Interactions</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28/Inside-R257/Listen.md">Test</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28/Inside-R257/Checks.md">Reproduce</a></nav></header>
+<section>
+<div class="eyebrow">01 &nbsp; / &nbsp; Choose a loop setting</div><h2>Eight places to look</h2>
+<p>Switch each loop between zero and half a turn. Around each combination the measured direction winds once. The sign tells you which way it winds as the three controls vary.</p>
+<div class="layout">
+<figure><svg viewBox="0 0 380 240" role="img" aria-label="One hub joins three independent triangles, with a controllable phase on the outside link of each.">
+<path stroke="#668b89" stroke-width="3" fill="none" d="M184 123L88 52 M184 123L44 152 M184 123L240 28 M184 123L335 90 M184 123L145 210 M184 123L298 197"/>
+<g stroke-width="5" stroke="#00705b"><path id="l0" d="M88 52L44 152"/><path id="l1" d="M240 28L335 90"/><path id="l2" d="M145 210L298 197"/></g>
+<g stroke="#476b69" stroke-width="3" fill="#fff"><circle cx="88" cy="52" r="9"/><circle cx="44" cy="152" r="9"/><circle cx="240" cy="28" r="9"/><circle cx="335" cy="90" r="9"/><circle cx="145" cy="210" r="9"/><circle cx="298" cy="197" r="9"/></g>
+<circle cx="184" cy="123" r="31" fill="#143a40"/><g text-anchor="middle"><text x="184" y="128" class="h">Hub</text>
+<text id="a0" x="32" y="95"></text><text id="a1" x="320" y="34"></text><text id="a2" x="228" y="231"></text></g></svg>
+<figcaption>The drawing shows connections. The three controls are independent of physical distances and angles.</figcaption></figure>
+<div><div class="chips"><button id="b0">Loop A</button><button id="b1">Loop B</button><button id="b2">Loop C</button></div>
+<div class="dark"><div class="eyebrow">Measured winding · both systems</div><output class="big" id="wind"></output>
+<p>The other seven settings have total winding <output id="remaining"></output>. Together all eight balance.</p></div>
+<div class="chips"><button id="axis" aria-pressed="false">Reverse one internal axis</button></div>
+<small>Reversing one axis changes the winding sign. Each channel measured alone keeps exactly the same signal.</small>
+</div></div>
+<div class="pair">
+<div><b>System P · particle pole</b>Full winding <output id="fullP"></output><br>Complement <output>0</output></div>
+<div><b>System Z · response zero</b>Full winding <output>0</output><br>Complement <output id="hidden"></output></div>
+</div>
+<p>Measured winding equals full winding minus the complement. The complement is the part left after removing the two measured channels.</p>
+</section>
+<section><div class="eyebrow">02 &nbsp; / &nbsp; Time the return signal</div>
+<h2>How much information is enough?</h2>
+<p>The bars show a low-energy filter applied to a finite recording at the selected setting. Each bar starts at the thin zero line. The darker mark shows the decision threshold of 0.25. The equations give the same readings at all eight settings.</p>
+<label for="length">Recording time in model units <output id="time"></output></label><input type="range" id="length" min="0" max="80" value="40">
+<div class="nums"><b>System P</b><output id="pole"></output></div><div class="bar"><span id="pbar"></span><i></i></div>
+<div class="nums"><b>System Z</b><output id="zero"></output></div><div class="bar"><span id="zbar"></span><i></i></div>
+<div class="metrics"><div><b>Truncation bound</b><output id="error"></output></div><div><b>Extra error allowed</b><output>0.0500</output></div><div><b>Certified low weight in P</b><output id="cert"></output></div></div>
+<p id="explain" class="status" aria-live="polite"></p>
+<small>Exact finite model spectra, displayed with rounded values. The certified fraction concerns energy below 1/3 in absolute value. This choice of recording time applies to the examples without extra links.</small>
+</section>
+<section><div class="eyebrow">03 &nbsp; / &nbsp; Move the observer away</div><h2>Delay the first difference</h2>
+<p>Attach pairs of identical links in front of each network. The winding stays the same. An early return has to reach the original port and come back before it can tell the two networks apart.</p>
+<label for="links">Extra links <output id="distance"></output></label><input type="range" id="links" min="0" max="40" step="2" value="32">
+<div class="metrics"><div><b>Matching moments 0 through</b><output id="last"></output></div><div><b>First difference</b><output id="order"></output></div><div><b>Error bound at time 1</b><output id="tail"></output></div></div>
+<small>The last number bounds the difference between the two signals through time 1. A value of 2 gives no useful discrimination. Higher moments are derivatives of the return signal at initial time, up to powers of i.</small>
+</section>
+<footer>Research draft · 27 December 2026 · These calculations describe constructed quantum networks. No measurement of elementary particles enters the demonstration. <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28/Inside-R257/Neutral.md">Read the ground-state test</a></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id),put=(id,x)=>el(id).textContent=x
+const bits=[0,0,0],f=x=>x>0?'+1':'-1'
+let flip=false
+function wind(){
+ const q=(flip?-1:1)*(-1)**bits.reduce((a,b)=>a+b,0)
+ bits.forEach((x,j)=>{put('a'+j,'ABC'[j]+' '+(x?'π':'0'));el('l'+j).style.stroke=x?'#ae5314':'#00705b';el('b'+j).setAttribute('aria-pressed',String(!!x))})
+ put('wind',f(q));put('fullP',f(q));put('remaining',f(-q));put('hidden',f(-q));el('axis').setAttribute('aria-pressed',String(flip))
+}
+for(let j=0;j<3;j++)el('b'+j).onclick=()=>{bits[j]^=1;wind()}
+el('axis').onclick=()=>{flip=!flip;wind()}
+const spectra=[[[-0.0, 0.001444806592], [-0.0, 0.445710566592], [1.0, 0.08023120236], [1.0, 0.005483083354], [1.887083504202, 0.452843542832], [1.887083504202, 0.002280858623], [3.038654818938, 5.1239e-08], [3.038654818938, 0.003696860756], [4.220098922549, 0.000152048881], [4.220098922549, 0.005445848802], [6.115592670304, 0.000635783184], [6.115592670304, 7e-12], [7.349593429925, 9.3931e-06], [7.349593429925, 0.001342847509], [9.326476654083, 0.0], [9.326476654083, 0.000723106167]], [[-0.924365190056, 0.001306695202], [-0.924365190056, 0.507613595311], [0.787973545102, 0.002102350009], [0.787973545102, 0.326875737014], [1.193487238221, 0.141705668875], [1.193487238221, 0.015938765669], [3.026336778632, 6.233411e-06], [3.026336778632, 0.000788727778], [4.170568290567, 9.5628162e-05], [4.170568290567, 0.001997391713], [6.100520106368, 0.000322293583], [6.100520106368, 2.1735365e-05], [7.300822838354, 2.839008e-06], [7.300822838354, 0.000779664421], [9.282156392812, 0.0], [9.282156392812, 0.000442674478]]]
+function filtered(row,T){
+ return row.reduce((a,[x,w])=>a+w*.1*(.1+Math.exp(-T/10)*(x*Math.sin(x*T)-.1*Math.cos(x*T)))/(.01+x*x),0)
+}
+function update(){
+ const T=+el('length').value,r=9/109,err=Math.exp(-T/10),extra=.05
+ const [p,z]=spectra.map(row=>filtered(row,T))
+ put('time',T);put('pole',p.toFixed(6));put('zero',z.toFixed(6));put('error',err.toFixed(5))
+ put('cert',(100*Math.max(0,(p-err-extra-r)/(1-r))).toFixed(2)+'%')
+ for(const [id,val] of [['pbar',p],['zbar',z]]){el(id).style.left=(.1+Math.min(0,val))*100/.6+'%';el(id).style.width=Math.abs(val)*100/.6+'%'}
+ const ok=r+err+extra<.25&&.447155-err-extra>.25
+ el('explain').dataset.match=ok?'yes':'no'
+ put('explain',ok?'The readings are guaranteed to separate these two models even with the stated errors.':'The error bounds alone do not yet guarantee separation at 0.25. A longer recording reduces the uncertainty.')
+}
+function delay(){
+ let d=+el('links').value,n=2*d+1,b=2
+ for(let j=1;j<=n;j++)b*=13/j
+ put('distance',d);put('last',n-1);put('order',n);put('tail',b>=2?'2':b.toExponential(3))
+}
+el('length').oninput=update;el('links').oninput=delay;wind();update();delay()
+</script></body></html>

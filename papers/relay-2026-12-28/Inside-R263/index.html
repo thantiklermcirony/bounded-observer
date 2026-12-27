@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What survives a meeting? · R263</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ee;color:#102e36;font:16px/1.54 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1080px;margin:auto;padding:30px clamp(12px,3.6vw,46px)}header{padding:6px 0 24px}
+.kick,.eyebrow{font-size:12px;font-weight:750;letter-spacing:.12em;text-transform:uppercase;color:#446a67}h1,h2,h3{margin:.32em 0 .4em;font-weight:500;line-height:1.08;letter-spacing:-.025em;text-wrap:balance;font-family:Georgia,serif}h1{font-size:clamp(40px,6.8vw,72px)}h2{font-size:clamp(28px,4vw,40px)}h3{font:700 18px/1.35 system-ui}p{max-width:78ch;margin:8px 0 16px}
+.lead{font-size:clamp(16px,2.1vw,20px);line-height:1.45;max-width:72ch}nav,.chips,.legend{display:flex;flex-wrap:wrap;align-items:center;gap:9px 12px}nav{gap:7px 22px;font-size:15px}a{color:#05685b;text-underline-offset:3px}
+section{background:#fffefa;padding:clamp(15px,3vw,30px);border:1px solid #d5ded9;border-radius:17px;margin-bottom:20px}label{display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap;font-weight:650}
+output{color:#016653;font-weight:700}input{width:100%;height:22px;margin:9px 0 14px;accent-color:#00725d;cursor:pointer}
+button{border-radius:22px;padding:7px 14px;border:1px solid #bbcbc4;color:#16423f;background:#f1f6f3;font:600 14px/1.5 system-ui;cursor:pointer}button:hover{background:#d9ece5}button:focus-visible,input:focus-visible{outline:3px solid #a45b1a;outline-offset:2px}.chips{margin:0 0 18px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(15px,3vw,30px);margin:16px 0;align-items:center}
+.dark{padding:20px 23px;border-radius:12px;background:#12373d;color:white}
+.dark small,.dark .eyebrow{color:#bedad3}.big{display:block;font:normal clamp(44px,6vw,70px)/1.1 Georgia;color:#bef4d7;margin:4px 0 10px}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.metrics>div,.read{background:#eff3ed;border-radius:10px;padding:10px 14px;min-width:0}
+.metrics b,.read b{display:block;font-size:14px}.metrics output,.read output{font-size:clamp(21px,3vw,29px)}
+figcaption,small,footer,.legend,.hint{font-size:14px;color:#425f60}.legend{font-weight:650}.legend span:before{content:"";display:inline-block;width:10px;height:10px;background:currentColor;border-radius:3px;margin-right:6px}
+.green{color:#006957}.gold{color:#ac500f}.slate{color:#56529b}figure{margin:0}svg{display:block;width:100%;height:auto}figcaption{margin:6px 0 12px}
+
+main{max-width:1040px}.dark{padding:20px}.dark p{margin-bottom:2px;font-size:15px;color:#e6f0ea}.big{font-size:clamp(34px,5.7vw,56px)}
+.metrics output{font-size:clamp(18px,2.45vw,25px)}output{white-space:nowrap}.grid{align-items:stretch}
+.chips button[aria-pressed=true]{background:#006957;color:white;border-color:#006957}
+#route{border-radius:14px;background:#eef3ee;margin-top:6px}
+#mark{font-weight:700}.meter{display:flex;overflow:hidden;border-radius:8px;background:#ddd;height:18px;margin-top:6px}.meter span{display:block}
+.smallnum{font-size:14px}.text{align-self:center}.status{padding:12px 15px;background:#f4f1e9;border-left:4px solid #996124;margin:12px 0}
+.status[data-match="yes"]{background:#e2f1e9;border-color:#006957}
+.status output{display:block;color:inherit;white-space:normal}
+footer{margin:24px 0}.math{font-family:Georgia,serif;font-size:20px}
+@media(max-width:740px){.grid{grid-template-columns:minmax(0,1fr)}.metrics{grid-template-columns:minmax(0,1fr);gap:6px}.metrics>div{display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;align-items:center}.dark{padding:17px}h1{font-size:clamp(35px,8.5vw,49px)}}
+
+main{max-width:1040px}.dark .big{font-size:clamp(35px,5vw,54px);color:#bcf3d4}
+#diagram,#window{background:#eff4ef;border-radius:14px;max-width:490px;margin:auto}
+.grid{align-items:center}.chips{gap:8px}.small{font-size:14px}
+.metrics output{display:block;font-size:clamp(19px,2.5vw,27px)}
+.lite{color:#c3e6da;font-weight:650}
+.dark p{font-size:15px}.dash{border-top:1px solid #aac2b7;padding-top:14px}
+#band{background:#f9f0df;border-left:3px solid #b9641d;padding:12px 16px}
+.status{margin:14px 0 0}.grid>div{min-width:0}.micro{font-size:13px}.compare{display:grid;grid-template-columns:1fr 1.3fr;gap:6px 12px;align-items:center;margin:12px 0}
+.compare b{font-size:14px}.track{height:24px;position:relative;border-radius:4px;background:#e3e9e0;margin-bottom:3px}.track span{display:block;border-radius:4px;height:100%;background:#00705e}
+.track i{position:absolute;top:-4px;bottom:-4px;border-left:2px solid #b9510c}
+figure svg text{font-size:14px;font-weight:600;fill:#143f40}figcaption{margin-bottom:0}
+@media(max-width:440px){button{font-size:13px;padding:6px 9px}.chips{gap:6px}.grid{gap:17px}.compare{grid-template-columns:minmax(0,1fr)}}
+</style></head><body><main>
+<header>
+<div class="kick">Bounded Observer &nbsp; / &nbsp; R263 &nbsp; / &nbsp; First contact</div>
+<h1>What survives a meeting?</h1>
+<p class="lead">Two waves start apart. A detector saves their first contact. Change their speeds to see when ordinary subtraction misses a difference in what gets recorded.</p>
+<nav><a href="#meeting">The encounter</a><a href="#recovery">The missing strip</a><a href="#finite">Finite tests</a><a href="README.md">Research guide</a></nav>
+</header>
+<section id="meeting">
+<div class="eyebrow">01 &nbsp; / &nbsp; Velocity-resolved prediction</div>
+<h2>Same closing speed, different odds</h2>
+<p>Start with A. Compare B at the same closing speed, then C at the same difference in rapidity. The numbers describe the large-separation limit for narrow speed bands.</p>
+<div class="chips">
+<button id="exA">A · Reference</button><button id="exB">B · Same closing speed</button><button id="exC">C · Same rapidity gap</button><button id="exD">D · Moving apart</button>
+</div>
+<div class="grid">
+<div>
+<label for="left">From the left <output id="u"></output></label><input id="left" type="range" min="-80" max="80" value="50">
+<label for="right">From the right <output id="v"></output></label><input id="right" type="range" min="-80" max="80" value="0">
+<div class="dark" aria-live="polite">
+<div class="eyebrow">Chance of a first record</div><output class="big" id="prob"></output>
+<div class="meter"><span id="bar" style="background:#76d9ad"></span></div>
+<p id="reason"></p>
+</div>
+</div>
+<figure>
+<svg id="diagram" role="img" aria-label="Scaled launch and meeting diagram" viewBox="0 0 410 282"></svg>
+<figcaption>Each speed is in links per tick. Lines show limiting rays. A crossing gives a possible event. The probability comes from wave amplitudes.</figcaption>
+</figure>
+</div>
+<div class="metrics">
+<div><b>Closing speed</b><output id="gap"></output></div>
+<div><b>Rapidity difference</b><output id="delta"></output></div>
+<div><b>Ticks / half separation</b><output id="tau"></output></div>
+</div>
+<h3 class="dash">Change the velocity labels together</h3>
+<label for="boost">Boost parameter <output id="beta"></output></label>
+<input type="range" min="-80" max="80" value="0" id="boost">
+<div class="read" id="after"></div><p id="band" class="small"></p>
+<p class="hint">A boost takes a speed u to (u − β) / (1 − βu). It preserves the chance of a record for a velocity pair. Apply it to the full speed band of a wave with setting 0.8 and at least one endpoint leaves the band for every nonzero boost. <a href="Readout.md">Why the symmetry stops here</a></p>
+</section>
+<section id="recovery">
+<div class="eyebrow">02 &nbsp; / &nbsp; Reconstruct both launch orders</div>
+<h2>What a deadline hides</h2>
+<p>Run the same preparation twice, exchanging the launch sides. Weight each recorded event using only its site, time and initial separation. The two orders recover the free velocity distribution outside the pale diagonal strip.</p>
+<div class="grid">
+<figure><svg id="window" role="img" aria-label="Velocity pairs visible under a deadline" viewBox="0 0 390 300"></svg>
+<figcaption>Green and violet show the two orders. The rectangle spans the speed bands of the two species. Probability is uneven across the plot.</figcaption>
+</figure>
+<div>
+<label for="deadline">Deadline in half separations <output id="D"></output></label>
+<input id="deadline" type="range" min="1" max="24" value="6">
+<div class="dark"><div class="eyebrow">Recoverable probability</div><output class="big" id="mass"></output><p>Calculated for the entangled example with wave settings 0.6 and 0.8. This includes the correction for missed encounters.</p></div>
+<div class="status"><b>Unresolved speed gaps below </b><output id="strip"></output><br><b>Largest geometric weight </b><output id="cap"></output></div>
+<p class="small">More time narrows the blind strip. It also gives rare late records more influence. <a href="reverse.txt">See the direct calculation at six</a></p>
+</div>
+</div>
+</section>
+<section id="finite">
+<div class="eyebrow">03 &nbsp; / &nbsp; Numerical control</div>
+<h2>Bring the launches closer</h2>
+<p>Directly evolved Gaussian packets on a line with both wave settings at 0.8. Each green bar gives the finite detector result. The orange tick gives the narrow-band prediction from the first panel.</p>
+<div class="chips"><button id="s12">24 links</button><button id="s24">48 links</button><button id="s48">96 links</button></div>
+<div id="rows"></div>
+<p class="hint">Packet widths change with separation here. These four simulations illustrate finite-size effects. The proof takes the limits in sequence. <a href="packets.txt">Numbers</a> · <a href="packets.py">Method</a></p>
+</section>
+<footer><b>Daniel John Murray · Local research edition · 27 December 2026 UTC</b>
+<p>The model assumes two distinguishable excitations, a shared tick, a line and fresh contact storage. All tests shown here are calculations. No physical measurements were used.</p>
+<nav><a href="Meet.md">First-contact proof</a><a href="Archive.md">Reversible detector</a><a href="Clock.md">Clock cost</a><a href="Record.lean">Lean source</a><a href="Checks.md">Verification</a></nav></footer>
+</main><script>
+const table={"free":[0.0,0.19039673129614634,0.35066090558727847,0.44920387167435266,0.5213265948803303,0.5788537387354072,0.6275137078602334,0.670830901583874,0.7118347368463078,0.7582319777691143,0.7973780125446658,0.8213156435025732,0.8392169208394364,0.8534132775938813,0.8650629785321607,0.8748505031601621,0.8832193926651638,0.8904749684386756,0.8968366623186838,0.9024673385941294,0.9074910548123105,0.9120043983946582,0.9160838359269933,0.9197908251951228],"finite":[[0.522315,0.600242,0.65487,0.666667],[0.496874,0.562492,0.622947,0.64],[0.525913,0.601814,0.654698,0.666667],[0.012291,0.002306,0.00072,0.0]]}
+const $=s=>document.getElementById(s), set=(id,v)=>$(id).textContent=v, fmt=(x,n=4)=>(Math.abs(x)<1e-10?0:x).toFixed(n), pct=x=>fmt(100*x,3)+'%'
+const ex=[[.5,0],[.25,-.25],[.2,-1/3],[0,.5]], ids=['A','B','C','D'], ink='#143f40',green='#04725e',purple='#6354a3',gold='#ac500f'
+let preset=0
+const line=(x,y,a,b,color='#baccc0',width=1)=>'<line x1="'+x+'" y1="'+y+'" x2="'+a+'" y2="'+b+'" stroke="'+color+'" stroke-width="'+width+'"/>'
+const dot=(x,y,c)=>'<circle cx="'+x+'" cy="'+y+'" r="5" fill="'+c+'"/>'
+const label=(x,y,v)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle">'+v+'</text>'
+function render(){
+ const [u,v]=preset>=0?ex[preset]:[+$('left').value/100,+$('right').value/100], b=+$('boost').value/100
+ const hit=(x,y)=>Math.max(0,2*(x-y)/((1+x)*(1-y))),K=hit(u,v),diff=Math.atanh(u)-Math.atanh(v),d=u-v,T=d>0?2/d:4,end=d>0?T:4
+ const boost=x=>(x-b)/(1-x*b)
+ ids.forEach((l,i)=>$('ex'+l).setAttribute('aria-pressed',i===preset))
+ set('u',fmt(u));set('v',fmt(v));set('prob',pct(K));$('bar').style.width=100*K+'%'
+ set('reason',d>0?'One minus exp(−2 × rapidity difference).':'No approaching pair in this speed limit.')
+ set('gap',fmt(d));set('delta',fmt(diff));set('tau',d>0?fmt(T,3):'No meeting')
+ set('beta',fmt(b,2))
+ set('after','New speeds '+fmt(boost(u))+' and '+fmt(boost(v))+' give '+pct(hit(boost(u),boost(v)))+' for this pair.')
+ set('band','The whole band becomes ['+fmt(boost(-.8),3)+', '+fmt(boost(.8),3)+']. '+(b===0?'Move the boost to test the endpoints.':'This cannot be the same full band.'))
+ const xx=-1+u*end,yy=1+v*end,min=Math.min(-1,xx,yy),max=Math.max(1,xx,yy),X=x=>43+324*(x-min)/(max-min)
+ let s=line(29,224,381,224)+label(205,271,'Position in half separations')
+ for(let i=0;i<4;i++)s+=line(29,55+i*42,381,55+i*42)
+ s+=line(X(0),46,X(0),224,'#97b5aa')+line(X(-1),224,X(xx),55,green,3.5)+line(X(1),224,X(yy),55,purple,3.5)
+ s+=dot(X(-1),224,green)+dot(X(1),224,purple)+label(X(-1),245,'−1')+label(X(1),245,'+1')
+ s+=label(205,28,d>0?'Possible record at '+fmt(xx,3):'No crossing')+(d>0?dot(X(xx),55,gold):'')
+ $('diagram').innerHTML=s
+}
+function recover(){
+ const d=+$('deadline').value,s=2/d,X=x=>195+210*x,Y=y=>139-139*y
+ let str='<rect x="69" y="27.8" width="252" height="222.4" fill="#e2e5d9"/>'
+ for(const sign of [1,-1]){
+   let p=[[-.6,-.8],[.6,-.8],[.6,.8],[-.6,.8]], pts=[],f=([x,y])=>sign*(x-y)-s
+   for(let j=0;j<4;j++){let a=p[j],b=p[(j+1)%4],u=f(a),v=f(b)
+    if(u>=0)pts.push(a)
+    if((u>=0)!=(v>=0))pts.push(a.map((z,i)=>z+(b[i]-z)*u/(u-v)))}
+   if(pts.length)str+='<polygon fill="'+(sign>0?green:purple)+'" points="'+pts.map(([x,y])=>X(x)+','+Y(y)).join(' ')+'"/>'
+ }
+ str+=line(69,139,321,139,'#b0c5b1')+line(195,28,195,250,'#b0c5b1')+label(195,19,'Species 2 speed')+label(195,290,'Species 1 speed')+label(45,35,'0.8')+label(42,249,'−0.8')+label(69,268,'−0.6')+label(321,268,'0.6')
+ $('window').innerHTML=str;set('D',d);set('strip',fmt(s));set('cap',fmt((d+1)**2/(4*d)));set('mass',pct(table.free[d-1]))
+}
+function finite(n){
+ const i=[12,24,48].indexOf(n)
+ for(const l of [12,24,48])$('s'+l).setAttribute('aria-pressed',l===n)
+ $('rows').innerHTML=table.finite.map((r,j)=>'<div class="compare"><b>'+ids[j]+' &nbsp; '+pct(r[i])+' / '+pct(r[3])+'</b><div class="track"><span style="width:'+100*r[i]+'%"></span><i style="left:'+100*r[3]+'%"></i></div></div>').join('')
+}
+for(const id of ['left','right'])$(id).oninput=()=>{preset=-1;render()}
+$('boost').oninput=render;$('deadline').oninput=recover
+ids.forEach((l,i)=>$('ex'+l).onclick=()=>{preset=i;$('left').value=100*ex[i][0];$('right').value=100*ex[i][1];render()})
+for(const n of [12,24,48])$('s'+n).onclick=()=>finite(n)
+render();recover();finite(48)
+</script></body></html>

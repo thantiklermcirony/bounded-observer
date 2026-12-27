@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A clock that looks random · R268</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ee;color:#102e36;font:16px/1.54 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1080px;margin:auto;padding:30px clamp(12px,3.6vw,46px)}header{padding:6px 0 24px}
+.kick,.eyebrow{font-size:12px;font-weight:750;letter-spacing:.12em;text-transform:uppercase;color:#446a67}h1,h2,h3{margin:.32em 0 .4em;font-weight:500;line-height:1.08;letter-spacing:-.025em;text-wrap:balance;font-family:Georgia,serif}h1{font-size:clamp(40px,6.8vw,72px)}h2{font-size:clamp(28px,4vw,40px)}h3{font:700 18px/1.35 system-ui}p{max-width:78ch;margin:8px 0 16px}
+.lead{font-size:clamp(16px,2.1vw,20px);line-height:1.45;max-width:72ch}nav,.chips,.legend{display:flex;flex-wrap:wrap;align-items:center;gap:9px 12px}nav{gap:7px 22px;font-size:15px}a{color:#05685b;text-underline-offset:3px}
+section{background:#fffefa;padding:clamp(15px,3vw,30px);border:1px solid #d5ded9;border-radius:17px;margin-bottom:20px}label{display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap;font-weight:650}
+output{color:#016653;font-weight:700}input{width:100%;height:22px;margin:9px 0 14px;accent-color:#00725d;cursor:pointer}
+button{border-radius:22px;padding:7px 14px;border:1px solid #bbcbc4;color:#16423f;background:#f1f6f3;font:600 14px/1.5 system-ui;cursor:pointer}button:hover{background:#d9ece5}button:focus-visible,input:focus-visible{outline:3px solid #a45b1a;outline-offset:2px}.chips{margin:0 0 18px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(15px,3vw,30px);margin:16px 0;align-items:center}
+.dark{padding:20px 23px;border-radius:12px;background:#12373d;color:white}
+.dark small,.dark .eyebrow{color:#bedad3}.big{display:block;font:normal clamp(44px,6vw,70px)/1.1 Georgia;color:#bef4d7;margin:4px 0 10px}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.metrics>div,.read{background:#eff3ed;border-radius:10px;padding:10px 14px;min-width:0}
+.metrics b,.read b{display:block;font-size:14px}.metrics output,.read output{font-size:clamp(21px,3vw,29px)}
+figcaption,small,footer,.legend,.hint{font-size:14px;color:#425f60}.legend{font-weight:650}.legend span:before{content:"";display:inline-block;width:10px;height:10px;background:currentColor;border-radius:3px;margin-right:6px}
+.green{color:#006957}.gold{color:#ac500f}.slate{color:#56529b}figure{margin:0}svg{display:block;width:100%;height:auto}figcaption{margin:6px 0 12px}
+
+main{max-width:1050px}.chips button[aria-pressed=true]{background:#006957;color:white;border-color:#006957}
+h1{font-size:clamp(36px,6.25vw,65px)}.dark{padding:17px}.dark .big{font-size:clamp(32px,5vw,48px)}
+.dark p{margin:6px 0 0;color:#d4e6df;font-size:15px}.metrics output{display:block;font-size:clamp(18px,2.35vw,24px)}
+.mini{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;justify-content:space-between;border-bottom:1px solid #d5ded9;padding:8px 0;font-size:15px}.mini:first-child{border-top:1px solid #d5ded9}.mini output{font-size:17px}
+.legend .purple{color:#625297}.legend .ochre{color:#a04a11}
+.note{padding:12px 16px;background:#f6f0e5;border-radius:9px;font-size:15px}
+#joint,#flight{background:#eff3ed;border-radius:13px;margin:8px 0}
+figure svg text{font-size:14px;font-weight:550;fill:#143f40}.grid>div{min-width:0}
+#explain{min-height:3em}.countrows{margin:12px 0 15px}.rule{border-bottom:1px solid #d5ded9;margin:10px 0 18px}
+.track{height:18px;background:#ecf0e8;margin:4px 0 16px;border-radius:12px}.track div{height:100%;border-radius:12px;background:#006957}
+#bluebar{background:#625297}#redbar{background:#a04a11}#pairs .mini{border:none;padding:3px 0}
+#pairs output{font-size:19px}#pairs{margin-top:5px}.grid{gap:24px}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr);gap:16px}.metrics{grid-template-columns:minmax(0,1fr);gap:6px}.metrics>div{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between}.chips{gap:6px}button{padding:6px 10px;font-size:13px}.dark{padding:15px}section{padding:15px}.mini{font-size:14px}}
+
+#plot{background:#eff3ed;border-radius:11px}
+#clock{font-size:clamp(24px,4.2vw,40px)}
+.legend{gap:5px 16px}
+.track{position:relative;overflow:hidden;height:13px}
+.track:after{position:absolute;left:50%;top:0;bottom:0;width:1px;background:#233f43;content:''}
+.track div{background:#00755f;border-radius:0}
+#barraw{background:#566b71}#barsqrt{background:#a9521f}#barwrong{background:#71548f}
+.status{display:flex;justify-content:space-between;gap:10px;font-size:14px}.status span:last-child{text-align:right}
+button{white-space:normal}.grid{align-items:start}section .chips{margin-block:12px}
+.dark output{color:#b9ecd0}#phase output{font-variant-numeric:tabular-nums}
+</style></head><body><main>
+<header><div class="kick">The Bounded Observer &nbsp; / &nbsp; R268 &nbsp; / &nbsp; 27 Dec 2026</div>
+<h1>A clock that looks random</h1>
+<p class="lead">A position measurement gives two possible signs. Over many long flights each appears half the time. Can a clock rule pick out a pattern in those same records?</p>
+<nav><a href="#filter">Test the record</a><a href="#phase">See the phase</a><a href="Shell.md">Read the proof</a><a href="README.md">All studies</a></nav></header>
+<section id="filter"><div class="eyebrow">01 &nbsp; / &nbsp; Replayed simulation</div>
+<h2>One setup, four ways to read it</h2>
+<p>A signal that moves one site every tick alternates between even and odd sites. A pause can disrupt the pattern. The recorded sign tells you whether the endpoint has the expected parity. Choose a signal and a flight length.</p>
+<div class="chips" id="cases"><button>First signal</button><button>Faster spread</button><button>Different clock</button><button>Low visibility</button></div>
+<div class="grid"><div><label for="tick">Flight length <output id="ticks"></output></label>
+<input type="range" min="0" max="5" value="4" step="1" id="tick">
+<div class="dark"><div class="eyebrow">Binary prediction agrees</div><output class="big" id="agree" aria-live="polite"></output>
+<p>Take the sign of the predicted cosine at the measured position and tick. Compare it with the recorded sign.</p></div>
+<p class="hint" id="details"></p></div><div><div class="status"><span>Opposite &nbsp; −1</span><span>0</span><span>+1 &nbsp; Aligned</span></div>
+<div class="mini">Raw sign average<output id="raw"></output></div><div class="track"><div id="barraw"></div></div><div class="mini">Exact phase<output id="right"></output></div><div class="track"><div id="barright"></div></div><div class="mini">Wrong rest setting<output id="wrong"></output></div><div class="track"><div id="barwrong"></div></div><div class="mini">Square-root approximation<output id="sqrt"></output></div><div class="track"><div id="barsqrt"></div></div>
+<small>Each phase score averages the measured sign times a predicted cosine. The binary test uses only the sign of that cosine.</small></div></div>
+<details><summary>What is being predicted?</summary><p>These are probabilities from a coherent quantum walk. The endpoint determines the parity bit exactly. The test asks whether a restricted pattern computed from the clock phase alone lines up with that bit, averaged over all endpoints. It does not predict the next random outcome before a flight.</p><p>The wrong rest setting adds 0.06 radians to M. The square-root approximation uses the correct rest setting. <a href="shell.txt">See the numerical table</a>.</p></details></section>
+<section id="phase"><div class="eyebrow">02 &nbsp; / &nbsp; Continuous controls</div>
+<h2>Where the familiar formula slips</h2><p>Set the speed and the rest calibration for a separate model comparison. Both clocks agree at rest. At a nonzero speed a small phase difference can accumulate over many ticks.</p>
+<div class="grid"><div>
+<label for="velocity">Speed in links per tick <output id="speed"></output></label><input id="velocity" type="range" min="0" max="78" value="60">
+<label for="angle">Rest angle M in radians <output id="mass"></output></label><input id="angle" type="range" min="1" max="57" value="33">
+<div class="dark"><small>Ticks for a half-turn difference</small><output id="clock" class="big"></output><small>First tick at or beyond half a turn. M after a number means million.</small></div></div>
+<figure><svg viewBox="0 0 410 243" role="img" id="plot" aria-label="Clock rates versus velocity"></svg>
+<div class="legend"><span class="green">Exact walk</span><span class="gold">Square root</span></div><figcaption>Rates relative to rest. The vertical line marks your selected speed. Both curves assume a common external tick.</figcaption></figure></div>
+<div class="metrics"><div><b>Exact rate</b><output id="exact"></output></div><div><b>Square root</b><output id="ideal"></output></div><div><b>Relative difference</b><output id="error"></output></div></div>
+<p class="note">The exact phase has a known discrete Dirac form. It comes from combining two contributions to a position measurement. A common tick, a line, a two-state unitary rule and coherence are inputs. No laboratory data enter this page.</p>
+<nav><a href="Shell.md">Mathematics</a><a href="Fixed.md">Hidden frequencies</a><a href="Recover.md">Memory costs</a><a href="Meeting.md">Two moving signals</a></nav></section>
+<footer>Daniel John Murray · Local research edition · <a href="Checks.md">Reproduce this experiment</a></footer></main>
+<script>
+const table=[[[128,-0.037496,0.203945,0.428993,0.476562,0.111695,0.391583],[1024,-0.007288,0.203917,0.477134,0.565851,0.013835,0.131349],[8192,-0.027341,0.203916,0.461084,0.593463,-0.035266,-0.008446],[65536,0.010231,0.203916,0.459163,0.581377,0.00075,-0.005086],[131072,0.007269,0.203916,0.458786,0.583902,-0.001279,0.005059],[0,0.0,0.203916,0.459055,0.584487,0.0,0.0]],[[128,0.034926,0.394215,0.445664,0.653346,-0.152251,0.204971],[1024,-0.060251,0.39418,0.425004,0.489297,-0.064868,0.105342],[8192,-0.015058,0.39418,0.427361,0.542016,-0.023812,-0.010647],[65536,0.006336,0.39418,0.426965,0.546312,0.002248,0.001874],[131072,0.004741,0.39418,0.426649,0.541082,0.000297,-0.004809],[0,0.0,0.39418,0.427529,0.544346,0.0,0.0]],[[128,0.089392,0.203942,0.326675,0.348195,0.095802,0.078424],[1024,-0.004966,0.203917,0.325373,0.393534,-0.043608,0.035649],[8192,0.005864,0.203916,0.320726,0.393195,-0.018204,0.023735],[65536,-0.006655,0.203916,0.327387,0.416235,-0.009295,0.008557],[131072,0.002258,0.203916,0.327034,0.418169,0.001277,-0.003706],[0,0.0,0.203916,0.327029,0.416386,0.0,0.0]],[[128,-0.032502,0.203924,0.129285,0.080457,0.044128,0.116151],[1024,0.009951,0.203916,0.115039,0.113888,0.02758,0.02489],[8192,-0.00536,0.203916,0.109671,0.153719,-0.009075,-0.017636],[65536,0.001155,0.203916,0.11058,0.138882,0.003699,-0.007947],[131072,0.002866,0.203916,0.113223,0.144402,-0.001737,0.000265],[0,0.0,0.203916,0.112799,0.14362,0.0,0.0]]]
+const el=id=>document.getElementById(id),put=(id,v)=>el(id).textContent=v
+let active=0
+function load(){
+ const [t,raw,v2,right,sign,wrong,sqrt]=table[active][+el("tick").value]
+ const [B,M,p]=[[.65,.33,.15],[.92,.33,.15],[.65,.47,.39],[.65,.33,Math.cos(.65)**2]][active]
+ put('ticks',t?t.toLocaleString('en-US')+' ticks':'Long-flight limit')
+ put('agree',(50*(1+sign)).toFixed(3)+'%')
+ put('details','Spread angle B = '+B.toFixed(2)+' · Rest angle M = '+M.toFixed(2)+' · Stay probability = '+(100*p).toFixed(2)+'%')
+ for(const [id,x] of Object.entries({raw,right,wrong,sqrt})){
+  put(id,x.toFixed(6))
+  const b=el('bar'+id)
+  b.style.marginLeft=(50+Math.min(0,x)*50)+'%'
+  b.style.width=(Math.abs(x)*50)+'%'
+ }
+ Array.from(el('cases').children).forEach((b,i)=>b.setAttribute('aria-pressed',i===active))
+}
+Array.from(el('cases').children).forEach((b,i)=>b.onclick=()=>{active=i;load()})
+el('tick').oninput=load
+function draw(){
+ const u=el('velocity').value/100,m=el('angle').value/100
+ const simple=v=>Math.sqrt(1-v*v)
+ const exact=v=>(Math.asin(Math.sin(m)/simple(v))-v*Math.asin(Math.tan(m)*v/simple(v)))/m
+ const R=exact(u),r=simple(u),ticks=Math.PI/(2*m*(r-R))
+ put('speed',u.toFixed(2));put('mass',m.toFixed(2))
+ put('exact',R.toFixed(6));put('ideal',r.toFixed(6));put('error',(100*(1-R/r)).toFixed(4)+'%')
+ put('clock',u===0?'Never':ticks>1e6?'≈ '+(ticks/1e6).toLocaleString('en-US',{maximumSignificantDigits:4})+' M':Math.ceil(ticks).toLocaleString('en-US'))
+ const X=x=>47+336*x/.8,Y=y=>20+(1-y)*306
+ const text=(x,y,s)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle">'+s+'</text>'
+ let svg=''
+ for(const y of [.5,.75,1])svg+=text(24,Y(y)+4,y)+'<path d="M47 '+Y(y)+'h336" stroke="#c6d6cb"/>'
+ for(const v of [0,.2,.4,.6,.8])svg+=text(X(v),209,v)
+ svg+=text(215,232,'Speed')
+ svg+='<path d="M'+X(u)+' 20v169" stroke="#657677" stroke-dasharray="3 4"/>'
+ for(const [f,color] of [[simple,'#af5013'],[exact,'#00755f']]){
+ const d=Array.from({length:241},(_,i)=>[X(i/300),Y(f(i/300))].join(',')).join(' ')
+ svg+='<polyline fill="none" stroke="'+color+'" stroke-width="2.7" points="'+d+'"/><circle fill="'+color+'" cx="'+X(u)+'" cy="'+Y(f(u))+'" r="4.5"/>'
+ }
+ el('plot').innerHTML=svg
+}
+for(const id of ['velocity','angle'])el(id).oninput=draw
+load();draw()
+</script></body></html>

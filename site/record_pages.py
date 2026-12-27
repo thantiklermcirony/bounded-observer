@@ -8,6 +8,7 @@ import holding as saved
 import signals140 as signal
 import relay192 as waves
 import relay237 as records237
+import relay252 as records252
 
 F='papers/records-2026-12-22/'
 P=F+'collection/'
@@ -215,7 +216,7 @@ def measure_listing(items,release,studies,groups,prefix):
             read_url=series.READ_URL+folder+'/' if series else url
             files=measure_files(study,root)
             targets=[]
-            if (series or release in (RELAY, waves.ROOT, records237.ROOT)) and code.startswith('R'):
+            if (series or release in (RELAY, waves.ROOT, records237.ROOT, records252.ROOT)) and code.startswith('R'):
                 files.append(root/(code+'.md'))
                 guide_url=series.READ_URL if series else d.PAGE_OF+release
                 targets.append((guide_url+code+'.md','Guide'))
@@ -237,7 +238,7 @@ def measure_listing(items,release,studies,groups,prefix):
                     text_index[part]=' '.join(sorted(set(re.findall(r'\w+',text.lower().replace('_',' ')))))
                 elif ext=='.lean':
                     names=measure_names(file)
-                    if release==records237.ROOT:
+                    if release in (records237.ROOT,records252.ROOT):
                         targets.append((d.PAGE_OF+release+part,'Lean'))
                     if series:
                         label='Lean' if series==obs else 'Lean · '+file.stem
@@ -354,6 +355,7 @@ def portal(shell):
     obs.check()
     saved.check()
     signal.check()
+    newest_rows,newest_text=measure_listing(data['items'],records252.ROOT,records252.ENTRIES,records252.GROUPS,'records252')
     records_rows,records_text=measure_listing(data['items'],records237.ROOT,records237.ENTRIES,records237.GROUPS,'records237')
     waves_rows,waves_text=measure_listing(data['items'],waves.ROOT,waves.ENTRIES,waves.GROUPS,'waves')
     relay_rows,relay_text=measure_listing(data["items"],RELAY,RELAY_STUDIES,RELAY_GROUPS,'relay')
@@ -369,6 +371,7 @@ def portal(shell):
     measure_text.update(relay_text)
     measure_text.update(waves_text)
     measure_text.update(records_text)
+    measure_text.update(newest_text)
     for prefix,folder in [('Witness','witness-2026-12-22'),('Window','window-2026-12-22')]+[(n,'memory-2026-12-23/'+n) for n in ('Inside-Protocol','Inside-Pace','Inside-Store','Memory-Timers','Inside-Delay','Inside-Phase','Inside-Absorption')]+[(s['folder'],'renewal-2026-12-23/'+s['folder']) for s in STUDIES]+[(s['folder'],'motion-2026-12-23/'+s['folder']) for s in MOTIONS]:
         fresh=d.ROOT/'papers'/folder
         for file in sorted(fresh.iterdir(),key=lambda p:p.name):
@@ -425,10 +428,18 @@ def portal(shell):
 @media(max-width:735px){#collection .dated24 .line22 span{max-width:none;justify-content:flex-start}}
 @media(max-width:735px){#collection .featured22,#collection .find22{grid-template-columns:1fr;gap:.8rem}#collection .line22{grid-template-columns:2.8rem 1fr;gap:.4rem}#collection .line22 span{grid-column:2}}
 </style>
-<div id="collection"><div class="opener"><p class="over">Daniel John Murray &nbsp; / &nbsp; Research in progress &nbsp; / &nbsp; 27 December 2026</p>
+<div id="collection"><div class="opener"><p class="over">Daniel John Murray &nbsp; / &nbsp; Research in progress &nbsp; / &nbsp; 28 December 2026</p>
 <h1>What can a record reveal?</h1>
 <p class="lead22">A clock has to be made of something. So does the memory that counts its turns. Can the same mathematical law describe what is measured, the device that measures it and the information that survives?</p></div>
-<div class="rail22"><a href="#records237">R237–@LATEST@ · Detectors, records and hidden motion</a><a href="#waves">R192–R236 · Geometry, matter and gravity</a><a href="#relay">R141–R191 · Clocks and readable records</a><a href="#find">Search all studies</a><a href="ida-silence.html">IDA · When silence is a message</a><a href="ida-invitation.html">IDA · The value of a signal</a><a href="ida-pause.html">IDA · Four ways to pause</a><a href="ida-lab.html#next-cue">IDA · Paired outcomes</a><a href="#signal">R128–R140 · Paying for a signal</a><a href="#holding">R117–R127 · Keeping the first answer</a><a href="#observation">@OBSPAN@ · Which laws can a detector see?</a><a href="#return">R78–R101 · What the record keeps</a><a href="#measure">R41–R77 · The observer inside the experiment</a><a href="#motion">R37–R40 · Shared motion</a><a href="#renewal">R23–R36 · What must a reader give back?</a><a href="#hand">R21–R22 · Can we trust the clock?</a><a href="#contact">R19–R20 · What survives mixing?</a><a href="#memory">R16–R18 · The memory test</a><a href="#R">R01–R13</a><a href="#witness">R14 · One bit</a><a href="#window">R15 · One third</a><a href="#C">52 chapters</a><a href="#S">Companions</a><a href="#find">Search proofs and files</a><a href="papers.html">Earlier editions</a></div>
+<div class="rail22"><a href="#records252">R252–@LATEST@ · When to look</a><a href="#records237">R237–R251 · Detectors, records and hidden motion</a><a href="#waves">R192–R236 · Geometry, matter and gravity</a><a href="#relay">R141–R191 · Clocks and readable records</a><a href="#find">Search all studies</a><a href="ida-silence.html">IDA · When silence is a message</a><a href="ida-invitation.html">IDA · The value of a signal</a><a href="ida-pause.html">IDA · Four ways to pause</a><a href="ida-lab.html#next-cue">IDA · Paired outcomes</a><a href="#signal">R128–R140 · Paying for a signal</a><a href="#holding">R117–R127 · Keeping the first answer</a><a href="#observation">@OBSPAN@ · Which laws can a detector see?</a><a href="#return">R78–R101 · What the record keeps</a><a href="#measure">R41–R77 · The observer inside the experiment</a><a href="#motion">R37–R40 · Shared motion</a><a href="#renewal">R23–R36 · What must a reader give back?</a><a href="#hand">R21–R22 · Can we trust the clock?</a><a href="#contact">R19–R20 · What survives mixing?</a><a href="#memory">R16–R18 · The memory test</a><a href="#R">R01–R13</a><a href="#witness">R14 · One bit</a><a href="#window">R15 · One third</a><a href="#C">52 chapters</a><a href="#S">Companions</a><a href="#find">Search proofs and files</a><a href="papers.html">Earlier editions</a></div>
+<section id="records252" class="dated24">
+<h2>When does waiting help?</h2>
+<p class="lead22">A reader travels around 32 sites. It can collect the signal on every tick, or let the wave evolve between three bursts of visits. In this model, the reader that waits recovers more of the state by the same deadline.</p>
+<div class="rail22"><a href="records/Inside-R308/index.html">R308 · Try the timing test</a><a href="@NEWSRC@Inside-R308/Scaling.md">The clock proof</a><a href="records/Inside-R307/index.html">R307 · Seven of eleven</a><a href="records/Inside-R300/index.html">R300 · Memory and motion</a><a href="records/Inside-R254/index.html">R254 · A triangle and a clock</a></div>
+<p>For the larger question, read <a href="@OVERVIEW@">What would a theory of everything have to show?</a> The studies below distinguish a mathematical result, the physical assumptions that make it applicable and the experiment that could test them.</p>
+<div class="rail22"><a href="@NEWSRC@README.md">All 57 studies in order</a><a href="@NEWSRC@CHECKS.md">Reproduction checks</a><a href="@NEWPROOF@">Lean coverage</a><a href="@NEWZIP@">Collection ZIP</a><a href="@RELAYPAPERS@Bounded-Observer-R252-R308.zip.sha256">SHA-256</a><a href="#find">Search files and proofs</a></div>
+@NEWROWS@
+</section>
 <section id="records237" class="dated24">
 <h2>Where did the other wave go?</h2>
 <p class="lead22">Two rings look identical at rest. Give the particles the same pattern of local phase changes and the mean energy cost agrees, too. Yet a detector can show waves travelling both ways in one ring and only one way in the other.</p>
@@ -691,7 +702,7 @@ def portal(shell):
     const motion=@MOTIONFOLDERS@.includes(p.split('/')[0]);
     const renewal=@FOLDERS@.includes(p.split('/')[0]);
     const folder=p.split('/')[0];
-    const release=@RECORDSFOLDERS@.includes(folder)?'@RECORDSSRC@':@WAVESFOLDERS@.includes(folder)?'@WAVESSRC@':@RELAYFOLDERS@.includes(folder)?'@RELAYSRC@':@SIGNALFOLDERS@.includes(folder)?(k==='Writing'?'@SIGNALREAD@':'@SIGNALURL@'):@SAVEFOLDERS@.includes(folder)?(k==='Writing'?'@SAVEREAD@':'@SAVEURL@'):@OBSFOLDERS@.includes(folder)?(k==='Writing'?'@OBSREAD@':'@OBSURL@'):@RETURNFOLDERS@.includes(folder)?'@RETURN@':@MEASUREFOLDERS@.includes(folder)?'@MEASURE@':'';
+    const release=@NEWFOLDERS@.includes(folder)?'@NEWSRC@':@RECORDSFOLDERS@.includes(folder)?'@RECORDSSRC@':@WAVESFOLDERS@.includes(folder)?'@WAVESSRC@':@RELAYFOLDERS@.includes(folder)?'@RELAYSRC@':@SIGNALFOLDERS@.includes(folder)?(k==='Writing'?'@SIGNALREAD@':'@SIGNALURL@'):@SAVEFOLDERS@.includes(folder)?(k==='Writing'?'@SAVEREAD@':'@SAVEURL@'):@OBSFOLDERS@.includes(folder)?(k==='Writing'?'@OBSREAD@':'@OBSURL@'):@RETURNFOLDERS@.includes(folder)?'@RETURN@':@MEASUREFOLDERS@.includes(folder)?'@MEASURE@':'';
     if(release){
       a.href=['Interactive','PDF'].includes(k)?'records/'+p:release+p+(hit?'#L'+hit[0]:'');
     }else a.href=motion?(['Interactive','PDF'].includes(k)?'records/'+p:'@MOTION@'+p+(hit?'#L'+hit[0]:'')):renewal?(['Interactive','PDF'].includes(k)?'records/'+p:'@NEW@'+p+(hit?'#L'+hit[0]:'')):next?(['Interactive','PDF'].includes(k)?'records/'+p:'@MEM@'+p+(hit?'#L'+hit[0]:'')):p.startsWith('Window/')?(['Interactive','PDF'].includes(k)?'records/'+p:'@WIN@'+p.slice(7)+(hit?'#L'+hit[0]:'')):p.startsWith('Witness/')?'@WIT@'+p.slice(8)+(hit?'#L'+hit[0]:''):(['Interactive','PDF'].includes(k)?'records/':k==='Writing'?'@READ@':'@SRC@')+p+(hit?'#L'+hit[0]:'');
@@ -701,6 +712,12 @@ def portal(shell):
  input.oninput=search;type.onchange=search;search()
 })()
 </script>'''
+    newest_files=[r['folder'] for r in records252.ENTRIES]+[r['code']+'.md' for r in records252.ENTRIES]
+    body=body.replace('@NEWROWS@',newest_rows).replace('@NEWSRC@',d.PAGE_OF+records252.ROOT)
+    body=body.replace('@NEWFOLDERS@',json.dumps(newest_files))
+    body=body.replace('@NEWPROOF@',d.PAGE_OF+'proofs/relay252.md')
+    body=body.replace('@NEWZIP@',d.REPO+'/raw/refs/heads/main/papers/Bounded-Observer-R252-R308.zip')
+    body=body.replace('@OVERVIEW@',d.PAGE_OF+'docs/programme-overview.md')
     records_files=[r['folder'] for r in records237.ENTRIES]+[r['code']+'.md' for r in records237.ENTRIES]
     body=body.replace('@RECORDSROWS@',records_rows).replace('@RECORDSSRC@',d.PAGE_OF+records237.ROOT)
     body=body.replace('@RECORDSFOLDERS@',json.dumps(records_files))
@@ -723,15 +740,16 @@ def portal(shell):
     body=body.replace('@OBSFOLDERS@',json.dumps(sources)).replace('@OBSURL@',obs.URL).replace('@OBSREAD@',obs.READ_URL)
     body=body.replace('@RELAYPAPERS@',d.PAGE_OF+'papers/')
     body=body.replace('@RELAYTOTAL@',str(len(RELAY_STUDIES)))
-    body=body.replace('@OBSPAN@',obs.SPAN).replace('@LATEST@',records237.ENTRIES[-1]['code'])
+    body=body.replace('@OBSPAN@',obs.SPAN).replace('@LATEST@',records252.ENTRIES[-1]['code'])
     body=body.replace('@RETURNROWS@',return_rows).replace('@RETURN@',d.PAGE_OF+RETURN).replace('@RETURNPROOF@',d.PAGE_OF+'proofs/return.md').replace('@RETURNFOLDERS@',json.dumps([r['folder'] for r in RETURNS]))
     body=body.replace('@MEASUREROWS@',measure_rows).replace('@MEASURE@',d.PAGE_OF+MEASURE).replace('@MEASUREPROOF@',d.PAGE_OF+'proofs/measure.md').replace('@MEASUREFOLDERS@',json.dumps([r['folder'] for r in MEASURES]))
     body=body.replace('@MOTIONROWS@',new_studies(MOTIONS,MOTION)).replace('@MOTION@',d.PAGE_OF+MOTION).replace('@MOTIONPROOF@',d.PAGE_OF+'proofs/motion.md').replace('@MOTIONFOLDERS@',json.dumps([r['folder'] for r in MOTIONS]))
     body=body.replace('@STUDIES@',new_studies()).replace('@NEW@',d.PAGE_OF+NEW).replace('@INDEX@',d.PAGE_OF+'proofs/renewal.md').replace('@FOLDERS@',json.dumps([r['folder'] for r in STUDIES]))
     body=body.replace('@MEM@',d.PAGE_OF+'papers/memory-2026-12-23/').replace('@WIN@',d.PAGE_OF+'papers/window-2026-12-22/').replace('@WIT@',d.PAGE_OF+'papers/witness-2026-12-22/').replace('@SRC@',SOURCE).replace('@READ@',READ).replace('@ROOT@',d.PAGE_OF+F).replace('@INTERNAL@',d.PAGE_OF+'papers/internal-record-2026-12-21/README.md')
-    return shell('records','What can a record reveal?', 'Explore Bounded Observer through R251. Find the missing wave, test a detector and search the papers, Lean proofs and simulations.',body)
+    return shell('records','What can a record reveal?', 'Explore Bounded Observer through R308. Test moving readers, compare clocks and search the papers, Lean proofs and simulations.',body)
 
 def copies():
+    yield from measure_copies(records252.ROOT,records252.ENTRIES)
     yield from measure_copies(records237.ROOT,records237.ENTRIES)
     yield from measure_copies(waves.ROOT,waves.ENTRIES)
     yield from measure_copies(RELAY,RELAY_STUDIES)

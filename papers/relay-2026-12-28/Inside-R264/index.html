@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What can seven records recover? · R264</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ee;color:#102e36;font:16px/1.54 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1080px;margin:auto;padding:30px clamp(12px,3.6vw,46px)}header{padding:6px 0 24px}
+.kick,.eyebrow{font-size:12px;font-weight:750;letter-spacing:.12em;text-transform:uppercase;color:#446a67}h1,h2,h3{margin:.32em 0 .4em;font-weight:500;line-height:1.08;letter-spacing:-.025em;text-wrap:balance;font-family:Georgia,serif}h1{font-size:clamp(40px,6.8vw,72px)}h2{font-size:clamp(28px,4vw,40px)}h3{font:700 18px/1.35 system-ui}p{max-width:78ch;margin:8px 0 16px}
+.lead{font-size:clamp(16px,2.1vw,20px);line-height:1.45;max-width:72ch}nav,.chips,.legend{display:flex;flex-wrap:wrap;align-items:center;gap:9px 12px}nav{gap:7px 22px;font-size:15px}a{color:#05685b;text-underline-offset:3px}
+section{background:#fffefa;padding:clamp(15px,3vw,30px);border:1px solid #d5ded9;border-radius:17px;margin-bottom:20px}label{display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap;font-weight:650}
+output{color:#016653;font-weight:700}input{width:100%;height:22px;margin:9px 0 14px;accent-color:#00725d;cursor:pointer}
+button{border-radius:22px;padding:7px 14px;border:1px solid #bbcbc4;color:#16423f;background:#f1f6f3;font:600 14px/1.5 system-ui;cursor:pointer}button:hover{background:#d9ece5}button:focus-visible,input:focus-visible{outline:3px solid #a45b1a;outline-offset:2px}.chips{margin:0 0 18px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(15px,3vw,30px);margin:16px 0;align-items:center}
+.dark{padding:20px 23px;border-radius:12px;background:#12373d;color:white}
+.dark small,.dark .eyebrow{color:#bedad3}.big{display:block;font:normal clamp(44px,6vw,70px)/1.1 Georgia;color:#bef4d7;margin:4px 0 10px}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.metrics>div,.read{background:#eff3ed;border-radius:10px;padding:10px 14px;min-width:0}
+.metrics b,.read b{display:block;font-size:14px}.metrics output,.read output{font-size:clamp(21px,3vw,29px)}
+figcaption,small,footer,.legend,.hint{font-size:14px;color:#425f60}.legend{font-weight:650}.legend span:before{content:"";display:inline-block;width:10px;height:10px;background:currentColor;border-radius:3px;margin-right:6px}
+.green{color:#006957}.gold{color:#ac500f}.slate{color:#56529b}figure{margin:0}svg{display:block;width:100%;height:auto}figcaption{margin:6px 0 12px}
+
+main{max-width:1040px}.dark{padding:20px}.dark p{margin-bottom:2px;font-size:15px;color:#e6f0ea}.big{font-size:clamp(34px,5.7vw,56px)}
+.metrics output{font-size:clamp(18px,2.45vw,25px)}output{white-space:nowrap}.grid{align-items:stretch}
+.chips button[aria-pressed=true]{background:#006957;color:white;border-color:#006957}
+#route{border-radius:14px;background:#eef3ee;margin-top:6px}
+#mark{font-weight:700}.meter{display:flex;overflow:hidden;border-radius:8px;background:#ddd;height:18px;margin-top:6px}.meter span{display:block}
+.smallnum{font-size:14px}.text{align-self:center}.status{padding:12px 15px;background:#f4f1e9;border-left:4px solid #996124;margin:12px 0}
+.status[data-match="yes"]{background:#e2f1e9;border-color:#006957}
+.status output{display:block;color:inherit;white-space:normal}
+footer{margin:24px 0}.math{font-family:Georgia,serif;font-size:20px}
+@media(max-width:740px){.grid{grid-template-columns:minmax(0,1fr)}.metrics{grid-template-columns:minmax(0,1fr);gap:6px}.metrics>div{display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;align-items:center}.dark{padding:17px}h1{font-size:clamp(35px,8.5vw,49px)}}
+
+main{max-width:1040px}.dark .big{font-size:clamp(35px,5vw,54px);color:#bcf3d4}
+#diagram,#window{background:#eff4ef;border-radius:14px;max-width:490px;margin:auto}
+.grid{align-items:center}.chips{gap:8px}.small{font-size:14px}
+.metrics output{display:block;font-size:clamp(19px,2.5vw,27px)}
+.lite{color:#c3e6da;font-weight:650}
+.dark p{font-size:15px}.dash{border-top:1px solid #aac2b7;padding-top:14px}
+#band{background:#f9f0df;border-left:3px solid #b9641d;padding:12px 16px}
+.status{margin:14px 0 0}.grid>div{min-width:0}.micro{font-size:13px}.compare{display:grid;grid-template-columns:1fr 1.3fr;gap:6px 12px;align-items:center;margin:12px 0}
+.compare b{font-size:14px}.track{height:24px;position:relative;border-radius:4px;background:#e3e9e0;margin-bottom:3px}.track span{display:block;border-radius:4px;height:100%;background:#00705e}
+.track i{position:absolute;top:-4px;bottom:-4px;border-left:2px solid #b9510c}
+figure svg text{font-size:14px;font-weight:600;fill:#143f40}figcaption{margin-bottom:0}
+@media(max-width:440px){button{font-size:13px;padding:6px 9px}.chips{gap:6px}.grid{gap:17px}.compare{grid-template-columns:minmax(0,1fr)}}
+
+#plot{background:#f3f5ef;border-radius:14px}#dots{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:18px 0}
+#dots button{padding:12px 0;font-size:18px;border-radius:10px}
+#dots button[aria-pressed=true]{background:#056753;color:#fff}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.duo div{padding:13px;background:#e5efe9;border-radius:10px}.duo div:last-child{background:#eeeaf6}
+.duo output{display:block;font-size:clamp(19px,3vw,29px)}.duo div:last-child output{color:#634c94}
+#win{min-height:3em}.big{max-width:100%}.dark .big{font-size:clamp(30px,5vw,47px)}
+@media(max-width:470px){.duo{grid-template-columns:1fr}.duo div{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}.duo output{font-size:19px}}
+</style></head><body><main>
+<header>
+<div class="kick">Bounded Observer &nbsp; / &nbsp; R264 &nbsp; / &nbsp; Quantum records</div>
+<h1>What can seven records recover?</h1>
+<p class="lead">A ten-qubit system releases one piece at a time. Can the first seven provide a quantum partner for the eighth? The answer changes with which pieces arrive and how they travel.</p>
+<nav><a href="#routes">Delivery routes</a><a href="#held">Choose pieces</a><a href="#time">Arrival times</a><a href="README.md">Research guide</a></nav>
+</header>
+<section id="routes">
+<div class="eyebrow">01 &nbsp; / &nbsp; Same individual chance of arrival</div>
+<h2>Together or separately?</h2>
+<p>Send all seven pieces in one carrier, or use seven independent carriers. The receiver knows which arrived and tries the best available recovery for each outcome. All attempts count.</p>
+<div class="grid">
+<div>
+<label for="delivery">Delivery probability <output id="prob"></output></label>
+<input type="range" min="0" max="10000" step="1" value="6667" id="delivery">
+<div class="chips"><button id="low">Two thirds</button><button id="switch">Switch point</button><button id="high">Eight ninths</button></div>
+<div class="duo"><div><b>Separate</b><output id="ind"></output></div><div><b>Together</b><output id="com"></output></div></div>
+<p id="win" aria-live="polite"></p>
+<div class="read"><b>Equivalent opposing speed in R263</b><output id="speed"></output><div class="small">Links per tick in the velocity-resolved limit, if the speeds are available.</div></div>
+</div>
+<figure>
+<svg id="plot" viewBox="0 0 434 325" role="img" aria-label="Bell recovery versus delivery probability"></svg>
+<div class="legend"><span class="green">Separate</span><span class="slate">Together</span><span class="gold">Current setting</span></div>
+<figcaption>Recovery is the probability of passing a joint Bell test. The curves exchange places near 77.48% delivery reliability.</figcaption>
+</figure></div>
+<p class="hint">The two carrier designs may cost different amounts to build. The comparison holds individual reliability fixed. <a href="Delivery.md">See the assumptions and crossing proof</a></p>
+</section>
+<section id="held">
+<div class="eyebrow">02 &nbsp; / &nbsp; All 128 subsets</div>
+<h2>Which pieces do you hold?</h2>
+<p>Choose the old outputs available to the decoder. Piece 1 left first. The target is always the eighth emission. Each selection uses a separate numerical optimization.</p>
+<div class="chips"><button id="empty">None</button><button id="five">Last five</button><button id="six">Last six</button><button id="all">All seven</button></div>
+<div id="dots" role="group" aria-label="Available emissions"></div>
+<div class="grid">
+<div class="dark"><div class="eyebrow">Best Bell recovery</div><output id="bell" class="big"></output><p id="range"></p></div>
+<div><h3 id="howmany"></h3><p id="comment"></p><a href="Turns.md">How a decoder works</a></div>
+</div>
+<p class="hint">In this state no five reach 90%. Six suffice for 95%. Only seven reach 98%. All figures are numerical and assume a known state and unrestricted local decoding.</p>
+</section>
+<section id="time">
+<div class="eyebrow">03 &nbsp; / &nbsp; A receiver at a fixed site</div>
+<h2>Give the receiver a deadline</h2>
+<p>Place the seven pieces one link apart on a line. Send them toward a receiver at zero, with no losses. One piece arrives each tick. This scenario allows unlimited processing once the data arrive.</p>
+<label for="deadline">Elapsed ticks <output id="timevalue"></output></label><input id="deadline" type="range" min="0" max="7" value="5">
+<div class="metrics"><div><b>Pieces held</b><output id="labels"></output></div><div><b>Bell recovery</b><output id="mass"></output></div><div><b>95% target</b><output id="status"></output></div></div>
+<p class="hint">A changed joint test never sends a message to the isolated target. An observer with only that qubit sees exactly the same reduced state. <a href="Effort.md">What computation costs</a> · <a href="Typical.md">When a short circuit fails</a></p>
+</section>
+<footer>Daniel John Murray · Local research edition · 27 December 2026 UTC
+<p>One simulated preparation. The carrier comparison assumes independent internal labels and flagged losses. No black hole or laboratory measurement is represented.</p>
+<nav><a href="delivery.txt">Numbers</a><a href="Bounds.md">Bounds</a><a href="Record.lean">Lean</a><a href="Checks.md">Replay</a></nav></footer>
+</main><script>
+const table=[[0.26207606375,0.26207606395],[0.27405852498,0.27405998753],[0.27064674252,0.27064674477],[0.30410892533,0.30410892765],[0.27645754286,0.27645754524],[0.31129951143,0.3112995135],[0.30008726489,0.30008726708],[0.374476937,0.37447693876],[0.28031018764,0.28031018988],[0.31337900754,0.31337900969],[0.31347089848,0.31347090024],[0.37435125542,0.37435125768],[0.30839545374,0.30839545569],[0.37312950552,0.37312950757],[0.36636086434,0.36636086668],[0.51560920684,0.51560920887],[0.29583467188,0.29583467405],[0.34689256309,0.34689256399],[0.32348270801,0.32348271317],[0.39467916972,0.39467917122],[0.31850977186,0.31850977358],[0.39501931758,0.39501931962],[0.37729156005,0.37729260936],[0.5403907528,0.54039075501],[0.3270099471,0.32700994935],[0.39641838896,0.39641839092],[0.38807187388,0.38807187621],[0.52057457388,0.52057457605],[0.38825744988,0.38825746437],[0.53899334635,0.53899334858],[0.53500966561,0.5350096679],[0.8064418813,0.80644188176],[0.27627046646,0.27627315158],[0.30698517806,0.30698518613],[0.31254893393,0.31254893605],[0.38170800198,0.38170800423],[0.31302239915,0.31302240151],[0.37478562477,0.37478562658],[0.37046591202,0.37046591414],[0.51448335122,0.51448335311],[0.31959234872,0.31959235089],[0.38721999315,0.38721999506],[0.38532475591,0.38532475807],[0.52278420204,0.52278420408],[0.37588453636,0.37588453875],[0.51467033451,0.51467033645],[0.5169447649,0.51694476726],[0.79157371176,0.79157371223],[0.32136368343,0.32136368579],[0.39368957028,0.39368957191],[0.38812206465,0.38812206623],[0.55074428628,0.5507442877],[0.37451866276,0.37451866506],[0.5241549141,0.52415491617],[0.52634501051,0.52634501199],[0.81393024439,0.81393024487],[0.3791257262,0.37912572808],[0.53210063499,0.53210063722],[0.53515255997,0.53515256231],[0.80713098254,0.807130983],[0.51424212041,0.51424212271],[0.80430059709,0.80430059755],[0.80744287764,0.80744287813],[0.95276344376,0.9527634442],[0.28141956422,0.28141956636],[0.30521106142,0.30521106356],[0.30077325749,0.30077325952],[0.37610474944,0.37610475174],[0.31360722592,0.31360722821],[0.38010005755,0.38010005985],[0.37519583163,0.37519583378],[0.51527433939,0.51527434178],[0.32497613314,0.32497613495],[0.36924267284,0.36924267508],[0.38893027385,0.38893027615],[0.51361394177,0.51361394392],[0.37861341655,0.37861341852],[0.52449916568,0.5244991672],[0.52338384295,0.52338384495],[0.79792433995,0.79792434044],[0.31228818006,0.31228818219],[0.40314571135,0.40314577143],[0.37457102608,0.37457102773],[0.52223435334,0.52223438188],[0.37949857077,0.37949857306],[0.54677477348,0.54677477567],[0.52254650976,0.52254651198],[0.8088176472,0.80881764769],[0.38828714065,0.38828714286],[0.54101117665,0.54101117867],[0.51884244391,0.51884244559],[0.79703108149,0.79703108196],[0.53385415554,0.53385415785],[0.81623586817,0.81623586864],[0.79448851333,0.79448851382],[0.95386614667,0.95386614713],[0.31602437512,0.31602437689],[0.35872816938,0.35872817159],[0.37674582979,0.3767458318],[0.51078471,0.5107847119],[0.39221418197,0.3922141841],[0.50984957751,0.50984957944],[0.51359077442,0.51359081874],[0.80215153002,0.80215153047],[0.39321855776,0.39321855937],[0.52088331722,0.52088331944],[0.52310459642,0.52310459802],[0.80376147982,0.8037614803],[0.52966924257,0.52966924477],[0.80769672485,0.80769672533],[0.79691386925,0.79691386972],[0.95630156407,0.95630156448],[0.38600899743,0.38600899981],[0.52765008293,0.52765008507],[0.52892143336,0.52892143562],[0.81255417576,0.81255417623],[0.51384736411,0.51384736624],[0.80635533796,0.80635533844],[0.80115280493,0.80115280541],[0.9567854028,0.95678540323],[0.53371880603,0.53371880774],[0.8030023248,0.80300232528],[0.81794659174,0.81794659221],[0.95194819571,0.95194819612],[0.80752662763,0.80752662809],[0.95611651905,0.95611651952],[0.95782864316,0.95782864357],[0.98852652143,0.98852652185]]
+const $=id=>document.getElementById(id),put=(i,s)=>$(i).textContent=s,pct=x=>(100*x).toFixed(3)+'%',f=i=>(table[i][0]+table[i][1])/2
+const count=i=>i.toString(2).split('1').length-1
+const single=q=>q*f(127)+(1-q)*f(0)
+const many=q=>table.reduce((r,v,i)=>r+f(i)*q**count(i)*(1-q)**(7-count(i)),0)
+const green='#006957',purple='#614b9b',gold='#ae520f',U=x=>46+355*x,V=y=>272-245*y
+function plot(q,a,b){
+ const line=(x,y,u,v,c='#b5c8bd',w=1)=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+c+'" stroke-width="'+w+'"/>'
+ const text=(x,y,t)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle">'+t+'</text>'
+ const curve=(fn,c)=>'<polyline stroke-width="3.5" stroke="'+c+'" fill="none" points="'+Array.from({length:101},(_,i)=>U(i/100)+','+V(fn(i/100))).join(' ')+'"/>'
+ let s=text(166,18,'Bell recovery (%)')
+ for(let j=0;j<=4;j++)s+=line(46,V(j/4),401,V(j/4))+text(21,V(j/4)+5,25*j)+text(U(j/4),291,25*j)
+ s+=text(223,316,'Delivery probability (%)')+curve(single,purple)+curve(many,green)+line(U(q),28,U(q),272,gold,2)
+ for(let [c,y] of [[purple,b],[green,a]])s+='<circle cx="'+U(q)+'" cy="'+V(y)+'" r="5" fill="'+c+'" stroke="white"/>'
+ $('plot').innerHTML=s
+}
+function update(q){
+ let a=many(q),b=single(q)
+ put('prob',pct(q));put('ind',pct(a));put('com',pct(b));put('speed',((1-Math.sqrt(1-q))/(1+Math.sqrt(1-q))).toFixed(5))
+ put('win',Math.abs(a-b)<.000005?'The two routes agree at this precision.':(a>b?'Separate carriers lead by ':'The shared carrier leads by ')+(100*Math.abs(a-b)).toFixed(3)+' percentage points.')
+ plot(q,a,b)
+}
+function choose(mask){
+ for(let j=0;j<7;j++)$('bit'+j).setAttribute('aria-pressed',String(!!(mask&(1<<j))))
+ put('howmany',count(mask)+' of 7 pieces held');put('bell',pct(f(mask)))
+ put('range','Computed interval from '+(100*table[mask][0]).toFixed(5)+'% to '+(100*table[mask][1]).toFixed(5)+'%.')
+ put('comment',f(mask)>=.98?'All seven make the 98% target possible.':f(mask)>=.95?'This subset clears 95% and falls short of 98%.':f(mask)>=.90?'This subset clears 90% and falls short of 95%.':'This subset falls short of 90% even with an unrestricted decoder.')
+ current=mask
+}
+let current=126
+for(let j=0;j<7;j++){
+ const b=document.createElement('button');b.id='bit'+j;b.textContent=String(j+1);b.setAttribute('aria-label','Emission '+(j+1));b.onclick=()=>choose(current^(1<<j));$('dots').appendChild(b)
+}
+for(let [id,m] of [['empty',0],['five',124],['six',126],['all',127]])$(id).onclick=()=>choose(m)
+for(let [id,q] of [['low',2/3],['switch',.774829827],['high',8/9]])$(id).onclick=()=>{$('delivery').value=10000*q;update(q)}
+$('delivery').oninput=()=>update(+$('delivery').value/10000)
+function arrival(){
+ let t=+$('deadline').value,z=f(128-2**(7-t))
+ put('timevalue',t);put('mass',pct(z));put('labels',t?'1234567'.slice(7-t):'None');put('status',z>=.95?'Reached':'Waiting')
+}
+$('deadline').oninput=arrival;arrival();choose(current);update(2/3)
+</script></body></html>

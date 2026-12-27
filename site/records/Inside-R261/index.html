@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How much gets out? · R261</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ee;color:#102e36;font:16px/1.54 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1080px;margin:auto;padding:30px clamp(12px,3.6vw,46px)}header{padding:6px 0 24px}
+.kick,.eyebrow{font-size:12px;font-weight:750;letter-spacing:.12em;text-transform:uppercase;color:#446a67}h1,h2,h3{margin:.32em 0 .4em;font-weight:500;line-height:1.08;letter-spacing:-.025em;text-wrap:balance;font-family:Georgia,serif}h1{font-size:clamp(40px,6.8vw,72px)}h2{font-size:clamp(28px,4vw,40px)}h3{font:700 18px/1.35 system-ui}p{max-width:78ch;margin:8px 0 16px}
+.lead{font-size:clamp(16px,2.1vw,20px);line-height:1.45;max-width:72ch}nav,.chips,.legend{display:flex;flex-wrap:wrap;align-items:center;gap:9px 12px}nav{gap:7px 22px;font-size:15px}a{color:#05685b;text-underline-offset:3px}
+section{background:#fffefa;padding:clamp(15px,3vw,30px);border:1px solid #d5ded9;border-radius:17px;margin-bottom:20px}label{display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap;font-weight:650}
+output{color:#016653;font-weight:700}input{width:100%;height:22px;margin:9px 0 14px;accent-color:#00725d;cursor:pointer}
+button{border-radius:22px;padding:7px 14px;border:1px solid #bbcbc4;color:#16423f;background:#f1f6f3;font:600 14px/1.5 system-ui;cursor:pointer}button:hover{background:#d9ece5}button:focus-visible,input:focus-visible{outline:3px solid #a45b1a;outline-offset:2px}.chips{margin:0 0 18px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(15px,3vw,30px);margin:16px 0;align-items:center}
+.dark{padding:20px 23px;border-radius:12px;background:#12373d;color:white}
+.dark small,.dark .eyebrow{color:#bedad3}.big{display:block;font:normal clamp(44px,6vw,70px)/1.1 Georgia;color:#bef4d7;margin:4px 0 10px}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.metrics>div,.read{background:#eff3ed;border-radius:10px;padding:10px 14px;min-width:0}
+.metrics b,.read b{display:block;font-size:14px}.metrics output,.read output{font-size:clamp(21px,3vw,29px)}
+figcaption,small,footer,.legend,.hint{font-size:14px;color:#425f60}.legend{font-weight:650}.legend span:before{content:"";display:inline-block;width:10px;height:10px;background:currentColor;border-radius:3px;margin-right:6px}
+.green{color:#006957}.gold{color:#ac500f}.slate{color:#56529b}figure{margin:0}svg{display:block;width:100%;height:auto}figcaption{margin:6px 0 12px}
+
+main{max-width:1040px}.dark{padding:20px}.dark p{margin-bottom:2px;font-size:15px;color:#e6f0ea}.big{font-size:clamp(34px,5.7vw,56px)}
+.metrics output{font-size:clamp(18px,2.45vw,25px)}output{white-space:nowrap}.grid{align-items:stretch}
+.chips button[aria-pressed=true]{background:#006957;color:white;border-color:#006957}
+#route{border-radius:14px;background:#eef3ee;margin-top:6px}
+#mark{font-weight:700}.meter{display:flex;overflow:hidden;border-radius:8px;background:#ddd;height:18px;margin-top:6px}.meter span{display:block}
+.smallnum{font-size:14px}.text{align-self:center}.status{padding:12px 15px;background:#f4f1e9;border-left:4px solid #996124;margin:12px 0}
+.status[data-match="yes"]{background:#e2f1e9;border-color:#006957}
+.status output{display:block;color:inherit;white-space:normal}
+footer{margin:24px 0}.math{font-family:Georgia,serif;font-size:20px}
+@media(max-width:740px){.grid{grid-template-columns:minmax(0,1fr)}.metrics{grid-template-columns:minmax(0,1fr);gap:6px}.metrics>div{display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;align-items:center}.dark{padding:17px}h1{font-size:clamp(35px,8.5vw,49px)}}
+
+#chart{max-width:560px;margin:0 auto}.dark .big{font-size:clamp(30px,4vw,46px)}.metrics output{display:block;font-size:clamp(20px,2.7vw,28px)}
+.legend{gap:6px 14px;margin:2px 0 8px}.dark strong{color:#b5f2d7}
+.track{background:#366064;border-radius:8px;height:16px;position:relative;margin:16px 0}
+.track span{background:#a5ebce;display:block;height:100%;border-radius:8px}.track i{position:absolute;left:95%;top:-5px;height:26px;width:2px;background:#f3ce82}
+.chips{gap:6px}.hint{margin:8px 0}
+@media(max-width:450px){.chips button{font-size:13px;padding:7px 11px}.dark{padding:15px}.legend{font-size:13px}}
+</style><meta name="description" content="The fastest path can catch a moving receiver even while the probability of ever reaching it becomes very small.">
+<!-- discovery:start -->
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R261/">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R261/">
+<meta property="og:title" content="How much gets out? · R261">
+<meta property="og:description" content="The fastest path can catch a moving receiver even while the probability of ever reaching it becomes very small.">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How much gets out? · R261">
+<meta name="twitter:description" content="The fastest path can catch a moving receiver even while the probability of ever reaching it becomes very small.">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta name="twitter:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R261/",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R261/",
+ "name": "How much gets out? · R261",
+ "description": "The fastest path can catch a moving receiver even while the probability of ever reaching it becomes very small.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ },
+ "dateModified": "2026-12-24"
+}
+</script>
+<!-- discovery:end -->
+</head><body><div style="font:500 14px/1.5 system-ui;padding:9px 4%;background:#123f38;color:white"><a style="color:white;text-decoration:underline" href="../../records.html#R261">← R261 · All studies</a> &nbsp; / &nbsp; <a style="color:white;text-decoration:underline" href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28/Inside-R261/index.html">Source</a></div><main><header>
+<div class="kick">The Bounded Observer &nbsp; / &nbsp; R261 &nbsp; / &nbsp; Signals</div>
+<h1>How much gets out?</h1>
+<p class="lead">A wave has a path across a moving boundary. Can a receiver recover the message by collecting every arrival, however late?</p>
+<nav><a href="#walk">Moving boundary</a><a href="#fresh">Fresh outputs</a><a href="#return">Returning signal</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28/Inside-R261/README.md">Research guide</a></nav></header>
+<section id="walk"><div class="eyebrow">01 &nbsp; / &nbsp; Moving boundary</div>
+<h2>Wait forever. Collect every arrival.</h2>
+<p>A pulse starts behind a receiver moving half a site each tick. Its fastest path advances one site a tick. Most of the wave travels at 0.4 or less. Change the initial distance to see the loss.</p>
+<div class="grid"><figure>
+<svg id="chart" viewBox="0 0 372 246" role="img" aria-label="Lifetime collection probabilities fall approximately sixteenfold with each additional site. The hardest input declines faster than the easiest."></svg>
+<div class="legend"><span class="slate">Upper bound</span><span class="green">Easiest</span><span class="gold">Hardest</span></div>
+<figcaption>Logarithmic vertical scale. Each horizontal line is a factor of 100,000 below the one above.</figcaption>
+</figure><div class="text">
+<label for="depth">Distance in sites <output id="dep"></output></label>
+<input type="range" id="depth" min="1" max="16" value="4">
+<div class="dark" aria-live="polite"><div class="eyebrow">Chance of collection · hardest input</div><output class="big" id="worst"></output>
+<p>The earliest possible arrival is tick <strong id="tick"></strong>. Even after all time, the easiest input is <strong id="factor"></strong> times as likely to arrive as the hardest.</p></div>
+</div></div>
+<div class="metrics"><div><b>Lifetime upper bound</b><output id="bound"></output></div><div><b>Easiest input</b><output id="best"></output></div><div><b>Hardest input</b><output id="low"></output></div></div>
+<p class="hint">One excitation, two polarizations. Curves use numerical integration of the arrival amplitudes. The bound also holds for variable local scattering under the conditions in the paper.</p>
+<nav><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28/Inside-R261/Walk.md">Lifetime bound</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28/Inside-R261/Rates.md">Leading constants</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28/Inside-R261/circle.txt">Two integration grids</a></nav></section>
+<section id="fresh"><div class="eyebrow">02 &nbsp; / &nbsp; Independent outputs</div>
+<h2>Can a better design release the message?</h2>
+<p>Now allow free mixing inside. Each contact sends up to 1% of the probability along one internal direction into a fresh empty mode. The receiver keeps the phase of every arrival.</p>
+<div class="grid"><div class="text">
+<label for="modes">Input directions <output id="k"></output></label><input type="range" id="modes" min="1" max="12" value="8">
+<label for="count">Contacts <output id="n"></output></label><input type="range" id="count" min="0" max="4000" value="2385">
+<div class="chips"><button id="few">One too few</button><button id="before">Just below 95%</button><button id="first">First 95%</button></div>
+</div><div class="dark" aria-live="polite"><div class="eyebrow">Best guaranteed transfer</div><output class="big" id="transfer"></output>
+<div class="track"><span id="fill"></span><i></i></div>
+<p id="why"></p><p>First at or above 95% with <strong id="need"></strong> contacts.</p></div></div>
+<nav><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28/Inside-R261/Ports.md">Two-direction construction</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28/Inside-R261/ports.txt">Test schedules</a></nav></section>
+<section id="return"><div class="eyebrow">03 &nbsp; / &nbsp; Coherent return</div>
+<h2>The same strength can give opposite answers</h2>
+<p>Start in one internal direction. Each contact turns the wave through a quarter turn divided by the contact count. Let the same exterior wave return in step, reverse every second turn, or use a fresh output each time.</p>
+<label for="power">Contacts <output id="loops"></output></label><input type="range" id="power" min="1" max="6" value="6">
+<div class="metrics"><div><b>Aligned return</b><output>100%</output></div><div><b>Reversed return</b><output>0%</output></div><div><b>Fresh outputs</b><output id="independent"></output></div></div>
+<p class="hint">Final probability outside. Each isolated contact transfers <output id="isolated"></output> of the incident probability. Absorbing a returning wave would alter its subsequent motion.</p>
+<nav><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28/Inside-R261/Feedback.md">Angle bound</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28/Inside-R261/feedback.txt">Results</a></nav></section>
+<footer>Daniel John Murray · R261 · Three mathematical models. No signal from a gravitational horizon has been measured here. <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28/Inside-R261/Checks.md">Reproduce the calculations</a></footer></main>
+<script>
+const table=[[0.0007532854936861885, 0.163470285671184], [2.5479093576433838e-05, 0.005037655894366637], [8.666758905665254e-07, 0.00018866931138421928], [3.056251158886115e-08, 8.295830932601366e-06], [1.1575340560465487e-09, 4.066649241489028e-07], [4.761756371471859e-11, 2.1320134963307405e-08], [2.1076501867666356e-12, 1.1648863115175877e-09], [9.878479758316208e-14, 6.535820069070231e-11], [4.8332771623995256e-15, 3.733893510237314e-12], [2.442653276127566e-16, 2.1610461513158676e-13], [1.2657108391104202e-17, 1.263008039623492e-14], [6.689654205366535e-19, 7.437877285541592e-16], [3.592920534138845e-20, 4.4068992578846065e-17], [1.955533195067971e-21, 2.624082614687904e-18], [1.0763203588446684e-22, 1.5689918421797542e-19], [5.9808519411867596e-24, 9.414216643057184e-21]]
+const e=id=>document.getElementById(id), set=(id,v)=>e(id).textContent=v
+const fmt=x=>x>=.001?x.toPrecision(6):x.toExponential(5)
+function draw(){
+  const l=+e('depth').value,[lo,hi]=table[l-1],Q=4*16**(-l)
+  set('dep',l);set('tick',2*l);set('worst',fmt(lo));set('best',fmt(hi));set('low',fmt(lo));set('bound',fmt(Q));set('factor',(hi/lo).toFixed(1))
+  const x=i=>56+19.8*(i-1),y=p=>13-Math.log10(p)*8.35
+  let g=''
+  for(let j=0;j<=25;j+=5)g+='<path d="M56 '+y(10**-j)+' H353" stroke="#cedbd4"/><text x="48" y="'+(y(10**-j)+4)+'" text-anchor="end">'+(j?'1e−'+j:'1')+'</text>'
+  for(let i of [1,4,8,12,16])g+='<text x="'+x(i)+'" y="240" text-anchor="middle">'+i+'</text>'
+  g+='<path d="M'+x(l)+' 10 V222" stroke="#476564" stroke-dasharray="4 3"/>'
+  for(let [k,col] of [[2,'#56529b'],[1,'#006957'],[0,'#ac500f']]){
+    const arr=table.map((row,i)=>k===2?4*16**(-i-1):row[k])
+    g+='<polyline stroke="'+col+'" stroke-width="2.2" fill="none" points="'+arr.map((p,i)=>x(i+1)+','+y(p)).join(' ')+'"/><circle cx="'+x(l)+'" cy="'+y(arr[l-1])+'" r="3.8" fill="'+col+'" stroke="white"/>'
+  }
+  e('chart').innerHTML='<g fill="#244c4c" font-family="system-ui" font-size="13">'+g+'</g>'
+}
+function need(){return Math.ceil(-Math.log(20)*(+e('modes').value)/Math.log(.99))}
+function fresh(){
+ const n=+e('count').value,k=+e('modes').value,p=n<k?0:-Math.expm1(n*Math.log(.99)/k)
+ set('k',k);set('n',n);set('need',need());set('transfer',(100*p).toFixed(5)+'%')
+ e('fill').style.width=(100*p)+'%'
+ set('why',n<k?'At least one input can avoid every contact.':'An optimal sequence gives this same probability for every input.')
+}
+function feedback(){
+ const n=10**(+e('power').value),p=Math.sin(Math.PI/(2*n))**2
+ set('loops',n);set('isolated',p.toExponential(4));set('independent',(-100*Math.expm1(n*Math.log1p(-p))).toFixed(7)+'%')
+}
+e('depth').oninput=draw;e('modes').oninput=e('count').oninput=fresh;e('power').oninput=feedback
+for(const id of ['few','before','first'])e(id).onclick=()=>{e('count').value=id==='few'?e('modes').value-1:need()-(id==='before'?1:0);fresh()}
+draw();fresh();feedback()
+</script></body></html>

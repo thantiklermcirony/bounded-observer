@@ -1,0 +1,181 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A reversible record · R304</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ee;color:#102e36;font:16px/1.54 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1080px;margin:auto;padding:30px clamp(12px,3.6vw,46px)}header{padding:6px 0 24px}
+.kick,.eyebrow{font-size:12px;font-weight:750;letter-spacing:.12em;text-transform:uppercase;color:#446a67}h1,h2,h3{margin:.32em 0 .4em;font-weight:500;line-height:1.08;letter-spacing:-.025em;text-wrap:balance;font-family:Georgia,serif}h1{font-size:clamp(40px,6.8vw,72px)}h2{font-size:clamp(28px,4vw,40px)}h3{font:700 18px/1.35 system-ui}p{max-width:78ch;margin:8px 0 16px}
+.lead{font-size:clamp(16px,2.1vw,20px);line-height:1.45;max-width:72ch}nav,.chips,.legend{display:flex;flex-wrap:wrap;align-items:center;gap:9px 12px}nav{gap:7px 22px;font-size:15px}a{color:#05685b;text-underline-offset:3px}
+section{background:#fffefa;padding:clamp(15px,3vw,30px);border:1px solid #d5ded9;border-radius:17px;margin-bottom:20px}label{display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap;font-weight:650}
+output{color:#016653;font-weight:700}input{width:100%;height:22px;margin:9px 0 14px;accent-color:#00725d;cursor:pointer}
+button{border-radius:22px;padding:7px 14px;border:1px solid #bbcbc4;color:#16423f;background:#f1f6f3;font:600 14px/1.5 system-ui;cursor:pointer}button:hover{background:#d9ece5}button:focus-visible,input:focus-visible{outline:3px solid #a45b1a;outline-offset:2px}.chips{margin:0 0 18px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(15px,3vw,30px);margin:16px 0;align-items:center}
+.dark{padding:20px 23px;border-radius:12px;background:#12373d;color:white}
+.dark small,.dark .eyebrow{color:#bedad3}.big{display:block;font:normal clamp(44px,6vw,70px)/1.1 Georgia;color:#bef4d7;margin:4px 0 10px}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.metrics>div,.read{background:#eff3ed;border-radius:10px;padding:10px 14px;min-width:0}
+.metrics b,.read b{display:block;font-size:14px}.metrics output,.read output{font-size:clamp(21px,3vw,29px)}
+figcaption,small,footer,.legend,.hint{font-size:14px;color:#425f60}.legend{font-weight:650}.legend span:before{content:"";display:inline-block;width:10px;height:10px;background:currentColor;border-radius:3px;margin-right:6px}
+.green{color:#006957}.gold{color:#ac500f}.slate{color:#56529b}figure{margin:0}svg{display:block;width:100%;height:auto}figcaption{margin:6px 0 12px}
+
+body{background:#edf0ea}h1{max-width:23ch;font-size:clamp(40px,6.3vw,68px)}.grid{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center}.grid>div{min-width:0}
+.tab{color:#456964;letter-spacing:.1em;font-size:12px;font-weight:750;text-transform:uppercase}.dark{background:#0f403e;align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+.dark .big{font-size:clamp(28px,4.4vw,45px);color:#ffcd91}.dark p{margin:10px 0;color:#d5ecdf}.dark hr{width:100%;border:none;border-top:1px solid #4a716f;margin:12px 0 16px}
+#memory{color:#aff2d4}.chips{margin:2px 0 16px;gap:6px}.chips button{font-size:14px;padding:6px 12px}button[aria-pressed=true]{background:#08574d;color:#fff}
+.strip{height:34px;overflow:hidden;border-radius:6px;display:flex;background:repeating-linear-gradient(135deg,#e3e7df 0 4px,#eff2ed 4px 8px);margin:12px 0}.strip i{display:block}
+#lc{background:#006959}#cc{background:#b9622b}
+.row{padding:10px 0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;border-bottom:1px solid #dce4d9}.row output{font-size:19px}.row span{color:#3f5b54}.tag{font-weight:650;color:#006959}.warm{color:#9e4c19}.note{background:#f8efdf;border-left:4px solid #af622a;border-radius:0 10px 10px 0;padding:15px 19px}.side{background:#ecf2eb;border-radius:10px;padding:19px}small{font-size:14px;display:block}label output{display:block}
+@media(max-width:790px){.grid{grid-template-columns:1fr}.dark{padding:20px}.dark .big{font-size:34px}}@media(max-width:410px){main{padding:12px 9px}.chips button{font-size:13px}.side,.note,.dark{padding:13px}.dark .big{font-size:29px}}
+svg{width:100%;height:auto;display:block}.lay{display:flex;gap:18px;flex-wrap:wrap;margin:10px 0 8px}.lay strong{font-size:19px}.lay div{flex:1;min-width:100px}.cool{color:#006757}.split{color:#a14916}.tw{color:#594694}.line{stroke-width:3;stroke-linejoin:round;fill:none}.dark output{font-variant-numeric:tabular-nums}#fact{min-height:4.7em}
+
+body{background:#edf0ed}h1{max-width:25ch}section{box-shadow:0 2px 5px #17353407}
+.dark{background:#12383d}.dark .big{color:#ffd198;font-size:clamp(32px,4vw,45px);line-height:1.3}.dark output{color:#b4f8d8}
+fieldset{border:0;padding:0;margin:0}legend{font-size:13px;color:#46625c;font-weight:700;margin-bottom:7px}
+.chips{margin:2px 0 11px}.chips button{min-height:38px}
+#slots{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin:10px 0 18px}
+#slots i{display:flex;justify-content:center;border-radius:5px;align-items:center;aspect-ratio:1.3;font:600 14px system-ui;background:#355859;color:#c1eeda}
+#slots i.bright{background:#f9cb92;color:#214547}
+#slots i.off{background:none;border:1px dashed #789996;color:#a7b7b4}
+#mark{position:relative;background:#35585c;border-radius:4px;height:18px;margin:7px 0 13px}
+#mark i{background:#9fe4c0;height:100%;display:block;border-radius:4px}
+#mark b{position:absolute;top:-4px;height:26px;width:3px;left:62.5%;background:#ffd199}
+#caption{min-height:5em;margin-bottom:0}#route{display:flex;gap:3px;margin:12px 0 16px}#route span{min-width:0;flex:1;text-align:center;font-size:13px;font-weight:600;background:#ecf2ec;padding:8px 3px;border-radius:5px;color:#155c4e}
+#route span:nth-child(even){background:#faecd7;color:#834718}
+#curve{margin:8px 0;overflow:visible}#meter{height:15px;background:#dae5da;border-radius:4px}#meter i{display:block;height:100%;background:#09695c;border-radius:4px}
+@media(max-width:430px){#route{display:grid;grid-template-columns:repeat(3,1fr)}#slots i{font-size:12px}#caption{min-height:0}}
+</style><meta name="description" content="When one lossless reversal is allowed, 16 packet slots suffice for the stated handoff protocol and 15 fail.">
+<!-- discovery:start -->
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R304/">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R304/">
+<meta property="og:title" content="A reversible record · R304">
+<meta property="og:description" content="When one lossless reversal is allowed, 16 packet slots suffice for the stated handoff protocol and 15 fail.">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="A reversible record · R304">
+<meta name="twitter:description" content="When one lossless reversal is allowed, 16 packet slots suffice for the stated handoff protocol and 15 fail.">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta name="twitter:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R304/",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R304/",
+ "name": "A reversible record · R304",
+ "description": "When one lossless reversal is allowed, 16 packet slots suffice for the stated handoff protocol and 15 fail.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ },
+ "dateModified": "2026-12-24"
+}
+</script>
+<!-- discovery:end -->
+</head><body><div style="font:500 14px/1.5 system-ui;padding:9px 4%;background:#123f38;color:white"><a style="color:white;text-decoration:underline" href="../../records.html#R304">← R304 · All studies</a> &nbsp; / &nbsp; <a style="color:white;text-decoration:underline" href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28/Inside-R304/index.html">Source</a></div><main>
+<header><div class="kick">Bounded Observer &nbsp; / &nbsp; R304 &nbsp; / &nbsp; Quantum records</div>
+<h1>When the light can return</h1>
+<p class="lead">Can all 70 messages move from one finite system to another? Try the same source with a return route. One extra packet slot changes the answer.</p>
+<nav><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28/Inside-R304/README.md">Guide</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28/Inside-R304/Echo.md">Threshold proof</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28/Inside-R304/Clock.md">Clock</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28/Inside-R304/Test.md">Tests</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28/Inside-R304/Absorb.md">One-way collection</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28/Inside-R304/Checks.md">Replay</a></nav></header>
+<section><div class="tab">01 &nbsp; / &nbsp; A sharp threshold</div><h2>How many slots does one return need?</h2>
+<div id="route" aria-label="Order of operations"><span>Emit →</span><span>Light phase</span><span>← Invert</span><span>Blank phase</span><span>Emit →</span><span>Decode</span></div>
+<p>Start with four particles in eight places. Keep every outgoing packet coherent. The operation on the light and the phase of the blank slots control how the alternatives recombine.</p>
+<div class="grid"><div class="dark">
+<div class="eyebrow">Packet slots on each pass</div><div id="slots" aria-hidden="true"></div>
+<div class="eyebrow">Weakest empty-body probability</div>
+<output class="big" id="all"></output><div id="mark" aria-hidden="true"><i id="fill"></i><b></b></div>
+<small>First pass only · gold line at 25% · scale to 40%</small></div>
+<div><fieldset><legend>Length of each pass</legend><div class="chips"><button data-t="15">15 packets</button><button data-t="16">16 packets</button></div></fieldset>
+<div class="row"><span>First packet empty</span><output id="left"></output></div>
+<div class="row"><span>First packet occupied</span><output id="right"></output></div>
+<div class="row"><span>Beat operations</span><output id="at"></output></div>
+<p class="note" id="caption" aria-live="polite"></p>
+</div></div>
+<small>Each percentage is a lower endpoint, with an interval width of 0.0001 percentage point. The limit applies to this three-pass protocol with one true inverse. It assumes charge conservation and no extra auxiliary systems.</small></section>
+<section><div class="tab">02 &nbsp; / &nbsp; Sixteen-slot design</div><h2>How long is the answer available?</h2>
+<p>One fixed Hamiltonian controls the exchange. Extra stages hold the answer. Move the inspection time through one cycle. At the end of the cycle the original message is back in the source.</p>
+<div class="grid"><div class="side"><div class="tab">Chance of finding a ready record</div>
+<svg id="curve" viewBox="0 0 400 200" role="img" aria-label="Readiness over time. Shading marks the middle half cycle.">
+<path fill="#d4e6d6" d="M110 14h180v152H110z"/>
+<path stroke="#b0c9b8" fill="none" d="M20 14H380M20 90H380M20 166H380"/>
+<path id="trace" stroke="#006456" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+<path id="rule" stroke-width="1.5" stroke="#993c22" stroke-dasharray="4 3"/>
+<circle id="cursor" fill="#ad4d1c" stroke="white" stroke-width="2" r="6"/>
+<g fill="#315451" font-size="14"><text x="20" y="190">Launch</text><text text-anchor="middle" x="200" y="190">Transfer</text><text text-anchor="end" x="380" y="190">Reset</text></g></svg>
+<div class="row"><span>Ready</span><output id="prob"></output></div>
+<div class="row"><span>Miss at window edge</span><output id="miss"></output></div></div>
+<div><fieldset><legend>Total stages including holds</legend><div class="chips"><button data-n="0">51</button><button data-n="1">137</button><button data-n="2">204</button></div></fieldset>
+<label for="time">Inspection time <output id="elapsed"></output></label>
+<input id="time" type="range" min="0" max="160" value="40">
+<div class="row"><span>Hand settings</span><output id="hand"></output></div>
+<div class="row"><span>Relative energy range</span><output id="cost"></output></div>
+<p class="note">The green window spans half the cycle. At the same transfer time, the 204-stage design requires four times the energy range of the 51-stage design.</p></div></div>
+<small>Time T is the exact transfer time. The graph uses the joint ready marker, which combines the hand with the allowed charge sectors. Each inspection uses a separate run.</small></section>
+<section><div class="tab">03 &nbsp; / &nbsp; Small interference test</div>
+<h2>Did anyone keep a record midway?</h2>
+<p>Give the first path a quarter of the input probability. Compare three interventions before the reflections. Measuring a path and keeping the result changes the final probabilities.</p>
+<div class="grid"><div class="side"><div class="tab">First path at the end</div><output class="big" id="flag"></output>
+<div id="meter"><i id="level"></i></div><p id="verdict" aria-live="polite"></p></div>
+<div><div class="chips"><button data-a="0">Intact</button><button data-a="-1">Path recorded</button><button data-a="180">Phase flipped</button></div>
+<label for="phase">Additional phase <output id="angle"></output></label><input id="phase" type="range" min="0" max="180" value="0">
+<small>Move the phase to restore the coherent case. A randomized phase can imitate a record. A separate readout must check the tag.</small></div></div>
+<p class="note">A perfect success light cannot certify the message. Permuting all 70 labels can leave the success probability at 100% while returning the wrong label every time.</p></section>
+<footer>Daniel John Murray · R304 · 27 December 2026 UTC · Model calculations and proposed tests</footer>
+<script>
+const example={"bounds": [[268781, 268782], [229617, 229618], [322219, 322220], [265993, 265994]], "curves": [[0.0, 7.6948891239651e-175, 3.825799735512663e-144, 3.386853207114213e-126, 1.7931492440612986e-113, 1.296602421746216e-103, 1.4386632945680919e-95, 8.902013956855905e-89, 6.63604035540807e-83, 9.794616228362604e-78, 4.0183152781944555e-73, 5.836512762711772e-69, 3.5883586894750286e-65, 1.0695061248783714e-61, 1.7171402698843828e-58, 1.6145795004236422e-55, 9.510451535373302e-53, 3.708154188161367e-50, 1.0017197673278271e-47, 1.9478836283483326e-45, 2.8160825370872558e-43, 3.1115098362239943e-41, 2.6905562634296e-39, 1.858581742711527e-37, 1.0441671236247174e-35, 4.8465235755981726e-34, 1.8844254855579048e-32, 6.21365489804076e-31, 1.7566303541622306e-29, 4.299527605437837e-28, 9.191254532179609e-27, 1.7296994953215431e-25, 2.8860636180135404e-24, 4.297224535300536e-23, 5.743400032797816e-22, 6.927472853937876e-21, 7.577578343658095e-20, 7.550609592771218e-19, 6.88201610831972e-18, 5.759356721392125e-17, 4.440892098500676e-16, 3.165199661665864e-15, 2.09149957511798e-14, 1.284800077090472e-13, 7.356014349129922e-13, 3.93466192530915e-12, 1.970543311909485e-11, 9.259071707745586e-11, 4.089589788872757e-10, 1.700961238663859e-09, 6.673150706637325e-09, 2.4732079415350942e-08, 8.671819593441959e-08, 2.8804810373841245e-07, 9.075523955210334e-07, 2.7154452181038062e-06, 7.724140680740809e-06, 2.0909553573659862e-05, 5.391888860629632e-05, 0.00013256444097402956, 0.00031100350528393385, 0.0006967758979470057, 0.0014918481961045723, 0.00305458155123651, 0.005984738867980049, 0.011226795225118016, 0.020175070080565637, 0.03474850587059088, 0.05738714365153928, 0.09091364723286474, 0.13821074664292518, 0.20169691798228997, 0.28263930768372575, 0.3804152729532585, 0.4919003450502994, 0.6111919457066144, 0.7298490099454616, 0.8377283863951599, 0.9243461718187812, 0.9805286970124707, 1.0, 0.9805286970124707, 0.9243461718187812, 0.8377283863951599, 0.7298490099454616, 0.6111919457066214, 0.4919003450502994, 0.3804152729532585, 0.28263930768372575, 0.20169691798228762, 0.13821074664292518, 0.09091364723286474, 0.05738714365153963, 0.034748505870591306, 0.020175070080565637, 0.011226795225118016, 0.005984738867980123, 0.00305458155123651, 0.0014918481961045914, 0.0006967758979470057, 0.00031100350528393385, 0.00013256444097402956, 5.39188886062978e-05, 2.0909553573660153e-05, 7.724140680740919e-06, 2.7154452181038062e-06, 9.075523955210334e-07, 2.8804810373841467e-07, 8.671819593442027e-08, 2.4732079415351928e-08, 6.673150706637216e-09, 1.700961238663902e-09, 4.089589788872757e-10, 9.259071707745503e-11, 1.9705433119095393e-11, 3.934661925309113e-12, 7.356014349130066e-13, 1.284800077090472e-13, 2.091499575118002e-14, 3.1651996616659325e-15, 4.440892098500676e-16, 5.759356721392125e-17, 6.88201610831972e-18, 7.55060959277146e-19, 7.577578343658197e-20, 6.927472853938266e-21, 5.743400032797688e-22, 4.297224535300603e-23, 2.8860636180136113e-24, 1.7296994953215431e-25, 9.191254532180114e-27, 4.299527605437754e-28, 1.756630354162267e-29, 6.21365489804076e-31, 1.884425485558039e-32, 4.846523575598358e-34, 1.044167123624739e-35, 1.858581742711527e-37, 2.6905562634295567e-39, 3.1115098362241315e-41, 2.8160825370873374e-43, 1.947883628348582e-45, 1.0017197673277916e-47, 3.708154188161636e-50, 9.510451535373655e-53, 1.614579500423683e-55, 1.7171402698845975e-58, 1.0695061248782766e-61, 3.5883586894752618e-65, 5.836512762711817e-69, 4.0183152781952026e-73, 9.794616228363895e-78, 6.63604035540855e-83, 8.902013956856072e-89, 1.4386632945679721e-95, 1.2966024217465144e-103, 1.793149244061595e-113, 3.386853207116915e-126, 3.82579973551162e-144, 7.694889123974428e-175, 0.0], [0.0, 9.93621169513035e-137, 4.480864903552933e-106, 3.3711162073153424e-88, 1.4210253496346862e-75, 7.663122412815132e-66, 5.938733488124022e-58, 2.4031398533676958e-51, 1.0966194822314148e-45, 9.271539998556288e-41, 2.0381226862009743e-36, 1.4831698014915455e-32, 4.269930295873575e-29, 5.567008638330118e-26, 3.6505423386911955e-23, 1.3082200057498232e-20, 2.738999847688376e-18, 3.537923890321352e-16, 2.949087605972192e-14, 1.6471011384798612e-12, 6.36203861792367e-11, 1.745868908006518e-09, 3.4833785724567276e-08, 5.155224276475548e-07, 5.758893360578118e-06, 4.93147654461072e-05, 0.00032822009859347285, 0.0017194268051507389, 0.007174046399904782, 0.024114667037729475, 0.06606594770429045, 0.14936279992094492, 0.28259099201968496, 0.454896796311589, 0.6356373703327, 0.7897596890435493, 0.8967725275817783, 0.9573332046715083, 0.9852767384130048, 0.9957864855299005, 0.9990056568395942, 0.9998075061775495, 0.9999695849048529, 0.9999960977455407, 0.9999995956697167, 0.9999999663639553, 0.9999999977677986, 0.9999999998826614, 0.9999999999951527, 0.999999999999844, 0.9999999999999961, 1.0, 0.9999999999999999, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.9999999999999999, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.9999999999999999, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.9999999999999999, 0.9999999999999961, 0.999999999999844, 0.9999999999951527, 0.9999999998826614, 0.9999999977677986, 0.9999999663639552, 0.9999995956697167, 0.9999960977455407, 0.9999695849048529, 0.9998075061775495, 0.9990056568395942, 0.9957864855299005, 0.9852767384130048, 0.9573332046715162, 0.8967725275817922, 0.7897596890435523, 0.6356373703326937, 0.4548967963115901, 0.28259099201968435, 0.14936279992094492, 0.06606594770429154, 0.02411466703772899, 0.007174046399904842, 0.0017194268051507389, 0.00032822009859348445, 4.931476544610853e-05, 5.75889336057817e-06, 5.155224276475548e-07, 3.4833785724566714e-08, 1.7458689080065758e-09, 6.362038617923856e-11, 1.647101138480019e-12, 2.949087605972087e-14, 3.5379238903215345e-16, 2.7389998476884488e-18, 1.3082200057498428e-20, 3.650542338691579e-23, 5.56700863832968e-26, 4.269930295873853e-29, 1.483169801491557e-32, 2.0381226862013337e-36, 9.27153999855751e-41, 1.0966194822314833e-45, 2.403139853367741e-51, 5.938733488123528e-58, 7.663122412816896e-66, 1.4210253496349214e-75, 3.371116207318e-88, 4.48086490355171e-106, 9.936211695142397e-137, 0.0], [0.0, 3.094483519842536e-126, 1.2933464766770317e-95, 8.572030335287498e-78, 3.025599229230708e-65, 1.2984285923780637e-55, 7.609604558872169e-48, 2.2125695172593456e-41, 6.892060313764604e-36, 3.778075937278415e-31, 5.113815571087934e-27, 2.175650804180305e-23, 3.476234563869929e-20, 2.387435788834501e-17, 7.826342403849844e-15, 1.3304723349482306e-12, 1.253924932203749e-10, 6.919410685258734e-09, 2.3392536554391892e-07, 5.03356731758901e-06, 7.123190959750281e-05, 0.0006822056895452844, 0.004537448900521381, 0.021472757874121003, 0.07405981070743198, 0.19098248073857416, 0.3791509613111936, 0.6003276842708498, 0.7916252919692351, 0.9141106896677246, 0.9724480558315863, 0.9931917510730353, 0.9987130000935783, 0.9998148263715707, 0.9999798051392468, 0.9999983368957159, 0.9999998969707498, 0.9999999952181854, 0.999999999834492, 0.9999999999957487, 0.9999999999999194, 0.9999999999999989, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.9999999999999999, 1.0, 1.0, 1.0, 1.0, 1.0, 0.9999999999999999, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.9999999999999989, 0.9999999999999194, 0.9999999999957487, 0.999999999834492, 0.9999999952181967, 0.9999998969707724, 0.9999983368957159, 0.9999798051392355, 0.9998148263715706, 0.9987130000935671, 0.9931917510730353, 0.972448055831587, 0.9141106896677035, 0.7916252919692361, 0.6003276842708498, 0.37915096131119785, 0.1909824807385778, 0.074059810707432, 0.021472757874121003, 0.0045374489005213054, 0.0006822056895453014, 7.123190959750491e-05, 5.033567317589368e-06, 2.3392536554391053e-07, 6.919410685258979e-09, 1.2539249322037726e-10, 1.3304723349482397e-12, 7.826342403850543e-15, 2.3874357888343317e-17, 3.476234563870156e-20, 2.175650804180322e-23, 5.113815571088797e-27, 3.7780759372789136e-31, 6.892060313764983e-36, 2.2125695172593872e-41, 7.609604558871536e-48, 1.2984285923783627e-55, 3.025599229231208e-65, 8.572030335294194e-78, 1.2933464766766791e-95, 3.0944835198462865e-126, 0.0]], "flags": [1.0, 0.9999428856836468, 0.9997715601321608, 0.9994860755329652, 0.999086518847434, 0.9985730117844046, 0.9979457107631025, 0.9972048068654957, 0.9963505257780889, 0.9953831277231766, 0.9943029073795779, 0.993110193792874, 0.9918053502751771, 0.9903887742944633, 0.9888608973534987, 0.9872221848584006, 0.9854731359768696, 0.9836142834861383, 0.9816461936106826, 0.9795694658497438, 0.9773847327947156, 0.9750926599364507, 0.9726939454625453, 0.9701893200446652, 0.9675795466159753, 0.9648654201387437, 0.9620477673621877, 0.959127446570638, 0.9561053473220976, 0.9529823901772734, 0.9497595264191645, 0.9464377377632921, 0.9430180360586597, 0.939501462979534, 0.9358890897081407, 0.9321820166083719, 0.9283813728906053, 0.9244883162677349, 0.9205040326025208, 0.9164297355463641, 0.9122666661696168, 0.9080160925835394, 0.9036793095540229, 0.899257638107189, 0.8947524251269943, 0.8901650429449554, 0.885496888922124, 0.8807493850234369, 0.8759239773845718, 0.8710221358714403, 0.8660453536324523, 0.860995146643689, 0.8558730532471219, 0.8506806336820181, 0.8454194696096774, 0.8400911636316423, 0.8346973388015301, 0.8292396381306352, 0.8237197240874519, 0.8181392780912704, 0.8125, 0.8068036075923763, 0.8010518360447091, 0.79524643740233, 0.7893891800459041, 0.7834818481527623, 0.7775262411534251, 0.7715241731834777, 0.765477472530967, 0.7593879810794877, 0.7532575537471258, 0.7470880579214338, 0.7408813728906053, 0.7346393892710263, 0.7283640084313747, 0.7220571419134453, 0.7157207108498754, 0.7093566453789494, 0.7029668840566599, 0.6965533732662044, 0.6901180666250989, 0.6836629243900866, 0.6771899128600246, 0.6707010037769303, 0.66419817372537, 0.6576834035303718, 0.651158677654047, 0.644625983591104, 0.6380873112634379, 0.6315446524139813, 0.625, 0.6184553475860187, 0.6119126887365622, 0.6053740164088961, 0.598841322345953, 0.5923165964696282, 0.58580182627463, 0.5792989962230697, 0.5728100871399755, 0.5663370756099133, 0.5598819333749011, 0.5534466267337957, 0.5470331159433404, 0.5406433546210507, 0.5342792891501246, 0.5279428580865547, 0.5216359915686254, 0.5153606107289738, 0.5091186271093947, 0.5029119420785664, 0.4967424462528742, 0.4906120189205124, 0.48452252746903296, 0.4784758268165224, 0.47247375884657494, 0.46651815184723777, 0.4606108199540959, 0.45475356259766997, 0.448948163955291, 0.44319639240762365, 0.4375000000000001, 0.43186072190872965, 0.4262802759125482, 0.42076036186936483, 0.41530266119847, 0.40990883636835784, 0.4045805303903226, 0.39931936631798187, 0.3941269467528781, 0.389004853356311, 0.3839546463675477, 0.3789778641285597, 0.37407602261542816, 0.3692506149765631, 0.36450311107787614, 0.3598349570550447, 0.35524757487300573, 0.35074236189281105, 0.3463206904459772, 0.3419839074164605, 0.3377333338303833, 0.333570264453636, 0.3294959673974793, 0.32551168373226513, 0.32161862710939476, 0.31781798339162814, 0.3141109102918594, 0.3104985370204659, 0.30698196394134025, 0.3035622622367079, 0.3002404735808355, 0.2970176098227266, 0.2938946526779025, 0.2908725534293621, 0.28795223263781233, 0.2851345798612563, 0.2824204533840247, 0.27981067995533493, 0.27730605453745477, 0.27490734006354933, 0.2726152672052844, 0.2704305341502562, 0.26835380638931744, 0.2663857165138617, 0.2645268640231305, 0.2627778151415994, 0.2611391026465013, 0.2596112257055368, 0.25819464972482287, 0.256889806207126, 0.255697092620422, 0.2546168722768234, 0.25364947422191114, 0.25279519313450427, 0.25205428923689754, 0.2514269882155954, 0.25091348115256595, 0.2505139244670348, 0.2502284398678391, 0.25005711431635325, 0.25]}
+const e=id=>document.getElementById(id),txt=(k,v)=>e(k).textContent=v
+const mark=(k,j)=>document.querySelectorAll('[data-'+k+']').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset[k]===j)))
+const pct=x=>(100*x).toFixed(4)+'%'
+function threshold(t){
+  mark("t",t)
+  const [a,b]=example.bounds.slice(2*(t-15),2*(t-15)+2).map(x=>x[0]/1e6)
+  txt("all",pct(b));txt("left",pct(a));txt("right",pct(b));txt("at",3*t)
+  e("fill").style.width=250*b+'%'
+  e('slots').replaceChildren(...Array.from({length:16},(_,i)=>{let x=document.createElement('i');x.textContent=i===t?'–':i+1;x.className=i<15?'':i===t?'off':'bright';return x}))
+  txt("caption",t===16?'Both groups clear 25%. A calibrated operation on the light transfers even an unknown superposition exactly.':'The occupied-first group misses 25%. Every allowed choice of the two phase operations fails on at least one input.')
+}
+let current=2
+const cx=j=>20+2.25*j,cy=y=>166-152*y
+function draw(k){
+  current=k;mark("n",k)
+  const n=[51,137,204][k],ys=example.curves[k]
+  e("trace").setAttribute('d',ys.map((v,j)=>(j?'L':'M')+cx(j)+' '+cy(v)).join(' '))
+  txt("hand",n-3);txt("cost",(n/51).toFixed(3)+' ×')
+  txt("miss",k===2?'8.06 × 10⁻¹⁴':pct(1-ys[40]));move()
+}
+function move(){
+  const j=+e('time').value,y=example.curves[current][j]
+  e("rule").setAttribute('d','M'+cx(j)+' 14V166')
+  e("cursor").setAttribute('cx',cx(j));e("cursor").setAttribute('cy',cy(y))
+  txt('prob',j===80?'100%':y>.9999995?'> 99.9999%':y>0&&y<.0000005?'< 0.0001%':pct(y))
+  txt("elapsed",(j/80).toFixed(4)+' T')
+}
+function phase(j){
+ mark('a',j)
+ const p=j<0 ? .625 : example.flags[j]
+ e('phase').value=j<0?0:j;txt('angle',j<0?'Tag kept':j+'°')
+ e('level').style.width=(100*p)+'%';txt('flag',pct(p))
+ txt('verdict',j<0?'A retained record removes interference.':'The alternatives remain coherent. Their relative phase controls the reading.')
+}
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>{const d=b.dataset;if(d.t!==undefined)threshold(+d.t);if(d.n!==undefined)draw(+d.n);if(d.a!==undefined)phase(+d.a)})
+e("phase").oninput=()=>phase(+e('phase').value);e("time").oninput=move
+threshold(16);draw(2);phase(0)
+</script></main></body></html>

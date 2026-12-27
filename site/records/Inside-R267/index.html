@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A clock made of positions · R267</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ee;color:#102e36;font:16px/1.54 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1080px;margin:auto;padding:30px clamp(12px,3.6vw,46px)}header{padding:6px 0 24px}
+.kick,.eyebrow{font-size:12px;font-weight:750;letter-spacing:.12em;text-transform:uppercase;color:#446a67}h1,h2,h3{margin:.32em 0 .4em;font-weight:500;line-height:1.08;letter-spacing:-.025em;text-wrap:balance;font-family:Georgia,serif}h1{font-size:clamp(40px,6.8vw,72px)}h2{font-size:clamp(28px,4vw,40px)}h3{font:700 18px/1.35 system-ui}p{max-width:78ch;margin:8px 0 16px}
+.lead{font-size:clamp(16px,2.1vw,20px);line-height:1.45;max-width:72ch}nav,.chips,.legend{display:flex;flex-wrap:wrap;align-items:center;gap:9px 12px}nav{gap:7px 22px;font-size:15px}a{color:#05685b;text-underline-offset:3px}
+section{background:#fffefa;padding:clamp(15px,3vw,30px);border:1px solid #d5ded9;border-radius:17px;margin-bottom:20px}label{display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap;font-weight:650}
+output{color:#016653;font-weight:700}input{width:100%;height:22px;margin:9px 0 14px;accent-color:#00725d;cursor:pointer}
+button{border-radius:22px;padding:7px 14px;border:1px solid #bbcbc4;color:#16423f;background:#f1f6f3;font:600 14px/1.5 system-ui;cursor:pointer}button:hover{background:#d9ece5}button:focus-visible,input:focus-visible{outline:3px solid #a45b1a;outline-offset:2px}.chips{margin:0 0 18px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(15px,3vw,30px);margin:16px 0;align-items:center}
+.dark{padding:20px 23px;border-radius:12px;background:#12373d;color:white}
+.dark small,.dark .eyebrow{color:#bedad3}.big{display:block;font:normal clamp(44px,6vw,70px)/1.1 Georgia;color:#bef4d7;margin:4px 0 10px}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.metrics>div,.read{background:#eff3ed;border-radius:10px;padding:10px 14px;min-width:0}
+.metrics b,.read b{display:block;font-size:14px}.metrics output,.read output{font-size:clamp(21px,3vw,29px)}
+figcaption,small,footer,.legend,.hint{font-size:14px;color:#425f60}.legend{font-weight:650}.legend span:before{content:"";display:inline-block;width:10px;height:10px;background:currentColor;border-radius:3px;margin-right:6px}
+.green{color:#006957}.gold{color:#ac500f}.slate{color:#56529b}figure{margin:0}svg{display:block;width:100%;height:auto}figcaption{margin:6px 0 12px}
+
+main{max-width:1050px}.chips button[aria-pressed=true]{background:#006957;color:white;border-color:#006957}
+h1{font-size:clamp(36px,6.25vw,65px)}.dark{padding:17px}.dark .big{font-size:clamp(32px,5vw,48px)}
+.dark p{margin:6px 0 0;color:#d4e6df;font-size:15px}.metrics output{display:block;font-size:clamp(18px,2.35vw,24px)}
+.mini{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;justify-content:space-between;border-bottom:1px solid #d5ded9;padding:8px 0;font-size:15px}.mini:first-child{border-top:1px solid #d5ded9}.mini output{font-size:17px}
+.legend .purple{color:#625297}.legend .ochre{color:#a04a11}
+.note{padding:12px 16px;background:#f6f0e5;border-radius:9px;font-size:15px}
+#joint,#flight{background:#eff3ed;border-radius:13px;margin:8px 0}
+figure svg text{font-size:14px;font-weight:550;fill:#143f40}.grid>div{min-width:0}
+#explain{min-height:3em}.countrows{margin:12px 0 15px}.rule{border-bottom:1px solid #d5ded9;margin:10px 0 18px}
+.track{height:18px;background:#ecf0e8;margin:4px 0 16px;border-radius:12px}.track div{height:100%;border-radius:12px;background:#006957}
+#bluebar{background:#625297}#redbar{background:#a04a11}#pairs .mini{border:none;padding:3px 0}
+#pairs output{font-size:19px}#pairs{margin-top:5px}.grid{gap:24px}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr);gap:16px}.metrics{grid-template-columns:minmax(0,1fr);gap:6px}.metrics>div{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between}.chips{gap:6px}button{padding:6px 10px;font-size:13px}.dark{padding:15px}section{padding:15px}.mini{font-size:14px}}
+</style><meta name="description" content="Position records can reveal a clock. Separate calibrations and pair comparisons test whether its readings agree across carriers.">
+<!-- discovery:start -->
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R267/">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R267/">
+<meta property="og:title" content="A clock made of positions · R267">
+<meta property="og:description" content="Position records can reveal a clock. Separate calibrations and pair comparisons test whether its readings agree across carriers.">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="A clock made of positions · R267">
+<meta name="twitter:description" content="Position records can reveal a clock. Separate calibrations and pair comparisons test whether its readings agree across carriers.">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta name="twitter:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R267/",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R267/",
+ "name": "A clock made of positions · R267",
+ "description": "Position records can reveal a clock. Separate calibrations and pair comparisons test whether its readings agree across carriers.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ },
+ "dateModified": "2026-12-24"
+}
+</script>
+<!-- discovery:end -->
+</head><body><div style="font:500 14px/1.5 system-ui;padding:9px 4%;background:#123f38;color:white"><a style="color:white;text-decoration:underline" href="../../records.html#R267">← R267 · All studies</a> &nbsp; / &nbsp; <a style="color:white;text-decoration:underline" href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28/Inside-R267/index.html">Source</a></div><main>
+<header><div class="kick">The Bounded Observer &nbsp; / &nbsp; R267 &nbsp; / &nbsp; 27 Dec 2026</div>
+<h1>A clock made of positions</h1>
+<p class="lead">Watch two signals move. Record only when and where they arrive. How much of the motion can you reconstruct from those records?</p>
+<nav><a href="#first">Two ticks</a><a href="#distance">Elapsed time</a><a href="#cost">Trial cost</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28/Inside-R267/README.md">Research guide</a></nav></header>
+<section id="first"><div class="eyebrow">01 &nbsp; / &nbsp; A hidden difference</div>
+<h2>They look identical until they meet</h2>
+<p>Choose one of two versions of a travelling signal. Every position test on that signal alone gives the same odds for the two versions. Now send a second signal to meet it. Count only pairs that first meet in the middle on tick two.</p>
+<div class="grid"><div>
+<label for="angle">Magnitude of the second angle <output id="degrees"></output></label>
+<input type="range" min="0" max="90" id="angle" value="30">
+<div class="chips"><button id="plus">Positive angle</button><button id="minus">Negative angle</button></div>
+<div class="eyebrow">Second signal alone</div>
+<div class="countrows">
+<div class="mini">At the start after one tick<output id="stay"></output></div>
+<div class="mini">Two sites away after two<output id="far"></output></div>
+<div class="mini">One site away after two<output id="odd"></output></div>
+</div>
+<div class="dark"><div class="eyebrow">First meeting at tick two, centre</div><output class="big" id="jointp"></output><p id="expected"></p></div></div>
+<figure><svg role="img" id="joint" aria-label="Comparison of the two joint probabilities on a common probability scale" viewBox="0 0 420 276"></svg>
+<figcaption id="explain"></figcaption></figure></div>
+<p class="note">The missing information is the relative sign of an internal phase. A first meeting at tick one removes one alternative from the later interference. A single comparison between each new active carrier and a previously tested one fixes all relative signs.</p>
+<nav><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28/Inside-R267/Counts.md">Two-tick theorem</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28/Inside-R267/Basis.md">What is assumed</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28/Inside-R267/counts.txt">Randomized tests</a></nav></section>
+<section id="distance"><div class="eyebrow">02 &nbsp; / &nbsp; A long flight</div>
+<h2>Count which side of the pattern survives</h2>
+<p>A signal that always moves one site alternates between even and odd sites. A pause can change that pattern. At a meeting, compare the tick and each signal’s displacement to find out which one broke the pattern.</p>
+<div class="grid"><div>
+<label for="speed">First speed, links per tick <output id="v"></output></label>
+<input type="range" min="0" max="590" id="speed" value="480">
+<label for="strength">First clock strength <output id="scale"></output></label>
+<input type="range" min="0" max="400" id="strength" value="100">
+<div class="chips"><button id="rest">At rest</button><button id="ray">Example flight</button></div>
+<div class="dark"><div class="eyebrow">First signal keeps the pattern</div><output class="big" id="kept"></output><p id="reading"></p></div></div>
+<figure><svg id="flight" role="img" aria-label="Two selected rays from opposite starts to a meeting. Dots mark equal amounts of the inferred elapsed time." viewBox="0 0 420 265"></svg>
+<figcaption>Start two half-distances apart. The second signal approaches at 0.52 links per tick. Dots mark equal increments of the elapsed time inferred from the phase. This is a limiting velocity selection.</figcaption></figure></div>
+<div class="metrics">
+<div><b>Scaled meeting time</b><output id="time"></output></div>
+<div><b>First clock rate</b><output id="rate"></output></div>
+<div><b>First elapsed time</b><output id="elapsed"></output></div>
+</div>
+<p>The first rate is the square root of one minus speed squared. The phase is that rate times meeting time times the calibrated strength. A parity bit only measures a cosine in repeated trials. It cannot count whole turns of the clock.</p>
+<nav><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28/Inside-R267/Parity.md">Position-only proof</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28/Inside-R267/parity.txt">Direct simulation</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28/Inside-R267/Contact.md">Earlier two-clock test</a></nav></section>
+<section id="cost"><div class="eyebrow">03 &nbsp; / &nbsp; What a finite observer must spend</div>
+<h2>Watch for longer or repeat more often?</h2>
+<p>Choose a scale L. Two known alternatives have identical first-tick counts. The difference to detect shrinks as L grows. Each budget below is sufficient for both decision errors to be at most 5% in this model.</p>
+<div class="grid"><div><label for="level">Scale L <output id="L"></output></label>
+<input type="range" min="0" max="9" id="level" value="4">
+<p class="hint">The short tests last two ticks. The long test lasts L ticks. It requires uninterrupted coherent motion. Adding a reference costs a second carrier.</p>
+<div class="dark"><div class="eyebrow">Long flight · wrong parity</div><output class="big" id="distinction"></output><p id="contrast"></p></div></div>
+<div id="pairs">
+<div class="mini">Two ticks alone<output id="solo"></output></div><div class="track"><div id="greenbar"></div></div>
+<div class="mini">Two ticks with a reference<output id="pair"></output></div><div class="track"><div id="bluebar"></div></div>
+<div class="mini">One long flight per launch<output id="long"></output></div><div class="track"><div id="redbar"></div></div>
+<small>Bar length shows the logarithm of the number of launches on a fixed scale. The numbers are calculated bounds. No physical trials were run.</small></div></div>
+<p class="note">A timing mistake can reverse the advantage. In another example a 448-tick flight gives a signal of 98.48%. Waiting until tick 1,024 gives only 21.84% because the phase has turned farther.</p>
+<nav><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28/Inside-R267/Precision.md">Three budgets</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28/Inside-R267/Cost.md">How to choose a duration</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28/Inside-R267/Noise.md">Extrapolation errors</a></nav></section>
+<footer>Daniel John Murray · The Bounded Observer · R267<br>These are model predictions for homogeneous unitary motion with two internal directions and a shared tick. The position clock uses no separate timing qubit. The model leaves other physical clocks and the origin of the motion rule open.<p><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28/Inside-R267/Checks.md">Replay the work</a> &nbsp; · &nbsp; <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28/Inside-R267/Record.lean">Lean source</a> &nbsp; · &nbsp; <a href="#first">Back to the first test</a></p></footer>
+</main><script>
+const table=[[8,1688,6166,18,0.0929003,0.59634467],[16,12153,23316,12,0.03069817,0.58324907],[32,91782,92080,10,0.02040066,0.59799281],[64,712318,369978,9,0.00906695,0.59986543],[128,5610315,1495130,8,0.0045257,0.60206782],[256,44528567,6046265,8,0.0023951,0.60334023],[512,354810504,24419818,8,0.00125009,0.60390556],[1024,2832807380,98446874,7,0.00062571,0.6041389],[2048,22639743265,396175678,7,0.00030524,0.60424781],[4096,181027064594,1591907083,7,0.00015257,0.60430995]]
+const el=id=>document.getElementById(id), set=(id,s)=>el(id).textContent=s, val=id=>+el(id).value
+const pi=Math.PI,deg=pi/180,sin=Math.sin,cos=Math.cos,pct=x=>(x*100).toFixed(3)+'%'
+const green='#006957', violet='#625297', amber='#a04a11', ink='#143f40'
+const label=(x,y,t)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle">'+t+'</text>'
+const line=(x,y,X,Y,c,w)=>'<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round"/>'
+const dot=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'
+const face=(x,y,a,r)=>[x+sin(a)*r,y-cos(a)*r]
+function arrow(x,y,a,r,c){return line(x,y,...face(x,y,a,r),c,3)+dot(...face(x,y,a,r),4,c)}
+function pair(a,b,k,f){
+  const go=v=>{el(a).setAttribute('aria-pressed',!v);el(b).setAttribute('aria-pressed',v);f(v)}
+  el(a).onclick=()=>go(false);el(b).onclick=()=>go(true);go(k)
+}
+
+function rect(x,y,w,h,c){
+ return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'" rx="4"/>'
+}
+let negative=false
+function first(){
+ const angle=val('angle'),k=2*angle*deg,x=.36*cos(k),y=.36*sin(k)
+ const factor=.3*.7*.15*.85/4
+ const ps=[-1,1].map(e=>factor*(3+2*(x+e*.64*y)))
+ const j=negative?1:0
+ set('degrees',angle+'°');set('stay',pct(.15));set('far',pct(.85**2*.8**2))
+ set('odd',pct(2*.15*.85*(1+x)));set('jointp',pct(ps[j]))
+ set('expected','About '+Math.round(ps[j]*10000)+' out of 10,000 launches.')
+ let s=label(210,31,'First arrivals per 10,000 launches')
+ for(let i=0;i<2;i++){
+   const x0=126+i*168,H=ps[i]*4400,c=i?amber:green
+   s+=rect(x0-51,58,102,164,'#dce5db')+rect(x0-51,222-H,102,H,c)
+   s+=label(x0,212-H,(ps[i]*10000).toFixed(1))+label(x0,245,i?'Negative':'Positive')
+   if(i===j)s+=line(x0-34,256,x0+34,256,c,3)
+ }
+ el('joint').innerHTML=s
+ set('explain',angle===0||angle===90?'Here the two angles differ at most by a hidden stay sign. This pair cannot tell them apart.':'The underlined case is selected. Changing the sign changes the joint count by about '+Math.round((ps[1]-ps[0])*10000)+' per 10,000 launches. The individual counts stay fixed.')
+}
+function flight(){
+ const v=val('speed')/1000,h=val('strength')*pi/200,t=2/(v+.52),x=v*t-1,r=Math.sqrt(1-v*v),u=r*t
+ set('v',v.toFixed(3));set('scale',(h/pi).toFixed(3)+' π')
+ set('time',t.toFixed(5));set('rate',r.toFixed(5));set('elapsed',u.toFixed(5))
+ set('kept',pct(cos(h*u/2)**2));set('reading','Phase '+(h*u/pi).toFixed(3)+' π at the meeting.')
+ const X=210+148*x,Y=220-42*t
+ let s=''
+ for(let i=0;i<=4;i++)s+=line(44,220-42*i,382,220-42*i,'#c6d6c7',1)+label(22,225-42*i,i)
+ for(const [a,d,c] of [[62,u,green],[358,t*Math.sqrt(1-.52*.52),violet]]){
+   s+=line(a,220,X,Y,c,3)+dot(a,220,6,c)
+   for(let e=.4;e<d-.001;e+=.4)s+=dot(a+(X-a)*e/d,220+(Y-220)*e/d,4.5,c)
+ }
+ el('flight').innerHTML=s+dot(X,Y,7,ink)+label(Math.min(344,Math.max(78,X)),Y-16,'Meeting')+label(62,246,'First')+label(358,246,'Second')
+}
+function costs(){
+ const [l,a,b,c,p,q]=table[val('level')]
+ set('L',l);set('distinction',pct(q));set('contrast','The alternative gives '+pct(p)+' on the same measurement.')
+ for(const [id,bar,z] of [['solo','greenbar',a],['pair','bluebar',b],['long','redbar',c]]){
+   set(id,z.toLocaleString('en-US'));el(bar).style.width=(Math.log10(z)/12*100)+'%'
+ }
+}
+pair('plus','minus',false,v=>{negative=v;first()})
+el('angle').oninput=first;el('speed').oninput=el('strength').oninput=flight
+el('rest').onclick=()=>{el('speed').value=0;flight()}
+el('ray').onclick=()=>{el('speed').value=480;el('strength').value=100;flight()}
+el('level').oninput=costs;flight();costs()
+</script></body></html>

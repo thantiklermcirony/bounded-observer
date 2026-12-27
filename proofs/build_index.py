@@ -44,6 +44,15 @@ DETECTOR_TITLE = f"R{DETECTOR_STUDIES[0]}–R{DETECTOR_STUDIES[-1]} · From shar
 RESPONSE = "papers/relay-2026-12-27"
 RESPONSE_STUDIES = range(237, 252)
 RESPONSE_TITLE = f"R{RESPONSE_STUDIES[0]}–R{RESPONSE_STUDIES[-1]} · What a finite detector can distinguish"
+ACCESS = "papers/relay-2026-12-28"
+ACCESS_STUDIES = range(252, 309)
+ACCESS_TITLE = f"R{ACCESS_STUDIES[0]}–R{ACCESS_STUDIES[-1]} · Which records can a finite observer recover?"
+# The standalone repeats use numbered filenames. Keep both copies of R266
+# as independent checks, crediting its declarations only at the original.
+ACCESS_COPIES = {
+    f"{ACCESS}/Inside-R{later}/Record{earlier}.lean": f"{ACCESS}/Inside-R{earlier}/Record.lean"
+    for later, earlier in [(267, 266), (268, 266), (268, 267)]
+}
 # The later packages carry these sources and their reports for independent replay.
 DETECTOR_COPIES = {
     f"{DETECTOR}/Inside-R{later}/{name}.lean": f"{DETECTOR}/Inside-R{earlier}/{name}.lean"
@@ -137,6 +146,12 @@ LIBS = [
      "R192–R203 ask when records constrain geometry and the energy of a moving clock. R204–R212 test what a laboratory can infer from collisions and calibrated preparations. R213–R225 examine waves, motion and the cost of a physical record. R226–R236 ask how gravitating matter, clocks and detectors can distinguish proposed laws. Lean checks selected mathematical steps. The physical models, hypotheses and analytical arguments are given in the studies."),
     ("relay237", RESPONSE_TITLE, RESPONSE, "",
      "R237–R244 ask how a detector can gather an answer and how much memory it needs. R245–R246 test proposed causal geometry with finite measurements. R247–R250 follow energy and information through a moving detector, a receiver and hidden modes. R251 asks what equilibrium charge measurements reveal about motion. Each study separates formal steps from the physical assumptions and calculations."),
+    ("relay252", ACCESS_TITLE, ACCESS, "",
+     "R252–R270 ask how spectra, moving clocks and measurements of first contact constrain an observer’s reconstruction. "
+     "R271–R287 examine delayed records, finite memory and the physical operations needed to read a signal. "
+     "R288–R300 study interventions, precision, internal clocks and questions asked after the interaction. "
+     "R301–R308 compare recovery strategies when collecting a signal changes what arrives later. "
+     "Lean checks selected steps. The studies give the remaining arguments, calculations and limits of the models."),
     ("idalab", "IDA · Value of an additional observation", "apps/ida-lab", "",
      "Conditional bounds on a binary choice. Choice uses cue laws and losses. Reach uses group counts. Choice.Choice bounds the effect of changing offer probabilities and the possible advantage over the better constant action. Match.Timing compares a timing rule with a random schedule that matches the probability of an early offer within each group. ReturnChoice checks the ceiling on selective prompting and inequalities used with published correlations. ReturnCode counts the answers recoverable from a fixed note and a finite state. SideRecord checks exact reconstruction when either coordinate may return. The timing replay uses synthetic events. Pairings bounds what separate outcome counts can tell us about the same people. Wear includes the cost of wearing a device. Asking allows the question itself to change who returns. Pause bounds what follows when a possible report can differ from the experience in quiet. Invitation compares rules chosen before missing outcomes are known. Frozen treats the uncertainty in a sample. Silence asks what a person can infer from the absence of an offer. Benefit to people remains an empirical question."),
 ]
@@ -325,7 +340,7 @@ def scan(path, lib):
     if ident in STANDALONE:
         need(imports==["Std"],f"{path} must import only Std.")
         need(not BANNED.search(text),f"{path} contains a disallowed proof command.")
-    if ident in {"return", "observation", "holding", "signal", "relay141", "relay192", "relay237", "idalab"}:
+    if ident in {"return", "observation", "holding", "signal", "relay141", "relay192", "relay237", "relay252", "idalab"}:
         need(not BANNED.search(text),f"{path} contains a disallowed proof command.")
         need(set(REPORTED_DEFS.get(path,())) <= definitions, "Missing reported definition: "+path)
         if path==ORIGIN:
@@ -414,7 +429,7 @@ def build():
     editions = (renewal, "papers/motion-2026-12-23/", MEASURE+"/", RETURNS+"/")
     def normalized(p):
         return (ROOT/p).read_text(encoding="utf-8").encode("utf-8")
-    copies = SIGNAL_COPIES | DETECTOR_COPIES
+    copies = SIGNAL_COPIES | DETECTOR_COPIES | ACCESS_COPIES
     for copy,original in copies.items():
         need(copy in discovered and original in discovered, "Missing source or copy: "+copy)
         need(normalized(copy)==normalized(original), "Reused source changed: "+copy)
@@ -454,7 +469,7 @@ def build():
         for path in paths:
             if path.startswith(lib["root"]+"/"):
                 f,rows,printed = scan(path,lib)
-                if ident in {"measure","return","observation","holding","signal","relay141","relay192","relay237","idalab"}:
+                if ident in {"measure","return","observation","holding","signal","relay141","relay192","relay237","relay252","idalab"}:
                     check_measure(path,rows,printed)
                     study = Path(path).parent/"README.md"
                     if ident=="return" and not (ROOT/study).is_file():
@@ -505,8 +520,9 @@ def build():
     def new_relay(row):
         return row["library"] == "relay141" and int(row["module"].split(".")[0].split("-R")[-1]) >= 165
     all_names = Counter(r["name"] for r in results)
-    through_detector = Counter(r["name"] for r in results if r["library"] != "relay237")
-    earlier = [r for r in results if r["library"] not in {"relay192","relay237"}]
+    through_response = Counter(r["name"] for r in results if r["library"] != "relay252")
+    through_detector = Counter(r["name"] for r in results if r["library"] not in {"relay237","relay252"})
+    earlier = [r for r in results if r["library"] not in {"relay192","relay237","relay252"}]
     through_relay = Counter(r["name"] for r in earlier)
     spellings = Counter(r["name"] for r in earlier if not new_relay(r))
     before_signal = Counter(r["name"] for r in earlier if r["library"]!="signal" and not new_relay(r))
@@ -519,7 +535,8 @@ def build():
             (row["library"]=="signal" and spellings[row["name"]]>1) or
             (new_relay(row) and through_relay[row["name"]]>1) or
             (row["library"]=="relay192" and through_detector[row["name"]]>1) or
-            (row["library"]=="relay237" and all_names[row["name"]]>1)):
+            (row["library"]=="relay237" and through_response[row["name"]]>1) or
+            (row["library"]=="relay252" and all_names[row["name"]]>1)):
             row["lean_name"] = row["name"]
             row["name"] += " ("+row["module"]+")"
     lookup = {r["name"]:r for r in results}
@@ -606,6 +623,7 @@ def landing(d):
     measure = sum(t["library"]=="measure" for t in rows)
     holding = [t for t in rows if t["library"]=="holding"]
     signal = [t for t in rows if t["library"]=="signal"]
+    access = sum(t["library"]=="relay252" for t in rows)
     response = sum(t["library"]=="relay237" for t in rows)
     detector = sum(t["library"]=="relay192" for t in rows)
     observations = [t for t in rows if t["library"]=="observation"]
@@ -616,6 +634,8 @@ def landing(d):
         f"**{len(d['files'])} source files · {len(rows)-private:,} public theorems and lemmas · {private} private helpers**","",
         "Find a precise statement, see which programme claims cite it, and identify its workflow or local checks. "
         "Every declaration link opens its first line. Read the premises in the source before using the result.","",
+        f"[{ACCESS_TITLE}](relay252.md) · [{access:,} named results](relay252.md#lean-sources) · "
+        f"[Study guides and checks](relay252.md#guides-and-checks) · [R308 when to look](../{ACCESS}/Inside-R308/Timing.md)","",
         f"[{RESPONSE_TITLE}](relay237.md) · [{response:,} named results](relay237.md#lean-sources) · "
         f"[Study guides and checks](relay237.md#guides-and-checks) · [R251 three readings](../{RESPONSE}/Inside-R251/Static.md)","",
         f"[{DETECTOR_TITLE}](relay192.md) · [{detector:,} named results](relay192.md#lean-sources) · "
@@ -704,6 +724,11 @@ def landing(d):
         ("How large must a neighbouring response be for a fixed number of modes?", "Record245.ray_leak"),
         ("What lower bound on hidden dimension follows from monitored survival?", "Record250.capacity_bound"),
         ("When does a vanishing spread force one scale on every visible line?", "Record251.exact_speed"),
+        ("How much weight can lie far from the reference response?", "Record252.tail_fraction"),
+        ("Which finite response matrix distinguishes all fifteen input coordinates?", "Record269.injective_response"),
+        ("Why does a perfect copy give a return probability of 41/81 in the clock example?", "Record293.perfect_copy"),
+        ("What does equality require in the bound for a question asked later?", "Record300.late_bound"),
+        ("Which three component bounds limit the Bell score?", "Record308.pauli_bound"),
         ("Can one sum recover two digits when either one is supplied later?", "SideRecord.sumWorks"),
         ("In the three-meter game, what advantage does delaying the measurement guarantee?", "BO100.Delay.advantage"),
         ("In the proposed model, how do record swaps change the overlap?", "LinkEcho.product_law"),
@@ -751,7 +776,7 @@ def landing(d):
             job = f"[Reports and reproduction](../{MEASURE}/CHECKS.md)"
         if ident == "return":
             job = return_checks()
-        if ident in {"relay141", "relay192", "relay237"}:
+        if ident in {"relay141", "relay192", "relay237", "relay252"}:
             job = f"[Guides and checks]({ident}.md#guides-and-checks)"
         if ident == "idalab":
             job = "[Assumptions and replay](../apps/ida-lab/README.md)"
@@ -786,6 +811,7 @@ def landing(d):
               "","## Find a name or topic","","Search by a name fragment, module, claim identifier or words from a source comment. "
               "These commands run from the repository root with Python 3.10 or later and no extra packages.","",
               "```sh","python proofs/build_index.py --find gravity",
+              "python proofs/build_index.py --find Record308.pauli_bound",
               "python proofs/build_index.py --find inside-far",
               "python proofs/build_index.py --find IDAFollowUp",
               "python proofs/build_index.py --check","```","",
@@ -837,6 +863,46 @@ def page(d,lib):
                     "The R numbers identify studies in reading order. R44 and R45 have no Lean files. "
                     "Module headings include the source folder to distinguish independent builds. "
                     "Each report records the axioms used when the study was compiled. Rebuilding this directory checks the reports against the source print lists without rerunning Lean.", ""])
+    if lib["id"]=="relay252":
+        names = {t["name"]:t for t in d["theorems"] if t["library"]=="relay252"}
+        counts = {f["path"]:f["theorems"] for f in files}
+        repeated = sum(counts[p] for p in ACCESS_COPIES.values())
+        reused = sum(counts[p] for p in set(ACCESS_COPIES.values()))
+        top.extend([
+            f"[Read the collection](../{src}/README.md) · [Replay the checks](../{src}/CHECKS.md) · "
+            "[Find a study](#guides-and-checks) · [Browse declarations](#lean-sources) · [Earlier studies](relay237.md)", "",
+            "## Which conclusions follow in Lean?", "",
+            f"**A missing response.** {loc(names['Record252.tail_fraction'])} bounds the total weight of responses "
+            "whose squared deviation reaches or exceeds a positive threshold. The bound is the weighted sum of squared deviations "
+            f"divided by that threshold. The [one-setting experiment](../{src}/Inside-R252/One.md) explains how "
+            "three outcome frequencies reveal this sum for the visible energies.", "",
+            f"**A measurement that forgets where and when.** {loc(names['Record269.injective_response'])} proves "
+            "that a particular matrix separates all fifteen real input coordinates. "
+            f"The [two-tick protocol](../{src}/Inside-R269/Tomography.md) derives the matrix from eight settings "
+            "with three outcomes each. Its inputs are outcome probabilities estimated over repeated preparations.", "",
+            f"**A clock that keeps a copy.** {loc(names['Record293.perfect_copy'])} forces the return probability "
+            f"to equal 41/81 under the perfect-copy constraint. The [clock calculation](../{src}/Inside-R293/Clock.md) "
+            "derives this constraint for one inverse operation and explains why a phase change can mimic the same "
+            "probability. The clock position itself returns with certainty.", "",
+            f"**A question chosen later.** {loc(names['Record300.late_bound'])} bounds a weighted sum of advantages "
+            "for orthogonal question columns under norm constraints. Equality fixes the vector assigned to every input word. "
+            f"The [memory argument](../{src}/Inside-R300/Aim.md) connects those vectors to a finite quantum apparatus.", "",
+            f"**A detector that changes the signal.** {loc(names['Record308.pauli_bound'])} gives the Bell score ceiling "
+            "from three component inequalities. "
+            f"{loc(names['Record308.matched_equal'])} checks the value when all three bounds are attained. "
+            f"The [receiver proof](../{src}/Inside-R308/Receiver.md) supplies the physical assumptions and construction. "
+            f"The [timing comparison](../{src}/Inside-R308/Timing.md) separately tests which visits improve recovery.", "",
+            "## How the count works", "",
+            "The index matches each declaration to its source line, axiom query and saved compiler report. "
+            "Use the individual study checks for fresh Lean builds. The count measures named results in the sources. "
+            "It does not measure the number of physical claims established.", "",
+            "R267 includes [R266](#inside-r266record) for replay. R268 includes both R266 and "
+            f"[R267](#inside-r267record). The [builder](build_index.py) compares all {len(ACCESS_COPIES)} copied sources "
+            f"and their reports with the originals. The {repeated} repeated declaration occurrences cover {reused} distinct "
+            "results already listed at their first appearance. The table credits each result there once.", "",
+            relay_guides(files, src, ACCESS_STUDIES), "",
+            "## Lean sources", "",
+            f"**{len(files)} sources · {sum(counts.values()):,} theorems and lemmas**", ""])
     if lib["id"]=="relay237":
         names = {t["name"]:t for t in d["theorems"] if t["library"]=="relay237"}
         top.extend([
@@ -1091,7 +1157,7 @@ def page(d,lib):
         if lib["id"]=="signal":
             code = module.split(".")[0].removeprefix("Inside-")
             links += f" · [{code} guide](../docs/signal/{code}.md)"
-        if lib["id"] in {"measure","return","observation","holding","signal","relay141","relay192","relay237","idalab"}:
+        if lib["id"] in {"measure","return","observation","holding","signal","relay141","relay192","relay237","relay252","idalab"}:
             chapter = Path(path).parent/"README.md"
             if not (ROOT/chapter).is_file():
                 chapter = Path(src)/module.split(".")[0]/"README.md"

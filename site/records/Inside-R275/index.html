@@ -1,0 +1,150 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One slope, two futures · R275</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ee;color:#102e36;font:16px/1.54 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1080px;margin:auto;padding:30px clamp(12px,3.6vw,46px)}header{padding:6px 0 24px}
+.kick,.eyebrow{font-size:12px;font-weight:750;letter-spacing:.12em;text-transform:uppercase;color:#446a67}h1,h2,h3{margin:.32em 0 .4em;font-weight:500;line-height:1.08;letter-spacing:-.025em;text-wrap:balance;font-family:Georgia,serif}h1{font-size:clamp(40px,6.8vw,72px)}h2{font-size:clamp(28px,4vw,40px)}h3{font:700 18px/1.35 system-ui}p{max-width:78ch;margin:8px 0 16px}
+.lead{font-size:clamp(16px,2.1vw,20px);line-height:1.45;max-width:72ch}nav,.chips,.legend{display:flex;flex-wrap:wrap;align-items:center;gap:9px 12px}nav{gap:7px 22px;font-size:15px}a{color:#05685b;text-underline-offset:3px}
+section{background:#fffefa;padding:clamp(15px,3vw,30px);border:1px solid #d5ded9;border-radius:17px;margin-bottom:20px}label{display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap;font-weight:650}
+output{color:#016653;font-weight:700}input{width:100%;height:22px;margin:9px 0 14px;accent-color:#00725d;cursor:pointer}
+button{border-radius:22px;padding:7px 14px;border:1px solid #bbcbc4;color:#16423f;background:#f1f6f3;font:600 14px/1.5 system-ui;cursor:pointer}button:hover{background:#d9ece5}button:focus-visible,input:focus-visible{outline:3px solid #a45b1a;outline-offset:2px}.chips{margin:0 0 18px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(15px,3vw,30px);margin:16px 0;align-items:center}
+.dark{padding:20px 23px;border-radius:12px;background:#12373d;color:white}
+.dark small,.dark .eyebrow{color:#bedad3}.big{display:block;font:normal clamp(44px,6vw,70px)/1.1 Georgia;color:#bef4d7;margin:4px 0 10px}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.metrics>div,.read{background:#eff3ed;border-radius:10px;padding:10px 14px;min-width:0}
+.metrics b,.read b{display:block;font-size:14px}.metrics output,.read output{font-size:clamp(21px,3vw,29px)}
+figcaption,small,footer,.legend,.hint{font-size:14px;color:#425f60}.legend{font-weight:650}.legend span:before{content:"";display:inline-block;width:10px;height:10px;background:currentColor;border-radius:3px;margin-right:6px}
+.green{color:#006957}.gold{color:#ac500f}.slate{color:#56529b}figure{margin:0}svg{display:block;width:100%;height:auto}figcaption{margin:6px 0 12px}
+
+header{padding-bottom:22px} h1{font-size:clamp(39px,6vw,68px)}
+.grid{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:start}
+.dark output{color:#bef4d7} .dark p{margin-bottom:4px} .dark{padding:17px}
+#plot{background:#f6f8f4;border-radius:13px}svg text{font:14px system-ui;fill:#365256}
+.legend{margin:0 0 10px}.metrics>div{padding:10px 13px}.metrics output{font-size:clamp(19px,2.35vw,27px)}
+.read{background:#f5f4ee} .tip{background:#fff3dd;border-left:4px solid #b96920;padding:11px 14px;max-width:none}
+#gold,#minus{color:#9d470d}#plus{color:#006a55}button[aria-pressed=true]{background:#12373d;color:white}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.metrics{grid-template-columns:1fr}.metrics>div{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px}}
+@media(max-width:400px){.metrics>div{display:block}.dark{padding:13px}svg text{font-size:17px}}
+</style><meta name="description" content="Two repeated operations agree in their initial response and diverge later. Testing other inputs gives a finite forecast with an error bound.">
+<!-- discovery:start -->
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R275/">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R275/">
+<meta property="og:title" content="One slope, two futures · R275">
+<meta property="og:description" content="Two repeated operations agree in their initial response and diverge later. Testing other inputs gives a finite forecast with an error bound.">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="One slope, two futures · R275">
+<meta name="twitter:description" content="Two repeated operations agree in their initial response and diverge later. Testing other inputs gives a finite forecast with an error bound.">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta name="twitter:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R275/",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R275/",
+ "name": "One slope, two futures · R275",
+ "description": "Two repeated operations agree in their initial response and diverge later. Testing other inputs gives a finite forecast with an error bound.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ },
+ "dateModified": "2026-12-24"
+}
+</script>
+<!-- discovery:end -->
+</head><body><div style="font:500 14px/1.5 system-ui;padding:9px 4%;background:#123f38;color:white"><a style="color:white;text-decoration:underline" href="../../records.html#R275">← R275 · All studies</a> &nbsp; / &nbsp; <a style="color:white;text-decoration:underline" href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28/Inside-R275/index.html">Source</a></div><main><header>
+<div class="kick">Bounded Observer &nbsp; / &nbsp; R275 &nbsp; / &nbsp; Finite clocks</div>
+<h1>One slope, two futures</h1>
+<p class="lead">Two operations start by changing the entire state in exactly the same way to first order. They also keep the same fraction of attempts at every strength. Their final clock readings can have opposite signs.</p>
+<nav><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28/Inside-R275/README.md">Guide</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28/Inside-R275/Twins.md">Two matrices</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28/Inside-R275/Counts.md">Counting rule</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28/Inside-R275/Record.lean">Lean</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28/Inside-R275/Checks.md">Replay</a></nav>
+</header><section>
+<div class="eyebrow">01 &nbsp; / &nbsp; A three-state example</div>
+<h2>Follow both clocks</h2>
+<p>One label covers a single state. The other covers two. The clock records the average surprise of the surviving labels, measured against their original chances. The vertical scale divides the change by the shared initial slope <i>q</i>.</p>
+<div class="grid"><figure>
+<div class="legend"><span class="green">Operation A</span><span class="gold">Transpose B</span><span class="slate">Initial prediction</span></div>
+<svg viewBox="0 0 500 320" id="plot" role="img" aria-label="Two normalized clock curves share their initial tangent and separate at higher strengths"></svg>
+<figcaption>Horizontal axis shows intervention strength. The dotted line projects the initial slope. The shaded half begins after the last input to the forecast below.</figcaption></figure>
+<div><label for="size">Scale ℓ <output id="length"></output></label>
+<input type="range" id="size" min="0" max="6" step="1" value="2" aria-label="Reduce the scale of the system">
+<label for="time">Strength <output id="t"></output></label>
+<input id="time" type="range" min="0" max="100" value="100" step="1">
+<div class="chips" id="choose"><button>¼</button><button>½</button><button>Full</button><button id="reset">Reset</button></div>
+<div class="dark"><div class="eyebrow">Common survival</div><output class="big" id="success"></output>
+<p>At this scale <i>q</i> = <output id="slope"></output> nats. The actual signals shrink toward zero. Their ratios approach +5 and −1 at full strength.</p></div></div></div>
+<div class="metrics" aria-live="polite"><div><b>A &nbsp; / &nbsp; clock change ÷ q</b><output id="plus"></output></div><div><b>B &nbsp; / &nbsp; clock change ÷ q</b><output id="minus"></output></div><div><b>Initial prediction</b><output id="linear"></output></div></div>
+</section>
+<section><div class="eyebrow">02 &nbsp; / &nbsp; Independent check at full strength</div>
+<h2>Predict the final score halfway through</h2>
+<p>Keep the same scale. Now count every attempt, assigning zero to failures. The raw score equals the clock change times survival. Use quarter and half strength, then bound the error using short coherent paths. The final reading is held out of that calculation.</p>
+<div class="chips" id="models"><button aria-pressed="true">Operation A</button><button aria-pressed="false">Transpose B</button></div>
+<div class="metrics"><div><b>Forecast ÷ q</b><output id="estimate"></output></div><div><b>Maximum error ÷ q</b><output id="radius"></output></div><div><b>Actual raw score ÷ q</b><output id="actual"></output></div></div>
+<svg viewBox="0 0 580 93" id="meter" role="img" aria-label="Forecast interval compared to the exact final score"></svg>
+<div class="legend"><span class="green">Forecast interval</span><span class="gold">Exact score</span><span class="slate">Initial prediction</span></div>
+<p class="tip" id="verdict" aria-live="polite"></p>
+<p>The bound uses exact model probabilities. In a finite experiment, sampling adds a second error. <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28/Inside-R275/counts.txt">Simulated trials</a> show how expensive this can be.</p></section>
+<footer>Local interactive calculation · Daniel John Murray · 27 December 2026 UTC<br>Dimensionless test model. The scale can stand for a radius only with an independent physical calibration.</footer>
+</main><script>
+const example=[[0.6, [4.269315692275041, 0.5247707885803126, 2.7535243466809805, 1.7876879374427044, 2.240412162533479], [-0.8385171627518749, 0.5247707885803126, -0.8086561605004425, 1.7876879374427053, -0.44002931273542517]], [0.3, [4.9474340751750825, 0.8397523421565117, 4.385177707336916, 0.45056837585563125, 4.154619352293171], [-0.9884154772940326, 0.8397523421565117, -0.9539056673268519, 0.4505683758556446, -0.8300242120814297]], [0.15, [4.9966833559386785, 0.9563200039646137, 4.843412532352922, 0.11255636159391953, 4.778428246762881], [-0.999269205338335, 0.9563200039646137, -0.98867493601176, 0.1125563615940675, -0.9556211304104352]], [0.08, [4.9997314982396075, 0.9873085301002199, 4.9552731082144, 0.0320049608791729, 4.936277556402238], [-0.9999408385354023, 0.9873085301002199, -0.99679379495562, 0.03200496087937714, -0.9872501194968872]], [0.04, [4.999983217887503, 0.9968068157537077, 4.9888045554994775, 0.008000317516533129, 4.984017350200552], [-0.9999963021709101, 0.9968068157537077, -0.9991996098573279, 0.008000317511609033, -0.9968031297667662]], [0.02, [4.999998952370615, 0.999200426496038, 4.997200275778651, 0.0020000199582828177, 4.996001079949309], [-0.9999997689288573, 0.999200426496038, -0.9997999826475263, 0.0020000199572929736, -0.9992002021000047]], [0.01, [4.999999939092326, 0.9998000266640003, 4.999299908634821, 0.0005000012736048269, 4.999000031875515], [-0.9999999828224616, 0.9998000266640003, -0.9999500156305674, 0.0005000012520950239, -0.9998000352059415]]]
+const e=id=>document.getElementById(id), put=(id,v)=>e(id).textContent=v
+let which=1
+function curve(l,t){
+ const u=l*l,a=t*u*u/3,b=2*t*u*(a?Math.sinh(a)/a:1),z=1+2*Math.cosh(2*a)+b*b
+ const y=(2*Math.expm1(2*a)-Math.expm1(-2*a)-b*b)*1.5/(u*u*z)
+ return [y+4.5*b*b/(u*u*z),y,t,z*Math.exp(-2*t*(u+u*u/3))/3]
+}
+const green='#00725d',gold='#b15310',slate='#625aa1'
+function line(x,y,X,Y,c,w,d=''){return '<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+d+'"/>'}
+function label(x,y,t){return '<text x="'+x+'" y="'+y+'" text-anchor="middle">'+t+'</text>'}
+function circle(x,y,c){return '<circle cx="'+x+'" cy="'+y+'" r="5" stroke="white" stroke-width="1.6" fill="'+c+'"/>'}
+function update(){
+ const row=example[+e('size').value],l=row[0],t=e('time').value/100
+ const vals=curve(l,t)
+ put('length',l.toFixed(2));put('t',t.toFixed(2));put('slope',(2*Math.log(2)*l**4/9).toExponential(3))
+ put('success',(100*vals[3]).toFixed(3)+'%')
+ ;['plus','minus','linear'].forEach((id,i)=>put(id,vals[i].toFixed(4)))
+ const x=z=>42+428*z,y=v=>237-v*42
+ let fig='<rect x="256" y="14" width="214" height="272" fill="#e9eae1"/>'
+ for(let n=-1;n<=5;n++)fig+=line(x(0),y(n),x(1),y(n),n?'#d0ddd8':'#7b9a94',1)+label(21,y(n)+5,n)
+ for(let n=0;n<=4;n++)fig+=label(x(n/4),306,['0','¼','½','¾','1'][n])
+ fig+=line(x(t),14,x(t),286,'#819d94',1.5)
+ ;[green,gold,slate].forEach((col,i)=>{
+  let pts=[]
+  for(let j=0;j<=100;j++)pts.push(x(j/100)+','+y(curve(l,j/100)[i]))
+  fig+='<polyline points="'+pts.join(' ')+'" fill="none" stroke="'+col+'" stroke-width="3.2" stroke-dasharray="'+(i===2?'4 5':'none')+'"/>'+circle(x(t),y(vals[i]),col)
+ })
+ e('plot').innerHTML=fig
+ const [c,s,f,r,m]=row[which]
+ put('estimate',f.toFixed(5));put('radius',r.toFixed(5));put('actual',m.toFixed(5))
+ const xx=v=>23+(v+3)*58
+ let bar=line(23,46,545,46,'#a9bbb8',1)+line(xx(f-r),46,xx(f+r),46,green,10)+line(xx(1),14,xx(1),60,slate,3,'4 3')+circle(xx(m),46,gold)
+ for(let n=-3;n<=6;n++)bar+=label(xx(n),82,n)
+ e('meter').innerHTML=bar
+ put('verdict','Interval ['+(f-r).toFixed(5)+', '+(f+r).toFixed(5)+']. '+(Math.abs(f-1)>r?'Even with this error allowance, the initial prediction of 1 falls outside.':'The interval includes 1. This test cannot rule out the initial prediction.'))
+ Array.from(e('models').children).forEach((b,i)=>b.setAttribute('aria-pressed',String(which===i+1)))
+}
+for(let k of ['time','size'])e(k).oninput=update
+Array.from(e('choose').children).forEach((b,i)=>b.onclick=()=>{if(i===3){e('size').value=2;which=1}e('time').value=[25,50,100,100][i];update()})
+Array.from(e('models').children).forEach((b,i)=>b.onclick=()=>{which=i+1;update()})
+update()
+</script></body></html>

@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Do moving clocks agree? · R266</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ee;color:#102e36;font:16px/1.54 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1080px;margin:auto;padding:30px clamp(12px,3.6vw,46px)}header{padding:6px 0 24px}
+.kick,.eyebrow{font-size:12px;font-weight:750;letter-spacing:.12em;text-transform:uppercase;color:#446a67}h1,h2,h3{margin:.32em 0 .4em;font-weight:500;line-height:1.08;letter-spacing:-.025em;text-wrap:balance;font-family:Georgia,serif}h1{font-size:clamp(40px,6.8vw,72px)}h2{font-size:clamp(28px,4vw,40px)}h3{font:700 18px/1.35 system-ui}p{max-width:78ch;margin:8px 0 16px}
+.lead{font-size:clamp(16px,2.1vw,20px);line-height:1.45;max-width:72ch}nav,.chips,.legend{display:flex;flex-wrap:wrap;align-items:center;gap:9px 12px}nav{gap:7px 22px;font-size:15px}a{color:#05685b;text-underline-offset:3px}
+section{background:#fffefa;padding:clamp(15px,3vw,30px);border:1px solid #d5ded9;border-radius:17px;margin-bottom:20px}label{display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap;font-weight:650}
+output{color:#016653;font-weight:700}input{width:100%;height:22px;margin:9px 0 14px;accent-color:#00725d;cursor:pointer}
+button{border-radius:22px;padding:7px 14px;border:1px solid #bbcbc4;color:#16423f;background:#f1f6f3;font:600 14px/1.5 system-ui;cursor:pointer}button:hover{background:#d9ece5}button:focus-visible,input:focus-visible{outline:3px solid #a45b1a;outline-offset:2px}.chips{margin:0 0 18px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(15px,3vw,30px);margin:16px 0;align-items:center}
+.dark{padding:20px 23px;border-radius:12px;background:#12373d;color:white}
+.dark small,.dark .eyebrow{color:#bedad3}.big{display:block;font:normal clamp(44px,6vw,70px)/1.1 Georgia;color:#bef4d7;margin:4px 0 10px}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.metrics>div,.read{background:#eff3ed;border-radius:10px;padding:10px 14px;min-width:0}
+.metrics b,.read b{display:block;font-size:14px}.metrics output,.read output{font-size:clamp(21px,3vw,29px)}
+figcaption,small,footer,.legend,.hint{font-size:14px;color:#425f60}.legend{font-weight:650}.legend span:before{content:"";display:inline-block;width:10px;height:10px;background:currentColor;border-radius:3px;margin-right:6px}
+.green{color:#006957}.gold{color:#ac500f}.slate{color:#56529b}figure{margin:0}svg{display:block;width:100%;height:auto}figcaption{margin:6px 0 12px}
+
+main{max-width:1040px}.dark{padding:20px}.dark p{margin-bottom:2px;font-size:15px;color:#e6f0ea}.big{font-size:clamp(34px,5.7vw,56px)}
+.metrics output{font-size:clamp(18px,2.45vw,25px)}output{white-space:nowrap}.grid{align-items:stretch}
+.chips button[aria-pressed=true]{background:#006957;color:white;border-color:#006957}
+#route{border-radius:14px;background:#eef3ee;margin-top:6px}
+#mark{font-weight:700}.meter{display:flex;overflow:hidden;border-radius:8px;background:#ddd;height:18px;margin-top:6px}.meter span{display:block}
+.smallnum{font-size:14px}.text{align-self:center}.status{padding:12px 15px;background:#f4f1e9;border-left:4px solid #996124;margin:12px 0}
+.status[data-match="yes"]{background:#e2f1e9;border-color:#006957}
+.status output{display:block;color:inherit;white-space:normal}
+footer{margin:24px 0}.math{font-family:Georgia,serif;font-size:20px}
+@media(max-width:740px){.grid{grid-template-columns:minmax(0,1fr)}.metrics{grid-template-columns:minmax(0,1fr);gap:6px}.metrics>div{display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;align-items:center}.dark{padding:17px}h1{font-size:clamp(35px,8.5vw,49px)}}
+
+main{max-width:1040px}.dark .big{font-size:clamp(35px,5vw,54px);color:#bcf3d4}
+#diagram,#window{background:#eff4ef;border-radius:14px;max-width:490px;margin:auto}
+.grid{align-items:center}.chips{gap:8px}.small{font-size:14px}
+.metrics output{display:block;font-size:clamp(19px,2.5vw,27px)}
+.lite{color:#c3e6da;font-weight:650}
+.dark p{font-size:15px}.dash{border-top:1px solid #aac2b7;padding-top:14px}
+#band{background:#f9f0df;border-left:3px solid #b9641d;padding:12px 16px}
+.status{margin:14px 0 0}.grid>div{min-width:0}.micro{font-size:13px}.compare{display:grid;grid-template-columns:1fr 1.3fr;gap:6px 12px;align-items:center;margin:12px 0}
+.compare b{font-size:14px}.track{height:24px;position:relative;border-radius:4px;background:#e3e9e0;margin-bottom:3px}.track span{display:block;border-radius:4px;height:100%;background:#00705e}
+.track i{position:absolute;top:-4px;bottom:-4px;border-left:2px solid #b9510c}
+figure svg text{font-size:14px;font-weight:600;fill:#143f40}figcaption{margin-bottom:0}
+@media(max-width:440px){button{font-size:13px;padding:6px 9px}.chips{gap:6px}.grid{gap:17px}.compare{grid-template-columns:minmax(0,1fr)}}
+
+#plot{background:#f3f5ef;border-radius:14px}#dots{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:18px 0}
+#dots button{padding:12px 0;font-size:18px;border-radius:10px}
+#dots button[aria-pressed=true]{background:#056753;color:#fff}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.duo div{padding:13px;background:#e5efe9;border-radius:10px}.duo div:last-child{background:#eeeaf6}
+.duo output{display:block;font-size:clamp(19px,3vw,29px)}.duo div:last-child output{color:#634c94}
+#win{min-height:3em}.big{max-width:100%}.dark .big{font-size:clamp(30px,5vw,47px)}
+@media(max-width:470px){.duo{grid-template-columns:1fr}.duo div{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}.duo output{font-size:19px}}
+.dial{background:#f0f4ee;border-radius:12px}.dark .lite{display:block;color:#c6eee0}.dark .big{font-size:clamp(32px,5vw,48px)}
+#explain{min-height:3.3em}.mark{background:#e6eee8;border-radius:5px;height:8px;overflow:hidden}.mark span{display:block;height:100%;background:#0b785f}
+nav{gap:6px 16px}.dial text{font-size:15px}.note{padding:12px 16px;background:#f6f0e5;border-radius:9px}.dark output{white-space:normal}
+#mass,#speed{color:#005c4c}#graph,#barplot{background:#f4f5f0;border-radius:14px}.dark .big{font-size:clamp(30px,4.7vw,48px)}
+.legend .purple{color:#625297}.legend .ochre{color:#a04a11}#announce{min-height:3.2em}.note{margin-top:16px}.table{width:100%;border-collapse:collapse;text-align:right}td,th{padding:7px 4px;border-bottom:1px solid #dce5df}td:first-child,th:first-child{text-align:left}.table th{font-size:14px}
+@media(max-width:520px){td,th{padding:5px 1px}.table td,.table th{font-size:12px}}
+</style><meta name="description" content="Under stated calibration assumptions, comparing three carriers selects a common linear clock response in the nonconstant case.">
+<!-- discovery:start -->
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R266/">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R266/">
+<meta property="og:title" content="Do moving clocks agree? · R266">
+<meta property="og:description" content="Under stated calibration assumptions, comparing three carriers selects a common linear clock response in the nonconstant case.">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Do moving clocks agree? · R266">
+<meta name="twitter:description" content="Under stated calibration assumptions, comparing three carriers selects a common linear clock response in the nonconstant case.">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta name="twitter:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R266/",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R266/",
+ "name": "Do moving clocks agree? · R266",
+ "description": "Under stated calibration assumptions, comparing three carriers selects a common linear clock response in the nonconstant case.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ },
+ "dateModified": "2026-12-24"
+}
+</script>
+<!-- discovery:end -->
+</head><body><div style="font:500 14px/1.5 system-ui;padding:9px 4%;background:#123f38;color:white"><a style="color:white;text-decoration:underline" href="../../records.html#R266">← R266 · All studies</a> &nbsp; / &nbsp; <a style="color:white;text-decoration:underline" href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28/Inside-R266/index.html">Source</a></div><main>
+<header>
+<div class="kick">The Bounded Observer &nbsp; / &nbsp; R266 &nbsp; / &nbsp; 27 Dec 2026</div>
+<h1>Do moving clocks agree?</h1>
+<p class="lead">Two signals travel towards each other. A clock rides on each one. Change what counts as a meeting and see how the recorded answers change.</p>
+<nav><a href="#experiment">Meeting test</a><a href="#scale">Three carriers</a><a href="#numbers">Direct simulation</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28/Inside-R266/README.md">Research guide</a></nav></header>
+<section id="experiment"><div class="eyebrow">01 &nbsp; / &nbsp; A selected pair of velocities</div>
+<h2>What did the detector leave out?</h2>
+<p>Each clock gives a plus or minus reading. The two readings are independent at this limiting velocity pair before filtering by the gap. A detector that requires both carriers at one site always reports agreement.</p>
+<div class="grid"><div><div class="chips"><button id="wide">Include neighbours</button><button id="vertex">Same site only</button></div>
+<label for="first">First clock angle <output id="a"></output></label><input type="range" id="first" min="0" max="180" value="90">
+<label for="second">Second clock angle <output id="b"></output></label><input type="range" id="second" min="0" max="180" value="90">
+<div class="chips"><button id="fair">Two fair clocks</button><button id="opposite">Opposite readings</button></div>
+<div class="dark"><div class="eyebrow">Agreement among recorded pairs</div><output id="agreement" class="big"></output><span class="lite" id="keep"></span></div></div>
+<figure><svg role="img" id="barplot" viewBox="0 0 420 292" aria-label="Four outcome frequencies and records discarded by same-site selection"></svg>
+<div class="legend"><span class="green">Recorded</span><span class="ochre">Missed</span></div><figcaption id="announce"></figcaption></figure></div>
+<p class="note">The chart uses the wider detector’s limiting event count as 100%. Each angle is the accumulated clock phase at one selected ray. The chance of a plus reading before selection is the squared cosine of half that angle.</p>
+<nav><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28/Inside-R266/Contact.md">Two-clock proof</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28/Inside-R266/twin.txt">Direct checks</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28/Inside-R266/Stay.md">How the clock moves</a></nav></section>
+<section id="scale"><div class="eyebrow">02 &nbsp; / &nbsp; A test of the clock mechanism</div>
+<h2>Why try a third carrier?</h2>
+<p>Give the same clock to three carriers with speed limits of 0.6, 0.8 and 0.9 links per tick. An alternative clock makes the first two agree at every shared speed. The third separates their readings.</p>
+<div class="grid"><div><label for="motion">Speed in links per tick <output id="speed"></output></label>
+<input id="motion" type="range" min="0" max="590" value="500">
+<div class="chips"><button id="zero">At rest</button><button id="move">Moving at 0.5</button></div>
+<table class="table"><thead><tr><th>Rate</th><th>Ticks per 100</th></tr></thead><tbody>
+<tr><td>From encounters</td><td><output id="unit"></output></td></tr>
+<tr><td>Alternative · first</td><td><output id="rate1"></output></td></tr>
+<tr><td>Alternative · second</td><td><output id="rate2"></output></td></tr>
+<tr><td>Alternative · third</td><td><output id="rate3"></output></td></tr>
+</tbody></table><p id="difference" class="hint"></p>
+</div>
+<figure><svg id="graph" viewBox="0 0 440 278" role="img" aria-label="Clock rates as speed increases to 0.59 links per tick"></svg>
+<div class="legend"><span class="green">From encounters</span><span class="purple">First two</span><span class="ochre">Third</span></div>
+<figcaption>Horizontal axis in links per tick. Vertical axis in ticks per 100 at rest. The green curve is the response of the calibrated stay clock.</figcaption></figure></div>
+<p class="note">The three-carrier result uses the same perturbation on all carriers, both bands, both directions and exact agreement near rest. A finite test is available if the generator’s range is bounded in advance. All rates are for weak control.</p>
+<nav><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28/Inside-R266/Three.md">Why three suffice</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28/Inside-R266/Scale.md">Short-range tests</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28/Inside-R266/Beat.md">Another clock law</a></nav></section>
+<section id="numbers"><div class="eyebrow">03 &nbsp; / &nbsp; Direct simulation</div>
+<h2>How close are finite runs?</h2><p>This time use the full launch with two clocks, including all velocities. Both start facing right. The deadline is three times the initial half-distance. Select that half-distance below.</p>
+<div class="chips" id="choices"></div>
+<table class="table"><thead><tr><th>Detector</th><th>Hits</th><th>Agreement</th><th>Mixed signs</th></tr></thead><tbody>
+<tr><td>Wide</td><td><output id="mass"></output></td><td id="agreeW"></td><td id="mixedW"></td></tr>
+<tr><td>Same site</td><td><output id="vertexMass"></output></td><td id="agreeV"></td><td id="mixedV"></td></tr></tbody></table>
+<p class="hint">Hits are per launch. Agreement and mixed signs are conditional on a hit. These are separate simulations. At finite distance a pair can pass through the narrow detector and meet later. The limit row uses the derived integrals.</p>
+<nav><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28/Inside-R266/twin.py">Site simulation</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28/Inside-R266/Meet.md">Original contact law</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28/Inside-R266/Record.lean">Lean algebra</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28/Inside-R266/Checks.md">Replay everything</a></nav></section>
+<footer>Daniel John Murray · The Bounded Observer · R266<br>These calculations concern a one-dimensional quantum walk with a shared tick, specified local interactions and ideal recording. They have no laboratory data or claim of physical confirmation.<p><a href="#experiment">Return to the meeting test</a></p></footer></main>
+<script>
+const table=[["4",[0.02405232,0.01037403,0.05560698,0.02974184,0.11977516],[0.0202656,0.0,0.0,0.05028892,0.07055453]],["8",[0.01495163,0.00914386,0.04491361,0.04118166,0.11019076],[0.01257026,0.0,0.0,0.04859343,0.06116369]],["16",[0.01131338,0.00728816,0.04090445,0.04469809,0.10420408],[0.01007513,0.0,0.0,0.04700232,0.05707745]],["32",[0.00975311,0.00656857,0.03910612,0.04593859,0.10136639],[0.00914652,0.0,0.0,0.04692834,0.05607486]],["48",[0.0092735,0.00640552,0.0385124,0.04644394,0.10063536],[0.0088742,0.0,0.0,0.04708938,0.05596359]],["64",[0.00904241,0.00636235,0.03821411,0.04679699,0.10041585],[0.00874504,0.0,0.0,0.0472769,0.05602194]],["96",[0.00881593,0.00629981,0.03791544,0.04705952,0.1000907],[0.00861914,0.0,0.0,0.04737875,0.05599789]],["Limit",[0.00837309,0.00615399,0.03732113,0.04747967,0.09932787],[0.00837309,0.0,0.0,0.04747967,0.05585276]]]
+const el=id=>document.getElementById(id), set=(id,s)=>el(id).textContent=s, val=id=>+el(id).value
+const pi=Math.PI,deg=pi/180,sin=Math.sin,cos=Math.cos,pct=x=>(x*100).toFixed(3)+'%'
+const green='#006957', violet='#625297', amber='#a04a11', ink='#143f40'
+const label=(x,y,t)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle">'+t+'</text>'
+const line=(x,y,X,Y,c,w)=>'<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round"/>'
+const dot=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'
+const face=(x,y,a,r)=>[x+sin(a)*r,y-cos(a)*r]
+function arrow(x,y,a,r,c){return line(x,y,...face(x,y,a,r),c,3)+dot(...face(x,y,a,r),4,c)}
+function pair(a,b,k,f){
+  const go=v=>{el(a).setAttribute('aria-pressed',!v);el(b).setAttribute('aria-pressed',v);f(v)}
+  el(a).onclick=()=>go(false);el(b).onclick=()=>go(true);go(k)
+}
+
+function rect(x,y,w,h,c){
+ return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'" rx="4"/>'
+}
+let narrow=false
+function meet(){
+ const a=val('first'),b=val('second'),p=(1+cos(a*deg))/2,r=(1+cos(b*deg))/2
+ const mass=[p*r,p*(1-r),(1-p)*r,(1-p)*(1-r)],eq=mass[0]+mass[3]
+ const keep=narrow?eq:1
+ set('a',a+'°');set('b',b+'°')
+ set('agreement',keep<1e-12?'No hits':pct(eq/keep));set('keep',pct(keep)+' of wide events retained')
+ set('announce',keep<1e-12?'All pairs are missed. An agreement rate is undefined.':narrow?'Only equal signs survive. The missed events account for '+pct(1-eq)+' of the wider count.':'Both gaps are visible. Mixed signs always come from neighbouring sites.')
+ let s=''
+ for(let j=0;j<4;j++){
+  const x=58+101*j,y=238-190*mass[j],c=narrow&&(j===1||j===2)?amber:green
+  s+=rect(x-32,48,64,190,'#e1e8df')+rect(x-32,y,64,238-y,c)+label(x,y-10,(mass[j]*100).toFixed(1)+'%')+label(x,265,['+ +','+ −','− +','− −'][j])
+ }
+ el('barplot').innerHTML=s
+}
+function scores(v){
+ const [a,b,c]=[.6,.8,.9].map(u=>u/Math.sqrt(1-u*u)),z=v*v/(1-v*v),f=Math.sqrt(1-v*v)
+ return [f,f*(1-.15*z),f*(1-.15*z+.15*(c-a)*(c-b)*z/(c*c))]
+}
+function curves(){
+ const v=val('motion')/1000,[u,x,y]=scores(v)
+ set('speed',v.toFixed(3));['unit','rate1','rate2','rate3'].forEach((id,i)=>set(id,([u,x,x,y][i]*100).toFixed(4)))
+ set('difference',v===0?'All three agree at rest.':'The third clock separates from the pair by '+((y-x)*100).toFixed(5)+' ticks per 100.')
+ const X=t=>50+375*t/.6,Y=f=>227-195*(f-.7)/.3
+ let s=''
+ for(let i=0;i<=3;i++){
+  let t=i/5,f=.7+i*.1
+  s+=label(23,Y(f)+5,Math.round(f*100))+line(50,Y(f),420,Y(f),'#cbd9d0',1)+label(X(t),254,t.toFixed(1))
+ }
+ s+=line(X(v),28,X(v),228,ink,1)
+ ;[green,violet,amber].forEach((c,i)=>{
+ const pts=Array.from({length:119},(_,j)=>X(j/200)+' '+Y(scores(j/200)[i]))
+ s+='<path d="M'+pts.join(' L')+'" fill="none" stroke="'+c+'" stroke-width="2.6"/>'+dot(X(v),Y(scores(v)[i]),4,c)
+ })
+ el('graph').innerHTML=s
+}
+function show(k){
+ for(const [j,row] of table.entries()){
+  el('step'+j).setAttribute('aria-pressed',k===j)
+ }
+ for(let i=0;i<2;i++){
+  const [u,v,w,z,t]=table[k][1+i]
+  set(i?'vertexMass':'mass',pct(t));set(i?'agreeV':'agreeW',pct((u+z)/(u+v+w+z)));set(i?'mixedV':'mixedW',pct((v+w)/(u+v+w+z)))
+ }
+}
+table.forEach(([t],i)=>{let b=document.createElement('button');b.id='step'+i;b.textContent=t;b.onclick=()=>show(i);el('choices').appendChild(b)})
+el('first').oninput=el('second').oninput=meet
+pair('wide','vertex',false,v=>{narrow=v;meet()})
+for(const [id,x,y] of [['fair',90,90],['opposite',0,180]])el(id).onclick=()=>{el('first').value=x;el('second').value=y;meet()}
+el('motion').oninput=curves;el('zero').onclick=()=>{el('motion').value=0;curves()};el('move').onclick=()=>{el('motion').value=500;curves()}
+curves();show(6)
+</script></body></html>

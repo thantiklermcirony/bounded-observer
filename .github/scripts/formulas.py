@@ -15,6 +15,7 @@ Frozen editions are not touched: their bytes are hashed. Standard library only.
 """
 import pathlib
 import re
+import runpy
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
@@ -109,10 +110,20 @@ def to_github(text):
     return "\n".join(out)
 
 
-def pages():
-    """Every Markdown page that may be changed."""
+def pages(write=False):
+    """Check the exact live rendering of each covered immutable source."""
+    # Rendering validates the 111 archived Markdown digests and rejects any
+    # stale or missing reading page. --write updates only their reading copies.
+    build = runpy.run_path(str(ROOT / "docs/relay252/build.py"))["build"]
+    routes = build(to_github, write=write)
+    rendered = set(routes.values())
     for path in sorted(ROOT.rglob("*.md")):
         name = path.relative_to(ROOT).as_posix()
+        if name in routes:
+            yield routes[name], ROOT / routes[name]
+            continue
+        if name in rendered:
+            continue  # Already routed from its specific checksummed source.
         # These copies are byte-identical to the archived kits. Shell variables
         # in the original build notes must stay literal. Check the live guides.
         if name.startswith(("papers/records-2026-12-20/", "experiments/2026-12-19-measurements/")) and "/source/" in name:
@@ -128,7 +139,7 @@ def pages():
 
 def main():
     write, found = "--write" in sys.argv[1:], 0
-    for name, path in pages():
+    for name, path in pages(write=write):
         raw = path.read_bytes().decode("utf-8")
         text = raw.replace("\r\n", "\n")
         new = to_github(text)

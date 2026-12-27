@@ -1,4 +1,10 @@
-# What changed through 27 December 2026
+# What changed through 28 December 2026
+
+## Can a world explain its own observers?
+
+[The full programme](programme-overview.md) traces the path from a law for round trips to what a person can learn, change and share. [R252–R308](../papers/relay-2026-12-28/README.md) add 57 studies, 57 interactive models and [1,629 supporting Lean statements](../proofs/relay252.md). A [memory task](../papers/relay-2026-12-28/R300.md) forces an algebra that can govern motion if the device answers by moving. A [moving reader](../papers/relay-2026-12-28/R308.md) recovers more by pausing. Both invite a harder question. Which actions can that world itself supply?
+
+[Start reading](reading-order.md) · [Assumptions](assumptions.md) · [Check the edition](../papers/relay-2026-12-28/CHECKS.md)
 
 ## A signal that goes missing
 

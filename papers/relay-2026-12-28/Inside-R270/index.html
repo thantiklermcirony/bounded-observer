@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A clock changes sides · R270</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ee;color:#102e36;font:16px/1.54 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1080px;margin:auto;padding:30px clamp(12px,3.6vw,46px)}header{padding:6px 0 24px}
+.kick,.eyebrow{font-size:12px;font-weight:750;letter-spacing:.12em;text-transform:uppercase;color:#446a67}h1,h2,h3{margin:.32em 0 .4em;font-weight:500;line-height:1.08;letter-spacing:-.025em;text-wrap:balance;font-family:Georgia,serif}h1{font-size:clamp(40px,6.8vw,72px)}h2{font-size:clamp(28px,4vw,40px)}h3{font:700 18px/1.35 system-ui}p{max-width:78ch;margin:8px 0 16px}
+.lead{font-size:clamp(16px,2.1vw,20px);line-height:1.45;max-width:72ch}nav,.chips,.legend{display:flex;flex-wrap:wrap;align-items:center;gap:9px 12px}nav{gap:7px 22px;font-size:15px}a{color:#05685b;text-underline-offset:3px}
+section{background:#fffefa;padding:clamp(15px,3vw,30px);border:1px solid #d5ded9;border-radius:17px;margin-bottom:20px}label{display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap;font-weight:650}
+output{color:#016653;font-weight:700}input{width:100%;height:22px;margin:9px 0 14px;accent-color:#00725d;cursor:pointer}
+button{border-radius:22px;padding:7px 14px;border:1px solid #bbcbc4;color:#16423f;background:#f1f6f3;font:600 14px/1.5 system-ui;cursor:pointer}button:hover{background:#d9ece5}button:focus-visible,input:focus-visible{outline:3px solid #a45b1a;outline-offset:2px}.chips{margin:0 0 18px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(15px,3vw,30px);margin:16px 0;align-items:center}
+.dark{padding:20px 23px;border-radius:12px;background:#12373d;color:white}
+.dark small,.dark .eyebrow{color:#bedad3}.big{display:block;font:normal clamp(44px,6vw,70px)/1.1 Georgia;color:#bef4d7;margin:4px 0 10px}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.metrics>div,.read{background:#eff3ed;border-radius:10px;padding:10px 14px;min-width:0}
+.metrics b,.read b{display:block;font-size:14px}.metrics output,.read output{font-size:clamp(21px,3vw,29px)}
+figcaption,small,footer,.legend,.hint{font-size:14px;color:#425f60}.legend{font-weight:650}.legend span:before{content:"";display:inline-block;width:10px;height:10px;background:currentColor;border-radius:3px;margin-right:6px}
+.green{color:#006957}.gold{color:#ac500f}.slate{color:#56529b}figure{margin:0}svg{display:block;width:100%;height:auto}figcaption{margin:6px 0 12px}
+
+main{max-width:1060px}.chips button[aria-pressed=true]{background:#006957;color:white;border-color:#006957}
+h1{font-size:clamp(35px,6vw,64px)}.dark{padding:18px}.dark .big{font-size:clamp(36px,5vw,54px)}
+.dark p{margin:6px 0 0;color:#def1e7}.metrics output{display:block;font-size:clamp(18px,2.35vw,24px)}
+.pad{background:#f0f4ef;border-radius:12px;padding:10px}
+.pair{display:flex;justify-content:space-between;align-items:center;gap:5px;flex-wrap:wrap;font-size:14px;font-weight:650}
+.bar{display:flex;margin:8px 0 14px;height:29px;width:100%;border-radius:5px;overflow:hidden;background:#e1e6e1}
+.bar div{display:grid;place-items:center;color:white;font-size:13px;font-weight:650}
+#partq,#partr{background:#086f60}#partr{background:#17555b}#partp{background:#675895}#parts{background:#554485}
+#partg{background:#116c60}#partj{background:#995015}
+.note{background:#f5eee0;border-radius:9px;padding:12px 15px;font-size:15px}
+#map{background:#eff3ee;border-radius:13px}
+.grid>div{min-width:0}figure svg text{font:600 14px system-ui;fill:#163b3a}
+#desc{min-height:3.1em}.grid{margin-bottom:5px}
+@media(max-width:710px){.grid{grid-template-columns:1fr}.metrics{gap:5px}.metrics>div{padding:10px 7px}.metrics b{font-size:12px}h2{font-size:29px}}
+@media(max-width:420px){.metrics{grid-template-columns:1fr}.metrics>div{display:flex;align-items:center;justify-content:space-between}.bar div{font-size:11px}}
+</style></head><body><main>
+<header><div class="kick">The Bounded Observer &nbsp; / &nbsp; R270 &nbsp; / &nbsp; D. J. Murray</div>
+<h1>What if a clock changes sides?</h1>
+<p class="lead">Repeat a meeting from the same two sources. Let the middle signal travel from the other source this time. Four readings test whether any ordinary ruler could measure all three journeys.</p>
+<nav><a href="Rays.md">Read the argument</a><a href="Delays.md">From counts to clocks</a><a href="Mixtures.md">Missing launches</a><a href="Checks.md">Reproduce</a></nav></header>
+<section>
+<div class="eyebrow">01 / Compare two meetings</div><h2>How much time did each signal carry?</h2>
+<div class="chips" id="modes"></div><p id="desc"></p>
+<div class="grid"><figure>
+<svg id="map" role="img" aria-label="Two emissions and the two fitted meetings in the rest frame of the middle signal" viewBox="0 0 360 275"></svg>
+<figcaption>The fitted plane in the middle signal’s rest frame. Time runs up. This drawing uses the four readings and the fitted quadratic rule.</figcaption></figure>
+<div>
+<div class="pair"><span>Middle signal · q + r</span><output id="inner"></output></div>
+<div class="bar"><div id="partq"></div><div id="partr"></div></div>
+<div class="pair"><span>Outer signals · p + s</span><output id="outer"></output></div>
+<div class="bar"><div id="partp"></div><div id="parts"></div></div>
+<div class="dark" aria-live="polite"><div class="eyebrow">Middle minus outer</div><output class="big" id="gap"></output><p id="verdict"></p></div>
+</div></div>
+<label for="error">Possible error per reading <output id="radius"></output></label><input type="range" id="error" min="0" max="0.55" step=".005" value=".05">
+<div class="note">An ordinary norm requires q + r ≤ p + s if each label travels one unit of length per unit of its own duration. The slider assumes an error cap. It does not measure the actual error of the walk.</div>
+<div class="metrics"><div><b>Source delay T</b><output id="delay"></output></div><div><b>Spatial offset X</b><output id="span"></output></div><div><b>Interval T² − X²</b><output id="interval"></output></div></div>
+<small>The excess tests the clock rule. The interval classifies the sources under the fitted rule. These are separate signs.</small>
+</section>
+<section><div class="eyebrow">02 / Test a fourth motion</div><h2>Can the fit predict another clock?</h2>
+<p>Send the middle signal from A and a new one from B. Use only the middle reading <i>g</i> = <output id="known"></output> to predict the new reading <i>j</i>. The fitted rule gives j² = (g − T)² − X².</p>
+<div class="pair"><span>Predicted fourth reading</span><output id="pred"></output></div>
+<div class="bar"><div id="partg"></div></div>
+<div class="pair"><span>Fourth reading in this example</span><output id="actual"></output></div>
+<div class="bar"><div id="partj"></div></div>
+<div class="metrics"><div><b>Reading minus prediction</b><output id="delta"></output></div><div><b>Other check · e error</b><output id="err1"></output></div><div><b>Other check · f error</b><output id="err2"></output></div></div>
+<p id="compare"></p><div class="note">The e and f checks concern the two outer signals meeting each other. They test straight motion alone. The fourth signal tests the quadratic clock law. None of these controls is a measurement of nature.</div>
+</section>
+<footer><nav><a href="README.md">Research guide</a><a href="flights.txt">Simulation records</a><a href="Rates.md">Rate theorem</a><a href="Gains.md">Calibrations</a><a href="Estimates.md">Sampling uncertainty</a></nav><p>Local research edition · 27 December 2026 UTC · No network connection required</p></footer></main>
+<script>
+const example=[[2.6666666666666665, 2.8333333333333335, 3.8333333333333335, 2.6666666666666665, 1.5333333333333334, 1.1333333333333333, 3.1666666666666665, 1.7638342073763937], [2.687164, 2.813359, 3.672041, 2.646315, 1.542826, 1.149607, 3.1447, 1.833341], [2.587795, 2.718834, 3.504652, 2.438156, 1.536183, 1.140062, 3.113695, 1.770754], [2.707019, 2.850384, 3.772025, 2.698215, 1.536518, 1.140466, 3.157627, 1.807957], [2.695865, 2.823089, 3.818198, 2.694517, 1.542308, 1.125091, 3.182833, 1.790458], [2.702554, 2.854194, 3.8103, 2.708302, 1.535593, 1.138124, 3.161779, 1.793796], [4, 5, 5, 4, 2, 2, 3.3333333333333335, 0.9895833333333334]]
+const el=id=>document.getElementById(id), put=(id,t)=>el(id).textContent=t, num=x=>(Math.abs(x)<.00005?0:x).toFixed(4)
+let mode=0
+const labels=['Ideal limit','Size 20','Size 32 · early','Size 32','Size 40 · odd','Size 48','Rival rate']
+labels.forEach((name,i)=>{const b=document.createElement('button');b.textContent=name;b.onclick=()=>{mode=i;paint()};el('modes').append(b)})
+function plot(t,x,q,r){
+ const scale=Math.min(211/(Math.max(r,t+q)-Math.min(0,t)),236/x),l=(360-x*scale)/2,y=234+Math.min(0,t)*scale
+ const A=[l,y], B=[l+x*scale,y-t*scale], J=[B[0],B[1]-q*scale],K=[A[0],y-r*scale]
+ function line(a,b,c){return '<path d="M'+a.join(' ')+' L'+b.join(' ')+'" stroke="'+c+'" stroke-width="3" fill="none"/>'}
+ function dot(a,title,dy){return '<circle cx="'+a[0]+'" cy="'+a[1]+'" r="5" fill="#12373d"/><text text-anchor="middle" x="'+a[0]+'" y="'+(a[1]+dy)+'">'+title+'</text>'}
+ function label(a,b,id,dx,dy){return '<text x="'+((a[0]+b[0])/2+dx)+'" y="'+((a[1]+b[1])/2+dy)+'">'+id+'</text>'}
+ el('map').innerHTML=line(A,J,'#675895')+line(B,K,'#554485')+line(A,K,'#086f60')+line(B,J,'#17555b')+dot(A,'Source A',24)+dot(B,'Source B',24)+dot(J,'1 + 2',-10)+dot(K,'2 + 3',-10)+label(A,J,'p',-6,30)+label(B,K,'s',-5,-22)+label(A,K,'r',-18,0)+label(B,J,'q',10,0)
+}
+function paint(){
+ Array.from(el('modes').children).forEach((b,i)=>b.setAttribute('aria-pressed',i===mode))
+ const [p,q,r,s,e,f,g,j]=example[mode],z=q+r,c=(z*z-p*p-s*s)/(2*p*s),a=(p+s*c)/z
+ const t=p*a-q,x=p*Math.sqrt(a*a-1),pred=Math.sqrt((g-t)**2-x*x),rad=+el('error').value,m=z-p-s-4*rad
+ const table={inner:z,outer:p+s,gap:z-p-s,delay:t,span:x,interval:t*t-x*x,known:g,pred,actual:j,delta:j-pred,err1:e-p*r/z,err2:f-q*s/z,radius:rad}
+ for(const k in table)put(k,num(table[k]))
+ for(const [name,v] of Object.entries({p,q,r,s})){const b=el('part'+name);b.style.width=100*v/z+'%';b.textContent=name+' '+v.toFixed(3)}
+ for(const [name,v] of Object.entries({g:pred,j})){el('part'+name).style.width=100*v/Math.max(pred,j)+'%'}
+ put('verdict',m>1e-9?'Even at the error limit, the middle exceeds the outer by at least '+num(m)+'. No common norm fits.':'At this error limit, the sign of the excess is inconclusive.')
+ put('desc',mode===0?'Three ideal ray labels provide four durations. The reconstruction uses no source coordinates or arrival times.':mode===6?'An alternative clock agrees at the first three speeds and shares the speed limit. Its first two meetings still give a strict excess.':'Direct simulation with finite packets. '+(mode===2?'The shorter collection window excludes some late encounters.':mode===4?'The odd launch delay exchanges the two gap counts. The baseline corrects the sign.':'Compare these readings with the ideal limit.'))
+ put('compare',mode===0?'The assumed quadratic law is exact in this limit. Try the rival rate to see what the first test can miss.':mode===6?'Both checks of straight motion pass. The fourth reading disagrees because the clock rate changes away from the three fitted speeds.':'The finite packet misses the ideal prediction. Wave spreading, collection time and the phase readout all enter the measured values. The slider above applies only to the triangle test.')
+ plot(t,x,q,r)
+}
+el('error').oninput=paint;paint()
+</script></body></html>

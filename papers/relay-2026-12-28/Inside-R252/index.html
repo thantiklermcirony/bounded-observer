@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which measurements can we leave out? · R252</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ee;color:#102e36;font:16px/1.54 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1080px;margin:auto;padding:30px clamp(12px,3.6vw,46px)}header{padding:6px 0 24px}
+.kick,.eyebrow{font-size:12px;font-weight:750;letter-spacing:.12em;text-transform:uppercase;color:#446a67}h1,h2,h3{margin:.32em 0 .4em;font-weight:500;line-height:1.08;letter-spacing:-.025em;text-wrap:balance;font-family:Georgia,serif}h1{font-size:clamp(40px,6.8vw,72px)}h2{font-size:clamp(28px,4vw,40px)}h3{font:700 18px/1.35 system-ui}p{max-width:78ch;margin:8px 0 16px}
+.lead{font-size:clamp(16px,2.1vw,20px);line-height:1.45;max-width:72ch}nav,.chips,.legend{display:flex;flex-wrap:wrap;align-items:center;gap:9px 12px}nav{gap:7px 22px;font-size:15px}a{color:#05685b;text-underline-offset:3px}
+section{background:#fffefa;padding:clamp(15px,3vw,30px);border:1px solid #d5ded9;border-radius:17px;margin-bottom:20px}label{display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap;font-weight:650}
+output{color:#016653;font-weight:700}input{width:100%;height:22px;margin:9px 0 14px;accent-color:#00725d;cursor:pointer}
+button{border-radius:22px;padding:7px 14px;border:1px solid #bbcbc4;color:#16423f;background:#f1f6f3;font:600 14px/1.5 system-ui;cursor:pointer}button:hover{background:#d9ece5}button:focus-visible,input:focus-visible{outline:3px solid #a45b1a;outline-offset:2px}.chips{margin:0 0 18px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(15px,3vw,30px);margin:16px 0;align-items:center}
+.dark{padding:20px 23px;border-radius:12px;background:#12373d;color:white}
+.dark small,.dark .eyebrow{color:#bedad3}.big{display:block;font:normal clamp(44px,6vw,70px)/1.1 Georgia;color:#bef4d7;margin:4px 0 10px}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.metrics>div,.read{background:#eff3ed;border-radius:10px;padding:10px 14px;min-width:0}
+.metrics b,.read b{display:block;font-size:14px}.metrics output,.read output{font-size:clamp(21px,3vw,29px)}
+figcaption,small,footer,.legend,.hint{font-size:14px;color:#425f60}.legend{font-weight:650}.legend span:before{content:"";display:inline-block;width:10px;height:10px;background:currentColor;border-radius:3px;margin-right:6px}
+.green{color:#006957}.gold{color:#ac500f}.slate{color:#56529b}figure{margin:0}svg{display:block;width:100%;height:auto}figcaption{margin:6px 0 12px}
+
+main{max-width:1040px}.dark{padding:20px}.dark p{margin-bottom:2px;font-size:15px;color:#e6f0ea}.big{font-size:clamp(34px,5.7vw,56px)}
+.metrics output{font-size:clamp(18px,2.45vw,25px)}output{white-space:nowrap}.grid{align-items:stretch}
+.chips button[aria-pressed=true]{background:#006957;color:white;border-color:#006957}
+#route{border-radius:14px;background:#eef3ee;margin-top:6px}
+#mark{font-weight:700}.meter{display:flex;overflow:hidden;border-radius:8px;background:#ddd;height:18px;margin-top:6px}.meter span{display:block}
+.smallnum{font-size:14px}.text{align-self:center}.status{padding:12px 15px;background:#f4f1e9;border-left:4px solid #996124;margin:12px 0}
+.status[data-match="yes"]{background:#e2f1e9;border-color:#006957}
+.status output{display:block;color:inherit;white-space:normal}
+footer{margin:24px 0}.math{font-family:Georgia,serif;font-size:20px}
+@media(max-width:740px){.grid{grid-template-columns:minmax(0,1fr)}.metrics{grid-template-columns:minmax(0,1fr);gap:6px}.metrics>div{display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;align-items:center}.dark{padding:17px}h1{font-size:clamp(35px,8.5vw,49px)}}
+</style></head>
+<body><main>
+<header><div class="kick">Bounded Observer &nbsp; / &nbsp; R252 &nbsp; · &nbsp; Quantum records</div>
+<h1>Which measurements<br>can we leave out?</h1>
+<p class="lead">An observer can count outcomes at each setting. Comparing two different states costs an extra experiment. How many pairs need to meet to reveal the energy ratios?</p>
+<nav><a href="#pairs">Count comparisons</a><a href="#exception">Test the exception</a><a href="#ring">Read two energies</a><a href="README.md">Research guide</a></nav></header>
+<section id="pairs">
+<div class="eyebrow">01 &nbsp; / &nbsp; Exact probabilities</div><h2>Connect the settings</h2>
+<div class="grid">
+<div class="text">
+<label for="n">Number of settings <output id="settings" for="n">10</output></label><input id="n" type="range" min="2" max="12" value="10">
+<div class="chips"><button type="button" id="all">Every pair</button><button type="button" id="tree">One reference</button><button type="button" id="cut">Cut one link</button></div>
+<div class="dark" aria-live="polite"><small class="eyebrow">Pairs compared</small><span class="big"><span id="asked">9</span> of <span id="possible">45</span></span><p id="why"></p></div>
+</div>
+<figure><svg id="route" viewBox="0 0 400 292" role="img" aria-label="Links show the settings compared"></svg>
+<figcaption>Each dot represents one strength of the same coupling. A line represents a measured overlap. Amber marks an isolated setting.</figcaption></figure>
+</div>
+<p>The connected comparisons calibrate every strength relative to the first. Algebra supplies the other overlaps. If a group is left out, another system can typically match the readings while hiding an extra energy.</p>
+<p class="hint">This is the worst-case count for fixed settings and the specified measurements. Each probability can require many preparations. Seeing every pair still cannot recover more distinct visible energies than settings without further information. <a href="Tree.md">Read the proof</a>.</p>
+</section>
+<section id="exception"><div class="eyebrow">02 &nbsp; / &nbsp; The exception</div><h2>Can a missing link be forced?</h2>
+<p>Take three settings in a symmetric example. Compare only the first and last. That fixes the outer shifts at ½ and 2 in a common unit. Try to choose the hidden middle shift while keeping all individual counts fixed.</p>
+<div class="grid">
+<div class="text"><label for="mid">Middle shift <output id="a" for="mid"></output></label>
+<input type="range" id="mid" min="60" max="190" step="1" value="120">
+<div class="chips"><button type="button" id="low">0.80</button><button type="button" id="fit">1.00</button><button type="button" id="high">1.20</button></div>
+<small>The determinant of a Gram matrix measures squared volume. Physical states require a value of zero or more.</small></div>
+<div class="text"><div class="read"><b>Required Gram determinant</b><output id="det"></output></div><div class="status" id="status" aria-live="polite"><output id="verdict"></output></div></div>
+</div>
+<p>Only one middle shift works. In this example the requirement that all the states can exist together saves another measurement. The proof covers every allowed shift between ½ and 2. <a href="cuts.txt">See exact checks</a>.</p>
+</section>
+<section id="ring"><div class="eyebrow">03 &nbsp; / &nbsp; One setting with known equal weights</div><h2>Compare two energies without a clock</h2>
+<p>In this 64-site ring model, two transitions enter the detector equally. Move the coupling and watch the probabilities change. Only the simulated probabilities enter the ratio calculation.</p>
+<div class="grid">
+<div class="text">
+<label for="eta">Ring asymmetry <output id="asym"></output></label><input type="range" id="eta" min="0" max="100" value="50">
+<label for="g">Coupling strength <output id="strength"></output></label><input id="g" type="range" min="12" max="320" value="70">
+<div class="chips"><button id="weak" type="button">Weak</button><button id="strong" type="button">Strong</button><button id="same" type="button">Equal energies</button></div></div>
+<div class="dark" aria-live="polite"><div class="eyebrow">Higher energy ÷ lower energy</div><span class="big" id="ratio"></span><p>Fractional splitting &nbsp; <b id="split"></b></p><p>The inferred ratio stays fixed as the coupling changes.</p></div>
+</div>
+<div class="meter" aria-hidden="true"><span id="pbar" style="background:#006957"></span><span id="qbar" style="background:#ac500f"></span><span id="dbar" style="background:#56529b"></span></div>
+<div class="metrics">
+<div><b class="green">Source</b><output id="source"></output></div><div><b class="gold">Port</b><output id="port"></output></div><div><b class="slate">Remainder</b><output id="other"></output></div></div>
+<p>With this coupling a zero remainder means one visible energy. When the weights are unknown a nonzero remainder can fit several different ratios. <a href="One.md">See the calculation and finite-count bound</a>.</p>
+</section>
+<footer><p>Daniel John Murray · Research simulation · 27 December 2026<br>Assumes an engineered coupling, pure ground states and ideal probabilities. No measurements of nature enter this page. An energy ratio becomes a frequency ratio under the quantum evolution law.</p>
+<nav><a href="Scale.md">Apparatus</a><a href="Tree.md">Pair theorem</a><a href="One.md">Single setting</a><a href="Checks.md">Reproduce</a></nav></footer></main>
+<script>
+const el=id=>document.getElementById(id), show=(id,v)=>el(id).textContent=v
+let mode='tree'
+function graph(){
+ const n=+el('n').value, total=n*(n-1)/2, full=mode==='all', cut=mode==='cut'
+ let points=Array.from({length:n},(_,i)=>[200+159*Math.sin(2*Math.PI*i/n),146-117*Math.cos(2*Math.PI*i/n)])
+ let count=0, svg=''
+ for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){
+   if(!full&&(i!==0||cut&&j===n-1))continue
+   const [x,y]=points[i], [u,v]=points[j]
+   svg+='<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="#408073" stroke-width="'+(full?1.4:2.4)+'"/>'
+   count++
+ }
+ points.forEach(([x,y],i)=>{
+ let c=cut&&i===n-1?'#ac500f':i===0?'#12373d':'#006957'
+ svg+='<circle cx="'+x+'" cy="'+y+'" r="16" fill="'+c+'" stroke="#eef3ee" stroke-width="2"/><text x="'+x+'" y="'+(y+5)+'" fill="white" font-size="14" font-weight="600" text-anchor="middle">'+(i+1)+'</text>'
+ })
+ el('route').innerHTML=svg
+ show('settings',n);show('asked',count);show('possible',total)
+ show('why',cut?'One setting is isolated. The general guarantee is lost.':full?'All overlaps are measured. A single reference could save '+(total-n+1)+' comparisons.':'Every setting is linked to the first. This reaches the worst-case minimum.')
+ for(const id of ['all','tree','cut'])el(id).setAttribute('aria-pressed',String(id===mode))
+}
+function check(){
+ const a=+el('mid').value/100, det=-7*(a-1)**2*(394*a*a+723*a+394)/(1822500*(a-2)**2*(2*a-1)**2)
+ show('a',a.toFixed(2));show('det',a===1?'0':det.toExponential(5))
+ el('status').dataset.match=a===1?'yes':'no'
+ show('verdict',a===1?'Fits. The missing overlaps are fixed.':'Impossible. Squared volume would be negative.')
+}
+function infer(P,Q){
+ const b=Math.max(0,(1-P-Q)/Q),z=(1-P)/P
+ return b<1e-12?0:Math.sqrt(b)/(1-z*(1-b)/(1+b))
+}
+function ring(){
+ const g=+el('g').value/1000,eta=+el('eta').value/100, x=Math.PI/64, m=2*Math.sin(x), a=eta*Math.cos(x)
+ const l=m*(1-a),h=m*(1+a)
+ let lo=0,hi=g
+ for(let i=0;i<80;i++){let t=(lo+hi)/2;if(t<.5*g*g*(1/(l+t)+1/(h+t)))lo=t;else hi=t}
+ const s=(lo+hi)/2,P=1/(1+.5*g*g*(1/(l+s)**2+1/(h+s)**2)),Q=P*(s/g)**2,D=Math.max(0,1-P-Q)
+ const split=infer(P,Q)
+ show('asym',eta.toFixed(2));show('strength',g.toFixed(3))
+ show('split',split.toFixed(7));show('ratio',((1+split)/(1-split)).toFixed(4))
+ for(let [name,key,v] of [['source','pbar',P],['port','qbar',Q],['other','dbar',D]]){
+  show(name,v.toFixed(7));el(key).style.width=100*v+'%'
+ }
+}
+for(const id of ['all','tree','cut'])el(id).onclick=()=>{mode=id;graph()}
+for(const [key,v] of [['low',80],['fit',100],['high',120]])el(key).onclick=()=>{el('mid').value=v;check()}
+for(const [key,v] of [['weak',12],['strong',320],['same',0]])el(key).onclick=()=>{el(key==='same'?'eta':'g').value=v;ring()}
+el('n').oninput=graph;el('mid').oninput=check;el('eta').oninput=el('g').oninput=ring
+graph();check();ring()
+</script></body></html>

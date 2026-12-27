@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What the detector missed · R269</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ee;color:#102e36;font:16px/1.54 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1080px;margin:auto;padding:30px clamp(12px,3.6vw,46px)}header{padding:6px 0 24px}
+.kick,.eyebrow{font-size:12px;font-weight:750;letter-spacing:.12em;text-transform:uppercase;color:#446a67}h1,h2,h3{margin:.32em 0 .4em;font-weight:500;line-height:1.08;letter-spacing:-.025em;text-wrap:balance;font-family:Georgia,serif}h1{font-size:clamp(40px,6.8vw,72px)}h2{font-size:clamp(28px,4vw,40px)}h3{font:700 18px/1.35 system-ui}p{max-width:78ch;margin:8px 0 16px}
+.lead{font-size:clamp(16px,2.1vw,20px);line-height:1.45;max-width:72ch}nav,.chips,.legend{display:flex;flex-wrap:wrap;align-items:center;gap:9px 12px}nav{gap:7px 22px;font-size:15px}a{color:#05685b;text-underline-offset:3px}
+section{background:#fffefa;padding:clamp(15px,3vw,30px);border:1px solid #d5ded9;border-radius:17px;margin-bottom:20px}label{display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap;font-weight:650}
+output{color:#016653;font-weight:700}input{width:100%;height:22px;margin:9px 0 14px;accent-color:#00725d;cursor:pointer}
+button{border-radius:22px;padding:7px 14px;border:1px solid #bbcbc4;color:#16423f;background:#f1f6f3;font:600 14px/1.5 system-ui;cursor:pointer}button:hover{background:#d9ece5}button:focus-visible,input:focus-visible{outline:3px solid #a45b1a;outline-offset:2px}.chips{margin:0 0 18px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(15px,3vw,30px);margin:16px 0;align-items:center}
+.dark{padding:20px 23px;border-radius:12px;background:#12373d;color:white}
+.dark small,.dark .eyebrow{color:#bedad3}.big{display:block;font:normal clamp(44px,6vw,70px)/1.1 Georgia;color:#bef4d7;margin:4px 0 10px}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.metrics>div,.read{background:#eff3ed;border-radius:10px;padding:10px 14px;min-width:0}
+.metrics b,.read b{display:block;font-size:14px}.metrics output,.read output{font-size:clamp(21px,3vw,29px)}
+figcaption,small,footer,.legend,.hint{font-size:14px;color:#425f60}.legend{font-weight:650}.legend span:before{content:"";display:inline-block;width:10px;height:10px;background:currentColor;border-radius:3px;margin-right:6px}
+.green{color:#006957}.gold{color:#ac500f}.slate{color:#56529b}figure{margin:0}svg{display:block;width:100%;height:auto}figcaption{margin:6px 0 12px}
+
+main{max-width:1050px}.chips button[aria-pressed=true]{background:#006957;color:white;border-color:#006957}
+h1{font-size:clamp(36px,6.25vw,65px)}.dark{padding:17px}.dark .big{font-size:clamp(32px,5vw,48px)}
+.dark p{margin:6px 0 0;color:#d4e6df;font-size:15px}.metrics output{display:block;font-size:clamp(18px,2.35vw,24px)}
+.mini{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;justify-content:space-between;border-bottom:1px solid #d5ded9;padding:8px 0;font-size:15px}.mini:first-child{border-top:1px solid #d5ded9}.mini output{font-size:17px}
+.legend .purple{color:#625297}.legend .ochre{color:#a04a11}
+.note{padding:12px 16px;background:#f6f0e5;border-radius:9px;font-size:15px}
+#joint,#flight{background:#eff3ed;border-radius:13px;margin:8px 0}
+figure svg text{font-size:14px;font-weight:550;fill:#143f40}.grid>div{min-width:0}
+#explain{min-height:3em}.countrows{margin:12px 0 15px}.rule{border-bottom:1px solid #d5ded9;margin:10px 0 18px}
+.track{height:18px;background:#ecf0e8;margin:4px 0 16px;border-radius:12px}.track div{height:100%;border-radius:12px;background:#006957}
+#bluebar{background:#625297}#redbar{background:#a04a11}#pairs .mini{border:none;padding:3px 0}
+#pairs output{font-size:19px}#pairs{margin-top:5px}.grid{gap:24px}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr);gap:16px}.metrics{grid-template-columns:minmax(0,1fr);gap:6px}.metrics>div{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between}.chips{gap:6px}button{padding:6px 10px;font-size:13px}.dark{padding:15px}section{padding:15px}.mini{font-size:14px}}
+
+#plot{background:#eff3ed;border-radius:11px}
+#clock{font-size:clamp(24px,4.2vw,40px)}
+.legend{gap:5px 16px}
+.track{position:relative;overflow:hidden;height:13px}
+.track:after{position:absolute;left:50%;top:0;bottom:0;width:1px;background:#233f43;content:''}
+.track div{background:#00755f;border-radius:0}
+#barraw{background:#566b71}#barsqrt{background:#a9521f}#barwrong{background:#71548f}
+.status{display:flex;justify-content:space-between;gap:10px;font-size:14px}.status span:last-child{text-align:right}
+button{white-space:normal}.grid{align-items:start}section .chips{margin-block:12px}
+.dark output{color:#b9ecd0}#phase output{font-variant-numeric:tabular-nums}
+
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}.pair figure{padding:12px 9px;background:#f1f4ee;border-radius:12px}.pair figcaption{text-align:center;margin:0;color:#183c3f}.pair svg text{font-size:15px}
+.keys{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:5px;padding:8px 0;border-bottom:1px solid #dce3dc;font-size:15px}.keys>*:nth-child(n+2){text-align:right}
+.keys output{font-size:16px}.keys output:last-child{color:#674c8e}
+.states{display:flex;justify-content:center;gap:10px;margin-bottom:6px}.states div{background:#eef2ec;border-radius:8px;padding:6px}
+.channel{display:flex;height:21px;overflow:hidden;border-radius:6px;background:#e3e8e7;margin:8px 0 14px}.channel div{height:100%}
+.site{background:#aa551c}.same{background:#005e55}.near{background:#729f9c}.miss{background:#d6deda}
+#note,#response{min-height:3.2em}#modeTitle{font:600 16px/1.45 system-ui}
+.dark .big{font-size:clamp(32px,4.1vw,44px)}
+.kick{line-height:1.4}.dark p{font-size:15px}
+@media(max-width:540px){.pair{grid-template-columns:1fr;gap:7px}.keys{font-size:13px}.keys output{font-size:14px}.dark .big{font-size:31px}.chips button{font-size:13px}}
+</style></head><body><main><header>
+<div class="kick">The Bounded Observer &nbsp; / &nbsp; R269 &nbsp; / &nbsp; 27 Dec 2026</div>
+<h1>What the detector missed</h1>
+<p class="lead">Two quantum states can be perfectly distinguishable and still give the same answers to every phase test in this experiment. How little extra information would tell them apart?</p>
+<nav><a href="#probe">Change the detector</a><a href="#total">Read the result</a><a href="Tomography.md">Proof</a><a href="README.md">Research guide</a></nav></header>
+<section id="probe"><div class="eyebrow">01 &nbsp; / &nbsp; A two-tick experiment</div>
+<h2>Can you separate the inputs?</h2>
+<p>Start one signal on either side of the origin. Each can travel one link or stay in place. Stop on first contact and keep the gap. The two possible inputs below describe different joint states of their directions.</p>
+<div class="pair"><figure><svg viewBox="0 0 330 113" id="input0" role="img" aria-label="First input amplitudes"></svg><figcaption>Input A · real amplitudes</figcaption></figure>
+<figure><svg viewBox="0 0 330 113" id="input1" role="img" aria-label="Second input amplitudes"></svg><figcaption>Input B · real amplitudes</figcaption></figure></div>
+<p class="hint">R and L mean right and left. A bar below the line has a negative amplitude. The two vectors have zero inner product.</p>
+<div class="chips" id="modes"><button>Equal signals</button><button>Add a site flag</button><button>Change one stay rate</button></div>
+<div class="grid"><div>
+<label for="level">Phase pair <output id="pairName"></output></label>
+<input id="level" min="0" max="8" step="1" value="0" type="range">
+<p id="note"></p><div class="dark"><div class="eyebrow">Largest outcome difference</div><output class="big" id="distance" aria-live="polite"></output><small>Total variation distance in percentage points for these inputs at this setting.</small></div>
+</div><div>
+<div class="keys"><b>Outcome</b><b>Input A</b><b>Input B</b></div>
+<div class="keys" id="line0"><span>Same site</span><output id="a0"></output><output id="b0"></output></div><div class="keys" id="line1"><span>Adjacent</span><output id="a1"></output><output id="b1"></output></div><div class="keys" id="line2"><span>Site flag</span><output id="a2"></output><output id="b2"></output></div><div class="keys" id="line3"><span>No hit</span><output id="a3"></output><output id="b3"></output></div>
+<small>Input A</small><div class="channel" id="channel0"></div><small>Input B</small><div class="channel" id="channel1"></div>
+<div class="legend"><span class="green">Same</span><span style="color:#618987">Adjacent</span><span class="gold">Flag</span><span style="color:#819590">Miss</span></div>
+</div></div>
+<p class="note">The flag separates one adjacent outcome at positions +1 and +2. Phase pairs 1–8 are the calibrated settings. Pair 9 is an extra check. The flag is shown at any selected pair for comparison. Only one setting needs to report it for the seven-setting proof.</p>
+</section>
+<section id="total"><div class="eyebrow">02 &nbsp; / &nbsp; All input states</div><h2>How much can the whole experiment recover?</h2>
+<p>A general joint state has 15 independent real coordinates. A single phase setting reports three frequencies that add to one, leaving only two independent numbers.</p>
+<div class="metrics"><div><b>Settings used</b><output id="settings"></output></div><div><b>Coordinates resolved</b><output id="rank"></output></div><div><b>Missing</b><output id="missing"></output></div></div>
+<p id="response"></p><p>These are exact statements about probabilities in a simulated walk. Many trials are needed to estimate them. The same source must prepare independent copies of the state, and the two signals must stay coherent between checks.</p>
+<nav><a href="Tomography.md">How to decode</a><a href="Equal.md">The hidden pair</a><a href="cross.txt">Noise results</a><a href="Survey.md">Long journeys</a></nav></section>
+<footer>Daniel John Murray · Local research edition · <a href="Checks.md">Run the checks</a></footer></main>
+<script>
+const example=[[[7,2],[4,3],[5,7],[0,2],[7,5],[2,1],[2,0],[6,6],[1,4]],[[[[0.052091232709,0.280287318106,0.667621449185],[0.066836248856,0.331567146328,0.601596604816],[0.064102702402,0.324529015012,0.611368282586],[0.047608740508,0.267516938747,0.684874320745],[0.064102702402,0.324529015012,0.611368282586],[0.047366810867,0.263816740529,0.688816448605],[0.047608740508,0.267516938747,0.684874320745],[0.066663950977,0.316230340472,0.61710570855],[0.05059674183,0.271752372111,0.677650886058]],[[0.052091232709,0.280287318106,0.667621449185],[0.066836248856,0.331567146328,0.601596604816],[0.064102702402,0.324529015012,0.611368282586],[0.047608740508,0.267516938747,0.684874320745],[0.064102702402,0.324529015012,0.611368282586],[0.047366810867,0.263816740529,0.688816448605],[0.047608740508,0.267516938747,0.684874320745],[0.066663950977,0.316230340472,0.61710570855],[0.05059674183,0.271752372111,0.677650886058]]],[[[0.032384955209,0.377739622005,0.589875422785],[0.046227352634,0.413451072543,0.540321574824],[0.043661140701,0.390433255696,0.565905603604],[0.028176859546,0.315811935911,0.656011204543],[0.043661140701,0.419273055757,0.537065803543],[0.02794973967,0.333437493632,0.638612766698],[0.028176859546,0.336911183574,0.634911956879],[0.046065602,0.420152359583,0.533782038417],[0.030981949849,0.357297870111,0.61172018004]],[[0.032384955209,0.242185338038,0.725429706752],[0.046227352634,0.2857570343,0.668015613067],[0.043661140701,0.273117198136,0.683221661164],[0.028176859546,0.211838996371,0.759984144082],[0.043661140701,0.28371877179,0.67262008751],[0.02794973967,0.216121436072,0.755928824258],[0.028176859546,0.219595126014,0.752228014439],[0.046065602,0.279115203319,0.674819194681],[0.030981949849,0.229603831868,0.739414218283]]]],[0.017355559821,0.001368131269],[[0.314292589465,-0.16007642762,0.636711121833,0.685707410535],[0.685707410535,0.16007642762,-0.636711121833,0.314292589465]]]
+const [settings,probs,flag,amps]=example
+const e=id=>document.getElementById(id)
+function put(id,v){e(id).textContent=v}
+for(let j=0;j<2;j++){
+ let a='<path d="M8 49H322" stroke="#aec1b6"/>'
+ amps[j].forEach((x,i)=>{
+ const X=47+79*i
+ a+='<rect x="'+(X-17)+'" y="'+(49-52*Math.max(x,0))+'" width="34" height="'+(52*Math.abs(x))+'" rx="2" fill="'+(j?'#674c8e':'#006957')+'"/>'
+ a+='<text text-anchor="middle" x="'+X+'" y="'+(x<0?34:72)+'">'+x.toFixed(3)+'</text><text text-anchor="middle" x="'+X+'" y="105">'+['RR','RL','LR','LL'][i]+'</text>'
+ })
+ e('input'+j).innerHTML=a
+}
+let mode=0
+function run(){
+ const i=+e('level').value
+ put('pairName',(i+1)+' of 9 · ('+settings[i].join(', ')+')')
+ put('note',['Both signals have a 43.24% chance to stay. Scanning phases cannot separate the two inputs.','Keep the same signals and report one extra site flag. The remaining adjacent count excludes that flag.','Only the second stay probability changes, from 43.24% to 64%. The detector still reports just three outcomes.'][mode])
+ const V=[]
+ for(let j=0;j<2;j++){
+  const [s,t,u]=probs[+(mode===2)][j][i]
+  const f=mode===1?flag[j]:0
+  const scores=[s,t-f,f,u]
+  V.push(scores)
+  scores.forEach((q,k)=>put((j?'b':'a')+k,(q*100).toFixed(3)+'%'))
+  e('channel'+j).innerHTML=scores.map((q,k)=>'<div class="'+['same','near','site','miss'][k]+'" style="width:'+100*q+'%"></div>').join('')
+ }
+ e('line2').style.display=mode===1?'grid':'none'
+ const tv=V[0].reduce((s,x,k)=>s+Math.abs(x-V[1][k]),0)/2
+ put('distance',(100*tv).toFixed(3)+' pp')
+ put('rank',mode===0?14:15);put('missing',mode===0?1:0);put('settings',mode===1?7:8)
+ put('response',['These eight settings reveal 14 coordinates. Even an unlimited number of phase choices cannot reveal the last one with this detector.','Seven of the original settings plus one site flag in one setting recover all 15 coordinates. Six settings and one extra outcome cannot suffice.','All eight settings together recover all 15 coordinates. A ninth pair can test the prediction on new data.'][mode])
+ Array.from(e('modes').children).forEach((b,i)=>b.setAttribute('aria-pressed',i===mode))
+}
+Array.from(e('modes').children).forEach((b,i)=>b.onclick=()=>{mode=i;run()})
+e('level').oninput=run;run()
+</script></body></html>

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When the probe answers back · R256</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ee;color:#102e36;font:16px/1.54 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1080px;margin:auto;padding:30px clamp(12px,3.6vw,46px)}header{padding:6px 0 24px}
+.kick,.eyebrow{font-size:12px;font-weight:750;letter-spacing:.12em;text-transform:uppercase;color:#446a67}h1,h2,h3{margin:.32em 0 .4em;font-weight:500;line-height:1.08;letter-spacing:-.025em;text-wrap:balance;font-family:Georgia,serif}h1{font-size:clamp(40px,6.8vw,72px)}h2{font-size:clamp(28px,4vw,40px)}h3{font:700 18px/1.35 system-ui}p{max-width:78ch;margin:8px 0 16px}
+.lead{font-size:clamp(16px,2.1vw,20px);line-height:1.45;max-width:72ch}nav,.chips,.legend{display:flex;flex-wrap:wrap;align-items:center;gap:9px 12px}nav{gap:7px 22px;font-size:15px}a{color:#05685b;text-underline-offset:3px}
+section{background:#fffefa;padding:clamp(15px,3vw,30px);border:1px solid #d5ded9;border-radius:17px;margin-bottom:20px}label{display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap;font-weight:650}
+output{color:#016653;font-weight:700}input{width:100%;height:22px;margin:9px 0 14px;accent-color:#00725d;cursor:pointer}
+button{border-radius:22px;padding:7px 14px;border:1px solid #bbcbc4;color:#16423f;background:#f1f6f3;font:600 14px/1.5 system-ui;cursor:pointer}button:hover{background:#d9ece5}button:focus-visible,input:focus-visible{outline:3px solid #a45b1a;outline-offset:2px}.chips{margin:0 0 18px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(15px,3vw,30px);margin:16px 0;align-items:center}
+.dark{padding:20px 23px;border-radius:12px;background:#12373d;color:white}
+.dark small,.dark .eyebrow{color:#bedad3}.big{display:block;font:normal clamp(44px,6vw,70px)/1.1 Georgia;color:#bef4d7;margin:4px 0 10px}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.metrics>div,.read{background:#eff3ed;border-radius:10px;padding:10px 14px;min-width:0}
+.metrics b,.read b{display:block;font-size:14px}.metrics output,.read output{font-size:clamp(21px,3vw,29px)}
+figcaption,small,footer,.legend,.hint{font-size:14px;color:#425f60}.legend{font-weight:650}.legend span:before{content:"";display:inline-block;width:10px;height:10px;background:currentColor;border-radius:3px;margin-right:6px}
+.green{color:#006957}.gold{color:#ac500f}.slate{color:#56529b}figure{margin:0}svg{display:block;width:100%;height:auto}figcaption{margin:6px 0 12px}
+
+main{max-width:1040px}.dark{padding:20px}.dark p{margin-bottom:2px;font-size:15px;color:#e6f0ea}.big{font-size:clamp(34px,5.7vw,56px)}
+.metrics output{font-size:clamp(18px,2.45vw,25px)}output{white-space:nowrap}.grid{align-items:stretch}
+.chips button[aria-pressed=true]{background:#006957;color:white;border-color:#006957}
+#route{border-radius:14px;background:#eef3ee;margin-top:6px}
+#mark{font-weight:700}.meter{display:flex;overflow:hidden;border-radius:8px;background:#ddd;height:18px;margin-top:6px}.meter span{display:block}
+.smallnum{font-size:14px}.text{align-self:center}.status{padding:12px 15px;background:#f4f1e9;border-left:4px solid #996124;margin:12px 0}
+.status[data-match="yes"]{background:#e2f1e9;border-color:#006957}
+.status output{display:block;color:inherit;white-space:normal}
+footer{margin:24px 0}.math{font-family:Georgia,serif;font-size:20px}
+@media(max-width:740px){.grid{grid-template-columns:minmax(0,1fr)}.metrics{grid-template-columns:minmax(0,1fr);gap:6px}.metrics>div{display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;align-items:center}.dark{padding:17px}h1{font-size:clamp(35px,8.5vw,49px)}}
+
+.panel{background:#f3f5ef;padding:12px;border-radius:14px}
+.dark output{color:#bcf6dc} .dark .big{font-size:clamp(34px,5.7vw,52px)}.dark a{color:#bcf6dc}
+.lines{display:grid;gap:8px;margin:12px 0}
+.lines>div{display:grid;grid-template-columns:76px minmax(0,1fr) 58px;align-items:center;gap:6px}.lines span{background:#e8ede7;border-radius:4px;overflow:hidden}
+.lines i{display:block;background:#027762;height:12px}.lines strong{text-align:right}
+small{display:block}.grid{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+figure text{font:14px system-ui,sans-serif;fill:#16373e}.note{font-size:14px;color:#45605d}
+@media(max-width:740px){.grid{grid-template-columns:minmax(0,1fr)}.panel{padding:6px}figure text{font-size:17px}}
+</style></head><body><main>
+<header><div class="kick">The Bounded Observer &nbsp; / &nbsp; R256 &nbsp; / &nbsp; A dynamical probe</div>
+<h1>When the probe answers back</h1>
+<p class="lead">Two short spin chains give identical readings under steady forces. Listen for different lengths of time and their responses separate. Both have to cross the isolated response exactly once.</p>
+<nav><a href="README.md">Overview</a><a href="Probe.md">Crossing proof</a><a href="Tail.md">Hidden weight</a><a href="Build.md">Build the spins</a><a href="Checks.md">Reproduce</a></nav></header>
+<section><div class="eyebrow">01 &nbsp; / &nbsp; Change the observation time</div><h2>Where does the sign change?</h2>
+<p>The vertical axis shows the response divided by that of an isolated spin. A value of 1 means they agree. Moving right gives more weight to the start of the signal.</p>
+<div class="legend"><span class="green">Two spins</span><span class="gold">Three spins</span></div>
+<div class="grid">
+<div><figure class="panel"><svg id="chart" viewBox="0 0 440 276" role="img" aria-label="Both responses cross the isolated level once, within the shaded interval."></svg></figure>
+<label for="rate">Squared decay rate <output id="s"></output></label>
+<input id="rate" type="range" min="0" max="1000" value="285">
+<small>Long recordings at left. Short recordings at right. Zero is the static limit.</small>
+</div>
+<div class="text">
+<div class="dark"><div class="eyebrow">Allowed crossing</div><div class="big">0.2 &lt; s &lt; 0.8</div>
+<p>The two static readings fix this shaded interval. The systems cross near 0.270 and 0.301. A crossing outside the band would rule out this model under the stated conditions.</p></div>
+<p class="status" id="verdict" aria-live="polite"></p>
+<div class="chips"><button id="long">Long</button><button id="between">Between crossings</button><button id="short">Short</button></div>
+</div></div>
+<div class="metrics"><div><b>Isolated reference</b><output>1.0000</output></div><div><b>Two spins</b><output id="first"></output></div><div><b>Three spins</b><output id="second"></output></div></div>
+</section>
+<section>
+<div class="eyebrow">02 &nbsp; / &nbsp; Same static readings, different spectra</div><h2>How much can be hidden?</h2>
+<p>The two normalized static responses are 2 and 0.8 in both systems. Move the energy cutoff. Copper bars count toward the hidden total, including a line exactly at the cutoff.</p>
+<label for="cut">Cutoff in bare energy units <output id="T"></output></label>
+<input id="cut" type="range" min="90" max="250" value="200">
+<div class="grid">
+<div class="text"><h3>Two spins</h3><div class="lines" id="two"></div>
+<h3>Three spins</h3><div class="lines" id="three"></div>
+<small>Each row gives a transition energy and its share of the total weight. The figures are calculated from the exact construction.</small></div>
+<div class="dark"><div class="eyebrow">Sharp upper limit</div><output id="upper" class="big"></output>
+<p id="constraint"></p><p id="mandatory"></p></div>
+</div>
+<div class="metrics">
+<div><b>Two spins hidden</b><output id="p2"></output></div>
+<div><b>Three spins hidden</b><output id="p3"></output></div>
+<div><b>Static share limit</b><output id="static"></output></div>
+</div>
+<p class="note">The limit is a supremum over all compatible probes. At the displayed cutoffs it can be approached arbitrarily closely. A state's weight in a spectrum differs from its share of the static response.</p>
+</section>
+<footer>Calculated examples · 27 December 2026 · The test uses an exponentially weighted impulse response in the ground state. Laboratory data are still needed. <a href="chain.txt">Chain parameters</a> · <a href="response.txt">Numerical audit</a></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id),put=(id,v)=>el(id).textContent=v
+const u=2,v=.8,green='#006957',gold='#ac500f'
+const make=p=>{
+ const m=(v-2*p)/(1-p),r=(u-p/2)/(1-p),s=(1-4*p)/(1-p)
+ const P=(s-m*m)/(r*m-1),S=m+r*P,h=(S+Math.sqrt(S*S-4*P))/2,l=P/h,w=(m-l)/(h-l)
+ const rows=[[l,(1-w)*(1-p)],[h,w*(1-p)]]
+ if(p)rows.push([2,p])
+ return rows
+}
+const laws=[make(0),make(.19)]
+const ratio=(law,s)=>law.reduce((z,[t,p])=>z+p*t/(t*t+s),0)*(1+s)
+const xx=s=>48+372*s, yy=y=>18+202*(2-y)/1.35
+const txt=(x,y,s,align='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+align+'">'+s+'</text>'
+const line=(x,y,a,b,c)=>'<path d="M'+x+' '+y+' L'+a+' '+b+'" stroke="'+c+'" fill="none"/>'
+function rate(){
+ const s=el('rate').value/1000
+ put('s',s.toFixed(3))
+ let g='<rect x="'+xx(.2)+'" y="12" width="'+(xx(.8)-xx(.2))+'" height="211" fill="#dfe9dc"/>'
+ for(const a of [2,1.5,1,.75])g+=line(48,yy(a),420,yy(a),a===1?'#203c44':'#cad3cd')+txt(40,yy(a)+5,a,'end')
+ for(const a of [0,.2,.4,.6,.8,1])g+=txt(xx(a),244,a)
+ g+=txt(234,268,'Squared decay rate')
+ for(const [i,law] of laws.entries()){
+   let d=''
+   for(let j=0;j<=400;j++)d+=(j?'L':'M')+xx(j/400)+','+yy(ratio(law,j/400))+' '
+   g+='<path d="'+d+'" fill="none" stroke="'+(i?gold:green)+'" stroke-width="2.7" '+(i?'stroke-dasharray="6 3"':'')+'/>'
+ }
+ g+=line(xx(s),10,xx(s),222,'#4b5264')
+ const vals=laws.map(law=>ratio(law,s))
+ vals.forEach((r,i)=>{put(i?'second':'first',r.toFixed(4));g+='<circle cx="'+xx(s)+'" cy="'+yy(r)+'" r="'+(i?4:6)+'" fill="'+(i?gold:green)+'" stroke="white" stroke-width="1.2"/>'})
+ el('chart').innerHTML=g
+ put('verdict',vals[0]>1?'Both respond more than the isolated spin.':vals[1]>1?'Opposite signs relative to the reference. This setting separates the two chains.':'Both respond less than the isolated spin.')
+}
+const pct=p=>(100*p).toFixed(2)+'%'
+function cutoff(){
+ const T=el('cut').value/100,C=(1-v*v)/(1-2*v*T+T*T),I=T*(u*v-1)/(u*T*T-2*T+v)
+ put('T',T.toFixed(2));put('upper',pct(Math.min(C,I)));put('static',pct(Math.min(C,I)/(T*u)))
+ put('constraint',C<I?'The second moment gives the tighter constraint.':'The inverse moment gives the tighter constraint.')
+ put('mandatory',T<=1+Math.sqrt(.4)?'A transition above this cutoff is compulsory. Its weight can be arbitrarily small.':'A spectrum with zero weight above this cutoff is possible.')
+ laws.forEach((law,i)=>{
+   el(i?'three':'two').innerHTML=law.map(([t,p])=>'<div><b>'+t.toFixed(4)+'</b><span><i style="width:'+pct(p)+';background:'+(t>=T?gold:green)+'"></i></span><strong>'+pct(p)+'</strong></div>').join('')
+   put(i?'p3':'p2',pct(law.reduce((a,[t,p])=>a+(t>=T?p:0),0)))
+ })
+}
+for(const [id,j] of [['long',100],['between',285],['short',900]])el(id).onclick=()=>{el('rate').value=j;rate()}
+el('cut').oninput=cutoff;el('rate').oninput=rate;rate();cutoff()
+</script></body></html>

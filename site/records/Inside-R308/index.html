@@ -1,0 +1,205 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When to look · R308</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ee;color:#102e36;font:16px/1.54 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1080px;margin:auto;padding:30px clamp(12px,3.6vw,46px)}header{padding:6px 0 24px}
+.kick,.eyebrow{font-size:12px;font-weight:750;letter-spacing:.12em;text-transform:uppercase;color:#446a67}h1,h2,h3{margin:.32em 0 .4em;font-weight:500;line-height:1.08;letter-spacing:-.025em;text-wrap:balance;font-family:Georgia,serif}h1{font-size:clamp(40px,6.8vw,72px)}h2{font-size:clamp(28px,4vw,40px)}h3{font:700 18px/1.35 system-ui}p{max-width:78ch;margin:8px 0 16px}
+.lead{font-size:clamp(16px,2.1vw,20px);line-height:1.45;max-width:72ch}nav,.chips,.legend{display:flex;flex-wrap:wrap;align-items:center;gap:9px 12px}nav{gap:7px 22px;font-size:15px}a{color:#05685b;text-underline-offset:3px}
+section{background:#fffefa;padding:clamp(15px,3vw,30px);border:1px solid #d5ded9;border-radius:17px;margin-bottom:20px}label{display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap;font-weight:650}
+output{color:#016653;font-weight:700}input{width:100%;height:22px;margin:9px 0 14px;accent-color:#00725d;cursor:pointer}
+button{border-radius:22px;padding:7px 14px;border:1px solid #bbcbc4;color:#16423f;background:#f1f6f3;font:600 14px/1.5 system-ui;cursor:pointer}button:hover{background:#d9ece5}button:focus-visible,input:focus-visible{outline:3px solid #a45b1a;outline-offset:2px}.chips{margin:0 0 18px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(15px,3vw,30px);margin:16px 0;align-items:center}
+.dark{padding:20px 23px;border-radius:12px;background:#12373d;color:white}
+.dark small,.dark .eyebrow{color:#bedad3}.big{display:block;font:normal clamp(44px,6vw,70px)/1.1 Georgia;color:#bef4d7;margin:4px 0 10px}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.metrics>div,.read{background:#eff3ed;border-radius:10px;padding:10px 14px;min-width:0}
+.metrics b,.read b{display:block;font-size:14px}.metrics output,.read output{font-size:clamp(21px,3vw,29px)}
+figcaption,small,footer,.legend,.hint{font-size:14px;color:#425f60}.legend{font-weight:650}.legend span:before{content:"";display:inline-block;width:10px;height:10px;background:currentColor;border-radius:3px;margin-right:6px}
+.green{color:#006957}.gold{color:#ac500f}.slate{color:#56529b}figure{margin:0}svg{display:block;width:100%;height:auto}figcaption{margin:6px 0 12px}
+
+body{background:#f0efe9}h1{font-size:clamp(40px,6.2vw,69px);letter-spacing:-.035em}header{padding-top:14px}h2{font-size:clamp(27px,3.6vw,38px)}
+.kick,.eyebrow{font-size:12px;color:#446861}section{padding:clamp(16px,3vw,30px);box-shadow:0 2px 6px #24392c05}
+.grid{grid-template-columns:1fr 1.05fr;gap:26px;align-items:stretch}.grid>div{min-width:0}
+.dark{background:#0f373b;display:flex;flex-direction:column;justify-content:center}
+.dark .big{font-size:clamp(32px,4.2vw,48px);color:#ffda9e}
+.line{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;padding:9px 0;border-bottom:1px solid #e3e6df}
+.line output{font-size:19px}.gold{color:#a45118}.dark p{color:#c8e5df;margin:10px 0;font-size:15px}
+input{margin:12px 0 5px}.chips{gap:7px;margin:4px 0 11px}
+button[aria-pressed=true]{background:#08574d;color:white;border-color:#08574d}
+fieldset{border:0;padding:0;margin:0;min-width:0}legend{font-weight:650;margin:0 0 5px;padding:0}
+aside{padding:16px 18px;border-radius:10px;background:#edf3ee;color:#244f46;margin:16px 0 8px}
+
+
+.small{font-size:14px;color:#48645d}.dark .eyebrow{color:#bee0d5}.dark .big{font-size:clamp(30px,3.9vw,45px)}
+.dark .line{border-color:#3e6767}.dark output{color:#fff}.dark .line .mint{color:#8eefd1}.dark .line .peach{color:#ffd28a}
+.plot{margin:5px 0 13px}.grid{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:21px}
+.grid.split{grid-template-columns:1fr 1fr}
+.dark .note{font-size:14px;color:#ccdfdd}.rule{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;font-weight:600;margin:0 0 6px}
+.dot{display:inline-block;width:11px;height:11px;border-radius:8px;margin-right:4px}
+.teal{background:#087663}.clay{background:#bd5a1b}.track{background:#e2e9e3;height:14px;border-radius:4px;overflow:hidden}
+.track div{height:100%}.track .goldbar{background:#c2763d}
+.sums{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0 0}
+.sums div{padding:11px 14px;border-radius:9px;background:#f1f4ef;font-size:14px;font-weight:600}
+.sums output{display:block;font-size:22px}
+#curve{overflow:visible;font:14px system-ui;color:#566962}#cost{margin:15px 0;height:44px;display:flex;align-items:end;gap:2px}
+#cost i{height:36px;flex:1;background:#456667;border-radius:3px}#cost i.active{background:#8de3c1}
+@media(max-width:780px){.grid,.grid.split{grid-template-columns:minmax(0,1fr);gap:12px}.dark{padding:14px 17px}.sums div{padding:8px 10px}.sums output{font-size:18px}#curve{font-size:17px}.chips{gap:6px}.chips button{padding:6px 10px}#cost{gap:1px}h1{font-size:40px}}
+</style><meta name="description" content="In a tuned finite ring, three bursts of visits recover a Bell partner with 92.79% probability by the deadline. Checking every tick reaches 62.20%.">
+<!-- discovery:start -->
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R308/">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R308/">
+<meta property="og:title" content="When to look · R308">
+<meta property="og:description" content="In a tuned finite ring, three bursts of visits recover a Bell partner with 92.79% probability by the deadline. Checking every tick reaches 62.20%.">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="When to look · R308">
+<meta name="twitter:description" content="In a tuned finite ring, three bursts of visits recover a Bell partner with 92.79% probability by the deadline. Checking every tick reaches 62.20%.">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta name="twitter:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R308/",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R308/",
+ "name": "When to look · R308",
+ "description": "In a tuned finite ring, three bursts of visits recover a Bell partner with 92.79% probability by the deadline. Checking every tick reaches 62.20%.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ },
+ "dateModified": "2026-12-24"
+}
+</script>
+<!-- discovery:end -->
+</head><body><div style="font:500 14px/1.5 system-ui;padding:9px 4%;background:#123f38;color:white"><a style="color:white;text-decoration:underline" href="../../records.html#R308">← R308 · All studies</a> &nbsp; / &nbsp; <a style="color:white;text-decoration:underline" href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28/Inside-R308/index.html">Source</a></div><main>
+<header><div class="kick">Bounded Observer &nbsp; / &nbsp; R308 &nbsp; / &nbsp; Quantum readout</div>
+<h1>When to look</h1>
+<p class="lead">A moving reader tries to recover one quantum state from a ring of 32 sites. Can it do better by leaving the field alone between visits?</p>
+<nav><a href="#rhythm">Timing</a><a href="#noise">Background</a><a href="#budget">Memory</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28/Inside-R308/README.md">Papers and proofs</a></nav></header>
+<section id="rhythm"><div class="eyebrow">01 &nbsp; / &nbsp; Same reader, same deadline</div>
+<h2>Every tick or three bursts?</h2>
+<div class="grid"><div>
+<div class="rule"><span><i class="dot teal"></i>Three bursts</span><span><i class="dot clay"></i>Every tick</span></div>
+<div class="plot">
+<svg id="curve" viewBox="0 0 500 248" role="img" aria-label="Bell recovery probability up to 403070 ticks. During the last burst the score rises above 90 percent."></svg>
+</div>
+<label for="time">Elapsed ticks <output id="at"></output></label>
+<input type="range" id="time" min="0" max="132" value="132">
+<div class="chips" id="times"><button data-t="20">First burst</button><button data-t="76">Second</button><button data-t="132">Deadline</button></div>
+</div>
+<div class="dark" aria-live="polite"><div class="eyebrow">Bell recovery probability</div>
+<div class="line"><span>Three bursts</span><output class="mint" id="all"></output></div>
+<div class="line"><span>Every tick</span><output class="peach" id="daily"></output></div>
+<p id="status"></p><div class="eyebrow">Visits in bursts</div><strong class="big" id="visits"></strong>
+<small class="note">Pale bands mark visits. Each visit swaps a site with an empty memory slot, changing the ring.</small>
+</div></div>
+<aside>At this finely tuned clock rate, three waves look almost identical. Pauses let their phases separate. The continuous scan first reaches 90% after <b>3,047,844,995 ticks</b>. Three bursts reach that target within <b>403,070 ticks</b>.</aside>
+<p class="small">The slider steps through 133 computed snapshots at unequal intervals. Lines connect the sampled values. Both schedules start at 25%, the chance score with no access.</p>
+<a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28/Inside-R308/Timing.md">The finite calculation</a> &nbsp; · &nbsp; <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28/Inside-R308/Scaling.md">Why timing matters</a>
+</section>
+<section id="noise"><div class="eyebrow">02 &nbsp; / &nbsp; Change the reader’s path</div>
+<h2>How many clicks belong to the signal?</h2>
+<p>Start with every negative-energy mode occupied. Compare two runs. Change only whether the target is occupied. The same decoder measures both.</p>
+<div class="chips" id="route"><button>Against</button><button>Fixed site</button><button>With the wave</button><button>Spaced visits</button></div>
+<div class="grid split"><div>
+<div class="line">Target empty <output id="empty"></output></div>
+<div class="track"><div class="goldbar" id="eb"></div></div>
+<div class="line">Target occupied <output id="filled"></output></div>
+<div class="track"><div class="teal" id="fb"></div></div>
+<div class="sums"><div>Change in clicks<output id="gap"></output></div><div>Bell probability<output id="score"></output></div></div>
+</div><div class="dark"><div class="eyebrow" id="duration"></div><p id="detail"></p><p class="note">The change is in percentage points. The Bell test uses a separate run with an entangled reference.</p></div></div>
+<a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28/Inside-R308/Receiver.md">Why the background cancels</a> &nbsp; · &nbsp; <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28/Inside-R308/receiver.txt">Calibration results</a></section>
+<section id="budget"><div class="eyebrow">03 &nbsp; / &nbsp; A separate source with unrestricted controls</div>
+<h2>How many fresh qubits?</h2>
+<p>Start with an old register maximally entangled with earlier light. Add pure qubits. The reader needs to produce all the partners together, with at least 90% success on each individual test.</p>
+<div class="grid split"><div>
+<fieldset><legend>Number of outgoing qubits</legend><div class="chips" id="sizes"></div></fieldset>
+<label for="fresh">Fresh qubits available <output id="n"></output></label>
+<input type="range" id="fresh" min="16" max="32" value="26">
+<p class="small">Explore budgets from one to two fresh qubits per output. The score is the best guarantee for each output under one common decoder.</p></div>
+<div class="dark"><div class="eyebrow">Best individual score</div><strong id="best" class="big"></strong><div id="cost" aria-hidden="true"></div>
+<p id="minimum"></p></div></div>
+<p>For two outgoing and two fresh qubits, the best common score is 62.5%. If the reader can choose which partner to recover, either request can reach 75%.</p>
+<a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28/Inside-R308/Tight.md">Exact formula</a> &nbsp; · &nbsp; <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28/Inside-R308/Mix.md">When controls are limited</a></section>
+<footer>Daniel John Murray &nbsp; · &nbsp; 27 December 2026 UTC &nbsp; · &nbsp; Research in progress<br>Calculated finite systems. No horizon observation. &nbsp; <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28/Inside-R308/Checks.md">Reproduce the tests</a></footer></main>
+<script>
+const example={"curve": [[0, 0, 0.25000000000025, 0.25000000000025], [500, 500, 0.45975942394255015, 0.45975942394255015], [1000, 1000, 0.4777120213314629, 0.4777120213314629], [1500, 1500, 0.486493672015959, 0.486493672015959], [2000, 2000, 0.4940860101430755, 0.4940860101430755], [2500, 2500, 0.49927243078968436, 0.49927243078968436], [3000, 3000, 0.5040855943211945, 0.5040855943211945], [3500, 3500, 0.5077747422209999, 0.5077747422209999], [4000, 4000, 0.5114284061033021, 0.5114284061033021], [4500, 4500, 0.5142240404850063, 0.5142240404850063], [5000, 5000, 0.5172847079605188, 0.5172847079605188], [5500, 5500, 0.5194857328740244, 0.5194857328740244], [6000, 6000, 0.5221317341847308, 0.5221317341847308], [6500, 6500, 0.5239559263215324, 0.5239559263215324], [7000, 7000, 0.5262158444729723, 0.5262158444729723], [7500, 7500, 0.5278421389275627, 0.5278421389275627], [8000, 8000, 0.5297195209187674, 0.5297195209187674], [8500, 8500, 0.5312842130610825, 0.5312842130610825], [9000, 9000, 0.532785663327147, 0.532785663327147], [9500, 9500, 0.5343750066470871, 0.5343750066470871], [10000, 10000, 0.5355284434065687, 0.5355284434065687], [10020, 10000, 0.5355536186068045, 0.5355284434065687], [15349, 10000, 0.5473789526909361, 0.5355284434065687], [20678, 10000, 0.5559557460676292, 0.5355284434065687], [26007, 10000, 0.563024002221035, 0.5355284434065687], [31336, 10000, 0.5691533152431744, 0.5355284434065687], [36665, 10000, 0.5745627934016354, 0.5355284434065687], [41994, 10000, 0.5793788408189379, 0.5355284434065687], [47323, 10000, 0.5836710085950627, 0.5355284434065687], [52652, 10000, 0.5875155538983028, 0.5355284434065687], [57981, 10000, 0.590950221264209, 0.5355284434065687], [63310, 10000, 0.5940383870493865, 0.5355284434065687], [68639, 10000, 0.5968010262272286, 0.5355284434065687], [73968, 10000, 0.5992937253739424, 0.5355284434065687], [79297, 10000, 0.6015259787867803, 0.5355284434065687], [84626, 10000, 0.6035465291382105, 0.5355284434065687], [89955, 10000, 0.6053573881994032, 0.5355284434065687], [95284, 10000, 0.6070004728924699, 0.5355284434065687], [100613, 10000, 0.6084738403643416, 0.5355284434065687], [105942, 10000, 0.6098123505528517, 0.5355284434065687], [111271, 10000, 0.6110131054566229, 0.5355284434065687], [116600, 10000, 0.61210369599079, 0.5355284434065687], [121929, 10000, 0.6130825911446125, 0.5355284434065687], [127258, 10000, 0.6139700668618214, 0.5355284434065687], [132587, 10000, 0.6147675121259962, 0.5355284434065687], [137916, 10000, 0.61548809324343, 0.5355284434065687], [143245, 10000, 0.616136900089172, 0.5355284434065687], [148574, 10000, 0.6167204851722847, 0.5355284434065687], [153903, 10000, 0.6172477273283598, 0.5355284434065687], [159232, 10000, 0.617719349445373, 0.5355284434065687], [164561, 10000, 0.618147553144986, 0.5355284434065687], [169890, 10000, 0.6185282639796609, 0.5355284434065687], [175219, 10000, 0.6188761556561679, 0.5355284434065687], [180548, 10000, 0.6191835646390152, 0.5355284434065687], [185877, 10000, 0.6194665759620966, 0.5355284434065687], [191206, 10000, 0.6197152271851095, 0.5355284434065687], [196535, 10000, 0.6199459024710962, 0.5355284434065687], [197035, 10500, 0.6199592204050575, 0.6718946907636902], [197535, 11000, 0.6199849692646343, 0.690259450825251], [198035, 11500, 0.6199964796119365, 0.699072936823672], [198535, 12000, 0.6200291139313964, 0.7067172772472832], [199035, 12500, 0.6200364120446199, 0.7120460174663368], [199535, 13000, 0.6200659365254892, 0.7167583903663299], [200035, 13500, 0.6200725289746077, 0.7206489042753814], [200535, 14000, 0.6201064825481235, 0.7241464975064648], [201035, 14500, 0.6201132655078495, 0.7271557312202092], [201535, 15000, 0.6201412178079821, 0.730014701076589], [202035, 15500, 0.6201485994900019, 0.7324214532511738], [202535, 16000, 0.6201780984655028, 0.7349082011886977], [203035, 16500, 0.6201896085779962, 0.7368631608287027], [203535, 17000, 0.620211424391163, 0.7390200696510483], [204035, 17500, 0.620223998237319, 0.7406598450859037], [204535, 18000, 0.6202452219522993, 0.7425543959436689], [205035, 18500, 0.6202642204687526, 0.7439925881959036], [205535, 19000, 0.6202780911604382, 0.7456075458728567], [206035, 19500, 0.6202972234375193, 0.7469177144316574], [206535, 20000, 0.6203097259540291, 0.74830433288914], [206555, 20000, 0.6203110693203171, 0.74830433288914], [211884, 20000, 0.6204836437474218, 0.74830433288914], [217213, 20000, 0.6206387068970038, 0.74830433288914], [222542, 20000, 0.6207783591495972, 0.74830433288914], [227871, 20000, 0.6209050439074432, 0.74830433288914], [233200, 20000, 0.6210177140834138, 0.74830433288914], [238529, 20000, 0.6211211689218322, 0.74830433288914], [243858, 20000, 0.6212119097946694, 0.74830433288914], [249187, 20000, 0.6212964179753453, 0.74830433288914], [254516, 20000, 0.6213695003364018, 0.74830433288914], [259845, 20000, 0.6214386010686092, 0.74830433288914], [265174, 20000, 0.6214975831148464, 0.74830433288914], [270503, 20000, 0.6215541668440155, 0.74830433288914], [275832, 20000, 0.6216019567926632, 0.74830433288914], [281161, 20000, 0.6216483544355926, 0.74830433288914], [286490, 20000, 0.6216872812104395, 0.74830433288914], [291819, 20000, 0.6217253548707626, 0.74830433288914], [297148, 20000, 0.6217572497661884, 0.74830433288914], [302477, 20000, 0.621788483634511, 0.74830433288914], [307806, 20000, 0.621814768217628, 0.74830433288914], [313135, 20000, 0.6218403539153486, 0.74830433288914], [318464, 20000, 0.6218621263115693, 0.74830433288914], [323793, 20000, 0.6218830363978672, 0.74830433288914], [329122, 20000, 0.6219011485869654, 0.74830433288914], [334451, 20000, 0.6219181940119747, 0.74830433288914], [339780, 20000, 0.621933315357248, 0.74830433288914], [345109, 20000, 0.6219471857876341, 0.74830433288914], [350438, 20000, 0.6219598512523388, 0.74830433288914], [355767, 20000, 0.62197114013629, 0.74830433288914], [361096, 20000, 0.6219817844034244, 0.74830433288914], [366425, 20000, 0.6219910025870931, 0.74830433288914], [371754, 20000, 0.6219999830056051, 0.74830433288914], [377083, 20000, 0.6220075653980832, 0.74830433288914], [382412, 20000, 0.6220151772316369, 0.74830433288914], [387741, 20000, 0.6220214865974172, 0.74830433288914], [393070, 20000, 0.6220279736919928, 0.74830433288914], [393570, 20500, 0.6220282228891049, 0.8588344818066057], [394070, 21000, 0.6220287825032451, 0.8753791510007066], [394570, 21500, 0.6220291194689188, 0.8830703778120531], [395070, 22000, 0.6220301828493968, 0.8902671164081518], [395570, 22500, 0.6220304140867378, 0.8950120475928801], [396070, 23000, 0.6220310042441412, 0.899513851766077], [396570, 23500, 0.6220312269597369, 0.9030254635832666], [397070, 24000, 0.6220322500242199, 0.9062754688245319], [397570, 24500, 0.6220325907137395, 0.9090782419588868], [398070, 25000, 0.6220331106333559, 0.9116296292950286], [398570, 25500, 0.6220333497941584, 0.9139622062530739], [399070, 26000, 0.622034195557915, 0.9160267387558514], [399570, 26500, 0.6220347348581441, 0.9180190622178279], [400070, 27000, 0.6220351218470991, 0.9197050464736334], [400570, 27500, 0.6220354622587873, 0.9214609036473895], [401070, 28000, 0.6220360620500359, 0.922828179060138], [401570, 28500, 0.6220368121871301, 0.9244037846319189], [402070, 29000, 0.6220370727094565, 0.9255133745511485], [402570, 29500, 0.6220375258105226, 0.9269615207472723], [403070, 30000, 0.6220378976769049, 0.92786707282615]], "sea": [[0.0137188, 0.8453773, 0.9138912], [0.0394069, 0.2560957, 0.5369214], [0.3560152, 0.4134479, 0.3841837], [0.0371473, 0.8432104, 0.9004209]], "costs": [[0.625, 0.75, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], [0.71875, 0.78125, 0.8125, 0.875, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], [0.7626953125, 0.775390625, 0.80078125, 0.8515625, 0.8828125, 0.890625, 0.90625, 0.9375, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], [0.7666206359863281, 0.7832412719726562, 0.8164825439453125, 0.8214950561523438, 0.8304901123046875, 0.848480224609375, 0.8780517578125, 0.881103515625, 0.88720703125, 0.8994140625, 0.923828125, 0.939453125, 0.94140625, 0.9453125, 0.953125, 0.96875, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], [0.7868363315865281, 0.7924226631730562, 0.8035953263461124, 0.8157118981471285, 0.818923796294257, 0.8253475925885141, 0.8381951851770282, 0.8467249991372228, 0.8496999982744455, 0.8556499965488911, 0.8675499930977821, 0.8771329522132874, 0.8792659044265747, 0.8835318088531494, 0.8920636177062988, 0.9073607921600342, 0.9084715843200684, 0.9106931686401367, 0.9151363372802734, 0.9240226745605469, 0.9382476806640625, 0.938995361328125, 0.94049072265625, 0.9434814453125, 0.949462890625, 0.96142578125, 0.96923828125, 0.9697265625, 0.970703125, 0.97265625, 0.9765625, 0.984375, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], [0.7986012302517642, 0.8003274605035285, 0.8037799210070571, 0.8106848420141142, 0.8145513645073127, 0.8166027290146254, 0.8207054580292508, 0.8289109160585016, 0.8303197166070815, 0.832514433214163, 0.8369038664283259, 0.8447985804450385, 0.8458471608900772, 0.8479443217801543, 0.8521386435603086, 0.8602612054084218, 0.8611474108168435, 0.8629198216336872, 0.8664646432673744, 0.8735542865347488, 0.8763088928220171, 0.8776177856440341, 0.8802355712880683, 0.8854711425761366, 0.8914566308006755, 0.892288261601351, 0.893951523202702, 0.897278046405404, 0.903931092810808, 0.9071409117486837, 0.9080318234973674, 0.9098136469947349, 0.9133772939894698, 0.9205045879789395, 0.9226574640051695, 0.9234399280103389, 0.9250048560206778, 0.9281347120413557, 0.9343944240827113, 0.938041003420949, 0.938582006841898, 0.9396640136837959, 0.9418280273675919, 0.9461560547351837, 0.9534011334180832, 0.9536772668361664, 0.9542295336723328, 0.9553340673446655, 0.957543134689331, 0.9619612693786621, 0.9689350128173828, 0.9691200256347656, 0.9694900512695312, 0.9702301025390625, 0.971710205078125, 0.97467041015625, 0.9805908203125, 0.9844970703125, 0.984619140625, 0.98486328125, 0.9853515625, 0.986328125, 0.98828125, 0.9921875, 1.0]]}
+const el=id=>document.getElementById(id),txt=(id,value)=>el(id).textContent=value
+const percent=v=>(v*100).toFixed(4)+'%',num=v=>v.toLocaleString('en-US')
+const X=v=>55+424*v/403070,Y=v=>217-198*v
+const ns='http://www.w3.org/2000/svg'
+function svg(kind,attrs,t){
+ const q=document.createElementNS(ns,kind)
+ for(const [name,val] of Object.entries(attrs))q.setAttribute(name,val)
+ if(t!==undefined)q.textContent=t
+ el('curve').appendChild(q)
+}
+for(const t of [0,196535,393070])svg('rect',{x:X(t),y:19,width:X(10000)-55,height:198,fill:'#d2ede1'})
+for(const z of [0,.25,.5,.75,.90,1]){
+ svg('text',{x:47,y:Y(z)+5,'text-anchor':'end',fill:'#39525b'},Math.round(z*100)+'%')
+ svg('line',{x1:55,x2:479,y1:Y(z),y2:Y(z),stroke:z===.9?'#48635f':'#d6ded9','stroke-dasharray':z===.9?'4 4':'0'})
+}
+for(const t of [0,100000,200000,300000,400000])svg('text',{x:X(t),y:241,'text-anchor':'middle',fill:'#476866'},t?t/1000+'k':'0')
+for(const [j,c] of [[2,'#bd5a1b'],[3,'#087663']]){
+ svg('polyline',{points:example.curve.map(a=>X(a[0])+','+Y(a[j])).join(' '),stroke:c,'stroke-width':3.4,fill:'none','stroke-linejoin':'round'})
+ svg('circle',{id:'pt'+j,r:6,fill:c,stroke:'white','stroke-width':1.9})
+}
+let route=2,sz=3
+function mark(id,index){
+ Array.from(el(id).children).forEach((b,i)=>b.setAttribute('aria-pressed',index===i))
+}
+for(let i=0;i<6;i++){
+ const b=document.createElement('button')
+ b.textContent=2**(i+1)
+ el('sizes').appendChild(b)
+ b.onclick=()=>{sz=i;choose();draw()}
+}
+function choose(){
+ const m=2**(sz+1)
+ el('fresh').min=m;el('fresh').max=2*m
+ el('fresh').value=m+example.costs[sz].findIndex(x=>x>=.9)
+}
+Array.from(el('route').children).forEach((b,i)=>b.onclick=()=>{route=i;draw()})
+for(const b of el('times').children)b.onclick=()=>{el('time').value=b.dataset.t;draw()}
+function draw(){
+ let i=+el('time').value
+ let a=example.curve[i]
+ mark('times',[20,76,132].indexOf(i))
+ txt('at',num(a[0]));el('time').setAttribute('aria-valuetext',num(a[0])+' ticks')
+ txt('visits',num(a[1]));txt('all',percent(a[3]));txt('daily',percent(a[2]))
+ txt('status',a[3]>=.9?'The burst schedule has passed 90%.':a[3]>a[2]+.000001?'The bursts now lead.':a[2]>a[3]+.000001?'The continuous scan leads at this moment.':'The schedules still agree.')
+ for(const j of [2,3]){el('pt'+j).setAttribute('cx',X(a[0]));el('pt'+j).setAttribute('cy',Y(a[j]))}
+ mark('route',route)
+ const [c,b,f]=example.sea[route]
+ txt('empty',percent(c));txt('filled',percent(b));txt('score',percent(f));txt('gap',((b-c)*100).toFixed(4)+' pp')
+ el('eb').style.width=100*c+'%';el('fb').style.width=100*b+'%'
+ txt('duration',route===3?'48 visits · 422,160 ticks':'16 visits · 16 ticks')
+ txt('detail',['Moving against the wave separates the two settings early.','The two directions of this wave have equal energy and look the same here.','The background accounts for most of the occupied run’s clicks.','The reader moves with the wave, visiting once every 8,795 ticks.'][route])
+ mark('sizes',sz)
+ const m=2**(sz+1),u=+el('fresh').value,k=example.costs[sz].findIndex(x=>x>=.9)+m
+ txt('n',u);txt('best',percent(example.costs[sz][u-m]))
+ el('cost').innerHTML='<i class="active"></i>'.repeat(u)+'<i></i>'.repeat(2*m-u)
+ txt('minimum',k+' fresh qubits are needed for 90%. '+(u<k?(k-u)+' more needed.':'This budget is enough.'))
+}
+el('fresh').oninput=draw;el('time').oninput=draw;choose();draw()
+</script></body></html>

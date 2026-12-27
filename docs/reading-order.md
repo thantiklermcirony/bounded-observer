@@ -1,5 +1,69 @@
 # How far can a bounded observer get?
 
+**28 December 2026 · [What can an observer still miss?](../papers/relay-2026-12-28/README.md)**
+
+Start with the [programme overview](programme-overview.md). Try [the reader](../papers/relay-2026-12-28/R308.md), then ask how [a memory can constrain motion](../papers/relay-2026-12-28/R300.md). For the derivations follow this table in order. [Assumptions](assumptions.md) · [Read the equations for R298–R308](relay252/README.md) · [Formal coverage](../proofs/relay252.md) · [Reproduction guide](../papers/relay-2026-12-28/CHECKS.md)
+
+| Study | Question and result |
+|---|---|
+| [R252](../papers/relay-2026-12-28/R252.md) | For ten settings, nine carefully chosen comparisons suffice in the worst case under this source model. Eight can leave the scale undetermined. |
+| [R253](../papers/relay-2026-12-28/R253.md) | Two dynamics can share the same resting state. In the ring family studied here, changing one site and measuring five averages separates them. |
+| [R254](../papers/relay-2026-12-28/R254.md) | Reverse a triangular route in three moving laboratories. The test constrains the shape of a propagation cone under assumptions about space and relays. |
+| [R255](../papers/relay-2026-12-28/R255.md) | Two designed charged rings differ by a factor of thirteen in their responses after allowing for the energy of the intervention. |
+| [R256](../papers/relay-2026-12-28/R256.md) | Two probes can agree on a static reading. Changing how long the detector listens can distinguish the responses. |
+| [R257](../papers/relay-2026-12-28/R257.md) | Networks with three loops can agree on a signed projector and disagree on the energy needed to add a particle. |
+| [R258](../papers/relay-2026-12-28/R258.md) | One calibrated reference level distinguishes a gapless model from two rivals that pass an earlier test. |
+| [R259](../papers/relay-2026-12-28/R259.md) | Counting arrivals, recording their order and testing their relative phases give different limits on what a detector can exclude. |
+| [R260](../papers/relay-2026-12-28/R260.md) | A load allowed as initial data may be impossible to hold with a specified support. A four-clock comparison tests the radial model. |
+| [R261](../papers/relay-2026-12-28/R261.md) | The fastest path can catch a moving receiver even while the probability of ever reaching it becomes very small. |
+| [R262](../papers/relay-2026-12-28/R262.md) | For a two-direction walk, four arrival amplitudes must obey a relation independent of the speed parameter. |
+| [R263](../papers/relay-2026-12-28/R263.md) | Two freely moving waves replace a prescribed detector trajectory. The distribution of their recorded meetings depends on relative rapidity. |
+| [R264](../papers/relay-2026-12-28/R264.md) | In a ten-qubit model the best way to deliver seven labels changes with the reliability of the individual transfers. |
+| [R265](../papers/relay-2026-12-28/R265.md) | Two paths around a small loop test whether a travelling label can remain intact when the paths interfere. |
+| [R266](../papers/relay-2026-12-28/R266.md) | Under stated calibration assumptions, comparing three carriers selects a common linear clock response in the nonconstant case. |
+| [R267](../papers/relay-2026-12-28/R267.md) | Position records can reveal a clock. Separate calibrations and pair comparisons test whether its readings agree across carriers. |
+| [R268](../papers/relay-2026-12-28/R268.md) | A single recorded bit can require increasing calibration precision. An exact phase in a position measurement explains why. |
+| [R269](../papers/relay-2026-12-28/R269.md) | For one calibrated apparatus, two ticks and eight phase settings suffice to reconstruct a joint two-qubit state. |
+| [R270](../papers/relay-2026-12-28/R270.md) | Four measured durations can rule out every ordinary norm in a specified straight-motion test, even with no source coordinates. |
+| [R271](../papers/relay-2026-12-28/R271.md) | A measurement can depend on the initial entropy of the apparatus as well as its dimension. Four pure levels cross a threshold that two cannot. |
+| [R272](../papers/relay-2026-12-28/R272.md) | With access to just one endpoint, two forward pulse scans can constrain hidden motion under a free path law. |
+| [R273](../papers/relay-2026-12-28/R273.md) | A chain can predict the ordinary echo indefinitely and still fail a different measurement at the same endpoint. |
+| [R274](../papers/relay-2026-12-28/R274.md) | In a prescribed spherical spacetime, the late spacing of optical records can retain evidence of a change in mass. |
+| [R275](../papers/relay-2026-12-28/R275.md) | Two repeated operations agree in their initial response and diverge later. Testing other inputs gives a finite forecast with an error bound. |
+| [R276](../papers/relay-2026-12-28/R276.md) | The emission model separates errors in what leaves from errors in when it leaves. The distinction matters when comparing two descriptions. |
+| [R277](../papers/relay-2026-12-28/R277.md) | Matching a finite list of history relations can leave an error in return rates. Extra weights determine whether the rule extends. |
+| [R278](../papers/relay-2026-12-28/R278.md) | A decoder that reuses a partner faces a limit when an earlier reader can keep a Bell record. Fifteen settings attain the stated minimax test. |
+| [R279](../papers/relay-2026-12-28/R279.md) | A five-level energy store preserves the specified stationary comparisons. Two readings can test whether the same store survived. |
+| [R280](../papers/relay-2026-12-28/R280.md) | A missing outcome and a measured intermediate state can exclude a family of passive fermion models. |
+| [R281](../papers/relay-2026-12-28/R281.md) | Each preparation separately can admit a Gaussian explanation at the observed rate. Four preparations can rule out a single common device. |
+| [R282](../papers/relay-2026-12-28/R282.md) | An unread marker can change which Gaussian explanations fit all the observed outcomes at their actual rates. |
+| [R283](../papers/relay-2026-12-28/R283.md) | A finite apparatus can return to its starting marginal while retaining correlations across successive observations. |
+| [R284](../papers/relay-2026-12-28/R284.md) | The discrepancy at adjacent boundaries can be tiny. A longer record can still expose the finite source with zero false alarms. |
+| [R285](../papers/relay-2026-12-28/R285.md) | Restricting the reader changes the time cost of distinguishing a finite source. A one-unit reader faces cubic scaling in the specified test. |
+| [R286](../papers/relay-2026-12-28/R286.md) | A device can match every blank emission and still fail when a signal is returned through the same local interaction. |
+| [R287](../papers/relay-2026-12-28/R287.md) | In the stationary model a local support test can determine an entire emission law. The study also bounds errors with imperfect data. |
+| [R288](../papers/relay-2026-12-28/R288.md) | A binary calibration experiment measures how much hidden memory can interfere with distinguishing two devices. |
+| [R289](../papers/relay-2026-12-28/R289.md) | Two reversible readers can supply a parity probe for testing a shared angle. Its calibration is part of the cost. |
+| [R290](../papers/relay-2026-12-28/R290.md) | With a restricted control set, an arithmetic condition on the signal overlap decides whether finite perfect identification is possible. |
+| [R291](../papers/relay-2026-12-28/R291.md) | A usable record must reach a reader. The model counts the clock, its hidden states and the time required for delivery. |
+| [R292](../papers/relay-2026-12-28/R292.md) | When every trial must include an intervention, a signed statistic can recover what the reader would have seen without it. |
+| [R293](../papers/relay-2026-12-28/R293.md) | A reversible clock holds the source, tape, lamp and copy. The model relates hidden disagreement to the resources needed for a reversal. |
+| [R294](../papers/relay-2026-12-28/R294.md) | A four-position clock obeys an intermediate-time probability bound under the stated coupling and energy restrictions. |
+| [R295](../papers/relay-2026-12-28/R295.md) | Four delays and one detector impose a minimum spectral width when the return probabilities vanish. |
+| [R296](../papers/relay-2026-12-28/R296.md) | Ordered reversible waits can fix a shared time scale. A finite clock changes which delays can be represented exactly. |
+| [R297](../papers/relay-2026-12-28/R297.md) | One emission and two smaller emissions need not count the same states. Interactions can disguise the discrepancy. |
+| [R298](../papers/relay-2026-12-28/R298.md) | Without remixing between readings, coherent evolution can force a return when enough short observations match a product law. |
+| [R299](../papers/relay-2026-12-28/R299.md) | A four-state apparatus can dephase four qubits while retaining much less information than a readable four-bit transcript. |
+| [R300](../papers/relay-2026-12-28/R300.md) | In the specified router, the best response to an unpredictable question imposes an algebraic constraint on the possible velocities. |
+| [R301](../papers/relay-2026-12-28/R301.md) | Several emission limits can hold separately and still be incompatible in a single finite body. |
+| [R302](../papers/relay-2026-12-28/R302.md) | Two devices can agree on first-flash times for 141 ticks. Controlled launches can distinguish the same pair much sooner. |
+| [R303](../papers/relay-2026-12-28/R303.md) | A finite reader receives a stream from a known source. At 768 packets all 70 starting labels become distinguishable within the reported error. |
+| [R304](../papers/relay-2026-12-28/R304.md) | When one lossless reversal is allowed, 16 packet slots suffice for the stated handoff protocol and 15 fail. |
+| [R305](../papers/relay-2026-12-28/R305.md) | Naming a starting state and preserving its most fragile correlation are different tests. An independent private timing choice improves the second guarantee. |
+| [R306](../papers/relay-2026-12-28/R306.md) | With one of fourteen sites out of reach, changing phases alone can affect the best guarantee of the charged clock experiment. |
+| [R307](../papers/relay-2026-12-28/R307.md) | Seven of eleven qubits can suffice where six fail. In a second model the packet occupation itself limits Bell recovery. |
+| [R308](../papers/relay-2026-12-28/R308.md) | In a tuned finite ring, three bursts of visits recover a Bell partner with 92.79% probability by the deadline. Checking every tick reaches 62.20%. |
+
 **27 December 2026 · [Detectors, records and hidden motion](../papers/relay-2026-12-27/README.md)**
 
 Start with [the two receivers](../papers/relay-2026-12-27/R250.md) or [the rings](../papers/relay-2026-12-27/R251.md). For the derivation, follow the order below. The [assumptions](assumptions.md), [formal coverage](../proofs/relay237.md) and [reproduction guide](../papers/relay-2026-12-27/CHECKS.md) separate the analytical and computational claims.

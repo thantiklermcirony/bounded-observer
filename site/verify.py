@@ -101,6 +101,21 @@ def validate():
         assert scripts and all(tag in mirror for tag in scripts),lab
         assert f'../../records.html#R{number}' in mirror and f'relay-2026-12-27/Inside-R{number}/index.html' in mirror,lab
     assert (detectors/'Inside-R245/Detector.pdf').read_bytes()==(R/'site/records/Inside-R245/Detector.pdf').read_bytes()
+    readers=R/'papers/relay-2026-12-28'
+    for doc in ('README.md','CHECKS.md'):
+        assert (readers/doc).is_file(),doc
+    added.append((readers.parent,readers.parent/'Bounded-Observer-R252-R308.zip.sha256'))
+    for number in range(252,309):
+        run(f'papers/relay-2026-12-28/Inside-R{number}/verify.py','--portable')
+        added.append((readers,readers/f'Bounded-Observer-R{number}.zip.sha256'))
+        assert (readers/f'R{number}.md').is_file() and (readers/f'R{number}-checks.txt').is_file(), number
+        lab=Path(f'Inside-R{number}/index.html')
+        original=(readers/lab).read_text(encoding='utf8')
+        mirror=(R/'site/records'/lab).read_text(encoding='utf8')
+        # Preserve embedded simulation tables as well as executable JavaScript.
+        scripts=re.findall(r'<script\b[^>]*>.*?</script>',original,re.S | re.I)
+        assert scripts and all(tag in mirror for tag in scripts),lab
+        assert f'../../records.html#R{number}' in mirror and f'relay-2026-12-28/Inside-R{number}/index.html' in mirror,lab
     run('apps/ida-lab/Invitation/verify.py','--portable')
     added.append((ida,ida/'IDA-Choice.zip.sha256'))
     for name in ('Pairings','Asking','Wear','Pause','Frozen','Silence'):

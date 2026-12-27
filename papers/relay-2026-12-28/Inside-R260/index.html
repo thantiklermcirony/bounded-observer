@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What can four clocks tell us? · R260</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ee;color:#102e36;font:16px/1.54 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1080px;margin:auto;padding:30px clamp(12px,3.6vw,46px)}header{padding:6px 0 24px}
+.kick,.eyebrow{font-size:12px;font-weight:750;letter-spacing:.12em;text-transform:uppercase;color:#446a67}h1,h2,h3{margin:.32em 0 .4em;font-weight:500;line-height:1.08;letter-spacing:-.025em;text-wrap:balance;font-family:Georgia,serif}h1{font-size:clamp(40px,6.8vw,72px)}h2{font-size:clamp(28px,4vw,40px)}h3{font:700 18px/1.35 system-ui}p{max-width:78ch;margin:8px 0 16px}
+.lead{font-size:clamp(16px,2.1vw,20px);line-height:1.45;max-width:72ch}nav,.chips,.legend{display:flex;flex-wrap:wrap;align-items:center;gap:9px 12px}nav{gap:7px 22px;font-size:15px}a{color:#05685b;text-underline-offset:3px}
+section{background:#fffefa;padding:clamp(15px,3vw,30px);border:1px solid #d5ded9;border-radius:17px;margin-bottom:20px}label{display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap;font-weight:650}
+output{color:#016653;font-weight:700}input{width:100%;height:22px;margin:9px 0 14px;accent-color:#00725d;cursor:pointer}
+button{border-radius:22px;padding:7px 14px;border:1px solid #bbcbc4;color:#16423f;background:#f1f6f3;font:600 14px/1.5 system-ui;cursor:pointer}button:hover{background:#d9ece5}button:focus-visible,input:focus-visible{outline:3px solid #a45b1a;outline-offset:2px}.chips{margin:0 0 18px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(15px,3vw,30px);margin:16px 0;align-items:center}
+.dark{padding:20px 23px;border-radius:12px;background:#12373d;color:white}
+.dark small,.dark .eyebrow{color:#bedad3}.big{display:block;font:normal clamp(44px,6vw,70px)/1.1 Georgia;color:#bef4d7;margin:4px 0 10px}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.metrics>div,.read{background:#eff3ed;border-radius:10px;padding:10px 14px;min-width:0}
+.metrics b,.read b{display:block;font-size:14px}.metrics output,.read output{font-size:clamp(21px,3vw,29px)}
+figcaption,small,footer,.legend,.hint{font-size:14px;color:#425f60}.legend{font-weight:650}.legend span:before{content:"";display:inline-block;width:10px;height:10px;background:currentColor;border-radius:3px;margin-right:6px}
+.green{color:#006957}.gold{color:#ac500f}.slate{color:#56529b}figure{margin:0}svg{display:block;width:100%;height:auto}figcaption{margin:6px 0 12px}
+
+main{max-width:1040px}.dark{padding:20px}.dark p{margin-bottom:2px;font-size:15px;color:#e6f0ea}.big{font-size:clamp(34px,5.7vw,56px)}
+.metrics output{font-size:clamp(18px,2.45vw,25px)}output{white-space:nowrap}.grid{align-items:stretch}
+.chips button[aria-pressed=true]{background:#006957;color:white;border-color:#006957}
+#route{border-radius:14px;background:#eef3ee;margin-top:6px}
+#mark{font-weight:700}.meter{display:flex;overflow:hidden;border-radius:8px;background:#ddd;height:18px;margin-top:6px}.meter span{display:block}
+.smallnum{font-size:14px}.text{align-self:center}.status{padding:12px 15px;background:#f4f1e9;border-left:4px solid #996124;margin:12px 0}
+.status[data-match="yes"]{background:#e2f1e9;border-color:#006957}
+.status output{display:block;color:inherit;white-space:normal}
+footer{margin:24px 0}.math{font-family:Georgia,serif;font-size:20px}
+@media(max-width:740px){.grid{grid-template-columns:minmax(0,1fr)}.metrics{grid-template-columns:minmax(0,1fr);gap:6px}.metrics>div{display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;align-items:center}.dark{padding:17px}h1{font-size:clamp(35px,8.5vw,49px)}}
+
+.dark .big{font-size:clamp(32px,5.1vw,49px);margin-bottom:12px}.dark p{margin-top:8px}.dark strong{color:#bef4d7}
+.rail{font-size:13px;line-height:1.5;display:grid;grid-template-columns:repeat(4,1fr);position:relative;padding-top:8px;text-align:center;color:#476968}
+.rail>div{position:relative}.rail b{display:block;font-size:18px;color:#153e45}
+.rail>div:before{content:"";display:block;background:#0a7565;width:14px;height:14px;border-radius:50%;margin:2px auto 9px}
+.rail:before{content:"";position:absolute;top:16px;left:12.5%;right:12.5%;border-top:2px solid #95c9bb}
+.tag{font-size:13px;margin:12px 0;background:#eaf2ed;padding:10px;border-radius:6px}.tag span{display:block;font-size:15px;font-weight:650}
+#mask{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin:15px 0}
+#mask span{background:#437174;text-align:center;color:#dcf5ee;font-size:14px;border-radius:4px;padding:3px 0}
+#mask span.fixed{background:#f5cb87;color:#203d42;font-weight:bold}
+.metrics output{display:block}#words{font-size:clamp(28px,4vw,42px);overflow-wrap:anywhere;white-space:normal}
+@media(max-width:420px){.rail{font-size:12px}.rail b{font-size:16px}#delays{font-size:13px}.dark .big{font-size:30px}.dark p{font-size:14px}}
+</style></head><body><main>
+<header><div class="kick">Bounded Observer &nbsp; / &nbsp; R260 &nbsp; / &nbsp; Gravity</div>
+<h1>What can four clocks tell us?</h1>
+<p class="lead">Send a pulse to a neighbour and time its return. With clock rates and sphere sizes, four observers can sometimes prove that a purely radial support cannot explain their readings.</p>
+<nav><a href="#clocks">Try the clock test</a><a href="#dust">Explore the hidden cells</a><a href="README.md">Research guide</a><a href="Checks.md">Reproduce</a></nav></header>
+<section id="clocks"><div class="eyebrow">01 &nbsp; / &nbsp; Static geometry</div><h2>Can the model survive the errors?</h2>
+<p>Choose a simulated spacetime. Raise the reading errors until the evidence for sideways pressure disappears.</p>
+<div class="chips"><button id="RN">Charged hole</button><button id="Shell">Supported shell</button><button id="Vacuum">Vacuum</button></div>
+<div class="grid"><div>
+<div class="rail" aria-label="Four stations with radii and normalized clock rates"></div>
+<div class="tag">Travel time between neighbours, in outer clock units<span id="delays"></span></div>
+<label for="log">Log radius and rate error <output id="eps"></output></label><input id="log" type="range" min="0" max="50" value="1" step="1">
+<label for="time">Delay error <output id="eta"></output></label><input id="time" type="range" min="0" max="100" value="1" step="1">
+</div><div class="dark" aria-live="polite">
+<div class="eyebrow">Lower bound after errors</div><output class="big" id="bound"></output>
+<strong id="verdict"></strong><p id="why"></p>
+<p>Only the sign matters for this decision. A value of zero or less leaves the question open.</p>
+</div></div>
+<div class="metrics"><div><b>Without errors</b><output id="nominal"></output></div><div><b>After errors</b><output id="safe"></output></div><div><b>Simulated stress integral</b><output id="actual"></output></div></div>
+<p class="hint">All three values use inverse outer clock time. The last comes from the source model and stays hidden from the decision rule. The station diagram lists radius over clock rate. Spacing is schematic.</p>
+<nav><a href="Echo.md">Four-station proof</a><a href="Support.md">Support theorem</a><a href="echo.txt">Simulation log</a></nav>
+</section>
+<section id="dust"><div class="eyebrow">02 &nbsp; / &nbsp; Free collapse</div>
+<h2>One exterior, many interiors</h2>
+<p>Now let a long layer of dust start falling from rest. Each cell can take either of two density profiles. Fix the last cell so every exterior observer sees the same outer layer at a given size.</p>
+<div class="grid"><div>
+<label for="cells">Cells <output id="n"></output></label>
+<input id="cells" type="range" min="8" max="64" value="12" step="1">
+<div id="mask" aria-hidden="true"></div>
+<div class="chips"><button id="toggle">Flip first cell</button><button id="reset">Reset</button></div>
+<div class="tag">First cell at one quarter of its length<span id="first"></span></div>
+<p class="hint">Each teal cell carries a free sign. Gold marks the identical last cell. Each cell has initial proper length 8. The exterior mass stays at 5.5.</p>
+</div>
+<div class="dark" aria-live="polite"><div class="eyebrow">Possible interior profiles</div><output class="big" id="words"></output>
+<p>Even a light signal has time to cover less than <strong id="reach"></strong> of the last cell’s 8 length units before the surface crosses the horizon.</p>
+<p>Inside, the difference between signs becomes harder to read as the number of cells grows.</p>
+</div></div>
+<div class="metrics"><div><b>Quarter-cell radius gap</b><output id="gap"></output></div><div><b>Time to crossing</b><output id="tau"></output></div><div><b>Initial layer length</b><output id="len"></output></div></div>
+<p class="hint">These are distinct ideal classical solutions of the spherical dust equations. Physical preparation, joint access to the readings and independent quantum records remain open.</p>
+<nav><a href="Hidden.md">Collapse argument</a><a href="Packets.md">Batch calculation</a><a href="Binding.md">Quantum costs</a></nav></section>
+<footer>Daniel John Murray · Research in progress · R260 · Assumes Einstein gravity. Both experiments use generated readings. <a href="Record.lean">Selected Lean proofs</a></footer></main>
+<script>
+const e=id=>document.getElementById(id), show=(id,x)=>e(id).textContent=x;
+const data={"Vacuum": [[0.5620981203732974, 0.473883749177327, 0.5133357528304904], [0.13976194237515863, 0.26236426446749106, 0.4054651081081644, 0.5877866649021191], [-0.6129758555223558, -0.327703426288549, -0.14384103622589026, 0.0], 0.0], "Shell": [[0.5862779095274432, 0.5203891938457428, 0.5719220898333502], [0.13976194237515863, 0.26236426446749106, 0.4054651081081644, 0.5877866649021191], [-0.6550933549535676, -0.36982092571976066, -0.16868352532680234, 0.0], 0.0], "RN": [[2.1642789753125466, 1.1355487026068063, 0.8844476704406539], [0.13976194237515863, 0.26236426446749106, 0.4054651081081644, 0.5877866649021191], [-1.225951711044712, -0.655406852577098, -0.2876820724517808, 0.0], 0.25127351183628094]}
+let mode='RN',sign=1
+function echo(){
+  for(const m in data)e(m).setAttribute('aria-pressed',String(m===mode))
+  const [d,a,x,stress]=data[mode],u=a.map((v,i)=>v+x[i])
+  const eps=e('log').value/1000,eta=e('time').value/1000;
+  show('eps',eps.toFixed(3));show('eta',eta.toFixed(3));
+  function lower(h,t){
+    const l=u[1]-u[0]+4*h, r=u[3]-u[2]-4*h;
+    return Math.min(r/(d[2]+t),r/(d[2]-t))-Math.max(l/(d[0]+t),l/(d[0]-t))+Math.max(0,Math.abs(a[2]-a[1])-2*h)**2/(d[1]+t)
+  }
+  document.querySelector('.rail').innerHTML=a.map((v,i)=>'<div><b>'+Math.exp(v).toFixed(2)+'</b>'+Math.exp(x[i]).toFixed(4)+'</div>').join('')
+  show('delays',d.map(v=>v.toFixed(5)).join('  /  '))
+  const b=lower(eps,eta)
+  show('bound',b.toFixed(6));show('safe',b.toFixed(6));show('nominal',lower(0,0).toFixed(6));show('actual',stress.toFixed(6))
+  show('verdict',b>0?'Positive sideways pressure required':'Inconclusive')
+  show('why',b>0?'Every reading within these error limits rules out a purely radial support in this static spherical model.':'These limits allow a lower bound of zero or less. They cannot certify positive sideways pressure.')
+}
+for(const m in data)e(m).onclick=()=>{mode=m;echo()}
+for(const id of ['time','log'])e(id).oninput=echo
+function dust(){
+  const n=+e('cells').value;let lo=0,hi=1/60
+  for(let j=0;j<70;j++){const a=(lo+hi)/2;if(a*(1-a*a)*8*n<1)lo=a;else hi=a}
+  const a=(lo+hi)/2,gap=2*a/Math.PI,tau=11/(1-a*a)*(Math.asin(a)/Math.sqrt(1-a*a)+a)
+  show('n',n);show('words',(2n**BigInt(n-1)).toString());show('gap',gap.toFixed(8));show('tau',tau.toFixed(7));show('len',8*n)
+  show('reach',(Math.ceil(10000*1.003*tau)/10000).toFixed(4))
+  show('first',(10/(1-a*a)+2*a+sign*gap/2).toFixed(8))
+  e('mask').innerHTML=Array.from({length:n},(_,i)=>i===n-1?'<span class="fixed">+</span>':'<span>'+((i===0?sign:i%3-0.5)>0?'+':'−')+'</span>').join('')
+}
+e('toggle').onclick=()=>{sign=-sign;dust()};e('reset').onclick=()=>{sign=1;e('cells').value=12;dust()}
+e('cells').oninput=dust;echo();dust()
+</script></body></html>

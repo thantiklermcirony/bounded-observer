@@ -1,0 +1,101 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What the observer keeps · R285</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ee;color:#102e36;font:16px/1.54 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1080px;margin:auto;padding:30px clamp(12px,3.6vw,46px)}header{padding:6px 0 24px}
+.kick,.eyebrow{font-size:12px;font-weight:750;letter-spacing:.12em;text-transform:uppercase;color:#446a67}h1,h2,h3{margin:.32em 0 .4em;font-weight:500;line-height:1.08;letter-spacing:-.025em;text-wrap:balance;font-family:Georgia,serif}h1{font-size:clamp(40px,6.8vw,72px)}h2{font-size:clamp(28px,4vw,40px)}h3{font:700 18px/1.35 system-ui}p{max-width:78ch;margin:8px 0 16px}
+.lead{font-size:clamp(16px,2.1vw,20px);line-height:1.45;max-width:72ch}nav,.chips,.legend{display:flex;flex-wrap:wrap;align-items:center;gap:9px 12px}nav{gap:7px 22px;font-size:15px}a{color:#05685b;text-underline-offset:3px}
+section{background:#fffefa;padding:clamp(15px,3vw,30px);border:1px solid #d5ded9;border-radius:17px;margin-bottom:20px}label{display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap;font-weight:650}
+output{color:#016653;font-weight:700}input{width:100%;height:22px;margin:9px 0 14px;accent-color:#00725d;cursor:pointer}
+button{border-radius:22px;padding:7px 14px;border:1px solid #bbcbc4;color:#16423f;background:#f1f6f3;font:600 14px/1.5 system-ui;cursor:pointer}button:hover{background:#d9ece5}button:focus-visible,input:focus-visible{outline:3px solid #a45b1a;outline-offset:2px}.chips{margin:0 0 18px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(15px,3vw,30px);margin:16px 0;align-items:center}
+.dark{padding:20px 23px;border-radius:12px;background:#12373d;color:white}
+.dark small,.dark .eyebrow{color:#bedad3}.big{display:block;font:normal clamp(44px,6vw,70px)/1.1 Georgia;color:#bef4d7;margin:4px 0 10px}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.metrics>div,.read{background:#eff3ed;border-radius:10px;padding:10px 14px;min-width:0}
+.metrics b,.read b{display:block;font-size:14px}.metrics output,.read output{font-size:clamp(21px,3vw,29px)}
+figcaption,small,footer,.legend,.hint{font-size:14px;color:#425f60}.legend{font-weight:650}.legend span:before{content:"";display:inline-block;width:10px;height:10px;background:currentColor;border-radius:3px;margin-right:6px}
+.green{color:#006957}.gold{color:#ac500f}.slate{color:#56529b}figure{margin:0}svg{display:block;width:100%;height:auto}figcaption{margin:6px 0 12px}
+
+body{background:#eff1ea}header{padding-bottom:22px}h1{max-width:23ch}
+.grid{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:start}.legend{gap:7px 19px}.legend span{display:flex;align-items:center;gap:5px}.dark .legend{margin:12px 0}
+.dark p{color:#dcebe5}.dark .big{font-size:clamp(40px,5vw,56px);margin:2px 0}.dark small{display:block;margin:0 0 13px}.dark .yellow{color:#fcd093}
+svg text{font:14px system-ui;fill:#395254}.rule{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0 14px}.rule b{font:normal 31px Georgia;color:#005b4c}
+.score{padding:14px 20px;margin-top:16px;border-left:4px solid #c47434;background:#faf1e5;border-radius:0 9px 9px 0}
+select{font:inherit;color:#065044;border:1px solid #b2c9c0;border-radius:6px;padding:4px 11px;background:#f7faf5}.chips{gap:6px}.chips button{font-size:14px;padding:6px 10px}.tab{letter-spacing:.1em;font-size:12px;text-transform:uppercase;color:#56716b;font-weight:750}.metrics output{display:block;font-size:26px}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.dark{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.dark .big{font-size:37px}.dark small{margin-bottom:0}h1{font-size:45px}}
+@media(max-width:540px){main{padding:17px 9px}.metrics{grid-template-columns:1fr;gap:5px}.metrics>div{display:flex;justify-content:space-between;gap:6px;align-items:center;flex-wrap:wrap}.metrics output{font-size:23px}.dark{padding:13px}.dark .big{font-size:clamp(22px,7vw,30px)}svg text{font-size:17px}h1{font-size:39px}.legend{font-size:13px;gap:4px 9px}.score{padding:13px}.rule{gap:7px}}
+.dark .big{font-size:clamp(26px,4.2vw,48px)}.dark small{margin-bottom:10px}svg .target{stroke:#48675f;stroke-dasharray:5 5}.score b{display:block;margin-bottom:5px}.scale{height:12px;background:#d6e0db;border-radius:9px;overflow:hidden;margin:9px 0 13px}.scale i{display:block;background:#00715d;height:100%}.scale i.warn{background:#ac500f}.metrics b{font-size:14px}.legend{justify-content:space-between}.tab{margin-bottom:5px}label strong{color:#995020}
+@media(max-width:440px){.dark .big{font-size:clamp(21px,6.6vw,27px)}}@media(max-width:345px){h1{font-size:35px}.dark{gap:7px}}
+.compare{padding:17px 0}.bar{border-radius:4px 9px 9px 4px;height:17px;background:#007264;transition:width .2s ease}.track{background:#e5ede7;border-radius:5px;margin:6px 0 14px}.labelrow{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.labelrow output{font-size:21px}#bar1{background:#ac5417}.dark strong{color:#fff}.dark{display:block}.dark .big{line-height:1.05;margin-bottom:5px}.dark .pad{margin-top:16px}.flex{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.dark p{font-size:15px;margin:7px 0}.dark .tab{color:#cfeadf}.chip{font-weight:600;color:#597270}.dark .hint{color:#cfeadf}input{box-sizing:border-box}.price{font-size:32px;font-family:Georgia;display:block}.price output{font-weight:400}.read p{margin:4px 0}.metrics b{font-weight:650}.grid{margin-top:15px}.labelrow span{font-weight:600;font-size:14px}svg text{font-size:14px}.axis{font-size:12px;fill:#506b64}h1{max-width:24ch}
+@media(max-width:540px){.dark .big{font-size:35px}.labelrow span{font-size:13px}svg text,.axis{font-size:17px}.price{font-size:26px}}
+</style></head><body><main>
+<header>
+<div class="kick">The Bounded Observer &nbsp; / &nbsp; R285 &nbsp; / &nbsp; Quantum records</div>
+<h1>What must the observer keep?</h1>
+<p class="lead">Two devices release pairs of particles. One shares a phase across the entire run. The other has a limited charge store. Give the reader a limited store too. How long before it can tell them apart?</p>
+<nav><a href="Reader.md">Detection law</a><a href="Construction.md">Build the reader</a><a href="Projector.md">Full measurement</a><a href="Checks.md">Checks</a></nav>
+</header>
+<section>
+<div class="tab">01 &nbsp; / &nbsp; No false alarms</div>
+<h2>Keep the detection guarantee</h2>
+<p>Reject the finite source at least 95% of the time. Never reject the ideal. Width counts the difference between the highest and lowest charges the device can carry across a turn. One pair is one unit.</p>
+<div class="grid">
+<div><label for="d">Source charge width <output id="at"></output></label>
+<input id="d" type="range" min="1" max="12" value="4" step="1">
+<div class="chips"><button data-case="1,0">Smallest</button><button data-case="4,5">Worked example</button><button data-case="12,11">Largest</button></div>
+<div class="dark"><div class="tab">Earliest possible decision</div><output class="big" id="all"></output><small>releases, with any allowed measurement</small>
+<p>At this deadline a reader that keeps only a central range of charge values can reach the same detection guarantee.</p></div>
+</div>
+<div><div class="tab">Reader charge width at that deadline</div>
+<div class="compare">
+<div class="labelrow"><span>Reproduce every probability</span><output id="full"></output></div>
+<div class="track"><div class="bar" id="bar0"></div></div>
+<div class="labelrow"><span>Meet the 95% target</span><output id="band"></output></div>
+<div class="track"><div class="bar" id="bar1"></div></div>
+<small>The smaller width is the minimum for the centered design. Other designs might use even less.</small>
+</div><div class="read"><b>Start with a narrower reader</b>
+<p id="later"></p></div></div>
+</div>
+<div class="score"><b>What if it can hold just one pair?</b><span id="single"></span></div>
+</section>
+<section><div class="tab">02 &nbsp; / &nbsp; Allow a small risk</div>
+<h2>What can counting alone do?</h2>
+<p>Keep 95% detection. Now the reader carries no quantum charge between releases. It can still write down every count. A perfectly clean decision is impossible, but a tiny false-alarm allowance changes the answer.</p>
+<div class="grid"><div>
+<label for="b">False-alarm budget <output id="rate"></output></label>
+<input type="range" min="0" max="11" value="5" id="b">
+<div class="flex"><small>From 5% to one in a trillion</small></div>
+<div class="dark" style="margin-top:18px"><div class="tab">First feasible deadline</div><output class="big yellow" id="first"></output><small>releases by ordinary counting</small><p id="case"></p></div>
+</div>
+<figure><svg id="plot" role="img" aria-label="Minimum releases as the false-alarm budget falls" viewBox="0 0 410 225"></svg>
+<figcaption>Each dot is an exact threshold. Move right to demand fewer false alarms. The source width above controls both panels.</figcaption></figure></div>
+<div class="score"><b>The rule behind the counts</b>Start at zero. Add one whenever both pairs leave, subtract one when neither leaves, and stay put for one pair. If the highest and lowest totals are too far apart, the closed source could never have produced that record. Otherwise flag it with 95% probability. Always flag an off-code release.</div>
+</section>
+<footer>Local mathematical study · Common phase, exact conservation, independent devices and permanent release. Free classical control and exact settings. No laboratory data. <a href="README.md">Read the scope</a>.</footer>
+</main>
+<script>
+const example={"bands": [[0, 0, 0, 0, 0, 0, 0, 0], [1, 15, 4, 8, 28, 26, 16, 15], [2, 29, 5, 10, 56, 39, 29, 29], [3, 45, 6, 12, 88, 56, 45, 45], [4, 66, 9, 18, 130, 79, 66, 66], [5, 90, 9, 18, 178, 105, 90, 90], [6, 118, 12, 24, 234, 136, 118, 118], [7, 149, 13, 26, 296, 170, 149, 149], [8, 185, 15, 30, 368, 209, 185, 185], [9, 223, 17, 34, 444, 251, 223, 223], [10, 266, 21, 42, 530, 299, 266, 266], [11, 312, 20, 40, 622, 349, 312, 312], [12, 363, 22, 44, 724, 404, 363, 363]], "errors": [[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [13, 19, 27, 35, 43, 51, 59, 67, 75, 83, 91, 99], [26, 36, 51, 65, 80, 94, 109, 123, 138, 152, 167, 181], [42, 59, 82, 105, 128, 151, 174, 197, 220, 243, 266, 289], [63, 88, 121, 155, 188, 221, 254, 288, 321, 354, 387, 420], [88, 122, 168, 214, 260, 305, 350, 396, 441, 486, 532, 577], [118, 162, 223, 283, 343, 403, 462, 521, 581, 640, 699, 759], [151, 208, 286, 362, 438, 514, 589, 665, 740, 815, 890, 966], [189, 259, 356, 451, 545, 639, 732, 825, 918, 1011, 1104, 1197], [231, 316, 435, 550, 664, 778, 891, 1004, 1117, 1229, 1342, 1455], [277, 379, 521, 659, 795, 931, 1066, 1200, 1335, 1469, 1603, 1737], [327, 448, 615, 777, 938, 1097, 1256, 1414, 1572, 1730, 1887, 2045], [381, 522, 716, 906, 1092, 1278, 1462, 1646, 1829, 2012, 2195, 2378]], "floor": [0, 15, 29, 45, 66, 90, 118, 149, 198, 276, 371, 486, 622]}
+const el=id=>document.getElementById(id), put=(id,v)=>el(id).textContent=v
+function update(){
+ const d=+el('d').value,b=+el('b').value,[,n,h,w,p,l]=example.bands[d],f=example.errors[d]
+ put('at',d+' units');put('all',n);put('band',w);put('full',p);put('first',f[b]);el('bar1').style.width=(100*w/p)+'%'
+ put('rate',b===0?'5%':b===1?'1%':'1 in '+(10**(b+1)).toLocaleString('en-US'))
+ put('later','At width '+(2*d)+', the centered reader first reaches 95% after '+l+' releases.')
+ const t=example.floor[d]
+ put('single','The lower bounds require at least '+t+' releases. '+(d===4?'A three-level reader is proved sufficient at 608. The shortest deadline with this storage is still open.':'One pair of storage suffices given enough time. The exact deadline is open.'))
+ put('case','At source width '+d+', a 5% allowance needs '+f[0]+'. Exactly zero has no finite deadline.')
+ const x=j=>42+31*j,y=v=>180-146*v/f[11]
+ const tx=(a,b,s)=>'<text x="'+a+'" y="'+b+'" class="axis" text-anchor="middle">'+s+'</text>'
+ let s='<path d="M28 34H394 M28 107H394 M28 180H394" fill="none" stroke="#d2ded9"/>'
+ s+='<polyline stroke="#006456" stroke-width="3" fill="none" points="'+f.map((v,j)=>x(j)+','+y(v)).join(' ')+'"/>'
+ s+=f.map((v,j)=>'<circle cx="'+x(j)+'" cy="'+y(v)+'" r="4.5" fill="#006456"/>').join('')
+ s+='<circle id="pt" cx="'+x(b)+'" cy="'+y(f[b])+'" r="7.5" stroke="#fff" stroke-width="2" fill="#ad5014"/>'
+ s+=tx(x(b),y(f[b])-14,f[b])+tx(42,207,'5%')+tx(x(5),207,'1 in 10⁶')+tx(362,207,'1 in 10¹²')
+ el('plot').innerHTML=s
+}
+for(const input of document.querySelectorAll('input'))input.oninput=update
+for(const a of document.querySelectorAll('button'))a.onclick=()=>{const [d,b]=a.dataset.case.split(',');el('d').value=d;el('b').value=b;update()}
+update()
+</script></body></html>

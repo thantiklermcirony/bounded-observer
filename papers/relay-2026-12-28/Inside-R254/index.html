@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A triangle and one clock · R254</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ee;color:#102e36;font:16px/1.54 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1080px;margin:auto;padding:30px clamp(12px,3.6vw,46px)}header{padding:6px 0 24px}
+.kick,.eyebrow{font-size:12px;font-weight:750;letter-spacing:.12em;text-transform:uppercase;color:#446a67}h1,h2,h3{margin:.32em 0 .4em;font-weight:500;line-height:1.08;letter-spacing:-.025em;text-wrap:balance;font-family:Georgia,serif}h1{font-size:clamp(40px,6.8vw,72px)}h2{font-size:clamp(28px,4vw,40px)}h3{font:700 18px/1.35 system-ui}p{max-width:78ch;margin:8px 0 16px}
+.lead{font-size:clamp(16px,2.1vw,20px);line-height:1.45;max-width:72ch}nav,.chips,.legend{display:flex;flex-wrap:wrap;align-items:center;gap:9px 12px}nav{gap:7px 22px;font-size:15px}a{color:#05685b;text-underline-offset:3px}
+section{background:#fffefa;padding:clamp(15px,3vw,30px);border:1px solid #d5ded9;border-radius:17px;margin-bottom:20px}label{display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap;font-weight:650}
+output{color:#016653;font-weight:700}input{width:100%;height:22px;margin:9px 0 14px;accent-color:#00725d;cursor:pointer}
+button{border-radius:22px;padding:7px 14px;border:1px solid #bbcbc4;color:#16423f;background:#f1f6f3;font:600 14px/1.5 system-ui;cursor:pointer}button:hover{background:#d9ece5}button:focus-visible,input:focus-visible{outline:3px solid #a45b1a;outline-offset:2px}.chips{margin:0 0 18px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(15px,3vw,30px);margin:16px 0;align-items:center}
+.dark{padding:20px 23px;border-radius:12px;background:#12373d;color:white}
+.dark small,.dark .eyebrow{color:#bedad3}.big{display:block;font:normal clamp(44px,6vw,70px)/1.1 Georgia;color:#bef4d7;margin:4px 0 10px}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.metrics>div,.read{background:#eff3ed;border-radius:10px;padding:10px 14px;min-width:0}
+.metrics b,.read b{display:block;font-size:14px}.metrics output,.read output{font-size:clamp(21px,3vw,29px)}
+figcaption,small,footer,.legend,.hint{font-size:14px;color:#425f60}.legend{font-weight:650}.legend span:before{content:"";display:inline-block;width:10px;height:10px;background:currentColor;border-radius:3px;margin-right:6px}
+.green{color:#006957}.gold{color:#ac500f}.slate{color:#56529b}figure{margin:0}svg{display:block;width:100%;height:auto}figcaption{margin:6px 0 12px}
+
+main{max-width:1040px}.dark{padding:20px}.dark p{margin-bottom:2px;font-size:15px;color:#e6f0ea}.big{font-size:clamp(34px,5.7vw,56px)}
+.metrics output{font-size:clamp(18px,2.45vw,25px)}output{white-space:nowrap}.grid{align-items:stretch}
+.chips button[aria-pressed=true]{background:#006957;color:white;border-color:#006957}
+#route{border-radius:14px;background:#eef3ee;margin-top:6px}
+#mark{font-weight:700}.meter{display:flex;overflow:hidden;border-radius:8px;background:#ddd;height:18px;margin-top:6px}.meter span{display:block}
+.smallnum{font-size:14px}.text{align-self:center}.status{padding:12px 15px;background:#f4f1e9;border-left:4px solid #996124;margin:12px 0}
+.status[data-match="yes"]{background:#e2f1e9;border-color:#006957}
+.status output{display:block;color:inherit;white-space:normal}
+footer{margin:24px 0}.math{font-family:Georgia,serif;font-size:20px}
+@media(max-width:740px){.grid{grid-template-columns:minmax(0,1fr)}.metrics{grid-template-columns:minmax(0,1fr);gap:6px}.metrics>div{display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;align-items:center}.dark{padding:17px}h1{font-size:clamp(35px,8.5vw,49px)}}
+
+#map{background:#eff4ef;border-radius:12px}.small{font-size:14px}.dark .big{font-size:clamp(28px,4vw,42px)}.legend{margin:7px 0}
+.number{line-height:1.15;margin-top:8px}.dark b{color:#d1f1de}.dark p{font-size:14px}.metrics output{font-size:clamp(17px,2.1vw,24px)}.chips{gap:8px}
+</style></head><body><main>
+<header><div class="kick">Bounded Observer &nbsp; / &nbsp; R254 &nbsp; · &nbsp; Signal geometry</div>
+<h1>A triangle and one clock</h1>
+<p class="lead">Send two signals round the same triangle in opposite directions. They leave together. Which comes home first? A whole family of shapes can hide in a tie until you move.</p>
+<nav><a href="#race">Race the signals</a><a href="#mix">Swap carriers</a><a href="#survey">Check a ruler</a><a href="Triangle.md">Read the theorem</a></nav></header>
+<section id="race"><div class="eyebrow">01 &nbsp; / &nbsp; One departure &nbsp; · &nbsp; Two returns</div>
+<h2>Change the direction of motion</h2>
+<div class="grid"><div>
+<div class="chips"><button id="round">Round cone</button><button id="rival">Hidden rival</button></div>
+<div class="chips"><button id="rest">Rest</button><button id="first">Move along X</button><button id="second">Move along Y</button></div>
+<label for="speed">Motion fraction <output id="beta"></output></label>
+<input id="speed" type="range" min="1" max="10" value="10">
+<div class="dark" aria-live="polite"><div class="eyebrow">Forward minus reverse</div><div class="big" id="gap"></div><p id="winner"></p></div>
+</div>
+<figure><svg id="map" viewBox="0 0 380 274" role="img" aria-label="Comoving triangle in the Y and Z plane. The solid green route goes from the clock to the right, then up and back. The dashed route goes the other way.">
+<defs><marker id="g" orient="auto" markerWidth="5" markerHeight="5" refX="4" refY="2.5"><path d="M0 0L5 2.5L0 5Z" fill="#006957"/></marker><marker id="o" orient="auto" markerWidth="5" markerHeight="5" refX="4" refY="2.5"><path d="M0 0L5 2.5L0 5Z" fill="#ab4e14"/></marker></defs>
+<g fill="none" stroke-width="3">
+<path d="M72 215 H290 M308 202 V56 M292 47 L67 199" stroke="#006957" marker-end="url(#g)"/>
+<path d="M51 194 L288 32 M322 56 V208 M294 230 H70" stroke="#ab4e14" stroke-dasharray="8 4" marker-end="url(#o)"/>
+</g>
+<g font-size="15" text-anchor="middle" fill="#153b40">
+<circle cx="50" cy="220" r="15" fill="#14383e"/><circle cx="315" cy="220" r="10"/><circle cx="315" cy="36" r="10"/>
+<path d="M50 210V220L57 224" fill="none" stroke="white" stroke-width="2"/>
+<text x="52" y="254">Clock</text><text x="315" y="251">Relay 1</text><text x="313" y="19">Relay 2</text>
+<text x="183" y="199">Y</text><text x="341" y="138">Z</text><text x="101" y="59" id="motion"></text></g></svg>
+<div class="legend"><span class="green">Forward</span><span class="gold">Reverse</span></div>
+<figcaption>The triangle rides with the laboratory. This drawing shows the routing. Its lengths do not set the travel times.</figcaption></figure>
+</div><div class="metrics"><div><b>Forward time</b><output id="forward"></output></div><div><b>Reverse time</b><output id="reverse"></output></div><div><b>Receding echo ratio</b><output id="echo"></output></div></div>
+<p id="explain"></p><p class="hint">Times use the reference coordinate unit. A comoving clock with any constant positive rate preserves the order of the returns. The rival has squared travel norm X² + √(Y⁴ + Z⁴). The triangle has edges Y, Z and −Y−Z.</p>
+</section>
+<section id="mix"><div class="eyebrow">02 &nbsp; / &nbsp; Two carriers</div><h2>Swap the outward and return signals</h2>
+<div class="grid"><div class="text"><p>Suppose each carrier passes every triangle test separately. In this second example B takes twice as long as A along Z. Send A out and B back, then reverse the assignment.</p>
+<label for="drift">Motion along Z <output id="b2"></output></label><input type="range" min="0" max="40" id="drift" value="10">
+</div><div class="dark"><div class="eyebrow">Difference ÷ A round trip</div><div id="swap" class="big"></div><p id="swapwhy"></p></div></div>
+<p class="hint">The clock must be able to select the carrier on each leg. Equal turnaround delays are assumed. <a href="Shared.md">See the condition for a shared cone</a> and <a href="Rails.md">the reversible laboratories</a>.</p></section>
+<section id="survey"><div class="eyebrow">03 &nbsp; / &nbsp; Test a proposed quadratic ruler</div>
+<h2>What could the survey miss?</h2>
+<p>Imagine the measured travel time agrees with the candidate within 0.0001 on every sampled direction. How large could the discrepancy be between samples? The bound uses convexity and permits corners.</p>
+<label for="grid">Divisions per side of a cube <output id="k"></output></label><input type="range" min="4" max="64" step="2" value="24" id="grid">
+<div class="metrics"><div><b>Directed paths</b><output id="paths"></output></div><div><b>Time at least</b><output id="lower"></output></div><div><b>Time at most</b><output id="upper"></output></div></div>
+<p class="hint">Times are in units of the candidate time, rounded outwards. Each path uses a direct signal and a return along coordinate axes. Three extra axis echoes set the convention. <a href="Cover.md">Survey design and proof</a>.</p></section>
+<footer>Daniel John Murray · 27 December 2026 · Illustrative calculations only. The exact theorem assumes an affine translation space, a convex propagation cone and reversal on every triangle in the tested laboratories.<nav><a href="README.md">Guide</a><a href="Pair.md">Proof of continuous boosts</a><a href="Checks.md">Reproduce</a></nav></footer></main>
+<script>
+const el=id=>document.getElementById(id), show=(id,v)=>el(id).textContent=v
+let family='rival',axis='second'
+function draw(){
+ const b=axis==='rest'?0:+el('speed').value/100
+ const v=[axis==='first'?b:0,axis==='second'?b:0,0]
+ function norm([x,y,z]){return family==='round'?Math.hypot(x,y,z):Math.sqrt(x*x+Math.hypot(y*y,z*z))}
+ function time(r){let t=norm(r);for(let j=0;j<38;j++)t=norm(r.map((x,i)=>x+t*v[i]));return t}
+ const legs=[[0,1,0],[0,0,1],[0,-1,-1]]
+ const f=legs.reduce((a,x)=>a+time(x),0),r=legs.reduce((a,x)=>a+time(x.map(z=>-z)),0)
+ const d=f-r, tie=Math.abs(d)<1e-11
+ show('forward',f.toFixed(7));show('reverse',r.toFixed(7))
+ show('gap',tie?'0.0000000':d.toFixed(7))
+ show('beta',b.toFixed(2));show('echo',((1+b)/(1-b)).toFixed(6))
+ el('speed').disabled=axis==='rest'
+ show('winner',tie?'The signals tie to display precision.':(d>0?'Reverse':'Forward')+' arrives first.')
+ show('motion',axis==='rest'?'At rest':axis==='first'?'X motion':'Y motion')
+ show('explain',family==='round'?'For a quadratic square, every triangle ties in every inertial laboratory. A single tie cannot identify that shape.':axis==='second'?'The second motion exposes the difference. At one tenth of the reference speed, the gap is about 0.05858 time units.':'The rival fools every triangle here. Try moving along Y to see which signal wins.')
+ for(let id of ['round','rival','rest','first','second'])el(id).setAttribute('aria-pressed',String(id===family||id===axis))
+}
+function mix(){
+ const b=+el('drift').value/100
+ show('b2',b.toFixed(2))
+ show('swap',(300*b/(1-4*b*b)).toFixed(2)+'%')
+ show('swapwhy',b?'B on the outward leg takes longer overall.':'At rest both mixed routes take the same time.')
+}
+function survey(){
+ const k=+el('grid').value,s=Math.SQRT2/k,c=Math.sqrt(1-s*s),u=1.0001/c,a=.9999,lo=a*c-s*Math.sqrt(u*u-a*a)
+ show('k',k);show('paths',6*k*k+2)
+ show('lower',(Math.floor(lo*1e6)/1e6).toFixed(6))
+ show('upper',(Math.ceil(u*1e6)/1e6).toFixed(6))
+}
+for(const id of ['round','rival'])el(id).onclick=()=>{family=id;draw()}
+for(const id of ['rest','first','second'])el(id).onclick=()=>{axis=id;draw()}
+el('speed').oninput=draw;el('drift').oninput=mix;el('grid').oninput=survey
+draw();mix();survey()
+</script></body></html>

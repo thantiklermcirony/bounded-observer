@@ -1,0 +1,90 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two readers, one partner · R278</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ee;color:#102e36;font:16px/1.54 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1080px;margin:auto;padding:30px clamp(12px,3.6vw,46px)}header{padding:6px 0 24px}
+.kick,.eyebrow{font-size:12px;font-weight:750;letter-spacing:.12em;text-transform:uppercase;color:#446a67}h1,h2,h3{margin:.32em 0 .4em;font-weight:500;line-height:1.08;letter-spacing:-.025em;text-wrap:balance;font-family:Georgia,serif}h1{font-size:clamp(40px,6.8vw,72px)}h2{font-size:clamp(28px,4vw,40px)}h3{font:700 18px/1.35 system-ui}p{max-width:78ch;margin:8px 0 16px}
+.lead{font-size:clamp(16px,2.1vw,20px);line-height:1.45;max-width:72ch}nav,.chips,.legend{display:flex;flex-wrap:wrap;align-items:center;gap:9px 12px}nav{gap:7px 22px;font-size:15px}a{color:#05685b;text-underline-offset:3px}
+section{background:#fffefa;padding:clamp(15px,3vw,30px);border:1px solid #d5ded9;border-radius:17px;margin-bottom:20px}label{display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap;font-weight:650}
+output{color:#016653;font-weight:700}input{width:100%;height:22px;margin:9px 0 14px;accent-color:#00725d;cursor:pointer}
+button{border-radius:22px;padding:7px 14px;border:1px solid #bbcbc4;color:#16423f;background:#f1f6f3;font:600 14px/1.5 system-ui;cursor:pointer}button:hover{background:#d9ece5}button:focus-visible,input:focus-visible{outline:3px solid #a45b1a;outline-offset:2px}.chips{margin:0 0 18px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(15px,3vw,30px);margin:16px 0;align-items:center}
+.dark{padding:20px 23px;border-radius:12px;background:#12373d;color:white}
+.dark small,.dark .eyebrow{color:#bedad3}.big{display:block;font:normal clamp(44px,6vw,70px)/1.1 Georgia;color:#bef4d7;margin:4px 0 10px}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.metrics>div,.read{background:#eff3ed;border-radius:10px;padding:10px 14px;min-width:0}
+.metrics b,.read b{display:block;font-size:14px}.metrics output,.read output{font-size:clamp(21px,3vw,29px)}
+figcaption,small,footer,.legend,.hint{font-size:14px;color:#425f60}.legend{font-weight:650}.legend span:before{content:"";display:inline-block;width:10px;height:10px;background:currentColor;border-radius:3px;margin-right:6px}
+.green{color:#006957}.gold{color:#ac500f}.slate{color:#56529b}figure{margin:0}svg{display:block;width:100%;height:auto}figcaption{margin:6px 0 12px}
+
+nav{margin-top:16px}.metrics b{line-height:1.25}.metrics output{display:block;margin-top:6px}
+.big{color:#bcf6df}.grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr)}
+input{margin:18px 0 12px}.axis{font:14px system-ui;fill:#435f63}
+.panel{background:#eff3ed;border-radius:10px;padding:15px}
+.metrics .hot{background:#e2f0e9}.metrics .hot output{color:#016653}
+.o{color:#a24a1a!important}figcaption{padding-top:5px}
+.marks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.marks>div{position:relative;background:#dfe7e2;overflow:hidden;border-radius:6px;height:44px}
+.marks i{position:absolute;bottom:0;left:0;right:0;background:#95cfbd}
+.marks .cross i{background:#e9b489}
+.marks span{display:grid;text-align:center;font-size:14px;place-content:center;font-weight:700;position:relative;height:100%}
+@media(max-width:790px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.metrics{grid-template-columns:1fr}.metrics>div{display:flex;align-items:center;justify-content:space-between;gap:12px}.metrics output{margin:0}.axis{font-size:17px}.panel{padding:9px}.big{font-size:46px}.dark{padding:14px}h1{font-size:40px}}
+</style></head><body><main>
+<header><div class="kick">Bounded Observer &nbsp; / &nbsp; R278 &nbsp; / &nbsp; Quantum records</div>
+<h1>Two readers, one partner</h1>
+<p class="lead">An early reader can check a quantum pair and keep the answer. A later reader can reuse the older qubit, but cannot see which check was made. How well can one fixed decoder do?</p>
+<nav><a href="#choices">Change the initial pair</a><a href="#fifteen">The fifteen settings</a><a href="README.md">Research guide</a></nav></header>
+<section id="choices"><div class="eyebrow">01 &nbsp; / &nbsp; The best guarantee</div>
+<h2>What survives an unknown reading?</h2>
+<p>Choose the initial probability of one standard Bell outcome. The later pair must pass perfectly when the early reader does nothing. The curves give the best guarantee against the least favorable earlier choice.</p>
+<div class="grid"><div>
+<label for="first">Initial pair probability <output id="p"></output></label>
+<input id="first" aria-label="Initial standard Bell probability" type="range" min="25" max="100" step="1" value="95">
+<div class="chips"><button data-p="25">25%</button><button data-p="65">65%</button><button data-p="95">95%</button><button data-p="100">100%</button></div>
+<div class="dark"><div class="eyebrow">Any earlier Bell basis</div><output class="big" id="all" aria-live="polite"></output><small>Best guaranteed chance of a final pair. A particular device can do worse.</small></div></div>
+<figure class="panel"><div class="legend"><span class="gold">Two bases</span><span class="green">Any basis</span></div>
+<svg viewBox="0 0 470 266" role="img" aria-label="Guaranteed final probability versus initial probability from 25 to 100 percent">
+<g class="axis"><path d="M56 25H449M56 86H449M56 147H449M56 208H449" stroke="#c6d3cc" fill="none"/>
+<text x="49" y="30" text-anchor="end">70%</text><text x="49" y="91" text-anchor="end">55%</text><text x="49" y="152" text-anchor="end">40%</text><text x="49" y="213" text-anchor="end">25%</text>
+<text x="56" y="233">25%</text><text x="187" y="233" text-anchor="middle">50%</text><text x="318" y="233" text-anchor="middle">75%</text><text x="449" y="233" text-anchor="end">100%</text><text x="252" y="259" text-anchor="middle">Initial pair probability</text></g>
+<path id="plottwo" stroke="#aa511e" stroke-width="3.7" fill="none"/><path id="plotall" stroke="#04715e" stroke-width="3.7" fill="none"/>
+<path id="guide" stroke="#2e5755" stroke-dasharray="4 4"/>
+<circle id="dtwo" r="6" fill="#aa511e" stroke="white" stroke-width="2"/><circle id="dall" r="6" fill="#04715e" stroke="white" stroke-width="2"/>
+</svg><figcaption>Vertical axis gives the final guarantee. Both curves reach 25% when the initial pair is certain.</figcaption></figure></div>
+<div class="metrics"><div><b>One known basis</b><output>100%</output></div><div><b>Two specified bases</b><output class="o" id="two"></output></div><div class="hot"><b>Any Bell basis</b><output id="any"></output></div></div>
+<p>Each column allows the best preparation and decoder for that set of choices. The preparation is fixed before the earlier reading. No observer can change the stored outcome.</p>
+<nav><a href="Reader.md">Rules of the experiment</a><a href="Two.md">Two choices</a><a href="Optimum.md">Exact optimum</a></nav></section>
+<section id="fifteen"><div class="eyebrow">02 &nbsp; / &nbsp; The finite test</div><h2>Five frames, three pairings each</h2>
+<div class="grid"><div>
+<p>Use the decoder optimized for every basis. These fifteen checks reproduce its two extreme scores. Each row uses a different set of three axes. Compare the same axes, then shift the second set forward or backward.</p>
+<p>The lower score is the best guarantee over all orientations. The proof uses an exact average of the selected directions.</p>
+<label for="angle">Angle between paired axes <output id="degrees"></output></label><input type="range" id="angle" min="0" max="90" value="90">
+<div class="read"><b>Pass after one nonidentity Pauli product</b><output id="at"></output></div><small>This slider isolates a single term. Each complete reading averages identity and three such terms.</small>
+</div><figure><div id="cells" class="marks"></div><figcaption>Left column uses aligned axes. The other two use crossed axes. Cell heights and percentages show the final pair probability for each complete reading.</figcaption></figure></div>
+<nav><a href="Every.md">Why fifteen suffice</a><a href="Code.md">The whole input space</a><a href="Protocol.md">Count a trial</a><a href="Checks.md">Replay</a></nav></section>
+<footer>Daniel John Murray · 27 December 2026 UTC · Conditional quantum calculation. No measured black hole data.</footer>
+</main><script>
+const example={"rows": [[25, 62.499999999999986, 50.0, 50.0, 50.0], [26, 62.499999999999986, 50.0, 50.0, 50.0], [27, 62.499999999999986, 49.99999999999999, 49.99999999999999, 50.0], [28, 62.499999999999986, 50.0, 50.0, 50.0], [29, 62.499999999999986, 50.0, 50.0, 50.0], [30, 62.499999999999986, 50.0, 50.0, 50.0], [31, 62.499999999999986, 49.99999999999999, 49.99999999999999, 50.0], [32, 62.499999999999986, 50.0, 50.0, 50.0], [33, 62.499999999999986, 49.99999999999999, 49.99999999999999, 50.0], [34, 62.499999999999986, 49.99999999999999, 50.0, 49.99999999999999], [35, 62.499999999999986, 50.0, 50.0, 50.0], [36, 62.499999999999986, 50.0, 50.0, 50.0], [37, 62.499999999999986, 50.0, 50.0, 50.0], [38, 62.499999999999986, 49.99999999999999, 50.0, 49.99999999999999], [39, 62.499999999999986, 50.0, 50.0, 50.0], [40, 62.499999999999986, 50.0, 50.0, 50.00000000000001], [41, 62.499999999999986, 50.0, 50.0, 50.0], [42, 62.499999999999986, 50.0, 50.0, 50.0], [43, 62.499999999999986, 49.99999999999999, 49.99999999999999, 50.0], [44, 62.499999999999986, 50.0, 50.0, 50.0], [45, 62.499999999999986, 49.99999999999999, 49.99999999999999, 50.0], [46, 62.499999999999986, 49.99999999999999, 50.0, 49.99999999999999], [47, 62.499999999999986, 50.0, 50.0, 50.0], [48, 62.499999999999986, 50.0, 50.0, 50.0], [49, 62.499999999999986, 49.99999999999999, 49.99999999999999, 50.0], [50, 62.499999999999986, 50.0, 50.0, 50.0], [51, 62.499999999999986, 50.0, 50.0, 50.0], [52, 62.499999999999986, 49.99999999999999, 50.0, 49.99999999999999], [53, 62.499999999999986, 50.0, 50.0, 50.0], [54, 62.499999999999986, 49.99999999999999, 49.99999999999999, 50.0], [55, 62.499999999999986, 50.0, 50.0, 50.0], [56, 62.499999999999986, 49.99999999999999, 49.99999999999999, 50.0], [57, 62.499999999999986, 49.99999999999999, 49.99999999999999, 50.0], [58, 62.499999999999986, 49.99999999999999, 49.99999999999999, 50.0], [59, 62.499999999999986, 49.99999999999999, 49.99999999999999, 50.0], [60, 62.499999999999986, 49.99999999999999, 49.99999999999999, 50.00000000000001], [61, 62.499999999999986, 50.0, 50.0, 50.0], [62, 62.499999999999986, 49.99999999999999, 50.0, 49.99999999999999], [63, 62.49833325925267, 50.0, 50.0, 50.0], [64, 62.48499399519519, 49.99999999999999, 50.000000000000014, 49.99999999999999], [65, 62.4582869338697, 49.99999999999999, 49.99999999999999, 50.0], [66, 62.418154702594464, 49.99439277361453, 49.994392773614535, 49.99439277361453], [67, 62.36451046898628, 49.95463645942462, 49.95463645942462, 49.95463645942462], [68, 62.29723699099141, 49.875126426032054, 49.875126426032054, 49.87512642603207], [69, 62.21618531261939, 49.395792877798236, 50.81333333333332, 49.395792877798236], [70, 62.12117307087382, 48.82213368712101, 51.999999999999986, 48.82213368712101], [71, 62.011982367749674, 48.23370415209397, 53.21333333333334, 48.233704152093964], [72, 61.88835714721704, 47.630572376830216, 54.45333333333333, 47.630572376830216], [73, 61.75000000000001, 47.01280449438104, 55.72, 47.01280449438104], [74, 61.59656829757474, 46.380464753027034, 57.013333333333335, 46.380464753027034], [75, 61.427669529663675, 45.73361559760487, 58.33333333333333, 45.73361559760487], [76, 61.24285568453589, 45.072317746220094, 59.680000000000014, 45.072317746220094], [77, 61.033260525334995, 44.3966302626675, 61.05333333333335, 44.3966302626675], [78, 59.67544347193001, 43.706610624853894, 62.453333333333326, 43.706610624853894], [79, 58.29796291232243, 43.00231478949455, 63.88000000000002, 43.00231478949454], [80, 56.900927839998495, 42.28379725333258, 65.33333333333334, 42.28379725333258], [81, 55.48444444444443, 41.551111111111105, 66.81333333333335, 41.551111111111105], [82, 54.04861622101988, 40.804308110509936, 68.32000000000001, 40.804308110509936], [83, 52.5935440751514, 40.04343870424236, 69.85333333333332, 40.04343870424236], [84, 51.11932642120773, 39.26855209949275, 71.41333333333334, 39.26855209949275], [85, 49.62605927639052, 38.47969630486192, 73.0, 38.479696304861925], [86, 48.11383634995021, 37.67691817497511, 74.61333333333334, 37.6769181749751], [87, 46.582749128013745, 36.86026345289576, 76.25333333333333, 36.86026345289576], [88, 45.03288695428998, 36.02977681047832, 77.92, 36.029776810478324], [89, 43.464337106899784, 35.18550188678323, 79.61333333333334, 35.18550188678323], [90, 41.87718487156011, 34.327481324668945, 81.33333333333334, 34.327481324668945], [91, 40.271513611335564, 33.45575680566778, 83.08000000000001, 33.455756805667775], [92, 38.64740483315586, 32.57036908324459, 84.85333333333334, 32.57036908324459], [93, 37.0049382512845, 31.671358014531137, 86.65333333333334, 31.671358014531137], [94, 35.344191847910764, 30.758762590622048, 88.47999999999999, 30.758762590622045], [95, 33.665241931026216, 29.832620965513108, 90.33333333333331, 29.832620965513108], [96, 31.96816318973608, 28.89297048375693, 92.21333333333332, 28.89297048375693], [97, 30.25302874714563, 27.93984770690615, 94.12, 27.93984770690615], [98, 28.519910210953185, 26.973288438809927, 96.05333333333333, 26.973288438809927], [99, 26.768877721872553, 25.993327749825163, 98.01333333333334, 25.993327749825166], [100, 25.0, 25.0, 100.0, 25.0]]}
+const e=id=>document.getElementById(id),rows=example.rows,set=(k,t)=>e(k).textContent=t,fmt=t=>t.toFixed(3)+'%'
+const x=p=>56+393*(p-25)/75,y=p=>208-183*(p-25)/45
+for(const [i,key] of [[1,'two'],[2,'all']])e('plot'+key).setAttribute('d','M'+rows.map(r=>x(r[0])+','+y(r[i])).join('L'))
+function show(){
+ const [p,t,a,r,c]=rows[e('first').value-25]
+ set('p',p+'%');set('all',fmt(a));set('any',fmt(a));set('two',fmt(t))
+ e('guide').setAttribute('d','M'+x(p)+' 25V208')
+ for(const [k,v] of [['two',t],['all',a]]){
+  e('d'+k).setAttribute('cx',x(p));e('d'+k).setAttribute('cy',y(v))
+ }
+ let out=''
+ for(let i=0;i<15;i++){
+  const v=i%3?c:r
+  out+='<div class="'+(i%3?'cross':'same')+'"><i style="height:'+v+'%"></i><span>'+v.toFixed(1)+'%</span></div>'
+ }
+ e('cells').innerHTML=out
+ const d=Number(e('angle').value),q=Math.cos(d*Math.PI/180)**2
+ set('degrees',d+'°');set('at',fmt((4*(r*q+c*(1-q))-100)/3))
+}
+for(const b of document.querySelectorAll('button'))b.onclick=()=>{e('first').value=b.dataset.p;show()}
+e('first').oninput=show;e('angle').oninput=show;show()
+</script></body></html>

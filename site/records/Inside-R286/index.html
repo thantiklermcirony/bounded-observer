@@ -1,0 +1,158 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When a carrier comes back unchanged · R286</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ee;color:#102e36;font:16px/1.54 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1080px;margin:auto;padding:30px clamp(12px,3.6vw,46px)}header{padding:6px 0 24px}
+.kick,.eyebrow{font-size:12px;font-weight:750;letter-spacing:.12em;text-transform:uppercase;color:#446a67}h1,h2,h3{margin:.32em 0 .4em;font-weight:500;line-height:1.08;letter-spacing:-.025em;text-wrap:balance;font-family:Georgia,serif}h1{font-size:clamp(40px,6.8vw,72px)}h2{font-size:clamp(28px,4vw,40px)}h3{font:700 18px/1.35 system-ui}p{max-width:78ch;margin:8px 0 16px}
+.lead{font-size:clamp(16px,2.1vw,20px);line-height:1.45;max-width:72ch}nav,.chips,.legend{display:flex;flex-wrap:wrap;align-items:center;gap:9px 12px}nav{gap:7px 22px;font-size:15px}a{color:#05685b;text-underline-offset:3px}
+section{background:#fffefa;padding:clamp(15px,3vw,30px);border:1px solid #d5ded9;border-radius:17px;margin-bottom:20px}label{display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap;font-weight:650}
+output{color:#016653;font-weight:700}input{width:100%;height:22px;margin:9px 0 14px;accent-color:#00725d;cursor:pointer}
+button{border-radius:22px;padding:7px 14px;border:1px solid #bbcbc4;color:#16423f;background:#f1f6f3;font:600 14px/1.5 system-ui;cursor:pointer}button:hover{background:#d9ece5}button:focus-visible,input:focus-visible{outline:3px solid #a45b1a;outline-offset:2px}.chips{margin:0 0 18px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(15px,3vw,30px);margin:16px 0;align-items:center}
+.dark{padding:20px 23px;border-radius:12px;background:#12373d;color:white}
+.dark small,.dark .eyebrow{color:#bedad3}.big{display:block;font:normal clamp(44px,6vw,70px)/1.1 Georgia;color:#bef4d7;margin:4px 0 10px}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.metrics>div,.read{background:#eff3ed;border-radius:10px;padding:10px 14px;min-width:0}
+.metrics b,.read b{display:block;font-size:14px}.metrics output,.read output{font-size:clamp(21px,3vw,29px)}
+figcaption,small,footer,.legend,.hint{font-size:14px;color:#425f60}.legend{font-weight:650}.legend span:before{content:"";display:inline-block;width:10px;height:10px;background:currentColor;border-radius:3px;margin-right:6px}
+.green{color:#006957}.gold{color:#ac500f}.slate{color:#56529b}figure{margin:0}svg{display:block;width:100%;height:auto}figcaption{margin:6px 0 12px}
+
+body{background:#eff1ea}header{padding-bottom:22px}h1{max-width:23ch}
+.grid{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:start}.legend{gap:7px 19px}.legend span{display:flex;align-items:center;gap:5px}.dark .legend{margin:12px 0}
+.dark p{color:#dcebe5}.dark .big{font-size:clamp(40px,5vw,56px);margin:2px 0}.dark small{display:block;margin:0 0 13px}.dark .yellow{color:#fcd093}
+svg text{font:14px system-ui;fill:#395254}.rule{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0 14px}.rule b{font:normal 31px Georgia;color:#005b4c}
+.score{padding:14px 20px;margin-top:16px;border-left:4px solid #c47434;background:#faf1e5;border-radius:0 9px 9px 0}
+select{font:inherit;color:#065044;border:1px solid #b2c9c0;border-radius:6px;padding:4px 11px;background:#f7faf5}.chips{gap:6px}.chips button{font-size:14px;padding:6px 10px}.tab{letter-spacing:.1em;font-size:12px;text-transform:uppercase;color:#56716b;font-weight:750}.metrics output{display:block;font-size:26px}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.dark{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.dark .big{font-size:37px}.dark small{margin-bottom:0}h1{font-size:45px}}
+@media(max-width:540px){main{padding:17px 9px}.metrics{grid-template-columns:1fr;gap:5px}.metrics>div{display:flex;justify-content:space-between;gap:6px;align-items:center;flex-wrap:wrap}.metrics output{font-size:23px}.dark{padding:13px}.dark .big{font-size:clamp(22px,7vw,30px)}svg text{font-size:17px}h1{font-size:39px}.legend{font-size:13px;gap:4px 9px}.score{padding:13px}.rule{gap:7px}}
+.dark .big{font-size:clamp(26px,4.2vw,48px)}.dark small{margin-bottom:10px}svg .target{stroke:#48675f;stroke-dasharray:5 5}.score b{display:block;margin-bottom:5px}.scale{height:12px;background:#d6e0db;border-radius:9px;overflow:hidden;margin:9px 0 13px}.scale i{display:block;background:#00715d;height:100%}.scale i.warn{background:#ac500f}.metrics b{font-size:14px}.legend{justify-content:space-between}.tab{margin-bottom:5px}label strong{color:#995020}
+@media(max-width:440px){.dark .big{font-size:clamp(21px,6.6vw,27px)}}@media(max-width:345px){h1{font-size:35px}.dark{gap:7px}}
+.compare{padding:17px 0}.bar{border-radius:4px 9px 9px 4px;height:17px;background:#007264;transition:width .2s ease}.track{background:#e5ede7;border-radius:5px;margin:6px 0 14px}.labelrow{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.labelrow output{font-size:21px}#bar1{background:#ac5417}.dark strong{color:#fff}.dark{display:block}.dark .big{line-height:1.05;margin-bottom:5px}.dark .pad{margin-top:16px}.flex{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.dark p{font-size:15px;margin:7px 0}.dark .tab{color:#cfeadf}.chip{font-weight:600;color:#597270}.dark .hint{color:#cfeadf}input{box-sizing:border-box}.price{font-size:32px;font-family:Georgia;display:block}.price output{font-weight:400}.read p{margin:4px 0}.metrics b{font-weight:650}.grid{margin-top:15px}.labelrow span{font-weight:600;font-size:14px}svg text{font-size:14px}.axis{font-size:12px;fill:#506b64}h1{max-width:24ch}
+@media(max-width:540px){.dark .big{font-size:35px}.labelrow span{font-size:13px}svg text,.axis{font-size:17px}.price{font-size:26px}}
+.dark .big{font-size:clamp(33px,4.6vw,54px)}.track i{display:block;background:#c56e2b;height:12px;border-radius:8px}.track i.teal{background:#006957}.track{margin:5px 0 14px}.ghost{color:#606689}.metrics output{font-size:25px}.grid{align-items:start}.plate{border:1px solid #d4e0d9;border-radius:12px;padding:12px 14px;background:#fbfcf8}.plate svg{max-height:220px}.plate .legend{font-size:13px;margin-top:10px}.flex{justify-content:space-between}.chip{font-size:14px}.chips{margin-bottom:10px}.flex .chip{font-weight:500}.big small{color:inherit}.hint{font-size:14px}.axis{font-size:13px}.score{margin-top:10px}.percent{font-size:28px}#signal{color:#005547}h1{max-width:25ch}.metrics div{padding:14px 15px}.tiny{color:#516963;font-size:13px;line-height:1.4}.dark .big{letter-spacing:-.03em}.compact{margin-top:7px;font-size:14px}
+@media(max-width:540px){.plate{padding:6px}.axis{font-size:16px}.dark .big{font-size:38px}.metrics div{padding:10px 12px}.plate .legend{font-size:12px}.legend span:before{width:7px;height:7px}.metrics output{font-size:21px}}</style><meta name="description" content="A device can match every blank emission and still fail when a signal is returned through the same local interaction.">
+<!-- discovery:start -->
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R286/">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R286/">
+<meta property="og:title" content="When a carrier comes back unchanged · R286">
+<meta property="og:description" content="A device can match every blank emission and still fail when a signal is returned through the same local interaction.">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="When a carrier comes back unchanged · R286">
+<meta name="twitter:description" content="A device can match every blank emission and still fail when a signal is returned through the same local interaction.">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta name="twitter:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R286/",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R286/",
+ "name": "When a carrier comes back unchanged · R286",
+ "description": "A device can match every blank emission and still fail when a signal is returned through the same local interaction.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ },
+ "dateModified": "2026-12-24"
+}
+</script>
+<!-- discovery:end -->
+</head><body><div style="font:500 14px/1.5 system-ui;padding:9px 4%;background:#123f38;color:white"><a style="color:white;text-decoration:underline" href="../../records.html#R286">← R286 · All studies</a> &nbsp; / &nbsp; <a style="color:white;text-decoration:underline" href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28/Inside-R286/index.html">Source</a></div><main>
+<header>
+<div class="kick">The Bounded Observer &nbsp; / &nbsp; R286 &nbsp; / &nbsp; Quantum records</div>
+<h1>When the carrier comes back unchanged</h1>
+<p class="lead">A carrier visits two stores, one after the other. Each uses the same operation. Their charge readings can agree in every detail while the chance of a perfect return changes dramatically.</p>
+<nav><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28/Inside-R286/Return.md">Joint state</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28/Inside-R286/Trial.md">Five-level test</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28/Inside-R286/Comparison.md">Independent reader</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28/Inside-R286/Controller.md">Controller</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28/Inside-R286/Checks.md">Checks</a></nav>
+</header>
+<section><div class="tab">01 &nbsp; / &nbsp; Two stores with five levels each</div>
+<h2>Keep every charge probability fixed</h2>
+<p>Each carrier starts with two positions marked 01. It passes if it leaves as 01. Change the relative phase of the middle component, or remove the phase relations altogether. Neither choice changes the initial charge histogram.</p>
+<div class="grid"><div>
+<div class="chips"><button data-case="0,0,1">Matched</button><button data-case="0,100,1">Phases lost</button><button data-case="180,0,1">Sign flipped</button><button data-case="0,100,50">Long run</button></div>
+<label for="phase">Middle phase <output id="angle"></output></label><input type="range" id="phase" min="0" max="180" value="0" step="1">
+<label for="mix">Dephased fraction <output id="at"></output></label><input type="range" id="mix" min="0" max="100" value="100" step="1">
+<label for="n">Rounds <output id="time"></output></label><input type="range" id="n" min="1" max="50" value="1" step="1">
+<div class="dark"><div class="tab">All carriers return as 01</div><output class="big" id="all"></output><p id="explain"></p></div>
+</div>
+<div>
+<div class="plate">
+<svg viewBox="0 0 420 192" role="img" aria-label="Charge pairs run from zero and four, through two and two, to four and zero. The histogram never changes." id="bars"></svg>
+</div>
+<p class="tiny">Each label gives the charge of A and B before the first round. Together they always hold four units.</p>
+<div class="plate">
+<svg viewBox="0 0 420 204" id="graph" role="img" aria-label="Chance of seeing only blanks in rounds one through fifty"></svg>
+<div class="legend"><span class="green">Your state</span><span class="gold">Phases lost</span><span class="slate">Matched</span></div>
+</div></div></div>
+<div class="score"><b id="signal"></b><span id="emitter"></span></div></section>
+<section><div class="tab">02 &nbsp; / &nbsp; Same operation, different errors</div>
+<h2>How long could the wrong state pass?</h2>
+<p>Set the width of each store. These are first deadlines for 95% rejection by the repeated return test. The first alternative is orthogonal to the target and has the same total. The second has a different total, which could also be read directly in another experiment.</p>
+<div class="grid"><div>
+<label for="size">Store width <output id="amount"></output></label>
+<input id="size" type="range" min="0" max="12" value="3" step="1">
+<div class="read"><b>Number of levels per store</b><output id="levels"></output><p class="compact">The detector only looks at returning carriers. It never measures a store directly.</p></div></div>
+<div><div class="labelrow"><span>Correct total</span><output id="same"></output></div><div class="track"><i class="teal" id="sbar"></i></div>
+<div class="labelrow"><span>Wrong total</span><output id="wrong"></output></div><div class="track"><i style="width:100%"></i></div>
+<small id="factor"></small></div></div>
+<p class="hint">For larger stores the first deadline grows quadratically and the second cubically. At width four both deadlines have integer certificates. Other displayed thresholds use numerical matrix calculations.</p></section>
+<section><div class="tab">03 &nbsp; / &nbsp; A different experiment</div>
+<h2>Start the reader independently</h2>
+<p>Now the reader has no prior correlation with the source. Choose the rival’s charge width. The reference is a larger finite source with the same emission rule as above. The reader can perform an unrestricted joint measurement on the releases.</p>
+<label for="d">Rival width <output id="small"></output></label><input id="d" type="range" min="1" max="12" value="4" step="1">
+<div class="metrics"><div><b>Reference width</b><output id="ref"></output></div><div><b>First 95% deadline</b><output id="earliest"></output></div><div><b>Worst miss at deadline</b><output id="miss"></output></div></div>
+<p class="hint">Zero false flags on the finite reference. This test uses a different reader and preparation from the joint return experiment. <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28/Inside-R286/Comparison.md">What does the memory bound change?</a></p></section>
+<footer>R286 · Calculated probabilities, no empirical data. The five-level trial is proposed. <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28/Inside-R286/README.md">Scope and assumptions</a></footer>
+</main>
+<script>
+const example={"rows": [[0.9999999999999998, 0.9999999999999998, 0.9999999999999998], [0.43078061834694487, 0.41881449005952975, 0.33505159204762375], [0.36083433000100923, 0.33420131992950625, 0.11512333385746477], [0.3412287662055867, 0.2989761080619087, 0.04071059032821528], [0.33560078675977795, 0.28019432802196353, 0.014871304327518242], [0.3339845165930341, 0.26910116360950126, 0.005630445869776194], [0.3335203447511718, 0.2622255518412044, 0.0022146881945298963], [0.33338704059614116, 0.2578662160212974, 0.0009056872339586751], [0.3333487573652546, 0.2550732791411986, 0.00038459325591048185], [0.33333776291600553, 0.253275436931478, 0.00016905651372647464], [0.3333346054522416, 0.2521156970408772, 7.658334385475734e-05], [0.33333369866944657, 0.2513668735838366, 3.557187753858761e-05], [0.3333334382531444, 0.2508831683965638, 1.6856630971934744e-05], [0.3333333634649473, 0.25057065890970376, 8.112775430939712e-06], [0.33333334198674336, 0.25036873778859947, 3.950590614442788e-06], [0.3333333358184808, 0.25023826608565386, 1.940613078816683e-06], [0.3333333340470355, 0.2501539601714997, 9.593810709648017e-07], [0.3333333335382993, 0.2500994844587153, 4.7649687343653886e-07], [0.33333333339219684, 0.2500642839281722, 2.3745713848212708e-07], [0.33333333335023807, 0.2500415383949261, 1.1861987707233446e-07], [0.333333333338188, 0.25002684090014277, 5.935815796772784e-08], [0.3333333333347274, 0.25001734380846935, 2.973997461568121e-08], [0.33333333333373366, 0.2500112070645551, 1.491367883179838e-08], [0.33333333333344817, 0.25000724167922644, 7.483474418878545e-09], [0.33333333333336623, 0.25000467936256193, 3.756796076660072e-09], [0.33333333333334264, 0.2500030236680409, 1.8865650058585854e-09], [0.333333333333336, 0.2500019538063808, 9.476014628505362e-10], [0.3333333333333339, 0.25000126249288074, 4.76048173836194e-10], [0.3333333333333334, 0.2500008157861956, 2.391811400594858e-10], [0.3333333333333333, 0.25000052713732257, 1.2018195302506282e-10], [0.33333333333333315, 0.25000034062081267, 6.039173349740801e-11], [0.33333333333333315, 0.2500002200992665, 3.034829067935065e-11], [0.33333333333333315, 0.2500001422217471, 1.5251205884206835e-11], [0.33333333333333315, 0.25000009189955824, 7.66449534540425e-12], [0.33333333333333315, 0.25000005938282277, 3.851852791461757e-12], [0.33333333333333315, 0.2500000383714537, 1.9358005422459853e-12], [0.33333333333333315, 0.2500000247945178, 9.72870351134037e-13], [0.3333333333333333, 0.2500000160214965, 4.889357377737105e-13], [0.33333333333333315, 0.25000001035262526, 2.457255684498401e-13], [0.33333333333333315, 0.25000000668956546, 1.234952250259432e-13], [0.33333333333333315, 0.25000000432260266, 6.206558838896153e-14], [0.33333333333333315, 0.25000000279314016, 3.119264670332426e-14], [0.33333333333333315, 0.25000000180484594, 1.5676677769704912e-14], [0.33333333333333315, 0.250000001166239, 7.87872899986117e-15], [0.33333333333333315, 0.25000000075358975, 3.959665740980062e-15], [0.33333333333333315, 0.2500000004869477, 1.9900365627655287e-15], [0.33333333333333315, 0.2500000003146514, 1.000146694754998e-15], [0.33333333333333315, 0.2500000002033186, 5.026508683097653e-16], [0.33333333333333315, 0.2500000001313786, 2.5262087247471513e-16], [0.33333333333333315, 0.2500000000848929, 1.2696150665875002e-16], [0.33333333333333315, 0.2500000000548554, 6.380797105765751e-17]], "cost": [[1, 2, 4], [2, 3, 13], [3, 5, 27], [4, 7, 50], [6, 13, 128], [8, 20, 261], [10, 29, 463], [12, 40, 749], [16, 66, 1631], [24, 137, 5041], [32, 234, 11423], [48, 506, 36834], [64, 882, 85324]], "finite": [[1, 17, 0.04231688060868236], [2, 30, 0.045369889858091685], [3, 45, 0.04969663609576139], [4, 67, 0.04726750936856111], [5, 90, 0.0483562452091776], [6, 118, 0.04978923947230671], [7, 149, 0.049301806099041515], [8, 185, 0.049488994543295375], [9, 223, 0.04959292116423828], [10, 267, 0.049255496174024437], [11, 312, 0.04963981730327666], [12, 363, 0.04962163166514094]]}
+const el=id=>document.getElementById(id),put=(id,v)=>el(id).textContent=v
+const tx=(x,y,s,a='middle')=>'<text class="axis" x="'+x+'" y="'+y+'" text-anchor="'+a+'">'+s+'</text>'
+const stroke=(x,y,l)=>'<path d="M'+x+' '+y+'h'+l+'" stroke="#cddad3"/>'
+el('bars').innerHTML=tx(19,21,'Initial probability of each pair of charges','start')+stroke(18,155,384)+[1,3,4,3,1].map((v,i)=>{
+ const x=52+79*i,h=24*v;return '<rect x="'+(x-24)+'" y="'+(155-h)+'" width="48" height="'+h+'" fill="'+(i===2?'#006657':'#6f9992')+'" rx="4"/>'+tx(x,145-h,(v*100/12).toFixed(1)+'%')+tx(x,179,i+' + '+(4-i))}).join('')
+function pct(x){return (Math.min(1,Math.max(0,x))*100).toFixed(3)+'%'}
+function update(){
+ const m=+el('mix').value/100,a=+el('phase').value,n=+el('n').value,ang=a*Math.PI/180
+ const prob=([b,d])=>m*d+(1-m)*(1-2*(1-Math.cos(ang))*(1-b)/3)
+ const p=prob(example.rows[n])
+ put('angle',a+'°');put('at',Math.round(100*m)+'%');put('time',n);put('all',pct(p))
+ put('explain',m===1?'All relative phases have been deleted. Moving the phase slider alone has no effect.':m===0&&a===0?'The joint state and carrier both return unchanged at every round.':'The change is visible in the returning carriers even though the starting charge counts match.')
+ put('signal','Chance of at least one change by round '+n+' is '+pct(1-p)+'.')
+ const x=t=>51+340*(t-1)/49,y=v=>169-142*v
+ let svg=[0,.5,1].map(v=>tx(42,y(v)+5,(100*v)+'%','end')+stroke(50,y(v),342)).join('')+tx(51,193,'1')+tx(217,193,'Round 25')+tx(391,193,'50')
+ for(const [fn,c,dash] of [[()=>1,'#56529b',''],[v=>v[1],'#ad5415',''],[prob,'#006957','5 3']]){
+  svg+='<polyline fill="none" stroke="'+c+'" stroke-width="3" stroke-dasharray="'+dash+'" points="'+example.rows.slice(1).map((v,i)=>x(i+1)+','+y(fn(v))).join(' ')+'"/>'
+ }
+ el('graph').innerHTML=svg+'<circle id="pt" cx="'+x(n)+'" cy="'+y(p)+'" r="7" fill="#006957" stroke="white" stroke-width="2"/>'
+ const r=example.rows[n][2]
+ put('emitter','A control that starts with the matched state and changes the receiving operation while keeping blank emission identical passes '+(r<.00001?'less than 0.001%':pct(r))+' of these runs.')
+ const [s,l,h]=example.cost[+el('size').value]
+ put('amount',s);put('levels',s+1);put('same',l+' rounds');put('wrong',h+' rounds');el('sbar').style.width=(100*l/h)+'%';put('factor',(h/l).toFixed(2)+' times as many rounds in the second case.')
+ const [d,t,v]=example.finite[+el('d').value-1]
+ put('small',d);put('ref',4*d);put('earliest',t+' releases');put('miss',pct(v))
+}
+for(const x of document.querySelectorAll('input'))x.oninput=update
+for(const b of document.querySelectorAll('button'))b.onclick=()=>{const [a,m,t]=b.dataset.case.split(',');el('phase').value=a;el('mix').value=m;el('n').value=t;update()}
+update()
+</script></body></html>

@@ -1,5 +1,15 @@
 # What follows from the law?
 
+**[R252–R308 · What can an observer still miss?](../papers/relay-2026-12-28/README.md)** · [Programme overview](programme-overview.md)
+
+| Inference | What the calculation needs |
+|---|---|
+| [Local change distinguishes rings](../papers/relay-2026-12-28/Inside-R253/Pin.md) | The specified family, a controlled energy change, a new ground preparation and sufficient precision. |
+| [Lorentz cone](../papers/relay-2026-12-28/Inside-R254/README.md) | Three spatial directions, affine translations, convex reachability, additive relay times and all triangle reversal ties at rest and in two independent slow motions. |
+| [Memory and motion](../papers/relay-2026-12-28/Inside-R300/Motion.md) | Optimal late choice in the dephasing model fixes readouts. Identifying them with velocity requires the router to answer by moving. The four-setting test uses an affine continuum family. |
+| [Independent schedule](../papers/relay-2026-12-28/Inside-R306/Dynamics.md) | The accessible states and the operations possible before commitment determine the test. Fair schedule frequencies alone can hide correlations. |
+| [Paused recovery](../papers/relay-2026-12-28/Inside-R308/Timing.md) | A specified passive ring, preparation, initially independent background, local exchanges with blanks, near-coincident phases and coherent collection. The percentage is a calculated Bell score. |
+
 **[R237–R251 · What changes when the observer changes the experiment?](../papers/relay-2026-12-27/README.md)**
 
 | Inference | What the calculation needs |

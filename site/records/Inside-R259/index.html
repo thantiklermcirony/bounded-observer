@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What must escape? · R259</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ee;color:#102e36;font:16px/1.54 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1080px;margin:auto;padding:30px clamp(12px,3.6vw,46px)}header{padding:6px 0 24px}
+.kick,.eyebrow{font-size:12px;font-weight:750;letter-spacing:.12em;text-transform:uppercase;color:#446a67}h1,h2,h3{margin:.32em 0 .4em;font-weight:500;line-height:1.08;letter-spacing:-.025em;text-wrap:balance;font-family:Georgia,serif}h1{font-size:clamp(40px,6.8vw,72px)}h2{font-size:clamp(28px,4vw,40px)}h3{font:700 18px/1.35 system-ui}p{max-width:78ch;margin:8px 0 16px}
+.lead{font-size:clamp(16px,2.1vw,20px);line-height:1.45;max-width:72ch}nav,.chips,.legend{display:flex;flex-wrap:wrap;align-items:center;gap:9px 12px}nav{gap:7px 22px;font-size:15px}a{color:#05685b;text-underline-offset:3px}
+section{background:#fffefa;padding:clamp(15px,3vw,30px);border:1px solid #d5ded9;border-radius:17px;margin-bottom:20px}label{display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap;font-weight:650}
+output{color:#016653;font-weight:700}input{width:100%;height:22px;margin:9px 0 14px;accent-color:#00725d;cursor:pointer}
+button{border-radius:22px;padding:7px 14px;border:1px solid #bbcbc4;color:#16423f;background:#f1f6f3;font:600 14px/1.5 system-ui;cursor:pointer}button:hover{background:#d9ece5}button:focus-visible,input:focus-visible{outline:3px solid #a45b1a;outline-offset:2px}.chips{margin:0 0 18px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(15px,3vw,30px);margin:16px 0;align-items:center}
+.dark{padding:20px 23px;border-radius:12px;background:#12373d;color:white}
+.dark small,.dark .eyebrow{color:#bedad3}.big{display:block;font:normal clamp(44px,6vw,70px)/1.1 Georgia;color:#bef4d7;margin:4px 0 10px}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.metrics>div,.read{background:#eff3ed;border-radius:10px;padding:10px 14px;min-width:0}
+.metrics b,.read b{display:block;font-size:14px}.metrics output,.read output{font-size:clamp(21px,3vw,29px)}
+figcaption,small,footer,.legend,.hint{font-size:14px;color:#425f60}.legend{font-weight:650}.legend span:before{content:"";display:inline-block;width:10px;height:10px;background:currentColor;border-radius:3px;margin-right:6px}
+.green{color:#006957}.gold{color:#ac500f}.slate{color:#56529b}figure{margin:0}svg{display:block;width:100%;height:auto}figcaption{margin:6px 0 12px}
+
+main{max-width:1040px}.dark{padding:20px}.dark p{margin-bottom:2px;font-size:15px;color:#e6f0ea}.big{font-size:clamp(34px,5.7vw,56px)}
+.metrics output{font-size:clamp(18px,2.45vw,25px)}output{white-space:nowrap}.grid{align-items:stretch}
+.chips button[aria-pressed=true]{background:#006957;color:white;border-color:#006957}
+#route{border-radius:14px;background:#eef3ee;margin-top:6px}
+#mark{font-weight:700}.meter{display:flex;overflow:hidden;border-radius:8px;background:#ddd;height:18px;margin-top:6px}.meter span{display:block}
+.smallnum{font-size:14px}.text{align-self:center}.status{padding:12px 15px;background:#f4f1e9;border-left:4px solid #996124;margin:12px 0}
+.status[data-match="yes"]{background:#e2f1e9;border-color:#006957}
+.status output{display:block;color:inherit;white-space:normal}
+footer{margin:24px 0}.math{font-family:Georgia,serif;font-size:20px}
+@media(max-width:740px){.grid{grid-template-columns:minmax(0,1fr)}.metrics{grid-template-columns:minmax(0,1fr);gap:6px}.metrics>div{display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;align-items:center}.dark{padding:17px}h1{font-size:clamp(35px,8.5vw,49px)}}
+
+.metrics output{display:block;font-size:32px}.metrics .f{font-size:13px;line-height:1.35;display:block}
+#dots{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:18px 0}
+#dots span{display:grid;place-content:center;border-radius:7px;background:#305158;color:#d2e2e2;font-size:15px;height:38px}
+#dots span.open{background:#b6efd6;color:#073b31;font-weight:700}
+.dark .big{font-size:42px}
+.track{height:20px;background:#dce7e1;border-radius:4px;position:relative;margin:14px 0 17px}.track span{height:100%;background:#047464;display:block;border-radius:4px}.track i{height:30px;top:-5px;left:95%;position:absolute;border-right:2px solid #172c37}
+#answer{font-size:clamp(24px,4vw,38px);display:block;padding-bottom:5px}
+#base{margin-bottom:6px}#power{background:#e7f5ea;border-radius:11px;padding:16px}
+@media(max-width:740px){.metrics .f{width:100%}.metrics output{font-size:24px}#dots span{height:32px}}
+</style><meta name="description" content="Counting arrivals, recording their order and testing their relative phases give different limits on what a detector can exclude.">
+<!-- discovery:start -->
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R259/">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R259/">
+<meta property="og:title" content="What must escape? · R259">
+<meta property="og:description" content="Counting arrivals, recording their order and testing their relative phases give different limits on what a detector can exclude.">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What must escape? · R259">
+<meta name="twitter:description" content="Counting arrivals, recording their order and testing their relative phases give different limits on what a detector can exclude.">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta name="twitter:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R259/",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R259/",
+ "name": "What must escape? · R259",
+ "description": "Counting arrivals, recording their order and testing their relative phases give different limits on what a detector can exclude.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ },
+ "dateModified": "2026-12-24"
+}
+</script>
+<!-- discovery:end -->
+</head><body><div style="font:500 14px/1.5 system-ui;padding:9px 4%;background:#123f38;color:white"><a style="color:white;text-decoration:underline" href="../../records.html#R259">← R259 · All studies</a> &nbsp; / &nbsp; <a style="color:white;text-decoration:underline" href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28/Inside-R259/index.html">Source</a></div><main><header>
+<div class="kick">Bounded Observer &nbsp; / &nbsp; R259 &nbsp; / &nbsp; Finite records</div>
+<h1>What must escape?</h1>
+<p class="lead">Twelve slots contain a fixed number of ones. An observer receives some of the slots. How much quantum information can remain hidden while the readings look exactly like a random arrangement?</p>
+<nav><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28/Inside-R259/README.md">Guide</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28/Inside-R259/Escape.md">Counting proof</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28/Inside-R259/Copies.md">Optimal test</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28/Inside-R259/Boundary.md">Area and capacity</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28/Inside-R259/Checks.md">Replay</a></nav>
+</header>
+<section><div class="eyebrow">01 &ensp; / &ensp; The observer’s instruments</div><h2>One system, three answers</h2>
+<div class="grid"><div>
+<label for="units">Ones in all 12 slots <output id="q"></output></label><input type="range" id="units" min="1" max="11" value="3">
+<label for="cut">Slots received <output id="t"></output></label><input type="range" id="cut" min="0" max="12" value="4">
+<div class="chips"><button id="sample">Three ones, four out</button><button id="half">Six ones, two out</button></div>
+<small>Each hidden message is a pure quantum input. The desired record is the marginal of a uniform mixture over every arrangement with the chosen count.</small></div>
+<div class="dark"><div class="eyebrow">Slots in hand</div>
+<div id="dots" aria-hidden="true"></div><p id="given"></p><p>Light slots are accessible. The labels give their positions. No values have been measured.</p>
+</div></div>
+<h3>Maximum hidden input dimension</h3>
+<div class="metrics" aria-live="polite">
+<div><b>Counter</b><output id="counter"></output><span class="f">Reads only the final total</span></div>
+<div><b>Word reader</b><output id="words"></output><span class="f">Reads each received bit in order</span></div>
+<div><b>Joint detector</b><output id="joint"></output><span class="f">Also compares quantum phases</span></div>
+</div>
+<div id="base" class="status"><output id="summary"></output></div>
+<p class="hint">Dimension 1 permits a single known pure state. Zero means even one pure state cannot give the requested record. Every dimension shown is for the stated cut alone.</p>
+<div class="row"><b>Minimum trace distance for the joint detector &ensp;</b><output id="distance"></output></div>
+<p class="hint">A suitable pure input can still match every word probability at this minimum. Finding the most sensitive measurement generally requires knowing the state.</p></section>
+<section><div class="eyebrow">02 &ensp; / &ensp; A test without that knowledge</div><h2>Store the rare outcomes</h2>
+<p>This experiment fixes three ones and four outgoing slots. Keep the packets containing all three ones, without reading their positions. A repeated pure input leaves the same pure state in this branch. A uniform random arrangement leaves four equally weighted alternatives.</p>
+<div class="grid"><div><label for="budget">Preparations <output id="m"></output></label>
+<input type="range" min="1" max="900" id="budget" value="405">
+<div class="chips"><button id="before">404</button><button id="first">405</button><button id="next">559</button></div>
+<small>The benchmark supplies a qualifying packet once per 55 preparations on average. A joint measurement checks whether the saved states lie outside the fully symmetric subspace.</small></div>
+<div id="power"><b>Chance of a click under the benchmark</b>
+<output id="answer"></output><div class="track"><span id="fill"></span><i></i></div>
+<small>The mark is 95%. The ideal test has zero click probability under repeated copies of the same pure twelve-slot state.</small></div></div>
+<p class="hint">A click excludes the ideal repeatable pure preparation. A varying preparation, an extra hidden register or instrument error can also produce a click. The calculation supplies no evidence about astrophysical emission.</p>
+</section>
+<footer>Daniel John Murray &ensp; · &ensp; 27 December 2026 &ensp; · &ensp; Model predictions, research in progress</footer>
+</main><script>
+const e=id=>document.getElementById(id),show=(id,s)=>e(id).textContent=s
+function C(n,k){
+ if(k<0||k>n)return 0
+ let ans=1
+ for(let i=1;i<=k;i++)ans=ans*(n-i+1)/i
+ return ans
+}
+function read(){
+ let q=+e('units').value,t=+e('cut').value,D=C(12,q)
+ let x=D,y=D,z=D,v=0
+ for(let j=0;j<=t;j++){
+  let a=C(t,j),d=C(12-t,q-j)
+  if(!d)continue
+  x=Math.min(x,a*d);y=Math.min(y,d);z=Math.min(z,Math.floor(d/a))
+  v+=Math.max(a-d,0)*d
+ }
+ show('q',q);show('t',t);show('counter',x);show('words',y);show('joint',z)
+ show('given',t+' in hand · '+(12-t)+' still inside · '+D+' arrangements')
+ e('dots').replaceChildren()
+ for(let i=0;i<12;i++){
+  let s=document.createElement('span');s.textContent=i+1;if(i<t)s.className='open';e('dots').append(s)
+ }
+ show('distance',(v/D).toFixed(6)+'  ('+v+'/'+D+')')
+ e('base').dataset.match=z?'yes':'no'
+ show('summary',z>1?'The complete record can still hide a quantum message.':z?'The complete benchmark can still be met, but only for a one-dimensional code.':'Every pure input differs from the joint benchmark, even when all word frequencies agree.')
+}
+function power(){
+ const m=+e('budget').value
+ let f=0
+ for(let i=0;i<=3;i++)f+=C(3,i)*C(m,i)/217**i
+ let p=Math.max(0,1-f*(217/220)**m)
+ show('m',m);show('answer',(p*100).toFixed(6)+'%');e('fill').style.width=(p*100)+'%'
+}
+e('units').oninput=e('cut').oninput=read
+for(let [id,q,t] of [['sample',3,4],['half',6,2]])e(id).onclick=()=>{e('units').value=q;e('cut').value=t;read()}
+for(let [id,m] of [['before',404],['first',405],['next',559]])e(id).onclick=()=>{e('budget').value=m;power()}
+e('budget').oninput=power
+read();power()
+</script></body></html>

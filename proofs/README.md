@@ -1,8 +1,10 @@
 # Lean proof directory
 
-**1360 source files · 14,291 public theorems and lemmas · 19 private helpers**
+**1417 source files · 15,920 public theorems and lemmas · 19 private helpers**
 
 Find a precise statement, see which programme claims cite it, and identify its workflow or local checks. Every declaration link opens its first line. Read the premises in the source before using the result.
+
+[R252–R308 · Which records can a finite observer recover?](relay252.md) · [1,629 named results](relay252.md#lean-sources) · [Study guides and checks](relay252.md#guides-and-checks) · [R308 when to look](../papers/relay-2026-12-28/Inside-R308/Timing.md)
 
 [R237–R251 · What a finite detector can distinguish](relay237.md) · [343 named results](relay237.md#lean-sources) · [Study guides and checks](relay237.md#guides-and-checks) · [R251 three readings](../papers/relay-2026-12-27/Inside-R251/Static.md)
 
@@ -86,6 +88,11 @@ Find a precise statement, see which programme claims cite it, and identify its w
 | How large must a neighbouring response be for a fixed number of modes? | [`ray_leak`](../papers/relay-2026-12-27/Inside-R245/Record.lean#L241) |
 | What lower bound on hidden dimension follows from monitored survival? | [`capacity_bound`](../papers/relay-2026-12-27/Inside-R250/Record.lean#L53) |
 | When does a vanishing spread force one scale on every visible line? | [`exact_speed`](../papers/relay-2026-12-27/Inside-R251/Record.lean#L80) |
+| How much weight can lie far from the reference response? | [`tail_fraction`](../papers/relay-2026-12-28/Inside-R252/Record.lean#L67) |
+| Which finite response matrix distinguishes all fifteen input coordinates? | [`injective_response`](../papers/relay-2026-12-28/Inside-R269/Record.lean#L97) |
+| Why does a perfect copy give a return probability of 41/81 in the clock example? | [`perfect_copy`](../papers/relay-2026-12-28/Inside-R293/Record.lean#L186) |
+| What does equality require in the bound for a question asked later? | [`late_bound`](../papers/relay-2026-12-28/Inside-R300/Record.lean#L66) |
+| Which three component bounds limit the Bell score? | [`pauli_bound`](../papers/relay-2026-12-28/Inside-R308/Record.lean#L86) |
 | Can one sum recover two digits when either one is supplied later? | [`sumWorks`](../apps/ida-lab/Coordination/SideRecord.lean#L34) |
 | In the three-meter game, what advantage does delaying the measurement guarantee? | [`advantage`](../papers/return-2026-12-24/R100/Delay/Delay.lean#L83) |
 | In the proposed model, how do record swaps change the overlap? | [`product_law`](../proofs/echo/LinkEcho.lean#L83) |
@@ -142,9 +149,10 @@ Find a precise statement, see which programme claims cite it, and identify its w
 | [R141–R191 · Clocks, records and signal geometry](relay141.md) | 103 | 1008 | 0 | [Guides and checks](relay141.md#guides-and-checks) |
 | [R192–R236 · From shared geometry to a detector that gravitates](relay192.md) | 147 | 1384 | 0 | [Guides and checks](relay192.md#guides-and-checks) |
 | [R237–R251 · What a finite detector can distinguish](relay237.md) | 15 | 343 | 0 | [Guides and checks](relay237.md#guides-and-checks) |
+| [R252–R308 · Which records can a finite observer recover?](relay252.md) | 57 | 1629 | 0 | [Guides and checks](relay252.md#guides-and-checks) |
 | [IDA · Value of an additional observation](idalab.md) | 15 | 110 | 0 | [Assumptions and replay](../apps/ida-lab/README.md) |
 
-The [programme ledger](../docs/claims.md) has 486 claims. Of these, 51 refer explicitly to 163 distinct declarations. [The crosswalk](claims.md) retains the difference between full and partial coverage. Uncited lemmas can still support a cited result. Link echo and IDA have separate checks outside the ledger.
+The [programme ledger](../docs/claims.md) has 497 claims. Of these, 51 refer explicitly to 163 distinct declarations. [The crosswalk](claims.md) retains the difference between full and partial coverage. Uncited lemmas can still support a cited result. Link echo and IDA have separate checks outside the ledger.
 
 ## Find a name or topic
 
@@ -152,6 +160,7 @@ Search by a name fragment, module, claim identifier or words from a source comme
 
 ```sh
 python proofs/build_index.py --find gravity
+python proofs/build_index.py --find Record308.pauli_bound
 python proofs/build_index.py --find inside-far
 python proofs/build_index.py --find IDAFollowUp
 python proofs/build_index.py --check

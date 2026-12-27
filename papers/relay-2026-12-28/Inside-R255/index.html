@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which way does charge move? · R255</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ee;color:#102e36;font:16px/1.54 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1080px;margin:auto;padding:30px clamp(12px,3.6vw,46px)}header{padding:6px 0 24px}
+.kick,.eyebrow{font-size:12px;font-weight:750;letter-spacing:.12em;text-transform:uppercase;color:#446a67}h1,h2,h3{margin:.32em 0 .4em;font-weight:500;line-height:1.08;letter-spacing:-.025em;text-wrap:balance;font-family:Georgia,serif}h1{font-size:clamp(40px,6.8vw,72px)}h2{font-size:clamp(28px,4vw,40px)}h3{font:700 18px/1.35 system-ui}p{max-width:78ch;margin:8px 0 16px}
+.lead{font-size:clamp(16px,2.1vw,20px);line-height:1.45;max-width:72ch}nav,.chips,.legend{display:flex;flex-wrap:wrap;align-items:center;gap:9px 12px}nav{gap:7px 22px;font-size:15px}a{color:#05685b;text-underline-offset:3px}
+section{background:#fffefa;padding:clamp(15px,3vw,30px);border:1px solid #d5ded9;border-radius:17px;margin-bottom:20px}label{display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap;font-weight:650}
+output{color:#016653;font-weight:700}input{width:100%;height:22px;margin:9px 0 14px;accent-color:#00725d;cursor:pointer}
+button{border-radius:22px;padding:7px 14px;border:1px solid #bbcbc4;color:#16423f;background:#f1f6f3;font:600 14px/1.5 system-ui;cursor:pointer}button:hover{background:#d9ece5}button:focus-visible,input:focus-visible{outline:3px solid #a45b1a;outline-offset:2px}.chips{margin:0 0 18px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(15px,3vw,30px);margin:16px 0;align-items:center}
+.dark{padding:20px 23px;border-radius:12px;background:#12373d;color:white}
+.dark small,.dark .eyebrow{color:#bedad3}.big{display:block;font:normal clamp(44px,6vw,70px)/1.1 Georgia;color:#bef4d7;margin:4px 0 10px}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.metrics>div,.read{background:#eff3ed;border-radius:10px;padding:10px 14px;min-width:0}
+.metrics b,.read b{display:block;font-size:14px}.metrics output,.read output{font-size:clamp(21px,3vw,29px)}
+figcaption,small,footer,.legend,.hint{font-size:14px;color:#425f60}.legend{font-weight:650}.legend span:before{content:"";display:inline-block;width:10px;height:10px;background:currentColor;border-radius:3px;margin-right:6px}
+.green{color:#006957}.gold{color:#ac500f}.slate{color:#56529b}figure{margin:0}svg{display:block;width:100%;height:auto}figcaption{margin:6px 0 12px}
+
+main{max-width:1040px}.dark{padding:20px}.dark p{margin-bottom:2px;font-size:15px;color:#e6f0ea}.big{font-size:clamp(34px,5.7vw,56px)}
+.metrics output{font-size:clamp(18px,2.45vw,25px)}output{white-space:nowrap}.grid{align-items:stretch}
+.chips button[aria-pressed=true]{background:#006957;color:white;border-color:#006957}
+#route{border-radius:14px;background:#eef3ee;margin-top:6px}
+#mark{font-weight:700}.meter{display:flex;overflow:hidden;border-radius:8px;background:#ddd;height:18px;margin-top:6px}.meter span{display:block}
+.smallnum{font-size:14px}.text{align-self:center}.status{padding:12px 15px;background:#f4f1e9;border-left:4px solid #996124;margin:12px 0}
+.status[data-match="yes"]{background:#e2f1e9;border-color:#006957}
+.status output{display:block;color:inherit;white-space:normal}
+footer{margin:24px 0}.math{font-family:Georgia,serif;font-size:20px}
+@media(max-width:740px){.grid{grid-template-columns:minmax(0,1fr)}.metrics{grid-template-columns:minmax(0,1fr);gap:6px}.metrics>div{display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;align-items:center}.dark{padding:17px}h1{font-size:clamp(35px,8.5vw,49px)}}
+
+.rlabel{display:flex;align-items:center;gap:9px}
+.rlabel strong{min-width:30px}.rlabel output{min-width:78px;text-align:right}
+.track{background:#ebeee9;flex:1;position:relative;border-radius:5px;height:22px;min-width:0}
+.track i,.track span{position:absolute;display:block}
+.track span{height:14px;top:4px;border-radius:3px;background:#007b65}
+.track i{width:3px;top:-3px;height:28px;background:#9f490a}
+.track:before{content:'';display:block;position:absolute;left:50%;height:100%;border-left:1px solid #657b78}
+.bars{display:grid;gap:16px;margin:16px 0}
+.dark output{color:#bcf6dc}.dark .smallrow{display:flex;align-items:center;gap:6px;margin-top:12px}
+.smallrow b{display:inline-block;flex:0 0 20px}.smallrow span{height:9px;background:#9ce0c6;border-radius:4px}
+.smallrow output{min-width:48px;text-align:right;font-size:14px}.smallrow[data-active=true] span{background:#ffbd80}
+h1{max-width:14em}.chips{margin-top:15px}.call{font-size:14px;color:#345354}
+.slate{color:#904718}
+@media(max-width:480px){.rlabel{gap:3px}.rlabel output{font-size:14px;min-width:62px}.track{height:20px}}
+</style></head>
+<body><main><header>
+<div class="kick">The Bounded Observer &nbsp; / &nbsp; R255 &nbsp; / &nbsp; Finite rings</div>
+<h1>Which way does charge move?</h1>
+<p class="lead">Two rings can give the same pattern of charges. Twist a single link, then compare the energy change with the cost of making the excitation. The two answers differ by a factor of thirteen in the proposed limit.</p>
+<nav><a href="README.md">Overview</a><a href="Ring.md">Ring</a><a href="Charged.md">Energy proof</a><a href="Readout.md">Test</a><a href="Families.md">Charge families</a><a href="Checks.md">Reproduce</a></nav>
+</header>
+<section>
+<div class="eyebrow">01 &nbsp; / &nbsp; Calculated spectra</div>
+<h2>Does a larger ring get closer?</h2>
+<p>The green bars show a signed response calculated at three twist settings. Copper ticks mark the proposed limits. The labels give exact charges and the proposed directions. A neutral state can still respond on a small ring.</p>
+<div class="grid"><div class="text">
+<label for="sites">Sites per ring <output id="size">18</output></label>
+<input type="range" min="0" max="3" step="1" value="3" id="sites">
+<div class="legend"><span class="green">Finite response</span><span class="slate">Target</span></div>
+<div id="bars" class="bars"></div>
+<small>Leftward bars are negative. The centre line is zero. The range spans −5.5 to +5.5.</small>
+</div><div class="dark">
+<div class="eyebrow">Largest absolute error</div>
+<output class="big" id="error" aria-live="polite"></output>
+<div id="lines"></div>
+<p>All four sizes use the same parameters. The shrinking error is encouraging. It cannot prove convergence.</p>
+</div></div>
+<div class="metrics">
+<div><b>Scaled gap · target 0.5</b><output id="gap"></output></div>
+<div><b>Inferred K · input 5</b><output id="K"></output></div>
+<div><b>Inferred θ / π · input 0.4</b><output id="theta"></output></div>
+</div>
+<p class="call">Only the last two bars enter the inverse calculation. The numbers drift because the inverse assumes an infinite ring. All four sectors are related by symmetry. They share a source of error.</p>
+</section>
+<section id="tune"><div class="eyebrow">02 &nbsp; / &nbsp; Conditional scaling law</div>
+<h2>Try to fool the test</h2>
+<p>Turn off the attraction. Even the wrong ring can make the same ratios between bars. The energy gap sets a scale that exposes the difference.</p>
+<div class="chips"><button id="target" aria-pressed="true">Tuned ring</button><button id="free" aria-pressed="false">Free control</button><button id="drift" aria-pressed="false">Phase error</button></div>
+<div class="grid"><div class="text">
+<label for="stiff">Stiffness K′ <output id="kval"></output></label><input type="range" min="1" max="9" step=".1" value="5" id="stiff">
+<label for="angle">Angle θ′ / π <output id="aval"></output></label><input type="range" min="32" max="48" step="1" value="40" id="angle">
+<div class="read"><b>Dimension · pure at 0.5</b><output id="dim"></output></div>
+</div><div>
+<div class="legend"><span class="green">Model response</span><span class="slate">Target</span></div>
+<div id="other" class="bars"></div>
+<p class="call" id="explain" aria-live="polite"></p>
+</div></div>
+<p class="status">These controls evaluate the proposed formula for fixed labels. The free control also has an independent exact calculation. The first panel uses finite spectra. Neither panel contains observations from a laboratory.</p>
+</section>
+<section><div class="eyebrow">03 &nbsp; / &nbsp; Look for missing states</div>
+<h2>What if we count every level?</h2>
+<p>Using energy alone, the first excited level contains eight states at six and ten sites. Two-site translation separates them into two groups. The sums of squared charges match. The fourth powers tell the groups apart.</p>
+<div class="chips"><button id="square" aria-pressed="false">Second powers</button><button id="fourth" aria-pressed="true">Fourth powers</button></div>
+<div class="metrics">
+<div><b>−4, −3, +3, +4</b><output id="plus"></output></div>
+<div><b>−5, 0, 0, +5</b><output id="minus"></output></div>
+<div><b>Difference</b><output id="diff"></output></div>
+</div>
+<p class="call">These finite results concern the uniform copy. The opposite copy was deliberately paired into dimers. Its gap is exact. Deriving a one-way field in nature remains open.</p>
+</section>
+<footer>Research draft · 27 December 2026 · <a href="multiplet.txt">All levels</a> · <a href="twist-long.txt">Response data</a> · <a href="inverse.txt">Free control</a></footer>
+</main>
+<script>
+const e=id=>document.getElementById(id), put=(id,v)=>e(id).textContent=v
+const data=[
+[1.6085797,3.5491608,-3.8050344,0.8414259,0.44721185],
+[2.5480883,3.8534481,-4.6117024,0.2726238,0.48377856],
+[2.7732070,3.9264058,-4.8050718,0.1366364,0.49176887],
+[2.8634245,3.9556657,-4.8825949,0.0822275,0.49491074]]
+const target=[3,4,-5,0], ns=[6,10,14,18], label=['R3','R4','L5','L0']
+function bars(id,v){
+ const scale=id==='bars'?100/11:100/16
+ e(id).innerHTML=target.map((t,j)=>'<div class="rlabel"><strong>'+label[j]+'</strong><div class="track"><span style="left:'+(50+Math.min(v[j],0)*scale)+'%;width:'+Math.abs(v[j])*scale+'%"></span><i style="left:calc('+(50+t*scale)+'% - 1px)"></i></div><output id="'+id+j+'">'+v[j].toFixed(4)+'</output></div>').join('')
+}
+function worst(row){return Math.max(...target.map((x,j)=>Math.abs(x-row[j])))}
+function finite(){
+ const i=+e('sites').value,v=data[i],T=-v[2]/5,D=v[3]/5,d=Math.sqrt(2*T-T*T-D*D)
+ bars('bars',v);put('size',ns[i]);e('sites').setAttribute('aria-valuetext',ns[i]+' sites')
+ put('error',worst(v).toFixed(5));put('gap',v[4].toFixed(5));put('K',(5*T/d).toFixed(4));put('theta',(.4-D/(5*T)).toFixed(5))
+ e('lines').innerHTML=data.map((r,j)=>'<div class="smallrow" data-active="'+(j===i)+'"><b>'+ns[j]+'</b><span style="width:'+worst(r)*49+'%"></span><output>'+worst(r).toFixed(3)+'</output></div>').join('')
+}
+function press(ids,id){ids.forEach(i=>e(i).setAttribute('aria-pressed',i===id?'true':'false'))}
+function tune(){
+ const k=+e('stiff').value, a=e('angle').value/100,A=k/5,B=k*(.4-a),x=(1+A*A+B*B)/(4*A),T=A/(2*x),D=B/(2*x)
+ put('kval',k.toFixed(1));put('aval',a.toFixed(2));put('dim',x.toFixed(5))
+ e('angle').setAttribute('aria-valuetext',a.toFixed(2)+' times pi')
+ bars('other',[3*T-4*D,4*T+3*D,-5*T,5*D])
+ const id=k===5&&a===.4?'target':k===1&&a===.4?'free':k===5&&a===.45?'drift':''
+ press(['target','free','drift'],id)
+ put('explain',id==='target'?'Both parameters agree. Each label has weight in just one direction.':id==='free'?'The pattern matches at 1/13 of the target scale. The opposite direction carries nonzero weight.':a!==.4?'A phase mismatch makes the neutral label respond even in the limiting formula.':'The overall response changes while the pattern stays proportional.')
+}
+function power(j){
+ press(['square','fourth'],j===2?'square':'fourth')
+ const p=2*(4**j+3**j),m=2*5**j
+ put('plus',p);put('minus',m);put('diff',p-m)
+}
+for(const [id,k,a] of [['target',5,40],['free',1,40],['drift',5,45]])e(id).onclick=()=>{e('stiff').value=k;e('angle').value=a;tune()}
+e('sites').oninput=finite;e('stiff').oninput=e('angle').oninput=tune
+e('square').onclick=()=>power(2);e('fourth').onclick=()=>power(4)
+finite();tune();power(4)
+</script></body></html>
