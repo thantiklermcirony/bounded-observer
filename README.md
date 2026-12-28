@@ -2,7 +2,7 @@
 
 # The Bounded Observer
 
-**Daniel John Murray · Ongoing research through R326 · 28 December 2026**
+**Daniel John Murray · Ongoing research through R333 · 28 December 2026**
 
 Before writing down what the world is made of, ask what someone inside it can do. Send a signal. Receive a return. Keep a mark. Compare it with another. **What mathematical structure must those comparisons have?**
 
@@ -10,14 +10,26 @@ Before writing down what the world is made of, ask what someone inside it can do
 
 [**Read the exact law**](papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L107) · [Where the size comes from](papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L215) · [Lean proof in both directions](papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L257) · [Prior work](papers/one-law-2026-12-17/REVIEWER_GUIDE.md)
 
-[**Explore the research through 28 December**](https://thantiklermcirony.github.io/bounded-observer/records.html) · [R01–R13](papers/records-2026-12-22/ORDER.md) · [R14](papers/witness-2026-12-22/README.md) · [R15](papers/window-2026-12-22/README.md) · [R16–R22](papers/memory-2026-12-23/README.md) · [R23–R36](papers/renewal-2026-12-23/README.md) · [R37–R40](papers/motion-2026-12-23/README.md) · [R41–R77](papers/measure-2026-12-24/README.md) · [R78–R101](papers/return-2026-12-24/README.md) · [R102–R116](docs/observation/README.md) · [R117–R127](docs/holding/README.md) · [R128–R140](docs/signal/README.md) · [R141–R191](papers/relay-2026-12-25/README.md) · [R192–R236](papers/relay-2026-12-26/README.md) · [R237–R251](papers/relay-2026-12-27/README.md) · [R252–R308](papers/relay-2026-12-28/README.md) · [R309–R326](papers/relay-2026-12-28b/README.md) · [Search the proofs](https://thantiklermcirony.github.io/bounded-observer/records.html#find) · [Reproduce R117–R127](papers/records-2026-12-25/CHECKS.md)
+[**Explore the research through 28 December**](https://thantiklermcirony.github.io/bounded-observer/records.html) · [R01–R13](papers/records-2026-12-22/ORDER.md) · [R14](papers/witness-2026-12-22/README.md) · [R15](papers/window-2026-12-22/README.md) · [R16–R22](papers/memory-2026-12-23/README.md) · [R23–R36](papers/renewal-2026-12-23/README.md) · [R37–R40](papers/motion-2026-12-23/README.md) · [R41–R77](papers/measure-2026-12-24/README.md) · [R78–R101](papers/return-2026-12-24/README.md) · [R102–R116](docs/observation/README.md) · [R117–R127](docs/holding/README.md) · [R128–R140](docs/signal/README.md) · [R141–R191](papers/relay-2026-12-25/README.md) · [R192–R236](papers/relay-2026-12-26/README.md) · [R237–R251](papers/relay-2026-12-27/README.md) · [R252–R308](papers/relay-2026-12-28/README.md) · [R309–R326](papers/relay-2026-12-28b/README.md) · [R327–R333](papers/relay-2026-12-28c/README.md) · [Search the proofs](https://thantiklermcirony.github.io/bounded-observer/records.html#find) · [Reproduce R117–R127](papers/records-2026-12-25/CHECKS.md)
 
 <!-- observation:begin -->
-## What would a theory of everything have to show?
+## How could you tell whether you and I see the same world?
 
 **The goal is to explain the world and the observers it contains from one mathematical starting point.** Every clock, memory and measuring instrument must be possible under the laws it helps us discover. The programme asks which features of reality follow from that requirement and where an extra physical assumption still enters.
 
 [**The whole programme in one guide**](docs/programme-overview.md) · [The starting law](papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L257) · [Assumptions](docs/assumptions.md) · [Claims and failures](docs/claims.md)
+
+## When every local comparison agrees
+
+**R333 · Pick any triangle on a six-by-six grid that wraps around at the edges.** Rank its three readings from low to high. Two models predict exactly the same chance for each of the six possible orders. Even the exact probabilities for every triangle, taken separately, leave the models tied.
+
+Now look at the two triangles sharing a diagonal **in the same trial**. For each, ask where its third reading falls relative to the two shared readings. Below both, between them or above both? In one model the answers differ with probability **11/18**. In the other they **never** differ.
+
+[**Try the comparison**](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R333/index.html) · [Read R333](papers/relay-2026-12-28c/R333.md) · [Calibrate with right angles](papers/relay-2026-12-28c/Inside-R333/Calibration.md) · [How a triangle enters the mathematics](papers/relay-2026-12-28c/R332.md) · [Can two waves share a geometry?](docs/relay327/README.md)
+
+This is a calculation on two constructed worlds. To use it in ours, an observer needs a way to calibrate the readings and keep the two records together. Deriving the laws of motion that make such an observer possible remains an open problem.
+
+[**All 7 studies from R327 to R333**](papers/relay-2026-12-28c/README.md) · [280 supporting Lean statements](proofs/relay327.md) · [Reproduction checks](papers/relay-2026-12-28c/CHECKS.md) · [Browse by question](https://thantiklermcirony.github.io/bounded-observer/records.html#records327)
 
 ## Can a record reveal the law that made it?
 
@@ -33,7 +45,7 @@ Before writing down what the world is made of, ask what someone inside it can do
 
 **The hardest question is how the observer prepares the test.** The starting theorem tells us when finite quantum matrices describe the returns. A complete account must also explain which experiments a person inside the world can build, what they can remember and how another person can check the result.
 
-[**Read the 18 new studies**](papers/relay-2026-12-28b/README.md) · [355 supporting Lean statements](proofs/relay309.md) · [Run the checks](papers/relay-2026-12-28b/CHECKS.md) · [Browse the experiments](https://thantiklermcirony.github.io/bounded-observer/records.html#records309)
+[**Read all 18 studies from R309 to R326**](papers/relay-2026-12-28b/README.md) · [355 supporting Lean statements](proofs/relay309.md) · [Run the checks](papers/relay-2026-12-28b/CHECKS.md) · [Browse the experiments](https://thantiklermcirony.github.io/bounded-observer/records.html#records309)
 
 ## Can a reader learn more by looking less often?
 
@@ -789,7 +801,7 @@ The [18 December experiments](experiments/2026-12-18-records/README.md) ask whet
 
 **Gravity.** A conditional first-order equation near a rest state depends on an additional agreement between two measurements. The critical open task is to predict the body’s response and the boundary response independently in the same system. [What remains open](papers/from-inside-2026-12-17/WHAT_IS_LEFT.md)
 
-The [proof index](proofs/README.md) covers **16,275 public theorems and lemmas across 1,445 Lean files** and lists 19 private helpers separately. The [new studies](proofs/signal.md) link each Lean source to its saved report. Several statements can support a single result. The [R78–R101 verification guide](papers/return-2026-12-24/CHECKS.md) separates the local checks from the main Lean workflows.
+The [proof index](proofs/README.md) covers **16,555 public theorems and lemmas across 1,465 Lean files** and lists 19 private helpers separately. The [new studies](proofs/signal.md) link each Lean source to its saved report. Several statements can support a single result. The [R78–R101 verification guide](papers/return-2026-12-24/CHECKS.md) separates the local checks from the main Lean workflows.
 
 This is a research programme awaiting independent review. A theorem checks an implication. Nature still has to meet its assumptions. The [register](registry/claims.json) separates **P** proved under stated conditions, **D** derivation awaiting review, **H** testable hypothesis and **F** failed extension. It covers selected claims. Failures retain their names.
 

@@ -1,5 +1,14 @@
 # What follows from the law?
 
+**[R327–R333 · What has to be supplied?](../papers/relay-2026-12-28c/README.md)**
+
+| Result | Assumptions that matter |
+|---|---|
+| [Two thirds minimum worst-case error](../papers/relay-2026-12-28c/Inside-R333/Kernel.md) | A closed finite unitary room, a common launch, three fixed commands, continuous readings and unbounded repetitions. |
+| [Middle of three](../papers/relay-2026-12-28c/Inside-R333/Middle.md) | An informative ranking, reversal symmetry and conservation of old shares under one common order. |
+| [Right-angle calibration](../papers/relay-2026-12-28c/Inside-R333/Calibration.md) | A fixed law of linear probes and uniformly rotated frames in at least three comparison dimensions. The bound is on RMS error. |
+| [Common wave speeds](../papers/relay-2026-12-28c/Inside-R331/Flat.md) | A specified equilibrium, clock, topology and reciprocal couplings. |
+
 **[R252–R308 · What can an observer still miss?](../papers/relay-2026-12-28/README.md)** · [Programme overview](programme-overview.md)
 
 | Inference | What the calculation needs |

@@ -1,5 +1,19 @@
 # How far can a bounded observer get?
 
+**28 December 2026 · [R327–R333 · What do we learn by comparing records?](../papers/relay-2026-12-28c/README.md)**
+
+[Full programme](programme-overview.md) · [Try the two-triangle test](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R333/index.html) · [Read the argument](../papers/relay-2026-12-28c/R327-R333.md) · [Lean coverage](../proofs/relay327.md) · [Reproduce the studies](../papers/relay-2026-12-28c/CHECKS.md)
+
+| Study | Question and result |
+|---|---|
+| [R327](../papers/relay-2026-12-28c/R327.md) | A device that first disagrees on the sixth tick needs a sufficiently ordered starting memory. An eight-level example attains the bound. |
+| [R328](../papers/relay-2026-12-28c/R328.md) | A prepared copy and a live reader reproduce the same message. Change one letter after launch to test which device used the source. |
+| [R329](../papers/relay-2026-12-28c/R329.md) | Two quantum clocks agree at every tick. Halfway to the first tick the chance of finding the light on is one in nine for one clock and certain for the other. |
+| [R330](../papers/relay-2026-12-28c/R330.md) | A switch writes a record of an energy difference. In the model the time needed to resolve it grows exponentially with distance. |
+| [R331](relay327/README.md) | Two arrangements preserve both frequency lists while changing how fast the waves travel in a given direction. |
+| [R332](../papers/relay-2026-12-28c/R332.md) | Under a common response rule, adding a site while preserving the old shares selects a triangular report. A power calibration remains free. |
+| [R333](../papers/relay-2026-12-28c/R333.md) | Two models give all six rankings equal probability on every triangle. Compare neighbours to see what the middle reading reveals. |
+
 **28 December 2026 · [R309–R326 · What can observers learn from inside their world?](../papers/relay-2026-12-28b/README.md)**
 
 Start with the [programme overview](programme-overview.md). In [R309](../papers/relay-2026-12-28b/R309.md) two devices give a perfect echo. Turn a corner and they disagree. In [R326](../papers/relay-2026-12-28b/R326.md) the question reaches published trapped-ion data. Can two figures be read as summaries of the same measurements?

@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Between ticks · R329 · The Bounded Observer</title>
+<meta name="description" content="Compare two finite quantum clocks with the same whole-tick motion. Change the time and the labels to see which observations distinguish them.">
+<style>
+:root{--ink:#163a35;--muted:#4c655f;--line:#cddad2;--paper:#f5f5ee;--a:#006c68;--b:#ae4119}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1110px,93%);margin:auto;padding:1.65rem 0 3rem}
+header, .split, .keys, .preset, .legend{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
+header{padding-bottom:.8rem;border-bottom:1px solid var(--line)}
+.eyebrow,header{font-size:.78rem;text-transform:uppercase;letter-spacing:.11em;font-weight:750}
+header span{color:var(--muted)}
+h1,h2,p{margin:0}
+h1{font:normal clamp(2.3rem,5.5vw,4.2rem)/1.09 Georgia,serif;letter-spacing:-.04em;margin:1.2rem 0 .65rem}
+.intro{font-size:clamp(1rem,2vw,1.14rem);max-width:53rem;margin-bottom:1.2rem;color:var(--muted)}
+.experiment{background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.top{background:#edf3ed;padding:1rem 1.3rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+fieldset{margin:0;border:0;padding:0;min-width:0}
+legend{font-size:.86rem;font-weight:680;margin-bottom:.3rem;padding:0}
+.keys{gap:.25rem;justify-content:start}
+label, button{cursor:pointer;color:inherit;font:inherit}
+button,.keys span{display:inline-flex;align-items:center;justify-content:center;padding:.42rem .85rem;min-height:42px;background:#fff;border:1px solid #9fb5ab;border-radius:7px;font-weight:650}
+button:hover,.keys span:hover{border-color:var(--ink);background:#e8f1ec}
+.keys input{position:absolute;opacity:0;width:1px;height:1px}
+.keys input:checked+span,button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+button:focus-visible,input:focus-visible,.keys input:focus-visible+span{outline:3px solid #3860bb;outline-offset:3px}
+.keys span{font:600 1.03rem ui-monospace,monospace;letter-spacing:.1em}
+.top .hint{max-width:24rem}
+.hint,.muted{font-size:.9rem;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1.7fr 1fr}
+.plot,.data{min-width:0;padding:1.3rem}
+.data{border-left:1px solid var(--line)}
+h2{font:normal 1.55rem/1.2 Georgia,serif;letter-spacing:-.02em;margin-bottom:.45rem}
+.legend{justify-content:start;gap:1.2rem;font-size:.88rem;font-weight:650}
+.a{color:var(--a)}.b{color:var(--b)}
+.legend span:before{content:"";display:inline-block;width:1.7rem;border-top:3px solid;vertical-align:middle;margin-right:.4rem}
+.legend .b:before{border-top-style:dashed}
+svg{display:block;width:100%;height:clamp(225px,25vw,296px);font:12px system-ui,sans-serif;color:var(--muted);touch-action:pan-y;cursor:crosshair}
+.time{font-size:1.15rem;font-weight:700}
+#now{font-family:ui-monospace,monospace;color:var(--a)}
+input[type=range]{width:100%;margin:.1rem 0;height:36px;accent-color:var(--ink);cursor:pointer}
+.preset{display:grid;grid-template-columns:repeat(7,1fr);gap:.28rem}
+.preset button{font-size:.9rem;padding:.35rem .12rem}
+table{border-collapse:collapse;font-size:1rem;width:100%;text-align:right;margin:.6rem 0 1.25rem}
+th,td{border-bottom:1px solid var(--line);padding:.75rem .28rem}
+thead th{font-size:.85rem}tbody td{font-weight:650}
+th:first-child{text-align:left}
+tbody tr.selected{background:#edf3ed}
+tr button{min-width:44px;padding:.32rem .65rem}
+.score{background:#173d37;color:white;padding:1rem 1.15rem;border-radius:12px}
+.score strong{display:block;font:normal 2.6rem/1.3 Georgia,serif;font-variant-numeric:tabular-nums}
+.score p{font-size:.9rem;color:#e5f1ea}
+#meaning{margin-top:.95rem;font-size:.97rem}
+.science{margin:1.5rem auto;display:grid;grid-template-columns:1fr 1fr;gap:2.2rem}
+.science p{color:var(--muted);font-size:.97rem}
+details{background:white;border:1px solid var(--line);padding:1rem 1.3rem;border-radius:12px}
+summary{cursor:pointer;font-weight:700}
+details p{margin-top:.65rem;max-width:55rem}
+.formula{font-family:Georgia,serif;font-size:1.13rem}
+footer{margin-top:1.5rem;display:flex;flex-wrap:wrap;gap:1.4rem}
+a{color:var(--a);text-underline-offset:4px;font-weight:650}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:850px){
+ .grid,.science{grid-template-columns:1fr}
+ .science{gap:1rem}
+ .data{border-top:1px solid var(--line);border-left:0}
+ .top,.plot,.data{padding:1rem}
+ .top .hint{max-width:none;order:3;flex-basis:100%}
+ .top{gap:.6rem}
+ th,td{padding:.5rem .25rem}
+}
+@media(max-width:470px){
+ main{padding-top:.9rem;width:94%}
+ .plot,.data,.top{padding:.84rem}
+ h2{font-size:1.38rem}
+ .legend{gap:.4rem}.legend span:before{width:1rem}.legend span{font-size:.77rem}
+ .time{font-size:1rem}
+ .keys span{padding:.3rem .68rem}
+ .hint,.muted,.legend{font-size:.83rem}
+ header{font-size:.69rem}
+ .preset button{font-size:.8rem}
+}
+</style>
+</head>
+<body>
+<main>
+<header>The Bounded Observer <span>R329 &nbsp; / &nbsp; Finite model</span></header>
+<h1>Between two ticks</h1>
+<p class="intro">At every whole tick these clocks apply exactly the same operation. Give one frequency an extra turn per tick and watch what happens between readings.</p>
+<noscript>This interactive comparison requires JavaScript. The <a href="Weights.md">written example</a> gives the exact results.</noscript>
+<section class="experiment" aria-label="Compare clock readings">
+<div class="top">
+<fieldset><legend>Labels at ticks 0, 1 and 2</legend>
+<div class="keys">
+<label><input type="radio" name="word" id="full" value="012" checked><span>012</span></label>
+<label><input type="radio" name="word" id="merged" value="001"><span>001</span></label>
+</div></fieldset>
+<p id="wordInfo" class="hint"></p>
+<button type="button" id="reset">Reset</button>
+</div>
+<div class="grid">
+<div class="plot">
+<h2>Chance of reading <span id="symbol">2</span></h2>
+<div class="legend"><span class="a">Centered <strong id="readA"></strong></span><span class="b">Extra turn <strong id="readB"></strong></span></div>
+<svg id="plot" role="img" aria-labelledby="curveDescription"></svg>
+<p class="sr" id="curveDescription"></p>
+<div class="split time"><label for="time">Read at <output id="now" for="time">0.50</output> ticks</label><span class="muted" id="status"></span></div>
+<input id="time" min="0" max="3" type="range" step="0.01" value="0.5" aria-describedby="tip">
+<div id="presets" class="preset" role="group" aria-label="Whole and half ticks"></div>
+<p id="tip" class="hint" style="margin-top:.65rem">Select a time above or use the arrow keys on the slider. Each point represents a separate launch and one final reading.</p>
+</div>
+<div class="data">
+<h2>Predicted readings</h2>
+<p class="hint">Choose a label to trace it on the graph.</p>
+<table><caption class="sr">Probabilities of each label at the selected time</caption>
+<thead><tr><th scope="col">Label</th><th scope="col" class="a">Centered</th><th scope="col" class="b">Extra turn</th></tr></thead>
+<tbody id="rows"></tbody></table>
+<div class="score"><span class="eyebrow">Identify the clock</span>
+<strong id="success">94.44%</strong>
+<p>Best chance of a correct guess from one label, if the clocks are equally likely.</p></div>
+<p id="meaning"></p>
+<div class="sr" aria-live="polite" aria-atomic="true" id="announce"></div>
+</div>
+</div>
+</section>
+<section class="science" aria-label="Physical interpretation">
+<div><h2>What changes?</h2>
+<p>Both clocks have three orthogonal positions. Their frequencies in radians per tick are −2π/3, 0 and 2π/3. The second clock raises the middle frequency to 2π. A whole turn restores its phase. At half a tick it reverses the sign of that part of the wave.</p></div>
+<div><h2>What must the reader supply?</h2>
+<p>The same pure starting state, a calibrated label measurement and an independent way to read between ticks. Every integer step has the same unitary U for both clocks. No test restricted to those steps can tell them apart. These curves are predictions for this model.</p></div>
+</section>
+<details><summary>How the numbers are calculated</summary>
+<p>Write s for the read time and j for a position, numbered 0, 1 or 2. The two outer frequencies combine to give the real amplitude term A.</p>
+<p class="formula">A = 2 cos(2π(s − j)/3)</p>
+<p class="formula">Centered probability = (A + 1)² / 9</p>
+<p class="formula">Extra-turn probability = (A² + 2A cos(2πs) + 1) / 9</p>
+<p>Add the probabilities of positions carrying the same label. For each possible reading, guess the clock that assigns it the greater probability. With equal priors the resulting success probability is half the sum of those larger probabilities.</p>
+</details>
+<footer><a href="Weights.md">Interpolation proof</a><a href="Spectral.md">Spectral assumptions</a><a href="Checks.md">Reproduce the checks</a></footer>
+</main>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const svg=el("plot"),slider=el("time"),ticks=[0,.5,1,1.5,2,2.5,3];
+const A="#006c68",B="#ae4119";
+let word="012",label="2",width,height,X,Y;
+function predict(t){
+ const r=Array.from({length:Number(word[2])+1},()=>[0,0]);
+ for(let j=0;j<3;j++){
+   const a=2*Math.cos(2*Math.PI*(t-j)/3),b=Math.cos(2*Math.PI*t);
+   r[word[j]][0]+=(a+1)**2/9;
+   r[word[j]][1]+=(a*a+2*a*b+1)/9;
+ }
+ return r.map(row=>row.map(p=>Math.min(1,Math.max(0,p))));
+}
+const pct=p=>(100*p).toFixed(2)+"%";
+function draw(){
+ width=svg.clientWidth;height=svg.clientHeight;
+ if(!width||!height)return;
+ X=t=>44+(width-62)*t/3;Y=v=>height-31-(height-53)*v;
+ svg.setAttribute("viewBox","0 0 "+width+" "+height);
+ let part="";
+ for(const y of [0,.25,.5,.75,1]){
+   part+='<path d="M44 '+Y(y)+'H'+X(3)+'" stroke="#d7e1da"/><text x="36" y="'+(Y(y)+4)+'" text-anchor="end" fill="#4c655f">'+y*100+'%</text>';
+ }
+ for(const t of ticks){
+   part+='<path d="M'+X(t)+' 22V'+Y(0)+'" stroke="#d5dfda" '+(t%1?'stroke-dasharray="2 4"':'')+'/><text x="'+X(t)+'" y="'+(height-9)+'" text-anchor="middle" fill="#4c655f">'+t+'</text>';
+ }
+ const lines=["",""];
+ for(let i=0;i<=600;i++){
+   const t=i/200,row=predict(t)[label];
+   for(let b=0;b<2;b++)lines[b]+=(i?"L":"M")+X(t).toFixed(2)+" "+Y(row[b]).toFixed(2);
+ }
+ svg.innerHTML=part+'<path id="centerCurve" d="'+lines[0]+'" stroke="'+A+'" stroke-width="3" fill="none"/><path id="extraCurve" d="'+lines[1]+'" stroke="'+B+'" stroke-width="2.8" stroke-dasharray="7 4" fill="none"/><g id="marker"></g>';
+ update();
+}
+function update(){
+ const t=Number(slider.value),r=predict(t),row=r[label];
+ const score=r.reduce((sum,q)=>sum+Math.max(...q),0)/2;
+ el("now").textContent=t.toFixed(2);
+ slider.setAttribute("aria-valuetext",t.toFixed(2)+" ticks");
+ el("status").textContent=t%1===0?"Whole tick":t%1===.5?"Half tick":"Between ticks";
+ el("success").textContent=pct(score);
+ el("symbol").textContent=label;
+ el("readA").textContent=pct(row[0]);el("readB").textContent=pct(row[1]);
+ for(const b of el("presets").children)b.setAttribute("aria-pressed",Number(b.value)===t);
+ r.forEach(([p,q],i)=>{
+   el("a"+i).textContent=pct(p);el("b"+i).textContent=pct(q);
+   el("pick"+i).setAttribute("aria-pressed",String(i)===label);
+   el("pick"+i).closest("tr").classList.toggle("selected",String(i)===label);
+ });
+ if(t%1===0)el("meaning").textContent="Both clocks show "+word[t%3]+" with certainty. The same agreement holds at every whole tick.";
+ else if(t===.5)el("meaning").textContent="Guess the extra turn on reading "+word[2]+". Otherwise guess the centered clock. That works 17 times in 18 on average.";
+ else if(score<.50000001)el("meaning").textContent="The displayed labels give no advantage at this time.";
+ else el("meaning").textContent="Guess the extra turn on "+r.map(([p,q],i)=>q>p+1e-12?String(i):null).filter(x=>x!==null).join(" or ")+". Otherwise guess the centered clock.";
+ el("announce").textContent="At "+t+" ticks, "+r.map(([p,q],i)=>"label "+i+" has probabilities "+pct(p)+" and "+pct(q)).join(". ")+". Best guess "+pct(score);
+ el("curveDescription").textContent="Probability of label "+label+" over three ticks. The curves agree at each integer. At "+t+" ticks, centered "+pct(row[0])+", extra turn "+pct(row[1])+".";
+ const x=X(t),v=Y(row[0]),w=Y(row[1]);
+ el("marker").innerHTML='<path d="M'+x+' 10V'+(height-24)+'" stroke="#18322e" stroke-width="1.5"/><circle cx="'+x+'" cy="'+v+'" r="6.5" stroke="'+A+'" stroke-width="3" fill="white"/><path d="M'+x+' '+(w-5)+'l5 5 -5 5 -5 -5Z" fill="'+B+'" stroke="white"/>';
+}
+function choose(next){
+ word=next;label=word[2];
+ el("wordInfo").textContent=word==="012"?"Three positions, three distinct readings. Try the first half tick, then compare the next whole tick.":"Positions 0 and 1 now share a label. Their probabilities add. Compare the readings at 1.50 ticks.";
+ el("rows").replaceChildren();
+ for(let i=0;i<=Number(word[2]);i++){
+   const tr=document.createElement("tr");
+   tr.innerHTML='<th scope="row"><button type="button" id="pick'+i+'" aria-label="Plot label '+i+'">'+i+'</button></th><td class="a" id="a'+i+'"></td><td class="b" id="b'+i+'"></td>';
+   tr.querySelector("button").onclick=()=>{label=String(i);draw()};
+   el("rows").append(tr);
+ }
+ draw();
+}
+for(const t of ticks){
+ const b=document.createElement("button");
+ b.type="button";b.value=t;b.textContent=t;b.setAttribute("aria-label","Read at "+t+" ticks");
+ b.onclick=()=>{slider.value=t;update()};
+ el("presets").append(b);
+}
+for(const b of document.querySelectorAll('input[name="word"]'))b.onchange=()=>choose(b.value);
+slider.oninput=update;
+el("reset").onclick=()=>{slider.value=.5;el("full").checked=true;choose("012")};
+svg.onclick=e=>{slider.value=Math.max(0,Math.min(3,3*(e.clientX-svg.getBoundingClientRect().left-44)/(width-62))).toFixed(2);update()};
+window.addEventListener("resize",draw);
+choose(document.querySelector('input[name="word"]:checked').value);
+</script>
+</body>
+</html>

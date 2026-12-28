@@ -1,5 +1,9 @@
 # What changed through 28 December 2026
 
+## Can a reader tell whether two maps describe the same world?
+
+The [R327–R333 collection](../papers/relay-2026-12-28c/README.md) adds seven studies, four interactive demonstrations and [280 supporting Lean statements](../proofs/relay327.md). Try the [two-triangle test](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R333/index.html) or read the [whole programme and remaining gaps](programme-overview.md). The studies include rival geometries and a limit on fixed, repeatable controls. The physical interpretation remains open.
+
 ## Can a world explain its own observers?
 
 [The full programme](programme-overview.md) traces the path from a law for round trips to what a person can learn, change and share. [R252–R308](../papers/relay-2026-12-28/README.md) add 57 studies, 57 interactive models and [1,629 supporting Lean statements](../proofs/relay252.md). A [memory task](../papers/relay-2026-12-28/R300.md) forces an algebra that can govern motion if the device answers by moving. A [moving reader](../papers/relay-2026-12-28/R308.md) recovers more by pausing. Both invite a harder question. Which actions can that world itself supply?

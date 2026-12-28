@@ -50,8 +50,16 @@ ACCESS_TITLE = f"R{ACCESS_STUDIES[0]}–R{ACCESS_STUDIES[-1]} · Which records c
 IDENTIFY = "papers/relay-2026-12-28b"
 IDENTIFY_STUDIES = range(309, 327)
 IDENTIFY_TITLE = f"R{IDENTIFY_STUDIES[0]}–R{IDENTIFY_STUDIES[-1]} · What can the apparatus itself reveal?"
-RELAY_LIBRARIES = {"relay141", "relay192", "relay237", "relay252", "relay309"}
+COMPARE = "papers/relay-2026-12-28c"
+COMPARE_STUDIES = range(327, 334)
+COMPARE_TITLE = f"R{COMPARE_STUDIES[0]}–R{COMPARE_STUDIES[-1]} · What can two records reveal together?"
+RELAY_LIBRARIES = {"relay141", "relay192", "relay237", "relay252", "relay309", "relay327"}
 REPORT_LIBRARIES = RELAY_LIBRARIES | {"return", "observation", "holding", "signal", "idalab"}
+# The R332 archive keeps the earlier study for independent replay. Verify
+# the source and its compiler report against the canonical pair in R331.
+COMPARE_COPIES = {
+    f"{COMPARE}/Inside-R332/R331/Angle.lean": f"{COMPARE}/Inside-R331/Angle.lean",
+}
 # The standalone repeats use numbered filenames. Keep both copies of R266
 # as independent checks, crediting its declarations only at the original.
 ACCESS_COPIES = {
@@ -163,6 +171,11 @@ LIBS = [
      "R324–R325 study what counts of hidden states tell us about dynamics and the return of a recording device. "
      "R326 checks algebraic identities used to audit estimates from shared observations. "
      "Lean covers selected mathematical steps. Each study describes its model, additional arguments and tests."),
+    ("relay327", COMPARE_TITLE, COMPARE, "",
+     "R327 and R328 ask how much a memory must contain at launch and whether its source influenced it. "
+     "R329 and R330 explore motion between ticks and the physical cost of recording a difference. "
+     "R331–R333 ask when two observers share a geometry and what becomes visible by comparing neighbouring readings. "
+     "Lean checks selected implications. The physical dynamics, calibration and experimental interpretation require separate arguments."),
     ("idalab", "IDA · Value of an additional observation", "apps/ida-lab", "",
      "Conditional bounds on a binary choice. Choice uses cue laws and losses. Reach uses group counts. Choice.Choice bounds the effect of changing offer probabilities and the possible advantage over the better constant action. Match.Timing compares a timing rule with a random schedule that matches the probability of an early offer within each group. ReturnChoice checks the ceiling on selective prompting and inequalities used with published correlations. ReturnCode counts the answers recoverable from a fixed note and a finite state. SideRecord checks exact reconstruction when either coordinate may return. The timing replay uses synthetic events. Pairings bounds what separate outcome counts can tell us about the same people. Wear includes the cost of wearing a device. Asking allows the question itself to change who returns. Pause bounds what follows when a possible report can differ from the experience in quiet. Invitation compares rules chosen before missing outcomes are known. Frozen treats the uncertainty in a sample. Silence asks what a person can infer from the absence of an offer. Benefit to people remains an empirical question."),
 ]
@@ -201,6 +214,26 @@ SPECIAL.update({
     "Inside-R325.Actuate": "Switch detuning, copying and return bounds",
     "Inside-R325.Cycle": "Three moments and the possible values of a positive transfer",
     "Inside-R325.Seam": "Recovering ranks from power sums and interchanging space and time",
+    "Inside-R327.Delay": "Entropy, purity and capacity bounds for a delayed disagreement",
+    "Inside-R327.Grow": "Growth of the span of successive images under a fixed linear map",
+    "Inside-R328.Energy": "Readout sectors and a bound on the cost of a reliable record",
+    "Inside-R328.Hold": "Independence of clock images before a delayed readout",
+    "Inside-R328.Ledger": "Periods of a readable sequence and the room needed to realise it",
+    "Inside-R328.Return": "From the exchange law to bounds on returns and distinguishable histories",
+    "Inside-R329.Stable": "Bounds on deviations from minimal variance and half-tick probabilities",
+    "Inside-R329.Weights": "Reconstructing a state between samples from spectral weights",
+    "Inside-R330.Arc": "Limits on transfer during a switch over a quarter arc",
+    "Inside-R330.Pair": "Four readings, additive costs and a bound on transfer",
+    "Inside-R331.Angle": "Triangle defects, aggregation and the algebra of a speed ratio",
+    "Inside-R332.Bound": "Lower bounds on memory for reversible recording",
+    "Inside-R332.Build": "A permutation attaining the minimum memory for a finite update",
+    "Inside-R332.Choice": "Algebraic restrictions on sharing a reading after adding a site",
+    "Inside-R332.Sector": "Minimum memory for each readout label",
+    "Inside-R332.Share": "Three-site response identities under specified derivative conditions",
+    "Inside-R333.Kernel": "Freely prepared displays and limits on one repeated operation",
+    "Inside-R333.Median": "Symmetric rank weights, replacement totals and the middle reading",
+    "Inside-R333.Rigid": "From reciprocal responses to a quadratic squared length",
+    "Inside-R333.Sharp": "Sharp calibration inequalities for finite mixtures of modes",
 })
 EXPLANATIONS = {
     "scale": "A constant factor passes through a finite sum.",
@@ -376,7 +409,8 @@ def scan(path, lib):
     if ident in REPORT_LIBRARIES:
         need(not BANNED.search(text),f"{path} contains a disallowed proof command.")
         need(set(REPORTED_DEFS.get(path,())) <= definitions, "Missing reported definition: "+path)
-        if path in {ORIGIN, IDENTIFY+"/Inside-R324/Cut.lean"}:
+        if path in {ORIGIN, IDENTIFY+"/Inside-R324/Cut.lean",
+                    COMPARE+"/Inside-R328/Return.lean", COMPARE+"/Inside-R333/Kernel.lean"}:
             need("InsideKernel.Law" in imports, "Expected imported law: "+path)
     source = dict(path=path,library=ident,module=module,role=role,title=title,imports=imports,
                   sha256=hashlib.sha256(raw.encode()).hexdigest(),lines=len(raw.splitlines()),
@@ -395,7 +429,7 @@ def measure_log(path):
 
 
 def check_measure(path, rows, printed):
-    # A few chapters request the reports in a different order from the proofs.
+    # Some chapters, including R333 Kernel, request reports in a different order from the proofs.
     # The names must agree one-to-one, with the log in #print order.
     names = [row["name"] for row in rows]
     names.extend(REPORTED_DEFS.get(path,()))
@@ -462,7 +496,7 @@ def build():
     editions = (renewal, "papers/motion-2026-12-23/", MEASURE+"/", RETURNS+"/")
     def normalized(p):
         return (ROOT/p).read_text(encoding="utf-8").encode("utf-8")
-    copies = SIGNAL_COPIES | DETECTOR_COPIES | ACCESS_COPIES
+    copies = SIGNAL_COPIES | DETECTOR_COPIES | ACCESS_COPIES | COMPARE_COPIES
     for copy,original in copies.items():
         need(copy in discovered and original in discovered, "Missing source or copy: "+copy)
         need(normalized(copy)==normalized(original), "Reused source changed: "+copy)
@@ -553,10 +587,11 @@ def build():
     def new_relay(row):
         return row["library"] == "relay141" and int(row["module"].split(".")[0].split("-R")[-1]) >= 165
     all_names = Counter(r["name"] for r in results)
-    through_access = Counter(r["name"] for r in results if r["library"] != "relay309")
-    through_response = Counter(r["name"] for r in results if r["library"] not in {"relay252","relay309"})
-    through_detector = Counter(r["name"] for r in results if r["library"] not in {"relay237","relay252","relay309"})
-    earlier = [r for r in results if r["library"] not in {"relay192","relay237","relay252","relay309"}]
+    through_identify = Counter(r["name"] for r in results if r["library"] != "relay327")
+    through_access = Counter(r["name"] for r in results if r["library"] not in {"relay309","relay327"})
+    through_response = Counter(r["name"] for r in results if r["library"] not in {"relay252","relay309","relay327"})
+    through_detector = Counter(r["name"] for r in results if r["library"] not in {"relay237","relay252","relay309","relay327"})
+    earlier = [r for r in results if r["library"] not in {"relay192","relay237","relay252","relay309","relay327"}]
     through_relay = Counter(r["name"] for r in earlier)
     spellings = Counter(r["name"] for r in earlier if not new_relay(r))
     before_signal = Counter(r["name"] for r in earlier if r["library"]!="signal" and not new_relay(r))
@@ -571,7 +606,8 @@ def build():
             (row["library"]=="relay192" and through_detector[row["name"]]>1) or
             (row["library"]=="relay237" and through_response[row["name"]]>1) or
             (row["library"]=="relay252" and through_access[row["name"]]>1) or
-            (row["library"]=="relay309" and all_names[row["name"]]>1)):
+            (row["library"]=="relay309" and through_identify[row["name"]]>1) or
+            (row["library"]=="relay327" and all_names[row["name"]]>1)):
             row["lean_name"] = row["name"]
             row["name"] += " ("+row["module"]+")"
     lookup = {r["name"]:r for r in results}
@@ -658,6 +694,7 @@ def landing(d):
     measure = sum(t["library"]=="measure" for t in rows)
     holding = [t for t in rows if t["library"]=="holding"]
     signal = [t for t in rows if t["library"]=="signal"]
+    compare = sum(t["library"]=="relay327" for t in rows)
     identify = sum(t["library"]=="relay309" for t in rows)
     access = sum(t["library"]=="relay252" for t in rows)
     response = sum(t["library"]=="relay237" for t in rows)
@@ -670,6 +707,8 @@ def landing(d):
         f"**{len(d['files'])} source files · {len(rows)-private:,} public theorems and lemmas · {private} private helpers**","",
         "Find a precise statement, see which programme claims cite it, and identify its workflow or local checks. "
         "Every declaration link opens its first line. Read the premises in the source before using the result.","",
+        f"[{COMPARE_TITLE}](relay327.md) · [{compare:,} named results](relay327.md#lean-sources) · "
+        f"[Study guides and checks](relay327.md#guides-and-checks) · [R333 the middle reading](../{COMPARE}/Inside-R333/README.md)","",
         f"[{IDENTIFY_TITLE}](relay309.md) · [{identify:,} named results](relay309.md#lean-sources) · "
         f"[Study guides and checks](relay309.md#guides-and-checks) · [R323 the moving switch](../{IDENTIFY}/Inside-R323/README.md)","",
         f"[{ACCESS_TITLE}](relay252.md) · [{access:,} named results](relay252.md#lean-sources) · "
@@ -772,6 +811,11 @@ def landing(d):
         ("Which matrices satisfy the counting law in a finite room?", "Cut324.integer_room"),
         ("When do three moments force a strictly positive list to be constant?", "Cycle325.full_returns"),
         ("What term remains when pairs from the same batch are excluded?", "Reference326.batch_term"),
+        ("What rules out separate additive costs for two settings?", "Pair330.separable"),
+        ("How much memory can a reversible update need over a fixed duration?", "Build332.buildOptimal"),
+        ("Which displays can be prepared by choosing a different operation for each setting?", "Kernel333.arbitrary_displays"),
+        ("What limits a single repeated operation tracking a rising target?", "Kernel333.reading_ceiling"),
+        ("Which squared lengths survive reciprocal responses under the differentiated triangle law?", "Rigid333.fromResponses"),
         ("Can one sum recover two digits when either one is supplied later?", "SideRecord.sumWorks"),
         ("In the three-meter game, what advantage does delaying the measurement guarantee?", "BO100.Delay.advantage"),
         ("In the proposed model, how do record swaps change the overlap?", "LinkEcho.product_law"),
@@ -907,6 +951,41 @@ def page(d,lib):
                     "The R numbers identify studies in reading order. R44 and R45 have no Lean files. "
                     "Module headings include the source folder to distinguish independent builds. "
                     "Each report records the axioms used when the study was compiled. Rebuilding this directory checks the reports against the source print lists without rerunning Lean.", ""])
+    if lib["id"]=="relay327":
+        names = {t["name"]:t for t in d["theorems"] if t["library"]=="relay327"}
+        top.extend([
+            f"[Read the collection](../{src}/README.md) · [Find a study](#guides-and-checks) · "
+            "[Browse declarations](#lean-sources) · [Earlier studies](relay309.md)", "",
+            "## What does the proof establish?", "",
+            f"**What did the reader already know?** {loc(names['Return328.packing'])} bounds the total "
+            "weight of orthogonal alternatives under the stated overlap conditions. "
+            f"[R328](../{src}/Inside-R328/Source.md) gives the separate argument comparing a prepared "
+            "copy with a reader that can consult the source.", "",
+            f"**Which measurements can show an interaction?** {loc(names['Pair330.separable'])} "
+            "characterises when four values are sums of two independent contributions. "
+            f"[R330](../{src}/Inside-R330/Four.md) specifies the chain, the switch and the time needed "
+            "to distinguish the two arrangements.", "",
+            f"**How large must the memory be?** {loc(names['Build332.lower'])} and "
+            f"{loc(names['Build332.buildOptimal'])} give a lower bound and a matching permutation "
+            "for a deterministic update read out through a fixed number of steps. The minimum is the "
+            "initial state count plus the duration times the number of states with no predecessor.", "",
+            f"**What can the observer prepare?** {loc(names['Kernel333.arbitrary_displays'])} allows "
+            "any distribution on finitely many pointers if the operation can be chosen separately for each setting. "
+            f"{loc(names['Kernel333.reading_ceiling'])} bounds the rise of a monotone target tracked at every "
+            "tick by a fixed finite unitary and trace readout. The rise cannot exceed twice the uniform error.", "",
+            f"**Where does geometry enter?** {loc(names['Rigid333.fromResponses'])} derives a quadratic "
+            "squared length from specified derivative identities, homogeneity and reciprocity. "
+            f"[R333](../{src}/Inside-R333/Rigid.md) explains where the cosine law enters. "
+            f"The [comparison of neighbouring rankings](../{src}/Inside-R333/Orders.md) is a separate "
+            "mathematical construction and exact calculation.", "",
+            "## Checking the directory", "",
+            "The builder matches each source declaration to an axiom query and checks the saved report "
+            "in query order. A fresh Lean run requires the study instructions. R328 and R333 use "
+            "the original InsideKernel.Law module. The R331 source and report in the R332 replay kit "
+            "are checked against their originals and counted only once.", "",
+            relay_guides(files, src, COMPARE_STUDIES), "",
+            "## Lean sources", "",
+            f"**{len(files)} sources · {len(names):,} theorems and lemmas**", ""])
     if lib["id"]=="relay309":
         names = {t["name"]:t for t in d["theorems"] if t["library"]=="relay309"}
         counted = next(t for t in d["theorems"] if t["library"]=="one-law" and

@@ -19,12 +19,13 @@ import discovery as d
 import observation as obs
 import holding as saved
 import signals140 as signal
+import relay327 as records327
 
 START = '<!-- observation:begin -->'
 END = '<!-- observation:end -->'
 
 
-def signal_panel(profile):
+def signal_panel(profile, count327):
     base=d.PAGE_OF if profile else ''
     read=base+signal.READ
     site=d.BASE
@@ -33,13 +34,26 @@ def signal_panel(profile):
     waves=base+'papers/relay-2026-12-26/'
     latest=base+'papers/relay-2026-12-27/'
     reader=base+'papers/relay-2026-12-28/'
+    shared=base+records327.ROOT
     new=base+'papers/relay-2026-12-28b/'
     image=(d.RAW if profile else '')+'site/media/r308-timing.svg'
-    text=f"""## What would a theory of everything have to show?
+    text=f"""## How could you tell whether you and I see the same world?
 
 **The goal is to explain the world and the observers it contains from one mathematical starting point.** Every clock, memory and measuring instrument must be possible under the laws it helps us discover. The programme asks which features of reality follow from that requirement and where an extra physical assumption still enters.
 
 [**The whole programme in one guide**]({base}docs/programme-overview.md) · [The starting law]({base}papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L257) · [Assumptions]({base}docs/assumptions.md) · [Claims and failures]({base}docs/claims.md)
+
+## When every local comparison agrees
+
+**R333 · Pick any triangle on a six-by-six grid that wraps around at the edges.** Rank its three readings from low to high. Two models predict exactly the same chance for each of the six possible orders. Even the exact probabilities for every triangle, taken separately, leave the models tied.
+
+Now look at the two triangles sharing a diagonal **in the same trial**. For each, ask where its third reading falls relative to the two shared readings. Below both, between them or above both? In one model the answers differ with probability **11/18**. In the other they **never** differ.
+
+[**Try the comparison**]({site}records/Inside-R333/index.html) · [Read R333]({shared}R333.md) · [Calibrate with right angles]({shared}Inside-R333/Calibration.md) · [How a triangle enters the mathematics]({shared}R332.md) · [Can two waves share a geometry?]({base}docs/relay327/README.md)
+
+This is a calculation on two constructed worlds. To use it in ours, an observer needs a way to calibrate the readings and keep the two records together. Deriving the laws of motion that make such an observer possible remains an open problem.
+
+[**All {len(records327.ENTRIES)} studies from R327 to R333**]({shared}README.md) · [{count327:,} supporting Lean statements]({base}proofs/relay327.md) · [Reproduction checks]({shared}CHECKS.md) · [Browse by question]({site}records.html#records327)
 
 ## Can a record reveal the law that made it?
 
@@ -55,7 +69,7 @@ def signal_panel(profile):
 
 **The hardest question is how the observer prepares the test.** The starting theorem tells us when finite quantum matrices describe the returns. A complete account must also explain which experiments a person inside the world can build, what they can remember and how another person can check the result.
 
-[**Read the 18 new studies**]({new}README.md) · [355 supporting Lean statements]({base}proofs/relay309.md) · [Run the checks]({new}CHECKS.md) · [Browse the experiments]({site}records.html#records309)
+[**Read all 18 studies from R309 to R326**]({new}README.md) · [355 supporting Lean statements]({base}proofs/relay309.md) · [Run the checks]({new}CHECKS.md) · [Browse the experiments]({site}records.html#records309)
 
 ## Can a reader learn more by looking less often?
 
@@ -524,9 +538,10 @@ def update(target, profile, total, count25, index, check):
         before = re.sub(r' · \[R252–R\d+\]\(papers/relay-2026-12-28/README.md\)', '', before)
         before = re.sub(r'Explore the research through \d+ December','Explore the research through 28 December',before)
         before = re.sub(r' · \[R309–R\d+\]\(papers/relay-2026-12-28b/README.md\)', '', before)
-        before = before.replace(' · [Search the proofs]', f' · [R141–R191](papers/relay-2026-12-25/README.md) · [R192–R236](papers/relay-2026-12-26/README.md) · [R237–R251](papers/relay-2026-12-27/README.md) · [R252–R308](papers/relay-2026-12-28/README.md) · [R309–R{signal.CURRENT}](papers/relay-2026-12-28b/README.md) · [Search the proofs]')
+        before = re.sub(r' · \[R327–R\d+\]\(papers/relay-2026-12-28c/README.md\)', '', before)
+        before = before.replace(' · [Search the proofs]', f' · [R141–R191](papers/relay-2026-12-25/README.md) · [R192–R236](papers/relay-2026-12-26/README.md) · [R237–R251](papers/relay-2026-12-27/README.md) · [R252–R308](papers/relay-2026-12-28/README.md) · [R309–R326](papers/relay-2026-12-28b/README.md) · [R327–R{signal.CURRENT}]({records327.ROOT}README.md) · [Search the proofs]')
     old, lab = headline(profile,count25).split('**[IDA · Recoverability Lab]',1)
-    latest = signal_panel(profile)+'\n\n<details>\n<summary>IDA · Human decisions and the recoverability lab</summary>\n\n### How would a person use a record?\n\n**[IDA · Recoverability Lab]'+lab+'\n\n</details>\n\n<details>\n<summary>R117–R127 · The cost of keeping the first answer</summary>\n\n'+old.strip()+'\n\n</details>'
+    latest = signal_panel(profile,records327.proof_count(index))+'\n\n<details>\n<summary>IDA · Human decisions and the recoverability lab</summary>\n\n### How would a person use a record?\n\n**[IDA · Recoverability Lab]'+lab+'\n\n</details>\n\n<details>\n<summary>R117–R127 · The cost of keeping the first answer</summary>\n\n'+old.strip()+'\n\n</details>'
     if profile:
         previous = f'[R102–R116 · Earlier clock studies]({obs.READ_URL}README.md) · [Research catalogue]({d.BASE}records.html#holding)'
     else:

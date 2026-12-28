@@ -116,28 +116,41 @@ def validate():
         scripts=re.findall(r'<script\b[^>]*>.*?</script>',original,re.S | re.I)
         assert scripts and all(tag in mirror for tag in scripts),lab
         assert f'../../records.html#R{number}' in mirror and f'relay-2026-12-28/Inside-R{number}/index.html' in mirror,lab
-    records=R/'papers/relay-2026-12-28b'
-    for doc in ('README.md','R309-R326.md','CHECKS.md'):
-        assert (records/doc).is_file(),doc
-    assert (R/'proofs/relay309.md').is_file()
-    added.append((records.parent,records.parent/'Bounded-Observer-R309-R326.zip.sha256'))
     portal=(R/'site/records.html').read_text(encoding='utf8')
-    for number in range(309,327):
-        folder=f'Inside-R{number}'
-        run(f'papers/{records.name}/{folder}/verify.py','--portable')
-        added.append((records,records/f'Bounded-Observer-R{number}.zip.sha256'))
-        assert (records/f'R{number}.md').is_file() and (records/f'R{number}-checks.txt').is_file(), number
-        assert f'id="R{number}"' in portal and f'{records.name}/R{number}.md' in portal,number
-        lab=Path(folder)/'index.html'
-        linked=f'href="records/{lab.as_posix()}"' in portal
-        assert linked==(records/lab).is_file(),lab
-        if not linked:
-            continue
-        original=(records/lab).read_text(encoding='utf8')
-        mirror=(R/'site/records'/lab).read_text(encoding='utf8')
-        scripts=re.findall(r'<script\b[^>]*>.*?</script>',original,re.S | re.I)
-        assert scripts and all(tag in mirror for tag in scripts),lab
-        assert f'../../records.html#R{number}' in mirror and f'{records.name}/{lab.as_posix()}' in mirror,lab
+    def embedded(name):
+        tag=f'<script type="application/json" id="{name}">'
+        return json.loads(portal.split(tag,1)[1].split('</script>',1)[0])
+    indexed=Counter(item[0] for item in embedded('inventory22'))
+    terms=embedded('terms24')
+    assert not any(path.startswith('Inside-R332/R331/') for path in indexed), 'R331 listed twice'
+    for first,last,suffix in ((309,326,'b'),(327,333,'c')):
+        records=R/f'papers/relay-2026-12-28{suffix}'
+        span=f'R{first}-R{last}'
+        for doc in ('README.md',f'{span}.md','CHECKS.md'):
+            assert (records/doc).is_file(),doc
+        assert (R/f'proofs/relay{first}.md').is_file()
+        added.append((records.parent,records.parent/f'Bounded-Observer-{span}.zip.sha256'))
+        for number in range(first,last+1):
+            folder=f'Inside-R{number}'
+            run(f'papers/{records.name}/{folder}/verify.py','--portable')
+            added.append((records,records/f'Bounded-Observer-R{number}.zip.sha256'))
+            assert (records/f'R{number}.md').is_file() and (records/f'R{number}-checks.txt').is_file(), number
+            assert f'id="R{number}"' in portal and f'{records.name}/R{number}.md' in portal,number
+            for path in (f'R{number}.md',f'{folder}/README.md'):
+                assert indexed[path]==1 and terms[path],path
+            for source in (records/folder).glob('*.lean'):
+                path=source.relative_to(records).as_posix()
+                assert indexed[path]==1,path
+            lab=Path(folder)/'index.html'
+            linked=f'href="records/{lab.as_posix()}"' in portal
+            assert linked==(records/lab).is_file(),lab
+            if not linked:
+                continue
+            original=(records/lab).read_text(encoding='utf8')
+            mirror=(R/'site/records'/lab).read_text(encoding='utf8')
+            scripts=re.findall(r'<script\b[^>]*>.*?</script>',original,re.S | re.I)
+            assert scripts and all(tag in mirror for tag in scripts),lab
+            assert f'../../records.html#R{number}' in mirror and f'{records.name}/{lab.as_posix()}' in mirror,lab
     run('apps/ida-lab/Invitation/verify.py','--portable')
     added.append((ida,ida/'IDA-Choice.zip.sha256'))
     for name in ('Pairings','Asking','Wear','Pause','Frozen','Silence'):

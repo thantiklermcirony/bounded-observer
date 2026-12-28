@@ -1,8 +1,10 @@
 # Lean proof directory
 
-**1445 source files · 16,275 public theorems and lemmas · 19 private helpers**
+**1465 source files · 16,555 public theorems and lemmas · 19 private helpers**
 
 Find a precise statement, see which programme claims cite it, and identify its workflow or local checks. Every declaration link opens its first line. Read the premises in the source before using the result.
+
+[R327–R333 · What can two records reveal together?](relay327.md) · [280 named results](relay327.md#lean-sources) · [Study guides and checks](relay327.md#guides-and-checks) · [R333 the middle reading](../papers/relay-2026-12-28c/Inside-R333/README.md)
 
 [R309–R326 · What can the apparatus itself reveal?](relay309.md) · [355 named results](relay309.md#lean-sources) · [Study guides and checks](relay309.md#guides-and-checks) · [R323 the moving switch](../papers/relay-2026-12-28b/Inside-R323/README.md)
 
@@ -100,6 +102,11 @@ Find a precise statement, see which programme claims cite it, and identify its w
 | Which matrices satisfy the counting law in a finite room? | [`integer_room`](../papers/relay-2026-12-28b/Inside-R324/Cut.lean#L206) |
 | When do three moments force a strictly positive list to be constant? | [`full_returns`](../papers/relay-2026-12-28b/Inside-R325/Cycle.lean#L60) |
 | What term remains when pairs from the same batch are excluded? | [`batch_term`](../papers/relay-2026-12-28b/Inside-R326/Reference.lean#L17) |
+| What rules out separate additive costs for two settings? | [`separable`](../papers/relay-2026-12-28c/Inside-R330/Pair.lean#L20) |
+| How much memory can a reversible update need over a fixed duration? | [`buildOptimal`](../papers/relay-2026-12-28c/Inside-R332/Build.lean#L240) |
+| Which displays can be prepared by choosing a different operation for each setting? | [`arbitrary_displays`](../papers/relay-2026-12-28c/Inside-R333/Kernel.lean#L154) |
+| What limits a single repeated operation tracking a rising target? | [`reading_ceiling`](../papers/relay-2026-12-28c/Inside-R333/Kernel.lean#L253) |
+| Which squared lengths survive reciprocal responses under the differentiated triangle law? | [`fromResponses`](../papers/relay-2026-12-28c/Inside-R333/Rigid.lean#L111) |
 | Can one sum recover two digits when either one is supplied later? | [`sumWorks`](../apps/ida-lab/Coordination/SideRecord.lean#L34) |
 | In the three-meter game, what advantage does delaying the measurement guarantee? | [`advantage`](../papers/return-2026-12-24/R100/Delay/Delay.lean#L83) |
 | In the proposed model, how do record swaps change the overlap? | [`product_law`](../proofs/echo/LinkEcho.lean#L83) |
@@ -158,6 +165,7 @@ Find a precise statement, see which programme claims cite it, and identify its w
 | [R237–R251 · What a finite detector can distinguish](relay237.md) | 15 | 343 | 0 | [Guides and checks](relay237.md#guides-and-checks) |
 | [R252–R308 · Which records can a finite observer recover?](relay252.md) | 57 | 1629 | 0 | [Guides and checks](relay252.md#guides-and-checks) |
 | [R309–R326 · What can the apparatus itself reveal?](relay309.md) | 28 | 355 | 0 | [Guides and checks](relay309.md#guides-and-checks) |
+| [R327–R333 · What can two records reveal together?](relay327.md) | 20 | 280 | 0 | [Guides and checks](relay327.md#guides-and-checks) |
 | [IDA · Value of an additional observation](idalab.md) | 15 | 110 | 0 | [Assumptions and replay](../apps/ida-lab/README.md) |
 
 The [programme ledger](../docs/claims.md) has 497 claims. Of these, 51 refer explicitly to 163 distinct declarations. [The crosswalk](claims.md) retains the difference between full and partial coverage. Uncited lemmas can still support a cited result. Link echo and IDA have separate checks outside the ledger.

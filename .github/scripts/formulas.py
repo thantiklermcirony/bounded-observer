@@ -116,6 +116,8 @@ def pages(write=False):
     # stale or missing reading page. --write updates only their reading copies.
     build = runpy.run_path(str(ROOT / "docs/relay252/build.py"))["build"]
     routes = build(to_github, write=write)
+    waves = runpy.run_path(str(ROOT / "docs/relay327/build.py"))["build"]
+    routes.update(waves(to_github, write=write))
     rendered = set(routes.values())
     for path in sorted(ROOT.rglob("*.md")):
         name = path.relative_to(ROOT).as_posix()

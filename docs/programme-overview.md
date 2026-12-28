@@ -1,6 +1,6 @@
 # Can a world explain the observers who live in it?
 
-**Daniel John Murray · The Bounded Observer · Programme overview through R326 · 28 December 2026**
+**Daniel John Murray · The Bounded Observer · Programme overview through R333 · 28 December 2026**
 
 [Try the detector](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R308/index.html) · [Read the founding law](../papers/one-law-2026-12-17/THE_ONE_LAW.md) · [Follow the studies](reading-order.md) · [Check the claims](claims.md) · [Find a proof](../proofs/README.md)
 
@@ -8,7 +8,29 @@ The aim is a **theory of everything from inside the world**. A person can keep o
 
 There is a second half to the question. The world we infer must itself be able to build the clock, carry the signal, power the instrument, preserve a memory and support the person asking the question. **Can one set of laws account for both the observations and the observers who make them?**
 
-The sharpest result so far identifies exactly when a system of round trips has a finite quantum representation. The hardest remaining step is to select the dynamics. We can already construct different worlds that pass some remarkably demanding tests. Their differences tell us where to look next.
+## How close is the programme?
+
+**The project has a starting theorem and several ways to connect it to observations. The central missing step is a law of change that works for the apparatus, its surroundings and the observer at once.** A theory can end up looking quite different from a formula for every particle and still give a precise answer to a human question. Which differences in the world could anyone inside it ever know?
+
+The latest result shows why that question has teeth. Imagine a map of 36 places. You have an exact account of how the readings on any three neighbouring places rank from lowest to highest. A friend has an apparently identical map. You can check every triangle, repeat as often as you like and agree perfectly. You still have one reason to doubt that you see the same world.
+
+[**Try the comparison**](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R333/index.html). Keep two triangles in view at the same moment. Their shared edge gives you two landmarks. For each outside point ask whether its reading lies below both, between them or above both. In one model the two answers differ **11 times in 18** on average. In the other they **always match**. Both predictions are exact in the [constructed example](../papers/relay-2026-12-28c/Inside-R333/Orders.md). Even knowing all the individual probabilities could never have restored the missing information about which observations went together.
+
+There is a limit in the other direction too. If we hand a device a new setting for each question, the [founding law allows any programmed probability list](../papers/relay-2026-12-28c/Inside-R333/Kernel.md). The answer can have been put into the controls. Yet one finite, closed, reversible quantum apparatus repeating three fixed commands cannot follow the proposed scaling rule indefinitely with error below two thirds in the worst case. This is why we now ask the proposed world to supply the experiment itself.
+
+### Which steps really connect?
+
+| Link | What follows | What we still supply |
+|---|---|---|
+| Journeys to comparisons | A finite matrix representation gives a real inner product on distinguishable combinations of journeys. | The rule for composing and weighting returns. Access to all the desired combinations. |
+| Comparisons to angles | In [R333](../papers/relay-2026-12-28c/Inside-R333/Middle.md), keeping each old share under subdivision selects the middle of three for an informative, polarity-symmetric rank reader. A [calibrated probe](../papers/relay-2026-12-28c/Inside-R333/Calibration.md) turns that frequency into an angle. | One common ranking, the subdivision rule, a linear probe and tests of calibration. |
+| Angles to a common map | A [response law](../papers/relay-2026-12-28c/Inside-R332/Shares.md) or a separate [tolerance argument](../papers/relay-2026-12-28c/Inside-R333/Middle.md) gives the same local triangle formula. | The new premises need justification. [Rivals](../papers/relay-2026-12-28c/Inside-R333/Intersection.md) preserve local readings, and a reference that works for each pair separately can fail for all three at once. |
+| Map to motion | In [R331](relay327/Flat.md) an equilibrium built from those triangles matches long-wave speeds for two fields. | A two-dimensional network, reciprocal couplings, masses, a common clock and the process preparing equilibrium. |
+| Motion to a durable record | [R330](../papers/relay-2026-12-28c/Inside-R330/Marks.md) gives a finite model with its own switch and readable memory. [R327–R329](../papers/relay-2026-12-28c/From-records-to-motion-R329.md) ask how to distinguish a live observation from a prepared answer. | The state at launch, permitted controls, time available and the cost of preparing another run. |
+
+Read this table in either direction. Going down it, ask what a model lets an observer do. Going up, ask which premises a successful observation actually establishes. Each change of model is a place where the final argument still needs a proof or a measurement. Two routes to the same formula are encouraging. They are independent physical evidence only if their inputs are established independently.
+
+[Latest seven studies](../papers/relay-2026-12-28c/README.md) · [Argument in one sitting](../papers/relay-2026-12-28c/R327-R333.md) · [Which steps are formal](../proofs/relay327.md) · [Reproduce the results](../papers/relay-2026-12-28c/CHECKS.md)
 
 ## The whole argument in one journey
 
@@ -26,7 +48,7 @@ A person sees something, forms an expectation, chooses a test and leaves a recor
 
 This also puts apparent paradoxes on a precise footing. A quantum signal can lose interference while the device has no readable transcript of its history. The question “has a measurement happened?” blends two tests. Ask separately whether a phase can be recovered and whether a second observer can read the result. [R299](relay252/Inside-R299/Record.md) and [R325](../papers/relay-2026-12-28b/Inside-R325/Memory.md) give examples where the distinction matters. The examples leave the broader interpretation of quantum measurement open.
 
-[**Latest argument, R309–R326**](../papers/relay-2026-12-28b/R309-R326.md) · [Try changing the clock](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R322/index.html) · [Formal coverage](../proofs/relay309.md)
+[**Earlier argument, R309–R326**](../papers/relay-2026-12-28b/R309-R326.md) · [Try changing the clock](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R322/index.html) · [Formal coverage](../proofs/relay309.md)
 
 ## A first experiment
 
@@ -78,7 +100,7 @@ A flat map works when it preserves the comparisons the task needs. The error wou
 
 ## Where the physical interpretation breaks
 
-The newest studies test three plausible shortcuts.
+R309–R326 test three plausible shortcuts.
 
 * **A correct ratio can conceal a completely wrong response.** [R311](../papers/relay-2026-12-28b/R311.md) reproduces a ratio from gravity but assigns an energy cost to a change of coordinates. [R314](../papers/relay-2026-12-28b/R314.md) finds a reversible way to supply the weights while the proposed coupling still fails. [R318](../papers/relay-2026-12-28b/R318.md) separates what happens eventually from what an observer can see in time.
 * **Two models can agree because we permit too much recalibration.** In [R321](../papers/relay-2026-12-28b/R321.md), twelve readings give 3 versus 4 on the smallest array tested. The distinction survives a shared change of instrument. If the instrument can change independently at every frequency, the first model can also give 4.
@@ -94,17 +116,22 @@ The newest studies test three plausible shortcuts.
 
 These tests have different purposes. None confirms the proposed account of nature as a whole. [Compare the programme with alternatives](../compare/README.md).
 
-## The next decisive comparison
+## What would count as closure?
 
-Start with the [two laws that agree on every clock tick](../papers/relay-2026-12-28b/Inside-R322/Alias.md). In [R323](../papers/relay-2026-12-28b/Inside-R323/Two.md), two durations can identify hidden dynamics under restrictions on the switch, preparation and rank. A [counter with extra memory](../papers/relay-2026-12-28b/Inside-R323/Future.md) can agree twice and fail on the third occasion. Even a correct answer stored in a device can [fail to reach a separate pointer](../papers/relay-2026-12-28b/Inside-R323/Meter.md).
+The goal is one account of the world that includes the people doing the accounting. It could take the form of a rule that fixes what any two physical observers can agree on, leaving equivalent descriptions of what neither can distinguish. That possibility has a hard test. **Every remaining freedom must either make no difference to any physically available observation, or have its value explained or measured.** If two viable worlds predict different joint readings, the choice between them is still open.
 
-Now require both rivals to build their own experiment under the same explicit resource constraints.
+Four tasks follow. They depend on one another, so counting papers does not measure the distance remaining.
 
-1. Specify which initial differences the observer can prepare. Include the switch, reference clock, power supply and memory in the dynamics. Justify any upper bound on hidden memory independently of the results.
-2. Fix a later intervention and the quantity to be read before fitting the earlier records. Include all unsuccessful attempts and charge both models for the energy, time and state of the apparatus.
-3. Require a second observer to read the result. If a difference survives, identify the physical assumption that causes it. If the models agree, prove the scope of that agreement and name the extra resource that would separate them.
+1. **Derive one dynamics.** Specify the starting state or the allowed family, the interactions and the changes an observer may induce. Show how clocks, matter, measurement and the common geometry arise under those same rules. Where alternatives survive, say which possible observation distinguishes them.
+2. **Recover this universe quantitatively.** Account for the measured particle spectrum and interactions, the strength and universality of gravity and cosmic evolution. Identify every constant, scale and boundary condition still taken from data. A two-dimensional wave example cannot establish these results.
+3. **Put living observers back in.** Establish when the contents of a record become necessary to the persistence of its carrier, how such systems arise, and what makes self-modelling and subjective experience possible. State what is measured and what is assumed about experience.
+4. **Let independent evidence decide.** Fix the preparation, predicted readings, uncertainty and competing explanations in advance. A simpler derivation of known physics would be valuable. When two proposals disagree, follow the comparison through to an actual measurement.
 
-A first application would revisit whether one common motion law follows from optimal memory. [R300](relay252/Inside-R300/Motion.md) supplies a fourth setting to distinguish rivals. [R306](relay252/Inside-R306/Dynamics.md) explains why the source might anticipate the question. These are proposed tests. A world that builds one successful apparatus is still a long way from explaining the observed particles, gravity, cosmology, evolution and conscious life in one system.
+### The next decisive comparison
+
+Start with the [two neighbouring triangles](../papers/relay-2026-12-28c/Inside-R333/Orders.md). Build the common comparison, its switch, a clock, a blank memory and another reader into the same finite evolution. Limit the time and available memory equally for both rival worlds. Change one input after launch to test whether the record depends on the source. Publish failures as well as successes. Then ask whether the same dynamics supplies [the common wave geometry](relay327/Winding.md).
+
+A demonstration that can be programmed either way leaves the issue unsettled. A derivation that excludes a rival under a clearly justified resource constraint would move the argument forward. If both survive, the useful result is the least additional comparison that can separate them. The [clock counterexample](../papers/relay-2026-12-28b/Inside-R323/Future.md) shows why any bound on hidden memory needs its own evidence.
 
 ## What that would mean for us
 
@@ -114,6 +141,8 @@ The observer has a place in these equations as a physical participant. A person 
 
 ## How to audit the claim of progress
 
-The [ledger](claims.md) contains **497 selected claims**. Of 279 proved under their premises, 40 are machine-checked in full, 11 in part and 228 on paper. A further 87 are derivations awaiting checks, 65 are hypotheses and 66 are failed extensions. The [proof directory](../proofs/README.md) counts **16,275 public declarations across 1,445 Lean files**, including supporting lemmas. Those counts measure different things. Neither gives a percentage of completion.
+R327–R333 add [280 supporting statements](../proofs/relay327.md) across 20 Lean files. The embedded replay copy of R331 counts once. The new written derivations remain open to independent scrutiny and are outside the selected ledger.
 
-[Assumptions](assumptions.md) · [Read the equations for R298–R308](relay252/README.md) · [Previous 57 studies](../papers/relay-2026-12-28/README.md) · [Latest 18 studies](../papers/relay-2026-12-28b/README.md) · [Which steps Lean checks](../proofs/relay309.md) · [Reproduction guide](../papers/relay-2026-12-28b/CHECKS.md) · [Whole library](library.html)
+The [ledger](claims.md) contains **497 selected claims**. Of 279 proved under their premises, 40 are machine-checked in full, 11 in part and 228 on paper. A further 87 are derivations awaiting checks, 65 are hypotheses and 66 are failed extensions. The [proof directory](../proofs/README.md) counts **16,555 public declarations across 1,465 Lean files**, including supporting lemmas. Those counts measure different things. Neither gives a percentage of completion.
+
+[Assumptions](assumptions.md) · [Read the equations for R298–R308](relay252/README.md) · [Previous 57 studies](../papers/relay-2026-12-28/README.md) · [R309–R326](../papers/relay-2026-12-28b/README.md) · [Which steps Lean checks](../proofs/relay309.md) · [Reproduction guide](../papers/relay-2026-12-28b/CHECKS.md) · [Whole library](library.html)
