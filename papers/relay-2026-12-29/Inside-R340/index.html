@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can a swap fool the observer? · Bounded Observer R340</title>
+<style>
+:root{color-scheme:light;--ink:#18333a;--muted:#4b6366;--green:#076b63;--teal:#138576;--orange:#a34521;--line:#c7d4cf;--wash:#e7f1ed}
+*{box-sizing:border-box}
+body{margin:0;background:#f6f5f0;color:var(--ink);font:16px/1.48 system-ui,-apple-system,sans-serif}
+main{max-width:1090px;margin:auto;padding:23px 30px 34px}
+header,nav,.row,.pair,.legend,.controls{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header,.row,.pair{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding-bottom:14px}
+.brand{display:flex;gap:10px;align-items:center}
+.brand svg{width:32px;height:26px}
+.brand,.eyebrow{color:#305f60;font-size:12px;line-height:1.35;letter-spacing:.11em;font-weight:700;text-transform:uppercase}
+nav{gap:17px}
+a{color:#075f5b;text-underline-offset:4px;text-decoration-thickness:1px;font-size:14px}
+a:hover{text-decoration-thickness:2px}
+h1,h2{margin:0;font:normal 29px/1.12 Georgia,serif;letter-spacing:-.025em}
+h1{font-size:clamp(37px,5.1vw,56px);margin:22px 0 10px;letter-spacing:-.04em}
+p{margin:8px 0}
+#lead{color:var(--muted);max-width:840px;font-size:17px;line-height:1.52}
+button,input,summary{cursor:pointer}
+button{border:1px solid #91aba8;background:white;border-radius:7px;padding:9px 13px;color:#23474c;font:600 14px/1.3 system-ui,sans-serif;min-height:40px}
+button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+button:hover{border-color:var(--green)}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ce6332;outline-offset:3px}
+.switch{display:flex;gap:7px;margin:23px 0 12px}
+.switch button{font-size:15px;padding:11px 14px;display:flex;align-items:center;gap:9px;text-align:left}
+.switch b{font-size:12px;color:#527376;letter-spacing:.06em}
+.switch [aria-pressed=true] b{color:#a8ddd3}
+[hidden]{display:none!important}
+.panel{background:#fff;display:grid;grid-template-columns:minmax(0,1.8fr) minmax(280px,1fr);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+article,aside{padding:25px 26px;min-width:0}
+aside{background:var(--wash);display:flex;flex-direction:column;justify-content:center}
+article p{color:var(--muted)}
+.controls{gap:5px}
+.controls button{min-width:44px}
+.label,label{font-size:15px;font-weight:650}
+.output,output,.big,.pair b,.legend{font-variant-numeric:tabular-nums}
+output{font-size:18px;color:var(--green);font-weight:650}
+.divider{border-top:1px solid var(--line);padding-top:16px;margin-top:18px}
+.big{color:var(--green);font-size:clamp(40px,4.6vw,53px);line-height:1.2;letter-spacing:-.05em;font-weight:620;margin:6px 0}
+.note{color:var(--muted);font-size:14px}
+.measure{margin-bottom:14px}
+.pair{border-top:1px solid #b5cdc5;padding:10px 0;gap:6px}
+.pair span{font-size:14px}
+.pair b{font-size:17px;font-weight:650}
+.explain{border-top:1px solid #b5cdc5;padding-top:13px;margin:0}
+.legend{margin-top:8px;font-size:13px;gap:6px 18px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.line{height:0;width:21px;border-top:3px solid var(--teal)}
+.line.blocked{border-top:3px dashed var(--orange)}
+#diagram{display:block;width:100%;height:108px}
+.levels{display:flex;justify-content:space-between;margin-top:12px;color:var(--muted);font-size:13px}
+.levels span{font-weight:650}
+#direction button,#denominator button{flex:1;padding:9px 6px;font-size:14px}
+#direction,#denominator{margin-top:12px}
+#denominator{margin-top:0;margin-bottom:16px}
+#story{margin:13px 0 0;color:var(--ink);font-size:15px}
+input[type=range]{width:100%;height:32px;margin:2px 0 8px;accent-color:var(--green)}
+.track{height:24px;width:100%;border-radius:5px;overflow:hidden;background:repeating-linear-gradient(125deg,#efd3c4 0 6px,#f8e6dd 6px 10px);display:flex;margin:7px 0 12px}
+.track b{background:var(--teal);display:block;height:100%}
+.track.fade b{background:#527677}
+.missing{color:var(--orange)}
+footer{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin:19px 2px 12px;font-size:15px}
+footer p{color:var(--muted);margin:4px 0}
+details{border-top:1px solid var(--line);padding-top:12px;margin-top:13px;color:var(--muted);font-size:15px}
+summary{font-weight:650;color:var(--green);padding:5px 0}
+details p{max-width:860px}
+@media(max-width:800px){main{padding:18px}article,aside{padding:20px}.panel{grid-template-columns:minmax(0,1fr)}.big{font-size:42px}#lead{font-size:16px}h2{font-size:27px}footer{gap:16px}}
+@media(max-width:530px){main{padding:14px}.brand,.eyebrow{font-size:11px}.brand{gap:7px}header{gap:8px}header nav{gap:14px}.switch{margin-top:18px;gap:6px}.switch button{flex:1;gap:6px;padding:9px 7px;font-size:14px}.switch b{display:none}article,aside{padding:16px}.big{font-size:40px}h2{font-size:25px}article p,aside p{font-size:15px}.controls button{font-size:14px;min-width:38px;padding:9px 10px}.label,label{font-size:14px}#direction button,#denominator button{font-size:13px}.legend{gap:5px 11px}.levels{font-size:12px}footer{grid-template-columns:1fr;gap:12px;margin:15px 1px}.note{font-size:14px}.row{gap:6px}}
+@media(max-width:355px){main{padding:11px}.switch button{font-size:13px;padding:9px 5px;justify-content:center}article,aside{padding:13px}.controls button{min-width:35px;padding:9px 7px}h1{font-size:34px}h2{font-size:23px}.levels{font-size:11px}.legend{font-size:12px}.legend .line{width:15px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="brand">
+    <svg aria-hidden="true" viewBox="0 0 32 26" fill="none" stroke-width="2.6" stroke-linecap="round">
+      <path stroke="#128273" d="M4 6C17 6 15 20 28 20"/><path stroke="#af512a" d="M4 20C17 20 15 6 28 6"/>
+      <g fill="#18333a"><circle cx="4" cy="6" r="3"/><circle cx="4" cy="20" r="3"/><circle cx="28" cy="6" r="3"/><circle cx="28" cy="20" r="3"/></g>
+    </svg>
+    Bounded Observer · R340
+  </div>
+  <nav aria-label="Study"><a href="README.md">Study guide</a><a href="Catalyst.md">Read the proof</a></nav>
+</header>
+<h1>Can a swap fool the observer?</h1>
+<p id="lead">One system drops to a lower energy level as another rises. Did the first lose exactly what the second gained? Try two ways a successful swap can hide unequal energy gaps.</p>
+<div class="switch" role="group" aria-label="Choose an experiment">
+  <button id="battery" aria-pressed="true" aria-controls="first"><b>01</b> Hidden battery</button>
+  <button id="loss" aria-pressed="false" aria-controls="second"><b>02</b> Missing launches</button>
+</div>
+<div id="first">
+ <section class="panel" aria-labelledby="heading1">
+  <article>
+   <h2 id="heading1">Who pays the difference?</h2>
+   <p>The gaps are unequal. A battery covers the difference by moving one step. Each starting level is equally likely.</p>
+   <div class="row divider">
+    <span class="label">Battery levels</span>
+    <div id="sizes" class="controls" role="group" aria-label="Battery levels">
+     <button data-count="2" aria-pressed="false">2</button><button data-count="4" aria-pressed="false">4</button><button data-count="8" aria-pressed="false">8</button><button data-count="16" aria-pressed="true">16</button>
+    </div>
+   </div>
+   <div class="controls" id="direction" role="group" aria-label="Direction of exchange">
+     <button id="up" aria-pressed="true">Battery gains energy</button><button id="down" aria-pressed="false">Battery gives energy</button>
+   </div>
+   <div class="levels"><span>Empty</span>Starting battery level<span>Full</span></div>
+   <svg id="diagram" role="img" aria-label="Battery outcomes by starting level"></svg>
+   <div class="legend"><span><i class="line"></i> Swap</span><span><i class="line blocked"></i> No swap</span><span>Top to bottom</span></div>
+   <p id="story"></p>
+  </article>
+  <aside aria-live="polite">
+   <div class="measure">
+    <div class="eyebrow">Successful swaps</div>
+    <div class="big" id="swaps"></div>
+    <div id="fraction"></div>
+   </div>
+   <div class="pair"><span>Reach the finish</span><b>100%</b></div>
+   <div class="pair"><span>Phase signal</span><b>0</b></div>
+   <p class="explain">Mix both directions equally and the battery looks unchanged. Separate them and the energy shift appears. The count alone never tests whether both directions can still interfere.</p>
+  </aside>
+ </section>
+ <footer>
+   <div><strong>Why the battery looks reset</strong><p>One direction leaves the bottom level empty and doubles the top level’s probability. The other direction reverses that pattern. The average hides both changes.</p></div>
+   <div><strong>What the phase test asks</strong><p>Can the two directions still interfere after the swap? Here the battery keeps different records of them. The interference signal vanishes even when nearly every swap succeeds.</p></div>
+ </footer>
+</div>
+<div id="second" hidden>
+ <section class="panel" aria-labelledby="heading2">
+  <article>
+   <h2 id="heading2">Who got counted?</h2>
+   <p>This device has no battery. A swap and arrival at the finish happen together. Increase the mismatch to see which launches never enter the final sample.</p>
+   <div class="row divider">
+    <label for="gap">Mismatch / coupling</label><output id="ratio" for="gap"></output>
+   </div>
+   <input id="gap" type="range" min="0" max="300" step="5" value="100" aria-describedby="time">
+   <div id="presets" class="controls" role="group" aria-label="Preset mismatch">
+    <button data-value="0" aria-pressed="false">Equal</button><button data-value="100" aria-pressed="true">1 ×</button><button data-value="300" aria-pressed="false">3 ×</button>
+   </div>
+   <div class="divider">
+     <div class="row"><span class="label">Every launch</span><span class="output">100%</span></div>
+     <div class="track fade" aria-hidden="true"><b style="width:100%"></b></div>
+     <div class="row"><span class="label">Arrive and swap</span><b class="output" id="arrive"></b></div>
+     <div class="track" aria-hidden="true"><b id="arriveBar"></b></div>
+     <div class="row note missing"><span>Miss the finish</span><b class="output" id="miss"></b></div>
+   </div>
+   <p id="time" class="note">For each setting, the observer looks at the first peak in arrivals.</p>
+  </article>
+  <aside aria-live="polite">
+   <div id="denominator" class="controls" role="group" aria-label="Count swaps among">
+    <button id="arrivals" aria-pressed="true">Arrivals only</button><button id="all" aria-pressed="false">All launches</button>
+   </div>
+   <div class="measure">
+    <div id="reportLabel" class="eyebrow"></div>
+    <div class="big" id="reported"></div>
+    <div id="filterText"></div>
+   </div>
+   <div class="pair"><span>All-launch phase signal</span><b id="signal"></b></div>
+   <p id="conclusion" class="explain"></p>
+  </aside>
+ </section>
+ <footer>
+   <div><strong>What the observer discarded</strong><p>Keeping only arrivals is called postselection. It makes this device look perfect at every setting. Switch to all launches to restore the missing cases.</p></div>
+   <div><strong>Why the first experiment differs</strong><p>Every launch reached the finish in the battery model. There, counting all launches still left the hidden energy transfer to explain.</p></div>
+ </footer>
+</div>
+<details>
+ <summary>What the mathematics says</summary>
+ <p>The two systems have energies ±a and ±b. The opposite-sign states have energies a − b and b − a. Swapping them therefore requires an energy change of 2|a − b|. The first model uses exactly this battery spacing. With D equally likely levels, the swap fraction is (D − 1)/D.</p>
+ <p>In the second model the slider sets x = |a − b|/κ, with coupling κ. At the first arrival peak, the swap fraction and the phase signal |Γ| both equal 1/(1 + x²). The missed fraction is x²/(1 + x²). Keeping only arrivals makes the apparent swap fraction one.</p>
+ <p><strong>The positive test.</strong> If every launch reaches the selected finish and the phase signal is nonzero, the gaps must match under the assumptions in the proof. These include calibrated energies at the start and finish and a maximally mixed auxiliary. Zero signal alone leaves the question open.</p>
+</details>
+<p class="note">These are calculated probabilities for two finite quantum models. No experimental measurements are shown.</p>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const pressed=(button,state)=>button.setAttribute("aria-pressed",String(state));
+const group=(id,chosen)=>$(id).querySelectorAll("button").forEach(b=>pressed(b,b===chosen));
+const pct=x=>Number((100*x).toFixed(2))+"%";
+let levels=16, direction=1, arrivalsOnly=true;
+
+function draw(){
+  const svg=$("diagram"), w=svg.clientWidth;
+  if(!w) return;
+  svg.setAttribute("viewBox","0 0 "+w+" 108");
+  const step=(w-28)/(levels-1), radius=Math.min(5.2,step*.25);
+  const x=i=>14+i*step;
+  let paths="",dots="";
+  function dot(cx,cy,r,fill,stroke){
+    return '<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="1.7"/>';
+  }
+  for(let i=0;i<levels;i++){
+    const j=Math.max(0,Math.min(levels-1,i+direction));
+    const from=x(i),to=x(j), ok=j!==i, ink=ok?"#138576":"#a34521";
+    const angle=-Math.atan2(to-from,82)*180/Math.PI;
+    paths+='<g class="route" data-start="'+i+'" data-end="'+j+'"><title>Level '+i+' to '+j+(ok?", swap":", no swap")+'</title>';
+    paths+='<path d="M '+from+' 13 L '+to+' 95" stroke="'+ink+'" stroke-width="1.9" '+(ok?'':'stroke-dasharray="5 4"')+'/>';
+    paths+='<path fill="'+ink+'" d="M-4 -4 L0 4 L4 -4 Z" transform="translate('+((from+to)/2)+' 54) rotate('+angle+')"/></g>';
+    dots+=dot(from,13,radius,ink,ink);
+    const landing=(direction===1?i:levels-1-i);
+    if(landing===0) dots+=dot(from,95,radius,"#fff","#8da49e");
+    else if(landing===levels-1) dots+=dot(from,95,radius+2,"#fff","#a34521")+dot(from,95,radius-1,"#138576","#138576");
+    else dots+=dot(from,95,radius,"#138576","#138576");
+  }
+  svg.innerHTML=paths+dots;
+  svg.setAttribute("aria-label",levels+" starting levels. All but the "+(direction===1?"full":"empty")+" battery move one step "+(direction===1?"higher":"lower")+".");
+}
+function batteryView(){
+  $("swaps").textContent=pct(1-1/levels);
+  $("fraction").textContent=(levels-1)+" of "+levels+" starting levels allow a swap.";
+  $("story").textContent=direction===1?
+    "A full battery cannot take another step up. The dashed path stays at the top energy level.":
+    "An empty battery cannot take another step down. The dashed path stays at the bottom energy level.";
+  draw();
+}
+function lossView(){
+  const value=Number($("gap").value),x=value/100,r=1/(1+x*x);
+  $("ratio").textContent=x.toFixed(2);
+  $("gap").setAttribute("aria-valuetext",x.toFixed(2)+" times the coupling");
+  $("arrive").textContent=pct(r);
+  $("miss").textContent=pct(1-r);
+  $("arriveBar").style.width=(r*100)+"%";
+  $("signal").textContent=r.toFixed(3);
+  $("reportLabel").textContent=arrivalsOnly?"Swaps among arrivals":"Swaps among all launches";
+  $("reported").textContent=pct(arrivalsOnly?1:r);
+  $("filterText").textContent=!x?"Every launch reaches the finish.":arrivalsOnly?
+    "This report excludes "+pct(1-r)+" of all launches.":"This report includes the launches that missed the finish.";
+  $("conclusion").textContent=!x?
+    "Here every launch arrives and the phase signal is positive. Together these observations establish equal gaps in this model.":
+    "A phase signal survives, but some launches miss the finish. The two observations required to establish equal gaps do not occur together.";
+  $("presets").querySelectorAll("button").forEach(b=>pressed(b,Number(b.dataset.value)===value));
+}
+function show(first){
+  $("first").hidden=!first;
+  $("second").hidden=first;
+  pressed($("battery"),first);
+  pressed($("loss"),!first);
+  if(first) batteryView(); else lossView();
+}
+$("battery").onclick=()=>show(true);
+$("loss").onclick=()=>show(false);
+$("sizes").querySelectorAll("button").forEach(b=>b.onclick=()=>{
+  levels=Number(b.dataset.count);
+  group("sizes",b);
+  batteryView();
+});
+["up","down"].forEach(id=>$(id).onclick=()=>{
+  direction=id==="up"?1:-1;
+  group("direction",$(id));
+  batteryView();
+});
+["arrivals","all"].forEach(id=>$(id).onclick=()=>{
+  arrivalsOnly=id==="arrivals";
+  group("denominator",$(id));
+  lossView();
+});
+$("gap").oninput=lossView;
+$("presets").querySelectorAll("button").forEach(b=>b.onclick=()=>{
+  $("gap").value=b.dataset.value;
+  lossView();
+});
+window.addEventListener("resize",draw);
+if(window.ResizeObserver) new ResizeObserver(draw).observe($("diagram"));
+show(true);
+</script>
+</body>
+</html>

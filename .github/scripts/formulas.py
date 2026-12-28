@@ -118,6 +118,8 @@ def pages(write=False):
     routes = build(to_github, write=write)
     waves = runpy.run_path(str(ROOT / "docs/relay327/build.py"))["build"]
     routes.update(waves(to_github, write=write))
+    drafts = runpy.run_path(str(ROOT / "docs/relay334/build.py"))["build"]
+    routes.update(drafts(to_github, write=write))
     rendered = set(routes.values())
     for path in sorted(ROOT.rglob("*.md")):
         name = path.relative_to(ROOT).as_posix()

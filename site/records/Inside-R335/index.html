@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Closing the triangle · Bounded Observer R335</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172d37;--muted:#506673;--line:#d2deda;--green:#006758;--paper:#fcfdf9;--a:#007869;--b:#ae4c22;--c:#6153a8}
+body{margin:0;background:#f1f4ee;color:var(--ink);font:15px/1.52 "Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1152px;margin:auto;padding:18px 30px 48px}
+header,nav,.tools,.row,.between,.buttons,.legend,.pre,.ports,.rotate{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.between,.tools{justify-content:space-between}
+header{border-bottom:1px solid #cad6d2;padding-bottom:13px}
+header b,.tag{font-size:11px;font-weight:750;letter-spacing:.14em;text-transform:uppercase}
+header b{display:flex;align-items:center;gap:8px}
+header svg{width:25px;height:25px}
+a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:3px}
+nav{gap:20px;font-size:14px}
+h1,h2,p{margin:0}
+h1{font:normal clamp(34px,4.2vw,58px)/1.03 Georgia,serif;letter-spacing:-.036em}
+.intro{margin:23px 0 21px}
+.intro p{color:var(--muted);font-size:16px;max-width:79ch;margin-top:10px}
+button,input{font:inherit;color:var(--ink);font-variant-numeric:tabular-nums}
+button,input[type=number]{border:1px solid #becdc8;background:var(--paper);border-radius:7px;font-size:14px}
+button{cursor:pointer;min-height:38px;font-weight:600;padding:7px 13px}
+button:hover{background:#e5f0eb}
+button[aria-pressed=true]{background:#e2f2eb;border-color:#18806b;color:#095448}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #dc822c;outline-offset:3px}
+button.primary{background:var(--green);color:white;border-color:var(--green)}
+button.primary:hover{background:#004c44}
+button:disabled{opacity:.56;cursor:default}
+input[type=number]{padding:5px 4px;width:67px;height:38px;text-align:center}
+.controls,article,.results,details{background:var(--paper);border:1px solid var(--line);border-radius:15px}
+.controls{padding:14px 19px 13px}
+.ports,.buttons,.pre{gap:8px}
+.ports label{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:15px}
+.a{color:var(--a)}.b{color:var(--b)}.c{color:var(--c)}
+.pre button{font-size:13px;padding:6px 12px;min-height:35px}
+.hint,.sub,footer{color:var(--muted);font-size:13px}
+.sub{margin:8px 0 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:15px}
+article{min-width:0;display:flex;flex-direction:column;padding:19px 20px}
+h2{font:normal 27px/1.16 Georgia,serif;letter-spacing:-.025em}
+.tag{color:var(--green);display:block;margin-bottom:5px}
+article p,.results p{color:var(--muted);line-height:1.42;margin:7px 0 13px;font-size:14px}
+.dark{background:#142f3b;color:#fafbf5;border-color:#142f3b}
+.dark .tag{color:#8edace}.dark .hint,.dark p{color:#c4d6dc}
+.dark button:not(.primary){background:#1a3a48;border-color:#57717c;color:#fafbf5}
+.dark button:not(.primary):hover{background:#274957}
+.dark button.primary{color:#0c342c;background:#97e3c9;border-color:#97e3c9}
+.dark button.primary:hover{background:#beefdf}
+.chart{display:block;width:100%;height:auto;overflow:visible}
+.stage{margin:auto 0 12px}
+.stat{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:6px}
+.stat .hint{display:block}
+.stat strong{font-size:23px;font-weight:550;letter-spacing:-.02em}
+.stat #gap{color:#ffb19b}
+.legend{justify-content:space-between;gap:5px;font-size:14px}
+.legend b{font-size:13px;letter-spacing:.035em}
+.legend i{display:inline-block;background:currentColor;width:17px;height:3px;vertical-align:middle;margin-right:5px}
+.legend span{white-space:nowrap}
+.bottom{margin-top:auto}
+.buttons{margin:0 0 17px}
+.rotate{flex-wrap:nowrap;margin:0 0 17px;gap:10px}
+.rotate button{flex:none;min-width:98px}
+input[type=range]{accent-color:var(--green);width:100%;min-width:35px;cursor:pointer;margin:0;height:33px}
+#angleOut{font-size:14px;min-width:48px;text-align:right}
+#middle{font-size:22px;font-weight:650;line-height:1.35}
+.badge{background:#f1f5ef;border-radius:7px;padding:7px 11px;font-size:15px;font-weight:600;white-space:nowrap}
+.results{padding:19px 22px 17px;margin-top:15px}
+.sweep{margin:9px 0 16px}
+#bands{display:block;width:100%;height:20px;border-radius:4px}
+.ticks{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-top:3px}
+.data{display:grid;grid-template-columns:55px minmax(66px,1fr) 108px 108px 106px;align-items:center;gap:9px 17px;font-size:15px;text-align:right}
+.data .head,.data b{text-align:left}
+.data .head{font-size:13px;color:var(--muted)}
+.data .head.num{text-align:right}
+.data b{font-size:17px}
+.track{background:#e6ebe7;border-radius:3px;height:11px;position:relative}
+.fill{border-radius:3px;height:100%;background:currentColor}
+.goal{height:19px;top:-4px;position:absolute;border-left:2px solid var(--ink)}
+.key{display:inline-block;height:12px;vertical-align:middle;border-left:2px solid var(--ink);margin-right:4px}
+details{margin:15px 0 12px;padding:13px 19px}
+summary{cursor:pointer;font-weight:620}
+.deadline{margin:10px 0 0;padding:11px 18px;background:#eaf2ec;border-color:#c4d8cc}
+.deadline summary{color:var(--green);font-size:14px}
+.deadline .row{gap:7px}
+.deadline .readings{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap;font-size:14px}
+.deadline .readings button{font-size:14px;min-width:114px}
+.deadline #verdict{font-weight:600;color:var(--ink);margin-bottom:0}
+details p{margin:10px 0;color:var(--muted);max-width:96ch}
+.formula{font:18px/1.6 Georgia,serif;overflow-wrap:anywhere;color:var(--ink)}
+footer{margin-top:16px}
+@media(max-width:930px){
+main{padding:16px 20px 40px}.tools{gap:10px 20px}.grid{gap:12px}article{padding:15px}
+button{padding:7px 9px}.buttons{gap:6px}.legend{font-size:13px}.legend i{width:12px}
+}
+@media(max-width:770px){
+.grid{grid-template-columns:1fr}main{max-width:650px}article{padding:18px 20px}.tools{justify-content:flex-start}
+.data{grid-template-columns:32px minmax(50px,1fr) 80px 80px 80px;gap:10px}
+}
+@media(max-width:540px){
+main{padding:13px 12px 32px}
+header{gap:7px}nav{gap:11px;font-size:13px}header b{font-size:10px;letter-spacing:.07em}
+.intro{margin:20px 0 16px}.intro p{font-size:15px}
+article,.controls,.results,details{padding:14px}
+.ports{width:100%;justify-content:space-between;gap:4px}
+.ports label{gap:4px}
+input[type=number]{width:66px}
+.pre{display:grid;grid-template-columns:repeat(2,1fr);width:100%;gap:6px}
+.pre button{padding:6px}
+h2{font-size:25px}.stat strong{font-size:20px}.buttons{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+button{min-height:41px}
+.data{grid-template-columns:22px 1fr 1fr 1fr;gap:7px 4px;font-size:14px}
+.data .track,.data .head.bar,.key,.markdesc{display:none}
+.data .head{font-size:12px}.data b{font-size:15px}
+.legend{font-size:12px}.legend i{width:9px;margin-right:3px}
+.legend b{font-size:12px}.badge{font-size:14px;padding:5px 7px}
+.rotate{gap:6px}.rotate button{min-width:88px;padding:7px 6px}
+}
+@media(max-width:400px){#records text{font-size:20px}}
+@media(max-width:365px){
+main{padding:10px 9px 30px}article,.controls,.results,details{padding:12px}
+header b{font-size:10px}.stat strong{font-size:19px}
+.data{font-size:13px}input[type=number]{width:66px}.legend i{width:7px;margin-right:2px}
+}
+</style>
+<meta name="description" content="Rankings through tick four admit shared instructions in this model. At tick five the readings rule them out.">
+<!-- discovery:start -->
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R335/">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R335/">
+<meta property="og:title" content="Closing the triangle · Bounded Observer R335">
+<meta property="og:description" content="Rankings through tick four admit shared instructions in this model. At tick five the readings rule them out.">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Closing the triangle · Bounded Observer R335">
+<meta name="twitter:description" content="Rankings through tick four admit shared instructions in this model. At tick five the readings rule them out.">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta name="twitter:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R335/",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R335/",
+ "name": "Closing the triangle · Bounded Observer R335",
+ "description": "Rankings through tick four admit shared instructions in this model. At tick five the readings rule them out.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ },
+ "dateModified": "2026-12-29"
+}
+</script>
+<!-- discovery:end -->
+</head>
+<body><div style="font:500 14px/1.5 system-ui;padding:9px 4%;background:#123f38;color:white"><a style="color:white;text-decoration:underline" href="../../records.html#R335">← R335 · All studies</a> &nbsp; / &nbsp; <a style="color:white;text-decoration:underline" href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-29/Inside-R335/index.html">Source</a></div>
+<main>
+<header>
+<b><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M3 18 12 3 23 20 Z" fill="none" stroke="#0a705d" stroke-width="1.8"/><g fill="#0a705d"><circle cx="3" cy="18" r="2.5"/><circle cx="12" cy="3" r="2.5"/><circle cx="23" cy="20" r="2.5"/></g></svg>Bounded Observer · R335</b>
+<nav><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-29/Inside-R335/README.md">Study guide</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-29/Inside-R335/Motion.md">Derivation</a></nav>
+</header>
+<div class="intro">
+<h1>Closing the triangle</h1>
+<p>Three ports share a feedback signal. Watch their arrows turn until the gap shrinks, then rotate the records to see who reads the middle value.</p>
+</div>
+<section class="controls" aria-label="Choose port sizes">
+<div class="tools">
+<div class="ports">
+<label class="a">A <input id="a" type="number" min="1" max="1600" step="1" value="1"></label>
+<label class="b">B <input id="b" type="number" min="1" max="1600" step="1" value="3"></label>
+<label class="c">C <input id="c" type="number" min="1" max="1600" step="1" value="7"></label>
+</div>
+<div class="pre" aria-label="Presets">
+<button data-sizes="1,1,1">1 · 1 · 1</button>
+<button data-sizes="1,3,7">1 · 3 · 7</button>
+<button data-sizes="1,1,512">1 · 1 · 512</button>
+<button data-sizes="1,512,512">1 · 512 · 512</button>
+<button data-sizes="1,1,1536">1 · 1 · 1536</button>
+<button data-sizes="1536,1536,1">1536 · 1536 · 1</button>
+</div>
+</div>
+<p class="sub" id="setting">Use whole numbers from 1 to 1600. A change restarts the experiment.</p>
+</section>
+<details class="deadline" id="deadline">
+<summary>When does a separate explanation fail? &nbsp; Try ticks 4, 5, 11 and 12</summary>
+<p>Run both 1536 examples to the same deadline. Each percentage gives the chance that C is in the middle. Select either reading to inspect that triangle.</p>
+<div class="between">
+<div class="row" id="jumps"><button data-tick="4">Tick 4</button><button data-tick="5">5</button><button data-tick="11">11</button><button data-tick="12">12</button></div>
+<div class="readings">
+<button id="loneSmall" disabled>Small C · —</button>
+<button id="loneLarge" disabled>Large C · —</button>
+</div>
+</div>
+<p id="verdict"></p>
+<p>The interacting model is the same throughout. These conclusions concern how well separate instruments could imitate all eight ranking tables. <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-29/Inside-R335/Deadline.md">Why the explanation changes</a></p>
+</details>
+<div class="grid">
+<article class="dark">
+<span class="tag">01 &nbsp; Shared feedback</span>
+<h2>Follow the gap</h2>
+<p>Each arrow takes its length from two ports. The dashed line joins the endpoint back to the start. Every tick uses that gap to turn all three arrows.</p>
+<div class="buttons">
+<button id="run" class="primary">Run feedback</button>
+<button id="step">+1 tick</button>
+<button id="fast">+100 ticks</button>
+<button id="reset">Reset</button>
+</div>
+<div class="stage">
+<div class="stat">
+<div><span class="hint">Completed ticks</span><strong id="ticks">0</strong></div>
+<div><span class="hint">Gap magnitude |P|</span><strong id="gap"></strong></div>
+</div>
+<svg id="loop" class="chart" viewBox="0 0 460 265" role="img" aria-label="Three gain arrows placed head to tail and their gap"></svg>
+<div id="gains" class="legend"></div>
+</div>
+<div class="bottom">
+
+<div id="runNote" class="hint" aria-live="polite"></div>
+</div>
+</article>
+<article>
+<span class="tag">02 &nbsp; One direction</span>
+<h2>Read the middle</h2>
+<p>Each dot is a local record made from its two adjoining arrows. Project the dots onto a horizontal ruler. Who sits between the other two?</p>
+<div class="rotate">
+<button id="spin" class="primary">Rotate</button>
+<input type="range" id="angle" aria-label="Turn all records in degrees" min="0" max="360" step=".1" value="20">
+<output id="angleOut" for="angle">20°</output>
+</div>
+<div class="stage">
+<div class="between">
+<div><div class="hint">Middle at this angle</div><div id="middle"></div></div>
+<span class="badge" id="rank"></span>
+</div>
+<svg id="records" class="chart" viewBox="0 0 460 296" role="img" aria-label="Rotated records and the horizontal reading at each port"></svg>
+</div>
+<div class="bottom">
+
+<div class="hint">Rotation changes the reading while preserving the shape. The three rulers share one scale.</div>
+</div>
+</article>
+</div>
+<section class="results" aria-label="Comparison of swept and target probabilities">
+<span class="tag">03 &nbsp; Every direction</span>
+<h2>How often is each port in the middle?</h2>
+<p>Each coloured interval marks the middle port during one full turn. The moving white line shows the current angle. The percentages use the entire turn at the current tick.</p>
+<div class="sweep">
+<svg id="bands" viewBox="0 0 360 20" preserveAspectRatio="none" role="img" aria-label="Middle port by angle"></svg>
+<div class="ticks"><span>0°</span><span>90°</span><span>180°</span><span>270°</span><span>360°</span></div>
+</div>
+<div class="data">
+<span class="head">Port</span><span class="head bar">Share of a turn</span>
+<span class="head num">Sweep</span><span class="head num">Target</span><span class="head num">Gap (pp)</span>
+</div>
+<p id="compare" class="sub"></p>
+</section>
+<details>
+<summary>What the three calculations use</summary>
+<p><b>1. Turn the arrows.</b> The channel gains AB, BC and CA are the corresponding pair sums divided by twice the sum of the three port sizes. They sum to one. Each fixed length ℓᵢ multiplies a unit complex phase zᵢ, initially at 0°, 120° or 240°.</p>
+<p class="formula">fᵢ = ℓᵢ zᵢ &nbsp; &nbsp; P = Σ fᵢ<br>zᵢ ← (zᵢ − P/2) / (1 − conjugate(P) zᵢ / 2)</p>
+<p>The same pre-update P drives each phase. The screen rescales each diagram to fit, keeping both axes equal. Numbers retain their original units. Playback batches ticks after tick 20 and stops at a gap below 10⁻¹⁰ or at 100,000 ticks. The deadline buttons apply the exact number of updates even if the gap is already tiny. Tiny gaps can disappear visually long before the stopping rule is met.</p>
+<p><b>2. Compare records.</b> Indices cycle through A, B and C. The records always form a triangle. Its sides approach the prescribed arrows as the shared gap tends to zero.</p>
+<p class="formula">rᵢ = (fᵢ₋₁ − fᵢ) / 3 &nbsp; &nbsp; rᵢ₊₁ − rᵢ = fᵢ − P/3</p>
+<p>At direction θ each port reports the real part of exp(iθ) rᵢ. A tie leaves no strict middle. To compute the sweep, the page splits the circle at all pairwise crossings and adds the angular lengths where each port is middle. Single crossing angles have zero probability under a uniform rotation.</p>
+<p><b>3. Compare with the prediction.</b> A separate cosine-law calculation uses side lengths a+b, b+c and c+a. At A the prediction is</p>
+<p class="formula">arccos(((a+b)² + (a+c)² − (b+c)²) / (2(a+b)(a+c))) / π.</p>
+<p>The other two predictions follow by cycling the letters. At closure, the directions giving opposite projection signs on a vertex’s two outgoing edges occupy twice its interior angle. This is why the full-turn share approaches the angle divided by π.</p>
+</details>
+<footer><b>Scope.</b> This mathematical model assumes pair-sum gains, circular phases, a common feedback signal and a uniform reading direction. Feedback adds an interaction between ports. Agreement here tests the calculation under those choices. It supplies no experimental evidence for the mechanism.</footer>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const names=['A','B','C'], links=['AB','BC','CA'];
+const colors=['#007869','#ae4c22','#6153a8'], channels=['#9cebd0','#ffc48d','#c4b8fe'];
+const TAU=Math.PI*2, tolerance=1e-10, maxTicks=100000;
+const add=([x,y],[a,b])=>[x+a,y+b];
+const sub=([x,y],[a,b])=>[x-a,y-b];
+const mul=([x,y],[a,b])=>[x*a-y*b,x*b+y*a];
+const scale=([x,y],d)=>[x*d,y*d];
+const norm=([x,y])=>Math.hypot(x,y);
+const unit=t=>[Math.cos(t),Math.sin(t)];
+const phi=v=>Math.atan2(v[1],v[0]);
+const number=x=>Number(x).toFixed(3);
+const arcDeg=x=>x*360/TAU;
+const pretty=x=>x<1e-14?'≈ 0':x<1e-3?x.toExponential(3):x.toFixed(6);
+let sizes, gains, z, f, P, gap, r, ticks, target, swept, angle=20;
+let running=false, spinning=false, timer=0, frame=0, last=0;
+function derive(){
+  f=z.map((w,i)=>scale(w,gains[i]));
+  P=f.reduce(add,[0,0]); gap=norm(P);
+  r=f.map((v,i)=>scale(sub(f[(i+2)%3],v),1/3));
+}
+function move(){
+  const h=scale(P,.5);
+  z=z.map(w=>{
+    const den=sub([1,0],mul([h[0],-h[1]],w));
+    const a=mul(sub(w,h),[den[0],-den[1]]);
+    // Dividing by |den|^2 changes only magnitude. Restore unit phase.
+    return scale(a,1/norm(a));
+  });
+  ticks++;derive();
+}
+function targets(v){
+  return v.map((a,i)=>{
+    const b=v[(i+1)%3],c=v[(i+2)%3];
+    const x=a+b,y=a+c,w=b+c;
+    return Math.acos(Math.max(-1,Math.min(1,(x*x+y*y-w*w)/(2*x*y))))/Math.PI;
+  });
+}
+function ranking(points,t){
+  const dir=unit(t), coords=points.map(w=>mul(w,dir));
+  const order=[0,1,2].sort((i,j)=>coords[i][0]-coords[j][0]);
+  const tied=order.slice(1).some((j,i)=>coords[j][0]-coords[order[i]][0]<1e-13);
+  return {coords,order,mid:tied?-1:order[1]};
+}
+function sweep(points){
+  const cuts=[0,TAU];
+  points.forEach((v,i)=>{
+    const d=sub(points[(i+1)%3],v);
+    const base=(Math.PI/2-phi(d)+TAU)%Math.PI;
+    cuts.push(base,base+Math.PI);
+  });
+  cuts.sort((a,b)=>a-b);
+  const shares=[0,0,0],spans=[];
+  for(let i=1;i<cuts.length;i++){
+    const a=cuts[i-1],b=cuts[i];if(b-a<1e-14)continue;
+    const key=ranking(points,(a+b)/2).order[1];
+    shares[key]+=(b-a)/TAU;
+    spans.push([arcDeg(a),arcDeg(b-a),key]);
+  }
+  return {shares,spans};
+}
+const line=(a,b,color,width,extra='')=>'<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+color+'" stroke-width="'+width+'" '+extra+'/>';
+const dot=(a,radius,color,border='none',sw=1)=>'<circle cx="'+a[0]+'" cy="'+a[1]+'" r="'+radius+'" fill="'+color+'" stroke="'+border+'" stroke-width="'+sw+'"/>';
+const textAt=(a,s,color,size=15,anchor='middle')=>'<text x="'+a[0]+'" y="'+a[1]+'" font-size="'+size+'" text-anchor="'+anchor+'" fill="'+color+'" font-weight="600">'+s+'</text>';
+function drawLoop(){
+  const pts=[[0,0]];
+  f.forEach(v=>pts.push(add(pts[pts.length-1],v)));
+  const xs=pts.map(v=>v[0]),ys=pts.map(v=>v[1]);
+  const ax=Math.min(...xs),bx=Math.max(...xs),ay=Math.min(...ys),by=Math.max(...ys);
+  const factor=Math.min(388/(bx-ax),214/(by-ay));
+  const p=pts.map(([x,y])=>[230+factor*(x-(ax+bx)/2),132.5-factor*(y-(ay+by)/2)]);
+  let art='<defs><pattern id="mesh" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="#33515e"/></pattern></defs><rect width="460" height="265" fill="url(#mesh)"/>';
+  art+='<polygon points="'+p.map(a=>a.join(',')).join(' ')+'" fill="#8edace" opacity=".055"/>';
+  for(let i=0;i<3;i++){
+    const d=sub(p[i+1],p[i]), len=norm(d), direction=scale(d,1/len);
+    const head=add(p[i],scale(d,.62)),base=sub(head,scale(direction,13));
+    const wing=[-7*direction[1],7*direction[0]];
+    art+=line(p[i],p[i+1],channels[i],4,'stroke-linecap="round"');
+    if(len>36)art+='<polygon points="'+[head,add(base,wing),sub(base,wing)].map(a=>a.join(',')).join(' ')+'" fill="'+channels[i]+'"/>';
+  }
+  if(gap*factor>1){
+    art+=line(p[3],p[0],'#112933',6,'stroke-dasharray="6 5"')+line(p[3],p[0],'#ffab96',3,'stroke-dasharray="6 5"');
+  }
+  for(const i of [1,2])art+=dot(p[i],4,'#142f3b',channels[i-1],2);
+  art+=dot(p[0],7,'#142f3b','#f4faf7',2)+dot(p[3],4,gap<tolerance?'#90e3c8':'#ffab96');
+  el('loop').innerHTML=art;
+  el('gains').innerHTML=links.map((lab,i)=>'<span><b style="color:'+channels[i]+'"><i></i>'+lab+'</b> '+number(gains[i])+'</span>').join('');
+  el('ticks').textContent=ticks.toLocaleString('en-US');el('gap').textContent=pretty(gap);
+}
+function drawRecords(){
+  const data=ranking(r,angle*TAU/360);
+  const {coords,order,mid}=data;
+  const rad=Math.max(...r.map(norm)), zoom=95/rad;
+  const p=coords.map(([x,y])=>[230+x*zoom,108-y*zoom]);
+  let art=dot([230,108],95,'#f5f7f3','#d6e3dd',1);
+  art+=line([121,108],[339,108],'#c6d5d1',1)+line([230,8],[230,210],'#c6d5d1',1);
+  art+='<polygon points="'+p.map(a=>a.join(',')).join(' ')+'" fill="#dbe9df" fill-opacity=".66" stroke="#769089" stroke-width="1.7"/>';
+  for(let i=0;i<3;i++){
+    const y=232+i*25;
+    art+=line([75,y],[354,y],'#c4d4d1',1.3);
+    art+=line(p[i],[p[i][0],y],colors[i],1.5,'stroke-dasharray="3 4" opacity=".7"');
+    art+=dot([p[i][0],y],i===mid?6:4.5,colors[i]);
+    art+=textAt([52,y+5],names[i],colors[i],17);
+    let raw=coords[i][0];
+    art+=textAt([447,y+5],(raw>=0?'+':'−')+Math.abs(raw).toFixed(5),colors[i],16,'end');
+  }
+  if(mid>=0)art+=dot(p[mid],11,'none',colors[mid],1.6);
+  p.forEach((pt,i)=>{art+=dot(pt,6,colors[i],'#fcfdf9',1.4)});
+  el('records').innerHTML=art;
+  el('middle').textContent=mid>=0?'Port '+names[mid]:'Projection tie';
+  el('middle').style.color=colors[mid]||'#172d37';
+  el('rank').textContent=order.map((i,k)=>(k===0?'':(coords[i][0]-coords[order[k-1]][0]<1e-13?' = ':' < '))+names[i]).join('');
+  el('angleOut').textContent=Number(angle.toFixed(1))+'°';el('angle').value=angle;
+  const marker=el('marker');
+  if(marker)marker.setAttribute('x',Math.max(0,Math.min(358.6,angle-.7)));
+}
+function drawTable(){
+  swept=sweep(r);
+  el('bands').innerHTML=swept.spans.map(([x,w,i])=>'<rect x="'+x+'" y="0" width="'+w+'" height="20" fill="'+colors[i]+'"/>').join('')+
+   '<rect id="marker" x="0" width="1.4" height="20" fill="white" stroke="#183039" stroke-width=".3"/>';
+  const columns=document.querySelector('.data');
+  while(columns.children.length>5)columns.lastElementChild.remove();
+  for(let i=0;i<3;i++){
+    const a=swept.shares[i], b=target[i], diff=100*Math.abs(a-b);
+    const d=diff<1e-4?'&lt;0.0001':diff.toFixed(4);
+    columns.insertAdjacentHTML('beforeend','<b style="color:'+colors[i]+'">'+names[i]+'</b>'+
+     '<div class="track"><div class="fill" style="color:'+colors[i]+';width:'+(100*a)+'%"></div><div class="goal" style="left:'+(100*b)+'%"></div></div>'+
+     '<span class="actual">'+(100*a).toFixed(4)+'%</span><span class="target">'+(100*b).toFixed(4)+'%</span><span class="delta">'+d+'</span>');
+  }
+  el('compare').innerHTML='<span class="key"></span><span class="markdesc">Black ticks mark the target. </span>Targets use the three port sizes. The final column shows the absolute difference in percentage points.';
+}
+function stopRun(){
+  running=false;clearTimeout(timer);
+  el('run').textContent='Run feedback';
+}
+function stopSpin(){
+  spinning=false;cancelAnimationFrame(frame);el('spin').textContent='Rotate';
+}
+function refresh(){
+  clearDeadline();
+  drawLoop();drawTable();drawRecords();
+  const done=gap<tolerance || ticks>=maxTicks;
+  if(done)stopRun();
+  el('run').disabled=el('step').disabled=el('fast').disabled=done;
+  el('runNote').textContent=gap<tolerance?'Gap below 10⁻¹⁰. Rotate to compare the readings.':
+    ticks>=maxTicks?'Tick limit reached. The displayed gap remains.':
+    'Playback batches steps after tick 20. Small gaps can be hard to see.';
+}
+function advance(n){
+  for(let i=0;i<n && gap>=tolerance && ticks<maxTicks;i++)move();
+  refresh();
+}
+function play(){
+  if(!running)return;
+  const n=ticks<20?1:ticks<100?4:ticks<500?20:120;
+  advance(n);
+  if(running)timer=setTimeout(play,ticks<=4?375:ticks<=20?135:55);
+}
+function spin(t){
+  if(!spinning)return;
+  if(last)angle=(angle+Math.min(t-last,90)*.033)%360;
+  last=t;drawRecords();frame=requestAnimationFrame(spin);
+}
+function initialize(v){
+  stopRun();stopSpin();angle=20;sizes=v;ticks=0;
+  gains=v.map((a,i)=>(a+v[(i+1)%3])/(2*v.reduce((b,c)=>b+c,0)));
+  z=names.map((_,i)=>unit(i*TAU/3));target=targets(v);
+  ['a','b','c'].forEach((id,i)=>el(id).value=v[i]);
+  document.querySelectorAll('[data-sizes]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sizes===sizes.join(',')));
+  el('setting').textContent=['1,512,512','1536,1536,1'].includes(v.join(','))?
+    'Slow example. Two large ports can require thousands of ticks. Changing any size restarts the run.':
+    'Choose whole sizes from 1 to 1600. Changing a size restarts the run.';
+  derive();refresh();
+}
+document.querySelectorAll('[data-sizes]').forEach(b=>b.onclick=()=>initialize(b.dataset.sizes.split(',').map(Number)));
+document.querySelectorAll('input[type=number]').forEach(field=>{
+  field.onchange=()=>{
+    const v=['a','b','c'].map((id,i)=>el(id).value===''?sizes[i]:Math.min(1600,Math.max(1,Math.round(Number(el(id).value)))));
+    initialize(v);
+  };
+  field.onkeydown=e=>{if(e.key==='Enter')field.blur()};
+});
+el('reset').onclick=()=>initialize(sizes);
+el('step').onclick=()=>{stopRun();advance(1)};
+el('fast').onclick=()=>{stopRun();advance(100)};
+el('run').onclick=()=>{
+  if(running)stopRun();
+  else{running=true;el('run').textContent='Pause';play()}
+};
+el('angle').oninput=e=>{stopSpin();angle=Number(e.target.value);drawRecords()};
+el('spin').onclick=()=>{
+  if(spinning)stopSpin();
+  else{spinning=true;last=0;el('spin').textContent='Pause turn';frame=requestAnimationFrame(spin)}
+};
+let chosenTick=null;
+function clearDeadline(){
+  chosenTick=null;
+  el('loneSmall').textContent='Small C · —';el('loneLarge').textContent='Large C · —';
+  for(const id of ['loneSmall','loneLarge']){
+    el(id).disabled=true;el(id).setAttribute('aria-pressed','false');
+  }
+  el('verdict').textContent='';
+  document.querySelectorAll('[data-tick]').forEach(b=>b.setAttribute('aria-pressed','false'));
+}
+function deadline(n,small=true){
+  if(!n)return;
+  const readings=[];
+  for(const useSmall of [!small,small]){
+    initialize(useSmall?[1536,1536,1]:[1,1,1536]);
+    for(let i=0;i<n;i++)move();
+    refresh();
+    readings[useSmall?0:1]=swept.shares[2];
+  }
+  chosenTick=n;
+  document.querySelectorAll('[data-tick]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.tick)===n));
+  for(const [i,id] of ['loneSmall','loneLarge'].entries()){
+    el(id).disabled=false;
+    el(id).textContent=(i===0?'Small C':'Large C')+' · '+(readings[i]*100).toFixed(6)+'%';
+    el(id).setAttribute('aria-pressed',small===(i===0));
+  }
+  el('verdict').textContent='Tick '+n+'. '+(n===4?
+    'Shared classical randomness still suffices.':n<=11?
+    'A shared Bell pair suffices. Shared classical randomness alone fails.':
+    'Even separate quantum instruments with a shared state cannot match these rankings.');
+}
+document.querySelectorAll('[data-tick]').forEach(b=>b.onclick=()=>deadline(Number(b.dataset.tick)));
+el('loneSmall').onclick=()=>deadline(chosenTick,true);
+el('loneLarge').onclick=()=>deadline(chosenTick,false);
+initialize([1,3,7]);
+</script>
+</body>
+</html>

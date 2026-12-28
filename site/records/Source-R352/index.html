@@ -1,0 +1,118 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The cost of a common source · Bounded Observer R352</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f3ec;color:#132e3a;margin:0;font:16px/1.5 system-ui,sans-serif}main{max-width:1000px;margin:auto;padding:26px clamp(13px,4vw,44px) 42px}header,footer{border-bottom:1px solid #adc0c1;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 0}a{color:#006662;text-underline-offset:4px}h1,h2,p{margin:0}h1{font:600 clamp(32px,5.5vw,55px)/1.12 Georgia,serif;margin:22px 0 10px;letter-spacing:-.03em}h2{font:600 28px Georgia,serif}.eyebrow{font-size:12px;font-weight:bold;letter-spacing:.11em;color:#006662}.lead{max-width:760px;font-size:17px;margin:12px 0 21px}section{background:white;padding:20px;border:1px solid #c7d3ce;border-radius:12px;margin:14px 0}.grid,.waits{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}.waits{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-bottom:10px}label{font-size:14px;display:block;font-weight:600}input{width:100%;accent-color:#006662;cursor:pointer;margin:10px 0;height:20px}button{font:inherit;font-weight:600;font-size:14px;color:#133140;background:#f1f6f5;border:1px solid #b2c7c6;border-radius:7px;padding:9px 14px;cursor:pointer}button:hover{background:#d8ebe8}button:first-child{background:#123340;color:white}button:focus-visible,input:focus-visible{outline:3px solid #ba4618;outline-offset:3px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}output{font-weight:700;color:#006662}.layout{border-top:5px solid var(--ink);margin:0 0 1px}.layout h2,.num{color:var(--ink)}.layout .graph{display:flex;align-items:center;justify-content:space-between;gap:10px}.num{font:bold clamp(21px,3.3vw,34px) Georgia,serif;font-variant-numeric:tabular-nums}.track{height:13px;background:#e4ebe8;border-radius:3px;margin:10px 0 14px}.track div{height:100%;background:var(--ink);border-radius:3px}.detail{font-size:14px;color:#395463}.metric{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}.metric b{font-variant-numeric:tabular-nums;font-size:20px}.figure{width:153px;max-width:48%;flex-shrink:0}#gap{font-size:22px;color:#173948}#note{padding-top:10px;font-size:15px}footer{border-top:1px solid #adc0c1;border-bottom:none;justify-content:flex-start;gap:18px;font-size:14px}summary{cursor:pointer;color:#006662;font-weight:600}details{margin:18px 0}details p{margin:8px 0}.record{margin-top:15px;border-top:1px solid #c7d3ce;padding-top:14px}
+@media(max-width:670px){.grid{grid-template-columns:1fr}.waits{gap:10px}section{padding:14px}.figure{width:125px}.lead{font-size:16px}.layout h2{font-size:22px}.waits label{font-size:13px}button{padding:8px 9px}.record{font-size:13px}}
+
+input[disabled]{cursor:default}#slots{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin:18px 0 12px}#slots div{color:white; background:#006662;text-align:center;padding:12px 0;font:bold 22px Georgia;border-radius:6px}#slots .spare{background:#e6ecea;color:#46616e}#slots .other{background:#aa461c;color:white}#slots .out{background:white;border:1px dashed #b2c7c6;color:#60787b}#slots span{display:block;font:500 11px system-ui;margin-top:4px} #word{width:140px;border-radius:7px;border:1px solid #adc0c1;height:40px;font:bold 19px monospace;padding:0 9px;letter-spacing:1px;cursor:text} .metric{margin-top:9px}#transfer{font:bold 35px Georgia;color:#ac461b}#rule{font-weight:700}summary{margin:10px 0}.layout{padding:21px}#check{font-size:14px}.big{font: bold clamp(23px,4vw,36px) Georgia;margin:5px 0 9px}#brief{font-weight:600} .muted{color:#6a7881}footer{margin-top:24px}#tolerance{font-size:14px}.rates{font-variant-numeric:tabular-nums} @media(max-width:570px){#slots{gap:3px}#slots div{font-size:17px;padding:9px 0}#slots span{font-size:10px}.layout{padding:14px}.metric b{font-size:18px}}
+ .dots{display:grid;gap:12px;grid-template-columns:1fr 1fr 1fr}.chip{font:600 15px system-ui}#cost{letter-spacing:-.01em}#coverage{color:#006662}.rates{font-size:14px}.hot{color:#a44419}.track{height:16px}#right{background:#a44419}.layout{margin:0 0 14px}.grid{gap:12px}#floor{font-size:17px}.axis{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:11px 0}.axis div{border-radius:5px;border:1px solid #c1d2d2;text-align:center;padding:7px 0}.axis div.active{background:#006662;color:white}.axis b,.axis span{display:block}.axis span{font-size:12px}.axis b{font:600 20px Georgia}.control{margin-bottom:8px}@media(max-width:600px){.dots{grid-template-columns:1fr}.control{margin-bottom:0}.metric{margin-top:3px}.layout{margin-bottom:0}.grid{margin-bottom:14px}}
+@media(max-width:470px){.axis{grid-template-columns:1fr 1fr}.axis b{font-size:17px}}.dots{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:660px){.dots{grid-template-columns:1fr}}</style>
+<meta name="description" content="Matching private records can describe one shared system or two copies. A bound on the available space can distinguish them.">
+<!-- discovery:start -->
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/records/Source-R352/">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/records/Source-R352/">
+<meta property="og:title" content="The cost of a common source · Bounded Observer R352">
+<meta property="og:description" content="Matching private records can describe one shared system or two copies. A bound on the available space can distinguish them.">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The cost of a common source · Bounded Observer R352">
+<meta name="twitter:description" content="Matching private records can describe one shared system or two copies. A bound on the available space can distinguish them.">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta name="twitter:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/records/Source-R352/",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/records/Source-R352/",
+ "name": "The cost of a common source · Bounded Observer R352",
+ "description": "Matching private records can describe one shared system or two copies. A bound on the available space can distinguish them.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ },
+ "dateModified": "2026-12-29"
+}
+</script>
+<!-- discovery:end -->
+</head><body><div style="font:500 14px/1.5 system-ui;padding:9px 4%;background:#123f38;color:white"><a style="color:white;text-decoration:underline" href="../../records.html#R352">← R352 · All studies</a> &nbsp; / &nbsp; <a style="color:white;text-decoration:underline" href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-29/Source-R352/index.html">Source</a></div><main>
+<header><span class="eyebrow">BOUNDED OBSERVER &nbsp; / &nbsp; R352 COMPANION</span><a href="Blank.pdf">Read the paper ↗</a></header>
+<h1>What does a common source cost?</h1>
+<p class="lead">Imagine starting with a signal spread evenly over every available direction. Each observer can detect four directions. Give the apparatus one blank register to concentrate the signal. How much can both detect?</p>
+<section>
+<div class="dots">
+<div class="control"><div class="metric"><label for="d">System size</label><b id="d0"></b></div><input id="d" type="range" min="8" max="32" value="16"></div>
+<div class="control"><div class="metric"><label for="k">Register levels</label><b id="k0"></b></div><input id="k" type="range" min="1" max="8" value="3"></div>
+<div class="control"><div class="metric"><label for="over">Frame overlap</label><b id="o0"></b></div><input id="over" type="range" min="0" max="100" value="60"></div>
+</div>
+<div class="row"><button data-preset="1,60">No spare memory</button><button data-preset="3,60">Three levels</button><button data-preset="8,0">Separate copies</button><button data-preset="4,100">Same frame</button></div></section>
+<div class="grid"><section class="layout" style="--ink:#006662">
+<span class="eyebrow">BEST COVERAGE FOR BOTH</span><div id="coverage" class="big" aria-live="polite"></div><div class="track"><div id="left"></div></div>
+<p id="floor"></p>
+</section><section class="layout" style="--ink:#a44419">
+<span class="eyebrow hot">TRANSFER ON THE REFERENCE ROUTE</span><div id="signal" class="big hot"></div><div class="track"><div id="right"></div></div>
+<p>The transfer probability is the squared frame overlap. Preparing a better source can reveal the overlap. It cannot change it.</p>
+</section></div>
+<section><h2>Change the memory budget</h2><div class="axis" id="bars"></div><p class="detail">Each number is the largest fraction both can detect with the indicated number of levels. The calculation grants control over the entire system and the register. Any gain requires a change in the register.</p></section>
+<section>
+<div class="eyebrow">A SEPARATE TEST WITH A CHANGING SOURCE</div><h2>Make the choice after delivery</h2>
+<p class="lead">On each of 2,400 attempts, take delivery of one signal. Only then choose one of eight private readouts uniformly at random. Count how often it clicks. Try a proposed count.</p>
+<div class="metric"><label for="hits">Detections in 2,400 attempts</label><b id="h"></b></div>
+<input id="hits" type="range" min="300" max="650" value="530">
+<p class="big" id="pass"></p><p id="interpret"></p>
+<p class="detail" style="margin-top:12px">The percentage is the largest chance of at least this many hits if transfer is at most 36%. The source may change each time. This calculation requires perfect frame calibration, no advance information about the choice, and a threshold set before collecting data. <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-29/Source-R352/Late.md">See the proof</a>.</p>
+</section>
+<details><summary>Where do the starting resources come from?</summary>
+<p>That is open. These examples assume an initially uniform system, a fresh register in a known pure state and a joint unitary operation. The second test needs a selector independent of the delivered state. The tests have different requirements. Neither calculation uses observed experimental data.</p></details>
+<footer><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-29/Source-R352/Overview.md">Whole programme</a><a href="../Inside-R352/index.html">Two copies</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-29/Source-R352/Batch.md">Repeated preparation</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-29/Source-R352/Checks.md">Verification</a></footer>
+</main><script>
+const by=id=>document.getElementById(id),put=(id,val)=>by(id).textContent=val
+function tail(cut){
+ const p=[1]
+ for(let j=1;j<=2400;j++)p.push(p[j-1]*((2401-j)/j)/4)
+ return p.slice(cut).reduce((s,x)=>s+x,0)/p.reduce((s,x)=>s+x,0)
+}
+function render(){
+ const d=+by('d').value,k=+by('k').value,c=+by('over').value/100,h=+by('hits').value
+ put('d0',d);put('k0',k);put('o0',c.toFixed(2))
+ const p=x=>(100*x).toFixed(1)+'%'
+ const level=t=>{const a=Math.min(d,4*t),b=Math.min(d-a,4*t);return (a*(1+c)+b*(1-c))/(2*d)}
+ put('coverage',p(level(k)));put('signal',p(c*c))
+ by('left').style.width=p(level(k));by('right').style.width=p(c*c)
+ let need=Math.floor(d/8)+1
+ put('floor',!c?'No memory size can put both above half.':(k>=need?'Above half. ':'At most half. ')+'The first majority needs '+need+' levels.')
+ by('bars').replaceChildren()
+ for(let j=1;j<=8;j++){
+   let a=document.createElement('div'),b=document.createElement('b'),t=document.createElement('span')
+   b.textContent=p(level(j));t.textContent=j===1?'1 level':j+' levels'
+   a.append(b,t);a.className=j===k?'active':'';by('bars').append(a)
+ }
+ put('h',h)
+ let x=tail(h)
+ put('pass',x<1e-6?'Below 0.0001%':x>.999999?'Above 99.9999%':(100*x).toFixed(4)+'%')
+ put('interpret',h>=530?'This count passes the fixed threshold of 530. In the stated model it is evidence for a transfer probability above 36%.':'Below the proposed threshold of 530. A poor source can also give a low count.')
+}
+document.querySelectorAll('input').forEach(el=>el.addEventListener('input',render))
+document.querySelectorAll('[data-preset]').forEach(el=>el.onclick=()=>{let [k,c]=el.dataset.preset.split(',');by('d').value=16;by('k').value=k;by('over').value=c;render()})
+render()
+</script></body></html>

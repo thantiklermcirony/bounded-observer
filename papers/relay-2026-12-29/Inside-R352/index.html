@@ -1,0 +1,121 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Is it one system? · Bounded Observer R352</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f3ec;color:#132e3a;margin:0;font:16px/1.5 system-ui,sans-serif}main{max-width:1000px;margin:auto;padding:26px clamp(13px,4vw,44px) 42px}header,footer{border-bottom:1px solid #adc0c1;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 0}a{color:#006662;text-underline-offset:4px}h1,h2,p{margin:0}h1{font:600 clamp(32px,5.5vw,55px)/1.12 Georgia,serif;margin:22px 0 10px;letter-spacing:-.03em}h2{font:600 28px Georgia,serif}.eyebrow{font-size:12px;font-weight:bold;letter-spacing:.11em;color:#006662}.lead{max-width:760px;font-size:17px;margin:12px 0 21px}section{background:white;padding:20px;border:1px solid #c7d3ce;border-radius:12px;margin:14px 0}.grid,.waits{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}.waits{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-bottom:10px}label{font-size:14px;display:block;font-weight:600}input{width:100%;accent-color:#006662;cursor:pointer;margin:10px 0;height:20px}button{font:inherit;font-weight:600;font-size:14px;color:#133140;background:#f1f6f5;border:1px solid #b2c7c6;border-radius:7px;padding:9px 14px;cursor:pointer}button:hover{background:#d8ebe8}button:first-child{background:#123340;color:white}button:focus-visible,input:focus-visible{outline:3px solid #ba4618;outline-offset:3px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}output{font-weight:700;color:#006662}.layout{border-top:5px solid var(--ink);margin:0 0 1px}.layout h2,.num{color:var(--ink)}.layout .graph{display:flex;align-items:center;justify-content:space-between;gap:10px}.num{font:bold clamp(21px,3.3vw,34px) Georgia,serif;font-variant-numeric:tabular-nums}.track{height:13px;background:#e4ebe8;border-radius:3px;margin:10px 0 14px}.track div{height:100%;background:var(--ink);border-radius:3px}.detail{font-size:14px;color:#395463}.metric{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}.metric b{font-variant-numeric:tabular-nums;font-size:20px}.figure{width:153px;max-width:48%;flex-shrink:0}#gap{font-size:22px;color:#173948}#note{padding-top:10px;font-size:15px}footer{border-top:1px solid #adc0c1;border-bottom:none;justify-content:flex-start;gap:18px;font-size:14px}summary{cursor:pointer;color:#006662;font-weight:600}details{margin:18px 0}details p{margin:8px 0}.record{margin-top:15px;border-top:1px solid #c7d3ce;padding-top:14px}
+@media(max-width:670px){.grid{grid-template-columns:1fr}.waits{gap:10px}section{padding:14px}.figure{width:125px}.lead{font-size:16px}.layout h2{font-size:22px}.waits label{font-size:13px}button{padding:8px 9px}.record{font-size:13px}}
+
+input[disabled]{cursor:default}#slots{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin:18px 0 12px}#slots div{color:white; background:#006662;text-align:center;padding:12px 0;font:bold 22px Georgia;border-radius:6px}#slots .spare{background:#e6ecea;color:#46616e}#slots .other{background:#aa461c;color:white}#slots .out{background:white;border:1px dashed #b2c7c6;color:#60787b}#slots span{display:block;font:500 11px system-ui;margin-top:4px} #word{width:140px;border-radius:7px;border:1px solid #adc0c1;height:40px;font:bold 19px monospace;padding:0 9px;letter-spacing:1px;cursor:text} .metric{margin-top:9px}#transfer{font:bold 35px Georgia;color:#ac461b}#rule{font-weight:700}summary{margin:10px 0}.layout{padding:21px}#check{font-size:14px}.big{font: bold clamp(23px,4vw,36px) Georgia;margin:5px 0 9px}#brief{font-weight:600} .muted{color:#6a7881}footer{margin-top:24px}#tolerance{font-size:14px}.rates{font-variant-numeric:tabular-nums} @media(max-width:570px){#slots{gap:3px}#slots div{font-size:17px;padding:9px 0}#slots span{font-size:10px}.layout{padding:14px}.metric b{font-size:18px}}
+</style><main>
+<header><span class="eyebrow">BOUNDED OBSERVER &nbsp; / &nbsp; R352</span><a href="Share.pdf">Read the paper ↗</a></header>
+<h1>Are we testing the same system?</h1>
+<p class="lead">Two observers can send a signal and see whether it comes back. Can they predict what will happen when one sends to the other? Give the apparatus room to hide a second copy and watch which readings change.</p>
+<section>
+<div class="grid"><div>
+<div class="metric"><label for="capacity">Total independent directions</label><b id="d"></b></div>
+<input id="capacity" type="range" min="4" max="8" value="7">
+<p class="detail">Each observer has already verified the same four-direction model in private tests.</p>
+</div><div>
+<div class="metric"><label for="angle" id="label">Angle between copy labels</label><b id="theta"></b></div>
+<input id="angle" type="range" min="0" max="90" value="90" step="1">
+<p class="detail" id="hint"></p></div></div>
+<div id="slots" aria-hidden="true"></div><p id="rule" aria-live="polite"></p>
+<div class="row" style="margin-top:15px"><button data-preset="7,0">Seven directions</button><button data-preset="8,45">Two copies at 45°</button><button data-preset="8,90">Separate copies</button></div>
+</section>
+<section>
+<div class="eyebrow">THE SAME INSTRUCTIONS FOR BOTH OBSERVERS</div>
+<div class="row"><label for="word">Gate sequence</label><input id="word" value="11" maxlength="30" autocomplete="off" inputmode="numeric"><button data-word="11">Send across</button><button data-word="1">Split evenly</button><button data-word="1111">Return</button></div>
+<p class="detail">Type 1, 2 or 3 in time order. Each gate rotates its pair of neighbouring axes by 45°. Two plays of gate 1 move the first direction onto the second.</p>
+</section>
+<div class="grid">
+<section class="layout" style="--ink:#006662">
+<div class="eyebrow">WHAT THEY CAN EACH MEASURE</div>
+<h2>Private returns</h2>
+<div class="metric"><span>First observer</span><b id="r1"></b></div><div class="track"><div id="v1"></div></div>
+<div class="metric"><span>Second observer</span><b id="r2"></b></div><div class="track"><div id="v2"></div></div>
+<p class="detail">These probabilities agree across all choices of the copy labels, even for longer sequences.</p>
+</section>
+<section class="layout" style="--ink:#aa461c">
+<div class="eyebrow" style="color:#a44419">WHAT A SHARED TEST WOULD REVEAL</div>
+<h2>First to second</h2>
+<div id="transfer" aria-live="polite"></div>
+<div class="track"><div id="v3"></div></div>
+<p id="brief"></p><p class="detail" id="check"></p>
+</section>
+</div>
+<section><div class="eyebrow">AN ALTERNATIVE WHEN THE SIZE IS UNKNOWN</div>
+<h2>Give both observers one source</h2>
+<p style="margin-top:8px">Supply the same state on repeated trials. Each observer adds up how much of it their four private directions detect. These two totals bound the first transfer for sequence 11, even without knowing the dimension.</p>
+<div class="grid">
+<div><div class="metric"><label for="ca">Coverage at the first port</label><b id="ua"></b></div><input id="ca" type="range" min="0" max="100" value="90"></div>
+<div><div class="metric"><label for="cb">Coverage at the second port</label><b id="ub"></b></div><input id="cb" type="range" min="0" max="100" value="80"></div></div>
+<div id="interval" aria-live="polite" class="big"></div>
+<div class="track"><div id="possible" style="background:#006662"></div></div>
+<p class="detail">Every value in this range is possible for some finite apparatus. Try identical coverage of 100% or 50%. This separate calculation assumes exact private calibration and a common preparation. <a href="Source.md">Why these limits are sharp</a></p></section>
+<details><summary>What if the readings are imperfect?</summary>
+<section id="tolerance"><p>For sequence 11 and four to seven dimensions, a separate test uses 110 private questions. The bound below assumes 24 probabilities reach at least 47%. Set the largest permitted error on the 86 that should give certainty or impossibility.</p>
+<div class="metric"><label for="error">Error per million</label><b id="ppm"></b></div>
+<input type="range" min="1" max="100" id="error" value="10">
+<p class="eyebrow">GUARANTEED ARRIVAL ON SEQUENCE 11</p>
+<p id="guarantee" class="big"></p>
+<p class="rates" id="trials"></p><p>These are sufficient trial counts for a fixed test with at most 1% false acceptance under the stated independence and stability assumptions. A pass requires no misses on the extreme questions. <a href="Margin.md">Proof and sample costs</a></p>
+</section></details>
+<details><summary>Which assumptions matter?</summary><p>The demonstration assumes a common finite complex space, repeatable unitary gates, distinguishable launch rays and successful private calibration. The count includes any memory which can affect the experiment. The directions are independent states in this apparatus. They say nothing about the number of spatial dimensions.</p>
+<p>At eight dimensions we display a family of two-copy examples. The first launch uses the first copy. The second can use any real combination of copies. Its amplitude for a signal from the first is multiplied by the cosine of the angle. This changes the transfer probability by the square of that factor. Each private return is unchanged.</p>
+<p>These are model probabilities. The calculations have not been tested on hardware.</p></details>
+<footer><a href="Overview.md">Whole programme</a><a href="Share.md">Derivation</a><a href="gate.txt">Schedules</a><a href="Checks.md">Verification</a></footer>
+</main><script>
+const by=id=>document.getElementById(id), set=(id,v)=>by(id).textContent=v;
+function play(i,w){
+ let v=[0,0,0,0];v[i]=1;
+ for(let name of w){
+   const k=Number(name)-1,a=v[k],b=v[k+1];
+   v[k]=(a-b)*Math.SQRT1_2;v[k+1]=(a+b)*Math.SQRT1_2
+ }
+ return v.map(x=>Math.min(1,x*x))
+}
+function pct(p){ return (p*100).toFixed(2)+'%' }
+function margin(d){
+ const e=+by('error').value*1e-7,t=Math.sqrt(e),x=2*t,y=x*Math.SQRT2,a=1-3*x
+ const r=Math.sqrt(.47)-Math.SQRT2*t,E=Math.sqrt(1-2*r*r/(1+x))
+ const gap=(Math.sqrt(2-2*x)-2*E-y*Math.sqrt(2/(1-x)))*Math.sqrt((1-x)/(1+x))
+ const beta=y*(4/gap+2),z=d===4?0:y*(1+2/Math.sqrt(a))*(6/gap+1)
+ const p=1-z*z-3*(beta+x)**2/a
+ set('ppm',(e*1e6).toFixed(1))
+ set('guarantee',d>=8?'Can be zero': 'At least '+(Math.floor(1e4*p)/100).toFixed(2)+'%')
+ set('trials',d>=8?'Even perfect private answers allow two copies.':(86*Math.ceil(Math.log(100)/e)+24*5757).toLocaleString('en-US')+' launches in the conservative schedule.')
+}
+function render(){
+ const d=+by('capacity').value,theta=d===8?+by('angle').value:0
+ by('angle').disabled=d<8; by('label').className=d===8?'':'muted'
+ set('d',d);set('theta',d<8?'Locked':theta+'°')
+ set('hint',d<8?'Move capacity to eight to allow a second copy.':'At 90° the two detectors use separate copies.')
+ let slots=by('slots');slots.replaceChildren()
+ for(let k=0;k<8;k++){
+   let cell=document.createElement('div'),label=document.createElement('span')
+   cell.className=k>=d?'out':k<4?'':theta>0?'other':'spare'
+   cell.textContent=k>=d?'–':cell.className==='spare'?'·':String(k%4+1)
+   label.textContent=k>=d?'out':k<4?'A':theta>0?'B':'free'
+   cell.append(label);slots.append(cell)
+ }
+ set('rule',d<8?'Only one four-direction system fits the evidence.':theta===0?'A second copy could fit. Here both use A.':theta===90?'The private evidence is unchanged. No signal crosses.':'The second observer uses both copies.')
+ const input=by('word');input.value=input.value.replace(/[^123]/g,'')
+ const p=play(0,input.value),q=play(1,input.value),ref=p[1],arr=ref*Math.cos(theta*Math.PI/180)**2
+ ;[p[0],q[1],arr].forEach((v,i)=>{set(['r1','r2','transfer'][i],pct(v));by('v'+(i+1)).style.width=pct(v)})
+ set('brief',d<8?'Forced by the private tests.':'One possible result.')
+ set('check',d<8?'A different exact transfer would contradict the assumptions.':'Private tests alone allow any arrival probability from 0% to '+pct(ref)+'.')
+ margin(d)
+ const u=+by('ca').value/100,v=+by('cb').value/100,A=Math.sqrt(u*v),D=Math.sqrt((1-u)*(1-v))
+ const lo=Math.max(0,A-D)**2,hi=Math.min(1,(A+D)**2)
+ set('ua',Math.round(u*100)+'%');set('ub',Math.round(v*100)+'%')
+ set('interval',Math.abs(hi-lo)<1e-9?'Exactly '+pct(hi):pct(lo)+' to '+pct(hi))
+ by('possible').style.marginLeft=(Math.min(lo,.99)*100)+'%'
+ by('possible').style.width=(Math.max(.01,hi-lo)*100)+'%'
+}
+document.querySelectorAll('input').forEach(el=>el.addEventListener('input',render))
+document.querySelectorAll('[data-preset]').forEach(el=>el.onclick=()=>{
+ let [d,x]=el.dataset.preset.split(',');by('capacity').value=d;by('angle').value=x;render()
+})
+document.querySelectorAll('[data-word]').forEach(el=>el.onclick=()=>{by('word').value=el.dataset.word;render()})
+render()
+</script></html>

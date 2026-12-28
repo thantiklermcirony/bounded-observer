@@ -1,5 +1,41 @@
 # How far can a bounded observer get?
 
+**29 December 2026 · [R334–R362 · Can observers test their own instruments?](../papers/relay-2026-12-29/README.md)**
+
+[Whole programme](programme-overview.md) · [Four switches](relay334/Draft-R362/Four.md) · [Formal scope](../proofs/relay334.md) · [Reproduction](../papers/relay-2026-12-29/CHECKS.md)
+
+| Study | Question and result |
+|---|---|
+| [R334](../papers/relay-2026-12-29/R334.md) | Keeping the original three labels can rule out a one-bit story that fits every saved yes-or-no answer. |
+| [R335](../papers/relay-2026-12-29/R335.md) | The order of three readings can rule out isolated sites under specific timing and setting restrictions. |
+| [R336](../papers/relay-2026-12-29/R336.md) | Link strengths and loop products decide whether the periodic model has a spectral gap. |
+| [R337](../papers/relay-2026-12-29/R337.md) | Two rules that agree on every experiment inside a finite room predict long-wave speeds 50% apart when extended. |
+| [R338](../papers/relay-2026-12-29/R338.md) | Comparisons after two waits test propagation and message recovery in a four-mode model. |
+| [R339](../papers/relay-2026-12-29/R339.md) | An antisymmetric preparation of copies can supply an internal energy reference. |
+| [R340](../papers/relay-2026-12-29/R340.md) | Nine perfect readers restrict what a generator acting on at most two readers per term could do at launch. |
+| [R341](../papers/relay-2026-12-29/R341.md) | One qubit using the phase 60 times can reproduce a many-qubit response curve. Count uses as well as qubits. |
+| [R342](../papers/relay-2026-12-29/R342.md) | The measuring device needs resources to keep its own time and signal completion. |
+| [R343](../papers/relay-2026-12-29/R343.md) | Fitting the same 122 published means costs different amounts under four ways of supplying a phase. |
+| [R344](../papers/relay-2026-12-29/R344.md) | A curve can hide whether entanglement entered at preparation or measurement. Change the input counts. |
+| [R345](../papers/relay-2026-12-29/R345.md) | A bit retained on a line leaves no second readable copy under the specified exchange. A fork can carry one. |
+| [R346](../papers/relay-2026-12-29/R346.md) | Changing when a record is kept can distinguish two otherwise identical histories of readings. |
+| [R347](../papers/relay-2026-12-29/R347.md) | A test of the span of histories can certify predictions for all future uses of a fixed interface. |
+| [R348](../papers/relay-2026-12-29/R348.md) | The founding law yields a finite stopping test for exact comparisons of equal duration. Shared subsystems require joint checks. |
+| [R349](../papers/relay-2026-12-29/R349.md) | One opening with phase control can suffice to learn all future responses through that opening. |
+| [R350](../papers/relay-2026-12-29/R350.md) | Two recorded bits predict which of three totals a later change to the network will produce. |
+| [R351](../papers/relay-2026-12-29/R351.md) | A fixed graph can time the signal test. Its construction already encodes the programme. |
+| [R352](../papers/relay-2026-12-29/R352.md) | Private tests force transfer in a four-direction example until the apparatus has space for a second copy. |
+| [R353](../papers/relay-2026-12-29/R353.md) | A comparison with and without a halfway record can certify a source of fair choices in the stated model. |
+| [R354](../papers/relay-2026-12-29/R354.md) | A signal changes which triangles meet. An internal survey detects a changed boundary even with fixed original distances. |
+| [R355](../papers/relay-2026-12-29/R355.md) | Waves with identical passive position records can carry different energies. Allow a delayed comparison. |
+| [R356](../papers/relay-2026-12-29/R356.md) | With labelled sign changes, exact return probabilities at one site predict other detectors in a finite model. |
+| [R357](../papers/relay-2026-12-29/R357.md) | A four-setting intervention tests whether one bell reliably marks one step. |
+| [R358](../papers/relay-2026-12-29/R358.md) | Three pairwise agreements can fail at the fourth comparison. The best shared two-state model must miss by at least 19.245 percentage points on one entry in the example. |
+| [R359](../papers/relay-2026-12-29/R359.md) | A fixed supply limit can force contact even when the output table factors. Swapping the supply tests the claim. |
+| [R360](../papers/relay-2026-12-29/R360.md) | Learning the questions later doubles the least interaction in one family with a specified starting state. |
+| [R361](relay334/Draft-R361/README.md) | Review draft. Recombining the two possible paths of a question tests what a shared plan can predict. |
+| [R362](relay334/Draft-R362/README.md) | Review draft. Two private switches distinguish models that give each observer the same local statistics. |
+
 **28 December 2026 · [R327–R333 · What do we learn by comparing records?](../papers/relay-2026-12-28c/README.md)**
 
 [Full programme](programme-overview.md) · [Try the two-triangle test](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R333/index.html) · [Read the argument](../papers/relay-2026-12-28c/R327-R333.md) · [Lean coverage](../proofs/relay327.md) · [Reproduce the studies](../papers/relay-2026-12-28c/CHECKS.md)

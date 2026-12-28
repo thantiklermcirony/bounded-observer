@@ -151,6 +151,38 @@ def validate():
             scripts=re.findall(r'<script\b[^>]*>.*?</script>',original,re.S | re.I)
             assert scripts and all(tag in mirror for tag in scripts),lab
             assert f'../../records.html#R{number}' in mirror and f'{records.name}/{lab.as_posix()}' in mirror,lab
+    records=R/'papers/relay-2026-12-29'
+    run('papers/relay-2026-12-29/verify.py','--portable')
+    added.append((records.parent,records.parent/'Bounded-Observer-R334-R362.zip.sha256'))
+    assert 'Inside-R335/Local.lean' not in indexed and 'Inside-R335/Local-log.txt' not in indexed
+    for number in range(334,363):
+        code=f'R{number}'
+        folder=('Inside-' if number<=360 else 'Draft-')+code
+        guide=('' if number<=360 else 'Where-we-stand-')+code+'.md'
+        assert f'id="{code}"' in portal and f'{records.name}/{guide}' in portal,code
+        for path in (guide,f'{folder}/README.md'):
+            assert indexed[path]==1 and terms[path],path
+        for directory in records.glob('*-'+code):
+            if not directory.is_dir():
+                continue
+            for file in directory.rglob('*'):
+                if not file.is_file() or '__pycache__' in file.parts:
+                    continue
+                path=file.relative_to(records).as_posix()
+                if path in ('Inside-R335/Local.lean','Inside-R335/Local-log.txt'):
+                    continue
+                assert indexed[path]==1,path
+                if file.suffix not in ('.pdf','.html'):
+                    continue
+                assert f'href="records/{path}"' in portal,path
+                copy=R/'site/records'/path
+                if file.suffix=='.pdf':
+                    assert copy.read_bytes()==file.read_bytes(),path
+                    continue
+                mirror=copy.read_text(encoding='utf8')
+                scripts=re.findall(r'<script\b[^>]*>.*?</script>',file.read_text(encoding='utf8'),re.S|re.I)
+                assert scripts and all(tag in mirror for tag in scripts),path
+                assert f'../../records.html#{code}' in mirror and f'{records.name}/{path}' in mirror,path
     run('apps/ida-lab/Invitation/verify.py','--portable')
     added.append((ida,ida/'IDA-Choice.zip.sha256'))
     for name in ('Pairings','Asking','Wear','Pause','Frozen','Silence'):

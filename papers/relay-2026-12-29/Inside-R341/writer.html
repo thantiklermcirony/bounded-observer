@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What does one extra reading cost? · Bounded Observer R341</title>
+<style>
+:root{color-scheme:light;--ink:#18333a;--muted:#496266;--green:#04685f;--teal:#0c8175;--orange:#a54323;--line:#c7d4cf;--wash:#e7f1ed}
+*{box-sizing:border-box}
+body{margin:0;background:#f6f5f0;color:var(--ink);font:16px/1.46 system-ui,-apple-system,sans-serif}
+main{max-width:1120px;margin:auto;padding:23px 30px 34px}
+header,nav,.row,.pair,.keys,.buttons,.brand{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header,.row,.pair{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding-bottom:14px}
+.brand svg{width:32px;height:26px}
+.brand,.eyebrow{color:#305f60;font-size:12px;line-height:1.35;letter-spacing:.11em;font-weight:700;text-transform:uppercase}
+nav{gap:17px}
+a{color:#075f5b;text-underline-offset:4px;text-decoration-thickness:1px;font-size:14px}
+a:hover{text-decoration-thickness:2px}
+h1,h2{margin:0;font:normal 28px/1.13 Georgia,serif;letter-spacing:-.025em}
+h1{font-size:clamp(37px,5.1vw,56px);margin:21px 0 9px;letter-spacing:-.04em}
+p{margin:8px 0}
+.lead{color:var(--muted);max-width:920px;font-size:17px;line-height:1.52;margin-bottom:20px}
+button,input,summary{cursor:pointer}
+button{border:1px solid #91aba8;background:white;border-radius:7px;padding:9px 13px;color:#23474c;font:600 14px/1.3 system-ui,sans-serif;min-height:40px}
+button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+button:hover{border-color:var(--green)}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ce6332;outline-offset:3px}
+.panel{background:#fff;display:grid;grid-template-columns:minmax(0,1.8fr) minmax(300px,1fr);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+article,aside{padding:23px 26px;min-width:0}
+aside{background:var(--wash)}
+article p{color:var(--muted)}
+.buttons{gap:6px}
+label{font-size:15px;font-weight:650}
+output,.big,.pair,.note{font-variant-numeric:tabular-nums}
+output{font-size:18px;color:var(--green);font-weight:650}
+input[type=range]{width:100%;height:32px;margin:0 0 7px;accent-color:var(--green)}
+.divider{border-top:1px solid var(--line);padding-top:16px;margin-top:18px}
+.keys{font-size:13px;color:var(--muted);gap:6px 18px;margin-bottom:5px}
+.keys span{display:inline-flex;align-items:center;gap:6px}
+.keys i{height:10px;width:10px;background:#75bcb2;border-radius:2px}
+.keys span:last-child i{background:var(--orange)}
+#chart{width:100%;height:178px;position:relative}
+#bars{display:block;width:100%;height:100%;overflow:visible}
+#inspect{position:absolute;inset:0 0 23px 46px;opacity:0;max-width:calc(100% - 46px);height:auto;width:100%;margin:0;cursor:crosshair}
+#chart:focus-within{outline:2px solid var(--orange);outline-offset:4px}
+.note{color:var(--muted);font-size:14px;margin:7px 0 0}
+#selected{display:block;min-height:43px;color:var(--ink);font-size:14px;line-height:1.45;font-weight:500}
+.big{color:var(--orange);font-size:clamp(46px,4.9vw,58px);line-height:1.2;letter-spacing:-.05em;font-weight:620;margin:4px 0 10px}
+.pair{margin-top:15px;font-size:14px;gap:6px}
+.pair b{font-size:16px;font-weight:650}
+.track{height:16px;border-radius:4px;overflow:hidden;background:white;margin:6px 0 12px}
+.track span{height:100%;display:block;background:var(--teal)}
+#afterBar{background:var(--orange)}
+aside h2{margin-top:6px}
+aside hr{border:none;border-top:1px solid #b5cdc5;margin:20px 0}
+#detail{margin-top:12px}
+footer{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin:18px 2px 12px;font-size:15px}
+footer p{color:var(--muted);margin:4px 0}
+details{border-top:1px solid var(--line);padding-top:12px;margin-top:13px;color:var(--muted);font-size:15px}
+summary{font-weight:650;color:var(--green);padding:5px 0}
+details p{max-width:900px}
+@media(max-width:835px){main{padding:18px}article,aside{padding:20px}.panel{grid-template-columns:minmax(0,1fr)}.big{font-size:44px}.lead{font-size:16px}h2{font-size:27px}footer{gap:16px}}
+@media(max-width:530px){main{padding:14px}.brand,.eyebrow{font-size:11px}.brand{gap:7px}header{gap:8px}header nav{gap:14px}article,aside{padding:16px}.big{font-size:40px}h2{font-size:25px}article p,aside p{font-size:15px}.buttons{display:grid;grid-template-columns:1fr 1fr;gap:5px}.buttons button{font-size:14px;padding:8px 7px}label{font-size:14px}.keys{gap:5px 11px}footer{grid-template-columns:1fr;gap:12px;margin:15px 1px}.note{font-size:14px}.row{gap:6px}}
+@media(max-width:355px){main{padding:11px}article,aside{padding:13px}.buttons button{padding:8px 6px}h1{font-size:34px}h2{font-size:23px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="brand">
+    <svg aria-hidden="true" viewBox="0 0 32 26" fill="none" stroke-width="2.6" stroke-linecap="round">
+      <path stroke="#128273" d="M4 6C17 6 15 20 28 20"/><path stroke="#af512a" d="M4 20C17 20 15 6 28 6"/>
+      <g fill="#18333a"><circle cx="4" cy="6" r="3"/><circle cx="4" cy="20" r="3"/><circle cx="28" cy="6" r="3"/><circle cx="28" cy="20" r="3"/></g>
+    </svg>
+    Bounded Observer · R341
+  </div>
+  <nav aria-label="Study"><a href="README.md">Study guide</a><a href="Interruption.md">Read the proof</a></nav>
+</header>
+<h1>What does one extra reading cost?</h1>
+<p class="lead">A quantum signal reaches its target with certainty in the shortest allowed time. Measure how far it has travelled just once, discard the answer, then let it continue. How often will it still arrive on time?</p>
+<section class="panel" aria-label="Transfer experiment">
+<article>
+<div class="row"><label for="steps">Steps from launch to target</label><output id="stepsOut" for="steps"></output></div>
+<input type="range" id="steps" min="1" max="60" value="12">
+<div class="row"><label for="time">When to take the reading</label><output id="timeOut" for="time"></output></div>
+<input type="range" id="time" min="0" max="100" value="50">
+<div class="buttons" aria-label="Reading time">
+<button data-time="0">Launch</button><button data-time="25">Quarter</button><button data-time="50">Halfway</button><button data-time="100">Arrival</button>
+</div>
+<div class="divider keys"><span><i></i>Chance of reading each layer</span><span><i></i>Chance of that layer and success</span></div>
+<div id="chart">
+<svg id="bars" role="img" aria-label="Layer probabilities"></svg>
+<input type="range" id="inspect" aria-label="Inspect a layer" min="0" max="12" value="6">
+</div>
+<output id="selected" for="inspect"></output>
+<p class="note">Tap the chart or use the arrow keys to inspect a layer. The vertical scale adjusts to the tallest bar.</p>
+</article>
+<aside aria-live="polite">
+<div class="eyebrow">At the original deadline</div>
+<h2>Chance of arrival</h2>
+<div class="pair"><span>Uninterrupted</span><b id="before" data-p="1">100%</b></div>
+<div class="track"><span id="beforeBar"></span></div>
+<div class="pair"><span>One layer reading</span><b id="after"></b></div>
+<div class="track"><span id="afterBar"></span></div>
+<hr>
+<div class="eyebrow">Chance of missing the target</div>
+<div class="big" id="loss"></div>
+<p id="detail"></p>
+<p class="note" id="midpoint"></p>
+</aside>
+</section>
+<footer>
+<div><b>What counts as a step?</b><p>One allowed change can move the signal by at most one layer. The launch is in layer zero. Each layer groups states by their distance in allowed steps. No physical length has been assumed.</p></div>
+<div><b>What changes when we read?</b><p>An ideal measurement removes interference between different layers. Discarding the answer leaves that change in place. Each comparison uses a fresh launch and the same deadline.</p></div>
+</footer>
+<details><summary>See the calculation and its assumptions</summary>
+<p>This is an exact finite model. The Hamiltonian is fixed, the starting state is fixed and the transfer achieves the minimum time for a perfect crossing of <i>n</i> steps at the specified spectral width. The measurement resolves the layers while preserving coherence inside each one. There is no feedback, no additional delay and no selection of favourable trials.</p>
+<p>The transfer takes time <i>T</i>. At time <i>t</i>, let <i>p</i> = sin²(π<i>t</i> / 2<i>T</i>). The chance of finding layer <i>j</i> is <i>P</i><sub>j</sub> = binom(<i>n</i>, <i>j</i>) <i>p</i><sup>j</sup> (1 − <i>p</i>)<sup>n−j</sup>. Here binom counts the ways to choose <i>j</i> of <i>n</i>. In this model the chance of a successful finish given that reading is again <i>P</i><sub>j</sub>. Each orange bar therefore has height <i>P</i><sub>j</sub>². Add the orange bars to get the final success probability.</p>
+<p>At halfway, success is binom(2<i>n</i>, <i>n</i>) / 4<sup>n</sup>. The chart shows a prediction under the stated assumptions. It contains no measurements from a physical apparatus.</p>
+</details>
+</main>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const steps=el("steps"), time=el("time"), inspect=el("inspect");
+const percent=x=>x===0?"0%":x===1?"100%":x<0.00005?"<0.01%":x>.99995?">99.99%":Number((100*x).toFixed(2))+"%";
+let values=[], chosen=0;
+function distribution(n,u) {
+  const p=u===.5 ? .5 : Math.sin(Math.PI*u/2)**2;
+  let bin=1, pp=[];
+  for(let j=0;j<=n;j++){
+    pp.push((j===n?1:bin)*p**j*(1-p)**(n-j));
+    bin=bin*(n-j)/(j+1);
+  }
+  return pp;
+}
+function chart(){
+  const n=+steps.value, svg=el("bars"), W=svg.clientWidth,H=178;
+  const x0=46,step=(W-x0-3)/(n+1),center=j=>x0+step*(j+.5);
+  const peak=Math.max(...values),limit=Math.ceil(peak*20-1e-9)/20;
+  const base=150,top=10,height=p=>p*(base-top)/limit;
+  const w=Math.min(58,step*.78),r=Math.min(3,w/4);
+  let s="";
+  [limit,limit/2,0].forEach(v=>{
+    const y=base-height(v);
+    s+='<path d="M'+x0+' '+y+'H'+W+'" stroke="#cfdbd7"/><text x="39" y="'+(y+4)+'" text-anchor="end" font-size="11" fill="#496266">'+percent(v)+'</text>';
+  });
+  values.forEach((p,j)=>{
+    const x=center(j)-w/2;
+    s+='<g class="layer" data-index="'+j+'" data-p="'+p+'">';
+    s+='<rect x="'+x+'" y="'+(base-height(p))+'" width="'+w+'" height="'+height(p)+'" rx="'+r+'" fill="#75bcb2"/>';
+    s+='<rect x="'+x+'" y="'+(base-height(p*p))+'" width="'+w+'" height="'+height(p*p)+'" rx="'+r+'" fill="#a54323"/>';
+    s+='</g>';
+  });
+  const ticks=new Set();
+  if(step>=27)for(let j=0;j<=n;j++)ticks.add(j);
+  else{
+    let skip=Math.ceil(32/step);
+    for(let j=0;j<=n-skip;j+=skip)ticks.add(j);
+    ticks.add(n);
+  }
+  ticks.forEach(j=>{
+    const x=Math.min(W-8,center(j));
+    s+='<text x="'+x+'" y="170" text-anchor="middle" font-size="12" fill="#496266">'+j+'</text>';
+  });
+  const mark=center(chosen);
+  s+='<path d="M'+mark+' 3V150" stroke="#18333a" stroke-dasharray="2 3" stroke-width="1.3"/>';
+  s+='<circle cx="'+mark+'" cy="'+(base-height(values[chosen]))+'" r="3.6" fill="#18333a" stroke="white" stroke-width="1"/>';
+  svg.innerHTML=s;
+  svg.setAttribute("aria-label","Layer probabilities from 0 to "+n+". The vertical scale runs from 0 to "+percent(limit)+".");
+  const p=values[chosen];
+  el("selected").textContent="Layer "+chosen+" of "+n+" has a "+percent(p)+" chance of appearing. The chance of seeing it and arriving on time is "+percent(p*p)+".";
+  inspect.setAttribute("aria-valuetext","Layer "+chosen+", "+percent(p)+" probability, "+percent(p*p)+" with arrival.");
+}
+function update(){
+  const n=+steps.value,u=+time.value/100;
+  values=distribution(n,u);
+  const v=values.reduce((a,x)=>a+x*x,0);
+  chosen=values.indexOf(Math.max(...values));
+  inspect.max=n;
+  inspect.value=chosen;
+  el("stepsOut").textContent=n;
+  el("timeOut").textContent=time.value+"%";
+  el("time").setAttribute("aria-valuetext",time.value+" percent of the transfer time");
+  el("after").dataset.p=v;
+  el("after").textContent=percent(v);
+  el("afterBar").style.width=100*v+"%";
+  el("loss").dataset.p=1-v;
+  el("loss").textContent=percent(1-v);
+  el("detail").textContent= u===0||u===1 ?
+   "There is only one possible layer at this instant. Reading it leaves the final outcome certain." :
+   u===.5?"At halfway the signal is most widely spread. Reading the layer now has the largest effect." :
+   "Only the orange part of each bar contributes to success after the reading. Together they account for "+percent(v)+" of all launches.";
+  let half=1;
+  for(let k=1;k<=n;k++)half*=1-1/(2*k);
+  el("midpoint").textContent="For "+n+(n===1?" step":" steps")+", a halfway reading gives "+percent(half)+" success.";
+  el("midpoint").dataset.p=half;
+  document.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.time===+time.value)));
+  chart();
+}
+steps.oninput=update;
+time.oninput=update;
+inspect.oninput=()=>{chosen=+inspect.value;chart()};
+el("chart").addEventListener("pointerdown",event=>{
+ const box=el("bars").getBoundingClientRect();
+  const x=event.clientX-box.left-46;
+ if(x<0)return;
+ event.preventDefault();
+ inspect.focus({preventScroll:true});
+ inspect.value=Math.min(+steps.value,Math.floor(values.length*x/(box.width-49)));
+ chosen=+inspect.value;
+ chart();
+});
+document.querySelectorAll("button").forEach(b=>b.onclick=()=>{time.value=b.dataset.time;update()});
+window.addEventListener("resize",chart);
+update();
+</script>
+</body>
+</html>

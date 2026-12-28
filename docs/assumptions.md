@@ -1,5 +1,16 @@
 # What follows from the law?
 
+**[R334–R362 · Which parts of the experiment are supplied?](../papers/relay-2026-12-29/README.md)**
+
+| Result | Assumptions that matter |
+|---|---|
+| [A stopping rule for predicting later comparisons](../papers/relay-2026-12-29/Inside-R348/Returns.md) | The founding law, a repeatable reversible tick, fixed labelled actions including idle and exact complex comparisons at equal durations. |
+| [A shared channel inferred from private tests](../papers/relay-2026-12-29/R352.md) | The stated symmetry, representation and dimension limit. An extra copy can overturn the inference. |
+| [Contact despite independent outputs](../papers/relay-2026-12-29/R359.md) | The constrained supply has full support. The instruments stay fixed when the supply is changed. |
+| [Cost of learning the question late](../papers/relay-2026-12-29/R360.md) | The laboratories, initial supply, controls, timing and interaction measure are specified. Giving away entanglement changes the answer. |
+| [Hidden interaction](relay334/Draft-R362/Rank.md) | Labelled local controls, a fixed product basis and a time-independent generator. The positive criterion uses complex trace words with arbitrarily precise timing. |
+| [Question switching](relay334/Draft-R362/Four.md) | The modes and private switches are protected, with only the effective question available to the answer device. The risk levels require valid records and conditional assumptions at every trial. |
+
 **[R327–R333 · What has to be supplied?](../papers/relay-2026-12-28c/README.md)**
 
 | Result | Assumptions that matter |

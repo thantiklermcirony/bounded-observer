@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How much is hidden? · Bounded Observer R347</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1100px;padding:0 clamp(15px,4vw,44px);color:#142f41;background:#f7f6f1;font:16px/1.55 system-ui,sans-serif}
+a{color:#00645e;text-underline-offset:.2em}nav,footer{padding:20px 0;border-bottom:1px solid #b8c6c4;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:.9rem}nav strong{margin-right:auto}
+main{padding:18px 0}h1,h2,b{font-family:Georgia,serif;font-weight:400;letter-spacing:-.03em}h1{font-size:clamp(2.2rem,6vw,4.7rem);line-height:1.04;margin:14px 0}
+h2{font-size:clamp(1.65rem,3.4vw,2.55rem);line-height:1.12;margin:8px 0 14px}
+.lead{font-size:1.12rem;max-width:68ch}section{padding:28px 0 30px;border-top:1px solid #9cb3b0;margin-top:26px;display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(20px,4vw,56px)}
+section>*{min-width:0}p{margin:12px 0}small,.k{color:#365662}small{display:block;font-size:.89rem}.k{font-size:.76rem;font-weight:700;letter-spacing:.13em;color:#00615b}
+.panel{background:white;border:1px solid #d6dfdb;border-radius:8px;padding:clamp(12px,2.2vw,25px);align-self:start}label{display:flex;justify-content:space-between;align-items:baseline;gap:6px;font-weight:600;margin-top:16px}output,.num{font-variant-numeric:tabular-nums;color:#00625e;font-weight:700}input{accent-color:#006d66;width:100%;margin:6px 0 2px;min-height:28px}
+.marks{display:flex;justify-content:space-between;font-size:.82rem;color:#41606c}svg{display:block;width:100%;height:auto;max-width:485px;margin:auto}svg text{font-size:13px;fill:#193548}
+.metrics{display:flex;flex-wrap:wrap;gap:8px 26px;margin-bottom:12px}.metrics b{display:block;font-size:1.65rem;line-height:1.3;color:#00615b;font-variant-numeric:tabular-nums}
+#verdict,#reason{border-left:3px solid #b4522d;padding-left:12px;min-height:3.2em}#bars{height:118px;display:flex;align-items:end;gap:5px;background:linear-gradient(#d7e2df,#d7e2df) 0 50% / 100% 1px no-repeat;border-bottom:1px solid #a6bdb8;margin-top:12px}.bar{flex:1;background:#b44a25;min-height:3px;border-radius:2px 2px 0 0}.flat{background:#05776f}
+#states{display:flex;gap:5px;flex-wrap:wrap;margin:18px 0 24px}#states span{font-size:1.04rem;width:38px;text-align:center;border-radius:5px;padding:8px 0;background:#e0eeea;color:#00615c}#states .last{box-shadow:inset 0 -4px #ac4620;background:#f9e5d6;color:#893016}
+button,select{font:inherit;padding:8px 11px;background:white;color:#005953;border:1px solid #95b5ad;border-radius:5px;cursor:pointer;max-width:100%}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #b44a25;outline-offset:3px}button:hover{background:#eff7f2}footer{border-top:1px solid #b8c6c4;border-bottom:none;margin-bottom:22px}
+@media(max-width:740px){section{grid-template-columns:1fr;padding:18px 0;}h1{margin-top:6px}nav strong{width:100%}main{padding-top:12px}.panel{padding:15px}.metrics b{font-size:1.5rem}}
+</style></head>
+<body><nav><strong>BOUNDED OBSERVER &nbsp; / &nbsp; R347</strong><a href="Paper.pdf">Paper ↗</a><a href="Overview.md">Whole programme</a><a href="Checks.md">Reproduce</a></nav>
+<main>
+<h1>How much is hidden?</h1>
+<p class="lead">If all you can do is send signals into a box and compare what comes back, when have you learned everything the box can tell you? Try three consequences of the same finite-memory model.</p>
+<small>These are ideal mathematical examples. The curves show predictions, with no experimental observations added.</small>
+<section><div><div class="k">01 &nbsp; / &nbsp; THE STOPPING RULE</div><h2>Watch the number of independent records</h2>
+<p>Each probe can stay linked to a partner you keep. Compare all the returning probes and their partners. The number of independent directions in that joint record is its <strong>rank</strong>.</p>
+<p>Suppose every hidden direction has positive initial weight, the same joint unitary acts each time and nothing else enters. When two consecutive exact ranks agree for the first time, they stay equal. If that pair starts at <em>m</em>, complete records through <strong>2m + 1</strong> uses suffice to predict every future experiment on this port.</p>
+<p>A coarse reading can miss a rare direction. Try the last example.</p>
+<label for="choose">Device</label><select id="choose"><option value="slow">Slow five-state device</option><option value="skew">Nine-state device</option><option value="hidden">Almost invisible third state</option></select>
+<p><a href="Paper.md">Proof and assumptions</a> · <a href="predict.txt">Withheld tests</a></p></div>
+<div class="panel"><div class="metrics"><div><small>First equality starts</small><b id="at"></b></div><div><small>Sufficient depth</small><b id="depth"></b></div></div>
+<div id="states" aria-label="Consecutive record ranks"></div>
+<small id="ranks"></small><p id="reason" aria-live="polite"></p>
+<button type="button" id="trick">Try the misleading reading</button>
+</div></section>
+<section><div><div class="k">02 &nbsp; / &nbsp; FOUR FRESH PROBES</div><h2>Can a classical message explain the connection?</h2>
+<p>Four probes meet one two-state memory, one at a time. A single measured average <em>u</em> predicts two other correlations, each (1 − <em>u</em>)³. Measure both independently on fresh runs.</p>
+<p>Split the probes after the second. A purely classical connection between the halves limits the sum to one in magnitude. The calculation assumes trusted local readouts, no shared entanglement and no other channel between halves.</p>
+<label for="strength">Interaction Δ <output id="delta" for="strength"></output></label><input type="range" id="strength" min="0" max="100" value="75"><div class="marks"><span>0</span><span>½</span><span>1</span></div>
+<p><a href="Device.md">How to test this</a> · <a href="device.txt">Simulation</a></p></div>
+<div class="panel"><div class="metrics"><div><small>First average u</small><b id="u"></b></div><div><small>Predicted sum</small><b id="score"></b></div></div>
+<svg viewBox="0 0 376 234" role="img" aria-label="The predicted correlation sum decreases from two to zero as the first average increases from zero to one.">
+<rect x="35" y="23" width="321" height="82" fill="#f6eae1"/><path d="M35 23 V187 H356" stroke="#56727b" fill="none"/>
+<path d="M35 105 H356" stroke="#af4522" stroke-dasharray="5 4" fill="none"/>
+<text x="16" y="28">2</text><text x="16" y="109">1</text><text x="16" y="191">0</text><text x="31" y="205">0</text><text x="347" y="205">1</text><text x="140" y="225">First average u</text>
+<text x="163" y="96">Classical upper bound</text><path id="curve" fill="none" stroke="#007167" stroke-width="3"/>
+<path id="guide" stroke="#183143" stroke-dasharray="3 4"/><circle id="cursor" r="6" fill="#142f41" stroke="white" stroke-width="2"/></svg>
+<p id="verdict" aria-live="polite"></p><small>Conventional quantum theory predicts this curve too. Agreement would support the device model.</small></div></section>
+<section><div><div class="k">03 &nbsp; / &nbsp; FINITE RESOURCES</div><h2>How long can a box imitate fresh noise?</h2>
+<p>Ask a sealed memory to mimic an independent random phase flip on every use. Even the best fixed controlled interaction eventually becomes distinguishable. Give an observer access to all coherent records, including the option to adapt.</p>
+<label for="qubits">Memory qubits <output id="size" for="qubits"></output></label><input id="qubits" type="range" min="1" max="6" value="3">
+<label for="mixed">Initially mixed qubits <output id="mix" for="mixed"></output></label><input id="mixed" type="range" min="0" max="3" value="3">
+<p><a href="Capacity.md">Exact distance proof</a> · <a href="capacity.txt">Integer replay</a></p></div>
+<div class="panel"><small>Maximum exact imitation</small><div class="metrics"><b id="duration"></b></div>
+<small>Best achievable probability gap, from zero to one</small><div id="bars" role="img"></div><div class="marks"><span>Use 1</span><span>Use 8</span><span>Use 16</span></div><p id="gap" aria-live="polite"></p><small>Green stubs mean zero. Orange shows a nonzero gap. The formula for use n is max(0, 1 − 2<sup>qubits + mixed − n</sup>).</small></div></section>
+</main><footer><a href="README.md">Study guide</a><a href="Witness.md">Three-path test</a><a href="Bethke.md">Related laboratory evidence</a><a href="Stopping.md">When the rule fails</a></footer>
+<script>
+const $=id=>document.getElementById(id),put=(id,t)=>$(id).textContent=t;
+function display(){
+ let mode=$('choose').value, list={slow:[1,2,3,5,8,12,15,19,22,24,25,25],skew:[1,10,65,81,81],hidden:[1,2,3,3]}[mode];
+ let m=list.length-2;put('at','m = '+m);put('depth',(2*m+1)+' uses');$('states').replaceChildren();
+ list.forEach((n,j)=>{let item=document.createElement('span');item.textContent=n;item.title=j+' uses';if(j>=m)item.className='last';$('states').append(item)});
+ put('ranks','From zero to '+(m+1)+' uses. The underlined pair is the first exact equality.');
+ put('reason',mode==='hidden'?'At coarse precision the first three ranks appear to be 1, 1, 1. The next test can give probability 0.999998 where the apparent model predicts zero.':mode==='slow'?'Only five hidden states are needed to keep the rank growing for ten successive uses.':'Every combination of single-use blocks is singular. The next two steps still reveal all 81 directions.');
+}
+$('choose').onchange=display;$('trick').onclick=()=>{$('choose').value=$('choose').value==='hidden'?'slow':'hidden';display()};
+function signal(){
+ const x=+$('strength').value/100,u=Math.cos(Math.PI*x/2)**2,y=2*(1-u)**3;
+ put('delta',x.toFixed(2));put('u',u.toFixed(4));put('score',y.toFixed(4));
+ const a=35+321*u,b=187-82*y;
+ $('cursor').setAttribute('cx',a);$('cursor').setAttribute('cy',b);$('guide').setAttribute('d','M'+a+' 187V'+b);
+ put('verdict',y>1?'The predicted sum exceeds the classical limit by '+(y-1).toFixed(4)+'. A measured excess would need to survive the error controls.':'This test alone would leave the classical explanation open.');
+}
+$('curve').setAttribute('d',Array.from({length:201},(_,i)=>(i?'L':'M')+(35+321*i/200)+' '+(187-164*(1-i/200)**3)).join(' '));
+function capacity(){
+ let q=+$('qubits').value;$('mixed').max=q;let t=+$('mixed').value,stop=q+t;put('size',q);put('mix',t);
+ put('duration',stop+(stop===1?' use':' uses'));$('bars').replaceChildren();
+ for(let n=1;n<=16;n++){let y=Math.max(0,1-2**(stop-n)),el=document.createElement('div');el.className=y?'bar':'bar flat';el.style.height=100*y+'%';el.title='Use '+n+' · '+y;$('bars').append(el)}
+ $('bars').setAttribute('aria-label','Zero through use '+stop+', then one half, three quarters and closer to one.');
+ put('gap','At use '+(stop+1)+' the gap is ½. With equal prior odds, an optimal observer could then identify the source with 75% success against the best imitation.');
+}
+$('strength').oninput=signal;$('qubits').oninput=$('mixed').oninput=capacity;display();signal();capacity();
+</script></body></html>

@@ -1,0 +1,71 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What can the clock see? · Bounded Observer R355</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f3ec;color:#132e3a;margin:0;font:16px/1.5 system-ui,sans-serif}main{max-width:1000px;margin:auto;padding:26px clamp(13px,4vw,44px) 42px}header,footer{border-bottom:1px solid #adc0c1;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 0}a{color:#006662;text-underline-offset:4px}h1,h2,p{margin:0}h1{font:600 clamp(32px,5.5vw,55px)/1.12 Georgia,serif;margin:22px 0 10px;letter-spacing:-.03em}h2{font:600 28px Georgia,serif}.eyebrow{font-size:12px;font-weight:bold;letter-spacing:.11em;color:#006662}.lead{max-width:760px;font-size:17px;margin:12px 0 21px}section{background:white;padding:20px;border:1px solid #c7d3ce;border-radius:12px;margin:14px 0}.grid,.waits{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}.waits{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-bottom:10px}label{font-size:14px;display:block;font-weight:600}input{width:100%;accent-color:#006662;cursor:pointer;margin:10px 0;height:20px}button{font:inherit;font-weight:600;font-size:14px;color:#133140;background:#f1f6f5;border:1px solid #b2c7c6;border-radius:7px;padding:9px 14px;cursor:pointer}button:hover{background:#d8ebe8}button:first-child{background:#123340;color:white}button:focus-visible,input:focus-visible{outline:3px solid #ba4618;outline-offset:3px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}output{font-weight:700;color:#006662}.layout{border-top:5px solid var(--ink);margin:0 0 1px}.layout h2,.num{color:var(--ink)}.layout .graph{display:flex;align-items:center;justify-content:space-between;gap:10px}.num{font:bold clamp(21px,3.3vw,34px) Georgia,serif;font-variant-numeric:tabular-nums}.track{height:13px;background:#e4ebe8;border-radius:3px;margin:10px 0 14px}.track div{height:100%;background:var(--ink);border-radius:3px}.detail{font-size:14px;color:#395463}.metric{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}.metric b{font-variant-numeric:tabular-nums;font-size:20px}.figure{width:153px;max-width:48%;flex-shrink:0}#gap{font-size:22px;color:#173948}#note{padding-top:10px;font-size:15px}footer{border-top:1px solid #adc0c1;border-bottom:none;justify-content:flex-start;gap:18px;font-size:14px}summary{cursor:pointer;color:#006662;font-weight:600}details{margin:18px 0}details p{margin:8px 0}
+:root{--ink:#006662} .switch{padding:15px 0}.metric{padding-top:12px} .layout{padding:18px}
+#big{font:600 clamp(30px,4vw,46px) Georgia;letter-spacing:-.02em;color:#a34020} .obs{background:#18384b;color:white}
+.obs .eyebrow{color:#a9dfd5}.obs p{padding-top:8px}
+.compact{font-size:14px;margin:8px 0}.mark{background:#f7eadc;border-left:3px solid #ac461b;padding:8px 12px;margin-top:12px}
+button:first-child{color:#123340;background:#f1f6f5}button[aria-pressed="true"]{color:white;background:#123340}
+.mini{font-size:14px;padding-top:8px}section .grid{margin-top:15px}h2{margin-bottom:7px}
+@media(max-width:655px){.grid,.waits{grid-template-columns:1fr}main{padding-top:10px}section{padding:14px}.metric b{font-size:17px}}
+svg{width:100%;display:block;margin:8px auto}svg text{font-family:system-ui;font-size:13px;font-weight:600;fill:#163443}.read{display:block;margin:12px 0 6px}.read .metric{padding:0;gap:3px}#sign{color:#aa421d}#chart{max-width:390px}.metric b{color:var(--ink)}#example{margin-top:9px}.obs b{color:#9ce8d8}.grid article{min-width:0}
+
+#dots{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;max-width:260px;margin:10px auto}
+#dots i{aspect-ratio:1.5;border-radius:3px;background:#006662}#dots i.far{background:#aa411c}
+#axis{max-width:520px} #fringe{font-weight:600}.obs h2{margin-top:5px}.legend{display:flex;gap:18px;justify-content:center;font-size:13px;font-weight:600}
+</style><main>
+<header><span class="eyebrow">BOUNDED OBSERVER &nbsp; / &nbsp; R355</span><a href="Overview.md">Programme overview</a></header>
+<h1>What can the clock see?</h1>
+<p class="lead">Two waves carry different amounts of energy. Their positions give exactly the same probabilities at every instant in the original experiment. Add a clock that can let one part of a wave run longer, then let the result choose a route.</p>
+<section><div class="eyebrow">01 &nbsp; / &nbsp; CHOOSE THE INPUT</div>
+<div class="grid"><article><h2>What changes?</h2>
+<div class="row" id="choices"><button aria-pressed="true" data-kind="0">Higher energy</button><button aria-pressed="false" data-kind="1">Lower energy</button><button aria-pressed="false" data-kind="2">Equal mixture</button></div>
+<svg viewBox="0 0 330 81" id="states" role="img" aria-label="Identical position probabilities, different input phases. Schematic only."></svg>
+<p class="detail">Schematic of the two inputs. Size shows amplitude magnitude. Orange indicates a reversed sign. The position probabilities agree.</p>
+<div class="metric"><span>Scaled mean energy</span><b id="energy"></b></div>
+<div class="metric"><span>Mean distance in links</span><b id="distance"></b></div>
+</article><article><h2 id="chance"></h2><div id="dots" aria-hidden="true"></div>
+<div class="legend"><span style="color:#006662">Short · 136 links</span><span style="color:#aa411c">Long · 200 links</span></div>
+<p class="mini" id="outcome" aria-live="polite"></p></article></div>
+<p class="mark detail">Each tile represents 1/64 of the predicted probability. A single survey gives either 136 or 200 links. The clock, its control of the route and the triangular surface are supplied by the model.</p></section>
+<section><div class="eyebrow">02 &nbsp; / &nbsp; SAME ROUTE ODDS, DIFFERENT DISTURBANCE</div>
+<h2>Test the wave again</h2><p class="detail">In a separate experiment, prepare an equal coherent sum of two opposite energy levels. Both detectors give a short route half the time. Ignore the route, undo common phases and test the original state.</p>
+<label class="read" for="level">Separation of the two levels &nbsp; <output id="gap"></output></label><input id="level" type="range" min="1" max="32" value="16">
+<div class="grid"><article><div class="metric"><b>Delay clock</b><b id="delay"></b></div><div class="track"><div id="barA"></div></div></article>
+<article style="--ink:#a93f16"><div class="metric"><b>Square-root detector</b><b id="other"></b></div><div class="track"><div id="barB"></div></div></article></div>
+<p class="detail" id="fringe" aria-live="polite"></p></section>
+<section class="obs"><div class="eyebrow">03 &nbsp; / &nbsp; A DIFFERENT WAY TO FIND THE NETWORK</div><h2>Can the clocks run independently?</h2>
+<p>Give two linked systems different requested rates. The common evolution that comes closest to both still leaves a disagreement. Its size gives the weight of a link, even before assigning coordinates. This is a separate test of interactions.</p>
+<p>Turning that cost into a physical field requires an additional assumption. Several finite fields can pass the same static test and predict different oscillation frequencies.</p></section>
+<details><summary>Parameters and equations</summary><p>The first experiment uses the paired packets on 64 steps, a 64-delay clock with 129 calibration points, and a 32-cell surface at the halfway stop. For scaled energy mean x, the short probability is (1+x)/2 and the mean graph distance is 168−32x.</p>
+<p>In the second experiment the energies are ±a. The chances of return are 1−a/2 and (1+√(1−a²))/2. The two labels refer to the centered delay implementation and a positive square-root implementation of the same two effects. An independently chosen uniform threshold gives exactly the delay instrument on these levels.</p></details>
+<footer><a href="Measure.pdf">Illustrated paper</a><a href="Delay.md">Clock</a><a href="Traces.md">Surface</a><a href="Pace.md">Clock comparison</a><a href="Checks.md">Checks</a></footer></main>
+<script>
+const by=id=>document.getElementById(id),put=(id,s)=>by(id).textContent=s
+const pct=x=>(x*100).toFixed(2)+'%'
+function show(k){
+ document.querySelectorAll('[data-kind]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.kind===k))
+ const hits=[63,1,32][k],x=hits/32-1
+ put('chance',hits+' in 64 short')
+ put('energy',['+31/32','−31/32','0'][k])
+ put('distance',168-32*x)
+ put('outcome',pct(hits/64)+' chance of a shorter trail. The travelling source has the same position and all vertex angles agree in both surface histories.')
+ by('dots').innerHTML=Array.from({length:64},(_,i)=>'<i class="'+(i<hits?'near':'far')+'"></i>').join('')
+ by('states').innerHTML=[0,1].map((j)=>'<g opacity="'+(k==2||j==k?1:.35)+'"><text x="3" y="'+(25+40*j)+'">'+['High','Low'][j]+'</text>'+[4,6,11,15,11,6,4].map((r,i)=>'<circle cx="'+(71+i*39)+'" cy="'+(20+40*j)+'" r="'+r+'" fill="'+(i%2&&j?'#a93f16':'#006662')+'"/>').join('')+'</g>').join('')
+}
+function render(){
+ const a=+by('level').value/32
+ let z=0
+ for(let n=1;n<128;n+=2)z+=Math.cos(Math.PI*n*a/2)/(8192*Math.sin(n*Math.PI/256)**2)
+ const p=(1+z)/2,q=(1+Math.sqrt(1-a*a))/2
+ put("gap",(2*a).toFixed(4));put("delay",pct(p));put("other",pct(q))
+ by('barA').style.width=100*p+'%';by('barB').style.width=100*q+'%'
+ put('fringe',a==1?'At opposite ends of the full range both detectors erase all coherence.':'The two return probabilities differ by '+(100*(q-p)).toFixed(2)+' percentage points.')
+ return [p,q]
+}
+document.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>show(+b.dataset.kind))
+by('level').oninput=render
+show(0);render()
+</script>

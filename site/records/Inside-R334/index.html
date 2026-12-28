@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which question will they ask? · The Bounded Observer</title>
+<style>
+:root{--ink:#172536;--muted:#516074;--line:#d4dce4;--blue:#3551a6;--teal:#006959;--sand:#925012;--pale:#e9eefc;--soft:#edf2f6}
+*{box-sizing:border-box}
+body{margin:0;background:#f6f8fa;font:16px/1.55 system-ui,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+main,nav,footer{width:min(93%,1050px);margin:auto}
+a{color:var(--blue);text-underline-offset:3px}
+nav,footer,.row,.group{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+nav,footer{font-size:.86rem;padding:1.1rem 0;border-bottom:1px solid var(--line)}
+nav b,footer span{margin-right:auto}
+nav b{display:flex;align-items:center;gap:9px}
+header{padding:2rem 0 1.55rem}
+h1,h2,h3,p{margin:0}
+h1,h2{font:500 clamp(2.3rem,5vw,4.1rem)/1.05 Georgia,serif;letter-spacing:-.045em;margin-bottom:.65rem}
+h2{font-size:clamp(1.75rem,3vw,2.4rem)}
+p{max-width:80ch;color:var(--muted)}
+header p{font-size:clamp(1rem,1.8vw,1.14rem);max-width:70ch}
+.kicker{color:var(--blue);font-size:.72rem;font-weight:750;display:block;text-transform:uppercase;letter-spacing:.12em;margin-bottom:.45rem}
+.card,details{background:white;border:1px solid var(--line);border-radius:15px;padding:clamp(15px,2vw,24px)}
+.row{justify-content:space-between}
+button{cursor:pointer;color:var(--ink);background:#fff;border:1px solid #b7c3d2;border-radius:8px;padding:.68rem .94rem;min-height:43px;font:650 .96rem/1.15 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #cb6818;outline-offset:3px}
+button:hover{background:var(--pale);border-color:var(--blue)}
+button[aria-pressed=true],#read{color:white;background:var(--blue);border-color:var(--blue)}
+#read:hover{background:#243c80}
+.group{gap:5px}
+#bits button{letter-spacing:.11em}
+#scale button{min-width:45px;padding:.6rem}
+.controls{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1rem}
+.controls p{font-size:.9rem;margin-bottom:.6rem}
+.controls b{font-size:1rem}
+#ask button{font-size:.88rem;padding:.68rem}
+.trackBox{border-radius:12px;background:#f3f6fa;padding:1rem;margin:1.3rem 0}
+#tape,.labels{display:grid;grid-template-columns:3fr 2fr;gap:12px}
+.labels{margin-bottom:.45rem;color:var(--muted);font-size:.8rem;font-weight:600}
+.slots{display:flex;gap:4px}
+.slots i,.symbol{font-weight:730;font-style:normal;display:grid;place-items:center;border-radius:6px}
+.slots i{background:var(--tone);color:white;min-width:0;flex:1;min-height:42px}
+.slots i.empty{border:1px dashed #8e9fb2;color:var(--muted)}
+.A{--tone:#3551a6}.B{--tone:#006959}.C{--tone:#99500b}
+#explain{margin:.65rem 0 0;font-size:.9rem;max-width:none}
+.split{display:grid;grid-template-columns:1.12fr 1fr;gap:1.35rem;align-items:start}
+table{border-collapse:collapse;text-align:center;width:100%}
+th,td{padding:.56rem .3rem;border-bottom:1px solid var(--line);font-size:.92rem}
+thead th{color:var(--muted);font-size:.78rem;font-weight:600}
+.symbol{width:28px;height:28px;background:var(--tone);color:white;margin:auto}
+.prob{width:37%;text-align:right;padding-right:.6rem}
+.prob div{padding:.3rem .4rem;background:linear-gradient(90deg,var(--tone) var(--size),transparent var(--size));position:relative;isolation:isolate}
+.prob div::before{content:"";position:absolute;background:rgba(255,255,255,.83);inset:0;z-index:-1}
+#message{padding:1rem 1.05rem;border-left:4px solid var(--blue);background:#f0f3fd;border-radius:0 10px 10px 0}
+#message p{font-size:.92rem;margin:.32rem 0 .75rem}
+#message b{font-size:1.13rem}
+#message small,.small{color:var(--muted);font-size:.83rem}
+#sample{font-size:.91rem;color:var(--ink);margin:0}
+section{margin:2.4rem 0 1.3rem}
+section>p{margin-bottom:1rem}
+#results{align-items:stretch}
+.score{background:#172942;color:white;border-radius:14px;padding:clamp(16px,2vw,25px)}
+.score .kicker{color:#abbff9}
+#avg{display:block;font:500 3.1rem/1.05 Georgia,serif;letter-spacing:-.03em}
+.score p{color:#dbe4f1;margin:.8rem 0 0;font-size:.94rem}
+.guide{margin-top:1.15rem}
+.bench{margin:.72rem 0;font-size:.88rem}
+.rail{height:7px;background:#455870;border-radius:4px;overflow:hidden;margin-top:.26rem}
+.rail div{background:#bbc9e2;height:100%}
+.bench:first-child .rail div{background:#5ce1c1}
+#trials button{width:100%;padding:.6rem .3rem;font-size:.91rem}
+#trials th{font-size:1rem;letter-spacing:.09em}
+#trials td{padding:.26rem}
+#results h3{margin-bottom:.35rem}
+#results .small{margin:.55rem 0 .1rem}
+details{margin-top:1.3rem}
+summary{font-weight:680;cursor:pointer}
+details p{margin:.8rem 0}
+.formula{background:var(--soft);padding:.65rem 1rem;border-radius:7px;font-family:Georgia,serif;line-height:1.75}
+footer{border:0;border-top:1px solid var(--line);padding-bottom:2rem;color:var(--muted)}
+@media(max-width:930px){.controls{justify-content:flex-start;gap:1.2rem}.split{gap:1rem}#ask button{padding:.64rem}.slots i{min-height:36px}}
+@media(max-width:740px){.split{grid-template-columns:minmax(0,1fr)}.controls{gap:.8rem 1.25rem}.trackBox{padding:.72rem;margin:1rem 0}.slots{gap:2px}#tape,.labels{gap:6px}.slots i{min-height:32px;border-radius:4px}.labels{font-size:.75rem}header{padding:1.4rem 0 1rem}nav,footer{font-size:.78rem;gap:9px}.controls p{margin-bottom:.34rem}button{padding:.57rem .83rem}.score .row{gap:3px}}
+@media(max-width:480px){.slots i{min-height:28px;font-size:.75rem}.trackBox{padding:.67rem .45rem}.labels{font-size:.69rem}.labels span:nth-child(2){letter-spacing:-.04em}.controls>div{width:100%}.group button{flex:1}.controls p{font-size:.84rem}#explain{font-size:.81rem}#scale button{min-width:36px;padding:.45rem}.prob{width:34%}.prob div{padding:.22rem .24rem}thead th{font-size:.7rem}td,th{font-size:.82rem;padding:.45rem .2rem}.symbol{width:24px;height:24px}#message{padding:.85rem}section{margin-top:1.7rem}#trials button{font-size:.84rem}.bench{font-size:.81rem}nav b{width:100%}}
+</style><meta name="description" content="Keeping a label and keeping one yes-or-no answer about it preserve different choices for future observers.">
+<!-- discovery:start -->
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R334/">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R334/">
+<meta property="og:title" content="Which question will they ask? · The Bounded Observer">
+<meta property="og:description" content="Keeping a label and keeping one yes-or-no answer about it preserve different choices for future observers.">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Which question will they ask? · The Bounded Observer">
+<meta name="twitter:description" content="Keeping a label and keeping one yes-or-no answer about it preserve different choices for future observers.">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta name="twitter:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R334/",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R334/",
+ "name": "Which question will they ask? · The Bounded Observer",
+ "description": "Keeping a label and keeping one yes-or-no answer about it preserve different choices for future observers.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ },
+ "dateModified": "2026-12-29"
+}
+</script>
+<!-- discovery:end -->
+</head>
+<body><div style="font:500 14px/1.5 system-ui;padding:9px 4%;background:#123f38;color:white"><a style="color:white;text-decoration:underline" href="../../records.html#R334">← R334 · All studies</a> &nbsp; / &nbsp; <a style="color:white;text-decoration:underline" href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-29/Inside-R334/index.html">Source</a></div>
+<nav aria-label="Research"><b><svg width="27" height="24" viewBox="0 0 27 24" aria-hidden="true"><rect fill="#3551a6" width="11" height="24" rx="3"/><rect fill="#006959" x="15" width="11" height="11" rx="3"/><rect fill="#99500b" x="15" y="14" width="11" height="10" rx="3"/></svg>The Bounded Observer</b><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-29/Inside-R334/README.md">Guide</a><a href="records.html">Compare records</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-29/Inside-R334/Witness.md">Memory proof</a></nav>
+<main>
+<header><span class="kicker">R334 &nbsp; / &nbsp; The memory test</span>
+<h1>Which question will they ask?</h1>
+<p>A sender stores two bits in a hypothetical device. Only after the handoff does a reader choose which bit to recover. The reader gets one answer. How much memory must the sender pass on?</p></header>
+<div class="card">
+<div class="controls">
+<div><b>1 &nbsp; Choose two bits</b><p>Sender sets the code</p><div id="bits" class="group" role="group" aria-label="Two bits"></div></div>
+<div><b>2 &nbsp; Set the multiplier</b><p>Prepare and hand over memory</p><div id="scale" class="group" role="group" aria-label="Scale multiplier q"></div></div>
+<div><b>3 &nbsp; Ask one question</b><p>Reader chooses after handoff</p><div id="ask" class="group" role="group" aria-label="Question"></div></div>
+</div>
+<div class="trackBox">
+<div class="labels"><span>Sender · 9 commands</span><span>Reader · 6 commands</span></div>
+<div id="tape"></div>
+<p id="explain"></p>
+</div>
+<div class="split">
+<table aria-label="Command counts and final readout"><thead><tr><th>Label</th><th>Sent</th><th>Added</th><th>Total</th><th>Probability</th></tr></thead><tbody id="counts"></tbody></table>
+<div id="message" aria-live="polite"></div>
+</div>
+<div class="row" style="margin-top:1rem;padding-top:.8rem;border-top:1px solid var(--line);gap:.3rem;font-size:.93rem"><b id="headline"></b><a href="#bound">Compare memory limits ↓</a></div>
+</div>
+<p class="small" style="margin-top:.75rem">You see both sides of the trial. The reader receives only the prepared state. Choosing another question starts a fresh trial with the same preparation.</p>
+<section id="bound">
+<span class="kicker">The memory bound</span>
+<h2>What can the reader recover on average?</h2>
+<p>Give each code and each question equal weight. The score uses all eight exact model probabilities. It stays the same when you explore an individual trial.</p>
+<div class="split" id="results">
+<div class="score"><span class="kicker" id="mult"></span><strong id="avg"></strong><p id="conclusion"></p><div class="guide" id="bench"></div></div>
+<div class="card">
+<h3>All eight trials</h3>
+<p class="small">Select a cell to inspect that code and question above.</p>
+<table aria-label="Success probabilities by code and question"><thead><tr><th>Code</th><th>First bit</th><th>Second bit</th></tr></thead><tbody id="trials"></tbody></table>
+<p class="small">These are chances of guessing the requested bit correctly. For a zero, add the probabilities of the two labels that mean zero.</p>
+</div></div>
+<details><summary>How the commands produce an answer</summary>
+<p>Start with three equal radii. A command multiplies the other two radii by the chosen factor <i>q</i>. For example, A multiplies B and C. Each square above is one command. Their order within each stage is fixed here for convenience.</p>
+<p>Replace each 0 by −3 and each 1 by +3. Call the first value <i>x</i> and the second <i>y</i>. The sender's nine command counts are</p>
+<p class="formula">n<sub>C</sub> = (9 − x − y) / 3<br>n<sub>A</sub> = n<sub>C</sub> + x &nbsp; and &nbsp; n<sub>B</sub> = n<sub>C</sub> + y.</p>
+<p>The first question adds three A and three C commands. The second adds three B and three C. After all fifteen, radius <i>i</i> is proportional to q<sup>15 − nᵢ</sup>. Its reciprocal, up to a common factor, is a<sub>i</sub> = q<sup>nᵢ</sup>. The model assigns each label the following probability.</p>
+<p class="formula">s = √(a<sub>A</sub>a<sub>B</sub> + a<sub>A</sub>a<sub>C</sub> + a<sub>B</sub>a<sub>C</sub>)<br>p<sub>i</sub> = (2/π) arctan(a<sub>i</sub> / s)</p>
+<p><b>Why this works.</b> Consider the first bit. If it is one, A leads C by three commands at handoff. The reader adds equally to A and C, preserving that lead. Because B gets no extra commands, A now leads B by at least three as well. If the bit is zero, A trails C by three instead. As <i>q</i> grows, these gaps make A increasingly likely for a one and unlikely for a zero. Swap A and B for the second question.</p>
+<p>For the first question, guess one only when A appears. For the second, guess one only when B appears. Each other outcome means zero. At q = 1 the radii never change and the average falls to chance.</p>
+</details>
+<details><summary>What this experiment can establish</summary>
+<p>For this two-bit task, a single qubit has maximum average success (2 + √2) / 4. A qutrit, a quantum system of dimension three, reaches at most (5 + √5) / 8. The bounds concern the total transmitted quantum memory, with independent choices and no extra message, shared entanglement or readable command history. The multiplier is fixed across all eight trials. Dimension counts how many states of the memory can be perfectly distinguished in one measurement. The three possible labels alone do not fix that count.</p>
+<p>If a device implements the stated probabilities, exceeding the qutrit bound forces at least four dimensions under those conditions. Four distinguishable states can simply store the code and answer either question perfectly. The test alone cannot identify the device's internal mechanism or the memory needed for other tasks.</p>
+<p>This is a hypothetical model. The numbers come from the displayed formula. The optional random draw is a simulation. No physical measurements are reported.</p>
+<a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-29/Inside-R334/Witness.md">Read the assumptions and proof →</a></details>
+</section></main>
+<footer><span>Daniel John Murray · R334</span><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-29/Inside-R334/README.md">Research guide</a></footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),labels=['A','B','C'],codes=['00','01','10','11'],scales=[1,2,4,8,16],questions=['First bit','Second bit'];
+const pct=p=>p>0&&p<.000005?'&lt;0.001%':(100*p).toFixed(3)+'%';
+let code='10',q=8,ask=-1;
+function trial(s,t,m){
+ const [x,y]=[...s].map(d=>d==='1'?3:-3),c=(9-x-y)/3;
+ const before=[c+x,c+y,c],add=t<0?[0,0,0]:t===0?[3,0,3]:[0,3,3];
+ const after=before.map((n,i)=>n+add[i]);
+ const a=after.map(n=>m**n),u=Math.sqrt(a[0]*a[1]+a[0]*a[2]+a[1]*a[2]);
+ const p=a.map(k=>2*Math.atan(k/u)/Math.PI);
+ return {before,add,after,p,ok:t<0?null:s[t]==='1'?p[t]:1-p[t]};
+}
+function buttons(id,values,action){
+ for(const [j,x] of values.entries()){
+  const b=document.createElement('button'); b.textContent=x;
+  b.onclick=()=>{action(x,j);render()}; $(id).append(b);
+ }
+}
+function mark(id,i){Array.from($(id).children).forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)))}
+buttons('bits',codes,x=>{code=x;ask=-1});
+buttons('scale',scales,x=>{q=x;ask=-1});
+buttons('ask',questions,(_,i)=>ask=i);
+function tape(ns){
+ return '<div class="slots">'+ns.map((n,i)=>('<i class="'+labels[i]+'">'+labels[i]+'</i>').repeat(n)).join('')+'</div>';
+}
+function render(){
+ mark('bits',codes.indexOf(code));mark('scale',scales.indexOf(q));mark('ask',ask);
+ const {before,add,after,p,ok}=trial(code,ask,q),ready=ask>=0;
+ $('tape').innerHTML=tape(before)+(ready?tape(add):'<div class="slots">'+'<i class="empty">?</i>'.repeat(6)+'</div>');
+ $('explain').textContent='Start with three equal radii. Each command scales the other two by '+q+'. '+(ready?'The reader adds three '+labels[ask]+' and three C commands.':'Nine commands completed. The code is fixed before the question.');
+ $('counts').innerHTML=labels.map((k,i)=>'<tr class="'+k+'"><th><span class="symbol">'+k+'</span></th><td>'+before[i]+'</td><td>'+(ready?'+'+add[i]:'—')+'</td><td>'+after[i]+'</td><td class="prob">'+(ready?'<div style="--size:'+100*p[i]+'%">'+pct(p[i])+'</div>':'—')+'</td></tr>').join('');
+ $('message').innerHTML=ready?'<span class="kicker">15 commands · one readout</span><b>'+pct(ok)+' chance of success</b><p>Guess 1 if you see '+labels[ask]+', otherwise guess 0. The requested bit is '+code[ask]+'.</p><button id="read">Simulate one answer</button><p id="sample"></p>':'<span class="kicker">Handoff · 9 commands</span><b>Memory ready for code '+code+'</b><p>Which bit should the reader try to recover? Choose “First bit” or “Second bit” above. No outcome has been observed yet.</p>';
+ if(ready)$('read').onclick=()=>{
+  const x=Math.random(),i=x<p[0]?0:x<p[0]+p[1]?1:2,guess=Number(i===ask);
+  $('read').hidden=true;
+  $('sample').textContent='Simulated answer '+labels[i]+' → guess '+guess+'. '+(guess===Number(code[ask])?'Correct.':'Incorrect.');
+ };
+ const scores=codes.map(s=>[0,1].map(t=>trial(s,t,q).ok)), avg=scores.flat().reduce((a,b)=>a+b)/8;
+ const qubit=(2+Math.SQRT2)/4,qutrit=(5+Math.sqrt(5))/8;
+ $('avg').innerHTML=pct(avg);
+ $('headline').textContent='All eight trials at q = '+q+' · '+pct(avg)+' average';
+ $('mult').textContent='Average success · q = '+q;
+ $('conclusion').textContent=avg>qutrit?'This model clears the three-dimensional limit. With no side channels or shared entanglement, a quantum memory would need at least four dimensions.':avg>qubit?'The score exceeds the qubit limit. This test requires at least three dimensions.':'This score alone leaves a single qubit possible. Increase the multiplier to test the limit.';
+ $('bench').innerHTML=[['Model',avg],['One qubit · 2 dimensions',qubit],['One qutrit · 3 dimensions',qutrit],['Four stored codes',1]].map(([s,v])=>'<div class="bench"><div class="row"><span>'+s+'</span><b>'+pct(v)+'</b></div><div class="rail"><div style="width:'+v*100+'%"></div></div></div>').join('');
+ $('trials').innerHTML=scores.map((a,i)=>'<tr><th>'+codes[i]+'</th>'+a.map((v,t)=>'<td><button aria-label="'+codes[i]+', '+questions[t]+', '+pct(v)+'" aria-pressed="'+(code===codes[i]&&ask===t)+'">'+pct(v)+'</button></td>').join('')+'</tr>').join('');
+ Array.from($('trials').querySelectorAll('button')).forEach((b,k)=>b.onclick=()=>{code=codes[Math.floor(k/2)];ask=k%2;render();$('ask').children[ask].focus();$('bits').scrollIntoView({block:'start'})});
+}
+render();
+</script></body></html>

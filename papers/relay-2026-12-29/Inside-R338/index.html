@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two waits, one question · Bounded Observer</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#182e35;background:#f4f3ee;font:16px/1.46 system-ui,sans-serif}
+main{max-width:1090px;margin:auto;padding:24px 28px}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}
+header{padding-bottom:14px;border-bottom:1px solid #b8c4bf}header b,.eyebrow{font-size:12px;letter-spacing:.105em;text-transform:uppercase;color:#346166}
+a{color:#145e64;text-underline-offset:3px;font-size:14px}h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.07}
+h1{font-size:clamp(35px,5vw,54px);margin:26px 0 12px;letter-spacing:-.035em}h2{font-size:27px;margin:5px 0 12px}
+p{margin:9px 0}#lead{max-width:825px;color:#465c60;font-size:17px}.tabs{display:flex;gap:7px;margin:24px 0 12px;flex-wrap:wrap}
+button{font:inherit;line-height:1.25;font-size:15px;border-radius:7px;border:1px solid #95abaa;color:#234d51;padding:10px 15px;background:#fafaf8;cursor:pointer}
+button[aria-pressed=true]{background:#174b53;color:white;border-color:#174b53}button:hover{border-color:#152026}button:focus-visible,input:focus-visible{outline:3px solid #c9652c;outline-offset:2px}
+section{display:grid;grid-template-columns:1.75fr 1fr;background:white;border:1px solid #ccd6cf;border-radius:14px;overflow:hidden}
+article,aside{padding:24px;min-width:0}aside{background:#e9f1ef;display:flex;flex-direction:column;justify-content:center}
+svg{width:100%;display:block;font:14px system-ui,sans-serif;overflow:visible}#axis text{fill:#50666a}
+#leg{display:flex;flex-wrap:wrap;gap:5px 19px;font-size:14px;margin-top:12px}#leg span:before{display:inline-block;content:"";width:22px;margin-right:7px;border-top:3px solid #127572;vertical-align:middle}
+#leg span+span:before{border-top:3px dashed #b94e22}
+#leg span+span+span:before{width:10px;height:10px;background:#18383d;border-radius:50%;border:0}input{width:100%;accent-color:#146f68;margin:12px 0 16px}
+label{font-size:15px;font-weight:600}output,strong,#p,#r{font-variant-numeric:tabular-nums}output{font-weight:650}#value{font-size:35px;font-weight:600;color:#126459;line-height:1.21}
+.numbers{margin:7px 0 13px;display:grid;grid-template-columns:1fr 1fr;gap:8px}.numbers div{border-top:1px solid #a8c4be;padding-top:8px}
+.numbers b{font-size:20px;display:block}.small,small{font-size:14px;color:#486369}.measure{border-bottom:1px solid #a8c4be;margin-bottom:12px;padding-bottom:12px}
+#result{font-size:16px;color:#18383d;margin-top:9px}footer{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin:19px 0 10px;font-size:15px}footer p{margin-top:4px}
+@media(max-width:790px){main{padding:17px}section,footer{grid-template-columns:1fr}article,aside{padding:17px}footer{gap:10px}#lead{font-size:16px}button{padding:9px 11px}}
+@media(max-width:480px){svg{font-size:21px}article{padding:14px 10px}header{gap:6px}main{padding:12px}h2{font-size:23px}}
+</style></head>
+<body><main>
+<header><b>Bounded Observer &nbsp; / &nbsp; R338</b><nav><a href="Overview.md">Overview</a><a href="Return.md">Derivation</a><a href="Checks.md">Checks</a></nav></header>
+<h1>What can two waits tell us?</h1>
+<p id="lead">Prepare a signal with a reference. Ask if they return together after one wait, then try a fresh copy for twice as long. A small change in the second answer can expose a hidden frequency.</p>
+<div class="tabs" role="group" aria-label="Choose a model"><button id="motion" aria-pressed="true">Two wave speeds</button><button id="hidden" aria-pressed="false">Hidden interaction</button></div>
+<section>
+<article><div class="eyebrow" id="kind"></div><h2 id="caption"></h2>
+<svg id="plot" role="img" viewBox="0 0 600 309" aria-label="Predicted and actual probability of return after two waits. The moving vertical marker shows the selected value.">
+<g id="axis"></g><path id="trueCurve" stroke="#127572" stroke-width="4" fill="none"/>
+<path id="base" stroke="#b94e22" stroke-width="3.2" stroke-dasharray="9 6" fill="none"/>
+<line id="mark" y1="26" y2="251" stroke="#18383d" stroke-width="1.25"/>
+<circle id="observed" r="6" fill="#18383d" stroke="#fff" stroke-width="2"/></svg>
+<div id="leg"><span>Two waits</span><span>Equal splitting predicted from one</span><span>Selected</span></div>
+<p id="hint" class="small"></p>
+</article>
+<aside>
+<div class="row"><label for="valueRange" id="param">Speed ratio</label><output id="num" for="valueRange"></output></div>
+<input type="range" min="20" max="100" step="1" value="50" id="valueRange">
+<div class="row"><button id="equal">Match speeds</button><button id="example">Half speed</button></div>
+<div class="numbers"><div><small>One wait</small><b id="p"></b></div><div><small>Two waits</small><b id="r"></b></div></div>
+<div class="row measure"><small>Gap &nbsp; √r − (2p − 1)</small><strong id="gap"></strong></div>
+<div class="eyebrow" id="metric"></div><div id="value" aria-live="polite"></div>
+<p id="result"></p>
+</aside></section>
+<footer><div><b>Why it works</b><p id="why"></p></div>
+<div><b>What the observer needs</b><p>Access to every active level, a protected reference, repeatable timing and a bound on the frequency spread. These are exact model probabilities. Measurements on a real device would have sampling error.</p></div></footer>
+<nav><span class="small">Local mathematical study · No experimental data</span><a href="README.md">Study guide</a></nav>
+</main><script>
+const el=s=>document.getElementById(s), txt=(s,v)=>el(s).textContent=v, range=el('valueRange');
+const fmt=a=>(100*a).toFixed(3)+'%', A=0.74;
+let hidden=false;
+function model(x){
+ let a,b;
+ if(!hidden){a=A;b=A*x}
+ else{let z=x*(1-x*x);a=.38*Math.hypot(x,1+z);b=.38*Math.hypot(x,1-z)}
+ let p=((Math.cos(a)+Math.cos(b))/2)**2,r=((Math.cos(2*a)+Math.cos(2*b))/2)**2;
+ return {p,r,base:(2*p-1)**2,gap:Math.max(0,Math.sqrt(r)-2*p+1),F:Math.cos((a-b)/2)**2}
+}
+function coord(x){return 69+505*(x-(hidden?0:.2))/(hidden?1:.8)}
+function yc(y){return 251-225*y/(hidden?.62:.34)}
+function update(){
+ let x=range.value/100, m=model(x);
+ txt('num',x.toFixed(2));txt('p',fmt(m.p));txt('r',fmt(m.r));txt('gap',m.gap.toFixed(6));
+ el('mark').setAttribute('x1',coord(x));el('mark').setAttribute('x2',coord(x));
+ el('observed').setAttribute('cx',coord(x));el('observed').setAttribute('cy',yc(m.r));
+ txt('value',hidden ? (m.gap<1e-11?'Passes here':'Difference found'):fmt(m.F));
+ txt('result',hidden?(m.gap<1e-11?'Both models agree here. Move to the middle to reveal the added interaction.':'The measured return differs from the predicted '+fmt(m.base)+'. A test at either endpoint misses this difference.'):(x===1?'The entire message can survive every direction change in this ideal four-mode model.':'At least this much of the original joint state survives the final test with the optimal fixed encoding. One straight pulse reaches the bound.'));
+}
+function draw(isHidden){
+ hidden=isHidden;range.min=hidden?0:20;range.value=50;
+ el('motion').setAttribute('aria-pressed',!hidden);el('hidden').setAttribute('aria-pressed',hidden);
+ txt('kind',hidden?'A test between calibration points':'Four slow modes');
+ txt('caption',hidden?'A law can fit both endpoints':'Can a moving signal keep a message?');
+ txt('param',hidden?'First control':'Slower / faster speed');
+ txt('equal',hidden?'Endpoint':'Match speeds');txt('example',hidden?'Half step':'Half speed');
+ txt('metric',hidden?'Test of equal splitting':'Guaranteed message fidelity');
+ txt('hint',hidden?'The added term vanishes at 0 and 1. The control changes the matrix, and the wait stays fixed.':'The faster wave turns through 0.74 radians. Move the slider to change how far the slower wave turns in the same time.');
+ txt('why',hidden?'An added interaction proportional to x³ − x vanishes at all ten calibration settings of the affine test. This slice keeps the other two controls at zero. A measurement between settings exposes the extra term.':'Here the two rotations determine both the return gap and the best protection against unknown pulses with the same total angle budget. This guarantee is specific to the four modes and passive readout.');
+ let axis='',end=hidden?.6:.3;
+ for(let i=0;i<=3;i++){let a=i*end/3,y=yc(a);axis+='<path d="M69 '+y+'H574" stroke="#ccd9d7"/><text x="54" y="'+(y+6)+'" text-anchor="end">'+Math.round(100*a)+'%</text>'}
+ for(let j=hidden?0:1;j<=5;j++){let x=j/5;axis+='<text x="'+coord(x)+'" y="278" text-anchor="middle">'+x.toFixed(1)+'</text>'}
+ axis+='<text text-anchor="middle" x="321" y="305">'+(hidden?'Control setting':'Speed ratio')+'</text>';
+ el('axis').innerHTML=axis;
+ for(const id of ['trueCurve','base']){let s='';for(let j=0;j<=200;j++){let x=hidden?j/200:.2+.8*j/200, m=model(x);s+=(j?'L':'M')+coord(x)+' '+yc(id==='base'?m.base:m.r)}el(id).setAttribute('d',s)}
+ update()
+}
+el('motion').onclick=()=>draw(false);el('hidden').onclick=()=>draw(true);
+el('equal').onclick=()=>{range.value=100;update()};el('example').onclick=()=>{range.value=50;update()};range.oninput=update;draw(false)
+</script></body></html>

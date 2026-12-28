@@ -1,4 +1,10 @@
-# What changed through 28 December 2026
+# What changed through 29 December 2026
+
+## What if the instrument also helps choose the question?
+
+[The programme through R362](programme-overview.md) traces a single ambition from return weights to the observer who interprets them. [R334–R360 and two review drafts](../papers/relay-2026-12-29/README.md) ask when a finite observer can predict every accessible experiment and what still escapes that prediction. The [R362 comparison](relay334/Draft-R362/Four.md) changes how two devices receive their questions. Both local reports look the same while their joint success changes. This is a prediction of a specified quantum circuit. No physical run has been reported.
+
+[All 29 studies](reading-order.md) · [Formal scope](../proofs/relay334.md) · [Reproduction](../papers/relay-2026-12-29/CHECKS.md)
 
 ## Can a reader tell whether two maps describe the same world?
 

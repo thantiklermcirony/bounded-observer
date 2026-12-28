@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Thirty steps from here · The Bounded Observer</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7fa;color:#14283b;font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1060px,92%);margin:auto}nav,.row{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+nav{padding:17px 0;border-bottom:1px solid #cdd8de}a{color:#234e90}header{padding:29px 0 22px}
+small{font-weight:750;letter-spacing:.12em;color:#285899;text-transform:uppercase;font-size:11px}
+h1,h2,p{margin:0}h1{font:500 clamp(2.2rem,5vw,4rem)/1.06 Georgia;letter-spacing:-.04em;margin:.35rem 0 .7rem}
+h2{font:500 1.65rem/1.12 Georgia}p{max-width:76ch;color:#465b6f}header p{font-size:1.1rem}.cards,.lower{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+section,article{border-radius:13px;border:1px solid #d4dfe7;background:white;padding:20px;min-width:0}
+section{margin-bottom:15px}.lower{grid-template-columns:1.08fr 1fr;margin:16px auto}input{width:100%;accent-color:#305b9b;cursor:pointer;min-height:32px}
+button{font:inherit;color:#14283b;background:#fff;border:1px solid #a5b7cb;padding:.26rem .85rem;border-radius:8px;cursor:pointer}
+button[aria-pressed=true]{color:white;background:#234e90}output{font-size:1.3rem;color:#234e90;font-weight:700}
+article{border-top:4px solid var(--c)}article b{color:var(--c);font:600 clamp(2.3rem,4.2vw,3.25rem)/1.25 Georgia;letter-spacing:-.04em}article p,.lower p{font-size:.93rem;margin-top:9px}
+article strong{display:block}article span{display:block;font-size:13px;color:#41586b}.rail{height:8px;border-radius:9px;background:#e9eff4;margin-top:13px}
+.rail i{display:block;height:8px;background:var(--c);border-radius:9px}svg{width:100%;display:block}footer{padding:.35rem 0 3rem;font-size:.93rem}
+.note{background:#112a44;color:#fff}.note p{color:#eef5fb}.note b{color:#8ff8dc}
+@media(max-width:680px){.lower,.cards{grid-template-columns:1fr;gap:10px}.cards article{padding:12px 16px}.rail{margin-top:8px}article b{font-size:2.15rem}article p{margin-top:3px}.lower{gap:0}section{padding:15px}header{padding:20px 0}header p{font-size:1rem}}
+</style></head>
+<body><main><nav><strong>The Bounded Observer</strong><a href="README.md">Read the argument</a></nav>
+<header><small>Local study · After R334</small><h1>How far is thirty steps?</h1>
+<p>Three observers start at different sites of one mathematical network. Each counts every site they can reach, including their starting point. Each edge costs one step. How different can their answers be?</p></header>
+<section><div class="row"><label for="n">Travel budget &nbsp; <output id="now" for="n">30 steps</output></label><div class="row" id="steps"></div></div><input type="range" id="n" min="3" max="32" step="1" value="30">
+<p style="font-size:.85rem">The bars use a logarithmic scale. A fixed extra length means a fixed multiplier in the count.</p></section>
+<div class="cards" aria-live="polite">
+<article style="--c:#25559e"><strong>At a grid junction</strong><b id="a"></b><span>sites reached</span><div class="rail"><i></i></div><p>A few steps reach many squares. Each square leads into a stack of rings.</p></article>
+<article style="--c:#007463"><strong>On ring 40</strong><b id="b"></b><span>sites reached</span><div class="rail"><i></i></div><p>There are four sites per ring. This observer can move inward and outward.</p></article>
+<article style="--c:#975008"><strong>At the centre</strong><b id="c"></b><span>sites reached</span><div class="rail"><i></i></div><p>This observer has only the outward route. Getting to the grid takes 81 steps.</p></article>
+</div>
+<section class="note" style="margin-top:15px"><p>At this budget the junction observer counts <b id="times"></b> as many sites as the observer on ring 40. All three observers count correctly.</p></section>
+<div class="lower"><section><h2>Where can each one go?</h2>
+<svg id="unfold" viewBox="0 0 440 204" role="img" aria-label="Reachable layers inside one grid square for the three starting sites."></svg>
+<p>The dot marks the start. Each stroke shows which layers are accessible in one square. The junction also opens into neighbouring squares. Layers are spaced equally here to show individual steps.</p></section>
+<section><h2>Inside one square</h2>
+<svg id="cell" viewBox="0 0 380 180" role="img" aria-label="The first two nested squares at true scale, and a magnified view of the same pattern."></svg>
+<p>Each new square turns 45° and keeps 21.68% of the previous side length. The mathematical example has 80 inner rings per cell. Panel two magnifies the first inner square.</p></section></div>
+<section><h2>Give each link its actual length</h2>
+<p style="margin-top:10px">Every square has side two. Whether it contains four triangles or 644, its total area is four. When paths cost their calibrated length and sites carry their share of triangle area, the reachable area grows quadratically within common bounds for every starting point.</p>
+<p style="margin-top:10px">At a length budget of 24.5, the junction site reaches 1,669.89 area units and the other two reach 1,659.81 each, to two decimals. <a href="weights.txt">View the numerical results.</a></p><p style="margin-top:10px">Here the geometry was supplied. This example shows how counting links can obscure that geometry. It says nothing by itself about the dimension of physical space.</p></section>
+<footer><a href="nested.txt">Independent breadth-first counts</a> &nbsp; · &nbsp; <a href="README.md">Proof and assumptions</a></footer></main>
+<script>
+const $=x=>document.getElementById(x),cs=['#25559e','#007463','#975008'];
+const line=(x,y,a,b,c,w=1)=>'<line x1="'+x+'" y1="'+y+'" x2="'+a+'" y2="'+b+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round"/>';
+const dot=(x,y,c,r)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>';
+const txt=(x,y,s)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" fill="#344c63" font-size="13">'+s+'</text>';
+const q=1+Math.SQRT2-Math.sqrt(2+2*Math.SQRT2);
+function cell(x,y,angle){
+ let svg='',p;
+ for(let j=0;j<4;j++){
+ const w=96*q**j,o=angle+j*Math.PI/4;
+ let b=[0,1,2,3].map(i=>[x+w*Math.cos(o+i*Math.PI/2),y+w*Math.sin(o+i*Math.PI/2)]);
+ for(let i=0;i<4;i++){
+ let k=(i+1)%4;svg+=line(...b[i],...b[k],j?'#007463':'#25559e',1.7);
+ if(p)svg+=line(...b[i],...p[i],'#91a5bf',.8)+line(...b[i],...p[k],'#91a5bf',.8)
+ }
+ p=b;
+ }
+ return svg;
+}
+$('cell').innerHTML=cell(90,79,Math.PI/4)+cell(290,79,Math.PI/4)+line(111,79,222,11,'#5c7293',.8)+line(111,79,222,147,'#5c7293',.8)+dot(111,79,'#007463',2.8)+txt(90,172,'One square')+txt(290,172,'Inside, turned and enlarged');
+function draw(){
+ const r=Number($('n').value);
+ $('now').textContent=r+' steps';
+ for(const b of $('steps').children)b.setAttribute('aria-pressed',Number(b.textContent)===r);
+ const counts=[1+2*r*(r+1)+16*r*(r+1)*(r+2)/6-12*r+4,8*r+4,4*r+1];
+ const x=i=>44+i*4.35;
+ let u='';
+ [0,40,81].forEach((o,i)=>{
+ const y=30+54*i;
+ for(let j=0;j<=81;j++)u+=line(x(j),y-8,x(j),y+8,Math.abs(j-o)<=r?cs[i]:'#d4dfe7',2.5);
+ u+=dot(x(o),y,'#fff',9)+dot(x(o),y,cs[i],6);
+ $('abc'[i]).textContent=counts[i].toLocaleString('en-US');
+ document.querySelectorAll('.rail i')[i].style.width=(100*Math.log10(counts[i])/5)+'%';
+ });
+ $('unfold').innerHTML=u+txt(x(0),179,'Grid')+txt(x(40),179,'Ring 40')+txt(x(81),179,'Centre');
+ $('times').textContent=(counts[0]/counts[1]).toFixed(1)+' times';
+}
+for(const n of [4,10,20,30]){
+ const b=document.createElement('button');b.textContent=n;b.onclick=()=>{$('n').value=n;draw()};$('steps').append(b)
+}
+$('n').oninput=draw;draw();
+</script></body></html>

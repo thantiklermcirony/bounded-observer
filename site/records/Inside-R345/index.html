@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can the occupations carry a bit? · Bounded Observer R345</title>
+<style>
+:root{--ink:#102f3b;--teal:#006862;--rust:#a13d16;--mint:#e8f2ef;--paper:#fbfaf6;--muted:#445f66;--rule:#c4d3ce;--warm:#faeee6}
+*{box-sizing:border-box}html{font:16px/1.44 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper);font-variant-numeric:tabular-nums}body,h1,h2,h3,p,figure,dl,dd{margin:0}
+main{width:min(1160px,94%);margin:auto;padding:16px 0 32px}
+header,nav,.line,.brand,.controls,.legend,.pair,.compare,.rail,dl div{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+header,.line,.compare,dl div{justify-content:space-between}header{border-bottom:1px solid var(--rule);padding-bottom:13px}nav{gap:18px;font-size:14px}.brand,.tag{font-size:12px;font-weight:750;letter-spacing:.105em;text-transform:uppercase}.brand svg{width:34px}
+a,summary{color:var(--teal);text-underline-offset:3px}a:hover{text-decoration-thickness:2px}
+h1,h2,.big{font-family:Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.026em;line-height:1.1}
+h1{font-size:clamp(34px,4.45vw,54px);margin:18px 0 8px}h2{font-size:26px}p,.note,figcaption,footer{color:var(--muted)}.lead{font-size:17px;max-width:95ch}.note,figcaption,footer{font-size:14px}
+.controls{margin:18px 0 10px}.controls .note{flex:1 0 240px;padding-left:5px}
+button,input{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}button{background:white;border:1px solid #97b2ab;border-radius:6px;font-size:14px;font-weight:650;min-height:39px;padding:6px 12px}
+button:hover:not(:disabled){border-color:var(--teal);background:#f0f8f5}button[aria-pressed=true],button[aria-pressed=true]:hover{background:var(--teal);color:white;border-color:var(--teal)}button:disabled{opacity:.38;cursor:default}
+:focus-visible{outline:3px solid #0075ac;outline-offset:3px}
+.lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(295px,28%);gap:16px}
+figure{background:white;border:1px solid var(--rule);border-radius:10px;padding:12px 16px;min-width:0}
+.legend{font-size:14px;font-weight:700;gap:8px 18px}.key{width:22px;display:inline-block;border-top:3px solid;vertical-align:middle;margin-right:6px}
+.rust{color:var(--rust)}.teal{color:var(--teal)}.teal .key{border-top-style:dashed}
+.chart{display:block;width:100%;height:194px;touch-action:pan-y;cursor:crosshair}#witness{height:111px}.chart text{fill:var(--muted);font:12px system-ui}.chart .tick{stroke:#dae3df;stroke-width:1}.chart .axis{stroke:#749089;stroke-width:1}
+figcaption{padding-top:5px}.compare{border-top:1px solid var(--rule);padding-top:10px;font-size:14px;margin-top:1px}.compare span{font-weight:600}.compare .other{color:var(--muted);font-weight:450}
+aside{background:var(--mint);border-radius:10px;padding:16px;min-width:0}
+aside .tag{color:var(--teal);text-transform:none;font-size:14px;letter-spacing:.025em}.rail{flex-wrap:nowrap;margin:8px 0}.rail button{font-size:20px;line-height:1;min-width:39px;padding:4px}.rail input{flex:1;min-width:0;width:100%;height:33px;accent-color:var(--teal)}
+dl{font-size:15px;margin-bottom:12px}dl div{border-bottom:1px solid var(--rule);padding:4px 0}dd{font-weight:700}
+.result{display:flex;justify-content:space-between;align-items:baseline;gap:4px;flex-wrap:wrap}
+.big{font-size:34px}.result b{font-size:15px}#reading{font-size:15px;margin:7px 0}.bound{border-top:2px solid var(--ink);padding:14px 0 16px;margin-top:16px;display:grid;grid-template-columns:.92fr 1fr 1fr;gap:18px;align-items:center}
+.bound p{font-size:15px;margin-top:4px}.pair{font-size:15px}.pair b{font-size:18px}.pair .big{margin-left:auto;font-size:29px}.bits{display:flex;gap:4px}.bits i{width:15px;height:15px;border-radius:100%;border:2px solid currentColor}.bits i.on{background:currentColor}
+.track{height:6px;border-radius:3px;background:#dce5e1;margin-top:9px}.track span{display:block;height:100%;background:currentColor;border-radius:3px}
+details{border-block:1px solid var(--rule);padding:12px 0}summary{cursor:pointer;font-weight:650}details p{margin-top:8px;max-width:90ch}footer{margin-top:12px;max-width:110ch}
+@media(max-width:875px){.lab{grid-template-columns:1fr}.bound{grid-template-columns:1fr 1fr}.bound>div:first-child{grid-column:1/-1}.chart{height:169px}aside{display:grid;grid-template-columns:1fr 1fr;gap:2px 22px}aside .choose{grid-column:1/-1}dl{margin:0}.controls .note{padding:0;flex-basis:100%;order:3}}
+@media(max-width:550px){.bound{grid-template-columns:1fr;gap:14px}.controls{margin-top:12px;gap:6px}button{padding:5px 9px;min-height:40px}.lead{font-size:16px}aside{display:block;padding:12px}.result{margin-top:10px}figure{padding:10px}main{padding-top:12px}.chart{height:164px}#witness{height:99px}.compare{gap:3px 12px}.compare b{flex-basis:100%}.legend{gap:6px 12px;font-size:13px}nav{gap:14px}.controls .note{font-size:13px}.lab{gap:10px}.brand{font-size:11px}h1{margin-top:14px}.bound p{font-size:14px}}
+@media(max-width:360px){.controls button{padding-inline:6px;font-size:13px}#reset{flex-grow:1}figure{padding-inline:7px}.legend{font-size:12px}.chart text{font-size:11px}}
+</style>
+<meta name="description" content="A finite model puts a measured bit and its reader under the same microscopic rules. What lets a second site show the answer?">
+<!-- discovery:start -->
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R345/">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R345/">
+<meta property="og:title" content="Can the occupations carry a bit? · Bounded Observer R345">
+<meta property="og:description" content="A finite model puts a measured bit and its reader under the same microscopic rules. What lets a second site show the answer?">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Can the occupations carry a bit? · Bounded Observer R345">
+<meta name="twitter:description" content="A finite model puts a measured bit and its reader under the same microscopic rules. What lets a second site show the answer?">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta name="twitter:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R345/",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R345/",
+ "name": "Can the occupations carry a bit? · Bounded Observer R345",
+ "description": "A finite model puts a measured bit and its reader under the same microscopic rules. What lets a second site show the answer?",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ },
+ "dateModified": "2026-12-29"
+}
+</script>
+<!-- discovery:end -->
+</head>
+<body><div style="font:500 14px/1.5 system-ui;padding:9px 4%;background:#123f38;color:white"><a style="color:white;text-decoration:underline" href="../../records.html#R345">← R345 · All studies</a> &nbsp; / &nbsp; <a style="color:white;text-decoration:underline" href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-29/Inside-R345/index.html">Source</a></div>
+<main>
+<header>
+<div class="brand"><svg viewBox="0 0 36 24" aria-hidden="true"><g fill="none" stroke-width="2.7" stroke-linecap="round"><path d="M2 12Q10 -7 18 12T34 12" stroke="#006662"/><path d="M2 12Q10 31 18 12T34 12" stroke="#a13d16"/></g><circle cx="18" cy="12" r="3.6" fill="#102f3b"/></svg>Bounded Observer · R345</div>
+<nav aria-label="Study"><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-29/Inside-R345/README.md">Guide</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-29/Inside-R345/Experiment.md">Experiment</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-29/Inside-R345/Checks.md">Checks</a></nav>
+</header>
+<h1>Can the occupations carry a bit?</h1>
+<p class="lead">Start with the left site occupied. The right site holds the bit. We count success when both sites end empty for 0 or both end occupied for 1. Compare two preparations at the same elapsed time.</p>
+<div class="controls" role="group" aria-label="Choose device">
+<button id="pi" aria-pressed="true">π flux</button><button id="zero" aria-pressed="false">Zero flux</button>
+<span class="note">Two different devices. We selected π-flux sample 19 after inspecting the plots.</span>
+<button id="reset">Back to π · 19</button>
+</div>
+<div class="lab">
+<figure>
+<div class="legend"><span class="teal"><span class="key"></span>L + R · bit 0</span><span class="rust"><span class="key"></span>LR · bit 1</span></div>
+<svg id="mainPlot" class="chart" role="img" aria-label="Occupation sum and joint occupation versus time. Select a sample with the slider."></svg>
+<div class="compare"><b>Witness W = LR − L − R</b><span id="piCmp">π <output id="piW"></output></span><span id="zeroCmp">Zero <output id="zeroW"></output></span></div>
+<svg id="witness" class="chart" role="img" aria-label="Witness versus time for the selected device. The horizontal line marks zero."></svg>
+<figcaption>Time in nanoseconds. Tap either plot or move the slider. Lines connect digitized, corrected means. The sum can exceed one. Only the bit 0 bound below is clipped.</figcaption>
+</figure>
+<aside>
+<div class="choose">
+<div class="line"><label for="step"><b>Sample <output id="sample">19</output> / 140</b></label><span class="tag" id="device">π flux</span></div>
+<div class="rail"><button id="prev" aria-label="Previous sample">−</button><input id="step" type="range" min="0" max="140" step="1" value="19"><button id="next" aria-label="Next sample">+</button></div>
+</div>
+<dl>
+<div><dt>Elapsed time</dt><dd id="time"></dd></div>
+<div><dt>L · left site for 0</dt><dd id="left"></dd></div>
+<div><dt>R · right site for 0</dt><dd id="right"></dd></div>
+<div class="teal"><dt>L + R · sum</dt><dd id="sum"></dd></div>
+<div class="rust"><dt>LR · both sites for 1</dt><dd id="joint"></dd></div>
+</dl>
+<div aria-live="polite" aria-atomic="true">
+<div class="result"><b>Witness W</b><strong id="gap" class="big"></strong></div>
+<p id="reading"></p>
+<p class="note">A common free-fermion evolution requires <span style="white-space:nowrap">W ≤ 0</span> for the true probabilities.</p>
+</div>
+</aside>
+</div>
+<section class="bound" aria-labelledby="boundTitle">
+<div><h2 id="boundTitle">Readout by input bit</h2><p>What the plotted means imply if treated as exact probabilities.</p></div>
+<div>
+<div class="pair teal"><span class="bits" aria-hidden="true"><i></i><i></i></span><b>0 · both empty</b><span class="big" id="bit0"></span></div>
+<div class="track teal"><span id="bar0"></span></div>
+<p>Lower bound · max(0, 1 − L − R)</p>
+</div>
+<div>
+<div class="pair rust"><span class="bits" aria-hidden="true"><i class="on"></i><i class="on"></i></span><b>1 · both occupied</b><span class="big" id="bit1"></span></div>
+<div class="track rust"><span id="bar1"></span></div>
+<p>Joint reading · LR</p>
+</div>
+</section>
+<details>
+<summary>How do the two preparations give this test?</summary>
+<p>With only the left site initially occupied, L and R are the separate final occupations of the left and right sites. The probability that either ends occupied is at most their sum. The probability both end empty is therefore at least 1 − L − R, or zero if that expression is negative.</p>
+<p>With both sites initially occupied, LR is the measured probability both end occupied. It is a joint reading from this second preparation, never the product of the two numbers from the first.</p>
+<p>Under a common number-conserving free-fermion propagator, LR is a squared two-by-two determinant. One column has squared length L + R and the other has squared length at most one. Hence LR ≤ L + R. A positive plotted difference flags a discrepancy to investigate. A nonpositive one does not establish the model.</p>
+<p>The comparison uses the same sample index on each device. Times read from the lower axes can differ slightly after digitization. Values are displayed with extra decimals for reproducibility. They do not give measurement precision.</p>
+</details>
+<footer>Source · <a href="https://arxiv.org/abs/2303.02170">arXiv:2303.02170</a>, Figs. 2 and 4. This retrospective reading uses published plotted means. No new experiment was performed. The display supplies no statistical test, proof of a physical memory or inference about a fundamental theory.</footer>
+<noscript>Enable JavaScript to explore the embedded observations.</noscript>
+</main>
+<script type="text/plain" id="marks">flux,sample,t_ns,L,R,LR
+pi,0,0.00000,0.9891183,0.0148620,1.0000000
+pi,1,2.32494,0.9345938,0.0120594,0.9160683
+pi,2,4.65018,0.7754506,0.0100355,0.6102663
+pi,3,6.97542,0.5698944,0.0138892,0.2961275
+pi,4,9.30036,0.3273787,0.0217527,0.0667730
+pi,5,11.62560,0.1399155,0.0154791,0.0448542
+pi,6,13.95084,0.0452327,0.0226608,0.2327525
+pi,7,16.27608,0.0615876,0.0299557,0.5188748
+pi,8,18.60102,0.1901633,0.0274953,0.8477421
+pi,9,20.92626,0.3834581,0.0298021,0.9562703
+pi,10,23.25150,0.6190589,0.0292389,0.9228764
+pi,11,25.57644,0.7960149,0.0300689,0.6764440
+pi,12,27.90168,0.9517572,0.0226177,0.3615923
+pi,13,30.22692,0.9680986,0.0189716,0.0980698
+pi,14,32.55186,0.9067077,0.0160962,0.0366105
+pi,15,34.87709,0.7406658,0.0164331,0.1788118
+pi,16,37.20233,0.5095249,0.0149428,0.4747360
+pi,17,39.52727,0.2847950,0.0205669,0.7739919
+pi,18,41.85251,0.1159855,0.0213323,0.9573163
+pi,19,44.17775,0.0494151,0.0293224,0.9515543
+pi,20,46.50269,0.0721190,0.0225692,0.7454831
+pi,21,48.82793,0.2096793,0.0141991,0.4680307
+pi,22,51.15317,0.4233469,0.0143850,0.1736377
+pi,23,53.47841,0.6388066,0.0187695,0.0438228
+pi,24,55.80335,0.8344863,0.0185539,0.1260568
+pi,25,58.12859,0.9536597,0.0228414,0.3658060
+pi,26,60.45383,0.9695888,0.0160774,0.6686829
+pi,27,62.77877,0.8614480,0.0236741,0.8857196
+pi,28,65.10401,0.6733166,0.0246900,0.9555843
+pi,29,67.42925,0.4510632,0.0317774,0.7739356
+pi,30,69.75419,0.2322808,0.0239274,0.5048029
+pi,31,72.07943,0.0840248,0.0296943,0.2428801
+pi,32,74.40467,0.0223401,0.0274280,0.0565841
+pi,33,76.72961,0.0840706,0.0235690,0.0993853
+pi,34,79.05485,0.2459652,0.0240244,0.3234164
+pi,35,81.38009,0.4626402,0.0219009,0.6256783
+pi,36,83.70503,0.6952956,0.0191063,0.8850581
+pi,37,86.03027,0.8726127,0.0146868,0.9578259
+pi,38,88.35551,0.9692870,0.0185027,0.8623334
+pi,39,90.68045,0.9506226,0.0144631,0.5752409
+pi,40,93.00569,0.8495881,0.0117764,0.2753896
+pi,41,95.33093,0.6353896,0.0179583,0.0781770
+pi,42,97.65617,0.4040331,0.0192707,0.0707564
+pi,43,99.98111,0.2114821,0.0212110,0.2091654
+pi,44,102.30634,0.0789423,0.0215398,0.5393751
+pi,45,104.63158,0.0377842,0.0435404,0.7800357
+pi,46,106.95652,0.1114447,0.0380645,0.9092700
+pi,47,109.28176,0.2703507,0.0346016,0.8674511
+pi,48,111.60700,0.4959726,0.0319499,0.6421511
+pi,49,113.93194,0.7145152,0.0291958,0.3492132
+pi,50,116.25718,0.8784632,0.0199956,0.1110123
+pi,51,118.58242,0.9601219,0.0222081,0.0540117
+pi,52,120.90736,0.9304626,0.0179610,0.1928739
+pi,53,123.23260,0.8000895,0.0139242,0.4464354
+pi,54,125.55784,0.5967969,0.0175541,0.7264870
+pi,55,127.88278,0.3562376,0.0272043,0.9122833
+pi,56,130.20802,0.1848572,0.0246712,0.8961584
+pi,57,132.53326,0.0520830,0.0283361,0.7119619
+pi,58,134.85850,0.0427777,0.0298398,0.4269370
+pi,59,137.18344,0.1284248,0.0320388,0.1801469
+pi,60,139.50868,0.3046801,0.0263878,0.0532155
+pi,61,141.83392,0.5183424,0.0307588,0.1198097
+pi,62,144.15886,0.7387390,0.0282041,0.3388553
+pi,63,146.48410,0.8814545,0.0304489,0.6197570
+pi,64,148.80934,0.9457800,0.0187102,0.8634775
+pi,65,151.13428,0.9095319,0.0190578,0.8931720
+pi,66,153.45952,0.7517227,0.0200549,0.7522251
+pi,67,155.78476,0.5438624,0.0209927,0.4825608
+pi,68,158.10970,0.3286533,0.0153983,0.2178672
+pi,69,160.43494,0.1310711,0.0251886,0.0799042
+pi,70,162.76018,0.0392367,0.0353265,0.1068010
+pi,71,165.08512,0.0459334,0.0345935,0.3060225
+pi,72,167.41036,0.1578092,0.0443084,0.5654243
+pi,73,169.73560,0.3526292,0.0403847,0.8254265
+pi,74,172.06053,0.5840854,0.0426106,0.8731176
+pi,75,174.38577,0.7742029,0.0408455,0.7738768
+pi,76,176.71101,0.9110922,0.0320146,0.5266188
+pi,77,179.03625,0.9443518,0.0181416,0.2647499
+pi,78,181.36119,0.8811823,0.0197666,0.0732112
+pi,79,183.68643,0.6928406,0.0112994,0.0647813
+pi,80,186.01167,0.5075550,0.0150857,0.2199569
+pi,81,188.33661,0.2794538,0.0241430,0.4785479
+pi,82,190.66185,0.1170499,0.0360676,0.7140026
+pi,83,192.98709,0.0318475,0.0389511,0.8420193
+pi,84,195.31203,0.0618329,0.0489866,0.7886861
+pi,85,197.63727,0.1868676,0.0544544,0.5901016
+pi,86,199.96251,0.3976517,0.0482536,0.3213315
+pi,87,202.28745,0.5983869,0.0447018,0.1209366
+pi,88,204.61269,0.7853676,0.0384714,0.0775303
+pi,89,206.93793,0.9051474,0.0311361,0.1731281
+pi,90,209.26287,0.9244262,0.0350463,0.3843685
+pi,91,211.58811,0.8145068,0.0196453,0.6412397
+pi,92,213.91335,0.6529410,0.0232052,0.8041348
+pi,93,216.23859,0.4347326,0.0242050,0.8177217
+pi,94,218.56353,0.2245009,0.0275681,0.6317784
+pi,95,220.88877,0.0833780,0.0385980,0.3786922
+pi,96,223.21401,0.0336072,0.0418507,0.1538846
+pi,97,225.53895,0.0761047,0.0481836,0.0548912
+pi,98,227.86419,0.2191759,0.0567019,0.1205030
+pi,99,230.18943,0.4207276,0.0581248,0.3151873
+pi,100,232.51437,0.6357049,0.0470760,0.5541232
+pi,101,234.83961,0.8202306,0.0484153,0.7527224
+pi,102,237.16485,0.9190824,0.0361889,0.7759200
+pi,103,239.48978,0.9065352,0.0213430,0.6628008
+pi,104,241.81502,0.8046222,0.0108575,0.4320205
+pi,105,244.14026,0.6142918,0.0181578,0.1962375
+pi,106,246.46520,0.3903029,0.0156974,0.0773931
+pi,107,248.79044,0.1931842,0.0259539,0.0819816
+pi,108,251.11568,0.0594749,0.0428370,0.2548942
+pi,109,253.44062,0.0261156,0.0649535,0.5055575
+pi,110,255.76586,0.0972456,0.0737737,0.6845407
+pi,111,258.09110,0.2659824,0.0852752,0.7524921
+pi,112,260.41634,0.4498533,0.0863181,0.6888892
+pi,113,262.74128,0.6630736,0.0721217,0.4555096
+pi,114,265.06652,0.8304090,0.0555782,0.2541200
+pi,115,267.39176,0.9041314,0.0344588,0.0867049
+pi,116,269.71670,0.8750138,0.0275088,0.0606704
+pi,117,272.04194,0.7507498,0.0161205,0.2078032
+pi,118,274.36718,0.5606431,0.0111054,0.3914608
+pi,119,276.69212,0.3589109,0.0152985,0.6189363
+pi,120,279.01736,0.1640289,0.0318933,0.7112269
+pi,121,281.34260,0.0632396,0.0475826,0.6779482
+pi,122,283.66754,0.0348522,0.0554488,0.5232478
+pi,123,285.99278,0.1078255,0.0716582,0.3035677
+pi,124,288.31802,0.2809414,0.0690981,0.1111274
+pi,125,290.64296,0.4819541,0.0750672,0.0500136
+pi,126,292.96820,0.6989390,0.0748785,0.1527234
+pi,127,295.29344,0.8286062,0.0599842,0.3305822
+pi,128,297.61838,0.8872941,0.0570118,0.5447109
+pi,129,299.94362,0.8473002,0.0311172,0.6855452
+pi,130,302.26886,0.7056438,0.0337527,0.6485329
+pi,131,304.59410,0.5024536,0.0313651,0.5453993
+pi,132,306.91903,0.3017886,0.0322248,0.3227574
+pi,133,309.24427,0.1253581,0.0381884,0.1477159
+pi,134,311.56951,0.0293440,0.0524980,0.0417160
+pi,135,313.89445,0.0279669,0.0670770,0.1051278
+pi,136,316.21969,0.1384334,0.0827744,0.2783588
+pi,137,318.54493,0.3309655,0.0829819,0.4522317
+pi,138,320.86987,0.5184448,0.0824187,0.6141444
+pi,139,323.19511,0.7135774,0.0806023,0.6500543
+pi,140,325.52035,0.8398220,0.0648026,0.5398039
+zero,0,0.00000,0.9956694,0.0001886,0.9445306
+zero,1,2.32524,0.9374261,0.0000000,0.8363430
+zero,2,4.65047,0.7752836,0.0051337,0.6129097
+zero,3,6.97541,0.5686737,0.0386007,0.2690102
+zero,4,9.30065,0.3325446,0.0986873,0.0851321
+zero,5,11.62589,0.1475796,0.2420604,0.0193758
+zero,6,13.95082,0.0503744,0.4428602,0.0286583
+zero,7,16.27606,0.0059017,0.6622921,0.0380975
+zero,8,18.60130,0.0000000,0.8452171,0.0613147
+zero,9,20.92654,0.0000000,0.9330658,0.1246065
+zero,10,23.25147,0.0015738,0.9505607,0.2803456
+zero,11,25.57671,0.0196776,0.8455971,0.5559777
+zero,12,27.90195,0.0629674,0.6569671,0.7677546
+zero,13,30.22689,0.1503338,0.4546474,0.8760917
+zero,14,32.55212,0.3002741,0.2523277,0.7337238
+zero,15,34.87736,0.5391572,0.1036297,0.4883767
+zero,16,37.20230,0.7449829,0.0351756,0.2503252
+zero,17,39.52753,0.8870516,0.0077961,0.1038881
+zero,18,41.85277,0.9767787,0.0039910,0.0918962
+zero,19,44.17801,0.9291610,0.0028511,0.1793483
+zero,20,46.50295,0.7949612,0.0017112,0.2091213
+zero,21,48.82818,0.6147175,0.0332758,0.2022201
+zero,22,51.15342,0.3683589,0.0842350,0.2035111
+zero,23,53.47836,0.2062164,0.2222857,0.2643555
+zero,24,55.80360,0.0763472,0.3648961,0.3953193
+zero,25,58.12883,0.0196776,0.5961205,0.5751796
+zero,26,60.45407,0.0129864,0.7885502,0.6165257
+zero,27,62.77901,0.0011803,0.9220359,0.5420161
+zero,28,65.10425,0.0011803,0.9528405,0.3441617
+zero,29,67.42948,0.0086585,0.8809640,0.1985894
+zero,30,69.75472,0.0342378,0.7288436,0.1689022
+zero,31,72.07966,0.1082243,0.5082718,0.2711734
+zero,32,74.40489,0.2219596,0.3105144,0.4100061
+zero,33,76.73013,0.4340804,0.1606765,0.4601422
+zero,34,79.05507,0.6521056,0.0671228,0.4408571
+zero,35,81.38031,0.8473029,0.0077961,0.3526283
+zero,36,83.70554,0.9700901,0.0024712,0.2480518
+zero,37,86.03048,0.9610382,0.0017112,0.2726482
+zero,38,88.35572,0.8677674,0.0089361,0.3062086
+zero,39,90.68096,0.6725701,0.0241484,0.3344946
+zero,40,93.00619,0.4596598,0.0617978,0.2751446
+zero,41,95.33113,0.2392739,0.1732263,0.1751787
+zero,42,97.65637,0.1133391,0.3496865,0.1354446
+zero,43,99.98161,0.0240055,0.5485837,0.2118308
+zero,44,102.30684,0.0035410,0.7383536,0.4320499
+zero,45,104.63178,0.0055082,0.9129112,0.6322218
+zero,46,106.95702,0.0000000,0.9691954,0.7550154
+zero,47,109.28225,0.0070847,0.9163336,0.6825172
+zero,48,111.60719,0.0236121,0.7725806,0.4832075
+zero,49,113.93243,0.0913035,0.5706409,0.2692993
+zero,50,116.25767,0.1936235,0.3667986,0.1497101
+zero,51,118.58290,0.3718999,0.1834936,0.1086555
+zero,52,120.90784,0.5875644,0.0678828,0.0949585
+zero,53,123.23308,0.7713491,0.0123585,0.0874472
+zero,54,125.55832,0.9216829,0.0000000,0.0496461
+zero,55,127.88355,0.9830765,0.0043737,0.0723905
+zero,56,130.20849,0.8941363,0.0055136,0.2397811
+zero,57,132.53373,0.7060211,0.0188234,0.5087766
+zero,58,134.85897,0.5033456,0.0621778,0.7719341
+zero,59,137.18390,0.3018505,0.1557315,0.8747173
+zero,60,139.50914,0.1279020,0.2926396,0.8079787
+zero,61,141.83438,0.0417160,0.4702397,0.5687047
+zero,62,144.15961,0.0074782,0.6809268,0.2886114
+zero,63,146.48455,0.0031476,0.8646118,0.0892503
+zero,64,148.80979,0.0007869,0.9528405,0.0286901
+zero,65,151.13503,0.0035410,0.9193761,0.0165708
+zero,66,153.45996,0.0196776,0.7984402,0.0228007
+zero,67,155.78520,0.0649346,0.5923181,0.0336633
+zero,68,158.11044,0.1656835,0.4249854,0.0749138
+zero,69,160.43538,0.3286102,0.2298905,0.2457073
+zero,70,162.76061,0.5210534,0.1055322,0.5075223
+zero,71,165.08585,0.7382916,0.0290934,0.7499761
+zero,72,167.41079,0.8720980,0.0131211,0.8686638
+zero,73,169.73603,0.9531666,0.0192034,0.7923658
+zero,74,172.06126,0.9173550,0.0104586,0.5471632
+zero,75,174.38620,0.7619037,0.0211059,0.2797528
+zero,76,176.71144,0.5592283,0.0439230,0.0883071
+zero,77,179.03667,0.3498616,0.1043923,0.0749138
+zero,78,181.36191,0.1802437,0.2466254,0.1111911
+zero,79,183.68685,0.0653281,0.4052080,0.1471598
+zero,80,186.01209,0.0149536,0.5877531,0.1425149
+zero,81,188.33732,0.0082650,0.7851305,0.1677262
+zero,82,190.66226,0.0011803,0.9170936,0.2426572
+zero,83,192.98750,0.0121995,0.9368682,0.4411682
+zero,84,195.31274,0.0082650,0.8486395,0.6164326
+zero,85,197.63767,0.0444701,0.6771244,0.6770246
+zero,86,199.96291,0.1145222,0.4865946,0.6336599
+zero,87,202.28815,0.2683969,0.2861774,0.4113928
+zero,88,204.61309,0.4569056,0.1188447,0.2335242
+zero,89,206.93832,0.6595838,0.0347983,0.1501559
+zero,90,209.26356,0.8480898,0.0039937,0.1910978
+zero,91,211.58850,0.9563168,0.0013312,0.3079211
+zero,92,213.91373,0.9445108,0.0000000,0.3681285
+zero,93,216.23897,0.8311689,0.0039937,0.3897753
+zero,94,218.56391,0.6328214,0.0294733,0.2868867
+zero,95,220.88915,0.3951213,0.0781527,0.2669891
+zero,96,223.21438,0.2235334,0.1834936,0.2972961
+zero,97,225.53962,0.0932707,0.3595738,0.3890992
+zero,98,227.86456,0.0255820,0.5599909,0.4053710
+zero,99,230.18980,0.0098388,0.7451985,0.3778127
+zero,100,232.51503,0.0165301,0.8973189,0.2401657
+zero,101,234.83997,0.0208580,0.9463783,0.1403517
+zero,102,237.16521,0.0177104,0.8699368,0.1851495
+zero,103,239.49045,0.0417160,0.7269437,0.3657007
+zero,104,241.81538,0.1054702,0.5196790,0.5482852
+zero,105,244.14062,0.2349460,0.3097545,0.6786440
+zero,106,246.46586,0.4057470,0.1488866,0.6497676
+zero,107,248.79079,0.5993705,0.0450656,0.4866422
+zero,108,251.11603,0.7945678,0.0058936,0.3073895
+zero,109,253.44127,0.9307348,0.0000000,0.1973669
+zero,110,255.76621,0.9370326,0.0032311,0.1608054
+zero,111,258.09144,0.8583220,0.0036138,0.1683044
+zero,112,260.41668,0.6847696,0.0230085,0.1169556
+zero,113,262.74192,0.4612362,0.0595180,0.0790908
+zero,114,265.06686,0.2573778,0.1462268,0.0831282
+zero,115,267.39209,0.1326260,0.2892199,0.2242246
+zero,116,269.71733,0.0428963,0.4907769,0.4718696
+zero,117,272.04227,0.0114126,0.6809268,0.7370556
+zero,118,274.36751,0.0247924,0.8372323,0.8649817
+zero,119,276.69274,0.0181039,0.9174735,0.8263304
+zero,120,279.01768,0.0141667,0.8893314,0.5968804
+zero,121,281.34292,0.0385684,0.7668757,0.3440808
+zero,122,283.66815,0.0684783,0.5850933,0.1292122
+zero,123,285.99309,0.1707983,0.3591938,0.0402853
+zero,124,288.31833,0.3175910,0.1853962,0.0228987
+zero,125,290.64357,0.5320752,0.0751103,0.0169407
+zero,126,292.96850,0.7371113,0.0184461,0.0107989
+zero,127,295.29374,0.8858713,0.0005713,0.0609816
+zero,128,297.61898,0.9401802,0.0119785,0.2139573
+zero,129,299.94392,0.8587182,0.0115985,0.4595224
+zero,130,302.26915,0.7355375,0.0241484,0.7595624
+zero,131,304.59439,0.5592283,0.0450656,0.9097428
+zero,132,306.91963,0.3234954,0.1100973,0.8675932
+zero,133,309.24457,0.1652901,0.2348355,0.6255215
+zero,134,311.56980,0.0692652,0.4341128,0.3473856
+zero,135,313.89504,0.0157432,0.6364325,0.1355549
+zero,136,316.21998,0.0062978,0.8071876,0.0375096
+zero,137,318.54521,0.0129891,0.9072062,0.0444598
+zero,138,320.87045,0.0121995,0.9049237,0.0761167
+zero,139,323.19539,0.0188908,0.7912154,0.0971903
+zero,140,325.52063,0.0417160,0.6493623,0.1232003
+</script>
+<script>
+"use strict";
+const by = id => document.getElementById(id);
+const series = {pi:[],zero:[]};
+for (const line of by("marks").textContent.trim().split(/\r?\n/).slice(1)){
+  const [flux,s,t,l,r,j] = line.split(",");
+  const L=Number(l), R=Number(r), LR=Number(j), sum=L+R;
+  series[flux][Number(s)] = {t:Number(t), L,R,LR,sum,W:LR-sum};
+}
+let active="pi", index=19;
+const signed = n => (n>0?"+":"")+n.toFixed(5);
+const svgNS="http://www.w3.org/2000/svg";
+const make=(svg,name,attrs,txt)=>{
+  const el=document.createElementNS(svgNS,name);
+  for(const [key,val] of Object.entries(attrs))el.setAttribute(key,val);
+  if(txt!==undefined)el.textContent=txt;
+  svg.append(el);return el;
+};
+const domain=326;
+function plot(id,lower,upper,ticks,lines){
+  const svg=by(id), width=svg.clientWidth, height=svg.clientHeight;
+  svg.replaceChildren();
+  const left=30,right=width-9,top=10,base=height-24;
+  const X=time=>left+(right-left)*time/domain;
+  const Y=value=>top+(base-top)*(upper-value)/(upper-lower);
+  const rows=series[active];
+  svg.setAttribute("viewBox","0 0 "+width+" "+height);
+  const grid=(x1,y1,x2,y2,cls)=>make(svg,"line",{x1,y1,x2,y2,class:cls});
+  if(id==="witness")make(svg,"rect",{x:left,y:top,width:right-left,height:Y(0)-top,fill:"#fbefe6"});
+  for(const v of ticks){
+    grid(left,Y(v),right,Y(v),v===0?"axis":"tick");
+    make(svg,"text",{x:left-6,y:Y(v)+4,"text-anchor":"end"},v);
+  }
+  for(let v=0;v<=300;v+=(width<510?100:50)){
+    grid(X(v),top,X(v),base,"tick");
+    make(svg,"text",{x:X(v),y:height-6,"text-anchor":"middle"},v);
+  }
+  for(const [key,color,dash] of lines){
+    const points=rows.map(p=>X(p.t)+","+Y(p[key])).join(" ");
+    make(svg,"polyline",{id:"line-"+key,points,stroke:color,"stroke-width":width<490?1.65:2.2,fill:"none","stroke-linejoin":"round","stroke-dasharray":dash});
+  }
+  const cursor=make(svg,"g",{class:"cursor"});
+  make(cursor,"line",{x1:0,y1:top,x2:0,y2:base,stroke:"#102f3b","stroke-width":1.2,"stroke-dasharray":"3 2"});
+  const dots=lines.map(([key,color])=>make(cursor,"circle",{id:"dot-"+key,r:4.6,fill:color,stroke:"white","stroke-width":1.7}));
+  svg.select=j=>{
+    const datum=rows[j];
+    cursor.setAttribute("transform","translate("+X(datum.t)+",0)");
+    lines.forEach(([key],k)=>dots[k].setAttribute("cy",Y(datum[key])));
+  };
+  svg.onclick=e=>{
+    const px=e.clientX-svg.getBoundingClientRect().left;
+    const nearest=rows.reduce((best,d,j)=>Math.abs(X(d.t)-px)<Math.abs(X(rows[best].t)-px)?j:best,0);
+    select(nearest);
+  };
+}
+function draw(){
+  plot("mainPlot",0,1.06,[0,0.5,1],[["sum","#006862","5 3"],["LR","#a13d16","none"]]);
+  plot("witness",-1,1,[-1,0,1],[["W","#102f3b","none"]]);
+  select(index);
+}
+function select(j){
+  index=Math.max(0,Math.min(j,140));
+  const p=series[active][index], perc=n=>(100*n).toFixed(2)+"%", lb=Math.max(0,1-p.sum);
+  by("step").value=index;
+  by("step").setAttribute("aria-valuetext","Sample "+index+", "+p.t.toFixed(2)+" nanoseconds");
+  by("prev").disabled=index===0;
+  by("next").disabled=index===140;
+  by("sample").textContent=index;
+  by("device").textContent=active==="pi"?"π flux":"Zero flux";
+  by("time").textContent=p.t.toFixed(2)+" ns";
+  for(const [id,val] of Object.entries({left:p.L,right:p.R,joint:p.LR,sum:p.sum}))by(id).textContent=val.toFixed(7);
+  for(const id of ["pi","zero"]){
+    by(id+"W").textContent=signed(series[id][index].W);
+    by(id+"Cmp").classList.toggle("other",id!==active);
+  }
+  by("gap").textContent=signed(p.W);
+  by("gap").classList.toggle("rust",p.W>0);
+  by("reading").textContent=p.W>0?"The plotted joint reading exceeds the sum at this time.":"The plotted joint reading stays within the bound at this time.";
+  by("bit0").textContent=perc(lb);
+  by("bit1").textContent=perc(p.LR);
+  by("bar0").style.width=perc(lb);
+  by("bar1").style.width=perc(p.LR);
+  by("mainPlot").select(index);
+  by("witness").select(index);
+}
+function device(id){
+  active=id;
+  for(const k of ["pi","zero"])by(k).setAttribute("aria-pressed",String(k===id));
+  draw();
+}
+by("step").oninput=e=>select(Number(e.target.value));
+by("prev").onclick=()=>select(index-1);
+by("next").onclick=()=>select(index+1);
+by("reset").onclick=()=>{index=19;device("pi")};
+for(const k of ["pi","zero"])by(k).onclick=()=>device(k);
+new ResizeObserver(draw).observe(by("mainPlot"));
+draw();
+</script>
+</body>
+</html>

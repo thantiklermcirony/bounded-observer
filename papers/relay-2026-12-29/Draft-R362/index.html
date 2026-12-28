@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The two notebooks · Bounded Observer R362</title>
+<style>
+:root{--paper:#f7f4ed;--ink:#122f38;--rust:#a63d24;--sea:#086156;--line:#b9c5be;--dim:#425f62}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:17px/1.5 system-ui,sans-serif;margin:0}
+main{max-width:1040px;margin:auto;padding:1.5em 1.3em 3em}
+h1,h2,.number{font-family:Georgia,serif;font-weight:normal;letter-spacing:-.035em}
+h1{font-size:clamp(42px,6.5vw,76px);line-height:1.02;margin:36px 0 18px}
+h2{font-size:clamp(27px,4vw,36px);line-height:1.12;margin:.3em 0 .5em}
+.strap,small,.key{font-weight:650;font-size:.77rem;letter-spacing:.06em}
+.strap,small{text-transform:uppercase}
+.strap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.7rem;border-bottom:2px solid;padding-bottom:1em}
+header p{font-size:1.15em;max-width:760px}
+p{margin:.55em 0}
+a{color:var(--sea);text-underline-offset:3px}
+.box{margin:1.7em 0;border-block:1px solid var(--line);padding-block:1em;display:grid;gap:1.3em;grid-template-columns:1fr 1fr}
+.panel{background:#fffefa;border:1px solid #d6dcd6;border-radius:7px;padding:1.2em}
+.local{display:grid;grid-template-columns:1fr 1fr;gap:1em}
+label{display:block;font-size:.95rem;font-weight:650}
+input[type=range]{width:100%;accent-color:var(--sea);margin:1.1em 0}
+input[type=checkbox]{accent-color:var(--rust);width:1.25em;height:1.25em;vertical-align:middle;margin:0 .5em 0 0}
+button{font:inherit;font-size:.9rem;color:var(--sea);background:transparent;padding:.45em .8em;border:1px solid var(--sea);border-radius:30px;cursor:pointer}
+button:hover,button:focus{background:#e3eeea}
+.controls{display:flex;flex-wrap:wrap;gap:.45rem}
+.sub{color:var(--dim);font-size:.9rem}
+.big{color:var(--sea);font-size:clamp(38px,6vw,64px);line-height:1.15;font-variant-numeric:tabular-nums}
+.turned{color:var(--rust)}
+.row{display:flex;justify-content:space-between;gap:.4em;margin:.75em 0;font-size:.91em}
+strong,output{font-variant-numeric:tabular-nums}
+.meter{height:.55em;background:#e7e8e1;overflow:hidden;border-radius:2em}
+.meter span{display:block;height:100%;background:var(--sea)}
+.legend{display:flex;gap:1.1em;flex-wrap:wrap;margin:1.2em 0 .4em}
+.key{letter-spacing:0;display:flex;align-items:center;gap:.5em;color:var(--dim)}
+.key:before{content:"";display:inline-block;border-top:3px solid var(--k);width:1.75rem}
+.key.dotted:before{border-top-style:dashed}
+svg{display:block;width:100%;height:auto;font-size:15px;max-width:850px;margin:auto}
+aside{border-left:4px solid var(--rust);padding:0 1em;margin:1.4em 0}
+footer{border-top:1px solid var(--line);display:flex;gap:1.5em;flex-wrap:wrap;font-size:.9rem;margin:1.8em 0;padding-top:1em}
+@media(max-width:690px){main{padding:1em}.box{grid-template-columns:1fr}.panel{padding:.9em}.local{gap:.7em}.local .row{flex-direction:column;gap:0}.local small{font-size:.72rem}svg{font-size:19px}}
+</style>
+<main>
+<div class="strap"><span>Bounded Observer &nbsp; / &nbsp; R362</span><span>Daniel John Murray · Model prediction</span></div>
+<header>
+<h1>Two notebooks.<br>One invisible change.</h1>
+<p>Two readers separate. Their instruments choose questions and write answers. Can one reader change how often they win together while leaving the statistics in both local notebooks unchanged?</p>
+</header>
+<section class="box">
+<div>
+<small>01 · Set the experiment</small>
+<h2>Change the preparation</h2>
+<label for="mix">Combined audit defect &nbsp; <output id="d">0.07692</output></label>
+<input id="mix" type="range" min="0" max="2600" value="1000" step="1">
+<div class="controls"><button id="fresh">Fresh questions</button><button id="target">5 to 1 preparation</button></div>
+<p class="sub">Move the slider to change how strongly each question is linked to the prepared answer system. The defect is the sum of two local audit error rates.</p>
+</div>
+<div class="panel">
+<small>02 · Without changing the preparation</small>
+<h2>Flip one question</h2>
+<label><input type="checkbox" id="flip">Flip the left bit before copying it</label>
+<p class="sub">In play, exchange 0 and 1 on the left. Both laboratories still use the same answer rule. The two audit procedures stay unchanged.</p>
+<p class="sub">Try the switch first. Then set fresh questions and try again.</p>
+</div>
+</section>
+<section class="box">
+<div>
+<small>03 · Seen separately</small>
+<h2>What each reader sees</h2>
+<div class="local" id="notes"></div>
+<p class="sub">The endpoint in play also stays fair. Each number here is conditional on the appropriate mode. Both sides keep exactly the same local distribution when the switch changes.</p>
+</div>
+<div class="panel" aria-live="polite">
+<small>04 · Only after comparing records</small>
+<h2>Joint win probability</h2>
+<div id="win" class="number big"></div>
+<div class="meter"><span id="bar"></span></div>
+<div class="row"><span>Unflipped</span><strong id="normal"></strong></div>
+<div class="row"><span>One flip</span><strong id="other"></strong></div>
+<div class="row"><span>Difference</span><strong id="diff"></strong></div>
+<p class="sub">Win when the two answers differ exactly when both questions are 1. Only double play is scored here.</p>
+</div>
+</section>
+<section>
+<small>05 · What can reproduce the result?</small>
+<h2>The limits of three explanations</h2>
+<div class="legend">
+<span class="key" style="--k:#086156">Joint quantum preparation</span>
+<span class="key" style="--k:#a63d24">Same preparation with a flip</span>
+<span class="key dotted" style="--k:#354864">Shared classical preparation</span>
+<span class="key dotted" style="--k:#716657">Independent quantum questions</span>
+</div>
+<svg id="plot" viewBox="0 0 700 300" role="img" aria-labelledby="tt desc">
+<title id="tt">Win rate versus combined audit defect</title>
+<desc id="desc">The two quantum predictions begin together at an audit defect of zero and diverge with stronger joint preparation. The table below reports the selected probabilities.</desc>
+<g id="grid"></g><g id="curves"></g>
+<line id="guide" stroke="#728789" y1="12" y2="243"/><circle id="dot" r="7" stroke="white" stroke-width="2"/>
+</svg>
+<div class="row"><span>Best shared classical preparation at this defect budget</span><strong id="classical"></strong></div>
+<div class="row"><span>Best independent, uniform quantum questions</span><strong id="free"></strong></div>
+<div class="row"><span>Best joint quantum preparation at this defect budget</span><strong id="joint"></strong></div>
+<p class="sub">The curves show probabilities predicted by a mathematical model. Crossing the shared classical curve in a finite sample requires a statistical test. The flipped curve shows one particular intervention.</p>
+</section>
+<section class="box" id="patterns">
+<div>
+<small>06 · Separate four-setting comparison</small>
+<h2>Where the numbers can land</h2>
+<p>Keep the same preparation. Compare four separate conditions, with neither question flipped, only the left, only the right, or both.</p>
+<div class="row"><span>Neither or both</span><strong id="even"></strong></div>
+<div class="row"><span>Only one</span><strong id="odd"></strong></div>
+<div class="row"><span>Predicted contrast</span><strong id="contrast"></strong></div>
+<div class="row"><span>Largest classical contrast</span><strong id="limit"></strong></div>
+<p class="sub">Move the preparation slider above. The dot tracks all four settings together. The switch selects just one condition in the earlier chart.</p>
+</div>
+<div class="panel">
+<svg viewBox="0 0 390 345" role="img" aria-label="Average win rate horizontally and change between even and odd numbers of flips vertically. The predicted point touches the edge of the quantum region.">
+<defs><clipPath id="disk"><circle cx="194" cy="156" r="130.108"/></clipPath></defs>
+<circle cx="194" cy="156" r="130.108" stroke="#b0c9bf" fill="none" stroke-dasharray="3 4"/>
+<rect id="qBand" x="58" width="272" clip-path="url(#disk)" stroke="#086156" fill="#cce8dd"/>
+<rect id="cBand" x="102" width="184" stroke="#a63d24" fill="#f5c6ae"/>
+<g stroke="#597478" stroke-width=".85"><path d="M49 156H340M194 17V293"/></g>
+<g font-size="14" fill="#34575c">
+<text x="203" y="17">Contrast</text><text x="30" y="69">+50</text><text x="34" y="252">−50</text>
+<text x="102" y="309" text-anchor="middle">25%</text><text x="194" y="309" text-anchor="middle">50%</text><text x="286" y="309" text-anchor="middle">75%</text>
+<text x="194" y="334" text-anchor="middle">Average win rate</text></g>
+<circle id="bothPoint" r="6" stroke="#fff" stroke-width="2.4" fill="#122f38"/>
+</svg>
+<div class="legend"><span class="key" style="--k:#086156">Joint quantum</span><span class="key" style="--k:#a63d24">Separable</span></div>
+<p class="sub">The shaded regions show every possible pair at this audit defect. Contrast is measured in percentage points. At zero defect both regions flatten into lines.</p>
+</div>
+</section>
+<aside>
+<h2>Why the 85.36% line can be crossed</h2>
+<p>The two questions look independent of one another. At nonzero defect they are linked to the equipment that answers them. The usual quantum limit of 85.36% applies when the questions are independent of that equipment too. This comparison uses ordinary quantum mechanics.</p>
+</aside>
+<p>By changing which alternatives meet before a record is copied, the observer changes what can be inferred. The clock, independent audit mode and protected records are essential assumptions.</p>
+<footer><a href="Four.md">Four settings</a><a href="Trial.md">9,600-launch design</a><a href="Ceiling.md">Quantum bound</a><a href="Clock.md">Clock model</a><a href="Access.md">Calibration theorem</a><a href="README.md">Reproduce</a></footer>
+</main>
+<script>
+"use strict";
+const el=id=>document.getElementById(id),pct=v=>(100*v).toFixed(2)+"%";
+const g=Math.SQRT1_2,prob=(v,s=1)=>(1+g*(1-v+s*Math.sqrt(2*v-v*v)))/2;
+const classical=v=>1-(1-Math.sqrt(2*v-v*v))**2/4;
+for(const side of ["Left","Right"]){
+  const p=document.createElement("div");
+  p.innerHTML="<small>"+side+" notebook</small>"+["Question is 1","Answer is 1","Unread error","Signed error"].map((s,i)=>'<div class="row"><span>'+s+'</span><strong class="'+(i<2?"fair":"error")+'"></strong></div>').join("");
+  el("notes").appendChild(p);
+}
+const x=v=>68+3030*v,y=w=>243-420*(w-.45);
+for(let j=5;j<=10;j++){
+  const v=j/10;
+  el("grid").innerHTML+='<line x1="68" x2="674" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#d4dbd6"/><text x="57" y="'+(y(v)+5)+'" text-anchor="end" fill="#425f62">'+j*10+'%</text>';
+}
+for(let i=0;i<=4;i++)el("grid").innerHTML+='<text x="'+x(i/20)+'" y="264" text-anchor="middle" fill="#425f62">'+(i/20).toFixed(2)+'</text>';
+el("grid").innerHTML+='<text x="370" y="294" text-anchor="middle" fill="#425f62">Combined audit defect</text>';
+for(const [fn,col,dash] of [[v=>prob(v),"#086156",""],[v=>prob(v,-1),"#a63d24",""],[classical,"#354864","8 5"],[()=>prob(0),"#716657","3 4"]]){
+  let d="";
+  for(let i=0;i<=400;i++){let t=i/400,v=.2*t*t;d+=(i?"L":"M")+x(v)+" "+y(fn(v))}
+  el("curves").innerHTML+='<path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="3" stroke-dasharray="'+dash+'"/>';
+}
+function draw(){
+  const v=Number(el("mix").value)/13000,on=el("flip").checked;
+  const a=prob(v),b=prob(v,-1),w=on?b:a,col=on?"#a63d24":"#086156";
+  el("d").textContent=v.toFixed(5);
+  el("mix").setAttribute("aria-valuetext",v.toFixed(5));
+  document.querySelectorAll(".fair").forEach(c=>c.textContent=pct(.5));
+  document.querySelectorAll(".error").forEach(c=>c.textContent=pct(v/2));
+  for(const [key,value] of Object.entries({win:w,normal:a,other:b,classical:classical(v),free:prob(0),joint:a})) el(key).textContent=pct(value);
+  el("diff").textContent=((a-b)*100).toFixed(2)+" points";
+  el("win").classList.toggle("turned",on);
+  el("bar").style.width=pct(w);el("bar").style.background=col;
+  const r=a-b,c=v*(2-v)/2;
+  el("even").textContent=pct(a);el("odd").textContent=pct(b);
+  el("contrast").textContent=(100*r).toFixed(2)+" points";
+  el("limit").textContent=(100*c).toFixed(2)+" points";
+  for(const [id,height] of [["qBand",184*r],["cBand",184*c]]){
+    el(id).setAttribute("y",156-height);el(id).setAttribute("height",2*height);
+    el(id).setAttribute("stroke-width",height>0?1.4:0);
+  }
+  el("bothPoint").setAttribute("cx",194+184*(a+b-1));
+  el("bothPoint").setAttribute("cy",156-184*r);
+  el("guide").setAttribute("x1",x(v));el("guide").setAttribute("x2",x(v));
+  el("dot").setAttribute("cx",x(v));el("dot").setAttribute("cy",y(w));el("dot").setAttribute("fill",col);
+}
+el("mix").oninput=draw;el("flip").onchange=draw;
+el("target").onclick=()=>{el("mix").value=1000;draw()};
+el("fresh").onclick=()=>{el("mix").value=0;draw()};
+draw();
+</script>
+</html>

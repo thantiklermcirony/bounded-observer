@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>The unavoidable seam · Bounded Observer R336</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172d37;--muted:#506673;--line:#d2deda;--green:#006758;--paper:#fcfdf9;--a:#007869;--b:#ae4c22;--c:#6153a8}
+body{margin:0;background:#f1f4ee;color:var(--ink);font:15px/1.52 "Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1152px;margin:auto;padding:18px 30px 48px}
+header,nav,.tools,.row,.between,.buttons,.legend,.pre,.ports,.rotate{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.between,.tools{justify-content:space-between}
+header{border-bottom:1px solid #cad6d2;padding-bottom:13px}
+header b,.tag{font-size:11px;font-weight:750;letter-spacing:.14em;text-transform:uppercase}
+header b{display:flex;align-items:center;gap:8px}
+header svg{width:25px;height:25px}
+a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:3px}
+nav{gap:20px;font-size:14px}
+h1,h2,p{margin:0}
+h1{font:normal clamp(34px,4.2vw,58px)/1.03 Georgia,serif;letter-spacing:-.036em}
+.intro{margin:23px 0 21px}
+.intro p{color:var(--muted);font-size:16px;max-width:79ch;margin-top:10px}
+button,input{font:inherit;color:var(--ink);font-variant-numeric:tabular-nums}
+button,input[type=number]{border:1px solid #becdc8;background:var(--paper);border-radius:7px;font-size:14px}
+button{cursor:pointer;min-height:38px;font-weight:600;padding:7px 13px}
+button:hover{background:#e5f0eb}
+button[aria-pressed=true]{background:#e2f2eb;border-color:#18806b;color:#095448}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #dc822c;outline-offset:3px}
+button.primary{background:var(--green);color:white;border-color:var(--green)}
+button.primary:hover{background:#004c44}
+button:disabled{opacity:.56;cursor:default}
+.controls,.card,details{border:1px solid var(--line);border-radius:15px;background:var(--paper);padding:18px 20px;min-width:0}
+.controls{display:grid;grid-template-columns:1fr 1.35fr 1fr 1fr;align-items:center;gap:18px;padding:15px 20px}
+.controls label{display:block;font-size:13px;font-weight:680}
+.controls output{float:right;color:var(--green);font-weight:650}
+input[type=range]{display:block;width:100%;height:32px;accent-color:var(--green);cursor:pointer;margin:3px 0 0}
+#direction{display:flex;gap:9px;align-items:center;justify-content:center}
+#direction button{font-size:21px;line-height:1;padding:4px;width:36px}
+#direction b{display:block;min-width:37px;font-size:17px}
+#direction svg{width:44px;height:44px;flex:none}
+.counts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+.counts button{text-align:left;display:grid;gap:3px;padding:13px 18px;border-radius:13px;background:#fcfdf9;border:1px solid var(--line);color:var(--ink)}
+.counts button[aria-pressed=true]{box-shadow:inset 0 0 0 1px #046a58;background:#e0f0e8;border-color:#046a58}
+.counts button:hover{border-color:var(--green)}
+.counts strong{font-size:26px;font-weight:650;line-height:1.2}
+.counts i{font-size:15px;font-weight:500;color:var(--muted);font-style:normal}
+.counts b{font-size:14px}
+.hint,.counts small,footer{font-size:13px;font-weight:400;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1.65fr 1fr;gap:14px;align-items:stretch}
+h2{font:normal 27px/1.17 Georgia,serif;letter-spacing:-.025em}
+p{line-height:1.46}
+.card p{color:var(--muted);font-size:14px;margin:8px 0 13px}
+.tag{color:var(--green);display:block;margin-bottom:5px}
+.dark{background:#142f3b;color:#fbfcf6;border-color:#142f3b;display:flex;flex-direction:column}
+.dark .tag{color:#8edace}
+.dark p,.dark .hint{color:#c8d9dd}
+.dark button{background:#1a3a48;border:1px solid #526e79;color:#fafbf5;min-height:36px;font-size:13px}
+.dark button:hover{background:#2c4b5a}
+.dark button[aria-pressed=true]{background:#a7e6d4;color:#142f3b;border-color:#a7e6d4}
+#sheet,.diagram{width:100%;display:block;height:auto}
+.window{width:100%;overflow:auto;margin:auto 0;max-height:560px;border-radius:6px}
+.window:focus-visible{outline:2px solid #8cdccc}
+.buttons{gap:7px}.dark button{padding:7px 10px}
+#sheet{margin:auto}
+#sheet [data-face]{cursor:pointer}
+#sheet [data-face]:hover{fill:#ffe1a2;fill-opacity:.29}
+.legend{gap:15px;margin-top:12px;font-size:13px}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.legend i{width:13px;height:8px;background:currentColor;border-radius:2px}
+.mint{color:#8cdccc}.salmon{color:#ff936f}.gold{color:#ffe19c}
+.readout{display:flex;flex-direction:column}
+.readout h2{font-size:25px}
+.badge{border-radius:6px;padding:5px 9px;font-size:13px;font-weight:650;background:#e6f3eb;color:#085d4d}
+.badge.miss{background:#fbe8de;color:#913b19}
+.face{display:grid;grid-template-columns:1fr 1.3fr;align-items:center;gap:16px;margin:10px 0 8px}
+#mini{width:100%;height:auto;display:block}
+.tab{display:grid;grid-template-columns:repeat(3,1fr);text-align:right;gap:5px 12px;font-size:16px}
+.tab small{font-size:12px;color:var(--muted);font-weight:600}
+.tab b{text-align:left;color:#345160}
+#orders{display:grid;grid-template-columns:1fr auto;align-items:center;gap:7px;font-size:14px;margin:7px 0 10px}
+#orders b{color:#173541;letter-spacing:.02em;white-space:nowrap;font-size:16px}
+#orders b mark{border-radius:4px;background-color:#cdece0;color:#0d4539;padding:1px 4px}
+#orders b.bad mark{background:#f9d4bf;color:#77301a}
+#status{padding:9px 11px;margin-bottom:11px;border-left:3px solid var(--green);background:#edf3ed;font-size:14px}
+.readout button{flex:1;padding:7px;font-size:13px}
+.rule{border-top:1px solid var(--line);margin-top:16px;padding-top:12px}
+.rule b{font-size:15px}
+.rule p{margin-bottom:0}
+.results,details{margin-top:14px}
+.resultHeading{max-width:580px}
+.resultHeading p{font-size:15px;margin-bottom:0}
+.switch{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.switch button{font-size:13px}
+.hist{display:grid;grid-template-columns:repeat(6,1fr);gap:13px;margin:16px 0 5px}
+.hist div{display:grid;gap:4px;min-width:0}
+.hist .label{font-size:14px;font-weight:650}
+.hist .line{display:grid;grid-template-columns:minmax(10px,1fr) 58px;align-items:center;gap:5px}
+.line span{display:block;background:#e7ede9;height:8px;border-radius:3px}
+.line i{display:block;height:8px;border-radius:3px}
+.line small{font-size:12px;text-align:right}
+.hist .local i,.key .local{background:var(--a)}
+.hist .global i,.key .global{background:#68569f}
+.key{display:flex;gap:14px;font-size:13px;flex-wrap:wrap;margin:15px 0 7px}
+.key i{display:inline-block;width:12px;height:8px;border-radius:2px;margin-right:5px}
+#explain{margin-bottom:0}
+details{padding:14px 19px}
+summary{font-weight:650;cursor:pointer}
+details p{font-size:14px;max-width:95ch;margin:10px 0;color:var(--muted)}
+footer{margin-top:16px}
+@media(max-width:980px){
+ main{padding:15px 17px 36px}.grid{grid-template-columns:1.45fr 1fr;gap:12px}.card{padding:16px}
+ .controls{padding:14px;gap:12px}.controls #direction{gap:5px}.face{gap:10px}.tab{gap:5px 8px}
+ .hist{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:795px){
+ main{max-width:670px}.grid{grid-template-columns:1fr}.controls{grid-template-columns:1fr 1fr;gap:9px 18px}
+ .readout .face{max-width:405px;margin:7px auto;width:100%;gap:20px}
+ .counts{gap:8px}.counts button{padding:11px}.counts strong{font-size:22px}
+}
+@media(max-width:540px){
+ main{padding:12px 11px 30px}header{gap:8px}header b{font-size:10px;letter-spacing:.07em}nav{gap:10px;font-size:13px}
+ .intro{margin:19px 0 14px}.intro p{font-size:15px}.controls{padding:11px 12px;gap:7px 15px;grid-template-columns:minmax(0,1fr) minmax(145px,1.35fr)}
+ #direction{justify-content:flex-end}#direction svg{width:35px;height:35px}#direction button{width:31px;font-size:18px}
+ #direction b{font-size:15px;min-width:34px}.controls label{font-size:13px}
+ .counts{gap:6px;margin:9px 0}.counts button{padding:9px 8px;border-radius:9px}
+ .counts b{font-size:13px}.counts strong{font-size:21px}.counts i{font-size:13px}.counts small{font-size:11.5px}
+ .card{padding:14px}h2,.readout h2{font-size:24px}.legend{gap:9px;font-size:12px}
+ .dark button{font-size:12px;padding:7px 9px}.hist{grid-template-columns:1fr 1fr;gap:10px 16px}
+ .switch button{font-size:12.5px;padding:7px 11px}.tab{font-size:15px}
+ .readout .face{gap:13px}.key{gap:10px}.buttons{gap:7px}
+}
+@media(max-width:370px){
+ main{padding:10px 8px 25px}.card{padding:12px}.counts button{padding:8px 6px}.counts b{font-size:12px}
+ .controls{padding:10px;gap:6px 11px}.counts strong{font-size:19px}.counts i{font-size:12px}
+ .counts small{font-size:11px}.readout .face{gap:8px}.tab small{font-size:11px}
+ .readout button{font-size:12px}.switch button{padding:6px 8px}.key{font-size:12px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<b><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M3 18 12 3 23 20 Z" fill="none" stroke="#0a705d" stroke-width="1.8"/><g fill="#0a705d"><circle cx="3" cy="18" r="2.5"/><circle cx="12" cy="3" r="2.5"/><circle cx="23" cy="20" r="2.5"/></g></svg>Bounded Observer · R336</b>
+<nav><a href="README.md">Study guide</a><a href="Seam.md">Proof</a></nav>
+</header>
+<div class="intro">
+<h1>The unavoidable seam</h1>
+<p>Follow the uphill arrows on a grid that wraps around. You end up back where you started. Can one number at each vertex make every step uphill?</p>
+</div>
+<section class="controls" aria-label="Grid and direction">
+<label>Side length <output id="sizeOut" for="size"></output>
+<input type="range" aria-label="Grid side length" id="size" min="3" max="16" step="1" value="6"></label>
+<div id="direction" role="group" aria-label="Direction of the local projection">
+<button id="left" aria-label="Previous direction">←</button>
+<svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" stroke="#bed2ca" fill="#ecf5ef"/>
+<path d="M7 22H37 M14.5 9L29.5 35 M29.5 9L14.5 35" stroke="#b0c8bd" fill="none" stroke-width="1.5"/>
+<path id="needle" d="M7 20.4H26V15L38 22L26 29V23.6H7Z" fill="#006758"/></svg>
+<b id="degrees"></b><button id="right" aria-label="Next direction">→</button>
+</div>
+<label>First cut <output id="oneOut" for="one"></output><input id="one" aria-label="Slide first cut" type="range" min="0" max="5" value="2"></label>
+<label>Second cut <output id="twoOut" for="two"></output><input id="two" aria-label="Slide second cut" type="range" min="0" max="5" value="3"></label>
+</section>
+<div class="counts" role="group" aria-label="Choose what to highlight">
+<button data-mode="edge" aria-pressed="true"><b>Edge signs</b><strong id="edges"></strong><small id="edgesRate"></small></button>
+<button data-mode="face" aria-pressed="false"><b>Full ranks</b><strong id="faces"></strong><small id="facesRate"></small></button>
+<button data-mode="mid" aria-pressed="false"><b>Middles</b><strong id="mids"></strong><small id="midsRate"></small></button>
+</div>
+<div class="grid">
+<article class="card dark">
+<span class="tag">01 &nbsp; The periodic grid</span>
+<h2 id="mapTitle">Where arrows disagree</h2>
+<p>Opposite borders are copies of each other. Switch between local ascent and a height assignment with the fewest errors. Move the cuts above to shift the errors without changing their count.</p>
+<div class="buttons">
+<button id="arrow" aria-pressed="true">Local arrows</button>
+<button id="height" aria-pressed="false">Height arrows</button>
+<button id="swap">Swap axes</button><button id="zoom" aria-pressed="false">Zoom in</button>
+</div>
+<div class="window" id="window" tabindex="0" aria-label="Periodic grid. Zoom in to scroll."><svg id="sheet" viewBox="0 0 640 396" role="img" aria-label="A periodic triangular grid with disagreement highlighted"></svg></div>
+<div class="legend"><span><i class="mint"></i>Agree</span><span><i class="salmon"></i>Disagree</span><span><i class="gold"></i>Selected face</span></div>
+<p id="mapNote" class="hint"></p>
+</article>
+<article class="card readout">
+<span class="tag">02 &nbsp; One triangle</span>
+<div class="between"><h2 id="faceId"></h2><span id="badge" class="badge"></span></div>
+<p>Pick a triangle on the grid. Compare the direction alone with the heights assigned to its three vertices.</p>
+<div class="face">
+<svg id="mini" viewBox="0 0 165 145" role="img" aria-label="Selected face with vertex letters"></svg>
+<div class="tab" id="numbers"></div>
+</div>
+<div id="orders"><span>Local projection</span><b id="wanted"></b><span>Global height</span><b id="given"></b></div>
+<div id="status"></div>
+<div class="buttons"><button id="next" class="primary">Next mismatch</button><button id="match">Find a match</button></div>
+<div class="rule"><b>Follow a whole loop</b>
+<p id="loop"></p></div>
+</article>
+</div>
+<section class="card results">
+<span class="tag">03 &nbsp; What a single face can hide</span>
+<div class="between">
+<div class="resultHeading">
+<h2>Keep the direction or forget it?</h2>
+<p>Look at the same selected face over many trials. Vary the cuts and the order of the axes uniformly. Compare how often each ranking appears.</p>
+</div>
+<div class="switch"><button id="forget" aria-pressed="true">Forget direction</button><button id="keep" aria-pressed="false">Keep direction</button></div>
+</div>
+<div class="key"><span><i class="local"></i>Local projection</span><span><i class="global"></i>Global height</span></div>
+<div class="hist" id="hist"></div>
+<p id="explain"></p>
+</section>
+<details>
+<summary>How this assignment works</summary>
+<p>Choose a direction between projection ties. The compass selects the centre of each of the six sectors, one for each possible order on the reference equilateral triangle. Within a sector only the projected lengths change.</p>
+<p>Order the vertices of one reference triangle from lowest to highest. Call its two successive unit steps u and v. The third uphill edge is u + v. Using u and v as the two periodic coordinate axes, cut each axis once. Coordinates after each cut range from 0 through n − 1.</p>
+<p>For the resulting coordinates (i, j), assign height n i + j. The first coordinate dominates, so moving both coordinates uphill increases height except on a wrap of the first axis. Swap the axes to give the second coordinate priority. Local projections shown for a face are measured from its centre. Every comparison uses the short step in the plane even at the border.</p>
+<p>The counts use each edge and face once. A correct middle can survive complete reversal of a face. This is why the full-order and middle error totals differ by two. The proof allows the assignment to depend on the direction. A single fixed set of planar records does not attain the edge minimum for almost every direction.</p>
+</details>
+<footer><b>Scope.</b> This is an exact finite construction for the regular equilateral triangular torus with a generic direction. The controls preserve the optimal counts at each size. The frequency chart enumerates the possible assignments without sampling.</footer>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const basis=[[0,0],[1,0],[0,1]], axes=[[1,0],[0,1],[-1,1]];
+const forms=[[2,1],[1,2],[-1,1],[-2,-1],[-1,-2],[1,-1]];
+const ranks=['ABC','ACB','BAC','BCA','CAB','CBA'];
+const mod=(x,n)=>((x%n)+n)%n;
+const sum=([a,b],[c,d])=>[a+c,b+d], sub=([a,b],[c,d])=>[a-c,b-d];
+const times=([x,y],s)=>[x*s,y*s];
+const dot=([x,y],[a,b])=>x*a+y*b;
+const order=x=>[0,1,2].sort((i,j)=>x[i]-x[j]).map(i=>'ABC'[i]).join('');
+const fixed=x=>String(x).replace('-','−');
+let state={n:6,k:0,x:2,y:3,reverse:false,heights:false,mode:'edge',zoom:false,keep:false,selected:-1};
+let mesh,distribution;
+
+function assignment(n,k,x,y,reverse){
+  const d=forms[k], a=[...basis].sort((p,q)=>dot(p,d)-dot(q,d));
+  let u=sub(a[1],a[0]), v=sub(a[2],a[1]);
+  if(reverse)[u,v]=[v,u];
+  const det=u[0]*v[1]-v[0]*u[1];
+  function height([i,j]){
+    const p=mod((v[1]*i-v[0]*j)*det+x,n);
+    const q=mod((-u[1]*i+u[0]*j)*det+y,n);
+    return n*p+q;
+  }
+  return {d,u,v,height};
+}
+function facePoints(i,j,up){
+  return up?[[i,j],[i+1,j],[i,j+1]]:[[i+1,j+1],[i,j+1],[i+1,j]];
+}
+function model(s){
+  const {n,k,x,y,reverse}=s, map=assignment(n,k,x,y,reverse), {d,height}=map;
+  const edges=[],faces=[],totals={edge:0,face:0,mid:0};
+  function makeEdge(i,j,type){
+    const step=axes[type], a=type===2?[i+1,j]:[i,j], b=sum(a,step);
+    const local=Math.sign(dot(step,d)),actual=Math.sign(height(b)-height(a));
+    return {a,b,type,local,actual,bad:local!==actual};
+  }
+  for(let i=0;i<n;i++)for(let j=0;j<n;j++){
+    for(let k=0;k<3;k++){
+      const e=makeEdge(i,j,k);
+      edges.push(e);
+      totals.edge+=Number(e.bad);
+    }
+    for(let side=0;side<2;side++){
+      const v=facePoints(i,j,!side), h=v.map(height), proj=v.map(p=>dot(p,d)/2);
+      const mean=proj.reduce((a,b)=>a+b,0)/3;
+      const p=proj.map(a=>a-mean), goal=order(p), got=order(h);
+      const count=[[0,1],[0,2],[1,2]].filter(([a,b])=>(h[a]-h[b])*(p[a]-p[b])<0).length;
+      const face=goal!==got,mid=goal[1]!==got[1];
+      totals.face+=Number(face);totals.mid+=Number(mid);
+      faces.push({v,h,p,goal,got,i,j,up:!side,count,edge:count>0,face,mid});
+    }
+  }
+  const copies=[];
+  for(let i=0;i<n;i++)copies.push(makeEdge(i,n,0),makeEdge(n,i,1));
+  return {map,faces,edges,copies,totals};
+}
+function chart(s,face){
+  const sample=s.keep?[s.k]:[0,1,2,3,4,5];
+  const local=Array(6).fill(0),global=Array(6).fill(0), n=s.n;
+  let trials=0,miss=0;
+  for(const k of sample){
+    const goal=order(face.v.map(p=>dot(p,forms[k])));
+    for(let i=0;i<n;i++)for(let j=0;j<n;j++)for(const rev of [false,true]){
+      const {height}=assignment(n,k,i,j,rev);
+      const got=order(face.v.map(height));
+      local[ranks.indexOf(goal)]++;global[ranks.indexOf(got)]++;trials++;
+      if(got!==goal)miss++;
+    }
+  }
+  return {local,global,trials,miss};
+}
+const segment=(a,b,c,width,extra='')=>'<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+c+'" stroke-width="'+width+'" '+extra+'/>';
+const dotAt=(a,r,c,b,w)=>'<circle cx="'+a[0]+'" cy="'+a[1]+'" r="'+r+'" fill="'+c+'" stroke="'+b+'" stroke-width="'+w+'"/>';
+const printAt=(a,text,c,size)=>'<text x="'+a[0]+'" y="'+a[1]+'" fill="'+c+'" font-size="'+size+'" font-weight="650" text-anchor="middle" dominant-baseline="central">'+text+'</text>';
+const polygon=(a,c,extra='')=>'<polygon points="'+a.map(v=>v.join(',')).join(' ')+'" fill="'+c+'" '+extra+'/>';
+function arrow(a,b,c,size){
+  const d=sub(b,a), len=Math.hypot(...d), dir=times(d,1/len);
+  const mid=times(sum(a,b),.5),tip=sum(mid,times(dir,.58*size)),tail=sub(mid,times(dir,.47*size));
+  const side=times([-dir[1],dir[0]],.46*size);
+  return polygon([tip,sum(tail,side),sub(tail,side)],c);
+}
+function draw(){
+  const {n,mode,selected,heights}=state, pitch=586/(1.5*n);
+  const point=([x,y])=>[27+(x+y/2)*pitch,367-y*pitch*Math.sqrt(3)/2];
+  const edgeMode=mode==='edge';
+  el('sheet').style.minWidth=state.zoom?Math.max(n*96,el('window').clientWidth*1.5)+'px':'0';
+  const width=el('sheet').getBoundingClientRect().width;
+  const show=pitch*width/640>=(n<11?40:48);
+  const ring=show?Math.min(17,.265*pitch):Math.min(4,pitch*.13);
+  let svg='';
+  for(const f of mesh.faces){
+    const c=edgeMode?'#142f3b':f[mode]?'#9c4f3d':'#20524f';
+    svg+=polygon(f.v.map(point),c);
+  }
+  for(const [eList,copy] of [[mesh.copies,true],[mesh.edges,false]]){
+    svg+='<g opacity="'+(copy?.52:1)+'">';
+    for(const e of eList){
+      const a=point(e.a), b=point(e.b);
+      const c=edgeMode?(e.bad?'#ff956f':'#87c9bf'):'#a1c1bf';
+      const thick=edgeMode?(e.bad?Math.min(4.8,.12*pitch):1.65):1.15;
+      svg+=segment(a,b,c,thick);
+      const s=heights?e.actual:e.local;
+      svg+=arrow(s>0?a:b,s>0?b:a,c,Math.min(13,pitch*.29));
+    }
+    svg+='</g>';
+  }
+  const focus=mesh.faces[selected].v.map(point), center=times(focus.reduce(sum,[0,0]),1/3);
+  const inset=Math.min(.26,12/pitch);
+  svg+=polygon(focus.map(v=>sum(times(v,1-inset),times(center,inset))),'#ffe19c',
+       'fill-opacity=".34" stroke="#ffe19c" stroke-width="'+Math.min(4,.08*pitch)+'" stroke-linejoin="round"');
+  for(let j=0;j<=n;j++)for(let i=0;i<=n;i++){
+    const h=mesh.map.height([i,j]),a=point([i,j]),copy=i===n||j===n;
+    svg+=dotAt(a,ring,copy?'#274452':'#142f3b',copy?'#7a989f':'#d8e7e5',show?1.4:.8);
+    if(show)svg+=printAt(a,h,copy?'#c1d4d5':'#fbfcf5',Math.min(ring*1.14,h>=100?ring*.84:18));
+  }
+  mesh.faces.forEach((f,i)=>{svg+=polygon(f.v.map(point),'#ffffff','fill-opacity="0" data-face="'+i+'"')});
+  el('sheet').innerHTML=svg;
+  const panel=el('window');
+  if(state.zoom){panel.scrollLeft=center[0]*width/640-panel.clientWidth/2;panel.scrollTop=center[1]*width/640-panel.clientHeight/2}
+  el('mapTitle').textContent={edge:'Where arrows disagree',face:'Where full rankings differ',mid:'Where the middle changes'}[mode];
+  el('mapNote').textContent=(edgeMode?'Coral edges point in opposite directions in the two views. ':'Shading marks triangles. Switch arrows to see which comparisons change. ')+
+    (state.zoom?'Scroll the magnified view.':show?'Lighter border copies count once.':'Zoom in for vertex heights.');
+}
+function detail(){
+  const f=mesh.faces[state.selected],n=state.n;
+  const shape=f.up?[[21,122],[144,122],[82.5,16]]:[[144,22],[21,22],[82.5,128]];
+  let svg=polygon(shape,'#e2ece6','stroke="#466964" stroke-width="2"');
+  shape.forEach((a,i)=>{
+    svg+=dotAt(a,15,'#142f3b','#fbfcf8',1);
+    svg+=printAt(a,'ABC'[i],'#fafbf6',17);
+  });
+  el('mini').innerHTML=svg;
+  el('numbers').innerHTML='<small>Site</small><small>Local</small><small>Height</small>'+
+    f.p.map((x,i)=>'<b>'+'ABC'[i]+'</b><span>'+fixed(x)+'</span><span>'+f.h[i]+'</span>').join('');
+  el('faceId').textContent='Face '+(state.selected+1)+' of '+2*n*n;
+  el('badge').className='badge'+(f[state.mode]?' miss':'');
+  el('badge').textContent=f[state.mode]?'Mismatch':'Match';
+  function ranked(s){return s[0]+' &lt; <mark>'+s[1]+'</mark> &lt; '+s[2]}
+  el('wanted').innerHTML=ranked(f.goal);
+  el('given').innerHTML=ranked(f.got);
+  el('given').className=f.mid?'bad':'';
+  el('status').textContent=!f.face?'All three comparisons agree. The middle is '+f.got[1]+'.':
+     f.mid?f.count+' of 3 edges disagree. The middle changes from '+f.goal[1]+' to '+f.got[1]+'.':
+     'All three edges reverse. The middle stays '+f.got[1]+'.';
+  // Use one u-axis cycle through the selected face.
+  const line=Array.from({length:n+1},(_,i)=>mesh.map.height(sum(f.v[0],times(mesh.map.u,i))));
+  let j=line.findIndex((x,i)=>i>0&&x<line[i-1]);
+  const rise=dot(mesh.map.u,mesh.map.d)/2;
+  el('loop').textContent='The first axis rises by '+rise+' locally per step. After '+n+
+    ' steps the projected rise is '+n*rise+', yet the height returns to '+line[0]+'. One edge drops from '+line[j-1]+' to '+line[j]+'.';
+}
+function bars(){
+  const f=mesh.faces[state.selected];
+  distribution=chart(state,f);
+  const {local,global,trials,miss}=distribution;
+  function row(x,c){
+    const pct=(100*x/trials).toFixed(2);
+    return '<div class="line '+c+'"><span><i style="width:'+pct+'%"></i></span><small>'+pct+'%</small></div>';
+  }
+  el('hist').innerHTML=ranks.map((lab,i)=>'<div><b class="label">'+lab.split('').join(' &lt; ')+'</b>'+
+    row(local[i],'local')+row(global[i],'global')+'</div>').join('');
+  el('explain').textContent=(state.keep?
+   'At '+state.k*60+'° the local order is always '+f.goal.split('').join(' < ')+'.':
+   'With all six directions equally likely, both methods give each ranking exactly one sixth of the time.')+
+   ' Compare them on the same trial and this face disagrees in '+miss+' of '+trials+' assignments ('+(100*miss/trials).toFixed(2)+'%).';
+}
+function choose(i){
+  state.selected=i;draw();detail();bars();
+}
+function seek(bad){
+  const count=mesh.faces.length;
+  for(let step=1;step<=count;step++){
+    const j=(state.selected+step)%count;
+    if(mesh.faces[j][state.mode]===bad){choose(j);return}
+  }
+}
+function refresh(first=false){
+  const {n,k,x,y,heights,mode}=state;
+  mesh=model(state);
+  for(const [id,val] of [['one',x],['two',y]]){
+    el(id).max=n-1;el(id).value=val;el(id+'Out').textContent=val;
+  }
+  el('size').value=n;el('sizeOut').textContent=n+' × '+n;
+  el('degrees').textContent=k*60+'°';
+  el('needle').setAttribute('transform','rotate('+(-60*k)+' 22 22)');
+  document.querySelectorAll('[data-mode]').forEach(b=>{
+    const key=b.dataset.mode, total=(key==='edge'?3:2)*n*n,wrong=mesh.totals[key];
+    el(key+'s').innerHTML=wrong+' <i>/ '+total+'</i>';
+    el(key+'sRate').textContent=(100*wrong/total).toFixed(2)+'% wrong';
+    b.setAttribute('aria-pressed',key===mode);
+  });
+  el('arrow').setAttribute('aria-pressed',!heights);el('height').setAttribute('aria-pressed',heights);
+  el('swap').setAttribute('aria-pressed',state.reverse);
+  if(first || state.selected<0 || state.selected>=mesh.faces.length){
+    state.selected=-1;
+    const key=mesh.faces.findIndex(f=>f.mid&&f.count===2);
+    choose(key<0?mesh.faces.findIndex(f=>f.mid):key);
+  }else choose(state.selected);
+}
+el('sheet').addEventListener('click',e=>{if(e.target.dataset.face!==undefined)choose(+e.target.dataset.face)});
+el('left').onclick=()=>{state.k=(state.k+5)%6;refresh()};
+el('right').onclick=()=>{state.k=(state.k+1)%6;refresh()};
+el('one').oninput=e=>{state.x=Number(e.target.value);refresh()};
+el('two').oninput=e=>{state.y=Number(e.target.value);refresh()};
+el('size').oninput=e=>{
+  state.n=Number(e.target.value);state.x%=state.n;state.y%=state.n;refresh(true);
+};
+el('arrow').onclick=()=>{state.heights=false;refresh()};
+el('height').onclick=()=>{state.heights=true;refresh()};
+el('zoom').onclick=()=>{
+  state.zoom=!state.zoom;el('zoom').setAttribute('aria-pressed',state.zoom);
+  el('zoom').textContent=state.zoom?'Fit grid':'Zoom in';draw();
+};
+el('swap').onclick=()=>{state.reverse=!state.reverse;refresh()};
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{state.mode=b.dataset.mode;refresh()});
+el('next').onclick=()=>seek(true);el('match').onclick=()=>seek(false);
+for(const name of ['forget','keep'])el(name).onclick=()=>{
+  state.keep=name==='keep';
+  el('keep').setAttribute('aria-pressed',state.keep);
+  el('forget').setAttribute('aria-pressed',!state.keep);
+  bars();
+};
+window.addEventListener('resize',draw);
+refresh(true);
+</script>
+</body>
+</html>

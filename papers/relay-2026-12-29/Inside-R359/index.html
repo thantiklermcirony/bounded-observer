@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What two observers have to share · Bounded Observer R359</title>
+<style>
+:root{--ink:#132f42;--muted:#496273;--paper:#f6f5ef;--sea:#006961;--edge:#cad8d5;--clay:#a13719;--mint:#e6f5ee;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}html{color-scheme:light}
+body{margin:0;background:var(--paper);font:16px/1.51 system-ui,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+main{max-width:1140px;padding:20px clamp(12px,4vw,48px) 42px;margin:auto}
+h1,h2,h3,p,figure,dl,dd{margin:0}h1,h2,h3,.number,.large,.accent{font-family:var(--serif);letter-spacing:-.025em}
+h1{font-size:clamp(36px,5.1vw,59px);line-height:1.07;margin:28px 0 14px}
+h2{font-size:clamp(26px,3vw,34px);line-height:1.18;margin:5px 0 9px}
+h3{font-size:23px;line-height:1.24;margin:0 0 7px}
+.lead{font-size:clamp(17px,2vw,20px);line-height:1.46;max-width:830px}
+.label,.brand{font-size:12px;letter-spacing:.105em;text-transform:uppercase;font-weight:750;color:var(--sea)}
+.small,figcaption,details p,footer{font-size:14px;color:var(--muted)}
+.intro{max-width:860px}.columns,.controls,.readings,.triptych,.story{display:grid;gap:18px;grid-template-columns:repeat(2,minmax(0,1fr))}
+header,.brand,.row,.switches,nav,footer,.legend,.pair{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.row,.pair{justify-content:space-between}
+header,footer{border-bottom:1px solid #a9bebd;padding-bottom:13px}
+nav,footer{gap:16px;font-size:14px}
+a,summary{color:var(--sea);text-underline-offset:3px;font-weight:550}a:hover,summary:hover{color:var(--clay)}
+section{margin:31px 0 0}article,figure,.card,.controls,.callout{min-width:0}
+button,input{font:inherit;cursor:pointer}button{font-size:14px;padding:8px 12px;color:var(--ink);background:white;border:1px solid #a5bdb9;border-radius:7px;font-weight:650}
+button:hover{background:var(--mint)}button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #e87525;outline-offset:3px}
+input[type=range]{width:100%;margin:6px 0;height:28px;accent-color:var(--sea)}
+.meta{font-size:13px;color:var(--muted);margin:14px 0 0}
+.controls,.card{background:white;border:1px solid var(--edge);border-radius:14px;padding:clamp(15px,2vw,24px)}
+.controls{background:#e8efed;padding:15px clamp(15px,2vw,24px);margin:17px 0}
+.controls label{font-size:15px;font-weight:650}
+.controls output{font-size:19px;font-weight:750;color:var(--sea)}
+.controls .switches{gap:6px}.controls button{font-size:13px;padding:6px 9px}
+.number{font-weight:600;font-size:clamp(36px,4vw,48px);line-height:1.15;color:var(--sea)}
+.large{font-size:clamp(28px,3vw,36px);font-weight:600;color:var(--sea)}
+.accent{font-size:clamp(21px,2.3vw,26px);color:var(--sea)}
+.legend{font-size:13px;color:var(--muted);gap:8px 18px;margin:5px 0}
+figure figcaption{margin-top:10px}.card .label{margin-bottom:8px}
+.plot{width:100%;display:block;max-width:590px;margin:auto;overflow:visible}
+.plot text{fill:#455c69;font:14px system-ui,sans-serif}
+.plot line{stroke:#c5d3d3;stroke-width:1}.plot .guide{stroke:#93401e;stroke-width:1.5;stroke-dasharray:4 4}
+.legend i{display:inline-block;width:20px;border-top:3px solid var(--sea);margin-right:6px;vertical-align:middle}
+.legend .pale{border-top-style:dashed;border-color:#777f90}
+.pop{display:grid;gap:4px;grid-template-columns:22px repeat(4,minmax(0,1fr));margin:9px auto 12px;max-width:455px}
+.pop .cell,.pop .axis{display:grid;place-items:center}
+.pop .axis{font-weight:650;font-size:13px;color:var(--muted)}
+.pop .axis.star{color:var(--sea);font-size:16px}
+.pop .cell{border-radius:6px;min-height:42px;font-weight:600;font-size:clamp(12px,1.35vw,15px);border:1px solid #c9ddd7;background:#eff6f3}
+.pop .cell.both{background:#00594f;color:white;border-color:#00594f}
+.pop .cell.one{background:#b4e2d3}
+.pop .cell.same{background:#eff6f3}
+.pair{font-size:14px;border-top:1px solid var(--edge);padding:9px 0 1px}
+.pair b{color:var(--sea)}
+.callout{background:var(--mint);border-radius:12px;padding:17px 21px;margin:16px 0 0}
+.callout p{margin:4px 0}
+.callout h3{color:#07564d}
+details{padding:13px 0 5px;border-bottom:1px solid #bfcecc}
+details p{margin:8px 0 10px;max-width:870px}
+summary{cursor:pointer;padding-bottom:8px}
+.choices{margin:16px 0 13px;gap:8px}
+.mapbox{align-self:start}
+.matrix{display:grid;grid-template-columns:25px repeat(12,minmax(0,1fr));gap:2px;max-width:440px;margin:7px auto 9px}
+.matrix .tick{color:var(--muted);display:grid;place-items:center;font-size:12px;font-weight:650}
+.matrix .spot{font-size:clamp(11px,1.3vw,15px);display:grid;place-items:center;aspect-ratio:1;min-width:0;width:100%;border:0;padding:0;border-radius:3px;line-height:1;color:white}
+.spot[aria-current=true]{box-shadow:inset 0 0 0 2px white,0 0 0 2px var(--ink);z-index:2}
+.spot:hover{outline:2px solid var(--ink);z-index:3}.spot:focus-visible{z-index:4}
+.matrix .spot:nth-child(13n+6),.matrix .spot:nth-child(13n+10){border-left:2px solid white}
+.matrix .spot:nth-child(n+67):nth-child(-n+78),.matrix .spot:nth-child(n+119):nth-child(-n+130){border-top:2px solid white}
+.pos{color:#00685f}.neg{color:#a13719}
+.key{font-size:13px;color:var(--muted);display:flex;gap:7px 15px;flex-wrap:wrap;margin:10px 0 0}
+.key b{font-size:16px}
+.cellRead{background:#f3f7f6;border:1px solid #d9e4e1;border-radius:9px;padding:13px;margin-top:14px}
+.cellRead .label{margin:0}
+.cellRead p{font-size:14px;margin-top:5px}
+.metric{padding:10px 0;border-bottom:1px solid var(--edge)}
+.metric .small{margin-top:1px}
+.metric b{display:block;font-size:clamp(23px,2.7vw,32px);line-height:1.28;letter-spacing:-.025em}
+.value{color:var(--sea)}
+.why{margin-top:16px;padding:14px 16px;border-left:3px solid var(--clay);background:#fff2e7;font-size:15px}
+.why[data-fit=yes]{border-color:var(--sea);background:#e4f2ec}
+.triptych{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.triptych .card{padding:18px}
+.triptych p{font-size:15px;line-height:1.46}
+.triptych .large{margin:5px 0 9px}
+.story{align-items:center;grid-template-columns:minmax(0,1.38fr) minmax(0,1fr);margin-top:15px}
+.story h3{margin-top:6px}
+.tinybar{display:flex;background:#dce6e3;height:11px;overflow:hidden;border-radius:11px;margin:10px 0}
+.tinybar span{display:block;background:#087469}
+footer{border-top:1px solid #adc1bd;padding-top:16px;border-bottom:0;margin-top:25px}
+@media(max-width:865px){main{max-width:730px}.columns,.controls{grid-template-columns:1fr}.triptych{grid-template-columns:1fr}.triptych .large{font-size:27px}.pop .cell{font-size:15px}.controls{gap:15px}.controls>div+div{padding-top:12px;border-top:1px solid #c3d4d1}.matrix .spot{font-size:15px}}
+@media(max-width:570px){main{padding-top:12px}.columns,.story{grid-template-columns:1fr;gap:12px}.controls .row{gap:3px 9px}.controls output{font-size:16px}.pop{gap:3px;grid-template-columns:18px repeat(4,minmax(0,1fr))}.pop .cell{font-size:clamp(11px,3.25vw,14px);min-height:37px}.pop .axis{font-size:12px}.brand,.label{font-size:11px}.matrix{grid-template-columns:20px repeat(12,minmax(0,1fr));gap:1px}.matrix .spot{font-size:clamp(10px,3.2vw,14px)}.matrix .tick{font-size:10px}.mapbox{padding:13px 10px}.callout{padding:15px}h1{margin-top:19px}.small,.pair,details p{font-size:14px}button{font-size:13px;padding:8px 9px}.controls button{font-size:12px;padding:7px 8px}.plot text{font-size:17px}.intro{font-size:15px}.metric b{font-size:23px}.choices{gap:7px}}
+@media print{*{print-color-adjust:exact}body{background:white}main{padding:0}.card,.callout{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><svg width="43" height="29" viewBox="0 0 43 29" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="14" cy="14.5" r="12.5"/><circle cx="29" cy="14.5" r="12.5"/></g><path d="M21.5 4.5a12.5 12.5 0 0 0 0 20 12.5 12.5 0 0 0 0-20Z" fill="currentColor"/></svg>Bounded Observer &nbsp;/&nbsp; R359</div>
+<nav><a href="#contact">Swap the supply</a><a href="Contact.pdf">Paper</a><a href="README.md">Study guide</a><a href="Joint.md">Read the proof</a></nav>
+</header>
+<h1>What two observers have to share</h1>
+<p class="lead">Two instruments can each give the right odds while their answers depend on one another. How much of that dependence must show up in the records?</p>
+<p class="meta">Interactive model · Calculated probabilities · No experimental data</p>
+<noscript>This page needs JavaScript for the controls. The study guide includes all calculations.</noscript>
+<section aria-labelledby="supplyTitle">
+<div class="label">01 &nbsp; / &nbsp; One supply, two simultaneous readers</div>
+<h2 id="supplyTitle">From hidden populations to visible answers</h2>
+<p class="intro">Prepare two devices from a common supply before choosing their routes. Both must be ready together. The population ratio <i>K</i> limits how much more probable the most occupied supply state can be than the least occupied one. Move the limit to see when independence becomes possible.</p>
+<p class="meta">Each reader has one quarter of its copies in the opposite orientation. Target visibility is 5/6. Errors and gaps are in percentage points (pp).</p>
+<div class="controls">
+<div>
+<div class="row"><label for="cap">Maximum population ratio</label><output for="cap" id="capValue"></output></div>
+<input id="cap" type="range" min="33" max="81" step="1" value="33">
+<div class="switches"><button data-k="33">33 · Shared</button><button data-k="45">45</button><button data-k="80">80</button><button data-k="81">81 · Independent</button></div>
+</div>
+<div>
+<div class="row"><label for="err">Allowed local error</label><output for="err" id="errValue"></output></div>
+<input id="err" type="range" min="0" max="20" step="1" value="0">
+<div class="switches"><button data-e="0">Exact targets</button><button data-e="18">0.5 percentage points</button></div>
+</div>
+</div>
+<div class="columns">
+<article class="card">
+<div class="label">Inside the supply &nbsp; / &nbsp; An example at the bound</div>
+<h3>Four labels for each reader</h3>
+<p class="small">Rows belong to the first reader and columns to the second. Each has one designated label ★ that gives the stronger response. Each tile shows the chance of that pair of labels.</p>
+<div class="pop" id="grid" role="img" aria-label="Sixteen hidden label populations"></div>
+<div class="pair"><span>Each reader’s chance of ★</span><b id="single"></b></div>
+<div class="pair"><span>Both get ★</span><b id="both"></b></div>
+<div class="pair"><span>If assigned independently</span><b id="ind"></b></div>
+<div class="pair"><span>Actual ratio in this example</span><b id="actual"></b></div>
+</article>
+<figure class="card">
+<div class="label">In the answers &nbsp; / &nbsp; Sharp lower bound</div>
+<div class="row"><div class="number" id="gap"></div><span class="small">percentage points</span></div>
+<p class="small">For at least one choice of routes, questions and inputs, the chance of two positive answers must differ from the product of their separate chances by at least this much.</p>
+<svg id="curve" class="plot" viewBox="0 0 450 232" role="img" aria-labelledby="curveTitle curveDesc">
+<title id="curveTitle">Lowest possible worst-route root mean square probability difference</title>
+<desc id="curveDesc"></desc>
+<g id="guides"></g><path id="area" fill="#d8efe6"/><path id="ideal" fill="none" stroke="#778290" stroke-width="2.5" stroke-dasharray="5 5"/>
+<path id="graph" fill="none" stroke="#006961" stroke-width="3.5" stroke-linejoin="round"/>
+<line id="cursor" class="guide" y1="23" y2="183"/>
+<circle id="point" r="6.5" fill="#aa3b1b" stroke="white" stroke-width="2"/>
+<text x="241" y="227" text-anchor="middle">Population ratio K</text>
+</svg>
+<div class="legend"><span><i></i>Selected error</span><span><i class="pale"></i>Exact targets</span></div>
+<figcaption id="forecast"></figcaption>
+</figure>
+</div>
+<div class="callout" role="status">
+<h3 id="bridgeTitle"></h3><p id="bridge"></p>
+</div>
+<details><summary>What the bound says and what it assumes</summary>
+<p>Use two copies of the <a href="../Inside-R358/Square.md">four-link experiment</a>. Each copy has two senders and two readers. One link reverses the first axis. The target visibility is 5/6. Each reader has a minority orientation in one quarter of its internal copies. Inputs are independently prepared qubits. Readers use three fixed, sharp, pairwise anticommuting binary questions, chosen after delivery. Every launch counts.</p>
+<p>The common supply is prepared independently of the routes and labels. A joint unitary may depend on the two routes. Each reduced channel depends only on its own route and local input. Local preparations and measurements are fixed, inter-reader measurements are products, and additional preparation registers are uniform. The ratio bounds the supply spectrum. It must be justified separately.</p>
+<p>Each route pair has 144 joint probabilities. Subtract the product of the two marginals in each cell, square the differences, average, then take a square root. Call this R. The chart gives the exact least possible maximum R across all 16 route pairs. At least one cell has absolute difference at least that large. The construction on the left attains the bound on every route pair.</p>
+<p>For a maximum local probability error η between 0 and 1/180, put <i>w</i> = 3/4 − 3√3 η. The joint ★ probability is <i>h</i> = max(<i>w</i>², <i>K</i>(2<i>w</i> − 1)/(<i>K</i> − 9)). Each of the six single-star tiles gets (<i>w</i> − <i>h</i>)/3. Each of the nine other tiles gets (1 − 2<i>w</i> + <i>h</i>)/9. The response on ★ has visibility 1 and every other label has visibility 1/3. Their match probabilities differ by 1/(3√3). Squaring that contrast converts the excess joint mass into the observable gap (<i>h</i> − <i>w</i>²)/27.</p>
+<p>The formula applies for 33 ≤ <i>K</i> ≤ 81. Exact targets below 33 are impossible. The chart makes no claim below 33 with inexact targets. A zero bound means independence is feasible, not compulsory. See <a href="Batch.md">how the preparation is shared</a> and <a href="Joint.md">why unknown inputs cannot do better</a>.</p>
+</details>
+</section>
+<section aria-labelledby="cellsTitle">
+<div class="label">02 &nbsp; / &nbsp; Keep the 144 comparisons</div>
+<h2 id="cellsTitle">What a pooled average can hide</h2>
+<p class="intro">Each reader has three questions, X, Y and Z, and four possible input labels for each. For one route pair the table compares all 12 × 12 combinations. Some answers move together, others move apart. The effects can cancel in the average.</p>
+<div class="switches choices"><button id="counter" aria-pressed="true">Pooling failure · K = 80</button><button id="mine" aria-pressed="false">Use the supply above</button></div>
+<div class="columns">
+<article class="card mapbox">
+<div class="label">First reader ↓ &nbsp; / &nbsp; Second reader →</div>
+<div class="switches"><button data-outcome="match" aria-pressed="true">Both match</button><button data-outcome="plus" aria-pressed="false">Both answer +</button></div>
+<div id="matrix" class="matrix" role="group" aria-label="Paired cell differences. Use arrow keys to select a cell."></div>
+<div class="key"><span><b class="pos">+</b> More together</span><span><b class="neg">−</b> Less together</span><span>· Equal to product</span></div>
+<div class="cellRead" aria-live="polite"><div class="label" id="which"></div><p id="cellDetail"></p></div>
+<p class="small" style="margin-top:10px">Select a cell or use the arrow keys. Shading scales to the largest difference in this table.</p>
+</article>
+<article class="card">
+<div class="label" id="matrixMode"></div>
+<h3 id="tableTitle"></h3>
+<p id="description" class="small"></p>
+<div class="metric"><div>Difference after pooling</div><b id="mean"></b><div class="small">Signed average over equally likely, independently chosen settings</div></div>
+<div class="metric"><div>Root mean square difference</div><b id="rms" class="value"></b><div class="small">Uses all 144 cells before averaging the squares</div></div>
+<div class="metric"><div>Lower bound on the largest route R</div><b id="floor" class="value"></b><div class="small">The bound applies to the maximum over 16 route pairs.</div></div>
+<p class="why" id="poolStory" aria-live="polite"></p>
+</article>
+</div>
+<details><summary>How the counterexample works</summary>
+<p>On the two routes favouring the minority sector, distort the three preparation axes by 0.99, 1.0049 and 1.0049. Compensate with axis-dependent errors so every local probability remains exactly on target. When both labels are unfavourable, both errors affect X. Other errors occur separately. This creates positive and negative contributions even after correcting all answer signs.</p>
+<p>The tabulated event is either “matches its own target sign” or “answers +”. Switching between them reverses some row and column signs. The root mean square stays unchanged. The pooled average can change. See the <a href="Joint.md">full construction</a> and <a href="joint.py">reference calculation</a>.</p>
+<p>These are population probabilities. Plugging raw sample frequencies into this nonlinear score provides no confidence bound. A nonzero score on its own cannot identify the cause. Unwanted communication, shared drift or correlated choices can also produce dependence.</p>
+</details>
+</section>
+<section aria-labelledby="timeTitle">
+<div class="label">03 &nbsp; / &nbsp; Who needs the apparatus, and when?</div>
+<h2 id="timeTitle">Three different resource questions</h2>
+<p class="intro">Hold the target fixed at visibility 5/6, with exact local readings and minority fraction 1/4. These examples keep the same specifications even when the controls above change.</p>
+<div class="triptych">
+<article class="card"><div class="label">Ready together</div><div class="large">K = 33</div><p>A shared preparation can make both readers ready. At the least possible ratio, some visible answer pairs must be correlated.</p></article>
+<article class="card"><div class="label">Independent at once</div><div class="large">9 × 9 = 81</div><p>Separate preparations with ratio 9 each suffice. The joint ratio is 81. At exact targets, no smaller joint ratio permits full independence in this model.</p></article>
+<article class="card"><div class="label">One after another</div><div class="large">Support ≤ ⅓</div><p>To recover the same supply after every answer without using the answer for feedback, at most one third of its states may be occupied. This permits exact reuse with fresh signals, controls and record blanks.</p></article>
+</div>
+<details><summary>Why returning the average state can fail</summary>
+<p>The <a href="Reuse.md">sequential result</a> asks for the supply to be restored conditional on each retained answer. In this example the occupied fraction must be at most (1/4)/(3/4) = 1/3. Empty states make the population ratio infinite. The number of occupied states controls this recovery problem. Allowing the answer to control recovery can change what is possible.</p>
+<p>For a separate example with equal sector sizes, a label weighted 3/4 and 1/4 can return unchanged on average. Reusing it twice on the same cell still leaves a covariance of 1/144 between match indicators. The first record carries information about which label remains.</p>
+</details>
+<article class="card story">
+<div><div class="label">A hidden route record</div><h3>What could the receiver know?</h3>
+<p class="small">Give either sender an equal chance of delivering the same maximally mixed qubit. Before the final read, the internal orientation at one receiver can distinguish the routes with at least the accuracy shown. The three ordinary questions need not reveal this mark. An extra orientation readout would be required.</p></div>
+<div><div class="number" id="guess"></div><div class="tinybar" aria-hidden="true"><span id="fill"></span></div><div id="info" class="small"></div></div>
+</article>
+<details><summary>Why the same probability appears twice</summary>
+<p>The <a href="Record.md">route record bound</a> compares the visible answers with a perfect square of visibility 1. The target here is already 1/(12√3) away in probability, before the selected local allowance η. Substituting the combined tolerance in that bound gives 1 − 3√3(1/(12√3) + η) = <i>w</i>. It is a lower bound at one receiver of each square. The supply construction uses the same number for the weight of its designated label. The record constraint alone does not require the two-reader preparation or access to that label.</p>
+<p>At equal prior odds, error probability at most 1 − <i>w</i> guarantees at least 1 − <i>h</i>₂(<i>w</i>) bits of accessible information, using binary entropy. This is about a physical receiver before recovery. It does not assign a subjective experience or establish permanent memory.</p>
+</details>
+</section>
+<section aria-labelledby="contactTitle" id="contact">
+<div class="label">04 &nbsp; / &nbsp; A different preparation limit</div>
+<h2 id="contactTitle">When independence conceals an interaction</h2>
+<p class="intro">Both machines below give independent answers on their original supplies. Their most populated state is 77/9 times the average. Keep the machinery fixed and swap in a uniform supply. Will their answers still be independent?</p>
+<div class="choices switches"><button id="oldSupply" aria-pressed="true">Original supplies</button><button id="newSupply" aria-pressed="false">Replace with uniform</button></div>
+<div class="columns" id="compareSupply" aria-live="polite"></div>
+<aside class="callout"><h3 id="revealTitle"></h3><p id="revealText"></p></aside>
+<details><summary>Which probabilities are these?</summary>
+<p>This is a separate pair of exact examples outside the slider range above. Both use target visibility 5/6 and a quarter of the copies in the reversed convention. The left example has ratio 693. The right example has zero populations and no finite ratio. We compare the forced pair of reversed routes with independent uniform questions and input labels. The two bars in each column show a joint match probability and the product of the marginal match probabilities, on a common scale from 0 to 100%.</p>
+<p>Each machine keeps its own fixed couplings. No fresh record flags the replacement to the instruments. The intervention is a conditional prediction for these examples. For real data, read the <a href="Trial.md">proposed study</a> and <a href="Contact.md">assumptions behind the proof</a>.</p>
+</details>
+</section>
+<footer><a href="Contact.md">Contact</a><a href="Ceiling.md">Peak</a><a href="Trial.md">Trial</a><a href="README.md">Guide</a><a href="Record.md">Route record</a><a href="Supply.md">One supply</a><a href="Batch.md">Simultaneous readers</a><a href="Joint.md">Joint answers</a><a href="Reuse.md">Recovery</a></footer>
+</main>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+const root3 = Math.sqrt(3);
+const pct = (v,k=3)=>(100*v).toFixed(k)+'%';
+const points = (v,k=5)=> (100*v).toFixed(k)+' pp';
+function signed(v,n=5){
+  if(Math.abs(v)<1e-14) return points(0,n);
+  return (v>0?'+':'−')+points(Math.abs(v),n);
+}
+function ratio(K,error){
+  const w=.75-3*root3*error;
+  const threshold=9*(w/(1-w))**2;
+  const h=Math.max(w*w,K*(2*w-1)/(K-9));
+  const n=1-2*w+h;
+  const levels=[h,(w-h)/3,n/9];
+  const supply=Array.from({length:16},(_,i)=>levels[Number(i>=4)+Number(i%4!==0)]);
+  return {K,error,w,h,threshold,supply,ratio:h/levels[2],gap:(h-w*w)/27};
+}
+let selected, mode='counter', outcome='match', current, cursor=0;
+const xPos=k=>56+(k-33)*365/48, yPos=gap=>183-32000*gap;
+function curveData(err){
+  return Array.from({length:193},(_,i)=>{
+    const k=33+i/4;
+    return (i?'L':'M')+xPos(k).toFixed(3)+' '+yPos(ratio(k,err).gap).toFixed(3);
+  }).join(' ');
+}
+el('guides').innerHTML=[0,.0025,.005].map(a=>'<line x1="56" x2="421" y1="'+yPos(a)+'" y2="'+yPos(a)+'"/><text x="47" y="'+(yPos(a)+5)+'" text-anchor="end">'+(100*a).toFixed(2)+'</text>').join('')+
+  [33,45,57,69,81].map(k=>'<text x="'+xPos(k)+'" y="204" text-anchor="middle">'+k+'</text>').join('');
+el('ideal').setAttribute('d',curveData(0));
+el('grid').innerHTML='<i></i>'+['★','2','3','4'].map((s,i)=>'<div class="axis '+(!i?'star':'')+'">'+s+'</div>').join('')+
+  ['★','2','3','4'].map((s,r)=>'<div class="axis '+(!r?'star':'')+'">'+s+'</div>'+
+    [0,1,2,3].map(c=>'<div id="p'+(r*4+c)+'" class="cell '+(r+c===0?'both':!r||!c?'one':'')+'"></div>').join('')).join('');
+function showRatio(){
+  const K=Number(el('cap').value), tick=Number(el('err').value);
+  selected=ratio(K,tick/3600);
+  const {error,w,h,threshold,supply,gap}=selected;
+  el('capValue').textContent='K = '+K;
+  el('errValue').textContent=points(error,4);
+  el('err').setAttribute('aria-valuetext',(100*error).toFixed(5)+' percentage points');
+  document.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.k)===K));
+  document.querySelectorAll('[data-e]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.e)===tick));
+  el('single').textContent=pct(w);
+  el('both').textContent=pct(h);
+  el('ind').textContent=pct(w*w);
+  el('actual').textContent=selected.ratio.toFixed(3);
+  supply.forEach((p,i)=>el('p'+i).textContent=pct(p,2));
+  el('grid').setAttribute('aria-label','In the sixteen pairs, both designated '+pct(h)+', each of six singly designated pairs '+pct(supply[1])+', each of nine others '+pct(supply[5])+'.');
+  el('gap').textContent=(gap*100).toFixed(5);
+  const graph=curveData(error);
+  el('area').setAttribute('d',graph+' L421 183 L56 183 Z');
+  el('graph').setAttribute('d',graph);
+  el('point').setAttribute('cx',xPos(K));
+  el('point').setAttribute('cy',yPos(gap));
+  for(const key of ['x1','x2'])el('cursor').setAttribute(key,xPos(K));
+  el('curveDesc').textContent='For a maximum local probability error of '+points(error,4)+', the bound at K = '+K+' is '+points(gap)+'. It reaches zero at '+threshold.toFixed(3)+'.';
+  el('forecast').textContent='The bound reaches zero at K = '+threshold.toFixed(3)+' for this error allowance. The vertical axis is in percentage points (pp).';
+  el('bridgeTitle').textContent=gap>0?'The two answers cannot be independent':'Independent answers are possible';
+  el('bridge').textContent=gap>0?
+    'In this example the two ★ labels coincide '+points(h-w*w,4)+' more often than under independence. The contrast between the two responses reduces the effect by a factor of 27. The visible difference is '+points(gap)+'.':
+    'Here the joint ★ probability equals the product of the two separate ★ probabilities. A product preparation works within this limit. Other preparations could still produce dependence.';
+  el('guess').textContent=pct(w,2);
+  el('fill').style.width=pct(w,4);
+  const bits=1+w*Math.log2(w)+(1-w)*Math.log2(1-w);
+  el('info').textContent='At least '+bits.toFixed(4)+' bits of accessible information at one receiver. This uses the local error allowance above and is independent of K.';
+  el('mine').textContent='Use the supply above · K = '+K;
+  if(mode==='mine')showMatrix();
+}
+function leastTable(config){
+  const {w,h,gap}=config;
+  const good=.5+.5/root3, bad=.5+1/(6*root3);
+  const p=w*good+(1-w)*bad;
+  const together=h*good**2+2*(w-h)*good*bad+(1-2*w+h)*bad**2;
+  const diff=gap===0?0:together-p*p;
+  return {p,cell:()=>diff,limit:gap};
+}
+function uneven(){
+  const factors=[.99,1.0049,1.0049],p=factors.map(a=>(1-(5/6)/a)/2);
+  const s=1-p[0]-p[1]-p[2],h=80*(2*s-1)/71,neither=1-2*s+h;
+  return {p:.5+5/(12*root3),limit:ratio(80,0).gap,
+    cell:(i,j)=>factors[i]*factors[j]*((i+j===0?neither:0)-p[i]*p[j])/3};
+}
+const names=Array.from({length:12},(_,i)=>'XYZ'[Math.floor(i/4)]+(1+i%4));
+const target=[-1,-1,1,1,1,-1,1,-1,1,-1,-1,1];
+function table(example,style){
+  const signs=target.map(v=>style==='match'?1:v);
+  const marginal=signs.map(s=>s===1?example.p:1-example.p);
+  const cells=Array.from({length:144},(_,k)=>{
+    const i=Math.floor(k/12),j=k%12;
+    return signs[i]*signs[j]*example.cell(Math.floor(i/4),Math.floor(j/4));
+  });
+  const mean=cells.reduce((s,x)=>s+x,0)/144;
+  const rms=Math.sqrt(cells.reduce((s,x)=>s+x*x,0)/144);
+  const largest=Math.max(...cells.map(x=>Math.abs(x)));
+  return {marginal,cells,mean,rms,largest,limit:example.limit};
+}
+el('matrix').innerHTML='<span></span>'+names.map(n=>'<span class="tick">'+n+'</span>').join('')+
+  names.map((n,i)=>'<span class="tick">'+n+'</span>'+names.map((m,j)=>'<button class="spot" id="s'+(12*i+j)+'" tabindex="-1"></button>').join('')).join('');
+function inspect(index,focus=false){
+  el('s'+cursor).tabIndex=-1;
+  el('s'+cursor).removeAttribute('aria-current');
+  cursor=index;
+  const b=el('s'+index);
+  b.tabIndex=0;
+  b.setAttribute('aria-current','true');
+  const i=Math.floor(index/12),j=index%12,d=current.cells[index];
+  const prod=current.marginal[i]*current.marginal[j];
+  el('which').textContent=names[i]+' × '+names[j]+'  ·  '+signed(d);
+  el('cellDetail').textContent='Joint '+pct(prod+d,5)+' · Product '+pct(prod,5)+'. The separate chances are '+pct(current.marginal[i],3)+' and '+pct(current.marginal[j],3)+'.';
+  if(focus)b.focus();
+}
+function showMatrix(){
+  const counter=mode==='counter';
+  el('counter').setAttribute('aria-pressed',counter);
+  el('mine').setAttribute('aria-pressed',!counter);
+  document.querySelectorAll('[data-outcome]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.outcome===outcome));
+  current=table(counter?uneven():leastTable(selected),outcome);
+  const {cells,mean,rms,largest,limit}=current;
+  cells.forEach((v,k)=>{
+    const i=Math.floor(k/12),j=k%12, b=el('s'+k);
+    const strength=largest===0?0:Math.sqrt(Math.abs(v)/largest);
+    const color=v>=0?[0,99,89]:[166,56,27];
+    b.style.backgroundColor='rgb('+color.map(t=>Math.round(246+(t-246)*(.12+.88*strength))).join(',')+')';
+    b.style.color=strength>.58?'white':'#112b36';
+    b.textContent=v===0?'·':v>0?'+':'−';
+    const title=names[i]+' by '+names[j]+', '+signed(v);
+    b.title=title;
+    b.setAttribute('aria-label',title);
+  });
+  inspect(cursor);
+  el('matrixMode').textContent=counter?'Fixed example · K = 80 · Exact local targets':
+    'Supply above · K = '+selected.K+' · Local error '+points(selected.error,4);
+  el('tableTitle').textContent=counter?'The average nearly vanishes':'A table that reaches the bound';
+  el('description').textContent=counter?
+    'This separate example keeps all the local answers correct. The first axis behaves differently from the other two. The sliders above leave this example fixed.':
+    'These are the visible answers of the 16-tile supply above. Both routes reverse the first axis. Try changing the ratio or local tolerance.';
+  el('mean').textContent=signed(mean,6);
+  el('mean').className=mean< -1e-14?'neg':'pos';
+  el('rms').textContent=points(rms,6);
+  el('floor').textContent=points(limit,6);
+  el('poolStory').dataset.fit=counter?'no':'yes';
+  if(counter){
+    el('poolStory').textContent=outcome==='match'?
+      'The pooled difference is slightly negative. The positive X–X block is nearly cancelled by the other eight blocks. The root mean square is over 200 times the guaranteed lower bound.':
+      'The answer signs now cancel exactly in the pooled average. The magnitudes of all 144 differences are unchanged. Switch to “Both match” to see why correcting the signs still leaves cancellation.';
+  }else{
+    el('poolStory').textContent=rms===0?'All 144 differences vanish in this construction. The two readers can answer independently.':
+      outcome==='match'?'Every difference has the same sign and size here. Pooling happens to work in this case. Try the K = 80 counterexample.':
+      'The pooled average cancels. Taking the root mean square retains the original gap. Switch to “Both match” to line up the signs.';
+  }
+}
+for(const id of ['cap','err'])el(id).oninput=showRatio;
+for(const b of document.querySelectorAll('[data-k]'))b.onclick=()=>{el('cap').value=b.dataset.k;showRatio()};
+for(const b of document.querySelectorAll('[data-e]'))b.onclick=()=>{el('err').value=b.dataset.e;showRatio()};
+for(const b of document.querySelectorAll('[data-outcome]'))b.onclick=()=>{outcome=b.dataset.outcome;showMatrix()};
+for(const id of ['counter','mine'])el(id).onclick=()=>{mode=id;showMatrix()};
+for(let k=0;k<144;k++){
+  const b=el('s'+k);
+  b.onclick=()=>inspect(k);
+  b.onkeydown=e=>{
+    const i=Math.floor(k/12), j=k%12;
+    const next={ArrowLeft:k-(j>0?1:0),ArrowRight:k+(j<11?1:0),ArrowUp:k-(i>0?12:0),ArrowDown:k+(i<11?12:0),Home:12*i,End:12*i+11};
+    if(Object.prototype.hasOwnProperty.call(next,e.key)){e.preventDefault();inspect(next[e.key],true)}
+  };
+}
+showRatio();showMatrix();
+function showSupply(swap){
+  const sc=[swap?-7/8:3/4,swap?1/12:3/4];
+  const pct=n=>(n*100).toFixed(3)+'%';
+  const bar=(caption,v,extra)=>'<div class="pair"><span>'+caption+'</span><b>'+pct(v)+'</b></div><div class="tinybar"><span style="width:'+100*v+'%;background:'+extra+'"></span></div>';
+  el('compareSupply').innerHTML=sc.map((x,j)=>{
+    const p=.5+(x+.5)/(3*Math.sqrt(3)),g=(swap&&!j)?11/192:0;
+    return '<article class="card"><div class="label">'+(j?'Local operations · empty states':'Joint operation · all states occupied')+'</div><h3>'+(j?'Each side works alone':'The two sides coordinate')+'</h3><p class="small">One reader matches with probability '+pct(p)+'.</p>'+
+      bar('Both match',p*p+g,'var(--sea)')+bar('Product of separate chances',p*p,'#788898')+
+      '<div class="pair"><span>Difference</span><b id="extra'+j+'">'+(g*100).toFixed(4)+' pp</b></div></article>';
+  }).join('');
+  el('oldSupply').setAttribute('aria-pressed',String(!swap));
+  el('newSupply').setAttribute('aria-pressed',String(swap));
+  el('revealTitle').textContent=swap?'A shared operation becomes visible':'Two sets of identical visible answers';
+  el('revealText').textContent=swap?'The joint machine now shows an excess of 11/192. The local machine keeps independent answers. An initially empty state can change what follows from the original agreement.':'Every pair of original binary answers factors into the separate probabilities in both examples. Switch the supply to reveal what the original answers leave undecided.';
+}
+el('oldSupply').onclick=()=>showSupply(false);
+el('newSupply').onclick=()=>showSupply(true);
+showSupply(false);
+</script>
+</body>
+</html>

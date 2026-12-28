@@ -1,0 +1,91 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One clock, four questions · Bounded Observer R357</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f3ec;color:#132e3a;margin:0;font:16px/1.5 system-ui,sans-serif}main{max-width:1000px;margin:auto;padding:26px clamp(13px,4vw,44px) 42px}header,footer{border-bottom:1px solid #adc0c1;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 0}a{color:#006662;text-underline-offset:4px}h1,h2,p{margin:0}h1{font:600 clamp(32px,5.5vw,55px)/1.12 Georgia,serif;margin:22px 0 10px;letter-spacing:-.03em}h2{font:600 28px Georgia,serif}.eyebrow{font-size:12px;font-weight:bold;letter-spacing:.11em;color:#006662}.lead{max-width:760px;font-size:17px;margin:12px 0 21px}section{background:white;padding:20px;border:1px solid #c7d3ce;border-radius:12px;margin:14px 0}.grid,.waits{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}.waits{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-bottom:10px}label{font-size:14px;display:block;font-weight:600}input{width:100%;accent-color:#006662;cursor:pointer;margin:10px 0;height:20px}button{font:inherit;font-weight:600;font-size:14px;color:#133140;background:#f1f6f5;border:1px solid #b2c7c6;border-radius:7px;padding:9px 14px;cursor:pointer}button:hover{background:#d8ebe8}button:first-child{background:#123340;color:white}button:focus-visible,input:focus-visible{outline:3px solid #ba4618;outline-offset:3px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}output{font-weight:700;color:#006662}.layout{border-top:5px solid var(--ink);margin:0 0 1px}.layout h2,.num{color:var(--ink)}.layout .graph{display:flex;align-items:center;justify-content:space-between;gap:10px}.num{font:bold clamp(21px,3.3vw,34px) Georgia,serif;font-variant-numeric:tabular-nums}.track{height:13px;background:#e4ebe8;border-radius:3px;margin:10px 0 14px}.track div{height:100%;background:var(--ink);border-radius:3px}.detail{font-size:14px;color:#395463}.metric{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}.metric b{font-variant-numeric:tabular-nums;font-size:20px}.figure{width:153px;max-width:48%;flex-shrink:0}#gap{font-size:22px;color:#173948}#note{padding-top:10px;font-size:15px}footer{border-top:1px solid #adc0c1;border-bottom:none;justify-content:flex-start;gap:18px;font-size:14px}summary{cursor:pointer;color:#006662;font-weight:600}details{margin:18px 0}details p{margin:8px 0}
+:root{--ink:#006662} .switch{padding:15px 0}.metric{padding-top:12px} .layout{padding:18px}
+#big{font:600 clamp(30px,4vw,46px) Georgia;letter-spacing:-.02em;color:#a34020} .obs{background:#18384b;color:white}
+.obs .eyebrow{color:#a9dfd5}.obs p{padding-top:8px}
+.compact{font-size:14px;margin:8px 0}.mark{background:#f7eadc;border-left:3px solid #ac461b;padding:8px 12px;margin-top:12px}
+button:first-child{color:#123340;background:#f1f6f5}button[aria-pressed="true"]{color:white;background:#123340}
+.mini{font-size:14px;padding-top:8px}section .grid{margin-top:15px}h2{margin-bottom:7px}
+@media(max-width:655px){.grid,.waits{grid-template-columns:1fr}main{padding-top:10px}section{padding:14px}.metric b{font-size:17px}}
+svg{width:100%;display:block;margin:8px auto}svg text{font-family:system-ui;font-size:13px;font-weight:600;fill:#163443}.read{display:block;margin:12px 0 6px}.read .metric{padding:0;gap:3px}#sign{color:#aa421d}#chart{max-width:390px}.metric b{color:var(--ink)}#example{margin-top:9px}.obs b{color:#9ce8d8}.grid article{min-width:0}
+
+#dots{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;max-width:260px;margin:10px auto}
+#dots i{aspect-ratio:1.5;border-radius:3px;background:#006662}#dots i.far{background:#aa411c}
+#axis{max-width:520px} #fringe{font-weight:600}.obs h2{margin-top:5px}.legend{display:flex;gap:18px;justify-content:center;font-size:13px;font-weight:600}
+
+#bars{display:grid;gap:10px;margin:16px 0}.bar{display:grid;grid-template-columns:95px 1fr;align-items:center;font-size:14px;gap:8px}
+.band{height:14px;margin:4px 0;background:#eef1ed;border-radius:3px}
+.fill{height:100%;border-radius:3px}
+label span{display:block;margin-top:4px;font-weight:400}
+#hits{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:15px;margin:18px 0}
+#hits input{display:block;height:auto;font:600 20px system-ui;padding:8px;border:1px solid #97acaf;border-radius:5px;color:#14384a;cursor:text}
+#decision{font-size:20px;font-weight:650}.mark{overflow-wrap:anywhere}
+#verdict{font-size:18px}.num{font-size:29px}.note{font-size:13px;margin-top:6px}
+</style><main><header><b class="eyebrow">BOUNDED OBSERVER &nbsp; / &nbsp; R357</b><a href="Bell.pdf">Read the paper</a></header>
+<h1>One clock, four questions</h1>
+<p class="lead">You see only whether a signal returned. Did the clock sometimes take two steps, or did the signal travel through a larger hidden system? Try one extra switch at home.</p>
+<section><div class="eyebrow">01 &nbsp; / &nbsp; TWO MODELS WITH THE SAME FIRST THREE ANSWERS</div>
+<h2>What could tell them apart?</h2>
+<div class="row switch"><button data-q="3">Three returns</button><button data-q="4">Add the sign flip</button></div>
+<p class="detail">Each value is the predicted chance of returning home. The sign flip acts at the starting site between two waits.</p>
+<div id="bars"></div><p class="mark" id="verdict" aria-live="polite"></p>
+<p class="mini">Both models are fitted examples. The hidden system uses a fixed step on three levels. At the fourth question the inequality in the paper excludes any number of levels with the same fixed step, pure launch and exact launch-ray detector and sign.</p>
+</section>
+<section><div class="eyebrow">02 &nbsp; / &nbsp; WHAT COUNTS AS A RETURN?</div>
+<h2>Let a clock bit come back changed</h2>
+<p>Now the detector recognises the site even when a bit inside it has changed. Two alternating motions can match all four answers. A third step after the flip exposes their different predictions.</p>
+<div class="row switch"><button data-b="0">Alternating fit A</button><button data-b="1">Alternating fit B</button></div>
+<div class="grid"><article><b>Flip after the first wait</b><div class="num" id="first"></div><p class="detail">Fluctuating clock &nbsp; 41.39%</p></article>
+<article><b>Flip after both waits</b><div class="num" id="both"></div><p class="detail">Fluctuating clock &nbsp; 41.39%</p></article></div>
+<p class="mark">No predetermined schedule of two-state unitary motions reproduces all six target probabilities. A larger memory or a schedule that knows the future switch choice is outside this test.</p>
+</section>
+<section><div class="eyebrow">03 &nbsp; / &nbsp; FOUR-SETTING TRIAL CALCULATOR</div>
+<h2>How many came home?</h2>
+<p>Enter the number of yes answers in each group. The example counts are rounded predictions for the fluctuating clock. No experimental data are included.</p>
+<div class="row switch"><button data-k="1">8,000 trials</button><button data-k="3">24,000 trials</button><button id="clear">Clear</button><button id="example">Example counts</button></div>
+<p class="detail" id="budget"></p><div id="hits"></div>
+<div class="obs" style="padding:16px;border-radius:8px" aria-live="polite"><div id="decision"></div><p id="score"></p></div>
+<details><summary>How to interpret the score</summary><p>Preselect one budget and follow the instructions in <a href="Test.md">the trial protocol</a>. Every launch has a binary result. A score at or below the cutoff rejects the specified fixed motion. Failure to reject leaves other explanations possible. The design tests one prediction, with separate bounds on false rejection and power. It cannot establish that a clock is faulty.</p>
+<p>The example table, the competing predictions and all decision rules are calculated locally. No entries leave your browser.</p></details></section>
+<footer><a href="Four.md">Proof</a><a href="Compare.lean">Formal result</a><a href="Bit.md">One hidden bit</a><a href="Checks.md">Verification</a></footer></main>
+<script>
+const el=x=>document.getElementById(x)
+function select(k,u){document.querySelectorAll('[data-'+k+']').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset[k])===u))}
+const P=[.235,.6184,.460621,.6625],names=['One bell','Two bells','Three bells','Two with flip']
+function bars(k){
+ select('q',k)
+ el('bars').innerHTML=P.slice(0,k).map((v,i)=>'<div class="bar"><b>'+names[i]+'</b><div>'+[v,i===3?(Math.sqrt(P[1])-2*P[0])**2:v].map((x,j)=>'<div class="metric" style="padding:0"><span>'+(j?'Regular, extra level':'Fluctuating clock')+'</span><strong>'+(x*100).toFixed(2)+'%</strong></div><div class="band"><div class="fill" style="width:'+x*100+'%;background:'+(j?'#a63f1b':'#006662')+'"></div></div>').join('')+'</div></div>').join('')
+ el('verdict').textContent=k===3?'The records agree exactly. More repeats of these same questions cannot distinguish the models.':'With the sign flip the answers differ by 56.24 percentage points. The switched return is the missing comparison.'
+}
+function extra(k){
+ select('b',k)
+ const v=['73.26%','6.96%']
+ el('first').textContent=v[k]
+ el('both').textContent=['9.51%','75.81%'][k]
+}
+let k=1
+const n=[4000,1200,800,2000],c=[1840,984,216,1720],w=[3,10,15,6]
+function judge(){
+ const A=n.map((v,i)=>el('n'+i).valueAsNumber)
+ if(!A.every((x,i)=>Number.isInteger(x)&&x>=0&&x<=k*n[i])){
+ el('decision').textContent='Enter all four counts within their limits.';el('score').textContent='';return null}
+ const t=w.reduce((s,v,i)=>s+v*(A[i]-k*c[i])**2,0),limit=4800000*k*k
+ el('score').textContent='Score '+t.toLocaleString('en-US')+'   /   Cutoff '+limit.toLocaleString('en-US')
+ el('decision').textContent=t<=limit?'Reject the fixed rank-one model':'The test does not reject the model'
+ return [t,limit]
+}
+function examples(clear=false){n.forEach((v,i)=>el('n'+i).value=clear?'':Math.round(k*v*P[i]));judge()}
+function budget(x){
+ k=x;select('k',x)
+ el('budget').textContent=x===1?'Stable probabilities. False rejection ≤ 0.8711%. Power at target ≥ 99.0227%.':'Conditional probability error up to 0.005. False rejection ≤ 0.0802%. Power at target ≥ 99.1250%.'
+ el('hits').innerHTML=n.map((v,i)=>'<label for="n'+i+'">'+names[i]+'<span>0 to '+(v*k).toLocaleString('en-US')+'</span><input id="n'+i+'" type="number" min="0" max="'+v*k+'" step="1"></label>').join('')
+ el('hits').oninput=judge;examples()
+}
+for(const [a,f] of [['q',bars],['b',extra],['k',budget]])document.querySelectorAll('[data-'+a+']').forEach(b=>b.onclick=()=>f(Number(b.dataset[a])))
+el('clear').onclick=()=>examples(true)
+el('example').onclick=()=>examples()
+bars(3);extra(0);budget(1)
+</script></html>

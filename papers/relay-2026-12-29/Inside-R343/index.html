@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One curve, four sources · Bounded Observer R343</title>
+<style>
+:root{--ink:#102f3b;--teal:#006662;--warm:#a13d16;--pale:#e9f3ef;--muted:#435c64;--line:#c0cfc9;--paper:#fbfaf6}
+*{box-sizing:border-box}html{background:var(--paper);color:var(--ink);font:16px/1.42 system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+body{margin:0}main{width:min(1160px,94%);margin:auto;padding:18px 0 32px}header,.flex,nav,.legend,.keys,.row,.choice{display:flex;flex-wrap:wrap;align-items:center;gap:9px}
+header,.flex,.row{justify-content:space-between}header{padding-bottom:14px;border-bottom:1px solid var(--line)}
+.brand,.tag{font-size:12px;letter-spacing:.115em;text-transform:uppercase;font-weight:750}
+.brand{display:flex;align-items:center;gap:10px}.brand svg{width:33px;height:25px}
+nav{gap:17px}a{color:#005e59;text-decoration-thickness:1px;text-underline-offset:3px}a:hover{text-decoration-thickness:2px}
+nav,.stat a,footer,.note{font-size:14px}h1,h2,h3,p,figure,dl,dd{margin:0}h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:500;line-height:1.1;letter-spacing:-.025em}
+h1{font-size:clamp(36px,4.5vw,56px);margin:20px 0 8px}h2{font-size:clamp(24px,2.5vw,31px)}h3{font-size:23px}
+p,.note{color:var(--muted)}.lead{max-width:87ch;font-size:17px}
+.models{margin:20px 0 13px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#f3f5ef;border-top:3px solid var(--ink);border-bottom:1px solid var(--line)}
+.stat{padding:14px 15px 15px;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:7px}
+.stat+.stat{border-left:1px solid var(--line)}.stat:nth-child(2){background:var(--pale)}.stat:nth-child(4){background:#faeee5}.stat:nth-child(4) .value strong,.depth strong{color:#913710}.depth{padding:12px 16px;background:#faf0e9;border-left:3px solid #b55426;margin:0 0 13px;font-size:15px;color:#394e54}
+.stat p{font-size:15px;flex-grow:1}.stat .tag{color:var(--muted)}.value{font-weight:650;line-height:1.14}
+.value strong{display:block;margin-bottom:4px;font-size:clamp(32px,3.75vw,45px);vertical-align:-.065em;letter-spacing:-.04em;line-height:1;font-family:Georgia,serif;color:var(--teal)}
+figcaption{padding-top:17px;gap:10px}.panel{background:white;border:1px solid var(--line);border-radius:12px;margin-top:15px;padding:0 20px 13px}
+button,input{font:inherit;color:inherit}button{background:white;border:1px solid #9cb2b0;border-radius:6px;cursor:pointer;min-height:37px;padding:6px 11px;font-size:14px;font-weight:600}button:hover:not(:disabled){border-color:var(--teal);background:#f2f8f6}
+button:disabled{opacity:.42;cursor:default}button[aria-pressed=true],button[aria-pressed=true]:hover{background:var(--teal);border-color:var(--teal);color:white}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #0071ad;outline-offset:3px}
+.choice{gap:4px}.legend{font-size:13px;margin:9px 0;color:var(--muted);column-gap:16px}
+.legend span{display:inline-flex;gap:6px;align-items:center}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--teal)}
+.diamond{display:inline-block;width:10px;height:10px;transform:rotate(45deg);border:2px solid var(--warm);background:white}
+.whisk{display:inline-block;border-block:1.6px solid #557c80;background:linear-gradient(to right,transparent 4px,#557c80 4px 5.5px,transparent 5.5px);width:10px;height:15px}
+.chart{width:100%;height:255px;display:block;cursor:crosshair;touch-action:pan-y;font-family:system-ui,"Segoe UI",sans-serif}
+.chart text{font-size:12px;fill:var(--muted)}.details{background:var(--pale);border-radius:8px;padding:16px;min-width:0}
+.lower{display:grid;grid-template-columns:minmax(0,2.65fr) minmax(265px,1fr);gap:20px;margin-top:12px;align-items:stretch}
+.details b{font-size:19px}.keys{gap:6px}.keys button{width:40px;font-size:19px;line-height:20px;padding:3px}input[type=range]{width:100%;margin:3px 0;accent-color:var(--teal);cursor:pointer;min-height:32px}
+dl{font-size:14px}dl div{padding:6px 0;border-bottom:1px solid #c3d8d1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px}dt{color:#29454d}dd{font-weight:630}
+#gap,#pred{color:var(--warm)}#mean{color:var(--teal)}
+#peak{margin-top:10px;font-size:13px;width:100%}.footline{font-size:13px;color:var(--muted);padding-top:3px}
+summary{cursor:pointer;color:var(--teal);font-size:14px;font-weight:650}details{margin-top:9px}details dd{overflow-wrap:anywhere}
+[data-hidden=true]{display:none!important}
+.note{margin-top:13px;line-height:1.54}.rule{font-size:15px}.rule strong{color:var(--ink)}.reset{display:flex;gap:18px;align-items:baseline;margin:18px 0}.reset h3{flex:none}.reset p{font-size:15px}
+footer{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:13px;color:var(--muted)}
+@media(max-width:1000px){.models{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(3){border-left:0}.stat:nth-child(n+3){border-top:1px solid var(--line)}.stat{padding-inline:13px}.value strong{display:inline-block;margin-bottom:0}.value{line-height:1.4}}
+@media(max-width:815px){.lower{grid-template-columns:minmax(0,1fr);gap:12px}.details dl{display:grid;grid-template-columns:1fr 1fr;column-gap:18px}.details #peak{width:auto}.stat .tag{font-size:11px}.stat p{font-size:14px}.stat{padding:12px}.panel{padding-inline:14px}.lead{font-size:16px}.reset{display:block}.reset h3{margin-bottom:6px}}
+@media(max-width:670px){.models{grid-template-columns:1fr}.stat+.stat{border-left:none;border-top:1px solid var(--line)}.stat{display:grid;grid-template-columns:1fr auto;align-items:center;padding:12px 14px;gap:5px}.value,.stat p{grid-column:1/-1}.stat a{grid-row:1;grid-column:2;font-size:13px}.value strong{display:inline-block}.value{font-size:16px}.choice{gap:4px}.choice button{font-size:13px;padding-inline:9px}figcaption{padding-top:13px}.legend{column-gap:10px}.details dl{grid-template-columns:1fr}.details{padding:12px}.chart{height:234px}h1{margin:16px 0 10px}.lower{gap:9px;margin-top:7px}.panel{padding-inline:11px}.note{font-size:13px}.brand{font-size:11px}main{width:93%;padding-top:12px}}
+@media(max-width:400px){.choice button{font-size:13px;padding-inline:7px}.panel{padding-inline:9px}.stat .tag{font-size:10px}.stat{padding-inline:11px}.brand{gap:6px}nav{gap:13px}nav a{font-size:13px}.lead,.rule{font-size:15px}.stat a{font-size:12px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><svg viewBox="0 0 36 24" aria-hidden="true"><g fill="none" stroke-width="2.7" stroke-linecap="round"><path d="M2 12Q10 -7 18 12T34 12" stroke="#006662"/><path d="M2 12Q10 31 18 12T34 12" stroke="#a13d16"/></g><circle cx="18" cy="12" r="3.6" fill="#102f3b"/></svg>Bounded Observer · R343</div>
+<nav aria-label="Study"><a href="README.md">Guide</a><a href="../Inside-R341/Sources.md">Data sources</a><a href="Checks.md">Verification</a></nav>
+</header>
+<h1>One curve, four ways to supply a phase</h1>
+<p class="lead">What must a device receive to reproduce 122 readings from a quantum processor? The answer depends on how the angle enters the device.</p>
+<div class="models">
+<article class="stat">
+<div class="tag">A · Phase gate</div>
+<div class="value"><strong>60</strong> elementary calls</div>
+<p>Apply the same unknown phase once per call. A single qubit can make all 60 calls in sequence with fixed rotations between them.</p>
+<a href="../Inside-R341/Sources.md">Original experiments</a>
+</article>
+<article class="stat">
+<div class="tag">B · Prepared states</div>
+<div class="value"><strong>1,035</strong> independent copies</div>
+<p>Receive identical equatorial qubits carrying the phase. Make one fixed binary measurement on the whole collection.</p>
+<a href="Copies.md">Proof for copies</a>
+</article>
+<article class="stat">
+<div class="tag">C · Independent banks</div>
+<div class="value"><strong>4,138</strong> spins</div>
+<p>Use 2,069 signal and 2,069 reference spins. All are independent equatorial states. The binary measurement ignores their unknown common rotation.</p>
+<a href="Relative.md">Independent banks</a>
+</article>
+<article class="stat" id="modelD">
+<div class="tag">D · Correlated banks</div>
+<div class="value"><strong>120</strong> spins</div>
+<p>Prepare 60 signal and 60 reference spins with any fixed correlations. Rotate all signal spins once together. Keep C’s measurement symmetry and allow no other phase input.</p>
+<a href="Depth.md">Proof for depth</a>
+</article>
+</div>
+<p class="depth"><strong>Why the drop from 4,138 to 120?</strong> Model D can use entanglement before the phase arrives. At 120 spins, the minimum input entanglement depth is <strong>60</strong>. The curve can be reproduced by mixing preparations with entanglement confined to groups of at most 60 spins. A limit of 59 per group fails.</p>
+<p class="rule">Each minimum assumes fixed controls and a tolerance of three printed uncertainty bars per point. The scan alone cannot tell us which hardware produced it.</p>
+<figure class="panel" aria-labelledby="chartTitle">
+<figcaption class="flex"><h2 id="chartTitle">Bao et al. · Figure 1d</h2>
+<div class="choice" aria-label="Chart settings" role="group">
+<button id="zoom" type="button" aria-pressed="false">Zoom to 13 rows</button>
+<button id="residual" type="button" aria-pressed="false">Show differences</button>
+</div></figcaption>
+<div class="lower">
+<div>
+<div class="legend" id="legend"><span><i class="dot"></i>Published mean</span><span><i class="diamond"></i>1,035 copies</span><span><i class="whisk"></i>±3 printed bars</span></div>
+<div class="legend" id="diffLegend" data-hidden="true"><span><i class="diamond"></i>Model minus mean, in printed bars</span></div>
+<svg class="chart" id="chart" role="img" aria-describedby="explain"></svg>
+<p class="footline" id="explain">Select a point or use the row slider. Points show only the supplied phases.</p>
+</div>
+<aside class="details" aria-label="Selected measurement">
+<div class="row">
+<label for="index"><b id="readout">Row 57 of 122</b></label>
+<div class="keys"><button id="prev" type="button" aria-label="Previous row">←</button><button id="next" type="button" aria-label="Next row">→</button></div>
+</div>
+<input type="range" id="index" min="1" max="122" step="1" value="57" aria-label="Row of the phase scan">
+<dl aria-live="polite" aria-atomic="true">
+<div><dt>Phase (rad)</dt><dd id="angle"></dd></div>
+<div><dt>Published mean</dt><dd id="mean"></dd></div>
+<div><dt>One printed bar</dt><dd id="err"></dd></div>
+<div><dt>1,035-copy model</dt><dd id="pred"></dd></div>
+<div><dt>Difference</dt><dd id="gap"></dd></div>
+</dl>
+<button id="peak" type="button">Largest gap in bars</button>
+<details id="precise"><summary>All printed digits</summary>
+<dl><div><dt>Phase (rad)</dt><dd id="raw0"></dd></div><div><dt>Mean</dt><dd id="raw1"></dd></div><div><dt>One bar</dt><dd id="raw2"></dd></div><div><dt>Model</dt><dd id="raw3"></dd></div></dl>
+</details>
+</aside>
+</div>
+<p class="note">The three-bar tolerance has no confidence level attached. The 1,035-copy model uses at most 2.99921 bars. With 1,034 copies any such measurement misses by at least 3.02297 bars somewhere.</p>
+<details><summary>How close is the independent-bank result?</summary><p class="note">The equal split uses at most 2.99941778 bars. With 4,137 spins in any split, at least one miss is 3.00297364 bars or more. The plotted diamonds show model B only.</p></details>
+</figure>
+<section class="reset" id="vacuum">
+<h3>What a perfect scan misses</h3>
+<p>Two designs for model D give the same answer at every angle. On a fresh run, check whether both banks are empty before readout. The predictions are <strong>above 47.96%</strong> and <strong>zero</strong>. This extra observation separates the designs. <a href="Depth.md">See where the entanglement sits</a></p>
+</section>
+<section class="reset">
+<h3>And to start again?</h3>
+<p>In a separate timed model, 60 fixed steps deliver an answer. The earliest exact return takes another 60 steps and needs 240 independent state directions. The return leaves no stored answer. <a href="Reset.md">Read the reset proof</a></p>
+</section>
+<footer>Processed measurements · One phase scan · Retrospective comparison <a href="Checks.md">How to reproduce the results</a></footer>
+</main>
+<script type="application/json" id="measurements">[["0","0.30120939717823686","0.0068543651519657094","0.28065320886089251"],["0.051501518911306832","0.038597899378825282","0.00135812858297259","0.04267094872137346"],["0.1030030378226137","0.3033788560820464","0.007927477380423039","0.27960438009270261"],["0.1545045567339205","0.039977421056501865","0.001129495587935324","0.04336480990492379"],["0.2060060756452273","0.3073143503943675","0.0032640716514990183","0.29752538368847159"],["0.25750759455653421","0.046524561247099652","0.00059938785025540498","0.04832220152072764"],["0.30900911346784099","0.3121651648695426","0.0061551240891057233","0.29370594789669058"],["0.36051063237914782","0.055103475844135288","0.0017442607949504714","0.06033456350594835"],["0.41201215129045471","0.31206787360835342","0.0055538644308831282","0.29541184090706230"],["0.46351367020176149","0.064496442067803458","0.0012401765769841035","0.06821577081848723"],["0.51501518911306832","0.30376810357831263","0.010015065239686068","0.27373292596629806"],["0.56651670802437515","0.074895873453604017","0.0022075741146214182","0.08151641589660061"],["0.61801822693568198","0.29392665305936266","0.008922856259490082","0.26716702795591496"],["0.66951974584698881","0.083472330866131317","0.0022023485643651716","0.09007720195764124"],["0.72102126475829564","0.28877468269428208","0.0076949873343787004","0.26569744237414084"],["0.77252278366960248","0.09811856759739665","0.0017531471193243139","0.10337629308608537"],["0.82402430258090931","0.27971723130373605","0.0047875307697030321","0.26535942688594916"],["0.87552582149221614","0.11196301728103845","0.0041054439687808033","0.12427525921920943"],["0.92702734040352297","0.26536832776193464","0.0032627635490123214","0.25558329428422449"],["0.9785288593148298","0.1274998223608883","0.0022839913200667162","0.13434950752206418"],["1.0300303782261371","0.25452134882539063","0.00648072894522828","0.23508565224224495"],["1.081531897137443","0.14434308440303439","0.0061916607559856819","0.16291190814993262"],["1.1330334160487501","0.23679250227914847","0.0040203176621165081","0.22473558327294343"],["1.1845349349600569","0.16059391994828265","0.0047340345698475388","0.17479134349210532"],["1.236036453871364","0.21877369249136983","0.0042614784051291585","0.21386206721819948"],["1.287537972782671","0.17893279383138103","0.0049188807991620877","0.19368452741219713"],["1.3390394916939781","0.20276869626509528","0.0055029285033122407","0.21927208089817610"],["1.390541010605284","0.19329154134344276","0.006242361703552201","0.21201238533135228"],["1.4420425295165911","0.18632361973948675","0.0056718632270686279","0.20333359992427763"],["1.4935440484278979","0.21001262096478537","0.0069602039775933464","0.23088629925329884"],["1.545045567339205","0.16492808954599539","0.0063804521780804393","0.18406306783823181"],["1.596547086250512","0.225799197740923","0.0057176151518810031","0.20865208114581502"],["1.6480486051618191","0.1515890823490515","0.0044528545306444173","0.16494319273972632"],["1.699550124073125","0.23945587267675528","0.0073988417110872678","0.21726672861978047"],["1.7510516429844321","0.13635913641394182","0.0043417642049330112","0.14938009829229795"],["1.8025531618957391","0.24677356437325493","0.0072547616329538033","0.22501651279612170"],["1.8540546808070459","0.11919494337025283","0.0031589688030948153","0.12866871353798029"],["1.905556199718353","0.25829558742465353","0.006242162178105087","0.23957531999595924"],["1.95705771862966","0.10691753562137267","0.0020939433503622197","0.11319730388358626"],["2.008559237540966","0.2758395098644727","0.0091411178806645593","0.24842529744116887"],["2.0600607564522728","0.095848148846235048","0.001260580046403412","0.09962864456265724"],["2.1115622753635801","0.28536776477792991","0.0055307895208954079","0.26878097101816073"],["2.1630637942748869","0.083871992881306562","0.0040541120694417765","0.09603028318165514"],["2.2145653131861942","0.29316545958343948","0.006517874114805409","0.27361839386168507"],["2.266066832097501","0.072610530921158739","0.0011292779312182619","0.07599729454521893"],["2.317568351008807","0.30563558648040151","0.0088094018799999094","0.27921619588002683"],["2.3690698699201138","0.064126710855038932","0.0034424857996956494","0.07445078353136239"],["2.4205713888314211","0.31193827444347672","0.0046499353275424749","0.29799312824197832"],["2.4720729077427279","0.058577037261964962","0.0026969635877996962","0.06666526086433926"],["2.5235744266540352","0.31584516992634326","0.0062878165197480127","0.29698804220453673"],["2.575075945565342","0.051782370230396016","0.0023285398630517018","0.05876569864882925"],["2.626577464476648","0.3224710523371852","0.0062813422792612431","0.30363325143369668"],["2.6780789833879548","0.048494808123833777","0.0030742043526481","0.05771443958346479"],["2.7295805022992621","0.33688507491623587","0.0096575277932309106","0.30792216105095188"],["2.7810820212105689","0.044400507797038906","0.0011497142002548748","0.04784869003701579"],["2.8325835401218762","0.34555312589706577","0.0067961730640738634","0.32517131502779067"],["2.884085059033183","0.041690619439643417","0.0013586968414756565","0.04576563027943634"],["2.935586577944489","0.35111832753391059","0.0064190811196337709","0.33186737604982980"],["2.9870880968557958","0.039647885163094712","0.0019514590105100093","0.04550063467345589"],["3.0385896157671031","0.348349628342767","0.0080763324861556785","0.32412856758213809"],["3.0900911346784099","0.041019099266752096","0.0014554251142657648","0.04538417888707464"],["3.1415926535897172","0.33939086099981269","0.0088533518884333657","0.31283955369294580"],["3.193094172501024","0.041132546719571242","0.0026376893490483587","0.04904320511715714"],["3.24459569141233","0.33519263859406501","0.0047324627434584916","0.32099990765831810"],["3.2960972103236368","0.046822988695410163","0.0013266094172752069","0.05080159138421649"],["3.3475987292349441","0.33147517484600192","0.0082702743419396981","0.30667263090040831"],["3.3991002481462509","0.053890224216133029","0.0012201371331114104","0.05754953456345055"],["3.4506017670575582","0.33288164756426752","0.0060568062492560954","0.31471729337138205"],["3.502103285968865","0.063093819139228985","0.0023017048444528665","0.06999669294746971"],["3.5536048048801709","0.32285070390091003","0.0060142521478407191","0.30481397104262936"],["3.6051063237914782","0.074301811237529283","0.0031247935064473032","0.08367310774530091"],["3.656607842702785","0.30975675366474692","0.0067616914470335146","0.28947843234664988"],["3.7081093616140919","0.082157160935920515","0.0012999095074526657","0.08605559468828403"],["3.7596108805253992","0.29534450019541919","0.0072565930741224256","0.27358201120552866"],["3.811112399436706","0.096047484712854542","0.0014130998090045512","0.10028540958096707"],["3.8626139183480119","0.28083216737882993","0.0033556810768699936","0.27076850133286212"],["3.9141154372593192","0.10843304249338936","0.0012331845563420562","0.11213141112530495"],["3.965616956170626","0.26935709825530696","0.0044849590489191102","0.25590673450914497"],["4.0171184750819329","0.122153675977177","0.0039015827263275964","0.13385457936969408"],["4.0686199939932397","0.25330959297248784","0.0052193861077932833","0.23765669869439598"],["4.1201215129045474","0.13679837556476265","0.005539120157862819","0.15341023758187203"],["4.1716230318158534","0.23465817477366011","0.0071156666978731504","0.21331836492648965"],["4.2231245507271602","0.15196568940206329","0.0019686838319837455","0.15786979294360179"],["4.274626069638467","0.22013100593958096","0.0050107820313388673","0.20510372392227713"],["4.3261275885497739","0.1630339726610221","0.0039642352467190722","0.17492277524101763"],["4.3776291074610807","0.20309390111743192","0.0064709714283996507","0.22250034116975598"],["4.4291306263723884","0.1769423375284507","0.0051722075451183843","0.19245387393007415"],["4.4806321452836944","0.19259022369519524","0.0011603044411068605","0.19606999032808539"],["4.5321336641950012","0.19676694549373003","0.0021934699837995973","0.20334520878181389"],["4.583635183106308","0.17743649907890152","0.0039363433165563655","0.18924163100446037"],["4.6351367020176149","0.21279308420345749","0.0064689263709173184","0.21754045658561630"],["4.6866382209289217","0.16255297222962506","0.0050241097747596017","0.17762028831910603"],["4.7381397398402294","0.23134678037625672","0.0034552449127502275","0.22098452368001736"],["4.7896412587515353","0.14860939688865438","0.0025575905311519755","0.15627961739076512"],["4.8411427776628422","0.24054527674074611","0.0040333695779134265","0.22844922530780173"],["4.892644296574149","0.13334572475953044","0.0027055886916170814","0.14145983055535719"],["4.9441458154854558","0.25983682211895598","0.0048894493335561668","0.24517339113188658"],["4.9956473343967627","0.11701140264503873","0.003923438374130131","0.12877787753505138"],["5.0471488533080704","0.27194325698860777","0.0076588961127437641","0.24897424944725149"],["5.0986503722193763","0.10586716268669034","0.0020156095981292369","0.11191206035840026"],["5.1501518911306832","0.28555827387830618","0.007915121099325911","0.26182085727956367"],["5.20165341004199","0.091918827891722871","0.0019117289852794068","0.09765214025203020"],["5.2531549289532968","0.29222955868982858","0.006867394397064016","0.27163430478744016"],["5.3046564478646037","0.077882202040088735","0.0017846972571947228","0.08323451061570800"],["5.3561579667759096","0.30948552843977822","0.0049928175479585198","0.29451211364368884"],["5.4076594856872173","0.065846330042627535","0.0036436438329418013","0.07677366008295651"],["5.4591610045985242","0.30874172465110183","0.0093370866484947333","0.28073977674289985"],["5.510662523509831","0.059149950540598906","0.0020696275162075295","0.06535688182910458"],["5.5621640424211378","0.31598341858777623","0.011824446578152556","0.28052190604215838"],["5.6136655613324447","0.05303236226131465","0.0023227356074196929","0.05999818855262630"],["5.6651670802437506","0.3148959809500948","0.0071509763581496045","0.29345023891348537"],["5.7166685991550583","0.045897840725106429","0.0011288314266606758","0.04928325394884094"],["5.7681701180663651","0.31410742833368388","0.0093176670962340814","0.28616372446620081"],["5.819671636977672","0.041382802087103772","0.0023929837745837643","0.04855936984641765"],["5.8711731558889788","0.32118198101735407","0.0072356867928147417","0.29948218303034779"],["5.9226746748002856","0.039296802914180862","0.0021236454287196093","0.04566566146320522"],["5.9741761937115916","0.31660012075228527","0.010759228783526366","0.28433325016522570"],["6.0256777126228993","0.037559983983917029","0.0028568501245610227","0.04612773744264627"],["6.0771792315342061","0.3106779557032161","0.0042554371046262668","0.29791589818132630"],["6.128680750445513","0.035212178637304012","0.0036080590182548463","0.04603281906391109"],["6.1801822693568198","0.30291576167353512","0.0057586870821339396","0.28564544771979800"],["6.2316837882681266","0.034629454167590522","0.000867485561857225","0.03723108902104925"]]</script>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const input=el('index'), chart=el('chart');
+const digits=JSON.parse(el('measurements').textContent);
+const rows=digits.map(([a,m,e,p])=>({a:+a,m:+m,e:+e,p:+p,d:(+p-m)/e}));
+const count=rows.length;
+const largest=rows.reduce((i,r,j)=>Math.abs(r.d)>Math.abs(rows[i].d)?j:i,0);
+let selected=largest,zoom=false,residual=false,points=[];
+function put(id,v){el(id).textContent=v}
+function paint(){
+  const W=chart.clientWidth, H=chart.clientHeight, left=38,right=14,top=24,bottom=44;
+  const start=zoom?Math.max(0,Math.min(selected-6,count-13)):0;
+  const end=zoom?start+12:count-1;
+  const nw=W-left-right,nh=H-top-bottom;
+  const xmin=rows[start].a,xmax=rows[end].a;
+  const x=i=>left+nw*(rows[i].a-xmin)/(xmax-xmin);
+  const y=v=>top+nh*(residual?(3.45-v)/6.9:(.4-v)/.4);
+  const label=(px,py,s,align='middle')=>'<text x="'+px+'" y="'+py+'" text-anchor="'+align+'">'+s+'</text>';
+  const line=(x1,y1,x2,y2,color,width=1)=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+color+'" stroke-width="'+width+'"/>';
+  const shade=(px,py,w,h,c)=>'<rect x="'+px+'" y="'+py+'" width="'+w+'" height="'+h+'" fill="'+c+'"/>';
+  let out=label(left,13,residual?'Difference in bars':'Return probability','start');
+  if(residual)out+=shade(left,y(3),nw,y(-3)-y(3),'#edf5f0');
+  for(const t of residual?[-3,0,3]:[0,.1,.2,.3,.4]){
+    out+=line(left,y(t),W-right,y(t),residual&&t!==0?'#997454':'#cbdbda');
+    out+=label(left-8,y(t)+4,residual?(t>0?'+3':t===0?'0':'−3'):t.toFixed(1),'end');
+  }
+  const ntx=W>520?6:W>345?4:2;
+  for(let j=0;j<=ntx;j++){
+    const px=left+j*nw/ntx;
+    const pos=xmin+(xmax-xmin)*j/ntx;
+    out+=line(px,H-bottom,px,H-bottom+4,'#6b8186');
+    out+=label(px,H-bottom+18,pos.toFixed(2), j===ntx?'end':j===0?'start':'middle');
+  }
+  out+=label(left+nw/2,H-4,'Phase (rad)');
+  const active=x(selected);
+  out+=line(active,top,active,H-bottom,'#465a67',1.3);
+  points=[];
+  const z=zoom?4.3:W<380?1.7:2.9,rad=zoom?5.5:W<380?2.4:3.9;
+  let focus='';
+  for(let i=start;i<=end;i++){
+    const row=rows[i],px=x(i),pm=y(row.m),py=y(residual?row.d:row.p);
+    points.push({i,px});let mark='<g data-row="'+(i+1)+'">';
+    if(!residual){
+      const low=y(row.m-3*row.e),high=y(row.m+3*row.e),cap=zoom?4:1.3;
+      mark+=line(px,low,px,high,'#557c80',1.2)+line(px-cap,low,px+cap,low,'#557c80')+line(px-cap,high,px+cap,high,'#557c80');
+      mark+='<circle class="published" cx="'+px+'" cy="'+pm+'" r="'+z+'" fill="#006662"/>';
+    }
+    mark+='<path class="fit" d="M'+px+' '+(py-rad)+' l'+rad+' '+rad+' -'+rad+' '+rad+' -'+rad+' -'+rad+'Z" fill="white" fill-opacity=".58" stroke="#a13d16" stroke-width="1.6"/>';
+    if(i===selected)mark+='<circle cx="'+px+'" cy="'+py+'" r="'+(rad+4.1)+'" fill="none" stroke="#102f3b" stroke-width="1.5"/>';
+    mark+='</g>';
+    if(i===selected)focus=mark;else out+=mark;
+  }
+  chart.setAttribute('aria-label',(residual?'Difference in printed bars':'Mean and model return probabilities')+', rows '+(start+1)+' to '+(end+1)+'. Selected row '+(selected+1)+'.');
+  chart.innerHTML=out+focus;
+}
+function render(){
+  const r=rows[selected];
+  input.value=selected+1;
+  input.setAttribute('aria-valuetext','Row '+(selected+1)+' of 122');
+  put('readout','Row '+(selected+1)+' of 122');
+  el('prev').disabled=selected===0;
+  el('next').disabled=selected===count-1;
+  put('angle',r.a.toFixed(6));put('mean',r.m.toFixed(6));put('err',r.e.toFixed(6));put('pred',r.p.toFixed(6));
+  put('gap',(r.d>=0?'+':'−')+Math.abs(r.d).toFixed(6)+' bars');
+  digits[selected].forEach((s,j)=>put('raw'+j,s));
+  for(const [name,v] of [['zoom',zoom],['residual',residual]])el(name).setAttribute('aria-pressed',String(v));
+  el('legend').dataset.hidden=String(residual);
+  el('diffLegend').dataset.hidden=String(!residual);
+  paint();
+}
+el('zoom').onclick=()=>{zoom=!zoom;render()};
+el('residual').onclick=()=>{residual=!residual;render()};
+el('prev').onclick=()=>{selected=Math.max(0,selected-1);render()};
+el('next').onclick=()=>{selected=Math.min(count-1,selected+1);render()};
+el('peak').onclick=()=>{selected=largest;render()};
+input.oninput=()=>{selected=Number(input.value)-1;render()};
+chart.onclick=event=>{
+  const target=event.target.closest('[data-row]');
+  const pos=event.clientX-chart.getBoundingClientRect().left;
+  selected=target?Number(target.dataset.row)-1:points.reduce((a,b)=>Math.abs(b.px-pos)<Math.abs(a.px-pos)?b:a).i;
+  render();
+};
+new ResizeObserver(()=>paint()).observe(chart);
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which pasts can the future tell apart? · Bounded Observer R356</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f3ec;color:#132e3a;margin:0;font:16px/1.5 system-ui,sans-serif}main{max-width:1000px;margin:auto;padding:26px clamp(13px,4vw,44px) 42px}header,footer{border-bottom:1px solid #adc0c1;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 0}a{color:#006662;text-underline-offset:4px}h1,h2,p{margin:0}h1{font:600 clamp(32px,5.5vw,55px)/1.12 Georgia,serif;margin:22px 0 10px;letter-spacing:-.03em}h2{font:600 28px Georgia,serif}.eyebrow{font-size:12px;font-weight:bold;letter-spacing:.11em;color:#006662}.lead{max-width:760px;font-size:17px;margin:12px 0 21px}section{background:white;padding:20px;border:1px solid #c7d3ce;border-radius:12px;margin:14px 0}.grid,.waits{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}.waits{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-bottom:10px}label{font-size:14px;display:block;font-weight:600}input{width:100%;accent-color:#006662;cursor:pointer;margin:10px 0;height:20px}button{font:inherit;font-weight:600;font-size:14px;color:#133140;background:#f1f6f5;border:1px solid #b2c7c6;border-radius:7px;padding:9px 14px;cursor:pointer}button:hover{background:#d8ebe8}button:first-child{background:#123340;color:white}button:focus-visible,input:focus-visible{outline:3px solid #ba4618;outline-offset:3px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}output{font-weight:700;color:#006662}.layout{border-top:5px solid var(--ink);margin:0 0 1px}.layout h2,.num{color:var(--ink)}.layout .graph{display:flex;align-items:center;justify-content:space-between;gap:10px}.num{font:bold clamp(21px,3.3vw,34px) Georgia,serif;font-variant-numeric:tabular-nums}.track{height:13px;background:#e4ebe8;border-radius:3px;margin:10px 0 14px}.track div{height:100%;background:var(--ink);border-radius:3px}.detail{font-size:14px;color:#395463}.metric{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}.metric b{font-variant-numeric:tabular-nums;font-size:20px}.figure{width:153px;max-width:48%;flex-shrink:0}#gap{font-size:22px;color:#173948}#note{padding-top:10px;font-size:15px}footer{border-top:1px solid #adc0c1;border-bottom:none;justify-content:flex-start;gap:18px;font-size:14px}summary{cursor:pointer;color:#006662;font-weight:600}details{margin:18px 0}details p{margin:8px 0}
+:root{--ink:#006662} .switch{padding:15px 0}.metric{padding-top:12px} .layout{padding:18px}
+#big{font:600 clamp(30px,4vw,46px) Georgia;letter-spacing:-.02em;color:#a34020} .obs{background:#18384b;color:white}
+.obs .eyebrow{color:#a9dfd5}.obs p{padding-top:8px}
+.compact{font-size:14px;margin:8px 0}.mark{background:#f7eadc;border-left:3px solid #ac461b;padding:8px 12px;margin-top:12px}
+button:first-child{color:#123340;background:#f1f6f5}button[aria-pressed="true"]{color:white;background:#123340}
+.mini{font-size:14px;padding-top:8px}section .grid{margin-top:15px}h2{margin-bottom:7px}
+@media(max-width:655px){.grid,.waits{grid-template-columns:1fr}main{padding-top:10px}section{padding:14px}.metric b{font-size:17px}}
+svg{width:100%;display:block;margin:8px auto}svg text{font-family:system-ui;font-size:13px;font-weight:600;fill:#163443}.read{display:block;margin:12px 0 6px}.read .metric{padding:0;gap:3px}#sign{color:#aa421d}#chart{max-width:390px}.metric b{color:var(--ink)}#example{margin-top:9px}.obs b{color:#9ce8d8}.grid article{min-width:0}
+
+#dots{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;max-width:260px;margin:10px auto}
+#dots i{aspect-ratio:1.5;border-radius:3px;background:#006662}#dots i.far{background:#aa411c}
+#axis{max-width:520px} #fringe{font-weight:600}.obs h2{margin-top:5px}.legend{display:flex;gap:18px;justify-content:center;font-size:13px;font-weight:600}
+
+#heat{width:min(100%,420px);border-spacing:3px;text-align:center;font-size:13px;font-variant-numeric:tabular-nums;margin:auto;table-layout:fixed}#heat td{border-radius:4px;height:36px}
+#heat th{color:#244452;font-size:12px;font-weight:600}
+#heat td:hover{outline:2px solid #aa421d}
+#tri{max-width:300px}
+#cells{margin:14px auto 0;display:flex;gap:4px;max-width:690px}
+#cells button{padding:4px 0;width:25%;display:flex;flex-flow:column;align-items:center;font-size:13px}
+#cells svg{max-width:150px;fill:currentColor}
+#cells button[aria-pressed=true]{background:#973716;border-color:#973716}
+.vspace{margin-top:16px}.line{border-top:1px solid #b7cac9;margin-top:18px;padding-top:12px}
+@media(max-width:390px){#heat{font-size:11px;border-spacing:2px}#heat td{height:28px}#cells button{font-size:11px}}
+</style>
+<main>
+<header><b class="eyebrow">BOUNDED OBSERVER &nbsp; / &nbsp; R356</b><a href="Return.pdf">Illustrated paper</a></header>
+<h1>Which pasts can the future tell apart?</h1>
+<p class="lead">Send a signal out from one spot. Flip signs while it travels. Ask only whether it came back. Can one detector tell us what kind of motion the whole network allows?</p>
+<section>
+<h2>One triangle, two kinds of motion</h2>
+<p>All three links stay equally strong. Change the phase around the loop and watch the record of past and future change.</p>
+<div class="grid">
+<article>
+<svg id="tri" viewBox="0 0 300 160" role="img" aria-label="Triangle with a detector at site zero and a variable phase on the opposite edge">
+<path d="M48 125L150 30L252 125" fill="none" stroke="#006662" stroke-width="4"/>
+<path d="M48 125H252" stroke="#a34020" stroke-width="4"/>
+<path d="M217 117L232 125L217 133" fill="#a34020"/>
+<g fill="#123340"><circle cx="48" cy="125" r="16"/><circle cx="252" cy="125" r="16"/></g>
+<circle cx="150" cy="30" r="19" fill="#006662"/><g text-anchor="middle"><text x="150" y="35" style="fill:white">0</text><text x="48" y="130" style="fill:white">1</text><text x="252" y="130" style="fill:white">2</text><text x="150" y="75">Detector</text><text x="150" y="112" style="fill:#a34020" id="angle"></text></g>
+</svg>
+<label for="phi">Loop phase in degrees</label>
+<input type="range" id="phi" min="0" max="180" step="5" value="0">
+<div class="row"><button data-kind="0">0°</button><button data-kind="90">90°</button><button data-kind="180">180°</button></div>
+<p class="mini" id="claim" aria-live="polite"></p>
+</article>
+<article>
+<div class="eyebrow">YES PROBABILITY &nbsp; / &nbsp; PERCENT</div>
+<table id="heat" aria-label="Chance of return in percent, columns are histories and rows are follow-ups"></table>
+<p class="detail">Choose a column for the first half, then a row for the second. Darker cells mean more returns. A is an empty instruction. Values are rounded.</p>
+</article></div>
+<div class="grid line">
+<article><div class="eyebrow">FULL TABLE RANK</div><div class="num" id="rank"></div><p class="detail">How many independent pasts can affect future answers, using all possible instructions?</p></article>
+<article><div class="eyebrow">SEVEN BY SEVEN TEST</div><div class="num" id="margin"></div><p class="detail">Smallest change, in percentage points per entry at most, that permits a singular table.</p></article>
+</div>
+<p class="mark" id="test"></p>
+<details><summary>How to read this experiment</summary>
+<p>The model has one excitation and equal site energies. The three hops have magnitude one. The 2,1 matrix entry of H has phase φ and its reverse has phase −φ. Each wait is independently exponential with rate 48. Each three-part instruction means wait a number of bells, reverse the sign at one site, then wait again.</p>
+<p>A is empty. B through F are (16, 0, 47), (33, 2, 43), (63, 2, 54), (51, 0, 34) and (39, 1, 41). G waits 65 bells. Play the follow-up in reverse instruction order with fresh positive waits. There is no intermediate measurement.</p>
+<p>The rank prediction is for the entire family of records. This small table can only witness ranks up to seven. At 90° the motion has a real frame after a phase change. Elsewhere the larger class allows the construction of motions with order-dependent local clock changes under the two-derivative prescription.</p>
+<p>At 0° a proposed test takes 3,200 trials for each cell. If all frequencies lie within 3.5 percentage points of the exact target, the model with rank at most six fails the test. The model-based risk of a false rejection is below 3.9% under the assumptions in the paper. No data have been taken.</p>
+</details></section>
+<section>
+<h2>A loop can delay a journey</h2>
+<p>Flip a link by selecting a diamond. Every negative loop interrupts the unobserved journey. Checking position at random times lets the signal through.</p>
+<div id="cells"></div>
+<label for="rate" class="vspace">Reading rate relative to hop strength &nbsp; <output id="nu"></output></label>
+<input type="range" min="1" max="40" id="rate" value="10">
+<div class="grid"><article><div class="eyebrow">MEAN READINGS PER ROUND TRIP</div><div id="count" class="num"></div><p class="detail">Same link magnitudes, resistance 52 in every setting.</p></article>
+<article><div class="eyebrow">MEAN TIME IN HOP UNITS</div><div id="time" class="num"></div><p id="route" class="detail"></p></article></div>
+<p class="mini">Here a second apparatus measures position at <b>all</b> sites. Each reading resets the motion at that site. The trip starts on the left, reaches the far right and ends back on the left. The formulas give ensemble averages for 13 sites.</p></section>
+<footer><a href="Symmetry.md">Joint criterion</a><a href="Events.md">Reconstruction</a><a href="Travel.md">Journey proof</a><a href="Checks.md">Checks</a></footer>
+</main><script>
+const by=id=>document.getElementById(id)
+const list=(n,f)=>Array.from({length:n},(_,i)=>f(i))
+const vec=(A,x)=>A.map(row=>row.reduce((a,b,k)=>a+b*x[k],0))
+function inverse(M){
+ const n=M.length,A=M.map((r,i)=>r.concat(list(n,j=>+(i===j))))
+ for(let j=0;j<n;j++){
+  let k=j
+  for(let i=j+1;i<n;i++)if(Math.abs(A[i][j])>Math.abs(A[k][j]))k=i
+  if(Math.abs(A[k][j])<1e-11)return null
+  const swap=A[k];A[k]=A[j];A[j]=swap
+  const p=A[j][j]; A[j]=A[j].map(x=>x/p)
+  for(let i=0;i<n;i++)if(i!==j){const q=A[i][j];A[i]=A[i].map((x,l)=>x-q*A[j][l])}
+ }
+ return A.map(r=>r.slice(n))
+}
+const pairs=[[0,1],[0,2],[1,2]]
+const menu=[[],[16,0,47],[33,2,43],[63,2,54],[51,0,34],[39,1,41],[65]]
+function solve(phi){
+ const c=Math.cos(phi*Math.PI/180), s=Math.sin(phi*Math.PI/180)
+ const U=[[0,1,1],[1,0,c],[1,c,0]],V=[[0,0,0],[0,0,-s],[0,s,0]]
+ function gen(x){
+  const A=list(3,i=>list(3,j=>i===j?x[i]:0)),B=list(3,i=>[0,0,0])
+  pairs.forEach(([i,j],l)=>{A[i][j]=A[j][i]=x[3+2*l]; B[i][j]=x[4+2*l]; B[j][i]=-B[i][j]})
+  function entry(i,j){
+   let re=0,im=0
+   for(let k=0;k<3;k++){
+    re+=U[i][k]*B[k][j]+V[i][k]*A[k][j]-A[i][k]*V[k][j]-B[i][k]*U[k][j]
+    im-=U[i][k]*A[k][j]-V[i][k]*B[k][j]-A[i][k]*U[k][j]+B[i][k]*V[k][j]
+   }
+   return [re,im]
+  }
+  return list(3,i=>entry(i,i)[0]).concat(pairs.flatMap(([i,j])=>entry(i,j)))
+ }
+ const Z=list(9,i=>gen(list(9,j=>+(i===j))))
+ const T=inverse(list(9,i=>list(9,j=>+(i===j)-Z[j][i]/48)))
+ function play(x,m){
+  if(!m.length)return x
+  const wait=k=>{for(let i=0;i<k;i++)x=vec(T,x)}
+  wait(m[0])
+  if(m.length===3){
+   pairs.forEach((p,k)=>{if(p.includes(m[1])){x[3+2*k]*=-1;x[4+2*k]*=-1}})
+   wait(m[2])
+  }
+  return x
+ }
+ const hist=menu.map(m=>play([1,0,0,0,0,0,0,0,0],m))
+ const M=menu.map(m=>hist.map(x=>play(x.slice(),m.slice().reverse())[0]))
+ const N=inverse(M)
+ const rho=N?1/Math.max(...list(128,k=>vec(N,list(7,i=>(k>>i)&1?1:-1)).reduce((a,x)=>a+Math.abs(x),0))):0
+ return {rho,M}
+}
+function render(){
+ const p=+by('phi').value,{rho,M}=solve(p)
+ document.querySelectorAll('[data-kind]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.kind===p))
+ by('angle').textContent=p+'°'
+ const ids='ABCDEFG'
+ by('heat').innerHTML='<tr><th></th>'+[...ids].map(x=>'<th scope="col">'+x+'</th>').join('')+'</tr>'+M.map((r,i)=>'<tr><th scope="row">'+ids[i]+'</th>'+r.map((x,j)=>'<td title="'+ids[j]+' then '+ids[i]+' · '+(100*x).toFixed(4)+'%" style="color:'+(x>.48?'white':'#163443')+';background:rgb('+[232-230*x,244-170*x,242-170*x].join(',')+')">'+Math.round(100*x)+'</td>').join('')+'</tr>').join('')
+ by('rank').textContent=p===90?'6':'9'
+ by('claim').textContent=p===90?'A phase choice makes the motion real. All generated motions pass the clock order test.':'No phase choice makes the motion real. Some generated motions give different answers when clocks are adjusted in reverse order.'
+ by('margin').textContent=(100*rho).toFixed(2)+' points'
+ by('test').textContent=p===90?'At 90° the table is singular. This menu cannot exclude the smaller class.':(rho>.07?'This ideal table is over seven percentage points away from every rank-six table in maximum entry error.':'The full rank is still nine. Small errors can make the distinction harder to see with these seven questions.')
+ return {rho,M}
+}
+by('phi').oninput=render
+document.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>{by('phi').value=b.dataset.kind;render()})
+const cells=list(4,i=>{
+ let b=document.createElement('button')
+ by('cells').append(b)
+ b.setAttribute('aria-label','Negative loop '+(i+1))
+ b.setAttribute('aria-pressed',false)
+ b.onclick=()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');route()}
+ return b
+})
+function route(){
+ let s=0
+ cells.forEach(b=>{
+ const neg=b.getAttribute('aria-pressed')==='true'
+ s+=+neg
+ b.innerHTML='<svg viewBox="0 0 120 68" aria-hidden="true"><path d="M110 34L60 9L10 34L60 59" stroke="currentColor" stroke-width="3" fill="none"/><path d="M60 59L110 34" stroke="currentColor" stroke-width="3" stroke-dasharray="'+(neg?'6 4':'none')+'"/>'+[[10,34],[60,9],[60,59],[110,34]].map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="5"/>').join('')+'</svg>'+(neg?'Negative':'Positive')
+ })
+ let v=+by('rate').value/10,k=13*(2*v*v+2+2*s)
+ by('nu').textContent=v.toFixed(1)
+ by('count').textContent=k.toFixed(2)
+ by('time').textContent=(k/v).toFixed(2)
+ by('route').textContent=s?'Coherent passage without readings is blocked.':'Coherent passage without readings is possible.'
+ return [s,k,k/v]
+}
+by('rate').oninput=route
+render();route()
+</script></html>

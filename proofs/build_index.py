@@ -53,7 +53,15 @@ IDENTIFY_TITLE = f"R{IDENTIFY_STUDIES[0]}–R{IDENTIFY_STUDIES[-1]} · What can 
 COMPARE = "papers/relay-2026-12-28c"
 COMPARE_STUDIES = range(327, 334)
 COMPARE_TITLE = f"R{COMPARE_STUDIES[0]}–R{COMPARE_STUDIES[-1]} · What can two records reveal together?"
-RELAY_LIBRARIES = {"relay141", "relay192", "relay237", "relay252", "relay309", "relay327"}
+QUESTIONS = "papers/relay-2026-12-29"
+QUESTIONS_TITLE = "R334–R362 · What can observers verify from inside?"
+QUESTIONS_COPIES = {
+    f"{QUESTIONS}/Inside-R335/Local.lean": f"{QUESTIONS}/Six-comparisons-R334/Local.lean",
+}
+QUESTIONS_LAW = {f"{QUESTIONS}/Inside-R{n}/{name}.lean" for n, name in (
+    (341, "Reach"), (345, "Return"), (347, "Replay"), (348, "Return"),
+    (352, "Ports"), (353, "Echo"), (354, "Back"), (356, "Interfere"))}
+RELAY_LIBRARIES = {"relay141", "relay192", "relay237", "relay252", "relay309", "relay327", "relay334"}
 REPORT_LIBRARIES = RELAY_LIBRARIES | {"return", "observation", "holding", "signal", "idalab"}
 # The R332 archive keeps the earlier study for independent replay. Verify
 # the source and its compiler report against the canonical pair in R331.
@@ -176,6 +184,12 @@ LIBS = [
      "R329 and R330 explore motion between ticks and the physical cost of recording a difference. "
      "R331–R333 ask when two observers share a geometry and what becomes visible by comparing neighbouring readings. "
      "Lean checks selected implications. The physical dynamics, calibration and experimental interpretation require separate arguments."),
+    ("relay334", QUESTIONS_TITLE, QUESTIONS, "",
+     "R334–R346 ask which questions an observer can answer with a fixed memory, access to copies or a change of timing. "
+     "R347–R358 examine finite learning, joint access, clocks and shared reference frames. "
+     "R359–R360 compare the cost of agreement before and after the questions become available. "
+     "Review drafts R361 and R362 include the question generators themselves. "
+     "Lean verifies selected implications. The equipment, allowed preparations and experimental interpretation need separate justification."),
     ("idalab", "IDA · Value of an additional observation", "apps/ida-lab", "",
      "Conditional bounds on a binary choice. Choice uses cue laws and losses. Reach uses group counts. Choice.Choice bounds the effect of changing offer probabilities and the possible advantage over the better constant action. Match.Timing compares a timing rule with a random schedule that matches the probability of an early offer within each group. ReturnChoice checks the ceiling on selective prompting and inequalities used with published correlations. ReturnCode counts the answers recoverable from a fixed note and a finite state. SideRecord checks exact reconstruction when either coordinate may return. The timing replay uses synthetic events. Pairings bounds what separate outcome counts can tell us about the same people. Wear includes the cost of wearing a device. Asking allows the question itself to change who returns. Pause bounds what follows when a possible report can differ from the experience in quiet. Invitation compares rules chosen before missing outcomes are known. Frozen treats the uncertainty in a sample. Silence asks what a person can infer from the absence of an offer. Benefit to people remains an empirical question."),
 ]
@@ -233,6 +247,12 @@ SPECIAL.update({
     "Inside-R333.Kernel": "Freely prepared displays and limits on one repeated operation",
     "Inside-R333.Median": "Symmetric rank weights, replacement totals and the middle reading",
     "Inside-R333.Rigid": "From reciprocal responses to a quadratic squared length",
+    "Draft-R361.Path": "Two path audits and the score available to a shared plan",
+    "Draft-R361.Trial": "Risk bounds for a sequence of trials with conditional mean constraints",
+    "Draft-R362.Access": "Equivalent operations on protected histories",
+    "Draft-R362.Envelope": "Score and visibility bounds for four vectors with specified symmetries",
+    "Draft-R362.Four": "Inequalities for the average and contrast under four question settings",
+    "Draft-R362.Plan": "Conditional risk bounds for the proposed primary experiment",
     "Inside-R333.Sharp": "Sharp calibration inequalities for finite mixtures of modes",
 })
 EXPLANATIONS = {
@@ -409,7 +429,7 @@ def scan(path, lib):
     if ident in REPORT_LIBRARIES:
         need(not BANNED.search(text),f"{path} contains a disallowed proof command.")
         need(set(REPORTED_DEFS.get(path,())) <= definitions, "Missing reported definition: "+path)
-        if path in {ORIGIN, IDENTIFY+"/Inside-R324/Cut.lean",
+        if path in QUESTIONS_LAW or path in {ORIGIN, IDENTIFY+"/Inside-R324/Cut.lean",
                     COMPARE+"/Inside-R328/Return.lean", COMPARE+"/Inside-R333/Kernel.lean"}:
             need("InsideKernel.Law" in imports, "Expected imported law: "+path)
     source = dict(path=path,library=ident,module=module,role=role,title=title,imports=imports,
@@ -480,6 +500,39 @@ def relay_guides(files, root=RELAY, studies=RELAY_STUDIES):
     return "\n".join(lines)
 
 
+def question_guides(files):
+    """Keep companion studies separate and index the original R334 proof only once."""
+    totals = Counter()
+    for source in files:
+        totals[source["module"].split(".")[0]] += source["theorems"]
+    main = [f for f in files if f["module"].startswith("Inside-")]
+    lines = [relay_guides(main, QUESTIONS, range(334, 361)), ""]
+    lines.extend(["### Companion studies and review drafts", "",
+                  "| Study | Read | Replay or saved reports | Named results |",
+                  "| --- | --- | --- | ---: |"])
+    extras = [
+        ("Six-comparisons-R334", "README.md", "README.md"),
+        ("Three-observers-R334", "README.md", "README.md"),
+        ("Shared-records-R335", "Shared.md", "Order-log.txt"),
+        ("Input-R344", "README.md", "Ratio-log.txt"),
+        ("Tally-R349", "README.md", "Checks.md"),
+        ("Load-R351", "README.md", "Checks.md"),
+        ("Source-R352", "README.md", "Checks.md"),
+        ("Draft-R361", "README.md", "README.md#formal-boundary-and-reproduction"),
+        ("Draft-R362", "README.md", "README.md#reproduce-locally"),
+    ]
+    need(set(totals)=={f"Inside-R{n}" for n in range(334,361)} | {f[0] for f in extras},
+         "R334–R362 folders and proof sources differ.")
+    for folder, study, check in extras:
+        directory = "docs/relay334" if folder.startswith("Draft-") else QUESTIONS
+        path = f"{directory}/{folder}"
+        need((ROOT/path/check.split("#")[0]).is_file(), "Missing report in "+path)
+        title = clean((ROOT/QUESTIONS/folder/study).read_text(encoding="utf-8").splitlines()[0])
+        lines.append(f"| {folder} | [{esc(title)}](../{path}/{study}) | "
+                     f"[Check](../{path}/{check}) | {totals[folder]} |")
+    return "\n".join(lines)
+
+
 def return_order(folder):
     """Place each follow-up immediately after its numbered study."""
     match = re.fullmatch(r"(After-)?R(\d+)",folder)
@@ -496,7 +549,7 @@ def build():
     editions = (renewal, "papers/motion-2026-12-23/", MEASURE+"/", RETURNS+"/")
     def normalized(p):
         return (ROOT/p).read_text(encoding="utf-8").encode("utf-8")
-    copies = SIGNAL_COPIES | DETECTOR_COPIES | ACCESS_COPIES | COMPARE_COPIES
+    copies = SIGNAL_COPIES | DETECTOR_COPIES | ACCESS_COPIES | COMPARE_COPIES | QUESTIONS_COPIES
     for copy,original in copies.items():
         need(copy in discovered and original in discovered, "Missing source or copy: "+copy)
         need(normalized(copy)==normalized(original), "Reused source changed: "+copy)
@@ -587,11 +640,12 @@ def build():
     def new_relay(row):
         return row["library"] == "relay141" and int(row["module"].split(".")[0].split("-R")[-1]) >= 165
     all_names = Counter(r["name"] for r in results)
-    through_identify = Counter(r["name"] for r in results if r["library"] != "relay327")
-    through_access = Counter(r["name"] for r in results if r["library"] not in {"relay309","relay327"})
-    through_response = Counter(r["name"] for r in results if r["library"] not in {"relay252","relay309","relay327"})
-    through_detector = Counter(r["name"] for r in results if r["library"] not in {"relay237","relay252","relay309","relay327"})
-    earlier = [r for r in results if r["library"] not in {"relay192","relay237","relay252","relay309","relay327"}]
+    through_compare = Counter(r["name"] for r in results if r["library"] != "relay334")
+    through_identify = Counter(r["name"] for r in results if r["library"] not in {"relay327","relay334"})
+    through_access = Counter(r["name"] for r in results if r["library"] not in {"relay309","relay327","relay334"})
+    through_response = Counter(r["name"] for r in results if r["library"] not in {"relay252","relay309","relay327","relay334"})
+    through_detector = Counter(r["name"] for r in results if r["library"] not in {"relay237","relay252","relay309","relay327","relay334"})
+    earlier = [r for r in results if r["library"] not in {"relay192","relay237","relay252","relay309","relay327","relay334"}]
     through_relay = Counter(r["name"] for r in earlier)
     spellings = Counter(r["name"] for r in earlier if not new_relay(r))
     before_signal = Counter(r["name"] for r in earlier if r["library"]!="signal" and not new_relay(r))
@@ -607,7 +661,8 @@ def build():
             (row["library"]=="relay237" and through_response[row["name"]]>1) or
             (row["library"]=="relay252" and through_access[row["name"]]>1) or
             (row["library"]=="relay309" and through_identify[row["name"]]>1) or
-            (row["library"]=="relay327" and all_names[row["name"]]>1)):
+            (row["library"]=="relay327" and through_compare[row["name"]]>1) or
+            (row["library"]=="relay334" and all_names[row["name"]]>1)):
             row["lean_name"] = row["name"]
             row["name"] += " ("+row["module"]+")"
     lookup = {r["name"]:r for r in results}
@@ -694,6 +749,7 @@ def landing(d):
     measure = sum(t["library"]=="measure" for t in rows)
     holding = [t for t in rows if t["library"]=="holding"]
     signal = [t for t in rows if t["library"]=="signal"]
+    questions = sum(t["library"]=="relay334" for t in rows)
     compare = sum(t["library"]=="relay327" for t in rows)
     identify = sum(t["library"]=="relay309" for t in rows)
     access = sum(t["library"]=="relay252" for t in rows)
@@ -707,6 +763,8 @@ def landing(d):
         f"**{len(d['files'])} source files · {len(rows)-private:,} public theorems and lemmas · {private} private helpers**","",
         "Find a precise statement, see which programme claims cite it, and identify its workflow or local checks. "
         "Every declaration link opens its first line. Read the premises in the source before using the result.","",
+        f"[{QUESTIONS_TITLE}](relay334.md) · [{questions:,} named results](relay334.md#lean-sources) · "
+        "[Study guides and checks](relay334.md#guides-and-checks) · [R362 review draft](../docs/relay334/Draft-R362/README.md)","",
         f"[{COMPARE_TITLE}](relay327.md) · [{compare:,} named results](relay327.md#lean-sources) · "
         f"[Study guides and checks](relay327.md#guides-and-checks) · [R333 the middle reading](../{COMPARE}/Inside-R333/README.md)","",
         f"[{IDENTIFY_TITLE}](relay309.md) · [{identify:,} named results](relay309.md#lean-sources) · "
@@ -813,6 +871,9 @@ def landing(d):
         ("What term remains when pairs from the same batch are excluded?", "Reference326.batch_term"),
         ("What rules out separate additive costs for two settings?", "Pair330.separable"),
         ("How much memory can a reversible update need over a fixed duration?", "Build332.buildOptimal"),
+        ("When do finite comparison tests determine every later return of the same duration?", "Return348.finite_observer"),
+        ("How do score and visibility constrain one another for the specified isometries?", "Envelope362.quantum"),
+        ("Which average and contrast saturate both quantum inequalities in the four-setting model?", "Four362.target"),
         ("Which displays can be prepared by choosing a different operation for each setting?", "Kernel333.arbitrary_displays"),
         ("What limits a single repeated operation tracking a rising target?", "Kernel333.reading_ceiling"),
         ("Which squared lengths survive reciprocal responses under the differentiated triangle law?", "Rigid333.fromResponses"),
@@ -951,6 +1012,34 @@ def page(d,lib):
                     "The R numbers identify studies in reading order. R44 and R45 have no Lean files. "
                     "Module headings include the source folder to distinguish independent builds. "
                     "Each report records the axioms used when the study was compiled. Rebuilding this directory checks the reports against the source print lists without rerunning Lean.", ""])
+    if lib["id"]=="relay334":
+        names = {t["name"]:t for t in d["theorems"] if t["library"]=="relay334"}
+        top.extend([
+            "[Reading guide](../docs/relay334/README.md) · [Find a study](#guides-and-checks) · "
+            "[Browse declarations](#lean-sources) · [Earlier studies](relay327.md)", "",
+            "## What does the proof establish?", "",
+            f"**What can finite tests settle?** {loc(names['Return348.finite_observer'])} uses the starting law, "
+            "a reversible tick and exact returns to give a finite test of equal-duration comparisons at one table. "
+            f"The [R348 study](../{src}/Inside-R348/README.md) explains what the observer must be able to do.", "",
+            f"**What if the apparatus helps choose the questions?** {loc(names['Envelope362.quantum'])} bounds "
+            "a weighted combination of score and visibility for four vectors and specified isometries. "
+            "The [review draft](../docs/relay334/Draft-R362/Ceiling.md) gives the physical representation and "
+            "the separate argument for attaining the bound.", "",
+            f"**Can a small switch reveal the difference?** {loc(names['Four362.circle'])} and "
+            f"{loc(names['Four362.strip'])} check inequalities for a pair of coordinates. "
+            f"{loc(names['Four362.target'])} verifies that the proposed target saturates both. "
+            "The [four-setting comparison](../docs/relay334/Draft-R362/Four.md) and its statistical test "
+            "are separate from the [primary trial](../docs/relay334/Draft-R362/Trial.md), whose conditional "
+            f"error bounds include {loc(names['Plan362.sound'])} and {loc(names['Plan362.power'])}. "
+            "Neither is a report of laboratory data.", "",
+            "## Checking the directory", "",
+            "This index compares declarations, axiom queries and saved Lean reports. It does not run Lean. "
+            f"The [R335 copy](../{src}/Inside-R335/Local.lean) and its report match the "
+            f"[R334 source](../{src}/Six-comparisons-R334/Local.lean) and report. The six declarations "
+            "are counted once under the earlier companion. R361 and R362 are review drafts. "
+            "Follow the individual instructions to reproduce a build with its imports.", "",
+            question_guides(files), "", "## Lean sources", "",
+            f"**{len(files)} sources · {len(names):,} theorems and lemmas**", ""])
     if lib["id"]=="relay327":
         names = {t["name"]:t for t in d["theorems"] if t["library"]=="relay327"}
         top.extend([
@@ -1322,6 +1411,12 @@ def page(d,lib):
             chapter = Path(path).parent/"README.md"
             if not (ROOT/chapter).is_file():
                 chapter = Path(src)/module.split(".")[0]/"README.md"
+            if lib["id"]=="relay334":
+                if chapter.parent.name=="Shared-records-R335":
+                    chapter = chapter.with_name("Shared.md")
+                if chapter.parent.name.startswith("Draft-"):
+                    chapter = Path("docs/relay334")/chapter.parent.name/"README.md"
+                need((ROOT/chapter).is_file(), "Missing source guide "+str(chapter))
             links += f" · [Study](../{chapter.as_posix()}) · [Compiler report](../{measure_log(path)})"
         body += ["","## "+module,"",links,""]
         if not items[path]:

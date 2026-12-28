@@ -1,0 +1,69 @@
+# A world that can explain its observers
+
+**Daniel John Murray · Bounded Observer · Programme overview through R338 · 28 December 2026**
+
+[Public project and source map through R333](https://github.com/thantiklermcirony/bounded-observer/blob/0fdb27c6de50bc2a17bbd9c55c30078ebb478dbc/docs/programme-overview.md) · [Public site](https://thantiklermcirony.github.io/bounded-observer/) · [R338 guide](Inside-R338/README.md) · [Interactive example](Inside-R338/index.html) · [Proof coverage](Inside-R338/Checks.md)
+
+## The one question
+
+**Can the same physical law explain both the regularities we measure and the existence of observers able to discover them?**
+
+An observer here is a physical participant with limited access to the world. To make a measurement, something must interact, a difference must survive, and a later comparison must be possible. Human beings also remember, anticipate, value outcomes and share records. A complete account has to explain how a world can support those abilities and what its inhabitants can never distinguish.
+
+The [founding theorem](https://github.com/thantiklermcirony/bounded-observer/blob/0fdb27c6de50bc2a17bbd9c55c30078ebb478dbc/papers/one-law-2026-12-17/THE_ONE_LAW.md) gives a finite matrix representation of return data satisfying stated composition, positivity and finiteness conditions. That is a starting mathematical equivalence. The representation still permits many physical dynamics. In particular, [freely programmable controls can encode the answer](https://github.com/thantiklermcirony/bounded-observer/blob/0fdb27c6de50bc2a17bbd9c55c30078ebb478dbc/papers/relay-2026-12-28c/Inside-R333/Kernel.md). A demanding test fixes the source, permitted actions, time of reading and raw evidence before asking for a prediction.
+
+## What changed since the public edition
+
+**The same measurement can tell us about the signal and about what a reader can keep.** In a particular finite network, send a signal together with a protected reference. Compare the chance of return after one wait and after two. The discrepancy from a simple prediction measures a difference in wave speeds. It also determines the best guarantee for preserving a message carried through unknown changes of direction. [Try the two readings](Inside-R338/index.html) or [check the derivation](Inside-R338/Speeds.md).
+
+This brings the project back to its original question. A person lives inside the world they are trying to understand. Their ability to check a law depends on which comparisons are physically possible, how long a difference can be stored and what the act of recording it changes.
+
+| Stage | What it added |
+|---|---|
+| R333–R335 | The order of observations, memory and deadline determine which explanations can be distinguished. Rankings within every local triangle can hide a global inconsistency. |
+| R336 | On a suitable periodic network, local cancellation and stationary responses yield geometry and a ratio of two wave speeds. The connectivity and topology are supplied. |
+| R337 | A device inside the wave model can register a speed difference. Two larger laws can agree on every entry of the same small room and differ by 50% in a long-wave slope. Repeating the same measurement in that room never reveals it. |
+| R338 | A physical [crossing meter](Inside-R338/Currents.md) with explicit errors can distinguish paths before they merge. Its [preparation](Inside-R338/Seam.md) has a cost. [Two time samples](Inside-R338/Return.md) under a frequency bound can diagnose a shared quadratic law, and [the encoding theorem](Inside-R338/Optimal.md) gives an exact price for a mismatch in the four-mode example. |
+
+These five studies after R333 are local. The public edition is linked above. Earlier stages remain in the companion collection.
+
+## What is close to closing?
+
+The mathematical inference problem has a precise answer in a restricted class. If three controls enter a finite Hermitian generator linearly plus a constant, ten settings and two probabilities per setting can certify the centered square law with a known frequency bound. Without that bound, [three time scales](Inside-R338/Unbounded.md) work in the idealization of exact clocks and probabilities. A [periodic law](Inside-R338/Grid.md) requires a different argument. The recovered metric, orientation tests, mass and inaccessible common phase have distinct roles.
+
+When the observed quadratic has rank three in the controls and positive minimum, the centered generator obeys the algebra of a massive Dirac equation. This conditional deduction starts with a measurable equality. **We have not derived why all the relevant systems should satisfy that equality.** The test must also be performed on the complete space being claimed. An instrument that sees only one sector can miss another sector entirely.
+
+A different route starts with [perfect recovery](Inside-R338/Memory.md) of an arbitrary quantum message under unknown motions. An exact capacity constraint leaves a two-level signal and at most three independent linear responses. Two opposite orientations can pass identical spectral tests while disagreeing on the order of operations. The [clock argument](Inside-R338/Clock.md) also has a specific missing trace condition. A [long-lived record](Inside-R338/Stability.md) can exist at unequal speeds. Those counterexamples remove shortcuts that would otherwise look persuasive.
+
+## What each part contributes to the same goal
+
+| Question | Present result | What would close the gap |
+|---|---|---|
+| **Quantum mechanics and measurement** | [The representation theorem](https://github.com/thantiklermcirony/bounded-observer/blob/0fdb27c6de50bc2a17bbd9c55c30078ebb478dbc/papers/one-law-2026-12-17/formal/README.md) identifies exactly the return data with finite matrix realizations. [R299](https://github.com/thantiklermcirony/bounded-observer/blob/0fdb27c6de50bc2a17bbd9c55c30078ebb478dbc/docs/relay252/Inside-R299/Record.md) separates loss of interference from recovery of a complete history. | Account for actual preparations, interactions, accessible outcomes and dynamics in the same physical model. |
+| **Clocks, memory and thermodynamics** | [Physical references](https://github.com/thantiklermcirony/bounded-observer/blob/0fdb27c6de50bc2a17bbd9c55c30078ebb478dbc/papers/internal-record-2026-12-21/README.md), [memory needed for a return](https://github.com/thantiklermcirony/bounded-observer/blob/0fdb27c6de50bc2a17bbd9c55c30078ebb478dbc/papers/relay-2026-12-27/Inside-R243/Journeys.md) and [choice inside a world](https://github.com/thantiklermcirony/bounded-observer/blob/0fdb27c6de50bc2a17bbd9c55c30078ebb478dbc/docs/relay252/Inside-R306/Dynamics.md) make time, storage and independence explicit resources. | Include the preparation, energy, clock, correction and reset costs of the whole cycle, including who restores the blanks. |
+| **Motion, matter and forces** | [R255](https://github.com/thantiklermcirony/bounded-observer/blob/0fdb27c6de50bc2a17bbd9c55c30078ebb478dbc/papers/relay-2026-12-28/Inside-R255/README.md) constructs charged low-energy states with a gapped mirror in designed one-dimensional rings. R300 connects a memory task to a possible equation of motion. | Select dimensions, particle types, interactions, masses and constants and recover measured physics across scales. |
+| **Gravity, horizons and cosmology** | [Balance](https://github.com/thantiklermcirony/bounded-observer/blob/0fdb27c6de50bc2a17bbd9c55c30078ebb478dbc/papers/clock-control-2026-12-20/BALANCE.md) and [geometric assumptions](https://github.com/thantiklermcirony/bounded-observer/blob/0fdb27c6de50bc2a17bbd9c55c30078ebb478dbc/papers/clock-control-2026-12-20/JointLaw.md) support conditional Einstein equations. The [area correction](https://github.com/thantiklermcirony/bounded-observer/blob/0fdb27c6de50bc2a17bbd9c55c30078ebb478dbc/papers/clock-control-2026-12-20/AreaNotice.md) and [R274](https://github.com/thantiklermcirony/bounded-observer/blob/0fdb27c6de50bc2a17bbd9c55c30078ebb478dbc/papers/relay-2026-12-28/Inside-R274/Change.md) identify missing response information. [R307](https://github.com/thantiklermcirony/bounded-observer/blob/0fdb27c6de50bc2a17bbd9c55c30078ebb478dbc/docs/relay252/Inside-R307/Bridge.md) rules out a particular rescue of conflicting quantum readings by relabelling the interior. | Explain a common geometry and nonlinear coupling, the field state and cosmic history. Establish which proposed readings a real observer can perform. |
+| **Life and adaptation** | [Adaptive models](https://github.com/thantiklermcirony/bounded-observer/blob/0fdb27c6de50bc2a17bbd9c55c30078ebb478dbc/branches/adaptation/README.md) describe how past exposure changes a later response under stated mechanisms. [Cell tests](https://github.com/thantiklermcirony/bounded-observer/blob/0fdb27c6de50bc2a17bbd9c55c30078ebb478dbc/branches/cell-flights/README.md) give measurable targets. | Show where changing the content of an internal record, while matching resources and surroundings, changes the carrier’s survival. Derive how such a system arises. |
+| **Experience and other people** | [IDA](https://github.com/thantiklermcirony/bounded-observer/blob/0fdb27c6de50bc2a17bbd9c55c30078ebb478dbc/branches/ida/README.md) separates physiological signals from reported experience. [The philosophical work](https://github.com/thantiklermcirony/bounded-observer/blob/0fdb27c6de50bc2a17bbd9c55c30078ebb478dbc/branches/philosophy/README.md) considers a person who inherits records and leaves some for others. | Explain how self-modelling and affect arise and why there is subjective experience. A successful forecast of behaviour alone leaves that question open. |
+| **Reasoning, AI and shared evidence** | [Decisions](https://github.com/thantiklermcirony/bounded-observer/blob/0fdb27c6de50bc2a17bbd9c55c30078ebb478dbc/branches/evidence-decisions/README.md), [scientific AI](https://github.com/thantiklermcirony/bounded-observer/blob/0fdb27c6de50bc2a17bbd9c55c30078ebb478dbc/branches/scientific-ai/README.md), [arithmetic](https://github.com/thantiklermcirony/bounded-observer/blob/0fdb27c6de50bc2a17bbd9c55c30078ebb478dbc/branches/arithmetic/README.md) and [computational checks](https://github.com/thantiklermcirony/bounded-observer/blob/0fdb27c6de50bc2a17bbd9c55c30078ebb478dbc/branches/vcc/README.md) offer ways to test which conclusions survive a change of representation, information or procedure. | Show that the claimed gains survive independent tests, matched alternatives and the cost of obtaining the extra information. |
+
+## How to judge progress toward a theory of everything
+
+Four obligations still stand across those branches.
+
+1. **One physical dynamics.** Derive or justify the allowed changes, initial conditions and coupling of systems. Build clocks, signals, feedback and the means of preserving and resetting a record from the same rules. Check that changes that look dissipative to a limited reader are consistent with the dynamics of the whole.
+2. **Our universe in numbers.** Recover the particles, interactions, scales, spacetime dimension, gravitational coupling and cosmological history. List the constants or boundary conditions left free. Demonstrate that apparent paradoxes have been resolved within the same assumptions used for the rest of the calculation.
+3. **The person inside the description.** Show when keeping a record is causally necessary to sustain the system that carries it. Then explain how learning, embodiment, self-models, emotion and subjective experience relate. A theorem about a measuring instrument covers only a small part of that distance.
+4. **Independent confrontation with observations.** Preserve the failed predictions and controls. The [earlier evidence review](https://github.com/thantiklermcirony/bounded-observer/blob/0fdb27c6de50bc2a17bbd9c55c30078ebb478dbc/docs/programme-overview.md#where-measurements-have-already-pushed-back) includes a failed interpretation of ion data and successes and failures on circuit records. R335 through R338 use synthetic data. A physical conclusion requires independent measurements and review.
+
+No percentage follows from counting theorems. A candidate could still leave multiple descriptions if they make identical predictions under every physical operation available to an inhabitant. Where two candidates make different predictions, even for an early record someone might have discarded, the distinction remains scientific work to do.
+
+## The next decisive comparison
+
+Construct the reader, its reference and its reset inside the same finite dynamics as the travelling signal. Give the two competing explanations equal levels, time, energy and access. Can one law support an entire reproducible comparison cycle and the other fail for a reason independent of how the reader was designed?
+
+The most informative failure would be a fully internal reader that works just as well at unequal speeds. That would end another proposed route to universality. A positive answer needs a physical reason to require a particular calibration or protection task. Giving the observer an ideal external clock, a perfectly isolated memory or the ability to implement any pulse could put the desired conclusion into the experiment.
+
+A useful immediate test is to make the spectral experiment itself part of the return law. Find out which distinguishing sequences can be run with an internal time reference and which cannot. The [alias construction](Inside-R338/Unbounded.md) and the [orientation counterexample](Inside-R338/Memory.md) are controls for that test. A successful explanation of human observation would have to go further still, from reproducible records to a self-maintaining observer who can learn what those records mean.
+
+[Archived study](Bounded-Observer-R338.zip) · [Replay log](R338-checks.txt) · [Previous local overview](Programme-overview-R337.md) · [Prior public edition](Programme-overview-R333.md)

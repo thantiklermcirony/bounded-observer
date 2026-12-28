@@ -20,12 +20,13 @@ import observation as obs
 import holding as saved
 import signals140 as signal
 import relay327 as records327
+import relay334 as records334
 
 START = '<!-- observation:begin -->'
 END = '<!-- observation:end -->'
 
 
-def signal_panel(profile, count327):
+def signal_panel(profile, count327, count334):
     base=d.PAGE_OF if profile else ''
     read=base+signal.READ
     site=d.BASE
@@ -35,6 +36,7 @@ def signal_panel(profile, count327):
     latest=base+'papers/relay-2026-12-27/'
     reader=base+'papers/relay-2026-12-28/'
     shared=base+records327.ROOT
+    questions=base+records334.ROOT
     new=base+'papers/relay-2026-12-28b/'
     image=(d.RAW if profile else '')+'site/media/r308-timing.svg'
     text=f"""## How could you tell whether you and I see the same world?
@@ -42,6 +44,25 @@ def signal_panel(profile, count327):
 **The goal is to explain the world and the observers it contains from one mathematical starting point.** Every clock, memory and measuring instrument must be possible under the laws it helps us discover. The programme asks which features of reality follow from that requirement and where an extra physical assumption still enters.
 
 [**The whole programme in one guide**]({base}docs/programme-overview.md) · [The starting law]({base}papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L257) · [Assumptions]({base}docs/assumptions.md) · [Claims and failures]({base}docs/claims.md)
+
+## What if the question is part of the experiment?
+
+**R362 · Two observers get one question each, 0 or 1.** They win if their answers differ when both questions are 1 and agree otherwise. Every pair of questions is equally likely. Does that mean the devices answering them have no advance information?
+
+In this quantum model the questions are correlated with the devices. Reverse the labels on one question before the device sees it. Neither observer sees any change in the local statistics. The difference appears when they compare notebooks.
+
+| Which labels are reversed? | Predicted win rate |
+|---|---:|
+| Neither or both | 96.23% |
+| Left only or right only | 69.04% |
+
+**The predicted difference is 27.20 percentage points** before rounding the two rates. At the same audit error, strategies using only shared classical plans reach at most 7.40 points under the stated restrictions. This is a calculation in ordinary quantum mechanics with correlated questions. The proposed trials have yet to be run.
+
+[**Try all four settings**]({site}records/Draft-R362/index.html) · [Four-setting test and bounds]({base}docs/relay334/Draft-R362/Four.md) · [Separate unflipped test]({base}docs/relay334/Draft-R362/Trial.md) · [Read the draft]({base}docs/relay334/Draft-R362/README.md)
+
+**Why it matters for a theory of everything** · If the world contains both the measuring device and the person choosing the question, we need to explain what keeps them independent when an experiment requires it. [R357]({site}records/Inside-R357/index.html) tests a clock, [R360]({site}records/Inside-R360/index.html) changes when the question arrives, and [R361]({base}docs/relay334/Draft-R361/README.md) asks what the observers can verify themselves.
+
+[**R334–R360 and review drafts R361–R362**]({questions}README.md) · [Read in order]({base}docs/relay334/README.md) · [{count334:,} supporting Lean statements]({base}proofs/relay334.md) · [Reproduction checks]({questions}CHECKS.md) · [Browse by question]({site}records.html#records334)
 
 ## When every local comparison agrees
 
@@ -518,7 +539,7 @@ def update(target, profile, total, count25, index, check):
     if raw.count(START)!=1 or raw.count(END)!=1 or raw.index(START)>raw.index(END):
         raise ValueError(f'Expected exactly one observation panel in {target}')
     before, after = raw.split(START)[0], raw.split(END)[1]
-    before, count = re.subn(r'Ongoing research through R[0-9]+ · [0-9]+ December 2026',f'Ongoing research through R{signal.CURRENT} · 28 December 2026',before)
+    before, count = re.subn(r'Ongoing research through R[0-9]+ · [0-9]+ December 2026',f'Ongoing research through R{signal.CURRENT} · 29 December 2026',before)
     if count!=1:
         raise ValueError(f'Check edition heading in {target}')
     public = sum(not t['private'] for t in index['theorems'])
@@ -536,12 +557,13 @@ def update(target, profile, total, count25, index, check):
         before = re.sub(r' · \[R192–R\d+\]\(papers/relay-2026-12-26/README.md\)', '', before)
         before = re.sub(r' · \[R237–R\d+\]\(papers/relay-2026-12-27/README.md\)', '', before)
         before = re.sub(r' · \[R252–R\d+\]\(papers/relay-2026-12-28/README.md\)', '', before)
-        before = re.sub(r'Explore the research through \d+ December','Explore the research through 28 December',before)
+        before = re.sub(r'Explore the research through \d+ December','Explore the research through 29 December',before)
         before = re.sub(r' · \[R309–R\d+\]\(papers/relay-2026-12-28b/README.md\)', '', before)
         before = re.sub(r' · \[R327–R\d+\]\(papers/relay-2026-12-28c/README.md\)', '', before)
-        before = before.replace(' · [Search the proofs]', f' · [R141–R191](papers/relay-2026-12-25/README.md) · [R192–R236](papers/relay-2026-12-26/README.md) · [R237–R251](papers/relay-2026-12-27/README.md) · [R252–R308](papers/relay-2026-12-28/README.md) · [R309–R326](papers/relay-2026-12-28b/README.md) · [R327–R{signal.CURRENT}]({records327.ROOT}README.md) · [Search the proofs]')
+        before = re.sub(r' · \[R334–R\d+\]\(papers/relay-2026-12-29/README.md\)', '', before)
+        before = before.replace(' · [Search the proofs]', f' · [R141–R191](papers/relay-2026-12-25/README.md) · [R192–R236](papers/relay-2026-12-26/README.md) · [R237–R251](papers/relay-2026-12-27/README.md) · [R252–R308](papers/relay-2026-12-28/README.md) · [R309–R326](papers/relay-2026-12-28b/README.md) · [R327–R333]({records327.ROOT}README.md) · [R334–R{signal.CURRENT}]({records334.ROOT}README.md) · [Search the proofs]')
     old, lab = headline(profile,count25).split('**[IDA · Recoverability Lab]',1)
-    latest = signal_panel(profile,records327.proof_count(index))+'\n\n<details>\n<summary>IDA · Human decisions and the recoverability lab</summary>\n\n### How would a person use a record?\n\n**[IDA · Recoverability Lab]'+lab+'\n\n</details>\n\n<details>\n<summary>R117–R127 · The cost of keeping the first answer</summary>\n\n'+old.strip()+'\n\n</details>'
+    latest = signal_panel(profile,records327.proof_count(index),records334.proof_count(index))+'\n\n<details>\n<summary>IDA · Human decisions and the recoverability lab</summary>\n\n### How would a person use a record?\n\n**[IDA · Recoverability Lab]'+lab+'\n\n</details>\n\n<details>\n<summary>R117–R127 · The cost of keeping the first answer</summary>\n\n'+old.strip()+'\n\n</details>'
     if profile:
         previous = f'[R102–R116 · Earlier clock studies]({obs.READ_URL}README.md) · [Research catalogue]({d.BASE}records.html#holding)'
     else:

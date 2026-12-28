@@ -1,8 +1,10 @@
 # Lean proof directory
 
-**1465 source files · 16,555 public theorems and lemmas · 19 private helpers**
+**1615 source files · 18,500 public theorems and lemmas · 19 private helpers**
 
 Find a precise statement, see which programme claims cite it, and identify its workflow or local checks. Every declaration link opens its first line. Read the premises in the source before using the result.
+
+[R334–R362 · What can observers verify from inside?](relay334.md) · [1,945 named results](relay334.md#lean-sources) · [Study guides and checks](relay334.md#guides-and-checks) · [R362 review draft](../docs/relay334/Draft-R362/README.md)
 
 [R327–R333 · What can two records reveal together?](relay327.md) · [280 named results](relay327.md#lean-sources) · [Study guides and checks](relay327.md#guides-and-checks) · [R333 the middle reading](../papers/relay-2026-12-28c/Inside-R333/README.md)
 
@@ -104,6 +106,9 @@ Find a precise statement, see which programme claims cite it, and identify its w
 | What term remains when pairs from the same batch are excluded? | [`batch_term`](../papers/relay-2026-12-28b/Inside-R326/Reference.lean#L17) |
 | What rules out separate additive costs for two settings? | [`separable`](../papers/relay-2026-12-28c/Inside-R330/Pair.lean#L20) |
 | How much memory can a reversible update need over a fixed duration? | [`buildOptimal`](../papers/relay-2026-12-28c/Inside-R332/Build.lean#L240) |
+| When do finite comparison tests determine every later return of the same duration? | [`finite_observer`](../papers/relay-2026-12-29/Inside-R348/Return.lean#L284) |
+| How do score and visibility constrain one another for the specified isometries? | [`quantum`](../papers/relay-2026-12-29/Draft-R362/Envelope.lean#L87) |
+| Which average and contrast saturate both quantum inequalities in the four-setting model? | [`target`](../papers/relay-2026-12-29/Draft-R362/Four.lean#L60) |
 | Which displays can be prepared by choosing a different operation for each setting? | [`arbitrary_displays`](../papers/relay-2026-12-28c/Inside-R333/Kernel.lean#L154) |
 | What limits a single repeated operation tracking a rising target? | [`reading_ceiling`](../papers/relay-2026-12-28c/Inside-R333/Kernel.lean#L253) |
 | Which squared lengths survive reciprocal responses under the differentiated triangle law? | [`fromResponses`](../papers/relay-2026-12-28c/Inside-R333/Rigid.lean#L111) |
@@ -166,6 +171,7 @@ Find a precise statement, see which programme claims cite it, and identify its w
 | [R252–R308 · Which records can a finite observer recover?](relay252.md) | 57 | 1629 | 0 | [Guides and checks](relay252.md#guides-and-checks) |
 | [R309–R326 · What can the apparatus itself reveal?](relay309.md) | 28 | 355 | 0 | [Guides and checks](relay309.md#guides-and-checks) |
 | [R327–R333 · What can two records reveal together?](relay327.md) | 20 | 280 | 0 | [Guides and checks](relay327.md#guides-and-checks) |
+| [R334–R362 · What can observers verify from inside?](relay334.md) | 150 | 1945 | 0 | [Guides and checks](relay334.md#guides-and-checks) |
 | [IDA · Value of an additional observation](idalab.md) | 15 | 110 | 0 | [Assumptions and replay](../apps/ida-lab/README.md) |
 
 The [programme ledger](../docs/claims.md) has 497 claims. Of these, 51 refer explicitly to 163 distinct declarations. [The crosswalk](claims.md) retains the difference between full and partial coverage. Uncited lemmas can still support a cited result. Link echo and IDA have separate checks outside the ledger.

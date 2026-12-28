@@ -1,6 +1,6 @@
 # Can a world explain the observers who live in it?
 
-**Daniel John Murray · The Bounded Observer · Programme overview through R333 · 28 December 2026**
+**Daniel John Murray · The Bounded Observer · Programme overview through R362 · 29 December 2026**
 
 [Try the detector](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R308/index.html) · [Read the founding law](../papers/one-law-2026-12-17/THE_ONE_LAW.md) · [Follow the studies](reading-order.md) · [Check the claims](claims.md) · [Find a proof](../proofs/README.md)
 
@@ -10,9 +10,52 @@ There is a second half to the question. The world we infer must itself be able t
 
 ## How close is the programme?
 
-**The project has a starting theorem and several ways to connect it to observations. The central missing step is a law of change that works for the apparatus, its surroundings and the observer at once.** A theory can end up looking quite different from a formula for every particle and still give a precise answer to a human question. Which differences in the world could anyone inside it ever know?
+**We have a mathematical route from a rule for journeys to a test for when a finite observer knows enough to predict every future comparison of a particular kind.** We can also exhibit two physically different instruments that agree on all those comparisons. Knowing everything one can see through a window leaves open what made the window and what would happen if one could open it.
 
-The latest result shows why that question has teeth. Imagine a map of 36 places. You have an exact account of how the readings on any three neighbouring places rank from lowest to highest. A friend has an apparently identical map. You can check every triangle, repeat as often as you like and agree perfectly. You still have one reason to doubt that you see the same world.
+That distinction is the point of the latest 29 studies. It takes us from “What can an observer know?” to a question for a theory of everything. **Which observations can a world actually equip its inhabitants to make?**
+
+[The argument by discipline](#what-each-part-contributes-to-the-same-goal) · [What the data say](#where-measurements-have-already-pushed-back) · [What would count as closure?](#what-would-count-as-closure) · [Every study in order](reading-order.md)
+
+### When two people compare notes
+
+Imagine two people answering yes or no. Their instruments ask them each a question, numbered 0 or 1. They succeed if their answers differ when both questions are 1 and match in the other three cases. Now put a protected switch on each question wire. Throwing the switch exchanges 0 and 1 before the answer device sees the question. Keep the switch settings hidden from the devices.
+
+The questions look perfectly fair, even as a pair. Each person can examine their own questions and answers for as long as they like. In this construction, **those local distributions never change**. Here is what the pair would discover when they sorted their joint records by the hidden settings.
+
+[![R362 model predictions. No switches or both switches give 96.23 percent success. Left only or right only gives 69.04 percent.](r362-switches.svg)](https://thantiklermcirony.github.io/bounded-observer/records/Draft-R362/index.html)
+
+[**Try the switches**](https://thantiklermcirony.github.io/bounded-observer/records/Draft-R362/index.html) · [Exact comparison and test](relay334/Draft-R362/Four.md) · [Calculated values](../papers/relay-2026-12-29/Draft-R362/four.txt) · [Separate, unflipped test](relay334/Draft-R362/Trial.md)
+
+The predicted change is **27.20 percentage points**, calculated before rounding. The specified shared-plan model can give at most **7.40 points** at the same disturbance of the question paths. The proposed test counts both the disturbance and the successes. It would use 9,600 launches in its own cohort. Nobody has run that experiment here.
+
+How is such a high success rate possible? The raw questions and the systems that answer them are prepared together. Fair frequencies alone cannot establish independence from the equipment. The calculation uses ordinary quantum mechanics with this dependence. The usual quantum bound for independently supplied questions still stands. If a device gets a second copy of the switch flag, the comparison loses its stated meaning. [R361](relay334/Draft-R361/ContactClock.md) shows how advance warning can defeat an audit.
+
+For a human reader the lesson is concrete. Knowing which answer a person gave and how often a question was asked can leave out how the question reached them. Even immaculate records can omit a relationship the explanation needs. This example concerns instruments. Extending it to beliefs or feelings would need evidence of its own.
+
+### How far one chain of reasoning reaches
+
+| Step | What follows | What has to be provided |
+|---|---|---|
+| [One Law](../papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L257) | A precise positivity rule for joined and reversed journeys is equivalent to a finite complex matrix description of their return weights. | The law for returns, including its rules for copies and exchanges. |
+| [R341](../papers/relay-2026-12-29/Inside-R341/Reach.md) | If every allowed route between two readings needs five steps, four steps give zero transition. This inference uses the founding theorem directly. | A repeatable operation and an exhaustive family of sharp readings. |
+| [R348](../papers/relay-2026-12-29/Inside-R348/Returns.md) | At a finite stage, testing whether histories ending in an idle action span the whole comparison table can settle all later equal-duration comparisons. | Exact complex overlaps, a repeated reversible tick and a fixed list of labelled controls. |
+| [R349](../papers/relay-2026-12-29/Inside-R349/Port.lean) and [R356](../papers/relay-2026-12-29/R356.md) | In particular models even one opening can suffice to predict the response of a much larger system. | Calibrated interventions, a preparation and the return probabilities those models require. |
+| [R359](../papers/relay-2026-12-29/R359.md) and [R360](../papers/relay-2026-12-29/R360.md) | Outputs can look independent when contact was necessary. Changing when questions arrive can double the least interaction needed for one task. | A division into parts, a budget for the shared past and limits on the supplied states. |
+| [R361](relay334/Draft-R361/Path.md) and [R362](relay334/Draft-R362/Clock.md) | A model can include two clocks, a physical preparation, questions, tests of their origin and readable answers. | Chosen dynamics, protected operations, fresh memory, calibrated controls and a physical way to implement them. |
+
+**Where the deduction changes character.** R341 and R348 invoke the starting theorem. The later constructions use additional physical models. A concrete construction proves that an arrangement is possible. A derivation of our universe must explain why that arrangement, or the class of arrangements giving the same physical predictions, follows from the starting point.
+
+### What a complete set of answers can still hide
+
+In [R362](relay334/Draft-R362/Rank.md) two laboratories can reach every one of 256 joint directions. Give them any waiting time, the specified diagonal controls and even exact complex comparisons of whole histories. Two models agree on everything available. In one model the interaction takes **one** product of a left and a right operation to express. The other requires **240**. This counts terms in the simplest expression for the coupling. It says nothing by itself about its strength.
+
+Give just one laboratory a calibrated way to prepare a superposition. The predicted chance of departure on the other side is now **93.75% versus 2.47%** in the [calculation](../papers/relay-2026-12-29/Draft-R362/rank.txt). A different kind of access can be worth more than unlimited repetitions. Even this example takes the division into two laboratories as given.
+
+[Read all 29 studies](../papers/relay-2026-12-29/README.md) · [Supporting Lean proofs](../proofs/relay334.md) · [Reproduction guide](../papers/relay-2026-12-29/CHECKS.md)
+
+## How the earlier geometry fits
+
+The same issue already appears in a map of 36 places. You have an exact account of how the readings on any three neighbouring places rank from lowest to highest. A friend has an apparently identical map. You can check every triangle, repeat as often as you like and agree perfectly. You still have one reason to doubt that you see the same world.
 
 [**Try the comparison**](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R333/index.html). Keep two triangles in view at the same moment. Their shared edge gives you two landmarks. For each outside point ask whether its reading lies below both, between them or above both. In one model the two answers differ **11 times in 18** on average. In the other they **always match**. Both predictions are exact in the [constructed example](../papers/relay-2026-12-28c/Inside-R333/Orders.md). Even knowing all the individual probabilities could never have restored the missing information about which observations went together.
 
@@ -30,7 +73,7 @@ There is a limit in the other direction too. If we hand a device a new setting f
 
 Read this table in either direction. Going down it, ask what a model lets an observer do. Going up, ask which premises a successful observation actually establishes. Each change of model is a place where the final argument still needs a proof or a measurement. Two routes to the same formula are encouraging. They are independent physical evidence only if their inputs are established independently.
 
-[Latest seven studies](../papers/relay-2026-12-28c/README.md) · [Argument in one sitting](../papers/relay-2026-12-28c/R327-R333.md) · [Which steps are formal](../proofs/relay327.md) · [Reproduce the results](../papers/relay-2026-12-28c/CHECKS.md)
+[R327 to R333](../papers/relay-2026-12-28c/README.md) · [Argument in one sitting](../papers/relay-2026-12-28c/R327-R333.md) · [Which steps are formal](../proofs/relay327.md) · [Reproduce the results](../papers/relay-2026-12-28c/CHECKS.md)
 
 ## The whole argument in one journey
 
@@ -50,7 +93,7 @@ This also puts apparent paradoxes on a precise footing. A quantum signal can los
 
 [**Earlier argument, R309–R326**](../papers/relay-2026-12-28b/R309-R326.md) · [Try changing the clock](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R322/index.html) · [Formal coverage](../proofs/relay309.md)
 
-## A first experiment
+## What changes when a detector waits?
 
 Imagine listening for a message as you travel past a row of stations. Each time you check a station, you take what is there and leave a blank. The next station receives a wave that your earlier checks helped to shape.
 
@@ -108,6 +151,7 @@ R309–R326 test three plausible shortcuts.
 
 ## Where measurements have already pushed back
 
+* **A phase curve.** [R341–R344](../papers/relay-2026-12-29/R343.md) compare models against 122 published processed means from [Bao and colleagues](https://doi.org/10.1038/s41467-024-53140-5). To match them within three printed uncertainty bars, one model needs 60 uses of a phase operation. A different one needs 1,035 independent qubits with a reference axis supplied. The counts price different resources. They cannot identify the laboratory equipment from this curve alone. [Data and scope](../papers/relay-2026-12-29/Inside-R341/Sources.md)
 * **Trapped ions.** [R326](../papers/relay-2026-12-28b/Inside-R326/Evidence.md) asks whether estimated purities in [Stricker and colleagues’ figure data](https://zenodo.org/records/7054827) use the same individually paired shots. Our initial identity failed all 400 comparisons under that interpretation. An exploratory grouping passed all 500 local checks, while only one of 46 eligible comparisons across the tables passed. These are dependent arithmetic checks. Different records across panels are allowed. This result limits our interpretation of the tables.
 
 * **Quantum circuits.** In a [reanalysis of archived Google Quantum AI records](../papers/return-2026-12-24/R101/Map/README.md), a revised rule reconstructed the addresses of 421 shuffled fields per layout in 13 layouts. Triple correlations recovered 520 of 520 contacts. The last six layouts were scored with the revision fixed. An additional prediction of zero reverse covariance failed in every layout. The inferred ordering survived a test that the proposed noise mechanism failed.
@@ -129,9 +173,11 @@ Four tasks follow. They depend on one another, so counting papers does not measu
 
 ### The next decisive comparison
 
-Start with the [two neighbouring triangles](../papers/relay-2026-12-28c/Inside-R333/Orders.md). Build the common comparison, its switch, a clock, a blank memory and another reader into the same finite evolution. Limit the time and available memory equally for both rival worlds. Change one input after launch to test whether the record depends on the source. Publish failures as well as successes. Then ask whether the same dynamics supplies [the common wave geometry](relay327/Winding.md).
+**Where does one observer end and another begin?** [R348](../papers/relay-2026-12-29/Inside-R348/Returns.md) gives a sufficient answer when the two sets of operations commute and together generate every matrix on the system. [R362](relay334/Draft-R362/Access.md) works in the harder case of compartments neither side can fully open. It assumes the division is known. Even perfect measurements can leave a hidden joint change of basis.
 
-A demonstration that can be programmed either way leaves the issue unsettled. A derivation that excludes a rival under a clearly justified resource constraint would move the argument forward. If both survive, the useful result is the least additional comparison that can separate them. The [clock counterexample](../papers/relay-2026-12-28b/Inside-R323/Future.md) shows why any bound on hidden memory needs its own evidence.
+The next test is to remove the supplied division. Begin with the actions the observers can identify and the records they can compare. List the ways those actions could belong to separate physical subsystems. Is every such assignment equivalent under changes internal to each observer? If two assignments survive, test whether they disagree on the cost of preparing a shared record. Then find the least new action that could expose the difference, and account for how the world supplies it.
+
+This would connect the question of who can act with the question of what the laws allow. A unique answer in a laboratory model would still leave the broader task of deriving spacetime, matter and living observers. A counterexample would identify the extra observation the framework needs before it can make that inference.
 
 ## What that would mean for us
 
@@ -141,8 +187,10 @@ The observer has a place in these equations as a physical participant. A person 
 
 ## How to audit the claim of progress
 
+R334–R362 add [1,945 declarations](../proofs/relay334.md) across 150 distinct Lean sources. These include 60 in the two review drafts. The [four-setting risk calculation](relay334/Draft-R362/Four.md) is a written argument with exact arithmetic checks. The [new Lean files](../proofs/relay334.md) cover supporting mathematics and a different primary trial rule.
+
 R327–R333 add [280 supporting statements](../proofs/relay327.md) across 20 Lean files. The embedded replay copy of R331 counts once. The new written derivations remain open to independent scrutiny and are outside the selected ledger.
 
-The [ledger](claims.md) contains **497 selected claims**. Of 279 proved under their premises, 40 are machine-checked in full, 11 in part and 228 on paper. A further 87 are derivations awaiting checks, 65 are hypotheses and 66 are failed extensions. The [proof directory](../proofs/README.md) counts **16,555 public declarations across 1,465 Lean files**, including supporting lemmas. Those counts measure different things. Neither gives a percentage of completion.
+The [ledger](claims.md) contains **497 selected claims**. Of 279 proved under their premises, 40 are machine-checked in full, 11 in part and 228 on paper. A further 87 are derivations awaiting checks, 65 are hypotheses and 66 are failed extensions. The [proof directory](../proofs/README.md) counts **18,500 public declarations and 19 private helpers across 1,615 Lean files**, including supporting lemmas. Those counts measure different things. Neither gives a percentage of completion.
 
 [Assumptions](assumptions.md) · [Read the equations for R298–R308](relay252/README.md) · [Previous 57 studies](../papers/relay-2026-12-28/README.md) · [R309–R326](../papers/relay-2026-12-28b/README.md) · [Which steps Lean checks](../proofs/relay309.md) · [Reproduction guide](../papers/relay-2026-12-28b/CHECKS.md) · [Whole library](library.html)

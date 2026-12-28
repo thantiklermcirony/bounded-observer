@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What did the observer keep? · R334</title>
+<style>
+:root{--ink:#172942;--blue:#3551a6;--green:#006959;--line:#d4dce4;--muted:#526174}
+*{box-sizing:border-box}
+body{margin:0;background:#f6f8fa;color:var(--ink);font:16px/1.52 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,nav,footer{width:min(92%,972px);margin:auto}
+nav,footer,.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+nav,footer{font-size:.88rem;padding:1rem 0;border-bottom:1px solid var(--line)}
+nav b,footer span{margin-right:auto}
+nav b{display:flex;align-items:center;gap:9px}
+a{color:var(--blue);text-underline-offset:3px}
+header{margin:2.1rem 0 1.2rem}
+h1,h2,p{margin:0}
+h1,h2{font:500 clamp(2.25rem,5vw,3.9rem)/1.06 Georgia,serif;letter-spacing:-.04em;margin-bottom:.6rem}
+h2{font-size:clamp(1.6rem,3vw,2rem)}
+p{max-width:80ch;color:var(--muted)}
+header p{font-size:clamp(1rem,1.75vw,1.12rem);max-width:73ch}
+.tag{color:var(--blue);display:block;text-transform:uppercase;font-size:.72rem;font-weight:750;letter-spacing:.12em;margin-bottom:.45rem}
+section,article,details{background:white;border:1px solid var(--line);border-radius:13px;padding:clamp(15px,2vw,23px)}
+#controls{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center}
+output{font:600 1.18rem system-ui;color:var(--blue)}
+input{display:block;width:100%;margin:4px 0 0;height:30px;accent-color:var(--blue);cursor:pointer}
+#keys{display:flex;gap:5px;justify-content:space-between}
+button{background:#fff;color:var(--ink);border:1px solid #b7c3d2;border-radius:7px;font:600 .9rem system-ui;min-height:42px;min-width:42px;cursor:pointer;padding:6px 11px}
+button[aria-pressed=true],button:hover{background:var(--blue);color:white;border-color:var(--blue)}
+:focus-visible{outline:3px solid #cb6818;outline-offset:3px}
+#panels{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:1rem 0 .8rem}
+article{--tone:var(--blue);border-top:4px solid var(--tone)}
+article:first-child{--tone:var(--green)}
+article .tag{color:var(--tone)}
+article h2{font:650 1.17rem system-ui;letter-spacing:-.018em}
+.cost{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:.65rem 0}
+.cost b{color:var(--tone);font:600 2.15rem/1.15 Georgia,serif;letter-spacing:-.03em}
+.cost span{display:flex;gap:5px}
+.cost i{width:19px;height:25px;border-radius:4px;background:var(--tone)}
+.cost i.off{border:1px dashed #a5b3c3;background:transparent}
+.measure{border-top:1px solid var(--line);padding-top:.7rem;margin-top:.9rem;font-size:.92rem}
+.measure b{font-size:1.32rem}
+article p,.note{font-size:.92rem}
+#result{padding:1.1rem 1.25rem;background:var(--ink);color:white;border-radius:12px;margin-bottom:1.5rem}
+#result p{color:#dbe4f1;margin-top:.28rem;font-size:.92rem;max-width:none}
+#result strong{font-size:1.12rem;color:#76e8ce}
+.data{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center;margin-top:.85rem}
+table{width:100%;font-size:.92rem;border-collapse:collapse;text-align:right}
+th,td{padding:.46rem .32rem;border-bottom:1px solid var(--line)}
+th:first-child{text-align:left}
+tr:first-child td,tbody tr:first-child th{background:#eaf6f1;color:var(--green)}
+td:first-of-type{font-weight:650}
+aside{padding:1.05rem;background:#eef2fc;border-radius:10px}
+aside p{font-size:.91rem;margin-bottom:.75rem}
+aside b{color:var(--blue)}
+details{margin:1rem 0}
+summary{cursor:pointer;font-weight:650}
+details p{margin:.6rem 0}
+footer{border:0;padding:1rem 0 2rem}
+@media(max-width:800px){#controls{grid-template-columns:1fr;gap:5px}#keys button{flex:1}.data{gap:10px}td,th{font-size:.82rem}}
+@media(max-width:690px){#panels,.data{grid-template-columns:minmax(0,1fr)}nav b{width:100%}nav,footer{font-size:.84rem}header{margin-top:1.4rem}.cost b{font-size:1.75rem}#keys{gap:4px}button{min-width:0;font-size:.8rem;padding:4px}#keys button:first-child,#keys button:last-child{flex:.68}.cost{margin:.45rem 0}.measure{margin-top:.65rem;padding-top:.45rem}#result{padding:.92rem}article p{font-size:.86rem}#panels{gap:10px}th,td{padding:.43rem .18rem}}
+@media(max-width:370px){td,th{font-size:.74rem}.row{gap:5px}.cost i{width:15px;height:19px}.cost b{font-size:1.55rem}.measure b{font-size:1.15rem}.measure{font-size:.86rem}}
+</style></head>
+<body>
+<nav aria-label="Research"><b><svg width="27" height="24" viewBox="0 0 27 24" aria-hidden="true"><rect fill="#3551a6" width="11" height="24" rx="3"/><rect fill="#006959" x="15" width="11" height="11" rx="3"/><rect fill="#99500b" x="15" y="14" width="11" height="10" rx="3"/></svg>The Bounded Observer</b><a href="index.html">Two-bit experiment</a><a href="Classical.md">Costs</a><a href="Ratio.md">Prediction</a></nav>
+<main>
+<header><span class="tag">R334 &nbsp; / &nbsp; Classical memory · fixed scale t = 512</span>
+<h1>What did the observer keep?</h1>
+<p>In this model a sender stores two bits. A reader later asks for either one. The device returns a label. How many different messages must a classical sender be able to send to reproduce the results?</p>
+</header>
+<section id="controls"><div><div class="row"><label for="factor"><b>Pair parameter <i>I</i></b></label><output id="shown" for="factor"></output></div><input id="factor" type="range" min="0" max="1" step="0.001" value=".5"></div>
+<div role="group" aria-label="Preset parameter" id="keys"></div></section>
+<div id="panels">
+<article><span class="tag">Original record</span><h2>Keep all three labels</h2>
+<p>Was it the named site N, the other site O, or the third site C?</p>
+<div class="cost"><b id="full"></b><span aria-hidden="true"></span></div>
+<div class="row measure"><span>Full-label score W</span><b id="reward"></b></div>
+<p>Two symbols can score at most 38 points. This test adds eight weighted results.</p></article>
+<article><span class="tag">Binary record</span><h2>Save only yes or no</h2>
+<p>N means yes. Combining O and C into no erases one distinction.</p>
+<div class="cost"><b id="binary"></b><span aria-hidden="true"></span></div>
+<div class="row measure"><span>Mean recovery S</span><b id="score"></b></div>
+<p>Two symbols can recover at most 75% of requested bits. Three reach at most 87.5%.</p></article></div>
+<div id="result" aria-live="polite"><strong id="compare"></strong>
+<p>These are exact minimum message counts for this model at the selected setting. The sender transmits one symbol per trial. The reader chooses later. Both may share input-independent randomness, with no other channel.</p></div>
+<section><h2>Two rows predict a third</h2>
+<p class="note">Ask for the first bit. Each row gives the model probabilities for the three labels. The second question exchanges rows 01 and 10 using the same relative labels.</p>
+<div class="data">
+<table aria-label="First question probabilities"><thead><tr><th>Bits</th><th>N</th><th>O</th><th>C</th></tr></thead><tbody id="rows"></tbody></table>
+<aside><p>Use only the N probabilities on 01 and 11 to predict N on 00. The calculation below takes neither the slider setting nor the scale as input.</p>
+<div class="row"><span>Predicted 00</span><b id="pred"></b></div><div class="row"><span>Model 00</span><b id="actual"></b></div></aside>
+</div>
+<p class="note" style="margin-top:.8rem">These are simulated tables. The agreement checks a mathematical identity. Testing it in nature would require independently measured probabilities.</p>
+</section>
+<details><summary>How to read the scores and the prediction</summary>
+<p>The multiplier in the <a href="index.html">two-bit experiment</a> is 8 here, giving t = 8³. The slider sets I in the squared pair length a² + b² + 2Iab. Each label probability is its triangle angle divided by π. The setting 1 recovers the original experiment.</p>
+<p>Each code and question is equally likely. Guess 1 on N and 0 otherwise. Call the N probabilities in row order u, v, w, z. Then S = (2 − u − v + w + z) / 4. The <a href="Classical.md">cost proof</a> covers all eight conditional distributions. A score alone need not identify the message size for unrelated devices.</p>
+<p>W uses a separate points table. For the first question the rewards in N, O, C order are (7, 0, 6), (0, 9, 4), (4, 0, 5) and (3, 1, 0). Double the first question’s total expected points by symmetry. The 38-point test alone rules out two symbols for the full labels. The binary lower bound and matching coding constructions give the full classification.</p>
+<p>For the prediction use X = sin(πv/2) and Y = sin(πz/2). The <a href="Ratio.md">three-report identity</a> gives u = (2/π) arccos √(X² + XY + Y²). A sum above one would contradict the exact relation. Calculations use unrounded probabilities.</p>
+<p>At I = 0.501 the geometry already allows a fourth site to be inserted without changing the old shares. The binary score at this particular scale still lies below 75%. Geometry and a finite memory test can change at different settings.</p>
+</details>
+</main>
+<footer><span>Daniel John Murray · R334</span><a href="index.html">Play the two-bit experiment →</a></footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), labels=['00','01','10','11'],points=[[7,0,6],[0,9,4],[4,0,5],[3,1,0]];
+function report(a,b,c,i){
+ const ordinate=Math.sqrt((1-i*i)*((a*b)**2+(b*c)**2+(c*a)**2)+2*i*(1+i)*a*b*c*(a+b+c));
+ const angle=(x,y,z)=>Math.atan2(ordinate,x*x+i*(x*(y+z)-y*z))/Math.PI;
+ return [angle(a,b,c),angle(b,c,a),angle(c,a,b)];
+}
+function predict(v,z){
+ const x=Math.sin(Math.PI*v/2),y=Math.sin(Math.PI*z/2);
+ return 2/Math.PI*Math.acos(Math.sqrt(x*x+x*y+y*y));
+}
+function model(i){
+ const t=512,rows=[[t,t*t,1],[t,1,1],[1/t,t*t,1],[1/t,1,1]].map(q=>report(...q,i));
+ const [u,v,w,z]=rows.map(q=>q[0]);
+ const S=(2-u-v+w+z)/4,W=2*rows.reduce((a,p,j)=>a+p.reduce((b,x,k)=>b+x*points[j][k],0),0);
+ const binary=S<=.75?2:S<=.875?3:4;
+ return {rows,S,W,binary,full:Math.max(3,binary),pred:predict(v,z)};
+}
+function cost(id,n){
+ $(id).textContent=n+' symbols';
+ $(id).nextElementSibling.innerHTML='<i></i>'.repeat(n)+'<i class="off"></i>'.repeat(4-n);
+}
+const display=x=>x.toFixed(6);
+function draw(){
+ const i=Number($('factor').value),m=model(i);
+ $('shown').textContent=i.toFixed(3);
+ for(const b of $('keys').children)b.setAttribute('aria-pressed',String(Number(b.textContent)===i));
+ cost('full',m.full);cost('binary',m.binary);
+ $('reward').textContent=m.W.toFixed(4)+' pts';
+ $('score').textContent=(100*m.S).toFixed(4)+'%';
+ $('compare').textContent=m.full!==m.binary?'Keeping all three labels rules out a two-symbol explanation.':m.binary===3?'Both records require three symbols at this setting.':'Both records require four symbols, enough to send the two input bits.';
+ $('rows').innerHTML=m.rows.map((r,j)=>'<tr><th>'+labels[j]+'</th>'+r.map(x=>'<td>'+(x<.0000005?'&lt;0.000001':display(x))+'</td>').join('')+'</tr>').join('');
+ $('pred').textContent=display(m.pred);
+ $('actual').textContent=display(m.rows[0][0]);
+}
+for(const s of ['0','0.5','0.501','0.75','0.90','1']){
+ const b=document.createElement('button');b.textContent=s;
+ b.onclick=()=>{$('factor').value=s;draw()};$('keys').append(b);
+}
+$('factor').oninput=draw;draw();
+</script></body></html>

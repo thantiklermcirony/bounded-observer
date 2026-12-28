@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two observers, one missing fact · Bounded Observer R348</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1100px;padding:0 clamp(15px,4vw,44px);color:#142f41;background:#f7f6f1;font:16px/1.55 system-ui,sans-serif}
+a{color:#00645e;text-underline-offset:.2em}nav,footer{padding:20px 0;border-bottom:1px solid #b8c6c4;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:.9rem}nav strong{margin-right:auto}
+main{padding:18px 0}h1,h2,b{font-family:Georgia,serif;font-weight:400;letter-spacing:-.03em}h1{font-size:clamp(2.2rem,6vw,4.7rem);line-height:1.04;margin:14px 0}
+h2{font-size:clamp(1.65rem,3.4vw,2.55rem);line-height:1.12;margin:8px 0 14px}
+.lead{font-size:1.12rem;max-width:68ch}section{padding:28px 0 30px;border-top:1px solid #9cb3b0;margin-top:26px;display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(20px,4vw,56px)}
+section>*{min-width:0}p{margin:12px 0}small,.k{color:#365662}small{display:block;font-size:.89rem}.k{font-size:.76rem;font-weight:700;letter-spacing:.13em;color:#00615b}
+.panel{background:white;border:1px solid #d6dfdb;border-radius:8px;padding:clamp(12px,2.2vw,25px);align-self:start}label{display:flex;justify-content:space-between;align-items:baseline;gap:6px;font-weight:600;margin-top:16px}output,.num{font-variant-numeric:tabular-nums;color:#00625e;font-weight:700}input{accent-color:#006d66;width:100%;margin:6px 0 2px;min-height:28px}
+.marks{display:flex;justify-content:space-between;font-size:.82rem;color:#41606c}svg{display:block;width:100%;height:auto;max-width:485px;margin:auto}svg text{font-size:13px;fill:#193548}
+.metrics{display:flex;flex-wrap:wrap;gap:8px 26px;margin-bottom:12px}.metrics b{display:block;font-size:1.65rem;line-height:1.3;color:#00615b;font-variant-numeric:tabular-nums}
+#verdict,#reason{border-left:3px solid #b4522d;padding-left:12px;min-height:3.2em}#bars{height:118px;display:flex;align-items:end;gap:5px;background:linear-gradient(#d7e2df,#d7e2df) 0 50% / 100% 1px no-repeat;border-bottom:1px solid #a6bdb8;margin-top:12px}.bar{flex:1;background:#b44a25;min-height:3px;border-radius:2px 2px 0 0}.flat{background:#05776f}
+#states{display:flex;gap:5px;flex-wrap:wrap;margin:18px 0 24px}#states span{font-size:1.04rem;width:38px;text-align:center;border-radius:5px;padding:8px 0;background:#e0eeea;color:#00615c}#states .last{box-shadow:inset 0 -4px #ac4620;background:#f9e5d6;color:#893016}
+button,select{font:inherit;padding:8px 11px;background:white;color:#005953;border:1px solid #95b5ad;border-radius:5px;cursor:pointer;max-width:100%}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #b44a25;outline-offset:3px}button:hover{background:#eff7f2}footer{border-top:1px solid #b8c6c4;border-bottom:none;margin-bottom:22px}
+@media(max-width:740px){section{grid-template-columns:1fr;padding:18px 0;}h1{margin-top:6px}nav strong{width:100%}main{padding-top:12px}.panel{padding:15px}.metrics b{font-size:1.5rem}}
+
+.path{display:grid;grid-template-columns:1fr 1.5fr 1fr;align-items:center;gap:6px;text-align:center;margin:16px 0;padding-bottom:2px;font-weight:600}.operator{display:block;border-radius:5px;background:#d9ede7;color:#005b55;padding:11px 3px}.operator.bob{background:#fae6d8;color:#9f4118}
+.bridge{border-bottom:2px solid #b5c9c8;font-size:13px;color:#315662}.rail{position:relative;height:8px;border-radius:9px;background:linear-gradient(90deg,#ba562a,#e4e2d9 50%,#06746b);margin:18px 6px 8px}.rail span{position:absolute;top:-5px;left:50%;transform:translateX(-50%);width:18px;height:18px;background:#122e3e;border-radius:9px;border:2px solid white;box-shadow:0 0 0 1px #29404b}
+.hrow{display:flex;flex-wrap:wrap;gap:3px;margin:5px 0 12px}.hrow span{width:26px;text-align:center;border-radius:4px;background:#d9ede7;color:#144438;font-size:18px}.hrow span.bad{background:#f8dfd0;color:#933819}.btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.btns button{font-size:14px}
+#gap{font-weight:650;color:#143949}#info{min-height:3em}
+</style><meta name="description" content="Identical individual readings can hide differences that appear when two actions are applied in opposite orders.">
+<!-- discovery:start -->
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R348/">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R348/">
+<meta property="og:title" content="Two observers, one missing fact · Bounded Observer R348">
+<meta property="og:description" content="Identical individual readings can hide differences that appear when two actions are applied in opposite orders.">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Two observers, one missing fact · Bounded Observer R348">
+<meta name="twitter:description" content="Identical individual readings can hide differences that appear when two actions are applied in opposite orders.">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta name="twitter:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R348/",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R348/",
+ "name": "Two observers, one missing fact · Bounded Observer R348",
+ "description": "Identical individual readings can hide differences that appear when two actions are applied in opposite orders.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ },
+ "dateModified": "2026-12-29"
+}
+</script>
+<!-- discovery:end -->
+</head>
+<body><div style="font:500 14px/1.5 system-ui;padding:9px 4%;background:#123f38;color:white"><a style="color:white;text-decoration:underline" href="../../records.html#R348">← R348 · All studies</a> &nbsp; / &nbsp; <a style="color:white;text-decoration:underline" href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-29/Inside-R348/index.html">Source</a></div><nav><strong>BOUNDED OBSERVER &nbsp; / &nbsp; R348</strong><a href="Sharp.pdf">Paper ↗</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-29/Inside-R348/Overview.md">Whole programme</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-29/Inside-R348/Checks.md">Reproduce</a></nav>
+<main><h1>Two observers, one missing fact</h1>
+<p class="lead">Alice and Bob have each mastered their own instruments. Would putting their notebooks together reveal whether they act on separate parts of the world?</p>
+<small>Two idealized experiments. All results below are calculated from the models.</small>
+<section><div><div class="k">01 &nbsp; / &nbsp; THE JOINT TEST</div>
+<h2>Try the same two operations in opposite orders</h2>
+<p>Move the slider to change how the two sets of controls are related. Every comparison Alice can make alone stays the same. So does every comparison Bob can make alone. Even all the single-step overlaps stay fixed.</p>
+<label for="angle">Relative angle θ <output id="degrees" for="angle"></output></label>
+<input type="range" id="angle" min="0" max="90" value="60"><div class="marks"><span>0°</span><span>45°</span><span>90°</span></div>
+<div class="btns"><button id="start">Separate controls</button><button id="opposite">Opposite sign</button></div>
+<p><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-29/Inside-R348/Together.md">See the four operations</a> · <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-29/Inside-R348/sparse.txt">Exact cases</a></p></div>
+<div class="panel"><div class="k">BOTH PRIVATE NOTEBOOKS STAY FIXED</div>
+<div class="path"><span class="operator">Alice</span><span class="bridge">then →</span><span class="operator bob">Bob</span></div>
+<div class="path"><span class="operator bob">Bob</span><span class="bridge">then →</span><span class="operator">Alice</span></div>
+<div class="metrics"><div><small>Order comparison</small><b id="overlap"></b></div><div><small>Chance of a + sign</small><b id="prob"></b></div></div>
+<div class="rail"><span id="point"></span></div><div class="marks"><span>−1</span><span>0</span><span>+1</span></div>
+<p id="verdict" aria-live="polite"></p><small>The two paths are compared coherently. Separate output counts can miss the relative sign. The mean sign is cos(2θ).</small></div></section>
+<section><div><div class="k">02 &nbsp; / &nbsp; THE LAST NECESSARY CALL</div>
+<h2>When is agreement enough?</h2>
+<p>Each machine has a hidden row of fair bits. Both show the sign of the leading bit and move it to the back. The second machine flips that bit as it moves. Use the same starting row to compare possible outcomes.</p>
+<label for="memory">Hidden bits m <output id="m" for="memory"></output></label>
+<input type="range" id="memory" min="1" max="10" value="4">
+<label for="calls">Calls made <output id="n" for="calls"></output></label>
+<input type="range" id="calls" min="1" max="5" value="4">
+<div class="btns"><button id="advance">One more call</button><button id="again">Change starting row</button></div>
+<p><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-29/Inside-R348/Sharp.md">Proof of the sharp bound</a> · <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-29/Inside-R348/last.txt">Exact checks</a></p></div>
+<div class="panel">
+<small>Machine A · repeat</small><div class="hrow" id="pathA"></div>
+<small>Machine B · flip on return</small><div class="hrow" id="pathB"></div>
+<div class="metrics"><div><small>Current record rank</small><b id="rank"></b></div><div><small>First equality</small><b id="limit"></b></div></div>
+<p id="gap" aria-live="polite"></p><p id="info"></p><small>The rank counts independent directions across the whole distribution. The displayed rows are one paired illustration. Exact tables contain all coherent comparisons.</small></div></section>
+<section><div><div class="k">03 &nbsp; / &nbsp; WHAT REMAINS UNKNOWN</div><h2>Knowing every answer still leaves a choice of clock</h2></div><div>
+<p>Equal-duration tests can reconstruct how the accessible operations change. A hidden motion common to both paths can cancel. Comparing different durations can recover the missing phase information if a stable reference is available.</p>
+<p><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-29/Inside-R348/Returns.md">From the founding law</a> · <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-29/Inside-R348/Cycles.md">What the clock hides</a></p></div></section>
+</main>
+<footer><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-29/Inside-R348/README.md">Study guide</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-29/Inside-R348/Return.lean">Machine-checked theorem</a><a href="../Inside-R347/index.html">Earlier memory model</a></footer>
+<script>
+const el=id=>document.getElementById(id),put=(id,value)=>el(id).textContent=value;
+function order(){
+  let a=+el('angle').value, y=Math.cos(a*Math.PI/90);
+  put('degrees',a+'°');put('overlap',y.toFixed(4));put('prob',(50*(1+y)).toFixed(2)+'%');
+  el('point').style.left=50*(y+1)+'%';
+  put('verdict',a===0?'Both orders coincide. In this family the two sets of controls act on separate factors.':a===90?'The sign reverses with certainty. The private comparisons still have not changed.':'The order matters. These two sets of controls cannot represent separate tensor factors in this model.');
+}
+el('angle').oninput=order;el('start').onclick=()=>{el('angle').value=0;order()};el('opposite').onclick=()=>{el('angle').value=90;order()};
+let seed=341;
+function clock(){
+  const m=+el('memory').value;el('calls').max=m+1;
+  let n=+el('calls').value;
+  put('m',m);put('n',n);put('limit','Call '+(m+1));put('rank',2**Math.min(n,m));
+  for(let j=0;j<2;j++){
+    const path=el(j?'pathB':'pathA');path.replaceChildren();
+    for(let i=0;i<n;i++){
+      let k=((seed>>(i%m))&1)^(i>=m?j:0), box=document.createElement('span');box.textContent=k?'−':'+';
+      if(i===m)box.className='bad';path.append(box)
+    }
+  }
+  const end=n>m;
+  put('advance',end?'Back to the first call':'One more call');
+  put('gap',end?'The first and last signs agree in A and disagree in B.':'No experiment using only these calls can tell the machines apart.');
+  put('info',end?'Each rank stayed fixed. The full tables now disagree, and each determines its own later predictions.':'The complete records agree so far. The rank still doubles with each call. Try call '+(m+1)+'.');
+}
+el('memory').oninput=()=>{el('calls').max=+el('memory').value+1;el('calls').value=el('memory').value;clock()};
+el('calls').oninput=clock;
+el('advance').onclick=()=>{el('calls').value=+el('calls').value>+el('memory').value?1:+el('calls').value+1;clock()};
+el('again').onclick=()=>{seed=(seed*73+91)%1024;clock()};
+order();clock();
+</script></body></html>

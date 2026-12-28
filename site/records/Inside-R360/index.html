@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When the question arrives · Bounded Observer R360</title>
+<style>
+:root{--ink:#142f45;--paper:#f5f4ee;--line:#cbd9da;--sea:#006760;--pale:#e4f4eb;--rust:#983717;--amber:#ffecd9;--gray:#496374;--serif:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}body{background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums;margin:0}
+main{max-width:1136px;margin:auto;padding:22px clamp(12px,4vw,48px) 36px}
+header,footer,nav,.inline,.row,.brand,.buttons,.measure,.footmarks{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+header,.row,.measure,.footmarks{justify-content:space-between}header{padding-bottom:14px;border-bottom:1px solid #a5baba}
+nav,footer{gap:15px;font-size:14px}footer{border-top:1px solid #a5baba;padding-top:17px;margin-top:30px}
+h1,h2,h3,figure,p{margin:0}h1,h2,h3,.large,.headline{font-family:var(--serif);line-height:1.1;letter-spacing:-.025em}
+h1{font-size:clamp(37px,5.4vw,63px);margin:25px 0 12px}h2{font-size:clamp(27px,3.3vw,37px);margin:6px 0 12px}h3{font-size:23px;margin-bottom:8px}
+.lead{font-size:clamp(17px,2vw,20px);line-height:1.45;max-width:820px}.muted,.fine,figcaption,details p{font-size:14px;color:var(--gray)}.meta{margin:12px 0;font-size:13px;color:var(--gray)}
+.brand,.eyebrow{color:var(--sea);font-weight:750;font-size:12px;letter-spacing:.105em;text-transform:uppercase}
+section{margin-top:34px}section:first-of-type{margin-top:23px}.intro{max-width:855px}
+a,summary{color:var(--sea);text-underline-offset:3px;font-weight:580}a:hover,summary:hover{color:var(--rust)}
+button,input{font:inherit;cursor:pointer}button{color:var(--ink);background:white;font-weight:650;border:1px solid #a6beba;font-size:14px;border-radius:8px;padding:9px 14px}
+button:hover{background:var(--pale)}button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ec7f21;outline-offset:3px}
+input[type=range]{width:100%;min-width:0;margin:6px 0;height:25px;accent-color:var(--sea)}.buttons{gap:7px;margin:14px 0}
+.columns,.hero,.third{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.hero{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+.card,.banner{border:1px solid var(--line);border-radius:15px;background:#fff;padding:clamp(15px,2vw,24px);min-width:0}
+.card .eyebrow{margin-bottom:9px}
+.timeline{background:#11364a;color:white;border:0;display:flex;flex-direction:column;justify-content:center}
+.timeline .eyebrow{color:#a7e8d8}.timeline figcaption{color:#d4e5e8;margin:3px 0 0}
+svg{display:block;width:100%;height:auto;margin:auto}svg text{font-family:system-ui,sans-serif}
+.timeline svg{max-width:540px}.timeline text{fill:#fdfefd;font-size:16px;font-weight:580}.timeline .tiny{font-size:14px;fill:#b7ddd9}.timeline .q{font:700 17px var(--serif);fill:#14334a;text-anchor:middle}
+.large{font-size:clamp(28px,3.3vw,39px);font-weight:600;color:var(--sea);overflow-wrap:anywhere}
+.headline{font-size:clamp(21px,2.45vw,28px);font-weight:600;color:#165854}
+.meter{background:#ebf0ef;height:10px;border-radius:10px;overflow:hidden;margin:8px 0 13px}
+.meter span{display:block;height:100%;background:var(--sea);border-radius:10px}.meter .later{background:#26597d}
+.measure{align-items:baseline;gap:5px 8px;margin-top:14px}.measure strong{font-size:14px}.measure b{font-size:19px;color:var(--sea)}
+#lateEndpoint{color:#245278}.blurb{font-size:15px;line-height:1.45;margin-top:9px}
+.result,.banner{background:var(--pale);border-radius:11px;padding:15px 18px;margin-top:15px;border:0}
+.result[data-state=stop],.banner[data-state=stop]{background:var(--amber)}.result[data-state=stop] .headline,.banner[data-state=stop] .headline{color:var(--rust)}
+.banner[data-state=open]{background:#e6edf9}.banner[data-state=open] .headline{color:#254777}
+.result p,.banner p{margin:5px 0 0;font-size:15px}.cert{font-weight:670;overflow-wrap:anywhere}
+details{padding:14px 0 8px;border-bottom:1px solid #c6d5d2}summary{cursor:pointer}details p{margin:8px 0 5px;max-width:900px}
+.matrix{display:grid;grid-template-columns:25px repeat(3,minmax(0,1fr));gap:7px;margin-top:17px;align-items:stretch}
+.axis{place-self:center;font-size:14px;font-weight:650}.entry{background:#edf5f1;border-radius:8px;padding:9px;min-width:0;text-align:center}
+.entry.minus{background:var(--amber)}.entry.zero{background:#f0f2f5}
+.entry output{font-weight:690;color:var(--sea);font-size:21px}.entry.minus output{color:var(--rust)}.entry.zero output{color:var(--gray)}
+.entry.minus input{accent-color:var(--rust)}.entry input{display:block;margin:6px 0 2px}
+.compact{gap:6px}.compact button{font-size:13px;padding:7px 10px}
+.readout{border-top:1px solid var(--line);padding-top:12px;margin-top:15px}
+.readout div{display:flex;justify-content:space-between;flex-wrap:wrap;gap:5px 12px;padding:3px 0;font-size:15px}
+.readout b{overflow-wrap:anywhere}.math{font-size:15px;color:var(--gray);margin-top:8px}
+.plot{max-width:444px;margin:3px auto}.plot text{font-size:14px;fill:var(--gray);font-weight:550}.plot .m{font-size:15px;fill:var(--ink)}
+.third{margin-top:15px;grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr)}
+.triples{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;max-width:245px;margin:14px auto}
+.triples b{padding:9px 0;text-align:center;border-radius:5px;background:#ecf1f3;color:#405563}
+.triples b.on{color:white;background:var(--sea)}.triples b.off{color:#5a6f7b;background:#fff;border:1px dashed #99aeb5}
+.footmarks{font-size:13px;color:var(--gray)}.code{font-family:var(--serif);font-weight:650}
+.scale{height:16px;border-radius:8px;position:relative;background:linear-gradient(to right,#efab85 0 62.49535%,#c6d7f3 62.49535% 79.34269%,#82cbb6 79.34269% 100%);margin:20px 0 4px}
+.pin{position:absolute;width:4px;height:29px;border-radius:1px;background:var(--ink);top:-6px;margin-left:-2px;box-shadow:0 0 0 1px #fff}
+.legend{display:flex;flex-wrap:wrap;gap:5px 13px;font-size:13px;color:var(--gray);margin-top:10px}.legend i{display:inline-block;width:13px;height:11px;border-radius:2px;margin-right:4px}.smallhead{font-size:15px;font-weight:650}
+@media(max-width:850px){main{max-width:730px}.hero,.columns,.third{grid-template-columns:minmax(0,1fr)}.timeline svg{max-width:495px}.third{gap:11px}.triples b{padding:6px 0}.meter{max-width:100%}}
+@media(max-width:560px){main{padding-top:12px}h1{margin-top:18px}.card{padding:14px}.eyebrow,.brand{font-size:11px}.buttons{gap:6px}button{font-size:13px;padding:9px 11px}.compact button{font-size:12px;padding:8px 9px}.entry{padding:7px}.entry output{font-size:18px}.matrix{gap:5px;grid-template-columns:18px repeat(3,minmax(0,1fr))}.timeline{padding:14px 9px}.timeline figcaption,.timeline .eyebrow{padding:0 6px}.plot text{font-size:16px}.timeline .tiny{font-size:16px}.timeline text{font-size:17px}.readout div{font-size:14px}.result,.banner{padding:13px}.hero,.columns{gap:12px}section{margin-top:26px}}
+@media print{*{print-color-adjust:exact}body{background:white}.card,.banner{break-inside:avoid}}
+</style>
+<meta name="description" content="The same answer sheets can cost different amounts of shared preparation depending on when the observers receive their questions.">
+<!-- discovery:start -->
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R360/">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R360/">
+<meta property="og:title" content="When the question arrives · Bounded Observer R360">
+<meta property="og:description" content="The same answer sheets can cost different amounts of shared preparation depending on when the observers receive their questions.">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="When the question arrives · Bounded Observer R360">
+<meta name="twitter:description" content="The same answer sheets can cost different amounts of shared preparation depending on when the observers receive their questions.">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta name="twitter:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R360/",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R360/",
+ "name": "When the question arrives · Bounded Observer R360",
+ "description": "The same answer sheets can cost different amounts of shared preparation depending on when the observers receive their questions.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ },
+ "dateModified": "2026-12-29"
+}
+</script>
+<!-- discovery:end -->
+</head>
+<body><div style="font:500 14px/1.5 system-ui;padding:9px 4%;background:#123f38;color:white"><a style="color:white;text-decoration:underline" href="../../records.html#R360">← R360 · All studies</a> &nbsp; / &nbsp; <a style="color:white;text-decoration:underline" href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-29/Inside-R360/index.html">Source</a></div>
+<main>
+<header>
+<div class="brand"><svg style="width:40px" viewBox="0 0 40 27" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 7h38M1 20h38M20 7v13"/><circle fill="#f5f4ee" cx="10" cy="7" r="4"/><circle fill="#f5f4ee" cx="30" cy="20" r="4"/></g></svg>Bounded Observer &nbsp; / &nbsp; R360</div>
+<nav><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-29/Inside-R360/README.md">Study guide</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-29/Inside-R360/Seed.md">Shared resources</a></nav>
+</header>
+<h1>When the question arrives</h1>
+<p class="lead">Two observers bring back identical answer sheets. In one experiment they knew their questions while they could still interact. In the other they learned them afterwards. What did they have to prepare together?</p>
+<p class="meta">Interactive model · Calculated examples · No measurements or uploaded data</p>
+<noscript>Enable JavaScript to use the controls. The linked papers give the full calculations.</noscript>
+<section aria-labelledby="start">
+<div class="eyebrow">01 &nbsp; / &nbsp; The same four correlations</div>
+<h2 id="start">Change what they already share</h2>
+<p class="intro">Each side answers one of two questions with a fair + or − sign. For three question pairs the signs agree about 85.36% of the time. For the fourth they disagree just as often. Hold those probabilities fixed.</p>
+<div class="buttons" role="group" aria-label="Initial resources">
+<button data-start="product" aria-pressed="true">Independent start</button>
+<button data-start="seed" aria-pressed="false">Free shared classical seed</button>
+<button data-start="pair" aria-pressed="false">Free entangled pair</button>
+</div>
+<div class="hero">
+<figure class="card timeline">
+<div class="eyebrow">Time moves to the right</div>
+<svg viewBox="0 0 456 245" role="img" aria-labelledby="timeTitle timeDesc">
+<title id="timeTitle">Order of contact and setting choices</title>
+<desc id="timeDesc">In the upper timeline the observers know their questions before contact ends. In the lower timeline the contact has ended before either question is chosen.</desc>
+<g fill="#1e5965"><rect x="138" y="33" width="117" height="70" rx="7"/><rect x="138" y="163" width="117" height="70" rx="7"/></g>
+<g stroke="#b7ddd9" stroke-width="1.6" fill="none">
+<path d="M31 52H417M31 84H417M31 182H417M31 214H417"/>
+<path d="M411 47l7 5-7 5m0 22 7 5-7 5m0 88 7 5-7 5m0 22 7 5-7 5"/>
+<path d="M255 30v77M255 160v77" stroke-dasharray="3 3"/>
+</g>
+<g fill="#b0ebd8"><circle cx="196" cy="52" r="5"/><circle cx="196" cy="84" r="5"/><circle cx="196" cy="182" r="5"/><circle cx="196" cy="214" r="5"/></g>
+<path d="M196 52V84M196 182V214" stroke="#b0ebd8" stroke-width="4"/>
+<g fill="#ffe0ab"><circle cx="82" cy="52" r="13"/><circle cx="82" cy="84" r="13"/><circle cx="319" cy="182" r="13"/><circle cx="319" cy="214" r="13"/></g>
+<text x="7" y="57">A</text><text x="7" y="89">B</text><text x="7" y="187">A</text><text x="7" y="219">B</text>
+<text class="q" x="82" y="58">?</text><text class="q" x="82" y="90">?</text><text class="q" x="319" y="188">?</text><text class="q" x="319" y="220">?</text>
+<text x="6" y="19">Early</text><text class="tiny" x="196" text-anchor="middle" y="19">Contact</text><text class="tiny" x="369" y="19">Answers</text>
+<text x="6" y="149">Late</text><text class="tiny" x="196" text-anchor="middle" y="149">Contact</text><text class="tiny" x="369" y="149">Answers</text>
+<g fill="#e6f5f5"><rect x="425" y="46" width="12" height="12" rx="2"/><rect x="425" y="78" width="12" height="12" rx="2"/><rect x="425" y="176" width="12" height="12" rx="2"/><rect x="425" y="208" width="12" height="12" rx="2"/></g>
+</svg>
+<figcaption>Gold circles mark the two independent questions. Only the shaded window permits interaction. After it closes, each side acts locally.</figcaption>
+</figure>
+<article class="card" aria-live="polite">
+<div class="eyebrow">Least interaction &nbsp; / &nbsp; radians</div>
+<div class="large" id="ratio"></div>
+<div class="measure"><strong>Early questions</strong><b id="earlyEndpoint"></b></div>
+<div class="meter"><span id="earlyBar"></span></div>
+<div class="measure"><strong>Late questions</strong><b id="lateEndpoint"></b></div>
+<div class="meter"><span id="lateBar" class="later"></span></div>
+<p id="price" class="blurb"></p>
+</article>
+</div>
+<div class="banner" id="certificate" hidden>
+<div class="eyebrow">Certified interval for the early minimum</div>
+<p class="cert">0.21522385 &lt; tan θ<sub>min</sub> &lt; 0.21522386</p>
+<p>The endpoints in radians round to 0.21199010989 and 0.21199011944. The strict certificate is on the tangent. A rational cover excludes the lower value and a construction beats the target at the upper value. <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-29/Inside-R360/Seed.md">Proof</a> · <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-29/Inside-R360/seed.py">Certificate</a></p>
+<div class="buttons compact"><button id="replay">Replay the integer proof</button></div>
+<p role="status" id="replayResult">This checks the two tangent endpoints locally. No floating-point search is needed.</p>
+<details><summary>What is being checked?</summary>
+<p>Condition on the common classical label and delete contact. The remaining local answers can be biased. The early optimization reduces to a square of two such biases. The label lets the devices convert their best CHSH sum into the required unbiased table. The target sum is 2√2.</p>
+<p>At the lower endpoint, each square root √(1 − z²) is bounded above by a tangent at the center of a rectangle. This makes the bound affine in each variable separately, so checking its four corners suffices. Subdivide until every rectangle is excluded. At the upper endpoint just one feasible pair of biases, 0.145107 and 0.882387, suffices. Integer square roots provide the conservative rounding for both comparisons. This checks the arithmetic after the physical reduction in the proof.</p>
+</details>
+</div>
+<details><summary>Which physical resources count?</summary>
+<p>Use ordinary finite quantum theory with a fixed division of the apparatus. Count θ = ∫‖J(t)‖<sub>op</sub> dt / ℏ, where J couples the sides. Local operations are free. A larger interaction can take less time, so the angle alone gives no elapsed duration. Every run counts. Both questions are freely chosen independently of the apparatus.</p>
+<p>The displayed sign products have means <i>q</i>, <i>q</i>, <i>q</i>, −<i>q</i>, with <i>q</i> = 1/√2. The ordinary CHSH sum is 2√2. In the early version joint control can depend on the questions, including communication during contact. In the late version all shared preparation precedes both choices. Answers alone cannot establish this timing.</p>
+<p>An independent start includes all costs of creating shared correlations. A classical seed gives the sides a shared random label before contact, independent of the questions, with a product start conditional on the label and the same budget in every branch. A free maximally entangled pair changes the starting resource again. Read <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-29/Inside-R360/Early.md">early control</a>, <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-29/Inside-R360/Late.md">late control</a> and <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-29/Inside-R360/Seed.md">classical coordination</a>.</p>
+</details>
+</section>
+<section aria-labelledby="toolTitle">
+<div class="eyebrow">02 &nbsp; / &nbsp; Independent start only</div>
+<h2 id="toolTitle">Find the cost of a different answer sheet</h2>
+<p class="intro">Alice can receive two questions and Bob three. Set each correlation to a number from −1 to +1. Zero means equal chances of agreement and disagreement. Both individual signs stay fair. This calculator always charges for every shared resource.</p>
+<div class="buttons compact" id="examples" role="group" aria-label="Example correlations">
+<button data-pick="mixed">Uneven table</button><button data-pick="two">Two matching rows</button><button data-pick="bell">CHSH at 0.70</button><button data-pick="perfect">Perfect pattern</button><button data-pick="same">Identical rows</button><button data-pick="zero">All zero</button>
+</div>
+<div class="columns">
+<article class="card">
+<div class="eyebrow">Alice ↓ &nbsp; / &nbsp; Bob →</div>
+<h3>Choose six correlations</h3>
+<p class="muted">Each setting pair must be achievable within the same interaction budget. Use the arrow keys for steps of 0.01.</p>
+<div id="controls" class="matrix"></div>
+<div class="readout"><div><span>Least early cost</span><b id="early"></b></div><div><span>Least late cost</span><b id="late"></b></div></div>
+<div class="result" id="finding" aria-live="polite"><div class="headline" id="verdict"></div><p id="note"></p></div>
+</article>
+<article class="card">
+<div class="eyebrow">Geometry of the correlations</div>
+<h3>Can one angle fit all three columns?</h3>
+<p class="muted">Each column permits a range of alignments η between Alice’s two unit vectors. All three must admit the same value. Change the allowed vector length <i>h</i> to compare the ranges.</p>
+<div class="buttons compact" role="group" aria-label="Test factor length"><button data-h="early">Early scale</button><button data-h="best">Minimum h</button><button data-h="cap">Ceiling 1</button></div>
+<svg id="intervals" class="plot" viewBox="0 0 420 160" role="img" aria-label="Allowed alignment ranges"></svg>
+<div class="fine" id="intervalNote"></div>
+<div class="readout"><div><span>Exact minimum <i>h</i>²</span><b id="square"></b></div><div><span>One optimal η</span><b id="alignment"></b></div></div>
+</article>
+</div>
+<details><summary>How the exact two-row calculation works</summary>
+<p>The early cost is half the arcsine of the largest absolute entry. For a late table write its entries as dot products of two unit row vectors with three column vectors. Minimize the largest column length <i>h</i>. In the unbiased two-row case this is the factorization norm γ₂. A value greater than 1 makes the late table impossible. Otherwise the late cost is half the arcsine of <i>h</i>. The chart’s early scale is the largest absolute entry. It need not be sufficient for the late table.</p>
+<p>For a column (a, b), its shortest squared length at alignment η is (a² + b² − 2ηab)/(1 − η²). If η = ±1 the column must have b = ±a and then its cost is a². The least maximum lies at an endpoint, a stationary point of an active column, or a crossing of two active columns. In the interior, stationary points use the smaller absolute entry divided by the larger, keeping their signs. Crossings solve a linear equation because the denominators are equal. Identical columns of this formula only need one copy. The all-zero table permits every η.</p>
+<p>The page checks this complete finite list with integer fractions for all six sliders. It compares exact squared lengths before rounding their angles for display. The picture uses rounded coordinates. A common point at <i>h</i> greater than 1 solves the vector problem but does not make the table physically achievable. See <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-29/Inside-R360/Late.md">the quantum derivation</a>.</p>
+</details>
+</section>
+<section aria-labelledby="threeTitle">
+<div class="eyebrow">03 &nbsp; / &nbsp; A third late question</div>
+<h2 id="threeTitle">Every pair fits. Does the whole table fit?</h2>
+<p class="intro">Start independently. Matching questions have correlation 0.7 and all other pairs have zero correlation. The signs are individually unbiased. Keep any two rows and the minimum is ½ arcsin(0.7), about 0.38770 radians. Now require all three rows from one preparation.</p>
+<div class="third">
+<article class="card">
+<h3>The extra row</h3>
+<div class="buttons compact" role="group" aria-label="Number of rows"><button data-rows="2">Two rows</button><button data-rows="3">All three rows</button></div>
+<div class="triples" id="identity" role="img" aria-label="Three by three correlation table"></div>
+<p class="muted" id="thirdText"></p>
+</article>
+<article class="card">
+<div class="row"><label for="angle" class="smallhead">Interaction budget</label><output class="smallhead" id="theta" for="angle"></output></div>
+<div class="scale" id="scale" aria-hidden="true"><i class="pin" id="marker"></i></div>
+<div class="footmarks"><span>0.35 rad</span><span>0.51 rad</span></div>
+<input type="range" id="angle" min="3500" max="5100" value="4600" step="1">
+<div class="legend"><span><i style="background:#efab85"></i>Excluded</span><span id="openKey"><i style="background:#c6d7f3"></i>Unresolved</span><span><i style="background:#82cbb6"></i>Achievable</span></div>
+<div class="buttons compact" role="group" aria-label="Interaction budget examples"><button data-t="3900">0.39</button><button data-t="4400">0.44</button><button data-t="4600">0.46</button><button data-t="4800">0.48</button></div>
+<div class="banner" id="thirdResult" aria-live="polite"><div class="headline" id="status"></div><p id="thirdNote"></p></div>
+</article>
+</div>
+<details><summary>What has been proved about the missing interval?</summary>
+<p>With all three rows, every finite apparatus needs strictly more than arccos √(30/37), about 0.44999256 radians. A pair of three-level systems realizes the table at arccos(2221/2500), about 0.47694830 radians. The exact infimum remains open. The upper endpoint is a working construction. The lower endpoint is excluded.</p>
+<p>The lower exclusion also holds when each raw sign product mean is within 0.002 of its target and each local mean is within 0.001 of zero. The two-row and three-level examples here use the exact table. The tolerances concern probabilities, with no sample-based guarantee. Counting questions does not determine spatial dimension.</p>
+<p><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-29/Inside-R360/Three.md">First exclusion</a> · <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-29/Inside-R360/Plane.md">Sharper lower bound</a> · <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-29/Inside-R360/Qutrit.md">Three-level construction</a></p>
+</details>
+</section>
+<footer><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-29/Inside-R360/README.md">Guide</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-29/Inside-R360/Early.md">Early</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-29/Inside-R360/Late.md">Late</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-29/Inside-R360/Seed.md">Shared seed</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-29/Inside-R360/Three.md">Third question</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-29/Inside-R360/Plane.md">Projection</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-29/Inside-R360/Qutrit.md">Three levels</a></footer>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const buttons=(name,value)=>document.querySelectorAll('[data-'+name+']').forEach(b=>b.setAttribute('aria-pressed',b.dataset[name]===String(value)));
+function wire(name,fn){document.querySelectorAll('[data-'+name+']').forEach(b=>b.onclick=()=>fn(b.dataset[name]))}
+function start(resource){
+  buttons('start',resource);
+  const independent=resource==='product', free=resource==='pair';
+  el('certificate').hidden=resource!=='seed';
+  el('ratio').textContent=independent?'Twice the cost':free?'Zero new cost':'About 3.705 times';
+  el('earlyEndpoint').textContent=independent?'π/8 ≈ 0.39270':free?'0':'≈ 0.2119901';
+  el('lateEndpoint').textContent=free?'0':'π/4 ≈ 0.78540';
+  el('earlyBar').style.width=independent?'50%':free?'0%':(400*Math.atan(.215223855)/Math.PI)+'%';
+  el('lateBar').style.width=free?'0%':'100%';
+  el('price').textContent=independent?
+    'With both devices initially independent, delaying the questions doubles the least interaction needed for this table. The elapsed times could still differ in either direction.':
+    free?'A maximally entangled pair supplied in advance lets the observers reproduce all four correlations using only local readings. Its preparation is outside this budget.':
+    'Unlimited shared random bits lower the early cost. The late cost is unchanged at this endpoint. The displayed factor is rounded from the certified interval below.';
+}
+wire('start',start);start('product');
+
+// Independent integer replay of the tangent certificate in Seed.md.
+// Use the common denominators of each dyadic box, with all radical lower
+// enclosures scaled to the same 15 decimal places. No angle rounding enters.
+function certify(){
+  const unit=10n**15n;
+  function radical(a,b){
+    if(a<0n||a>=b)throw Error('Point outside the radical domain.');
+    const target=(b*b-a*a)*unit*unit/(b*b);
+    let lo=0n,hi=unit+1n;
+    while(hi-lo>1n){
+      const mid=(lo+hi)/2n;
+      if(mid*mid<=target)lo=mid;else hi=mid;
+    }
+    if(lo===0n||lo*lo>target||hi*hi<=target)throw Error('Radical enclosure failed.');
+    return lo;
+  }
+  function angles(N){
+    const D=10n**8n;
+    return [D*D-N*N,2n*N*D,D*D+N*N];
+  }
+  const [l,p,q]=angles(21522385n);
+  let leaves=0,deepest=0;
+  function cover(i,j,depth){
+    if(depth>24)throw Error('Unresolved rectangle.');
+    const b=q*(2n**BigInt(depth)),b2=b*b;
+    const x=l*(2n*i+1n),y=l*(2n*j+1n);
+    const u=radical(x,2n*b),v=radical(y,2n*b),w=radical(x*y,4n*b2);
+    const den=4n*b2*b2*q*u*v*w;
+    let ok=true;
+    for(const a of [l*i,l*(i+1n)])for(const c of [l*j,l*(j+1n)]){
+      const basic=4n*b2*(q*b2+l*((a+c)*b-a*c))*u*v*w;
+      const tangent=2n*b2*((2n*b2-x*a)*v*w+(2n*b2-y*c)*u*w)+(4n*b2*b2-x*y*a*c)*u*v;
+      const num=basic+p*unit*tangent;
+      if(num<=0n||num*num>=8n*den*den)ok=false;
+    }
+    if(ok){leaves++;deepest=Math.max(deepest,depth);return}
+    for(const di of [0n,1n])for(const dj of [0n,1n])cover(2n*i+di,2n*j+dj,depth+1);
+  }
+  cover(0n,0n,0);
+  const [L,P,Q]=angles(21522386n),a=145107n,b=882387n,D=10n**6n;
+  const witness=(Q*D*D+L*((a+b)*D-a*b))*unit+
+    P*D*D*(radical(a,D)+radical(b,D)+radical(a*b,D*D));
+  const den=Q*D*D*unit;
+  if(a>=b||b*Q>=L*D||witness*witness<=8n*den*den)throw Error('Upper endpoint not certified.');
+  return {leaves,deepest};
+}
+el('replay').onclick=()=>{
+  try{
+    const {leaves,deepest}=certify();
+    el('replayResult').textContent='Verified. '+leaves+' rectangles cover the full lower search region, reaching depth '+deepest+'. The upper witness exceeds 2√2.';
+  }catch(error){el('replayResult').textContent='Check incomplete. '+error.message}
+};
+function gcd(a,b){
+  a=a<0n?-a:a;b=b<0n?-b:b;
+  while(b){const t=a%b;a=b;b=t}
+  return a;
+}
+function reduced(n,d){
+  const g=gcd(n,d);
+  return [n/g,d/g];
+}
+function fraction(n,d){return d===1n?String(n):n.toString()+'/'+d.toString()}
+
+// Input entries are signed hundredths. The optimizer works on rational numbers.
+function solve(raw){
+  const data=raw.map(x=>BigInt(x));
+  const columns=[0,1,2].map(j=>{
+    const a=data[j], b=data[j+3];
+    return {a,b,s:a*a+b*b,t:2n*a*b};
+  });
+  const options=[[0n,1n],[1n,1n],[-1n,1n]];
+  for(let i=0;i<columns.length;i++){
+    const {a,b,s,t}=columns[i];
+    if(s!==0n)options.push(a*a>=b*b?[b,a]:[a,b]);
+    for(let j=0;j<i;j++)if(t!==columns[j].t)options.push([s-columns[j].s,t-columns[j].t]);
+  }
+  let best;
+  for(let [m,n] of options){
+    if(n<0n){m=-m;n=-n}
+    if(n===0n||m>n||m< -n)continue;
+    let top=0n,bot=1n;
+    if(m===n||m===-n){
+      if(columns.some(({a,b})=>b*n!==a*m))continue;
+      for(const {a} of columns)if(a*a>top)top=a*a;
+      bot=10000n;
+    }else{
+      for(const {s,t} of columns){
+        const num=n*(s*n-t*m);
+        if(num>top)top=num;
+      }
+      bot=10000n*(n*n-m*m);
+    }
+    if(!best||top*best.bot<best.top*bot)best={top,bot,m,n};
+  }
+  const [u,v]=reduced(best.top,best.bot), [m,n]=reduced(best.m,best.n);
+  const a=Math.max(...raw.map(Math.abs)), h=Math.sqrt(Number(u)/Number(v));
+  const same=u*10000n===BigInt(a*a)*v;
+  return {early:Math.asin(a/100)/2,late:u>v?null:Math.asin(Math.min(1,h))/2,
+    earlyScale:a/100,h,exact:fraction(u,v),align:fraction(m,n),eta:Number(m)/Number(n),same,raw};
+}
+const examples={
+  mixed:[75,60,-29,50,-65,60],
+  two:[70,0,0,0,70,0],
+  bell:[70,70,0,70,-70,0],
+  perfect:[100,100,0,100,-100,0],
+  same:[80,-35,60,80,-35,60],
+  zero:[0,0,0,0,0,0]
+};
+let chosen, lengthMode='best';
+const ids=[0,1,2,3,4,5];
+el('controls').innerHTML='<span></span>'+[1,2,3].map(n=>'<span class="axis">B'+n+'</span>').join('')+
+  [0,1].map(i=>'<span class="axis">A'+(i+1)+'</span>'+[0,1,2].map(j=>{
+    const k=3*i+j;
+    return '<div class="entry" id="entry'+k+'"><output for="c'+k+'" id="o'+k+'"></output><input id="c'+k+'" aria-label="Correlation A'+(i+1)+' B'+(j+1)+'" type="range" min="-100" max="100" step="1"></div>';
+  }).join('')).join('');
+function draw(){
+  buttons('h',lengthMode);
+  const {h,eta,same,earlyScale,late,raw}=chosen;
+  const t=lengthMode==='best'?h:lengthMode==='cap'?1:earlyScale;
+  const fits=lengthMode==='best'||(lengthMode==='cap'?late!==null:same);
+  const x=a=>232+159*Math.min(1,Math.max(-1,a));
+  let svg='<path d="M73 15V126M232 15V126M391 15V126" fill="none" stroke="#b3c6c5" stroke-dasharray="3 4"/>';
+  const describe=[];
+  for(let j=0;j<3;j++){
+    const y=30+36*j;
+    const a=raw[j]/100, b=raw[j+3]/100;
+    const m=t===0?0:a*b/(t*t);
+    const r=t===0?1:Math.sqrt(Math.max(0,(1-(a/t)**2)*(1-(b/t)**2)));
+    const lo=Math.max(-1,m-r),hi=Math.min(1,m+r);
+    const p=x(lo),q=x(hi);
+    describe.push('B'+(j+1)+' from '+lo.toFixed(4)+' to '+hi.toFixed(4));
+    svg+='<text class="m" x="12" y="'+(y+5)+'">B'+(j+1)+'</text>'+
+      '<line stroke="#e0e9e8" stroke-width="4" x1="73" x2="391" y1="'+y+'" y2="'+y+'"/>'+
+      '<line stroke="#168379" stroke-width="9" stroke-linecap="round" x1="'+p+'" x2="'+q+'" y1="'+y+'" y2="'+y+'"/>'+
+      '<g fill="#075e58"><circle cx="'+p+'" cy="'+y+'" r="4.8"/><circle cx="'+q+'" cy="'+y+'" r="4.8"/></g>';
+  }
+  if(fits)svg+='<line stroke="#a33d1a" stroke-width="2" x1="'+x(eta)+'" x2="'+x(eta)+'" y1="12" y2="120"/><circle cx="'+x(eta)+'" cy="12" r="4" fill="#a33d1a"/>';
+  svg+='<g text-anchor="middle"><text x="73" y="145">−1</text><text x="232" y="145">η = 0</text><text x="391" y="145">+1</text></g>';
+  el('intervals').innerHTML=svg;
+  el('intervals').setAttribute('aria-label',describe.join('. ')+'. '+(fits?'Overlap at '+eta.toFixed(5):'No common point'));
+  el('intervalNote').textContent='h ≈ '+t.toFixed(6)+'. '+(fits?
+    'The orange marker gives a shared alignment.'+(late===null?' This length exceeds the late quantum ceiling.':''):
+    'The three ranges have no common alignment at this length.');
+}
+function refresh(name=''){
+  buttons('pick',name);
+  const raw=ids.map(i=>Number(el('c'+i).value));
+  for(const i of ids){
+    const val=(Math.abs(raw[i])/100).toFixed(2);
+    el('entry'+i).className='entry'+(raw[i]===0?' zero':raw[i]<0?' minus':'');
+    el('o'+i).textContent=(raw[i]===0?'':raw[i]<0?'−':'+')+val;
+    el('c'+i).setAttribute('aria-valuetext',(raw[i]/100).toFixed(2));
+  }
+  chosen=solve(raw);
+  const {h,early,late,exact,align,same}=chosen;
+  el('early').textContent=early.toFixed(6)+' rad';
+  el('late').textContent=late===null?'Impossible':late.toFixed(6)+' rad';
+  el('square').textContent=exact;
+  el('alignment').textContent=align;
+  el('finding').dataset.state=late===null?'stop':'fit';
+  el('verdict').textContent=late===null?'No late preparation fits':same?'Same cost at both timings':'Late questions cost more';
+  el('note').textContent=late===null?'The minimum vector length exceeds 1. Early joint control still works.':
+    same?'The strongest single correlation already sets the full cost for this table.':
+    'The extra interaction is about '+(late-early).toFixed(6)+' radians. The late preparation must anticipate every question pair.';
+  draw();
+}
+function preset(k){ids.forEach(i=>el('c'+i).value=examples[k][i]);refresh(k)}
+ids.forEach(i=>el('c'+i).oninput=()=>refresh());
+wire('pick',preset);wire('h',k=>{lengthMode=k;draw()});preset('mixed');
+
+const pairCost=Math.asin(.7)/2, lower=Math.acos(Math.sqrt(30/37)), upper=Math.acos(2221/2500);
+const space=v=>100*(v-.35)/.16;
+let rows=3;
+function updateBudget(){
+  buttons('rows',rows);
+  const count=Number(el('angle').value), t=count/10000;
+  buttons('t',count);
+  el('identity').innerHTML=Array.from({length:9},(_,i)=>{
+    const off=rows===2&&i>=6;
+    return '<b class="'+(off?'off':i%4===0?'on':'')+'">'+(off?'—':i%4===0?'0.7':'0')+'</b>';
+  }).join('');
+  el('identity').setAttribute('aria-label',rows+' rows. Correlation 0.7 on the diagonal, zero elsewhere.');
+  const two=rows===2;
+  el('thirdText').textContent=two?'One row is omitted. Any pair of rows costs the same.':'The third row needs a direction outside the shared plane at the two-row price.';
+  el('theta').textContent=t.toFixed(4)+' rad';
+  el('angle').setAttribute('aria-valuetext',t.toFixed(4)+' radians');
+  el('marker').style.left=space(t)+'%';
+  el('openKey').hidden=two;
+  const p=space(two?pairCost:lower)+'%',q=space(two?pairCost:upper)+'%';
+  el('scale').style.background='linear-gradient(to right,#efab85 0 '+p+',#c6d7f3 '+p+' '+q+',#82cbb6 '+q+' 100%)';
+  const s=two?(t>=pairCost?'fit':'stop'):(t<=lower?'stop':t>=upper?'fit':'open');
+  el('thirdResult').dataset.state=s;
+  el('status').textContent=s==='fit'?'Achievable':s==='open'?'The answer remains open':'This budget is excluded';
+  el('thirdNote').textContent=two?'The exact two-row threshold is about 0.387699 radians.':
+    s==='fit'?'A three-level pair realizes the table at about 0.476948 radians. A cheaper preparation may exist.':
+    s==='open'?'The current exclusion stops below this budget. The known three-level construction costs more.':
+    'The three-row lower bound rules out every finite apparatus at or below arccos √(30/37), about 0.449993 radians.';
+}
+wire('rows',s=>{rows=Number(s);updateBudget()});
+wire('t',v=>{el('angle').value=v;updateBudget()});
+el('angle').oninput=updateBudget;
+updateBudget();
+</script>
+</body>
+</html>
