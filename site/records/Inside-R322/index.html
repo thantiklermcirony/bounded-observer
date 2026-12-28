@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What happens between ticks? · The Bounded Observer</title>
+<style>
+:root{--paper:#f7f6ef;--ink:#162f30;--muted:#486160;--line:#c5cfca;--teal:#08635a;--rust:#9f441f;--soft:#e2eee6;--white:#fffef9}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:16px/1.52 system-ui,sans-serif;margin:0}
+main{width:min(1024px,94%);margin:auto;padding:22px 0 36px}
+a{color:var(--teal);text-underline-offset:4px}nav,footer,.row,.controls,.status{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+nav,footer{font-size:13px;color:var(--muted)}nav{padding-bottom:14px;border-bottom:1px solid var(--line)}
+nav b, .key{font-size:11px;font-weight:740;letter-spacing:.12em;text-transform:uppercase}
+h1,h2,h3,p{margin:0}h1,h2,h3{font:normal 36px/1.12 Georgia,serif;letter-spacing:-.025em}
+h1{font-size:clamp(38px,5vw,60px);margin:24px 0 12px}h2{font-size:28px}h3{font-size:23px}
+.lede{max-width:810px;font-size:clamp(16px,2vw,19px);color:var(--muted)}
+button,input,select{font:inherit;accent-color:var(--teal);cursor:pointer}
+button,select{border:1px solid var(--line);border-radius:6px;color:var(--ink);background:var(--white);padding:9px 14px}
+:focus-visible{outline:3px solid #bf6a1c;outline-offset:4px}
+button:hover,select:hover{border-color:var(--teal)}
+.controls{padding:18px 0 16px;gap:12px}
+.controls label{font-size:14px;font-weight:600}.controls select{margin-left:4px}
+input{min-width:0;flex:1;margin:0;min-height:34px}
+
+main{max-width:925px}.controls{justify-content:start;gap:20px}
+button[aria-pressed=true]{background:var(--teal);color:#fff;border-color:var(--teal)}
+button{font-size:14px;font-weight:550}
+.group{display:flex;gap:6px;flex-wrap:wrap}
+.panel{border-radius:12px;border:1px solid var(--line);overflow:hidden;background:var(--white)}
+.summary{display:grid;grid-template-columns:1fr 1.15fr;align-items:center;padding:18px 24px;gap:16px;background:var(--soft)}
+.summary strong{display:block;font:normal clamp(38px,5vw,52px) Georgia,serif;color:var(--teal)}
+.summary p{font-size:15px;color:var(--ink)}
+figure{margin:0;padding:12px 22px 18px}
+svg{width:100%;display:block;height:195px;overflow:visible}
+.plot{margin:4px 2px 0 43px;position:relative;font-size:12px;color:var(--muted)}
+.v{position:absolute;left:-42px;transform:translateY(-50%);font-variant-numeric:tabular-nums}
+.x{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin:4px 0 8px}
+input{width:100%;display:block}figcaption{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:6px;padding-top:12px}
+label,.label{font-size:14px;font-weight:600}output{color:var(--teal);font-variant-numeric:tabular-nums}
+.energy{display:flex;align-items:center;gap:9px;flex-wrap:wrap;background:#f1f2e9;padding:15px 24px;font-size:14px}
+.energy span{font-variant-numeric:tabular-nums;margin-right:12px}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:22px 0}
+.notes p{font-size:15px;color:var(--muted);margin-top:6px}
+footer{border-top:1px solid var(--line);padding-top:13px}
+@media(max-width:600px){.controls{gap:10px}.summary,.notes{grid-template-columns:1fr;gap:9px}.summary,.energy,figure{padding:14px}button{padding:7px 10px}.plot{margin-left:38px}svg{height:135px}.summary p{font-size:14px}.energy{gap:6px}.notes{gap:16px}}
+</style><meta name="description" content="Different dynamics can agree on the entire operation at every tick of a chosen clock.">
+<!-- discovery:start -->
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R322/">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R322/">
+<meta property="og:title" content="What happens between ticks? · The Bounded Observer">
+<meta property="og:description" content="Different dynamics can agree on the entire operation at every tick of a chosen clock.">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What happens between ticks? · The Bounded Observer">
+<meta name="twitter:description" content="Different dynamics can agree on the entire operation at every tick of a chosen clock.">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta name="twitter:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R322/",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R322/",
+ "name": "What happens between ticks? · The Bounded Observer",
+ "description": "Different dynamics can agree on the entire operation at every tick of a chosen clock.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ },
+ "dateModified": "2026-12-28"
+}
+</script>
+<!-- discovery:end -->
+</head>
+<body><div style="font:500 14px/1.5 system-ui;padding:9px 4%;background:#123f38;color:white"><a style="color:white;text-decoration:underline" href="../../records.html#R322">← R322 · All studies</a> &nbsp; / &nbsp; <a style="color:white;text-decoration:underline" href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28b/Inside-R322/index.html">Source</a></div><main>
+<nav><b>The Bounded Observer &nbsp; / &nbsp; R322</b><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28b/Inside-R322/README.md">Study guide</a></nav>
+<h1>What happens between ticks?</h1>
+<p class="lede">Two models disagree about energy. At the original setting every whole tick gives exactly the same evolution in both models. Try looking halfway through, or keep the clock and change the squeeze.</p>
+<div class="controls">
+<div class="group"><button id="orig" aria-pressed="true">Original squeeze</button><button id="tune" aria-pressed="false">Smaller squeeze</button></div>
+<label>Example <select id="m"><option>2</option><option>3</option><option>4</option><option>8</option></select></label>
+</div>
+<section class="panel">
+<div class="summary" aria-live="polite"><div><span class="key">Chance to detect B if present</span><strong id="prob"></strong></div><p id="message"></p></div>
+<figure><div class="plot">
+<div style="position:relative"><span class="v" style="top:0">100%</span><span class="v" style="top:50%">50%</span><span class="v" style="top:100%">0%</span>
+<svg viewBox="0 0 1000 200" role="img" aria-label="Probability that the coherent test rejects model A when model B is true" preserveAspectRatio="none">
+<path d="M0 0H1000 M0 100H1000 M0 200H1000 M500 0V200" fill="none" stroke="#ccd5cf" vector-effect="non-scaling-stroke"/>
+<path id="fill" fill="#cfe8dd" opacity=".66"></path>
+<path id="curve" fill="none" stroke="#08635a" vector-effect="non-scaling-stroke" stroke-width="2.8"></path>
+<path id="line" stroke="#9f441f" vector-effect="non-scaling-stroke" stroke-width="2"></path></svg></div>
+<div class="x"><span>Start</span><span>Half tick</span><span>Full tick</span></div>
+<input id="time" type="range" min="0" max="1000" value="1000" aria-label="Fraction of the clock interval"></div>
+<figcaption><label for="time">Read at <output id="part"></output> tick</label><div class="group"><button id="half">Half tick</button><button id="whole">Full tick</button></div></figcaption></figure>
+<div class="energy"><b>Energy change</b> <span id="first"></span><span id="second"></span><span id="size"></span></div>
+</section>
+<div class="notes"><section><h3>What the curve measures</h3><p>Prepare one particle in two orbitals. Project onto the output predicted by A at the chosen time. A always passes the ideal test. The curve shows how often B would fail it. Each squeeze uses its own fixed preparation.</p></section>
+<section><h3>What stays fixed</h3><p>Both models have 16 states and the same energy at every uniform setting. The changes above use a single bond with opposite settings at its ends. The curves use the model equations. No experiment on gravity is implied.</p></section></div>
+<footer><span>Daniel John Murray · Model study</span><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28b/Inside-R322/Alias.md">Proof and limitations</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28b/Inside-R322/Reserve.md">Physical model</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28b/Inside-R322/Checks.md">Reproduce</a></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id)
+let tune=false
+function chance(x,n){
+ const r=tune?1:2,p=tune ? .5:(n+2)/(2*(n+1))
+ const ph=Math.PI*n*x,z=Math.PI*(n+r)*x,h=n/(n+r),a=Math.cos(z),b=h*Math.sin(z)
+ const re=1-p+p*(Math.cos(ph)*a+Math.sin(ph)*b)
+ const im=p*(Math.cos(ph)*b-Math.sin(ph)*a)
+ return Math.max(0,Math.min(1,1-re*re-im*im))
+}
+function draw(){
+ const m=+el('m').value,n=2*m*m-1,x=el('time').value/1000
+ const y=chance(x,n)
+ el('orig').setAttribute('aria-pressed',!tune);el('tune').setAttribute('aria-pressed',tune)
+ el('prob').textContent=(y*100).toFixed(2)+'%';el('part').value=x.toFixed(3)
+ el('message').textContent=x===1&&!tune?'No measurement at these ticks can distinguish the two models using just these settings.':(x===.5&&!tune||x===1&&tune)?'The two outputs are orthogonal. An ideal measurement can distinguish them in a single trial.':x===0?'No time has elapsed. Both models have the same starting state.':'This probability is for one particular test. A different measurement at this time may perform better.'
+ el('first').textContent='A  +'+((tune?1:2)/n).toFixed(5)
+ el('second').textContent='B  −'+((tune ? .5:1)/n).toFixed(5)
+ el('size').textContent='Squeeze '+(tune?Math.sqrt((2*n+1)/2)/n:2*m/n).toFixed(5)
+ let path='M0 200'
+ for(let j=1;j<=2000;j++) path+=' L'+j/2+' '+(200*(1-chance(j/2000,n))).toFixed(4)
+ el('curve').setAttribute('d',path);el('fill').setAttribute('d',path+' L1000 200Z')
+ el('line').setAttribute('d','M'+(1000*x)+' 0V200')
+}
+el('orig').onclick=()=>{tune=false;draw()};el('tune').onclick=()=>{tune=true;draw()}
+el('time').oninput=draw;el('m').onchange=draw
+el('half').onclick=()=>{el('time').value=500;draw()};el('whole').onclick=()=>{el('time').value=1000;draw()}
+draw()
+</script></body></html>

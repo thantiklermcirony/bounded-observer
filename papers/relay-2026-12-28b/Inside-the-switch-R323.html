@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inside the switch · Bounded Observer R323</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172d33;--a:#0c706e;--b:#b84120;--line:#cfd7d2;--paper:#f6f5ee;--soft:#506566}
+body{margin:0;color:var(--ink);font:16px/1.5 system-ui,sans-serif;background:var(--paper)}
+main{max-width:1100px;margin:auto;padding:26px clamp(16px,4vw,48px)}
+header,footer{display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:.8rem;color:var(--soft)}
+header{border-bottom:1px solid var(--line);padding-bottom:12px}
+strong{font-weight:670}
+header b,.label{text-transform:uppercase;letter-spacing:.115em;font:650 .73rem/1.4 system-ui}
+h1{font:normal clamp(36px,5vw,62px)/1.05 Georgia,serif;margin:28px 0 12px;letter-spacing:-.035em}
+p{margin:10px 0}.intro{max-width:755px;margin-bottom:24px;font-size:1.065rem}
+.frame{display:grid;grid-template-columns:1fr 300px;border:1px solid var(--line);border-radius:15px;overflow:hidden;box-shadow:0 7px 20px #152c3810;background:#fffefa}
+section{padding:24px;min-width:0}
+aside{background:var(--ink);color:white;padding:25px}
+aside .label{color:#cde1d8}
+.score{font:normal clamp(42px,4.5vw,48px)/1.2 Georgia;display:block;font-variant-numeric:tabular-nums}
+.dim{color:#cad7d6;font-size:.91rem}
+hr{border:0;border-top:1px solid #ffffff38;margin:20px 0}
+.legend{display:flex;gap:16px;justify-content:space-between;margin-top:8px}
+.legend>div{flex:1}.legend b{display:block;font-size:1.53rem;font-weight:620;font-variant-numeric:tabular-nums}
+.a{color:var(--a)}.b{color:var(--b)}
+svg{display:block;width:100%;margin:8px 0}
+button,select{cursor:pointer;font:600 .88rem system-ui,sans-serif;border:1px solid #bfcfcb;padding:9px 13px;color:inherit;background:transparent;border-radius:8px}
+button:hover{background:#e4eeea}button[aria-pressed=true]{background:var(--ink);color:white}
+select{color:white;border-color:#718789;padding:6px 9px}option{background:var(--ink)}
+.flex{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.tools{display:flex;gap:6px;flex-wrap:wrap}
+output{font-variant-numeric:tabular-nums}
+input{accent-color:var(--a);width:100%;margin:13px 0;cursor:pointer}
+a{color:var(--a);font-weight:550;text-underline-offset:3px}
+.note{color:var(--soft);font-size:.87rem}
+.more{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:24px 0 20px}
+.more strong{font-size:1.045rem}footer{border-top:1px solid var(--line);padding-top:15px;flex-wrap:wrap}
+@media(max-width:790px){.frame,.more{grid-template-columns:1fr}.more{gap:8px}section,aside{padding:18px}.legend{font-size:.89rem}.legend b{font-size:1.25rem}main{padding-top:17px}h1{margin-top:20px}hr{margin:15px 0}.score{font-size:45px}button{padding:9px 10px}}
+</style>
+</head>
+<body>
+<main>
+<header><b>Bounded Observer</b><span>R323 &nbsp; / &nbsp; Model experiment</span></header>
+<h1>Let the switch move.</h1>
+<p class="intro">Two systems look identical at every whole tick while the switch stays fixed. Let it move during the experiment. Can you tell the systems apart by looking only at where the switch ends up?</p>
+<div class="frame">
+<section>
+<div class="label">Chance the switch ends in position 1</div>
+<div class="legend">
+<div class="a">━ &nbsp; Model A<b id="pA"></b></div>
+<div class="b">┄ &nbsp; Model B<b id="pB"></b></div>
+</div>
+<svg id="plot" role="img" aria-label="Endpoint switch probabilities across a range of switch strengths"></svg>
+<div class="flex"><label for="s"><strong>Switch strength</strong> &nbsp; <i>gT/π</i></label><output id="setting" for="s"></output></div>
+<input type="range" id="s" min="0" max="1000" value="500" step="1">
+<div class="tools"><button id="off">Freeze</button><button id="flip">Flip in A</button><button id="twice">Return in A</button></div>
+<p class="note">Each point represents a separate run. The graph shows what an ensemble of identically prepared systems would do.</p>
+</section>
+<aside>
+<div class="label">Success from switch position</div>
+<output aria-live="polite" class="score" id="score"></output>
+<p id="rule"></p>
+<p class="dim">Both models start equally likely. The decision uses a single switch reading. The model index, strength and final tick are given.</p>
+<hr>
+<div class="flex"><label for="k">Read at tick</label><select id="k"><option>1</option><option>2</option><option>4</option><option>10</option></select></div>
+<div class="flex" style="margin-top:12px"><label for="m">Model index <i>m</i></label><select id="m"><option>2</option><option>3</option><option>4</option><option>8</option></select></div>
+<p class="dim" id="units"></p>
+</aside>
+</div>
+<div class="more">
+<div><strong>Try reversing the clue</strong><p>Choose <b>Flip in A</b>, then <b>Return in A</b>. A switch found in position 1 now points to the other model. Freeze it and the evidence disappears.</p></div>
+<div><strong>What changed?</strong><p>The moving switch connects the zero-deformation reference to a changed bond. It interacts with the particle throughout the wait. This calculation assumes an ideal start, clock and readout.</p></div>
+</div>
+<footer><span>Daniel John Murray · Finite quantum model · No laboratory data</span>
+<a href="Inside-R323/Simple.md">Derivation</a><a href="Inside-R323/Two.md">Reconstruct both laws</a><a href="Inside-R323/Future.md">Challenge the forecast</a></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id), pi=Math.PI;
+function prob(m,k,s){
+ const N=2*m*m,n=N-1,z=Math.sqrt(1+s*s*(1-1/N+1/(N*N)));
+ let rr=0,rl=0,ir=0,il=0;
+ for(const sign of [-1,1]){
+  const r=Math.sqrt(N*N+1+s*s+sign*2*N*z);
+  const ct=Math.cos(pi*k*r)/2,st=Math.sin(pi*k*r)/(2*r);
+  rr+=ct*sign*s*(-n)/(N*z);
+  rl+=ct*sign*s/(Math.sqrt(N)*z);
+  ir+=st*(s+sign*s*(1+n*n/N)/z);
+  il-=st*sign*s*n/(Math.sqrt(N)*z);
+ }
+ return [Math.sin(pi*k*s)**2,Math.min(1,rr*rr+rl*rl+ir*ir+il*il)];
+}
+function render(){
+ const s=+el("s").value/1000,k=+el("k").value,m=+el("m").value;
+ const [a,b]=prob(m,k,s),pct=x=>(100*x).toFixed(4)+"%";
+ el("pA").textContent=pct(a); el("pB").textContent=pct(b);
+ el("score").textContent=pct(.5+.5*Math.abs(a-b));el("setting").textContent=s.toFixed(3);
+ el("rule").textContent=Math.abs(a-b)<1e-12?"The switch gives no clue.":a>b?"Position 1 points to A. Position 0 points to B.":"Position 1 points to B. Position 0 points to A.";
+ el("units").textContent="Bond amplitude "+(2*m/(2*m*m-1)).toFixed(4)+" · coupling g = "+(1.5*s/(2*m*m-1)).toFixed(6);
+ for(const [id,v] of [["off",0],["flip",.5/k],["twice",1/k]])el(id).setAttribute("aria-pressed",Math.abs(s-v)<1e-8);
+ const svg=el("plot"),W=Math.max(240,svg.clientWidth),H=W<400?202:244,x=t=>44+t*(W-60),y=p=>H-35-p*(H-50);
+ svg.setAttribute("viewBox","0 0 "+W+" "+H);
+ let g='<g fill="#506566" font-size="11">';
+ for(let i=0;i<=4;i++){
+  let q=i/4;
+  g+='<path stroke="#d2dad5" d="M44 '+y(q)+'H'+x(1)+'"/><text text-anchor="end" x="36" y="'+(y(q)+4)+'">'+(100*q)+'%</text><text text-anchor="middle" x="'+x(q)+'" y="'+(H-10)+'">'+q+'</text>';
+ }
+ g+='</g><path stroke="#203936" d="M'+x(s)+' 10V'+(H-31)+'"/>';
+ for(let j=0;j<2;j++){
+  let line="";
+  for(let i=0;i<=1000;i++)line+=(i?"L":"M")+x(i/1000).toFixed(2)+" "+y(prob(m,k,i/1000)[j]).toFixed(2);
+  let col=j?"#b84120":"#0c706e";
+  g+='<path fill="none" stroke="'+col+'" stroke-width="2.5" stroke-dasharray="'+(j?"6 4":"none")+'" d="'+line+'"/><circle cx="'+x(s)+'" cy="'+y(j?b:a)+'" r="'+(j?4:6)+'" fill="'+col+'" stroke="white" stroke-width="1.5"/>';
+ }
+ svg.innerHTML=g;
+ svg.setAttribute("aria-label","At strength "+s+", chance of position 1 is "+pct(a)+" for A and "+pct(b)+" for B.");
+}
+function choose(v){el("s").value=Math.round(v*1000);render()}
+el("s").oninput=render;el("m").onchange=render;el("k").onchange=render;
+el("off").onclick=()=>choose(0);el("flip").onclick=()=>choose(.5/+el("k").value);
+el("twice").onclick=()=>choose(1/+el("k").value);
+window.addEventListener("resize",render);render()
+</script></body></html>

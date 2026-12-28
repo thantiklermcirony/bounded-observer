@@ -32,6 +32,7 @@ import signals140 as signal
 import relay192 as waves
 import relay237 as records237
 import relay252 as records252
+import relay309 as records309
 from formulas import with_dollars
 
 BUILT_BY = {p+".html":"build_programme.py" for p in ("index","project","labs","papers","history","claims","proofs","perspective","observer","echo","records")}
@@ -41,6 +42,7 @@ BUILT_BY["ida-silence.html"]="build_observation.py"
 WHOLE = [
     ("Current orientation", "README.md"),
     ('What would a theory of everything have to show?', 'docs/programme-overview.md'),
+    *records309.documents(),
     *records252.documents(),
     *records237.documents(),
     ("R236 · Normalization correction", waves.ROOT + "CORRECTIONS.md"),

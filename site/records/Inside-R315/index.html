@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Three clock phases · The Bounded Observer</title>
+<style>
+:root{--paper:#f7f6ef;--ink:#162f30;--muted:#486160;--line:#c5cfca;--teal:#08635a;--rust:#9f441f;--soft:#e2eee6;--white:#fffef9}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:16px/1.52 system-ui,sans-serif;margin:0}
+main{width:min(1024px,94%);margin:auto;padding:22px 0 36px}
+a{color:var(--teal);text-underline-offset:4px}nav,footer,.row,.controls,.status{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+nav,footer{font-size:13px;color:var(--muted)}nav{padding-bottom:14px;border-bottom:1px solid var(--line)}
+nav b, .key{font-size:11px;font-weight:740;letter-spacing:.12em;text-transform:uppercase}
+h1,h2,h3,p{margin:0}h1,h2,h3{font:normal 36px/1.12 Georgia,serif;letter-spacing:-.025em}
+h1{font-size:clamp(38px,5vw,60px);margin:24px 0 12px}h2{font-size:28px}h3{font-size:23px}
+.lede{max-width:810px;font-size:clamp(16px,2vw,19px);color:var(--muted)}
+button,input,select{font:inherit;accent-color:var(--teal);cursor:pointer}
+button,select{border:1px solid var(--line);border-radius:6px;color:var(--ink);background:var(--white);padding:9px 14px}
+:focus-visible{outline:3px solid #bf6a1c;outline-offset:4px}
+button:hover,select:hover{border-color:var(--teal)}
+.controls{padding:18px 0 16px;gap:12px}
+.controls label{font-size:14px;font-weight:600}.controls select{margin-left:4px}
+input{min-width:0;flex:1;margin:0;min-height:34px}
+
+main{max-width:960px}
+.blurb{color:var(--muted);max-width:800px;margin:8px 0}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+article,.paper{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0}
+article{text-align:center}
+article strong{font:normal 36px/1.1 Georgia,serif;display:block;color:var(--teal)}
+svg{width:100%;display:block;max-width:188px;margin:6px auto}
+.sub{color:var(--muted);font-size:13px}
+.buttons{display:flex;flex-wrap:wrap;gap:7px;margin:18px 0 14px}
+button{font-size:14px;font-weight:620}
+button[aria-pressed="true"]{background:var(--ink);color:white;border-color:var(--ink)}
+.legend{text-align:center;font-size:14px;margin:10px 0}
+.legend span{margin:0 8px}
+.stripe{height:3px;width:24px;vertical-align:middle;background:var(--teal);display:inline-block;margin-right:6px}
+.guess{height:0;border-top:3px dashed var(--rust);background:none}
+.verdict{margin:10px 0 24px;border-radius:10px;background:var(--ink);color:white;display:grid;grid-template-columns:140px auto;gap:10px;align-items:center;padding:18px 22px}
+#avg{font:normal 38px Georgia,serif;color:#e2f3a5}
+#why{color:#f5f7f1;font-size:15px}
+.bar{margin:14px 0 0;display:flex;gap:2px;height:100px;border-bottom:1px solid var(--line)}
+.col{flex:1;display:flex;gap:1px;justify-content:center;align-items:flex-end}
+.col.active{background:#e4eee6}.col.firstOn{border-left:2px solid var(--ink)}
+.col i{background:var(--rust);width:43%;display:block;min-width:2px}.col .second{background:var(--teal)}
+.axis{display:flex;justify-content:space-around;font-size:12px;color:var(--muted)}
+input{width:100%}
+.range{display:grid;grid-template-columns:1fr 150px;align-items:center;gap:22px;margin-top:16px}
+.range label{font-size:14px;font-weight:650}
+output{font:normal 28px Georgia,serif}
+.panel{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:12px 0}
+.panel div{border-left:3px solid var(--rust);padding:6px 14px;font-size:14px}
+.panel div:last-child{border-color:var(--teal)}
+.panel b{font:normal 32px Georgia,serif;display:block;margin:3px 0}
+aside{margin:14px 0 16px;padding-left:16px;border-left:3px solid #728b84;font-size:14px}
+footer{border-top:1px solid var(--line);padding-top:18px}
+@media(max-width:580px){main{width:92%}.cards{gap:5px}article{padding:10px 2px}article strong{font-size:24px}.key{font-size:10px;letter-spacing:.035em}.sub{font-size:11px}.buttons{gap:5px}.buttons button{padding:7px 9px}.verdict{grid-template-columns:1fr;padding:15px}.legend span{margin:0 3px}.paper{padding:14px}.range{grid-template-columns:1fr 118px;gap:12px}.panel{gap:6px}.panel div{padding:5px 7px}.panel b{font-size:25px}.col{gap:0}.bar{gap:0}.axis{font-size:10px}}
+</style><meta name="description" content="An intervening spin flip separates clocks that agree at the end of an undisturbed flight.">
+<!-- discovery:start -->
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R315/">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R315/">
+<meta property="og:title" content="Three clock phases · The Bounded Observer">
+<meta property="og:description" content="An intervening spin flip separates clocks that agree at the end of an undisturbed flight.">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Three clock phases · The Bounded Observer">
+<meta name="twitter:description" content="An intervening spin flip separates clocks that agree at the end of an undisturbed flight.">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta name="twitter:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R315/",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R315/",
+ "name": "Three clock phases · The Bounded Observer",
+ "description": "An intervening spin flip separates clocks that agree at the end of an undisturbed flight.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ },
+ "dateModified": "2026-12-28"
+}
+</script>
+<!-- discovery:end -->
+</head>
+<body><div style="font:500 14px/1.5 system-ui;padding:9px 4%;background:#123f38;color:white"><a style="color:white;text-decoration:underline" href="../../records.html#R315">← R315 · All studies</a> &nbsp; / &nbsp; <a style="color:white;text-decoration:underline" href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28b/Inside-R315/index.html">Source</a></div><main>
+<nav><b>The Bounded Observer &nbsp; / &nbsp; R315</b><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28b/Inside-R315/README.md">Research guide</a></nav>
+<h1>Can two levels carry three clock phases?</h1>
+<p class="lede">A sender sees one of three settings. A reader gets one message, then must rotate an unknown quantum state by the right angle. A separate verifier checks whether the state still agrees with its reference.</p>
+<div class="buttons" aria-label="Message strategy">
+<button id="two" aria-pressed="true">Two labels</button>
+<button id="bit" aria-pressed="false">One qubit</button>
+<button id="three" aria-pressed="false">Three labels</button>
+</div>
+<div id="cards" class="cards"></div>
+<div class="legend"><span><i class="stripe"></i>Target</span><span><i class="stripe guess"></i>Output coherence</span></div>
+<div class="verdict"><b id="avg"></b><p id="why"></p></div>
+<section class="paper">
+<div class="row"><h2>How many passes would convince you?</h2><button id="reset">Reset to 54</button></div>
+<p class="blurb">The proposed test uses 57 fresh, privately randomized trials. Move the threshold to compare the error risks. The shaded columns count as a pass.</p>
+<div class="range"><label>Successes needed <input id="cut" type="range" min="42" max="57" value="54" step="1"></label><output id="score" for="cut"></output></div>
+<div class="bar" id="bar" role="img" aria-label="Binomial distributions from 42 to 57 successes, two levels in rust and a 99 percent device in green"></div>
+<div class="axis" id="axis"></div>
+<div class="panel">
+<div><span>False pass</span><b id="fp"></b>Upper bound for two levels, even with shared classical randomness.</div>
+<div><span>Miss</span><b id="fn"></b>Upper bound for a device that passes each trial with probability at least 99%.</div>
+</div>
+<p class="sub">Each pair of bars shows the two binomial boundary cases. The calculated bounds include scores below 42. The threshold concerns the proposed test and stays independent of the illustrative strategy above.</p>
+</section>
+<aside><b>This is a calculation.</b> No trials have been performed. A real test needs a trusted reference, no hidden communication or prior entanglement with the sender, and a threshold fixed in advance. Three classical labels already suffice. A pass would test the assumed message limit.</aside>
+<footer><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28b/Inside-R315/Test.md">Protocol and proof</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28b/Inside-R315/Gate.md">The 146-level calculation</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28b/Inside-R315/Checks.md">Reproduce the checks</a></footer>
+</main>
+<script>
+const el=x=>document.getElementById(x)
+const descriptions={
+ two:'The best two-label strategy reports whether the angle is zero. For either other setting it applies 180°. It passes five times in six on average.',
+ bit:'This qubit example keeps all three directions but halves the coherence. Each setting passes 75% of the time. A qubit can also copy the two-label strategy and reach its higher average.',
+ three:'The message identifies the exact rotation. Perfect performance is possible with a three-label classical table. No quantum advantage is needed here.'
+}
+function show(choice){
+ const toPoint=(a,r)=>[100+r*Math.cos(a*Math.PI/180),100-r*Math.sin(a*Math.PI/180)]
+ for(const tag of Object.keys(descriptions))el(tag).setAttribute('aria-pressed',String(tag===choice))
+ el('cards').replaceChildren()
+ let total=0
+ for(const t of [120,0,-120]){
+  const angle=choice==='two'&&t?180:t
+  const amp=choice==='bit'?0.5:1
+  const score=(1+amp*Math.cos((t-angle)*Math.PI/180))/2
+  const [x,y]=toPoint(t,83),[u,v]=toPoint(angle,83*amp)
+  let ticks=''
+  for(let j=0;j<12;j++){
+   const [a,b]=toPoint(j*30,88),[c,d]=toPoint(j*30,j%3===0?96:92)
+   ticks+='<path d="M'+a+' '+b+' L'+c+' '+d+'" stroke="#91a6a0" stroke-width="2"/>'
+  }
+  let card=document.createElement('article')
+  card.innerHTML='<div class="key">Target '+(t>0?'+':'')+t+'°</div><svg viewBox="0 0 200 200" role="img" aria-label="Output '+angle+' degrees at '+amp+' coherence"><circle cx="100" cy="100" r="83" fill="#f3f6ee" stroke="#b4c8bf"/>'+ticks+'<line x1="100" y1="100" x2="'+x+'" y2="'+y+'" stroke="#08635a" stroke-linecap="round" stroke-width="7"/><circle cx="'+x+'" cy="'+y+'" r="8" fill="#08635a"/><line x1="100" y1="100" x2="'+u+'" y2="'+v+'" stroke="#cd5b24" stroke-dasharray="8 5" stroke-width="4"/><circle cx="'+u+'" cy="'+v+'" r="5" fill="#cd5b24" stroke="white" stroke-width="1.5"/><circle cx="100" cy="100" r="5" fill="#162f30"/></svg><strong>'+Math.round(100*score)+'%</strong><div class="sub">Pass probability</div>'
+  el('cards').append(card);total+=score
+ }
+ el('avg').textContent=(100*total/3).toFixed(2)+'%'
+ el('why').textContent=descriptions[choice]
+}
+function makeDist(p){
+ const a=[(1-p)**57]
+ for(let k=1;k<=57;k++)a.push(a[k-1]*(58-k)/k*p/(1-p))
+ return a
+}
+const one=makeDist(5/6),two=makeDist(.99)
+function update(){
+ const n=Number(el('cut').value)
+ el('score').textContent=n+' of 57'
+ const sum=x=>x.reduce((a,b)=>a+b,0)
+ const display=x=>x<.000001?'<0.0001%':(100*x).toFixed(4)+'%'
+ el('fp').textContent=display(sum(one.slice(n)))
+ el('fn').textContent=display(sum(two.slice(0,n)))
+ el('bar').replaceChildren()
+ el('axis').replaceChildren()
+ for(let k=42;k<=57;k++){
+  let col=document.createElement('div')
+  col.className='col'+(k>=n?' active':'')+(k===n?' firstOn':'')
+  col.innerHTML='<i style="height:'+one[k]*170+'%"></i><i class="second" style="height:'+two[k]*170+'%"></i>'
+  el('bar').append(col)
+  const count=document.createElement('span')
+  count.textContent=k
+  el('axis').append(count)
+ }
+}
+for(const tag of Object.keys(descriptions))el(tag).onclick=()=>show(tag)
+el('cut').oninput=update
+el('reset').onclick=()=>{el('cut').value=54;update()}
+show('two');update()
+</script>
+</body>
+</html>

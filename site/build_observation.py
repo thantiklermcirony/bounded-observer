@@ -33,12 +33,29 @@ def signal_panel(profile):
     waves=base+'papers/relay-2026-12-26/'
     latest=base+'papers/relay-2026-12-27/'
     reader=base+'papers/relay-2026-12-28/'
+    new=base+'papers/relay-2026-12-28b/'
     image=(d.RAW if profile else '')+'site/media/r308-timing.svg'
     text=f"""## What would a theory of everything have to show?
 
 **The goal is to explain the world and the observers it contains from one mathematical starting point.** Every clock, memory and measuring instrument must be possible under the laws it helps us discover. The programme asks which features of reality follow from that requirement and where an extra physical assumption still enters.
 
 [**The whole programme in one guide**]({base}docs/programme-overview.md) · [The starting law]({base}papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L257) · [Assumptions]({base}docs/assumptions.md) · [Claims and failures]({base}docs/claims.md)
+
+## Can a record reveal the law that made it?
+
+**R309–R326 · Two clocks can agree at every tick while different things happen between ticks.** Give the observer a moving switch and the final position can reveal the difference. Give the rival model an extra hidden counter and it can imitate the first two readings. The size of the apparatus and the possible preparations have become part of the question.
+
+[**Try the clock**]({site}records/Inside-R322/index.html) · [Put the switch inside]({new}R323.md) · [See the counterexample]({new}Inside-R323/Future.md)
+
+| What can we learn? | What changed our answer? |
+|---|---|
+| Does a familiar gravitational ratio establish the law? | [R311]({new}R311.md) gets the ratio but also charges for a change of coordinates. That coupling fails. |
+| Does the number of possible records fix their energy? | [R324]({new}R324.md) and [R325]({new}R325.md) separate how many states are counted, what can be copied and what a physical switch measures. |
+| Do two readings with the same label share a history? | [R326]({new}R326.md) tests [published trapped-ion tables](https://zenodo.org/records/7054827). Our simplest pairing assumption fails in 400 of 400 comparisons. Grouping records changes the prediction. |
+
+**The hardest question is how the observer prepares the test.** The starting theorem tells us when finite quantum matrices describe the returns. A complete account must also explain which experiments a person inside the world can build, what they can remember and how another person can check the result.
+
+[**Read the 18 new studies**]({new}README.md) · [355 supporting Lean statements]({base}proofs/relay309.md) · [Run the checks]({new}CHECKS.md) · [Browse the experiments]({site}records.html#records309)
 
 ## Can a reader learn more by looking less often?
 
@@ -506,7 +523,8 @@ def update(target, profile, total, count25, index, check):
         before = re.sub(r' · \[R237–R\d+\]\(papers/relay-2026-12-27/README.md\)', '', before)
         before = re.sub(r' · \[R252–R\d+\]\(papers/relay-2026-12-28/README.md\)', '', before)
         before = re.sub(r'Explore the research through \d+ December','Explore the research through 28 December',before)
-        before = before.replace(' · [Search the proofs]', f' · [R141–R191](papers/relay-2026-12-25/README.md) · [R192–R236](papers/relay-2026-12-26/README.md) · [R237–R251](papers/relay-2026-12-27/README.md) · [R252–R{signal.CURRENT}](papers/relay-2026-12-28/README.md) · [Search the proofs]')
+        before = re.sub(r' · \[R309–R\d+\]\(papers/relay-2026-12-28b/README.md\)', '', before)
+        before = before.replace(' · [Search the proofs]', f' · [R141–R191](papers/relay-2026-12-25/README.md) · [R192–R236](papers/relay-2026-12-26/README.md) · [R237–R251](papers/relay-2026-12-27/README.md) · [R252–R308](papers/relay-2026-12-28/README.md) · [R309–R{signal.CURRENT}](papers/relay-2026-12-28b/README.md) · [Search the proofs]')
     old, lab = headline(profile,count25).split('**[IDA · Recoverability Lab]',1)
     latest = signal_panel(profile)+'\n\n<details>\n<summary>IDA · Human decisions and the recoverability lab</summary>\n\n### How would a person use a record?\n\n**[IDA · Recoverability Lab]'+lab+'\n\n</details>\n\n<details>\n<summary>R117–R127 · The cost of keeping the first answer</summary>\n\n'+old.strip()+'\n\n</details>'
     if profile:

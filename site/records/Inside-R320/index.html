@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Same clocks, different answer · The Bounded Observer</title>
+<style>
+:root{--paper:#f7f6ef;--ink:#162f30;--muted:#486160;--line:#c5cfca;--teal:#08635a;--rust:#9f441f;--soft:#e2eee6;--white:#fffef9}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:16px/1.52 system-ui,sans-serif;margin:0}
+main{width:min(1024px,94%);margin:auto;padding:22px 0 36px}
+a{color:var(--teal);text-underline-offset:4px}nav,footer,.row,.controls,.status{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+nav,footer{font-size:13px;color:var(--muted)}nav{padding-bottom:14px;border-bottom:1px solid var(--line)}
+nav b, .key{font-size:11px;font-weight:740;letter-spacing:.12em;text-transform:uppercase}
+h1,h2,h3,p{margin:0}h1,h2,h3{font:normal 36px/1.12 Georgia,serif;letter-spacing:-.025em}
+h1{font-size:clamp(38px,5vw,60px);margin:24px 0 12px}h2{font-size:28px}h3{font-size:23px}
+.lede{max-width:810px;font-size:clamp(16px,2vw,19px);color:var(--muted)}
+button,input,select{font:inherit;accent-color:var(--teal);cursor:pointer}
+button,select{border:1px solid var(--line);border-radius:6px;color:var(--ink);background:var(--white);padding:9px 14px}
+:focus-visible{outline:3px solid #bf6a1c;outline-offset:4px}
+button:hover,select:hover{border-color:var(--teal)}
+.controls{padding:18px 0 16px;gap:12px}
+.controls label{font-size:14px;font-weight:600}.controls select{margin-left:4px}
+input{min-width:0;flex:1;margin:0;min-height:34px}
+
+main{max-width:952px}
+.controls label{display:flex;align-items:center;gap:14px}
+.controls label:last-child{min-width:46%}
+output{font-variant-numeric:tabular-nums;color:var(--teal)}
+.panel{border:1px solid var(--line);border-radius:12px;background:var(--white);overflow:hidden}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:16px 20px;background:#eef1e9}
+.top p{font-size:14px;font-weight:600;letter-spacing:.02em}
+.top b,.top i{display:inline-block;width:11px;height:11px;margin-right:6px;border-radius:2px;background:var(--teal)}
+.top i{background:var(--rust);margin-left:15px}
+.top button{font-size:14px;padding:6px 12px}
+figure{padding:16px 20px 18px;margin:0}figure+figure{border-top:1px solid var(--line)}
+figcaption{display:flex;justify-content:space-between;align-items:center;gap:10px}
+figcaption strong{font:normal 32px Georgia,serif;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.tiles{display:grid;gap:3px;grid-template-columns:repeat(32,1fr);margin:12px 0 8px;align-items:end;background:repeating-linear-gradient(0deg,#0000 0 23px,#eee 23px 24px)}
+.tile{height:56px;display:flex;align-items:flex-end;justify-content:center}
+.tile i{width:100%;height:100%;background:var(--teal);border-radius:3px 3px 0 0}
+.tile.slow i{height:45%;background:var(--rust)}
+.sub{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:var(--muted);gap:6px}
+.tx{min-width:0;display:flex;gap:6px}
+.tx span{min-width:0}
+aside{background:var(--soft);padding:14px 20px;font-size:15px}
+.details{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:22px 0}
+.details p{font-size:15px;color:var(--muted);margin-top:6px}
+footer{border-top:1px solid var(--line);padding-top:15px}
+@media(max-width:660px){.details{grid-template-columns:1fr;gap:16px}.controls label:last-child{width:100%}.controls select{padding:6px}.top,figure,aside{padding:14px}.tile{height:45px}.tiles{gap:2px}.top p,.sub{font-size:12px}.top i{margin-left:8px}figcaption strong{font-size:25px}h3{font-size:21px}.controls{gap:8px}.tx{flex-wrap:wrap}.top{gap:8px}}
+</style><meta name="description" content="Rearranging layers can change a reading even when the list of clocks is unchanged.">
+<!-- discovery:start -->
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R320/">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R320/">
+<meta property="og:title" content="Same clocks, different answer · The Bounded Observer">
+<meta property="og:description" content="Rearranging layers can change a reading even when the list of clocks is unchanged.">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Same clocks, different answer · The Bounded Observer">
+<meta name="twitter:description" content="Rearranging layers can change a reading even when the list of clocks is unchanged.">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta name="twitter:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R320/",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R320/",
+ "name": "Same clocks, different answer · The Bounded Observer",
+ "description": "Rearranging layers can change a reading even when the list of clocks is unchanged.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ },
+ "dateModified": "2026-12-28"
+}
+</script>
+<!-- discovery:end -->
+</head>
+<body><div style="font:500 14px/1.5 system-ui;padding:9px 4%;background:#123f38;color:white"><a style="color:white;text-decoration:underline" href="../../records.html#R320">← R320 · All studies</a> &nbsp; / &nbsp; <a style="color:white;text-decoration:underline" href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28b/Inside-R320/index.html">Source</a></div><main>
+<nav><b>The Bounded Observer &nbsp; / &nbsp; R320</b><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28b/Inside-R320/README.md">Research guide</a></nav>
+<h1>Same clocks, different answer</h1>
+<p class="lede">Arrange the same 32 layers in two ways. Can the detector tell that its reading falls short of the direct measurement? Try channel 2, then change the contrast.</p>
+<div class="controls">
+<label>Detector <select id="choice"><option value="0">Channel 1</option><option value="1" selected>Channel 2</option><option value="2">Channel 3</option><option value="3">Channel 4</option></select></label>
+<label>Contrast <input id="contrast" type="range" min="5" max="85" step="5" value="50"><output for="contrast" id="value">0.50</output></label>
+</div>
+<section class="panel" aria-label="Two clock arrangements">
+<div class="top"><p><b></b>16 fast · <span id="fast"></span><i></i>16 slow · <span id="slow"></span></p><div><button id="mix">Shuffle top row</button> <button id="reset">Reset</button></div></div>
+<figure><figcaption><h3 id="name">Alternating</h3><strong aria-live="polite" id="topval"></strong></figcaption>
+<div class="tiles" id="stripA"></div>
+<div class="sub"><span>Clock order, layers 1–32</span><span>Summed deficit</span></div></figure>
+<figure><figcaption><h3>Paired pattern</h3><strong aria-live="polite" id="botval"></strong></figcaption>
+<div class="tiles" id="stripB"></div>
+<div class="sub"><span>Clock order, layers 1–32</span><span>Summed deficit</span></div></figure>
+<aside>The paired pattern guarantees a deficit of at least <b id="floor"></b> for every detector in this model with sampling radius two and matched first moments. Each colour marks a rate. Bar heights distinguish the two groups.</aside>
+</section>
+<div class="details"><section><h3>How to read the numbers</h3><p>Each reading compares the response to a unit drive against a direct sampler. Two field orientations are tested and the shortfalls are added. Zero means exact agreement in that test. Shuffling keeps the reference fixed.</p></section>
+<section><h3>Can we read it in time?</h3><p>At the default settings a separate wave calculation gives 0.045261 by time 36 for the paired pattern. The displays above show equilibrium values. All numbers come from a four-field lattice model.</p></section></div>
+<footer><span>Daniel John Murray · Model study</span><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28b/Inside-R320/Pattern.md">Why it works</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28b/Inside-R320/Timed.md">Finite readout</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28b/Inside-R320/Contrast.md">Derivation</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28b/Inside-R320/Checks.md">Reproduce</a></footer>
+</main>
+<script>
+const by=id=>document.getElementById(id)
+const paired=[...'+++-++-++++---+----+++-+---+--+-'].map(s=>s==='+'?1:-1)
+const alternating=()=>paired.map((v,j)=>j%2?-1:1)
+let a=alternating()
+const choose=(n,k)=>{if(k<0||k>n)return 0;let c=1;for(let i=1;i<=k;i++)c=c*(n-i+1)/i;return c}
+const feature=(n,j)=>{
+ let t=0
+ for(let i=0;i<=j;i++)t+=(-1)**i*choose(n,i)*choose(8-n,j-i)
+ return t*Math.sqrt(choose(8,n)/(128*choose(8,j)))
+}
+const w=Array.from({length:5},(_,i)=>feature(2*i,4)/Math.sqrt(2))
+function loss(f,b,j){
+ let y=0
+ for(let i=0;i<f.length;i++){
+  let m=0,c=0
+  for(let x=0;x<5;x++){
+   const r=1+b*f[(i+x)%32]
+   m+=w[x]*feature(2*x,j)*r
+   c+=w[x]**2*r
+  }
+  y+=m*m/c
+ }
+ return y/32
+}
+function show(f,b,j,s,v){
+ by(s).innerHTML=f.map((x,i)=>'<div class="tile '+(x>0?'slow':'fast')+'" title="Layer '+(i+1)+' · '+(x>0?'slow':'fast')+'"><i></i></div>').join('')
+ by(s).setAttribute('aria-label',f.map(x=>x>0?'slow':'fast').join(', '))
+ by(v).textContent=loss(f,b,j).toFixed(7)
+}
+function draw(){
+ const b=by('contrast').value/100,j=+by('choice').value
+ by('value').value=b.toFixed(2)
+ by('fast').textContent=(1/(1-b)).toFixed(3)
+ by('slow').textContent=(1/(1+b)).toFixed(3)
+ by('floor').textContent=(Math.floor((b/(2*Math.PI))**2*1e7)/1e7).toFixed(7)
+ show(a,b,j,'stripA','topval');show(paired,b,j,'stripB','botval')
+}
+by('mix').onclick=()=>{
+ for(let j=31;j>0;j--){const k=Math.floor(Math.random()*(j+1));[a[j],a[k]]=[a[k],a[j]]}
+ by('name').textContent='Shuffled';draw()
+}
+by('reset').onclick=()=>{a=alternating();by('choice').value='1';by('contrast').value=50;by('name').textContent='Alternating';draw()}
+by('choice').onchange=draw;by('contrast').oninput=draw;draw()
+</script></body></html>

@@ -1,5 +1,32 @@
 # How far can a bounded observer get?
 
+**28 December 2026 · [R309–R326 · What can observers learn from inside their world?](../papers/relay-2026-12-28b/README.md)**
+
+Start with the [programme overview](programme-overview.md). In [R309](../papers/relay-2026-12-28b/R309.md) two devices give a perfect echo. Turn a corner and they disagree. In [R326](../papers/relay-2026-12-28b/R326.md) the question reaches published trapped-ion data. Can two figures be read as summaries of the same measurements?
+
+[Collection guide](../papers/relay-2026-12-28b/R309-R326.md) · [Lean coverage](../proofs/relay309.md) · [Checks and reproduction](../papers/relay-2026-12-28b/CHECKS.md)
+
+| Study | Question and result |
+|---|---|
+| [R309](../papers/relay-2026-12-28b/R309.md) | Two four-state devices pass the same mirror test. After a turn, the first and last signs agree 12.50% of the time in one model and 38.41% in the other. |
+| [R310](../papers/relay-2026-12-28b/R310.md) | In a calibrated four-dimensional device, exact probabilities for journeys of up to four steps can identify how the reader changes the state, up to a common change of frame. |
+| [R311](../papers/relay-2026-12-28b/R311.md) | Two energy responses have the expected Einstein ratio. A third test exposes a cost for merely relabelling the room in the proposed calculation. |
+| [R312](../papers/relay-2026-12-28b/R312.md) | Rooms with identical averages give different clock readings when joined to the same neighbour. The missing information is the total weight assigned to the clocks. |
+| [R313](../papers/relay-2026-12-28b/R313.md) | In the two-cell model, one sample requires quantum message dimension 3. Keeping the probability accurate after every sequence requires 456,833 at the same tolerance of one part in ten million. |
+| [R314](../papers/relay-2026-12-28b/R314.md) | Two reversible transfer rules agree in uniform surroundings and choose different clock weights at a boundary. The proposed coupling fails further gravity tests. |
+| [R315](../papers/relay-2026-12-28b/R315.md) | Driving an unknown spin once in the two-cell model needs message dimension 146 at the stated channel tolerance. A spin flip midway can expose an otherwise perfect imitation. |
+| [R316](../papers/relay-2026-12-28b/R316.md) | In a layered model with fixed links, the arithmetic clock average splits the speeds of two light polarizations. Changing the average can remove the split and change the vacuum energy. |
+| [R317](../papers/relay-2026-12-28b/R317.md) | Internal oscillators can restore equal speeds at long wavelengths while leaving an unwanted ground energy response. The order of the slow-clock and long-wave limits matters. |
+| [R318](../papers/relay-2026-12-28b/R318.md) | Under the stated vacuum cost bound, a material that corrects the static response loses that correction on every fixed deadline as the clock pattern grows longer. |
+| [R319](../papers/relay-2026-12-28b/R319.md) | In a four-field example, one detector sees an error of 0.00000115. The sum across four independent directions is 0.334085. |
+| [R320](../papers/relay-2026-12-28b/R320.md) | With the detector held fixed, rearranging the same 32 clock layers from alternating to paired exposes a discrepancy that vanished in the first static test. |
+| [R321](../papers/relay-2026-12-28b/R321.md) | Four patterns distinguish two propagation rules under a common instrument calibration. Recalibrating separately at each frequency can erase the difference. |
+| [R322](../papers/relay-2026-12-28b/R322.md) | Two models agree on every accessible whole-tick operation yet give opposite energy responses to a spatial variation. |
+| [R323](../papers/relay-2026-12-28b/R323.md) | With a known switch coupling and sufficient rank, repeated experiments at two durations recover both energy laws up to a common shift in coupling units. A hidden counter outside the model can pass both tests and fail the third. |
+| [R324](../papers/relay-2026-12-28b/R324.md) | A doubled return trace can coexist with zero extra boundary entropy. A change to the existing spectrum can imitate an extra factor at two angles and fail a purity test. |
+| [R325](../papers/relay-2026-12-28b/R325.md) | A symmetric network supports boundary entropy with only one propagating neutral state. In a second model, free energy falls while a coherent switch measures zero energy difference. |
+| [R326](../papers/relay-2026-12-28b/R326.md) | In an exploratory audit of trapped-ion figures, the initial rule for shared shots fails all 400 comparisons. Only 1 of 46 eligible comparisons of the whole with its parts passes the stricter test. The actual pairing procedure remains unknown. |
+
 **28 December 2026 · [What can an observer still miss?](../papers/relay-2026-12-28/README.md)**
 
 Start with the [programme overview](programme-overview.md). Try [the reader](../papers/relay-2026-12-28/R308.md), then ask how [a memory can constrain motion](../papers/relay-2026-12-28/R300.md). For the derivations follow this table in order. [Assumptions](assumptions.md) · [Read the equations for R298–R308](relay252/README.md) · [Formal coverage](../proofs/relay252.md) · [Reproduction guide](../papers/relay-2026-12-28/CHECKS.md)

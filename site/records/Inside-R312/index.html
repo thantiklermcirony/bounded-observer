@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What did the room forget? · The Bounded Observer</title>
+<style>
+:root{--paper:#f7f6ef;--ink:#162f30;--muted:#486160;--line:#c5cfca;--teal:#08635a;--rust:#9f441f;--soft:#e2eee6;--white:#fffef9}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:16px/1.52 system-ui,sans-serif;margin:0}
+main{width:min(1024px,94%);margin:auto;padding:22px 0 36px}
+a{color:var(--teal);text-underline-offset:4px}nav,footer,.row,.controls,.status{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+nav,footer{font-size:13px;color:var(--muted)}nav{padding-bottom:14px;border-bottom:1px solid var(--line)}
+nav b, .key{font-size:11px;font-weight:740;letter-spacing:.12em;text-transform:uppercase}
+h1,h2,h3,p{margin:0}h1,h2,h3{font:normal 36px/1.12 Georgia,serif;letter-spacing:-.025em}
+h1{font-size:clamp(38px,5vw,60px);margin:24px 0 12px}h2{font-size:28px}h3{font-size:23px}
+.lede{max-width:810px;font-size:clamp(16px,2vw,19px);color:var(--muted)}
+button,input,select{font:inherit;accent-color:var(--teal);cursor:pointer}
+button,select{border:1px solid var(--line);border-radius:6px;color:var(--ink);background:var(--white);padding:9px 14px}
+:focus-visible{outline:3px solid #bf6a1c;outline-offset:4px}
+button:hover,select:hover{border-color:var(--teal)}
+.controls{padding:18px 0 16px;gap:12px}
+.controls label{font-size:14px;font-weight:600}.controls select{margin-left:4px}
+input{min-width:0;flex:1;margin:0;min-height:34px}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+article,.explain{border:1px solid var(--line);border-radius:12px;padding:20px;background:var(--white);min-width:0}
+article .row{gap:4px}article:first-child{border-top:4px solid var(--teal)}article:nth-child(2){border-top:4px solid var(--rust)}
+svg{width:100%;display:block;overflow:visible}
+.bar{margin:10px 0 2px}
+.status{margin:6px 0 14px;color:var(--muted);font-size:14px;justify-content:center;gap:18px}
+.status b:before{display:inline-block;content:"";width:.7em;height:.7em;margin-right:6px;border-radius:2px;background:#718987}
+.status b:nth-child(1):before{background:var(--teal)}.status b:nth-child(3):before{background:var(--rust)}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:6px;border-top:1px solid var(--line);padding-top:12px}
+.metrics div{font-size:13px;color:var(--muted)}.metrics strong{font:normal 26px Georgia,serif;display:block;color:var(--ink)}
+.join{background:var(--ink);color:white;border-radius:12px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:14px;padding:22px;margin:14px 0}
+.join p{color:#d3e1da;font-size:14px;max-width:660px;margin-top:8px}
+.join button{background:#e2f3a5;color:var(--ink);border:1px solid #e2f3a5;font-weight:680;padding:12px 22px}
+.join button:hover{background:#f3fbcf}.join button:focus-visible{outline-color:#fff}
+.result{background:var(--soft);padding:14px 16px;border-radius:8px;margin-top:14px}
+.result strong{display:block;font:normal clamp(25px,3vw,32px) Georgia,serif;font-variant-numeric:tabular-nums;color:var(--teal)}
+small{color:var(--muted);font-size:13px}.result small{display:block}
+input:disabled{opacity:.6}.prompt{min-height:34px;display:flex;align-items:center;font-weight:530;font-size:14px}
+.explain p{max-width:840px;margin:9px 0;color:var(--muted)}
+.counts{display:flex;gap:10px;margin:12px 0;flex-wrap:wrap}.counts b{font-size:16px;background:var(--soft);padding:7px 12px;border-radius:6px}
+#outcomes{margin:12px 0;display:flex;flex-wrap:wrap;gap:6px}
+#outcomes button{min-width:36px;padding:6px;font-size:14px}
+#outcomes button[aria-pressed=true]{background:var(--teal);color:white}
+details{margin-top:14px;padding:15px 2px;border-top:1px solid var(--line);font-size:15px}
+summary{font-weight:680;cursor:pointer}
+footer{border-top:1px solid var(--line);margin-top:20px;padding-top:15px}
+[hidden]{display:none!important}
+@media(max-width:620px){main{width:92%}.compare{grid-template-columns:1fr;gap:9px}.controls{gap:10px}article,.explain,.join{padding:15px}.join{grid-template-columns:1fr}.controls button{padding:6px 10px}.controls select{padding:6px}h1{margin-top:17px}.metrics strong{font-size:23px}.bar{max-height:110px}.result{margin-top:10px;padding:8px 12px}.result strong{font-size:26px}}
+</style>
+<meta name="description" content="Two rooms with identical averages give different readings when joined to an identical neighbour.">
+<!-- discovery:start -->
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R312/">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R312/">
+<meta property="og:title" content="What did the room forget? · The Bounded Observer">
+<meta property="og:description" content="Two rooms with identical averages give different readings when joined to an identical neighbour.">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What did the room forget? · The Bounded Observer">
+<meta name="twitter:description" content="Two rooms with identical averages give different readings when joined to an identical neighbour.">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta name="twitter:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R312/",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R312/",
+ "name": "What did the room forget? · The Bounded Observer",
+ "description": "Two rooms with identical averages give different readings when joined to an identical neighbour.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ },
+ "dateModified": "2026-12-28"
+}
+</script>
+<!-- discovery:end -->
+</head>
+<body><div style="font:500 14px/1.5 system-ui;padding:9px 4%;background:#123f38;color:white"><a style="color:white;text-decoration:underline" href="../../records.html#R312">← R312 · All studies</a> &nbsp; / &nbsp; <a style="color:white;text-decoration:underline" href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28b/Inside-R312/index.html">Source</a></div>
+<main>
+<nav><b>The Bounded Observer &nbsp; / &nbsp; R312</b><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28b/Inside-R312/README.md">Research guide</a></nav>
+<header>
+<h1>What did the room forget?</h1>
+<p class="lede">Two rooms report the same average length and clock rate. Each must now join an identical neighbour. Can a reader who kept just those two numbers predict the new clock rate?</p>
+</header>
+<div class="controls">
+<label>Cells per room <select id="n"><option>4</option><option>8</option><option selected>16</option><option>17</option><option>32</option><option>64</option></select></label>
+<label>Length change <select id="x"><option value=".1">10%</option><option selected value=".25">25%</option><option value=".4">40%</option></select></label>
+<button id="reset">Reset</button>
+</div>
+<section class="compare" aria-label="Two rooms before and after joining">
+<article><div class="row"><h2>Room A</h2><span class="key">Uniform</span></div>
+<div class="prompt">All lengths equal one</div>
+<svg class="bar" id="flat" viewBox="0 0 400 104" role="img" aria-label="Uniform lengths"></svg>
+<div class="metrics"><div>Mean length<strong>1.000</strong></div><div>Clock rate<strong>1.000</strong></div></div>
+<div hidden class="result"><small>Clock after joining</small><strong id="first">1.500000</strong><small id="wf">Mean weight 1.000000</small></div>
+</article>
+<article><div class="row"><h2>Room B</h2><span class="key" id="kind">Mixed lengths</span></div>
+<div class="row prompt"><label for="j">Balanced pairs &nbsp; <output id="jj">8</output></label><input id="j" type="range" min="0" max="8" value="8" step="1"></div>
+<svg class="bar" id="mixed" viewBox="0 0 400 104" role="img" aria-label="Lengths in room B"></svg>
+<div class="metrics"><div>Mean length<strong id="length">1.000</strong></div><div>Clock rate<strong id="clock">1.000</strong></div></div>
+<div hidden class="result"><small>Clock after joining</small><strong id="second"></strong><small id="weight"></small></div>
+</article>
+</section>
+<div class="status"><b id="short"></b><b id="normal"></b><b id="long"></b></div>
+<section class="join">
+<div><h3 id="challenge">Give both rooms the same neighbour.</h3>
+<p id="setup">The neighbour has the same number of cells. Each has unit length and a clock running at twice the rate.</p></div>
+<button id="join" aria-expanded="false" aria-controls="answer">Join both rooms</button>
+</section>
+<div id="answer" hidden>
+<section class="explain">
+<h2>How many histories must survive?</h2>
+<p id="story" aria-live="polite"></p>
+<div class="counts"><b id="states"></b><b id="bits"></b></div>
+<p>Choose a number of balanced pairs in room B. Every choice gives the same two original readings and a different answer after joining.</p>
+<div id="outcomes" aria-label="Number of pairs in room B"></div>
+<p id="resolution"></p>
+</section>
+</div>
+<section class="explain" style="margin-top:14px">
+<h3>Why the rates can separate</h3>
+<p>This model gives each clock a weight equal to one divided by the cube of its cell length. One short cell gains more weight than one equally long extension loses. When all clocks run at the same rate, the weight is invisible. A neighbour with a different rate exposes it.</p>
+<details><summary>See the rule and its limits</summary>
+<p>For n cells and j balanced pairs, with fractional change x, the hidden mean weight is W = 1 + (j/n) × [(1 − x)⁻³ + (1 + x)⁻³ − 2]. The new rate is 1 + 1/(1 + W). With the original counts and means known, the smaller of the long and short counts is enough to reconstruct W for any block of these three lengths.</p>
+<p>This is a proposed rule for combining measurements in a lattice model of light. The gravity calculation tests the response to weak changes. The demonstration uses the exact averaging rule at finite changes. It supplies no evidence that physical space uses this rule.</p>
+<p><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28b/Inside-R312/Merge.md">Classification and memory proof</a> · <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28b/Inside-R312/Light.md">The light calculation</a> · <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28b/Inside-R312/Record.lean">Lean file</a></p>
+</details>
+</section>
+<footer><span>Daniel John Murray &nbsp; · &nbsp; Mathematical model</span><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28b/Inside-R312/Checks.md">Reproduce the checks</a></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id)
+let merged=false
+function draw(id,n,j,x){
+ const box=el(id),w=400/n
+ let svg='<line x1="0" x2="400" y1="101" y2="101" stroke="#c5cfca"/>'
+ for(let i=0;i<n;i++){
+  const z=i>=j*2?0:i%2?1:-1
+  const h=68*(1+z*x),color=z===0?'#718987':z===1?'#9f441f':'#08635a'
+  svg+='<rect x="'+(w*(i+.06))+'" y="'+(100-h)+'" height="'+h+'" width="'+(.88*w)+'" fill="'+color+'" rx="1.6"/>'
+ }
+ box.innerHTML=svg+'<path d="M0 32 H400" stroke="#fffef9" stroke-width="1.3" stroke-dasharray="4 3"/>'
+ box.setAttribute('aria-label',j+' short, '+(n-2*j)+' ordinary and '+j+' long cells')
+}
+function update(){
+ const n=+el('n').value, x=+el('x').value, m=Math.floor(n/2)
+ el('j').max=m
+ const j=+el('j').value, delta=((1-x)**-3+(1+x)**-3-2)/n
+ const W=1+delta*j, rate=1+1/(1+W), gap=delta/((2+(m-1)*delta)*(2+m*delta))
+ el('jj').textContent=j
+ el('kind').textContent=j?'Mixed lengths':'Uniform'
+ el('short').textContent='Short '+(1-x).toFixed(2)
+ el('normal').textContent='Ordinary 1.00'
+ el('long').textContent='Long '+(1+x).toFixed(2)
+ draw('flat',n,0,x)
+ draw('mixed',n,j,x)
+ el('second').textContent=rate.toFixed(6)
+ el('weight').textContent='Mean weight '+W.toFixed(6)
+ el('states').textContent=(m+1)+' distinct labels'
+ el('bits').textContent=Math.ceil(Math.log2(m+1))+' extra bits'
+ el('join').textContent=merged?'Separate rooms':'Join both rooms'
+ el('join').setAttribute('aria-expanded',String(merged))
+ el('challenge').textContent=merged?(j?'The clock rates separate.':'Both clocks still agree.'):'Give both rooms the same neighbour.'
+ el('setup').textContent=merged?'The same neighbour was added to each. The new rates are 1.500000 and '+rate.toFixed(6)+'.':'The neighbour has the same number of cells. Each has unit length and a clock running at twice the rate.'
+ el('story').textContent=(j?'Room B has '+j+' balanced '+(j===1?'pair':'pairs')+'. Its new reading differs from room A by '+(1.5-rate).toFixed(6)+'. ':'Both rooms are uniform. Choose a nonzero number of pairs to change the outcome. ')+'For '+n+' cells, preserving every possible answer exactly takes this much extra memory beyond the known count and the two exact reports.'
+ el('resolution').textContent='With exact preparation, an absolute reading error below '+(Math.floor(gap*5e7)/1e8).toFixed(8)+' keeps all these outcomes distinguishable.'
+ el('answer').hidden=!merged
+ document.querySelectorAll('.result').forEach(b=>b.hidden=!merged)
+ const wrap=el('outcomes')
+ if(wrap.children.length!==m+1){
+  wrap.replaceChildren()
+  for(let v=0;v<=m;v++){
+   const b=document.createElement('button')
+   b.textContent=v
+   b.setAttribute('aria-label',v+' balanced pairs')
+   b.addEventListener('click',()=>{el('j').value=v;update()})
+   wrap.appendChild(b)
+  }
+ }
+ Array.from(wrap.children).forEach((b,i)=>b.setAttribute('aria-pressed',String(j===i)))
+}
+el('join').onclick=()=>{merged=!merged;update()}
+el('reset').onclick=()=>{merged=false;el('n').value='16';el('x').value='.25';el('j').max=8;el('j').value=8;update()}
+el('n').onchange=()=>{el('j').max=Math.floor(+el('n').value/2);el('j').value=el('j').max;update()}
+el('x').onchange=el('j').oninput=update
+update()
+</script>
+</body>
+</html>

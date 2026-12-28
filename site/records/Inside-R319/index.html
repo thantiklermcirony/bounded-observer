@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where the missing error goes · The Bounded Observer</title>
+<style>
+:root{--paper:#f7f6ef;--ink:#162f30;--muted:#486160;--line:#c5cfca;--teal:#08635a;--rust:#9f441f;--soft:#e2eee6;--white:#fffef9}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:16px/1.52 system-ui,sans-serif;margin:0}
+main{width:min(1024px,94%);margin:auto;padding:22px 0 36px}
+a{color:var(--teal);text-underline-offset:4px}nav,footer,.row,.controls,.status{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+nav,footer{font-size:13px;color:var(--muted)}nav{padding-bottom:14px;border-bottom:1px solid var(--line)}
+nav b, .key{font-size:11px;font-weight:740;letter-spacing:.12em;text-transform:uppercase}
+h1,h2,h3,p{margin:0}h1,h2,h3{font:normal 36px/1.12 Georgia,serif;letter-spacing:-.025em}
+h1{font-size:clamp(38px,5vw,60px);margin:24px 0 12px}h2{font-size:28px}h3{font-size:23px}
+.lede{max-width:810px;font-size:clamp(16px,2vw,19px);color:var(--muted)}
+button,input,select{font:inherit;accent-color:var(--teal);cursor:pointer}
+button,select{border:1px solid var(--line);border-radius:6px;color:var(--ink);background:var(--white);padding:9px 14px}
+:focus-visible{outline:3px solid #bf6a1c;outline-offset:4px}
+button:hover,select:hover{border-color:var(--teal)}
+.controls{padding:18px 0 16px;gap:12px}
+.controls label{font-size:14px;font-weight:600}.controls select{margin-left:4px}
+input{min-width:0;flex:1;margin:0;min-height:34px}
+
+main{max-width:940px}
+.controls label{display:flex;align-items:center;gap:12px;flex:1 1 325px;background:#eeefe8;padding:7px 16px;border-radius:6px}
+output{color:var(--teal);font-variant-numeric:tabular-nums;font-size:18px;min-width:24px;text-align:right}
+.panel{background:var(--white);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.metrics{display:grid;grid-template-columns:1fr 1fr;background:var(--soft);border-bottom:1px solid var(--line)}
+.metrics div{padding:18px 24px}.metrics div:first-child{background:#f7e8db;color:var(--rust)}
+.metrics span{display:block;font-size:14px;font-weight:580}.metrics strong{font:normal clamp(26px,4vw,40px)/1.25 Georgia,serif;font-variant-numeric:tabular-nums}
+figure{margin:0;padding:22px 24px 19px}
+.desc{color:var(--muted);font-size:14px;margin:5px 0 18px}
+.bar,.axis{display:grid;grid-template-columns:75px 1fr 103px;align-items:center;gap:11px}
+.bar{font-size:14px;font-weight:550;margin:9px 0;min-height:24px}.bar:first-child{color:var(--rust)}
+.bar:first-child i{background:var(--rust)}
+.bar b{font:13px/1.4 ui-monospace,Consolas,monospace;text-align:right}
+.track{height:16px;background:#ecefe9;border-radius:3px;overflow:hidden}
+.track i{height:100%;display:block;background:var(--teal);border-radius:3px}
+.axis{margin-top:12px;font-size:12px;color:var(--muted)}
+.axis div{grid-column:2;display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:4px}
+aside{border-top:1px solid var(--line);padding:14px 24px;font-size:15px;background:#f5f7f1}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:24px 0}.notes p{font-size:15px;color:var(--muted);margin-top:8px}
+footer{border-top:1px solid var(--line);padding-top:14px}
+@media(max-width:620px){.metrics div,figure,aside{padding:13px}.metrics span{font-size:12px}.metrics strong{font-size:23px}.bar,.axis{grid-template-columns:52px 1fr 80px;gap:6px}.bar{font-size:12px}.bar b{font-size:11px}.notes{grid-template-columns:1fr;gap:18px}.controls label{flex-basis:260px}.track{height:13px}h2{font-size:25px}}
+</style><meta name="description" content="One detector nearly misses what four directions together reveal.">
+<!-- discovery:start -->
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R319/">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/records/Inside-R319/">
+<meta property="og:title" content="Where the missing error goes · The Bounded Observer">
+<meta property="og:description" content="One detector nearly misses what four directions together reveal.">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Where the missing error goes · The Bounded Observer">
+<meta name="twitter:description" content="One detector nearly misses what four directions together reveal.">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta name="twitter:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R319/",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/records/Inside-R319/",
+ "name": "Where the missing error goes · The Bounded Observer",
+ "description": "One detector nearly misses what four directions together reveal.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ },
+ "dateModified": "2026-12-28"
+}
+</script>
+<!-- discovery:end -->
+</head>
+<body><div style="font:500 14px/1.5 system-ui;padding:9px 4%;background:#123f38;color:white"><a style="color:white;text-decoration:underline" href="../../records.html#R319">← R319 · All studies</a> &nbsp; / &nbsp; <a style="color:white;text-decoration:underline" href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28b/Inside-R319/index.html">Source</a></div><main>
+<nav><b>The Bounded Observer &nbsp; / &nbsp; R319</b><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28b/Inside-R319/README.md">Study guide</a></nav>
+<h1>Where the missing error goes</h1>
+<p class="lede">A detector looks almost perfect. What would the others see? Change the number of fields, then stretch the clock pattern and compare the readings.</p>
+<div class="controls">
+<label for="dims">Field channels <input id="dims" type="range" min="1" max="12" value="4" step="1"><output for="dims" id="amount">4</output></label>
+<label for="period">Period in layers <input id="period" type="range" min="4" max="64" value="16" step="1"><output for="period" id="layers">16</output></label>
+</div>
+<section class="panel" aria-label="Excess in one tangential response">
+<div class="metrics" aria-live="polite"><div><span>First detector</span><strong id="one"></strong></div><div><span>Sum of all detectors</span><strong id="sum"></strong></div></div>
+<figure><h2>One reading per channel</h2>
+<figcaption class="desc">Bars use a logarithmic scale. Equal steps multiply the reading by the same factor. The scale adjusts to fit the smallest value.</figcaption>
+<div id="rows"></div><div class="axis"><div id="scale"></div></div>
+</figure>
+<aside id="story"></aside>
+</section>
+<div class="notes">
+<section><h3>Try doubling the period</h3><p>Keep four fields. Move from 16 to 32 layers. The first error shrinks about 246 times. The combined error shrinks about 3.59 times. The first detector misses the leading effect.</p></section>
+<section><h3>What the bars measure</h3><p>Each number is the excess in the quadratic response to a weak clock pattern for one affected field orientation. The sum is a trace. These are model calculations on a cubic lattice, with no measured data.</p></section>
+</div>
+<footer><span>Daniel John Murray · Research for review</span><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28b/Inside-R319/Parity.md">Sampling rule</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28b/Inside-R319/Legendre.md">Exact solution</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28b/Inside-R319/Bands.md">Travelling waves</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-28b/Inside-R319/Checks.md">Checks</a></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id)
+function choose(n,r){let v=1;for(let j=1;j<=r;j++)v=v*(n-j+1)/j;return v}
+function losses(d,L){
+ const s=Math.sin(Math.PI/L)/2,c=Math.cos(Math.PI/L)
+ let a=[1]
+ for(let i=0;i<d;i++){
+  const b=Array(a.length+2).fill(0)
+  a.forEach((v,j)=>{b[j]+=s*v;b[j+1]+=c*v;b[j+2]-=s*v})
+  a=b
+ }
+ return a.slice(0,d).map((v,j)=>2*choose(2*d,d)/choose(2*d,j)*v*v)
+}
+const fmt=v=>v===0?'0':v<0.0001?v.toExponential(4).replace('e-','e−'):v.toPrecision(6)
+function draw(){
+ const d=Number(el('dims').value),L=Number(el('period').value)
+ el('amount').value=d;el('layers').value=L
+ const a=losses(d,L),sum=a.reduce((x,y)=>x+y,0)
+ const bottom=2*Math.ceil((1-Math.log10(Math.min(...a.filter(x=>x>0))))/2)
+ el('one').textContent=fmt(a[0]);el('sum').textContent=fmt(sum)
+ el('rows').innerHTML=a.map((v,j)=>'<div class="bar" data-value="'+v+'"><span>Ch. '+(j+1)+'</span><div class="track"><i style="width:'+(v>0?100*(1+Math.log10(v)/bottom):0)+'%"></i></div><b>'+fmt(v)+'</b></div>').join('')
+ el('scale').innerHTML='<span>10<sup>−'+bottom+'</sup></span><span>10<sup>−'+bottom/2+'</sup></span><span>1</span>'
+ el('story').innerHTML=(d===1?'With one field, the detector sees the whole discrepancy. Both readings start at <b>k<sup>2</sup></b>.':'For long periods, the first reading starts at <b>k<sup>'+2*d+'</sup></b> and the sum starts at <b>k<sup>2</sup></b>.')+' Here k = 2π / '+L+'. The sampling radius is '+d/2+(d===2?' step.':' steps.')
+}
+el('dims').addEventListener('input',draw);el('period').addEventListener('input',draw);draw()
+</script></body></html>

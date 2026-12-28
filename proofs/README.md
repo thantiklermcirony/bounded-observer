@@ -1,8 +1,10 @@
 # Lean proof directory
 
-**1417 source files · 15,920 public theorems and lemmas · 19 private helpers**
+**1445 source files · 16,275 public theorems and lemmas · 19 private helpers**
 
 Find a precise statement, see which programme claims cite it, and identify its workflow or local checks. Every declaration link opens its first line. Read the premises in the source before using the result.
+
+[R309–R326 · What can the apparatus itself reveal?](relay309.md) · [355 named results](relay309.md#lean-sources) · [Study guides and checks](relay309.md#guides-and-checks) · [R323 the moving switch](../papers/relay-2026-12-28b/Inside-R323/README.md)
 
 [R252–R308 · Which records can a finite observer recover?](relay252.md) · [1,629 named results](relay252.md#lean-sources) · [Study guides and checks](relay252.md#guides-and-checks) · [R308 when to look](../papers/relay-2026-12-28/Inside-R308/Timing.md)
 
@@ -93,6 +95,11 @@ Find a precise statement, see which programme claims cite it, and identify its w
 | Why does a perfect copy give a return probability of 41/81 in the clock example? | [`perfect_copy`](../papers/relay-2026-12-28/Inside-R293/Record.lean#L186) |
 | What does equality require in the bound for a question asked later? | [`late_bound`](../papers/relay-2026-12-28/Inside-R300/Record.lean#L66) |
 | Which three component bounds limit the Bell score? | [`pauli_bound`](../papers/relay-2026-12-28/Inside-R308/Record.lean#L86) |
+| Which spacing assumptions force at least 146 clock settings? | [`minimum_points`](../papers/relay-2026-12-28b/Inside-R315/Gate.lean#L70) |
+| Why do identical tick maps agree under the same controls at every step? | [`same_protocol`](../papers/relay-2026-12-28b/Inside-R322/Hidden.lean#L80) |
+| Which matrices satisfy the counting law in a finite room? | [`integer_room`](../papers/relay-2026-12-28b/Inside-R324/Cut.lean#L206) |
+| When do three moments force a strictly positive list to be constant? | [`full_returns`](../papers/relay-2026-12-28b/Inside-R325/Cycle.lean#L60) |
+| What term remains when pairs from the same batch are excluded? | [`batch_term`](../papers/relay-2026-12-28b/Inside-R326/Reference.lean#L17) |
 | Can one sum recover two digits when either one is supplied later? | [`sumWorks`](../apps/ida-lab/Coordination/SideRecord.lean#L34) |
 | In the three-meter game, what advantage does delaying the measurement guarantee? | [`advantage`](../papers/return-2026-12-24/R100/Delay/Delay.lean#L83) |
 | In the proposed model, how do record swaps change the overlap? | [`product_law`](../proofs/echo/LinkEcho.lean#L83) |
@@ -150,6 +157,7 @@ Find a precise statement, see which programme claims cite it, and identify its w
 | [R192–R236 · From shared geometry to a detector that gravitates](relay192.md) | 147 | 1384 | 0 | [Guides and checks](relay192.md#guides-and-checks) |
 | [R237–R251 · What a finite detector can distinguish](relay237.md) | 15 | 343 | 0 | [Guides and checks](relay237.md#guides-and-checks) |
 | [R252–R308 · Which records can a finite observer recover?](relay252.md) | 57 | 1629 | 0 | [Guides and checks](relay252.md#guides-and-checks) |
+| [R309–R326 · What can the apparatus itself reveal?](relay309.md) | 28 | 355 | 0 | [Guides and checks](relay309.md#guides-and-checks) |
 | [IDA · Value of an additional observation](idalab.md) | 15 | 110 | 0 | [Assumptions and replay](../apps/ida-lab/README.md) |
 
 The [programme ledger](../docs/claims.md) has 497 claims. Of these, 51 refer explicitly to 163 distinct declarations. [The crosswalk](claims.md) retains the difference between full and partial coverage. Uncited lemmas can still support a cited result. Link echo and IDA have separate checks outside the ledger.
@@ -161,6 +169,7 @@ Search by a name fragment, module, claim identifier or words from a source comme
 ```sh
 python proofs/build_index.py --find gravity
 python proofs/build_index.py --find Record308.pauli_bound
+python proofs/build_index.py --find Cycle325.three_lengths
 python proofs/build_index.py --find inside-far
 python proofs/build_index.py --find IDAFollowUp
 python proofs/build_index.py --check

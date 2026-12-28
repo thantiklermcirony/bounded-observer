@@ -52,7 +52,7 @@ def releases(prefix=""):
 
 
 LAW = releases("one-law")[-1]           # the folder of the One Law release
-RELAY_DAY = "2026-12-28"  # R252–R308 and public entry points
+RELAY_DAY = "2026-12-28"  # R252–R326 and public entry points
 NEWEST = max(releases()[-1].name[-10:], RELAY_DAY)
 
 
@@ -89,7 +89,8 @@ def changed(page):
     """The day of the newest registry entry or release that the page shows, or None."""
     if re.match(r"^records/Inside-R(?:18[2-9]|19[0-9]|2[0-2][0-9]|23[0-6])/",page):
         return "2026-12-26"
-    if re.match(r"^records/Inside-R(?:23[7-9]|24[0-9]|25[01])/",page) or page in {"index.html","proofs.html","claims.html","papers.html","labs.html","history.html","records.html"}:
+    study = re.match(r"^records/Inside-R(\d+)/", page)
+    if (study and 237 <= int(study[1]) <= 326) or page in {"index.html","proofs.html","claims.html","papers.html","labs.html","history.html","records.html"}:
         return RELAY_DAY
     if re.match(r"^records/Inside-R(?:11[7-9]|1[2-5][0-9]|16[01])/",page) or page in {"ida.html","ida-lab.html","ida-return.html","ida-silence.html"}:
         return "2026-12-25"

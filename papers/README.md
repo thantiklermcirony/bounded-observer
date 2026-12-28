@@ -1,5 +1,19 @@
 # Current papers
 
+**[28 December 2026 · R309–R326 · What can observers learn from inside their world?](relay-2026-12-28b/README.md)**
+
+Start with the [programme overview](../docs/programme-overview.md) or [read the studies in order](../docs/reading-order.md). Two models agree at [every tick of a clock](relay-2026-12-28b/R322.md). Let the [switch move during the tick](relay-2026-12-28b/R323.md) and the models predict different readings. The final study asks whether [published trapped-ion figures](relay-2026-12-28b/R326.md) are consistent with a proposed way of combining the same records.
+
+[Collection guide](relay-2026-12-28b/R309-R326.md) · [Lean coverage](../proofs/relay309.md) · [Checks and reproduction](relay-2026-12-28b/CHECKS.md) · [Download R309–R326](Bounded-Observer-R309-R326.zip) · [SHA-256](Bounded-Observer-R309-R326.zip.sha256)
+
+**28 December 2026** · [R252–R308 · What can an observer still miss?](relay-2026-12-28/README.md)
+
+**27 December 2026** · [R237–R251 · What can an observer learn by changing the experiment?](relay-2026-12-27/README.md)
+
+**26 December 2026** · [R192–R236 · Clocks, gravity and the cost of a record](relay-2026-12-26/README.md) · [R141–R191 · From two marks to a common geometry](relay-2026-12-25/README.md)
+
+**25 December 2026** · [R128–R140 · What can an observer learn from a signal?](signal-2026-12-25/README.md)
+
 **[25 December 2026 · R117–R127 · When does a measurement become a record?](records-2026-12-25/README.md)**
 
 [R127 guide](../docs/holding/R127.md) · [Eleven interactive studies](https://thantiklermcirony.github.io/bounded-observer/records.html#holding) · [Lean directory](../proofs/holding.md) · [Checks and reproduction](records-2026-12-25/CHECKS.md) · [Full collection](Bounded-Observer-R117-R127.zip)
