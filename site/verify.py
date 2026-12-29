@@ -213,6 +213,7 @@ def validate():
                 assert scripts and all(tag in mirror for tag in scripts),path
                 assert f'../../records.html#{code}' in mirror and f'{records.name}/{path}' in mirror,path
     run('branches/computing/memory.py')
+    run('branches/computing/distinguish.py')
     run('apps/ida-lab/Invitation/verify.py','--portable')
     added.append((ida,ida/'IDA-Choice.zip.sha256'))
     for name in ('Pairings','Asking','Wear','Pause','Frozen','Silence'):
