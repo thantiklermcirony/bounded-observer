@@ -3918,6 +3918,22 @@ The reservation example allows only count queries and valid updates to a pool of
 
 [R42](https://raw.githubusercontent.com/thantiklermcirony/bounded-observer/main/papers/measure-2026-12-24/R42/README.md) shows how an intervening operation with retained memory can distinguish two quantum devices that agree on every fresh, uninterrupted experiment in its model. Here the practical transfer is a test design. Hold the requested answer fixed and vary irrelevant history. Then hold the summary fixed and vary the next operation. A single disagreement with the specified reference defeats the proposed summary. These software examples give no physical confirmation of the quantum model or the wider theory.
 
+## Computational Sufficiency · what can software safely forget?
+
+Run `python branches/computing/distinguish.py` from the repository root. The [checker](https://raw.githubusercontent.com/thantiklermcirony/bounded-observer/main/branches/computing/distinguish.py) takes two states, a reading and named operations. It tries the shortest command sequences first. Give it counts 1 and 2 and the question “is this key present?”. With insertions alone they agree. Permit deletion and the checker returns a single instruction, `delete`. Starting at 2 and 3 takes two deletions. The current answer alone cannot distinguish these cases.
+
+Try a different memory policy. If a threshold is 1 and two deletions remain, store 0, 1, 2 or “3 and above”. Reduce the cap when spending a deletion. The script compares this policy with a small reference machine, across thresholds 1 through 5 and deletion budgets 0 through 5. It checks **7,590 state pairs and 16,445 updates or merges**. The remaining budget is supplied separately. The reference graph counts up to 22. Agreement here is a finite software check. Changing the question to “how many?” immediately breaks the four-state example.
+
+The search implements classical [state distinguishability](https://www.cs.ucdavis.edu/~rogaway/classes/220/winter06/minimize.pdf). It requires a finite reachable graph, deterministic operations and a complete definition of visible outputs, including any observable error. An empty sequence means the current answers already differ. No separating sequence means the reachable pair graph was exhausted.
+
+| Use in a real program | Regression or saving to check |
+|---|---|
+| Keep a distinction | [aiocache #1109](https://github.com/aio-libs/aiocache/pull/1109) fetches distinct keys once and restores the requested order, repetitions and misses. |
+| Discard a distinction | [SHAP #5504](https://github.com/shap/shap/pull/5504) omits inactive features from error history and restores zeros at their original positions. In a two-output test with 6,000 features, two varying and 500 permutations, this array fell from 96 MB to 32 KB. |
+| Test the boundary | [Hist #824](https://github.com/scikit-hep/hist/pull/824) carries the small probability in the tail directly. Rounding its complement to one had turned a finite upper limit into infinity. |
+
+These are local checks on proposed changes. The dated submission ledger below remains a snapshot of its stated time.
+
 ## Public proposals · 30 December 2026
 
 At 07:16 AEDT, [the public GitHub search](https://github.com/search?type=pullrequests&q=is%3Apr+author%3Athantiklermcirony+is%3Apublic+-user%3Athantiklermcirony+created%3A2026-12-22T13%3A00%3A00Z..2026-12-29T20%3A16%3A49Z) returned **25 open pull requests across 21 outside repositories** for 23–30 December in Melbourne. Thirteen were standard submissions and twelve were drafts. None had merged. The search is live. The table records the dated check and excludes issue comments, earlier submissions and the author's own repositories.
