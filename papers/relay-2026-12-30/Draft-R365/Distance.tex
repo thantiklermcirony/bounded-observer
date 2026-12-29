@@ -1,0 +1,270 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[margin=24mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{fancyhdr,tikz}
+\definecolor{sea}{HTML}{006D67}
+\definecolor{ink}{HTML}{152D3B}
+\definecolor{rust}{HTML}{A64D21}
+\definecolor{muted}{HTML}{4C626B}
+\definecolor{light}{HTML}{EBF4EF}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={How far can a fresh bit travel?},pdfauthor={Daniel John Murray}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}\bfseries BOUNDED OBSERVER \hspace{5pt}/\hspace{5pt} R365}
+\fancyhead[R]{\small\sffamily\color{muted} MATHEMATICAL PHYSICS}
+\fancyfoot[L]{\small\sffamily\color{muted}Daniel John Murray \hspace{4pt} / \hspace{4pt} Research draft \hspace{4pt} / \hspace{4pt} 29 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\bfseries\thepage\ \,/\ \,8}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parskip}{5pt}\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{3pt}
+\renewcommand{\arraystretch}{1.13}
+\newcommand{\topic}[1]{\par\smallskip{\sffamily\bfseries\large\color{sea}#1\par}\nopagebreak}
+\newcommand{\start}[2]{\newpage{\sffamily\bfseries\small\color{rust}#1\par}\vspace{1pt}{\huge\bfseries\color{ink}#2\par}\vspace{2pt}}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{light}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\op}[1]{\left\lVert#1\right\rVert_{\rm op}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\subj}[1]{{\color{ink}\bfseries #1}}
+\newcommand{\refitem}[3]{\par\noindent\hangindent=14pt\hangafter=1\href{https://arxiv.org/abs/#1}{#2. \emph{#3}. arXiv #1.}}
+\begin{document}
+\color{ink}
+{\fontsize{32}{36}\selectfont\bfseries How far can a fresh bit travel?\par}
+{\Large\color{sea}Interaction cost and the distance inferred by an observer\par}
+\vspace{4pt}
+{\sffamily Daniel John Murray \hfill Independent researcher, Melbourne\par}
+{\small\sffamily \href{mailto:madmanmuzza15@gmail.com}{madmanmuzza15@gmail.com} \hfill Ongoing research \enspace $\cdot$ \enspace No laboratory data\par}
+\medskip
+Two devices that share a clock can produce the same sequence without exchanging a message. Ask one of them a question whose answer was unavailable to the entire receiving apparatus, including the clock. How much interaction must now occur before the answer is readable elsewhere?
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[very thick,sea] (0,0)--(11,0);
+\foreach \x/\lab/\s in {0/Writer/$R$,5.5/Relay/$C$,11/Reader/$L$}{
+\node[draw=sea,fill=white,thick,circle,minimum size=10mm] at (\x,0){\s};
+\node[below,font=\sffamily\small] at (\x,-.55){\lab};}
+\node[above,text=sea] at (2.75,.04){$J_{RC}$};
+\node[above,text=sea] at (8.25,.04){$J_{CL}$};
+\end{tikzpicture}
+\end{center}
+\subj{Main result.} On a finite three-part system, bound the sum $q$ of the two integrated interaction norms in units of $\hbar$. Local terms are free. Initial entanglement and hidden memory are allowed, with the freshness condition on page 2. The greatest probability of reading the bit correctly is
+\panel{\[
+P_{\max}(q)=\frac{1+\sin^2(\min\{\kappa q,\pi/2\})}{2},
+\qquad
+\kappa=
+\begin{cases}
+1&\text{separately timed controls},\\
+1/\sqrt2&\text{one constant Hamiltonian}.
+\end{cases}
+\]}
+Three qubits attain both curves. Under one constant generator a perfect message costs $\sqrt2$ times the minimum with separately timed interactions. The proof compares what remains recoverable at the writer with what has already reached the reader.
+
+\topic{Why distance enters}
+With freely timed pair interactions priced separately, the least cost of a perfect message equals $\pi/4$ times the shortest path price. With a fixed qubit Hamiltonian and fast local controls, the first attainable power of time in a weak signal equals a graph distance. Even a connected system can hide that distance from passive observation.
+
+These are conditional results in finite complex quantum mechanics. We specify how operations and charges are assigned to parts. No spatial coordinates, background metric or propagation speed enter the arguments. The results do not determine which parts, controls or Hamiltonian occur in nature.
+
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Interaction budget & Timed success & Constant success\\
+\midrule
+$\pi/4$ & $75.00\%$ & $63.90\%$\\
+$\pi/2$ & $100.00\%$ & $90.14\%$\\
+$\pi/\sqrt2$ & $100.00\%$ & $100.00\%$\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\footnotesize\color{muted}Optimal probabilities for a single two-link relay. Values are rounded theoretical predictions.\par}
+
+\start{01 \quad THE EXPERIMENT}{When is a bit fresh?}
+Use a fixed tensor product $R\otimes C\otimes L$. A writer at $R$ records a fair bit $z$. Its two conditional states $\rho^0,\rho^1$ on the entire apparatus must satisfy
+\[
+                 \Tr_R\rho^0=\Tr_R\rho^1.
+\]
+This concerns the joint relay and reader, including every memory and clock they can use. Marginal equality at each site separately fails. For instance, the two sites could hold fair classical bits whose parity is $z$. A downstream operation could then recover the answer with no contact with $R$. Apply the condition after conditioning on any preceding record used to choose a trial.
+
+\topic{One physical way to pose the question}
+Read a writer qubit sharply, apply a Hadamard to it alone and record it in the same basis. Conditional on the first result its state factors from the rest. The new bit is fair and leaves the joint remote state unchanged. Retain the answer key at the writer. More generally, if the initial sector is $P$ and a writer-local outcome effect is $E_z$, the condition $PE_zP=P/2$ suffices. For each remote observable $Y$, locality and $\rho=P\rho P$ give $\Tr(\rho Y E_z)=\Tr(\rho Y)/2$.
+
+A concrete example starts with eight addresses $4L+2r+s$ where each letter is a bit. A tick increments the address cyclically. The displayed label $2L+r$ follows $00112233$ up to rotation. Replace $r$ by the fresh result $z$. After two ticks
+\[
+             (L,z,s)\longmapsto(L\oplus z,1-z,s).
+\]
+Thus the left reader can recover the bit by comparing its old and new readings. A hidden clock can print the original pattern. To pass the new test reliably it must have access to the answer through some channel, or a premise has failed.
+
+\topic{Cost and observation}
+Set $\hbar=1$. Both branches evolve by the same protocol over $[0,T]$ under
+\[
+H(t)=H_R(t)+H_C(t)+H_L(t)+J_{RC}(t)+J_{CL}(t).
+\]
+Identities on untouched factors are implicit. Set $a=\int_0^T\op{J_{RC}}\,\dd t$, $b=\int_0^T\op{J_{CL}}\,\dd t$ and impose $a+b\le q$. We allow arbitrary finite dimensions and bounded piecewise continuous Hermitian generators. The bound holds for every allowed decomposition. No free transport, direct writer-to-reader term, three-site interaction, bit-dependent sampling time or discarded trial is allowed.
+
+Put $\Delta=(\rho^0-\rho^1)/2$ at the time of interest. Write $\Delta_S$ for its reduction to $S$. A binary decision on $L$ has maximum bias $2P-1=\|\Delta_L\|_1$, since its difference observable is a Hermitian contraction and the sign of $\Delta_L$ attains the bound. We charge transmission only. Preparation, isolation, reading and reset are further resources in a complete experiment.
+
+\start{02 \quad TIMED CONTACT}{How each link limits the answer}
+For a Hermitian matrix $D$ of trace norm $m$, Hermitian contraction $O$ and Hermitian $J$, the following speed estimate holds.
+\begin{equation}
+ |\Tr O(-\ii[J,D])|\le 2\op{J}\sqrt{m^2-(\Tr OD)^2}.
+ \tag{1}
+\end{equation}
+In an eigenbasis of $D$ write $\lambda_i$ for its eigenvalues and $o_i=\langle i|O|i\rangle$. In each diagonal commutator term subtract $o_i I$ from $O$. The vector $(O-o_i I)|i\rangle$ has length at most $\sqrt{1-o_i^2}$. Cauchy--Schwarz bounds the left side by $2\op{J}\sum_i|\lambda_i|\sqrt{1-o_i^2}$. The vectors $(\lambda_i o_i,|\lambda_i|\sqrt{1-o_i^2})$ have lengths $|\lambda_i|$. Their triangle inequality proves (1).
+
+\topic{Two links in any order}
+Take $x=\|\Delta_{CL}\|_1$, $y=\|\Delta_L\|_1$ and $u=\op{J_{RC}},\,v=\op{J_{CL}}$. Initially $x=y=0$. These functions of the state are Lipschitz in time. At differentiability points freeze a maximizing sign observable. Its expectation touches the norm from below, so the derivatives agree. A term inside the tested region contributes zero by commutation of the sign with the reduced difference. A term wholly outside drops out. Apply (1) first to $\Delta$ and then to $\Delta_{CL}$ to obtain
+\[
+ |\dot x|\le 2u\sqrt{1-x^2},\qquad
+ |\dot y|\le 2v\sqrt{x^2-y^2}.
+\]
+For $0\le z\le M$, $z(0)=0$ and $\dot z\le2w\sqrt{M^2-z^2}$, integrate the derivative of $\arcsin(z/(M+\epsilon))$ and let $\epsilon\downarrow0$. This gives $z(t)\le M s(\int_0^t w)$ with $s(c)=\sin(\min\{2c,\pi/2\})$. First $x\le s(a)$ everywhere and then $y(T)\le s(a)s(b)$. No prescribed ordering of interactions was used.
+
+\topic{The exact price on a chain}
+Apply the same argument to the successive suffixes of a chain of $d$ links. Require equality of the initial states on the entire complement of the writer. For charges $a_j$ with sum at most $q$, concavity of $s$ and AM--GM give
+\panel{\[
+                2P-1\le \prod_{j=1}^d s(a_j)\le s(q/d)^d .
+\]}
+Both inequalities are sharp. Start at $|z0\cdots0\rangle$. Use $Z_0Y_1$ then $X_{j-1}Y_j$ for $j=2,\ldots,d$ in that order, with rotation angles $\min(a_j,\pi/4)$. The new site's $X$ expectation is the preceding signed expectation times $s(a_j)$, by Pauli conjugation. Equal charges attain the last bound. For two links this gives the first curve on page 1.
+
+\start{03 \quad ONE GENERATOR}{Two records compete for amplitude}
+Now impose separate pointwise ceilings $2\op{J_{RC}(t)}\le A$, $2\op{J_{CL}(t)}\le B$. We will bound the bias by $\sin^2(\min\{(A+B)T/(2\sqrt2),\pi/2\})$. For a constant generator use the actual constant rates. Even if the bookkeeping of local terms changes, averaging any such decomposition gives a constant decomposition at no greater integrated charge by convexity. A time-dependent physical protocol generally has a larger peak-rate budget than integrated budget.
+
+\topic{Overlap at the writer}
+Purify both states with spectator space at $R$ and call the evolving vectors $\psi_0,\psi_1$. Define
+\[
+ f_S=\max_{V_S\ {\rm unitary}}|\langle\psi_0|V_S|\psi_1\rangle|,
+ \qquad f=f_R,\quad h=f_{RC}.
+\]
+Singular value decomposition of the reduction of $|\psi_1\rangle\langle\psi_0|$ to $S$ gives the same maximum over contractions. Take a phase making the overlap real and positive or zero. The identical initial $CL$ reductions allow one writer unitary to relate the purifications, so $f(0)=1$. This follows by expanding both against the same remote eigenbasis.
+
+Two pure states of overlap $r$ have trace distance $\sqrt{1-|r|^2}$ by diagonalizing on their span. Partial trace cannot increase this distance. Apply the optimizing unitary on the discarded part to obtain $x^2+f^2\le1$, $y^2+h^2\le1$ and $f\le h$. Thus, with $D_*=\sqrt{1-f^2-y^2}$, the key simultaneous inequalities are
+\begin{equation}
+                    |\dot f|\le A D_*,\qquad |\dot y|\le B D_* .
+                    \tag{2}
+\end{equation}
+The second follows from page 3. For the first, freeze a maximizing writer unitary $V$ at a differentiability point. In the derivative of the real overlap only $J_{RC}$ contributes. The local writer term vanishes by stationarity under conjugating $V$ by writer unitaries. Write $K=J_{RC}/\op{J_{RC}}$ for a nonzero link. Both
+\[
+ (\cos t\,I+\ii\sin t\, K)V,\qquad V(\cos t\,I+\ii\sin t\,K)
+\]
+are $RC$ contractions. The first has real overlap $f\cos t+w\sin t$ with $w=\Re\langle\psi_0|\ii K V|\psi_1\rangle$. Maximizing over $t$ gives $f^2+w^2\le h^2$. Use the same bound for $V K$ and subtract the two terms of the commutator. This proves (2).
+
+\topic{Why the larger rate may be placed first}
+With an extra inert writer flag take a Hermitian unitary $V$ swapping the input purifications, using the relating unitary and its adjoint off diagonal. Let $O$ be the final reader sign with $O^2=I$, and $U$ the propagator. Then
+\[
+ y(T)\le\tfrac12\op{[V,U^\dagger O U]}
+ =\tfrac12\op{U V U^\dagger-O U V U^\dagger O}.
+\]
+The last value is achievable in reverse. Take an extremal eigenvector of the Hermitian difference and its $O$ transform as inputs with identical $RC$ reductions. Read $V$ after $U^\dagger$. This swaps the rate ceilings. Hence an upper bound for $A\ge B$ suffices.
+
+\start{04 \quad THE SHARP BOUND}{The fastest allowed path}
+Assume $A\ge B>0$. A zero link gives zero bias. Put $\omega=\sqrt{A^2+B^2}$ and
+\[
+ F=1-\frac{A^2}{\omega^2}(1-\cos\omega t),\quad
+ Y=\frac{AB}{\omega^2}(1-\cos\omega t),\quad
+ D=\frac A\omega\sin\omega t .
+\]
+These satisfy $F^2+Y^2+D^2=1$ and $F'=-AD,\ Y'=BD,\ D'=AF-BY$. Until $t_0=\arccos(-B^2/A^2)/\omega$, both $F,D$ are nonnegative. We show $y(t)\le Y(t)$ throughout this arc, including protocols that initially slow the reader to help the writer.
+
+\topic{A comparison with an endpoint condition}
+Fix $0<\tau<t_0$ and set $c=BD(\tau)$. For $0<t\le\tau$ take
+\[
+ p(t)=c\int_t^\tau\frac{F(s)}{D(s)^2}\,\dd s,\qquad
+ r(t)=1-c\int_t^\tau\frac{Y(s)}{D(s)^2}\,\dd s .
+\]
+Both weights are nonnegative. Indeed $Y/D^2=B/[A(1+\cos\omega t)]$ gives $r(0)=1-B^2(1-\cos\omega\tau)/\omega^2\ge0$. Integrating $D'=AF-BY$ gives $Ap+Br=c/D$. The inner product of the two unit vectors $(f,y,D_*)$ and $(F,Y,D)$ is at most one. For $E=p(F-f)+r(y-Y)$ we then have
+\[
+ E'\le \frac{c}{D^2}\{F(f-F)+Y(y-Y)\}+(Ap+Br)(D_*-D)\le0
+\]
+almost everywhere by (2). Integrate away from zero. The regularized arccosine inequality from $|\dot f|\le A\sqrt{1-f^2}$ gives $f(t)\ge\cos(At)$ near zero. Thus $F-f=O(t^2)$, $p=O(1/t)$ and $E(0+)=0$. Therefore $y(\tau)-Y(\tau)=E(\tau)\le0$. Continuity includes $t_0$.
+
+\topic{Equal rates and equality}
+Set $k=(A+B)/(2\sqrt2)$, $G(t)=\sin^2(kt)$ and consider only $kt\le\pi/2$. Since $AB/2\le k^2$, $\omega/2\ge k$ and $\sin x/x$ decreases on $[0,\pi/2]$, we have $Y(t)\le G(t)$ to $t_0$ by writing $Y=(ABt^2/2)\operatorname{sinc}^2(\omega t/2)$. Afterwards $\arcsin y$ can increase at most at rate $B$ by (2). With $\lambda=B/A=Y(t_0)$, whenever this part of the interval is needed,
+\[
+ (\arcsin G)'=2k\sqrt{G/(1+G)}
+ \ \ge\ A\sqrt{\lambda(1+\lambda)/2}\ \ge\ B .
+\]
+This proves the ceiling. For equality take $q_*=\min(q,\pi/\sqrt2)$ and the constant generator $H=q_*(Z_RY_C+X_CY_L)/(2T)$ on $|z00\rangle$. The Pauli products anticommute and square to identity. Hence the output on $CL$ is
+$\cos\theta\,|00\rangle+\sin\theta\,\big((-1)^z|10\rangle+|11\rangle\big)/\sqrt2$
+with $\theta=q_*/\sqrt2$. Reading $X_L$ yields bias $\sin^2\theta$.
+
+\topic{Which assistance was counted?}
+The comparison allows arbitrary local Hamiltonians and preshared states. With an internal clock, the clock Hilbert space belongs to one of the three systems. A constant interaction conditioned on that clock is charged at its full operator norm throughout, even over times at which a particular clock state switches it off. This accounts for the distinction between the two optima without postulating a preferred external timekeeper.
+
+\start{05 \quad FROM LINKS TO DISTANCE}{A metric without coordinates}
+Suppose the apparatus has identified finite tensor factors. On a graph of pairs, allow arbitrary local terms and interactions along the edges. First optimize over timed generators. Then hold the Hamiltonian fixed and ask what an observer can learn. A term available in a design need never act in a particular specimen.
+
+\topic{The price of a perfect message}
+Give edge $e$ a positive price $w_e$ per unit of action $a_e$. Let $D$ be the shortest path price from writer to reader. With qubits available at the sites and equality of the two initial states on the whole complement of the writer, the minimum of $\sum_e w_e a_e$ for a perfect message is $\pi D/4$.
+
+Set $f(v)$ equal to the distance in prices from the writer, capped at $D$. At every level $0<s<D$, the cut $f(v)\le s$ separates the writer and reader. Group everything on each side into one system. By the one-link bound, the integrated cross-cut generator norm is at least $\pi/4$. The sum of the separate crossing actions bounds that integral from above. Integrating over the cut levels gives
+\[
+ \frac{\pi}{4}D\ \le\ \sum_{e=ij}|f(i)-f(j)| a_e\ \le\ \sum_e w_e a_e .
+\]
+The timed chain protocol along a cheapest path attains equality. A disconnected reader cannot receive the fresh bit. Shared entanglement alone does not change this conclusion.
+
+\topic{Partial transmission with unit prices}
+With shortest path length $d$, group sites by their distance in hops from the writer, collecting all those at distance at least $d$ in the final layer. Adjacent sites differ in layer by at most one. Internal terms can be taken free for an upper bound. Every remaining edge crosses just one layer boundary. Page 3 gives an exact optimum when arbitrary timed generators on those edges are allowed.
+\panel{\[
+    \text{Maximum bias at total action }q
+           = \sin^d\!\left(\min\{2q/d,\pi/2\}\right).
+\]}
+Parallel paths do not exceed this limit when we charge each link separately. With a bound on the largest simultaneous coupling in place of the sum, the argument gives a different budget.
+
+\topic{What is assumed?}
+The factors and prices are supplied. Their distances obey the triangle inequality because paths can be joined. No spatial embedding is needed. This result gives a communication meaning to a specified graph. It does not select a unique graph, an ambient dimension or a physical length unit. To see how a graph can instead be inferred, we next limit the observer to one fixed generator and a menu of local operations.
+
+\start{06 \quad A FIXED GENERATOR}{The first visible power of time}
+Take finitely many identified qubits. Expand a fixed Hermitian $H=\sum_P h_P P$ in Pauli strings. Join two sites if a nonzero string acts on both. This includes terms on more than two sites. Let $d$ be the graph distance between distinct writer and reader. Permit product inputs differing only at the writer, a final local binary reading and instantaneous local unitaries fixed independently of the bit. Count only total free evolution time $t$. Let $g(t)$ be the supremum of the absolute half-difference of the two reader sign expectations, using any finite sequence of such pulses and positive waits.
+
+\panel{\subj{Distance theorem.} For connected sites there are constants $c,C>0$ such that
+$ct^d\le g(t)\le Ct^d$ for all sufficiently small positive $t$. Disconnected sites have $g(t)=0$ identically. Thus for connected sites $\lim_{t\downarrow0}\log g(t)/\log t=d$.}
+
+\topic{Upper bound}
+Absorb the pulses into conjugates of $H$ and a local endpoint rotation. A nested commutator of a reader observable with one new term vanishes if its support is disjoint. Each step can enlarge the preceding support by at most one graph layer. Orders below $d$ have no writer support and give zero contrast. The entire order $j$ has norm at most $(2t\op H)^j/j!$ by the ordered time integral. This holds uniformly over the number of pulses.
+
+\topic{Constructive lower bound}
+Take a shortest site path and one nonzero covering string per edge. Starting at the reader, choose a one-site Pauli observable. At each step a local Clifford rotation of that edge's string can make it anticommute at the current path vertex and match the current Pauli wherever else they overlap. The next path vertex is new by shortestness. Thus successive $\ii[P,\cdot]$ operations give $\pm2^d W$ for a Pauli string $W$ touching the writer. This permits other overlapping sites.
+
+Use $d$ equal waits in reverse order of this calculation. For each wait independently conjugate $H$ by a uniformly chosen product Pauli $C_j$, followed by the chosen local Clifford in the conjugation. Weight that trial's contrast by the product of signs defined by $C_j P_j C_j^\dagger=\chi_j P_j$. On each segment averaging with sign $\chi_j$ kills the constant term and selects only $h_{P_j}P_j$ at first order. Indeed distinct Pauli strings have orthogonal sign characters, as seen by summing over each site's four choices.
+
+Choose product eigenstates of $W$ with opposite writer signs and identical other factors. The signed average contrast is
+\[
+            \pm(2t/d)^d\prod_{j=1}^d h_{P_j}+O(t^{d+1}).
+\]
+Every segment must contribute at least once, so there is no other term of order $d$. Some pulse choice attains at least the absolute average. This proves the lower bound. The argument proves existence even when learning an unknown path would require many tests.
+
+\start{07 \quad A TEST AND ITS LIMITS}{One silent link can mislead us}
+On three qubits take $H=JZ_0Z_1+KZ_1Z_2$ with $J,K>0$. The terms commute. A reader at site 2 sees no effect of changing the input at site 0 for any uninterrupted duration, since the first term cancels out of every evolved reader observable. The graph nevertheless has a two-link path.
+
+Start the first qubit in either $Z$ eigenstate, the others in the positive $Y$ eigenstate. Apply a Hadamard to the middle site, wait $t/2$, apply the same pulse again and wait $t/2$. Read $X_2$. The signed half-difference is $-\sin(Jt)\sin(Kt)$ by Pauli conjugation. This is a direct two-link test on one specified generator. It assumes access to the middle site.
+
+\begin{center}
+\begin{tikzpicture}[x=5.2cm,y=3.2cm]
+\draw[gray!35] (0,.25)--(1,.25) (0,.5)--(1,.5);
+\draw[muted] (0,.59)--(0,0)--(1.08,0);
+\foreach \t in {0,.25,.5,.75,1}{\node[below,font=\scriptsize] at (\t,0){\t};}
+\foreach \t in {.25,.5}{\node[left,font=\scriptsize] at (0,\t){\t};}
+\draw[very thick,sea,domain=0:1,samples=80] plot(\x,{sin(deg(\x))*sin(deg(.7*\x))});
+\draw[rust,very thick,dashed] (0,0)--(1,0);
+\node[anchor=west,text=sea,font=\sffamily\small] at (1.11,.5){Controlled};
+\node[anchor=west,text=rust,font=\sffamily\small] at (1.11,.06){Passive};
+\node[anchor=west,font=\sffamily\small] at (1.11,.28){$J=1,\ K=0.7$};
+\node[below,font=\scriptsize] at (.5,-.13){Free evolution time};
+\end{tikzpicture}
+
+{\small\color{muted}Absolute contrast. Curves are theoretical predictions, with no fitted data.}
+\end{center}
+\subj{A separate quantitative test.} If a genuinely fresh bit goes through one constant relay at $q\le\pi/2$, success is at most $0.901425$ rounded up. A timed protocol can reach one. If the same conditional ceiling holds at each attempt, 64 perfect responses have probability at most $0.901425^{64}<0.00131$. The attempts, cut, timing and independent calibration of the action ceiling must be specified in advance. A continuously running hidden controller need not meet the conditional premise at each new cut.
+
+\topic{Context and evidential status}
+Spin-chain speed limits include Yung's work on perfect quantum state transfer. We study a binary decision with arbitrary finite memory and a sum of link actions. The new questions here are the exact price under two timing conventions and an operational exponent with controlled interventions. We make no priority claim. Supporting Lean proofs cover selected scalar, algebraic and comparison steps. The full operator theorems are written arguments awaiting independent review.
+
+{\footnotesize
+\refitem{quant-ph/0603121}{Bravyi, Hastings and Verstraete}{Lieb-Robinson bounds and the generation of correlations and topological quantum order}
+\refitem{quant-ph/0603179}{Yung}{Quantum Speed Limit for Perfect State Transfer in One Dimension}
+\refitem{1905.11171}{Chessa and Giovannetti}{Time-Polynomial Lieb-Robinson bounds for finite-range spin-network models}
+\refitem{1311.6787}{Frydrych, Alber and Ba\v{z}ant}{Constructing Pauli pulse schemes for decoupling and quantum simulation}
+\refitem{2410.21635}{Zhao}{Learning the structure of any Hamiltonian from minimal assumptions}
+}
+\end{document}

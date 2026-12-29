@@ -1,5 +1,17 @@
 # What follows from the law?
 
+Current work follows one question. Which differences between histories can change a future observation? [Computing](../branches/computing/README.md) applies it to publicly submitted software changes. The [49 new studies](../papers/relay-2026-12-30/README.md) ask how a physical observer could test it.
+
+| Result | Required premises |
+|---|---|
+| [R379 · One test for an unknown device](../papers/relay-2026-12-30/Draft-R379/Six.md) | The specified finite memory, qubit models, calibration and comparisons of six records. |
+| [R409 · A factor of three](../papers/relay-2026-12-30/Draft-R409/Random.md) | A time-independent Hamiltonian, access to the joint return of a normalized launch vector and a uniform delay. |
+| [R410 · A four-way test](../papers/relay-2026-12-30/Draft-R410/Routes.md) | A bound on the rank crossing a cut, a consistent factorization and bounded marginal costs. The Lean trace result uses the One Law. |
+| [R411 · Sharp traveller order](../papers/relay-2026-12-30/Draft-R411/Weights.md) | An involutive monoid, complex weights, the specified cycle convention, known positive integer total N and positivity for every mixture at order ceiling(N/2) + 1. Written proof pending review. |
+
+The order bound limits the number of travellers. Word length and the number of histories in a mixture remain unrestricted. The tested software examples require no quantum-state assumptions.
+
+
 **[R334–R362 · Which parts of the experiment are supplied?](../papers/relay-2026-12-29/README.md)**
 
 | Result | Assumptions that matter |

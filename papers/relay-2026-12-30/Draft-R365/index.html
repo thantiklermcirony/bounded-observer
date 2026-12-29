@@ -1,0 +1,91 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How far can a fresh bit travel? • R365</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.54 system-ui,sans-serif;color:#173340;background:#faf8f1}
+main{max-width:1050px;margin:auto;padding:30px clamp(16px,4vw,50px) 48px}
+nav,footer,.row,.keys{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+nav,footer{font-size:14px;padding:14px 0;border-bottom:1px solid #9daea8}
+nav b{letter-spacing:.09em;margin-right:auto}a{color:#115b62;text-underline-offset:4px}
+h1,h2{font:normal 3.75rem/1.08 Georgia,serif;letter-spacing:-.035em;margin:32px 0 14px}
+h2{font-size:2rem;letter-spacing:-.015em}
+p{max-width:74ch;margin:10px 0 18px}
+#experiment{background:#152f3b;color:#f7f6ed;border-radius:10px;padding:clamp(14px,3vw,30px);margin:22px 0}
+label{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#q{accent-color:#87deca;width:100%;margin:16px 0;cursor:pointer}
+.big{font:normal 2.2rem/1.25 Georgia,serif;display:block;font-variant-numeric:tabular-nums}
+#budget{color:#94e6d1;font-size:1.2rem;font-weight:650}
+small,.note{font-size:14px;color:#43595b}
+#experiment small{color:#c4dbdd}
+.grid{display:grid;grid-template-columns:1.55fr 1fr;gap:24px;align-items:center}
+.stats{display:grid;gap:10px}
+.stats>div{border-top:1px solid #517181;padding:9px 0}
+svg{width:100%;height:auto;display:block}button{background:transparent;cursor:pointer;color:inherit;border:1px solid #82a5ac;border-radius:6px;padding:8px 12px;font:14px system-ui}
+button[aria-pressed=true]{background:#f8edd1;color:#172e39;border-color:#f8edd1}
+button:focus-visible,input:focus-visible{outline:3px solid #e99b53;outline-offset:3px}
+.mint{color:#8fe5ce}.amber{color:#ffbd7a}
+#diff{color:#dcebed;font-size:15px;line-height:1.45}
+.insight{padding:16px 20px;margin:14px 0;background:#e7f0eb;border-left:4px solid #247a6a}
+table{width:100%;border-collapse:collapse;font-size:16px}td,th{padding:10px;text-align:left;border-bottom:1px solid #b7c8c3;font-variant-numeric:tabular-nums}td:last-child,th:last-child{text-align:right}
+@media(max-width:680px){.grid{grid-template-columns:1fr;gap:4px}.stats{grid-template-columns:1fr 1fr}#diff{grid-column:1/-1}.big{font-size:1.85rem}
+h1{font-size:2.55rem}nav b{width:100%}.keys{gap:6px}button{font-size:13px;padding:7px 9px}table{font-size:14px}td,th{padding:7px 4px}}
+</style></head>
+<body><main>
+<nav><b>BOUNDED OBSERVER · R365</b><a href="Distance.pdf">Paper</a><a href="Test.md">Proposed test</a><a href="README.md">Research files</a></nav>
+<h1>How far can a fresh bit travel?</h1>
+<p>A writer gets a new bit. A reader can learn it only through a relay. Even the relay and reader together knew nothing about the answer beforehand. How often can they get it right?</p>
+<div id="experiment">
+<label for="q">Interaction budget for both links<output id="budget"></output></label>
+<input type="range" id="q" min="0" max="1" step="0.001" value="0.5">
+<div class="keys"><button data-q="0">Zero</button><button data-q=".25">π / 4</button><button data-q=".5">π / 2</button><button data-q=".7071067811865476">π / √2</button><button data-q="1">π</button></div>
+<div class="grid"><div>
+<svg viewBox="0 0 470 291" role="img" aria-label="Best timed and constant success probabilities from 50% to 100% as the interaction budget grows">
+<g stroke="#476470" stroke-width="1"><path d="M60 36H443M60 136H443M60 236H443"/></g>
+<g fill="#d4e6e4" font-family="system-ui" font-size="15"><text x="51" y="41" text-anchor="end">100%</text><text x="51" y="141" text-anchor="end">75%</text><text x="51" y="241" text-anchor="end">50%</text>
+<text x="60" y="260">0</text><text x="251.5" y="260" text-anchor="middle">π / 2</text><text x="331" y="260" text-anchor="middle">π / √2</text><text x="443" y="260" text-anchor="end">π</text></g>
+<path id="curve0" fill="none" stroke="#8fe5ce" stroke-width="4"/>
+<path id="curve1" fill="none" stroke="#ffbd7a" stroke-width="3" stroke-dasharray="7 5"/>
+<path id="cursor" stroke="#eeeeed" stroke-width="1.4"/>
+<circle id="p0" r="6" fill="#8fe5ce"/><circle id="p1" r="4.5" fill="#ffbd7a"/>
+</svg>
+</div>
+<div class="stats" aria-live="polite">
+<div><small>Timed controls · solid</small><output class="big mint" id="timed"></output></div>
+<div><small>Constant · dashed</small><output class="big amber" id="fixed"></output></div>
+<div id="diff"></div></div>
+</div>
+<small>Each curve is the best allowed probability. The cost adds the integrated operator norms of the two interactions in units of ℏ. Local operations are free. No direct link, discarded trials or side channel is allowed.</small>
+</div>
+<h2>What does a third link change?</h2>
+<p>Keep the same budget. When each link can be timed separately, this is the best possible chance of passing a single new bit over the indicated number of links.</p>
+<table><thead><tr><th>Links</th><th>Cost for certainty</th><th>Best success</th></tr></thead><tbody id="chain"></tbody></table>
+<div class="insight">If a message has to cross a boundary, some interaction has to pay for that crossing. A relay introduces another boundary. With timed control and unit costs, the cheapest perfect message measures the number of links along a shortest route.</div>
+<h2>How to test it</h2>
+<p>At a total budget of π / 2 a timed device can be perfect. The best constant device reaches about 90.14%. In a proposed test with an extra one percentage point of allowance, the cutoff is 124 correct out of 128. This test assumes independently established hardware limits and a fresh bit at each attempt.</p>
+<p class="note">All curves are predictions from finite quantum models. No measurements were taken. A fixed generator with an internal clock pays for its full coupling strength over the interval. Separate timing control is supplied in the other comparison.</p>
+<footer><a href="Distance.pdf">Read the eight-page paper</a><a href="ConstantRelay.md">Constant proof</a><a href="Switch.md">Internal clocks</a><a href="Resolution.md">Halfway readings</a></footer>
+</main><script>
+const el=id=>document.getElementById(id);
+const timed=(q,d)=>.5+.5*Math.sin(Math.min(2*Math.PI*q/d,Math.PI/2))**d;
+const fixed=q=>.5+.5*Math.sin(Math.min(Math.PI*q/Math.SQRT2,Math.PI/2))**2;
+const point=(q,i)=>[60+383*q,36+400*(1-(i?fixed(q):timed(q,2)))];
+const pct=v=>(v*100).toFixed(2)+'%';
+for(let i=0;i<2;i++)el('curve'+i).setAttribute('d',Array.from({length:401},(_,k)=>(k?'L':'M')+point(k/400,i).join(' ')).join(' '));
+function update(q){
+ el('q').value=q;el('budget').textContent=(Math.PI*q).toFixed(4)+' rad';
+ const a=timed(q,2),b=fixed(q);el('timed').textContent=pct(a);el('fixed').textContent=pct(b);
+ const diff=(100*(a-b)).toFixed(2);
+ el('diff').textContent=q===0?'Without a path for the bit, the best chance is one half.':b===1?'Either schedule can now transmit the answer with certainty.':diff+' percentage points separate the two ceilings.';
+ for(let i=0;i<2;i++){const [x,y]=point(q,i);el('p'+i).setAttribute('cx',x);el('p'+i).setAttribute('cy',y);el('cursor').setAttribute('d','M'+x+' 33V236')}
+ document.querySelectorAll('[data-q]').forEach(btn=>btn.setAttribute('aria-pressed',String(Math.abs(+btn.dataset.q-q)<1e-10)));
+ el('chain').replaceChildren();
+ for(let i=1;i<=5;i++){
+  let row=el('chain').insertRow();
+  for(let t of [i,['','π / 4','π / 2','3π / 4','π','5π / 4'][i],pct(timed(q,i))])row.insertCell().textContent=t;
+ }
+}
+el('q').oninput=()=>update(+el('q').value);
+document.querySelectorAll('[data-q]').forEach(btn=>btn.onclick=()=>update(+btn.dataset.q));
+update(.5);
+</script></body></html>

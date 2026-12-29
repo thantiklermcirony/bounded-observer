@@ -1,0 +1,356 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[margin=24mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{fancyhdr,tikz}
+\definecolor{sea}{HTML}{006D67}
+\definecolor{ink}{HTML}{152D3B}
+\definecolor{rust}{HTML}{A64D21}
+\definecolor{muted}{HTML}{4C626B}
+\definecolor{light}{HTML}{EBF4EF}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={What can separate observers miss?},pdfauthor={Daniel John Murray}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}\bfseries BOUNDED OBSERVER \hspace{5pt}/\hspace{5pt} R374}
+\fancyhead[R]{\small\sffamily\color{muted} MATHEMATICAL PHYSICS}
+\fancyfoot[L]{\small\sffamily\color{muted}Daniel John Murray \hspace{4pt} / \hspace{4pt} Research draft \hspace{4pt} / \hspace{4pt} 29 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\bfseries\thepage\ \,/\ \,17}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parskip}{5pt}\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{3pt}
+\renewcommand{\arraystretch}{1.13}
+\newcommand{\topic}[1]{\par\smallskip{\sffamily\bfseries\large\color{sea}#1\par}\nopagebreak}
+\newcommand{\start}[2]{\newpage{\sffamily\bfseries\small\color{rust}#1\par}\vspace{1pt}{\huge\bfseries\color{ink}#2\par}\vspace{2pt}}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{light}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\op}[1]{\left\lVert#1\right\rVert_{\rm op}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\subj}[1]{{\color{ink}\bfseries #1}}
+\newcommand{\refitem}[3]{\par\noindent\hangindent=14pt\hangafter=1\href{https://arxiv.org/abs/#1}{#2. \emph{#3}. arXiv #1.}}
+\newcommand{\Alg}{\mathcal D}
+\newcommand{\Lab}{\mathcal B}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\br}[2]{\{#1,#2\}_{\rm L}}
+\linespread{1.155}\begin{document}
+\color{ink}
+
+{\fontsize{27}{31}\selectfont\bfseries What can separate observers miss?\par}
+{\Large\color{sea}Hidden rates, missing interactions and a shared memory\par}
+\vspace{5pt}
+{\sffamily Daniel John Murray \hfill Independent researcher, Melbourne\par}
+{\small\sffamily \href{mailto:madmanmuzza15@gmail.com}{madmanmuzza15@gmail.com} \hfill Research draft \enspace $\cdot$ \enspace 29 December 2026\par}
+\medskip
+
+Imagine that you can put particles into a device and watch them move. You can set the number of particles. You cannot see what sets their rates. How many independent influences would explain everything you see?
+
+\begin{center}\includegraphics[width=.998\linewidth]{figure.pdf}\end{center}
+\panel{\subj{A sharp divide.} In the pair model, the pattern of missing interactions decides whether one count always suffices, three are necessary in the worst case, or even exhaustive separate experiments can fail. A comparison using the same hidden apparatus across counts resolves the ambiguity.}
+
+The panels show five sites. Each count permits many different preparations and readings. The target is the table of inner products of all observable coupling coefficients. Its rank counts independent influences. With two such influences, one device can imitate a device with four through every separate history. One extra site can distinguish them. In the two models a particle transfers with probability about 95\% or 2\% at the chosen time (page 15).
+
+\topic{What is established}
+We give written proofs, two partial Lean formalizations and reproducible calculations. These are predictions for specified finite systems. Deriving those systems from the founding law and testing them in nature remain open.
+
+\start{01 \quad ASSUMPTIONS}{What the observer can touch}
+There are $n$ labelled sites, each empty or occupied, with occupation projections $n_i$ and count $Q=\sum_i n_i$. The sites have no assigned positions or distances. An unknown finite apparatus interacts with them by a repeatable time-independent Hermitian generator $G$ conserving $Q$. Use units $\hbar=1$. In the pair model $n\ge5$ and
+\[
+ G= I\otimes A_0+\sum_i n_i\otimes A_i+
+ \sum_{i<j}n_i n_j\otimes B_{ij}+G_{\rm hop}.
+\]
+The last term has Hermitian coefficients multiplying the real and imaginary Hermitian combinations of $|10\rangle\langle01|$ and its adjoint on each pair. A missing density interaction means $B_{ij}=0$. Hopping may still occur there. Later we allow terms on up to $p$ sites.
+
+\topic{What is counted}
+Within one count, a matter identity gives no contrast. Discard the coefficients of $I,Q,Q^2$ in the pair case, or of polynomials in $Q$ of degree at most $p$ generally. These terms can move the hidden apparatus and affect later observations. They are discarded only in the definition of the target.
+
+Choose a real matter basis modulo those terms. Write the remaining coefficients as Hermitian apparatus operators $T_a$. With the same full-rank input $\sigma$ independent of each fresh matter preparation, ask for
+\[
+ K_{ab}=(T_a,T_b)_\sigma=\operatorname{Re}\Tr(\sigma T_aT_b),
+ \qquad D=\operatorname{rank}K .
+\]
+The form is positive definite because $(T,T)_\sigma=\|T\sqrt\sigma\|_{\rm HS}^2$. Thus $D$ counts independent coefficient operators. A basis change acts by congruence. A rate here need not be positive or conserved.
+
+\panel{$D=1$ means a single matter Hamiltonian times one hidden operator, up to the discarded terms. $D$ is neither the number of particles nor the dimension of the hidden Hilbert space.}
+
+\start{02 \quad ACCESS}{From readings to a table}
+At count $k$ let $U=e^{-\ii tG}$ and write $U_{ab}$ for its apparatus blocks in the matter configuration basis. Process tomography determines
+\[
+ J(t)_{ab,cd}=\Tr(U_{ab}\sigma U_{cd}^{\dagger}).
+\]
+For example, on a list of configurations prepare the basis states and all normalized pair sums with phases $1$ and $\ii$. Test the same projectors at the output. They span the Hermitian matrices, so linear inversion gives all entries of the compressed map. Leakage contributes zero to these projectors and stays in the denominator. Each individual entry uses at most four labels.
+
+\topic{How the matter identity drops out}
+Let $P$ remove the vectorized matter identity in the block index. The first-order expansion $U_{ab}=\delta_{ab}I-\ii tG_{ab}+O(t^2)$ gives
+\[
+ \lim_{t\to0}\frac{P J(t)P}{t^2}
+ =P\big[\Tr(G_{ab}\sigma G_{cd}^\dagger)\big]_{ab,cd}P .
+\]
+Contraction against traceless Hermitian matter matrices and taking real parts yields the inner products of all same-count Hermitian coefficient contrasts. We use exactly this information in the upper bounds. This limit requires calibrated measurements, comparable time units and ideal probabilities. It is not a finite sample rank test.
+
+\topic{A stronger standard for failure}
+For a lower bound we will sometimes allow the observer to choose arbitrary adaptive matter operations within a count, quantum memory and any waiting times. The apparatus starts fresh between counts. If the two conditional generators are conjugate by an apparatus unitary preserving the preparation, it cancels through the entire history. This follows by moving the unitary past every matter operation and the final partial trace.
+
+The conjugating unitary can depend on $k$. That freedom is the source of the difficulty. A classical notebook recording the result of a previous run cannot remove it if the hidden apparatus has been reset.
+
+\start{03 \quad PAIR TERMS}{Three views of the same coefficients}
+Write $A_i=\bar A+u_i$ with $\sum_i u_i=0$ and put
+\[
+ B_{ij}=\bar B+v_i+v_j+w_{ij},\qquad
+ \sum_i v_i=0,\quad\sum_{j\ne i}w_{ij}=0.
+\]
+Here $\bar B$ is the average over pairs. Subtract $(n-1)\bar B$ from row sum $i$ and divide by $n-2$ to get $v_i$. This gives a unique decomposition. At occupied set $S$ of size $k$ the centered diagonal equals
+\[
+ \sum_{i\in S}\big(u_i+(k-1)v_i\big)+\sum_{\{i,j\}\subset S}w_{ij}.
+\]
+
+\topic{Reading the terms separately}
+At $k=1$ we see the list $u$. At $k=2,3$ we can separate the site list $u+(k-1)v$ from $w$. To verify this, average the centered diagonal over sets containing a chosen site $i$. The site contribution is $(n-k)/(n-1)$ times its entry. Both the incident and remaining pair sums of $w$ are zero, so its contribution vanishes. After subtracting the site part, conditioning on a fixed pair $i,j$ gives $w_{ij}$ at two particles and $(n-4)w_{ij}/(n-2)$ at three. A hop can be read in isolation from two configurations differing by that hop, with all spectators fixed.
+
+\topic{The only remaining freedom}
+Let $A$ collect $w$ and both quadratures of the hops. From counts two and three the Gram with $A$ determines its pairings with $u$ and $v$. The three site Grams interpolate
+\[
+ U+t(C+C^T)+t^2 V,\qquad t=k-1,
+\]
+where $U,V$ are the separate Grams and $C_{ij}=(u_i,v_j)_\sigma$. Only the skew part of $C$ can be missing. Positivity and known relations can force that part too. The file \texttt{Pencil.lean} checks the polynomial identities for affine probes with an anchor. Multiple anchors can be handled one at a time.
+
+\start{04 \quad WHICH PAIRS CAN INTERACT?}{A classification by missing pairs}
+Draw a graph $H$ with an edge wherever a density interaction is known to be absent. Let $b$ count its bipartite connected components, including isolated sites. A bipartite component permits a sign assignment changing sign at every edge. An odd cycle forbids it.
+
+\begin{center}\small
+\begin{tabular}{cll}
+\toprule
+$b$ & Separate counts sufficient for all $K$ & Worst case\\
+\midrule
+0 & Two particles alone & One count\\
+1 & One, two and three particles & Any two fixed counts can fail\\
+$\ge 2$ & No complete list & All separate histories can fail\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\topic{Proof of sufficiency}
+For $b=0$ take the measured centered diagonal at two particles. On edges of $H$ it equals $x_i+x_j$ with $x_i=A_i+$ a common offset absorbing the centering. This linear system has unique solution. Indeed a homogeneous solution alternates along every path and vanishes on every odd cycle. Subtract the recovered sums on all other pairs to obtain every $B_{ij}$. Differences give $A_i-A_j$. Hopping is visible at the same count. All operations are linear on the list, hence available from its Gram.
+
+For $b=1$, use page 4. Let $W$ be the span of the balanced pair coefficients $w_{ij}$ and project perpendicular to it. On every edge of $H$,
+\[
+ (v_i+\bar B/2)^\perp+(v_j+\bar B/2)^\perp=0 .
+\]
+The solutions have one alternating pattern times one operator. Subtract the mean across sites to recover $v^\perp$. Its Gram therefore has rank at most one. The projection on $W$ is known from the measured Grams. In the remaining cross block every row has to be parallel to the same known site pattern. A difference between two solutions would be skew and have rank at most one. Every nonzero real skew matrix has a nonzero two-by-two minor. This proves uniqueness.
+
+\start{05 \quad LOWER BOUNDS}{Two devices that agree}
+Let $z$ equal alternating signs on one bipartite component, zero elsewhere, and $a=\sum_i z_i n_i$. Multiplying $a$ by $Q-1$ creates pair coefficients $z_i+z_j$, zero on the missing edges. A nonconstant pattern survives centering. With just one bipartite component and $n\ge5$ such a pattern always exists.
+
+\topic{Why any two fixed counts can fail}
+For distinct counts $i,j$, set $f(x)=2x-i-j$ and $g(x)=j-i$. Use Hermitian anticommuting involutions $\Gamma_1,\Gamma_2$ on a tracial apparatus. Compare
+\[
+ a f(Q)\otimes\Gamma_1,\qquad
+ \frac{a}{\sqrt2}\left[f(Q)\otimes\Gamma_1+g(Q)\otimes\Gamma_2\right],
+\]
+with the matter factor $a$ understood on its own register. At the tested counts $f^2=g^2$. An apparatus rotation therefore matches the generators. The coefficient spans have dimensions one and two because the affine functions are independent and the site pattern has contrast at counts one and two.
+
+\topic{Why even all counts can fail}
+With two components use patterns $a,b'$ on different components. Their centered versions are independent. If the missing graph is empty, choose two isolated sites. Otherwise an alternating pattern on a component with an edge cannot equal a nonzero constant, and a constant supported on two isolated sites cannot cover the graph.
+
+Put $s=2-Q$, $t=Q-1$, and take four anticommuting Hermitian involutions. Use the generators
+\[
+ G_4=s(a\Gamma_1+b'\Gamma_2)+t(a\Gamma_3+b'\Gamma_4),
+ \qquad G_2=G_4\big|_{(\Gamma_3,\Gamma_4)=(\Gamma_2,-\Gamma_1)} .
+\]
+Tensor signs are suppressed. At each count both pairs of coefficient vectors are orthogonal with length $\sqrt{s^2+t^2}$. A rotation of the hidden basis relates them. With fresh tracial input all separate records agree. Their global ranks are four and two.
+
+\start{06 \quad LOCAL RATES}{What sparsity buys an observer}
+No supplied distances were used. A system in which each site has few partners can actually be easier to diagnose than a fully coupled system.
+
+\topic{Unknown locations of the missing edges}
+Suppose each site has at most $d$ possible nonzero density couplings, with unknown partners. Compare any two admissible models. Their common absence graph has minimum degree at least $n-1-2d$. If
+\[
+                         n-1-2d>n/2 ,
+\]
+it is connected and contains an odd cycle. Two vertices must share a neighbour, so even the endpoints of an edge share one. Page 5 applied to that common graph proves uniqueness from count two alone. This is a sufficient sparsity bound. Searching the patterns need not be efficient.
+
+Even if only the true model has $b\le1$, three counts suffice against unrestricted rivals. Indeed the residual Gram of $v$ after projection off $W$ is already fixed by the observations. Its rank is at most one, regardless of the pattern used by a rival. The last argument on page 5 still applies.
+
+\topic{Testing a physical proposal}
+Suppose an independent calculation assigns matter energies $E_i$ to sites, including proposed shares of bonds, and predicts $G=\sum_i E_i\otimes T_i$ up to the count offsets. Write their matter coordinates as columns of $F$ in the quotient basis. Then this proposal with unrestricted Hermitian $T_i$ fits the actual coefficients exactly when
+\[
+                 \ker F^T\subseteq\ker K .
+\]
+Indeed $x^TKx$ is the squared norm of the operator combination with weights $x$. Vanishing on every vector perpendicular to the proposed span means all coefficient columns in a real apparatus basis lie in that span. Solving the linear systems gives the $T_i$.
+
+\panel{This tests a prescribed distribution of energy, including its motion and binding terms. It leaves open which distribution nature uses, whether the rates are positive, and how energy changes them.}
+
+\start{07 \quad HOW MUCH IS HIDDEN?}{How many hidden directions?}
+For the pair model collect the fixed and moving columns on page 4. More generally let each column be a vector polynomial in $x$ with a known degree bound. Let $M(x)$ be the Gram at the same $x$, recovered from enough observations. Write $r$ for its largest rank at real $x$. Take the monic greatest common divisor $\delta$ of the nonzero principal minors of size $r$. Count its conjugate pairs of nonreal zeros with multiplicity, calling the result $q$. For zero data set $\delta=1$.
+
+\panel{\subj{Rank theorem.} Among all real coefficient Grams giving this polynomial, the smallest rank is $r$ if $\delta$ is a square and $r+1$ otherwise. The largest is $r+q$. The affine dimension of the set of Grams is $q(q-1)/2$. In particular the Gram is unique precisely for $q\le1$.}
+
+\topic{The central argument}
+The detailed proof is in \texttt{Ranks.md}. Split off the polynomial null space and use the real factorization theorem of Hanselka and Sinn for the minimum. Choose coordinates regular at infinity. A zero at a real point forces a common linear combination of factor columns to vanish there. Dividing that column by its real linear factor is reversible. Each such step removes two zeros. The remaining $r$ columns have total degree budget $q$. Strict positivity after scaling lets all $r+q$ coefficient positions be independent. Counting the linear constraints gives the affine dimension.
+
+For the example on page 6,
+\[
+ M(x)=\big((1-x)^2+x^2\big)I_2,\qquad x=k-1 .
+\]
+We get $r=q=2$. In the basis $1-x,x$, the Gram has identity diagonal blocks and a skew off-diagonal block with one free entry $z$. The eigenvalues are $1+z$ and $1-z$, each twice. Thus two and four occur. Three cannot.
+
+These are extrema given the real table. Additional information such as a known apparatus size, missing edges or a specific higher-order record can restrict an individual realization further.
+
+\start{08 \quad MORE THAN TWO SITES}{The role of interaction order}
+Assume each term touches at most $p$ sites and $n\ge2p$. A matrix element moving particles from a specified set of $h$ sites to $h$ other sites is a polynomial of degree at most $p-2h$ in the occupied spectator bits. This follows by expanding in $I,n_i,\sigma_i^\pm$ and retaining count-preserving terms. Use real Hermitian quadratures for each move. Include the diagonal with $h=0$.
+
+\topic{Separate the dependence on spectator number}
+On the $N=n-2h$ remaining sites let $U$ raise a real function on $j$-subsets by summing it over the $j$-subsets of each $(j+1)$-set. Let $D=U^T$ lower it. Counting terms gives $DU-UD=(N-2j)I$ on level $j$. A harmonic vector $a$ satisfies $Da=0$. Hence
+\[
+ DU^l a=l(N-2j-l+1)U^{l-1}a .
+\]
+Taking norms shows the lifts are injective up to level $N-j$ and vanish beyond it. Distinct starting levels give orthogonal lifts at a common level by moving the raising operators across the inner product. Every coefficient list on $d\le N/2$ subsets decomposes into lifts from levels $j\le d$ by repeatedly splitting into $\ker D$ and $\operatorname{im}U$.
+
+At spectator count $s=k-h$, evaluating a degree-$d$ occupation sum is the incidence map from $d$-sets to $s$-sets. A lifted $j$-term therefore gives its ordinary incidence sum on the occupied sites times $\binom{s-j}{d-j}$, using incidence normalization. This counts intermediate sets. On the active interval these binomial polynomials form a basis in $s$.
+
+\panel{For each harmonic coordinate the coefficient is a polynomial in $k$ of degree at most $b=p-2h-j$, visible for $\ell\le k\le n-\ell$ with $\ell=h+j$. Discard $h=j=0$. The other columns have $1\le\ell\le p$ and $b\le p-\ell$.}
+
+\start{09 \quad SHARP SAMPLING}{How many particle counts suffice?}
+\topic{Separate experiments}
+For $n\ge3p-1$ use counts $1,\ldots,2p-1$. Two columns are both active from $L=\max(\ell_i,\ell_j)$ through $2p-1$. This gives $2p-L$ samples of an inner product of degree at most $2p-\ell_i-\ell_j$. Interpolation gives its full polynomial. The upper bound allows many preparations within each count.
+
+No smaller fixed list works uniformly. For $p\ge2$ extend that list to $2p-2$ nontrivial counts. Split it into equal halves with monic root products $A,B$. Put $f=A+B$ and $g=A-B$. Their squares agree there, while the polynomials are independent. Use page 6 with a single site contrast times $f(Q)$ versus the two components $f(Q),g(Q)$ scaled by $1/\sqrt2$. Both are allowed at order $p$. Their ranks differ.
+
+At $n=3p-2$ and $p\ge2$, even all separate counts can miss part of the polynomial. Use the level-$p$ diagonal $\prod_{j=1}^p(n_{2j-1}-n_{2j})$ and a site contrast multiplied by $\prod_{a=p}^{2p-2}(Q-a)$. Their active intervals never overlap with both nonzero. Assign them the same hidden axis or two orthogonal axes. The ranks are one and two. This proves the stated site threshold is sharp for polynomial recovery.
+
+\topic{Experiments linked by the apparatus}
+For $n\ge2p$ the first $p$ counts suffice if all mixed products are measured. Column $i$ is sampled from $\ell_i$ to $p$, enough for its degree. Interpolate each mixed entry in its two arguments. With fewer fixed counts the product of the corresponding linear factors times a site contrast vanishes on the entire sampled list. A new hidden axis can be added there undetected.
+
+\texttt{Slice.lean} checks interpolation and polynomial obstructions. The physical realizations and decomposition on page 9 are written arguments.
+
+\start{10 \quad FULL HISTORIES}{Can longer observation help?}
+For any polynomial table in this class, choose real vector coefficients realizing it. Represent a vector $v$ by $\Gamma(v)=\sum_i v_i\Gamma_i$ using anticommuting Hermitian matrices squaring to $I$. For example, use the strings $Z^{\otimes(j-1)}\otimes X$ with trailing identities. They are orthonormal under normalized trace. Use enough axes for both realizations, plus one spare. Choose a tracial apparatus state. Set discarded count offsets to zero.
+
+\topic{Why the whole process can coincide}
+At a fixed count the active coefficient lists have identical real Gram matrices. Their isometry extends to a proper rotation of the ambient space by using the spare dimension. Every plane rotation is implemented by a unitary generated by $\Gamma_i\Gamma_j/2$, as follows by differentiating the conjugation. Thus the two generators at this count are related by an apparatus unitary. Page 3 now applies to arbitrary histories. The construction uses the full allowed family of terms. The incidence basis on page 9 converts the polynomial coefficients back to physical interactions.
+
+This gives a pair of processes for each pair of feasible Grams. It does not say that every actual process having the given leading table has those same higher correlations.
+
+\topic{A sharp factor of $p$}
+Every column has degree at most $p-1$. The determinant degree bound gives $q\le r(p-1)$, so the largest possible rank is at most $p$ times the smallest nonzero one. The bound is attained. Take two independent site contrasts and
+\[
+                     M(x)=(1+x^2)^{p-1} I_2.
+\]
+The real and imaginary parts of $(1+\ii x)^{p-1}$ form a two-dimensional rotation and scaling factor. Alternatively, put each column in its own $p$-dimensional subspace with coefficients $\sqrt{\binom{p-1}{j}}$ on orthogonal axes multiplying $x^j$. This realizes rank $2p$. Both are physical in the stated model. Increasing the number or duration of separate experiments cannot distinguish this pair.
+
+\start{11 \quad ONE SHARED MEMORY}{Measuring the missing inner products}
+Choose two orthogonal matter states in a single count. Write $X,Y,Z$ for the Pauli operators in their ordered basis, zero outside. Pick $x=\pm1$ uniformly, prepare the $X$ eigenstate with sign $x$, wait $t$, read $Y$ with score $y=\pm1$ or zero for leakage, and keep $xy$. The apparatus map weighted by this score is
+\[
+ {\cal J}_t(\rho)=\tfrac12\Tr_{\rm mat}
+       [Y e^{-\ii tG}(X\otimes\rho)e^{\ii tG}] .
+\]
+It vanishes at zero. With $A=G_{00}-G_{11}$, the Pauli products give
+\[
+ {\cal J}'_0(\rho)=\tfrac12(A\rho+\rho A).
+\]
+Off-diagonal blocks cancel. Now put another prepared matter register in contact with the \emph{same} apparatus, without resetting it, and score the second reading in the same manner. For its difference $B$,
+\[
+ \lim_{t,s\to0^+}\frac{\mathbb E[x_1y_1x_2y_2]}{ts}
+ =\Tr {\cal J}'_{B,0}{\cal J}'_{A,0}(\sigma)=(A,B)_\sigma .
+\]
+Differences of orthogonal projectors span the traceless Hermitian matrices, including both quadratures of a hop. Linear combination gives every required pairing. A swap with a loaded register conserves total count and requires no coherent superposition of different total charges.
+
+\topic{How much extra information?}
+Given the separate polynomial, exactly $\binom q2$ independent additional real linear readings are necessary and sufficient in the worst case for $K$. The mixed grid spans all coefficient products. Choose a basis of its restrictions to the remaining affine directions. Fewer readings leave a null direction at a relative interior point, even along a deterministic adaptive transcript. This counts scalar expectations. Obtaining one may require many settings and repetitions.
+
+After the three separate counts, the missing part can be recovered directly from $(u_i,u_j+v_j)_\sigma$ for one orientation of each unordered pair of site contrasts. Only counts one and two are involved.
+
+\start{12 \quad TRUST AND ERROR}{What if the apparatus changes?}
+Suppose a fixed physical channel $\Phi$ acts on the apparatus between contacts, independent of the setting. The mixed limit is now $(A,\Phi^*B)_\sigma$. The handoff itself could create apparent alignment.
+
+\topic{A calibration the observer can perform}
+Measure the squared norm of $B$ before the transfer, repeat it on $\Phi(\sigma)$ using an idle first contact, and measure the mixed $B,B$ comparison through the transfer. Form
+\[
+ \eta_B=\Tr(\sigma B^2)+\Tr(\Phi(\sigma)B^2)-2(B,\Phi^*B)_\sigma .
+\]
+For a completely positive trace-preserving channel the adjoint is unital and $(\Phi^*B)^2\le\Phi^*(B^2)$. For instance write the adjoint as compression by an isometry and insert the complementary projection. Therefore
+\[
+ |(A,\Phi^*B-B)_\sigma|\le\sqrt{(A,A)_\sigma\,\eta_B}.
+\]
+This certifies the needed comparisons without determining the channel. It needs access to the same transfer in the calibration runs.
+
+\topic{An exact failure mode}
+If the switch can depend on the two counts, an apparatus rotation $R_lR_k^\dagger$ at each change $k\to l$ can join the separate conjugacies of page 11. The rotations telescope through every sequence and are identity on repeats. Even perfect repeat tests can then pass. The physical design must constrain the switch.
+
+\topic{Finite waits}
+On Hermitian trace-class inputs the preparation and scoring maps have norm at most one. For $\|G\|\le g$ the generator commutator has norm at most $2g$. Integrating twice gives $\|{\cal J}_t\|\le 2gt$ and $\|{\cal J}_t-t{\cal J}'_0\|\le 2g^2t^2$. With bounds $g,h$ for the two contacts, the divided product has bias at most $4gh(gt+hs)$. Statistical errors also get divided by $ts$. Rank decisions require a margin.
+
+\start{13 \quad AN INTERNAL TEST}{One, then two, with three in total}
+Choose $a=n_1-n_2$, $b'=n_3-n_4$ in the formula on page 6. Use $(ZI,YZ,YX,XI)$ on two apparatus qubits. Load $|1\rangle,|2\rangle$ as the first comparison pair and $|35\rangle,|45\rangle$ as the second. With waits $\pi/4$ the signed first map is the anticommutator with $\Gamma_1$ divided by two. This follows by expanding the controlled rotations. The second uses $-\Gamma_1$ or $\Gamma_4$. The mean product is $-1$ or zero, for any initial apparatus state. Opposite signs occur with probability one or one half.
+
+\topic{Removing the intermediate switch}
+Use three matter registers with initial counts one, two and zero. Only the first register interacts with the apparatus. A path clock starts at position zero and visits positions through 15. Its link entering $j$ has weight $\tfrac23\sqrt{j(16-j)}$. Link 4 swaps the active register with the second and link 12 with the empty third. Include the reverse links by adjunction. The interaction is always on. These register operations conserve count and never touch the apparatus directly.
+
+Inspect once at any time in $[2,2.3]$ in the given units. Score zero on incomplete trials. The integer Taylor calculation in \texttt{Relay.md} bounds the mean on the entire interval. The table rounds outwards.
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+Model & Completion & Mean including failures\\
+\midrule
+Four directions & $>96.7\%$ & $0$\\
+Two directions & $>96.7\%$ & $[-0.919,-0.903]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Classify as two below $-0.45$. With 46 launches the one-sided error under either specified model is at most $\exp(-46\cdot0.45^2/2)<0.01$. The conditional bounds hold even with hidden memory between trials. Fresh matter and clock states, trusted swaps and a timing window remain necessary. The decision is between these two constructed devices only.
+
+\start{14 \quad AN ORDINARY HOP}{One spare site is enough}
+There is a simpler way to reach across counts. Keep one particle on site 1 of the example and a second on an extra site. Open a hopping link of strength 2 between the spare and site 3. The active device can now see one or two particles. The total stays two. The only measurement is whether the spare has emptied.
+
+\topic{A finite prediction}
+The actual generator on the reached states is
+\[
+ H=\begin{pmatrix}\Gamma_1&2I\\2I&B\end{pmatrix},\qquad
+ B=\Gamma_3+\Gamma_4\ \text{or}\ \Gamma_2-\Gamma_1 .
+\]
+In the same units as page 14, the calculated transfer probabilities at time $13.59$ are $95.32\%$ and $2.02\%$. The integer certificate in \texttt{port.py} covers the whole interval $[13.58,13.60]$ and every initial hidden state. Including timing error, the first probability exceeds $93\%$ and the second is below $7\%$. Choose four directions for transfer, two otherwise. With fresh matter inputs, majority vote on five trials has error at most $10(0.07)^3=0.00343$ by a union bound over triples. This design trades timing precision for a much simpler interaction. No other noise is included.
+
+\topic{What the extra site measures in general}
+For a general pair generator, launch at $i$ and link to $j$. The fourth-order transfer probability to pair $ij$, after subtracting ordinary hop powers, reveals the squared distance between the one-particle diagonal at $i$ and the two-particle diagonal at $ij$. Reverse $i,j$ and subtract. Summing these differences with known corrections around a triangle removes the unknown count offsets.
+
+\panel{The remaining directed differences give precisely the skew part missing on page 4. The derivation in \texttt{Port.md} includes complex hopping and movement outside the two chosen configurations. This general reconstruction still needs short-time limits and the measurements on page 4.}
+
+\start{15 \quad CLASSICAL COMPARISON}{A classical example}
+Could the ambiguity itself be a sign of quantum behaviour? Consider a classical controller drawing two real two-component vectors $U,V$. A count $k$ sees $U+tV$, where $t=k-1$. On five sites embed each vector as $(x,y,0,0,-x-y)$. The site list gives the one-body terms and the sums of pairs of slope entries give density interactions. Every response within a count depends only on the projected vector.
+
+\topic{Six points suffice to see the problem}
+Represent a plane vector by a complex number. For $Z$ uniform on the six roots of unity and sign $s=\pm1$, take
+\[
+ U_s=(1-s\ii\sqrt3)Z,\qquad V_s=\frac{2s\ii}{\sqrt3}Z.
+\]
+For $t=0,1,2,3$ the arguments of the positive-sign multiplier of $Z$ in $U_s+tV_s$ are $-60,-30,30,60$ degrees. Flipping the sign rotates each resulting hexagon by a multiple of 60 degrees. Its law stays fixed.
+
+Compare always using the plus sign with choosing either sign equally. In the first case the joint vector spans a plane. In the second the two planes meet only at zero, since $U_s+3V_s/2=Z$ recovers the input vector linearly and the velocities have opposite signs. The ranks are two and four. Both devices can use twelve equally weighted states.
+
+\topic{Larger devices and small supports}
+\texttt{Classical.md} gives finite positive laws of ranks three and four for every $n\ge5$, using integer interpolation. Size matters. If one law has fewer than $n-1$ atoms, all the separate projected laws determine it. Cancel shared mass. Each remaining trajectory would have to meet an opposing trajectory at each of $n-1$ slopes, while a distinct affine pair meets at most once. The supplement gives a stronger argument for the second moment when both supports contain at most $n-1$ atoms.
+
+These statements assume the full projected distributions. Their moments alone carry less information.
+
+\start{16 \quad THE PROGRAMME}{What can two observers share?}
+The founding law compares records of journeys that return. R373 related those comparisons to a question about one hidden rate. Here the same finite quantum language is used to ask what happens when several rates can act. The substantive extra assumptions are the site decomposition, the limit on interaction order, calibrated preparation and reading, and a specified physical way to share a memory.
+
+\panel{Two observers can each be right about every experiment available separately and still lack a fact about how their systems fit together. Which interactions are absent, and what survives a change of settings, decide whether that fact can be recovered.}
+
+The comparison on page 14 needs large register swaps. Page 15 replaces them with a single link, at the cost of tighter timing. Can an observer certify that the link leaves the hidden apparatus untouched using only records generated inside the same device? A law selecting those interactions, the stress that sources a field, and the observed geometry is still needed.
+
+\topic{Sources and independent checks}
+{\small
+\refitem{1707.08261}{C. Hanselka and R. Sinn}{Positive Semidefinite Univariate Matrix Polynomials}
+Corollaries 2.7 and 2.8 supply polynomial factorization in the proof of the extrema on page 8.
+\refitem{1507.02713}{Y. Filmus and E. Mossel}{Harmonicity and invariance on slices of the Boolean cube}
+Background on harmonic representation of functions of fixed-weight strings.
+\refitem{1902.03606}{P. Wang, C. Chen, X. Peng, J. Wrachtrup and R.-B. Liu}{Characterization of arbitrary-order correlations in quantum baths by weak measurement}
+Related methods for observing correlations through sequential probes.
+\refitem{quant-ph/0201119}{D. W. Leung}{Choi's proof and quantum process tomography}
+Background for the reconstruction on page 3.
+}
+
+The guide distinguishes the 26 Lean statements from the written results. No physical data, independent peer review, priority conclusion or derivation of a universal dynamics is claimed. AI-assisted research draft.
+\end{document}

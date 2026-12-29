@@ -1,6 +1,6 @@
 # Can a world explain the observers who live in it?
 
-**Daniel John Murray · The Bounded Observer · Programme overview through R362 · 29 December 2026**
+**Daniel John Murray · The Bounded Observer · Programme overview through R411 · 30 December 2026**
 
 [Try the detector](https://thantiklermcirony.github.io/bounded-observer/records/Inside-R308/index.html) · [Read the founding law](../papers/one-law-2026-12-17/THE_ONE_LAW.md) · [Follow the studies](reading-order.md) · [Check the claims](claims.md) · [Find a proof](../proofs/README.md)
 
@@ -8,11 +8,34 @@ The aim is a **theory of everything from inside the world**. A person can keep o
 
 There is a second half to the question. The world we infer must itself be able to build the clock, carry the signal, power the instrument, preserve a memory and support the person asking the question. **Can one set of laws account for both the observations and the observers who make them?**
 
+## What connects a traveller, a clock and a line of code?
+
+Imagine replacing everything in your notebook with one number. It answers today’s question exactly. Can you throw the notebook away? That depends on what you may ask tomorrow.
+
+A rolling mean gives a useful example. The lists 1, 2, 3 and 3, 2, 1 have the same mean. Append 4, drop the oldest entry, and the two new means are 3 and 7/3. The old mean was an exact answer to the present question. It was an incomplete memory for the next one. There is a converse danger. A huge value that has already left the window can continue to distort a calculation if its rounding error survives. The [computing branch](../branches/computing/README.md) tests both lost and unwanted history. Its 25 proposals across 15 public repositories were open at the 30 December check.
+
+**A common test.** Name the operations an observer may perform next. Two histories can share a record if every such continuation gives identical predictions. A single continuation on which they disagree proves the record insufficient. A larger range of actions can turn a previously adequate record into an inadequate one. This is the sense in which a limit belongs to the observer and the experiment together.
+
+| What changed | What the observer learns | What is still assumed |
+|---|---|---|
+| [R363](../papers/relay-2026-12-30/Draft-R363/README.md) and [R366](../papers/relay-2026-12-30/Draft-R366/README.md) | Joint counts can rule out a proposed division of a room. A real message can still leave its internal route ambiguous. | Which operations belong to which reader. |
+| [R379](../papers/relay-2026-12-30/Draft-R379/Six.md) | In two calibrated models five calls can suffice for someone who knows the device. A single test chosen in advance can need six. | A specified capacity, calibration and set of possible devices. |
+| [R383](../papers/relay-2026-12-30/Draft-R383/Record.pdf) and [R399](../papers/relay-2026-12-30/Draft-R399/README.md) | A physical reader can reveal motion hidden at free ticks. The sender’s record alone can miss whether a message arrived. | Permitted coupling, preparation and access to the recipient. |
+| [R407–R409](../papers/relay-2026-12-30/Draft-R409/README.md) | Short lists and even random visits can miss a reset and return. A different calibration bounds the missing motion. | Access to a return test, coverage of the launch states or a bound on occupied energies. |
+| [R410](../papers/relay-2026-12-30/Draft-R410/Routes.md) | Four combinations of two beginnings and two endings can bound a deliberately matched comparison. | A rank bound and the ability to recombine the parts faithfully. |
+| [R411](../papers/relay-2026-12-30/Draft-R411/README.md) | The written proof reduces all exchange orders to one sharp order for a known positive integer total. | Exact positivity for arbitrary mixtures at that order, the path algebra and complex weights. |
+
+**What has actually become simpler?** We can separate how many travellers must be compared from how many journeys each could make. At a total weight of 100, the new argument needs just 51 travellers. It still permits unlimited journeys. The [original Lean equivalence](../papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L257) stands independently of this proposed reduction. [The new Lean files](../proofs/relay363.md) identify exactly which steps are formal.
+
+**What would move the central goal?** The physical world must provide the means to make the comparison. Can an observer with a finite alphabet of actions establish the law from a finite list, given an independently justified memory limit? Can that limit itself be established from inside the apparatus? This is the point where a theorem about what follows from a rule meets the question of whether people could discover the rule from their own records. Deriving the particular dynamics, matter, cosmic history and emergence of subjective experience remains open.
+
+[Read the 49 studies in order](../papers/relay-2026-12-30/README.md) · [Run the software examples](../branches/computing/memory.py) · [Check the evidence](../papers/relay-2026-12-30/CHECKS.md)
+
 ## How close is the programme?
 
 **We have a mathematical route from a rule for journeys to a test for when a finite observer knows enough to predict every future comparison of a particular kind.** We can also exhibit two physically different instruments that agree on all those comparisons. Knowing everything one can see through a window leaves open what made the window and what would happen if one could open it.
 
-That distinction is the point of the latest 29 studies. It takes us from “What can an observer know?” to a question for a theory of everything. **Which observations can a world actually equip its inhabitants to make?**
+That distinction is the point of the 29 studies through R362. It takes us from “What can an observer know?” to a question for a theory of everything. **Which observations can a world actually equip its inhabitants to make?**
 
 [The argument by discipline](#what-each-part-contributes-to-the-same-goal) · [What the data say](#where-measurements-have-already-pushed-back) · [What would count as closure?](#what-would-count-as-closure) · [Every study in order](reading-order.md)
 
@@ -175,7 +198,7 @@ Four tasks follow. They depend on one another, so counting papers does not measu
 
 **Where does one observer end and another begin?** [R348](../papers/relay-2026-12-29/Inside-R348/Returns.md) gives a sufficient answer when the two sets of operations commute and together generate every matrix on the system. [R362](relay334/Draft-R362/Access.md) works in the harder case of compartments neither side can fully open. It assumes the division is known. Even perfect measurements can leave a hidden joint change of basis.
 
-The next test is to remove the supplied division. Begin with the actions the observers can identify and the records they can compare. List the ways those actions could belong to separate physical subsystems. Is every such assignment equivalent under changes internal to each observer? If two assignments survive, test whether they disagree on the cost of preparing a shared record. Then find the least new action that could expose the difference, and account for how the world supplies it.
+R363 and R364 begin testing the division itself. The general task is to remove the supplied division. Begin with the actions the observers can identify and the records they can compare. List the ways those actions could belong to separate physical subsystems. Is every such assignment equivalent under changes internal to each observer? If two assignments survive, test whether they disagree on the cost of preparing a shared record. Then find the least new action that could expose the difference, and account for how the world supplies it.
 
 This would connect the question of who can act with the question of what the laws allow. A unique answer in a laboratory model would still leave the broader task of deriving spacetime, matter and living observers. A counterexample would identify the extra observation the framework needs before it can make that inference.
 
@@ -187,10 +210,10 @@ The observer has a place in these equations as a physical participant. A person 
 
 ## How to audit the claim of progress
 
-R334–R362 add [1,945 declarations](../proofs/relay334.md) across 150 distinct Lean sources. These include 60 in the two review drafts. The [four-setting risk calculation](relay334/Draft-R362/Four.md) is a written argument with exact arithmetic checks. The [new Lean files](../proofs/relay334.md) cover supporting mathematics and a different primary trial rule.
+R363–R411 add [1,159 declarations](../proofs/relay363.md) in 137 files. R334–R362 add [1,945 declarations](../proofs/relay334.md) across 150 distinct Lean sources. These include 60 in the two review drafts. The [four-setting risk calculation](relay334/Draft-R362/Four.md) is a written argument with exact arithmetic checks. The [new Lean files](../proofs/relay334.md) cover supporting mathematics and a different primary trial rule.
 
 R327–R333 add [280 supporting statements](../proofs/relay327.md) across 20 Lean files. The embedded replay copy of R331 counts once. The new written derivations remain open to independent scrutiny and are outside the selected ledger.
 
-The [ledger](claims.md) contains **497 selected claims**. Of 279 proved under their premises, 40 are machine-checked in full, 11 in part and 228 on paper. A further 87 are derivations awaiting checks, 65 are hypotheses and 66 are failed extensions. The [proof directory](../proofs/README.md) counts **18,500 public declarations and 19 private helpers across 1,615 Lean files**, including supporting lemmas. Those counts measure different things. Neither gives a percentage of completion.
+The [ledger](claims.md) contains **502 selected claims**. Of 279 proved under their premises, 40 are machine-checked in full, 11 in part and 228 on paper. A further 92 are derivations awaiting checks, 65 are hypotheses and 66 are failed extensions. The [proof directory](../proofs/README.md) counts **19,659 public declarations and 19 private helpers across 1,752 Lean files**, including supporting lemmas. Those counts measure different things. Neither gives a percentage of completion.
 
 [Assumptions](assumptions.md) · [Read the equations for R298–R308](relay252/README.md) · [Previous 57 studies](../papers/relay-2026-12-28/README.md) · [R309–R326](../papers/relay-2026-12-28b/README.md) · [Which steps Lean checks](../proofs/relay309.md) · [Reproduction guide](../papers/relay-2026-12-28b/CHECKS.md) · [Whole library](library.html)

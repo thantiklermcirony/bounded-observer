@@ -87,6 +87,7 @@ A branch belongs to the programme when it exposes the [common contract](branch-c
 | [Observatory cell flights](../branches/cell-flights/README.md) | Earlier held-out cellular-response experiments |
 | [Arc VCC](../branches/vcc/README.md) | Official cellular-perturbation competition and its distinct implementation |
 | [Scientific AI](../branches/scientific-ai/README.md) | Retained evidence, dependency-aware memory and warranted actions |
+| [Computing](../branches/computing/README.md) | Which past values a program can forget and which reservations it must remember, with two executable examples and a dated index of public proposals |
 | [Arithmetic](../branches/arithmetic/README.md) | Projection and refinement in exact number-theoretic constructions |
 | [Evidence and decisions](../branches/evidence-decisions/README.md) | Source and decision standards; historical domain work with incomplete operational mappings |
 | [Philosophy and human experience](../branches/philosophy/README.md) | Source-traceable interpretation, a continuous human journey and defended ethical commitments |

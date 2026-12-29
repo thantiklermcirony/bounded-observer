@@ -1,0 +1,330 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[margin=24mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{fancyhdr,tikz}
+\definecolor{sea}{HTML}{006D67}
+\definecolor{ink}{HTML}{152D3B}
+\definecolor{rust}{HTML}{A64D21}
+\definecolor{muted}{HTML}{4C626B}
+\definecolor{light}{HTML}{EBF4EF}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={What can distant clocks weigh?},pdfauthor={Daniel John Murray}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}\bfseries BOUNDED OBSERVER \hspace{5pt}/\hspace{5pt} R371}
+\fancyhead[R]{\small\sffamily\color{muted} MATHEMATICAL PHYSICS}
+\fancyfoot[L]{\small\sffamily\color{muted}Daniel John Murray \hspace{4pt} / \hspace{4pt} Research draft \hspace{4pt} / \hspace{4pt} 29 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\bfseries\thepage\ \,/\ \,15}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parskip}{5pt}\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{3pt}
+\renewcommand{\arraystretch}{1.13}
+\newcommand{\topic}[1]{\par\smallskip{\sffamily\bfseries\large\color{sea}#1\par}\nopagebreak}
+\newcommand{\start}[2]{\newpage{\sffamily\bfseries\small\color{rust}#1\par}\vspace{1pt}{\huge\bfseries\color{ink}#2\par}\vspace{2pt}}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{light}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\op}[1]{\left\lVert#1\right\rVert_{\rm op}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\subj}[1]{{\color{ink}\bfseries #1}}
+\newcommand{\refitem}[3]{\par\noindent\hangindent=14pt\hangafter=1\href{https://arxiv.org/abs/#1}{#2. \emph{#3}. arXiv #1.}}
+\newcommand{\Alg}{\mathcal D}
+\newcommand{\Lab}{\mathcal B}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\br}[2]{\{#1,#2\}_{\rm L}}
+\linespread{1.155}\begin{document}
+\color{ink}
+
+{\fontsize{27}{31}\selectfont\bfseries What can distant clocks weigh?\par}
+{\Large\color{sea}A local test for the source of a change in clock rates\par}
+\vspace{5pt}
+{\sffamily Daniel John Murray \hfill Independent researcher, Melbourne\par}
+{\small\sffamily \href{mailto:madmanmuzza15@gmail.com}{madmanmuzza15@gmail.com} \hfill Research draft \enspace $\cdot$ \enspace 29 December 2026\par}
+\medskip
+
+Two worlds have identical unperturbed quantum dynamics. A transfer of energy from one end to the other changes the clock readings. Every static clock difference agrees between the worlds to first order. Yet one transfer is twice the size of the other.
+
+\begin{center}\includegraphics[width=.995\linewidth]{figure.pdf}\end{center}
+
+\panel{\subj{The missing measurement.} The surrounding material also responds when clock rates change. A pulse in a distant region can calibrate that response. In this example the calibration separates two explanations that the static readings alone cannot distinguish.}
+
+\topic{What can be proved}
+For a finite network with a specified reciprocal coupling, a stable equilibrium and a gap above a unique quantum ground state, we give an estimator of the transferred energy using clock differences and material response in a band separating the endpoints. We bound its error without a Euclidean coordinate system, translation invariance or an upper cutoff on excitation energies. On a sequence of locally interacting chains we also find how much of the chain can have exactly zero first-order clock response as the gap closes.
+
+{\small\color{muted}This is a conditional result about a static scalar model. The model supplies a field and its stiffness. No tensor equation of gravity, observed gravitational constant or physical experiment is claimed. Supporting Lean results and calculations accompany the written proof.}
+
+\start{01 \quad THE PHYSICAL QUESTION}{One change with two ends}
+Use a finite connected graph. An edge $e=ij$ carries a positive stiffness $c_e$. The dimensionless rate at site $i$ is $1-x_i$ relative to a reference. For linear response take the representative with zero mean. Define
+\[
+ f^T K x=\sum_{e=ij}c_e(f_i-f_j)(x_i-x_j),\qquad
+ \|x\|_K^2=x^TKx .
+\]
+This is a physical input. Graph distance counts edges and makes no claim about spatial rulers. Work in units with $\hbar=1$.
+
+\topic{Why move an energy rather than create it?}
+A constant shift is invisible to the gradient cost. We move an amount $m$ from $b$ to $o$, with $p=m s$, $s=\delta_o-\delta_b$. The load contributes $-p^Tx$ to the energy up to a constant. This can compare two configurations with the same total content. An absolute source on a closed graph would require a separate treatment of the constant mode.
+
+More generally, consider a localized transition with energy difference $E(a)$ at clock rates $a$. If simultaneous rate scaling gives $E(t\mathbf1)=tE(\mathbf1)$, differentiation yields $\sum_i\partial_{a_i}E(\mathbf1)=E(\mathbf1)$. A test $f$ constant across its whole support therefore counts the full transition energy, including binding, regardless of the distribution of its local derivatives. Subtract the same transition at a second location. Then $f^Tp=m$ if $f=1$ on the first region and $0$ on the second. This assumes localization and the same rate scaling for both configurations. Calculations below use point loads and linear response to their strength.
+
+\topic{Where the freedom remains}
+Write the medium Hamiltonian as $H=\sum_i N_i$. Adding $D$ to one $N_i$ and subtracting it from another leaves every experiment using just $H$ unchanged. In this paper a rate change couples as $H(x)=H-\sum_i x_i N_i$. This turns the assignment into a measurable interaction. R370 addresses reconstruction of available dynamics. It cannot select this new coupling from the old sum.
+
+\start{02 \quad EQUILIBRIUM}{The response at the source}
+For material state $j$ let $E_j$ be its energy at the reference and $n_j$ its vector of local expectations. Solve the joint minimization problem
+\[
+ \mathcal F_p(x,j)=\tfrac12 x^TKx+E_j-x^T(p+n_j).
+\]
+The space of fields can be any space where $K$ is positive definite, here the mean-zero subspace. Project sources to this space when necessary. Write $G=K^{-1}$ there, extended by zero on the constant mode. For fixed $j$ the minimizing field is $G(p+n_j)$. The remaining energy is
+\[
+             E_j-\tfrac12(p+n_j)^TG(p+n_j).
+\]
+
+\topic{The two-source inequality}
+Take global minimizers at $p,q$. Use the material choice from each as a competitor at the other and reoptimize the field. Adding the inequalities cancels both material energies and both self-interactions. It leaves $(p-q)^TG(n_{j_p}-n_{j_q})\ge0$. Consequently
+\[
+ \boxed{(p-q)^T(x_p-x_q)\ \ge\ (p-q)^TG(p-q).}
+\]
+No uniqueness, gap or individual positivity of the $N_i$ is needed for this comparison. With joint optimality errors $\epsilon_p,\epsilon_q$ and exact field adjustment, subtract their sum from the right. See \texttt{Reciprocal.lean} for this argument in stiffness-normalized coordinates.
+
+Taking $q=0$ gives $x_p(o)-x_p(b)$ relative to its empty value at least $m s^TGs$ for $m>0$. An equilibrium adjustment can increase this difference. This says nothing yet about where along a path the difference appears.
+
+\panel{The hypothesis is reciprocal. The state that contributes to the field also pays the energy of that coupling. A freely prepared flow that cancels the source need not minimize this joint energy. Metastable states need a separate argument.}
+
+\start{03 \quad QUANTUM RESPONSE}{What the medium contributes}
+Let $H$ have a unique ground vector $|0\rangle$ and energies $\omega_k\ge\Delta>0$ above it. Subtract each local vacuum expectation from $N_i$ so $\langle N_i\rangle_0=0$ and the ground energy is zero. The individual terms can have either sign. Positive local terms separately annihilating the vacuum would give zero response below.
+
+For the adiabatic ground branch of $H(x)$ put $N(f)=\sum_i f_iN_i$. Differentiating the eigenvector at zero in direction $f$, perpendicular to $|0\rangle$, gives the excited component $\langle k|N(f)|0\rangle/\omega_k$. Therefore the derivative of the local expectation and the negative Hessian of the ground energy are the same real symmetric matrix
+\[
+ \chi_{ij}=2\operatorname{Re}\sum_{k>0}
+ \frac{\langle0|N_i|k\rangle\langle k|N_j|0\rangle}{\omega_k}.
+\]
+It is positive semidefinite and $\chi\mathbf1=0$ because $N(\mathbf1)=H$. Assume strict stability $\chi\preceq \alpha K$ with $0\le\alpha<1$. The derivative $x$ of the equilibrium field under a load $\lambda p$ at $\lambda=0$ then satisfies
+\[
+       (K-\chi)x=p,\qquad
+       \|x\|_K\le\frac{\sqrt{p^TGp}}{1-\alpha}.
+\]
+Indeed the first variation in the field is $Kx-p-n$ before linearization, and the Hessian on the chosen subspace is invertible. Pair the linear equation with $x$ and apply Cauchy--Schwarz. For the point transfer put $R=s^TGs$, so the numerator is $|m|\sqrt R$.
+
+\topic{Scope of the static calculation}
+This argument needs only the local equilibrium branch. Page 3 used global comparisons. The derivative leaves out higher orders, and its useful range can shrink with the gap. A material Hamiltonian nonlinear in rates could have a direct second derivative as well. The stability condition concerns the coupled system and does not follow from the matter gap alone.
+
+
+\start{04 \quad THE DISTANT TEST}{How wide a band is enough?}
+Choose $f$ equal to one around $o$ and zero around $b$. It can be an indicator of an entire region. The band of interest surrounds the edges where $f$ changes. Write $i\sim j$ when $[N_i,N_j]\ne0$. Assume such pairs have graph distance at most $r$ with $r\ge1$. Write $a_i=\op{N_i}$ and choose constants
+\[
+  g=\max_i\sum_{j\sim i}a_j,\qquad
+  \sum_{i\sim j}a_i a_j (h_i-h_j)^2\le \kappa\|h\|_K^2
+\]
+for all real $h$, counting each unordered pair once in the second sum. A connected finite graph admits finite constants. Uniform bounds over a family require physical restrictions.
+
+\topic{Theorem}
+Choose integers $k,L\ge1$ and let $T=4k/\Delta$. Construct the symmetric matrix $M$ on page 6 by averaging forward responses for times at most $T$. Keep its off-diagonal entries for pairs at distance at most $rL$. Fill the diagonal so that row sums vanish, calling the result $M_L$. Form
+\[
+ \widehat m=f^T(K-M_L)x
+ =\sum_{i<j}\big(c_{ij}+(M_L)_{ij}\big)(f_i-f_j)(x_i-x_j).
+\]
+Here $c_{ij}=0$ for a missing edge. Only pairs straddling a change in $f$ contribute. Both endpoints lie within $rL$ steps of such a change. No absolute clock setting is needed. To call the test local in physical space we require the $N_i$ probes themselves to have local support near their labelled sites. For $p=ms$,
+\[
+ \boxed{|\widehat m-m|\le |m|\,\frac{\|f\|_K\sqrt R}{1-\alpha}\,
+ \left[\alpha\,2^{-k}+2\kappa\sum_{\ell>L}
+ \frac{\ell^2 (2g)^{\ell-1} T^\ell}{\ell!}\right].}
+\]
+For an extended transfer with $f^Tp=m$, replace $|m|\sqrt R$ by $\sqrt{p^TGp}$. A relative bound below one forbids a completely flat clock response across the measured band. This assumes calibrated data. Sampling error is separate.
+
+\start{05 \quad TIME}{Calibrating with forward pulses}
+Define $N_i(t)=e^{itH}N_i e^{-itH}$ and
+\[
+ C_{ij}(t)=\tfrac i2\langle[N_i(t),N_j]+[N_j(t),N_i]\rangle_0.
+\]
+The first commutator times $i$ is the derivative of the later expectation of $N_i$ following a kick $e^{i\theta N_j}$ at zero strength. Interchanging labels gives the second. Both experiments run forward. Preparing the reference state and performing these interventions are assumptions.
+
+Draw $k$ independent durations uniformly on $[0,4/\Delta]$, let $S$ be their sum and set
+\[
+                M=\mathbb E\int_0^{S} C(t)\,\mathrm dt .
+\]
+In the spectral expression on page 4, $C(t)$ has the same numerators with $1/\omega$ replaced by $\sin(\omega t)$. Hence $M$ replaces $1/\omega$ by $(1-\mathbb E\cos(\omega S))/\omega$. It is symmetric with zero row sums. The characteristic function of one duration is
+\[
+ e^{2i\omega/\Delta}\frac{\sin(2\omega/\Delta)}{2\omega/\Delta}.
+\]
+Its absolute value is at most $1/2$ at every contributing frequency. Independence gives a factor $2^{-k}$, even with no upper frequency cutoff. Each real spectral weight matrix is positive semidefinite. Cauchy--Schwarz across the excited states gives
+\[
+ |f^T(\chi-M)x|\le 2^{-k}\sqrt{f^T\chi f}\sqrt{x^T\chi x}
+       \le 2^{-k}\alpha\|f\|_K\|x\|_K .
+\]
+
+\panel{The order of operations matters. Bound the spectral error on the entire matrix first. Only then discard distant pairs from the finite-time response. This avoids summing a separate spectral error over every site.}
+
+
+\start{06 \quad DISTANCE}{How little a long route contributes}
+Let $D_{ij}(t)=\op{[N_i(t),N_j]}$. The derivative of $N_i(t)$ involves only $H_i(t)=\sum_{h\sim i}N_h(t)$, since the other terms commute at equal times. Differentiate the commutator and use the Jacobi identity. The homogeneous term is conjugation by the flow of $H_i(t)$ and preserves norm. Integrating the remaining term gives
+\[
+ D_{ij}(t)\le2a_i a_j\mathbf1_{i\sim j}
+              +2a_i\sum_{h\sim i}\int_0^t D_{hj}(s)\,\mathrm ds .
+\]
+Iterate and integrate to $T$. The remainder vanishes by the exponential series in finite dimension. Writing $\pi$ for a walk in the noncommutation graph, with repeated vertices counted at every visit, gives
+\[
+ |M_{ij}|\le 2\sum_{\ell\ge1}\frac{2^{\ell-1}T^\ell}{\ell!}
+            \sum_{\substack{\pi:i\to j\\|\pi|=\ell}}
+            \prod_{v\in\pi} a_v .
+\]
+Reversing walks leaves the bound unchanged, so it applies to the symmetrized reading. Discarded pairs require $\ell>L$.
+
+\topic{A bound for the whole measurement}
+Along any walk, $(h_i-h_j)^2$ is at most $\ell$ times the sum of the squared steps. At any fixed step position, the summed weight of all directed walks using edge $uv$ there is at most $2a_u a_v g^{\ell-1}$ by summing outwards on each side. The factor two cancels on passing to unordered endpoint pairs. There are $\ell$ step positions. Consequently
+\[
+ \sum_{\substack{i<j\\d(i,j)>rL}}|M_{ij}|(h_i-h_j)^2
+ \le 2\kappa\|h\|_K^2\sum_{\ell>L}
+       \ell^2 (2g)^{\ell-1}T^\ell/\ell!.
+\]
+Apply Cauchy--Schwarz with the absolute weights and use the zero row sums of both matrices. Together with page 6 and the bound on $x$, this proves page 5. No count of sites at a given radius enters the estimate.
+
+\start{07 \quad RESOLUTION}{What the error bound costs}
+For $g>0$ take $L\ge4egT$. Since $\ell!\ge(\ell/e)^\ell$, the spatial error coefficient on page 5 is at most
+\[
+      \frac{\kappa}{g}\sum_{\ell>L}\ell^2 2^{-\ell}
+       =\frac{\kappa}{g}2^{-L}(L^2+4L+6).
+\]
+For an upper bound on $g$ use that value throughout the tail estimate. If $g=0$ there are no material edges and the response vanishes. With fixed local bounds, a fixed positive gap and a stability margin, logarithmically growing width and time therefore suffice when $\|f\|_K\sqrt R$ grows polynomially. The band must still fit between the two ends.
+\panel{For a longer version of model B on page 13 take $n=100{,}000$ and a central cut. The local norms are at most $8/3$ and only neighbours can fail to commute. Take $r=1$, $g\le16/3$, $\kappa=64/9$, $\Delta=1$, $\alpha=1/2$. With $k=14$, $T=56$ and $L=3248$ the general relative bound is below $1.94\%$ since $\|f\|_K=1$ and $R=n$.}
+
+\topic{The readout can be expensive}
+An expectation of the time integral can be sampled by drawing $S$ and then choosing a uniform time in $[0,S]$, weighting the reading by $S$. For instance, suppose one can sample a signed estimator of $C_{ij}(t)$ bounded by $B$ in magnitude. With $J$ retained crossing pairs, $n$ independent trials per pair and failure probability $\delta$, the simultaneous entry error is at most
+\[
+                      BT\sqrt{2\log(2J/\delta)/n}
+\]
+by the bounded-variable exponential inequality and a union bound. Multiply this by $\sum_{i<j}|(f_i-f_j)(x_i-x_j)|$ over those pairs to bound its cost in $\widehat m$. Separate bounds are needed for clock errors and any finite-pulse bias. A derivative inferred from two noisy readings does not supply a bounded estimator for free.
+
+\topic{Reading the conclusion}
+An observer needs only the stated band data to compute $\widehat m$. Certifying accuracy also needs information about the possible networks, including an upper bound on $R$, a lower bound on the gap and the stability margin. One cannot infer those guarantees from a locally flat reading alone. The material can evolve outside the band throughout calibration.
+
+
+\start{08 \quad A SCALE CONSEQUENCE}{How fast can a signal disappear?}
+Consider a family with the uniform bounds on page 8, bounded stiffness degree $\max_i K_{ii}$, $c_e\ge c_*>0$, and at most $C(1+s)^d$ sites in any ball of radius $s$. Suppose $b$ lies beyond $3s$ from $o$ and $R$ grows at most polynomially in $s$. Choose $f=1$ up to radius $s$, decreasing linearly to zero at $2s$. Then $\|f\|_K^2=O(s^{d-2})$. Use $k$ proportional to $\log s$ with a sufficiently large coefficient and $L$ proportional to $k$ as on page 8. The relative error on page 5 eventually falls below $1/2$.
+
+\topic{Controlling the absolute weights}
+The error proof in fact bounds $|h^T(\chi-M_L)u|$ by the bracket on page 5 times $\|h\|_K\|u\|_K$. With $k/L$ fixed sufficiently small the bracket decays exponentially in $L$. Apply this to coordinate vectors. Taking a separate $L$ just below $d(i,j)/r$ makes $(M_L)_{ij}=0$ there. Thus $|\chi_{ij}|$ decays exponentially in graph distance. For retained pairs, the same uniform bound with adjusted constants holds for $|(M_L)_{ij}|$, since $d(i,j)\le rL$. Uniform constants use common upper bounds on $g,\kappa,r$ and a common lower bound on $\Delta$.
+
+Route each retained pair along a shortest path. An edge lies on at most polynomially many such paths of any given length $l$, since both endpoints are in a ball of radius $l+1$. The squared difference costs at most $l/c_*$ times the path energy. Summing against exponentially decaying weights therefore costs a bounded multiple of the energy in the band $A$ from $s-rL$ to $2s+rL$ (include incident edges). Cauchy--Schwarz now gives
+\[
+ \tfrac12 |m|\le|\widehat m|\le C'\|f\|_K
+      \left(\sum_{e\in A}c_e(\nabla_e x)^2\right)^{1/2}.
+\]
+Divide by the square root of the total edge weight in $A$, at most $O(s^{d/2})$. The weighted root-mean-square drop is at least a fixed multiple of $|m|/s^{d-1}$. At $d=3$ this is an inverse-square \emph{lower bound}. There is no pointwise force law or deduction of dimension here.
+
+\start{09 \quad WITHOUT A UNIFORM GAP}{How much can be silent?}
+For any $f$ with $f^Ts=1$ there is also a bound using only the bare clock differences. Work on the mean-zero space and set
+\[
+  A=(I-K^{-1/2}\chi K^{-1/2})^{-1},\qquad
+  x=m K^{-1/2} A K^{-1/2}s .
+\]
+The spectrum of $A$ lies in $[1,1/(1-\alpha)]$. Subtract the midpoint times identity, bound the remainder by the half-width, and use $f^Ts=1$. For $m>0$ this gives
+\[
+ \frac{f^TKx}{m}\ \ge\
+      \frac{2-\alpha-\alpha\,\|f\|_K\sqrt R}{2(1-\alpha)} .
+\]
+This bound needs only stable linear response, with no propagation hypothesis.
+
+\topic{A sharp constraint on a path}
+On a path of $n$ unit edges let $y_j=x_{j-1}-x_j$ and transfer from the last node to the first. Here $R=n$. Suppose a fraction $p$ of edges have exactly zero drop. Take $f$ to drop by $1/(pn)$ on those edges alone, starting at one and finishing at zero. Then $f^TKx=0$, $\|f\|_K^2=1/(pn)$, and
+\[
+               \boxed{p\le\left(\frac{\alpha}{2-\alpha}\right)^2 .}
+\]
+The letter $p$ now denotes a fraction. It can count separated edges or one interval. For $\alpha=2/3$ the bound is one quarter. Approaching this stability coefficient from above, a local qubit model can make precisely that many edges silent. The bound is sharp as a supremum across path lengths and parameters.
+
+\panel{This mechanism hides the local clock difference. A measurement of another material observable can still carry information. Page 12 exhibits such an observable.}
+
+\start{10 \quad THE MICROSCOPIC MODEL}{A chain with a calculable response}
+Number the clock sites $0,\ldots,n$ and the edge qubits $1,\ldots,n$. Let $B$ have a column $\delta_{j-1}-\delta_j$ for edge $j$. Thus $K=BB^T$, $y=B^Tx$ and the source vector is $mB\mathbf1$. Write $r_j=|0\rangle\langle1|$ on qubit $j$, $X_j=r_j+r_j^\dagger$ and
+\[
+ H=\sum_{j=1}^n d_j r_j^\dagger r_j+
+    h\sum_{j=1}^{n-1}(r_{j+1}-r_j)^\dagger(r_{j+1}-r_j).
+\]
+Take $h>0$, $d_j\ge0$ with at least one positive. The one-excitation matrix $W=\operatorname{diag}(d)+h L_{\rm path}$ is positive definite. Its smallest eigenvalue is the many-body gap. Indeed $H\ge\lambda_{\min}(W)\sum_j r_j^\dagger r_j$ by factoring the matrix inequality, with equality on a lowest one-excitation vector. The unique ground state is the vacuum.
+
+\topic{Local terms with a common sum}
+Assign the $d_j$ term to clock $j-1$ and each hopping square to its shared vertex $j$. Call the resulting terms $H_i^+$. For $U=\operatorname{diag}(u_j)$ put
+\[
+         N_i=H_i^++\tfrac1{\sqrt2}\sum_j B_{ij}u_j X_j .
+\]
+They sum to $H$ for all $U$. Only the $X_j$ terms connect the vacuum to excited states, and they reach only the one-excitation sector. Thus
+\[
+ \chi=B U W^{-1} U B^T,\qquad
+      y-U z=m\mathbf1,\qquad Wz=Uy .
+\]
+Here $z=W^{-1}Uy$ and $B$ is injective on edge vectors. Stability is equivalent to $U^2\preceq\alpha W$, by the singular values of $UW^{-1/2}$. The labels $G,U$ in the supporting \texttt{Blind.lean} calculation correspond to the path matrix and diagonal coupling described in \texttt{Blind.md}.
+
+\start{11 \quad THE COUNTEREXAMPLE}{A silent middle with a stable solution}
+Choose any quarter $S$ of the edges and set $b_*=8n$, $h=1$. Outside $S$ take $u_j=1/b_*$ and $d_j=2/b_*^2$. Inside take $u_j=-1/b_*$ and $d_j=0$. For unit load the equations on page 11 give exactly
+\[
+        z=b_*\mathbf1,\qquad y_j=0\ (j\in S),\quad y_j=2\ (j\notin S).
+\]
+\begin{center}\includegraphics[width=.99\linewidth]{band.pdf}\end{center}
+Write $v_j=t+w_j$ where $t$ is the mean. Telescoping gives $\|w\|^2\le n^2\sum_j(w_{j+1}-w_j)^2$. Outside $S$, $2v_j^2\ge 3t^2/2-6w_j^2$. Thus $b_*^2 W\succeq(9/8)I$, so $\alpha=8/9$ suffices uniformly. The constant vector gives gap at most $3/(2 b_*^2)$. The gap shrinks. The change of $\langle X_j\rangle$ per unit load is $\sqrt2 z_j$ even in the silent interval. The derivative can be large and the linear regime small.
+
+\topic{Why the fraction is sharp}
+For any fraction $0<p<1$ available on the path, put $a=\sqrt p/(1-\sqrt p)$. Outside $S$ use $u_j=a/b_*$ and $d_j=a(1+a)/b_*^2$, keeping the inside rule. Now the outer drops are $1+a$. At fixed $n$ as $b_*\to\infty$, the inverse of $b_*^2 W$ converges to the projection onto constants divided by $(1-p)a(1+a)$. This follows by splitting off the constant vector and inverting the remaining block, whose minimum eigenvalue diverges. Thus the largest eigenvalue of $UW^{-1}U$ tends to
+\[
+          \frac{(1-p)a^2+p}{(1-p)a(1+a)}
+             =\frac{2\sqrt p}{1+\sqrt p}.
+\]
+This reaches the threshold of page 10 in the limit. All finite claims concern first derivatives at zero loading.
+
+
+\start{12 \quad MATCHED WORLDS}{What static differences can miss}
+Use page 11 with $d_j=1$, $h=1/3$ and $n=128$. In A set every $u_j=0$ and transfer one unit. In B set $u_j=1/\sqrt2$ and transfer half a unit. These are amplitudes of infinitesimal changes. Both media have exactly the same $H$ at the reference, with gap one. Since $W\mathbf1=\mathbf1$, both have $y_j=1$ everywhere. Stability holds with $\alpha_A=0,\alpha_B=1/2$.
+
+The source strengths differ by a factor of two even with complete static clock data. A local rate pulse separates the two couplings. We first use the general estimator. Put $f=1$ through site 64 and zero beyond it. For B the calculation integrates the response analytically in each eigenmode of $W$, then discards all off-diagonal entries outside the stated width in clock sites.
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Durations $k$ & Width & Inferred load & Error bound\\
+\midrule
+2 & 2 & 0.644511 & 3.811335\\
+4 & 4 & 0.509603 & 0.506787\\
+6 & 8 & 0.503874 & 0.092509\\
+10 & 16 & 0.500105 & 0.005835\\
+14 & 24 & 0.499992 & 0.000348\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The exact target is $0.5$. The bare reading is $1$. For A the inferred load is $1$ at every width. The error column uses the known unit drops and the norm of the discarded matrix in drop coordinates, computed for this model. Indeed $x=S y$ up to a constant with $S_{ij}=1$ when vertex $i$ is left of edge $j$. Add $\|S^T(M-M_L)S\|_{\rm op}$ to $2^{-k}/2$ and multiply by $\sqrt{128}$. This is a numerical diagnostic with a tighter model-specific tail than page 5. It depends on the model outside the observed band.
+
+\panel{All values are calculated. The full matrices on three through six edge qubits also reproduce the reduced static and pulse formulas. The larger path uses the exact one-excitation reduction.}
+
+\start{13 \quad A FINITE EXPERIMENT}{One local pulse tells the models apart}
+Assume a prepared vacuum and the ability to apply $e^{-iN_i}$ for a chosen interior clock site, with all other terms suspended, then read its two neighbouring edge qubits. Score a hit when either is excited. This is a stronger operation than waiting under the common $H$. It could be tested as a controlled two-qubit experiment.
+
+With $l,r$ the lowering operators on the left and right qubits, the two generators are
+\[
+  N_i=r^\dagger r+(r-l)^\dagger(r-l)/3
+       + \eta(r+r^\dagger-l-l^\dagger),
+\]
+where $\eta_A=0$ and $\eta_B=1/2$. A never hits. For B direct exponentiation gives $0.359402997$ to the displayed precision. An analytic bound suffices to plan a comparison.
+
+\topic{A decision independent of numerical diagonalization}
+In the vacuum the first moment is zero, the second moment is $1/2$, and $N_i^2|00\rangle$ has coordinates $(1/2,5/6,-1/3,-1/2)$. Thus the fourth moment is $47/36$. If $V,V'$ are independent draws from its vacuum spectral distribution, the hit probability is $\mathbb E[1-\cos(V-V')]$. Using $1-\cos t\ge t^2/2-t^4/24$ gives
+\[
+  \Pr_B(\text{hit})\ge \tfrac12-\frac{47/36+3/4}{12}
+                           =71/216 .
+\]
+Suppose the conditional hit probability in each trial, given all previous trials, is within $0.01$ of its ideal value. Then it is at most $0.01$ for A and at least $0.31$ for B. Select B at three or more hits in 24 trials. Coupling to independent uniform draws bounds the two tails by the corresponding binomials. Exact rational sums give false selection of B below $0.00173$ and missed B below $0.00916$.
+
+\panel{These assumptions include preparation, pulse and readout error. The test distinguishes two specific couplings. It cannot by itself confirm the field law, the universal motion of matter or gravity in nature.}
+
+\start{14 \quad INTERPRETATION}{What this changes for gravity}
+\topic{Three distinct questions}
+\subj{Can one arrange local cancellation?} Yes in particular models. The companion \texttt{Price.md} determines the optimal cost for a signed edge contribution with positive quadratic cost split equally at its endpoints. Whether a positive source can be hidden out to arbitrarily large distances with finite cost is then decided by ordinary electrical capacity. \texttt{Clock.md} constructs internal quantum readings and distinguishes a sustained stored sign from a transient current.
+
+\subj{Will a joint equilibrium select it?} The reciprocal energy on page 3 precludes a smaller response when tested against the very source change. A distant interval can nevertheless be silent at first order, even with a stable material. The extra hypothesis of a uniform matter gap together with bounded local terms gives the quantitative distant test. The odd-signed clock couplings of page 11 are supplied physical interactions, not consequences of knowing $H$.
+
+\subj{Why this law?} What remains is to derive the field, its stiffness and a common rule by which matter both sees and sources it. Even the graph is supplied in this study. A static scalar response leaves tensor degrees of freedom, propagation, nonlinear backreaction and the state of the universe unaccounted for. A persistent detector and the resources for each intervention must also arise inside the proposed dynamics.
+
+\topic{Context and reproducibility}
+{\small The finite-time argument is related to locality bounds for quantum many-body systems. See B. Nachtergaele and R. Sims, \href{https://arxiv.org/abs/math-ph/0506030}{\emph{Lieb--Robinson Bounds and the Exponential Clustering Theorem}}, and H. Watanabe, \href{https://arxiv.org/abs/1803.06558}{\emph{Insensitivity of bulk properties to the twisted boundary condition}}, especially the discussion of bulk response. The proofs here give the estimates used directly. No claim of historical priority is made.
+
+\texttt{shell.py} reproduces the chain, estimate and decision. The three Lean files cover 48 supporting statements including the quarter-chain equations and stability. The filtered response theorem and its quantum realization are written proofs awaiting independent review. This draft was prepared with AI assistance.}
+\end{document}

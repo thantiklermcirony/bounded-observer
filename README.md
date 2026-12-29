@@ -2,7 +2,7 @@
 
 # The Bounded Observer
 
-**Daniel John Murray · Ongoing research through R362 · 29 December 2026**
+**Daniel John Murray · Ongoing research through R411 · 30 December 2026**
 
 Before writing down what the world is made of, ask what someone inside it can do. Send a signal. Receive a return. Keep a mark. Compare it with another. **What mathematical structure must those comparisons have?**
 
@@ -10,7 +10,7 @@ Before writing down what the world is made of, ask what someone inside it can do
 
 [**Read the exact law**](papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L107) · [Where the size comes from](papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L215) · [Lean proof in both directions](papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L257) · [Prior work](papers/one-law-2026-12-17/REVIEWER_GUIDE.md)
 
-[**Explore the research through 29 December**](https://thantiklermcirony.github.io/bounded-observer/records.html) · [R01–R13](papers/records-2026-12-22/ORDER.md) · [R14](papers/witness-2026-12-22/README.md) · [R15](papers/window-2026-12-22/README.md) · [R16–R22](papers/memory-2026-12-23/README.md) · [R23–R36](papers/renewal-2026-12-23/README.md) · [R37–R40](papers/motion-2026-12-23/README.md) · [R41–R77](papers/measure-2026-12-24/README.md) · [R78–R101](papers/return-2026-12-24/README.md) · [R102–R116](docs/observation/README.md) · [R117–R127](docs/holding/README.md) · [R128–R140](docs/signal/README.md) · [R141–R191](papers/relay-2026-12-25/README.md) · [R192–R236](papers/relay-2026-12-26/README.md) · [R237–R251](papers/relay-2026-12-27/README.md) · [R252–R308](papers/relay-2026-12-28/README.md) · [R309–R326](papers/relay-2026-12-28b/README.md) · [R327–R333](papers/relay-2026-12-28c/README.md) · [R334–R362](papers/relay-2026-12-29/README.md) · [Search the proofs](https://thantiklermcirony.github.io/bounded-observer/records.html#find) · [Reproduce R117–R127](papers/records-2026-12-25/CHECKS.md)
+[**Explore the research through 30 December**](https://thantiklermcirony.github.io/bounded-observer/records.html) · [R01–R13](papers/records-2026-12-22/ORDER.md) · [R14](papers/witness-2026-12-22/README.md) · [R15](papers/window-2026-12-22/README.md) · [R16–R22](papers/memory-2026-12-23/README.md) · [R23–R36](papers/renewal-2026-12-23/README.md) · [R37–R40](papers/motion-2026-12-23/README.md) · [R41–R77](papers/measure-2026-12-24/README.md) · [R78–R101](papers/return-2026-12-24/README.md) · [R102–R116](docs/observation/README.md) · [R117–R127](docs/holding/README.md) · [R128–R140](docs/signal/README.md) · [R141–R191](papers/relay-2026-12-25/README.md) · [R192–R236](papers/relay-2026-12-26/README.md) · [R237–R251](papers/relay-2026-12-27/README.md) · [R252–R308](papers/relay-2026-12-28/README.md) · [R309–R326](papers/relay-2026-12-28b/README.md) · [R327–R333](papers/relay-2026-12-28c/README.md) · [R334–R362](papers/relay-2026-12-29/README.md) · [R363–R411](papers/relay-2026-12-30/README.md) · [Search the proofs](https://thantiklermcirony.github.io/bounded-observer/records.html#find) · [Reproduce R117–R127](papers/records-2026-12-25/CHECKS.md)
 
 <!-- observation:begin -->
 ## How could you tell whether you and I see the same world?
@@ -18,6 +18,22 @@ Before writing down what the world is made of, ask what someone inside it can do
 **The goal is to explain the world and the observers it contains from one mathematical starting point.** Every clock, memory and measuring instrument must be possible under the laws it helps us discover. The programme asks which features of reality follow from that requirement and where an extra physical assumption still enters.
 
 [**The whole programme in one guide**](docs/programme-overview.md) · [The starting law](papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L257) · [Assumptions](docs/assumptions.md) · [Claims and failures](docs/claims.md)
+
+## How many travellers does the law need?
+
+**R411 · Take a world where staying put has weight 100.** The founding rule asks whether every mixture of trips has a nonnegative return weight, however many identical travellers exchange destinations. The new written proof says that testing **51 travellers** would be enough in this example. Some accounts pass at 50 and fail at 51.
+
+More generally, for a known positive integer weight N, the sharp order is **ceiling(N/2) + 1**. The test still ranges over every finite mixture of journeys. [The classification](papers/relay-2026-12-30/Draft-R411/Weights.md) and [the stopping rule](papers/relay-2026-12-30/Draft-R411/Cutoff.md) await independent review. [Lean checks specific steps](papers/relay-2026-12-30/Draft-R411/Pair.lean). [R410 proves a separate four-way comparison directly from the founding law in Lean](papers/relay-2026-12-30/Draft-R410/Routes.lean).
+
+## What should a computer remember?
+
+A moving average should forget a huge value once it leaves the window. A scheduler should remember a reservation when capacity changes. Both examples ask the same question as the physics. **Can two different histories be treated as identical for every allowed next operation?**
+
+[**Run the two examples**](branches/computing/memory.py) · [25 public proposals across 21 repositories](branches/computing/README.md) · [R42 · Earlier work on memory](papers/measure-2026-12-24/R42/README.md)
+
+All 25 proposals were open at the 30 December check. The computing branch records the test, the proposed change and the status of each submission. These are software checks. The question of which laws nature implements remains open.
+
+[**R363–R411 · 49 studies in order**](papers/relay-2026-12-30/README.md) · [Explore the studies](https://thantiklermcirony.github.io/bounded-observer/records.html#records363) · [1,159 Lean statements](proofs/relay363.md) · [Reproduction guide](papers/relay-2026-12-30/CHECKS.md) · [Where the whole programme stands](docs/programme-overview.md)
 
 ## What if the question is part of the experiment?
 
@@ -805,7 +821,7 @@ The example needs a coordinated operation across the network. It shows what beco
 | The mathematical foundations | [Assumptions and limits](docs/assumptions.md) and [the current map](papers/from-inside-2026-12-17/THE_FOREST.md) |
 | Which statements Lean checks | [Search the proofs](https://thantiklermcirony.github.io/bounded-observer/proofs.html) or [browse the source directory](proofs/README.md) |
 | Which predictions passed or failed | [Search the evidence](https://thantiklermcirony.github.io/bounded-observer/claims.html) or [read the register](docs/claims.md) |
-| Where to find the laboratories and applications | [Eight extensions](https://thantiklermcirony.github.io/bounded-observer/labs.html#extensions) and [the Observatory catalogue](observatory/README.md) |
+| Where to find the laboratories and applications | [Nine extensions](https://thantiklermcirony.github.io/bounded-observer/labs.html#extensions) and [the Observatory catalogue](observatory/README.md) |
 | Where to find the papers and their corrections | [Reading order](https://thantiklermcirony.github.io/bounded-observer/papers.html) and [dated corrections](papers/from-inside-2026-12-17/CORRECTIONS.md) |
 
 ## What does one more reading buy?
@@ -820,7 +836,7 @@ The [18 December experiments](experiments/2026-12-18-records/README.md) ask whet
 
 **Gravity.** A conditional first-order equation near a rest state depends on an additional agreement between two measurements. The critical open task is to predict the body’s response and the boundary response independently in the same system. [What remains open](papers/from-inside-2026-12-17/WHAT_IS_LEFT.md)
 
-The [proof index](proofs/README.md) covers **18,500 public theorems and lemmas across 1,615 Lean files** and lists 19 private helpers separately. The [new studies](proofs/signal.md) link each Lean source to its saved report. Several statements can support a single result. The [R78–R101 verification guide](papers/return-2026-12-24/CHECKS.md) separates the local checks from the main Lean workflows.
+The [proof index](proofs/README.md) covers **19,659 public theorems and lemmas across 1,752 Lean files** and lists 19 private helpers separately. The [new studies](proofs/signal.md) link each Lean source to its saved report. Several statements can support a single result. The [R78–R101 verification guide](papers/return-2026-12-24/CHECKS.md) separates the local checks from the main Lean workflows.
 
 This is a research programme awaiting independent review. A theorem checks an implication. Nature still has to meet its assumptions. The [register](registry/claims.json) separates **P** proved under stated conditions, **D** derivation awaiting review, **H** testable hypothesis and **F** failed extension. It covers selected claims. Failures retain their names.
 

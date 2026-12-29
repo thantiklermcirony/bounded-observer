@@ -1,0 +1,311 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[margin=24mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{fancyhdr,tikz}
+\definecolor{sea}{HTML}{006D67}
+\definecolor{ink}{HTML}{152D3B}
+\definecolor{rust}{HTML}{A64D21}
+\definecolor{muted}{HTML}{4C626B}
+\definecolor{light}{HTML}{EBF4EF}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Learning from one detector},pdfauthor={Daniel John Murray}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}\bfseries BOUNDED OBSERVER \hspace{5pt}/\hspace{5pt} R368}
+\fancyhead[R]{\small\sffamily\color{muted} MATHEMATICAL PHYSICS}
+\fancyfoot[L]{\small\sffamily\color{muted}Daniel John Murray \hspace{4pt} / \hspace{4pt} Research draft \hspace{4pt} / \hspace{4pt} 29 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\bfseries\thepage\ \,/\ \,14}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parskip}{5pt}\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{3pt}
+\renewcommand{\arraystretch}{1.13}
+\newcommand{\topic}[1]{\par\smallskip{\sffamily\bfseries\large\color{sea}#1\par}\nopagebreak}
+\newcommand{\start}[2]{\newpage{\sffamily\bfseries\small\color{rust}#1\par}\vspace{1pt}{\huge\bfseries\color{ink}#2\par}\vspace{2pt}}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{light}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\op}[1]{\left\lVert#1\right\rVert_{\rm op}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\subj}[1]{{\color{ink}\bfseries #1}}
+\newcommand{\refitem}[3]{\par\noindent\hangindent=14pt\hangafter=1\href{https://arxiv.org/abs/#1}{#2. \emph{#3}. arXiv #1.}}
+\newcommand{\Alg}{\mathcal D}
+\newcommand{\Lab}{\mathcal B}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\br}[2]{\{#1,#2\}_{\rm L}}
+\linespread{1.095}\begin{document}
+\color{ink}
+
+{\fontsize{28}{32}\selectfont\bfseries Learning from one detector\par}
+{\Large\color{sea}What two readings can tell an observer about a hidden world\par}
+\vspace{4pt}
+{\sffamily Daniel John Murray \hfill Independent researcher, Melbourne\par}
+{\small\sffamily \href{mailto:madmanmuzza15@gmail.com}{madmanmuzza15@gmail.com} \hfill Research draft \enspace $\cdot$ \enspace 29 December 2026\par}
+\medskip
+
+An observer operates one two-level system in a network of unknown size. Each time the observer looks, the instrument may change the very thing it reports. Can the observer discover both the network and what the instrument does?
+
+\begin{center}\includegraphics[width=.99\linewidth]{figure.pdf}\end{center}
+
+\panel{\subj{Main result.} In a generic connected network of pairwise interacting qubits, a finite collection of exact two-read probabilities determines the active network, relative timing and Hamiltonian under the assumptions on page 2. A third reading inserted between the other two identifies the detector's two outcome maps. A signal along one common Pauli axis suffices. The rival network may be larger and need not be controllable.}
+
+\subj{What changes for the observer.} The instrument can be unsharp, biased and disturbing. The first calculation uses a maximally mixed source. Under a separate condition, a random sequence of experiments on one continuously evolving source supplies the same probabilities in the long run, starting from an arbitrary state. Page 13 gives a separate test allowing the detector to carry its own memory.
+
+\subj{What can go wrong.} One interaction pattern lets a whole additional qubit disappear from every allowed record. We give this pair explicitly and show which change of detector separates it. We also count the unused memory needed for one kind of closed observer to keep a tally.
+
+\subj{Status.} Conditional mathematics and simulations. Parts of two arguments are formalised in Lean. The whole identification theorem awaits independent review. No experiment on physical hardware is reported.
+
+\start{01 \quad THE EXPERIMENT}{What the observer is given}
+The source consists of finitely many qubits. At site 0, the root, the observer has the labelled conjugations by $X$ and $Z$, hence also by $Y$. Two buttons advance the same time-independent Hamiltonian by times $1,r>0$ in first-button units. Its form, with $P=(X,Y,Z)^T$, is
+\[
+ H=cI+\sum_j f_j\cdot P_j+\sum_{j<k}P_j^T J_{jk}P_k .
+\]
+Sites are connected when $J_{jk}\ne0$. The graph, coefficients and time ratio are unknown. No spatial metric enters. The qubit factors and pairwise form do.
+
+A read gives one of two outcomes. Each branch is a fixed completely positive map $M$ on the root alone, tensored with identity elsewhere. Their sum preserves trace. There is no extra delay or unobserved detector memory between uses. Readings, gates and waits can be freely concatenated. Write $P_0^{\rm loc}=I$ and use $X,Y,Z$ for the other three local coordinates. In this basis the transfer coefficients are
+\[
+ M_{ij}=\tfrac12\Tr(P_i^{\rm loc}M(P_j^{\rm loc})).
+\]
+We require one nonzero product $d_0=b c_0$ with $b=M^{\rm last}_{0z}$ and $c_0=M^{\rm first}_{z0}$. Any common axis can be named $z$. The endpoint branches may differ. A zero-wait test measures the product.
+
+\topic{Precise uniqueness statement}
+Assume the true root component has $N\ge2$ sites, $r$ is irrational, and the fields and edge tensors lie outside the exceptional sets on pages 5--7. At a fixed connected graph these exclusions have Lebesgue measure zero for unrestricted coefficients. They may contain entire symmetry classes.
+
+For every such source a finite list of settings and exact unconditional joint probabilities at normalized trace suffices. All competitors use the same experimental assumptions, including trace, with their own parameters, detector, positive waits and finite dimension. We allow local basis changes preserving the labelled root channels, permutations away from the root, an energy offset, a common time unit and detached components. Simultaneous complex conjugation of the apparatus and dynamics, $H\mapsto-\overline H$, is also invisible. A detector map specifies the conditional state and probability, leaving its microscopic implementation open.
+
+\start{02 \quad THE OBSERVABLE}{Going backwards using forward data}
+Use the real space of traceless Hermitian matrices on the active register, with inner product $\langle A,B\rangle=\Tr(AB)/2^N$. A word $W$ denotes the orthogonal action of gates and waits by conjugation. Put $z=Z$ at the root. For Pauli $g$, write $g Z g=\chi(g)Z$. Average over a switch after the first reading and another before the second, weighting each by its sign $\chi$. This projects the root transfer coordinate to $Z$ at each end. Thus
+\[
+  \tfrac1{16}\sum_{g,h}\chi(g)\chi(h)
+  \Pr(\text{first},\text{last}\mid g,W,h)=d_0\,a_W,
+  \qquad a_W=\langle z,Wz\rangle .
+\]
+The empty word gives $d_0$. The denominator counts all trials including failed first outcomes. One number per word remains after division.
+
+\topic{Recovering a mixed inner product}
+For a fixed word $W$, compute $a_{W^k}$ for successive $k$. The Gram matrix of $z,Wz,\ldots,W^{m}z$ has entries $a_{W^{|i-j|}}$. Eventually $z$ is in the span of $Wz,\ldots,W^m z$ by finite dimension and invertibility. Choose $c_k$ by a zero squared residual, so
+\[
+ z=\sum_{k=0}^{m-1}c_k W^{k+1}z .
+\]
+The same residual vanishes in every orthogonal rival matching these numbers. Applying $W^{-1}$ and then using the same Gram matrix for $W^{-1}$ gives both inverse relations. In particular
+\[
+ Wz=\sum_{k=0}^{m-1}c_k W^{-k}z,\qquad
+ \langle Wz,Vz\rangle=\sum_{k=0}^{m-1} c_k a_{W^k V}.
+\]
+Here $a_{W^{-k}}=a_{W^k}$ by orthogonality. The product $W^k V$ runs $V$ first. No physical reversal is required.
+
+Start with $z$ and extend a basis by all one-letter actions. Each new vector has norm one. Its inner products with the current basis determine its orthogonal residual. Stop once all such residuals vanish. The span is invariant and all gate matrices there are fixed. In every rival there is now an isometry $L$ between the two cyclic spans with $Lz=z'$ intertwining every letter. This is a finite stopping test with exact data. Small residuals require separate error control.
+
+\start{03 \quad HIDDEN STRUCTURE}{From records to reflections}
+Dense control in the true model gives every balanced involution as an orbit limit of $z$. These are Hermitian matrices squaring to $I$ with equal positive and negative ranks. They include every nonidentity Pauli word and span the traceless space. Its recovered dimension is $4^N-1$. A rival could still have an unseen complement.
+
+\topic{Preserving reflections}
+The labelled $Z$ switch implies $L(zAz)=z'L(A)z'$. Transport this identity by any control word and its inverse on the cyclic spans. Take a sequence whose true conjugated $z$ tends to a balanced involution $R$. Its rival image converges to $L(R)$ by linearity and isometry. Thus
+\[
+ L(R)^2=I,\qquad L(RAR)=L(R)L(A)L(R).
+\]
+In particular the images of Pauli words have exactly their original commutation signs. This use of the physical root label is essential.
+
+\topic{Two signs that may depend on a hidden sector}
+For anticommuting balanced involutions $A,B$ define $K=-iL(A)L(B)L(-iAB)$. For commuting balanced involutions with $AB$ balanced define $J=L(A)L(B)L(AB)$. Both are Hermitian involutions. Conjugation by either fixes the whole image because the corresponding product of reflections acts trivially on the source. Thus they belong to the centre of the finite matrix algebra generated by the image.
+
+Each kind of ordered pair forms one connected unitary orbit. For anticommuting pairs, $B$ unitarily exchanges the two eigenspaces of $A$. For commuting pairs the four joint ranks are equal by the three balance equations. A continuous central involution takes values in a finite set, so $K,J$ are constant over their respective pairs. They could still have different signs in different summands.
+
+Put $G=K L$, $C=KJ$ and $\br A B=[A,B]/(2i)$. Checking the Pauli basis gives
+\[
+ \br{G(A)}{G(B)}=G(\br A B),\qquad
+ G(PQ)=C G(P)G(Q)
+\]
+where the second formula concerns distinct commuting nonidentity Pauli words. The first holds for all traceless Hermitians by bilinearity. Indeed on an anticommuting pair the definition of $K$ gives $-i L(A)L(B)=K L(-iAB)$. Commuting Pauli words have commuting images.
+
+\start{04 \quad TIMING}{Lifting the two waits}
+The recovered waits have joint eigenvalues $(e^{-2\pi i x},e^{-2\pi i r x})$ for every energy difference $2\pi x$. A rival ratio $s$ fits a triple of such differences only if
+\[
+ (r-s)x=s n+m,\qquad n,m\in\mathbb Z^3 .
+\]
+Indeed the commuting rival waits have a common generator on the full matrix space, and every joint pair on the span has a lift there. A nonzero integer vector perpendicular to both integer triples shows that three rationally independent gaps force $r=s$. Irrationality then fixes every lifted difference. The arithmetic is formalised in R367, \texttt{Ratio.lean}.
+
+Integer combinations of the two waits are dense in time. The rival span is invariant under the full flow and $L$ intertwines it. Differentiation gives $\br{H'}{L(A)}=L(\br H A)$. Under this flow the central signs of page 4 are fixed, since they were independent of the pair used to compute them. These signs commute with $H'$ by differentiation. Hence, removing the scalar from $H$,
+\[
+                         H'=G(H)+B ,
+\]
+where $B$ commutes with every image and both signs. Indeed $G$ preserves the bracket, so the difference commutes with $G(A)$ and with $K$, thus also with $L(A)$.
+
+\topic{Why the true assumptions are generic}
+If all gaps have rational rank at most two, the vector of differences from a reference level lies in one of countably many rational planes. For each plane multiply the squared distances to it over all energy orderings. The result is a symmetric polynomial, hence polynomial in the Hamiltonian coefficients. It is nonzero somewhere. On one edge the two-qubit Pauli basis allows levels $0,1,\sqrt2,\sqrt3$, repeated on the other sites, giving rank three for every ordering. This suffices even when other edge coefficients vanish in that witness.
+
+We use the dense-control proof in R367, pp.\ 7--9. In brief, signed averages isolate the three root terms. Squared double brackets with the first separate diagonal blocks of the other two by polynomial interpolation for generic local offsets and coupling lengths. These blocks sum after rescaling to two independent root rotations. Further brackets isolate neighbours as on pages 6--7 and generate the full traceless Lie algebra. Forward powers approximate inverse unitaries by compactness. Only the true model needs this property.
+
+\start{05 \quad LOCALITY}{Can a larger network imitate the root?}
+Each encoded triple $G(X_j),G(Y_j),G(Z_j)$ is an ordinary Pauli triple. Triples commute between sites. Diagonalize the encoded $Z_j$ jointly. Products of the encoded $X_j$ identify all their joint eigenspaces with one space of multiplicities. In these coordinates write $P_j$ again for the encoded Paulis, with identity on the multiplicity understood. All central signs act on that extra space.
+
+For the physical root in the rival, $Z'=KZ_0$ and conjugation by $X'$ implements the same action on the image as conjugation by $X_0$. Thus $D=X'X_0$ commutes with that image and is an involution. Consequently
+\[
+              X'=D X_0,\qquad Y'=DKY_0,\qquad Z'=KZ_0 .
+\]
+Here $D$ commutes with $K,C$. Put $B_-=(B-DBD)/2$. For each true neighbour $j$ write $u_j,v_j,w_j$ for the rows of $J_{0j}$ and let $f_{0a}$ denote the root field components. The coefficients of the three physical root Paulis in $H'$ are
+\begin{align*}
+ A_x&=D(f_{0x}+C\textstyle\sum_j u_j\cdot P_j),\\
+ A_y&=DK(f_{0y}+C\textstyle\sum_j v_j\cdot P_j),\\
+ A_z&=K(f_{0z}+C\textstyle\sum_j w_j\cdot P_j)+Z'B_- .
+\end{align*}
+Indeed Pauli sign averaging at the physical root isolates each term, then multiplying by the corresponding physical Pauli removes that root factor. $B_-$ is odd under $X',Y'$ and even under $Z'$. Each $A$ is scalar plus a sum of single-site terms on the remaining \emph{physical} qubits by the pairwise assumption.
+
+\topic{A useful test for one site}
+Brackets of those sums remain sums of traceless single-site terms. If such a nonzero sum has scalar square, it has support on just one physical site. The products from two distinct sites in the square cannot cancel, by Pauli orthogonality. Two such sums which fail to commute therefore occupy the same site. On that site the anticommutator of any two traceless Hermitians is scalar. These facts convert an algebraic constraint into a statement about physical location.
+
+\start{06 \quad THE KEY STEP}{Removing three hidden signs}
+Require invertible bond matrices, distinct squared lengths of the root $u_j$, $u_j\cdot v_j\ne0$ and a nonzero projection of $w_j$ onto the $u_j,v_j$ plane. At each subsequent layer require distinct nonzero squared lengths for the first rows from each exposed site to its unexposed neighbours. These are generic conditions in the true frames.
+
+Form $\br{A_x}{A_y}=K\sum_j (u_j\times v_j)\cdot P_j$. Repeated application of $-\br{A_x}{\br{A_x}{\,\cdot\,}}$ multiplies the $j$th term by $|u_j|^2$. Vandermonde interpolation isolates each. Fix one neighbour, put $n=(u\times v)/|u\times v|$, $a=u\times n$, $b=v\times n$, and suppress $P_j$. We now have $Kn$ as a physical single-site operator. So too are
+\[
+                    \br{A_x}{Kn}=DCK a,\qquad
+                    \br{A_y}{Kn}=DC b .
+\]
+They square to nonzero scalars and both fail to commute with $Kn$.
+
+\subj{First sign.} Their anticommutator is $2(a\cdot b)K$. It is scalar by common support. Since $a\cdot b=u\cdot v\ne0$, $K=\pm I$.
+
+\subj{Second sign.} The bracket $\br{Kn}{A_z}=C(n\times w)$ removes the extra $Z'B_-$ term, which commutes with $Kn$. It occupies the same site, being transverse and nonzero. Its dot product without signs with $a$ or $b$ is nonzero. The corresponding anticommutator, now with $K$ scalar, forces $D=\pm I$. In particular $B_-=0$.
+
+\subj{Third sign.} We have $Ca,Cb,n$. Bracketing $Ca$ with $A_z$ and removing a known sign gives $a\times w$. It fails to commute with $n$ because $w$ has a normal component. Its anticommutator with $Cb$ forces $C=\pm I$, since $(a\times w)\cdot b=-(a\times b)\cdot w\ne0$.
+
+Thus all encoded axes of these neighbours are physical single-site operators. Distinct triples must live on distinct sites since they commute pairwise across triples. For the next layer average over Paulis at the other exposed sites, thereby removing edges internal to the exposed set. From each exposed site repeat the interpolation and two transverse brackets. All signs are scalar now. A shared neighbour is the same encoded triple whichever route reaches it. The remaining $B$ commutes with every encoded site. Connectivity exhausts the true component and leaves $B$ only on disconnected spectators.
+
+\start{07 \quad DETECTOR}{What the third reading determines}
+For a Pauli word of weight $m\ge1$, multiplication over its separate sites gives $G(P)=C^{m-1}P$ in the encoded coordinates. With $C=+I$ the dynamics are the original dynamics. With $C=-I$ the map on traceless Hermitians is
+\[
+                 G(A)=-Y^{\otimes N} A^T Y^{\otimes N}.
+\]
+This identity follows on each Pauli word. Hence this choice is precisely simultaneous complex conjugation of evolution and readout in local frames. Overall signs of $L$ cancel in paired matrix elements.
+
+\topic{Use an interaction to read the backaction}
+At the two endpoints use the same branches and sign weights as on page 3. Insert an unfiltered outcome map $M$ between a preceding word $V$ and a following word $W$. The resulting weighted triple probability divided by $d_0$ is
+\[
+                \langle W^{-1}z,(M\otimes{\rm id})Vz\rangle .
+\]
+The two outer vector families separately span the traceless space. For the left family, the inverse relations on page 3 express every forward vector as a linear combination of inverse vectors. Choose finite bases in both families. Thus a finite set of these entries specifies the action of the branch between traceless vectors. The map itself need not preserve trace. The rival is compared using $L$ on both outer vectors.
+
+Choose any one hidden traceless Pauli $Q$. All four $P_i^{\rm loc}\otimes Q$ are traceless, even for $i=0$. Therefore every transfer entry is visible,
+\[
+ M_{ij}=\left\langle P_i^{\rm loc}\otimes Q,
+ (M\otimes{\rm id})(P_j^{\rm loc}\otimes Q)\right\rangle .
+\]
+This determines both outcome maps in the recovered frames. Hidden labels in this equation are linear combinations in a calculation. The observer never physically switches a hidden qubit. In the transposed convention the same calculation conjugates the maps along with the state. This completes the proof.
+
+\panel{\subj{What did the extra qubit do?} A one-qubit instrument can confuse how strongly it reads with how strongly it prepares. The additional qubit lets even the identity coordinate of the first qubit enter a traceless correlation. This is why the third reading can separate those two effects.}
+
+\start{08 \quad ONE CONTINUOUS RUN}{Who prepares the source?}
+At the start of each block independently select a setting family with fixed positive probabilities. Include singleton blocks for the four generators, and each desired two- or three-read probe. At every read choose uniform independent Pauli switches before and after. Keep their labels and the outcomes, including failures. For a particular setting the score is its indicator times the desired signed outcome statistic, divided by its selection probability. This also recovers data with specified intermediate switches by conditioning on those settings.
+
+When ignoring the classical results, a read with random flanking switches acts on the source as
+\[
+ \mathcal D\left(\sum_o M_o\otimes{\rm id}\right)\mathcal D=\mathcal D,\qquad
+ \mathcal D(\rho)=I/2\otimes\Tr_0\rho .
+\]
+The equality uses trace preservation and locality. The mean block channel $T$ is a mixture of unitary conjugations and compositions with $\mathcal D$. Each contracts the Hilbert--Schmidt norm. If $T\rho=\rho$, equality in the squared norm convexity bound forces each component to fix $\rho$, in particular the four generator channels. Conversely a state commuting with those unitaries is fixed by the twirl and by every component.
+
+\topic{From a sequence to the trace law}
+Restrict to the active register. Suppose the only operators commuting with the four generators are scalars. Then $I/2^N$ is the unique stationary state. For conditional post-block states $\rho_t$, the increments $\rho_t-T\rho_{t-1}$ have zero conditional mean and bounded entries. The strong law for bounded martingale differences, or the exponential bound and Borel--Cantelli, sends their sample mean to zero. Telescoping shows every accumulation point of the mean pre-block state is stationary. Thus the mean converges to trace for every initial state. The same martingale argument applied to each recorded score minus its conditional expectation gives its trace value almost surely.
+
+This works for any finite menu, or a countable one with each setting given positive weight. In the latter case take the countable intersection of the individual probability-one statements. Dense true control ensures the commutant condition. To compare single streams we require it on each rival's active component too, or a separate guarantee of tracial averages. A conserved hidden bit frozen in one value could conceal an extra interaction. Finite data alone cannot establish the infinite-time limit.
+
+\topic{A dimension limit with finite exposure}
+Append a tracial qubit and perturb the uncoupled Hamiltonian by a pair term of operator norm $\eta$. Over total waiting time $T_0$, any event probability changes by at most $\eta T_0$. Duhamel's formula bounds the unitary difference on an interval $t$ by $\eta t$. Trace distance contracts through instruments retaining classical flags. Telescope over the intervals, using the worst case path length for adaptive choices. Thus no finite exposure uniformly excludes an arbitrarily weak extra edge.
+
+\start{09 \quad TESTS}{Exact inputs and a finite stream}
+\subj{Blind numerical reconstruction.} In \texttt{axis.py}, simulated joint probabilities enter a real matrix of paired prefixes and suffixes. Its numerical rank is 15. Factoring this matrix and its four one-letter insertions gives the gates up to similarity. A common invariant metric normalized on $z$ gives orthogonal coordinates. A separate calculation of page 3's inner products checks all fifteen parent vectors against the parents and their sixty one-step extensions.
+
+The two waits give matched phases by a joint complex Schur decomposition. The search uses $0.5\le r\le3$ and first-wait angular gaps at most 40 in magnitude. The two-qubit inversion then identifies the coordinate sectors of the Pauli switches and solves the generator blocks in those sectors. Triple readings supply the two branch maps. See \texttt{Numerics.md} for details.
+
+\begin{center}\small
+\begin{tabular}{lrrl}
+\toprule
+Detector sensitivity & True ratio & Recovered & Frame check\\
+\midrule
+$Z$ only & $\sqrt2$ & 1.4142136 & All eight pass\\
+General & $\sqrt5$ & 2.2360680 & All eight pass\\
+$Z$ only & $\sqrt3$ & 1.7320508 & All eight pass\\
+General & $\sqrt7$ & 2.6457513 & All eight pass\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+All returned frames matched both fields, the full bond and both detector maps with combined residual below $3\,10^{-5}$. Inputs were model probabilities at floating precision. Even the last small case used 490,112 pair and 53,792 triple probability evaluations with repeats. Estimating each would require its own experimental budget.
+
+\topic{A smaller claim tested with finite counts}
+In \texttt{run.py}, a single synthetic trajectory of 200,000 random blocks starts entangled. Neither source qubit is reset. For two specified alternatives a bounded martingale estimate gives a 99\% interval of $[-0.256,-0.085]$ for one correlation. It contains the generating value $-0.150976$ and excludes the rival $+0.5392$. The bound uses both model specifications and allows any initial state. This example uses $V=U^2$. It tests one statistic in a rational-clock model, outside the clock identification theorem. No general finite-sample reconstruction bound follows.
+
+\start{10 \quad COUNTEREXAMPLE}{A third qubit that nobody sees}
+Here even perfect knowledge of the allowed records can miss a physical edge. In root-first order choose
+\[
+ H=2XI+3YI+5ZI+7IX+11IZ+13ZZ,\quad B=17X+19Z .
+\]
+Let $T$ be controlled $Z$ between root 0 and an added site 2. The larger Hamiltonian $H'=T(H\otimes I+I\otimes B)T$ is
+\[
+ 2XIZ+3YIZ+5ZII+7IXI+11IZI+13ZZI+17ZIX+19IIZ .
+\]
+Both physical graphs are connected. The small system has full control Lie rank 15 as certified in \texttt{rival.py} for incommensurate waits.
+
+\begin{center}\includegraphics[width=.985\linewidth]{twins.pdf}\end{center}
+
+Take tracial starts and detector Kraus operators $\operatorname{diag}(3,4)/5$ and $\operatorname{diag}(4,-3)/5$. Their effects sum to identity and the $Z$ signal is nonzero. In the factorized picture $T$ takes the root $X$ switch to $XIZ$, leaves $ZII$ unchanged and preserves both measurement operators. Each word on a fixed outcome branch therefore factors as the smaller branch times a unitary on the extra site. The latter cancels from its probability. This covers arbitrary sequence lengths, either wait and adaptive choices.
+
+The smaller source couples through just one root axis. It fails the full-rank contact condition on page 7. Dense control by itself cannot fix that. At time $1/20$ the normalized $Z$ correlation is $0.94506686$ in both models. Access to an $X$ detector would instead multiply the smaller $X$ correlation by the spectator's $Z$ correlation. The two values are $0.23056077$ and $0.04298844$. That extra detector is a change in the permitted experiment.
+
+\start{11 \quad RESOURCES}{Where does the record go?}
+An uninterrupted source can still need an observer with fresh recording capacity. Consider a particular digital task. The observer reads $m$ signs per trial and after $k$ trials reports the number of trials in which every sign was positive. It meets each sign once, uses a conditional unitary selected by that sign, and must give the correct answer on every deterministic stream. Include all internal garbage in the detector dimension $d$ and let the independent ready state have rank $s$.
+
+\panel{\subj{Exact threshold in this model.} The minimum ratio of detector dimension to initial rank is $m^{k-1}(m+k)$. For $m=3$ and $k=1000$ the result fits in ten binary digits. A reversible universal counter of this kind needs at least 1,594 qubits if it starts pure.}
+
+Prefixes inducing distinct future counting functions must occupy orthogonal spaces, since some identical continuation distinguishes them. For any final class, fix the incoming sign. The dimensions of all predecessor classes then add by unitarity. Take the larger sum over the two signs. The bound is attainable by injections on disjoint basis cells extended to permutations separately for each sign.
+
+If the old widths at count $j$ are $d_j$ in units of $s$, the widths at the next trial boundary obey $d'_j=(m-1)d_j+\max(d_j,d_{j-1})$. Indeed a final minus carries $m d_j$ into failure. A plus carries $(m-1)d_j$ previous failures and $d_{j-1}$ successes. Starting at count zero gives $d_j=m^k\Pr(\mathrm{Binomial}(k,1/m)\ge j)$. Sum the tails to obtain the threshold.
+
+\topic{Scope matters}
+The full argument in \texttt{Resources.md} also gives the entropy cost with counting errors, a permutation realization and the tally distribution for separate quantum trial systems. The latter construction can fail under coherent reuse. The finite trajectory on page 10 uses random controls and classical recording. The universal tally bound is for a different task, and cannot be charged to that example without a new proof. It does not bound every way to estimate a mean.
+
+\subj{The remaining physical question.} A repeatable instrument, independent choices and usable memory are still supplied. What initial state and internal dynamics can supply all three while keeping the measured correlations valid?
+
+\start{12 \quad MEMORY}{What if the detector remembers?}
+Give the instrument an arbitrary finite memory $M$. It can act jointly on that memory and the exposed qubit $R$ at each reading. The rest of the source is $H_s$. Between readings only the source evolves. The instrument cannot see the control labels, waiting time or settings. These premises matter.
+
+Apply independent uniform Pauli switches before and after each read. Score the product of the two outcome signs and the $Z$ characters of the first outgoing and second incoming switches. For any pre-block joint state $\rho$, including entanglement with the instrument, the conditional score mean is
+\[
+ \Tr[\rho(I_R\otimes C_W\otimes D)],\qquad
+ C_W=\tfrac12\Tr_R[(Z\otimes I)W^\dagger(Z\otimes I)W].
+\]
+Here $W$ denotes the source unitary. The first random switch removes the initial root coordinate. The two sign averages select the $Z$ output and input of the two reads. The memory effect $D$ is independent of $W$ and has norm at most one by the empty-word experiment. See \texttt{Memory.md} for the transfer calculation and an extension using source mixing.
+
+\topic{A null test for an entire family}
+Choose a wait probe with probability $p$, an empty probe with probability $q$, or another block. For score $S$ put $Y=\mathbf1_W S/p-a\mathbf1_I S/q$. Conditional on the past, its mean has magnitude at most $e=\op{C_W-aI}$. With $L=\max(1/p,|a|/q)$, a bounded martingale inequality gives
+\[
+ \Pr\bigl(|\overline Y|>e+L\sqrt{2\log(2/\delta)/n}\bigr)\le\delta .
+\]
+This allows the instrument to change between blocks if it cannot anticipate the fresh choice and behaves identically across the two alternatives in that block.
+
+The page 10 rival has $C_U=(337/625)I$. With $p=0.3$, $q=0.2$ and this scalar as $a$, our synthetic stream gives $\overline Y=-0.3230298$. The two-sided 1\% radius is below 0.024264. Thus even an unknown idle memory cannot rescue this rival under the test. This is a synthetic demonstration developed on the example.
+
+\subj{Failure.} Measure the parity $Z_R Z_M$ twice at trace. If the memory can rotate about $X$ by angle $\theta$ during the wait, the same statistic is $\cos\theta$ even when the source is stationary. A clock inside the instrument can imitate motion outside it.
+
+\start{13 \quad REVIEW}{What this result depends on}
+\subj{Mathematical dependencies.} R367, \emph{The world beyond one switch}, supplies generic control, the two-wait arithmetic and an earlier site argument. Its comparison theorem starts from the finite trace representation of the programme's One Law. Here the identification problem starts inside the matrix model. The physical meaning of the root, pairwise forces, a constant Hamiltonian, ideal Pauli operations, and a stable local instrument are additional conditions. No conclusion about the dimension or shape of physical space follows from the graph.
+
+\subj{Formal boundary.} The 11 theorems of \texttt{Reciprocal.lean} include the inverse residual, transfer across dimensions, response formulas and a perturbation bound. The 11 in \texttt{Locks.lean} include the algebraic sign tests used on page 7. They do not formalise the existence of the physical sites, the whole embedding argument, or the stochastic and resource results. The numerical examples are tests of selected cases. Neither these checks nor AI review amount to independent scientific validation.
+
+\subj{Additional route.} \texttt{Choi.md} gives a different finite calibration argument for repeatable unknown preparations, including singular ones. It assumes a stronger condition on the transfer coordinates of the instrument. It uses positivity of a matrix of multitime responses. Calibration there does not by itself prove the graph is identifiable from a singular state.
+
+\topic{Relation to previous work}
+System identification, gate set tomography, the characterisation of quantum instruments and quantum trajectory ergodic theorems all precede this note. The specific question here is what survives a change of network size and detector under one physical Pauli interface. We make no priority claim.
+
+{\small
+\refitem{1104.0583}{Burgarth and Yuasa}{Quantum System Identification}
+\refitem{1401.5240}{Burgarth and Yuasa}{Identifiability of Open Quantum Systems}
+\refitem{2009.07301}{Nielsen et al.}{Gate Set Tomography}
+\refitem{2103.03008}{Rudinger et al.}{Characterizing mid-circuit measurements on a superconducting qubit using gate set tomography}
+\refitem{quant-ph/0406213}{K\"ummerer and Maassen}{A Pathwise Ergodic Theorem for Quantum Trajectories}\par
+}
+\medskip
+{\footnotesize\color{muted}Part of the Bounded Observer research programme. Draft developed with AI assistance for mathematical reasoning, counterexample search, exposition, code and formal checks. The accompanying archive gives sources, scripts and recorded outputs.\par}
+\end{document}

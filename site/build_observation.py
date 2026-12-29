@@ -21,12 +21,13 @@ import holding as saved
 import signals140 as signal
 import relay327 as records327
 import relay334 as records334
+import relay363 as records363
 
 START = '<!-- observation:begin -->'
 END = '<!-- observation:end -->'
 
 
-def signal_panel(profile, count327, count334):
+def signal_panel(profile, count327, count334, count363):
     base=d.PAGE_OF if profile else ''
     read=base+signal.READ
     site=d.BASE
@@ -37,6 +38,7 @@ def signal_panel(profile, count327, count334):
     reader=base+'papers/relay-2026-12-28/'
     shared=base+records327.ROOT
     questions=base+records334.ROOT
+    current=base+records363.ROOT
     new=base+'papers/relay-2026-12-28b/'
     image=(d.RAW if profile else '')+'site/media/r308-timing.svg'
     text=f"""## How could you tell whether you and I see the same world?
@@ -44,6 +46,22 @@ def signal_panel(profile, count327, count334):
 **The goal is to explain the world and the observers it contains from one mathematical starting point.** Every clock, memory and measuring instrument must be possible under the laws it helps us discover. The programme asks which features of reality follow from that requirement and where an extra physical assumption still enters.
 
 [**The whole programme in one guide**]({base}docs/programme-overview.md) · [The starting law]({base}papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L257) · [Assumptions]({base}docs/assumptions.md) · [Claims and failures]({base}docs/claims.md)
+
+## How many travellers does the law need?
+
+**R411 · Take a world where staying put has weight 100.** The founding rule asks whether every mixture of trips has a nonnegative return weight, however many identical travellers exchange destinations. The new written proof says that testing **51 travellers** would be enough in this example. Some accounts pass at 50 and fail at 51.
+
+More generally, for a known positive integer weight N, the sharp order is **ceiling(N/2) + 1**. The test still ranges over every finite mixture of journeys. [The classification]({current}Draft-R411/Weights.md) and [the stopping rule]({current}Draft-R411/Cutoff.md) await independent review. [Lean checks specific steps]({current}Draft-R411/Pair.lean). [R410 proves a separate four-way comparison directly from the founding law in Lean]({current}Draft-R410/Routes.lean).
+
+## What should a computer remember?
+
+A moving average should forget a huge value once it leaves the window. A scheduler should remember a reservation when capacity changes. Both examples ask the same question as the physics. **Can two different histories be treated as identical for every allowed next operation?**
+
+[**Run the two examples**]({base}branches/computing/memory.py) · [25 public proposals across 21 repositories]({base}branches/computing/README.md) · [R42 · Earlier work on memory]({base}papers/measure-2026-12-24/R42/README.md)
+
+All 25 proposals were open at the 30 December check. The computing branch records the test, the proposed change and the status of each submission. These are software checks. The question of which laws nature implements remains open.
+
+[**R363–R411 · 49 studies in order**]({current}README.md) · [Explore the studies]({site}records.html#records363) · [{count363:,} Lean statements]({base}proofs/relay363.md) · [Reproduction guide]({current}CHECKS.md) · [Where the whole programme stands]({base}docs/programme-overview.md)
 
 ## What if the question is part of the experiment?
 
@@ -539,7 +557,7 @@ def update(target, profile, total, count25, index, check):
     if raw.count(START)!=1 or raw.count(END)!=1 or raw.index(START)>raw.index(END):
         raise ValueError(f'Expected exactly one observation panel in {target}')
     before, after = raw.split(START)[0], raw.split(END)[1]
-    before, count = re.subn(r'Ongoing research through R[0-9]+ · [0-9]+ December 2026',f'Ongoing research through R{signal.CURRENT} · 29 December 2026',before)
+    before, count = re.subn(r'Ongoing research through R[0-9]+ · [0-9]+ December 2026',f'Ongoing research through R{signal.CURRENT} · 30 December 2026',before)
     if count!=1:
         raise ValueError(f'Check edition heading in {target}')
     public = sum(not t['private'] for t in index['theorems'])
@@ -557,13 +575,14 @@ def update(target, profile, total, count25, index, check):
         before = re.sub(r' · \[R192–R\d+\]\(papers/relay-2026-12-26/README.md\)', '', before)
         before = re.sub(r' · \[R237–R\d+\]\(papers/relay-2026-12-27/README.md\)', '', before)
         before = re.sub(r' · \[R252–R\d+\]\(papers/relay-2026-12-28/README.md\)', '', before)
-        before = re.sub(r'Explore the research through \d+ December','Explore the research through 29 December',before)
+        before = re.sub(r'Explore the research through \d+ December','Explore the research through 30 December',before)
         before = re.sub(r' · \[R309–R\d+\]\(papers/relay-2026-12-28b/README.md\)', '', before)
         before = re.sub(r' · \[R327–R\d+\]\(papers/relay-2026-12-28c/README.md\)', '', before)
         before = re.sub(r' · \[R334–R\d+\]\(papers/relay-2026-12-29/README.md\)', '', before)
-        before = before.replace(' · [Search the proofs]', f' · [R141–R191](papers/relay-2026-12-25/README.md) · [R192–R236](papers/relay-2026-12-26/README.md) · [R237–R251](papers/relay-2026-12-27/README.md) · [R252–R308](papers/relay-2026-12-28/README.md) · [R309–R326](papers/relay-2026-12-28b/README.md) · [R327–R333]({records327.ROOT}README.md) · [R334–R{signal.CURRENT}]({records334.ROOT}README.md) · [Search the proofs]')
+        before = re.sub(r' · \[R363–R\d+\]\(papers/relay-2026-12-30/README.md\)', '', before)
+        before = before.replace(' · [Search the proofs]', f' · [R141–R191](papers/relay-2026-12-25/README.md) · [R192–R236](papers/relay-2026-12-26/README.md) · [R237–R251](papers/relay-2026-12-27/README.md) · [R252–R308](papers/relay-2026-12-28/README.md) · [R309–R326](papers/relay-2026-12-28b/README.md) · [R327–R333]({records327.ROOT}README.md) · [R334–R362]({records334.ROOT}README.md) · [R363–R{signal.CURRENT}]({records363.ROOT}README.md) · [Search the proofs]')
     old, lab = headline(profile,count25).split('**[IDA · Recoverability Lab]',1)
-    latest = signal_panel(profile,records327.proof_count(index),records334.proof_count(index))+'\n\n<details>\n<summary>IDA · Human decisions and the recoverability lab</summary>\n\n### How would a person use a record?\n\n**[IDA · Recoverability Lab]'+lab+'\n\n</details>\n\n<details>\n<summary>R117–R127 · The cost of keeping the first answer</summary>\n\n'+old.strip()+'\n\n</details>'
+    latest = signal_panel(profile,records327.proof_count(index),records334.proof_count(index),records363.proof_count(index))+'\n\n<details>\n<summary>IDA · Human decisions and the recoverability lab</summary>\n\n### How would a person use a record?\n\n**[IDA · Recoverability Lab]'+lab+'\n\n</details>\n\n<details>\n<summary>R117–R127 · The cost of keeping the first answer</summary>\n\n'+old.strip()+'\n\n</details>'
     if profile:
         previous = f'[R102–R116 · Earlier clock studies]({obs.READ_URL}README.md) · [Research catalogue]({d.BASE}records.html#holding)'
     else:

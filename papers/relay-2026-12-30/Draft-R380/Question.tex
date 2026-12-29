@@ -1,0 +1,238 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[margin=24mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{fancyhdr,tikz}
+\definecolor{sea}{HTML}{006D67}
+\definecolor{ink}{HTML}{152D3B}
+\definecolor{rust}{HTML}{A64D21}
+\definecolor{muted}{HTML}{4C626B}
+\definecolor{light}{HTML}{EBF4EF}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Can a finite device hide its memory?},pdfauthor={Daniel John Murray}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}\bfseries BOUNDED OBSERVER \hspace{5pt}/\hspace{5pt} R380}
+\fancyhead[R]{\small\sffamily\color{muted} MATHEMATICAL PHYSICS}
+\fancyfoot[L]{\small\sffamily\color{muted}Daniel John Murray \hspace{4pt} / \hspace{4pt} Research draft \hspace{4pt} / \hspace{4pt} 29 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\bfseries\thepage\ \,/\ \,10}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parskip}{5pt}\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{3pt}
+\renewcommand{\arraystretch}{1.13}
+\newcommand{\topic}[1]{\par\smallskip{\sffamily\bfseries\large\color{sea}#1\par}\nopagebreak}
+\newcommand{\start}[2]{\newpage{\sffamily\bfseries\small\color{rust}#1\par}\vspace{1pt}{\huge\bfseries\color{ink}#2\par}\vspace{2pt}}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{light}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\op}[1]{\left\lVert#1\right\rVert_{\rm op}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\subj}[1]{{\color{ink}\bfseries #1}}
+\newcommand{\refitem}[3]{\par\noindent\hangindent=14pt\hangafter=1\href{https://arxiv.org/abs/#1}{#2. \emph{#3}. arXiv #1.}}
+\newcommand{\Alg}{\mathcal D}
+\newcommand{\Lab}{\mathcal B}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\br}[2]{\{#1,#2\}_{\rm L}}
+\linespread{1.117}\begin{document}
+\color{ink}
+
+
+{\fontsize{25}{29}\selectfont\bfseries Can a finite device hide its memory?\par}
+{\Large\color{sea}A timing test for independent quantum observations\par}
+\vspace{6pt}
+{\sffamily Daniel John Murray \hfill Independent researcher, Melbourne\par}
+{\small\sffamily \href{mailto:madmanmuzza15@gmail.com}{madmanmuzza15@gmail.com} \hfill R380 \enspace / \enspace Research draft\par}
+\vspace{6pt}
+
+A detector can report the same answer again and again. How could an observer tell whether each reading brought new evidence? Consider a box that claims to erase part of a quantum state on every use. If the information goes into a small hidden memory, how long can the box imitate a fresh start?
+
+\panel{\subj{Main result.} One experiment chosen in advance works for every fixed reversible box with hidden dimension at most $D$. It moves a block of operations between different times and tests whether the alternatives still interfere. A difference in probability is guaranteed within $4D-2$ calls for complete dephasing and $8D-2$ for complete replacement. No single binary test can guarantee a difference in $D$ calls.}
+
+\includegraphics[width=\linewidth]{positions.pdf}
+
+\topic{What the observer has to supply}
+The box may begin in any state. The observer needs a known qubit interface, protected controls and the ability to compare alternative histories. A monitored version also records every wrong basis value. The device can keep its hidden state throughout a sequence of trials.
+
+For a four-dimensional memory, a specific monitored protocol gives both model error probabilities below five percent in 63 rounds. These are mathematical predictions for idealized apparatus. No physical trials are reported.
+
+\start{01 \quad THE QUESTION}{One test for an unknown box}
+
+A qubit enters a box and a qubit comes out. Independent service means the same specified channel acts afresh at every step, even when the observer retains old outputs and chooses later inputs using them. The targets are
+\[
+ \Delta(\rho)=\sum_{a=0}^1 |a\rangle\langle a|\rho|a\rangle\langle a|,
+ \qquad \mathcal R(\rho)=\Tr(\rho)\,I/2 .
+\]
+Dephasing $\Delta$ preserves a known basis and removes its coherences. Replacement $\mathcal R$ sends any normalized input to the maximally mixed state.
+
+\topic{The competing mechanism}
+Each call applies the same unknown joint unitary on the qubit and a hidden system of dimension at most $D$. There is no supply of new hidden systems. The device can learn about private settings only through its port. A dimension of four can hold two qubits. The observer's own storage is accounted for separately.
+
+Let $H_0(D)$ denote the first call budget for which one fixed binary tester has a different mean from the ideal on every allowed finite device. Testers may use ordinary ordered queries, coherent storage and private randomness. A particular device may be much easier to detect.
+
+\includegraphics[width=\linewidth]{limits.pdf}
+
+\topic{What the coloured ranges mean}
+The horizontal scale counts available calls. Extra calls can be ignored. The first green mark is a sufficient length. The grey interval is open. Even at a green mark, a single answer can be consistent with both mechanisms. Pages 7 and 8 address confidence and the controller needed to achieve it.
+
+\start{02 \quad THE LOWER BOUND}{Why a short test can be fooled}
+
+Assume the observer has already picked a test. A device with a hidden clock of $D$ positions can consult a fixed list of operations, advancing one position per call. With labels $t$ read modulo $D$, the joint operation is
+\[
+ U_{\mathcal L}=\sum_{t=0}^{D-1}P_t\otimes |t+1\rangle\langle t|.
+\]
+Each $P_t$ is unitary. Start the hidden clock maximally mixed. For dephasing choose the list entries from $I,Z$. For replacement use $I,X,Y,Z$, the identity and the Pauli operations.
+
+\topic{A mathematical average over boxes}
+Average over all lists with independent uniform entries. For any initial clock position the first $D$ entries visited are distinct addresses. Averaging their operations produces independent service exactly. The equality holds for a tester with a reference, intermediate controls or private random choices, since the probability of any event is linear in the process supplied to the tester.
+
+Each individual box in the average has a fixed list. The averaging requires no source of fresh randomness inside any one of them.
+
+\topic{From the average to one device}
+Either some list already gives exactly the ideal answer probability, or two lists lie on opposite sides. In the second case join corresponding entries by continuous unitary paths. Intermediate lists still define allowed devices. Continuity of the tester's probability gives a device on the path that agrees exactly with the ideal on this test.
+
+\panel{\subj{The quantifiers matter.} For every preselected binary test of length at most $D$, there exists a fixed device that fools it. The device can depend on the test. This proves $H_0(D)\ge D+1$. It does not produce a single list capable of fooling every tester.}
+
+\start{03 \quad THE MATHEMATICAL CORE}{A limit on distinguishable histories}
+Take two unitaries $U,V$ in dimension $d$. Choose $J,K\ge2$. Draw a positive length $j=|a-b|$ from two distinct uniformly sampled labels in $\{0,\dots,J-1\}$. Its probability is $w_j=2(J-j)/[J(J-1)]$. Write $\rho=FF^\dagger$ with Frobenius norm $\|F\|_F=1$. Define
+\[
+ W_{rj}=U^{K-1-r}V^jU^r,\qquad
+ g_j=\Big\|K^{-1}\sum_{r=0}^{K-1} W_{rj}F\Big\|_F^2,
+ \qquad g=\sum_{j=1}^{J-1}w_j g_j .
+\]
+A uniform register of $K$ labels controls the placement $r$. Its return to the uniform state has probability $g$. With a single control qubit one can instead compare two distinct placements chosen uniformly and measure the sign in the $X$ basis. Expanding the square gives mean $c=(Kg-1)/(K-1)$.
+
+\panel{\subj{Interference bound for every initial state}
+\[
+ g\ \ge\ \frac{J-d}{d(J-1)},\qquad
+ c\ \ge\ \frac{JK-d(J+K-1)}{d(J-1)(K-1)} .
+\]}
+
+\topic{Proof}
+Stack the matrices $V^aU^rF/\sqrt K$ over $r$ as one unit vector $Y_a$. Each is a linear image of $V^a$. By Cayley--Hamilton the span has dimension at most $d$. Their Gram matrix has trace $J$ and rank at most $d$. Cauchy's inequality on its eigenvalues gives the Welch bound
+\[
+ J^2/d\ \le\ \sum_{a,b}|\langle Y_a,Y_b\rangle|^2.
+\]
+For $b\ge a$ the overlap is the inner product of $F$ with the average of $(U^r)^\dagger V^{b-a}U^r F$. Apply Cauchy again and multiply that average on the left by $U^{K-1}$. The squared overlap is at most $g_{b-a}$. Reverse the order by conjugation. The diagonal contributes $J$, leaving $J^2/d\le J+J(J-1)g$. This proves both claims.
+
+\start{04 \quad THE PORT}{Moving a pulse exposes reuse}
+
+Treat the port and the hidden system together. Their joint dimension is at most $d=2D$. Use the unknown box as $U$ and set $V=(X\otimes I)U$. To implement $V$ simply flip the port just after the call. The same port goes back in. All placements of a given block take $K-1+j$ calls.
+
+\topic{What the independent model does}
+For two different starts $r<s$, the two histories first differ after call $r+1$. Up to this point they are identical. Either ideal channel leaves the port block diagonal in the computational basis. A flip on only one arm makes the cross term off-diagonal on the port. At least one call remains. That call kills the cross term, and all later operations preserve its vanishing.
+
+Thus independent service has $g=1/K$ and $c=0$. Set $J=K=2d$. The finite device has $c\ge 1/(2d-1)^2$ within $4d-2=8D-2$ calls. No knowledge of the hidden state, inverse box or ability to turn the box off enters the procedure.
+
+\topic{A device attaining the bound}
+Let $A$ be diagonal with entries $\exp(2\pi\ii k/D)$ and $B$ the cyclic shift. Set $\zeta=\exp(\pi\ii/D)$ and $U=\mathrm{diag}(A,\zeta B)$. Its eigenvalues run once through all $2D$ roots of unity. For $K$ a multiple of $2D$, averaging conjugations by powers of $U$ keeps exactly the diagonal in its eigenbasis.
+
+Odd powers of $V$ switch blocks. Even powers are
+\[
+ V^{2t}=\zeta^t\mathrm{diag}((BA)^t,(AB)^t).
+\]
+These shift the basis labels in the two respective eigenbases unless $D$ divides $t$, when both products are the same scalar phase. Thus $g_j$ is one on multiples of $2D$ and zero elsewhere, for every input. For $J$ also divisible by $2D$, summing the weights attains the bound. This is sharpness for the chosen test.
+
+\start{05 \quad THE MONITOR}{What if the box changes a bit?}
+
+For dephasing, the observer knows one more fact. A computational basis value must come back unchanged. That makes it possible to use $d=D$ in the bound while allowing a general unitary on the whole box.
+
+Start with a zero port. For the two letters schedule bits 0 and 1. For bit 1 flip the port before and after its call. After each step increment a protected counter if the residual port value is 1. The counter has $J+K-1$ positions, so the number of increments can never wrap around.
+
+\topic{Use every outcome}
+A nonzero counter counts as a hit for finite reuse. On zero, count the register return as a hit. On the clean path each residual port bit is zero. The hidden evolution for placement $r$ and length $j$ is
+\[
+ P_{rj}=A^{K-1-r}B^j A^r,\qquad A=U_{00},\quad B=U_{11}.
+\]
+These diagonal blocks can be contractions. Independent dephasing incurs no flags and erases the cross terms at the first different input. Its hit rate is $1/K$.
+
+\topic{Why leakage cannot defeat the test}
+Consider the complementary probability. Project the clean amplitudes $(P_{rj}F/\sqrt K)_r$ orthogonally to the uniform direction, then stack all lengths with weights $\sqrt{w_j}$. The squared norm of this vector is the probability of no hit. No normalization by the chance of a clean path occurs.
+
+Fix the singular vector bases of each block. Replace each singular value by a complex disk variable, the same variable at every occurrence. The vector is polynomial in those variables. Support its norm at the point of interest with a unit linear functional. The scalar maximum modulus principle in each variable bounds the norm by its maximum on the torus. There both blocks are unitary and together form a possible controlled box.
+
+Apply page 4 at that boundary in dimension at most $D$. The hit probability therefore obeys the same lower bound throughout. The clock and shift as $A,B$ attain it for $J,K$ divisible by $D$.
+
+\start{06 \quad THE READINGS}{No restart of the hidden memory}
+
+Use a new protected control bank in every round, independent of the current joint state. Isolate the completed records. The hidden state may depend on everything that happened previously. The theorem covers each of those states, after averaging over the new settings.
+
+Write $Y_i=1$ for a hit. Under independent service its conditional probability is $p_0=1/K$. Under finite reuse it is at least $p_1=(J-d)/(d(J-1))$. Thresholding a new uniform number at the conditional rate constructs the same hit law. Using that number at $p_1$ gives a smaller or equal hit on every finite round. Binomial tails therefore bound both errors.
+
+\includegraphics[width=\linewidth]{errors.pdf}
+
+\topic{A specified decision}
+For monitored dephasing with $D=4$ and $J=K=16$, the two rates are $1/16$ and at least $1/5$. Call the box finite for eight or more hits in 63 rounds. The exact binomial sums give
+\[
+ \Pr_{\rm independent}(\text{call finite})\simeq0.041962,\quad
+ \sup_{\rm finite}\Pr(\text{miss})\simeq0.047319.
+\]
+The equality example gives the endpoint rate after every history, so the second bound is attained. With the hit bits alone the optimal randomized threshold reaches five percent in 62 rounds and cannot do so in 61. This follows by equalizing errors on the binomial likelihood ratio test.
+
+If each conditional probability can move by $0.01$ toward the competing model, use 11 hits in 86 rounds. The errors are at most $0.04642$ and $0.04829$. That tolerance must cover the whole round.
+
+\start{07 \quad THE OBSERVER}{Who supplies the fresh questions?}
+
+The tester needs independent controls. Can a finite system supply them from within? For a fixed number of rounds, yes, given a prepared state and isolation. One construction makes the size of that assumption visible.
+
+\topic{A bank of questions}
+For each round prepare the length labels with amplitudes $\sqrt{w_j}$ and the placements uniformly. Retain the length label without recombining it. Pad every schedule to $N=J+K-2$ calls. During padding turn monitoring off and let the same box act on all placements. Common final evolution leaves the private measurement statistics unchanged.
+
+Undo preparation of the uniform placement register. Copy the hit predicate to an isolated bit. Keep the old port when swapping in a fresh zero for monitoring. Add hits reversibly into a counter of size $R+1$ for $R$ rounds. Record the threshold decision. The unused orthogonal records give the same statistics as immediate measurements.
+
+\panel{\subj{One explicit budget.} With $J=K=16$, each monitored bank uses $15\times16\times31\times2\times2=29{,}760$ dimensions for length, placement, counter, spare port and hit. Fifteen qubits per bank suffice. The 63-round example uses 1,890 calls and up to 945 bank qubits, plus the common apparatus. The minimum storage remains open.}
+
+\topic{A single reversible step}
+For gates $G_0,\ldots,G_{L-1}$ on the laboratory, include a program clock and repeat the unitary
+\[
+ C=\sum_{\ell=0}^{L-1} |\ell+1\bmod L\rangle\langle\ell|\otimes G_\ell .
+\]
+Orthogonality of the clock states proves unitarity. The program still needs an initial clock position, protected registers and an agreed readout time. A supply of prepared questions has replaced the external settings. Its origin and thermodynamic cost remain open.
+
+\start{08 \quad THE FOUNDING LAW}{Which part follows from the law?}
+
+The programme assigns a complex return value $W$ to each action in a monoid with an operation $*$ reversing the order of a product. The precise law requires positivity of a family of comparisons for every number of copies and their permutations. The Lean representation theorem identifies those tables with traces of finite matrix actions. This is a substantive assumption about possible comparisons.
+
+\topic{An inequality before a laboratory is specified}
+Assume $W(1)\ne0$. Take actions $u,v$ whose stars are their two-sided inverses. For $a,b<J$ and $r<K$ put
+\[
+ z_{abr}=(u^r)^*(v^a)^*v^b u^r .
+\]
+Including coincident indices, the law implies
+\[
+ \sum_{a,b<J}\sum_{r,s<K}\operatorname{Re}W(z_{abr}^*z_{abs})
+ \ \ge\ J^2K^2 .
+\]
+In the representation, $W(1)=d$. The normalized average is at least $1/d$. The inner sum is a squared matrix norm. Swapping $a,b$ takes the adjoint of the sum of the $z$ matrices, preserving that norm. This connects the trace statement to the experiment for maximally mixed input.
+
+\topic{What Lean has checked}
+The source \texttt{Frame.lean} contains 22 checked declarations. The theorem \texttt{Front380.from\_law} uses the original representation theorem for the displayed inequality.
+
+The theorem \texttt{Frame380.single\_device} proves the forward-history inequality for arbitrary normalized matrix factors $F$. It avoids assuming that an actual experiment starts in a trace state.
+
+The physical interface, coherent intervention, readout and isolation are additional premises. The monitor reduction, sharpness constructions and inference across rounds are mathematical arguments presented for independent review. The distinction matters when asking whether a world can produce the observer who studies it.
+
+\start{09 \quad COMPARISONS AND SOURCES}{Three questions with different answers}
+
+\subj{What if four uses have already been certified?}
+For these two channels in R379, with the minimal maximally mixed reservoir for four perfect calls, a common binary test first works at six calls. That statement uses the calibration promise. Here the unitary can be arbitrary.
+
+\subj{Can a click exclude every device within the cap?}
+The supporting note \emph{Prior} studies an event with zero probability on every finite model under test. For $D=4$ and dephasing its exact first length is 14 calls. An explicit count gives at least 99 percent probability on the independent target at 55 calls with a large joint measurement. A one-bit report can require immense coherent storage.
+
+\subj{What would a successful experiment tell us?}
+It could reject a specified hidden-memory model or a specified independent channel, subject to apparatus calibration. A sufficiently large finite environment can provide fresh subsystems throughout any fixed test. Neither answer establishes whether the universe is finite.
+
+\topic{Sources and reproducibility}
+{\small
+\href{https://doi.org/10.1109/TIT.1974.1055219}{L.~R. Welch. \emph{Lower bounds on the maximum cross correlation of signals}. IEEE Transactions on Information Theory 20 (1974), 397--399.}
+
+\refitem{0904.4483}{G. Chiribella, G.~M. D'Ariano and P. Perinotti}{Theoretical framework for quantum networks}
+\refitem{1509.04507}{M. Navascu\'es and T. V\'ertesi}{Bond dimension witnesses and the structure of homogeneous matrix product states}
+\refitem{2305.19175}{L.~B. Vieira, S. Milz, G. Vitagliano and C. Budroni}{Witnessing environment dimension through temporal correlations}
+\par
+\href{https://github.com/thantiklermcirony/bounded-observer/tree/15f96dfe326a6c7d63c5ea7a9b3cbd4dfca117fe/papers/one-law-2026-12-17/formal}{D.~J. Murray. \emph{Bounded Observer}. Founding law and finite representation, pinned formal sources on GitHub.}
+
+The accompanying notes give proofs, counterexamples and six computational reports. Run \mbox{\texttt{python -B verify.py --numeric}} with NumPy in the extracted study folder. The README describes the pinned Lean build. AI assisted the analysis, formalization and writing. No external review or claim of priority is implied.
+}
+\end{document}

@@ -1,0 +1,50 @@
+# Where does the observer enter the laws?
+
+**Daniel John Murray · Local research overview through R364 · 29 December 2026**
+
+[Public programme through R362](https://github.com/thantiklermcirony/bounded-observer/blob/15f96dfe326a6c7d63c5ea7a9b3cbd4dfca117fe/docs/programme-overview.md) · [Reading order](https://github.com/thantiklermcirony/bounded-observer/blob/15f96dfe326a6c7d63c5ea7a9b3cbd4dfca117fe/docs/reading-order.md) · [Interactive example](Draft-R364/index.html) · [New research](Draft-R364/README.md) · [Verification receipt](R364-replay.txt)
+
+## The one goal
+
+A complete account of the world must have a place in it for the person doing the accounting. A clock is matter. An observation changes a memory. A written prediction survives long enough for somebody else to challenge it. The aim is one mathematical basis for all of that, from quantum behaviour and the origin of matter to gravity, the history of the universe, life and conscious experience.
+
+**The programme has a result about separating explanations that look identical to an observer. It has yet to derive one dynamics of nature.** A useful way to locate the gap is to ask which parts of the experiment we still have to lend the theory.
+
+## A chain of results
+
+1. **What can we predict?** Given the return law and exact comparisons of histories, [R348](https://github.com/thantiklermcirony/bounded-observer/blob/15f96dfe326a6c7d63c5ea7a9b3cbd4dfca117fe/papers/relay-2026-12-29/Inside-R348/Returns.md) gives a finite certificate for all later comparisons under the same controls. It assumes a repeated reversible step, an idle option and the ability to make those comparisons.
+2. **Is that enough to know what is inside?** [R362](https://github.com/thantiklermcirony/bounded-observer/blob/15f96dfe326a6c7d63c5ea7a9b3cbd4dfca117fe/papers/relay-2026-12-29/Draft-R362/Rank.md) permits two devices that agree on every allowed experiment yet require one versus 240 product terms for an interaction. One extra preparation separates two predicted probabilities to 93.75% versus 2.47%. The question becomes who supplies that new preparation.
+3. **Whose control is it?** [R363](Draft-R363/Boundaries.md) tells when two sets of controls can belong to different parts of the same whole. When each of two dials divides eight directions into four and four, the overlaps can still be 2, 2, 2, 2 or 1, 3, 3, 1. The first fits a physical division into two tensor factors. The second rules it out. Neither private tally settles it.
+4. **Can we measure that without knowing the starting state?** [R364](Draft-R364/Protocol.md) gives one way for a special class of ordered records. Watch both dials for nine readings to set the pattern. Require the next 96 transitions in their exact order. For the stipulated fixed instrument of dimension at most eight, the probability of reporting the wrong division after a qualifying start is bounded by about one in 8.95 billion. If the pattern is absent the test is silent.
+5. **Can we infer a physical cost?** With the first pattern the division is possible. Yet the [motion that makes it certain](Draft-R364/Interaction.md) requires interaction under any permitted division. The minimum is π/4 in the chosen action units (45 degrees). There is an explicit eight-dimensional realization. With one constant Hamiltonian and no extra clock levels the [minimum is strictly higher](Draft-R364/Static.md). Only a probability-one guarantee licenses those exact claims. A finite recording has its own error bounds.
+6. **What can fool us?** [The reader](Draft-R364/Reader.md) is part of the experiment. Its clock can perform the test faithfully. Rewire it so that timing supplies a hidden instruction and even four internal directions suffice to print either answer. A silent extra direction can change the first division without changing any record on the old states. The pivotal new question is which resources actually delivered the extra information.
+
+The calibration result adds a second lesson. Under the model, a sufficiently reliable cycle from a single initial state can guarantee a fair tally for every starting state. [Looking every tick and waiting unseen](Draft-R364/Calibration.md) are two different interventions. At fixed false-report risk their worst errors can fall as the inverse length and inverse square root of length, respectively. Counting the observations without recording how they were made loses that distinction.
+
+These are conditional theorems and examples. The same observed sequence can be simulated classically. The work neither proves a quantum substrate from a sequence alone nor finds a new universal force. R364 has 36 Lean-checked supporting statements. Its main operator arguments are written proofs. All recordings in the new study are synthetic.
+
+## The whole project in one view
+
+| What must be explained | Where there is a result | What remains unresolved |
+|---|---|---|
+| Why comparisons have mathematical structure | [The founding equivalence](https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L257) relates a precise positivity rule for returns to finite complex matrices. | Why these physical processes obey the full positivity and exchange premises. Bounded memory alone does not imply them. |
+| Quantum measurement | Return weights, comparison tables, measurable records and [changes to the questions themselves](https://github.com/thantiklermcirony/bounded-observer/blob/15f96dfe326a6c7d63c5ea7a9b3cbd4dfca117fe/papers/relay-2026-12-29/Draft-R362/Four.md) can be analyzed exactly in defined systems. | Derive allowed preparations, operations, interactions and readouts together. Verify the calibrated comparison on real apparatus. |
+| Time, energy and memory | [Internal timing](https://github.com/thantiklermcirony/bounded-observer/blob/15f96dfe326a6c7d63c5ea7a9b3cbd4dfca117fe/papers/relay-2026-12-29/Inside-R357/README.md) and [interaction costs](https://github.com/thantiklermcirony/bounded-observer/blob/15f96dfe326a6c7d63c5ea7a9b3cbd4dfca117fe/papers/relay-2026-12-29/Inside-R360/README.md) show why the origin of a setting and when it is chosen matter. | Supply the clock, low-entropy records, energy source, correction and reset under the same dynamics. |
+| Geometry and motion | Local comparisons can restrict a larger geometry. [R337](https://github.com/thantiklermcirony/bounded-observer/blob/15f96dfe326a6c7d63c5ea7a9b3cbd4dfca117fe/papers/relay-2026-12-29/Inside-R337/README.md) also gives two extensions with long-wave speeds 50% apart. | Establish the common spacetime, dimension, propagation law and its range of validity without assuming the scaffold used to derive them. |
+| Gravity | Conditional recoveries exist under a balance law. A separate [optical bound](Draft-R363/Light.md) rules out a bounded response sustaining a distant mass in one scaling regime. | Derive the balance, identify a physical source and verify that every relevant probe responds to the same geometry. |
+| Matter and cosmology | [The field-by-field overview](https://github.com/thantiklermcirony/bounded-observer/blob/15f96dfe326a6c7d63c5ea7a9b3cbd4dfca117fe/papers/relay-2026-12-29/Programme-overview-R360.md) records model-dependent routes and their constraints. | Select the observed species, interactions, constants, cosmic history and initial or boundary conditions. |
+| Living observers | Adaptive models make the role of retained history experimentally addressable. | Identify conditions under which the content of a record is necessary for its carrier to persist and show how that organization arises. |
+| Human experience | An observer can be represented as a system that retains, predicts, acts and compares. | Account for subjective experience, emotion and self-modelling. A good forecast of a report is insufficient to explain why anything is felt. |
+| Evidence | Reanalysis of existing data can constrain particular mechanisms. The public [evidence section](https://github.com/thantiklermcirony/bounded-observer/blob/main/docs/programme-overview.md#where-measurements-have-already-pushed-back) retains the failures. | Independent checks of the derivations, experiments with predeclared alternatives, and quantitative recovery of established physics from the same starting point. |
+
+## Why this matters for an observer
+
+Two people can each keep a correct tally and still discard the one fact that separates competing explanations. In this example it is which reading happened together with which other reading and in what order. A second lesson is harder. Once observers include the reader, its memory and its source of timing in the description, a perfect-looking confirmation can become ambiguous again. This is a way to design better questions and a reason to preserve failed tests.
+
+[The new gravity calculation](Draft-R364/Response.md) exposes a related issue in a different model. Two candidate causes can occupy the very same column of a measurement table. A strong response can also come from a cancellation. We give a test for distinguishability and a separate condition for the physical response. This does not decide what gravity is.
+
+## The next decisive test
+
+Can an observer distinguish an interaction in the source from instructions secretly provided by a clock, **using only interventions whose own physical implementation is accounted for**? The simple clock model gives an intervention that catches a disconnected printer, but an informed controller can anticipate it. A strong result would characterize exactly which interventions force different predictions, or prove that a hidden supply and an internal interaction are indistinguishable under the available controls. That would tell us which premise still has to come from physics.
+
+The wider goal stays open. A completed theory must make the assumptions about clocks, matter and causal isolation consequences of a common dynamics, identify observationally equivalent descriptions, and pass quantitative checks against the world. No count of remaining papers measures that distance.

@@ -1,0 +1,304 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[margin=24mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{fancyhdr,tikz}
+\definecolor{sea}{HTML}{006D67}
+\definecolor{ink}{HTML}{152D3B}
+\definecolor{rust}{HTML}{A64D21}
+\definecolor{muted}{HTML}{4C626B}
+\definecolor{light}{HTML}{EBF4EF}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Where does the detector begin?},pdfauthor={Daniel John Murray}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}\bfseries BOUNDED OBSERVER \hspace{5pt}/\hspace{5pt} R370}
+\fancyhead[R]{\small\sffamily\color{muted} MATHEMATICAL PHYSICS}
+\fancyfoot[L]{\small\sffamily\color{muted}Daniel John Murray \hspace{4pt} / \hspace{4pt} Research draft \hspace{4pt} / \hspace{4pt} 29 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\bfseries\thepage\ \,/\ \,14}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parskip}{5pt}\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{3pt}
+\renewcommand{\arraystretch}{1.13}
+\newcommand{\topic}[1]{\par\smallskip{\sffamily\bfseries\large\color{sea}#1\par}\nopagebreak}
+\newcommand{\start}[2]{\newpage{\sffamily\bfseries\small\color{rust}#1\par}\vspace{1pt}{\huge\bfseries\color{ink}#2\par}\vspace{2pt}}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{light}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\op}[1]{\left\lVert#1\right\rVert_{\rm op}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\subj}[1]{{\color{ink}\bfseries #1}}
+\newcommand{\refitem}[3]{\par\noindent\hangindent=14pt\hangafter=1\href{https://arxiv.org/abs/#1}{#2. \emph{#3}. arXiv #1.}}
+\newcommand{\Alg}{\mathcal D}
+\newcommand{\Lab}{\mathcal B}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\br}[2]{\{#1,#2\}_{\rm L}}
+\linespread{1.095}\begin{document}
+\color{ink}
+
+{\fontsize{27}{31}\selectfont\bfseries Where does the detector begin?\par}
+{\Large\color{sea}Learning an interaction network from forbidden records\par}
+\vspace{5pt}
+{\sffamily Daniel John Murray \hfill Independent researcher, Melbourne\par}
+{\small\sffamily \href{mailto:madmanmuzza15@gmail.com}{madmanmuzza15@gmail.com} \hfill Research draft \enspace $\cdot$ \enspace 29 December 2026\par}
+\medskip
+
+An observer has two switches, two waiting times and a box that says yes or no. Everything inside, including the part that keeps the reading, can interact during each wait. Can the observer work out which physical distinction the box measures?
+
+\begin{center}\includegraphics[width=.995\linewidth]{figure.pdf}\end{center}
+
+\panel{\subj{The first disagreement.} The two detectors in this example exchange the meaning of yes and no. From uniform input, every possible experiment with up to two readings gives them identical probabilities. A third reading separates them. Page 13 gives a test on one continuing system.}
+
+\topic{The general result}
+In a generic finite network of pairwise interacting qubits with the interface on page 2, even knowing which event probabilities can approach zero suffices to identify the active dynamics and the smallest set of sites supporting the measured distinction. The sharp maximum number of readings needed in each sequence is
+\[
+                     k_*=\max\{3,\lceil d/b\rceil\},
+\]
+where $d$ is the dimension and $b$ is the smaller answer rank. Exact probabilities reduce the sufficient depth to three for every rank. Either statement compares many control sequences. Three readings in isolation cannot reconstruct a world.
+
+{\small\color{muted}The main argument is a written proof for review. Three supporting arguments across the paper and companion have Lean proofs. Calculations use synthetic probabilities. No physical test or priority claim is made.}
+
+\start{01 \quad THE CLAIM}{What the observer can do}
+The true register consists of $N\ge2$ qubits, $d=2^N$, with a fixed connected graph. Write $\sigma_j=(X_j,Y_j,Z_j)$ for the Pauli axes. The first wait sets the time unit. Ignoring scalar energy, let
+\[
+ H=\sum_j h_j\cdot\sigma_j+
+        \sum_{\{j,l\}} \sigma_j^{\mathsf T}J_{jl}\sigma_l,\qquad
+ U=e^{-iH},\quad V=e^{-irH}.
+\]
+Fields and edge matrices are real, unrestricted and generic as detailed on pages 6--10. The true ratio $r>0$ is irrational. The four available letters are the conjugations by $U,V,X_0,Z_0$. Only the switches have a specified physical location. Each gap and the initial prefix allow any finite word, including the empty word.
+
+A read has two branches $M_s(A)=P_s A P_s$, with $P_+=P$, $P_- = I-P$. Name the smaller rank $b=\operatorname{rank}P$ and hold labels fixed. Either label works at equality. This is an unknown, nontrivial sharp Lüders measurement anywhere in the joint register. Probabilities are traces of unnormalized final branches.
+
+\topic{Alternatives allowed}
+A rival uses any finite number of qubits, any pairwise Hamiltonian, any positive wait ratio, the same local switch specification and an arbitrary fixed two-branch quantum instrument on its entire register. Its completely positive maps sum to a trace-preserving map $\Phi$ with $\Phi(I)>0$ (strictly positive definite). Both initial states are faithful, meaning full rank. No additional memory outside these models can change the operations. Outcome storage, settings and timing repeatability are supplied.
+
+\topic{Reconstruction theorem}
+For each fixed sign string of length at most $k_*$ and every sequence of choices of words, assume the following one-way implication for joint event probabilities
+\[
+                      p_n\to0\quad\Longrightarrow\quad p'_n\to0 .
+\]
+Then the rival has the same active network, timing ratio, dynamics and labelled measured projection, with precisely the freedoms described on page 11. Numerical agreement through three readings also identifies the reduced state. The limit condition can involve arbitrarily long words and unbounded precision. The event string is fixed as the words vary. Checking only exact zeros at finite settings would be a weaker test.
+\panel{The detector need not act on the qubit with the switches. The Hamiltonian includes the measured degrees of freedom. Nothing in the statement assumes a distance between sites.}
+
+\start{02 \quad FROM SILENCE TO SHARPNESS}{Why an impostor must be sharp}
+Take the simultaneous closure of pairs of true and rival control actions, working modulo phase. It is a compact group. Powers of a unitary pair approach the identity along a subsequence, so the preceding powers approach its inverse. Products and limits supply the rest. Any finite list of such pairs can be approximated by forward words in the respective gaps.
+
+The true projection of this group is the full projective unitary group by page 6. A control, a read and the paired inverse therefore give a read of any rank-$b$ projection $E$ in the true model. The rival gets some conjugated instrument, initially depending on the chosen lift. A zero for a concatenation of these limiting reads transfers to the rival by continuity and the hypothesis. The final inverse can be omitted from joint probabilities since it preserves trace.
+
+\topic{Repeating an answer}
+Write $T_+,T_-$ for such a rival instrument and $A=T_+^*(I)$ for its effect. Neither immediate sign change is possible. On the faithful input $\rho'$, the ranges of $T_+(\rho')$ and $T_-(\rho')$ must therefore lie in the 1 and 0 eigenspaces of $A$, respectively. Since $\rho'\ge cI$ for some $c>0$, their sum is strictly positive by the support hypothesis. These eigenspaces fill the register. Thus $A$ is a projection and the two outputs have full support on their respective subspaces.
+
+Each positive-branch Kraus operator $K$ obeys $K=AKA$. For the input side use $\sum K^\dagger K=A$. For the output side use the full-rank input and positivity of each summand. The negative branch has the complementary property. Comparing two lifts of the same true projection likewise forbids both flips, giving the same rival effect, denoted $E'$. This assignment is equivariant under the paired group.
+
+\topic{A read in the middle}
+For commuting $E,F$, the sequence $E,F,E$ cannot change the first sign, whichever middle sign occurs. Since the first rival output fills its subspace, every middle Kraus operator has zero off-diagonal blocks relative to $E'$. In particular $E'$ and $F'$ commute. In a commuting family, pulling the effects back through the successive adjoint branches gives $\Tr(\rho'\prod_j E'_{j,s_j})$ for the joint probability. It is positive exactly when the signed subspaces have a common nonzero vector.
+
+\start{03 \quad THE COUNT}{How short records force a point}
+Fix any orthonormal basis in the true register. For every $b$-element subset $S$ of its $d$ indices, test the corresponding coordinate subspace. On any nonzero common eigenspace of the commuting rival projections, each $S$ has a definite answer. Its signed set is $S$ for yes and $S^c$ for no.
+
+Every collection of at most $k_*$ signed sets must intersect. Otherwise the true joint event vanishes while the rival assigns it positive probability. In particular there is a yes, because $\lceil d/b\rceil$ subsets suffice to cover the basis.
+
+\topic{The three-answer argument}
+Fix a yes set $S$. Give each point of $S$ a distinct copy outside $S$ using $2b\le d$. Let $E(D)$ keep the points of $D\subseteq S$ and replace the rest of $S$ by their copies. For any $i\in S$,
+\[
+                  E(D\cup\{i\})\subseteq E(D)\cup E(\{i\}).
+\]
+If the left side is yes, the two right sides cannot both be no. Start from $E(S)=S$ and remove points one at a time. Since $E(\varnothing)$ misses $S$, eventually some $E(\{i\})$ is yes. Its intersection with $S$ is exactly $\{i\}$. Joint consistency with any further answer forces that answer to follow $i$. This proves the assertion for the entire basis. See \texttt{Patterns.lean} for this step and its sharp variants given one yes.
+\panel{For $d=8$ and $b=2$, three answers can force a point once a yes is known. Four are needed to exclude a sector that answers no to everything.}
+
+\topic{Why a direction survives a change of basis}
+For a ray $p$, choose commuting rank-$b$ projections $E,F$ meeting exactly in $p$. Write $R_p=E'F'$. The rival state after two yes answers fills $R_p$. Indeed the first output dominates a positive multiple of $E'$, and $T_{F,+}(E')=E'T_{F,+}(I)E'$ fills $E'F'$ by page 3.
+
+If $G$ contains $p$, then $E+,F+,G-$ is impossible, so $R_p\le G'$. This proves independence of the defining pair by mutual inclusion, including when $b=1$. For each basis the point argument gives $\sum_p R_p=I$ with orthogonal summands and $E'=\sum_{p\le E}R_p$ over a basis adapted to $E$.
+
+\start{04 \quad DIRECTIONS}{From tests to a matrix algebra}
+\topic{A shortcut with probabilities}
+Suppose the competitor agrees on numerical probabilities through three reads. Pages 3 and 4 apply except for the cover argument when $\lceil d/b\rceil>3$. Define $R_p$ directly using two projections from a coordinate basis meeting in $p$. The third test gives the same containment and independence as before. For $p\perp q$, take disjoint rank-$b$ spaces containing them. The corresponding rival projections are orthogonal by an impossible double yes. Thus $R_pR_q=0$.
+
+Now $\Tr(\rho'R_p)=\Tr(\rho p)$ by the two-read probability, writing $p$ also for its rank-one projection. Summing over the basis gives one. Faithfulness forces the orthogonal sum to be $I$. A direction outside a coordinate set has its $R_p$ orthogonal to that set's effect by a disjoint test. This recovers the same decomposition for every $E'$.
+
+\topic{A linear transport}
+For each unit rival vector $v$, the function $p\mapsto\langle v,R_pv\rangle$ is nonnegative and sums to one over every orthonormal basis. By \href{https://doi.org/10.1512/iumj.1957.6.56050}{Gleason's theorem} in finite complex dimension $d\ge3$, it is a density-matrix expectation. Hence defining $L$ on Hermitian matrices by
+\[
+                 L\Big(\sum_j a_j p_j\Big)=\sum_j a_j R_{p_j}
+\]
+gives a well-defined real-linear map. Every vector expectation is linear and independent of spectral basis, and they separate Hermitian operators. Covariance and transitivity give every $R_p$ the same positive rank, so $L$ is injective.
+
+Orthogonality gives $L(A^2)=L(A)^2$. Polarization preserves the Jordan product $A\circ B=(AB+BA)/2$, hence also $ABA=2A\circ(A\circ B)-A^2\circ B$. Thus $L$ preserves reflections and intertwines all paired conjugations. We have obtained an algebraic copy of the observables. It remains to show which physical sites carry it.
+
+{\small\color{muted}A. M. Gleason, \emph{Measures on the Closed Subspaces of a Hilbert Space}, Indiana Univ. Math. J. 6 (1957), 885--893. The ray construction precedes this invocation.}
+
+\start{05 \quad CONTROL}{When two switches suffice}
+Here is the control argument used in R367, pp.\ 7--9, in the present notation. Irrational timing and recurrence give the continuous flow of $H$ in the closure. Use the Hermitian Lie bracket $[A,B]/(2i)$, denoted $\br A B$. Products and group commutators of short flows implement sums and brackets in the closure.
+
+\topic{Freeing the root}
+Sign-weighted sums over root Pauli conjugations isolate $X_0 A,Y_0 B,Z_0 D$ from $H$. Here $A=h_{0x}I+\sum_j u_j\cdot\sigma_j$ and $u_j,v_j,w_j$ are the successive rows of each outgoing bond. Use $v,w$ for $B,D$ respectively. The negative double bracket by $X_0A$ multiplies a block of $Y_0 B$ or $Z_0D$ connecting eigenvalues $\lambda,\mu$ of $A$ by $(\lambda+\mu)^2/4$.
+
+The eigenvalues on the neighbours are $h_{0x}+\sum_j s_j |u_j|$ for $s_j=\pm1$. Generically each diagonal multiplier differs from all other multipliers. Equality would require a vertex of the sign cube to equal a midpoint, or an extra relation involving the free offset. Diagonal entries of $B,D$ in that basis are generically nonzero by their free offsets. Interpolation then isolates each diagonal block. Rescaling and summing gives continuous $Y_0,Z_0$ rotations.
+
+\topic{Crossing a bond}
+Given full control on a set, Pauli averaging selects the term with a chosen single Pauli there and identity elsewhere on that set. Subtract internal contributions. Varying the axis and rotating it to a common Pauli $S$ gives $S\sum_j u_j\cdot\sigma_j$ and the corresponding $v,w$ sums on outside neighbours. Bracket the first two. Repeated negative double brackets with the first multiply each resulting cross product by $|u_j|^2$. Distinct lengths let interpolation isolate each neighbour. Cycling rows gives three independent cross products for a full-rank bond.
+
+These rotations and a bracket with that bond supply a two-site coupling. Conjugating by the controlled sites and the new rotations spans every nontrivial Pauli product on the enlarged set. Induct along the graph. This proves the asserted density, with no guarantee of efficient synthesis.
+\panel{For example, with one neighbour and $u,v$ along two nonparallel axes, the first bracket yields a rotation proportional to $u\times v$. Two more independent normals provide a full local frame there. A singular coupling can defeat this step.}
+
+\start{06 \quad TIME AND ORIENTATION}{The hidden choice of sign}
+For anticommuting balanced Hermitian involutions $A,B$ define
+\[
+                    C=-i L(A)L(B)L(-iAB).
+\]
+The three images anticommute in pairs and square to identity. Thus $C$ is a Hermitian involution. Its conjugation fixes the entire image of $L$ since the three corresponding reflections compose to the identity. It belongs to the centre of the finite matrix algebra generated by the image. All ordered pairs of this type are a single connected unitary orbit, since $B$ exchanges the two eigenspaces of $A$. A continuous central involution takes only finitely many values. Thus $C$ is independent of the pair, invariant under every paired gate, and may still vary between sectors.
+
+On traceless Hermitians put $G=CL$. On commuting Pauli words the reflections ensure commutation and the Jordan identity gives multiplicativity of $L$. For anticommuting words use the definition of $C$. By bilinearity,
+\[
+ \br{G(A)}{G(B)}=G(\br A B),\qquad G(PQ)=C G(P)G(Q)
+\]
+with the second identity for distinct commuting unsigned nonidentity Pauli words. Each encoded triple $G(\sigma_j)$ is an ordinary Pauli triple commuting with all other sites. Identify all joint encoded $Z$ eigenspaces by products of encoded $X$ operators. In these coordinates there are $N$ encoded qubits and a multiplicity space carrying $C$.
+
+\topic{Two waits fix a generator}
+Complexify $L$ and take three rationally independent true gaps $2\pi x_j$. Each joint phase pair is present in the rival, so for its ratio $s$,
+\[
+             (r-s)x=s n+m,\qquad n,m\in\mathbb Z^3 .
+\]
+A nonzero integer vector orthogonal to $n,m$ forces $s=r$. Irrationality fixes the lift of every gap. Hence $L$ intertwines the continuous flows by density of integer combinations of the waits. Differentiating and using the bracket identity gives
+\[
+                       H'=G(H)+B,
+\]
+where $B$ acts only on the multiplicity and commutes with $C$. Indeed $C$ is flow invariant, and the difference commutes with every encoded axis.
+
+\start{07 \quad A PHYSICAL ROOT}{Could a switch hide another bit?}
+Use $P_i$ for encoded root axis $i=x,y,z$, and $P'_i$ for its rival \emph{physical} counterpart. The two switches and their product implement all three conjugations. As $C$ is invariant, $P'_i$ and $P_i$ act identically by conjugation on the encoded algebra. Hence
+\[
+             P'_i=P_i D_i,\qquad D_i^2=I,\qquad D_xD_y=D_z .
+\]
+The $D_i$ are commuting Hermitian involutions on the multiplicity, commuting also with $C$. Split $B=B_0+B_x+B_y+B_z$ by averaging its conjugates under the four signs. Here $B_0$ is invariant and $B_i$ is even under $D_i$ and odd under the other two.
+
+\topic{Two descriptions of one coefficient}
+Isolate the term of $H'$ with the sign of $P'_x$ by physical Pauli averaging and multiply it by $P'_x$. In encoded coordinates this gives
+\[
+ A_x=D_x\Big(h_{0x}I+C\sum_j u_j\cdot\sigma_j\Big)+F_x,
+ \qquad F_x=P'_x B_x.
+\]
+Use the cyclic versions for $y,z$. Each $F_i$ is Hermitian on the encoded root and multiplicity, commutes with $D_i,C$ and anticommutes with the other $D$ signs. In physical coordinates each $A_i$ is a scalar plus a sum of traceless one-site terms off the physical root, because the rival has only pair interactions.
+
+\topic{An order constraint}
+Write $Y_\omega$ for the part of $Y=A_y$ raising $A_x$ energy by $\omega$. In physical coordinates each single qubit in $A_x$ has just one possible nonzero absolute gap. The spectral parts of a one-site term under the commutator with $A_x$ stay on that site, as seen by conjugating it through the product flow. Hence
+\[
+             [Y_\omega,Y_\nu]=0\qquad
+                  (\omega\nu\ne0,\ |\omega|\ne|\nu|).
+\]
+This survives degeneracies between physical sites. It will rule out every $F_i$. The order constraint and the two-path obstruction below are supported by \texttt{Sidebands.lean}.
+
+\start{08 \quad THE OBSTRUCTION}{What reversing the order exposes}
+Suppose $F_x$ has an eigenvalue $f\ne0$. Choose a common unit eigenvector of $F_x,D_x,C$ with eigenvalues $f,a,c$. On each encoded neighbour choose an eigenstate of $u_j\cdot\sigma_j$ of sign $s_j$. Hold all other factors fixed. The input $A_x$ energy is $z+f$ where
+\[
+    z=a\Big(h_{0x}+c\sum_l s_l|u_l|\Big).
+\]
+As output choose the same vector with just one neighbour sign $s_j$ flipped. Its energy is $z+\delta+f$, where $\delta=-2ac s_j|u_j|$. Choose $s_j$ so $f\delta>0$.
+
+\topic{Only two routes survive}
+Consider two successive frequency components of $Y$. Terms with one $F_y$ flip the $D_x$ sign. Two $F_y$ terms cannot flip a neighbour. Spectral projections of $A_x$ preserve $D_x$ and all the neighbour signs, so these exclusions also hold with an intervening projection onto a degenerate energy.
+
+Both steps must therefore come from $D_y(h_{0y}I+C\sum_l v_l\cdot\sigma_l)$. Each reverses $f$ and preserves $a,c$. Exactly one step flips neighbour $j$, the other is diagonal in all neighbour signs. In order of application the possible energy changes are
+\[
+             (-2f,\ 2f+\delta)\qquad\text{or}\qquad
+             (\delta-2f,\ 2f).
+\]
+The first ordered amplitude is
+\[
+ \Big(h_{0y}+c\sum_l s_l\, v_l\cdot\widehat u_l\Big)
+ c\,\langle -s_j|v_j\cdot\sigma_j|s_j\rangle ,
+\]
+where hats denote unit vectors. This is the full intermediate-sector sum since $D_y^2=I$. It is nonzero by the free offset and nonparallel rows. The reverse order $(2f+\delta,-2f)$ occurs in neither route. The first pair has distinct nonzero absolute frequencies since $f\delta>0$. This contradicts commutation on page 8.
+
+Cycling the rows, with the same generic offset condition for each ordered pair, gives $F_x=F_y=F_z=0$. This step allows the rival Hamiltonian on the unseen multiplicity to be arbitrary at the outset.
+
+\start{09 \quad FINDING THE SITES}{Why the extra signs collapse}
+Take the bracket of $A_x,A_y$. Since $F_i=0$, this is $D_z$ times the sum of $(u_j\times v_j)\cdot\sigma_j$ over neighbours. Successive negative double brackets by $A_x$ multiply these terms by $|u_j|^2$. By interpolation and cycling rows we obtain for each neighbour separately
+\[
+ D_x n_x\cdot\sigma_j,\quad D_y n_y\cdot\sigma_j,\quad
+ D_z n_z\cdot\sigma_j,\qquad
+ (n_x,n_y,n_z)=(v\times w,w\times u,u\times v)
+\]
+where $u,v,w$ now refer to its bond. Each operator is a sum of traceless one-site terms in the physical coordinates, because such sums are closed under brackets. Each has nonzero scalar square. It occupies exactly one physical site. Indeed contributions to a square from distinct sites give distinct two-site Pauli tensors and cannot cancel.
+
+\topic{An observable test for the signs}
+The normals are independent, so the three operators fail to commute in pairs and occupy the same physical site. The anticommutator of two traceless axes there is scalar. For the first pair it equals $2(n_x\cdot n_y)D_z$. Generically the normals have nonzero pairwise dot products. This forces $D_z$ and by cycling all $D_i$ to be scalar. We now have every bare encoded direction on this neighbour physically.
+
+Bracketing any such direction with $A_x$ gives, up to sign, $C$ times a cross product with $u$. Choose a nonzero cross product. The same scalar-square argument puts this operator on a single site and noncommutation places it on the identified neighbour. Taking its anticommutator with the bare matching axis forces $C$ scalar too.
+
+\topic{Generic means full measure in the stated family}
+Use invertible bonds, the nonorthogonality above, distinct row lengths at each contact, and the finite exclusions on pages 6 and 9. These fail on null sets of unrestricted coefficients. The three independent gaps used on page 7 are generic too. Failure puts all gaps from one level in a countable union of rational planes. For each plane multiply squared distances over all energy orderings. This symmetric polynomial is nonzero somewhere since a single bond can realize levels $0,1,\sqrt2,\sqrt3$ repeated on the remaining factors, up to a common shift.
+
+\start{10 \quad CONCLUSION OF THE PROOF}{Which part is actually measured?}
+Each identified triple generates a full qubit algebra. Two distinct encoded sites cannot occupy one physical site since their algebras commute. Once the signs are scalar, repeat the page 10 construction from any identified site. Average away the other identified sites to remove internal edges. The residual contact coefficients contain precisely the remaining encoded neighbours and scalar fields, since $B$ commutes with every encoded site. Connectedness finishes the induction.
+
+The remaining physical sites carry only $B$ in $H'$. In the identified coordinates, $G$ multiplies a Pauli word of weight $m$ by $C^{m-1}$. For $C=1$ the embedding is ordinary. For $C=-1$, $L$ is transpose followed by conjugation by the product of all local $Y$ operators, since this multiplies each one-site axis by $-1$. Thus the ambiguity is simultaneous complex conjugation with $H\mapsto-\overline H$, along with local frames preserving root channels, site permutations, energy zero, common time unit and detached spectators.
+
+\topic{The instrument itself}
+Each branch Kraus operator lives in its own corner by page 3 and commutes with the images of all rank-$b$ projectors commuting with $P$. For a ray in that corner choose the rank-$b$ space consisting of that ray plus $b-1$ directions in the opposite corner. Restricting to the first corner yields the ray. Hence the Kraus operator commutes there with the full matrix algebra of the corner. It has the form $L(P_s)$ times an operator on the spectators. For each sign separately these spectator operators form a trace-preserving channel. The active update is therefore Lüders, even for correlated initial states.
+
+The smallest support of $P$ consists precisely of sites where some one-site operator fails to commute with it. This follows by expanding in Pauli products. Equality of probabilities determines the active initial state by the ray expectations on page 5, and hence every later record. Exclusions alone leave all faithful states equivalent since each bounds every other by a finite positive multiple.
+
+\panel{This identifies a measured distinction. Assigning the remaining sites to a person, an instrument or an environment requires further information.}
+
+\start{11 \quad SHARPNESS}{Why fewer readings can fail}
+\topic{An extra sector that always says no}
+Take the normalized trace in both models. Add a conserved qubit $f$ and use
+\[
+ H'=H\otimes I+A_j\otimes |1\rangle\langle1|_f,\qquad
+ P'=P\otimes |0\rangle\langle0|_f ,
+\]
+with a nonzero traceless one-site $A_j$. This adds a genuine pairwise interaction. Use the Lüders instrument in both models. Sector zero reproduces the original. Sector one says no forever. Every record containing yes has exactly half its original probability.
+
+For $k<\lceil d/b\rceil$ the all-no event has probability at least $(d-kb)/d$ in the original. Move all projectors into a common interaction picture. Each excludes at most $b$ dimensions, and their intersection of dimension at least $d-kb$ passes every test. Thus even the limiting exclusions in both models agree through this depth. The lower bound also holds with $1/d$ replaced by the smallest initial eigenvalue.
+
+\topic{A label that pairs cannot resolve}
+For $b=d/2$, swap $P$ and $I-P$. At trace the two sign marginals are fair for every pair of reads, so each binary joint table is invariant under the swap. This works for all words. Partition the basis into four equal quarters numbered $1$ to $4$. Take three tests accepting quarters $12,13,14$ respectively. Their joint yes probability is $1/4$, while the complementary triple has zero probability. These tests are available as limits by density. The models are inequivalent because they disagree on a longer record. This establishes sharpness for the full labelled reconstruction.
+
+\topic{When a finite comparison suffices}
+If both dimensions are bounded by $D$, numerical agreement through three reads need only be checked on words of length at most $2D^2-1$ in each gap and prefix. The direct sum of the two spaces of Hermitian matrices has real dimension at most $2D^2$. From any fixed starting vector its span under successive words stabilizes by that length. Holding the rest of a protocol fixed gives a linear functional there. Extend equality one gap at a time. The number of settings can still be enormous.
+
+\start{12 \quad A TEST ON ONE SYSTEM}{A third reading makes a prediction}
+Use two qubits labelled $0,1,2,3$ in the binary basis. Let $U$ fix $0$ and cycle $1\to2\to3\to1$. A constant Hamiltonian providing this unit wait is
+\[
+ H_0=\frac{2\pi i}{3\sqrt3}(U-U^\dagger).
+\]
+Check the exponent on the three cube roots of unity. Detector A accepts $0,1$ and detector B accepts $2,3$. At trace the event of three yes answers separated by two unit waits has probability $1/4$ for A and zero for B, as shown on page 1.
+
+\topic{Remove dependence on the previous block}
+Before each triple, draw four independent fair bits and apply, rightmost first,
+\[
+             X_0^a Z_0^b U X_0^c Z_0^e U^2 .
+\]
+The two root translations $X_0$ and $UX_0U^2$ add independent binary vectors, and the two corresponding phases are independent binary characters. These 16 choices are the full Pauli average up to phase, sending every input to $I/4$ when the choices are forgotten. Count a hit only for three yes answers. Keep all blocks.
+
+\topic{A finite decision with imperfect waits}
+Assume ideal switches and Lüders reads, trusted independent bits, and each actual unit wait generated by $H_0+E$ with $\op E\le0.005$ in these units. Integrating the difference of the two flows bounds the unitary norm error by $0.005$. The trace distance penalty per use is at most this much, by the triangle inequality on the two sides of a density matrix. Intervening operations with outcomes retained contract trace distance. Five uses cost at most $0.025$.
+
+Given any past, the next hit probability is at least $0.225$ for A and at most $0.025$ for B. Coupling each hit to a fresh uniform draw bounds the tails by binomials even with history dependence. For 48 blocks call A at five or more hits. The miss probability is at most $0.009307$ and the false-alarm probability at most $0.006847$.
+
+\panel{This tests two specified detectors with 144 readings and 240 waits. The example needs no genericity. It supplies no universal sample bound for network reconstruction.}
+
+\start{13 \quad LIMITS AND REPLAY}{What remains outside the record}
+\topic{Erase one bit and a coupling disappears}
+Take the enlarged Hamiltonian on page 12. Start at trace and change the rival read to
+\[
+ T_s(R)=P_s(\Tr_f R)P_s\otimes
+         \operatorname{diag}(1-\epsilon,\epsilon).
+\]
+At $\epsilon=0$ every record agrees forever since the initial control prefix preserves trace state and the first read parks the extra bit in sector zero. Here $\Phi(I)$ is singular. For $0<\epsilon<1$ full support returns, yet over $m$ gaps the record laws differ in total variation by at most $1-(1-\epsilon)^m$. Conditional on no active sector draw the records coincide. The bound extends to adaptive settings. A separate example attaining it and the storage cost of hiding a sector appear in \texttt{Support.md}.
+
+\topic{What was calculated}
+In four two-qubit simulations the inverse program received only one-, two- and three-read probabilities. The projection was on the distant qubit, a parity, a Bell ray or a random subspace. All queried probabilities were positive. Each reconstruction matched the two fields, bond, timing and detector up to the listed freedoms. Held-out probability errors were below $2\times10^{-5}$. This used floating precision, trace input, a known size and bounded phase search. See \texttt{Inverse.md}. The sign test on page 13 and 256 perturbations are in \texttt{third.py}.
+
+\texttt{Record.md} gives another caution. A subsystem can disrupt a returning record maximally and still carry none of its readable bit on its own. Access to the opposite part can distinguish storage from joint correlation.
+
+\topic{One continuing observer}
+The companion \texttt{Histories.md} derives a restriction across single trajectories. When the rival read has a full-rank invariant state, the chance that a long-run table passes every exclusion, starting at trace, is an integer multiple of $d/D$ for rival dimension $D$. A gradually erased flag breaks this conclusion about identification at probability one if the recurrence assumption is dropped.
+\topic{Context and status}
+{\small The analysis extends the project's R367--369 calculations. General work on identifying quantum systems from controls and outputs includes D. Burgarth and K. Yuasa, \href{https://arxiv.org/abs/1104.0583}{\emph{Quantum System Identification}} and \href{https://arxiv.org/abs/1401.5240}{\emph{Identifiability of Open Quantum Systems}}. For restrictions on physical realizations of ideal measurements see M. H. Mohammady and T. Miyadera, \href{https://arxiv.org/abs/2209.06024}{\emph{Quantum measurements constrained by the third law of thermodynamics}}. Our full-support hypothesis concerns the sum of the instrument maps. It does not construct a physical apparatus or supply a clean notebook.
+
+AI-assisted research draft. The 27 supporting Lean statements in this paper cover specific mathematical steps. Seven more support the companion. The complete argument requires independent review.}
+\end{document}

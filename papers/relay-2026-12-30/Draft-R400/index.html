@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>An experiment before the message · R400</title>
+<style>
+:root{color-scheme:light;--ink:#142e37;--mut:#465e64;--sea:#006e68;--och:#a64722;--rule:#c5d5d3}
+*{box-sizing:border-box}body{font:17px/1.55 system-ui,sans-serif;color:var(--ink);background:#f6f7f2;margin:0}main{max-width:1000px;margin:auto;padding:30px 28px 55px}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header,footer{font-size:14px;border-block:1px solid var(--rule);padding:13px 0}header strong{letter-spacing:.1em;text-transform:uppercase}h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.06;margin:24px 0 10px}h1{font-size:clamp(40px,5.6vw,65px);letter-spacing:-.035em}h2{font-size:30px}p{max-width:74ch;margin:.6em 0 1em}a{color:var(--sea);text-underline-offset:3px}aside{color:var(--mut);font-size:.92em}section{background:white;border:1px solid var(--rule);border-radius:12px;padding:22px 26px;margin-top:24px}section h2{margin:0}.sliders,.data{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:10px 0 12px}.sliders label{font-weight:650;display:block}output{font-weight:650;font-variant-numeric:tabular-nums;color:var(--sea)}label output{float:right}input{display:block;width:100%;margin:14px 0 4px;accent-color:var(--sea)}button{padding:8px 13px;border:1px solid #8daaad;color:inherit;background:white;border-radius:20px;font:inherit;font-size:.88em;cursor:pointer}button:hover,button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}button:focus-visible,input:focus-visible{outline:3px solid #ac5c24;outline-offset:3px}.buttons{display:flex;gap:8px;flex-wrap:wrap}.data{grid-template-columns:repeat(3,1fr);gap:2px;background:var(--rule);border-block:1px solid var(--rule);margin-top:22px}.data div{background:white;display:flex;flex-direction:column;justify-content:space-between;padding:14px}.data span{font-size:.9em}.data output{font-size:clamp(24px,3.4vw,38px);font-weight:580;letter-spacing:-.035em}.data div:first-child output{color:var(--ink)}.data div:last-child output{color:var(--och)}.chart{display:block;width:100%;height:auto;margin:4px 0 12px}.key{display:flex;gap:16px;flex-wrap:wrap;font-size:.87em}.key b{color:var(--sea)}.key .other{color:var(--och)}.key b:before{display:inline-block;width:25px;height:0;border-bottom:3px solid;content:'';vertical-align:middle;margin-right:7px}.key b.other:before{border-bottom-style:dashed}summary{cursor:pointer;color:var(--sea);font-weight:650}details{margin:24px 0}footer{margin-top:20px}.note{font-size:.93em;border-left:3px solid var(--sea);padding-left:15px}
+@media(max-width:650px){body{font-size:16px}main{padding:15px 12px 32px}section{padding:16px 12px}.data,.sliders{grid-template-columns:1fr}.data div{flex-direction:row;align-items:center;gap:14px;padding:7px}.data div span{max-width:58%}.row{gap:5px}.key{gap:6px 14px}.chart{margin-block:15px}header,footer{gap:6px}.sliders{gap:14px}.buttons{gap:5px}button{padding:7px 10px}}
+
+.track{display:flex;gap:0;align-items:center;justify-content:center;margin:20px 0;width:100%;background:linear-gradient(var(--rule),var(--rule)) center/100% 2px no-repeat}
+.track button,.track span{display:inline-grid;place-items:center;line-height:1;aspect-ratio:1;width:clamp(22px,7vw,47px);height:auto;max-width:calc(86% / var(--count));margin:0 auto;padding:0;border-radius:100%;font-weight:bold}
+.track span{background:var(--ink);color:white;border:1px solid var(--ink)}
+.track button[aria-pressed=true]{background:#c1f0e9;border:2px solid var(--sea);color:var(--sea)}
+.track button.rubbed{background:#ffe3d2;color:#863513;border:2px dashed #a64722}
+.track button:disabled{opacity:1;background:#f4f6f3;cursor:default;color:var(--mut)}
+.track button:not(:disabled):hover{border:3px solid var(--ink)}
+#restore{color:var(--sea)}
+#switch{color:var(--och)}
+#status{margin:8px 0;min-height:3.2em}
+#sub{max-width:70ch}
+.foot{margin-top:16px}
+.data div{padding-inline:10px}
+@media(max-width:650px){.track button,.track span{font-size:12px}.track{margin:22px 0}.data div span{max-width:55%}.sliders{gap:13px}.chart{margin:4px 0}}
+</style></head>
+<body><main><header><strong>Bounded Observer &nbsp; / &nbsp; 400</strong><span>Daniel John Murray · 30 December 2026</span></header>
+<h1>Before the message exists</h1>
+<p id="sub">A sender will choose a bit at random. First prepare a shared pattern along the route. Can the receiver read the bit if you erase one part of that pattern before the choice?</p>
+<aside>Calculated spin models · One free wait · No access to individual preparation records</aside>
+<section>
+<div class="sliders">
+<label>Links <output id="n"></output><input type="range" id="dist" min="1" max="10" value="6"></label>
+<label>Layers sharing the pattern <output id="r"></output><input type="range" id="layers" min="1" max="6" value="4"></label>
+<label>Pattern bias <output id="q"></output><input type="range" id="bias" min="0" max="100" value="100"></label>
+<label>Time in units of T <output id="t"></output><input type="range" id="time" min="0" max="100" value="100"></label>
+</div>
+<div class="track" id="chain" role="group" aria-label="Preparation on the chain"></div>
+<div class="row"><aside>S sends. The last site receives. Select a green site to erase its share.</aside><button id="restore">Restore all</button></div>
+<div class="data" aria-live="polite">
+<div><span>Prepared order<br>Before erasure</span><output id="cost"></output></div>
+<div><span>Receiver succeeds<br>Current trial</span><output id="pass"></output></div>
+<div><span>Fresh random background<br>Same chain</span><output id="fail">50%</output></div>
+</div>
+<p id="status" aria-live="polite"></p>
+<div class="row"><div class="buttons"><button data-v="0">Start</button><button data-v="50">Halfway</button><button data-v="100">Arrival</button></div><aside id="tones"></aside></div>
+<div style="margin-top:16px" class="key"><b>Intact pattern</b><b class="other">After erasing a share</b></div>
+
+<svg class="chart" viewBox="0 0 640 225" role="img" aria-labelledby="curveTitle"><title id="curveTitle">Probability of a correct message as a function of inspection time</title>
+<g stroke="#d7e2e0"><path d="M60 24H618 M60 99H618 M60 174H618 M339 24V174"/></g>
+<g fill="#324c52" font-size="16" text-anchor="end"><text x="52" y="29">100%</text><text x="52" y="104">75%</text><text x="52" y="179">50%</text></g>
+<g fill="#324c52" font-size="16" text-anchor="middle"><text x="60" y="205">0</text><text x="199.5" y="205">¼T</text><text x="339" y="205">½T</text><text x="478.5" y="205">¾T</text><text x="618" y="205">T</text></g>
+<path id="shade" fill="#d3eeea"/><path id="track" stroke="#006e68" stroke-width="4" fill="none"/>
+<path d="M60 174H618" stroke="#a64722" stroke-width="3" stroke-dasharray="10 6"/>
+<path id="cursor" stroke="#142e37" stroke-width="1.7"/><circle id="spot" r="6" fill="#006e68"/><circle id="other" cy="174" r="3.5" fill="#a64722"/></svg>
+<aside>Here T is the first transfer peak. Changing the distances or layers changes the model and its couplings. Only erasure, bias and the time of the read vary within one device.</aside></section>
+<h2>Where is the information?</h2>
+<p class="note" id="meaning"></p>
+<p>Erasure means discarding one necessary site and replacing it with a maximally mixed qubit before launch. It removes the correlation that permits the message to be read. The bit the sender will choose has not yet been written.</p>
+<details><summary>Show the model and the cost</summary>
+<p>This is the two-string model in the layer proof. A Y sign on the sender is conserved. Its correlations change. The background state has relative density I + qQ, where Q is a product of Z signs on the first r − 1 sites and Y on site r. The receiver at site d reads a signed Z. Success at time t is (1 + q sin<sup>2d−r</sup>(πt/2T))/2. The graph uses the interval from 0 to T.</p>
+<p id="independent"></p><p>The preparation price is an entropy deficit relative to a fully mixed state. This calculation excludes the time and energy needed to prepare the sites and read out the result. A known reference, another choice of letter or repeating a persistent preparation can change the task.</p></details>
+<footer><a href="Main.md">Main theorem</a><a href="Layers.md">Layer proof</a><a href="Contrast.md">Experimental comparison</a><a href="README.md">Guide</a></footer></main>
+<script>
+const el=id=>document.getElementById(id), put=(id,x)=>el(id).textContent=x;
+const pct=v=>Number((100*v).toFixed(5))+'%';
+const h=v=>v===0?0:v*Math.log2(v);
+const deficit=q=>Math.max(0,1+h((1+q)/2)+h((1-q)/2));
+let erased=0;
+function draw(){
+ const d=+el('dist').value,t=+el('time').value/100,q=+el('bias').value/100;
+ el('layers').max=d;
+ const r=+el('layers').value,k=2*d-r;
+ const amp=s=>q*Math.sin(Math.PI*s/2)**k;
+ const x=s=>60+558*s,y=s=>174-150*amp(s);
+ put('n',d);put('r',r);put('q',pct(q));put('t',t.toFixed(2)+' T');
+ put('tones',(k+1)+' receiver frequencies incl. both signs');
+ put('pass',pct((1+(erased?0:amp(t)))/2));put('cost',Number(deficit(q).toFixed(4))+(q===1?' bit':' bits'));
+ put('status',erased?'Site '+erased+' was reset. The receiver can only guess at every time.':q===0?'No order was supplied. Every read is a guess.':'The pattern is intact. At time T the receiver succeeds with probability '+pct((1+q)/2)+'.');
+ put('meaning',r===1?'The order here sits entirely on site 1. Increasing the number of layers distributes it among several sites.':'With '+r+' participating sites, every proper subset of those sites is maximally mixed, even at full bias. Only a joint measurement reveals the pattern.');
+ put('independent','To obtain the same peak bias from independently prepared sites in this family requires '+Number((r*deficit(q**(1/r))).toFixed(4))+' bits of input order. The jointly prepared state needs '+Number(deficit(q).toFixed(4))+' bits.');
+ const path=Array.from({length:401},(_,i)=>(i?'L':'M')+x(i/400)+' '+y(i/400)).join(' ');
+ el('track').setAttribute('d',path);el('shade').setAttribute('d',path+' V174 H60 Z');
+ el('cursor').setAttribute('d','M'+x(t)+' 15 V182');el('spot').setAttribute('cx',x(t));el('spot').setAttribute('cy',y(t));el('other').setAttribute('cx',x(t));
+ document.querySelectorAll('[data-v]').forEach(btn=>btn.setAttribute('aria-pressed',String(+btn.dataset.v===+el('time').value)));
+ el('chain').style.setProperty('--count',d+1);el('chain').innerHTML='<span>S</span>';
+ for(let j=1;j<=d;j++){
+  const btn=document.createElement('button');btn.textContent=erased===j?'×':j;btn.id='site'+j;btn.disabled=j>r;
+  btn.setAttribute('aria-label',(erased===j?'Restore':'Erase')+' share at site '+j);
+  if(j<=r)btn.setAttribute('aria-pressed',String(j!==erased));
+  if(erased===j)btn.className='rubbed';
+  btn.onclick=()=>{erased=erased===j?0:j;draw();el('site'+j).focus()};el('chain').appendChild(btn);
+ }
+}
+document.querySelectorAll('[data-v]').forEach(btn=>btn.onclick=()=>{el('time').value=btn.dataset.v;draw()});
+el('restore').onclick=()=>{erased=0;draw()};
+el('dist').oninput=el('layers').oninput=()=>{erased=0;draw()};el('bias').oninput=el('time').oninput=draw;draw();
+</script></body></html>

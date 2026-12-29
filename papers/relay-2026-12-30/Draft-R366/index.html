@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The hidden route • Bounded Observer R366</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f5ed;color:#192e32;font:16px/1.55 system-ui,sans-serif}
+main{max-width:920px;margin:auto;padding:27px 22px 45px}header,footer,.row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header{border-bottom:1px solid #a3ada4;padding:0 0 14px;font-size:.78rem;letter-spacing:.1em;font-weight:bold}
+h1,h2,.prob{font-family:Georgia,serif;font-weight:400;margin:0;line-height:1.08}
+h1{font-size:clamp(2.4rem,6vw,4.1rem);margin:24px 0 12px;letter-spacing:-.04em}
+h2{font-size:1.35rem}p{margin:10px 0 20px;max-width:72ch}
+button{font:inherit;font-weight:600;border:1px solid #26494a;background:none;color:#19353c;border-radius:6px;padding:9px 14px;cursor:pointer}
+button[aria-pressed=true]{color:white;background:#163d40}button:focus-visible,input:focus-visible{outline:3px solid #ca702d;outline-offset:3px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0}
+article{border-top:4px solid currentColor;background:#fffdf8;padding:14px 20px 18px;color:#00645e}
+article+article{color:#9f4120}.prob{font-size:clamp(2.2rem,5.8vw,3.7rem);margin:7px 0}
+svg{width:100%;display:block}.diag text{fill:currentColor;dominant-baseline:central;text-anchor:middle;font-size:14px}
+.diag path{fill:none;stroke:currentColor;stroke-width:2}.diag circle{fill:#fffdf8;stroke:currentColor;stroke-width:1.7}
+.on .setting{fill:#ffde7f;stroke-width:3}.plot{margin-top:14px}input{width:100%;margin:10px 0 15px;accent-color:#00645e}
+.chart{background:#fffdf8;padding:14px 22px;border-radius:5px}.small,footer{font-size:.88rem}#result{margin:12px 0;min-height:3em}
+footer{border-top:1px solid #a3ada4;padding-top:12px;justify-content:flex-start;gap:19px}a{color:#075955}
+@media(max-width:540px){main{padding:17px 13px}article{padding:10px 7px}h2{font-size:1.12rem}.pair{gap:7px}.small{font-size:.79rem}button{padding:8px;font-size:.9rem}.chart{padding:12px}}
+</style>
+<main>
+<header><span>BOUNDED OBSERVER &nbsp; / &nbsp; 366</span><span>MODEL STUDY</span></header>
+<h1>How far is the other end?</h1>
+<p>Both networks carry messages. You can prepare and measure qubits 0 and 4. Can you tell which route is shorter? Try switching on one fixed field at site 1 before the clock starts.</p>
+<div class="row" style="justify-content:flex-start"><button id="off" aria-pressed="true">Ends only</button><button id="on" aria-pressed="false">Add field at site 1</button></div>
+<div class="pair">
+<article><h2>Four links</h2><svg class="diag" role="img" aria-label="Path 0 to 1 to 2 to 3 to 4" viewBox="0 0 260 91"></svg><div class="prob" id="a"></div><div class="small">Chance of + at site 4</div></article>
+<article><h2>Three links</h2><svg class="diag" role="img" aria-label="Same chain with a link from 1 to 3" viewBox="0 0 260 91"></svg><div class="prob" id="b"></div><div class="small">Chance of + at site 4</div></article>
+</div>
+<div class="chart">
+<div class="row"><label for="t">Waiting time &nbsp; <strong id="clock"></strong></label><button id="reset">Use test time</button></div>
+<svg viewBox="0 0 720 157" class="plot" role="img" aria-label="Probability over time, solid teal for four links and dashed orange for three">
+<path d="M0 6H720M0 78H720M0 150H720" stroke="#ddd9cd" fill="none"/>
+<path id="aLine" fill="none" stroke="#00645e" stroke-width="5"/><path id="bLine" fill="none" stroke="#ae471c" stroke-dasharray="8 6" stroke-width="3"/>
+<line id="cursor" y1="0" y2="157" stroke="#142f31" stroke-width="2"/></svg>
+<input type="range" min="0" max="80" value="63" id="t" aria-label="Waiting time in eighths">
+<div class="row small"><span>0</span><span>0–100% probability</span><span>10</span></div>
+<div id="result" aria-live="polite"></div>
+</div>
+<p id="explain"></p>
+<p class="small">These calculations use two specified quantum models. Sites are labels. Line lengths have no physical meaning. The writer starts along +X and all other sites along +Z. The reader measures Z. Curves join 81 calculated points. No experimental observations are shown.</p>
+<footer><a href="Access.md">Read the derivation</a><a href="Horizon.md">What can the ends alone tell us?</a><a href="decision.py">Exact check</a><a href="README.md">Guide</a></footer>
+</main>
+<script>
+const curves=[[[1.0,0.98453691535,0.94005058575,0.87195767203,0.78836240677,0.69883768115,0.61301999147,0.5392527373,0.48349843415,0.44868813495,0.43459618569,0.43823553727,0.45468005221,0.47815094163,0.50316582669,0.52554622671,0.54311141509,0.55594667813,0.56621098142,0.57752968882,0.59408914723,0.61960052402,0.6563226512,0.70432459791,0.7611297891,0.82182069195,0.87960603023,0.92677318294,0.95587965188,0.96099090551,0.93875617156,0.88913286691,0.81562263861,0.7249599133,0.62628491011,0.52992170799,0.44595224704,0.38281578523,0.34616235521,0.33814733519,0.35727912692,0.39883642354,0.4557730436,0.51994494575,0.58344114822,0.63978735547,0.68481998093,0.71709287481,0.73776676721,0.75002560998,0.7581473756,0.7664148042,0.77807465329,0.79453943367,0.81497740353,0.83636435422,0.85398765061,0.86231340306,0.85606457432,0.83132105237,0.78644752422,0.72268163202,0.64426885165,0.55810329378,0.4729139399,0.39811125469,0.34246773019,0.31283799552,0.31312368685,0.34365421513,0.40109119649,0.47888103682,0.56819031595,0.65917740719,0.7423956879,0.81009980047,0.85724203045,0.88199921359,0.88575278989,0.87254111239,0.84809626039],[1.0,0.98453691535,0.94005058575,0.87195767203,0.78836240677,0.69883768115,0.61301999147,0.5392527373,0.48349843415,0.44868813495,0.43459618569,0.43823553727,0.45468005221,0.47815094163,0.50316582669,0.52554622671,0.54311141509,0.55594667813,0.56621098142,0.57752968882,0.59408914723,0.61960052402,0.6563226512,0.70432459791,0.7611297891,0.82182069195,0.87960603023,0.92677318294,0.95587965188,0.96099090551,0.93875617156,0.88913286691,0.81562263861,0.7249599133,0.62628491011,0.52992170799,0.44595224704,0.38281578523,0.34616235521,0.33814733519,0.35727912692,0.39883642354,0.4557730436,0.51994494575,0.58344114822,0.63978735547,0.68481998093,0.71709287481,0.73776676721,0.75002560998,0.7581473756,0.7664148042,0.77807465329,0.79453943367,0.81497740353,0.83636435422,0.85398765061,0.86231340306,0.85606457432,0.83132105237,0.78644752422,0.72268163202,0.64426885165,0.55810329378,0.4729139399,0.39811125469,0.34246773019,0.31283799552,0.31312368685,0.34365421513,0.40109119649,0.47888103682,0.56819031595,0.65917740719,0.7423956879,0.81009980047,0.85724203045,0.88199921359,0.88575278989,0.87254111239,0.84809626039]],[[1.0,0.98453691535,0.94005058471,0.8719576155,0.78836147301,0.69882975468,0.6129761405,0.53907324271,0.48291188262,0.44708064901,0.43077410995,0.43015630275,0.43921736576,0.45097815379,0.45883599578,0.45781867977,0.44553054187,0.42263082672,0.39276731029,0.36198005289,0.33767505624,0.32733432728,0.33717065733,0.37094773109,0.42916547639,0.50875613771,0.60335385404,0.70410300603,0.80087757559,0.88371453372,0.94423170169,0.97680771457,0.97934327568,0.95348923485,0.90430817502,0.83942274724,0.76778558951,0.69826967204,0.63831095965,0.59282781442,0.56359275669,0.54915179378,0.54529184302,0.54596661017,0.54452019855,0.53500384873,0.51336772824,0.4783275267,0.43175429756,0.37851176623,0.32575837142,0.28182524599,0.25485680987,0.25144161334,0.27546036637,0.32733891141,0.40382676499,0.49833956211,0.60181777703,0.70397431238,0.79473989765,0.86567859996,0.91114577561,0.92900138063,0.92076710053,0.89121122876,0.84744078635,0.79765802913,0.74978692759,0.71019058032,0.68268384915,0.66799970668,0.66379711032,0.66521017802,0.66584588573,0.65905779761,0.6392737778,0.60314724643,0.55033497042,0.48377036604,0.40938523611],[1.0,0.98453625076,0.94001039323,0.87153798546,0.7862552137,0.69181767779,0.59512916796,0.50168651764,0.41562756425,0.3401056125,0.277389894,0.2285318542,0.19321929412,0.17055909014,0.16052204066,0.16464804812,0.18489185552,0.22129421898,0.27061684627,0.32733216907,0.38596493489,0.44238656301,0.49299221952,0.53333396621,0.55863461248,0.56649926612,0.55937023202,0.54404041434,0.52824762377,0.51711042911,0.51204201292,0.51213665867,0.51587727085,0.52151995264,0.52668562386,0.52881876583,0.52702386397,0.52382673743,0.52492459289,0.53655504084,0.56215270484,0.60055541456,0.64675733539,0.69430796076,0.73749725381,0.77208078965,0.79482020266,0.80317516897,0.79610096871,0.77539347215,0.74590076203,0.71355496375,0.68222765438,0.65184748772,0.61933810362,0.58139918738,0.53655846596,0.48501136217,0.42734393333,0.36438059936,0.298793329,0.23663451714,0.18654896162,0.156636318,0.15129215203,0.170251751,0.20977143337,0.26409348808,0.32590830481,0.38642021381,0.4364018092,0.46843366394,0.47895548976,0.46870670793,0.44156681735,0.40300589272,0.35912950533,0.31623962907,0.28029492681,0.25606419188,0.24636102126]]];
+const el=id=>document.getElementById(id);
+for(const [i,svg] of Array.from(document.querySelectorAll('.diag')).entries()){
+ let pos=[[18,61],[74,61],[130,i?19:61],[186,61],[242,61]];
+ let shape='<path d="M'+pos.join('L')+(i?'M74 61H186':'')+'"/>';
+ pos.forEach(([x,y],j)=>shape+='<circle class="'+(j===1?'setting':'')+'" r="14" cx="'+x+'" cy="'+y+'"/><text x="'+x+'" y="'+y+'">'+j+'</text>');
+ svg.innerHTML=shape;
+}
+let mode=0;
+function draw(){
+ const t=Number(el('t').value),v=curves[mode];
+ document.body.classList.toggle('on',!!mode);
+ el('on').setAttribute('aria-pressed',String(!!mode));el('off').setAttribute('aria-pressed',String(!mode));
+ el('clock').textContent=(t/8).toFixed(3);
+ ['a','b'].forEach((key,i)=>{
+   el(key).textContent=(100*v[i][t]).toFixed(2)+'%';
+   el(key+'Line').setAttribute('d','M'+v[i].map((y,j)=>[9*j,150-144*y]).join('L'));
+ });
+ ['x1','x2'].forEach(k=>el('cursor').setAttribute(k,t*9));
+ el('result').textContent=mode?'The predictions differ by '+(100*Math.abs(v[0][t]-v[1][t])).toFixed(2)+' percentage points at this time.':'The curves coincide. Every test confined to the two ends has the same outcome probabilities in these models.';
+ el('explain').textContent=mode?'Site 1 now has a fixed local field of +2X. At time 7.875, a majority of 13 fresh trials can distinguish these two models with under 0.86% error if each conditional probability is accurate to five percentage points. The models and calibration matter.':'A change of basis on the hidden qubits trades a local term for a link while preserving everything the ends can observe. A calibrated field inside the network can break that equivalence.';
+}
+el('on').onclick=()=>{mode=1;draw()};el('off').onclick=()=>{mode=0;draw()};el('t').oninput=draw;el('reset').onclick=()=>{el('t').value=63;draw()};draw()
+</script></html>

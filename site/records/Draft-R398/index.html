@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What does a record cost? · The Bounded Observer</title>
+<style>
+:root{--ink:#142e32;--paper:#f6f5ef;--w:#fffefa;--rule:#c9d3cd;--teal:#00665e;--rust:#a33c1d;--pale:#deeae5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 system-ui,sans-serif}
+main{max-width:1040px;margin:auto;padding:30px 26px}
+header,footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:14px}
+header{letter-spacing:.09em;text-transform:uppercase;border-bottom:2px solid;padding-bottom:18px}
+h1,h2{font:normal 2em/1.12 Georgia,serif;letter-spacing:-.02em}
+h1{font-size:clamp(37px,6vw,69px);margin:28px 0 16px}
+h2{margin:0 0 10px;font-size:28px}
+p{margin:8px 0 18px;max-width:78ch}
+.lead{font:21px/1.45 Georgia,serif;max-width:70ch}
+.panel{display:grid;grid-template-columns:minmax(230px,1fr) 2fr;background:var(--w);border:1px solid var(--rule);margin:25px 0}
+aside,section{padding:24px;min-width:0}
+aside{border-right:1px solid var(--rule)}
+label{display:flex;align-items:center;gap:10px;justify-content:space-between;font-weight:600;font-size:15px}
+input[type=range]{accent-color:var(--teal);margin:12px 0 21px;width:100%;cursor:pointer}
+output,.stat{font-variant-numeric:tabular-nums}
+.stat{display:block;font:44px/1.3 Georgia,serif;color:var(--teal)}
+.caption,footer,small,figcaption{font-size:14px;line-height:1.45;color:#405c5c}
+figure{margin:12px 0}
+svg{display:block;width:100%;height:auto}
+a{color:var(--teal);text-underline-offset:3px}
+hr{border:0;border-top:1px solid var(--rule);margin:16px 0}
+button{display:block;cursor:pointer;background:var(--teal);color:white;border:0;padding:12px 17px;width:100%;font:600 16px system-ui;border-radius:3px}
+button[aria-pressed=true]{background:var(--rust)}
+.steps{display:grid;gap:0;grid-template-columns:1fr 1.17fr 1fr;margin:18px 0}
+.step{padding:17px;border-left:3px solid var(--teal);background:var(--pale);margin-right:6px}
+.step:last-child{margin-right:0}
+.step b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.07em;margin-bottom:6px}
+.bad{background:#fbe8df;border-color:var(--rust);color:#822d13}
+#mass{overflow-wrap:anywhere}
+#score{font-size:35px}
+footer{border-top:1px solid var(--rule);padding-top:18px;margin-top:28px}
+@media(max-width:760px){main{padding:20px 14px}.panel,.steps{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid var(--rule)}aside,section{padding:17px}.step{margin:0 0 6px}h2{font-size:25px}}
+</style>
+<meta name="description" content="Erasing the last copy of a hidden bit cuts the best possible entanglement fidelity to at most half. Keeping it allows perfect recovery in the example.">
+<!-- discovery:start -->
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/records/Draft-R398/">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/records/Draft-R398/">
+<meta property="og:title" content="What does a record cost? · The Bounded Observer">
+<meta property="og:description" content="Erasing the last copy of a hidden bit cuts the best possible entanglement fidelity to at most half. Keeping it allows perfect recovery in the example.">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What does a record cost? · The Bounded Observer">
+<meta name="twitter:description" content="Erasing the last copy of a hidden bit cuts the best possible entanglement fidelity to at most half. Keeping it allows perfect recovery in the example.">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta name="twitter:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/records/Draft-R398/",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/records/Draft-R398/",
+ "name": "What does a record cost? · The Bounded Observer",
+ "description": "Erasing the last copy of a hidden bit cuts the best possible entanglement fidelity to at most half. Keeping it allows perfect recovery in the example.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ },
+ "dateModified": "2026-12-30"
+}
+</script>
+<!-- discovery:end -->
+</head>
+<body><div style="font:500 14px/1.5 system-ui;padding:9px 4%;background:#123f38;color:white"><a style="color:white;text-decoration:underline" href="../../records.html#R398">← R398 · All studies</a> &nbsp; / &nbsp; <a style="color:white;text-decoration:underline" href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-30/Draft-R398/index.html">Source</a></div><aside style="font:500 15px/1.5 system-ui;padding:10px 4%;background:#faebcd;color:#152b34">Review draft · Model predictions. No physical trials reported.</aside>
+<main>
+<header><b>The Bounded Observer</b><span>R398 &nbsp;·&nbsp; Local research draft</span></header>
+<h1>What does a record cost?</h1>
+<p class="lead">A device has to recover an unknown quantum state. Halfway through, the input has gone and one bit tells the device what happened. What if that bit disappears?</p>
+<div class="panel">
+<aside>
+<h2>A missing bit</h2>
+<p class="caption">Both possible events occur equally often. The bit says whether the device must undo a flip.</p>
+<button type="button" id="erase" aria-pressed="false">Erase the record</button>
+<hr>
+<small>Best recovery fidelity</small>
+<strong class="stat" id="score">100%</strong>
+<small>Overlap with the original entangled pair</small>
+</aside>
+<section aria-live="polite">
+<h2 id="title">The device can undo the damage</h2>
+<div class="steps">
+<div class="step"><b>Launch</b>The sensor takes the event bit. The memory is blank.</div>
+<div class="step" id="mid"><b>Half a tick</b><span id="label">Only the memory still holds the bit.</span></div>
+<div class="step" id="end"><b>One tick</b><span id="result">The original state returns.</span></div>
+</div>
+<p id="why">With the memory intact, the device knows which transformation to reverse. Its fixed internal motion restores even a state entangled with a reference.</p>
+<small>The target is preserving an arbitrary qubit. Erasing the only copy leaves an equal mixture of a flip and no flip. The remaining state alone cannot reveal how to undo that mixture.</small>
+</section>
+</div>
+<div class="panel">
+<aside>
+<h2>Choose the task</h2>
+<p class="caption">Count the fewest transitions required for each change. Increase a distance only when the physical interactions rule out shortcuts.</p>
+<label for="m">Steps to arrival <output id="om">2</output></label>
+<input type="range" id="m" min="1" max="6" value="2" step="1">
+<label for="n">Steps to pending <output id="on">1</output></label>
+<input type="range" id="n" min="1" max="4" value="1" step="1">
+<label for="l">Arrival checks <output id="ol">2</output></label>
+<input type="range" id="l" min="1" max="7" value="2" step="1">
+<small>Each arrival check is a possible first inspection. The pending flag must also be clear at launch and one tick after the last check.</small>
+</aside>
+<section>
+<h2>Minimum energy range</h2>
+<small>Width × tick duration, in units of πℏ</small>
+<strong class="stat" id="width" aria-live="polite"></strong>
+<div id="terms" class="caption"></div>
+<figure>
+<svg id="bars" viewBox="0 0 540 208" role="img" aria-label="Predicted probabilities of the possible measured energies at minimum width"></svg>
+<figcaption id="description"></figcaption>
+</figure>
+<details><summary>Exact relative probabilities</summary><p id="mass"></p></details>
+</section>
+</div>
+<h2>What the device can and cannot tell us</h2>
+<p>The bars show the predicted probabilities if the device is built at exactly the smallest possible energy width. The same pattern can come from independent clocks or a connected network. The erasure test tells us whether the record matters to recovery. It leaves the installed energy levels unchanged.</p>
+<p>These controls evaluate equations for ideal finite quantum systems. No laboratory data are shown. Permitting errors, changing the timing or allowing additional direct interactions changes the problem.</p>
+<footer><span>Daniel John Murray · 30 December 2026</span><span><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-30/Draft-R398/Strip.md">Joint theorem</a> &nbsp;·&nbsp; <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-30/Draft-R398/Repair.md">Recovery</a> &nbsp;·&nbsp; <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-30/Draft-R398/Front.md">Imperfect arrival</a> &nbsp;·&nbsp; <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-30/Draft-R398/README.md">Study guide</a></span></footer>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const set=(id,str)=>{el(id).textContent=str};
+el('erase').onclick=()=>{
+ const gone=el('erase').getAttribute('aria-pressed')==='false';
+ el('erase').setAttribute('aria-pressed',String(gone));
+ for(const id of ['mid','end'])el(id).classList.toggle('bad',gone);
+ el('score').style.color=gone?'var(--rust)':'var(--teal)';
+ set('score',gone?'50%':'100%');
+ set('erase',gone?'Restore the record':'Erase the record');
+ set('title',gone?'No recovery can restore every state':'The device can undo the damage');
+ set('label',gone?'The only remaining event bit is erased.':'Only the memory still holds the bit.');
+ set('result',gone?'Some information has been lost.':'The original state returns.');
+ set('why',gone?'The device still moves at the same speed. No recovery using what remains can raise the overlap with the original entangled pair above one half.':'With the memory intact, the device knows which transformation to reverse. Its fixed internal motion restores even a state entangled with a reference.');
+};
+function convolve(a,b){
+ const c=Array(a.length+b.length-1).fill(0);
+ a.forEach((x,i)=>b.forEach((y,j)=>{c[i+j]+=x*y}));
+ return c;
+}
+function paint(){
+ const m=+el('m').value,n=+el('n').value,L=1+(+el('l').value);
+ set('om',m);set('on',n);set('ol',L-1);
+ let a=[1];
+ for(let k=0;k<m;k++)a=convolve(a,Array(L).fill(1));
+ for(let k=0;k<n;k++)a=convolve(a,[1,...Array(L-1).fill(0),1]);
+ const total=L**m*2**n, d=a.length-1,hi=Math.max(...a);
+ set('width',(2*d/L).toFixed(3));
+ set('terms',(2*m*(L-1)/L).toFixed(3)+' for arrival + '+2*n+' for the pending stage');
+ const w=510/a.length;
+ let s='<path d="M15 176H525" stroke="#92a5a0" /><g font-family="system-ui" font-size="15" fill="#405c5c"><text x="15" y="199">Lowest</text><text x="525" y="199" text-anchor="end">Highest</text><text x="270" y="199" text-anchor="middle">Energy</text></g>';
+ a.forEach((v,i)=>{
+   const h=148*v/hi;
+   s+='<rect x="'+(15+i*w+.09*w)+'" y="'+(176-h)+'" width="'+(.82*w)+'" height="'+h+'" fill="#00665e"><title>Level '+i+' · '+v+' / '+total+'</title></rect>';
+   if(a.length<13)s+='<text font-size="14" font-family="system-ui" fill="#142e32" x="'+(15+(i+.5)*w)+'" y="'+(169-h)+'" text-anchor="middle">'+v+'</text>';
+ });
+ el('bars').innerHTML=s;
+ set('description',a.length+' occupied energy levels. The tallest bar has probability '+(100*hi/total).toFixed(2)+'%.'+(a.length<13?' Divide each label by '+total+' for its probability.':''));
+ set('mass','From lowest to highest energy, divide the following numbers by '+total+' to obtain the probabilities. '+a.join(', ')+'.');
+}
+for(const k of ['l','m','n'])el(k).oninput=paint;
+paint();
+</script>
+</body>
+</html>

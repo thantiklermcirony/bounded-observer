@@ -1,0 +1,280 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[margin=24mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{fancyhdr,tikz}
+\definecolor{sea}{HTML}{006D67}
+\definecolor{ink}{HTML}{152D3B}
+\definecolor{rust}{HTML}{A64D21}
+\definecolor{muted}{HTML}{4C626B}
+\definecolor{light}{HTML}{EBF4EF}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={What can a clock tell us about itself?},pdfauthor={Daniel John Murray}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}\bfseries BOUNDED OBSERVER \hspace{5pt}/\hspace{5pt} R376}
+\fancyhead[R]{\small\sffamily\color{muted} MATHEMATICAL PHYSICS}
+\fancyfoot[L]{\small\sffamily\color{muted}Daniel John Murray \hspace{4pt} / \hspace{4pt} Research draft \hspace{4pt} / \hspace{4pt} 29 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\bfseries\thepage\ \,/\ \,12}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parskip}{5pt}\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{3pt}
+\renewcommand{\arraystretch}{1.13}
+\newcommand{\topic}[1]{\par\smallskip{\sffamily\bfseries\large\color{sea}#1\par}\nopagebreak}
+\newcommand{\start}[2]{\newpage{\sffamily\bfseries\small\color{rust}#1\par}\vspace{1pt}{\huge\bfseries\color{ink}#2\par}\vspace{2pt}}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{light}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\op}[1]{\left\lVert#1\right\rVert_{\rm op}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\subj}[1]{{\color{ink}\bfseries #1}}
+\newcommand{\refitem}[3]{\par\noindent\hangindent=14pt\hangafter=1\href{https://arxiv.org/abs/#1}{#2. \emph{#3}. arXiv #1.}}
+\newcommand{\Alg}{\mathcal D}
+\newcommand{\Lab}{\mathcal B}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\br}[2]{\{#1,#2\}_{\rm L}}
+\linespread{1.117}\begin{document}
+\color{ink}
+
+{\fontsize{25}{29}\selectfont\bfseries What can a clock tell us about itself?\par}
+{\Large\color{sea}A quantum sign, a shared rate and the order of events\par}
+\vspace{5pt}
+{\sffamily Daniel John Murray \hfill Independent researcher, Melbourne\par}
+{\small\sffamily \href{mailto:madmanmuzza15@gmail.com}{madmanmuzza15@gmail.com} \hfill Research draft \enspace $\cdot$ \enspace 29 December 2026\par}
+\medskip
+
+A light has two colours. A bell tells you when to look. The mechanism that changes the light can also change the timing of the bell. You keep the order of events and the colours you saw. What can those records establish about the machinery?
+
+\begin{center}\includegraphics[width=.995\linewidth]{figure.pdf}\end{center}
+
+\panel{\subj{Two exact conclusions.} In a class of stationary quantum jump models, the chance of matching after three rings is at least $3/8$. Equality selects a rotating two-level degree of freedom whose motion is coupled to the event intensity. In a second experiment with two independent sources, the chance that the next event comes from the same source is at least $1/2$. Equality selects a common constant rate. The sources can be different devices.}
+
+The sign test can succeed when the clock is irregular. The order test can succeed when a clock has no moving sign at all. Together they put a physical interpretation on an event count while leaving the absolute unit of time undetermined.
+
+\smallskip
+{\small\color{muted}\textbf{Scope.} These are conditional theorems. The real contraction theorem on page 3 is formalized in Lean. The physical reduction and extensions are written arguments for independent review. The examples are calculations. Page 11 compares a premise with a published emission measurement. No experiment was run here.\par}
+
+\start{01 \quad THE EXPERIMENT}{What enters the calculation}
+Use a finite quantum system. Its stationary state in the first proof is the normalized trace $\tau(X)=\Tr(X)/d$. The unobserved evolution has Heisenberg generator $D$, giving a unital completely positive semigroup that preserves $\tau$. A detected event acts by a completely positive gain map $J$. Define
+\[
+ JX=\sum_\alpha M_\alpha^\dagger X M_\alpha,\qquad
+ JI=J^*I=k,\qquad KX=(kX+Xk)/2 .
+\]
+Here $J^*$ is the trace adjoint. The identity $JI=J^*I$ requires the incoming and outgoing event fluxes to balance separately. The instantaneous event rate in state $\rho$ is $\Tr(\rho k)$. The total generator is $D+J-K$. All operators can act on the same physical system.
+
+\topic{Condition on an event}
+Let $R=K-D$ be invertible and $b=\tau(k)>0$. The no-event evolution $e^{-tR}$ is completely positive. The survival effect $e^{-tR}I$ decreases to zero, since its limit is in the kernel of $R$. By positivity this implies decay of the whole semigroup in finite dimension. Averaging over the time to the next event gives the unital map
+\[
+ E=\int_0^\infty e^{-tR}J\,dt=R^{-1}J .
+\]
+This use of jump count is related to jump-time evolution [1]. Our question concerns the converse inference from a few records.
+
+\topic{Read the same sign twice}
+At a typical event the post-event density is $k/\Tr k$. Measure $A=A^\dagger$ with $A^2=I$ using the projectors $(I\pm A)/2$ and the corresponding L\"uders update. Assume $A$ commutes with each $M_\alpha$. Wait for $n$ more events without reading the sign, then read it. The signed update of $X$ is $(AX+XA)/2$. The mean product of the two signs and their probability of agreement are
+\[
+ c_n=\frac{\tau(k A E^n A)}{b},\qquad p_n=(1+c_n)/2 .
+\]
+Unrecorded internal memory can persist between events. Typical-event sampling is an ensemble assumption. The first ring after an arbitrary starting time need not have that distribution.
+
+\start{02 \quad THE MATHEMATICAL CORE}{One correlation is enough}
+Use the real Hilbert space of Hermitian matrices with inner product $\tau(XY)$. Write $S=K^{1/2}$, with inverse $S^+$ on its range and zero elsewhere. On that range put
+\[
+ u=SA/\sqrt b,\quad H=SR^{-1}S,\quad U=2H-I,\quad V=S^+JS^+ .
+\]
+Cauchy--Schwarz on the lists $M_\alpha X$ and $Y M_\alpha$ gives
+$|\langle X,JY\rangle|\le\|SX\|\|SY\|$. Thus $J=SVS$ and $V$ is a contraction. Sign compatibility gives $Vu=u$ and $\|u\|=1$. For $W=R^{-1}Sz$,
+\[
+ \langle z,Hz\rangle=\langle RW,W\rangle
+   =\|SW\|^2-\langle DW,W\rangle\ge\|Hz\|^2,
+\]
+so $U$ is a contraction too. Substitution gives $c_n=\langle u,H(VH)^{n-1}u\rangle$.
+
+\topic{The inequality and its equality case}
+Now take any real contractions $U,V$ with $Vu=u$, $\|u\|=1$. Then $V^*u=u$. Set $x=VHu$, $y=V^*H^*u$. Both have inner product $c_1$ with $u$ and squared norm at most $c_1$. Expanding gives
+\[
+\begin{aligned}
+1+4c_3={}&\|x+y-u\|^2+\|y+Ux\|^2\\
+ &+2(c_1-\|x\|^2)+2(c_1-\|y\|^2)
+   +\|x\|^2-\|Ux\|^2 .
+\end{aligned}
+\]
+Every term is nonnegative. At zero let $v=Uu$. The two squares give $x+y=u$ and $Ux=-y$, hence $UVv=Vv-v-u$. Since $Vv-v$ is orthogonal to $u$,
+\[
+ 1+\|Vv-v\|^2=\|UVv\|^2\le 1.
+\]
+Thus $Vv=v$ and $Uv=-u$. Conversely these relations make $u,v$ orthonormal by contractivity on $u\pm v$, and give $c_3=-1/4$ by substitution.
+
+\panel{\subj{Formal scope.} The file \texttt{Force.lean} checks this abstract bound, its converse and estimates away from equality. The conversion from a physical event record to these real contractions is a separate mathematical step.}
+
+\start{03 \quad RETURN TO THE DEVICE}{From a plane to a quantum bit}
+An abstract quarter-turn alone need not be a quantum subsystem. We must recover operators on the apparatus. At the minimum set
+\[
+ A_*=\sqrt b\,R^{-1}S(u-v),\qquad B_*=\sqrt b\,R^{-1}S(u+v).
+\]
+Since $H(u-v)=u$ and $H(u+v)=v$, we have $SA_*=SA$, $SB_*=\sqrt b\,v$. Write $P$ for the support of $k$. Thus $A_*$ agrees with $A$ on both sides of $P$. It can differ on states where an event is impossible at that instant. The generator equations are
+\[
+ DA_*=KB_*,\qquad DB_*=-KA_*.
+\]
+Both operators have zero quadratic loss under $D$ by $u\perp v$, and under $J-K$ because $V$ fixes both vectors. For a trace-preserving unital generator $F$ with noise operators $L_j$, direct expansion gives
+\[
+ -2\langle X,FX\rangle=\sum_j\tau([L_j,X]^\dagger[L_j,X]).
+\]
+Every noise operator therefore commutes with both lifted observables. They commute with $k$ as well. On their products $D$ acts by the Hamiltonian commutator $i[H_0,\cdot]$.
+
+\topic{What if part of the apparatus is silent?}
+The defect $Z=A_*^2-I$ vanishes on both sides of $P$. Its commutator with $H_0$ has zero compression to $P$. Yet $DZ=k(A_*B_*+B_*A_*)$ is supported on $P$. Thus $DZ=0$, and $RZ=0$ implies $Z=0$. The anticommutator now vanishes on both sides of $P$. Its derivative $2k(B_*^2-A_*^2)$ gives the same argument. Finally $D(B_*^2-I)=0$ and $k(B_*^2-I)=0$ give $B_*^2=I$.
+
+\panel{The two sharp signs anticommute. The second maps the positive eigenspace of the first unitarily onto its negative eigenspace. They are therefore a Pauli pair with possible hidden multiplicity. For $C=A_*+iB_*$ one has $EC=C/(1+i)$. After any sign read at an event the probability of the same sign $n$ events later is $(1+\operatorname{Re}[(1+i)^{-n}])/2$.}
+
+\start{04 \quad BACKACTION}{The clock can feel the measured system}
+Choose a basis with $A_*=Z\otimes I$ and $B_*=Y\otimes I$, using the Pauli matrices $X,Y,Z$. The commutation results put all jump operators on the hidden factor, with $k=I\otimes\kappa$. The Hamiltonian is forced to have the form
+\[
+ H_0=\tfrac12 X\otimes\kappa+I\otimes H_{\rm hid}.
+\]
+Indeed the first term gives exactly the two required commutators. Subtract it and the remainder commutes with both signs. Hidden dynamics may still change the future intensity. The two degrees of freedom need not be independent.
+
+\topic{Three models, one sign law}
+On two qubits take a single marked jump $I\otimes\sqrt{\kappa}$, the above Hamiltonian with $H_{\rm hid}=X/2$, and no other noise. All three cases below have the same mean rate two at the trace. The third has a zero-rate state that is mixed with an active state by the hidden Hamiltonian. Each sign sequence has the same conditional law at counted events.
+
+\begin{center}\includegraphics[width=.995\linewidth]{rates.pdf}\end{center}
+
+For $\kappa=\operatorname{diag}(1,3)$, prepare the hidden qubit in its positive $X$ state. Changing only the observed qubit from positive to negative $X$ changes the calculated mean time to the next event from $0.57895$ to $0.68421$. This additional preparation shows that the interaction really affects the clock.
+
+The bars above use a different experiment. Each compares two independent copies of the indicated model by recording the source of successive events. Page 7 derives the comparison for two devices of arbitrary, possibly different, dimensions.
+
+\start{05 \quad SEVERAL STREAMS}{Can different labels share one rate?}
+Suppose each event carries a label 1 or 2. Each label separately satisfies the balance and sign conditions on page 2, with $J_i,K_i,k_i$. Keep label 1 with probability $t$ and label 2 with probability $1-t$, using fresh independent coins. Other events still happen in the apparatus. The effective maps are
+\[
+\begin{aligned}
+ J_t&=tJ_1+(1-t)J_2,\qquad k_t=tk_1+(1-t)k_2,\\
+ D_t&=D+(1-t)(J_1-K_1)+t(J_2-K_2).
+\end{aligned}
+\]
+The total physical generator stays fixed. Use the corresponding typical retained event as the starting point. Keep the choice of $t$ fixed through the pair.
+
+\panel{\subj{Two settings.} Take $t=1/3$ and $s=2/3$, or any two distinct interior values. If three-event agreement reaches $3/8$ in both settings, then $k_1=k_2$ as operators. Both filtered experiments must satisfy the transience condition.}
+
+\topic{Proof}
+Both mixtures have the same support $P$ spanning the two intensity supports. Let $A_t,B_t$ and $A_s,B_s$ be the lifted operators from page 4. They commute with every marked jump, since all coefficients are positive. Put $W=A_t-A_s$. Then $PW=WP=0$, and
+\[
+ i[H_0,W]= k_t B_t-k_s B_s .
+\]
+The left side has zero compression to $P$. The right side lives on $P$. Thus $k_t B_t=k_s B_s$. Taking operator absolute values gives $k_t=k_s$ since the partners are commuting involutions with their respective rates. Subtraction forces $k_1=k_2$. Invertibility applied to the differences gives a common lifted pair.
+
+\topic{Why mix the labels?}
+Pure streams can visit disjoint parts of the apparatus and select different signs there. A two-qubit example in \texttt{Sharing.md} passes both pure tests but gives $42.46\%$ and $47.08\%$ in the mixtures. For $N$ labels, $N$ affinely independent interior settings suffice. Fewer settings leave a null direction even for scalar intensities.
+
+\start{06 \quad TWO INDEPENDENT DEVICES}{The next event has a source}
+Pool the labels of two independent stationary devices. At a typical event of the union let $p$ be the chance that the next event comes from the same device. The two generators can differ. Write $b_i$ for the ordinary mean rates in a common time parameter.
+
+\panel{\subj{Order theorem.}\quad
+$\displaystyle p\ge 1-\frac{\sqrt{b_1 b_2}}{b_1+b_2}\ge\frac12.$
+\quad Equality at $1/2$ holds exactly when both intensity operators are constant and equal in value.}
+
+For one device put $Y(t)=e^{-tR}I$, $S(t)=\tau(Y(t))$, $G(t)=\tau(kY(t))/b$. These are the no-event effect, the survival from an ordinary time and the survival just after an event. Then $S'=-bG$ and $\int_0^\infty G=1/b$. Integrate the negative derivative of $\|Y\|^2/2$ to get
+\[
+ \tfrac12-b\int_0^\infty G^2dt
+ =\int_0^\infty\!\left[\tau\big(k(Y-GI)^2\big)-\langle Y,DY\rangle\right]dt .
+\]
+Both terms inside the integral are nonnegative. At zero, $YP=PY=GP$ and all noise operators commute with $Y$. Differentiating at zero gives $k=rP$, where $r=-G'(0)$. Compressing the evolution to $P$ removes the Hamiltonian commutator, so $G'=-rG$. Its mean gives $r=b$. Since $b=r\tau(P)$, $P=I$. Conversely $k=bI$ gives exponential survival from every state.
+
+Given source $i$, its next interval has survival $G_i$, while the other device has independent residual survival $S_j$. Integrating $-G_i' S_j$ and averaging with weights $b_i/(b_1+b_2)$ gives
+\[
+ p=1-\frac{2b_1b_2}{b_1+b_2}\int_0^\infty G_1G_2\,dt .
+\]
+Cauchy--Schwarz and the energy bounds prove the theorem. Equality requires equal means and equality in both energy bounds. If a sign test also saturates, its Hamiltonian interaction on page 5 reduces to the qubit term $bX/2$ alone. The two experiments determine a shared pace, up to one multiplier.
+
+\start{07 \quad A NONUNIFORM STATIONARY STATE}{How to weight the observations}
+The flat trace need not be the physical ensemble. Suppose a faithful density $\rho$ is stationary under $D$. For each stream assume
+\[
+ [\rho,k_i]=0,\qquad J_{i*}(\rho)=\rho k_i .
+\]
+Here $*$ as a subscript denotes the Schr\"odinger dual. For the sign comparison require $[A,\rho k]=0$ for each effective intensity and keep the other physical hypotheses. The observed mean is then represented by the KMS inner product [3],
+\[
+ \langle X,Y\rangle_\rho=\Tr(\rho^{1/2}X^\dagger\rho^{1/2}Y),\qquad
+ \langle SA,SX\rangle_\rho=\Tr(\rho k A X).
+\]
+We summarize the proof in \texttt{Stationary.md}. Any unital completely positive map preserving the state contracts the quadratic forms of left and right multiplication by $\rho$ by the Schwarz inequality. It contracts their weighted harmonic means by minimizing the sum of the two weighted costs over decompositions of a vector. Averaging the harmonic forms with the arcsine measure gives the KMS metric. A zero infinitesimal loss has to vanish for every weight, including the two endpoints. Faithfulness then gives commutation with every noise operator.
+
+\topic{The jump step}
+Let $J^\sharp$ denote the KMS adjoint, which is completely positive with $J^\sharp I=k$. The generator on two blocks
+\[
+ (X,Y)\longmapsto (JY-KX,\ J^\sharp X-KY)
+\]
+preserves the equally weighted sum of the two stationary states. Its dissipativity gives $2\langle X,JY\rangle_\rho\le\|SX\|_\rho^2+\|SY\|_\rho^2$. Reciprocal scaling proves the contraction used on page 3. The equality argument now applies unchanged.
+
+\topic{What was checked}
+For 120 synthetic devices the direct probabilities and the stationary inner product agreed in 1,080 comparisons. Incorrectly using the flat metric gave a normalized jump norm as large as $3.87$, violating the assumed contraction. The order theorem permits weaker balance, as proved in \texttt{Order.md}.
+
+\start{08 \quad FINITE PRECISION}{What can an observer actually check?}
+No finite frequency establishes an exact equality. Put $\epsilon=1+4c_3=8(p_3-3/8)$. Projecting the two squares on page 3 onto $u$ gives
+\[
+ (2c_1-1)^2+4c_2^2\le\epsilon .
+\]
+Thus two earlier pair probabilities can be predicted with bounds from an interval on the third. For example $3/8\le p_3\le0.3752$ implies $p_1$ lies within $0.01$ of $0.75$ and $p_2$ within $0.01$ of $0.50$. These are ensemble statements. A uniform bound on later stationary pairs follows in \texttt{Forecast.md}. Hidden mechanisms can remain far apart when their records are close.
+
+\topic{An experiment using only event order}
+Compare two specified possibilities. In each, two independent devices run continuously. In the first both have constant rate $7/4$. In the second, each device has four hidden states and jumps between distinct states at rate $1/4$ per destination. Number the states $0,1,2,3$. A marked cycle $1\to2\to3\to1$ runs at rate one along its edges. Additional marked self-events have rates one and three at states 2 and 3. The event rates are $(0,1,2,4)$ with the same mean $7/4$. A qubit turning at that instantaneous speed gives the same event-indexed sign law as the constant device.
+
+\panel{\subj{Keep 701 successive source labels.} Count how often the next label equals its predecessor. Choose the variable model at 386 or more repeats out of 700. For this specific pair the two error probabilities are below $0.003621$ and $0.003810$.}
+
+The constant case gives a binomial tail. In the variable case the repeated labels are dependent. A $16$-state transition matrix weights each repeat by $0.81$. A positive vector bounds the resulting moment uniformly over starting states. The explicit vector, the proof and the integer arithmetic are in \texttt{Pulse.md} and \texttt{pulse.py}. This comparison requires no resetting of the clocks. It is a proposed test of two mathematical models.
+
+\start{09 \quad INTERVENTION}{What changes when we look?}
+A classical device can match every passive pair comparison. Let a pointer start uniformly on four slots marked $+,+,-,-$. At each event it advances one slot with probability $1/2$, otherwise it stays. A read simply reports the sign. After $j$ advances, the overlap of the signs with their starting values is $\cos(\pi j/2)$. Averaging over the binomial number of advances gives
+\[
+ 2^{-n}\sum_{j=0}^{n}\binom nj\cos(\pi j/2)
+   =\operatorname{Re}\left[\left(\frac{1+i}{2}\right)^n\right].
+\]
+This is exactly the pair law on page 4. The pointer can change sign at a jump, outside the compatibility hypothesis. An observer with no knowledge of the inner mechanism still faces this alternative.
+
+\topic{Choose the schedule after the first reading}
+Toss a fair independent coin. On heads read the sign at each of the next three events. On tails read it only at the third. Compare the initial and final signs. The exact rotating mechanism predicts agreement with probability $3/8$ on tails. On heads it gives $(1+(1/2)^3)/2=9/16$ because every read prepares the next conditional sign distribution.
+
+\panel{\subj{A proposed test.} Score one point for agreement on heads or disagreement on tails. For any mechanism where the choice leaves the joint sign and event path unchanged, the chance of a point is $1/2$. For the rotation it is $19/32$. At 420 or more points in 768 trials favour the intervention response. The two error probabilities are below $0.519\%$ and $0.380\%$ under the conditional hypotheses in \texttt{Read.md}.}
+
+\topic{The limit of the conclusion}
+After a read let the classical device redraw its pointer uniformly among the two positions of the reported sign. This reproduces every subsequent conditional transition, hence all adaptive sequences of these sign readings. The experiment distinguishes noninvasive records from disturbance [6,7]. It cannot exclude every invasive classical mechanism.
+
+\start{10 \quad AN EMPIRICAL BOUNDARY}{Where a real source leaves the model}
+If the detected stream separately preserves the stationary state after accounting for its loss, the immediate conditional event rate divided by the ordinary rate satisfies
+\[
+ g^{(2)}(0^+)=\frac{\Tr(k J_*(\rho))}{b^2}
+   =\frac{\Tr(\rho k^2)}{b^2}\ge 1 .
+\]
+The self-count is excluded. This is an intensity correlation, distinct from the sign comparison. It can rule out a premise before one tries the experiment.
+
+\panel{\subj{A published check.} Kim and colleagues [4, Fig.~4c] report a fitted $g^{(2)}(0)=0.40\pm0.02$ for a selected emission line under continuous-wave excitation. Taking that estimate as the ideal zero-delay limit excludes separate balance for the recorded channel. Antibunching is an established effect [5].}
+
+Write $\Delta=J_*(\rho)-(k\rho+\rho k)/2$. The normalized projection $-\Tr(k\Delta)/b^2$ must be at least $1-g^{(2)}(0^+)$. At the fitted central value it is at least $0.60$. This reuses a published estimate. Detector response, filtering and dead time matter. We have no raw-count replication, and the original study did not test the sign or order theorem.
+
+\topic{What remains without separate balance}
+Keep only stationarity of the total generator, transience and independent devices. For identical copies the repeat deficit obeys
+\[
+ \max(0,1/2-p)\le\|\Delta\|_1/(2b).
+\]
+The unbalanced energy identity in \texttt{Exposure.md} proves this and a two-device extension. Two serial exponential stages with only the second transition recorded give $p=3/8$. With stage rate $\sqrt3$ and a unit angular frequency, three-ring sign agreement is $37/128$, below the page 3 threshold.
+
+\topic{A second failure}
+Two Poisson streams driven by the same random intensity path retain fair independent labels conditional on that path. The order test can miss all their shared fluctuations. The hypothesis of independent devices has real content.
+
+\start{11 \quad INTERPRETATION}{What the observer has learned}
+A person who has only a sign and a bell can learn a relative law of motion within the model. That same person cannot tell from those signs alone whether the mechanism ever slows down. Recording which device rings next can make that difference observable. If both devices share the same change of pace, even this comparison can lose the distinction.
+
+This is one reason to describe a physical law together with the records that could establish it. In the calculation, equality turns a few scalar probabilities into operator constraints. What stays free includes the unit of time, the dynamics of unobserved degrees of freedom and in general the apparatus that makes the records. A spatial geometry has played no role. No claim about spatial curvature follows.
+
+\topic{Where the larger programme stands}
+The calculation starts with a finite quantum Markov model, a stationary preparation and particular instruments. It does not derive their existence, select the matter or fields of our world, give a gravitational law or explain subjective experience. The immediate theoretical question is how much of the comparison can be earned by an observer who cannot import independent clocks and balanced channels.
+
+\topic{Sources and relation to earlier work}
+{\small
+[1] \href{https://doi.org/10.1103/PhysRevA.104.062212}{C. Gneiting, A. V. Rozhkov and F. Nori. Jump-time unraveling of Markovian open quantum systems. Phys. Rev. A 104, 062212 (2021).} Event-count evolution.\par
+[2] \href{https://arxiv.org/abs/2406.19450}{K. Prech et al. Optimal time estimation and the clock uncertainty relation for stochastic processes. arXiv:2406.19450.} Related limits on estimating elapsed time.\par
+[3] \href{https://arxiv.org/abs/2303.15949}{M. Vernooij and M. Wirth. Derivations and KMS-Symmetric Quantum Markov Semigroups. arXiv:2303.15949.} Inner-product background.\par
+[4] \href{https://doi.org/10.1038/s41467-024-50653-x}{G. Kim et al. Confinement of excited states in two-dimensional, in-plane, quantum heterostructures. Nature Communications (2024).}\par
+[5] \href{https://doi.org/10.1103/PhysRevLett.39.691}{H. J. Kimble, M. Dagenais and L. Mandel. Photon antibunching in resonance fluorescence. Phys. Rev. Lett. 39, 691 (1977).}\par
+[6] \href{https://doi.org/10.1103/PhysRevLett.54.857}{A. J. Leggett and A. Garg. Quantum mechanics versus macroscopic realism. Phys. Rev. Lett. 54, 857 (1985).}\par
+[7] \href{https://doi.org/10.1103/PhysRevA.87.052115}{J. Kofler and \v{C}. Brukner. Condition for macroscopic realism beyond the Leggett--Garg inequalities. Phys. Rev. A 87, 052115 (2013).}\par}
+{\small\color{muted}AI-assisted working paper. The companion notes contain derivations, failures and replay instructions. No assertion of priority or external validation is made.\par}
+\end{document}

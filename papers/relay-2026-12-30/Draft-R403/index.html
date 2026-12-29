@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What goes unread? · Bounded Observer R403</title>
+<meta name="description" content="An interactive comparison of complete and partial measurements in a two-qubit model. Explore the repeating clock, the rotation left by partial readings and a proposed classical-memory test.">
+<style>
+:root{--ink:#122f39;--quiet:#45606a;--teal:#006d62;--ice:#9af3d8;--gold:#ffd38b;--rust:#a54023;--paper:#f5f3eb;--white:#fffefa;--line:#bdc8c3;--dark:#103540;--mono:ui-monospace,Consolas,monospace;--pad:clamp(18px,2.8vw,34px)}
+*{box-sizing:border-box}
+html{background:var(--paper);color:var(--ink);font:16px/1.52 system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;scroll-padding-top:12px}
+body{max-width:1220px;margin:0 auto;padding:0 clamp(15px,4.3vw,58px)}
+p{margin:0 0 .88em;max-width:72ch}
+a{color:var(--teal);text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+button, input{font:inherit;accent-color:var(--teal)}
+button{min-height:44px;padding:.5em .85em;border-radius:4px;border:1px solid #90a7a3;color:var(--ink);background:transparent;cursor:pointer;font-weight:650;font-size:.94rem}
+button:hover:not(:disabled){background:#d9ece6;border-color:var(--teal)}
+button:disabled{opacity:.4;cursor:default}
+button.primary{background:var(--teal);border-color:var(--teal);color:white}
+button.primary:hover:not(:disabled){background:#004d43}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #bc5630;outline-offset:4px}
+input[type=range]{display:block;width:100%;margin:0;cursor:pointer;min-width:0;height:42px}
+h1,h2,h3,figure{margin:0}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;text-wrap:balance}
+h1{font-size:clamp(3.25rem,7.6vw,6.1rem);line-height:1;letter-spacing:-.05em}
+h2{font-size:clamp(2.05rem,3.7vw,3.15rem);line-height:1.06;letter-spacing:-.037em;margin-bottom:.38em}
+h3{font-size:clamp(1.65rem,2.6vw,2.2rem);line-height:1.1;letter-spacing:-.025em;margin-bottom:.36em}
+.small,.caption,figcaption{font-size:.88rem;line-height:1.52;color:var(--quiet)}
+.flag,.index{font-size:.74rem;font-weight:750;line-height:1.5;letter-spacing:.135em;text-transform:uppercase;color:var(--teal)}
+.flag{display:flex;gap:.68em;align-items:center;margin:0 0 .95rem}
+.flag i{height:8px;width:8px;display:inline-block;border-radius:50%;background:currentColor}
+.header,footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px 24px;padding:21px 0 16px}
+.header{border-bottom:2px solid var(--ink)}
+.mast{display:flex;align-items:center;gap:10px;font-weight:750;letter-spacing:.105em;font-size:.77rem}
+.mast svg{width:36px;color:var(--teal)}
+nav{display:flex;gap:8px 20px;flex-wrap:wrap;font-size:.85rem;font-weight:600}
+nav a{color:var(--ink);text-decoration:none}
+nav a:hover{text-decoration:underline}
+.intro{display:grid;grid-template-columns:1.04fr .96fr;align-items:center;gap:20px;padding:clamp(25px,3.2vw,38px) 0 28px}
+.intro p{font-size:clamp(1.04rem,1.47vw,1.2rem);line-height:1.5;margin:0}
+.intro h1{font-size:clamp(3rem,6vw,5rem)}
+.intro .caption{display:block;margin-top:.7em}
+.duo,.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.7vw,22px)}
+.board{padding:var(--pad);background:var(--white);border:1px solid var(--line);border-radius:9px}
+.read{display:flex;flex-direction:column;min-width:0}
+.read p{margin-bottom:0}
+.read .lead{min-height:4.5em}
+.read .exhibit{flex:1;display:flex;align-items:center;justify-content:center;margin:12px 0}
+.read .detail{border-top:1px solid var(--line);padding-top:15px;margin-top:16px;font-size:.91rem}
+@media(min-width:851px){.read .detail{min-height:8em}.instructions{grid-template-rows:1fr 1fr}.rail{display:flex;flex-direction:column;justify-content:space-between}}
+@media(min-width:1100px){.read .detail{min-height:6.5em}}
+.detail strong{display:block;font-size:1.03rem;margin-bottom:4px}
+.night{background:var(--dark);color:#fffefa;border-color:var(--dark)}
+.night .caption,.night .small{color:#c8dfe2}
+.night .flag,.night .detail strong,.night .value{color:var(--ice)}
+.night .detail,.night .prob{border-color:#50727a}
+.night input{accent-color:var(--ice)}
+.night button{color:#f8fffd;border-color:#698b90}
+.night button:hover:not(:disabled){background:#255662;border-color:var(--ice)}
+.night :focus-visible{outline-color:var(--gold)}
+.night a{color:var(--ice)}
+.figuretitle{display:flex;justify-content:space-between;font-size:.9rem;font-weight:650;align-items:center;gap:8px;margin-bottom:5px}
+.value{font:600 1.03rem var(--mono);color:var(--teal)}
+.picker{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:14px;align-items:center}
+.picker button{font-size:1.25rem;line-height:1;padding:0;height:44px}
+.axis{display:flex;justify-content:space-between;margin:0 58px 2px;font:.78rem var(--mono);color:var(--quiet)}
+.night .axis{color:#c8dfe2}
+.matrix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;align-items:stretch}
+.cell{background:#f5f6f1;border:1px solid #d4ded9;display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px 4px;padding:13px 14px;border-radius:5px}
+.cell .signs{font:1.25rem var(--mono);font-weight:650;letter-spacing:.12em}
+.cell .percent{font:1.4rem Georgia,serif;color:var(--teal)}
+.cell .caption,.cell .strip{grid-column:1/-1}
+.cell .strip{background:#dce4df;height:6px;border-radius:4px;overflow:hidden}
+.cell .strip i{display:block;background:var(--teal);height:100%}
+.cell[data-peak=true]{background:#dbf0e7;border-color:#549889}
+.dialwrap{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(110px,1fr);align-items:center;gap:14px;width:100%}
+svg{display:block;max-width:100%}
+#dial{width:100%;overflow:visible}
+#dial text{font:13px var(--mono);fill:#dbebe9}
+.dialwrap dl{margin:0}
+.dialwrap dt,.sample dt{font-size:.85rem}
+.dialwrap dd,.sample dd{font:clamp(1.56rem,2.65vw,2.19rem)/1.1 Georgia,serif;letter-spacing:-.02em;margin:3px 0 13px;color:var(--ice)}
+.dialwrap dd:last-child{margin-bottom:0;color:var(--gold)}
+#correlation{color:var(--gold)}
+.note{font-size:.93rem;max-width:none;padding:17px 0 0;margin:0}
+.chapter{margin-top:clamp(32px,4vw,58px);padding-top:26px;border-top:1px solid #93a8a5}
+.rowtitle{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:15px}
+.rowtitle h2{margin:0}
+.rowtitle .index{font-family:var(--mono);letter-spacing:.05em}
+.description{font-size:1.04rem;margin-bottom:20px;max-width:86ch}
+.instructions{display:grid;align-content:start;gap:12px}
+.rail{background:var(--white);border:1px solid var(--line);border-left:4px solid var(--line);padding:17px 20px;border-radius:4px}
+.rail.active{border-color:var(--teal);background:#e8f4ee}
+.rail.complete{background:#eef1ee;color:#47605e}
+.rail header{display:flex;align-items:baseline;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.rail header strong{font-size:1.08rem}
+.stops{display:flex;justify-content:space-between;position:relative;margin:14px 2px 10px}
+.stops:before{content:"";position:absolute;top:16px;left:9%;right:9%;border-top:2px solid #b7c8c4}
+.stops span{display:flex;align-items:center;flex-direction:column;gap:5px;position:relative;min-width:20%;font-size:.74rem;color:var(--quiet)}
+.stops b{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:600 15px var(--mono);background:var(--white);border:1px solid #a5b7b3}
+.stops .readAt b{background:var(--teal);color:white;border-color:var(--teal)}
+.rail .outcome{display:flex;justify-content:space-between;font-size:.84rem;font-weight:600;gap:8px}
+.sample{display:flex;flex-direction:column;gap:12px}
+.sample dl{display:flex;flex-wrap:wrap;gap:8px 28px;margin:0}
+.sample dd{color:var(--teal);margin-bottom:0}
+.sample .flag{margin:0}
+.sample p{margin:0}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+.actions button{flex-grow:1}
+#tryMessage{border-left:3px solid var(--teal);padding-left:12px;min-height:4.55em}
+details{border-top:1px solid var(--line);padding:16px 0 0;margin-top:21px;color:var(--quiet)}
+details p{margin:.7em 0;max-width:90ch}
+summary{cursor:pointer;font-weight:700;color:var(--ink)}
+summary::marker{color:var(--teal)}
+
+.scoregrid{display:grid;grid-template-columns:1fr .77fr 1fr;align-items:stretch;text-align:center}
+.scoregrid div{display:flex;flex-direction:column;justify-content:center;gap:6px;padding:16px;border-right:1px solid var(--line)}
+.scoregrid div:last-child{border:none}
+.scoregrid span{font-weight:600;font-size:.93rem}
+.scoregrid b{font:clamp(1.65rem,3.8vw,3.3rem)/1.1 Georgia,serif;color:var(--rust)}
+.scoregrid .cut{background:#ecefe9}
+.scoregrid .cut b{color:var(--ink)}
+.scoregrid .model b{color:var(--teal)}
+#comparison .board{padding:10px}
+.verdict{display:grid;grid-template-columns:auto 1fr;gap:14px 22px;margin-top:18px;align-items:center}
+.verdict strong{font:clamp(1.6rem,2.8vw,2.35rem) Georgia,serif;line-height:1.15}
+.verdict p{margin:0}
+.graph{max-width:100%;align-self:center;font-size:1rem}
+.graph svg{width:100%;overflow:visible}
+.graph svg text{font:12px var(--mono);fill:var(--quiet)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 15px;margin-bottom:5px;font-size:.86rem}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend span:before{content:"";width:22px;border-top:3px solid var(--rust)}
+.legend span:first-child:before{border-top:2px dashed var(--teal)}
+#inverse .board{align-items:center;gap:clamp(18px,3.5vw,42px)}
+.formula{font:1.08rem/1.45 Georgia,serif;color:var(--ink)}
+#onset{border-left:3px solid var(--rust);padding-left:13px;font-weight:650}
+.references{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:22px}
+.references h3{font-size:1.5rem}
+.references a{display:block;padding:5px 0;font-size:.92rem}
+footer{border-top:2px solid var(--ink);margin:27px 0 10px;font-size:.83rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (max-width:990px){
+ .intro{grid-template-columns:1fr;gap:13px;padding:25px 0}
+ .intro p{max-width:80ch}
+ .cell{padding:12px 10px}
+ .dialwrap{gap:7px}
+}
+@media(max-width:850px){
+ body{max-width:720px}
+ .duo,.pair{grid-template-columns:1fr}
+ .read .lead{min-height:0}
+ .matrix{gap:10px}
+ .cell{padding:12px 15px}
+ .dialwrap{max-width:500px;gap:22px;grid-template-columns:minmax(0,1.4fr) minmax(115px,1fr)}
+ .dialwrap dd{font-size:2.1rem}
+ .dialwrap dt{font-size:.95rem}
+ .references{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .header{padding:16px 0}
+ #tryMessage{min-height:0}
+ .scoregrid div{padding:15px 8px}
+ .scoregrid span{font-size:.86rem}
+}
+@media(max-width:540px){
+ html{font-size:15px}
+ .header{gap:10px}
+ nav{width:100%;justify-content:space-between;gap:4px 10px}
+ .intro h1{font-size:clamp(2.6rem,10.5vw,3.65rem)}
+ .intro{padding:22px 0}
+ .intro p{font-size:1.1rem}
+ .matrix{gap:7px}
+ .cell{padding:11px 9px;gap:6px 2px}
+ .cell .percent,.cell .signs{font-size:1.16rem}
+ .cell .caption{font-size:.8rem}
+ .dialwrap{gap:12px;grid-template-columns:minmax(0,1.5fr) minmax(96px,1fr)}
+ .dialwrap dt{font-size:.8rem}
+ .dialwrap dd{font-size:1.55rem}
+ .rail{padding:14px}
+ .verdict,.references{grid-template-columns:1fr}
+ .scoregrid{grid-template-columns:1fr;text-align:left}
+ .scoregrid div{border-right:none;border-bottom:1px solid var(--line);flex-direction:row;align-items:center;justify-content:space-between;gap:8px;padding:15px 10px}
+ .scoregrid b{white-space:nowrap;font-size:1.67rem}
+ .scoregrid span{font-size:.95rem}
+ #inverse .board{padding:16px}
+ .graph svg text{font-size:14px}
+ .flag{letter-spacing:.09em}
+ .stops{margin:12px 0}
+ .stops span{font-size:.7rem}
+ .mast{font-size:.73rem}
+}
+@media print{
+ body{background:white;max-width:none;padding:0}
+ .read,.board,.rail,.scoregrid,.graph{break-inside:avoid}
+ button,input,nav,.axis{display:none}
+ *{print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header class="header">
+ <div class="mast">
+  <svg viewBox="0 0 42 28" aria-hidden="true"><circle cx="14" cy="14" r="12.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="28" cy="14" r="12.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M1 14h40" stroke="currentColor"/><circle cx="21" cy="14" r="3" fill="currentColor"/></svg>
+  BOUNDED OBSERVER &nbsp; / &nbsp; R403
+ </div>
+ <nav aria-label="In this exhibit"><a href="#round">Try a round</a><a href="#comparison">The test</a><a href="#inverse">Inference</a><a href="#proofs">Proofs</a></nav>
+</header>
+<main>
+ <div class="intro">
+  <h1>What goes unread?</h1>
+  <div>
+   <p>Two qubits give two signs, A and B. Read both every time, and a classical device with 16 states can reproduce the record on this timing grid. Leave B unread at selected times, and 16 states no longer suffice under the same memory rules.</p>
+   <span class="caption">Interactive mathematical model · No laboratory measurements</span>
+  </div>
+ </div>
+ <noscript><p>Enable JavaScript for the interactive calculations. The linked proofs and test design are readable without it.</p></noscript>
+ <div class="duo" id="clocks">
+  <section class="board read" aria-labelledby="fullHeading">
+   <div class="flag"><i></i> Complete reading</div>
+   <h2 id="fullHeading">Read A and B</h2>
+   <p class="lead">Start at <b>+ +</b>. Let the device run for a chosen number of ticks, then read both signs again. The four possible answers have these probabilities.</p>
+   <div class="exhibit">
+    <div class="matrix" role="group" aria-label="Probabilities of the next pair" id="outcomes">
+     <div class="cell"><span class="signs" aria-label="Plus plus">++</span><span class="percent"></span><span class="strip" aria-hidden="true"><i></i></span><span class="caption">Both repeat</span></div>
+     <div class="cell"><span class="signs" aria-label="Plus minus">+−</span><span class="percent"></span><span class="strip" aria-hidden="true"><i></i></span><span class="caption">B flips</span></div>
+     <div class="cell"><span class="signs" aria-label="Minus plus">−+</span><span class="percent"></span><span class="strip" aria-hidden="true"><i></i></span><span class="caption">A flips</span></div>
+     <div class="cell"><span class="signs" aria-label="Minus minus">−−</span><span class="percent"></span><span class="strip" aria-hidden="true"><i></i></span><span class="caption">Both flip</span></div>
+    </div>
+   </div>
+   <div class="figuretitle"><label for="ticks">Free ticks before reading</label><output class="value" id="tickCount" for="ticks">1</output></div>
+   <div class="picker">
+    <button id="tickDown" aria-label="One fewer free tick">−</button>
+    <input type="range" id="ticks" min="0" max="12" value="1" step="1">
+    <button id="tickUp" aria-label="One more free tick">+</button>
+   </div>
+   <div class="axis" aria-hidden="true"><span>0</span><span>4</span><span>8</span><span>12</span></div>
+   <div class="detail"><strong>4 sign pairs × 4 tick positions = 16 states</strong>The pattern repeats every four ticks. A simulator can store the last pair and restart its counter after each reading.</div>
+   <span id="tickSpeech" class="sr" aria-live="polite"></span>
+  </section>
+  <section class="board read night" aria-labelledby="partialHeading">
+   <div class="flag"><i></i> Partial reading</div>
+   <h2 id="partialHeading">Leave B unread</h2>
+   <p class="lead">Start at <b>+ +</b> again. Read only A during <a href="#round">two steps with retries</a>. Each completed round turns the arrow by 109.47°. Read B at the end.</p>
+   <div class="exhibit">
+    <div class="dialwrap">
+     <svg id="dial" viewBox="0 0 248 230" role="img" aria-labelledby="dialTitle">
+      <title id="dialTitle">Direction predicting the final B reading</title>
+      <g fill="none" stroke="#60848b"><circle cx="124" cy="112" r="89"/><circle cx="124" cy="112" r="59" stroke-dasharray="2 6" opacity=".65"/>
+       <path d="M27 112h194M124 15v194"/></g>
+      <g id="marks" stroke="#83a8ad"></g>
+      <g id="prior"></g>
+      <path id="lastArc" stroke="#9af3d8" stroke-width="2" fill="none"/>
+      <path id="shade" fill="#9af3d8" fill-opacity=".09"/>
+      <line id="drop" stroke="#ffd38b" stroke-width="1.7" stroke-dasharray="3 4"/>
+      <line id="projection" stroke="#ffd38b" stroke-width="3.5" stroke-linecap="round"/>
+      <line id="needle" x1="124" y1="112" stroke="#9af3d8" stroke-width="2.5" stroke-linecap="round"/>
+      <circle id="tip" r="5.4" fill="#9af3d8" stroke="#103540" stroke-width="1.5"/>
+      <circle cx="124" cy="112" r="3.5" fill="#f8fcfa"/>
+      <circle id="foot" r="3.5" fill="#ffd38b"/>
+      <text x="1" y="116">−1</text><text x="230" y="116">+1</text>
+     </svg>
+     <dl><dt>Direction</dt><dd id="angle"></dd><dt>B repeats</dt><dd id="repeat"></dd><dt>Correlation</dt><dd id="correlation"></dd></dl>
+    </div>
+   </div>
+   <div class="figuretitle"><label for="rounds">Completed rounds</label><output class="value" id="roundCount" for="rounds">1</output></div>
+   <div class="picker">
+    <button id="roundDown" aria-label="One fewer completed round">−</button>
+    <input type="range" id="rounds" min="0" max="32" value="1" step="1">
+    <button id="roundUp" aria-label="One more completed round">+</button>
+   </div>
+   <div class="axis" aria-hidden="true"><span>0</span><span>8</span><span>16</span><span>24</span><span>32</span></div>
+   <div class="detail"><strong>Try 10 rounds for a near return.</strong>The gold line gives the mean product of B’s first and last signs. Dots mark earlier rounds. The arrow predicts B.</div>
+   <span id="roundSpeech" class="sr" aria-live="polite"></span>
+  </section>
+ </div>
+ <p class="note">The two controls explore separate experiments. Both use the same motion and tick length. Free ticks and completed rounds cost different amounts of time. <a href="History.md">Complete record law</a> · <a href="Ticks.md">Why 16 states?</a></p>
+
+ <section class="chapter" id="round">
+  <div class="rowtitle"><h2>How a round turns the arrow</h2><span class="index">01 / Try the instructions</span></div>
+  <p class="description">Each attempt lasts four ticks. Read A partway through and again at the end. Ignore the middle answer. If A finishes unchanged, try the same instruction again. A flip moves you on. B stays unread.</p>
+  <div class="pair">
+   <div class="instructions">
+    <div class="rail active" id="railF">
+     <header><strong>F &nbsp; Middle read at tick 2</strong><span class="small">50% chance of a flip</span></header>
+     <div class="stops"><span><b>1</b>Wait</span><span class="readAt"><b>2</b>Read A</span><span><b>3</b>Wait</span><span class="readAt"><b>4</b>Read A</span></div>
+     <div class="outcome"><span id="stageF">Next instruction</span><span id="countF">0 attempts</span></div>
+    </div>
+    <div class="rail" id="railG">
+     <header><strong>G &nbsp; Middle read at tick 1</strong><span class="small">37.5% chance of a flip</span></header>
+     <div class="stops"><span class="readAt"><b>1</b>Read A</span><span><b>2</b>Wait</span><span><b>3</b>Wait</span><span class="readAt"><b>4</b>Read A</span></div>
+     <div class="outcome"><span id="stageG">Waiting for F</span><span id="countG">0 attempts</span></div>
+    </div>
+   </div>
+   <div class="board sample">
+    <div class="flag">One round from the start</div>
+    <dl><div><dt>Current A</dt><dd id="nowA">+</dd></div><div><dt>Free ticks used</dt><dd id="totalTicks">0</dd></div><div><dt>Direction</dt><dd id="nowAngle">0°</dd></div></dl>
+    <p id="tryMessage" role="status">Start with instruction F. If A flips, the arrow will reflect to 180°. If A repeats, the arrow will stay put.</p>
+    <div class="actions"><button class="primary" id="tryOne">Sample F</button><button id="showMiss">Show a repeat</button><button id="showHit">Show a flip</button><button id="reset">Reset</button></div>
+    <p class="small">“Sample” draws a random outcome. “Show” lets you choose a branch. This demonstration starts at zero and leaves the dial above unchanged. Each instruction gets at most 32 attempts.</p>
+   </div>
+  </div>
+  <details>
+   <summary>Why does this motion never repeat exactly?</summary>
+   <p>The two observables are the Z signs of two qubits. In the chosen units the generator is <span class="formula">H = (X₁ + Z₁X₂)/√2</span>, with X and Z the Pauli matrices. One free tick lasts π/4. A read of A preserves the state inside the sector it reports. Secretly resolving B as well can change the result.</p>
+   <p>Each success reflects the arrow in a line. The two lines differ, so their reflections in order turn the arrow through an angle θ with cosine −1/3. A repeat leaves its direction intact. A round takes 14/3 attempts on average without a cap.</p>
+   <p>The mean product after n rounds is <span class="formula">c<sub>n</sub> = cos(nθ)</span>. Start with 1 and −1/3. Each next term equals −2/3 times the current term minus the preceding one. For every positive n, multiplying the term by 3<sup>n</sup> gives an integer with remainder 2 on division by 3. It can never equal 3<sup>n</sup>, so the arrow never returns exactly to its starting direction. <a href="Spin.md">Derivation and branch probabilities</a></p>
+  </details>
+ </section>
+
+ <section class="chapter" id="comparison">
+  <div class="rowtitle"><h2>A test across many trials</h2><span class="index">02 / Expected scores</span></div>
+  <p class="description">The device must carry its own memory across rounds. It cannot see the round counter or future stopping decisions. At a random stop, read B. If it repeats, score the correlation for that round. If it changes, reverse the score’s sign. Every aborted trial scores zero.</p>
+  <div class="board">
+   <div class="scoregrid">
+    <div><span>Classical model<br>Up to 16 states</span><b>&lt; 0.246</b><span class="small">Expected score</span></div>
+    <div class="cut"><span>Decision threshold</span><b>0.370</b><span class="small">Mean of 640 trials</span></div>
+    <div class="model"><span>Ideal two qubits<br>With both caps</span><b>&gt; 0.498</b><span class="small">Expected score</span></div>
+   </div>
+  </div>
+  <div class="verdict">
+   <strong>Under 0.8%<br>for either error</strong>
+   <p>Under the specified alternatives, with 640 independent trials, the 16-state model rarely reaches the threshold and the ideal device rarely falls below it. The bounds describe averages over random stopping, retries and final outcomes. They put no such limit on an individual score or a fixed round.</p>
+  </div>
+  <details>
+   <summary>Stopping rule, resource costs and assumptions</summary>
+   <p>Before each round, including the first, stop with probability 1/6,000 using a fresh independent coin. If told to continue after 60,000 rounds, score zero. A failed 32-attempt limit on either instruction also scores zero. The ideal mean is under 28,000 attempts per trial. The maximum is 3,840,000 attempts per trial. Maintaining coherence and controlling errors over these times are open experimental challenges.</p>
+   <p>The classical device can update itself at every reading and use fresh randomness. At completed round boundaries it has at most 16 persistent states available for future answers. The controller may compare A signs and retry. It must keep the round count, score log and future stopping decision inaccessible to the device. Both alternatives are given a reliable timing grid, read instructions and the separate controller.</p>
+   <p>The comparison rules out each fixed finite state count for the <em>entire</em> family of schedules under these assumptions. The numerical threshold here covers only the stated 16-state comparison. A continuously valued classical direction can simulate the rotation. <a href="Spin.md">Bounds and proof</a> · <a href="spin.txt">Calculated values</a></p>
+  </details>
+ </section>
+
+ <section class="chapter" id="inverse">
+  <div class="rowtitle"><h2>Can we work back from the record?</h2><span class="index">03 / A limit of inference</span></div>
+  <p class="description">Return to complete readings. Give each sign a score of +1 for a repeat and −1 for a change. Their covariance measures how often they change together relative to independent behavior. A small chance of both flipping can change what the first detectable influence looks like.</p>
+  <div class="board pair">
+   <div>
+    <div class="flag">Separate model check</div>
+    <h3>Allow a rare double flip</h3>
+    <p>Adjust the fraction of changes that flip both signs. The graph magnifies short waits, when at most 10% of pairs have changed.</p>
+    <div class="figuretitle"><label for="leak">Double flips among changes</label><output class="value" id="leakCount" for="leak">1.00%</output></div>
+    <input type="range" min="0" max="250" step="1" value="100" id="leak">
+    <div class="figuretitle small" aria-hidden="true"><span>0%</span><span>2.5%</span></div>
+    <div class="actions"><button id="noLeak">Ideal model</button><button id="rare">1% double flips</button></div>
+   </div>
+   <figure class="graph">
+    <div class="legend"><span>Ideal covariance</span><span>Adjusted covariance</span></div>
+    <svg viewBox="0 0 435 245" role="img" aria-labelledby="plotTitle" id="onsetPlot">
+     <title id="plotTitle">Change covariance at short delays</title>
+     <g id="grid"></g>
+     <path id="positive" fill="#fce1c2"/>
+     <path id="observed" stroke="#a54023" stroke-width="3" fill="none"/>
+     <path id="pure" stroke="#006d62" stroke-width="2" stroke-dasharray="5 5" fill="none"/>
+     <circle id="crossing" r="4" stroke="#fffefa" stroke-width="1.3" fill="#a54023"/>
+     <text x="62" y="15">Covariance</text>
+     <text x="242" y="237" text-anchor="middle">Chance of any change</text>
+    </svg>
+    <figcaption id="onset" role="status"></figcaption>
+   </figure>
+  </div>
+  <details>
+   <summary>How the sign of the covariance identifies the onset</summary>
+   <p>For each initial pair, subtract the product of the two mean scores from the mean of their product. Then average equally across the initial pairs. In this example the result is the same for each starting pair. If x = sin²(t) is the chance of any change and h the double-flip fraction, the covariance is <span class="formula">4hx − (1 + h)²x²</span>.</p>
+   <p>At h = 0 it starts as −t⁴. For every positive h it starts as 4ht². In the specified quantum model the first nonzero power of time in the covariance is twice the first order at which the two signs cease to commute. A negative fourth-order term gives order two. A positive quadratic term gives order one.</p>
+   <p>This inference uses finite quantum dynamics, the same generator throughout, joint measurements that preserve the reported sector’s internal state and transition laws that depend on the latest answer and wait. A different readout that resets a hidden bit can copy the complete record with zero cross influence. Finite precision alone cannot exclude every small double-flip term. <a href="Inverse.md">Inverse theorem and countermodels</a></p>
+  </details>
+ </section>
+ <section class="chapter" id="proofs">
+  <div class="rowtitle"><h2>Follow the argument</h2><span class="index">04 / Research notes</span></div>
+  <div class="references">
+   <div><h3>Complete readings</h3><a href="History.md">All repeated records</a><a href="Ticks.md">Memory and tick count</a><a href="Grid.md">A finite noisy test</a></div>
+   <div><h3>Partial readings</h3><a href="Partial.md">Predicting skipped signs</a><a href="Spin.md">Rotation and retries</a><a href="spin.py">Reproduce the calculation</a></div>
+   <div><h3>Reconstruction</h3><a href="Inverse.md">What the records determine</a><a href="Loops.md">Which networks can realize it?</a><a href="README.md">Study guide and verification</a></div>
+  </div>
+ </section>
+</main>
+<footer><span>Daniel John Murray · 30 December 2026</span><span>Bounded Observer &nbsp; / &nbsp; R403 · Research in progress</span></footer>
+
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const set=(id,value)=>{el(id).textContent=value};
+const PI=Math.PI, theta=Math.acos(-1/3);
+const svgNS="http://www.w3.org/2000/svg";
+function shape(parent,kind,attrs,txt){
+ const node=document.createElementNS(svgNS,kind);
+ for(const [key,value] of Object.entries(attrs))node.setAttribute(key,value);
+ if(txt!==undefined)node.textContent=txt;
+ parent.append(node);
+ return node;
+}
+function bindSlider(id,stem,fn){
+ const input=el(id),down=el(stem+"Down"),up=el(stem+"Up");
+ function draw(){
+  const n=Number(input.value);
+  set(stem+"Count",n);
+  down.disabled=n===Number(input.min);
+  up.disabled=n===Number(input.max);
+  fn(n);
+ }
+ input.addEventListener("input",draw);
+ down.addEventListener("click",()=>{input.stepDown();draw()});
+ up.addEventListener("click",()=>{input.stepUp();draw()});
+ draw();
+}
+function full(n){
+ const same=[100,50,0,50][n%4],one=(100-same)/2;
+ const probabilities=[same,one,one,0];
+ document.querySelectorAll(".cell").forEach((node,i)=>{
+  const p=probabilities[i];
+  node.querySelector(".percent").textContent=p+"%";
+  node.querySelector(".strip i").style.width=p+"%";
+  node.dataset.peak=p===Math.max(...probabilities);
+ });
+ set("tickSpeech",n+" free ticks. Pair repeats "+same+"%. A flips "+one+"%. B flips "+one+"%. Both flip 0%.");
+}
+function point(phi,r=89){return [124+r*Math.cos(phi),112-r*Math.sin(phi)]}
+for(let i=0;i<60;i++){
+ const p=i*PI/30,[x1,y1]=point(p,89),[x2,y2]=point(p,i%5?92:96);
+ shape(el("marks"),"line",{x1,y1,x2,y2,"stroke-width":i%5?1:1.5});
+}
+function spin(n){
+ const angle=n*theta, c=Math.cos(angle);
+ const degrees=(angle*180/PI)%360;
+ const [x,y]=point(angle);
+ const prob=((1+c)*50).toFixed(2)+"%";
+ set("angle",degrees.toFixed(2)+"°");
+ set("repeat",prob);
+ set("correlation",c.toFixed(4).replace("-","−"));
+ el("prior").replaceChildren();
+ for(let i=0;i<n;i++){
+  const [cx,cy]=point(theta*i);
+  shape(el("prior"),"circle",{cx,cy,r:2.8,fill:"#ddece6"});
+ }
+ const start=point(angle-theta,72),end=point(angle,72);
+ const arc=n?"M "+start.join(" ")+" A 72 72 0 0 0 "+end.join(" "):"";
+ el("lastArc").setAttribute("d",arc);
+ el("shade").setAttribute("d",n?arc+" L124 112 Z":"");
+ for(const [node,a,b,u,v] of [["needle",124,112,x,y],["drop",x,y,x,112],["projection",124,112,x,112]]){
+  for(const [attr,val] of Object.entries({x1:a,y1:b,x2:u,y2:v}))el(node).setAttribute(attr,val);
+ }
+ for(const [id,cy] of [["tip",y],["foot",112]]){
+  el(id).setAttribute("cx",x);
+  el(id).setAttribute("cy",cy);
+ }
+ const message=n+" completed rounds. Direction "+degrees.toFixed(2)+" degrees. Chance B repeats "+prob+". Correlation "+c.toFixed(4)+".";
+ set("roundSpeech",message);
+ set("dialTitle",message);
+}
+bindSlider("ticks","tick",full);
+bindSlider("rounds","round",spin);
+
+let step=0,attempts=[0,0],stopped=false;
+function refreshAttempt(message){
+ const name=step===0?"F":"G";
+ set("nowA",step===1?"−":"+");
+ set("totalTicks",4*(attempts[0]+attempts[1]));
+ set("nowAngle",["0°","180°","109.47°"][step]);
+ for(const [i,id] of ["F","G"].entries()){
+  const rail=el("rail"+id);
+  rail.classList.toggle("active",!stopped&&i===step);
+  rail.classList.toggle("complete",i<step);
+  const status=i<step?"Flip recorded":i===step?(stopped?"Attempt cap":"Next instruction"):(stopped?"Skipped":"Waiting for F");
+  set("stage"+id,status);
+  set("count"+id,attempts[i]+(attempts[i]===1?" attempt":" attempts"));
+ }
+ for(const id of ["showHit","showMiss","tryOne"])el(id).disabled=stopped;
+ set("tryOne",stopped?(step===2?"Round complete":"Round aborted"):"Sample "+name);
+ set("tryMessage",message);
+}
+const startMessage=el("tryMessage").textContent;
+function attempt(success,sampled){
+ if(stopped)return;
+ const id=step===0?"F":"G";
+ attempts[step]++;
+ let msg=(sampled?"Sampled":"Chosen")+" "+id+". ";
+ if(success){
+  step++;
+  stopped=step===2;
+  msg+=stopped?"A flipped back to +. The two reflections turn the arrow by 109.47°. Reading B now would give + one third of the time.":"A flipped to −. The arrow reflected to 180°. Try G next.";
+ }else if(attempts[step]===32){
+  stopped=true;
+  msg+="A repeated on attempt 32. The capped trial ends here and scores zero.";
+ }else{
+  msg+="A repeated. The angle stays at "+(step===0?"0°":"180°")+". Retry "+id+" with the same chance of a flip.";
+ }
+ refreshAttempt(msg);
+}
+el("tryOne").onclick=()=>attempt(Math.random()<(step===0 ? .5 : .375),true);
+el("showHit").onclick=()=>attempt(true,false);
+el("showMiss").onclick=()=>attempt(false,false);
+el("reset").onclick=()=>{step=0;attempts=[0,0];stopped=false;refreshAttempt(startMessage)};
+refreshAttempt(startMessage);
+
+const X=x=>63+3540*x,Y=y=>26+(0.003-y)*12400;
+for(const v of [0,.02,.04,.06,.08,.10]){
+ shape(el("grid"),"line",{x1:X(v),y1:Y(.003),x2:X(v),y2:Y(-.01),stroke:"#d9e2db"});
+ shape(el("grid"),"text",{x:X(v),y:207,"text-anchor":"middle"},Math.round(100*v)+"%");
+}
+for(const v of [.002,0,-.005,-.01]){
+ shape(el("grid"),"line",{x1:X(0),y1:Y(v),x2:X(.1),y2:Y(v),stroke:v?"#d9e2db":"#65868a"});
+ shape(el("grid"),"text",{x:55,y:Y(v)+4,"text-anchor":"end"},v?v.toFixed(3).replace("-","−"):"0");
+}
+function curve(h,limit=.10){
+ let path="";
+ for(let j=0;j<=160;j++){
+  const x=j*limit/160,y=4*h*x-((1+h)*x)**2;
+  path+=(j?"L":"M")+X(x)+" "+Y(y)+" ";
+ }
+ return path;
+}
+el("pure").setAttribute("d",curve(0));
+function change(){
+ const h=Number(el("leak").value)/10000,cross=4*h/(1+h)**2;
+ set("leakCount",(100*h).toFixed(2)+"%");
+ el("leak").setAttribute("aria-valuetext",(100*h).toFixed(2)+" percent");
+ el("observed").setAttribute("d",curve(h));
+ el("positive").setAttribute("d",h?curve(h,cross)+" Z":"");
+ el("crossing").setAttribute("cx",X(cross));
+ el("crossing").setAttribute("cy",Y(0));
+ el("crossing").setAttribute("opacity",h?1:0);
+ const note=h?"First-order influence. The covariance starts positive, then crosses zero when the chance of any change reaches "+(100*cross).toFixed(2)+"%.":"Second-order influence. The curves coincide. The covariance starts negative for every nonzero short wait.";
+ set("onset",note);
+ set("plotTitle","Change covariance at short delays. "+note);
+}
+el("leak").oninput=change;
+el("noLeak").onclick=()=>{el("leak").value=0;change()};
+el("rare").onclick=()=>{el("leak").value=100;change()};
+change();
+</script>
+</body>
+</html>

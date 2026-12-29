@@ -1,0 +1,256 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[margin=24mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{fancyhdr,tikz}
+\definecolor{sea}{HTML}{006D67}
+\definecolor{ink}{HTML}{152D3B}
+\definecolor{rust}{HTML}{A64D21}
+\definecolor{muted}{HTML}{4C626B}
+\definecolor{light}{HTML}{EBF4EF}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Can a memory reveal an arrow of time?},pdfauthor={Daniel John Murray}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}\bfseries BOUNDED OBSERVER \hspace{5pt}/\hspace{5pt} R377}
+\fancyhead[R]{\small\sffamily\color{muted} MATHEMATICAL PHYSICS}
+\fancyfoot[L]{\small\sffamily\color{muted}Daniel John Murray \hspace{4pt} / \hspace{4pt} Research draft \hspace{4pt} / \hspace{4pt} 29 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\bfseries\thepage\ \,/\ \,10}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parskip}{5pt}\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{3pt}
+\renewcommand{\arraystretch}{1.13}
+\newcommand{\topic}[1]{\par\smallskip{\sffamily\bfseries\large\color{sea}#1\par}\nopagebreak}
+\newcommand{\start}[2]{\newpage{\sffamily\bfseries\small\color{rust}#1\par}\vspace{1pt}{\huge\bfseries\color{ink}#2\par}\vspace{2pt}}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{light}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\op}[1]{\left\lVert#1\right\rVert_{\rm op}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\subj}[1]{{\color{ink}\bfseries #1}}
+\newcommand{\refitem}[3]{\par\noindent\hangindent=14pt\hangafter=1\href{https://arxiv.org/abs/#1}{#2. \emph{#3}. arXiv #1.}}
+\newcommand{\Alg}{\mathcal D}
+\newcommand{\Lab}{\mathcal B}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\br}[2]{\{#1,#2\}_{\rm L}}
+\linespread{1.117}\begin{document}
+\color{ink}
+
+{\fontsize{25}{29}\selectfont\bfseries Can a memory reveal an arrow of time?\par}
+{\Large\color{sea}What one observer can infer from a sequence of signs\par}
+\vspace{6pt}
+{\sffamily Daniel John Murray \hfill Independent researcher, Melbourne\par}
+{\small\sffamily \href{mailto:madmanmuzza15@gmail.com}{madmanmuzza15@gmail.com} \hfill Research draft \enspace $\cdot$ \enspace 29 December 2026\par}
+\medskip
+
+A device prints plus and minus signs. Every adjacent pair is equally likely. Every finite string is as probable as the same string read backwards. Nevertheless, knowing the sign two places back lets us predict the next one correctly about seven times in ten.
+
+\includegraphics[width=\linewidth]{lag.pdf}
+
+Here is the surprise. In a class of stationary classical devices, that prediction is already evidence of a hidden direction of time. The entire printed record can be statistically reversible. There need be no visible current and no external stopwatch.
+
+\panel{\textbf{What the calculation establishes.} With the physical reversal of the states and events specified, a sequence of forecasts bounds the log likelihood ratio between a hidden path and its reverse. The probability guarantee holds for a single uninterrupted record.}
+
+There is a limit with equal importance. Change which hidden states are paired by time reversal and a reversible device can produce the exact same observations. The distinction cannot be learned from more examples of the same kind.
+
+{\small\color{muted}The examples are synthetic. This paper presents the main classical argument. Companion notes give the full proofs, quantum extensions, finite calculations and counterexamples. AI-assisted research awaiting independent review.}
+
+\start{01 \quad THE EXAMPLE}{Why the second sign matters}
+
+Number four sites $0,1,2,3$ around a circle. The first two carry plus signs, the other two minus signs. Begin in a uniformly random position. At every ring move one site clockwise with probability $0.9$ and the other way with probability $0.1$. The rings occur at a constant Poisson rate. Report the new site's sign correctly with probability $0.9$, independently at each visit.
+
+\topic{One observation hides the motion}
+Of the four starting sites, two keep their signs after a clockwise step and two change. The same holds anticlockwise. Each observed sign is fair, and each pair of neighbours occurs with probability $1/4$. Knowing the last sign alone does not help.
+
+\topic{A second observation restores information}
+Two steps return to the starting site with probability $2(0.9)(0.1)=0.18$. Otherwise they reach the opposite site, which carries the opposite sign. Reporting noise multiplies the correlation by $0.8^2$. For recorded signs $Y_j=\pm1$,
+\[
+ \mathbb E[Y_jY_{j+2}]=(2\cdot0.18-1)\,0.8^2=-0.4096.
+\]
+Consequently the next sign differs from the penultimate sign with probability $0.7048$. That is the probability forecast used here.
+
+\topic{Why playing the record backwards fails}
+Reflect the hidden sites by $x\mapsto 1-x\bmod 4$. Reflection reverses the direction of motion while preserving every site's sign. The stationary walk with reversed transition probabilities therefore gives the same sign law. Independent reporting noise and exponential waits preserve this symmetry at every length.
+
+\panel{The calculation was checked for all $2^{11}=2048$ possible eleven-sign strings using exact fractions. The reflection argument explains why it works for every finite length.}
+
+\start{02 \quad THE MEASUREMENT}{A forecast that can be scored}
+
+At each event $j$, predict the next label using a probability vector $a_j$. Write $e_i$ for the vector with a single one in position $i$. Let $\theta i$ be the label of the physically reversed channel. In the circle example labels are unchanged by reversal. Define
+\[
+ S_n=\sum_{j=1}^n\big[\id_{\{i_{j+1}\ne\theta i_j\}}
+                  -\|a_j-e_{i_{j+1}}\|^2\big].
+\]
+The loss sums the squared errors over all labels. For a binary guess of probability $u$ that proves correct, the loss is $2(1-u)^2$. The first term is half the loss of predicting the reversed current label with certainty.
+
+\topic{An exact comparison in the circle model}
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Information used & Mean loss & Mean score \\
+\midrule
+None, fair forecast & 0.50000000 & 0 \\
+Current sign alone, calibrated & 0.50000000 & 0 \\
+Penultimate sign alone, calibrated & 0.41611392 & 0.08388608 \\
+\bottomrule
+\end{tabular}
+\end{center}
+The third line applies once two signs are available. A fair first forecast has mean score zero. Its inclusion makes the expected total over ten forecasts $0.75497472$. The quadratic norm specifies a scoring rule. It assumes no spatial metric.
+
+\topic{The physical scope}
+Assume a stationary finite classical Markov jump process with a time-independent protocol. Every hidden state is unchanged by reversal. Reverse channels are paired, with a known involution on their labels, and unrecorded transitions reverse to unrecorded transitions. A counted event must eventually occur from each state.
+
+Start at a stationary typical counted event. Keep all subsequent counted events, including repeats. Forecast before the next interval begins using only the record so far within this block and independent randomness. Learning is allowed. Changing the device or using future information breaks the experiment.
+
+\start{03 \quad THE RESULT}{A lower bound for one hidden path}
+
+Take $n+1$ marked jumps and the $n$ complete intervals between them. Include every hidden jump in this mathematical path. Let $V$ and $V^\dagger$ be its forward and physically reversed densities on the same oriented block. The path log likelihood ratio is $\Lambda=\log(V/V^\dagger)$. It is infinite if a positive forward path has no reverse.
+
+\panel{\textbf{Theorem.} Under the assumptions on page 3, for $0<t<1$,
+\[
+  \mathbb E_V\exp\!\left(tS_n-\frac{nt^2}{2(1-t)}-\frac{\Lambda}{2}\right)\le 1.
+\]
+This includes unrecorded internal transitions. The actual dynamics may be irreversible, with arbitrarily persistent memory.}
+
+For fixed $t$, Markov's inequality gives the following lower limit with probability at least $1-\alpha$ over runs of the protocol,
+\[
+ \Lambda\ge 2tS_n-\frac{nt^2}{1-t}-2\log(1/\alpha).
+\]
+Preselect a mean score $s>0$ and set $t=1-1/\sqrt{1+2s}$. Except on a set of probability at most $\alpha$, either $S_n/n<s$ or
+\[
+ \Lambda\ge n(\sqrt{1+2s}-1)^2-2\log(1/\alpha).
+\]
+\topic{A test with calculated error bounds}
+Use the forecast on page 3, fix $n=4000$ and reject a reversible mechanism with even states if $S_n\ge200$. The chance of falsely rejecting such a device is below $0.86\%$. The chance of missing the specified noisy ring is below $0.12\%$. These are conservative mathematical bounds for a preplanned test. The latter follows from an exponential moment on 16 hidden and recorded states, computed with rational upper bounds in \texttt{power.py}.
+
+\topic{What the guarantee means}
+The target is the actual resolved path ratio for this run. It can be negative. The guarantee concerns repeated use of the entire protocol. It supplies neither a posterior probability given a particular string nor an estimate of a stationary average. Interpreting the ratio as entropy production further requires the correct physical reversal, channel resolution and local detailed balance.
+
+\start{04 \quad PROOF}{Build a reversible comparison}
+
+Let $\pi$ be a strictly positive stationary distribution. For each channel $e$ from $x$ to $y$ with rate $w_e(x)$, write $\bar e$ for the reversed channel. Define rates
+\[
+ w^\dagger_e(x)=\frac{\pi_y w_{\bar e}(y)}{\pi_x},\qquad
+ w^0_e(x)=\tfrac12\big(w_e(x)+w^\dagger_e(x)\big).
+\]
+By stationarity the total departure intensity agrees at each state for all three mechanisms, including counted self events. The mean count rate $b$ agrees too. The reference rates $w^0$ obey detailed balance for paired channels.
+
+\topic{The probability of a whole path}
+For first departure state $x_0$, the forward density is $\pi_{x_0}/b$ times all jump rates along the path and the exponential holding factors in the complete intervals. Using $w^\dagger$ instead telescopes the stationary ratios to the reversed endpoint. All three holding factors agree interval by interval. The arithmetic mean therefore gives the pointwise bound
+\[
+ \sqrt{VV^\dagger}\le V^0 .
+\]
+Multiply by $\exp(tS_n)$ and integrate. On the two sides evaluate the same causal forecast rule in the same orientation. Extend it causally to any histories unique to the comparison process. Thus
+\[
+ \mathbb E_V e^{tS_n-\Lambda/2}\le\mathbb E_0 e^{tS_n}.
+\]
+
+\topic{What remains to prove}
+Only the reference process needs a prediction bound. Its hidden motion can still take many steps between observations. The next argument replaces each interval by an exact split of its transition probabilities. This makes the relevant conditional laws in the past and future equal despite the time between readings.
+
+\panel{The reference process is a mathematical tool. No observer needs to construct it, identify the hidden states or replay the device.}
+
+\start{05 \quad PROOF}{Split a wait without observing it}
+
+In the reference process let $Q$ generate unmarked motion, $J_i$ contain the rates of mark $i$, and $D$ be the diagonal matrix of total marked rates. For now take $D>0$. Put $\mu=\pi D/b$, $L=D^{-1}Q$, $B_i=D^{-1}J_i$. In the inner product weighted by $\mu$, $L$ is self-adjoint and $B_i^*=B_{\theta i}$.
+
+The transition kernel from just after one mark to just before the next is $H=(D-Q)^{-1}D=(I-L)^{-1}$. It factors as $G^2$, where
+\[
+ G=\frac{1}{\sqrt{\pi_{\rm circ}}}\int_0^\infty
+     u^{-1/2}e^{-u}e^{uL}\,\dd u .
+\]
+Here $\pi_{\rm circ}$ is the circle constant. The sum of two independent gamma times of shape $1/2$ and rate one is exponential of rate one. Thus $G$ is a self-adjoint Markov kernel preserving $\mu$ and its square gives precisely $H$.
+
+\includegraphics[width=\linewidth]{mid.pdf}
+
+Between these latent states the labelled kernel is $T_i=G B_i G$. It satisfies $T_i^*=T_{\theta i}$. Start a virtual latent state with law $\mu$. Each transition generates a mark, and each completed physical gap may be reconstructed from its original conditional law given its post and pre endpoints. Forecasts never see an unfinished gap.
+
+If some marked rates vanish, eliminate those states first by taking the Schur complement of $Q$ on active states. The silent block is transient until encounter with an active state. Weighted symmetry survives this elimination. The companion proof gives the full sampling argument, including actual recorded delays.
+
+\start{06 \quad PROOF}{Account for overlapping predictions}
+
+Let $Z_j$ be the latent state after mark $j$. Now use unit vectors $Y,Y'$ for the current and next labels. Set $r_i=(T_i\id)(Z_j)$. Given $Z_j$ and the past through the current reading, $Y'$ has mean $r$. In the opposite direction, given $Z_j$ and the future labels and latent states, $\theta Y$ has mean $r$ because $T_i^*=T_{\theta i}$. This reverse conditioning excludes past records, forecasts and delays.
+
+With $a$ the prediction, one increment of $S_n$ is the sum
+\[
+ \underbrace{2(a-r)\cdot(Y'-r)-\|a-r\|^2}_{A}
+ +\underbrace{r\cdot(Y'-r)}_{B}
+ +\underbrace{(r-\theta Y)\cdot Y'}_{C}.
+\]
+The random part of $A$ has conditional range width at most $2\sqrt2\|a-r\|$. Hoeffding's lemma at parameter one cancels the subtracted square. Hence $\mathbb E_0 e^{\sum A}\le1$ by conditioning forward. Both $B$ and $C$ are centered with width at most one in their respective directions. For either sum at parameter $u$, the log moment is at most $nu^2/8$.
+
+H\"older's inequality with weights $t,(1-t)/2,(1-t)/2$ gives
+\[
+ \log\mathbb E_0 e^{tS_n}\le\frac{nt^2}{2(1-t)} ,
+\]
+which completes the proof. Neighbouring predictions may share events and hidden memory. No independence of the three sums was assumed.
+
+\topic{A practical choice of tilt}
+To avoid tuning $t$ on the results, the supplied calculator averages the exponentials over nine prespecified values $2^{-j}$ for $j=1,\ldots,9$. Linearity preserves the bound. To inspect every prefix it assigns error $\alpha/[n(n+1)]$ to prefix $n$. The sum over all prefixes is $\alpha$. Selecting starting points after inspection would require further correction.
+
+\start{07 \quad LIMITS}{What a reversible record can hide}
+
+In one synthetic run the fixed predictor scored 8,000 successive transitions of the four-site device. The first forecast was fair. The calculator used the nine tilts on page 7, with $\alpha=0.05$.
+
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Statistic & Synthetic result \\
+\midrule
+Observed change fraction & 0.498875 \\
+Mean unhalved quadratic loss & 0.416196 \\
+Mean advantage & 0.082679 \\
+Lower limit on $\Lambda$, fixed horizon & 38.96 nats \\
+Lower limit allowing all prefix inspections & 3.01 nats \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+These are two different inspection plans on the same illustration. In a physical study choose the plan first. The fixed-horizon result would be misleading if the run were selected from many attempts.
+
+\topic{Why a hidden assumption changes the answer}
+Take a second copy of the apparatus running the stationary reverse. Give the copies equal weight. Now define physical reversal to exchange copies as it reverses each jump. The combined process is reversible under that rule. Its recorded law is the average of the original and reversed laws, which are identical here.
+
+That gives an exact counterexample to a stronger assertion. No amount of the same observational data can decide which transformation of the hidden states is physical. In the first model every state was unchanged by reversal. Here the copy variable changes. The two descriptions disagree about hidden entropy while agreeing on all observed signs and intervals.
+
+\panel{A second control must determine how the relevant states and channels transform under reversal. The gain in predictive accuracy alone cannot do that job.}
+
+\start{08 \quad CONNECTIONS}{What the observer has to supply}
+
+\topic{A quantum bound on prediction}
+In the companion quantum model the stationary density $\rho$ is faithful and the unmarked dynamics preserves it. For each recorded channel $J_i$ with intensity $k_i=J_i I$, impose the separate balance condition $J_{i*}\rho=\{\rho,k_i\}/2$ and eventual detection. For label probabilities $q$, repeat probability $p$ and next-label probabilities $r_h$ given any permitted record $h$,
+\[
+  \mathbb E\|r_h-q\|^2\le p-\sum_i q_i^2.
+\]
+Only the quadratic scoring convention appears in this norm. At zero excess repeats all intensities are proportional to the same operator. The labels then have no further predictive dependence on the past, even though the total rate can still vary.
+
+For unchanged labels under reversal, scalar total rate and stationary trace, the upper tail of the mean score at $s>0$ is at most $\exp(-ns^2/458)$ for $s\le1$. The general finite quantum proof uses a device-dependent coefficient. The classical path reversal argument above does not establish quantum entropy production.
+
+\topic{Work on the observer's own memory}
+In a separate two-state model the present sign repeats with probability $0.8$. A fresh memory copies it with accuracy $0.9$. The gain in mean quadratic score is $0.1152$. The infimum of mean work on a memory cycle is $0.368064\,k_BT$ for a local reset. Access to the next observed sign at reset lowers it to $0.247974\,k_BT$.
+
+Those figures assume specified thermal controls and arbitrarily slow operation. They exclude the clock, control system and delivery of the observations. A proof that one autonomous apparatus could supply all three at the required speed remains open.
+
+\panel{The cost of generating a record and the cost of using it are different physical questions. The same forecast score lets us state both precisely.}
+
+\start{09 \quad REVIEW GUIDE}{How to challenge the result}
+
+\topic{A reproducible starting point}
+Run \texttt{python -B score.py} to regenerate the example on page 8. The file \texttt{path.py} evaluates six exact models including reversible labels, missing reverse channels and unobserved cycles. It explicitly tests the failure of replacing the full path ratio by the visible ratio. See \texttt{Path.md} and \texttt{Checks.md} for derivations. The directory guide gives the full replay command.
+
+The three Lean modules check finite prediction algebra, the scalar iteration used in the quantum bound and the transfer of finite path weights. They contain 22 theorem declarations. The stochastic and quantum reductions remain written mathematics. The numerical tests use constructed examples. No physical trial, outside validation or claim of priority is made here.
+
+\topic{A prospective experiment}
+Use a controlled device with independently identified state reversal, calibrated direction labels and an audit channel recording hidden transitions. Reserve the audit channel until after predictions are scored. Fix the starting rule, forecast, number of transitions and error allocation first. Compare the lower limits against the path ratios reconstructed from separately calibrated rates. Calibration uncertainty needs its own error allowance. A reproducible excess of coverage failures would challenge the argument or apparatus assumptions.
+
+\topic{Related work}
+{\small
+\refitem{1205.4176}{U. Seifert}{Stochastic thermodynamics, fluctuation theorems, and molecular machines}
+\refitem{1201.5613}{E. Rold\'an and J. M. R. Parrondo}{Entropy production and Kullback-Leibler divergence between stationary trajectories of discrete systems}
+\refitem{1209.0543}{H. K. Lee, C. Kwon and H. Park}{Fluctuation theorems in general stochastic processes with odd-parity variables}
+\refitem{2105.08681}{D. J. Skinner and J. Dunkel}{Estimating entropy production from waiting time distributions}
+\refitem{2309.07665}{J. Deg\"unther, J. van der Meer and U. Seifert}{Fluctuating entropy production on the coarse-grained level}
+\refitem{1203.3271}{S. Still, D. A. Sivak, A. J. Bell and G. E. Crooks}{The thermodynamics of prediction}
+}
+\end{document}

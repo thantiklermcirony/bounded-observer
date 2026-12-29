@@ -1,0 +1,290 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[margin=24mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{fancyhdr,tikz}
+\definecolor{sea}{HTML}{006D67}
+\definecolor{ink}{HTML}{152D3B}
+\definecolor{rust}{HTML}{A64D21}
+\definecolor{muted}{HTML}{4C626B}
+\definecolor{light}{HTML}{EBF4EF}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={What must a memory forget?},pdfauthor={Daniel John Murray}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}\bfseries BOUNDED OBSERVER \hspace{5pt}/\hspace{5pt} R378}
+\fancyhead[R]{\small\sffamily\color{muted} MATHEMATICAL PHYSICS}
+\fancyfoot[L]{\small\sffamily\color{muted}Daniel John Murray \hspace{4pt} / \hspace{4pt} Research draft \hspace{4pt} / \hspace{4pt} 29 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\bfseries\thepage\ \,/\ \,12}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parskip}{5pt}\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{3pt}
+\renewcommand{\arraystretch}{1.13}
+\newcommand{\topic}[1]{\par\smallskip{\sffamily\bfseries\large\color{sea}#1\par}\nopagebreak}
+\newcommand{\start}[2]{\newpage{\sffamily\bfseries\small\color{rust}#1\par}\vspace{1pt}{\huge\bfseries\color{ink}#2\par}\vspace{2pt}}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{light}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\op}[1]{\left\lVert#1\right\rVert_{\rm op}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\subj}[1]{{\color{ink}\bfseries #1}}
+\newcommand{\refitem}[3]{\par\noindent\hangindent=14pt\hangafter=1\href{https://arxiv.org/abs/#1}{#2. \emph{#3}. arXiv #1.}}
+\newcommand{\Alg}{\mathcal D}
+\newcommand{\Lab}{\mathcal B}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\br}[2]{\{#1,#2\}_{\rm L}}
+\linespread{1.117}\begin{document}
+\color{ink}
+
+
+{\fontsize{26}{31}\selectfont\bfseries What must a memory forget?\par}
+{\Large\color{sea}Reliable evidence inside a finite quantum world\par}
+\vspace{6pt}
+{\sffamily Daniel John Murray \hfill Independent researcher, Melbourne\par}
+{\small\sffamily \href{mailto:madmanmuzza15@gmail.com}{madmanmuzza15@gmail.com} \hfill R378 \enspace / \enspace Research draft\par}
+\vspace{8pt}
+
+Five readings on a laboratory instrument all point the same way. Has the observer learned the same thing five times, or learned it once and then read four echoes of the first answer?
+
+In a reversible model one fair hidden sign can survive every trial. An all-positive run then has probability one half. The observer needs a physical reason to count the repetitions as fresh evidence. We compare three possible reasons and ask how much quantum information the instrument can keep.
+
+\medskip
+\includegraphics[width=\linewidth]{votes.pdf}
+
+{\small\color{muted}The middle value assumes two independent clocks with equal rates and a complete renewal when the hidden clock rings. The first row is an attainable worst case. All three rows are calculations.\par}
+
+\topic{The main result}
+For a two-level quantum memory, require five positive votes to have probability at most $1/32$ for every instrument obeying a specified reversal rule. Under ordinary conjugation the greatest possible entanglement fidelity between votes is $1/2$. Under spin reversal it is $1/4$. In the latter case the best channel is uniquely fixed from three votes onward.
+
+\panel{\textbf{Why this matters.} A physical description of an observer must also describe the supply of fresh operations. We compute how fast a closed device exhausts that supply under a precise test. The calculation assumes the quantum interface and its reversal symmetry.}
+
+\start{01 \quad A PASSIVE EXPERIMENT}{Two incomplete views of one motion}
+
+At each event a particle moves one step around a four-site ring, clockwise with probability $0.9$. Two windows, $A$ and $B$, show different signs at the arrival site. The selected sign is independently flipped with probability $0.1$. Start at a uniform site. Reflection about one axis preserves $A$ and reverses the walk. A different reflection does the same for $B$. Thus either window alone has the same law when its record is played backwards.
+
+\includegraphics[width=\linewidth]{ring.pdf}
+
+\topic{Alternating the windows}
+Score a neighbouring pair by multiplying its two signs and changing the sign of the product for the order $BA$. A block votes positive if its 25 scores sum to a positive number. Under the stationary reversible hypothesis, each physical event retains both potential marks when reversed. A passive reader chooses its first window fairly. Reversing the whole block exchanges the two masks and negates the score. No tie is possible.
+
+On the ring the $j$th score is the direction of the step between the marks times the two reporting errors, all encoded as signs. Consecutive scores share an error. Summing the exact joint probabilities gives a positive vote with probability $q=0.991345241077\ldots$ from every starting site.
+
+\topic{Why five fresh starts are necessary}
+Reject reversibility only on five positives. The false rejection probability is $1/32$. The ring miss probability is $1-q^5=0.0425312\ldots$.
+
+For a lower bound give a hidden fair coin the power to choose the entire forward law $P$ or its time reverse. This reversible mixture assigns every event at least half its forward probability. Across four independent preparations it assigns at least $1/16$ of the forward probability. Even a test with $95\%$ power then rejects this reversible model at least $0.95/16>0.05$ of the time, however long each passive record is.
+
+\start{02 \quad ONE UNINTERRUPTED RECORD}{The eighth response direction}
+
+What if the experiment has just one start? An alternative is to know the size of the space of possible responses. Here the observer needs neither fresh setting coins nor a clock measuring durations.
+
+Read $B A A A A A A B$ repeatedly, skipping one counted event between blocks. In the eight signs $w$ keep $i=(w_3,w_4)$, $j=(w_5,w_6)$ and $z=w_7w_8$. Make a table with four rows $i$ and eight columns $(j,z)$, dividing counts by the total number of blocks. Do it again on the same blocks read backwards. The schedule is unchanged by reversal.
+
+\topic{A rank test that uses both directions}
+At stationarity write $H$ for the joint table of the four central $A$ readings, in two pairs. Its rank is four. The last pair product has mean $k=(4/5)^3$ independently of those four readings. The first pair product has mean $-k$. Stack the two tables. Their joint target is
+\[
+ M_*=\frac12
+ \begin{pmatrix}(1+k)H&(1-k)H\\(1-k)H&(1+k)H\end{pmatrix}.
+\]
+The two-by-two mixing matrix has eigenvalues $1,k$. The target therefore has rank eight.
+
+Assume that the forward conditional distributions of $(j,z)$ after all possible observed pasts through the midpoint span at most seven real dimensions. Include every persistent detector state. A single vector then annihilates all these conditional rows. Its projection of the empirical table fluctuates about zero. At least one target row has a nonzero projection. Reversal lets the same argument cover a row in the second table.
+
+\panel{\textbf{At 98,999 counted events} the specified decision rule has false rejection below $4.538\%$ and ring miss below $4.680\%$. The eight-state mixture of forward and reversed rings escapes this test. Its conditional response space really has dimension eight.}
+
+For $11{,}000$ blocks, let $\widehat M$ be the stacked frequencies and $\widehat p_a$ the sum of row $a$. Reject the reversible model precisely when all eight rows satisfy
+\[
+ \sum_b |\widehat M_{ab}-(M_*)_{ab}|+0.024(\widehat p_a-1/4)\le0.0214 .
+\]
+The detailed proof in \texttt{Eight.md} fixes the tolerances before observation and bounds 2,048 signed projections. A typical stationary event under the null and an independently justified dimension bound are essential.
+
+\start{03 \quad INTERVENING BETWEEN VOTES}{A clock or a pulse}
+
+Another observer may be able to change the apparatus between blocks. Two kinds of control can make the same positive run less likely. They rely on different physical knowledge.
+
+\topic{Wait for renewal}
+A hidden Poisson process of rate $g$ replaces the entire relevant state by an independent stationary preparation. A separate clock rings at rate $r$. Between renewals the waiting dynamics preserves that law. The probability that no renewal precedes $n$ ticks is $z^n$, where $z=r/(r+g)$. The first vote is fair. A surviving hidden sign may guarantee every subsequent vote until renewal. For four waits the sharp upper bound is
+\[
+             \Pr(+++++)\le\frac12\prod_{j=1}^{4}\frac{1+z^{n_j}}{2}.
+\]
+Moving a tick from a longer wait to one shorter by at least two decreases the product. With equal rates the balanced twelve-tick schedule gives $0.050056\ldots$. Thirteen ticks distributed as $3,3,3,4$ give $0.04727554\ldots$. If a hidden sign survives the supposed renewal, these numbers lose their justification.
+
+\topic{Reverse the physical sign}
+In a finite classical model let $K_\pm$ be the vote kernels, with stationary sum and adjoint taken in the stationary law. Let $J$ be a known measure-preserving involution of boundary states. Assume $K_-=JK_+^*J$. A physical pulse implementing $J$ between blocks turns the two kernels into adjoints. This pulse can preserve every bit in the boundary state.
+
+If a fresh coin applies the exact pulse with probability $u$ at each gap and otherwise leaves the state alone, the largest possible positive-run probability over these paired models is
+\[
+           \frac12\max(1-u,1/2)^{m-1}.
+\]
+The proof in \texttt{Pulse.md} pairs forward and reverse path weights. Even $u=1/2$ reaches the fair-coin ceiling. This assumes the pulse can address the relevant reversing degrees of freedom while leaving earlier votes intact. A quantum reversal need not be an available physical pulse.
+
+\start{04 \quad INCLUDING THE OBSERVER}{A reader that runs on its own}
+
+Five blocks of 26 marks and thirteen waiting ticks require 143 advances. A finite Markov device can carry the site, the current window and sign, a tally, the count of advances and a record of whether all finished blocks passed. The level also serves as a fuel coordinate. After a special preparation the device evolves under fixed rates satisfying ordinary detailed balance.
+
+\topic{What is the fastest possible clock?}
+Group the states of any such reversible network into levels $0,\ldots,L$. Jumps may stay within a level or move to a neighbour. The total rate from any state to the next higher level is at most $\nu$. Let $a$ and $b$ be the equilibrium masses at the start and in all intermediate levels respectively. Prepare equilibrium conditioned on level zero. With $n=L-1$ the first arrival time $\tau$ at level $L$ satisfies the sharp bound
+\[
+ \nu\,\mathbb E\tau\ \ge\ 1+\frac{n}{1-(a/(a+b))^{1/n}} .
+\]
+The proof uses the net currents before arrival. Decomposing them into successful paths and bounding the capacity of each stage allows hidden branches and backward moves. Geometric cumulative equilibrium weights attain equality. \texttt{Machine.md} also gives a finite-time inequality.
+
+\topic{Two implementations and their prices}
+The calibrated reader sets each reverse rate using the conditional law of the preceding register. The initial excess free energy is $11.3011\,k_BT$ at the chosen energies. The mean arrival time is 4,687 in units with $\nu=1$. At time 93,740 the false rejection and miss bounds are $4.923\%$ and $4.449\%$ for two specified devices, counting missing answers as failures.
+
+\panel{Even equilibrium conditioned on completion already carries the calibrated answer statistics. Engineering these into the device is outside the quoted price. A second construction avoids those posterior probabilities at an initial cost bounded by $2781.36\,k_BT$. Neither figure prices a complete reusable laboratory.}
+
+The bath, source transitions, special start and time of inspection are supplied. Relaxation of the reader itself can create an apparent direction.
+
+\start{05 \quad QUANTUM MEMORY}{The exact price of retaining a state}
+
+Let the full inter-block memory have even dimension $d$ and start in $I/d$. Work on observables with $\langle X,Y\rangle=\Tr(X^\dagger Y)/d$ and write $e=I$. For $JX=VX^TV^\dagger$ take either $V=I$ or $V=I_{d/2}\otimes\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$. These are the ordinary and skew forms. Their antiunitaries on vectors square to $+I$ and $-I$, respectively.
+
+The two completely positive vote maps have a unital trace-preserving sum and obey $K_-=J K_+^* J$. Insert a fixed unital trace-preserving completely positive channel $C$ between identical votes. Demand, for every such instrument and one fixed $m\ge2$,
+\[
+ p_m=\langle e,K_+(C K_+)^{m-1}e\rangle
+ \le B_m(\delta)=\tfrac12((1+\delta)/2)^{m-1},\qquad 0\le\delta\le1.
+\]
+Entanglement fidelity $F_e$ measures the probability of returning a maximally entangled pair to its original state when one half goes through the channel. The largest attainable value is
+\[
+ \boxed{F_{\max}=\delta+(1-\delta)f_0,\quad
+ f_0=\begin{cases}1/d&\text{ordinary},\\1/(d+2)&\text{skew}.\end{cases}}
+\]
+\includegraphics[width=\linewidth]{front.pdf}
+
+{\small\color{muted}For prescribed fidelity $F$, the smallest worst-case probability of all positive votes is $B_m(\max(0,(F-f_0)/(1-f_0)))$. The two curves coincide below $1/4$. A ceiling on this one outcome does not imply statistical independence.\par}
+
+\start{06 \quad PROOF OF ATTAINMENT}{One channel for every length}
+
+Define $A=K_+J$ and $H=JC$. The map $A+A^*=(K_++K_-)J$ contracts the normalized Hilbert--Schmidt norm induced by our inner product. The Schwarz inequality for the unital channel and preservation of trace give this contraction.
+
+\topic{The operator estimate}
+For a complex matrix $X$, put $P=|X|$ and $Q=|X^\dagger|$. Polar decomposition gives a positive block matrix with diagonal $Q,P$ and upper block $X$. Transpose the entire matrix and act blockwise by $K_+$ after conjugation by $V$. Pair the result in trace with the positive block matrix having diagonal $P,Q$ and upper block $-e^{\ii\phi}X^\dagger$. Optimizing $\phi$ gives
+\[
+  2|\langle X,AX\rangle|\le\langle P,(A+A^*)Q\rangle\le\|X\|^2 .
+\]
+Ando's numerical radius factorization yields $A=S^*T$ with $S^*S+T^*T=I$ on this Hilbert space.
+
+Suppose $\|Hz\|^2\le(1-\delta)\operatorname{Re}\langle z,Hz\rangle+\delta\|z\|^2$. Put $z=S^*y$. Subtracting $\|SHz\|^2$ and completing a square gives
+\[
+ \|THS^*y\|^2\le\big((1-\delta)^2/4+\delta\big)\|y\|^2 .
+\]
+There are $m-1$ such factors between $Se$ and $Te$ in $p_m$. Their endpoint norm product is at most $1/2$. This proves the ceiling.
+
+\topic{A physical channel}
+Take $C_\delta=\delta\,\mathrm{id}+(1-\delta)C_0$, where
+\[
+         C_0(X)=\frac{\Tr(X)I+X+JX}{d+2}.
+\]
+Its Choi matrix is positive by the swap identity on the next page. The spectrum of $JC_\delta$ lies in $[-\delta,1]$ and this operator is self-adjoint, so the estimate applies. The construction realizes the displayed fidelity without physically transposing an unknown state.
+
+\start{07 \quad PROOF OF OPTIMALITY}{An instrument that exposes the gap}
+
+Let $f$ be a traceless Hermitian contraction and $\tau(X)=\Tr(X)/d$. The following pair first tests one direction and prepares a corresponding state in the dual description.
+\[
+ K_\pm(X)=\tfrac12(I\pm f)\,\tau((I\mp Jf)X),\qquad
+ p_m=\tfrac12\big((1-\langle f,JCf\rangle)/2\big)^{m-1}.
+\]
+These are admissible maps. Thus each odd $f$ with $Jf=-f$ must satisfy $\langle f,Cf\rangle\le\delta$. An average over odd Hermitian unitaries gives
+\[
+ \Tr_{\rm op}(P_-C)\le\delta(d^2-\eta d)/2,
+ \qquad P_-=(I-J)/2,\qquad V^T=\eta V .
+\]
+Here $\Tr_{\rm op}$ is the trace on the space of matrices. Section 3 of \texttt{Quantum.md} constructs the average from matchings and Pauli matrices, without assuming that $C$ respects a symmetry.
+
+\topic{The swap leaves two different budgets}
+Write $\Omega=\sum_j|j,j\rangle$, $Z=(\mathrm{id}\otimes C)(|\Omega\rangle\langle\Omega|)$ and $W=(I\otimes V)\operatorname{Swap}(I\otimes V^\dagger)$. Then $Z\ge0$, $\Tr Z=d$, and $W\Omega=\eta\Omega$. In particular $C_0$ has Choi matrix $(I+W+|\Omega\rangle\langle\Omega|)/(d+2)$. In matrix units,
+\[
+ \begin{aligned}
+ d^2 F_e(C)&=\Tr_{\rm op} C=\langle\Omega,Z\Omega\rangle,\\
+ \Tr_{\rm op}(JC)&=\Tr(WZ)\le d-(1-\eta)d F_e(C).
+ \end{aligned}
+\]
+The last step charges the negative swap direction along $\Omega$ in the skew case. Add twice the odd trace bound to the second line and solve for $F_e$. This gives exactly the upper bound on page 6.
+
+\panel{Waiting alone can fail maximally. For every unitary gap there is an odd sign for the combined antiunitary reversal and gap. It obeys $JCf=-f$. The instrument above then gives $p_m=1/2$ at every length. The defeating instrument may depend on the gap.}
+
+\start{08 \quad A THIRD VOTE}{When the optimum becomes unique}
+
+For skew reversal, set $\delta=0$ and attain the largest fidelity. For any one fixed length $m\ge3$ the entire channel must then be $C_0$. Two votes leave a freedom which a suitable instrument can detect at any greater length. This statement quantifies over all paired instruments.
+
+\topic{What two votes leave unresolved}
+Set $H=JC$ and $S=(H+H^*)/2$. The test on page 8, rescaled in each Hermitian direction, forces $S\ge0$. Equality in the two trace inequalities makes $S$ vanish on odd matrices and restricts the Choi support to the positive space of $W$ and the single line through $\Omega$.
+
+Average $C$ with $JC^*J$. In a Kraus decomposition this cancels cross terms between identity and odd matrices. Subtract $C_0$ and rotate the output by $V^\dagger$. The remaining Choi tensor is symmetric in indices one and two. Lowering the last two indices with $V$ makes it antisymmetric in indices two and four, because the output is even under $J$. The product of these two exchanges has order three and changes the sign each time. Hence the tensor vanishes.
+
+Only a commutator $[M,X]$ remains, with $M$ odd and anti-Hermitian. Small nonzero examples preserve positivity of the Choi matrix and the two-vote guarantee.
+
+\topic{How the third vote removes that freedom}
+Let $f$ be odd Hermitian. Perturb $K_+J$ from $(\Pi+t(I-\Pi))/2$ by $\epsilon(|f\rangle\langle e|-|e\rangle\langle f|)$, with $\Pi=|e\rangle\langle e|$. Pair the other vote by reversal. For $0<t<1/(d+1)$ and small $\epsilon$ both maps are completely positive. The linear term in $p_m$ vanishes. Its quadratic coefficient is at least
+\[
+       2^{-(m-2)}(m-2)t\,\frac{1-2t}{1-t}\,\|Hf\|^2 .
+\]
+Thus $Hf=0$ for every such $f$. A commutator vanishing on all the odd Pauli blocks and their inter-site couplings is zero. The full calculation is in \texttt{Unique.md}. Ordinary reversal admits different optimal dephasings.
+
+\start{09 \quad FINITE RESOURCES}{Who supplies the fresh channel?}
+
+Consider a stronger task. An internal device must implement $N$ independent uses of the optimal gap for any fixed-order tester, including one that stores outputs and changes later inputs. The same unitary acts on the signal and a reservoir of dimension $D$ initially of rank $h$. No further hidden input is available.
+
+Feed one half of each of $N$ maximally entangled pairs through the port. Before discarding the reservoir, the total rank remains $h$. Discarding a $D$-dimensional system can increase rank by a factor of at most $D$. For a channel of Choi rank $r$ the target output has rank $r^N$. Hence
+\[
+                         D h\ge r^N .
+\]
+In a fully mixed reservoir the entries of this test are the founding comparison $\Tr(K_v^\dagger K_w)$ up to normalization. The $K_w$ are products of signal blocks of the unitary. Access to these comparisons requires the signal controls specified in \texttt{Room.md}.
+
+\topic{The cost of four independent gaps}
+Ordinary optimality implies normalized Choi purity at most $1/d$, so $r\ge d$. Real dephasing attains it. Skew optimality forces $r=1+d(d+1)/2$. The minimum pure reservoir dimension is $r^4$. For an initially maximally mixed reservoir $h=D$.
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Memory and reversal & Rank & Pure & Fully mixed\\
+\midrule
+Two levels, ordinary &2&16&4\\
+Two levels, skew &4&256&16\\
+Four levels, ordinary &4&256&16\\
+Four levels, skew &11&14,641&121 to 144\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last interval is unresolved. The other entries are sharp. For a two-level device at the stated minimum and a flat target spectrum, one additional use forces trace distance at least $1-1/r$ from independent service in the joint test. A reader restricted to a single final vote might never see the failure.
+
+\start{10 \quad A REUSABLE CELL}{How a mixed reservoir saves space}
+
+Real dephasing is a uniform choice of $d$ phase unitaries. The skew optimum has an orthogonal unitary mixture with one weight $1/(d+2)$ and $d(d+1)/2$ weights $2/[d(d+2)]$. Repeating the identity label $d/2$ times gives a uniform list of length $L=d(d+2)/2$. The basis construction in \texttt{Room.md} uses Fourier phases on disjoint pairs.
+
+\includegraphics[width=\linewidth]{cells.pdf}
+
+Use a fully mixed cell to control a uniform list of length $L$ and apply the Fourier transform $B$ to the cell afterwards. The history operators for two visits are $B P_b B P_a$, where $P_a$ projects onto label $a$. Different ordered pairs are orthogonal in normalized trace. Each has squared norm $1/L^2$. Tracing out the cell leaves the independent pair weights even with coherent interventions between visits. Cycling two cells implements four calls.
+
+\topic{The exact limiting cost of approximate service}
+Let $p$ be the weights of the orthogonal unitaries, with entropy $H(p)$ in bits. For any fixed trace distance tolerance strictly between zero and one, the least limiting cost in $\log_2 D$ per call is
+\[
+                  H(p)\ \text{pure},\qquad H(p)/2\ \text{fully mixed}.
+\]
+For the lower bound, the largest $Dh$ eigenvalues of the target must carry at least $1-\epsilon$ of the mass at tolerance $\epsilon$. Below the stated rates their mass tends to zero. For the upper bound, approximate blocks of typical words by uniform lists and visit each cell at most twice. A mixed cyclic counter starts at an unknown phase. One extra block of coverage handles the partial ends. The error tends to zero for every phase.
+
+The result counts reservoir dimension. Programming cost, the tester's own memory and renormalization after rare postselection are outside the bound.
+
+\start{11 \quad WHAT THIS EXPLAINS}{Accounting for the laboratory}
+
+A record gains force when we know why its repetitions can be trusted. A single apparatus may have a hidden orientation, the ability to preserve that orientation, and the ability to conceal it from the observer. One consequence of putting the apparatus into the theory is that a claim of independence now carries a measurable resource requirement.
+
+\topic{What would change the conclusion?}
+In a calibrated two-level comparison, prepare a reference pair, apply the candidate gap to one half and measure its return. For spin reversal the strict universal requirement forces fidelity at most $1/4$. At the optimum and $m\ge3$ the channel must replace the input by $I/2$. Process tomography could detect a surviving direction. That would challenge a claimed realization of the optimum. Checking a handful of votes cannot certify the universal premise.
+
+The finite return law allows these calculations once the port, reversal, preparation and allowed interventions are supplied. It does not yet explain why an internal observer can obtain them. The next question is how to certify a supply of fresh evidence when the tester and its reference are finite parts of the same device.
+
+\topic{Proof and review record}
+The accompanying notes give the full mathematical arguments. Five Lean modules check 27 selected statements, including the factorized operator estimate and the tensor symmetry conflict. The reductions to these statements and the main physical interpretations remain written arguments. Nine computations accompany them. All data here are constructed. There has been no laboratory test or independent scientific review of this paper.
+
+\topic{Selected sources}
+{\small
+\href{https://acta.bibl.u-szeged.hu/14381/1/math_034_011-015.pdf}{T. Ando. \emph{Structure of operators with numerical radius one}. Acta Sci. Math. (Szeged) 34, 11--15 (1973), Theorem 1.}\par
+\refitem{quant-ph/9604023}{B. Schumacher}{Sending quantum entanglement through noisy channels}
+\refitem{0908.0967}{F. Fagnola and V. Umanit\`a}{Generators of KMS Symmetric Markov Semigroups on B(h) Symmetry and Quantum Detailed Balance}
+\refitem{1804.03027}{P. Boes et al.}{Catalytic quantum randomness}
+\refitem{2104.00300}{S. H. Lie and H. Jeong}{Correlational resource theory of catalytic quantum randomness under conservation law}
+}
+\end{document}

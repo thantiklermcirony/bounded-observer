@@ -1,0 +1,257 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[margin=24mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{fancyhdr,tikz}
+\definecolor{sea}{HTML}{006D67}
+\definecolor{ink}{HTML}{152D3B}
+\definecolor{rust}{HTML}{A64D21}
+\definecolor{muted}{HTML}{4C626B}
+\definecolor{light}{HTML}{EBF4EF}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={What a clock can miss},pdfauthor={Daniel John Murray}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}\bfseries BOUNDED OBSERVER \hspace{5pt}/\hspace{5pt} R382}
+\fancyhead[R]{\small\sffamily\color{muted} MATHEMATICAL PHYSICS}
+\fancyfoot[L]{\small\sffamily\color{muted}Daniel John Murray \hspace{4pt} / \hspace{4pt} Research draft \hspace{4pt} / \hspace{4pt} 29 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\bfseries\thepage\ \,/\ \,10}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parskip}{5pt}\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{3pt}
+\renewcommand{\arraystretch}{1.13}
+\newcommand{\topic}[1]{\par\smallskip{\sffamily\bfseries\large\color{sea}#1\par}\nopagebreak}
+\newcommand{\start}[2]{\newpage{\sffamily\bfseries\small\color{rust}#1\par}\vspace{1pt}{\huge\bfseries\color{ink}#2\par}\vspace{2pt}}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{light}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\op}[1]{\left\lVert#1\right\rVert_{\rm op}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\subj}[1]{{\color{ink}\bfseries #1}}
+\newcommand{\refitem}[3]{\par\noindent\hangindent=14pt\hangafter=1\href{https://arxiv.org/abs/#1}{#2. \emph{#3}. arXiv #1.}}
+\newcommand{\Alg}{\mathcal D}
+\newcommand{\Lab}{\mathcal B}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\br}[2]{\{#1,#2\}_{\rm L}}
+\linespread{1.096}\begin{document}
+\color{ink}
+
+
+
+{\fontsize{26}{30}\selectfont\bfseries What a clock can miss\par}
+{\Large\color{sea}Response time, conserved quantities and finite observers\par}
+\vspace{6pt}
+{\sffamily Daniel John Murray \hfill Independent researcher, Melbourne\par}
+{\small\sffamily \href{mailto:madmanmuzza15@gmail.com}{madmanmuzza15@gmail.com} \hfill R382 \enspace / \enspace Research draft\par}
+\vspace{6pt}
+
+Two systems have identical time-averaged linear responses to every static pattern. An observer switches on a weak field and watches one mode at regular intervals. The readings agree forever. Can the observer tell the systems apart without buying a faster clock?
+
+\begin{center}\includegraphics[width=\linewidth]{sample.pdf}\end{center}
+{\small \textbf{Figure 1.} Exact response functions for the spin systems on page 7, sampled at the black dots. Between ticks the two curves differ. At the first tick a phase experiment gives opposite signs.}
+
+\topic{Two results}
+First, the speed of a response constrains the work a different experiment must do. In a finite passive system a sufficiently quick, large response to a long pattern demands positive absorption under a short uniform pulse. Changing the rate of the whole Hamiltonian cannot supply that absorption.
+
+Second, a closed exchange model gives a large response at the slower allowed speed. We construct two versions with identical static response matrices. One phase rotation per site followed by local measurements can distinguish them with a controlled error. Preparation, timing, precision and the number of records all enter the answer.
+
+\panel{\textbf{Scope.} These are statements about designed quantum systems. The study tests what an observer can infer within specified dynamics. It leaves the origin of those dynamics open.}
+
+\start{01 \enspace / \enspace THE MEASUREMENT}{What counts as a response?}
+Let a finite Hamiltonian $H$ have a passive initial state $\rho$. No unitary operation can lower its mean energy. In a common eigenbasis the populations $p_l$ cannot rise as the energies $E_l$ increase. Set $\hbar=1$. Choose fixed local Hermitian operators $B_i$ on $N$ sites. Their supports may overlap.
+
+For a real pattern $f$, let $A_f=\sum_i f_i B_i$. Starting at zero, turn on $H-hA_f$ and read $A_f$ at time $t$. Write $D_f(t)$ for the derivative of the reading with respect to $h$ at zero strength. The preparation and observable stay fixed. By differentiating the propagator,
+\[
+D_f(t)=i\int_0^t\langle[A_f(s),A_f]\rangle\,ds
+      =\sum_{E_l<E_r} w_{lr}(1-\cos\omega_{lr}t),
+\]
+where $A_f(s)$ evolves freely, $\langle O\rangle=\Tr(\rho O)$ and
+\[
+\omega_{lr}=E_r-E_l,\qquad
+w_{lr}=\frac{2(p_l-p_r)}{\omega_{lr}}|(A_f)_{lr}|^2\ge0.
+\]
+The two transition directions give a cosine after integration. Equal energies contribute zero. Define the average gain and initial curvature by
+\[
+\chi_f=\sum w_{lr},\qquad F_f=\sum w_{lr}\omega_{lr}^2
+=\langle[A_f,[H,A_f]]\rangle.
+\]
+Here $\chi_f$ is the infinite-time average of the derivative. A finite system can keep oscillating. An equilibrated thermal derivative can include other contributions.
+
+\topic{Why passivity matters}
+Consider two independent blocks of gaps 1 and 2. Give the lower state of the first population $2/3$, the upper state of the second $1/3$, and exchange the levels within each block with the probe. The two spectral weights are $4/3$ and $-1/3$. Thus $F_f=0$ while $\chi_f=1$ and $D_f(\pi)=8/3$. Stationarity alone fails the test on the next page.
+
+\panel{\textbf{Operational distinction.} A field inferred by solving a constraint on recorded data need not have this spectral representation. An instrument that changes with the drive also needs its own response term.}
+
+\start{02 \enspace / \enspace A SHARP BOUND}{How fast can a long pattern appear?}
+If $D_f(t)\ge(1-\cos a)\chi_f$ with $0<a<\pi$, then
+\[
+                    t^2F_f\ge a^2\chi_f . \tag{1}
+\]
+For $x\ge0$, $2a\cos x+x^2\sin a$ is minimized at $a$. On $[0,\pi]$ this follows from the decreasing ratio $\sin x/x$ by differentiation. For $x\ge\pi$ the expression is at least its value at $\pi$. Sum at $x=\omega_{lr}t$ with weights $w_{lr}$. A single frequency attains equality. Half the average corresponds to $a=\pi/3$.
+
+\topic{Comparing a pattern with a uniform change}
+Write $K_{ij}=\langle[B_i,[H,B_j]]\rangle$. Splitting transition matrix elements into real and imaginary parts expresses $K$ as a Gram matrix with weights $2(p_l-p_r)\omega_{lr}$. In particular $F_f=f^TKf\ge0$.
+
+Let $u_i=1/\sqrt N$. Choose $f_i^2+g_i^2=1/N$ at each site, for example a cosine and sine divided by $\sqrt N$. Put $d_{ij}^2=(f_i-f_j)^2+(g_i-g_j)^2$. Expanding gives
+\[
+F_f+F_g=F_u-\tfrac12\sum_{ij}K_{ij}d_{ij}^2,\qquad
+L=\tfrac12\sum_{ij}|K_{ij}|d_{ij}^2 .
+\]
+If the reading reaches half the average by $T>0$, (1) and $F_g\ge0$ imply
+\[
+F_u\ge D_*=\frac{\pi^2\chi_f}{9T^2}-L . \tag{2}
+\]
+A certified reading of at least $R$ by $T$ suffices to replace the first term by $2R/T^2$, since $1-\cos x\le x^2/2$. This avoids an infinite-time measurement.
+
+\topic{Where geometry enters}
+For $H=\sum_X H_X$, a contribution requires $B_j$ to meet $X$ and $B_i$ to meet their union. Its magnitude is at most $4\|B_i\|\|H_X\|\|B_j\|$. With bounded strengths, supports and participation counts, $d_{ij}^2\le C_1 p/N$ on these pairs gives $L\le Cp$. This estimate needs no coordinates. Identifying $p$ with squared wave number is a further experimental choice.
+
+\topic{Estimating the derivative at finite settings}
+At fixed $t$, let $Y(s)$ be the reading under $H-sA_f$. Three nested commutators bound $|Y'''|$ by $8t^3\|A_f\|^4$. The centered quotient at $\pm s$ therefore differs from $D_f(t)$ by at most $4s^2t^3\|A_f\|^4/3$. Deduct this allowance and the measurement uncertainty before using $R$. See \texttt{Onset.md} for a four-spin example.
+
+\start{03 \enspace / \enspace A SECOND EXPERIMENT}{A uniform pulse must leave work}
+With $b,c,C>0$ suppose $\chi_f\ge c/p$, $L\le Cp$ and $T\le b/\sqrt p$. Then $F_u\ge\pi^2c/(9b^2)-Cp$. At small $p$ the required curvature stays positive. If $C_0=\sum_i B_i$ commutes with $H$, including $C_0=H$, then $F_u=0$. Under that hypothesis reaching half the average takes at least $(\pi/3)\sqrt{c/C}/p$.
+
+\begin{center}\includegraphics[width=\linewidth]{floor.pdf}\end{center}
+
+\topic{A finite check on a fresh preparation}
+For fixed $h\ne0$ apply $H_h=H-hC_0$ for duration $\tau$, then restore $H$. The work per site is
+\[
+P=\langle e^{i\tau H_h}H e^{-i\tau H_h}-H\rangle/N.
+\]
+At zero duration the first derivative vanishes by stationarity. The second equals $h^2F_u$ by expanding the commutators. The third derivative has magnitude at most $h^2 M$, where
+\[
+M=\frac{\|[H_h,[H_h,[H_h,H]]]\|}{Nh^2}.
+\]
+For bounded local terms as above, counting overlapping supports gives $O(N)$ terms in this nested commutator at fixed $h$. Taylor's bound now gives
+\[
+P\ge h^2\tau^2(F_u/2-\tau M/6)\ge h^2\tau^2D_*/4
+\]
+whenever $D_*>0$ and $\tau M\le 3D_*/2$. The energy could stay coherent.
+
+\panel{For independent ground-state spins of unit gap with transverse probes and alternating signs, $D_*=2$ at $T=\pi/3$. With $h=0.4$ and $\tau=0.3$ the floor is $0.0072$ per site. Exact evolution gives $0.014224$.}
+
+\start{04 \enspace / \enspace FINITE DRIVE}{Could a stronger field beat the delay?}
+The previous pattern test uses a derivative. Now keep the field finite. Put $e(t)=\langle H\rangle_t-E_{\min}$, with $E_{\min}$ the smallest energy on the unitary orbit of the initial state. For Hermitian $A$ write
+\[
+J_A=i\langle[H,A]\rangle_t,\qquad K_A=\|[A,[H,A]]\|.
+\]
+Rotate the current state by $e^{izA}$. Its excess stays nonnegative. Its derivative at zero is $J_A$ and its second derivative has magnitude bounded by $K_A$. Taylor's upper bound gives
+\[
+0\le e(t)+zJ_A+K_Az^2/2\ \ \text{for all real }z,
+\qquad J_A^2\le 2K_Ae(t).
+\]
+For $H-hA$, $\dot e=hJ_A$. Integrate the derivative of $\sqrt{e+\epsilon^2}$ and let $\epsilon\downarrow0$. Then $\sqrt{e(t)}\le\sqrt{e(0)}+|h|t\sqrt{K_A/2}$. Starting passive, $e(0)=0$. Driven energy conservation yields
+\[
+0\le\Delta\langle A\rangle/h\le K_A t^2/2,\qquad h\ne0. \tag{3}
+\]
+
+\topic{Two reasons the cost can be small}
+For on-site charges $q_i$ conserved in sum on each interacting set $X$, put $A=\sum_i f_iq_i$. Subtract a common $f$ value on $X$ in both commutators. This works because the charges commute. With bounded local interactions, squared differences summing to $O(p)$ over participating pairs give $K_A=O(p)$.
+
+For overlapping densities $H=\sum h_i$, $A=\sum f_i h_i$, we have $[H,A]=\sum_{i<j}(f_j-f_i)[h_i,h_j]$. The next commutator introduces a factor $f_k$ for nearby $k$. Cauchy-Schwarz and $\sum_i f_i^2\le1$ now give $K_A=O(\sqrt p)$. Details and the separate pointer bound are in \texttt{Budget.md}.
+
+\panel{A gain of $c/p$ therefore needs times of at least order $p^{-1}$ and $p^{-3/4}$ respectively, if reachable. Both exceed a wave time of order $p^{-1/2}$. A controller with stored energy can change the premise.}
+
+\start{05 \enspace / \enspace CONSTRUCTION}{A closed system with a large response}
+Take an even number $N\ge4$ of sites on a finite connected graph with positive edge weights $q_{ij}$ and Laplacian $B$. Place a spin at each site. Let $P_{ij}$ exchange two spins, let $Z_i$ read a sign and put
+\[
+H_0=\sum_{i<j}q_{ij}(1-P_{ij}),\qquad Z_v=\sum_i v_iZ_i.
+\]
+Prepare $\Omega$, the equal superposition of all sign strings of sum zero. Each swap fixes this ground state. The total sign stays zero under the free dynamics and the applied $Z$ fields. A point drive at $o$ therefore acts exactly like a drive of weights $\delta_{io}-1/N$. No site has to compute the mean.
+
+\topic{One frequency without a background ruler}
+The sign covariance is $c_N(I-\mathbf1\mathbf1^T/N)$ with $c_N=N/(N-1)$ by symmetry and the fixed sum. Swapping two sites swaps their coefficients in $Z_v\Omega$. Thus
+\[
+ H_0 Z_v\Omega=Z_{Bv}\Omega.
+\]
+For a real unit eigenvector $Bv=\lambda v$ with $\lambda>0$, the state $Z_v\Omega$ has squared norm $c_N$ and energy $\lambda$. The time-averaged response matrix is $2c_NB^+$, where $B^+$ inverts $B$ off constants and kills constants. The mode reaches half the average at $\pi/(3\lambda)$. This saturates (1).
+
+\topic{A local test at one fixed strength}
+A complementary estimate in \texttt{Spin.md} uses a cubic periodic graph of even side $L\ge4$ and unit bonds. Drive at one site with strength $g=1/1024$ and read the unnormalized axial cosine $w$ that equals one at the source. Here $\lambda=4\sin^2(\pi/L)$. With $\tau=\lambda t$ put $S(\tau)=\lambda\langle Z_w\rangle_t/(2g)$. The written error estimate gives
+\[
+S(\pi)>1.75,\qquad |S(2\pi)|<0.70,\qquad
+\left|\frac{1}{\pi c_N}\int_0^\pi S(\tau)d\tau-1\right|\le0.12.
+\]
+The interval grows as $L^2$. Estimating the mean can require many preparations. The correlated initial state, clock and spatial readout are supplied. A static inverse Laplacian alone would miss the return.
+
+\start{06 \enspace / \enspace TWO HIDDEN SPECTRA}{Two banks that agree on every tick}
+Use independent layers of the preceding system. In layer $j$ use $r_jH_0$. For integer $m\ge2$ and positive odd integer $b$, set
+\[
+ r_j=\frac{b+2j}{b+m},\qquad n_j=(b+2j){m\choose j},
+ \qquad j=0,\ldots,m.
+\]
+One bank uses $n_j$ copies for even $j$ only. The other uses odd $j$ only. Each has $M_0=(b+m)2^{m-1}$ layers. Multiply all counts by the same positive integer if desired.
+
+Their mean powers of $r$ match from $-1$ through $m-2$. The difference is proportional to the alternating binomial sum of $(b+2j)^{k+1}$ for power $k$. This vanishes by finite differences up to degree $m-1$. At power $m-1$ it is nonzero. Each mean reciprocal is one.
+
+\topic{What stays hidden}
+Drive each layer by $-hZ_v$ and read the mean $Z_v$. Both time-averaged matrices are $2c_NB^+$. For a chosen unit mode the step derivative is
+\[
+D_v(t)=\frac{2c_N}{\lambda}\sum_{j\ {\rm in\ bank}}
+\frac{n_j}{M_0r_j}(1-\cos(\lambda r_jt)).
+\]
+At every integer multiple of $T=\pi(b+m)/(2\lambda)$ both banks give
+\[
+D_v(kT)=\frac{2c_N}{\lambda}(1-\cos(k\pi/2)).
+\]
+This grid depends on the eigenvalue. Other modes can have other clocks.
+
+\topic{Beyond the weak step}
+Take a fixed finite experiment insensitive to relabeling layers, with rate-independent controls. Expanding the free propagators about zero durations gives symmetric polynomials in the rates of degree at most the total time order. Newton's identities express them through the matching power sums. Every outcome probability therefore agrees through order $m-2$, even with memory and several interventions. Include all failure events. This is a finite-order result. It gives no identity over a time interval.
+
+\start{07 \enspace / \enspace A DIFFERENT INPUT}{A phase exposes the missing sign}
+Use $A=Z_v/\sqrt{c_N}$ and $\phi=A\Omega$ in each layer. At zero apply $e^{i\alpha A}$, a product of site rotations. Wait until $T$, read all signs once and take the sign of the weighted sum $A$, tossing a fair coin at zero. The mean observable is $S=\mathrm{sgn}(A)$, with zero at a tie.
+
+\begin{center}\includegraphics[width=\linewidth]{vote.pdf}\end{center}
+
+\topic{Why the contrast survives a finite pulse}
+In $\Omega$ we have $\mathbb E A^2=1$. For $P_4=\sum_i v_i^4$,
+\[
+\mathbb E A^4=\frac{(N-1)(3(N-2)-2NP_4)}{N(N-3)}\le3.
+\]
+To expand the fourth power use products of two and four distinct signs, whose means are $-1/(N-1)$ and $3/[(N-1)(N-3)]$. The fixed sum gives both identities. See \texttt{Twins.md} for the expansion. Since $9x^2-x^4\le6\sqrt3|x|$,
+$d=\langle\Omega|S|\phi\rangle=\mathbb E|A|\ge1/\sqrt3$.
+
+The final state differs from $\psi=\Omega+i\alpha e^{-i\lambda r_jt}\phi$ in norm by at most $\alpha^2\sqrt3/2$. Use $|e^{ix}-1-ix|\le x^2/2$ before the free evolution. Global sign reversal kills both diagonal terms in $\langle\psi|S|\psi\rangle$, leaving $2\alpha d\sin(\lambda r_jt)$. Since $\|\psi\|=\sqrt{1+\alpha^2}$, this estimate has absolute error at most $\sqrt3\alpha^2\sqrt{1+\alpha^2}$.
+
+\panel{At $T$ the sine has sign $(-1)^{(b-1)/2+j}$ and magnitude one. With $\alpha=0.3$ and phase error at most $0.1$ radians the signed mean is at least $0.6(0.995)/\sqrt3-0.09\sqrt3\sqrt{1.09}>0.18$.}
+
+\start{08 \enspace / \enspace THE OBSERVER}{What does one decision cost?}
+Choose $m=5$, $b=3$ and double all counts. Each bank has 256 layers. The first comparison time is $4\pi/\lambda$. With exact eigenvalue and rates, the fastest layer accumulates $13\pi/2$ radians. Thus timing within $0.1/(13\pi/2)$ of the ideal duration, about $0.49$ percent, suffices.
+
+The preceding signed mean gives a correct vote with probability above $0.59$. Allow a further $0.01$ loss of probability per vote conditional on every preceding record. The count of correct votes dominates a binomial with success probability $0.58$. One may generate each vote by comparing a fresh uniform variable with its conditional probability. Hoeffding's bound, counting ties as errors, gives
+\[
+\Pr(\text{wrong decision}\mid\text{specified bank})
+\le \exp(-M(0.16)^2/2)<0.03775\quad(M=256).
+\]
+\begin{center}\includegraphics[width=\linewidth]{bound.pdf}\end{center}
+A marginal allowance for each device does not cover an uncontrolled shared failure. The guarantee applies to each possible bank under the specified conditions. It is a theoretical risk bound.
+
+\topic{Physical resources}
+One verdict uses 256 complete preparations and $256N$ local readings, calibrated weights, a shared clock and a way to collect the votes. A finite graph has only finitely many weighted sums, but the smallest nonzero one may be tiny. Ties and uncertain sums need explicit handling. No size-independent classical precision is assumed.
+
+With stronger control one can instead prepare an equal coherent superposition of the all-ground state and $i$ times the normalized sum of single-layer excitations. At $T$ the two signs yield orthogonal states. Perfect discrimination then requires a collective projection and the corresponding preparation.
+
+\start{09 \enspace / \enspace INTERPRETATION}{What this rules out}
+A large and rapid direct response to a long pattern, with independently bounded spatial variation, is incompatible with a passive closed model whose uniform change merely rescales the clock. This result leaves open other couplings, a different state of preparation, stored controller energy and changes of sector. It does not rule on general relativity.
+
+A second ambiguity concerns what was measured. A flux constraint can yield an exact inverse Laplacian on paper even when the density does not respond to a drive. The finite example in \texttt{Constraint.md} matches every local mean field with a different energy cost. One should identify the perturbation, the reading and the work separately.
+
+\topic{An experiment that could fail}
+Choose a finite apparatus, fix a pattern and state the drive and reading before data collection. Bound the variation and the pulse remainder independently. Use a lower confidence limit for the response at a specified time in (2), including derivative calibration. If the predicted work floor is positive, compare it with an upper limit on work in fresh uniform-pulse trials. A conflict challenges the combined assumptions. It would not establish an alternative theory.
+
+\topic{Evidence and reproducibility}
+The five scripts in the research package check constructed systems. The three Lean files check 18 selected statements, including (1) through $a=\pi/2$, the paired-pattern estimate, scalar energy bounds and moment inequalities. The quantum reductions, apparatus, asymptotics and probability argument remain written proofs. There are no laboratory measurements or independent referee findings in this study.
+
+\topic{Related work}
+{\small
+\refitem{2207.05769}{Carabba, H\"ornedal and del Campo}{Quantum speed limits on operator flows and correlation functions}
+\refitem{2208.09056}{Kapustin and Spodyneiko}{Hohenberg-Mermin-Wagner-type theorems and dipole symmetry}
+\refitem{0906.1238}{Caputo, Liggett and Richthammer}{Proof of Aldous' spectral gap conjecture}
+\refitem{1307.0006}{Knap and colleagues}{Probing real-space and time resolved correlation functions with many-body Ramsey interferometry}
+\par}
+\smallskip
+{\small\color{muted}AI-assisted mathematical research and presentation. The supplements give derivations, counterexamples and additional references. No claim of priority.}
+\end{document}

@@ -8,6 +8,7 @@ import record_pages
 import relay309 as records309
 import relay327 as records327
 import relay334 as records334
+import relay363 as records363
 import observation as obs
 import holding as saved
 import signals140 as signal
@@ -19,6 +20,7 @@ G=d.PAGE_OF
 RECORDS309=G+records309.ROOT
 RECORDS327=G+records327.ROOT
 RECORDS334=G+records334.ROOT
+RECORDS363=G+records363.ROOT
 T=d.FOLDER_OF
 F='papers/from-inside-2026-12-17/'
 O='papers/one-law-2026-12-17/'
@@ -69,7 +71,7 @@ def shell(slug,title,desc,body,script=False):
 <header class="mast"><div class="wrap bar"><a class="brand" href="index.html"><img src="media/mark.svg" width="38" height="38" alt="">The Bounded Observer</a>
 <nav class="links" aria-label="Primary">{items}<a class="git" href="{d.REPO}">GitHub ↗</a></nav></div></header>
 <main id="main" class="{'home' if slug=='index' else 'wrap'}">{body}</main>
-<footer class="wrap end"><div>Daniel John Murray · <a href="{d.ORCID}">ORCID</a><br>Ongoing research · 29 December 2026</div>
+<footer class="wrap end"><div>Daniel John Murray · <a href="{d.ORCID}">ORCID</a><br>Ongoing research · 30 December 2026</div>
 {links([('history.html','History'),('llms.txt','For AI'),(G+'CONTRIBUTING.md','Contribute'),(G+'CITATION.cff','Cite'),(G+'LICENSE-CONTENT','Reuse')])}</footer>
 </body></html>
 ''',page)
@@ -77,7 +79,7 @@ def shell(slug,title,desc,body,script=False):
 def recent_labs():
     """Only link demonstrations supplied by the dated study."""
     return [('records/'+r['folder']+'/index.html',r['code']+' · '+r['title'])
-            for series in (records334,records327,records309) for r in reversed(series.ENTRIES)
+            for series in (records363,records334,records327,records309) for r in reversed(series.ENTRIES)
             if (R/series.ROOT/r['folder']/'index.html').is_file()]
 
 def quick_links():
@@ -87,6 +89,7 @@ def quick_links():
         ("Start here", '<circle cx="16" cy="16" r="13"/><path d="M5 19Q14 5 26 12Q25 24 5 19Z"/><circle class="dot" cx="23" cy="11" r="3"/>', [
             (G+'docs/programme-overview.md','The programme in full'),
             ('records.html','All papers, proofs and models'),
+            ('records.html#records363','R363–R411 · How far can a finite test go?'),
             ('records.html#records334','R334–R362 · Who supplies the question?'),
             ('records.html#records327','R327–R333 · What changes when we compare?'),
             ('records.html#records309','R309–R326 · What a record costs'),
@@ -133,6 +136,7 @@ def quick_links():
             ('labs.html#tools','All labs and tools')]),
         ("Evidence", '<path d="M6 6h16M6 12h11M6 18h7M6 24h5M16 21l4 4 8-11"/><circle class="dot" cx="26" cy="6" r="3"/>', [
             ('proofs.html','Search Lean proofs'),
+            (G+'proofs/relay363.md','R363–R411 · Proof guide'),
             (G+'proofs/relay334.md','R334–R362 · Proof guide'),
             (G+'proofs/relay327.md','R327–R333 · Proof guide'),
             (G+'proofs/relay309.md','R309–R326 · Proof guide'),
@@ -165,11 +169,11 @@ def quick_links():
 
 def home():
     body='''<div class="wrap"><div class="hero">
-<div><p class="over">29 December 2026 · Research by <a href="https://github.com/thantiklermcirony">Daniel John Murray</a></p>
+<div><p class="over">30 December 2026 · Research by <a href="https://github.com/thantiklermcirony">Daniel John Murray</a></p>
 <h1>What can you know <em>from inside?</em></h1>
 <p class="intro">Before choosing a geometry, ask what an observer inside the world can actually compare. One exchange rule gives a finite matrix description. How much further can we get when the clock and the memory have to obey the same law?</p>
 <div class="actions"><a class="button" href="records.html">Explore the research <span aria-hidden="true">→</span></a><a class="jump" href="#quick-links">Quick links <span aria-hidden="true">↓</span></a></div>
-<p class="author"><a href="#whole-programme">The whole programme</a> · <a href="#two-notebooks">R362 · Reverse the labels</a> · <a href="#table-test">R326 · Check the data</a> · <a href="#first-result">First proof</a> · <a href="intro.pdf">Introduction (PDF)</a></p></div>
+<p class="author"><a href="#whole-programme">The whole programme</a> · <a href="#travellers">R411 · The stopping rule</a> · <a href="#computing-tests">Computing</a> · <a href="#table-test">R326 · Check the data</a> · <a href="#first-result">First proof</a> · <a href="intro.pdf">Introduction (PDF)</a></p></div>
 <img class="heropic" width="620" height="610" src="media/return.svg" alt="An observer sends a signal from a ridge and receives a return from across the sky."></div>
 <div class="strip"><em>Go out. Come back. Compare.</em><span class="footnote">Working research · Independent review open</span></div></div>
 <div class="wrap">'''
@@ -180,6 +184,18 @@ def home():
         (G+'docs/assumptions.md','Check the assumptions'),
         ('claims.html','Claims and failures'),
         ('proofs.html','Search the proofs')]),'whole-programme')
+    body+=block('How many travellers does the law need?', """<p><strong>R411 · Suppose staying put has weight 100.</strong> The founding rule asks about every possible number of identical travellers who can exchange destinations. The new written proof reduces that to one order in this example. Fifty can miss a failure. Fifty-one suffice.</p>
+    <p>For any known positive integer weight N, the sharp order is <strong>ceiling(N/2) + 1</strong>. Every finite mixture of trips at that order must still pass. The reduction awaits independent review. Lean checks particular steps and the separate four-way comparison in R410.</p>"""+links([
+        (RECORDS363+'Draft-R411/README.md','Read the result'),
+        (RECORDS363+'Draft-R411/Cutoff.md','Check the cutoff'),
+        (RECORDS363+'Draft-R410/Routes.lean','Four-way proof in Lean'),
+        ('records.html#records363','R363–R411 · All 49 studies'),
+        (G+'proofs/relay363.md','Proof guide')]),'travellers')
+    body+=block('What should a computer remember?', """<p>A rolling average should forget numbers outside its window. A scheduler should remember an active reservation when capacity changes. Both examples ask which histories can be combined without changing the next answer.</p>
+    <p><strong>Computing</strong> follows this question into scientific software. The 30 December check found 25 open proposals across 21 outside repositories. The examples reproduce the underlying logic in a small model. Review and adoption are tracked separately.</p>"""+links([
+        (G+'branches/computing/README.md','See the 25 proposals'),
+        (G+'branches/computing/memory.py','Run two examples'),
+        (G+'papers/measure-2026-12-24/R42/README.md','The question behind the tests')]),'computing-tests')
     body+=block('Can a question look fair and still give something away?', """<p><strong>R362 · Review draft.</strong> Two observers each get a question, 0 or 1. They win if their answers differ when both questions are 1 and agree otherwise. All four pairs of questions occur equally often. Could the devices answering them already have a head start?</p>
     <p>In this quantum model, they do. Reverse the labels 0 and 1 before one device sees its question. Each observer still sees the same local statistics. But when they compare notebooks, the predicted win rate has fallen from <strong>96.23% to 69.04%</strong>. Reverse both sets of labels and the original rate returns.</p>
     <p>These are calculations in ordinary quantum mechanics. The questions are correlated with the answering systems. The proposed test measures that connection by changing how the questions arrive. No physical run is reported.</p>"""+links([
@@ -487,7 +503,7 @@ def home():
     body+=block('Which measurement makes the difference?', '<p>In archived qubit readings, saving both inputs helped a forecast. Saving the selected bit lost that advantage. In a separate wave model, seven complete spectra decide whether two speed limits coincide.</p><br>'+links([('papers.html#measurements','21 working papers and notes'),(G+'papers/records-2026-12-20/FINDINGS.md','Findings and corrections'),(G+'papers/records-2026-12-20/CHECKS.md','Reproduce the checks')]),'measurements')
     body+=block('What would change our minds?',f'''<p>The key open question is whether one account of a physical system can predict both how a body moves and how its boundary records change. The mathematics gives conditional results. A distinct physical prediction still needs to face an independent measurement.</p>
     <div class="shelf">'''+''.join(f'<a href="claims.html?kind={k}"><em>{marks[k]}</em>{v}</a>' for k,v in zip(kinds,["Proved under premises","Derivations under review","Hypotheses","Failed extensions"]))+f'''</div><p class="quiet">The register covers {len(claims)} selected claims. The proof directory counts formal statements separately.</p>'''+links([('proofs.html','Find a Lean statement'),('claims.html?kind=F','Read the failures'),('papers.html','Read the papers')]),'failed')
-    return shell('index','What can you know from inside?', 'Explore Daniel John Murray’s Bounded Observer through R362. See how two observers can test whether their questions are linked to the devices answering them.',body+'</div>')
+    return shell('index','What can you know from inside?', 'Explore Daniel John Murray’s Bounded Observer through R411. How many travellers does a law need? Which records must a computer keep?',body+'</div>')
 
 def observer():
     law=G+O+'formal/InsideKernel/Law.lean'
@@ -535,8 +551,8 @@ def idea():
         row('How does a body move?', 'Supply a network, the order of meetings and how they act. For an open, dense class of interactions a disturbance can reveal distance in links under the stated conditions. Special regular networks also support models of moving bodies. The law leaves the choice of network open.',[(G+F+'OBSERVERS_IN_SPACE.md','Motion and distance'),('proofs.html?q=how_far_you_are','Formal conditions')],'motion','02')+
         row('How might gravity enter?', 'A first-order gravitational equation near rest is equivalent to an extra agreement between two measures in a particular model. A further identification with energy requires more assumptions. Whether the same changes can drive a moving clock and the boundary independently remains open.',[(G+F+'GRAVITY_IN_A_LAWFUL_WEB.md','Gravity argument'),('proofs.html?q=gravity_in_a_lawful_web','Lean statement'),('claims.html?q=inside-bet-echoes','What could fail')],'gravity','03'))
     body+=note('The experiment to try next','Fix the clock, the interaction and one conversion factor before changing the state. Let one reader measure an ordinary echo and a second measure the boundary. A mismatch outside the agreed error on either station rejects that implementation. Agreement in a simulation still leaves a physical experiment to do.')
-    body+=block('Where the branches meet','<p>The earlier approach to positive records uses symmetry and extra assumptions about how readings generate transformations. It has its own proofs. Each application also needs evidence connecting its measurements to the mathematical variables.</p><br>'+links([(G+'docs/assumptions.md','Assumptions by result'),(G+'papers/library-2026-10-12/papers/capstone.md','Earlier construction'),('labs.html#extensions','All eight extensions'),(G+'compare/README.md','Comparison with physics')]))
-    body+=block('The complete programme','<p>Two foundations lead into eight extensions. The Observatory is the home for all the applications and their tests.</p><br>'+''.join(f'<p id="{r["id"]}">'+a(('labs.html#'+r['id']) if r['group']=='extension' else local(r['landing']),r['title'])+' · '+E(r['question'])+'</p>' for r in cat['branches']))
+    body+=block('Where the branches meet','<p>The earlier approach to positive records uses symmetry and extra assumptions about how readings generate transformations. It has its own proofs. Each application also needs evidence connecting its measurements to the mathematical variables.</p><br>'+links([(G+'docs/assumptions.md','Assumptions by result'),(G+'papers/library-2026-10-12/papers/capstone.md','Earlier construction'),('labs.html#extensions','All nine extensions'),(G+'compare/README.md','Comparison with physics')]))
+    body+=block('The complete programme','<p>Two foundations lead into nine extensions. The Observatory is the home for all the applications and their tests.</p><br>'+''.join(f'<p id="{r["id"]}">'+a(('labs.html#'+r['id']) if r['group']=='extension' else local(r['landing']),r['title'])+' · '+E(r['question'])+'</p>' for r in cat['branches']))
     return shell('project','The idea','What the loop law establishes, what the model supplies, and why the connection between motion and gravity remains open.',body)
 
 def perspective():
@@ -555,8 +571,9 @@ def perspective():
 
 def labs():
     body=op('Models and experiments','The Observatory','Every extension starts with a question. What record is available, which comparison would change the answer, and what happened when the idea was tested?')
-    body+=links([('records.html','29 December · Interactive collection'),
-                 ('records.html#records334','R334–R362 · Who supplies the question?'),
+    body+=links([('records.html','30 December · Interactive collection'),
+                 ('records.html#records363','R363–R411 · How far can a finite test go?'),
+            ('records.html#records334','R334–R362 · Who supplies the question?'),
             ('records.html#records327','R327–R333 · What changes when we compare?'),
                  ('records.html#records309','R309–R326 · What a record costs'),
                  *recent_labs(),
@@ -572,13 +589,13 @@ def labs():
                  (G+'papers/relay-2026-12-25/R190.md','R189 · Corrected interpretation'),
                  ('records/Inside-R188/index.html','R188 · Two fresh probes'),
                  ('records/Inside-R187/index.html','R187 · Compare the laws'),('records/Inside-R181/index.html','R181 · The third clock'),('records/Inside-R180/index.html','R180 · Hidden directions'),('records/Inside-R175/index.html','R175 · Hide a current'),('records/Inside-R174/index.html','R174 · Balance the box'),('records/Inside-R172/index.html','R172 · Race the record'),('records/Inside-R163/index.html','R163 · Four clock ticks'),(G+'papers/relay-2026-12-25/Inside-R164/README.md','R164 · Reverse three pulses'),('records/Inside-R161/index.html','R161 · Find the hidden state'),('records/Inside-R160/index.html','R160 · Test the return'),('ida-silence.html','IDA · What silence tells us'),('records/Inside-R159/index.html','Try R159'),('records/Inside-R158/index.html','Try R158'),('ida-invitation.html','IDA · An extra signal'),('records/Inside-R157/index.html','Try R157'),('records/Inside-R156/index.html','Try R156'),('ida-pause.html','IDA · Four ways to pause'),('records/Inside-R155/index.html','Try R155'),('ida-asking.html','IDA interruptions'),('records/Inside-R147/index.html','Try R147'),('records/Inside-R144/index.html','Try R144'),('records/Inside-R143/index.html','Try R143'),('records/Inside-R142/index.html','Try R142'),('records/Inside-R141/index.html','Try R141'),('records/Inside-R140/index.html','Try R140'),('records/Inside-R127/index.html','Try R127'),('records/Inside-R112/index.html','Try R112'),('records/Inside-R111/index.html','Turn the wave'),('records/R101/Explore/index.html','Explore R101'),('records/00-RELAY.html','Copy a record'),('records/00-ODDS.html','Remember a lap'),('records/00-ATLAS.html','Test two-way influence')])
-    body+=links([(G+'experiments/2026-12-19-measurements/README.md','Measurement studies'),('#boundary','The two observers'),('ida-lab.html','IDA · Recoverability Lab'),('ida.html','IDA · Try the headband'),('#tools','Interactive labs and software'),('#extensions','Eight extensions'),('claims.html?kind=F','Failed claims')])
+    body+=links([(G+'experiments/2026-12-19-measurements/README.md','Measurement studies'),('#boundary','The two observers'),('ida-lab.html','IDA · Recoverability Lab'),('ida.html','IDA · Try the headband'),('#tools','Interactive labs and software'),('#extensions','Nine extensions'),('claims.html?kind=F','Failed claims')])
     body+='<br>'+block('Can you count a boundary?', '''<p>Two observers, 14 places and the same passive echoes. The extra comparison prepares matching records across a neighbourhood and exchanges them. It requires synchronised control, clean memory and repeated measurements. A classical procedure can match the averages.</p>
 <p><strong>Proposed demonstration.</strong> The algebra of the exchange has a Lean proof. The observer’s access to those operations is assumed. The demonstration leaves physical gravity open.</p><div class="actions"><a class="button" href="echo.html">Try the two observers →</a>'''+a(G+cat['echo']['href'],'Derivation and checks')+a('proofs.html?q=LinkEcho','Formal result')+'</div>','boundary')
     body+=block('Tools and test records','<div class="grid">'+''.join('<article><h3>'+a(local(t['href']),t['title'])+'</h3><p>'+E(t['description'])+'</p></article>' for t in cat['tools'])+'</div>','tools')
-    body+=block('Eight extensions','<div class="grid">'+''.join(f'<article id="{r["id"]}"><div class="over">0{i}   /   Extension</div><h3>{a(local(r["landing"]),r["title"])}</h3><p>{E(r["question"])}</p><p>{E(r["outcome"])}</p>'+links([(local(t['href']),t['label']) for t in r['links']])+'</article>' for i,r in enumerate((b for b in cat['branches'] if b['group']=='extension'),1))+'</div>','extensions')
+    body+=block('Nine extensions','<div class="grid">'+''.join(f'<article id="{r["id"]}"><div class="over">0{i}   /   Extension</div><h3>{a(local(r["landing"]),r["title"])}</h3><p>{E(r["question"])}</p><p>{E(r["outcome"])}</p>'+links([(local(t['href']),t['label']) for t in r['links']])+'</article>' for i,r in enumerate((b for b in cat['branches'] if b['group']=='extension'),1))+'</div>','extensions')
     body+=links([(G+'observatory/README.md','Observatory guide'),(G+'docs/branch-contract.md','How to add an extension'),(G+'observatory/catalog.json','Machine-readable list'),(G+'observatory/retained.md','Earlier laboratory sources')])
-    return shell('labs','Observatory','One home for tests, software and eight extensions. Each branch names its evidence and limits.',body)
+    return shell('labs','Observatory','One home for tests, software and nine extensions. Each branch names its evidence and limits.',body)
 
 def browse(mode):
     lean=mode=='proofs'
@@ -587,8 +604,10 @@ def browse(mode):
         title='Lean proof index'
         desc='Search the formal statements by name, source file, library or claim. Follow each result to its exact line in the repository.'
         body=op('Verification','Find a proof',desc)
-        body+=links([(G+'proofs/relay334.md','R334–R362 · Proof guide'),
+        body+=links([(G+'proofs/relay363.md','R363–R411 · Proof guide'),
+            (G+'proofs/relay334.md','R334–R362 · Proof guide'),
             (G+'proofs/relay327.md','R327–R333 · Proof guide'),
+            (RECORDS363+'CHECKS.md','R363–R411 · Reproduce the studies'),
             (RECORDS334+'CHECKS.md','R334–R362 · Reproduce the studies'),
             (RECORDS327+'CHECKS.md','R327–R333 · Reproduce the studies'),
             (G+'proofs/relay309.md','R309–R326 · Proof guide'),
@@ -611,7 +630,7 @@ def browse(mode):
             (G+'papers/relay-2026-12-25/Inside-R191/Clock.md','Continuous argument'),
             (G+'papers/relay-2026-12-25/Inside-R190/Checks.md','R190 formal scope and replay')])
         body+=links([(G+'proofs/signal.md',signal.SPAN+' · Proof guide'),(G+'proofs/holding.md',saved.SPAN+' · Proof guide'),(G+'proofs/observation.md',obs.SPAN+' · Proof guide'),(G+'proofs/return.md','R78–R101 · Proof guide'),(G+'proofs/measure.md','R41–R77 · 1,947 new entries'),(G+'proofs/motion.md','R37–R40 · 89 new statements'),(G+'proofs/renewal.md','R23–R36 · 562 new statements'),(G+'proofs/internalclock.md','R22 · 41 new statements'),(G+'proofs/phase.md','R21 · 7 statements'),(G+'proofs/contact.md','R20 · 51 statements'),(G+'proofs/timers.md','R19 · 10 statements'),(G+'proofs/store.md','R18 · 32 statements'),(G+'proofs/pace.md','R17 · 34 statements'),(G+'proofs/labprotocol.md','R16 · 9 statements'),(G+'proofs/window.md','R15 · 72 statements'),('records.html#find','Search the collection'),(G+'papers/records-2026-12-22/PROOFS.md','306 Lean source files'),(G+'papers/records-2026-12-22/collection/Inside-Relay/RelayLaw.lean#L100','Writer theorem'),(G+'papers/witness-2026-12-22/WitnessLaw.lean#L56','Interaction test theorem')])
-        body+='<p>The directory below includes the new studies and the earlier libraries. Reused sources are indexed once. The 22–29 December papers have separate local checks.</p>'
+        body+='<p>The directory below includes the new studies and the earlier libraries. Reused sources are indexed once. The 22–30 December papers have separate local checks.</p>'
         body+=f'<p>The directory covers {len(proof["files"])} Lean files. Search returns {len(public):,} public declarations, including helper results. A formal proof checks a statement under its assumptions. The physical interpretation needs its own evidence.</p><br>'
         body+=links([(G+'proofs/README.md','Complete guide'),(G+'papers/inside-2026-12-20/PROOFS.md','951 statements in a separate guide'),(G+'papers/records-2026-12-20/PROOFS.md','19–20 December models'),(G+'proofs/receipts.md','Verification receipts'),(G+'proofs/index.json','JSON index'),('proofs.html?q=LinkEcho','Echo example'),('proofs.html?kind=ida','IDA models'),('proofs.html?kind=idalab','Recoverability Lab')])
         source='proofs/README.md'
@@ -622,6 +641,7 @@ def browse(mode):
         desc='See what is proved, under review, open to a test or already ruled out. Each assessment belongs to the model and operations named in its source.'
         body=op('Evidence','What stands up?',desc)
         body+=links([(G+'docs/programme-overview.md','Programme overview'),
+                     (RECORDS363+'README.md','R363–R411 · How much can a test establish?'),
                      (RECORDS334+'README.md','R334–R362 · Assumptions and results'),
                      (RECORDS334+'Draft-R362/Four.md','R362 · Four ways to ask'),
                      (RECORDS327+'README.md','R327–R333 · Assumptions and results'),
@@ -659,7 +679,12 @@ def browse(mode):
     return shell(mode,title,desc,body,True)
 
 def return_reading():
-    return row('29 December · Who supplies the question?', 'R334–R360 follow a signal into the clock and memory of a physical observer. The R361 and R362 review drafts propose tests of what the apparatus knew before the questions arrived.', [
+    return row('30 December · How far can a finite test go?', 'R363–R411 study what an observer can establish from a limited number of visits. The computing branch tests what information software must keep.', [
+        (RECORDS363+'README.md','Read the collection'),
+        (RECORDS363+'Draft-R411/README.md','The traveller limit'),
+        (G+'branches/computing/README.md','Computing'),
+        ('records.html#records363','Browse 49 studies'),
+        (G+'proofs/relay363.md','Lean coverage')])+row('29 December · Who supplies the question?', 'R334–R360 follow a signal into the clock and memory of a physical observer. The R361 and R362 review drafts propose tests of what the apparatus knew before the questions arrived.', [
         (G+'docs/relay334/README.md','Reading guide'),
         (RECORDS334+'R334-R362.md','Read the argument'),
         ('records/Inside-R357/index.html','Check a clock'),

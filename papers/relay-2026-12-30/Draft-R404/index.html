@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One hidden memory · Bounded Observer R404</title>
+<style>
+:root{--ink:#10333d;--teal:#00685d;--pale:#d5efe6;--white:#fffefa;--cream:#f5f3ea;--rust:#a23c1d;--border:#bdcdc6;--muted:#445e66;--peach:#f4ded3;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}main{margin:auto;max-width:1180px;padding:clamp(14px,3vw,40px)}header,footer,.row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center}header{border-bottom:2px solid var(--ink);padding:0 0 15px}a{color:var(--teal);font-weight:650;text-underline-offset:4px}h1,h2,p{margin:0}h1{font:500 clamp(37px,5vw,64px)/1.08 Georgia,serif;letter-spacing:-.035em;margin:30px 0 14px;max-width:22ch;text-wrap:balance}h2{font:500 27px/1.18 Georgia,serif;margin:8px 0 16px}p{max-width:76ch}.over{font:700 12px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase}section{padding:clamp(16px,2.6vw,30px)}.grid{display:grid;grid-template-columns:4fr 5fr;margin:26px 0 0;border:1px solid var(--border);background:var(--white)}
+button{color:var(--ink);font:600 15px system-ui,sans-serif;cursor:pointer;border-radius:6px;border:1px solid var(--border);background:var(--white);padding:10px;text-align:left}button[aria-pressed=true]{background:var(--ink);color:#fff}button:hover{border-color:var(--teal)}button:focus-visible,input:focus-visible{outline:3px solid #dc7244;outline-offset:3px}nav{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:17px}#desc{min-height:85px}label{font-weight:650}input{width:100%;accent-color:var(--teal);margin:14px 0 20px}output{font:600 17px var(--mono)}.rate{display:grid;grid-template-columns:1fr 5.8em;gap:6px;align-items:center;margin-top:13px}.rate b{text-align:right;font:600 15px var(--mono)}.track{height:8px;background:#dce4e0;border-radius:4px;grid-column:1/-1;overflow:hidden}.track div{height:100%;background:var(--teal)}.right{border-left:1px solid var(--border)}svg{width:100%;height:auto;display:block;max-height:365px}text{font:15px system-ui,sans-serif;fill:var(--ink)}.muted{color:var(--muted);font-size:14px}
+.result{background:var(--pale);padding:16px 19px;margin-top:15px;border-left:4px solid var(--teal)}#status{font-size:18px}#verdict{font-size:15px;margin-top:6px}.result.warn{background:var(--peach);border-color:var(--rust)}.dark{color:var(--cream);background:var(--ink);display:grid;grid-template-columns:1fr 1.5fr;gap:20px}.dark a{color:#b3edda}.dark .over{color:#a2e3cd}#eq{font:500 clamp(21px,3.2vw,36px)/1.25 Georgia,serif;margin-top:10px}footer{margin:22px 0;font-size:14px}#angletext{margin-left:auto}
+@media(max-width:800px){.grid,.dark{grid-template-columns:1fr}.right{border:none;border-top:1px solid var(--border)}#desc{min-height:auto;margin-bottom:14px}}@media(max-width:390px){button{font-size:14px;padding:8px}.rate{font-size:14px}text{font-size:17px}}
+</style>
+<main>
+<header><span class="over">Bounded Observer &nbsp; / &nbsp; R404</span><a href="Memory.pdf">Read the six-page paper ↗</a></header>
+<h1>Can you detect a memory you never see?</h1>
+<p>Keep one half of an entangled pair. Send the other through a device twice. On separate trials, interrupt the journey with a fresh pair. A change in the results can reveal entanglement with hidden memory.</p>
+<div class="grid"><section><div class="over">01 &nbsp; Choose a model</div><h2>Same question, different devices</h2>
+<nav aria-label="Select a synthetic model"><button data-k="spin">Hidden spin</button><button data-k="plain">No memory</button><button data-k="wave">Wave network</button><button data-k="flag">Leaked test flag</button></nav>
+<p id="desc"></p>
+<div class="row"><label for="angle">Rotation per turn</label><output id="angletext" for="angle"></output></div>
+<input id="angle" type="range" min="0" max="60" value="45" step="1">
+<div class="over">Agreement per launch</div><div id="rates"></div>
+</section><section class="right">
+<div class="over">02 &nbsp; Compare the predictions</div><h2>Where a classical record fails</h2>
+<svg viewBox="0 0 500 322" role="img" aria-labelledby="chartName chartDesc">
+<title id="chartName">Two rates from the selected device</title><desc id="chartDesc">A shaded region below the curve excludes positive partial transpose under the stated controls.</desc>
+<path d="M54 264 L54 30 Q159 264 264 264 Z" fill="#f4ded3"/>
+<g id="axes"></g><path d="M54 30 Q159 264 264 264 H474" stroke="#00685d" stroke-width="2.7" fill="none"/>
+<text x="54" y="19">Two-turn agreement f</text><text x="474" y="313" text-anchor="end">Local error p</text>
+<text x="72" y="219" style="fill:#923415;font-weight:700">Violation</text>
+<text x="278" y="90">Inconclusive</text>
+<path id="line" fill="none" stroke="#10333d" stroke-width="1.5" stroke-dasharray="4 4"/>
+<circle id="marker" r="8" stroke="white" stroke-width="2" fill="#a23c1d"/>
+</svg>
+<div class="row"><b id="pr"></b><b id="fr"></b></div>
+<div class="result" id="box" aria-live="polite"><strong id="status"></strong><p id="verdict"></p></div>
+</section></div>
+<section class="dark"><div><div class="over">The test</div><div id="eq"></div></div><p>For a pair with only a classical history in the device, this sum must be at least one. A smaller value certifies entanglement if the replacement preserves hidden memory, controls stay isolated and the same operation follows each input. All rates here are model probabilities. <a href="Hidden.md">See the proof</a>.</p></section>
+<footer><span>Daniel John Murray · 30 December 2026 · Synthetic examples</span><a href="README.md">Studies and checks</a><a href="Audit.md">What can fool the test?</a></footer></main>
+<script>
+const el=id=>document.getElementById(id),btns=[...document.querySelectorAll('button')],angle=el('angle');
+const descriptions={
+spin:'A visible qubit interacts with four hidden levels. The combined system conserves total charge. Try 45° to see the proposed experiment.',
+plain:'The qubit rotates on its own. At 45° its two-turn answer is just as wrong as in the hidden-spin example. Compare the local error.',
+flag:'A side channel tells the device when the fresh pair arrives. It secretly cancels the second rotation in that case. No entanglement with memory is required.',
+wave:'The qubit stays at one vertex of an 8 × 8 × 8 network. Two turns at time 2/3 give these fixed probabilities. See Site.md for the dynamics.'};
+let state='spin';
+for(let i=0;i<=4;i++){
+const x=54+105*i,y=264-58.5*i,k=i/4;
+el('axes').innerHTML+='<path d="M54 '+y+'H474 M'+x+' 30V264" stroke="#b7c9c5" stroke-width="0.8"/><text x="43" y="'+(y+5)+'" text-anchor="end">'+k+'</text><text x="'+x+'" y="287" text-anchor="middle">'+k+'</text>';
+}
+function display(){
+for(const b of btns)b.setAttribute('aria-pressed',String(b.dataset.k===state));
+const w=state==='wave',leak=state==='flag',u=+angle.value*Math.PI/180,t=Math.cos(u);
+angle.disabled=w;el('angletext').textContent=w?'Fixed model':angle.value+'°';
+el('desc').textContent=descriptions[state];
+let a=t*t,c=leak?1:state==='plain'?a:a*a+(1-a)*((2+t)/3)**2,f=Math.cos(2*u)**2;
+if(w)[a,c,f]=[.6185406567,.7133996744,.0593217273];
+const p=1-(a+c)/2,score=2*p+Math.sqrt(f),gap=1-score;
+el('rates').innerHTML=['First turn','Fresh pair','Two uninterrupted turns'].map((txt,i)=>{
+const r=[a,c,f][i];return '<div class="rate">'+txt+'<b>'+(100*r).toFixed(3)+'%</b><div class="track"><div style="width:'+Math.max(0,Math.min(100,100*r))+'%"></div></div></div>'}).join('');
+const x=54+p*420,y=264-f*234;
+el('marker').setAttribute('cx',x);el('marker').setAttribute('cy',y);
+el('line').setAttribute('d','M54 '+y+'H'+x+'V264');
+el('pr').textContent='p = '+p.toFixed(6);el('fr').textContent='f = '+f.toFixed(6);
+el('eq').textContent='2p + √f = '+score.toFixed(6);
+el('status').textContent=leak?'Test invalid':gap>1e-10?'Entanglement certified in this model':'No violation';
+el('verdict').textContent=leak?'The device sees the test label. The inequality cannot be used, even if the dot enters the shaded area.':gap>1e-10?'The negativity of the pair versus the hidden memory is at least '+(gap/2).toPrecision(4)+' under the stated controls.':'These two rates alone do not establish entanglement with the hidden system.';
+el('box').classList.toggle('warn',leak);
+}
+for(const b of btns)b.addEventListener('click',()=>{state=b.dataset.k;display()});
+angle.addEventListener('input',display);display();
+</script></html>

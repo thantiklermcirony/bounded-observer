@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Between the ticks · Bounded Observer</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ee;color:#122b36;font:16px/1.52 system-ui,sans-serif}
+main{max-width:1040px;margin:auto;padding:22px clamp(14px,4vw,42px) 40px}
+header{border-bottom:2px solid;display:flex;justify-content:space-between;padding-bottom:12px;font-size:12px;letter-spacing:1.4px;font-weight:750}
+h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.06;margin:24px 0 12px}h1{font-size:clamp(40px,6vw,68px);letter-spacing:-1.7px}h2{font-size:30px}
+p{margin:8px 0 16px;max-width:80ch}.hero{font-size:18px;max-width:71ch}
+section{padding:clamp(14px,2.5vw,26px);border:1px solid #b6c4bc;background:#fffefa;margin-top:20px}
+section h2{margin:0 0 12px}
+.stats,.controls,.keys,.row{display:flex;gap:18px;justify-content:space-between;flex-wrap:wrap}
+.stats>div{flex:1;min-width:145px}strong{display:block;font:clamp(28px,4vw,40px) Georgia,serif;letter-spacing:-1px;font-variant-numeric:tabular-nums}
+.stats small{font-size:14px}.blue{color:#005b82}.red{color:#aa3b16}.keys{font-size:14px;justify-content:flex-start;gap:8px 24px;font-weight:650}
+.controls label{flex:1;min-width:230px}.controls{margin-top:18px}.controls label b{float:right;font-variant-numeric:tabular-nums}input{display:block;width:100%;accent-color:#006a84;margin:10px 0;height:24px;cursor:pointer}
+canvas{display:block;width:100%;height:265px;margin:10px 0}
+button{font:inherit;background:#ebefe9;color:#163640;border:1px solid #87998d;border-radius:4px;padding:6px 12px;cursor:pointer}
+button:hover{background:#c6e1df}.row{justify-content:flex-start;gap:8px}
+.note{font-size:14px;color:#384f54;margin:12px 0 0}
+.band{background:#122b36;color:white;padding:14px 18px;margin-top:14px}.band b{color:#aee7ee}
+details{padding-top:16px}summary{font-weight:700;cursor:pointer}a{color:#00597b}footer{margin-top:22px}
+@media(max-width:510px){header{font-size:10px;letter-spacing:.7px} .stats>div{min-width:106px}.stats{gap:10px}.keys{display:grid;gap:4px}canvas{height:212px}.controls{gap:5px}.hero{font-size:16px}}
+</style></head><body><main>
+<header><span>BOUNDED OBSERVER</span><span>R401 &nbsp; / &nbsp; RESEARCH DRAFT</span></header>
+<h1>Between the ticks</h1>
+<p class="hero">Two readers start blank, get the same bit right on cue and return to blank together. Visit them at random and the difference between two ways of making that happen becomes visible.</p>
+<section>
+<div class="stats"><div class="blue"><small>Shared intermediary · mean</small><strong id="mean"></strong></div><div class="red"><small>Independent swaps · mean</small><strong>37.5%</strong></div><div><small>Both models at the tick</small><strong>100%</strong></div></div>
+<canvas id="plot" role="img" aria-label="Joint success versus time over one period. The solid line uses a shared two-state intermediary. The dashed line uses independent actions."></canvas>
+<div class="keys"><span class="blue">━━ With intermediary <span id="current"></span></span><span class="red">┄┄ Independent <span id="other"></span></span></div>
+<div class="controls">
+<label>Visit time <b id="time"></b><input id="t" type="range" min="0" max="200" value="50" step="1"></label>
+<label>Energy setting <b id="jval"></b><input id="j" type="range" min="0" max="24" value="9"></label></div>
+<div class="row"><button id="middle">First tick</button><button id="sample">Random visit</button><button id="reset">Reset</button></div>
+<p class="note">The means use all times from launch to 2T with equal weight. Move the time marker to see the chance at one instant. Raising the energy setting increases the spectral width at fixed T. At setting zero the curves coincide. Random visits use the slider grid.</p>
+</section>
+<section><h2>What if the return is imperfect?</h2>
+<p>Imagine knowing only the mean success and how often both readers return to blank at the end. How large a mean could two independent motions explain?</p>
+<div class="controls"><label>Joint blank return, assumed <b id="rval"></b><input id="back" type="range" min="9400" max="10000" value="10000"></label></div>
+<div class="band" aria-live="polite">Independent upper bound &nbsp;<b id="cap"></b><br><span id="verdict"></span></div>
+<p class="note">This slider tests a hypothetical pair of exact probabilities. The plotted devices themselves return perfectly. Sampling noise needs a separate statistical allowance.</p>
+<details><summary>Which alternatives does this test?</summary><p>Each independent reader starts in a known pure blank and has one exact state that counts as the correct answer. A common cause may select the two fixed local Hamiltonians together before each trial. The visit choice is independent. A shared controller that changes with time, extra states counted as the same answer, or direct communication can all change the result.</p><p>Two independent three-level motions can reach 56.79% with perfect return when two states count as the correct answer. The rank restriction is essential.</p><p>The shared device uses a fully mixed two-state intermediary. Neither curve is a measured data set. Excess agreement would challenge the stated comparison model. It would not by itself identify a particular mechanism.</p></details>
+</section>
+<footer><a href="Return.md">Read the test</a> · <a href="Mediator.md">Derivation</a> · <a href="README.md">R401 guide</a><p class="note">Daniel John Murray · 30 December 2026 · Theoretical models</p></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id), pct=v=>(+(100*v).toFixed(3))+'%', pi=Math.PI;
+function draw(){
+ const j=+$('j').value,t=+$('t').value/100, r=+$('back').value/10000,k=j/(1+j);
+ const mean=(3+k*k)/8, h=25/64, cap=Math.min(1,.375+Math.sqrt(h*(1-r)/(1-(1-h/2)**4)));
+ const chance=x=>((Math.cos((j+1)*pi*x)-Math.cos(j*pi*x))**2+(k*Math.sin((j+1)*pi*x)-Math.sin(j*pi*x))**2)/4;
+ const other=x=>Math.sin(pi*x/2)**4;
+ $('time').textContent=t.toFixed(2)+' T'; $('mean').textContent=pct(mean);
+ $('jval').textContent='j = '+j; $('rval').textContent=pct(r); $('cap').textContent=pct(cap);
+ $('current').textContent=pct(chance(t)); $('other').textContent=pct(other(t));
+ $('verdict').textContent=mean>cap+1e-10?'The shared mean is above the bound by '+(100*(mean-cap)).toFixed(2)+' percentage points.':'This bound does not distinguish the two explanations at that return rate.';
+ const canvas=$('plot'),ctx=canvas.getContext('2d'),w=canvas.clientWidth,H=canvas.clientHeight,dpr=devicePixelRatio||1;
+ canvas.width=w*dpr;canvas.height=H*dpr;ctx.scale(dpr,dpr);
+ const X=x=>42+(w-56)*x/2,Y=y=>H-28-y*(H-43);
+ ctx.font='12px system-ui';ctx.fillStyle='#354b56';ctx.textAlign='right';ctx.textBaseline='middle';
+ function segment(x,y,a,b,c){ctx.strokeStyle=c;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(a,b);ctx.stroke()}
+ for(let i=0;i<=4;i++){let y=Y(i/4);segment(X(0),y,X(2),y,'#d2dad7');ctx.fillText(25*i+'%',36,y)}
+ ctx.textAlign='center';
+ for(let i=0;i<=4;i++)ctx.fillText(['0','½T','T','1½T','2T'][i],X(i/2),H-12);
+ segment(X(t),Y(0),X(t),Y(1),'#75878a');
+ for(let [fun,col,ds] of [[chance,'#005b82',[]],[other,'#aa3b16',[7,5]]]){
+ ctx.strokeStyle=col;ctx.setLineDash(ds);ctx.lineWidth=2.6;ctx.beginPath();
+ for(let i=0;i<=1200;i++){let x=i/600;ctx.lineTo(X(x),Y(fun(x)))}ctx.stroke();ctx.setLineDash([]);
+ ctx.fillStyle=col;ctx.beginPath();ctx.arc(X(t),Y(fun(t)),5.2,0,2*pi);ctx.fill();ctx.strokeStyle='#fffefa';ctx.lineWidth=1.5;ctx.stroke()}
+}
+for(const el of document.querySelectorAll('input'))el.oninput=draw;
+$('reset').onclick=()=>{$('t').value=50;$('j').value=9;$('back').value=10000;draw()};
+$('middle').onclick=()=>{$('t').value=100;draw()};$('sample').onclick=()=>{$('t').value=Math.floor(Math.random()*201);draw()};
+window.onresize=draw;draw()
+</script></body></html>

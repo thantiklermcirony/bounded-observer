@@ -183,6 +183,36 @@ def validate():
                 scripts=re.findall(r'<script\b[^>]*>.*?</script>',file.read_text(encoding='utf8'),re.S|re.I)
                 assert scripts and all(tag in mirror for tag in scripts),path
                 assert f'../../records.html#{code}' in mirror and f'{records.name}/{path}' in mirror,path
+    records=R/'papers/relay-2026-12-30'
+    run('papers/relay-2026-12-30/verify.py','--portable')
+    added.append((records.parent,records.parent/'Bounded-Observer-R363-R411.zip.sha256'))
+    for number in range(363,412):
+        code=f'R{number}'
+        folder='Draft-'+code
+        guide='Where-we-stand-'+code+'.md'
+        assert f'id="{code}"' in portal and f'{records.name}/{guide}' in portal,code
+        for path in (guide,f'{folder}/README.md'):
+            assert indexed[path]==1 and terms[path],path
+        for directory in records.glob('*-'+code):
+            if not directory.is_dir():
+                continue
+            for file in directory.rglob('*'):
+                if not file.is_file() or '__pycache__' in file.parts:
+                    continue
+                path=file.relative_to(records).as_posix()
+                assert indexed[path]==1,path
+                if file.suffix not in ('.pdf','.html'):
+                    continue
+                assert f'href="records/{path}"' in portal,path
+                copy=R/'site/records'/path
+                if file.suffix=='.pdf':
+                    assert copy.read_bytes()==file.read_bytes(),path
+                    continue
+                mirror=copy.read_text(encoding='utf8')
+                scripts=re.findall(r'<script\b[^>]*>.*?</script>',file.read_text(encoding='utf8'),re.S|re.I)
+                assert scripts and all(tag in mirror for tag in scripts),path
+                assert f'../../records.html#{code}' in mirror and f'{records.name}/{path}' in mirror,path
+    run('branches/computing/memory.py')
     run('apps/ida-lab/Invitation/verify.py','--portable')
     added.append((ida,ida/'IDA-Choice.zip.sha256'))
     for name in ('Pairings','Asking','Wear','Pause','Frozen','Silence'):

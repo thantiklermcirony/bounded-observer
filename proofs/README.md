@@ -1,8 +1,10 @@
 # Lean proof directory
 
-**1615 source files · 18,500 public theorems and lemmas · 19 private helpers**
+**1752 source files · 19,659 public theorems and lemmas · 19 private helpers**
 
 Find a precise statement, see which programme claims cite it, and identify its workflow or local checks. Every declaration link opens its first line. Read the premises in the source before using the result.
+
+[R363–R411 · What can a finite observer establish?](relay363.md) · [1,159 named results](relay363.md#lean-sources) · [Study guides and checks](relay363.md#guides-and-checks) · [R411 traveller cutoff](../papers/relay-2026-12-30/Draft-R411/README.md)
 
 [R334–R362 · What can observers verify from inside?](relay334.md) · [1,945 named results](relay334.md#lean-sources) · [Study guides and checks](relay334.md#guides-and-checks) · [R362 review draft](../docs/relay334/Draft-R362/README.md)
 
@@ -172,9 +174,10 @@ Find a precise statement, see which programme claims cite it, and identify its w
 | [R309–R326 · What can the apparatus itself reveal?](relay309.md) | 28 | 355 | 0 | [Guides and checks](relay309.md#guides-and-checks) |
 | [R327–R333 · What can two records reveal together?](relay327.md) | 20 | 280 | 0 | [Guides and checks](relay327.md#guides-and-checks) |
 | [R334–R362 · What can observers verify from inside?](relay334.md) | 150 | 1945 | 0 | [Guides and checks](relay334.md#guides-and-checks) |
+| [R363–R411 · What can a finite observer establish?](relay363.md) | 137 | 1159 | 0 | [Guides and checks](relay363.md#guides-and-checks) |
 | [IDA · Value of an additional observation](idalab.md) | 15 | 110 | 0 | [Assumptions and replay](../apps/ida-lab/README.md) |
 
-The [programme ledger](../docs/claims.md) has 497 claims. Of these, 51 refer explicitly to 163 distinct declarations. [The crosswalk](claims.md) retains the difference between full and partial coverage. Uncited lemmas can still support a cited result. Link echo and IDA have separate checks outside the ledger.
+The [programme ledger](../docs/claims.md) has 502 claims. Of these, 51 refer explicitly to 163 distinct declarations. [The crosswalk](claims.md) retains the difference between full and partial coverage. Uncited lemmas can still support a cited result. Link echo and IDA have separate checks outside the ledger.
 
 ## Find a name or topic
 

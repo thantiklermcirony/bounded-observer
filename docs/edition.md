@@ -1,4 +1,11 @@
-# What changed through 29 December 2026
+# What changed through 30 December 2026
+
+## How many travellers must we compare?
+
+[The new collection](../papers/relay-2026-12-30/README.md) brings together 49 studies and [1,159 Lean declarations](../proofs/relay363.md). [R411](../papers/relay-2026-12-30/Draft-R411/README.md) gives a sharp exchange order when the total is a known positive integer. For 100 it is 51. The general theorem is on paper. The [assumptions](assumptions.md) and [reproduction guide](../papers/relay-2026-12-30/CHECKS.md) distinguish the formal statements from the full arguments.
+
+[Computing](../branches/computing/README.md) is the ninth extension. Two small, runnable examples explain how a future operation determines which history a system must keep. The public table follows 25 proposals across 21 repositories. All were open at the dated check.
+
 
 ## What if the instrument also helps choose the question?
 

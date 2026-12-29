@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two dials, one record • Bounded Observer R364</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fcfaf4;color:#152e39;font:17px/1.52 system-ui,sans-serif}
+main{max-width:990px;margin:auto;padding:34px clamp(16px,4vw,46px) 55px}
+nav,footer{font-size:14px;display:flex;gap:16px;flex-wrap:wrap;align-items:center}nav{border-bottom:1px solid #b5c4bf;padding-bottom:17px}
+a{color:#105e65;text-underline-offset:4px}nav b{margin-right:auto;letter-spacing:.08em}h1,h2{font-family:Georgia,serif;font-weight:normal;line-height:1.05}
+h1{font-size:clamp(41px,7vw,72px);letter-spacing:-.04em;margin:33px 0 14px}h2{font-size:31px;margin:26px 0 12px}
+p{max-width:74ch;margin:10px 0 19px}.small,small{font-size:14px;color:#3c5158}strong,output,.num{font-variant-numeric:tabular-nums}
+.panel{background:#122e3a;color:#f3f5ea;padding:clamp(15px,3vw,26px);border-radius:10px;margin:24px 0}
+.panel label,.chartTitle{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:15px}
+#qval{color:#8ce6d2;font:bold 26px Georgia}input[type=range]{width:100%;accent-color:#8ce6d2;cursor:pointer;margin:9px 0}
+.flex{display:grid;grid-template-columns:1.8fr 1fr;gap:18px;align-items:center}.panel small{color:#c9dadb}
+#chance{font-size:clamp(25px,4vw,39px);line-height:1.36;display:block;letter-spacing:-.03em;color:#f7c686}
+svg{display:block;width:100%;height:auto}.tape{display:grid;gap:4px;grid-template-columns:51px repeat(8,1fr);margin:18px 0;align-items:center;text-align:center}
+.cell{padding:7px 0;font-size:18px;background:#e5eee9;border-radius:4px}.c1{background:#116e6b;color:white}.r1{background:#9a431b;color:#fff}
+.legend{font-size:13px;font-weight:650;text-align:left}.digit{font-weight:700}
+fieldset{border:0;padding:0;margin:0;display:flex;align-items:center;gap:9px;flex-wrap:wrap}legend{float:left;margin-right:12px;font-size:15px;padding:8px 0}button{border:1px solid #94a8a8;border-radius:6px;background:none;padding:7px 14px;cursor:pointer;color:inherit;font:inherit;font-size:15px}
+button[aria-pressed=true]{color:white;background:#13565e;border-color:#13565e}button:hover{box-shadow:0 0 0 2px #bb795a}
+#facts{padding:14px 16px;border-left:4px solid #126965;background:#edf2e9}#status{margin:12px 0 0}
+hr{margin:30px 0;border:0;border-top:1px solid #b5c4bf}
+#ls{width:100%;accent-color:#13565e}.stats{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:15px 0}
+.stats>div{border-top:2px solid #577478;padding-top:10px}.num{display:block;color:#0f5e59;font:32px Georgia}
+[hidden]{display:none!important}input:focus-visible,button:focus-visible{outline:3px solid #d8932b;outline-offset:2px}
+@media(max-width:630px){.flex{grid-template-columns:1fr;gap:0}.tape{gap:2px;grid-template-columns:44px repeat(8,1fr)}.cell{font-size:16px}.stats{gap:10px}.panel{margin:18px 0}nav{gap:8px}nav b{width:100%}}
+</style></head><body><main>
+<nav><b>BOUNDED OBSERVER · R364</b><a href="Protocol.md">The rules</a><a href="Interaction.md">Proof</a><a href="README.md">Research guide</a></nav>
+<h1>Two dials, one record</h1>
+<p>Each dial spends half its time at zero. Do the two dials belong to separate parts? Change the order of readings and see what changes inside the device.</p>
+<fieldset><legend>Eight-step cycle</legend><button id="wa" aria-pressed="true">A · 00112233</button><button id="wb" aria-pressed="false">B · 01123221</button></fieldset>
+<div class="tape" id="tape"></div>
+<div id="facts" aria-live="polite"></div>
+<p class="small">Assume one fixed unitary tick, sharp repeated readings and at most eight internal dimensions. A cycle produced with certainty fills all eight. An observed match can happen by chance. A hidden clock supplying the answer breaks the inference.</p>
+<section id="curve"><h2>Could the two parts move independently?</h2>
+<p>Suppose the first nine readings fit A. Give a rival device an interaction allowance per step. How often could it then produce 96 more exact transitions in order?</p>
+<div class="panel"><label for="q">Maximum interaction angle per tick <output id="qval"></output></label>
+<input id="q" type="range" min="0" max="45" step=".5" value="30">
+<div class="flex">
+<div><svg viewBox="0 0 440 236" role="img" aria-label="Log probability of exact confirmation as interaction grows from zero to forty-five degrees">
+<g stroke="#49626a" stroke-width="1"><path d="M63 20H416M63 80H416M63 140H416M63 200H416"/></g>
+<g fill="#d6e7e6" font-size="14" font-family="system-ui"><text x="47" y="25" text-anchor="end">1</text>
+<text x="47" y="85" text-anchor="end">10⁻⁸</text><text x="47" y="145" text-anchor="end">10⁻¹⁶</text><text x="47" y="205" text-anchor="end">10⁻²⁴</text>
+<text x="63" y="224">0°</text><text x="180" y="224" text-anchor="middle">15°</text><text x="298" y="224" text-anchor="middle">30°</text><text x="416" y="224" text-anchor="end">45°</text></g>
+<path id="path" fill="none" stroke="#8ce6d2" stroke-width="3"/>
+<path id="guide" stroke="#f7c686" stroke-width="1.5" stroke-dasharray="4 4"/><circle id="dot" r="5" fill="#f7c686"/>
+</svg><small>Probability on a logarithmic scale</small></div>
+<div><small>Best possible match over 12 laps</small><output id="chance"></output><p id="status"></p></div>
+</div></div>
+<p class="small">One radian measures one unit of integrated coupling strength divided by ℏ. This model allows free local control and minimizes over all compatible divisions. The chance refers to a fixed rival after training. It gives no odds for a theory being true.</p></section>
+<section id="incompatible" hidden><h2>The division fails before motion enters</h2><p>The two label counts cannot be products of local counts. With four extra internal directions the division could work again. If a source with at most eight dimensions really had a compatible division, its chance of twelve exact B laps after training would be below 1.4 × 10⁻¹⁵. <a href="Adversary.md">Check the bound</a>.</p></section>
+<hr><h2>What about other starting states?</h2>
+<p>Choose how many perfect laps to require before a run. For a source that would pass at least 1% of the time after training, the following conservative bounds hold for <em>any</em> new input. For the second, also require the indicated ranks and access to the tick alone.</p>
+<div class="chartTitle"><label for="ls">Exact confirmation laps</label><strong id="laps"></strong></div>
+<input id="ls" type="range" min="2" max="8000" value="12">
+<fieldset><legend>Try</legend><button data-k="12">12</button><button data-k="650">650</button><button data-k="7700">7,700</button></fieldset>
+<div class="stats" aria-live="polite"><div>Watch eight readings<output class="num" id="monitor"></output><small>Upper bound on the chance of missing a complete rotation</small></div>
+<div>Wait unseen, then read<output class="num" id="wait"></output><small>Upper bound on distribution error after a random wait of 0 to 7 ticks</small></div></div>
+<p class="small">100% means this bound gives no information. A proposed longer trial needs a longer record. Moving a slider explores separate designs. Choosing a stopping point after watching the run changes the statistics.</p>
+<hr><footer><b>Local model study · 29 December 2026</b><a href="Calibration.md">Calibration proof</a><a href="Reader.md">The clock</a><a href="Static.md">Constant generator</a></footer>
+</main><script>
+const el=id=>document.getElementById(id);
+function setWord(a){
+ const seq=[...(a?'00112233':'01123221')].map(Number);
+ el('tape').replaceChildren();
+ ['Left','Right','Pair'].forEach((t,i)=>{
+  const name=document.createElement('div');name.textContent=t;name.className='legend';el('tape').append(name);
+  seq.forEach(x=>{const div=document.createElement('div'),v=i===0?x>>1:i===1?x&1:x;div.className=i===2?'digit':'cell '+(i===0?'c':'r')+v;div.textContent=v;el('tape').append(div)});
+ });
+ el('wa').setAttribute('aria-pressed',String(a));el('wb').setAttribute('aria-pressed',String(!a));
+ el('curve').hidden=!a;el('incompatible').hidden=a;
+ el('facts').textContent=a?'Counts 2, 2, 2, 2. The labels fit separate parts since 2 × 2 = 2 × 2. The motion still needs an interaction to give this cycle with certainty.':'Counts 1, 3, 3, 1. The labels cannot belong to separate factors on this entire space since 1 × 1 differs from 3 × 3.';
+}
+function prob(d){
+ const q=d*Math.PI/180,p=Math.PI/4-Math.asin(Math.cos(2*q)/2)/2;
+ return (Math.cos(p-q)**12*Math.sin(p+q)**4)**12;
+}
+function point(d){return [63+353*d/45,20-7.5*Math.log10(prob(d))]}
+el('path').setAttribute('d',Array.from({length:181},(_,j)=>(j?'L':'M')+point(j/4).join(' ')).join(' '));
+function update(){
+ const d=+el('q').value,p=prob(d),[x,y]=point(d);
+ el('qval').textContent=d+'°';el('chance').textContent=p>=.0001?(100*p).toFixed(p===1?0:3)+'%':p.toExponential(3);
+ el('status').textContent=d===45?'A fixed device can reach certainty here.':d===0?'This is the ceiling for completely independent motion.':'At most about one match in '+Math.round(1/p).toLocaleString('en-US')+' trials with that training record.';
+ el('dot').setAttribute('cx',x);el('dot').setAttribute('cy',y);el('guide').setAttribute('d','M'+x+' 200V'+y+'H63');
+}
+function cal(){
+ const k=+el('ls').value,j=8*k-13,L=Math.log(100);
+ el('laps').textContent=k.toLocaleString('en-US');
+ const percent=x=>x>=1?'100%':(Math.ceil(x*10000)/100).toFixed(2)+'%';
+ el('monitor').textContent=percent(-8*Math.expm1(-7*L/j));el('wait').textContent=percent(23/8*Math.sqrt(4*L/j));
+ document.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.k===k)))
+}
+el('wa').onclick=()=>setWord(true);el('wb').onclick=()=>setWord(false);
+el('q').oninput=update;el('ls').oninput=cal;
+document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{el('ls').value=b.dataset.k;cal()});
+setWord(true);update();cal();
+</script></body></html>

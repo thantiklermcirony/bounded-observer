@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When two clocks have to agree · Bounded Observer</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ee;color:#122b36;font:16px/1.52 system-ui,sans-serif}
+main{max-width:1040px;margin:auto;padding:22px clamp(14px,4vw,42px) 40px}
+header{border-bottom:2px solid;display:flex;justify-content:space-between;padding-bottom:12px;font-size:12px;letter-spacing:1.4px;font-weight:750}
+h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.06;margin:24px 0 12px}h1{font-size:clamp(40px,6vw,68px);letter-spacing:-1.7px}h2{font-size:30px}
+p{margin:8px 0 16px;max-width:80ch}.hero{font-size:18px;max-width:71ch}
+section{padding:clamp(14px,2.5vw,26px);border:1px solid #b6c4bc;background:#fffefa;margin-top:20px}
+section h2{margin:0 0 12px}
+.stats,.controls,.keys,.row{display:flex;gap:18px;justify-content:space-between;flex-wrap:wrap}
+.stats>div{flex:1;min-width:145px}strong{display:block;font:clamp(28px,4vw,40px) Georgia,serif;letter-spacing:-1px;font-variant-numeric:tabular-nums}
+.stats small{font-size:14px}.blue{color:#005b82}.red{color:#aa3b16}.keys{font-size:14px;justify-content:flex-start;gap:8px 24px;font-weight:650}
+.controls label{flex:1;min-width:230px}.controls{margin-top:18px}.controls label b{float:right;font-variant-numeric:tabular-nums}input{display:block;width:100%;accent-color:#006a84;margin:10px 0;height:24px;cursor:pointer}
+canvas{display:block;width:100%;height:225px;margin:10px 0}
+button{font:inherit;background:#ebefe9;color:#163640;border:1px solid #87998d;border-radius:4px;padding:6px 12px;cursor:pointer}
+button:hover{background:#c6e1df}.row{justify-content:flex-start;gap:8px}
+.note{font-size:14px;color:#384f54;margin:12px 0 0}
+.band{background:#122b36;color:white;padding:14px 18px;margin-top:14px}.band b{color:#aee7ee}
+details{padding-top:16px}summary{font-weight:700;cursor:pointer}a{color:#00597b}footer{margin-top:22px}
+@media(max-width:510px){header{font-size:10px;letter-spacing:.7px} .stats>div{min-width:106px}.stats{gap:10px}.keys{display:grid;gap:4px}canvas{height:212px}.controls{gap:5px}.hero{font-size:16px}}
+button[aria-pressed=true]{background:#122b36;color:white;border-color:#122b36}canvas{margin:2px 0 10px}h2{font-size:26px}section{padding:18px}.row{margin:16px 0}.band{margin-top:14px}#blurb{min-height:3em}.stats small{display:block}.note{line-height:1.4}.row button{flex-grow:1}.controls{margin-top:8px}
+</style></head><body><main>
+<header><span>BOUNDED OBSERVER</span><span>R402 &nbsp; / &nbsp; THEORY</span></header>
+<h1>When two clocks have to agree</h1>
+<p class="hero">Two readers can reverse a signal perfectly at time T. Is the whole route visible in one reader’s clock? Compare three possible worlds.</p>
+<div class="row"><button id="match" aria-pressed="false">Matched clocks</button><button id="extra" aria-pressed="false">Extra motion</button><button id="broken" aria-pressed="true">Two sectors</button></div>
+<p id="blurb" aria-live="polite"></p>
+<section><h2>What each station sees locally</h2>
+<div class="keys"><span class="blue">━━ Receiver return <span id="b"></span></span><span class="red">┄┄ Control return <span id="x"></span></span></div>
+<canvas id="returns" role="img" aria-label="Two signed correlations measured at the separate stations, from zero to twice the transfer time"></canvas>
+<p class="note">A return is the mean product of two signs read at the same station. A negative value means the sign tends to reverse. The vertical marker shows one delay.</p></section>
+<section><h2>What an extra reading reveals</h2>
+<p>Read the receiver at zero and 2T. Insert an unread control measurement at the marked time. Compare its effect with the prediction from the receiver’s return alone.</p>
+<div class="keys"><span class="blue">━━ Measured effect in model</span><span class="red">┄┄ Single-direction prediction</span></div>
+<canvas id="test" role="img" aria-label="The effect of a middle read and its predicted value, for different insertion times"></canvas>
+<div class="controls"><label>Middle reading <b id="when"></b><input id="time" type="range" min="0" max="200" value="150" step="1"></label></div>
+<div class="row"><button id="tick">At T</button><button id="probe">Test at 1.5T</button></div>
+<div class="stats"><div class="blue"><small>Model effect</small><strong id="effect"></strong></div><div class="red"><small>Prediction</small><strong id="pred"></strong></div><div><small>Difference</small><strong id="gap"></strong></div></div>
+<div class="band" id="result" aria-live="polite"></div>
+<details><summary>What does the test assume?</summary><p>Each run starts in the fully mixed state. The readings are projective and timing is common. All three examples give a signed return of minus one at 2T. The model effect shown is the mean outer product with a middle read minus the mean without it. The single-direction prediction is the squared receiver return at the absolute distance in time from T.</p><p>The 2,048-preparation design tests a particular equality. It does not require a complete list of the device’s frequencies. Passing the single setting leaves open other mechanisms.</p></details>
+</section>
+<footer><a href="TwoClocks.pdf">Six-page paper</a> · <a href="Echo.md">Test and error bounds</a> · <a href="README.md">Guide</a><p class="note">Daniel John Murray · 30 December 2026 · Exact model curves. No laboratory data.</p></footer>
+</main>
+<script>
+const $=x=>document.getElementById(x), pi=Math.PI, sin=Math.sin, cos=Math.cos,fmt=v=>(Math.abs(v)<.00005?0:v).toFixed(3)
+let mode='broken'
+function paint(id,min,f,g,marker){
+ const c=$(id),ctx=c.getContext('2d'),w=c.clientWidth,h=c.clientHeight,r=devicePixelRatio||1
+ c.width=w*r;c.height=h*r;ctx.scale(r,r)
+ const X=v=>34+(w-48)*v/2,Y=v=>h-25-(h-38)*(v-min)/(1-min)
+ function line(x,y,a,b,col){ctx.strokeStyle=col;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(a,b);ctx.stroke()}
+ ctx.font='12px system-ui';ctx.textBaseline='middle';ctx.textAlign='right';ctx.fillStyle='#395362'
+ for(let i=0;i<=4;i++){const y=min+(1-min)*i/4;line(X(0),Y(y),X(2),Y(y),y===0?'#92adb0':'#d6e1dc');ctx.fillText(y.toString(),29,Y(y))}
+ ctx.textAlign='center';for(let i=0;i<=4;i++)ctx.fillText(['0','½T','T','1½T','2T'][i],X(i/2),h-10)
+ line(X(marker),Y(min),X(marker),Y(1),'#74897f')
+ for(const [fn,col,style] of [[f,'#005b82',[]],[g,'#aa3b16',[8,5]]]){
+  ctx.setLineDash(style);ctx.strokeStyle=col;ctx.lineWidth=2.4;ctx.beginPath()
+  for(let i=0;i<=700;i++){const t=i/350;ctx.lineTo(X(t),Y(fn(t*pi/2)))}ctx.stroke()
+  ctx.setLineDash([]);ctx.fillStyle=col;ctx.beginPath();ctx.arc(X(marker),Y(fn(marker*pi/2)),5,0,2*pi);ctx.fill();ctx.lineWidth=1;ctx.strokeStyle='white';ctx.stroke()
+ }
+}
+function draw(){
+ const s=+$('time').value/100, t=s*pi/2
+ const b=v=>mode==='broken'?(cos(v)+cos(5*v))/2:cos(v)**3
+ const x=v=>mode==='broken'?(cos(v)+cos(5*v)*cos(2*v))/2:b(v)*(mode==='extra'?cos(4*v):1)
+ const effect=v=>mode==='broken'?(sin(v)**2+sin(5*v)**2)/2:sin(v)**6
+ const pred=v=>b(v-pi/2)**2
+ $('blurb').textContent=({match:'Both stations use the fewest frequencies for this three-step response. The two local returns coincide.',extra:'An extra rotating sign changes the control’s return. The receiver’s zeros remain zeros for the control, and the middle reading still matches the prediction.',broken:'Two equally sized sectors move at different rates. At 1.5T the receiver’s return is zero and the control’s is not. At T the extra reading alone would miss this failure.'})[mode]
+ for(const id of ['match','extra','broken'])$(id).setAttribute('aria-pressed',String(id===mode))
+ $('b').textContent=fmt(b(t));$('x').textContent=fmt(x(t));$('when').textContent=s.toFixed(2)+' T'
+ $('effect').textContent=fmt(effect(t));$('pred').textContent=fmt(pred(t));$('gap').textContent=fmt(effect(t)-pred(t))
+ $('result').textContent=(mode==='broken'?'Average difference 0.250. This example rules out a single reversed direction.':'Average difference zero. A single reversed direction accounts for this model.')+' All three models give an effect of 1 at T.'
+ paint('returns',-1,b,x,s);paint('test',0,effect,pred,s)
+}
+for(const id of ['match','extra','broken'])$(id).onclick=()=>{mode=id;draw()}
+$('tick').onclick=()=>{$('time').value=100;draw()};$('probe').onclick=()=>{$('time').value=150;draw()};$('time').oninput=draw;window.onresize=draw;draw()
+</script></body></html>
