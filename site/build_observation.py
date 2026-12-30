@@ -47,19 +47,130 @@ def signal_panel(profile, count327, count334, count363):
 
 [**The whole programme in one guide**]({base}docs/programme-overview.md) · [The starting law]({base}papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L257) · [Assumptions]({base}docs/assumptions.md) · [Claims and failures]({base}docs/claims.md)
 
+## R451 · Can one detector leave a record for another?
+
+A signal changes twice and ends where it started. Can a second observer still find out that it changed? We built a mathematical model in which one detector activates another through a fixed interaction. The record lasts for a finite interval. We also found a design in which repeated checks can create a false alarm.
+
+[**Read the result**]({base}papers/relay-2026-12-30b/Where-we-stand-R451.md) · [Two detectors]({base}papers/relay-2026-12-30b/Draft-R451/Relay.md) · [Failure case]({base}papers/relay-2026-12-30b/Draft-R451/Revival.md) · [Proof guide]({base}proofs/relay412.md) · [R412–R451 in order]({site}records.html#records412)
+
+## How can a small error hide a large one?
+
+A simulation reports how many runs are still going after each visit. Every answer is within **1.5625 percentage points** of the correct probability. Ask whether the first warning came at visit 3, 5, 7, 9, 10 or 12 and the error jumps to **11.04 points**. We found the strongest question for this example and checked all 4,096 input sequences.
+
+[**Reproduce the test**]({base}branches/computing/Warning.md) · [Exact code]({base}branches/computing/warning.py) · [Software proposals and evidence]({base}branches/computing/README.md)
+
+**R444 · Now count the observer too.** A reversible device has to imitate fresh noise inside a finite laboratory. How much memory must the device have? How much randomness must already be there? In one model, starting mixed can halve the required memory rate. The written proof gives both limits for complete phase loss and a permanent warning. [22 Lean statements]({base}proofs/relay412.md) check its finite counting and entropy steps. The experiment remains a model.
+
+[**Change the memory and accuracy**]({site}records/Draft-R444/index.html) · [Why the timing matters]({site}records/Draft-R442/index.html) · [R444 in plain language]({base}papers/relay-2026-12-30b/Where-we-stand-R451.md) · [Two-visit prediction]({base}papers/relay-2026-12-30b/Draft-R444/Probe.md) · [Proof and assumptions]({base}papers/relay-2026-12-30b/Draft-R444/Main.md)
+
+## Can a finite observer tell fresh noise from a repeating list?
+
+One device makes a new random choice each time. The other reads a circular list. In a 17-visit simulation, the largest difference in event probability across the allowed two-path comparisons is **5.22 percentage points**. An observer keeping the entire sequence can expose a **98.68-point difference** on the same devices.
+
+**R439 · The cost of keeping the option to ask a different question.** We derive how the necessary private memory changes with the observer's storage, the initial state and the required precision in two quantum models. These are written proofs for review, with [34 component results in Lean]({base}proofs/relay412.md) and seven reproducible calculations. The [computing branch]({base}branches/computing/README.md) applies the same question to software. Which differences between histories could change a future answer?
+
+[**Change the observer**]({site}records/Draft-R439/index.html) · [Start here]({base}papers/relay-2026-12-30b/Where-we-stand-R439.md) · [See the numbers]({base}branches/computing/PathTest.md) · [The precision theorem]({base}papers/relay-2026-12-30b/Draft-R439/Precision.md) · [Keeping a record]({base}papers/relay-2026-12-30b/Draft-R438/README.md)
+
+## Could a wrong law pass every test you run?
+
+A clock makes an extra turn each minute. Check it on the minute and it always looks right. Check halfway through and the hands point the other way.
+
+**R437 · We can identify exactly where two laws remain indistinguishable under specified operations.** The [first formal proof]({base}papers/relay-2026-12-30b/Draft-R437/Sector.lean) starts from the programme's return law. The physical application adds a finite quantum system, a reference and a shared clock. It leaves the hidden state in place between visits.
+
+In one example a check at the midpoint catches a wrong prediction with certainty. A random wait catches it only 1% of the time. Even after 100 visits the chance of missing the difference is **36.6%**. The mathematics explains which part can eventually be detected. The example is a calculation with a particular hidden state. The laboratory assumptions and the full physical interpretation still need testing.
+
+[**Move the clock**]({site}records/Draft-R437/index.html) · [What this means]({base}papers/relay-2026-12-30b/Where-we-stand-R437.md) · [The shared clock]({base}papers/relay-2026-12-30b/Draft-R437/Bell.md) · [The example]({base}papers/relay-2026-12-30b/Draft-R437/Peak.md) · [One continuing system]({site}records/Draft-R436/index.html)
+
+## How much order does it take to catch a wrong prediction?
+
+**R435 · The answer can fit in one bit. What has to be prepared before that answer can be trusted?** Imagine an instrument that never signals a mistake when the proposed law is exactly right. For every law wrong by more than a specified tolerance it must signal with at least 95% probability, whenever you look within an agreed interval.
+
+In a finite quantum model, the minimum initial order approaches **4.32 bits** as that interval grows. Halving the allowed miss probability costs one extra bit in this limit. The proof bounds all initial states, then constructs detectors that approach the bound by sharing one check across their parts.
+
+Initial order measures the entropy deficit relative to complete randomness. A worked example near the limit uses **10,570,920 replicas**. The model assumes controlled interactions, independently evolving replicas and a collective readout. The origin and cost of supplying those resources remain open. This is a mathematical result for review.
+
+[**Try a detector at its blind time**]({site}records/Draft-R434/index.html) · [Plain-language overview]({base}papers/relay-2026-12-30b/Where-we-stand-R435.md) · [Proof]({base}papers/relay-2026-12-30b/Draft-R435/Window.md) · [Construction and cost]({base}papers/relay-2026-12-30b/Draft-R435/Label.md) · [Computing]({base}branches/computing/README.md)
+
+## Could a hidden interaction change the prediction?
+
+**R431 · Two laws for three spins agree on every one-spin reading through second order.** Even the largest coupling entry in the laboratory axes matches on every link. Change which direction you measure and the two laws give **29 versus 20**.
+
+There is a general test. Start with a proposed law built from individual fields and pair interactions. Alongside the initial rates and curvatures of the one-spin responses, at most **two chosen joint coefficients per link** suffice to certify its motion on the observed spins. The rival can involve any number of those spins and an arbitrary finite hidden system. The proof assumes a static Hamiltonian, calibrated qubits and time, normalized trace and exact derivatives.
+
+In a separate example one well-chosen measurement reveals a change over 4,000 times larger than either of two poorly placed measurements. These are model calculations. The same question guides the computing work. Which difference must a test preserve to prevent a wrong answer later?
+
+[**Read the argument**]({base}papers/relay-2026-12-30b/Where-we-stand-R431.md) · [The triangle]({base}papers/relay-2026-12-30b/Draft-R431/Triangle.md) · [Loops]({base}papers/relay-2026-12-30b/Draft-R431/Directions.md) · [All ranks]({base}papers/relay-2026-12-30b/Draft-R431/Universal.md) · [Errors and sensitivity]({base}papers/relay-2026-12-30b/Draft-R431/Tolerances.md) · [Computing]({base}branches/computing/README.md)
+
+## Can you discover the parts without a diagram?
+
+**R427 · A line and a star can explain exactly the same motion.** Even a complete record of what happens when you use ten tested switches can leave the two diagrams tied. One more question separates them. Can a particular two-step effect be produced in one elementary step?
+
+For a finite quantum system, suppose the available operations span every matrix on each allowed group of parts. A table of complex returns from sequences up to **three operations** then reveals the distinguishable parts and which groups can act together. **Four** can be necessary to check that assumption. In one example all 343 shorter comparisons agree and a fourth-order return changes from +1 to −1.
+
+This gives an experiment to try. Freeze a prediction, compare it with the actual motion at varied times and record which parts fail to return. The calculations use generated systems. The elementary operations and clock still need physical calibration.
+
+[**Read the argument**]({base}papers/relay-2026-12-30b/Where-we-stand-R427.md) · [The line and star]({base}papers/relay-2026-12-30b/Draft-R427/Choice.md) · [Three operations]({base}papers/relay-2026-12-30b/Draft-R427/Jacobi.md) · [Why a fourth matters]({base}papers/relay-2026-12-30b/Draft-R427/Normalizer.md) · [Test the motion]({base}papers/relay-2026-12-30b/Draft-R427/Echo.md) · [The same question in software]({base}branches/computing/README.md)
+
+## How much of the world fits in one bit?
+
+**R423 · Mark the fifth particle in a line. Flip a light whenever it crosses a gate, in either direction.** If the particles cannot pass one another and start on the near side, the light answers “are at least five on the far side?” The preparation stores the question. The light carries the answer.
+
+A signal on a single qubit changes how readily particles cross. In this finite quantum model the time needed to deliver a reliable answer grows as distance along the interactions plus the logarithm of inverse error. The same order suffices for any finite sequence of ideal reads in the promised interval. A separate calculation bounds the error below 1% for **one** visit to a 105-position line throughout two continuous signal bands and a full time window. These are mathematical results under stated assumptions. The device has yet to be built.
+
+[**What the result means**]({base}papers/relay-2026-12-30b/Where-we-stand-R423.md) · [The time bound]({base}papers/relay-2026-12-30b/Draft-R423/Flow.md) · [Check the 105 positions]({base}papers/relay-2026-12-30b/Draft-R423/Certificate.md) · [Several readers]({base}papers/relay-2026-12-30b/Draft-R423/Readers.md) · [What software must remember]({base}branches/computing/README.md)
+
+## Can an answer survive a late arrival?
+
+**R421 · A clock hand can point north for an instant. A record has to say “north” when the next person gets there.** In a finite quantum instrument with a linear signal coupling, that extra demand changes which questions can be answered.
+
+Allow larger devices for finer accuracy. Require the same probability of “yes” throughout a fixed reading window, at every real value of the signal. Exactly the continuous probability curves with a common limit at both extremes can be approximated uniformly. Two calibrated drive strengths suffice for the construction. The theorem is a written proof under explicit assumptions. Lean checks supporting identities. The proposed experiments await physical tests.
+
+[**Read the theorem**]({base}papers/relay-2026-12-30b/Draft-R421/Window.md) · [Remove the timing measurement]({base}papers/relay-2026-12-30b/Draft-R421/Drives.md) · [Test the clock]({base}papers/relay-2026-12-30b/Draft-R421/Test.md) · [From software to instruments]({base}papers/relay-2026-12-30b/Where-we-stand-R421.md) · [Computing examples]({base}branches/computing/README.md)
+
+## How much must the machine know about the question?
+
+**R419 · Three pairs can each pass perfectly. One shared device can score at most two in three.** Choose two of three paths. A visitor wants each path to move to its partner while a coherent sum or difference returns intact. What did the device learn about the chosen pair before the test?
+
+| Record supplied | Best average score in the nine-state test |
+|---|---:|
+| No clue about the pair | 66.67% |
+| One classical bit | 87.94% |
+| One qubit used jointly with the input | 95.53% |
+| Three distinguishable messages | 100% |
+
+The comparison assumes trusted inputs and no previously shared entanglement. Let the sender and device share an entangled pair beforehand and one classical bit can reach 95.53% too. These are mathematical limits. No trials have been run.
+
+[**Try the ring**]({site}records/Draft-R419/index.html) · [Run six software queries]({base}papers/relay-2026-12-30b/Draft-R419/route.py) · [Check the test and its assumptions]({base}papers/relay-2026-12-30b/Draft-R419/Game.md) · [Every odd cycle]({base}papers/relay-2026-12-30b/Draft-R419/Cycles.md)
+
+**Can the visitors reconstruct one shared dynamics?** R418 recovers the energy levels seen by one probe. R419 shows how coherent mixtures align the energy zeros of different preparations. It also gives examples where every smaller group fits one model yet the whole set fails. The reconstruction assumes finite quantum mechanics, calibrated controls and exact data.
+
+[Compare four clocks]({site}records/Draft-R418/index.html) · [Test one common generator]({base}papers/relay-2026-12-30b/Draft-R419/Main.md) · [Read the whole argument]({base}papers/relay-2026-12-30b/Where-we-stand-R419.md)
+
+## Two clocks can agree forever, until you change the experiment
+
+**R417 · A test you can rerun.** Two different sets of six energy levels give exactly the same return probability at every waiting time. Reverse the sign of the prepared state halfway through one wait. The predicted chances of return become **3.23% and 56.83%**. In the finite model these two kinds of test together recover the visible spectrum up to shifting and reversing it.
+
+Read the same six numbers as timestamps in a log. Both logs give the same count of every gap. Append one event and their answers separate. The computing and physics examples lose exactly the same information. Each needs a different operation to recover it.
+
+[**R412–R451 · Research supplement**]({base}papers/relay-2026-12-30b/README.md) · [Try the timestamps]({base}papers/relay-2026-12-30b/Draft-R417/History.md) · [Test the clocks]({base}papers/relay-2026-12-30b/Draft-R417/Echo.md) · [Build the instrument]({base}papers/relay-2026-12-30b/Draft-R417/Machine.md) · [537 Lean results]({base}proofs/relay412.md)
+
+The experiment is proposed. The two hypotheses use standard quantum mechanics. The supplemental results have their own checks alongside the collected edition through R411.
+
 ## How many travellers does the law need?
 
 **R411 · Take a world where staying put has weight 100.** The founding rule asks whether every mixture of trips has a nonnegative return weight, however many identical travellers exchange destinations. The new written proof says that testing **51 travellers** would be enough in this example. Some accounts pass at 50 and fail at 51.
 
 More generally, for a known positive integer weight N, the sharp order is **ceiling(N/2) + 1**. The test still ranges over every finite mixture of journeys. [The classification]({current}Draft-R411/Weights.md) and [the stopping rule]({current}Draft-R411/Cutoff.md) await independent review. [Lean checks specific steps]({current}Draft-R411/Pair.lean). [R410 proves a separate four-way comparison directly from the founding law in Lean]({current}Draft-R410/Routes.lean).
 
-## What should a computer remember?
+## Can a record keep itself up to date?
 
-A moving average should forget a huge value once it leaves the window. A scheduler should remember a reservation when capacity changes. Both examples ask the same question as the physics. **Can two different histories be treated as identical for every allowed next operation?**
+A device can answer correctly whenever it can look back at the original data. Now take the data away. Can the device update its answer using only what it remembered?
 
-[**Run the two examples**]({base}branches/computing/memory.py) · [25 public proposals across 21 repositories]({base}branches/computing/README.md) · [R42 · Earlier work on memory]({base}papers/measure-2026-12-24/R42/README.md)
+In a [three-history example]({base}branches/computing/carry.py), a device with two memory states can keep its largest error to **3.5** if it can check the originals at each step. With only its own memory and a new command, the smallest possible worst error is **6.5**. A third state brings it down to **3**. Every option can be checked by enumeration.
 
-All 25 proposals were open at the 30 December check. The computing branch records the test, the proposed change and the status of each submission. These are software checks. The question of which laws nature implements remains open.
+The same question guides the physics. Which distinctions can an observer preserve through the very next operation? Software lets us keep the full history alongside the shortcut and locate the first disagreement. Each proposed correction has its own tests and review status.
+
+[**Computing and the dated proposal register**]({base}branches/computing/README.md) · [Try a delayed correction]({base}branches/computing/revisions.py) · [R42 · Earlier work on memory]({base}papers/measure-2026-12-24/R42/README.md)
 
 [**R363–R411 · 49 studies in order**]({current}README.md) · [Explore the studies]({site}records.html#records363) · [{count363:,} Lean statements]({base}proofs/relay363.md) · [Reproduction guide]({current}CHECKS.md) · [Where the whole programme stands]({base}docs/programme-overview.md)
 
@@ -557,7 +668,7 @@ def update(target, profile, total, count25, index, check):
     if raw.count(START)!=1 or raw.count(END)!=1 or raw.index(START)>raw.index(END):
         raise ValueError(f'Expected exactly one observation panel in {target}')
     before, after = raw.split(START)[0], raw.split(END)[1]
-    before, count = re.subn(r'Ongoing research through R[0-9]+ · [0-9]+ December 2026',f'Ongoing research through R{signal.CURRENT} · 30 December 2026',before)
+    before, count = re.subn(r'Ongoing research through R[0-9]+ · [0-9]+ December 2026','Ongoing research through R451 · 30 December 2026',before)
     if count!=1:
         raise ValueError(f'Check edition heading in {target}')
     public = sum(not t['private'] for t in index['theorems'])
@@ -569,6 +680,7 @@ def update(target, profile, total, count25, index, check):
     if not profile and signal.READ+'README.md' not in before:
         before = before.replace(' · [Search the proofs]',f' · [{signal.SPAN}]({signal.READ}README.md) · [Search the proofs]')
     if not profile:
+        before = before.replace(' · [R412–R451](papers/relay-2026-12-30b/README.md)', '')
         # Replace the previous collected range as well as early single-study links.
         before = re.sub(r' · \[R141–R\d+\]\(papers/relay-2026-12-25/README.md\)', '', before)
         before = re.sub(r' · \[R141\]\(papers/relay-2026-12-25/R141.md\).*? · \[Search the proofs\]', ' · [Search the proofs]', before)
@@ -580,7 +692,7 @@ def update(target, profile, total, count25, index, check):
         before = re.sub(r' · \[R327–R\d+\]\(papers/relay-2026-12-28c/README.md\)', '', before)
         before = re.sub(r' · \[R334–R\d+\]\(papers/relay-2026-12-29/README.md\)', '', before)
         before = re.sub(r' · \[R363–R\d+\]\(papers/relay-2026-12-30/README.md\)', '', before)
-        before = before.replace(' · [Search the proofs]', f' · [R141–R191](papers/relay-2026-12-25/README.md) · [R192–R236](papers/relay-2026-12-26/README.md) · [R237–R251](papers/relay-2026-12-27/README.md) · [R252–R308](papers/relay-2026-12-28/README.md) · [R309–R326](papers/relay-2026-12-28b/README.md) · [R327–R333]({records327.ROOT}README.md) · [R334–R362]({records334.ROOT}README.md) · [R363–R{signal.CURRENT}]({records363.ROOT}README.md) · [Search the proofs]')
+        before = before.replace(' · [Search the proofs]', f' · [R141–R191](papers/relay-2026-12-25/README.md) · [R192–R236](papers/relay-2026-12-26/README.md) · [R237–R251](papers/relay-2026-12-27/README.md) · [R252–R308](papers/relay-2026-12-28/README.md) · [R309–R326](papers/relay-2026-12-28b/README.md) · [R327–R333]({records327.ROOT}README.md) · [R334–R362]({records334.ROOT}README.md) · [R363–R{signal.CURRENT}]({records363.ROOT}README.md) · [R412–R451](papers/relay-2026-12-30b/README.md) · [Search the proofs]')
     old, lab = headline(profile,count25).split('**[IDA · Recoverability Lab]',1)
     latest = signal_panel(profile,records327.proof_count(index),records334.proof_count(index),records363.proof_count(index))+'\n\n<details>\n<summary>IDA · Human decisions and the recoverability lab</summary>\n\n### How would a person use a record?\n\n**[IDA · Recoverability Lab]'+lab+'\n\n</details>\n\n<details>\n<summary>R117–R127 · The cost of keeping the first answer</summary>\n\n'+old.strip()+'\n\n</details>'
     if profile:

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When can a wrong law hide? · Bounded Observer R437</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ee;color:#122e38;font:16px/1.5 system-ui,Segoe UI,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1050px;margin:0 auto;padding:22px clamp(15px,4vw,45px) 36px}
+header,footer,.controls,.label{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{border-bottom:1px solid #b8c5bd;padding-bottom:14px;font-size:13px;letter-spacing:.07em;font-weight:700;text-transform:uppercase}
+h1{font:normal clamp(35px,5.5vw,60px)/1.05 Georgia,serif;margin:22px 0 10px;letter-spacing:-.035em}
+p{margin:7px 0;max-width:76ch}a{color:#075a60;text-decoration-thickness:1px;text-underline-offset:3px}
+.panel{background:#fffefa;padding:18px clamp(12px,2vw,24px);margin:20px 0 12px;border:1px solid #c8d1cb;border-radius:12px}
+button,select{font:inherit;font-weight:600;font-size:15px;color:inherit;background:transparent;border-radius:7px;border:1px solid #99aaa7;padding:8px 12px;cursor:pointer}
+button[aria-pressed=true]{background:#123946;color:white;border-color:#123946}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #db7744;outline-offset:3px}
+label,.label{font-weight:600;font-size:15px}.buttons{display:flex;flex-wrap:wrap;gap:6px}#desc{font-size:15px;margin:14px 0}
+canvas{display:block;width:100%;height:225px;cursor:crosshair}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px}
+.key{display:inline-block;width:23px;border-top:3px solid #af3a24;vertical-align:middle;margin-right:6px}
+.dash{border-top:2px dashed #00675e}
+input{width:100%;accent-color:#143947;margin:10px 0}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin:13px 0 8px;border-radius:8px;overflow:hidden;background:#c6d4ce}
+.card{background:#e8eee9;padding:13px 15px;font-size:14px}.card:first-child{background:#f7e8df}
+strong{display:block;font:normal 34px/1.3 Georgia,serif;letter-spacing:-.02em}
+#explain{margin:16px 0 2px}footer{font-size:14px;color:#425961}footer a{margin-right:10px}
+@media(max-width:605px){.cards{display:flex;flex-direction:column}.card{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 11px}strong{font-size:26px}canvas{height:190px}.controls label{width:100%;display:flex;align-items:center;justify-content:space-between}}
+</style></head>
+<body><main>
+<header><span>Bounded Observer &nbsp; / &nbsp; R437</span><span>Finite quantum model</span></header>
+<h1>When can a wrong law hide?</h1>
+<p>Compare a device with a reference running beside it. A red result exposes a difference. A quiet result could mean the observer looked at the wrong time.</p>
+<section class="panel" aria-label="Timing experiment">
+<div class="controls"><div class="buttons">
+<button id="peak" aria-pressed="true">Hidden levels</button>
+<button id="wind" aria-pressed="false">Repeated turns</button></div>
+<label><span id="name">Levels</span> <select id="scale" aria-label="Model size"></select></label></div>
+<p id="desc"></p><div class="legend"><span><i class="key"></i>Red at a chosen time</span><span><i class="key dash"></i>Mean over the window</span></div>
+<canvas id="plot" role="img" aria-label="First comparison detection probability against elapsed time"></canvas>
+<div class="label"><label for="time">Elapsed fraction of the window</label><output id="when" for="time"></output></div>
+<input id="time" type="range" min="0" max="1000" value="500" step="1">
+<div class="controls"><div class="buttons"><button id="middle">Midpoint</button><button id="finish">End</button></div>
+<label>Visits <select id="visits"><option>1</option><option>5</option><option>10</option><option selected>100</option><option>300</option></select></label></div>
+<div class="cards" aria-live="polite">
+<div class="card">Red at selected time<strong id="chosen"></strong></div>
+<div class="card">Red with one random wait<strong id="avg"></strong></div>
+<div class="card"><span id="misslabel"></span><strong id="miss"></strong></div>
+</div>
+<p id="explain"></p>
+</section>
+<footer><div><a href="Peak.md">Hidden levels</a><a href="Clock.md">Clock settings</a><a href="Bell.md">How it works</a></div><span>Calculated probabilities · No experimental data</span></footer>
+</main><script>
+const el=id=>document.getElementById(id), canvas=el('plot');
+let peak=true;
+const fmt=p=>p>0&&p<.00005?'&lt;0.005%':(100*p).toFixed(2)+'%';
+function configure(isPeak){
+ peak=isPeak;
+ el('peak').setAttribute('aria-pressed',String(peak));el('wind').setAttribute('aria-pressed',String(!peak));
+ el('scale').replaceChildren(...(peak?[4,12,32,100]:[1,5,29]).map(n=>new Option(String(n),String(n))));
+ el('scale').value=peak?'100':'5';el('name').textContent=peak?'Levels':'Turns';
+ el('time').value='500'; draw();
+}
+function draw(){
+ const h=Number(el('scale').value),u=Number(el('time').value)/1000,n=Number(el('visits').value),p=peak?1/h:.5;
+ function red(t){
+  if(!peak)return Math.sin(h*Math.PI*t)**2;
+  const b=Math.PI*(t-.5);
+  return Math.abs(b)<1e-12?1:(Math.sin(h*b)/(h*Math.sin(b)))**2;
+ }
+ el('desc').textContent=peak?'A particular hidden state makes the error concentrate around the midpoint. Increase the number of levels to narrow the peak.':'The device turns through an odd number of full cycles. At the end it matches the reference exactly, even though the midpoint response is reversed.';
+ el('when').textContent=(100*u).toFixed(1)+'%';
+ el('chosen').innerHTML=fmt(red(u)<1e-20?0:red(u));el('avg').innerHTML=fmt(p);
+ el('misslabel').textContent='Quiet after '+n+' random '+(n===1?'visit':'visits');
+ el('miss').innerHTML=fmt((1-p)**n);
+ el('explain').textContent='The red curve describes the first visit. With a fresh uniform wait each time, '+(peak?'every quiet result leaves the hidden state in a subspace with the same mean chance of detection.':'each visit has a one-half chance of exposing the error.')+' The average wait for the first red result is '+(1/p)+' visits.';
+ const width=canvas.clientWidth,height=canvas.clientHeight,d=window.devicePixelRatio||1;
+ canvas.width=width*d;canvas.height=height*d;
+ const c=canvas.getContext('2d');c.scale(d,d);c.font='12px system-ui';
+ const X=t=>45+(width-66)*t,Y=r=>height-27-(height-44)*r;
+ function line(x,y,z,v,color,w=1){c.beginPath();c.strokeStyle=color;c.lineWidth=w;c.moveTo(x,y);c.lineTo(z,v);c.stroke()}
+ c.fillStyle='#435f62';c.textAlign='right';
+ for(let j=0;j<=4;j++){
+  const r=j/4;line(X(0),Y(r),X(1),Y(r),'#d3ded7');
+  c.fillText(j*25+'%',X(0)-7,Y(r)+4)
+ }
+ c.textAlign='center';
+ for(let j=0;j<=4;j++)c.fillText(j*25+'%',X(j/4),height-6);
+ c.strokeStyle='#af3a24';c.lineWidth=2.3;c.beginPath();
+ for(let j=0;j<=4000;j++){const t=j/4000; if(j)c.lineTo(X(t),Y(red(t)));else c.moveTo(X(t),Y(red(t)))}
+ c.stroke();c.setLineDash([5,4]);line(X(0),Y(p),X(1),Y(p),'#00675e',1.8);c.setLineDash([]);
+ line(X(u),Y(0),X(u),Y(1),'#123946',1.2);
+ c.beginPath();c.arc(X(u),Y(red(u)),5.3,0,2*Math.PI);c.fillStyle='#123946';c.fill();c.strokeStyle='white';c.lineWidth=1.5;c.stroke()
+}
+el('peak').onclick=()=>configure(true);el('wind').onclick=()=>configure(false);
+el('finish').onclick=()=>{el('time').value=1000;draw()};el('middle').onclick=()=>{el('time').value=500;draw()};
+canvas.onclick=e=>{el('time').value=Math.round(1000*(e.offsetX-45)/(canvas.clientWidth-66));draw()};
+for(const id of ['visits','time','scale'])el(id).oninput=draw;
+window.addEventListener('resize',draw);configure(true)
+</script></body></html>

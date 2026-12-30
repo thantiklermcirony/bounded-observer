@@ -1,8 +1,10 @@
 # Lean proof directory
 
-**1752 source files · 19,659 public theorems and lemmas · 19 private helpers**
+**1829 source files · 20,196 public theorems and lemmas · 19 private helpers**
 
 Find a precise statement, see which programme claims cite it, and identify its workflow or local checks. Every declaration link opens its first line. Read the premises in the source before using the result.
+
+[R412–R451 · Research supplement](relay412.md) · [Forty studies and checks](../papers/relay-2026-12-30b/README.md). The 537 named results are included in the totals above.
 
 [R363–R411 · What can a finite observer establish?](relay363.md) · [1,159 named results](relay363.md#lean-sources) · [Study guides and checks](relay363.md#guides-and-checks) · [R411 traveller cutoff](../papers/relay-2026-12-30/Draft-R411/README.md)
 
@@ -175,6 +177,7 @@ Find a precise statement, see which programme claims cite it, and identify its w
 | [R327–R333 · What can two records reveal together?](relay327.md) | 20 | 280 | 0 | [Guides and checks](relay327.md#guides-and-checks) |
 | [R334–R362 · What can observers verify from inside?](relay334.md) | 150 | 1945 | 0 | [Guides and checks](relay334.md#guides-and-checks) |
 | [R363–R411 · What can a finite observer establish?](relay363.md) | 137 | 1159 | 0 | [Guides and checks](relay363.md#guides-and-checks) |
+| [R412–R451 · The instrument and the observer](relay412.md) | 77 | 537 | 0 | [Guides and checks](relay412.md#guides-and-checks) |
 | [IDA · Value of an additional observation](idalab.md) | 15 | 110 | 0 | [Assumptions and replay](../apps/ida-lab/README.md) |
 
 The [programme ledger](../docs/claims.md) has 502 claims. Of these, 51 refer explicitly to 163 distinct declarations. [The crosswalk](claims.md) retains the difference between full and partial coverage. Uncited lemmas can still support a cited result. Link echo and IDA have separate checks outside the ledger.

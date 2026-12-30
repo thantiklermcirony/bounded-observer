@@ -220,10 +220,10 @@
       "question": "When should earlier data stop affecting a result, and when must a program remember it?",
       "contract": {
         "record": "Ordered inputs, active windows, labels, masks, resource counters and software versions",
-        "normalization": "Window length for the exact mean. Resource reservations use integer counts.",
+        "normalization": "Window length for the exact mean. Counts for reservations. Absolute error in the two-stage example.",
         "readings": "Current answers, later answers after updates, and any required rejection of invalid commands",
-        "operations": "Append values, expire a window entry, change capacity, add a resource and release a reservation",
-        "retained_state": "Two histories may share a state if every permitted continuation requires the same answer",
+        "operations": "Append values, expire a window entry, change capacity, add a resource, release a reservation, correct a named value, advance or reset a record",
+        "retained_state": "For exact outputs, compare every continuation. With tolerance, also test whether each command leads to a valid common next code.",
         "composition": "Apply commands in order and compare the resulting readings with a separate reference",
         "clock_resources": "Update order, storage and arithmetic precision. Runtime measurements depend on the workload and machine.",
         "bridge": "Model inputs stand for program data and commands. Each external proposal has its own implementation and environment.",
@@ -232,13 +232,16 @@
       "dependencies": [
         "docs/branch-contract.md",
         "branches/computing/memory.py",
+        "branches/computing/distinguish.py",
+        "branches/computing/revisions.py",
+        "branches/computing/carry.py",
         "papers/measure-2026-12-24/R42/README.md",
         "papers/relay-2026-12-28b/R326.md"
       ],
       "evidence": {
         "proof": "For exact means with width w and q possible values including zero, appending zeros distinguishes all q^w ordered windows.",
-        "numerical": "The demonstration checks 432 prefixes and 19 reservation updates. Clearing existing counters fails in 16 cases.",
-        "implementation": "Two executable reference models. On 30 December 2026 the branch indexed 25 open AI-assisted pull requests across 21 outside repositories, including twelve drafts.",
+        "numerical": "The demonstration checks 432 prefixes and 19 reservation updates. Clearing existing counters fails in 16 cases. With two codes the three-history example gives optimal errors 3.5 and 6.5 for the two access rules.",
+        "implementation": "Four executable scripts cover memory, distinguishing commands, delayed corrections and an approximate two-stage record. The branch keeps dated submission counts and review status.",
         "empirical": "Software tests have project-specific scope. No physical inference or upstream adoption follows from the demonstration."
       },
       "next_task": "Reproduce an upstream regression on both named revisions in the affected environment, then vary one input feature and record discrepancies."

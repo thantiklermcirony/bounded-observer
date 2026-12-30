@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The moment a detector goes blind · Bounded Observer R434</title>
+<style>
+:root{color-scheme:light;--ink:#102c39;--muted:#44606e;--paper:#faf8f0;--teal:#006c63;--rust:#ae421b;--line:#d1d9d5}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);font:17px/1.45 system-ui,sans-serif;color:var(--ink)}
+main{max-width:1080px;padding:30px 5% 46px;margin:auto}header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:.79rem;letter-spacing:.1em;text-transform:uppercase;border-bottom:1px solid var(--ink);padding-bottom:12px}
+h1{font:normal clamp(2.5rem,5.2vw,3.63rem)/1.01 Georgia,serif;letter-spacing:-.045em;margin:25px 0 14px}
+p{margin:0 0 16px;max-width:74ch}.intro{font-size:1.1rem}a{color:var(--teal);text-underline-offset:3px}
+section{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px}article{border-top:2px solid currentColor;padding:10px 0 0;font-size:.93rem}
+.one{color:var(--rust)}.many{color:var(--teal)}article strong{display:block;font-size:clamp(1.5rem,3.5vw,2.4rem);font-weight:600;font-variant-numeric:tabular-nums}
+.line{display:inline-block;vertical-align:middle;width:25px;border-top:3px solid currentColor;margin-right:6px}.one .line{border-top-style:dashed}
+canvas{width:100%;height:255px;display:block}figure{margin:18px 0 7px}figcaption,footer{font-size:.88rem;color:var(--muted)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0}
+button{font:inherit;font-size:.9rem;cursor:pointer;border:1px solid #98a9a5;color:var(--ink);background:transparent;padding:9px 15px;border-radius:6px}
+button[aria-pressed=true],button:hover{background:var(--ink);color:white}
+label{display:flex;justify-content:space-between;font-size:1rem;font-weight:600}output{font-variant-numeric:tabular-nums}
+input{width:100%;cursor:pointer;accent-color:var(--teal);height:24px}
+aside{border-left:4px solid var(--teal);background:#e9f2ec;padding:15px 20px;margin:18px 0}
+details{margin:20px 0}summary{cursor:pointer;font-weight:600;margin-bottom:10px}
+footer{border-top:1px solid var(--line);padding-top:14px}
+@media(max-width:550px){main{padding:16px 5% 36px}body{font-size:16px}.row{gap:6px}button{padding:8px 10px}article{font-size:.82rem}canvas{height:225px}.line{width:17px}.intro{font-size:1rem}}
+</style>
+<main>
+<header><span>Bounded Observer &nbsp; / &nbsp; R434</span><span>One spin · Model calculation</span></header>
+<h1>The moment a detector goes blind</h1>
+<p class="intro">The proposed law says a spin stays still. A hidden field can turn it all the way over. At one inspection time a single detector rate misses the change completely. Try moving the inspection time.</p>
+<div class="row" aria-label="Actual motion">
+<button id="hidden" aria-pressed="true">Hidden field</button><button id="match" aria-pressed="false">No field</button>
+</div>
+<figure>
+<section aria-live="polite">
+<article class="one"><span class="line"></span>One rate<strong id="one"></strong></article>
+<article class="many"><span class="line"></span>32 internal rates<strong id="many"></strong></article>
+</section>
+<canvas id="plot" role="img" aria-label="Probability of an error signal versus inspection time for one rate and a mixture of 32 rates"></canvas>
+<figcaption>Chance of an error signal per trial. Both designs use the same spin and the same three test axes. One of the 32 rates is selected inside each trial of the second design.</figcaption></figure>
+<label for="wait">Inspection time <output id="stamp"></output></label>
+<input id="wait" type="range" min="1" max="12" step="0.000001" value="6.283185">
+<div class="row"><button id="blind">Blind time · 2π</button><button id="late">One unit later</button><button id="first">Start of window</button></div>
+<aside id="note"></aside>
+<details><summary>What is being compared?</summary>
+<p>In units where τ = 1, the single detector has rate g = 1. The other design uses the 32 rounded values in the checked table. The physical model is H = aZ with a = √5/2 or 0. The proposal is K = 0. With the field present, at free time π/√5 the X observable has reversed.</p>
+<p>For the X and Y test axes set v = 2gt and r = √(1 + a²/g²). With equal probabilities for all three axes, including Z which never fires, the red probability is [1 − cos(v)(1 − 1/r² + cos(rv)/r²) − sin(v)sin(rv)/r] / 3. The second design averages this expression over the rate table.</p>
+<p>The graph shows only a short interval. The proof for the full interval [1, 65,535] bounds an opportunity to detect disagreement. Its lower bound of 1/16 is on the average of sin⁴(2gt). The actual probability of an error signal depends on the proposed and actual laws. A finite experiment needs many fresh trials.</p>
+</details>
+<footer>Daniel John Murray · 30 December 2026 · Local simulation<br>
+<a href="README.md">Study guide</a> · <a href="Selector.md">Finite detector</a> · <a href="Menu.md">Rate table proof</a> · <a href="Calibration.md">Calibration limit</a></footer>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const rates=[6987204,7540325,4315593,7552489,6154807,6346319,6820021,5400322,8259725,4444574,5367851,5802446,6576635,5905893,4762453,4408886,4226422,4423262,4835640,8340753,5009458,6911202,7314734,5188906,5385645,6015069,5307331,8237708,4954769,7922343,7510266,7702079].map(x=>x/4194304);
+let on=true, t=2*Math.PI;
+const ps=(g,x)=>{
+ if(!on)return 0;
+ const v=2*g*x, r=Math.sqrt(1+1.25/(g*g));
+ return Math.max(0,(1-Math.cos(v)*(1-1/r**2+Math.cos(r*v)/r**2)-Math.sin(v)*Math.sin(r*v)/r)/3);
+};
+const avg=x=>rates.reduce((s,g)=>s+ps(g,x),0)/rates.length;
+const pct=p=>(100*p).toFixed(3)+'%';
+function paint(){
+ el('one').textContent=pct(ps(1,t));el('many').textContent=pct(avg(t));
+ el('stamp').value=t.toFixed(5)+(Math.abs(t-2*Math.PI)<1e-7?' · 2π':'');
+ el('hidden').setAttribute('aria-pressed',on); el('match').setAttribute('aria-pressed',!on);
+ el('note').textContent=!on?'Both designs stay quiet at every time. This is what the exact model predicts when the proposed and actual laws agree.':Math.abs(t-2*Math.PI)<1e-6?'At 2π, both branches of the one-rate detector have returned to the same state. The field is still there. The internal rates break that coincidence.':'A red result challenges the proposed law or the calibration. A quiet result on a single trial cannot settle the question.';
+ const c=el('plot'),w=c.clientWidth,h=c.clientHeight,d=devicePixelRatio||1;
+ c.width=w*d;c.height=h*d;const z=c.getContext('2d');z.scale(d,d);
+ const x=v=>43+(w-56)*(v-1)/11, y=p=>h-30-p*(h-47)/.7;
+ z.font='12px system-ui';z.fillStyle='#44606e';z.textAlign='right';
+ for(let i=0;i<=6;i+=2){z.fillText((10*i)+'%',35,y(i/10)+4);z.strokeStyle='#d1d9d5';z.beginPath();z.moveTo(43,y(i/10));z.lineTo(w-13,y(i/10));z.stroke()}
+ z.textAlign='center';for(let i of [1,3,5,7,9,12]) z.fillText(i,x(i),h-8);
+ z.strokeStyle='#102c39';z.beginPath();z.moveTo(x(t),7);z.lineTo(x(t),y(0)+1);z.stroke();
+ for(const [fn,color,dash] of [[avg,'#006c63',[]],[v=>ps(1,v),'#ae421b',[7,4]]]){
+  z.setLineDash(dash);z.lineWidth=2.5;z.strokeStyle=color;z.beginPath();
+  for(let i=0;i<=700;i++){const v=1+11*i/700;z.lineTo(x(v),y(fn(v)))}
+  z.stroke();z.setLineDash([]);z.fillStyle=color;z.beginPath();z.arc(x(t),y(fn(t)),5,0,2*Math.PI);z.fill();
+ }
+}
+function jump(v){t=v;el('wait').value=t;paint()}
+el('hidden').onclick=()=>{on=true;paint()};el('match').onclick=()=>{on=false;paint()};
+el('wait').oninput=e=>jump(+e.target.value);
+el('blind').onclick=()=>jump(2*Math.PI);el('first').onclick=()=>jump(1);el('late').onclick=()=>jump(2*Math.PI+1);
+window.addEventListener('resize',paint);paint();
+</script>
+</html>

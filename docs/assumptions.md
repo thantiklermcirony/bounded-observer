@@ -1,9 +1,28 @@
 # What follows from the law?
 
-Current work follows one question. Which differences between histories can change a future observation? [Computing](../branches/computing/README.md) applies it to publicly submitted software changes. The [49 new studies](../papers/relay-2026-12-30/README.md) ask how a physical observer could test it.
+Current work follows one question. Which differences between histories can change a future observation? [Computing](../branches/computing/README.md) applies it to publicly submitted software changes. The [49 earlier studies](../papers/relay-2026-12-30/README.md) ask how a physical observer could test it. [Forty further studies](../papers/relay-2026-12-30b/README.md) follow the instrument from recording a result to checking a law of motion.
 
 | Result | Required premises |
 |---|---|
+| [R445–R448 · Controlling a history](../papers/relay-2026-12-30b/Draft-R448/Main.md) | A specified phase law, access to the port, finite controls, independent starts and an allowed probability error. |
+| [R449–R450 · Speed and energy](../papers/relay-2026-12-30b/Draft-R450/Main.md) | Time-independent generator, bounded laboratory spectrum and a reference jump law assumed unchanged by the detector. |
+| [R451 · Keeping a record](../papers/relay-2026-12-30b/Draft-R451/Main.md) | Prepared ready state, chosen coupling graph and strengths, ideal late inspections and a finite read interval. A revival can produce a false alarm. |
+| [R440 · Calibration](../papers/relay-2026-12-30b/Draft-R440/Record.md) | State-dependent operation bounds and specified tests. |
+| [R441–R442 · Stopping](../papers/relay-2026-12-30b/Draft-R442/Main.md) | Specified survival laws, externally supplied tests and an accessible permanent warning. |
+| [R443 · Two finite systems](../papers/relay-2026-12-30b/Draft-R443/Main.md) | A catalogue of closed laboratories, a pure launch, controlled dephasing and specified time scaling. |
+| [R444 · Private memory and initial entropy](../papers/relay-2026-12-30b/Draft-R444/Main.md) | Binary complete dephasing, a mixed launch independent of the examiner, visible first warning and uniform absolute event error. |
+| [R438 · Retaining a result](../papers/relay-2026-12-30b/Draft-R438/README.md) | Finite stationary unitary device, specified record and access rules. Keeping a warning and accepting arbitrary new port inputs are separate tasks. |
+| [R439 · Bounded laboratory](../papers/relay-2026-12-30b/Draft-R439/README.md) | Independent reference Pauli events. The simulator gets no refresh. The storage theorem fixes a catalogue of closed laboratory designs. The precision theorem uses a specified two-path family. |
+| [R436 · Repetition](../papers/relay-2026-12-30b/Draft-R436/One.md) | Known visit duration, fresh accessible states, initially uniform hidden state and a supplied contraction bound on intervening hidden channels. |
+| [R437 · Permanent agreement](../papers/relay-2026-12-30b/Draft-R437/Main.md) | Finite return law plus chosen reversible operations and comparison apparatus. The timing application adds identified parts, a calibrated shared clock, a proposed Hamiltonian and repeated preparations. |
+| [R432 · A finite prediction test](../papers/relay-2026-12-30b/Draft-R432/README.md) | Known proposal, identified spins, normalized trace responses and access to the specified waiting times and comparisons. |
+| [R433 · Retained data](../papers/relay-2026-12-30b/Draft-R433/Record.md) | Independent specified alarms, fresh preparations, required transformations and parity measurements. |
+| [R434 · Detector](../papers/relay-2026-12-30b/Draft-R434/Selector.md) | Additive calibrated controls, known time unit, correlated launch, common inspection window and specified readout. |
+| [R435 · Initial order](../papers/relay-2026-12-30b/Draft-R435/Window.md) | Static finite dynamics and a single fixed inspection, exact darkness for agreement and a positive tolerance. Upper bound uses freely supplied replicas of the unknown dynamics, known counterterms, idle digits and collective readout. |
+| [R428 · Recovering signs](../papers/relay-2026-12-30b/Draft-R428/Signs.md) | A static pair law, calibrated qubits and time, normalized trace and the stated nondegeneracy conditions. |
+| [R429 · Testing pair order](../papers/relay-2026-12-30b/Draft-R429/Order.md) | The qubits exhaust the system for the pair check. A hidden factor can defeat it. |
+| [R430 · Testing a forest](../papers/relay-2026-12-30b/Draft-R430/Forest.md) | A proposed forest with invertible matrices, singleton derivatives and one signed joint coefficient per link. A finite hidden factor is allowed. |
+| [R431 · Testing a network](../papers/relay-2026-12-30b/Draft-R431/README.md) | Identified qubits, normalized trace, a calibrated clock and a static finite Hamiltonian. Exact singleton derivatives through order two and at most two chosen joint coefficients per proposed link. [Sensitivity depends on the directions](../papers/relay-2026-12-30b/Draft-R431/Tolerances.md). |
 | [R379 · One test for an unknown device](../papers/relay-2026-12-30/Draft-R379/Six.md) | The specified finite memory, qubit models, calibration and comparisons of six records. |
 | [R409 · A factor of three](../papers/relay-2026-12-30/Draft-R409/Random.md) | A time-independent Hamiltonian, access to the joint return of a normalized launch vector and a uniform delay. |
 | [R410 · A four-way test](../papers/relay-2026-12-30/Draft-R410/Routes.md) | A bound on the rank crossing a cut, a consistent factorization and bounded marginal costs. The Lean trace result uses the One Law. |

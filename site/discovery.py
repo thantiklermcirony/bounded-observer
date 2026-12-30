@@ -94,7 +94,7 @@ def changed(page):
         return "2026-12-28"
     if study and 334 <= int(study[1]) <= 362:
         return "2026-12-29"
-    if (study and 363 <= int(study[1]) <= 411) or page in {"index.html","proofs.html","claims.html","papers.html","labs.html","history.html","records.html"}:
+    if (study and 363 <= int(study[1]) <= 451) or page in {"index.html","rescue-window.html","proofs.html","claims.html","papers.html","labs.html","history.html","records.html"}:
         return RELAY_DAY
     if re.match(r"^records/Inside-R(?:11[7-9]|1[2-5][0-9]|16[01])/",page) or page in {"ida.html","ida-lab.html","ida-return.html","ida-silence.html"}:
         return "2026-12-25"

@@ -2,6 +2,8 @@
 
 > This stood on the [front page](../README.md#the-three-doors) until December 2026. It is kept word for word, and only its links were adapted. The `[F]` room that it mentions is in [the record](the-record.md#3-falsified-extensions--f).
 
+> **Status update · 29 December 2026.** The journal accepted [the rescue-window hypothesis article](finite-rescue-windows.md) for publication. The review status in the archived text below is historical. The biological prediction remains open.
+
 ![Cancer, IDA, TAO](../.github/banner/doors.png)
 
 A framework lives or dies where it touches the ground. Each door is one live bet, written so its state can be audited without reading anything else. Mathematics and evidence are scored in separate columns on purpose: a machine-checked proof and an untested prediction are different objects, and collapsing them is the mistake that makes a framework unfalsifiable.

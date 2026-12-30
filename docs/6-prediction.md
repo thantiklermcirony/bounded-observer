@@ -69,10 +69,9 @@ data, the report, and the superseded output kept for provenance.
 - **A dynamical model of glutathione homeostasis** —
   [SSRN 6754498](https://papers.ssrn.com/abstract=6754498). Published model with biochemical calibration and a stated, conditional NSCLC trial forecast awaiting experimental testing.
 
-### In review
+### Accepted hypothesis article
 
-- **Finite rescue windows and supply-limited redox commitment in NRF2-active cancer** —
-  major revision. Its second revision reports a negative result about its own earlier proposed
+- **[Finite rescue windows in NRF2-active cancer: an exact relation between recovery and commitment](finite-rescue-windows.md)**. Accepted for publication in *Advances in Redox Research* on 29 December 2026. The biological prediction awaits a prospective test. The second revision reports a negative result about its own earlier proposed
   experiment: that design could not have distinguished the model from a simple power law even
   if the model were exactly correct.
 

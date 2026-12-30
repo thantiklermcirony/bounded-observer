@@ -61,13 +61,15 @@ QUESTIONS_COPIES = {
 QUESTIONS_LAW = {f"{QUESTIONS}/Inside-R{n}/{name}.lean" for n, name in (
     (341, "Reach"), (345, "Return"), (347, "Replay"), (348, "Return"),
     (352, "Ports"), (353, "Echo"), (354, "Back"), (356, "Interfere"))}
+OBSERVERS = "papers/relay-2026-12-30b"
+
 FINITE = "papers/relay-2026-12-30"
 FINITE_STUDIES = range(363, 412)
 FINITE_TITLE = f"R{FINITE_STUDIES[0]}–R{FINITE_STUDIES[-1]} · What can a finite observer establish?"
 FINITE_LAW = {f"{FINITE}/Draft-R{n}/{name}.lean" for n, name in (
     (364, "Exchange"), (373, "LawPair"), (380, "Frame"), (409, "Lag"),
     (410, "Routes"), (411, "Pair"))}
-RELAY_LIBRARIES = {"relay141", "relay192", "relay237", "relay252", "relay309", "relay327", "relay334", "relay363"}
+RELAY_LIBRARIES = {"relay141", "relay192", "relay237", "relay252", "relay309", "relay327", "relay334", "relay363", "relay412"}
 REPORT_LIBRARIES = RELAY_LIBRARIES | {"return", "observation", "holding", "signal", "idalab"}
 # The R332 archive keeps the earlier study for independent replay. Verify
 # the source and its compiler report against the canonical pair in R331.
@@ -201,6 +203,10 @@ LIBS = [
      "R381–R402 examine the physical cost of obtaining a record and transmitting a new message. "
      "R403–R411 compare the power of repeated visits, changes of input, random waits and joint returns. "
      "Lean checks selected steps. The study guides distinguish the written arguments, simulations and experimental assumptions."),
+    ("relay412", "R412–R451 · The instrument and the observer", OBSERVERS, "",
+     "Study guides separate the formal statements, the mathematical arguments, simulations and proposed tests. "
+     "The log and the clock use the same lists. R418 recovers a local spectrum. R419 tests whether several observers can share one generator. R420 builds a pointer and R421 asks how long its answer is available. R422 and R423 bound how fast a readable bit can arrive. R424 to R426 vary the resources. R427 asks how an observer can recover the diagram of joint controls. R428 to R431 test proposed interactions against hidden alternatives. R432 to R435 bound the preparation needed to detect a wrong prediction. R436 and R437 ask when the same hidden state can keep that error invisible. R438 and R439 price the memory of the apparatus and the examiner. R440 transfers calibration errors. R441 and R442 study warnings. R443 and R444 put both parties inside the laboratory and price the initial state. R445–R448 examine partial records, fresh flips and controlled comparisons. R449–R451 price the detector and establish when the record can be passed on."),
+
     ("idalab", "IDA · Value of an additional observation", "apps/ida-lab", "",
      "Conditional bounds on a binary choice. Choice uses cue laws and losses. Reach uses group counts. Choice.Choice bounds the effect of changing offer probabilities and the possible advantage over the better constant action. Match.Timing compares a timing rule with a random schedule that matches the probability of an early offer within each group. ReturnChoice checks the ceiling on selective prompting and inequalities used with published correlations. ReturnCode counts the answers recoverable from a fixed note and a finite state. SideRecord checks exact reconstruction when either coordinate may return. The timing replay uses synthetic events. Pairings bounds what separate outcome counts can tell us about the same people. Wear includes the cost of wearing a device. Asking allows the question itself to change who returns. Pause bounds what follows when a possible report can differ from the experience in quiet. Invitation compares rules chosen before missing outcomes are known. Frozen treats the uncertainty in a sample. Silence asks what a person can infer from the absence of an offer. Benefit to people remains an empirical question."),
 ]
@@ -597,7 +603,13 @@ def build():
         need(normalized(copy)==normalized(original), "Reused source changed: "+copy)
         need(normalized(measure_log(copy))==normalized(measure_log(original)),
              "Reused compiler report changed: "+copy)
-    paths = [p for p in discovered if not p.startswith(editions) and p not in copies]
+    # Two prerequisite imports from the preceding edition have no duplicate log.
+    imports = {OBSERVERS+"/earlier/"+rel:QUESTIONS+"/"+rel for rel in
+               ("Inside-R347/Stop.lean","Inside-R348/Return.lean")}
+    for copy, original in imports.items():
+        need(copy in discovered and original in discovered and normalized(copy)==normalized(original),
+             "Prerequisite must match the published Lean source: "+copy)
+    paths = [p for p in discovered if not p.startswith(editions) and p not in copies and p not in imports]
     prior = {hashlib.sha256(normalized(p)).digest():p for p in paths}
     for prefix in editions:
         edition = [p for p in discovered if p.startswith(prefix)]
@@ -682,7 +694,7 @@ def build():
     def new_relay(row):
         return row["library"] == "relay141" and int(row["module"].split(".")[0].split("-R")[-1]) >= 165
     all_names = Counter(r["name"] for r in results)
-    prior_results = [r for r in results if r["library"] != "relay363"]
+    prior_results = [r for r in results if r["library"] not in {"relay363","relay412"}]
     through_questions = Counter(r["name"] for r in prior_results)
     through_compare = Counter(r["name"] for r in prior_results if r["library"] != "relay334")
     through_identify = Counter(r["name"] for r in prior_results if r["library"] not in {"relay327","relay334"})
@@ -707,7 +719,7 @@ def build():
             (row["library"]=="relay309" and through_identify[row["name"]]>1) or
             (row["library"]=="relay327" and through_compare[row["name"]]>1) or
             (row["library"]=="relay334" and through_questions[row["name"]]>1) or
-            (row["library"]=="relay363" and all_names[row["name"]]>1)):
+            (row["library"] in {"relay363","relay412"} and all_names[row["name"]]>1)):
             row["lean_name"] = row["name"]
             row["name"] += " ("+row["module"]+")"
     lookup = {r["name"]:r for r in results}
@@ -809,6 +821,8 @@ def landing(d):
         f"**{len(d['files'])} source files · {len(rows)-private:,} public theorems and lemmas · {private} private helpers**","",
         "Find a precise statement, see which programme claims cite it, and identify its workflow or local checks. "
         "Every declaration link opens its first line. Read the premises in the source before using the result.","",
+        "[R412–R451 · Research supplement](relay412.md) · [Forty studies and checks](../papers/relay-2026-12-30b/README.md). The 537 named results are included in the totals above.","",
+
         f"[{FINITE_TITLE}](relay363.md) · [{finite:,} named results](relay363.md#lean-sources) · "
         f"[Study guides and checks](relay363.md#guides-and-checks) · [R411 traveller cutoff](../{FINITE}/Draft-R411/README.md)","",
         f"[{QUESTIONS_TITLE}](relay334.md) · [{questions:,} named results](relay334.md#lean-sources) · "
@@ -1060,6 +1074,21 @@ def page(d,lib):
                     "The R numbers identify studies in reading order. R44 and R45 have no Lean files. "
                     "Module headings include the source folder to distinguish independent builds. "
                     "Each report records the axioms used when the study was compiled. Rebuilding this directory checks the reports against the source print lists without rerunning Lean.", ""])
+    if lib["id"]=="relay412":
+        total = Counter(f["module"].split(".")[0] for f in files)
+        need(set(total)=={f"Draft-R{n}" for n in range(412,452)} and len(files)==77,
+             "Observer supplement sources differ")
+        top.extend([f"[Whole argument](../{src}/Where-we-stand-R451.md) · [Reproduce](../{src}/README.md) · [Earlier studies](relay363.md)", "",
+                    "## Guides and checks", "",
+                    "The two prerequisite copies from R347 and R348 are checked against their originals and counted there. "
+                    "Every new source is checked against its compiler report. The analytic uniqueness and optimality arguments are on paper.", "",
+                    "| Study | Question | Lean results | Check |", "|---|---|---:|---|"])
+        for n,label,count in zip(range(412,452),["Sufficient history","Future comparisons","Relative direction","Building the instrument","Timing and calibration","A decisive intervention","Static interactions","One shared generator","Comparing without a time record","Which answers last?","What a local signal costs","One marked particle and a readable bit","A supply with errors","Waiting in an ordered line","An active mark and several origins","Reconstructing parts and testing motion","Recovering signs","Testing interaction order","Forests with hidden systems","Networks and measurement directions","Finite tests","Random paths","A finite detector","Initial order and a reliable test","One system and many visits","The limits of repeated detection","A lasting record","The memory of the examiner","Calibration and records","A permanent warning","When to test","A finite laboratory","How much randomness must already be inside?","Partly distinguishable records","Two laws of phase noise","The cost of intervening","Control and memory","Can memory replace speed?","The cost of a flip","The next observer"],[8,11,5,15,6,20,7,21,19,25,9,27,14,12,9,11,8,6,5,7,14,9,24,22,22,45,14,34,10,13,7,11,22,6,6,6,7,6,7,7]):
+            actual=sum(f["theorems"] for f in files if f["path"].startswith(f"{src}/Draft-R{n}/"))
+            need(actual==count, f"Unexpected R{n} count")
+            top.append(f"| [R{n}](../{src}/Draft-R{n}/README.md) | [{label}](../{src}/Where-we-stand-R{n}.md) | {actual} | [Replay](../{src}/R{n}-replay.txt) |")
+        top.extend(["", "## Lean sources", ""])
+
     if lib["id"]=="relay363":
         names = {t["name"]:t for t in d["theorems"] if t["library"]=="relay363"}
         top.extend([

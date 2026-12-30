@@ -21,6 +21,7 @@ RECORDS309=G+records309.ROOT
 RECORDS327=G+records327.ROOT
 RECORDS334=G+records334.ROOT
 RECORDS363=G+records363.ROOT
+RECORDS412=G+record_pages.REVIEW
 T=d.FOLDER_OF
 F='papers/from-inside-2026-12-17/'
 O='papers/one-law-2026-12-17/'
@@ -89,6 +90,7 @@ def quick_links():
         ("Start here", '<circle cx="16" cy="16" r="13"/><path d="M5 19Q14 5 26 12Q25 24 5 19Z"/><circle class="dot" cx="23" cy="11" r="3"/>', [
             (G+'docs/programme-overview.md','The programme in full'),
             ('records.html','All papers, proofs and models'),
+            ('records.html#records412','R412–R451 · What must a record keep?'),
             ('records.html#records363','R363–R411 · How far can a finite test go?'),
             ('records.html#records334','R334–R362 · Who supplies the question?'),
             ('records.html#records327','R327–R333 · What changes when we compare?'),
@@ -111,6 +113,10 @@ def quick_links():
             ('pictures/index.html','Moving pictures'),
             ('philosophy/book.html','Six essays')]),
         ("Observatory", '<path d="M5 25h22M7 25V15h18v10M7 15a9 9 0 0 1 18 0M16 15l11-11"/><circle class="dot" cx="16" cy="15" r="3"/>', [
+            ('rescue-window.html','Accepted article · Finite rescue windows'),
+            (RECORDS412+'Where-we-stand-R451.md','R451 · Two physical records'),
+            ('records/Draft-R444/index.html','R444 · Set the memory budget'),
+            ('records/Draft-R442/index.html','R442 · Choose when to stop'),
             *recent_labs()[:2],
             ('records/Inside-R308/index.html','R308 · Choose when to look'),
             ('records/Inside-R251/index.html','R251 · Compare two rings'),
@@ -136,6 +142,7 @@ def quick_links():
             ('labs.html#tools','All labs and tools')]),
         ("Evidence", '<path d="M6 6h16M6 12h11M6 18h7M6 24h5M16 21l4 4 8-11"/><circle class="dot" cx="26" cy="6" r="3"/>', [
             ('proofs.html','Search Lean proofs'),
+            (G+'proofs/relay412.md','R412–R451 · Proof guide'),
             (G+'proofs/relay363.md','R363–R411 · Proof guide'),
             (G+'proofs/relay334.md','R334–R362 · Proof guide'),
             (G+'proofs/relay327.md','R327–R333 · Proof guide'),
@@ -172,8 +179,15 @@ def home():
 <div><p class="over">30 December 2026 · Research by <a href="https://github.com/thantiklermcirony">Daniel John Murray</a></p>
 <h1>What can you know <em>from inside?</em></h1>
 <p class="intro">Before choosing a geometry, ask what an observer inside the world can actually compare. One exchange rule gives a finite matrix description. How much further can we get when the clock and the memory have to obey the same law?</p>
+<aside class="rescue-feature" aria-labelledby="featured-paper">
+<p class="over">Featured hypothesis · Accepted for publication</p>
+<h2 id="featured-paper"><a href="rescue-window.html">Finite rescue windows in NRF2-active cancer: an exact relation between recovery and commitment</a></h2>
+<p><cite>Advances in Redox Research</cite> · 29 December 2026</p>
+<p>Can the speed of recovery from a small disturbance predict how long rescue remains possible? The paper derives a bound and sets out a test in cells.</p>
+<a class="feature-read" href="rescue-window.html">Explore the hypothesis <span aria-hidden="true">→</span></a>
+</aside>
 <div class="actions"><a class="button" href="records.html">Explore the research <span aria-hidden="true">→</span></a><a class="jump" href="#quick-links">Quick links <span aria-hidden="true">↓</span></a></div>
-<p class="author"><a href="#whole-programme">The whole programme</a> · <a href="#travellers">R411 · The stopping rule</a> · <a href="#computing-tests">Computing</a> · <a href="#table-test">R326 · Check the data</a> · <a href="#first-result">First proof</a> · <a href="intro.pdf">Introduction (PDF)</a></p></div>
+<p class="author"><a href="#two-records">R451 · Two detectors</a> · <a href="#whole-programme">The programme</a> · <a href="#computing-tests">Computing</a> · <a href="#first-result">First proof</a> · <a href="intro.pdf">Introduction (PDF)</a></p></div>
 <img class="heropic" width="620" height="610" src="media/return.svg" alt="An observer sends a signal from a ridge and receives a return from across the sky."></div>
 <div class="strip"><em>Go out. Come back. Compare.</em><span class="footnote">Working research · Independent review open</span></div></div>
 <div class="wrap">'''
@@ -184,6 +198,106 @@ def home():
         (G+'docs/assumptions.md','Check the assumptions'),
         ('claims.html','Claims and failures'),
         ('proofs.html','Search the proofs')]),'whole-programme')
+    body+=block('Can one detector leave a record for another?', '''<p><strong>R451 · A signal flips twice.</strong> Its final sign is unchanged. In this model a first detector can set a second one in motion, leaving two records of what happened. A fixed interaction does the copying.</p>
+    <p>We calculate how the chance of missing a flip depends on memory, energy and when the record is read. The model also exposes a failure. With a particular pair of frequencies, repeated inspections can produce a false alarm even when a single reading would have been reliable. These results are mathematical arguments and simulations.</p>'''+links([
+        (RECORDS412+'Where-we-stand-R451.md','Read the overview'),
+        (RECORDS412+'Draft-R451/Relay.md','Two physical records'),
+        (RECORDS412+'Draft-R451/Revival.md','The false alarm'),
+        (RECORDS412+'Draft-R451/README.md','Proofs and checks'),
+        (G+'proofs/relay412.md','Lean guide')]),'two-records')
+
+    body+=block('How much memory can a device save by starting with randomness?', '''<p>A device must imitate fresh noise until it issues a lasting warning. In this binary model, half the runs reach the end. Give the laboratory one qubit per visit and allow an error of one percentage point in any event probability.</p>
+    <p><strong>R444 · The cost of halving the storage rate.</strong> A device starting in a pure state needs one private qubit per visit in the long run. At half a qubit per visit, the minimum starting entropy is <strong>0.294 bits per visit</strong>, rounded to three decimals. These are mathematical limits for this model.</p>'''+links([
+        ('records/Draft-R444/index.html','Adjust the budgets'),
+        (RECORDS412+'Draft-R444/Examples.md','Check the numbers'),
+        (RECORDS412+'Draft-R444/Main.md','The theorem'),
+        ('records/Draft-R442/index.html','When should the examiner stop?'),
+        (G+'branches/computing/Warning.md','Computing proof and test'),
+        ('records.html#records412','R412–R451 in order')]),'memory-budget')
+
+    body+=block('Can a finite observer tell fresh noise from a repeating list?', '''<p>One device makes a new random choice each time. The other reads a circular list. How much does an observer have to remember to tell them apart?</p>
+    <p>In a 17-visit simulation, the largest probability gap in the specified two-path tests is <strong>5.22 percentage points</strong>. Keeping the full sequence can reveal a <strong>98.68-point gap</strong> between the same devices.</p>
+    <p><strong>R439 · What can the observer keep?</strong> Two written theorems relate memory and precision in finite quantum models. See the assumptions, Lean checks and scripts alongside the results.</p>'''+links([
+        ('records/Draft-R439/index.html','Change the observer'),
+        (G+'papers/relay-2026-12-30b/Where-we-stand-R439.md','What this means'),
+        (G+'branches/computing/PathTest.md','The calculation'),
+        (G+'papers/relay-2026-12-30b/Draft-R439/Precision.md','The precision theorem'),
+        (G+'papers/relay-2026-12-30b/Draft-R438/README.md','Keeping a record'),
+        (G+'branches/computing/README.md','Computing')]),'finite-observer')
+
+    body+=block('Could a wrong law pass every test you run?', '''<p>A clock makes one extra turn each minute. Check it on the minute and it always looks right. Check halfway through and the hands point the other way.</p>
+    <p><strong>R437 · Which differences can ever reach an observer?</strong> In a finite quantum model we identify the part where two laws agree under every allowed operation. The physical application assumes a reference and a shared clock. The hidden state persists between visits.</p>
+    <p>In a worked example the midpoint test always catches the error. With random waits, even 100 visits have a <strong>36.6% chance of missing it</strong>. Move the clock to see why. These are model calculations.</p>'''+links([
+        ('records/Draft-R437/index.html','Move the clock'),
+        (G+'papers/relay-2026-12-30b/Where-we-stand-R437.md','What this means'),
+        (G+'papers/relay-2026-12-30b/Draft-R437/Bell.md','The shared clock'),
+        (G+'papers/relay-2026-12-30b/Draft-R437/Peak.md','The example'),
+        ('records/Draft-R436/index.html','One continuing system'),
+        (G+'branches/computing/README.md','Computing')]),'hidden-memory')
+
+    body+=block('How much order does it take to catch a wrong prediction?', '''<p><strong>R435 · The answer can fit in one bit.</strong> What has to be prepared before that answer can be trusted? Require zero false signals on exact agreement and at least 95% detection of a specified prediction error at every allowed visit.</p>
+    <p>In a finite quantum model the limiting minimum is <strong>4.32 bits of initial order</strong> as the inspection window grows. Halving the allowed miss probability adds one bit. A single condition across many parts is enough to approach this bound.</p>
+    <p>Order measures the entropy deficit of the initial state. One example near the limit uses <strong>10,570,920 replicas</strong>. The construction assumes calibrated controls and a joint readout. This is a mathematical model for review.</p>'''+links([
+        ('records/Draft-R434/index.html','Try the detector'),
+        (G+'papers/relay-2026-12-30b/Where-we-stand-R435.md','What this means'),
+        (G+'papers/relay-2026-12-30b/Draft-R435/Window.md','The bound'),
+        (G+'papers/relay-2026-12-30b/Draft-R435/Label.md','The construction'),
+        (G+'branches/computing/README.md','Computing')]),'initial-order')
+
+    body+=block('Could a hidden interaction change the prediction?', '''<p><strong>R431 · Three spins, two laws.</strong> All the one-spin rates and curvatures agree, even the largest coupling entry on every link. One change of direction reveals <strong>29 versus 20</strong>.</p>
+    <p>In the finite quantum model, one can test a proposed network of pair interactions even when an unobserved system may be involved. The one-spin data and at most two selected joint rates per link can settle the active motion. Each rate can take many trials to estimate.</p>
+    <p>The proof assumes a static Hamiltonian, calibrated qubits and time, normalized trace and exact derivatives. With measurement error one carefully chosen reading can outperform two others. The computing branch asks which software tests reveal differences that matter later.</p>'''+links([
+        (G+'papers/relay-2026-12-30b/Where-we-stand-R431.md','What this settles'),
+        (G+'papers/relay-2026-12-30b/Draft-R431/Triangle.md','29 versus 20'),
+        (G+'papers/relay-2026-12-30b/Draft-R431/Universal.md','The general test'),
+        (G+'papers/relay-2026-12-30b/Draft-R431/Tolerances.md','Measurement error'),
+        (G+'branches/computing/README.md','Computing')]),'hidden-interactions')
+
+    body+=block('Can you discover the parts without a diagram?', '''<p><strong>R427 · A line and a star can explain the same motion.</strong> Every sequence of ten tested switches gives the same answer in both descriptions. Both use the fewest links. Ask whether one particular effect takes one step or two and the diagrams disagree.</p>
+    <p>If the switches span all operations on each allowed group, complex returns on sequences of up to <strong>three operations</strong> reveal the distinguishable parts and which groups can act together. Checking that assumption can require a fourth. In a worked example 343 shorter comparisons agree, then a return flips from +1 to −1.</p>
+    <p>We can also test a proposed motion by looking at which parts fail to return. This is a calculation in finite quantum systems. The switches and timing still need experimental calibration.</p>'''+links([
+        (G+'papers/relay-2026-12-30b/Where-we-stand-R427.md','What it means'),
+        (G+'papers/relay-2026-12-30b/Draft-R427/Choice.md','Line or star?'),
+        (G+'papers/relay-2026-12-30b/Draft-R427/Jacobi.md','Three operations'),
+        (G+'papers/relay-2026-12-30b/Draft-R427/Normalizer.md','Why a fourth matters'),
+        (G+'papers/relay-2026-12-30b/Draft-R427/Echo.md','Test the motion'),
+        (G+'branches/computing/README.md','Computing examples')]),'unknown-parts')
+
+    body+=block('How much of the world fits in one bit?', '''<p><strong>R423 · Mark the fifth particle in a line. Flip a light each time it crosses a gate.</strong> If nobody overtakes and all start on the near side, the light tells you whether at least five are across. A return crossing undoes the flip.</p>
+    <p>The choice of mark sets the question. The light holds the answer. In a finite quantum model a signal on one qubit changes the flow of particles. The time needed for a reliable answer grows with the distance and the number of digits of reliability.</p>
+    <p>A separate calculation covers 105 positions, two continuous signal bands and a full reading interval. The chance of a wrong answer stays below 1% for one visit. This is a model calculation awaiting a physical test.</p>'''+links([
+        (G+'papers/relay-2026-12-30b/Where-we-stand-R423.md','What it means'),
+        (G+'papers/relay-2026-12-30b/Draft-R423/Flow.md','Read the theorem'),
+        (G+'papers/relay-2026-12-30b/Draft-R423/Certificate.md','Check the numbers'),
+        (G+'papers/relay-2026-12-30b/Draft-R423/Readers.md','Try repeated visits'),
+        (G+'branches/computing/README.md','Computing examples')]),'marked-particle')
+
+    body+=block('Can an answer survive a late arrival?', '''<p><strong>R421 · A clock hand can point north for an instant. A record has to say “north” when the next person arrives.</strong> Which questions can a finite instrument answer if the visitor could arrive at any time in a window?</p>
+    <p>In a model where a real signal enters the energy operator linearly, the answer has a sharp boundary. A probability curve can be approximated uniformly by larger devices exactly when it is continuous and tends to the same value at both extremes. Two fixed drive strengths suffice for the construction.</p>
+    <p>The classification is a written proof. Lean checks supporting algebra. A separate test asks whether the way an experiment stops can bias what it reports. These designs await physical measurements.</p>'''+links([
+        (G+'papers/relay-2026-12-30b/Where-we-stand-R421.md','What the result means'),
+        (G+'papers/relay-2026-12-30b/Draft-R421/Window.md','Read the theorem'),
+        (G+'papers/relay-2026-12-30b/Draft-R421/Drives.md','Remove the time reading'),
+        (G+'papers/relay-2026-12-30b/Draft-R421/Test.md','Inspect the experiment'),
+        (G+'branches/computing/README.md','Computing examples')]),'read-window')
+
+    body+=block('What did the device know about the question?', '''<p><strong>R419 · One bit around a ring.</strong> Choose a connection and save a single bit. Later you learn which end you are at. Can you always name the other end? Three towns force a mistake. Four allow a perfect answer. Try five.</p>
+    <p>The quantum version asks the device to preserve interference too. In the three-path test the best average rises from <strong>66.67%</strong> with no information about the pair to <strong>87.94%</strong> with a bit and <strong>95.53%</strong> with a qubit. The calculation assumes trusted preparations and no prior shared entanglement. These are predictions within quantum theory.</p>
+    <p>R418 and R419 also test whether separate observers can reconstruct the same generator of motion. A common energy zero is recovered up to one arbitrary shift. The work still needs calibrated coherent controls.</p>'''+links([
+        ('records/Draft-R419/index.html','Try the ring'),
+        ('records/Draft-R418/index.html','Compare four clocks'),
+        (G+'papers/relay-2026-12-30b/Draft-R419/Game.md','Read the nine-state test'),
+        (G+'papers/relay-2026-12-30b/Draft-R419/Main.md','Recover one shared generator'),
+        (G+'papers/relay-2026-12-30b/Where-we-stand-R419.md','The programme through R419')]),'one-ring')
+
+    body+=block('What would make two clocks disagree?', '''<p><strong>R417 · Research supplement.</strong> Two different six-level systems give the same chance of returning to their starting state at every waiting time. Reverse the sign of the prepared direction halfway through one wait. Their predicted return rates split to <strong>3.23% and 56.83%</strong>.</p>
+    <p>The same six numbers, read as timestamps, expose a limit on what a computer can forget. One new event separates two identical gap reports. Try both calculations. The clock experiment remains a proposal.</p>'''+links([
+        (G+'papers/relay-2026-12-30b/Draft-R417/History.md','Try the event log'),
+        (G+'papers/relay-2026-12-30b/Draft-R417/Echo.md','The midpoint experiment'),
+        (G+'papers/relay-2026-12-30b/Where-we-stand-R451.md','How the work fits together'),
+        (G+'papers/relay-2026-12-30b/README.md','R412–R451 · Read in order'),
+        (G+'proofs/relay412.md','Supplemental Lean results')]),'two-clocks')
+
     body+=block('How many travellers does the law need?', """<p><strong>R411 · Suppose staying put has weight 100.</strong> The founding rule asks about every possible number of identical travellers who can exchange destinations. The new written proof reduces that to one order in this example. Fifty can miss a failure. Fifty-one suffice.</p>
     <p>For any known positive integer weight N, the sharp order is <strong>ceiling(N/2) + 1</strong>. Every finite mixture of trips at that order must still pass. The reduction awaits independent review. Lean checks particular steps and the separate four-way comparison in R410.</p>"""+links([
         (RECORDS363+'Draft-R411/README.md','Read the result'),
@@ -191,11 +305,11 @@ def home():
         (RECORDS363+'Draft-R410/Routes.lean','Four-way proof in Lean'),
         ('records.html#records363','R363–R411 · All 49 studies'),
         (G+'proofs/relay363.md','Proof guide')]),'travellers')
-    body+=block('What should a computer remember?', """<p>A rolling average should forget numbers outside its window. A scheduler should remember an active reservation when capacity changes. Both examples ask which histories can be combined without changing the next answer.</p>
-    <p><strong>Computing</strong> follows this question into scientific software. The 30 December check found 25 open proposals across 21 outside repositories. The examples reproduce the underlying logic in a small model. Review and adoption are tracked separately.</p>"""+links([
-        (G+'branches/computing/README.md','See the 25 proposals'),
-        (G+'branches/computing/memory.py','Run two examples'),
-        (G+'papers/measure-2026-12-24/R42/README.md','The question behind the tests')]),'computing-tests')
+    body+=block('Can a record keep itself up to date?', """<p>A device can consult the original data whenever it answers. Take that privilege away. How much must it keep in memory to answer after one more command?</p>
+    <p>In a three-history test with two memory states, the smallest possible worst error rises from <strong>3.5 to 6.5</strong>. A third state brings it down to <strong>3</strong>. You can check every assignment. The same question about memory guides our physical comparisons. Each software proposal has its own evidence and review status.</p>"""+links([
+        (G+'branches/computing/README.md','Read the example and proposals'),
+        (G+'branches/computing/carry.py','Check every assignment'),
+        (G+'papers/measure-2026-12-24/R42/README.md','R42 · Retained history')]),'computing-tests')
     body+=block('Can a question look fair and still give something away?', """<p><strong>R362 · Review draft.</strong> Two observers each get a question, 0 or 1. They win if their answers differ when both questions are 1 and agree otherwise. All four pairs of questions occur equally often. Could the devices answering them already have a head start?</p>
     <p>In this quantum model, they do. Reverse the labels 0 and 1 before one device sees its question. Each observer still sees the same local statistics. But when they compare notebooks, the predicted win rate has fallen from <strong>96.23% to 69.04%</strong>. Reverse both sets of labels and the original rate returns.</p>
     <p>These are calculations in ordinary quantum mechanics. The questions are correlated with the answering systems. The proposed test measures that connection by changing how the questions arrive. No physical run is reported.</p>"""+links([
@@ -503,7 +617,7 @@ def home():
     body+=block('Which measurement makes the difference?', '<p>In archived qubit readings, saving both inputs helped a forecast. Saving the selected bit lost that advantage. In a separate wave model, seven complete spectra decide whether two speed limits coincide.</p><br>'+links([('papers.html#measurements','21 working papers and notes'),(G+'papers/records-2026-12-20/FINDINGS.md','Findings and corrections'),(G+'papers/records-2026-12-20/CHECKS.md','Reproduce the checks')]),'measurements')
     body+=block('What would change our minds?',f'''<p>The key open question is whether one account of a physical system can predict both how a body moves and how its boundary records change. The mathematics gives conditional results. A distinct physical prediction still needs to face an independent measurement.</p>
     <div class="shelf">'''+''.join(f'<a href="claims.html?kind={k}"><em>{marks[k]}</em>{v}</a>' for k,v in zip(kinds,["Proved under premises","Derivations under review","Hypotheses","Failed extensions"]))+f'''</div><p class="quiet">The register covers {len(claims)} selected claims. The proof directory counts formal statements separately.</p>'''+links([('proofs.html','Find a Lean statement'),('claims.html?kind=F','Read the failures'),('papers.html','Read the papers')]),'failed')
-    return shell('index','What can you know from inside?', 'Explore Daniel John Murray’s Bounded Observer through R411. How many travellers does a law need? Which records must a computer keep?',body+'</div>')
+    return shell('index','What can you know from inside?', 'Explore Daniel John Murray’s Bounded Observer through R451. Explore the accepted NRF2 rescue-window hypothesis and the cost of making a record another observer can read.',body+'</div>')
 
 def observer():
     law=G+O+'formal/InsideKernel/Law.lean'
@@ -572,7 +686,8 @@ def perspective():
 def labs():
     body=op('Models and experiments','The Observatory','Every extension starts with a question. What record is available, which comparison would change the answer, and what happened when the idea was tested?')
     body+=links([('records.html','30 December · Interactive collection'),
-                 ('records.html#records363','R363–R411 · How far can a finite test go?'),
+                 ('records.html#records412','R412–R451 · What must a record keep?'),
+            ('records.html#records363','R363–R411 · How far can a finite test go?'),
             ('records.html#records334','R334–R362 · Who supplies the question?'),
             ('records.html#records327','R327–R333 · What changes when we compare?'),
                  ('records.html#records309','R309–R326 · What a record costs'),
@@ -604,7 +719,8 @@ def browse(mode):
         title='Lean proof index'
         desc='Search the formal statements by name, source file, library or claim. Follow each result to its exact line in the repository.'
         body=op('Verification','Find a proof',desc)
-        body+=links([(G+'proofs/relay363.md','R363–R411 · Proof guide'),
+        body+=links([(G+'proofs/relay412.md','R412–R451 · Proof guide'),
+            (G+'proofs/relay363.md','R363–R411 · Proof guide'),
             (G+'proofs/relay334.md','R334–R362 · Proof guide'),
             (G+'proofs/relay327.md','R327–R333 · Proof guide'),
             (RECORDS363+'CHECKS.md','R363–R411 · Reproduce the studies'),
@@ -641,6 +757,7 @@ def browse(mode):
         desc='See what is proved, under review, open to a test or already ruled out. Each assessment belongs to the model and operations named in its source.'
         body=op('Evidence','What stands up?',desc)
         body+=links([(G+'docs/programme-overview.md','Programme overview'),
+                     (RECORDS412+'README.md','R412–R451 · Models, assumptions and checks'),
                      (RECORDS363+'README.md','R363–R411 · How much can a test establish?'),
                      (RECORDS334+'README.md','R334–R362 · Assumptions and results'),
                      (RECORDS334+'Draft-R362/Four.md','R362 · Four ways to ask'),
@@ -679,7 +796,13 @@ def browse(mode):
     return shell(mode,title,desc,body,True)
 
 def return_reading():
-    return row('30 December · How far can a finite test go?', 'R363–R411 study what an observer can establish from a limited number of visits. The computing branch tests what information software must keep.', [
+    return row('Featured hypothesis · Finite rescue windows in NRF2-active cancer', 'Accepted for publication in Advances in Redox Research on 29 December 2026. The paper asks how much recovery can tell us about commitment.', [('rescue-window.html','Read the illustrated article'),(G+'docs/finite-rescue-windows.md','The model and its limits'),(G+'formal/RescueWindow.lean#L269','Three rates in Lean')])+row('30 December · What must a record keep?', 'R412–R451 follow a measurement from the evidence for a shared law to the physical apparatus and the memory available to its examiner. R450 asks who pays for a signal. R451 asks when a second observer can read it.', [
+        ('records.html#records412','Browse 40 studies'),
+        (RECORDS412+'Where-we-stand-R451.md','Overview through R451'),
+        ('records/Draft-R444/index.html','Set the memory budget'),
+        ('records/Draft-R442/index.html','Choose when to stop'),
+        ('records/Draft-R439/index.html','Change the observer'),
+        (G+'proofs/relay412.md','Lean coverage')])+row('30 December · How far can a finite test go?', 'R363–R411 study what an observer can establish from a limited number of visits. The computing branch tests what information software must keep.', [
         (RECORDS363+'README.md','Read the collection'),
         (RECORDS363+'Draft-R411/README.md','The traveller limit'),
         (G+'branches/computing/README.md','Computing'),

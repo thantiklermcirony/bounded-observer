@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two clocks, one reading · Bounded Observer R413</title>
+<style>
+:root{color-scheme:light dark;--bg:#faf9f4;--ink:#162f38;--muted:#4d6367;--line:#c5d2d0;--a:#006e67;--b:#ae4526;--paper:#fffefa}
+@media(prefers-color-scheme:dark){:root{--bg:#102127;--ink:#f0f3ef;--muted:#b3c6c7;--line:#38585a;--a:#6bddcf;--b:#ffad86;--paper:#152d33}}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif;margin:0}main{width:min(960px,93%);margin:28px auto 52px}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:.85rem;border-bottom:1px solid var(--line);padding-bottom:12px}
+header strong{letter-spacing:.11em;text-transform:uppercase;color:var(--a)}a{color:var(--a);text-underline-offset:4px}
+h1,h2{font-family:Georgia,serif;letter-spacing:-.025em;font-weight:normal}h1{font-size:clamp(2.1rem,5vw,3.9rem);margin:22px 0 6px;line-height:1.08}
+h2{font-size:1.55rem;margin:0 0 8px}p{margin:8px 0 18px;max-width:76ch}
+#lab{background:var(--paper);border-block:1px solid var(--line);padding:16px clamp(12px,3vw,28px);margin:18px 0}
+.controls,.readings{display:grid;grid-template-columns:1fr 1fr;gap:12px 32px}
+label,output,.numbers{font-variant-numeric:tabular-nums}
+label output{float:right;font-weight:600}input{display:block;width:100%;accent-color:var(--a);margin:0;height:36px}
+figure{margin:10px 0}svg{width:100%;display:block}svg text{font:13px system-ui;fill:var(--muted)}
+figcaption,small{font-size:.88rem;color:var(--muted)}.a{color:var(--a)}.b{color:var(--b)}
+.readings>div{border-top:1px solid var(--line);padding-top:12px}.numbers{display:block;font-size:1.6rem;line-height:1.4;font-weight:550}
+#verdict{font-weight:550;margin:16px 0 2px}footer{border:0;border-top:1px solid var(--line);padding-top:16px}
+@media(max-width:600px){.controls,.readings{grid-template-columns:1fr}main{margin-top:14px}.numbers{font-size:1.35rem}}
+</style></head>
+<body><main>
+<header><strong>Bounded Observer</strong><span>R413 &nbsp; / &nbsp; Model experiment</span></header>
+<h1>Two clocks, one reading</h1>
+<p>One clock turns both of its hands in the same direction. The other turns them in opposite directions. If you can only see their average horizontal position, how long must you watch to tell them apart?</p>
+<section id="lab" aria-label="Clock experiment">
+<div class="controls">
+<label>One-tick click rate <output id="prob" for="p"></output>
+<input id="p" type="range" min="-6" max="-1" step="0.05" value="-3"></label>
+<label>Elapsed ticks <output id="ticks" for="q"></output>
+<input id="q" type="range" min="1" max="128" value="25"></label>
+</div>
+<figure>
+<svg id="chart" role="img" aria-label="Absolute difference from a stationary reference at each whole tick"></svg>
+<figcaption>Distance of each complex return from a stationary reference. Dots show whole ticks. The largest possible distance is 2.</figcaption>
+</figure>
+<div class="readings" aria-live="polite">
+<div class="a"><b>● &nbsp; Same direction</b><output class="numbers" id="single"></output><small id="sine"></small></div>
+<div class="b"><b>◆ &nbsp; Opposite directions</b><output class="numbers" id="double"></output><small>Vertical position &nbsp; 0</small></div>
+</div>
+<p id="verdict" aria-live="polite"></p>
+</section>
+<h2>What the observer can change</h2>
+<p>Waiting longer never separates these two clocks on the horizontal reading. A second detector sensitive to vertical position can separate them whenever the first clock has a nonzero vertical component. The choice of observable changes what can be learned.</p>
+<p>Both examples use ordinary two-dimensional unitary matrices with the normalized trace. The one-tick minus-click probability is p. The angle per tick is θ = 2 arcsin √p. After q ticks the returns are exp(iqθ) and cos(qθ). The horizontal position is the real part, and the vertical position is the imaginary part. The plot shows two clocks with a fixed angle per tick.</p>
+<footer><a href="Timing.md">Clock theorem</a><a href="Forecast.md">General prediction bound</a><a href="README.md">Study guide</a><span>Calculated examples only</span></footer>
+</main>
+<script>
+const el = id => document.getElementById(id);
+const svg = el('chart');
+function draw(){
+  const p = 10**Number(el('p').value), q=Number(el('q').value);
+  const theta=2*Math.asin(Math.sqrt(p));
+  const a=j=>2*Math.abs(Math.sin(j*theta/2)), b=j=>a(j)**2/2;
+  el('prob').value=(100*p).toPrecision(3)+'%';
+  el('ticks').value=q;
+  el('single').value=a(q).toFixed(5);
+  el('double').value=b(q).toFixed(5);
+  el('sine').textContent='Vertical position   '+Math.sin(q*theta).toFixed(5);
+  el('verdict').textContent='At tick '+q+', both horizontal readings are '+Math.cos(q*theta).toFixed(5)+'.';
+  const w=Math.floor(svg.getBoundingClientRect().width),h=240;
+  const x=j=>33+j*(w-47)/128, y=v=>207-93*v;
+  const ns='http://www.w3.org/2000/svg';
+  svg.replaceChildren();
+  svg.setAttribute('viewBox','0 0 '+w+' '+h);
+  function shape(name,attrs,label){
+    const g=document.createElementNS(ns,name);
+    Object.entries(attrs).forEach(([key,v])=>g.setAttribute(key,v));
+    if(label!==undefined)g.textContent=label;
+    svg.appendChild(g);
+  }
+  for(let i=0;i<=2;i+=.5){
+    shape('line',{x1:x(0),y1:y(i),x2:x(128),y2:y(i),stroke:'var(--line)'});
+    shape('text',{x:24,y:y(i)+4,'text-anchor':'end'},i);
+  }
+  for(let j=0;j<=128;j+=w<500?32:16)shape('text',{x:x(j),y:230,'text-anchor':'middle'},j);
+  shape('line',{x1:x(q),x2:x(q),y1:8,y2:211,stroke:'var(--ink)','stroke-dasharray':'4 3'});
+  for(const [f,c] of [[a,'var(--a)'],[b,'var(--b)']]){
+    for(let j=0;j<=128;j++){
+      const r=q===j?5:w<500?1.15:1.85;
+      if(f===a)shape('circle',{cx:x(j),cy:y(f(j)),r,fill:c});
+      else shape('rect',{width:2*r,height:2*r,x:-r,y:-r,transform:'translate('+x(j)+' '+y(f(j))+') rotate(45)',fill:c});
+    }
+  }
+}
+for (const id of ['p','q']) el(id).addEventListener('input',draw);
+window.addEventListener('resize',draw);
+draw();
+</script></body></html>

@@ -213,6 +213,22 @@ def validate():
                 assert scripts and all(tag in mirror for tag in scripts),path
                 assert f'../../records.html#{code}' in mirror and f'{records.name}/{path}' in mirror,path
     run('branches/computing/memory.py')
+    run('branches/computing/distinguish.py')
+    run('branches/computing/revisions.py')
+    run('branches/computing/carry.py')
+    run('branches/computing/pair.py')
+    run('branches/computing/warning.py')
+    run('site/build_review439.py')
+    review=R/'papers/relay-2026-12-30b'
+    hashes=(review/'EDITION-SHA256SUMS.txt').read_text('utf8').splitlines()
+    assert len(hashes)==970 and len({line[66:] for line in hashes})==970
+    for line in hashes:
+        assert hashlib.sha256((review/line[66:]).read_bytes()).hexdigest()==line[:64],line
+    for n in range(412,452):
+        run(f'papers/relay-2026-12-30b/Draft-R{n}/verify.py')
+    run('papers/relay-2026-12-30b/Draft-R419/route.py')
+    run('papers/relay-2026-12-30b/Draft-R417/history.py')
+    run('papers/relay-2026-12-30b/Draft-R417/echo.py')
     run('apps/ida-lab/Invitation/verify.py','--portable')
     added.append((ida,ida/'IDA-Choice.zip.sha256'))
     for name in ('Pairings','Asking','Wear','Pause','Frozen','Silence'):

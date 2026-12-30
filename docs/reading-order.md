@@ -1,5 +1,35 @@
 # How far can a bounded observer get?
 
+**30 December 2026 · [R412–R451 · What must a record keep for the next question?](../papers/relay-2026-12-30b/README.md)**
+
+[Overview through R451](../papers/relay-2026-12-30b/Where-we-stand-R451.md) · [All 40 studies and their checks](https://thantiklermcirony.github.io/bounded-observer/records.html#records412)
+
+[Featured article · Can recovery predict commitment?](finite-rescue-windows.md) · Accepted for publication in *Advances in Redox Research*.
+
+### Which parts of a signal reach another observer?
+
+| Study | Question or finding | Argument |
+|---|---|---|
+| [R445](../papers/relay-2026-12-30b/Draft-R445/README.md) | When sign records overlap, a classical rule for deciding when to stop can fail an interference test. | [Partly distinguishable records](../papers/relay-2026-12-30b/Draft-R445/Main.md) |
+| [R446](../papers/relay-2026-12-30b/Draft-R446/README.md) | A single random frequency and fresh phase flips agree in undisturbed evolution. Interventions distinguish them. | [Two laws that look alike](../papers/relay-2026-12-30b/Draft-R446/Echo.md) |
+| [R447](../papers/relay-2026-12-30b/Draft-R447/README.md) | A bound on the total strength of the controls limits the private memory a simulator needs. | [Limited interventions](../papers/relay-2026-12-30b/Draft-R447/Main.md) |
+| [R448](../papers/relay-2026-12-30b/Draft-R448/README.md) | How does the memory requirement grow when the examiner can intervene more often? | [Time and storage](../papers/relay-2026-12-30b/Draft-R448/Main.md) |
+| [R449](../papers/relay-2026-12-30b/Draft-R449/README.md) | One finite generator can work across time grids at fixed control cost. Unrestricted pulses expose a separate speed limit. | [Can more memory replace speed?](../papers/relay-2026-12-30b/Draft-R449/Main.md) |
+| [R450](../papers/relay-2026-12-30b/Draft-R450/README.md) | A detector can run with no timed pulses. The assumed noise must supply energy as the gap increases. | [Who supplies the energy?](../papers/relay-2026-12-30b/Draft-R450/Energy.md) |
+| [R451](../papers/relay-2026-12-30b/Draft-R451/README.md) | One detector activates another. Different frequency spectra can make repeated readings reliable or create a false alarm. | [Will the next reader agree?](../papers/relay-2026-12-30b/Draft-R451/Main.md) |
+
+### What does a finite observer force a device to remember?
+
+| Study | What changes | Read or try it |
+|---|---|---|
+| [R440](../papers/relay-2026-12-30b/Draft-R440/README.md) | Imperfect controls can still identify a laboratory in a finite model. A small average error can hide a large error for one preparation. | [From calibration to a reading](../papers/relay-2026-12-30b/Draft-R440/Record.md) |
+| [R441](../papers/relay-2026-12-30b/Draft-R441/README.md) | A warning ends the test. With a fixed warning rule, the inputs guaranteed to stay quiet set the asymptotic memory rate at fixed positive tolerance. | [Warning and survival](../papers/relay-2026-12-30b/Draft-R441/Main.md) |
+| [R442](../papers/relay-2026-12-30b/Draft-R442/README.md) | When the risk per visit decreases with the planned run length, the strongest test can come before the last reading. | [Change the test time](https://thantiklermcirony.github.io/bounded-observer/records/Draft-R442/index.html) · [Binary example](../papers/relay-2026-12-30b/Draft-R442/Model.md) |
+| [R443](../papers/relay-2026-12-30b/Draft-R443/README.md) | Count the examiner’s storage and clock. For the specified noise model and a pure private start, a reversible laboratory reaches the memory bound. | [One laboratory](../papers/relay-2026-12-30b/Draft-R443/Code.md) |
+| [R444](../papers/relay-2026-12-30b/Draft-R444/README.md) | Allow a mixed private start. In the binary model the minimum starting entropy depends on the storage budget and the tolerated error. | [Adjust the budgets](https://thantiklermcirony.github.io/bounded-observer/records/Draft-R444/index.html) · [Theorem and scope](../papers/relay-2026-12-30b/Draft-R444/Main.md) |
+
+[Overview through R439](../papers/relay-2026-12-30b/Where-we-stand-R439.md) · [How much can we tell apart?](../papers/relay-2026-12-30b/Draft-R439/README.md) · [Keeping a record](../papers/relay-2026-12-30b/Draft-R438/README.md) · [Which differences can ever be detected?](../papers/relay-2026-12-30b/Draft-R437/README.md) · [Repeated visits](../papers/relay-2026-12-30b/Draft-R436/One.md) · [Initial order](../papers/relay-2026-12-30b/Draft-R435/Window.md) · [A finite detector](../papers/relay-2026-12-30b/Draft-R434/Selector.md) · [Random paths](../papers/relay-2026-12-30b/Draft-R433/Record.md) · [Finite waits](../papers/relay-2026-12-30b/Draft-R432/README.md) · [Which measurement matters?](../papers/relay-2026-12-30b/Draft-R431/README.md) · [Hidden systems](../papers/relay-2026-12-30b/Draft-R430/Forest.md) · [Interaction order](../papers/relay-2026-12-30b/Draft-R429/Order.md) · [Coupling signs](../papers/relay-2026-12-30b/Draft-R428/Signs.md) · [Which parts can act together?](../papers/relay-2026-12-30b/Draft-R427/README.md) · [Waiting for a record](../papers/relay-2026-12-30b/Draft-R426/Origins.md) · [Imperfect supply](../papers/relay-2026-12-30b/Draft-R425/Bridge.md) · [A change of interaction](../papers/relay-2026-12-30b/Draft-R424/Degree.md) · [The marked particle](../papers/relay-2026-12-30b/Draft-R423/Flow.md) · [The finite calculation](../papers/relay-2026-12-30b/Draft-R423/Certificate.md) · [A local reader](../papers/relay-2026-12-30b/Draft-R422/Local.md) · [The reading window](../papers/relay-2026-12-30b/Draft-R421/Window.md) · [The pointer](../papers/relay-2026-12-30b/Draft-R420/Pointer.md) · [The three-path game](../papers/relay-2026-12-30b/Draft-R419/Game.md) · [One shared generator](../papers/relay-2026-12-30b/Draft-R419/Main.md) · [Static controls](../papers/relay-2026-12-30b/Draft-R418/Static.md) · [Run the software example](../papers/relay-2026-12-30b/Draft-R417/History.md) · [Compare the spectra](../papers/relay-2026-12-30b/Draft-R417/Echo.md) · [Supplemental proof guide](../proofs/relay412.md)
+
 **30 December 2026 · [R363–R411 · What can a finite observer establish?](../papers/relay-2026-12-30/README.md)**
 
 [Whole programme](programme-overview.md) · [Computing](../branches/computing/README.md) · [Lean coverage](../proofs/relay363.md) · [Checks](../papers/relay-2026-12-30/CHECKS.md)

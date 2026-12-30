@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When is the strongest test? · Bounded Observer R442</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ee;color:#122e38;font:16px/1.5 system-ui,Segoe UI,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1050px;margin:0 auto;padding:22px clamp(15px,4vw,45px) 36px}
+header,footer,.controls,.label{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{border-bottom:1px solid #b8c5bd;padding-bottom:14px;font-size:13px;letter-spacing:.07em;font-weight:700;text-transform:uppercase}
+h1{font:normal clamp(35px,5.5vw,60px)/1.05 Georgia,serif;margin:22px 0 10px;letter-spacing:-.035em}
+p{margin:7px 0;max-width:76ch}a{color:#075a60;text-decoration-thickness:1px;text-underline-offset:3px}
+.panel{background:#fffefa;padding:18px clamp(12px,2vw,24px);margin:20px 0 12px;border:1px solid #c8d1cb;border-radius:12px}
+button,select{font:inherit;font-weight:600;font-size:15px;color:inherit;background:transparent;border-radius:7px;border:1px solid #99aaa7;padding:8px 12px;cursor:pointer}
+button[aria-pressed=true]{background:#123946;color:white;border-color:#123946}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #db7744;outline-offset:3px}
+label,.label{font-weight:600;font-size:15px}.buttons{display:flex;flex-wrap:wrap;gap:6px}#desc{font-size:15px;margin:14px 0}
+canvas{display:block;width:100%;height:225px;cursor:crosshair}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px}
+.key{display:inline-block;width:23px;border-top:3px solid #af3a24;vertical-align:middle;margin-right:6px}
+.dash{border-top:2px dashed #00675e}
+input{width:100%;accent-color:#143947;margin:10px 0}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin:13px 0 8px;border-radius:8px;overflow:hidden;background:#c6d4ce}
+.card{background:#e8eee9;padding:13px 15px;font-size:14px}.card:first-child{background:#f7e8df}
+strong{display:block;font:normal 34px/1.3 Georgia,serif;letter-spacing:-.02em}
+#explain{margin:16px 0 2px}footer{font-size:14px;color:#425961}footer a{margin-right:10px}
+@media(max-width:605px){.cards{display:flex;flex-direction:column}.card{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 11px}strong{font-size:26px}canvas{height:190px}.controls label{width:100%;display:flex;align-items:center;justify-content:space-between}}
+.grid{display:grid;grid-template-columns:1fr 1fr;column-gap:36px;margin:20px 0 2px}.grid output{float:right;font-weight:500}.grid input{margin:8px 0 13px}.caption{font-size:14px;color:#45605e}.line{font-family:Georgia,serif;font-size:19px}.dot{border-color:#4c5779;border-style:dotted}.panel p{max-width:94ch}@media(max-width:640px){.grid{display:block}.grid label{display:block} .grid input{margin-bottom:8px} footer{font-size:13px} .legend{gap:4px 13px}} </style></head>
+<body><main>
+<header><span>Bounded Observer &nbsp; / &nbsp; R442</span><span>Finite quantum model</span></header>
+<h1>When is the strongest test?</h1>
+<p>A device returns a qubit until a warning ends the run. Early on, there is little history to examine. Late on, too few trials may still be running. See how the best test time changes with the allowed error.</p>
+<section class="panel" aria-label="Compare stopping points">
+<div class="buttons"><button id="early">Early peak</button><button id="full">Last visit</button><button id="all">Full memory rate</button></div>
+<div class="grid">
+<label>Probability tolerance <output id="tolerance" for="err"></output><input type="range" id="err" min="5" max="95" step="0.1" value="50"></label>
+<label>Test after <output id="visit" for="fraction"></output><input type="range" id="fraction" min="0" max="100" step="0.1" value="50"></label>
+</div>
+<div class="legend"><span><i class="key"></i>Memory rate forced at each time</span><span><i class="key dash"></i>Best time</span></div>
+<canvas role="img" aria-label="Rate in qubits per visit against fraction of run. Values below reflect the selected time."></canvas>
+<div class="cards" aria-live="polite">
+<div class="card">Best test time<strong id="stop"></strong></div>
+<div class="card">Peak rate<strong id="peak"></strong></div>
+<div class="card">At your time<strong id="chosen"></strong></div></div>
+<p id="explain"></p>
+<p class="caption">Rates are limiting log dimensions in bits per visit, including the warning record. The curve shows the best lower bound from a repeated input at each stopping fraction. The peak is the optimal long-run rate. A zero at one time says only that this particular quiet-branch test supplies no positive rate there.</p>
+</section>
+<p class="line">Why does the curve bend?</p>
+<p>At the end of a full run, an input of all zeros survives half the time. All ones survive a quarter of the time. A mix carries more possible histories. Move the test earlier and more of those histories survive. Tighten the error tolerance and rarer histories become important.</p>
+<p>This calculation allows an external examiner to store outputs and supply fresh quantum systems. It assumes a particular family of interactions as the horizon increases.</p>
+<footer><span><a href="Model.md">Model</a> <a href="Main.md">Theorem</a> <a href="Time.md">Physical time</a> <a href="model.txt">Checks</a></span><span>Bounded Observer · 30 Dec 2026</span></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id), cv=document.querySelector('canvas'), c=cv.getContext('2d');
+const entropy=z=>z<=0?0:-z*Math.log2(z)-(1-z)*Math.log2(1-z),gold=(3-Math.sqrt(5))/2;
+const presets={early:50,full:38,all:25};
+function paint(){
+const e=+el('err').value, x=+el('fraction').value/100, B=-Math.log2(e/100), xmax=Math.min(1,B/(1+gold)), z=y=>y<=0 ? .5 : Math.max(0,Math.min(.5,B/y-1)), rate=y=>y*entropy(z(y));
+el('visit').value=(x*100).toFixed(1)+'% of run';el('tolerance').value=e.toFixed(1)+'%';
+el('stop').textContent=(100*xmax).toFixed(2)+'%';el('peak').textContent=rate(xmax).toFixed(5);el('chosen').textContent=rate(x).toFixed(5);
+el('explain').textContent=xmax<1?'An earlier test forces more memory than waiting for the last visit.':B<1.5?'The best test reaches the final visit with a bias towards zeros.':'An equal mix of zeros and ones can force the full rate at the last visit.';
+for(const [k,v] of Object.entries(presets))el(k).setAttribute('aria-pressed',e===v);
+let w=cv.clientWidth,h=cv.clientHeight,px=window.devicePixelRatio||1;cv.width=w*px;cv.height=h*px;c.scale(px,px);
+const X=x=>34+x*(w-49)/1,Y=y=>h-45-y*(h-62);
+c.font='12px system-ui';c.lineWidth=1;c.fillStyle='#45605e';c.textAlign='right';
+for(const y of [0,.25,.5,.75,1]){c.strokeStyle='#dce2db';c.beginPath();c.moveTo(X(0),Y(y));c.lineTo(X(1),Y(y));c.stroke();c.fillText(y.toString(),X(0)-6,Y(y)+4)}
+c.textAlign='center';for(const x of [0,.25,.5,.75,1])c.fillText((100*x).toFixed(0)+'%',X(x),Y(0)+16);
+c.fillText('Fraction of run completed',X(.6),h-5);
+function line(fn,color,dash,t){c.strokeStyle=color;c.lineWidth=t;c.setLineDash(dash);c.beginPath();for(let i=0;i<=600;i++){let x=i/500;c.lineTo(X(x),Y(fn(x)))}c.stroke()}
+line(rate,'#af3a24',[],3);
+c.setLineDash([5,4]);c.lineWidth=2;c.strokeStyle='#00675e';c.beginPath();c.moveTo(X(xmax),Y(0));c.lineTo(X(xmax),Y(1));c.stroke();
+c.setLineDash([]);c.strokeStyle='#486569';c.lineWidth=1.2;c.beginPath();c.moveTo(X(x),Y(0));c.lineTo(X(x),Y(1));c.stroke();
+c.fillStyle='#af3a24';c.strokeStyle='white';c.lineWidth=2;c.beginPath();c.arc(X(x),Y(rate(x)),6,0,Math.PI*2);c.fill();c.stroke()
+}
+for(const [k,v] of Object.entries(presets))el(k).onclick=()=>{el('err').value=v;paint()};
+for(const k of ['err','fraction'])el(k).oninput=paint;
+cv.onclick=ev=>{el('fraction').value=100*(ev.offsetX-34)/(cv.clientWidth-49);paint()};
+window.addEventListener('resize',paint);paint()
+</script></body></html>

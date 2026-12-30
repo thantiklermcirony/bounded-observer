@@ -1,0 +1,116 @@
+# What a local return cannot see
+
+**Daniel John Murray · Bounded Observer R419 · 30 December 2026 · Written argument for review**
+
+[Guide](README.md) · [Compatibility of separate probes](Overlap.md) · [R418 local decoder](../Draft-R418/Static.md) · [Exact checks](cross.py) · [Output](cross.txt)
+
+A local observer can discover the strength of a connection while missing its orientation. Even allowing a different static energy adjustment at every site can leave exponentially many distinct choices. There is a way to recover the missing information with the same initial preparation and final detector. It requires controlled phase changes **during** the experiment.
+
+## 1. A five-site counter-test
+
+Number the sites $0,\ldots,4$. Set $H_{jj}=j$, and join site zero to each other site with coupling one. Add
+
+```math
+ H_{12}=i a,\qquad H_{34}=i b,\qquad a,b\in\{-1,+1\}.
+```
+
+Use conjugate entries in reverse and zero elsewhere. The product $H_{01}H_{12}H_{20}=ia$ is unchanged by rephasing any basis vectors. The second triangle has product $ib$. The four choices are inequivalent with labelled sites. Complex conjugation reverses both signs together, so it does not explain the ambiguity between $(+,+)$ and $(-,+)$.
+
+**All four give identical return probabilities at every site, for every wait, under every static real diagonal bias.** In any principal determinant expand by permutations. Fixed points use only diagonal entries, two-cycles use squared coupling magnitudes, and the only longer simple cycles are the two triangles. Each orientation of a triangle pairs with the reverse to give twice the real part of its product, here zero. This applies to every principal submatrix of $zI-H-D$ for every diagonal $D$. The diagonal entries of its inverse are ratios of such determinants. Their partial fractions give the local energy distributions, hence identical return amplitudes as well as probabilities.
+
+With $r$ triangles joined only at the central vertex the same argument hides $2^r$ sign choices. Adaptive choices between trials with fresh launches do not help since at every shared transcript the next conditional laws still agree. A stopping rule that secretly uses another measurement would change the interface.
+
+Two modified experiments on the five-site example give these predicted probabilities, for either $b$ and with $\hbar=1$.
+
+| $a$ | Start at 1, read site 2 at time 1 | Start at 1, wait $1/2$, reverse the sign at 2, wait 2, read site 1 |
+|---:|---:|---:|
+| $+1$ | 0.72723369 | 0.07799465 |
+| $-1$ | 0.17227415 | 0.32987748 |
+
+The first changes the final detector. The second keeps that detector and uses the intermediate unitary $I-2P_2$ with $P_j=|j\rangle\langle j|$. Both start from a single site. For the first, expanding $U(t)=e^{-itH}$ gives
+
+```math
+ |U_{21}(t)|^2=|H_{21}|^2t^2+\mathrm{Im}(\overline{H_{21}}(H^2)_{21})t^3+O(t^4)=t^2+a t^3+O(t^4).
+```
+
+For the second, at waits $t,s$ the amplitude is $U_{11}(t+s)-2U_{12}(s)U_{21}(t)$. The [calculation](cross.py) evaluates both with integer Taylor numerators through degree 84. The operator norm is at most six by the absolute row sums, so each flight of duration at most two has error at most $12^{85}/85!$ by the integral remainder and unitarity. Combining two flights and squaring costs less than twelve times that error.
+
+## 2. Exactly what a single static site bias reveals
+
+Allow a finite Hermitian generator, possibly with inaccessible levels. At each trial choose an orthonormal labelled launch $|i\rangle$, a site $j$ from the same list, and $h=0,+g,-g$ with a known $g\ne0$. Read only
+$$
+ C_{ij,h}(t)=|\langle i|e^{-it(H+hP_j)}|i\rangle|^2 .
+$$
+All ordered pairs, including $i=j$, are permitted. No initial coherent combination of sites is supplied. We work with exact curves or their derivatives at zero. Orthogonality matters because a bias at one site leaves the mean energy at any other site unchanged.
+
+Write $F_{ij}(z)=\langle i|(zI-H)^{-1}|j\rangle$. Connect $i,j$ in the **transfer graph** when $F_{ij}$ is not identically zero. A connection can pass through hidden intermediate sites even when $H_{ij}=0$.
+
+**Static information theorem.** Up to an independent energy translation in each transfer component, the complete data are precisely
+$$
+ F_{ii}(z)\quad\text{and}\quad F_{ij}(z)F_{ji}(z)\quad(i\ne j).
+$$
+If each launch sees at most $m$ distinct energies, derivatives through order $2m$ suffice. A diagonal resolvent alone counts only energies with positive weight at that launch. The product above is rational in $z$. On the real axis off the poles it equals $|F_{ij}(z)|^2$.
+
+**Sufficiency.** Multiplying by $zI-H-hP_j$ verifies the perturbed diagonal resolvent
+$$
+ F_{ii}(z)+\frac{h F_{ij}(z)F_{ji}(z)}{1-h F_{jj}(z)}.
+$$
+Its poles and residues determine the return amplitude. Independent component shifts cannot affect the probabilities. Indeed if $F_{ij}\equiv0$, every spectral projection $\Pi_\lambda$ satisfies $\langle i|\Pi_\lambda|j\rangle=0$ by residues. The spans generated by the projections of different components are therefore orthogonal and invariant under all permitted biases.
+
+**Recovery from probabilities.** The self-bias experiment of [R418](../Draft-R418/Static.md) supplies $F_{ii}$ centered at its unknown mean $d_i=H_{ii}$, using the first $2m$ derivatives. For a cross test $j\ne i$, center the whole calculation at $d_i$. The mean at $i$ stays zero for every $h$. In this origin set
+$$
+ F_{ij}F_{ji}=\sum_{\ell\ge3}u_\ell z^{-\ell-1},\qquad
+ F_{jj}=z^{-1}+\delta z^{-2}+\cdots,\qquad \delta=d_j-d_i .
+$$
+The expansion of a diagonal resolvent in $z^{-k-1}$ gives its moments $\mu_k$. For even $q$ the observable signed derivative is
+$$
+ L_q=(-1)^{q/2}C^{(q)}(0)=
+ \sum_{k=0}^q(-1)^k\binom qk\mu_k\mu_{q-k}.
+$$
+This follows by multiplying the two scalar power series for the amplitude and its conjugate. Since $\mu_1=0$, the leading contribution is $2\mu_q$, and all other terms use indices at most $q-2$.
+
+Proceed at $q=4,6,\ldots,2m$. Calculate the predicted $L_q$ from the resolvent formula with $u_{q-1}=u_q=0$ and previously obtained lower coefficients. The actual derivative minus this prediction is
+$$
+ 2h u_q+2h^2u_{q-1}.
+$$
+Only the leading two coefficients of $h/(1-hF_{jj})$ multiply the new unknowns. Measurements at $h=\pm g$ determine both.
+
+To start without $\delta$, observe that as long as the lower coefficients vanish the prediction is independent of $F_{jj}$. A nonzero transfer has a first term $c z^{-r-1}$ with $r\ge1$. The product starts at $u_{2r+1}=|c|^2>0$, detected with its successor in the same step $q=2r+2$. Repeat in the opposite direction, centered at $d_j$. The product in that origin is the old one at $z+\delta$. Its two coefficients are $u_{q-1}$ and $u_q-q\delta u_{q-1}$. Subtraction now fixes $\delta$. For all later steps $F_{jj}$ is known in the required origin. For a direct edge the first step gives $u_3=|H_{ij}|^2$.
+
+**Termination.** Each pole of $F_{ij}$ must occur in $F_{ii}$ by positivity of the spectral projections. If $Q_i$ is the monic product over these local poles, $Q_i F_{ij}$ is a polynomial of degree at most $\deg Q_i-2$ by orthogonality at infinity. Thus a nonzero first term has $r\le m-1$. Also $Q_i^2 F_{ij}F_{ji}$ is a polynomial. Its entire polynomial part is known from the expansion through $2m$ and determines the product globally. If $m=1$ all cross transfers vanish. Summing the measured differences of means along paths aligns all local spectra within each component.
+
+### A second limit, already present for real matrices
+
+A single-site bias can be weaker than simultaneous static biases. On six sites take a real symmetric matrix $C$ with zero diagonal, all five edges from 0 equal to one and the remaining edges on a pentagon equal to one along its perimeter and minus one across its diagonals. Direct multiplication gives $C^2=5I$. Thus $\pm C$ have identical diagonal resolvents $z/(z^2-5)$ and identical cross products $1/(z^2-5)^2$. Their triangle products have opposite signs, so no diagonal rephasing relates them.
+
+Adding $P_1+P_2$ together and reading site 0 gives sixth signed derivatives $4292$ and $4276$ respectively. More generally with all sites accessible, allowing arbitrary simultaneous static biases determines exactly the labelled principal minors in the component origins. Apply the self-bias decoder about each chosen background and restore its known diagonal means. The trace of the resolvent is the logarithmic derivative of the monic characteristic polynomial. That polynomial for all diagonal backgrounds gives every principal minor by extracting coefficients in the diagonal variables. The converse is the determinant-ratio argument in section 1. The two-triangle example shows why even this stronger static interface can be insufficient.
+
+## 3. Closing the missing phases with local interventions
+
+Allow a new operation between free waits. Apply $e^{i\alpha(P_v-P_i)}$ with calibrated angle $\alpha$. It consists of two commuting single-site phase operations. Preparation and final readout remain at site $i$. These controls require timing and relative phase information.
+
+**First recover each edge up to a constant phase.** After waits $t$ and $s$ separated by the operation at $v=j$, the amplitude is
+$$
+ A_-e^{-i\alpha}+A_0+A_+e^{i\alpha},
+ \qquad A_-=U_{ii}(s)U_{ii}(t),\quad
+ A_+=U_{ij}(s)U_{ji}(t).
+$$
+All other intermediate states contribute to $A_0$. The coefficient of $e^{2i\alpha}$ in the probability is $A_+\overline{A_-}$. Five equally spaced phases recover it by discrete Fourier averaging. The diagonal terms are known in the aligned origin and are nonzero near time zero. Divide them out.
+
+If $c_\lambda=\langle j|\Pi_\lambda|i\rangle$, the recovered function is
+$$
+ U_{ij}(s)U_{ji}(t)=
+ \sum_{\lambda,\mu}\bar c_\lambda c_\mu e^{-i\lambda s-i\mu t}.
+$$
+Its candidate frequencies are known from the local spectra. On each time axis use as many successive multiples of a small positive step as there are candidate frequencies, starting at zero. Choose the step sufficiently small that all relevant diagonal factors stay nonzero and distinct frequencies have distinct exponentials. Two Vandermonde inversions give the outer product $\bar c_\lambda c_\mu$. A nonzero diagonal entry and its row determine the vector up to one common phase. Equivalently use the mixed derivatives through order $m-1$ in each time.
+
+**Then close the loops.** Take a simple cycle $i=v_0,v_1,\ldots,v_{k-1},v_k=i$ of transfer edges. Use $k$ waits, inserting $e^{i\alpha(P_{v_\ell}-P_i)}$ at each intermediate step $\ell$. All operations use the same scanned angle. In the amplitude the largest Fourier exponent $k-1$ requires visiting each specified site. The smallest exponent $-(k-1)$ requires staying at $i$ at each insertion. Thus the probability coefficient of order $2(k-1)$ is exactly
+$$
+ \prod_{\ell=1}^k U_{v_\ell v_{\ell-1}}(t_\ell)
+ \ \overline{\prod_{\ell=1}^k U_{ii}(t_\ell)} .
+$$
+It is recovered by averaging the probability times $e^{-2i(k-1)\alpha}$ over $4k-3$ equally spaced angles. There is no alias since the probability exponents range from $-2(k-1)$ to $2(k-1)$. Each required transfer is analytic and not identically zero, so sufficiently small positive waits avoid its zeros. Their magnitudes are already known from the edge step. For a cycle of direct couplings with equal waits $t$, the coefficient of $t^k$ in this harmonic is $(-i)^k\prod_{\ell=1}^k H_{v_\ell v_{\ell-1}}$.
+
+Choose phases of the site vectors along a spanning forest to match the recovered edge representatives there. One fundamental cycle for each remaining edge now determines its missing phase by division. This recovers every matrix $\langle i|\Pi_\lambda|j\rangle$ on the labelled sites up to the site conventions and separate component shifts. These matrices are Gram matrices of the vectors $\Pi_\lambda|j\rangle$. Equal Gram matrices define an isometry of their spans, energy by energy. This identifies the entire accessible part of the generator up to that isometry. Orthogonal unobserved levels remain free.
+
+**Limits and context.** The finite reconstruction presumes exact local spectra and probabilities. Tiny transfer amplitudes can make the divisions poorly conditioned, especially on long loops. The [checks](cross.py) use Gaussian integers and rational arithmetic for the moment decoder, hidden paths, principal minors, mixed derivatives and pulse harmonics. Related work addresses [directional transport in quantum walks](https://arxiv.org/abs/1208.4049), [time reversal and graph phases](https://arxiv.org/abs/1703.02542) and [principal-minor equivalence](https://www.cse.iitb.ac.in/~rgurjar/papers/PMESTOC25.pdf). These calculations make no priority or hardware claim.

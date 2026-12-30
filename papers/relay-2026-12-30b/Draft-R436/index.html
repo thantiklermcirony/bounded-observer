@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When is a repeat a new test? · Bounded Observer R436</title>
+<style>
+:root{--ink:#182f3c;--faint:#586d78;--paper:#fbfaf6;--teal:#007166;--red:#a23a23;--rule:#ccd6d6}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+main{max-width:1120px;margin:auto;padding:24px 4.7% 50px}header{display:flex;justify-content:space-between;gap:10px;font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);border-bottom:1px solid var(--rule);padding-bottom:12px}
+h1,h2,p{margin:0}h1{margin:26px 0 14px;font:normal clamp(2.2rem,5vw,4rem)/1.04 Georgia,serif;letter-spacing:-.035em}
+.intro{font-size:1.12rem;max-width:78ch;color:#3d5562}
+.panel{display:grid;grid-template-columns:32% 1fr;gap:5%;margin:26px 0 0;border-block:1px solid var(--rule);padding:23px 0 25px}
+label{display:flex;justify-content:space-between;gap:10px;font-size:.92rem;font-weight:600}output{font-variant-numeric:tabular-nums;color:var(--red)}
+input{width:100%;margin:10px 0 3px;accent-color:var(--red);cursor:pointer}
+.range,.key{font-size:.8rem;display:flex;justify-content:space-between;color:var(--faint);gap:10px}.range{margin-bottom:21px}
+button{color:var(--ink);font:inherit;font-size:.86rem;border:1px solid #90a0a0;background:white;border-radius:6px;padding:10px;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #988500;outline-offset:4px}
+button:hover{background:#eaf2ef}.buttons{display:flex;flex-wrap:wrap;gap:6px}
+figure{min-width:0;margin:0}canvas{width:100%;display:block;height:238px}
+.key{justify-content:flex-start;flex-wrap:wrap;gap:4px 16px;margin:0 0 8px 4px}
+.key span:before{display:inline-block;width:22px;content:'';border-top:3px solid var(--red);vertical-align:middle;margin-right:7px}
+.key span:nth-child(2):before{border-top:3px dashed var(--teal)}.key span:nth-child(3):before{border-top:2px dotted var(--ink)}
+.result{display:flex;flex-wrap:wrap;gap:12px 38px;margin-bottom:14px}.result div{font-size:.86rem;color:var(--faint)}
+.result strong{display:block;font-size:1.9rem;letter-spacing:-.04em;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.13}
+#retained{color:var(--red)}#fresh{color:var(--teal)}
+figcaption{font-size:.85rem;color:var(--faint);line-height:1.35}
+h2{font:normal 1.6rem Georgia,serif;margin:22px 0 8px}
+.details{display:grid;grid-template-columns:1fr 1fr;gap:5%}
+.details p{font-size:.96rem;color:#3d5562}
+nav{margin-top:22px;display:flex;gap:16px;flex-wrap:wrap}a{color:var(--teal);text-underline-offset:4px}
+@media(max-width:760px){.panel,.details{display:block}.result{margin-top:24px;gap:10px 19px}.result strong{font-size:1.57rem}.range{margin-bottom:14px}header{font-size:.67rem}button{font-size:.8rem}h1{margin-top:20px}canvas{height:210px}.intro{font-size:1rem}.result div{font-size:.8rem}}
+</style></head>
+<body><main>
+<header><span>Bounded Observer &nbsp; / &nbsp; R436</span><span>Model calculation</span></header>
+<h1>When is a repeat a new test?</h1>
+<p class="intro">You can reset what you see. The part you cannot reach may keep its state. Compare two laboratories running the same test with different amounts of hidden memory.</p>
+<div class="panel"><section aria-label="Parameters">
+<label for="ret">Hidden retention <output id="rval" for="ret"></output></label>
+<input id="ret" type="range" min="0" max="1000" value="900" step="1">
+<div class="range"><span>Fresh each time</span><span>Can persist forever</span></div>
+<label for="eps">Prediction tolerance <output id="eval" for="eps"></output></label>
+<input id="eps" type="range" min="2" max="150" value="10">
+<div class="range"><span>0.02 · smaller errors</span><span>1.50</span></div>
+<label for="risk">Allowed chance of a miss <output id="aval" for="risk"></output></label>
+<input id="risk" type="range" min="1" max="25" value="5">
+<div class="range"><span>1%</span><span>25%</span></div>
+<div class="buttons"><button id="default">90% retained</button><button id="stuck">Fully retained</button><button id="zero">Fresh</button></div>
+</section>
+<figure><div class="result" aria-live="polite"><div>Visits needed with memory<strong id="retained"></strong></div><div>With a fresh start<strong id="fresh"></strong></div></div>
+<div class="key"><span>With memory</span><span>Fresh</span><span>Miss limit</span></div>
+<canvas id="plot" role="img" aria-label="Worst-case probability of missing the error against visit count"></canvas>
+<figcaption id="note"></figcaption></figure></div>
+<div class="details"><section><h2>What can stay hidden?</h2><p>A switch you cannot see determines whether the system follows the proposed law or flips a spin. As long as the switch stays in the first position, every test looks exactly right. No clever choice of the next question can expose a difference that has never reached you.</p></section>
+<section><h2>What this assumes</h2><p>Each visit lasts a known time. The detector never flags exact agreement. Retention bounds how strongly any difference can survive between visits, in a specified matrix norm. The graph shows the worst allowed miss probability over the model family. The horizontal scale is logarithmic. These are calculated limits, with no laboratory data.</p></section></div>
+<nav><a href="One.md">Read the proof</a><a href="Chain.md">Check the memory bound</a><a href="reuse.txt">See the numbers</a><a href="README.md">All R436 files</a></nav>
+</main>
+<script>
+const id=k=>document.getElementById(k),set=(k,v)=>id(k).textContent=v;
+const fmt=n=>isFinite(n)?n.toLocaleString('en-US'):'No finite count';
+function draw(){
+const lam=+id('ret').value/1000,eps=+id('eps').value/100,alpha=+id('risk').value/100;
+set('rval',(lam*100).toFixed(1)+'%');set('eval',eps.toFixed(2));set('aval',Math.round(alpha*100)+'%');
+const a=eps*eps/4,start=Math.log1p(-a),slope=l=>Math.log1p(-(1-l)*a);
+const cost=l=>l===1?Infinity:1+Math.ceil((Math.log(alpha)-start)/slope(l));
+const f=cost(0),m=cost(lam);set('retained',fmt(m));set('fresh',fmt(f));
+const miss=(x,l)=>Math.exp(start+(x-1)*slope(l));
+set('note','After '+fmt(f)+' visits, the worst case with this much retention still misses '+(100*miss(f,lam)).toFixed(3)+'% of the time.'+(lam===1?' Extra visits cannot lower that worst case.':''));
+const el=id('plot'),w=el.clientWidth,h=el.clientHeight,dpr=window.devicePixelRatio||1;
+el.width=Math.round(w*dpr);el.height=Math.round(h*dpr);const g=el.getContext('2d');g.scale(dpr,dpr);
+const left=41,right=w-16,top=13,base=h-45;
+const decades=Math.max(2,Math.ceil(Math.log10((isFinite(m)?m:f)*1.5)));
+const X=x=>left+(right-left)*Math.log10(x)/decades, Y=y=>base-y*(base-top);
+function line(color,weight,dash,path){g.beginPath();g.strokeStyle=color;g.lineWidth=weight;g.setLineDash(dash);path();g.stroke();}
+g.font='12px system-ui';g.fillStyle='#48606e';g.textBaseline='middle';g.textAlign='right';
+for(let y=0;y<1.01;y+=.25){g.fillText(Math.round(100*y)+'%',left-6,Y(y));line('#d8dfdf',1,[],()=>{g.moveTo(left,Y(y));g.lineTo(right,Y(y))})}
+g.textAlign='center';
+const step=(right-left)/decades<35?2:1;
+for(let i=0;i<=decades;i+=step){
+ const txt=i<3?String(10**i):i<6?String(10**(i-3))+'k':String(10**(i-6))+'m';
+ g.fillText(txt,X(10**i),base+13);
+}
+g.fillText('Visits',(left+right)/2,base+31);
+line('#182f3c',1.5,[2,3],()=>{g.moveTo(left,Y(alpha));g.lineTo(right,Y(alpha))});
+for(const [l,col,dash] of [[lam,'#a23a23',[]],[0,'#007166',[6,4]]]){
+ line(col,2.7,dash,()=>{for(let j=0;j<=700;j++){const x=10**(decades*j/700);g.lineTo(X(x),Y(miss(x,l)))}});
+ if(isFinite(cost(l))){g.beginPath();g.fillStyle=col;g.arc(X(cost(l)),Y(miss(cost(l),l)),4,0,Math.PI*2);g.fill()}
+}}
+for(const k of ['ret','eps','risk'])id(k).oninput=draw;
+for(const [k,v] of [['default',900],['zero',0],['stuck',1000]])id(k).onclick=()=>{id('ret').value=v;draw()};
+window.addEventListener('resize',draw);draw();
+</script></body></html>
