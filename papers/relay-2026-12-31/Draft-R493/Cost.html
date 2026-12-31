@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What does a correct answer cost?</title>
+<style>*{box-sizing:border-box}body{margin:0 auto;padding:clamp(14px,4vw,55px);background:#f7f5ee;color:#18343d;font:17px/1.52 system-ui;max-width:950px}header{padding-top:16px;border-top:5px solid #135e61}small{font-weight:600;letter-spacing:.07em}h1{font:clamp(32px,5vw,51px)/1.08 Georgia;margin:.38em 0}section{border:1px solid #c6d3ce;background:white;padding:clamp(14px,3vw,32px);border-radius:10px}nav, .row{display:flex;flex-wrap:wrap;gap:16px}label,article{flex:1;min-width:min(216px,100%)}label{font-size:16px;font-weight:500}input{width:100%;accent-color:#165f5c;display:block;margin:12px 0}output{font-weight:650;font-variant-numeric:tabular-nums}article output{font-size:clamp(24px,4vw,35px);display:block}article:nth-child(1){color:#026659}article:nth-child(2){color:#8b4319}a{color:#105e69}#track{height:17px;background:#e1e8e8;border-radius:4px;margin-top:20px;position:relative}#low,#high{position:absolute;height:100%;background:#0c7c70;border-radius:4px}#high{background:#f4d6b3;border-right:3px solid #984822}#axis{display:flex;justify-content:space-between;color:#445763;font-size:14px;padding-top:4px}p{max-width:75ch}footer{font-size:15px}button{background:#edf7f5;color:#15525a;border:1px solid #a8c5c1;border-radius:5px;padding:8px;font:inherit;cursor:pointer}</style>
+<header><small>BOUNDED OBSERVER &nbsp;·&nbsp; R493</small>
+<h1>What does a correct answer cost?</h1>
+<p>A single qubit helps you tell which end of a four-site clock sent a message. The better you want to do, the more the qubit must be allowed to change. Here the upper limit has a matching device.</p></header>
+<section>
+<label>Allowed trace distance · <output id="budget"></output><input type="range" id="e" min="0" max="1500" step="1" value="100"></label>
+<div class="row" aria-live="polite"><article>Best accuracy<output id="best"></output></article><article>Distance used<output id="used"></output></article></div>
+<svg width="100%" viewBox="0 0 500 225" role="img" aria-label="The best possible accuracy rises rapidly from guessing, then flattens at 72.36 percent.">
+<g stroke="#c9d8d7"><path d="M59 15H475 M59 52H475 M59 123H475 M59 194H475"/></g>
+<g font-family="system-ui" font-size="14" fill="#3a5359">
+<text x="10" y="199">50%</text><text x="10" y="128">60%</text><text x="10" y="57">70%</text>
+<text x="56" y="217">0</text><text x="183" y="217">0.05</text><text x="321" y="217">0.10</text><text x="455" y="217">0.15</text>
+<text x="244" y="184" text-anchor="middle">Allowed trace distance</text></g>
+<path id="curve" fill="none" stroke="#0a7265" stroke-width="3"/>
+<path id="guide" fill="none" stroke="#994714" stroke-dasharray="4 4"/>
+<circle id="dot" r="6" fill="#a64615" stroke="white" stroke-width="1.5"/>
+</svg>
+<nav><button id="zero">Perfect return</button><button id="sixty">Aim for 60%</button><button id="seventy">Aim for 70%</button><button id="top">Best possible</button></nav></section>
+<h2>Sort the trials after the fact</h2>
+<p>In the optimal construction, each input gives back the same average state. Sort by whether the guess was right and the difference appears.</p>
+<section><div class="row"><article>Distance on a correct guess<output id="right"></output></article><article>Distance on an error<output id="wrong"></output></article></div>
+<p id="mix"></p></section>
+<footer><p>This example uses a two-dimensional reference of unit energy gap, no other coherent input, exact conservation and equal odds. Trace distance quantifies distinguishability of the two reference states. It is not a failure frequency. The distinction between right and wrong requires knowing the true input afterwards. No hardware data.</p>
+<nav><a href="Qubit.md">Sharp limit</a><a href="Outcomes.md">Conditional states</a><a href="README.md">Guide</a></nav></footer>
+<script>
+const $=id=>document.getElementById(id),cut=(1-Math.sqrt(.6))/2
+function rate(h){const u=h*(1-h);return .5+Math.sqrt(u*(1-5*u))}
+function point(v){return [59+416*v/.15,194-710*(rate(Math.min(v,cut))-.5)]}
+$('curve').setAttribute('d',Array.from({length:501},(_,i)=>(i?'L':'M')+point(.15*(i/500)**2).join(' ')).join(' '))
+function draw(e){
+ $('e').value=Math.round(10000*e)
+ const h=Math.min(cut,e),c=1-2*h,P=rate(h),D=2*P-1
+ $('budget').value=e.toFixed(7)
+ $('used').value=h.toFixed(7)
+ $('best').value=(100*P).toFixed(5)+'%'
+ $('right').value=(h*(1-D/c)/(1+D)).toFixed(7)
+ $('wrong').value=(h*(1+D/c)/(1-D)).toFixed(7)
+ $('mix').textContent='Weight these distances by '+(100*P).toFixed(3)+'% correct and '+(100*(1-P)).toFixed(3)+'% incorrect. The mean is '+h.toFixed(7)+'.'
+ const [x,y]=point(e)
+ $('dot').setAttribute('cx',x)
+ $('dot').setAttribute('cy',y)
+ $('guide').setAttribute('d','M59 '+y+' H'+x+' V194')
+}
+function inverse(P){return (1-Math.sqrt(.6+.4*Math.sqrt(1-5*(2*P-1)**2)))/2}
+$('e').oninput=()=>draw(Number($('e').value)/10000)
+$('zero').onclick=()=>draw(0)
+$('sixty').onclick=()=>draw(inverse(.6))
+$('seventy').onclick=()=>draw(inverse(.7))
+$('top').onclick=()=>draw(cut)
+draw(.01)
+</script></html>

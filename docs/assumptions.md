@@ -1,5 +1,13 @@
 # What follows from the law?
 
+## R500 · The information in a late answer
+
+The [matching bounds](../papers/relay-2026-12-31/Draft-R500/Feedback.md) start with finite quantum mechanics, a four-level signal, one lasting fixed-gap qubit, independent signs, invariant classical memory and covariant operations. Other quantum systems are discarded before the report. Its distribution given the sign must be independent of the device. A private bit shared with the reporting source would break the bound. R499 separately allows adaptive requests.
+
+The [founding law](../papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L257) reconstructs a finite representation from exchange tests. To see the difference between a mathematical return and a physical clock, take integer shifts n represented by the scalar i to the power n. The trace distinguishes residues modulo four. A physical readout, what generated the shifts and which controls exist require more input. The [path argument](../papers/relay-2026-12-31/Draft-R486/Paths.md) connects finite mixtures to the projection test. The full passage to a physical universe remains open.
+
+## Earlier assumptions
+
 Current work follows one question. Which differences between histories can change a future observation? [Computing](../branches/computing/README.md) applies it to publicly submitted software changes. The [49 earlier studies](../papers/relay-2026-12-30/README.md) ask how a physical observer could test it. [Forty further studies](../papers/relay-2026-12-30b/README.md) follow the instrument from recording a result to checking a law of motion.
 
 | Result | Required premises |

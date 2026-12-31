@@ -1,0 +1,146 @@
+import InsideKernel.Law
+import Mathlib.LinearAlgebra.Multilinear.Basic
+import Span
+import Mathlib.Tactic.Linarith
+import Mathlib.Algebra.Star.Basic
+import Mathlib.Tactic.NoncommRing
+import Mathlib.Tactic.Abel
+import Mathlib.Basic.Real.Basic
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Tactic.Ring
+
+namespace Lift486
+open InsideKernel.Reconstruction Function
+open scoped ComplexOrder
+variable {A : Type} [Ring A] [Algebra ℂ A]
+
+theorem slot (l : A →ₗ[ℂ] ℂ) {k : ℕ} (s : Equiv.Perm (Fin k)) (a : Fin k → A)
+    (i : Fin k) : ∃ f : A →ₗ[ℂ] ℂ, ∀ z, side l s (update a i z) = f z := @PROOF@
+
+theorem expand (l : A →ₗ[ℂ] ℂ) {k : ℕ} (s : Equiv.Perm (Fin k))
+    {ι : Type} [Fintype ι] (z : ι → ℂ) (a : ι → A) :
+    side l s (fun _ => ∑ t, z t • a t) =
+      ∑ r : Fin k → ι, (∏ i, z (r i)) * side l s (fun i => a (r i)) := @PROOF@
+
+variable [StarRing A] [StarModule ℂ A] {ι : Type} [Fintype ι]
+
+theorem double (l : A →ₗ[ℂ] ℂ) {k : ℕ} (s σ : Equiv.Perm (Fin k))
+    (z : ι → ℂ) (a : ι → A) (p : A) (hp : p = ∑ t, z t • a t) :
+    side l s (fun _ => star p * p) =
+     ∑ u : Fin k → ι, ∑ v : Fin k → ι, star (∏ i, z (u i)) * (∏ i, z (v i)) *
+       side l s (fun t => star (a (u (σ⁻¹ t))) * a (v (σ⁻¹ t))) := @PROOF@
+
+
+variable {M : Type} [Monoid M] [StarMul M]
+
+def PositiveAt (k : ℕ) (W : M → ℂ) : Prop :=
+  ∀ (I : Type) [Fintype I] (σ : I → Equiv.Perm (Fin k)) (a : I → Fin k → M) (c : I → ℂ),
+   0 ≤ ∑ i, ∑ j, star (c i) * c j *
+     side W (σ j * (σ i)⁻¹) fun t => star (a i ((σ i)⁻¹ t)) * a j ((σ i)⁻¹ t)
+
+theorem fromLaw {W : M → ℂ} (H : Law W) (k : ℕ) : PositiveAt k W := @PROOF@
+
+theorem projection (l : A →ₗ[ℂ] ℂ) {k : ℕ} (f : M →* A) (fs : ∀ x, f (star x) = star (f x))
+    (pos : PositiveAt k (fun x => l (f x))) (z : ι → ℂ) (a : ι → M)
+    (p : A) (hp : p = ∑ i, z i • f (a i)) (self : star p = p) (square : p*p=p) :
+    0 ≤ (k.factorial : ℂ) * ∏ i ∈ Finset.range k, (l p - i) := @PROOF@
+
+theorem three (l : A →ₗ[ℂ] ℂ) (f : M →* A) (fs : ∀ x, f (star x) = star (f x))
+    (z : ι → ℂ) (a : ι → M)
+    (p : A) (hp : p = ∑ i, z i • f (a i)) (self : star p = p) (square : p*p=p)
+    (mass : l p = 3/2) : ¬ PositiveAt 3 (fun x => l (f x)) := @PROOF@
+
+end Lift486
+
+namespace Silent485
+open Span485 Module Submodule
+
+variable {F V α : Type} [Field F] [AddCommGroup V] [Module F V]
+    [FiniteDimensional F V]
+
+theorem observe (T : α → Module.End F V) (o : V →ₗ[F] F)
+    (faith : ∀ y, (∀ w, o (run T y w) = 0) → y = 0)
+    (m : ℕ) (dim : finrank F V ≤ m+1)
+    (y : V) (h : ∀ w : List α, w.length ≤ m → o (run T y w) = 0) : y = 0 := @PROOF@
+
+omit [FiniteDimensional F V] in
+theorem diff (T : α → Module.End F V) (x y : V) (w : List α) :
+    run T (x-y) w = run T x w - run T y w := @PROOF@
+
+theorem lengthBound (m k h : ℕ) (pos : 0 < k)
+    (cost : m+1 + k*k ≤ h*h + k) : k + m + 1 ≤ h*h + 1 := @PROOF@
+
+theorem silent (T : α → Module.End F V) (o : V →ₗ[F] F)
+    (faith : ∀ y, (∀ w, o (run T y w) = 0) → y = 0)
+    (x : V) (hx : x ≠ 0) (G : Module.End F V)
+    (m k h : ℕ) (pos : 0 < k)
+    (dim : finrank F V ≤ m+1)
+    (small : finrank F (LinearMap.ker (G - LinearMap.id)) ≤ k)
+    (cost : m+1 + k*k ≤ h*h + k)
+    (test : ∀ u v : List α, u.length + v.length + 1 ≤ h*h+1 →
+      o (run T (G (run T x u)) v) = o (run T (run T x u) v)) :
+    ∀ u : List α, G (run T x u) = run T x u := @PROOF@
+
+end Silent485
+
+namespace Turn486
+
+variable {R : Type} [Ring R] [StarRing R]
+
+theorem plane (V W X Y : R) (ha : V = X * W) (hb : V * V = Y * (W * W))
+    (square : X * X = Y) (invX : star X * X = 1) (invW : W * star W = 1) :
+    W * X = X * W := @PROOF@
+
+theorem skew (C S J : R) (hc : star C = C) (hs : star S = S)
+    (central : ∀ a, C*a=a*C) (unit : star J * J = 1) (norm : C*C+S*S=1)
+    (sq : star (C+J*S)*(C+J*S)=1)
+    (cancel : ∀ a, a*(C*S)=0 → a=0) (scalar : ∀ a, S*a=a*S) :
+    star J = -J ∧ J*J = -1 := @PROOF@
+
+omit [StarRing R] in
+theorem axis (J W C S : R) (cw : W*C=C*W) (sw : W*S=S*W)
+    (cancel : ∀ a b, a*S=b*S → a=b)
+    (plane : W*(C+J*S)=(C+J*S)*W) : W*J=J*W := @PROOF@
+
+omit [StarRing R] in
+theorem next (V W J C S X Y : R) (v : V=(C+J*S)*W)
+    (wj : W*J=J*W) (wx : W*X=X*W) (wy : W*Y=Y*W)
+    (cj : C*J=J*C) (sj : S*J=J*S) (jj : J*J = -1) :
+    V*(X+J*Y) = ((C*X-S*Y)+J*(S*X+C*Y))*W := @PROOF@
+
+end Turn486
+
+namespace Witness486
+
+variable {I : Type} [Fintype I]
+
+theorem agreement (p x : I → ℝ) (pos : ∀ i, 0 ≤ p i)
+    (lo : ∀ i, 0 ≤ x i) (hi : ∀ i, x i ≤ 1)
+    (z : ∑ i, p i * (2 * x i * (1-x i)) = 0) :
+    ∀ i, 0 < p i → x i = 0 ∨ x i = 1 := @PROOF@
+
+theorem tangent (c s : ℝ) (t q : I → ℝ)
+    (bound : ∀ i, c+s*t i ≤ q i)
+    (unique : ∀ i, c+s*t i = q i → t i = 0)
+    (ht : 0 ≤ ∑ i, s*t i)
+    (hq : ∑ i, q i = ∑ _ : I, c) :
+    ∀ i, t i = 0 := @PROOF@
+
+theorem sphere (a b x y : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b)
+    (one : a*a+b*b = 1) (proj : x*x+y*y ≤ 1)
+    (l : a ≤ x) (r : b ≤ y) : x = a ∧ y = b := @PROOF@
+
+theorem four (x y z w a b c d p : ℝ)
+    (ha : a*a=x*(1-x)) (hb : b*b=y*(1-y)) (hc : c*c=z*(1-z))
+    (hd : d*d=w*(1-w))
+    (path : p ≤ x+y+z+w+2*(a*b+a*c+a*d+b*c+b*d+c*d)) :
+    p ≤ (x*x+y*y+z*z+w*w) + 4*(x*(1-x)+y*(1-y)+z*(1-z)+w*(1-w)) := @PROOF@
+
+theorem factor (y b d : ℝ) (h : y ≤ 4*b+8*d) :
+    (y*(13/12)+(1-y))/3 + 2*(b*(5/6)+d*(2/3)+(1-b-d))/3 ≤ 1 := @PROOF@
+
+theorem inverse (p : ℝ) :
+    1/3*(12/13 : ℝ) + 2/3*(p*(6/5)+(1-p)) = 1-1/39+(2/15)*p := @PROOF@
+
+end Witness486

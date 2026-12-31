@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R489 · Reading the ends of a four-site clock</title>
+<style>
+body{max-width:870px;margin:auto;padding:clamp(14px,4vw,48px);font:17px/1.52 system-ui;background:#f8f6ef;color:#18303a}h1{font:clamp(31px,5vw,50px)/1.09 Georgia;margin:.5em 0}p{max-width:75ch}b,small{letter-spacing:.03em}section{border-radius:14px;padding:clamp(12px,3vw,28px);background:white;border:1px solid #ced7d0}output{font:600 1.25em system-ui;font-variant-numeric:tabular-nums}input{width:100%;margin:18px 0;accent-color:#0e7066}svg{width:100%;display:block}text{fill:#36505b;font:17px system-ui}.grid{display:flex;gap:12px;flex-wrap:wrap}.grid div{flex:1;min-width:126px}#a{color:#a8441a}#b{color:#006a65}button{background:#e2f0e9;border:0;padding:10px;border-radius:8px;color:#075c53;cursor:pointer;font:inherit}a{color:#006a65}small{font-size:13px}</style>
+<small>BOUNDED OBSERVER &nbsp; / &nbsp; R489 &nbsp; / &nbsp; MODEL</small>
+<h1>How stable can a reading be?</h1>
+<p>A four-site clock starts at one end and finishes at the other. The two possibilities are equally likely. A position reader can only use the current site. A joint reader can also compare amplitudes across different sites.</p>
+<section>
+<label for="acc">Required accuracy &nbsp; <output id="pc">98%</output></label>
+<input type="range" id="acc" min="5000" max="10000" value="9800" step="1">
+<div class="grid"><button data-v="9000">90%</button><button data-v="9800">98%</button><button data-v="9900">99%</button><button data-v="10000">Certain</button></div>
+<p>Lowest attainable worst-case drift, in units of J/ℏ</p>
+<div class="grid"><div>Position only<br><output id="a"></output></div><div>Joint reader<br><output id="b"></output></div><div>Reduction<br><output id="save"></output></div></div>
+<svg viewBox="0 0 580 327" role="img" aria-label="Minimum drift against required accuracy. The green curve lies below the orange line between chance and certainty.">
+<path d="M58 23 V275 H558 M58 150 H558 M58 25 H558" stroke="#ccdad6" fill="none"/>
+<text x="15" y="281">0</text><text x="9" y="156">.25</text><text x="9" y="31">.50</text>
+<text x="51" y="302">50%</text><text x="285" y="302">75%</text><text x="513" y="302">100%</text>
+<path d="M58 275L558 25" fill="none" stroke="#a8441a" stroke-width="3.5"/><path id="curve" fill="none" stroke="#006a65" stroke-width="3.5"/>
+<path id="bar" stroke="#4b6d7a" stroke-width="1.8" stroke-dasharray="4 4"/><circle id="p" fill="#a8441a" r="6"/><circle id="q" fill="#006a65" r="5"/>
+</svg>
+<b id="state" aria-live="polite"></b>
+<p>The joint reader’s initial straight line ends at about 98.64% accuracy. Above this point a proposed answer on that line would require a probability outside the allowed interval. At 100% the two readers tie.</p>
+</section>
+<p>Drift is the maximum instantaneous rate at which the yes probability can change over all input states. J is the hopping energy. This is a calculation for a specified model. It does not measure energy consumed or predict how quickly a person can read a clock.</p>
+<p><a href="Four.md">Proof</a> · <a href="Main.md">Definitions</a> · <a href="Errors.md">Hidden systems</a></p>
+<script>
+const $=id=>document.getElementById(id)
+function cost(d){const a=(1-d)/2,x=Math.min(d/10,a+Math.sqrt(a*a+a/2));return Math.hypot(d/2-x,2*x)}
+$('curve').setAttribute('d',Array.from({length:1001},(_,i)=>(i?'L':'M')+(58+.5*i)+' '+(275-500*cost(i/1000))).join(' '))
+function draw(){const t=+$('acc').value,d=(t-5000)/5000,a=d/2,b=cost(d),x=58+500*d
+$('pc').value=(t/100).toFixed(2)+'%';$('a').value=a.toFixed(6);$('b').value=b.toFixed(6);$('save').value=(d?100*(1-b/a):0).toFixed(2)+'%'
+$('bar').setAttribute('d','M'+x+' 25V275')
+for(const [id,z] of [['p',a],['q',b]]){$(id).setAttribute('cx',x);$(id).setAttribute('cy',275-500*z)}
+$('state').textContent=d===0?'A coin toss suffices.':d===1?'Certainty forces a tie.':11*d*d+15*d>25?'The probability limit bends the curve.':'The joint reader is on the straight part of its curve.'}
+$('acc').oninput=draw;document.querySelectorAll('button').forEach(b=>b.onclick=()=>{$('acc').value=b.dataset.v;draw()});draw()
+</script></html>

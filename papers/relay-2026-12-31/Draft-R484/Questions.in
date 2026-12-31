@@ -1,0 +1,123 @@
+import Mathlib.Data.Fintype.BigOperators
+import Mathlib.Tactic.Tauto
+import Mathlib.Analysis.Complex.Basic
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.FieldSimp
+import Mathlib.LinearAlgebra.Charpoly.Basic
+import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+import Mathlib.Basic.Real.Basic
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Data.Finset.Card
+import Mathlib.Tactic.Push
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Linarith
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+
+namespace Gate484
+open scoped BigOperators
+variable {A B : Type} [Fintype A] [Fintype B] [DecidableEq A] [DecidableEq B]
+abbrev H (A B : Type) := A × B
+abbrev T (A B : Type) := H A B → H A B → H A B → H A B → ℂ
+
+noncomputable def mixed : T A B :=
+  fun x y z w => if x = z ∧ y = w then 1 else 0
+noncomputable def flip : T A B :=
+  fun x y z w => if x = w ∧ y = z then 1 else 0
+noncomputable def turnB : T A B :=
+  fun x y z w => if x.1 = z.1 ∧ y.1 = w.1 ∧ x.2 = w.2 ∧ y.2 = z.2 then 1 else 0
+noncomputable def turnA : T A B :=
+  fun x y z w => if x.1 = w.1 ∧ y.1 = z.1 ∧ x.2 = z.2 ∧ y.2 = w.2 then 1 else 0
+
+noncomputable def sign (t : T A B) : T A B :=
+  fun x y z w => (t y x z w + t x y w z) / 2
+
+/-- Partial averaging on the first moving factor, before dividing by its size. -/
+noncomputable def sweep (t : T A B) : T A B :=
+  fun x y z w => if x.1 = z.1 then ∑ r : A, t (r,x.2) y (r,z.2) w else 0
+
+noncomputable def keep (t : T A B) (x z : H A B) := ∑ y : H A B, t x y z y
+
+theorem two (x z : H A B) :
+    keep (sign (sweep (sign mixed))) x z = if x=z then (Fintype.card B:ℂ) else 0 := @PROOF@
+
+theorem three (x z : H A B) :
+    keep (sign (sweep (sign (sweep (sign mixed))))) x z = if x=z then 1 else 0 := @PROOF@
+
+end Gate484
+
+namespace Filter484
+open Polynomial
+variable {K V W : Type} [Field K] [AddCommGroup V] [Module K V]
+  [AddCommGroup W] [Module K W]
+
+theorem project [FiniteDimensional K W] (u : Module.End K V) (v : Module.End K W)
+    (i : W →ₗ[K] V) (hi : ∀ w, u (i w) = i (v w))
+    (x : V) (hx : u x = x) (y : W) (hne : v.charpoly.eval 1 ≠ 0) :
+    (v.charpoly.eval 1)⁻¹ • (aeval u v.charpoly (x + i y)) = x := @PROOF@
+
+end Filter484
+
+namespace Label484
+
+noncomputable def tag (d n m : ℕ) : ℝ :=
+  ((d:ℝ)^2+1)*(m/n:ℝ)+1/(n:ℝ)^2
+
+theorem unique (d n m a b : ℕ) (u : 0<n) (v : 0<a) (w : n≤d) (z : a≤d)
+    (h : tag d n m = tag d a b) : n=a ∧ m=b := @PROOF@
+
+variable {ι : Type} [DecidableEq ι]
+
+theorem histogram (s : Finset ι) (x : ι → ℝ)
+    (inj : ∀ i ∈ s, ∀ j ∈ s, x i = x j → i=j)
+    (w z : ι → ℝ)
+    (h : ∀ k < s.card, ∑ i ∈ s, w i * x i ^ k = ∑ i ∈ s, z i * x i ^ k) :
+    ∀ i ∈ s, w i = z i := @PROOF@
+
+end Label484
+
+namespace Barrier484
+
+noncomputable def mark (m n : ℕ) : ℕ → ℝ
+  | 0 => 1
+  | j+1 => mark m n j * (((m:ℝ)/n)^2 - ((j:ℝ)+1)^2 * (1/(n:ℝ)^2))
+
+variable {ι : Type} [Fintype ι]
+noncomputable def test (m n : ι → ℕ) (j : ℕ) : ℝ :=
+  ∑ i, (m i : ℝ) * n i * mark (m i) (n i) j
+
+theorem capacity (m n : ι → ℕ) (hm : ∀ i, 0 < m i) (hn : ∀ i, 0 < n i) (k : ℕ) :
+    0 < test m n k ↔ ∃ i, k+1 ≤ m i := @PROOF@
+
+end Barrier484
+
+namespace Ledger484
+open Label484 Barrier484
+
+variable {ι : Type} [Fintype ι] (d : ℕ) (n m : ι → ℕ)
+
+/-- Substituting the two sector responses, including the fresh carrier. -/
+noncomputable def f (x : ι → ℝ) (i : ι) :=
+  x i * ((m i:ℝ)/n i) / d
+noncomputable def c (x : ι → ℝ) (i : ι) :=
+  x i * (1/(n i:ℝ)^2) / d
+
+noncomputable def read (x : ι → ℝ) :=
+  ∑ i, (m i:ℝ) * n i * x i
+
+noncomputable def run : ℕ → ι → ℝ
+  := Nat.rec (fun _ => 1/(d:ℝ)) (fun _ previous i =>
+    (((d:ℝ)^2+1)*f d n m previous i+c d n previous i) / ((d:ℝ)^2+1+1))
+
+theorem measured (j : ℕ) :
+    read n m (run d n m j) =
+      ∑ i, (m i:ℝ)*n i*((tag d (n i) (m i) / (d * ((d:ℝ)^2+1+1))) ^ j / d) := @PROOF@
+
+noncomputable def trial : ℕ → ι → ℝ
+  := Nat.rec (fun _ => 1/(d:ℝ)) (fun j previous i =>
+    (d:ℝ)^2 * f d n m (f d n m previous) i -
+      ((j:ℝ)+1)^2 * d * c d n previous i)
+
+theorem decision (hd : 0 < d) (hm : ∀ i, 0 < m i) (hn : ∀ i, 0 < n i) (j : ℕ) :
+    0 < read n m (trial d n m j) ↔ ∃ i, j+1 ≤ m i := @PROOF@
+
+end Ledger484

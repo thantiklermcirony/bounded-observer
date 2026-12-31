@@ -1,0 +1,110 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>R490 · Reading a clock with a finite reference</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f4ec;color:#10333d;font:17px/1.5 system-ui;max-width:960px;margin:auto;padding:clamp(12px,4vw,42px)}
+h1{font:clamp(33px,5vw,52px)/1.08 Georgia;margin:16px 0}p{max-width:78ch}main{display:grid;grid-template-columns:1fr 1fr;gap:14px}section{border:1px solid #d1d5ca;background:#fff;padding:clamp(12px,3vw,22px);border-radius:14px;min-width:0}output{font-weight:650;font-variant-numeric:tabular-nums;color:#006857}input{width:100%;accent-color:#076c63;margin:16px 0}button{border:none;border-radius:7px;padding:9px 12px;background:#e2f1ef;color:#075d55;cursor:pointer;margin:2px;font:inherit}small{font-size:14px}b{color:#075d55}h2{font-size:1em;margin:0 0 12px}svg{width:100%;display:block}a{color:#006453}.rail{height:10px;background:#eee;border-radius:5px;margin:6px 0 14px;overflow:hidden}.rail div{background:#057b71;height:100%}#rail1{background:#b35c26}#one{color:#a2471a}#rail2{background:#7fa59f}#two{color:#496c66}#blurb{min-height:75px}footer{font-size:15px;margin:18px 0}@media(max-width:700px){main{grid-template-columns:100%}}
+</style>
+<meta name="description" content="Distinguish orthogonal messages while reader and signal must conserve their combined energy.">
+<!-- discovery:start -->
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/records500/R490.html">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/records500/R490.html">
+<meta property="og:title" content="R490 · Reading a clock with a finite reference">
+<meta property="og:description" content="Distinguish orthogonal messages while reader and signal must conserve their combined energy.">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="R490 · Reading a clock with a finite reference">
+<meta name="twitter:description" content="Distinguish orthogonal messages while reader and signal must conserve their combined energy.">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta name="twitter:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/records500/R490.html",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/records500/R490.html",
+ "name": "R490 · Reading a clock with a finite reference",
+ "description": "Distinguish orthogonal messages while reader and signal must conserve their combined energy.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ },
+ "dateModified": "2026-12-31"
+}
+</script>
+<!-- discovery:end -->
+</head>
+<body>
+<div role="navigation" aria-label="Study links" style="box-sizing:border-box;display:flex;gap:6px 22px;flex-wrap:wrap;align-items:center;padding:11px 4%;background:#123f38;font:500 15px/1.55 system-ui;margin:0 auto 12px"><a href="../records500.html#R490" style="color:#fff;text-decoration:underline;text-underline-offset:3px">← R490 in the directory</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-31/Draft-R490/README.md" style="color:#fff;text-decoration:underline;text-underline-offset:3px">Study guide</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-31/Draft-R490/Reader.html" style="color:#fff;text-decoration:underline;text-underline-offset:3px">Original code</a></div>
+<small>BOUNDED OBSERVER &nbsp; / &nbsp; R490 &nbsp; / &nbsp; CONSERVED ENERGY</small>
+<h1>When more of the same can’t help</h1>
+<p>Two records mark opposite ends of a four-site clock. A reader has to distinguish them while conserving total energy. What happens if its internal reference uses two energy spacings instead of one?</p>
+<main><section>
+<h2>Design the reference</h2>
+<label for="m">Consecutive columns &nbsp; <output id="cols"></output></label>
+<input type="range" min="1" max="24" value="11" id="m">
+<label for="k">Levels retained in each &nbsp; <output id="cap"></output></label>
+<input type="range" min="1" max="11" value="6" id="k">
+<button id="small">66 levels</button><button id="full">121 levels</button>
+<p>Chance of identifying the correct record</p>
+<small>One spacing, unlimited levels · ceiling</small><br><output id="one">94.72136%</output><div class="rail"><div id="rail1"></div></div>
+<small>Two spacings, full columns · optimum</small><br><output id="two"></output><div class="rail"><div id="rail2"></div></div>
+<small>Two spacings, retained levels · achieved</small><br><output id="ach"></output><div class="rail"><div id="rail3"></div></div>
+<small>Bars run from 50% guessing to 100% certainty.</small>
+</section><section>
+<h2><output id="n"></output> occupied energies</h2>
+<svg id="plot" viewBox="0 0 440 440" role="img" aria-label="Reference grid. Columns advance by one energy unit and rows by the square root of five. Darker squares hold more probability."></svg>
+<small>Each square is a possible energy. Move right by 1 or up by √5. Darker cells carry more probability. Grey cells were discarded.</small>
+<p id="blurb" aria-live="polite"></p>
+</section></main>
+<footer>Assumptions include exact frequencies and energy conservation, a coherent independent reference, equal prior probabilities and arbitrary joint control within each energy sector. Trimming keeps the largest masses in each column and renormalizes the entire state. It is one example, with no optimality claim for trimmed states. This calculation uses no experimental data.<p><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-31/Draft-R490/Grid.md">Exact result</a> · <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-31/Draft-R490/Span.md">Energy span</a> · <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-31/Draft-R490/Main.md">Measurement assumptions</a></p></footer>
+<script>
+const $=id=>document.getElementById(id),a=(5-Math.sqrt(5))/10,b=1-a
+const conv=(v,w)=>Array.from({length:v.length+1},(_,i)=>w*(v[i]||0)+(1-w)*(v[i-1]||0))
+const mass=(j,m)=>2*Math.sin(Math.PI*(j+1)/(m+1))**2/(m+1)
+function draw(){
+const m=+$('m').value;$('k').max=m;const k=Math.min(m,+$('k').value)
+$('cols').value=m;$('cap').value=k;$('n').value=m*k
+const rows=[]
+for(let j=0;j<m;j++){
+let v=[mass(j,m)]
+for(let i=0;i<m-1;i++)v=conv(v,i<m-1-j?a:b)
+const index=v.map((x,i)=>i).sort((i,h)=>v[h]-v[i])
+for(const i of index.slice(k))v[i]=0
+rows.push(v)}
+const sum=rows.flat().reduce((s,x)=>s+x,0),hi=Math.max(...rows.flat())
+let d=0
+for(let j=1;j<m;j++){const L=conv(rows[j-1],b),R=conv(rows[j],a);d+=L.reduce((s,x,i)=>s+Math.sqrt(x*R[i]),0)}
+d/=sum
+const best=Math.cos(Math.PI/(m+1))
+$('two').value=(50*(1+best)).toFixed(5)+'%';$('ach').value=(50*(1+d)).toFixed(5)+'%'
+;[2/Math.sqrt(5),best,d].forEach((u,i)=>$('rail'+(i+1)).style.width=100*u+'%')
+let cells=''
+const q=440/m
+rows.forEach((v,j)=>v.forEach((p,i)=>{
+const color=p?'rgba(0,103,93,'+(.18+.82*Math.sqrt(p/hi))+')':'#efede6'
+cells+='<rect x="'+(j*q+1)+'" y="'+((m-1-i)*q+1)+'" width="'+(q-2)+'" height="'+(q-2)+'" rx="'+Math.min(4,q*.13)+'" fill="'+color+'"><title>Column '+j+', row '+i+' · '+(100*p/sum).toFixed(5)+'%</title></rect>'}))
+$('plot').innerHTML=cells
+$('blurb').textContent=(d>=.96?'At least 98% correct. ':d>2/Math.sqrt(5)?'Above the single-spacing ceiling. ':'Below the single-spacing ceiling. ')+(k===m?'This attains the exact column limit.':'The retained levels leave some accuracy unused.')}
+$('m').oninput=$('k').oninput=draw
+function preset(k){$('m').value=11;$('k').max=11;$('k').value=k;draw()}
+$('small').onclick=()=>preset(6);$('full').onclick=()=>preset(11);draw()
+</script></body></html>

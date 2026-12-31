@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One qubit, many readings</title>
+<style>*{box-sizing:border-box}body{margin:0 auto;padding:clamp(14px,4vw,55px);background:#f7f5ee;color:#18343d;font:17px/1.52 system-ui;max-width:950px}header{padding-top:16px;border-top:5px solid #135e61}small{font-weight:600;letter-spacing:.07em}h1{font:clamp(32px,5vw,51px)/1.08 Georgia;margin:.38em 0}section{border:1px solid #c6d3ce;background:white;padding:clamp(14px,3vw,32px);border-radius:10px}nav, .row{display:flex;flex-wrap:wrap;gap:16px}label,article{flex:1;min-width:min(216px,100%)}label{font-size:16px;font-weight:500}input{width:100%;accent-color:#165f5c;display:block;margin:12px 0}output{font-weight:650;font-variant-numeric:tabular-nums}article output{font-size:clamp(24px,4vw,35px);display:block}article:nth-child(1){color:#026659}article:nth-child(2){color:#8b4319}a{color:#105e69}#track{height:17px;background:#e1e8e8;border-radius:4px;margin-top:20px;position:relative}#low,#high{position:absolute;height:100%;background:#0c7c70;border-radius:4px}#high{background:#f4d6b3;border-right:3px solid #984822}#axis{display:flex;justify-content:space-between;color:#445763;font-size:14px;padding-top:4px}p{max-width:75ch}footer{font-size:15px}button{background:#edf7f5;color:#15525a;border:1px solid #a8c5c1;border-radius:5px;padding:8px;font:inherit;cursor:pointer}</style>
+<meta name="description" content="Reuse one qubit without learning the true signs. Even with past guesses available, mean accuracy tends to chance.">
+<!-- discovery:start -->
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/records500/R494.html">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/records500/R494.html">
+<meta property="og:title" content="One qubit, many readings">
+<meta property="og:description" content="Reuse one qubit without learning the true signs. Even with past guesses available, mean accuracy tends to chance.">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="One qubit, many readings">
+<meta name="twitter:description" content="Reuse one qubit without learning the true signs. Even with past guesses available, mean accuracy tends to chance.">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta name="twitter:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/records500/R494.html",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/records500/R494.html",
+ "name": "One qubit, many readings",
+ "description": "Reuse one qubit without learning the true signs. Even with past guesses available, mean accuracy tends to chance.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ },
+ "dateModified": "2026-12-31"
+}
+</script>
+<!-- discovery:end -->
+</head>
+<body>
+<div role="navigation" aria-label="Study links" style="box-sizing:border-box;display:flex;gap:6px 22px;flex-wrap:wrap;align-items:center;padding:11px 4%;background:#123f38;font:500 15px/1.55 system-ui;margin:0 auto 12px"><a href="../records500.html#R494" style="color:#fff;text-decoration:underline;text-underline-offset:3px">← R494 in the directory</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-31/Draft-R494/README.md" style="color:#fff;text-decoration:underline;text-underline-offset:3px">Study guide</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-31/Draft-R494/Readings.html" style="color:#fff;text-decoration:underline;text-underline-offset:3px">Original code</a></div>
+
+<header><small>BOUNDED OBSERVER &nbsp;·&nbsp; R494</small>
+<h1>One qubit, many readings</h1>
+<p>You have one borrowed qubit to help you identify a stream of messages. You must lock in each guess before the next arrives. Nobody tells you whether you guessed correctly. How much should you use on the first message?</p></header>
+<section>
+<div class="row">
+<label>Messages · <output id="horizon"></output><input id="n" type="range" min="1" max="500" step="1" value="100"></label>
+<label>Required final coherence · <output id="reserve"></output><input id="r" type="range" min="0" max="100" value="0"></label></div>
+<div class="row" aria-live="polite"><article>Expected correct<output id="hits"></output></article><article>Extra over guessing<output id="bonus"></output></article></div>
+<svg viewBox="0 0 510 235" width="100%" role="img" aria-label="Remaining coherence on the optimal schedule. The dashed line marks the required final coherence.">
+<g stroke="#e0e0d9"><path d="M60 18H492 M60 105H492 M60 192H492"/></g>
+<g font-size="14" fill="#314d54"><text x="10" y="24">100%</text><text x="18" y="111">50%</text><text x="25" y="198">0%</text>
+<text x="60" y="220">Start</text><text x="205" y="220">Readings made</text><text x="437" y="220">Finish</text></g>
+<path id="floor" stroke="#a34922" stroke-dasharray="4 3" fill="none" stroke-width="2"/>
+<path id="line" stroke="#09665d" stroke-width="3" fill="none"/></svg>
+<p id="remain"></p><p id="chance"></p>
+<nav><button id="free">100 readings</button><button id="save">Keep 98%</button><button id="all">Perfect return</button><button id="short">One reading</button></nav>
+</section>
+<p>The teal line is the coherence left after each turn. The dashed line is the minimum to keep. With this design, retaining 98% means the final trace distance is at most 0.01. Choosing the strongest first reading can be costly later.</p>
+<footer><p>Numerical solution of a finite quantum model. Each message is equally likely to start at either end of a four-site clock. The qubit is the only persistent quantum memory. The score is an expectation over all trials.</p><nav><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-31/Draft-R494/Turns.md">Why feedback on guesses cannot help</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-31/Draft-R494/Rate.md">Solve the schedule</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-31/Draft-R494/Uniform.md">The reserve law</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-31/Draft-R494/README.md">Study guide</a></nav></footer>
+<script>
+const $=id=>document.getElementById(id)
+function plan(n,b){
+ const save=[],score=[]
+ for(let i=0;i<n;i++){
+  let l=0,h=.4
+  for(let j=0;j<48;j++){
+   let x=(l+h)/2
+   if(b*b*x*(1-1.25*x)<(1-x)*(1-2.5*x)**2)l=x
+   else h=x
+  }
+  let x=(l+h)/2,f=Math.sqrt(x*(1-1.25*x)),r=Math.sqrt(1-x)
+  save.push(r);score.push(f);b=f+b*r
+ }
+ const w=[1],d=[]
+ for(let i=n-1;i>=0;i--){d.push(w.at(-1)*score[i]);w.push(w.at(-1)*save[i])}
+ return {w,d}
+}
+function best(n,r){
+ if(r===1)return {w:Array(n+1).fill(1),d:Array(n).fill(0)}
+ let p=plan(n,0)
+ if(p.w[n]>=r)return p
+ let l=0,h=1
+ while(plan(n,h).w[n]<r)h*=2
+ for(let j=0;j<42;j++){let m=(l+h)/2;if(plan(n,m).w[n]<r)l=m;else h=m}
+ return plan(n,h)
+}
+function draw(){
+ const n=+$('n').value,r=+$('r').value/100,{w,d}=best(n,r)
+ const gain=d.reduce((a,b)=>a+b,0)/2
+ $('horizon').value=n
+ $('reserve').value=Math.round(100*r)+'%'
+ $('hits').value=(n/2+gain).toFixed(5)+' / '+n
+ $('bonus').value=gain.toFixed(5)
+ $('line').setAttribute('d',w.map((p,i)=>(i?'L':'M')+(60+432*i/n)+' '+(192-174*p)).join(' '))
+ $('floor').setAttribute('d','M60 '+(192-174*r)+'H492')
+ $('remain').textContent='Finish with '+(100*w[n]).toFixed(3)+'% coherence. The final trace distance is '+((1-w[n])/2).toFixed(6)+'.'
+ $('chance').textContent='Chance of a correct first guess is '+(50*(1+d[0])).toFixed(3)+'%. On the last message it is '+(50*(1+d[n-1])).toFixed(3)+'%.'
+}
+function preset(n,r){$('n').value=n;$('r').value=r;draw()}
+$('free').onclick=()=>preset(100,0)
+$('save').onclick=()=>preset(100,98)
+$('all').onclick=()=>preset(100,100)
+$('short').onclick=()=>preset(1,0)
+$('n').oninput=$('r').oninput=draw
+draw()
+</script></body></html>

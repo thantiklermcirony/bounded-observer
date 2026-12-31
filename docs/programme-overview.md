@@ -1,5 +1,9 @@
 # Can a world explain the observers who live in it?
 
+**31 December 2026 · Through R500.** [The 49 latest studies](../papers/relay-2026-12-31/R452-R500.md) ask what stays available after a measurement, how close a clock can come to being restored, and when feedback restores predictive power. [Try a report channel](https://thantiklermcirony.github.io/bounded-observer/records500/R500.html) · [Assumptions](assumptions.md) · [Study data](../registry/studies-R412-R500.json).
+
+## Programme map through R451
+
 **Daniel John Murray · The Bounded Observer · Programme overview through R451 · 30 December 2026**
 
 [**R412–R451 · What can an observer recover?**](../papers/relay-2026-12-30b/Where-we-stand-R451.md) · [Forty studies](../papers/relay-2026-12-30b/README.md) · [537 supplemental Lean results](../proofs/relay412.md)

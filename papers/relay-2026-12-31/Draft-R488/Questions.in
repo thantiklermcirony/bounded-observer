@@ -1,0 +1,92 @@
+import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Ring.Basic
+
+namespace Speed488
+
+theorem loss (a b c d : ℝ) (sing : a-b = d-c) (trip : a+b = d+c) :
+    b=c ∧ a=d := @PROOF@
+
+theorem gap (r b z : ℝ) :
+    2*r*z-b*z^2 = r*(2*z-z^2)+(r-b)*z^2 := @PROOF@
+
+theorem twice (r b y : ℝ) :
+    2*r*(2*y)-b*(2*y)^2 = 4*(r*y)*(1-r*y)-4*(b-r^2)*y^2 := @PROOF@
+
+theorem slack (p v q r b z y : ℝ)
+    (first : p=q+(r-b)*z^2)
+    (second : v=4*q*(1-q)-4*(b-r^2)*y^2) :
+    4*p*(1-p)-v=4*((1-p-q)*(r-b)*z^2+(b-r^2)*y^2) := @PROOF@
+
+theorem exactFlip (p v q r b z y : ℝ)
+    (pos : 0<p) (low : 2*p<1) (small : b ≤ r) (big : r^2 ≤ b)
+    (defq : q=r*y) (defy : y=2*z-z^2)
+    (first : p=q+(r-b)*z^2)
+    (second : v=4*q*(1-q)-4*(b-r^2)*y^2) (sat : v=4*p*(1-p)) :
+    r=1 ∧ b=1 ∧ p=y := @PROOF@
+
+theorem double (d p : ℝ) (factor : d=2*p*(1-p)) (one : 8*p^2-8*p+1=0) :
+    d = 1/4 := @PROOF@
+
+end Speed488
+
+namespace Line488
+open Finset
+
+def slot (p k i : ℕ) : ℕ := if i ≤ p then i else i+2*k
+
+theorem spread (n p k : ℕ) (hp : p < n)
+    (r h : ℕ → ℕ)
+    (localCost : ∀ i < n, ∀ j, i ≤ j → j ≤ i+2*k → r i ≤ h j) :
+    ∑ i ∈ range n, r i + 2*k*r p ≤ ∑ j ∈ range (n+2*k), h j := @PROOF@
+
+theorem fraction (n k s d peak : ℕ) (cap : s ≤ n * peak)
+    (spreadCost : s+2*k*peak ≤ d) :
+    (n+2*k)*s ≤ n*d := @PROOF@
+
+end Line488
+
+namespace Budget488
+
+theorem extremalMass (a b x y z : ℝ)
+    (tot : x+y+z=1) (left : a ≤ x+y) (right : b ≤ y+z) :
+    a+b-1 ≤ y := @PROOF@
+
+theorem curvature (r b z y p q : ℝ)
+    (r0 : 0 ≤ r) (bounds : r^2 ≤ b) (up : b ≤ r)
+    (hz : 0 ≤ z) (hy : y=2*z-z^2) (y0 : 0 ≤ y)
+    (hq : q=r*y) (pq : q ≤ p) (low : 2*p ≤ 1) :
+    (1-2*p)*q^2*(1-r) ≤ 4*((1-p-q)*(r-b)*z^2+(b-r^2)*y^2) := @PROOF@
+
+theorem afterFirst (k : ℕ) (u v : List Bool → ℝ)
+    (start : u [] = 1 ∧ v [] = 1)
+    (next : ∀ x : List Bool, x.length+1 < k → u x = 1 → v x = 1 →
+      ∀ b : Bool, (u (b::x)=1 ∨ v (b::x)=1) ∧
+        u (b::x)+(1-v (b::x))=1) :
+    ∀ x : List Bool, x.length < k → u x=1 ∧ v x=1 := @PROOF@
+
+theorem overload (k : ℕ) (v : ℝ) (amp : v*(2:ℝ)^(k+1)=(2:ℝ)^(k+1)-2) :
+    1-v^2=2/(2:ℝ)^k - 1/((2:ℝ)^k)^2 := @PROOF@
+
+end Budget488
+
+namespace Panel488
+
+theorem intertwine {M : Type} [Ring M] (H W C F : M)
+    (unitary : C*W=1) (eq : H*W=W*F) :
+    C*H*W=F := @PROOF@
+
+theorem pointer (a b blank price : ℝ)
+    (upper : a-blank ≤ price) (lower : blank-b ≤ price) :
+    (a-b)/2 ≤ price := @PROOF@
+
+theorem readiness (b yes no err : ℝ)
+    (blank : b ≤ err) (respond : 1-err ≤ yes) (miss : no ≤ err)
+    (price : ℝ) (one : yes-b ≤ price) (two : b-no ≤ price) :
+    1-2*err ≤ price ∧ (1-2*err)/2 ≤ price := @PROOF@
+
+end Panel488

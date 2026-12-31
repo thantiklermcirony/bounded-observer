@@ -1,0 +1,23 @@
+# Prior work and scope
+
+[Theory](Main.md) · [Detector](Clock.md) · [Passive alternative](Multiport.md)
+
+## Inside the programme
+
+* The [One Law](https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/one-law-2026-12-17/formal/InsideKernel/Law.lean) starts with a value for each loop and forms the product of those values over closed cycles. Its equivalence theorem and the [matrix uniqueness result](https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/one-law-2026-12-17/formal/InsideKernel/Reconstruction.lean) are used here. In general the biased one-track response is not that loop value. We derive a suitable value on the enlarged alphabet from conditional comparisons. The short comparison with [OneLoop](https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/one-law-2026-12-17/formal/InsideKernel/OneLoop.lean) concerns the determinant and the top nonvanishing signed coefficient.
+* [R166](https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-25/Inside-R166/Source.md) already recovers reachable dimension with an unknown source, powers and squared relative traces. It assumes a quantum realization, unitary controls and a repeatable pair measurement with a specified update. Here the main theorem starts from a stronger coherent experimental vocabulary but allows nonunitary histories and derives a matrix representation of the raw data.
+* [R455](../Draft-R455/Clock.md) supplies the moving pointer used in the proposed device. [R459](../Draft-R459/Probe.md) determines what a single visible contact can know. Its [temperature example](../Draft-R459/Heat.md) supplies a pair of systems that motivates the test. The added interaction is a comparison of whole carriers.
+
+## Closely related reconstruction results
+
+[Dudko and Nessonov, Invariant states on the wreath product](https://arxiv.org/abs/0903.4987) address permutation-invariant states on a group of independently labelled tracks and permutations. Their Proposition 7 relates disjoint factorization to indecomposability. [Theorem 18 and the following discussion](https://arxiv.org/pdf/0903.4987#page=25) classify such states for a separable topological group of labels, using a trace-class parameter and a unitary representation. Their asymptotic transpositions and cycle insertions are close precedents for the fresh-track construction. The general classification also describes cases outside ordinary finite positive densities. In the group setting the signed cutoff excludes the infinite and negative contributions to the bare permutation character.
+
+The specific question here concerns an arbitrary involutive monoid, including histories that cannot be inverted, and a lower bound on a measurable conditional two-copy signal. We give a direct argument from the last successful block to the existing trace kernel. This comparison makes no claim that the result is independent of every known classification, or that a direct group proof cannot be extended by other methods.
+
+## Laboratory ingredients
+
+* [Ekert and coauthors](https://arxiv.org/abs/quant-ph/0203016) give controlled-swap estimators. [Tanaka and coauthors, equations 6–10](https://arxiv.org/pdf/1308.5413#page=2) relate alternating projections to spectral coefficients. [Cotler and coauthors](https://arxiv.org/abs/1812.02175) use powers of an input state for virtual cooling. These are powerful tools when the represented system is actually accessible to the comparison.
+* [Novo, Robbio, Galvão and Cerf](https://arxiv.org/pdf/2601.14204#page=2) give the optical protocol for multivariate traces. Its cyclic moment is the basis of the passive alternative. The calibration and 16-bin decisions here refer to the particular label model.
+* [O'Donnell and Wright, §6](https://arxiv.org/pdf/1501.05028#page=56) give the optimal one-sided rank test and its decreasing-subsequence description. [Féray, §2.3.2](https://arxiv.org/pdf/math/0612090#page=5) records the Jucys–Murphy content action. [Christandl and coauthors](https://arxiv.org/abs/quant-ph/0309131) study perfect transfer by fixed couplings. The question in the present detector calculation is whether a Hamiltonian affine in an exchange sum can keep every forbidden outcome dark at all times, and how many pointer levels that demands.
+
+The earlier mathematics is essential. Independent review should particularly examine the fresh-track limit, the passage from conditioned to raw data, the implementation cost of swap interactions and whether a proposed experiment actually compares every hidden degree of freedom it claims to count.

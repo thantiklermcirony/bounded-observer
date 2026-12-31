@@ -1,8 +1,10 @@
 # Lean proof directory
 
-**1829 source files · 20,196 public theorems and lemmas · 19 private helpers**
+**1945 source files · 21,397 public theorems and lemmas · 19 private helpers**
 
 Find a precise statement, see which programme claims cite it, and identify its workflow or local checks. Every declaration link opens its first line. Read the premises in the source before using the result.
+
+[R452–R500 · Records, references and feedback](relay452.md) · [49 studies and reports](relay452.md#guides-and-checks) · [R500 written theorem](../papers/relay-2026-12-31/Draft-R500/Feedback.md) · [Formal scope](../papers/relay-2026-12-31/Draft-R500/Kernels.md) · [R412–R500 file index](../registry/studies-R412-R500.json)
 
 [R412–R451 · Research supplement](relay412.md) · [Forty studies and checks](../papers/relay-2026-12-30b/README.md). The 537 named results are included in the totals above.
 
@@ -31,6 +33,8 @@ Find a precise statement, see which programme claims cite it, and identify its w
 | When does a composition law have an additive coordinate? | [`lawful`](../formal/BoundedObserver/Existence/Chart.lean#L166) |
 | What assumptions fix passage time in the rescue model? | [`normal_form_passage_time`](../formal/RescueWindow.lean#L920) |
 | How does the One Law constrain a web of records? | [`one_law_everywhere`](../papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L321) |
+| How does merging two feedback messages affect the squared posterior mean? | [`coarse`](../papers/relay-2026-12-31/Draft-R500/Quality.lean#L25) |
+| How does the weight bound survive a determinant permutation? | [`telescope`](../papers/relay-2026-12-31/Draft-R496/Degree.lean#L27) |
 | When does disturbance give the distance between notes? | [`how_far_you_are`](../papers/from-inside-2026-12-17/formal/FromInside/AnyShape.lean#L632) |
 | What does a single transition matrix reveal about time reversal? | [`the_arrow_shows_in_one_question`](../papers/from-inside-2026-12-17/formal/FromInside/Arrow.lean#L65) |
 | When does a messenger count paths between two places? | [`the_pull_counts_the_ways`](../papers/from-inside-2026-12-17/formal/FromInside/FromAfar.lean#L89) |
@@ -178,9 +182,10 @@ Find a precise statement, see which programme claims cite it, and identify its w
 | [R334–R362 · What can observers verify from inside?](relay334.md) | 150 | 1945 | 0 | [Guides and checks](relay334.md#guides-and-checks) |
 | [R363–R411 · What can a finite observer establish?](relay363.md) | 137 | 1159 | 0 | [Guides and checks](relay363.md#guides-and-checks) |
 | [R412–R451 · The instrument and the observer](relay412.md) | 77 | 537 | 0 | [Guides and checks](relay412.md#guides-and-checks) |
+| [R452–R500 · Records, references and feedback](relay452.md) | 116 | 1201 | 0 | [Guides and checks](relay452.md#guides-and-checks) |
 | [IDA · Value of an additional observation](idalab.md) | 15 | 110 | 0 | [Assumptions and replay](../apps/ida-lab/README.md) |
 
-The [programme ledger](../docs/claims.md) has 502 claims. Of these, 51 refer explicitly to 163 distinct declarations. [The crosswalk](claims.md) retains the difference between full and partial coverage. Uncited lemmas can still support a cited result. Link echo and IDA have separate checks outside the ledger.
+The [programme ledger](../docs/claims.md) has 507 claims. Of these, 51 refer explicitly to 163 distinct declarations. [The crosswalk](claims.md) retains the difference between full and partial coverage. Uncited lemmas can still support a cited result. Link echo and IDA have separate checks outside the ledger.
 
 ## Find a name or topic
 
@@ -188,6 +193,7 @@ Search by a name fragment, module, claim identifier or words from a source comme
 
 ```sh
 python proofs/build_index.py --find gravity
+python proofs/build_index.py --find Quality500
 python proofs/build_index.py --find Record308.pauli_bound
 python proofs/build_index.py --find Cycle325.three_lengths
 python proofs/build_index.py --find inside-far

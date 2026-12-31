@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>What the clocks leave behind · R478</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#152f39;--paper:#faf8f1;--cream:#efece1;--muted:#445e62;--a:#007567;--b:#a34521;--line:#c5cfc9}
+body{margin:0;color:var(--ink);background:var(--paper);font:17px/1.52 system-ui,sans-serif}
+main{max-width:1070px;margin:auto;padding:32px 32px 50px}
+header,footer,.row,nav,.controls{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{padding-bottom:16px;border-bottom:1px solid var(--ink)}
+header,footer,.tag,.label{font-size:12px;letter-spacing:.115em;font-weight:700;text-transform:uppercase}
+.tag,.label,footer{color:var(--muted)}
+h1,h2,.number{font:normal 50px/1.09 Georgia,serif;letter-spacing:-.035em;margin:22px 0 12px}
+h1{font-size:clamp(42px,5.8vw,66px)}h2{font-size:32px;margin:8px 0}
+p{margin:8px 0 18px;max-width:75ch}
+button{font:inherit;font-size:16px;font-weight:650;border:1px solid var(--line);color:var(--ink);background:transparent;border-radius:5px;padding:8px 16px;cursor:pointer;min-height:44px}
+[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:3px solid #c67715;outline-offset:4px}
+nav{justify-content:flex-start;margin:18px 0 22px;border-bottom:1px solid var(--line);gap:24px}
+nav button,nav [aria-pressed=true]{background:transparent;color:var(--muted);border:0;border-bottom:3px solid transparent;border-radius:0;padding:10px 0;font-size:17px}
+nav [aria-pressed=true]{color:var(--ink);border-color:var(--a)}
+.controls{padding:14px 0}.options{display:flex;gap:6px;flex-wrap:wrap}
+.panel{background:#fffefa;border:1px solid var(--line);border-radius:7px;padding:20px 24px}
+ 
+a{color:var(--a);text-underline-offset:3px}button:hover{border-color:var(--ink)}
+.pair,.scores{display:grid;grid-template-columns:1.2fr 1fr;gap:20px}
+.scores{grid-template-columns:1fr 1fr;gap:16px;margin:10px 0 15px}
+h2{font-size:clamp(28px,3.4vw,36px)}
+.lead{font:21px/1.45 Georgia,serif;max-width:64ch}
+.note{font-size:15px;color:var(--muted);line-height:1.5}
+.stage{margin:18px 0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px}
+.step{background:var(--cream);border-radius:5px;padding:12px}
+.step:nth-child(2){background:#e1ede8}
+.step strong{display:block;font-size:14px}
+.step small{display:block;color:var(--muted);font-size:13px;padding-top:6px}
+.number{font-size:clamp(34px,4.1vw,54px);font-variant-numeric:tabular-nums;margin:6px 0 8px}
+.label{letter-spacing:.07em}
+.box{font-size:14px;margin:12px 0;background:#f4f4ed;padding:12px;border-radius:5px;font-variant-numeric:tabular-nums;line-height:1.8}
+.track{height:9px;background:var(--cream);border-radius:8px;overflow:hidden;margin-top:8px}
+.track i{display:block;height:100%;background:var(--a)}
+#negative i{background:var(--b)}
+.data{margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+td,th{text-align:right;padding:10px 7px;border-bottom:1px solid var(--line)}
+td:first-child,th:first-child{text-align:left}
+th{font-size:13px;color:var(--muted)}
+.current{background:#e1ede8;font-weight:700}
+#next{margin-top:25px}
+input{display:block;accent-color:var(--a);width:100%;margin:6px 0;cursor:pointer;min-height:32px}
+footer{margin-top:34px;border-top:1px solid var(--line);padding-top:18px}
+svg{display:block;width:100%;height:auto;margin:5px 0 6px}
+.badge{font:bold 13px system-ui;padding:5px 10px;color:var(--a);background:#e1ede8;border-radius:4px;letter-spacing:.06em}
+@media(max-width:800px){.pair{grid-template-columns:1fr}main{padding:22px 18px}.panel{padding:18px}.stage{margin:14px 0}.step{padding:9px}.number{font-size:clamp(34px,7vw,48px)}}
+@media(max-width:445px){.stage{grid-template-columns:1fr}.step{display:flex;gap:8px;align-items:center;justify-content:space-between}.step small{padding:0}.panel{padding:15px}button{padding:7px 10px}.scores{gap:10px}.label{font-size:11px}.number{font-size:32px}.box{font-size:13px}table{font-size:14px}th,td{padding:10px 4px}.lead{font-size:19px}}
+
+select{padding:9px;font:inherit;min-height:44px;width:100%;border-radius:5px;color:var(--ink);border:1px solid var(--line);background:#fff}
+select:focus-visible{outline:3px solid #c67715;outline-offset:4px}
+#bound{color:var(--b)}.track i{background:var(--a)}.track{margin:12px 0}
+.key{font:normal 19px Georgia,serif;line-height:1.45}
+
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:18px 0}
+.tile{background:var(--cream);border:1px solid transparent;border-radius:6px;text-align:center;padding:10px 3px}
+.tile b{display:block;font-size:14px;letter-spacing:.06em}
+.tile span{font:22px/1.48 Georgia,serif;display:block}
+.a{background:#d9eee6;border-color:var(--a);color:#005b50}
+.b{background:#ffebd9;border-color:var(--b);color:var(--b)}
+#result{font:32px/1.1 Georgia,serif;margin:15px 0}
+#eq{font:24px/1.5 Georgia,serif;margin:12px 0}
+#cost{color:var(--a)} h1{max-width:15ch}
+@media(max-width:700px){.tiles{gap:4px}.tile span{font-size:18px}.tile b{font-size:12px}#result{font-size:29px}}
+@media(max-width:350px){.tiles{grid-template-columns:repeat(2,1fr)}}
+</style></head>
+<body><main>
+<header><span>Bounded Observer</span><span class="tag">R478 &nbsp; / &nbsp; Research draft</span></header>
+<h1>What the clocks leave behind</h1>
+<p class="lead">You see the signs on a set of devices. Nobody tells you how long they ran. Can you tell whether two sites in their world carry the same label?</p>
+<div class="data">
+<div class="label">01 &nbsp; / &nbsp; The hidden times</div>
+<h2>Look for two groups with the same total.</h2>
+<p>Each device runs for a count shown below. T and U are independent hidden counts. Choose an arrangement and compare the sums of all possible groups.</p>
+<div id="presets" class="options" role="group" aria-label="Device ages"></div>
+<div class="pair" style="margin-top:16px">
+<section class="panel">
+<div class="row"><div class="label">Every group and its total</div><span class="badge" id="count"></span></div>
+<div class="tiles" id="totals"></div>
+<p class="note">A, B, C and D label devices in order. The empty group has total zero. Highlighted groups give a shortest equality, using no device twice.</p>
+</section>
+<section class="panel" aria-live="polite">
+<div class="label" id="verdict"></div><div id="result"></div><div id="eq"></div>
+<p id="blurb"></p>
+<label for="scale" class="label">Multiply all counts by <span id="mult">1</span></label>
+<input type="range" id="scale" min="1" max="5" step="1" value="1">
+<div class="note">Multiplication preserves every equality. This experiment cannot tell the difference in the long run.</div>
+</section></div>
+<p class="note" style="margin-top:12px">Exact subset test in a specified finite quantum model. Each device has zero added delay. The conclusion concerns uniform windows as their lengths tend to infinity. A surviving difference can be extremely small.</p>
+</div>
+<div class="data">
+<div class="label">02 &nbsp; / &nbsp; A finite alternative</div>
+<h2>How much timing control is enough?</h2>
+<p>Switch to a different experiment. Keep the unknown starting age. Prepare labelled groups one tick apart. Read each device once. The amount of timing error you allow changes the number of devices sufficient for the proof.</p>
+<div class="pair panel">
+<div>
+<label for="strategy" class="label">Preparation and allowed timing error</label>
+<select id="strategy"><option>Local entanglement · exact</option><option>Local entanglement · ±1 tick</option><option>Local entanglement · ±2 ticks</option><option>Local entanglement · ±3 ticks</option><option>Separate preparation · exact</option></select>
+<div id="budget" class="box"></div>
+<div class="track"><i id="length"></i></div>
+<div class="note">Bar scaled to the largest certified budget in this table.</div>
+</div>
+<div aria-live="polite">
+<div class="label">Sufficient device count</div>
+<div id="cost" class="number"></div>
+<strong id="guarantee"></strong>
+<p id="detail" class="note"></p>
+</div></div>
+<p class="note" style="margin-top:14px">The model supplies an undisturbed binary source, a calibrated step and independent devices conditional on the actual ages. Local entanglement joins one spin to one display inside each device. The numbers are upper bounds on resources, with no laboratory test.</p>
+</div>
+<div class="data">
+<div class="label">03 &nbsp; / &nbsp; The reverse question</div>
+<h2>Can the signs reveal the clocks?</h2>
+<p>With a known positive label, controlled delays and repeated readings, each proposed integer relation can be tested. In a simulation the third bank had one of nine possible ages of the form pT + qU. The table shows how many of thirteen blocks voted for each possibility.</p>
+<div class="pair">
+<table aria-label="Votes for pT plus qU"><thead><tr><th>p \ q</th><th>1</th><th>2</th><th>3</th></tr></thead>
+<tbody><tr><th>1</th><td>0</td><td>0</td><td>0</td></tr>
+<tr><th>2</th><td>0</td><td>0</td><td class="current">13</td></tr>
+<tr><th>3</th><td>0</td><td>0</td><td>0</td></tr></tbody></table>
+<div><div class="label">Recovered combination</div><div class="number">2T + 3U</div>
+<p class="note">41,746,432 simulated signs. The probability of any wrong majority is less than one in 50,000 under the model. The proof uses independent trials.</p></div></div></div>
+<footer><span>Daniel John Murray &nbsp; / &nbsp; 31 December 2026</span><span><a href="Main.md">Paper</a> &nbsp; <a href="README.md">Checks</a> &nbsp; <a href="inverse.txt">Trial log</a></span></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const choices=[
+[[1,0],[0,1],[1,1]], [[1,0],[2,0],[4,0],[8,0]], [[1,0],[4,0],[6,0],[9,0]], [[1,0],[1,0]], [[1,0],[0,1]]];
+const explanations=[
+'Every pair loses the distinction. Taken together, the three displays can retain a trace of the source. With one specific preparation the chance of guessing correctly is about 50.0022% at equal priors.',
+'All devices use one counter. Yet each group has a unique total. Even a joint measurement on the displays cannot recover the distinction in the limit.',
+'Every choice of three devices loses the distinction. The four together can retain it because the outside pair and the inside pair have the same total.',
+'The devices run for the same length of time. Reading the agreement between their scores can expose a signal that vanishes on either device alone.',
+'Neither device shares any hidden count with the other. All group totals are different, and the joint display channels become identical for the two sources.'];
+function term(n,s){return n?(n===1?'':n)+s:''}
+function fmt(row,m){return [term(row[0]*m,'T'),term(row[1]*m,'U')].filter(Boolean).join(' + ')||'0'}
+let index=0;
+choices.forEach((rows,i)=>{
+ const b=document.createElement('button');
+ b.textContent=rows.map(r=>fmt(r,1)).join(', ');
+ b.addEventListener('click',()=>{index=i;render()});$('presets').append(b)
+});
+function render(){
+ const m=Number($('scale').value),rows=choices[index],groups=[];
+ Array.from($('presets').children).forEach((b,i)=>b.setAttribute('aria-pressed',i===index));
+ $('mult').textContent=m;
+ for(let mask=0;mask<1<<rows.length;mask++){
+  let t=0,u=0,letters='';
+  rows.forEach(([x,y],i)=>{if(mask&(1<<i)){t+=x;u+=y;letters+='ABCD'[i]}});
+  groups.push({mask,letters,val:fmt([t,u],m)});
+ }
+ let pair=null,min=Infinity;
+ for(const a of groups)for(const b of groups){
+  const n=a.letters.length+b.letters.length;
+  if(a.mask<b.mask&&!(a.mask&b.mask)&&a.val===b.val&&n<min){pair=[a,b];min=n}
+ }
+ $('count').textContent=new Set(groups.map(g=>g.val)).size+' distinct';
+ $('totals').replaceChildren();
+ groups.forEach(g=>{
+  const d=document.createElement('div');d.className='tile'+(pair&&pair[0]===g?' a':pair&&pair[1]===g?' b':'');
+  const b=document.createElement('b'),s=document.createElement('span');b.textContent=g.letters||'∅';s.textContent=g.val;
+  d.append(b,s);$('totals').append(d);
+ });
+ $('verdict').textContent=pair?'A signal can survive':'All groups differ';
+ $('result').textContent=pair?min+' devices needed':'No distinction survives';
+ $('eq').textContent=pair?pair.map(g=>g.letters.split('').join(' + ')).join(' = ')+' = '+pair[0].val:'';
+ $('blurb').textContent=explanations[index];
+}
+const budgets=[[384,8],[384,20],[384,96],null,[768,28]];
+function costs(){
+ const a=budgets[$('strategy').selectedIndex];
+ $('cost').textContent=a?(a[0]*a[1]).toLocaleString('en-US'):'Open';
+ $('budget').textContent=a?a[0]+' groups × '+a[1]+' devices':'Signal lower bound reaches zero';
+ $('length').style.width=(a?100*a[0]*a[1]/36864:0)+'%';
+ $('guarantee').textContent=a?'Above 99.9% for either source':'No guarantee from this estimate';
+ $('detail').textContent=a?'For every common starting tick. Actual ages must be nonnegative and the timing errors fixed before the trials.':'At three ticks of uncertainty the bound becomes inconclusive. This leaves open whether a different test would succeed.';
+}
+$('scale').addEventListener('input',render);$('strategy').addEventListener('change',costs);render();costs()
+</script></body></html>

@@ -1,0 +1,55 @@
+import Mathlib.Analysis.Normed.Group.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic.NormNum
+
+namespace Drift498
+
+variable {E : Type*} [NormedAddCommGroup E]
+
+theorem follow (T : E → E) (u : ℕ → E) (d : E)
+    (h : ∀ v w, ‖T v - T w‖ ≤ ‖v - w‖) (hu : ∀ j, u (j+1) = T (u j))
+    (n : ℕ) : ‖u n - d‖ ≤ ‖u 0 - d‖ + n * ‖T d - d‖ := @PROOF@
+
+theorem telescope (u : ℕ → E) (n : ℕ) :
+    (∑ j ∈ Finset.range n, (u (j+1) - u j)) = u n - u 0 := @PROOF@
+
+theorem improved (T : E → E) (u : ℕ → E) (d : E)
+    (h : ∀ v w, ‖T v - T w‖ ≤ ‖v - w‖) (hu : ∀ j, u (j+1) = T (u j))
+    (n : ℕ) : ‖∑ j ∈ Finset.range n, (u (j+1) - u j)‖ ≤
+    2 * ‖u 0 - d‖ + n * ‖T d - d‖ := @PROOF@
+
+theorem scale (s a b err u J r : ℝ) (hs : 0 ≤ s)
+    (hj : 0 < J) (hl : 1 ≤ J*r) (ha : 0 ≤ a)
+    (hd : u ≤ a*s) (hb : J*err ≤ 2*u+J*(b*s*r)) :
+    err ≤ (2*a+b)*s*r := @PROOF@
+
+end Drift498
+
+namespace Buffer498
+
+theorem closure (e w m : ℕ) (added : 2*w ≤ e + 2*m)
+    (sparse : 2*e < 3*w) : w < 4*m := @PROOF@
+
+theorem removal (e w : ℕ) (sparse : 2*e < 3*w) : e < 2*w := @PROOF@
+
+theorem oddShift (w z : ℕ) (hw : w ≤ 4) (hz : z ≤ 4)
+    (odd : (w+z)%2=1) : ∃ j : ℕ, j ≤ 4 ∧ 2*j+w=5+z := @PROOF@
+
+theorem evenShift (w z : ℕ) (hw : w ≤ 4) (hz : z ≤ 4)
+    (even : (w+z)%2=0) : ∃ j : ℕ, j ≤ 4 ∧ 2*j+w=4+z := @PROOF@
+
+theorem waiting (p z q : ℝ) (stay : q=p*z) (mass : 3*z+q=1) :
+    (1-p)*z+q=z ∧ (1-p)*z+p*z=z ∧ (3+p)*q=p := @PROOF@
+
+theorem contrast (t x : ℝ) :
+    (1/7 : ℝ)*(1/3)*(((1+t^2)/4+t*x/2)-((1+t^2)/4-t*x/2))=t*x/21 := @PROOF@
+
+theorem distance (x y q : ℝ) :
+    x-y ≤ |x-q|+|y-q| := @PROOF@
+
+theorem threshold (α M : ℝ) (hm : 0 < M)
+    (gain : 1 ≥ α*(2*M+4)) : α ≤ 1/(2*M+4) := @PROOF@
+
+end Buffer498

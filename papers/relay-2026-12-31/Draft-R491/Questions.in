@@ -1,0 +1,71 @@
+import Mathlib.Data.Finset.Max
+import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Algebra.Module.Basic
+import Mathlib.Algebra.Ring.Basic
+import Mathlib.Tactic.NoncommRing
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Tactic.Ring
+
+namespace Cancel491
+
+theorem first {K : Type} [Field K] (b z : ℝ → K) (s : Finset ℝ) (a c : ℝ)
+    (ha : a ∈ s) (hmin : ∀ i ∈ s, a ≤ i)
+    (hz : ∀ j : ℝ, j < c → z j = 0) :
+    (∑ i ∈ s, b i * z (a+c-i)) = b a * z c := @PROOF@
+
+theorem cancel {K : Type} [Field K] (b x y : ℝ → K) (s t : Finset ℝ)
+    (hs : s.Nonempty) (hb : ∀ i ∈ s, b i ≠ 0)
+    (ht : ∀ j : ℝ, x j ≠ y j → j ∈ t)
+    (eq : ∀ r : ℝ, (∑ i ∈ s, b i * x (r-i)) = ∑ i ∈ s, b i * y (r-i)) :
+    x = y := @PROOF@
+
+end Cancel491
+
+namespace Lock491
+
+theorem fixedCorner {A : Type} [Ring A] (P X : A)
+    (idem : P*P=P) (comm : P*X=X*P) (corner : P*X=X) (off : X*P=0) :
+    X = 0 := @PROOF@
+
+theorem vanish {A : Type} [Ring A] (T : A → A) (P : A)
+    (B : ℕ → A) (L U : ℕ → ℕ → A → A)
+    (idem : P*P=P) (central : ∀ X, T X = X → P*X = X*P)
+    (off : ∀ n, P*B n = B n ∧ B n * P = 0)
+    (l0 : ∀ n i, L n i 0 = 0) (u0 : ∀ n i, U n i 0 = 0)
+    (law : ∀ n, B n + (∑ i ∈ Finset.range n, L n i (B i)) =
+       T (B n) + (∑ i ∈ Finset.range n, U n i (B i))) :
+    ∀ n, B n = 0 := @PROOF@
+
+theorem noInterference {A : Type} [Ring A] (P X : A)
+    (left : P*X*(1-P)=0) (right : (1-P)*X*P=0) : P*X=X*P := @PROOF@
+
+end Lock491
+
+namespace Station491
+
+theorem preserved {I : Type} [Fintype I] {M : Type} [AddCommMonoid M]
+    (step : M →+ M) (σ : I → M) (shift : Equiv.Perm I)
+    (move : ∀ j, step (σ j) = σ (shift j)) :
+    step (∑ j, σ j) = ∑ j, σ j := @PROOF@
+
+theorem spread {p r q e : ℝ} (po : p ≤ 1) (he : 0 ≤ e)
+    (rp : 0 ≤ r) (rq : r ≤ 1) (quality : p - e ≤ q) :
+    p - (r+e) ≤ (1-r)*q := @PROOF@
+
+theorem cell {J : Type} (s : Finset J) (n : ℝ) (p t : J → ℝ)
+    (ht : (∑ j ∈ s, t j) = n)
+    (upper : ∀ j ∈ s, p j ≤ n * t j) :
+    (∑ j ∈ s, p j) ≤ n^2 := @PROOF@
+
+theorem clusters {I J : Type} (u : Finset I) (s : Finset J)
+    (n : I → ℝ) (p t : I → J → ℝ)
+    (ht : ∀ i ∈ u, (∑ j ∈ s, t i j) = n i)
+    (upper : ∀ i ∈ u, ∀ j ∈ s, p i j ≤ n i * t i j) :
+    (∑ i ∈ u, ∑ j ∈ s, p i j) ≤ ∑ i ∈ u, (n i)^2 := @PROOF@
+
+theorem equalized (x y : ℝ) (h : x = y) : (x+(1-y))/2 = 1/2 := @PROOF@
+
+end Station491

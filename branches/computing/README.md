@@ -1,5 +1,19 @@
 # Computing · Which parts of the past still matter?
 
+## 31 December 2026 · Applied results at R500
+
+When can the same visible record hide different answers? Four implementations give different ways of testing that question. These are public proposals. The maintainers decide whether to accept them. A passing software test provides evidence about the program under test.
+
+| Project | Lost distinction | Check and status at submission |
+|---|---|---|
+| [netCDF-C #3517](https://github.com/Unidata/netcdf-c/pull/3517) | A short variable on a longer shared dimension needs missing values in the correct columns of every row. | Two-row regression and 81 selected serial tests. Submitted for review. |
+| [QuSpin #781](https://github.com/QuSpin/QuSpin/pull/781) | The number of states in a batch differs from the dimension of each reduced matrix. | Dense reference and solver selection checks. Submitted for review. |
+| [fsspec #2708](https://github.com/fsspec/filesystem_spec/pull/2708) | A short nonempty read need not indicate the end of a stream. | In a local synthetic test, 7,732 discrepancies in 15,000 capped reads fell to zero. Submitted for review. |
+| [TensorCircuit-NG #318](https://github.com/tensorcircuit/tensorcircuit-ng/pull/318) | Different letter cases can identify the same measurement bin. Counts must add. | Focused tests only. Draft pending full checks. |
+
+Code, checks and contribution text were prepared with OpenAI Codex. [ClickHouse driver #538](https://github.com/mymarilyn/clickhouse-driver/pull/538) remains a draft after focused live-server checks found and corrected two missing-time cases. The counts further down describe earlier dated snapshots.
+
+
 A moving average should forget a number once it leaves the window. A scheduler should remember a running job when a worker changes capacity. **The next question decides which history has to survive.**
 
 [Run the two examples](memory.py) · [R42 · What a fresh experiment cannot tell you](../../papers/measure-2026-12-24/R42/README.md) · [R326 · Can two readings share a history?](../../papers/relay-2026-12-28b/R326.md) · [Branch contract](../../docs/branch-contract.md)

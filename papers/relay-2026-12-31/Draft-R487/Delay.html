@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Three readings, one forecast · Bounded Observer 487</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf9f4;color:#132d35;font:17px/1.47 system-ui,sans-serif}
+main{width:min(1040px,94%);margin:0 auto;padding:30px 0 60px}header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{padding-bottom:14px;border-bottom:1px solid #aabab8}header strong{letter-spacing:.12em;font-size:.74rem;text-transform:uppercase}header span,.caption,small{font-size:.86rem;color:#455e64}
+h1,h2{font-family:Georgia,serif;line-height:1.1;font-weight:400;margin:.6em 0 .25em}h1{font-size:clamp(2.1rem,5.8vw,4.15rem);letter-spacing:-.045em}h2{font-size:1.55rem}p{max-width:76ch;margin:.65em 0 1em}
+.panel{border-radius:12px;padding:clamp(16px,3vw,30px);background:#0b333c;color:#f8fbf5}.panel p{margin:.3em 0;font-size:.92rem;color:#c8ded8}
+.panel h2{margin:0}.panel .line{align-items:flex-end;margin-bottom:12px}
+.panel output{color:#f3c67a;font-weight:650}.plot{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;margin:14px 0 8px}
+.slot{text-align:center;font-size:.82rem;color:#cce1e4;min-width:0}.well{display:flex;align-items:flex-end;height:155px;margin:8px auto;background:#1a444d;width:min(70%,48px);border-radius:5px;position:relative}
+.bar{border-radius:4px 4px 1px 1px;width:100%;background:#eeb65b;min-height:2px}
+.given{background:#7bdccd}.slot b{font-weight:500;color:white;font-variant-numeric:tabular-nums}
+.legend{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;font-size:.86rem;padding-top:10px}.legend span:before{content:'● ';color:#7bdccd}.legend span+span:before{color:#eeb65b}
+.change{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px}
+.box{border-top:2px solid #1d454e;padding:6px 0 0}
+select{background:#fff;color:#13343c;border:1px solid #8fada8;border-radius:6px;padding:8px;font:inherit;max-width:100%}
+label{font-weight:600;font-size:.92rem}input{accent-color:#136b62;width:100%;height:26px;margin:8px 0}
+.num{font-size:clamp(1.95rem,4vw,3rem);font-weight:620;letter-spacing:-.05em;font-variant-numeric:tabular-nums;color:#106456;display:block}
+a{color:#075e58;text-underline-offset:3px}nav{margin-top:20px;justify-content:flex-start;gap:22px;font-size:.9rem}
+details{margin-top:18px;border-top:1px solid #aabab8;padding-top:14px}summary{font-weight:620;cursor:pointer}
+@media(max-width:630px){.change{grid-template-columns:1fr}.slot{font-size:.72rem}.plot{gap:0}.well{height:125px}.legend{gap:10px;font-size:.78rem}.panel{padding:16px 9px}.panel .line,.panel p{padding:0 7px}main{padding-top:12px}}
+</style></head>
+<body><main>
+<header><strong>Bounded Observer &nbsp; / &nbsp; R487</strong><span>Model predictions · No laboratory data</span></header>
+<h1>Three readings, one forecast</h1>
+<p>Send one signal through a device, wait, then send its partner. How often does the pair lose its original link, the singlet? Start with the three teal bars. Under the assumptions below, they fix the whole gold curve.</p>
+<section class="panel"><div class="line"><h2>Chance of losing the singlet</h2><output>Ideal clock</output></div>
+<div id="plot" class="plot" aria-label="Ideal escape probability by elapsed ticks"></div>
+<div class="legend"><span>Inputs at 0, 1, 2 ticks</span><span>Predictions at 3 to 8 ticks</span></div>
+<p>Each number under a bar is the delay in ticks. A full bar means certainty. Percentages are rounded for display.</p>
+</section>
+<div class="change">
+<section class="box"><h2>How precise are the inputs?</h2>
+<p>Give each of the three true input probabilities an interval around its ideal value.</p>
+<label for="radius">Maximum error per input</label><br>
+<select id="radius">
+<option value="0">Exact probabilities</option><option value="0.000001">0.0001 percentage point</option>
+<option value="0.00001">0.001 percentage point</option><option value="0.0001">0.01 percentage point</option>
+<option value="0.001" selected>0.1 percentage point</option><option value="0.01">1 percentage point</option><option value="0.02">2 percentage points</option></select>
+<p>Minimum four-tick escape guaranteed by this bound</p>
+<output id="value" class="num" aria-live="polite"></output>
+<p class="caption" id="precision"></p>
+</section>
+<section class="box"><h2>What stays undetermined?</h2>
+<p>Keep the ideal inputs. Send two pairs across the same wait. Adjust their disagreement at one tick.</p>
+<div class="line"><label for="d">One-tick disagreement</label><output id="first"></output></div>
+<input type="range" id="d" min="0" max="25" value="12.5" step=".5">
+<p>Chance the pairs disagree at two ticks</p>
+<output id="second" class="num" aria-live="polite"></output>
+<p class="caption">Every slider position is achievable in a finite device with the same single-pair curve. The two-pair test reveals a difference that timing one pair can never detect.</p>
+</section></div>
+<details open><summary>What makes those predictions valid?</summary>
+<p>A finite hidden register starts completely mixed. There is a fixed reversible visit and a fixed reversible tick. The observer supplies a singlet, preserves the carriers, sets the delays and reads singlet membership. With imperfect inputs the displayed bound averages equally over two ordinary visits or two inverse visits in each trial. Reversal is an extra control unless the visit is its own inverse.</p>
+<p>For exact inputs the hidden tick phases form pairs 45 degrees apart. A classical cyclic counter has this structure too. To expose the cost of the clock, let both carriers run freely alongside the register and require visits to conserve their total energy. Under those different controls waiting has no effect.</p></details>
+<details><summary>How the numbers are calculated</summary>
+<p>At delay n the ideal probability is sin²(nπ/8). If the common input error is e in probability units, the four-tick bound is max(0, 1 − (2A+B−1)e) with A = 6+4√2 and B = 16+12√2. The hidden fraction uses the separate stability formula at 10% relative phase tolerance with ε ≤ (2A+B)e. Lower percentages are rounded down. The two-pair law gives twice the one-tick disagreement at two ticks.</p></details>
+<nav><a href="Main.md">Written proof</a><a href="Near.md">Precision limits</a><a href="Resource.md">Energy cost</a><a href="README.md">Study guide</a></nav>
+<noscript>Enable JavaScript for the controls. The exact three inputs of zero, (2−√2)/4 and one half imply certainty at four ticks.</noscript>
+</main><script>
+const el=id=>document.getElementById(id);
+for(let n=0;n<=8;n++){
+ const p=100*Math.sin(n*Math.PI/8)**2;
+ const div=document.createElement('div');div.className='slot';
+ div.innerHTML='<b>'+Number(p.toFixed(1))+'%</b><div class="well"><div class="bar '+(n<3?'given':'')+'" style="height:'+p+'%"></div></div>'+n;
+ el('plot').append(div);
+}
+const pct=x=>(Math.floor(Math.max(0,x)*10000)/100).toFixed(2)+'%';
+function update(){
+ const e=Number(el('radius').value),A=6+4*Math.SQRT2,B=16+12*Math.SQRT2;
+ el('value').value=pct(1-(2*A+B-1)*e);
+ const ep=(2*A+B)*e,K=16*(1-Math.SQRT1_2)/(16*(1-Math.SQRT1_2)-4);
+ const q=1-Math.sqrt((1+K)*ep)-K*ep/.01;
+ el('precision').textContent=q>=.0001?'At least '+pct(q)+' of hidden levels can be paired within 10% of a 45° separation.':'The bound on hidden pairings gives no positive percentage at this precision. The forecast and the internal claim need different evidence.';
+ const d=Number(el('d').value);el('first').value=d+'%';el('second').value=(2*d).toFixed(1)+'%';
+}
+el('radius').onchange=update;el('d').oninput=update;update();
+</script></body></html>

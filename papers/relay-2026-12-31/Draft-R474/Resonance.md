@@ -1,0 +1,108 @@
+# How a sign changes transmission
+
+**R474 · [The measuring device](Main.md) · [Transfer calculation](chain.py) · [Numbers](chain.txt) · [Selected algebra](Mirror.lean)**
+
+This section explains the design. The [finite certificate](Finite.md) proves the quoted success probabilities independently of the stationary approximation.
+
+## 1. The spatial equation inside a tick
+
+Use Pauli matrices $X,Y,Z$ and choose
+$$
+ \Gamma_1=Y\otimes X,\quad \Gamma_2=Y\otimes Y,\quad
+ \Gamma_3=Z\otimes I,\quad \Gamma_4=Y\otimes Z,\quad \chi=X\otimes I .
+$$
+With $T_1=T_2=I$, the second spin's $Z$ sign $s$ is conserved. In the lifted ring let the phase at site $z$ be $\phi_z$. Write $B=2-\cos\phi_z$, $d=s\sin\phi_z$. For the two remaining components, $8H\psi=E\psi$ means
+$$
+ E u_z=d u_z+Bv_z-v_{z+1},\qquad
+ E v_z=B u_z-dv_z-u_{z-1}.
+$$
+Since $B\ge1$ and $B^2+d^2=4B-3$, the transfer from $(u_{z-1},v_z)$ to $(u_z,v_{z+1})$ is
+
+```math
+ M(B,d)=\frac1B\begin{pmatrix}1&E+d\\d-E&4B-3-E^2\end{pmatrix},
+ \qquad \det M=1 .
+```
+
+In a zero-phase lead take $`0<k<\pi`$, $E=2\sin(k/2)$, $b=i e^{ik/2}$. The columns of $Q=((1,b)^t,(1,\bar b)^t)$ have transfer eigenvalues $e^{ik},e^{-ik}$. For any real determinant-one product $C$ through the device,
+
+```math
+ Q^{-1} C Q=\begin{pmatrix}\alpha&\bar\beta\\\beta&\bar\alpha\end{pmatrix},
+ \qquad |\alpha|^2-|\beta|^2=1 .
+```
+
+An incident wave of unit amplitude on the left with no return from the right has $r=-\beta/\bar\alpha$, $t=1/\bar\alpha$. The identical leads and equal opposite flux magnitudes give transmission $\mathcal T=1/|\alpha|^2$. One cell in isolation has the same transmission for either sign. In fact
+$$
+ \beta=b[d+2i(B-1)/\cos(k/2)]/B .
+$$
+The phase, lost in this intensity, matters when other cells are present.
+
+This transfer calculation belongs to the full tick. For $h=E/8$ the span of $V\psi,SV\psi$ is invariant. The two multipliers of $W$ are $e^{\pm i\theta(h)}$, $\theta(h)=\arccos((1+h)/2)$. Choose $e^{i\theta}$ for the right-moving branch. Its group velocity is $-\partial_k\theta(E/8)>0$. The lift of a wave is a fixed linear combination of $V\psi$ and $SV\psi$ with coefficients depending only on $h$. This follows directly from the [two coefficient equations](Finite.md). In a free lead the inner product of these two unit-spinor columns at each momentum is $h$. The normalization is identical on both sides and for the two propagation directions. Since the lift is local it leaves the asymptotic scattering ratios unchanged.
+
+## 2. A fixed alphabet with a variable number of cells
+
+Fix $k=\pi/2$, $s=+1$ and $\cos\mu=2/3$. The lead and signed transfers are
+
+```math
+ A=\begin{pmatrix}1&\sqrt2\\-\sqrt2&-1\end{pmatrix},\quad
+ P=\frac14\begin{pmatrix}3&3\sqrt2+\sqrt5\\-3\sqrt2+\sqrt5&1\end{pmatrix},\quad
+ M=\frac14\begin{pmatrix}3&3\sqrt2-\sqrt5\\-3\sqrt2-\sqrt5&1\end{pmatrix}.
+```
+
+Here $P$ denotes a positive cell. Put $J=AP$. Direct multiplication gives
+
+```math
+ A^2=P^3=-I,\qquad J^{-1}=P^2A,\qquad
+ \mathrm{tr}\,J=-5/2,\qquad \mathrm{spec}\,J=\{-2,-1/2\}.
+```
+
+Prepare the following word from left to right. Parentheses indicate repeated cells. Every cell evolves by the same rule.
+
+~~~text
+(+ 0) repeated n times, 0 0, unknown sign, 0 0, + +, (0 + +) repeated n times
+~~~
+
+Later sites multiply on the left. The input is separated from both neighbours by zeros, so the magnitudes of all adjacent phase changes agree between the alternatives. The product is
+
+```math
+ J^{-n}P^2 A^2 M_\sigma A^2 J^n =
+ \begin{cases}
+ -I & \sigma=+,\\
+ -J^{-n} D J^n & \sigma=-,\quad D=P^{-1}M .
+ \end{cases}
+```
+
+An even and equal number of zeros on each side of the unknown sign can replace the two gaps at this frequency. This can move the source farther from the first detector. It does not promise unchanged finite-packet performance.
+
+## 3. The amplification factor
+
+A common minus sign does not change transmission. For $C_n=J^{-n} D J^n$ we have $`\mathrm{Re}\,\alpha_n=\mathrm{tr}\,D/2=13/8`$ and $`y_n=\mathrm{Im}\,\alpha_n=-\mathrm{tr}(A C_n)/2`$, since the free eigenvalues at this frequency are $i,-i$. The eigenvalues of $J$ imply a linear combination of $4^n,4^{-n},1$ for every entry of $C_n$. To check the coefficients use the spectral projectors $L=-(2J+I)/3$ at $-2$ and $R=I-L$ at $-1/2$. Then
+$$
+ C_n=LDL+RDR+4^n RDL+4^{-n}LDR .
+$$
+Substitution gives
+$$
+ y_n=\frac{25}{36}
+   -\left(\frac59+\frac{\sqrt{10}}3\right)4^n
+   +\left(\frac{\sqrt{10}}{12}-\frac5{36}\right)4^{-n}.
+$$
+Equivalently $16y_{n+2}=68y_{n+1}-16y_n-25$ with $y_0=-\sqrt{10}/4$, $y_1=-(25+21\sqrt{10})/16$. The recurrence gives $y_{n+1}\le4 y_n$ by induction, and $y_1<-4$. Consequently
+$$
+  \boxed{\mathcal T_+=1,\qquad
+    \mathcal T_-=\big[(13/8)^2+y_n^2\big]^{-1}<16^{-n}\quad (n\ge1).}
+$$
+The [Lean file](Mirror.lean) checks noncommutative cancellation and the estimate from the scalar recurrence. [Exact arithmetic](chain.py) checks matrix products in the field generated by $\sqrt2$ and $\sqrt5$ at the reported depths. The detuning comparisons are numerical.
+
+| Repetition count | Pattern length | Transmission when changed |
+|---:|---:|---:|
+| 1 | 12 | 0.02834558 |
+| 2 | 17 | 0.00158667 |
+| 3 | 22 | 0.00009549 |
+| 5 | 32 | 0.0000003684 |
+
+## 4. What the limit costs
+
+At fixed depth the coefficients are smooth near the chosen wave number. The free lead vectors are nonsingular there and $|\alpha|\ge1$. A smooth incoming band can therefore make the integrated probabilities arbitrarily close to the displayed monochromatic values. To see this directly, superpose the lifted scattering solutions with a smooth envelope supported in a small interval where the group speed has a positive lower bound. At early negative times the reflected wave on the left and the transmitted wave on the right have no stationary phase there. Repeated integration by parts gives bounds of every inverse power in $1+|z|+|t|$ on these wrong half-lines. The same holds for the incident wave on the left at late positive times. Contributions on the finite device vanish as well. The retained outgoing norms follow by Fourier isometry. Truncating a common early incident packet and placing the ring seam beyond the finite propagation range preserves the comparison to arbitrary norm accuracy for any selected finite late window. This argument takes the packet and room sizes to infinity **at fixed depth**. It is not a uniform throughput estimate.
+
+At depth three a wave-number error of 0.001 already brings matched transmission down to about 0.532. At 0.01 it is about 0.012. Exponential rejection of the changed sign is accompanied by a serious preparation requirement. For a normalized packet inside $L$ consecutive sites, even with finite internal spin, the spectral weight inside an interval of length $b$ is at most $Lb/(2\pi)$ by Cauchy–Schwarz. A narrow incident spectrum needs room.
+
+For earlier scattering analyses of quantum walks see [Komatsu, Konno, Morioka and Segawa](https://arxiv.org/abs/1912.11555). The frequency, preparation, phase angle and arranged word here are design choices. Nothing in the exchange law alone selects them.

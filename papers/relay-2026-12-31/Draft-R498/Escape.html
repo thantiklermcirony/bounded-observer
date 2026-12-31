@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two readings from the same 48 states · R498</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f4ef;color:#152c35;font:17px/1.52 system-ui,sans-serif}
+main{max-width:850px;margin:0 auto;padding:clamp(1.1rem,5vw,4rem)}
+header{font:600 .85rem system-ui;letter-spacing:.11em;color:#27615d}
+h1{font:500 clamp(2rem,6vw,3.8rem)/1.02 Georgia,serif;letter-spacing:-.03em;margin:.55em 0}
+a{color:#135b62} label{font-weight:650}
+input{width:100%;accent-color:#195c59;min-height:40px;cursor:pointer}
+section{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));margin:1rem 0}
+article{background:#fff;border:1px solid #d5dbd6;border-radius:12px;padding:1.15rem}
+h2{font-size:1rem;margin:0} strong{display:block;font:500 2.2rem Georgia;margin:.4em 0}
+.track{background:#eeefeb;height:.55rem;border-radius:10px}
+.track div{background:#0f726d;height:100%;border-radius:10px}
+article+article .track div{background:#a54a1e}
+small{font-size:.85rem} .note{border-left:3px solid #a54a1e;padding-left:1rem}
+</style>
+<main>
+<header>BOUNDED OBSERVER / R498</header>
+<h1>How much signal escapes?</h1>
+<p>A three-level input visits a reference with 48 states. Vary the interaction strength in the two experiments below. The reference preparations differ.</p>
+<label for="strength">Strength <i>t</i> = <output id="val" for="strength"></output></label>
+<input id="strength" type="range" min="0" max="160" step="1" value="80">
+<section aria-live="polite">
+<article><h2>Forbidden coherence</h2><strong id="amp"></strong>
+<div class="track" aria-hidden="true"><div id="ba"></div></div>
+<p>Absolute value of the output matrix entry between levels 1 and 0. The input contains only levels 0 and 2.</p></article>
+<article><h2>Binary row difference</h2><strong id="diff"></strong>
+<div class="track" aria-hidden="true"><div id="bd"></div></div>
+<p>Change in the probability of answering plus between the two sign messages. Accuracy with equal priors is <b id="acc"></b>.</p></article>
+</section>
+<small>Each bar uses a scale of 0 to 0.013 in its own units. Values follow the closed formulas.</small>
+<p class="note">In each experiment, halving a sufficiently small strength roughly halves the response. The size of the marginal disturbance scales as the sixth power of the strength. Its coefficient differs between experiments.</p>
+<p><a href="Small.md">Calculation</a> · <a href="device.txt">Six matrix checks</a> · <a href="README.md">Guide</a></p>
+<small>Idealized quantum model. No experimental data.</small>
+</main>
+<script>
+const el = id => document.getElementById(id);
+function redraw(){
+ const t=Number(el('strength').value)/1000, s=t*t;
+ const b=t*(1-s/2)*(1+Math.sqrt(1-2*s))/(18*Math.SQRT2);
+ const d=t*(1-s/2)/15;
+ el('val').textContent=t.toFixed(3);
+ el('amp').textContent=b.toFixed(7);
+ el('diff').textContent=d.toFixed(7);
+ el('acc').textContent=((1+d)*50).toFixed(4)+'%';
+ el('ba').style.width=(100*b/.013)+'%';
+ el('bd').style.width=(100*d/.013)+'%';
+}
+el('strength').addEventListener('input',redraw);
+redraw();
+</script>
+</html>

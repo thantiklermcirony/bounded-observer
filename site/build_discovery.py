@@ -39,12 +39,22 @@ import relay363 as records363
 from formulas import with_dollars
 
 BUILT_BY = {p+".html":"build_programme.py" for p in ("index","project","labs","papers","history","claims","proofs","perspective","observer","echo","records")}
+BUILT_BY["records500.html"]="build_records500.py"
 BUILT_BY["evidence.html"]="build_evidence.py"
 BUILT_BY["ida-silence.html"]="build_observation.py"
 # Read current limits before the original release. Keep model context concise.
 WHOLE = [
-    ("Finite rescue windows · Accepted hypothesis article", "docs/finite-rescue-windows.md"),
     ("Current orientation", "README.md"),
+    ("R500 · Feedback after the guess", d.FEEDBACK + "Draft-R500/Feedback.md"),
+    ("R500 · Verification scope", d.FEEDBACK + "Draft-R500/Kernels.md"),
+    ("R495 · One bit after the guess", d.FEEDBACK + "Draft-R495/Labels.md"),
+    ("R495 · Accuracy certificate", d.FEEDBACK + "Draft-R495/Certificate.md"),
+    ("R494 · Hidden answers", d.FEEDBACK + "Draft-R494/Turns.md"),
+    ("R496 · Uniform return bound", d.FEEDBACK + "Draft-R496/Uniform.md"),
+    ("R496 · The finite observation window", d.FEEDBACK + "Draft-R496/Tolerance.md"),
+    ("R486 · From paths to projections", d.FEEDBACK + "Draft-R486/Paths.md"),
+    ("R451 · One detector leaves a record for another", "papers/relay-2026-12-30b/Draft-R451/Relay.md"),
+    ("Finite rescue windows · Accepted hypothesis article", "docs/finite-rescue-windows.md"),
     ('What would a theory of everything have to show?', 'docs/programme-overview.md'),
     ('Computing · Which parts of the past still matter?', 'branches/computing/README.md'),
     *records363.documents(),
@@ -667,7 +677,8 @@ def llms_full():
     out = [f"# {d.NAME}: the key documents in one file", "",
            "> This file holds the key documents of The Bounded Observer in full, one after the other, as plain Markdown. It is for "
            "language models, and for anyone who wants to search all of it at once. "
-           f"This edition includes research through R451 on 30 December 2026. The original scientific releases retain their own dates. Independent review remains open.", "",
+           f"This edition includes selected research through R500 on {d.in_words(d.FEEDBACK_DAY)}. Dated studies retain their release dates. Independent review remains open.", "",
+           f"[Browse R452–R500]({d.BASE}records500.html) · [R412–R500 study files and checks]({d.RAW}{d.STUDIES})", "",
            f"Author: {d.AUTHOR}, ORCID {d.ORCID.rsplit('/', 1)[1]}, Independent Researcher, Melbourne, Australia. "
            f"Repository: {d.REPO}. Site: {d.BASE}. A short guide with links: {d.BASE}llms.txt. Text: CC BY 4.0.", "",
            d.MADE, "",

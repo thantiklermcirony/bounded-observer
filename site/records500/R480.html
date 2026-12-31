@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>A measurement without a clock · R480</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#152f39;--paper:#faf8f1;--cream:#efece1;--muted:#445e62;--a:#007567;--b:#a34521;--line:#c5cfc9}
+body{margin:0;color:var(--ink);background:var(--paper);font:17px/1.52 system-ui,sans-serif}
+main{max-width:1070px;margin:auto;padding:32px 32px 50px}
+header,footer,.row,nav,.controls{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{padding-bottom:16px;border-bottom:1px solid var(--ink)}
+header,footer,.tag,.label{font-size:12px;letter-spacing:.115em;font-weight:700;text-transform:uppercase}
+.tag,.label,footer{color:var(--muted)}
+h1,h2,.number{font:normal 50px/1.09 Georgia,serif;letter-spacing:-.035em;margin:22px 0 12px}
+h1{font-size:clamp(42px,5.8vw,66px)}h2{font-size:32px;margin:8px 0}
+p{margin:8px 0 18px;max-width:75ch}
+button{font:inherit;font-size:16px;font-weight:650;border:1px solid var(--line);color:var(--ink);background:transparent;border-radius:5px;padding:8px 16px;cursor:pointer;min-height:44px}
+[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:3px solid #c67715;outline-offset:4px}
+nav{justify-content:flex-start;margin:18px 0 22px;border-bottom:1px solid var(--line);gap:24px}
+nav button,nav [aria-pressed=true]{background:transparent;color:var(--muted);border:0;border-bottom:3px solid transparent;border-radius:0;padding:10px 0;font-size:17px}
+nav [aria-pressed=true]{color:var(--ink);border-color:var(--a)}
+.controls{padding:14px 0}.options{display:flex;gap:6px;flex-wrap:wrap}
+.panel{background:#fffefa;border:1px solid var(--line);border-radius:7px;padding:20px 24px}
+
+a{color:var(--a);text-underline-offset:3px}button:hover{border-color:var(--ink)}
+.pair,.scores{display:grid;grid-template-columns:1.2fr 1fr;gap:20px}
+.scores{grid-template-columns:1fr 1fr;gap:16px;margin:10px 0 15px}
+h2{font-size:clamp(28px,3.4vw,36px)}
+.lead{font:21px/1.45 Georgia,serif;max-width:64ch}
+.note{font-size:15px;color:var(--muted);line-height:1.5}
+.stage{margin:18px 0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px}
+.step{background:var(--cream);border-radius:5px;padding:12px}
+.step:nth-child(2){background:#e1ede8}
+.step strong{display:block;font-size:14px}
+.step small{display:block;color:var(--muted);font-size:13px;padding-top:6px}
+.number{font-size:clamp(34px,4.1vw,54px);font-variant-numeric:tabular-nums;margin:6px 0 8px}
+.label{letter-spacing:.07em}
+.box{font-size:14px;margin:12px 0;background:#f4f4ed;padding:12px;border-radius:5px;font-variant-numeric:tabular-nums;line-height:1.8}
+.track{height:9px;background:var(--cream);border-radius:8px;overflow:hidden;margin-top:8px}
+.track i{display:block;height:100%;background:var(--a)}
+#negative i{background:var(--b)}
+.data{margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+td,th{text-align:right;padding:10px 7px;border-bottom:1px solid var(--line)}
+td:first-child,th:first-child{text-align:left}
+th{font-size:13px;color:var(--muted)}
+.current{background:#e1ede8;font-weight:700}
+#next{margin-top:25px}
+input{display:block;accent-color:var(--a);width:100%;margin:6px 0;cursor:pointer;min-height:32px}
+footer{margin-top:34px;border-top:1px solid var(--line);padding-top:18px}
+svg{display:block;width:100%;height:auto;margin:5px 0 6px}
+.badge{font:bold 13px system-ui;padding:5px 10px;color:var(--a);background:#e1ede8;border-radius:4px;letter-spacing:.06em}
+@media(max-width:800px){.pair{grid-template-columns:1fr}main{padding:22px 18px}.panel{padding:18px}.stage{margin:14px 0}.step{padding:9px}.number{font-size:clamp(34px,7vw,48px)}}
+@media(max-width:445px){.stage{grid-template-columns:1fr}.step{display:flex;gap:8px;align-items:center;justify-content:space-between}.step small{padding:0}.panel{padding:15px}button{padding:7px 10px}.scores{gap:10px}.label{font-size:11px}.number{font-size:32px}.box{font-size:13px}table{font-size:14px}th,td{padding:10px 4px}.lead{font-size:19px}}
+
+h1{max-width:22ch}
+h2{font-size:clamp(25px,3vw,33px)}
+.pair{grid-template-columns:1.1fr 1fr}.panel{margin:14px 0 6px}
+.band{display:grid;grid-template-columns:repeat(25,1fr);height:21px;gap:2px;margin:9px 0 26px}
+.band i{background:#dfddd3;border-radius:2px;position:relative}.band .on{background:var(--a)}
+.band i.mid{background:#c9882e}
+.band i.active{outline:2px solid var(--ink);outline-offset:2px}
+.band .active:after{content:attr(data-pos);position:absolute;top:24px;left:50%;transform:translateX(-50%);font-size:12px;font-weight:700;font-style:normal}
+#list .row{align-items:baseline}.value{color:var(--a);font-weight:bold}
+.value.no{color:var(--b)}.pair .panel p:last-child{margin-bottom:0}
+#total{font-variant-numeric:tabular-nums;color:var(--a)}
+#toggle{margin:12px 0 6px}
+#explain{min-height:3em}
+#eq{font:normal clamp(29px,3.8vw,41px) Georgia,serif;letter-spacing:.01em;margin:20px 0;color:var(--a);font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+@media(max-width:850px){.pair{grid-template-columns:1fr;gap:3px}}
+@media(max-width:520px){nav{gap:15px}nav button{font-size:15px}h1{font-size:38px}.band{gap:1px}.band i.active{outline-offset:1px}.row{gap:6px}#list{font-size:15px}}
+</style><meta name="description" content="Change the number of comparisons and see when the relative motion of two hidden systems becomes visible.">
+<!-- discovery:start -->
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/records500/R480.html">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/records500/R480.html">
+<meta property="og:title" content="A measurement without a clock · R480">
+<meta property="og:description" content="Change the number of comparisons and see when the relative motion of two hidden systems becomes visible.">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="A measurement without a clock · R480">
+<meta name="twitter:description" content="Change the number of comparisons and see when the relative motion of two hidden systems becomes visible.">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta name="twitter:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/records500/R480.html",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/records500/R480.html",
+ "name": "A measurement without a clock · R480",
+ "description": "Change the number of comparisons and see when the relative motion of two hidden systems becomes visible.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ },
+ "dateModified": "2026-12-31"
+}
+</script>
+<!-- discovery:end -->
+</head>
+<body>
+<div role="navigation" aria-label="Study links" style="box-sizing:border-box;display:flex;gap:6px 22px;flex-wrap:wrap;align-items:center;padding:11px 4%;background:#123f38;font:500 15px/1.55 system-ui;margin:0 auto 12px"><a href="../records500.html#R480" style="color:#fff;text-decoration:underline;text-underline-offset:3px">← R480 in the directory</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-31/Draft-R480/README.md" style="color:#fff;text-decoration:underline;text-underline-offset:3px">Study guide</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-31/Draft-R480/Threshold.html" style="color:#fff;text-decoration:underline;text-underline-offset:3px">Original code</a></div>
+<main>
+<header><span>Bounded Observer &nbsp; · &nbsp; R480</span><span>Finite quantum model</span></header>
+<h1>What survives a missing clock?</h1>
+<p class="lead">A small quantum device couples a probe to a source. No one records how long they interact. How much can the reader learn, and what can they put back?</p>
+<nav aria-label="Experiments">
+<button id="one" aria-pressed="true">The hidden signs</button>
+<button id="two" aria-pressed="false">The recovery limit</button></nav>
+<section id="first">
+<p>Assume the reader can measure the spectrum of the whole device. The rule for choosing the reading time is unknown. Each trial starts with a fresh, independent probe and source pair.</p>
+<div class="pair">
+<div class="panel">
+<div class="label">Choose the hidden components</div>
+<h2>Two unseen arrows</h2>
+<p class="note">The other coordinates are zero in this example. You control the preparations. The reader sees only the record on the right or below.</p>
+<label for="s" class="row">Probe <strong id="sv"></strong></label>
+<input id="s" type="range" min="-10" max="10" step="1" value="10">
+<label for="g" class="row">Source <strong id="gv"></strong></label>
+<input id="g" type="range" min="-10" max="10" step="1" value="-10">
+<div class="options" id="toggle"><button id="both">Flip both</button><button id="single">Flip source</button><button id="zero">Zero probe</button></div>
+</div>
+<div class="panel" aria-live="polite">
+<div class="label">Joint record · ensemble mean</div>
+<h2>What the reader sees</h2>
+<div id="eq"></div>
+<div id="explain"></div>
+<button id="known" aria-pressed="false">Reveal probe to reader</button>
+<p class="note" id="decoded"></p>
+</div></div>
+<p class="note">The product is one of ten independent expectations, including normalization. The rest are fixed here. Flipping both components leaves the entire spectral distribution unchanged. A particular finite age distribution makes even the full output identical. <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-31/Draft-R480/Invariant.md">Check the symmetry proof</a>.</p>
+</section>
+<section id="second" hidden>
+<p>Now the reader knows that each age from zero to the last tick is equally likely. Compare two separate experiments, each using the same fixed turn. In the first, a fresh copy and age are drawn on every trial.</p>
+<div class="panel">
+<div class="row"><label for="n"><strong>Number of possible ages</strong></label><strong id="total"></strong></div>
+<input id="n" type="range" min="1" max="25" step="1" value="14">
+<div id="list" aria-live="polite">
+<div class="row"><span>Repeated copies · three display settings</span><span class="value" id="rank"></span></div><div id="rb" class="band" aria-hidden="true"></div>
+<div class="row"><span>One copy · known pure probe</span><span class="value" id="pure"></span></div><div id="pb" class="band" aria-hidden="true"></div>
+<div class="row"><span>One copy · full-rank mixed probe</span><span class="value" id="mix"></span></div><div id="mb" class="band" aria-hidden="true"></div>
+</div>
+<p class="note">The bars run from 1 to 25 ages. Green means all three coordinates are identifiable or exact recovery is possible with a success flag. Amber means only one coordinate combination is identifiable. Grey means neither criterion in that row is met.</p>
+<div class="options" id="pick"></div>
+</div>
+<div class="pair">
+<div class="panel"><div class="label">All outputs · one unknown copy</div><h2 id="head"></h2><p id="chance"></p><p class="note">The operation must preserve entanglement with an outside partner. The mixed probe has no accessible preparation label or purification.</p></div>
+<div class="panel"><div class="label">Display only · repeated copies</div><h2 id="cost"></h2><p id="task"></p><p class="note">The count concerns two signed Y alternatives with worst-case error below 1 in 50,000 under the specified trial rules. Estimating a general state can cost much more.</p></div>
+</div>
+<p class="note"><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-31/Draft-R480/Short.md">Read the statistical test</a> · <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-31/Draft-R480/Cut.md">Check the recovery limit</a> · <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-31/Draft-R480/Spin.md">Compare launch spins</a></p>
+</section>
+<footer><span>Daniel John Murray · Model predictions</span><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-31/Draft-R480/Main.md">Read the paper</a></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id), press=(b,x)=>b.setAttribute('aria-pressed',String(x));
+function show(first){press(el('one'),first);press(el('two'),!first);el('first').hidden=!first;el('second').hidden=first}
+el('one').onclick=()=>show(true);el('two').onclick=()=>show(false);
+let known=false;
+function fmt(x){return (x>0?'+':'')+x.toFixed(2).replace('-','−')}
+function signs(){
+ let s=Number(el('s').value)/10,g=Number(el('g').value)/10,v=s*g;
+ el('sv').textContent=fmt(s);el('gv').textContent=fmt(g);
+ el('eq').textContent='Product  '+fmt(v);
+ el('explain').textContent=v>0?'The two signs agree.':v<0?'The signs are opposite.':'At least one component is zero.';
+ press(el('known'),known);el('known').textContent=known?'Hide probe from reader':'Reveal probe to reader';
+ el('decoded').textContent=known?(s?'The reader knows the probe is '+fmt(s)+'. Dividing the product by this gives a source component of '+fmt(v/s)+'.':'A calibrated zero leaves this source coordinate hidden.'): 'With the probe hidden, the reader cannot determine the source sign. Try flipping both.';
+}
+for(const id of ['s','g'])el(id).oninput=signs;
+el('both').onclick=()=>{for(const id of ['s','g'])el(id).value=-el(id).value;signs()};
+el('single').onclick=()=>{el('g').value=-el('g').value;signs()};
+el('zero').onclick=()=>{el('s').value=0;signs()};
+el('known').onclick=()=>{known=!known;signs()};signs();
+const trials={11:'41,955',13:'74,879',14:'93,769',23:'3,832'};
+function draw(){
+ const n=Number(el('n').value);
+ el('total').textContent=n===1?'1 age · tick 0':n+' ages · ticks 0–'+(n-1);
+ function label(id,t,good){el(id).textContent=t;el(id).classList.toggle('no',!good)}
+ label('rank',(n<4?0:n===4?1:3)+' of 3 coordinates',n>=5);
+ for(const [id,lim] of [['pure',13],['mix',6]])label(id,n<=lim?'Possible':'Impossible',n<=lim);
+ for(const [id,lim] of [['rb',5],['pb',13],['mb',6]]){
+ let bar=el(id);bar.replaceChildren();
+ for(let k=1;k<=25;k++){
+ const cell=document.createElement('i');cell.dataset.pos=k;
+ cell.className=id==='rb'?(k>=5?'on':k===4?'mid':''):(k<=lim?'on':'');
+ if(k===n)cell.classList.add('active');bar.append(cell);
+ }}
+ for(const b of el('pick').children)press(b,Number(b.textContent)===n);
+ el('head').textContent=n<=6?'Both launches work':n<=13?'The probe matters':'No exact recovery';
+ el('chance').textContent=n===13?'With the first pure launch spin, the highest success probability is about 9.936%. One more possible age takes that chance to zero.':n<=6?'There is a way to restore any input with a positive chance of success in each preparation class.':n<=13?'A known pure spin allows some exact success. A full-rank mixture with no accessible label prevents it.':'Even a reader holding every output cannot restore an arbitrary qubit with positive probability. This result concerns perfect recovery.';
+ el('cost').textContent=trials[n]?trials[n]+' trials':n<5?'No distinction':'All coordinates visible';
+ el('task').textContent=trials[n]?'Minimum fixed budget for the two alternatives at this width. '+(n===23?'No other zero-start width can lower the budget with these three settings.':'Compare the same task at 23 ages.'):n<5?'The two signed Y alternatives have identical display statistics.':'At this width the three exact means identify the initial source. Choose 11, 13, 14 or 23 for a certified two-state trial count.';
+}
+for(const k of [4,5,6,7,11,13,14,23]){let b=document.createElement('button');b.textContent=k;b.onclick=()=>{el('n').value=k;draw()};el('pick').append(b)}
+el('n').oninput=draw;draw();
+</script></body></html>

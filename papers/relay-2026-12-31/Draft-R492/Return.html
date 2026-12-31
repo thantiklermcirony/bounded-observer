@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How much can a clock tell you twice?</title>
+<style>*{box-sizing:border-box}body{margin:0 auto;padding:clamp(14px,4vw,55px);background:#f7f5ee;color:#18343d;font:17px/1.52 system-ui;max-width:950px}header{padding-top:16px;border-top:5px solid #135e61}small{font-weight:600;letter-spacing:.07em}h1{font:clamp(32px,5vw,51px)/1.08 Georgia;margin:.38em 0}section{border:1px solid #c6d3ce;background:white;padding:clamp(14px,3vw,32px);border-radius:10px}nav, .row{display:flex;flex-wrap:wrap;gap:16px}label,article{flex:1;min-width:min(216px,100%)}label{font-size:16px;font-weight:500}input{width:100%;accent-color:#165f5c;display:block;margin:12px 0}output{font-weight:650;font-variant-numeric:tabular-nums}article output{font-size:clamp(24px,4vw,35px);display:block}article:nth-child(1){color:#026659}article:nth-child(2){color:#8b4319}a{color:#105e69}#track{height:17px;background:#e1e8e8;border-radius:4px;margin-top:20px;position:relative}#low,#high{position:absolute;height:100%;background:#0c7c70;border-radius:4px}#high{background:#f4d6b3;border-right:3px solid #984822}#axis{display:flex;justify-content:space-between;color:#445763;font-size:14px;padding-top:4px}p{max-width:75ch}footer{font-size:15px}button{background:#edf7f5;color:#15525a;border:1px solid #a8c5c1;border-radius:5px;padding:8px;font:inherit;cursor:pointer}</style>
+<header><small>BOUNDED OBSERVER &nbsp;·&nbsp; R492</small>
+<h1>How much can you learn while giving a clock back?</h1>
+<p>A message starts at one of two ends of a four-site chain. You must guess which end. If your pure reference has to pass a perfect return test, you can only guess. Allow a little damage and the answer depends on how many energies the reference occupies.</p></header>
+<section>
+<div class="row"><label>Occupied energies · <output id="levels"></output><input id="m" type="range" min="2" max="12" value="2"></label>
+<label>Maximum failure rate · <output id="loss"></output><input id="p" type="range" min="2" max="12" value="4" step=".1"></label></div>
+<div class="row" aria-live="polite"><article>Achievable with one design<output id="ach"></output></article><article>Upper bound on accuracy<output id="cap"></output></article></div>
+<div id="track"><div id="high"></div><div id="low"></div></div>
+<div id="axis"><span>50% · guessing</span><span>75%</span><span>100%</span></div>
+<p>The green segment shows a specific rotation. The amber segment marks the remaining uncertainty about the best design. A ceiling at 100% gives no useful restriction.</p>
+<p>At small loss, the optimal advantage over guessing scales as the loss raised to <output id="power"></output>, up to factors that can depend on the level count. The two curves need not agree on those factors.</p>
+<nav><button id="example">Two energies, 1 in 10,000</button><button id="tight">Four energies, 1 in a million</button></nav></section>
+<footer><p>Model estimates using floating arithmetic. Equal input odds, exact additive conservation and a pure independent reference. The loss is the chance that a test against the initial state fails. Each reading starts fresh. No trials are discarded.</p>
+<nav><a href="Test.md">Certified ceilings</a><a href="Sharp.md">Why the powers change</a><a href="Robust.md">If conservation is approximate</a><a href="README.md">Guide</a></nav></footer>
+<script>
+const $=id=>document.getElementById(id)
+function draw(){
+ const m=+$('m').value,e=10**(-Number($('p').value)),a=(5-Math.sqrt(5))/20,b=.5-a,g=2**(2-m),p=1/(4-g)
+ let left=0,right=1
+ for(let j=0;j<64;j++){
+  let beta=(left+right)/2,H=0
+  for(let k=0;k<m&&H<1;k++)H=2*H+(2*e*(1+H)+2*Math.sqrt(2*e*H))/beta
+  if(H>=1)left=beta
+  else right=beta
+ }
+ const upper=Math.min(1,2*Math.sqrt(right)+e)
+ const t=Math.min(a,(2*e/(1+(m-1)/(2*a)))**p)
+ let Z=0,last
+ for(let j=0;j<m;j++){last=t**(g*(2**j-1));Z+=last}
+ const lower=Math.sqrt(2*b)*t*(1-last/Z)
+ $('levels').value=m
+ $('loss').value=e.toExponential(2)
+ $('power').value=(2**(m-2))+'/'+(2**m-1)
+ $('ach').value=(50*(1+lower)).toFixed(6)+'%'
+ $('cap').value=(50*(1+upper)).toFixed(6)+'%'
+ $('low').style.width=(lower*100)+'%'
+ $('high').style.width=(upper*100)+'%'
+}
+function preset(m,p){$('m').value=m;$('p').value=p;draw()}
+$('example').onclick=()=>preset(2,4)
+$('tight').onclick=()=>preset(4,6)
+$('p').oninput=$('m').oninput=draw
+draw()
+</script></html>

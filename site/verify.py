@@ -219,6 +219,8 @@ def validate():
     run('branches/computing/pair.py')
     run('branches/computing/warning.py')
     run('site/build_review439.py')
+    run('site/check_review500.py')
+    run('site/build_records500.py','--check')
     review=R/'papers/relay-2026-12-30b'
     hashes=(review/'EDITION-SHA256SUMS.txt').read_text('utf8').splitlines()
     assert len(hashes)==970 and len({line[66:] for line in hashes})==970

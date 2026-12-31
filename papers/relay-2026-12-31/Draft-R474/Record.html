@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>What the wave leaves behind · R474</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#152f39;--paper:#faf8f1;--cream:#efece1;--muted:#445e62;--a:#007567;--b:#a34521;--line:#c5cfc9}
+body{margin:0;color:var(--ink);background:var(--paper);font:17px/1.52 system-ui,sans-serif}
+main{max-width:1070px;margin:auto;padding:32px 32px 50px}
+header,footer,.row,nav,.controls{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{padding-bottom:16px;border-bottom:1px solid var(--ink)}
+header,footer,.tag,.label{font-size:12px;letter-spacing:.115em;font-weight:700;text-transform:uppercase}
+.tag,.label,footer{color:var(--muted)}
+h1,h2,.number{font:normal 50px/1.09 Georgia,serif;letter-spacing:-.035em;margin:22px 0 12px}
+h1{font-size:clamp(42px,5.8vw,66px)}h2{font-size:32px;margin:8px 0}
+p{margin:8px 0 18px;max-width:75ch}
+button{font:inherit;font-size:16px;font-weight:650;border:1px solid var(--line);color:var(--ink);background:transparent;border-radius:5px;padding:8px 16px;cursor:pointer;min-height:44px}
+[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:3px solid #c67715;outline-offset:4px}
+nav{justify-content:flex-start;margin:18px 0 22px;border-bottom:1px solid var(--line);gap:24px}
+nav button,nav [aria-pressed=true]{background:transparent;color:var(--muted);border:0;border-bottom:3px solid transparent;border-radius:0;padding:10px 0;font-size:17px}
+nav [aria-pressed=true]{color:var(--ink);border-color:var(--a)}
+.controls{padding:14px 0}.options{display:flex;gap:6px;flex-wrap:wrap}
+.panel{background:#fffefa;border:1px solid var(--line);border-radius:7px;padding:20px 24px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:30px;align-items:center}
+aside{border-left:1px solid var(--line);padding-left:25px}
+.number{font-size:40px;margin:3px 0 14px;display:block;font-variant-numeric:tabular-nums}
+.metric{font-size:15px;color:var(--muted)}.result{font-weight:700;color:var(--a);font-size:15px}
+.bars{display:grid;grid-template-columns:26px 1fr 86px;align-items:center;gap:6px 10px;margin:6px 0 18px;font-variant-numeric:tabular-nums;font-size:16px}
+.bars span:nth-child(3n){text-align:right}
+.track{height:16px;background:var(--cream);border-radius:2px}
+.fill{height:100%;border-radius:2px}
+.a{color:var(--a)}.b{color:var(--b)}.fill.a{background:var(--a)}.fill.b{background:var(--b)}
+.note{font-size:15px;color:var(--muted);margin:16px 0 0}
+.answer{margin:20px 0 12px;border-left:3px solid var(--a);padding-left:16px;min-height:50px}
+footer{margin-top:24px;border-top:1px solid var(--line);padding-top:18px;letter-spacing:.05em;text-transform:none;font-size:13px}a{color:var(--a);text-underline-offset:4px}
+#phase{width:min(260px,55vw);accent-color:var(--a);min-height:30px;vertical-align:middle}
+#plot{width:100%;display:block;margin-top:10px}
+#degrees{display:inline-block;width:53px;font-variant-numeric:tabular-nums}
+.linekey{display:inline-block;width:27px;border-top:3px solid;vertical-align:middle;margin:0 5px 0 8px}
+@media(max-width:760px){main{padding:20px 16px}.grid{grid-template-columns:minmax(0,1fr);gap:10px}.panel{padding:16px}aside{border-left:none;border-top:1px solid var(--line);padding:14px 0 0;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}.number{font-size:32px;margin-bottom:0}nav{gap:14px}nav button{font-size:15px}button{padding:6px 12px}h2{font-size:27px}.bars{font-size:15px;grid-template-columns:17px 1fr 74px;gap:8px}.label{font-size:11px}header{font-size:11px}body{font-size:16px}}
+input{width:100%;accent-color:var(--a);height:30px}#call{font-size:30px;margin:0}svg{width:100%;display:block}#plot{margin:0}.legend{font-size:14px;display:flex;flex-wrap:wrap;gap:12px}.legend span{font-weight:650}strong{font-variant-numeric:tabular-nums}button:hover{border-color:var(--a)}.jumper button{min-height:38px;font-size:14px;padding:4px 10px}.muted{color:var(--muted)}.figure{margin:15px 0 24px}h1{font-size:clamp(40px,5.5vw,60px)}.sub{max-width:none;margin:4px 0;font-size:16px}.grid{gap:18px}.number{font-size:36px}label{font-weight:600}#table{font-size:14px}
+
+#marks{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;margin:15px 0 0}
+.cell{text-align:center;font-variant-numeric:tabular-nums;color:var(--muted);font-size:12px}
+.cell b{display:grid;place-items:center;height:56px;font:normal 30px Georgia,serif;color:#405a61;background:#ecebe3;border:1px solid #d3d5ca;border-radius:3px;margin-bottom:6px}
+.cell.sensor b{color:#005c50;background:#dcf0ea;border-color:#92c8b8}.cell.input b{color:#843112;background:#fce6d7;border-color:#e0a982}
+.cell.done b{background:#00685c;color:white}.cell.input.done b{background:#9a4122}
+#caret{position:relative;height:22px;margin:3px 0 6px}
+#caret:before{content:"";position:absolute;left:var(--x);bottom:0;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:13px solid #152f39;transform:translateX(-50%)}
+#pos{margin:0;width:100%}
+.panel{margin:20px 0}.tag{font-size:12px}.heading{margin:32px 0 8px}
+#answer{min-height:70px;margin-bottom:0}
+#graph{margin-top:4px}.small{font-size:14px;color:var(--muted)}
+.labels{display:flex;justify-content:space-between;margin-bottom:14px;font-size:14px;gap:10px}
+.n{font-variant-numeric:tabular-nums}#freq{font-weight:600}
+.controls{padding-top:6px}.badge{display:inline-block;padding:2px 7px;border-radius:3px}
+@media(max-width:520px){.cell b{height:39px;font-size:21px}.cell{font-size:10px}#marks{gap:2px}.labels{font-size:12px}#answer{min-height:90px}.badge{padding:0}aside>div{width:100%}}
+</style></head><body>
+<main><header><span>The Bounded Observer</span><span class="tag">R474 · Model calculation</span></header>
+<h1>What the wave leaves behind</h1>
+<p>A travelling signal crosses a row of cells. Each active cell helps steer the wave and can change its own sign. Five of them can record the initial sign of cell 5.</p>
+<div class="row"><strong>Choose the initial sign of cell 5</strong>
+<div class="options"><button id="plus" aria-pressed="true">Positive +</button><button id="minus" aria-pressed="false">Negative −</button></div></div>
+<section class="panel">
+<div class="row"><h2>The twelve cells</h2><div class="legend"><span class="a">■ Detector</span><span class="b">■ Input</span><span class="muted">□ Quiet</span></div></div>
+<div id="marks"></div><div id="caret"></div>
+<input type="range" id="pos" min="0" max="12" step="1" value="12" aria-label="Net number of cells passed">
+<div class="labels"><span>Before the first cell</span><span>Beyond the last</span></div>
+<div class="options jumper"><button id="reset">Before passage</button><button id="half">Inside</button><button id="end">Transmitted</button><button id="likely">Likely late record</button></div>
+<p class="answer" aria-live="polite" id="answer"></p>
+</section>
+<p class="small">Move the slider back to undo the marks. The drawing shows the memory associated with each position on the first passage. In the calculation the carrier can be in a superposition of positions.</p>
+<section class="panel grid">
+<div><div class="label">Finite ring · 7,180 sites</div><h2>Read once, within the window</h2>
+<p>One pulse, no commands in flight. The lower bound counts every trial and covers all five detectors agreeing on the correct answer.</p>
+<p class="small">These are bounds for the chosen input, packet and equipment. The five marks share the same signal.</p></div>
+<aside><div><span class="metric">Guaranteed success above</span><strong id="bound" class="number a"></strong></div>
+<div><span class="metric">Any one tick from</span><br><strong class="n">45,824 to 46,336</strong></div></aside>
+</section>
+<h2 class="heading">Why the preparation matters</h2>
+<p>Try a wave of a single wavelength. Adding pairs of cells can make the device more selective. It also narrows the range of wave numbers that pass.</p>
+<div class="panel">
+<div class="controls"><label for="depth">Repetitions on each side</label>
+<div id="depth" class="options" role="group" aria-label="Repetitions on each side"></div></div>
+<div class="legend"><span class="a">━ Positive input</span><span class="b">┄ Negative input</span><span class="muted">Vertical axis · transmission</span></div>
+<div class="grid"><div><svg id="graph" role="img" aria-label="Transmission against change in wave number"></svg>
+<div class="row"><label for="detune">Wave number shift from π/2</label><span class="n" id="freq"></span></div>
+<input id="detune" type="range" min="-2000" max="2000" step="1" value="0">
+<button id="exact">Restore tuning</button></div>
+<aside><div><span class="metric a">Positive · passes</span><strong id="tplus" class="number a"></strong></div><div><span class="metric b">Negative · passes</span><strong id="tminus" class="number b"></strong></div><div class="small" id="length"></div></aside>
+</div>
+<p class="note">These curves assume a stationary incident wave. Changing the controls here leaves the finite-packet certificate above unchanged.</p></div>
+<footer><span>Daniel John Murray · 31 December 2026</span><a href="README.md">Proofs, assumptions and replay</a></footer></main>
+<script>
+const el=id=>document.getElementById(id), pos=el("pos"), shift=el("detune");
+let sign=1, depth=1;
+function draw(){
+const stride=+pos.value,word=[1,0,0,0,sign,0,0,1,1,0,1,1];
+const face=x=>x===1?'+':x===-1?'−':'·';
+el("marks").innerHTML=word.map((x,i)=>'<div class="cell '+(i===4?'input':x?'sensor':'')+(x&&i<stride?' done':'')+'"><b>'+face(x*(i<stride?-1:1))+'</b>'+(i+1)+'</div>').join("");
+el('caret').style.setProperty('--x',stride*100/12+'%');
+let count=word.filter((x,i)=>x&&i!==4&&i<stride).length;
+el('answer').textContent=!stride?'No marks remain. The input cell still has its initial sign.':stride===12?'All five detectors have turned negative. This is the expected late record for a positive input. Cell 5 now reads '+(sign===1?'negative.':'positive.'):'The signal has passed '+stride+(stride===1?' cell. ':' cells. ')+count+' of the five detectors '+(count===1?'has':'have')+' changed. Cell 5 reads '+(sign*(stride>4?-1:1)===1?'positive.':'negative.');
+el('bound').textContent=sign===1?'97.1085%':'97.1517%';
+}
+function choose(s){sign=s;pos.value=sign===1?12:0;el('plus').setAttribute('aria-pressed',s===1);el('minus').setAttribute('aria-pressed',s===-1);draw()}
+el("plus").onclick=()=>choose(1);el("minus").onclick=()=>choose(-1);pos.oninput=draw;
+for(const [id,n] of [['reset',0],['half',6],['end',12]])el(id).onclick=()=>{pos.value=n;draw()};
+el("likely").onclick=()=>choose(sign);
+function power(delta,s){
+const k=Math.PI/2+delta,E=2*Math.sin(k/2);
+let a=1,b=0,c=0,d=1;
+function move(u){
+const B=u?4/3:1,z=u*Math.sqrt(5)/3,w=4*B-3-E*E;
+[a,b,c,d]=[(a+(E+z)*c)/B,(b+(E+z)*d)/B,((z-E)*a+w*c)/B,((z-E)*b+w*d)/B];
+}
+for(let j=0;j<depth;j++){move(1);move(0)}
+for(const y of [0,0,s,0,0,1,1])move(y);
+for(let j=0;j<depth;j++){move(0);move(1);move(1)}
+const cx=-Math.sin(k/2),cy=Math.cos(k/2),z=cx*(d-a)+c-b*(cx*cx-cy*cy),y=cy*(d-a-2*b*cx);
+return 1/(1+(z*z+y*y)/(4*cy*cy));
+}
+function plot(){
+const g=el('graph'),W=Math.max(240,g.clientWidth),X=x=>46+(W-70)*(x+.02)/.04,Y=y=>173-155*y;
+g.setAttribute('viewBox','0 0 '+W+' 210');
+function line(x,y,x1,y1){return '<line x1="'+x+'" x2="'+x1+'" y1="'+y+'" y2="'+y1+'" stroke="#b3c0b9"/>'}
+function txt(x,y,s){return '<text x="'+x+'" y="'+y+'" style="font:12px system-ui" fill="#29454d" text-anchor="middle">'+s+'</text>'}
+let graph="";
+for(const y of [0,.5,1])graph+=txt(21,Y(y)+4,y*100+'%')+line(46,Y(y),W-24,Y(y));
+for(const x of [-.02,0,.02])graph+=txt(X(x),194,x)+line(X(x),8,X(x),173);
+for(const s of [1,-1]){
+const pts=Array.from({length:1001},(_,i)=>{let x=(i-500)/25000;return X(x)+','+Y(power(x,s))});
+graph+='<polyline points="'+pts.join(" ")+'" fill="none" stroke="'+(s>0?'#007567':'#a34521')+'" stroke-width="2.5" stroke-dasharray="'+(s>0?'':'6 4')+'"/>';
+}
+g.innerHTML=graph+'<g id="indicator"></g>';const refresh=()=>{
+const x=+shift.value/100000,u=power(x,1),v=power(x,-1);
+el("freq").textContent=x.toFixed(5);
+el("tplus").textContent=(100*u).toFixed(3)+'%';
+el("tminus").textContent=(100*v).toFixed(5)+'%';
+el("indicator").innerHTML='<line x1="'+X(x)+'" x2="'+X(x)+'" y1="6" y2="177" stroke="#152f39"/>'+[u,v].map((p,i)=>'<circle cx="'+X(x)+'" cy="'+Y(p)+'" r="4.5" fill="'+(i?'#a34521':'#007567')+'"/>').join("");
+};refresh();shift.oninput=refresh;el('exact').onclick=()=>{shift.value=0;refresh()};
+el('length').textContent=(5*depth+7)+' cells in the arranged region';
+}
+for(let i=1;i<=4;i++){
+let b=document.createElement('button');b.textContent=i;b.setAttribute('aria-pressed',i===1);
+b.onclick=()=>{depth=i;for(let x of el('depth').children)x.setAttribute('aria-pressed',x===b);plot()};
+el('depth').appendChild(b)
+}
+choose(1);plot();window.onresize=plot;
+</script></body></html>

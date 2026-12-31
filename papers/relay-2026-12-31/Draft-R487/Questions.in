@@ -1,0 +1,116 @@
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Basic.Real.Basic
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Mathlib.Combinatorics.Hall.Finite
+import Mathlib.Algebra.Ring.Basic
+
+namespace Forecast487
+
+def A (c : ℝ) := 8*c+12*c^2
+def B (c : ℝ) := 16*c*(1+c)^2
+def r (c x : ℝ) :=
+  1 - (8*x^4 - 8*x^2 + 1) - A c * (1 - (2*x^2-1)) + B c * (1-x)
+
+theorem factor (c x : ℝ) :
+    r c x = 8*(1-x)*(x-c)^2*(1+x+2*c) := @PROOF@
+
+theorem bounds (c x : ℝ) (hc : 1/3 ≤ c) (lo : -1 ≤ x) (hi : x ≤ 1) :
+    0 ≤ r c x ∧ r c x ≤ 2*B c := @PROOF@
+
+variable {I : Type} [Fintype I]
+
+theorem forecast (c y0 y1 y2 y4 : ℝ) (hc : 1/3 ≤ c)
+    (x u v : I → ℝ) (lo : ∀ i, -1 ≤ x i) (hi : ∀ i, x i ≤ 1)
+    (pu : ∀ i, 0 ≤ u i) (pv : ∀ i, 0 ≤ v i) (mass : ∑ i, v i = y0 / 2)
+    (first : ∑ i, (u i-v i)*(1-x i) = y1-y0)
+    (second : ∑ i, (u i-v i)*(1-(2*(x i)^2-1)) = y2-y0)
+    (fourth : ∑ i, (u i-v i)*(1-(8*(x i)^4-8*(x i)^2+1)) = y4-y0) :
+    y0 + A c * (y2-y0) - B c*y1 ≤ y4 := @PROOF@
+
+theorem roots (c x : ℝ) (hc : 1/3 ≤ c) (lo : -1 ≤ x) (z : r c x = 0) :
+    x = 1 ∨ x = c := @PROOF@
+
+def K (c : ℝ) := 4*c*(3+4*c)
+def q (c x : ℝ) := 8*x^3 - (4+2*A c)*x + B c
+def d (c x l : ℝ) := 2*B c - r c x - 2*K c*x - 2*l
+def t (c x : ℝ) := 8*(x^2+c*x+c^2) - (4+2*A c)
+
+theorem division (c x : ℝ) : q c x - K c = (x-c)*t c x := @PROOF@
+
+theorem residue (c x l : ℝ) (hl : (16*c^2+8*c-l)*(1+c) = 1) :
+    8*(1+x+2*c)*d c x l =
+      (1+x)*(t c x)^2 + 16*c*(K c-l)*(1-x) := @PROOF@
+
+theorem penalty (c x l : ℝ) (hc : 1/3 ≤ c) (lo : -1 ≤ x) (hi : x ≤ 1)
+    (hl : (16*c^2+8*c-l)*(1+c) = 1) :
+    0 ≤ d c x l ∧ (1-x^2)*(q c x-K c)^2 ≤ r c x*d c x l := @PROOF@
+
+
+end Forecast487
+
+namespace Pairs487
+
+open Finset
+variable {I J : Type} [Fintype I] [Fintype J] [DecidableEq J]
+
+theorem capacity (w : I → J → ℝ) (e : I → Finset J) (s : Finset I)
+    (pos : ∀ i j, 0 ≤ w i j) (edges : ∀ i j, j ∉ e i → w i j = 0)
+    (col : ∀ j, ∑ i, w i j ≤ 1) :
+    ∑ i ∈ s, ∑ j, w i j ≤ ((s.biUnion e).card : ℝ) := @PROOF@
+
+theorem pair (w : I → J → ℝ) (e : I → Finset J)
+    (pos : ∀ i j, 0 ≤ w i j) (edges : ∀ i j, j ∉ e i → w i j = 0)
+    (row : ∀ i, ∑ j, w i j = 1) (col : ∀ j, ∑ i, w i j ≤ 1) :
+    ∃ f : I → J, Function.Injective f ∧ ∀ i, f i ∈ e i := @PROOF@
+
+theorem moment (x u : I → ℝ) (c a b z : ℝ)
+    (p : ∀ i, 0 ≤ u i)
+    (z0 : a*(1-c)^2 = 1) (b0 : b = 4*c*a)
+    (one : ∑ i, u i*(1-x i) = (1-c)/2)
+    (two : ∑ i, u i*(1-(2*(x i)^2-1)) = 1-c^2)
+    (t : I → ℝ) (support : ∀ i, 1+t i ≤ 2*a*(x i-c)^2)
+    (limit : ∑ i, u i*(1-t i) = z) (cap : z ≤ 1) :
+    z = 1 ∧ ∀ i, 0 < u i → 1+t i = 2*a*(x i-c)^2 := @PROOF@
+
+end Pairs487
+
+namespace Stable487
+
+theorem midpoint (a b δ u m₁ m₂ d₁ d₂ : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b)
+    (h₁ : -δ ≤ d₁) (h₂ : d₂ ≤ δ) :
+    (1-δ)*(1-a+b)+a*m₂-b*m₁-u + u + δ ≤
+      1-a*((1-m₂+d₂)-2*δ)+b*(1-m₁+d₁) := @PROOF@
+
+theorem prune (mass excess deficit target : ℝ)
+    (balance : mass-target = excess-deficit) :
+    mass-2*excess = target-(excess+deficit) := @PROOF@
+
+theorem combine (s t k a b δ : ℝ) (nonneg : 0 ≤ δ)
+    (norm : s^2+t^2+δ ≤ a^2) (hk : k^2+1=b^2)
+    (hb : 2 ≤ b) (ha : 0 ≤ a) (cap : a ≤ 1) :
+    δ+s+k*t ≤ b*a := @PROOF@
+
+theorem doubleCurve (a b d : ℝ) (start : a+b+d=0) (finish : a-b+d=0)
+    (x : ℝ) : a + b*x + d*(2*x^2-1) = 2*a*(1-x^2) := @PROOF@
+
+end Stable487
+
+namespace Resource487
+
+theorem together {R : Type} [Monoid R] (T V S J : R)
+    (tick : V*T = T*V) (prep : T*J = J*T) :
+    J*V*T*S*J = T*(J*V*S*J) := @PROOF@
+
+theorem budget (q p w e f : ℝ)
+    (e1 : q^2 ≤ w^2*e) (e2 : q^2 ≤ w^2*f)
+    (both : e+f ≤ 8*p) :
+    q^2 ≤ 4*w^2*p := @PROOF@
+
+theorem size (p r q m : ℝ) (hq : 0 ≤ q)
+    (en : q^2 ≤ m^2*p) (signal : r^2 ≤ 4*q) :
+    r^4 ≤ 16*m^2*p := @PROOF@
+
+end Resource487

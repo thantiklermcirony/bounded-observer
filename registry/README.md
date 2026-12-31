@@ -1,5 +1,9 @@
 # The atlas
 
+[Study index R412–R500](studies-R412-R500.json) · [Generator](build_research_index.py) · [Latest study guides](../papers/relay-2026-12-31/README.md) · [Formal directory](../proofs/relay452.md)
+
+This index records file-level evidence. The selected claims register below assigns scientific status separately.
+
 The current project uses [branches.json](branches.json) for operational relationships, [publications.json](publications.json) for dated publication status, and [repositories.json](repositories.json) for component roles. These are distinct from the earlier composition claim catalogue below.
 
 The historical atlas copy before the 13 October corrections is retained under [history/](history/). Current rows carry the verified hormesis and kinematics correction pointers. Original sources remain unchanged.

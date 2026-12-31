@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The records we keep · The Bounded Observer</title>
+<style>
+:root{--ink:#112d3c;--muted:#436170;--line:#c3d4d7;--paper:#fcfbf6;--teal:#00695d;--rust:#a94514;--grey:#d7dcdd;--slate:#607c97}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:17px/1.48 system-ui,sans-serif;margin:auto;max-width:1120px;padding:3vh 32px}
+h1,h2,p{margin:0}h1{font:600 clamp(34px,5vw,60px)/1.1 Georgia,serif;letter-spacing:-.03em;margin:.3em 0 .25em}h2{font-size:21px;line-height:1.3}
+header{padding-bottom:20px;border-bottom:1px solid var(--line)}
+small,.kicker{letter-spacing:.11em;text-transform:uppercase;color:var(--teal);font-weight:700;font-size:12px}header p{max-width:920px;color:var(--muted)}
+.controls{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:28px;align-items:center;padding:20px 0}
+label{display:block;font-weight:600;font-size:15px}output{float:right;color:var(--teal)}select,input{display:block;width:100%;font:inherit;margin-top:7px;accent-color:var(--teal)}select{padding:7px 10px;border:1px solid var(--line);border-radius:6px;background:white;color:var(--ink)}input{height:33px}
+main{display:grid;grid-template-columns:1.65fr 1fr;gap:32px;padding-top:24px;border-top:1px solid var(--line)}
+figure{margin:0}svg{width:100%;display:block;overflow:visible}.key{display:flex;flex-wrap:wrap;gap:10px 22px;padding-top:8px;font-size:14px;font-weight:600}
+.legend{display:inline-flex;align-items:center;gap:6px}.legend::before{content:"";width:19px;height:0;border-top:3px solid currentColor}.dashed::before{border-top-style:dashed}
+.green{color:var(--teal)}.brown{color:var(--rust)}
+.metric{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.big{display:block;font:600 clamp(24px,3vw,36px) Georgia,serif;font-variant-numeric:tabular-nums;line-height:1.25}
+aside{border-left:1px solid var(--line);padding-left:26px}
+aside p,figcaption,footer p,.metric div{color:var(--muted);font-size:15px}
+aside p{margin:10px 0 16px}.bar{display:flex;height:34px;background:var(--grey);margin:22px 0 12px;border-radius:5px;overflow:hidden}
+.row{display:flex;gap:8px;padding:8px 0;align-items:center;border-bottom:1px solid var(--line);font-size:15px}.row b{margin-left:auto;font-variant-numeric:tabular-nums}
+i{display:inline-block;min-width:12px;height:12px;border-radius:3px}
+#report{margin:18px 0 0;padding:16px 18px;border-left:4px solid var(--teal);background:#ecf3f0}
+footer{border-top:1px solid var(--line);margin-top:22px;padding:16px 0 30px}footer p{margin:5px 0}a{color:var(--teal)}:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+@media(max-width:750px){body{padding:20px 18px}.controls,main{grid-template-columns:1fr;gap:16px}aside{border-left:none;border-top:1px solid var(--line);padding:18px 0 0}.key{gap:6px}.metric{gap:6px}.row,aside p{font-size:15px}}
+</style></head>
+<body>
+<header><div class="kicker">The Bounded Observer &nbsp; / &nbsp; R468 &nbsp; · &nbsp; Model predictions</div>
+<h1>The records we keep</h1>
+<p>A device can reproduce the target perfectly on the trials it accepts. Keep the same detector and change which trials go into the denominator.</p></header>
+<div class="controls">
+<label>Path through the controls<select id="path"><option value="off">Off axis (x, π, 0)</option><option value="axis">On axis (x, 0, 0)</option><option value="diag">Diagonal (x, x, x)</option></select></label>
+<label>Angle x <output id="angle" for="turn">45°</output><input type="range" min="0" max="180" step="1" value="45" id="turn"></label>
+<label>Shifts allowed per coordinate<select id="depth"><option value="1">1 · Basic selector</option><option>3</option><option>9</option><option>27</option><option>81</option><option>243</option></select></label>
+</div>
+<main>
+<figure>
+<h2>Probability of a recorded flip</h2>
+<div class="key"><span class="legend green">Target and accepted trials</span><span class="legend dashed brown">All attempts</span></div>
+<svg viewBox="0 0 595 302" role="img" aria-label="Conditional and unconditional flip rates from zero to 180 degrees" id="graph"></svg>
+<div class="metric"><div><b class="big green" id="conditional"></b>Among accepted trials</div><div><b class="big brown" id="raw"></b>Among all attempts</div></div>
+</figure>
+<aside><h2>Where 10,000 launches go</h2><p>Expected counts for the selected angle and shift allowance. Each launch ends in one of three ways.</p>
+<div class="bar" aria-hidden="true"><div id="yes" style="background:var(--rust)"></div><div id="no" style="background:var(--slate)"></div></div>
+<div class="row"><i style="background:var(--rust)"></i>Accepted flip<b id="cy"></b></div>
+<div class="row"><i style="background:var(--slate)"></i>Accepted, no flip<b id="cn"></b></div>
+<div class="row"><i style="background:var(--grey)"></i>Discarded<b id="cd"></b></div>
+<p>Counts are rounded while preserving the total. A tiny failure rate can round to zero discarded and 100% accepted.</p>
+<div class="metric"><div><b class="big" id="rate"></b>Accepted here</div><div><b class="big" id="floor"></b>Lowest across all settings</div></div>
+</aside></main>
+<p id="report" aria-live="polite"></p>
+<footer><small>How to read this model</small>
+<p>Choose the on-axis path and move the slider to zero. With one shift, the device keeps 4% of all launches there. Try 243 shifts. The conditional result stays fixed while far fewer records disappear.</p>
+<p>The plot uses the first basis state and a flip into the second. Failures count as no recorded flip. Changing the allowance applies the coherent recursion in the paper. The curves are calculated probabilities, with no experimental input.</p>
+<p><a href="Selection.md">Construction</a> · <a href="Ceiling.md">The 4% bound</a> · <a href="Depth.md">Extra shifts</a></p></footer>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const show=(id,x)=>{el(id).textContent=x};
+const pct=x=>(100*x).toFixed(x>.995&&x<1?4:2)+"%";
+function sample(deg){
+ const x=deg*Math.PI/180, mode=el('path').value;
+ const y=mode==='off'?Math.PI:mode==='axis'?0:x,z=mode==='diag'?x:0;
+ const [a,b,c]=[x,y,z].map(k=>1-Math.cos(k));
+ const d=1+2*(a*b+b*c+a*c);
+ const flip=(Math.sin(x)**2+Math.sin(y)**2)/d, keep=1-(1-d/25)**Number(el("depth").value);
+ return [flip,flip*keep,keep]
+}
+function render(){
+ const t=Number(el("turn").value), R=Number(el("depth").value), [f,q,k]=sample(t);
+ const P=x=>52+520*x/180,V=y=>264-232*y;
+ let s='<g font-size="14" fill="#436170" font-family="system-ui,sans-serif">';
+ for(let j=0;j<=4;j++){
+  let Y=V(j/4),X=P(45*j);
+  s+='<path d="M52 '+Y+' H572 M'+X+' 32 V264" fill="none" stroke="#d7dcdd"/>';
+  s+='<text x="43" y="'+(Y+5)+'" text-anchor="end">'+(25*j)+'%</text><text x="'+X+'" y="288" text-anchor="middle">'+(45*j)+'°</text>';
+ }
+ s+='<path d="M'+P(t)+' 24 V264" stroke="#51677b" stroke-dasharray="2 3"/>';
+ const data=Array.from({length:361},(_,i)=>sample(i/2));
+ for (let j=0;j<2;j++){
+  const color=j===0?'#00695d':'#a94514';
+  const pts=data.map((a,i)=>P(i/2).toFixed(2)+','+V(a[j]).toFixed(2)).join(' ');
+  s+='<polyline points="'+pts+'" stroke="'+color+'" stroke-width="'+(j?3.2:4)+'" stroke-dasharray="'+(j?'7 5':'none')+'" fill="none"/>';
+  s+='<circle cx="'+P(t)+'" cy="'+V(j?q:f)+'" r="'+(j?5:7)+'" fill="'+color+'" stroke="white" stroke-width="1.5"/>';
+ }
+ el("graph").innerHTML=s+'</g>';
+ show("angle",t+"°");show("conditional",pct(f));show("raw",pct(q));
+ const total=Math.round(10000*k), hits=Math.round(10000*q);
+ for (const [id,value] of [["cy",hits],["cn",total-hits],["cd",10000-total]])show(id,value.toLocaleString("en-US"));
+ el("yes").style.width=(100*q)+"%";el("no").style.width=(100*(k-q))+"%";
+ show("rate",pct(k));show("floor",pct(1-.96**R));
+ show("report","At "+t+"°, the target flip rate is "+pct(f)+". The device gives that same rate among the "+pct(k)+" of launches it keeps. Across all launches the recorded flip rate is "+pct(q)+".");
+}
+for(const id of ["path","turn","depth"])el(id).addEventListener("input",render);render();
+</script></body></html>

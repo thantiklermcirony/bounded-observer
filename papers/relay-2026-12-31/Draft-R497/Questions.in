@@ -1,0 +1,61 @@
+import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.NormNum
+import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+
+namespace Cut497
+
+theorem split (x y z : ℝ) (h : x ≤ y + (x + z)/8) (hz : z ≤ y+x) :
+    x ≤ 3/2*y := @PROOF@
+
+theorem iterate (D : ℕ → ℝ) (e : ℝ) (h0 : D 0 = 0)
+    (step : ∀ j, D (j+1) ≤ D j + e) (n : ℕ) : D n ≤ n*e := @PROOF@
+
+theorem commute (k r y c loss : ℝ) (kr : 0 ≤ r)
+    (ks : y ≤ k) (readout : c ≤ 7*k*r + 2*loss)
+    (transfer : loss ≤ 17*y*r) :
+    c ≤ 41*k*r := @PROOF@
+
+theorem exclude (k r θ c g : ℝ) (hk : 0 < k) (hr : 0 < r)
+    (h : r ≤ θ) (gap : 50*k*θ ≤ g)
+    (floor : g ≤ c) (ceiling : c ≤ 41*k*r) : False := @PROOF@
+
+theorem absorb (u y err : ℝ) (localBound : u*y ≤ u/2*y + err) :
+    u*y ≤ 2*err := @PROOF@
+
+theorem endpoint (k C θ x y w : ℝ) (hk : 1 ≤ k) (ht : 0 ≤ θ)
+    (first : x ≤ 10*k*θ) (second : y ≤ 10*k*θ)
+    (middle : w ≤ (100*k^2+4*C)*θ) :
+    x+w+y ≤ (4*C+120*k^2)*θ := @PROOF@
+
+end Cut497
+
+namespace Rate497
+
+theorem budget (k m : ℕ) (hk : 1 ≤ k) :
+    (2*k*m)^k*m^(k^2-1) = (2*k)^k*m^(k^2+k-1) := @PROOF@
+
+theorem exponent (k : ℕ) (hk : 1 ≤ k) :
+    k*(k+7) = k*(k+4)+3+3*(k-1) := @PROOF@
+
+theorem reducePower (k : ℕ) (hk : 1 ≤ k)
+    (r : ℝ) (hr : 0 ≤ r) (hr1 : r ≤ 1) :
+    r^(k*(k+7)) ≤ r^(2+k*(k+4))*r := @PROOF@
+
+theorem extrapolate (D : ℕ → ℕ → ℝ) (E : ℝ) (hE : 0 ≤ E)
+    (init : ∀ s, D s 0 ≤ E)
+    (base : ∀ j, D 0 (j+1) ≤ D 0 j)
+    (step : ∀ s j, D (s+1) (j+1) ≤ D (s+1) j + 2*D s j)
+    (s n : ℕ) : D s n ≤ (1+2*(n:ℝ))^s * E := @PROOF@
+
+theorem average (n : ℕ) (p z : ℕ → ℝ) (K : ℝ)
+    (hp : ∀ i, 0 ≤ p i) (sum : ∑ i ∈ Finset.range n, p i = 1)
+    (bound : ∀ i, z i ≤ K) :
+    ∑ i ∈ Finset.range n, p i*z i ≤ K := @PROOF@
+
+theorem record (n : ℕ) (p v : ℕ → ℝ) (B : ℝ)
+    (control : ∑ i ∈ Finset.range n, p i*(2*v i) ≤ B) :
+    ∑ i ∈ Finset.range n, p i*v i ≤ B/2 := @PROOF@
+
+end Rate497

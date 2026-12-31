@@ -1,0 +1,57 @@
+import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+import Mathlib.Tactic.NormNum
+
+namespace Frame492
+
+theorem diagonal (p q d : ℝ) (hp : 0 ≤ p) (hq : 0 ≤ q) (diff : d=p-q) :
+    d^2 ≤ |d*(p+q)| := @PROOF@
+
+theorem gram {I : Type} (s : Finset I) (p q d : I → ℝ) (u : ℝ)
+    (hp : ∀ i ∈ s, 0 ≤ p i) (hq : ∀ i ∈ s, 0 ≤ q i)
+    (diff : ∀ i ∈ s, d i = p i-q i)
+    (trace : (∑ i ∈ s, |d i*(p i+q i)|) ≤ u) :
+    (∑ i ∈ s, (d i)^2) ≤ u := @PROOF@
+
+theorem bin (x d q r c : ℝ) (pos : 0 ≤ c)
+    (node : d^2 ≤ q*r) (tay : |x| ≤ c*d^2) :
+    |x| ≤ c*q*r := @PROOF@
+
+theorem statistics {I : Type} (s : Finset I) (p q d : I → ℝ) (B : ℝ)
+    (hp : (∑ i ∈ s, (p i)^2) ≤ 1) (hq : (∑ i ∈ s, (q i)^2) ≤ 1)
+    (hd : (∑ i ∈ s, (d i)^2) ≤ B) :
+    ((∑ i ∈ s, (p i+q i)*d i)/2)^2 ≤ B := @PROOF@
+
+theorem fourth (s c d e : ℝ) (norm : s^2+c^2=1)
+    (gap : 2*d^2=s^2) (loss : 8*e=(1-c)^2) :
+    d^2+4*e=1-c := @PROOF@
+
+end Frame492
+
+namespace Tail492
+
+theorem tail (T p b d z : ℝ) (hT : T ≤ 1) (hd : 0 ≤ d)
+    (lower : (1-d-b)*T+b*p ≤ T+d+2*z) :
+    b*(T+p) ≤ 2*b*T+2*(d+z) := @PROOF@
+
+theorem advance (b d T R u v z C : ℝ)
+    (hb : 0 < b) (hd : 0 ≤ d) (hv : 0 ≤ v) (large : 1 ≤ C)
+    (grow : u ≤ v) (base : d ≤ b*v) (step : (b*v)^2 = d*u)
+    (root : z^2 = d*T) (old : T ≤ C*u)
+    (h : b*R ≤ 2*b*T + 2*(d+z)) : R ≤ 6*C*v := @PROOF@
+
+theorem cumulative (b d : ℝ) (t s z : ℕ → ℝ)
+    (hb : 0 < b) (hd : 0 ≤ d) (hs : ∀ k, 0 ≤ s k)
+    (first : t 0 ≤ s 0)
+    (grow : ∀ k, s k ≤ s (k+1)) (base : ∀ k, d ≤ b*s (k+1))
+    (step : ∀ k, (b*s (k+1))^2 = d*s k)
+    (root : ∀ k, (z k)^2 = d*t k)
+    (law : ∀ k, b*t (k+1) ≤ 2*b*t k + 2*(d+z k)) (k : ℕ) :
+    t k ≤ 6^k*s k := @PROOF@
+
+theorem rate (h a r : ℝ) (recurrence : r = 1+h/2)
+    (shape : h = 2-a) : r = 2-a/2 := @PROOF@
+
+end Tail492

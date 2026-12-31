@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The value of feedback · R500</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ec;color:#202f37;font:17px/1.52 system-ui,sans-serif}main{max-width:840px;margin:auto;padding:clamp(16px,5vw,48px)}h1{font:500 clamp(2.2rem,6vw,4.4rem)/1.06 Georgia,serif;letter-spacing:-.04em;margin:16px 0}h2{font-size:1.05rem}header{letter-spacing:.13em;font:bold 13px monospace;color:#005852}section{background:white;padding:clamp(18px,4vw,36px);margin:26px 0;border-radius:10px}output{font-variant-numeric:tabular-nums;font-weight:650}input{width:100%;accent-color:#1b6a66}span,small{font-size:14px}button{font:inherit;color:#164854;background:#edf2ef;border:1px solid #b4c5c1;border-radius:6px;padding:6px 10px;margin:4px 3px 0 0;cursor:pointer}.bar{height:24px;display:flex;border-radius:4px;overflow:hidden;background:#eee}.bar div{background:#9e4828}.bar#b div{background:#006d67}.bar #gap{background:repeating-linear-gradient(120deg,#318a85 0 3px,#d6e9e5 3px 6px)}.axis{display:flex;justify-content:space-between;font:13px monospace;color:#4d6067}a{color:#005852}#score{border-top:1px solid #bdccc6;padding-top:18px}</style>
+<main><header>R500 &nbsp; / &nbsp; QUANTUM RECORDS</header><h1>Rare truth or frequent hints?</h1>
+<p>One reader sometimes learns the right answer. The other gets a noisy hint every time. Both hear back after the guess. Give their reports the same mean squared predictability and compare what a single qubit can achieve.</p>
+<section><label for="q">Chance of getting the truth &nbsp; <output id="rate"></output></label>
+<input id="q" type="range" min="0" max="100" value="10">
+<label for="n">Number of guesses &nbsp; <output id="turns"></output></label>
+<input id="n" type="range" min="0" max="6" value="6" step="1">
+<div><button data-q="0">No information</button><button data-q="10">Rare truth</button><button data-q="100">Perfect</button></div>
+<h2 id="er"></h2><div class="bar"><div id="low"></div></div>
+<h2 id="fl"></h2><div id="b" class="bar"><div id="hi"></div></div><div class="axis"><span>50% chance</span><span>62.5%</span><span>75%</span></div>
+<p><small>Each bar shows the better of two feasible strategies, using feedback in cycles or ignoring it. A tie can occur when ignoring feedback works better. The bars need not reach optimal accuracy.</small></p>
+<p id="score" aria-live="polite"></p></section>
+<p>On a strong report the reader keeps using the corrected reference for longer. If the report is useless, it replaces the reference next turn. The proof gives a common scaling law for every finite channel. Specific strategies can still perform differently.</p>
+<small>Fixed four-site source. Synthetic expectations. <a href="Feedback.md">Proof and assumptions</a> · <a href="README.md">All checks</a></small></main>
+<script>
+const $=id=>document.getElementById(id),ns=[1,2,10,50,100,1000,10000],v=[0]
+function values(n){
+while(v.length<=n){
+ let a=v.at(-1),l=0,h=.4
+ for(let i=0;i<57;i++){let x=(l+h)/2;if(a*a*x*(1-1.25*x)<(1-x)*(1-2.5*x)**2)l=x;else h=x}
+ let x=(l+h)/2;v.push(a*Math.sqrt(1-x)+Math.sqrt(x*(1-1.25*x)))
+}}
+function run(n,j){
+values(n);let t=j*j/10000,a=(1+j/100)/2
+function gain(rare){
+ const m=Math.ceil((rare?10000:j*j)*n/(2*(j*j*n+10000))),p=rare?t:1,w=2*(rare?1:j/100)*v[m]/Math.sqrt(5),R=[0]
+ for(let k=1;k<=Math.floor(n/2);k++)R.push(p*(w+R[Math.max(0,k-1-m)])+(1-p)*R[k-1])
+ return .5+Math.max(v[n],R.at(-1))/(2*n)
+}
+let b=gain(true),c=gain(false)
+$('n').value=ns.indexOf(n);$('turns').value=n.toLocaleString('en-US');$('n').setAttribute('aria-valuetext',n+' guesses')
+const pct=x=>(100*x).toFixed(3)+'%'
+$('q').value=j;$('rate').value=pct(t);$('q').setAttribute('aria-valuetext',pct(t))
+$('er').textContent='Truth on '+pct(t)+' of trials · '+pct(b)
+$('fl').textContent='Hint correct '+pct(a)+' of the time · '+pct(c)
+$('low').style.width=(b-.5)*400+'%';$('hi').style.width=(c-.5)*400+'%'
+let upper=.5+Math.min(1/(2*Math.sqrt(5)),Math.sqrt(.5/n+16*t/27))
+$('score').textContent='With no reports, the optimum is '+pct(.5+v[n]/(2*n))+'. For either feedback channel the upper bound is '+pct(upper)+' (rounded).'
+return [b,c]
+}
+function show(){run(ns[+$('n').value],+$('q').value)}
+$('n').oninput=show;$('q').oninput=show;document.querySelectorAll('button').forEach(e=>e.onclick=()=>run(ns[+$('n').value],+e.dataset.q));show()</script></html>

@@ -1,0 +1,53 @@
+import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic.NormNum
+
+namespace Degree496
+
+theorem transfer {ι : Type} [Fintype ι] (r : ι → ℕ) (k : ℕ)
+    (cap : ∀ i, r i ≤ k) (mass : ∑ i, r i = 2*k) :
+    ∑ i, (r i)^2 ≤ 2*k^2 := @PROOF@
+
+theorem count (d m n : ℕ) (block : n ≤ 2*((d*m)*m)^2) :
+    (d*m)^2+n ≤ (d*m)^2*(1+2*m^2) := @PROOF@
+
+theorem reduce (a b k t j B : ℕ) (term : b+4*j ≤ 7)
+    (budget : a+9+2*k+4*t ≤ B) :
+    a+b+2*(k+1)+4*(t+j) ≤ B := @PROOF@
+
+theorem telescope {ι : Type} [Fintype ι] (σ : Equiv.Perm ι)
+    (w u v y : ι → ℕ)
+    (bound : ∀ i, 2*u i+4*v i+8*y i+w (σ i) ≤ 8+w i) :
+    2*(∑ i, u i)+4*(∑ i, v i)+8*(∑ i, y i) ≤ 8*Fintype.card ι := @PROOF@
+
+theorem degrees (u v y n : ℕ)
+    (budget : 2*u+4*v+8*y ≤ 8*n) : u ≤ 4*n ∧ v ≤ 2*n := @PROOF@
+
+end Degree496
+
+namespace Rate496
+
+theorem cap (p q g : ℝ) (mass : p+q = 1) (positive : g^2 ≤ p*q) :
+    g ≤ 1/2 := @PROOF@
+
+theorem stationary (F u t j : ℝ) (hu : 0 < u) (deriv : t = -u*j) :
+    10*F-j = 10*(F+t/(10*u)) := @PROOF@
+
+theorem coefficient (m s q a b : ℝ) (hm : 0 ≤ m)
+    (zero : q+m*s = 0) (cost : |s| ≤ a) (ceiling : a*m ≤ b) :
+    |q| ≤ b := @PROOF@
+
+theorem frequency (g a b : ℝ) (k n : ℕ) (degree : k ≤ 2*n)
+    (hg : 0 ≤ g) (cap : g ≤ 1/2) (lead : 1 ≤ |a|)
+    (peak : |a| *(g/2)^k ≤ b) :
+    (g/2)^(2*n) ≤ b := @PROOF@
+
+theorem rate (g a δ : ℝ) (n : ℕ)
+    (ha : 0 ≤ a) (he : 0 ≤ δ)
+    (estimate : (g/2)^(2*n) ≤ (a^2)^n*(4*δ^2)) :
+    g^n ≤ 2*(2*a)^n*δ := @PROOF@
+
+end Rate496

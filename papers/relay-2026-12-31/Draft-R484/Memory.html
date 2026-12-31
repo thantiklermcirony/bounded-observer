@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What survives the journey? · Bounded Observer R484</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f3ed;color:#152a36;font:16px/1.48 system-ui,sans-serif}main{width:min(100% - 32px,960px);margin:26px auto 52px}header,section{border-bottom:1px solid #c9ccc9;padding:12px 0 22px}h1,h2,p{margin:.45em 0}h1{font:500 clamp(34px,5vw,56px)/1.08 Georgia,serif;letter-spacing:-.025em}h2{font:500 clamp(24px,3vw,32px)/1.22 Georgia,serif;margin-top:.6em}
+mark,.key{background:none;letter-spacing:.11em;font:700 12px/1.55 system-ui;text-transform:uppercase;color:#166259}p{max-width:76ch}.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}article{background:white;padding:16px 18px;border-top:4px solid var(--h);border-radius:3px;min-width:0}h3{color:var(--h);font-size:18px;margin:0 0 6px}button,input{font:inherit;accent-color:#11645b}button{background:#fff;border:1px solid #9bada8;color:#163441;padding:8px 15px;border-radius:5px;cursor:pointer;font-weight:600}button:hover{border-color:#245769;background:#eefaf6}button:focus-visible,input:focus-visible{outline:3px solid #aa4200;outline-offset:3px}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+output{font-variant-numeric:tabular-nums;font-weight:650}code{word-break:break-all}small,.sub{font-size:14px;color:#465d66}strong{color:var(--h)}.score{font:500 32px/1.3 Georgia,serif;color:var(--h)}#plot{width:100%;display:block;max-height:290px;margin:14px 0;background:#fff;border-radius:5px}
+.plotarea{display:grid;grid-template-columns:1.25fr 1fr;gap:24px;align-items:center}
+input{flex:1;min-width:110px;width:100%}.a{--h:#a03e14}.b{--h:#006359}
+details{margin:20px 0}summary{cursor:pointer;font-weight:bold}
+@media(max-width:710px){.plotarea{display:block}.two{gap:10px}article{padding:12px}.score{font-size:26px}.row{gap:7px}button{padding:8px 12px}}
+@media(max-width:465px){.two{grid-template-columns:1fr}body{font-size:15px}main{margin-top:10px}}
+</style></head><body><main>
+<header><mark>Bounded Observer &nbsp; / &nbsp; R484 &nbsp; / &nbsp; Model experiment</mark>
+<h1>What survives the journey?</h1>
+<p>Two devices have four levels each. Every ordinary pair comparison agrees. One device can keep a quantum bit through any sequence of moves. Can you tell which?</p></header>
+<section><h2>1 &nbsp; Compare any two journeys</h2>
+<p>Build each path by pressing P or Q. Only the parity of each count matters for this reading. An empty path stays still.</p>
+<div id="paths"></div>
+<div class="row" aria-live="polite">Normalized pair score in both devices <output id="match"></output></div>
+<p class="sub">A score of 1 means the two paths agree up to phase. A score of 0 means their matrices are orthogonal in the trace pairing.</p></section>
+<section><h2>2 &nbsp; Keep the order of the moves</h2>
+<p>Apply the two moves in opposite orders. A comparison that keeps track of the order inside the product separates the devices. The two-carrier memory test below uses repeated swap signs.</p>
+<div class="two"><article class="a"><h3>A · Two separate parts</h3>P flips a phase on the first part. Q flips a phase on the second.
+<p><strong>PQ = QP</strong></p>Four distinct classical labels survive. No arbitrary qubit survives.</article>
+<article class="b"><h3>B · One shared part</h3>P flips a phase on the first part. Q swaps the two levels of that same part.
+<p><strong>PQ = −QP</strong></p>The second part remains untouched. One arbitrary qubit survives.</article></div></section>
+<section><h2>3 &nbsp; When can we rule a qubit out?</h2>
+<p>Each step independently waits half the time, presses P a quarter of the time and Q a quarter. Read the expected signal after two independent journeys of the same length. The horizontal line is the least possible lasting signal for a protected qubit in four levels.</p>
+<div class="row"><label for="t">Steps <output id="steps"></output></label><input type="range" min="0" max="12" value="3" id="t">
+<button id="cross">First exclusion</button><button id="long">12 steps</button></div>
+<div class="plotarea"><div><svg id="plot" viewBox="0 0 472 275" role="img" aria-label="Both curves begin at one and decrease. Device A falls through the threshold at step three. Device B stays above it."></svg>
+<p class="sub">Vertical scale expands small values by the square root. Labels show the actual means.</p></div>
+<div aria-live="polite">
+<p class="a"><strong>A · separate</strong> &nbsp; <output id="a" class="score"></output></p>
+<p id="verdict"></p>
+<p class="b"><strong>B · shared</strong> &nbsp; <output id="b" class="score"></output></p>
+<p>The signal tends to 0.05. A high reading alone could still be temporary. Here the known second part proves protection.</p>
+</div></div></section>
+<details><summary>How the numbers were calculated</summary>
+<p>For t ≥ 1 the four path probabilities for even–even, odd–even, even–odd and odd–odd are (1 + 2·2<sup>−t</sup>)/4, 1/4, 1/4 and (1 − 2·2<sup>−t</sup>)/4. At t = 0 the first probability is 1. Let p be the first probability and u the probability of two different nonidentity outcomes.</p>
+<p>The two signals are (64p² − 4)/60 and (64p² − 4 + 8u)/60. These are the normalized order differences for one idle path and two random paths, equal to the mean of the two-carrier test in Clock.md. The first term comes from the cyclic trace product. The other terms track the sign of the commutator. The threshold 1/20 applies to the lasting value. Experimental exclusion would also require a statistical error bound.</p>
+</details><small>Daniel John Murray · Research draft · Exact model averages, rounded for display. No hardware data.</small>
+</main><script>
+const el=id=>document.getElementById(id), paths=['PQ','QP'];
+function sync(){let parity=paths.map((p,i)=>{el('path'+i).textContent=p||'idle';return [p.split('P').length%2,p.length%2].join('')});el('match').value=parity[0]===parity[1]?'1':'0'}
+for(let i=0;i<2;i++){let row=document.createElement('div');row.className='row';row.innerHTML='<b>Path '+(i+1)+'</b>';
+for(let x of ['P','Q','Clear']){let z=document.createElement('button');z.textContent=x;z.setAttribute('aria-label',x+' for path '+(i+1));z.onclick=()=>{paths[i]=x==='Clear'?'':paths[i]+x;sync()};row.append(z)}
+let v=document.createElement('code');v.id='path'+i;row.append(v);el('paths').append(row)}sync();
+function model(t){if(t===0)return [1,1];let p=(1+2*2**(-t))/4,q=.5-p,u=2*(1/16+.5*q),a=(64*p*p-4)/60;return [a,a+8*u/60]}
+const X=t=>55+32*t,Y=y=>231-209*Math.sqrt(y),line=(x,y,u,v,c,d='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+c+'" stroke-dasharray="'+d+'"/>',tx=(x,y,s)=>'<text x="'+x+'" y="'+y+'" font-size="14" text-anchor="middle" fill="#425965">'+s+'</text>';
+function show(){let t=+el('t').value,vals=model(t),s='';el('steps').value=t;el('a').value=vals[0].toFixed(5);el('b').value=vals[1].toFixed(5);
+el('verdict').textContent=vals[0]<.05?'Below 0.05. The exact mean rules out a lasting qubit.':'Still above the threshold. This reading alone cannot decide.';
+for(let h of [0,.05,.25,.5,1])s+=line(50,Y(h),445,Y(h),h===.05?'#3a4751':'#d2dce0',h===.05?'5 4':'')+tx(25,Y(h)+5,h);
+for(let j=0;j<=12;j+=2)s+=tx(X(j),255,j);s+=line(X(t),13,X(t),237,'#819096','3 3');
+for(let i of [1,0]){let c=i?'#006359':'#a03e14';s+='<polyline points="'+Array.from({length:13},(_,j)=>X(j)+','+Y(model(j)[i])).join(' ')+'" stroke="'+c+'" stroke-width="3" fill="none"/>';s+='<circle r="'+(i?8:5)+'" cx="'+X(t)+'" cy="'+Y(vals[i])+'" fill="'+c+'" stroke="white" stroke-width="1.5"/>'}
+el('plot').innerHTML=s}
+el('t').oninput=show;el('cross').onclick=()=>{el('t').value=3;show()};el('long').onclick=()=>{el('t').value=12;show()};show()
+</script></body></html>

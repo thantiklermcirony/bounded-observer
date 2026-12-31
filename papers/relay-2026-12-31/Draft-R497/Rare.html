@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A reference almost returned · R497</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;background:#f5f1e7;color:#173238;max-width:890px;padding:32px 20px 52px;font:17px/1.52 system-ui,sans-serif}h1,h2,p{margin:0 0 16px}h1,h2{font-family:Georgia,serif;line-height:1.1}
+h1{font-size:clamp(2.3rem,6vw,3.65rem);font-weight:500;max-width:720px}h2{font-size:1.65rem}
+header{font-size:.77rem;letter-spacing:.15em;text-transform:uppercase;font-weight:700;color:#006256;margin-bottom:22px}
+main{max-width:780px}a{color:#005f57}section{padding:22px 0;border-top:1px solid #a7b5ae;margin-top:26px}
+.bar{position:relative;border-radius:3px;background:#e3dfd2;height:22px;margin-bottom:10px}
+.bar:after{position:absolute;left:50%;top:-3px;bottom:-3px;content:"";border-left:2px dashed #1e363b}
+.bar i{display:block;background:#009883;border-radius:3px;height:100%}
+.row{font-size:.92rem;display:grid;grid-template-columns:5em 1fr 3em;align-items:baseline;gap:10px}
+.row strong{text-align:right}label{display:block;font-size:.9rem;font-weight:600}input{width:100%;margin:10px 0 22px;accent-color:#007564}
+.stats{background:#173238;color:#f6f2e8;padding:20px;display:grid;grid-template-columns:1fr 1fr;gap:14px;border-radius:8px}
+.stats output{font:clamp(1.55rem,5vw,2.2rem)/1.35 Georgia,serif;display:block;color:#75e2c8}
+small{display:block;font-size:.88rem;max-width:720px;margin:12px 0}
+#cost{font-size:1.2rem;color:#006256;font-weight:650}footer{margin-top:20px;font-size:.87rem}
+@media(max-width:510px){body{padding:23px 15px} .stats{grid-template-columns:1fr}.row{gap:5px}}
+</style>
+<header>Bounded Observer · R497</header>
+<main>
+<h1>How an average can hide a clear signal</h1>
+<p>Most messages are routine. Two rare messages differ only in a quantum phase. A reader with a reference qubit can partially distinguish them. Removing the phase gives both the same answer distribution.</p>
+<section>
+<h2>How often does the reader answer yes?</h2>
+<div class="row"><span>Rare +</span><div class="bar"><i style="width:75%"></i></div><strong>75%</strong></div>
+<div class="row"><span>Rare −</span><div class="bar"><i style="width:25%"></i></div><strong>25%</strong></div>
+<small>The dashed line marks 50% after removing the phase. Give the two rare messages equal shares and leave the reference untouched on routine messages.</small>
+<label for="p">Combined frequency of rare messages <output id="share"></output></label>
+<input id="p" type="range" min="1" max="99" value="8">
+<div class="stats" aria-live="polite">
+<div>Change within either rare row<output>25 points</output></div>
+<div>Change across all messages<output id="avg"></output></div>
+</div>
+<small>Changes are total variation distances in percentage points. The reference return error on the average message is at most <output id="return"></output>. The model probabilities in each rare row stay fixed even as the average difference shrinks.</small>
+</section>
+<section>
+<h2>What does the general theorem guarantee?</h2>
+<p>The formula covers all readers in the stated model. Its coefficients are huge. A small error can still leave the general guarantee useless.</p>
+<label for="levels">Distinct signal energies <output id="m"></output></label>
+<input id="levels" type="range" min="2" max="16" value="3">
+<label for="size">Reference dimension <output id="k"></output></label>
+<input id="size" type="range" min="2" max="6" value="2">
+<div id="cost" aria-live="polite">About <output id="digits"></output> decimal places</div>
+<small>Approximate magnitude of −log₁₀(return error) sufficient for the general estimate to guarantee a change across all messages of at most five percentage points. Computed as H × (1 + log₁₀ K). Lower precision can suffice for a particular reader. The sliders here concern the theorem alone.</small>
+</section>
+<footer><a href="Records.md">Read the example</a> · <a href="Direct.md">Proof and constants</a> · <a href="README.md">Guide</a></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+function show(){
+  const p=+el("p").value,m=+el("levels").value,k=+el("size").value;
+  el("share").value=p+"%";
+  el("return").value=p+"%";
+  el("avg").value=(p/4).toFixed(2)+" points";
+  el("m").value=m;el("k").value=k;
+  const R=(m+k)*4**(m+k),omega=40*Math.sqrt(k)*R,H=(2*k)**k*(2*k+14)**(k*k+k-1);
+  const K=256*Math.sqrt(k)*(8*k*omega)**(k-1)+120*k*k;
+  el("digits").value=(H*(1+Math.log10(K))).toExponential(4);
+}
+document.querySelectorAll("input").forEach(x=>x.addEventListener("input",show));
+show();
+</script>
+</html>

@@ -1,0 +1,43 @@
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Basic.Real.Basic
+import Mathlib.Data.Nat.Choose.Sum
+
+namespace Loss490
+
+theorem join (d x m e y n : ℝ) (hm : 0 ≤ m) (hn : 0 ≤ n)
+    (h : d^2+x^2 ≤ m^2) (g : e^2+y^2 ≤ n^2) :
+    (d+e)^2+(x+y)^2 ≤ (m+n)^2 := @PROOF@
+
+theorem aggregate {α : Type} (t : Finset α) (d x m : α → ℝ)
+    (hm : ∀ i ∈ t, 0 ≤ m i)
+    (h : ∀ i ∈ t, (d i)^2+(x i)^2 ≤ (m i)^2) :
+    (∑ i ∈ t, d i)^2+(∑ i ∈ t, x i)^2 ≤ (∑ i ∈ t, m i)^2 := @PROOF@
+
+theorem deficit (d x : ℝ) (h : d^2+x^2 ≤ 1) :
+    x^2 ≤ 2*(1-d) := @PROOF@
+
+theorem sector (m d c : ℝ) (hm : 0 < m) (hd : 0 ≤ d)
+    (h : d^2+c^2=m^2) : c^2/2 ≤ m*(m-d) ∧ m*(m-d) ≤ c^2 := @PROOF@
+
+end Loss490
+
+namespace Moment490
+
+theorem shift {R I : Type} [CommRing R] (s : Finset I) (z E : I → R)
+    (k : ℕ) (zero : ∀ j < k, (∑ i ∈ s, z i * E i ^ j) = 0) (x : R) :
+    (∑ i ∈ s, z i * (E i + x)^k) = ∑ i ∈ s, z i * E i ^ k := @PROOF@
+
+theorem convolution {R I J : Type} [CommRing R] (s : Finset I) (t : Finset J)
+    (z E : I → R) (b G : J → R) (k : ℕ)
+    (zero : ∀ j < k, (∑ i ∈ s, z i * E i ^ j) = 0)
+    (unit : (∑ j ∈ t, b j) = 1) :
+    (∑ j ∈ t, b j * (∑ i ∈ s, z i * (E i + G j)^k)) =
+       ∑ i ∈ s, z i * E i ^ k := @PROOF@
+
+theorem first {R : Type} [CommRing R] (a b c d : R) :
+    (a + b + c + d)^3 - (a+b+c)^3 - (a+b+d)^3 - (a+c+d)^3
+      + (a+b)^3 + (a+c)^3 + (a+d)^3 - a^3 = 6*b*c*d := @PROOF@
+
+end Moment490

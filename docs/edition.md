@@ -1,4 +1,8 @@
-# What changed through 30 December 2026
+# What changed through 31 December 2026
+
+[R452–R500](../papers/relay-2026-12-31/README.md) brings 49 studies on records, geometry, reference clocks and feedback. [R500](../papers/relay-2026-12-31/Draft-R500/Feedback.md) gives matching scaling bounds on prediction after a delayed report. [R498](../papers/relay-2026-12-31/Draft-R498/Power.md) shows why a single exponent cannot work for arbitrary reference sizes. [Study index](../registry/studies-R412-R500.json) · [1,201 named components](../proofs/relay452.md) · [Reproduction](../papers/relay-2026-12-31/CHECKS.md).
+
+## Through 30 December
 
 ## How many travellers must we compare?
 

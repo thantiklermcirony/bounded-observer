@@ -1,0 +1,145 @@
+import InsideKernel.Currency
+import InsideKernel.Leftover
+import Mathlib.LinearAlgebra.Matrix.Kronecker
+import Mathlib.LinearAlgebra.Matrix.Trace
+import Mathlib.LinearAlgebra.Dual.Lemmas
+import Mathlib.FieldTheory.Finite.Basic
+import Mathlib.Analysis.Complex.Basic
+import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import Mathlib.LinearAlgebra.Dimension.Constructions
+import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
+import Mathlib.Algebra.Star.Basic
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Tactic.NoncommRing
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+
+namespace Span485
+open Module Submodule
+variable {K V W α : Type} [Field K] [AddCommGroup V] [Module K V]
+   [AddCommGroup W] [Module K W]
+
+def run (T : α → Module.End K V) (x : V) (w : List α) : V :=
+  w.foldr (fun i y => T i y) x
+
+def reach (T : α → Module.End K V) (x : V) (k : ℕ) : Submodule K V :=
+  span K {y | ∃ w : List α, w.length ≤ k ∧ run T x w = y}
+
+variable [FiniteDimensional K V]
+
+theorem propagate (T : α → Module.End K V) (x : V) (hx : x ≠ 0)
+    (o : V →ₗ[K] K) (k : ℕ) (b : finrank K (reach T x (k+1)) ≤ k+1)
+    (h : ∀ w : List α, w.length ≤ k → o (run T x w) = 0) :
+    ∀ w, o (run T x w) = 0 := @PROOF@
+
+variable [FiniteDimensional K W]
+def pair (T : α → Module.End K V) (U : α → Module.End K W) (i : α) :=
+  (T i).prodMap (U i)
+
+theorem compare (T : α → Module.End K V) (U : α → Module.End K W)
+    (x : V) (y : W) (hx : x ≠ 0) (o : V →ₗ[K] K) (p : W →ₗ[K] K)
+    (k : ℕ) (b : finrank K V + finrank K W ≤ k+1)
+    (h : ∀ w : List α, w.length ≤ k → o (run T x w) = p (run U y w)) :
+    ∀ w, o (run T x w) = p (run U y w) := @PROOF@
+
+end Span485
+
+namespace Mirror485
+open Span485 Module Submodule
+variable {K V W α : Type} [Field K] [AddCommGroup V] [Module K V]
+  [AddCommGroup W] [Module K W]
+
+def back (r : α → α) (w : List α) := w.reverse.map r
+
+def Mirrored (T : α → Module.End K V) (r : α → α) (B : V →ₗ[K] V →ₗ[K] K) : Prop :=
+  ∀ a x y, B (T a x) y = B x (T (r a) y)
+
+variable [FiniteDimensional K V] [FiniteDimensional K W]
+
+theorem shorter (T : α → Module.End K V) (U : α → Module.End K W)
+    (r : α → α) (B : V →ₗ[K] V →ₗ[K] K) (C : W →ₗ[K] W →ₗ[K] K)
+    (hT : Mirrored T r B) (hU : Mirrored U r C) (pd : ∀ z, C z z = 0 → z = 0)
+    (x : V) (y : W) (hx : x ≠ 0) (k : ℕ) (b : finrank K V ≤ k)
+    (h : ∀ w : List α, w.length ≤ k+k → B x (run T x w) = C y (run U y w)) :
+    ∀ w, B x (run T x w) = C y (run U y w) := @PROOF@
+
+end Mirror485
+
+namespace Defect485
+variable {R : Type} [Ring R] [StarRing R]
+variable {S : Type} [AddCommGroup S]
+variable {I J : Type} [Fintype I] [Fintype J]
+
+theorem sandwich (a : I → R) (b : J → R)
+    (u : ∑ i, star (a i) * a i = 1) (v : ∑ i, a i * star (a i) = 1)
+    (w : ∑ j, star (b j) * b j = 1)
+    (t : R →+ S) (cyc : ∀ x y, t (x*y) = t (y*x)) :
+    ∑ i, ∑ j, ∑ k, t (star (a i*b j*a k-a k*b j*a i)*(a i*b j*a k-a k*b j*a i)) =
+    ∑ i, ∑ j, ∑ k, t (star (b j*(a k*star (a i))-star (a i)*a k*b j)*
+      (b j*(a k*star (a i))-star (a i)*a k*b j)) := @PROOF@
+
+end Defect485
+
+namespace Alarm485
+
+variable {R : Type} [Ring R]
+
+variable {I : Type} [Fintype I]
+
+theorem noLeak (p c : I → ℝ) (hp : ∀ i, 0 ≤ p i) (hc : ∀ i, 0 ≤ c i) :
+    (∑ i, p i * c i) = 0 ↔ ∀ i, 0 < c i → p i = 0 := @PROOF@
+
+theorem purity (w p : I → ℝ) (hw : ∀ i, 0 < w i) (hp : ∀ i, p i ≤ 1)
+    (norm : ∑ i, w i = 1) (pass : ∑ i, w i*p i = 1) : ∀ i, p i = 1 := @PROOF@
+
+end Alarm485
+
+namespace Pairing485
+
+variable {I J W : Type} [Fintype I] [Fintype J] [Fintype W]
+
+noncomputable def dot (x y : I → J → ℝ) := ∑ i, ∑ j, x i j * y i j
+
+theorem identify (x y : W → I → J → ℝ) (p : W → ℝ) (hp : ∀ w, 0 < p w)
+    (h : (∑ w, p w * (dot (x w) (x w) -
+        (dot (x w) (y w) + dot (x w) (y w)) + dot (y w) (y w))) = 0) :
+    x = y := @PROOF@
+
+open Module Span485
+
+variable {V Z α : Type} [AddCommGroup V] [Module ℝ V] [FiniteDimensional ℝ V]
+    [AddCommGroup Z] [Module ℝ Z] [FiniteDimensional ℝ Z]
+
+theorem allLengths (T : α → Module.End ℝ V) (U : α → Module.End ℝ Z)
+    (v : V) (z : Z) (hv : v ≠ 0) (l : V →ₗ[ℝ] ℝ) (r : Z →ₗ[ℝ] ℝ)
+    (k : ℕ) (bound : finrank ℝ V + finrank ℝ Z ≤ k+1)
+    (x y : W → I → J → ℝ) (p : W → ℝ) (hp : ∀ w, 0 < p w)
+    (tables : ∀ w : List α, w.length ≤ k → ∃ a i j,
+      x a i j = l (run T v w) ∧ y a i j = r (run U z w))
+    (h : (∑ w, p w * (dot (x w) (x w) -
+        (dot (x w) (y w) + dot (x w) (y w)) + dot (y w) (y w))) = 0) :
+    ∀ w, l (run T v w) = r (run U z w) := @PROOF@
+
+end Pairing485
+
+namespace InsideKernel.Reconstruction
+open scoped ComplexOrder
+def Law {M : Type*} [Monoid M] [StarMul M] (W : M → ℂ) : Prop :=
+  ∀ (k m : ℕ) (σ : Fin m → Equiv.Perm (Fin k)) (a : Fin m → Fin k → M) (c : Fin m → ℂ),
+    0 ≤ ∑ i, ∑ j, star (c i) * c j *
+      side W (σ j * (σ i)⁻¹) fun t => star (a i ((σ i)⁻¹ t)) * a j ((σ i)⁻¹ t)
+end InsideKernel.Reconstruction
+
+namespace LawSign485
+open Matrix InsideKernel.Reconstruction
+open scoped Matrix ComplexOrder
+variable {M : Type*} [Monoid M] [StarMul M] {W : M → ℂ}
+
+theorem criterion (h : Law W) :
+    ∃ (n : ℕ) (q : QuantumWeb M n), W 1 = n ∧ (∀ g, (q.act g).trace = W g) ∧
+    ∀ a b, star a*a=1 → star b*b=1 →
+      (((W (star (a*b)*(b*a))).re : ℂ) = W 1 ↔ q.act a * q.act b = q.act b * q.act a) := @PROOF@
+
+end LawSign485

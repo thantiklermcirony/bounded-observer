@@ -52,8 +52,11 @@ def releases(prefix=""):
 
 
 LAW = releases("one-law")[-1]           # the folder of the One Law release
-RELAY_DAY = "2026-12-30"  # R363–R411 and public entry points
-NEWEST = max(releases()[-1].name[-10:], RELAY_DAY)
+RELAY_DAY = "2026-12-30"  # Keep the R363–R451 release date.
+FEEDBACK_DAY = "2026-12-31"
+FEEDBACK = "papers/relay-2026-12-31/"
+STUDIES = "registry/studies-R412-R500.json"
+NEWEST = max(releases()[-1].name[-10:], FEEDBACK_DAY)
 
 
 def days_in(text):
@@ -94,7 +97,14 @@ def changed(page):
         return "2026-12-28"
     if study and 334 <= int(study[1]) <= 362:
         return "2026-12-29"
-    if (study and 363 <= int(study[1]) <= 451) or page in {"index.html","rescue-window.html","proofs.html","claims.html","papers.html","labs.html","history.html","records.html"}:
+    if page.startswith("records500/"):
+        return FEEDBACK_DAY
+    if (study and 452 <= int(study[1]) <= 500) or page in {
+        "index.html", "proofs.html", "claims.html", "papers.html", "labs.html",
+        "history.html", "records.html", "records500.html",
+    }:
+        return FEEDBACK_DAY
+    if (study and 363 <= int(study[1]) <= 451) or page == "rescue-window.html":
         return RELAY_DAY
     if re.match(r"^records/Inside-R(?:11[7-9]|1[2-5][0-9]|16[01])/",page) or page in {"ida.html","ida-lab.html","ida-return.html","ida-silence.html"}:
         return "2026-12-25"
@@ -215,6 +225,12 @@ def special(page):
             "description": "Titles, identifiers, standing, tests and source links of the earlier manuscripts and predictions of the "
                            "programme, as they were on 13 September 2026. The works themselves keep their own licences.",
             "distribution": {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": BASE + "library-data.json"}}}
+    if page == "records500.html":
+        return {"@type": "CollectionPage", "hasPart": [
+            {"@type": "DigitalDocument", "name": "R412–R500 study file index",
+             "encodingFormat": "application/json", "url": RAW + STUDIES},
+            {"@type": "DigitalDocument", "name": "R500 · Feedback after the guess",
+             "creativeWorkStatus": "Research draft", "url": PAGE_OF + FEEDBACK + "Draft-R500/Feedback.md"}]}
     if page == "labs.html":
         return {"@type": "CollectionPage"}
     if page == "ida-lab.html":
@@ -296,6 +312,9 @@ def tags(page, head):
     if page == "index.html":
         lines.append(f'<link rel="alternate" type="text/plain" title="A guide for language models" href="{BASE}llms.txt">')
 
+    if page in {"index.html", "records500.html", "proofs.html", "papers.html"}:
+        lines.append(f'<link rel="related" type="application/json" title="Study files and checks for R412–R500" href="{RAW}{STUDIES}">')
+
     meta("property", "og:site_name", NAME)
     meta("property", "og:type", "website")
     meta("property", "og:locale", "en_GB")
@@ -335,8 +354,14 @@ def front(description):
          "founder": {"@id": ORCID}, "sameAs": [REPO],
          "knowsAbout": ["quantum foundations", "reconstruction of quantum theory", "observer", "arrow of time", "emergent gravity",
                         "tipping points", "critical slowing down", "formal verification", "Lean 4"],
-         "subjectOf": {key: main[key] for key in ("@type", "@id", "headline", "datePublished", "creativeWorkStatus", "url")}
-                      | {"author": {"@id": ORCID}}},
+         "subjectOf": [
+             {key: main[key] for key in ("@type", "@id", "headline", "datePublished", "creativeWorkStatus", "url")}
+             | {"author": {"@id": ORCID}},
+             {"@type": "CollectionPage", "name": "Finite quantum records and feedback · R452–R500",
+              "url": BASE + "records500.html", "dateModified": FEEDBACK_DAY},
+             {"@type": "ScholarlyArticle", "author": {"@id": ORCID}, "url": BASE + "rescue-window.html",
+              "headline": "Finite rescue windows in NRF2-active cancer: an exact relation between recovery and commitment",
+              "creativeWorkStatus": "Hypothesis article accepted for publication in Advances in Redox Research"}]},
         person() | {"givenName": "Daniel John", "familyName": "Murray", "jobTitle": "Independent Researcher",
                     "workLocation": {"@type": "Place", "name": "Melbourne, Australia"},
                     "identifier": {"@type": "PropertyValue", "propertyID": "ORCID", "value": ORCID.rsplit("/", 1)[1]}},

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Three signs, seven answers · R479</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#152f39;--paper:#faf8f1;--cream:#efece1;--muted:#445e62;--a:#007567;--b:#a34521;--line:#c5cfc9}
+body{margin:0;color:var(--ink);background:var(--paper);font:17px/1.52 system-ui,sans-serif}
+main{max-width:1070px;margin:auto;padding:32px 32px 50px}
+header,footer,.row,nav,.controls{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{padding-bottom:16px;border-bottom:1px solid var(--ink)}
+header,footer,.tag,.label{font-size:12px;letter-spacing:.115em;font-weight:700;text-transform:uppercase}
+.tag,.label,footer{color:var(--muted)}
+h1,h2,.number{font:normal 50px/1.09 Georgia,serif;letter-spacing:-.035em;margin:22px 0 12px}
+h1{font-size:clamp(42px,5.8vw,66px)}h2{font-size:32px;margin:8px 0}
+p{margin:8px 0 18px;max-width:75ch}
+button{font:inherit;font-size:16px;font-weight:650;border:1px solid var(--line);color:var(--ink);background:transparent;border-radius:5px;padding:8px 16px;cursor:pointer;min-height:44px}
+[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:3px solid #c67715;outline-offset:4px}
+nav{justify-content:flex-start;margin:18px 0 22px;border-bottom:1px solid var(--line);gap:24px}
+nav button,nav [aria-pressed=true]{background:transparent;color:var(--muted);border:0;border-bottom:3px solid transparent;border-radius:0;padding:10px 0;font-size:17px}
+nav [aria-pressed=true]{color:var(--ink);border-color:var(--a)}
+.controls{padding:14px 0}.options{display:flex;gap:6px;flex-wrap:wrap}
+.panel{background:#fffefa;border:1px solid var(--line);border-radius:7px;padding:20px 24px}
+ 
+a{color:var(--a);text-underline-offset:3px}button:hover{border-color:var(--ink)}
+.pair,.scores{display:grid;grid-template-columns:1.2fr 1fr;gap:20px}
+.scores{grid-template-columns:1fr 1fr;gap:16px;margin:10px 0 15px}
+h2{font-size:clamp(28px,3.4vw,36px)}
+.lead{font:21px/1.45 Georgia,serif;max-width:64ch}
+.note{font-size:15px;color:var(--muted);line-height:1.5}
+.stage{margin:18px 0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px}
+.step{background:var(--cream);border-radius:5px;padding:12px}
+.step:nth-child(2){background:#e1ede8}
+.step strong{display:block;font-size:14px}
+.step small{display:block;color:var(--muted);font-size:13px;padding-top:6px}
+.number{font-size:clamp(34px,4.1vw,54px);font-variant-numeric:tabular-nums;margin:6px 0 8px}
+.label{letter-spacing:.07em}
+.box{font-size:14px;margin:12px 0;background:#f4f4ed;padding:12px;border-radius:5px;font-variant-numeric:tabular-nums;line-height:1.8}
+.track{height:9px;background:var(--cream);border-radius:8px;overflow:hidden;margin-top:8px}
+.track i{display:block;height:100%;background:var(--a)}
+#negative i{background:var(--b)}
+.data{margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+td,th{text-align:right;padding:10px 7px;border-bottom:1px solid var(--line)}
+td:first-child,th:first-child{text-align:left}
+th{font-size:13px;color:var(--muted)}
+.current{background:#e1ede8;font-weight:700}
+#next{margin-top:25px}
+input{display:block;accent-color:var(--a);width:100%;margin:6px 0;cursor:pointer;min-height:32px}
+footer{margin-top:34px;border-top:1px solid var(--line);padding-top:18px}
+svg{display:block;width:100%;height:auto;margin:5px 0 6px}
+.badge{font:bold 13px system-ui;padding:5px 10px;color:var(--a);background:#e1ede8;border-radius:4px;letter-spacing:.06em}
+@media(max-width:800px){.pair{grid-template-columns:1fr}main{padding:22px 18px}.panel{padding:18px}.stage{margin:14px 0}.step{padding:9px}.number{font-size:clamp(34px,7vw,48px)}}
+@media(max-width:445px){.stage{grid-template-columns:1fr}.step{display:flex;gap:8px;align-items:center;justify-content:space-between}.step small{padding:0}.panel{padding:15px}button{padding:7px 10px}.scores{gap:10px}.label{font-size:11px}.number{font-size:32px}.box{font-size:13px}table{font-size:14px}th,td{padding:10px 4px}.lead{font-size:19px}}
+
+select{padding:9px;font:inherit;min-height:44px;width:100%;border-radius:5px;color:var(--ink);border:1px solid var(--line);background:#fff}
+select:focus-visible{outline:3px solid #c67715;outline-offset:4px}
+#bound{color:var(--b)}.track i{background:var(--a)}.track{margin:12px 0}
+.key{font:normal 19px Georgia,serif;line-height:1.45}
+
+
+h1{max-width:16ch}
+#answer{font:34px/1.16 Georgia,serif;margin:18px 0;max-width:17ch}
+#mean{font-variant-numeric:tabular-nums;color:var(--a)}
+.chart{display:grid;grid-template-columns:8em 1fr 5em;gap:10px;align-items:center;font-size:15px;font-variant-numeric:tabular-nums;padding:11px 8px;border-radius:6px}
+.chart .track{margin:0;height:7px;background:#dfdfd9}.chart i{background:#8b9996}.chart.current i{background:var(--a)}
+.chart span:last-child{text-align:right}
+.chart.current{color:#005c51}
+.pair{grid-template-columns:1.05fr 1fr}
+#mark{font-size:21px;font-family:Georgia,serif;line-height:1.4}
+#saved{color:var(--muted);font-size:14px}
+#shift{min-width:5em;font-variant-numeric:tabular-nums}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:840px){.pair{grid-template-columns:1fr}}
+@media(max-width:520px){.nums{grid-template-columns:1fr}.chart{grid-template-columns:7em 1fr 5em;font-size:13px;gap:5px;padding:10px 4px}#answer{font-size:27px}select{font-size:14px}}
+</style></head><body><main>
+<header><span>Bounded Observer</span><span class="tag">R479 &nbsp; / &nbsp; Research draft</span></header>
+<h1>Three signs, seven answers</h1>
+<p class="lead">Three devices leave one mark each. You never see their clocks. Could the same marks tell you how their times are connected and what they measured?</p>
+<div class="stage">
+<div class="step"><strong>1 &nbsp; Read</strong><small>Get three signs, each +1 or −1.</small></div>
+<div class="step"><strong>2 &nbsp; Combine</strong><small>Multiply them and keep the product.</small></div>
+<div class="step"><strong>3 &nbsp; Repeat</strong><small>Average over six million trials.</small></div>
+</div>
+<div class="data"><div class="label">01 &nbsp; / &nbsp; Replay a recorded simulation</div>
+<h2>What can a single average tell us?</h2>
+<p>Either two hidden counts add up to the third, or the three are independent. All devices see the same fixed source. Select a saved run. The decoder sees the product total alone.</p>
+<div class="pair">
+<section class="panel">
+<label class="label" for="run">Synthetic results</label>
+<select id="run"></select>
+<div id="saved"></div>
+<div class="box">
+<label class="label" for="shift">Move the average by <span id="delta"></span></label>
+<input id="shift" type="range" min="-6000" max="6000" step="100" value="0">
+<div class="row"><span class="note">−0.006</span><button id="reset">Restore run</button><span class="note">+0.006</span></div>
+</div>
+<div class="label">Mean product</div><div class="number" id="mean"></div>
+<div id="answer" aria-live="polite"></div>
+<div id="mark"></div><p class="note" id="why"></p>
+</section>
+<section class="panel">
+<div class="row"><div class="label">Seven predicted averages</div><div class="badge">Nearest wins</div></div>
+<div id="chart" style="margin:22px 0"></div>
+<p id="risk" class="note"></p>
+</section></div>
+<p class="note" style="margin-top:16px">The bars show the seven model centres on a common scale. Moving the slider changes the recorded average for illustration. It does not resample the experiment. Exact ties follow the order in the paper.</p>
+</div>
+<div class="data">
+<div class="label">02 &nbsp; / &nbsp; What is lost</div>
+<h2>Why seven answers for eight cases?</h2>
+<p>With three independent, widely varying times there is no surviving relation. The two source signs become indistinguishable in the long-window limit. Under the sum rule, no pair of devices has enough information. The product of all three can carry it.</p>
+<div class="nums"><section class="panel"><div class="label">Unknown source and timing</div><div class="number">18,000,000</div><strong>signs for one classification</strong><p class="note">Three per trial. The proof uses at least 524,288 possible consecutive values per hidden count, independent fresh trials and three calibrated product launches.</p></section>
+<section class="panel"><div class="label">Known positive source and exact sum</div><div class="number">16,128</div><strong>signs to identify the sum bank</strong><p class="note">A separate test uses 72 signs together per trial for 224 trials. It works at width 395 or with both widths at least 8,192. A different question and apparatus give a different cost.</p></section></div>
+<p style="margin-top:18px">For each test the proved probability of a wrong classification is below one in 50,000 under its assumptions. Neither test has been run on physical equipment.</p>
+</div>
+<footer><span>Daniel John Murray &nbsp; / &nbsp; 31 December 2026</span><span><a href="Main.md">Paper</a> &nbsp; <a href="Seven.md">Finite bound</a> &nbsp; <a href="experiment.txt">Trial log</a></span></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const centers=[0,22530,33375,13788,28864,42126,18174];
+const data=[[132524,1],[200882,2],[81180,3],[176412,4],[247454,5],[111822,6],[1802,0],[-296,0]];
+const labels=['Independent','A sum  /  +','B sum  /  +','C sum  /  +','A sum  /  −','B sum  /  −','C sum  /  −'];
+const equations=['','A = B + C','B = A + C','C = A + B'];
+data.forEach(([n],j)=>$('run').add(new Option('Run '+(j+1)+'  ·  total '+n.toLocaleString('en-US'),j)));
+function read(){
+ const j=+$('run').value,[n,truth]=data[j],shift=+$('shift').value,x=n+6*shift;
+ let best=0;const diff=i=>Math.abs(centers[i]*6-x);
+ for(let i=1;i<centers.length;i++)if(diff(i)<diff(best))best=i;
+ $('delta').textContent=(shift>0?'+':'')+(shift/1e6).toFixed(4);
+ $('saved').textContent=shift?'Edited example':'Original synthetic mean';
+ $('mean').textContent=(x/6e6).toFixed(6);
+ $('answer').textContent=best?equations[1+(best-1)%3]:'Independent clocks';
+ $('mark').textContent=best?(best<=3?'Positive source':'Negative source'):'Source undetermined';
+ $('why').textContent=(truth===best?'Matches the simulated case. ':'The edit changed the decision. ')+(truth?'The generator used '+equations[1+(truth-1)%3]+' and a '+(truth<=3?'positive':'negative')+' source.':'The hidden source was '+(j===6?'positive':'negative')+'. Both independent runs receive the same classification before editing.');
+ $('chart').replaceChildren();
+ for(const i of [0,3,6,1,4,2,5]){
+  const r=document.createElement('div');r.className='chart'+(best===i?' current':'');r.dataset.id=i;
+  const t=document.createElement('span');t.textContent=(best===i?'› ':'')+labels[i];
+  const track=document.createElement('div');track.className='track';
+  const bar=document.createElement('i');bar.style.width=(centers[i]*100/42126)+'%';track.append(bar);
+  const v=document.createElement('span');v.textContent=(centers[i]/1e6).toFixed(6);
+  r.append(t,track,v);$('chart').append(r);
+ }
+ $('risk').textContent='Distance to the nearest centre is '+(diff(best)/6e6).toFixed(6)+'. The two closest centres are 0.004357 apart. The error guarantee applies to unedited readings under the stated model.';
+}
+function reset(){$('shift').value='0';read()}
+$('run').addEventListener('change',reset);$('reset').addEventListener('click',reset);$('shift').addEventListener('input',read);read();
+</script></body></html>

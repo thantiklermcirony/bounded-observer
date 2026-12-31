@@ -73,6 +73,7 @@ python proofs/build_index.py
 python site/build_observation.py
 python site/build_evidence.py
 python site/build_programme.py
+python site/build_records500.py
 python site/build_reading.py
 python site/build_discovery.py
 python site/verify.py
@@ -112,3 +113,15 @@ Run **python -m http.server 8000 --bind 127.0.0.1 --directory site** and open [t
 After the authorised push to main, review [Actions](https://github.com/thantiklermcirony/bounded-observer/actions). The [site workflow](.github/workflows/pages.yml) verifies and exports the presentation, while the tests and proof workflows run separately. A successful deployment alone establishes no proof status. If Pages needs setup, select GitHub Actions under Settings → Pages following [GitHub’s instructions](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
 
 To roll back a published change, use [git revert](https://git-scm.com/docs/git-revert) on the release commit and publish the resulting correction through normal review. Preserve the original commit history.
+
+## R452–R500 and the research file index
+
+The R500 reading copy in papers/relay-2026-12-31 keeps Markdown display corrections and an explicit independence example separate from the archived original. Preserve both and their digests. For local development, rebuild the combined index after changes in the dated collections and before rebuilding the website.
+
+~~~sh
+python -B registry/build_research_index.py --older papers/relay-2026-12-30b --newer papers/relay-2026-12-31 --new-prefix papers/relay-2026-12-31 --through 500 --write registry/studies-R412-R500.json
+python -B site/build_records500.py
+python -B site/check_review500.py
+~~~
+
+[Research checks](papers/relay-2026-12-31/CHECKS.md) describe the compiler setup. The release check verifies the original ZIP, reading copy, all 49 study manifests and receipts and the combined index. Formal recompilation and numerical replay are separate.

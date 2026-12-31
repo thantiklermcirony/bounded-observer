@@ -1,0 +1,52 @@
+import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.NormNum
+import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+
+namespace Growth494
+
+theorem increment (x r f v y : ℝ) (hr : r^2=1-x)
+    (hf : f^2=x*(1-5/4*x)) (hv : v*f=(1-5/2*x)*r)
+    (hy : y=f+r*v) :
+    (1-5/4*x)*(1-y^2+v^2)=5/4*x*(1-5/4*x^2) := @PROOF@
+
+theorem lower (x v y : ℝ) (hx : 0 ≤ x) (small : x ≤ 2/5)
+    (law : (1-5/4*x)*(1-y^2+v^2)=5/4*x*(1-5/4*x^2)) :
+    v^2+1/5 ≤ y^2 := @PROOF@
+
+theorem upper (x v y : ℝ) (hx : 0 ≤ x) (small : x ≤ 2/5)
+    (law : (1-5/4*x)*(1-y^2+v^2)=5/4*x*(1-5/4*x^2)) :
+    y^2 ≤ v^2+1 := @PROOF@
+
+theorem energy (x w r f : ℝ)
+    (hr : r^2=1-x) (hf : f^2=x*(1-5/4*x)) :
+    (w*f)^2+(w*r)^2 ≤ w^2 := @PROOF@
+
+end Growth494
+
+namespace Account494
+
+theorem chain (w d t : ℕ → ℝ)
+    (tail : ∀ j, d j + t (j+1)*w (j+1) ≤ t j*w j) (n : ℕ) :
+    (∑ j ∈ Finset.range n, d j) + t n*w n ≤ t 0*w 0 := @PROOF@
+
+theorem upper (w d v r f next B : ℝ) (hw : 0 ≤ w)
+    (one : d ≤ w*f) (step : next = w*r) (control : f+r*v ≤ B) :
+    d + v*next ≤ B*w := @PROOF@
+
+theorem attain (w v r f B : ℝ) (control : f+r*v=B) :
+    w*f+v*(w*r)=B*w := @PROOF@
+
+theorem reserve (v w b d r : ℝ) (hb : 0 ≤ b) (keep : r ≤ w)
+    (terminal : d+b*w ≤ v) : d ≤ v-b*r := @PROOF@
+
+theorem squareBudget (d w : ℕ → ℝ) (hw : w 0 = 1)
+    (step : ∀ i, (d i)^2 + (w (i+1))^2 ≤ (w i)^2) (n : ℕ) :
+    (∑ i ∈ Finset.range n, (d i)^2)+(w n)^2 ≤ 1 := @PROOF@
+
+theorem trials (d w : ℕ → ℝ) (hw : w 0 = 1)
+    (step : ∀ i, (d i)^2 + (w (i+1))^2 ≤ (w i)^2) (n : ℕ) :
+    (∑ i ∈ Finset.range n, d i)^2 ≤ n*(1-(w n)^2) := @PROOF@
+
+end Account494

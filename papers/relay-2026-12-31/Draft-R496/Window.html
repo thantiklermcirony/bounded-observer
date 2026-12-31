@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When a bad clock looks perfect · R496</title>
+<style>
+:root{font:17px/1.48 system-ui,sans-serif;color:#172f3b;background:#f6f6ef;--blue:#075869;--orange:#ae420a}
+*{box-sizing:border-box}
+body{max-width:920px;margin:auto;padding:clamp(18px,4vw,42px)}
+h1{font:600 clamp(32px,5vw,50px)/1.1 Georgia,serif;letter-spacing:-.04em;margin:.4em 0}
+h2,small{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);font-weight:700}
+p{max-width:69ch}a{color:var(--blue)}
+main{background:white;border:1px solid #d4dfdc;border-radius:16px;padding:clamp(12px,3vw,26px);margin-block:22px}
+.controls,.facts{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+input{accent-color:var(--blue);width:100%;margin:12px 0 0}
+label,button{font:inherit;font-size:.91rem}
+output{font-variant-numeric:tabular-nums;font-weight:700}
+.controls output{float:right}
+button{background:white;border:1px solid var(--blue);padding:8px 12px;border-radius:10px;color:var(--blue);cursor:pointer}
+button:hover,button:focus{background:#d9eeee}
+.btn{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+svg{width:100%;display:block;overflow:visible}
+.facts{border-top:1px solid #ccd8d4;padding-top:16px;font-size:.86rem}
+.facts output{display:block;font-size:1.32rem;color:var(--blue)}
+#block{color:var(--orange)}.foot{color:#405560;font-size:.9rem}
+</style>
+</head>
+<body>
+<small>Bounded Observer · R496</small>
+<h1>When a bad clock looks perfect</h1>
+<p>A two-level device ignores the input and always prepares a fixed superposition. Turn its clock before preparation or afterwards. A small energy gap can make the answers look identical for a long time.</p>
+<main>
+<div class="controls">
+<label>Gap <i>h</i> <output id="gap"></output><input id="h" type="range" min="-7" max="0" step="1" value="-4"></label>
+<label>Observation time <i>T</i> <output id="time"></output><input id="t" type="range" min="0" max="8" step="1" value="2"></label>
+</div>
+<div class="btn">
+<button id="short">Short test</button><button id="long">Watch longer</button><button id="slow">Slow the clock</button>
+</div>
+<h2>Largest discrepancy seen by time T</h2>
+<svg viewBox="0 0 640 235" aria-label="Maximum trace distance in a growing observation window compared with the constant forbidden coherence" role="img">
+<g stroke="#d5dfdb"><path d="M60 18V190H625 M60 18H625"/></g>
+<g font-family="system-ui" font-size="20" fill="#415965">
+<text x="12" y="25">1</text><text x="12" y="110">½</text><text x="12" y="196">0</text>
+<text x="55" y="219">0</text><text x="626" y="219" text-anchor="end">T</text>
+</g>
+<path d="M60 104H625" stroke="#ae420a" stroke-width="4" stroke-dasharray="9 7"/>
+<path id="line" fill="none" stroke="#075869" stroke-width="5" stroke-linejoin="round"/>
+<circle id="dot" cx="625" r="6" fill="#075869"/>
+</svg>
+<div class="facts" aria-live="polite">
+<div>Maximum discrepancy<output id="def"></output></div>
+<div>Forbidden coherence<output id="block">0.5</output></div>
+<div>First perfect distinction<output id="late"></output></div>
+</div>
+</main>
+<p>The solid curve shows the largest trace distance reached so far. The dashed line shows the forbidden output block. Before the first maximum at π/<i>h</i>, the distance is sin(<i>hT</i>/2). The maximum then stays at one. No fixed test duration works uniformly for every positive gap.</p>
+<p class="foot">Synthetic counterexample with ℏ = 1. This device breaks the symmetry required by the theorem. The plot shows why a short test can miss the violation.</p>
+<script>
+const $=id=>document.getElementById(id);
+function preset(a,b){$('h').value=a;$('t').value=b;update()}
+function update(){
+ const h=10**Number($('h').value), t=10**Number($('t').value)
+ const peak=x=>Math.sin(Math.min(Math.PI,h*x)/2)
+ const fmt=x=>Number(x.toPrecision(6)).toString()
+ $('gap').value=fmt(h);$('time').value=fmt(t)
+ $('def').value=fmt(peak(t));$('late').value=fmt(Math.PI/h)
+ const stop=Math.min(t,Math.PI/h)
+ let p='M60 190'
+ for(let i=1;i<=160;i++){
+   const x=i*stop/160
+   p+=' L'+(60+565*x/t)+' '+(190-172*peak(x))
+ }
+ $('line').setAttribute('d',p+' L625 '+(190-172*peak(t)))
+ $('dot').setAttribute('cy',190-172*peak(t))
+}
+for(const key of ['h','t'])$(key).addEventListener('input',update)
+$('short').onclick=()=>preset(-4,2)
+$('long').onclick=()=>preset(-4,5)
+$('slow').onclick=()=>preset(-7,5)
+update()
+</script>
+</body></html>

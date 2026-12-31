@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Two signs and a missing clock · R477</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#152f39;--paper:#faf8f1;--cream:#efece1;--muted:#445e62;--a:#007567;--b:#a34521;--line:#c5cfc9}
+body{margin:0;color:var(--ink);background:var(--paper);font:17px/1.52 system-ui,sans-serif}
+main{max-width:1070px;margin:auto;padding:32px 32px 50px}
+header,footer,.row,nav,.controls{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{padding-bottom:16px;border-bottom:1px solid var(--ink)}
+header,footer,.tag,.label{font-size:12px;letter-spacing:.115em;font-weight:700;text-transform:uppercase}
+.tag,.label,footer{color:var(--muted)}
+h1,h2,.number{font:normal 50px/1.09 Georgia,serif;letter-spacing:-.035em;margin:22px 0 12px}
+h1{font-size:clamp(42px,5.8vw,66px)}h2{font-size:32px;margin:8px 0}
+p{margin:8px 0 18px;max-width:75ch}
+button{font:inherit;font-size:16px;font-weight:650;border:1px solid var(--line);color:var(--ink);background:transparent;border-radius:5px;padding:8px 16px;cursor:pointer;min-height:44px}
+[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:3px solid #c67715;outline-offset:4px}
+nav{justify-content:flex-start;margin:18px 0 22px;border-bottom:1px solid var(--line);gap:24px}
+nav button,nav [aria-pressed=true]{background:transparent;color:var(--muted);border:0;border-bottom:3px solid transparent;border-radius:0;padding:10px 0;font-size:17px}
+nav [aria-pressed=true]{color:var(--ink);border-color:var(--a)}
+.controls{padding:14px 0}.options{display:flex;gap:6px;flex-wrap:wrap}
+.panel{background:#fffefa;border:1px solid var(--line);border-radius:7px;padding:20px 24px}
+
+a{color:var(--a);text-underline-offset:3px}button:hover{border-color:var(--ink)}
+.pair,.scores{display:grid;grid-template-columns:1.2fr 1fr;gap:20px}
+.scores{grid-template-columns:1fr 1fr;gap:16px;margin:10px 0 15px}
+h2{font-size:clamp(28px,3.4vw,36px)}
+.lead{font:21px/1.45 Georgia,serif;max-width:64ch}
+.note{font-size:15px;color:var(--muted);line-height:1.5}
+.stage{margin:18px 0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px}
+.step{background:var(--cream);border-radius:5px;padding:12px}
+.step:nth-child(2){background:#e1ede8}
+.step strong{display:block;font-size:14px}
+.step small{display:block;color:var(--muted);font-size:13px;padding-top:6px}
+.number{font-size:clamp(34px,4.1vw,54px);font-variant-numeric:tabular-nums;margin:6px 0 8px}
+.label{letter-spacing:.07em}
+.box{font-size:14px;margin:12px 0;background:#f4f4ed;padding:12px;border-radius:5px;font-variant-numeric:tabular-nums;line-height:1.8}
+.track{height:9px;background:var(--cream);border-radius:8px;overflow:hidden;margin-top:8px}
+.track i{display:block;height:100%;background:var(--a)}
+#negative i{background:var(--b)}
+.data{margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+td,th{text-align:right;padding:10px 7px;border-bottom:1px solid var(--line)}
+td:first-child,th:first-child{text-align:left}
+th{font-size:13px;color:var(--muted)}
+.current{background:#e1ede8;font-weight:700}
+#next{margin-top:25px}
+input{display:block;accent-color:var(--a);width:100%;margin:6px 0;cursor:pointer;min-height:32px}
+footer{margin-top:34px;border-top:1px solid var(--line);padding-top:18px}
+svg{display:block;width:100%;height:auto;margin:5px 0 6px}
+.badge{font:bold 13px system-ui;padding:5px 10px;color:var(--a);background:#e1ede8;border-radius:4px;letter-spacing:.06em}
+@media(max-width:800px){.pair{grid-template-columns:1fr}main{padding:22px 18px}.panel{padding:18px}.stage{margin:14px 0}.step{padding:9px}.number{font-size:clamp(34px,7vw,48px)}}
+@media(max-width:445px){.stage{grid-template-columns:1fr}.step{display:flex;gap:8px;align-items:center;justify-content:space-between}.step small{padding:0}.panel{padding:15px}button{padding:7px 10px}.scores{gap:10px}.label{font-size:11px}.number{font-size:32px}.box{font-size:13px}table{font-size:14px}th,td{padding:10px 4px}.lead{font-size:19px}}
+
+select{padding:9px;font:inherit;min-height:44px;width:100%;border-radius:5px;color:var(--ink);border:1px solid var(--line);background:#fff}
+select:focus-visible{outline:3px solid #c67715;outline-offset:4px}
+#bound{color:var(--b)}.track i{background:var(--a)}.track{margin:12px 0}
+.key{font:normal 19px Georgia,serif;line-height:1.45}
+</style><meta name="description" content="A relative sign reaches both displays. Hiding the read time can erase all the accessible information.">
+<!-- discovery:start -->
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/records500/R477.html">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/records500/R477.html">
+<meta property="og:title" content="Two signs and a missing clock · R477">
+<meta property="og:description" content="A relative sign reaches both displays. Hiding the read time can erase all the accessible information.">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Two signs and a missing clock · R477">
+<meta name="twitter:description" content="A relative sign reaches both displays. Hiding the read time can erase all the accessible information.">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta name="twitter:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/records500/R477.html",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/records500/R477.html",
+ "name": "Two signs and a missing clock · R477",
+ "description": "A relative sign reaches both displays. Hiding the read time can erase all the accessible information.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ },
+ "dateModified": "2026-12-31"
+}
+</script>
+<!-- discovery:end -->
+</head><body>
+<div role="navigation" aria-label="Study links" style="box-sizing:border-box;display:flex;gap:6px 22px;flex-wrap:wrap;align-items:center;padding:11px 4%;background:#123f38;font:500 15px/1.55 system-ui;margin:0 auto 12px"><a href="../records500.html#R477" style="color:#fff;text-decoration:underline;text-underline-offset:3px">← R477 in the directory</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-31/Draft-R477/README.md" style="color:#fff;text-decoration:underline;text-underline-offset:3px">Study guide</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-31/Draft-R477/When.html" style="color:#fff;text-decoration:underline;text-underline-offset:3px">Original code</a></div>
+<main>
+<header><span>Bounded Observer &nbsp; / &nbsp; R477</span><span class="badge">Finite model · Research draft</span></header>
+<h1>Two signs and a missing clock</h1>
+<p class="lead">One moving carrier. Two paths between the same places. Every crossing flips the sign on its path. How much can you learn by reading those two signs?</p>
+<div class="pair"><section class="panel">
+<div class="tag">01 &nbsp; / &nbsp; Known time</div>
+<h2>Choose when to look</h2>
+<svg viewBox="0 0 460 169" role="img" aria-label="Reference and source connected by two paths, each with its own display">
+<path d="M70,84 C122,-4 338,-4 390,84" fill="none" stroke="#007567" stroke-width="3.5"/>
+<path d="M70,84 C122,172 338,172 390,84" fill="none" stroke="#007567" stroke-width="3.5"/>
+<g fill="#152f39"><circle cx="70" cy="84" r="30"/><circle cx="390" cy="84" r="30"/></g>
+<g text-anchor="middle" font-size="26" fill="white"><text x="70" y="92">+</text><text id="sigma" x="390" y="92">−</text></g>
+<g fill="#f9f6ec" stroke="#007567"><rect x="191" y="3" width="78" height="35" rx="5"/><rect x="191" y="131" width="78" height="35" rx="5"/></g>
+<g fill="#152f39" text-anchor="middle" font-size="16"><text x="70" y="136">Reference</text><text x="390" y="136">Source</text><text x="230" y="26">Sign A</text><text x="230" y="154">Sign B</text><text x="230" y="77">Both signs start +</text><text x="230" y="100" fill="#a34521" id="target">Target − −</text></g>
+</svg>
+<div class="controls"><span class="label">Source</span><div class="options"><button id="plus">Positive</button><button id="minus">Negative</button></div></div>
+<label class="label" for="choice">Read tick and starting spin</label>
+<select id="choice"></select>
+<div class="label" style="margin-top:16px">Jump to the 1,298,463-tick comparison</div><div class="options" style="margin-top:10px"><button id="back">One tick earlier</button><button id="peak">Centre</button><button id="forward">One tick later</button></div>
+<div aria-live="polite">
+<div class="number" id="both"></div><span class="label">Both displays correct</span>
+<div class="track"><i id="bar"></i></div>
+<p class="box" id="extra"></p><p id="say" class="key"></p></div>
+<p class="note">Selected probabilities rounded to four decimals in percent. A split answer fails. No trial is discarded. The two spin choices are described in the <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-31/Draft-R477/Finite.md">finite calculation</a>.</p>
+</section>
+<section class="panel"><div class="tag">02 &nbsp; / &nbsp; Hidden time</div>
+<h2>Take away the clock</h2><p>Someone else picks a tick uniformly from a consecutive range and hides the choice. Both sources are equally likely. You may make any one joint measurement of the two displays.</p>
+<label class="label" for="n">Possible ticks &nbsp; <output id="count" for="n"></output></label>
+<input type="range" min="3" max="8" value="6" id="n" step="1">
+<div class="row label"><span>1,000</span><span>100 million</span></div>
+<div aria-live="polite" class="data"><div class="number" id="bound"></div><div class="label">Upper limit on accuracy</div><div class="box" id="margin"></div></div>
+<p>This ceiling applies wherever the range begins, even if it contains an excellent known tick. It is a bound on guessing the source. The left-hand test counts both displays being right.</p>
+<div class="data"><h2>What survives?</h2><p class="note">Limiting probabilities with the selected launch spin. Compare the two columns.</p>
+<table><thead><tr><th>Displays</th><th>Source +</th><th>Source −</th></tr></thead><tbody id="body"></tbody></table>
+<p class="key" style="margin-top:16px">The signs stay correlated. The two columns become identical.</p>
+<p class="note">The proof also checks what a joint quantum measurement could see. <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-31/Draft-R477/Time.md">Read the argument</a>.</p></div></section></div>
+<footer><span>Daniel John Murray · 31 December 2026</span><span><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-31/Draft-R477/Main.md">Paper</a> &nbsp; / &nbsp; <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2026-12-31/Draft-R477/README.md">Reproduce</a></span></footer>
+<script>
+const $=s=>document.getElementById(s), rows=[[844,-1,9086064955,8670890902,9466809601,8959998537],[844,1,1623354628,1543775039,2141498137,1828793110],[10327,-1,9658700518,9491851503,9894653449,9827864823],[10328,-1,8961371324,6284825154,8959390177,6025824246],[10329,-1,9067173444,6637539889,9135297573,6954687816],[784522,-1,9891330408,9853230464,9960875127,9957247127],[1298462,1,8711696954,5234842098,8859574690,5860133707],[1298463,1,9932210719,9919704975,9948445704,9933421505],[1298464,1,8671600768,5631544539,8558356405,5036496569]];
+let s=-1;const nf=x=>x.toLocaleString('en-US');
+rows.forEach((r,i)=>$('choice').add(new Option(nf(r[0])+' ticks  ·  K'+(r[1]===1?' +':' −'),i)));
+function show(i){
+ $('choice').value=String(i);
+ const r=rows[i],j=s===1?2:4;
+ $('sigma').textContent=s===1?'+':'−';$('target').textContent='Target '+(s===1?'+ +':'− −');
+ $('plus').setAttribute('aria-pressed',String(s===1));$('minus').setAttribute('aria-pressed',String(s===-1));
+ ['back','peak','forward'].forEach((a,b)=>$(a).setAttribute('aria-pressed',String(i===6+b)));
+ $('both').textContent=(r[j]/1e8).toFixed(4)+'%';$('bar').style.width=r[j]/1e8+'%';
+ $('extra').textContent=(r[j+1]/1e8).toFixed(4)+'% also restore the carrier to its launch state.';
+ $('say').textContent=i<2?'Try the other spin at the same time. The choice changes both success rates.':i<5?'All three ticks from 10,327 through 10,329 exceed 89.5% for both inputs.':i===5?'Each source gives at least 98.9% correct on both displays.':i===7?'This reading exceeds 99.3% for either source. Move just one tick in either direction.':'The same moving rule is still acting. Both sources fall below 90% here.';
+ const x=(8+r[1]*Math.sqrt(6))/16,p=3/8-1/(64*(1-x*x));
+ $('body').innerHTML=['+ +','+ −','− +','− −'].map((l,k)=>{const z=(100*((k===0||k===3)?p:.5-p)).toFixed(4)+'%';return '<tr><td>'+l+'</td><td>'+z+'</td><td>'+z+'</td></tr>'}).join('');
+}
+function windowSize(){
+ const N=10**Number($('n').value);$('count').textContent=nf(N);
+ $('bound').textContent=Number((50+22000/N).toFixed(5))+'%';
+ $('margin').textContent='At most '+Number((22000/N).toFixed(5))+' percentage points above chance.';
+}
+$('back').onclick=()=>show(6);$('peak').onclick=()=>show(7);$('forward').onclick=()=>show(8);
+$('plus').onclick=()=>{s=1;show(+$('choice').value)};$('minus').onclick=()=>{s=-1;show(+$('choice').value)};
+$('choice').onchange=()=>show(+$('choice').value);$('n').oninput=windowSize;show(7);windowSize();
+</script></main></body></html>

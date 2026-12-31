@@ -1,0 +1,101 @@
+import InsideKernel.Currency
+import InsideKernel.Leftover
+import Mathlib.LinearAlgebra.Matrix.Kronecker
+import Mathlib.LinearAlgebra.Matrix.Trace
+import Mathlib.LinearAlgebra.Dual.Lemmas
+import Mathlib.FieldTheory.Finite.Basic
+import Mathlib.Analysis.Complex.Basic
+
+namespace InsideKernel.Reconstruction
+open scoped ComplexOrder
+def Law {M : Type*} [Monoid M] [StarMul M] (W : M → ℂ) : Prop :=
+  ∀ (k m : ℕ) (σ : Fin m → Equiv.Perm (Fin k)) (a : Fin m → Fin k → M) (c : Fin m → ℂ),
+    0 ≤ ∑ i, ∑ j, star (c i) * c j *
+      side W (σ j * (σ i)⁻¹) fun t => star (a i ((σ i)⁻¹ t)) * a j ((σ i)⁻¹ t)
+
+theorem one_law_iff_quantum {M : Type*} [Monoid M] [StarMul M] (W : M → ℂ) :
+    Law W ↔ ∃ (n : ℕ) (Q : QuantumWeb M n), ∀ g, (Q.act g).trace = W g := @PROOF@
+
+end InsideKernel.Reconstruction
+
+namespace Cycle481
+
+open Matrix
+open scoped Kronecker
+
+variable {ι : Type*}
+abbrev UnitMat (ι : Type*) := Matrix ι ι ℂ
+abbrev Three (ι : Type*) := ι × ι × ι
+abbrev Box (ι : Type*) := UnitMat (Three ι)
+
+noncomputable def triple (a b c : UnitMat ι) : Box ι := a ⊗ₖ (b ⊗ₖ c)
+noncomputable def rot (x : Box ι) : Box ι :=
+  fun i j => x (i.2.1,i.2.2,i.1) j
+
+
+end Cycle481
+
+namespace Order483
+
+open Matrix Cycle481 InsideKernel.Reconstruction
+open scoped Matrix
+variable {ι : Type*} [Fintype ι]
+
+noncomputable def diff (m : Box ι) : Box ι := rot m - rot (rot m)
+noncomputable def signal (m : Box ι) : ℂ := (diff mᴴ * diff m).trace
+
+variable {M : Type*} [Monoid M] [StarMul M] {W : M → ℂ}
+noncomputable def delta (W : M → ℂ) (a b c : M) : ℝ :=
+  (W (star a*b)*W (star b*c)*W (star c*a)).re -
+  (W (star a*b*(star c*a)*(star b*c))).re
+
+theorem law_to_link (h : Law W) :
+    ∃ (d : ℕ) (q : QuantumWeb M d), W 1 = d ∧ (∀ g, (q.act g).trace = W g) ∧
+    ∀ a b c u v w : M,
+      let read := fun x y z => signal (triple (q.act x) (q.act y) (q.act z))
+      read 1 1 1 * read a b c * read u v w =
+        -8*((d:ℂ)^3-d)*(delta W a b c : ℂ)*(delta W u v w : ℂ) := @PROOF@
+
+end Order483
+
+namespace Scale483
+theorem threshold (d s t k : ℝ) (g : d*(s-d^2) ≤ 2*t) (h : k ≤ d)
+    (p : 0 < d) (w : d^2+2 < s) : 0 < t-k := @PROOF@
+
+end Scale483
+
+namespace Marks483
+
+open LinearMap Submodule
+abbrev Bit := ZMod 2
+variable {I E : Type} [AddCommGroup E] [Module Bit E]
+def Hidden (L : I → E →ₗ[Bit] Bit) (K : E →ₗ[Bit] Bit) :=
+  ∀ x, (∀ i, L i x = 0) → K x = 0
+theorem exactClass [Finite I] (L : I → E →ₗ[Bit] Bit) (K : E →ₗ[Bit] Bit) :
+    Hidden L K ↔ K ∈ span Bit (Set.range L) := @PROOF@
+
+theorem reference (P : Submodule Bit E) (v : E) :
+    v ∈ P ↔ ∀ g : E →ₗ[Bit] Bit, (∀ x ∈ P, g x = 0) → g v = 0 := @PROOF@
+
+end Marks483
+
+namespace Switch483
+
+variable {V E : Type} {s t : E → V} {a b : E → ℝ}
+
+/-- Steps on a named edge in either direction. -/
+inductive Walk (s t : E → V) (a b : E → ℝ) : V → V → ℝ → ℝ → Prop
+| stay (x : V) : Walk s t a b x x 1 1
+| edge (e : E) : Walk s t a b (s e) (t e) (a e) (b e)
+| flip {x y : V} {p q : ℝ} : Walk s t a b x y p q → Walk s t a b y x p q
+| join {x y z : V} {p q r l : ℝ} :
+    Walk s t a b x y p q → Walk s t a b y z r l → Walk s t a b x z (p*r) (q*l)
+
+def Same (s t : E → V) (a b : E → ℝ) : Prop :=
+  ∀ ⦃x p q⦄, Walk s t a b x x p q → p = q
+def Signs (s t : E → V) (a b : E → ℝ) (g : V → ℝ) : Prop :=
+  (∀ v, g v * g v = 1) ∧ ∀ e, b e = g (s e) * a e * g (t e)
+
+theorem criterion : Same s t a b ↔ ∃ g, Signs s t a b g := @PROOF@
+
+end Switch483

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How long can two motions look alike? · R483</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ee;color:#102d36;font:16px/1.5 "Segoe UI",system-ui,sans-serif}main{max-width:1020px;margin:auto;padding:28px 22px 50px}
+header{display:flex;justify-content:space-between;flex-wrap:wrap;border-bottom:1px solid #b5c3c4;padding-bottom:14px;gap:6px}header,small{letter-spacing:.12em;text-transform:uppercase;font-weight:650;font-size:12px}
+a{color:#00665f}h1{font:normal clamp(38px,6vw,64px)/1.04 Georgia,serif;max-width:810px;letter-spacing:-.032em;margin:25px 0 16px}
+p{margin:9px 0 18px;max-width:760px}section{background:white;border:1px solid #ccd6d6;padding:20px;margin:17px 0;border-radius:12px}
+.control{display:grid;grid-template-columns:1fr 1fr;gap:18px}label,summary{font-weight:650;display:block}select,input[type=number],button{background:#fff;color:#143a44;border:1px solid #869ca2;border-radius:6px;font:inherit;padding:9px 13px}
+select,input[type=number]{width:100%;margin-top:6px}button,select,input[type=range],summary{cursor:pointer}button:hover,button:focus{background:#e5f2ef}button.primary{background:#0a514e;color:white;border-color:#0a514e}
+#bar{width:100%;accent-color:#007065}nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0}nav span{flex:1}
+.read{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;padding:18px 0 11px;border-top:1px solid #d4dfdd}
+.read div span{display:block;font-weight:600}output{font:500 clamp(24px,3.5vw,36px)/1.4 "Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.teal{color:#006c69}.red{color:#a13f24}
+svg{width:100%;height:auto;display:block;background:#f8f9f7;border-radius:8px}figcaption{font-size:14px;color:#3b575d;margin:8px 0 0}
+#insight{border-left:3px solid #e39b6b;padding:5px 13px;margin:12px 0 18px}details{margin:20px 0}summary{display:list-item}
+@media(max-width:620px){main{padding:18px 12px 38px}section{padding:13px}.control{grid-template-columns:1fr;gap:8px}.read{grid-template-columns:1fr 1fr;gap:8px}.read div:last-child{grid-column:1/-1}nav span{display:none}nav{gap:5px}button{font-size:14px;padding:8px}output{font-size:24px}}
+</style></head>
+<body><main><header><span>Bounded Observer · R483</span><a href="Langlands.md">Read the argument</a></header>
+<h1>How long can two motions look alike?</h1>
+<p>Apply the same two-state motion over and over. Compare a model whose first score is π with one built from a fraction. Choose a closer fraction, then jump ahead to a repetition that separates them.</p>
+<section>
+<div class="control"><label>Rational parameter <i>q</i>
+<select id="q"><option>1/2</option><option>13/25</option><option>523/1000</option><option>5227/10000</option><option>3267/6250</option><option selected>522723/1000000</option></select></label>
+<label>Repetitions <i>n</i><input id="n" type="number" min="1" max="20000000" step="1" value="1"></label></div>
+<nav><button type="button" id="one">First reading</button><button type="button" id="jump" class="primary">Show a large gap</button><span></span><button type="button" id="prev" aria-label="Previous repetition">−1</button><button type="button" id="next" aria-label="Next repetition">+1</button></nav>
+<label for="bar">Explore nearby repetitions</label><input type="range" id="bar" min="1" max="41" value="1">
+<div class="read" aria-live="polite"><div class="teal"><span>● First score π</span><output id="ref"></output></div><div class="red"><span>◆ Fraction model</span><output id="alt"></output></div><div><span>Absolute gap</span><output id="gap"></output></div></div>
+<svg id="plot" role="img" aria-label="Pair scores at 25 consecutive repetition counts. The vertical line indicates the selected count."></svg>
+<figcaption>25 consecutive readings. Each dot or diamond is a separate choice of how many times to repeat the motion before measuring. The vertical line marks your choice.</figcaption></section>
+<p id="insight"></p>
+<p><strong>What the example assumes.</strong> Each run repeats one fixed coherent motion. The numbers are exact-model expectations shown to finite precision. Real apparatus may lose the phase long before the selected repetition.</p>
+<details><summary>What is being calculated?</summary>
+<p>The motions have eigenvalues 1 and exp(iθ). The unnormalized squared trace at repetition n is 2 + 2 cos(nθ). The first model uses θ = arccos(π/2 − 1). The other uses θ = arccos((1 − q²)/(1 + q²)), making both its sine and cosine rational. The displayed expectation lies between 0 and 4.</p>
+<p>The jump button finds the biggest gap among five consecutive counts near π divided by the absolute angle difference. It gives an example and makes no claim about the earliest separation. See the <a href="phases.txt">calculation log</a> or <a href="Gap.lean">formal interval theorem</a>.</p>
+</details>
+<small>Daniel John Murray · Research model · 31 December 2026</small></main>
+<script>
+const el=id=>document.getElementById(id), a=Math.acos(Math.PI/2-1), max=20000000;
+const score=(z,n)=>2+2*Math.cos(z*n);
+let n=1;
+function update(newN,reset=true){
+ n=Math.max(1,Math.min(max,Math.round(newN)||1));el("n").value=n;
+ let [p,r]=el("q").value.split("/").map(Number),q=p/r,b=Math.acos((1-q*q)/(1+q*q));
+ let gap=i=>Math.abs(score(a,i)-score(b,i)),center=Math.round(Math.PI/Math.abs(a-b)),j=center-2;
+ for(let i=center-1;i<=center+2;i++)if(gap(i)>gap(j))j=i;
+ el("jump").onclick=()=>update(j);
+ if(reset){el("bar").min=Math.max(1,n-20);el("bar").max=Math.min(max,Number(el("bar").min)+40)}
+ el("bar").value=n;
+ el("prev").disabled=n===1;el("next").disabled=n===max;
+ el("ref").textContent=score(a,n).toFixed(8);el("alt").textContent=score(b,n).toFixed(8);el("gap").textContent=gap(n).toFixed(8);
+ el("insight").textContent="With q = "+el("q").value+", the first gap is "+gap(1).toFixed(8)+". At repetition "+j.toLocaleString("en-US")+" it reaches "+gap(j).toFixed(5)+" out of 4.";
+ let svg=el("plot"),W=Math.max(svg.clientWidth,260),H=236,start=Math.max(1,Math.min(max-24,n-12));
+ svg.setAttribute("viewBox","0 0 "+W+" "+H);
+ let x=i=>26+(W-42)*(i-start)/24, y=z=>19+(4-z)*44;
+ let g="";
+ for(let i=0;i<=4;i++)g+='<line x1="22" y1="'+y(i)+'" x2="'+(W-9)+'" y2="'+y(i)+'" stroke="#d8e2e0"/><text x="7" y="'+(y(i)+4)+'" font-size="12" fill="#426367">'+i+'</text>';
+ g+='<line x1="'+x(n)+'" x2="'+x(n)+'" y1="6" y2="204" stroke="#142b38" stroke-width="1.5"/>';
+ for(let i=start;i<start+25;i++){
+ let u=x(i),v=y(score(a,i)),w=y(score(b,i));
+ g+='<circle cx="'+u+'" cy="'+v+'" r="4" fill="#007875"/><path d="M '+u+' '+(w-5)+' l 5 5 -5 5 -5 -5 Z" fill="#b9401d" fill-opacity=".25" stroke="#a73c19" stroke-width="1.5"/>';
+ }
+ for(let i of [start,start+12,start+24])g+='<text x="'+x(i)+'" text-anchor="'+(i===start?'start':i===start+24?'end':'middle')+'" font-size="12" fill="#305052" y="223">'+i.toLocaleString("en-US")+'</text>';
+ svg.innerHTML=g;
+}
+el("q").onchange=()=>update(1);el("n").onchange=e=>update(+e.target.value);
+el("prev").onclick=()=>update(n-1);el("next").onclick=()=>update(n+1);el("one").onclick=()=>update(1);
+el("bar").oninput=e=>update(+e.target.value,false);window.onresize=()=>update(n);update(1);
+</script></body></html>

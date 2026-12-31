@@ -2,9 +2,37 @@
 
 # The Bounded Observer
 
-**Daniel John Murray · Ongoing research through R451 · 30 December 2026**
+**Daniel John Murray · Ongoing research through R500 · 31 December 2026**
 
 Before writing down what the world is made of, ask what someone inside it can do. Send a signal. Receive a return. Keep a mark. Compare it with another. **What mathematical structure must those comparisons have?**
+
+[**Explore the studies**](https://thantiklermcirony.github.io/bounded-observer/records500.html) · [Programme map](docs/programme-overview.md) · [For referees](docs/assumptions.md) · [Proof index](proofs/README.md) · [Machine-readable guide](llms.txt)
+
+## What has to survive the next observation?
+
+The lists 1, 2, 3 and 3, 2, 1 have the same mean. Drop the oldest number and append 4. The new means are 3 and 7/3. If you kept only the mean, **you cannot tell which answer is right**. What a record must preserve depends on what you will ask it to do.
+
+## The first theorem
+
+**The first result is an equivalence.** Start with trips that can be joined and reversed, an identity trip and complex weights for returns. Require positivity for every finite mixture of journeys with identical travellers exchanging endpoints. This holds **if and only if** finite complex matrices reproduce every return by their traces. Joining trips multiplies their matrices, staying put gives the identity, and reversing a trip takes the conjugate transpose. The matrix size is derived. It equals the weight of staying put.
+
+[**Read the exact law**](papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L107) · [Where the size comes from](papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L215) · [Lean proof in both directions](papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L257) · [Prior work](papers/one-law-2026-12-17/REVIEWER_GUIDE.md)
+
+Composition, reversal, complex weights and the exchange tests are assumptions. A laboratory clock, a spatial geometry and a particular set of particles each require further arguments. [What follows and what remains open](docs/assumptions.md).
+
+## R500 · What is an answer worth after the guess?
+
+Each reader guesses a fresh sign, equally likely to be + or −. One reader learns the truth once in a hundred trials on average. Another gets a hint every time, right 55% of the time for either sign. Both must guess first. What can each do with one qubit and a notebook?
+
+In our four-site quantum model their lasting advantages have the same **scaling**, though their accuracies can differ. The controlling quantity is how strongly the report predicts the sign, measured by the mean square of the posterior sign. The rare reports give 0.01 × 1². The hints give (0.55 − 0.45)². Both equal 0.01. The report helps correct the state left in the instrument. The next sign is independent.
+
+| Which reports arrive? | Best long-run expected accuracy in this model |
+|---|---|
+| No information about the answer | [50%](papers/relay-2026-12-31/Draft-R494/Rate.md) |
+| The correct sign after each guess | [Between 68.88208% and 68.88216%](papers/relay-2026-12-31/Draft-R495/Certificate.md) |
+| A fixed independently sampled reporting channel | [Upper and lower bounds of matching order](papers/relay-2026-12-31/Draft-R500/Feedback.md) |
+
+[**Try the two readers**](https://thantiklermcirony.github.io/bounded-observer/records500/R500.html) · [Inspect the calculation](papers/relay-2026-12-31/Draft-R500/renewal.txt) · [What Lean checked](papers/relay-2026-12-31/Draft-R500/Kernels.md)
 
 ## Featured hypothesis · Can recovery predict the time left for rescue?
 
@@ -16,9 +44,21 @@ How quickly a cell recovers from a small disturbance may tell us how long rescue
 
 [**Illustrated article**](https://thantiklermcirony.github.io/bounded-observer/rescue-window.html) · [Exact result and assumptions](docs/finite-rescue-windows.md) · [Lean proof](formal/RescueWindow.lean#L269) · [Earlier preprint](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7427059)
 
-**The first result is an equivalence.** Start with trips that can be joined and reversed, an identity trip and complex weights for returns. Require positivity for every finite mixture of journeys with identical travellers exchanging endpoints. This holds **if and only if** finite complex matrices reproduce every return by their traces. The matrix size is derived. It equals the weight of staying put.
+## Where the work reaches
 
-[**Read the exact law**](papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L107) · [Where the size comes from](papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L215) · [Lean proof in both directions](papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L257) · [Prior work](papers/one-law-2026-12-17/REVIEWER_GUIDE.md)
+* **Quantum references.** [A uniform estimate](papers/relay-2026-12-31/Draft-R496/Uniform.md) and [a direct proof](papers/relay-2026-12-31/Draft-R497/Direct.md) constrain what a nearly unchanged reference can supply. [A three-level counterexample](papers/relay-2026-12-31/Draft-R498/Power.md) shows why one exponent cannot cover all reference sizes.
+* **Motion and gravity.** [Trace the extra assumptions](docs/assumptions.md) behind the move from records to clocks, geometry and gravitational equations.
+* **Scientific computing.** [Software cases and their status](branches/computing/README.md) show where keeping a record can corrupt later answers.
+* **Human observation.** [The recoverability lab](branches/ida/README.md) studies which distinctions a person or device could recover. Subjective experience remains open.
+
+## Read or reproduce the evidence
+
+[**R452–R500 in order**](papers/relay-2026-12-31/R452-R500.md) · [Replay instructions](papers/relay-2026-12-31/CHECKS.md) · [R412–R500 study index](registry/studies-R412-R500.json) · [Claims and failed tests](docs/claims.md) · [Full website](https://thantiklermcirony.github.io/bounded-observer/)
+
+The 49 new studies include 1,201 named Lean reports and 291 calculation transcripts. These counts describe proof components and checks. The wider physical arguments remain open to review. A derivation of one universal dynamics, particle content, constants, cosmological history, life and subjective experience is still outstanding.
+
+<details>
+<summary>Earlier studies, branch guides and research record through R451</summary>
 
 [**Explore the research through 30 December**](https://thantiklermcirony.github.io/bounded-observer/records.html) · [R01–R13](papers/records-2026-12-22/ORDER.md) · [R14](papers/witness-2026-12-22/README.md) · [R15](papers/window-2026-12-22/README.md) · [R16–R22](papers/memory-2026-12-23/README.md) · [R23–R36](papers/renewal-2026-12-23/README.md) · [R37–R40](papers/motion-2026-12-23/README.md) · [R41–R77](papers/measure-2026-12-24/README.md) · [R78–R101](papers/return-2026-12-24/README.md) · [R102–R116](docs/observation/README.md) · [R117–R127](docs/holding/README.md) · [R128–R140](docs/signal/README.md) · [R141–R191](papers/relay-2026-12-25/README.md) · [R192–R236](papers/relay-2026-12-26/README.md) · [R237–R251](papers/relay-2026-12-27/README.md) · [R252–R308](papers/relay-2026-12-28/README.md) · [R309–R326](papers/relay-2026-12-28b/README.md) · [R327–R333](papers/relay-2026-12-28c/README.md) · [R334–R362](papers/relay-2026-12-29/README.md) · [R363–R411](papers/relay-2026-12-30/README.md) · [R412–R451](papers/relay-2026-12-30b/README.md) · [Search the proofs](https://thantiklermcirony.github.io/bounded-observer/records.html#find) · [Reproduce R117–R127](papers/records-2026-12-25/CHECKS.md)
 
@@ -957,7 +997,7 @@ The [18 December experiments](experiments/2026-12-18-records/README.md) ask whet
 
 **Gravity.** A conditional first-order equation near a rest state depends on an additional agreement between two measurements. The critical open task is to predict the body’s response and the boundary response independently in the same system. [What remains open](papers/from-inside-2026-12-17/WHAT_IS_LEFT.md)
 
-The [proof index](proofs/README.md) covers **20,196 public theorems and lemmas across 1,829 Lean files** and lists 19 private helpers separately. The [new studies](proofs/signal.md) link each Lean source to its saved report. Several statements can support a single result. The [R78–R101 verification guide](papers/return-2026-12-24/CHECKS.md) separates the local checks from the main Lean workflows.
+The [proof index](proofs/README.md) covers **21,397 public theorems and lemmas across 1,945 Lean files** and lists 19 private helpers separately. The [new studies](proofs/signal.md) link each Lean source to its saved report. Several statements can support a single result. The [R78–R101 verification guide](papers/return-2026-12-24/CHECKS.md) separates the local checks from the main Lean workflows.
 
 This is a research programme awaiting independent review. A theorem checks an implication. Nature still has to meet its assumptions. The [register](registry/claims.json) separates **P** proved under stated conditions, **D** derivation awaiting review, **H** testable hypothesis and **F** failed extension. It covers selected claims. Failures retain their names.
 
@@ -966,5 +1006,7 @@ This is a research programme awaiting independent review. A theorem checks an im
 [Daniel John Murray](https://github.com/thantiklermcirony) · Independent researcher, Melbourne, Australia · [ORCID](https://orcid.org/0009-0005-1794-5945)
 
 Murray set the questions and the framework. Claude assisted with the original proofs, code, figures and manuscripts. OpenAI Codex assisted with the later research, manuscripts, code, formal proofs, audit and presentation. The author is responsible for the claims.
+
+</details>
 
 [Edition and history](docs/edition.md) · [Contribute](CONTRIBUTING.md) · [Verify or update](PUBLISH.md) · [Cite](CITATION.cff) · [Code licence](LICENSE) · [Text and figures](LICENSE-CONTENT) · [Third-party sources](papers/one-law-2026-12-17/NOTICE.md)

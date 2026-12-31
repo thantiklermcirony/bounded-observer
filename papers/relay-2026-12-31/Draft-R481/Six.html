@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>The sixth return · R481</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#152f39;--paper:#faf8f1;--cream:#efece1;--muted:#445e62;--a:#007567;--b:#a34521;--line:#c5cfc9}
+body{margin:0;color:var(--ink);background:var(--paper);font:17px/1.52 system-ui,sans-serif}
+main{max-width:1070px;margin:auto;padding:32px 32px 50px}
+header,footer,.row,nav,.controls{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{padding-bottom:16px;border-bottom:1px solid var(--ink)}
+header,footer,.tag,.label{font-size:12px;letter-spacing:.115em;font-weight:700;text-transform:uppercase}
+.tag,.label,footer{color:var(--muted)}
+h1,h2,.number{font:normal 50px/1.09 Georgia,serif;letter-spacing:-.035em;margin:22px 0 12px}
+h1{font-size:clamp(42px,5.8vw,66px)}h2{font-size:32px;margin:8px 0}
+p{margin:8px 0 18px;max-width:75ch}
+button{font:inherit;font-size:16px;font-weight:650;border:1px solid var(--line);color:var(--ink);background:transparent;border-radius:5px;padding:8px 16px;cursor:pointer;min-height:44px}
+[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:3px solid #c67715;outline-offset:4px}
+nav{justify-content:flex-start;margin:18px 0 22px;border-bottom:1px solid var(--line);gap:24px}
+nav button,nav [aria-pressed=true]{background:transparent;color:var(--muted);border:0;border-bottom:3px solid transparent;border-radius:0;padding:10px 0;font-size:17px}
+nav [aria-pressed=true]{color:var(--ink);border-color:var(--a)}
+.controls{padding:14px 0}.options{display:flex;gap:6px;flex-wrap:wrap}
+.panel{background:#fffefa;border:1px solid var(--line);border-radius:7px;padding:20px 24px}
+ 
+a{color:var(--a);text-underline-offset:3px}button:hover{border-color:var(--ink)}
+.pair,.scores{display:grid;grid-template-columns:1.2fr 1fr;gap:20px}
+.scores{grid-template-columns:1fr 1fr;gap:16px;margin:10px 0 15px}
+h2{font-size:clamp(28px,3.4vw,36px)}
+.lead{font:21px/1.45 Georgia,serif;max-width:64ch}
+.note{font-size:15px;color:var(--muted);line-height:1.5}
+.stage{margin:18px 0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px}
+.step{background:var(--cream);border-radius:5px;padding:12px}
+.step:nth-child(2){background:#e1ede8}
+.step strong{display:block;font-size:14px}
+.step small{display:block;color:var(--muted);font-size:13px;padding-top:6px}
+.number{font-size:clamp(34px,4.1vw,54px);font-variant-numeric:tabular-nums;margin:6px 0 8px}
+.label{letter-spacing:.07em}
+.box{font-size:14px;margin:12px 0;background:#f4f4ed;padding:12px;border-radius:5px;font-variant-numeric:tabular-nums;line-height:1.8}
+.track{height:9px;background:var(--cream);border-radius:8px;overflow:hidden;margin-top:8px}
+.track i{display:block;height:100%;background:var(--a)}
+#negative i{background:var(--b)}
+.data{margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+td,th{text-align:right;padding:10px 7px;border-bottom:1px solid var(--line)}
+td:first-child,th:first-child{text-align:left}
+th{font-size:13px;color:var(--muted)}
+.current{background:#e1ede8;font-weight:700}
+#next{margin-top:25px}
+input{display:block;accent-color:var(--a);width:100%;margin:6px 0;cursor:pointer;min-height:32px}
+footer{margin-top:34px;border-top:1px solid var(--line);padding-top:18px}
+svg{display:block;width:100%;height:auto;margin:5px 0 6px}
+.badge{font:bold 13px system-ui;padding:5px 10px;color:var(--a);background:#e1ede8;border-radius:4px;letter-spacing:.06em}
+@media(max-width:800px){.pair{grid-template-columns:1fr}main{padding:22px 18px}.panel{padding:18px}.stage{margin:14px 0}.step{padding:9px}.number{font-size:clamp(34px,7vw,48px)}}
+@media(max-width:445px){.stage{grid-template-columns:1fr}.step{display:flex;gap:8px;align-items:center;justify-content:space-between}.step small{padding:0}.panel{padding:15px}button{padding:7px 10px}.scores{gap:10px}.label{font-size:11px}.number{font-size:32px}.box{font-size:13px}table{font-size:14px}th,td{padding:10px 4px}.lead{font-size:19px}}
+
+h1{max-width:25ch}
+.pair{grid-template-columns:1.12fr 1fr;gap:18px}
+.panel{padding:20px 22px}
+#plot{max-width:440px;margin:auto;display:block}
+#plot text{font-family:system-ui,sans-serif;font-size:17px;text-anchor:middle;dominant-baseline:central;fill:var(--ink)}
+#plot text.leg{font-size:15px;font-weight:650}
+#plot line{stroke-width:3;stroke-linecap:round}
+#plot line.done{stroke-width:7}
+#plot circle{stroke:var(--ink);fill:var(--paper);stroke-width:1.25}
+#plot circle.here{fill:var(--ink)}
+#plot text.here{fill:white}
+#plot .negative{stroke-dasharray:10 7}
+#num{color:var(--a);font-weight:700;font-size:18px}
+#stepbar{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+#stepbar button{flex:1;padding:6px 4px;min-width:26px;font-size:15px}
+#stepbar button.used{background:#dceee8}
+#stepbar button[aria-pressed=true]{background:var(--ink);color:white}
+#stepbar button:first-child{flex:1.3}
+#facts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+#facts article{background:#f5f3eb;border-radius:6px;padding:13px;min-width:0}
+#facts .number{font-size:clamp(28px,3.8vw,40px)}
+h2{font-size:30px}
+#diff{min-height:5em}
+#obs{margin-top:19px}
+#sketch{font-variant-numeric:tabular-nums}
+#live{font:20px/1.4 Georgia,serif;min-height:2.8em}
+.rule{border-top:1px solid var(--line);margin:18px 0 12px}
+.ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+#pair table{margin-top:12px}
+@media(max-width:850px){.pair{grid-template-columns:1fr}.panel{padding:16px}}
+@media(max-width:470px){h1{font-size:40px}h2{font-size:26px}.label{font-size:11px}#facts article{padding:10px}table{font-size:13px}}
+</style></head><body>
+<main>
+<header><span>Bounded Observer &nbsp; · &nbsp; R481</span><span>Finite model &nbsp; / &nbsp; 31 Dec 2026</span></header>
+<h1>What changes on the sixth return?</h1>
+<p class="lead">Two devices agree on all 364 individual return traces through five operations. One sign changes what a three-part quantum memory keeps. Follow a path to see where the difference enters.</p>
+<div class="pair">
+<section class="panel">
+<div class="row"><span class="label">Weight of the link 5 ↔ 0</span><div class="options"><button id="plus" aria-pressed="true">+1</button><button id="minus" aria-pressed="false">−1</button></div></div>
+<svg id="plot" viewBox="0 0 400 333" role="img" aria-label="Six labelled states connected by three pairs of swaps"></svg>
+<div class="row"><label class="label" for="step">Steps from state 0</label><span id="num"></span></div>
+<input id="step" type="range" min="0" max="6" step="1" value="5">
+<div id="stepbar" aria-label="Select the length of the path"></div>
+<p class="note">Each letter exchanges the endpoints of two links of the same colour. The ring shows connectivity only. It carries no distance scale.</p>
+</section>
+<section class="panel" aria-live="polite">
+<div class="label">One path and the whole trace</div>
+<h2 id="path"></h2>
+<p id="live"></p>
+<div id="facts"><article><div class="label">Trace at +1</div><div class="number" id="a"></div></article><article><div class="label">Trace at −1</div><div class="number" id="b"></div></article></div>
+<p class="note">A trace adds the signed returns to the starting state over all six possible starting states.</p>
+<p id="diff"></p>
+<div class="rule"></div>
+<div class="options"><button id="nextstep">Take the next step</button><button id="restart">Reset path</button></div>
+</section>
+</div>
+<section class="panel" id="obs">
+<div class="label">A separate measurement · all three carriers</div>
+<h2>Read a loop with one forward pass</h2>
+<p>Measure the label of a cyclic permutation of the three carriers. Apply A, B and C in parallel, one to each carrier. Measure the same label again. Count how often the two labels add to zero modulo three.</p>
+<table><thead><tr><th>Link</th><th>Six-step trace</th><th>Zero sum</th><th>Bell score</th></tr></thead>
+<tbody><tr id="p"><td>+1</td><td>+2</td><td>55 / 162</td><td>46 / 315</td></tr>
+<tr id="m"><td>−1</td><td>−2</td><td>53 / 162</td><td>47 / 315</td></tr></tbody></table>
+<p class="note" id="sketch"></p>
+<p class="note">The Bell score tests a separately prepared memory against a qubit held outside. Its absolute value is low for both examples. The table gives predicted averages. A single outcome cannot tell you the sign.</p>
+</section>
+<footer><a href="Six.md">Mathematical proof</a><a href="Trial.md">Test design</a><a href="Main.md">Full paper</a></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id),sgn=x=>x<0?'−'+(-x):x>0?'+'+x:'0';
+let eta=1;
+const labels=['A','B','C'],colors=['#007567','#b45027','#5265a2'];
+const points=[[122,43],[278,43],[355,166],[278,289],[122,289],[45,166]];
+function walk(i,s,n){
+ let v=i,weight=1;
+ for(let t=0;t<n;t++)for(let j=t%3;j<6;j+=3){
+ let k=(j+1)%6;if(v===j||v===k){v=v===j?k:j;weight*=j===5?s:1;break}
+ }
+ return [v,weight];
+}
+function tr(s,n){let total=0;for(let i=0;i<6;i++){let [v,q]=walk(i,s,n);if(v===i)total+=q}return total}
+function paint(){
+ let n=Number(el('step').value),[v,q]=walk(0,eta,n),svg='';
+ el('plus').setAttribute('aria-pressed',eta===1);el('minus').setAttribute('aria-pressed',eta===-1);
+ for(let j=0;j<6;j++){
+ let [x,y]=points[j],[u,w]=points[(j+1)%6],a=(x+u)/2,b=(y+w)/2,label=labels[j%3]+(j===5?' '+sgn(eta):'');
+ svg+='<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+w+'" stroke="'+colors[j%3]+'" class="'+(j<n?'done ':'')+(j===5&&eta<0?'negative':'')+'"/>';
+ svg+='<text class="leg" x="'+(200+(a-200)*1.22)+'" y="'+(166+(b-166)*1.18)+'">'+label+'</text>';
+ }
+ for(let j=0;j<6;j++){let [x,y]=points[j],c=j===v?'here':'';
+ svg+='<circle class="'+c+'" cx="'+x+'" cy="'+y+'" r="20"/><text x="'+x+'" y="'+y+'" class="'+c+'">'+j+'</text>'}
+ svg+='<text x="200" y="151">'+(n===0?'Start':n===6?'Returned':'State '+v)+'</text><text x="200" y="181" class="leg">Weight '+sgn(q)+'</text>';
+ el('plot').innerHTML=svg;
+ el('num').textContent=n+' of 6';
+ el('path').textContent=n===0?'Before the trip':'ABCABC'.slice(0,n).split('').join(' · ');
+ el('live').textContent='From 0 to '+v+' with weight '+sgn(q)+'. '+(v===0?'This path contributes to the trace.':'This path contributes zero to the trace.');
+ el('a').textContent=sgn(tr(1,n));el('b').textContent=sgn(tr(-1,n));
+ el('diff').textContent=n===6?'Two starting states complete the ring. Each crosses the marked link once, so changing the sign reverses the trace.':'Both traces agree. Closing any path with an odd number of crossings of the marked link would require at least six steps.';
+ el('p').classList.toggle('current',eta===1);el('m').classList.toggle('current',eta===-1);
+ el('nextstep').textContent=n===6?'Compare the other sign':'Take the next step';
+ el('sketch').textContent='At the selected sign, expect '+(eta===1?'55':'53')+' zero sums per 162 trials on average. The decision boundary is 54 per 162.';
+ for(const [k,b] of Array.from(el('stepbar').children).entries()){b.classList.toggle('used',k<n);b.setAttribute('aria-pressed',k===n)}
+}
+for(let j=0;j<=6;j++){const b=document.createElement('button');b.textContent=j?'ABCABC'[j-1]:'0';b.setAttribute('aria-label','Step '+j);b.onclick=()=>{el('step').value=j;paint()};el('stepbar').append(b)}
+el('step').oninput=paint;el('plus').onclick=()=>{eta=1;paint()};el('minus').onclick=()=>{eta=-1;paint()};
+el('nextstep').onclick=()=>{if(el('step').value==='6')eta*=-1;else el('step').stepUp();paint()};
+el('restart').onclick=()=>{el('step').value=0;paint()};paint();
+</script></body></html>

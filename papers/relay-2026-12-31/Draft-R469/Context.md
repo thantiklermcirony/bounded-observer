@@ -1,0 +1,15 @@
+# Prior work and scope
+
+The estimates here combine several established mathematical ideas. These references document the background. The numerical constants, strict boundary argument, interaction calculation and finite device test require review in the specific normalization used here. No priority is claimed.
+
+* Brezis and Nirenberg develop degree via local averages and discuss stability under small oscillation in [Degree theory and BMO, Part I](https://webhomes.maths.ed.ac.uk/~v1ranick/papers/nirebrez1.pdf#page=10). [Averages](Averages.md) uses a particular stereographic probability and a weighted Fourier bound.
+* Brezis, Mironescu and Shafrir study different notions of distance between classes of sphere-valued maps in [Distances between homotopy classes](https://arxiv.org/abs/1606.04687). Our observation topology fixes a smooth target and asks about strong $L^2$ convergence and an individual cost ceiling.
+* Approximating one map through a different class under energy control is studied in [Heterotopic energy for Sobolev mappings](https://arxiv.org/abs/2506.16204) by Detaille and Van Schaftingen. The present cost uses fractional order $3/2$ and square integrability on the three-torus. We do not infer the claimed price from a first-order energy.
+* The spherical logarithmic kernel sits in the setting of Chen and Shi's [Green functions for GJMS operators on spheres](https://arxiv.org/abs/2401.02087). The heat-kernel method on a torus is developed in Roncal and Stinga's [Fractional Laplacian on the torus](https://arxiv.org/abs/1209.6104). The order-three operator also appears in [the nonlocal curvature equation in three dimensions](https://arxiv.org/abs/1309.4299) by Jin, Maalaoui, Martinazzi and Xiong. The proofs here give the kernel calculations explicitly.
+* The example in [Device](Device.md) uses the normalized coefficients of [Wang and collaborators](https://arxiv.org/pdf/1408.5244#page=1) in the convention specified in [R468](../Draft-R468/Pair.md). No new material or particle is implied by assigning degree one to this map.
+
+## What remains independent
+
+The model gives the observer a lattice of displacement labels, a choice of lengths, a translation-invariant step, coherent references, the full lift of the periodic controls, a fixed two-state space, smoothness and an upper bound on a third moment. All of these carry information. Replacing one with an experimentally justified weaker premise would strengthen the result. A finite wrapped lattice warrants particular attention. It can alias the very arrivals used as witnesses. Also, the topology established by the test belongs to a control family. A rule selecting a common physical dynamics, spacetime or particle spectrum from inside records alone is still missing.
+
+The analysis and numerical materials were developed with AI assistance. Lean covers the named scalar steps listed in [the guide](README.md). There has been no independent human peer review of this draft and no measurement of the proposed device.
