@@ -1,0 +1,86 @@
+import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Basic.Real.Basic
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Algebra.Order.Archimedean.Real.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.FieldSimp
+
+namespace Inside550
+noncomputable section
+open Finset
+
+variable {X : Type*} (F : X → X → ℝ)
+
+/-- A finite partition of the records at each resolution, using only their scores. -/
+def FiniteResolution : Prop :=
+  ∀ a : ℝ, 0 < a → a < 1 →
+    ∃ (m : ℕ) (c : X → Fin m), 0 < m ∧ ∀ x y, c x = c y → a ≤ F x y
+
+def Reach : Prop := ∀ s : ℝ, 0 < s → s < 1 → ∃ x y, F x y < -s
+
+def energy {N : ℕ} (w : Fin N → X) (k : ℕ) : ℝ :=
+  ∑ i, ∑ j, (F (w i) (w j)) ^ k
+
+def Small : Prop := ∀ k : ℕ, Odd k →
+  ∀ ε : ℝ, 0 < ε → ∃ (N : ℕ) (w : Fin N → X),
+    0 < N ∧ energy F w k < ε * (N : ℝ) ^ 2
+
+def hit {m : ℕ} (v w : Fin m) : ℝ := if v = w then 1 else 0
+
+theorem hit_total {m : ℕ} (b : Fin m) : ∑ a, hit a b = 1 := @PROOF@
+
+theorem hit_product {m : ℕ} (b c : Fin m) :
+    ∑ a, hit a b * hit a c = hit b c := @PROOF@
+
+theorem square_count {m N : ℕ} (c : Fin N → Fin m) :
+    ∑ i, ∑ j, hit (c i) (c j) =
+    ∑ a : Fin m, (∑ i, hit a (c i)) ^ 2 := @PROOF@
+
+theorem in_cells {m N : ℕ} (c : Fin N → Fin m) (hm : 0 < m) :
+    (N : ℝ) ^ 2 ≤ (m : ℝ) * ∑ i, ∑ j, hit (c i) (c j) := @PROOF@
+
+theorem large_odd {s a m : ℝ} (hs : 0 < s) (ha : s < a) (hm : 0 < m) :
+    ∃ k : ℕ, Odd k ∧ m * s ^ k < a ^ k := @PROOF@
+
+theorem count_bound {m N k : ℕ} {a s : ℝ}
+    (w : Fin N → X) (c : X → Fin m) (hm : 0 < m)
+    (ha : 0 < a) (hs : 0 < s) (hk : Odd k)
+    (hc : ∀ x y, c x = c y → a ≤ F x y)
+    (hn : ∀ i j, -s ≤ F (w i) (w j)) :
+    ((a^k+s^k)/m-s^k) * (N : ℝ)^2 ≤ energy F w k := @PROOF@
+
+theorem bernoulli {t : ℝ} (ht : 0 ≤ t) (u : t ≤ 1) (k : ℕ) :
+    1 - t ^ k ≤ k * (1-t) := @PROOF@
+
+theorem two_return (diag : ∀ x, F x x = 1) (symm : ∀ x y, F x y = F y x)
+    (h : Reach F) : Small F := @PROOF@
+
+theorem small_reaches (fin : FiniteResolution F) (h : Small F) : Reach F := @PROOF@
+
+theorem criterion (diag : ∀ x, F x x = 1) (symm : ∀ x y, F x y = F y x)
+    (fin : FiniteResolution F) : Reach F ↔ Small F := @PROOF@
+
+/-- Only the first record is compressed. The same message must work against every second record. -/
+def EncodableScores : Prop :=
+  ∀ ε : ℝ, 0 < ε → ∃ (m : ℕ) (c : X → Fin m) (r : Fin m → X → ℝ),
+    0 < m ∧ ∀ x y, |F x y - r (c x) y| ≤ ε
+
+theorem finite_messages (diag : ∀ x, F x x = 1) (h : EncodableScores F) :
+    FiniteResolution F := @PROOF@
+
+theorem message_criterion (diag : ∀ x, F x x = 1) (symm : ∀ x y, F x y = F y x)
+    (h : EncodableScores F) : Reach F ↔ Small F := @PROOF@
+
+def fresh (x y : ℕ) : ℝ := if x = y then 1 else 0
+
+theorem fresh_cannot : ¬ Reach fresh := @PROOF@
+
+theorem fresh_small : Small fresh := @PROOF@
+
+end
+end Inside550
+

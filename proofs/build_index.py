@@ -68,6 +68,15 @@ STUDY_INDEX = "registry/studies-R412-R500.json"
 HISTORIES = "papers/relay-2027-01-01"
 HISTORIES_TITLE = "R501–R545 · What can a record tell us about the next trial?"
 HISTORIES_INDEX = "registry/studies-R501-R545.json"
+FLAGS = "papers/relay-2027-01-01b"
+FLAGS_TITLE = "R546–R553 · What must two observers be able to compare?"
+FLAGS_INDEX = "registry/studies-R546-R553.json"
+FLAGS_COPIES = {
+    f"{FLAGS}/Draft-R{copy}.lean": f"{FLAGS}/Draft-R{original}.lean"
+    for copy, original in (
+        ("547/Base", "546/Archive"), ("552/Base", "546/Archive"),
+        ("552/Relative", "547/Archive"), ("553/Base", "546/Archive"),
+        ("553/Relative", "547/Archive"))}
 # Independent replay folders retain their prerequisites. Count each once
 # only after comparing both the source and the saved compiler output.
 HISTORIES_COPIES = {
@@ -86,7 +95,7 @@ FINITE_TITLE = f"R{FINITE_STUDIES[0]}–R{FINITE_STUDIES[-1]} · What can a fini
 FINITE_LAW = {f"{FINITE}/Draft-R{n}/{name}.lean" for n, name in (
     (364, "Exchange"), (373, "LawPair"), (380, "Frame"), (409, "Lag"),
     (410, "Routes"), (411, "Pair"))}
-RELAY_LIBRARIES = {"relay141", "relay192", "relay237", "relay252", "relay309", "relay327", "relay334", "relay363", "relay412", "relay452", "relay501"}
+RELAY_LIBRARIES = {"relay141", "relay192", "relay237", "relay252", "relay309", "relay327", "relay334", "relay363", "relay412", "relay452", "relay501", "relay546"}
 REPORT_LIBRARIES = RELAY_LIBRARIES | {"return", "observation", "holding", "signal", "idalab"}
 # The R332 archive keeps the earlier study for independent replay. Verify
 # the source and its compiler report against the canonical pair in R331.
@@ -230,6 +239,11 @@ LIBS = [
      "R490–R498 examine conservation and the cost of returning a reference. "
      "R499 and R500 ask how much a report received after a decision can help on later trials. "
      "The Lean declarations cover specific implications under their own hypotheses."),
+    ("relay546", FLAGS_TITLE, FLAGS, "",
+     "R546 and R547 ask when records of journeys have a finite complex trace model. "
+     "R548–R551 test which hidden settings, reference operations and choices a reader can distinguish. "
+     "R552 uses ordinary lists and a destructive comparison. R553 asks what follows if a flag accepts "
+     "identical inputs and the accepted reading ignores the division into tags."),
     ("relay501", HISTORIES_TITLE, HISTORIES, "",
      "The studies ask how much a reader can establish from comparisons of finite records. "
      "R542–R544 examine shared information, physical storage and the identification of parts. "
@@ -481,7 +495,8 @@ def scan(path, lib):
     if ident in REPORT_LIBRARIES:
         need(not BANNED.search(text),f"{path} contains a disallowed proof command.")
         need(set(REPORTED_DEFS.get(path,())) <= definitions, "Missing reported definition: "+path)
-        if path in FINITE_LAW or path in QUESTIONS_LAW or path in {ORIGIN, IDENTIFY+"/Inside-R324/Cut.lean",
+        if path in FINITE_LAW or path in QUESTIONS_LAW or path in {ORIGIN, FLAGS+"/Draft-R546/Archive.lean",
+                    FLAGS+"/Draft-R553/Mix.lean", IDENTIFY+"/Inside-R324/Cut.lean",
                     COMPARE+"/Inside-R328/Return.lean", COMPARE+"/Inside-R333/Kernel.lean"}:
             need("InsideKernel.Law" in imports, "Expected imported law: "+path)
     source = dict(path=path,library=ident,module=module,role=role,title=title,imports=imports,
@@ -636,6 +651,8 @@ def indexed_studies(prefix, index_path, start, end, first):
         if n == 508:
             guide = overview = folder+"/Comparison.md"
             receipt = folder+"/comparison.txt"
+        if n == 549:
+            receipt = folder+"/reference.txt"
         need(row["working_directory"] == folder and row["guide"] == guide
              and (ROOT/row["guide"]).is_file() and row["overview"] == overview
              and (ROOT/overview).is_file(), f"Study paths differ for R{n}")
@@ -644,7 +661,7 @@ def indexed_studies(prefix, index_path, start, end, first):
              and digest(manifest) == row["manifest_sha256"], f"Study digest differs for R{n}")
         hashes = {line[66:]:line[:64] for line in (ROOT/manifest).read_text(encoding="utf8").splitlines()}
         sources = {src.name for src in (ROOT/folder).glob("*.lean")}
-        need((not sources if n == 508 else bool(sources)) and len(sources) == len(row["formal"]) and
+        need((not sources if n in (508,549) else bool(sources)) and len(sources) == len(row["formal"]) and
              sources == {a["source"] for a in row["formal"]}, f"Formal sources differ for R{n}")
         for item in row["formal"]:
             source = folder+"/"+item["source"]
@@ -667,7 +684,7 @@ def build():
     editions = (renewal, "papers/motion-2026-12-23/", MEASURE+"/", RETURNS+"/")
     def normalized(p):
         return (ROOT/p).read_text(encoding="utf-8").encode("utf-8")
-    copies = SIGNAL_COPIES | DETECTOR_COPIES | ACCESS_COPIES | COMPARE_COPIES | QUESTIONS_COPIES | HISTORIES_COPIES
+    copies = SIGNAL_COPIES | DETECTOR_COPIES | ACCESS_COPIES | COMPARE_COPIES | QUESTIONS_COPIES | HISTORIES_COPIES | FLAGS_COPIES
     for copy,original in copies.items():
         need(copy in discovered and original in discovered, "Missing source or copy: "+copy)
         need(normalized(copy)==normalized(original), "Reused source changed: "+copy)
@@ -893,6 +910,8 @@ def landing(d):
         f"**{len(d['files'])} source files · {len(rows)-private:,} public theorems and lemmas · {private} private helpers**","",
         "Find a precise statement, see which programme claims cite it, and identify its workflow or local checks. "
         "Every declaration link opens its first line. Read the premises in the source before using the result.","",
+        f"[{FLAGS_TITLE}](relay546.md) · [Eight guides and checks](relay546.md#guides-and-checks) · "
+        f"[R553 flag rule](../{FLAGS}/Draft-R553/Flags.md) · [Study index](../{FLAGS_INDEX})","",
         f"[{HISTORIES_TITLE}](relay501.md) · [45 guides and checks](relay501.md#guides-and-checks) · "
         f"[R545 history comparisons](../{HISTORIES}/Draft-R545/Paths.md) · [Study index](../{HISTORIES_INDEX})","",
         f"[{FEEDBACK_TITLE}](relay452.md) · [49 studies and reports](relay452.md#guides-and-checks) · "
@@ -931,6 +950,9 @@ def landing(d):
         ("When does a composition law have an additive coordinate?", "BoundedObserver.Conditions.lawful"),
         ("What assumptions fix passage time in the rescue model?", "RescueWindow.normal_form_passage_time"),
         ("How does the One Law constrain a web of records?", "InsideKernel.Reconstruction.one_law_everywhere"),
+        ("When does forgetting a tag give a finite complex trace model?", "Inside553.flag_reconstruction"),
+        ("Can ordinary lists recover subtraction?", "Inside552.unsigned_reconstruction"),
+        ("When do real comparisons suffice?", "Inside547.count_and_reverse"),
         ("When do agreeing unitary orbits stay equal?", "Inside545.equal_forever"),
         ("Why does shifting a path preserve the approximation error?", "Inside545.shifted_error"),
         ("How does merging two feedback messages affect the squared posterior mean?", "Quality500.coarse"),
@@ -1102,7 +1124,7 @@ def landing(d):
               "","## Find a name or topic","","Search by a name fragment, module, claim identifier or words from a source comment. "
               "These commands run from the repository root with Python 3.10 or later and no extra packages.","",
               "```sh","python proofs/build_index.py --find gravity",
-              "python proofs/build_index.py --find Inside545",
+              "python proofs/build_index.py --find Inside553",
               "python proofs/build_index.py --find Quality500",
               "python proofs/build_index.py --find Record308.pauli_bound",
               "python proofs/build_index.py --find Cycle325.three_lengths",
@@ -1157,6 +1179,38 @@ def page(d,lib):
                     "The R numbers identify studies in reading order. R44 and R45 have no Lean files. "
                     "Module headings include the source folder to distinguish independent builds. "
                     "Each report records the axioms used when the study was compiled. Rebuilding this directory checks the reports against the source print lists without rerunning Lean.", ""])
+    if lib["id"]=="relay546":
+        studies = list(indexed_studies(FLAGS, FLAGS_INDEX, 546, 553, 546))
+        total = Counter()
+        for f in files:
+            total[Path(f["path"]).parent.name] += f["theorems"]
+        count = sum(total.values())
+        reports = sum(len(item["targets"]) for s in studies for item in s["formal"])
+        need(len(files)==8 and count==204 and reports==412, "R546–R553 sources or reports differ")
+        top.extend([
+            f"[Reading guide](../{src}/R546-R553.md) · [Reproduction](../{src}/CHECKS.md) · "
+            f"[File index](../{FLAGS_INDEX}) · [Earlier studies](relay501.md)", "",
+            "## Guides and checks", "",
+            f"**{count} distinct declarations in {len(files)} Lean files.** The eight study folders contain {reports} "
+            "named reports. Five copies of R546 and R547 account for 208 repeated reports. "
+            "The index compares each reused source and report with the original before counting it once. "
+            "R549 supplies a written argument and a separate arithmetic check.", "",
+            f"Read the [R553 flag rule](../{src}/Draft-R553/Flags.md) beside the "
+            f"[20 formal targets](../{src}/Draft-R553/Archive.lean). "
+            f"The [six additional lemmas](../{src}/Draft-R553/Mix.lean) support a separate "
+            f"[written argument](../{src}/Draft-R553/Joint.md). "
+            "The index checks names and saved compiler reports. Recompiling Lean and testing whether "
+            "a device actually obeys the rule are separate tasks.", "",
+            "| Study | Overview | Reports in folder | First indexed here | Checks |",
+            "|---|---|---:|---:|---|"])
+        for study in studies:
+            code = study["id"]
+            label = esc(study["title"].removeprefix(code+" · "))
+            n = sum(len(item["targets"]) for item in study["formal"])
+            result = "Arithmetic" if code=="R549" else "Replay"
+            top.append(f"| [{code}](../{study['guide']}) | [{label}](../{study['overview']}) | {n} | "
+                       f"{total['Draft-'+code]} | [{result}](../{study['receipt']}) |")
+        top.extend(["", "## Lean sources", ""])
     if lib["id"]=="relay501":
         studies = list(indexed_studies(HISTORIES, HISTORIES_INDEX, 501, 545, 501))
         total = Counter()

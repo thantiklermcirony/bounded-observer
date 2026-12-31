@@ -1,8 +1,10 @@
 # Lean proof directory
 
-**2100 source files · 22,676 public theorems and lemmas · 19 private helpers**
+**2108 source files · 22,880 public theorems and lemmas · 19 private helpers**
 
 Find a precise statement, see which programme claims cite it, and identify its workflow or local checks. Every declaration link opens its first line. Read the premises in the source before using the result.
+
+[R546–R553 · What must two observers be able to compare?](relay546.md) · [Eight guides and checks](relay546.md#guides-and-checks) · [R553 flag rule](../papers/relay-2027-01-01b/Draft-R553/Flags.md) · [Study index](../registry/studies-R546-R553.json)
 
 [R501–R545 · What can a record tell us about the next trial?](relay501.md) · [45 guides and checks](relay501.md#guides-and-checks) · [R545 history comparisons](../papers/relay-2027-01-01/Draft-R545/Paths.md) · [Study index](../registry/studies-R501-R545.json)
 
@@ -35,6 +37,9 @@ Find a precise statement, see which programme claims cite it, and identify its w
 | When does a composition law have an additive coordinate? | [`lawful`](../formal/BoundedObserver/Existence/Chart.lean#L166) |
 | What assumptions fix passage time in the rescue model? | [`normal_form_passage_time`](../formal/RescueWindow.lean#L920) |
 | How does the One Law constrain a web of records? | [`one_law_everywhere`](../papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L321) |
+| When does forgetting a tag give a finite complex trace model? | [`flag_reconstruction`](../papers/relay-2027-01-01b/Draft-R553/Archive.lean#L292) |
+| Can ordinary lists recover subtraction? | [`unsigned_reconstruction`](../papers/relay-2027-01-01b/Draft-R552/Archive.lean#L282) |
+| When do real comparisons suffice? | [`count_and_reverse`](../papers/relay-2027-01-01b/Draft-R547/Archive.lean#L900) |
 | When do agreeing unitary orbits stay equal? | [`equal_forever`](../papers/relay-2027-01-01/Draft-R545/Archive.lean#L72) |
 | Why does shifting a path preserve the approximation error? | [`shifted_error`](../papers/relay-2027-01-01/Draft-R545/Archive.lean#L24) |
 | How does merging two feedback messages affect the squared posterior mean? | [`coarse`](../papers/relay-2026-12-31/Draft-R500/Quality.lean#L25) |
@@ -187,6 +192,7 @@ Find a precise statement, see which programme claims cite it, and identify its w
 | [R363–R411 · What can a finite observer establish?](relay363.md) | 137 | 1159 | 0 | [Guides and checks](relay363.md#guides-and-checks) |
 | [R412–R451 · The instrument and the observer](relay412.md) | 77 | 537 | 0 | [Guides and checks](relay412.md#guides-and-checks) |
 | [R452–R500 · Records, references and feedback](relay452.md) | 116 | 1201 | 0 | [Guides and checks](relay452.md#guides-and-checks) |
+| [R546–R553 · What must two observers be able to compare?](relay546.md) | 8 | 204 | 0 | [Guides and checks](relay546.md#guides-and-checks) |
 | [R501–R545 · What can a record tell us about the next trial?](relay501.md) | 155 | 1279 | 0 | [Guides and checks](relay501.md#guides-and-checks) |
 | [IDA · Value of an additional observation](idalab.md) | 15 | 110 | 0 | [Assumptions and replay](../apps/ida-lab/README.md) |
 
@@ -198,7 +204,7 @@ Search by a name fragment, module, claim identifier or words from a source comme
 
 ```sh
 python proofs/build_index.py --find gravity
-python proofs/build_index.py --find Inside545
+python proofs/build_index.py --find Inside553
 python proofs/build_index.py --find Quality500
 python proofs/build_index.py --find Record308.pauli_bound
 python proofs/build_index.py --find Cycle325.three_lengths

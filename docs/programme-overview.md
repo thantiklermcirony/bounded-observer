@@ -1,6 +1,8 @@
 # Can a world explain the observers who live in it?
 
-**1 January 2027 · Through R545.** [The 45 new studies](../papers/relay-2027-01-01/R501-R545.md) examine which facts can pass from one observer to another. Follow a single question through four steps.
+**1 January 2027 · Through R553.** [Eight new studies](../papers/relay-2027-01-01b/R546-R553.md) ask how observers compare records when a label can be hidden. [Try the four-token experiment](https://thantiklermcirony.github.io/bounded-observer/records553.html), then see [which inputs matter in scientific software](../branches/computing/Contributions.md).
+
+**Previous edition through R545.** [These 45 studies](../papers/relay-2027-01-01/R501-R545.md) examine which facts can pass from one observer to another. Follow a single question through four steps.
 
 1. **What can several records hold together?** [R542](../papers/relay-2027-01-01/Draft-R542/Relation.md) studies information that three specified readers share while no pair can recover it.
 2. **What must stay stable?** [R543](../papers/relay-2027-01-01/Draft-R543/README.md) asks which spectra and interactions permit such records.

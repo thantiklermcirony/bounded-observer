@@ -1,12 +1,53 @@
-[![The Bounded Observer. Go out. Come back. Compare. Daniel John Murray.](site/media/entrance.png)](https://thantiklermcirony.github.io/bounded-observer/)
-
 # The Bounded Observer
 
-**Daniel John Murray · Ongoing research through R545 · 1 January 2027**
+**Daniel John Murray · Ongoing research through R553 · 1 January 2027**
 
-Before writing down what the world is made of, ask what someone inside it can do. Send a signal. Receive a return. Keep a mark. Compare it with another. **What mathematical structure must those comparisons have?**
+Two instruments can agree on every reading they have taken and still disagree on the next one. **What must a record preserve for an observer inside the world to make a reliable prediction?**
 
-[**Explore the studies**](https://thantiklermcirony.github.io/bounded-observer/records545.html) · [Programme map](docs/programme-overview.md) · [For referees](docs/assumptions.md) · [Proof index](proofs/README.md) · [Machine-readable guide](llms.txt)
+[**Try the four-token experiment**](https://thantiklermcirony.github.io/bounded-observer/records553.html) · [Software fixes](branches/computing/Contributions.md) · [Lean proofs](proofs/README.md) · [Research website](https://thantiklermcirony.github.io/bounded-observer/)
+
+## Can tomorrow change yesterday’s average?
+
+Take 0, 1, 1, 3. The last three average to 5/3. Append a missing observation and ask again about the **original fourth position**. In an early version of our [Bottleneck moving-mean patch](https://github.com/pydata/bottleneck/pull/646), the last bit changed. A later value had selected a different way of rounding an earlier result.
+
+A reviewer supplied the example. We reproduced it at 11,696 of 48,128 synthetic endpoints. The [revised calculation](https://github.com/pydata/bottleneck/pull/646/commits/abe959918ddaf4add44f15a03c2ad76e9fd28286) brought that count to zero, at a possible speed cost. It remains under review.
+
+The research method starts with a practical test. Hold fixed everything that ought to determine the answer. Change the rest. **If the answer moves, what did the observer actually measure?**
+
+**[Run five tests on real software](branches/computing/five-tests/README.md)** · See how [DeepSeek's verifier](https://github.com/deepseek-ai/DeepSpec/pull/102) can change a distribution even when both models agree, and how [a NASA estimator](https://github.com/nasa/MXMCPy/pull/11) can lose ten units of a known mean. Both corrections are under review. The same guide includes working examples for OpenAI, Anthropic and Apache DataFusion.
+
+## R553 · What survives when a label is erased?
+
+Divide two circles and two diamonds between two labels. If a detector really forgets the labels, rearranging them must leave its accepted reading alone. When identical inputs always pass and total scores are conserved, the rejected reading measures precisely half the quadratic score of the difference.
+
+Our [new Lean theorem](papers/relay-2027-01-01b/Draft-R553/Archive.lean) connects that test to one finite complex matrix model of all the specified journeys. It proves the equivalence in both directions. It uses composition, reversal, stable idles, exchange of endpoints, short duplicate checks and access to consistent flag readings at every finite order. The physical origin of these operations remains open.
+
+[**Read the argument**](papers/relay-2027-01-01b/Draft-R553/Flags.md) · [See how a weaker rule fails](papers/relay-2027-01-01b/Draft-R553/Rate.md) · [Reproduce the checks](papers/relay-2027-01-01b/CHECKS.md) · [Download R546–R553](papers/Bounded-Observer-R546-R553-review.zip)
+
+## Choose a question
+
+| Question | Start here |
+|---|---|
+| Where does the mathematics begin? | [The original law](papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L107) · [Prior work](papers/one-law-2026-12-17/REVIEWER_GUIDE.md) · [Matrix size](papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L215) |
+| How much of the future is fixed? | [Try the two notebooks](https://thantiklermcirony.github.io/bounded-observer/records545/R545.html) · [Check the interval](papers/relay-2027-01-01/Draft-R545/Interval.md) |
+| Where does the method help in software? | [Reports, replications and proposals](branches/computing/Contributions.md) · [Computing experiments](branches/computing/README.md) |
+| What would a theory of nature still have to explain? | [Programme map](docs/programme-overview.md) · [Premises and limits](docs/assumptions.md) · [Claims](docs/claims.md) |
+| Can I audit the research? | [Latest eight studies](papers/relay-2027-01-01b/R546-R553.md) · [Proof guide](proofs/relay546.md) · [Study data](registry/studies-R546-R553.json) · [Machine-readable guide](llms.txt) |
+
+## Featured hypothesis · Can recovery predict the time left for rescue?
+
+**[Finite rescue windows in NRF2-active cancer: an exact relation between recovery and commitment](https://thantiklermcirony.github.io/bounded-observer/rescue-window.html)**
+
+Daniel John Murray · Accepted for publication in *Advances in Redox Research* · 29 December 2026
+
+How quickly a cell recovers from a small disturbance may tell us how long rescue remains possible under greater stress. The paper derives a bound from one matched recovery rate. Under stronger assumptions, three rates give a specific forecast. The test is whether that forecast holds for durable recovery in cells.
+
+[**Illustrated article**](https://thantiklermcirony.github.io/bounded-observer/rescue-window.html) · [Exact result and assumptions](docs/finite-rescue-windows.md) · [Lean proof](formal/RescueWindow.lean#L269) · [Earlier preprint](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7427059)
+
+This is ongoing AI-assisted work. [Follow Daniel on GitHub](https://github.com/thantiklermcirony) for new tests, corrections and examples. Please [submit a reproduction or counterexample](https://github.com/thantiklermcirony/bounded-observer/issues) with the smallest input you can find.
+
+<details>
+<summary>Earlier highlights, proofs and the archive through R545</summary>
 
 ## What has to survive the next observation?
 
@@ -29,16 +70,6 @@ The first notebook can fit any finite sequence of later answers if the size of t
 The argument identifies what it takes for the entire future of this test to be fixed. It assumes repeatable reversible operations, a stable source and exact comparisons with controlled relative phase. A separate experiment would test a prediction from finite samples. The results so far are mathematical and computational.
 
 [**Try the device**](https://thantiklermcirony.github.io/bounded-observer/records545/R545.html) · [Plain-language overview](papers/relay-2027-01-01/Where-we-stand-R545.md) · [Exact interval](papers/relay-2027-01-01/Draft-R545/Interval.md) · [Proposed test](papers/relay-2027-01-01/Draft-R545/Validation.md) · [What Lean checks](papers/relay-2027-01-01/Draft-R545/README.md)
-
-## Featured hypothesis · Can recovery predict the time left for rescue?
-
-**[Finite rescue windows in NRF2-active cancer: an exact relation between recovery and commitment](https://thantiklermcirony.github.io/bounded-observer/rescue-window.html)**
-
-Daniel John Murray · Accepted for publication in *Advances in Redox Research* · 29 December 2026
-
-How quickly a cell recovers from a small disturbance may tell us how long rescue remains possible under greater stress. The paper derives a bound from one matched recovery rate. Under stronger assumptions, three rates give a specific forecast. The test is whether that forecast holds for durable recovery in cells.
-
-[**Illustrated article**](https://thantiklermcirony.github.io/bounded-observer/rescue-window.html) · [Exact result and assumptions](docs/finite-rescue-windows.md) · [Lean proof](formal/RescueWindow.lean#L269) · [Earlier preprint](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7427059)
 
 <details>
 <summary>Earlier highlight · What can a late answer change?</summary>
@@ -70,7 +101,7 @@ In our four-site quantum model their lasting advantages have the same **scaling*
 
 [**R501–R545 in order**](papers/relay-2027-01-01/R501-R545.md) · [Reproduce the checks](papers/relay-2027-01-01/CHECKS.md) · [Study index](registry/studies-R501-R545.json) · [Proof guide](proofs/relay501.md) · [Reading notes](docs/assumptions.md) · [Review ZIP](https://github.com/thantiklermcirony/bounded-observer/raw/main/papers/Bounded-Observer-R501-R545-review.zip)
 
-The 45 new studies include 39 interactive models and 12 PDFs. The [latest verification record](papers/relay-2027-01-01/R545-replay.txt) covers 22 Lean statements and eight numerical transcripts. The full arguments about which future probabilities are attainable remain written proofs.
+The 45 studies in R501–R545 include 39 interactive models and 12 PDFs. The [R545 verification record](papers/relay-2027-01-01/R545-replay.txt) covers 22 Lean statements and eight numerical transcripts. The full arguments about which future probabilities are attainable remain written proofs.
 
 [**R452–R500 in order**](papers/relay-2026-12-31/R452-R500.md) · [Replay instructions](papers/relay-2026-12-31/CHECKS.md) · [R412–R500 study index](registry/studies-R412-R500.json) · [Claims and failed tests](docs/claims.md) · [Full website](https://thantiklermcirony.github.io/bounded-observer/)
 
@@ -1016,7 +1047,7 @@ The [18 December experiments](experiments/2026-12-18-records/README.md) ask whet
 
 **Gravity.** A conditional first-order equation near a rest state depends on an additional agreement between two measurements. The critical open task is to predict the body’s response and the boundary response independently in the same system. [What remains open](papers/from-inside-2026-12-17/WHAT_IS_LEFT.md)
 
-The [proof index](proofs/README.md) covers **22,676 public theorems and lemmas across 2,100 Lean files** and lists 19 private helpers separately. The [new studies](proofs/signal.md) link each Lean source to its saved report. Several statements can support a single result. The [R78–R101 verification guide](papers/return-2026-12-24/CHECKS.md) separates the local checks from the main Lean workflows.
+The [proof index](proofs/README.md) covers **22,880 public theorems and lemmas across 2,108 Lean files** and lists 19 private helpers separately. The [new studies](proofs/signal.md) link each Lean source to its saved report. Several statements can support a single result. The [R78–R101 verification guide](papers/return-2026-12-24/CHECKS.md) separates the local checks from the main Lean workflows.
 
 This is a research programme awaiting independent review. A theorem checks an implication. Nature still has to meet its assumptions. The [register](registry/claims.json) separates **P** proved under stated conditions, **D** derivation awaiting review, **H** testable hypothesis and **F** failed extension. It covers selected claims. Failures retain their names.
 
@@ -1029,3 +1060,5 @@ Murray set the questions and the framework. Claude assisted with the original pr
 </details>
 
 [Edition and history](docs/edition.md) · [Contribute](CONTRIBUTING.md) · [Verify or update](PUBLISH.md) · [Cite](CITATION.cff) · [Code licence](LICENSE) · [Text and figures](LICENSE-CONTENT) · [Third-party sources](papers/one-law-2026-12-17/NOTICE.md)
+
+</details>

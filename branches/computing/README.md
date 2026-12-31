@@ -1,5 +1,9 @@
 # Computing · Which parts of the past still matter?
 
+**[Current contributions and independent checks](Contributions.md)** · See the report that led to a merged fix, two public replications, and the status of 40 proposals across 35 repositories.
+
+**[Five tests with executable examples](five-tests/README.md)** · Start with the sharp bound on changes to rare-token probabilities, then check the NASA estimator and the streaming and variance studies.
+
 ## 31 December 2026 · Applied results at R500
 
 When can the same visible record hide different answers? Four implementations give different ways of testing that question. These are public proposals. The maintainers decide whether to accept them. A passing software test provides evidence about the program under test.

@@ -1,0 +1,121 @@
+import Relative
+
+namespace Inside553
+open InsideKernel.Reconstruction Inside547 Finset
+open scoped ComplexOrder
+noncomputable section
+
+variable {M : Type*} [Monoid M] [StarMul M] {S r : Multiset M → ℝ}
+variable {I J : Type} [Fintype I] [Fintype J] {k : ℕ}
+
+def quad (H : I → I → ℝ) (c : I → ℝ) :=
+  ∑ i, ∑ j, c i * c j * H i j
+
+def Pos (H : I → I → ℝ) := ∀ c, 0 ≤ quad H c
+
+def Solid (S : Multiset M → ℝ) : Prop :=
+  ∀ (k : ℕ) {I : Type} [Fintype I] (σ : I → Equiv.Perm (Fin k)) (a : I → Fin k → M),
+    Pos (fun i j => S (bag (σ i) (σ j) (a i) (a j)))
+
+theorem fixed (a b : Fin k → M) :
+    bag 1 1 a b = ∑ i, ({star (a i) * b i} : Multiset M) := @PROOF@
+
+omit [Monoid M] [StarMul M] in
+theorem spell (X : Multiset M) :
+    ∃ n : ℕ, ∃ x : Fin n → M, (∑ i, ({x i} : Multiset M)) = X := @PROOF@
+
+def normed (S : Multiset M → ℝ) (d : ℝ) (X : Multiset M) := S X / d^X.card
+
+def Idle (r : Multiset M → ℝ) : Prop := ∀ X, r (X+{1}) = r X
+
+variable {d : ℝ}
+
+theorem fixed_pos (hd : 0 < d) (h : Solid S) (a : I → J → M) :
+    Pos (fun i j => normed S d (∑ t, ({star (a i t) * a j t} : Multiset M))) := @PROOF@
+
+open Classical in
+def clean (x : M) : Multiset M := if x = 1 then 0 else {x}
+
+omit [StarMul M] in
+theorem clean_one : clean (1 : M) = 0 := @PROOF@
+
+omit [StarMul M] [Fintype J] in
+theorem padding (hr : Idle r) (w : J → M) (s : Finset J) (B : Multiset M) :
+    r ((∑ j ∈ s, clean (w j)) + B) = r ((∑ j ∈ s, {w j}) + B) := @PROOF@
+
+def SelfBag (X : Multiset M) : Multiset M := X.map fun x => star x * x
+
+omit [Monoid M] [StarMul M] in
+theorem map_single (w : J → M) (g : M → M) :
+    (∑ i, ({w i} : Multiset M)).map g = ∑ i, ({g (w i)} : Multiset M) := @PROOF@
+
+theorem expanded (hr : Idle r) (v : I → M) (w : J → M) :
+    r ((∑ i, clean (star (v i))) + ∑ j, clean (w j)) =
+    r ((∑ i, ({v i} : Multiset M)).map star + ∑ j, {w j}) := @PROOF@
+
+open Classical in
+def copies (r : Multiset M → ℝ) (X : I → Multiset M) (i j : I) :=
+  if i = j then r (SelfBag (X i)) else r ((X i).map star + X j)
+
+theorem separated (hd : 0 < d) (h : Solid S) (hr : Idle (normed S d))
+    (X : I → Multiset M) : Pos (copies (normed S d) X) := @PROOF@
+
+def entry (r : Multiset M → ℝ) (A B : Multiset M) := r (A.map star + B)
+
+theorem limiting (q e : ℝ) (h : ∀ n : ℕ, 0 ≤ (n:ℝ)^2*q+n*e) : 0 ≤ q := @PROOF@
+
+theorem moment (hd : 0 < d) (h : Solid S) (hr : Idle (normed S d))
+    (X : I → Multiset M) :
+    Pos (fun i j => entry (normed S d) (X i) (X j)) := @PROOF@
+
+def Whole (r : Multiset M → ℝ) : Prop := ∀ X, r (X.map star) = r X
+
+def Repeat (r : Multiset M → ℝ) : Prop :=
+  ∀ Y, Y.card ≤ 2 → r (Y+Y) + r (Y+Y.map star) = 2*r Y*r Y
+
+theorem closed_pair (hw : Whole r) (X Y : Multiset M) :
+    r (X.map star + Y.map star) = r (X + Y) := @PROOF@
+
+theorem echoed (Y : Multiset M) : (Y.map star).map star = Y := @PROOF@
+
+theorem lift_self (hm : ∀ X : Fin 4 → Multiset M, Pos (fun i j => entry r (X i) (X j)))
+    (hw : Whole r) (hz : r 0 = 1) (hy : Repeat r) : Short r := @PROOF@
+
+theorem local_short (hd : 0 < d) (h : Solid S) (hr : Idle (normed S d))
+    (hw : Whole S) (hz : S 0 = 1) (hy : Repeat S) : Short S := @PROOF@
+
+/-- Nonnegative readings in odds against a retained bypass event.
+The first two channels name the tag. In the other setting acceptance
+depends only on the uncoloured list. Rejection vanishes for identical arms. -/
+def Flag (H : I → I → ℝ) : Prop :=
+  ∃ accept : (I → ℝ) → ℝ, ∀ p q : I → ℝ, (∀ i, 0 ≤ p i) → (∀ i, 0 ≤ q i) →
+    0 ≤ quad H p ∧ 0 ≤ quad H q ∧ 0 ≤ accept (p+q) ∧
+    ∃ reject : ℝ, 0 ≤ reject ∧
+      quad H p + quad H q = accept (p+q) + reject ∧ (p=q → reject=0)
+
+theorem square_split (H : I → I → ℝ) (p q : I → ℝ) :
+    quad H (p+q) + quad H (p-q) = 2*(quad H p + quad H q) := @PROOF@
+
+theorem twice_quad (H : I → I → ℝ) (p : I → ℝ) : quad H (p+p) = 4*quad H p := @PROOF@
+
+theorem flag_iff (H : I → I → ℝ) : Flag H ↔ Pos H := @PROOF@
+
+def Flags (S : Multiset M → ℝ) : Prop :=
+  ∀ (k : ℕ) {I : Type} [Fintype I] (σ : I → Equiv.Perm (Fin k)) (a : I → Fin k → M),
+    Flag (fun i j => S (bag (σ i) (σ j) (a i) (a j)))
+
+theorem solid_iff : Flags S ↔ Solid S := @PROOF@
+
+theorem representable {n : ℕ} (T : QuantumWeb M n) :
+    Solid (fun s => (record T s).re) := @PROOF@
+
+def Basic (S : Multiset M → ℝ) (d : ℝ) : Prop :=
+  S 0 = 1 ∧ Whole S ∧ Idle (normed S d) ∧ Repeat S
+
+theorem flag_reconstruction (hd : 0 < d) (size : S {1} = d) :
+    Basic S d ∧ Flags S ↔
+      ∃ (n : ℕ) (T : QuantumWeb M n), ∀ s, S s = (record T s).re := @PROOF@
+
+end
+end Inside553
+

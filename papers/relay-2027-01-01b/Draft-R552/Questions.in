@@ -1,0 +1,125 @@
+import Relative
+
+namespace Inside552
+open InsideKernel.Reconstruction Inside547 Finset
+open scoped ComplexOrder
+noncomputable section
+
+variable {M : Type*} [Monoid M] [StarMul M] {S : Multiset M → ℝ}
+variable {I J : Type} [Fintype I] [Fintype J] {k l : ℕ}
+
+/-- A finite count on a list. One entry may occur several times. -/
+def score (S : Multiset M → ℝ) (σ : I → Equiv.Perm (Fin k)) (a : I → Fin k → M)
+    (c : I → ℤ) : ℝ :=
+  ∑ i, ∑ j, (c i : ℝ) * c j * S (bag (σ i) (σ j) (a i) (a j))
+
+/-- Test only lists with nonnegative multiplicity. -/
+def Plain (S : Multiset M → ℝ) : Prop :=
+  ∀ (k : ℕ) {I : Type} [Fintype I] (σ : I → Equiv.Perm (Fin k)) (a : I → Fin k → M)
+    (c : I → ℤ), (∀ i, 0 ≤ c i) → 0 ≤ score S σ a c
+
+def Negative (S : Multiset M → ℝ) : Prop :=
+  ∃ (k : ℕ) (σ τ : Equiv.Perm (Fin k)) (a b : Fin k → M), S (bag σ τ a b) < 0
+
+theorem joined (h : Cosine S) (σ τ : Equiv.Perm (Fin k)) (a b : Fin k → M)
+    (π ρ : Equiv.Perm (Fin l)) (x y : Fin l → M) :
+    S (bag (blockPerm σ π) (blockPerm τ ρ) (blockPath a x) (blockPath b y)) =
+    S (bag σ τ a b + bag π ρ x y) := @PROOF@
+
+theorem weighted (h : Cosine S) (v : Multiset M) (π : J → Equiv.Perm (Fin l))
+    (x : J → Fin l → M) (d : J → ℤ) :
+    (∑ u, ∑ w, (d u : ℝ) * d w * S (v + bag (π u) (π w) (x u) (x w))) =
+      S v * score S π x d := @PROOF@
+
+theorem multiply (h : Cosine S) (σ : I → Equiv.Perm (Fin k)) (a : I → Fin k → M)
+    (π : J → Equiv.Perm (Fin l)) (x : J → Fin l → M) (c : I → ℤ) (d : J → ℤ) :
+    score S (fun t : I × J => blockPerm (σ t.1) (π t.2))
+      (fun t => blockPath (a t.1) (x t.2)) (fun t => c t.1 * d t.2) =
+    score S σ a c * score S π x d := @PROOF@
+
+/-- The unsigned total and signed contrast of one and the same list. -/
+inductive Seen (S : Multiset M → ℝ) : ℝ → ℝ → Prop where
+  | make {k : ℕ} {I : Type} [Fintype I] (σ : I → Equiv.Perm (Fin k))
+      (a : I → Fin k → M) (c : I → ℤ) :
+      Seen S (score S σ a (fun i => |c i|)) (score S σ a c)
+
+variable {x y p q : ℝ}
+
+theorem seen_product (h : Cosine S) (u : Seen S x y) (v : Seen S p q) :
+    Seen S (x*p) (y*q) := @PROOF@
+
+theorem copies (h : Cosine S) (u : Seen S x y) (v : Seen S p q) (n : ℕ) :
+    Seen S (x*p^n) (y*q^n) := @PROOF@
+
+theorem seen_total (w : Plain S) (u : Seen S x y) : 0 ≤ x := @PROOF@
+
+theorem seen_split (w : Plain S) (u : Seen S x y) : 0 ≤ x+y := @PROOF@
+
+theorem marker (h : Cosine S) (neg : Negative S) :
+    ∃ p q : ℝ, Seen S p q ∧ p < q := @PROOF@
+
+theorem finite_bound (h : Cosine S) (w : Plain S) (u : Seen S x y) (v : Seen S p q)
+    (b : p < q) (n : ℕ) : -(x*(p/q)^n) ≤ y := @PROOF@
+
+theorem inferred (h : Cosine S) (w : Plain S) (neg : Negative S)
+    (u : Seen S x y) : 0 ≤ y := @PROOF@
+
+theorem counts (h : Short S) (w : Plain S) (neg : Negative S) : Counts S := @PROOF@
+
+theorem quantum_plain {n : ℕ} (T : QuantumWeb M n) :
+    Plain (fun s => (record T s).re) := @PROOF@
+
+theorem plain_and_reverse (neg : Negative S) :
+    Short S ∧ Plain S ↔
+      ∃ (n : ℕ) (T : QuantumWeb M n), ∀ s, S s = (record T s).re := @PROOF@
+
+theorem quiet (h : ¬Negative S) : Plain S := @PROOF@
+
+theorem alternatives (h : Short S) :
+    Plain S ↔ ¬ Negative S ∨
+      ∃ (n : ℕ) (T : QuantumWeb M n), ∀ s, S s = (record T s).re := @PROOF@
+
+theorem seen_power {F : Multiset M → ℂ} (hf : Character F) (σ τ : Equiv.Perm (Fin k))
+    (a b : Fin k → M) (n : ℕ) :
+    ∃ (l : ℕ) (π ρ : Equiv.Perm (Fin l)) (x y : Fin l → M),
+      F (bag π ρ x y) = (F (bag σ τ a b))^(n+1) := @PROOF@
+
+theorem nonnegative_character {F : Multiset M → ℂ} (hf : Character F)
+    (hf' : ∀ s, (F s).re = S s) (h : ¬Negative S)
+    (σ τ : Equiv.Perm (Fin k)) (a b : Fin k → M) :
+    0 ≤ F (bag σ τ a b) := @PROOF@
+
+theorem dip (h : Short S) (σ τ : Equiv.Perm (Fin k)) (a b : Fin k → M)
+    (hd : 0 < D S (bag σ τ a b) (bag σ τ a b)) : Negative S := @PROOF@
+
+/-- A single repeated comparison below the square of its individual score. -/
+def Dip (S : Multiset M → ℝ) : Prop :=
+  ∃ (k : ℕ) (σ τ : Equiv.Perm (Fin k)) (a b : Fin k → M),
+    S (bag σ τ a b + bag σ τ a b) < S (bag σ τ a b)^2
+
+theorem dip_and_reverse (lo : Dip S) :
+    Short S ∧ Plain S ↔
+      ∃ (n : ℕ) (T : QuantumWeb M n), ∀ s, S s = (record T s).re := @PROOF@
+
+def Lists (S : Multiset M → ℝ) : Prop :=
+  ∀ (k : ℕ) {I : Type} [Fintype I] (σ : I → Equiv.Perm (Fin k)) (a : I → Fin k → M),
+    0 ≤ ∑ i, ∑ j, S (bag (σ i) (σ j) (a i) (a j))
+
+theorem list_iff : Lists S ↔ Plain S := @PROOF@
+
+theorem unsigned_reconstruction (trigger : Negative S ∨ Dip S) :
+    Short S ∧ Lists S ↔
+      ∃ (n : ℕ) (T : QuantumWeb M n), ∀ s, S s = (record T s).re := @PROOF@
+
+def half (s : Multiset M) : ℝ := (1/2 : ℝ)^s.card
+
+theorem half_short : Short (half (M := M)) := @PROOF@
+
+theorem half_quiet : ¬ Negative (half (M := M)) := @PROOF@
+
+theorem half_fails :
+    ¬ ∃ (n : ℕ) (T : QuantumWeb M n), ∀ s, half s = (record T s).re := @PROOF@
+
+end
+end Inside552
+

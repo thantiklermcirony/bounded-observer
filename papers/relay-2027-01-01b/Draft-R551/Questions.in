@@ -1,0 +1,228 @@
+import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+import Mathlib.Analysis.Real.Sqrt
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.NormNum
+
+import Mathlib.Tactic.LinearCombination
+
+namespace Inside551
+noncomputable section
+open Finset
+open scoped InnerProductSpace
+
+variable {E G : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    [Group G] [Fintype G]
+
+/-- z g is the state after a possible reassignment g. -/
+structure Trial (G E : Type*) [Group G] [Fintype G]
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] where
+  z : G → E
+  unit : ∀ g, ⟪z g,z g⟫_ℝ = 1
+  cov : ∀ g a b, ⟪z (g*a),z (g*b)⟫_ℝ = ⟪z a,z b⟫_ℝ
+  A : E →ₗ[ℝ] E
+  test : ∀ x y, ⟪A x,y⟫_ℝ = ⟪A x,A y⟫_ℝ
+
+variable (T : Trial G E)
+
+def size (G : Type*) [Fintype G] : ℝ := Fintype.card G
+
+def u : E := (size G)⁻¹ • ∑ i, T.z i
+
+def p : ℝ := ⟪u T,u T⟫_ℝ
+
+def accept (i : G) : ℝ := ⟪T.A (T.z i),T.A (T.z i)⟫_ℝ
+
+def r : ℝ := accept T 1
+
+def q : ℝ := (∑ i, accept T i) / size G
+
+def cross : ℝ := ⟪T.A (T.z 1),u T⟫_ℝ
+
+def lower (m a b : ℝ) : ℝ :=
+  b/m + (max 0 (|m*a - 1| * Real.sqrt b - m * Real.sqrt (a*(1-a)*(1-b))))^2 /
+    (m*(m-1))
+
+theorem cs (v w : E) : ⟪v,w⟫_ℝ^2 ≤ ⟪v,v⟫_ℝ * ⟪w,w⟫_ℝ := @PROOF@
+
+theorem size_pos (K : Type*) [Group K] [Fintype K] : 0 < size K := @PROOF@
+
+theorem common (g : G) : ⟪u T,T.z g⟫_ℝ = ⟪u T,T.z 1⟫_ℝ := @PROOF@
+
+theorem mean_first : ⟪u T,T.z 1⟫_ℝ = p T := @PROOF@
+
+theorem accept_first : ⟪T.A (T.z 1),T.z 1⟫_ℝ = r T := @PROOF@
+
+theorem p_range : 0 ≤ p T ∧ p T ≤ 1 := @PROOF@
+
+theorem r_range : 0 ≤ r T ∧ r T ≤ 1 := @PROOF@
+
+theorem centered (z v w : E) (hz : ⟪z,z⟫_ℝ = 1)
+    (hv : ⟪v,z⟫_ℝ = ⟪v,v⟫_ℝ) (hw : ⟪w,z⟫_ℝ = ⟪w,w⟫_ℝ) :
+    (⟪v,w⟫_ℝ - ⟪w,w⟫_ℝ * ⟪v,v⟫_ℝ)^2 ≤
+      ⟪v,v⟫_ℝ * (⟪w,w⟫_ℝ * (1-⟪w,w⟫_ℝ) * (1-⟪v,v⟫_ℝ)) := @PROOF@
+
+theorem first_bound : (cross T - p T * r T)^2 ≤
+    r T * (p T * (1-p T) * (1-r T)) := @PROOF@
+
+theorem letter_sum :
+    ∑ i, ⟪T.A (T.z 1), T.z i⟫_ℝ = size G * cross T := @PROOF@
+
+theorem second_bound :
+    (size G * cross T - r T)^2 ≤ r T * ((size G-1) * (size G*q T-r T)) := @PROOF@
+
+theorem q_nonneg : 0 ≤ q T := @PROOF@
+
+theorem scalar_bound {m a b c x : ℝ} (hm : 1 < m)
+    (hb : 0 ≤ b) (hc : 0 ≤ c)
+    (h : (x-a*b)^2 ≤ b*(a*(1-a)*(1-b)))
+    (g : (m*x-b)^2 ≤ b*((m-1)*(m*c-b))) :
+    lower m a b ≤ c := @PROOF@
+
+theorem lower_bound (hm : 1 < size G) : lower (size G) (p T) (r T) ≤ q T := @PROOF@
+
+def reject : Trial G E where
+  z := T.z
+  unit := T.unit
+  cov := T.cov
+  A := LinearMap.id - T.A
+  test := by
+    intro v w
+    simp only [LinearMap.sub_apply,LinearMap.id_apply,inner_sub_left,inner_sub_right]
+    have h : ⟪v,T.A w⟫_ℝ = ⟪T.A v,T.A w⟫_ℝ := by
+      rw [real_inner_comm (T.A w), T.test,real_inner_comm (T.A v)]
+    rw [h]
+    ring
+
+theorem rejected (g : G) : accept (reject T) g = 1-accept T g := @PROOF@
+
+theorem reject_mean : q (reject T) = 1-q T := @PROOF@
+
+theorem reassign (hm : 1 < size G) :
+    lower (size G) (p T) (r T) ≤ q T ∧ q T ≤ 1 - lower (size G) (p T) (1-r T) := @PROOF@
+
+theorem random_floor (hm : 1 < size G) : r T / size G ≤ q T := @PROOF@
+
+theorem one_clean (h : p T = 1) : q T = r T := @PROOF@
+
+open scoped Classical
+
+abbrev Space (G : Type*) := EuclideanSpace ℝ (Option (Option G))
+
+def axis (i : Option (Option G)) : Space G := EuclideanSpace.single i 1
+
+def hub (G : Type*) [Fintype G] : Space G := axis none
+
+def pad (G : Type*) [Fintype G] : Space G := axis (some none)
+
+def leaf (g : G) : Space G := axis (some (some g))
+
+def mid (G : Type*) [Fintype G] : Space G := (size G)⁻¹ • ∑ i : G, leaf i
+
+def ray (i : G) : Space G :=
+  Real.sqrt (size G/(size G-1)) • (leaf i - mid G)
+
+def states (a : ℝ) (i : G) : Space G :=
+  Real.sqrt a • hub G + Real.sqrt (1-a) • ray i
+
+omit [Group G] in
+theorem axis_dot (i j : Option (Option G)) :
+    ⟪axis i,axis j⟫_ℝ = if i=j then 1 else 0 := @PROOF@
+
+omit [Group G] in
+theorem mid_leaf (i : G) : ⟪mid G,leaf i⟫_ℝ = (size G)⁻¹ := @PROOF@
+
+theorem mid_mid (K : Type*) [Group K] [Fintype K] :
+    ⟪mid K,mid K⟫_ℝ = (size K)⁻¹ := @PROOF@
+
+theorem ray_dot (hm : 1 < size G) (i j : G) :
+    ⟪ray i,ray j⟫_ℝ = if i=j then 1 else -(size G-1)⁻¹ := @PROOF@
+
+omit [Group G] in
+theorem ray_hub (g : G) : ⟪ray g,hub G⟫_ℝ = 0 := @PROOF@
+
+omit [Group G] in
+theorem ray_pad (g : G) : ⟪ray g,pad G⟫_ℝ = 0 := @PROOF@
+
+def combo (a b c : ℝ) (i : G) : Space G :=
+  a • hub G + b • ray i + c • pad G
+
+theorem combo_dot (hm : 1 < size G) (a b c e f h : ℝ) (i j : G) :
+    ⟪combo a b c i,combo e f h j⟫_ℝ =
+      a*e+b*f*(if i=j then 1 else -(size G-1)⁻¹)+c*h := @PROOF@
+
+omit [Group G] in
+theorem states_combo (a : ℝ) (i : G) :
+    states a i = combo (Real.sqrt a) (Real.sqrt (1-a)) 0 i := @PROOF@
+
+theorem states_dot (hm : 1 < size G) {a : ℝ} (ha : 0 ≤ a) (ha' : a ≤ 1) (i j : G) :
+    ⟪states a i,states a j⟫_ℝ =
+      a + (1-a)*(if i=j then 1 else -(size G-1)⁻¹) := @PROOF@
+
+def line (w : E) : E →ₗ[ℝ] E where
+  toFun x := ⟪w,x⟫_ℝ • w
+  map_add' x y := by rw [inner_add_right,add_smul]
+  map_smul' c x := by simp [real_inner_smul_right,mul_smul]
+
+theorem line_project (w : E) (hw : ⟪w,w⟫_ℝ = 1) (x y : E) :
+    ⟪line w x,y⟫_ℝ = ⟪line w x,line w y⟫_ℝ := @PROOF@
+
+def aim (K : Type*) [Group K] [Fintype K] (a b t : ℝ) : Space K :=
+  combo (Real.sqrt b * Real.sqrt a + t * Real.sqrt (1-a))
+    (Real.sqrt b * Real.sqrt (1-a) - t * Real.sqrt a) (Real.sqrt (1-b-t^2)) (1 : K)
+
+theorem aim_norm (hm : 1 < size G) {a b t : ℝ} (ha : 0 ≤ a) (ha' : a ≤ 1)
+    (hb : 0 ≤ b) (ht : t^2 ≤ 1-b) : ⟪aim G a b t,aim G a b t⟫_ℝ = 1 := @PROOF@
+
+theorem aim_hit (hm : 1 < size G) {a : ℝ} (ha : 0 ≤ a) (ha' : a ≤ 1) (b t : ℝ) :
+    ⟪aim G a b t,states a 1⟫_ℝ = Real.sqrt b := @PROOF@
+
+theorem aim_miss (hm : 1 < size G) {a : ℝ} (ha : 0 ≤ a) (ha' : a ≤ 1) (b t : ℝ)
+    (g : G) (hg : g ≠ 1) :
+    ⟪aim G a b t,states a g⟫_ℝ =
+      ((size G*a-1)*Real.sqrt b + size G*Real.sqrt a*Real.sqrt (1-a)*t)/(size G-1) := @PROOF@
+
+theorem partition_sum (v : G → ℝ) (x y : ℝ) (h : v 1 = x)
+    (h' : ∀ g : G, g ≠ 1 → v g = y) : ∑ g, v g = x + (size G-1)*y := @PROOF@
+
+theorem choose_nonneg {x c b : ℝ} (hx : 0 ≤ x) (hc : 0 ≤ c) (hb : b ≤ 1) :
+    ∃ t : ℝ, t^2 ≤ 1-b ∧ x+c*t=max 0 (x-c*Real.sqrt (1-b)) := @PROOF@
+
+theorem choose_sq (x : ℝ) {c b : ℝ} (hc : 0 ≤ c) (hb : b ≤ 1) :
+    ∃ t : ℝ, t^2 ≤ 1-b ∧ (x+c*t)^2=(max 0 (|x|-c*Real.sqrt (1-b)))^2 := @PROOF@
+
+def model (hm : 1 < size G) {a b t : ℝ} (ha : 0 ≤ a) (ha' : a ≤ 1)
+    (hb : 0 ≤ b) (ht : t^2 ≤ 1-b) : Trial G (Space G) where
+  z := states a
+  unit := by
+    intro i
+    rw [states_dot hm ha ha',ite_eq_left rfl]
+    ring
+  cov := by
+    intro k i j
+    rw [states_dot hm ha ha',states_dot hm ha ha']
+    simp only [mul_right_inj]
+  A := line (aim G a b t)
+  test := line_project _ (aim_norm hm ha ha' hb ht)
+
+theorem model_p (hm : 1 < size G) {a b t : ℝ} (ha : 0 ≤ a) (ha' : a ≤ 1)
+    (hb : 0 ≤ b) (ht : t^2 ≤ 1-b) : p (model hm ha ha' hb ht) = a := @PROOF@
+
+theorem model_accept (hm : 1 < size G) {a b t : ℝ} (ha : 0 ≤ a) (ha' : a ≤ 1)
+    (hb : 0 ≤ b) (ht : t^2 ≤ 1-b) (i : G) :
+    accept (model hm ha ha' hb ht) i = ⟪aim G a b t,states a i⟫_ℝ^2 := @PROOF@
+
+theorem lower_attained (K : Type*) [Group K] [Fintype K] (hm : 1 < size K)
+    {a b : ℝ} (ha : 0 ≤ a) (ha' : a ≤ 1) (hb : 0 ≤ b) (hb' : b ≤ 1) :
+    ∃ W : Trial K (Space K), p W = a ∧ r W = b ∧ q W = lower (size K) a b := @PROOF@
+
+theorem upper_attained (K : Type*) [Group K] [Fintype K] (hm : 1 < size K)
+    {a b : ℝ} (ha : 0 ≤ a) (ha' : a ≤ 1) (hb : 0 ≤ b) (hb' : b ≤ 1) :
+    ∃ W : Trial K (Space K), p W = a ∧ r W = b ∧ q W = 1-lower (size K) a (1-b) := @PROOF@
+
+end
+end Inside551
+

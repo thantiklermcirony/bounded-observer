@@ -1,5 +1,7 @@
 # Maintaining the public edition
 
+For [R546–R553](papers/relay-2027-01-01b/R546-R553.md), retain the archived study copies and [verification notes](papers/relay-2027-01-01b/CHECKS.md). Use python -B site/build_records553.py for the interactive comparison, then rebuild discovery and check site/verify.py. Check the short profile separately using the --profile option on site/build_observation.py. Keep the dated software register separate from later review status.
+
 For [R363–R411](papers/relay-2026-12-30/README.md), keep all dated study folders with their replay receipts and [manifest translations](papers/relay-2026-12-30/CHECKS.md). Run `python -B papers/relay-2026-12-30/verify.py --portable` and `python -B branches/computing/memory.py`. Verify the [archive](papers/Bounded-Observer-R363-R411.zip) against the [digest](papers/Bounded-Observer-R363-R411.zip.sha256). Refresh proofs/build_index.py before site/build_observation.py and site/build_programme.py. Keep the branch’s dated proposal statuses separate from acceptance or release.
 
 

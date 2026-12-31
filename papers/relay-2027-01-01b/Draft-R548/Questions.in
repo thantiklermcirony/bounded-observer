@@ -1,0 +1,54 @@
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Basic.Real.Basic
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+
+namespace Inside548
+noncomputable section
+
+variable {Ω I : Type*} [Fintype Ω]
+
+structure Pool (Ω I : Type*) [Fintype Ω] where
+  w : Ω → ℝ
+  pos : ∀ t, 0 < w t
+  total : ∑ t, w t = 1
+  b : Ω → I → ℝ
+
+variable (P : Pool Ω I)
+
+def D (i j : I) : ℝ := ∑ t, P.w t * (P.b t i * P.b t j)
+def fourth (p : I) : ℝ := ∑ t, P.w t * (P.b t p)^4
+
+def Fixed : Prop := ∀ t i j, P.b t i * P.b t j = D P i j
+
+def Pass (p : I) : Prop :=
+  fourth P p = D P p p ^ 2 ∧ ∀ i, D P p p * D P i i = D P i p ^ 2
+
+theorem zero_squares (v : Ω → ℝ)
+    (h : ∑ t, P.w t * v t ^ 2 = 0) (t : Ω) : v t = 0 := @PROOF@
+
+theorem all_zero (h : ∀ i, D P i i = 0) : Fixed P := @PROOF@
+
+theorem variance (p : I) :
+    ∑ t, P.w t * ((P.b t p)^2 - D P p p)^2 = fourth P p - D P p p ^ 2 := @PROOF@
+
+theorem residual (p i : I) :
+    ∑ t, P.w t * (D P p p * P.b t i - D P i p * P.b t p)^2 =
+    D P p p * (D P p p * D P i i - D P i p ^ 2) := @PROOF@
+
+theorem pivot_constant (p : I) (h : Pass P p) (t : Ω) :
+    P.b t p ^ 2 = D P p p := @PROOF@
+
+theorem along_line (p : I) (h : Pass P p) (t : Ω) (i : I) :
+    D P p p * P.b t i = D P i p * P.b t p := @PROOF@
+
+theorem single_pivot (p : I) (hp : 0 < D P p p) (h : Pass P p) (t : Ω) (i j : I) :
+    P.b t i * P.b t j = D P i p * D P j p / D P p p := @PROOF@
+
+theorem test_fixed (p : I) (hp : 0 < D P p p) :
+    Pass P p ↔ Fixed P := @PROOF@
+
+end
+end Inside548
+

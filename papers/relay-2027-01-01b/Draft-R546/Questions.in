@@ -1,0 +1,115 @@
+import InsideKernel.Law
+
+namespace Inside546
+
+open InsideKernel.Reconstruction
+
+noncomputable section
+variable {M : Type*} [Monoid M] [StarMul M] {k : ℕ}
+
+def E (W : M → ℂ) {k : ℕ} (σ τ : Equiv.Perm (Fin k)) (a b : Fin k → M) : ℂ :=
+  side W (τ * σ⁻¹) fun t => star (a (σ⁻¹ t)) * b (σ⁻¹ t)
+
+def fixPerm (σ : Equiv.Perm (Fin k)) : Equiv.Perm (Fin (k+1)) :=
+  Equiv.Perm.decomposeFin.symm (0, σ)
+
+def markPerm (u : Bool) (σ : Equiv.Perm (Fin k)) : Equiv.Perm (Fin (k+2)) :=
+  if u then Equiv.Perm.decomposeFin.symm (((fixPerm σ) 0).succ, fixPerm σ)
+  else fixPerm (fixPerm σ)
+
+def markPath (a : Fin k → M) : Fin (k+2) → M :=
+  Fin.cons 1 (Fin.cons 1 a)
+
+theorem fix_zero (σ : Equiv.Perm (Fin k)) : fixPerm σ 0 = 0 := @PROOF@
+
+theorem fix_succ (σ : Equiv.Perm (Fin k)) (i : Fin k) :
+    fixPerm σ i.succ = (σ i).succ := @PROOF@
+
+theorem perm_back (σ : Equiv.Perm (Fin k)) (i : Fin k) : σ⁻¹ (σ i) = i := @PROOF@
+
+theorem fix_rel (σ τ : Equiv.Perm (Fin k)) :
+    fixPerm τ * (fixPerm σ)⁻¹ = fixPerm (τ * σ⁻¹) := @PROOF@
+
+theorem E_fix (W : M → ℂ) (σ τ : Equiv.Perm (Fin k)) (a b : Fin k → M) (x y : M) :
+    E W (fixPerm σ) (fixPerm τ) (Fin.cons x a) (Fin.cons y b) =
+      W (star x * y) * E W σ τ a b := @PROOF@
+
+theorem mark_zero (u : Bool) (σ : Equiv.Perm (Fin k)) :
+    markPerm u σ 0 = if u then (0 : Fin (k+1)).succ else 0 := @PROOF@
+
+theorem mark_one (u : Bool) (σ : Equiv.Perm (Fin k)) :
+    markPerm u σ (0 : Fin (k+1)).succ = if u then 0 else (0 : Fin (k+1)).succ := @PROOF@
+
+theorem mark_succ (u : Bool) (σ : Equiv.Perm (Fin k)) (i : Fin k) :
+    markPerm u σ i.succ.succ = (σ i).succ.succ := @PROOF@
+
+theorem mark_rel (σ τ : Equiv.Perm (Fin k)) (u v : Bool) :
+    markPerm v τ * (markPerm u σ)⁻¹ =
+      markPerm (if u = v then false else true) (τ * σ⁻¹) := @PROOF@
+
+omit [StarMul M] in
+theorem side_mark (W : M → ℂ) (σ : Equiv.Perm (Fin k)) (a : Fin k → M) (u : Bool) :
+    side W (markPerm u σ) (markPath a) =
+      (if u then W 1 else W 1 ^ 2) * side W σ a := @PROOF@
+
+theorem E_mark (W : M → ℂ) (σ τ : Equiv.Perm (Fin k)) (a b : Fin k → M) (u v : Bool) :
+    E W (markPerm u σ) (markPerm v τ) (markPath a) (markPath b) =
+      (if u = v then W 1 ^ 2 else W 1) * E W σ τ a b := @PROOF@
+
+open scoped ComplexOrder
+open Finset
+set_option maxHeartbeats 2400000
+set_option maxRecDepth 4500
+
+def Balanced (W : M → ℂ) : Prop :=
+  ∀ (k m : ℕ) (σ : Fin m → Equiv.Perm (Fin k)) (a : Fin m → Fin k → M) (c : Fin m → ℂ),
+    (∑ i, c i) = 0 → 0 ≤ ∑ i, ∑ j, star (c i) * c j * E W (σ i) (σ j) (a i) (a j)
+
+variable {W : M → ℂ}
+
+theorem listed (H : Balanced W) (k : ℕ) {ι : Type} [Fintype ι]
+    (σ : ι → Equiv.Perm (Fin k)) (a : ι → Fin k → M) (c : ι → ℂ)
+    (sum0 : (∑ i, c i) = 0) :
+    0 ≤ ∑ i, ∑ j, star (c i) * c j * E W (σ i) (σ j) (a i) (a j) := @PROOF@
+
+def delta (F : Bool → Bool → ℂ) : ℂ :=
+  F false false - F false true - F true false + F true true
+
+def Liftable (W : M → ℂ) (F : Bool → Bool → ℂ) : Prop :=
+  ∀ k : ℕ, ∃ (n : ℕ) (s : Bool → Equiv.Perm (Fin k) → Equiv.Perm (Fin n))
+    (p : Bool → (Fin k → M) → Fin n → M), ∀ i j σ τ a b,
+    E W (s i σ) (s j τ) (p i a) (p j b) = F i j * E W σ τ a b
+
+theorem weighted (H : Balanced W) {F : Bool → Bool → ℂ} (L : Liftable W F)
+    (k m : ℕ) (σ : Fin m → Equiv.Perm (Fin k)) (a : Fin m → Fin k → M) (c : Fin m → ℂ) :
+    0 ≤ delta F * ∑ i, ∑ j, star (c i) * c j * E W (σ i) (σ j) (a i) (a j) := @PROOF@
+
+theorem marker_nonneg (H : Balanced W) {F : Bool → Bool → ℂ} (L : Liftable W F) :
+    0 ≤ delta F := @PROOF@
+
+theorem via_marker (H : Balanced W) {F : Bool → Bool → ℂ} (L : Liftable W F)
+    (d : delta F ≠ 0) : Law W := @PROOF@
+
+def tag (W : M → ℂ) (x : Bool → M) (i j : Bool) := W (star (x i) * x j)
+
+theorem single_tag (W : M → ℂ) (x : Bool → M) : Liftable W (tag W x) := @PROOF@
+
+theorem double_tag (W : M → ℂ) (x y : Bool → M) :
+    Liftable W (fun i j => tag W x i j * tag W y i j) := @PROOF@
+
+theorem stay_tag (W : M → ℂ) :
+    Liftable W (fun i j => if i=j then W 1 ^ 2 else W 1) := @PROOF@
+
+theorem constant_legal (W : M → ℂ) (n : ℕ) (h : ∀ x, W x = n) : Law W := @PROOF@
+
+theorem scalar_silence (t x y z w : ℂ) (a : t-x-y+z=0) (b : t-y-x+w=0)
+    (c : t*t-x*x-y*y+z*z=0) (d : t*t-x*y-y*x+z*w=0) : x=t := @PROOF@
+
+theorem balanced_law (H : Balanced W) : Law W := @PROOF@
+
+theorem balanced_iff_quantum (W : M → ℂ) : Balanced W ↔
+    ∃ (n : ℕ) (Q : QuantumWeb M n), ∀ g, (Q.act g).trace = W g := @PROOF@
+
+end
+end Inside546
+

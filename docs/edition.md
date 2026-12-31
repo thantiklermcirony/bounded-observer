@@ -1,5 +1,7 @@
 # What changed through 1 January 2027
 
+[R546–R553](../papers/relay-2027-01-01b/R546-R553.md) adds eight studies and 204 distinct declarations to the [proof index](../proofs/relay546.md). [R553](../papers/relay-2027-01-01b/Draft-R553/Flags.md) checks how a two-label readout constrains quantum records. The [computing register](../branches/computing/Contributions.md) records replications and who implemented each change.
+
 [R501–R545](../papers/relay-2027-01-01/README.md) adds 45 studies. [R545](../papers/relay-2027-01-01/Draft-R545/Paths.md) identifies when comparisons of past histories fix future disagreements in a finite reversible model. [Two circuits](../papers/relay-2027-01-01/Draft-R545/Test.md) illustrate what can remain hidden after every uninterrupted observation. [Try the models](https://thantiklermcirony.github.io/bounded-observer/records545.html) · [Study data](../registry/studies-R501-R545.json) · [Proofs](../proofs/relay501.md) · [Reproduction](../papers/relay-2027-01-01/CHECKS.md) · [Original review ZIP](../papers/Bounded-Observer-R501-R545-review.zip).
 
 ## Through 31 December 2026

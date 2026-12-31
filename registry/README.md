@@ -1,6 +1,8 @@
 # The atlas
 
-[Study index R501–R545](studies-R501-R545.json) · [Current guides](../papers/relay-2027-01-01/README.md) · [Formal directory](../proofs/relay501.md) · [Replay instructions](../papers/relay-2027-01-01/CHECKS.md)
+[Study index R546–R553](studies-R546-R553.json) · [Reading guide](../papers/relay-2027-01-01b/R546-R553.md) · [Formal directory](../proofs/relay546.md) · [Checks](../papers/relay-2027-01-01b/CHECKS.md)
+
+[Study index R501–R545](studies-R501-R545.json) · [R545 guides](../papers/relay-2027-01-01/README.md) · [Formal directory](../proofs/relay501.md) · [Replay instructions](../papers/relay-2027-01-01/CHECKS.md)
 
 [Study index R412–R500](studies-R412-R500.json) · [Generator](build_research_index.py) · [Earlier guides](../papers/relay-2026-12-31/README.md) · [Formal directory](../proofs/relay452.md)
 

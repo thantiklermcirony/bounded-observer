@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two devices, the same gates in both paths · R550</title>
+<style>
+:root{color-scheme:light dark;--fg:light-dark(#182a30,#e5f1f2);--bg:light-dark(#fafbf8,#111d21);--line:light-dark(#c1cdca,#496065);--three:light-dark(#85500c,#ffbf6c);--four:light-dark(#05665f,#61d8c6)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif}
+main{width:min(960px,100%);margin:auto;padding:clamp(15px,4vw,44px)}
+header,footer{border-block-start:1px solid var(--line);padding-top:14px}
+header{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;font-size:.8rem;letter-spacing:.07em;text-transform:uppercase}
+h1{font:500 clamp(2rem,5vw,3.5rem)/1.06 Georgia,serif;letter-spacing:-.025em;margin:26px 0 15px;max-width:21ch}
+p{max-width:76ch;margin:12px 0}
+.controls,.keys{display:flex;gap:16px;flex-wrap:wrap;margin:20px 0}
+label{display:grid;gap:6px;flex:1 1 190px;font-weight:550}
+select{font:inherit;width:100%;padding:8px 9px;border:1px solid var(--line);border-radius:6px;color:inherit;background:inherit}
+option{background:var(--bg)}
+input{width:100%;margin:0;min-height:36px;accent-color:var(--four)}
+svg{display:block;width:100%;height:265px;overflow:visible}
+.keys{font-variant-numeric:tabular-nums;justify-content:space-between;font-weight:600}
+.keys span:first-child{color:var(--three)}.keys span:last-child{color:var(--four)}
+#reading{font-size:1.12rem}
+footer{margin-top:25px;font-size:.92rem}
+a{color:var(--four)}.fine{font-size:.92rem}
+</style>
+<main>
+<header><span>Bounded Observer · R550</span><span>Model predictions · No lab data</span></header>
+<h1>Can changing the order create a shared reference?</h1>
+<p>Two devices have 12 internal levels each. One repeats a three-level clock four times. The other repeats a four-level clock three times. Both paths use the same gates equally often. Only their order can differ.</p>
+<div class="controls">
+<label>Path order<select id="mode"><option value="mix">Randomized blocks</option><option value="same">Same in both paths</option><option value="swap">Always reversed</option></select></label>
+<label>Reading<select id="degree"><option value="3">Mean of cubed scores</option><option value="1">Mean score</option><option value="5">Mean of fifth powers</option></select></label>
+<label><span>Blocks · <output id="chosen">6</output></span><input type="range" min="1" max="20" value="6" id="depth"></label>
+</div>
+<p class="fine" id="paths"></p>
+<div class="keys" aria-live="polite"><span>● Period 3 &nbsp; <output id="third"></output></span><span>◆ Period 4 &nbsp; <output id="fourth"></output></span></div>
+<svg id="graph" role="img" aria-label="Predicted score by number of blocks"></svg>
+<p id="reading" aria-live="polite"></p>
+<footer>
+<p><strong>What a reading means</strong> &nbsp; A pair score of −1 means a perfect relative quarter-turn. The plotted averages describe an ensemble of paths. In the randomized experiment, a positive limiting odd moment rules out arbitrary accuracy. Zero at just one power cannot establish reachability.</p>
+<p>Choose a pair of paths once, then repeat it in independent launches. Multiplying three signs from those launches estimates the cube of the pair score. Cubing an individual sign would simply reproduce that sign.</p>
+<a href="Draft-R550/Order.md">Derivation and assumptions</a> · <a href="Draft-R550/balanced.py">Exact calculation</a> · <a href="Draft-R550/Lab.md">Proposed test</a></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id),graph=el('graph')
+function mean(period,k,n,mode){
+  if(mode==='same')return 1
+  if(mode==='swap')return period===4?(-1)**n:(n%3===0?1:(-.5)**k)
+  if(period===4)return .5**n
+  const limit=(1+2*(-.5)**k)/3
+  return limit+(1-limit)*(.625**n)
+}
+const fmt=x=>Math.abs(x)>0&&Math.abs(x)<.0001?x.toExponential(2):Number(x.toFixed(4)).toString()
+function draw(){
+ const mode=el('mode').value,k=+el('degree').value,d=+el('depth').value
+ const w=graph.clientWidth,lo=mode==='swap'?-1:0
+ const x=n=>40+(w-51)*n/20,y=v=>16+205*(1-v)/(1-lo)
+ const m=(r,n)=>mean(r,k,n,mode)
+ el('chosen').value=d
+ el('third').value=fmt(m(3,d))
+ el('fourth').value=fmt(m(4,d))
+ el('paths').textContent=mode==='mix'?'Each block waits with probability ¼, uses one gate with probability ¼, or uses both gates with probability ½. When both are used, the paths choose their orders independently.':mode==='same'?'Both paths use ZX in every block. The two readings coincide.':'One path repeats ZX while the other repeats XZ. The readings cycle.'
+ const limit=(1+2*(-.5)**k)/3
+ el('reading').textContent=mode==='mix'?(k===1?'Both ordinary means approach zero. The two devices still have different best attainable scores.':'The period-three average approaches '+fmt(limit)+'. The period-four average approaches zero.'):(mode==='same'?'Identical paths cannot reveal the effect of order.':'With just one block the period-four device attains −1. The period-three device cannot attain −1 at any length.')
+ graph.replaceChildren()
+ function add(tag,attrs,str){
+  const e=document.createElementNS('http://www.w3.org/2000/svg',tag)
+  Object.entries(attrs).forEach(([key,val])=>e.setAttribute(key,val))
+  if(str!==undefined)e.textContent=str
+  graph.appendChild(e)
+ }
+ const label=(a,b,t,anchor)=>add('text',{x:a,y:b,fill:'currentColor','font-size':12,'text-anchor':anchor},t)
+ for(const v of (lo<0?[-1,-.5,0,.5,1]:[0,.25,.5,.75,1])){
+   add('line',{x1:x(0),x2:x(20),y1:y(v),y2:y(v),stroke:'var(--line)'})
+   label(34,y(v)+4,v,'end')
+ }
+ for(let n=0;n<=20;n+=w<490?5:2)label(x(n),242,n,'middle')
+ label(x(10),262,'Number of blocks','middle')
+ add('line',{x1:x(d),x2:x(d),y1:8,y2:228,stroke:'currentColor',opacity:.62,'stroke-dasharray':'2 3'})
+ for(const r of [3,4]){
+   const col=r===3?'var(--three)':'var(--four)'
+   const pts=Array.from({length:21},(_,n)=>[x(n),y(m(r,n))].join(',')).join(' ')
+   add('polyline',{points:pts,fill:'none',stroke:col,'stroke-width':r===3?2.9:2.1,'stroke-dasharray':r===3?'none':'6 4'})
+   const a=x(d),b=y(m(r,d))
+   if(r===3)add('circle',{cx:a,cy:b,r:6.5,fill:col})
+   else add('path',{d:'M '+a+' '+(b-5)+' l 5 5 -5 5 -5 -5 Z',fill:col})
+ }
+}
+for(const id of ['degree','mode','depth'])el(id).addEventListener('input',draw)
+window.addEventListener('resize',draw)
+draw()
+</script>
+</html>

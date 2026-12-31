@@ -41,11 +41,20 @@ from formulas import with_dollars
 BUILT_BY = {p+".html":"build_programme.py" for p in ("index","project","labs","papers","history","claims","proofs","perspective","observer","echo","records")}
 BUILT_BY["records500.html"]="build_records500.py"
 BUILT_BY["records545.html"]="build_records545.py"
+BUILT_BY["records553.html"]="build_records553.py"
 BUILT_BY["evidence.html"]="build_evidence.py"
 BUILT_BY["ida-silence.html"]="build_observation.py"
 # Read current limits before the original release. Keep model context concise.
 WHOLE = [
     ("Current orientation", "README.md"),
+    ("R553 · The label rule and trace representation", d.FLAGS + "Draft-R553/Flags.md"),
+    ("R553 · Joining lists", d.FLAGS + "Draft-R553/Joint.md"),
+    ("R553 · The square-root threshold", d.FLAGS + "Draft-R553/Rate.md"),
+    ("R552 · From ordinary counts to subtraction", d.FLAGS + "Draft-R552/Unsigned.md"),
+    ("R546–R553 · What survives when a label is erased?", d.FLAGS + "R546-R553.md"),
+    ("R546–R553 · Lean proof guide", "proofs/relay546.md"),
+    ("R546–R553 · Reproduction and limits", d.FLAGS + "CHECKS.md"),
+    ("Upstream software contributions and evidence", "branches/computing/Contributions.md"),
     ("R545 · When the future is fixed", d.PATHS + "Draft-R545/Paths.md"),
     ("R545 · The next comparison", d.PATHS + "Draft-R545/Interval.md"),
     ("R545 · Prospective validation", d.PATHS + "Draft-R545/Validation.md"),
@@ -62,7 +71,7 @@ WHOLE = [
     ("R496 · The finite observation window", d.FEEDBACK + "Draft-R496/Tolerance.md"),
     ("R486 · From paths to projections", d.FEEDBACK + "Draft-R486/Paths.md"),
     ("R451 · One detector leaves a record for another", "papers/relay-2026-12-30b/Draft-R451/Relay.md"),
-    ("Finite rescue windows · Accepted hypothesis article", "docs/finite-rescue-windows.md"),
+    ("Finite rescue windows · Article accepted, prediction awaiting tests", "docs/finite-rescue-windows.md"),
     ('What would a theory of everything have to show?', 'docs/programme-overview.md'),
     ('Computing · Which parts of the past still matter?', 'branches/computing/README.md'),
     *records363.documents(),
@@ -685,7 +694,9 @@ def llms_full():
     out = [f"# {d.NAME}: the key documents in one file", "",
            "> This file holds the key documents of The Bounded Observer in full, one after the other, as plain Markdown. It is for "
            "language models, and for anyone who wants to search all of it at once. "
-           f"This edition includes selected research through R545 on {d.in_words(d.PATHS_DAY)}. Dated studies retain their release dates. Independent review remains open.", "",
+           f"This edition includes selected research through R553 on {d.in_words(d.FLAGS_DAY)}. Dated studies retain their release dates. Independent review remains open.", "",
+           f"[Browse R546–R553]({d.BASE}records553.html) · [R546–R553 study files and checks]({d.RAW}{d.FLAG_STUDIES}) · [Proof guide]({d.PAGE_OF}proofs/relay546.md)", "",
+           f"[Follow Daniel on GitHub]({d.PROFILE}) · [Upstream software casebook]({d.PAGE_OF}branches/computing/Contributions.md)", "",
            f"[Browse R501–R545]({d.BASE}records545.html) · [R501–R545 study files and checks]({d.RAW}{d.PATH_STUDIES})", "",
            f"[Browse R452–R500]({d.BASE}records500.html) · [R412–R500 study files and checks]({d.RAW}{d.STUDIES})", "",
            f"Author: {d.AUTHOR}, ORCID {d.ORCID.rsplit('/', 1)[1]}, Independent Researcher, Melbourne, Australia. "

@@ -1,5 +1,9 @@
 # What follows from the law?
 
+## R553 · The cost of forgetting a label
+
+[The proof](../papers/relay-2027-01-01b/Draft-R553/Flags.md) assumes a common scale, a quadratic journey table, access to every finite order, echo and assignment rules, idle scaling and short duplicate equalities. An ideal readout that conserves the two tagged scores, accepts identical lists completely and whose acceptance ignores tag assignment is equivalent to positivity on signed lists. The [physical calibration conditions](../papers/relay-2027-01-01b/Draft-R553/Bench.md) and [failure cases](../papers/relay-2027-01-01b/Draft-R553/Obstructions.md) are separate written results. This establishes a mathematical equivalence, leaving the physical implementation and wider dynamics open.
+
 ## R545 · When does the future of a test become fixed?
 
 [The comparison argument](../papers/relay-2027-01-01/Draft-R545/Paths.md) starts with one source, a repeatable unitary step and a unitary probe. The device includes all memory. No spatial coordinates or energy spectrum enter. The order of applications and the ability to distinguish chosen procedures enter at the start. The space of possible histories uses the inner product of the finite quantum model.

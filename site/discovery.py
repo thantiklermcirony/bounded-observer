@@ -59,7 +59,10 @@ STUDIES = "registry/studies-R412-R500.json"
 PATHS_DAY = "2027-01-01"
 PATHS = "papers/relay-2027-01-01/"
 PATH_STUDIES = "registry/studies-R501-R545.json"
-NEWEST = max(releases()[-1].name[-10:], PATHS_DAY)
+FLAGS_DAY = "2027-01-01"
+FLAGS = "papers/relay-2027-01-01b/"
+FLAG_STUDIES = "registry/studies-R546-R553.json"
+NEWEST = max(releases()[-1].name[-10:], PATHS_DAY, FLAGS_DAY)
 
 
 def days_in(text):
@@ -100,10 +103,12 @@ def changed(page):
         return "2026-12-28"
     if study and 334 <= int(study[1]) <= 362:
         return "2026-12-29"
-    if page.startswith("records545/") or page in {
-        "index.html", "proofs.html", "claims.html", "papers.html", "labs.html",
-        "history.html", "records.html", "records545.html",
+    if page.startswith("records553/") or page in {
+        "index.html", "project.html", "proofs.html", "claims.html", "papers.html", "labs.html",
+        "history.html", "records.html", "records553.html",
     }:
+        return FLAGS_DAY
+    if page.startswith("records545/") or page == "records545.html":
         return PATHS_DAY
     if page.startswith("records500/") or page == "records500.html" or (study and 452 <= int(study[1]) <= 500):
         return FEEDBACK_DAY
@@ -121,7 +126,7 @@ def changed(page):
         return "2026-12-22"
     if page == "observer.html":
         return "2026-12-25"
-    if page in {"project.html","echo.html","perspective.html"}:
+    if page in {"echo.html","perspective.html"}:
         return "2026-12-18"
     if page in PAPERS:
         return LAW.name[-10:]
@@ -228,6 +233,16 @@ def special(page):
             "description": "Titles, identifiers, standing, tests and source links of the earlier manuscripts and predictions of the "
                            "programme, as they were on 13 September 2026. The works themselves keep their own licences.",
             "distribution": {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": BASE + "library-data.json"}}}
+    if page == "records553.html":
+        return {"@type": "CollectionPage", "hasPart": [
+            {"@type": "DigitalDocument", "name": "R546–R553 study file index",
+             "encodingFormat": "application/json", "url": RAW + FLAG_STUDIES},
+            {"@type": "DigitalDocument", "name": "R553 · What survives when a label is erased?",
+             "creativeWorkStatus": "Research draft", "url": PAGE_OF + FLAGS + "Draft-R553/Flags.md"},
+            {"@type": "DigitalDocument", "name": "R546–R553 · Study guide",
+             "creativeWorkStatus": "Research draft", "url": PAGE_OF + FLAGS + "R546-R553.md"},
+            {"@type": "DigitalDocument", "name": "R546–R553 · Lean proof guide",
+             "url": PAGE_OF + "proofs/relay546.md"}]}
     if page == "records545.html":
         return {"@type": "CollectionPage", "hasPart": [
             {"@type": "DigitalDocument", "name": "R501–R545 study file index",
@@ -322,6 +337,7 @@ def tags(page, head):
         lines.append(f'<link rel="alternate" type="text/plain" title="A guide for language models" href="{BASE}llms.txt">')
 
     if page in {"index.html", "proofs.html", "papers.html"}:
+        lines.append(f'<link rel="related" type="application/json" title="Study files and checks for R546–R553" href="{RAW}{FLAG_STUDIES}">')
         lines.append(f'<link rel="related" type="application/json" title="Study files and checks for R501–R545" href="{RAW}{PATH_STUDIES}">')
     if page in {"index.html", "records500.html", "proofs.html", "papers.html"}:
         lines.append(f'<link rel="related" type="application/json" title="Study files and checks for R412–R500" href="{RAW}{STUDIES}">')
@@ -368,13 +384,18 @@ def front(description):
          "subjectOf": [
              {key: main[key] for key in ("@type", "@id", "headline", "datePublished", "creativeWorkStatus", "url")}
              | {"author": {"@id": ORCID}},
+             {"@type": "CollectionPage", "name": "What survives when a label is erased? · R546–R553",
+              "url": BASE + "records553.html", "dateModified": FLAGS_DAY},
+             {"@type": "DigitalDocument", "name": "Upstream software contributions",
+              "url": PAGE_OF + "branches/computing/Contributions.md"},
              {"@type": "CollectionPage", "name": "Comparisons and prediction · R501–R545",
               "url": BASE + "records545.html", "dateModified": PATHS_DAY},
              {"@type": "CollectionPage", "name": "Finite quantum records and feedback · R452–R500",
               "url": BASE + "records500.html", "dateModified": FEEDBACK_DAY},
              {"@type": "ScholarlyArticle", "author": {"@id": ORCID}, "url": BASE + "rescue-window.html",
               "headline": "Finite rescue windows in NRF2-active cancer: an exact relation between recovery and commitment",
-              "creativeWorkStatus": "Hypothesis article accepted for publication in Advances in Redox Research"}]},
+              "creativeWorkStatus": "Article accepted for publication in Advances in Redox Research",
+              "description": "The prediction about recovery in cells awaits testing."}]},
         person() | {"givenName": "Daniel John", "familyName": "Murray", "jobTitle": "Independent Researcher",
                     "workLocation": {"@type": "Place", "name": "Melbourne, Australia"},
                     "identifier": {"@type": "PropertyValue", "propertyID": "ORCID", "value": ORCID.rsplit("/", 1)[1]}},

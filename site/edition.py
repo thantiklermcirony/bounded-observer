@@ -24,6 +24,8 @@ RECORDS363=G+records363.ROOT
 RECORDS412=G+record_pages.REVIEW
 RECORDS500=G+d.FEEDBACK
 RECORDS545=G+d.PATHS
+RECORDS553=G+d.FLAGS
+CASEBOOK=G+'branches/computing/Contributions.md'
 STUDY_FILES=d.STUDIES
 T=d.FOLDER_OF
 F='papers/from-inside-2026-12-17/'
@@ -75,7 +77,7 @@ def shell(slug,title,desc,body,script=False):
 <header class="mast"><div class="wrap bar"><a class="brand" href="index.html"><img src="media/mark.svg" width="38" height="38" alt="">The Bounded Observer</a>
 <nav class="links" aria-label="Primary">{items}<a class="git" href="{d.REPO}">GitHub ↗</a></nav></div></header>
 <main id="main" class="{'home' if slug=='index' else 'wrap'}">{body}</main>
-<footer class="wrap end"><div>Daniel John Murray · <a href="{d.ORCID}">ORCID</a><br>Ongoing research · 1 January 2027</div>
+<footer class="wrap end"><div><a rel="author" href="{d.PROFILE}">Daniel John Murray</a> · <a href="{d.ORCID}">ORCID</a><br>Ongoing research · 1 January 2027</div>
 {links([('history.html','History'),('llms.txt','For AI'),(G+'CONTRIBUTING.md','Contribute'),(G+'CITATION.cff','Cite'),(G+'LICENSE-CONTENT','Reuse')])}</footer>
 </body></html>
 ''',page)
@@ -92,6 +94,8 @@ def quick_links():
     groups=[
         ("Start here", '<circle cx="16" cy="16" r="13"/><path d="M5 19Q14 5 26 12Q25 24 5 19Z"/><circle class="dot" cx="23" cy="11" r="3"/>', [
             (G+'docs/programme-overview.md','The programme in full'),
+            ('records553.html','R546–R553 · Erasing a label'),
+            (CASEBOOK,'Upstream software casebook'),
             ('records545.html','R501–R545 · Comparisons and prediction'),
             ('records500.html','R452–R500 · From clocks to feedback'),
             ('records.html','Research collections and models'),
@@ -150,6 +154,7 @@ def quick_links():
             ('labs.html#tools','All labs and tools')]),
         ("Evidence", '<path d="M6 6h16M6 12h11M6 18h7M6 24h5M16 21l4 4 8-11"/><circle class="dot" cx="26" cy="6" r="3"/>', [
             ('proofs.html','Search Lean proofs'),
+            (G+'proofs/relay546.md','R546–R553 · Proof guide'),
             (G+'proofs/relay501.md','R501–R545 · Proof guide'),
             (G+'proofs/relay412.md','R412–R451 · Proof guide'),
             (G+'proofs/relay363.md','R363–R411 · Proof guide'),
@@ -176,7 +181,7 @@ def quick_links():
         return '<ul>'+''.join('<li>'+a(url,name)+'</li>' for url,name in items)+'</ul>'
     columns=''.join(f'<section><h3><svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32">{symbol}</svg>{name}</h3>{entries(items)}</section>' for name,symbol,items in groups)
     extensions=[('labs.html#'+b['id'],b['title']) for b in cat['branches'] if b['group']=='extension']
-    data=[('llms.txt','AI guide'),(d.RAW+d.PATH_STUDIES,'R501–R545 files'),(d.RAW+STUDY_FILES,'R412–R500 files'),(d.RAW+'proofs/index.json','Proof index'),(d.RAW+'registry/claims.json','Claims'),(d.RAW+'observatory/catalog.json','Observatory catalogue'),(G+'CITATION.cff','Cite')]
+    data=[('llms.txt','AI guide'),(d.RAW+d.FLAG_STUDIES,'R546–R553 files'),(d.RAW+d.PATH_STUDIES,'R501–R545 files'),(d.RAW+STUDY_FILES,'R412–R500 files'),(d.RAW+'proofs/index.json','Proof index'),(d.RAW+'registry/claims.json','Claims'),(d.RAW+'observatory/catalog.json','Observatory catalogue'),(G+'CITATION.cff','Cite')]
     return f"""<nav class="wrap directory" id="quick-links" aria-labelledby="walk">
 <div class="directory-head"><h2 id="walk">Quick links</h2><a href="labs.html">Visit the Observatory →</a></div>
 <div class="directory-grid">{columns}</div>
@@ -185,18 +190,51 @@ def quick_links():
 
 def home():
     body=f'''<div class="wrap"><div class="hero">
-<div><p class="over">R545 · Research in progress · 1 January 2027 · <a href="{d.PROFILE}">Daniel John Murray</a></p>
-<h1>What can you know <em>from inside?</em></h1>
-<p class="intro">A clock, a detector and a memory are parts of the world they describe. Which differences can they record, and which laws can someone inside that world discover?</p>
-<div class="actions"><a class="button" href="#forecast">R545 · The next step <span aria-hidden="true">↓</span></a><a class="jump" href="#first-result">The first theorem</a></div>
+<div><p class="over">R553 · 1 January 2027 · <a rel="author" href="{d.PROFILE}">Daniel John Murray</a></p>
+<h1>What survives when a label <em>is erased?</em></h1>
+<p class="intro">Swap a circle and a diamond. If the reader forgets the labels, its accepted score stays fixed. What does the rejected score tell you?</p>
+<div class="actions"><a class="button" href="records553.html">Explore R553 <span aria-hidden="true">→</span></a><a class="jump" href="#flag-rule">See the math</a></div>
+</div>
+<figure class="flag" id="swap">
+<figcaption>Two labels, four tokens</figcaption>
+<input id="swap-shapes" type="checkbox" aria-controls="flag-result" aria-label="Swap a circle and a diamond between the labels">
+<div class="token-pair" aria-hidden="true">
+<div><span>Label A</span><i class="circle"></i><i class="diamond moving"></i></div>
+<div><span>Label B</span><i class="circle moving"></i><i class="diamond"></i></div>
+</div>
+<label for="swap-shapes"><span aria-hidden="true">⇄</span> <span class="before">Swap two tokens</span><span class="after">Undo the swap</span></label>
+<div id="flag-result" role="status" aria-live="polite" aria-atomic="true">
+<div class="readouts"><div>Accepted <strong>4</strong></div><div>Rejected <strong><span class="before">0</span><span class="after">4</span></strong></div></div>
+<p class="before">Each label has one of each shape. The lists match, so the rejected reading is zero.</p>
+<p class="after">A has both circles. B has both diamonds. The total counts stay fixed, but the lists now differ.</p>
+</div>
+</figure>
 <nav class="reader-routes" aria-label="Choose a starting point">
 <a href="{G}docs/programme-overview.md">New reader<span>Overview</span></a>
 <a href="read/guide-for-reviewers/index.html">Referee<span>Premises</span></a>
 <a href="llms.txt">AI &amp; tools<span>Source guide</span></a>
 </nav>
 </div>
-<img class="heropic" width="620" height="610" src="media/return.svg" alt="An observer sends a signal from a ridge and receives a return from across the sky."></div>
-<nav class="strip jump-list" aria-label="On this page"><a href="#featured-paper">Accepted article</a><a href="#whole-programme">The programme</a><a href="#computing-tests">Computing</a><a href="#failed">Open tests</a><a href="#quick-links">Quick links</a><a href="records545.html">R501–R545 →</a></nav>
+<aside class="follow-work">
+<a class="follow" href="{d.PROFILE}">Follow Daniel on GitHub ↗</a>
+<p><a href="{G}branches/computing/five-tests/README.md">Run five software tests</a> from rare tokens to a missing correction in a NASA estimator. See the <a href="{CASEBOOK}">review status and independent checks</a>.</p>
+</aside>
+<nav class="strip jump-list" aria-label="On this page"><a href="#flag-rule">The label rule</a><a href="#first-result">First theorem</a><a href="#featured-paper">Accepted article</a><a href="#forecast">Prediction</a><a href="#whole-programme">The programme</a><a href="#computing-tests">Computing</a><a href="#failed">Open tests</a><a href="#quick-links">Quick links</a></nav>
+<section class="block feedback" id="flag-rule">
+<p class="over">R546–R553 · A worked example</p>
+<h2>Where did the other four come from?</h2>
+<div class="grid">
+<div><p>For this example, square the number of circles, square the number of diamonds and add. Each mixed label scores 1² + 1² = 2. After the swap, each scores 2² + 0² = 4. The sum rises from four to eight.</p>
+<p>Erase the labels and there are always two of each shape. The accepted reading is half that combined score, (2² + 2²)/2 = 4. The rejected reading takes the rest.</p></div>
+<div><p>Why half? Give each label an identical half of the combined list. The rule says identical lists have zero rejection. Squaring half the weights gives a quarter of the combined score per label, so the two together give half. The accepted reading must stay there for every other split.</p>
+<p>For a quadratic score <i>Q</i> and lists <i>p</i> and <i>q</i>, the rejected reading is exactly <strong>½ Q(p − q)</strong>. After the swap the count differences are 2 and −2, giving (2² + (−2)²)/2 = 4.</p></div>
+</div>
+<p><strong>What R553 proves.</strong> Under the stated assumptions, the two-label rule and short duplicate checks hold exactly when one finite complex matrix model reproduces every score as the real part of a product of traces. Lean verifies this equivalence. The tokens illustrate the arithmetic. No new experiment is reported.</p>
+<details><summary>Which assumptions matter?</summary>
+<p>The rule requires nonnegative readings on one scale. Acceptance depends only on the combined list. The two outputs add up to the separate scores, and rejection vanishes for identical inputs. This must hold for every allowed pair of lists at every finite order.</p>
+<p>R553 also assumes the rules for joining and reversing journeys, comparing endpoint cycles, normalizing scores and adding an idle word. For each packet of one or two words, add a second copy, first unchanged and then reversed as a whole. The average of the two scores must equal the square of the original packet’s score.</p></details>
+{links([('records553.html','Try R553'),(RECORDS553+'Draft-R553/Flags.md','Read the argument'),('proofs.html?q=Inside553.flag_reconstruction','Find the Lean theorem'),(RECORDS553+'R546-R553.md','All eight studies'),(RECORDS553+'CHECKS.md','Reproduce the checks')])}
+</section>
 <div class="lead-pair">
 <section id="first-result" aria-labelledby="first-title">
 <p class="over">Foundation · Lean proof</p>
@@ -206,7 +244,7 @@ def home():
 {links([(G+O+'formal/InsideKernel/Law.lean#L257','Open the theorem'),('observer.html#matrices','Follow the argument'),(G+'docs/assumptions.md','Assumptions'),('observer.html#ai','What AI can infer')])}
 </section>
 <aside class="rescue-feature" aria-labelledby="featured-paper">
-<p class="over">Featured hypothesis · Accepted for publication</p>
+<p class="over">Article accepted · Prediction awaits testing</p>
 <h2 id="featured-paper"><a href="rescue-window.html">Finite rescue windows in NRF2-active cancer: an exact relation between recovery and commitment</a></h2>
 <p><cite>Advances in Redox Research</cite> · 29 December 2026</p>
 <p>Can recovery after a small disturbance tell us how long cells remain capable of regrowth? The paper derives a bound in a mathematical model. Its application to cells awaits testing.</p>
@@ -267,6 +305,7 @@ def home():
         ('proofs.html','Search the proofs')]),'whole-programme')
     body+=block('Can a record keep itself up to date?', """<p>The lists (1, 2, 3) and (3, 2, 1) both average 2. Drop the first entry and append 4. The new averages are 3 and 7/3. A device keeping only the mean loses what it needs for the next update.</p>
     <p>In a three-history test with two memory states, the smallest possible worst error rises from <strong>3.5 to 6.5</strong>. A third state brings it down to <strong>3</strong>. You can check every assignment. The same question about memory guides our physical comparisons. Each software proposal has its own evidence and review status.</p>"""+links([
+        (CASEBOOK,'Upstream contributions and review status'),
         (G+'branches/computing/README.md','Read the example and proposals'),
         (G+'branches/computing/carry.py','Check every assignment'),
         (G+'papers/measure-2026-12-24/R42/README.md','R42 · Retained history')]),'computing-tests')
@@ -687,7 +726,7 @@ def home():
     body+=block('When should you check your own map?', '<p>After five readings in a twenty-step example. The chance of an error is unchanged. More decisions now depend on the same instrument. In a separate physical model, even the time you read a distant pointer can reverse your answer.</p><br>'+links([('observer.html','Change the odds'),(G+'papers/clock-control-2026-12-20/When-the-Clocks-Cross.pdf','When the clocks cross · PDF'),('observer.html#singularity','A human singularity?'),(G+'docs/reading-order.md','All results in order')]),'current-work')
     body+=block('Which records can an observer use?', '<p>In a square lattice model the best division of whole sites costs 60 bits at tick 15. A quantum circuit can lower the cost to 57 bits. If its signals cannot travel far enough, it saves nothing.</p><br>'+links([('papers.html#boundary-cost','18 working papers'),(G+'papers/inside-2026-12-20/18-boundary/The-Cost-of-a-Boundary.pdf','The Cost of a Boundary · PDF'),(G+'papers/inside-2026-12-20/RESEARCH.md','Research map'),(G+'papers/inside-2026-12-20/CORRECTION.md','Area correction'),(G+'papers/clock-control-2026-12-20/BALANCE.md','Three-tick balance test')]),'boundary-cost')
     body+=block('Which measurement makes the difference?', '<p>In archived qubit readings, saving both inputs helped a forecast. Saving the selected bit lost that advantage. In a separate wave model, seven complete spectra decide whether two speed limits coincide.</p><br>'+links([('papers.html#measurements','21 working papers and notes'),(G+'papers/records-2026-12-20/FINDINGS.md','Findings and corrections'),(G+'papers/records-2026-12-20/CHECKS.md','Reproduce the checks')]),'measurements')
-    return shell('index','What can you know from inside?', 'Daniel John Murray’s Bounded Observer through R545. Explore predictions from finite records, quantum feedback and the accepted rescue-window hypothesis.',body+'</div></details>')
+    return shell('index','What survives when a label is erased?', 'Swap two tokens in Daniel John Murray’s R553 example. Explore the Lean proof, its assumptions and the software casebook. The rescue-window article was accepted. Its prediction awaits testing.',body+'</div></details>')
 
 def observer():
     law=G+O+'formal/InsideKernel/Law.lean'
@@ -730,6 +769,7 @@ def observer():
 def idea():
     body=op('The idea   /   Foundations','What survives the round trip?', 'Imagine two possible worlds. If your available records agree in both, a question with different answers in those worlds needs another observation.')
     body+=note('An observer can be very simple.','A detector that remembers a click can compare it with the next one. A person can compare a report with a memory. These comparisons give a starting question. The mathematics below adds precise requirements.')
+    body+=row('What survives when a label is erased?', 'R553 starts with two lists of alternatives on one scale. If acceptance ignores the labels, conservation of the total and zero rejection for matching lists force the rejected reading to be half the score of the difference. The reconstruction needs the additional comparison and duplicate rules.', [('index.html#swap','Swap two tokens'),('records553.html','Explore R553'),(G+'proofs/relay546.md','Read the formal scope')])
     body+=block('Three arguments and their limits',
         row('What can a record be?', 'The One Law assigns complex weights to round trips and imposes positivity on arbitrary finite superpositions of permuted copies. With the other stated operations this gives a representation by finite matrices and their traces. The observer’s chance rule needs additional assumptions about preparations and indistinguishable mixtures.', [('proofs.html?q=one_law_iff_quantum','Trace theorem'),('proofs.html?q=only_one_chance_rule','Chance rule'),('read/the-one-law/index.html','Original paper')],'one-law','01')+
         row('How does a body move?', 'Supply a network, the order of meetings and how they act. For an open, dense class of interactions a disturbance can reveal distance in links under the stated conditions. Special regular networks also support models of moving bodies. The law leaves the choice of network open.',[(G+F+'OBSERVERS_IN_SPACE.md','Motion and distance'),('proofs.html?q=how_far_you_are','Formal conditions')],'motion','02')+
@@ -755,7 +795,10 @@ def perspective():
 
 def labs():
     body=op('Models and experiments','The Observatory','Every extension starts with a question. What record is available, which comparison would change the answer, and what happened when the idea was tested?')
-    body+=links([('records545.html','1 January · R501–R545'),
+    body+=links([('records553.html','1 January · R546–R553'),
+                 ('index.html#swap','R553 · Swap two tokens'),
+                 (CASEBOOK,'Upstream software casebook'),
+                 ('records545.html','1 January · R501–R545'),
                  ('records545/R545.html','R545 · Test a prediction'),
                  ('records545/R544.html','R544 · Find physical parts'),
                  ('records500.html','31 December · R452–R500'),
@@ -795,7 +838,10 @@ def browse(mode):
         title='Lean proof index'
         desc='Search the formal statements by name, source file, library or claim. Follow each result to its exact line in the repository.'
         body=op('Verification','Find a proof',desc)
-        body+=links([('records545.html','R501–R545 · Studies and checks'),
+        body+=links([('records553.html','R546–R553 · Studies and checks'),
+            (G+'proofs/relay546.md','R546–R553 · Proof guide'),
+            (G+d.FLAG_STUDIES,'R546–R553 · File index'),
+            ('records545.html','R501–R545 · Studies and checks'),
             (G+'proofs/relay501.md','R501–R545 · Proof guide'),
             (G+d.PATH_STUDIES,'R501–R545 · File index'),
             ('records500.html','R452–R500 · Studies and checks'),
@@ -838,6 +884,8 @@ def browse(mode):
         desc='See what is proved, under review, open to a test or already ruled out. Each assessment belongs to the model and operations named in its source.'
         body=op('Evidence','What stands up?',desc)
         body+=links([(G+'docs/programme-overview.md','Programme overview'),
+                     ('records553.html','R546–R553 · Studies and checks'),
+                     (CASEBOOK,'Upstream software evidence'),
                      ('records545.html','R501–R545 · Studies and checks'),
                      ('records500.html','R452–R500 · Studies and checks'),
                      (RECORDS412+'README.md','R412–R451 · Models, assumptions and checks'),
@@ -879,7 +927,14 @@ def browse(mode):
     return shell(mode,title,desc,body,True)
 
 def return_reading():
-    recent=row('1 January · Which futures have the records already decided?', 'R501–R545 ask what a finite observer can compare, preserve and predict. In the final study, two devices can agree with every earlier failure rate and still disagree at the next step. Additional comparisons can settle that step.', [
+    recent=row('1 January · What survives when a label is erased?', 'R546–R553 ask which ordinary comparisons can recover a single finite complex matrix description. In R553 the accepted reading forgets the labels while the rejected reading measures a difference. Lean checks the equivalence under the stated assumptions. The physical realization remains open.', [
+        ('records553.html','R546–R553 in order'),
+        ('index.html#swap','R553 · Swap two tokens'),
+        (RECORDS553+'R546-R553.md','Read the studies'),
+        (G+'proofs/relay546.md','Lean proof guide'),
+        (RECORDS553+'CHECKS.md','What was checked'),
+        (G+d.FLAG_STUDIES,'R546–R553 · File index')])
+    recent+=row('1 January · Which futures have the records already decided?', 'R501–R545 ask what a finite observer can compare, preserve and predict. In the final study, two devices can agree with every earlier failure rate and still disagree at the next step. Additional comparisons can settle that step.', [
         ('records545.html','R501–R545 in order'),
         ('records545/R545.html','R545 · Try the next step'),
         (RECORDS545+'Draft-R545/Paths.md','R545 · Comparison histories'),
@@ -894,7 +949,7 @@ def return_reading():
         (RECORDS500+'Draft-R494/Turns.md','R494 · Answers hidden'),
         (RECORDS500+'Draft-R486/Paths.md','R486 · From paths to projections'),
         (G+STUDY_FILES,'R412–R500 · File index')])
-    return recent+row('Featured hypothesis · Finite rescue windows in NRF2-active cancer', 'Accepted for publication in Advances in Redox Research on 29 December 2026. The paper asks how much recovery can tell us about commitment.', [('rescue-window.html','Read the illustrated article'),(G+'docs/finite-rescue-windows.md','The model and its limits'),(G+'formal/RescueWindow.lean#L269','Three rates in Lean')])+row('30 December · What must a record keep?', 'R412–R451 follow a measurement from the evidence for a shared law to the physical apparatus and the memory available to its examiner. R450 asks who pays for a signal. R451 asks when a second observer can read it.', [
+    return recent+row('Finite rescue windows in NRF2-active cancer', 'Advances in Redox Research accepted the article on 29 December 2026. The prediction about recovery in cells awaits testing.', [('rescue-window.html','Read the illustrated article'),(G+'docs/finite-rescue-windows.md','The model and its limits'),(G+'formal/RescueWindow.lean#L269','Three rates in Lean')])+row('30 December · What must a record keep?', 'R412–R451 follow a measurement from the evidence for a shared law to the physical apparatus and the memory available to its examiner. R450 asks who pays for a signal. R451 asks when a second observer can read it.', [
         ('records.html#records412','Browse 40 studies'),
         (RECORDS412+'Where-we-stand-R451.md','Overview through R451'),
         ('records/Draft-R444/index.html','Set the memory budget'),
