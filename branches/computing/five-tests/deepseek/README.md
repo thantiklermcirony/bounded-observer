@@ -33,12 +33,12 @@ For 131,072 tokens the worst event shifts by about **0.03275 percentage points**
 
 ### Proof
 
-Let $d_i=p_i(1-p_i/\epsilon)_+$ be the mass initially rejected from token $i$, and $D=\sum_i d_i$. After the replacement draw the output law is $q_i=p_i-d_i+D p_i$. The net deficit set is $B=\{i:d_i>D p_i\}$. A token below the floor can gain mass overall, so merely collecting all rare tokens need not give this set.
+Let $`d_i=p_i(1-p_i/\epsilon)_+`$ be the mass initially rejected from token $i$, and $D=\sum_i d_i$. After the replacement draw the output law is $q_i=p_i-d_i+D p_i$. The net deficit set is $`B=\{i:d_i>D p_i\}`$. A token below the floor can gain mass overall, so merely collecting all rare tokens need not give this set.
 
 Write $s=p(B)$ and $b=\sum_{i\in B}d_i$. Total variation equals the sum of the positive deficits. Hence
 
 $$
-\operatorname{TV}(p,q)=b-sD\le (1-s)b.
+\mathrm{TV}(p,q)=b-sD\le (1-s)b.
 $$
 
 At least one coordinate is at or above the floor since $n\epsilon\le1$. Thus $|B|\le n-1$. Inside $B$, the rejection formula is quadratic. Cauchy–Schwarz, or summing squared deviations after padding with zeros, gives
