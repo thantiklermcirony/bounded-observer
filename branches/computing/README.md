@@ -1,5 +1,7 @@
 # Computing · Which parts of the past still matter?
 
+**[How the same predictions select different winners](pooled-ranking-2027-01-01/README.md)** · Two-worker XGBoost test, a silent ranking reversal in scikit-learn, an adaptive pooled evaluator and the exact memory needed for future scores. [Earlier numerical studies](range-2027-01-01/README.md).
+
 **[Current contributions and independent checks](Contributions.md)** · See the report that led to a merged fix, two public replications, and the status of 40 proposals across 35 repositories.
 
 **[Five tests with executable examples](five-tests/README.md)** · Start with the sharp bound on changes to rare-token probabilities, then check the NASA estimator and the streaming and variance studies.

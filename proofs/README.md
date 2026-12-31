@@ -1,6 +1,6 @@
 # Lean proof directory
 
-**2108 source files · 22,880 public theorems and lemmas · 19 private helpers**
+**2109 source files · 22,899 public theorems and lemmas · 19 private helpers**
 
 Find a precise statement, see which programme claims cite it, and identify its workflow or local checks. Every declaration link opens its first line. Read the premises in the source before using the result.
 
@@ -161,6 +161,7 @@ Find a precise statement, see which programme claims cite it, and identify its w
 | [From inside](from-inside.md) | 23 | 682 | 0 | [Workflow](../.github/workflows/from-inside.yml) |
 | [Living map extractor](living-map.md) | 1 | 0 | 0 | Analysis only |
 | [Proposed link echo extension](echo.md) | 1 | 12 | 0 | [Workflow](../.github/workflows/echo-proof.yml) |
+| [Computing · Pooled ranking](ranking.md) | 1 | 19 | 0 | [Local replay](../branches/computing/pooled-ranking-2027-01-01/AUC.md) |
 | [IDA decision and return models](ida.md) | 3 | 26 | 2 | [Workflow](../.github/workflows/echo-proof.yml) |
 | [Records, motion and gravity](records.md) | 70 | 559 | 6 | [Local audits](../papers/records-2026-12-20/PROOFS.md) |
 | [How long can a laboratory predict itself?](labprotocol.md) | 2 | 9 | 0 | [Local replay](../papers/memory-2026-12-23/Inside-Protocol/Checks.md) |

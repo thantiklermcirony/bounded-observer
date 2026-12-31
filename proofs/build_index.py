@@ -96,7 +96,7 @@ FINITE_LAW = {f"{FINITE}/Draft-R{n}/{name}.lean" for n, name in (
     (364, "Exchange"), (373, "LawPair"), (380, "Frame"), (409, "Lag"),
     (410, "Routes"), (411, "Pair"))}
 RELAY_LIBRARIES = {"relay141", "relay192", "relay237", "relay252", "relay309", "relay327", "relay334", "relay363", "relay412", "relay452", "relay501", "relay546"}
-REPORT_LIBRARIES = RELAY_LIBRARIES | {"return", "observation", "holding", "signal", "idalab"}
+REPORT_LIBRARIES = RELAY_LIBRARIES | {"ranking", "return", "observation", "holding", "signal", "idalab"}
 # The R332 archive keeps the earlier study for independent replay. Verify
 # the source and its compiler report against the canonical pair in R331.
 COMPARE_COPIES = {
@@ -152,6 +152,8 @@ LIBS = [
      "An analysis command reads the compiled environment. It is outside the theorem audits."),
     ("echo", "Proposed link echo extension", "proofs/echo", "echo-proof",
      "A separate Lean Std model. The workflow checks the file and audits all its named results. Physical use remains open."),
+    ("ranking", "Computing · Pooled ranking", "branches/computing/pooled-ranking-2027-01-01", "",
+     "19 Lean results on the exact memory required to update ROC AUC and the tolerance below which histograms remain identifiable. Compiler report checked locally. Average precision and the distributed algorithm are separate written results."),
     ("ida", "IDA decision and return models", "proofs/ida", "echo-proof",
      "Three independent Lean Std files cover two choices, a proposed return model and finite follow-up. The results depend on the stated assumptions. Benefit to people remains an empirical question."),
     ("records", "Records, motion and gravity", RECORDS, "",
@@ -1073,6 +1075,8 @@ def landing(d):
         nf = sum(f["library"]==ident for f in d["files"])
         priv = sum(r["private"] for r in subset)
         job = f"[Workflow](../{lib['workflow']})" if lib["workflow"] else "Analysis only"
+        if ident == "ranking":
+            job = "[Local replay](../branches/computing/pooled-ranking-2027-01-01/AUC.md)"
         if ident == "records":
             job = "[Local audits](../papers/records-2026-12-20/PROOFS.md)"
         if ident == "labprotocol":
