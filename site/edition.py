@@ -23,6 +23,7 @@ RECORDS334=G+records334.ROOT
 RECORDS363=G+records363.ROOT
 RECORDS412=G+record_pages.REVIEW
 RECORDS500=G+d.FEEDBACK
+RECORDS545=G+d.PATHS
 STUDY_FILES=d.STUDIES
 T=d.FOLDER_OF
 F='papers/from-inside-2026-12-17/'
@@ -74,7 +75,7 @@ def shell(slug,title,desc,body,script=False):
 <header class="mast"><div class="wrap bar"><a class="brand" href="index.html"><img src="media/mark.svg" width="38" height="38" alt="">The Bounded Observer</a>
 <nav class="links" aria-label="Primary">{items}<a class="git" href="{d.REPO}">GitHub ↗</a></nav></div></header>
 <main id="main" class="{'home' if slug=='index' else 'wrap'}">{body}</main>
-<footer class="wrap end"><div>Daniel John Murray · <a href="{d.ORCID}">ORCID</a><br>Ongoing research · 31 December 2026</div>
+<footer class="wrap end"><div>Daniel John Murray · <a href="{d.ORCID}">ORCID</a><br>Ongoing research · 1 January 2027</div>
 {links([('history.html','History'),('llms.txt','For AI'),(G+'CONTRIBUTING.md','Contribute'),(G+'CITATION.cff','Cite'),(G+'LICENSE-CONTENT','Reuse')])}</footer>
 </body></html>
 ''',page)
@@ -91,6 +92,7 @@ def quick_links():
     groups=[
         ("Start here", '<circle cx="16" cy="16" r="13"/><path d="M5 19Q14 5 26 12Q25 24 5 19Z"/><circle class="dot" cx="23" cy="11" r="3"/>', [
             (G+'docs/programme-overview.md','The programme in full'),
+            ('records545.html','R501–R545 · Comparisons and prediction'),
             ('records500.html','R452–R500 · From clocks to feedback'),
             ('records.html','Research collections and models'),
             ('records.html#records412','R412–R451 · What must a record keep?'),
@@ -117,6 +119,7 @@ def quick_links():
             ('philosophy/book.html','Six essays')]),
         ("Observatory", '<path d="M5 25h22M7 25V15h18v10M7 15a9 9 0 0 1 18 0M16 15l11-11"/><circle class="dot" cx="16" cy="15" r="3"/>', [
             ('rescue-window.html','Accepted article · Finite rescue windows'),
+            ('records545/R545.html','R545 · Test the next step'),
             (RECORDS500+'Draft-R500/Feedback.md','R500 · Feedback after a guess'),
             ('#two-records','R451 · Two detectors'),
             (RECORDS412+'Where-we-stand-R451.md','R451 · Two physical records'),
@@ -147,6 +150,7 @@ def quick_links():
             ('labs.html#tools','All labs and tools')]),
         ("Evidence", '<path d="M6 6h16M6 12h11M6 18h7M6 24h5M16 21l4 4 8-11"/><circle class="dot" cx="26" cy="6" r="3"/>', [
             ('proofs.html','Search Lean proofs'),
+            (G+'proofs/relay501.md','R501–R545 · Proof guide'),
             (G+'proofs/relay412.md','R412–R451 · Proof guide'),
             (G+'proofs/relay363.md','R363–R411 · Proof guide'),
             (G+'proofs/relay334.md','R334–R362 · Proof guide'),
@@ -172,7 +176,7 @@ def quick_links():
         return '<ul>'+''.join('<li>'+a(url,name)+'</li>' for url,name in items)+'</ul>'
     columns=''.join(f'<section><h3><svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32">{symbol}</svg>{name}</h3>{entries(items)}</section>' for name,symbol,items in groups)
     extensions=[('labs.html#'+b['id'],b['title']) for b in cat['branches'] if b['group']=='extension']
-    data=[('llms.txt','AI guide'),(d.RAW+STUDY_FILES,'R412–R500 files'),(d.RAW+'proofs/index.json','Proof index'),(d.RAW+'registry/claims.json','Claims'),(d.RAW+'observatory/catalog.json','Observatory catalogue'),(G+'CITATION.cff','Cite')]
+    data=[('llms.txt','AI guide'),(d.RAW+d.PATH_STUDIES,'R501–R545 files'),(d.RAW+STUDY_FILES,'R412–R500 files'),(d.RAW+'proofs/index.json','Proof index'),(d.RAW+'registry/claims.json','Claims'),(d.RAW+'observatory/catalog.json','Observatory catalogue'),(G+'CITATION.cff','Cite')]
     return f"""<nav class="wrap directory" id="quick-links" aria-labelledby="walk">
 <div class="directory-head"><h2 id="walk">Quick links</h2><a href="labs.html">Visit the Observatory →</a></div>
 <div class="directory-grid">{columns}</div>
@@ -181,10 +185,10 @@ def quick_links():
 
 def home():
     body=f'''<div class="wrap"><div class="hero">
-<div><p class="over">R500 · Research in progress · 31 December 2026 · <a href="{d.PROFILE}">Daniel John Murray</a></p>
+<div><p class="over">R545 · Research in progress · 1 January 2027 · <a href="{d.PROFILE}">Daniel John Murray</a></p>
 <h1>What can you know <em>from inside?</em></h1>
 <p class="intro">A clock, a detector and a memory are parts of the world they describe. Which differences can they record, and which laws can someone inside that world discover?</p>
-<div class="actions"><a class="button" href="#feedback">R500 · After the guess <span aria-hidden="true">↓</span></a><a class="jump" href="#first-result">The first theorem</a></div>
+<div class="actions"><a class="button" href="#forecast">R545 · The next step <span aria-hidden="true">↓</span></a><a class="jump" href="#first-result">The first theorem</a></div>
 <nav class="reader-routes" aria-label="Choose a starting point">
 <a href="{G}docs/programme-overview.md">New reader<span>Overview</span></a>
 <a href="read/guide-for-reviewers/index.html">Referee<span>Premises</span></a>
@@ -192,7 +196,7 @@ def home():
 </nav>
 </div>
 <img class="heropic" width="620" height="610" src="media/return.svg" alt="An observer sends a signal from a ridge and receives a return from across the sky."></div>
-<nav class="strip jump-list" aria-label="On this page"><a href="#featured-paper">Accepted article</a><a href="#whole-programme">The programme</a><a href="#computing-tests">Computing</a><a href="#failed">Open tests</a><a href="#quick-links">Quick links</a><a href="records500.html">R452–R500 →</a></nav>
+<nav class="strip jump-list" aria-label="On this page"><a href="#featured-paper">Accepted article</a><a href="#whole-programme">The programme</a><a href="#computing-tests">Computing</a><a href="#failed">Open tests</a><a href="#quick-links">Quick links</a><a href="records545.html">R501–R545 →</a></nav>
 <div class="lead-pair">
 <section id="first-result" aria-labelledby="first-title">
 <p class="over">Foundation · Lean proof</p>
@@ -209,6 +213,27 @@ def home():
 {links([('rescue-window.html','Explore the hypothesis'),(G+'docs/finite-rescue-windows.md','Model and limits')])}
 </aside>
 </div>
+<section class="block feedback" id="forecast">
+<p class="over">R545 · Prediction from finite records</p>
+<h2>Can three perfect comparisons settle the fourth?</h2>
+<div class="feedback-pair">
+<div>
+<p>Try a probe before a wait, then after it. Suppose the two orders agree with certainty after one, two and three steps. A hidden counter can still make them disagree every time at step four.</p>
+<p>Now compare the paths at different waits, including zero. How much do they overlap? That extra record gives an exact range for the next failure probability.</p>
+</div>
+<figure class="scores">
+<figcaption>Possible failure at step four</figcaption>
+<div class="comparison"><span>Zero overlap</span><strong>0–100%</strong></div>
+<div aria-hidden="true" class="track"><span style="width:100%"></span></div>
+<div class="comparison"><span>Half overlap</span><strong>0–62.5%</strong></div>
+<div aria-hidden="true" class="track"><span style="width:62.5%"></span></div>
+<div class="comparison"><span>Identical paths</span><strong>0% only</strong></div>
+<p>Each distinct pair of earlier paths has the same real overlap in this example. Every probability in the shown range is attainable.</p>
+</figure>
+</div>
+<p>The model assumes a fixed preparation, repeatable unitary operations, calibrated coherent comparisons and no upper bound on the device size. A short run without a failure cannot establish perfect agreement.</p>
+{links([('records545/R545.html','Try the fourth step'),(RECORDS545+'Draft-R545/Paths.md','Read the argument'),(RECORDS545+'Draft-R545/Validation.md','Test a prediction'),('records545.html','Explore R501–R545'),('#feedback','R500 · After the guess')])}
+</section>
 <section class="block feedback" id="feedback">
 <p class="over">R493–R500 · Finite quantum model</p>
 <h2>What good is the answer after you’ve guessed?</h2>
@@ -662,7 +687,7 @@ def home():
     body+=block('When should you check your own map?', '<p>After five readings in a twenty-step example. The chance of an error is unchanged. More decisions now depend on the same instrument. In a separate physical model, even the time you read a distant pointer can reverse your answer.</p><br>'+links([('observer.html','Change the odds'),(G+'papers/clock-control-2026-12-20/When-the-Clocks-Cross.pdf','When the clocks cross · PDF'),('observer.html#singularity','A human singularity?'),(G+'docs/reading-order.md','All results in order')]),'current-work')
     body+=block('Which records can an observer use?', '<p>In a square lattice model the best division of whole sites costs 60 bits at tick 15. A quantum circuit can lower the cost to 57 bits. If its signals cannot travel far enough, it saves nothing.</p><br>'+links([('papers.html#boundary-cost','18 working papers'),(G+'papers/inside-2026-12-20/18-boundary/The-Cost-of-a-Boundary.pdf','The Cost of a Boundary · PDF'),(G+'papers/inside-2026-12-20/RESEARCH.md','Research map'),(G+'papers/inside-2026-12-20/CORRECTION.md','Area correction'),(G+'papers/clock-control-2026-12-20/BALANCE.md','Three-tick balance test')]),'boundary-cost')
     body+=block('Which measurement makes the difference?', '<p>In archived qubit readings, saving both inputs helped a forecast. Saving the selected bit lost that advantage. In a separate wave model, seven complete spectra decide whether two speed limits coincide.</p><br>'+links([('papers.html#measurements','21 working papers and notes'),(G+'papers/records-2026-12-20/FINDINGS.md','Findings and corrections'),(G+'papers/records-2026-12-20/CHECKS.md','Reproduce the checks')]),'measurements')
-    return shell('index','What can you know from inside?', 'Daniel John Murray’s Bounded Observer through R500. Explore a finite quantum representation, feedback with one qubit and the accepted rescue-window hypothesis.',body+'</div></details>')
+    return shell('index','What can you know from inside?', 'Daniel John Murray’s Bounded Observer through R545. Explore predictions from finite records, quantum feedback and the accepted rescue-window hypothesis.',body+'</div></details>')
 
 def observer():
     law=G+O+'formal/InsideKernel/Law.lean'
@@ -730,7 +755,10 @@ def perspective():
 
 def labs():
     body=op('Models and experiments','The Observatory','Every extension starts with a question. What record is available, which comparison would change the answer, and what happened when the idea was tested?')
-    body+=links([('records500.html','31 December · R452–R500'),
+    body+=links([('records545.html','1 January · R501–R545'),
+                 ('records545/R545.html','R545 · Test a prediction'),
+                 ('records545/R544.html','R544 · Find physical parts'),
+                 ('records500.html','31 December · R452–R500'),
                  ('records500/R500.html','R500 · Compare reports'),
                  ('records500/R495.html','R495 · Change the feedback'),
                  ('records.html','Other interactive collections'),
@@ -767,7 +795,10 @@ def browse(mode):
         title='Lean proof index'
         desc='Search the formal statements by name, source file, library or claim. Follow each result to its exact line in the repository.'
         body=op('Verification','Find a proof',desc)
-        body+=links([('records500.html','R452–R500 · Studies and checks'),
+        body+=links([('records545.html','R501–R545 · Studies and checks'),
+            (G+'proofs/relay501.md','R501–R545 · Proof guide'),
+            (G+d.PATH_STUDIES,'R501–R545 · File index'),
+            ('records500.html','R452–R500 · Studies and checks'),
             (G+STUDY_FILES,'R412–R500 · File index'),
             (G+'proofs/relay412.md','R412–R451 · Proof guide'),
             (G+'proofs/relay363.md','R363–R411 · Proof guide'),
@@ -807,6 +838,7 @@ def browse(mode):
         desc='See what is proved, under review, open to a test or already ruled out. Each assessment belongs to the model and operations named in its source.'
         body=op('Evidence','What stands up?',desc)
         body+=links([(G+'docs/programme-overview.md','Programme overview'),
+                     ('records545.html','R501–R545 · Studies and checks'),
                      ('records500.html','R452–R500 · Studies and checks'),
                      (RECORDS412+'README.md','R412–R451 · Models, assumptions and checks'),
                      (RECORDS363+'README.md','R363–R411 · How much can a test establish?'),
@@ -847,7 +879,15 @@ def browse(mode):
     return shell(mode,title,desc,body,True)
 
 def return_reading():
-    recent=row('31 December · After the guess', 'R452–R500 follow what a finite apparatus can keep and reuse. In the four-site model, even partial feedback about a past sign can sustain a later advantage with one retained qubit.', [
+    recent=row('1 January · Which futures have the records already decided?', 'R501–R545 ask what a finite observer can compare, preserve and predict. In the final study, two devices can agree with every earlier failure rate and still disagree at the next step. Additional comparisons can settle that step.', [
+        ('records545.html','R501–R545 in order'),
+        ('records545/R545.html','R545 · Try the next step'),
+        (RECORDS545+'Draft-R545/Paths.md','R545 · Comparison histories'),
+        (RECORDS545+'Draft-R545/Interval.md','R545 · Exact interval'),
+        (RECORDS545+'Draft-R545/Validation.md','R545 · Proposed test'),
+        (RECORDS545+'CHECKS.md','What was checked'),
+        (G+d.PATH_STUDIES,'R501–R545 · File index')])
+    recent+=row('31 December · After the guess', 'R452–R500 follow what a finite apparatus can keep and reuse. In the four-site model, even partial feedback about a past sign can sustain a later advantage with one retained qubit.', [
         ('records500.html','R452–R500 in order'),
         (RECORDS500+'Draft-R500/Feedback.md','R500 · Scaling law'),
         (RECORDS500+'Draft-R495/Labels.md','R495 · Correct answers'),

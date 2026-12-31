@@ -2,11 +2,11 @@
 
 # The Bounded Observer
 
-**Daniel John Murray · Ongoing research through R500 · 31 December 2026**
+**Daniel John Murray · Ongoing research through R545 · 1 January 2027**
 
 Before writing down what the world is made of, ask what someone inside it can do. Send a signal. Receive a return. Keep a mark. Compare it with another. **What mathematical structure must those comparisons have?**
 
-[**Explore the studies**](https://thantiklermcirony.github.io/bounded-observer/records500.html) · [Programme map](docs/programme-overview.md) · [For referees](docs/assumptions.md) · [Proof index](proofs/README.md) · [Machine-readable guide](llms.txt)
+[**Explore the studies**](https://thantiklermcirony.github.io/bounded-observer/records545.html) · [Programme map](docs/programme-overview.md) · [For referees](docs/assumptions.md) · [Proof index](proofs/README.md) · [Machine-readable guide](llms.txt)
 
 ## What has to survive the next observation?
 
@@ -19,6 +19,29 @@ The lists 1, 2, 3 and 3, 2, 1 have the same mean. Drop the oldest number and app
 [**Read the exact law**](papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L107) · [Where the size comes from](papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L215) · [Lean proof in both directions](papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L257) · [Prior work](papers/one-law-2026-12-17/REVIEWER_GUIDE.md)
 
 Composition, reversal, complex weights and the exchange tests are assumptions. A laboratory clock, a spatial geometry and a particular set of particles each require further arguments. [What follows and what remains open](docs/assumptions.md).
+
+## R545 · When do two observers have to agree about tomorrow?
+
+A device takes one step at a time. Two people compare what happens when they apply a probe before and after a wait. Both record how often the order matters. One also compares paths of **different lengths**.
+
+The first notebook can fit any finite sequence of later answers if the size of the device is unrestricted. The second can settle a future question exactly. In [one example](papers/relay-2027-01-01/Draft-R545/Paths.md), the record ends at count two. **Every compatible device gives 50% disagreement at count three. At count four, any rate from 0% to 100% is possible.**
+
+The argument identifies what it takes for the entire future of this test to be fixed. It assumes repeatable reversible operations, a stable source and exact comparisons with controlled relative phase. A separate experiment would test a prediction from finite samples. The results so far are mathematical and computational.
+
+[**Try the device**](https://thantiklermcirony.github.io/bounded-observer/records545/R545.html) · [Plain-language overview](papers/relay-2027-01-01/Where-we-stand-R545.md) · [Exact interval](papers/relay-2027-01-01/Draft-R545/Interval.md) · [Proposed test](papers/relay-2027-01-01/Draft-R545/Validation.md) · [What Lean checks](papers/relay-2027-01-01/Draft-R545/README.md)
+
+## Featured hypothesis · Can recovery predict the time left for rescue?
+
+**[Finite rescue windows in NRF2-active cancer: an exact relation between recovery and commitment](https://thantiklermcirony.github.io/bounded-observer/rescue-window.html)**
+
+Daniel John Murray · Accepted for publication in *Advances in Redox Research* · 29 December 2026
+
+How quickly a cell recovers from a small disturbance may tell us how long rescue remains possible under greater stress. The paper derives a bound from one matched recovery rate. Under stronger assumptions, three rates give a specific forecast. The test is whether that forecast holds for durable recovery in cells.
+
+[**Illustrated article**](https://thantiklermcirony.github.io/bounded-observer/rescue-window.html) · [Exact result and assumptions](docs/finite-rescue-windows.md) · [Lean proof](formal/RescueWindow.lean#L269) · [Earlier preprint](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7427059)
+
+<details>
+<summary>Earlier highlight · What can a late answer change?</summary>
 
 ## R500 · What is an answer worth after the guess?
 
@@ -34,15 +57,7 @@ In our four-site quantum model their lasting advantages have the same **scaling*
 
 [**Try the two readers**](https://thantiklermcirony.github.io/bounded-observer/records500/R500.html) · [Inspect the calculation](papers/relay-2026-12-31/Draft-R500/renewal.txt) · [What Lean checked](papers/relay-2026-12-31/Draft-R500/Kernels.md)
 
-## Featured hypothesis · Can recovery predict the time left for rescue?
-
-**[Finite rescue windows in NRF2-active cancer: an exact relation between recovery and commitment](https://thantiklermcirony.github.io/bounded-observer/rescue-window.html)**
-
-Daniel John Murray · Accepted for publication in *Advances in Redox Research* · 29 December 2026
-
-How quickly a cell recovers from a small disturbance may tell us how long rescue remains possible under greater stress. The paper derives a bound from one matched recovery rate. Under stronger assumptions, three rates give a specific forecast. The test is whether that forecast holds for durable recovery in cells.
-
-[**Illustrated article**](https://thantiklermcirony.github.io/bounded-observer/rescue-window.html) · [Exact result and assumptions](docs/finite-rescue-windows.md) · [Lean proof](formal/RescueWindow.lean#L269) · [Earlier preprint](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7427059)
+</details>
 
 ## Where the work reaches
 
@@ -53,9 +68,13 @@ How quickly a cell recovers from a small disturbance may tell us how long rescue
 
 ## Read or reproduce the evidence
 
+[**R501–R545 in order**](papers/relay-2027-01-01/R501-R545.md) · [Reproduce the checks](papers/relay-2027-01-01/CHECKS.md) · [Study index](registry/studies-R501-R545.json) · [Proof guide](proofs/relay501.md) · [Reading notes](docs/assumptions.md) · [Review ZIP](https://github.com/thantiklermcirony/bounded-observer/raw/main/papers/Bounded-Observer-R501-R545-review.zip)
+
+The 45 new studies include 39 interactive models and 12 PDFs. The [latest verification record](papers/relay-2027-01-01/R545-replay.txt) covers 22 Lean statements and eight numerical transcripts. The full arguments about which future probabilities are attainable remain written proofs.
+
 [**R452–R500 in order**](papers/relay-2026-12-31/R452-R500.md) · [Replay instructions](papers/relay-2026-12-31/CHECKS.md) · [R412–R500 study index](registry/studies-R412-R500.json) · [Claims and failed tests](docs/claims.md) · [Full website](https://thantiklermcirony.github.io/bounded-observer/)
 
-The 49 new studies include 1,201 named Lean reports and 291 calculation transcripts. These counts describe proof components and checks. The wider physical arguments remain open to review. A derivation of one universal dynamics, particle content, constants, cosmological history, life and subjective experience is still outstanding.
+Those 49 earlier studies include 1,201 named Lean reports and 291 calculation transcripts. These counts describe proof components and checks. The wider physical arguments remain open to review. A derivation of one universal dynamics, particle content, constants, cosmological history, life and subjective experience is still outstanding.
 
 <details>
 <summary>Earlier studies, branch guides and research record through R451</summary>
@@ -997,7 +1016,7 @@ The [18 December experiments](experiments/2026-12-18-records/README.md) ask whet
 
 **Gravity.** A conditional first-order equation near a rest state depends on an additional agreement between two measurements. The critical open task is to predict the body’s response and the boundary response independently in the same system. [What remains open](papers/from-inside-2026-12-17/WHAT_IS_LEFT.md)
 
-The [proof index](proofs/README.md) covers **21,397 public theorems and lemmas across 1,945 Lean files** and lists 19 private helpers separately. The [new studies](proofs/signal.md) link each Lean source to its saved report. Several statements can support a single result. The [R78–R101 verification guide](papers/return-2026-12-24/CHECKS.md) separates the local checks from the main Lean workflows.
+The [proof index](proofs/README.md) covers **22,676 public theorems and lemmas across 2,100 Lean files** and lists 19 private helpers separately. The [new studies](proofs/signal.md) link each Lean source to its saved report. Several statements can support a single result. The [R78–R101 verification guide](papers/return-2026-12-24/CHECKS.md) separates the local checks from the main Lean workflows.
 
 This is a research programme awaiting independent review. A theorem checks an implication. Nature still has to meet its assumptions. The [register](registry/claims.json) separates **P** proved under stated conditions, **D** derivation awaiting review, **H** testable hypothesis and **F** failed extension. It covers selected claims. Failures retain their names.
 

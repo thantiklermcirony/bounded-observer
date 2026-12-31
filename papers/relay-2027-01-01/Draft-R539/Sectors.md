@@ -1,0 +1,147 @@
+# How much timing history can an internal reader force?
+
+**Daniel John Murray · Bounded Observer R539 · Paper theorems**  
+[Calculation](sectors.py) · [Transcript](sectors.txt) · [Four algebraic checks](Sectors.lean)
+
+Give a reader four three-level records. What is the smallest classical phase source that can pass every test for independent timing? The answer depends on which comparisons the reader can perform. Here an invariant comparison conserves the sum of the occupied energies. All stated exact costs are numbers of phase histories. The corresponding minimum Shannon entropies in bits are their base-two logarithms.
+
+| Access to the records | Invariant comparisons | Unrestricted comparisons |
+|---|---:|---:|
+| A specified triple, or every consecutive triple in a repeated sequence | 7 | 27 |
+| Any triple chosen from four | 9 | 27 |
+| All four together | 19 | 81 |
+
+For the first row, consecutive triples are separate tests. Retaining earlier records and performing a joint read across windows changes the question. These are ensemble costs, with no independent sampling in successive windows presumed.
+
+## 1. Model and lower bounds
+
+Each block has levels $0,\ldots,B$ with $d=B+1\ge3$. A level $x$ acquires the phase $e^{itx}$. Each launch is a known pure product with all levels occupied. A finite classical source chooses a phase vector $t$ with probabilities $p_t$. The reference experiment averages all phases independently and uniformly, giving diagonal records. Measurements are arbitrary effects within each total-energy sector. Equivalently, the following result tests the channel on all inputs.
+
+Write $\phi(m)=\mathbb E e^{im\cdot t}$. For any set of readable positions, agreement with the reference experiment on every invariant effect is **equivalent** to
+
+$$
+ \phi(m)=0\quad\text{for every nonzero integer vector supported there with }
+ |m_i|\le B,\quad\sum_i m_i=0.
+$$
+
+In the occupation basis a matrix entry between $x,y$ is multiplied by $\phi(x-y)$. Every allowed difference occurs by taking the positive and negative parts of $m$. Equal total ensures the interference of these directions is accessible in both quadratures. The launch has no zero amplitude, so a discrepancy cannot be hidden. For unrestricted measurements delete the sum condition.
+
+For $k$ specified blocks define
+
+```math
+ M_s=[z^s]\,(1+z+\cdots+z^B)^k,\qquad M=\max_s M_s .
+```
+
+For fixed $s$ the $M_s$ functions $e^{ix\cdot t}$ with $\sum x_i=s$ are orthonormal in the law of the source. In the evaluation matrix with rows multiplied by $\sqrt{p_t}$, columns are orthonormal, so each squared row norm $M_sp_t$ is at most one. Thus every label has probability at most $1/M$. Support is at least $M$ and Shannon entropy at least $\log_2 M$. Without the sum condition all $d^k$ columns are orthogonal. Uniform independent $d$-point grids attain that unrestricted bound.
+
+For invariant access the elementary upper bound is $d^{k-1}$ by fixing one phase and independently gridding the others. A sharper upper bound for $k\ge3$ is $\lceil 3d^2/4\rceil d^{k-3}$ by the triple construction below and independent grids for the remaining positions. The extra coordinates must have zero mode to survive. This leaves a zero-sum triple. For $k=2$ the exact answer is $d$.
+
+**Finite resolution.** For equal launch amplitudes and $N$ source labels the visible state has rank at most $N$ in each total sector. Project onto the union of its sector supports. This test accepts the source with certainty and accepts the independent experiment with probability at most
+
+$$
+ d^{-k}\sum_s \min(N,M_s).
+$$
+
+This lower bound on distinguishability also applies to arbitrary records purified by a hidden system of dimension $N$ before restricting the reader to invariant effects. Conversely a hidden quantum system of dimension $M$ suffices to match one specified window if it may generate arbitrary states. Number the paths in each sector from 1 through $M_s$, correlate path $x$ with the orthogonal hidden label of its number and reuse numbers across sectors. Tracing out that label erases exactly the needed within-sector coherences, possibly also others. A controlled permutation on the hidden register suffices. This implementation presumes access to the sectors, a blank degenerate register and the launch coherence. It need not correspond to a classical mixture of phase translations.
+
+## 2. Exact cost for a triple of arbitrary width
+
+The largest coefficient for three blocks occurs at $s=\lfloor3B/2\rfloor$. Convolving the symmetric triangular two-block counts with the interval of length $d$ gives this maximum by centring the interval. Counting bounded triples by exclusion gives
+
+$$
+ M=\binom{s+2}{2}-3\binom{s-d+2}{2}
+ =\left\lceil 3d^2/4\right\rceil .
+$$
+
+Use zero for the binomial coefficient if the upper index is below two. Put $a=\lfloor d/2\rfloor$, $b=d-a$. For a triple the possible differences are $(x,y,-x-y)$ with $`\max(|x|,|y|,|x+y|)<d`$. Consider the integer lattice generated by the columns of
+
+```math
+ A=\begin{pmatrix}d&a\\-a&b\end{pmatrix},\qquad \det A=a^2+ab+b^2=M .
+```
+
+No nonzero lattice point has the required small differences. If the multipliers $m,n$ of the columns have the same weak sign, either $|x|=|dm+an|$ or $|x+y|=|bm+dn|$ is at least $d$. For opposite strict signs $|y|=|-am+bn|\ge a+b=d$.
+
+Choose the third phase zero and the first two uniformly from $2\pi A^{-T}\mathbb Z^2$ modulo $2\pi\mathbb Z^2$. There are $\det A$ points by the index of the integer lattice. The average of a character is one for differences in $A\mathbb Z^2$ and zero elsewhere. Indeed, if $A^{-1}(x,y)^T$ is nonintegral, shifting the grid by the corresponding dual generator multiplies the sum by a phase other than one. Thus exactly $M$ equally weighted histories suffice. This is a finite Fourier quadrature argument. For related methods see [Discrete Fourier analysis, cubature and interpolation on a hexagon and a triangle](https://arxiv.org/abs/0712.3093).
+
+Repeat the same triple periodically. Every consecutive triple is a permutation of it and all such tests pass. Positions one and four have identical phases, so a reader able to compare those positions directly can detect a difference from independent timing. A reversible implementation can hold the selected history while a position register advances modulo three. The three controller positions and the ability to apply the displayed phase gates are additional hardware costs.
+
+## 3. Choosing any three out of four three-level records
+
+The previous bound gives seven. This section proves that freedom to choose the triple raises the exact minimum to **nine**, even for unequal weights and arbitrary angles.
+
+Let $z_i=e^{it_i}$. Consider the constant column and twelve columns $z_i\overline z_j$ for $i\ne j$ in the probability inner product. Every column has norm one. The constant is orthogonal to the others. Two distinct nonconstant columns are orthogonal whenever their index pairs meet. Their difference uses at most three positions and has width at most two, exactly the modes tested here.
+
+The Gram matrix therefore has three four-column blocks, one for each partition into two disjoint pairs. Let $A,B,C$ now denote the magnitudes of the three moments $\mathbb E z_i z_j\overline{z_k z_l}$ associated with the three partitions. In one block the four columns can be written $f,\bar f,g,\bar g$. The diagonal two-by-two blocks are identities. The cross block has the form
+
+```math
+ \begin{pmatrix}u&v\\\bar v&\bar u\end{pmatrix}.
+```
+
+Its singular values are $|u|+|v|$ and $\big||u|-|v|\big|$ by multiplying by its adjoint. The two magnitudes $x=|u|,y=|v|$ label the other two partitions. Positivity of the Gram matrix implies $x+y\le1$, since the cross block is a contraction between orthonormal pairs. All three pairwise sums of $A,B,C$ are therefore at most one.
+
+Scale these four columns by $(1+x^2+y^2)^{-1/2}$, separately in each block. Keep the constant unchanged. For the resulting evaluation matrix $V$, also including row factors $\sqrt{p_t}$, put
+
+$$
+ W=1+\frac4{1+A^2+B^2}+\frac4{1+A^2+C^2}+\frac4{1+B^2+C^2}.
+$$
+
+Before scaling, one block has trace four and squared Frobenius norm $4(1+x^2+y^2)$. After scaling, both are $4/(1+x^2+y^2)$ for its Gram matrix. Thus
+
+```math
+ \mathrm{Tr}((V^*V)^2)=W=\mathrm{Tr}((VV^*)^2)
+ \ \ge\ \sum_t (Wp_t)^2 .
+```
+
+The last step retains only the diagonal entries of $`VV^*`$ in the sum of squared magnitudes.
+
+Reorder $A\ge B\ge C$ and set $y=B$. Then $0\le y\le1/2$, $A\le1-y$ and $C\le y$. Hence
+
+$$
+ W\ \ge\ 1+\frac8{1+(1-y)^2+y^2}+\frac4{1+2y^2}\ \ge\ 9.
+$$
+
+For the last inequality set $D=1-y+y^2$, $T=1+2y^2$ and use $D+T-2DT=y(1-2y)(1-y+2y^2)\ge0$. Consequently $\sum p_t^2\le1/9$. Cauchy–Schwarz gives support at least nine. Jensen's inequality gives $-\sum p_t\log_2 p_t\ge-\log_2\sum p_t^2\ge\log_2 9$.
+
+**A margin an observer can test.** If the phase source has at most eight labels, some allowed triple mode has magnitude at least $1/20$. To prove it, let $\epsilon$ be the largest magnitude of a nonconstant tested mode. The two diagonal blocks in each four-column Gram block now have norm at most $1+\epsilon$. Cauchy–Schwarz on combinations of the two columns on each side gives cross-block norm at most $1+\epsilon$, so $x+y\le1+\epsilon$. Apply the preceding weights and formula for $W$ to $A,B,C$ divided by $1+\epsilon$. Again $W\ge9$.
+
+In the squared Frobenius sum the diagonal and previously retained cross terms contribute at most $(1+\epsilon)^2 W$, since only the cross terms need the scale correction. Every previously zero entry before weighting has magnitude at most $\epsilon$. Their total squared contribution after column weighting is at most $\epsilon^2 W^2$, since all squared column scales sum to $W$. The rows still have squared norms $Wp_t$. Thus
+
+$$
+ \frac18\le\sum p_t^2\le\frac{(1+\epsilon)^2}{W}+\epsilon^2
+ \le\frac{(1+\epsilon)^2}{9}+\epsilon^2 .
+$$
+
+This forces $\epsilon\ge1/20$. With uniform three-level launch amplitudes an exchange of the corresponding paths on a triple, phase aligned and converted to a yes effect by adding the identity and dividing by two, changes the probability by at least $1/540$ relative to independent timing. One of two fixed quadratures changes it by at least $1/(540\sqrt2)$. This is a worst-source existence guarantee. Searching the modes with noisy samples needs a multiple-comparison allowance.
+
+**Attainment and a four-record reading.** Use equally likely labels $i,j=0,1,2$ and phases $(0,i,j,i+j)$ in units of $2\pi/3$. In every triple the two phase differences from its first position are an invertible linear transformation of $(i,j)$ modulo three. The two differences are independent uniform grid values, sufficient for every invariant triple test.
+
+For equal launch amplitudes the visible four-record state groups paths by
+
+$$
+ (x_1+x_2+x_3+x_4,\ x_2+x_4\bmod3,\ x_3+x_4\bmod3).
+$$
+
+Within a group all entries are $1/81$. Between groups they vanish. Direct enumeration gives 30 singleton groups, 18 pairs and five triples, or 53 groups in all. The support projector accepts the source with certainty and the independent experiment with probability $53/81$. Its probability difference $28/81$ is optimal, since subtracting $I/81$ is nonnegative on the support and negative on the complement. This measurement uses only equal-total paths.
+
+Adding a common independent three-point offset makes every triple uniform even for unrestricted access. Thus 27 labels attain the unrestricted triple minimum. For all four records together the invariant minimum is 19. The lower bound is the central coefficient of $(1+z+z^2)^4$. For attainment take the 19 phases $2\pi j(0,1,3,8)/19$ for $0\le j<19$. The [enumeration](sectors.py) checks that all 81 paths have distinct pairs of total and weighted sum modulo 19. The unrestricted cost is 81.
+
+## 4. The next record can always matter
+
+For any $k\ge2$ and $d\ge3$ there is a source on $k+1$ positions whose every unrestricted $k$-record marginal matches independent timing, yet an invariant test on all $k+1$ detects the shared history. Exactly $d^k$ uniform labels suffice, attaining the unrestricted lower bound.
+
+Choose the first $k$ phase indices independently modulo $d$. If $k$ is odd, let $n=(1,-1,1,-1,\ldots,1,-1)$ of length $k+1$. Choose the last index to make $n\cdot t=0$ modulo $d$ in grid units. Every missing coordinate is uniquely determined by the others. Every $k$-tuple is uniform, but the displayed mode survives. For invariant-only tests one can subtract the first angle from every position. The relation is unchanged under that operation, and only $d^{k-1}$ equally likely relative labels remain.
+
+For even $k$ use $(k-2)/2$ pairs $(1,-1)$ followed by $(1,1,-2)$ as $n$. Form the sum $S$ of the first $k$ indices weighted by the corresponding signs. Set the last index to $\pi(S)$, where the permutation $\pi$ exchanges zero and one and fixes the other residues. Again every missing index can be recovered, including for even $d$. Put $\zeta=e^{2\pi i/d}$. The expectation of the mode is
+
+$$
+ d^{-1}\sum_{s=0}^{d-1}\zeta^{s-2\pi(s)}
+ = d^{-1}(\zeta^{-2}-1)(1-\zeta)\ne0.
+$$
+
+Both modes sum to zero as integer vectors and have width at most $B$. Their real or imaginary interference is observable. The coefficients use every position, as they must. If $k$ is even and $d$ is odd, the linear constraint $n\cdot t=0$ also works because two is invertible. For an invariant-only construction one may then remove the common offset as above. For even $d$ an odd grid of width $d+1$ suffices by the same argument with an extra grid point. No general claim of optimal relative support follows from these upper bounds.
+
+## 5. Scope and checks
+
+The exact figures describe specified sets of positions, allowed observables and **classical phase ensembles**. They do not bound every quantum implementation by the same number, certify random sampling from a closed cycle, or provide a supply of uncorrelated records indefinitely. The energy levels, preparation amplitudes, phase control and accessibility of equal-total interference are physical assumptions. Allowing an extra clock, a coherent store across otherwise separate trials or additional record positions can change the answer.
+
+[Lean](Sectors.lean) checks the real envelope, the passage from the weighted purity identity to the collision bound and the support and robustness inequalities. The matrix reduction, constructions, entropies and lower bounds in full remain paper arguments. Run **python -B sectors.py** for the [finite checks](sectors.txt). The script also records four-block constructions of sizes 46 and 89 against lower bounds 44 and 85 for four and five levels respectively. These intervals are open here.

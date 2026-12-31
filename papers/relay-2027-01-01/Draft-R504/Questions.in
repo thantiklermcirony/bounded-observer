@@ -1,0 +1,176 @@
+import InsideKernel.Tensor
+import Mathlib.Tactic.NoncommRing
+import Mathlib.Tactic.Module
+
+open scoped BigOperators
+
+namespace Keeper504
+
+variable {C : Type*} [Ring C] [Algebra ℝ C] [StarRing C] [StarModule ℝ C]
+variable {S : C →ₗ[ℝ] ℝ} {x z u v w k : C}
+
+def Sharp (x : C) : Prop := star x = x ∧ x*x = 1
+
+def Turn (u : C) : Prop := star u = -u ∧ u*u = -1
+
+def Full (S : C →ₗ[ℝ] ℝ) : Prop := ∀ x ≠ 0, 0 < S (star x*x)
+
+def Sandwich (S : C →ₗ[ℝ] ℝ) (x z : C) : ℝ :=
+  S ((z+x*z*x)*z + z*(z+x*z*x))
+
+omit [Algebra ℝ C] [StarModule ℝ C] in
+theorem square (hx : Sharp x) (hz : Sharp z) :
+    star (x*z+z*x)*(x*z+z*x) = (z+x*z*x)*z + z*(z+x*z*x) := @PROOF@
+
+omit [StarModule ℝ C] in
+theorem calibrate (hs : Full S) (hx : Sharp x) (hz : Sharp z) :
+    Sandwich S x z = 0 ↔ Turn (x*z) := @PROOF@
+
+omit [Algebra ℝ C] [StarModule ℝ C] in
+theorem together (hu : Turn u) (hv : Turn v) (h : u*v=v*u) :
+    Sharp (u*v) := @PROOF@
+
+omit [StarModule ℝ C] in
+theorem deficit (cyc : ∀ a b, S (a*b)=S (b*a)) (hw : Sharp w) (k : C) :
+    S (star (w*k-k*w)*(w*k-k*w)) =
+      2*(S (star k*k) - S (w*(star k*w*k))) := @PROOF@
+
+variable {ι : Type*} [Fintype ι] {K : ι → C}
+
+def Read (S : C →ₗ[ℝ] ℝ) (w : C) (K : ι → C) : ℝ :=
+  ∑ i, S (w*(star (K i)*w*K i))
+
+omit [StarModule ℝ C] in
+theorem budget (cyc : ∀ a b, S (a*b)=S (b*a)) (hw : Sharp w)
+    (norm : ∑ i, star (K i)*K i = 1) :
+    (∑ i, S (star (w*K i-K i*w)*(w*K i-K i*w))) = 2*(S 1-Read S w K) := @PROOF@
+
+omit [StarModule ℝ C] in
+theorem protect (hs : Full S) (cyc : ∀ a b, S (a*b)=S (b*a)) (hw : Sharp w)
+    (norm : ∑ i, star (K i)*K i = 1) :
+    Read S w K = S 1 ↔ ∀ i, w*K i=K i*w := @PROOF@
+
+omit [StarModule ℝ C] in
+theorem unilateral (hs : Full S) (cyc : ∀ a b, S (a*b)=S (b*a))
+    (hu : Turn u) (hv : Turn v) (uv : u*v=v*u)
+    (norm : ∑ i, star (K i)*K i = 1) (away : ∀ i, v*K i=K i*v) :
+    Read S (u*v) K = S 1 ↔ ∀ i, u*K i=K i*u := @PROOF@
+
+omit [StarModule ℝ C] in
+theorem fromReadings (hs : Full S) (cyc : ∀ a b, S (a*b)=S (b*a))
+    {y r : C} (hx : Sharp x) (hz : Sharp z) (hy : Sharp y) (hr : Sharp r)
+    (a : Sandwich S x z = 0) (b : Sandwich S y r = 0)
+    (uv : (x*z)*(y*r)=(y*r)*(x*z))
+    (norm : ∑ i, star (K i)*K i = 1) (away : ∀ i, (y*r)*K i=K i*(y*r)) :
+    Turn (x*z) ∧ Turn (y*r) ∧
+      (Read S ((x*z)*(y*r)) K = S 1 ↔ ∀ i, (x*z)*K i=K i*(x*z)) := @PROOF@
+
+variable {A B : StarSubalgebra ℝ C}
+
+def Across (A B : StarSubalgebra ℝ C) : Prop :=
+  ∀ a ∈ A, ∀ b ∈ B, a*b=b*a
+
+def Keeps (A : StarSubalgebra ℝ C) (u x : C) : Prop := x ∈ A ∧ u*x=x*u
+
+def Sector (S : C →ₗ[ℝ] ℝ) (w : C) : Prop :=
+  (∀ a, S (star a)=S a) ∧ ∀ a, S (w*a)=S a
+
+theorem closedStar (hu : Turn u) (ha : Keeps A u x) : Keeps A u (star x) := @PROOF@
+
+theorem split (hu : Turn u) (ua : u ∈ A) (ha : Keeps A u x) :
+    (Keeps A u (x+star x) ∧ star (x+star x)=x+star x) ∧
+    (Keeps A u (u*(x-star x)) ∧ star (u*(x-star x))=u*(x-star x)) := @PROOF@
+
+omit [StarModule ℝ C] in
+theorem orientation (hv : Turn v) (sec : Sector S (u*v)) (x : C) :
+    S (u*x)= -S (v*x) := @PROOF@
+
+theorem expand (cross : Across A B) (vb : v ∈ B)
+    (sec : Sector S (u*v)) {a b : C} (ha : a ∈ A) (hb : b ∈ B) :
+    S ((a+star a)*(b+star b)) + S ((u*(a-star a))*(v*(b-star b))) =
+      4*S (a*b) := @PROOF@
+
+def Table (A B : StarSubalgebra ℝ C) (u v : C) (S T : C →ₗ[ℝ] ℝ) : Prop :=
+  ∀ a b, Keeps A u a → Keeps B v b → star a=a → star b=b → S (a*b)=T (a*b)
+
+def Joint (A B : StarSubalgebra ℝ C) (u v : C) : Submodule ℝ C :=
+  Submodule.span ℝ {x | ∃ a b, Keeps A u a ∧ Keeps B v b ∧ x=a*b}
+
+theorem tomography (cross : Across A B) (ua : u ∈ A) (vb : v ∈ B)
+    (hu : Turn u) (hv : Turn v) {T : C →ₗ[ℝ] ℝ}
+    (hs : Sector S (u*v)) (ht : Sector T (u*v)) :
+    Table A B u v S T ↔ ∀ x ∈ Joint A B u v, S x=T x := @PROOF@
+
+def Probe (S : C →ₗ[ℝ] ℝ) (t : ℝ) (w : C) (K : ι → C) : ℝ :=
+  ∑ i, S ((1 + t • w)*(star (K i)*w*K i))
+
+noncomputable def Paired (S : C →ₗ[ℝ] ℝ) (t : ℝ) (w : C) (K : ι → C) : ℝ :=
+  t * (Probe S t w K - Probe S (-t) w K) / 2
+
+omit [StarModule ℝ C] in
+theorem contrast (t : ℝ) (w : C) (K : ι → C) :
+    Paired S t w K = t^2 * Read S w K := @PROOF@
+
+omit [Algebra ℝ C] [StarModule ℝ C] in
+theorem energy (hu : Turn u) (hg : star k = -k) :
+    u*k=k*u ↔ star (u*k)=u*k ∧ k= -(u*(u*k)) := @PROOF@
+
+omit [StarModule ℝ C] in
+theorem normalizing (hs : Full S) (cyc : ∀ a b, S (a*b)=S (b*a))
+    (hu : Turn u) (hv : Turn v) (uv : u*v=v*u)
+    (norm : ∑ i, star (K i)*K i = 1) (away : ∀ i, v*K i=K i*v)
+    {r : ℝ} (nonzero : r ≠ 0) :
+    r^2 * Read S (u*v) K = r^2 * S 1 ↔ ∀ i, u*K i=K i*u := @PROOF@
+
+theorem bridge (hs : Full S) (cyc : ∀ a b, S (a*b)=S (b*a))
+    {y r : C} (hx : Sharp x) (hz : Sharp z) (hy : Sharp y) (hr : Sharp r)
+    (a : Sandwich S x z = 0) (b : Sandwich S y r = 0)
+    (cross : Across A B) (ua : x*z ∈ A) (vb : y*r ∈ B)
+    {κ : Type*} [Fintype κ] {L : κ → C}
+    (ka : ∀ i, K i ∈ A) (lb : ∀ i, L i ∈ B)
+    (nk : ∑ i, star (K i)*K i = 1) (nl : ∑ i, star (L i)*L i = 1)
+    {t : ℝ} (pos : t ≠ 0)
+    (left : Paired S t ((x*z)*(y*r)) K = t^2 * S 1)
+    (right : Paired S t ((x*z)*(y*r)) L = t^2 * S 1) :
+    Turn (x*z) ∧ Turn (y*r) ∧ (∀ i, Keeps A (x*z) (K i)) ∧
+    (∀ i, Keeps B (y*r) (L i)) ∧
+    ∀ P Q : C →ₗ[ℝ] ℝ, Sector P ((x*z)*(y*r)) → Sector Q ((x*z)*(y*r)) →
+      (Table A B (x*z) (y*r) P Q ↔
+        ∀ c ∈ Joint A B (x*z) (y*r), P c=Q c) := @PROOF@
+
+def Noise (k x : C) : C :=
+  star k*x*k + star k*x*k - star k*k*x - x*(star k*k)
+
+def Rate (K : ι → C) (g x : C) : C :=
+  (x*g-g*x) + ∑ i, Noise (K i) x
+
+omit [Algebra ℝ C] [StarModule ℝ C] in
+theorem commuteEcho (hw : Sharp w) (h : w*k=k*w) : w*star k=star k*w := @PROOF@
+
+omit [Algebra ℝ C] [StarModule ℝ C] in
+theorem noNoise (hw : Sharp w) (h : w*k=k*w) : Noise k w=0 := @PROOF@
+
+omit [StarModule ℝ C] in
+theorem cost (cyc : ∀ a b, S (a*b)=S (b*a)) (hw : Sharp w) (k : C) :
+    S (w*Noise k w) = -S (star (w*k-k*w)*(w*k-k*w)) := @PROOF@
+
+omit [StarModule ℝ C] in
+theorem slope (cyc : ∀ a b, S (a*b)=S (b*a)) (hw : Sharp w) (K : ι → C) (g : C) :
+    S (w*Rate K g w) = -∑ i, S (star (w*K i-K i*w)*(w*K i-K i*w)) := @PROOF@
+
+omit [StarModule ℝ C] in
+theorem odd (cyc : ∀ a b, S (a*b)=S (b*a)) (hw : Sharp w)
+    (h : w*k=k*w) (d : w*x= -(x*w)) : S (w*Noise k x)=0 := @PROOF@
+
+omit [StarModule ℝ C] in
+theorem curvature (cyc : ∀ a b, S (a*b)=S (b*a)) (hw : Sharp w)
+    (h : ∀ i, w*K i=K i*w) {g : C} (hg : star g = -g) :
+    S (w*Rate K g (Rate K g w)) = -S (star (w*g-g*w)*(w*g-g*w)) := @PROOF@
+
+omit [StarModule ℝ C] in
+theorem criterion (hs : Full S) (cyc : ∀ a b, S (a*b)=S (b*a))
+    (hw : Sharp w) {g : C} (hg : star g = -g) :
+    S (w*Rate K g w) = 0 ∧ S (w*Rate K g (Rate K g w)) = 0 ↔
+      (∀ i, w*K i=K i*w) ∧ w*g=g*w := @PROOF@
+
+end Keeper504

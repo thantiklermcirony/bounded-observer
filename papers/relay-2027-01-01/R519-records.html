@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Did we keep the same part? · Bounded Observer R519</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f4ed;color:#12343b;font:16px/1.48 system-ui,sans-serif}main{max-width:1060px;margin:auto;padding:32px 26px 42px}header,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{border-bottom:1px solid #bbcac6;padding-bottom:12px;color:#536763;font-size:.85rem}h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.05;margin:.5em 0 .3em}h1{font-size:clamp(2.45rem,5.5vw,4.4rem);letter-spacing:-.04em}h2{font-size:1.65rem;margin:0 0 12px}p{margin:.55em 0 1em}.lead{max-width:74ch;font-size:1.07rem}button,input{font:inherit;cursor:pointer}button{background:transparent;border:1px solid #84998e;color:#143f43;border-radius:22px;padding:9px 15px;font-size:.89rem}button[aria-pressed=true]{background:#154b50;color:white;border-color:#154b50}button:focus-visible,input:focus-visible{outline:3px solid #dc8e27;outline-offset:3px}nav{display:flex;flex-wrap:wrap;gap:7px;margin:22px 0 15px}.grid{display:grid;grid-template-columns:1.1fr 1fr;gap:15px}section{background:white;border:1px solid #d7e0d9;border-radius:16px;padding:23px}label{font-weight:570}.control{margin:22px 0 0}input{width:100%;accent-color:#006d6b;margin:12px 0 2px;display:block}output,b,.num{font-variant-numeric:tabular-nums}output,b{color:#006661;font-weight:670}.tiny,footer{font-size:.84rem;color:#475d5b}.scale{color:#647471;font-size:.78rem}.tag{font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;font-weight:700;color:#196760;margin-bottom:10px}.bar{height:13px;border-radius:4px;background:#e7efed;margin-top:6px;overflow:hidden}.bar div{height:100%;background:#007675}#crossBar{background:#c46534}.score{margin:16px 0 12px}.result{margin-top:20px;padding:16px;border-radius:10px;background:#e4f1eb;min-height:110px}.result p{margin-bottom:0;font-size:.94rem}.result.warn{background:#fce8d4}.num{font-size:1.65rem;line-height:1.05}#path{width:100%;height:auto}svg text{font-family:system-ui,sans-serif;font-size:13px;fill:#48645e}.wide{margin-top:15px}footer{margin-top:22px}a{color:#005f5b}summary{cursor:pointer;font-weight:600}details{margin-top:15px}code{white-space:normal}hr{border:0;border-top:1px solid #d5e3df;margin:20px 0} @media(max-width:720px){.grid{grid-template-columns:1fr}main{padding:18px 14px}section{padding:17px}h1{font-size:2.7rem}.score{margin-top:10px}}
+</style></head>
+<body><main>
+<header><strong>BOUNDED OBSERVER &nbsp; / &nbsp; R519</strong><span>Calculated example &nbsp; · &nbsp; No laboratory data</span></header>
+<h1>Did we keep the same part?</h1>
+<p class="lead">Both labs have a clock that changes one part of a four-level system and leaves the other alone. Both pass every local clock test. To check what travels between them, send two copies of the same preparation.</p>
+<nav aria-label="Example settings">
+<button data-i="0">Same part</button><button data-i="1">Slow exchange</button><button data-i="2">Link follows the change</button><button data-i="3">Erased in transit</button></nav>
+<div class="grid"><section>
+<div class="tag">01 &nbsp; Experiment</div><h2>Change the second lab</h2>
+<div class="control"><div class="line"><label for="angle">Exchange of roles</label><output id="ad" for="angle"></output></div>
+<input id="angle" type="range" min="0" max="90" value="90"><div class="line scale"><span>Unchanged</span><span>Fully swapped</span></div></div>
+<div class="control"><div class="line"><label for="follow">Change carried by the link</label><output id="fd" for="follow"></output></div>
+<input id="follow" type="range" min="0" max="100" value="0"><div class="line scale"><span>Link stays fixed</span><span>Follows the lab</span></div></div>
+<div class="control"><div class="line"><label for="keep">Chance a copy survives</label><output id="kd" for="keep"></output></div>
+<input id="keep" type="range" min="0" max="100" value="100"><div class="line scale"><span>Erase every copy</span><span>Keep every copy</span></div></div>
+<hr><p class="tiny">On route A, average away the active part before sending. On route B, send first and average at arrival. Compare the two outputs at arrival. Use independent random choices for each copy.</p>
+</section>
+<section><div class="tag">02 &nbsp; Predicted readings</div><h2>Compare the routes</h2>
+<div class="score"><div class="line">Both copies take one route <b id="same"></b></div><div class="bar"><div id="sameBar"></div></div></div>
+<div class="score"><div class="line">One copy takes each route <b id="cross"></b></div><div class="bar"><div id="crossBar"></div></div></div>
+<div class="line scale"><span>0</span><span>Mean sign</span><span>0.40</span></div>
+<hr><div class="line">Squared mismatch <strong class="num" id="mismatch"></strong></div>
+<div id="verdict" class="result" aria-live="polite"><strong id="head"></strong><p id="msg"></p></div>
+</section></div>
+<section class="wide"><div class="tag">03 &nbsp; A longer journey</div><h2>Small changes can add up</h2>
+<p>Compare each lab directly with the first. The curve holds survival at 100% to isolate changes in the part being carried. The two upper controls change its shape.</p>
+<div class="line"><label for="legs">Number of equal steps</label><output id="nd" for="legs"></output></div><input type="range" id="legs" min="0" max="8" step="1" value="8">
+<svg id="path" viewBox="0 0 640 155" role="img" aria-label="Mean comparison sign from the first lab to later labs">
+<path d="M53 23H625M53 79H625M53 135H625" stroke="#c9d9d6" fill="none"/>
+<text x="10" y="27">0.40</text><text x="10" y="83">0.325</text><text x="10" y="139">0.25</text>
+<polyline id="curve" fill="none" stroke="#0d6d6a" stroke-width="3.5" stroke-linejoin="round"/>
+<circle id="end" cx="625" cy="135" r="5" fill="#bc5522"/></svg>
+<div class="line"><span>Loss for one step &nbsp; <b id="step"></b></span><span>Loss across the journey &nbsp; <b id="total"></b></span></div>
+<details><summary>How the numbers are calculated</summary>
+<p>For a partial swap, let t be the angle left after accounting for the link. The model replaces each lost copy by the maximally mixed state. The chance of survival is p. The same-route sign mean is ¼ + 0.15p² and the cross-route mean is ¼ + 0.15p² cos⁴(t). The mismatch is twice their difference. A plus sign has probability (1 + mean)/2.</p>
+<p>A 90° partial swap exchanges the two parts completely. The angle parametrizes a matrix operation. It measures no distance in physical space. For n equal steps the single-step loss with full survival is 0.15(1 − cos⁴(t/n)). The graph connects the sampled lab comparisons. Values are rounded.</p></details>
+</section>
+<footer><a href="Draft-R519/Transport.md">Proof and assumptions</a><a href="Where-we-stand-R519.md">The direction of the project</a><span>Daniel John Murray · 31 December 2026</span></footer></main>
+<script>
+const el=id=>document.getElementById(id),show=(id,v)=>el(id).textContent=v;
+const options=[[0,0,100,8],[90,0,100,8],[90,100,100,8],[90,0,0,8]],keys=['angle','follow','keep','legs'];
+const buttons=[...document.querySelectorAll('button')];
+function draw(){
+const values=keys.map(k=>Number(el(k).value)),[a,f,k,m]=values,n=2**m,t=a*(100-f)*Math.PI/18000,p=k/100;
+show('ad',a+'°');show('fd',f+'%');show('kd',k+'%');show('nd',n);
+el('legs').setAttribute('aria-valuetext',n+' steps');
+buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(options[i].every((v,j)=>v===values[j]))));
+let same=.25+.15*p*p,cross=.25+.15*p*p*Math.cos(t)**4;
+for(const [name,x] of Object.entries({same,cross})){show(name,x.toFixed(6));el(name+'Bar').style.width=250*x+'%'}
+show('mismatch',(2*(same-cross)).toFixed(8));
+el('verdict').classList.toggle('warn',k===0||t!==0);
+const [head,msg]=k===0?['Agreement after erasure','Both routes always return a neutral record. The match tells us nothing about which part survived.']:t===0?['The routes match',a>0?'The link carries the same exchange as the second lab. What agrees is the relationship across the link.':'The two routes protect the same part. Compare this with the erasure example.']:['The routes differ','The labs pass their local tests, but the link does not carry the full change. A weak signal can hide the difference after rounding.'];
+show('head',head);show('msg',msg);
+let loss=x=>.15*(1-Math.cos(x)**4),pts=[];
+for(let i=0;i<=n;i++)pts.push((53+572*i/n)+','+(23+112*loss(i*t/n)/.15));
+el('curve').setAttribute('points',pts.join(' '));el('end').setAttribute('cy',23+112*loss(t)/.15);
+show('step',loss(t/n).toFixed(8));show('total',loss(t).toFixed(8));
+}
+buttons.forEach((b,i)=>b.onclick=()=>{keys.forEach((k,j)=>el(k).value=options[i][j]);draw()});
+keys.forEach(k=>el(k).oninput=draw);draw();
+</script></body></html>

@@ -1,0 +1,173 @@
+import InsideKernel.Skeleton
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+
+import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Module
+import Mathlib.Tactic.NormNum
+
+namespace Inside536.Orbit
+open InsideKernel.Reconstruction Matrix
+open scoped Matrix.Norms.L2Operator
+
+variable {M : Type*} [Monoid M] [StarMul M] {n : ℕ}
+
+theorem unitStep (Q : QuantumWeb M n) (g : M) (hg : star g * g = 1) :
+    Q.act g ∈ Matrix.unitaryGroup (Fin n) ℂ := @PROOF@
+
+theorem late (Q : QuantumWeb M n) (g : M) (hg : star g * g = 1)
+    (test : Matrix (Fin n) (Fin n) ℂ → ℝ) (h : Continuous test)
+    (a : ℝ) (ha : a < test 1) (T : ℕ) :
+    ∃ k > T, a < test (Q.act (g^k)) := @PROOF@
+
+theorem selected (Q : QuantumWeb M n) (g : M) (hg : star g * g = 1)
+    (available mark : Matrix (Fin n) (Fin n) ℂ → ℝ)
+    (hav : Continuous available) (hm : Continuous mark)
+    (v a : ℝ) (hv : v < available 1) (ha : mark 1 < a * available 1)
+    (T : ℕ) :
+    ∃ k > T, v < available (Q.act (g^k)) ∧
+      mark (Q.act (g^k)) < a * available (Q.act (g^k)) := @PROOF@
+
+theorem noRise (Q : QuantumWeb M n) (g : M) (hg : star g * g = 1)
+    (available mark : Matrix (Fin n) (Fin n) ℂ → ℝ)
+    (hav : Continuous available) (hm : Continuous mark)
+    (initial : 0 < available 1) (k : ℕ) (live : 0 < available (Q.act (g^k)))
+    (order : ∀ i j : ℕ, i ≤ j → 0 < available (Q.act (g^i)) →
+      0 < available (Q.act (g^j)) →
+      mark (Q.act (g^i)) / available (Q.act (g^i)) ≤
+      mark (Q.act (g^j)) / available (Q.act (g^j))) :
+    mark (Q.act (g^k)) / available (Q.act (g^k)) = mark 1 / available 1 := @PROOF@
+
+theorem finiteLaw (W : M → ℂ) (law : Law W) :
+    ∃ (d : ℕ) (Q : QuantumWeb M d), (∀ j, (Q.act j).trace = W j) ∧
+    ∀ (g : M), star g * g = 1 →
+    ∀ (a p : Matrix (Fin d) (Fin d) ℂ → ℝ), Continuous a → Continuous p →
+    ∀ v r : ℝ, v < a 1 → p 1 < r * a 1 →
+    ∀ T : ℕ, ∃ k > T, v < a (Q.act (g^k)) ∧ p (Q.act (g^k)) < r * a (Q.act (g^k)) := @PROOF@
+
+end Inside536.Orbit
+
+namespace Inside536.Web
+open InsideKernel.Reconstruction Matrix
+
+def line : Links ℤ where
+  Hom _ _ := Unit
+  id _ := ()
+  comp _ _ := ()
+  echo _ := ()
+  id_comp _ := rfl
+  comp_id _ := rfl
+  assoc _ _ _ := rfl
+  echo_echo _ := rfl
+  echo_comp _ _ := rfl
+
+noncomputable def records : RecordWeb line (fun _ => 1) where
+  act _ := 1
+  act_id _ := rfl
+  act_comp _ _ := by simp
+  act_echo _ := by simp
+
+theorem everyFinitePart :
+    ∀ F : Finset ℤ, Law (anyStep (L := line.sub F) (fun _ _ => 1)) := @PROOF@
+
+def move (k : ℤ) := k + 1
+def undo (k : ℤ) := k - 1
+def read (k : ℤ) : ℕ := if 0 ≤ k then 1 else 0
+
+theorem inverse (k : ℤ) : undo (move k) = k ∧ move (undo k) = k := @PROOF@
+
+theorem growth (k : ℤ) : read k ≤ read (move k) := @PROOF@
+
+theorem strict : read (-1) < read (move (-1)) := @PROOF@
+
+end Inside536.Web
+
+namespace Inside536.Pieces
+open scoped RealInnerProductSpace
+open Finset
+
+variable {H K : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+    [NormedAddCommGroup K] [InnerProductSpace ℝ K]
+
+theorem defectSum (R : H → H) (C : H → K)
+    (pass : ∀ x y, ⟪C x,C y⟫ + ⟪R x,R y⟫ = ⟪x,y⟫)
+    (x y : H) (n : ℕ) :
+    (∑ j ∈ range n, ⟪C (R^[j] x),C (R^[j] y)⟫) + ⟪R^[n] x,R^[n] y⟫ = ⟪x,y⟫ := @PROOF@
+
+omit [InnerProductSpace ℝ H] in
+theorem noCircle (R : H → H) (S : H → H)
+    (tail : ∀ x, x ≠ 0 → ∃ n : ℕ, ‖S^[n] x‖ < ‖x‖)
+    (agree : ∀ x, ‖R x‖ = ‖x‖ → R x = S x)
+    (x : H) (flat : ∀ n : ℕ, ‖R^[n] x‖ = ‖x‖) : x = 0 := @PROOF@
+
+def stitch {E : Type*} (up down : ℕ → E) : ℤ → E
+  | Int.ofNat i => up i
+  | Int.negSucc i => down i
+
+theorem advance {E : Type*} (a b c d : ℕ → E)
+    (right : ∀ k, c (k+1) = a k) (left : ∀ k, d k = b (k+1)) (cross : c 0 = b 0)
+    (j : ℤ) : stitch c d (j+1) = stitch a b j := @PROOF@
+
+theorem sameStep (u v : H) (join : H → K)
+    (isom : ∀ x, ‖join x‖ = ‖x‖) (R : K → K)
+    (closed : ‖v‖ = ‖u‖) (kept : ‖R (join u)‖ = ‖join u‖)
+    (compressed : ⟪join v, R (join u)⟫ = ⟪v,v⟫) :
+    R (join u) = join v := @PROOF@
+
+omit [NormedAddCommGroup H] [InnerProductSpace ℝ H] [NormedAddCommGroup K] [InnerProductSpace ℝ K] in
+theorem markedStep {I : Type*} (Q : I → H → H) (S : I → K → K)
+    (J : H → K) (h : List I → H) (k : List I → K)
+    (start : k [] = J (h [])) (n : ℕ)
+    (a : ∀ l : List I, l.length < n → ∀ i, h (i::l) = Q i (h l))
+    (b : ∀ l : List I, l.length < n → ∀ i, k (i::l) = S i (k l))
+    (c : ∀ l : List I, l.length < n → ∀ i, S i (J (h l)) = J (Q i (h l)))
+    (l : List I) (short : l.length ≤ n) : k l = J (h l) := @PROOF@
+
+theorem reversalGap (a b d e : ℝ)
+    (prior : a ≥ 23/40 - e) (later : b ≤ 17/40 + e)
+    (margin : e < 3/40) (rise : 0 ≤ d) (fit : d = b - a) : False := @PROOF@
+
+end Inside536.Pieces
+
+namespace Inside536.Copies
+open Finset
+
+theorem pairLoss (a b c : ℝ) (x y : ℝ) (overlap : c ≤ x + y)
+    (pos : 0 ≤ c) (left : x^2 ≤ a) (right : y^2 ≤ b) :
+    c^2 ≤ 2*(a+b) := @PROOF@
+
+theorem crossCut (a b : ℕ → ℝ) (m : ℕ) (c : ℝ)
+    (h : ∀ i < m, c^2 ≤ 2*(a i + b i)) :
+    (m : ℝ)*c^2 ≤ 2*((∑ i ∈ range m, a i)+(∑ i ∈ range m, b i)) := @PROOF@
+
+theorem rateBound (m : ℕ) (c cost : ℝ) (a b : ℕ → ℝ)
+    (h : ∀ i < m, c^2 ≤ 2*(a i + b i))
+    (cap : (∑ i ∈ range m, a i)+(∑ i ∈ range m, b i) ≤ cost) :
+    (m : ℝ)*c^2 ≤ 2*cost := @PROOF@
+
+theorem finiteWhole (c cost : ℝ) (pos : 0 < c)
+    (returns : ∀ T : ℕ, ∃ m > T, (m : ℝ)*c^2 ≤ 2*cost) : False := @PROOF@
+
+end Inside536.Copies
+
+namespace Inside536.Source
+
+theorem twoCeiling (p x : ℝ) (p0 : 0 ≤ p) (x0 : 0 ≤ x)
+    (budget : p * (5/27 + (4/9) * x) ≤ 1/6) : p ≤ 9/10 := @PROOF@
+
+theorem threeCeiling (p x : ℝ) (p0 : 0 ≤ p) (x0 : 0 ≤ x)
+    (budget : p * (19/81 + (8/27) * x) ≤ 1/6) : p ≤ 27/38 := @PROOF@
+
+theorem twoAttained :
+    ((9:ℝ)/10)*(5/27) = 1/6 ∧ ((9:ℝ)/10)*(11/27)+1/20 = 5/12 := @PROOF@
+
+theorem threeAttained :
+    ((27:ℝ)/38)*(19/81) = 1/6 ∧ ((27:ℝ)/38)*(31/81)+11/76 = 5/12 := @PROOF@
+
+theorem positiveThree :
+    (1:ℝ)/4 = (8/27)*(27/32) ∧ (0:ℝ) ≤ 27/32 ∧ (27:ℝ)/32 ≤ 1 := @PROOF@
+
+end Inside536.Source
+

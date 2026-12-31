@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When two instruments look identical · R516</title>
+<style>
+:root{--ink:#142e36;--mut:#425c60;--sea:#046253;--rust:#9a3a15;--line:#c1cec8;--paper:#f9faf5;--ice:#e5efeb}
+*{box-sizing:border-box}body{font:17px/1.53 system-ui, sans-serif;color:var(--ink);background:var(--paper);margin:0}main{width:min(960px,92%);margin:auto;padding:2em 0 3em}
+header,footer,.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer{border-block:1px solid var(--line);padding:12px 0}header,small,.label{font:600 13px/1.55 system-ui;letter-spacing:.06em;text-transform:uppercase}h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance}h1{font-size:clamp(40px,6.6vw,67px);letter-spacing:-.04em;margin:30px 0 16px}h2{font-size:clamp(28px,4vw,38px);margin:8px 0 15px;letter-spacing:-.025em}p{max-width:76ch;margin:.6em 0 1em}a{color:var(--sea);text-underline-offset:4px}output,strong,td{font-variant-numeric:tabular-nums}.lead{font:21px/1.48 Georgia,serif;max-width:68ch}
+.panel{background:var(--ice);padding:clamp(16px,3.3vw,32px);margin:26px 0 18px;border-top:4px solid var(--sea)}input{accent-color:var(--sea);width:100%;min-height:30px;cursor:pointer}button{cursor:pointer;padding:7px 12px;border:1px solid var(--sea);color:var(--sea);background:transparent;font:inherit;border-radius:3px}button:hover,button[aria-pressed=true]{background:var(--sea);color:white}
+.score{display:grid;grid-template-columns:1fr 1fr;margin:20px 0 12px;gap:18px}.score>div{border-top:1px solid var(--line);padding-top:15px}.score strong{display:block;font-size:clamp(26px,5vw,48px);font-weight:550;letter-spacing:-.04em}.sea{color:var(--sea)}.rust{color:var(--rust)}.line{height:12px;background:#c9dad6;margin:9px 0 13px}.line i{display:block;background:currentColor;height:100%}section{margin:35px 0;padding-top:24px;border-top:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:16px}th,td{border-bottom:1px solid var(--line);text-align:right;padding:10px 4px}th:first-child,td:first-child{text-align:left}small{color:var(--mut)}.notes{font-size:15px;color:var(--mut)}footer{font-size:15px}
+@media(max-width:540px){body{font-size:16px}.lead{font-size:19px}.score{gap:12px}.score .label{display:block;height:3.3em}.row{gap:7px}table{font-size:14px}button{font-size:15px}header{font-size:12px}}
+</style></head>
+<body><main>
+<header><span>Bounded Observer &nbsp; / &nbsp; R516</span><span>Interactive research note</span></header>
+<h1>When two instruments look identical</h1>
+<p class="lead">Five sources. Every one of their 125 ordered three-input tests gives the same answers in two different worlds. One extra comparison can tell those worlds apart.</p>
+<p>In the first world the device stays fixed. In the second it switches between two equally likely configurations before each trial. Compare sources 2 and 3. Both worlds give a plus sign 75% of the time. Now repeat the comparison with two fresh records <em>before</em> the device can switch again.</p>
+<div class="panel">
+<div class="row"><label for="drift"><b>Strength of the hidden change</b></label><output id="amount" for="drift">100%</output></div>
+<input id="drift" type="range" min="0" max="100" value="100">
+<div class="row"><button data-n="0">None</button><button data-n="50">Half</button><button data-n="100">Full change</button></div>
+<p class="notes">In the switching device, the two configurations give a plus sign <b id="low"></b> and <b id="high"></b> of the time. Their average stays at 75%.</p>
+<h2>Will the two signs agree?</h2>
+<div class="score" aria-live="polite">
+<div class="sea"><span class="label">Fixed device</span><strong>62.50%</strong><div class="line"><i style="width:62.5%"></i></div></div>
+<div class="rust"><span class="label">Switching device</span><strong id="same">75.00%</strong><div class="line"><i id="bar"></i></div></div>
+</div>
+<div id="gap"></div></div>
+<p>At full change, one configuration always gives plus and the other gives a fair split. The second comparison reveals the common influence. Redrawing the configuration independently between comparisons would erase the difference.</p>
+<section><small>01 &nbsp; The sixth source</small>
+<h2>Could one more button expose the switch?</h2>
+<p>Yes. Add source 4, the missing label in the five-source model. Apply the same change to it and restore its direction to unit length. Here is one of the new comparisons, using just two inputs.</p>
+<table><thead><tr><th>Chance of plus</th><th class="sea">Fixed</th><th class="rust">Switching</th></tr></thead>
+<tbody><tr><td>Sources 2 and 3</td><td>75.000%</td><td>75.000%</td></tr>
+<tr><td>Sources 2 and 4</td><td id="ideal"></td><td id="rival"></td></tr></tbody></table>
+<p class="notes">This example uses a particular deformation. The <a href="Draft-R516/Six.md">six-source theorem</a> covers the specified comparison laws with arbitrary variation between trials. Matching the entire table exactly fixes all comparison histories in the generated sector. <a href="Draft-R516/Stability.md">Finite precision</a> requires its own argument.</p>
+<details><summary>How the numbers are calculated</summary><p>Let h be the slider fraction. In the two configurations the sign means for sources 2 and 3 are (1 ± h)/2. A sign with mean g matches an independent copy with probability (1 + g²)/2. Averaging gives 5/8 + h²/8. The change replaces the dot product of axes 2 and 3 by ±h and keeps all other axis products fixed. After normalization the dot products of 2 and 4 are (3 ± 4h)/√(169 ± 24h). A dot product d gives plus probability (3 + d)/4.</p></details>
+</section>
+<section><small>02 &nbsp; A prospective test</small>
+<h2>Does choosing a pair change what gets sampled?</h2>
+<p>Prepare records 2, 4 and 5, then randomly choose a pair. Score one point for plus on 2 with 4, plus on 4 with 5, or minus on 2 with 5. Under the specified associative comparison laws the expected score cannot exceed two thirds if the choice leaves the sampled circumstances unchanged. The six-source table gives 70%.</p>
+<div class="panel">
+<div class="row"><label for="selection"><b>Allowed shift in the sampled distribution</b></label><output id="eps" for="selection"></output></div>
+<input type="range" value="0" id="selection" min="0" max="100" aria-describedby="selectionNote">
+<div class="row notes"><span>Same distribution</span><span>1/15 total variation</span></div>
+<div class="score" aria-live="polite">
+<div class="sea"><span class="label">Associative ceiling</span><strong id="ceiling"></strong></div>
+<div class="rust"><span class="label">Ideal target</span><strong>70.00%</strong></div></div>
+<div id="selectionNote"></div></div>
+<p class="notes">The shift is a total variation distance from one reference distribution. At 1/15, even a three-label classical comparator can reproduce the whole pair table. With zero shift, <b>1,451 hits in 2,122 trials</b> would reject the specified model at the 5% level. This is a <a href="R516-selection.md">proposed experiment</a>. That cutoff requires the sampling and device conditions stated in the protocol.</p>
+</section>
+<section><small>03 &nbsp; A separate check on real instruments</small>
+<h2>What survives when signal levels disappear?</h2>
+<p>A retrospective analysis of <a href="https://doi.org/10.5281/zenodo.24350658">Máté Róbert’s IBM Kingston records</a> discarded absolute levels and row order while retaining which readings shared a row. The assigned bits were deliberately prepared and read in the same circuit.</p>
+<table><thead><tr><th>Hits out of 120</th><th>Standard</th><th>Energy matched</th></tr></thead>
+<tbody><tr><td>Joint ranks, column</td><td><b>110</b></td><td><b>109</b></td></tr><tr><td>One channel alone</td><td>95</td><td>98</td></tr><tr><td>Joint ranks, row</td><td>62</td><td>61</td></tr></tbody></table>
+<p class="notes">The initial binary test was inconclusive. The rank rule was chosen after inspection and keeps the recorded axes. Each campaign had 40 jobs with three channels. Both used the same device and day. A shared classical fluctuation can generate the effect. The archive did not run the six-source test.</p></section>
+<footer><a href="Where-we-stand-R516.md">Assumptions and verdict</a><a href="Draft-R516/Kingston.md">Readout analysis</a><a href="Draft-R516/README.md">Research guide</a></footer>
+<script>
+const el=id=>document.getElementById(id),range=el("drift"),pct=(x,d=2)=>(100*x).toFixed(d)+"%";
+function refresh(){
+ const h=+range.value/100,s=.625+.125*h*h;
+ el("amount").textContent=pct(h,0);
+ el("low").textContent=pct(.75-.25*h);el("high").textContent=pct(.75+.25*h);
+ el("same").textContent=pct(s);el("bar").style.width=pct(s,6);
+ el("gap").textContent="Difference of "+(12.5*h*h).toFixed(3)+" percentage points";
+ const d=x=>(3+4*x)/Math.sqrt(169+24*x);
+ el("ideal").textContent=pct((3+d(0))/4,3);
+ el("rival").textContent=pct((3+(d(h)+d(-h))/2)/4,3);
+ document.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.n===range.value));
+}
+range.oninput=refresh;document.querySelectorAll("button").forEach(b=>b.onclick=()=>{range.value=b.dataset.n;refresh()});refresh();
+function updateSelection(){
+ const eps=Number(el("selection").value)/1500,cap=2/3+eps/2;
+ el("eps").textContent=pct(eps,3);el("ceiling").textContent=pct(cap);
+ el("selectionNote").textContent=eps===1/15?"The gap has closed. The pair table alone can be imitated.":"The two scores are separated by "+(100*(.7-cap)).toFixed(3)+" percentage points.";
+}
+el("selection").oninput=updateSelection;updateSelection();
+</script></main></body></html>

@@ -1,8 +1,10 @@
 # Lean proof directory
 
-**1945 source files · 21,397 public theorems and lemmas · 19 private helpers**
+**2100 source files · 22,676 public theorems and lemmas · 19 private helpers**
 
 Find a precise statement, see which programme claims cite it, and identify its workflow or local checks. Every declaration link opens its first line. Read the premises in the source before using the result.
+
+[R501–R545 · What can a record tell us about the next trial?](relay501.md) · [45 guides and checks](relay501.md#guides-and-checks) · [R545 history comparisons](../papers/relay-2027-01-01/Draft-R545/Paths.md) · [Study index](../registry/studies-R501-R545.json)
 
 [R452–R500 · Records, references and feedback](relay452.md) · [49 studies and reports](relay452.md#guides-and-checks) · [R500 written theorem](../papers/relay-2026-12-31/Draft-R500/Feedback.md) · [Formal scope](../papers/relay-2026-12-31/Draft-R500/Kernels.md) · [R412–R500 file index](../registry/studies-R412-R500.json)
 
@@ -33,6 +35,8 @@ Find a precise statement, see which programme claims cite it, and identify its w
 | When does a composition law have an additive coordinate? | [`lawful`](../formal/BoundedObserver/Existence/Chart.lean#L166) |
 | What assumptions fix passage time in the rescue model? | [`normal_form_passage_time`](../formal/RescueWindow.lean#L920) |
 | How does the One Law constrain a web of records? | [`one_law_everywhere`](../papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L321) |
+| When do agreeing unitary orbits stay equal? | [`equal_forever`](../papers/relay-2027-01-01/Draft-R545/Archive.lean#L72) |
+| Why does shifting a path preserve the approximation error? | [`shifted_error`](../papers/relay-2027-01-01/Draft-R545/Archive.lean#L24) |
 | How does merging two feedback messages affect the squared posterior mean? | [`coarse`](../papers/relay-2026-12-31/Draft-R500/Quality.lean#L25) |
 | How does the weight bound survive a determinant permutation? | [`telescope`](../papers/relay-2026-12-31/Draft-R496/Degree.lean#L27) |
 | When does disturbance give the distance between notes? | [`how_far_you_are`](../papers/from-inside-2026-12-17/formal/FromInside/AnyShape.lean#L632) |
@@ -183,6 +187,7 @@ Find a precise statement, see which programme claims cite it, and identify its w
 | [R363–R411 · What can a finite observer establish?](relay363.md) | 137 | 1159 | 0 | [Guides and checks](relay363.md#guides-and-checks) |
 | [R412–R451 · The instrument and the observer](relay412.md) | 77 | 537 | 0 | [Guides and checks](relay412.md#guides-and-checks) |
 | [R452–R500 · Records, references and feedback](relay452.md) | 116 | 1201 | 0 | [Guides and checks](relay452.md#guides-and-checks) |
+| [R501–R545 · What can a record tell us about the next trial?](relay501.md) | 155 | 1279 | 0 | [Guides and checks](relay501.md#guides-and-checks) |
 | [IDA · Value of an additional observation](idalab.md) | 15 | 110 | 0 | [Assumptions and replay](../apps/ida-lab/README.md) |
 
 The [programme ledger](../docs/claims.md) has 507 claims. Of these, 51 refer explicitly to 163 distinct declarations. [The crosswalk](claims.md) retains the difference between full and partial coverage. Uncited lemmas can still support a cited result. Link echo and IDA have separate checks outside the ledger.
@@ -193,6 +198,7 @@ Search by a name fragment, module, claim identifier or words from a source comme
 
 ```sh
 python proofs/build_index.py --find gravity
+python proofs/build_index.py --find Inside545
 python proofs/build_index.py --find Quality500
 python proofs/build_index.py --find Record308.pauli_bound
 python proofs/build_index.py --find Cycle325.three_lengths

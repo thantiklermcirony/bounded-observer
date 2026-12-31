@@ -1,0 +1,174 @@
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
+
+namespace Inside526.Link
+
+open Finset
+variable {I : Type} [Fintype I]
+
+theorem edge (P : I → I → ℝ) (h : I → ℝ) (b : ℝ)
+    (pos : ∀ i j, 0 ≤ P i j)
+    (rng : ∀ i j, |h i - h j| ≤ b) :
+    |(∑ i, (∑ j, P i j) * h i) - ∑ j, (∑ i, P i j) * h j| ≤
+    b * ∑ i, ∑ j, (if h i = h j then 0 else P i j) := @PROOF@
+
+theorem walk (x e : ℕ → ℝ) (b : ℝ) (n : ℕ)
+    (step : ∀ j < n, |x j - x (j+1)| ≤ b * e j) :
+    |x 0 - x n| ≤ b * ∑ j ∈ range n, e j := @PROOF@
+
+theorem centered (p h g f : I → ℝ) (a b C : ℝ)
+    (norm : ∑ i, p i = 1) (dif : ∀ i, h i - g i = f i - a)
+    (test : |(∑ i, p i * h i) - ∑ i, p i * g i| ≤ b * C) :
+    |(∑ i, p i * f i) - a| ≤ b * C := @PROOF@
+
+theorem diagnostic (p C : ℝ) (bound : |p - 17/20| ≤ 19/20*C)
+    (low : p ≤ 3/4) : 2 ≤ 19*C := @PROOF@
+
+theorem swivel (x C : ℝ) (bd : |x - (-x)| ≤ 2*C) :
+    |x| ≤ C := @PROOF@
+
+end Inside526.Link
+
+namespace Inside526.Tag
+
+open Finset
+variable {I E : Type} [Fintype I] [NormedAddCommGroup E]
+
+theorem marginal [DecidableEq I] (P : I → I → E) (i : I) :
+    ‖(∑ j, P i j) - ∑ j, P j i‖ ≤
+    (∑ j, if i = j then 0 else ‖P i j‖) + ∑ j, if j = i then 0 else ‖P j i‖ := @PROOF@
+
+theorem edge [DecidableEq I] (P : I → I → E) :
+    (∑ i, ‖(∑ j, P i j) - ∑ j, P j i‖) ≤
+    2 * ∑ i, ∑ j, if i = j then 0 else ‖P i j‖ := @PROOF@
+
+theorem chain (X : ℕ → I → E) (e : ℕ → ℝ) (n : ℕ)
+    (cost : ∀ j < n, (∑ i, ‖X j i - X (j+1) i‖) ≤ 2*e j) :
+    (∑ i, ‖X 0 i - X n i‖) ≤ 2 * ∑ j ∈ range n, e j := @PROOF@
+
+theorem floor (p q w : ℝ) :
+    (p+q)^2 - 4*w^2 = (p-q)^2 + 4*(p*q-w^2) := @PROOF@
+
+theorem step (x y d v t : ℝ)
+    (relation : x-y = d*(1-x*y)) (visibility : v^2 + d^2 = 1)
+    (transverse : t = v*(1-x*y)) :
+    (1-x*y-v*t)/2 = d*(x-y)/2 := @PROOF@
+
+theorem increment (x d : ℝ) (pos : 0 < 1 - d*x) :
+    x - (x-d)/(1-d*x) = d*(1-x*((x-d)/(1-d*x))) := @PROOF@
+
+theorem ends (d z : ℝ) :
+    (1-z)/2 + d*(z-(-z))/2 + (1-z)/2 = d + (1-d)*(1-z) := @PROOF@
+
+theorem excess (d r : ℝ) (pos : 0 ≤ r) (hd : d ≤ 1) :
+    (1-d)*(1-(1-r)/(1+r)) ≤ 2*(1-d)*r := @PROOF@
+
+theorem forced (u slack mass : ℝ) (hu : 0 < u) (hm : 0 ≤ mass)
+    (bound : u*mass ≤ slack) (tight : slack = 0) : mass = 0 := @PROOF@
+
+theorem obstruction (x : ℕ → ℝ) (L : ℕ) (a : x 0 = 1) (b : x L = 0)
+    (next : ∀ j < L, x j = 1 → x (j+1) = 1) : False := @PROOF@
+
+end Inside526.Tag
+
+namespace Inside526.Finite
+
+def force (v x y s t : ℝ) := s*y-v*x*t
+def key (v x y s t : ℝ) := s*t+v*x*y
+
+theorem circle (v x y s t : ℝ) (unit : y^2+t^2=1) :
+    (force v x y s t)^2 + (key v x y s t)^2 = s^2 + v^2*x^2 := @PROOF@
+
+theorem forward (v x y z s t u : ℝ)
+    (still : force v x y s t = -force v x z s u) :
+    s*(key v x y s t + key v x z s u) = (s^2 + v^2*x^2)*(t+u) := @PROOF@
+
+theorem conserved (v x y z s t u : ℝ) (a : 0 < s) (b : 0 < t+u)
+    (hy : y^2+t^2=1) (hz : z^2+u^2=1)
+    (still : force v x y s t = -force v x z s u) :
+    key v x y s t = key v x z s u ∧ 0 < key v x y s t := @PROOF@
+
+theorem diagonal (v x s : ℝ) (unit : x^2+s^2=1) (le : v ≤ 1) :
+    v ≤ key v x x s s := @PROOF@
+
+theorem speed (v x y s t k w : ℝ) (unit : x^2+s^2=1)
+    (unit2 : y^2+t^2=1) (start : v^2-k^2=v^2*w^2) (same : key v x y s t=k) :
+    (force v x y s t)^2 = v^2*w^2+(1-v^2)*s^2 := @PROOF@
+
+end Inside526.Finite
+
+namespace Inside526.Plane
+
+open Finset
+variable {I : Type} [Fintype I]
+
+theorem pathForm (w : I → I → ℝ) (z l q : I → ℝ) (symm : ∀ i j, w i j = w j i)
+    (field : ∀ i, ∑ j, w i j * z j = l i*z i) :
+    2*((∑ i, l i * (z i*q i)^2) -
+      ∑ i, ∑ j, w i j * (z i*q i) * (z j*q j)) =
+      ∑ i, ∑ j, w i j * z i * z j * (q i-q j)^2 := @PROOF@
+
+theorem codim (Q : (I → ℝ) → ℝ) (x y : I → ℝ) (a b : ℝ)
+    (cut : ∀ u v : ℝ, a*u+b*v = 0 → 0 ≤ Q (fun i => u*x i + v*y i))
+    (neg : ∀ u v : ℝ, (fun i => u*x i + v*y i) ≠ 0 →
+      Q (fun i => u*x i + v*y i) < 0) :
+    ∃ u v : ℝ, (u ≠ 0 ∨ v ≠ 0) ∧ (fun i => u*x i + v*y i) = 0 := @PROOF@
+
+theorem inside (s t w x y : ℝ) (lb : -t ≤ w) (ub : w ≤ t)
+    (even : x + t*y ≤ s ∧ x - t*y ≤ s) : x + w*y ≤ s := @PROOF@
+
+end Inside526.Plane
+
+namespace Inside526.Support
+
+open Finset
+variable {I : Type} [Fintype I]
+
+noncomputable def budget (p v : I → ℝ) : ℝ := 1 + ∑ i, |v i| / p i
+
+theorem available (p v : I → ℝ) (pos : ∀ i, 0 ≤ p i) :
+    0 < budget p v := @PROOF@
+
+theorem preserve (p v : I → ℝ) (pos : ∀ i, 0 ≤ p i)
+    (zero : ∀ i, p i = 0 → v i = 0)
+    (t : ℝ) (small : |t| ≤ 1 / budget p v) (i : I) :
+    (p i = 0 ∧ p i + t*v i = 0) ∨ (0 < p i ∧ 0 < p i + t*v i) := @PROOF@
+
+theorem linear (p v w : I → ℝ) (b t : ℝ)
+    (base : ∑ i, w i * p i = b) (dir : ∑ i, w i * v i = 0) :
+    ∑ i, w i * (p i + t*v i) = b := @PROOF@
+
+theorem moves (p t : ℝ) (a : 0 < p) (b : p < 1) (c : 0 < t) :
+    p - t*(p*(1-p)) < p ∧ p < p + t*(p*(1-p)) := @PROOF@
+
+end Inside526.Support
+
+namespace Inside526.Menu
+
+theorem ladder (x y z w v t : ℝ) :
+    20*x + 20*y - 3*t =
+      10*(2*x-y) + 15*(2*y-z) + 6*(2*z-w) + 3*(2*w-v) + 3*(v+z-t) := @PROOF@
+
+theorem cancellation (x y z w v a b c d e h loss : ℝ) :
+    loss + 20*(x+a) + 30*(y+b) + 15*(z+c) + 6*(w+d) + 3*(v+e) + 3*h
+      - (loss + 20*a + 20*b) - 10*(2*x+b) - 15*(2*y+c) -
+        6*(2*z+d) - 3*(2*w+e) - 3*(v+z+h) = 0 := @PROOF@
+
+theorem counts (k b₁ b₂ b₄ b₈ b₁₆ b₂₀ t₂ t₄ t₈ t₁₆ t₂₀ : ℕ)
+    (n₁ : b₁ = 4*k) (n₂ : b₂ = 4*k + t₂)
+    (n₄ : b₄ = t₄) (n₈ : b₈ = t₈) (n₁₆ : b₁₆ = t₁₆) (n₂₀ : b₂₀ = t₂₀)
+    (r₁ : b₁ = 2*t₂) (r₂ : b₂ = 2*t₄) (r₄ : b₄ = 2*t₈ + t₂₀)
+    (r₈ : b₈ = 2*t₁₆) (r₁₆ : b₁₆ = t₂₀) (hk : 0 < k) :
+    5 ∣ k ∧ 174 ≤ 12*k + b₁ + b₂ + b₄ + b₈ + b₁₆ + b₂₀ +
+      t₂ + t₄ + t₈ + t₁₆ + t₂₀ := @PROOF@
+
+theorem baseline (q : ℝ) :
+    (40:ℝ)/174 - 77/174 + 37/174 + 3*q/174 = (20*q/174)*(3/20) := @PROOF@
+
+theorem error (l r C a : ℝ) (pos : 0 < a) (bd : |l - r| ≤ C) :
+    |(1 - l/a) - 17/20| ≤ (C + |r - a*(3/20)|)/a := @PROOF@
+
+theorem barrier (q l C : ℝ) (bd : |l - 3*q/174| ≤ C)
+    (quarter : 20*q/174 * (1/4) ≤ l) : q ≤ 87*C := @PROOF@
+
+end Inside526.Menu
+

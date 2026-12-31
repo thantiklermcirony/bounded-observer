@@ -1,0 +1,250 @@
+import Mathlib
+
+namespace Inside515
+noncomputable section
+variable {V : Type*} [AddCommGroup V] [Module ℝ V]
+
+/-- Formal mixtures. No finite dimension, order topology or metric on the labels. -/
+structure Raw (V : Type*) [AddCommGroup V] [Module ℝ V] where
+  C : Set V
+  t : V →ₗ[ℝ] ℝ
+  j : V →ₗ[ℝ] V →ₗ[ℝ] V
+  n : V →ₗ[ℝ] V →ₗ[ℝ] V
+  add : ∀ {x y}, x ∈ C → y ∈ C → x + y ∈ C
+  gen : ∀ z, ∃ x ∈ C, ∃ y ∈ C, z = x - y
+  symm : ∀ x y, j x y = j y x
+  flip : ∀ x y, n x y = n y x
+  total : ∀ x y, t (n x y) = t x * t y
+  triples : ∀ x ∈ C, ∀ y ∈ C, ∀ z ∈ C, t (j (j x y) z) = t (j x (j y z))
+  repeatTest : ∀ x ∈ C, ∀ y ∈ C,
+    2 * t (j (n x y) x) = t y * t (j x x) + t x * t (j y x)
+
+namespace Raw
+variable (D : Raw V)
+
+theorem across (x y z : V) : D.t (D.j (D.j x y) z) = D.t (D.j x (D.j y z)) := @PROOF@
+
+def cost (x y z : V) :=
+  2 * D.t (D.j (D.n x y) z) - D.t y * D.t (D.j x z) - D.t x * D.t (D.j y z)
+
+theorem costFlip (x y z : V) : D.cost x y z = D.cost y x z := @PROOF@
+
+theorem costZero {x y : V} (hx : x ∈ D.C) (hy : y ∈ D.C) : D.cost x y x = 0 := @PROOF@
+
+theorem polarized {x y z : V} (hx : x ∈ D.C) (hy : y ∈ D.C) (hz : z ∈ D.C) :
+    D.cost x y z + D.cost z y x = 0 := @PROOF@
+
+theorem testAll {x y z : V} (hx : x ∈ D.C) (hy : y ∈ D.C) (hz : z ∈ D.C) :
+    D.cost x y z = 0 := @PROOF@
+
+theorem returnTable (x y z : V) : D.cost x y z = 0 := @PROOF@
+
+/-- Difference of unnormalized histories invisible to first comparisons. -/
+def Hidden (x : V) : Prop := D.t x = 0 ∧ ∀ y, D.t (D.j x y) = 0
+
+def step (x y : V) (s : ℝ) : V := (2 : ℝ)⁻¹ • (D.n x y + s • D.j x y)
+
+def run (x : V) : List (V × ℝ) → V
+  | [] => x
+  | (y,s) :: path => run (D.step x y s) path
+
+theorem stepHidden {x : V} (h : D.Hidden x) (y : V) (s : ℝ) :
+    D.Hidden (D.step x y s) := @PROOF@
+
+theorem pathHidden {x : V} (h : D.Hidden x) (path : List (V × ℝ)) :
+    D.Hidden (D.run x path) := @PROOF@
+
+/-- Seeing one sign against every reachable probe is sufficient at every
+finite continuation depth. Conversely, the empty path and one plus sign suffice. -/
+theorem sameFutures (x : V) :
+    (∀ p : List (V × ℝ), D.t (D.run x p) = 0) ↔ D.Hidden x := @PROOF@
+
+theorem splitHidden (x y : V) :
+    D.Hidden ((2 : ℝ) • D.n x y - (D.t y • x + D.t x • y)) := @PROOF@
+
+end Raw
+end
+end Inside515
+
+namespace Inside515.Cut
+open Module
+variable {n : ℕ} {E : Type*} [AddCommGroup E] [Module ℝ E] [FiniteDimensional ℝ E]
+
+/-- A rank cap forces the corner value on the next comb.
+Only agreement on the preceding rows and columns is needed. -/
+theorem corner [NeZero n] (v : Fin n → E) (r : Fin n → E →ₗ[ℝ] ℝ) (w : E) (g : E →ₗ[ℝ] ℝ)
+    (cap : finrank ℝ E ≤ n)
+    (test : ∀ c : Fin n → ℝ, (∀ i, ∑ j, c j * r i (v j) = 0) → ∀ j, c j = 0)
+    (a : Fin n → ℝ) (hit : ∀ i, r i w = ∑ j, a j * r i (v j)) :
+    g w = ∑ j, a j * g (v j) := @PROOF@
+
+/-- The first unmatched moment gives the same parity advantage at each split. -/
+theorem paritySplit (p q gap sign : ℝ) (h : p - q = gap * sign)
+    (z : ℝ) :
+    (z+p)/2 - (z+q)/2 = (gap/2)*sign ∧
+    (z-p)/2 - (z-q)/2 = (gap/2)*(-sign) := @PROOF@
+
+end Inside515.Cut
+
+
+namespace Inside515.Pair
+
+variable {V : Type*} [AddCommGroup V] [Module ℝ V]
+  (J : V →ₗ[ℝ] V →ₗ[ℝ] V) (t : V →ₗ[ℝ] ℝ)
+  (symm : ∀ x y, J x y = J y x)
+  (across : ∀ x y z, t (J (J x y) z) = t (J x (J y z)))
+  (faithful : ∀ x, (∀ y, t (J x y) = 0) → x = 0)
+
+noncomputable def pair (a b c d : V) := t (J (J a b) (J c d))
+
+include symm across faithful in
+/-- The four-record identity is equivalent to associativity on observable records. -/
+theorem four :
+    (∀ a b c d, pair J t a b c d = pair J t b c a d) ↔
+    (∀ a b c, J (J a b) c = J a (J b c)) := @PROOF@
+
+variable (C : Set V) (add : ∀ x ∈ C, ∀ y ∈ C, x + y ∈ C)
+  (diag : ∀ x ∈ C, ∀ y ∈ C, pair J t x x y y = pair J t x y x y)
+
+include symm add diag in
+theorem firstPolar {a b c : V} (ha : a ∈ C) (hb : b ∈ C) (hc : c ∈ C) :
+    pair J t a b c c = pair J t a c b c := @PROOF@
+
+include symm add diag in
+theorem secondPolar {a b c d : V} (ha : a ∈ C) (hb : b ∈ C) (hc : c ∈ C) (hd : d ∈ C) :
+    2 * pair J t a b c d = pair J t a c b d + pair J t a d b c := @PROOF@
+
+include symm add diag in
+theorem twoSources {a b c d : V} (ha : a ∈ C) (hb : b ∈ C) (hc : c ∈ C) (hd : d ∈ C) :
+    pair J t a b c d = pair J t b c a d := @PROOF@
+
+end Inside515.Pair
+
+
+
+namespace Inside515.Rank
+
+variable {ι : Type*} (V : Submodule ℝ (ι → ℝ))
+    (t : V →ₗ[ℝ] ℝ) (J : V →ₗ[ℝ] V →ₗ[ℝ] V) (y : ι → V)
+    (readout : ∀ (x : V) (i : ι), t (J x (y i)) = x.val i)
+
+include readout
+
+/-- Coordinate agreement separates profiles without a positivity hypothesis. -/
+theorem separate (x z : V) (h : ∀ i, t (J x (y i)) = t (J z (y i))) : x = z := @PROOF@
+
+/-- A profile orthogonal to every listed record is zero. -/
+theorem orthogonalZero (x : V) (h : ∀ i, t (J x (y i)) = 0) : x = 0 := @PROOF@
+
+/-- Stability under comparisons with just the listed records already suffices. -/
+theorem stableKernel (W : Submodule ℝ V) (zero : W ≤ LinearMap.ker t)
+    (stable : ∀ x ∈ W, ∀ i, J x (y i) ∈ W) : W = ⊥ := @PROOF@
+
+theorem invariantKernel (W : Submodule ℝ V) (zero : W ≤ LinearMap.ker t)
+    (invariant : ∀ x ∈ W, ∀ z : V, J x z ∈ W) : W = ⊥ := @PROOF@
+
+variable [FiniteDimensional ℝ V]
+
+/-- The first-sign functionals exhaust the dual even for an infinite list of probes. -/
+theorem readoutsSpan :
+    Submodule.span ℝ (Set.range (fun i => t.comp (J.flip (y i)))) =
+      (⊤ : Submodule ℝ (Module.Dual ℝ V)) := @PROOF@
+
+/-- Left pairing with a record represents every linear functional uniquely. -/
+theorem pairingBijective :
+    Function.Bijective (fun x : V => (t.comp (J x) : Module.Dual ℝ V)) := @PROOF@
+
+/-- Any linear weight, including the distinguished t, lies in the probe span. -/
+theorem weightInSpan :
+    t ∈ Submodule.span ℝ (Set.range (fun i => t.comp (J.flip (y i)))) := @PROOF@
+
+/-- The probes themselves span, without assuming symmetry of the pairing. -/
+theorem recordsSpan : Submodule.span ℝ (Set.range y) = ⊤ := @PROOF@
+
+/-- The representative is a signed profile. Physical realizability is a separate claim. -/
+theorem representsWeight : ∃! e : V, ∀ x : V, t (J e x) = t x := @PROOF@
+
+/-- Invariance on the final probe slot is enough to turn the representative into a unit. -/
+theorem unitOfTriples
+    (triple : ∀ (a x : V) (i : ι), t (J (J a x) (y i)) = t (J a (J x (y i))))
+    (symm : ∀ x z : V, J x z = J z x) :
+    ∃! e : V, ∀ x : V, J e x = x ∧ J x e = x := @PROOF@
+
+end Inside515.Rank
+
+
+namespace Inside515.Letters
+
+/-- An upper bound for a cross-minus rate when the heavy supports are nested.
+Here h i is the minus probability for letter i against the second source. -/
+theorem heavy {k : ℕ} (p q h : Fin k → ℝ) (τ : ℝ) (ht : 0 < τ)
+    (p0 : ∀ i, 0 ≤ p i) (p1 : ∀ i, p i ≤ 1) (q0 : ∀ i, 0 ≤ q i)
+    (h0 : ∀ i, 0 ≤ h i) (h1 : ∀ i, h i ≤ 1)
+    (nested : ∀ i, τ ≤ p i → τ ≤ q i) :
+    (∑ i, p i * h i) ≤ k * τ + (∑ i, q i * h i) / τ := @PROOF@
+
+/-- A concrete five-letter exclusion using both directly observed rates. -/
+theorem five {cross self : ℝ} (low : self < 1 / 2000)
+    (high : 1 / 10 < cross) (bound : cross ≤ 5 * (1 / 100) + self / (1 / 100)) :
+    False := @PROOF@
+
+end Inside515.Letters
+
+
+
+
+
+
+
+
+
+namespace Inside515.Unit
+
+section Algebra
+
+variable {V : Type*} [AddCommGroup V] [Module ℝ V]
+    (J : V →ₗ[ℝ] V →ₗ[ℝ] V) (symm : ∀ x y, J x y = J y x)
+
+include symm
+
+/-- Adjoining a unit preserves associativity on triples, even without an
+assumption that W is closed under multiplication. -/
+theorem spanUnitAssoc (e : V) (unit : ∀ x, J e x = x) (W : Submodule ℝ V)
+    (assoc : ∀ x ∈ W, ∀ y ∈ W, ∀ z ∈ W, J (J x y) z = J x (J y z)) :
+    ∀ x ∈ Submodule.span ℝ {e} ⊔ W, ∀ y ∈ Submodule.span ℝ {e} ⊔ W,
+      ∀ z ∈ Submodule.span ℝ {e} ⊔ W, J (J x y) z = J x (J y z) := @PROOF@
+
+/-- In an associative commutative product the difference of idempotents
+is fixed by cubing. A global unit is unnecessary. -/
+theorem cubeDifference (assoc : ∀ x y z, J (J x y) z = J x (J y z))
+    (x y : V) (hx : J x x = x) (hy : J y y = y) :
+    J (x - y) (J (x - y) (x - y)) = x - y := @PROOF@
+
+end Algebra
+
+/-- A uniform product bound isolates each idempotent from all others. -/
+theorem idempotentGap {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (J : V →ₗ[ℝ] V →ₗ[ℝ] V) (symm : ∀ x y, J x y = J y x)
+    (assoc : ∀ x y z, J (J x y) z = J x (J y z))
+    (K : ℝ) (bound : ∀ x y, ‖J x y‖ ≤ K * ‖x‖ * ‖y‖)
+    (x y : V) (hx : J x x = x) (hy : J y y = y) :
+    x = y ∨ 1 ≤ K ^ 2 * ‖x - y‖ ^ 2 := @PROOF@
+
+section Finite
+
+variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+    (J : V →ₗ[ℝ] V →ₗ[ℝ] V)
+
+/-- Finite dimension makes both the product bound and continuity automatic. -/
+theorem productBound :
+    (∃ K : ℝ, ∀ x y, ‖J x y‖ ≤ K * ‖x‖ * ‖y‖) ∧ Continuous (fun x => J x x) := @PROOF@
+
+/-- In every compact region there are only finitely many idempotents. -/
+theorem compactIdempotents (symm : ∀ x y, J x y = J y x)
+    (assoc : ∀ x y z, J (J x y) z = J x (J y z)) (S : Set V) (hs : IsCompact S) :
+    {x ∈ S | J x x = x}.Finite := @PROOF@
+
+end Finite
+
+end Inside515.Unit
+

@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>R510 · Finding a common reference</title>
+<style>
+:root{--ink:#14342f;--paper:#faf9f4;--teal:#007768;--muted:#48655f;--r:#bb4a21;--rule:#cad5ce}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}main{width:min(1010px,92%);margin:24px auto}nav,footer,.row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;align-items:center}nav{padding-bottom:14px;border-bottom:1px solid var(--ink);font-weight:700;letter-spacing:1.5px;font-size:12px}a{color:#065e54;text-underline-offset:3px}h1,h2,p{margin:0}h1{font:normal clamp(36px,5vw,61px)/1.08 Georgia,serif;letter-spacing:-1px;margin:26px 0 11px}h2{font:normal 25px/1.22 Georgia,serif}.intro{max-width:78ch;font-size:17px;color:var(--muted)}.panel{display:grid;grid-template-columns:1.35fr 1fr;margin:24px 0 20px;border:1px solid var(--rule);background:white}section{padding:24px;min-width:0}aside{background:var(--ink);color:white;padding:24px;min-width:0}aside p{color:#c7e6dd}aside b,output,big{font-variant-numeric:tabular-nums}aside b{font-size:26px;font-weight:500}aside h2{margin-bottom:10px}aside .row{padding:12px 0 10px;border-bottom:1px solid #47716c}aside .row span{font-size:14px;color:#c7e6dd}aside .row:last-of-type{margin-bottom:14px}small,footer{font-size:13px;color:var(--muted)}button{border:1px solid var(--teal);background:white;color:var(--teal);border-radius:6px;padding:6px 13px;font:inherit;cursor:pointer}button[aria-pressed=true]{background:var(--teal);color:white}input{width:100%;accent-color:var(--teal);margin:12px 0}button:focus-visible,input:focus-visible{outline:3px solid #ff9a62;outline-offset:2px}.chart{margin:12px 0 20px}.line{display:grid;grid-template-columns:60px 1fr 81px;align-items:center;gap:12px;font-size:14px}.line output{text-align:right}.track{height:58px;display:flex;align-items:center;background:#f4f6f3;position:relative}.track:after{content:'';position:absolute;top:0;bottom:0;left:55.555556%;border-left:2px dashed var(--r)}.fill{height:20px;background:var(--teal);width:0}#ratio{white-space:nowrap}#cost{color:#ffe1ac}#r{color:var(--teal);font-weight:bold}footer{border-top:1px solid var(--rule);padding:15px 0}.explain{margin:0 0 20px;max-width:88ch}details{border-top:1px solid var(--rule);padding:13px 0}summary{cursor:pointer;color:#00685b}details p{margin:10px 0} @media(max-width:745px){.panel{grid-template-columns:1fr}aside,section{padding:16px}.line{grid-template-columns:50px 1fr 68px;gap:6px}.intro{font-size:16px}aside b{font-size:23px}}
+</style></head><body><main>
+<nav><span>BOUNDED OBSERVER &nbsp; / &nbsp; R510</span><span>MODEL CALCULATION · 31 DEC 2026</span></nav>
+<h1>Finding a common reference</h1>
+<p class="intro">Can one record give the same average reply to every other record? In this three-level example, compare two identical preparations and keep the returned record only when the sign is minus. Repeat the preparation independently to get the two inputs for the next round.</p>
+<div class="panel"><section>
+<div class="row"><h2>Record weights</h2><small style="color:var(--r)">┊ Uniform reference</small></div>
+<p><small>Starting weights are 1/6, 2/6 and 3/6. Each bar runs from 0 to 60%.</small></p>
+<div class="chart" id="chart"></div>
+<div class="row"><label for="round">Accepted rounds</label><output id="r" for="round"></output></div>
+<input id="round" type="range" min="0" max="8" step="1" value="2">
+<div class="row"><span>Sign strength</span><div><button data-v="1" aria-pressed="true">100%</button> <button data-v=".75" aria-pressed="false">75%</button></div></div>
+<p><small>75% reduces the mean sign by one quarter. The detector still reports either plus or minus.</small></p>
+</section><aside aria-live="polite">
+<h2>As the replies converge</h2><p>Compare the current record with a fresh copy of itself.</p>
+<div class="row"><span>Chance of plus</span><b id="plus"></b></div>
+<div class="row"><span>At the reference</span><b id="floor"></b></div>
+<div class="row"><span>Mean sign</span><b id="bias"></b></div>
+<div class="row"><span>Expected starting copies</span><b id="cost"></b></div>
+<p id="msg"></p></aside></div>
+<h2>Which number stays the same?</h2>
+<p class="explain">Change the sign strength and the two extreme mean signs move together. Their ratio stays at <strong id="ratio"></strong>. In the simple algebra studied here it counts the levels. A classical mixture with unequal comparison strengths can give a misleading ratio.</p>
+<details><summary>How to check the calculation</summary>
+<p>Let g be the sign strength times the sum of squared weights. The plus probability is (1 + g)/2. Each weight p becomes p × (1 − strength × p)/(1 − g) after a minus. At equal weights the mean sign is strength/3 against any normalized input.</p>
+<p>The expected cost multiplies by 4/(1 − g) per accepted round with independent restarts. This counts the initial copies needed for one output. Storage, failures of the equipment and the final two-copy readout are excluded. This example assumes the stronger matrix update. It does not show that every device can prepare the reference efficiently.</p>
+</details>
+<footer><a href="Where-we-stand-R510.md">Research overview</a><a href="Draft-R510/Faces.md">Proof from comparisons</a><a href="Draft-R510/Levels.md">Two copies</a><a href="Draft-R510/reference.txt">Exact recurrence log</a></footer>
+<script>
+const el=id=>document.getElementById(id);
+let eta=1;
+for(let i=0;i<3;i++)el('chart').insertAdjacentHTML('beforeend','<div class="line"><span>Level '+(i+1)+'</span><div class="track"><div class="fill" id="f'+i+'"></div></div><output id="o'+i+'"></output></div>');
+const pct=x=>(100*x).toFixed(4)+'%';
+function run(){
+ const n=Number(el('round').value);let x=[1/6,2/6,3/6],cost=1;
+ const mean=()=>eta*x.reduce((s,a)=>s+a*a,0);
+ for(let k=0;k<n;k++){const g=mean();cost*=4/(1-g);x=x.map(a=>a*(1-eta*a)/(1-g))}
+ el('r').textContent=n+' / 8';
+ x.forEach((v,i)=>{el('f'+i).style.width=100*v/.6+'%';el('o'+i).textContent=(100*v).toFixed(3)+'%'});
+ el('plus').textContent=pct((1+mean())/2);el('floor').textContent=pct((1+eta/3)/2);
+ el('bias').textContent=mean().toFixed(8);el('cost').textContent=cost.toLocaleString('en-US',{maximumFractionDigits:1,minimumFractionDigits:1});
+ el('msg').textContent='The largest and smallest weights differ by '+(100*(x[2]-x[0])).toFixed(3)+' percentage points.';
+ el('ratio').textContent=eta===1?'1 ÷ (1/3) = 3':'0.75 ÷ 0.25 = 3';
+}
+for(const b of document.querySelectorAll('button'))b.onclick=()=>{eta=Number(b.dataset.v);document.querySelectorAll('button').forEach(t=>t.setAttribute('aria-pressed',String(t===b)));run()};
+el('round').oninput=run;run();
+</script></main></body></html>

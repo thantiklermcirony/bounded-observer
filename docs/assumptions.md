@@ -1,5 +1,15 @@
 # What follows from the law?
 
+## R545 · When does the future of a test become fixed?
+
+[The comparison argument](../papers/relay-2027-01-01/Draft-R545/Paths.md) starts with one source, a repeatable unitary step and a unitary probe. The device includes all memory. No spatial coordinates or energy spectrum enter. The order of applications and the ability to distinguish chosen procedures enter at the start. The space of possible histories uses the inner product of the finite quantum model.
+
+The first observer has the failure probabilities for each wait. The second also has real inner products between paths at different counts, including between the two orders. Measuring them requires coherent control, stable relative phase and appropriate timing. The full table is assumed to describe a single preparation and device. If each last path is a linear combination of its own predecessors, the subsequent comparisons are fixed. If either list still grows, sufficiently late comparisons admit multiple answers when no size bound is imposed. Exact linear dependence is a mathematical premise. A sample with no failures cannot establish it.
+
+[The interval calculation](../papers/relay-2027-01-01/Draft-R545/Interval.md) checks model examples. The [prospective test](../papers/relay-2027-01-01/Draft-R545/Validation.md) states assumptions for a future experiment. Its failure would question a joint model of preparation, measurement and dynamics. The [Lean guide](../papers/relay-2027-01-01/Draft-R545/README.md) distinguishes the verified implications from the written extension proof.
+
+**Two reading notes on Validation.** In section 2 discard any row left empty after combining coefficients. Such a row contributes zero and has zero sampling weight. It never requires division by zero. In section 1 the original example establishes sharpness at M = 2j. Its caution about other schedules establishes no strict gap at any schedule. Also, very high earlier failure rates can constrain the future from below. Replacing alternate vectors of the four-vector chain by their negatives complements all three link probabilities and the endpoint probability. Apply the same upper bound to those complemented values. The original files are preserved for review.
+
 ## R500 · The information in a late answer
 
 The [matching bounds](../papers/relay-2026-12-31/Draft-R500/Feedback.md) start with finite quantum mechanics, a four-level signal, one lasting fixed-gap qubit, independent signs, invariant classical memory and covariant operations. Other quantum systems are discarded before the report. Its distribution given the sign must be independent of the device. A private bit shared with the reporting source would break the bound. R499 separately allows adaptive requests.

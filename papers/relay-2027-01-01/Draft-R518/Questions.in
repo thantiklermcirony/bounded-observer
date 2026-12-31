@@ -1,0 +1,281 @@
+import Trine
+import Mathlib.LinearAlgebra.Prod
+import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic.Linarith
+import Settings
+import Inside
+import Mathlib.Tactic.Module
+
+namespace Inside518.Certificate
+
+/-- A sub-idempotent cannot use the entire trace budget and be proper.
+Strict positivity for the difference is supplied by R514. -/
+theorem noProperPart {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [FiniteDimensional ℝ V] (D : Inside514.Device V) (p q : V)
+    (pp : D.j p p = p) (qq : D.j q q = q) (pq : D.j p q = q)
+    (tp : D.t p = 1) (tq : 1 ≤ D.t q) : p = q := @PROOF@
+
+/-- A weight near one leaves little room to rescale the overlap readings. -/
+theorem traceBudget (l τ : ℝ) (hl : 0.998 ≤ l) (ht : 1 ≤ τ) (cap : l*τ ≤ 1) :
+    l*τ ≤ 1 ∧ 0.998 ≤ l*τ ∧ τ ≤ 500/499 := @PROOF@
+
+theorem strongPair (a b τ : ℝ) (lo : 0.115 ≤ a) (hi : a ≤ 0.135)
+    (err : |a-b| ≤ 0.004) (tlo : 1 ≤ τ) (thi : τ ≤ 500/499) :
+    0.111 ≤ τ*b ∧ τ*b ≤ 0.14 := @PROOF@
+
+theorem weakPair (a b τ : ℝ) (hi : a ≤ 0.010)
+    (err : |a-b| ≤ 0.004) (tlo : 1 ≤ τ) (thi : τ ≤ 500/499) :
+    τ*b ≤ 0.015 := @PROOF@
+
+/-- Four strong pairs and two weak pairs exclude rank at most three. -/
+theorem rankBound (a b c d e f r : ℝ)
+    (ha : a ≤ 0.14) (hb : b ≤ 0.14) (hc : c ≤ 0.14) (hd : d ≤ 0.14)
+    (he : e ≤ 0.015) (hf : f ≤ 0.015) (hr : 0 ≤ r)
+    (bound : 16 ≤ r*(4+2*(a+b+c+d+e+f))) : 3 < r := @PROOF@
+
+/-- The scaled triple stays strictly below the product of the strong pairs. -/
+theorem tripleGap (a b c v τ : ℝ) (ha : 0.111 ≤ a) (hb : 0.111 ≤ b)
+    (hc : 0.111 ≤ c) (hv : |v| ≤ 0.032) (tlo : 1 ≤ τ) (thi : τ ≤ 500/499) :
+    (τ^2*v)^2 < a*b*c := @PROOF@
+
+/-- A rotation estimate with a sum-of-squares certificate. -/
+theorem rotation (x y A B : ℝ) (unit : x^2 + y^2 = 1) :
+    x^2*A^2/2 + y^2*B^2/2 + 2*x*y*A*B ≤ 3*(A^2+B^2)/4 := @PROOF@
+
+end Inside518.Certificate
+
+
+namespace Inside518.Guard
+
+section Algebra
+
+variable {V : Type*} [AddCommGroup V] [Module ℝ V]
+    (J : V →ₗ[ℝ] V →ₗ[ℝ] V) (f : V →ₗ[ℝ] ℝ)
+    (symm : ∀ x y, J x y = J y x)
+
+include symm
+
+/-- A single tested square suffices for the one-sided Cauchy estimate. -/
+theorem oneSquare (v D : V) (cap : f (J D D) ≤ 1)
+    (test : 0 ≤ f (J (v - f (J v D) • D) (v - f (J v D) • D))) :
+    |f (J v D)| ^ 2 ≤ f (J v v) := @PROOF@
+
+variable (positive : ∀ v, 0 ≤ f (J v v))
+
+include positive
+
+/-- Only the two tested products with the reference need to act as a unit
+under the readout. No identity on the rest of the space is required. -/
+theorem residual (e K D : V) (ee : f (J e e) = 1)
+    (ek : f (J e K) = f K) (ed : f (J e D) = f D)
+    (kk : f (J K K) ≤ 1) (dd : f (J D D) ≤ 1) :
+    |f D - f (J D K)| ^ 2 ≤ 2 * (1 - f K) := @PROOF@
+
+/-- The three guarded readings. XU, XV and XW denote the tested joint
+observables. F supplies the protected reference direction. -/
+theorem guard (e K X XU XV XW F : V) (c d : ℝ)
+    (unital : ∀ a, f (J e a) = f a) (normalized : f e = 1)
+    (kk : f (J K K) ≤ 1) (xx : f (J X X) ≤ 1) (vv : f (J XV XV) ≤ 1)
+    (ww : f (J (c • XW - d • F) (c • XW - d • F)) ≤ 1)
+    (first : J X K = c • XU) (second : J XV K = 0)
+    (third : J (c • XW - d • F) K = 0) :
+    |f X - c * f XU| ^ 2 ≤ 2 * (1 - f K) ∧
+    |f XV| ^ 2 ≤ 2 * (1 - f K) ∧
+    |c * f XW - d * f F| ^ 2 ≤ 2 * (1 - f K) := @PROOF@
+
+end Algebra
+
+section Operational
+
+variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+    (D : Inside514.Device V)
+
+/-- In R514, fixing the joint record by multiplication with e suffices.
+Positivity of all tested squares follows from physicality of that record. -/
+theorem deviceGuard (joint e K X XU XV XW F : V) (c d : ℝ)
+    (physical : joint ∈ D.C) (normalized : D.t joint = 1)
+    (support : D.j joint e = joint)
+    (kk : D.t (D.j joint (D.j K K)) ≤ 1)
+    (xx : D.t (D.j joint (D.j X X)) ≤ 1)
+    (vv : D.t (D.j joint (D.j XV XV)) ≤ 1)
+    (ww : D.t (D.j joint (D.j (c • XW - d • F) (c • XW - d • F))) ≤ 1)
+    (first : D.j X K = c • XU) (second : D.j XV K = 0)
+    (third : D.j (c • XW - d • F) K = 0) :
+    |D.t (D.j joint X) - c * D.t (D.j joint XU)| ^ 2 ≤
+      2 * (1 - D.t (D.j joint K)) ∧
+    |D.t (D.j joint XV)| ^ 2 ≤ 2 * (1 - D.t (D.j joint K)) ∧
+    |c * D.t (D.j joint XW) - d * D.t (D.j joint F)| ^ 2 ≤
+      2 * (1 - D.t (D.j joint K)) := @PROOF@
+
+end Operational
+end Inside518.Guard
+
+
+namespace Inside518.Memory
+
+section Defect
+
+variable {V W : Type*} [AddCommGroup V] [Module ℝ V] [AddCommGroup W] [Module ℝ W]
+
+/-- A nonnegative affine function on the real line has zero slope. -/
+theorem zeroSlope (c b : ℝ) (h : ∀ r : ℝ, 0 ≤ c + r * b) : b = 0 := @PROOF@
+
+/-- A single test detects no mixed defect against a direction whose square
+defect vanishes under that test. Only tests on the affine line are used. -/
+theorem tested (J : V →ₗ[ℝ] V →ₗ[ℝ] V) (K : W →ₗ[ℝ] W →ₗ[ℝ] W)
+    (sJ : ∀ x y, J x y = J y x) (sK : ∀ x y, K x y = K y x)
+    (Φ : V →ₗ[ℝ] W) (f : W →ₗ[ℝ] ℝ) (a v : V)
+    (ha : f (Φ (J a a)) = f (K (Φ a) (Φ a)))
+    (pos : ∀ r : ℝ, 0 ≤ f (Φ (J (v + r • a) (v + r • a)) -
+      K (Φ (v + r • a)) (Φ (v + r • a)))) :
+    f (Φ (J a v)) = f (K (Φ a) (Φ v)) := @PROOF@
+
+/-- Separating tests lift the scalar calculation to a product identity,
+even between different input and output spaces. -/
+theorem intertwine (J : V →ₗ[ℝ] V →ₗ[ℝ] V) (K : W →ₗ[ℝ] W →ₗ[ℝ] W)
+    (sJ : ∀ x y, J x y = J y x) (sK : ∀ x y, K x y = K y x)
+    (Φ : V →ₗ[ℝ] W) (tests : Set (W →ₗ[ℝ] ℝ))
+    (separate : ∀ x y, (∀ f ∈ tests, f x = f y) → x = y)
+    (kadison : ∀ f ∈ tests, ∀ u, 0 ≤ f (Φ (J u u) - K (Φ u) (Φ u)))
+    (a : V) (ha : Φ (J a a) = K (Φ a) (Φ a)) (v : V) :
+    Φ (J a v) = K (Φ a) (Φ v) := @PROOF@
+
+/-- Fixing an observable and its square forces commutation with Jordan
+multiplication by the observable. -/
+theorem protectedReference (J : V →ₗ[ℝ] V →ₗ[ℝ] V)
+    (symm : ∀ x y, J x y = J y x) (Φ : V →ₗ[ℝ] V) (tests : Set (V →ₗ[ℝ] ℝ))
+    (separate : ∀ x y, (∀ f ∈ tests, f x = f y) → x = y)
+    (kadison : ∀ f ∈ tests, ∀ u, 0 ≤ f (Φ (J u u) - J (Φ u) (Φ u)))
+    (a : V) (fixed : Φ a = a) (square : Φ (J a a) = J a a) (v : V) :
+    Φ (J a v) = J a (Φ v) := @PROOF@
+
+end Defect
+
+section Reference
+
+/-- The four coefficients are ordered I, X, Y, Z. The decomposition and
+these reference multiplication rules are inputs to the following results. -/
+abbrev Quad (V : Type*) := V × V × V × V
+
+def px {V : Type*} [Zero V] (q : Quad V) : Quad V := (q.2.1, q.1, 0, 0)
+def py {V : Type*} [Zero V] (q : Quad V) : Quad V := (q.2.2.1, 0, q.1, 0)
+def pz {V : Type*} [Zero V] (q : Quad V) : Quad V := (q.2.2.2, 0, 0, q.1)
+
+variable {V W : Type*} [AddCommGroup V] [Module ℝ V] [AddCommGroup W] [Module ℝ W]
+
+/-- Protecting X and Z leaves a separate linear map on the Y coefficient. -/
+theorem twoAxes (Φ : Quad V →ₗ[ℝ] Quad W)
+    (hx : ∀ q, Φ (px q) = px (Φ q)) (hz : ∀ q, Φ (pz q) = pz (Φ q)) :
+    ∃ f g : V →ₗ[ℝ] W, ∀ i x y z, Φ (i, x, y, z) = (f i, f x, g y, f z) := @PROOF@
+
+/-- Commutation alone puts no equality requirement on g. Other device
+conditions, such as the square inequality, must be checked separately. -/
+theorem twoAxesConverse (Φ : Quad V →ₗ[ℝ] Quad W) (f g : V →ₗ[ℝ] W)
+    (form : ∀ i x y z, Φ (i, x, y, z) = (f i, f x, g y, f z)) :
+    (∀ q, Φ (px q) = px (Φ q)) ∧ (∀ q, Φ (pz q) = pz (Φ q)) := @PROOF@
+
+/-- The third protected multiplication identifies the remaining coefficient. -/
+theorem threeAxes (Φ : Quad V →ₗ[ℝ] Quad W)
+    (hx : ∀ q, Φ (px q) = px (Φ q)) (hz : ∀ q, Φ (pz q) = pz (Φ q))
+    (hy : ∀ q, Φ (py q) = py (Φ q)) :
+    ∃ f : V →ₗ[ℝ] W, ∀ i x y z, Φ (i, x, y, z) = (f i, f x, f y, f z) := @PROOF@
+
+end Reference
+
+end Inside518.Memory
+
+
+namespace Inside518.Mirror
+
+variable {V : Type*} [AddCommGroup V] [Module ℝ V]
+
+theorem pairSum (M : V →ₗ[ℝ] V →ₗ[ℝ] ℝ) (w x y : V) :
+    paired M w x y = M w w - M x y := @PROOF@
+
+/-- Four nonnegative experiments remove all cross terms. -/
+theorem frameSum (M : V →ₗ[ℝ] V →ₗ[ℝ] ℝ) (C : Set V)
+    (pos : ∀ x ∈ C, ∀ y ∈ C, 0 ≤ M x y)
+    (w a b c p q r : V) (l : Frame C w a b c) (h : Frame C w p q r) :
+    0 ≤ M w w + M a p + M b q + M c r := @PROOF@
+
+/-- Keep three reference axes, flip just the middle system axis.
+The last frame has the four joint directions. -/
+theorem lower (M : V →ₗ[ℝ] V →ₗ[ℝ] ℝ) (C : Set V)
+    (pos : ∀ x ∈ C, ∀ y ∈ C, 0 ≤ M x y)
+    (w a b c d f g u v z : V)
+    (hx : Frame C w a d u) (hy : Frame C w b f v)
+    (hz : Frame C w c g z) (h : Frame C w u v z) :
+    M w w / 3 ≤ game M w a b c d f g := @PROOF@
+
+section Device
+variable {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W]
+    [FiniteDimensional ℝ W] (D : Inside514.Device W)
+
+/-- R514 nonnegative overlaps suffice for the game. -/
+theorem device (T : W →ₗ[ℝ] W) (step : ∀ x ∈ D.C, T x ∈ D.C)
+    (w a b c d f g u v z : W)
+    (hx : Frame D.C w a d u) (hy : Frame D.C w b f v)
+    (hz : Frame D.C w c g z) (h : Frame D.C w u v z) :
+    D.t (D.j (T w) w) / 3 ≤ game (afterStep D T) w a b c d f g := @PROOF@
+
+theorem plusRate (T : W →ₗ[ℝ] W) (step : ∀ x ∈ D.C, T x ∈ D.C)
+    (w a b c d f g u v z : W)
+    (hx : Frame D.C w a d u) (hy : Frame D.C w b f v)
+    (hz : Frame D.C w c g z) (h : Frame D.C w u v z)
+    (control : D.t (D.j (T w) w) = 1/4) :
+    13/24 ≤ (1 + game (afterStep D T) w a b c d f g)/2 := @PROOF@
+
+end Device
+end Inside518.Mirror
+
+
+namespace Inside518.Ray
+
+variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] (D : Inside514.Device V)
+
+/-- If the base acts as a common scalar below one, any positive step
+toward the normalized idempotent already forces the endpoint to be physical.
+The base itself need not be supplied as a physical record. -/
+theorem endpoint (w B : V) (r s : ℝ) (hr : 0 ≤ r) (lt : r < 1) (hs : 0 < s)
+    (tw : D.t w = 1) (tb : D.t B = 1) (ww : D.j w w = r • w)
+    (wb : D.j w B = r • B) (bb : D.j B B = B)
+    (start : w + s • (B-w) ∈ D.C) : B ∈ D.C := @PROOF@
+
+/-- The quarter-scale reference and the one-third physical step. -/
+theorem quarter (w B : V) (tw : D.t w = 1) (tb : D.t B = 1)
+    (ww : D.j w w = (1/4 : ℝ) • w) (wb : D.j w B = (1/4 : ℝ) • B)
+    (bb : D.j B B = B) (start : w + (1/3 : ℝ) • (B-w) ∈ D.C) : B ∈ D.C := @PROOF@
+
+end Inside518.Ray
+
+
+namespace Inside518.Bridge
+open Inside518.Mirror
+
+variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (D : Inside514.Device V)
+
+theorem mixtures (w a b c : V) (s : Frame D.C w a b c) :
+    w+c ∈ D.C ∧ w-c ∈ D.C := @PROOF@
+
+theorem recover (w a b c : V) (tw : D.t w = 1)
+    (sq : D.j w w = (1/4 : ℝ) • w)
+    (l : w+a ∈ D.C) (m : w+b ∈ D.C) (n : w+c ∈ D.C)
+    (cal : Calibration D w (w+a+b+c)) : w+a+b+c ∈ D.C := @PROOF@
+
+/-- Direct sign bound from three product frames, four calibrated linear
+combinations and a control reading. No given Bell preparation or matrix type. -/
+theorem experiment [FiniteDimensional ℝ V]
+    (T : V →ₗ[ℝ] V) (step : ∀ x ∈ D.C, T x ∈ D.C)
+    (w a b c d f g u v z : V)
+    (tw : D.t w = 1) (sq : D.j w w = (1/4 : ℝ) • w)
+    (hx : Frame D.C w a d u) (hy : Frame D.C w b f v)
+    (hz : Frame D.C w c g z)
+    (p : Calibration D w (w+u+v+z)) (q : Calibration D w (w+u-v-z))
+    (r : Calibration D w (w-u+v-z)) (s : Calibration D w (w-u-v+z))
+    (control : D.t (D.j (T w) w) = 1/4) :
+    13/24 ≤ (1 + game (afterStep D T) w a b c d f g)/2 := @PROOF@
+
+end Inside518.Bridge
+
+

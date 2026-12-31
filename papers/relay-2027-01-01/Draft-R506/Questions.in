@@ -1,0 +1,125 @@
+import InsideKernel.Tensor
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
+
+open MeasureTheory Filter
+open scoped Topology
+
+namespace Record506
+
+noncomputable def smoothSign (y : ℝ) := (3*y-y^3)/2
+
+theorem invariant (a y : ℝ) : (-a)*smoothSign (-y) = a*smoothSign y := @PROOF@
+
+theorem residual (y : ℝ) : 1 - smoothSign y = (1-y)^2*(2+y)/2 := @PROOF@
+
+theorem gain {x z y q : ℝ} (mass : q ≤ 1) (bell : x+z-y ≤ q) :
+    1-y ≤ 4*(1-q/2-(x+z)/4) := @PROOF@
+
+theorem corner {x z y q : ℝ} (mass : q ≤ 1) (both : x+z+|y| ≤ q) :
+    1+|y| ≤ 4*(1-q/2-(x+z)/4) := @PROOF@
+
+theorem rare {f : ℝ} {bad : ℝ} (h : bad=0 ∨ (bad=1 ∧ 1 ≤ 4*f)) :
+    bad ≤ 16*f^2 := @PROOF@
+
+theorem signedError {a y f : ℝ} (size : |a| ≤ 1)
+    (hy : |y| ≤ 1) (good : 1-y ≤ 4*f) :
+    |a - a*smoothSign y| ≤ 24*f^2 := @PROOF@
+
+theorem localCost {y f : ℝ} (hy : y ≤ 1) (good : 1-y ≤ 4*f) :
+    0 ≤ (1-y) - (1-y^2)/2 ∧ (1-y) - (1-y^2)/2 ≤ 8*f^2 := @PROOF@
+
+theorem rateWidth {y f : ℝ} (ppt : 1+|y| ≤ 4*f) : 2*|y| ≤ 8*f^2 := @PROOF@
+
+theorem checkSharp : (1-(-1 : ℝ)) - (1-(-1 : ℝ)^2)/2 = 8*(1/2:ℝ)^2 := @PROOF@
+
+variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
+
+theorem reconstruction {a y f : Ω → ℝ}
+    (ha : Integrable a μ) (hv : Integrable (fun w => a w * smoothSign (y w)) μ)
+    (hf : Integrable (fun w => (f w)^2) μ)
+    (size : ∀ w, |a w| ≤ 1) (hy : ∀ w, |y w| ≤ 1) (good : ∀ w, 1-y w ≤ 4*f w) :
+    |(∫ w, a w ∂μ) - (∫ w, a w * smoothSign (y w) ∂μ)| ≤
+      24*(∫ w, (f w)^2 ∂μ) := @PROOF@
+
+theorem two {y f : Ω → ℝ}
+    (ha : Integrable (fun w => 1-y w) μ) (hb : Integrable (fun w => (1-(y w)^2)/2) μ)
+    (hf : Integrable (fun w => (f w)^2) μ)
+    (hy : ∀ w, y w ≤ 1) (good : ∀ w, 1-y w ≤ 4*f w) :
+    0 ≤ (∫ w, 1-y w ∂μ) - (∫ w, (1-(y w)^2)/2 ∂μ) ∧
+    (∫ w, 1-y w ∂μ) - (∫ w, (1-(y w)^2)/2 ∂μ) ≤ 8*(∫ w, (f w)^2 ∂μ) := @PROOF@
+
+theorem invisibleTail {bad f : Ω → ℝ}
+    (hb : Integrable bad μ) (hf : Integrable (fun w => (f w)^2) μ)
+    (h : ∀ w, bad w=0 ∨ (bad w=1 ∧ 1 ≤ 4*f w)) :
+    (∫ w, bad w ∂μ) ≤ 16*(∫ w, (f w)^2 ∂μ) := @PROOF@
+
+theorem sameDerivative {T : Type*} {l : Filter T} {H V F : T → ℝ} {c r : ℝ}
+    (err : ∀ᶠ t in l, |H t-V t| ≤ c*F t)
+    (rarely : Tendsto F l (𝓝 0)) (vis : Tendsto V l (𝓝 r)) :
+    Tendsto H l (𝓝 r) := @PROOF@
+
+noncomputable def step (x : ℝ) := (10*x^2-2*x+1)/(8*x^2-4*x+5)
+
+theorem success (x : ℝ) : 0 < 8*x^2-4*x+5 := @PROOF@
+
+theorem improve {x a : ℝ} (base : 1/2 < a) (lo : a ≤ x) (hi : x ≤ 1) :
+    x ≤ step x ∧ step x ≤ 1 ∧ 1-step x ≤ (1-(2*a-1)/9)*(1-x) := @PROOF@
+
+theorem purification (z : ℕ → ℝ) (h : 1/2 < z 0) (cap : z 0 ≤ 1)
+    (steps : ∀ n, z (n+1) = step (z n)) : Tendsto z atTop (𝓝 1) := @PROOF@
+
+theorem twin {B C D : Type*} (b : B → ℝ) (c : C → ℝ) (d : D → ℝ) :
+    ((∀ j, d j = -d j) ∧ (∀ i j, b i * c j = -(b i * c j))) ↔
+      ((∀ j, d j=0) ∧ ((∀ i, b i=0) ∨ (∀ j, c j=0))) := @PROOF@
+
+theorem limits {T : Type*} {l : Filter T}
+    (ν : T → Measure Ω) (a y f : Ω → ℝ) (s : T → ℝ) (init rate : ℝ)
+    (ha : ∀ t, Integrable a (ν t))
+    (hv : ∀ t, Integrable (fun w => a w * smoothSign (y w)) (ν t))
+    (hf : ∀ t, Integrable (fun w => (f w)^2) (ν t))
+    (size : ∀ w, |a w| ≤ 1) (hy : ∀ w, |y w| ≤ 1) (good : ∀ w, 1-y w ≤ 4*f w)
+    (pos : ∀ᶠ t in l, 0 < s t)
+    (rarely : Tendsto (fun t => (∫ w, (f w)^2 ∂(ν t)) / s t) l (𝓝 0))
+    (vis : Tendsto (fun t =>
+      ((∫ w, a w * smoothSign (y w) ∂(ν t)) - init) / s t) l (𝓝 rate)) :
+    Tendsto (fun t => ((∫ w, a w ∂(ν t)) - init) / s t) l (𝓝 rate) := @PROOF@
+
+def Allowed (u v l p : ℝ) : Prop :=
+  0 ≤ l ∧ l ≤ p ∧ p-l ≤ 4*v ∧ p+l ≤ 4*(u-v)
+
+def Realized (u v l p : ℝ) : Prop :=
+  ∃ a b c d : ℝ, 0 ≤ a ∧ 0 ≤ b ∧ 0 ≤ c ∧ 0 ≤ d ∧
+    u = a/2+b+c/2+d ∧ v = b+c/4 ∧ l=a ∧ p=a+c
+
+theorem sector {u v l p : ℝ} : Allowed u v l p ↔ Realized u v l p := @PROOF@
+
+theorem fixedVisible {u v l : ℝ} (hl : 0 ≤ l) (hv : 0 ≤ v) (ok : 2*l ≤ 4*(u-v)) :
+    ∃ b c d : ℝ, 0 ≤ b ∧ 0 ≤ c ∧ 0 ≤ d ∧
+      u = l/2+b+c/2+d ∧ v = b+c/4 ∧
+      ∀ p : ℝ, Allowed u v l p ↔ ∃ x : ℝ, 0 ≤ x ∧ x ≤ c ∧ p=l+x := @PROOF@
+
+theorem coincide {u v l : ℝ} (hl : 0 ≤ l) (hv : 0 ≤ v) (ok : 2*l ≤ 4*(u-v)) :
+    (∃! p, Allowed u v l p) ↔ v=0 ∨ 2*l=4*(u-v) := @PROOF@
+
+theorem localPair {c f : ℝ} (low : c ≤ 2*f) (high : c ≤ 2*(1-f))
+    (base : 0 ≤ c) : c^2 ≤ 4*f^2 ∧ 2*c-c^2 ≤ 4*(f-f^2) := @PROOF@
+
+theorem glue {X I : Type*} [TopologicalSpace X]
+    {K : Set X} (hk : IsCompact K)
+    (gap : I → X → ℝ) (cts : ∀ i, Continuous (gap i))
+    (nonneg : ∀ i x, 0 ≤ gap i x)
+    (approx : ∀ (s : Finset I) (ε : ℝ), 0 < ε →
+      ∃ x ∈ K, ∀ i ∈ s, gap i x ≤ ε) :
+    ∃ x ∈ K, ∀ i, gap i x = 0 := @PROOF@
+
+theorem path (n : ℕ) (d f : ℕ → ℝ) (start : d 0=0)
+    (next : ∀ i < n, d (i+1) ≤ d i+16*f i) :
+    d n ≤ 16*∑ i ∈ Finset.range n, f i := @PROOF@
+
+theorem uniqueHistory {δ : ℝ} (h : 0 ≤ δ)
+    (cuts : ∀ ε : ℝ, 0 < ε → ∃ (n : ℕ) (d f : ℕ → ℝ),
+      d 0=0 ∧ d n=δ ∧ (∀ i < n, d (i+1) ≤ d i+16*f i) ∧
+      (∑ i ∈ Finset.range n, f i) ≤ ε) : δ=0 := @PROOF@
+
+end Record506
+

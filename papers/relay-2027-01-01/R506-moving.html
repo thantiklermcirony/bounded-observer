@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When all the records move · R506</title>
+<style>
+*{box-sizing:border-box} :root{--ink:#123a40;--soft:#496167;--rule:#becfca;--green:#07675d;--rust:#994413}
+body{margin:0;background:#f8f8f1;color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+main{max-width:1080px;margin:auto;padding:22px clamp(16px,4vw,44px)}
+header,footer,.control,.outputs{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+header,footer{font-size:13px;letter-spacing:.05em;font-weight:650}header{border-bottom:1px solid var(--ink);padding-bottom:10px}
+h1{font:normal clamp(35px,5.5vw,59px)/1.07 Georgia,serif;letter-spacing:-.035em;margin:21px 0 12px}p{margin:0 0 9px;max-width:870px}
+.intro{font-size:17px;color:var(--soft)}.control{padding:13px 0;border-block:1px solid var(--rule);margin:20px 0 12px}
+label{font-weight:650}output{font-variant-numeric:tabular-nums}#drift{margin-left:8px;color:var(--green)}
+input{min-width:150px;flex:1;accent-color:var(--green);min-height:32px;cursor:pointer}button{font:600 14px system-ui;color:var(--green);border:1px solid var(--rule);background:transparent;padding:7px 11px;border-radius:18px;cursor:pointer}
+button[aria-pressed=true]{color:white;background:var(--green);border-color:var(--green)}:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+section{display:grid;grid-template-columns:4fr 6fr;gap:12px 24px}figure{margin:0}figure+figure{border-left:1px solid var(--rule);padding-left:24px}figcaption{font-weight:650;line-height:1.2;margin:6px 0}
+svg{display:block;width:100%;height:auto;max-height:275px;font:14px system-ui;fill:var(--ink)}
+figure p,details{font-size:14px;color:var(--soft)}.outputs{border-block:1px solid var(--rule);padding:16px 0;align-items:flex-start;margin-top:10px}
+.outputs>div{flex:1;min-width:160px}small{display:block;color:var(--soft);font-weight:600}strong{font:normal clamp(24px,3.3vw,33px)/1.4 Georgia,serif;color:var(--green)}
+#flip{color:var(--rust)}#verdict{margin-top:14px;font-size:17px}details{padding:4px 0 8px}summary{cursor:pointer;font-weight:650;color:var(--ink);margin-bottom:6px}
+footer{border-top:1px solid var(--rule);padding-top:10px;letter-spacing:0;color:var(--soft)}a{color:var(--green)}
+@media(max-width:700px){section{grid-template-columns:1fr}figure+figure{border:0;padding:0}svg{max-height:248px}.control div{width:100%}.outputs>div{min-width:120px}.control{gap:7px}header{font-size:12px}#verdict{font-size:16px}button{padding:8px 9px}}
+input{width:100%;min-width:0;margin:0}.knob{margin:14px 0}.knob label{display:flex;justify-content:space-between;gap:14px;align-items:baseline}.knob output{font-size:18px;color:var(--green)}.control{justify-content:flex-start}.knob small{font-weight:400;color:var(--soft)}svg{max-height:305px}
+@media(max-width:700px){.outputs>div:nth-child(2){order:3;flex-basis:100%}.knob{margin:7px 0}.control{gap:6px}}
+</style></head><body><main>
+<header><span>BOUNDED OBSERVER &nbsp; / &nbsp; R506</span><span>Model explorer &nbsp; · &nbsp; 31 Dec 2026</span></header>
+<h1>When all the records move</h1>
+<p class="intro">Two systems are exposed together. A protected record would let you ask a different question. How often would a comparison change if only one system moved?</p>
+<div class="control"><button data-k="0">Shared change</button><button data-k="1">No double changes</button><button data-k="2">All single changes explained</button></div>
+<section>
+<figure><figcaption>01 &nbsp; Three visible rates</figcaption>
+<div class="knob"><label for="u">Individual change <output id="ou" for="u"></output></label><input type="range" id="u" min="0" max="100" value="40"><small>Average across the two systems</small></div>
+<div class="knob"><label for="v">Both change together <output id="ov" for="v"></output></label><input type="range" id="v" min="0" max="40" value="10"><small>Two separately chosen local readings</small></div>
+<div class="knob"><label for="m">Relative sign changes <output id="om" for="m"></output></label><input type="range" id="m" min="0" max="120" value="40"><small>A joint measurement in separate trials</small></div>
+<p>Initial rates per unit time. Sliders keep the three rates compatible. They are slopes, so a rate can exceed one.</p>
+</figure>
+<figure><figcaption>02 &nbsp; Chance the protected comparison changes</figcaption>
+<svg viewBox="0 0 510 278" role="img" aria-label="The two possible extreme probabilities and the allowed range between them over time">
+<g id="axes"></g><path id="band" fill="#a7dfd3" stroke="none"/>
+<path id="upper" stroke="#07675d" fill="none" stroke-width="3"/><path id="lower" stroke="#07675d" fill="none" stroke-width="3"/>
+<path d="M265 19V225" stroke="#994413" stroke-width="1.4" stroke-dasharray="3 3"/>
+<path id="here" stroke="#994413" stroke-width="4"/><g fill="#994413" stroke="white" stroke-width="1.2"><circle id="dot1" r="5"/><circle id="dot2" r="5"/></g>
+<text x="265" y="274" text-anchor="middle">Elapsed time</text></svg>
+<p>At each time, the green region spans the allowed probabilities. A single law uses one fixed rate throughout. Orange marks one unit of time.</p></figure>
+</section>
+<div aria-live="polite"><div class="outputs">
+<div><small>Protected change rate</small><strong id="rate"></strong></div>
+<div><small>Probability after one unit</small><strong id="prob" style="color:var(--rust)"></strong></div>
+<div><small>Range width</small><strong id="width"></strong></div></div>
+<p id="verdict"></p></div>
+<details><summary>Model and calculation</summary>
+<p>The model uses continuous memoryless laws on two real quantum bits. The ordinary slots undergo one joint operation. The protected slot is assumed untouched. No laboratory data are plotted.</p>
+<p>For the three rates U, V and M in the order above, the initial protected sign-change rate P lies between M/2 and M/2 + min(4V, 4(U − V) − M). Its probability at time t is (1 − exp(−2Pt))/2. Each law uses one fixed P at every time. The construction uses a common random event whose two versions agree on every exposed real state, including larger systems.</p>
+<p>The range is sharp given these three exact slopes. Additional records from a particular apparatus can narrow it. Sampling error and imperfections in protection must be assessed separately.</p>
+</details><footer><span>Daniel John Murray &nbsp; · &nbsp; Theoretical example</span><a href="Draft-R506/Trial.md">Read the proof and test plan</a></footer></main>
+<script>
+const by=id=>document.getElementById(id),x=t=>54+211*t,y=p=>225-404*p;
+const flip=(r,t)=>(1-Math.exp(-2*r*t))/2;
+let grid='';
+for(let i=0;i<=5;i++){let yy=y(i/10);grid+='<path stroke="#b5c7c1" d="M54 '+yy+'H476"/><text x="43" y="'+(yy+5)+'" text-anchor="end">'+10*i+'%</text>'}
+for(let i=0;i<5;i++)grid+='<text x="'+x(i/2)+'" y="248" text-anchor="middle">'+i/2+'</text>';
+by('axes').innerHTML=grid;
+const presets=[[40,10,40],[40,0,40],[40,10,120]];
+function read(k,max){const a=by(k);a.max=max;const n=Math.min(Number(a.value),max);a.value=n;by('o'+k).value=(n/100).toFixed(2);a.setAttribute('aria-valuetext',(n/100).toFixed(2)+' per unit');return n}
+function update(preset){
+ if(preset)for(const [i,key] of ['u','v','m'].entries()){by(key).max=400;by(key).value=preset[i]}
+ const U=read('u',100),V=read('v',U),M=read('m',4*(U-V));
+ const lo=M/200,c=Math.min(4*V,4*(U-V)-M)/100,hi=lo+c;
+ const points=r=>Array.from({length:201},(_,i)=>[x(i/100),y(flip(r,i/100))]);
+ const upper=points(hi),lower=points(lo);
+ for(const [id,pts] of [['lower',lower],['upper',upper]])by(id).setAttribute('d','M'+pts.join('L'));
+ by('band').setAttribute('d','M'+upper.concat(lower.reverse()).join('L')+'Z');
+ by('here').setAttribute('d','M265 '+y(flip(lo,1))+'V'+y(flip(hi,1)));
+ for(const [id,r] of [['dot1',lo],['dot2',hi]]){by(id).setAttribute('cx',265);by(id).setAttribute('cy',y(flip(r,1)))}
+ const pair=fn=>c===0?fn(lo):fn(lo)+' – '+fn(hi);
+ by('rate').textContent=pair(r=>r.toFixed(3).replace(/0$/,''));
+ by('prob').textContent=pair(r=>(100*flip(r,1)).toFixed(2)+'%');
+ by('width').textContent=(100*(flip(hi,1)-flip(lo,1))).toFixed(2)+' pp';
+ by('verdict').textContent=c>0?'Two laws can agree on every experiment using exposed systems and give different predictions beside a protected one. Width is in percentage points.':V===0?'No simultaneous changes to first order. The protected rate is fixed at half the relative rate.':'Simultaneous changes occur, yet all the single changes are accounted for. The protected rate is still fixed at half the relative rate.';
+ for(const b of document.querySelectorAll('button'))b.setAttribute('aria-pressed',String(presets[+b.dataset.k].join()===[U,V,M].join()));
+}
+for(const b of document.querySelectorAll('button'))b.onclick=()=>update(presets[+b.dataset.k]);
+for(const r of document.querySelectorAll('input'))r.oninput=()=>update();
+update(presets[0]);
+</script></body></html>

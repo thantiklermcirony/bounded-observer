@@ -1,0 +1,306 @@
+import Mathlib.Basic.Real.Basic
+import Mathlib.LinearAlgebra.Basis.Defs
+import Mathlib.LinearAlgebra.SesquilinearForm.Basic
+import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
+import Mathlib.Tactic.Abel
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Mathlib.LinearAlgebra.Prod
+import Mathlib.Tactic.Group
+import Mathlib.Algebra.Group.ForwardDiff
+
+namespace Inside521.Insert
+
+open Module
+
+variable {ι V : Type*} [AddCommGroup V] [Module ℝ V] (M : ι → V →ₗ[ℝ] V)
+
+/-- The first letter is the leftmost matrix factor. -/
+def word : List ι → V →ₗ[ℝ] V
+  | [] => LinearMap.id
+  | i :: u => (M i).comp (word u)
+
+theorem append (u w : List ι) (x : V) :
+    word M (u ++ w) x = word M u (word M w x) := @PROOF@
+
+variable (v : V)
+
+/-- Span of outputs on v from words of length strictly less than n. -/
+def reach (n : ℕ) : Submodule ℝ V :=
+  Submodule.span ℝ {x | ∃ w : List ι, w.length < n ∧ word M w v = x}
+
+theorem monotone : Monotone (reach M v) := @PROOF@
+
+theorem advance (i : ι) (n : ℕ) (x : V) (hx : x ∈ reach M v n) :
+    M i x ∈ reach M v (n+1) := @PROOF@
+
+/-- Once two consecutive spans agree, no later word can leave the span. -/
+theorem stable (n : ℕ) (eq : reach M v n = reach M v (n+1)) (w : List ι) :
+    word M w v ∈ reach M v n := @PROOF@
+
+variable [FiniteDimensional ℝ V]
+
+/-- Starting from zero there cannot be r+1 strict increases in a space
+of dimension at most r. The realization need not be minimal. -/
+theorem plateau (r : ℕ) (bound : finrank ℝ V ≤ r) :
+    ∃ n ≤ r, reach M v n = reach M v (n+1) := @PROOF@
+
+theorem reachable (r : ℕ) (bound : finrank ℝ V ≤ r) (w : List ι) :
+    word M w v ∈ reach M v r := @PROOF@
+
+variable (ℓ : V →ₗ[ℝ] ℝ)
+
+theorem oneSide (r : ℕ) (bound : finrank ℝ V ≤ r)
+    (test : ∀ w : List ι, w.length < r → ℓ (word M w v) = 0) (w : List ι) :
+    ℓ (word M w v) = 0 := @PROOF@
+
+/-- The defect immediately after the first retained symbol is a fixed
+starting vector. Only the remaining prefix needs to vary. -/
+theorem afterFirst (N : V →ₗ[ℝ] V) (i : ι) (r : ℕ) (bound : finrank ℝ V ≤ r)
+    (test : ∀ w : List ι, w.length < r →
+      ℓ (word M w ((N - LinearMap.id : V →ₗ[ℝ] V) (M i v))) = 0) (w : List ι) :
+    ℓ (word M w ((N - LinearMap.id : V →ₗ[ℝ] V) (M i v))) = 0 := @PROOF@
+
+/-- Counting the first retained symbol and the inserted operation gives
+the total test length bound r+1. -/
+theorem deletion (N : V →ₗ[ℝ] V) (i : ι) (r : ℕ) (bound : finrank ℝ V ≤ r)
+    (test : ∀ w : List ι, w.length + 2 ≤ r + 1 →
+      ℓ (word M w (N (M i v))) = ℓ (word M w (M i v))) (w : List ι) :
+    ℓ (word M w (N (M i v))) = ℓ (word M w (M i v)) := @PROOF@
+
+/-- Apply one-sided testing twice, changing the starting vector for the
+prefix and the readout for the suffix. Any linear defect is allowed. -/
+theorem twoSides (A : V →ₗ[ℝ] V) (r : ℕ) (bound : finrank ℝ V ≤ r)
+    (test : ∀ u w : List ι, u.length < r → w.length < r →
+      ℓ (word M u (A (word M w v))) = 0) (u w : List ι) :
+    ℓ (word M u (A (word M w v))) = 0 := @PROOF@
+
+/-- A single insertion indistinguishable from the identity on all
+prefixes and suffixes of length below r is invisible at all lengths. -/
+theorem allLengths (N : V →ₗ[ℝ] V) (r : ℕ) (bound : finrank ℝ V ≤ r)
+    (test : ∀ u w : List ι, u.length < r → w.length < r →
+      ℓ (word M u ((N - LinearMap.id : V →ₗ[ℝ] V) (word M w v))) = 0) (u w : List ι) :
+    ℓ (word M u ((N - LinearMap.id : V →ₗ[ℝ] V) (word M w v))) = 0 := @PROOF@
+
+theorem unchanged (N : V →ₗ[ℝ] V) (r : ℕ) (bound : finrank ℝ V ≤ r)
+    (test : ∀ u w : List ι, u.length < r → w.length < r →
+      ℓ (word M u (N (word M w v))) = ℓ (word M (u ++ w) v)) (u w : List ι) :
+    ℓ (word M u (N (word M w v))) = ℓ (word M (u ++ w) v) := @PROOF@
+
+end Inside521.Insert
+
+namespace Inside521.Brier
+
+variable {Ω H A : Type*} [Fintype A]
+
+/-- Conditional mean residuals are orthogonal to every fixed direction
+within the conditioning cell. The cell can have zero mass. -/
+theorem orthogonal (C : Finset Ω) (w : Ω → ℝ) (Y : Ω → A → ℝ) (p d : A → ℝ)
+    (mean : ∀ a, ∑ i ∈ C, w i * Y i a = (∑ i ∈ C, w i) * p a) :
+    ∑ i ∈ C, w i * ∑ a, (Y i a - p a) * d a = 0 := @PROOF@
+
+/-- Conditional Pythagorean identity for a finite vector-valued observation. -/
+theorem conditional (C : Finset Ω) (w : Ω → ℝ) (Y : Ω → A → ℝ) (p q : A → ℝ)
+    (mean : ∀ a, ∑ i ∈ C, w i * Y i a = (∑ i ∈ C, w i) * p a) :
+    (∑ i ∈ C, w i * ∑ a, (Y i a - q a)^2) -
+    (∑ i ∈ C, w i * ∑ a, (Y i a - p a)^2) =
+    (∑ i ∈ C, w i) * ∑ a, (p a - q a)^2 := @PROOF@
+
+section Cells
+
+variable [Fintype Ω] [Fintype H] [DecidableEq H]
+
+/-- Grouping fine forecasts by the observer's retained record h.
+Each coarse forecast p is determined by its weighted cell sums. -/
+theorem coarsening (h : Ω → H) (w : Ω → ℝ) (Y : Ω → A → ℝ) (p q : H → A → ℝ)
+    (mean : ∀ j a, (∑ i with h i = j, w i * Y i a) =
+      (∑ i with h i = j, w i) * p j a) :
+    (∑ i, w i * ∑ a, (Y i a - q (h i) a)^2) -
+    (∑ i, w i * ∑ a, (Y i a - p (h i) a)^2) =
+    ∑ j, (∑ i with h i = j, w i) * ∑ a, (p j a - q j a)^2 := @PROOF@
+
+end Cells
+
+section Categorical
+
+variable [DecidableEq A]
+
+/-- A categorical outcome is encoded by its indicator vector. Only the
+normalization of the true distribution is used for this identity. -/
+theorem oneStep (p q : A → ℝ) (total : ∑ a, p a = 1) :
+    (∑ i, p i * ∑ a, ((if i = a then 1 else 0) - q a)^2) -
+    (∑ i, p i * ∑ a, ((if i = a then 1 else 0) - p a)^2) =
+    ∑ a, (p a - q a)^2 := @PROOF@
+
+variable [Fintype H]
+
+/-- One-step excess Brier loss averaged over finite histories. Nonnegative
+weights need not be normalized for the decomposition to hold. -/
+theorem excess (w : H → ℝ) (p q : H → A → ℝ) (total : ∀ j, ∑ a, p j a = 1) :
+    (∑ j, w j * ∑ i, p j i * ∑ a, ((if i = a then 1 else 0) - q j a)^2) -
+    (∑ j, w j * ∑ i, p j i * ∑ a, ((if i = a then 1 else 0) - p j a)^2) =
+    ∑ j, w j * ∑ a, (p j a - q j a)^2 := @PROOF@
+
+end Categorical
+
+variable [Fintype H] (w : H → ℝ) (p q : H → A → ℝ)
+    (nonneg : ∀ j, 0 ≤ w j)
+
+include nonneg
+
+/-- A single history and outcome contribute at most the full excess. -/
+theorem coordinate (j : H) (a : A) :
+    w j * (p j a - q j a)^2 ≤ ∑ i, w i * ∑ b, (p i b - q i b)^2 := @PROOF@
+
+/-- Rare histories have weaker pointwise control than common ones. -/
+theorem close (ε : ℝ) (budget : (∑ i, w i * ∑ b, (p i b - q i b)^2) ≤ ε)
+    (j : H) (positive : 0 < w j) (a : A) :
+    |p j a - q j a| ≤ Real.sqrt (ε / w j) := @PROOF@
+
+/-- Equality is required exactly on the histories with positive mass. -/
+theorem zeroIff :
+    (∑ i, w i * ∑ b, (p i b - q i b)^2) = 0 ↔
+      ∀ j, 0 < w j → p j = q j := @PROOF@
+
+theorem equalLoss [DecidableEq A] (total : ∀ j, ∑ a, p j a = 1) :
+    (∑ j, w j * ∑ i, p j i * ∑ a, ((if i = a then 1 else 0) - q j a)^2) =
+    (∑ j, w j * ∑ i, p j i * ∑ a, ((if i = a then 1 else 0) - p j a)^2) ↔
+      ∀ j, 0 < w j → p j = q j := @PROOF@
+
+end Inside521.Brier
+
+namespace Inside521.Delay
+
+/-- Evaluate the signed moment. A true bit marks the sign whose value enters
+the product, false means summing over both signs at this step. -/
+def pulse (r : ℕ) (g : ℝ) : List Bool → Option ℕ → ℝ
+  | [], none => 1
+  | [], some _ => 0
+  | false :: w, none => pulse r g w none
+  | true :: w, none => g * pulse r g w (some 1)
+  | false :: w, some j =>
+      if j+1 < r then g * pulse r g w (some (j+1)) else 0
+  | true :: w, some j => g^(r-j) * pulse r g w none
+
+/-- Static paired signs. A completed pair pays b. -/
+def pair (b : ℝ) : List Bool → Bool → ℝ
+  | [], false => 1
+  | [], true => 0
+  | false :: w, s => pair b w s
+  | true :: w, false => pair b w true
+  | true :: w, true => b * pair b w false
+
+theorem short (r : ℕ) (g : ℝ) (w : List Bool) :
+    (w.length ≤ r → pulse r g w none = pair (g^r) w false) ∧
+    (∀ j : ℕ, w.length + j ≤ r →
+      g^j * pulse r g w (some j) = pair (g^r) w true) := @PROOF@
+
+theorem allMasks (r : ℕ) (g : ℝ) (w : List Bool) (hw : w.length ≤ r) :
+    pulse r g w none = pair (g^r) w false := @PROOF@
+
+theorem cut (r : ℕ) (g : ℝ) (k j : ℕ) (hj : k+j = r) (hk : 0 < k) :
+    pulse r g (List.replicate k false ++ [true]) (some j) = 0 := @PROOF@
+
+theorem staticGap (b : ℝ) (k : ℕ) :
+    pair b (List.replicate k false ++ [true]) true = b := @PROOF@
+
+theorem endpoints (r : ℕ) (g : ℝ) (hr : 2 ≤ r) :
+    pulse r g (true :: (List.replicate (r-1) false ++ [true])) none = 0 ∧
+    pair (g^r) (true :: (List.replicate (r-1) false ++ [true])) false = g^r := @PROOF@
+
+theorem separates (r : ℕ) (g : ℝ) (hr : 2 ≤ r) (hg : 0 < g) :
+    pulse r g (true :: (List.replicate (r-2) false ++ [true])) none >
+    pulse r g (true :: (List.replicate (r-1) false ++ [true])) none := @PROOF@
+
+theorem qubit :
+    (1 + (1 / 3 : ℝ)^4)/2 - 1/2 = 1/162 := @PROOF@
+
+end Inside521.Delay
+
+namespace Inside521.Shared
+
+open Module
+open scoped InnerProductSpace
+
+variable {V U W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+    [AddCommGroup U] [Module ℝ U] [AddCommGroup W] [Module ℝ W]
+
+/-- Lifting each latent coordinate by its square root weight makes the
+observed second moment an ordinary inner product. Zero weights are allowed. -/
+theorem weighted {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (e : ι → V) (orth : ∀ i j, ⟪e i, e j⟫_ℝ = if i = j then 1 else 0)
+    (w f g : ι → ℝ) (hw : ∀ i, 0 ≤ w i) :
+    ⟪∑ i, (Real.sqrt (w i) * f i) • e i,
+      ∑ i, (Real.sqrt (w i) * g i) • e i⟫_ℝ = ∑ i, w i * f i * g i := @PROOF@
+
+theorem dimension (P Q : Submodule ℝ V) [FiniteDimensional ℝ P] [FiniteDimensional ℝ Q] :
+    finrank ℝ (P ⊓ Q : Submodule ℝ V) + finrank ℝ (P ⊔ Q : Submodule ℝ V) =
+      finrank ℝ P + finrank ℝ Q := @PROOF@
+
+/-- A Gram operator sends coefficients x to the functional
+y ↦ ⟪A x, A y⟫. Its kernel is exactly the space of column relations. -/
+theorem gramKernel (A : U →ₗ[ℝ] V) :
+    LinearMap.ker ((innerₗ V).compl₁₂ A A) = LinearMap.ker A := @PROOF@
+
+/-- The observed entries on a basis determine the entire Gram operator. -/
+theorem columns {ι : Type*} (b : Basis ι ℝ U) (A : U →ₗ[ℝ] V)
+    (G : U →ₗ[ℝ] U →ₗ[ℝ] ℝ)
+    (table : ∀ i j, G (b i) (b j) = ⟪A (b i), A (b j)⟫_ℝ) :
+    G = (innerₗ V).compl₁₂ A A := @PROOF@
+
+variable [FiniteDimensional ℝ U]
+
+theorem gramRank (A : U →ₗ[ℝ] V) :
+    finrank ℝ (LinearMap.range ((innerₗ V).compl₁₂ A A)) = finrank ℝ (LinearMap.range A) := @PROOF@
+
+/-- Intersection dimension from the two separate Gram ranks and the
+joint Gram rank. The joint map concatenates the columns of A and B. -/
+theorem threeRanks [FiniteDimensional ℝ W] (A : U →ₗ[ℝ] V) (B : W →ₗ[ℝ] V) :
+    finrank ℝ (A.range ⊓ B.range : Submodule ℝ V) =
+      finrank ℝ (LinearMap.range ((innerₗ V).compl₁₂ A A)) +
+      finrank ℝ (LinearMap.range ((innerₗ V).compl₁₂ B B)) -
+      finrank ℝ (LinearMap.range ((innerₗ V).compl₁₂ (A.coprod B) (A.coprod B))) := @PROOF@
+
+end Inside521.Shared
+
+namespace Inside521.Totals
+
+open Polynomial
+
+variable {ι : Type*} [Fintype ι]
+
+/-- Successive differences in the record count remove the constant one.
+This identity is independent of the form of the increment. -/
+theorem differences (w x : ι → ℝ) (k : ℕ)
+    (observed : ∀ j ≤ k, ∑ i, w i * (1 + x i)^j = 0)
+    (l j : ℕ) (bound : j+l ≤ k) :
+    ∑ i, w i * (x i)^l * (1 + x i)^j = 0 := @PROOF@
+
+/-- If all powers are shifted by the same exponent, evaluating at all t
+still determines every coefficient. No division at zero is necessary. -/
+theorem coefficients (n : ℕ) (c : ℕ → ℝ)
+    (vanish : ∀ t : ℝ, ∑ j ∈ Finset.range (n+1), c j * t^(n+j) = 0)
+    (r : ℕ) (hr : r ≤ n) : c r = 0 := @PROOF@
+
+variable (w a b : ι → ℝ) (k : ℕ)
+    (histograms : ∀ j ≤ k, ∀ t : ℝ, ∑ i, w i * (1 + t*(a i + t*b i))^j = 0)
+
+include histograms
+
+/-- The shifted binomial expansion separates every mixed moment up to
+total degree k, even for signed weights. -/
+theorem mixed (n r : ℕ) (hn : n ≤ k) (hr : r ≤ n) :
+    ∑ i, w i * (a i)^(n-r) * (b i)^r = 0 := @PROOF@
+
+/-- Recovery of the requested pure marginal moment at the top degree. -/
+theorem marginal : ∑ i, w i * (a i)^k = 0 := @PROOF@
+
+omit histograms in
+/-- The tested histograms and the full triangular array of mixed moments
+carry exactly the same equality information at a fixed budget. -/
+theorem equivalent :
+    (∀ j ≤ k, ∀ t : ℝ, ∑ i, w i * (1 + t*(a i + t*b i))^j = 0) ↔
+    (∀ n ≤ k, ∀ r ≤ n, ∑ i, w i * (a i)^(n-r) * (b i)^r = 0) := @PROOF@
+
+end Inside521.Totals
+

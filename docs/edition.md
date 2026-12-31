@@ -1,4 +1,8 @@
-# What changed through 31 December 2026
+# What changed through 1 January 2027
+
+[R501–R545](../papers/relay-2027-01-01/README.md) adds 45 studies. [R545](../papers/relay-2027-01-01/Draft-R545/Paths.md) identifies when comparisons of past histories fix future disagreements in a finite reversible model. [Two circuits](../papers/relay-2027-01-01/Draft-R545/Test.md) illustrate what can remain hidden after every uninterrupted observation. [Try the models](https://thantiklermcirony.github.io/bounded-observer/records545.html) · [Study data](../registry/studies-R501-R545.json) · [Proofs](../proofs/relay501.md) · [Reproduction](../papers/relay-2027-01-01/CHECKS.md) · [Original review ZIP](../papers/Bounded-Observer-R501-R545-review.zip).
+
+## Through 31 December 2026
 
 [R452–R500](../papers/relay-2026-12-31/README.md) brings 49 studies on records, geometry, reference clocks and feedback. [R500](../papers/relay-2026-12-31/Draft-R500/Feedback.md) gives matching scaling bounds on prediction after a delayed report. [R498](../papers/relay-2026-12-31/Draft-R498/Power.md) shows why a single exponent cannot work for arbitrary reference sizes. [Study index](../registry/studies-R412-R500.json) · [1,201 named components](../proofs/relay452.md) · [Reproduction](../papers/relay-2026-12-31/CHECKS.md).
 

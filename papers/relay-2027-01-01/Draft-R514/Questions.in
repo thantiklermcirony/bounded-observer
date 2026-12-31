@@ -1,0 +1,402 @@
+import Base510
+import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Data.Fintype.Card
+import Mathlib.Basic.Real.Basic
+import Mathlib.Algebra.Module.NatInt
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+
+open Module Filter Topology
+namespace Inside514
+variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+
+/-- A comparison model before positive definiteness has been derived. -/
+structure Candidate (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] where
+  C : Set V
+  t : V →ₗ[ℝ] ℝ
+  j : V →ₗ[ℝ] V →ₗ[ℝ] V
+  zero : (0 : V) ∈ C
+  add : ∀ {x y}, x ∈ C → y ∈ C → x + y ∈ C
+  scale : ∀ {a : ℝ} {x}, 0 ≤ a → x ∈ C → a • x ∈ C
+  closed : IsClosed C
+  gen : ∀ z, ∃ x ∈ C, ∃ y ∈ C, z = x - y
+  weight : ∀ {x}, x ∈ C → 0 ≤ t x
+  symm : ∀ x y, j x y = j y x
+  strict : ∀ x ∈ C, x ≠ 0 → 0 < t x
+  self : ∀ x ∈ C, x ≠ 0 → 0 < t (j x x)
+  tangent : ∀ z : V, t z = 0 → 0 ≤ t (j z z)
+  visible : ∀ z : V, t z = 0 → (∀ y : V, t (j z y) = 0) → z = 0
+  inv : ∀ x y z, t (j (j x y) z) = t (j x (j y z))
+  split : ∀ x ∈ C, ∃ r : ℝ, r • x + j x x ∈ C ∧ r • x - j x x ∈ C
+
+namespace Candidate
+variable (R : Candidate V)
+def dom (x v : V) : Prop := ∃ a : ℝ, 0 < a ∧ a • x - v ∈ R.C
+
+theorem domAdd {x u v : V} (hu : R.dom x u) (hv : R.dom x v) : R.dom x (u+v) := @PROOF@
+
+theorem domScale {x v : V} {a : ℝ} (ha : 0 < a) (hv : R.dom x v) : R.dom x (a • v) := @PROOF@
+
+theorem domTrans {x y v : V} (hy : R.dom x y) (hv : R.dom y v) : R.dom x v := @PROOF@
+
+/-- Directions dominated in both signs by a multiple of x. -/
+def part (x : V) (hx : x ∈ R.C) : Submodule ℝ V where
+  carrier := {v | R.dom x v ∧ R.dom x (-v)}
+  zero_mem' := by
+    have h : R.dom x 0 := ⟨1,one_pos, by simpa using hx⟩
+    exact ⟨h,by simpa using h⟩
+  add_mem' := by
+    intro u v hu hv
+    exact ⟨R.domAdd hu.1 hv.1, by rw [neg_add]; exact R.domAdd hu.2 hv.2⟩
+  smul_mem' := by
+    intro a v hv
+    change R.dom x (a • v) ∧ R.dom x (-(a • v))
+    rcases lt_trichotomy a 0 with ha|ha|ha
+    · exact ⟨by simpa using R.domScale (neg_pos.mpr ha) hv.2,
+        by simpa using R.domScale (neg_pos.mpr ha) hv.1⟩
+    · have h : R.dom x 0 := ⟨1,one_pos, by simpa using hx⟩
+      simpa [ha] using h
+    · exact ⟨R.domScale ha hv.1, by rw [← smul_neg]; exact R.domScale ha hv.2⟩
+
+theorem ofDom {x v : V} (hx : x ∈ R.C) (hv : v ∈ R.C) (h : R.dom x v) :
+    v ∈ R.part x hx := @PROOF@
+
+theorem own {x : V} (hx : x ∈ R.C) : x ∈ R.part x hx := @PROOF@
+
+theorem smaller {x y : V} (hx : x ∈ R.C) (hy : y ∈ R.C) (h : y ∈ R.part x hx) :
+    R.part y hy ≤ R.part x hx := @PROOF@
+
+theorem sqPos {x z : V} (hx : x ∈ R.C) (hz : z ∈ R.C) (m : z ∈ R.part x hx) :
+    R.j z z ∈ R.part x hx := @PROOF@
+
+theorem sq {x z : V} (hx : x ∈ R.C) (m : z ∈ R.part x hx) :
+    R.j z z ∈ R.part x hx := @PROOF@
+
+theorem prod {x : V} (hx : x ∈ R.C) (u : V) (hu : u ∈ R.part x hx)
+    (v : V) (hv : v ∈ R.part x hx) : R.j u v ∈ R.part x hx := @PROOF@
+
+variable [FiniteDimensional ℝ V]
+
+theorem fullRecord : ∃ x : V, ∃ hx : x ∈ R.C, R.part x hx = ⊤ := @PROOF@
+
+omit [FiniteDimensional ℝ V] in
+theorem nullTangent {u v : V} (hu : R.t u = 0) (hv : R.t v = 0)
+    (h : R.t (R.j u u) = 0) : R.t (R.j u v) = 0 := @PROOF@
+
+omit [FiniteDimensional ℝ V] in
+theorem separate {x : V} (hx : x ∈ R.C) (nx : x ≠ 0)
+    {v : V} (hv : v ∈ R.part x hx) (t0 : R.t v = 0)
+    (h : ∀ y ∈ R.part x hx, R.t (R.j v y) = 0) : v = 0 := @PROOF@
+
+omit [FiniteDimensional ℝ V] in
+theorem rayBound (x d : V) (hn : -d ∉ R.C) :
+    BddAbove {a : ℝ | x - a • d ∈ R.C} := @PROOF@
+
+omit [FiniteDimensional ℝ V] in
+theorem endpoint {x d : V} (hx : x ∈ R.C) (hd : d ∈ R.part x hx) (hn : -d ∉ R.C) :
+    ∃ s : ℝ, 0 < s ∧ ∃ hy : x - s • d ∈ R.C,
+      R.part (x - s • d) hy < R.part x hx ∧ d ∉ R.part (x - s • d) hy := @PROOF@
+
+omit [FiniteDimensional ℝ V] in
+theorem positiveUnitForm {x e : V} (hx : x ∈ R.C) (nx : x ≠ 0)
+    (he : e ∈ R.part x hx) (unit : ∀ a ∈ R.part x hx, R.j e a = a) (hp : 0 < R.t e)
+    (a : V) (ha : a ∈ R.part x hx) (na : a ≠ 0) : 0 < R.t (R.j a a) := @PROOF@
+
+/-- A failing face contains a direction of nonpositive square acting as
+minus the identity or zero, in suitable units. -/
+theorem direction {x : V} (hx : x ∈ R.C) (nx : x ≠ 0)
+    (bad : ¬ ∀ a ∈ R.part x hx, a ≠ 0 → 0 < R.t (R.j a a)) :
+    ∃ d ∈ R.part x hx, d ∉ R.C ∧ -d ∉ R.C ∧
+      ∃ k : ℝ, 0 ≤ k ∧ ∀ a ∈ R.part x hx, R.j d a = -(k • a) := @PROOF@
+
+end Candidate
+end Inside514
+namespace Inside514
+
+variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+
+/-- A record whose face spans the whole space pairs strictly positively
+with the square of every nonzero direction. -/
+theorem faithful (R : Inside510.Records V) (x : V) (hx : x ∈ R.C)
+    (top : ∀ z : V, z ∈ R.part x hx) (a : V) (ha : a ≠ 0) :
+    0 < R.t (R.j (R.j x a) a) := @PROOF@
+
+end Inside514
+namespace Inside514.Cut
+
+variable {V : Type*} [AddCommGroup V] [Module ℝ V] (j : V →ₗ[ℝ] V →ₗ[ℝ] V)
+
+/-- A nonnegative scalar shift preserves strict positivity of the tested form. -/
+theorem shiftInj (t : V →ₗ[ℝ] ℝ) (Z : Submodule ℝ V) (y z : V) (c : ℝ)
+    (shift : ∀ a ∈ Z, j y a = j z a + c • a)
+    (pos : ∀ a ∈ Z, a ≠ 0 → 0 < t (j (j z a) a))
+    (sq : ∀ a ∈ Z, a ≠ 0 → 0 < t (j a a)) (hc : 0 ≤ c) :
+    Set.InjOn (j y) Z := @PROOF@
+
+variable [FiniteDimensional ℝ V]
+
+/-- Injectivity on Z lifts membership of the product in Y back to the input.
+The product condition is necessary, as well as sufficient. -/
+theorem memberIff (Y Z : Submodule ℝ V) (y z : V)
+    (closedY : ∀ u ∈ Y, ∀ v ∈ Y, j u v ∈ Y)
+    (hy : y ∈ Y) (hz : z ∈ Z)
+    (stable : ∀ a ∈ Z, j y a ∈ Z) (inj : Set.InjOn (j y) Z) :
+    z ∈ Y ↔ j y z ∈ Y := @PROOF@
+
+/-- The other half of mutual preservation supplies the missing product. -/
+theorem mutualCut (Y Z : Submodule ℝ V) (y z : V)
+    (symm : ∀ u v, j u v = j v u)
+    (closedY : ∀ u ∈ Y, ∀ v ∈ Y, j u v ∈ Y)
+    (hy : y ∈ Y) (hz : z ∈ Z)
+    (stable : ∀ a ∈ Z, j y a ∈ Z) (inj : Set.InjOn (j y) Z)
+    (other : ∀ a ∈ Y, j z a ∈ Y) : z ∈ Y := @PROOF@
+
+/-- One shift identity on y suffices in place of mutual preservation. -/
+theorem shiftCut (Y Z : Submodule ℝ V) (y z : V)
+    (closedY : ∀ u ∈ Y, ∀ v ∈ Y, j u v ∈ Y)
+    (hy : y ∈ Y) (hz : z ∈ Z)
+    (stable : ∀ a ∈ Z, j y a ∈ Z) (inj : Set.InjOn (j y) Z)
+    (c : ℝ) (cross : j y z = j y y - c • y) : z ∈ Y := @PROOF@
+
+/-- With only one direction of preservation, even coordinatewise
+multiplication on two real coordinates and a positive test give a counterexample. -/
+theorem oneWayCounterexample :
+    ∃ (m : (ℝ × ℝ) →ₗ[ℝ] (ℝ × ℝ) →ₗ[ℝ] (ℝ × ℝ)) (t : (ℝ × ℝ) →ₗ[ℝ] ℝ)
+      (Y Z : Submodule ℝ (ℝ × ℝ)) (y z : ℝ × ℝ),
+      (∀ u v, m u v = m v u) ∧
+      (∀ u ∈ Y, ∀ v ∈ Y, m u v ∈ Y) ∧
+      (∀ u ∈ Z, ∀ v ∈ Z, m u v ∈ Z) ∧
+      y ∈ Y ∧ z ∈ Z ∧ (∀ a ∈ Z, m y a ∈ Z) ∧ Set.InjOn (m y) Z ∧
+      (∀ a ∈ Z, m y a = m z a + (0 : ℝ) • a) ∧
+      (∀ a ∈ Z, a ≠ 0 → 0 < t (m (m z a) a)) ∧
+      (∀ a ∈ Z, a ≠ 0 → 0 < t (m a a)) ∧ z ∉ Y := @PROOF@
+
+end Inside514.Cut
+
+namespace Inside514
+variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+namespace Candidate
+variable (R : Candidate V) [FiniteDimensional ℝ V]
+
+
+/-- Apply the checked R510 result only within a face where the comparison
+pairing is already positive definite, as supplied by induction. -/
+theorem localStrict {x : V} (hx : x ∈ R.C)
+    (pos : ∀ a ∈ R.part x hx, a ≠ 0 → 0 < R.t (R.j a a))
+    (a : V) (ha : a ∈ R.part x hx) (na : a ≠ 0) :
+    0 < R.t (R.j (R.j x a) a) := @PROOF@
+
+/-- Positive signed differences and positive self-readings suffice. -/
+theorem forcePositive (v : V) (nv : v ≠ 0) : 0 < R.t (R.j v v) := @PROOF@
+
+def records : Inside510.Records V where
+  C := R.C
+  j := R.j
+  t := R.t
+  zero := R.zero
+  add := R.add
+  scale := R.scale
+  closed := R.closed
+  gen := R.gen
+  weight := R.weight
+  symm := R.symm
+  inv := R.inv
+  split := R.split
+  pos := R.forcePositive
+
+theorem forcedJordan (x y : V) :
+    R.j (R.j x x) (R.j x y) = R.j x (R.j (R.j x x) y) := @PROOF@
+
+end Candidate
+
+/-- A record model using tests on positive records. Here n is the average
+return and j is the signed return. Observability means the linear space is
+already quotiented by equality of all future comparison histories. -/
+structure Device (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] where
+  C : Set V
+  t : V →ₗ[ℝ] ℝ
+  j : V →ₗ[ℝ] V →ₗ[ℝ] V
+  n : V →ₗ[ℝ] V →ₗ[ℝ] V
+  zero : (0 : V) ∈ C
+  add : ∀ {x y}, x ∈ C → y ∈ C → x + y ∈ C
+  scale : ∀ {a : ℝ} {x}, 0 ≤ a → x ∈ C → a • x ∈ C
+  closed : IsClosed C
+  gen : ∀ z, ∃ x ∈ C, ∃ y ∈ C, z = x - y
+  strict : ∀ x ∈ C, x ≠ 0 → 0 < t x
+  symm : ∀ x y, j x y = j y x
+  flip : ∀ x y, n x y = n y x
+  total : ∀ x y, t (n x y) = t x * t y
+  branches : ∀ x ∈ C, ∀ y ∈ C, n x y + j x y ∈ C ∧ n x y - j x y ∈ C
+  minimal : ∀ U : Submodule ℝ V, (∀ z ∈ U, t z = 0) →
+    (∀ z ∈ U, ∀ y, j z y ∈ U) → (∀ z ∈ U, ∀ y, n z y ∈ U) → ∀ z ∈ U, z = 0
+  self : ∀ x ∈ C, x ≠ 0 → 0 < t (j x x)
+  distinguish : ∀ x ∈ C, ∀ y ∈ C, t x = t y →
+    2 * t (j x y) ≤ t (j x x) + t (j y y)
+  triples : ∀ x ∈ C, ∀ y ∈ C, ∀ z ∈ C, t (j (j x y) z) = t (j x (j y z))
+  repeatTest : ∀ x ∈ C, ∀ y ∈ C,
+    2 * t (j (n x y) x) = t y * t (j x x) + t x * t (j y x)
+
+namespace Device
+variable (D : Device V)
+
+theorem across (x y z : V) : D.t (D.j (D.j x y) z) = D.t (D.j x (D.j y z)) := @PROOF@
+
+theorem tangent (v : V) (hv : D.t v = 0) : 0 ≤ D.t (D.j v v) := @PROOF@
+
+def cost (x y z : V) :=
+  2 * D.t (D.j (D.n x y) z) - D.t y * D.t (D.j x z) - D.t x * D.t (D.j y z)
+
+theorem costFlip (x y z : V) : D.cost x y z = D.cost y x z := @PROOF@
+
+theorem costZero {x y : V} (hx : x ∈ D.C) (hy : y ∈ D.C) : D.cost x y x = 0 := @PROOF@
+
+theorem polarized {x y z : V} (hx : x ∈ D.C) (hy : y ∈ D.C) (hz : z ∈ D.C) :
+    D.cost x y z + D.cost z y x = 0 := @PROOF@
+
+theorem testAll {x y z : V} (hx : x ∈ D.C) (hy : y ∈ D.C) (hz : z ∈ D.C) :
+    D.cost x y z = 0 := @PROOF@
+
+theorem returnTable (x y z : V) : D.cost x y z = 0 := @PROOF@
+
+theorem visible (v : V) (tv : D.t v = 0) (zero : ∀ y : V, D.t (D.j v y) = 0) :
+    v = 0 := @PROOF@
+
+theorem average (x y : V) :
+    (2 : ℝ) • D.n x y = D.t y • x + D.t x • y := @PROOF@
+
+theorem identical (x : V) : D.n x x = D.t x • x := @PROOF@
+
+def candidate : Candidate V where
+  C := D.C
+  j := D.j
+  t := D.t
+  zero := D.zero
+  add := D.add
+  scale := D.scale
+  closed := D.closed
+  gen := D.gen
+  weight := by
+    intro x hx
+    by_cases h : x = 0
+    · simp [h]
+    exact (D.strict x hx h).le
+  symm := D.symm
+  self := D.self
+  tangent := D.tangent
+  visible := D.visible
+  strict := D.strict
+  inv := D.across
+  split := by
+    intro x hx
+    have h := D.branches _ hx _ hx
+    rw [D.identical] at h
+    exact ⟨D.t x,h⟩
+
+variable [FiniteDimensional ℝ V]
+
+theorem recordLaw :
+    (∀ x y, (2 : ℝ) • D.n x y = D.t y • x + D.t x • y) ∧
+    (∀ v : V, v ≠ 0 → 0 < D.t (D.j v v)) ∧
+    (∀ x y, D.j (D.j x x) (D.j x y) = D.j x (D.j (D.j x x) y)) ∧
+    (∀ x ∈ D.C, ∀ y ∈ D.C, 0 ≤ D.t (D.j x y)) ∧
+    (∀ a : V, D.t a = 1 → ∃ w ∈ D.C, D.t w = 1 ∧ ∀ x ∈ D.C, D.t x = 1 →
+      D.t (D.j w x) = D.t (D.j w w) ∧ (x ≠ w → D.t (D.j w w) < D.t (D.j x x))) := @PROOF@
+
+end Device
+end Inside514
+
+namespace Inside514.Blind
+
+variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+    (K : Set V) (h : V → V) {ε : ℝ}
+    (bounded : ∀ x ∈ K, ‖x‖ ≤ 1)
+    (step : ∀ x ∈ K, x + h x ∈ K)
+    (diag : ∀ x ∈ K, |inner ℝ (h x) x| ≤ ε)
+    (pair : ∀ x ∈ K, ∀ y ∈ K, |inner ℝ (h x) y + inner ℝ (h y) x| ≤ 14 * ε)
+
+include step diag pair
+
+/-- Adjacent displacements retain almost the full squared length in their pairing. -/
+theorem adjacent (x : V) (hx : x ∈ K) :
+    ‖h x‖ ^ 2 - 16 * ε ≤ inner ℝ (h (x + h x)) (h x) := @PROOF@
+
+theorem displacement (x : V) (hx : x ∈ K) :
+    ‖h x‖ ^ 2 - 32 * ε ≤ ‖h (x + h x)‖ ^ 2 := @PROOF@
+
+include bounded
+
+/-- Induction restarts at the returned record. The initial squared norm
+can be kept on the left, even for zero steps. -/
+theorem orbitBudget (x : V) (hx : x ∈ K) (n : ℕ) :
+    ‖x‖ ^ 2 + (n : ℝ) * ‖h x‖ ^ 2 ≤
+      1 + 2 * n * ε + 16 * n * ((n : ℝ) - 1) * ε := @PROOF@
+
+/-- Dimension-free bound for every natural orbit length. -/
+theorem blindBound (x : V) (hx : x ∈ K) (n : ℕ) :
+    (n : ℝ) * ‖h x‖ ^ 2 ≤
+      1 + 2 * n * ε + 16 * n * ((n : ℝ) - 1) * ε := @PROOF@
+
+/-- At zero error any nonzero displacement would exhaust the unit budget. -/
+theorem blindZero (zero : ε = 0) (x : V) (hx : x ∈ K) : h x = 0 := @PROOF@
+
+end Inside514.Blind
+
+namespace Inside514.Readings
+
+/-- Three midpoint observations with their subtractions invert the six
+permutations of the trilinear discrepancy. -/
+theorem isolate (a b c u v w : ℝ)
+    (p : a+b = u) (q : a+c = v) (r : b+c = w) :
+    a = (u+v-w)/2 := @PROOF@
+
+theorem bound (a b c ε : ℝ)
+    (p : |a+b| ≤ 6*ε) (q : |a+c| ≤ 6*ε) (r : |b+c| ≤ 6*ε) :
+    |a| ≤ 9*ε := @PROOF@
+
+theorem repeatBound (a b c d ε : ℝ)
+    (p : |a| ≤ ε) (q : |b| ≤ ε) (r : |c| ≤ ε) (s : |d| ≤ ε) :
+    |4*a - 2*b - c - d| ≤ 8*ε := @PROOF@
+
+/-- The two orientations of a three-axis label have squared length b.
+The overlap of the two specified positive records must be nonnegative. -/
+theorem align {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+    (u v : V) (b : ℝ) (hu : ‖u‖ ^ 2 = b) (hv : ‖v‖ ^ 2 = b)
+    (prob : 0 ≤ (inner ℝ u v - b)/8) : u = v := @PROOF@
+
+theorem alignError {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+    (u v : V) (b ε : ℝ) (hu : ‖u‖ ^ 2 = b) (hv : ‖v‖ ^ 2 = b)
+    (prob : -ε ≤ (inner ℝ u v - b)/8) : ‖u-v‖^2 ≤ 16*ε := @PROOF@
+
+theorem positiveEigenvalue (x m : ℝ) (eq : x*x = m*x) (nonneg : 0 ≤ m) :
+    0 ≤ x := @PROOF@
+
+end Inside514.Readings
+
+namespace Inside514.Frame
+
+variable {ι V : Type*} [AddCommGroup V] [Module ℝ V]
+
+/-- Fixing all but one summand lets the last index be exchanged.
+The common vector then vanishes by a single sum of positive size. -/
+theorem subsetZero (f : ι → V) (T : Finset ι) (k : ℕ)
+    (positive : 1 ≤ k) (room : k < T.card)
+    (vanish : ∀ S ⊆ T, S.card = k → ∑ i ∈ S, f i = 0) :
+    ∀ i ∈ T, f i = 0 := @PROOF@
+
+/-- Fix the columns first, then fix a single row. No symmetry of A is needed. -/
+theorem disjointRectangles [Fintype ι] (A : ι → ι → V) (r c : ℕ)
+    (rows : 1 ≤ r) (cols : 1 ≤ c) (room : r + c < Fintype.card ι)
+    (vanish : ∀ P Q : Finset ι, P.card = r → Q.card = c → Disjoint P Q →
+      ∑ i ∈ P, ∑ j ∈ Q, A i j = 0) :
+    ∀ i j, i ≠ j → A i j = 0 := @PROOF@
+
+/-- In particular, two disjoint k-subsets determine every off-diagonal entry. -/
+theorem disjointSquares [Fintype ι] (A : ι → ι → V) (k : ℕ)
+    (positive : 1 ≤ k) (room : 2 * k < Fintype.card ι)
+    (vanish : ∀ P Q : Finset ι, P.card = k → Q.card = k → Disjoint P Q →
+      ∑ i ∈ P, ∑ j ∈ Q, A i j = 0) :
+    ∀ i j, i ≠ j → A i j = 0 := @PROOF@
+
+end Inside514.Frame

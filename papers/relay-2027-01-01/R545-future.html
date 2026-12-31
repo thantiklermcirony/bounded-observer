@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What the next count can reveal · R545</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f4ee,#141e24);--ink:light-dark(#182e38,#eef5f4);--blue:light-dark(#16605d,#65dcce);--tan:light-dark(#8e491f,#ffbd82);--rule:color-mix(in srgb,var(--ink) 20%,transparent);--wash:color-mix(in srgb,var(--blue) 9%,var(--bg))}
+*{box-sizing:border-box}body{max-width:990px;margin:auto;padding:24px clamp(16px,4vw,44px) 40px;font:16px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--ink)}header,footer{border-bottom:1px solid var(--rule);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:8px 0;font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase}
+h1,h2{font:normal clamp(34px,5vw,52px)/1.12 Georgia,serif;letter-spacing:-.03em;margin:27px 0 12px}h2{font-size:30px;margin-top:12px}p{margin:9px 0 16px;max-width:72ch}.lead{font-size:18px}.small,small{font-size:14px}.tag{color:var(--blue);font-weight:650}a{color:var(--blue)}section{border-top:1px solid var(--rule);padding:14px 0;margin:20px 0 0}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,4vw,50px);align-items:start}button,select{font:inherit;padding:8px 12px;min-height:44px;background:transparent;color:var(--ink);border:1px solid var(--rule);border-radius:6px;max-width:100%}button{cursor:pointer}button[aria-pressed=true]{background:var(--blue);color:var(--bg);font-weight:700}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--tan);outline-offset:3px}fieldset{margin:0;padding:0;border:0}legend,label{font-size:14px;font-weight:600;margin-bottom:7px;display:block}input{accent-color:var(--blue);vertical-align:middle}input[type=range]{width:100%;margin:0 0 12px;min-height:28px}select{width:100%;margin-bottom:15px}button[data-q]{min-width:48px}output,.number{font-variant-numeric:tabular-nums}output{float:right;color:var(--blue)}
+.track{background:var(--rule);height:14px;border-radius:3px;position:relative;margin:9px 0 5px}
+.fill{background:var(--blue);height:100%;border-radius:3px}
+#mark{position:absolute;top:-4px;bottom:-4px;width:4px;background:var(--tan);transform:translateX(-50%)}
+.ends{display:flex;justify-content:space-between;font-size:12px}
+.caption{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:15px;margin-top:15px}
+strong{font-variant-numeric:tabular-nums}#point{color:var(--tan)}
+aside{background:var(--wash);padding:15px 19px;border-radius:6px}
+aside h2{margin:0}.layout>div,.layout>aside{min-width:0}
+@media(max-width:700px){.layout{grid-template-columns:1fr}body{padding-top:8px}h2{font-size:26px}}
+@media(pointer:coarse){input[type=range]{min-height:44px}}
+</style></head>
+<body>
+<header><span>Bounded Observer / 545</span><span>Exact histories · 01 Jan 2027</span></header>
+<h1>Does a perfect record settle tomorrow?</h1>
+<p class="lead">Compare a probe before and after a wait. At every count tried so far the two orders agree perfectly. Two readers have the same results. Only one also kept track of how much the paths at different counts resemble one another.</p>
+<section class="layout">
+<div><h2>The shared past</h2>
+<label for="length">Counts tested <output id="m" for="length">3</output></label>
+<input type="range" id="length" min="1" max="26" value="3">
+<label for="overlap">Overlap between different counts <output id="x" for="overlap">0.50</output></label>
+<input type="range" id="overlap" min="0" max="100" value="50">
+<p class="small">This family gives each distinct pair the same real overlap. At zero the paths are mutually orthogonal. At one they are identical. Both extremes pass every earlier order test.</p></div>
+<aside aria-live="polite"><h2>Failure at count <span id="k">4</span></h2>
+<div class="caption">Order tests alone <strong>0 – 100%</strong></div>
+<div class="track"><div class="fill"></div></div>
+<div class="caption">With path comparisons <strong id="range"></strong></div>
+<div class="track"><div class="fill" id="allowed"></div><span id="mark"></span></div>
+<div class="ends"><span>0%</span><span>50%</span><span>100%</span></div>
+<p class="small" id="finding"></p>
+<div class="caption">One compatible device <strong id="point"></strong></div>
+</aside>
+</section>
+<section class="layout"><div>
+<h2>Change the hidden part</h2>
+<label for="angle">Phase on the new direction <output id="phase" for="angle">180°</output></label>
+<input type="range" id="angle" min="0" max="180" value="180">
+<p class="small">Move the phase to change the device without changing a single earlier comparison. The marker follows the resulting probability. Each setting uses a single fixed device throughout its run.</p>
+</div><div><h2>Why the range shrinks</h2>
+<p>Part of the last path can be rebuilt from earlier paths. The probe has to respect their agreement. Only the part left over can produce a new disagreement. Its squared length is the exact upper limit.</p>
+<details><summary>See the calculation</summary>
+<p class="small">For M tested counts and overlap x, the upper limit is (1 − x)(1 + Mx) / (1 + (M − 1)x). Multiply it by sin²(phase / 2) for the selected device. The construction uses at most M + 2 complex dimensions.</p></details>
+</div></section>
+<section><p class="small"><strong>Scope.</strong> The source, reversible step and probe repeat exactly. There is no imposed size limit. Both readers know the earlier probabilities exactly. Comparing paths of unequal duration also requires coherent control and a phase reference. A finite sample with no failures leaves statistical uncertainty.</p></section>
+<footer><span>Daniel John Murray</span><span>Model calculation · Research in progress</span></footer>
+<script>
+const get=id=>document.getElementById(id);
+function update(){
+ const m=+get('length').value,x=get('overlap').value/100,a=+get('angle').value;
+ const r=(1-x)*(1+m*x)/(1+(m-1)*x),p=r*Math.sin(Math.PI*a/360)**2;
+ const pct=v=>v===0?'0%':v===1?'100%':v<.0001?'<0.01%':v>.9999?'>99.99%':(100*v).toFixed(2).replace(/0+$/,'').replace(/\.$/,'')+'%';
+ get('m').value=m;get('x').value=x.toFixed(2);get('phase').value=a+'°';
+ get('k').textContent=m+1;get('point').textContent=pct(p);
+ get('range').textContent=r===0?'0% only':'0 – '+pct(r);
+ get('allowed').style.width=(100*r)+'%';get('mark').style.left=(100*p)+'%';
+ get('finding').textContent=r===0?'Agreement is forced at every future count.':r===1?'Even the extra comparisons leave every next probability possible.':'Every point in the shorter range is attainable. A larger failure probability is ruled out.';
+}
+document.querySelectorAll('input').forEach(e=>e.addEventListener('input',update));update();
+</script></body></html>

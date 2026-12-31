@@ -65,6 +65,20 @@ OBSERVERS = "papers/relay-2026-12-30b"
 FEEDBACK = "papers/relay-2026-12-31"
 FEEDBACK_TITLE = "R452–R500 · Records, references and feedback"
 STUDY_INDEX = "registry/studies-R412-R500.json"
+HISTORIES = "papers/relay-2027-01-01"
+HISTORIES_TITLE = "R501–R545 · What can a record tell us about the next trial?"
+HISTORIES_INDEX = "registry/studies-R501-R545.json"
+# Independent replay folders retain their prerequisites. Count each once
+# only after comparing both the source and the saved compiler output.
+HISTORIES_COPIES = {
+    f"{HISTORIES}/Draft-R{copy}.lean": f"{HISTORIES}/Draft-R{original}.lean"
+    for copy, original in (
+        ("512/Base510", "510/Inside"), ("514/Base510", "510/Inside"),
+        ("517/Base510", "510/Inside"), ("517/Inside", "514/Inside"),
+        ("518/Base510", "510/Inside"), ("518/Faces512", "512/Inside"),
+        ("518/Inside", "514/Inside"), ("518/Trine", "517/Trine"),
+        ("525/Returns", "524/Returns"), ("527/Finite", "526/Finite"),
+        ("527/Plane", "526/Plane"))}
 
 FINITE = "papers/relay-2026-12-30"
 FINITE_STUDIES = range(363, 412)
@@ -72,7 +86,7 @@ FINITE_TITLE = f"R{FINITE_STUDIES[0]}–R{FINITE_STUDIES[-1]} · What can a fini
 FINITE_LAW = {f"{FINITE}/Draft-R{n}/{name}.lean" for n, name in (
     (364, "Exchange"), (373, "LawPair"), (380, "Frame"), (409, "Lag"),
     (410, "Routes"), (411, "Pair"))}
-RELAY_LIBRARIES = {"relay141", "relay192", "relay237", "relay252", "relay309", "relay327", "relay334", "relay363", "relay412", "relay452"}
+RELAY_LIBRARIES = {"relay141", "relay192", "relay237", "relay252", "relay309", "relay327", "relay334", "relay363", "relay412", "relay452", "relay501"}
 REPORT_LIBRARIES = RELAY_LIBRARIES | {"return", "observation", "holding", "signal", "idalab"}
 # The R332 archive keeps the earlier study for independent replay. Verify
 # the source and its compiler report against the canonical pair in R331.
@@ -216,6 +230,10 @@ LIBS = [
      "R490–R498 examine conservation and the cost of returning a reference. "
      "R499 and R500 ask how much a report received after a decision can help on later trials. "
      "The Lean declarations cover specific implications under their own hypotheses."),
+    ("relay501", HISTORIES_TITLE, HISTORIES, "",
+     "The studies ask how much a reader can establish from comparisons of finite records. "
+     "R542–R544 examine shared information, physical storage and the identification of parts. "
+     "R545 asks when earlier comparisons determine a later one. Each Lean statement has its own premises."),
     ("idalab", "IDA · Value of an additional observation", "apps/ida-lab", "",
      "Conditional bounds on a binary choice. Choice uses cue laws and losses. Reach uses group counts. Choice.Choice bounds the effect of changing offer probabilities and the possible advantage over the better constant action. Match.Timing compares a timing rule with a random schedule that matches the probability of an early offer within each group. ReturnChoice checks the ceiling on selective prompting and inequalities used with published correlations. ReturnCode counts the answers recoverable from a fixed note and a finite state. SideRecord checks exact reconstruction when either coordinate may return. The timing replay uses synthetic events. Pairings bounds what separate outcome counts can tell us about the same people. Wear includes the cost of wearing a device. Asking allows the question itself to change who returns. Pause bounds what follows when a possible report can differ from the experience in quiet. Invitation compares rules chosen before missing outcomes are known. Frozen treats the uncertainty in a sample. Silence asks what a person can infer from the absence of an offer. Benefit to people remains an empirical question."),
 ]
@@ -489,7 +507,8 @@ def check_measure(path, rows, printed):
     names.extend(REPORTED_DEFS.get(path,()))
     if path==ORIGIN:
         names.append(IMPORTED_LAW)
-    need(names and len(set(names))==len(names) and sorted(printed)==sorted(names),
+    helper = path == HISTORIES+"/Draft-R518/Settings.lean"
+    need((not names if helper else bool(names)) and len(set(names))==len(names) and sorted(printed)==sorted(names),
          "Axiom print list differs: "+path)
     log = measure_log(path)
     lines = (ROOT/log).read_text(encoding="utf-8-sig").strip().splitlines()
@@ -597,23 +616,27 @@ def return_order(folder):
     return int(match[2]), bool(match[1])
 
 
-def feedback_studies():
+def indexed_studies(prefix, index_path, start, end, first):
     """Cross-check the release inventory, proof files and saved axiom reports."""
-    index = json.loads((ROOT/STUDY_INDEX).read_text(encoding="utf8"))
-    need(index["schema"] == 1 and index["coverage"] == ["R412", "R500"],
+    index = json.loads((ROOT/index_path).read_text(encoding="utf8"))
+    need(index["schema"] == 1 and index["coverage"] == [f"R{start}", f"R{end}"],
          "Unexpected study index edition")
     by_id = {row["id"]:row for row in index["studies"]}
     need(len(by_id) == len(index["studies"]) and
-         set(by_id) == {f"R{n}" for n in range(412,501)}, "Study list differs")
+         set(by_id) == {f"R{n}" for n in range(start,end+1)}, "Study list differs")
     def digest(path):
         return hashlib.sha256((ROOT/path).read_text(encoding="utf8").encode()).hexdigest()
 
-    for n in range(452,501):
+    for n in range(first,end+1):
         row = by_id[f"R{n}"]
-        folder = f"{FEEDBACK}/Draft-R{n}"
-        receipt = f"{FEEDBACK}/R{n}-replay.txt"
-        overview = f"{FEEDBACK}/Where-we-stand-R{n}.md"
-        need(row["working_directory"] == folder and row["guide"] == folder+"/README.md"
+        folder = f"{prefix}/Draft-R{n}"
+        receipt = f"{prefix}/R{n}-replay.txt"
+        overview = f"{prefix}/Where-we-stand-R{n}.md"
+        guide = folder+"/README.md"
+        if n == 508:
+            guide = overview = folder+"/Comparison.md"
+            receipt = folder+"/comparison.txt"
+        need(row["working_directory"] == folder and row["guide"] == guide
              and (ROOT/row["guide"]).is_file() and row["overview"] == overview
              and (ROOT/overview).is_file(), f"Study paths differ for R{n}")
         manifest = folder+"/SHA256SUMS.txt"
@@ -621,7 +644,7 @@ def feedback_studies():
              and digest(manifest) == row["manifest_sha256"], f"Study digest differs for R{n}")
         hashes = {line[66:]:line[:64] for line in (ROOT/manifest).read_text(encoding="utf8").splitlines()}
         sources = {src.name for src in (ROOT/folder).glob("*.lean")}
-        need(sources and len(sources) == len(row["formal"]) and
+        need((not sources if n == 508 else bool(sources)) and len(sources) == len(row["formal"]) and
              sources == {a["source"] for a in row["formal"]}, f"Formal sources differ for R{n}")
         for item in row["formal"]:
             source = folder+"/"+item["source"]
@@ -644,7 +667,7 @@ def build():
     editions = (renewal, "papers/motion-2026-12-23/", MEASURE+"/", RETURNS+"/")
     def normalized(p):
         return (ROOT/p).read_text(encoding="utf-8").encode("utf-8")
-    copies = SIGNAL_COPIES | DETECTOR_COPIES | ACCESS_COPIES | COMPARE_COPIES | QUESTIONS_COPIES
+    copies = SIGNAL_COPIES | DETECTOR_COPIES | ACCESS_COPIES | COMPARE_COPIES | QUESTIONS_COPIES | HISTORIES_COPIES
     for copy,original in copies.items():
         need(copy in discovered and original in discovered, "Missing source or copy: "+copy)
         need(normalized(copy)==normalized(original), "Reused source changed: "+copy)
@@ -870,6 +893,8 @@ def landing(d):
         f"**{len(d['files'])} source files · {len(rows)-private:,} public theorems and lemmas · {private} private helpers**","",
         "Find a precise statement, see which programme claims cite it, and identify its workflow or local checks. "
         "Every declaration link opens its first line. Read the premises in the source before using the result.","",
+        f"[{HISTORIES_TITLE}](relay501.md) · [45 guides and checks](relay501.md#guides-and-checks) · "
+        f"[R545 history comparisons](../{HISTORIES}/Draft-R545/Paths.md) · [Study index](../{HISTORIES_INDEX})","",
         f"[{FEEDBACK_TITLE}](relay452.md) · [49 studies and reports](relay452.md#guides-and-checks) · "
         f"[R500 written theorem](../{FEEDBACK}/Draft-R500/Feedback.md) · [Formal scope](../{FEEDBACK}/Draft-R500/Kernels.md) · "
         f"[R412–R500 file index](../{STUDY_INDEX})","",
@@ -906,6 +931,8 @@ def landing(d):
         ("When does a composition law have an additive coordinate?", "BoundedObserver.Conditions.lawful"),
         ("What assumptions fix passage time in the rescue model?", "RescueWindow.normal_form_passage_time"),
         ("How does the One Law constrain a web of records?", "InsideKernel.Reconstruction.one_law_everywhere"),
+        ("When do agreeing unitary orbits stay equal?", "Inside545.equal_forever"),
+        ("Why does shifting a path preserve the approximation error?", "Inside545.shifted_error"),
         ("How does merging two feedback messages affect the squared posterior mean?", "Quality500.coarse"),
         ("How does the weight bound survive a determinant permutation?", "Degree496.telescope"),
         ("When does disturbance give the distance between notes?", "InsideKernel.AnyShape.how_far_you_are"),
@@ -1075,6 +1102,7 @@ def landing(d):
               "","## Find a name or topic","","Search by a name fragment, module, claim identifier or words from a source comment. "
               "These commands run from the repository root with Python 3.10 or later and no extra packages.","",
               "```sh","python proofs/build_index.py --find gravity",
+              "python proofs/build_index.py --find Inside545",
               "python proofs/build_index.py --find Quality500",
               "python proofs/build_index.py --find Record308.pauli_bound",
               "python proofs/build_index.py --find Cycle325.three_lengths",
@@ -1129,8 +1157,43 @@ def page(d,lib):
                     "The R numbers identify studies in reading order. R44 and R45 have no Lean files. "
                     "Module headings include the source folder to distinguish independent builds. "
                     "Each report records the axioms used when the study was compiled. Rebuilding this directory checks the reports against the source print lists without rerunning Lean.", ""])
+    if lib["id"]=="relay501":
+        studies = list(indexed_studies(HISTORIES, HISTORIES_INDEX, 501, 545, 501))
+        total = Counter()
+        for f in files:
+            total[Path(f["path"]).parent.name] += f["theorems"]
+        count = sum(total.values())
+        reports = sum(len(item["targets"]) for s in studies for item in s["formal"])
+        need(len(files)==155 and count==1279 and reports==1525 and total[Path(src).name]==4,
+             "R501–R545 sources or reports differ")
+        top.extend([
+            f"[Reading guide](../{src}/README.md) · [Reproduction](../{src}/CHECKS.md) · "
+            f"[File index](../{HISTORIES_INDEX}) · [Earlier studies](relay452.md)", "",
+            "## Guides and checks", "",
+            f"**{count:,} distinct declarations in {len(files)} Lean files.** The 45 study folders contain "
+            f"{reports:,} named reports. Eleven repeated files account for 250 of those reports. "
+            "The index checks their sources and reports against the earlier versions and counts each original once. "
+            f"The [separate R517 supplement](../{src}/Radius.lean) contributes four additional "
+            f"[reports](../{src}/Radius-log.txt). R508 is an arithmetic example. R518 Settings is a helper with no named result.", "",
+            f"Read the [R545 argument](../{src}/Draft-R545/Paths.md) alongside the "
+            f"[formal statements](../{src}/Draft-R545/Archive.lean). The index checks names, source files and "
+            "saved axiom reports. It does not rerun Lean or establish the surrounding physical assumptions.", "",
+            "| Study | Overview | Reports in folder | First indexed here | Checks |",
+            "|---|---|---:|---:|---|"])
+        for study in studies:
+            code = study["id"]
+            label = esc(study["title"].removeprefix(code+" · "))
+            n = sum(len(item["targets"]) for item in study["formal"])
+            checks = f"[Replay](../{study['receipt']})"
+            scope = study["working_directory"]+"/Kernels.md"
+            if (ROOT/scope).is_file():
+                checks += f" · [Scope](../{scope})"
+            top.append(f"| [{code}](../{study['guide']}) | [{label}](../{study['overview']}) | {n} | "
+                       f"{total['Draft-'+code]} | {checks} |")
+        top.extend([f"| [R517 supplement](../{src}/Radius.lean) | Radius | — | 4 | "
+                    f"[Reports](../{src}/Radius-log.txt) |", "", "## Lean sources", ""])
     if lib["id"]=="relay452":
-        studies = list(feedback_studies())
+        studies = list(indexed_studies(FEEDBACK, STUDY_INDEX, 412, 500, 452))
         count = sum(f["theorems"] for f in files)
         need(len(files)==116 and count==1201, "R452–R500 source count differs")
         top.extend([

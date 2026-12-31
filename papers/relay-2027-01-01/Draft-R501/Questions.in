@@ -1,0 +1,110 @@
+import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.NoncommRing
+import Mathlib.Tactic.Positivity
+import Mathlib.Algebra.Module.Defs
+
+namespace Volume501
+
+def mass : List ℝ → ℝ
+  | [] => 0
+  | x :: xs => x + mass xs
+
+def loss : List ℝ → ℝ
+  | [] => 0
+  | x :: xs => x * (1-x) + loss xs
+
+theorem integerLoss (xs : List ℝ) (h : ∀ x ∈ xs, 0 ≤ x ∧ x ≤ 1) (m : ℤ) :
+    (mass xs - m)*(1 - (mass xs - m)) ≤ loss xs := @PROOF@
+
+theorem equalLoss (xs : List ℝ) (c : ℝ) :
+    loss xs ≤ (1-2*c)*mass xs + xs.length*c^2 := @PROOF@
+
+theorem upper (xs : List ℝ) (h : ∀ x ∈ xs, 0 ≤ x ∧ x ≤ 1)
+    (m : ℤ) (k rho v : ℝ) (hv : k*v = k*(1-rho^2)-8*loss xs) :
+    k*v ≤ k*(1-rho^2)-8*(mass xs - m)*(1 - (mass xs - m)) := @PROOF@
+
+theorem lower (xs : List ℝ) (k u rho v c : ℝ) (hk : 0 < k)
+    (hu : u ≤ 1) (hn : 2*(xs.length : ℝ) = k*(1-u))
+    (hs : 4*mass xs = k*(1-rho)) (hc : 2*(1-u)*c = 1-rho)
+    (hv : k*v = k*(1-rho^2)-8*loss xs) :
+    u*(1-rho)^2 ≤ (1-u)*v := @PROOF@
+
+theorem rigid (u rho v : ℝ) (hu : 0 < u)
+    (hl : u*(1-rho)^2 ≤ (1-u)*v) (hv : v = 0) : rho = 1 := @PROOF@
+
+end Volume501
+
+namespace Drift501
+
+theorem transport {R : Type} [Ring R] (A B C E : R) :
+    (E*A + A*E)*B*C*E - A*(E*B+B*E)*C*E + A*B*(E*C+C*E)*E =
+    E*A*B*C*E + A*B*C*E*E := @PROOF@
+
+theorem recurrence (a b t : ℝ) (ht : t*(1-a) = a-b) :
+    b+t*(1-a) = a ∧ a+t*(a-1) = b ∧
+    1+2*t*(b-a)+2*t^2*(1-a) = 1 := @PROOF@
+
+theorem projection (a b r p q : ℝ)
+    (hp : p+q*a = a) (hq : p*a+q = b) (hr : r^2 = 1-p*a-q*b) :
+    r^2*(1-a^2) = (1-b)*(1+b-2*a^2) := @PROOF@
+
+theorem noise (u rho v r e s : ℝ)
+    (hl : u*(1-rho)^2 ≤ (1-u)*v) (he : e^2 = 2*r^2*(1-rho))
+    (hs : s^2 = r^4*v) : u*e^4 ≤ 4*(1-u)*s^2 := @PROOF@
+
+theorem robust (h e p q z : ℝ) (hh : 0 < h) (hz : 0 ≤ z)
+    (hp : h*e^2 ≤ p+e*q) (hb : z^2 = q^2+4*h*p) : 2*h*e ≤ q+z := @PROOF@
+
+end Drift501
+
+namespace Observe501
+
+theorem discard {R : Type} [Ring R] (A B : R) (ha : A*A=1) (hb : B*B=1) :
+    (A*B+B*A)*(A*B+B*A) = A*(A+B*A*B)+(A+B*A*B)*A := @PROOF@
+
+theorem flip {R : Type} [Ring R] (A B C D : R)
+    (ha : D*A = -(A*D)) (hb : D*B = -(B*D))
+    (hc : D*C = -(C*D)) (hd : D*D = 1) :
+    D*(A*B*C)*D = -(A*B*C) := @PROOF@
+
+theorem obstruction {R : Type} [Ring R] (A B C D : R)
+    (ha : D*A = -(A*D)) (hb : D*B = -(B*D))
+    (hc : D*C = -(C*D)) (hd : D*D = 1)
+    (tr : R → ℝ) (cyc : ∀ x y, tr (x*y)=tr (y*x))
+    (neg : ∀ x, tr (-x) = - tr x) : tr (A*B*C) = 0 := @PROOF@
+
+theorem residual (a b c t : ℝ) (ht : t*(1-a) = a-b) :
+    2 + 2*t^2*(1-a) - 2*c - 4*t*(a-b) = 2*(1-c-t*(a-b)) := @PROOF@
+
+theorem saturation {V : Type} [AddCommGroup V] [Module ℝ V]
+    (q : V → ℝ) (pos : ∀ x, 0 ≤ q x) (faith : ∀ x, q x = 0 → x = 0)
+    (e x y z : V) (t : ℝ)
+    (h : q e + q (z - t • y + t • x) + q (y - t • x) + q x = 0) :
+    e = 0 ∧ x = 0 ∧ y = 0 ∧ z = 0 := @PROOF@
+
+theorem antipodal (a b t : ℝ) (ht : t*(1+a) = a+b) :
+    -b+t*(1+a) = a ∧ -a+t*(1+a) = b ∧
+    1-2*t*(a+b)+2*t^2*(1+a) = 1 := @PROOF@
+
+end Observe501
+
+namespace Contrast501
+
+theorem average (ff bb fb o : ℝ) (he : 4*o = ff + 2*fb + bb)
+    (hs : 0 ≤ ff - 2*fb + bb) : fb ≤ o := @PROOF@
+
+theorem rank (k o z l : ℝ) (hk : k ≤ o) (ho : o ≤ z)
+    (hs : z ≤ 1-l) : k+l ≤ 1 := @PROOF@
+
+theorem distance (k z m f b dist : ℝ) (hk : k ≤ z)
+    (hf : f ≤ 1) (hb : b ≤ 1) (hm : m ≤ 1)
+    (hd : dist = f+b+2*m-4*z) : dist ≤ 4*(1-k) := @PROOF@
+
+theorem reported (mean score err bias drift : ℝ)
+    (h : score-mean ≤ err) (hb : mean ≤ 1-bias+drift) :
+    bias ≤ 1-score+err+drift := @PROOF@
+
+end Contrast501

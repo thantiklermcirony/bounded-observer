@@ -1,0 +1,43 @@
+import Mathlib.LinearAlgebra.BilinearMap
+import Mathlib.Analysis.Normed.Module.Basic
+import Mathlib.Tactic.Ring
+
+namespace Inside511
+
+variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+variable (G : V →ₗ[ℝ] V →ₗ[ℝ] ℝ)
+variable (symm : ∀ x y, G x y = G y x) (pos : ∀ x : V, x ≠ 0 → 0 < G x x)
+
+theorem testSpan (B : Set V) (x z : V) (fit : ∀ b ∈ B, G x b = G z b)
+    (y : V) (hy : y ∈ Submodule.span ℝ B) : G x y = G z y := @PROOF@
+
+include symm in
+theorem residual (B : Set V) (x z : V) (fit : ∀ b ∈ B, G x b = G z b)
+    (hz : z ∈ Submodule.span ℝ B) :
+    G x x - G z z = G (x-z) (x-z) := @PROOF@
+
+include symm pos in
+theorem exactFit (B : Set V) (x z : V) (fit : ∀ b ∈ B, G x b = G z b)
+    (hz : z ∈ Submodule.span ℝ B) (same : G x x = G z z) : x = z := @PROOF@
+
+theorem spanProduct (B : Set V) (A : V →ₗ[ℝ] V →ₗ[ℝ] V)
+    (closed : ∀ x ∈ B, ∀ y ∈ B, A x y ∈ Submodule.span ℝ B)
+    (x : V) (hx : x ∈ Submodule.span ℝ B) (y : V) (hy : y ∈ Submodule.span ℝ B) :
+    A x y ∈ Submodule.span ℝ B := @PROOF@
+
+variable {ι : Type*}
+inductive Tree (B : Set V) (ι : Type*) where
+  | leaf : (b : V) → b ∈ B → Tree B ι
+  | join : ι → Tree B ι → Tree B ι → Tree B ι
+
+def read (B : Set V) (A : ι → V →ₗ[ℝ] V →ₗ[ℝ] V) : Tree B ι → V
+  | .leaf b _ => b
+  | .join i l r => A i (read B A l) (read B A r)
+
+include symm pos in
+theorem fourInputs (B : Set V) (A : ι → V →ₗ[ℝ] V →ₗ[ℝ] V) :
+    (∀ i, ∀ x ∈ B, ∀ y ∈ B, ∃ z ∈ Submodule.span ℝ B,
+      (∀ b ∈ B, G (A i x y) b = G z b) ∧ G (A i x y) (A i x y) = G z z) ↔
+    (∀ t : Tree B ι, read B A t ∈ Submodule.span ℝ B) := @PROOF@
+
+end Inside511

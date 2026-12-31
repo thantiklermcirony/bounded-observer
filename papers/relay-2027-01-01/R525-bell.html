@@ -1,0 +1,82 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The same mark twice • Bounded Observer R525</title><style>
+*{box-sizing:border-box}body{background:#f7f5ef;color:#172d3c;font:16px/1.5 system-ui, sans-serif;margin:0}main{max-width:1072px;padding:25px 30px;margin:auto}
+header,footer,.line,nav{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header,footer{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:1.4px;text-transform:uppercase;color:#426066}header{padding-bottom:14px;border-bottom:1px solid #bdc7c0}
+h1,h2,p,h3{margin:0}h1,h2{font:normal clamp(39px,5vw,65px)/1.04 Georgia,serif;letter-spacing:-.04em;margin:25px 0 14px}h2{font-size:clamp(25px,3vw,37px);margin:0 0 10px}
+h3{font-size:15px}a{color:#076961;text-underline-offset:3px}.intro{font-size:18px;max-width:850px;margin-bottom:22px;color:#344d55}
+.workspace{display:grid;grid-template-columns:1.12fr 1fr;gap:16px}.panel{border-radius:18px;background:#fffdf9;border:1px solid #d2d8d4;padding:22px 25px}
+.dark{background:#142e3b;color:#f7f4eb;border:0}.math{font:600 12px ui-monospace,monospace;text-transform:uppercase;letter-spacing:1px;color:#acc8ce}
+#floor{display:block;font:normal clamp(52px,6.3vw,80px)/1.08 Georgia;letter-spacing:-.03em;margin-bottom:8px;color:#96edcd}.dark.limit #floor{color:#ffbe84}
+.graph{position:relative;margin:23px 0 6px}.graph svg{display:block;width:100%;height:auto}svg text{font:14px system-ui,sans-serif;fill:#d8e4e5}.small{font-size:14px;color:#4f6468}
+.dark .small{color:#d2e2e3}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:16px 0}
+.cell{background:#eef3ef;color:#124741;border-radius:10px;padding:11px 12px}
+.cell.alternate{background:#f8ebdd;color:#823e16}.cell strong{display:block;font:normal 30px Georgia,serif;margin-top:3px}.cell span{font-size:13px}
+.controls{background:#fffdfa;padding:17px 24px;border:1px solid #d2d8d4;border-radius:15px;margin-bottom:14px}
+label{font-size:16px;font-weight:600}output{font:600 16px ui-monospace,monospace;color:#046458}input{width:100%;margin:12px 0 8px;accent-color:#096b5c;height:19px}
+button{font:600 13px system-ui,sans-serif;background:transparent;padding:6px 12px;border-radius:25px;color:#1c4d4d;border:1px solid #adbfba;cursor:pointer}button:hover,button:focus-visible{background:#deeee7}nav{justify-content:flex-start;gap:7px}button[aria-pressed=true]{background:#10564e;color:white;border-color:#10564e}
+.closing{margin:22px 0;max-width:890px}.closing p+p{margin-top:9px}footer{border-top:1px solid #bdc7c0;padding-top:15px;font-size:11px}
+@media(max-width:790px){.workspace{grid-template-columns:1fr}main{padding:18px 14px}.intro{font-size:16px}.panel,.controls{padding:17px}.cell{padding:10px}.cell strong{font-size:26px}.line,header{gap:6px}header{font-size:10px}nav{gap:6px}button{font-size:12px;padding:6px 10px}h1{margin:20px 0 10px}.math{font-size:11px}.graph{max-width:480px;margin-top:10px}}
+</style></head><body><main>
+<header><span>Bounded Observer &nbsp; / &nbsp; R525</span><span>Interactive proof guide</span></header>
+<h1>How much can a reading change?</h1>
+<p class="intro">Two readers each receive a bit. They win by giving matching answers, except when both inputs are 1. Then they must disagree. Under the usual local rules, they can win at most 75% of the time. What do 19 additional calibration settings imply?</p>
+<section class="controls">
+<div class="line"><label for="shift">Allowed change in a repeated branch</label><output id="tau" for="shift"></output></div>
+<input type="range" min="0" max="1000" step="1" value="0" id="shift">
+<nav><button data-t="0">Exact reuse</button><button data-t="500">Halfway</button><button data-t="1000">First local model</button></nav>
+</section>
+<div class="workspace">
+<section class="panel dark" id="dark">
+<p class="math">Lowest compatible win rate</p>
+<output id="floor" aria-live="polite"></output>
+<p class="small" id="verdict"></p>
+<div class="graph">
+<svg viewBox="0 0 456 177" role="img" aria-label="Minimum win rate falls linearly from 85 to 75 percent as the allowed change increases to the local threshold.">
+<path d="M55 21H427 M55 77H427" stroke="#39606b" stroke-width="1"/>
+<path d="M55 133H427" stroke="#ffbd83" stroke-width="2" stroke-dasharray="5 5"/>
+<path d="M55 21L427 133H55Z" fill="#74dabe" opacity=".1"/>
+<path d="M55 21L427 133" stroke="#96edcd" stroke-width="3.5"/>
+<text x="8" y="26">85%</text><text x="8" y="82">80%</text><text x="8" y="138">75%</text>
+<text x="55" y="162">Exact reuse</text><text x="427" y="162" text-anchor="end">First local model</text>
+<path id="stem" stroke="#fff8ed" stroke-dasharray="3 3"/>
+<circle id="dot" r="7" fill="#fff8ed" stroke="#142e3b" stroke-width="2"/></svg></div>
+<p class="small">One in four preparations starts a game here. The tolerance is measured across <strong>all</strong> preparations. The win rate is measured among games that start.</p>
+</section>
+<section class="panel"><h2>Four possible questions</h2>
+<p class="small">One example attaining the lower limit. The two digits are the input bits. Each pair is equally likely.</p>
+<div class="grid">
+<div class="cell"><h3>00 · Match</h3><strong id="v0"></strong><span>win rate</span></div>
+<div class="cell"><h3>01 · Match</h3><strong id="v1"></strong><span>win rate</span></div>
+<div class="cell"><h3>10 · Match</h3><strong id="v2"></strong><span>win rate</span></div>
+<div class="cell alternate"><h3>11 · Differ</h3><strong id="v3"></strong><span>win rate</span></div>
+</div>
+<p class="small" id="method"></p>
+</section>
+</div>
+<section class="closing"><p><strong>Why the limit moves.</strong> Six reference settings, five ways to split a branch and eight checks of individual losing answers link the probabilities together. Allow the same operation to behave differently when the other options change and the comparisons become less restrictive.</p>
+<p><strong>What is assumed.</strong> The specified two-system preparation and filters, a start signal before private independent settings, no communication during each game, and calibrated reuse of the marked operations. The thresholds describe probability tables. All numbers here are calculated. No hardware data were used.</p></section>
+<footer><a href="Draft-R525/Bell.md">Proof and local model</a><a href="Where-we-stand-R525.md">Research overview</a><span>31 Dec 2026 · Offline</span></footer>
+<script>
+const el=x=>document.getElementById(x), slider=el('shift'), choices=[...document.querySelectorAll('button')];
+const pct=x=>(100*x).toFixed(2)+'%';
+function draw(){
+ const u=Number(slider.value)/1000,q=1/4,t=2*q*u/191;
+ const r2=(q+27*t)/10,r1=(r2+3*t)/2,small=r1+2*t,large=r2+2*t;
+ const rate=1-(small+large)/q;
+ el('floor').textContent=pct(rate);
+ el('tau').textContent=(100*t).toFixed(6)+' percentage points';
+ slider.setAttribute('aria-valuetext',el('tau').textContent);
+ el('dark').classList.toggle('limit',u===1);
+ el('verdict').textContent=u===1?'A mixture of eight local answer plans now matches the score.':'The minimum is '+(10*(1-u)).toFixed(2)+' percentage points above the local ceiling.';
+ el('method').textContent=u===1?'Each plan loses on exactly one input pair. Randomize over the plans and their opposites. The resulting win rate is 75% with fair individual answers.':'At exact reuse, the four rates are 80%, 80%, 90% and 90%. The example moves continuously toward a local strategy as more disagreement is allowed.';
+ for(let j=0;j<4;j++)el('v'+j).textContent=pct(1-2*(j<2?large:small)/q);
+ const x=55+372*u,y=21+112*u;
+ el('stem').setAttribute('d','M'+x+' '+y+'V133');
+ el('dot').setAttribute('cx',x);el('dot').setAttribute('cy',y);
+ for(const b of choices)b.setAttribute('aria-pressed',String(+b.dataset.t===+slider.value));
+}
+slider.addEventListener('input',draw);
+for(const b of choices)b.onclick=()=>{slider.value=b.dataset.t;draw()};
+draw();
+</script></main></body></html>

@@ -1,0 +1,189 @@
+import Mathlib.Analysis.Normed.Module.Basic
+import Mathlib.LinearAlgebra.Dual.Lemmas
+import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Mathlib.Analysis.Normed.Module.FiniteDimension
+import Mathlib.Tactic.Module
+
+namespace Inside510
+
+/-- On every nonzero product-closed subspace the restricted trace represents a unit. -/
+theorem faceUnit {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [FiniteDimensional ℝ V] (j : V →ₗ[ℝ] V →ₗ[ℝ] V) (t : V →ₗ[ℝ] ℝ)
+    (symm : ∀ x y, j x y = j y x)
+    (pos : ∀ x : V, x ≠ 0 → 0 < t (j x x))
+    (inv : ∀ x y z, t (j (j x y) z) = t (j x (j y z)))
+    (U : Submodule ℝ V) (mul : ∀ x ∈ U, ∀ y ∈ U, j x y ∈ U)
+    (nontriv : ∃ x ∈ U, x ≠ (0 : V)) :
+    ∃ e ∈ U, 0 < t e ∧ ∀ x ∈ U, j e x = x := @PROOF@
+
+end Inside510
+
+namespace Inside510
+
+section Algebra
+
+variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+variable (j : V →ₗ[ℝ] V →ₗ[ℝ] V) (t : V →ₗ[ℝ] ℝ)
+
+set_option maxHeartbeats 1200000 in
+theorem fourthPair
+    (symm : ∀ x y, j x y = j y x)
+    (fourth : ∀ x : V, j (j x x) (j x x) = j x (j x (j x x)))
+    (x y z : V) :
+    4 * t (j (j (j x x) (j x y)) z) =
+      t (j (j (j x (j x x)) y) z) + t (j (j x (j (j x x) y)) z) +
+      2 * t (j (j x (j x (j x y))) z) := @PROOF@
+
+theorem jordanFromFourth [FiniteDimensional ℝ V]
+    (symm : ∀ x y, j x y = j y x)
+    (pos : ∀ x : V, x ≠ 0 → 0 < t (j x x))
+    (inv : ∀ x y z, t (j (j x y) z) = t (j x (j y z)))
+    (fourth : ∀ x : V, j (j x x) (j x x) = j x (j x (j x x)))
+    (x y : V) : j (j x x) (j x y) = j x (j (j x x) y) := @PROOF@
+
+end Algebra
+
+end Inside510
+
+open Module
+namespace Inside510
+
+variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+
+/-- A finite comparison model. The split bounds only the signed return on identical inputs. -/
+structure Records (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] where
+  C : Set V
+  t : V →ₗ[ℝ] ℝ
+  j : V →ₗ[ℝ] V →ₗ[ℝ] V
+  zero : (0 : V) ∈ C
+  add : ∀ {x y}, x ∈ C → y ∈ C → x + y ∈ C
+  scale : ∀ {a : ℝ} {x}, 0 ≤ a → x ∈ C → a • x ∈ C
+  closed : IsClosed C
+  gen : ∀ z, ∃ x ∈ C, ∃ y ∈ C, z = x - y
+  weight : ∀ {x}, x ∈ C → 0 ≤ t x
+  symm : ∀ x y, j x y = j y x
+  pos : ∀ x : V, x ≠ 0 → 0 < t (j x x)
+  inv : ∀ x y z, t (j (j x y) z) = t (j x (j y z))
+  split : ∀ x ∈ C, ∃ r : ℝ, r • x + j x x ∈ C ∧ r • x - j x x ∈ C
+
+namespace Records
+variable (R : Records V)
+def dom (x v : V) : Prop := ∃ a : ℝ, 0 < a ∧ a • x - v ∈ R.C
+
+theorem domAdd {x u v : V} (hu : R.dom x u) (hv : R.dom x v) : R.dom x (u+v) := @PROOF@
+
+theorem domScale {x v : V} {a : ℝ} (ha : 0 < a) (hv : R.dom x v) : R.dom x (a • v) := @PROOF@
+
+theorem domTrans {x y v : V} (hy : R.dom x y) (hv : R.dom y v) : R.dom x v := @PROOF@
+
+/-- Directions dominated in both signs by a multiple of x. -/
+def part (x : V) (hx : x ∈ R.C) : Submodule ℝ V where
+  carrier := {v | R.dom x v ∧ R.dom x (-v)}
+  zero_mem' := by
+    have h : R.dom x 0 := ⟨1,one_pos, by simpa using hx⟩
+    exact ⟨h,by simpa using h⟩
+  add_mem' := by
+    intro u v hu hv
+    exact ⟨R.domAdd hu.1 hv.1, by rw [neg_add]; exact R.domAdd hu.2 hv.2⟩
+  smul_mem' := by
+    intro a v hv
+    change R.dom x (a • v) ∧ R.dom x (-(a • v))
+    rcases lt_trichotomy a 0 with ha|ha|ha
+    · exact ⟨by simpa using R.domScale (neg_pos.mpr ha) hv.2,
+        by simpa using R.domScale (neg_pos.mpr ha) hv.1⟩
+    · have h : R.dom x 0 := ⟨1,one_pos, by simpa using hx⟩
+      simpa [ha] using h
+    · exact ⟨R.domScale ha hv.1, by rw [← smul_neg]; exact R.domScale ha hv.2⟩
+
+theorem ofDom {x v : V} (hx : x ∈ R.C) (hv : v ∈ R.C) (h : R.dom x v) :
+    v ∈ R.part x hx := @PROOF@
+
+theorem own {x : V} (hx : x ∈ R.C) : x ∈ R.part x hx := @PROOF@
+
+theorem smaller {x y : V} (hx : x ∈ R.C) (hy : y ∈ R.C) (h : y ∈ R.part x hx) :
+    R.part y hy ≤ R.part x hx := @PROOF@
+
+theorem sqPos {x z : V} (hx : x ∈ R.C) (hz : z ∈ R.C) (m : z ∈ R.part x hx) :
+    R.j z z ∈ R.part x hx := @PROOF@
+
+theorem sq {x z : V} (hx : x ∈ R.C) (m : z ∈ R.part x hx) :
+    R.j z z ∈ R.part x hx := @PROOF@
+
+theorem prod {x : V} (hx : x ∈ R.C) (u : V) (hu : u ∈ R.part x hx)
+    (v : V) (hv : v ∈ R.part x hx) : R.j u v ∈ R.part x hx := @PROOF@
+
+theorem descend {x e : V} (hx : x ∈ R.C) (he : e ∈ R.part x hx) (ht : 0 < R.t e) :
+    ∃ s : ℝ, 0 ≤ s ∧ ∃ hy : x - s • e ∈ R.C, R.part (x - s • e) hy < R.part x hx := @PROOF@
+
+def defect (x : V) : V := R.j (R.j x x) (R.j x x) - R.j x (R.j x (R.j x x))
+
+set_option maxHeartbeats 1300000 in
+theorem shift {x e : V} (hx : x ∈ R.C) (he : e ∈ R.part x hx)
+    (unit : ∀ z ∈ R.part x hx, R.j e z = z) (s : ℝ) :
+    R.defect (x - s • e) = R.defect x := @PROOF@
+
+variable [FiniteDimensional ℝ V]
+
+theorem onCone (x : V) (hx : x ∈ R.C) : R.defect x = 0 := @PROOF@
+
+set_option maxHeartbeats 3000000 in
+theorem fourth (z : V) :
+    R.j (R.j z z) (R.j z z) = R.j z (R.j z (R.j z z)) := @PROOF@
+
+theorem jordan (x y : V) :
+    R.j (R.j x x) (R.j x y) = R.j x (R.j (R.j x x) y) := @PROOF@
+
+theorem fromIdempotents (l : V →ₗ[ℝ] ℝ) (hl : ∀ p : V, R.j p p = p → 0 ≤ l p)
+    (x : V) (hx : x ∈ R.C) : 0 ≤ l x := @PROOF@
+
+/-- Extract the term linear in x from the Jordan identity at p, applied to p. -/
+theorem peirceCubic {p : V} (hp : R.j p p = p) (x : V) :
+    (2 : ℝ) • R.j p (R.j p (R.j p x)) - (3 : ℝ) • R.j p (R.j p x) + R.j p x = 0 := @PROOF@
+
+/-- For an idempotent p the comparison against a square is nonnegative. -/
+theorem idempotentSquare {p : V} (hp : R.j p p = p) (x : V) :
+    0 ≤ R.t (R.j p (R.j x x)) := @PROOF@
+
+/-- A record with a maximal-dimensional part already dominates every positive record. -/
+theorem fullRecord : ∃ x : V, ∃ hx : x ∈ R.C, R.part x hx = ⊤ := @PROOF@
+
+/-- Minimize the amount of a full record needed to make the unit positive.
+If a positive amount were necessary, the complementary idempotent would
+have negative overlap with that record. -/
+theorem positiveUnit {e : V} (unit : ∀ x, R.j e x = x)
+    (nonneg : ∀ d : V, R.j d d = d → ∀ x ∈ R.C, 0 ≤ R.t (R.j d x))
+    (x : V) (hx : x ∈ R.C) (full : R.part x hx = ⊤) : e ∈ R.C := @PROOF@
+
+theorem idemPositive (p : V) (hp : R.j p p = p) (x : V) (hx : x ∈ R.C) :
+    0 ≤ R.t (R.j p x) := @PROOF@
+
+theorem overlap (x : V) (hx : x ∈ R.C) (y : V) (hy : y ∈ R.C) :
+    0 ≤ R.t (R.j x y) := @PROOF@
+
+theorem neutral (a : V) (ha : R.t a = 1) :
+    ∃ w ∈ R.C, R.t w = 1 ∧ ∀ x ∈ R.C, R.t x = 1 →
+      R.t (R.j w x) = R.t (R.j w w) ∧
+      (x ≠ w → R.t (R.j w w) < R.t (R.j x x)) := @PROOF@
+
+omit [FiniteDimensional ℝ V] in
+theorem onlyNeutral {w z : V} (hw : w ∈ R.C) (tw : R.t w = 1)
+    (hz : z ∈ R.C) (tz : R.t z = 1)
+    (a : ∀ x ∈ R.C, R.t x = 1 → R.t (R.j w x) = R.t (R.j w w))
+    (b : ∀ x ∈ R.C, R.t x = 1 → R.t (R.j z x) = R.t (R.j z z)) : w = z := @PROOF@
+
+end Records
+end Inside510
+
+namespace Inside510
+
+/-- The classification list and the two multiplicativity relations are inputs. -/
+theorem squareSelection (m n : ℤ) (atleast : 2 ≤ m)
+    (single : m = 2 ∨ 2*n = m*(m+1) ∨ n=m^2 ∨ n=m*(2*m-1) ∨ (m=3 ∧ n=27))
+    (spin : m = 2 → n^2 = 10 ∨ n^2 = 16 ∨ n^2 = 28)
+    (low : m^2*(m^2+1) ≤ 2*n^2)
+    (high : n^2 ≤ m^2*(2*m^2-1)) (dimension : 0 ≤ n) :
+    n = m^2 := @PROOF@
+
+end Inside510

@@ -1,0 +1,170 @@
+import InsideKernel.Law
+import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Module
+import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.NormNum
+import Mathlib.LinearAlgebra.Matrix.Notation
+import Mathlib.Data.Fintype.BigOperators
+
+namespace Inside534.Arms
+open scoped RealInnerProductSpace
+open Finset
+
+variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+
+def left : Fin 12 → Fin 8 := ![0, 0, 0, 1, 1, 1, 2, 2, 3, 3, 3, 4]
+def right : Fin 12 → Fin 8 := ![2, 6, 7, 5, 6, 7, 4, 5, 4, 5, 7, 6]
+
+noncomputable def blocked (z : Fin 8 → V) (e : Fin 12) : V :=
+  (∑ i, z i) - z (left e) - z (right e)
+
+theorem total (z : Fin 8 → V) :
+    ∑ e, blocked z e = (9:ℝ) • (∑ i, z i) := @PROOF@
+
+theorem force (z : Fin 8 → V) (g : V)
+    (h : ∀ e, z (left e) + z (right e) = g) (i : Fin 8) :
+    z i = (1/2:ℝ) • g := @PROOF@
+
+theorem dispersion (z : Fin 8 → V) :
+    ∑ e, ‖blocked z e - (3/4:ℝ) • (∑ i, z i)‖^2 =
+    (∑ e, ‖blocked z e‖^2) - (27/4:ℝ) * ‖∑ i, z i‖^2 := @PROOF@
+
+theorem floorBound (z : Fin 8 → V) :
+    27/4 * ‖∑ i, z i‖^2 ≤ ∑ e, ‖blocked z e‖^2 := @PROOF@
+
+theorem equalArms (z : Fin 8 → V)
+    (h : (∑ e, ‖blocked z e‖^2) ≤ 27/4 * ‖∑ i, z i‖^2)
+    (i : Fin 8) : z i = (1/8:ℝ) • (∑ j, z j) := @PROOF@
+
+end Inside534.Arms
+
+namespace Inside534.Paths
+open InsideKernel.Reconstruction hiding left right
+open Matrix Finset Inside534.Arms
+
+variable {M : Type*} [Monoid M] [StarMul M] {n : ℕ}
+noncomputable def flat (Q : QuantumWeb M n) (x : M) :
+    EuclideanSpace ℂ (Fin n × Fin n) :=
+  WithLp.toLp 2 fun t => Q.act x t.1 t.2
+
+noncomputable def mass (W : M → ℂ) (p : Fin 8 → M) (s : Finset (Fin 8)) : ℝ :=
+  (∑ i ∈ s, ∑ j ∈ s, W (p i * star (p j))).re
+
+def remaining (e : Fin 12) := (univ.erase (left e)).erase (right e)
+
+theorem distinct (e : Fin 12) : right e ≠ left e := @PROOF@
+
+theorem omitPair {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+    (z : Fin 8 → V) (e : Fin 12) :
+    ∑ i ∈ remaining e, z i = blocked z e := @PROOF@
+
+theorem pairing (W : M → ℂ) (Q : QuantumWeb M n)
+    (t : ∀ x, W x = (Q.act x).trace) (x y : M) :
+    inner ℂ (flat Q y) (flat Q x) = W (x * star y) := @PROOF@
+
+theorem measured (W : M → ℂ) (Q : QuantumWeb M n)
+    (t : ∀ x, W x = (Q.act x).trace) (p : Fin 8 → M) (s : Finset (Fin 8)) :
+    mass W p s = ‖∑ i ∈ s, flat Q (p i)‖^2 := @PROOF@
+
+theorem commonFuture (W : M → ℂ) (law : Law W) (p : Fin 8 → M)
+    (pass : (∑ e, mass W p (remaining e)) ≤ 27/4 * mass W p univ)
+    (i j : Fin 8) (a b : M) :
+    W (a * p i * b) = W (a * p j * b) := @PROOF@
+
+end Inside534.Paths
+
+namespace Inside534.Reverse
+open scoped RealInnerProductSpace
+open Finset
+
+variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+
+variable {I : Type*} [Fintype I]
+
+theorem quadratic (a b c : ℝ) (hb : 0 < b)
+    (p : 0 ≤ b^2*c - 2*b*a + b*a) : a ≤ b*c := @PROOF@
+
+theorem returnBound (x : I → V) (K : I → V → V) (c : ℝ) (hc : 0 < c)
+    (adj : ∀ i u v, ⟪K i u, v⟫ = ⟪u, K i v⟫)
+    (reference : ∀ u, ∑ i, ‖K i u‖ ^ 2 ≤ c * ‖u‖ ^ 2) :
+    ‖∑ i, K i (x i)‖ ^ 2 ≤ c * ∑ i, ‖x i‖ ^ 2 := @PROOF@
+
+theorem filterNorm (P : V → V) (x : V) (b : ℝ)
+    (h : ‖P x‖^2 ≤ ⟪x, P x⟫) :
+    ‖b • x + (1-b) • P x‖^2 ≤ b^2*‖x‖^2 + (1-b^2)*⟪x,P x⟫ := @PROOF@
+
+theorem filtered (P : I → V → V) (b a : ℝ) (hb : b^2 ≤ 1)
+    (safe : ∀ i x, ‖P i x‖^2 ≤ ⟪x, P i x⟫)
+    (game : ∀ x, ∑ i, ⟪x, P i x⟫ ≤ a * ‖x‖^2) (x : V) :
+    ∑ i, ‖b • x + (1-b) • P i x‖^2 ≤
+      ((Fintype.card I : ℝ)*b^2+(1-b^2)*a)*‖x‖^2 := @PROOF@
+
+theorem filteredReturn (P : I → V → V) (b a : ℝ) (hb : b^2 ≤ 1)
+    (adj : ∀ i u v, ⟪P i u, v⟫ = ⟪u, P i v⟫)
+    (safe : ∀ i x, ‖P i x‖^2 ≤ ⟪x, P i x⟫)
+    (game : ∀ x, ∑ i, ⟪x, P i x⟫ ≤ a * ‖x‖^2)
+    (hc : 0 < (Fintype.card I : ℝ)*b^2+(1-b^2)*a)
+    (x : I → V) :
+    ‖∑ i, (b • x i + (1-b) • P i (x i))‖^2 ≤
+      ((Fintype.card I : ℝ)*b^2+(1-b^2)*a) * ∑ i, ‖x i‖^2 := @PROOF@
+
+theorem oneBit (P : Fin 8 → V → V)
+    (adj : ∀ i u v, ⟪P i u, v⟫ = ⟪u, P i v⟫)
+    (safe : ∀ i x, ‖P i x‖^2 ≤ ⟪x, P i x⟫)
+    (game : ∀ x, ∑ i, ⟪x, P i x⟫ ≤ 6 * ‖x‖^2)
+    (x : Fin 8 → V) (mass : ∑ i, ‖x i‖^2 = 1) :
+    ‖∑ i, ((3/4:ℝ) • x i + (1-3/4:ℝ) • P i (x i))‖^2 / 8 ≤ 57/64 := @PROOF@
+
+theorem enhancement :
+    (3/4+(1-3/4)*(29/36:ℝ))^2 - 57/64 = 301/20736 := @PROOF@
+
+theorem compress (U A : V → V) (h : ∀ x y, ⟪U x,y⟫ = ⟪x,A y⟫)
+    (c : ∀ x, ‖A x‖^2 ≤ ‖x‖^2)
+    (P : V → V) (stable : ∀ x, ‖P x‖^2 ≤ ⟪x,P x⟫)
+    (x : V) : ‖A (P (U x))‖^2 ≤ ⟪x,A (P (U x))⟫ := @PROOF@
+
+theorem reciprocal (U A : V → V) (h : ∀ x y, ⟪U x,y⟫ = ⟪x,A y⟫)
+    (P : V → V) (symm : ∀ x y, ⟪P x,y⟫ = ⟪x,P y⟫)
+    (x y : V) : ⟪A (P (U x)),y⟫ = ⟪x,A (P (U y))⟫ := @PROOF@
+
+end Inside534.Reverse
+
+namespace Inside534.Factor
+open Finset
+
+def pick (n : ℤ) : ℤ := max n 0
+
+def column (a b c d : ℤ) (x y z : Bool) : ℤ :=
+  pick (a + (if x then 0 else b) + (if y then 0 else c) + (if z then 0 else d)) +
+  pick ((if x then b else 0) + (if y then c else 0) + (if z then d else 0))
+
+theorem sixteen (x y z : Bool) :
+    column 18 5 5 (-18) x y z + column 5 18 (-10) (-5) x y z +
+    column 5 (-10) 18 (-5) x y z + column (-18) (-5) (-5) 18 x y z ≤ 72 := @PROOF@
+
+theorem choose (a b : ℤ) (x y : Bool) :
+    (if x then a else 0) + (if y then b else 0) ≤ pick a + pick b := @PROOF@
+
+theorem step {I : Type*} [Fintype I] (w g : I → ℝ)
+    (u v : ℝ) (hu : 0 ≤ u)
+    (ok : ∑ i, w i ≤ v) (pos : ∀ i, 0 ≤ w i) (child : ∀ i, g i ≤ u) :
+    ∑ i, w i * g i ≤ v*u := @PROOF@
+
+theorem charge (s t c : ℝ) (hs : s ≤ t) (hc : 0 < c) (p : t*c ≤ 1) :
+    s ≤ 1/c := @PROOF@
+
+theorem recover (p b : ℝ) (h : b ≤ p) (a : 0 ≤ b) :
+    b^2 ≤ p^2 := @PROOF@
+
+theorem noise (x y : ℝ) (e : |x-y| ≤ 1/50) (h : y ≤ 1/20) :
+    x ≤ 7/100 := @PROOF@
+
+theorem optStep (p q k g h : ℝ) (q0 : 0 ≤ q) (k0 : 0 ≤ k)
+    (h1 : h ≤ 1) (chosen : k*q*g = p ∨ (g = 1 ∧ k*q ≤ p)) :
+    2*p*(h-g) ≤ k*(q*h^2-q*g^2) := @PROOF@
+
+end Inside534.Factor
+

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Three readers, one record · R542</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f4ee,#141e24);--ink:light-dark(#182e38,#eef5f4);--blue:light-dark(#16605d,#65dcce);--tan:light-dark(#8e491f,#ffbd82);--rule:color-mix(in srgb,var(--ink) 20%,transparent);--wash:color-mix(in srgb,var(--blue) 9%,var(--bg))}
+*{box-sizing:border-box}body{max-width:990px;margin:auto;padding:24px clamp(16px,4vw,44px) 40px;font:16px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--ink)}header,footer{border-bottom:1px solid var(--rule);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:8px 0;font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase}
+h1,h2{font:normal clamp(34px,5vw,52px)/1.12 Georgia,serif;letter-spacing:-.03em;margin:27px 0 12px}h2{font-size:30px;margin-top:12px}p{margin:9px 0 16px;max-width:72ch}.lead{font-size:18px}.small,small{font-size:14px}.tag{color:var(--blue);font-weight:650}a{color:var(--blue)}section{border-top:1px solid var(--rule);padding:14px 0;margin:20px 0 0}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,4vw,50px);align-items:start}button,select{font:inherit;padding:8px 12px;min-height:44px;background:transparent;color:var(--ink);border:1px solid var(--rule);border-radius:6px;max-width:100%}button{cursor:pointer}button[aria-pressed=true]{background:var(--blue);color:var(--bg);font-weight:700}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--tan);outline-offset:3px}fieldset{margin:0;padding:0;border:0}legend,label{font-size:14px;font-weight:600;margin-bottom:7px;display:block}input{accent-color:var(--blue);vertical-align:middle}input[type=range]{width:100%;margin:0 0 12px;min-height:28px}select{width:100%;margin-bottom:15px}button[data-q]{min-width:48px}table{border-collapse:separate;border-spacing:5px;width:100%;text-align:center;table-layout:fixed}th{font-weight:500;font-size:13px}th:first-child{width:35px}td{border-radius:5px;background:var(--wash);height:57px;font-size:21px;font-variant-numeric:tabular-nums}td[data-highlight="1"]{color:var(--blue);font-weight:bold;background:color-mix(in srgb,var(--blue) 17%,var(--bg))}#caption{font-size:14px;text-align:center;margin:0}output{color:var(--blue);font-variant-numeric:tabular-nums}.track{height:12px;background:var(--rule);border-radius:4px;position:relative;margin-bottom:18px}.fill{background:var(--blue);height:100%;border-radius:4px}.tick{position:absolute;top:-4px;height:20px;border-left:2px dashed var(--tan);left:66.666667%}.row{display:flex;gap:8px;justify-content:space-between;align-items:baseline;margin:7px 0}.num{font:normal 30px/1.2 Georgia,serif}.note{border-left:3px solid var(--tan);padding-left:12px;font-size:15px}.compact{margin:12px 0}
+@media(max-width:660px){.layout{grid-template-columns:1fr}body{padding-top:14px}h1{margin-top:16px}.row{flex-wrap:wrap}td{height:46px}}
+</style></head>
+<body>
+<header><span>Bounded Observer / R542</span><span>Daniel John Murray · 1 Jan 2027</span></header>
+<h1>Which fact survives a repair?</h1>
+<p class="lead">Three readers see one digit each. Every pair gets the same spread of answers, even when the message changes. Can the three together tell what was recorded?</p>
+<section>
+<div class="layout">
+<div><h2>01 &nbsp; Read the digits</h2>
+<fieldset><legend>Message stored</legend>
+<button type="button" data-q="0" aria-pressed="false">0</button>
+<button type="button" data-q="1" aria-pressed="true">1</button>
+<button type="button" data-q="2" aria-pressed="false">2</button></fieldset>
+<p>Each row gives A’s reading. Each column gives B’s. All nine pairs occur with probability 1/9.</p>
+<label><input type="checkbox" id="third" checked> Reveal reader C for each pair</label>
+<p id="example" aria-live="polite" class="note"></p></div>
+<div><table aria-label="Reading table for three observers"><thead><tr><th>A / B</th><th>0</th><th>1</th><th>2</th></tr></thead><tbody id="rows"></tbody></table>
+<p id="caption"></p></div></div>
+</section>
+<section>
+<h2>02 &nbsp; Try to fool the test</h2>
+<p>A lookup table can duplicate all nine triples. Test a second property on fresh copies. Each trial randomly asks for the correct sum or for three different energy modes, with equal chances.</p>
+<div class="layout"><div>
+<label for="source">Preparation</label>
+<select id="source"><option value="target">Shared quantum record</option><option value="classical">Matching table of site readings</option><option value="single">One fixed arrangement of modes</option><option value="double">Two coherent arrangements</option></select>
+<label for="noise">Uniform noise &nbsp; <output id="level"></output></label><input type="range" id="noise" min="0" max="100" step="1" value="0">
+<p class="small">The dashed line marks the 2/3 mean limit for mixtures that separate one reader from the other two. The model assumes calibrated measurements and a choice independent of preparation.</p>
+</div>
+<div aria-live="polite">
+<div class="row"><span>Correct sum</span><output id="sum"></output></div><div class="track"><div class="fill" id="sumBar"></div></div>
+<div class="row"><span>All modes different</span><output id="modes"></output></div><div class="track"><div class="fill" id="modesBar"></div></div>
+<div class="row"><strong>Expected pass rate</strong><output id="mean" class="num"></output></div><div class="track"><div class="fill" id="meanBar"></div><div class="tick"></div></div>
+<p class="note" id="verdict"></p></div></div>
+</section>
+<section>
+<h2>03 &nbsp; Take away the shared clock</h2>
+<p>Now the laboratories are separated and each must respect its own energy total. Compare one new message with earlier records. This separate calculation assumes ideal preparation.</p>
+<div class="layout"><div><label for="n">Earlier triples &nbsp; <output id="count"></output></label><input type="range" id="n" min="0" max="20" step="1" value="1">
+<div id="shortcuts"><button type="button" data-n="0">None</button> <button type="button" data-n="1">One</button> <button type="button" data-n="8">Eight</button> <button type="button" data-n="9">Nine</button></div></div>
+<div aria-live="polite"><div class="row"><span>Independent copies</span><output id="copies"></output></div>
+<div class="row"><span>Best cyclic design</span><output id="cyclic"></output></div>
+<p class="note" id="extended"></p></div></div>
+</section>
+<p class="small">Every figure is a model prediction. The first panel shows the ideal site distribution for the selected message, irrespective of the preparation chosen in the second panel. The last panel compares relative messages with a different measurement rule.</p>
+<footer><a href="Draft-R542/Relation.md">Record theorem</a><a href="Draft-R542/Witness.md">Test design</a><a href="Draft-R542/Bank.md">Reference cost</a></footer>
+<script>
+const el=id=>document.getElementById(id),percent=x=>(100*x).toFixed(3)+'%';
+let q=1;
+function digits(){
+ const visible=el('third').checked;
+ document.querySelectorAll('[data-q]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.q===q)));
+ el('rows').replaceChildren();
+ for(let a=0;a<3;a++){
+  const row=el('rows').insertRow(),h=document.createElement('th');h.scope='row';h.textContent=a;row.append(h);
+  for(let b=0;b<3;b++){
+   const td=row.insertCell(),c=(q+6-a-b)%3;
+   td.textContent=visible?c:'1/9';td.dataset.highlight=+(a===1&&b===2);
+  }
+ }
+ el('caption').textContent=visible?'Each cell gives C’s reading.':'Each cell gives the probability of the A and B pair.';
+ el('example').textContent=visible?'Highlighted pair · 1 + 2 + '+q+' = '+(3+q)+'. Dividing by 3 leaves '+q+'. All nine cells give that same remainder.':'The highlighted pair appears equally often under every message. Changing the message leaves the entire table unchanged.';
+}
+function test(){
+ const v=1-(+el('noise').value)/100,[s,e]=({target:[1,1],classical:[1,2/9],single:[1/3,1],double:[2/3,1]})[el('source').value];
+ const a=v*s+(1-v)/3,b=v*e+(1-v)*2/9,m=(a+b)/2;
+ el('level').textContent=el('noise').value+'%';
+ for(const [id,p] of [['sum',a],['modes',b],['mean',m]]){el(id).textContent=percent(p);el(id+'Bar').style.width=100*p+'%'}
+ el('verdict').textContent=m>2/3+1e-10?'The expected mean exceeds the limit. Actual trials still need a statistical test.':'The mean is within the limit. This test alone would be inconclusive.';
+}
+function fact(n){return n<2?1:n*fact(n-1)}
+function lab(){
+ const n=+el('n').value,N=n+1;let P=0;
+ for(let i=0;i<=N;i++)for(let j=0;j<=N-i;j++){
+  const k=N-i-j;
+  P+=fact(N)/(fact(i)*fact(j)*fact(k)*3**N)*(Math.sqrt(i)+Math.sqrt(j)+Math.sqrt(k))**2/(3*N)
+ }
+ el('count').textContent=n;el('copies').textContent=percent(P);el('cyclic').textContent=percent((5+4*Math.cos(2*Math.PI/(n+3)))/9);
+ el('extended').textContent=n<9?'No larger zero-energy design can improve the cyclic optimum at this size.':n===9?'First exception. A wider design reaches 94.065% using both orders of the three modes.':'A wider design can strictly improve on the cyclic result at this size.';
+}
+document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{q=+b.dataset.q;digits()});
+document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{el('n').value=b.dataset.n;lab()});
+el('third').onchange=digits;el('noise').oninput=test;el('source').onchange=test;el('n').oninput=lab;
+digits();test();lab()
+</script></body></html>

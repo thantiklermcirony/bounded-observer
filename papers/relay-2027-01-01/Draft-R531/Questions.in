@@ -1,0 +1,169 @@
+import Mathlib.LinearAlgebra.Dimension.RankNullity
+import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
+
+namespace Inside531.Support
+open Module Submodule
+
+variable {F W : Type} [Field F]
+    [AddCommGroup W] [Module F W] [FiniteDimensional F W]
+
+theorem sectionSize (T : Submodule F W) (l : W →ₗ[F] F)
+    (x : W) (hx : x ∈ T) (hn : l x ≠ 0) :
+    finrank F (T ⊓ l.ker : Submodule F W) + 1 = finrank F T := @PROOF@
+
+variable {L : Type} [SemilatticeInf L] [OrderTop L]
+    (height : L → ℕ) (strict : StrictMono height)
+include strict
+
+omit [OrderTop L] in
+theorem count (J : W → L)
+    (sep : ∀ x : W, x ≠ 0 → ∃ (l : W →ₗ[F] F) (D : L),
+      l x ≠ 0 ∧ ¬ (J x ≤ D) ∧ (∀ y, l y = 0 → J y ≤ D))
+    (T : Submodule F W) (H : L)
+    (held : ∀ y ∈ T, J y ≤ H) :
+    finrank F T + height (J 0) ≤ height H := @PROOF@
+
+theorem allWords (J : W → L)
+    (sep : ∀ x : W, x ≠ 0 → ∃ (l : W →ₗ[F] F) (D : L),
+      l x ≠ 0 ∧ ¬ (J x ≤ D) ∧ (∀ y, l y = 0 → J y ≤ D)) :
+    finrank F W + height (J 0) ≤ height (⊤ : L) := @PROOF@
+
+theorem calibrated (J : W → L) (K : (W →ₗ[F] F) → F → L)
+    (perfect : ∀ w (l : W →ₗ[F] F) b, l w ≠ b → J w ≤ K l b)
+    (visible : ∀ w u, w ≠ u → ∃ l : W →ₗ[F] F, l w ≠ l u ∧ ¬ (J w ≤ K l (l w)))
+    (u : W) :
+    finrank F W + height (J u) ≤ height (⊤ : L) := @PROOF@
+
+theorem rigid (J : W → L) (K : (W →ₗ[F] F) → F → L)
+    (perfect : ∀ w (l : W →ₗ[F] F) b, l w ≠ b → J w ≤ K l b)
+    (visible : ∀ w u, w ≠ u → ∃ l : W →ₗ[F] F, l w ≠ l u ∧ ¬ (J w ≤ K l (l w)))
+    (cost : height (⊤ : L) ≤ finrank F W + 1)
+    (u : W) (H : L) (member : H ≤ J u) (used : 0 < height H) : H = J u := @PROOF@
+
+theorem agreement {I : Type} (J : W → L) (K : (W →ₗ[F] F) → F → L)
+    (perfect : ∀ w (l : W →ₗ[F] F) b, l w ≠ b → J w ≤ K l b)
+    (visible : ∀ w u, w ≠ u → ∃ l : W →ₗ[F] F, l w ≠ l u ∧ ¬ (J w ≤ K l (l w)))
+    (cost : height (⊤ : L) ≤ finrank F W + 1)
+    (words : I → W) (H : L) (used : 0 < height H)
+    (pass : ∀ i, H ≤ J (words i)) (i j : I) :
+    H = J (words i) ∧ words i = words j := @PROOF@
+
+omit strict in
+theorem oneLine (n r d : ℕ) (base : 0 < r)
+    (bound : n+r ≤ d) (least : d ≤ n+1) : r=1 := @PROOF@
+
+end Inside531.Support
+
+namespace Inside531.Separation
+open Finset
+variable {I : Type} [Fintype I]
+
+theorem budget (a b c : ℝ) (h : |c| ≤ 1) :
+    2*|a*b*c| ≤ a^2+b^2 := @PROOF@
+
+theorem collect (mass score special : I → ℝ) (k : ℝ)
+    (unit : ∑ i, mass i = 1)
+    (point : ∀ i, score i ≤ 2*special i + k*(mass i-special i)) :
+    ∑ i, score i ≤ k + (2-k)*(∑ i, special i) := @PROOF@
+
+theorem recover (e l g h k : ℝ) (gap : k < 2) (pos : 0 ≤ h)
+    (spectral : 1-2*e+(1-2*l) ≤ k+(2-k)*h)
+    (sq : h^2 ≤ g) :
+    (max 0 (1-2*(e+l)/(2-k)))^2 ≤ g := @PROOF@
+
+theorem phaseAverage (s t : I → ℝ) :
+    (∑ i, ∑ j, s i*s j*(t i*t j)) = (∑ i, s i*t i)^2 := @PROOF@
+
+theorem phaseGap (a x y : ℝ) :
+    x^2+y^2+2*a*x*y ≤ (1+|a|)*(x^2+y^2) := @PROOF@
+
+theorem example32 (e l g h : ℝ) (pos : 0 ≤ h)
+    (spectral : 1-2*e+(1-2*l) ≤ 25/16+(2-25/16)*h)
+    (sq : h^2 ≤ g) (cost : e+l ≤ 1/200) : 9548/10000 < g := @PROOF@
+
+end Inside531.Separation
+
+namespace Inside531.Ports
+open Finset
+variable {I : Type} [Fintype I]
+
+theorem column (a b c : ℝ) (ha : a = 1 ∨ a = -1)
+    (hb : b = 1 ∨ b = -1) (hc : c = 1 ∨ c = -1) (bad : ¬(a=b ∧ b=c)) :
+    ((a+b+c)/3)^2 = 1/9 := @PROOF@
+
+theorem tally (v d : I → ℝ) (localScore : ∀ i, v i ^ 2 = 1 - 8/9*d i) :
+    ∑ i, v i ^ 2 = (Fintype.card I : ℝ) - 8/9*∑ i, d i := @PROOF@
+
+theorem spectrum (v x : I → ℝ) (a q : ℝ) (qp : 0 ≤ q)
+    (unit : a^2 + ∑ i, x i ^ 2 = 1) (norm : ∑ i, v i ^ 2 = q^2) :
+    2*a*(∑ i, v i*x i) ≤ q := @PROOF@
+
+theorem bestAnchor (c t : ℝ) (hp : 0 < c) :
+    min t ((1-t)*c) ≤ c/(1+c) := @PROOF@
+
+theorem total (p bad loss : I → ℝ) (gap : ℝ) (g : 0 < gap)
+    (mass : ∀ i, 0 ≤ p i) (point : ∀ i, gap*bad i ≤ loss i) :
+    (∑ i, p i*bad i) ≤ (∑ i, p i*loss i)/gap := @PROOF@
+
+theorem sixteen (q : ℝ) (norm : q^2 = 17/18) (pos : 0 ≤ q) :
+    1389/100000 < ((1-q)/2)/(1+(1-q)/2) ∧
+    ((1-q)/2)/(1+(1-q)/2) < 139/10000 := @PROOF@
+
+end Inside531.Ports
+
+namespace Inside531.Readers
+
+variable {V : Type}
+
+theorem exchange (w : V) (a b c d : V → V)
+    (left : a w = c w) (right : b w = d w)
+    (ad : Function.Commute a d) (dc : Function.Commute d c)
+    (cb : Function.Commute c b) :
+    a (b w) = b (a w) := @PROOF@
+
+theorem noTwo (w : V) (a b : V → V) (bad : a (b w) ≠ b (a w)) :
+    ¬ ∃ c d : V → V, a w = c w ∧ b w = d w ∧ Function.Commute a d ∧
+      Function.Commute d c ∧ Function.Commute c b := @PROOF@
+
+theorem signs {U : Type} [AddCommGroup U] [Module ℝ U]
+    (P : U →ₗ[ℝ] U) (v w : U)
+    (plus : P (v+w) = v+w) (minus : P (v-w) = -(v-w)) :
+    P v = w ∧ P w = v := @PROOF@
+
+theorem closeCopies {X : Type} [PseudoMetricSpace X] (w : X) (a b c d : X → X)
+    (ha : Isometry a) (hb : Isometry b) (hc : Isometry c) (hd : Isometry d)
+    (ad : Function.Commute a d) (dc : Function.Commute d c)
+    (cb : Function.Commute c b) :
+    dist (a (b w)) (b (a w)) ≤ 2*(dist (a w) (c w) + dist (b w) (d w)) := @PROOF@
+
+theorem advance (n t : ℝ) (hp : 0 < t) (ht : t^2 = n) :
+    1/2 + t/(2*n) = (1+1/t)/2 := @PROOF@
+
+end Inside531.Readers
+
+namespace Inside531.Repair
+
+variable {V : Type}
+
+theorem retaining (v : V) (a b d : V → V) (matchAD : a v = d v)
+    (fixed : b v = v) (other : Function.Commute b d) : b (a v) = a v := @PROOF@
+
+theorem lift (W : Type) (encode : V → W) (f g : V → V)
+    (s : Set V) (inj : Set.InjOn encode s) (v : V) (hf : f v ∈ s) (hg : g v ∈ s)
+    (same : encode (f v) = encode (g v)) : f v = g v := @PROOF@
+
+theorem sectionRank {K X Y : Type} [Field K] [AddCommGroup X] [Module K X]
+    [AddCommGroup Y] [Module K Y] [FiniteDimensional K X]
+    (p : X →ₗ[K] Y) (upper : Module.finrank K X ≤ 3)
+    (lower : 3 ≤ Module.finrank K p.range) : Function.Injective p := @PROOF@
+
+theorem triple {I : Type} [Fintype I] [DecidableEq I] (T : Finset I) :
+    (∃ U : Finset I, U ⊆ Tᶜ ∧ U.card = 3) ↔ T.card < Fintype.card I - 2 := @PROOF@
+
+theorem schedule {I : Type} [Fintype I] [DecidableEq I] (T : Finset I) :
+    (∀ U : Finset I, U.card = 3 → ¬ Disjoint U T) ↔
+    Fintype.card I - 2 ≤ T.card := @PROOF@
+
+end Inside531.Repair
+

@@ -1,0 +1,143 @@
+import InsideKernel.Law
+import Mathlib.LinearAlgebra.Trace
+open Module
+
+namespace Inside509
+
+variable {V W : Type*} [AddCommGroup V] [Module ℝ V] [AddCommGroup W] [Module ℝ W]
+variable {ι : Type*} (b : Basis ι ℝ V) (e : V ≃ₗ[ℝ] W)
+variable (g : V →ₗ[ℝ] V →ₗ[ℝ] ℝ) (h : W →ₗ[ℝ] W →ₗ[ℝ] ℝ)
+
+theorem pairExtend (pair : ∀ i j, g (b i) (b j) = h (e (b i)) (e (b j))) (x y : V) :
+    g x y = h (e x) (e y) := @PROOF@
+
+theorem readExtend (t : V →ₗ[ℝ] ℝ) (u : W →ₗ[ℝ] ℝ)
+    (read : ∀ i, t (b i) = u (e (b i))) (x : V) : t x = u (e x) := @PROOF@
+
+theorem branchExtend (A : V →ₗ[ℝ] V →ₗ[ℝ] V) (B : W →ₗ[ℝ] W →ₗ[ℝ] W)
+    (pair : ∀ i j, g (b i) (b j) = h (e (b i)) (e (b j)))
+    (separate : ∀ x y : W, (∀ z, h x z = h y z) → x = y)
+    (three : ∀ i j k, g (A (b i) (b j)) (b k) = h (B (e (b i)) (e (b j))) (e (b k)))
+    (x y : V) : e (A x y) = B (e x) (e y) := @PROOF@
+
+inductive Record (ι γ : Type*) where
+  | start : ι → Record ι γ
+  | join : γ → Record ι γ → Record ι γ → Record ι γ
+
+variable {γ : Type*}
+
+def readTree (v : ι → V) (A : γ → V →ₗ[ℝ] V →ₗ[ℝ] V) : Record ι γ → V
+  | .start i => v i
+  | .join c s u => A c (readTree v A s) (readTree v A u)
+
+theorem treeTest (A : γ → V →ₗ[ℝ] V →ₗ[ℝ] V) (B : γ → W →ₗ[ℝ] W →ₗ[ℝ] W)
+    (t : V →ₗ[ℝ] ℝ) (u : W →ₗ[ℝ] ℝ) (read : ∀ i, t (b i) = u (e (b i)))
+    (pair : ∀ i j, g (b i) (b j) = h (e (b i)) (e (b j)))
+    (separate : ∀ x y : W, (∀ z, h x z = h y z) → x = y)
+    (three : ∀ c i j k, g (A c (b i) (b j)) (b k) = h (B c (e (b i)) (e (b j))) (e (b k)))
+    (s : Record ι γ) : t (readTree b A s) = u (readTree (fun i => e (b i)) B s) := @PROOF@
+
+theorem observable (hpos : ∀ x : W, h x x = 0 → x = 0) (x y : W)
+    (agree : ∀ z, h x z = h y z) : x = y := @PROOF@
+
+theorem certifyBasis [Fintype ι] [Nonempty ι] [FiniteDimensional ℝ V] (v : ι → V)
+    (cap : finrank ℝ V ≤ Fintype.card ι)
+    (detect : ∀ c : ι → ℝ, (∀ j, ∑ i, c i * g (v i) (v j) = 0) → ∀ i, c i = 0) :
+    ∃ b : Basis ι ℝ V, ∀ i, b i = v i := @PROOF@
+
+theorem coneSplit {E : Type*} [AddCommGroup E] [Module ℝ E]
+    (J : E → E → E) (A B x : E) (t : E →ₗ[ℝ] ℝ)
+    (extremal : ∃ a b : ℝ, A = a • x ∧ B = b • x)
+    (tx : t x = 1) (sign : J x x = A-B) :
+    J x x = t (J x x) • x := @PROOF@
+
+open Matrix in
+theorem raySquare {m : ℕ} (X : Matrix (Fin m) (Fin m) ℂ) (c : ℝ)
+    (hX : Xᴴ=X) (hc : 0 < c) (square : X * X = (c:ℂ) • X) :
+    ∃ Y : Matrix (Fin m) (Fin m) ℂ, X = Yᴴ * Y := @PROOF@
+
+open Matrix in
+theorem plane {m : ℕ} (P Q : Matrix (Fin m) (Fin m) ℂ)
+    (hp : P * P = P) (hq : Q * Q = Q) :
+    P + Q - (P*Q+Q*P) = (P-Q)*(P-Q) := @PROOF@
+
+theorem escape (p b : ℕ → ℝ) (a : 0 < b 0)
+    (purity : ∀ i, 0 ≤ p i ∧ p i ≤ 1)
+    (iter : ∀ i, (1-p i)*b (i+1) = b i + (b i)^2) (n : ℕ) :
+    b 0 + (n:ℝ)*(b 0)^2 ≤ b n := @PROOF@
+
+theorem positiveLimit (p b : ℕ → ℝ) (bounded : ∀ i, b i ≤ 1)
+    (purity : ∀ i, 0 ≤ p i ∧ p i ≤ 1)
+    (iter : ∀ i, (1-p i)*b (i+1) = b i + (b i)^2) :
+    b 0 ≤ 0 := @PROOF@
+
+theorem ratio (a L r s t : ℝ) (ha : 0 < a) (low : a ≤ L)
+    (ht : t < 1) (hr : 0 ≤ r) (bound : r ≤ t)
+    (step : (1+L)*s = r*(1+L*r)) : s ≤ r*((1+a*t)/(1+a)) := @PROOF@
+
+theorem sharpen (a : ℝ) (L r : ℕ → ℝ) (ha : 0 < a) (low : ∀ i, a ≤ L i)
+    (gap : r 0 < 1) (hr : ∀ i, 0 ≤ r i)
+    (step : ∀ i, (1+L i)*r (i+1) = r i*(1+L i*r i)) (n : ℕ) :
+    r n ≤ r 0 * ((1+a*r 0)/(1+a))^n := @PROOF@
+
+theorem rayApproach (a : ℝ) (L r : ℕ → ℝ) (ha : 0 < a) (low : ∀ i, a ≤ L i)
+    (gap : r 0 < 1) (hr : ∀ i, 0 ≤ r i)
+    (step : ∀ i, (1+L i)*r (i+1) = r i*(1+L i*r i)) :
+    Filter.Tendsto r Filter.atTop (nhds 0) := @PROOF@
+
+open InsideKernel.Reconstruction Matrix in
+theorem matrixLaw (m : ℕ) :
+    Law (fun X : Matrix (Fin m) (Fin m) ℂ => X.trace) := @PROOF@
+
+open InsideKernel.Reconstruction Matrix in
+theorem recordLaw {m : ℕ} {M : Type*} [Monoid M] [StarMul M]
+    (A : M →* Matrix (Fin m) (Fin m) ℂ)
+    (echo : ∀ w, A (star w) = (A w)ᴴ) :
+    Law (fun w => (A w).trace) ∧ (A 1).trace = (m : ℂ) := @PROOF@
+
+theorem transition (A : V →ₗ[ℝ] V) (B : W →ₗ[ℝ] W)
+    (pair : ∀ i j, g (b i) (b j) = h (e (b i)) (e (b j)))
+    (separate : ∀ x y : W, (∀ z, h x z = h y z) → x = y)
+    (intervene : ∀ i j, g (A (b i)) (b j) = h (B (e (b i))) (e (b j)))
+    (x : V) : e (A x) = B (e x) := @PROOF@
+
+theorem twoPlanes (p q : ℝ) (hp : p ≤ 1) (hq : q ≤ 1) :
+    (p+q)/4 = 1/2 ↔ p = 1 ∧ q = 1 := @PROOF@
+
+theorem qubitLimit (u v c : ℝ) (hu : u ≤ 1) (hv : v ≤ 1) :
+    4*(u+v+2*c) ≤ (3+c)^2 := @PROOF@
+
+theorem qubitScale (a b z : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (hz : -1 ≤ z) :
+    0 ≤ 2*(a+b)/(3+z) := @PROOF@
+
+theorem symmetryPenalty {n : ℕ} (x a : Fin n → ℝ) (tr : ∑ i, x i = 0) :
+    (∑ i, a i*(x i)^2/2) +
+      (∑ i, ∑ j, (a i+a j)*x i*x j/4) = ∑ i, a i*(x i)^2/2 := @PROOF@
+
+theorem scoreBound (b xy yy q t : ℝ) (hb : b ≤ (1-t)/2)
+    (hx : 0 ≤ xy) (hy : 0 ≤ yy) (hq : 0 ≤ q) (ht : 0 ≤ t) :
+    b - (xy+yy)/2 - q/2 ≤ 1/2 ∧
+    (b - (xy+yy)/2 - q/2 = 1/2 → t = 0 ∧ q = 0) := @PROOF@
+
+theorem forkGap (s t r : ℝ) (norm : r+3*s=1) :
+    (2*s*(1-s)+r^2*t+r*s*t) -
+    (2*s*(1-s)+r^2*t/2+r*s*(2-t)/2) = r*(t-2*s)/2 := @PROOF@
+
+theorem fromSigns (s t r p q : ℝ) (norm : r+3*s=1)
+    (same : p=2*s-3*s^2) (tilt : q=p+r^2*t/2) :
+    1-3*p=r^2 ∧ q-p-(1-3*p)*s=r^2*(t-2*s)/2 := @PROOF@
+
+theorem threshold (r t s : ℝ) (hr : 0 < r) :
+    0 < r*(t-2*s)/2 ↔ 3*s < 3*t/2 := @PROOF@
+
+theorem cubic (a b : ℝ) (norm : 2*a+b=1) :
+    (2*a^3+b^3)-(2*a^2+b^2)+2/9 = 2*(b-a)^3/9 := @PROOF@
+
+theorem feedback (z w : ℝ) (step : w*(1+(1-z)^2/2+z^2)=z+z^2) :
+    (w-z)*(1+(1-z)^2/2+z^2) = z*(1-z)*(3*z-1)/2 := @PROOF@
+
+theorem improveNoise (s : ℝ) (hs : 0 < s) (lo : s < 1/3) :
+    0 < (s+s^2)/(2-4*s+6*s^2) ∧ (s+s^2)/(2-4*s+6*s^2) < s := @PROOF@
+
+end Inside509
+

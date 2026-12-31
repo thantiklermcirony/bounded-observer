@@ -1,0 +1,69 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>The second comparison · Bounded Observer R509</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f5ef;color:#162e35;font:16px/1.52 "Segoe UI",Arial,sans-serif}
+main{max-width:1040px;margin:auto;padding:26px clamp(18px,4vw,54px)}h1,h2,p{margin:0}h1,h2{font:normal 52px/1.12 Georgia,serif;letter-spacing:-.035em}h1{margin:21px 0 8px}h2{font-size:25px}p{max-width:770px}
+header,footer,.spread,.control{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header{padding-bottom:12px;border-bottom:1px solid #acbfbd}
+header,.tiny{font-weight:700;letter-spacing:.13em;font-size:11px;text-transform:uppercase;color:#416865}
+nav{display:flex;gap:8px;margin:20px 0 16px}button{color:#18363e;border-radius:5px;background:transparent;border:1px solid #abbfbe;cursor:pointer;font:600 15px "Segoe UI",Arial;padding:10px 18px}
+button:hover,summary:hover{text-decoration:underline}button[aria-pressed=true]{background:#183c41;color:white;border-color:#183c41}button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #bd6a3c;outline-offset:3px}
+.card{background:#fffefa;border-radius:8px;border:1px solid #c9d7d3;overflow:hidden}.setup{background:#e7efec;padding:18px 24px;display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center}.setup p{font-size:15px;max-width:590px}
+.chips{display:flex;gap:5px;justify-content:center;font:600 20px Consolas,monospace;align-items:center}.chip{border-radius:5px;border:1px solid #acc5c1;background:#fffefa;padding:7px 10px}
+.visual{padding:22px 24px}.compare{display:grid;grid-template-columns:1fr 1fr;gap:36px}.compare article{min-width:0}
+.legend{display:flex;gap:14px;color:#37575c;font-size:14px;flex-wrap:wrap;margin-bottom:17px}
+.legend b:before{content:"";width:12px;height:12px;border-radius:3px;background:#16796b;display:inline-block;margin-right:6px}.legend b:nth-child(2):before{background:#b95532}
+.line{display:grid;grid-template-columns:1fr 82px;gap:8px;align-items:center;font:normal 23px/1.5 Georgia,serif;font-variant-numeric:lining-nums;text-align:right;margin-top:5px}
+.track{border-radius:3px;background:#efeee9;position:relative;height:15px;overflow:hidden}
+.fill{background:#16796b;height:100%}.local{background:#b95532}.axis{display:flex;justify-content:space-between;color:#627778;font-size:12px;margin-right:90px}
+aside{font-size:16px;border-top:1px solid #cddad7;margin-top:18px;padding-top:14px}
+.lower{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:18px}
+.lower p{font-size:14px;color:#35535a;margin-top:3px}
+details,footer{margin-top:17px;padding-top:12px;border-top:1px solid #bbcfc8;font-size:14px;color:#39585c}
+summary{cursor:pointer;font-weight:600}details p{margin-top:8px}a{color:#19645f;font-weight:600}footer div{display:flex;gap:14px;flex-wrap:wrap}
+#rounds{flex:1;min-width:125px;accent-color:#18786a}output{font-weight:bold}.control{border-top:1px solid #d2dfd9;padding:14px 24px;background:#fafbf9}.control[hidden]{display:none}
+@media(max-width:720px){h1{font-size:39px}nav{display:grid}button{padding:9px}.compare{grid-template-columns:1fr;gap:20px}.visual,.setup{padding:16px}.setup{grid-template-columns:1fr}.lower{gap:14px;grid-template-columns:1fr}.axis{margin-right:84px}.legend{gap:10px}.line{font-size:21px;grid-template-columns:1fr 76px}header{font-size:10px;letter-spacing:.08em}.chips{justify-content:flex-start}.chip{font-size:16px}.control{padding:12px 16px}h2{font-size:22px}}
+</style></head><body><main>
+<header><span>Bounded Observer &nbsp; / &nbsp; R509</span><span>Model predictions</span></header>
+<h1>The second comparison</h1>
+<p>Two instruments agree on the first reading for every input. What happens when we compare the record they give back?</p>
+<nav aria-label="Experiment"><button data-k="0" aria-pressed="true">Two different pairs</button><button data-k="1" aria-pressed="false">Mixed pairs and repeated tests</button></nav>
+<div class="card"><div class="setup"><p id="prompt"></p><div class="chips" id="chips" aria-hidden="true"></div></div>
+<div class="control" hidden id="control"><label for="rounds">Successful rounds</label><input id="rounds" type="range" min="0" max="5" step="1" value="1"><output id="round"></output></div>
+<div class="visual" aria-live="polite">
+<div class="legend"><b>Whole pair</b><b>Local signs combined</b></div>
+<div class="compare">
+<article><div class="tiny">Before retaining a result</div><h2>First plus probability</h2><div class="line"><div class="track"><div class="fill" id="bar0"></div></div><span id="n0"></span></div><div class="line"><div class="track"><div class="fill local" id="bar1"></div></div><span id="n1"></span></div><div class="axis"><span>0%</span><span>100%</span></div></article>
+<article><div class="tiny" id="tag">After one comparison</div><h2>Plus against a fresh reference</h2><div class="line"><div class="track"><div class="fill" id="bar2"></div></div><span id="n2"></span></div><div class="line"><div class="track"><div class="fill local" id="bar3"></div></div><span id="n3"></span></div><div class="axis"><span>0%</span><span>100%</span></div></article>
+</div>
+<aside id="result"></aside></div></div>
+<div class="lower"><div><b>What the instrument keeps</b><p>The first instrument measures one joint sign. The second measures two local signs and multiplies them. Discarding those local records afterward cannot undo the measurement.</p></div><div><b>What the experiment can establish</b><p id="limit"></p></div></div>
+<details><summary>Assumptions and calculation</summary>
+<p>Use independent inputs, the same operation in every round and ideal measurements of swap parity. Keep one pair at the end of a round. For the direct test keep either sign. For the repeated test keep only plus outcomes and use independently prepared copies of the last successful output.</p>
+<p>For a fresh reference R and retained density W the plus probability is (1 + Tr WR)/2. In the mixed setting F is the whole-pair weight of the leading Bell state. Its other nonzero weights equal (1 − F)/2 each. A local procedure instead reduces each of the X and Z correlations by a factor of 1/(1 + purity) per round. The charts compute these recurrences from the initial mixture. They show theoretical probabilities, without simulated sampling noise.</p>
+</details>
+<footer><span>Daniel John Murray · Research in progress</span><div><a href="Where-we-stand-R509.md">Overview</a><a href="Draft-R509/Experiment.md">Experiment</a><a href="Draft-R509/transfer.txt">Calculation</a></div></footer>
+</main><script>
+const $=id=>document.getElementById(id), buttons=[...document.querySelectorAll('button')];
+let mode=0;
+function draw(){
+ const mixed=mode===1,n=Number($('rounds').value);
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===mode)));
+ $('control').hidden=!mixed;
+ $('round').value=n;
+ $('chips').innerHTML=(mixed?['00','11','++','−−']:['00','11']).map(q=>'<span class="chip">'+q+'</span>').join('');
+ $('prompt').textContent=mixed?'Draw each source pair independently from four equally likely states. Keep only plus outcomes. Compare the final output with a fresh draw.':'Start with 00 and 11. Keep the pair returned after either first sign. Compare that pair with a fresh 00.';
+ $('tag').textContent=mixed?(n===1?'After one success':'After '+n+' successes'):'After one comparison';
+ let F=.5,c=.5,whole=1,local=1;
+ for(let i=0;i<n;i++){
+   const pw=F*F+(1-F)**2/2,pl=(1+2*c*c)/4;
+   whole*=4/(1+pw);local*=4/(1+pl);
+   F=(F+F*F)/(1+pw); c=c/(1+pl);
+ }
+ const numbers=mixed?[11/16,11/16,(5+F)/8,(5+c)/8]:[.5,.5,.75,.625];
+ numbers.forEach((p,i)=>{$('n'+i).textContent=(100*p).toFixed(2)+'%';$('bar'+i).style.width=(100*p)+'%'});
+ $('result').textContent=mixed?'The gap is '+(100*(numbers[2]-numbers[3])).toFixed(2)+' percentage points. Mean source pairs per retained output are '+whole.toFixed(1)+' for the whole-pair test and '+local.toFixed(1)+' for the local test.':'The second reading separates the two instruments by 12.5 percentage points. The first reading alone cannot distinguish them.';
+ $('limit').textContent=mixed?'For an ideal comparison with the specified mixture, a value above 68.75% in the right chart witnesses entanglement. The joint instrument supplies the interaction.':'These predictions distinguish two specified ways to compare quantum records. Both are compatible with standard quantum mechanics.';
+}
+buttons.forEach((button,k)=>button.onclick=()=>{mode=k;draw()});$('rounds').oninput=draw;draw();
+</script></body></html>

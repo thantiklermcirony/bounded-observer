@@ -1,0 +1,49 @@
+import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+
+namespace Inside513
+
+variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+
+/-- Six pair constraints on four unit directions force a common lower bound. -/
+theorem fourUnitBound (u v w z : V) (b : ℝ)
+    (hu : ‖u‖ = 1) (hv : ‖v‖ = 1) (hw : ‖w‖ = 1) (hz : ‖z‖ = 1)
+    (huv : 1 + inner ℝ u v ≤ b) (huw : 1 + inner ℝ u w ≤ b)
+    (huz : 1 + inner ℝ u z ≤ b) (hvw : 1 + inner ℝ v w ≤ b)
+    (hvz : 1 + inner ℝ v z ≤ b) (hwz : 1 + inner ℝ w z ≤ b) :
+    2 / 3 ≤ b := @PROOF@
+
+/-- The same obstruction on any finite family of at least two directions. -/
+theorem finiteUnitBound {ι : Type*} [Fintype ι] (v : ι → V) (b : ℝ)
+    (size : 1 < Fintype.card ι) (unit : ∀ i, ‖v i‖ = 1)
+    (pair : ∀ i j, i ≠ j → 1 + inner ℝ (v i) (v j) ≤ b) :
+    ((Fintype.card ι : ℝ) - 2) / ((Fintype.card ι : ℝ) - 1) ≤ b := @PROOF@
+
+/-- The product deficit is nonnegative. -/
+theorem threeSignNonneg {x y z : ℝ}
+    (hx : x = 1 ∨ x = -1) (hy : y = 1 ∨ y = -1) (hz : z = 1 ∨ z = -1) :
+    0 ≤ 1 - x * y * z := @PROOF@
+
+/-- A negative product requires at least one negative factor. -/
+theorem threeSignBound {x y z : ℝ}
+    (hx : x = 1 ∨ x = -1) (hy : y = 1 ∨ y = -1) (hz : z = 1 ∨ z = -1) :
+    1 - x * y * z ≤ (1 - x) + (1 - y) + (1 - z) := @PROOF@
+
+/-- A normalized mean of N mutually orthogonal preparations with self-readings
+bounded by one has squared norm at most 1/N. -/
+theorem neutralCapacity {ι : Type*} [Fintype ι] (v : ι → V) (w : V)
+    (size : 0 < Fintype.card ι)
+    (mean : ∑ i, v i = (Fintype.card ι : ℝ) • w)
+    (bound : ∀ i, inner ℝ (v i) (v i) ≤ 1)
+    (ortho : ∀ i j, i ≠ j → inner ℝ (v i) (v j) = 0) :
+    (Fintype.card ι : ℝ) * inner ℝ w w ≤ 1 := @PROOF@
+
+/-- If each axis mismatch dominates a nonnegative neutral mismatch, zero
+cost forces exact agreement of all four vectors. -/
+theorem meetingZero (x y z n : ℝ)
+    (hn : 0 ≤ n) (hx : n ≤ x) (hy : n ≤ y) (hz : n ≤ z)
+    (h : x+y+z-2*n ≤ 0) : n = 0 ∧ x = 0 ∧ y = 0 ∧ z = 0 := @PROOF@
+
+end Inside513
+

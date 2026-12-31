@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What could perfect answers hide? | R531</title>
+<style>
+:root{color:#17383b;background:#f4f3ee;font:17px/1.48 "Segoe UI",system-ui,sans-serif;--g:#076e61;--o:#934023;--b:#c4d3cd}
+*{box-sizing:border-box}body{max-width:980px;padding:32px 22px 48px;margin:auto}header,.line,.space{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid var(--b);padding-bottom:15px}
+h1,h2{font-family:Georgia,serif;font-weight:normal;line-height:1.1;margin:22px 0 10px;letter-spacing:-.03em}h1{font-size:clamp(36px,5vw,53px)}h2{font-size:30px;margin:4px 0 16px}
+p{margin:10px 0 17px}p.lead{max-width:760px;font-size:1.08rem}
+header,.tag{color:var(--g);font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em}
+section{background:white;border:1px solid #d9e2dd;border-radius:15px;padding:25px;margin:20px 0}
+output{font-weight:700;color:var(--g);font-variant-numeric:tabular-nums}
+button,select{font:inherit;color:inherit;background:white;border:1px solid #9cb6ad;border-radius:7px;cursor:pointer;padding:6px 12px;font-weight:600}
+button:hover,select:hover{background:#e8f5ee}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #b35922;outline-offset:3px}
+button[aria-pressed=true]{background:var(--g);color:white;border-color:var(--g)}
+#bits{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:7px;margin:17px 0}
+#bits button{padding:10px 0;font-variant-numeric:tabular-nums;font-size:1.13rem}
+.line{justify-content:start;gap:8px;font-size:.9rem}#verdict{border-left:4px solid var(--o);background:#fff3e8;padding:15px;margin-top:18px}
+#verdict.pass{border-color:var(--g);background:#e9f6ef}small,footer{font-size:.85rem;color:#476265}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.well{height:12px;background:#edf1ed;border-radius:8px;margin:8px 0;overflow:hidden}
+.fill{background:var(--g);height:100%;width:100%}.fill.b{background:var(--o);width:66.66667%}
+.amt{font:36px Georgia,serif}
+input{accent-color:var(--g);width:100%;margin:16px 0 10px}
+@media(max-width:600px){body{padding:20px 12px}section{padding:16px}#bits{grid-template-columns:repeat(4,1fr)}.cols{grid-template-columns:1fr;gap:13px}header{font-size:11px}.amt{font-size:32px}}
+</style>
+<header><span>Bounded Observer &nbsp; / &nbsp; R531</span><span>Model predictions · no data</span></header>
+<h1>What could perfect answers hide?</h1>
+<p class="lead">Three readers always pass when only one is asked for a particular bit. Their answers can look identical whether they share a record or have no variable bit in common. Give two readers the same question and watch what changes.</p>
+<section>
+<div class="tag">01 &nbsp; / &nbsp; The smallest example</div>
+<h2>Two explanations for one transcript</h2>
+<div class="cols">
+<div><b>Shared random word</b><div class="well"><div class="fill"></div></div><div class="amt">100%</div><small>Chance of passing one pair check</small></div>
+<div><b>Three-qubit alternative</b><div class="well"><div class="fill b"></div></div><div class="amt">66.7%</div><small>Chance of passing one pair check</small></div>
+</div>
+<p>The original comparisons pass every time in both models. For the three-bit quantum alternative, two of the three equally weighted directions of the pair state give the same answer and one gives opposite answers.</p>
+<label for="runs"><b>Consecutive pair matches</b> &nbsp; <output id="num">12</output></label>
+<input type="range" id="runs" min="1" max="32" value="12">
+<div aria-live="polite">Chance the specified alternative passes every one &nbsp; <output id="chance"></output></div>
+<small>Assumes a fixed trial count and a conditional match probability of two thirds each time. This is not the probability that either explanation is true.</small>
+</section>
+<section>
+<div class="tag">02 &nbsp; / &nbsp; Choose a schedule</div>
+<div class="space"><h2>Leave room for a counterexample</h2><label>Bits <select id="size" aria-label="Word length in bits"></select></label></div>
+<p>Press a position to add or remove a pair check. Green positions are checked. All positions still appear in the ordinary test. The schedule must work even if the apparatus is chosen after the schedule is fixed.</p>
+<div class="line"><button id="short">One short</button><button id="enough">Minimum</button><button id="reset">Clear</button></div>
+<div id="bits" role="group" aria-label="Checked bit positions"></div>
+<div class="space"><span><output id="count"></output> pair settings</span><span><output id="triples"></output> unchecked triples</span></div>
+<div id="verdict" role="status"></div>
+<p><small>The three-bit example can occupy any unchecked triple while all other positions simply give plus. Once only two positions remain, the geometry of the calibrated amplitudes forces one common word at perfect scores. This claim uses the same pair of readers for all extra checks.</small></p>
+</section>
+<section><div class="tag">03 &nbsp; / &nbsp; The remaining limit</div>
+<h2>Where did the record come from?</h2>
+<p>Choose a history for a uniform event. The observer at the end sees the same uniform record in each case.</p>
+<label for="story">History &nbsp; </label><select id="story"><option>Accurate copy</option><option>Independent factory word</option><option>First bit always inverted</option></select>
+<p>Reader agreement &nbsp; <output>100%</output><br>Chance the full record matches the event &nbsp; <output id="trueword"></output></p>
+<small>Distinguishing these histories requires separate evidence about the event. One design keeps a privately chosen bit of the input and compares it with the record after the readers have committed.</small>
+</section>
+<footer>Research model only. Assumes isolated quantum readers with fixed responses to local settings, a shared preparation law, a checker of exactly n + 1 dimensions, exact calibration capability on every word, and zero population loss for the exact conclusion. A finite sequence of passes cannot establish those premises. See Repair.md, Complex.md and Origin.md in the accompanying edition.</footer>
+<script>
+const $=x=>document.getElementById(x)
+let n=16, checked=new Set()
+for(let i=3;i<=16;i++)$('size').add(new Option(i,i,false,i===n))
+function draw(){
+ const blank=[]
+ $('bits').replaceChildren()
+ for(let i=1;i<=n;i++){
+  const b=document.createElement('button');b.textContent=i
+  b.setAttribute('aria-pressed',checked.has(i));b.setAttribute('aria-label','Pair check at bit '+i)
+  if(!checked.has(i))blank.push(i)
+  b.onclick=()=>{if(checked.has(i))checked.delete(i);else checked.add(i);draw();$('bits').children[i-1].focus({preventScroll:true})}
+  $('bits').append(b)
+ }
+ const left=blank.length,pass=left<3
+ $('count').textContent=checked.size+' of '+n
+ $('triples').textContent=left<3?0:left*(left-1)*(left-2)/6
+ $('verdict').classList.toggle('pass',pass)
+ $('verdict').textContent=pass?'Sufficient under the model. With perfect performance the readers can each recover a common word. Its source is still unknown.':'A counterexample fits at positions '+blank.slice(0,3).join(', ')+'. It can pass every scheduled comparison. Add '+(left-2)+' more pair '+(left===3?'setting.':'settings.')
+ $('trueword').textContent=['100%','1 in '+(2**n).toLocaleString('en-US'),'0%'][$('story').selectedIndex]
+}
+function setup(m){checked=new Set(Array.from({length:m},(_,i)=>i+1));draw()}
+$('size').onchange=()=>{n=+$('size').value;setup(n-3)}
+$('short').onclick=()=>setup(n-3);$('enough').onclick=()=>setup(n-2);$('reset').onclick=()=>setup(0)
+$('story').onchange=draw
+$('runs').oninput=()=>{const t=+$('runs').value;$('num').textContent=t;$('chance').textContent=(100*(2/3)**t).toPrecision(4)+'%'}
+setup(n-3);$('runs').oninput()
+</script></html>

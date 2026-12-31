@@ -1,0 +1,383 @@
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
+import Mathlib.Tactic.Abel
+import InsideKernel.Law
+import Mathlib.LinearAlgebra.Matrix.PosDef
+
+namespace Inside524.Entropy
+
+open Real Finset
+
+variable {Ω : Type*} [Fintype Ω]
+
+theorem point (p q z : ℝ) (hp : 0 ≤ p) (hq : 0 < q)
+    (hn : 0 ≤ z) (safe : 0 < p → 0 < z) :
+    p * log z + p - q*z ≤ p * log (p/q) := @PROOF@
+
+theorem witness (p q z : Ω → ℝ) (hp : ∀ i, 0 ≤ p i) (hq : ∀ i, 0 < q i)
+    (hn : ∀ i, 0 ≤ z i) (safe : ∀ i, 0 < p i → 0 < z i) (total : ∑ i, p i = 1)
+    (budget : ∑ i, q i * z i ≤ 1) :
+    ∑ i, p i * log (z i) ≤ ∑ i, p i * log (p i/q i) := @PROOF@
+
+theorem support (p q e : Ω → ℝ) (hp : ∀ i, 0 ≤ p i) (hq : ∀ i, 0 < q i)
+    (he : ∀ i, 0 ≤ e i) (safe : ∀ i, 0 < p i → e i = 1)
+    (total : ∑ i, p i = 1) (N : ℝ) (big : 0 < N)
+    (budget : N * (∑ i, q i * e i) ≤ 1) :
+    log N ≤ ∑ i, p i * log (p i/q i) := @PROOF@
+
+end Inside524.Entropy
+
+namespace Inside524.Window
+
+open Real Finset
+
+/-- Every prefix step loses at least the mass of a full turn. The index k
+corresponds to k+1 observed moves. -/
+theorem scarcity (P : ℕ → ℝ) (s : ℕ) (g : ℝ) (first : 2 * P 0 ≤ 1)
+    (step : ∀ k < s, P (k+1) + g ≤ P k) : 2 * P s + 2*s*g ≤ 1 := @PROOF@
+
+theorem turn (N q g : ℝ) (mass : 2*q + (N-2)*g ≤ 1) (same : g ≤ q) :
+    N*g ≤ 1 := @PROOF@
+
+/-- First of the two exposed faces of the optimal moment bound. -/
+theorem linear (N q g y : ℝ) (mass : 2*q + (N-2)*g ≤ 1) (hg : 0 ≤ g)
+    (lo : 1 ≤ y) (hi : y ≤ N-1) :
+    1+2*q*(y-1)+g*(y-1)^2 ≤ y := @PROOF@
+
+theorem rare (N q g y : ℝ) (hn : 0 < N) (mass : 2*q + (N-2)*g ≤ 1)
+    (same : g ≤ q) (lo : 1 ≤ y) (hi : N-1 ≤ y) :
+    1+2*q*(y-1)+g*(y-1)^2 ≤ 1+(y^2-1)/N := @PROOF@
+
+/-- From an upper bound on the moment to the straight part of
+the information law, by choosing the joining point. -/
+theorem middle (N p D : ℝ) (hn : 2 ≤ N)
+    (dual : ∀ y : ℝ, 1 ≤ y → y ≤ N-1 → 2*p*log y - log y ≤ D) :
+    (2*p-1)*log (N-1) ≤ D := @PROOF@
+
+end Inside524.Window
+
+namespace Inside524.Pair
+
+open Real Finset
+
+theorem split (p m q : ℝ) (hp : 0 ≤ p) (hq : 0 < q)
+    (supported : 0 < p → 0 < m) :
+    p * log (p/q) = p * log (p/m) + p * log (m/q) := @PROOF@
+
+variable {Ω : Type*} [Fintype Ω]
+
+theorem projection (rev : Ω ≃ Ω) (P M Q : Ω → ℝ)
+    (hp : ∀ i, 0 ≤ P i) (hq : ∀ i, 0 < Q i)
+    (half : ∀ i, 2 * M i = P i + P (rev i))
+    (sym : ∀ i, M (rev i) = M i) (eq : ∀ i, Q (rev i) = Q i) :
+    ∑ i, P i * log (P i/Q i) =
+      ∑ i, P i * log (P i/M i) + ∑ i, M i * log (M i/Q i) := @PROOF@
+
+end Inside524.Pair
+
+namespace Inside524.Sectors
+
+open Module
+open scoped InnerProductSpace
+
+variable {G E I : Type*} [AddCommGroup G] [NormedAddCommGroup E]
+    [InnerProductSpace ℂ E]
+
+theorem incompatible (x y h : G) (honest : h+h ≠ 0) (k l : ℕ)
+    (a : x + k • h = y + (l+1) • h)
+    (b : x + (k+1) • h = y + l • h) : False := @PROOF@
+
+theorem separated (T : ℕ) (h : G) (honest : h+h ≠ 0) (label : I → G)
+    (v : I → ℤ → E)
+    (shift : ∀ x y i j k, ⟪v x i,v y j⟫_ℂ = ⟪v x (i+k),v y (j+k)⟫_ℂ)
+    (read : ∀ x y (k l : ℕ), k ≤ T → l ≤ T →
+      label x + k • h ≠ label y + l • h →
+      ⟪v x (-(k : ℤ)),v y l⟫_ℂ = 0)
+    (x y : I) (i j : ℤ) (lo : i < j) (hi : j-i < 2*(T:ℤ)) :
+    ⟪v x i,v y j⟫_ℂ = 0 := @PROOF@
+
+theorem dimension [Fintype I] [FiniteDimensional ℂ E]
+    (T : ℕ) (h : G) (honest : h+h ≠ 0) (label : I → G) (v : I → ℤ → E)
+    (unit : ∀ x i, ‖v x i‖ = 1)
+    (start : ∀ x y i, x ≠ y → ⟪v x i,v y i⟫_ℂ = 0)
+    (shift : ∀ x y i j k, ⟪v x i,v y j⟫_ℂ = ⟪v x (i+k),v y (j+k)⟫_ℂ)
+    (read : ∀ x y (k l : ℕ), k ≤ T → l ≤ T →
+      label x + k • h ≠ label y + l • h →
+      ⟪v x (-(k : ℤ)),v y l⟫_ℂ = 0) :
+    Fintype.card I * (2*T) ≤ finrank ℂ E := @PROOF@
+
+end Inside524.Sectors
+
+namespace Inside524.Motion
+
+open Finset
+
+variable {I : Type*} [Fintype I]
+
+theorem previous («π» : I → ℝ) (P g : I → I → ℝ) (rev : I ≃ I)
+    (balance : ∀ i j, «π» i * P i j = «π» j * P (rev j) (rev i))
+    (sign : ∀ i j, g i j = -g (rev j) (rev i)) (j : I) :
+    (∑ i, «π» i * P i j * g i j) = -«π» j * (∑ k, P (rev j) k * g (rev j) k) := @PROOF@
+
+/-- The observed three-reading score is an odd-minus-even squared norm. -/
+theorem persistence («π» : I → ℝ) (P g : I → I → ℝ) (rev : I ≃ I)
+    (balance : ∀ i j, «π» i * P i j = «π» j * P (rev j) (rev i))
+    (sign : ∀ i j, g i j = -g (rev j) (rev i))
+    (m : I → ℝ) (score : ∀ j, m j = ∑ k, P j k * g j k) :
+    (∑ j, ∑ i, ∑ k, «π» i * P i j * P j k * g i j * g j k) =
+    ∑ j, «π» j * (((m j - m (rev j))/2)^2 - ((m j + m (rev j))/2)^2) := @PROOF@
+
+theorem ordinary («π» : I → ℝ) (P g : I → I → ℝ)
+    (positive : ∀ i, 0 ≤ «π» i)
+    (balance : ∀ i j, «π» i * P i j = «π» j * P j i)
+    (sign : ∀ i j, g i j = -g j i) :
+    (∑ j, ∑ i, ∑ k, «π» i * P i j * P j k * g i j * g j k) ≤ 0 := @PROOF@
+
+end Inside524.Motion
+
+namespace Inside524.Input
+
+variable {E M : Type*} [AddCommMonoid M] [Module ℝ M]
+variable (F : E → M →ₗ[ℝ] M) («π» : M) (c : ℝ)
+
+/-- The list is in reverse chronological order. -/
+def branch : List E → M →ₗ[ℝ] M
+  | [] => LinearMap.id
+  | e :: tail => (F e).comp (branch tail)
+
+theorem uniform (ref : ∀ e, F e «π» = c • «π») (w : List E) :
+    branch F w «π» = c ^ w.length • «π» := @PROOF@
+
+variable [PartialOrder M]
+
+theorem order (positive : ∀ e, Monotone (F e)) (w : List E) :
+    Monotone (branch F w) := @PROOF@
+
+theorem probability (ref : ∀ e, F e «π» = c • «π») (positive : ∀ e, Monotone (F e))
+    (tr : M →ₗ[ℝ] ℝ) (good : Monotone tr) (norm : tr «π» = 1)
+    (w : List E) (ρ : M) (d : ℝ) (start : ρ ≤ d • «π») :
+    tr (branch F w ρ) ≤ d * c ^ w.length := @PROOF@
+
+theorem exhausted (ref : ∀ e, F e «π» = c • «π») (positive : ∀ e, Monotone (F e))
+    (tr : M →ₗ[ℝ] ℝ) (faithful : ∀ x, x ≤ «π» → tr x = 1 → x = «π»)
+    (w : List E) (ρ : M) (d : ℝ) (start : ρ ≤ d • «π»)
+    (limit : d * c ^ w.length = 1) (perfect : tr (branch F w ρ) = 1)
+    (next : List E) :
+    branch F next (branch F w ρ) = c ^ next.length • «π» := @PROOF@
+
+theorem reflection {G : Type*} [AddCommGroup G] (a y : G) :
+    a - (a - y) = y ∧ (a - y) + y = a := @PROOF@
+
+end Inside524.Input
+
+namespace Inside524.Fibres
+
+open Finset
+
+variable {X : Type*}
+
+theorem growth (T : ℕ) (r : ℕ → X → ℕ) (s : Finset X)
+    (init : ∀ x, 1 ≤ r 0 x)
+    (step : ∀ t < T, ∀ y, (∑ x ∈ s, r t x) ≤ r (t+1) y)
+    (y : X) : s.card ^ T ≤ r T y := @PROOF@
+
+theorem capacity [Fintype X] (T : ℕ) (r : ℕ → X → ℕ) (s : Finset X)
+    (init : ∀ x, 1 ≤ r 0 x)
+    (step : ∀ t < T, ∀ y, (∑ x ∈ s, r t x) ≤ r (t+1) y)
+    (n : ℕ) (fit : (∑ y, r T y) ≤ n) :
+    Fintype.card X * s.card ^ T ≤ n := @PROOF@
+
+end Inside524.Fibres
+
+namespace Inside524.Period
+
+open Module
+open scoped InnerProductSpace
+
+variable {A E I : Type*} [NormedAddCommGroup E]
+    [InnerProductSpace ℂ E]
+
+theorem apart (T d : ℕ) (a : ℤ → A) (v : I → ℤ → E)
+    (mismatch : ∀ h : ℤ, 0 < h → h < d →
+      ∃ k : ℤ, -(T : ℤ) ≤ k ∧ k+h ≤ T ∧ a k ≠ a (k+h))
+    (shift : ∀ x y i j k, ⟪v x i,v y j⟫_ℂ = ⟪v x (i+k),v y (j+k)⟫_ℂ)
+    (read : ∀ x y (i j : ℤ), -(T : ℤ) ≤ i → i ≤ j → j ≤ T →
+      a i ≠ a j → ⟪v x i,v y j⟫_ℂ = 0)
+    (x y : I) (i j : ℤ) (lo : i < j) (hi : j-i < d) :
+    ⟪v x i,v y j⟫_ℂ = 0 := @PROOF@
+
+theorem dimension [Fintype I] [FiniteDimensional ℂ E]
+    (T d : ℕ) (a : ℤ → A) (v : I → ℤ → E)
+    (mismatch : ∀ h : ℤ, 0 < h → h < d →
+      ∃ k : ℤ, -(T : ℤ) ≤ k ∧ k+h ≤ T ∧ a k ≠ a (k+h))
+    (unit : ∀ x i, ‖v x i‖ = 1)
+    (start : ∀ x y i, x ≠ y → ⟪v x i,v y i⟫_ℂ = 0)
+    (shift : ∀ x y i j k, ⟪v x i,v y j⟫_ℂ = ⟪v x (i+k),v y (j+k)⟫_ℂ)
+    (read : ∀ x y (i j : ℤ), -(T : ℤ) ≤ i → i ≤ j → j ≤ T →
+      a i ≠ a j → ⟪v x i,v y j⟫_ℂ = 0) :
+    Fintype.card I * (d) ≤ finrank ℂ E := @PROOF@
+
+end Inside524.Period
+
+namespace Inside524.Returns
+
+open InsideKernel.Reconstruction Matrix Finset
+open scoped ComplexOrder
+
+variable {M A : Type*} [Monoid M] [StarMul M] [Fintype A]
+
+def calibrated (W : M → ℂ) (k : A → M) : Prop :=
+  (∑ a, ∑ b, W (k a * star (k a) * (k b * star (k b)))) -
+    (∑ a, W (k a * star (k a))) -
+    (∑ a, W (k a * star (k a))) + W 1 = 0
+
+set_option maxHeartbeats 1200000
+
+theorem extend (W : M → ℂ) (law : Law W) (k : A → M)
+    (h : calibrated W k) (g : M) :
+    (∑ a, W (g * k a * star (g * k a))) = W (g * star g) := @PROOF@
+
+theorem positive (W : M → ℂ) (law : Law W) (x : M) :
+    0 ≤ W (x * star x) := @PROOF@
+
+noncomputable def weight (W : M → ℂ) (k : A → M) (r : M) : ℕ → M → ℂ
+  | 0,g => W (g * r * star (g * r))
+  | t+1,g => ∑ a, weight W k r t (g * k a)
+
+theorem bound (W : M → ℂ) (law : Law W) (k : A → M)
+    (h : calibrated W k) (r : Bool → M) (launch : calibrated W r)
+    (T : ℕ) (g : M) : weight W k (r true) T g ≤ W (g * star g) := @PROOF@
+
+theorem fromLaw (W : M → ℂ) (law : Law W) (k : A → M)
+    (h : calibrated W k) (r : Bool → M) (launch : calibrated W r)
+    (T : ℕ) : weight W k (r true) T 1 ≤ W 1 := @PROOF@
+
+end Inside524.Returns
+
+namespace Inside524.Score
+
+open Real Finset
+
+variable {Ω : Type*} [Fintype Ω]
+
+theorem bit (a y : ℝ) (h : a = 0 ∨ a = 1) :
+    Real.log (1 + a * (y - 1)) = a * Real.log y := @PROOF@
+
+theorem logScore (a b y M : ℝ) (ha : a = 0 ∨ a = 1) (hb : b = 0 ∨ b = 1)
+    (lo : 1 ≤ y) (pos : 0 < M) :
+    log ((1+a*(y-1))*(1+b*(y-1))/M) = (a+b)*log y - log M := @PROOF@
+
+theorem mgf («π» f r : Ω → ℝ) (total : ∑ i, «π» i = 1)
+    (q y : ℝ) (a : ∑ i, «π» i*f i = q) (b : ∑ i, «π» i*r i = q) :
+    (∑ i, «π» i * ((1+f i*(y-1))*(1+r i*(y-1)))) =
+    1+2*q*(y-1)+(∑ i, «π» i*(f i*r i))*(y-1)^2 := @PROOF@
+
+theorem dual (μ «π» f r : Ω → ℝ) (nonneg : ∀ i, 0 ≤ μ i) (pos : ∀ i, 0 < «π» i)
+    (total : ∑ i, μ i = 1) (norm : ∑ i, «π» i = 1)
+    (hf : ∀ i, f i = 0 ∨ f i = 1) (hr : ∀ i, r i = 0 ∨ r i = 1)
+    (p q y M : ℝ) (lo : 1 ≤ y) (good : 0 < M)
+    (a : ∑ i, μ i*f i = p) (b : ∑ i, μ i*r i = p)
+    (c : ∑ i, «π» i*f i = q) (d : ∑ i, «π» i*r i = q)
+    (bound : 1+2*q*(y-1)+(∑ i, «π» i*(f i*r i))*(y-1)^2 ≤ M) :
+    2*p*log y - log M ≤ ∑ i, μ i * log (μ i / «π» i) := @PROOF@
+
+end Inside524.Score
+
+namespace Inside524.Launch
+
+open Real Finset
+
+variable {Ω : Type*} [Fintype Ω]
+
+theorem count (P : ℕ → ℝ) (s : ℕ) (g : ℝ) (first : 2 * P 0 ≤ 1)
+    (step : ∀ k < s, P (k+1) + g ≤ P k) :
+    2 * P s + (2*((s:ℝ)+1)-2)*g ≤ 1 := @PROOF@
+
+theorem certain (μ «π» e : Ω → ℝ) (nonneg : ∀ i, 0 ≤ μ i)
+    (pos : ∀ i, 0 < «π» i) (he : ∀ i, 0 ≤ e i) (safe : ∀ i, 0 < μ i → e i = 1)
+    (total : ∑ i, μ i = 1) (P : ℕ → ℝ) (s : ℕ) (first : 2 * P 0 ≤ 1)
+    (step : ∀ k < s, P (k+1) + (∑ i, «π» i*e i) ≤ P k)
+    (same : (∑ i, «π» i*e i) ≤ P s) :
+    log (2*((s:ℝ)+1)) ≤ ∑ i, μ i * log (μ i / «π» i) := @PROOF@
+
+theorem middle (μ «π» f r : Ω → ℝ) (nonneg : ∀ i, 0 ≤ μ i) (pos : ∀ i, 0 < «π» i)
+    (total : ∑ i, μ i = 1) (norm : ∑ i, «π» i = 1)
+    (hf : ∀ i, f i = 0 ∨ f i = 1) (hr : ∀ i, r i = 0 ∨ r i = 1)
+    (p : ℝ) (a : ∑ i, μ i*f i = p) (b : ∑ i, μ i*r i = p)
+    (P : ℕ → ℝ) (s : ℕ)
+    (c : ∑ i, «π» i*f i = P s) (d : ∑ i, «π» i*r i = P s)
+    (first : 2 * P 0 ≤ 1)
+    (step : ∀ k < s, P (k+1) + (∑ i, «π» i*(f i*r i)) ≤ P k) :
+    (2*p-1)*log (2*((s:ℝ)+1)-1) ≤ ∑ i, μ i * log (μ i / «π» i) := @PROOF@
+
+theorem top (N p D : ℝ) (hn : 2 ≤ N) (pp : 0 < p) (hp : p < 1)
+    (high : N-1 ≤ N*p)
+    (dual : ∀ y : ℝ, N-1 ≤ y → 2*p*log y - log (1+(y^2-1)/N) ≤ D) :
+    p * log (N*p) + (1-p) * log (N*(1-p)/(N-1)) ≤ D := @PROOF@
+
+end Inside524.Launch
+
+namespace Inside524.Upper
+
+open Real Finset
+
+variable {Ω : Type*} [Fintype Ω]
+
+theorem ceiling (μ «π» f r : Ω → ℝ) (nonneg : ∀ i, 0 ≤ μ i) (pos : ∀ i, 0 < «π» i)
+    (total : ∑ i, μ i = 1) (norm : ∑ i, «π» i = 1)
+    (hf : ∀ i, f i = 0 ∨ f i = 1) (hr : ∀ i, r i = 0 ∨ r i = 1)
+    (p : ℝ) (a : ∑ i, μ i*f i = p) (b : ∑ i, μ i*r i = p)
+    (P : ℕ → ℝ) (s : ℕ)
+    (c : ∑ i, «π» i*f i = P s) (d : ∑ i, «π» i*r i = P s)
+    (first : 2 * P 0 ≤ 1)
+    (step : ∀ k < s, P (k+1) + (∑ i, «π» i*(f i*r i)) ≤ P k)
+    (N : ℝ) (length : N = 2*((s:ℝ)+1))
+    (pp : 0 < p) (hp : p < 1) (high : N-1 ≤ N*p) :
+    p * log (N*p) + (1-p) * log (N*(1-p)/(N-1)) ≤ ∑ i, μ i * log (μ i / «π» i) := @PROOF@
+
+theorem sixteen (D : ℝ) (h : Real.log (2*((15:ℝ)+1)) ≤ D) :
+    5 * Real.log 2 ≤ D := @PROOF@
+
+end Inside524.Upper
+
+namespace Inside524.Record
+
+open Real Finset
+
+variable {Ω : Type*} [Fintype Ω]
+
+/-- f and r are the future positive run and preceding negative run.
+u i counts a shorter positive prefix. z is positive motion a step earlier. -/
+theorem prefixLoss (f r z u : ℝ) (hr : r = 0 ∨ r = 1) (hz : z = 0 ∨ z = 1)
+    (hrz : r*z = 0) (hu : 0 ≤ u) (incl : f ≤ u) : z*u+f*r ≤ u := @PROOF@
+
+theorem scarcity («π» f r z : Ω → ℝ) (u : ℕ → Ω → ℝ)
+    (pos : ∀ i, 0 < «π» i) (hr : ∀ i, r i = 0 ∨ r i = 1)
+    (hz : ∀ i, z i = 0 ∨ z i = 1) (hrz : ∀ i, r i*z i = 0)
+    (s : ℕ) (hu : ∀ k < s, ∀ i, 0 ≤ u k i) (incl : ∀ k < s, ∀ i, f i ≤ u k i)
+    (stationary : ∀ k < s, (∑ i, «π» i * u (k+1) i) = ∑ i, «π» i * (z i*u k i)) :
+    ∀ k < s, (∑ i, «π» i*u (k+1) i) + (∑ i, «π» i*(f i*r i)) ≤ ∑ i, «π» i * u k i := @PROOF@
+
+/-- Finite window to the two finite-risk preparation bounds. -/
+theorem arrow (μ «π» f r z : Ω → ℝ) (u : ℕ → Ω → ℝ)
+    (nonneg : ∀ i, 0 ≤ μ i) (pos : ∀ i, 0 < «π» i)
+    (total : ∑ i, μ i = 1) (norm : ∑ i, «π» i = 1)
+    (hf : ∀ i, f i = 0 ∨ f i = 1) (hr : ∀ i, r i = 0 ∨ r i = 1)
+    (hz : ∀ i, z i = 0 ∨ z i = 1) (hrz : ∀ i, r i*z i = 0)
+    (s : ℕ) (hu : ∀ k < s, ∀ i, 0 ≤ u k i) (incl : ∀ k < s, ∀ i, f i ≤ u k i)
+    (stationary : ∀ k < s, (∑ i, «π» i * u (k+1) i) = ∑ i, «π» i * (z i*u k i))
+    (first : 2 * (∑ i, «π» i*u 0 i) ≤ 1)
+    (p N : ℝ) (length : N = 2*((s:ℝ)+1))
+    (a : ∑ i, μ i*f i = p) (b : ∑ i, μ i*r i = p)
+    (c : (∑ i, «π» i*f i) = ∑ i, «π» i*u s i) (d : (∑ i, «π» i*r i) = ∑ i, «π» i*u s i) :
+    (2*p-1)*log (N-1) ≤ ∑ i, μ i * log (μ i / «π» i) ∧
+      (0 < p → p < 1 → N-1 ≤ N*p →
+      p*log (N*p)+(1-p)*log (N*(1-p)/(N-1)) ≤ ∑ i, μ i * log (μ i / «π» i)) := @PROOF@
+
+end Inside524.Record
+

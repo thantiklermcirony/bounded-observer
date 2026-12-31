@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>What can a memory test miss? · R507</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#152d32;font:16px/1.52 "Segoe UI",Arial,sans-serif}
+main{max-width:1050px;padding:28px clamp(18px,4vw,54px) 22px;margin:auto}
+header,footer,.spread{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+header{font:700 11px/1.5 "Segoe UI",Arial;letter-spacing:.17em;text-transform:uppercase;border-bottom:1px solid #b6c5c2;padding-bottom:13px;color:#376864}
+h1,h2,p{margin:0}h1,h2{font:normal clamp(36px,4.6vw,56px)/1.08 Georgia,serif;letter-spacing:-.03em}
+h1{margin:22px 0 9px}h2{font-size:29px;line-height:1.17}p{max-width:790px}.intro{color:#405b60;font-size:17px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 16px}button{border:1px solid #a6bab8;background:transparent;border-radius:5px;color:#15373b;padding:10px 16px;cursor:pointer;font:600 14px "Segoe UI",sans-serif}
+button[aria-pressed=true]{background:#183f44;color:white;border-color:#183f44}
+button:hover{box-shadow:0 0 0 2px #94b3ad}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #c97331;outline-offset:3px}
+section{display:grid;grid-template-columns:1fr 1fr 1.28fr;border:1px solid #ccd4d0;border-radius:8px;overflow:hidden;background:#fffefa}
+article{padding:20px 21px;min-width:0}article+article{border-left:1px solid #d5dedc}
+.kicker{font-size:11px;font-weight:bold;text-transform:uppercase;letter-spacing:.12em;color:#476560}
+.big{font:43px/1.08 Georgia,serif;margin-top:7px;font-variant-numeric:lining-nums}
+small,footer,details{font-size:14px;color:#415d5c}small{display:block}
+.slots{display:flex;align-items:center;gap:10px;flex-direction:column;justify-content:center;height:132px}
+.row{display:flex;gap:10px;background:#ecf3f0;padding:8px 16px;border-radius:32px}.row.off{background:transparent;border:1px dashed #aabbb5}
+.dot{width:29px;height:29px;border-radius:50%;display:grid;place-items:center;background:#187669;color:white;font-size:13px;font-weight:bold}
+.off .dot{background:white;color:#5b6d6b;border:1px solid #adbfba}.gridbox{display:grid;place-items:center;height:132px}
+#grid{width:114px;height:114px;display:grid;gap:3px}#grid i{background:#187669;border-radius:2px}#grid .hole{background:#f1ddc5;border:1px solid #d8bd9b}
+#outcome{background:#16433f;color:#fff;display:flex;flex-direction:column;justify-content:center}
+#outcome.no{background:#63371e}#outcome .kicker{color:#dcefe7}#outcome h2{margin:13px 0}#outcome p{font-size:15px}
+.lower{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin:22px 0 15px}label{font-size:16px;font-weight:bold}output{font-weight:bold}
+input{width:100%;margin:15px 0 8px;accent-color:#187669}
+details,footer{padding-top:13px;border-top:1px solid #c7d2cc;margin-top:17px}summary{cursor:pointer;font-weight:600}details p{margin:9px 0}a{color:#17625e;font-weight:600}footer div{display:flex;gap:16px;flex-wrap:wrap}
+@media(max-width:790px){section{grid-template-columns:1fr 1fr}#outcome{grid-column:span 2;border-left:0}article{padding:16px}.lower{gap:15px}#outcome h2{margin:6px 0}}
+@media(max-width:550px){main{padding-top:17px}.lower{grid-template-columns:1fr}nav{display:grid;gap:5px;margin:14px 0}button{padding:9px}article{padding:13px}.row{padding:7px 9px;gap:6px}.dot{width:24px;height:24px}.kicker{font-size:10px;letter-spacing:.04em}.big{font-size:34px}header{letter-spacing:.09em}.intro{font-size:15px}#grid{height:101px;width:101px}}
+</style></head>
+<body><main>
+<header><span>Bounded Observer &nbsp; / &nbsp; R507</span><span>Model exploration</span></header>
+<h1>What can a memory test miss?</h1>
+<p class="intro">An observer can prepare two mixed records. Both come back unchanged. Does that guarantee every possible record on the levels they use would survive?</p>
+<nav aria-label="Simulated memory"><button data-k="0">Three levels</button><button data-k="1">Add three empty levels</button><button data-k="2">Add a populated copy</button></nav>
+<section aria-live="polite">
+<article><div class="kicker">Levels in use</div><div id="levels" class="big"></div><div class="slots" id="slots" aria-hidden="true"></div><small id="levelNote"></small></article>
+<article><div class="kicker">Independent directions</div><div id="rank" class="big"></div><div class="gridbox"><div id="grid" aria-hidden="true"></div></div><small>Green counts what the comparisons cover. Each square counts one direction.</small></article>
+<article id="outcome"><div class="kicker">If both records return perfectly</div><h2 id="answer"></h2><p id="why"></p></article>
+</section>
+<div class="lower"><div><div class="spread"><label for="theta">Phase in the second record</label><output id="angle" for="theta"></output></div><input type="range" id="theta" min="0" max="90" value="90" step="1"><small>Try 0°, then 1°. A tiny phase can change the mathematical answer without making a difference easy to detect.</small></div>
+<div><div class="spread"><b>Squared return discrepancy</b><output id="gap"></output></div><small style="margin-top:9px">This measures how easily the second record reveals one rival that reverses complex phases. Losing coherence between duplicate blocks is a separate rival.</small></div></div>
+<details id="reader"><summary>When a faulty reader looks like a larger memory</summary>
+<p>A three-level memory with a reader that flips one in four signs can produce exactly the same comparison histories as the six-level duplicate with a perfect reader. This works while the observer immediately discards one member of every pair.</p>
+<p>Keep both members instead. Ask the same question twice, using independent errors on each report. The small model predicts that the answers will disagree on 37.5% of pairs. The larger ideal model predicts zero disagreements.</p>
+<div class="spread"><label for="trials">Pairs tested twice</label><output id="count" for="trials">7</output></div><input id="trials" type="range" min="1" max="20" value="7">
+<p>Chance of at least one disagreement in the small noisy model is <b id="risk"></b>. The result depends on the reader measuring the same undisturbed quantity each time. A reader that repeats its first mistake can still pass.</p>
+<a href="R507-reader.md">Calibration proof and counterexamples</a></details>
+<details><summary>How the count works and what it assumes</summary>
+<p>The test combines preparations using the symmetric product (XY + YX)/2. Count the independent Hermitian matrices the products generate. For k occupied levels all k² directions must be covered. The grid shows counts, with no assignment of a square to a specific matrix.</p>
+<p>The two matrices are diag(1,2,3)/6 and (4I + A)/12. A has two real unit edges with a third edge carrying the chosen phase and its conjugate on the reverse path. A duplicate splits both preparations equally across two blocks. Slots illustrate occupancy only. The squared Hilbert–Schmidt discrepancy for transposition is sin²(phase)/18, halved with duplicate blocks.</p>
+<p>These are exact model predictions under a common positive trace-preserving operation, a full-rank active input and reliable comparisons. The model assumes a finite complex quantum memory. No physical trial or empirical claim is represented here.</p>
+</details>
+<footer><span>Daniel John Murray · Ongoing research</span><div><a href="Where-we-stand-R507.md">Overview</a><a href="Draft-R507/Occupied.md">Proof</a><a href="Draft-R507/Occupied.txt">Exact replay</a></div></footer>
+</main><script>
+const byId=id=>document.getElementById(id),btns=Array.from(document.querySelectorAll('button'));
+let mode=0;
+function draw(){
+ const angle=+byId('theta').value,dup=mode===2,k=dup?6:3,r=angle?9:6,n=k*k,ok=n===r;
+ btns.forEach((e,i)=>e.setAttribute('aria-pressed',String(i===mode)));
+ byId('levels').textContent=k+' of '+(mode?6:3);
+ byId('levelNote').textContent=['The two records use all three levels.','The extra levels are empty. Their behavior is unknown.','The records use two identical blocks with equal probability.'][mode];
+ const row=empty=>'<div class="row'+(empty?' off':'')+'">'+[1,2,3].map(v=>'<div class="dot">'+(empty?'–':v)+'</div>').join('')+'</div>';
+ byId('slots').innerHTML=row(false)+(mode?row(!dup):'');
+ byId('rank').textContent=r+' of '+n;
+ byId('grid').style.gridTemplateColumns='repeat('+k+',1fr)';
+ byId('grid').innerHTML='<i></i>'.repeat(r)+'<i class="hole"></i>'.repeat(n-r);
+ byId('outcome').classList.toggle('no',!ok);
+ byId('answer').textContent=ok?'Yes, on the three occupied levels.':'No, a change can go unnoticed.';
+ byId('why').textContent=dup?'A process can erase the phase relationship between the blocks while preserving both preparations. The extra population matters.':ok?'These preparations generate all nine directions. Preserving both forces every record on those three levels to survive, including records entangled with the other system.':'Both preparations are real. Transposition leaves them unchanged while it can turn another record into one perfectly distinguishable from the original.';
+ byId('angle').value=angle+'°';
+ byId('gap').value=(Math.sin(angle*Math.PI/180)**2/(dup?36:18)).toFixed(7);
+}
+btns.forEach((e,i)=>e.addEventListener('click',()=>{mode=i;draw()}));byId('theta').addEventListener('input',draw);draw();
+function repeat(){
+ const n=+byId('trials').value;
+ byId('count').value=n;
+ byId('risk').textContent=(100*(1-Math.pow(5/8,n))).toFixed(3)+'%';
+}
+byId('trials').addEventListener('input',repeat);repeat();
+</script></body></html>

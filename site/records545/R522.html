@@ -1,0 +1,210 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can the clock hide its steps? · R522</title>
+<style>
+:root{--ink:#162c33;--soft:#476067;--teal:#006b5d;--ochre:#964411;--cream:#f6f5ee;--line:#cdD7d1}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 "Segoe UI",sans-serif}
+main{margin:auto;max-width:1130px;padding:22px 5% 50px}
+header,footer,.between,.choices,.values{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header,footer{padding:12px 0;border-bottom:1px solid var(--line)}
+a{color:var(--teal);text-underline-offset:4px}
+.eyebrow,header span,label,.tag{font-size:12px;letter-spacing:.095em;text-transform:uppercase;font-weight:700}
+header a,footer{font-size:14px}
+h1,h2,.number{font-family:Georgia,serif;font-weight:400;line-height:1.13;letter-spacing:-.032em;margin:0}
+h1{font-size:clamp(35px,5.1vw,60px);margin-top:22px}
+h2{font-size:clamp(24px,3.2vw,34px)}
+p{margin:9px 0}.intro{max-width:82ch;font-size:18px;margin-bottom:24px}
+.card{background:white;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.grid{display:grid;grid-template-columns:43% 57%;align-items:stretch}
+.graph{background:#e7eee7;padding:18px 22px 20px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
+svg{display:block;width:min(100%,325px);height:auto}
+.graph p{max-width:35ch;font-size:14px;color:var(--soft)}
+.graph .eyebrow{color:var(--teal)}
+.control{padding:24px 28px}
+.output{color:var(--teal);font-weight:700;font-variant-numeric:tabular-nums;font-size:19px}
+input[type=range]{accent-color:var(--teal);width:100%;height:27px;margin:3px 0 6px;cursor:pointer}
+.choices{gap:5px;justify-content:flex-start;margin-bottom:18px}
+button{background:white;border:1px solid #8a9c97;border-radius:7px;color:var(--ink);min-width:41px;min-height:39px;padding:6px 10px;font:600 15px "Segoe UI",sans-serif;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+button:hover{box-shadow:0 0 0 1px var(--teal)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #b05520;outline-offset:3px}
+.values{border-top:1px solid var(--line);margin-top:12px;padding-top:15px}
+.stat{flex:1;min-width:120px;font-size:14px;color:var(--soft)}
+.number{display:block;font-size:45px;color:var(--ink);font-variant-numeric:tabular-nums}
+#bar{display:flex;gap:3px;width:100%;margin:12px 0 0}
+#bar i{height:15px;background:#d4dedb;border-radius:2px;flex:1}#bar .hit{background:var(--teal)}
+.desc{font-size:14px;color:var(--soft);min-height:42px}
+.verdict{padding:20px 26px;border-top:1px solid var(--line)}
+.tag{display:block;color:var(--teal);margin-bottom:6px}
+.verdict p{max-width:92ch}
+details{margin-top:18px}summary{cursor:pointer;color:var(--teal);font-weight:600}details p{max-width:84ch}
+footer{margin-top:22px;border-top:1px solid var(--line);border-bottom:0}
+@media(max-width:730px){main{padding:10px 4% 30px}.grid{grid-template-columns:1fr}.graph{padding:15px 10px}.graph p{font-size:13px;margin:0}
+svg{max-width:235px}.control,.verdict{padding:17px}.choices{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.choices button{flex:1;padding:5px 7px;min-width:36px}.intro{font-size:16px}.number{font-size:36px}.stat{font-size:13px}header a{font-size:13px}.eyebrow,header span,label,.tag{font-size:11px}}
+</style><meta name="description" content="Split a tick into three steps. In the stated model, increasing the partner from two to three levels makes room for a hidden counter.">
+<!-- discovery:start -->
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/records545/R522.html">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/records545/R522.html">
+<meta property="og:title" content="Can the clock hide its steps? · R522">
+<meta property="og:description" content="Split a tick into three steps. In the stated model, increasing the partner from two to three levels makes room for a hidden counter.">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Can the clock hide its steps? · R522">
+<meta name="twitter:description" content="Split a tick into three steps. In the stated model, increasing the partner from two to three levels makes room for a hidden counter.">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta name="twitter:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/records545/R522.html",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/records545/R522.html",
+ "name": "Can the clock hide its steps? · R522",
+ "description": "Split a tick into three steps. In the stated model, increasing the partner from two to three levels makes room for a hidden counter.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ },
+ "dateModified": "2027-01-01"
+}
+</script>
+<!-- discovery:end -->
+</head><body>
+<div role="navigation" aria-label="Study links" style="display:flex;flex-wrap:wrap;gap:4px 20px;padding:10px 4%;background:#123f38;margin-bottom:12px;font:500 15px/1.6 system-ui"><a style="color:white;text-decoration:underline;text-underline-offset:3px" href="../records545.html#R522">← R522 in the directory</a><a style="color:white;text-decoration:underline;text-underline-offset:3px" href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2027-01-01/Draft-R522/README.md">Study guide</a><a style="color:white;text-decoration:underline;text-underline-offset:3px" href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2027-01-01/R522-clock.html">Original code</a></div>
+
+<main><header><span>Bounded Observer &nbsp; / &nbsp; R522</span><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2027-01-01/Draft-R522/Root.md">Read the theorem</a></header>
+<h1>Can the clock hide its steps?</h1>
+<p class="intro">A clock returns after three ticks. Split each tick into identical smaller steps. Could the device still have just a finite list of possible actions? Give it more hidden levels and see when a counter can do the job.</p>
+<div class="card">
+<div class="grid">
+<section class="graph">
+<div class="eyebrow">One full cycle</div>
+<svg id="dial" viewBox="0 0 320 320" role="img" aria-label="Three ticks in a full cycle"></svg>
+<p>Three large marks show the original ticks. The highlighted arc shows one subdivided tick.</p>
+</section>
+<section class="control">
+<div class="between"><label for="steps">Substeps per tick</label><output class="output" id="n" for="steps">3</output></div>
+<input type="range" min="1" max="30" value="3" id="steps">
+<div class="choices" id="examples" role="group" aria-label="Example subdivisions"></div>
+<div class="between"><label for="memory">Levels in the partner</label><output class="output" id="m" for="memory">2</output></div>
+<input type="range" min="1" max="30" value="2" id="memory">
+<div class="values">
+<div class="stat"><span id="cost" class="number">3</span>Smallest finite counter</div>
+<div class="stat"><span id="active" class="number">2</span>Levels with guaranteed control</div>
+</div>
+<div id="bar" aria-hidden="true"></div>
+<p id="explain" class="desc"></p>
+</section></div>
+<section class="verdict" aria-live="polite">
+<span class="tag" id="kind"></span>
+<h2 id="result"></h2>
+<p id="reason"></p>
+</section></div>
+<details><summary>What does continuous control mean?</summary>
+<p>It means sequences of the available actions can approximate every rotation of the active two-level record, as accurately as desired, on the guaranteed part. Teal bars count partner levels supporting that control. Gray levels could be occupied by a finite counter. The bar is a worst-case bound. There may be more control in the actual device.</p>
+<p>The marks on the dial count calls, without assuming equal durations. The result uses an exact two-level tetrahedral action, a finite partner, a fixed unitary subdivision on the complete device and the freedom to compose the operations. This is an internal record model. It supplies no physical spatial dimension or continuous time law.</p>
+</details>
+<details><summary>Why do three and five behave differently?</summary>
+<p>Five repetitions of the old inverse make one forward tick on a three-step clock. Three repetitions of any power of the old tick make identity. For a general division, repeatedly divide the number of substeps by three while you can. Multiply the removed threes together to obtain the minimum counter size. Complete finite blocks must have that many partner levels or multiples of it.</p>
+</details>
+<section class="card" style="margin-top:30px;padding:clamp(14px,3vw,26px)">
+<span class="tag">A different question &nbsp; / &nbsp; Four levels</span>
+<h2>Does a smaller step take less time?</h2>
+<p>Both clocks divide each step into three equal operations. One follows a single continuous evolution. The other can mimic it for as long as you choose, then switch to a different branch. Set how many refinements they share.</p>
+<div class="between"><label for="late">Last identical level</label><output id="level" class="output" for="late">3</output></div>
+<input type="range" id="late" min="0" max="10" value="3">
+<div style="display:flex;gap:18px;flex-wrap:wrap;font-size:14px;font-weight:600"><span style="color:#006b5d">● Continuous clock</span><span style="color:#964411">◆ Alternating clock</span></div>
+<svg role="img" id="plot" style="width:100%;max-width:880px;margin:6px auto" viewBox="0 0 740 265" aria-label="Model return probabilities compared against the 70% cutoff"></svg>
+<div id="reading" aria-live="polite"></div>
+<p style="font-size:14px;color:#476067">Each level triples the number of steps per original tick. The vertical scale is the mean probability that a state passes a comparison with its starting state after one step. These are calculated probabilities. <a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2027-01-01/Draft-R522/Flow.md">Why 70% matters</a></p>
+</section>
+<footer><span>Daniel John Murray · Local research edition</span><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2027-01-01/Where-we-stand-R522.md">Overview</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2027-01-01/Draft-R522/Two.md">Two-carrier test</a></footer></main>
+<script>
+const $=id=>document.getElementById(id)
+for (const n of [1,2,3,5,6,9,12,27]){
+ const b=document.createElement('button')
+ b.textContent=n;b.onclick=()=>{$('steps').value=n;update()}
+ $('examples').appendChild(b)
+}
+function draw(n){
+ const pol=(a,r)=>[160+r*Math.sin(a),160-r*Math.cos(a)]
+ const point=(a,r)=>pol(a,r).join(' ')
+ const circle=(a,r,R,color)=>'<circle cx="'+pol(a,r)[0]+'" cy="'+pol(a,r)[1]+'" r="'+R+'" fill="'+color+'"/>'
+ const teal='#006b5d',ink='#162c33',edge=2*Math.PI/3
+ let s='<circle cx="160" cy="160" r="123" fill="white" stroke="#a8bcb3" stroke-width="3"/>'
+ s+='<path d="M '+point(0,123)+' A 123 123 0 0 1 '+point(edge,123)+'" fill="none" stroke="#006b5d" stroke-width="7"/>'
+ for(let i=0;i<3*n;i++){
+ const a=i*edge/n
+ if(i%n===0) s+=circle(a,123,10,ink)+circle(a,123,4,'white')
+ else s+=circle(a,123,n>18?2.5:4,i<n?'#fff':'#57746a') 
+ }
+ s+='<g text-anchor="middle" fill="#162c33"><text x="160" y="130" font-size="12" font-weight="600" letter-spacing="1">TOTAL CALLS</text><text x="160" y="190" font-family="Georgia,serif" font-size="65">'+3*n+'</text><text x="160" y="215" font-size="16">3 × '+n+'</text></g>'
+ $('dial').innerHTML=s
+ $('dial').setAttribute('aria-label','Three original ticks with '+n+' substeps each, '+3*n+' calls in a cycle')
+}
+function update(){
+ const n=+$('steps').value,m=+$('memory').value
+ let c=1,r=n
+ while(r%3===0){c*=3;r/=3}
+ const a=m%c
+ $('n').textContent=n;$('m').textContent=m;$('cost').textContent=c;$('active').textContent=a
+ for (const b of $('examples').children)b.setAttribute('aria-pressed',+b.textContent===n)
+ $('bar').innerHTML=Array.from({length:m},(_,i)=>'<i class="'+(i<a?'hit':'')+'"></i>').join('')
+ $('explain').textContent='At least '+a+' of '+m+' partner levels support all active rotations in the limit. The full device has '+2*m+' levels.'
+ $('kind').textContent=a===m?'Full active control':a?'Partial guarantee':'Finite alternative'
+ $('result').textContent=a===m?'The counter cannot fit.':a?'A counter can explain only part of the device.':'A finite explanation is possible.'
+ $('reason').textContent=a===m?'A purely finite device needs at least '+c+' levels. With only '+m+', repeated operations can approximate every active rotation while restoring the partner.':a?'Each finite counter needs a multiple of '+c+' levels. At least '+a+' remain outside that finite explanation.':c===1?'The old clock alone can do it. Repeat the '+(n%3===1?'forward':'inverse')+' tick '+n+' times to obtain one forward tick.':'The partner fits '+m/c+' complete counter '+(m===c?'block':'blocks')+' of size '+c+'. The identity alone cannot force continuous control.'
+ draw(n)
+}
+$('steps').oninput=update;$('memory').oninput=update;update()
+function drawPlot(){
+ const J=+$('late').value
+ $('level').textContent=J
+ const tau=2*Math.PI
+ const s=(j,w)=>{
+    const a=tau/3**(j+1),h=j-J
+    const b=(!w||h<=0)?0:tau*((-1)**h-3**(-h))/4
+    return (4+(1+Math.cos(b)+2*Math.cos(a))**2+(Math.sin(b)+2*Math.sin(a))**2)/20
+ }
+ const px=j=>76+40*j,py=y=>220-190*(y-.3)/.7
+ let o='<rect x="76" y="22" width="'+(40*J)+'" height="198" fill="#edf4ed"/>'
+ for(const p of [1,.7,.4]){
+   o+='<path d="M 68 '+py(p)+' H 723" stroke="'+(p==.7?'#4d626c':'#bdc8c3')+'" stroke-dasharray="5 4"/><text x="60" y="'+(py(p)+6)+'" fill="#1e373e" font-size="19" text-anchor="end">'+Math.round(100*p)+'%</text>'
+ }
+ for(let j=0;j<=16;j+=2)o+='<text x="'+px(j)+'" y="247" text-anchor="middle" font-size="19" fill="#1e373e">'+j+'</text>'
+ for(const w of [true,false]){
+   let a=[],d=''
+   const col=w?'#964411':'#006b5d'
+   for(let j=0;j<=16;j++){
+     let x=px(j),y=py(s(j,w))
+     a.push(x+','+y)
+     d+=w?'<path d="M '+x+' '+(y-7)+' l7 7 -7 7 -7 -7 Z" fill="'+col+'"/>':'<circle cx="'+x+'" cy="'+y+'" r="4.5" fill="'+col+'"/>'
+   }
+   o+='<polyline stroke="'+col+'" fill="none" stroke-width="3.2" points="'+a.join(' ')+'"/>'+d
+ }
+ $('plot').innerHTML=o
+ const pct=x=>(x*100).toFixed(2)+'%'
+ $('reading').textContent='At level '+(J+1)+' the predicted returns separate to '+pct(s(J+1,false))+' and '+pct(s(J+1,true))+'. With further subdivisions, one approaches 100% and the other 70%.'
+}
+$('late').oninput=drawPlot;drawPlot()
+</script></body></html>

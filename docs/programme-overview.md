@@ -1,6 +1,15 @@
 # Can a world explain the observers who live in it?
 
-**31 December 2026 · Through R500.** [The 49 latest studies](../papers/relay-2026-12-31/R452-R500.md) ask what stays available after a measurement, how close a clock can come to being restored, and when feedback restores predictive power. [Try a report channel](https://thantiklermcirony.github.io/bounded-observer/records500/R500.html) · [Assumptions](assumptions.md) · [Study data](../registry/studies-R412-R500.json).
+**1 January 2027 · Through R545.** [The 45 new studies](../papers/relay-2027-01-01/R501-R545.md) examine which facts can pass from one observer to another. Follow a single question through four steps.
+
+1. **What can several records hold together?** [R542](../papers/relay-2027-01-01/Draft-R542/Relation.md) studies information that three specified readers share while no pair can recover it.
+2. **What must stay stable?** [R543](../papers/relay-2027-01-01/Draft-R543/README.md) asks which spectra and interactions permit such records.
+3. **Are the parts really independent?** [R544](../papers/relay-2027-01-01/Draft-R544/README.md) compares candidate divisions and asks which apparent agreements survive a joint test.
+4. **How long can the answer be trusted?** [R545](../papers/relay-2027-01-01/Where-we-stand-R545.md) identifies which future comparisons are fixed and which need a new intervention.
+
+[Try a forecast](https://thantiklermcirony.github.io/bounded-observer/records545/R545.html) · [Assumptions](assumptions.md) · [Proofs](../proofs/relay501.md) · [Study data](../registry/studies-R501-R545.json)
+
+**31 December 2026 · Through R500.** [The 49 studies](../papers/relay-2026-12-31/R452-R500.md) ask what stays available after a measurement, how close a clock can come to being restored, and when feedback restores predictive power. [Try a report channel](https://thantiklermcirony.github.io/bounded-observer/records500/R500.html) · [Assumptions](assumptions.md) · [Study data](../registry/studies-R412-R500.json).
 
 ## Programme map through R451
 

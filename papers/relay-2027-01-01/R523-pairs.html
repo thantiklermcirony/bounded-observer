@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What two clocks can agree on · Bounded Observer R523</title>
+<style>
+:root{--paper:#f7f5ee;--ink:#102e39;--muted:#46636c;--a:#006855;--b:#b9471a;--line:#cdd8d4}
+*{box-sizing:border-box}body{background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif;margin:0}main{max-width:1090px;margin:auto;padding:28px 32px 52px}header,nav,.flex{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding-bottom:16px}
+small,header,nav,.kicker{font-size:12px;letter-spacing:.09em;line-height:1.45;text-transform:uppercase;font-weight:700}.kicker{color:var(--muted)}
+h1,h2{font:normal 3.45rem/1.05 Georgia,serif;letter-spacing:-.035em;margin:28px 0 15px}h2{font-size:1.85rem;margin:0 0 12px}
+p{margin:10px 0}.lede{font-size:1.09rem;color:var(--muted);max-width:835px;margin:0 0 25px}button,select{font:inherit;font-weight:600;font-size:.92rem;color:var(--ink);background:white;border:1px solid #91a7a7;border-radius:5px;padding:10px 12px;cursor:pointer}
+button:hover,select:hover{background:#ecf8f3}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #df8926;outline-offset:3px}.pair{display:grid;grid-template-columns:1.24fr 1fr;border:1px solid var(--line);border-radius:12px;background:white;overflow:hidden}section{padding:25px 27px;min-width:0}.panel{background:#113442;color:white}.panel .kicker{color:#abdbd3}.panel p{color:#e0eeee}.panel h2{margin-top:12px}
+label{display:block}label select{display:block;width:100%;margin-top:7px}.settings{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.dials{display:grid;grid-template-columns:1fr 1fr;gap:5px;text-align:center;margin:12px 0 16px}.dials svg{max-width:222px;width:100%;display:block;margin:auto}#alice{color:var(--a)}#bob{color:var(--b)}
+.dials b{font-size:1rem;font-variant-numeric:tabular-nums}.dials small{display:block;margin-top:3px;color:var(--muted);font-size:10px}button.primary{background:var(--a);color:white;border-color:var(--a)}button.primary:hover{background:#125044}button{min-height:42px}.num,output{font-variant-numeric:tabular-nums}
+#result{font:normal 3.2rem/1 Georgia,serif;color:#ffdb94;letter-spacing:-.01em;margin:12px 0;display:block}
+#digits{display:flex;gap:6px;margin:9px 0 18px}#digits b{border:1px solid #73969d;color:#b6eadf;border-radius:5px;display:inline-grid;place-items:center;width:42px;height:40px;font-size:1.12rem}
+.rule{padding-top:16px;margin-top:18px;border-top:1px solid #426474}.note{color:var(--muted);font-size:.9rem}.strip{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:26px}.strip>div{min-width:0}.list{display:flex;flex-wrap:wrap;gap:6px;max-height:170px;overflow:auto;padding:4px 5px 6px 2px}
+.list button{min-height:37px;font-size:.85rem;padding:6px 10px;font-weight:500}.list button.chosen{border-color:var(--a);background:#dff4ea;box-shadow:inset 0 0 0 1px var(--a)}.num{font-weight:600}
+nav{padding-top:18px;margin-top:28px;border-top:1px solid var(--line)}a{color:var(--a)}.tip{color:#cae7e3;font-size:.9rem}
+@media(max-width:760px){main{padding:15px}h1{font-size:2.5rem}.pair,.strip{grid-template-columns:1fr}section{padding:19px}.dials b{font-size:.9rem}.settings{gap:10px}.dials small{font-size:9px}#result{font-size:2.4rem}.flex{gap:9px}.strip{gap:18px}.lede{font-size:1rem}}
+</style>
+<main>
+<header><span>Bounded Observer &nbsp; / &nbsp; R523</span><span>Interactive model · 31 December 2026</span></header>
+<h1>What two clocks can agree on</h1>
+<p class="lede">Imagine each clock has a hidden setting. In this model no allowed finite test can name either setting with certainty. A joint test can read their relationship exactly. Change both together and watch which number stays fixed.</p>
+<div class="pair">
+<section>
+<div class="flex"><label for="size" class="kicker">Possible settings per clock</label><select id="size"><option>3</option><option>9</option><option>27</option><option>81</option></select></div>
+<div class="dials">
+<div id="alice"><div id="da"></div><b id="pa"></b><small>Probe return · A</small></div>
+<div id="bob"><div id="db"></div><b id="pb"></b><small>Probe return · B</small></div>
+</div>
+<div class="settings"><label><span class="kicker">Hidden phase A</span><select id="a"></select></label><label><span class="kicker">Hidden phase B</span><select id="c"></select></label></div>
+<p class="note">The hands show the chosen phases in turns. The percentages give one balanced probe's probability of returning after a single step. The controls reveal the simulation inputs to you.</p>
+<div class="flex"><button class="primary" id="shift">Change both together</button><button id="single">Change B only</button></div>
+</section>
+<section class="panel" aria-live="polite">
+<div class="kicker">Exact record from the joint test</div>
+<output id="result"></output>
+<h2 id="desc"></h2>
+<p id="mod"></p>
+<div class="rule">
+<div class="kicker">Ternary probes · lowest place first</div>
+<div id="digits"></div>
+<p id="explain"></p>
+</div>
+<p class="tip" id="memory"></p>
+</section>
+</div>
+<div class="strip"><div><h2>Pairs with the same record</h2><p>Each pair of numerators below gives exactly the same joint record. Select one to see the hidden phases.</p><div id="pairs" class="list"></div></div>
+<div><h2>What the test assumes</h2><p>The reader knows a third-turn operation and can act on both registers with fixed controls. Each register is promised to be in a particular family of quantum states. A fresh, finer phase reference would change the answer.</p><p class="note">Probabilities can change across the pairs. Repeated trials can give very high confidence about an individual phase. Certainty after a finite test is a stronger requirement.</p></div></div>
+<nav><a href="Draft-R523/Shared.md">Read the proof</a><a href="Draft-R523/README.md">Research guide</a><span>Illustration · No experimental data</span></nav>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const ord=()=>+$('size').value;
+function dial(a,Q){
+ let n=3*Q, p=(t,r)=>[102+r*Math.sin(t*2*Math.PI),102-r*Math.cos(t*2*Math.PI)];
+ let line=(t,r,s,width,color)=>{let [x,y]=p(t,r),[u,v]=p(t,s);return '<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+color+'" stroke-width="'+width+'" stroke-linecap="round"/>'};
+ let marks='<circle cx="102" cy="102" r="82" fill="none" stroke="#d1deda"/>';
+ for(let i=0;i<Q;i++)marks+=line((1+3*i)/n,76,85,Q>27?1.5:3,'#9bb2b3');
+ for(let i=0;i<3;i++)marks+=line(i/3,70,88,2,'#254854');
+ marks+=line(a/n,0,78,4,'currentColor');
+ return '<svg viewBox="0 0 204 204" role="img" aria-label="'+a+'/'+n+' turns">'+marks+'<circle cx="102" cy="102" r="6" fill="currentColor"/></svg>';
+}
+function readPair(a,c,Q){
+ let h=1, D=[],M=3*Q;
+ for(let place=3;place<M;place*=3){
+  const d=(((c-a*h)/place)%3+3)%3;
+  D.push(d);h+=place*d;
+ }
+ return {h,D}
+}
+function show(){
+ const Q=ord(),M=3*Q,a=+$('a').value,c=+$('c').value,{h,D}=readPair(a,c,Q);
+ const prob=t=>(100*Math.cos(Math.PI*t/M)**2).toFixed(2)+'%';
+ $('pa').textContent=prob(a);$('pb').textContent=prob(c);
+ $('da').innerHTML=dial(a,Q);$('db').innerHTML=dial(c,Q);
+ $('result').textContent='h = '+h;
+ $('desc').textContent=h===1?'The two settings match.':'B lands where '+h+' steps of A land.';
+ $('mod').textContent=a+' × '+h+' = '+(a*h)+'. Divide by '+M+' and keep only the fractional turn, '+c+'/'+M+'. After '+Q+' steps both clocks land one third of a turn from their starting points.';
+ $('digits').innerHTML=D.map(d=>'<b>'+d+'</b>').join('');
+ $('explain').textContent='Start at 1. Add '+D.map((d,i)=>d+' × '+(3**(i+1))).join(' + ')+'. The result is '+h+'. Each probe supplies one digit while preserving both settings.';
+ $('memory').textContent='The joint reading splits '+(Q*Q)+' possible pairs into '+Q+' groups of '+Q+'. The selected group is shown below.';
+ $('pairs').replaceChildren();
+ for(let x=1;x<M;x+=3){
+  let y=x*h%M,btn=document.createElement('button');
+  btn.textContent=x+' → '+y;btn.className=x===a?'chosen':'';
+  btn.setAttribute('aria-pressed',x===a?'true':'false');
+  btn.onclick=()=>{$('a').value=x;$('c').value=y;show();$('pairs').querySelector('.chosen').focus({preventScroll:true})};
+  $('pairs').append(btn)
+ }
+}
+function setup(){
+ const Q=ord();
+ for(const id of ['a','c']){
+  $(id).replaceChildren();
+  for(let x=1;x<Q*3;x+=3)$(id).add(new Option(x+' / '+(Q*3),x))
+ }
+ $('c').value=4;show();
+}
+$('size').onchange=setup;
+$('a').onchange=$('c').onchange=show;
+$('shift').onclick=()=>{for(const id of ['a','c'])$(id).value=(4*+$(id).value)%(3*ord());show()};
+$('single').onclick=()=>{$('c').value=(3+ +$('c').value)%(3*ord());show()};
+setup();
+</script></html>

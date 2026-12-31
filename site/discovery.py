@@ -56,7 +56,10 @@ RELAY_DAY = "2026-12-30"  # Keep the R363–R451 release date.
 FEEDBACK_DAY = "2026-12-31"
 FEEDBACK = "papers/relay-2026-12-31/"
 STUDIES = "registry/studies-R412-R500.json"
-NEWEST = max(releases()[-1].name[-10:], FEEDBACK_DAY)
+PATHS_DAY = "2027-01-01"
+PATHS = "papers/relay-2027-01-01/"
+PATH_STUDIES = "registry/studies-R501-R545.json"
+NEWEST = max(releases()[-1].name[-10:], PATHS_DAY)
 
 
 def days_in(text):
@@ -97,12 +100,12 @@ def changed(page):
         return "2026-12-28"
     if study and 334 <= int(study[1]) <= 362:
         return "2026-12-29"
-    if page.startswith("records500/"):
-        return FEEDBACK_DAY
-    if (study and 452 <= int(study[1]) <= 500) or page in {
+    if page.startswith("records545/") or page in {
         "index.html", "proofs.html", "claims.html", "papers.html", "labs.html",
-        "history.html", "records.html", "records500.html",
+        "history.html", "records.html", "records545.html",
     }:
+        return PATHS_DAY
+    if page.startswith("records500/") or page == "records500.html" or (study and 452 <= int(study[1]) <= 500):
         return FEEDBACK_DAY
     if (study and 363 <= int(study[1]) <= 451) or page == "rescue-window.html":
         return RELAY_DAY
@@ -225,6 +228,12 @@ def special(page):
             "description": "Titles, identifiers, standing, tests and source links of the earlier manuscripts and predictions of the "
                            "programme, as they were on 13 September 2026. The works themselves keep their own licences.",
             "distribution": {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": BASE + "library-data.json"}}}
+    if page == "records545.html":
+        return {"@type": "CollectionPage", "hasPart": [
+            {"@type": "DigitalDocument", "name": "R501–R545 study file index",
+             "encodingFormat": "application/json", "url": RAW + PATH_STUDIES},
+            {"@type": "DigitalDocument", "name": "R545 · Which futures have the records already decided?",
+             "creativeWorkStatus": "Research draft", "url": PAGE_OF + PATHS + "Draft-R545/Paths.md"}]}
     if page == "records500.html":
         return {"@type": "CollectionPage", "hasPart": [
             {"@type": "DigitalDocument", "name": "R412–R500 study file index",
@@ -312,6 +321,8 @@ def tags(page, head):
     if page == "index.html":
         lines.append(f'<link rel="alternate" type="text/plain" title="A guide for language models" href="{BASE}llms.txt">')
 
+    if page in {"index.html", "proofs.html", "papers.html"}:
+        lines.append(f'<link rel="related" type="application/json" title="Study files and checks for R501–R545" href="{RAW}{PATH_STUDIES}">')
     if page in {"index.html", "records500.html", "proofs.html", "papers.html"}:
         lines.append(f'<link rel="related" type="application/json" title="Study files and checks for R412–R500" href="{RAW}{STUDIES}">')
 
@@ -357,6 +368,8 @@ def front(description):
          "subjectOf": [
              {key: main[key] for key in ("@type", "@id", "headline", "datePublished", "creativeWorkStatus", "url")}
              | {"author": {"@id": ORCID}},
+             {"@type": "CollectionPage", "name": "Comparisons and prediction · R501–R545",
+              "url": BASE + "records545.html", "dateModified": PATHS_DAY},
              {"@type": "CollectionPage", "name": "Finite quantum records and feedback · R452–R500",
               "url": BASE + "records500.html", "dateModified": FEEDBACK_DAY},
              {"@type": "ScholarlyArticle", "author": {"@id": ORCID}, "url": BASE + "rescue-window.html",

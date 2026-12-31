@@ -1,0 +1,11 @@
+# Kingston analysis plan
+
+**31 December 2026 · Local analysis note, before calculating the new paired statistics**
+
+The archive and previous project analyses were already known. This is a retrospective check of an independence assumption. It has no public preregistration. No data are being gathered here. Earlier work used the control readouts in a different analysis of reset.
+
+Use the two physical zero-IQ campaigns in the source archive with SHA-256 fde82ffdcb35c9461aafb53cbf54f65bda9e27662bd6b933fb5753951b9e8cd9. Include all 40 B jobs per campaign. In each job separately estimate complex endpoints by coordinatewise real and imaginary medians of the cal0 and cal1 tables. Project the first control measurement c1 onto the axis from zero to one and decode as one strictly above the midpoint. Let E be disagreement with the assigned control bit. The second readout is unused.
+
+For each pair of qubits among 48,49,50 and each campaign, pool both controls while keeping each job and control separate in forming differences. In each nonoverlapping pair of consecutive stored rows, beginning at zero, record the product of the differences in the two binary disagreement indicators. Test the total for a departure in either direction conditional on the number of nonzero products, using the exact fair-sign binomial law. This requires independent exchangeable relative swaps within row pairs. Report all six primary comparisons with Bonferroni correction, overall level 0.05. A recurring signal needs the same direction and corrected significance in each campaign. There is no assumed independence of the tests or the campaigns.
+
+Report excess wrong coincidences per 10,000 rows relative to crossed partners and to all row permutations within job and control. As sensitivity checks, disaggregate the controls, inspect job contributions, shift one series by one row, and compare the observed total to the distribution from independent uniform cyclic shifts per job of the second channel, reusing the shift for both controls. These checks have different assumptions. They cannot replace a failed primary result. A row is not a time stamp. Outcome alignment cannot identify a mechanism, rule out ordinary instrument effects or confirm a theory of nature.

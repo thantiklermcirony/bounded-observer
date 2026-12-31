@@ -1,0 +1,172 @@
+import InsideKernel.Law
+import Mathlib.Analysis.Calculus.Deriv.MeanValue
+import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.Data.Fintype.BigOperators
+import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
+
+open scoped RealInnerProductSpace
+open Finset
+
+namespace Inside537.Reuse
+open InsideKernel.Reconstruction Matrix
+variable {M : Type*} [Monoid M] [StarMul M] {n : ℕ}
+
+noncomputable def vec (Q : QuantumWeb M n) (x : M) :
+    EuclideanSpace ℂ (Fin n × Fin n) :=
+  WithLp.toLp 2 fun t => Q.act x t.1 t.2
+
+theorem entry (W : M → ℂ) (Q : QuantumWeb M n)
+    (t : ∀ x, W x = (Q.act x).trace) (x y : M) :
+    inner ℂ (vec Q x) (vec Q y) = W (y * star x) := @PROOF@
+
+noncomputable def score (W : M → ℂ) (x : M) : ℝ := (W (x * star x)).re
+
+theorem amount (W : M → ℂ) (Q : QuantumWeb M n)
+    (t : ∀ x, W x = (Q.act x).trace) (x : M) :
+    score W x = ‖vec Q x‖^2 := @PROOF@
+
+theorem failZero (W : M → ℂ) (law : Law W) (x : M) (h : score W x = 0)
+    (y : M) : W (y * star x) = 0 := @PROOF@
+
+theorem same (W : M → ℂ) (law : Law W) (x y : M)
+    (h : score W x = 1) (cap : score W y ≤ 1) (cross : W (y * star x) = 1) :
+    score W y = 1 := @PROOF@
+
+theorem neighbour (W : M → ℂ) (law : Law W) (x y f g : M)
+    (c : ℂ) (overlap : c ≠ 0) (sameData : c = c * W (y * star x) + W (g * star f))
+    (left : score W x + score W f = 1)
+    (right : score W y + score W g = 1) (perfect : score W x = 1) :
+    score W y = 1 := @PROOF@
+
+theorem passAlong {I : Type*} (W : M → ℂ) (law : Law W)
+    (ok bad : I → M) (c : I → I → ℂ)
+    (split : ∀ i, score W (ok i) + score W (bad i) = 1)
+    (joint : ∀ i j, c i j = c i j * W (ok j * star (ok i)) + W (bad j * star (bad i)))
+    (i j : I) (start : score W (ok i) = 1)
+    (route : Relation.ReflTransGen (fun a b => c a b ≠ 0) i j) :
+    score W (ok j) = 1 := @PROOF@
+
+end Inside537.Reuse
+
+namespace Inside537.Cap
+
+noncomputable def b (j : ℕ) : ℝ :=
+  if j = 2 then 343 else
+  if j = 3 then 147 else
+  if j = 4 then 168 else
+  if j = 5 then 43 else
+  if j = 6 then 24 else
+  if j = 7 then 3 else
+  if j = 8 then 1 else 0
+
+noncomputable def diag (i : ℕ) : ℝ :=
+  (b i)^2 / (2*(b (i-1)+b i)) + (b i)^2 / (2*(b i+b (i+1)))
+
+noncomputable def cross (i : ℕ) : ℝ := b i * b (i+1) / (b i + b (i+1))
+
+noncomputable def score (s : ℕ) (x y z : ℝ) : ℝ :=
+  diag s*x^2 + diag (s+1)*y^2 + diag (s+2)*z^2 +
+    cross s*x*y + cross (s+1)*y*z
+
+noncomputable def bill (s : ℕ) (x y z : ℝ) : ℝ :=
+  46321/43460 * (b s*x^2) + 77/80 * (b (s+1)*y^2) + 17/20 * (b (s+2)*z^2)
+
+theorem pay (x y z a b' c d e : ℝ) (ha : 0 ≤ a) (hc : 0 ≤ c) (he : 0 ≤ e) :
+    0 ≤ a * (x-b'*y)^2 + c * (y-d*z)^2 + e*z^2 := @PROOF@
+
+set_option maxHeartbeats 1800000
+
+theorem sector (s : Fin 9) (x y z : ℝ) :
+    score s.val x y z ≤ bill s.val x y z := @PROOF@
+
+theorem allSectors {I : Type*} [Fintype I] (s : I → Fin 9) (x y z : I → ℝ)
+    (one : (∑ i, b (s i).val * (x i)^2) ≤ 1/6)
+    (two : (∑ i, b ((s i).val+1) * (y i)^2) ≤ 5/12)
+    (three : (∑ i, b ((s i).val+2) * (z i)^2) ≤ 5/12) :
+    (∑ i, score (s i).val (x i) (y i) (z i)) ≤ 1945993/2086080 := @PROOF@
+
+theorem margin (a e : ℝ) (cap : a ≤ 1945993/2086080) (small : e < 1/50)
+    (data : 953/1000 ≤ a+e) : False := @PROOF@
+
+end Inside537.Cap
+
+namespace Inside537.Clock
+
+theorem squares (a b : ℝ) :
+    4*(a*b/(a+b)) + (a-b)^2/(a+b) = a+b := @PROOF@
+
+theorem estimate {I : Type*} [Fintype I] (u v : I → ℝ)
+    (moment : ∑ i, u i * v i = 1) :
+    1 ≤ (∑ i, (u i)^2)*(∑ i, (v i)^2) := @PROOF@
+
+theorem floorBound {I : Type*} [Fintype I] (u v : I → ℝ) (w V : ℝ)
+    (moment : ∑ i, u i * v i = 1)
+    (variance : ∑ i, (v i)^2 = 2*V+1/2)
+    (wrong : w = 1/4 + 3/8 * ∑ i, (u i)^2) :
+    3 ≤ (4*w-1)*(4*V+1) := @PROOF@
+
+theorem trine (a b : ℝ) :
+    (a - b/2)^2 + 3/4*b^2 = (a+b)^2-3*a*b := @PROOF@
+
+theorem distinctReadings (p q : ℝ) (a : p = 213448949/412234920)
+    (b : q = 1) : 48/100 < q-p := @PROOF@
+
+theorem gap (a p : ℝ) (p1 : p ≤ 1)
+    (orth : p^2+(1-p)^2 = a) (hi : 1/2 ≤ p) :
+    0 ≤ p-a ∧ p-a = (2*p-1)*(1-p) := @PROOF@
+
+theorem boundReturn (p a b : ℝ) (hi : 1/2 ≤ p)
+    (pos : 0 ≤ b) (cap : a+b ≤ 1) :
+    p*a+(1-p)*b ≤ p := @PROOF@
+
+theorem budget (p r g c : ℝ) (low : (2*r-1)^2 = 1-4*p*(1-p)*(1-c^2))
+    (out : (2*g-1)^2 = 1-4*p*(1-p)*c^2) :
+    (2*r-1)^2 + (2*g-1)^2 = 1+(2*p-1)^2 := @PROOF@
+
+end Inside537.Clock
+
+namespace Inside537.Loop
+
+variable {X : Type*}
+
+def steps (a b c d : Equiv.Perm X) (p : Fin 8 × X) : Fin 8 × X :=
+  if p.1 = 0 then (1, a p.2) else
+  if p.1 = 1 then (2, b p.2) else
+  if p.1 = 2 then (3, c p.2) else
+  if p.1 = 3 then (4, d p.2) else
+  if p.1 = 4 then (5, d.symm p.2) else
+  if p.1 = 5 then (6, c.symm p.2) else
+  if p.1 = 6 then (7, b.symm p.2) else (0, a.symm p.2)
+
+theorem peak (a b c d : Equiv.Perm X) (x : X) :
+    (steps a b c d)^[4] (0,x) = (4, d (c (b (a x)))) := @PROOF@
+
+set_option maxHeartbeats 1600000
+
+theorem period (a b c d : Equiv.Perm X) (z : Fin 8 × X) :
+    (steps a b c d)^[8] z = z := @PROOF@
+
+theorem inverseStep (a b c d : Equiv.Perm X) :
+    Function.LeftInverse ((steps a b c d)^[7]) (steps a b c d) ∧
+    Function.RightInverse ((steps a b c d)^[7]) (steps a b c d) := @PROOF@
+
+end Inside537.Loop
+
+namespace Inside537.Race
+
+theorem ratio (G r : ℝ → ℝ) (x a : ℝ) (pos : 0 < a)
+    (steady : ContinuousOn G (Set.Icc x (x+2*a)))
+    (slope : ∀ y ∈ Set.Ioo x (x+2*a), HasDerivAt G (r (G y)/r y) y)
+    (win : G x+3*a < G (x+2*a)) :
+    ∃ y ∈ Set.Ioo x (x+2*a), 3/2 < r (G y)/r y := @PROOF@
+
+theorem staticOrder (f : ℝ → ℝ) (strict : StrictMono f) (a b x : ℝ)
+    (ha : 0 < a) : f (x+2*a+b) < f (x+b+3*a) := @PROOF@
+
+end Inside537.Race
+

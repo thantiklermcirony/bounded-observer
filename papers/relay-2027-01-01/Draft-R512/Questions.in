@@ -1,0 +1,109 @@
+import Base510
+import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+import Mathlib.Tactic.Ring
+import Mathlib.Analysis.Normed.Module.Basic
+
+namespace Inside512
+open Module Inside510
+variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+variable (R : Records V)
+
+/-- Every face unit is physically positive in the chosen cone. -/
+theorem unitInFace {x e : V} (hx : x ∈ R.C) (he0 : e ∈ R.part x hx)
+    (unit : ∀ z ∈ R.part x hx, R.j e z = z) : e ∈ R.C := @PROOF@
+
+theorem supportAvailable (x : V) (hx : x ∈ R.C) :
+    ∃ e ∈ R.C, e ∈ R.part x hx ∧ R.j e e = e ∧ R.j e x = x := @PROOF@
+
+theorem squareAvailable (x : V) (hx : x ∈ R.C) : R.j x x ∈ R.C := @PROOF@
+
+end Inside512
+
+namespace Inside512.Clock
+
+variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+    (L R : V →ₗ[ℝ] V) (S : Submodule ℝ V) (B : V → V)
+    (res : ∀ x, R x - L (R x) = x)
+    (into : ∀ x ∈ S, B x ∈ S)
+    (orth : ∀ x ∈ S, ∀ y ∈ S, inner ℝ (R x - B x) y = 0)
+
+include res into orth
+
+/-- The compressed resolvent separates the missing squared norm from dissipation. -/
+theorem resolventGap (x : V) (hx : x ∈ S) :
+    inner ℝ x (B x) - ‖B x‖ ^ 2 =
+      ‖R x - B x‖ ^ 2 - inner ℝ (L (R x)) (R x) := @PROOF@
+
+/-- A zero gap on the whole tested subspace detects both invariance and losslessness. -/
+theorem resolventZeroIff [FiniteDimensional ℝ V]
+    (diss : ∀ x, inner ℝ (L x) x ≤ 0) :
+    (∀ x ∈ S, inner ℝ x (B x) - ‖B x‖ ^ 2 = 0) ↔
+      (∀ y ∈ S, L y ∈ S) ∧ (∀ y ∈ S, inner ℝ (L y) y = 0) := @PROOF@
+
+end Inside512.Clock
+
+namespace Inside512.Bound
+
+/-- For an early probe phase the sine addition formula gives factor one,
+regardless of the final phase. -/
+theorem earlyProbe {x y : ℝ} (hy : 0 ≤ y) (hxy : y ≤ x) (h1 : y ≤ 1) :
+    (x - y) * (1 - Real.cos y) ≤ x - Real.sin x := @PROOF@
+
+/-- Uniform stopping times, with phase variables and no division at zero. -/
+theorem uniformBound {x y : ℝ} (hy : 0 ≤ y) (hxy : y ≤ x) :
+    (x - y) * (1 - Real.cos y) ≤ 2 * (x - Real.sin x) := @PROOF@
+
+/-- The normalized estimate for a positive final phase. -/
+theorem uniformRate {x y : ℝ} (hx : 0 < x) (hy : 0 ≤ y) (hxy : y ≤ x) :
+    (1 - y / x) * (1 - Real.cos y) ≤ 2 * (1 - Real.sin x / x) := @PROOF@
+
+/-- Any positive survival lower bound gives a leakage multiplier. -/
+theorem survivalRatio {q L D : ℝ} (h : q * L ≤ 2 * D) (hq : 0 < q) :
+    L ≤ 2 * D / q := @PROOF@
+
+/-- Survival at least one half gives the median guarantee. -/
+theorem medianBound {q L D : ℝ} (h : q * L ≤ 2 * D) (hq : 1 / 2 ≤ q) (hL : 0 ≤ L) :
+    L ≤ 4 * D := @PROOF@
+
+end Inside512.Bound
+
+namespace Inside512.Interaction
+
+variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+
+/-- A one-sided interaction cannot have a component in the Peirce half-space. -/
+theorem oneSided (M X : V →ₗ[ℝ] V) (v p q : V)
+    (adj : ∀ x y, inner ℝ (M x) y = inner ℝ x (M y))
+    (skew : ∀ x y, inner ℝ (X x) y = - inner ℝ x (X y))
+    (poly : (2:ℝ) • M (M (M v)) - (3:ℝ) • M (M v) + M v = 0)
+    (forward : X p = M v) (other : X q = v - M v)
+    (curv : 0 ≤ inner ℝ (X (X p)) q) :
+    M v - M (M v) = 0 := @PROOF@
+
+theorem balanced (a : ℝ) (l : 0 ≤ 1 - a^2) (r : 0 ≤ a^2 - 1) :
+    a = 1 ∨ a = -1 := @PROOF@
+
+end Inside512.Interaction
+
+namespace Inside512.Moments
+
+variable {ι : Type*} [Fintype ι] (p a : ι → ℝ)
+
+/-- A zero weighted second moment annihilates every tested direction. -/
+theorem vanishes (positive : ∀ i, 0 < p i) (g : ℝ → ℝ) :
+    (∑ i, p i * g (a i)^2) = 0 ↔ ∀ i, g (a i) = 0 := @PROOF@
+
+theorem flatTriple (positive : ∀ i, 0 < p i) (mass : ∑ i, p i = 1)
+    (b : ℝ) (mean : ∑ i, p i * a i = b) :
+    (∑ i, p i * (a i)^2) = b^2 ↔ ∀ i, a i = b := @PROOF@
+
+theorem residual (z m n c : ℝ) (hz : 0 < z)
+    (one : ∑ i, p i * a i = z)
+    (two : ∑ i, p i * a i ^ 2 = m) (three : ∑ i, p i * a i ^ 3 = n)
+    (fit : c = m/z) :
+    (∑ i, p i * a i * (a i - c)^2) = n - m^2/z := @PROOF@
+
+end Inside512.Moments

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When the order disappears · Bounded Observer R521</title>
+<style>
+:root {color-scheme:light;--ink:#142e37;--teal:#006957;--rust:#aa4022;--rule:#d1dbd6;--paper:#f5f5ef}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.55 "Segoe UI",sans-serif}
+main{max-width:1010px;margin:auto;padding:30px 5% 48px}
+header,footer,.line,.actions,.status{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header,footer{border-bottom:1px solid var(--rule);padding:0 0 16px}
+header span,.label,.tag{font:700 12px/1.35 "Segoe UI",sans-serif;letter-spacing:.12em;text-transform:uppercase}
+header b{color:var(--teal);font-weight:600}a{color:var(--teal);text-underline-offset:3px}
+h1,h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.035em}
+h1{font-size:clamp(38px,5vw,64px);line-height:1.09;margin:26px 0 12px}h2{font-size:clamp(25px,3vw,32px);line-height:1.2;margin:0}
+p{max-width:77ch;margin:10px 0}.intro{font-size:18px;margin-bottom:25px}
+.panel{background:#fff;border:1px solid var(--rule);border-radius:16px;padding:clamp(14px,3vw,28px)}
+button{font:600 15px "Segoe UI",sans-serif;color:var(--ink);background:transparent;border:1px solid #9aaea6;border-radius:8px;min-height:44px;cursor:pointer;padding:8px 14px}
+button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+button:hover{box-shadow:0 0 0 2px #5aab9c}button:focus-visible{outline:3px solid #d07421;outline-offset:3px}
+.actions{justify-content:flex-start;gap:7px}
+.line{padding-bottom:20px}.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;font-weight:600}
+.legend span:before{display:inline-block;content:"";width:11px;height:11px;border-radius:3px;background:var(--teal);margin-right:7px}.legend span+span:before{background:var(--rust)}
+.status{border-top:1px solid var(--rule);padding-top:17px;margin-top:16px}.tag{color:var(--teal)}.score{color:var(--rust);font-variant-numeric:tabular-nums;font-weight:600}
+#chart{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.col{min-width:0;text-align:center;background:#f4f7f5;border-radius:7px;padding:9px 0 11px}
+.rails{display:flex;align-items:end;justify-content:center;gap:5px;height:138px;margin:0 auto 7px}
+.rails i{background:var(--teal);width:25%;max-width:32px;border-radius:4px 4px 0 0}
+.rails i+i{background:var(--rust)}.vals{font-size:13px;display:flex;gap:7px;justify-content:center;font-variant-numeric:tabular-nums}
+.vals span:first-child{color:var(--teal)}.vals span+span{color:var(--rust)}
+.cap{font-size:14px;font-weight:600;margin-top:4px}
+#names{margin:0 0 11px;font-size:14px}
+#chart.words{grid-template-columns:repeat(4,minmax(0,1fr))}
+.words .rails{height:75px}.words .cap{letter-spacing:.12em}.words .col{padding-top:5px}
+.wordbuttons{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 18px}.wordbuttons button{min-width:43px}
+[hidden]{display:none!important}
+details{margin:24px 0}summary{cursor:pointer;color:var(--teal);font-weight:600}
+footer{border-bottom:0;border-top:1px solid var(--rule);padding-top:16px;font-size:14px}
+@media(max-width:620px){main{padding:18px 4%}header span,.label,.tag{font-size:11px}.intro{font-size:16px}.line{gap:13px}
+#chart{gap:4px}.vals{flex-direction:column;gap:0;font-size:12px}.cap{font-size:12px}
+#chart.words{grid-template-columns:repeat(2,minmax(0,1fr))}.words .vals{flex-direction:row;gap:10px}
+.rails{height:114px;gap:3px}.actions button{padding:8px 11px}.legend{font-size:13px}.col{padding-bottom:5px}}
+</style>
+<meta name="description" content="Two readers have different views of one apparatus. Which conclusions persist if the apparatus itself can change?">
+<!-- discovery:start -->
+<meta name="author" content="Daniel John Murray">
+<link rel="canonical" href="https://thantiklermcirony.github.io/bounded-observer/records545/R521.html">
+<meta property="og:site_name" content="The Bounded Observer">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://thantiklermcirony.github.io/bounded-observer/records545/R521.html">
+<meta property="og:title" content="When the order disappears · Bounded Observer R521">
+<meta property="og:description" content="Two readers have different views of one apparatus. Which conclusions persist if the apparatus itself can change?">
+<meta property="og:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="When the order disappears · Bounded Observer R521">
+<meta name="twitter:description" content="Two readers have different views of one apparatus. Which conclusions persist if the apparatus itself can change?">
+<meta name="twitter:image" content="https://thantiklermcirony.github.io/bounded-observer/media/share.png">
+<meta name="twitter:image:alt" content="The Bounded Observer. An observer sends a signal across a night sky and receives its return.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://thantiklermcirony.github.io/bounded-observer/records545/R521.html",
+ "url": "https://thantiklermcirony.github.io/bounded-observer/records545/R521.html",
+ "name": "When the order disappears · Bounded Observer R521",
+ "description": "Two readers have different views of one apparatus. Which conclusions persist if the apparatus itself can change?",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0005-1794-5945",
+  "name": "Daniel John Murray",
+  "sameAs": [
+   "https://orcid.org/0009-0005-1794-5945",
+   "https://github.com/thantiklermcirony"
+  ]
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://thantiklermcirony.github.io/bounded-observer/#website",
+  "name": "The Bounded Observer",
+  "url": "https://thantiklermcirony.github.io/bounded-observer/"
+ },
+ "dateModified": "2027-01-01"
+}
+</script>
+<!-- discovery:end -->
+</head>
+<body>
+<div role="navigation" aria-label="Study links" style="display:flex;flex-wrap:wrap;gap:4px 20px;padding:10px 4%;background:#123f38;margin-bottom:12px;font:500 15px/1.6 system-ui"><a style="color:white;text-decoration:underline;text-underline-offset:3px" href="../records545.html#R521">← R521 in the directory</a><a style="color:white;text-decoration:underline;text-underline-offset:3px" href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2027-01-01/Draft-R521/README.md">Study guide</a><a style="color:white;text-decoration:underline;text-underline-offset:3px" href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2027-01-01/R521-records.html">Original code</a></div>
+
+<main>
+<header><span>Bounded Observer &nbsp; / &nbsp; R521</span><b>Daniel John Murray</b></header>
+<h1>When the order disappears</h1>
+<p class="intro">One of two machines sends four coin flips to two readers. Both see the same flips. One machine draws each flip independently. The other has memory. Can the readers tell which one they have?</p>
+<div class="panel">
+<div class="line">
+<div class="actions" role="group" aria-label="Record format">
+<button id="sum" aria-pressed="true">Keep totals</button>
+<button id="order" aria-pressed="false">Keep the order</button>
+</div>
+<div class="legend"><span>Fair coin</span><span>Memory</span></div>
+</div>
+<div id="choose" hidden><p>Choose the number of heads in the record.</p><div class="wordbuttons" id="counts"></div></div>
+<div id="names">Probability of each total, from zero to four heads</div>
+<div id="chart"></div>
+<div aria-live="polite">
+<div class="status"><span class="tag" id="tag"></span><span id="score" class="score"></span></div>
+<h2 id="title"></h2>
+<p id="explain"></p>
+</div></div>
+<details><summary>Where the numbers come from</summary>
+<p>The second machine emits independent blocks of four signs with a uniformly random starting phase. Write H as +1 and T as −1. Its aligned blocks have probability [1 + s₁s₄(s₂ − s₃)/3] / 16. A window of four starts on a block boundary one quarter of the time. The remaining windows straddle a boundary and have independent fair letters.</p>
+<p>Swapping the middle letters cancels each change in a total. Every shorter contiguous piece of a block also looks fair. So a complete tally looks fair at any length. Ordered words have total variation distance 1/24 at length four. Given equal prior odds, the best single-record decision succeeds 25/48 of the time. More independent records are needed to estimate the difference.</p>
+</details>
+<footer><span>Exact probabilities · constructed models</span><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2027-01-01/Draft-R521/Totals.md">Read the argument</a><a href="https://github.com/thantiklermcirony/bounded-observer/blob/main/papers/relay-2027-01-01/Where-we-stand-R521.md">Programme overview</a></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id)
+const words=Array.from({length:16},(_,i)=>{
+ const s=i.toString(2).padStart(4,'0').split('').map(c=>c==='0'?1:-1)
+ const bias=s[0]*s[3]*(s[1]-s[2])
+ return {name:s.map(x=>x>0?'H':'T').join(''),k:s.filter(x=>x>0).length,a:12,b:12+bias}
+})
+function total(k){
+ const w=words.filter(x=>x.k===k)
+ return {name:k+' H',a:w.length*12,b:w.reduce((t,x)=>t+x.b,0)}
+}
+const pct=v=>(100*v/192).toFixed(2)+'%'
+let picked=2
+for(let i=0;i<5;i++){
+ const btn=document.createElement('button')
+ btn.textContent=i
+ btn.onclick=()=>{picked=i;show(true)}
+ el('counts').append(btn)
+}
+function show(ordered){
+ el('sum').setAttribute('aria-pressed',!ordered)
+ el('order').setAttribute('aria-pressed',ordered)
+ el('choose').hidden=!ordered
+ Array.from(el('counts').children).forEach((button,k)=>button.setAttribute('aria-pressed',k===picked))
+ const list=ordered?words.filter(w=>w.k===picked):[0,1,2,3,4].map(total)
+ const changed=list.some(x=>x.a!==x.b)
+ el('names').textContent=ordered?'Probability among all four-letter records, before filtering by total':'Probability of each total, from zero to four heads'
+ const scale=ordered?16:80
+ const chart=el('chart')
+ chart.className=ordered?'words':''
+ chart.innerHTML=list.map(x=>'<div class="col"><div class="rails" aria-hidden="true"><i style="height:'+100*x.a/scale+'%"></i><i style="height:'+100*x.b/scale+'%"></i></div><div class="vals"><span>'+pct(x.a)+'</span><span>'+pct(x.b)+'</span></div><div class="cap">'+x.name+'</div></div>').join('')
+ el('tag').textContent=ordered?'Ordered readings':'Tally sheets'
+ el('score').textContent=ordered?'Both totals · '+pct(total(picked).a):'Distance between totals · 0'
+ el('title').textContent=changed?'The order reveals a difference.':ordered?'Only one order is possible.':'The two machines look identical.'
+ el('explain').textContent=changed?'Some orders become more common and others less common. The changes cancel within this total. Neither machine can be identified with certainty from one record.':ordered?'Try one, two or three heads to see several orders with the same total.':'Even a lifetime of independent runs with one tally sheet per run would leave these machines tied. Keep the order to see the information that counting removed.'
+}
+el('sum').onclick=()=>show(false)
+el('order').onclick=()=>show(true)
+show(false)
+</script>
+</body>
+</html>

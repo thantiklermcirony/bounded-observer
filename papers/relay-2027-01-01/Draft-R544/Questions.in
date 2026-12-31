@@ -1,0 +1,144 @@
+import Mathlib.Basic.Complex.Basic
+import Mathlib.Data.Fin.Basic
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
+
+namespace Inside544
+set_option maxRecDepth 4500
+set_option maxHeartbeats 2400000
+open Finset
+
+theorem two_lists {I : Type*} [Fintype I] (x y : I → ℝ) (u : ℝ) :
+    2*u*(∑ i, x i*y i) ≤ u^2*(∑ i, (x i)^2) + ∑ i, (y i)^2 := @PROOF@
+
+theorem controlled_row {I : Type*} [Fintype I] (x y : I → ℝ)
+    (hx : ∑ i, (x i)^2 ≤ 1) (u : ℝ) :
+    2*u*(∑ i, x i*y i) ≤ u^2 + ∑ i, (y i)^2 := @PROOF@
+
+theorem averaged_affinity {I J : Type*} [Fintype I] [Fintype J]
+    (x y : J → I → ℝ) (w : J → ℝ)
+    (hx : ∀ j, ∑ i, (x j i)^2 ≤ 1)
+    (hw : ∀ j, 0 ≤ w j) (unit : ∑ j, w j = 1)
+    (p : ℝ) (observed : ∑ j, w j*(∑ i, x j i*y j i) = 1-2*p) :
+    (1-2*p)^2 ≤ ∑ j, w j*(∑ i, (y j i)^2) := @PROOF@
+
+theorem singular_budget {K : Type*} [Fintype K] (s : K → ℝ)
+    (unit : ∑ k, (s k)^2 = 1) :
+    (∑ k, s k)^2 ≤ (Fintype.card K : ℝ) := @PROOF@
+
+theorem frame_dimension {I J K : Type*} [Fintype I] [Fintype J] [Fintype K]
+    (x y : J → I → ℝ) (w : J → ℝ) (s : K → ℝ)
+    (hx : ∀ j, ∑ i, (x j i)^2 ≤ 1)
+    (hw : ∀ j, 0 ≤ w j) (unit : ∑ j, w j = 1)
+    (normal : ∑ k, (s k)^2 = 1)
+    (p g q : ℝ) (gpos : 0 < g) (qpos : 0 < q)
+    (observed : ∑ j, w j*(∑ i, x j i*y j i) = 1-2*p)
+    (gap : (∑ j, w j*(∑ i, (y j i)^2))*q ≤ q - g*(q-(∑ k, s k)^2)) :
+    q*(1-4*p*(1-p)/g) ≤ (Fintype.card K : ℝ) := @PROOF@
+
+theorem six_action_cutoff (p d : ℝ) (rank : 27*(1-16*p*(1-p)) ≤ d)
+    (small : 432*p*(1-p) < 1) : 26 < d := @PROOF@
+
+theorem tracial_shortfall (p a : ℝ) (size : 0 ≤ a) (upper : a ≤ 1)
+    (loss : 1-a^2 ≤ 16*p*(1-p)) : 2-2*a ≤ 32*p*(1-p) := @PROOF@
+
+theorem word_bessel {I J : Type*} [Fintype I] [Fintype J]
+    (c : J → ℝ) (a : J → I → ℝ)
+    (unit : ∑ j, (c j)^2 = 1)
+    (size : Fintype.card I = 729)
+    (d : ℝ) (rows : ∀ j, ∑ i, (a j i)^2 ≤ d)
+    (capacity : (Fintype.card J : ℝ) ≤ d) (p : ℝ)
+    (observed : ∑ j, ∑ i, c j*a j i = 729*(1-2*p)) :
+    27*(1-2*p) ≤ d := @PROOF@
+
+theorem word_floor (p d : ℝ) (budget : 27*(1-2*p) ≤ d)
+    (small : d ≤ 26) : 1/54 ≤ p := @PROOF@
+
+theorem simultaneous_budget (a b c : ℕ) (ha : 3 ≤ a) (hb : 3 ≤ b) (hc : 3 ≤ c) :
+    27 ≤ a*b*c := @PROOF@
+
+theorem full_sector (a b c r : ℕ) (ha : 3 ≤ a) (hb : 3 ≤ b) (hc : 3 ≤ c)
+    (cap : a*b*c+r ≤ 27) : a=3 ∧ b=3 ∧ c=3 ∧ r=0 := @PROOF@
+
+theorem mixed_four (a b c u v w : ℝ) :
+    -1/4*((a*v*w+u*b*w+u*v*c-a*b*c) -
+      (a*v*w-u*b*w+u*v*c+a*b*c) -
+      (a*v*w+u*b*w-u*v*c+a*b*c) +
+      (a*v*w-u*b*w-u*v*c-a*b*c))=a*b*c := @PROOF@
+
+theorem absent_product (x y z : ℝ) (weak : x=0 ∨ y=0 ∨ z=0) :
+    x*y*z=0 := @PROOF@
+
+theorem common_block {I : Type*} [Fintype I] (x y z w : I → ℝ)
+    (a b c : I → ℕ)
+    (ha : ∀ i, a i < 3 → x i=0)
+    (hb : ∀ i, b i < 3 → y i=0)
+    (hc : ∀ i, c i < 3 → z i=0)
+    (data : (∑ i, w i*(x i*y i*z i)) ≠ 0) :
+    ∃ i, 27 ≤ a i * b i * c i ∧ 3 ≤ a i ∧ 3 ≤ b i ∧ 3 ≤ c i := @PROOF@
+
+theorem even_odd (a b c d e f : ℝ) :
+    (b*c*e+a*d*e+a*c*f+b*d*f) - (a*c*e+a*d*f+b*c*f+b*d*e) =
+    (b-a)*(d-c)*(f-e) := @PROOF@
+
+theorem parity_pairs (h : Bool → Bool → ℝ) :
+    h false false + h true true + h false true + h true false =
+    h true false + h false true + h false false + h true true := @PROOF@
+
+theorem uniform_ceiling {I : Type*} [Fintype I] (w P a : I → ℝ)
+    (pos : ∀ i, 0 ≤ w i) (norm : ∑ i, w i=1)
+    (limit : ∀ i, 2*P i ≤ 1 + a i) :
+    2*(∑ i, w i * P i)-1 ≤ ∑ i, w i*a i := @PROOF@
+
+theorem three_path_risk : ((1:ℝ)/2)^5 < 1/20 := @PROOF@
+
+theorem seven_of_eight :
+    8*((52:ℝ)/100)^7*(48/100)+(52/100)^8 < 1/20 ∧
+    1-(8*((98:ℝ)/100)^7*(2/100)+(98/100)^8) < 1/20 := @PROOF@
+
+theorem sector_weight (p a b : ℝ) (k : 0 ≤ p) (small : p ≤ 1)
+    (strong : a ≤ 3) (weak : b ≤ 2) :
+    p*a+(1-p)*b-2 ≤ p := @PROOF@
+
+theorem slope_tolerance {I : Type*} [Fintype I] (a w : I → ℝ)
+    (hw : ∀ i, 0 ≤ w i) (low high : ℝ) (ha : ∀ i, low ≤ a i ∧ a i ≤ high) :
+    low*(∑ i, w i) ≤ (∑ i, a i*w i) ∧
+      (∑ i, a i*w i) ≤ high*(∑ i, w i) := @PROOF@
+
+theorem leakage (k L : ℝ) (p : 0 ≤ k)
+    (one : 3*k ≤ 2*L) (two : L ≤ 3*k) :
+    3/2*k ≤ L ∧ L ≤ 3*k ∧ 0 ≤ L := @PROOF@
+
+theorem one_wait (k L active interaction t2 s2 : ℝ)
+    (t : 0 ≤ t2) (s : 0 ≤ s2)
+    (lo : interaction ≤ active) (hi : active ≤ 3*interaction)
+    (fl : 2*t2*s2*active ≤ k) (fu : k ≤ 2*t2*active)
+    (ll : 3*k ≤ 2*L) (lu : L ≤ 3*k) :
+    3*t2*s2*interaction ≤ L ∧ L ≤ 18*t2*interaction := @PROOF@
+
+theorem no_spectator (k L active interaction t2 s2 : ℝ)
+    (t : 0 ≤ t2) (s : 0 ≤ s2)
+    (lo : 2*interaction ≤ active) (fl : 2*t2*s2*active ≤ k)
+    (ll : 3*k ≤ 2*L) : 6*t2*s2*interaction ≤ L := @PROOF@
+
+theorem joined_bound (k L active interaction t2 s2 f lo hi : ℝ)
+    (t : 0 ≤ t2) (s : 0 ≤ s2) (pos : 0 ≤ interaction)
+    (a : 2*interaction ≤ active) (b : active ≤ 3*interaction)
+    (fl : 2*t2*s2*active ≤ k) (fu : k ≤ 2*t2*active)
+    (ll : 3*k ≤ 2*L) (lu : L ≤ 3*k)
+    (cost1 : 3*L ≤ 96*f) (cost2 : 96*f ≤ 12*L)
+    (cal1 : lo^2 ≤ f) (cal2 : f ≤ hi^2) :
+    4*lo^2 ≤ 9*t2*interaction ∧ 3*t2*s2*interaction ≤ 16*hi^2 := @PROOF@
+
+theorem exclusion (cost loss t2 s2 interaction : ℝ)
+    (time : 0 < t2) (scale : 0 < s2)
+    (low : 3*t2*s2*interaction ≤ loss)
+    (high : loss ≤ 24*cost) (clean : cost=0) (nonneg : 0 ≤ interaction) :
+    interaction=0 := @PROOF@
+
+end Inside544

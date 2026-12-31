@@ -1,0 +1,107 @@
+import InsideKernel.Tensor
+import Mathlib.Tactic.NoncommRing
+import Mathlib.Tactic.Module
+
+open scoped BigOperators
+
+namespace Edge505
+
+variable {a b d u : ℝ}
+
+def radial (a b d x y : ℝ) := a*x^2 + 2*d*x*y + b*y^2
+
+def drift (u d x y : ℝ) := u*x + 2*d*y
+
+def Lowest (a b d u : ℝ) : Prop :=
+  ∀ x y : ℝ, x^2 + y^2 = 1 → a-u ≤ radial a b d x y - drift u d x y
+
+def Fits (a b d u l : ℝ) : Prop :=
+  ∀ x y : ℝ, x^2 + y^2 = 1 →
+    (l - (a+b-radial a b d x y))^2 + (drift u d x y)^2 ≤ (radial a b d x y)^2
+
+theorem leading {A B D : ℝ} (g : ∀ t : ℝ, 0 ≤ A + 2*D*t + B*t^2) :
+    0 ≤ B := @PROOF@
+
+theorem bound {A B D : ℝ} (g : ∀ t : ℝ, 0 ≤ A + 2*D*t + B*t^2) :
+    0 ≤ A ∧ 0 ≤ B ∧ D^2 ≤ A*B := @PROOF@
+
+theorem form {A B D : ℝ} (ha : 0 ≤ A) (hb : 0 ≤ B) (hd : D^2 ≤ A*B) (x y : ℝ) :
+    0 ≤ radial A B D x y := @PROOF@
+
+theorem chord (low : Lowest a b d u) :
+    0 ≤ u/2 ∧ 0 ≤ b-a+u/2 ∧ d^2 ≤ (u/2)*(b-a+u/2) := @PROOF@
+
+theorem interval (low : Lowest a b d u) {h : ℝ} (left : 0 ≤ h) (right : h ≤ a-u) :
+    Fits a b d u (a+b-u-2*h) := @PROOF@
+
+theorem width (low : Lowest a b d u) (inside : u ≤ a) :
+    Fits a b d u (a+b-u) ∧ Fits a b d u (a+b-u-2*(a-u)) := @PROOF@
+
+theorem outer {l : ℝ} (hl : Fits a b d u l) :
+    (l-b)^2 ≤ (a-u)*(a+u) := @PROOF@
+
+theorem tangent {l : ℝ} (hl : Fits a b d a l) : l=b := @PROOF@
+
+theorem unique (low : Lowest a b d u) (inside : u ≤ a) :
+    (∃! l : ℝ, Fits a b d u l) ↔ a=u := @PROOF@
+
+def AllSlices (a b d u l : ℝ) : Prop :=
+  ∀ x y : ℝ, x^2+y^2=1 → ∀ m z : ℝ,
+    0 ≤ radial (2*radial a b d x y - (a+b-l)) (a+b-l) (drift u d x y) m z
+
+theorem slices (low : Lowest a b d u) (inside : u ≤ a) (l : ℝ) :
+    AllSlices a b d u l ↔ Fits a b d u l := @PROOF@
+
+theorem identification (low : Lowest a b d u) (inside : u ≤ a) :
+    (∃! l : ℝ, AllSlices a b d u l) ↔ a=u := @PROOF@
+
+theorem comparison {s gain post : ℝ} (sign : s^2 = 1) (read : post = gain*s) :
+    s*post = gain := @PROOF@
+
+theorem skew (p q r s : ℝ) :
+    (p*0 + r*1)*q + (p*(-1)+r*0)*s = -(p*s-q*r) ∧
+    (q*0 + s*1)*p + (q*(-1)+s*0)*r = p*s-q*r := @PROOF@
+
+theorem coefficients (h x z r : ℝ) :
+    let A := h+z
+    let B := x-r
+    let C := x+r
+    let D := h-z
+    let n := (A^2+B^2+C^2+D^2)/2
+    n = h^2+x^2+z^2+r^2 ∧
+    (A*C+B*D)-(A*B+C*D) = 4*r*z ∧
+    ((A^2+B^2-C^2-D^2)-(A^2+C^2-B^2-D^2))/2 = -4*r*x ∧
+    A*D+B*C = n-2*(z^2+r^2) ∧
+    A*C-B*D = 2*x*z+2*h*r ∧
+    A*B-C*D = 2*x*z-2*h*r ∧
+    (A^2-B^2-C^2+D^2)/2 = n-2*(x^2+r^2) ∧
+    A*D-B*C = n-2*(x^2+z^2) := @PROOF@
+
+theorem covariance (x z r i j k : ℝ) :
+    let A := 2*(z^2+r^2)
+    let B := 2*(x^2+r^2)
+    let D := -2*x*z
+    let l := 2*(x^2+z^2)
+    let t := A+B-l
+    2*radial A B D i j - t*(i^2+j^2) + 2*(4*r*z*i-4*r*x*j)*k + t*k^2 =
+      4*(z*i-x*j+r*k)^2 := @PROOF@
+
+def odd (x y : ℝ) := x+y-2*x*y
+noncomputable def estimate (xy xz yz : ℝ) := (xy+xz-yz)/2
+
+theorem three (x y z : ℝ) :
+    x = estimate (odd x y) (odd x z) (odd y z) + x*y+x*z-y*z := @PROOF@
+
+theorem coincident {x y f g : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y)
+    (fx : x ≤ 2*f) (gy : y ≤ 2*g) : x*y ≤ 4*(f*g) := @PROOF@
+
+theorem triangle {p m n r i j a b c : ℝ} (h1 : m=p+i-2*a) (h2 : n=p+j-2*b)
+    (h3 : r=i+j-2*c) (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c)
+    {f g h : ℝ} (fa : a ≤ 4*f) (gb : b ≤ 4*g) (hc' : c ≤ 4*h) :
+    estimate m n r-4*h ≤ p ∧ p ≤ estimate m n r+4*(f+g) := @PROOF@
+
+theorem isolated {p m n r i j : ℝ} (h1 : m=p+i) (h2 : n=p+j)
+    (h3 : r=i+j) : p=estimate m n r := @PROOF@
+
+end Edge505
+

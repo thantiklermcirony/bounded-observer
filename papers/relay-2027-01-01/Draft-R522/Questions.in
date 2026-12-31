@@ -1,0 +1,267 @@
+import Mathlib.Basic.Real.Basic
+import Mathlib.LinearAlgebra.Basis.Defs
+import Mathlib.LinearAlgebra.SesquilinearForm.Basic
+import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
+import Mathlib.Tactic.Abel
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Mathlib.LinearAlgebra.Prod
+import Mathlib.Tactic.Group
+import Mathlib.Algebra.Group.ForwardDiff
+import Mathlib.Algebra.CharP.Lemmas
+import Mathlib.Algebra.Polynomial.AlgebraMap
+import Mathlib.Algebra.Polynomial.Degree.Operations
+import Mathlib.Algebra.Ring.GeomSum
+
+namespace Inside522.Blocks
+
+open Module
+
+variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V] (T : Module.End K V)
+
+/-- The images of successive powers form a descending filtration. -/
+theorem descending (i j : ℕ) (le : i ≤ j) :
+    LinearMap.range (T^j) ≤ LinearMap.range (T^i) := @PROOF@
+
+variable [FiniteDimensional K V]
+
+/-- If the current image contains the entire kernel, applying T to
+that image lowers its dimension by precisely the original nullity. -/
+theorem step (i : ℕ) (inside : T.ker ≤ LinearMap.range (T^i)) :
+    finrank K (LinearMap.range (T^(i+1))) + finrank K T.ker =
+      finrank K (LinearMap.range (T^i)) := @PROOF@
+
+/-- A terminal kernel inclusion gives the rank at every earlier step,
+even without assuming nilpotence. -/
+theorem filtration (n : ℕ) (inside : T.ker ≤ LinearMap.range (T^(n-1)))
+    (i : ℕ) (le : i ≤ n) :
+    finrank K (LinearMap.range (T^i)) + i * finrank K T.ker = finrank K V := @PROOF@
+
+/-- For a nilpotent endomorphism the last image vanishes, so the whole
+space has dimension n times the kernel dimension. This holds in every
+characteristic, including characteristic three. -/
+theorem dimension (n : ℕ) (nil : T^n = 0) (inside : T.ker ≤ LinearMap.range (T^(n-1))) :
+    finrank K V = n * finrank K T.ker := @PROOF@
+
+theorem divides (n : ℕ) (nil : T^n = 0) (inside : T.ker ≤ LinearMap.range (T^(n-1))) :
+    n ∣ finrank K V := @PROOF@
+
+end Inside522.Blocks
+
+namespace Inside522.Reduce
+
+variable {R S : Type*} [Ring R] [Ring S]
+
+/-- Ordered telescoping in a possibly noncommutative ring. Only z and V
+need commute. No commutation between V, U and B is used. -/
+theorem telescope (z V U B : R) (n : ℕ) (comm : Commute z V) (diff : V-U = z*B) :
+    z * (∑ j ∈ Finset.range n, V^j * B * U^(n-1-j)) = V^n - U^n := @PROOF@
+
+/-- Cancel before passing to the quotient. After reduction both ends
+have the same image, but the ordered insertion of B survives. -/
+theorem reduce (f : R →+* S) (z V U B : R) (n : ℕ)
+    (central : ∀ x : R, z*x = x*z)
+    (cancel : ∀ x y : R, z*x = z*y → x = y)
+    (zero : f z = 0) (diff : V-U = z*B) (power : V^n - U^n = z) :
+    (∑ j ∈ Finset.range n, (f U)^j * f B * (f U)^(n-1-j)) = 1 := @PROOF@
+
+end Inside522.Reduce
+
+namespace Inside522.TraceStep
+
+open Polynomial
+
+variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
+
+/-- Cancel in the polynomial ring before evaluating at a possibly singular operator. -/
+theorem geometric_poly (K : Type*) [Field K] (p k : ℕ) [Fact p.Prime] [CharP K p] :
+    (∑ j ∈ Finset.range (p ^ k), (X : K[X]) ^ j) = (X - 1) ^ (p ^ k - 1) := @PROOF@
+
+variable (R B : Module.End K V)
+
+/-- Evaluation keeps the geometric identity even on the zero vector space. -/
+theorem geometric (p k : ℕ) [Fact p.Prime] [CharP K p] :
+    (∑ j ∈ Finset.range (p ^ k), R ^ j) = (R - 1) ^ (p ^ k - 1) := @PROOF@
+
+/-- The trace equation on a fixed vector gives an explicit preimage. -/
+theorem fixed_preimage (n : ℕ)
+    (trace : (∑ j ∈ Finset.range n, R ^ j * B * R ^ (n - 1 - j)) = 1)
+    (x : V) (hx : x ∈ LinearMap.ker (R - 1)) :
+    (∑ j ∈ Finset.range n, R ^ j) (B x) = x := @PROOF@
+
+/-- Characteristic three and cyclic order give nilpotence and the trace
+equation lifts every fixed vector to the last possible power. -/
+theorem trace_step [CharP K 3] (k n : ℕ) (hn : n = 3 ^ k) (period : R ^ n = 1)
+    (trace : (∑ j ∈ Finset.range n, R ^ j * B * R ^ (n - 1 - j)) = 1) :
+    (R - 1) ^ n = 0 ∧
+    LinearMap.ker (R - 1) ≤ LinearMap.range ((R - 1) ^ (n - 1)) := @PROOF@
+
+/-- Nilpotence also supplies the reverse inclusion, with no dimension hypothesis. -/
+theorem ker_eq_range [CharP K 3] (k n : ℕ) (hn : n = 3 ^ k) (period : R ^ n = 1)
+    (trace : (∑ j ∈ Finset.range n, R ^ j * B * R ^ (n - 1 - j)) = 1) :
+    LinearMap.ker (R - 1) = LinearMap.range ((R - 1) ^ (n - 1)) := @PROOF@
+
+end Inside522.TraceStep
+
+namespace Inside522.Refinement
+
+open Module
+
+variable {A K M : Type*} [Ring A] [Field K] [CharP K 3]
+  [AddCommGroup M] [Module K M] [FiniteDimensional K M]
+
+/-- Main algebraic implication. Apply to matrices in the common integral
+basis, a scalar z, and the reduction of those matrices on the residue space. -/
+theorem budget (f : A →+* Module.End K M) (z V U B : A) (k n : ℕ) (hn : n = 3^k)
+    (central : ∀ x : A, z*x = x*z)
+    (cancel : ∀ x y : A, z*x = z*y → x = y)
+    (zero : f z = 0) (diff : V-U = z*B)
+    (left : U^n = 1) (right : V^n = 1+z) :
+    finrank K M = n * finrank K (LinearMap.ker (f U - 1)) ∧ n ∣ finrank K M := @PROOF@
+
+/-- The residual sector must vanish below the cost of one full block. -/
+theorem empty (n q m : ℕ) (div : n ∣ q) (bound : q ≤ m) (small : m < n) :
+    q = 0 := @PROOF@
+
+theorem activePart (m q n : ℕ) (bound : q ≤ m) (div : n ∣ q) :
+    m % n ≤ m - q := @PROOF@
+
+theorem fourLevels (q : ℕ) (bound : q ≤ 2) (div : 3 ∣ q) :
+    2 - q = 2 := @PROOF@
+
+end Inside522.Refinement
+
+namespace Inside522.Poles
+
+section Orders
+
+variable (p q r N : ℕ) (low : 2 ≤ p) (pq : p ≤ q) (qr : q ≤ r)
+    (size : 0 < N)
+    (count : 2*p*q*r + N*p*q*r = N*(p*q+p*r+q*r))
+
+include low pq qr count
+
+/-- In the (2,2,r) case all poles with an order-three rotation in their
+stabilizer must lie in the last orbit. Eight such poles would need 8r ≤ N. -/
+theorem nonDihedral (poles : p = 2 → q = 2 → 8*r ≤ N) :
+    ¬ (p = 2 ∧ q = 2) := @PROOF@
+
+include size
+
+/-- The reciprocal sum exceeds one. -/
+theorem strict : p*q*r < p*q+p*r+q*r := @PROOF@
+
+/-- The three non-dihedral signatures and their group orders, from
+the pole equation alone after excluding the first two orders both two. -/
+theorem classify (nd : ¬ (p = 2 ∧ q = 2)) :
+    p = 2 ∧ q = 3 ∧ ((r = 3 ∧ N = 12) ∨ (r = 4 ∧ N = 24) ∨ (r = 5 ∧ N = 60)) := @PROOF@
+
+theorem sizeBound (poles : p = 2 → q = 2 → 8*r ≤ N) : N ≤ 60 := @PROOF@
+
+end Orders
+
+/-- The trace of an involution with m negative eigenvalues in dimension
+seven is 7-2m. Its squared contribution is at least one. -/
+theorem oddSquare (m : ℕ) : 1 ≤ (7 - 2*(m : ℝ))^2 := @PROOF@
+
+/-- An order-two pole orbit supplies N/2 directed poles. Allowing two
+poles per involution gives N ≤ 4c, enough even for the largest case. -/
+theorem excess (N c : ℕ) (cap : N ≤ 60) (poles : N ≤ 4*c) : N < 49+c := @PROOF@
+
+variable {G : Type*} [Group G] [Fintype G] [DecidableEq G] (χ : G → ℝ)
+    (identity : χ 1 = 7)
+    (trace : ∀ g : G, g ≠ 1 → g^2 = 1 → ∃ m : ℕ, χ g = 7 - 2*(m : ℝ))
+
+include identity trace
+
+/-- The identity and involutions alone force this lower bound on the
+sum of squares of a real-valued character. -/
+theorem character :
+    49 + ((Finset.univ.filter (fun g : G => g ≠ 1 ∧ g^2 = 1)).card : ℝ) ≤
+      ∑ g, (χ g)^2 := @PROOF@
+
+/-- The arithmetic obstruction to the normalized square sum being one.
+The pole budget and involution trace formula remain explicit inputs. -/
+theorem exclusion (cap : Fintype.card G ≤ 60)
+    (poles : Fintype.card G ≤ 4*(Finset.univ.filter (fun g : G => g ≠ 1 ∧ g^2 = 1)).card) :
+    (Fintype.card G : ℝ) < ∑ g, (χ g)^2 := @PROOF@
+
+end Inside522.Poles
+
+namespace Inside522.Spacing
+
+/-- The clipped integer windows have a common output exactly up to the
+stated distance. The witness is the smaller clipped right endpoint. -/
+theorem collision (N T l b x y : ℕ) (cap : N ≤ T+l) (hx : x ≤ N) (hy : y ≤ N) :
+    (∃ z : ℕ, z ≤ T ∧ x-l-b ≤ z ∧ z ≤ x+b ∧ y-l-b ≤ z ∧ z ≤ y+b) ↔
+      ((x : ℤ) - y).natAbs ≤ l+2*b := @PROOF@
+
+/-- With increasing labels, distinct windows are disjoint precisely when
+the next label is more than l + 2b above the preceding one. -/
+theorem disjoint (N T l b x y : ℕ) (cap : N ≤ T+l) (hx : x ≤ N) (hy : y ≤ N)
+    (order : x ≤ y) :
+    (¬ ∃ z : ℕ, z ≤ T ∧ x-l-b ≤ z ∧ z ≤ x+b ∧ y-l-b ≤ z ∧ z ≤ y+b) ↔
+      x + (l+2*b) < y := @PROOF@
+
+/-- Each successive label consumes at least e+1 places. -/
+theorem ordered (N e n : ℕ) (f : Fin n → ℕ) (cap : ∀ i, f i ≤ N)
+    (spacing : ∀ i j, i < j → f i + e < f j) :
+    n ≤ N / (e+1) + 1 := @PROOF@
+
+/-- A finite set of labels does not have to be supplied in sorted order. -/
+theorem unordered (N e : ℕ) (S : Finset ℕ) (cap : ∀ x ∈ S, x ≤ N)
+    (spacing : ∀ x ∈ S, ∀ y ∈ S, x ≠ y → e < ((x : ℤ) - y).natAbs) :
+    S.card ≤ N / (e+1) + 1 := @PROOF@
+
+/-- The multiples of e+1 attain the bound, including both boundary cases
+N = 0 and e = 0. -/
+theorem grid (N e n : ℕ) (fit : n ≤ N / (e+1) + 1) :
+    (∀ i : Fin n, i.val * (e+1) ≤ N) ∧
+    (∀ i j : Fin n, i < j → i.val * (e+1) + e < j.val * (e+1)) := @PROOF@
+
+theorem feasible (N e n : ℕ) :
+    (∃ f : Fin n → ℕ, (∀ i, f i ≤ N) ∧ (∀ i j, i < j → f i + e < f j)) ↔
+    n ≤ N / (e+1) + 1 := @PROOF@
+
+/-- The exact maximum number of labels with mutually disjoint clipped
+windows. The sequence in the maximizing witness is explicitly ordered. -/
+theorem capacity (N T l b : ℕ) (cap : N ≤ T+l) :
+    IsGreatest {n : ℕ | ∃ f : Fin n → ℕ, StrictMono f ∧ (∀ i, f i ≤ N) ∧
+      ∀ i j, i < j → ¬ ∃ z : ℕ, z ≤ T ∧ f i-l-b ≤ z ∧ z ≤ f i+b ∧
+        f j-l-b ≤ z ∧ z ≤ f j+b} (N / (l+2*b+1) + 1) := @PROOF@
+
+end Inside522.Spacing
+
+namespace Inside522.Angle
+
+/-- The quadratic and linear contributions together cost at most 16/25
+of the available budget. -/
+theorem budget (S W v m C : ℝ) (hs : 0 ≤ S) (hw : W ≤ S) (hv : 0 ≤ v)
+    (small : v ≤ W) (lo : 0 ≤ m) (hi : m ≤ 1/5)
+    (estimate : C ≤ m^2*S + (1/5+2*m)*v) : C ≤ (16/25)*S := @PROOF@
+
+theorem strict (S W v m C : ℝ) (hs : 0 < S) (hw : W ≤ S) (hv : 0 ≤ v)
+    (small : v ≤ W) (lo : 0 ≤ m) (hi : m ≤ 1/5)
+    (estimate : C ≤ m^2*S + (1/5+2*m)*v) : 4*C - 3*S < 0 := @PROOF@
+
+variable {ι : Type*} [Fintype ι] (u : ι → ℝ) (m : ℝ)
+    (mean : ∑ i, u i = m * (Fintype.card ι : ℝ))
+
+include mean
+
+/-- Exact decomposition of the cubic moment around the observed mean. -/
+theorem cubic :
+    ∑ i, (u i)^3 = m^2 * (∑ i, u i) + ∑ i, (u i-m)^2 * (u i+2*m) := @PROOF@
+
+theorem upper (bound : ∀ i, u i ≤ 1/5) :
+    ∑ i, (u i)^3 ≤ m^2 * (∑ i, u i) + (1/5+2*m) * ∑ i, (u i-m)^2 := @PROOF@
+
+theorem finiteStrict (W : ℝ) (positive : 0 < ∑ i, u i) (hw : W ≤ ∑ i, u i)
+    (variance : ∑ i, (u i-m)^2 ≤ W) (lo : 0 ≤ m) (hi : m ≤ 1/5)
+    (bound : ∀ i, u i ≤ 1/5) : 4*(∑ i, (u i)^3) - 3*(∑ i, u i) < 0 := @PROOF@
+
+omit mean in
+theorem returnThreshold : ((4 : ℝ) + 10)/20 = 7/10 := @PROOF@
+
+end Inside522.Angle
+

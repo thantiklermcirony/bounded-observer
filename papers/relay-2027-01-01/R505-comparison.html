@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One record, two possible laws · R505</title>
+<style>
+*{box-sizing:border-box} :root{--ink:#123a40;--soft:#496167;--rule:#becfca;--green:#07675d;--rust:#994413}
+body{margin:0;background:#f8f8f1;color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+main{max-width:1080px;margin:auto;padding:22px clamp(16px,4vw,44px)}
+header,footer,.control,.outputs{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+header,footer{font-size:13px;letter-spacing:.05em;font-weight:650}header{border-bottom:1px solid var(--ink);padding-bottom:10px}
+h1{font:normal clamp(35px,5.5vw,59px)/1.07 Georgia,serif;letter-spacing:-.035em;margin:21px 0 12px}p{margin:0 0 9px;max-width:870px}
+.intro{font-size:17px;color:var(--soft)}.control{padding:13px 0;border-block:1px solid var(--rule);margin:20px 0 12px}
+label{font-weight:650}output{font-variant-numeric:tabular-nums}#drift{margin-left:8px;color:var(--green)}
+input{min-width:150px;flex:1;accent-color:var(--green);min-height:32px;cursor:pointer}button{font:600 14px system-ui;color:var(--green);border:1px solid var(--rule);background:transparent;padding:7px 11px;border-radius:18px;cursor:pointer}
+button[aria-pressed=true]{color:white;background:var(--green);border-color:var(--green)}:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+section{display:grid;grid-template-columns:4fr 6fr;gap:12px 24px}figure{margin:0}figure+figure{border-left:1px solid var(--rule);padding-left:24px}figcaption{font-weight:650;line-height:1.2;margin:6px 0}
+svg{display:block;width:100%;height:auto;max-height:275px;font:14px system-ui;fill:var(--ink)}
+figure p,details{font-size:14px;color:var(--soft)}.outputs{border-block:1px solid var(--rule);padding:16px 0;align-items:flex-start;margin-top:10px}
+.outputs>div{flex:1;min-width:160px}small{display:block;color:var(--soft);font-weight:600}strong{font:normal clamp(24px,3.3vw,33px)/1.4 Georgia,serif;color:var(--green)}
+#flip{color:var(--rust)}#verdict{margin-top:14px;font-size:17px}details{padding:4px 0 8px}summary{cursor:pointer;font-weight:650;color:var(--ink);margin-bottom:6px}
+footer{border-top:1px solid var(--rule);padding-top:10px;letter-spacing:0;color:var(--soft)}a{color:var(--green)}
+@media(max-width:700px){section{grid-template-columns:1fr}figure+figure{border:0;padding:0}svg{max-height:248px}.control div{width:100%}.outputs>div{min-width:120px}.control{gap:7px}header{font-size:12px}#verdict{font-size:16px}button{padding:8px 9px}}
+</style></head>
+<body><main>
+<header><span>BOUNDED OBSERVER &nbsp; / &nbsp; R505</span><span>Model explorer &nbsp; · &nbsp; 31 Dec 2026</span></header>
+<h1>When does one record settle the next?</h1>
+<p class="intro">You know every preparation and every motion of one real quantum bit. Keep a second bit protected. Read a joint sign twice, one visible half-life apart. Can you predict how often the sign changes?</p>
+<div class="control"><label for="v">Drift <output id="drift" for="v">0.00</output></label>
+<input type="range" id="v" min="0" max="100" value="0" aria-label="Drift as a percentage of maximum">
+<div><button data-v="0">No drift</button> <button data-v="80">80%</button> <button data-v="100">Tangency</button></div></div>
+<section>
+<figure><figcaption>01 &nbsp; What one bit reveals</figcaption>
+<svg viewBox="0 0 332 268" role="img" aria-label="The initial disk of states and its smaller image after one half-life">
+<circle cx="154" cy="125" r="107" fill="#e7eeeb" stroke="#627e7c" stroke-width="1.6"/>
+<path d="M47 125H261M154 18V232" stroke="#afc5bf" stroke-dasharray="4 3"/>
+<g id="later"><circle cx="154" cy="125" r="53.5" fill="#91d4c6" fill-opacity=".74" stroke="#07675d" stroke-width="2"/>
+<circle cx="154" cy="125" r="3" fill="#07675d"/>
+<circle cx="207.5" cy="125" r="4" fill="#07675d"/></g>
+<path id="gap" stroke="#994413" stroke-width="3"/><circle cx="261" cy="125" r="4" fill="#994413"/>
+<text x="154" y="256" text-anchor="middle">All states → after one half-life</text>
+</svg>
+<p>The green disk shows where every possible starting state ends up. Move the drift until the disks touch.</p></figure>
+<figure><figcaption>02 &nbsp; What the pair could reveal</figcaption>
+<svg viewBox="0 0 510 268" role="img" aria-label="The range of allowed change probabilities narrows to 25 percent as the drift reaches one">
+<g id="axes"></g><path id="band" stroke="#07675d" stroke-width="1.8" fill="#aeddd3" fill-opacity=".85"/>
+<text x="245" y="138" fill="#12574e" text-anchor="middle">Compatible predictions</text>
+<path id="here" stroke="#994413" stroke-width="4"/><g fill="#994413" stroke="#fff" stroke-width="1.4">
+<circle id="top" r="5.5"/><circle id="bottom" r="5.5"/></g>
+<text x="262" y="261" text-anchor="middle">Drift toward the right edge</text>
+</svg>
+<p>Every point on the orange line gives the same one-bit observations. The vertical axis is the chance of a joint sign change.</p></figure></section>
+<div aria-live="polite"><div class="outputs">
+<div><small>Minimum initial purity loss</small><strong id="loss"></strong></div>
+<div><small>Allowed hidden rate</small><strong id="rate"></strong></div>
+<div><small>Chance of a sign change</small><strong id="flip"></strong></div>
+</div><p id="verdict"></p></div>
+<details><summary>What the calculation assumes</summary><p>In units of visible decay, the state vector follows dp/dt = −p + (v,0). The visible half-life is ln 2. The hidden rate λ lies between 1 − √(1 − v²) and 1 + √(1 − v²). Each possible rate gives a sign change probability (1 − 2<sup>−λ</sup>)/2. The measured sign is the product of two real quarter turns.</p><p>The disk describes preparations in a real two-level quantum model. The experiment requires a stable memoryless channel, a protected second bit and repeatable joint control. The plotted values are exact model ranges before sampling or calibration errors. Displayed numbers are rounded.</p></details>
+<footer><span>Daniel John Murray &nbsp; · &nbsp; Theoretical example</span><a href="Draft-R505/Edge.md">Read the proof</a></footer>
+<noscript>Enable local JavaScript to explore the model. At zero drift the change probability ranges from 0% to 37.5%. At tangency it is fixed at 25%.</noscript></main>
+<script>
+const by=id=>document.getElementById(id),x=v=>54+426*v,y=p=>216-485*p;
+const prob=l=>(1-2**(-l))/2;
+const range=v=>{const d=Math.sqrt(Math.max(0,1-v*v));return [1-d,1+d]};
+let ticks='';
+for(let i=0;i<=4;i++){
+ const yy=y(i/10),xx=x(i/4);
+ ticks+='<path stroke="#b5c7c1" d="M54 '+yy+'H480"/><text x="43" y="'+(yy+5)+'" text-anchor="end">'+10*i+'%</text><text x="'+xx+'" y="238" text-anchor="middle">'+(i/4).toFixed(2)+'</text>';
+}
+by('axes').innerHTML=ticks;
+const vs=Array.from({length:601},(_,i)=>Math.sin(i*Math.PI/1200));
+by('band').setAttribute('d','M'+[...vs.map(v=>[x(v),y(prob(range(v)[1]))]),...vs.reverse().map(v=>[x(v),y(prob(range(v)[0]))])].join('L')+'Z');
+function update(){
+ const n=Number(by('v').value),v=n/100,[l,h]=range(v);
+ by('drift').value=v.toFixed(2);
+ by('later').setAttribute('transform','translate('+53.5*v+',0)');
+ by('gap').setAttribute('d','M'+(207.5+53.5*v)+' 125H261');
+ by('here').setAttribute('d','M'+x(v)+' '+y(prob(h))+'V'+y(prob(l)));
+ for(const [id,L] of [['top',h],['bottom',l]]){
+  by(id).setAttribute('cx',x(v));by(id).setAttribute('cy',y(prob(L)));
+ }
+ by('loss').textContent=(1-v).toFixed(2);
+ by('rate').textContent=n===100?'1.00':l.toFixed(2)+' – '+h.toFixed(2);
+ const percent=L=>(prob(L)*100).toFixed(1)+'%';
+ by('flip').textContent=n===100?'25.0%':percent(l)+' – '+percent(h);
+ by('verdict').textContent=n===100?'At the contact point, one pure state keeps its purity to first order. The visible motion fixes the joint prediction.':n===0?'Both extremes fit every single-bit observation. One law preserves the sign perfectly. The other changes it in three of every eight trials on average.':'Every pure state immediately loses some purity. Several laws still fit the same motion. A retained second bit lets you tell them apart statistically.';
+ for(const b of document.querySelectorAll('button'))b.setAttribute('aria-pressed',String(Number(b.dataset.v)===n));
+}
+by('v').addEventListener('input',update);
+for(const b of document.querySelectorAll('button'))b.onclick=()=>{by('v').value=b.dataset.v;update()};
+update();
+</script></body></html>

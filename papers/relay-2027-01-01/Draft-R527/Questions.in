@@ -1,0 +1,263 @@
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
+
+namespace Inside527.Two
+
+def w (r : ℝ) := r*(1-r)
+def z (r : ℝ) := 1+2*w r
+def four (h r : ℝ) := 4*h*z r
+def six (h r : ℝ) := 4*h*(2+w r)^2
+
+theorem scores (h r : ℝ) :
+    four h r = 4*(h*(1-r^2)+h*r*(2-r)) ∧
+    six h r = 4*h*(2-r)^2*(1+r)^2 := @PROOF@
+
+theorem perimeter (h r : ℝ) :
+    let A := h*(1-r^2)
+    let B := h*r*(2-r)
+    let Y := six h r
+    (A-B)^2*Y^2 - 8*(2*A-B)*(A-2*B)*(A+B)*Y - 432*A^2*B^2 = 0 := @PROOF@
+
+theorem rangeW (r : ℝ) (a : 0 ≤ r) (b : r ≤ 1/2) :
+    0 ≤ w r ∧ w r ≤ 1/4 := @PROOF@
+
+theorem increase (r t : ℝ) (b : t ≤ 1/2) (lt : r < t) :
+    w r < w t := @PROOF@
+
+theorem identity (h k r t : ℝ) :
+    six h r * four k t - six k t * four h r =
+      16*h*k*(w t-w r)*(4-w r-w t-2*w r*w t) := @PROOF@
+
+theorem ratio (h k r t : ℝ) (a : 0 < h) (b : 0 < k)
+    (c : 0 ≤ r) (d : t ≤ 1/2) (lt : r < t) :
+    six k t * four h r < six h r * four k t := @PROOF@
+
+theorem identify (h k r t : ℝ) (a : 0 < h) (b : 0 < k)
+    (c : 0 ≤ r) (d : r ≤ 1/2) (e : 0 ≤ t) (g : t ≤ 1/2)
+    (X : four h r = four k t) (Y : six h r = six k t) :
+    r = t ∧ h = k := @PROOF@
+
+theorem shapeRoot (h r : ℝ) (hh : 0 < h) (hr : 0 ≤ r) (hs : r ≤ 1/2) :
+    (3+z r)^2 * four h r = 4*z r*six h r ∧
+    1 ≤ z r ∧ z r ≤ 3/2 ∧ 0 < four h r := @PROOF@
+
+theorem gap (h r : ℝ) :
+    h*(1-r^2)-h*r*(2-r) = h*(1-2*r) ∧
+    3-2*z r = (1-2*r)^2 := @PROOF@
+
+end Inside527.Two
+
+namespace Inside527.Slide
+
+open Finset
+variable {I : Type} [Fintype I]
+
+theorem decompose (v x y s t k h : ℝ)
+    (unit : x^2+s^2 = 1) (key : s*t+v*x*y=k) (speed : s*y-v*x*t = -h) :
+    (x*y+v*s*t)*(s^2+v^2*x^2) = k*v-(1-v^2)*h*s*x := @PROOF@
+
+theorem derivative (v x y s t k : ℝ) (key : s*t+v*x*y=k) :
+    k-v*(x*y+v*s*t) = (1-v^2)*(s*t) := @PROOF@
+
+theorem tilt (a b l k : ℝ) (order : a < b) (tilted : l < k) :
+    (b-l)*(a-k) < (a-l)*(b-k) := @PROOF@
+
+theorem covariance (p f g : I → ℝ) :
+    (∑ i, ∑ j, p i*p j*(f i-f j)*(g i-g j)) =
+    2*((∑ i, p i)*(∑ i, p i*f i*g i) - (∑ i, p i*f i)*(∑ i, p i*g i)) := @PROOF@
+
+theorem quotient (v a b da db ka kb : ℝ)
+    (vr : 0 ≤ v) (vu : v < 1)
+    (u : ka-v*a=(1-v^2)*da) (w : kb-v*b=(1-v^2)*db)
+    (lt : kb*a < ka*b) : db*a < da*b := @PROOF@
+
+theorem transport (A B a b x y : ℝ)
+    (ha : A = x*a) (hb : B = x*b) (hx : 0 < x)
+    (bound : b ≤ y*a) : B ≤ y*A := @PROOF@
+
+end Inside527.Slide
+
+namespace Inside527.Record
+
+theorem derivatives (r u z : ℝ) (square : u^2=1-r^2)
+    (scale : z = 1+2*r*(1-r)) :
+    (1-2*r)*u^2+r*z = 1-r+r^2 ∧
+    (1-2*r)*u^2+r*(2+r-r^2) = (1+r)*(1-r+r^2) := @PROOF@
+
+theorem slope (r t x y : ℝ) (hr : 0 ≤ r)
+    (lt : r < t) (pos : 0 < x) (step : x ≤ y) :
+    (1+r)*x < (1+t)*y := @PROOF@
+
+theorem parity (a b c : ℝ) (ha : a ≤ 1) (h : a+b ≤ 1+c)
+    (A B : ℝ) (w : B ≤ A) (pos : 0 ≤ B) :
+    a*A+b*B ≤ A+c*B := @PROOF@
+
+theorem segment (x y p A B : ℝ) (on : x = p*A+(1-p)*B)
+    (lo : 0 ≤ p) (hi : p ≤ 1) (a : A ≤ y) (b : B ≤ y) : x ≤ y := @PROOF@
+
+theorem mixture (u v x y p m c gap : ℝ)
+    (lower : v ≤ m*u+c-gap) (upper : y ≤ m*x+c)
+    (lo : 0 ≤ p) (hi : p ≤ 1) :
+    p*v+(1-p)*y ≤ m*(p*u+(1-p)*x)+c-p*gap := @PROOF@
+
+theorem error (a d : ℝ) (matchProb : (1-a)/2 ≤ d) :
+    1-2*d ≤ a := @PROOF@
+
+theorem outside (g d h e : ℝ)
+    (unit : d^2+h^2 ≤ 1) (hit : 2*g-1 ≤ d) (cap : 1-h^2 ≤ e^2)
+    (pe : 0 ≤ e) : g ≤ (1+e)/2 := @PROOF@
+
+end Inside527.Record
+
+namespace Inside527.Need
+
+open Finset
+
+theorem curvatureLo (r w : ℝ) (hr : 0 ≤ r) (hu : r ≤ 1/2)
+    (hw : 1-3*r^2/2 ≤ w) :
+    1-r+r^2 ≤ (1+2*r-2*r^2)*w := @PROOF@
+
+theorem curvatureHi (r w : ℝ) (hw : w ≤ 1) (p : 0 ≤ w) :
+    (1+2*r-2*r^2)*w ≤ 2*(1-r+r^2) := @PROOF@
+
+theorem root (r x : ℝ) (px : 0 ≤ x) (unit : x^2 = 1-r^2) :
+    1-3*r^2/2 ≤ x^3 := @PROOF@
+
+theorem variance {I : Type} [Fintype I] (p q : I → ℝ) (m : ℝ)
+    (norm : ∑ i, p i = 1) (mean : ∑ i, p i * q i = m) :
+    ∑ i, p i * (q i-m)^2 = (∑ i, p i*q i^2)-m^2 := @PROOF@
+
+theorem advantage {I : Type} [Fintype I] (p q g : I → ℝ) (m y : ℝ)
+    (norm : ∑ i, p i = 1) (mean : ∑ i, p i * q i = m)
+    (jensen : (∑ i, p i * (g i-2*q i^2)) ≤ y-2*m^2) :
+    (∑ i, p i*g i) - y ≤ 2 * ∑ i, p i*(q i-m)^2 := @PROOF@
+
+theorem branchError (x : ℝ) (lo : 0 ≤ x) (hi : x ≤ 1) :
+    min x (1-x) ≤ 2*x*(1-x) := @PROOF@
+
+theorem deficit {I : Type} [Fintype I] (p q g : I → ℝ) (m k : ℝ)
+    (pos : ∀ i, 0 ≤ p i) (norm : ∑ i, p i = 1)
+    (mean : ∑ i, p i * q i = m)
+    (lo : ∀ i, 0 ≤ q i) (hi : ∀ i, q i ≤ 1)
+    (curv : ∀ i, g i ≤ 4+q i*k-q i*(1-q i)) :
+    (∑ i, p i*min (q i) (1-q i)) ≤ 2*(4+m*k-∑ i, p i*g i) := @PROOF@
+
+end Inside527.Need
+
+namespace Inside527.Exchange
+
+open Finset
+variable {I : Type} [Fintype I]
+
+theorem contact (x y a : ℝ) (hx : 0 ≤ x) (hy : 0 ≤ y)
+    (ok : 0 < x → 0 < y) (ha : 0 < a) :
+    x*Real.log a + x - a*y ≤ x*Real.log (x/y) := @PROOF@
+
+theorem weighted (X Y W : I → ℝ) (a : ℝ)
+    (hx : ∀ i, 0 ≤ X i) (hy : ∀ i, 0 ≤ Y i)
+    (supp : ∀ i, 0 < X i → 0 < Y i) (hw : ∀ i, 0 ≤ W i)
+    (ha : 0 < a)
+    (mass : ∑ i, W i*X i = a*∑ i, W i*Y i) :
+    (∑ i, W i*X i)*Real.log a ≤ ∑ i, W i*(X i*Real.log (X i/Y i)) := @PROOF@
+
+theorem observation (X Y W : I → ℝ) (p q : ℝ)
+    (hx : ∀ i, 0 ≤ X i) (hy : ∀ i, 0 ≤ Y i)
+    (supp : ∀ i, 0 < X i → 0 < Y i)
+    (lo : ∀ i, 0 ≤ W i) (hi : ∀ i, W i ≤ 1)
+    (mx : ∑ i, X i = 1) (my : ∑ i, Y i = 1)
+    (xp : ∑ i, W i*X i = p) (yq : ∑ i, W i*Y i = q)
+    (p0 : 0 < p) (p1 : p < 1) (q0 : 0 < q) (q1 : q < 1) :
+    p*Real.log (p/q)+(1-p)*Real.log ((1-p)/(1-q)) ≤
+      ∑ i, X i*Real.log (X i/Y i) := @PROOF@
+
+theorem randomized (p q : ℝ) :
+    p/2 + (1-q)/2 = (1+(p-q))/2 := @PROOF@
+
+end Inside527.Exchange
+
+namespace Inside527.Both
+
+open Finset
+
+theorem sides (x y z s : ℝ)
+    (bounds : x^2+y^2 ≤ 4+4*z) (unit : s^2=2+2*z) (pos : 0 ≤ s) :
+    x+y ≤ 2*s := @PROOF@
+
+theorem perimeter (a b d s p : ℝ)
+    (ha : a ≤ 2*d) (hb : b ≤ d+2*s) (lo : 0 ≤ p) (hi : p ≤ 1) :
+    (1-p)*a + p*b ≤ (2-p)*d + 2*p*s := @PROOF@
+
+theorem factor (u t c p : ℝ) (root : c*(1-2*t^2)=p*t) :
+    (1-t^2)*(c*t+p)^2-(1-u^2)*(c*u+p)^2 =
+      (u-t)^2*(c^2*u^2+2*c*(p+t*c)*u+p^2+3*c*p*t+t^2*c^2) := @PROOF@
+
+theorem optimum (u t c p s r : ℝ) (root : c*(1-2*t^2)=p*t)
+    (hu : 0 ≤ u) (ht : 0 ≤ t) (hc : 0 ≤ c) (hp : 0 ≤ p)
+    (hs : s^2=1-u^2) (hr : r^2=1-t^2) (pr : 0 ≤ r) :
+    4*s*(c*u+p) ≤ 4*r*(c*t+p) := @PROOF@
+
+theorem weighted (a b p g : ℝ)
+    (lo : 0 ≤ p) (hi : p ≤ 1)
+    (ha : 0 ≤ a) (hb : 0 ≤ b) (cost : g ≤ a+b) :
+    g*min p (1-p) ≤ (1-p)*a+p*b := @PROOF@
+
+theorem necessary {I : Type} [Fintype I] (w a b y p : I → ℝ) (mu B g : ℝ)
+    (pos : ∀ i, 0 ≤ w i) (norm : ∑ i, w i = 1) (mean : ∑ i, w i*p i = mu)
+    (lo : ∀ i, 0 ≤ p i) (hi : ∀ i, p i ≤ 1)
+    (ha : ∀ i, a i ≤ 4) (hb : ∀ i, b i ≤ B)
+    (cost : ∀ i, g ≤ (4-a i)+(B-b i))
+    (upper : ∀ i, y i ≤ (1-p i)*a i+p i*b i) :
+    g*(∑ i, w i*min (p i) (1-p i)) ≤ 4+mu*(B-4)-∑ i, w i*y i := @PROOF@
+
+theorem sharp (g e ceiling score : ℝ) (pos : 0 < g) (nonneg : 0 ≤ e)
+    (bound : g*e ≤ ceiling-score) (sat : ceiling ≤ score) : e=0 := @PROOF@
+
+end Inside527.Both
+
+namespace Inside526.Finite
+
+def force (v x y s t : ℝ) := s*y-v*x*t
+def key (v x y s t : ℝ) := s*t+v*x*y
+
+theorem circle (v x y s t : ℝ) (unit : y^2+t^2=1) :
+    (force v x y s t)^2 + (key v x y s t)^2 = s^2 + v^2*x^2 := @PROOF@
+
+theorem forward (v x y z s t u : ℝ)
+    (still : force v x y s t = -force v x z s u) :
+    s*(key v x y s t + key v x z s u) = (s^2 + v^2*x^2)*(t+u) := @PROOF@
+
+theorem conserved (v x y z s t u : ℝ) (a : 0 < s) (b : 0 < t+u)
+    (hy : y^2+t^2=1) (hz : z^2+u^2=1)
+    (still : force v x y s t = -force v x z s u) :
+    key v x y s t = key v x z s u ∧ 0 < key v x y s t := @PROOF@
+
+theorem diagonal (v x s : ℝ) (unit : x^2+s^2=1) (le : v ≤ 1) :
+    v ≤ key v x x s s := @PROOF@
+
+theorem speed (v x y s t k w : ℝ) (unit : x^2+s^2=1)
+    (unit2 : y^2+t^2=1) (start : v^2-k^2=v^2*w^2) (same : key v x y s t=k) :
+    (force v x y s t)^2 = v^2*w^2+(1-v^2)*s^2 := @PROOF@
+
+end Inside526.Finite
+
+namespace Inside526.Plane
+
+open Finset
+variable {I : Type} [Fintype I]
+
+theorem pathForm (w : I → I → ℝ) (z l q : I → ℝ) (symm : ∀ i j, w i j = w j i)
+    (field : ∀ i, ∑ j, w i j * z j = l i*z i) :
+    2*((∑ i, l i * (z i*q i)^2) -
+      ∑ i, ∑ j, w i j * (z i*q i) * (z j*q j)) =
+      ∑ i, ∑ j, w i j * z i * z j * (q i-q j)^2 := @PROOF@
+
+theorem codim (Q : (I → ℝ) → ℝ) (x y : I → ℝ) (a b : ℝ)
+    (cut : ∀ u v : ℝ, a*u+b*v = 0 → 0 ≤ Q (fun i => u*x i + v*y i))
+    (neg : ∀ u v : ℝ, (fun i => u*x i + v*y i) ≠ 0 →
+      Q (fun i => u*x i + v*y i) < 0) :
+    ∃ u v : ℝ, (u ≠ 0 ∨ v ≠ 0) ∧ (fun i => u*x i + v*y i) = 0 := @PROOF@
+
+theorem inside (s t w x y : ℝ) (lb : -t ≤ w) (ub : w ≤ t)
+    (even : x + t*y ≤ s ∧ x - t*y ≤ s) : x + w*y ≤ s := @PROOF@
+
+end Inside526.Plane
+

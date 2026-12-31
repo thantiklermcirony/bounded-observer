@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Do the witnesses add evidence? · R536</title>
+<style>
+*{box-sizing:border-box}body{max-width:1080px;margin:auto;padding:35px 28px;font:17px/1.48 system-ui,sans-serif;color:#14313b;background:#f6f6f1}
+header, label,.row{display:flex;justify-content:space-between;gap:8px;align-items:center}header{border-bottom:1px solid #a5c0bb;padding-bottom:12px}
+header,.k{font-size:13px;letter-spacing:1.3px;text-transform:uppercase;color:#006959}h1,h2{font:normal 2.45em/1.1 Georgia;margin:22px 0 12px}h2{font-size:1.6em;margin-top:9px}p{margin:10px 0}main{display:grid;grid-template-columns:1fr 1fr;gap:17px;margin:24px 0}section{border-radius:13px;padding:23px;background:white;border:1px solid #dce4df;min-width:0}
+label{margin-top:14px}button{font:inherit;cursor:pointer;background:white;min-height:40px;color:#14313b;border:1px solid #60817f;border-radius:8px;padding:5px 11px;font-size:15px}button:hover{box-shadow:0 0 0 3px #cfe3dd}button:focus-visible,input:focus-visible{outline:3px solid #2a5594;outline-offset:2px}
+button[aria-pressed=true]{color:white;background:#006959;border-color:#006959}button[disabled]{cursor:default;opacity:.55}
+.result{margin:12px 0;padding:14px;background:#eaf4f0;color:#064e46;border-radius:9px;min-height:100px}.warn{background:#fcf2e2;color:#873704}
+.small,aside,.row{font-size:15px;color:#435c62}input{width:100%;accent-color:#006959;margin:9px 0}output{font-weight:650;font-variant-numeric:tabular-nums}
+.buttons{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 16px}.fill{border-radius:3px;height:16px;background:#006959}.bar{margin-bottom:16px;border-radius:3px;background:#edf2f0}#v1{background:#a34b1f}.row{padding:6px 0}
+svg{display:block;width:100%;height:auto;border-radius:9px;margin:12px 0;background:#f3f7f6}a{color:#006959}summary{cursor:pointer;color:#006959}
+@media(max-width:800px){body{padding:16px 12px}main{grid-template-columns:1fr}section{padding:16px}h1{font-size:2em}header{font-size:11px}}
+</style>
+<header><b>Bounded Observer · R536</b><span>Offline model</span></header>
+<h1>Do the witnesses add evidence?</h1>
+<p>One event, many possible ages. The same reader must tell whether the event has happened. Try two ways a record can mislead us.</p>
+<main>
+<section>
+<div class="k">01 &nbsp; Independent evidence</div>
+<h2>Count the witnesses</h2>
+<p class="small">In this example, distant records resemble one another at gaps of 2, 4, 8, 16 steps and so on. Can we keep the sum of the reader’s error probabilities finite over all ages?</p>
+<div class="buttons"><button id="separate" aria-pressed="true">Separate records</button><button id="relay" aria-pressed="false">Same reading relayed</button></div>
+<label for="count">Witnesses <output id="n"></output></label>
+<input type="range" id="count" min="1" max="7" value="3">
+<label for="span">Echoes fade <output id="rate"></output></label>
+<input type="range" id="span" min="1" max="6" value="2">
+<svg viewBox="0 0 400 157" id="plot" role="img" aria-label="Logarithmic size of successive contributions relative to the first, by gap in steps"></svg>
+<div class="result" id="result" aria-live="polite"></div>
+<details class="small"><summary>What is on the graph?</summary><p>Each point is a term of a series that is finite exactly when the best total error is finite in this family. The first term is rescaled to one. The vertical axis uses powers of two. The term ratio is 2 raised to (1 minus k/h), where k is the independent count and h is the fade setting. A relayed reading counts once.</p><a href="Draft-R536/Sharing.md">Full derivation</a></details>
+</section>
+<section>
+<div class="k">02 &nbsp; Interference</div>
+<h2>Try to reverse the reading</h2>
+<p class="small">The same indicator says “after” on 25%, 50% and 75% of ordinary launches at delays of zero, one and two steps. Now combine two delays with equal amplitudes and vary their relative phase.</p>
+<label for="phase">Relative phase <output id="angle"></output></label>
+<input type="range" id="phase" min="0" max="180" value="180">
+<div class="buttons"><button data-angle="0">Aligned</button><button data-angle="90">Quarter turn</button><button data-angle="180">Opposite</button></div>
+<div class="row">Delays 0 and 1 <output id="p0"></output></div><div class="bar"><div class="fill" id="v0"></div></div>
+<div class="row">One extra step, delays 1 and 2 <output id="p1"></output></div><div class="bar"><div class="fill" id="v1"></div></div>
+<div class="result" id="difference" aria-live="polite"></div>
+<p class="small">A fall tests a claim about every accessible state. A rise on one preparation leaves that claim open. A real experiment must control the phase, the step, losses and calibration.</p>
+<details class="small"><summary>Where do the percentages come from?</summary><p>The two marked probabilities are 0.375 minus 0.2 times the cosine of the phase, and 0.625 plus 0.2 times that cosine. The delays are assumed orthogonal. These are ideal, designed matrices.</p><a href="Draft-R536/Window.md">Matrices and test procedure</a></details>
+</section>
+</main>
+<aside>These are separate mathematical examples. No experimental observations are shown. <a href="R536-How-many-witnesses.pdf">Read the illustrated guide</a> · <a href="Where-we-stand-R536.md">Research overview</a></aside>
+<script>
+const $=s=>document.getElementById(s);
+let independent=true;
+function draw(){
+ const total=+$('count').value,h=+$('span').value,k=independent?total:1;
+ $('n').textContent=total;
+ $('rate').textContent=['','fastest','quickly','moderately','slowly','very slowly','slowest'][h]+'  (h = '+h+')';
+ $('separate').setAttribute('aria-pressed',String(independent));
+ $('relay').setAttribute('aria-pressed',String(!independent));
+ const m=1-k/h,ratio=2**m,ok=k>h,scale=Math.max(1,Math.ceil(8*Math.abs(m))),col=ok?'#006959':'#994717';
+ let a='<g font-family="system-ui" font-size="12" fill="#455d66">';
+ for(let j of [-1,0,1])a+='<path stroke="#c8d9d4" d="M52 '+(67-j*47)+' H381"/><text x="45" text-anchor="end" y="'+(71-j*47)+'">'+(j?'2^'+(j*scale):'1')+'</text>';
+ a+='<path stroke="'+col+'" stroke-width="2.5" d="M52 67 L380 '+(67-m*8*47/scale)+'"/>';
+ for(let j=0;j<=8;j++){let x=52+j*41,y=67-m*j*47/scale;a+='<circle fill="'+col+'" cx="'+x+'" cy="'+y+'" r="3.6"/>';if(j%2===0)a+='<text text-anchor="middle" x="'+x+'" y="133">'+(2**(j+1))+'</text>'}
+ $('plot').innerHTML=a+'<text x="213" y="150" text-anchor="middle">Gap in steps</text></g>';
+ $('result').className='result'+(ok?'':' warn');
+ $('result').innerHTML='<b>'+(ok?'Finite total possible.':'Total diverges.')+'</b> Each term is '+ratio.toFixed(3)+' times the preceding one. '+(independent?'The first successful count is '+(h+1)+'.':'All reports come from one reading.');
+}
+function move(){
+ const t=+$('phase').value,s=.2*Math.cos(t*Math.PI/180),p=[37.5-100*s,62.5+100*s],gap=p[1]-p[0];
+ $('angle').textContent=t+'°';
+ for(let i=0;i<=1;i++){$('p'+i).textContent=p[i].toFixed(2)+'%';$('v'+i).style.width=p[i]+'%'}
+ for(const b of document.querySelectorAll('[data-angle]'))b.setAttribute('aria-pressed',String(+b.dataset.angle===t));
+ $('difference').className='result'+(gap<0?' warn':'');
+ $('difference').innerHTML=gap<0?'<b>Falls by '+(-gap).toFixed(2)+' percentage points.</b> Each reading can have an absolute error strictly below '+(Math.floor(-gap*50+1e-9)/100).toFixed(2)+' points and the reversal will survive.':'<b>Rises by '+gap.toFixed(2)+' percentage points.</b> Try rotating the phase further to look for a decrease.';
+}
+$('count').oninput=$('span').oninput=draw;
+$('relay').onclick=()=>{independent=false;draw()};
+$('separate').onclick=()=>{independent=true;draw()};
+$('phase').oninput=move;for(const b of document.querySelectorAll('[data-angle]'))b.onclick=()=>{$('phase').value=b.dataset.angle;move()};
+draw();move();
+</script></html>

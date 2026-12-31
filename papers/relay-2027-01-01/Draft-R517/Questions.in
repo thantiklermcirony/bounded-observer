@@ -1,0 +1,266 @@
+import Inside
+import Mathlib.Tactic.Module
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Ring
+
+
+/- R517. The three-source sign bound. The first part has no finite rank assumption. -/
+namespace Inside517.Trine
+
+variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] (D : Inside514.Device V)
+
+noncomputable def g (x y : V) : ℝ := D.t (D.j x y)
+noncomputable def b (x u v : V) : ℝ := D.t (D.j x (D.j u v))
+noncomputable def gap (x y z : V) : V := y + z - (1/2:ℝ) • x
+noncomputable def q (x y z : V) : ℝ := b D x (gap x y z) (gap x y z)
+
+theorem swap (x y z : V) : b D x y z = b D x z y := @PROOF@
+
+theorem rot (x y z : V) : b D x y z = b D y z x := @PROOF@
+
+theorem expand (x y z : V) :
+    q D x y z = b D x y y + b D x z z + 2 * b D x y z -
+      b D x x y - b D x x z + b D x x x / 4 := @PROOF@
+
+/-- The exact deficit identity, with only symmetry of the triple form. -/
+theorem budget (x y z : V) :
+    24 * (b D x y z + 1/8) =
+      (4*q D x y z + (1-b D x x x)) +
+      (4*q D y z x + (1-b D y y y)) +
+      (4*q D z x y + (1-b D z z z)) := @PROOF@
+
+/-- Both first-sign branches contribute to the expectation of the two-sign product. -/
+theorem signProduct (x y z : V) :
+    D.t (D.j ((1/2:ℝ) • (D.n x y + D.j x y)) z) -
+    D.t (D.j ((1/2:ℝ) • (D.n x y - D.j x y)) z) = b D x y z := @PROOF@
+
+theorem diagonal (x : V) (hx : x ∈ D.C) (tx : D.t x = 1) :
+    g D x x ≤ 1 ∧ (g D x x = 1 → D.j x x = x) := @PROOF@
+
+/-- A nonnegative quadratic form annihilates its null directions against all probes. -/
+theorem zeroPair (x u : V) (pos : ∀ w, 0 ≤ b D x w w)
+    (zero : b D x u u = 0) (v : V) : b D x u v = 0 := @PROOF@
+
+theorem splitDeficit (x y z : V) (hx : x ∈ D.C) (tx : D.t x = 1)
+    (diag : b D x x x ≤ g D x x) (pos : ∀ w, 0 ≤ b D x w w) :
+    0 ≤ 4*q D x y z + (1-b D x x x) := @PROOF@
+
+/-- A vanishing term fixes the source and its two products as full records. -/
+theorem exactRow (x y z : V) (hx : x ∈ D.C) (tx : D.t x = 1)
+    (diag : b D x x x ≤ g D x x) (pos : ∀ w, 0 ≤ b D x w w)
+    (zero : 4*q D x y z + (1-b D x x x) = 0) :
+    D.j x x = x ∧ D.j x y + D.j x z = (1/2:ℝ) • x := @PROOF@
+
+theorem solveRow (x y z : V)
+    (a : D.j x y + D.j x z = (1/2:ℝ) • x)
+    (b₁ : D.j y z + D.j y x = (1/2:ℝ) • y)
+    (c : D.j z x + D.j z y = (1/2:ℝ) • z) :
+    D.j x y = (1/4:ℝ) • (x+y-z) := @PROOF@
+
+def Pattern (x y z : V) : Prop :=
+    D.j x x = x ∧ D.j y y = y ∧ D.j z z = z ∧
+    D.j x y = (1/4:ℝ) • (x+y-z) ∧
+    D.j y z = (1/4:ℝ) • (y+z-x) ∧
+    D.j z x = (1/4:ℝ) • (z+x-y)
+
+theorem converse (x y z : V) (tx : D.t x = 1) (ty : D.t y = 1) (tz : D.t z = 1)
+    (model : Pattern D x y z) : b D x y z = -1/8 := @PROOF@
+
+/-- Rank-free bound and exact multiplication table under three local quadratic tests. -/
+theorem three (x y z : V) (hx : x ∈ D.C) (hy : y ∈ D.C) (hz : z ∈ D.C)
+    (tx : D.t x = 1) (ty : D.t y = 1) (tz : D.t z = 1)
+    (dx : b D x x x ≤ g D x x) (dy : b D y y y ≤ g D y y) (dz : b D z z z ≤ g D z z)
+    (px : ∀ w, 0 ≤ b D x w w) (py : ∀ w, 0 ≤ b D y w w) (pz : ∀ w, 0 ≤ b D z w w) :
+    -1/8 ≤ b D x y z ∧ (b D x y z = -1/8 ↔ Pattern D x y z) := @PROOF@
+
+variable [FiniteDimensional ℝ V]
+
+theorem quadratic (x : V) (hx : x ∈ D.C) (u : V) : 0 ≤ b D x u u := @PROOF@
+
+theorem repeatBound (x : V) (hx : x ∈ D.C) (tx : D.t x = 1) :
+    b D x x x ≤ g D x x := @PROOF@
+
+/-- Direct consequence of the R514 device hypotheses. -/
+theorem singleTrial (x y z : V) (hx : x ∈ D.C) (hy : y ∈ D.C) (hz : z ∈ D.C)
+    (tx : D.t x = 1) (ty : D.t y = 1) (tz : D.t z = 1) :
+    -1/8 ≤ b D x y z ∧ (b D x y z = -1/8 ↔ Pattern D x y z) := @PROOF@
+
+end Inside517.Trine
+
+
+namespace Inside517.Clock
+
+variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] (D : Inside514.Device V)
+
+/-- The minus branch bounds the squared reading of each physical state. -/
+theorem selfBound (u : V) (hu : u ∈ D.C) (tu : D.t u = 1) :
+    D.t (D.j u u) ≤ 1 := @PROOF@
+
+/-- The largest allowed point along a ray is forced to the unit shell by
+closure of the positive branch, provided an initial positive step exists. -/
+theorem endOfRay (c d : V) (tc : D.t c = 1) (td : D.t d = 0)
+    (sq : ∀ a : ℝ, D.j (c + a • d) (c + a • d) =
+      ((1 + 3 * a ^ 2) / 2) • c + a • d)
+    (start : c + (1/3 : ℝ) • d ∈ D.C) :
+    ∃ a : ℝ, 0 < a ∧ 3 * a ^ 2 = 1 ∧ c + a • d ∈ D.C := @PROOF@
+
+/-- The algebra on an ordered trine supplies the required physical ray. -/
+theorem trineRay (x y z : V) (hx : x ∈ D.C) (hz : z ∈ D.C)
+    (tx : D.t x = 1) (ty : D.t y = 1) (tz : D.t z = 1)
+    (xx : D.j x x = x) (yy : D.j y y = y) (zz : D.j z z = z)
+    (xy : D.j x y = (1/4 : ℝ) • (x+y-z)) (yz : D.j y z = (1/4 : ℝ) • (y+z-x))
+    (zx : D.j z x = (1/4 : ℝ) • (z+x-y)) :
+    ∃ a : ℝ, 0 < a ∧ 3 * a ^ 2 = 1 ∧ (1/3 : ℝ) • (x+y+z) + a • (x-y) ∈ D.C := @PROOF@
+
+/-- The two ends occur with the same positive coefficient. -/
+theorem trineDiameter (x y z : V) (hx : x ∈ D.C) (hy : y ∈ D.C) (hz : z ∈ D.C)
+    (tx : D.t x = 1) (ty : D.t y = 1) (tz : D.t z = 1)
+    (xx : D.j x x = x) (yy : D.j y y = y) (zz : D.j z z = z)
+    (xy : D.j x y = (1/4 : ℝ) • (x+y-z)) (yz : D.j y z = (1/4 : ℝ) • (y+z-x))
+    (zx : D.j z x = (1/4 : ℝ) • (z+x-y)) :
+    ∃ a : ℝ, 0 < a ∧ 3 * a ^ 2 = 1 ∧
+      (1/3 : ℝ) • (x+y+z) + a • (x-y) ∈ D.C ∧
+      (1/3 : ℝ) • (x+y+z) - a • (x-y) ∈ D.C := @PROOF@
+
+variable [FiniteDimensional ℝ V]
+
+/-- Two physical diameters of the same direction and saturated length
+cannot have different centers. -/
+theorem forcedCenter (m c d : V)
+    (mp : m+d ∈ D.C) (mm : m-d ∈ D.C) (cp : c+d ∈ D.C) (cm : c-d ∈ D.C)
+    (tm : D.t m = 1) (td : D.t d = 0)
+    (cc : D.t (D.j c c) = 1/2) (dd : D.t (D.j d d) = 1/2) : m = c := @PROOF@
+
+/-- Two successive steps on a trine force the third for any positive,
+weight-preserving linear map. There is no invertibility assumption. -/
+theorem clock (x y z : V) (hx : x ∈ D.C) (hy : y ∈ D.C) (hz : z ∈ D.C)
+    (tx : D.t x = 1) (ty : D.t y = 1) (tz : D.t z = 1)
+    (xx : D.j x x = x) (yy : D.j y y = y) (zz : D.j z z = z)
+    (xy : D.j x y = (1/4 : ℝ) • (x+y-z)) (yz : D.j y z = (1/4 : ℝ) • (y+z-x))
+    (zx : D.j z x = (1/4 : ℝ) • (z+x-y))
+    (T : V →ₗ[ℝ] V) (positive : ∀ v ∈ D.C, T v ∈ D.C)
+    (tp : ∀ v, D.t (T v) = D.t v) (stepX : T x = y) (stepY : T y = z) :
+    T z = x := @PROOF@
+
+end Inside517.Clock
+
+
+namespace Inside517.Return
+
+open Inside517.Trine
+variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+    (D : Inside514.Device V)
+
+/-- Associativity forbids a negative mean of the two recorded signs' product. -/
+theorem associativeBound (assoc : ∀ x y z, D.j (D.j x y) z = D.j x (D.j y z))
+    (x y z : V) (hx : x ∈ D.C) (hy : y ∈ D.C) (hz : z ∈ D.C) :
+    0 ≤ b D x y z := @PROOF@
+
+/-- An idempotent measures at most the full weight of any record. -/
+theorem cap (e : V) (he : D.j e e = e) (q : V) (hq : q ∈ D.C) :
+    g D q e ≤ D.t q := @PROOF@
+
+/-- At half a coarse step, the best possible intermediate record is forced.
+The error in the two readings bounds its squared distance. -/
+theorem midpoint (x y z : V) (tx : D.t x = 1) (ty : D.t y = 1) (tz : D.t z = 1)
+    (model : Pattern D x y z) (q : V) (hq : q ∈ D.C) (tq : D.t q = 1) :
+    let m := (2/3:ℝ) • (x+y+z)-z
+    g D q x + g D q y ≤ 3/2 ∧
+    g D (q-m) (q-m) ≤ 2*(3/2 - g D q x - g D q y) ∧
+    (g D q x + g D q y = 3/2 ↔ q = m) := @PROOF@
+
+/-- One experiment on three iterates of a single positive step.
+The extremal mean forces a genuine period of three on this record. -/
+theorem cycle (T : V →ₗ[ℝ] V) (positive : ∀ v ∈ D.C, T v ∈ D.C)
+    (tp : ∀ v, D.t (T v) = D.t v) (x : V) (hx : x ∈ D.C) (tx : D.t x = 1)
+    (observed : b D x (T x) (T (T x)) = -1/8) :
+    Pattern D x (T x) (T (T x)) ∧ T (T (T x)) = x ∧ T x ≠ x ∧ T (T x) ≠ x := @PROOF@
+
+end Inside517.Return
+
+
+namespace Inside517.Arc
+
+open Finset
+
+/-- Regroup the two contributions of each edge around its interior vertices.
+Edges have indices 0 through k-1. Interior vertex i+1 has index i in the right sum. -/
+theorem regroup (k : ℕ) (hk : 2 ≤ k) (a b : ℕ → ℝ)
+    (last : a (k-1) = 0) (first : b 0 = 0) :
+    ∑ i ∈ range k, (a i + b i) = ∑ i ∈ range (k-1), (a i + b (i+1)) := @PROOF@
+
+/-- In the strictly shorter-than-a-semicircle case the coefficient is positive. -/
+theorem stepWindow (k : ℕ) (hk : 2 ≤ k) (θ : ℝ)
+    (lo : 0 ≤ θ) (hi : (k : ℝ) * θ < Real.pi) :
+    0 ≤ Real.cos θ ∧ Real.cos θ ≤ 1 ∧ Real.cos (Real.pi / k) < Real.cos θ := @PROOF@
+
+variable {V : Type*} [AddCommGroup V] [Module ℝ V]
+    (G : V →ₗ[ℝ] V →ₗ[ℝ] ℝ)
+    (symm : ∀ x y, G x y = G y x) (pos : ∀ x, 0 ≤ G x x)
+
+include symm pos
+
+/-- The local inequality is just the square of the weighted difference. -/
+theorem weightedEdge (x y : V) (a b : ℝ) (ha : 0 < a) (hb : 0 < b) :
+    2 * G x y ≤ a * (G y y / b) + b * (G x x / a) := @PROOF@
+
+/-- Weighted discrete Dirichlet bound for a path with zero endpoints.
+No ambient norm, strict positivity, or finite dimension is needed. -/
+theorem weightedPath (k : ℕ) (hk : 2 ≤ k) (d : ℕ → V)
+    (d0 : d 0 = 0) (dk : d k = 0)
+    (s : ℝ) (w : ℕ → ℝ) (w0 : w 0 = 0) (wk : w k = 0)
+    (positive : ∀ i, 0 < i → i < k → 0 < w i)
+    (recurrence : ∀ i, i < k-1 → w i + w (i+2) = 2*s*w (i+1)) :
+    ∑ i ∈ range k, G (d i) (d (i+1)) ≤
+      s * ∑ i ∈ range (k-1), G (d (i+1)) (d (i+1)) := @PROOF@
+
+/-- The first sine mode supplies all weights, including both boundary values. -/
+theorem sinePath (k : ℕ) (hk : 2 ≤ k) (d : ℕ → V)
+    (d0 : d 0 = 0) (dk : d k = 0) :
+    ∑ i ∈ range k, G (d i) (d (i+1)) ≤
+      Real.cos (Real.pi / k) * ∑ i ∈ range (k-1), G (d (i+1)) (d (i+1)) := @PROOF@
+
+/-- The comparison deficit controls the entire squared deviation from an
+arc. The center condition and norm bound are used only at interior vertices. -/
+theorem arcGap (k : ℕ) (hk : 2 ≤ k) (p q : ℕ → V) (c : V) (r : ℝ)
+    (start : p 0 = q 0) (finish : p k = q k) (lo : 0 ≤ r) (hi : r ≤ 1)
+    (cap : ∀ i, 0 < i → i < k → G (q i) (q i) ≤ G (p i) (p i))
+    (center : ∀ i, 0 < i → i < k → G c (q i - p i) ≤ 0)
+    (arc : ∀ i, i < k-1 →
+      p i + p (i+2) = (2*r) • p (i+1) + (2*(1-r)) • c) :
+    (r - Real.cos (Real.pi / k)) *
+      (∑ i ∈ range (k-1), G (q (i+1)-p (i+1)) (q (i+1)-p (i+1))) ≤
+      ∑ i ∈ range k, (G (p i) (p (i+1)) - G (q i) (q (i+1))) := @PROOF@
+
+/-- No interior point can move if the observed path scores at least as
+well as the prescribed short arc and the form separates vectors. -/
+theorem arcUnique (k : ℕ) (hk : 2 ≤ k) (p q : ℕ → V) (c : V) (r : ℝ)
+    (start : p 0 = q 0) (finish : p k = q k) (lo : 0 ≤ r) (hi : r ≤ 1)
+    (cap : ∀ i, 0 < i → i < k → G (q i) (q i) ≤ G (p i) (p i))
+    (center : ∀ i, 0 < i → i < k → G c (q i - p i) ≤ 0)
+    (arc : ∀ i, i < k-1 →
+      p i + p (i+2) = (2*r) • p (i+1) + (2*(1-r)) • c)
+    (faithful : ∀ x, x ≠ 0 → 0 < G x x) (short : Real.cos (Real.pi / k) < r)
+    (score : (∑ i ∈ range k, G (p i) (p (i+1))) ≤
+      ∑ i ∈ range k, G (q i) (q (i+1))) :
+    ∀ i, i ≤ k → p i = q i := @PROOF@
+
+end Inside517.Arc
+
+namespace Inside517.Arc
+
+/-- R514 specialization with no norm identification required. -/
+theorem deviceArc {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [FiniteDimensional ℝ V] (D : Inside514.Device V)
+    (k : ℕ) (hk : 2 ≤ k) (p q : ℕ → V) (c : V) (r : ℝ)
+    (start : p 0 = q 0) (finish : p k = q k) (lo : 0 ≤ r) (hi : r ≤ 1)
+    (cap : ∀ i, 0 < i → i < k → D.t (D.j (q i) (q i)) ≤ D.t (D.j (p i) (p i)))
+    (center : ∀ i, 0 < i → i < k → D.t (D.j c (q i - p i)) ≤ 0)
+    (arc : ∀ i, i < k-1 →
+      p i + p (i+2) = (2*r) • p (i+1) + (2*(1-r)) • c) :
+    (r - Real.cos (Real.pi / k)) *
+      (∑ i ∈ Finset.range (k-1), D.t (D.j (q (i+1)-p (i+1)) (q (i+1)-p (i+1)))) ≤
+      ∑ i ∈ Finset.range k, (D.t (D.j (p i) (p (i+1))) - D.t (D.j (q i) (q (i+1)))) := @PROOF@
+
+end Inside517.Arc

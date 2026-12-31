@@ -40,11 +40,19 @@ from formulas import with_dollars
 
 BUILT_BY = {p+".html":"build_programme.py" for p in ("index","project","labs","papers","history","claims","proofs","perspective","observer","echo","records")}
 BUILT_BY["records500.html"]="build_records500.py"
+BUILT_BY["records545.html"]="build_records545.py"
 BUILT_BY["evidence.html"]="build_evidence.py"
 BUILT_BY["ida-silence.html"]="build_observation.py"
 # Read current limits before the original release. Keep model context concise.
 WHOLE = [
     ("Current orientation", "README.md"),
+    ("R545 · When the future is fixed", d.PATHS + "Draft-R545/Paths.md"),
+    ("R545 · The next comparison", d.PATHS + "Draft-R545/Interval.md"),
+    ("R545 · Prospective validation", d.PATHS + "Draft-R545/Validation.md"),
+    ("R545 · Finite memory", d.PATHS + "Draft-R545/Timer.md"),
+    ("R544 · Finding physical parts", d.PATHS + "Draft-R544/README.md"),
+    ("R533 · Retrospective tests", d.PATHS + "Draft-R533/README.md"),
+    ("R501–R545 · Reproduction and limits", d.PATHS + "CHECKS.md"),
     ("R500 · Feedback after the guess", d.FEEDBACK + "Draft-R500/Feedback.md"),
     ("R500 · Verification scope", d.FEEDBACK + "Draft-R500/Kernels.md"),
     ("R495 · One bit after the guess", d.FEEDBACK + "Draft-R495/Labels.md"),
@@ -677,7 +685,8 @@ def llms_full():
     out = [f"# {d.NAME}: the key documents in one file", "",
            "> This file holds the key documents of The Bounded Observer in full, one after the other, as plain Markdown. It is for "
            "language models, and for anyone who wants to search all of it at once. "
-           f"This edition includes selected research through R500 on {d.in_words(d.FEEDBACK_DAY)}. Dated studies retain their release dates. Independent review remains open.", "",
+           f"This edition includes selected research through R545 on {d.in_words(d.PATHS_DAY)}. Dated studies retain their release dates. Independent review remains open.", "",
+           f"[Browse R501–R545]({d.BASE}records545.html) · [R501–R545 study files and checks]({d.RAW}{d.PATH_STUDIES})", "",
            f"[Browse R452–R500]({d.BASE}records500.html) · [R412–R500 study files and checks]({d.RAW}{d.STUDIES})", "",
            f"Author: {d.AUTHOR}, ORCID {d.ORCID.rsplit('/', 1)[1]}, Independent Researcher, Melbourne, Australia. "
            f"Repository: {d.REPO}. Site: {d.BASE}. A short guide with links: {d.BASE}llms.txt. Text: CC BY 4.0.", "",

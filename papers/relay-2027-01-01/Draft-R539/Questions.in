@@ -1,0 +1,153 @@
+import InsideKernel.Law
+import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Positivity
+
+namespace Inside539.Cut
+
+open InsideKernel.Reconstruction Matrix
+variable {M : Type*} [Monoid M] [StarMul M] {n : ℕ}
+
+noncomputable def col (Q : QuantumWeb M n) (x : M) :
+    EuclideanSpace ℂ (Fin n × Fin n) :=
+  WithLp.toLp 2 fun t => Q.act x t.1 t.2
+
+theorem dot (W : M → ℂ) (Q : QuantumWeb M n)
+    (t : ∀ x, W x = (Q.act x).trace) (x y : M) :
+    inner ℂ (col Q x) (col Q y) = W (y * star x) := @PROOF@
+
+theorem self (W : M → ℂ) (Q : QuantumWeb M n)
+    (t : ∀ x, W x = (Q.act x).trace) (x : M) :
+    (W (x * star x)).re = ‖col Q x‖^2 := @PROOF@
+
+theorem signed (W : M → ℂ) (law : Law W) (a b c d : M)
+    (row : (W (a * star a)).re + (W (b * star b)).re = 1)
+    (column : (W (c * star c)).re + (W (d * star d)).re = 1) :
+    ‖W (c * star a) - W (d * star b)‖ ≤ 1 := @PROOF@
+
+theorem cancelled (x z : ℂ) (unchanged : z*x=x) (separates : z ≠ 1) : x=0 := @PROOF@
+
+open Finset
+
+theorem largeMinor {I : Type*} [Fintype I] [DecidableEq I]
+    (a : I → I → ℂ) (eps : ℝ) (small : ∀ i j, i ≠ j → ‖a i j‖ ≤ eps)
+    (large : ∀ i, (↑(Fintype.card I - 1) : ℝ) * eps < ‖a i i‖)
+    (v : I → ℂ) (kernel : ∀ i, ∑ j, a i j * v j = 0) : ∀ i, v i = 0 := @PROOF@
+
+theorem visibleLimit {I : Type*} (support : Finset I) (strong : Finset I)
+    (inc : strong ⊆ support) (v : I → ℝ) (b : ℝ) (total : ∀ i ∈ support, v i ≤ 1)
+    (weak : ∀ i ∈ support, i ∉ strong → v i ≤ b) :
+    ∑ i ∈ support, v i ≤ (strong.card : ℝ) + ((support.card-strong.card : ℕ) : ℝ)*b := @PROOF@
+
+end Inside539.Cut
+
+-- NEXT MODULE
+
+import Mathlib.Basic.Real.Basic
+import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+
+namespace Inside539.Center
+
+open Finset
+
+theorem head {I : Type*} (s : Finset I) (w x : I → ℝ) (hi : ℝ)
+    (sorted : ∀ i ∈ s, hi ≤ x i) (four : ∀ i ∈ s, w i ≤ 4) :
+    ∑ i ∈ s, w i * x i ≤ 4 * ∑ i ∈ s, x i - (4 * s.card - ∑ i ∈ s, w i) * hi := @PROOF@
+
+theorem transfer {I : Type*} [Fintype I] (s : Finset I) (w x : I → ℝ)
+    (hi lo d : ℝ) (cut : lo ≤ hi) (pos : 0 ≤ lo)
+    (sorted : ∀ i ∈ s, hi ≤ x i) (tail : ∀ i ∉ s, x i ≤ lo)
+    (four : ∀ i ∈ s, w i ≤ 4) (nonneg : ∀ i, 0 ≤ w i)
+    (inside : ∑ i ∈ s, w i ≤ 4 * s.card - d) (mass : ∑ i, w i ≤ 4 * s.card) :
+    ∑ i, w i * x i ≤ 4 * ∑ i ∈ s, x i - d * (hi-lo) := @PROOF@
+
+theorem recurrence (a b c d : ℝ) :
+    4*b - d*((b-a)-(c-b)) = d*a+(4-2*d)*b+d*c := @PROOF@
+
+theorem propagate (d a b c A B C : ℝ) (pos : 0 ≤ d) (maxd : d ≤ 2)
+    (ha : a ≤ A) (hb : b ≤ B) (hc : c ≤ C) :
+    d*a+(4-2*d)*b+d*c ≤ d*A+(4-2*d)*B+d*C := @PROOF@
+
+theorem allSteps (h : ℕ) (d : ℕ → ℝ) (a b : ℕ → ℕ → ℝ)
+    (pos : ∀ i, 0 ≤ d i) (cap : ∀ i, d i ≤ 2) (start : ∀ i, i ≤ h → a 0 i ≤ b 0 i)
+    (step : ∀ t i, i ≤ h → a (t+1) i ≤ d i*a t (i-1)+(4-2*d i)*a t i+d i*a t (min (i+1) h))
+    (exactStep : ∀ t i, i ≤ h → d i*b t (i-1)+(4-2*d i)*b t i+d i*b t (min (i+1) h) ≤ b (t+1) i) :
+    ∀ t i, i ≤ h → a t i ≤ b t i := @PROOF@
+
+end Inside539.Center
+
+-- NEXT MODULE
+
+import Mathlib.Basic.Complex.Basic
+import Mathlib.Data.Fintype.BigOperators
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+
+namespace Inside539.Gap
+open Finset
+
+theorem carry {I J : Type*} [Fintype I]
+    (before : I → ℤ) (after : J → ℤ) (T : J → I → ℂ) (x : I → ℂ)
+    (d s : ℤ) (mode : ∀ i, before i ≠ d → x i = 0)
+    (allowed : ∀ j i, after j ≠ before i+s → T j i = 0) :
+    ∀ j, after j ≠ d+s → ∑ i, T j i*x i = 0 := @PROOF@
+
+theorem cut {I : Type*} [Fintype I] (charge : I → ℤ)
+    (past future : I → I → ℂ) (d : ℤ)
+    (mode : ∀ i j, charge i-charge j ≠ d → past i j = 0)
+    (absent : ∀ i j, charge i-charge j ≠ d) :
+    ∑ i, ∑ j, future i j * past i j = 0 := @PROOF@
+
+theorem sameExhaust (r₁ r₀ t₁ t₀ b₁ b₀ d : ℤ)
+    (old : r₁-r₀ = d) (new : t₁-t₀ = d+(b₁-b₀)) :
+    r₁+b₁-t₁ = r₀+b₀-t₀ := @PROOF@
+
+theorem crossing (b D h : ℕ) (hb : 0 < b) (hd : 0 < D) (pos : 0 < h) (bound : h < b+D) :
+    ∃ i, i < b ∧ b ≤ i+h ∧ i+h < b+D := @PROOF@
+
+theorem record (b D : ℕ) (a : ℕ → ℕ → ℂ) (hb : 0 < b) (hd : 0 < D)
+    (orbit : ∀ i h, a i (i+h) = a 0 h)
+    (status : ∀ i j, i < b → b ≤ j → j < b+D → a i j = 0) :
+    ∀ i j, i < j → j < b+D → a i j = 0 := @PROOF@
+
+theorem repeated (p : ℝ) (cap : p ≤ 1) (n : ℕ) :
+    1-(1-p)^n ≤ (n:ℝ)*p := @PROOF@
+
+theorem ladder (i r : ℤ) (S : ℤ → Prop)
+    (missing : ∀ q, S q → S (q+1) → S (q+2) → False)
+    (low : S (i-r)) (middle : S (i+1-r)) (high : S (i+2-r)) : False := @PROOF@
+
+theorem split (x y p q : ℝ) (first : x^2 ≤ p) (second : y^2 ≤ q)
+    (disjoint : p+q ≤ 1) : (x+y)^2 ≤ 2 := @PROOF@
+
+theorem orderGap (x y : ℝ) (splitBound : (x+y)^2 ≤ 2) :
+    (x+y)/16 < 1/8 := @PROOF@
+
+end Inside539.Gap
+
+-- NEXT MODULE
+
+import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.FieldSimp
+
+namespace Inside539.Sectors
+
+theorem envelope (y : ℝ) (a : 0 ≤ y) (b : y ≤ 1/2) :
+    9 ≤ 1 + 8/(1+(1-y)^2+y^2) + 4/(1+2*y^2) := @PROOF@
+
+theorem collision (W P off : ℝ) (lo : 9 ≤ W) (other : 0 ≤ off)
+    (purity : W^2 * P + off = W) : P ≤ 1/9 := @PROOF@
+
+theorem count (N P : ℝ) (nn : 0 ≤ N) (cap : P ≤ 1/9)
+    (mass : 1 ≤ N*P) : 9 ≤ N := @PROOF@
+
+theorem robustness (e : ℝ) (he : 0 ≤ e)
+    (rate : 1/8 ≤ (1+e)^2/9 + e^2) : 1/20 ≤ e := @PROOF@
+
+end Inside539.Sectors

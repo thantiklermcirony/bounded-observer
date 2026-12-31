@@ -1,0 +1,302 @@
+import Mathlib.Basic.Real.Basic
+import Mathlib.LinearAlgebra.Basis.Defs
+import Mathlib.LinearAlgebra.SesquilinearForm.Basic
+import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
+import Mathlib.Tactic.Abel
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Mathlib.LinearAlgebra.Prod
+import Mathlib.Tactic.Group
+import Mathlib.Algebra.Group.ForwardDiff
+
+namespace Inside520.Orientation
+
+open scoped InnerProductSpace
+
+variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+
+/-- Three aggregate error budgets suffice. Here s is the sum of the
+three translated projections. No group structure is needed for the bound. -/
+theorem approximate (z p s : V) (a b c : ℝ)
+    (projection : ⟪z, p⟫_ℝ ≤ ‖p‖^2 + a)
+    (readout : 3 * ‖p‖^2 ≤ ⟪z, s⟫_ℝ + b)
+    (size : ‖s‖^2 ≤ 6 * ‖p‖^2 + c) :
+    ‖z‖^2 ≤ 3 * ‖z-p‖^2 + 6*a + 2*b + c/2 := @PROOF@
+
+/-- Three equal-length translates with pairwise inner products at most
+half the squared length have a bounded sum. -/
+theorem sizeOfSum (p q r : V) (qp : ‖q‖ = ‖p‖) (rp : ‖r‖ = ‖p‖)
+    (pq : ⟪p, q⟫_ℝ ≤ ‖p‖^2/2) (pr : ⟪p, r⟫_ℝ ≤ ‖p‖^2/2)
+    (qr : ⟪q, r⟫_ℝ ≤ ‖p‖^2/2) : ‖p+q+r‖^2 ≤ 6 * ‖p‖^2 := @PROOF@
+
+/-- Exact cyclic readings force at least one third of the squared norm
+to remain outside the projection. -/
+theorem orientation (z p q r : V)
+    (zp : ⟪z, p⟫_ℝ = ‖p‖^2) (zq : ⟪z, q⟫_ℝ = ‖p‖^2) (zr : ⟪z, r⟫_ℝ = ‖p‖^2)
+    (qp : ‖q‖ = ‖p‖) (rp : ‖r‖ = ‖p‖)
+    (pq : ⟪p, q⟫_ℝ ≤ ‖p‖^2/2) (pr : ⟪p, r⟫_ℝ ≤ ‖p‖^2/2)
+    (qr : ⟪q, r⟫_ℝ ≤ ‖p‖^2/2) : ‖z‖^2 ≤ 3 * ‖z-p‖^2 := @PROOF@
+
+/-- For an actual cycle only one pairwise bound must be supplied. -/
+theorem cyclic (R : V →ₗᵢ[ℝ] V) (z p : V) (fixed : R z = z)
+    (cycle : R (R (R p)) = p) (zp : ⟪z, p⟫_ℝ = ‖p‖^2)
+    (pair : ⟪p, R p⟫_ℝ ≤ ‖p‖^2/2) : ‖z‖^2 ≤ 3 * ‖z-p‖^2 := @PROOF@
+
+/-- A triple return and a one-step reversal cannot both be accurate on
+the same nonzero input. -/
+theorem reversal (R : V →ₗᵢ[ℝ] V) (x : V) :
+    2 * ‖x‖ ≤ ‖R (R (R x)) - x‖ + 3 * ‖R x + x‖ := @PROOF@
+
+theorem exactReturn (R : V →ₗᵢ[ℝ] V) (x : V) (cycle : R (R (R x)) = x) :
+    2/3 * ‖x‖ ≤ ‖R x + x‖ := @PROOF@
+
+end Inside520.Orientation
+
+namespace Inside520.Bounds
+
+/-- For a positive x, insert log x in the second slot and supply its
+tangent bound. Only this scalar consequence of the logarithm is used. -/
+theorem tangent (x logx : ℝ) (upper : logx ≤ x-1) :
+    (x-1)^2 ≤ x^2 - 1 - 2*logx := @PROOF@
+
+/-- A nonnegative unused budget bounds the amplitude as well as any
+smaller quadratic cost. -/
+theorem budget (z b k d D : ℝ) (hz : 0 ≤ z) (hk : 0 ≤ k)
+    (unit : 1 ≤ D) (cost : d ≤ D) (total : z + D*b^2 ≤ k^2) :
+    z + d*b^2 ≤ k^2 ∧ b ≤ k := @PROOF@
+
+theorem budgetFour (z b k : ℝ) (hz : 0 ≤ z) (hk : 0 ≤ k)
+    (total : z + 20*b^2 ≤ k^2) : z + 4*b^2 ≤ k^2 ∧ b ≤ k := @PROOF@
+
+/-- Propagate the two individual quadratic budgets through the weighted
+error estimate. The signs of h, c and q are unnecessary. -/
+theorem weighted (h c q k : ℝ) (hk : 0 ≤ k)
+    (hc : 20*c ≤ k^2) (hq : 20*q ≤ k^2)
+    (bound : h^2/120 ≤ (3/2+k)*c + 3*k*q) :
+    h^2 ≤ (9+24*k)*k^2 := @PROOF@
+
+/-- The squared estimates initially control only the absolute value of a.
+The triple return rules out its nonpositive branch. -/
+theorem sign (a p h r s e : ℝ) (hp : 0 ≤ p)
+    (angle : (1-a^2)*30 ≤ 9*h^2) (lower : p^2 ≤ 1-3*h^2/10)
+    (reversal : a ≤ 0 → 2 ≤ r+3*s) (small : r+3*e < 2)
+    (hs : 0 ≤ s) (he : 0 ≤ e) (sqS : s^2 = 2*(1+a)) (sqE : e^2 = 2*(1-p)) :
+    p ≤ a := @PROOF@
+
+/-- Convert the cubic deficit to a displacement bound. Nonnegative d
+suffices, and no separate upper bound on the eigenvalue is required. -/
+theorem cubic (d lam l v u : ℝ) (hd : 0 ≤ d) (deficit : d^3-l ≤ lam*d^2)
+    (square : v^2 = 2*d*(d-lam)) (hu : 0 ≤ u) (distance : u ≤ 2*v) :
+    d*u^2 ≤ 8*l := @PROOF@
+
+/-- The strict squared comparison and the linear cap determine the sign. -/
+theorem negative (m n ν : ℝ) (gap : m^2 < n^2) (value : n = 2*ν-1)
+    (cap : 2*ν ≤ 1+m) : n < 0 := @PROOF@
+
+end Inside520.Bounds
+
+namespace Inside520.Routes
+
+variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [NormedAddCommGroup W] [NormedSpace ℝ W]
+    (T : V →ₗ[ℝ] W) (E Ea : V →ₗ[ℝ] V) (F Fa : W →ₗ[ℝ] W) (a b L : ℝ)
+    (src : ∀ x, ‖Ea x - E x‖ ≤ a * ‖x‖) (tgt : ∀ y, ‖Fa y - F y‖ ≤ b * ‖y‖)
+    (upper : ∀ x, ‖T x‖ ≤ L * ‖x‖)
+
+include src tgt upper
+
+/-- Two-sided uncertainty in the measured defect. The target error is
+weighted by the actual output size, even if this particular input shrinks. -/
+theorem uncertainty (x : V) :
+    |‖T (E x) - F (T x)‖ - ‖T (Ea x) - Fa (T x)‖| ≤
+      L*a*‖x‖ + b*‖T x‖ := @PROOF@
+
+/-- A single discrepancy larger than its error budget excludes exact
+intertwining at that input. -/
+theorem exclude (x : V) (large : L*a*‖x‖ + b*‖T x‖ < ‖T (Ea x) - Fa (T x)‖) :
+    T (E x) ≠ F (T x) := @PROOF@
+
+variable (ε : ℝ) (test : ∀ x, ‖T (Ea x) - Fa (T x)‖ ≤ ε * ‖x‖)
+
+include test
+
+theorem pointwise (x : V) :
+    ‖T (E x) - F (T x)‖ ≤ (ε + L*a)*‖x‖ + b*‖T x‖ := @PROOF@
+
+/-- The uniform bound follows by applying the upper gain a second time. -/
+theorem transfer (hb : 0 ≤ b) (x : V) :
+    ‖T (E x) - F (T x)‖ ≤ (ε + L*(a+b))*‖x‖ := @PROOF@
+
+/-- For a fixed input the error on the target side costs b directly.
+The lower gain is needed only on this input. -/
+theorem fixed (x : V) (hx : E x = x) (g : ℝ) (hg : 0 < g)
+    (gain : g * ‖x‖ ≤ ‖T x‖) :
+    ‖T x - F (T x)‖ ≤ (b + (ε + L*a)/g)*‖T x‖ := @PROOF@
+
+end Inside520.Routes
+
+namespace Inside520.Degree
+
+variable {K : Type*} [Field K]
+
+/-- The sampled m-th power is a geometric sum with ratio z^m. -/
+theorem geometric (z u : K) (n m : ℕ) :
+    ∑ j ∈ Finset.range n, (u*z^j)^m = u^m * ∑ j ∈ Finset.range n, (z^m)^j := @PROOF@
+
+/-- A frequency whose ratio is nontrivial vanishes on a full cycle. -/
+theorem vanish (z u : K) (n m : ℕ) (cycle : z^n = 1) (off : z^m ≠ 1) :
+    ∑ j ∈ Finset.range n, (u*z^j)^m = 0 := @PROOF@
+
+theorem agree (z u v : K) (n m : ℕ) (cycle : z^n = 1) (off : z^m ≠ 1) :
+    ∑ j ∈ Finset.range n, (u*z^j)^m = ∑ j ∈ Finset.range n, (v*z^j)^m := @PROOF@
+
+/-- At frequency n the offset is retained. -/
+theorem survive (z u : K) (n : ℕ) (cycle : z^n = 1) :
+    ∑ j ∈ Finset.range n, (u*z^j)^n = (n : K)*u^n := @PROOF@
+
+/-- In arbitrary characteristic the number of samples must remain
+nonzero in the field for the two unnormalized sums to differ. -/
+theorem distinguish (z u v : K) (n : ℕ) (cycle : z^n = 1) (hn : (n : K) ≠ 0)
+    (different : u^n ≠ v^n) :
+    ∑ j ∈ Finset.range n, (u*z^j)^n ≠ ∑ j ∈ Finset.range n, (v*z^j)^n := @PROOF@
+
+/-- For a rotation of exact order n, all polynomial readings of degree
+strictly below n agree across offsets, including the constant term. -/
+theorem polynomial (z u v : K) (n : ℕ) (cycle : z^n = 1)
+    (order : ∀ m, 0 < m → m < n → z^m ≠ 1) (c : ℕ → K) :
+    (∑ j ∈ Finset.range n, ∑ m ∈ Finset.range n, c m * (u*z^j)^m) =
+    (∑ j ∈ Finset.range n, ∑ m ∈ Finset.range n, c m * (v*z^j)^m) := @PROOF@
+
+/-- The exact change at the first surviving degree comes entirely from
+the leading coefficient. -/
+theorem firstDifference (z u v : K) (n : ℕ) (cycle : z^n = 1)
+    (order : ∀ m, 0 < m → m < n → z^m ≠ 1) (c : ℕ → K) :
+    (∑ j ∈ Finset.range n, ∑ m ∈ Finset.range (n+1), c m * (u*z^j)^m) -
+    (∑ j ∈ Finset.range n, ∑ m ∈ Finset.range (n+1), c m * (v*z^j)^m) =
+    (n : K) * c n * (u^n-v^n) := @PROOF@
+
+/-- In characteristic zero the first surviving frequency separates the
+offsets whenever their nth powers differ. -/
+theorem threshold [CharZero K] (z u v : K) (n : ℕ) (cycle : z^n = 1)
+    (order : ∀ m, 0 < m → m < n → z^m ≠ 1) (different : u^n ≠ v^n) :
+    (∀ c : ℕ → K,
+      (∑ j ∈ Finset.range n, ∑ m ∈ Finset.range n, c m * (u*z^j)^m) =
+      (∑ j ∈ Finset.range n, ∑ m ∈ Finset.range n, c m * (v*z^j)^m)) ∧
+    (∑ j ∈ Finset.range n, (u*z^j)^n) ≠ (∑ j ∈ Finset.range n, (v*z^j)^n) := @PROOF@
+
+end Inside520.Degree
+
+namespace Inside520.Counts
+
+/-- The larger parity can be assigned to either promise, but only the
+loss parity must also fit the k available affine zeros. -/
+theorem unrestricted (k a b n : ℕ) (hn : 0 < n) :
+    (n ≤ 2*a ∧ n ≤ 2*b ∧ n ≤ a+b-1 ∧ n ≤ 2*k ∧ n ≤ k+b-1) ↔
+    (((n+1)/2 ≤ a ∧ (n+1)/2 ≤ k ∧ (n+2)/2 ≤ b) ∨
+     ((n+2)/2 ≤ a ∧ (n+2)/2 ≤ k ∧ (n+1)/2 ≤ b)) := @PROOF@
+
+/-- With the orientation promise the total number of edge factors is n
+regardless of which parity is assigned to loss. -/
+theorem oriented (k a b n : ℕ) (hn : 0 < n) :
+    (n ≤ 2*a ∧ n ≤ 2*b ∧ n ≤ a+b-1 ∧ n ≤ k) ↔
+    (n ≤ k ∧ (((n+1)/2 ≤ a ∧ (n+2)/2 ≤ b) ∨
+               ((n+2)/2 ≤ a ∧ (n+1)/2 ≤ b))) := @PROOF@
+
+/-- The two support sizes are the actual counts on the inclusive grid. -/
+theorem parity (n : ℕ) :
+    ((Finset.range (n+1)).filter Odd).card = (n+1)/2 ∧
+    ((Finset.range (n+1)).filter Even).card = (n+2)/2 := @PROOF@
+
+/-- Exact feasibility for the unrestricted construction, expressed using
+the actual two supports and the minimum of the five degree bounds. -/
+theorem support (k a b n : ℕ) (hn : 0 < n) :
+    let q := ((Finset.range (n+1)).filter Odd).card
+    let r := ((Finset.range (n+1)).filter Even).card
+    n ≤ min (min (min (2*a) (2*b)) (a+b-1)) (min (2*k) (k+b-1)) ↔
+      ((q ≤ a ∧ q ≤ k ∧ r ≤ b) ∨ (r ≤ a ∧ r ≤ k ∧ q ≤ b)) := @PROOF@
+
+theorem orientedSupport (k a b n : ℕ) (hn : 0 < n) :
+    let q := ((Finset.range (n+1)).filter Odd).card
+    let r := ((Finset.range (n+1)).filter Even).card
+    n ≤ min (min (min (2*a) (2*b)) (a+b-1)) k ↔
+      (n ≤ k ∧ ((q ≤ a ∧ r ≤ b) ∨ (r ≤ a ∧ q ≤ b))) := @PROOF@
+
+/-- Count one factor for each incident edge at a selected grid vertex.
+Every edge has exactly one selected endpoint under any alternating label. -/
+theorem edgeFactors (n : ℕ) (P : ℕ → Prop) [DecidablePred P]
+    (alternate : ∀ j, P (j+1) ↔ ¬ P j) :
+    (∑ j ∈ (Finset.range (n+1)).filter P,
+      ((if j < n then 1 else 0) + (if 0 < j then 1 else 0))) = n := @PROOF@
+
+theorem parityFactors (n : ℕ) :
+    (∑ j ∈ (Finset.range (n+1)).filter Even,
+      ((if j < n then 1 else 0) + (if 0 < j then 1 else 0))) = n ∧
+    (∑ j ∈ (Finset.range (n+1)).filter Odd,
+      ((if j < n then 1 else 0) + (if 0 < j then 1 else 0))) = n := @PROOF@
+
+end Inside520.Counts
+
+namespace Inside520.Differences
+
+/-- Convert the alternating binomial sum to mathlib's forward difference
+convention, with an arbitrary starting point. -/
+theorem stencil (n : ℕ) (f : ℝ → ℝ) (x : ℝ) :
+    ∑ j ∈ Finset.range (n+1), (-1 : ℝ)^j * (n.choose j : ℝ) * f (x+j) =
+      (-1 : ℝ)^n * (fwdDiff 1)^[n] f x := @PROOF@
+
+/-- Every ordinary moment strictly below n cancels. -/
+theorem lower (n m : ℕ) (lt : m < n) :
+    ∑ j ∈ Finset.range (n+1), (-1 : ℝ)^j * (n.choose j : ℝ) * (j : ℝ)^m = 0 := @PROOF@
+
+/-- The first surviving moment is exactly the signed factorial. -/
+theorem first (n : ℕ) :
+    ∑ j ∈ Finset.range (n+1), (-1 : ℝ)^j * (n.choose j : ℝ) * (j : ℝ)^n =
+      (-1 : ℝ)^n * (n.factorial : ℝ) := @PROOF@
+
+theorem polynomial (n : ℕ) (P : Polynomial ℝ) (lt : P.natDegree < n) (x : ℝ) :
+    ∑ j ∈ Finset.range (n+1), (-1 : ℝ)^j * (n.choose j : ℝ) * P.eval (x+j) = 0 := @PROOF@
+
+theorem leading (P : Polynomial ℝ) (x : ℝ) :
+    ∑ j ∈ Finset.range (P.natDegree+1),
+      (-1 : ℝ)^j * (P.natDegree.choose j : ℝ) * P.eval (x+j) =
+      (-1 : ℝ)^P.natDegree * (P.leadingCoeff * (P.natDegree.factorial : ℝ)) := @PROOF@
+
+/-- The signs select disjoint supports and both weights are nonnegative. -/
+theorem disjoint (n j : ℕ) :
+    let p := (1 + (-1 : ℝ)^j) * (n.choose j : ℝ) / 2^n
+    let q := (1 - (-1 : ℝ)^j) * (n.choose j : ℝ) / 2^n
+    0 ≤ p ∧ 0 ≤ q ∧ p*q = 0 := @PROOF@
+
+/-- The common denominator 2^n normalizes both whenever n is positive. -/
+theorem mass (n : ℕ) (pos : 0 < n) (a : ℝ) :
+    ∑ j ∈ Finset.range (n+1),
+      (1 + a*(-1 : ℝ)^j) * (n.choose j : ℝ) / 2^n = 1 := @PROOF@
+
+/-- Difference in the two normalized readings for any observable. -/
+theorem contrast (n : ℕ) (f : ℕ → ℝ) :
+    (∑ j ∈ Finset.range (n+1), (1 + (-1 : ℝ)^j) * (n.choose j : ℝ) / 2^n * f j) -
+    (∑ j ∈ Finset.range (n+1), (1 - (-1 : ℝ)^j) * (n.choose j : ℝ) / 2^n * f j) =
+      2 / 2^n * ∑ j ∈ Finset.range (n+1), (-1 : ℝ)^j * (n.choose j : ℝ) * f j := @PROOF@
+
+theorem matching (n m : ℕ) (lt : m < n) :
+    (∑ j ∈ Finset.range (n+1), (1 + (-1 : ℝ)^j) * (n.choose j : ℝ) / 2^n * (j : ℝ)^m) =
+    (∑ j ∈ Finset.range (n+1), (1 - (-1 : ℝ)^j) * (n.choose j : ℝ) / 2^n * (j : ℝ)^m) := @PROOF@
+
+theorem separate (n : ℕ) :
+    (∑ j ∈ Finset.range (n+1), (1 + (-1 : ℝ)^j) * (n.choose j : ℝ) / 2^n * (j : ℝ)^n) ≠
+    (∑ j ∈ Finset.range (n+1), (1 - (-1 : ℝ)^j) * (n.choose j : ℝ) / 2^n * (j : ℝ)^n) := @PROOF@
+
+/-- One pair of distributions, with the same law for every lower degree
+reading. The top moment is a direct way to distinguish the distributions. -/
+theorem finiteObserver (n : ℕ) (hn : 0 < n) :
+    ∃ p q : ℕ → ℝ, (∀ j, 0 ≤ p j ∧ 0 ≤ q j ∧ p j*q j = 0) ∧
+      (∑ j ∈ Finset.range (n+1), p j) = 1 ∧
+      (∑ j ∈ Finset.range (n+1), q j) = 1 ∧
+      (∀ P : Polynomial ℝ, P.natDegree < n →
+        (∑ j ∈ Finset.range (n+1), p j * P.eval (j : ℝ)) =
+          ∑ j ∈ Finset.range (n+1), q j * P.eval (j : ℝ)) ∧
+      (∑ j ∈ Finset.range (n+1), p j * (j : ℝ)^n) ≠
+        ∑ j ∈ Finset.range (n+1), q j * (j : ℝ)^n := @PROOF@
+
+end Inside520.Differences
+

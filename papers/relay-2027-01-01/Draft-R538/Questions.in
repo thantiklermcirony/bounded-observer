@@ -1,0 +1,117 @@
+import Mathlib.Basic.Complex.Basic
+import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+import Mathlib.Data.Fintype.BigOperators
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Algebra.Group.Equiv.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.FieldSimp
+
+open Finset
+
+namespace Inside538.Reader
+
+theorem cancelled {G : Type*} [AddCommGroup G] [Fintype G]
+    (m : G → ℂ) (a : G) (c : ℂ) (hc : c ≠ 1)
+    (shift : ∀ x, m (x+a) = c * m x) : ∑ x, m x = 0 := @PROOF@
+
+theorem characterRead {G D : Type*} [AddCommGroup G] [Fintype G] [Fintype D]
+    (m : D → G → ℂ) (score : G → ℂ) (amp : D → ℂ) (i : D)
+    (align : ∀ x, score x * m i x = 1)
+    (separate : ∀ j, j ≠ i → ∃ a : G, ∃ c : ℂ, c ≠ 1 ∧
+      ∀ x, score (x+a) * m j (x+a) = c * (score x * m j x)) :
+    (∑ x, score x * ∑ j, m j x * amp j) = (Fintype.card G : ℂ) * amp i := @PROOF@
+
+theorem twoBlocks {I : Type*} [Fintype I] (x y : I → ℝ)
+    (a b u v : ℝ) :
+    (∑ i, ∑ j, (if v*a = u*b then x i * y j else 0))^2 =
+       if v*a = u*b then ((∑ i, x i) * (∑ j, y j))^2 else 0 := @PROOF@
+
+theorem strictlyVisible (p q K D hp hq : ℝ) (pos : 0 < K+1)
+    (size : 2*D^2 ≤ K) (range : p^2+q^2 ≤ D^2)
+    (bp : (1-hp)*(K+1) ≤ p^2) (bq : (1-hq)*(K+1) ≤ q^2)
+    (cp : hp ≤ 1) (cq : hq ≤ 1) : 1/4 < (hp*hq)^2 := @PROOF@
+
+theorem identify (a b u v h r x : ℝ) (hb : b ≠ 0) (hv : v ≠ 0)
+    (upper : x ≤ (if v*a=u*b then h else 0) + r)
+    (picked : r < x) : a / b = u / v := @PROOF@
+
+end Inside538.Reader
+
+-- NEXT MODULE
+
+import Mathlib.Basic.Real.Basic
+import Mathlib.Data.Fintype.BigOperators
+import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+
+open Finset
+
+namespace Inside538.Certificate
+
+theorem rowBalance {I : Type*} [Fintype I] (A : I → I → ℝ) (h y : I → ℝ)
+    (fixed : ∀ i, ∑ j, A i j * h j = h i) :
+    (∑ i, ∑ j, A i j * h i * h j * (y i)^2) = ∑ i, (h i * y i)^2 := @PROOF@
+
+theorem squareIdentity {I : Type*} [Fintype I] (A : I → I → ℝ) (h y : I → ℝ)
+    (symm : ∀ i j, A i j = A j i)
+    (fixed : ∀ i, ∑ j, A i j * h j = h i) :
+    (∑ i, ∑ j, A i j * h i * h j * (y i - y j)^2) =
+      2 * ((∑ i, (h i * y i)^2) - ∑ i, ∑ j, A i j * (h i * y i) * (h j * y j)) := @PROOF@
+
+theorem quadraticBound {I : Type*} [Fintype I] (A : I → I → ℝ) (h x : I → ℝ)
+    (symm : ∀ i j, A i j = A j i) (pos : ∀ i j, 0 ≤ A i j) (hp : ∀ i, 0 < h i)
+    (fixed : ∀ i, ∑ j, A i j * h j = h i) :
+    (∑ i, ∑ j, A i j * x i * x j) ≤ ∑ i, (x i)^2 := @PROOF@
+
+theorem minimaxBound {I K : Type*} [Fintype I] [Fintype K]
+    (A : I → I → ℝ) (h x : I → ℝ) (w : K → ℝ) (f : K → (I → ℝ) → ℝ) (t : ℝ)
+    (symm : ∀ i j, A i j = A j i) (pos : ∀ i j, 0 ≤ A i j) (hp : ∀ i, 0 < h i)
+    (fixed : ∀ i, ∑ j, A i j * h j = h i) (wp : ∀ k, 0 ≤ w k)
+    (form : ∀ v, (∑ k, w k * f k v) = ∑ i, ∑ j, A i j * v i * v j)
+    (active : ∀ k, f k h = 1) (z : 0 < ∑ i, (h i)^2)
+    (unit : ∑ i, (x i)^2 = 1) (lower : ∀ k, t ≤ f k x) :
+    t ≤ 1 / (∑ i, (h i)^2) := @PROOF@
+
+end Inside538.Certificate
+
+-- NEXT MODULE
+
+import Mathlib.Analysis.Real.Sqrt
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+
+namespace Inside538.RecoveryCost
+
+theorem reliability (C L δ : ℝ) (hL : 0 < L) (hδ : 0 < δ) (small : δ ≤ 1/4)
+    (separation : 1 - 2*δ ≤ Real.sqrt (1 - Real.exp (-4*C/L^2))) :
+    L^2/4 * Real.log (1/(4*δ*(1-δ))) ≤ C := @PROOF@
+
+theorem listCost (C D δ N I : ℝ) (hD : 0 < D)
+    (fano : Real.log N - I ≤ Real.log 2 + δ * Real.log N)
+    (accessible : I ≤ 4 * Real.pi^2 * C / (3 * Real.exp 1 * D^2)) :
+    3 * Real.exp 1 * D^2 / (4 * Real.pi^2) * ((1-δ)*Real.log N - Real.log 2) ≤ C := @PROOF@
+
+end Inside538.RecoveryCost
+
+-- NEXT MODULE
+
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.NormNum
+
+namespace Inside538.Steps
+
+theorem not420 (a b u v : ℤ) (ha : 1 ≤ a) (hb : 1 ≤ b)
+    (hu : 1 ≤ u) (hv : 1 ≤ v) (left : a+b ≤ 23) (right : u+v ≤ 23) :
+    v*a-u*b ≠ 420 := @PROOF@
+
+theorem uniqueRatio (a b u v : ℤ) (ha : 1 ≤ a) (hb : 1 ≤ b)
+    (hu : 1 ≤ u) (hv : 1 ≤ v) (left : a+b ≤ 23) (right : u+v ≤ 23)
+    (r3 : 3 ∣ v*a-u*b) (r4 : 4 ∣ v*a-u*b)
+    (r5 : 5 ∣ v*a-u*b) (r7 : 7 ∣ v*a-u*b) : v*a = u*b := @PROOF@
+
+end Inside538.Steps

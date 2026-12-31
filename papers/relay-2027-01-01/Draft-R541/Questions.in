@@ -1,0 +1,113 @@
+import Mathlib.Basic.Complex.Basic
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.NormNum
+
+namespace Inside541
+open Finset
+
+theorem row_inverse {T B : Type*} [Fintype T] [Fintype B] [DecidableEq B]
+    (p : B → ℝ) (mix : T → ℝ) (gain : T → B → ℝ)
+    (A : B) (N c e : ℝ)
+    (pm : ∑ b, p b = 1) (mm : ∑ t, mix t = 1)
+    (mn : ∀ t, 0 ≤ mix t)
+    (rows : ∀ t, -e ≤ ∑ b, p b * gain t b)
+    (dual : ∀ b, ∑ t, mix t * gain t b = c * ((if b = A then N else 0) - 1)) :
+    c - e ≤ c * N * p A := @PROOF@
+
+theorem eight_requires_support (p e : ℝ)
+    (budget : 19/20 * e < 405150752523307/1013309916158361600)
+    (inverse : 90353/189197868 - e ≤ 90353/189197868 * 1287 * p) :
+    0 < p := @PROOF@
+
+theorem independent_record {M : Type*} [Fintype M] (w : M → ℂ)
+    (energy : M → ℂ) (distinct : Function.Injective energy)
+    (rho : M → M → ℂ) (stationary : ∀ i j, energy i * rho i j = rho i j * energy j)
+    (c : ℂ) (flat : ∀ i, w i * star (w i) = c) :
+    ∑ i, ∑ j, w i * rho i j * star (w j) = c * ∑ i, rho i i := @PROOF@
+
+theorem collision (a b : ℂ) (full : ∀ x y : ℂ, a*x+b*y = 0 → x = 0 ∧ y = 0) :
+    False := @PROOF@
+
+theorem same_moment {E : Type*} [Fintype E] (w : E → ℂ) (ev : E → ℂ)
+    (c : ℂ) (flat : ∀ i, w i * star (w i) = c) :
+    ∑ i, w i * ev i * star (w i) = c * ∑ i, ev i := @PROOF@
+
+theorem no_leaf (row edge extra : ℝ) (leaf : edge = row)
+    (neighbor : edge + extra ≤ row) : extra ≤ 0 := @PROOF@
+
+theorem odd_cycle (w : ℕ → ℝ) (c : ℝ) (d : ℕ)
+    (steps : ∀ i, w i + w (i+1) = c)
+    (back : w (2*d+1) = w 0) : 2*w 0 = c := @PROOF@
+
+theorem phase_pair (x y : ℂ) (hx : x ≠ 0) (hy : y ≠ 0)
+    (eq : x + x⁻¹ = y + y⁻¹) (ne : x ≠ y) : x*y = 1 := @PROOF@
+
+theorem phase_lock (x y z : ℂ) (N : ℕ) (hx : x^N = z) (hy : y^N = z)
+    (separate : z*z ≠ 1) : x*y ≠ 1 := @PROOF@
+
+theorem return_scalar (z : ℂ) (unit : z * star z = 1) :
+    z*z = 1 ↔ star z = z := @PROOF@
+
+theorem stationary_iff {E : Type*} [Fintype E]
+    (energy : E → ℂ) (D : E → E → ℂ) :
+    (∀ rho : E → E → ℂ,
+      (∀ i j, energy i * rho i j = rho i j * energy j) →
+      ∑ i, ∑ j, rho i j * D j i = 0) ↔
+    (∀ i j, energy i = energy j → D i j = 0) := @PROOF@
+
+theorem simple_required {E : Type*} [DecidableEq E]
+    (energy amp : E → ℂ) (c : ℂ) (positive : c ≠ 0)
+    (test : ∀ i j, energy i = energy j →
+      amp i * star (amp j) = if i = j then c else 0) : Function.Injective energy := @PROOF@
+
+theorem stationary_selection {E L : Type*} [Fintype E] [DecidableEq E] [Nonempty L]
+    (energy : E → ℂ) (amp : L → E → ℂ) (c : ℂ) (hc : c ≠ 0) :
+    (∀ l, ∀ rho : E → E → ℂ, (∀ i j, energy i * rho i j = rho i j * energy j) →
+       ∑ i, ∑ j, rho i j * (amp l j * star (amp l i) - (if j = i then c else 0)) = 0)
+      ↔ Function.Injective energy ∧ ∀ l i, amp l i * star (amp l i) = c := @PROOF@
+
+theorem cannot_store (p c : ℝ) (rare : c < 1) (copy : p = c * p) :
+    p = 0 := @PROOF@
+
+theorem return_variance {E : Type*} [Fintype E] (x : E → ℝ) (c : ℝ)
+    (ones : ∑ i, x i = 1) (size : ∑ _i : E, c = 1) :
+    ∑ i, (x i - c)^2 = (∑ i, (x i)^2) - c := @PROOF@
+
+theorem register_bypass (n : ℕ) (mu f : ℕ → ℂ) (a : ℂ)
+    (flat : ∀ i, f i = a * mu i)
+    (nonzero : ∀ i, mu i ≠ 0)
+    (fixed : f n = mu n) : ∀ j, f j = mu j := @PROOF@
+
+theorem offset_invariant {A : Type*} [AddCommGroup A] (before after display : A) :
+    (display + (after - before)) - after = display - before := @PROOF@
+
+theorem anchor {X : Type*} [Fintype X] (p : X → ℝ) (n : ℝ)
+    (counts : X → ℝ) (rule : ∀ x, p x = n * counts x) :
+    ∑ x, p x = n * ∑ x, counts x := @PROOF@
+
+theorem price_noise (a c q s score fault anchorRate n : ℝ)
+    (certificate : a + c*q ≤ score) (reading : score ≤ s + fault)
+    (check : fault = n * anchorRate) (hc : 0 < c)
+    (threshold : s + n * anchorRate < a + c/20) :
+    1 - q/2 > 39/40 := @PROOF@
+
+theorem two_prices (u v s c S C g : ℝ)
+    (hu : 0 < u) (hv : 0 < v)
+    (hS : 0 ≤ S) (hC : 0 ≤ C)
+    (circ : s*s+c*c = 1) (ref : S*S+C*C = 1)
+    (balance : u*C = 3*v*S)
+    (motion : g ≤ 2*v*s) (memory : g ≤ u*c-v*s) :
+    g ≤ 2*v*S ∧ (g = 2*v*S → s = S) := @PROOF@
+
+theorem triangle_signs (z : ℝ) :
+    z^3-7*z+6 = (z+3)*(z-1)*(z-2) ∧
+    z^3-7*z-6 = (z-3)*(z+1)*(z+2) := @PROOF@
+
+theorem energy_price (bad δ E base : ℝ)
+    (gap : 0 < δ) (cost : base + bad * δ ≤ E) :
+    bad ≤ (E-base)/δ := @PROOF@
+
+end Inside541

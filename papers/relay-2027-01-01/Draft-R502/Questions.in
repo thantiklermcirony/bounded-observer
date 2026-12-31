@@ -1,0 +1,54 @@
+import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.NoncommRing
+
+namespace Rings502
+
+theorem localIdentity {R : Type} [Ring R] (A D Z W : R)
+    (ha : A*A=1) :
+    (Z-A)*(Z-A) + (W - (Z-(A-D))*Z - Z*(Z-(A-D))) =
+    W - Z*Z + 1 - (D*Z+Z*D) := @PROOF@
+
+theorem measured {R : Type} [Ring R] (A D Z W Q : R)
+    (ha : A*A=1) (hq : Q = W - (Z-(A-D))*Z - Z*(Z-(A-D)))
+    (p w : R →+ ℝ) (hp : p 1 = 1) (hw : w 1 = 1)
+    (h : w W = w (Z*Z) - p (Z*Z)) :
+    p ((Z-A)*(Z-A)) + w ((Z-A)*(Z-A)) + w Q =
+    2 - p (A*Z+Z*A) - w (D*Z+Z*D) := @PROOF@
+
+theorem zero (x y z c : ℝ) (hx : 0 ≤ x) (hy : 0 ≤ y)
+    (hz : 0 ≤ z) (hc : c = x+y+z) : c = 0 ↔ x=0 ∧ y=0 ∧ z=0 := @PROOF@
+
+theorem strict (a b c d : ℝ) (ha : 0 < a) (hb : 0 ≤ b)
+    (hc : 0 ≤ c) (h : 2*d = a+b+c) : 0 < d := @PROOF@
+
+theorem fit (a b x x₀ : ℝ) (ha : 0 < a) (hs : b = -2*a*x₀) (hne : x ≠ x₀) :
+    a*x₀^2+b*x₀ < a*x^2+b*x := @PROOF@
+
+theorem margins (a b c h : ℝ)
+    (ha : a ≤ b+h) (hb : b ≤ c+h) : a ≤ c+2*h := @PROOF@
+
+end Rings502
+
+namespace Marks502
+
+theorem residual (x y a b : ℝ) (hy : y^2 ≤ b)
+    (hx : x^2 ≤ a) : (x+y)^2 ≤ 2*(a+b) := @PROOF@
+
+theorem atomlessScale (a b clock : ℝ) (hb : b ≠ 0)
+    (h : clock*a = b) (hc : 0 ≤ clock) : 0 < clock := @PROOF@
+
+theorem sameScale (v r s : ℝ) (hv : v ≠ 0) (h : r*v = s*v) : r = s := @PROOF@
+
+theorem scoreBound (c a b d e u v w x h m : ℝ)
+    (hc : c = 2-2*a+b-d+e/3)
+    (hm : m = 2-2*u+v-w+x/3)
+    (h1 : a-u ≤ h) (h2 : v-b ≤ h) (h3 : d-w ≤ h) (h4 : x-e ≤ h) :
+    m ≤ c+13*h/3 := @PROOF@
+
+theorem gap (s t T m n p : ℝ) (hp : 0 < p)
+    (h : T*s+m*p ≤ T*t+n*p) (hshort : T*(t-s) < p) : m < n+1 := @PROOF@
+
+end Marks502

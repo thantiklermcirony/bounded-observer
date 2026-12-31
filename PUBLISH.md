@@ -125,3 +125,7 @@ python -B site/check_review500.py
 ~~~
 
 [Research checks](papers/relay-2026-12-31/CHECKS.md) describe the compiler setup. The release check verifies the original ZIP, reading copy, all 49 study manifests and receipts and the combined index. Formal recompilation and numerical replay are separate.
+
+## R501–R545
+
+The [research directory](papers/relay-2027-01-01/R501-R545.md), [study index](registry/studies-R501-R545.json) and [proof index](proofs/relay501.md) have separate roles. The [review ZIP](papers/Bounded-Observer-R501-R545-review.zip) preserves original study bytes. Verify its [digest](papers/Bounded-Observer-R501-R545-review.zip.sha256) separately. Follow the [replay guide](papers/relay-2027-01-01/CHECKS.md) for external inputs and toolchain requirements. After refreshing the proof directory and observation panels, run **python -B site/build_records545.py**, regenerate the programme and discovery pages and run **python -B site/verify.py**. Preserve the earlier directories.

@@ -1,0 +1,393 @@
+import Mathlib.Basic.Real.Basic
+import Mathlib.LinearAlgebra.Basis.Defs
+import Mathlib.LinearAlgebra.SesquilinearForm.Basic
+import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
+import Mathlib.Tactic.Abel
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Mathlib.LinearAlgebra.Prod
+import Mathlib.Tactic.Group
+
+namespace Inside519.Glue
+
+open Module
+
+variable {ι V W U : Type*}
+    [AddCommGroup V] [Module ℝ V] [AddCommGroup W] [Module ℝ W]
+    [AddCommGroup U] [Module ℝ U]
+    (b : Basis ι ℝ V) (c : Basis ι ℝ W)
+
+/-- A chart map is uniquely determined by the named records. -/
+theorem unique (T : V ≃ₗ[ℝ] W) (matchLabels : ∀ i, T (b i) = c i) :
+    T = b.equiv c (Equiv.refl ι) := @PROOF@
+
+/-- Direct transport and transport through a third chart agree. -/
+theorem compose (d : Basis ι ℝ U) :
+    (b.equiv c (Equiv.refl ι)).trans (c.equiv d (Equiv.refl ι)) =
+      b.equiv d (Equiv.refl ι) := @PROOF@
+
+theorem loop (d : Basis ι ℝ U) :
+    ((b.equiv c (Equiv.refl ι)).trans (c.equiv d (Equiv.refl ι))).trans
+      (d.equiv b (Equiv.refl ι)) = LinearEquiv.refl ℝ V := @PROOF@
+
+/-- Bilinear identities tested on every pair of named inputs extend to all
+inputs. The output comparison may be scalar or vector valued. -/
+theorem extendPairs {U' : Type*} [AddCommGroup U'] [Module ℝ U']
+    (P : V →ₗ[ℝ] V →ₗ[ℝ] U) (Q : W →ₗ[ℝ] W →ₗ[ℝ] U') (R : U →ₗ[ℝ] U')
+    (pairs : ∀ i j, R (P (b i) (b j)) = Q (c i) (c j)) (x y : V) :
+    R (P x y) = Q (b.equiv c (Equiv.refl ι) x) (b.equiv c (Equiv.refl ι) y) := @PROOF@
+
+variable (G : V →ₗ[ℝ] V →ₗ[ℝ] ℝ) (H : W →ₗ[ℝ] W →ₗ[ℝ] ℝ)
+    (table : ∀ i j, G (b i) (b j) = H (c i) (c j))
+
+include table
+
+/-- Matching Gram tables imply preservation of the full bilinear pairing.
+No positivity, symmetry or nondegeneracy is needed for this step. -/
+theorem gram (x y : V) :
+    G x y = H (b.equiv c (Equiv.refl ι) x) (b.equiv c (Equiv.refl ι) y) := @PROOF@
+
+variable (sep : H.SeparatingRight)
+
+include sep
+
+/-- Only the output pairing needs to distinguish records in its right slot. -/
+theorem identify (x : V) (y : W) (seen : ∀ i, G (b i) x = H (c i) y) :
+    b.equiv c (Equiv.refl ι) x = y := @PROOF@
+
+/-- Matching transition readings force the same chart map to transport
+the transition itself. -/
+theorem intertwine (M : V →ₗ[ℝ] V) (N : W →ₗ[ℝ] W)
+    (seen : ∀ i j, G (b i) (M (b j)) = H (c i) (N (c j))) (v : V) :
+    b.equiv c (Equiv.refl ι) (M v) = N (b.equiv c (Equiv.refl ι) v) := @PROOF@
+
+/-- Matching triple readings suffice to transport a bilinear product.
+No algebra identities for the products are assumed. -/
+theorem product (P : V →ₗ[ℝ] V →ₗ[ℝ] V) (Q : W →ₗ[ℝ] W →ₗ[ℝ] W)
+    (seen : ∀ i j k, G (b i) (P (b j) (b k)) = H (c i) (Q (c j) (c k))) (x y : V) :
+    b.equiv c (Equiv.refl ι) (P x y) =
+      Q (b.equiv c (Equiv.refl ι) x) (b.equiv c (Equiv.refl ι) y) := @PROOF@
+
+end Inside519.Glue
+
+namespace Inside519.Gap
+
+open scoped InnerProductSpace
+open Module
+
+variable {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+    [NormedAddCommGroup W] [NormedSpace ℝ W]
+
+/-- A uniform residual bound on the unit vectors of a candidate subspace
+extends homogeneously, including the zero vector. -/
+theorem homogeneous (A : V →ₗ[ℝ] W) (C : Submodule ℝ V) (ε : ℝ)
+    (test : ∀ u ∈ C, ‖u‖ = 1 → ‖A u‖ ≤ ε) (x : V) (hx : x ∈ C) :
+    ‖A x‖ ≤ ε * ‖x‖ := @PROOF@
+
+/-- The gap controls the entire orthogonal error, even in an infinite
+ambient space. Only annihilation on F and the gap on its complement enter. -/
+theorem orthogonalLeak (A : V →ₗ[ℝ] W) (F : Submodule ℝ V)
+    [F.HasOrthogonalProjection] (k : F ≤ LinearMap.ker A)
+    (g : ℝ) (hg : 0 < g) (gap : ∀ v ∈ Fᗮ, g * ‖v‖ ≤ ‖A v‖) (x : V) :
+    ‖Fᗮ.starProjection x‖ ≤ ‖A x‖ / g := @PROOF@
+
+theorem leakage (A : V →ₗ[ℝ] W) (F C : Submodule ℝ V)
+    [F.HasOrthogonalProjection] (k : F ≤ LinearMap.ker A)
+    (g ε : ℝ) (hg : 0 < g) (gap : ∀ v ∈ Fᗮ, g * ‖v‖ ≤ ‖A v‖)
+    (test : ∀ u ∈ C, ‖u‖ = 1 → ‖A u‖ ≤ ε) (x : V) (hx : x ∈ C) :
+    ‖Fᗮ.starProjection x‖ ≤ ε / g * ‖x‖ := @PROOF@
+
+/-- At zero residual the kernel and equal finite rank already give
+uniqueness, even without any quantitative gap. -/
+theorem unique (A : V →ₗ[ℝ] W) (F C : Submodule ℝ V) [FiniteDimensional ℝ F]
+    (k : F = LinearMap.ker A) (rank : finrank ℝ C = finrank ℝ F)
+    (test : ∀ u ∈ C, ‖u‖ = 1 → ‖A u‖ ≤ 0) : C = F := @PROOF@
+
+/-- Below unit leakage, the projection from the candidate onto the
+protected space is injective, hence surjective in equal finite rank. -/
+theorem lift (F C : Submodule ℝ V) [FiniteDimensional ℝ F] [FiniteDimensional ℝ C]
+    (rank : finrank ℝ C = finrank ℝ F) (δ : ℝ) (small : δ < 1)
+    (leak : ∀ x ∈ C, ‖Fᗮ.starProjection x‖ ≤ δ * ‖x‖) (y : V) (hy : y ∈ F) :
+    ∃ x ∈ C, F.starProjection x = y := @PROOF@
+
+/-- Equal rank gives the same leakage bound in the opposite direction,
+with no loss of constant. -/
+theorem reverseLeak (F C : Submodule ℝ V) [FiniteDimensional ℝ F] [FiniteDimensional ℝ C]
+    (rank : finrank ℝ C = finrank ℝ F) (δ : ℝ)
+    (leak : ∀ x ∈ C, ‖Fᗮ.starProjection x‖ ≤ δ * ‖x‖) (y : V) (hy : y ∈ F) :
+    ‖Cᗮ.starProjection y‖ ≤ δ * ‖y‖ := @PROOF@
+
+/-- Passing to orthogonal complements reverses the direction of the
+bound. This part does not require finite rank. -/
+theorem dualLeak (F C : Submodule ℝ V) [F.HasOrthogonalProjection]
+    [C.HasOrthogonalProjection] (δ : ℝ) (hδ : 0 ≤ δ)
+    (rev : ∀ y ∈ F, ‖Cᗮ.starProjection y‖ ≤ δ * ‖y‖) (v : V) (hv : v ∈ Cᗮ) :
+    ‖F.starProjection v‖ ≤ δ * ‖v‖ := @PROOF@
+
+/-- The two complementary error terms are orthogonal. Equal finite rank
+therefore upgrades directional leakage to the same operator norm bound. -/
+theorem projectionBound (F C : Submodule ℝ V) [FiniteDimensional ℝ F]
+    [FiniteDimensional ℝ C] (rank : finrank ℝ C = finrank ℝ F)
+    (δ : ℝ) (hδ : 0 ≤ δ) (leak : ∀ x ∈ C, ‖Fᗮ.starProjection x‖ ≤ δ * ‖x‖) :
+    ‖C.starProjection - F.starProjection‖ ≤ δ := @PROOF@
+
+/-- The observable residual and the gap certify the entire projection. -/
+theorem certify (A : V →ₗ[ℝ] W) (F C : Submodule ℝ V) [FiniteDimensional ℝ F]
+    [FiniteDimensional ℝ C] (k : F ≤ LinearMap.ker A)
+    (rank : finrank ℝ C = finrank ℝ F) (g ε : ℝ) (hg : 0 < g) (he : 0 ≤ ε)
+    (gap : ∀ v ∈ Fᗮ, g * ‖v‖ ≤ ‖A v‖)
+    (test : ∀ u ∈ C, ‖u‖ = 1 → ‖A u‖ ≤ ε) :
+    ‖C.starProjection - F.starProjection‖ ≤ ε/g := @PROOF@
+
+/-- Two competing equal-rank candidates cannot disagree by more than
+the sum of their certified errors. -/
+theorem twoCandidates (A : V →ₗ[ℝ] W) (F C D : Submodule ℝ V)
+    [FiniteDimensional ℝ F] [FiniteDimensional ℝ C] [FiniteDimensional ℝ D]
+    (k : F ≤ LinearMap.ker A) (rc : finrank ℝ C = finrank ℝ F)
+    (rd : finrank ℝ D = finrank ℝ F) (g ε η : ℝ)
+    (hg : 0 < g) (he : 0 ≤ ε) (hn : 0 ≤ η)
+    (gap : ∀ v ∈ Fᗮ, g * ‖v‖ ≤ ‖A v‖)
+    (tc : ∀ u ∈ C, ‖u‖ = 1 → ‖A u‖ ≤ ε)
+    (td : ∀ u ∈ D, ‖u‖ = 1 → ‖A u‖ ≤ η) :
+    ‖C.starProjection - D.starProjection‖ ≤ (ε+η)/g := @PROOF@
+
+end Inside519.Gap
+
+namespace Inside519.Split
+
+variable {𝕜 V : Type*} [Field 𝕜] [AddCommGroup V] [Module 𝕜 V]
+
+/-- The plus space of the second involution. -/
+def fixed (Z : V →ₗ[𝕜] V) : Submodule 𝕜 V := LinearMap.ker (Z - LinearMap.id)
+
+theorem memFixed (Z : V →ₗ[𝕜] V) (v : V) : v ∈ fixed Z ↔ Z v = v := @PROOF@
+
+theorem fixedPoint (Z : V →ₗ[𝕜] V) (u : fixed Z) : Z u = u := @PROOF@
+
+/-- Projection to the plus space, valid over any field of characteristic
+different from two, in particular over both ℝ and ℂ. -/
+def project (Z : V →ₗ[𝕜] V) (zz : ∀ v, Z (Z v) = v) : V →ₗ[𝕜] fixed Z :=
+  ((2 : 𝕜)⁻¹ • (LinearMap.id + Z)).codRestrict (fixed Z) (by
+    intro v
+    rw [memFixed, LinearMap.smul_apply, LinearMap.add_apply, LinearMap.id_apply,
+      map_smul, map_add, zz, add_comm (Z v)])
+
+theorem projectValue (Z : V →ₗ[𝕜] V) (zz : ∀ v, Z (Z v) = v) (v : V) :
+    (project Z zz v : V) = (2 : 𝕜)⁻¹ • (v + Z v) := @PROOF@
+
+theorem plus [NeZero (2 : 𝕜)] (Z : V →ₗ[𝕜] V) (zz : ∀ v, Z (Z v) = v) (u : fixed Z) :
+    project Z zz u = u := @PROOF@
+
+theorem minus (X Z : V →ₗ[𝕜] V) (zz : ∀ v, Z (Z v) = v)
+    (anti : ∀ v, Z (X v) = -X (Z v)) (u : fixed Z) : project Z zz (X u) = 0 := @PROOF@
+
+variable [NeZero (2 : 𝕜)]
+
+/-- Two plus coordinates suffice to reconstruct the original vector.
+No dimension or inner product is assumed. -/
+def split (X Z : V →ₗ[𝕜] V) (xx : ∀ v, X (X v) = v) (zz : ∀ v, Z (Z v) = v)
+    (anti : ∀ v, Z (X v) = -X (Z v)) : V ≃ₗ[𝕜] (fixed Z × fixed Z) where
+  toLinearMap := (project Z zz).prod ((project Z zz).comp X)
+  invFun := fun p => (p.1 : V) + X p.2
+  left_inv := by
+    intro v
+    change (project Z zz v : V) + X (project Z zz (X v)) = v
+    rw [projectValue, projectValue, map_smul, map_add, anti, map_neg,
+      xx, xx, ← smul_add, show v + Z v + (v + -Z v) = v + v by abel,
+      ← two_smul 𝕜, inv_smul_smul₀ (NeZero.ne (2 : 𝕜))]
+  right_inv := by
+    rintro ⟨u, w⟩
+    change (project Z zz ((u : V) + X w), project Z zz (X ((u : V) + X w))) = (u, w)
+    rw [map_add X, xx, map_add, map_add, plus, plus, minus X Z zz anti,
+      minus X Z zz anti, add_zero, zero_add]
+
+theorem coordinates (X Z : V →ₗ[𝕜] V) (xx : ∀ v, X (X v) = v) (zz : ∀ v, Z (Z v) = v)
+    (anti : ∀ v, Z (X v) = -X (Z v)) (v : V) :
+    split X Z xx zz anti v = (project Z zz v, project Z zz (X v)) := @PROOF@
+
+theorem recover (X Z : V →ₗ[𝕜] V) (xx : ∀ v, X (X v) = v) (zz : ∀ v, Z (Z v) = v)
+    (anti : ∀ v, Z (X v) = -X (Z v)) (p : fixed Z × fixed Z) :
+    (split X Z xx zz anti).symm p = (p.1 : V) + X p.2 := @PROOF@
+
+theorem swap (X Z : V →ₗ[𝕜] V) (xx : ∀ v, X (X v) = v) (zz : ∀ v, Z (Z v) = v)
+    (anti : ∀ v, Z (X v) = -X (Z v)) (v : V) :
+    split X Z xx zz anti (X v) = (split X Z xx zz anti v).swap := @PROOF@
+
+theorem sign (X Z : V →ₗ[𝕜] V) (xx : ∀ v, X (X v) = v) (zz : ∀ v, Z (Z v) = v)
+    (anti : ∀ v, Z (X v) = -X (Z v)) (v : V) :
+    split X Z xx zz anti (Z v) =
+      ((split X Z xx zz anti v).1, -(split X Z xx zz anti v).2) := @PROOF@
+
+/-- A gate preserving both reference actions acts by the same linear
+map on the two copies. It need not be invertible. -/
+theorem gate (X Z : V →ₗ[𝕜] V) (xx : ∀ v, X (X v) = v) (zz : ∀ v, Z (Z v) = v)
+    (anti : ∀ v, Z (X v) = -X (Z v)) (T : V →ₗ[𝕜] V)
+    (tx : ∀ v, T (X v) = X (T v)) (tz : ∀ v, T (Z v) = Z (T v)) :
+    ∃ S : fixed Z →ₗ[𝕜] fixed Z, ∀ v, split X Z xx zz anti (T v) =
+      (S (split X Z xx zz anti v).1, S (split X Z xx zz anti v).2) := @PROOF@
+
+end Inside519.Split
+
+namespace Inside519.Cycle
+
+section GroupLaws
+
+variable {G : Type*} [Group G]
+
+/-- The three conjugates telescope before using the order-three laws. -/
+theorem telescope (a b : G) :
+    (a^2 * (a*b) * (a^2)⁻¹) * (a * (a*b) * a⁻¹) * (a*b) = a^3 * b^3 := @PROOF@
+
+theorem cycle (a b : G) (ha : a^3 = 1) (hb : b^3 = 1) :
+    (a^2 * (a*b) * (a^2)⁻¹) * (a * (a*b) * a⁻¹) * (a*b) = 1 := @PROOF@
+
+theorem conjugateSquare (g x : G) (hx : x^2 = 1) : (g*x*g⁻¹)^2 = 1 := @PROOF@
+
+/-- Three involutions with reversed product one necessarily commute in
+the first two slots, and either product is the third involution. -/
+theorem involutions (x y z : G) (hx : x^2 = 1) (hy : y^2 = 1) (hz : z^2 = 1)
+    (h : z*y*x = 1) : y*x = z ∧ x*y = z := @PROOF@
+
+/-- The two order-three elements and one order-two product force the
+full commuting relation among the three translated products. -/
+theorem translated (a b : G) (ha : a^3 = 1) (hb : b^3 = 1) (hab : (a*b)^2 = 1) :
+    (a*(a*b)*a⁻¹)*(a*b) = a^2*(a*b)*(a^2)⁻¹ ∧
+    (a*b)*(a*(a*b)*a⁻¹) = a^2*(a*b)*(a^2)⁻¹ := @PROOF@
+
+end GroupLaws
+
+/-- The unconstrained parabola has its maximum at t = 4/7. -/
+theorem continuousBound (a c t : ℝ) (ha : a ≤ t^2) (hc : c = ((4*t-1)/3)^2) :
+    a-c ≤ 1/7 := @PROOF@
+
+theorem discreteBound (a c t : ℝ) (ha : a ≤ t^2) (hc : c = ((4*t-1)/3)^2)
+    (ht : t = 1 ∨ t = 1/4) : a-c ≤ 1/16 := @PROOF@
+
+theorem triangle (p q r : ℝ) (sum : p+q+r = 1) :
+    ((p-(q+r)/2)^2 + 3*(q-r)^2/4)/4 = 1/4 - 3*(p*q+q*r+r*p)/4 := @PROOF@
+
+/-- The certificate equals the sum of the three squared weights, which
+is bounded by any common upper bound on the weights. -/
+theorem dominant (p q r D m : ℝ) (sum : p+q+r = 1)
+    (hp : 0 ≤ p) (hq : 0 ≤ q) (hr : 0 ≤ r) (mp : p ≤ m) (mq : q ≤ m) (mr : r ≤ m)
+    (hd : D = 1/4 - 3*(p*q+q*r+r*p)/4) :
+    1 - 8*(1/4-D)/3 ≤ m := @PROOF@
+
+theorem readout (p q r D m : ℝ) (sum : p+q+r = 1)
+    (hp : 0 ≤ p) (hq : 0 ≤ q) (hr : 0 ≤ r) (mp : p ≤ m) (mq : q ≤ m) (mr : r ≤ m)
+    (hd : D = ((p-(q+r)/2)^2 + 3*(q-r)^2/4)/4) :
+    D = 1/4 - 3*(p*q+q*r+r*p)/4 ∧ 1 - 8*(1/4-D)/3 ≤ m := @PROOF@
+
+theorem forceScores (a c u v : ℝ) (hu : 4*a = 5*u-1) (hv : 4*c = 5*v-1)
+    (cases : a-c ≤ 1/16 ∨ (a = 1/4 ∧ c = 0)) (gap : 1/20 < u-v) :
+    u = 2/5 ∧ v = 1/5 := @PROOF@
+
+theorem pooled (p D : ℝ) (hd : D ≤ p/16 + (1-p)/4) : p ≤ (1/4-D)*16/3 := @PROOF@
+
+end Inside519.Cycle
+
+namespace Inside519.Sharp
+
+theorem ellipse (a b t : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a+b ≤ 1)
+    (ht : t^2 ≤ 2*a*b) :
+    (-1/2+a+b/2+t)^2 + (-1/2+a+b/2-t)^2 ≤ 8/7 := @PROOF@
+
+theorem segment (w z : ℝ) (hw : 0 ≤ w) (hu : w ≤ 1) :
+    w*(1-z^2) ≤ 1-(1-w+w*z)^2 := @PROOF@
+
+theorem weight (a b t w z y : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a+b ≤ 1)
+    (ht : t^2 ≤ 2*a*b) (hw : 0 ≤ w) (hu : w ≤ 1)
+    (hz : z = 1-w+w*(-1/2+a+b/2+t)) (hy : y = 1-w+w*(-1/2+a+b/2-t)) :
+    w ≤ (7/6)*(2-z^2-y^2) := @PROOF@
+
+theorem attained (t : ℝ) (h : t^2 = 24/49) :
+    2-(2/7+t)^2-(2/7-t)^2 = 6/7 := @PROOF@
+
+end Inside519.Sharp
+
+namespace Inside519.Readings
+
+/-- The computed return defect estimates the commutator norm.
+The interval restriction comes from the lift trace. -/
+theorem defect (z : ℝ) (hl : -1/2 ≤ z) (hu : z ≤ 1) :
+    1-z^2 ≤ 2*(1-z) ∧ 2*(1-z) ≤ 4*(1-z^2) := @PROOF@
+
+/-- Coordinates are squared lengths along the bisectors and the normal. -/
+theorem axes (u v w : ℝ) (hu : 0 ≤ u) (hv : 0 ≤ v) (hw : 0 ≤ w) :
+    2*(u+v+w) ≤ 2*u + 4*v + 6*w ∧ 2*u + 4*v + 6*w ≤ 6*(u+v+w) := @PROOF@
+
+theorem support (z t u v w : ℝ) (hz : -1/2 ≤ z) (hz' : z ≤ 1)
+    (ht : -1/2 ≤ t) (ht' : t ≤ 1) (hu : 0 ≤ u) (hv : 0 ≤ v) (hw : 0 ≤ w)
+    (h : 2*(1-z) + 2*(1-t) = 2*u + 4*v + 6*w) :
+    (2-z^2-t^2)/6 ≤ u+v+w ∧ u+v+w ≤ 2*(2-z^2-t^2) := @PROOF@
+
+theorem polar (x : ℝ) (h : 0 ≤ x) (k : x ≤ 1) : (1-x)^2 ≤ 1-x^2 := @PROOF@
+
+/-- The two signs of the trace of the square must be separated. -/
+theorem branch (m v : ℝ) (h : 2*v ≤ 1+m) (good : m^2 < (2*v-1)^2) :
+    2*v < 1 := @PROOF@
+
+theorem chord (t : ℝ) (lo : -1/2 ≤ t) (hi : t ≤ 1) :
+    2*t^2 ≤ 1+t := @PROOF@
+
+/-- The error interval controls the strict decision, given exact returns. -/
+theorem pass (u v x y e : ℝ) (uLo : x-e ≤ u) (vHi : v ≤ y+e)
+    (gap : 1/20 + 2*e < x-y) : 1/20 < u-v := @PROOF@
+
+end Inside519.Readings
+
+namespace Inside519.Transport
+
+variable {V W U : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [NormedAddCommGroup W] [NormedSpace ℝ W] [NormedAddCommGroup U] [NormedSpace ℝ U]
+    (T : V →ₗ[ℝ] W) (E : V →ₗ[ℝ] V) (F : W →ₗ[ℝ] W)
+
+/-- The unit-input test bounds the defect at every scale. -/
+theorem defect (ε : ℝ) (test : ∀ u, ‖u‖ = 1 → ‖T (E u) - F (T u)‖ ≤ ε) (x : V) :
+    ‖T (E x) - F (T x)‖ ≤ ε * ‖x‖ := @PROOF@
+
+/-- A gain bound on the selected input alone suffices for a relative
+error bound on its transported record. No orthogonality is assumed. -/
+theorem relative (ε g : ℝ) (hg : 0 < g)
+    (test : ∀ u, ‖u‖ = 1 → ‖T (E u) - F (T u)‖ ≤ ε)
+    (x : V) (gain : g * ‖x‖ ≤ ‖T x‖) :
+    ‖T (E x) - F (T x)‖ ≤ ε / g * ‖T x‖ := @PROOF@
+
+theorem fixed (ε g : ℝ) (hg : 0 < g)
+    (test : ∀ u, ‖u‖ = 1 → ‖T (E u) - F (T u)‖ ≤ ε)
+    (gain : ∀ v, g * ‖v‖ ≤ ‖T v‖) (x : V) (hx : E x = x) :
+    ‖T x - F (T x)‖ ≤ ε / g * ‖T x‖ := @PROOF@
+
+/-- A surjective exact transport takes the whole first range onto the
+second range. Neither endomorphism needs to be a projection. -/
+theorem image (onto : Function.Surjective T) (square : ∀ x, T (E x) = F (T x)) :
+    (LinearMap.range E).map T = LinearMap.range F := @PROOF@
+
+variable (S : W →ₗ[ℝ] U) (G : U →ₗ[ℝ] U)
+
+/-- The defect of a composite is the transported first defect plus the
+second defect evaluated on the transported input. -/
+theorem chain (x : V) :
+    (S.comp T) (E x) - G ((S.comp T) x) =
+      S (T (E x) - F (T x)) + (S (F (T x)) - G (S (T x))) := @PROOF@
+
+theorem compose (first : ∀ x, T (E x) = F (T x)) (second : ∀ y, S (F y) = G (S y))
+    (x : V) : (S.comp T) (E x) = G ((S.comp T) x) := @PROOF@
+
+/-- Error propagation through a second chart, including its amplification
+of the first chart's discrepancy. -/
+theorem twoSteps (ε η L : ℝ) (hl : 0 ≤ L) (upper : ∀ y, ‖S y‖ ≤ L * ‖y‖)
+    (first : ∀ u, ‖u‖ = 1 → ‖T (E u) - F (T u)‖ ≤ ε)
+    (second : ∀ u, ‖u‖ = 1 → ‖S (F u) - G (S u)‖ ≤ η) (x : V) :
+    ‖(S.comp T) (E x) - G ((S.comp T) x)‖ ≤ L * (ε * ‖x‖) + η * ‖T x‖ := @PROOF@
+
+/-- In four levels the two rank-four projections and the overlap
+determine the sign mean. The moment contractions are inputs here. -/
+theorem alignment (s inner d : ℝ) (mean : 20*s = 4+inner)
+    (dist : d = 4+4-2*inner) : 2/5-s = d/40 := @PROOF@
+
+theorem loss (s k t : ℝ) (moment : 20*s = k+t) (hk : 0 ≤ k) (ht : 0 ≤ t) :
+    t ≤ 20*s ∧ (s = 0 ↔ k = 0 ∧ t = 0) := @PROOF@
+
+end Inside519.Transport
+

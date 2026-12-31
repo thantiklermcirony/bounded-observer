@@ -1,0 +1,142 @@
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
+
+namespace Inside532.Hidden
+
+theorem combine (a b : ℕ) :
+    2^a - 1 + (2^b - 1) ≤ 2^(a+b) - 1 := @PROOF@
+
+theorem split (m a b : ℕ) (ha : a ≤ m) (hb : b ≤ m) (h : m ≤ a+b) :
+    (2^a - 1) + (2^b - 1) ≤ 2^m - 1 + (2^(a+b-m) - 1) := @PROOF@
+
+theorem pack (m : ℕ) (pos : 0 < m) (xs : List ℕ) (cap : ∀ i ∈ xs, i ≤ m) :
+    ∃ q r : ℕ, r < m ∧ xs.sum = q*m+r ∧
+    (xs.map (fun x => 2^x - 1)).sum ≤ q*(2^m-1)+(2^r-1) := @PROOF@
+
+theorem limit (m o : ℕ) (pos : 0 < m) (odd : o ≤ 1)
+    (xs : List ℕ) (cap : ∀ i ∈ xs, i ≤ m) (size : xs.sum = 2*m+o) :
+    1 + (xs.map (fun x => 2^x - 1)).sum ≤ 2^(m+1)-1+o := @PROOF@
+
+theorem sixteen (xs : List ℕ) (cap : ∀ i ∈ xs, i ≤ 8)
+    (size : xs.sum = 16) :
+    1 + (xs.map (fun x => 2^x - 1)).sum ≤ 511 := @PROOF@
+
+theorem large (m b o : ℕ) (big : m < b) (last : o ≤ 1) :
+    (2*m+o)*2^(2*m+o) < b*2^b*(2^(m+1)-1+o) := @PROOF@
+
+end Inside532.Hidden
+
+namespace Inside532.Four
+open Finset
+
+theorem envelope (a b c : ℝ) (h : |c| ≤ 1) :
+    2* |a*b*c| ≤ a^2+b^2 := @PROOF@
+
+theorem deficit (a b c : ℝ) :
+    4* |a*b*c| ≤ (a*b*c)^2+a^2+b^2+c^2 := @PROOF@
+
+variable {I : Type} [Fintype I]
+theorem weightedSquare (p x : I → ℝ) (pos : ∀ i, 0 ≤ p i)
+    (one : ∑ i, p i = 1) :
+    (∑ i, p i*x i)^2 ≤ ∑ i, p i*x i^2 := @PROOF@
+
+theorem bitCost (p b e : I → ℝ) (pos : ∀ i, 0 ≤ p i)
+    (one : ∑ i, p i = 1) (est : ∀ i, b i^2 ≤ 1-2*e i) :
+    (∑ i, p i*b i)^2 ≤ 1-2*∑ i, p i*e i := @PROOF@
+
+theorem comparison (d r w e fail : ℝ) (mass : 0 < r)
+    (dist : d*fail ≤ r*e)
+    (bit : (w/r)^2 ≤ 1-2*e) :
+    d*fail ≤ r-w := @PROOF@
+
+theorem whole (d c r w g fail : ℝ) (dpos : 0 < d) (dc : 1 ≤ c*d)
+    (price : 4 ≤ c) (total : r ≤ 1) (score : w ≤ r)
+    (word : d*fail ≤ r-w) (three : 4*r-3 ≤ g+fail) :
+    1-c*(1-w) ≤ g := @PROOF@
+
+theorem fixed64 (r w g fail : ℝ) (total : r ≤ 1) (score : w ≤ r)
+    (word : (11/32)*fail ≤ r-w) (three : 4*r-3 ≤ g+fail)
+    (observed : 99/100 ≤ w) : 24/25 ≤ g := @PROOF@
+
+end Inside532.Four
+
+namespace Inside532.Audit
+open Finset
+
+theorem split (p a q g u v r t : ℝ)
+    (hu : u^2 = p*q) (hv : v^2 = (1-p)*(a-q))
+    (hr : r^2 = p*(a-q)) (ht : t^2 = (1-p)*q)
+    (cross : u*v = r*t) (bound : g ≤ (u+v)^2) :
+    (r-t)^2 ≤ a-g := @PROOF@
+
+theorem single (p a q g r t z : ℝ) (hz : 0 < z) (q0 : 0 ≤ p*q)
+    (hr : r^2 = p*(a-q)) (ht : t^2 = (1-p)*q)
+    (cost : (r-t)^2 ≤ a-g) :
+    z*(p*a) ≤ (z+z^2)*q+(1+z)*(a-g) := @PROOF@
+
+variable {I : Type} [Fintype I]
+
+theorem total (p a q g r t : I → ℝ) (z : ℝ) (hz : 0 < z)
+    (hq : ∀ i, 0 ≤ p i*q i)
+    (hr : ∀ i, (r i)^2 = p i*(a i-q i)) (ht : ∀ i, (t i)^2 = (1-p i)*q i)
+    (cost : ∀ i, (r i-t i)^2 ≤ a i-g i) (norm : ∑ i, a i = 1) :
+    z*(∑ i, p i*a i) ≤ (z+z^2)*(∑ i, q i)+(1+z)*(1-∑ i, g i) := @PROOF@
+
+theorem optimized (x q t b c : ℝ) (hb : 0 < b) (hc : 0 < c)
+    (hq : b^2 = q) (ht : c^2 = t)
+    (all : ∀ z : ℝ, 0 < z → z*x ≤ (z+z^2)*q+(1+z)*t) :
+    x ≤ (b+c)^2 := @PROOF@
+
+theorem spectral (u p : ℝ) (hp : 0 ≤ p) (ub : p ≤ 1) :
+    2*u*(1-u)*p ≤ 2*(p*u)*(1-p*u) := @PROOF@
+
+end Inside532.Audit
+
+namespace Inside532.Timing
+
+theorem missing (d h r q : ℝ) (dmax : d ≤ 1/2) (mass : r ≤ 1)
+    (cost : (1-r)/2+d*(r-h) ≤ q) : d*(1-h) ≤ q := @PROOF@
+
+theorem readers (d h g q : ℝ) (pos : 0 ≤ d)
+    (word : d*(1-h) ≤ q) (joint : h^2 ≤ g) :
+    d*(1-g) ≤ 2*q := @PROOF@
+
+theorem verifier (d e g : ℝ) (code : 2*d*(1-g) ≤ 1-(1-2*e)^2) :
+    d*(1-g) ≤ 2*e := @PROOF@
+
+theorem subcost (d r e f : ℝ) (mass : 0 < r)
+    (pgm : 2*d*f*r ≤ r^2-(r-2*e)^2) :
+    d*f ≤ 2*e := @PROOF@
+
+theorem four (d q r f e g p : ℝ) (pos : 0 ≤ d)
+    (first : d*(1-r) ≤ 2*q) (second : d*f ≤ 2*e)
+    (survive : r-f ≤ g) (paid : q+e ≤ p) :
+    d*(1-g) ≤ 2*p := @PROOF@
+
+theorem trial (g p : ℝ) (risk : (11/32)*(1-g) ≤ 2*p)
+    (loss : p ≤ 4/1000) : 1343/1375 ≤ g := @PROOF@
+
+theorem budget (D N w g d : ℝ) (np : 0 < N) (dist : 0 ≤ d)
+    (cap : N*g ≤ D) (pgm : 2*d*(1-g) ≤ 1-w^2) :
+    N*w^2 ≤ N-2*d*(N-D) := @PROOF@
+
+theorem small (e : ℝ) (bound : 65536*(1-2*e)^2 ≤
+     65536-2*(11/32)*(65536-18)) : 11/50 < e := @PROOF@
+
+theorem mixture (a d g q p : ℝ) (pos : 0 ≤ a)
+    (cost : d*(1-g) ≤ 2*q) (part : a*q ≤ p) :
+    a*d*(1-g) ≤ 2*p := @PROOF@
+
+theorem shadow (A B t u v : ℝ) (t0 : 0 ≤ t) (t1 : t ≤ 1)
+    (u0 : 0 ≤ u) (v0 : 0 ≤ v) (v2 : v^2 ≤ 1-t^2)
+    (u2 : u^2 = A) (decomp : B ≤ (t*u+v)^2) :
+    B ≤ 2*A+2*(1-t^2) := @PROOF@
+
+theorem branchCoin (d p a g b loss : ℝ)
+    (shadowCost : b ≤ 2*p+4*a) (recovery : d*(1-g) ≤ 2*b)
+    (coin : 3*loss = p+2*a) : d*(1-g) ≤ 12*loss := @PROOF@
+
+theorem risk (loss g : ℝ) (cost : (11/32)*(1-g) ≤ 12*loss)
+    (bad : g ≤ 19/20) : 11/7680 ≤ loss := @PROOF@
+
+end Inside532.Timing
+

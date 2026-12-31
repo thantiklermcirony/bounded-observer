@@ -1,0 +1,56 @@
+# How far can finite records take us?
+
+**Daniel John Murray · Bounded Observer R509–R533 · Local research edition · 1 January 2027**
+
+[Plain-language overview](Where-we-stand-R533.md) · [New paper](R533-Which-records-survived.pdf) · [Try selecting the records](R533-which-records.html) · [Question source](R532-Who-chooses-the-question.pdf) · [Try the 511 originals](R532-try-the-test.html) · [Reader paper](R531-When-answers-become-a-record.pdf) · [Try the pair test](R531-try-the-test.html) · [Verifier paper](R530-The-bounded-verifier.pdf) · [Agreement paper](R529-How-much-can-agreement-prove.pdf) · [Try the questions](R529-history.html) · [R528 paper](R528-When-two-memories-must-agree.pdf) · [Quantum memory calculator](R528-memory.html) · [Classical paper](R527-When-both-readers-need-the-past.pdf) · [Who needs the record?](R527-readers.html) · [Two readers](R526-angles.html) · [Bell calibration](R525-bell.html) · [Two displays](R524-answers.html) · [R532 and earlier guide](R509-R532-Start.md) · [Combined manifest](R509-R533-SHA256SUMS.txt)
+
+## Read by question
+
+| Question | Route |
+|---|---|
+| What does an observer need to compare and reuse a record? | [R509–R513](R509-R513-Start.md), [R514](Draft-R514/Records.md), [R515](Draft-R515/Histories.md), [R516](Draft-R516/Six.md) |
+| Can those comparisons identify a clock and a division into two parts? | [R517](Draft-R517/README.md), [R518](Draft-R518/Four.md), [R519](Draft-R519/Clocks.md) |
+| Does the same information survive repeated use or transfer? | [R520](Draft-R520/README.md), [R521](Draft-R521/README.md) |
+| Can two observers learn a shared fact without already sharing a dictionary? | [Matched totals](Draft-R521/Totals.md), [unmatched archives](R521-unmatched.md), [physical comparison](Draft-R522/Trial.md) |
+| Does a finer clock require a continuous set of transformations? | [R522 main theorem](Draft-R522/Root.md), [finite counter](Draft-R522/Witness.md), [imperfect returns](Draft-R522/Margin.md) |
+| Do the steps come from one continuous evolution? | [Sharp return threshold and the late alternative](Draft-R522/Flow.md) |
+| What physical difference does the choice of dynamics make? | [Control groups](Draft-R522/Closure.md), [two carriers](Draft-R522/Two.md), [loss and corruption](Draft-R522/Packets.md), [source cost](Draft-R522/Source.md), [arrival without a common clock](Draft-R522/Arrival.md) |
+| What does it take to build a finer clock? | [Missing phases](Draft-R523/Clock.md), [external reference](Draft-R523/Seed.md), [efficient approximations](Draft-R523/Optimal.md), [commuting pulses](Draft-R523/Word.md) |
+| What can observers agree on exactly? | [Relative labels](Draft-R523/Shared.md), [transport and loss](Draft-R523/Transfer.md), [interactive example](R523-pairs.html) |
+| How could the observer test the clock and keep its place? | [Four-carrier test](Draft-R523/Readout.md), [separate storage model](R523-storage.md) |
+| Can the One Law bound how many answers can be written? | [Calibration to all lengths](Draft-R524/Returns.md), [active test and cost of outgoing records](Draft-R524/Commands.md), [try it](R524-answers.html) |
+| Can a common past fake fresh answers? | [Prearranged inputs and live feedback](R524-source.md), [separate simulation](R524-source.py), [expected results](R524-source.txt) |
+| Can a complete movie reveal the true dynamics? | [Inverse history problem](Draft-R524/Histories.md), [dimension and errors](Draft-R524/Capacity.md), [preparation of motion](Draft-R524/Arrow.md), [test proposal](Draft-R524/Trial.md) |
+| How does an internal reader tell when the answer is ready? | [Display and reset](Draft-R524/Latch.md), [physical rates](Draft-R524/Bias.md), [direction and reset times](Draft-R524/Cycle.md), [stopped motion](Draft-R524/Stopped.md), [coherent paths](Draft-R524/Loops.md) |
+| What gives a repeated mark a consistent meaning? | [Short return test](Draft-R525/Marks.md), [error bounds and hidden resets](Draft-R525/Stability.md) |
+| Can finite comparisons fix an actual probability? | [Probability rule](Draft-R525/Probability.md), [19 calibration settings](Draft-R525/Bell.md), [interactive calculation](R525-bell.html) |
+| What changes if the reader participates? | [Feedback with identical question frequencies](Draft-R525/Feedback.md), [a finite source and archive](Draft-R525/Reader.md) |
+| What information can remain outside the readers? | [Exchange theorem](Draft-R526/Tag.md), [binary optimum](Draft-R526/Finite.md), [interactive controls](R526-angles.html) |
+| What is the best chained Bell score for a given two-qubit state? | [General theorem](Draft-R526/Free.md) and [independent searches](Draft-R526/free.txt) |
+| Is a shared record enough to force the odds? | [Perturbation test](Draft-R526/Support.md), [coherent menu](Draft-R526/Menu.md), [permanent records](Draft-R526/Order.md), [common ports](Draft-R526/Dilation.md) and [separated test](Draft-R526/Trial.md) |
+| When must both readers know what happened? | [Individual records](Draft-R527/Need.md), [replacement control](Draft-R527/Exchange.md), [shared label cost](Draft-R527/Flags.md) |
+| Can we recover the correlations from two capacities? | [Direct inverse](Draft-R527/Inverse.md), [elliptic billiards](Draft-R527/Prior.md), [unseen apparatus](Draft-R527/Extra.md) |
+| What can published measurements actually establish? | [136,007 retained ion trials and alternative completions](Draft-R527/Evidence.md) |
+| Can a quantum memory be forced to carry a readable fact? | [Proof and blind thresholds](Draft-R528/Record.md), [failure under a weaker premise](Draft-R528/Examples.md), [design](Draft-R528/Trial.md) |
+| Which hidden correlations break the classical law of error? | [Independent memories](Draft-R528/Pure.md), [sharp separable limit](Draft-R528/Sharp.md), [precedents](Draft-R528/Prior.md) |
+| How much physical storage does a shared past require? | [Exact and noisy archive bounds](Draft-R528/Archive.md) |
+| How many distinct alternatives must three readers share? | [Offset theorem](Draft-R529/Offset.md), [combined test](Draft-R529/Three.md), [change of response rule](Draft-R529/Two.md) |
+| What questions force the full cost? | [Sharp choice of questions](Draft-R529/Menu.md), [imperfect scores](Draft-R529/Joint.md), [eigenvalue bound](Draft-R529/Purity.md) |
+| How would we use real observations? | [Proposed three-reader study](Draft-R529/Trial.md), [unknown bias](Draft-R529/Unknown.md), [scoring script](Draft-R529/judge.py) |
+| Can a shared record be traced to a fresh intervention? | [Persistence theorem and counterexamples](Draft-R530/Delay.md), [proposed adaptive-history test](Draft-R530/Delay-test.md) |
+| How much must the observer doing the checking remember? | [Exact verifier cost](Draft-R530/Verifier.md), [all lengths and accuracy bound](Draft-R530/Noise.md), [imperfect question generator](R530-calibration.md) |
+| Can a complete transcript conceal that no variable record is shared? | [The three-bit counterexample](Draft-R531/Complex.md), [which apparatus matters](Draft-R531/Boundary.md) |
+| What minimum extra comparison forces a common record? | [Exact fixed schedule](Draft-R531/Repair.md), [reader errors](Draft-R531/Robust.md), [what the comparison cannot prove](Draft-R531/Origin.md) |
+| What can the order of questions establish without separate systems? | [Sharp depth and limits](Draft-R532/Histories.md) |
+| How much can a perfectly consistent story hide? | [The 511 originals](Draft-R532/Hidden.md), [purity](Draft-R532/Swap.md), [noisy comparison](Draft-R532/Audit.md), [uncalibrated readers](Draft-R532/Triangle.md) |
+| Can we trust the question source? | [A later question](Draft-R532/Late.md), [a test against the original](Draft-R532/Trial.md), [two independent preparations](Draft-R532/Protected.md) |
+| Can a system generate a fresh test of its own record? | [Ordered controls](Draft-R533/Switch.md), [deadlines](Draft-R533/Order.md), [one carrier](Draft-R533/Choice.md) |
+| Which records survived? | [An ideal equality misses](Draft-R533/Ion.md), [what remains after the same dark answer](Draft-R533/Memory.md), [sharp 9/11 threshold](Draft-R533/Seed.md) |
+| How much could a shared past conceal? | [Prior information at three levels](R533-Prior.md), [rational certificates](R533-prior.py), [checked values](R533-prior.txt) |
+| Can one count every declined trial? | [Prospective design](Where-we-stand-R533.md), [exact computation](R533-prospective.py) |
+
+## Reproduce
+
+Begin with [R533](Draft-R533/README.md), the [formal and numerical replay](R533-replay.txt) and the [external archive replay](R533-data-replay.txt). The original ETH ZIP is linked in the guide and is not redistributed. The [R532 guide](R509-R532-Start.md) records the previous checks. All files from R509 through R532 are preserved byte for byte. The combined archive was checked for local links, previous files, the new eight numerical transcripts, the R530 calibration, the R533 design and the information certificates. The separate R533 replay includes 43 formal targets. The data replay uses six transcripts from one existing archive.
+
+Local research in progress. The ETH analysis is retrospective. The proposed source and 1,000-attempt design have not been tested in a laboratory. No independent peer review of this edition is claimed.

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One more use · Bounded Observer R520</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f4ed;color:#12343b;font:16px/1.48 system-ui,sans-serif}main{max-width:1060px;margin:auto;padding:32px 26px 42px}header,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{border-bottom:1px solid #bbcac6;padding-bottom:12px;color:#536763;font-size:.85rem}h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.05;margin:.5em 0 .3em}h1{font-size:clamp(2.45rem,5.5vw,4.4rem);letter-spacing:-.04em}h2{font-size:1.65rem;margin:0 0 12px}p{margin:.55em 0 1em}.lead{max-width:74ch;font-size:1.07rem}button,input{font:inherit;cursor:pointer}button{background:transparent;border:1px solid #84998e;color:#143f43;border-radius:22px;padding:9px 15px;font-size:.89rem}button[aria-pressed=true]{background:#154b50;color:white;border-color:#154b50}button:focus-visible,input:focus-visible{outline:3px solid #dc8e27;outline-offset:3px}nav{display:flex;flex-wrap:wrap;gap:7px;margin:22px 0 15px}.grid{display:grid;grid-template-columns:1.1fr 1fr;gap:15px}section{background:white;border:1px solid #d7e0d9;border-radius:16px;padding:23px}label{font-weight:570}.control{margin:22px 0 0}input{width:100%;accent-color:#006d6b;margin:12px 0 2px;display:block}output,b,.num{font-variant-numeric:tabular-nums}output,b{color:#006661;font-weight:670}.tiny,footer{font-size:.84rem;color:#475d5b}.scale{color:#647471;font-size:.78rem}.tag{font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;font-weight:700;color:#196760;margin-bottom:10px}.bar{height:13px;border-radius:4px;background:#e7efed;margin-top:6px;overflow:hidden}.bar div{height:100%;background:#007675}#crossBar{background:#c46534}.score{margin:16px 0 12px}.result{margin-top:20px;padding:16px;border-radius:10px;background:#e4f1eb;min-height:110px}.result p{margin-bottom:0;font-size:.94rem}.result.warn{background:#fce8d4}.num{font-size:1.65rem;line-height:1.05}#path{width:100%;height:auto}svg text{font-family:system-ui,sans-serif;font-size:13px;fill:#48645e}.wide{margin-top:15px}footer{margin-top:22px}a{color:#005f5b}summary{cursor:pointer;font-weight:600}details{margin-top:15px}code{white-space:normal}hr{border:0;border-top:1px solid #d5e3df;margin:20px 0} @media(max-width:720px){.grid{grid-template-columns:1fr}main{padding:18px 14px}section{padding:17px}h1{font-size:2.7rem}.score{margin-top:10px}}
+
+@media(min-width:721px){.grid{grid-template-columns:.94fr 1.18fr}}
+input[type=checkbox]{display:inline;width:20px;height:20px;vertical-align:middle;margin:8px 6px 8px 0}
+label{font-size:.94rem}.big{font:4.2rem/1 Georgia,serif}.top{display:flex;gap:18px;align-items:center;border-bottom:1px solid #d3dfdc;padding:8px 0 14px;margin-bottom:16px}
+#bars{display:flex;height:110px;align-items:flex-end;gap:5px;border-bottom:1px solid #809b9b}
+.col{flex:1;min-width:0;border-radius:5px 5px 0 0;position:relative}.loss{background:#ae4e26}.full{background:#00726e}
+.dots{justify-content:flex-start;font-size:.8rem;margin:10px 0}.dots i{display:inline-block;border-radius:3px;width:11px;height:11px;margin-right:3px}
+#verdict{margin:8px 0 5px;font-size:1.17rem;color:#943e20}#verdict.on{color:#00685f}
+#readout{font-variant-numeric:tabular-nums;margin:0 0 10px;font-size:.91rem}
+</style></head>
+<body><main>
+<header><strong>BOUNDED OBSERVER &nbsp; / &nbsp; R520</strong><span>Calculated example · No laboratory data</span></header>
+<h1>What can one more use reveal?</h1>
+<p class="lead">One link always loses a distinction. Another keeps them all. Each link can change its hidden setting between blocks. How many uses must fit into a single block before an observer can tell the difference?</p>
+<nav aria-label="Example configurations">
+<button data-i="0">Fixed link</button><button data-i="1">Two settings</button><button data-i="2">Six-use puzzle</button><button data-i="3">Known orientation</button></nav>
+<div class="grid"><section>
+<div class="tag">01 &nbsp; What can change?</div>
+<h2>Set the limits</h2>
+<div class="control"><div class="line"><label for="k">Independent distinctions</label><output id="kd" for="k"></output></div>
+<input id="k" type="range" min="1" max="8" value="3"></div>
+<div class="control"><div class="line"><label for="a">Settings if a distinction is lost</label><output id="ad" for="a"></output></div>
+<input id="a" type="range" min="1" max="9" value="4"></div>
+<div class="control"><div class="line"><label for="b">Settings if all survive</label><output id="bd" for="b"></output></div>
+<input id="b" type="range" min="1" max="9" value="4"></div>
+<div class="control"><label><input id="known" type="checkbox">Nonnegative determinant guaranteed</label></div>
+<p class="tiny">The settings sliders set upper limits. The checkbox rules out transfers that reverse orientation. Giving the axes names does not guarantee this.</p>
+<hr>
+<div class="line"><label for="calls">Uses before the next change</label><output id="cd" for="calls"></output></div>
+<input type="range" id="calls" min="0" value="5" max="6">
+<div class="line"><button id="less">One below</button><button id="more">Reach threshold</button></div>
+</section>
+<section><div class="tag">02 &nbsp; The sharp limit</div>
+<div class="top"><strong class="big" id="n"></strong><span><strong id="label"></strong><br>under a single hidden setting, in the hardest example</span></div>
+<div id="bars" role="img"></div>
+<div class="line dots"><span><i class="loss"></i>Loss settings</span><span><i class="full"></i>Retention settings</span></div>
+<p class="tiny">Each bar is a possible hidden setting for one link. Its height gives the chance of that setting among settings of the same color. These are the two hidden models the observer must tell apart.</p>
+<div id="answer" class="result" aria-live="polite"><strong id="verdict"></strong><p id="readout"></p><p class="tiny" id="notes"></p></div>
+</section></div>
+<section class="wide"><h2>Why more data alone can fail</h2>
+<p>If every setting changes after five calls, a million five-call blocks cannot reveal the missing sixth-order comparison in the six-use puzzle. For these two links, every possible result from the shorter experiment has exactly the same probability. Keeping the setting fixed for one more call changes the answer.</p>
+<details><summary>Check the calculation</summary>
+<p>For k distinctions, with at most a loss settings and b retention settings, take the smallest of 2a, 2b, a + b − 1, 2k and k + b − 1. With a guaranteed nonnegative determinant, take the smallest of 2a, 2b, a + b − 1 and k. Call the result n.</p>
+<p>The hidden settings are numbered from 0 through n. Even and odd numbers are assigned to opposite links. Setting j receives weight “n choose j” divided by 2 to the power n − 1. The displayed difference is the absolute difference between the two expected products of one gain, measured once per use. The gain is (j − r)/(kn), with r the first loss setting, up to an overall sign. The calculation uses exact integer numerators before formatting.</p>
+<p>The finite difference identity makes every lower moment agree. The first nonzero gap is n! divided by 2 to the power n − 1 and by (kn) to the power n. This is a witness of distinguishability. Other measurements may perform better. Neither the number of blocks needed for confidence nor the cost of finding a setting are included.</p></details>
+</section>
+<footer><a href="Draft-R520/Settings.md">Proof and assumptions</a><a href="Where-we-stand-R520.md">What this changes</a><span>Daniel John Murray · 31 December 2026</span></footer>
+</main><script>
+const el=id=>document.getElementById(id), show=(id,x)=>el(id).textContent=x;
+const examples=[[3,1,1,false],[3,2,2,false],[3,4,4,false],[3,4,4,true]],keys=['k','a','b'];
+const buttons=[...document.querySelectorAll('button[data-i]')],slider=el('calls');
+function draw(reset=false){
+let values=keys.map(k=>+el(k).value), [k,a,b]=values,known=el('known').checked;
+values.push(known);buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(values.every((x,j)=>x===examples[i][j]))));
+keys.forEach((id,i)=>show(id+'d',values[i]));
+const s=Math.min(2*a,2*b,a+b-1),n=known?Math.min(s,k):Math.min(s,2*k,k+b-1);
+slider.max=n;if(reset)slider.value=Math.max(n-1,0);
+let t=+slider.value; show('n',n);show('label',n===1?'use needed':'uses needed');show('cd',t+' of '+n);
+const even=Math.floor(n/2)+1,odd=n+1-even,r=(even<=a&&odd<=b&&(known||even<=k))?0:1;
+let weights=[1n],delta=0n,labels=[];
+for(let j=1;j<=n;j++)weights.push(weights[j-1]*BigInt(n+1-j)/BigInt(j));
+const bars=el('bars');bars.replaceChildren();
+for(let j=0;j<=n;j++){
+const loss=j%2===r,bar=document.createElement('div'),prob=Number(weights[j])/2**(n-1);
+bar.className='col '+(loss?'loss':'full');bar.style.height=100*prob+'%';
+bar.title='Setting '+j+' · '+(loss?'loss':'retention')+' · '+(100*prob).toPrecision(4)+'%';labels.push(bar.title);bars.appendChild(bar);
+delta+=(loss?1n:-1n)*weights[j]*BigInt(j-r)**BigInt(t)
+}
+bars.setAttribute('aria-label',labels.join(', '));
+const den=(2n**BigInt(n-1))*BigInt(k*n)**BigInt(t);
+const gap=Math.abs(Number(delta)/Number(den));
+const seen=delta!==0n;el('verdict').classList.toggle('on',seen);el('answer').classList.toggle('warn',!seen);
+show('verdict',seen?'A measurable difference appears':'Exactly the same evidence');
+show('readout','Predicted gap in one test = '+(gap===0?'0':gap.toPrecision(5)));
+show('notes',seen?'One comparison now differs in expectation. A tiny gap can still need many blocks to resolve.':'For these links, every experiment with this many uses gives the same probabilities. No number of independent blocks will help.');
+}
+buttons.forEach((b,i)=>b.onclick=()=>{keys.forEach((key,j)=>el(key).value=examples[i][j]);el('known').checked=examples[i][3];draw(true)});
+for(const k of [...keys,'known'])el(k).oninput=()=>draw(true);
+el('more').onclick=()=>{slider.value=slider.max;draw()};el('less').onclick=()=>{slider.value=+slider.max-1;draw()};slider.oninput=()=>draw();draw(true);
+</script></body></html>

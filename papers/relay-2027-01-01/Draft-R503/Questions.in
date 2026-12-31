@@ -1,0 +1,133 @@
+import InsideKernel.Tensor
+import Mathlib.Tactic.NoncommRing
+import Mathlib.Tactic.Module
+
+open InsideKernel.Reconstruction
+
+namespace One503
+
+variable {C : Type*} [Ring C] [Algebra ℝ C] [StarRing C] [StarModule ℝ C]
+variable {S : C →ₗ[ℝ] ℝ} {A B : StarSubalgebra ℝ C}
+
+structure Faith (S : C →ₗ[ℝ] ℝ) : Prop where
+  cyc : ∀ a b, S (a * b) = S (b * a)
+  echo : ∀ a, S (star a) = S a
+  pos : ∀ a, a ≠ 0 → 0 < S (star a * a)
+
+def Across (A B : StarSubalgebra ℝ C) : Prop :=
+  ∀ a ∈ A, ∀ b ∈ B, a * b = b * a
+
+def Spans (A B : StarSubalgebra ℝ C) : Prop :=
+  ∀ x : C, x ∈ Submodule.span ℝ {z | ∃ a ∈ A, ∃ b ∈ B, z = a*b}
+
+def Seen (S : C →ₗ[ℝ] ℝ) (A B : StarSubalgebra ℝ C) : Prop :=
+  ∃ x ∈ A, ∃ y ∈ B, star x = -x ∧ star y = -y ∧ S (x*y) ≠ 0
+
+def Aligned (A B : StarSubalgebra ℝ C) : Prop :=
+  ∃ J ∈ A, J ∈ B ∧ J*J = -1 ∧ star J = -J
+
+omit [StarModule ℝ C] in
+theorem zero (H : Faith S) {d : C} (h : S (star d * d) = 0) : d = 0 := @PROOF@
+
+theorem turn (gen : Spans A B) {z : C}
+    (ca : ∀ a ∈ A, z*a=a*z) (cb : ∀ b ∈ B, z*b=b*z) (x : C) : z*x=x*z := @PROOF@
+
+omit [StarModule ℝ C] in
+theorem represent (H : Faith S) [FiniteDimensional ℝ C] (P : Submodule ℝ C) (hP : ∀ x ∈ P, star x ∈ P)
+    (g : C →ₗ[ℝ] ℝ) : ∃ j ∈ P, ∀ x ∈ P, S (j * x) = g x := @PROOF@
+
+/-- Whatever in `B` changes sign under the echo, and is seen from `A`, leaves a mark inside `A`. -/
+theorem mark (H : Faith S) (comm : Across A B) [FiniteDimensional ℝ C] {y : C} (hy : y ∈ B) (hs : star y = -y) :
+    ∃ j ∈ A, star j = -j ∧ (∀ a ∈ A, j * a = a * j) ∧ ∀ x ∈ A, S (j * x) = S (x * y) := @PROOF@
+
+theorem factor (H : Faith S) [FiniteDimensional ℝ C] (hU : Undivided A)
+    {a b : C} (ha : a ∈ A) (sb : star b = b) (cb : ∀ x ∈ A, x*b = b*x) :
+    S (a*b)*S 1 = S a * S b := @PROOF@
+
+theorem localUnit (H : Faith S) [FiniteDimensional ℝ C] (comm : Across A B)
+    (hU : Undivided A) (sees : Seen S A B) :
+    ∃ J ∈ A, J*J = -1 ∧ star J = -J ∧ ∀ a ∈ A, J*a=a*J := @PROOF@
+
+omit [StarModule ℝ C] in
+theorem shiftTrace (H : Faith S) {w z : C} {r : ℝ} (hr : 0 < r)
+    (hw : ∀ x, w*x=x*w) (sw : star w = w)
+    (h : w+w = star z*z + r • (1:C)) :
+    Faith (S.comp (LinearMap.mulLeft ℝ w)) := @PROOF@
+
+omit [StarModule ℝ C] in
+theorem reweight (H : Faith S) (s1 : 0 < S 1) {J K : C}
+    (cJ : ∀ a, J*a=a*J) (cK : ∀ a, K*a=a*K)
+    (sJ : star J = -J) (sK : star K = -K) (hJ : J*J = -1)
+    (proj : S (K*K) = S (K*J)) (sc : ∃ t : ℝ, K*K=t • (1:C))
+    (hne : J ≠ K) : Faith (S.comp (LinearMap.mulLeft ℝ (1+J*K))) := @PROOF@
+
+theorem agreement (H : Faith S) [FiniteDimensional ℝ C] (s1 : 0 < S 1)
+    (comm : Across A B) (gen : Spans A B) (ua : Undivided A) (ub : Undivided B)
+    (witness : ∀ R : C →ₗ[ℝ] ℝ, Faith R → Seen R A B) :
+    Aligned A B := @PROOF@
+
+def Visible (A B : StarSubalgebra ℝ C) : Prop :=
+  ∃ u ∈ A, ∃ v ∈ B, star u = -u ∧ star v = -v ∧
+    ∀ R : C →ₗ[ℝ] ℝ, Faith R → ∃ a ∈ A, ∃ b ∈ B,
+      star a = a ∧ star b = b ∧ R ((u*v)*(a*b)) ≠ 0
+
+theorem exchange (H : Faith S) (comm : Across A B)
+    {u a w : C} (ha : a ∈ A) (hw : w ∈ B) :
+    S ((u*a+a*u)*w) = 2 * S (u*a*w) := @PROOF@
+
+theorem visibleSeen (H : Faith S) (comm : Across A B)
+    (vis : Visible A B) : Seen S A B := @PROOF@
+
+theorem whole (H : Faith S) (comm : Across A B) (gen : Spans A B)
+    (same : Aligned A B) : Held S A B := @PROOF@
+
+theorem oneQuestion (H : Faith S) [FiniteDimensional ℝ C] (s1 : 0 < S 1)
+    (comm : Across A B) (gen : Spans A B) (ua : Undivided A) (ub : Undivided B)
+    (vis : Visible A B) : Aligned A B ∧ Held S A B := @PROOF@
+
+def State (p : C →ₗ[ℝ] ℝ) : Prop :=
+  p 1 = 1 ∧ (∀ a, p (star a) = p a) ∧ ∀ a, 0 ≤ p (star a*a)
+
+def Agrees (A B : StarSubalgebra ℝ C) (p q : C →ₗ[ℝ] ℝ) : Prop :=
+  ∀ a ∈ A, ∀ b ∈ B, star a = a → star b = b → p (a*b) = q (a*b)
+
+def Resolves (A B : StarSubalgebra ℝ C) (z : C) : Prop :=
+  ∀ p q : C →ₗ[ℝ] ℝ, State p → State q → Agrees A B p q →
+    p z = 1 → q z = -1 → False
+
+omit [StarModule ℝ C] in
+theorem sector (H : Faith S) (s1 : 0 < S 1) {z : C}
+    (sz : star z = z) (zz : z*z = 1) (hz : S z = 0) :
+    ∃ p : C →ₗ[ℝ] ℝ, State p ∧ p z = 1 ∧
+      ∀ x : C, p x = (S x + S (z*x)) / S 1 := @PROOF@
+
+theorem noOpposites (H : Faith S) [FiniteDimensional ℝ C] (s1 : 0 < S 1)
+    (comm : Across A B) (gen : Spans A B) (ua : Undivided A) (ub : Undivided B)
+    {u v : C} (hu : u ∈ A) (hv : v ∈ B) (su : star u = -u) (sv : star v = -v)
+    (uu : u*u = -1) (vv : v*v = -1) :
+    Resolves A B (u*v) ↔ Aligned A B ∧ Held S A B := @PROOF@
+
+def Fixed (p u : C) : Prop := p*u=p ∨ p*u= -p
+
+def Fine (A : StarSubalgebra ℝ C) (p u : C) : Prop :=
+  ∀ x ∈ A, star x = x → x*x = 1 → x*u=u*x → x*p=p*x → Fixed p x
+
+theorem productNonzero (H : Faith S) [FiniteDimensional ℝ C]
+    (comm : Across A B) (ua : Undivided A) {p q : C} (pa : p ∈ A) (qb : q ∈ B)
+    (ps : star p = p) (qs : star q = q) (pp : p*p=p) (qq : q*q=q)
+    (pn : p ≠ 0) (qn : q ≠ 0) : S (p*q) ≠ 0 := @PROOF@
+
+theorem localFixed {p u j : C} (fine : Fine A p u) (ja : j ∈ A) (hu : u ∈ A)
+    (sj : star j = -j) (su : star u = -u) (jj : j*j= -1) (uu : u*u= -1)
+    (cj : j*u=u*j) (cp : j*p=p*j) (pu : p*u=u*p) : Fixed p (j*u) := @PROOF@
+
+theorem oneFilter (H : Faith S) [FiniteDimensional ℝ C] (s1 : 0 < S 1)
+    (comm : Across A B) (gen : Spans A B) (ua : Undivided A) (ub : Undivided B)
+    {u v p q : C} (hu : u ∈ A) (hv : v ∈ B) (su : star u = -u) (sv : star v = -v)
+    (uu : u*u = -1) (vv : v*v = -1) (pa : p ∈ A) (qb : q ∈ B)
+    (ps : star p = p) (qs : star q = q) (pp : p*p=p) (qq : q*q=q)
+    (pn : p ≠ 0) (qn : q ≠ 0) (pu : p*u=u*p) (qv : q*v=v*q)
+    (fineA : Fine A p u) (fineB : Fine B q v) :
+    Fixed (p*q) (u*v) ↔ Aligned A B ∧ Held S A B := @PROOF@
+
+end One503

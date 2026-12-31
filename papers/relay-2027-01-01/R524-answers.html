@@ -1,0 +1,74 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What changed? · Bounded Observer R524</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ed;color:#182d33;font:16px/1.47 system-ui,sans-serif}main{max-width:1064px;padding:29px 28px 42px;margin:auto}header,footer,.line,.step{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+header,footer{font:600 12px/1.6 ui-monospace,monospace;color:#40585a;letter-spacing:1.35px;text-transform:uppercase}
+header{border-bottom:1px solid #b4bfba;padding-bottom:14px}a{color:#12625c;text-underline-offset:3px}h1,h2,p{margin:0}
+h1,h2{font:normal clamp(38px,5.6vw,66px)/1.1 Georgia,serif;letter-spacing:-.043em;margin:20px 0 9px}h2{font-size:clamp(26px,3.2vw,36px);letter-spacing:-.02em;margin:0 0 9px}
+.intro{font-size:18px;color:#3b5055;max-width:800px;margin:10px 0 23px}.controls{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+label{display:block;width:100%;font-size:14px;font-weight:600}output{float:right;font:bold 16px ui-monospace,monospace;color:#145f58}
+input{display:block;width:100%;accent-color:#006b60;margin:9px 0 0;min-height:20px}
+.board{border-radius:17px;background:#142e35;color:#fbf8ed;padding:23px 27px 24px;margin:18px 0 12px}
+.legend{color:#c0d3d1;font-size:13px}button{cursor:pointer;color:inherit;font:600 14px system-ui,sans-serif;border:1px solid #759497;background:transparent;padding:9px 14px;border-radius:24px}
+button:hover{background:#315057}button:focus-visible{outline:3px solid #ffa855}
+#film{display:grid;gap:10px;margin:20px 0 15px}.row{display:grid;grid-template-columns:124px 1fr;align-items:center;gap:10px}.seq{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:4px}
+.seq span,.seq button{font:bold 17px/34px ui-monospace,monospace;text-align:center;padding:0;border-radius:6px;min-width:0}.seq button{background:#344b52;color:#eaf4ef}
+.seq button.on{color:#183137;background:#f4f1e4}.seq button:hover{border-color:#ffba67}.row strong{font-size:14px}
+.s1 span,.orange{color:#ffc283}.s2 span,.green{color:#70e0c5}.seq span{background:#213b42}.seq span:first-child{background:none}
+#film.hidden .answer{display:none}#hint{max-width:730px;color:#cedcd9;font-size:14px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}.card{background:#fffefa;border:1px solid #d1d9d3;border-radius:14px;padding:17px 22px}
+.card h3{margin:0;font-size:15px;color:#9a4514}.card.g h3{color:#12645a}.card b{font:normal clamp(36px,4vw,52px)/1.28 Georgia,serif;letter-spacing:-1px}.card p{font-size:14px;color:#475c5e}
+.slots{display:grid;grid-template-columns:repeat(25,1fr);gap:3px;margin:11px 0 8px}.slots i{height:17px;background:#e0e6df;border-radius:3px}
+.slots .used{background:#be5c24}.slots .sent{background:repeating-linear-gradient(45deg,#b65122 0 2px,#ffeddb 2px 5px)}.g .slots .used{background:#08756a}
+.notes{padding:20px 0;max-width:890px;font-size:15px;color:#40585a}.notes p+p{margin-top:10px}footer{border-top:1px solid #b4bfba;padding-top:14px;font-size:11px;letter-spacing:.9px}
+@media(max-width:740px){main{padding:18px 14px}.board{padding:18px 13px}.controls{gap:12px}.row{display:block}.seq{margin-top:5px;gap:3px}.seq button,.seq span{font-size:14px;line-height:28px}.intro{font-size:16px}.card{padding:14px}.cards{gap:9px}.seq{grid-template-columns:repeat(var(--m),minmax(0,1fr))}header{font-size:10px}h1{margin-top:15px}.slots{gap:2px}.slots i{height:14px}.card b{font-size:29px}.card p{font-size:13px}label{font-size:13px}}
+@media(max-width:450px){.cards{grid-template-columns:1fr}.controls{display:block}.controls label+label{margin-top:10px} .card b{font-size:33px}input{margin-top:5px}.row strong{font-size:13px}.board button{font-size:13px}}
+</style></head><body><main>
+<header><span>Bounded Observer &nbsp; / &nbsp; R524</span><span>Interactive research note</span></header>
+<h1>Read the bit. Or read the change.</h1>
+<p class="intro">A sealed receiver answers fresh coin tosses. One rule puts the answer on the display. The other tells you the answer by whether the display changed. Can the lights alone tell you which rule was used?</p>
+<div class="controls">
+<label>Number of questions <output id="nt"></output><input id="steps" type="range" min="1" max="24" value="16"></label>
+<label>Old bits allowed to leave <output id="ne"></output><input id="export" type="range" min="0" max="16" value="0"></label>
+</div>
+<section class="board">
+<div class="line"><h2>One possible recording</h2><button id="hide" type="button">Hide inferred inputs</button></div>
+<p class="legend">The first light is the initial reading. Tap any light to flip it.</p>
+<div id="film"></div>
+<p id="hint">Each row below the lights gives a possible input history. Compare with your actual coin record to distinguish the rules. With fair independent coins, either rule makes every display history equally likely.</p>
+</section>
+<div class="cards" aria-live="polite">
+<div class="card"><h3>Read the new bit</h3><b id="absolute"></b> states<div id="bars" class="slots"></div><p id="explain"></p></div>
+<div class="card g"><h3>Read the change</h3><b>2</b> states<div id="one" class="slots"></div><p>One internal bit. The reader needs the preceding light. A change means 1. No change means 0.</p></div>
+</div>
+<div class="notes"><p><strong>Each block is one bit of capacity.</strong> Solid blocks stay in the receiver. Stripes mark fresh carriers that take a bit away. The first rule can use an internal queue for the early questions and an outgoing carrier for each remaining question. The schedule is fixed in advance.</p>
+<p><strong>Model assumptions.</strong> A fair initial display, independent fair commands, a fixed readout and reversible operations with no extra reset or feedback. The numbers are minimum receiver sizes for perfect performance. Neither count includes an outside reader’s notebook. This demonstration calculates consequences of a model.</p></div>
+<footer><a href="Draft-R524/Commands.md">Derivation and test</a><a href="Where-we-stand-R524.md">Research overview</a><span>31 Dec 2026 · Offline</span></footer>
+<script>
+const $=x=>document.getElementById(x);
+const bits=Array.from("0110100011101001011001011",Number);
+const steps=$('steps'),exp=$('export'),film=$('film');
+function draw(){
+ const t=+steps.value;exp.max=t;const s=+exp.value,n=t+1-s;
+ $('nt').textContent=t;$('ne').textContent=s;
+ film.style.setProperty('--n',t+1);film.style.setProperty('--m',Math.min(t+1,t>11?Math.ceil((t+1)/Math.ceil((t+1)/11)):t+1));
+ film.innerHTML='';
+ ['Lights','New bit','Change'].forEach((name,r)=>{
+  const row=document.createElement('div');row.className='row s'+r+(r?' answer':'');
+  row.innerHTML='<strong>'+name+'</strong><div class="seq"></div>';
+  for(let j=0;j<=t;j++){
+   const el=document.createElement(r?'span':'button');
+   el.textContent=r?(j===0?'·':r===1?bits[j]:bits[j]^bits[j-1]):bits[j];
+   if(!r){el.className=bits[j]?'on':'';el.setAttribute('aria-label',(j?'Reading '+j:'Initial reading')+', '+bits[j]+', flip');
+    el.onclick=()=>{bits[j]^=1;draw();film.querySelectorAll('button')[j].focus({preventScroll:true})}}
+   row.lastChild.append(el);
+  }film.append(row);
+ });
+ $('absolute').textContent=(2**n).toLocaleString('en-US');
+ $('explain').textContent=n+' bit'+(n===1?'':'s')+' inside the receiver. '+s+' sent away. The latest light gives the answer directly.';
+ function bars(id,a,b){$(id).innerHTML='<i class="used"></i>'.repeat(a)+'<i class="sent"></i>'.repeat(b)+'<i></i>'.repeat(25-a-b)}
+ bars('bars',n,s);bars('one',1,0)
+}
+steps.oninput=exp.oninput=draw;$('hide').onclick=()=>{const hide=film.classList.toggle('hidden');$('hide').textContent=hide?'Show inferred inputs':'Hide inferred inputs'};
+draw();
+</script></main></body></html>

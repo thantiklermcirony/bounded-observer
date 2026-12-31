@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When both checks pass · Bounded Observer R534</title>
+<style>
+*{box-sizing:border-box}body{background:#fcfaf5;color:#102f38;font:17px/1.48 system-ui,sans-serif;margin:0}main{max-width:900px;margin:auto;padding:32px 24px}a{color:#006457;text-underline-offset:4px}h1,h2,p{margin:0 0 14px}h1,h2{letter-spacing:-.028em;font:normal clamp(35px,6.2vw,57px)/1.1 Georgia,serif}h2{font-size:26px;margin-top:12px}header,footer{font-size:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:16px;margin-bottom:24px;border-bottom:1px solid #c6d4cf}header strong{color:#006457;text-transform:uppercase;letter-spacing:.11em}article{background:white;border:1px solid #c6d4cf;padding:24px;border-radius:12px;margin:25px 0}label{display:flex;justify-content:space-between;gap:6px;font-weight:bold;align-items:center;flex-wrap:wrap}output,td{font-variant-numeric:tabular-nums}output{font-size:22px;color:#006457}input{width:100%;margin:18px 0;accent-color:#007260;cursor:pointer}button{border:1px solid #a4beb4;border-radius:8px;color:#004d40;background:white;padding:8px 13px;font:inherit;cursor:pointer}button[aria-pressed=true],button:hover{background:#005c51;color:white}.buttons{display:flex;gap:10px;flex-wrap:wrap}#result{background:#e8f5ef;border-left:4px solid #007260;margin:20px 0;padding:15px 20px}#result.over{background:#fdf0e6;border-color:#9d492c}.cols{display:grid;grid-template-columns:1fr 1fr;gap:24px}table{border-collapse:collapse;width:100%;text-align:right;font-size:15px}td,th{padding:10px 4px;border-bottom:1px solid #d3e1db}td.hot{background:#fae5d5;color:#7b2c14}th:first-child{text-align:left}caption{font-weight:bold;text-align:left;padding-bottom:8px}small{display:block;margin:12px 0;color:#435b65}footer{border-top:1px solid #c6d4cf;border-bottom:0;padding-top:17px;margin:24px 0 0}#formula{color:#415a62;font-size:15px}p:last-child{margin-bottom:0}
+@media(max-width:720px){main{padding:19px 14px}.cols{grid-template-columns:1fr}article{padding:15px}td,th{font-size:14px}body{font-size:16px}.buttons button{font-size:14px}header{margin-bottom:18px}}
+td button{width:100%;padding:9px 0;font-size:16px}tr.hi{background:#e8f5ef}p{max-width:81ch}.strip{height:26px;border-radius:3px;overflow:hidden;display:flex;margin:6px 0 2px}.strip i{display:inline-block}.hint{color:#445d64;font-size:14px}.strong{color:#006457;font-weight:650}.row{display:flex;justify-content:space-between;gap:5px}#stats{padding:4px 0}#summary{border-top:1px solid #ccd9d6;padding-top:13px;margin-top:16px}
+</style>
+<main><header><strong>Bounded Observer &nbsp; / &nbsp; R534</strong><a href="R534-What-a-shared-past-costs.pdf">Four-page paper</a></header>
+<h1>When both checks pass</h1>
+<p>A writer sends one bit. A reader gets that bit and a question. Both already know a hint, A, B or C, that selects how to answer. Does the hint tell them anything about the experiment?</p>
+<article><h2>Choose an input and a probe</h2>
+<p>The grid shows the ideal chance of a bright answer. Inputs and probes occur equally often. Select any of the 16 cells to see how often the three hints occur.</p>
+<div class="cols"><div id="grid"></div><div id="stats" aria-live="polite"></div></div>
+<div id="result" aria-live="polite"></div>
+<p>Checking the input alone gives exactly the same hint frequencies for every row. Checking the probe alone gives the same frequencies for every column. The hint can still depend on their combination.</p>
+</article>
+<h2>How a single bit imitates the table</h2>
+<p>Each hint selects a rule. The writer sends a bit to distinguish between two answer patterns. The reader uses the probe to pick one digit of the selected pattern. A 1 gives bright and a 0 gives dark. Digits follow probe order 3, 7, 8, 13.</p>
+<div id="rules"></div>
+<div id="summary"><p id="detail"></p><p>For this example the hint carries <b>0.019553 bits</b> of information about the pair on average. If we allow the separate checks to detect a correlation, the lowest possible amount falls to <b>0.011940 bits</b>. These numbers describe an ideal mathematical model. The laboratory archive did not measure hidden hints.</p></div>
+<footer><a href="Draft-R534/Joint.md">Table and proof</a><a href="Draft-R534/Rate.md">The three rates</a><a href="Draft-R534/README.md">Research guide</a></footer>
+</main>
+<script>
+const id=s=>document.getElementById(s),labels=[3,7,8,13], P=[[9,6,6,0],[6,9,1,3],[6,1,9,3],[0,3,3,9]];
+const T=[['1110','1110','1110','0001'],['1100','1100','0011','0011'],['1010','0101','1010','0101']];
+const h={a:[16,37,37],b:[20,40,30],c:[20,30,40],d:[22,24,44],e:[10,40,40],f:[22,44,24]};
+const weights=['abca','bdeb','cefc','abca'].map(s=>Array.from(s,a=>h[a]));
+const names=['A','B','C'],colors=['#156f62','#526a9f','#ab5028'];
+const row=(i,j)=>weights[i][j],pct=(x,d=1)=>(x*100).toFixed(d)+'%';
+function bar(label,v){return '<strong>'+label+'</strong><div class="strip">'+v.map((n,k)=>'<i style="width:'+pct(n/90,8)+';background:'+colors[k]+'"></i>').join('')+'</div><div class="row hint">'+v.map((n,k)=>'<span>'+names[k]+' '+pct(n/90)+'</span>').join('')+'</div>'}
+function pick(i,j){
+ let vals=row(i,j),x=labels[i],y=labels[j];
+ document.querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',k===4*i+j?'true':'false'));
+ let mean=f=>names.map((_,k)=>labels.reduce((s,l,z)=>s+f(z)[k],0)/4);
+ id('stats').innerHTML=bar('Only input '+x,mean(z=>row(i,z)))+'<br>'+bar('Only probe '+y,mean(z=>row(z,j)))+'<br>'+bar('Input '+x+' and probe '+y,vals);
+ let hit=T.reduce((s,t,k)=>s+vals[k]*Number(t[i][j]),0);
+ id('result').innerHTML='<b>Input '+x+', probe '+y+'</b><br>With the joint hint, the reader gives a bright answer '+hit+' times in 90. That matches the target of '+P[i][j]+' in 9 exactly.';
+ id('rules').innerHTML='<table><thead><tr><th>Hint</th><th>Pattern<br>for bit 0</th><th>Pattern<br>for bit 1</th><th>Bit sent</th><th>Answer</th></tr></thead><tbody>'+T.map((t,k)=>'<tr><th style="color:'+colors[k]+'">'+names[k]+'</th><td>'+t[0]+'</td><td>'+t[3]+'</td><td>'+Number(t[i]!==t[0])+'</td><td>'+(t[i][j]==='1'?'Bright':'Dark')+'</td></tr>').join('')+'</tbody></table>';
+ id('detail').innerHTML='For this pair, the bright answers come from '+T.map((t,k)=>t[i][j]==='1'?'hint '+names[k]+' ('+vals[k]+'/90)':'').filter(Boolean).join(' and ')+'.';
+ if(!hit)id('detail').textContent='For this pair all three rules answer dark.';
+}
+id('grid').innerHTML='<table><thead><tr><th>Input</th>'+labels.map(n=>'<th>'+n+'</th>').join('')+'</tr></thead><tbody>'+P.map((r,i)=>'<tr><th>'+labels[i]+'</th>'+r.map((v,j)=>'<td><button aria-label="Input '+labels[i]+', probe '+labels[j]+'" onclick="pick('+i+','+j+')">'+v+'/9</button></td>').join('')+'</tr>').join('')+'</tbody></table><small>Rows are inputs. Columns are probes. Each cell gives the probability of a bright response.</small>';
+pick(1,2)
+</script></html>

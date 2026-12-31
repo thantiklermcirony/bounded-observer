@@ -1,0 +1,7 @@
+# A check against one bit and a shared random seed
+
+R533 exploratory extension. After the first two analyses an algebraic counterexample using a shared sign made it necessary to test a different set of directions. The 13-ray geometry and earlier global counts are known. The following cells have not yet been tabulated for this test. This is a local time record, not a public registration.
+
+Take exactly the same disjoint quartets, row filter and threshold as in Ion-plan. Use a bright preparation on 3,7,8,13 followed by a dark 6 and probe 7 or 8. Ignore the fourth result. Desired pairs of probe outcomes in preparation order are bright-bright, bright-dark, dark-bright, dark-dark. These labels follow from squared overlaps. Keep all eight cells. Report successes per cell, equal-weight and pooled accuracy and ideal prediction 29/36. Document any miss.
+
+Test the pooled null of conditional success at most 3/4 with the likelihood ratio for alternative 4/5 against 3/4. Require a factor of 100 for a nominal one-sided 1% fixed test. Report a lower sensitivity bound using the same alternative against larger null values up to 4/5. No multiple-analysis or independent-confirmation claim. For application to one bit require a uniform retained preparation independent of all shared side information and a uniform independent delayed probe, conditional on the past. The apparatus must answer using only that bit, probe and shared side information. Analyze the selection loophole even on a clear numerical pass. No claim that the archive enforces independence.

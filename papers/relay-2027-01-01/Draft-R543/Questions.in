@@ -1,0 +1,187 @@
+import Mathlib.Basic.Complex.Basic
+import Mathlib.Data.Fin.Basic
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
+
+namespace Inside543
+set_option maxRecDepth 4500
+set_option maxHeartbeats 2000000
+
+open Finset
+
+theorem real_square (u a b : ℝ) : 2*u*(a*b) ≤ a^2+u^2*b^2 := @PROOF@
+
+theorem hs_rows {I : Type*} [Fintype I] (u : ℝ) (a b : I → ℝ) :
+    2*u*(∑ i, a i*b i) ≤ (∑ i, (a i)^2) + u^2 * ∑ i, (b i)^2 := @PROOF@
+
+theorem chain_telescope {I : Type*} [Fintype I] (loss error drop : I → ℝ)
+    (x s : ℝ)
+    (step : ∀ i a, 2*a*loss i ≤ a^2*error i+drop i)
+    (start : ∑ i, loss i = 1-x) (rate : ∑ i, error i = s)
+    (spent : ∑ i, drop i ≤ 1-x^2) (a : ℝ) :
+    2*a*(1-x) ≤ a^2*s + (1-x^2) := @PROOF@
+
+theorem fraction_identity (s : ℝ) (hs : 0 ≤ s) :
+    (1+(1-s)/(1+s))^2*s = 1-((1-s)/(1+s))^2 := @PROOF@
+
+theorem overlap (s x : ℝ) (hs : 0 ≤ s)
+    (chain : ∀ a : ℝ, 2*a*(1-x) ≤ a^2*s + (1-x^2)) :
+    (1-s)/(1+s) ≤ x := @PROOF@
+
+theorem archive_bound (s x p b : ℝ) (hs : 0 ≤ s) (cap : s ≤ 1)
+    (chain : ∀ a : ℝ, 2*a*(1-x) ≤ a^2*s + (1-x^2))
+    (hs_trace : ∀ u : ℝ, 2*u*x ≤ p + u^2*b)
+    (budget : b ≤ 1) : ((1-s)/(1+s))^2 ≤ p := @PROOF@
+
+theorem exact_record (x p b : ℝ)
+    (chain : ∀ a : ℝ, 2*a*(1-x) ≤ a^2*0 + (1-x^2))
+    (hs_trace : ∀ u : ℝ, 2*u*x ≤ p + u^2*b)
+    (budget : b ≤ 1) (purity : p ≤ 1) : p = 1 := @PROOF@
+
+theorem tree_step {I J : Type*} [Fintype I] [Fintype J]
+    (z : I → J → ℝ) (before : I → ℝ)
+    (perRow : ∀ i, ∑ j, z i j ≤ before i) (b : ℝ) (prior : ∑ i, before i ≤ b) :
+    ∑ i, ∑ j, z i j ≤ b := @PROOF@
+
+theorem mean_spread (s p r : ℝ) (hs : 0 ≤ s) (clean : r ≤ 1)
+    (tested : ((1-s)/(1+s))^2 ≤ p) :
+    2*(r-p) ≤ 8*s/(1+s)^2 := @PROOF@
+
+theorem finite_wait (p q k δ : ℝ) (hr : k < 1)
+    (mix : p ≤ q + k*(1-q)) (test : 1-δ ≤ p) :
+    1-q ≤ δ/(1-k) := @PROOF@
+
+theorem alphabet_budget (d k M : ℝ) (pos : 0 < M)
+    (extreme : k*M ≤ 2*(d-k)*M) : 3*k ≤ 2*d := @PROOF@
+
+theorem saturated_dimension (d k : ℕ) (full : 3*k=2*d) (one : d=k+1) :
+    d=3 ∧ k=2 := @PROOF@
+
+theorem matched_spectra (a b c : Fin 3 → ℝ) (b0 : b 0+b 1+b 2=0)
+    (c0 : c 0+c 1+c 2=0)
+    (one : ∀ i, a i+b i+c i=0) (two : ∀ i, a i+b (i+1)+c (i+2)=0) :
+    c 0=b 1 ∧ c 1=b 2 ∧ c 2=b 0 ∧ a 0=b 2 ∧ a 1=b 0 ∧ a 2=b 1 := @PROOF@
+
+theorem three_gaps (x y z D : ℝ) (pos : 0 < D)
+    (a : x=D ∨ x= -D) (b : y=D ∨ y= -D) (c : z=D ∨ z= -D) : x+y+z ≠ 0 := @PROOF@
+
+theorem clock_ratio (x y z : ℝ) (center : x+y+z=0) :
+    (y-x)^2 + (z-y)^2 + (x-z)^2 = 3*(x^2+y^2+z^2) := @PROOF@
+
+theorem comparison_cost (M n a b c : ℕ) (length : a+b+c=n+M)
+    (x : M ≤ a) (y : M ≤ b) (z : M ≤ c) : 2*M ≤ n := @PROOF@
+
+theorem centered_cost (m n h l a b c : ℝ) (sum : a+b+c=0)
+    (aa : a+m*l ≤ n*h) (bb : b+m*l ≤ n*h) (cc : c+m*l ≤ n*h) :
+    m*l ≤ n*h := @PROOF@
+
+theorem streaming_price (m : ℕ) : (m+1)*(m+2) = m*(m+1)+2*(m+1) := @PROOF@
+
+theorem consume (m a b c : ℕ) (count : a+b+c=m) (used : 0 < a) :
+    (a-1)+b+c = m-1 ∧ m-a = (m-1)-(a-1) ∧
+      m-b = (m-1-b)+1 ∧ m-c = (m-1-c)+1 := @PROOF@
+
+theorem no_return (lo hi x y lower upper shift : ℝ)
+    (spread : x < y) (left : lo+y ≤ lower) (right : upper ≤ hi+x)
+    (retain_lo : lower ≤ lo+shift) (retain_hi : hi+shift ≤ upper) : False := @PROOF@
+
+theorem conditional_budget (declared correct bad r : ℝ)
+    (risky : correct ≤ declared-bad/3)
+    (accurate : r*declared ≤ correct) :
+    bad ≤ 3*(1-r)*declared := @PROOF@
+
+theorem record_from_squares {I J K : Type*} [Fintype I] [Fintype J] [Fintype K]
+    (a b : I → J → ℝ) (u v : K → ℝ)
+    (x s : ℝ) (hs : 0 ≤ s) (cap : s ≤ 1)
+    (loss : ∑ i, ∑ j, a i j*b i j = 1-x)
+    (err : ∑ i, ∑ j, (a i j)^2 = s)
+    (drop : ∑ i, ∑ j, (b i j)^2 ≤ 1-x^2)
+    (over : ∑ k, u k*v k = x)
+    (budget : ∑ k, (v k)^2 ≤ 1) :
+    ((1-s)/(1+s))^2 ≤ ∑ k, (u k)^2 := @PROOF@
+
+theorem clock_independent (D n u : ℝ) (dim : D=n)
+    (purity : u ≤ 1) (weight : n ≤ u*D) (pos : 0<n) : u=1 := @PROOF@
+
+theorem interval_spread (u v t : ℝ) (a : 0 ≤ t)
+    (c : 0 ≤ v) (d : v ≤ 1) (e : u = (1-t)*v+t) :
+    0 ≤ u-v ∧ u-v ≤ t := @PROOF@
+
+theorem pinched_record (p w s : ℝ) (budget : p ≤ w)
+    (test : ((1-s)/(1+s))^2 ≤ p) (hs : 0 ≤ s) :
+    1-w ≤ 4*s/(1+s)^2 := @PROOF@
+
+theorem minimal_cell (a b c n m : ℕ) (same : a+b+c=n+m)
+    (boundary : n=2*m) (x : m≤a) (y : m≤b) (z : m≤c) :
+    a=m ∧ b=m ∧ c=m := @PROOF@
+
+theorem observable_cap (s x p b : ℝ) (hs : 0 ≤ s) (cap : s ≤ 1)
+    (pos : 0 < b)
+    (chain : ∀ a : ℝ, 2*a*(1-x) ≤ a^2*s + (1-x^2))
+    (control : ∀ u : ℝ, 2*u*x ≤ p + u^2*b) :
+    ((1-s)/(1+s))^2 ≤ p*b := @PROOF@
+
+theorem eigen_mass {I : Type*} [Fintype I] (w : I → ℝ) (nn : ∀ i, 0 ≤ w i)
+    (total : ∑ i, w i=1) (j : I) (maximal : ∀ i, w i ≤ w j) :
+    ∑ i, (w i)^2 ≤ w j := @PROOF@
+
+theorem energy_pin {I : Type*} [Fintype I] (w : I → ℝ) (nn : ∀ i, 0 ≤ w i)
+    (total : ∑ i, w i=1) (j : I) (maximal : ∀ i, w i ≤ w j)
+    (pure : ∑ i, (w i)^2 = 1) : w j = 1 := @PROOF@
+
+def shift (i : Fin 3) : Fin 7 := if i=0 then 0 else if i=1 then 1 else 3
+
+theorem different_slots : ∀ i j : Fin 3, shift i = shift j → i=j := @PROOF@
+
+theorem directed_pair : ∀ i j k l : Fin 3, i ≠ j → k ≠ l →
+    shift i - shift j = shift k - shift l → i=k ∧ j=l := @PROOF@
+
+theorem translate_diff : ∀ a x y : Fin 7, (a+x)-(a+y)=x-y := @PROOF@
+
+theorem cancel_fin : ∀ a b c : Fin 7, a+c=b+c → a=b := @PROOF@
+
+theorem cell_intersection (a b : Fin 7) (i j k l : Fin 3)
+    (i1 : i ≠ j) (k1 : k ≠ l)
+    (x : a+shift i=b+shift k) (y : a+shift j=b+shift l) :
+    a=b ∧ i=k ∧ j=l := @PROOF@
+
+theorem seven_minimal (n : ℕ) (pos : 0<n) (unique : 6*n ≤ n*(n-1)) :
+    7 ≤ n := @PROOF@
+
+theorem crossed_variance {I : Type*} [Fintype I] [DecidableEq I]
+    (gram : I → I → ℝ) (variance : I → ℝ)
+    (orthogonal : ∀ i j, i ≠ j → gram i j=0)
+    (diagonal : ∀ i, gram i i=variance i) :
+    ∑ i, ∑ j, gram i j = ∑ i, variance i := @PROOF@
+
+theorem individual_bound {I : Type*} [Fintype I] (variance : I → ℝ)
+    (nn : ∀ i, 0 ≤ variance i) (s : ℝ) (limit : ∑ i, variance i ≤ s) (i : I) :
+    variance i ≤ s := @PROOF@
+
+theorem no_hidden_cancellation {I : Type*} [Fintype I] (variance : I → ℝ)
+    (nn : ∀ i, 0 ≤ variance i) (zero : ∑ i, variance i=0) (i : I) :
+    variance i=0 := @PROOF@
+
+theorem swap_pair_weight (p q : ℝ) :
+    2 * (1 + p*q - 2 * ((1+p)/2) * ((1+q)/2)) = (1-p)*(1-q) := @PROOF@
+
+theorem swap_growth (x y q : ℝ) (order : x ≤ y) (small : q ≤ 1) :
+    2*(1+x-2*y) ≤ 2*(1+x*q-2*y*((1+q)/2)) := @PROOF@
+
+theorem swap_floor (p q : ℝ) (a : p ≤ 1/3) (b : q ≤ 1/3) :
+    4/9 ≤ (1-p)*(1-q) := @PROOF@
+
+theorem swap_mismatch {I : Type*} [Fintype I] (u v : I → ℝ) :
+    (2:ℝ)*(∑ i, u i*v i) ≤ (∑ i, (u i)^2) + ∑ i, (v i)^2 := @PROOF@
+
+theorem swap_exclusion {I : Type*} [Fintype I] (coef weight : I → ℝ)
+    (floor : ∀ i, 4/9 ≤ coef i) (nonneg : ∀ i, 0 ≤ weight i)
+    (W failure : ℝ) (spectral : ∑ i, coef i*weight i ≤ 2*W^2*failure) :
+    ∑ i, weight i ≤ 9/2*W^2*failure := @PROOF@
+
+end Inside543

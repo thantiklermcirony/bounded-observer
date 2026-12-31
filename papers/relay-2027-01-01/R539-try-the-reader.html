@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What the reader can carry · Bounded Observer R539</title>
+<style>
+*{box-sizing:border-box} body{margin:0;background:#f6f5f0;color:#142e38;font:17px/1.45 system-ui,sans-serif}
+main{margin:auto;max-width:1020px;padding:24px 28px}
+nav{border-bottom:1px solid #93a6a4;display:flex;justify-content:space-between;font-size:12px;font-weight:700;letter-spacing:.11em;color:#006358;padding:8px 0 15px}
+h1,h2{font-family:Georgia,serif;line-height:1.13;font-weight:400}h1{font-size:clamp(35px,5vw,51px);margin:22px 0 8px}h2{font-size:27px;margin:0 0 10px}
+p{margin:9px 0} .lead{max-width:795px;font-size:18px}
+section{border:1px solid #cdd9d5;background:#fff;border-radius:17px;margin:21px 0;padding:23px}
+.grid{display:grid;grid-template-columns:1fr 1.04fr;gap:25px}
+button,select{font:inherit;color:#142e38;background:white;border:1px solid #7a9793;border-radius:9px;padding:7px 12px;margin:2px;cursor:pointer;min-height:43px;max-width:100%}
+button[aria-pressed=true]{background:#00665a;color:white;border-color:#00665a}
+button:hover{outline:2px solid #92b8af}button:disabled{opacity:.5;cursor:default}
+.group{padding:13px 0;border-top:1px solid #dfe7e6}.group:first-child{padding-top:0;border:0}label,.label{display:block;font-weight:700;font-size:15px;margin:0 0 5px}
+small,footer,details{color:#445f65;font-size:14px}small{display:block;margin:5px 0}
+.stats{border-radius:12px;background:#f0f6f3;padding:15px 18px}
+#count{font-size:36px;line-height:1.2;color:#00574d;font-weight:700}
+#dots{display:grid;grid-template-columns:repeat(19,1fr);gap:clamp(3px,.49vw,6px);margin:13px 0 9px}
+.dot{background:#d1ddda;border-radius:50%;aspect-ratio:1}.yes{background:#007162}
+#answer{font-weight:700;font-size:19px}.list{max-height:138px;overflow-y:auto;overflow-wrap:anywhere;color:#1b514c;font-size:15px}
+.note{border-left:4px solid #b86a24;padding-left:15px;margin:2px 0 18px}summary{cursor:pointer;font-weight:700;color:#00665a}
+a{color:#00665a}footer{margin:20px 0}
+@media(max-width:720px){.grid{grid-template-columns:1fr;gap:9px}main{padding:12px}section{padding:14px}.stats{padding:13px}button{padding:7px 11px}nav{font-size:10.5px}#count{font-size:32px}}
+
+label b{color:#00665a;float:right}input{width:100%;accent-color:#00665a;margin:9px 0 11px}
+h3{font-size:16px;margin:18px 0 4px}
+.bar{background:#d8e4df;height:12px;margin:6px 0 14px;border-radius:4px}
+.bar div{height:100%;background:#007464;border-radius:4px}
+#locked{background:#a54d2a} .v{float:right}#paths{font-size:31px;font-weight:700;color:#00665a}
+select{font-size:16px}.group{min-width:0}
+footer a{line-height:2}#plot{width:100%;display:block}
+</style>
+<main><nav><span>BOUNDED OBSERVER · R539</span><span>OFFLINE MODEL</span></nav>
+<h1>What can the reader carry?</h1>
+<p class="lead">An observer gets a stream of signals. All but one together tell it nothing about a hidden sign. Can it keep enough of the early signals to make sense of the last one?</p>
+<section class="grid">
+<div>
+<h2>Change the memory</h2>
+<label for="n">Signals in a batch <b id="nv"></b></label><input type="range" min="2" max="24" step="2" value="8" id="n">
+<label for="w">Energy span retained <b id="wv"></b></label><input type="range" min="0" max="12" step="1" value="2" id="w">
+<label for="k">Batches received <b id="kv"></b></label><input type="range" min="1" max="30" step="1" value="13" id="k">
+<svg viewBox="0 0 410 158" id="plot" role="img" aria-label="Two sample paths in an allowed band"></svg>
+<small id="walk"></small>
+</div>
+<div class="stats" aria-live="polite">
+<div id="paths"></div><small>Returning paths retained in each batch</small>
+<h3>One batch <span class="v" id="one"></span></h3><div class="bar"><div id="oneBar"></div></div>
+<h3>Fresh batches <span class="v" id="fresh"></span></h3><div class="bar"><div id="separate"></div></div>
+<h3>Shared condition <span class="v" id="same"></span></h3><div class="bar"><div id="locked"></div></div>
+<small>Best chance of guessing correctly. Each bar runs from zero to 100%. Chance guessing gives 50%.</small>
+<p id="hint"></p>
+<button id="reset">Reset example</button>
+</div>
+</section>
+<div class="note"><strong>Why can the two totals differ?</strong>
+<p>The fresh source gives a new chance of decisive evidence with each batch. In the other source, a single condition decides whether all the batches will be useful or all will be silent. The two models give identical states for any one batch.</p></div>
+<section class="grid">
+<div><h2>Change the order</h2>
+<p>Try a separate experiment with three records. No pair by itself distinguishes the two sources. A reader visits each record once.</p>
+<label for="s">Memory energy levels</label>
+<select id="s"><option>0,1</option><option>0,2</option><option>0,1,2</option><option selected>0,1,3</option><option>0,1,2,4</option></select>
+<p><small>Each bar measures the best difference in yes probabilities. A full bar means 12.5 percentage points.</small></p></div>
+<div class="stats" aria-live="polite">
+<div id="result"></div><strong id="best"></strong>
+</div></section>
+<details><summary>What is assumed?</summary>
+<p>These predictions concern two finite quantum models. Each visit respects the common phase symmetry. Fresh auxiliary systems are stationary and independent. All coherent references carried to a later visit count as memory. The first panel assumes a consecutive ladder, independent two-level energy units, and sufficient neutral storage. A usable history must return to zero without crossing the permitted band. The second panel uses three-level records and checks whether memory levels contain adjacent pairs or chains. No measurements from people or instruments enter either panel.</p></details>
+<footer><a href="R539-What-the-reader-carries.pdf">Illustrated paper</a> · <a href="Draft-R539/Rank.md">Rank theorem</a> · <a href="Draft-R539/Repeat.md">Repetition</a> · <a href="Draft-R539/Order.md">Order theorem</a></footer></main>
+<script>
+const $=s=>document.getElementById(s);
+const pct=x=>x<1&&x>.999949?'&gt;99.99%':(100*x).toFixed(2)+'%';
+function walks(n,w){
+ let counter=new Map([[0,1]]);
+ for(let i=0;i<n;i++){
+  let next=new Map();
+  for(const [d,num] of counter)for(let x of [d-1,d+1])if(Math.abs(x)<=w)next.set(x,(next.get(x)||0)+num);
+  counter=next;
+ }
+ return counter.get(0)||0;
+}
+function draw(){
+ const n=+$('n').value,w=+$('w').value,k=+$('k').value;
+ $('nv').textContent=n;$('wv').textContent=w;$('kv').textContent=k;
+ let a=walks(n,w),tot=walks(n,n),p=a/2**n,r=(1+p)/2,f=1-.5*(1-p)**k;
+ $('paths').textContent=a.toLocaleString('en-US')+' of '+tot.toLocaleString('en-US');
+ for(let [v,bar,prob] of [['one','oneBar',r],['fresh','separate',f],['same','locked',r]]){
+   $(v).innerHTML=pct(prob);$(bar).style.width=(100*prob)+'%';
+ }
+ $('hint').textContent=p===0?'The memory cannot carry even the first step. Fresh batches cannot compensate.':k===1?'One batch cannot tell the two preparation rules apart.':a===tot?'Every returning path fits. Even then a fresh batch can be inconclusive.':'Some paths leave the allowed band. A fresh batch can give the reader another chance.';
+ let scale=65/Math.max(n/2,w,1),Y=d=>78-d*scale;
+ let path=mode=>Array.from({length:n+1},(_,i)=>(8+394*i/n)+','+Y(mode?Math.min(i,n-i):i%2)).join(' ');
+ $('plot').innerHTML='<rect x="4" width="402" y="'+(Y(w)-2)+'" height="'+(4+2*w*scale)+'" rx="3" fill="#e0f0e9"/><path d="M5 78H405" stroke="#58766d" stroke-dasharray="3 3"/>'+[true,false].map(t=>'<polyline points="'+path(t)+'" stroke="'+((t?n/2:1)<=w?'#00665a':'#a54d2a')+'" fill="none" stroke-width="2.7"/>').join('');
+ $('walk').textContent='Each path moves one step per record. Green paths fit the shaded band. Rust paths leave it. '+(n===2?'Both examples coincide.':'');
+}
+function compare(){
+ const a=$('s').value.split(',').map(Number),g=d=>a.some(x=>a.includes(x+d)),t=d=>a.some(x=>a.includes(x+d)&&a.includes(x+2*d));
+ let scores={'A → B → C':!g(1)?0:t(1)?4:2*Math.SQRT2,'B → A → C':g(1)&&g(2)?4:0,'A → C → B':!g(1)||!g(2)?0:!t(1)?2*Math.SQRT2:t(2)?4:2+Math.SQRT2};
+ $('result').innerHTML=Object.entries(scores).map(([key,x])=>'<h3>'+key+'<span class="v">'+(100*x/32).toFixed(2)+' points</span></h3><div class="bar"><div style="width:'+25*x+'%"></div></div>').join('');
+ const best=Math.max(...Object.values(scores)),m=Object.values(scores).filter(x=>x===best).length;
+ $('best').textContent=best===0?'No order sees a difference.':m===3?'All three orders reach the optimum.':m===2?'Two orders reach the optimum.':'The first visit changes what is possible.';
+}
+for(let id of ['n','w','k'])$(id).oninput=draw;
+$('s').onchange=compare;$('reset').onclick=()=>{$('n').value=8;$('w').value=2;$('k').value=13;draw()};draw();compare();
+</script></html>
