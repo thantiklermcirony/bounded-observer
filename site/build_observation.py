@@ -670,14 +670,17 @@ def update(target, profile, total, count25, index, check):
         for required in ("https://github.com/thantiklermcirony/bounded-observer",
                          "records570.html", "Contributions.md", "R570",
                          "papers/marks-2027-01-02/README.md",
-                         "papers/marks-2027-01-02/Draft-R571/paper/The-Missing-Record.pdf"):
+                         "papers/marks-2027-01-02/Draft-R571/paper/The-Missing-Record.pdf",
+                         d.SCALES_PDF):
             if required not in raw:
                 raise ValueError(f"Check profile link for {required}")
+        if not any(folder + "README.md" in raw for folder in (d.SCALES, d.SCALES_DRAFT)):
+            raise ValueError("Check profile link for the R572 study guide")
         return
     if raw.count(START)!=1 or raw.count(END)!=1 or raw.index(START)>raw.index(END):
         raise ValueError(f'Expected exactly one observation panel in {target}')
     before, after = raw.split(START)[0], raw.split(END)[1]
-    before, count = re.subn(r'Ongoing research through R[0-9]+ · [0-9]+ (?:December 2026|January 2027)','Ongoing research through R571 · 2 January 2027',before)
+    before, count = re.subn(r'Ongoing research through R[0-9]+ · [0-9]+ (?:December 2026|January 2027)','Ongoing research through R572 · 2 January 2027',before)
     if count!=1:
         raise ValueError(f'Check edition heading in {target}')
     public = sum(not t['private'] for t in index['theorems'])

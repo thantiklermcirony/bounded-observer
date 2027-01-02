@@ -50,6 +50,16 @@ DRAFT571 = MARKS571 + "Draft-R571/"
 # Read current limits before the original release. Keep model context concise.
 WHOLE = [
     ("Current orientation", "README.md"),
+    ("R572 · One scale per vertex · Guide and limits", d.SCALES + "README.md"),
+    ("R572 · In plain language", d.SCALES + "Where-we-stand-R572.md"),
+    ("R572 · Technical guide", d.SCALES_DRAFT + "README.md"),
+    ("R572 · The proposed count for flat periodic meshes", d.SCALES_DRAFT + "Global.md"),
+    ("R572 · Relative scales and graph energy", d.SCALES_DRAFT + "Conformal.md"),
+    ("R572 · The four-dimensional kernel and changes of neighbours", d.SCALES_DRAFT + "Four.md"),
+    ("R572 · The three-dimensional argument", d.SCALES_DRAFT + "Three.md"),
+    ("R572 · Exact reference calculations", d.SCALES_DRAFT + "Grid.md"),
+    ("R572 · A conditional prediction for scale differences", d.SCALES_DRAFT + "Contour.md"),
+    ("R572 · Lean coverage", "proofs/relay572.md"),
     ("R571 · The Missing Record · Guide and limits", MARKS571 + "README.md"),
     ("R571 · Orientation and a fixed site count", DRAFT571 + "Local.md"),
     ("R571 · Retaining the route", DRAFT571 + "Handed.md"),
@@ -708,7 +718,8 @@ def llms_full():
     out = [f"# {d.NAME}: the key documents in one file", "",
            "> This file holds the key documents of The Bounded Observer in full, one after the other, as plain Markdown. It is for "
            "language models, and for anyone who wants to search all of it at once. "
-           f"This edition includes selected research through R571 on {d.in_words(d.CAPACITY_DAY)}. Dated studies retain their release dates. Independent review remains open.", "",
+           f"This edition includes selected research through R572 on {d.in_words(d.SCALES_DAY)}. Dated studies retain their release dates. Independent review remains open.", "",
+           f"[R572 · One scale per vertex]({d.PAGE_OF}{d.SCALES}README.md) · [Paper (PDF)]({d.PAGE_OF}{d.SCALES_PDF}) · [Proof guide]({d.PAGE_OF}proofs/relay572.md) · [Files and checks]({d.RAW}{d.SCALES_STUDIES}) · [Review files (ZIP)]({d.RAW}{d.SCALES_REVIEW})", "",
            f"[R571 · The Missing Record]({d.PAGE_OF}{MARKS571}README.md) · [Paper (PDF)]({d.PAGE_OF}{DRAFT571}paper/The-Missing-Record.pdf) · [Review files (ZIP)]({d.RAW}papers/Bounded-Observer-R571-review.zip)", "",
            f"[Browse R554–R570]({d.BASE}records570.html) · [R554–R570 study files and checks]({d.RAW}{d.CAPACITY_STUDIES}) · [Proof guide]({d.PAGE_OF}proofs/relay554.md)", "",
            f"[Browse R546–R553]({d.BASE}records553.html) · [R546–R553 study files and checks]({d.RAW}{d.FLAG_STUDIES}) · [Proof guide]({d.PAGE_OF}proofs/relay546.md)", "",

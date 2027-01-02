@@ -90,6 +90,28 @@ CAPACITY_REPORT = CAPACITY+"/Helpers.txt"
 MARKS = "papers/marks-2027-01-02"
 MARKS_TITLE = "R571 · The missing record"
 MARKS_INDEX = "registry/studies-R571.json"
+SCALES = "papers/scales-2027-01-02"
+SCALES_TITLE = "R572 · One scale per vertex"
+SCALES_INDEX = "registry/studies-R572.json"
+SCALES_GUIDE = {
+    "edge_cancellation": "Cancel a nonzero factor in the relation at the two ends of an edge.",
+    "triangle_centres": "Add the three contributions of one triangle.",
+    "area_row": "Check the factor four in the area row.",
+    "zero_sum_local": "A finite sum of nonnegative terms vanishes only if each term vanishes.",
+    "psd_cross": "Nonnegativity in every real direction forces the linear term at a zero to vanish.",
+    "primitive_kernel": "Given the local quadratic signs and global cancellation, every cross term vanishes.",
+    "cofactor_sum": "Reduce an affine cofactor sum to twice the common weighted value.",
+    "flip_negative": "Check the sign of the added square under the stated cofactor signs.",
+    "new_coordinate": "Invert the replacement of one coordinate by an affine expression.",
+    "two_covers": "Recover the periodic and nontrivial counts from two cover identities.",
+    "saturation": "If the total reaches the sum of lower bounds, each individual bound is attained.",
+    "polynomial_bound": "Bound the reference polynomial using the two assumed square bounds.",
+    "polynomial_pos": "Deduce strict positivity when the first parameter is positive.",
+    "signed_support": "Combine two signed heights with a common weight.",
+    "eliminate_vertex": "Complete the square to eliminate one intermediate vertex.",
+    "weighted_null": "A zero energy with strictly positive weights forces each difference to vanish.",
+    "long_wave": "A balanced weighted field minimizes energy against the stated correction.",
+}
 FLAGS_COPIES = {
     f"{FLAGS}/Draft-R{copy}.lean": f"{FLAGS}/Draft-R{original}.lean"
     for copy, original in (
@@ -114,7 +136,7 @@ FINITE_TITLE = f"R{FINITE_STUDIES[0]}–R{FINITE_STUDIES[-1]} · What can a fini
 FINITE_LAW = {f"{FINITE}/Draft-R{n}/{name}.lean" for n, name in (
     (364, "Exchange"), (373, "LawPair"), (380, "Frame"), (409, "Lag"),
     (410, "Routes"), (411, "Pair"))}
-RELAY_LIBRARIES = {"relay141", "relay192", "relay237", "relay252", "relay309", "relay327", "relay334", "relay363", "relay412", "relay452", "relay501", "relay546", "relay554", "relay571"}
+RELAY_LIBRARIES = {"relay141", "relay192", "relay237", "relay252", "relay309", "relay327", "relay334", "relay363", "relay412", "relay452", "relay501", "relay546", "relay554", "relay571", "relay572"}
 REPORT_LIBRARIES = RELAY_LIBRARIES | {"ranking", "return", "observation", "holding", "signal", "idalab"}
 # The R332 archive keeps the earlier study for independent replay. Verify
 # the source and its compiler report against the canonical pair in R331.
@@ -260,6 +282,10 @@ LIBS = [
      "R490–R498 examine conservation and the cost of returning a reference. "
      "R499 and R500 ask how much a report received after a decision can help on later trials. "
      "The Lean declarations cover specific implications under their own hypotheses."),
+    ("relay572", SCALES_TITLE, SCALES, "",
+     "R572 counts the positive, negative and zero directions of the Regge action near a flat periodic geometry. "
+     "Lean checks 17 algebraic implications. The geometric proof, the passage between triangulations and the "
+     "reference matrix calculations have separate written or computational arguments."),
     ("relay571", MARKS_TITLE, MARKS, "",
      "R571 asks when pairing two readings taken under the same conditions reveals a sign or a phase. "
      "Lean checks selected matrix identities, finite averages and phase calculations under explicit premises. "
@@ -293,6 +319,7 @@ PRINT = re.compile(r"^\s*#print\s+axioms\s+(\S+)")
 TOKEN = re.compile(r'/-|-/|--|"(?:[^"\\]|\\.)*"')
 BANNED = re.compile(r"\b(?:sorry|admit|native_decide|axiom)\b")
 SPECIAL = {"MapAll": "Extract statements and dependency data from the compiled environment",
+           "Draft-R572.Index": SCALES_TITLE,
            "LinkEcho": "Endpoint overlaps and the number of active crossings",
            "Audit": "Axiom report for the public declarations"}
 # Several studies have more than one module. Give the reader a way to
@@ -514,6 +541,9 @@ def scan(path, lib):
             name = ".".join(stack+[m["name"]])
             short = name.rsplit(".",1)[-1]
             summary = EXPLANATIONS.get(short,pending) if ident in STANDALONE else pending
+            if ident == "relay572":
+                need(short in SCALES_GUIDE, "Missing R572 explanation for "+name)
+                summary = SCALES_GUIDE[short]
             results.append(dict(name=name,short=short,kind=m["kind"],private="private" in m["mods"],
                                 library=ident,module=module,path=path,line=n,
                                 url=BLOB+quote(path)+"#L"+str(n),summary=summary,claims=[]))
@@ -959,6 +989,8 @@ def landing(d):
         f"**{len(d['files'])} source files · {len(rows)-private:,} public theorems and lemmas · {private} private helpers**","",
         "Find a precise statement, see which programme claims cite it, and identify its workflow or local checks. "
         "Every declaration link opens its first line. Read the premises in the source before using the result.","",
+        f"[{SCALES_TITLE}](relay572.md) · [17 supporting declarations](relay572.md#guides-and-checks) · "
+        f"[Written index theorem](../{SCALES}/Draft-R572/Global.md) · [Study index](../{SCALES_INDEX})","",
         f"[{MARKS_TITLE}](relay571.md) · [15 declarations](relay571.md#guides-and-checks) · "
         f"[Research edition](../{MARKS}/README.md) · [Study index](../{MARKS_INDEX})","",
         f"[{CAPACITY_TITLE}](relay554.md) · [17 guides and checks](relay554.md#guides-and-checks) · "
@@ -1003,6 +1035,8 @@ def landing(d):
         ("When does a composition law have an additive coordinate?", "BoundedObserver.Conditions.lawful"),
         ("What assumptions fix passage time in the rescue model?", "RescueWindow.normal_form_passage_time"),
         ("How does the One Law constrain a web of records?", "InsideKernel.Reconstruction.one_law_everywhere"),
+        ("How do two cover counts determine the periodic count?", "ReggeIndex.two_covers"),
+        ("When does zero weighted energy force every difference to vanish?", "ReggeIndex.weighted_null"),
         ("When can paired readings recover a common phase?", "Mark.matched"),
         ("Why can changing an intermediate frame leave a journey unchanged?", "Capacity.anchored"),
         ("When do different rules agree on every reachable step?", "Capacity.same_dark"),
@@ -1182,6 +1216,7 @@ def landing(d):
               "","## Find a name or topic","","Search by a name fragment, module, claim identifier or words from a source comment. "
               "These commands run from the repository root with Python 3.10 or later and no extra packages.","",
               "```sh","python proofs/build_index.py --find gravity",
+              "python proofs/build_index.py --find ReggeIndex",
               "python proofs/build_index.py --find Inside553",
               "python proofs/build_index.py --find Quality500",
               "python proofs/build_index.py --find Record308.pauli_bound",
@@ -1237,6 +1272,27 @@ def page(d,lib):
                     "The R numbers identify studies in reading order. R44 and R45 have no Lean files. "
                     "Module headings include the source folder to distinguish independent builds. "
                     "Each report records the axioms used when the study was compiled. Rebuilding this directory checks the reports against the source print lists without rerunning Lean.", ""])
+    if lib["id"]=="relay572":
+        study, = indexed_studies(SCALES, SCALES_INDEX, 572, 572, 572)
+        folder = study["working_directory"]
+        source = folder+"/Index.lean"
+        need((ROOT/src/"README.md").is_file() and len(files)==1 and files[0]["path"]==source
+             and measure_log(source)==folder+"/Index-log.txt"
+             and len(items[source])==len(SCALES_GUIDE)==17
+             and {r["name"] for r in items[source] if not r["private"]} ==
+                 {"ReggeIndex."+name for name in SCALES_GUIDE},
+             "R572 guide, source or public declaration list differs")
+        top.extend([
+            "## Guides and checks", "",
+            f"[Research edition](../{src}/README.md) · [Study guide](../{study['guide']}) · "
+            f"[Overview](../{study['overview']}) · [Replay](../{study['receipt']}) · "
+            f"[Study index](../{SCALES_INDEX}) · [Earlier study](relay571.md)", "",
+            f"Start with the [written theorem](../{folder}/Global.md). The [four-dimensional proof](../{folder}/Four.md) "
+            "supplies the geometric sign and cancellation premises used in the algebra below. "
+            f"The [reference grid](../{folder}/Grid.md) has a separate exact calculation. "
+            f"The [scale response](../{folder}/Contour.md) assumes an integration rule. "
+            "The directory compares source names with saved axiom reports. Compiling Lean is a separate step.", "",
+            "## Lean sources", ""])
     if lib["id"]=="relay571":
         study, = indexed_studies(MARKS, MARKS_INDEX, 571, 571, 571)
         source = src+"/Draft-R571/Mark.lean"
@@ -1839,7 +1895,7 @@ def page(d,lib):
         if not items[path]:
             body.append("This source has no named theorem or lemma declarations.")
             continue
-        body += ["| Declaration | "+("Guide" if lib["id"] in STANDALONE else "Source comment excerpt")+" | Ledger |",
+        body += ["| Declaration | "+("Guide" if lib["id"] in STANDALONE or lib["id"]=="relay572" else "Source comment excerpt")+" | Ledger |",
                  "| --- | --- | --- |"]
         for t in items[path]:
             cited = " · ".join(f"[{cid}](claims.md#{cid})" for cid in t["claims"])

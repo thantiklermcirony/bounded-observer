@@ -1,5 +1,11 @@
 # What follows from the law?
 
+## R572 · Which way does the action change?
+
+The [sign count](../papers/scales-2027-01-02/Draft-R572/Global.md) starts with a flat Euclidean cover, full-rank periodicity, independent squared-length variations and the Regge action with positive hinge measure times deficit. The four-dimensional argument assumes strict Delaunay. The explicit [scale field](../papers/scales-2027-01-02/Draft-R572/Conformal.md) uses that condition in both dimensions. A constant strain changes the period itself. Whether to integrate over these moduli is a separate question.
+
+The [response](../papers/scales-2027-01-02/Draft-R572/Contour.md) assumes a particular contour, a real readout of its rotated scale amplitudes and the specified norm. It predicts the variance of retained differences and the first finite-scale correction to stiffness. Reading raw edges, changing the norm or changing the measure can alter those predictions. The tests use synthetic data. Deriving the geometry, action and measurement prescription from finite observer premises remains open.
+
 ## R571 · What must the observer keep together?
 
 The [two-launch test](../papers/marks-2027-01-02/Draft-R571/Dressing.md) starts with the finite transfer of R566 and a specified family of phase interactions. The pulses and counters must share a calibration across candidate laws. Transforming the instruments along with the dynamics makes the alternatives equivalent. With unknown propagation, the paired test assumes two independent preparations conditional on the same drift, separate random settings and a nonzero matched moment. It then identifies the phase modulo a full turn. Independent sign changes can erase the signal.

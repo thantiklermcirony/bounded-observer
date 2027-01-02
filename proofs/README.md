@@ -1,8 +1,10 @@
 # Lean proof directory
 
-**2138 source files · 23,168 public theorems and lemmas · 19 private helpers**
+**2139 source files · 23,185 public theorems and lemmas · 19 private helpers**
 
 Find a precise statement, see which programme claims cite it, and identify its workflow or local checks. Every declaration link opens its first line. Read the premises in the source before using the result.
+
+[R572 · One scale per vertex](relay572.md) · [17 supporting declarations](relay572.md#guides-and-checks) · [Written index theorem](../papers/scales-2027-01-02/Draft-R572/Global.md) · [Study index](../registry/studies-R572.json)
 
 [R571 · The missing record](relay571.md) · [15 declarations](relay571.md#guides-and-checks) · [Research edition](../papers/marks-2027-01-02/README.md) · [Study index](../registry/studies-R571.json)
 
@@ -41,6 +43,8 @@ Find a precise statement, see which programme claims cite it, and identify its w
 | When does a composition law have an additive coordinate? | [`lawful`](../formal/BoundedObserver/Existence/Chart.lean#L166) |
 | What assumptions fix passage time in the rescue model? | [`normal_form_passage_time`](../formal/RescueWindow.lean#L920) |
 | How does the One Law constrain a web of records? | [`one_law_everywhere`](../papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L321) |
+| How do two cover counts determine the periodic count? | [`two_covers`](../papers/scales-2027-01-02/Draft-R572/Index.lean#L59) |
+| When does zero weighted energy force every difference to vanish? | [`weighted_null`](../papers/scales-2027-01-02/Draft-R572/Index.lean#L101) |
 | When can paired readings recover a common phase? | [`matched`](../papers/marks-2027-01-02/Draft-R571/Mark.lean#L110) |
 | Why can changing an intermediate frame leave a journey unchanged? | [`anchored`](../papers/relay-2027-01-02/Draft-R570/Capacity.lean#L31) |
 | When do different rules agree on every reachable step? | [`same_dark`](../papers/relay-2027-01-02/Draft-R570/Capacity.lean#L36) |
@@ -200,6 +204,7 @@ Find a precise statement, see which programme claims cite it, and identify its w
 | [R363–R411 · What can a finite observer establish?](relay363.md) | 137 | 1159 | 0 | [Guides and checks](relay363.md#guides-and-checks) |
 | [R412–R451 · The instrument and the observer](relay412.md) | 77 | 537 | 0 | [Guides and checks](relay412.md#guides-and-checks) |
 | [R452–R500 · Records, references and feedback](relay452.md) | 116 | 1201 | 0 | [Guides and checks](relay452.md#guides-and-checks) |
+| [R572 · One scale per vertex](relay572.md) | 1 | 17 | 0 | [Guides and checks](relay572.md#guides-and-checks) |
 | [R571 · The missing record](relay571.md) | 1 | 15 | 0 | [Guides and checks](relay571.md#guides-and-checks) |
 | [R554–R570 · How much can one sample remember?](relay554.md) | 28 | 254 | 0 | [Guides and checks](relay554.md#guides-and-checks) |
 | [R546–R553 · What must two observers be able to compare?](relay546.md) | 8 | 204 | 0 | [Guides and checks](relay546.md#guides-and-checks) |
@@ -214,6 +219,7 @@ Search by a name fragment, module, claim identifier or words from a source comme
 
 ```sh
 python proofs/build_index.py --find gravity
+python proofs/build_index.py --find ReggeIndex
 python proofs/build_index.py --find Inside553
 python proofs/build_index.py --find Quality500
 python proofs/build_index.py --find Record308.pauli_bound

@@ -65,7 +65,13 @@ FLAG_STUDIES = "registry/studies-R546-R553.json"
 CAPACITY = "papers/relay-2027-01-02/"
 CAPACITY_DAY = "2027-01-02"
 CAPACITY_STUDIES = "registry/studies-R554-R570.json"
-NEWEST = max(releases()[-1].name[-10:], PATHS_DAY, FLAGS_DAY, CAPACITY_DAY)
+SCALES = "papers/scales-2027-01-02/"
+SCALES_DAY = "2027-01-02"
+SCALES_DRAFT = SCALES + "Draft-R572/"
+SCALES_PDF = SCALES_DRAFT + "paper/One-Scale-Per-Vertex.pdf"
+SCALES_STUDIES = "registry/studies-R572.json"
+SCALES_REVIEW = "papers/Bounded-Observer-R572-review.zip"
+NEWEST = max(releases()[-1].name[-10:], PATHS_DAY, FLAGS_DAY, CAPACITY_DAY, SCALES_DAY)
 
 
 def days_in(text):
@@ -354,6 +360,7 @@ def tags(page, head):
     if page in {"index.html", "proofs.html", "papers.html", "records570.html"}:
         lines.append(f'<link rel="related" type="application/json" title="Study files and checks for R554–R570" href="{RAW}{CAPACITY_STUDIES}">')
     if page in {"index.html", "proofs.html", "papers.html"}:
+        lines.append(f'<link rel="related" type="application/json" title="Study files and checks for R572" href="{RAW}{SCALES_STUDIES}">')
         lines.append(f'<link rel="related" type="application/json" title="Study files and checks for R571" href="{RAW}registry/studies-R571.json">')
         lines.append(f'<link rel="related" type="application/json" title="Study files and checks for R546–R553" href="{RAW}{FLAG_STUDIES}">')
         lines.append(f'<link rel="related" type="application/json" title="Study files and checks for R501–R545" href="{RAW}{PATH_STUDIES}">')
@@ -402,6 +409,11 @@ def front(description):
          "subjectOf": [
              {key: main[key] for key in ("@type", "@id", "headline", "datePublished", "creativeWorkStatus", "url")}
              | {"author": {"@id": ORCID}},
+             {"@type": "DigitalDocument", "name": "One scale per vertex · R572",
+              "creativeWorkStatus": "Research draft for review", "dateModified": SCALES_DAY,
+              "url": PAGE_OF + SCALES + "README.md", "encoding": file_at(RAW + SCALES_PDF, "application/pdf")},
+             {"@type": "DigitalDocument", "name": "The Missing Record · R571",
+              "creativeWorkStatus": "Research draft for review", "url": PAGE_OF + "papers/marks-2027-01-02/README.md"},
              {"@type": "CollectionPage", "name": "What can one sample remember? · R554–R570",
               "url": BASE + "records570.html", "dateModified": CAPACITY_DAY},
              {"@type": "CollectionPage", "name": "What survives when a label is erased? · R546–R553",

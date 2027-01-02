@@ -1,5 +1,11 @@
 # Current papers
 
+**[R572 · One scale per vertex](scales-2027-01-02/README.md)** · 2 January 2027
+
+[Five-page paper](scales-2027-01-02/Draft-R572/paper/One-Scale-Per-Vertex.pdf) · [Written proof](scales-2027-01-02/Draft-R572/Global.md) · [Independent checks](scales-2027-01-02/Draft-R572/README.md) · [Download](Bounded-Observer-R572-review.zip)
+
+A periodic web with N vertices has N − 1 rising directions for the stated action under explicit geometric conditions. The first correction to the smooth scale stiffness is strictly downward in this model.
+
 **[R571 · The missing record](marks-2027-01-02/README.md)** · 2 January 2027
 
 [Five-page paper](marks-2027-01-02/Draft-R571/paper/The-Missing-Record.pdf) · [Source checks](marks-2027-01-02/Draft-R571/README.md) · [R554–R570 research edition](relay-2027-01-02/README.md) · [Read by theme](https://thantiklermcirony.github.io/bounded-observer/papers.html)

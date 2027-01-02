@@ -25,6 +25,11 @@ RECORDS412=G+record_pages.REVIEW
 RECORDS500=G+d.FEEDBACK
 RECORDS545=G+d.PATHS
 RECORDS553=G+d.FLAGS
+GUIDE572=G+d.SCALES+'README.md'
+DRAFT572=G+d.SCALES_DRAFT
+PLAIN572=G+d.SCALES+'Where-we-stand-R572.md'
+PAPER572=G+d.SCALES_PDF
+REVIEW572=d.RAW+d.SCALES_REVIEW
 MARKS571='papers/marks-2027-01-02/'
 DRAFT571=MARKS571+'Draft-R571/'
 PAPER571=G+DRAFT571+'paper/The-Missing-Record.pdf'
@@ -98,6 +103,8 @@ def quick_links():
     groups=[
         ("Start here", '<circle cx="16" cy="16" r="13"/><path d="M5 19Q14 5 26 12Q25 24 5 19Z"/><circle class="dot" cx="23" cy="11" r="3"/>', [
             (G+'docs/programme-overview.md','The programme in full'),
+            (GUIDE572,'R572 · One scale per vertex'),
+            (G+MARKS571+'README.md','R571 · The Missing Record'),
             ('records570.html','R554–R570 · Making a record'),
             ('records553.html','R546–R553 · Erasing a label'),
             (CASEBOOK,'Upstream software casebook'),
@@ -159,6 +166,8 @@ def quick_links():
             ('labs.html#tools','All labs and tools')]),
         ("Evidence", '<path d="M6 6h16M6 12h11M6 18h7M6 24h5M16 21l4 4 8-11"/><circle class="dot" cx="26" cy="6" r="3"/>', [
             ('proofs.html','Search Lean proofs'),
+            (G+'proofs/relay572.md','R572 · Proof guide'),
+            (G+'proofs/relay571.md','R571 · Proof guide'),
             (G+'proofs/relay554.md','R554–R570 · Proof guide'),
             (G+'proofs/relay546.md','R546–R553 · Proof guide'),
             (G+'proofs/relay501.md','R501–R545 · Proof guide'),
@@ -187,7 +196,8 @@ def quick_links():
         return '<ul>'+''.join('<li>'+a(url,name)+'</li>' for url,name in items)+'</ul>'
     columns=''.join(f'<section><h3><svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32">{symbol}</svg>{name}</h3>{entries(items)}</section>' for name,symbol,items in groups)
     extensions=[('labs.html#'+b['id'],b['title']) for b in cat['branches'] if b['group']=='extension']
-    data=[('llms.txt','AI guide'),(d.RAW+d.CAPACITY_STUDIES,'R554–R570 files'),(d.RAW+d.FLAG_STUDIES,'R546–R553 files'),(d.RAW+d.PATH_STUDIES,'R501–R545 files'),(d.RAW+STUDY_FILES,'R412–R500 files'),(d.RAW+'proofs/index.json','Proof index'),(d.RAW+'registry/claims.json','Claims'),(d.RAW+'observatory/catalog.json','Observatory catalogue'),(G+'CITATION.cff','Cite')]
+    data=[('llms.txt','AI guide'),(d.RAW+d.SCALES_STUDIES,'R572 files'),(d.RAW+'registry/studies-R571.json','R571 files'),
+          (d.RAW+d.CAPACITY_STUDIES,'R554–R570 files'),(d.RAW+d.FLAG_STUDIES,'R546–R553 files'),(d.RAW+d.PATH_STUDIES,'R501–R545 files'),(d.RAW+STUDY_FILES,'R412–R500 files'),(d.RAW+'proofs/index.json','Proof index'),(d.RAW+'registry/claims.json','Claims'),(d.RAW+'observatory/catalog.json','Observatory catalogue'),(G+'CITATION.cff','Cite')]
     return f"""<nav class="wrap directory" id="quick-links" aria-labelledby="walk">
 <div class="directory-head"><h2 id="walk">Quick links</h2><a href="labs.html">Visit the Observatory →</a></div>
 <div class="directory-grid">{columns}</div>
@@ -196,10 +206,10 @@ def quick_links():
 
 def home():
     body=f'''<div class="wrap"><div class="hero">
-<div><p class="over">R571 · 2 January 2027 · <a rel="author" href="{d.PROFILE}">Daniel John Murray</a></p>
+<div><p class="over">R572 · 2 January 2027 · <a rel="author" href="{d.PROFILE}">Daniel John Murray</a></p>
 <h1>What can a record <em>leave out?</em></h1>
 <p class="intro">Two possible laws agree on every reading you take. What could you change to tell them apart?</p>
-<div class="actions"><a class="button" href="#missing-record">Explore R571 <span aria-hidden="true">→</span></a><a class="jump" href="records570.html">Try R570</a></div>
+<div class="actions"><a class="button" href="#one-scale">Explore R572 <span aria-hidden="true">→</span></a><a class="jump" href="records570.html">Try R570</a></div>
 </div>
 <figure class="flag" id="switch">
 <figcaption>One step, two possible laws</figcaption>
@@ -221,7 +231,15 @@ def home():
 <a class="follow" href="{d.PROFILE}">Follow Daniel on GitHub ↗</a>
 <p><a href="{G}branches/computing/2027-01-02.md">Software updates</a> · A merged RxPY fix, a Graphiti port and a test for vanishing weights in <a href="https://github.com/nasa/SMCPy/pull/58">NASA’s SMCPy</a>. <a href="{CASEBOOK}">See the evidence</a>.</p>
 </aside>
-<nav class="strip jump-list" aria-label="On this page"><a href="#missing-record">R571</a><a href="#internal-clock">R570</a><a href="#flag-rule">The label rule</a><a href="#first-result">First theorem</a><a href="#featured-paper">Accepted article</a><a href="#forecast">Prediction</a><a href="#whole-programme">The programme</a><a href="#computing-tests">Computing</a><a href="#failed">Open tests</a><a href="#quick-links">Quick links</a></nav>
+<nav class="strip jump-list" aria-label="On this page"><a href="#one-scale">R572</a><a href="#missing-record">R571</a><a href="#internal-clock">R570</a><a href="#flag-rule">The label rule</a><a href="#first-result">First theorem</a><a href="#featured-paper">Accepted article</a><a href="#forecast">Prediction</a><a href="#whole-programme">The programme</a><a href="#computing-tests">Computing</a><a href="#failed">Open tests</a><a href="#quick-links">Quick links</a></nav>
+<section class="block feedback" id="one-scale">
+<p class="over">R572 · One scale per vertex · Draft for review</p>
+<h2>240 edges. Why only 15 directions?</h2>
+<div class="grid"><div><p>A four-dimensional model of gravity repeats a flat cell with 16 vertices and 240 edges. Vary the edge lengths. How many independent changes can we combine so that every nonzero combination raises the Regge action to second order?</p></div>
+<div><p><strong>Give each vertex a scale.</strong> Changing all scales equally keeps the cell flat. That leaves 15 relative scales. The draft argues that no larger set of independent changes passes this test.</p></div></div>
+<p>For <i>N</i> vertices per cell, the proposed count is <strong><i>N</i> − 1</strong> on flat periodic meshes in three and four dimensions. The four-dimensional argument requires a strict Delaunay mesh. Lean checks 17 supporting results. The geometric proof awaits independent review.</p>
+{links([(PAPER572,'Read the five-page paper (PDF)'),(PLAIN572,'In plain language'),(GUIDE572,'Study guide'),(DRAFT572+'Global.md','Follow the proof'),(DRAFT572+'four.txt','Check the 16-vertex example'),(G+'proofs/relay572.md','What Lean checks'),(REVIEW572,'Review files (ZIP)')])}
+</section>
 <section class="block feedback" id="missing-record">
 <p class="over">R571 · The Missing Record · Draft for review</p>
 <h2>What if both averages are zero?</h2>
@@ -759,7 +777,7 @@ def home():
     body+=block('When should you check your own map?', '<p>After five readings in a twenty-step example. The chance of an error is unchanged. More decisions now depend on the same instrument. In a separate physical model, even the time you read a distant pointer can reverse your answer.</p><br>'+links([('observer.html','Change the odds'),(G+'papers/clock-control-2026-12-20/When-the-Clocks-Cross.pdf','When the clocks cross · PDF'),('observer.html#singularity','A human singularity?'),(G+'docs/reading-order.md','All results in order')]),'current-work')
     body+=block('Which records can an observer use?', '<p>In a square lattice model the best division of whole sites costs 60 bits at tick 15. A quantum circuit can lower the cost to 57 bits. If its signals cannot travel far enough, it saves nothing.</p><br>'+links([('papers.html#boundary-cost','18 working papers'),(G+'papers/inside-2026-12-20/18-boundary/The-Cost-of-a-Boundary.pdf','The Cost of a Boundary · PDF'),(G+'papers/inside-2026-12-20/RESEARCH.md','Research map'),(G+'papers/inside-2026-12-20/CORRECTION.md','Area correction'),(G+'papers/clock-control-2026-12-20/BALANCE.md','Three-tick balance test')]),'boundary-cost')
     body+=block('Which measurement makes the difference?', '<p>In archived qubit readings, saving both inputs helped a forecast. Saving the selected bit lost that advantage. In a separate wave model, seven complete spectra decide whether two speed limits coincide.</p><br>'+links([('papers.html#measurements','21 working papers and notes'),(G+'papers/records-2026-12-20/FINDINGS.md','Findings and corrections'),(G+'papers/records-2026-12-20/CHECKS.md','Reproduce the checks')]),'measurements')
-    return shell('index','What can a record leave out?', 'Explore Daniel John Murray’s Bounded Observer research through R571. See how paired measurements reveal a difference hidden from the full energy spectrum.',body+'</div></details>')
+    return shell('index','What can a record leave out?', 'Explore Daniel John Murray’s Bounded Observer research through R572. See how relative scales on a flat periodic mesh enter a proposed count in discrete gravity.',body+'</div></details>')
 
 def observer():
     law=G+O+'formal/InsideKernel/Law.lean'
@@ -872,7 +890,9 @@ def browse(mode):
         title='Lean proof index'
         desc='Search the formal statements by name, source file, library or claim. Follow each result to its exact line in the repository.'
         body=op('Verification','Find a proof',desc)
-        body+=links([('records570.html','R554–R570 · Studies and checks'),(G+d.CAPACITY_STUDIES,'R554–R570 · File index'),('records553.html','R546–R553 · Studies and checks'),
+        body+=links([(G+'proofs/relay572.md','R572 · Proof guide'),(G+d.SCALES_STUDIES,'R572 · File index'),
+            (G+'proofs/relay571.md','R571 · Proof guide'),(G+'registry/studies-R571.json','R571 · File index'),
+            ('records570.html','R554–R570 · Studies and checks'),(G+d.CAPACITY_STUDIES,'R554–R570 · File index'),('records553.html','R546–R553 · Studies and checks'),
             (G+'proofs/relay554.md','R554–R570 · Proof guide'),
             (G+'proofs/relay546.md','R546–R553 · Proof guide'),
             (G+d.FLAG_STUDIES,'R546–R553 · File index'),
@@ -1087,6 +1107,11 @@ def detector_reading():
 
 def reading():
     body=op('Reading guide','Where to begin','Choose a question, inspect its assumptions and follow it to a proof or an open test. Dated releases retain their own wording.')
+    body+=row('R572 · One scale per vertex', '2 January 2027 · Draft for review. Which changes in a mesh raise the Regge action to second order? The proposed theorem counts the positive, negative and zero directions for flat periodic meshes in three and four dimensions, with a strict Delaunay condition in four. A separate calculation asks what a measurement of relative scales would reveal under an extra integration rule. Lean checks 17 supporting results. The geometric proof awaits independent review.', [
+        (PAPER572,'Five-page paper (PDF)'),(PLAIN572,'In plain language'),(GUIDE572,'Study guide'),(DRAFT572+'README.md','Technical guide'),(DRAFT572+'Global.md','Index theorem'),(DRAFT572+'Conformal.md','Relative scales'),
+        (DRAFT572+'Three.md','Three dimensions'),(DRAFT572+'Four.md','Four dimensions'),(DRAFT572+'Grid.md','Exact checks'),(DRAFT572+'Contour.md','Conditional prediction'),
+        (G+'proofs/relay572.md','Lean coverage'),(DRAFT572+'Index.lean','Lean source'),(DRAFT572+'Index-log.txt','Lean log'),(DRAFT572+'verify.py','Replay script'),
+        (REVIEW572,'Review files (ZIP)'),(REVIEW572+'.sha256','SHA-256')],id='one-scale')
     body+=row('R571 · The Missing Record', '2 January 2027 · Draft for review. Which readings came from the same experiment? In two finite models, keeping that link can reveal a spin convention or an interaction. The tests require calibrated measurements. Lean checks selected identities.', [
         (PAPER571,'Five-page paper (PDF)'),(G+MARKS571+'README.md','Study guide'),(G+DRAFT571+'Handed.md','Route and count'),(G+DRAFT571+'Dressing.md','Paired pulses'),(G+DRAFT571+'Mark.lean','Lean source'),(REVIEW571,'Review files (ZIP)')],id='missing-record')
     body+=row('The founding theorem', 'One exchange rule is equivalent to a finite matrix description of round trips. The formal theorem specifies the assumptions. Additional physics enters later.', [
