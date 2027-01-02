@@ -1,0 +1,70 @@
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 1.927s
+
+OK
+
+First benchmark (before adding the digits control)
+scikit-learn 1.10.0 NumPy 2.3.5
+2000 native (0.5022892327914313, 0.526805431349203) warnings 0 promoted (0.5022892327914313, 0.5268031178617185) counted (0.5022892327914313, 0.5268031178617185)
+median ms (two calls, one sort, counted) 3.947 1.037 2.257 ratio 0.46
+200000 native (nan, 0.0) warnings 15 promoted (0.5009548929309385, 0.5009184241369814) counted (0.5009548929309385, 0.5009184241369813)
+median ms (two calls, one sort, counted) 73.014 37.158 2.85 ratio 13.04
+1000000 native (nan, 0.0) warnings 15 promoted (0.4988402793974759, 0.4994746074496249) counted (0.49884027939747594, 0.49947460744962485)
+median ms (two calls, one sort, counted) 394.151 141.987 9.294 ratio 15.28
+
+Repeat benchmark with digits control
+scikit-learn 1.10.0 NumPy 2.3.5
+2000 native (0.5022892327914313, 0.526805431349203) warnings 0 promoted (0.5022892327914313, 0.5268031178617185) counted (0.5022892327914313, 0.5268031178617185)
+median ms (two calls, one sort, counted) 4.367 1.065 2.427 ratio 0.44
+200000 native (nan, 0.0) warnings 15 promoted (0.5009548929309385, 0.5009184241369814) counted (0.5009548929309385, 0.5009184241369813)
+median ms (two calls, one sort, counted) 78.453 30.765 2.53 ratio 12.16
+1000000 native (nan, 0.0) warnings 15 promoted (0.4988402793974759, 0.4994746074496249) counted (0.49884027939747594, 0.49947460744962485)
+median ms (two calls, one sort, counted) 370.948 169.093 11.4 ratio 14.83
+digits vs 8 629 tiled to 322048 native tiled (nan, 0.8434975147247314) base promoted (0.973431533006001, 0.8718187948994753) streaming tiled (0.9734315330060013, 0.8718187948994756)
+
+NumPy 2.3.5 SciPy 1.17.0
+norm -700 baseline [0.0] reference repair [4.250969973687526e-211]
+t,p -700 baseline [inf, 0.0] reference repair [3.0, 0.20483276469913345]
+norm 0 baseline [2.23606797749979] reference repair [2.23606797749979]
+t,p 0 baseline [3.0, 0.20483276469913345] reference repair [3.0, 0.20483276469913345]
+norm 700 baseline [inf] reference repair [1.1762021446749305e+211]
+t,p 700 baseline [0.0, 1.0] reference repair [3.0, 0.20483276469913345]
+
+JAX 0.12.2 Optax 0.2.9 Keras 3.16.0 jax
+norm baseline [inf] reference repair [300.0]
+gradient baseline [0.0, 0.0, 0.0, 0.0] reference repair [0.333251953125, 0.333251953125, 0.333251953125, 0.333251953125]
+unit 0.0 baseline [nan, nan] reference repair [0.0, 0.0]
+unit 0.0001 baseline [inf, inf] reference repair [0.70703125, 0.70703125]
+unit 1.0 baseline [0.70703125, 0.70703125] reference repair [0.70703125, 0.70703125]
+unit 60000.0 baseline [0.0, 0.0] reference repair [0.70703125, 0.70703125]
+clip 100.0 baseline [0.0, 0.0] reference repair [0.60009765625, 0.7998046875]
+clip 1.0 baseline [0.6000000238418579, 0.800000011920929] reference repair [0.6000000238418579, 0.800000011920929]
+clip 3.8685626227668134e+25 baseline [0.0, 0.0] reference repair [0.6000000238418579, 0.800000011920929]
+clip 0.0 baseline [0.0, 0.0] reference repair [0.0, 0.0]
+The following baseline is a manual normalize-then-rescale formula.
+two scales baseline [6.338253001141147e+29, 0.0] reference repair [6.338253001141147e+29, 3.944304526105059e-31]
+
+MLX 0.33.0 Device(cpu, 0)
+moments 64 baseline [1.0, 0.0] reference repair [1.0, 0.0]
+moments 64 baseline [0.0, 1.0] reference repair [0.0, 1.0]
+moments 70000 baseline [inf, inf] reference repair [1.0, 0.0]
+moments 70000 baseline [0.0, inf] reference repair [0.0, 1.0]
+
+torch 2.16.0+cpu transformers 5.27.1
+loss torch.float16 1.0 reference repair 3.6637359812630166e-15
+loss torch.bfloat16 nan reference repair 0.0
+loss torch.float32 0.0 reference repair 2.5002222514558525e-13
+key 60000.0 baseline [0.0, 0.0] reference repair [1.0, 1.0]
+key 1.0 baseline [1.0, 1.0] reference repair [1.0, 1.0]
+key 0.0 baseline [0.0, 0.0] reference repair [0.0, 0.0]
+
+TensorFlow 2.22.1
+global norm baseline [inf] reference repair [256.0]
+clipped baseline [nan, nan, nan, nan] reference repair [0.015625, 0.015625, 0.015625, 0.015625]
+global norm baseline [0.0] reference repair [0.0]
+clipped baseline [0.0, 0.0, 0.0, 0.0] reference repair [0.0, 0.0, 0.0, 0.0]
+global norm baseline [0.25] reference repair [0.25]
+clipped baseline [0.00390625, 0.00390625, 0.00390625, 0.00390625] reference repair [0.00390625, 0.00390625, 0.00390625, 0.00390625]
+Supplementary run on original 629 scores
+digits native original (0.973431533006001, 0.8718210458755493)
