@@ -62,7 +62,10 @@ PATH_STUDIES = "registry/studies-R501-R545.json"
 FLAGS_DAY = "2027-01-01"
 FLAGS = "papers/relay-2027-01-01b/"
 FLAG_STUDIES = "registry/studies-R546-R553.json"
-NEWEST = max(releases()[-1].name[-10:], PATHS_DAY, FLAGS_DAY)
+CAPACITY = "papers/relay-2027-01-02/"
+CAPACITY_DAY = "2027-01-02"
+CAPACITY_STUDIES = "registry/studies-R554-R570.json"
+NEWEST = max(releases()[-1].name[-10:], PATHS_DAY, FLAGS_DAY, CAPACITY_DAY)
 
 
 def days_in(text):
@@ -103,11 +106,13 @@ def changed(page):
         return "2026-12-28"
     if study and 334 <= int(study[1]) <= 362:
         return "2026-12-29"
-    if page.startswith("records553/") or page in {
-        "index.html", "project.html", "proofs.html", "claims.html", "papers.html", "labs.html",
-        "history.html", "records.html", "records553.html",
-    }:
+    if page.startswith("records553/") or page == "records553.html":
         return FLAGS_DAY
+    if page in {
+        "index.html", "project.html", "proofs.html", "claims.html", "papers.html", "labs.html",
+        "history.html", "records.html", "records570.html",
+    }:
+        return CAPACITY_DAY
     if page.startswith("records545/") or page == "records545.html":
         return PATHS_DAY
     if page.startswith("records500/") or page == "records500.html" or (study and 452 <= int(study[1]) <= 500):
@@ -233,6 +238,16 @@ def special(page):
             "description": "Titles, identifiers, standing, tests and source links of the earlier manuscripts and predictions of the "
                            "programme, as they were on 13 September 2026. The works themselves keep their own licences.",
             "distribution": {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": BASE + "library-data.json"}}}
+    if page == "records570.html":
+        return {"@type": "CollectionPage", "hasPart": [
+            {"@type": "DigitalDocument", "name": "R554–R570 study file index",
+             "encodingFormat": "application/json", "url": RAW + CAPACITY_STUDIES},
+            {"@type": "DigitalDocument", "name": "R570 · Collective records and initialized memory",
+             "creativeWorkStatus": "Research draft", "url": PAGE_OF + CAPACITY + "Draft-R570/Scale.md"},
+            {"@type": "DigitalDocument", "name": "R554–R570 study guide",
+             "url": PAGE_OF + CAPACITY + "R554-R570.md"},
+            {"@type": "DigitalDocument", "name": "R554–R570 Lean coverage",
+             "url": PAGE_OF + "proofs/relay554.md"}]}
     if page == "records553.html":
         return {"@type": "CollectionPage", "hasPart": [
             {"@type": "DigitalDocument", "name": "R546–R553 study file index",
@@ -336,6 +351,8 @@ def tags(page, head):
     if page == "index.html":
         lines.append(f'<link rel="alternate" type="text/plain" title="A guide for language models" href="{BASE}llms.txt">')
 
+    if page in {"index.html", "proofs.html", "papers.html", "records570.html"}:
+        lines.append(f'<link rel="related" type="application/json" title="Study files and checks for R554–R570" href="{RAW}{CAPACITY_STUDIES}">')
     if page in {"index.html", "proofs.html", "papers.html"}:
         lines.append(f'<link rel="related" type="application/json" title="Study files and checks for R546–R553" href="{RAW}{FLAG_STUDIES}">')
         lines.append(f'<link rel="related" type="application/json" title="Study files and checks for R501–R545" href="{RAW}{PATH_STUDIES}">')
@@ -384,6 +401,8 @@ def front(description):
          "subjectOf": [
              {key: main[key] for key in ("@type", "@id", "headline", "datePublished", "creativeWorkStatus", "url")}
              | {"author": {"@id": ORCID}},
+             {"@type": "CollectionPage", "name": "What can one sample remember? · R554–R570",
+              "url": BASE + "records570.html", "dateModified": CAPACITY_DAY},
              {"@type": "CollectionPage", "name": "What survives when a label is erased? · R546–R553",
               "url": BASE + "records553.html", "dateModified": FLAGS_DAY},
              {"@type": "DigitalDocument", "name": "Upstream software contributions",

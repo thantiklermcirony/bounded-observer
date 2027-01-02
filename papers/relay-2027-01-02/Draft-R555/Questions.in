@@ -1,0 +1,207 @@
+import Archive
+import Markers
+
+namespace Inside555
+open InsideKernel.Reconstruction Inside547 Inside553 Finset
+noncomputable section
+
+/-- Common additions may introduce a repeatable background. -/
+structure PairRead (V : Type) [AddCommMonoid V] where
+  f : V → ℝ
+  a : V → ℝ
+  r : V → V → ℝ
+  nonneg : ∀ x y, 0 ≤ r x y
+  total : ∀ x y, f x + f y = a (x+y) + r x y
+  common : ∀ x y t, r (x+t) (y+t) - r x y = r t t - r 0 0
+
+variable {V : Type} [AddCommMonoid V] (D : PairRead V)
+
+def cross (x y : V) : ℝ := (D.f (x+y) - D.f x - D.f y + D.f 0)/2
+
+def drift (x : V) : ℝ := D.f x - D.f 0 - cross D x x
+
+theorem symm_cross (x y : V) : cross D x y = cross D y x := @PROOF@
+
+theorem third (x y t : V) :
+    D.f (x+y+t) - D.f (x+y) - D.f (x+t) - D.f (y+t)
+      + D.f x + D.f y + D.f t - D.f 0 = 0 := @PROOF@
+
+theorem cross_left (x y t : V) : cross D (x+y) t = cross D x t + cross D y t := @PROOF@
+
+theorem cross_right (x y t : V) : cross D t (x+y) = cross D t x + cross D t y := @PROOF@
+
+def lin (x : V) : V →+ ℝ where
+  toFun := fun y => cross D y x
+  map_zero' := by simp [cross]
+  map_add' := fun y z => cross_left D y z x
+
+def residual : V →+ ℝ where
+  toFun := drift D
+  map_zero' := by simp [drift,cross]
+  map_add' := by
+    intro x y
+    unfold drift
+    rw [cross_left, cross_right, cross_right, symm_cross D y x]
+    unfold cross
+    ring
+
+def background : V →+ ℝ where
+  toFun := fun x => D.r x x - D.r 0 0
+  map_zero' := sub_self _
+  map_add' := by
+    intro x y
+    linarith only [D.common x x y]
+
+theorem duplicate (x : V) :
+    residual D x = 0 ↔ D.f (x+x) - D.f 0 = 4*(D.f x-D.f 0) := @PROOF@
+
+theorem split_score (x : V) :
+    D.f x = D.f 0 + residual D x + cross D x x := @PROOF@
+
+def diff (x y : V) : ℝ := cross D x x + cross D y y - 2 * cross D x y
+
+theorem doubled (x y : V) :
+    D.r (x+x) (y+y) = 2 * diff D x y + background D (x+y) + D.r 0 0 := @PROOF@
+
+theorem scale_cross (x y : V) (n : ℕ) :
+    cross D (n • x) (n • y) = (n:ℝ)^2 * cross D x y := @PROOF@
+
+theorem repeated (x y : V) (n : ℕ) :
+    D.r (n • x + n • x) (n • y + n • y) =
+      (n:ℝ)^2 * (2 * diff D x y) + n * background D (x+y) + D.r 0 0 := @PROOF@
+
+theorem positive_diff (x y : V) : 0 ≤ diff D x y := @PROOF@
+
+variable {I : Type} [Fintype I]
+
+def bundle (x : I → V) (n : I → ℕ) := ∑ i, n i • x i
+
+theorem expand (x : I → V) (m n : I → ℕ) :
+    cross D (bundle x m) (bundle x n) =
+      ∑ i, ∑ j, (m i : ℝ) * n j * cross D (x i) (x j) := @PROOF@
+
+theorem count_score (x : I → V) (n : I → ℕ) :
+    D.f (bundle x n) = D.f 0 + (∑ i, (n i : ℝ) * residual D (x i)) +
+      ∑ i, ∑ j, (n i : ℝ) * n j * cross D (x i) (x j) := @PROOF@
+
+theorem signed (x : I → V) (m n : I → ℕ) :
+    diff D (bundle x m) (bundle x n) =
+      quad (fun i j => cross D (x i) (x j)) (fun i => (m i : ℝ) - n i) := @PROOF@
+
+theorem integer_pos (x : I → V) (v : I → ℤ) :
+    0 ≤ quad (fun i j => cross D (x i) (x j)) (fun i => (v i : ℝ)) := @PROOF@
+
+theorem real_pos (x : I → V) :
+    Pos (fun i j => cross D (x i) (x j)) := @PROOF@
+
+open Classical in
+def token (i : I) : I → ℕ := fun j => if j=i then 1 else 0
+
+def unpack (p : I → ℕ) : I → ℝ := fun i => (p i : ℝ)
+
+omit [Fintype I] in
+theorem unpack_add (p q : I → ℕ) :
+    unpack (p+q) = unpack p + unpack q := @PROOF@
+
+def canonical (H : I → I → ℝ) (hp : Pos H) : PairRead (I → ℕ) where
+  f := fun p => quad H (unpack p)
+  a := fun p => quad H (unpack p) / 2
+  r := fun p q => quad H (unpack p - unpack q) / 2
+  nonneg := by
+    intro x y
+    exact div_nonneg (hp _) (by norm_num)
+  total := by
+    intro x y
+    rw [unpack_add]
+    linarith only [square_split H (unpack x) (unpack y)]
+  common := by
+    intro x y t
+    simp only [unpack_add,add_sub_add_right_eq_sub,sub_self]
+
+def Tested (H : I → I → ℝ) : Prop :=
+  ∃ P : PairRead (I → ℕ), (∀ x, 0 ≤ P.f x ∧ 0 ≤ P.a x) ∧
+    ∀ i j, cross P (token i) (token j) = H i j
+
+theorem single_pair (H : I → I → ℝ) (hp : Pos H)
+    (i j : I) :
+    cross (canonical H hp) (token i) (token j) = (H i j + H j i)/2 := @PROOF@
+
+theorem tested_iff (H : I → I → ℝ) :
+    Tested H ↔ (∀ i j, H i j = H j i) ∧ Pos H := @PROOF@
+
+variable {M : Type} [Monoid M] [StarMul M] {S : Multiset M → ℝ} {d : ℝ}
+
+def Devices (S : Multiset M → ℝ) : Prop :=
+  ∀ (k : ℕ) {I : Type} [Fintype I] (σ : I → Equiv.Perm (Fin k)) (a : I → Fin k → M),
+    Tested (fun i j => S (bag (σ i) (σ j) (a i) (a j)))
+
+theorem devices_iff : Devices S ↔ Whole S ∧ Solid S := @PROOF@
+
+theorem reconstruction (hd : 0 < d) (size : S {1} = d) :
+    (Idle (normed S d) ∧ Repeat S ∧ Devices S) ↔
+      ∃ (n : ℕ) (T : QuantumWeb M n), ∀ s, S s = (record T s).re := @PROOF@
+
+/-- The correction on undoubled lists need not vanish on integer data. -/
+def offset (x : V) : ℝ :=
+  D.a x - D.a 0 - residual D x - cross D x x / 2 + background D x / 2
+
+theorem offset_zero : offset D 0 = 0 := @PROOF@
+
+theorem parity (x t : V) : offset D (x+(t+t)) = offset D x := @PROOF@
+
+theorem divisible (x y : V) (h : x = y+y) : offset D x = 0 := @PROOF@
+
+theorem outlet (x y : V) :
+    D.r x y = D.r 0 0 + (background D x + background D y)/2 +
+      diff D x y / 2 - offset D (x+y) := @PROOF@
+
+/-- Exact finite-length constraint before taking an unbounded copy limit. -/
+theorem finite_budget (x y : V) (n : ℕ) :
+    -(n * background D (x+y) + D.r 0 0) ≤ (n:ℝ)^2 * (2 * diff D x y) := @PROOF@
+
+def intercept (f : V → ℝ) (x y t : V) :=
+  f (x+y+t) - f (x+y) - f (x+t) - f (y+t) + f x + f y + f t - f 0
+
+def increment (r : V → V → ℝ) (x y t : V) := r (x+t) (y+t) - r x y
+
+def gap (f a : V → ℝ) (r : V → V → ℝ) (x y : V) :=
+  f x + f y - a (x+y) - r x y
+
+theorem observable (f a : V → ℝ) (r : V → V → ℝ) (x y t : V) :
+    intercept f x y t = increment r (x+y) 0 t - increment r x y t
+    + gap f a r (x+y+t) t - gap f a r (x+y) 0
+    - gap f a r (x+t) (y+t) + gap f a r x y := @PROOF@
+
+def miss (f : V → ℝ) (x y : V) :=
+  2*intercept f x y y + intercept f (x+y) y y + 3*(f (y+y)-4*f y+3*f 0)
+
+theorem contrast (f : V → ℝ) (x y : V) :
+    3*(f (x+y)-f 0) - (f (x+y+y+y)-f 0) =
+      2*(f x-f 0) - 6*(f y-f 0) - miss f x y := @PROOF@
+
+theorem clean_contrast (x y : V) (h : D.f (y+y) - D.f 0 = 4*(D.f y-D.f 0)) :
+    3*(D.f (x+y)-D.f 0) - (D.f (x+y+y+y)-D.f 0) =
+      2*(D.f x-D.f 0) - 6*(D.f y-D.f 0) := @PROOF@
+
+open Inside554
+
+theorem paired_test (a b c d : Cell) (f g : V → ℝ) (x y : V)
+    (ap : f x-f 0 = a.p) (aq : f y-f 0 = a.q)
+    (bp : g x-g 0 = b.p) (bq : g y-g 0 = b.q)
+    (u : f (x+y)-f 0 = a.r 1 1) (v : g (y+x)-g 0 = b.r 1 1)
+    (s : f (x+y+y+y)-f 0 = a.r 1 3) (t : g (y+x+x+x)-g 0 = b.r 3 1)
+    (ha : 0 ≤ a.r 1 3) (hb : 0 ≤ b.r 3 1)
+    (hc : 0 ≤ c.r 1 1) (hd : 0 ≤ d.r 1 1)
+    (w : score a b c = 3/4) :
+    1/8 + (c.p+c.q)/3 ≤ rate a b c d + (miss f x y + miss g y x)/12 := @PROOF@
+
+/-- Exact cancellation of the linear part on generators suffices on lists. -/
+theorem calibrated (x : I → V) (h : ∀ i, D.f (x i + x i) - D.f 0 = 4*(D.f (x i)-D.f 0))
+    (n : I → ℕ) : D.f (bundle x n) - D.f 0 =
+      quad (fun i j => cross D (x i) (x j)) (unpack n) := @PROOF@
+
+theorem nuisance_nonneg (x : V) : 0 ≤ background D x := @PROOF@
+
+end
+end Inside555
+

@@ -1,0 +1,130 @@
+import Mathlib.Basic.Real.Basic
+import Mathlib.Algebra.BigOperators.Ring.Finset
+
+import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Data.Fintype.BigOperators
+import Mathlib.Tactic.Choose
+import Mathlib.Tactic.ByContra
+
+namespace Inside557
+open Finset
+noncomputable section
+variable {A B : Type} [Fintype A] [DecidableEq A] [DecidableEq B]
+
+def bare (H : A → A → ℝ) : ℕ → A → A → ℝ
+  | 0, x, y => if x = y then 1 else 0
+  | n+1, x, y => ∑ u, H x u * bare H n u y
+
+def liftWalk (H : A → A → ℝ) (g : A → A → B → B) :
+    ℕ → A → A → B → B → ℝ
+  | 0, x, y, i, j => if x = y ∧ i = j then 1 else 0
+  | n+1, x, y, i, j => ∑ u, H x u * liftWalk H g n u y (g x u i) j
+
+variable (H : A → A → ℝ) (g : A → A → B → B)
+
+theorem erase [Fintype B] (n : ℕ) (x y : A) (i : B) :
+    ∑ j, liftWalk H g n x y i j = bare H n x y := @PROOF@
+
+theorem passive (table : A → B)
+    (rule : ∀ x y, H x y ≠ 0 → g x y (table x) = table y)
+    (n : ℕ) (x y : A) (j : B) :
+    liftWalk H g n x y (table x) j = if table y = j then bare H n x y else 0 := @PROOF@
+
+theorem nonnegative (hp : ∀ x y, 0 ≤ H x y)
+    (n : ℕ) (x y : A) (i j : B) : 0 ≤ liftWalk H g n x y i j := @PROOF@
+
+theorem beyond (level : A → B → ℕ)
+    (budget : ∀ x y i, H x y ≠ 0 → level y (g x y i) ≤ level x i + 1)
+    (n : ℕ) (x y : A) (i j : B) (far : level x i + n < level y j) :
+    liftWalk H g n x y i j = 0 := @PROOF@
+
+theorem extend (hp : ∀ x y, 0 ≤ H x y) (n : ℕ) (x u y : A) (i j : B)
+    (edge : 0 < H x u) (tail : 0 < liftWalk H g n u y (g x u i) j) :
+    0 < liftWalk H g (n+1) x y i j := @PROOF@
+
+variable (gate : A → A → Bool → Bool)
+
+theorem split_return (n : ℕ) (x : A) :
+    bare H n x x = liftWalk H gate n x x false false +
+      liftWalk H gate n x x false true := @PROOF@
+
+theorem echo (n : ℕ) (x : A) :
+    liftWalk H gate n x x false false < bare H n x x ↔
+      0 < liftWalk H gate n x x false true := @PROOF@
+
+def mark (r : ℕ) (k : A → ℕ) (p : A → Bool) (x y : A) (b : Bool) : Bool :=
+  b ^^ ((decide (k x = r) ^^ decide (k y = r)) && p x)
+
+def dress (r : ℕ) (k : A → ℕ) (p : A → Bool) (x : A) (b : Bool) : Bool :=
+  b ^^ (decide (k x = r) && p x)
+
+variable (r : ℕ) (k : A → ℕ) (p : A → Bool)
+
+omit [Fintype A] [DecidableEq A] in
+theorem gauge (x y : A) (b : Bool) :
+    dress r k p y (mark r k p x y b) =
+      (dress r k p x b ^^ (decide (k y = r) && (p x ^^ p y))) := @PROOF@
+
+def level (r : ℕ) (k : A → ℕ) (p : A → Bool) (x : A) (b : Bool) : ℕ :=
+  let a := k x + (if p x then 0 else 1)
+  if dress r k p x b then 2*r+2-a else a
+
+def legal (x y : A) : Prop :=
+  k x ≤ r ∧ k y ≤ r ∧ k y ≤ k x + 1 ∧ k x ≤ k y + 1 ∧
+  (k x = k y ∨ p x = p y)
+
+omit [Fintype A] [DecidableEq A] in
+theorem reversible (x y : A) (b : Bool) (e : legal r k p x y) :
+    mark r k p y x (mark r k p x y b) = b := @PROOF@
+
+omit [Fintype A] [DecidableEq A] in
+theorem lipschitz (x y : A) (b : Bool) (e : legal r k p x y) :
+    level r k p y (mark r k p x y b) ≤ level r k p x b + 1 := @PROOF@
+
+theorem silent (good : ∀ x y, H x y ≠ 0 → legal r k p x y)
+    (x : A) (a : k x = 0) (c : p x = true) (hr : 0 < r)
+    (n : ℕ) (hn : n < 2*r+2) :
+    liftWalk H (mark r k p) n x x false false = bare H n x x := @PROOF@
+
+theorem prepend (hp : ∀ x y, 0 ≤ H x y) (v : ℕ → A) (b : ℕ → Bool) (n m : ℕ)
+    (target : A) (j : Bool)
+    (path : ∀ i < n, 0 < H (v i) (v (i+1)) ∧ gate (v i) (v (i+1)) (b i) = b (i+1))
+    (tail : 0 < liftWalk H gate m (v n) target (b n) j) :
+    0 < liftWalk H gate (n+m) (v 0) target (b 0) j := @PROOF@
+
+theorem witnessed (hp : ∀ x y, 0 ≤ H x y) (hr : 0 < r)
+    (u v : ℕ → A)
+    (information : ∀ i ≤ r, k (u i) = i ∧ k (v i) = i ∧ p (u i) = true ∧ p (v i) = false)
+    (steps : ∀ i < r, 0 < H (u i) (u (i+1)) ∧ 0 < H (v (i+1)) (v i))
+    (top : 0 < H (u r) (v r)) (bottom : 0 < H (v 0) (u 0)) :
+    liftWalk H (mark r k p) (2*r+2) (u 0) (u 0) false false < bare H (2*r+2) (u 0) (u 0) := @PROOF@
+
+def fixedAt (origin x : A) (b : Bool) (budget : ℕ) : Prop :=
+  ∀ n ≤ budget, ∀ j, 0 < liftWalk H gate n origin x false j → j = b
+
+theorem next_move (hp : ∀ x y, 0 ≤ H x y) (n : ℕ) (x y : A) (i j : Bool)
+    (w : 0 < liftWalk H gate (n+1) x y i j) :
+    ∃ u, 0 < H x u ∧ 0 < liftWalk H gate n u y (gate x u i) j := @PROOF@
+
+theorem append_step (hp : ∀ x y, 0 ≤ H x y) (n : ℕ) (x y z : A) (i j : Bool)
+    (path : 0 < liftWalk H gate n x y i j) (last : 0 < H y z) :
+    0 < liftWalk H gate (n+1) x z i (gate y z j) := @PROOF@
+
+def inverseEdges : Prop :=
+  ∀ x y, 0 < H x y → 0 < H y x ∧ ∀ j, gate x y (gate y x j) = j
+
+theorem propagate (hp : ∀ x y, 0 ≤ H x y) (inv : inverseEdges H gate) (s : A)
+    (n budget : ℕ) (x y : A) (i j : Bool) (path : 0 < liftWalk H gate n x y i j)
+    (unique : fixedAt H gate s x i (n+budget)) :
+    fixedAt H gate s y j budget := @PROOF@
+
+theorem finite_record (hp : ∀ x y, 0 ≤ H x y) (inv : inverseEdges H gate)
+    (s : A) (radius : ℕ) (cover : ∀ x, ∃ n ≤ radius, 0 < bare H n s x) :
+    (∀ n ≤ 2*radius+1, liftWalk H gate n s s false false = bare H n s s) ↔
+    ∃ table : A → Bool, table s = false ∧
+      ∀ x y, H x y ≠ 0 → gate x y (table x) = table y := @PROOF@
+
+end
+end Inside557
+

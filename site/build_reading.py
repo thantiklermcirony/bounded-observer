@@ -2331,7 +2331,7 @@ def top_bar(home: str, pages: str) -> str:
     here = ' aria-current="page"' if pages == "./" else ""
     return f"""<header class="bar">
 <a class="brand" href="{home}">{PROGRAMME}</a>
-<nav aria-label="Site"><a href="{pages}"{here}>This edition</a> <a href="{home}records553.html">R553</a> <a href="{home}papers.html">Reading guide</a> <a href="{REPOSITORY}">GitHub</a></nav>
+<nav aria-label="Site"><a href="{pages}"{here}>This edition</a> <a href="{home}records570.html">R570</a> <a href="{home}papers.html">Reading guide</a> <a href="{REPOSITORY}">GitHub</a></nav>
 </header>"""
 
 

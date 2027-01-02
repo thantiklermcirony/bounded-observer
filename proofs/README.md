@@ -1,8 +1,10 @@
 # Lean proof directory
 
-**2109 source files · 22,899 public theorems and lemmas · 19 private helpers**
+**2137 source files · 23,153 public theorems and lemmas · 19 private helpers**
 
 Find a precise statement, see which programme claims cite it, and identify its workflow or local checks. Every declaration link opens its first line. Read the premises in the source before using the result.
+
+[R554–R570 · How much can one sample remember?](relay554.md) · [17 guides and checks](relay554.md#guides-and-checks) · [R570 capacity argument](../papers/relay-2027-01-02/Draft-R570/Scale.md) · [Study index](../registry/studies-R554-R570.json)
 
 [R546–R553 · What must two observers be able to compare?](relay546.md) · [Eight guides and checks](relay546.md#guides-and-checks) · [R553 flag rule](../papers/relay-2027-01-01b/Draft-R553/Flags.md) · [Study index](../registry/studies-R546-R553.json)
 
@@ -37,6 +39,8 @@ Find a precise statement, see which programme claims cite it, and identify its w
 | When does a composition law have an additive coordinate? | [`lawful`](../formal/BoundedObserver/Existence/Chart.lean#L166) |
 | What assumptions fix passage time in the rescue model? | [`normal_form_passage_time`](../formal/RescueWindow.lean#L920) |
 | How does the One Law constrain a web of records? | [`one_law_everywhere`](../papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L321) |
+| Why can changing an intermediate frame leave a journey unchanged? | [`anchored`](../papers/relay-2027-01-02/Draft-R570/Capacity.lean#L31) |
+| When do different rules agree on every reachable step? | [`same_dark`](../papers/relay-2027-01-02/Draft-R570/Capacity.lean#L36) |
 | When does forgetting a tag give a finite complex trace model? | [`flag_reconstruction`](../papers/relay-2027-01-01b/Draft-R553/Archive.lean#L292) |
 | Can ordinary lists recover subtraction? | [`unsigned_reconstruction`](../papers/relay-2027-01-01b/Draft-R552/Archive.lean#L282) |
 | When do real comparisons suffice? | [`count_and_reverse`](../papers/relay-2027-01-01b/Draft-R547/Archive.lean#L900) |
@@ -193,6 +197,7 @@ Find a precise statement, see which programme claims cite it, and identify its w
 | [R363–R411 · What can a finite observer establish?](relay363.md) | 137 | 1159 | 0 | [Guides and checks](relay363.md#guides-and-checks) |
 | [R412–R451 · The instrument and the observer](relay412.md) | 77 | 537 | 0 | [Guides and checks](relay412.md#guides-and-checks) |
 | [R452–R500 · Records, references and feedback](relay452.md) | 116 | 1201 | 0 | [Guides and checks](relay452.md#guides-and-checks) |
+| [R554–R570 · How much can one sample remember?](relay554.md) | 28 | 254 | 0 | [Guides and checks](relay554.md#guides-and-checks) |
 | [R546–R553 · What must two observers be able to compare?](relay546.md) | 8 | 204 | 0 | [Guides and checks](relay546.md#guides-and-checks) |
 | [R501–R545 · What can a record tell us about the next trial?](relay501.md) | 155 | 1279 | 0 | [Guides and checks](relay501.md#guides-and-checks) |
 | [IDA · Value of an additional observation](idalab.md) | 15 | 110 | 0 | [Assumptions and replay](../apps/ida-lab/README.md) |

@@ -1,5 +1,7 @@
 # How far can a bounded observer get?
 
+**Through 2 January 2027** · [R554–R570 · From measurements to an internal clock](../papers/relay-2027-01-02/R554-R570.md) · [R546–R553 · Labels](../papers/relay-2027-01-01b/R546-R553.md) · [R501–R545 · Forecasts](../papers/relay-2027-01-01/README.md) · [R452–R500 · Interactive record tests](https://thantiklermcirony.github.io/bounded-observer/records500.html) · [Earlier reconstruction work](reconstruction-prior-work.md)
+
 **30 December 2026 · [R412–R451 · What must a record keep for the next question?](../papers/relay-2026-12-30b/README.md)**
 
 [Overview through R451](../papers/relay-2026-12-30b/Where-we-stand-R451.md) · [All 40 studies and their checks](https://thantiklermcirony.github.io/bounded-observer/records.html#records412)

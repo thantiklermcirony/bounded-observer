@@ -1,4 +1,8 @@
-# What changed through 1 January 2027
+# What changed through 2 January 2027
+
+[R554–R570](../papers/relay-2027-01-02/R554-R570.md) adds 17 studies and five papers. [254 distinct new public declarations](../proofs/relay554.md) cover selected steps. [Try the new interactive comparison](https://thantiklermcirony.github.io/bounded-observer/records570.html) or [check the source files](../papers/relay-2027-01-02/CHECKS.md). Read the [priority clarification](reconstruction-prior-work.md) with the original December reconstruction.
+
+The [software register](../branches/computing/2027-01-02.md) separates merged changes, ports and pending proposals. The [pooled ranking](../branches/computing/pooled-ranking-2027-01-01/README.md) and [range](../branches/computing/range-2027-01-01/README.md) studies now share the main edition.
 
 [R546–R553](../papers/relay-2027-01-01b/R546-R553.md) adds eight studies and 204 distinct declarations to the [proof index](../proofs/relay546.md). [R553](../papers/relay-2027-01-01b/Draft-R553/Flags.md) checks how a two-label readout constrains quantum records. The [computing register](../branches/computing/Contributions.md) records replications and who implemented each change.
 

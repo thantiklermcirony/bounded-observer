@@ -1,0 +1,13 @@
+# Where the long-walk argument already appears
+
+The general mechanism has a close precedent. Credit it explicitly. The question here is whether it applies to the specific two-block, five-link determinant in `check_stack.py`.
+
+**The closest argument.** Lohmayer and Narayanan study a four-angle joint density at leading weak coupling on a single site. A positive bare overlap mass removes the singularity in the matter term. Its high Fourier modes then lose to the gauge term. They also discuss Wilson fermions. They maximize a log weight, so their destabilizing sign is positive. For a cost to minimize the sign is negative. [Fourier criterion, Eqs. 18–21](https://arxiv.org/pdf/1305.1279#page=4), [mass dependence, Figs. 3–5 and accompanying text](https://arxiv.org/pdf/1305.1279#page=6).
+
+**An explicit crossover elsewhere.** Bringoltz obtains a negative inverse-fourth-power tail at fixed positive mass in a one-loop model with one compact direction. The crossover winding is of order the inverse dimensionless mass. The constants in that calculation refer to its dispersion relation and flavor count. They give no numerical crossover for this stack. [Appendix C, Eqs. C4–C6](https://arxiv.org/pdf/0911.0352#page=20).
+
+**A related finite fifth dimension.** Cunningham and Giedt reduce four ordinary directions to one site, use a Möbius overlap determinant and choose 64 layers. At eight colors they report a residual mass of order ten to the minus eight. Their simulations distinguish nearly massless and heavier cases. The present model retains the heavy interior in the whole-stack weight and uses five links between two blocks. The stack parameter controlling localization cannot simply be read as their physical fermion mass. [Formulation, Sec. II](https://arxiv.org/pdf/1401.0054#page=4), [simulation conclusions](https://arxiv.org/pdf/1401.0054#page=26).
+
+**Why a negative mode has a limited interpretation.** Azeyanagi, Hanada, Ünsal and Yacoby explain how closely spaced groups of eigenvalues can fall inside the fluctuations that a commuting one-loop treatment omits. Their warning applies directly to interpreting very fine structure. [Discussion around Eq. 62 and Fig. 11](https://arxiv.org/pdf/1006.0717#page=30).
+
+For this project the substantive calculation is to derive the five-link gauge factor and control the full finite-layer determinant at every real angle. A negative tail would exclude a uniform local minimum of that continuous pair functional. The behavior of a finite ensemble with freely moving, noncommuting links requires a separate test. A finite Fourier scan cannot settle the tail, and the tail alone sets no critical number of records.

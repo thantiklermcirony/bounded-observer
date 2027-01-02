@@ -1,5 +1,11 @@
 # Can a world explain the observers who live in it?
 
+**2 January 2027 · Through R570.** [Seventeen studies](../papers/relay-2027-01-02/R554-R570.md) connect three practical questions. How long can a record survive? Which measurements can a reader make together? Can the system supply the reader's memory and clock?
+
+Start at [R562](../papers/relay-2027-01-02/Draft-R562/README.md) for a sharp result on losing information, [R567](../papers/relay-2027-01-02/Draft-R567/README.md) for a conditional link to locality, or [R570](../papers/relay-2027-01-02/Draft-R570/Clock.md) for the limit of the construction. There can be enough room to run a clock even though every untouched return fails to identify the program it runs. The next physical question is what selects the response to a changed record.
+
+[Explore the example](https://thantiklermcirony.github.io/bounded-observer/records570.html) · [Reconstruction and prior work](reconstruction-prior-work.md) · [Lean checks](../proofs/relay554.md) · [Software results](../branches/computing/2027-01-02.md)
+
 **1 January 2027 · Through R553.** [Eight new studies](../papers/relay-2027-01-01b/R546-R553.md) ask how observers compare records when a label can be hidden. [Try the four-token experiment](https://thantiklermcirony.github.io/bounded-observer/records553.html), then see [which inputs matter in scientific software](../branches/computing/Contributions.md).
 
 **Previous edition through R545.** [These 45 studies](../papers/relay-2027-01-01/R501-R545.md) examine which facts can pass from one observer to another. Follow a single question through four steps.

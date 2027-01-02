@@ -1,5 +1,11 @@
 # What follows from the law?
 
+## R570 · Can an observer pay for its own clock?
+
+[The count](../papers/relay-2027-01-02/Draft-R570/Scale.md) assumes a number-preserving Gaussian input, a fixed internal dimension, fixed error and a collective reader. Its converse needs a lower fluctuation bound. Giving the reader access to separate modes changes the problem. The [clock construction](../papers/relay-2027-01-02/Draft-R570/Clock.md) adds access to eight bands, a target, a prepared input, coherent trips and specified logical couplings. It counts live storage. It leaves the physical origin, stability and renewal of these resources open.
+
+The same unmarked return data admit different responses to a marked operation. To exclude the alternative dynamics, specify which interventions and which physical interactions are available. [Formal scope](../proofs/relay554.md) · [Earlier reconstruction work](reconstruction-prior-work.md)
+
 ## R553 · The cost of forgetting a label
 
 [The proof](../papers/relay-2027-01-01b/Draft-R553/Flags.md) assumes a common scale, a quadratic journey table, access to every finite order, echo and assignment rules, idle scaling and short duplicate equalities. An ideal readout that conserves the two tagged scores, accepts identical lists completely and whose acceptance ignores tag assignment is equivalent to positivity on signed lists. The [physical calibration conditions](../papers/relay-2027-01-01b/Draft-R553/Bench.md) and [failure cases](../papers/relay-2027-01-01b/Draft-R553/Obstructions.md) are separate written results. This establishes a mathematical equivalence, leaving the physical implementation and wider dynamics open.

@@ -1,0 +1,142 @@
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.NormNum
+import Mathlib.Basic.Real.Basic
+
+namespace Inside554
+noncomputable section
+
+/-- One coincidence bin. p and q are route-exclusive marker masses.
+    r is twice the rejected score, before input normalization. -/
+structure Cell where
+  p : ℝ
+  q : ℝ
+  r : ℝ → ℝ → ℝ
+
+def rate (onlyA onlyB both neither : Cell) :=
+  (onlyA.r 1 1 + onlyB.r 1 1 + both.r 1 1 + neither.r 1 1) / 4
+
+def score (onlyA onlyB both : Cell) :=
+  (onlyA.p + both.p) + (onlyB.q + both.q)
+    - 3 * ((onlyA.q + both.q) + (onlyB.p + both.p))
+
+/-- Two one-sided contrasts with errors on the same unnormalized scale. -/
+theorem finite (a b c d : Cell) (ea eb : ℝ)
+    (ha : 2*a.p - 6*a.q ≤ 3*a.r 1 1 - a.r 1 3 + ea)
+    (hb : 2*b.q - 6*b.p ≤ 3*b.r 1 1 - b.r 3 1 + eb)
+    (hpa : 0 ≤ a.r 1 3) (hpb : 0 ≤ b.r 3 1)
+    (hpc : 0 ≤ c.r 1 1) (hpd : 0 ≤ d.r 1 1)
+    (hc : 0 ≤ c.p + c.q) :
+    2 * score a b c ≤ 12 * rate a b c d + ea + eb := @PROOF@
+
+def Quad (a : Cell) : Prop :=
+  ∃ k : ℝ, ∀ x y : ℝ, 0 ≤ x → 0 ≤ y →
+    a.r x y = a.p*x^2 + a.q*y^2 - 2*k*x*y
+
+theorem contrasts (a : Cell) (h : Quad a) :
+    3*a.r 1 1 - a.r 1 3 = 2*a.p - 6*a.q ∧
+    3*a.r 1 1 - a.r 3 1 = 2*a.q - 6*a.p := @PROOF@
+
+/-- Only the four prescribed marginals are required. No independence hypothesis. -/
+theorem eighth (a b c d : Cell) (ha : Quad a) (hb : Quad b)
+    (hpa : 0 ≤ a.r 1 3) (hpb : 0 ≤ b.r 3 1)
+    (hpc : 0 ≤ c.r 1 1) (hpd : 0 ≤ d.r 1 1) (hc : 0 ≤ c.p + c.q)
+    (ap : a.p + c.p = 9/16) (aq : a.q + c.q = 1/16)
+    (bp : b.p + c.p = 1/16) (bq : b.q + c.q = 9/16) :
+    1/8 ≤ rate a b c d := @PROOF@
+
+def exampleCell (i j : ℝ) : Cell := ⟨i^2/16, j^2/16, fun x y => (i*x-j*y)^2/16⟩
+
+theorem example_valid (i j : ℝ) :
+    Quad (exampleCell i j) ∧ ∀ x y : ℝ, 0 ≤ (exampleCell i j).r x y ∧
+    (exampleCell i j).r x y ≤ 2*((exampleCell i j).p*x^2+(exampleCell i j).q*y^2) := @PROOF@
+
+theorem sharp :
+    let a := exampleCell 3 1
+    let b := exampleCell 1 3
+    let c := exampleCell 0 0
+    let d := (⟨6/16, 6/16, fun x y => 6*(x-y)^2/16⟩ : Cell)
+    a.p+c.p = 9/16 ∧ a.q+c.q = 1/16 ∧ b.p+c.p = 1/16 ∧ b.q+c.q = 9/16 ∧
+    a.p+b.p+c.p+d.p = 1 ∧ a.q+b.q+c.q+d.q = 1 ∧ rate a b c d = 1/8 := @PROOF@
+
+/-- Exact slack. Even a retained record of the overlap matters. -/
+theorem balance (a b c d : Cell) (ha : Quad a) (hb : Quad b) :
+    12 * rate a b c d - 2 * score a b c =
+    a.r 1 3 + b.r 3 1 + 3*c.r 1 1 + 3*d.r 1 1 + 4*(c.p+c.q) := @PROOF@
+
+/-- A strict correction if both distinguished marker events coincide. -/
+theorem retained (a b c d : Cell) (ha : Quad a) (hb : Quad b)
+    (hpa : 0 ≤ a.r 1 3) (hpb : 0 ≤ b.r 3 1)
+    (hpc : 0 ≤ c.r 1 1) (hpd : 0 ≤ d.r 1 1)
+    (margins : score a b c = 3/4) :
+    1/8 + (c.p+c.q)/3 ≤ rate a b c d := @PROOF@
+
+theorem middle_valid :
+    let d := (⟨6/16, 6/16, fun x y => 6*(x-y)^2/16⟩ : Cell)
+    Quad d ∧ ∀ x y : ℝ, 0 ≤ d.r x y ∧
+      d.r x y ≤ 2*(d.p*x^2+d.q*y^2) := @PROOF@
+
+/-! What can break when only marginal scores are quadratic?
+    All rejection entries in this section use units of 1/32. -/
+namespace Marginal
+
+def a (x y : ℝ) := (3*x-y)^2
+
+def b (x y : ℝ) := (x-3*y)^2
+
+def t (k x y : ℝ) := 16*(x^2+y^2) - 2*(3+k)*x*y
+
+def overlap (x y : ℝ) := min (a x y) (b x y)
+
+def Valid (x y u v w z : ℝ) : Prop :=
+  (0 ≤ u ∧ u ≤ 16*x^2) ∧ (0 ≤ v ∧ v ≤ 2*(x^2+y^2)) ∧
+  (0 ≤ w ∧ w ≤ 14*(x^2+y^2)) ∧ (0 ≤ z ∧ z ≤ 16*y^2)
+
+theorem half (x y k : ℝ) (hy : 0 ≤ y) (hxy : y ≤ x)
+    (hk : 0 ≤ k) (hk2 : k^2 ≤ 105) :
+    Valid x y (a x y - b x y) (b x y) (t k x y - a x y) 0 := @PROOF@
+
+theorem lossless (x y k : ℝ) (hx : 0 ≤ x) (hy : 0 ≤ y)
+    (hk : 0 ≤ k) (hk2 : k^2 ≤ 105) :
+    let v := overlap x y
+    Valid x y (a x y - v) v (t k x y - a x y - b x y + v) (b x y - v) := @PROOF@
+
+theorem marginals (x y k v : ℝ) :
+    let u := a x y - v
+    let w := t k x y - a x y - b x y + v
+    let z := b x y - v
+    u+v = a x y ∧ v+z = b x y ∧ w+z = 7*x^2+15*y^2-2*k*x*y ∧
+    u+w = 15*x^2+7*y^2-2*k*x*y ∧ u+v+w+z = t k x y := @PROOF@
+
+theorem counter :
+    t 10 1 1 / 64 = 3/32 ∧ t 10 1 1 / 64 < 1/8 ∧
+    (∀ x y : ℝ, 0 ≤ x → 0 ≤ y →
+      let v := overlap x y
+      Valid x y (a x y - v) v (t 10 x y - a x y - b x y + v) (b x y - v)) := @PROOF@
+
+end Marginal
+
+/-- One extra statistic can determine all four joint readings. -/
+def mix (w x y z : ℝ) := y + z - w - x
+
+theorem recover (w x y z a b c d : ℝ) :
+    w*a+x*b+y*c+z*d =
+    z*(a+b+c+d)+(w-z)*(a+c)+(x-z)*(b+c)+mix w x y z*c := @PROOF@
+
+theorem complete (w x y z a b c d i j k l : ℝ)
+    (h : mix w x y z ≠ 0) (ht : a+b+c+d = i+j+k+l)
+    (ha : a+c = i+k) (hb : b+c = j+k)
+    (hs : w*a+x*b+y*c+z*d = w*i+x*j+y*k+z*l) :
+    a=i ∧ b=j ∧ c=k ∧ d=l := @PROOF@
+
+/-- Same unit total and half marginals, all mass on opposite pairs of cells. -/
+theorem blind (w x y z : ℝ) (h : mix w x y z = 0) :
+    w*(1/2)+x*(1/2)+y*0+z*0 = w*0+x*0+y*(1/2)+z*(1/2) := @PROOF@
+
+theorem parity (a b c : ℝ) :
+    mix 1 1 0 0 = -2 ∧
+    2*a = (a+b)+(a+c)-(b+c) ∧ 2*b = (a+b)+(b+c)-(a+c) := @PROOF@
+
+
+end
+end Inside554

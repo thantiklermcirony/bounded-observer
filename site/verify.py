@@ -212,6 +212,7 @@ def validate():
                 scripts=re.findall(r'<script\b[^>]*>.*?</script>',file.read_text(encoding='utf8'),re.S|re.I)
                 assert scripts and all(tag in mirror for tag in scripts),path
                 assert f'../../records.html#{code}' in mirror and f'{records.name}/{path}' in mirror,path
+    run('branches/computing/weight_recovery.py')
     run('branches/computing/memory.py')
     run('branches/computing/distinguish.py')
     run('branches/computing/revisions.py')
@@ -223,6 +224,8 @@ def validate():
     run('site/build_records500.py','--check')
     run('site/build_records545.py','--check')
     run('site/build_records553.py','--check')
+    run('site/build_records570.py','--check')
+    run('papers/relay-2027-01-02/verify.py')
     review=R/'papers/relay-2026-12-30b'
     hashes=(review/'EDITION-SHA256SUMS.txt').read_text('utf8').splitlines()
     assert len(hashes)==970 and len({line[66:] for line in hashes})==970

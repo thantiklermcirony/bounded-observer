@@ -1,0 +1,97 @@
+import Latch
+import Mathlib.Data.Fintype.Card
+import Mathlib.Tactic.Abel
+
+namespace Inside558
+noncomputable section
+open Inside557 Finset
+variable {A B : Type} [Fintype A] [DecidableEq A] [DecidableEq B]
+
+section Odometer
+variable [AddCommGroup B] (H : A → A → ℝ) (f : A → B)
+
+def write (x y : A) (b : B) : B := b + (f x - f y)
+
+omit [Fintype A] [DecidableEq A] [DecidableEq B] in
+theorem undo (x y : A) (b : B) : write f y x (write f x y b) = b := @PROOF@
+
+omit [Fintype A] [DecidableEq A] [DecidableEq B] in
+theorem compose (x y z : A) (b : B) : write f y z (write f x y b) = write f x z b := @PROOF@
+
+theorem transport (n : ℕ) (s x : A) (b j : B) :
+    liftWalk H (write f) n s x b j = if b + (f s - f x) = j then bare H n s x else 0 := @PROOF@
+
+theorem receiver (n : ℕ) (s x : A) (j : B) (port : f x = 0) :
+    liftWalk H (write f) n s x 0 j = if f s = j then bare H n s x else 0 := @PROOF@
+
+end Odometer
+
+section Record
+variable (H : A → A → ℝ) (gate : A → A → B → B)
+
+theorem begin_step (hp : ∀ x y, 0 ≤ H x y) (n : ℕ) (x y : A) (i j : B)
+    (p : 0 < liftWalk H gate (n+1) x y i j) :
+    ∃ u, 0 < H x u ∧ 0 < liftWalk H gate n u y (gate x u i) j := @PROOF@
+
+theorem concatenate (hp : ∀ x y, 0 ≤ H x y) (n m : ℕ) (x y z : A) (i j k : B)
+    (p : 0 < liftWalk H gate n x y i j) (q : 0 < liftWalk H gate m y z j k) :
+    0 < liftWalk H gate (n+m) x z i k := @PROOF@
+
+def cover (r : ℕ) : Prop := ∀ x y, ∃ n ≤ r, 0 < bare H n x y
+
+variable [Fintype B]
+theorem arrival (r : ℕ) (reach : cover H r) (x y : A) (b : B) :
+    ∃ j, ∃ n ≤ r, 0 < liftWalk H gate n x y b j := @PROOF@
+
+variable {I : Type} (s : I → A) (o : A) (b : B) (r : ℕ) (read : B → I)
+def exactPort : Prop :=
+  ∀ i n j, n ≤ 2*r+1 → 0 < liftWalk H gate n (s i) o b j → read j = i
+
+def seen (x : A) (i : I) (j : B) : Prop :=
+  ∃ n ≤ r+1, 0 < liftWalk H gate n (s i) x b j
+
+theorem disjoint (hp : ∀ x y, 0 ≤ H x y) (reach : cover H r)
+    (ok : exactPort H gate s o b r read) (x : A) (i l : I) (j : B)
+    (p : seen H gate s b r x i j) (q : seen H gate s b r x l j) : i = l := @PROOF@
+
+theorem alphabet [Fintype I] (hp : ∀ x y, 0 ≤ H x y) (reach : cover H r)
+    (ok : exactPort H gate s o b r read) : Fintype.card I ≤ Fintype.card B := @PROOF@
+
+theorem rigid [Fintype I] (hp : ∀ x y, 0 ≤ H x y) (reach : cover H r)
+    (equal : Fintype.card I = Fintype.card B)
+    (ok : exactPort H gate s o b r read) :
+    ∃ E : A → I → B, (∀ x, Function.Bijective (E x)) ∧
+      (∀ i, E (s i) i = b) ∧ (∀ i, read (E o i) = i) ∧
+      ∀ x y i, H x y ≠ 0 → gate x y (E x i) = E y i := @PROOF@
+
+theorem all_orders [Fintype I] (hp : ∀ x y, 0 ≤ H x y) (reach : cover H r)
+    (equal : Fintype.card I = Fintype.card B) (ok : exactPort H gate s o b r read)
+    (i : I) (n : ℕ) (j : B) (bad : read j ≠ i) :
+    liftWalk H gate n (s i) o b j = 0 := @PROOF@
+
+end Record
+
+section Rows
+variable (C : ℕ) (a m : ℝ) (d f : ℕ → ℕ → ℝ)
+
+/-- The cut triangle with zero ghost values. The diagonal d can absorb the eigenvalue. -/
+def equations : Prop :=
+  ∀ x y, 1 ≤ x → 1 ≤ y → x+y ≤ C →
+    d x y * f x y =
+    a * (f (x-1) (y+1) + f (x+1) (y-1)) +
+    m * ((if x = 1 then f 2 y else if x = 2 then f 1 y else 0) +
+      (if y = 1 then f x 2 else if y = 2 then f x 1 else 0))
+
+def ghosts : Prop := ∀ x y, x=0 ∨ y=0 ∨ C<x+y → f x y = 0
+
+theorem second (h : equations C a m d f) (g : ghosts C f) (hop : a ≠ 0)
+    (blank : ∀ x, f x 1 = 0) (i : ℕ) : f i 2 = 0 := @PROOF@
+
+theorem no_dark (h : equations C a m d f) (g : ghosts C f) (hop : a ≠ 0)
+    (blank : ∀ x, f x 1 = 0) (x y : ℕ) : f x y = 0 := @PROOF@
+
+end Rows
+
+end
+end Inside558
+

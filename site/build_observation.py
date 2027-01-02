@@ -668,14 +668,14 @@ def update(target, profile, total, count25, index, check):
     # The short personal profile points to the complete generated panel in the repository.
     if profile and START not in raw:
         for required in ("https://github.com/thantiklermcirony/bounded-observer",
-                         "records553.html", "Contributions.md", "R553"):
+                         "records570.html", "Contributions.md", "R570"):
             if required not in raw:
                 raise ValueError(f"Check profile link for {required}")
         return
     if raw.count(START)!=1 or raw.count(END)!=1 or raw.index(START)>raw.index(END):
         raise ValueError(f'Expected exactly one observation panel in {target}')
     before, after = raw.split(START)[0], raw.split(END)[1]
-    before, count = re.subn(r'Ongoing research through R[0-9]+ · [0-9]+ (?:December 2026|January 2027)','Ongoing research through R553 · 1 January 2027',before)
+    before, count = re.subn(r'Ongoing research through R[0-9]+ · [0-9]+ (?:December 2026|January 2027)','Ongoing research through R570 · 2 January 2027',before)
     if count!=1:
         raise ValueError(f'Check edition heading in {target}')
     public = sum(not t['private'] for t in index['theorems'])

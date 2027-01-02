@@ -41,12 +41,20 @@ from formulas import with_dollars
 BUILT_BY = {p+".html":"build_programme.py" for p in ("index","project","labs","papers","history","claims","proofs","perspective","observer","echo","records")}
 BUILT_BY["records500.html"]="build_records500.py"
 BUILT_BY["records545.html"]="build_records545.py"
+BUILT_BY["records570.html"]="build_records570.py"
 BUILT_BY["records553.html"]="build_records553.py"
 BUILT_BY["evidence.html"]="build_evidence.py"
 BUILT_BY["ida-silence.html"]="build_observation.py"
 # Read current limits before the original release. Keep model context concise.
 WHOLE = [
     ("Current orientation", "README.md"),
+    ("R554–R570 · Can a world supply its own measuring apparatus?", d.CAPACITY + "R554-R570.md"),
+    ("R570 · Counting readable orientations and initialized memory", d.CAPACITY + "Draft-R570/Scale.md"),
+    ("R570 · An internal clock and a counterexample", d.CAPACITY + "Draft-R570/Clock.md"),
+    ("R554–R570 · Lean proof guide", "proofs/relay554.md"),
+    ("R554–R570 · Checks", d.CAPACITY + "CHECKS.md"),
+    ("Prior reconstruction work", "docs/reconstruction-prior-work.md"),
+    ("Software contributions on 2 January", "branches/computing/2027-01-02.md"),
     ("R553 · The label rule and trace representation", d.FLAGS + "Draft-R553/Flags.md"),
     ("R553 · Joining lists", d.FLAGS + "Draft-R553/Joint.md"),
     ("R553 · The square-root threshold", d.FLAGS + "Draft-R553/Rate.md"),
@@ -694,7 +702,8 @@ def llms_full():
     out = [f"# {d.NAME}: the key documents in one file", "",
            "> This file holds the key documents of The Bounded Observer in full, one after the other, as plain Markdown. It is for "
            "language models, and for anyone who wants to search all of it at once. "
-           f"This edition includes selected research through R553 on {d.in_words(d.FLAGS_DAY)}. Dated studies retain their release dates. Independent review remains open.", "",
+           f"This edition includes selected research through R570 on {d.in_words(d.CAPACITY_DAY)}. Dated studies retain their release dates. Independent review remains open.", "",
+           f"[Browse R554–R570]({d.BASE}records570.html) · [R554–R570 study files and checks]({d.RAW}{d.CAPACITY_STUDIES}) · [Proof guide]({d.PAGE_OF}proofs/relay554.md)", "",
            f"[Browse R546–R553]({d.BASE}records553.html) · [R546–R553 study files and checks]({d.RAW}{d.FLAG_STUDIES}) · [Proof guide]({d.PAGE_OF}proofs/relay546.md)", "",
            f"[Follow Daniel on GitHub]({d.PROFILE}) · [Upstream software casebook]({d.PAGE_OF}branches/computing/Contributions.md)", "",
            f"[Browse R501–R545]({d.BASE}records545.html) · [R501–R545 study files and checks]({d.RAW}{d.PATH_STUDIES})", "",

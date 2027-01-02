@@ -1,0 +1,201 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,graphicx,xcolor,microtype}
+\usepackage[left=23mm,right=23mm,top=24mm,bottom=24mm,headheight=15pt,headsep=12pt,footskip=24pt]{geometry}
+\definecolor{ink}{HTML}{172C3C}
+\definecolor{sea}{HTML}{006D66}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Sharp lifetimes of perfect records in unital quantum channels},pdfauthor={Daniel John Murray}]{hyperref}
+\makeatletter
+\def\ps@draftnote{\def\@oddhead{\sffamily\small\color{sea}\textbf{QUANTUM INFORMATION}\hfill\color{ink}Research note \quad / \quad 2 January 2027}
+\def\@oddfoot{\sffamily\small\color{ink}D. J. Murray\hfill Draft for independent review \quad / \quad \thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{draftnote}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt}
+\setlength\abovedisplayskip{6pt}
+\setlength\belowdisplayskip{6pt}
+\raggedbottom
+\newcommand{\hd}[1]{\par\vspace{4pt}{\sffamily\bfseries\large\color{sea}#1\par}\nobreak}
+\newcommand{\sub}[1]{\textbf{\color{sea}#1}\enspace}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\rf}[2]{\href{#1}{#2}}
+\begin{document}
+\color{ink}
+{\sffamily\bfseries\fontsize{23}{26}\selectfont Sharp lifetimes of perfect records\\in unital quantum channels\par}
+\smallskip
+{\sffamily Daniel John Murray \hfill\href{mailto:madmanmuzza15@gmail.com}{madmanmuzza15@gmail.com}}\par
+{\color{sea}\rule{\linewidth}{0.9pt}}
+
+\sub{Abstract}
+How many iterations of one channel can preserve a qubit exactly? For primitive unital channels whose Kraus product spaces are algebras, the sharp first failure time in dimension $d\ge2$ is $d-1$. The last distinguishable classical pair can persist until just before step $2d-2$. We give one channel attaining both bounds, and in fact attaining the maximum quantum and classical code sizes at every step. Its multiplicative index is $2d-2$, attaining the upper bound of Jaques and Rahaman [2]. We also resolve the cyclic example raised after Example C.13 of Singh, Rahaman and Datta [1].
+
+\hd{1 \quad What is being counted}
+Fix a completely positive, trace-preserving unital map $\Phi$ on $M_d(\CC)$. Assume it is primitive, meaning some power sends every nonzero positive input to a positive definite output. For a Kraus family $B_i$ of $\Phi^n$, let $S_n=\mathrm{span}_{\CC}\{B_i^\dagger B_j\}$. The hypothesis is that $S_n$ is an algebra for every positive $n$. It already contains $I$ and is closed under adjoint.
+
+Let $K_n$ be the largest logical dimension recoverable exactly from one use of $\Phi^n$ and $C_n$ the largest number of perfectly distinguishable classical messages. Encoding and decoding are unassisted, with no intervention between steps. Sizes are counts, before taking logarithms.
+
+\sub{Theorem 1}
+For every $n\ge0$ the following bounds hold simultaneously, with equality throughout for the channel of Section 4.
+\[
+ \boxed{\quad K_n\le\max(1,d-n),\qquad
+ C_n\le\min\{d,\max(1,2d-1-n)\}.\quad}
+\]
+\begin{center}\includegraphics[width=.96\linewidth]{profiles.pdf}\end{center}
+{\small\sub{Dimension eight}
+The last qubit fails at step 7. All eight letters still survive that step. At step 8 one classical distinction is lost. The last pair fails at step 14. Lines connect discrete counts for readability.\par}
+
+\sub{Comparison with [1]}
+Page 2 defines scrambling by the first failed power. Under this convention Proposition C.12 on page 27 gives $q(\Phi)\le d-2$. Our example violates that inequality. The value $d-2$ is its last successful qubit power. The separate classical bound in [1] holds.
+
+The proof in [1] subtracts a worst-case length for the abelian tail from the total allowed length. An upper bound on the tail cannot justify that subtraction. Even the full diagonal algebra with $d$ independent entries can descend to scalars in $d-1$ strict inclusions. Section 3 instead counts what must disappear while noncommutative blocks are present.
+\newpage
+\hd{2 \quad Read the surviving algebra}
+Use the Hilbert--Schmidt norm and put
+\[
+ \DD_n=\{X:\|\Phi^n(X)\|_2=\|X\|_2\},\qquad \DD_0=M_d(\CC).
+\]
+For every $X$, direct expansion of the squares gives
+\[
+ \sum_{i,j}\|[B_i^\dagger B_j,X]\|_2^2
+       =2\big(\|X\|_2^2-\|\Phi^n(X)\|_2^2\big).
+\]
+Indeed the two squared terms each sum to $\|X\|_2^2$ by trace preservation and unitality. The mixed term reduces by cyclicity to $\tr(\Phi^n(X)^\dagger\Phi^n(X))$. In particular $\DD_n=S_n'$ is a unital star algebra and each channel step contracts the norm. This is the multiplicative domain description in [1, Lemma C.10] and [3].
+
+\sub{Two embeddings}
+Equality over $n+1$ steps forces equality at each step. Thus both
+\[
+ \DD_{n+1}\hookrightarrow\DD_n,\qquad
+ X\longmapsto X\quad\text{and}\quad X\longmapsto\Phi(X)
+\]
+are unital injective star homomorphisms. For the second, the norm equality gives injectivity. For $X\in\DD_1$ and one-step Kraus operators $A_i$, commute $X$ through $A_i^\dagger A_j$ in the product $\Phi(X)\Phi(Y)$ and use $\sum_i A_iA_i^\dagger=I$. This gives $\Phi(XY)$. Adjoint preservation follows directly.
+
+\sub{What the blocks mean}
+In orthonormal coordinates write
+\[
+ \DD_n=\bigoplus_i M_{a_i}\otimes I_{h_i},\qquad
+ S_n=\DD_n'=\bigoplus_i I_{a_i}\otimes M_{h_i}.
+\]
+The second equality uses the algebra hypothesis and finite-dimensional double commutation. Then
+\[
+ K_n=\max_i a_i,\qquad C_n=\sum_i a_i .
+\]
+Here is a direct justification. For a quantum subspace code with projection $Q$, exact correction is equivalent to $QYQ$ being a scalar multiple of $Q$ for all $Y\in S_n$ [4]. Necessity follows because each composite Kraus operator after recovery must preserve every pure ray and hence act as a scalar on the code. For sufficiency diagonalize the positive matrix of compression scalars by mixing the Kraus operators. The nonzero restrictions are scaled isometries with orthogonal ranges. A measurement of the range and the inverse isometry recover the state.
+
+Fix one multiplicity vector in a largest block to attain $\max_i a_i$. A larger code would compress every projection $I_{a_i}\otimes |j\rangle\langle j|$ onto an individual copy to zero by rank. They sum to identity, a contradiction. General trace-preserving encoders give the same upper bound. For a perfectly recovered logical identity, each composite Kraus operator is scalar. Summing the adjoint products over downstream branches shows that each nonzero encoding Kraus operator is a scaled isometry. Its normalized branch already gives a subspace code.
+
+Two pure classical inputs $u,v$ have orthogonal outputs exactly when $\langle u,Yv\rangle=0$ for all $Y\in S_n$. For each block, expand each input in a multiplicity basis. The coefficient vectors in $\CC^{a_i}$ from different letters must span mutually orthogonal subspaces by testing the matrix units in $M_{h_i}$. Every letter occupies at least one dimension somewhere. Conversely one letter per first-factor basis vector works. Mixed inputs cannot help, since any one pure component of each successful input works as well.
+\newpage
+\hd{3 \quad A strict decrease before the last qubit disappears}
+A chain of algebras can lose scalar summands while preserving its largest matrix block. What constrains the chain here is that \emph{one and the same channel} gives an additional embedding at every step.
+
+For $\mathcal A\simeq\bigoplus_i M_{a_i}$ define two integers
+\[
+ p(\mathcal A)=\sum_i(a_i-1),\qquad c(\mathcal A)=\sum_i a_i .
+\]
+Count each simple summand once, irrespective of its multiplicity in the ambient representation. Let $J(\mathcal A)$ be the sum of the nonscalar simple ideals, those with $a_i>1$.
+
+\sub{Inclusion lemma}
+For a unital injective star homomorphism $\iota:\mathcal B=\bigoplus_j M_{b_j}\to\mathcal A$, write $r_{ij}$ for the number of copies of representation $j$ in target block $i$. Every row and column is nonempty, by unitality and injectivity respectively. As $a_i=\sum_j r_{ij}b_j$,
+\begin{align*}
+ p(\mathcal A)-p(\mathcal B)
+ &=\sum_i\left(\sum_j r_{ij}-1\right)
+   +\sum_j(b_j-1)\left(\sum_i r_{ij}-1\right),\\
+ c(\mathcal A)-c(\mathcal B)
+ &=\sum_j b_j\left(\sum_i r_{ij}-1\right).
+\end{align*}
+Both differences are nonnegative. Equality in the first forces exactly one simple representation in every row and exactly one occurrence of each nonscalar source block. Thus
+$\iota(J(\mathcal B))=J(\mathcal A)$ as embedded ideals. Only scalar blocks can be repeated. Equality in both differences makes the embedding onto.
+
+\sub{Strict decrease}
+Suppose $p(\DD_{n+1})=p(\DD_n)>0$. Apply the lemma first to inclusion and then to the channel map. The result is
+\[
+ 0\ne J(\DD_{n+1})=J(\DD_n)=\Phi(J(\DD_{n+1})).
+\]
+A nonzero proper projection in this common ideal would remain a projection under all powers, of the same trace. It could never become positive definite. This contradicts primitivity. Consequently $p_n=p(\DD_n)$ drops by at least one whenever it is positive. Starting at $d-1$, it satisfies
+\[
+ p_n\le\max(0,d-1-n).
+\]
+
+The sum $c_n+p_n$ also drops by at least one until it reaches one. Otherwise equality in both counts forces $\DD_{n+1}=\DD_n$ and an automorphism on this algebra by the two embeddings. If the algebra is larger than the scalars it has a nonzero proper projection, giving the same contradiction. Thus
+\[
+ c_n+p_n\le\max(1,2d-1-n).
+\]
+Since $c_n\le d$ and $\max_i a_i\le1+p_n$, Section 2 proves Theorem 1. In fact the two code sizes sum to at most $\max(2,2d-n)$. The example below also attains this sum.
+
+\sub{Scope}
+The decrease arguments hold without assuming $S_n$ is an algebra. The passage from block counts to upper bounds on the codes needs that assumption at the power being tested. In particular the qubit cutoff only needs it at $n=d-1$. We make no claim here about the sharp cutoff for general noisy channels.
+\newpage
+\hd{4 \quad A channel of Kraus rank two attaining the whole profile}
+Use the standard basis $e_0,\ldots,e_{d-1}$. Put $P=e_0e_0^\dagger$ and take $x,y>0$ with $x^2+y^2=1$. Define a unitary $W$ by
+\[
+ W e_j=e_{j+1}\quad(0\le j<d-2),\qquad
+ W e_{d-2}=x e_0+y e_{d-1},\quad W e_{d-1}=y e_0-x e_{d-1}.
+\]
+Our two Kraus operators are $W^\dagger P$ and $W^\dagger(I-P)$. Equivalently
+\[
+ \Phi(X)=W^\dagger\big(PXP+(I-P)X(I-P)\big)W .
+\]
+Both normalizations are immediate. The pinching can equally be implemented by uniformly choosing between $I$ and $I-2P$, or averaging the five phases on $P$ given by the fifth roots of unity. This places the example inside the five-door model without requiring five different Kraus directions.
+
+\sub{The first $d-1$ steps}
+In the output frame rotated by $W^n$, the $n$th power is pinching successively at $W^je_0$ for $j=0,\ldots,n-1$, by induction. This frame change preserves all Kraus products. Through $n=d-1$ the successive rays are distinct coordinate axes. The channel pinches into $n$ lines and their complement. Its operator system is the algebra of scalars on those blocks, so
+\[
+ \DD_n\simeq \CC^n\oplus M_{d-n},\qquad K_n=d-n,\qquad C_n=d.
+\]
+
+\sub{The next $d-1$ steps}
+Write $n=d-1+r$, $1\le r\le d-1$. The additional rays $v_s=W^{d-1+s}e_0$ for $0\le s<r$ are mutually orthogonal because $\langle e_0,W^k e_0\rangle=0$ for $1\le k\le d-2$. Their supports are exactly $\{0,\ldots,s,d-1\}$. Indeed the old low indices shift up by one while the nonzero last coordinate supplies both index zero and the new last coordinate. Through $s=d-2$ no terms cancel.
+
+After the first stage the input has been completely dephased. The next pinchings split off the individual $v_s$ and their common complement. Every coordinate in the support of $v_{r-1}$ produces a state with positive weight on that same ray. Every other coordinate passes through untouched. For a channel measuring coordinates and preparing states $\rho_i$, the matrix unit $E_{ij}$ belongs to its Kraus product space exactly when the two prepared supports are nonorthogonal. This follows by multiplying the rank-one Kraus operators obtained from the spectral decompositions of the $\rho_i$. Thus
+\[
+ S_n\simeq M_{r+1}\oplus\CC^{d-r-1},\qquad
+ K_n=1,\quad C_n=d-r .
+\]
+At $2d-2$ this is the full algebra and it remains full by nesting. Indeed a Kraus product $B_i^\dagger B_j$ equals $\sum_\ell B_i^\dagger A_\ell^\dagger A_\ell B_j$, an element of the next space. All powers satisfy the hypothesis.
+
+\sub{Primitivity and index}
+At this power $\DD_n=\CC I$. Compactness of the traceless unit sphere gives strict uniform contraction there. Iterating that power takes every state uniformly to $I/d$, so some power is strictly positive. The domains decrease strictly through step $2d-2$ and then stabilize. This attains the multiplicative index bound of [2, Theorem 3.6]. The question of sharpness for the multiplicative index is discussed in [2, following Theorem 3.6] and [5, Remark 3.15]. The first strictly positive power is a different quantity.
+
+\sub{Why the example was tested}
+If one forgets the phase label, every individual step carries a complete classical alphabet. The output basis of one step can disagree with the input basis for the next. This construction delays that conflict to the last possible step for a full alphabet while exposing a different deadline for a quantum superposition.
+\newpage
+\hd{5 \quad Two short checks against the literature}
+\sub{A three-dimensional witness for Proposition C.12}
+With $x=3/5$ and $y=4/5$ the two Kraus operators in Section 4 are
+\[
+ A=\begin{pmatrix}0&0&0\\3/5&0&0\\4/5&0&0\end{pmatrix},
+ \qquad
+ B=\begin{pmatrix}0&1&0\\0&0&4/5\\0&0&-3/5\end{pmatrix}.
+\]
+On the plane spanned by $e_1,e_2$ the first operator vanishes and the second is an isometry. Thus a whole qubit is recoverable after one step by undoing that isometry on its image, with any trace-preserving completion outside it. After two steps the channel is complete dephasing up to output rotation. Consequently $q(\Phi)=2$ whereas $d-2=1$.
+
+The spaces $S_1,S_2,S_3,S_4$ have dimensions $2,3,5,9$. Explicitly they are $\mathrm{diag}(a,b,b)$, all diagonal matrices, full matrices on indices $0,2$ plus the remaining scalar, and all of $M_3$. These statements follow directly by starting at $\CC I$ and using
+\[
+ S_{n+1}=A^\dagger S_n A+A^\dagger S_n B+B^\dagger S_n A+B^\dagger S_n B .
+\]
+This is a sum of linear spaces with four independently chosen elements.
+
+\sub{The distinct channel after Example C.13}
+For the case $r=d$ of the cyclic definition in [2, Theorem 3.9], use coordinates $1,\ldots,d$. Measure letter $i$ and prepare $Ue_{i+1}$ cyclically, with $U$ a fully supported two-dimensional unitary on the first two axes and identity elsewhere. One classical transition sends $1,d$ to both $1,2$ and every other $i$ to $i+1$. After $t$ transitions, $1\le t\le d-1$, the group $\{1\}\cup\{d-t+1,\ldots,d\}$ all reach 1 and stay within the first $t+1$ indices at that time. The other letters go to distinct indices above $t+1$. This follows by induction, with the next letter entering the group through $d$.
+
+At power $n=t+1$ the final prepared basis is orthonormal. The same support test as in Section 4 yields $S_n\simeq M_n\oplus\CC^{d-n}$ through $d$, including $n=1$ directly. It remains full thereafter. This proves the algebra assertion and $c(\Phi)=d$ proposed in [1, p.~28]. This second channel loses its qubit at step one.
+
+\hd{Checks and sources}
+{\small
+The accompanying Lean code checks the two normalizations, code readback, all product spaces for the three-dimensional witness and selected integer steps of the upper bound. Independent exact arithmetic checks 396 spaces for two channel families, two mixers and $2\le d\le10$. The general theorem is a written proof. OpenAI Codex assisted the analysis, computation, drafting and verification. Independent human review is pending. No priority claim is made.
+
+[1] S. Singh, M. Rahaman and N. Datta. \rf{https://quantum-journal.org/papers/q-2025-11-14-1910/}{Zero-error communication under discrete-time Markovian dynamics}. Quantum 9, 1910 (2025). See pp.~2, 26--28.
+
+[2] S. Jaques and M. Rahaman. \rf{https://arxiv.org/abs/1710.00427}{Spectral properties of tensor products of channels}. Theorems 3.6, 3.9.
+
+[3] M. Rahaman. \rf{https://arxiv.org/abs/1701.06205}{Multiplicative properties of quantum channels}. Section 2.
+
+[4] E. Knill and R. Laflamme. \rf{https://arxiv.org/abs/quant-ph/9604034}{A theory of quantum error-correcting codes}.
+
+[5] M. Rahaman. \rf{https://arxiv.org/abs/1807.06872}{A new bound on quantum Wielandt inequality}. Remark 3.15.
+}
+\end{document}

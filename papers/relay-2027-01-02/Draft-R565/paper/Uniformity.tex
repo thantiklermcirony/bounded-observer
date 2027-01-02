@@ -1,0 +1,220 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,graphicx,xcolor,microtype}
+\usepackage[left=23mm,right=23mm,top=24mm,bottom=24mm,headheight=15pt,headsep=12pt,footskip=24pt]{geometry}
+\definecolor{ink}{HTML}{172C3C}
+\definecolor{sea}{HTML}{006D66}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Strict Fourier signs for a five-door determinant},pdfauthor={Daniel John Murray}]{hyperref}
+\makeatletter
+\def\ps@draftnote{\def\@oddhead{\sffamily\small\color{sea}\textbf{FOURIER ANALYSIS}\hfill\color{ink}R565 \quad / \quad 2 January 2027}
+\def\@oddfoot{\sffamily\small\color{ink}D. J. Murray\hfill Draft for independent review \quad / \quad \thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{draftnote}
+\setlength\parindent{0pt}
+\setlength\parskip{7pt}
+\setlength\abovedisplayskip{6pt}
+\setlength\belowdisplayskip{6pt}
+\raggedbottom
+\newcommand{\hd}[1]{\par\vspace{4pt}{\sffamily\bfseries\large\color{sea}#1\par}\nobreak}
+\newcommand{\sub}[1]{\textbf{\color{sea}#1}\enspace}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\rf}[2]{\href{#1}{#2}}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Haar}{\mathrm{Haar}}
+\newcommand{\avg}{\mathop{\mathrm{avg}}}
+\newcommand{\coef}{\widehat}
+\newcommand{\nn}{\mathcal N}
+\newcommand{\pop}{\succeq}
+\newcommand{\rat}{\tfrac{19}{20}}
+\begin{document}
+\color{ink}
+{\sffamily\bfseries\fontsize{23}{26}\selectfont Strict Fourier signs for a five-door\\determinant on the four-torus\par}
+\smallskip
+{\sffamily Daniel John Murray \hfill\href{mailto:madmanmuzza15@gmail.com}{madmanmuzza15@gmail.com}}\par
+{\color{sea}\rule{\linewidth}{0.9pt}}
+
+\sub{Abstract}
+We prove that a specific averaged log determinant has strictly negative Fourier coefficients at every nonzero frequency. Its energy on probability measures therefore has a unique maximizer, normalized Haar measure. The proof combines an integer calculation through degree 38, a recurrence of stride 13 and three polynomial inequalities under reflection of the layer angle. One coefficient has the opposite sign before averaging. Quantitative bounds imply covering radius of order $q^{-1/4}$ for every maximizing $q$-point list. Four independent angles enter the kernel at the outset.
+
+\hd{1 \quad The sign problem}
+Put $\T=\mathbb R/(2\pi\Z)$, $x\in\T^4$, $z_j=e^{ix_j}$ and $z_5=1$. Write $z^n=\prod_j z_j^{n_j}$ using balanced integer indices $\sum_{j=1}^5 n_j=0$. Equivalently the first four entries are free. Define the Laurent polynomials
+\[
+ X=\sum_{\mathrm{perm}} z^{(1,-1,0,0,0)},\qquad
+ Y=\sum_{\mathrm{perm}} z^{(1,1,-1,-1,0)}
+\]
+over distinct permutations, with 20 and 30 terms. For $c=\cos u$ set
+\begin{align*}
+ C&=1059.0625-687.5c+101c^2,\qquad a=55.375-27.5c+4c^2,\\
+ F(c,z)&=C-aX+6.25Y,\qquad
+ g(x)=2\int_0^{2\pi}\log F(\cos u,z)\,\frac{du}{2\pi}.
+\end{align*}
+All decimals in these definitions are exact. The factor 2 comes from a squared periodic determinant derived in the companion note R564. Here the displayed polynomial is the starting point. For positivity put $s=1-c$. With $M$ the sum of $|z_i-z_j|^2|z_k-z_l|^2$ over the 15 unordered pairs of disjoint edges, expansion gives
+\[
+ M=60-6X+2Y,\qquad
+ F=22.5625+95.5s+21s^2+(13.125+19.5s+4s^2)(20-X)+3.125M.
+\]
+Thus $F>0$. Our Fourier convention uses normalized Haar measure and the conjugate character in the coefficient integral.
+
+\sub{Theorem 1}
+For every nonzero balanced index $n$, put $w_n=-\widehat g(n)$, $d(n)=\frac12\sum_j |n_j|$ and $J=\max(7,d(n))$. Then
+\[
+ w_n\ \ge\ \frac{2000^{-J}}{J}>0,\qquad
+ \sum_{d(n)\ge L}w_n\ \le\ \frac{80}{L}\left(\frac{19}{20}\right)^L
+ \quad (L\ge13).
+\]
+The bounds are deliberately conservative. They control the entire frequency lattice, including modes invisible on any chosen finite grid.
+
+\newpage
+\hd{2 \quad A recurrence with an eventually positive tail}
+Use the coefficient order on real Laurent polynomials. Write $U\pop0$ if all coefficients are nonnegative. Sums and products preserve this cone. Define
+\begin{align*}
+ A&=12+X,\qquad B=Y+\tfrac{19}{4}X,\\
+ P&=1361-440c+64c^2,\qquad R=33277-16280c+2384c^2,\\
+ t&=P/R,\qquad r=100R/P^2,\qquad D_r(v)=1-Av+rBv^2 .
+\end{align*}
+Direct substitution gives $F=(R/16)D_r(t)$. On $[-1,1]$ we have $0<t<1/16$ and $0<r<2$. Indeed $P,R-16P,2P^2-100R$ have strictly positive coefficients in $s=1-c$.
+
+For the moment take $v$ formal. With $T_0=2$, $T_1=A$ and $T_{j+2}=AT_{j+1}-rBT_j$, the factorization of a quadratic gives
+\[
+ -\log D_r(v)=\sum_{j\ge1}T_j(r)\frac{v^j}{j}.
+\]
+Equivalently differentiate the formal series and compare coefficients. Much of the work is at $r=2$. In the rest of this section set $Q=2B$ and $T_j=T_j(2)$.
+
+\sub{Finite certificate}
+The two integer implementations described in section 5 give
+\begin{align*}
+ T_j&\pop0 && (13\le j\le38),\\
+ T_{26+k}-Q^{13}T_k&\pop0 && (0\le k\le12),\\
+ [v^j]D_2(v)^{-1}&\pop0 && (0\le j\le12).
+\end{align*}
+Among $T_1,\ldots,T_{12}$, negative coefficients occur only in three orbits under permutation and global sign reversal. Representatives are
+\[
+ (-1,-1,0,1,1),\quad(-2,-1,1,1,1),\quad(-2,-2,1,1,2).
+\]
+In particular, simply assuming positivity at low degree would fail.
+
+\sub{Propagation}
+For $m=13$ let $E_j=2T_{j+m}-T_m T_j$. The product identity
+$T_m T_{m+k}=T_{2m+k}+Q^m T_k$ follows by treating $T_j$ as the sum of the $j$th powers of two roots with sum $A$ and product $Q$. Thus $E_{m+k}=T_{2m+k}-Q^mT_k$. The certificate gives $T_j,E_j\pop0$ for $13\le j\le25$. The identities
+\[
+ 2T_{j+m}=E_j+T_mT_j,\qquad
+ 2E_{j+m}=E_mT_j+T_m E_j
+\]
+now prove both inequalities for \emph{all} $j\ge13$. Every multiplier used in this induction is nonnegative in the coefficient order. In particular no inequality was multiplied by one of the signed early polynomials.
+
+\newpage
+\hd{3 \quad Three exceptional orbits and the layer average}
+Writing $H_j=[v^j]D_2(v)^{-1}$, the identity $H_j=T_j+QH_{j-2}$ for $j\ge2$ and the low-degree checks give $H_j\pop0$ for every $j$. Hence as a formal series
+\[
+ -\log D_r(v)=-\log D_2(v)+
+ \sum_{l\ge1}\frac{(2-r)^l}{l}\left(\frac{Bv^2}{D_2(v)}\right)^l.
+\]
+Every correction is coefficientwise nonnegative. In particular the same high-degree signs hold at the actual $r=r(c)$ and only the three listed orbits need attention in the first twelve terms.
+
+\sub{An exact pairing}
+Fix one of those three indices $n$. Let $[n]$ denote its Laurent coefficient. The first twelve terms at $v=t$ have coefficient $N_n(c)/(12!\,R^{12})$, where
+\[
+ N_n(c)=\sum_{j=1}^{12}\ \sum_{i=0}^{\lfloor j/2\rfloor}
+ \frac{12!}{j-i}\binom{j-i}{i}(-25)^i
+ P^{j-2i} R^{12-j+i} [n]\!\left(A^{j-2i}(4B)^i\right).
+\]
+This follows by expanding $-\log(1-Av+rBv^2)$ first in $Av-rBv^2$. Each $N_n$ has degree at most 24. Pair $u$ with $u+\pi$. Clearing the common positive denominator gives the even polynomial
+\[
+ N_n(c)R(-c)^{12}+N_n(-c)R(c)^{12}.
+\]
+In each of the three cases all 25 coefficients in $1-c^2$ are strictly positive by integer arithmetic. This certifies the paired low-degree sum everywhere on the integration interval. Coefficients outside the exceptional orbits already have the required weak sign.
+
+\begin{center}
+\includegraphics[width=.97\linewidth]{slice.pdf}
+\end{center}
+{\small\sub{Figure 1}
+The coefficient at $(1,1,0,-1,-1)$ at $u=j\pi/16$. Bars enclose the pointwise values using a separate Chebyshev calculation. This coefficient of $\log F$ exceeds $0.001$ at zero. Its coefficient in $g$ lies between $-0.002992$ and $-0.002422$. The plotted values illustrate the obstacle. The polynomial certificate above proves the sign without sampling.}
+
+\newpage
+\hd{4 \quad Convergence and strictness}
+For $j\ge13$, the sum of the absolute Laurent coefficients in $t^j T_j(r)$ equals its value at $z=\mathbf1$. At this point $A=32$ and $B=125$. That value is the sum of the $j$th powers of the two roots of
+\[
+ R y^2-32Py+12500=0.
+\]
+Both roots are positive and real because $32^2-500r>0$. Their midpoint $16P/R$ is below $19/20$ by expanding $19R-320P$ in $s$. At $19/20$ the polynomial times 400 equals $18941+361912s+82384s^2>0$. Both roots are thus below $19/20$, uniformly in $c$.
+
+Consequently the formal expansion evaluated at $t$ converges absolutely in the sum of absolute Fourier coefficients and uniformly in $c$. It equals the real $-\log D_r(t)$, since exponentiating the convergent series gives the defining formal identity on the whole interval from zero to t. All Laurent exponents of $T_j$ have $d(n)\le j$. This proves the upper tail estimate in Theorem 1 by summing $4(19/20)^j/j$ for $j\ge L$.
+
+\sub{A positive contribution for every index}
+Each nonzero balanced vector n is a sum of $d(n)$ roots of X by pairing its positive and negative coordinates. A root $e_i-e_j$ can be replaced by $e_i-e_k$ and $e_k-e_j$ through a third index. Thus it is also a sum of exactly $J=\max(7,d(n))$ roots. At degree $2J$ the correction with $l=J$ contributes at least
+\[
+ \frac{1}{J}\left((2-r)t^2\frac{19}{4}\right)^J
+\]
+to the coefficient of the negative logarithm evaluated at t. This term is beyond degree 12. All other high-degree contributions have nonnegative coefficients. The paired low-degree contribution has the same weak sign.
+
+On $-1\le c\le0$, the polynomials $40P-R$ and $9P^2-500R$ have positive coefficients in $-c$. Thus $t>1/40$ and $2-r>1/5$. The parenthesis exceeds $1/2000$. Half the layer angles have $c\le0$, cancelling the factor two in $g$. This proves the lower bound and completes the proof.
+
+\hd{5 \quad Reproducing the integer certificate}
+Multiply $T_j,H_j$ at $r=2$ by $2^j$. Their recurrences use the integer polynomials $24+2X$ and $38X+8Y$ in place of A and Q. To multiply by an orbit sum, at each target exponent sum the input coefficients at the target minus each allowed step. Keep one coefficient per orbit under permutations and global sign reversal. Starting with zero and adjoining roots enumerates every necessary exponent, by the pairing argument above. At radius 38 there are 31,094 representatives. No periodic reduction of exponents occurs.
+
+\newpage
+\sub{Independent routes}
+The supplied \texttt{certificate.py} implements these target sums and expands each paired numerator. A second implementation, \texttt{forward.py}, moves total mass forward from each permutation orbit, keeping opposite signs separate and checking orbit divisibility. The script \texttt{paired.py} recomputes the exceptional polynomials by interpolation. The Lean file \texttt{Stride.lean} proves the product identity, propagation and all-degree conclusion given the finite input inequalities. Integer evaluations, integration and applications are outside this Lean result. No numerical quadrature is needed for Theorem 1.
+
+\hd{6 \quad From signs to the distribution of records}
+For a probability measure $\mu$ define $E(\mu)=\iint g(x-y)\,d\mu(x)\,d\mu(y)$. Absolute summability and evenness give
+\[
+ E(\Haar)-E(\mu)=\sum_{n\ne0}w_n|\widehat\mu(n)|^2.
+\]
+Theorem 1 and uniqueness of Fourier coefficients give Haar measure as the unique maximizer. We now quantify this conclusion for finite equal weights. Write $\|n\|_\infty$ for the largest absolute value of the first four entries only.
+
+\sub{Theorem 2}
+Let $\mu_q$ maximize E among averages of $q$ point masses, allowing repeats. Put $\ell=\lfloor q^{1/4}\rfloor$ and $m=\lfloor\ell/2048\rfloor$. Then
+\[
+ \eta_m=\sum_{0<\|n\|_\infty\le2m}|\widehat\mu_q(n)|^2
+ \le \frac{80J_*}{\ell}\,2000^{J_*}(19/20)^\ell,
+ \qquad J_*=\max(7,8m),\quad\ell\ge13 .
+\]
+In particular $\eta_m$ decays exponentially in $\ell$, and every sequence of maximizing lists converges weakly to Haar measure.
+
+\sub{Proof}
+Compare with points $2\pi j(1,\ell,\ell^2,\ell^3)/q$ for $0\le j<q$. The Fourier average is zero if $0<\|n\|_\infty<\ell$. Indeed the dot product of the first four entries with the indicated integer vector is nonzero by successive reduction modulo $\ell$, with absolute value at most $\ell^4-1<q$. All remaining nonzero frequencies have $d(n)\ge\ell$. Thus the comparison deficit, and hence the optimal deficit, is at most the tail in Theorem 1. In the low box $d(n)\le8m$, giving the bound by division. The exponential rate follows from $(19/20)2000^{1/256}<1$. Trigonometric approximation gives weak convergence.
+
+\sub{Scope}
+The constants leave a large gap between a usable finite test and the asymptotic statement. For any list with energy within $\epsilon$ of the optimum, add $\epsilon$ to the tail bound before dividing by the smallest certified weight. Near optimality at a fixed tolerance need not resolve individual positions.
+
+\newpage
+\hd{7 \quad A distance seen on round trips}
+A pair of records with phase difference $x$ has squared distance
+\[
+ d_{\rm op}(x)^2=1-\left|\frac{1}{5}\sum_{j=1}^5 z_j\right|^2
+ =\frac1{25}\sum_{i<j}|z_i-z_j|^2 .
+\]
+The last expression gives the chord metric of the ten pair characters divided by five. It is a genuine metric on phase lists modulo common phase. Its physical reading assumes independent uniform outward and inward door choices. One such trip multiplies the coherence between the labels by $1-d_{\rm op}^2$.
+
+\sub{Corollary}
+For every maximizing $q$-point list the largest distance to the nearest list member has order $q^{-1/4}$.
+
+\sub{Proof}
+The fifth-door chords bound every reduced angular coordinate in absolute value by $5\pi d_{\rm op}/2$. A volume comparison gives a covering radius at least $2/(5q^{1/4})$. For the upper bound consider polynomials with frequencies in $[-m,m]^4$. Their Gram matrix in $\mu_q$ differs from identity by at most $\delta_m=\sqrt{(2m+1)^4\eta_m}$ in operator norm, by summing squared entries grouped by frequency difference. This tends to zero.
+
+Fix a target and measure angles relative to it. In each coordinate use frequencies $0,\ldots,m-1$ with coefficients proportional to $\sin(\pi(j+1)/(m+1))$, normalized in squared sum. Let $f$ be the product of the four polynomials. Its Haar squared norm is one. Each $(z_j-1)f$, $j\le4$, has Haar squared norm $2(1-\cos(\pi/(m+1)))$ by the sine addition formula, with zero boundary terms. All these polynomials lie in the tested box. Since $d_{\rm op}^2\le\sum_{j\le4}|z_j-1|^2/5$, taking the empirical mean weighted by $|f|^2$ bounds the squared distance to the closest point by
+\[
+ \frac{8}{5}\frac{1+\delta_m}{1-\delta_m}
+       \left(1-\cos\frac{\pi}{m+1}\right)
+\]
+for $\delta_m<1$. This proves the asserted order.
+
+\sub{An operational consequence}
+For a protected reference and one half of a maximally entangled pair sent through $t$ independent round trips, the return probability is
+\[
+ B_t=q^{-2}\sum_{a,b}(1-d_{\rm op}(x_a-x_b)^2)^t.
+\]
+The companion geometry note proves that for maximizing lists this is asymptotic to $5^{5/2}/(16\pi^2t^2)$ when $t\to\infty$ and $t=o(\sqrt q)$. For $t\ge\sqrt q$ it is of order $1/q$. Using the same door outward and back instead gives one at every time.
+
+\hd{Context and verification}
+{\small
+For background on weak coupling in a different adjoint model see R. Lohmayer and R. Narayanan, \href{https://arxiv.org/abs/1305.1279}{arXiv:1305.1279}. For related equidistribution questions see S. Steinerberger, \href{https://arxiv.org/abs/1701.08323}{arXiv:1701.08323}. The result here concerns the exact kernel of section 1. R564 gives its reduction and the conditional link to the five-door ensemble. The accompanying R565 geometry note gives the finite-time return tests. The dimension enters through four independent phases. No identification with physical spacetime is assumed.
+
+This working manuscript and computational checks were developed with OpenAI Codex. The arguments await independent mathematical review. The accompanying archive includes the source, integer scripts, Lean statements, transcripts and the separate fixed-angle check.}
+\end{document}

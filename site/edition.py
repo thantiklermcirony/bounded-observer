@@ -77,7 +77,7 @@ def shell(slug,title,desc,body,script=False):
 <header class="mast"><div class="wrap bar"><a class="brand" href="index.html"><img src="media/mark.svg" width="38" height="38" alt="">The Bounded Observer</a>
 <nav class="links" aria-label="Primary">{items}<a class="git" href="{d.REPO}">GitHub ↗</a></nav></div></header>
 <main id="main" class="{'home' if slug=='index' else 'wrap'}">{body}</main>
-<footer class="wrap end"><div><a rel="author" href="{d.PROFILE}">Daniel John Murray</a> · <a href="{d.ORCID}">ORCID</a><br>Ongoing research · 1 January 2027</div>
+<footer class="wrap end"><div><a rel="author" href="{d.PROFILE}">Daniel John Murray</a> · <a href="{d.ORCID}">ORCID</a><br>Ongoing research · 2 January 2027</div>
 {links([('history.html','History'),('llms.txt','For AI'),(G+'CONTRIBUTING.md','Contribute'),(G+'CITATION.cff','Cite'),(G+'LICENSE-CONTENT','Reuse')])}</footer>
 </body></html>
 ''',page)
@@ -94,6 +94,7 @@ def quick_links():
     groups=[
         ("Start here", '<circle cx="16" cy="16" r="13"/><path d="M5 19Q14 5 26 12Q25 24 5 19Z"/><circle class="dot" cx="23" cy="11" r="3"/>', [
             (G+'docs/programme-overview.md','The programme in full'),
+            ('records570.html','R554–R570 · Making a record'),
             ('records553.html','R546–R553 · Erasing a label'),
             (CASEBOOK,'Upstream software casebook'),
             ('records545.html','R501–R545 · Comparisons and prediction'),
@@ -154,6 +155,7 @@ def quick_links():
             ('labs.html#tools','All labs and tools')]),
         ("Evidence", '<path d="M6 6h16M6 12h11M6 18h7M6 24h5M16 21l4 4 8-11"/><circle class="dot" cx="26" cy="6" r="3"/>', [
             ('proofs.html','Search Lean proofs'),
+            (G+'proofs/relay554.md','R554–R570 · Proof guide'),
             (G+'proofs/relay546.md','R546–R553 · Proof guide'),
             (G+'proofs/relay501.md','R501–R545 · Proof guide'),
             (G+'proofs/relay412.md','R412–R451 · Proof guide'),
@@ -181,7 +183,7 @@ def quick_links():
         return '<ul>'+''.join('<li>'+a(url,name)+'</li>' for url,name in items)+'</ul>'
     columns=''.join(f'<section><h3><svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32">{symbol}</svg>{name}</h3>{entries(items)}</section>' for name,symbol,items in groups)
     extensions=[('labs.html#'+b['id'],b['title']) for b in cat['branches'] if b['group']=='extension']
-    data=[('llms.txt','AI guide'),(d.RAW+d.FLAG_STUDIES,'R546–R553 files'),(d.RAW+d.PATH_STUDIES,'R501–R545 files'),(d.RAW+STUDY_FILES,'R412–R500 files'),(d.RAW+'proofs/index.json','Proof index'),(d.RAW+'registry/claims.json','Claims'),(d.RAW+'observatory/catalog.json','Observatory catalogue'),(G+'CITATION.cff','Cite')]
+    data=[('llms.txt','AI guide'),(d.RAW+d.CAPACITY_STUDIES,'R554–R570 files'),(d.RAW+d.FLAG_STUDIES,'R546–R553 files'),(d.RAW+d.PATH_STUDIES,'R501–R545 files'),(d.RAW+STUDY_FILES,'R412–R500 files'),(d.RAW+'proofs/index.json','Proof index'),(d.RAW+'registry/claims.json','Claims'),(d.RAW+'observatory/catalog.json','Observatory catalogue'),(G+'CITATION.cff','Cite')]
     return f"""<nav class="wrap directory" id="quick-links" aria-labelledby="walk">
 <div class="directory-head"><h2 id="walk">Quick links</h2><a href="labs.html">Visit the Observatory →</a></div>
 <div class="directory-grid">{columns}</div>
@@ -190,11 +192,44 @@ def quick_links():
 
 def home():
     body=f'''<div class="wrap"><div class="hero">
-<div><p class="over">R553 · 1 January 2027 · <a rel="author" href="{d.PROFILE}">Daniel John Murray</a></p>
-<h1>What survives when a label <em>is erased?</em></h1>
-<p class="intro">Swap a circle and a diamond. If the reader forgets the labels, its accepted score stays fixed. What does the rejected score tell you?</p>
-<div class="actions"><a class="button" href="records553.html">Explore R553 <span aria-hidden="true">→</span></a><a class="jump" href="#flag-rule">See the math</a></div>
+<div><p class="over">R570 · 2 January 2027 · <a rel="author" href="{d.PROFILE}">Daniel John Murray</a></p>
+<h1>What can a record <em>leave out?</em></h1>
+<p class="intro">Two possible laws agree on every reading you take. What could you change to tell them apart?</p>
+<div class="actions"><a class="button" href="records570.html">Explore R570 <span aria-hidden="true">→</span></a><a class="jump" href="#internal-clock">See the math</a></div>
 </div>
+<figure class="flag" id="switch">
+<figcaption>One step, two possible laws</figcaption>
+<input id="input-state" type="checkbox" aria-controls="observed" aria-label="Switch from the first input to the second">
+<label for="input-state"><span aria-hidden="true">⇄</span> <span class="before">Change the input</span><span class="after">Restore the input</span></label>
+<div id="observed" role="status" aria-live="polite" aria-atomic="true">
+<div class="readouts"><div>Law A <strong><span class="before">1</span><span class="after">½</span></strong></div><div>Law B <strong><span class="before">1</span><span class="after">¼</span></strong></div></div>
+<p class="before">Input 1 stays unchanged. Repeating this measurement any number of times gives the same answer.</p>
+<p class="after">Input 2 reveals the difference in one step. Law A halves its amplitude. Law B quarters it.</p>
+</div>
+</figure>
+<nav class="reader-routes" aria-label="Choose a starting point">
+<a href="{G}docs/programme-overview.md">New reader<span>Overview</span></a>
+<a href="read/guide-for-reviewers/index.html">Referee<span>Premises</span></a>
+<a href="llms.txt">AI &amp; tools<span>Source guide</span></a>
+</nav>
+</div>
+<aside class="follow-work">
+<a class="follow" href="{d.PROFILE}">Follow Daniel on GitHub ↗</a>
+<p><a href="{G}branches/computing/2027-01-02.md">Software updates</a> · A merged RxPY fix, a Graphiti port and a test for vanishing weights in <a href="https://github.com/nasa/SMCPy/pull/58">NASA’s SMCPy</a>. <a href="{CASEBOOK}">See the evidence</a>.</p>
+</aside>
+<nav class="strip jump-list" aria-label="On this page"><a href="#internal-clock">R570</a><a href="#flag-rule">The label rule</a><a href="#first-result">First theorem</a><a href="#featured-paper">Accepted article</a><a href="#forecast">Prediction</a><a href="#whole-programme">The programme</a><a href="#computing-tests">Computing</a><a href="#failed">Open tests</a><a href="#quick-links">Quick links</a></nav>
+<section class="block feedback" id="internal-clock">
+<p class="over">R554–R570 · The observer inside the experiment</p>
+<h2>Why a different input beats a longer wait</h2>
+<div class="grid"><div><p>The two settings above are a small example. Think of a signal with two components. Both laws preserve the first. They scale the second by different amounts. If all you ever send is the first, even an unlimited run of perfect measurements misses that difference.</p>
+<p>In R570, two programs can agree on every return to the starting clock position and still write different answers at the far end. To distinguish them the observer must be able to prepare or read something else.</p></div>
+<div><p><strong>Can the system supply the memory?</strong> At fixed accuracy, the same mathematical scale counts the orientations a reader can distinguish and the size of an initialized quantum register, up to constant factors. They are alternative uses of the same sample.</p>
+<p>The written argument assumes collective control and sufficient fluctuations. With extra access to eight groups of modes, there is room for a logical clock and two records at large size. Which interactions actually run the clock remains open.</p></div></div>
+{links([('records570.html','Try the comparison'),(G+d.CAPACITY+'Draft-R570/Clock.md','Read the counterexample'),(G+d.CAPACITY+'R554-R570.md','17 studies and five papers'),(G+'proofs/relay554.md','What Lean checks'),(G+d.CAPACITY+'CHECKS.md','Replay')])}
+</section>
+<section class="block feedback" id="flag-rule">
+<p class="over">R546–R553 · A worked example</p>
+<h2>What survives when a label is erased?</h2>
 <figure class="flag" id="swap">
 <figcaption>Two labels, four tokens</figcaption>
 <input id="swap-shapes" type="checkbox" aria-controls="flag-result" aria-label="Swap a circle and a diamond between the labels">
@@ -209,20 +244,7 @@ def home():
 <p class="after">A has both circles. B has both diamonds. The total counts stay fixed, but the lists now differ.</p>
 </div>
 </figure>
-<nav class="reader-routes" aria-label="Choose a starting point">
-<a href="{G}docs/programme-overview.md">New reader<span>Overview</span></a>
-<a href="read/guide-for-reviewers/index.html">Referee<span>Premises</span></a>
-<a href="llms.txt">AI &amp; tools<span>Source guide</span></a>
-</nav>
-</div>
-<aside class="follow-work">
-<a class="follow" href="{d.PROFILE}">Follow Daniel on GitHub ↗</a>
-<p><a href="{G}branches/computing/five-tests/README.md">Run five software tests</a> from rare tokens to a missing correction in a NASA estimator. See the <a href="{CASEBOOK}">review status and independent checks</a>.</p>
-</aside>
-<nav class="strip jump-list" aria-label="On this page"><a href="#flag-rule">The label rule</a><a href="#first-result">First theorem</a><a href="#featured-paper">Accepted article</a><a href="#forecast">Prediction</a><a href="#whole-programme">The programme</a><a href="#computing-tests">Computing</a><a href="#failed">Open tests</a><a href="#quick-links">Quick links</a></nav>
-<section class="block feedback" id="flag-rule">
-<p class="over">R546–R553 · A worked example</p>
-<h2>Where did the other four come from?</h2>
+<h3>Where did the other four come from?</h3>
 <div class="grid">
 <div><p>For this example, square the number of circles, square the number of diamonds and add. Each mixed label scores 1² + 1² = 2. After the swap, each scores 2² + 0² = 4. The sum rises from four to eight.</p>
 <p>Erase the labels and there are always two of each shape. The accepted reading is half that combined score, (2² + 2²)/2 = 4. The rejected reading takes the rest.</p></div>
@@ -240,7 +262,7 @@ def home():
 <p class="over">Foundation · Lean proof</p>
 <h2 id="first-title">Where the matrices come from</h2>
 <p>Start with trips you can join and reverse. Give round trips complex weights. A positivity rule for every finite complex mixture of trips with exchanges holds exactly when finite complex matrices reproduce the weights as traces. Joining trips multiplies the matrices. Staying put gives the identity and reversing a trip takes the conjugate transpose. The weight of staying put determines their size.</p>
-<p>This equivalence leaves open which physical clocks, controls and measurements exist.</p>
+<p>This equivalence leaves open which physical clocks, controls and measurements exist. See the <a href="{G}docs/reconstruction-prior-work.md">priority clarification and earlier reconstruction theorem</a>.</p>
 {links([(G+O+'formal/InsideKernel/Law.lean#L257','Open the theorem'),('observer.html#matrices','Follow the argument'),(G+'docs/assumptions.md','Assumptions'),('observer.html#ai','What AI can infer')])}
 </section>
 <aside class="rescue-feature" aria-labelledby="featured-paper">
@@ -726,7 +748,7 @@ def home():
     body+=block('When should you check your own map?', '<p>After five readings in a twenty-step example. The chance of an error is unchanged. More decisions now depend on the same instrument. In a separate physical model, even the time you read a distant pointer can reverse your answer.</p><br>'+links([('observer.html','Change the odds'),(G+'papers/clock-control-2026-12-20/When-the-Clocks-Cross.pdf','When the clocks cross · PDF'),('observer.html#singularity','A human singularity?'),(G+'docs/reading-order.md','All results in order')]),'current-work')
     body+=block('Which records can an observer use?', '<p>In a square lattice model the best division of whole sites costs 60 bits at tick 15. A quantum circuit can lower the cost to 57 bits. If its signals cannot travel far enough, it saves nothing.</p><br>'+links([('papers.html#boundary-cost','18 working papers'),(G+'papers/inside-2026-12-20/18-boundary/The-Cost-of-a-Boundary.pdf','The Cost of a Boundary · PDF'),(G+'papers/inside-2026-12-20/RESEARCH.md','Research map'),(G+'papers/inside-2026-12-20/CORRECTION.md','Area correction'),(G+'papers/clock-control-2026-12-20/BALANCE.md','Three-tick balance test')]),'boundary-cost')
     body+=block('Which measurement makes the difference?', '<p>In archived qubit readings, saving both inputs helped a forecast. Saving the selected bit lost that advantage. In a separate wave model, seven complete spectra decide whether two speed limits coincide.</p><br>'+links([('papers.html#measurements','21 working papers and notes'),(G+'papers/records-2026-12-20/FINDINGS.md','Findings and corrections'),(G+'papers/records-2026-12-20/CHECKS.md','Reproduce the checks')]),'measurements')
-    return shell('index','What survives when a label is erased?', 'Swap two tokens in Daniel John Murray’s R553 example. Explore the Lean proof, its assumptions and the software casebook. The rescue-window article was accepted. Its prediction awaits testing.',body+'</div></details>')
+    return shell('index','What can a record leave out?', 'Explore Daniel John Murray’s Bounded Observer research through R570. Change one input, compare the two predictions and see what a clock needs to keep a record.',body+'</div></details>')
 
 def observer():
     law=G+O+'formal/InsideKernel/Law.lean'
@@ -769,6 +791,7 @@ def observer():
 def idea():
     body=op('The idea   /   Foundations','What survives the round trip?', 'Imagine two possible worlds. If your available records agree in both, a question with different answers in those worlds needs another observation.')
     body+=note('An observer can be very simple.','A detector that remembers a click can compare it with the next one. A person can compare a report with a memory. These comparisons give a starting question. The mathematics below adds precise requirements.')
+    body+=row('What could change the answer?', 'R570 gives two programs that agree on every return to the starting clock reading. Change the input or inspect the endpoint and the difference can become visible.', [('index.html#switch','Try the two laws'),('records570.html','Explore R570'),(G+d.CAPACITY+'Draft-R570/Clock.md','Read the argument')])
     body+=row('What survives when a label is erased?', 'R553 starts with two lists of alternatives on one scale. If acceptance ignores the labels, conservation of the total and zero rejection for matching lists force the rejected reading to be half the score of the difference. The reconstruction needs the additional comparison and duplicate rules.', [('index.html#swap','Swap two tokens'),('records553.html','Explore R553'),(G+'proofs/relay546.md','Read the formal scope')])
     body+=block('Three arguments and their limits',
         row('What can a record be?', 'The One Law assigns complex weights to round trips and imposes positivity on arbitrary finite superpositions of permuted copies. With the other stated operations this gives a representation by finite matrices and their traces. The observer’s chance rule needs additional assumptions about preparations and indistinguishable mixtures.', [('proofs.html?q=one_law_iff_quantum','Trace theorem'),('proofs.html?q=only_one_chance_rule','Chance rule'),('read/the-one-law/index.html','Original paper')],'one-law','01')+
@@ -795,7 +818,7 @@ def perspective():
 
 def labs():
     body=op('Models and experiments','The Observatory','Every extension starts with a question. What record is available, which comparison would change the answer, and what happened when the idea was tested?')
-    body+=links([('records553.html','1 January · R546–R553'),
+    body+=links([('records570.html','2 January · R554–R570'),('records553.html','1 January · R546–R553'),
                  ('index.html#swap','R553 · Swap two tokens'),
                  (CASEBOOK,'Upstream software casebook'),
                  ('records545.html','1 January · R501–R545'),
@@ -838,7 +861,8 @@ def browse(mode):
         title='Lean proof index'
         desc='Search the formal statements by name, source file, library or claim. Follow each result to its exact line in the repository.'
         body=op('Verification','Find a proof',desc)
-        body+=links([('records553.html','R546–R553 · Studies and checks'),
+        body+=links([('records570.html','R554–R570 · Studies and checks'),(G+d.CAPACITY_STUDIES,'R554–R570 · File index'),('records553.html','R546–R553 · Studies and checks'),
+            (G+'proofs/relay554.md','R554–R570 · Proof guide'),
             (G+'proofs/relay546.md','R546–R553 · Proof guide'),
             (G+d.FLAG_STUDIES,'R546–R553 · File index'),
             ('records545.html','R501–R545 · Studies and checks'),
@@ -884,7 +908,7 @@ def browse(mode):
         desc='See what is proved, under review, open to a test or already ruled out. Each assessment belongs to the model and operations named in its source.'
         body=op('Evidence','What stands up?',desc)
         body+=links([(G+'docs/programme-overview.md','Programme overview'),
-                     ('records553.html','R546–R553 · Studies and checks'),
+                     ('records570.html','R554–R570 · Studies and checks'),(G+d.CAPACITY_STUDIES,'R554–R570 · File index'),('records553.html','R546–R553 · Studies and checks'),
                      (CASEBOOK,'Upstream software evidence'),
                      ('records545.html','R501–R545 · Studies and checks'),
                      ('records500.html','R452–R500 · Studies and checks'),
@@ -927,7 +951,8 @@ def browse(mode):
     return shell(mode,title,desc,body,True)
 
 def return_reading():
-    recent=row('1 January · What survives when a label is erased?', 'R546–R553 ask which ordinary comparisons can recover a single finite complex matrix description. In R553 the accepted reading forgets the labels while the rejected reading measures a difference. Lean checks the equivalence under the stated assumptions. The physical realization remains open.', [
+    recent=row('2 January · Can the observer afford a clock?', 'R554–R570 track what an observer can write, transport and read. In the last construction one sample supplies room for two records and a timing index under specified controls. Returns alone leave a choice of programs open.', [('records570.html','Compare the scales'),(G+d.CAPACITY+'R554-R570.md','All 17 studies'),(G+'proofs/relay554.md','Lean coverage'),(G+d.CAPACITY+'CHECKS.md','Reproduce')])
+    recent+=row('1 January · What survives when a label is erased?', 'R546–R553 ask which ordinary comparisons can recover a single finite complex matrix description. In R553 the accepted reading forgets the labels while the rejected reading measures a difference. Lean checks the equivalence under the stated assumptions. The physical realization remains open.', [
         ('records553.html','R546–R553 in order'),
         ('index.html#swap','R553 · Swap two tokens'),
         (RECORDS553+'R546-R553.md','Read the studies'),

@@ -1,0 +1,176 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,graphicx,xcolor,microtype}
+\usepackage[left=23mm,right=23mm,top=24mm,bottom=24mm,headheight=15pt,headsep=12pt,footskip=24pt]{geometry}
+\definecolor{ink}{HTML}{172C3C}
+\definecolor{sea}{HTML}{006D66}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Preparing a reference from inside a finite quantum memory},pdfauthor={Daniel John Murray}]{hyperref}
+\makeatletter
+\def\ps@draftnote{\def\@oddhead{\sffamily\small\color{sea}\textbf{MATHEMATICAL PHYSICS}\hfill\color{ink}R569 \quad / \quad 2 January 2027}
+\def\@oddfoot{\sffamily\small\color{ink}D. J. Murray\hfill Draft for independent review \quad / \quad \thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{draftnote}
+\setlength\parindent{0pt}
+\setlength\parskip{7pt}
+\setlength\abovedisplayskip{6pt}
+\setlength\belowdisplayskip{6pt}
+\raggedbottom
+\newcommand{\hd}[1]{\par\vspace{4pt}{\sffamily\bfseries\large\color{sea}#1\par}\nobreak}
+\newcommand{\sub}[1]{\textbf{\color{sea}#1}\enspace}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\rf}[2]{\href{#1}{#2}}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Haar}{\mathrm{Haar}}
+\newcommand{\avg}{\mathop{\mathrm{avg}}}
+\newcommand{\coef}{\widehat}
+\newcommand{\nn}{\mathcal N}
+\newcommand{\pop}{\succeq}
+\newcommand{\rat}{\tfrac{19}{20}}
+\newcommand{\bb}{\mathbf}
+\newcommand{\R}{\mathbb R}
+\newcommand{\gam}{\gamma}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\face}{\mathcal W}
+\newcommand{\wall}{\mathcal R}
+\newcommand{\e}{\varepsilon}
+\begin{document}
+\color{ink}
+\fontsize{13}{17.5}\selectfont
+{\sffamily\bfseries\fontsize{22}{26}\selectfont Preparing a reference from inside\\a finite quantum memory\par}
+\smallskip
+{\sffamily Daniel John Murray \hfill\href{mailto:madmanmuzza15@gmail.com}{madmanmuzza15@gmail.com}}\par
+{\color{sea}\rule{\linewidth}{0.9pt}}
+
+\sub{Question}
+Can an observer use the actions that normally destroy a record to prepare the reference needed to read the next one? We give a constructive answer for a finite quantum register with coherent route control. We count both the door calls and the memory into which the old record must go.
+
+\begin{center}
+\includegraphics[width=\linewidth]{Routes.pdf}
+\end{center}
+
+\sub{Result}
+Suppose an inverse-symmetric random choice of reversible operations contracts traceless matrices by a fixed factor per step in the Hilbert--Schmidt norm. From an arbitrary input on two conjugate $q$-level registers, our protocol prepares a matched pair and transfers the old quantum state to an auxiliary register. A sampled control table uses $2\log_2 q+O(\log\log q)$ output qubits, optimal to leading order. No matrix entries need be known. The protocol uses $O(q\log q)$ controlled steps. A separate code writes and recovers $(2-o(1))\log_2 q$ classical bits in the pair with vanishing mean error and restores the blank for reuse.
+
+\sub{Application}
+For the five-door model, a conditional expansion estimate supplies the required mixing by compiling long sequences of elementary trips. Their cost on the baseline path is of order $D=q^{47.5}$ per compiled step. A short path in the compiled alphabet can therefore be prohibitively expensive.
+
+\sub{Scope}
+The finite protocol is algebraic. Its application to typical draws depends on analytical estimates for the ensemble. The examples use synthetic matrices. We assume a coherent controller, clean memory, independent access to one register and joint conjugate transport. The origin of those resources remains open.
+
+\vfill
+{\small\color{sea}\textbf{Research draft}\quad Bounded Observer R569. Prepared with AI assistance.\\
+Full arguments, source code and finite checks accompany this note.}
+\newpage
+
+\hd{1 \quad The same average in two experiments}
+
+Let $\Omega=q^{-1/2}\sum_x |x,\bar x\rangle$ and $P=|\Omega\rangle\langle\Omega|$. The bar denotes the conjugate register. Any paired action $V\otimes\bar V$ fixes $\Omega$. With paired actions alone the probability of finding $\Omega$ is conserved, even under control by another system. To change it we also allow $V\otimes I$.
+
+Take a finite reversible list of unitary letters with probabilities equal for an operation and its inverse. Write $\mathcal E(X)=\mathbb E_V VXV^\dagger$ and $\Pi(X)=I\tr(X)/q$. Assume a Hilbert--Schmidt contraction
+\[
+ \|\mathcal E-\Pi\|_{2\to2}\le \rho<1
+\]
+uniform in $q$. Choose $k=O(\log q)$ with $\rho^k\le q^{-6}$. A word $W$ of $k$ independent letters gives the operator
+\[
+ H=\mathbb E_W (W^\dagger\otimes I)P(W\otimes I)
+   =(\mathcal E^k\otimes{\rm id})(P),\qquad
+ \|H-I/q^2\|_F\le\rho^k .
+\]
+Indeed the identity extension on the second matrix space preserves the induced Hilbert--Schmidt norm. Here $\|P\|_F=1$.
+
+\sub{Unobserved paths}
+Apply the random inverse on one side of the matched pair and lose the label. The resulting state $H$ is within $\frac12 q\rho^k$ in trace distance of the completely mixed pair. Each separate register is exactly mixed throughout. Observations confined to either register cannot indicate the loss of their initial correlation.
+
+\sub{Coherent paths}
+From a clean label apply a unitary $A$ preparing
+\[
+ \sum_w\sqrt{p_w}\,|w\rangle (W_w\otimes I)|\psi\rangle .
+\]
+Call the subspace with pair $\Omega$ good. Its block from the clean input, identifying that good subspace with the labels, is
+\[
+ B=\sum_w\sqrt{p_w}\,|w\rangle\langle\Omega|(W_w\otimes I).
+\]
+Now $H=B^\dagger B$ is the success operator. Its near uniformity makes the success amplitude almost independent of the unknown input. This is the fact that permits a coherent transfer of the whole input, including correlations with a passive system.
+
+\sub{A finite diagnostic}
+For any measured list the smallest and largest eigenvalues of the success operator bound the range of initial success probabilities. A broad spread signals trouble. Amplifying for the mean amplitude can rotate some inputs past the target while others have barely moved.
+\newpage
+
+\hd{2 \quad Preparing the matched pair}
+
+Use either the full word distribution or a uniform table of $N=\lceil q^2(\log q)^4\rceil$ independently sampled words. For the latter, the empirical average $H_N$ satisfies $\|q^2 H_N-I\|_{\rm op}=O(1/\log q)$ with high probability. Each summand is a rank-one projector of norm one. At relative error $1/\log q$, the two \rf{https://arxiv.org/abs/1004.4389}{matrix Chernoff bounds} give combined failure probability at most $2q^2\exp[-cN/(q^2\log^2 q)]$ for fixed $c>0$ and large $q$.
+
+\sub{Transfer}
+In either case every singular value $s$ of $B$ is $(1+o(1))/q$. Let $B=J|B|$ with $J$ an isometry. Alternate a sign change on the good subspace with reflection about the image under $A$ of the clean inputs. In each singular plane the good amplitude after $j$ iterations is
+\[
+ \sin\!\big((2j+1)\arcsin s\big).
+\]
+The initial angle to the bad subspace is $\arcsin s$, and the two reflections rotate by twice that angle. These planes are orthogonal by the singular decomposition. Taking $j$ nearest $\pi q/4-1/2$ gives an output uniformly within $o(1)$ in vector norm of $J|\psi\rangle\otimes\Omega$. This use of \rf{https://arxiv.org/abs/quant-ph/0005055}{amplitude amplification} preserves superpositions.
+
+\sub{Sign without a basis measurement}
+Select the paired letters with coherent probabilities and undo the selector preparation. The clean block is the matrix of $\mathcal E$ acting on vectorized matrices. Repeat $\ell$ times, coupling the clean sector each time to a separate unused failure sector. The clean block is exactly $\mathcal E^\ell$. Flip its sign and uncompute. The error on clean inputs is at most $2\rho^\ell$ since $\Omega$ is fixed. Take $\ell=O(\log q)$ for error at most $q^{-4}$ per use. The failure sectors form a direct sum and need $O(\log\log q)$ scratch qubits.
+
+\sub{Price of a blank}
+A table label needs $\lceil\log_2 N\rceil$ qubits. Conversely for a mixed pair and initially pure control of dimension $r$, success is at most $r/q^2$. The final success projector has rank $r$ and the initial largest eigenvalue is $1/q^2$. Include all discarded systems in $r$. The table, classical computation and coherent selection gates are separate resources.
+
+\sub{What is returned}
+The scratch can be reused to the stated accuracy. The output label cannot be cleared for free. Running the transfer backwards with that label would restore the old pair. Any outside system entangled with the old pair remains entangled with its encoding in the label.
+\newpage
+
+\hd{3 \quad Recovering a message and returning the blank}
+
+Choose $M$ independent words from the same distribution, shared by writer and reader. The writer acts on one side of the blank. The resulting vectors $\psi_x=(W_x\otimes I)\Omega$ have Gram matrix $G_{xy}=\tr(W_x^\dagger W_y)/q$. Averaging either word in each off-diagonal entry gives
+\[
+ \frac{1}{M}\mathbb E\|G-I\|_F^2\le (M-1)(q^{-2}+\rho^k).
+\]
+Indeed the squared overlap is the expectation of the mean state of one word in the other vector. The separate marginals still carry no information about the message.
+
+\sub{A decoder independent of the matrices}
+Use the same two reflections as before, now with a uniform superposition of the $M$ inverse words. If $\mathcal V$ has columns $\psi_x$, the good block is $\mathcal V^\dagger/\sqrt M$. Choose $j$ nearest $\pi\sqrt M/4-1/2$. For an eigenvalue $\lambda$ of $G$ the amplitude map from the prepared columns into good output labels is diagonal in the Gram eigenbasis with value
+\[
+ b_M(\lambda)=\sqrt{\lambda}\sin\big((2j+1)\arcsin\sqrt{\lambda/M}\big).
+\]
+The mean squared distance to the correct labels with the blank restored is the average of $1+\lambda-2b_M(\lambda)$. This quantity is bounded by $C[(\lambda-1)^2+1/M]$. On $[1/2,3/2]$ use the small-angle expansion and quadratic error at the maximum of sine. Outside this interval bound it by $(1+\sqrt\lambda)^2$.
+
+Take $M=\lfloor q^2/(\log q)^{12}\rfloor$. The mean error vanishes and the message length is $(2-o(1))\log_2 q$ bits. Approximate signs cost $O(\sqrt M\,q^{-4})$ extra vector error. An arbitrary measurement on the pair has uniform success at most $q^2/M$ by summing the traces of its effects. The word list is public and independent of the doors. The estimate averages over messages and the choice of list. This is the usual \rf{https://arxiv.org/abs/quant-ph/0003070}{dense coding} ceiling.
+
+\sub{A separate construction}
+The accompanying Stream and Horizon notes replace the public random words by a prescribed code using four repeated pulse types. They also show how a restricted forward observer can see the statistics of fresh registers even though reversing the order exposes their shared origin. Those stronger claims require the separate growing-word comparison.
+\newpage
+
+\hd{4 \quad Where the five doors enter}
+
+For five unitary doors put $V_i=U_iU_5^\dagger$ and use the ring cost
+\[
+ S=\tfrac12\sum_{i<j<k}
+ \|U_i U_j^\dagger U_k-U_k U_j^\dagger U_i\|_F^2 .
+\]
+The R566 ensemble weights product Haar measure by $e^{-\beta S}$ times the absolute open-stack determinant. The baseline has $\beta=q^{96}$. Set $D=\sqrt{\beta/q}$ and $F_j=D\nabla_j S$ in the left Hermitian tangent frame.
+
+\sub{Conditional input}
+The accompanying Decay argument, sections 4--5, gives bounded score norms and, with probability tending to one, a constant $c>0$ such that for every traceless matrix $T$,
+\[
+ c\|T\|_F^2\le
+ \sum_{i=1}^4\|[V_i,T]\|_F^2+
+ \sum_{j=1}^5\|[F_j,T]\|_F^2 .
+\]
+For fixed small $u>0$ the score eigenbasis gives
+$\|[e^{iuF_j},T]\|_F\ge(2u/\pi)\|[F_j,T]\|_F$.
+The pulse construction in Orbit replaces each exponential by an actual word using $O(D)$ calls at $o(1)$ operator error. Thus the displayed lower bound survives with a smaller constant for the nine unitaries.
+
+Average identity with probability one half, and each of those nine words and inverses with probability $1/36$. The resulting channel is positive as a Hilbert--Schmidt operator. Its energy is the sum of the nine squared commutator norms divided by 36, giving the contraction on page 2. Reset therefore costs $O(qD\log q)$ elementary calls.
+
+\sub{What the tests establish}
+In three small synthetic examples the explicit circuit agreed with the singular-plane formula. At $q=3$, the extra operator error from reused scratch was $0.007686$ against an upper bound $0.02133$. These are checks of the controller. They supply no evidence that nature samples this ensemble or that its controls can be maintained for the required time.
+
+\sub{A boundary for the observer}
+The mechanism predicts a difference between losing a record and losing access to it. Reversing the transfer with the retained path register recovers an arbitrary old input. With every auxiliary record gone and the pair close to the same fixed blank, no operation on that pair can recover every old input. Trace distance cannot increase under a physical decoding channel.
+
+\vfill
+{\small\color{sea}\textbf{Reproduction}\quad See Blank, Decay, Orbit, Mirror and Stream in the accompanying directory. Run \texttt{python -B verify.py} there. The longer mathematical arguments remain open to independent review.}
+\end{document}

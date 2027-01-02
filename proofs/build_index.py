@@ -71,6 +71,22 @@ HISTORIES_INDEX = "registry/studies-R501-R545.json"
 FLAGS = "papers/relay-2027-01-01b"
 FLAGS_TITLE = "R546–R553 · What must two observers be able to compare?"
 FLAGS_INDEX = "registry/studies-R546-R553.json"
+CAPACITY = "papers/relay-2027-01-02"
+CAPACITY_TITLE = "R554–R570 · How much can one sample remember?"
+CAPACITY_INDEX = "registry/studies-R554-R570.json"
+CAPACITY_COPIES = {
+    f"{CAPACITY}/Draft-R{copy}.lean": f"{edition}/Draft-R{original}.lean"
+    for copy, edition, original in (
+        ("555/Base", FLAGS, "546/Archive"), ("555/Relative", FLAGS, "547/Archive"),
+        ("555/Archive", FLAGS, "553/Archive"), ("555/Markers", CAPACITY, "554/Markers"),
+        ("558/Latch", CAPACITY, "557/Latch"))}
+# These two public helpers were compiled in their own files, but their
+# #print axioms commands belong to the separate replay in CHECKS.md.
+CAPACITY_HELPERS = {
+    CAPACITY+"/Draft-R562/ThreeLetters.lean": "ThreeLetters.df",
+    CAPACITY+"/Draft-R565/Stride.lean": "BulkSign.plus_two",
+}
+CAPACITY_REPORT = CAPACITY+"/Helpers.txt"
 FLAGS_COPIES = {
     f"{FLAGS}/Draft-R{copy}.lean": f"{FLAGS}/Draft-R{original}.lean"
     for copy, original in (
@@ -95,7 +111,7 @@ FINITE_TITLE = f"R{FINITE_STUDIES[0]}–R{FINITE_STUDIES[-1]} · What can a fini
 FINITE_LAW = {f"{FINITE}/Draft-R{n}/{name}.lean" for n, name in (
     (364, "Exchange"), (373, "LawPair"), (380, "Frame"), (409, "Lag"),
     (410, "Routes"), (411, "Pair"))}
-RELAY_LIBRARIES = {"relay141", "relay192", "relay237", "relay252", "relay309", "relay327", "relay334", "relay363", "relay412", "relay452", "relay501", "relay546"}
+RELAY_LIBRARIES = {"relay141", "relay192", "relay237", "relay252", "relay309", "relay327", "relay334", "relay363", "relay412", "relay452", "relay501", "relay546", "relay554"}
 REPORT_LIBRARIES = RELAY_LIBRARIES | {"ranking", "return", "observation", "holding", "signal", "idalab"}
 # The R332 archive keeps the earlier study for independent replay. Verify
 # the source and its compiler report against the canonical pair in R331.
@@ -241,6 +257,11 @@ LIBS = [
      "R490–R498 examine conservation and the cost of returning a reference. "
      "R499 and R500 ask how much a report received after a decision can help on later trials. "
      "The Lean declarations cover specific implications under their own hypotheses."),
+    ("relay554", CAPACITY_TITLE, CAPACITY, "",
+     "R554–R559 ask how readers compare records and what a moving reader can recover. "
+     "R560–R565 study the cost and lifetime of distinguishable records. "
+     "R566–R570 ask what an observer can read, prepare and transmit with restricted access. "
+     "The Lean files prove selected steps. The study guides identify the longer written arguments."),
     ("relay546", FLAGS_TITLE, FLAGS, "",
      "R546 and R547 ask when records of journeys have a finite complex trace model. "
      "R548–R551 test which hidden settings, reference operations and choices a reader can distinguish. "
@@ -524,6 +545,16 @@ def check_measure(path, rows, printed):
     names.extend(REPORTED_DEFS.get(path,()))
     if path==ORIGIN:
         names.append(IMPORTED_LAW)
+    if path in CAPACITY_HELPERS:
+        # Require precisely the listed omission and its independently saved line.
+        target = CAPACITY_HELPERS[path]
+        named = [r for r in rows if r["name"]==target and not r["private"]]
+        need(len(named)==1 and target not in printed, "Helper report scope differs: "+path)
+        names.remove(target)
+        lines = (ROOT/CAPACITY_REPORT).read_text(encoding="utf-8-sig").splitlines()
+        need(lines == ["'ThreeLetters.df' depends on axioms: [propext, Classical.choice, Quot.sound]",
+                       "'BulkSign.plus_two' depends on axioms: [propext]"],
+             "Supplementary compiler reports differ: "+CAPACITY_REPORT)
     helper = path == HISTORIES+"/Draft-R518/Settings.lean"
     need((not names if helper else bool(names)) and len(set(names))==len(names) and sorted(printed)==sorted(names),
          "Axiom print list differs: "+path)
@@ -662,7 +693,8 @@ def indexed_studies(prefix, index_path, start, end, first):
         need(row["receipt"] == receipt and digest(receipt) == row["receipt_sha256"]
              and digest(manifest) == row["manifest_sha256"], f"Study digest differs for R{n}")
         hashes = {line[66:]:line[:64] for line in (ROOT/manifest).read_text(encoding="utf8").splitlines()}
-        sources = {src.name for src in (ROOT/folder).glob("*.lean")}
+        # Use paths relative to the manifest, including tally/ and limits/.
+        sources = {src.relative_to(ROOT/folder).as_posix() for src in (ROOT/folder).rglob("*.lean")}
         need((not sources if n in (508,549) else bool(sources)) and len(sources) == len(row["formal"]) and
              sources == {a["source"] for a in row["formal"]}, f"Formal sources differ for R{n}")
         for item in row["formal"]:
@@ -670,10 +702,18 @@ def indexed_studies(prefix, index_path, start, end, first):
             report = measure_log(source)
             need(report == folder+"/"+item["axiom_report"], "Unexpected report "+report)
             for file in (source, report):
-                need(hashes.get(Path(file).name) == digest(file), "Study manifest differs for "+file)
+                need(hashes.get(file.removeprefix(folder+"/")) == digest(file), "Study manifest differs for "+file)
             names = [line.split("'")[1] for line in (ROOT/report).read_text(encoding="utf8").splitlines()
                      if line.startswith("'")]
             need(item["targets"] == names, "Study index disagrees with compiler report "+report)
+            if prefix == CAPACITY:
+                extra = CAPACITY_HELPERS.get(source)
+                need(item.get("supplementary_targets",[]) == ([extra] if extra else []) and
+                     item.get("supplementary_report") == (CAPACITY_REPORT if extra else None),
+                     "Supplementary report differs for "+source)
+        if prefix == CAPACITY:
+            supplements = [x["supplementary_report"] for x in row["formal"] if "supplementary_report" in x]
+            need(row["additional_receipts"] == supplements, "Additional receipts differ for "+folder)
         yield row
 
 
@@ -686,7 +726,7 @@ def build():
     editions = (renewal, "papers/motion-2026-12-23/", MEASURE+"/", RETURNS+"/")
     def normalized(p):
         return (ROOT/p).read_text(encoding="utf-8").encode("utf-8")
-    copies = SIGNAL_COPIES | DETECTOR_COPIES | ACCESS_COPIES | COMPARE_COPIES | QUESTIONS_COPIES | HISTORIES_COPIES | FLAGS_COPIES
+    copies = SIGNAL_COPIES | DETECTOR_COPIES | ACCESS_COPIES | COMPARE_COPIES | QUESTIONS_COPIES | HISTORIES_COPIES | FLAGS_COPIES | CAPACITY_COPIES
     for copy,original in copies.items():
         need(copy in discovered and original in discovered, "Missing source or copy: "+copy)
         need(normalized(copy)==normalized(original), "Reused source changed: "+copy)
@@ -912,6 +952,8 @@ def landing(d):
         f"**{len(d['files'])} source files · {len(rows)-private:,} public theorems and lemmas · {private} private helpers**","",
         "Find a precise statement, see which programme claims cite it, and identify its workflow or local checks. "
         "Every declaration link opens its first line. Read the premises in the source before using the result.","",
+        f"[{CAPACITY_TITLE}](relay554.md) · [17 guides and checks](relay554.md#guides-and-checks) · "
+        f"[R570 capacity argument](../{CAPACITY}/Draft-R570/Scale.md) · [Study index](../{CAPACITY_INDEX})","",
         f"[{FLAGS_TITLE}](relay546.md) · [Eight guides and checks](relay546.md#guides-and-checks) · "
         f"[R553 flag rule](../{FLAGS}/Draft-R553/Flags.md) · [Study index](../{FLAGS_INDEX})","",
         f"[{HISTORIES_TITLE}](relay501.md) · [45 guides and checks](relay501.md#guides-and-checks) · "
@@ -952,6 +994,8 @@ def landing(d):
         ("When does a composition law have an additive coordinate?", "BoundedObserver.Conditions.lawful"),
         ("What assumptions fix passage time in the rescue model?", "RescueWindow.normal_form_passage_time"),
         ("How does the One Law constrain a web of records?", "InsideKernel.Reconstruction.one_law_everywhere"),
+        ("Why can changing an intermediate frame leave a journey unchanged?", "Capacity.anchored"),
+        ("When do different rules agree on every reachable step?", "Capacity.same_dark"),
         ("When does forgetting a tag give a finite complex trace model?", "Inside553.flag_reconstruction"),
         ("Can ordinary lists recover subtraction?", "Inside552.unsigned_reconstruction"),
         ("When do real comparisons suffice?", "Inside547.count_and_reverse"),
@@ -1183,6 +1227,44 @@ def page(d,lib):
                     "The R numbers identify studies in reading order. R44 and R45 have no Lean files. "
                     "Module headings include the source folder to distinguish independent builds. "
                     "Each report records the axioms used when the study was compiled. Rebuilding this directory checks the reports against the source print lists without rerunning Lean.", ""])
+    if lib["id"]=="relay554":
+        studies = list(indexed_studies(CAPACITY, CAPACITY_INDEX, 554, 570, 554))
+        total = Counter()
+        for f in files:
+            total[f["module"].split(".")[0]] += f["theorems"]
+        reports = sum(len(item["targets"]) for s in studies for item in s["formal"])
+        count = sum(total.values())
+        duplicates = sum(len(item["targets"]) for s in studies for item in s["formal"]
+                         if s["working_directory"]+"/"+item["source"] in CAPACITY_COPIES)
+        need(len(files)==28 and count==254 and reports==398 and duplicates==146
+             and count==reports-duplicates+len(CAPACITY_HELPERS),
+             "R554–R570 source or report totals differ")
+        top.extend([
+            f"[Reading guide](../{src}/R554-R570.md) · [Reproduction](../{src}/CHECKS.md) · "
+            f"[File index](../{CAPACITY_INDEX}) · [Earlier studies](relay546.md)", "",
+            "## Guides and checks", "",
+            f"**{count} new public declarations in {len(files)} Lean files.** "
+            f"The 33 source files supplied for independent replay have {reports} original named reports. "
+            "R555 includes copies from R546, R547, R553 and R554. R558 repeats R557. "
+            f"Comparing those five source and report pairs leaves {reports-duplicates} distinct new reports. "
+            f"[Two further reports](../{CAPACITY_REPORT}) cover the public helpers "
+            "`ThreeLetters.df` and `BulkSign.plus_two`, whose original files did not print them. "
+            "The table includes these two reports in their studies.", "",
+            f"Start with the [R570 capacity comparison](../{src}/Draft-R570/Scale.md). "
+            f"Its [11 formal statements](../{src}/Draft-R570/Capacity.lean) include a sum identity "
+            "from the occupation calculation and a bound on total success given per-block estimates. "
+            "The derivations of the fluctuation and orbit bounds are written arguments. "
+            f"[R569](../{src}/Draft-R569/Blank.md) explains why resetting a reference requires storage "
+            "for its previous state. The directory checks names and saved reports without recompiling Lean.", "",
+            "| Study | Overview | Named reports | First indexed here | Checks |",
+            "|---|---|---:|---:|---|"])
+        for study in studies:
+            code = study["id"]
+            label = esc(study["title"].removeprefix(code+" · "))
+            n = sum(len(item["targets"])+len(item.get("supplementary_targets",[])) for item in study["formal"])
+            top.append(f"| [{code}](../{study['guide']}) | [{label}](../{study['overview']}) | {n} | "
+                       f"{total['Draft-'+code]} | [Replay](../{study['receipt']}) |")
+        top.extend(["", "## Lean sources", ""])
     if lib["id"]=="relay546":
         studies = list(indexed_studies(FLAGS, FLAGS_INDEX, 546, 553, 546))
         total = Counter()
@@ -1722,6 +1804,9 @@ def page(d,lib):
                     chapter = Path("docs/relay334")/chapter.parent.name/"README.md"
                 need((ROOT/chapter).is_file(), "Missing source guide "+str(chapter))
             links += f" · [Study](../{chapter.as_posix()}) · [Compiler report](../{measure_log(path)})"
+            if path in CAPACITY_HELPERS:
+                line = list(CAPACITY_HELPERS).index(path)+1
+                links += f" · [{CAPACITY_HELPERS[path]} report](../{CAPACITY_REPORT}#L{line})"
         body += ["","## "+module,"",links,""]
         if not items[path]:
             body.append("This source has no named theorem or lemma declarations.")

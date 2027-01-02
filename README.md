@@ -1,26 +1,32 @@
 # The Bounded Observer
 
-**Daniel John Murray · Ongoing research through R553 · 1 January 2027**
+**Daniel John Murray · Ongoing research through R570 · 2 January 2027**
 
-Two instruments can agree on every reading they have taken and still disagree on the next one. **What must a record preserve for an observer inside the world to make a reliable prediction?**
+Two models can agree on every measurement an observer has made and still predict different answers after the observer changes one bit. **Which records would let someone inside that world tell the difference?**
 
-[**Try the four-token experiment**](https://thantiklermcirony.github.io/bounded-observer/records553.html) · [Software fixes](branches/computing/Contributions.md) · [Lean proofs](proofs/README.md) · [Research website](https://thantiklermcirony.github.io/bounded-observer/)
+[**Try the new experiment**](https://thantiklermcirony.github.io/bounded-observer/records570.html) · [17 studies and five papers](papers/relay-2027-01-02/R554-R570.md) · [Lean proofs](proofs/README.md) · [Software results](branches/computing/2027-01-02.md) · [Research website](https://thantiklermcirony.github.io/bounded-observer/)
 
-## Can tomorrow change yesterday’s average?
+## R570 · Can a world supply its own clock?
 
-Take 0, 1, 1, 3. The last three average to 5/3. Append a missing observation and ask again about the **original fourth position**. In an early version of our [Bottleneck moving-mean patch](https://github.com/pydata/bottleneck/pull/646), the last bit changed. A later value had selected a different way of rounding an earlier result.
+Imagine a reader who can turn a sample as a whole but cannot address its individual parts. How many different messages can those turns encode? How much initialized quantum memory could the same sample supply instead?
 
-A reviewer supplied the example. We reproduced it at 11,696 of 48,128 synthetic endpoints. The [revised calculation](https://github.com/pydata/bottleneck/pull/646/commits/abe959918ddaf4add44f15a03c2ad76e9fd28286) brought that count to zero, at a possible speed cost. It remains under review.
+**The same count answers both questions to within a fixed number of bits.** The [written argument](papers/relay-2027-01-02/Draft-R570/Scale.md) assumes a collective reader, fixed accuracy and a lower bound on fluctuations. Those uses are alternatives. Giving the reader extra access to eight groups of modes provides room for a logical clock and two records at sufficiently large size.
 
-The research method starts with a practical test. Hold fixed everything that ought to determine the answer. Change the rest. **If the answer moves, what did the observer actually measure?**
+Then comes the harder question. [Two different programs](papers/relay-2027-01-02/Draft-R570/Clock.md) can agree on every return to the initial clock reading and still write different answers. What selects the actual interaction? That remains open. [Eleven Lean statements](papers/relay-2027-01-02/Draft-R570/Capacity.lean) check supporting steps. The full counting argument awaits independent review.
 
-**[Run five tests on real software](branches/computing/five-tests/README.md)** · See how [DeepSeek's verifier](https://github.com/deepseek-ai/DeepSpec/pull/102) can change a distribution even when both models agree, and how [a NASA estimator](https://github.com/nasa/MXMCPy/pull/11) can lose ten units of a known mean. Both corrections are under review. The same guide includes working examples for OpenAI, Anthropic and Apache DataFusion.
+[**Start with the evidence**](papers/relay-2027-01-02/README.md) · [R562 · Three deadlines for losing a record](papers/relay-2027-01-02/Draft-R562/paper/SharpLifetimes.pdf) · [R567 · Joint readings and locality](papers/relay-2027-01-02/Draft-R567/paper/Order.pdf) · [Reproduce the checks](papers/relay-2027-01-02/CHECKS.md) · [Download](papers/Bounded-Observer-R554-R570-review.zip)
+
+## When does a tiny weight change the answer?
+
+In a fixed two-particle example from NASA’s SMCPy, an intermediate step rounded a tiny weight to zero. A later observation should have made that particle dominant. Adding just that intermediate step changed the final estimate from **1 to 0**. [Run the arithmetic](branches/computing/weight_recovery.py) or inspect [the proposed fix](https://github.com/nasa/SMCPy/pull/58).
+
+[RxPY merged a queue fix](https://github.com/ReactiveX/RxPY/pull/945) and [Graphiti adopted a temporal fix](https://github.com/getzep/graphiti/commit/22731bddfd23362df6032544d37c2af52d8cfa81) in a separate commit. The [dated register](branches/computing/2027-01-02.md) tracks decisions and outstanding reviews. [Five more runnable tests](branches/computing/five-tests/README.md) cover DeepSeek, NASA, OpenAI, Anthropic and Apache DataFusion.
 
 ## R553 · What survives when a label is erased?
 
 Divide two circles and two diamonds between two labels. If a detector really forgets the labels, rearranging them must leave its accepted reading alone. When identical inputs always pass and total scores are conserved, the rejected reading measures precisely half the quadratic score of the difference.
 
-Our [new Lean theorem](papers/relay-2027-01-01b/Draft-R553/Archive.lean) connects that test to one finite complex matrix model of all the specified journeys. It proves the equivalence in both directions. It uses composition, reversal, stable idles, exchange of endpoints, short duplicate checks and access to consistent flag readings at every finite order. The physical origin of these operations remains open.
+The [Lean theorem](papers/relay-2027-01-01b/Draft-R553/Archive.lean) connects that test to one finite complex matrix model of all the specified journeys. It proves the equivalence in both directions. It uses composition, reversal, stable idles, exchange of endpoints, short duplicate checks and access to consistent flag readings at every finite order. The physical origin of these operations remains open.
 
 [**Read the argument**](papers/relay-2027-01-01b/Draft-R553/Flags.md) · [See how a weaker rule fails](papers/relay-2027-01-01b/Draft-R553/Rate.md) · [Reproduce the checks](papers/relay-2027-01-01b/CHECKS.md) · [Download R546–R553](papers/Bounded-Observer-R546-R553-review.zip)
 
@@ -28,11 +34,11 @@ Our [new Lean theorem](papers/relay-2027-01-01b/Draft-R553/Archive.lean) connect
 
 | Question | Start here |
 |---|---|
-| Where does the mathematics begin? | [The original law](papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L107) · [Prior work](papers/one-law-2026-12-17/REVIEWER_GUIDE.md) · [Matrix size](papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L215) |
+| Where does the mathematics begin? | [The original law](papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L107) · [Earlier reconstruction and priority](docs/reconstruction-prior-work.md) · [Matrix size](papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L215) |
 | How much of the future is fixed? | [Try the two notebooks](https://thantiklermcirony.github.io/bounded-observer/records545/R545.html) · [Check the interval](papers/relay-2027-01-01/Draft-R545/Interval.md) |
 | Where does the method help in software? | [Reports, replications and proposals](branches/computing/Contributions.md) · [Computing experiments](branches/computing/README.md) |
 | What would a theory of nature still have to explain? | [Programme map](docs/programme-overview.md) · [Premises and limits](docs/assumptions.md) · [Claims](docs/claims.md) |
-| Can I audit the research? | [Latest eight studies](papers/relay-2027-01-01b/R546-R553.md) · [Proof guide](proofs/relay546.md) · [Study data](registry/studies-R546-R553.json) · [Machine-readable guide](llms.txt) |
+| Can I audit the research? | [Latest 17 studies](papers/relay-2027-01-02/R554-R570.md) · [Proof guide](proofs/relay554.md) · [Study data](registry/studies-R554-R570.json) · [Machine-readable guide](llms.txt) |
 
 ## Featured hypothesis · Can recovery predict the time left for rescue?
 
@@ -57,7 +63,7 @@ The lists 1, 2, 3 and 3, 2, 1 have the same mean. Drop the oldest number and app
 
 **The first result is an equivalence.** Start with trips that can be joined and reversed, an identity trip and complex weights for returns. Require positivity for every finite mixture of journeys with identical travellers exchanging endpoints. This holds **if and only if** finite complex matrices reproduce every return by their traces. Joining trips multiplies their matrices, staying put gives the identity, and reversing a trip takes the conjugate transpose. The matrix size is derived. It equals the weight of staying put.
 
-[**Read the exact law**](papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L107) · [Where the size comes from](papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L215) · [Lean proof in both directions](papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L257) · [Prior work](papers/one-law-2026-12-17/REVIEWER_GUIDE.md)
+[**Read the exact law**](papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L107) · [Where the size comes from](papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L215) · [Lean proof in both directions](papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L257) · [Earlier reconstruction and priority](docs/reconstruction-prior-work.md)
 
 Composition, reversal, complex weights and the exchange tests are assumptions. A laboratory clock, a spatial geometry and a particular set of particles each require further arguments. [What follows and what remains open](docs/assumptions.md).
 
@@ -1047,7 +1053,7 @@ The [18 December experiments](experiments/2026-12-18-records/README.md) ask whet
 
 **Gravity.** A conditional first-order equation near a rest state depends on an additional agreement between two measurements. The critical open task is to predict the body’s response and the boundary response independently in the same system. [What remains open](papers/from-inside-2026-12-17/WHAT_IS_LEFT.md)
 
-The [proof index](proofs/README.md) covers **22,899 public theorems and lemmas across 2,109 Lean files** and lists 19 private helpers separately. The [new studies](proofs/signal.md) link each Lean source to its saved report. Several statements can support a single result. The [R78–R101 verification guide](papers/return-2026-12-24/CHECKS.md) separates the local checks from the main Lean workflows.
+The [proof index](proofs/README.md) covers **23,153 public theorems and lemmas across 2,137 Lean files** and lists 19 private helpers separately. The [new studies](proofs/signal.md) link each Lean source to its saved report. Several statements can support a single result. The [R78–R101 verification guide](papers/return-2026-12-24/CHECKS.md) separates the local checks from the main Lean workflows.
 
 This is a research programme awaiting independent review. A theorem checks an implication. Nature still has to meet its assumptions. The [register](registry/claims.json) separates **P** proved under stated conditions, **D** derivation awaiting review, **H** testable hypothesis and **F** failed extension. It covers selected claims. Failures retain their names.
 

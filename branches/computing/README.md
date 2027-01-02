@@ -1,5 +1,7 @@
 # Computing · Which parts of the past still matter?
 
+**[2 January · Live contribution register](2027-01-02.md)** · RxPY merged the sequence comparison change. Graphiti adopted the temporal fix through a port. [Run the SMCPy example](weight_recovery.py) with Python 3.11 or later.
+
 **[How the same predictions select different winners](pooled-ranking-2027-01-01/README.md)** · Two-worker XGBoost test, a silent ranking reversal in scikit-learn, an adaptive pooled evaluator and the exact memory needed for future scores. [Earlier numerical studies](range-2027-01-01/README.md).
 
 **[Current contributions and independent checks](Contributions.md)** · See the report that led to a merged fix, two public replications, and the status of 40 proposals across 35 repositories.
