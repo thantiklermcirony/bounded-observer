@@ -1,5 +1,24 @@
 # Can a world explain the observers who live in it?
 
+**3 January 2027 · Through R601.** [New research](../papers/reader-2027-01-03/README.md) · [Try the seventh gas](https://thantiklermcirony.github.io/bounded-observer/signs601.html) · [Ledger](claims.md)
+
+## The central question
+
+Can the requirement that a physical observer can construct, preserve, compare and correct records select the laws of the world that contains it? The programme has exact answers for some of these operations. A single dynamics explaining them all remains open.
+
+| Question | What holds | Where the argument stops |
+|---|---|---|
+| What does the starting law imply? | [A Lean equivalence](../papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L257) characterizes the complex journey values admitting a finite matrix trace representation under explicit composition, reversal and other conditions. | Finite observation alone does not pick the journey values, interactions or physical evolution. |
+| Can more observations settle every ambiguity? | In [one chain](../papers/reader-2027-01-03/Draft-R585/Five.md) four visits reveal nothing about the selected difference. A properly timed fifth visit can reach the global distinction. | [R587](../papers/reader-2027-01-03/Draft-R587/README.md) gives descriptions that agree under the permitted access. |
+| Do clocks and communication force a common spacetime? | [A free-fall crossing](../papers/reader-2027-01-03/Where-we-stand-R590.md) can reveal what clock drift hides. | [Two-speed examples](../papers/reader-2027-01-03/Draft-R580/README.md) support communication. The premise of one cone still needs justification. |
+| What changes when the observer gravitates? | [The material](../papers/reader-2027-01-03/Draft-R595/Material.md) affects the expansion it records. [R600](../papers/reader-2027-01-03/Draft-R600/Room.md) gives different asymptotic quantum losses for a tube and a box. | The equations, preparation, dimension and ideal joint recovery are inputs. The two-dimensional rate, nonlinear effects at the required precision and an affordable decoder remain open. |
+| What can the reader actually identify? | [R601](../papers/reader-2027-01-03/Draft-R601/Signs.md) gives a conditional decision theorem and a testable prediction. | Its seventh case fools the signs. Independent nonlinear verification and a physical test are outstanding. |
+| What about life and human experience? | [The rescue window](finite-rescue-windows.md) is an exact relation in a stipulated model. The [ledger](claims.md) preserves failed yeast and cyanobacteria predictions. | The origin of self-maintaining records, the emergence of life and subjective experience remain open. |
+
+**Next test.** Give a second implementation the finite probe settings without the gas identities. Include unknown cases and permit an unresolved answer. Test the full write through the stopping events, charge for the detector and look for a change of sign, loss of coherence or a false confident answer. Separately seek a principle that excludes alternative dynamics while retaining these measurements. Success in the room alone would leave particle content, interactions, constants and cosmological history unselected.
+
+## Earlier studies
+
 **2 January 2027 · Through R570.** [Seventeen studies](../papers/relay-2027-01-02/R554-R570.md) connect three practical questions. How long can a record survive? Which measurements can a reader make together? Can the system supply the reader's memory and clock?
 
 Start at [R562](../papers/relay-2027-01-02/Draft-R562/README.md) for a sharp result on losing information, [R567](../papers/relay-2027-01-02/Draft-R567/README.md) for a conditional link to locality, or [R570](../papers/relay-2027-01-02/Draft-R570/Clock.md) for the limit of the construction. There can be enough room to run a clock even though every untouched return fails to identify the program it runs. The next physical question is what selects the response to a changed record.
@@ -274,6 +293,6 @@ R363–R411 add [1,159 declarations](../proofs/relay363.md) in 137 files. R334�
 
 R327–R333 add [280 supporting statements](../proofs/relay327.md) across 20 Lean files. The embedded replay copy of R331 counts once. The new written derivations remain open to independent scrutiny and are outside the selected ledger.
 
-The [ledger](claims.md) contains **502 selected claims**. Of 279 proved under their premises, 40 are machine-checked in full, 11 in part and 228 on paper. A further 92 are derivations awaiting checks, 65 are hypotheses and 66 are failed extensions. The [proof directory](../proofs/README.md) counts **20,196 public declarations and 19 private helpers across 1,829 Lean files**, including supporting lemmas. Those counts measure different things. Neither gives a percentage of completion.
+The [ledger](claims.md) contains **513 selected claims**. Of 279 proved under their premises, 40 are machine-checked in full, 11 in part and 228 on paper. A further 100 are derivations awaiting checks, 66 are hypotheses and 68 are failed extensions. The [proof directory](../proofs/README.md) counts **23,943 public declarations and 19 private helpers across 2,245 Lean files**, including supporting lemmas. Those counts measure different things. Neither gives a percentage of completion.
 
 [Assumptions](assumptions.md) · [Read the equations for R298–R308](relay252/README.md) · [Previous 57 studies](../papers/relay-2026-12-28/README.md) · [R309–R326](../papers/relay-2026-12-28b/README.md) · [Which steps Lean checks](../proofs/relay309.md) · [Reproduction guide](../papers/relay-2026-12-28b/CHECKS.md) · [Whole library](library.html)

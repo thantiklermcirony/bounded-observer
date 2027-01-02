@@ -25,6 +25,12 @@ RECORDS412=G+record_pages.REVIEW
 RECORDS500=G+d.FEEDBACK
 RECORDS545=G+d.PATHS
 RECORDS553=G+d.FLAGS
+READER601=G+d.READER
+GUIDE601=READER601+'README.md'
+DRAFT601=G+d.SIGNS_DRAFT
+DRAFT600=G+d.ROOM_DRAFT
+PAPER600=G+d.ROOM_PDF
+PROOF601=G+'proofs/relay601.md'
 GUIDE574=G+d.RETURNS+'README.md'
 PLAIN573=G+d.RETURNS+'Where-we-stand-R573.md'
 PLAIN574=G+d.RETURNS+'Where-we-stand-R574.md'
@@ -96,7 +102,7 @@ def shell(slug,title,desc,body,script=False):
 <header class="mast"><div class="wrap bar"><a class="brand" href="index.html"><img src="media/mark.svg" width="38" height="38" alt="">The Bounded Observer</a>
 <nav class="links" aria-label="Primary">{items}<a class="git" href="{d.REPO}">GitHub ↗</a></nav></div></header>
 <main id="main" class="{'home' if slug=='index' else 'wrap'}">{body}</main>
-<footer class="wrap end"><div><a rel="author" href="{d.PROFILE}">Daniel John Murray</a> · <a href="{d.ORCID}">ORCID</a><br>Ongoing research · 2 January 2027</div>
+<footer class="wrap end"><div><a rel="author" href="{d.PROFILE}">Daniel John Murray</a> · <a href="{d.ORCID}">ORCID</a><br>Ongoing research · {d.in_words(d.READER_DAY)}</div>
 {links([('history.html','History'),('llms.txt','For AI'),(G+'CONTRIBUTING.md','Contribute'),(G+'CITATION.cff','Cite'),(G+'LICENSE-CONTENT','Reuse')])}</footer>
 </body></html>
 ''',page)
@@ -113,6 +119,9 @@ def quick_links():
     groups=[
         ("Start here", '<circle cx="16" cy="16" r="13"/><path d="M5 19Q14 5 26 12Q25 24 5 19Z"/><circle class="dot" cx="23" cy="11" r="3"/>', [
             (G+'docs/programme-overview.md','The programme in full'),
+            ('signs601.html','R601 · Try the sign test'),
+            ('room600.html','R600 · A Room for a Record'),
+            (GUIDE601,'R575–R601 · Study guide'),
             (DRAFT574+'Monitor.md','R574 · Five ticks'),
             (DRAFT573+'README.md','R573 · Four bits and a ruler'),
             (GUIDE572,'R572 · One scale per vertex'),
@@ -178,6 +187,7 @@ def quick_links():
             ('labs.html#tools','All labs and tools')]),
         ("Evidence", '<path d="M6 6h16M6 12h11M6 18h7M6 24h5M16 21l4 4 8-11"/><circle class="dot" cx="26" cy="6" r="3"/>', [
             ('proofs.html','Search Lean proofs'),
+            (PROOF601,'R575–R601 · Proof guide'),
             (G+'proofs/relay574.md','R573–R574 · Proof guide'),
             (G+'proofs/relay572.md','R572 · Proof guide'),
             (G+'proofs/relay571.md','R571 · Proof guide'),
@@ -209,7 +219,7 @@ def quick_links():
         return '<ul>'+''.join('<li>'+a(url,name)+'</li>' for url,name in items)+'</ul>'
     columns=''.join(f'<section><h3><svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32">{symbol}</svg>{name}</h3>{entries(items)}</section>' for name,symbol,items in groups)
     extensions=[('labs.html#'+b['id'],b['title']) for b in cat['branches'] if b['group']=='extension']
-    data=[('llms.txt','AI guide'),(d.RAW+d.RETURNS_STUDIES,'R573–R574 files'),(d.RAW+d.SCALES_STUDIES,'R572 files'),(d.RAW+'registry/studies-R571.json','R571 files'),
+    data=[('llms.txt','AI guide'),(d.RAW+d.READER_STUDIES,'R575–R601 files'),(d.RAW+d.RETURNS_STUDIES,'R573–R574 files'),(d.RAW+d.SCALES_STUDIES,'R572 files'),(d.RAW+'registry/studies-R571.json','R571 files'),
           (d.RAW+d.CAPACITY_STUDIES,'R554–R570 files'),(d.RAW+d.FLAG_STUDIES,'R546–R553 files'),(d.RAW+d.PATH_STUDIES,'R501–R545 files'),(d.RAW+STUDY_FILES,'R412–R500 files'),(d.RAW+'proofs/index.json','Proof index'),(d.RAW+'registry/claims.json','Claims'),(d.RAW+'observatory/catalog.json','Observatory catalogue'),(G+'CITATION.cff','Cite')]
     return f"""<nav class="wrap directory" id="quick-links" aria-labelledby="walk">
 <div class="directory-head"><h2 id="walk">Quick links</h2><a href="labs.html">Visit the Observatory →</a></div>
@@ -233,24 +243,67 @@ def weak_detector():
     assert classical-S[4]==F(121,49152)
     return tuple(f'{float(q):.2%}' for q in (S[3],S[4],classical))
 
+def sign_table():
+    """Use the five L=268 probes in increasing wave number. Keep the reference separate."""
+    from fractions import Fraction
+    probes=((1,0),(48,18),(51,6),(41,31),(46,23),(51,7))
+    rows={}
+    for line in (R/d.SIGNS_DRAFT/'finite.txt').read_text(encoding='utf8').splitlines():
+        fields=line.split()
+        if len(fields)!=7 or fields[1]!='268':
+            continue
+        beta=Fraction(fields[0])
+        i,j,signal=int(fields[2]),int(fields[3]),int(fields[5])
+        row=rows.setdefault(beta,{})
+        if (i,j) in row or not signal:
+            raise ValueError('Check R601 probe data and reference polarity')
+        row[i,j]=signal
+    if sorted(map(str,rows))!=sorted(['-1','-1/2','-1/3','0','1/2','1']):
+        raise ValueError('Check R601 gas histories')
+    table=[]
+    paths=set()
+    for index,(beta,row) in enumerate(sorted(rows.items())):
+        same=[row[p]*row[probes[0]]>0 for p in probes[1:]]
+        if same!=[j<5-index for j in range(5)]:
+            raise ValueError('The R601 sign order has changed')
+        # Query 3 first. A second comparison can already isolate two histories.
+        used=[2,3] if same[2] else [2,1]
+        if same[2]==same[used[1]]:
+            used.append(4 if same[2] else 0)
+        paths.add(tuple(same[j] for j in used))
+        cells=[]
+        for j,positive in enumerate(same):
+            sign='+' if positive else '−'
+            name='agrees' if positive else 'opposes'
+            value=f'<span class="{name}" aria-label="{name} the reference" role="img">{sign}</span>'
+            if j not in used:
+                value=f'<span class="before">{value}</span><span class="after" role="img" aria-label="Skipped">·</span>'
+            cells.append(f'<td>{value}</td>')
+        label=str(beta).replace('-','−')
+        table.append(f'<tr><th scope="row">{label}</th>{"".join(cells)}</tr>')
+    if len(paths)!=len(rows):
+        raise ValueError('The R601 comparison paths no longer distinguish all six cases')
+    heading=''.join(f'<th scope="col" title="Probe ({i}, {j})">{p}</th>' for p,(i,j) in enumerate(probes[1:],1))
+    return f'''<figure class="flag" id="gas-signs">
+<figcaption>Five waves, six patterns</figcaption>
+<input id="short-paths" type="checkbox" aria-controls="gas-table" aria-label="Hide the comparisons each gas can skip">
+<label for="short-paths"><span aria-hidden="true">⇄</span> <span class="before">Keep just the questions used</span><span class="after">Show all five comparisons</span></label>
+<div id="gas-table" aria-live="polite" aria-atomic="true">
+<table aria-label="Predicted signs by gas bias and numbered probe"><thead><tr><th scope="col">Bias β</th>{heading}</tr></thead>
+<tbody>{"".join(table)}</tbody></table>
+<p class="before">Each row is a gas. A plus matches the reference sign. A minus means the signal has reversed.</p>
+<p class="after">Start in column 3. Move right for plus and left for minus. Stop when one row remains. Dots mark skipped questions.</p>
+</div></figure>'''
+
 def home():
     shared,quantum,copy=weak_detector()
     body=f'''<div class="wrap"><div class="hero">
-<div><p class="over">R574 · 2 January 2027 · <a rel="author" href="{d.PROFILE}">Daniel John Murray</a></p>
-<h1>Five ticks at a <em>quantum detector</em></h1>
-<p class="intro">A detector checks for a return after each step. Two models agree on the probability of every four-step sequence of clicks and misses. What changes on the fifth?</p>
-<div class="actions"><a class="button" href="#five-ticks">Explore R574 <span aria-hidden="true">→</span></a><a class="jump" href="{PAPER574}">Read the paper (PDF)</a></div>
+<div><p class="over">R601 · {d.in_words(d.READER_DAY)} · <a rel="author" href="{d.PROFILE}">Daniel John Murray</a></p>
+<h1>Six histories.<br><em>Three questions.</em></h1>
+<p class="intro">Six gases look alike to an initial measurement of energy and stress. In a model of an expanding room, a reference wave and at most three yes-or-no comparisons tell them apart.</p>
+<div class="actions"><a class="button" href="signs601.html">Try the sign test <span aria-hidden="true">→</span></a><a class="jump" href="#three-signs">How it works</a></div>
 </div>
-<figure class="flag" id="ticks">
-<figcaption>Chance of no click</figcaption>
-<input id="tick-count" type="checkbox" aria-controls="tick-result" aria-label="Show five ticks instead of four">
-<label for="tick-count"><span aria-hidden="true">⇄</span> <span class="before">Add the fifth tick</span><span class="after">Back to four ticks</span></label>
-<div id="tick-result" role="status" aria-live="polite" aria-atomic="true">
-<div class="readouts"><div>Quantum model<strong><span class="before">{shared}</span><span class="after">{quantum}</span></strong></div><div>Reversible chain<strong><span class="before">{shared}</span><span class="after">{copy}</span></strong></div></div>
-<p class="before">Through four ticks, the two predictions coincide. These calculations use 1/32 retained coherence.</p>
-<p class="after">Through five ticks, the predictions differ by about 0.25 percentage points. Both numbers are calculated.</p>
-</div>
-</figure>
+{sign_table()}
 <nav class="reader-routes" aria-label="Choose a starting point">
 <a href="{G}docs/programme-overview.md">New reader<span>Overview</span></a>
 <a href="read/guide-for-reviewers/index.html">Referee<span>Premises</span></a>
@@ -261,12 +314,41 @@ def home():
 <a class="follow" href="{d.PROFILE}">Follow Daniel on GitHub ↗</a>
 <p><a href="{G}branches/computing/2027-01-02.md">Software updates</a> · A merged RxPY fix and two proposals for NASA’s fmdtools on sampling and joint densities, <a href="https://github.com/nasa/fmdtools/pull/442">#442</a> and <a href="https://github.com/nasa/fmdtools/pull/443">#443</a>. <a href="{CASEBOOK}">See the evidence</a>.</p>
 </aside>
-<nav class="strip jump-list" aria-label="On this page"><a href="#five-ticks">R574</a><a href="#four-bits">R573</a><a href="#one-scale">R572</a><a href="#missing-record">R571</a><a href="#internal-clock">R570</a><a href="#flag-rule">The label rule</a><a href="#first-result">First theorem</a><a href="#featured-paper">Accepted article</a><a href="#forecast">Prediction</a><a href="#whole-programme">The programme</a><a href="#computing-tests">Computing</a><a href="#failed">Open tests</a><a href="#quick-links">Quick links</a></nav>
+<nav class="strip jump-list" aria-label="On this page"><a href="#three-signs">R601</a><a href="#room600">R600</a><a href="#five-ticks">R574</a><a href="#four-bits">R573</a><a href="#one-scale">R572</a><a href="#missing-record">R571</a><a href="#internal-clock">R570</a><a href="#flag-rule">The label rule</a><a href="#first-result">First theorem</a><a href="#featured-paper">Accepted article</a><a href="#forecast">Prediction</a><a href="#whole-programme">The programme</a><a href="#computing-tests">Computing</a><a href="#failed">Open tests</a><a href="#quick-links">Quick links</a></nav>
+<section id="three-signs" class="block feedback">
+<p class="over">R601 · Finite waves · Numerical prediction</p>
+<h2>Where does the signal reverse?</h2>
+<div class="grid"><div><p>Each gas sends particles along eight possible directions. Their populations differ, yet all six gases start with the same energy density, total momentum and stress. In the model, a twist in the expanding room gives the particles a pattern to move through.</p></div>
+<div><p>Send a wave through the material that records the motion. Watch one shifted frequency. Its response reverses sign at a slightly different wavelength for each gas. Five carefully chosen waves put those reversals in order.</p></div></div>
+<p><strong>Try the middle wave first.</strong> After measuring the reference wave, compare the sign in column 3. A match leaves the top three rows. Ask about column 4 next. A reversal there identifies the third row. Otherwise column 5 splits the remaining two. The lower half works in reverse. Two yes-or-no answers could separate only four cases.</p>
+<p>The table uses calculated linear responses for a room of side 268 in model units, with known orientation and calibrated phase. Two calculations using different variables locate the reversals. The nonlinear construction supplies consistent initial conditions. The final error at a physical drive strength and the precision of a real detector remain open.</p>
+<p><strong>What if the list is incomplete?</strong> A seventh preparation, with bias +1/12, gave the same signs as gas 0 in both rooms. Comparing all five magnitudes flags this mismatch at 1% error per reading under the calibrated model. Other nearby preparations can still pass.</p>
+{links([('signs601.html','Try the seventh gas'),(DRAFT601+'seventh.txt','Read the failed identification'),(DRAFT601+'README.md','Study and limits'),(DRAFT601+'finite.txt','Source for this table'),(DRAFT601+'Parity.md','Independent calculation'),(DRAFT601+'Launch.md','Nonlinear launch'),(PROOF601,'What Lean checks')])}
+</section>
+<section id="room600" class="block feedback">
+<p class="over">R600 · A Room for a Record · Conditional theorem</p>
+<h2>What if the observer also gravitates?</h2>
+<div class="grid"><div><p>The material that stores the answer has energy and pressure. It changes the geometry it measures. That response can leak information about a quantum record into the surrounding fields. Can the reader still recover the record?</p></div>
+<div><p>Lengthen a narrow room at fixed cross section and the loss persists. Grow all three dimensions together and the best recovery loss eventually falls in proportion to the inverse volume. The same decoder must work across all six gas histories, preserving correlations with a separate reference.</p></div></div>
+<p>The result assumes a specified set of wave modes, a quadratic approximation for their evolution and access to joint recovery. It gives no practical room size. The full nonlinear recovery problem remains open.</p>
+{links([('room600.html','Compare the rooms'),(PAPER600,'A Room for a Record (PDF)'),(DRAFT600+'Room.md','The theorem'),(READER601+'Draft-R595/Material.md','Material and gravity'),(DRAFT600+'Projection.md','Which modes enter?'),(GUIDE601,'All 27 studies'),('papers.html#three-signs','Reading guide')])}
+</section>
 <section class="block feedback" id="five-ticks">
 <p class="over">R574 · Five ticks · Draft for review</p>
 <h2>Could a larger hidden model close the gap?</h2>
-<div class="grid"><div><p>The example above matches a quantum detector to a reversible three-state chain. A fifth tick rules out a much larger class. No finite Markov chain satisfying detailed balance can reproduce the full five-tick probabilities under passive observation, starting from its stationary distribution conditioned on a click.</p></div>
-<div><p><strong>How much coherence survives a miss?</strong> Any positive fraction suffices in this protocol at the level of exact probabilities. Knowing the stationary click rate of one in three brings the uniform test down to four ticks. The smaller the gap, the more trials it can take to resolve.</p></div></div>
+<div class="feedback-pair"><div><p>This example matches a quantum detector to a reversible three-state chain. A fifth tick rules out a much larger class. No finite Markov chain satisfying detailed balance can reproduce the full five-tick probabilities under passive observation, starting from its stationary distribution conditioned on a click.</p>
+<p><strong>How much coherence survives a miss?</strong> Any positive fraction suffices in this protocol at the level of exact probabilities. Knowing the stationary click rate of one in three brings the uniform test down to four ticks. The smaller the gap, the more trials it can take to resolve.</p></div>
+<figure class="flag" id="ticks">
+<figcaption>Chance of no click</figcaption>
+<input id="tick-count" type="checkbox" aria-controls="tick-result" aria-label="Show five ticks instead of four">
+<label for="tick-count"><span aria-hidden="true">⇄</span> <span class="before">Add the fifth tick</span><span class="after">Back to four ticks</span></label>
+<div id="tick-result" role="status" aria-live="polite" aria-atomic="true">
+<div class="readouts"><div>Quantum model<strong><span class="before">{shared}</span><span class="after">{quantum}</span></strong></div><div>Reversible chain<strong><span class="before">{shared}</span><span class="after">{copy}</span></strong></div></div>
+<p class="before">Through four ticks, the two predictions coincide. These calculations use 1/32 retained coherence.</p>
+<p class="after">Through five ticks, the predictions differ by about 0.25 percentage points. Both numbers are calculated.</p>
+</div>
+</figure>
+</div>
 <p>Lean checks the key inequalities and the algebra of the detector model. The measurement argument is written out separately. The four proposed circuits have simulation checks. No hardware measurements were used.</p>
 {links([(PAPER574,'Five ticks (PDF)'),(PLAIN574,'In plain language'),(DRAFT574+'Monitor.md','Follow the argument'),(DRAFT574+'Sharp.md','Why four can agree'),(DRAFT574+'Memory.md','Other models and longer records'),(DRAFT574+'Run.md','Proposed experiment'),(CIRCUITS574,'Four circuits'),(G+'proofs/relay574.md','What Lean checks'),(REVIEW574,'R573–R574 review files (ZIP)')])}
 </section>
@@ -832,7 +914,7 @@ def home():
     body+=block('When should you check your own map?', '<p>After five readings in a twenty-step example. The chance of an error is unchanged. More decisions now depend on the same instrument. In a separate physical model, even the time you read a distant pointer can reverse your answer.</p><br>'+links([('observer.html','Change the odds'),(G+'papers/clock-control-2026-12-20/When-the-Clocks-Cross.pdf','When the clocks cross · PDF'),('observer.html#singularity','A human singularity?'),(G+'docs/reading-order.md','All results in order')]),'current-work')
     body+=block('Which records can an observer use?', '<p>In a square lattice model the best division of whole sites costs 60 bits at tick 15. A quantum circuit can lower the cost to 57 bits. If its signals cannot travel far enough, it saves nothing.</p><br>'+links([('papers.html#boundary-cost','18 working papers'),(G+'papers/inside-2026-12-20/18-boundary/The-Cost-of-a-Boundary.pdf','The Cost of a Boundary · PDF'),(G+'papers/inside-2026-12-20/RESEARCH.md','Research map'),(G+'papers/inside-2026-12-20/CORRECTION.md','Area correction'),(G+'papers/clock-control-2026-12-20/BALANCE.md','Three-tick balance test')]),'boundary-cost')
     body+=block('Which measurement makes the difference?', '<p>In archived qubit readings, saving both inputs helped a forecast. Saving the selected bit lost that advantage. In a separate wave model, seven complete spectra decide whether two speed limits coincide.</p><br>'+links([('papers.html#measurements','21 working papers and notes'),(G+'papers/records-2026-12-20/FINDINGS.md','Findings and corrections'),(G+'papers/records-2026-12-20/CHECKS.md','Reproduce the checks')]),'measurements')
-    return shell('index','Five ticks at a quantum detector', 'Explore Daniel John Murray’s Bounded Observer research through R574. See why a fifth tick can separate a quantum detector from a passive reversible Markov chain.',body+'</div></details>')
+    return shell('index','Six gas histories, three sign comparisons', 'Daniel John Murray’s Bounded Observer programme through R601. Try a numerical wave test for six gases and see when a gravitating reader can recover a quantum record.',body+'</div></details>')
 
 def observer():
     law=G+O+'formal/InsideKernel/Law.lean'
@@ -875,6 +957,7 @@ def observer():
 def idea():
     body=op('The idea   /   Foundations','What survives the round trip?', 'Imagine two possible worlds. If your available records agree in both, a question with different answers in those worlds needs another observation.')
     body+=note('An observer can be very simple.','A detector that remembers a click can compare it with the next one. A person can compare a report with a memory. These comparisons give a starting question. The mathematics below adds precise requirements.')
+    body+=row('When does the reader change the experiment?', 'Give the instrument its own energy and pressure. In an expanding model it affects the geometry while accumulating its record. One question is whether six histories give distinct signals. Another is whether a quantum record survives this interaction. R601 and R600 answer different parts of that problem.', [('signs601.html','A numerical sign test'),('room600.html','Conditional recovery'),(GUIDE601,'R575–R601 guide')])
     body+=row('What could change the answer?', 'R570 gives two programs that agree on every return to the starting clock reading. Change the input or inspect the endpoint and the difference can become visible.', [('index.html#switch','Try the two laws'),('records570.html','Explore R570'),(G+d.CAPACITY+'Draft-R570/Clock.md','Read the argument')])
     body+=row('What survives when a label is erased?', 'R553 starts with two lists of alternatives on one scale. If acceptance ignores the labels, conservation of the total and zero rejection for matching lists force the rejected reading to be half the score of the difference. The reconstruction needs the additional comparison and duplicate rules.', [('index.html#swap','Swap two tokens'),('records553.html','Explore R553'),(G+'proofs/relay546.md','Read the formal scope')])
     body+=block('Three arguments and their limits',
@@ -902,6 +985,8 @@ def perspective():
 
 def labs():
     body=op('Models and experiments','The Observatory','Every extension starts with a question. What record is available, which comparison would change the answer, and what happened when the idea was tested?')
+    body+=row('Three sign comparisons', 'Six gas histories in a model of gravitating matter. Try distinguishing them using only the sign of a wave response relative to a reference. The table contains model predictions.', [('signs601.html','Try R601'),(DRAFT601+'README.md','Protocol and assumptions'),(DRAFT601+'finite.txt','Computed responses')])
+    body+=row('A Room for a Record', 'What changes when the room grows in one direction or three? Compare two conditional predictions for the loss of a stored quantum record.', [('room600.html','Try R600'),(PAPER600,'Short paper (PDF)'),(GUIDE601,'R575–R601 guide')])
     body+=links([('records570.html','2 January · R554–R570'),('records553.html','1 January · R546–R553'),
                  ('index.html#swap','R553 · Swap two tokens'),
                  (CASEBOOK,'Upstream software casebook'),
@@ -945,7 +1030,8 @@ def browse(mode):
         title='Lean proof index'
         desc='Search the formal statements by name, source file, library or claim. Follow each result to its exact line in the repository.'
         body=op('Verification','Find a proof',desc)
-        body+=links([(G+'proofs/relay574.md','R573–R574 · Proof guide'),(G+d.RETURNS_STUDIES,'R573–R574 · File index'),
+        body+=links([(PROOF601,'R575–R601 · Proof guide'),(G+d.READER_STUDIES,'R575–R601 · File index'),
+            (G+'proofs/relay574.md','R573–R574 · Proof guide'),(G+d.RETURNS_STUDIES,'R573–R574 · File index'),
             (G+'proofs/relay572.md','R572 · Proof guide'),(G+d.SCALES_STUDIES,'R572 · File index'),
             (G+'proofs/relay571.md','R571 · Proof guide'),(G+'registry/studies-R571.json','R571 · File index'),
             ('records570.html','R554–R570 · Studies and checks'),(G+d.CAPACITY_STUDIES,'R554–R570 · File index'),('records553.html','R546–R553 · Studies and checks'),
@@ -1163,6 +1249,12 @@ def detector_reading():
 
 def reading():
     body=op('Reading guide','Where to begin','Choose a question, inspect its assumptions and follow it to a proof or an open test. Dated releases retain their own wording.')
+    body+=row('R601 · Six histories, three questions', '3 January 2027 · Numerical study. After a reference, up to three adaptive sign comparisons separate six gas histories in a calibrated linear model. Compare two calculations of the shifted response. The nonlinear argument covers the launch. Physical signal errors remain open.', [
+        ('signs601.html','Try the comparisons'),(DRAFT601+'README.md','Study guide'),(DRAFT601+'finite.py','Direct calculation'),(DRAFT601+'finite.txt','Response table'),(DRAFT601+'signs.txt','Two comparison schedules'),(DRAFT601+'Parity.md','Harmonic selection'),(DRAFT601+'jets.py','Independent calculation'),(DRAFT601+'jets.txt','Estimated reversals'),(DRAFT601+'Launch.md','Nonlinear launch'),(DRAFT601+'Decision.md','Alternative gain test'),(DRAFT601+'verify.py','Replay script')],id='three-signs')
+    body+=row('R600 · A Room for a Record', '3 January 2027 · Draft for review. In a specified expanding material, optimal quantum recovery loss falls inversely with volume when all three dimensions grow. A narrow room has a different limit. The proof requires a projection onto specified modes and a common joint recovery.', [
+        ('room600.html','Compare room shapes'),(PAPER600,'Paper (PDF)'),(DRAFT600+'README.md','Reading order'),(DRAFT600+'Room.md','The theorem'),(DRAFT600+'Transverse.md','Oblique waves'),(DRAFT600+'Ratio.md','Distinguishing the gases'),(DRAFT600+'Projection.md','Retained modes'),(DRAFT600+'Coherent.md','Recovery with noncommuting noise'),(DRAFT600+'verify.py','Replay script')],id='room600')
+    body+=row('R575–R601 · The reader and its world', 'The 27 studies begin with finite detector records. Later studies introduce gravity, moving matter and a material reader, then ask what that reader can preserve. Use the collection guide for the full order and the proof guide to locate the formal steps.', [
+        (GUIDE601,'Collection guide'),(READER601+'Draft-R575/README.md','R575 · Detector memory'),(READER601+'Draft-R580/README.md','R580 · Communication speed'),(READER601+'Draft-R589/README.md','R589 · The reader’s memory'),(READER601+'Draft-R592/README.md','R592 · Inputs for gravity'),(READER601+'Draft-R594/Signal.md','R594 · Moving matter'),(READER601+'Draft-R595/Material.md','R595 · Gravitating reader'),(READER601+'Draft-R599/Infrared.md','R599 · The narrow room'),(PROOF601,'Lean coverage'),(G+d.READER_STUDIES,'Study files and checks')],id='reader601')
     body+=row('R574 · Five ticks', '2 January 2027 · Draft for review. At weak coherence a three-state reversible chain can reproduce every four-tick word of a monitored quantum system. Exact five-tick probabilities exclude all finite passive reversible Markov models under the specified preparation. A known stationary click rate shortens the test. The proposed circuits have simulation checks only. Lean checks 22 supporting results across the return studies.', [
         (PAPER574,'Paper (PDF)'),(PLAIN574,'In plain language'),(GUIDE574,'Study guide'),(DRAFT574+'README.md','Technical guide'),(DRAFT574+'Monitor.md','Detector proof'),(DRAFT574+'Sharp.md','Sharp distance'),(DRAFT574+'Memory.md','Long records'),(DRAFT574+'Run.md','Sampling plan'),
         (CIRCUITS574,'OpenQASM circuits'),(DRAFT574+'circuits/qverify.txt','Simulation checks'),(DRAFT574+'monitor.py','Count scorer'),(DRAFT574+'Returns.md','One return point'),(DRAFT574+'Stopping.md','Finite trials'),(DRAFT574+'LocalTime.md','Occupation times'),(DRAFT574+'Shape.md','Geometric assumptions'),(DRAFT574+'Mesh.md','Simulated meshes'),(DRAFT574+'Quantum.md','Random time direction'),
@@ -1219,6 +1311,8 @@ def reading():
 
 def history():
     body=op('History and provenance','Earlier work, in context','Past editions keep their dates and original verdicts. Use the reading guide for the current account and this page to trace what changed.')
+    body+=row('3 January · Reading a wave', 'R575–R601 bring the observer into a model of the matter it measures. The conditional record theorem and the numerical sign test have separate assumptions.', [('papers.html#three-signs','Reading guide'),(GUIDE601,'Collection'),(PROOF601,'Proof guide')])
+    body+=row('2 January · Five ticks', 'A fifth tick can distinguish a quantum detector from the specified class of passive reversible chains. Four exact readings can agree.', [('index.html#five-ticks','Try the fifth tick'),(GUIDE574,'R573–R574'),('papers.html#one-scale','R572'),('papers.html#missing-record','R571')])
     body+=return_reading()
     body+=patch_reading()
     body+=detector_reading()

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What a comparison reveals · Bounded Observer R588</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f5ed;color:#142d35;font:17px/1.55 system-ui,sans-serif}
+main{width:min(1050px,94%);margin:36px auto 72px}h1,h2,h3,p{margin:0 0 .7em}
+h1,h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.032em;line-height:1.1}
+h1{font-size:clamp(2.5rem,6vw,4.45rem);max-width:16em;margin:.38em 0 .33em}
+h2{font-size:clamp(1.75rem,4vw,2.5rem)}h3{font-size:1.02rem}
+a{color:#00645f;text-underline-offset:.2em}header>p{max-width:53em}
+.eyebrow{font-size:.8rem;font-weight:750;letter-spacing:.135em;text-transform:uppercase;color:#12645c}
+section{border-top:1px solid #c5cbc3;margin:32px 0;padding:26px 0 0}
+.grid{display:grid;grid-template-columns:1fr 1.4fr;gap:22px;align-items:start}
+.pane{background:white;border-radius:16px;padding:22px;border:1px solid #e4e4dc;min-width:0}
+.ink{background:#12353b;color:#fff;border-color:#12353b}.ink .note{color:#d5e6e3}
+label{display:flex;justify-content:space-between;gap:.3em;align-items:center;font-weight:620}
+input[type=range]{width:100%;accent-color:#08766b;margin:13px 0 19px;cursor:pointer}
+input[type=checkbox]{accent-color:#08766b;width:20px;height:20px;flex-shrink:0}
+button{border:1px solid #177268;background:#fafdfb;color:#00564d;border-radius:7px;padding:8px 12px;cursor:pointer;font:600 .9rem system-ui}
+button:hover,button[aria-pressed=true]{background:#08766b;color:white}
+.btns{display:flex;gap:7px;flex-wrap:wrap;margin:5px 0 15px}
+.note,footer{font-size:.9rem;color:#445d63}.note:last-child{margin-bottom:0}
+.bar{height:15px;background:#315058;border-radius:6px;overflow:hidden;margin:7px 0 15px}
+.bar i{display:block;height:100%;background:#82e4c5}.bar.gold i{background:#ffca71}
+.row{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+output,.row strong,.number{font-variant-numeric:tabular-nums}.number{font-size:clamp(1.7rem,4vw,2.4rem);font-weight:650;letter-spacing:-.04em;line-height:1.2;margin:.1em 0 .36em}
+.bright{color:#82e4c5}.goldtext{color:#ffca71}
+figure{margin:14px 0 0}svg{display:block;max-width:100%}
+.steps{display:flex;gap:7px;margin:12px 0}.steps span{height:11px;flex:1;border-radius:3px;background:#315058}.steps .on{background:#82e4c5}
+footer{border-top:1px solid #c5cbc3;padding-top:15px}p,div{overflow-wrap:anywhere}
+@media(max-width:740px){.grid{grid-template-columns:1fr}body{font-size:16px}main{margin:22px auto}.pane{padding:17px}.grid{gap:12px}}
+.bar i{transition:width .15s ease}#bars .bar{height:9px;margin:4px 0 8px}#bars{margin:15px 0 22px}#bars .row{font-size:.91rem}.row strong{flex-shrink:0}output{font-weight:720;color:#036157}label{flex-wrap:wrap}.pane.ink{align-self:stretch}@media(prefers-reduced-motion:reduce){.bar i{transition:none}}.contacts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;margin:11px 0 19px;text-align:center}.contacts div{background:#204850;padding:6px 0;border-radius:6px}.contacts strong{display:block;color:#82e4c5;font-size:1.25rem}.contacts span{font-size:clamp(.58rem,2.9vw,.78rem)}@media(max-width:395px){.contacts{grid-template-columns:repeat(3,minmax(0,1fr))}}.pane.ink .eyebrow{color:#82e4c5}.pane.ink{display:flex;flex-direction:column;justify-content:center}#leak{margin-left:0}#arrival,#need{white-space:nowrap}</style></head><body><main>
+
+<header>
+<div class="eyebrow">Bounded Observer &nbsp; / &nbsp; R588 &nbsp; / &nbsp; Three experiments</div>
+<h1>What changes when you read the comparison itself?</h1>
+<p>Two possible laws agree on every record of the individual bits. They disagree about what will happen after one shared measurement. Try the ideal experiment, then remove the information it needs.</p>
+<p class="note"><a href="Where-we-stand-R588.md">Overview</a> &nbsp; · &nbsp; <a href="Draft-R588/README.md">Research and proofs</a> &nbsp; · &nbsp; <a href="R588-replay.txt">Local replay</a></p></header>
+<section>
+<h2>1. Two spins, one decisive comparison</h2>
+<div class="grid">
+<div class="pane">
+<div class="eyebrow">Initial bits</div>
+<div class="btns" id="launch"><button>00</button><button>01</button><button>10</button><button>11</button></div>
+<div class="eyebrow">What to read halfway</div>
+<div class="btns" id="instrument"><button>Same or different</button><button>Both bits separately</button></div>
+<label for="time">Each wait <output id="duration"></output></label>
+<input type="range" min="0" max="180" value="60" id="time">
+<label for="visibility">Coherence retained <output id="strength"></output></label>
+<input type="range" min="0" max="100" value="100" id="visibility">
+<div class="btns"><button id="ideal">Restore ideal test</button><button id="blind">Erase coherence</button></div>
+<p class="note">Both waits have the same duration. The direct reading preserves alternatives within each answer. Reading both bits separately reveals which alternative occurred.</p>
+</div>
+<div class="pane ink" aria-live="polite">
+<div class="eyebrow bright">Probability that parity changes</div>
+<p class="note">Compare the middle answer with the final one. Equal bits have even parity. Different bits have odd parity.</p>
+<div class="row"><strong>Same motion</strong><strong id="plus" class="bright"></strong></div><div class="bar"><i id="pa"></i></div>
+<div class="row"><strong>Opposite motion</strong><strong id="minus" class="goldtext"></strong></div><div class="bar gold"><i id="pb"></i></div>
+<p class="note">Best single decision from this result, with equal prior chances and the starting bits known</p>
+<div class="number" id="decision"></div>
+<p id="explain"></p>
+<p class="note">Predictions use ideal generators and a mixture of the two midpoint instruments. No device is connected.</p>
+</div></div>
+<p class="note" style="margin-top:12px"><a href="Draft-R588/Experiment.md">Measurement rule and exact proof</a> · <a href="Draft-R588/wheel.txt">120 local circuit checks</a></p>
+</section>
+<section><h2>2. A comparison can travel along a chain</h2>
+<div class="grid">
+<div class="pane">
+<label for="edges">Neighbour comparisons <output id="distance"></output></label>
+<input id="edges" type="range" min="1" max="64" value="8">
+<label for="noise">Readout error per sign <output id="error"></output></label>
+<input id="noise" type="range" min="0" max="50" value="10">
+<p class="note">Each end spin has one of the two motions above. Interior spins make a quarter turn. All intermediate readings are direct comparisons. A single extra reading resolving an individual middle bit destroys the predicted contrast.</p>
+<label for="leak"><input type="checkbox" id="leak"> Reveal one middle bit</label>
+</div>
+<div class="pane ink">
+<div class="eyebrow bright">Chance of identifying the relative sign</div>
+<div class="number" id="chain"></div><div class="bar"><i id="cc"></i></div>
+<div class="row"><span>Recorded signs</span><strong id="stored"></strong></div>
+<div class="row"><span>Spins in this test</span><strong id="spins"></strong></div>
+<p class="note" style="margin-top:16px">Only the combined record gives this answer. Comparing the answers requires communication. The spins evolve independently between the measurements. Here errors flip stored answers independently.</p>
+</div></div>
+<p class="note" style="margin-top:12px"><a href="Draft-R588/Chain.md">Derivation and assumptions</a></p>
+</section>
+<section><h2>3. Can a memory reach the decision in time?</h2>
+<p>A separate model gives a machine one excitation to carry a binary cue. A correct answer enables its next operation. The receiver must answer even when nothing arrives. Here the machine needs 75% success.</p>
+<div class="grid"><div class="pane">
+<div class="eyebrow">Mass parameter</div>
+<div class="btns" id="mass"><button>0</button><button>0.35</button><button>1</button></div>
+<div class="eyebrow">First receiving site</div>
+<div class="btns" id="place"><button>12</button><button>23</button><button>34</button><button>45</button><button>57</button></div>
+<label for="memory">Cue distinguishability <output id="info"></output></label>
+<input id="memory" type="range" min="0" max="100" value="80">
+<p class="note">The sending region is 16 sites wide. Waiting time is fixed at 45. A value of 1 means the two cue states can be told apart perfectly. At zero the record contains no cue information.</p>
+</div>
+<div class="pane ink" aria-live="polite">
+<div class="eyebrow bright">Best achievable score</div>
+<div class="number" id="score"></div><div class="bar"><i id="ss"></i></div>
+<p id="gate"></p>
+<div class="row"><span>Best arrival probability</span><strong id="arrival"></strong></div>
+<div class="row"><span>Minimum cue distinction</span><strong id="need"></strong></div>
+<p class="note" style="margin-top:16px">A finite, open 176-site chain. The best encoding and receiver are allowed. There is no other source of the cue. The result is a model calculation with a specified gate for continuing operation.</p>
+</div></div>
+<p class="note" style="margin-top:12px"><a href="Draft-R588/Horizon.md">Threshold and calibration</a> · <a href="Draft-R588/horizon.txt">Computed transfers</a></p>
+</section>
+<footer>All controls operate locally. These are separate conditional models. No biological or cosmological measurements are represented.</footer>
+</main><script>
+const el=id=>document.getElementById(id),rows=[[0.99999992, 0.99999054, 0.99594458, 0.06107036, 7e-08], [0.99822458, 0.84349201, 0.0320161, 7.98e-06, 0.0], [0.84079285, 0.00278891, 3e-08, 0.0, 0.0]];
+const pct=z=>(100*Math.max(0,Math.min(z,1))).toFixed(2)+'%';
+const press=(id,n)=>[...el(id).children].forEach((b,i)=>b.setAttribute('aria-pressed',i===n));
+let start=0,separate=0,mass=0,place=2;
+function bar(id,num,x){el(id).textContent=pct(x);el(num).style.width=pct(x)}
+function compare(){
+ const t=Number(el('time').value)*Math.PI/180,p=(start===1||start===2)?-1:1;
+ const g=(1+2*Math.cos(2*t))/3,v=separate?0:Number(el('visibility').value)/100;
+ const D2=4*(2*Math.sin(2*t)-Math.sin(4*t))**2/27;
+ const a=(1-g*g+p*v*D2)/2,b=(1-g*g-p*v*D2)/2;
+ press('launch',start);press('instrument',separate)
+ el('duration').textContent=Number(el('time').value)===60?'π / 3':t.toFixed(3);
+ el('strength').textContent=Math.round(v*100)+'%';el('visibility').disabled=Boolean(separate);
+ bar('plus','pa',a);bar('minus','pb',b);
+ el('decision').textContent=pct((1+Math.abs(a-b))/2);
+ el('explain').textContent=Math.abs(a-b)<1e-8?'This setting cannot tell the two laws apart.':
+ 'A change of parity favours '+(a>b?'the same motion.':'opposite motions.')+' No change favours '+(a>b?'opposite motions.':'the same motion.');
+}
+function displayChain(){
+ const d=Number(el('edges').value),p=Number(el('noise').value)/1000,m=3*d+2;
+ el('distance').textContent=d;el('stored').textContent=m;el('spins').textContent=d+1;
+ el('error').textContent=(100*p).toFixed(1)+'%';
+ bar('chain','cc',.5+(el('leak').checked?0:.5*(1-2*p)**m));
+}
+function score(){
+ const p=rows[mass][place],d=Number(el('memory').value)/100;
+ const q=.5+.5*p*d;press('mass',mass);press('place',place);
+ el('info').textContent=d.toFixed(2);el('arrival').textContent=p>0&&p<.00005?'<0.005%':p===0?'<0.000001%':pct(p);
+ el('need').textContent=p<.5?'Impossible':(.5/p).toFixed(4);
+ bar('score','ss',q);
+ el('gate').textContent=q>=.75?'The machine can reach the target with this record.':p<.5?'Even a perfect record cannot reach the target here.':'A clearer record is needed to reach the target.';
+ el('gate').className=q>=.75?'bright':'goldtext'
+}
+function bind(id,fn){[...el(id).children].forEach((b,j)=>b.onclick=()=>fn(j))}
+bind('launch',j=>{start=j;compare()});bind('instrument',j=>{separate=j;compare()});
+bind('mass',j=>{mass=j;score()});bind('place',j=>{place=j;score()});
+el('ideal').onclick=()=>{start=0;separate=0;el('time').value=60;el('visibility').value=100;compare()};
+el('blind').onclick=()=>{separate=0;el('visibility').value=0;compare()};
+for(const i of ['time','visibility'])el(i).oninput=compare;
+for(const i of ['edges','noise','leak'])el(i).oninput=displayChain;
+el('memory').oninput=score;compare();displayChain();score();
+</script></body></html>

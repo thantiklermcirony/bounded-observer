@@ -1,0 +1,30 @@
+==============================================================================================================
+AGENT 3 INDEPENDENT VERIFICATION — PAPER 13/15 QISKIT RUNNER AUDIT & REPAIR
+==============================================================================================================
+
+[CHECK 1] Exhaustive 48-Case Exact Matrix Audit (RZZ, CX, CZ with Global Phase)
+  RZZ (16 frames, theta=0.70): max ||P RZZ(s*theta) P - RZZ(theta)||_F = 0.00e+00
+  CX  (16 frames, w/ phase):   max ||ph * Q CX P - CX||_F              = 0.00e+00
+  CZ  (16 frames, w/ phase):   max ||ph * Q CZ P - CZ||_F              = 0.00e+00
+  All 48/48 matrix identities EXACT -> PASS
+
+[CHECK 2] Exact Channel Separation: Fixed Additive Offset vs. Angle-Proportional Gain Error
+  [Additive e(phi)=0.02 rad]      8-frame ||rho-rho_id||_F = 0.014140 (untwirled!)
+                                  16-frame ||rho-rho_id||_F = 0.000141 | exact stochastic p_ZZ = 0.0000999967 (err 2.70e-16)
+  [Proportional e(phi)=0.02*phi]  16-frame matches coherent RZZ(theta*(1+eta)) to 2.09e-16 (||rho-rho_id||_F = 0.009898, UNCANCELLED!)
+  [Combined e(phi)=delta+eta*phi] 16-frame removes delta into p_ZZ while leaving coherent eta*theta intact (err 3.73e-16) -> PASS
+
+[CHECK 3] Exponential ZNE Covariance Audit: vac1 Reuse Error vs. Independent vac3 + Shared M3 Calibration
+  Exponential ZNE Jacobian: d(y0)/d(dp1) = +1.8231, d(y0)/d(dp3) = -0.8978
+  vac1-reuse naive SE = 0.01570 vs exact reuse SE = 0.01233 (omitted 2*d1*d3*Var(vac1) = -9.43e-05)
+  Independent vac3: shot SE = 0.01582 | + shared M3 cal SE (M_cal=10k) -> total SE = 0.01603
+  PASS
+
+[CHECK 4] Portable OpenQASM 3.0 Definition & Barrier-Protected Fold Audit
+  quantinuum   | lam=1 2Q gates =  24 | lam=3 2Q gates =  72 (exact 3.00x) | fold-lock barriers = 48
+  ibm_heron    | lam=1 2Q gates =  48 | lam=3 2Q gates = 144 (exact 3.00x) | fold-lock barriers = 48
+  PASS
+
+==============================================================================================================
+ALL 4/4 PAPER 13/15 QISKIT RUNNER AUDIT & REPAIR CHECKS PASSED.
+==============================================================================================================

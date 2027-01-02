@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How matter remembers · R595</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f5ed;color:#142d35;font:17px/1.55 system-ui,sans-serif}
+main{width:min(1050px,94%);margin:36px auto 72px}h1,h2,h3,p{margin:0 0 .7em}
+h1,h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.032em;line-height:1.1}
+h1{font-size:clamp(2.5rem,6vw,4.45rem);max-width:16em;margin:.38em 0 .33em}
+h2{font-size:clamp(1.75rem,4vw,2.5rem)}h3{font-size:1.02rem}
+a{color:#00645f;text-underline-offset:.2em}header>p{max-width:53em}
+.eyebrow{font-size:.8rem;font-weight:750;letter-spacing:.135em;text-transform:uppercase;color:#12645c}
+section{border-top:1px solid #c5cbc3;margin:32px 0;padding:26px 0 0}
+.grid{display:grid;grid-template-columns:1fr 1.4fr;gap:22px;align-items:start}
+.pane{background:white;border-radius:16px;padding:22px;border:1px solid #e4e4dc;min-width:0}
+.ink{background:#12353b;color:#fff;border-color:#12353b}.ink .note{color:#d5e6e3}
+label{display:flex;justify-content:space-between;gap:.3em;align-items:center;font-weight:620}
+input[type=range]{width:100%;accent-color:#08766b;margin:13px 0 19px;cursor:pointer}
+input[type=checkbox]{accent-color:#08766b;width:20px;height:20px;flex-shrink:0}
+button{border:1px solid #177268;background:#fafdfb;color:#00564d;border-radius:7px;padding:8px 12px;cursor:pointer;font:600 .9rem system-ui}
+button:hover,button[aria-pressed=true]{background:#08766b;color:white}
+.btns{display:flex;gap:7px;flex-wrap:wrap;margin:5px 0 15px}
+.note,footer{font-size:.9rem;color:#445d63}.note:last-child{margin-bottom:0}
+.bar{height:15px;background:#315058;border-radius:6px;overflow:hidden;margin:7px 0 15px}
+.bar i{display:block;height:100%;background:#82e4c5}.bar.gold i{background:#ffca71}
+.row{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+output,.row strong,.number{font-variant-numeric:tabular-nums}.number{font-size:clamp(1.7rem,4vw,2.4rem);font-weight:650;letter-spacing:-.04em;line-height:1.2;margin:.1em 0 .36em}
+.bright{color:#82e4c5}.goldtext{color:#ffca71}
+figure{margin:14px 0 0}svg{display:block;max-width:100%}
+.steps{display:flex;gap:7px;margin:12px 0}.steps span{height:11px;flex:1;border-radius:3px;background:#315058}.steps .on{background:#82e4c5}
+footer{border-top:1px solid #c5cbc3;padding-top:15px}p,div{overflow-wrap:anywhere}
+@media(max-width:740px){.grid{grid-template-columns:1fr}body{font-size:16px}main{margin:22px auto}.pane{padding:17px}.grid{gap:12px}}
+.bar i{transition:width .15s ease}#bars .bar{height:9px;margin:4px 0 8px}#bars{margin:15px 0 22px}#bars .row{font-size:.91rem}.row strong{flex-shrink:0}output{font-weight:720;color:#036157}label{flex-wrap:wrap}.pane.ink{align-self:stretch}@media(prefers-reduced-motion:reduce){.bar i{transition:none}}.contacts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;margin:11px 0 19px;text-align:center}.contacts div{background:#204850;padding:6px 0;border-radius:6px}.contacts strong{display:block;color:#82e4c5;font-size:1.25rem}.contacts span{font-size:clamp(.58rem,2.9vw,.78rem)}@media(max-width:395px){.contacts{grid-template-columns:repeat(3,minmax(0,1fr))}}.pane.ink .eyebrow{color:#82e4c5}.pane.ink{display:flex;flex-direction:column;justify-content:center}#leak{margin-left:0}#arrival,#need{white-space:nowrap}.row{flex-wrap:wrap}.row strong{font-size:1.06rem}.row{margin:.25em 0 .55em}.number{overflow-wrap:normal}button:disabled{opacity:.5}svg{width:100%}.note{margin:.75rem 0}input[type=range]{min-width:0}</style></head><body><main>
+
+<header><div class="eyebrow">Bounded Observer &nbsp;/&nbsp; R595 &nbsp;/&nbsp; Three model tests</div>
+<h1>Can a clock remember what moved past it?</h1>
+<p>Six gases begin with the same energy, pressure and net momentum. Their particles have different preferences for which way to travel. A twist in the preparation makes these preferences matter as space expands. The clock itself has pressure, so it also changes the signal it receives.</p>
+<a href="Where-we-stand-R595.md">Overview</a> &nbsp; · &nbsp; <a href="Draft-R595/README.md">Papers and checks</a> &nbsp; · &nbsp; <a href="R594-motion.html">The earlier experiment</a></header>
+<section><div class="eyebrow">01 &nbsp; / &nbsp; The material reader</div>
+<h2>Let the clock write its own answer</h2>
+<p>The material carries 31 internal levels. Their different rates create a pattern of relative phases. When the material has thinned to ⅜ of its starting density, those rates become equal and the pattern stops changing.</p>
+<div class="grid"><div class="pane">
+<label for="gas">Which gas? <output id="bias"></output></label>
+<input type="range" min="0" max="5" step="1" value="2" id="gas">
+<div class="btns"><button id="pure">Pure reverse</button><button id="mix">Balanced</button><button id="forward">Pure forward</button></div>
+<label for="offset">Accumulated error <output id="err"></output></label>
+<input type="range" min="-800" max="800" step="1" value="0" id="offset">
+<div class="btns"><button id="reset">Calibrated</button><button id="tiny">+1 billionth</button><button id="miss">Confuse two gases</button></div>
+<label for="dust">Ignore the reader’s pressure<input id="dust" type="checkbox"></label>
+<p class="note" id="explain"></p></div>
+<div class="pane ink" aria-live="polite"><div class="eyebrow">Correct answer · fixed decoder</div>
+<div class="number bright" id="correct"></div>
+<div id="bars"></div><div class="row"><span>Outside all six answers</span><strong id="unknown"></strong></div>
+<p class="note">Bars give approximate outcome probabilities. The gold label is the gas actually present.</p></div>
+</div>
+<p class="note"><a href="Draft-R595/Material.md">Material law</a> · <a href="Draft-R595/Spectrum.md">Energy range</a> · <a href="Draft-R595/receiver.txt">Quantum simulation</a>. The display uses nominal frequencies and rounded probabilities. The range proof uses interval endpoints and rational arithmetic. All units are internal to the model.</p></section>
+<section><div class="eyebrow">02 &nbsp; / &nbsp; Losing the phase</div>
+<h2>What if the surroundings learn the level?</h2>
+<p>This is an upper bound for a separate question. An outside system tries to identify the clock’s occupied internal level. The clock tries to identify the gas. Assume the six gases are equally likely and the level populations are the same for each.</p>
+<div class="grid"><div class="pane">
+<label for="leak">Level guessing success <output id="guess"></output></label>
+<input id="leak" type="range" min="10" max="100" step="1" value="90">
+<div class="btns"><button id="partial">40%</button><button id="damaged">90%</button><button id="all">Complete</button></div>
+<p class="note">A common response means the environment records the levels in the same way for every gas. The broader bound lets the environment react differently to each gas.</p>
+</div><div class="pane ink" aria-live="polite">
+<div class="eyebrow">Ceiling on gas identification</div>
+<div class="row">Response may vary<strong id="general"></strong></div><div class="bar"><i id="gb"></i></div>
+<div class="row">Common response<strong id="common"></strong></div><div class="bar gold"><i id="cb"></i></div>
+<div class="row">Blind guess<strong>16.67%</strong></div><div class="bar"><i style="width:16.6667%;background:#abbac1"></i></div>
+<p class="note">A ceiling of 100% imposes no restriction. It does not guarantee success.</p></div></div>
+<p class="note"><a href="Draft-R595/Pressure.md">Why pressure matters</a> · <a href="Draft-R595/Leak.md">Proof and counterexample</a>. The environment measurement is hypothetical. Whether gravity actually records the levels depends on a coupling still to be established.</p></section>
+<section><div class="eyebrow">03 &nbsp; / &nbsp; A different reader</div>
+<h2>Count what the light leaves behind</h2>
+<p>Two opposing beams can convert energy into stable matter while their frequency lies in a narrow band. A gas that spends longer in the band can leave a larger deposit. Here the record is a count, with no quantum clock.</p>
+<div class="grid"><div class="pane">
+<label for="law">Use the binary reaction<input id="law" type="checkbox" checked></label>
+<label for="tolerance">Error in surviving fraction <output id="tol"></output></label>
+<input id="tolerance" type="range" min="0" max="180" value="80">
+<div class="btns"><button id="precise">Tighten</button><button id="relax">Widen</button></div>
+<p class="note">The alternative normalizes the rate by density. Each model has a fixed total reaction strength. Particles and the outgoing light contribute to gravity.</p></div>
+<div class="pane ink" aria-live="polite">
+<div class="eyebrow">All six choices</div><div class="number bright" id="sep"></div>
+<svg id="graph" viewBox="0 0 470 217" role="img" aria-label="Enclosed survival fraction and allowed error for each bias"></svg>
+<div class="row"><span>Gap before error</span><strong id="gap"></strong></div>
+<p class="note">The scale expands to fit each model. A collision between ranges means this error guarantee has run out.</p>
+</div></div>
+<p class="note"><a href="Draft-R595/Capture.md">Model and finite particle cost</a> · <a href="Draft-R595/Coordinate.md">Independent calculation</a>. The plot shows continuum bounds and an added measurement tolerance. It excludes finite-count noise.</p></section>
+<footer><a href="R595-replay.txt">Strict verification</a> · <a href="Draft-R595/Reach.md">No-light comparison</a> · <a href="Draft-R595/Clock.md">Finite clock construction</a>
+<p class="note">These are model predictions and numerical checks. Einstein evolution, a selected material law and expectation-sourced gravity are inputs in the first experiment. No physical trials have been performed here.</p></footer></main>
+<script>
+const el=id=>document.getElementById(id), put=(id,s)=>el(id).textContent=s;
+const label=['−1','−½','−⅓','0','+½','+1'],times=[33821388.364222504, 33822156.56781938, 33822414.492985085, 33822933.13283189, 33823718.075420976, 33824511.41203024],levels=[[0.0, 0.075614398392112], [2.14281532, 0.049176926045452], [2.158622974, 0.161771425722823], [4.828360094, 0.066413470143633], [4.840654936, 0.134472293632313], [4.896859928, 0.010139401535096], [5.9717804, 0.020260868660326], [7.396225666, 0.027412743711729], [7.448917846, 0.118632449776714], [9.16843932, 0.061009275326046], [9.184246974, 0.066236152343902], [11.630920532, 0.07202237702837], [11.637946156, 0.052537776310433], [14.425362478, 0.013279413319913], [14.42887529, 0.0523283138165], [17.56406, 0.018692714234639]],q=[[[71609.15272321428, 71610.1585321078], [71775.32789265842, 71776.31479810037], [71830.76479368712, 71831.7453921692], [71941.70529640262, 71942.67327256627], [72108.28016129535, 72109.22918376022], [72275.04777288811, 72275.9778186162]], [[498231.2266007236, 498242.2050474907], [498752.12463850004, 498763.00712806033], [498925.652922171, 498936.50348099513], [499272.5493010054, 499283.3360821099], [499792.484552657, 499803.1758796061], [500311.9146972134, 500322.51082969154]]],dust=[33802469.89671538, 33803235.63980998, 33803492.734243646, 33804009.69674926, 33804792.0835597, 33805582.81654687];
+const pct=(v,n=2)=>(Math.min(1,Math.max(v,0))*100).toFixed(n)+'%';
+function clock(){
+ let j=+el('gas').value,off=+el('offset').value,p=el('dust').checked;
+ put('bias',label[j]);put('err',p?'Off':off+' × 10⁻⁹');el('offset').disabled=p;
+ el('tiny').disabled=p;
+ put('explain',p?'This control uses the pressureless history with the same decoder. It deliberately omits the pressure and work of the new material.':'Adjust the error in the density integral. The smallest difference between gas samples is about 258 billionths. The clock is calibrated for six specific preparations.');
+ let s=(p?dust[j]:times[j]+off),scores=times.map(u=>levels.reduce((a,[x,w])=>a+w*Math.cos(x*(s-u)/1000),0)**2);
+ put('correct',pct(scores[j],5));put('unknown',pct(1-scores.reduce((a,b)=>a+b,0),3));
+ el('bars').innerHTML=scores.map((w,i)=>'<div class="row"><span class="'+(i===j?'goldtext':'')+'">Bias '+label[i]+'</span><strong>'+pct(w,3)+'</strong></div><div class="bar '+(j===i?'gold':'')+'"><i style="width:'+pct(w,4)+'"></i></div>').join('');
+}
+function leak(){
+ let g=+el('leak').value/100,a=1/6,h=(1-g)/30,z=(a-h)/(g-h);
+ function f(x){return (Math.sqrt(x*g)+Math.sqrt((1-x)*(1-g)))**2}
+ let general=g*g+(1-g)*h<=a?1:f(z),common=g<=a?1:f(a);
+ put('guess',pct(g,0));put('general',pct(general));put('common',pct(common));
+ el('gb').style.width=pct(general);el('cb').style.width=pct(common);
+}
+function capture(){
+ let i=el('law').checked?1:0,a=q[i],r=+el('tolerance').value;
+ let gap=Math.min(...a.slice(1).map((x,i)=>x[0]-a[i][1])),lo=a[0][0]-195,hi=a[5][1]+195;
+ put('gap',(Math.floor(gap*100)/100).toFixed(2)+' ppm');put('sep',gap>2*r?'Separated':'Overlap');put('tol',r+' ppm');
+ let x=t=>70+385*(t-lo)/(hi-lo);
+ let svg='<g font-size="16" fill="white">';
+ for(let j=0;j<6;j++){
+   let [l,h]=a[j],y=22+j*32;
+   let clr=(j>0&&l-a[j-1][1]<=2*r)||(j<5&&a[j+1][0]-h<=2*r)?'#ffca71':'#82e4c5';
+   svg+='<text x="10" y="'+(y+5)+'">'+label[j]+'</text><path d="M65 '+y+' H460" stroke="#426066"/><rect x="'+x(l-r)+'" y="'+(y-8)+'" width="'+Math.max(x(h+r)-x(l-r),.6)+'" height="16" fill="'+clr+'" opacity=".7" rx="3"/><rect x="'+x(l)+'" y="'+(y-10)+'" width="'+Math.max(x(h)-x(l),1.3)+'" height="20" fill="white"/>';
+ }
+ el('graph').innerHTML=svg+'<text font-size="15" x="65" y="214">'+(lo/1e6).toFixed(5)+'</text><text font-size="15" x="262" text-anchor="middle" y="214">Surviving fraction</text><text font-size="15" x="458" text-anchor="end" y="214">'+(hi/1e6).toFixed(5)+'</text></g>';
+}
+const bind=(ids,run)=>ids.split(' ').forEach(id=>el(id).oninput=run);
+bind('gas offset dust',clock);bind('leak',leak);bind('law tolerance',capture);
+for(let [id,v] of [['pure',0],['mix',3],['forward',5]])el(id).onclick=()=>{el('gas').value=v;clock()};
+for(let [id,v] of [['reset',0],['tiny',1],['miss',258]])el(id).onclick=()=>{el('dust').checked=false;if(id==='miss')el('gas').value=1;el('offset').value=v;clock()};
+for(let [id,v] of [['partial',40],['damaged',90],['all',100]])el(id).onclick=()=>{el('leak').value=v;leak()};
+for(let [id,v] of [['precise',10],['relax',160]])el(id).onclick=()=>{el('tolerance').value=v;capture()};
+clock();leak();capture();
+</script></body></html>

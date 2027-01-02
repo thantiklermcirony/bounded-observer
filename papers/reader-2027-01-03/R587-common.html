@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What observers share · Bounded Observer R587</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f5ed;color:#142d35;font:17px/1.55 system-ui,sans-serif}
+main{width:min(1050px,94%);margin:36px auto 72px}h1,h2,h3,p{margin:0 0 .7em}
+h1,h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.032em;line-height:1.1}
+h1{font-size:clamp(2.5rem,6vw,4.45rem);max-width:16em;margin:.38em 0 .33em}
+h2{font-size:clamp(1.75rem,4vw,2.5rem)}h3{font-size:1.02rem}
+a{color:#00645f;text-underline-offset:.2em}header>p{max-width:53em}
+.eyebrow{font-size:.8rem;font-weight:750;letter-spacing:.135em;text-transform:uppercase;color:#12645c}
+section{border-top:1px solid #c5cbc3;margin:32px 0;padding:26px 0 0}
+.grid{display:grid;grid-template-columns:1fr 1.4fr;gap:22px;align-items:start}
+.pane{background:white;border-radius:16px;padding:22px;border:1px solid #e4e4dc;min-width:0}
+.ink{background:#12353b;color:#fff;border-color:#12353b}.ink .note{color:#d5e6e3}
+label{display:flex;justify-content:space-between;gap:.3em;align-items:center;font-weight:620}
+input[type=range]{width:100%;accent-color:#08766b;margin:13px 0 19px;cursor:pointer}
+input[type=checkbox]{accent-color:#08766b;width:20px;height:20px;flex-shrink:0}
+button{border:1px solid #177268;background:#fafdfb;color:#00564d;border-radius:7px;padding:8px 12px;cursor:pointer;font:600 .9rem system-ui}
+button:hover,button[aria-pressed=true]{background:#08766b;color:white}
+.btns{display:flex;gap:7px;flex-wrap:wrap;margin:5px 0 15px}
+.note,footer{font-size:.9rem;color:#445d63}.note:last-child{margin-bottom:0}
+.bar{height:15px;background:#315058;border-radius:6px;overflow:hidden;margin:7px 0 15px}
+.bar i{display:block;height:100%;background:#82e4c5}.bar.gold i{background:#ffca71}
+.row{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+output,.row strong,.number{font-variant-numeric:tabular-nums}.number{font-size:clamp(1.7rem,4vw,2.4rem);font-weight:650;letter-spacing:-.04em;line-height:1.2;margin:.1em 0 .36em}
+.bright{color:#82e4c5}.goldtext{color:#ffca71}
+figure{margin:14px 0 0}svg{display:block;max-width:100%}
+.steps{display:flex;gap:7px;margin:12px 0}.steps span{height:11px;flex:1;border-radius:3px;background:#315058}.steps .on{background:#82e4c5}
+footer{border-top:1px solid #c5cbc3;padding-top:15px}p,div{overflow-wrap:anywhere}
+@media(max-width:740px){.grid{grid-template-columns:1fr}body{font-size:16px}main{margin:22px auto}.pane{padding:17px}.grid{gap:12px}}
+.bar i{transition:width .15s ease}#bars .bar{height:9px;margin:4px 0 8px}#bars{margin:15px 0 22px}#bars .row{font-size:.91rem}.row strong{flex-shrink:0}output{font-weight:720;color:#036157}label{flex-wrap:wrap}.pane.ink{align-self:stretch}@media(prefers-reduced-motion:reduce){.bar i{transition:none}}.contacts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;margin:11px 0 19px;text-align:center}.contacts div{background:#204850;padding:6px 0;border-radius:6px}.contacts strong{display:block;color:#82e4c5;font-size:1.25rem}.contacts span{font-size:clamp(.58rem,2.9vw,.78rem)}@media(max-width:395px){.contacts{grid-template-columns:repeat(3,minmax(0,1fr))}}</style></head><body><main>
+
+<header>
+<div class="eyebrow">Bounded Observer &nbsp; / &nbsp; R587 &nbsp; / &nbsp; Local experiment</div>
+<h1>Which connections can two observers agree on?</h1>
+<p>Two observers can read the same bits and still have different ways of changing them. Try switching the controls while keeping every shared reading fixed.</p>
+<p class="note"><a href="Where-we-stand-R587.md">Plain guide</a> &nbsp; · &nbsp; <a href="Draft-R587/README.md">Proofs and calculations</a> &nbsp; · &nbsp; <a href="R587-replay.txt">Replay</a></p>
+</header>
+<section><h2>One cycle, two maps</h2>
+<div class="grid">
+<div class="pane">
+<div class="btns"><button id="plain">Cycle only</button><button id="extra">Add paired controls</button></div>
+<label for="size">Rows and columns <output id="width"></output></label><input id="size" type="range" min="4" max="24" step="2" value="16">
+<label for="steps">Steps from the start <output id="radius"></output></label><input id="steps" type="range" min="0" max="14" value="4">
+<div class="eyebrow">Bits within reach</div><div id="amount" class="number"></div>
+<p class="note" id="comparison"></p><p>Teal links follow the numbered cycle. In the second description the control at each bit also acts on its partner along a gold link.</p>
+<p class="note">Both descriptions give exactly the same probabilities for every sequence of shared Z readings. The grid arranges the labels for display. Its coordinates carry no physical length.</p>
+</div>
+<div class="pane ink">
+<div class="row"><strong id="chart"></strong><span class="bright" id="pairs"></span></div>
+<svg aria-label="Interaction graph. White centre is the starting bit and teal points are reachable." role="img" id="map" viewBox="0 0 480 480"></svg>
+<p class="note">Start at the white point. Bright points are reachable in the chosen number of steps or fewer. Short strokes leaving a boundary continue at the opposite side. On the numbered cycle the end of a row connects to the start of the next row.</p>
+</div></div></section>
+<section><h2>Change only the middle reading</h2>
+<p>Read bit 0, wait π/2, make the selected measurement and discard its answer. Wait π/2 again and read bit 0. Compare the first and last answers. Each bar shows the chance they agree in an ideal two-bit simulation.</p>
+<div class="grid">
+<div class="pane">
+<div class="eyebrow">Midpoint</div>
+<div class="btns" id="settings"><button>Skip</button><button>Z on 0</button><button>Z on 1</button><button>Both Z</button><button>X on 1</button></div>
+<p id="hint"></p><p class="note">A and B differ by a sign on the joint state 11. C changes with the order of two flips. In D the cost of one bit depends on the other.</p>
+<a href="Draft-R587/Experiment.md">Equations and all means</a>
+</div>
+<div class="pane ink"><div class="eyebrow bright">Probability of agreement</div><div id="bars"></div><div id="difference"></div></div>
+</div></section>
+<section><h2>How many fresh trials?</h2>
+<div class="grid">
+<div class="pane">
+<p>Suppose each probability stays within a known number of percentage points of its ideal value, even after earlier trials. Pick the size of that allowance.</p>
+<div id="errors" class="btns"><button>0</button><button>1</button><button>2</button><button>5</button><button>10</button></div>
+<p id="rule"></p>
+</div>
+<div class="pane ink" aria-live="polite"><div class="eyebrow bright">Maximum trials for this rule</div><div id="budget" class="number"></div>
+<div class="eyebrow goldtext">Worst error bound</div><div id="risk" class="number"></div>
+<p class="note">The device must be one of the four candidates. A fifth device could be misidentified. A different adaptive rule in the ideal case uses at most 12 trials with worst error 0.586%.</p>
+</div></div></section>
+<footer>Local, synthetic comparison. No hardware connection. <a href="Draft-R587/decision.txt">Risk calculation</a> · <a href="Draft-R587/bridge.txt">Aer results</a> · <a href="Draft-R587/Four.md">Four-step bound</a></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+let paired=true;
+function draw(){
+ const L=Number(el('size').value),limit=Number(el('steps').value),n=L*L;
+ const gap=424/L,px=i=>28+(i%L+.5)*gap,py=i=>28+(Math.floor(i/L)+.5)*gap;
+ let g=Array.from({length:n},()=>[]),s='',links=0;
+ function connect(a,b,gold){
+   g[a].push(b);g[b].push(a);links++;
+   const c=gold?'#ffca71':'#5aa6a0', w=gold?2.1:1.45;
+   function line(x,y,X,Y){s+='<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="'+c+'" stroke-width="'+w+'"/>'}
+   if(gold&&b<a){line(px(a),py(a),px(a),461);line(px(b),py(b),px(b),19)}
+   else if(!gold&&a%L===L-1){line(px(a),py(a),461,py(a));line(px(b),py(b),19,py(b))}
+   else line(px(a),py(a),px(b),py(b))
+ }
+ for(let i=0;i<n;i++){
+   connect(i,(i+1)%n,false)
+   if(paired&&(i%L+Math.floor(i/L))%2===0)connect(i,(i+L)%n,true)
+ }
+ const start=(L/2)*(L+1),ds=Array(n).fill(Infinity),queue=[start];ds[start]=0;
+ for(const a of queue)for(const b of g[a])if(ds[b]===Infinity){ds[b]=ds[a]+1;queue.push(b)}
+ let count=0;
+ ds.forEach((d,i)=>{
+   const hit=d<=limit;count+=Number(hit)
+   const r=Math.min(8,gap*.26)*(d===0?1.35:hit?1:.68);
+   s+='<circle cx="'+px(i)+'" cy="'+py(i)+'" r="'+r+'" fill="'+(i===start?'#fff':hit?'#82e4c5':'#396068')+'" stroke="#12353b" stroke-width="1.5"><title>Bit '+i+', distance '+d+'</title></circle>'
+ })
+ el('map').innerHTML=s;el('width').textContent=L;el('radius').textContent=limit;
+ el('amount').textContent=count+' of '+n;el('comparison').textContent='Shared cycle alone reaches '+Math.min(n,2*limit+1)+' bits at this radius.';
+ el('chart').textContent=paired?'Cycle and matched pairs':'Numbered cycle';el('pairs').textContent=links+' links';
+ el('plain').setAttribute('aria-pressed',!paired);el('extra').setAttribute('aria-pressed',paired)
+}
+
+function select(id,idx){
+ [...el(id).children].forEach((b,i)=>b.setAttribute('aria-pressed',i===idx))
+}
+const rows=[[-1, 0, -1, 0, -1], [-1, 0, -1, 0, 0], [1, 0, 0, 0, 0], [-1, 0, 0, 0, 0]], names=['A · independent','B · paired controls','C · order matters','D · joint cost'];
+function compare(k){
+ select('settings',k);el('hint').textContent=[
+ 'Without a midpoint reading only C can be singled out.',
+ 'This setting gives identical answers across all four models.',
+ 'The second bit separates the two pairs A and B versus C and D.',
+ 'Reading both bits removes the distinction in the final comparison.',
+ 'An extra axis separates A from B. This operation goes beyond the shared Z readings.'
+ ][k]
+ el('bars').innerHTML=rows.map((row,i)=>{
+   let p=(1+row[k])*50;
+   return '<div class="row"><span>'+names[i]+'</span><strong>'+p+'%</strong></div><div class="bar '+(i===1?'gold':'')+'"><i style="width:'+p+'%"></i></div>'
+ }).join('');
+ el('difference').textContent='A and B differ by '+Math.abs(rows[0][k]-rows[1][k])*50+' percentage points.'
+}
+const riskRows=[[15, 1, 7, 1, 0.0078125], [31, 3, 14, 3, 0.00855695], [33, 3, 15, 3, 0.0099287], [57, 7, 25, 6, 0.00999328], [109, 9, 50, 12, 0.00977229]];
+function decide(i){
+ select('errors',i);const [total,m,n,k,r]=riskRows[i]
+ el('rule').textContent='First take '+m+' uninterrupted '+(m===1?'trial':'trials')+'. A majority of matching outer readings picks C. Otherwise take '+n+' with a Z reading on bit 1. At least '+k+' matches pick D. Otherwise take '+n+' with an X reading on bit 1. The same threshold picks B. Below it, pick A.';
+ el('budget').textContent=total;el('risk').textContent=(Math.ceil(100000*r)/1000).toFixed(3)+'%';
+}
+el('plain').onclick=()=>{paired=false;draw()};el('extra').onclick=()=>{paired=true;draw()};
+el('size').oninput=draw;el('steps').oninput=draw;
+[...el('settings').children].forEach((b,j)=>b.onclick=()=>compare(j));
+[...el('errors').children].forEach((b,j)=>b.onclick=()=>decide(j));
+draw();compare(4);decide(1);
+</script></body></html>

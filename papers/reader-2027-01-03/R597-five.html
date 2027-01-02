@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Five sites · R597</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f5ed;color:#142d35;font:17px/1.55 system-ui,sans-serif}
+main{width:min(1050px,94%);margin:36px auto 72px}h1,h2,h3,p{margin:0 0 .7em}
+h1,h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.032em;line-height:1.1}
+h1{font-size:clamp(2.5rem,6vw,4.45rem);max-width:16em;margin:.38em 0 .33em}
+h2{font-size:clamp(1.75rem,4vw,2.5rem)}h3{font-size:1.02rem}
+a{color:#00645f;text-underline-offset:.2em}header>p{max-width:53em}
+.eyebrow{font-size:.8rem;font-weight:750;letter-spacing:.135em;text-transform:uppercase;color:#12645c}
+section{border-top:1px solid #c5cbc3;margin:32px 0;padding:26px 0 0}
+.grid{display:grid;grid-template-columns:1fr 1.4fr;gap:22px;align-items:start}
+.pane{background:white;border-radius:16px;padding:22px;border:1px solid #e4e4dc;min-width:0}
+.ink{background:#12353b;color:#fff;border-color:#12353b}.ink .note{color:#d5e6e3}
+label{display:flex;justify-content:space-between;gap:.3em;align-items:center;font-weight:620}
+input[type=range]{width:100%;accent-color:#08766b;margin:13px 0 19px;cursor:pointer}
+input[type=checkbox]{accent-color:#08766b;width:20px;height:20px;flex-shrink:0}
+button{border:1px solid #177268;background:#fafdfb;color:#00564d;border-radius:7px;padding:8px 12px;cursor:pointer;font:600 .9rem system-ui}
+button:hover,button[aria-pressed=true]{background:#08766b;color:white}
+.btns{display:flex;gap:7px;flex-wrap:wrap;margin:5px 0 15px}
+.note,footer{font-size:.9rem;color:#445d63}.note:last-child{margin-bottom:0}
+.bar{height:15px;background:#315058;border-radius:6px;overflow:hidden;margin:7px 0 15px}
+.bar i{display:block;height:100%;background:#82e4c5}.bar.gold i{background:#ffca71}
+.row{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+output,.row strong,.number{font-variant-numeric:tabular-nums}.number{font-size:clamp(1.7rem,4vw,2.4rem);font-weight:650;letter-spacing:-.04em;line-height:1.2;margin:.1em 0 .36em}
+.bright{color:#82e4c5}.goldtext{color:#ffca71}
+figure{margin:14px 0 0}svg{display:block;max-width:100%}
+.steps{display:flex;gap:7px;margin:12px 0}.steps span{height:11px;flex:1;border-radius:3px;background:#315058}.steps .on{background:#82e4c5}
+footer{border-top:1px solid #c5cbc3;padding-top:15px}p,div{overflow-wrap:anywhere}
+@media(max-width:740px){.grid{grid-template-columns:1fr}body{font-size:16px}main{margin:22px auto}.pane{padding:17px}.grid{gap:12px}}
+.bar i{transition:width .15s ease}#bars .bar{height:9px;margin:4px 0 8px}#bars{margin:15px 0 22px}#bars .row{font-size:.91rem}.row strong{flex-shrink:0}output{font-weight:720;color:#036157}label{flex-wrap:wrap}.pane.ink{align-self:stretch}@media(prefers-reduced-motion:reduce){.bar i{transition:none}}.contacts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;margin:11px 0 19px;text-align:center}.contacts div{background:#204850;padding:6px 0;border-radius:6px}.contacts strong{display:block;color:#82e4c5;font-size:1.25rem}.contacts span{font-size:clamp(.58rem,2.9vw,.78rem)}@media(max-width:395px){.contacts{grid-template-columns:repeat(3,minmax(0,1fr))}}.pane.ink .eyebrow{color:#82e4c5}.pane.ink{display:flex;flex-direction:column;justify-content:center}#leak{margin-left:0}#arrival,#need{white-space:nowrap}.row{flex-wrap:wrap;gap:.4rem .8rem}svg{width:100%}figcaption{margin-top:.6rem}input[type=range]{min-width:0}#scope{font-size:clamp(1.45rem,3vw,2.15rem)}#optical .row+.row{border-top:1px solid #335557;padding-top:.7rem;margin-top:.7rem}@media(max-width:520px){figure.pane{padding:12px}svg text{font-size:24px}}</style></head><body><main>
+
+<header><div class="eyebrow">Bounded Observer &nbsp; / &nbsp; R597 &nbsp; / &nbsp; Five-site experiment</div>
+<h1>How five sites keep one record</h1>
+<p>Each site carries the same quantum level with an assigned sign. The uniform signal adds to one copy. A wave gives each site a different phase. At the right spacing, their effects on that wave cancel.</p></header>
+<section><div class="eyebrow">01 &nbsp; / &nbsp; Change the wavelength</div>
+<h2>Follow the five arrows</h2>
+<div class="grid"><div class="pane">
+<label for="wave">Wave number <output id="q"></output></label>
+<input type="range" id="wave" min="0" max="10000" value="2000" step="1">
+<div class="btns"><button data-q="0">Uniform</button><button data-q="2000">Target</button><button data-q="2001">Band edge</button><button data-q="10000">Amplify</button></div>
+<label for="spacing">Grid steps between sites <output id="dist"></output></label>
+<input type="range" id="spacing" min="25" max="75" value="50" step="1">
+<label for="invert"><span>Alternate signs</span><input id="invert" type="checkbox" checked></label>
+<div class="btns"><button id="reset">Restore design</button></div>
+<p class="note">At the target each step between sites rotates the wave by 36°. A negative sign adds 180°. The five arrows then close.</p>
+</div><div class="pane ink">
+<div class="eyebrow" id="verdict" aria-live="polite"></div>
+<svg id="chain" viewBox="0 0 460 230" role="img" aria-label="Signed phase arrows placed tip to tail"></svg>
+<div class="row"><span>Wave response</span><strong class="goldtext" id="amp"></strong></div>
+<div class="row"><span>Uniform response</span><strong class="bright" id="sig"></strong></div>
+<p class="note">Arrow lengths are rescaled to fit. Gold marks the net response. The numbers are relative to one site, before accounting for the width of a slice.</p>
+</div></div>
+<figure class="pane"><div class="eyebrow">Sites along the room</div>
+<svg id="sites" viewBox="0 0 800 148" role="img" aria-label="Wave and signed sites at five grid positions"></svg>
+<figcaption class="note">The curve shows one real component of the wave. Both components enter the arrows above. The labels give signs and positions in grid steps.</figcaption></figure>
+</section>
+<section><div class="eyebrow">02 &nbsp; / &nbsp; The part we tested</div>
+<h2>Cancellation has a price</h2>
+<figure class="pane">
+<svg id="plot" viewBox="0 0 800 248" role="img" aria-label="Amplitude versus wave number"></svg>
+<figcaption class="note">Horizontal axis is wave number, vertical axis is amplitude. The dot follows the controls. Error bounds apply only to the original layout and the narrow band from 2 to 2.001.</figcaption>
+</figure>
+<div class="grid"><div class="pane">
+<h3>One million cells in the model</h3>
+<p>With one active cell, even the best isolated decision has worst error above <strong>441 per million</strong>. With the specified five-site preparation and joint recovery, the corresponding upper bound is <strong>25 per million</strong>.</p>
+<p class="note">These are probability bounds from a nonlinear homogeneous model coupled to a quadratic spatial response. They are not experimental counts.</p>
+</div><div class="pane ink">
+<div class="eyebrow">Scope of this layout</div><div class="number bright" id="scope"></div>
+<p id="meaning"></p><p class="note">Five correlated sites require a coherent preparation and a joint readout. Other frequencies, independent local sensors and imperfect control can spoil the gain.</p>
+</div></div></section>
+<section><div class="eyebrow">03 &nbsp; / &nbsp; A different experiment</div><h2>Can the pressure fool the observer?</h2>
+<p>In a calibrated classical launch, local observations of light separate the gas pattern from the disturbance due to the reader. Change the material and watch the raw rate shift. The reconstructed gas bias stays fixed.</p>
+<div class="grid"><div class="pane">
+<label for="gas">Gas bias <output id="gb"></output></label><input id="gas" type="range" min="-100" max="100" value="50">
+<label for="density">Reader density ratio <output id="den"></output></label><input id="density" type="range" min="20" max="125" value="100">
+<label for="level">Reader coefficient <output id="av"></output></label><input id="level" type="range" min="0" max="1250" value="625">
+</div><div class="pane ink" id="optical">
+<div class="row"><span>Tidal difference, E</span><strong id="field"></strong></div>
+<div class="row"><span>Null focusing, N</span><strong id="null"></strong></div>
+<div class="row"><span>Rate of change of E</span><strong id="rate" class="goldtext"></strong></div>
+<div class="row"><span>Recovered gas bias</span><strong id="answer" class="bright"></strong></div>
+<div class="row"><span>Recovered coefficient</span><strong id="coef"></strong></div></div></div>
+<p class="note">Here N denotes the optical trace. Below or at density 0.375 the coefficient drops out of these measurements. The calculation assumes that the derivative is accessible and the geometry is calibrated. It does not supply a physical measuring device.</p></section>
+<footer><a href="Draft-R597/README.md">Research guide</a> · <a href="Draft-R597/Five.md">Five sites</a> · <a href="Draft-R597/Gap.md">Why limits remain</a> · <a href="Draft-R597/Witness.md">Optical inverse</a></footer></main>
+<script>
+const el=id=>document.getElementById(id),put=(id,x)=>{el(id).textContent=x},val=id=>+el(id).value,pi=Math.PI
+function path(p,c,w=3){return '<path d="M'+p.map(u=>u.join(' ')).join(' L')+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"/>'}
+function dot(x,y,c,r=6){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'}
+function label(x,y,t,c='#12353b'){return '<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="21" fill="'+c+'">'+t+'</text>'}
+function refresh(){
+ const d=val('spacing'),q=val('wave')/1000, alt=el('invert').checked
+ function pts(l){
+   let p=[[0,0]]
+   for(let i=0;i<5;i++){let r=2*pi*l*i*d/1000+(alt?pi*i:0)
+     p.push([p[i][0]+Math.cos(r),p[i][1]-Math.sin(r)])}return p
+ }
+ function amp(l){return Math.hypot(...pts(l)[5])}
+ const p=pts(q),w=amp(q),v=amp(0)
+ put('q',q.toFixed(3));put('dist',d)
+ put('sig',v.toFixed(0));put('amp',w.toFixed(6))
+ put('verdict',w<1e-10?'Exact cancellation':w>1.000001?'Amplified':w<.999999?'Reduced':'One-site amplitude')
+ for(let b of document.querySelectorAll('[data-q]'))b.setAttribute('aria-pressed',+b.dataset.q===val('wave')?'true':'false')
+ let a=[0,1].map(i=>Math.min(...p.map(u=>u[i]))),b=[0,1].map(i=>Math.max(...p.map(u=>u[i])))
+ const scale=Math.min(115,396/(b[0]-a[0]),174/(b[1]-a[1]))
+ const pts2=p.map(u=>u.map((z,i)=>(z-(a[i]+b[i])/2)*scale+[230,115][i]))
+ let g=''
+ for(let j=1;j<=5;j++){
+  let start=pts2[j-1],end=pts2[j],r=Math.atan2(end[1]-start[1],end[0]-start[0])
+  const tip=angle=>[end[0]-11*Math.cos(r+angle),end[1]-11*Math.sin(r+angle)]
+  let col=alt&&j%2===0?'#eee9d9':'#82e4c5'
+  g+=path([start,end],col,3)+path([tip(-.48),end,tip(.48)],col,3)
+ }
+ g+=path([pts2[0],pts2[5]],'#ffca71',2)+dot(...pts2[0],'#fff',7)+dot(...pts2[5],'#ffca71',5)
+ el('chain').innerHTML=g
+ let u=path([[52,58],[748,58]],'#d4ddd4',2)
+ u+=path(Array.from({length:601},(_,i)=>[52+696*i/600,58-39*Math.cos(2*pi*q*4*d/1000*i/600)]),'#53918a',3)
+ for(let j=0;j<5;j++){
+  let x=52+174*j,y=58-39*Math.cos(2*pi*q*d*j/1000)
+  u+=path([[x,102],[x,y]],'#24474a',2)+dot(x,y,'#12353b',7)+label(x,133,(alt&&j%2?'−':'+')+' / '+j*d)
+ }
+ el('sites').innerHTML=u
+ let curve=''
+ for(let i=0;i<=5;i++)curve+=path([[44,204-36*i],[764,204-36*i]],'#d3dcd5',1)+label(19,211-36*i,i)
+ for(let i=0;i<=10;i+=2)curve+=label(44+72*i,239,i)
+ curve+=path(Array.from({length:501},(_,i)=>[44+i*1.44,204-36*amp(i/50)]),'#08766b',4)
+ curve+=dot(44+72*q,204-36*w,'#c65320',8);el('plot').innerHTML=curve
+ let standard=d===50&&alt
+ put('scope',standard?(q>=2&&q<=2.001?'Inside the band':'Outside the band'):'Layout changed')
+ put('meaning',standard?(q>=2&&q<=2.001?'This is the tested response interval. The exact cancellation is at its left edge.':'The amplitude is defined here. The decision bound covers only the selected band.'):'The original bound assumes 50 grid steps with alternating signs. Restore that layout to compare.')
+}
+function optics(){
+ const beta=val('gas')/100,D=val('density')/100,a=val('level')/10000
+ const f=Math.max(0,D-.375),rho=D*(999/1024+a*f*f),p=2*a*D*D*f
+ const C=9/8+4/27*(rho-1),E=-.75*C,N=(10+90/64+rho+p)/6
+ const rate=.75*(2*(2.25+C)*C-16-(5+45/64+(rho-p)/2)/3)+2*beta/3
+ const d=E+27/32,u=N-799/384,energy=1-9*d,press=5/64+6*u+9*d
+ const m=999/1024,s=2*energy-press,den=(s+Math.sqrt(s*s+3*m*press))/(4*m)
+ const ans=1.5*(rate+4017/512+6.75*d-8*d*d/3-.75*u)
+ for(let [id,x] of Object.entries({gb:beta,den:D,av:a,field:E,'null':N,rate,answer:ans}))put(id,(Math.abs(x)<1e-10?0:x).toFixed(id==='av'?4:id==='gb'||id==='den'?2:5))
+ put('coef',den<=.3750001?'Invisible':Math.abs(press/(2*den*den*(den-.375))).toFixed(4))
+}
+for(let id of ['wave','spacing','invert'])el(id).oninput=refresh
+for(let id of ['density','level','gas'])el(id).oninput=optics
+for(let b of document.querySelectorAll('[data-q]'))b.onclick=()=>{el('wave').value=b.dataset.q;refresh()}
+el('reset').onclick=()=>{el('wave').value=2000;el('spacing').value=50;el('invert').checked=true;refresh()}
+refresh();optics();
+</script></body></html>

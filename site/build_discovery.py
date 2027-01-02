@@ -50,6 +50,16 @@ DRAFT571 = MARKS571 + "Draft-R571/"
 # Read current limits before the original release. Keep model context concise.
 WHOLE = [
     ("Current orientation", "README.md"),
+    ("R575–R601 · A reader inside the physical system", d.READER + "README.md"),
+    ("R575–R601 · Formal scope and replay", "proofs/relay601.md"),
+    ("R601 · Finite wave numbers, harmonics and an independent calculation", d.SIGNS_DRAFT + "Parity.md"),
+    ("R601 · Nonlinear launch constraints", d.SIGNS_DRAFT + "Launch.md"),
+    ("R601 · Comparing waves under unknown gain", d.SIGNS_DRAFT + "Decision.md"),
+    ("R600 · Conditional recovery of a quantum record", d.ROOM_DRAFT + "Room.md"),
+    ("R600 · What a long wave writes", d.ROOM_DRAFT + "Transverse.md"),
+    ("R600 · Separating gas histories", d.ROOM_DRAFT + "Ratio.md"),
+    ("R595 · A material reader that gravitates", d.READER + "Draft-R595/Material.md"),
+    *((f"R{n} · Study guide", d.READER + f"Draft-R{n}/README.md") for n in range(601,574,-1)),
     ("R573–R574 · Guide and limits", d.RETURNS + "README.md"),
     ("R573–R574 · In plain language", d.RETURNS + "Where-we-stand-R574.md"),
     ("R574 · Technical guide", d.RETURNS_DRAFT + "README.md"),
@@ -739,7 +749,11 @@ def llms_full():
     out = [f"# {d.NAME}: the key documents in one file", "",
            "> This file holds the key documents of The Bounded Observer in full, one after the other, as plain Markdown. It is for "
            "language models, and for anyone who wants to search all of it at once. "
-           f"This edition includes selected research through R574 on {d.in_words(d.RETURNS_DAY)}. Dated studies retain their release dates. Independent review remains open.", "",
+           f"This edition includes selected research through R601 on {d.in_words(d.READER_DAY)}. Dated studies retain their release dates. Independent review remains open.", "",
+           f"[R601 · Three sign comparisons]({d.BASE}signs601.html) · [Numerical protocol]({d.PAGE_OF}{d.SIGNS_DRAFT}README.md) · [Finite-wave data]({d.RAW}{d.SIGNS_DRAFT}finite.txt) · [Independent calculation]({d.PAGE_OF}{d.SIGNS_DRAFT}Parity.md) · [Nonlinear initial data]({d.PAGE_OF}{d.SIGNS_DRAFT}Launch.md)", "",
+           f"[R600 · A Room for a Record]({d.BASE}room600.html) · [Paper (PDF)]({d.PAGE_OF}{d.ROOM_PDF}) · [Conditional recovery theorem]({d.PAGE_OF}{d.ROOM_DRAFT}Room.md) · [Gravitating material]({d.PAGE_OF}{d.READER}Draft-R595/Material.md)", "",
+           f"[R575–R601 collection]({d.PAGE_OF}{d.READER}README.md) · [Proof guide]({d.PAGE_OF}proofs/relay601.md) · [Study files and checks]({d.RAW}{d.READER_STUDIES})", "",
+           "The six-way sign test is a numerical prediction for linear response in a chosen model. Its three adaptive comparisons require a reference and calibrated phases. Exact nonlinear initial data leave the final response error to be bounded. The inverse-volume recovery result assumes projected dynamics and joint recovery.", "",
            f"[R574 · Five ticks]({d.PAGE_OF}{d.RETURNS_DRAFT}Monitor.md) · [Paper (PDF)]({d.PAGE_OF}{d.RETURNS_PDF}) · [Proposed test]({d.PAGE_OF}{d.RETURNS_DRAFT}Run.md) · [Circuits]({d.FOLDER_OF}{d.RETURNS_DRAFT}circuits)", "",
            f"[R573 · Four bits and a ruler]({d.PAGE_OF}{d.ODDS_DRAFT}README.md) · [Paper (PDF)]({d.PAGE_OF}{d.ODDS_PDF}) · [R573 review files (ZIP)]({d.RAW}{d.ODDS_REVIEW})", "",
            f"[R573–R574 guide]({d.PAGE_OF}{d.RETURNS}README.md) · [Proof guide]({d.PAGE_OF}proofs/relay574.md) · [Files and checks]({d.RAW}{d.RETURNS_STUDIES}) · [Review files (ZIP)]({d.RAW}{d.RETURNS_REVIEW})", "",

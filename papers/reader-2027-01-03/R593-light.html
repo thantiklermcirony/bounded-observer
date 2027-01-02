@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Light and hidden directions · R593</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f5ed;color:#142d35;font:17px/1.55 system-ui,sans-serif}
+main{width:min(1050px,94%);margin:36px auto 72px}h1,h2,h3,p{margin:0 0 .7em}
+h1,h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.032em;line-height:1.1}
+h1{font-size:clamp(2.5rem,6vw,4.45rem);max-width:16em;margin:.38em 0 .33em}
+h2{font-size:clamp(1.75rem,4vw,2.5rem)}h3{font-size:1.02rem}
+a{color:#00645f;text-underline-offset:.2em}header>p{max-width:53em}
+.eyebrow{font-size:.8rem;font-weight:750;letter-spacing:.135em;text-transform:uppercase;color:#12645c}
+section{border-top:1px solid #c5cbc3;margin:32px 0;padding:26px 0 0}
+.grid{display:grid;grid-template-columns:1fr 1.4fr;gap:22px;align-items:start}
+.pane{background:white;border-radius:16px;padding:22px;border:1px solid #e4e4dc;min-width:0}
+.ink{background:#12353b;color:#fff;border-color:#12353b}.ink .note{color:#d5e6e3}
+label{display:flex;justify-content:space-between;gap:.3em;align-items:center;font-weight:620}
+input[type=range]{width:100%;accent-color:#08766b;margin:13px 0 19px;cursor:pointer}
+input[type=checkbox]{accent-color:#08766b;width:20px;height:20px;flex-shrink:0}
+button{border:1px solid #177268;background:#fafdfb;color:#00564d;border-radius:7px;padding:8px 12px;cursor:pointer;font:600 .9rem system-ui}
+button:hover,button[aria-pressed=true]{background:#08766b;color:white}
+.btns{display:flex;gap:7px;flex-wrap:wrap;margin:5px 0 15px}
+.note,footer{font-size:.9rem;color:#445d63}.note:last-child{margin-bottom:0}
+.bar{height:15px;background:#315058;border-radius:6px;overflow:hidden;margin:7px 0 15px}
+.bar i{display:block;height:100%;background:#82e4c5}.bar.gold i{background:#ffca71}
+.row{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+output,.row strong,.number{font-variant-numeric:tabular-nums}.number{font-size:clamp(1.7rem,4vw,2.4rem);font-weight:650;letter-spacing:-.04em;line-height:1.2;margin:.1em 0 .36em}
+.bright{color:#82e4c5}.goldtext{color:#ffca71}
+figure{margin:14px 0 0}svg{display:block;max-width:100%}
+.steps{display:flex;gap:7px;margin:12px 0}.steps span{height:11px;flex:1;border-radius:3px;background:#315058}.steps .on{background:#82e4c5}
+footer{border-top:1px solid #c5cbc3;padding-top:15px}p,div{overflow-wrap:anywhere}
+@media(max-width:740px){.grid{grid-template-columns:1fr}body{font-size:16px}main{margin:22px auto}.pane{padding:17px}.grid{gap:12px}}
+.bar i{transition:width .15s ease}#bars .bar{height:9px;margin:4px 0 8px}#bars{margin:15px 0 22px}#bars .row{font-size:.91rem}.row strong{flex-shrink:0}output{font-weight:720;color:#036157}label{flex-wrap:wrap}.pane.ink{align-self:stretch}@media(prefers-reduced-motion:reduce){.bar i{transition:none}}.contacts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;margin:11px 0 19px;text-align:center}.contacts div{background:#204850;padding:6px 0;border-radius:6px}.contacts strong{display:block;color:#82e4c5;font-size:1.25rem}.contacts span{font-size:clamp(.58rem,2.9vw,.78rem)}@media(max-width:395px){.contacts{grid-template-columns:repeat(3,minmax(0,1fr))}}.pane.ink .eyebrow{color:#82e4c5}.pane.ink{display:flex;flex-direction:column;justify-content:center}#leak{margin-left:0}#arrival,#need{white-space:nowrap}.row{flex-wrap:wrap}.row strong{font-size:1.06rem}.row{margin:.25em 0 .55em}.number{overflow-wrap:normal}button:disabled{opacity:.5}svg{width:100%}.note{margin:.75rem 0}input[type=range]{min-width:0}</style></head><body><main>
+
+<header><div class="eyebrow">Bounded Observer &nbsp; / &nbsp; R593 &nbsp; / &nbsp; Local research edition</div>
+<h1>When the light changes what you can see</h1>
+<p>These gases start with identical energy and pressure. A passive gravitational measurement cannot tell them apart. Let the light contribute to gravity and an invisible difference can become measurable.</p>
+<a href="Where-we-stand-R593.md">Plain-language overview</a> &nbsp; · &nbsp; <a href="Draft-R593/README.md">Proofs and limits</a></header>
+<section><div class="eyebrow">01 &nbsp; · &nbsp; A gas that looks the same in every direction</div><h2>Change the light. Then reverse the particles.</h2>
+<div class="grid"><div class="pane">
+<label for="lit">Include the light’s gravity<input id="lit" type="checkbox" checked></label>
+<p class="note">The paired beams supply 10% of the initial energy when included.</p>
+<label for="slope">Beam direction <output id="vec"></output></label><input type="range" min="0" max="200" id="slope" value="100">
+<div class="btns"><button id="axis">Along the axis</button><button id="tilt">Oblique 4, 2, 1</button></div>
+<label for="bias">Direction bias <output id="bv"></output></label><input type="range" min="-100" max="100" id="bias" value="100">
+<div class="btns"><button id="reverse">Reverse</button><button id="split">Split equally</button></div>
+<p class="note">Dot area represents the number of particles moving in each direction. Opposite points on a line share a fixed total. <a href="Draft-R593/Moments.md">Inverse proof</a></p></div>
+<div class="pane ink">
+<svg viewBox="0 0 440 235" aria-label="Four lines of particle motion with opposing end weights and a gold beam" role="img"><g id="gas"></g></svg>
+<div class="row"><span>Signed third moment</span><strong id="odd"></strong></div><div class="row"><span>Fourth moment along beam</span><strong id="even"></strong></div>
+<p class="note">Frequency difference from the axial trial, coefficient of time to the fourth power</p>
+<div class="number goldtext" id="coeff"></div>
+<p id="here" class="note" aria-live="polite"></p></div></div></section>
+<section><div class="eyebrow">02 &nbsp; · &nbsp; Seven known preparations</div>
+<h2>Can a clock identify the setting?</h2>
+<div class="grid"><div class="pane">
+<p>This second test changes pressure. Each setting has four moving or resting carriers and the same massive controller. The measurements are at time ⅛ in the model.</p>
+<label for="power">Include beam energy<input id="power" type="checkbox" checked></label>
+<label for="program">Setting <output id="sel"></output></label>
+<input id="program" type="range" min="0" max="6" value="4">
+<label for="err">Absolute error <output id="sigma"></output></label><input id="err" type="range" min="0" max="1000" step="10" value="300">
+<div class="btns"><button id="clear">Tighter reading</button><button id="wide">Lose resolution</button></div>
+<p class="note">The two series have different starting expansion rates to satisfy the gravitational constraint. <a href="Draft-R593/Seven.md">Methods and intervals</a></p></div>
+<div class="pane ink"><div class="row"><span>Frequency ratio, approximately</span></div>
+<div class="number bright" id="freq"></div>
+<svg viewBox="0 0 455 264" role="img" aria-label="Seven predicted frequency bands and uncertainty bars"><g id="plot"></g></svg>
+<div class="row"><span>Worst-case identification</span><strong id="id"></strong></div>
+<p class="note" id="explain"></p></div></div></section>
+<section><div class="eyebrow">03 &nbsp; · &nbsp; Independent quantum control</div>
+<h2>Can the reader keep the answer?</h2><div class="grid">
+<div class="pane"><label for="ret">Program return <output id="p"></output></label>
+<input id="ret" type="range" min="0" max="700" value="630">
+<div class="btns"><button id="copy">Perfect record</button><button id="restore">Perfect return</button></div>
+<p class="note">Seven equally likely alternatives. The material occupations return in every case. The external record may remain. <a href="Draft-R593/Return.md">17-qubit test</a></p></div>
+<div class="pane ink"><p class="note">Largest possible chance of identifying the setting</p><div class="number goldtext" id="best"></div><div class="bar gold"><i id="bg"></i></div>
+<p class="note">A separate quantum experiment. It assumes a reversible branch-preserving record and supplies no dynamics for quantum gravity.</p></div></div></section>
+<footer>Normalized mathematical models with synthetic data &nbsp; · &nbsp; <a href="R593-replay.txt">Verification log</a> &nbsp; · &nbsp; <a href="Draft-R593/closed.txt">Endpoint bounds</a></footer></main>
+<script>
+const bands=[[0.8915294544814517, 0.8915321872432569], [0.8896187594141843, 0.8896216800120922], [0.890836898985224, 0.8908397236644885], [0.8921816531444684, 0.8921844549434315], [0.8935139330011203, 0.8935164653828311], [0.8941883367034444, 0.8941910635826504], [0.8952234636291873, 0.8952258749001504], [0.885620552806258, 0.8856239854527596], [0.883748415002326, 0.8837520744845473], [0.8849423347453196, 0.884945881015317], [0.8862594860924163, 0.8862629910565112], [0.8875647039270542, 0.8875679061815434], [0.8882254083537352, 0.8882287991122148], [0.8892398493113787, 0.889242881774775]], means=[0.89153079146, 0.88962019924, 0.89083828648, 0.89218302178, 0.89351516122, 0.89418965746, 0.89522462707, 0.88562224097, 0.88375022441, 0.88494408291, 0.88626120798, 0.88756626908, 0.88822706251, 0.88924132315]
+const el=id=>document.getElementById(id), val=id=>Number(el(id).value), txt=(id,s)=>el(id).textContent=s
+const line=(x,y,a,b,c,w)=>'<line x1="'+x+'" y1="'+y+'" x2="'+a+'" y2="'+b+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round"/>'
+const dot=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'
+const label=(x,y,a,c='#fff',size=14)=>'<text x="'+x+'" y="'+y+'" fill="'+c+'" font-size="'+size+'">'+a+'</text>'
+function orient(){
+ let t=val('slope')/100,s=val('bias')/100,b=el('lit').checked
+ let a=[4,2*t,t],m=a.reduce((r,x)=>r+x*x,0), n=a.map(x=>x/Math.sqrt(m))
+ let q=12-8*n.reduce((r,x)=>r+x**4,0),delta=b?-(q-4)/1728:0
+ const proj=([x,y,z])=>[x-.55*y-.26*z,.36*x+.43*y-.88*z]
+ let content=dot(218,114,3,'#fff')
+ for(let x of [-1,1])for(let y of [-1,1]){
+  let [dx,dy]=proj([x,y,x*y]);dx*=53;dy*=53
+  content+=line(218-dx,114-dy,218+dx,114+dy,'#578087',2)
+  for(let f of [-1,1])content+=dot(218+f*dx,114+f*dy,13*Math.sqrt((1+f*s)/2),'#82e4c5')
+ }
+ let [u,v]=proj(n), k=132/Math.hypot(u,v)
+ content+=line(218-k*u,114-k*v,218+k*u,114+k*v,b?'#ffca71':'#8a9b9f',b?5:2)
+ el('gas').innerHTML=content
+ txt('vec',a.map(x=>+x.toFixed(2)).join(', '));txt('bv',val('bias')+'%')
+ txt('odd',(4*s).toFixed(2));txt('even',q.toFixed(6));txt('coeff',delta.toFixed(9))
+ txt('here',!b?'Identical passive geometry for every orientation.':t===1?'At time ⅛, the full oblique frequency is lower by 0.000000211 to 0.000000216.':t===0?'The beam matches the reference direction.':'This is a series coefficient, not the finite-time frequency. The sign bias is invisible for every angle.')
+}
+function freq(){
+ let b=Number(el('power').checked),j=val('program'),e=val('err')/1e6
+ let rows=bands.slice(7*b,7*b+7),ms=means.slice(7*b,7*b+7)
+ let left=b?.8825:.8884,right=b?.8905:.8965
+ let x=p=>46+(p-left)*387/(right-left)
+ let hits=rows.map(([l,h],i)=>i!==j && (h+2*e>=rows[j][0]&&l-2*e<=rows[j][1])?i:null).filter(i=>i!==null)
+ let x0=label(40,255,left.toFixed(4),'#c6dfdf')+label(379,255,right.toFixed(4),'#c6dfdf')
+ rows.forEach(([l,h],i)=>{
+  let y=24+i*33, c=i===j?'#82e4c5':hits.includes(i)?'#ffca71':'#85a5ab'
+  x0+=label(11,y+5,i,c,16)+line(46,y,433,y,'#33555e',1)+line(x(l-e),y,x(h+e),y,c,5)+dot(x(ms[i]),y,5,c)
+ })
+ el('plot').innerHTML=x0
+ txt('sel',j);txt('sigma','±'+e.toFixed(6));txt('freq',ms[j].toFixed(8))
+ txt('id',hits.length?'Ambiguous':'Unique')
+ txt('explain',hits.length?'The highlighted range overlaps setting '+hits.join(' and ')+'. A reading in the overlap would need more information.':'This setting remains separate even after adding the error to both sides of every interval.')
+}
+function record(){
+ let f=val('ret')/700,u=100*(Math.sqrt(f)+Math.sqrt(6*(1-f)))**2/7
+ txt('p',(100*f).toFixed(2)+'%');txt('best',u.toFixed(5)+'%')
+ el('bg').style.width=u+'%'
+}
+for(let [f,ids] of [[orient,['slope','bias','lit']],[freq,['power','program','err']],[record,['ret']]]){
+ ids.forEach(id=>el(id).oninput=f);f()
+}
+for(let [id,v] of [['axis',0],['tilt',100]])el(id).onclick=()=>{el('slope').value=v;orient()}
+el('reverse').onclick=()=>{el('bias').value=-val('bias');orient()}
+el('split').onclick=()=>{el('bias').value=0;orient()}
+el('clear').onclick=()=>{el('err').value=100;freq()}
+el('wide').onclick=()=>{el('err').value=1000;freq()}
+el('copy').onclick=()=>{el('ret').value=100;record()}
+el('restore').onclick=()=>{el('ret').value=700;record()}
+</script></body></html>

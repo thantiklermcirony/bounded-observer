@@ -1,0 +1,74 @@
+============================================================================================================
+AGENT 3 INDEPENDENT VERIFICATION — R576 PRIORITY 1: TWO THREE-SITE WALKS WITH CONSERVED RECORD
+============================================================================================================
+
+[CHECK 1] Position-Space Construction, Conserved Record, Untwisted Spectra & Port Indistinguishability
+  Unitarity error (all D, all y):              < 1e-12
+  Record algebra [V_D(y), I_12 x M_2(C)] norm: 0.00e+00
+  One-step launch diff ||(V_D - V_0)|0,g>||:   1.58e-16
+  Untwisted spectrum (phi=0 deg):   [(0.0, 4), (1.047198, 4), (2.094395, 4), (3.141593, 4), (4.18879, 4), (5.235988, 4)]
+  Untwisted spectrum (phi=120 deg): [(0.0, 4), (1.047198, 4), (2.094395, 4), (3.141593, 4), (4.18879, 4), (5.235988, 4)]  -> IDENTICAL (4 slow modes, gap = 1.047197 = pi/3)
+  Untwisted spectrum (phi=180 deg): [(0.0, 8), (2.094395, 8), (4.18879, 8)]  -> FAILED 4-MODE CONTROL (8 slow modes!)
+  Port-only 6D invariant subspace leak / diff: 1.07e-15
+  10-tick random port-unitary protocol diff:   7.52e-16 -> PASS
+
+[CHECK 2] Two-Tick Return at y = 90 deg (0 vs 3/4; 180 deg = 1) & Turn.md 1-vs-0 Calibration Case
+  phi =   0 deg (D=I)          | p_site = 0.000000 (expected 0.0000) | p_launch = 0.000000
+  phi = 120 deg                | p_site = 0.750000 (expected 0.7500) | p_launch = 0.750000
+  phi = 180 deg (failed ctrl)  | p_site = 1.000000 (expected 1.0000) | p_launch = 1.000000
+  [Calibration Turn.md] y=45 deg: p_A = 0.5000, p_B = 0.5000 | y=90 deg: p_A = 1.0000, p_B = 0.0000
+  [Calibration Turn.md] W_A(0) spectrum: [(0.0, 11), (2.094395, 2), (3.141593, 9), (4.18879, 2)] (odd mults 11, 9 -> excludes conserved qubit!) -> PASS
+
+[CHECK 3] Independent Two-Phase Sweep (y1, y2) & Site-Frequency vs Complex-Amplitude Readout
+  (y1, y2) deg     | phi=0: p_site / p_launch | phi=120: p_site / p_launch | Analytic p_launch(120)
+  -----------------+--------------------------+----------------------------+-----------------------
+  (  0,    0) deg  |  0.0000   /  0.0000      |  0.0000    /  0.0000       |  0.0000
+  (  0,   90) deg  |  0.5000   /  0.0000      |  0.5000    /  0.0000       |  0.0000
+  ( 90,    0) deg  |  0.5000   /  0.0000      |  0.5000    /  0.0000       |  0.0000
+  ( 45,   45) deg  |  0.5000   /  0.0000      |  0.5000    /  0.1875       |  0.1875
+  ( 45,  -45) deg  |  0.0000   /  0.0000      |  0.3750    /  0.1875       |  0.1875
+  ( 90,  -90) deg  |  0.0000   /  0.0000      |  0.7500    /  0.7500       |  0.7500
+  ( 90,   90) deg  |  0.0000   /  0.0000      |  0.7500    /  0.7500       |  0.7500
+  ( 60,  120) deg  |  0.0000   /  0.0000      |  0.5625    /  0.4219       |  0.4219
+
+  Site-frequency degeneracy: D=exp(+i120) -> p=0.7500, D=exp(-i120) -> p=0.7500 (indistinguishable by site count!)
+  Complex-amplitude tomography error ||D_hat - D||_F = 1.93e-15 (requires phase-referenced quadratures) -> PASS
+
+[CHECK 4] Plausible Errors That Fake Distinction under D=I, Quantified Tolerances & Matched Null Test
+  [Error A] Systematic phase offset y1 = y2 = 90 deg + dy under NULL model D=I:
+    dy =  0.0 deg -> p_site(90+dy, 90+dy) = 0.0000 (launch proj = 0.0000) | null (90+dy,-90+dy) = 0.0000
+    dy =  5.0 deg -> p_site(90+dy, 90+dy) = 0.0151 (launch proj = 0.0000) | null (90+dy,-90+dy) = 0.0151
+    dy = 10.0 deg -> p_site(90+dy, 90+dy) = 0.0585 (launch proj = 0.0000) | null (90+dy,-90+dy) = 0.0585
+    dy = 15.0 deg -> p_site(90+dy, 90+dy) = 0.1250 (launch proj = 0.0000) | null (90+dy,-90+dy) = 0.1250
+    dy = 30.0 deg -> p_site(90+dy, 90+dy) = 0.3750 (launch proj = 0.0000) | null (90+dy,-90+dy) = 0.3750
+    dy = 45.0 deg -> p_site(90+dy, 90+dy) = 0.5000 (launch proj = 0.0000) | null (90+dy,-90+dy) = 0.5000
+
+  [Error B] Branch preparation leakage sqrt(1-eps)|+> + sqrt(eps)|-> under NULL model D=I at exact y=90 deg:
+    eps_prep = 0.00 -> p_site(90,90) = 0.0000 | p_site(0,0) = 0.0000
+    eps_prep = 0.02 -> p_site(90,90) = 0.0000 | p_site(0,0) = 0.0000
+    eps_prep = 0.05 -> p_site(90,90) = 0.0000 | p_site(0,0) = 0.0000
+    eps_prep = 0.10 -> p_site(90,90) = 0.0000 | p_site(0,0) = 0.0000
+    eps_prep = 0.25 -> p_site(90,90) = 0.0000 | p_site(0,0) = 0.0000
+    eps_prep = 0.50 -> p_site(90,90) = 0.0000 | p_site(0,0) = 0.0000
+
+  [Key Finding] Max rank-1 launch projection p_launch(y1, y2) under D=I over ALL (y1,y2): 1.92e-34!
+  -> Phase miscalibration dy fakes WHOLE-SITE return (up to 0.50 at dy=45 deg),
+     whereas rank-1 LAUNCH projection stays identically 0 under D=I for ALL phase errors (y1, y2)!
+  [Quantified Tolerance — 12 Total Trials = 6 Signal + 6 Matched (0,0) Null, threshold >=3/6]:
+    Max tolerable false-return rate (p_det + phase + prep) for <=1% FP: p_err <= 0.084
+    Equivalent systematic phase tolerance (whole-site detector):        |dy|  <= 12.10 deg
+    False-negative rate under phi=120 deg at max error budget:          FN    =  8.13% -> PASS
+
+[CHECK 5] Departures from Hidden.md Assumptions — Limits of Reconstruction
+  [Departure A: Relax 8-Mark Support -> Momentum-Dependent D(k) = {I, e^{2pi i/3}I, e^{4pi i/3}I}]
+    One-step launch agreement: EXACT | Unitarity: EXACT | Site return p_site = 0.625000
+    Reconstructed 2x2 matrix D_hat = Z(I+2F)Z has eigenvalues [-0.5-0.j -0.5-0.j]
+    Unitarity defect ||D_hat^dag D_hat - I||_F = 1.060660 (NON-UNITARY -> flags broken 8-mark assumption!)
+
+  [Departure B: Relax Conserved Record Algebra -> D_sr = CNOT_(spin->rec) on P_-]
+    One-step launch agreement: EXACT | Unitarity: EXACT | Site return p_site = 0.250000
+    Reconstructed 2x2 matrix D_hat has ||D_hat^dag D_hat - I||_F = 1.414214 (NON-UNITARY -> flags broken record conservation!)
+
+============================================================================================================
+ALL 5/5 INDEPENDENT R576 PRIORITY-1 CHECKS PASSED.
+============================================================================================================

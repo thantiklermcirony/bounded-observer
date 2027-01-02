@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What a clock can hide · Bounded Observer R590</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f5ed;color:#142d35;font:17px/1.55 system-ui,sans-serif}
+main{width:min(1050px,94%);margin:36px auto 72px}h1,h2,h3,p{margin:0 0 .7em}
+h1,h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.032em;line-height:1.1}
+h1{font-size:clamp(2.5rem,6vw,4.45rem);max-width:16em;margin:.38em 0 .33em}
+h2{font-size:clamp(1.75rem,4vw,2.5rem)}h3{font-size:1.02rem}
+a{color:#00645f;text-underline-offset:.2em}header>p{max-width:53em}
+.eyebrow{font-size:.8rem;font-weight:750;letter-spacing:.135em;text-transform:uppercase;color:#12645c}
+section{border-top:1px solid #c5cbc3;margin:32px 0;padding:26px 0 0}
+.grid{display:grid;grid-template-columns:1fr 1.4fr;gap:22px;align-items:start}
+.pane{background:white;border-radius:16px;padding:22px;border:1px solid #e4e4dc;min-width:0}
+.ink{background:#12353b;color:#fff;border-color:#12353b}.ink .note{color:#d5e6e3}
+label{display:flex;justify-content:space-between;gap:.3em;align-items:center;font-weight:620}
+input[type=range]{width:100%;accent-color:#08766b;margin:13px 0 19px;cursor:pointer}
+input[type=checkbox]{accent-color:#08766b;width:20px;height:20px;flex-shrink:0}
+button{border:1px solid #177268;background:#fafdfb;color:#00564d;border-radius:7px;padding:8px 12px;cursor:pointer;font:600 .9rem system-ui}
+button:hover,button[aria-pressed=true]{background:#08766b;color:white}
+.btns{display:flex;gap:7px;flex-wrap:wrap;margin:5px 0 15px}
+.note,footer{font-size:.9rem;color:#445d63}.note:last-child{margin-bottom:0}
+.bar{height:15px;background:#315058;border-radius:6px;overflow:hidden;margin:7px 0 15px}
+.bar i{display:block;height:100%;background:#82e4c5}.bar.gold i{background:#ffca71}
+.row{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+output,.row strong,.number{font-variant-numeric:tabular-nums}.number{font-size:clamp(1.7rem,4vw,2.4rem);font-weight:650;letter-spacing:-.04em;line-height:1.2;margin:.1em 0 .36em}
+.bright{color:#82e4c5}.goldtext{color:#ffca71}
+figure{margin:14px 0 0}svg{display:block;max-width:100%}
+.steps{display:flex;gap:7px;margin:12px 0}.steps span{height:11px;flex:1;border-radius:3px;background:#315058}.steps .on{background:#82e4c5}
+footer{border-top:1px solid #c5cbc3;padding-top:15px}p,div{overflow-wrap:anywhere}
+@media(max-width:740px){.grid{grid-template-columns:1fr}body{font-size:16px}main{margin:22px auto}.pane{padding:17px}.grid{gap:12px}}
+.bar i{transition:width .15s ease}#bars .bar{height:9px;margin:4px 0 8px}#bars{margin:15px 0 22px}#bars .row{font-size:.91rem}.row strong{flex-shrink:0}output{font-weight:720;color:#036157}label{flex-wrap:wrap}.pane.ink{align-self:stretch}@media(prefers-reduced-motion:reduce){.bar i{transition:none}}.contacts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;margin:11px 0 19px;text-align:center}.contacts div{background:#204850;padding:6px 0;border-radius:6px}.contacts strong{display:block;color:#82e4c5;font-size:1.25rem}.contacts span{font-size:clamp(.58rem,2.9vw,.78rem)}@media(max-width:395px){.contacts{grid-template-columns:repeat(3,minmax(0,1fr))}}.pane.ink .eyebrow{color:#82e4c5}.pane.ink{display:flex;flex-direction:column;justify-content:center}#leak{margin-left:0}#arrival,#need{white-space:nowrap}</style></head><body><main>
+
+<header><div class="eyebrow">Bounded Observer &nbsp; / &nbsp; 590 &nbsp; / &nbsp; Local experiments</div>
+<h1>What a clock can hide</h1>
+<p>One clock. Three different curvatures. Every light echo between stations that set off together can give the same answer. Send one traveller across their paths later and the answers separate.</p>
+<p class="note">Explore the exact mathematical examples below. The controls change a model. They contain no measurements of nature.</p></header>
+<section><div class="eyebrow">01 &nbsp; The missing measurement</div>
+<h2>Change the world. Keep the echo.</h2>
+<div class="grid"><div class="pane">
+<label>Sectional curvature</label><div class="btns" id="choices"><button type="button">−1</button><button type="button">Flat</button><button type="button">+1</button></div>
+<label for="size">Departure time a <output id="aval"></output></label>
+<input id="size" type="range" min="1" max="12" value="4" step="1">
+<label for="err">Angle bias, in microradians <output id="bias"></output></label>
+<input id="err" type="range" min="-10" max="10" value="0">
+<button id="reset" type="button">Clear bias</button>
+<p class="note" style="margin-top:1em">The clock displays <b id="display"></b>. The two original stations separate at rapidity 0.65. A freely falling traveller meets the first at a and the second at 3a.</p>
+</div>
+<div class="pane ink" aria-live="polite">
+<div class="row"><b>Old echo multiplier</b><strong id="echo" class="goldtext"></strong></div>
+<svg viewBox="0 0 435 208" role="img" aria-label="Schematic of two stations leaving O with a later crossing from B to C">
+<g fill="none" stroke="#96bbc0" stroke-width="2"><path d="M62 177V12M62 177L294 12"/></g>
+<path d="M62 132 L264 33" stroke="#ffca71" stroke-width="4" stroke-linecap="round"/>
+<g fill="#82e4c5"><circle cx="62" cy="177" r="5"/><circle cx="62" cy="132" r="5"/><circle cx="264" cy="33" r="5"/></g>
+<g fill="#eef5f4" font-size="15"><text x="15" y="182">O</text><text x="15" y="136">B</text><text x="243" y="23">C</text><text x="72" y="23">Station 1</text><text x="298" y="22">Station 2</text><text x="198" y="139" fill="#ffca71">Later crossing</text><text x="198" y="161" font-size="13">Schematic, no scale</text></g></svg>
+<div class="row"><span>Angle defect</span><strong id="defect"></strong></div>
+<div class="note">Curvature inferred from the crossing</div>
+<div class="number bright" id="estimate"></div>
+<div class="note" id="limit"></div></div></div>
+<p class="note" style="margin-top:16px">Try shrinking a with no bias, then repeat with a fixed bias. The curvature signal shrinks as a². Small triangles trade geometric accuracy for sensitivity to measurement error. <a href="Draft-R590/Triangle.md">Proof and sign convention</a> · <a href="Draft-R590/Radar.md">Three radar fixes instead</a></p>
+</section>
+<section><div class="eyebrow">02 &nbsp; A finite counterexample</div>
+<h2>One clock, two return times</h2>
+<div class="grid"><div class="pane">
+<p>Two stations move together. Each local clock reunites its arms every five steps, enclosing the same four crossings as the four-step rest clock.</p>
+<label for="equal">Use only the fast carrier <input type="checkbox" id="equal"></label>
+<p class="note">Both meters touch a spin three times at each station. Only the choice of carrier changes. Times come from the simulated local contacts.</p>
+</div>
+<div class="pane ink" id="bars" aria-live="polite" style="margin:0">
+<div class="row"><span id="routeA"></span><strong id="a"></strong></div>
+<div class="bar"><i id="ba"></i></div>
+<div class="row"><span id="routeB"></span><strong id="b"></strong></div>
+<div class="bar gold"><i id="bb"></i></div>
+<div class="note">Difference on the returning clock</div>
+<div class="number bright" id="gap"></div>
+<p class="note">One full bar represents 500 laps.</p>
+</div></div>
+<p class="note" style="margin-top:16px"><a href="Draft-R590/Grid.md">How the clock counts</a> · <a href="Draft-R590/grid.txt">Arrival log</a> · <a href="Draft-R590/diamonds.txt">Ideal Aer checks</a></p>
+</section>
+<section><div class="eyebrow">03 &nbsp; A geometry test</div>
+<h2>Price two paths to one deadline</h2>
+<div class="grid"><div class="pane">
+<p>Each price is the ratio of available lead time after and before extending a route. Reverse the extensions and compare the products.</p>
+<label for="speed">Second speed <output id="speedout"></output></label>
+<input type="range" id="speed" min="40" max="100" step="1" value="50">
+<div class="btns"><button type="button" id="same">Match speeds</button><button type="button" id="different">Set ½ speed</button></div>
+</div><div class="pane ink" aria-live="polite">
+<div class="row"><span>First then second</span><strong id="one"></strong></div>
+<div class="row"><span>Second then first</span><strong class="goldtext" id="two"></strong></div>
+<div class="note" style="margin-top:1em">Difference of products</div>
+<div class="number bright" id="delta"></div>
+<div class="note">A difference breaks the proposed common comparison rule. A single tie leaves other directions untested.</div>
+</div></div>
+<p class="note" style="margin-top:16px"><a href="Draft-R590/Cone.md">The square theorem</a> · <a href="Draft-R590/Finite.md">Finite error bounds</a></p></section>
+<footer><a href="Where-we-stand-R590.md">Overview</a> &nbsp; / &nbsp; <a href="Draft-R590/README.md">Full reading order and reproduction</a></footer></main>
+<script>
+const el=id=>document.getElementById(id), txt=(id,x)=>el(id).textContent=x
+let K=1
+function triangle(){
+ const a=+el('size').value/160, b=3*a, d=.65, c=Math.cosh(d),s=Math.sinh(d)
+ const error=+el('err').value
+ const S=K===1?Math.sin:Math.sinh,C=K===1?Math.cos:Math.cosh
+ const warp=x=>K===1?2*Math.tan(x/2):K===-1?2*Math.tanh(x/2):x
+ let def=0
+ if(K){
+   let u=C(a)*C(b)+K*S(a)*S(b)*c,w=Math.sqrt(K*(1-u*u))
+   let beta=Math.acosh((c*C(a)*S(b)-S(a)*C(b))/w)
+   let gamma=Math.acosh((C(a)*S(b)-c*S(a)*C(b))/w)
+   def=d+gamma-beta
+ }
+ let reading=def+error*1e-6,estimate=2*reading/(s*warp(a)*warp(b))
+ Array.from(el('choices').children).forEach((x,i)=>x.setAttribute('aria-pressed',i===K+1))
+ txt('aval',a.toFixed(5));txt('bias',error);txt('display',['2 tanh(t/2)','t','2 tan(t/2)'][K+1])
+ txt('echo',Math.exp(2*d).toFixed(6)+' ×')
+ txt('defect',(reading*1e6).toFixed(3)+' µrad');txt('estimate',estimate.toFixed(6))
+ txt('limit','Absolute error '+Math.abs(K-estimate).toFixed(6)+' at this scale')
+}
+function race(){
+ let same=el('equal').checked, [a,b]=same?[99,99]:[104,479]
+ txt('a',a);txt('b',b);txt('routeA',same?'Fast / fast':'Fast / slow');txt('routeB',same?'Fast / fast':'Slow / fast')
+ el('ba').style.width=a/5+'%';el('bb').style.width=b/5+'%';txt('gap',(b-a)+' laps')
+}
+function square(){
+ const c=el('speed').value/100, e=[1,0], p=[1/8,1/8], q=[1/8,c/8]
+ const cost=(v,x,y)=>1+Math.max(...[-1,1].map(s=>(y[0]+s*y[1]/v)/(x[0]+s*x[1]/v)))
+ const after=w=>[1+w[0],w[1]]
+ let a=cost(1,e,p)*cost(c,after(p),q), b=cost(c,e,q)*cost(1,after(q),p)
+ txt('speedout',c.toFixed(2));txt('one',a.toFixed(7));txt('two',b.toFixed(7));txt('delta',(a-b).toFixed(7))
+}
+Array.from(el('choices').children).forEach((x,i)=>x.onclick=()=>{K=i-1;triangle()})
+el('reset').onclick=()=>{el('err').value=0;triangle()}
+el('size').oninput=el('err').oninput=triangle;el('equal').onchange=race;el('speed').oninput=square
+el('same').onclick=()=>{el('speed').value=100;square()};el('different').onclick=()=>{el('speed').value=50;square()}
+triangle();race();square()
+</script></body></html>

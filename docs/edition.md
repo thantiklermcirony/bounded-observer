@@ -1,4 +1,6 @@
-# What changed through 2 January 2027
+# What changed through 3 January 2027
+
+[R575–R601 · What the reader changes](../papers/reader-2027-01-03/README.md) joins clocks, measurement, gravity and quantum records. [Three comparisons](../papers/reader-2027-01-03/Draft-R601/Signs.md) distinguish six simulated cases. A seventh exposes the limits. [Checks](../proofs/relay601.md) · [Software review](../branches/computing/2027-01-03.md)
 
 [R573–R574 · What returns reveal](../papers/returns-2027-01-02/README.md) connects comparison records to returns on a network. [Four bits and a ruler](../papers/returns-2027-01-02/Draft-R573/paper/Four-Bits-and-a-Ruler.pdf) and [Five ticks](../papers/returns-2027-01-02/Draft-R574/paper/Five-Ticks.pdf) include 25 calculation transcripts, an additional ideal circuit simulation and [65 supporting Lean declarations](../proofs/relay574.md). The [study registry](../registry/studies-R574.json) indexes the written proofs and replay files.
 

@@ -1,0 +1,56 @@
+==============================================================================================================
+AGENT 3 INDEPENDENT VERIFICATION — R576 PRIORITY 2: BLINDED FOUR-COPY READOUT (5-SPIN COMPASS MODEL)
+==============================================================================================================
+
+[CHECK 1] Exact k = 1, 2, 3 Copy Indistinguishability (Batch-Averaged Conditional States)
+  k = 1 copies: max_z ||bar_rho_S^(k) - bar_rho_D^(k)||_F = 0.00e+00 -> Exact 50.0000% ceiling
+  k = 2 copies: max_z ||bar_rho_S^(k) - bar_rho_D^(k)||_F = 1.42e-16 -> Exact 50.0000% ceiling
+  k = 3 copies: max_z ||bar_rho_S^(k) - bar_rho_D^(k)||_F = 7.49e-17 -> Exact 50.0000% ceiling
+  PASS
+
+[CHECK 2] Exact 4-Copy Conditional Trace Norms & Analytic Scores for All Four Blinded Decoders
+  Flag Class       | Count | Helstrom Scaled ||Delta_z||_1 | 2-Bell Scaled L1 | 2-Bell Fraction
+  -----------------+-------+-------------------------------+------------------+----------------
+  all_equal        |     2 |                      288.0000 |         288.0000 |         100.00%
+  three_one        |     8 |                        0.0000 |           0.0000 |         100.00%
+  two_two_like     |     2 |                      160.0000 |          96.0000 |          60.00%
+  two_two_crossed  |     4 |                      160.0000 |          96.0000 |          60.00%
+
+  Strength | 4-Prod X (local) | Best Separate | Two Fixed Bell (2 CNOT) | Collective Optimum
+  ---------+------------------+---------------+-------------------------+-------------------
+  a = 0.4  |       50.213333% |    50.360000% |              50.480000% |         50.640000%
+  a = 0.5  |       50.520833% |    50.878906% |              51.171875% |         51.562500%
+  PASS
+
+[CHECK 3] Mandatory Negative Controls (Zero Label Leakage, Exact Analytic Probabilities at a = 0.4)
+  Negative Control 1 (Redraw axes & signs every copy): 2-Bell = 50.000000% | Collective = 50.000000%
+  Negative Control 2 (Redraw signs every copy):        2-Bell = 50.000000% | Collective = 50.000000%
+  Negative Control 3 (Shuffled outer flags z_r):       2-Bell = 50.000000% | Collective = 50.000000%
+  PASS
+
+[CHECK 4] Exact Noise Thresholds Where Joint/Collective Advantage Disappears vs Local 50.36% Benchmark (a = 0.4)
+  [Model A: Independent Bell-Label Survival v]
+    2-Bell beats ideal local 50.36% iff v > sqrt(3)/2 = 0.866025 (per-pair error < 13.40%)
+
+  [Model B: Two-Qubit Depolarizing CNOT Error p_2Q (Local = 0 CNOTs, 2-Bell = 2 CNOTs, Collective = 2/5 CNOTs)]
+    p_2Q   | Local (0 CNOT) | 2-Bell (2 CNOT) | Collective (2/5 CNOT) | Winner
+    -------+----------------+-----------------+-----------------------+------------
+     0.000 |       50.3600% |        50.4800% |              50.6400% | Collective
+     0.010 |       50.3600% |        50.4704% |              50.6156% | Collective
+     0.050 |       50.3600% |        50.4332% |              50.5261% | Collective
+     0.100 |       50.3600% |        50.3888% |              50.4306% | Collective
+     0.134 |       50.3600% |        50.3600% |              50.3748% | Collective
+     0.150 |       50.3600% |        50.3468% |              50.3509% | Local
+     0.200 |       50.3600% |        50.3072% |              50.2847% | Local
+
+    -> 2-Bell loses advantage over Local (50.36%) above:        p_2Q^crit = 13.40%
+    -> Collective loses advantage over Local (50.36%) above:    p_2Q^crit = 14.38%
+    -> 2-Bell (2 CNOTs) BEATS Collective (5 CNOTs) above:       p_2Q      = 15.66%
+
+  [Model C: Shared Outer Readout Flip eta=0.02 & Central Depol kappa=0.95]
+    Effective strength a' = a*kappa*(1-2*eta)^2 = 0.350208 -> quartic retention (a'/a)^4 = 58.76%
+    2-Bell edge drops from 0.4800% to 0.2820%; Collective edge drops from 0.6400% to 0.3760% -> PASS
+
+==============================================================================================================
+ALL 4/4 INDEPENDENT R576 PRIORITY-2 CHECKS PASSED.
+==============================================================================================================

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What a pair cannot see · Bounded Observer</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f3ec;color:#132e34;font:17px/1.52 "Segoe UI",sans-serif}
+main{max-width:964px;margin:auto;padding:32px 24px 70px}header{display:flex;justify-content:space-between;border-bottom:1px solid #bbc9c4;padding-bottom:12px;font-size:12px;letter-spacing:2px;font-weight:700}h1,h2{font:normal clamp(33px,5vw,56px)/1.06 Georgia;margin:22px 0 12px;letter-spacing:-.025em}h2{font-size:30px}p{margin:10px 0 18px;max-width:78ch}
+.dark{border-radius:16px;background:#10343b;color:#fff;padding:22px 32px;margin-top:24px}svg{width:100%;display:block;max-height:250px}
+label{display:flex;align-items:center;gap:18px}output{font-variant-numeric:tabular-nums;white-space:nowrap}#deg{font-size:22px;width:58px;color:#ffbf8a}input{flex:1;min-width:50px;accent-color:#ffbf8a}
+button{cursor:pointer;border:1px solid #668e90;color:white;background:transparent;border-radius:24px;padding:7px 15px;font:inherit;font-size:14px}button:hover,button:focus{background:#2a5962}.buttons{display:flex;justify-content:center;gap:10px;margin:12px 0}.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;margin:24px 0}.grid div{border-top:2px solid #74938d; padding-top:10px}
+strong{display:block;font-size:27px;font-weight:600;line-height:1.3}small{font-size:14px;color:#406267}#bar{height:7px;background:#abdcd3;border-radius:9px;margin:9px 0;width:100%}.box{padding:20px 24px;background:white;border:1px solid #e1e1d9;border-radius:15px}summary{cursor:pointer;font-weight:600}a{color:#116862}
+@media(max-width:600px){main{padding:20px 14px}.dark{padding:16px 12px}.grid{grid-template-columns:1fr;gap:12px}header{font-size:10px;letter-spacing:1px}label{gap:8px;font-size:14px}button{padding:6px 9px}}
+</style>
+<main><header><span>BOUNDED OBSERVER</span><span>FIVE-QUBIT MODEL &nbsp; / &nbsp; 01</span></header>
+<h1>What a pair cannot see</h1>
+<p>Two groups of three share one member. Each group has a pattern of the same strength. Rotate the right group’s pattern at the shared member. Which readings can tell that anything changed?</p>
+<section class="dark">
+<svg viewBox="0 0 760 212" role="img" aria-label="Two overlapping groups of three qubits, with a fixed vertical axis and a rotating orange axis on the middle qubit">
+<rect x="16" width="438" y="41" height="133" rx="66" fill="#71e2d2" fill-opacity=".09" stroke="#71e2d2" stroke-width="2"/>
+<rect x="306" width="438" y="41" height="133" rx="66" fill="#ffb579" fill-opacity=".09" stroke="#ffb579" stroke-width="2"/>
+<g font-size="18" font-family="Segoe UI, sans-serif" text-anchor="middle"><text x="155" y="25" fill="#71e2d2">Left pattern</text><text x="605" y="25" fill="#ffb579">Right pattern</text>
+<text x="380" y="202" fill="#dae9e3">Shared qubit</text></g>
+<path d="M82 108H675" stroke="#abcac6" stroke-dasharray="4 8" stroke-width="2"/>
+<g fill="#10343b" stroke-width="2"><circle cx="90" cy="108" r="26" stroke="#71e2d2"/><circle cx="220" cy="108" r="26" stroke="#71e2d2"/><circle cx="540" cy="108" r="26" stroke="#ffb579"/><circle cx="670" cy="108" r="26" stroke="#ffb579"/><circle cx="380" cy="108" r="53" stroke="#d6dacc"/></g>
+<g text-anchor="middle" font-size="22" fill="#fff"><text x="90" y="115">1</text><text x="220" y="115">2</text><text x="540" y="115">4</text><text x="670" y="115">5</text></g>
+<path stroke="#71e2d2" stroke-width="7" d="M380 61V155"/><g id="needle"><path d="M380 151V69" stroke="#ffb579" stroke-width="4"/><path d="M380 61l-8 16h16z" fill="#ffb579"/></g>
+<circle cx="380" cy="108" r="6" fill="#fff"/></svg>
+<label>Relative angle <input id="slider" type="range" min="0" max="180" value="90"><output id="deg">90°</output></label>
+<div class="buttons"><button data-v="0">Aligned</button><button data-v="90">Right angle</button><button data-v="180">Reversed</button></div>
+</section>
+<div class="grid"><div>Single and pair states<strong>15 unchanged</strong><small>Even complete one- and two-qubit data agree.</small></div>
+<div>Group purities<strong>31 unchanged</strong><small>Every nonempty group keeps its own score for mixedness.</small></div>
+<div>Order sensitivity<strong><output id="score">0.35896</output></strong><div id="bar"></div><small>How much the two local descriptions fail to commute.</small></div></div>
+<p id="reading"></p>
+<div class="box"><h2 style="margin-top:0">Now hide the compass</h2>
+<p>In a separate guessing game the two patterns use either the same axis or different axes, equally likely. Choose from X, Y and Z and toss an independent coin for each direction. Keep that choice fixed while preparing a batch of identical copies. Reveal none of it to the player.</p>
+<p><b>Best possible chance of a correct guess in one batch</b></p>
+<p>One, two or three copies &nbsp; <b>50.00%</b><br>Four copies &nbsp; <b>50.64%</b></p>
+<p>The fourth copy makes a small advantage possible. If every copy gets a fresh hidden orientation, even that advantage disappears. This is a calculated limit for this game. No hardware run was involved.</p></div>
+<details style="margin-top:24px"><summary>How the calculation works</summary><p>Each five-spin state is (I + 0.4 A + 0.4 B) / 32. A = XXXII and B = II(cos θ X + sin θ Z)XX. We compare the negative matrix logarithms of the two reduced triple states on their shared space. The normalized size of their commutator is 2 atanh(0.4)² |sin θ|. The independent triple readout IIXXX is 0.4 cos θ. The compass illustrates correlation axes, not literal spin directions.</p><p><a href="README.md">Audit and derivation</a> · <a href="four.py">Exact check</a> · <a href="blind.py">Spin calculations</a></p></details>
+<script>
+const el=id=>document.getElementById(id);
+function update(v){
+let t=v*Math.PI/180, s=Math.abs(Math.sin(t)), x=.4*Math.cos(t);
+el('slider').value=v;el('deg').value=v+'°';el('needle').setAttribute('transform','rotate('+v+' 380 108)');
+el('score').value=(2*Math.atanh(.4)**2*s).toFixed(5);el('bar').style.width=(100*s)+'%';
+el('reading').textContent=(v==180?'At 180° the patterns commute again. The order test cannot distinguish a reversal. ':v==0?'The two patterns agree on their shared axis. ':v==90?'The order test is strongest here. ':'The order test responds to the relative angle. ')+'A simpler three-qubit reading along a known axis gives '+x.toFixed(3)+'. Try all three presets.';
+}
+el('slider').oninput=e=>update(+e.target.value);document.querySelectorAll('button').forEach(b=>b.onclick=()=>update(+b.dataset.v));update(90);
+</script></main></html>

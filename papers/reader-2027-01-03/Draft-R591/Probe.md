@@ -1,0 +1,105 @@
+# The local stresses that one scalar field can supply
+
+**R591 · Source theorem on a fixed smooth four-dimensional Lorentzian background**
+
+[Einstein implication](Response.md) · [Metric upper bound](Local.md) · [Exact coefficient checks](pulse.py) · [Numbers](pulse.txt) · [Quantum version](Signs.md)
+
+How much can one wave reveal? Even a single real scalar has many possible preparations. Take linear combinations of the **differences of results** of separate trials. The result below concerns this span. It does not require negative energy beams or a single classical state with a freely chosen stress tensor.
+
+## Theorem
+
+Let the metric have signature $(+---)$ and the curvature convention in [R590](../Draft-R590/Gravity.md), with $\Box=\nabla^a\nabla_a$. Use the real scalar equation and stress
+
+```math
+ (\Box+\mu^2-\zeta\,\mathrm{Scal})u=0,
+```
+
+$$
+ T_{ab}(u)=\nabla_a u\nabla_b u-\tfrac12 g_{ab}[(\nabla u)^2-\mu^2u^2]
+ +\zeta(g_{ab}\Box-\nabla_a\nabla_b+G_{ab})u^2.
+$$
+The sign of the curvature term is tied to the displayed stress. The equation gives $\nabla^aT_{ab}=0$ and
+
+```math
+ \mathrm{tr}\,T=\mu^2u^2+(3\zeta-\tfrac12)\Box(u^2).
+```
+
+For the divergence, the commutator on the gradient gives $`-\mathrm{Ric}_{ab}\nabla^a u^2`$ from the two derivative terms in the improvement. Adding the Einstein term leaves $`-\tfrac12\mathrm{Scal}\,\partial_b u^2`$. The trace follows by the product rule. Here $\mu^2\ge0$ and $\zeta$ is fixed. The minimally coupled case has $\zeta=0$.
+
+Write $C_j=\binom{j+3}{3}$ for $j\ge0$, zero otherwise. At an event retain Taylor coefficients through degree $n$ in normal coordinates. Project the stress to its trace-free part with the actual background metric throughout. The dimension of the span over smooth local solutions is exactly
+
+```math
+ \begin{cases}
+ 10\binom{n+4}{4}-4\binom{n+3}{4}-1,& \zeta\ne1/6\ \text{or}\ \mu^2>0,\\
+ 9\binom{n+4}{4}-4\binom{n+3}{4},& \zeta=1/6,\ \mu=0 .
+ \end{cases}
+```
+
+Thus the minimally coupled scalar already reaches the entire projection of the conserved stress jets. A conformally coupled **massive** scalar does too. The massless conformal field misses $\binom{n+4}{4}-1$ dimensions. The result holds at any finite order. Curvature, the mass and the coupling need not be small.
+
+A jet is only a finite list of derivatives. All single-field trials are ordinary local Cauchy solutions. Only their quadratic stresses are combined afterwards. See [Fewster and Osterbrink](https://arxiv.org/abs/gr-qc/0606009) for context on the non-minimal scalar stress and [Bär](https://arxiv.org/abs/1310.0738) on hyperbolic equations. We use the local smooth Cauchy theorem on a small globally hyperbolic neighbourhood.
+
+## 1. The target spaces
+
+Raise the two stress indices in the following linear algebra. On degree $j$ homogeneous symmetric tensors the flat divergence has rank $4C_{j-1}$, including on trace-free inputs. Its transpose multiplies a covector polynomial $A$ by the coordinate covector $z$ and symmetrizes, with trace projection if appropriate. If $z\otimes A+A\otimes z=b g$, rank at a nonzero $z$ forces $b=0$, then $A=0$. Thus the transpose is injective. Use the factorial pairing of polynomials with derivatives at zero. Curved connection and trace terms leave the diagonal degree counts unchanged by triangular elimination in a local frame.
+
+The space of full conserved jets has dimension $10\binom{n+4}4-4\binom{n+3}4$. A pure trace tensor in that space has the form $f g$, where the derivatives of $f$ through degree $n$ other than its value vanish. Projection therefore loses exactly one dimension. A stress that is already trace-free and conserved has the second dimension in the theorem. These are upper bounds for the two cases.
+
+We need two elementary spanning facts. At each degree $j$, tensors
+
+```math
+ S\,(z\cdot x)^j,\qquad z_a S^{ab}=0,
+```
+
+for **timelike** $z$ span the divergence-free homogeneous tensors. Imposing also $`\mathrm{tr}\,S=0`$ gives the trace-free divergence-free space. To prove this, let a symmetric covariant polynomial $M(z)$ annihilate all these tests. At each timelike $z$ one must have
+$$
+ M=z\otimes A+A\otimes z
+ \quad\text{or respectively}\quad
+ M=z\otimes A+A\otimes z+b g .
+$$
+The displayed coefficient matrix has full column rank for every nonzero $z$, even over any field extension of the reals, by the rank argument above. Solvability on an open set implies all relevant augmented minors vanish identically. Hence there is a unique rational-function solution. It has polynomial entries. Indeed no irreducible polynomial divides all maximal minors, since reducing modulo such a polynomial and passing to its fraction field would leave a nonzero $z$ with deficient rank. At least one coordinate survives that reduction. Cramer's rule using any nonvanishing minor excludes every denominator factor. Homogeneity now gives $\deg A=j-1$ and $\deg b=j$ when present. These are precisely the annihilators generated by divergence and, where imposed, trace. This proves both statements, also for $j=0$ with $A=0$.
+
+## 2. Products of free solutions
+
+Use polarization $T[u,v]=(T(u+v)-T(u-v))/4$ and the same convention for $u^2$. For null covectors $p,q$ and nonnegative integers $r,s$ choose solutions with leading terms $(p\cdot x)^r/r!$ and $(q\cdot x)^s/s!$. These homogeneous terms solve the flat wave equation. Prescribe their spatial data and first time derivatives with a cutoff equal to one near the event. Solving recursively for the second and higher time derivatives shows that all lower orders vanish and the requested leading terms hold. This includes constants and linear terms.
+
+Fix $j\ge0$, put $z=p+q$ timelike, and add the polarized results over all $r+s=j+2$. The product $uv$ has leading term $(z\cdot x)^{j+2}/(j+2)!$. The stress has no terms below degree $j$, at which it equals $(z\cdot x)^j/j!$ times
+
+```math
+ S_{ab}=\tfrac12(p_aq_b+q_ap_b-g_{ab}\,p\cdot q)
+             +\zeta(g_{ab}z^2-z_a z_b).
+```
+
+All terms omitted have higher degree. The construction is an identity among polynomials and assumes no plane waves in a curved region.
+
+In the rest frame of $z$ take $p=(E,E v)$, $q=(E,-E v)$ with $v$ a unit spatial vector and $E>0$. The temporal entries of $S$ vanish and its spatial block is
+$$
+ E^2\big[(1-4\zeta)I-vv^\top\big].
+$$
+Differences span the five trace-free spatial matrices. The average over three orthogonal axes is $E^2(2/3-4\zeta)I$. Thus all six transverse tensors occur unless $\zeta=1/6$. The axes and the three normalized pairwise sums suffice. This explains the loss in [the harmonic test](Beams.md).
+
+For nonconformal coupling use section 1 at each degree. Having matched a full conserved jet through degree $j-1$, its residual at degree $j$ is flat divergence-free. It can now be matched without modifying earlier coefficients. For massless conformal coupling the same induction uses the five-dimensional trace-free transverse spaces. These arguments prove all except the massive conformal case.
+
+## 3. The mass restores precisely the lost directions
+
+Let $\zeta=1/6$ and $\mu^2>0$. Keep the **pair** of outputs $T^\circ$ through degree $n$ and $U=u^2$ through degree $n+2$, extended by linearity over polarized trials. The differential condition on this pair through degree $n-1$ is
+$$
+ \nabla^a T^\circ_{ab}=-(\mu^2/4)\partial_b U.
+$$
+For any prescribed full conserved jet take its trace divided by $\mu^2$ as $U$ through order $n$, and extend the two unused degrees arbitrarily.
+
+The coefficients $U_0,U_1$ are freely generated using pairs of constant and linear leading solutions. They may generate other outputs, which will be corrected in order. At step $j\ge0$ assume $T^\circ$ is matched through $j-1$ and $U$ through $j+1$. The residual trace-free stress of degree $j$ must be flat divergence-free since the right side agrees through degree $j-1$. The preceding $r+s=j+2$ tests allow us to match this stress **and** $U_{j+2}$ independently. At fixed $z$ the difference of two directions gives the trace-free part with zero product at order $j+2$. The average over three axes gives zero stress at degree $j$ with product $(z\cdot x)^{j+2}/(j+2)!$. Powers from the open timelike set span every homogeneous scalar polynomial by polynomial uniqueness. All earlier coefficients remain intact. This proves the induction and hence the theorem.
+
+Counting only the leading interference pattern at a single frequency loses one direction for conformal coupling. Keeping lower-order information recovers it for every nonzero mass. This is a rank result. The construction divides by $\mu^2$ and need not be robust for small mass.
+
+## 4. A finite menu and a separate check
+
+For a fixed order choose a basis of the two Cauchy polynomials of degrees at most $N=n+2$ and $N-1$. Its dimension is
+$$
+ D=\binom{N+3}3+\binom{N+2}3 .
+$$
+Basis preparations and their pairwise sums suffice, at most $D(D+1)/2$ real scalar preparations. This follows from polarization and the linear Cauchy equation. There is no assumption that every coefficient is directly or accurately readable.
+
+[The independent test](pulse.py) propagates flat monomial Cauchy data by the wave equation. It forms the off-diagonal entries and three sums of spatial and temporal diagonals, eliminating the pure trace. Gaussian elimination modulo 1009 gives lower bounds on the real ranks since the small factorial denominators are invertible. At degree five the massless conformal result is 854, the massive conformal and minimal results are 979. The analytic dimensions above separately give the upper bounds. The script also checks two companion-field counting formulas.
+
+This theorem concerns available input data on a background. [The response theorem](Response.md) says precisely what it would take for those data to remain admissible when the geometry itself responds.

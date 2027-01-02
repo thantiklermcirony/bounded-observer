@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What a single reading can miss · R592</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f5ed;color:#142d35;font:17px/1.55 system-ui,sans-serif}
+main{width:min(1050px,94%);margin:36px auto 72px}h1,h2,h3,p{margin:0 0 .7em}
+h1,h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.032em;line-height:1.1}
+h1{font-size:clamp(2.5rem,6vw,4.45rem);max-width:16em;margin:.38em 0 .33em}
+h2{font-size:clamp(1.75rem,4vw,2.5rem)}h3{font-size:1.02rem}
+a{color:#00645f;text-underline-offset:.2em}header>p{max-width:53em}
+.eyebrow{font-size:.8rem;font-weight:750;letter-spacing:.135em;text-transform:uppercase;color:#12645c}
+section{border-top:1px solid #c5cbc3;margin:32px 0;padding:26px 0 0}
+.grid{display:grid;grid-template-columns:1fr 1.4fr;gap:22px;align-items:start}
+.pane{background:white;border-radius:16px;padding:22px;border:1px solid #e4e4dc;min-width:0}
+.ink{background:#12353b;color:#fff;border-color:#12353b}.ink .note{color:#d5e6e3}
+label{display:flex;justify-content:space-between;gap:.3em;align-items:center;font-weight:620}
+input[type=range]{width:100%;accent-color:#08766b;margin:13px 0 19px;cursor:pointer}
+input[type=checkbox]{accent-color:#08766b;width:20px;height:20px;flex-shrink:0}
+button{border:1px solid #177268;background:#fafdfb;color:#00564d;border-radius:7px;padding:8px 12px;cursor:pointer;font:600 .9rem system-ui}
+button:hover,button[aria-pressed=true]{background:#08766b;color:white}
+.btns{display:flex;gap:7px;flex-wrap:wrap;margin:5px 0 15px}
+.note,footer{font-size:.9rem;color:#445d63}.note:last-child{margin-bottom:0}
+.bar{height:15px;background:#315058;border-radius:6px;overflow:hidden;margin:7px 0 15px}
+.bar i{display:block;height:100%;background:#82e4c5}.bar.gold i{background:#ffca71}
+.row{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+output,.row strong,.number{font-variant-numeric:tabular-nums}.number{font-size:clamp(1.7rem,4vw,2.4rem);font-weight:650;letter-spacing:-.04em;line-height:1.2;margin:.1em 0 .36em}
+.bright{color:#82e4c5}.goldtext{color:#ffca71}
+figure{margin:14px 0 0}svg{display:block;max-width:100%}
+.steps{display:flex;gap:7px;margin:12px 0}.steps span{height:11px;flex:1;border-radius:3px;background:#315058}.steps .on{background:#82e4c5}
+footer{border-top:1px solid #c5cbc3;padding-top:15px}p,div{overflow-wrap:anywhere}
+@media(max-width:740px){.grid{grid-template-columns:1fr}body{font-size:16px}main{margin:22px auto}.pane{padding:17px}.grid{gap:12px}}
+.bar i{transition:width .15s ease}#bars .bar{height:9px;margin:4px 0 8px}#bars{margin:15px 0 22px}#bars .row{font-size:.91rem}.row strong{flex-shrink:0}output{font-weight:720;color:#036157}label{flex-wrap:wrap}.pane.ink{align-self:stretch}@media(prefers-reduced-motion:reduce){.bar i{transition:none}}.contacts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;margin:11px 0 19px;text-align:center}.contacts div{background:#204850;padding:6px 0;border-radius:6px}.contacts strong{display:block;color:#82e4c5;font-size:1.25rem}.contacts span{font-size:clamp(.58rem,2.9vw,.78rem)}@media(max-width:395px){.contacts{grid-template-columns:repeat(3,minmax(0,1fr))}}.pane.ink .eyebrow{color:#82e4c5}.pane.ink{display:flex;flex-direction:column;justify-content:center}#leak{margin-left:0}#arrival,#need{white-space:nowrap}.row{flex-wrap:wrap}.row strong{font-size:1.06rem}.row{margin:.25em 0 .55em}.number{overflow-wrap:normal}button:disabled{opacity:.5}svg{width:100%}.note{margin:.75rem 0}input[type=range]{min-width:0}</style></head><body><main>
+
+<header><div class="eyebrow">Bounded Observer &nbsp; / &nbsp; R592 &nbsp; / &nbsp; Local experiments</div>
+<h1>What can a single reading miss?</h1>
+<p>Try three ways of hiding a difference. Keep the energy fixed, make two signals arrive together, or let a wave pass one small receiver. These calculations illustrate different mathematical models.</p>
+<a href="Where-we-stand-R592.md">Research overview</a> &nbsp; · &nbsp; <a href="Draft-R592/README.md">Proofs and assumptions</a></header>
+<section><div class="eyebrow">01 &nbsp; · &nbsp; Initial conditions</div>
+<h2>Same energy. Opposite beginnings.</h2>
+<div class="grid"><div class="pane"><label for="energy">Squared field amplitude <output id="s"></output></label>
+<input id="energy" type="range" min="0" max="199" value="150">
+<div class="btns"><button id="lower">Contract</button><button id="balance">Balance</button><button id="upper">Expand</button></div>
+<p>Initial radius 1, expansion 0, density 3 and momentum 0. The other fields return the energy needed to vary this one.</p>
+<p class="note"><a href="Draft-R592/Constraints.md">Closed universe example · §4</a></p></div>
+<div class="pane ink" aria-live="polite"><div class="row"><span>Initial pressure</span><strong id="pr"></strong></div>
+<div class="row"><span>Initial acceleration</span><strong class="bright" id="acc"></strong></div>
+<svg viewBox="0 0 420 95" role="img" aria-label="Signed acceleration, negative at left and positive at right">
+<path d="M14 40H406 M210 16V64" stroke="#9fb9bb" stroke-width="2"/><path id="arrow" stroke="#82e4c5" stroke-linecap="round" stroke-width="9"/>
+<g fill="white" font-size="14"><text x="14" y="86">−0.5</text><text x="205" y="86">0</text><text x="373" y="86">+0.5</text></g></svg>
+<div id="dir" class="number"></div><p class="note">This is the initial acceleration only. Zero does not guarantee a static universe.</p></div></div></section>
+<section><div class="eyebrow">02 &nbsp; · &nbsp; Timing</div><h2>A tie at the finish</h2>
+<div class="grid"><div class="pane">
+<label for="amp">Speed variation <output id="ampV"></output></label><input type="range" min="0" max="90" value="50" id="amp">
+<label for="redshift">Source redshift <output id="z"></output></label><input type="range" min="1" max="200" value="50" id="redshift">
+<p>Choose a wave that travels faster than light for half the path and slower for the other half, in the logarithmic time coordinate of this coasting model.</p>
+<p class="note">An illustrative speed profile. <a href="Draft-R592/Sky.md">See the timing bound · §4</a></p></div>
+<div class="pane ink"><div class="row"><span>Local speed relative to light</span></div>
+<svg viewBox="0 0 420 168" role="img" aria-label="The tensor speed oscillates around light speed">
+<path d="M38 14V142H400 M38 78H400" stroke="#9fb9bb" stroke-dasharray="4,3" fill="none"/><path id="curve" stroke="#ffca71" fill="none" stroke-width="3"/>
+<g fill="white" font-size="14"><text x="14" y="20">2</text><text x="14" y="83">1</text><text x="14" y="146">0</text><text x="38" y="162">Today</text><text x="350" y="162">Source</text></g></svg>
+<div class="row"><span>Arrival difference</span><strong>0 seconds</strong></div>
+<p class="note">Response at emission relative to today</p><div class="number goldtext" id="ratio"></div>
+<p class="note">Simultaneous emission and common endpoints. No observational data fitted.</p></div></div></section>
+<section><div class="eyebrow">03 &nbsp; · &nbsp; Local receiver</div><h2>How much of a wave is enough?</h2>
+<div class="grid"><div class="pane"><label for="ticks">Collected ticks <output id="k"></output></label><input type="range" min="1" max="32" value="16" id="ticks">
+<label for="delta">Common tuning error <output id="v"></output></label><input type="range" min="0" max="200" value="0" id="delta">
+<div class="btns"><button id="exact">Tune exactly</button><button id="zero">First zero</button><button id="all">Full pass</button></div>
+<label for="scramble">Independent phase shifts<input type="checkbox" id="scramble"></label>
+<p class="note">One pass of 32 bins, one decision at the chosen time. Tuning error is the phase mismatch in cycles across the collected bins. <a href="Draft-R592/Collector.md">Receiver proof</a></p></div>
+<div class="pane ink" aria-live="polite"><div class="row">Optimal decision from retained memory</div><div class="number bright" id="hit"></div>
+<div class="bar"><i id="bar"></i></div><div class="row"><span>Retained intensity per rail</span><strong id="eta"></strong></div>
+<div class="row"><span>Random guess</span><strong>50%</strong></div>
+<p class="note" id="remark"></p></div></div></section>
+<footer>Mathematical illustrations &nbsp; · &nbsp; <a href="R592-replay.txt">Verification log</a> &nbsp; · &nbsp; <a href="Draft-R592/Collector.md">Ideal simulation assumptions</a></footer></main>
+<script>
+const el=id=>document.getElementById(id), val=id=>Number(el(id).value), txt=(id,s)=>el(id).textContent=s
+function gravity(){
+ let s=val('energy')/100, a=(s-1)/2
+ txt('s',s.toFixed(2));txt('pr',(-s).toFixed(2));txt('acc',a.toFixed(3))
+ txt('dir',a<0?'Starts contracting':a>0?'Starts expanding':'Zero initial acceleration')
+ el('arrow').setAttribute('d','M210 40H'+(210+390*a));el('arrow').setAttribute('stroke',a<0?'#ffca71':'#82e4c5')
+}
+function sky(){
+ let d=val('amp')/100,z=val('redshift')/100
+ txt('ampV','±'+val('amp')+'%');txt('z',z.toFixed(2))
+ let points=Array.from({length:241},(_,i)=>(38+362*i/240)+' '+(78-64*d*Math.sin(Math.PI*i/120)))
+ el('curve').setAttribute('d','M'+points.join('L'))
+ txt('ratio',(100*Math.pow(1+z,-d*d/2)).toFixed(5)+'%')
+}
+function read(){
+ let k=val('ticks'),d=val('delta')/100, s=el('scramble').checked
+ if(k===1){d=0;el('delta').value=0}
+ el('delta').disabled=el('zero').disabled=k===1
+ let eta=d===0?k/32:d%1===0?0:Math.sin(Math.PI*d)**2/(32*k*Math.sin(Math.PI*d/k)**2)
+ if(k===2&&d===2)eta=k/32
+ let p=50+(s?0:50*eta*eta*(eta+Math.SQRT2*(1-eta)))
+ txt('k',k+' / 32');txt('v',d.toFixed(2));txt('eta',(100*eta).toFixed(3)+'%');txt('hit',p.toFixed(5)+'%')
+ el('bar').style.width=p+'%'
+ txt('remark',s?'Independent averaging erases the relative sign.':k===1?'One bin is insensitive to a phase slope.':eta===0?'The stored amplitudes cancel. The discarded bins carry the evidence.':d===0?'The tuned port keeps all the sign information available in this prefix.':'A mismatch can send sign information into the discarded bins.')
+}
+for (let [f,ids] of [[gravity,['energy']],[sky,['amp','redshift']],[read,['ticks','delta','scramble']]]){
+ ids.forEach(id=>el(id).oninput=f);f()
+}
+for (let [id,n] of [['lower',0],['balance',100],['upper',150]])el(id).onclick=()=>{el('energy').value=n;gravity()}
+el('exact').onclick=()=>{el('delta').value=0;read()}
+el('zero').onclick=()=>{el('delta').value=100;read()}
+el('all').onclick=()=>{el('ticks').value=32;el('scramble').checked=false;el('delta').value=0;read()}
+</script></body></html>

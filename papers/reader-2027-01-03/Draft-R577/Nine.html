@@ -1,0 +1,54 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Nine hidden rules · R577</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f2e9;color:#102f36;font:16px/1.48 system-ui,sans-serif}main{width:min(960px,93%);margin:auto;padding:24px 0 44px}
+header,.pair{display:flex;gap:16px;align-items:center;justify-content:space-between}header,.ey{font:600 12px/1.3 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.12em}header{border-bottom:1px solid #91a6a7;padding-bottom:14px}h1,h2{font:normal clamp(35px,5.2vw,59px)/1.06 Georgia,serif;letter-spacing:-.04em;margin:24px 0 12px}h2{font-size:clamp(27px,4.4vw,37px)}p{margin:.6em 0;max-width:78ch}button{font:inherit;padding:7px 13px;cursor:pointer;color:inherit;background:transparent;border:1px solid #879d99;border-radius:8px}button:hover,button:focus-visible{outline:3px solid #efa76e;outline-offset:1px}button:focus-visible,input:focus-visible{outline:3px solid #bf6240}
+.panel{display:grid;grid-template-columns:1fr 1.25fr;gap:32px;padding:26px;background:#102f36;color:#fffefa;border-radius:14px;margin:23px 0 15px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0}
+.grid button{font-size:14px;line-height:1.4;background:#1f444b;border-color:#527076;padding:8px 2px;min-height:64px}.grid button[aria-pressed=true]{background:#8fe6cb;color:#112f35;font-weight:700}
+.ey,.panel a{color:#8fe6cb}.grid small{display:block;font-size:11px;opacity:.9}.panel p{font-size:14px;color:#d8e8e9}output{font:normal 23px/1.45 Georgia,serif}
+.line{margin:13px 0 18px}.line label{font-size:14px}.track{height:9px;border-radius:8px;background:#3b5960;overflow:hidden;margin-top:4px}.track b{height:100%;display:block;background:#8fe6cb}.line:nth-of-type(3) b{background:#ffbc87}
+#read{padding:12px 0;border-top:1px solid #527076}
+.bar{border:1px solid #d4d4ca;border-radius:14px;padding:20px;background:#fffefa;margin:20px 0}a{color:#165765}svg{width:100%;display:block}input{width:100%;accent-color:#156c65;cursor:pointer;margin:12px 0}.buttons{display:flex;flex-wrap:wrap;gap:9px}footer{font-size:14px;color:#37565d}a:focus-visible{outline:3px solid #c07e56}
+@media(max-width:660px){.panel{grid-template-columns:auto;padding:16px;gap:12px}header{font-size:10px}.grid button{min-height:48px}.bar{padding:12px}.pair{gap:6px}}
+</style>
+<main><header><span>Bounded Observer</span><span>R577 &nbsp; / &nbsp; Model experiment</span></header>
+<h1>Nine rules. One frequency list.</h1>
+<p>Imagine hearing exactly the same notes from nine different instruments. Which instrument is wired like the reference? In this finite quantum walk, an observer can find out by choosing when to exchange two spins.</p>
+<section class=panel>
+<div><div class=ey>01 &nbsp; Choose a pair of delays</div><div id=grid class=grid></div><p>Each spin direction can carry a hidden delay of 0°, 120° or 240°. All nine combinations agree on every ordinary observation through the specified port.</p></div>
+<div aria-live=polite><div class=ey>02 &nbsp; Change the measurement</div>
+<div class=line><div class=pair><label for=two>Two calls · return to site</label><output id=two></output></div><div class=track><b id=barTwo></b></div></div>
+<div class=line><div class=pair><label for=three>Three calls · pass all projections</label><output id=three></output></div><div class=track><b id=barThree></b></div></div>
+<div class=line><div class=pair><label for=five>Five calls · accept reference</label><output id=five></output></div><div class=track><b id=barFive></b></div></div>
+<p id=read></p></div></section>
+<p>The bars are probabilities for three different experiments. The three-call test starts from a specially prepared subspace with a maximally mixed spin. The five-call test uses a coherent choice of settings and a spin-dependent arrival check. It answers one yes-or-no question with certainty in the ideal family.</p>
+<h2>How could the observer still be fooled?</h2>
+<p>Allow a longer step that was absent from the model. It can pass every quarter-turn check. Between those settings its response diverges from the reference.</p>
+<div class=bar><div class=pair><label for=angle>Phase on both steps</label><output id=angleOut></output></div>
+<svg viewBox="0 0 720 172" role=img aria-label="Two-tick probability of returning to the full launch state for a longer-range model between zero and ninety degrees">
+<g fill=none stroke="#c4cbc8"><path d="M10 16H710 M10 80H710 M10 144H710"/></g>
+<path id=shape fill=none stroke="#ad5235" stroke-width=3/><path d="M10 144H710" stroke="#107069" stroke-width=3/>
+<path id=vert stroke="#474745" stroke-dasharray="4 4"/><circle id=dot fill="#ad5235" r=6 stroke="#fff" stroke-width=2/>
+<g fill="#355257" font-size=14><text x=10 y=166>0°</text><text x=349 y=166>45°</text><text x=682 y=166>90°</text></g></svg>
+<input type=range min=0 max=90 step=.5 value=67.5 id=angle>
+<div class=buttons><button data-phase="0">No turn</button><button data-phase="67.5">Between checks</button><button data-phase="90">Quarter turn</button></div>
+<div class=pair style="margin-top:16px;color:#107069"><span>Reference</span><output>0%</output></div><div class=pair style="color:#a5462c"><span>Longer step</span><output id=alias></output></div></div>
+<footer>This lower test counts a return to the original site <em>and</em> internal state. It uses the first example in the range study, with opposite spin phase shifts of 8 times the applied angle. All results here are calculated from explicit matrices. No hardware data are used.
+<p><a href="README.md">Study guide</a> &nbsp; · &nbsp; <a href="Five.md">Five-call proof</a> &nbsp; · &nbsp; <a href="Opposite.md">Three-call test</a> &nbsp; · &nbsp; <a href="Range.md">What the grid misses</a></p></footer>
+</main>
+<script>
+const el=n=>document.getElementById(n),pct=x=>Number((100*x).toFixed(4))+'%';
+function choose(i,j){
+const n=Number(i>0)+Number(j>0);
+for(const [id,v] of [['two',3*n/8],['three',[1,5/32,1/64][n]],['five',n?0:1]]){
+el(id).value=pct(v);el('bar'+id.charAt(0).toUpperCase()+id.slice(1)).style.width=pct(v)}
+el('read').textContent=n===0?'Reference selected. A zero in the first row and certainty in the last row describe different events.':n===1?'One phase is unchanged. A single three-call run can still pass. The five-call detector rejects this choice.':'Both phases have changed. The five-call detector always rejects this choice. It does not identify which of the eight alternatives was present.';
+for(const b of el('grid').children)b.setAttribute('aria-pressed',String(+b.dataset.idx===3*i+j))}
+for(let i=0;i<3;i++)for(let j=0;j<3;j++){
+const b=document.createElement('button');b.innerHTML=(i*120)+'° / '+(j*120)+'°<small>'+(i+j?'Alternative '+(3*i+j):'Reference')+'</small>';b.dataset.idx=3*i+j;b.onclick=()=>choose(i,j);el('grid').appendChild(b)}
+choose(2,1);
+const rad=Math.PI/180,signal=x=>Math.sin(x*rad)**4*Math.sin(4*x*rad)**4;
+function move(){let x=+el('angle').value,c=10+700*x/90;el('angleOut').value=x+'°';el('alias').value=pct(signal(x));el('dot').setAttribute('cx',c);el('dot').setAttribute('cy',144-128*signal(x));el('vert').setAttribute('d','M'+c+' 16V144')}
+el('shape').setAttribute('d',Array.from({length:361},(_,a)=>(a?'L':'M')+(10+700*a/360)+' '+(144-128*signal(a/4))).join(' '));
+el('angle').oninput=move;for(const b of document.querySelectorAll('[data-phase]'))b.onclick=()=>{el('angle').value=b.dataset.phase;move()};move();
+</script></html>

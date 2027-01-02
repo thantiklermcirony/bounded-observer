@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reading an interaction graph · Bounded Observer R586</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f5ed;color:#142d35;font:17px/1.55 system-ui,sans-serif}
+main{width:min(1050px,94%);margin:36px auto 72px}h1,h2,h3,p{margin:0 0 .7em}
+h1,h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.032em;line-height:1.1}
+h1{font-size:clamp(2.5rem,6vw,4.45rem);max-width:16em;margin:.38em 0 .33em}
+h2{font-size:clamp(1.75rem,4vw,2.5rem)}h3{font-size:1.02rem}
+a{color:#00645f;text-underline-offset:.2em}header>p{max-width:53em}
+.eyebrow{font-size:.8rem;font-weight:750;letter-spacing:.135em;text-transform:uppercase;color:#12645c}
+section{border-top:1px solid #c5cbc3;margin:32px 0;padding:26px 0 0}
+.grid{display:grid;grid-template-columns:1fr 1.4fr;gap:22px;align-items:start}
+.pane{background:white;border-radius:16px;padding:22px;border:1px solid #e4e4dc;min-width:0}
+.ink{background:#12353b;color:#fff;border-color:#12353b}.ink .note{color:#d5e6e3}
+label{display:flex;justify-content:space-between;gap:.3em;align-items:center;font-weight:620}
+input[type=range]{width:100%;accent-color:#08766b;margin:13px 0 19px;cursor:pointer}
+input[type=checkbox]{accent-color:#08766b;width:20px;height:20px;flex-shrink:0}
+button{border:1px solid #177268;background:#fafdfb;color:#00564d;border-radius:7px;padding:8px 12px;cursor:pointer;font:600 .9rem system-ui}
+button:hover,button[aria-pressed=true]{background:#08766b;color:white}
+.btns{display:flex;gap:7px;flex-wrap:wrap;margin:5px 0 15px}
+.note,footer{font-size:.9rem;color:#445d63}.note:last-child{margin-bottom:0}
+.bar{height:15px;background:#315058;border-radius:6px;overflow:hidden;margin:7px 0 15px}
+.bar i{display:block;height:100%;background:#82e4c5}.bar.gold i{background:#ffca71}
+.row{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+output,.row strong,.number{font-variant-numeric:tabular-nums}.number{font-size:clamp(1.7rem,4vw,2.4rem);font-weight:650;letter-spacing:-.04em;line-height:1.2;margin:.1em 0 .36em}
+.bright{color:#82e4c5}.goldtext{color:#ffca71}
+figure{margin:14px 0 0}svg{display:block;max-width:100%}
+.steps{display:flex;gap:7px;margin:12px 0}.steps span{height:11px;flex:1;border-radius:3px;background:#315058}.steps .on{background:#82e4c5}
+footer{border-top:1px solid #c5cbc3;padding-top:15px}p,div{overflow-wrap:anywhere}
+@media(max-width:740px){.grid{grid-template-columns:1fr}body{font-size:16px}main{margin:22px auto}.pane{padding:17px}.grid{gap:12px}}
+.bar i{transition:width .15s ease}#bars .bar{height:9px;margin:4px 0 8px}#bars{margin:15px 0 22px}#bars .row{font-size:.91rem}.row strong{flex-shrink:0}output{font-weight:720;color:#036157}label{flex-wrap:wrap}.pane.ink{align-self:stretch}@media(prefers-reduced-motion:reduce){.bar i{transition:none}}.contacts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;margin:11px 0 19px;text-align:center}.contacts div{background:#204850;padding:6px 0;border-radius:6px}.contacts strong{display:block;color:#82e4c5;font-size:1.25rem}.contacts span{font-size:clamp(.58rem,2.9vw,.78rem)}@media(max-width:395px){.contacts{grid-template-columns:repeat(3,minmax(0,1fr))}}</style></head><body><main>
+
+<header>
+<p class="eyebrow">Bounded Observer · R586 / Intervention and distance</p>
+<h1>Can you find a connection you can’t see?</h1>
+<p>You have three switches. The first two interact. The third might be connected to the middle one, or the middle one might simply feel a local field. Watching the first switch alone cannot settle it in this model.</p>
+<p class="note">Two calculated quantum experiments · <a href="Where-we-stand-R586.md">Plain guide</a> · <a href="Draft-R586/README.md">Arguments, checks and assumptions</a></p></header>
+
+<section>
+<p class="eyebrow">01 / Change what the observer does</p>
+<h2>Read the first switch twice</h2>
+<p>Change the middle switch’s axis during the two central waits. Halfway through, touch the third switch with a measuring device. Discard that measurement. Count how often the two readings of the first switch disagree.</p>
+<div class="grid">
+<div class="pane">
+<label for="angle">One wait, in units of π/4 <output id="a" for="angle"></output></label>
+<input id="angle" type="range" min="0" max="100" value="100" step="1">
+<label for="middle">Change the middle axis <input id="middle" type="checkbox" checked></label><br>
+<label for="far">Measure switch 3 <input id="far" type="checkbox" checked></label><br>
+<div class="btns"><button id="off">Ordinary test</button><button id="ctrl">No interruption</button><button id="on">Reveal the link</button></div>
+<p class="note">The four waits have the same duration. The second half repeats the control settings in reverse order. All waits run forward.</p>
+</div>
+<div class="pane ink" aria-live="polite">
+<p class="eyebrow bright">Chance that answers differ</p>
+<svg viewBox="0 0 420 68" width="100%" aria-label="Three labelled switches joined by two links">
+<path d="M56 32H364" stroke="#82e4c5" stroke-width="4"/>
+<g stroke-width="3" fill="#14373f" stroke="#82e4c5"><circle cx="56" cy="32" r="22"/><circle id="s2" cx="210" cy="32" r="22"/><circle id="s3" cx="364" cy="32" r="22"/></g>
+<g text-anchor="middle" fill="white" font-size="18"><text x="56" y="38">1</text><text x="210" y="38">2</text><text x="364" y="38">3</text></g>
+</svg>
+<div class="row"><span>Linked</span><strong id="linked"></strong></div><div class="bar"><i id="lb"></i></div>
+<svg viewBox="0 0 420 68" width="100%" aria-label="Only switches one and two are linked, with a field at two">
+<path d="M56 32H210" stroke="#ffca71" stroke-width="4"/>
+<g stroke-width="3" fill="#14373f" stroke="#ffca71"><circle cx="56" cy="32" r="22"/><circle cx="210" cy="32" r="22"/><circle cx="210" cy="32" r="29" stroke-dasharray="3 4"/><circle cx="364" cy="32" r="22"/></g>
+<g text-anchor="middle" fill="white" font-size="18"><text x="56" y="38">1</text><text x="210" y="38">2</text><text x="364" y="38">3</text></g>
+</svg>
+<div class="row"><span>Disconnected</span><strong id="local"></strong></div><div class="bar gold"><i id="db"></i></div>
+<p class="note">Gap in percentage points</p><div class="number bright" id="gap"></div><p class="note" id="why"></p>
+</div></div>
+<figure class="pane"><h3>What the interruption adds</h3>
+<p class="note">Halving a short wait reduces the direct signal roughly fourfold. The effect over two links falls about sixteenfold. The graph plots absolute changes in the probability of disagreement, from zero to 50 percentage points.</p>
+<svg viewBox="0 0 600 180" width="100%" role="img" aria-label="One link and the selected two-link experiment versus wait">
+<g fill="#35565c" font-size="14"><text x="9" y="23">50</text><text x="16" y="151">0</text><text x="37" y="172">0</text><text x="523" y="172">π/4</text></g>
+<path d="M40 18H560M40 146H560" stroke="#c9d4cd"/>
+<path id="direct" stroke="#9c5b0b" stroke-width="3" stroke-dasharray="6 4" fill="none"/>
+<path id="pair" stroke="#007269" stroke-width="3" fill="none"/>
+<path id="pos" stroke="#0a3944" stroke-width="1.5" />
+<circle r="5" id="dot" fill="#007269"/></svg>
+<div class="row"><strong style="color:#92530b">Direct · dashed</strong><strong id="directv"></strong></div>
+<div class="row"><strong style="color:#00665d">Two links · solid</strong><strong id="indirectv"></strong></div>
+<figcaption class="note">The direct experiment always interrupts switch 2 after one wait, then waits once more. The two-link curve follows the controls above. The horizontal axis is the wait angle Jt. <a href="Draft-R586/Distance.md">Proof for a general interaction graph</a></figcaption></figure></section>
+<section><p class="eyebrow">02 / Changing the preparation</p>
+<h2>One correct prediction can hide three others</h2>
+<p>Now try a different device. A five-switch chain is prepared in one of four ways. Each differs from a thermal reference. Through four visits every allowed experiment with the end switch gives the same results for all five states. At the fifth visit, even the strongest parity signal still leaves four alternatives.</p>
+<div class="grid"><div class="pane">
+<h3>Choose a comparison with the reference</h3>
+<div class="btns" id="variants">
+<button id="p0">Parity only</button><button id="p1">Add mode pair 1</button><button id="p2">Add mode pair 2</button><button id="p3">Add four modes</button>
+</div>
+<p class="note">Visit times are 0, 1, 2, 3 and 4. A sensor interacts with the end at each visit. Changing two or four of those interactions reveals information that the first test discards.</p>
+<p><a href="Draft-R586/Hidden.md">Why four comparisons suffice</a></p>
+</div>
+<div class="pane ink" aria-live="polite"><p class="eyebrow bright">Difference in percentage points</p>
+<p class="note">Total parity</p><div class="number goldtext" id="parity"></div>
+<div class="row"><span>Change 0 and 1</span><strong id="b1"></strong></div>
+<div class="row"><span>Change 0 and 2</span><strong id="b2"></strong></div>
+<div class="row"><span>Change 0 through 3</span><strong id="b3"></strong></div>
+<br><p class="note" id="meaning"></p>
+</div></div>
+<p class="note">Each number is the thermal reference probability of sensor zero minus that of the alternative. The three smaller differences would demand tighter calibration than the main effect. <a href="Draft-R586/pointer.txt">20 local Aer results</a></p>
+</section>
+<section><p class="eyebrow">03 / Complete readout of the stationary state</p>
+<h2>What do the 43 settings look like?</h2>
+<p>Move through the settings for a separate simulated stationary specimen. Each letter shows what a single sensor does at that time, at the same end of the chain. A dash means no visit. The final sensor readout supplies one mean sign.</p>
+<div class="grid">
+<div class="pane">
+<label for="setting">Setting <output id="index" for="setting"></output></label>
+<input id="setting" type="range" min="1" max="43" step="1" value="40">
+<div class="btns"><button id="short">Two visits</button><button id="last">First fifth visit</button></div>
+<p class="note">The first 39 settings use at most four visits. Only the final four need a fifth. All 43 are needed for this particular inversion. Each setting has its own repeated trials.</p>
+</div>
+<div class="pane ink" aria-live="polite">
+<p class="note">Time in ticks and operation</p>
+<div class="contacts" id="sessions"></div>
+<p id="basis"></p>
+<p class="note">Probability of sensor zero in the example</p>
+<div class="number bright" id="prediction"></div>
+</div>
+</div>
+<p class="note">X, Y and Z are controlled Pauli operations in the calibrated frame. These times differ from the unit-spaced demonstration above. The displayed times are rounded. <a href="Draft-R586/Plan.md">Reconstruction and error bound</a> · <a href="Draft-R586/plan.json">Exact settings</a> · <a href="Draft-R586/sample.json">Simulation means</a></p>
+</section><footer>R586 · Ideal predictions in finite quantum models. No external hardware or observations. <a href="Draft-R586/Experiment.md">Measurement details</a> · <a href="Draft-R586/System.md">How to test for missing couplings</a> · <a href="R585-five.html">Earlier experiment</a></footer>
+</main>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const show=(id,v)=>{el(id).textContent=v};
+const pct=n=>(100*n).toFixed(4)+"%";
+const cx=k=>40+5.2*k;
+const cy=p=>146-256*p;
+function update(){
+ const k=+el("angle").value,u=Math.PI*k/400,rot=el("middle").checked,far=el("far").checked;
+ const base=Math.sin(4*u)**2*(rot ? .5 : 1);
+ const one=x=>.5*Math.sin(Math.PI*x/200)**2;
+ const two=x=>rot && far ? .5*Math.sin(Math.PI*x/200)**4:0;
+ const delta=two(k);
+ show("a",(k/100).toFixed(2));show("linked",pct(base+delta));show("local",pct(base));show("gap",(100*delta).toFixed(4));
+ el("lb").style.width=(100*(base+delta))+"%";el("db").style.width=(100*base)+"%";
+ el("s2").setAttribute("fill",rot?"#0f746e":"#14373f");el("s3").setAttribute("fill",far?"#0f746e":"#14373f");
+ show("why",!rot?"With the original axes, the first sign never reaches switch 3.":!far?"Both devices agree when the third switch is untouched.":k===0?"With no time for evolution, neither link can act.":k===100?"Only the linked device allows the far measurement to disturb the answer at switch 1.":"The smaller gap follows the fourth power of a sine.");
+ for(const [id,f] of [["direct",one],["pair",two]])el(id).setAttribute("d",Array.from({length:101},(_,i)=>(i?"L":"M")+cx(i)+" "+cy(f(i))).join(" "));
+ el("pos").setAttribute("d","M"+cx(k)+" 18V146");
+ el("dot").setAttribute("cx",cx(k));el("dot").setAttribute("cy",cy(delta));
+ show("directv",(100*one(k)).toFixed(4)+" points");show("indirectv",(100*delta).toFixed(4)+" points");
+}
+el("angle").oninput=update;el("middle").oninput=update;el("far").oninput=update;
+for(const [id,m,f] of [["on",true,true],["ctrl",true,false],["off",false,true]])el(id).onclick=()=>{
+ el("middle").checked=m;el("far").checked=f;el("angle").value=100;update()
+};
+const a=.056*Math.sin(2*Math.PI/5)/5,b=.056*Math.sin(4*Math.PI/5)/5,c=-.056*3/(8*Math.sqrt(5));
+const vals=[[0,0,0],[a,b,0],[b,-a,0],[0,0,c]];
+function selectState(n){
+ for(let i=0;i<=3;i++)el("p"+i).setAttribute("aria-pressed",i===n);
+ show("parity","37.5000");
+ for(let i=0;i<3;i++)show("b"+(i+1),(100*vals[n][i]).toFixed(4));
+ show("meaning",["Only total parity changes.","Both two-substitution comparisons increase.","One increases and the other decreases.","Only the four-substitution comparison adds information."][n])
+}
+for(let i=0;i<=3;i++)el("p"+i).onclick=()=>selectState(i);
+update();selectState(0);
+const plan={
+  "settings": [
+    "IZIZIZR",
+    "ZIIZIIR",
+    "IZZIZZR",
+    "IIZZZIR",
+    "XIIYIIJ",
+    "ZIIIIZR",
+    "IIIZZIJ",
+    "ZZIIIZR",
+    "ZZZZIIJ",
+    "ZZIIZIR",
+    "IXIIIXJ",
+    "IZIIIZR",
+    "ZIZZIIJ",
+    "IIIZZZJ",
+    "IXXIYYR",
+    "IZZZIIJ",
+    "ZIXIXZJ",
+    "IIIIXYJ",
+    "XIXIXXR",
+    "XZYIZIJ",
+    "XIZIYZJ",
+    "XXIYIXR",
+    "XIYIZIJ",
+    "XIZIYIJ",
+    "ZXZIIXJ",
+    "ZZIIZZR",
+    "XXZIIZJ",
+    "IXZIZYJ",
+    "IXIIZXJ",
+    "IXXYIXR",
+    "IIXIZYJ",
+    "IXZIZXJ",
+    "XZZIIYJ",
+    "ZXZIXIJ",
+    "IXZIXIJ",
+    "XYIIIZJ",
+    "ZIZZIZR",
+    "IZXIXZJ",
+    "XZIYIZJ",
+    "ZZZIZZR",
+    "ZZXIXZJ",
+    "XZXIZZJ",
+    "XXXIXZR"
+  ],
+  "means": [
+    0.17053440827092586,
+    0.0974333775298421,
+    0.012889248797046282,
+    -0.024867889780416208,
+    -0.0222475348430467,
+    -0.06402728715122169,
+    -0.01467037778827901,
+    0.025711541321191078,
+    -0.0691682789565442,
+    0.03948348726145173,
+    0.15448358834482628,
+    -0.1121350764007733,
+    -0.001676935262454049,
+    -0.034665034359962266,
+    0.01798085141398309,
+    -0.04000889133456931,
+    -0.010833529282142429,
+    -0.003250339522016088,
+    -0.06843576980160276,
+    -0.05710132311398225,
+    0.013048970368862434,
+    -0.03224932778236972,
+    -0.008910439871481213,
+    -0.03270195273734805,
+    -0.00926614970549211,
+    -0.01531944473712843,
+    -0.00155923922639567,
+    0.022673542230442267,
+    -0.030315914634515495,
+    -0.047866366432891994,
+    0.045184565962066214,
+    -0.04110276530582735,
+    -0.0032883282422853655,
+    0.07510886001939837,
+    -0.003291668059695718,
+    0.11321028022862228,
+    -0.04486292862502783,
+    0.020688714756908366,
+    -0.05611362527470065,
+    -0.18595614015598355,
+    -0.0600100726044584,
+    -0.05465951848390316,
+    -0.04527899304476507
+  ],
+  "radius": 1e-10
+}
+;
+const dates=[0,.86010435,1.98791809,2.50,3.01208191,4.13989565];
+function drawPlan(){
+ const i=+el("setting").value-1,word=plan.settings[i],chars=word.slice(0,6).split("");
+ show("index",(i+1)+" / 43");
+ show("basis",chars.filter(v=>v!=="I").length+" visits · read sensor "+(word[6]==="J"?"Y":"X"));
+ el("sessions").innerHTML=chars.map((v,j)=>"<div><span>"+dates[j].toFixed(3)+"</span><strong>"+(v==="I"?"–":v)+"</strong></div>").join("");
+ show("prediction",pct((1+plan.means[i])/2));
+}
+el("setting").oninput=drawPlan;
+el("short").onclick=()=>{el("setting").value=2;drawPlan()};
+el("last").onclick=()=>{el("setting").value=40;drawPlan()};
+drawPlan();
+</script></body></html>

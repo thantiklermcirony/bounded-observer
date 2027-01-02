@@ -1,10 +1,22 @@
 # The Bounded Observer
 
-**Daniel John Murray · Ongoing research through R574 · 2 January 2027**
+**Daniel John Murray · Ongoing research through R601 · 3 January 2027**
 
-A detector flashes whenever a system returns. A quantum monitor and a reversible walk can agree on the probability of **every four-tick record**. Can a fifth tick tell them apart?
+The observer is part of the world being measured. What can a finite instrument learn when it has to carry its own clock, pay for its memory and live with the disturbance it creates?
 
-[**Read Five ticks**](papers/returns-2027-01-02/Draft-R574/paper/Five-Ticks.pdf) · [Try the comparison](https://thantiklermcirony.github.io/bounded-observer/#five-ticks) · [Lean proofs](proofs/README.md) · [Software results](branches/computing/2027-01-02.md) · [Research website](https://thantiklermcirony.github.io/bounded-observer/)
+[**Start with the new experiment**](https://thantiklermcirony.github.io/bounded-observer/signs601.html) · [Programme overview](docs/programme-overview.md) · [The starting law](papers/one-law-2026-12-17/README.md) · [Proof directory](proofs/README.md) · [Claims and failures](docs/claims.md)
+
+## Six histories, three comparisons and a seventh possibility
+
+Six simulated gases begin with the same energy, momentum and stress. The particles move in different combinations of directions. Send a wave through the recording material and listen for the point where a faint second wave reverses. In the model, **three yes-or-no comparisons after a reference wave** identify which of the six histories occurred.
+
+Then we added a seventh gas. The signs confidently gave the wrong answer in both rooms. [Checking the signal sizes as well](papers/reader-2027-01-03/Draft-R601/Signs.md) let the reader say “unresolved”. The result shows exactly how a limited observer can be right about every reading and wrong about the list of possible explanations.
+
+[**Explore R575–R601**](papers/reader-2027-01-03/README.md) · [A Room for a Record](papers/reader-2027-01-03/R600-paper/A-Room-for-a-Record.pdf) · [Compare a tube and a box](https://thantiklermcirony.github.io/bounded-observer/room600.html) · [693 supporting Lean declarations](proofs/relay601.md) · [Review archive](papers/Bounded-Observer-R601-review.zip)
+
+The calculations use specified Einstein and matter equations. The exact launch construction and the decision theorem have explicit assumptions. The finite wave responses are numerical predictions awaiting independent tests. The programme still seeks a common physical law that selects the dynamics, matter and observers it models.
+
+[Software contributions and reviews](branches/computing/2027-01-03.md) · [Finite rescue windows](docs/finite-rescue-windows.md) · [Research website](https://thantiklermcirony.github.io/bounded-observer/)
 
 ## R574 · What the fifth tick reveals
 
@@ -1087,7 +1099,7 @@ The [18 December experiments](experiments/2026-12-18-records/README.md) ask whet
 
 **Gravity.** A conditional first-order equation near a rest state depends on an additional agreement between two measurements. The critical open task is to predict the body’s response and the boundary response independently in the same system. [What remains open](papers/from-inside-2026-12-17/WHAT_IS_LEFT.md)
 
-The [proof index](proofs/README.md) covers **23,250 public theorems and lemmas across 2,141 Lean files** and lists 19 private helpers separately. The [new studies](proofs/signal.md) link each Lean source to its saved report. Several statements can support a single result. The [R78–R101 verification guide](papers/return-2026-12-24/CHECKS.md) separates the local checks from the main Lean workflows.
+The [proof index](proofs/README.md) covers **23,943 public theorems and lemmas across 2,245 Lean files** and lists 19 private helpers separately. The [new studies](proofs/signal.md) link each Lean source to its saved report. Several statements can support a single result. The [R78–R101 verification guide](papers/return-2026-12-24/CHECKS.md) separates the local checks from the main Lean workflows.
 
 This is a research programme awaiting independent review. A theorem checks an implication. Nature still has to meet its assumptions. The [register](registry/claims.json) separates **P** proved under stated conditions, **D** derivation awaiting review, **H** testable hypothesis and **F** failed extension. It covers selected claims. Failures retain their names.
 

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Time from echoes · Bounded Observer R589</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f5ed;color:#142d35;font:17px/1.55 system-ui,sans-serif}
+main{width:min(1050px,94%);margin:36px auto 72px}h1,h2,h3,p{margin:0 0 .7em}
+h1,h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.032em;line-height:1.1}
+h1{font-size:clamp(2.5rem,6vw,4.45rem);max-width:16em;margin:.38em 0 .33em}
+h2{font-size:clamp(1.75rem,4vw,2.5rem)}h3{font-size:1.02rem}
+a{color:#00645f;text-underline-offset:.2em}header>p{max-width:53em}
+.eyebrow{font-size:.8rem;font-weight:750;letter-spacing:.135em;text-transform:uppercase;color:#12645c}
+section{border-top:1px solid #c5cbc3;margin:32px 0;padding:26px 0 0}
+.grid{display:grid;grid-template-columns:1fr 1.4fr;gap:22px;align-items:start}
+.pane{background:white;border-radius:16px;padding:22px;border:1px solid #e4e4dc;min-width:0}
+.ink{background:#12353b;color:#fff;border-color:#12353b}.ink .note{color:#d5e6e3}
+label{display:flex;justify-content:space-between;gap:.3em;align-items:center;font-weight:620}
+input[type=range]{width:100%;accent-color:#08766b;margin:13px 0 19px;cursor:pointer}
+input[type=checkbox]{accent-color:#08766b;width:20px;height:20px;flex-shrink:0}
+button{border:1px solid #177268;background:#fafdfb;color:#00564d;border-radius:7px;padding:8px 12px;cursor:pointer;font:600 .9rem system-ui}
+button:hover,button[aria-pressed=true]{background:#08766b;color:white}
+.btns{display:flex;gap:7px;flex-wrap:wrap;margin:5px 0 15px}
+.note,footer{font-size:.9rem;color:#445d63}.note:last-child{margin-bottom:0}
+.bar{height:15px;background:#315058;border-radius:6px;overflow:hidden;margin:7px 0 15px}
+.bar i{display:block;height:100%;background:#82e4c5}.bar.gold i{background:#ffca71}
+.row{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+output,.row strong,.number{font-variant-numeric:tabular-nums}.number{font-size:clamp(1.7rem,4vw,2.4rem);font-weight:650;letter-spacing:-.04em;line-height:1.2;margin:.1em 0 .36em}
+.bright{color:#82e4c5}.goldtext{color:#ffca71}
+figure{margin:14px 0 0}svg{display:block;max-width:100%}
+.steps{display:flex;gap:7px;margin:12px 0}.steps span{height:11px;flex:1;border-radius:3px;background:#315058}.steps .on{background:#82e4c5}
+footer{border-top:1px solid #c5cbc3;padding-top:15px}p,div{overflow-wrap:anywhere}
+@media(max-width:740px){.grid{grid-template-columns:1fr}body{font-size:16px}main{margin:22px auto}.pane{padding:17px}.grid{gap:12px}}
+.bar i{transition:width .15s ease}#bars .bar{height:9px;margin:4px 0 8px}#bars{margin:15px 0 22px}#bars .row{font-size:.91rem}.row strong{flex-shrink:0}output{font-weight:720;color:#036157}label{flex-wrap:wrap}.pane.ink{align-self:stretch}@media(prefers-reduced-motion:reduce){.bar i{transition:none}}.contacts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;margin:11px 0 19px;text-align:center}.contacts div{background:#204850;padding:6px 0;border-radius:6px}.contacts strong{display:block;color:#82e4c5;font-size:1.25rem}.contacts span{font-size:clamp(.58rem,2.9vw,.78rem)}@media(max-width:395px){.contacts{grid-template-columns:repeat(3,minmax(0,1fr))}}.pane.ink .eyebrow{color:#82e4c5}.pane.ink{display:flex;flex-direction:column;justify-content:center}#leak{margin-left:0}#arrival,#need{white-space:nowrap}</style></head><body><main>
+
+<header>
+<div class="eyebrow">Bounded Observer &nbsp;·&nbsp; R589 &nbsp;/&nbsp; Local experiments</div>
+<h1>What can a clock learn about itself?</h1>
+<p>A reader has to travel, remember and find a way to tell time. Try changing the resources it has. The first experiment uses a finite quantum model. The next two explore a possible geometry of signals.</p>
+<p class="note">Synthetic calculations only. The three models have different assumptions. <a href="Where-we-stand-R589.md">Read the guide</a> &nbsp;·&nbsp; <a href="Draft-R589/README.md">Proofs and checks</a></p>
+</header>
+<section><p class="eyebrow">01 &nbsp; / &nbsp; A physical comparison</p>
+<h2>Let the reader move</h2>
+<div class="grid"><div class="pane">
+<p>Two spins keep turning. A travelling qubit meets each one three times. Can it tell whether they turn in the same direction?</p>
+<label for="size">Path edges <output id="edges"></output></label>
+<input id="size" type="range" min="0" max="10" value="8">
+<label for="goal">Success required <output id="require"></output></label>
+<input id="goal" type="range" min="50" max="100" value="90">
+<div class="btns"><button id="small">12 edges</button><button id="exact">256 edges</button></div>
+<p class="note">Fixed flight time. More edges require stronger couplings. Every absence gets half credit.</p>
+</div><div class="pane ink" aria-live="polite">
+<div>Worst score over all spin states</div><div id="score" class="number bright"></div>
+<div class="bar"><i id="fill"></i></div>
+<div id="cost"></div>
+<svg id="path" role="img" aria-label="Path with three contacts on each side" viewBox="0 0 430 90"></svg>
+<p id="status" class="note"></p></div></div>
+<p class="note">With a storage qubit on the 256-edge path, a separate proof gives at least 98.04% through a small timing window. For initially mixed targets and a sealed decision, erasing the local distinction caps the best possible score at 78%. <a href="Draft-R589/Record.md">Why memory matters</a></p>
+</section>
+<section><p class="eyebrow">02 &nbsp; / &nbsp; Reversed journeys</p>
+<h2>Find the hidden direction</h2>
+<div class="grid"><div class="pane">
+<p>Two signals have the same speed east. North, the blue one travels at half the red speed. A station sends red out and blue back, then races the reverse.</p>
+<div class="btns" id="axis"><button>East</button><button>North</button></div>
+<label for="velocity">Drift along the route <output id="speed"></output></label>
+<input id="velocity" type="range" min="0" max="45" step="1" value="25">
+<label><input type="checkbox" id="same">Give both signals the same speed</label>
+</div><div class="pane ink" aria-live="polite">
+<div class="row">Red out, blue back<strong id="red"></strong></div><div class="bar"><i id="redbar"></i></div>
+<div class="row">Blue out, red back<strong id="blue"></strong></div><div class="bar gold"><i id="bluebar"></i></div>
+<div>Arrival gap</div><div id="gap" class="number bright"></div><p class="note" id="race"></p>
+</div></div>
+<p class="note">One unit of station spacing. The drift is measured in units of the red speed. Comparisons assume immediate conversion. <a href="Draft-R589/Common.md">What can the ties establish?</a></p>
+</section>
+<section><p class="eyebrow">03 &nbsp; / &nbsp; An internal time scale</p>
+<h2>Listen to the echoes</h2>
+<div class="grid"><div class="pane">
+<p>In a shared Lorentz cone, seven arrival ties among five stations can fix two echo multipliers. A distorted clock can match the first perfectly and fail the second.</p>
+<label for="warp">Clock distortion <output id="distortion"></output></label>
+<input id="warp" type="range" min="-20" max="20" value="10">
+<label for="level">Intervals in the record <output id="cells"></output></label>
+<input id="level" type="range" min="3" max="10" value="6">
+<div class="btns"><button id="straight">Uniform clock</button><button id="bent">Distorted clock</button></div>
+<p class="note">More intervals mean more known emission and return pairs. Exact reflection, common start and inertial motion are assumed.</p>
+</div><div class="pane ink" aria-live="polite">
+<div class="row">First echo error<strong>0%</strong></div>
+<div class="row">Second echo error at the start<strong id="miss" class="goldtext"></strong></div>
+<svg viewBox="0 0 430 145" id="curve" role="img" aria-label="Clock distortion over a log time interval with paired records below"></svg>
+<div>Largest time bracket, upper ÷ lower</div>
+<div id="bracket" class="number bright"></div>
+<p class="note">The gold line shows the clock’s log error. Green ticks show ideal paired records on a log time axis. The bracket uses only these records and their order.</p>
+</div></div></section>
+<footer><a href="Draft-R589/Echo.md">How five stations set the scale</a> &nbsp;·&nbsp; <a href="Draft-R589/Travel.md">Reader design</a> &nbsp;·&nbsp; <a href="R589-replay.txt">Replay</a> &nbsp;·&nbsp; <a href="R588-comparisons.html">Previous experiments</a></footer></main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id), num=id=>Number(el(id).value), put=(id,v)=>el(id).textContent=v
+const paths=[[12, 0.45852132, [1, 2, 4, 9, 11, 12]], [20, 0.62879964, [1, 3, 6, 15, 18, 20]], [32, 0.8170872, [1, 4, 10, 23, 29, 32]], [48, 0.87361192, [1, 6, 14, 35, 43, 48]], [64, 0.90223167, [1, 7, 19, 46, 58, 64]], [96, 0.95495429, [2, 11, 28, 69, 86, 95]], [128, 0.97688591, [2, 14, 37, 92, 115, 127]], [192, 0.98845407, [3, 21, 55, 138, 172, 190]], [256, 0.9909816, [4, 28, 73, 184, 229, 253]], [384, 0.99789472, [5, 42, 109, 276, 343, 380]], [512, 0.99829628, [7, 56, 145, 368, 457, 506]]];
+const line=(x,y,x2,y2,c,w=2)=>'<line x1="'+x+'" y1="'+y+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'" stroke-width="'+w+'"/>';
+function travel(){
+ const [d,p,marks]=paths[num('size')],goal=num('goal')
+ put('edges',d);put('require',goal+'%');put('score',(p*100).toFixed(4)+'%')
+ el('fill').style.width=100*p+'%';put('cost','Hopping norm '+(3*d/14).toFixed(2)+' in target units')
+ let chart=line(12,42,418,42,'#739296',3)
+ marks.forEach((m,j)=>{let x=12+406*(m-.5)/d
+ chart+='<circle cx="'+x+'" cy="42" r="5" fill="'+(j<3?'#82e4c5':'#ffca71')+'"/>'})
+ el('path').innerHTML=chart+'<text x="12" y="77" fill="#82e4c5">Spin A</text><text x="418" y="77" text-anchor="end" fill="#ffca71">Spin B</text>'
+ put('status',(p*100>=goal?'Meets':'Misses')+' the chosen target. '+(d===256?'An independent integer calculation bounds this score.':'Numerical propagation for these specified links.'))
+}
+
+let north=1
+function races(){
+ const v=num('velocity')/100,b=north&&!el('same').checked ? 0.5 : 1
+ const a1=1/(1-v)+1/(b+v),a2=1/(b-v)+1/(1+v)
+ Array.from(el('axis').children).forEach((x,j)=>x.setAttribute('aria-pressed',j===north))
+ put('speed',v.toFixed(2));put('red',a1.toFixed(4));put('blue',a2.toFixed(4));put('gap',Math.abs(a1-a2).toFixed(4))
+ el('redbar').style.width=100*a1/Math.max(a1,a2)+'%'
+ el('bluebar').style.width=100*a2/Math.max(a1,a2)+'%'
+ put('race',a1===a2?(north?'The arrivals tie at this setting.':'A tie here can hide a disagreement north.'):'The reversed routes disagree even though a single signal type passes its own return test.')
+}
+let low=1,high=1.5
+for(let j=0;j<64;j++){const mid=(low+high)/2;if(4*mid**3-4*mid-1>0)high=mid;else low=mid}
+const P=4*Math.acosh(low),Q=2*Math.acosh(low+.5),L=P+Q
+function echoes(){
+ const a=num('warp')/100,N=2**num('level'),err=x=>a*Math.sin(2*Math.PI*x/P)
+ put('distortion',a.toFixed(2));put('cells',N);put('miss',(100*Math.expm1(err(Q))).toFixed(4)+'%')
+ let chart=line(10,57,420,57,'#739296',1),points=[],x=0,width=0,grid=[0,L]
+ for(let k=0;k<=300;k++)points.push([10+410*k/300,57-223*err(L*k/300)].join(','))
+ chart+='<polyline fill="none" stroke-width="3" stroke="#ffca71" points="'+points.join(' ')+'"/>'
+ for(let i=1;i<N;i++){x=x<Q?x+P:x-Q;grid.push(x)}
+ grid.sort((a,b)=>a-b)
+ grid.forEach((u,i)=>{if(i)width=Math.max(width,u-grid[i-1])
+ let pos=10+410*u/L;chart+=line(pos,112,pos,134,'#82e4c5',1.5)})
+ el('curve').innerHTML=chart;put('bracket',Math.exp(width).toFixed(6)+' ×')
+}
+el('small').onclick=()=>{el('size').value=0;travel()}
+el('exact').onclick=()=>{el('size').value=8;travel()}
+el('straight').onclick=()=>{el('warp').value=0;echoes()}
+el('bent').onclick=()=>{el('warp').value=10;echoes()}
+Array.from(el('axis').children).forEach((b,j)=>b.onclick=()=>{north=j;races()})
+el('velocity').oninput=el('same').onchange=races
+el('size').oninput=el('goal').oninput=travel
+el('warp').oninput=el('level').oninput=echoes
+travel();races();echoes()
+</script></body></html>

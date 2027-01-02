@@ -80,7 +80,13 @@ ODDS_PDF = ODDS_DRAFT + "paper/Four-Bits-and-a-Ruler.pdf"
 RETURNS_STUDIES = "registry/studies-R574.json"
 RETURNS_REVIEW = "papers/Bounded-Observer-R574-review.zip"
 ODDS_REVIEW = "papers/Bounded-Observer-R573-review.zip"
-NEWEST = max(releases()[-1].name[-10:], PATHS_DAY, FLAGS_DAY, CAPACITY_DAY, SCALES_DAY, RETURNS_DAY)
+READER = "papers/reader-2027-01-03/"
+READER_DAY = "2027-01-03"
+ROOM_DRAFT = READER + "Draft-R600/"
+SIGNS_DRAFT = READER + "Draft-R601/"
+ROOM_PDF = READER + "R600-paper/A-Room-for-a-Record.pdf"
+READER_STUDIES = "registry/studies-R601.json"
+NEWEST = max(releases()[-1].name[-10:], PATHS_DAY, FLAGS_DAY, CAPACITY_DAY, SCALES_DAY, RETURNS_DAY, READER_DAY)
 
 
 def days_in(text):
@@ -124,9 +130,11 @@ def changed(page):
     if page.startswith("records553/") or page == "records553.html":
         return FLAGS_DAY
     if page in {
-        "index.html", "project.html", "proofs.html", "claims.html", "papers.html", "labs.html",
-        "history.html", "records.html", "records570.html",
+        "index.html", "project.html", "proofs.html", "papers.html", "labs.html",
+        "history.html", "records.html", "signs601.html", "room600.html",
     }:
+        return READER_DAY
+    if page in {"claims.html", "records570.html"}:
         return CAPACITY_DAY
     if page.startswith("records545/") or page == "records545.html":
         return PATHS_DAY
@@ -235,6 +243,10 @@ def special(page):
         return {"@type": "CollectionPage", "hasPart": [
             {"@type": "CreativeWork", "name": b["title"], "abstract": b["question"], "url": PAGE_OF + b["landing"]}
             for b in registry("branches.json")["branches"]]}
+    if page in {"room600.html", "signs601.html"}:
+        study = ROOM_DRAFT if page == "room600.html" else SIGNS_DRAFT
+        return {"isBasedOn": PAGE_OF + study + "README.md",
+                "citation": [PAGE_OF + READER + "README.md", PAGE_OF + "proofs/relay601.md"]}
     if page == "papers.html":
         return {"@type": "CollectionPage", "hasPart": [
             {"@type": "ScholarlyArticle", "headline": p["title"], "author": {"@type": "Person", "@id": ORCID, "name": AUTHOR},
@@ -366,6 +378,8 @@ def tags(page, head):
     if page == "index.html":
         lines.append(f'<link rel="alternate" type="text/plain" title="A guide for language models" href="{BASE}llms.txt">')
 
+    if page in {"index.html", "proofs.html", "papers.html", "labs.html", "signs601.html", "room600.html"}:
+        lines.append(f'<link rel="related" type="application/json" title="Study files and checks for R575–R601" href="{RAW}{READER_STUDIES}">')
     if page in {"index.html", "proofs.html", "papers.html", "records570.html"}:
         lines.append(f'<link rel="related" type="application/json" title="Study files and checks for R554–R570" href="{RAW}{CAPACITY_STUDIES}">')
     if page in {"index.html", "proofs.html", "papers.html"}:
@@ -419,6 +433,13 @@ def front(description):
          "subjectOf": [
              {key: main[key] for key in ("@type", "@id", "headline", "datePublished", "creativeWorkStatus", "url")}
              | {"author": {"@id": ORCID}},
+             {"@type": "DigitalDocument", "name": "Six gas histories and three sign comparisons · R601",
+              "creativeWorkStatus": "Numerical study for review", "dateModified": READER_DAY,
+              "url": PAGE_OF + SIGNS_DRAFT + "README.md", "subjectOf": BASE + "signs601.html"},
+             {"@type": "DigitalDocument", "name": "A Room for a Record · R600",
+              "creativeWorkStatus": "Research draft for review", "dateModified": READER_DAY,
+              "url": PAGE_OF + ROOM_DRAFT + "README.md", "subjectOf": BASE + "room600.html",
+              "encoding": file_at(RAW + ROOM_PDF, "application/pdf")},
              {"@type": "DigitalDocument", "name": "Five ticks · R574",
               "creativeWorkStatus": "Research draft for review", "dateModified": RETURNS_DAY,
               "url": PAGE_OF + RETURNS_DRAFT + "Monitor.md", "encoding": file_at(RAW + RETURNS_PDF, "application/pdf")},

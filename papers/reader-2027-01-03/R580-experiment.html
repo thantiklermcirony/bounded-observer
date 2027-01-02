@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where did the message start? · Bounded Observer R580</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f1ea;color:#153634;font:16px/1.52 system-ui,sans-serif}main{width:min(1100px,94%);margin:24px auto 52px}header,.panel{padding:clamp(16px,3.3vw,36px);border-radius:18px}header{background:#103a3d;color:white}header p{color:#d6eee8;max-width:74ch}h1,h2{font-family:Georgia,serif;font-weight:normal;letter-spacing:-.025em;line-height:1.12;margin:10px 0 14px}h1{font-size:clamp(34px,5vw,58px)}h2{font-size:clamp(26px,3vw,35px)}p{margin:10px 0}.kicker{font-size:12px;font-weight:750;text-transform:uppercase;letter-spacing:.13em;color:#0c6c60}header .kicker{color:#97e7d8}.panel{background:#fff;margin-top:16px;border:1px solid #c8d5cd}.rows,.fields{display:flex;gap:8px;flex-wrap:wrap}.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,4vw,48px);align-items:start;margin:24px 0 6px}.rows{margin:10px 0}button{background:white;border:1px solid #a6bcb5;border-radius:9px;padding:10px 15px;color:inherit;font:600 15px system-ui,sans-serif;cursor:pointer}button[aria-pressed=true]{background:#076458;border-color:#076458;color:white}button:hover{outline:2px solid #1b373a;outline-offset:1px}.fields{margin:16px 0}.field{background:#ecf4f0;flex:1 1 110px;border-radius:9px;padding:12px;font-size:13px;font-weight:600}output{display:block;font-size:clamp(24px,2.9vw,35px);font-weight:660;letter-spacing:-.04em;line-height:1.3;font-variant-numeric:tabular-nums}#grid{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;aspect-ratio:1/1;width:100%}.cell{display:grid;place-items:center;background:#f2f1ed;border-radius:5px;position:relative;font-size:clamp(8px,1.1vw,12px);font-weight:690;font-variant-numeric:tabular-nums}.cell.in{background:#def1ec}.cell.origin{border:2px solid #116758}.cell span{position:relative}.swatch{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:4px}.green{background:#0b6f5f}.rust{background:#b5481e}.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;margin:8px 0}small,.muted,footer{color:#48605f;font-size:14px}.bar{display:grid;grid-template-columns:48px 1fr 76px;align-items:center;gap:10px;margin:8px 0;padding:4px 8px;font-size:14px;border-radius:6px}.bar.current{background:#e1f1eb;font-weight:700}.bar i{background:#e6ece8;border-radius:8px;display:block;height:10px;overflow:hidden}.bar b{display:block;height:10px;background:#188170;border-radius:8px}.bar span{text-align:right;font-variant-numeric:tabular-nums}.note{border-left:4px solid #c36633;padding:1px 0 1px 16px;margin-top:20px}a{color:#075b51;text-underline-offset:3px}footer{padding:20px 6px}#caption{min-height:4.8em} @media(max-width:760px){.cols{grid-template-columns:1fr}.cell{font-size:clamp(9px,2.4vw,15px)}button{padding:10px 12px}#caption{min-height:auto}}
+</style></head>
+<body><main>
+<header><div class="kicker">Bounded Observer &nbsp; / &nbsp; R580 &nbsp; / &nbsp; Finite quantum walks</div>
+<h1>Where did the message start?</h1>
+<p>A sender takes a few steps. A box converts the signal. The receiver retraces the same number of steps using its own rule. Can it find the original site?</p></header>
+<noscript>Enable local JavaScript to explore the calculated results.</noscript>
+<section class="panel">
+<div class="kicker">Choose a comparison</div>
+<div class="rows" id="cases" role="group" aria-label="Comparison"><button>Two speeds · direct</button><button>Two speeds · optimized</button><button>Same speed · direct</button></div>
+<p id="caption"></p>
+<div class="cols">
+<div><div class="kicker">Readout relative to the start</div>
+<div class="legend"><span><i class="swatch green"></i>Within target</span><span><i class="swatch rust"></i>Outside target</span><span>Outlined start</span></div>
+<div id="grid" role="img" aria-label="Position probability grid"></div>
+<p class="muted">The nine target sites include the start and its neighbours. Opposite edges of the grid join. Cell values are percentages among accepted trials, averaged over all input sites and both internal states.</p>
+</div>
+<div><div class="kicker">Delay in ticks</div>
+<div class="rows" id="ticks" role="group" aria-label="Number of ticks"><button>0</button><button>1</button><button>2</button><button>3</button><button>4</button></div>
+<div class="fields" aria-live="polite"><div class="field">Accepted<output id="rate"></output></div><div class="field">Hit if accepted<output id="hit"></output></div></div>
+<h2>What the delay reveals</h2><div id="bars"></div>
+<p>Mean hit rate over delays 1–4 &nbsp; <strong id="mean"></strong></p>
+<div class="note"><p id="insight"></p></div>
+</div>
+</div>
+</section>
+<section class="panel"><div class="kicker">The result</div><h2>The best local score for these unequal walks is 43/128.</h2>
+<p>The two-speed sender can move two sites along each axis in one tick. The receiver can move one. If conversion stays inside the nine-site target at delay zero, the average hit rate for delays 1–4 cannot exceed <strong>33.59375%</strong>. A specially chosen converter attains the bound. It accepts 68% of randomly prepared inputs on average.</p>
+<p>Try the optimized box at delay 1 and then at delay 4. The same box looks excellent on the first timing test. The full set of timings reveals the mismatch. A box that knows the chosen delay could change its rules and fall outside this comparison.</p>
+<p>Every value comes from simulated quantum walks. The exact bound applies to this pair of walks with specified preparation, timing, accepted outcomes and readout. The same-speed example uses identical dynamics.</p>
+</section>
+<footer>Offline demonstration &nbsp; · &nbsp; <a href="Where-we-stand-R580.md">Overview</a> &nbsp; · &nbsp; <a href="Draft-R580/Pulse.md">Experiment</a> &nbsp; · &nbsp; <a href="Draft-R580/attain.py">Position calculation</a> &nbsp; · &nbsp; <a href="Draft-R580/eighth.py">Integer proof</a></footer></main>
+<script>
+const samples=[{"rate":1.0,"trials":[{"hit":1.0,"grid":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},{"hit":0.5,"grid":[0.0,0.0,0.125,0.0,0.125,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.125,0.0,0.125,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.125,0.0,0.125,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.125,0.0,0.125,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},{"hit":0.0625,"grid":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0625,0.0,0.0625,0.0,0.0625,0.0,0.0625,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0625,0.0,0.0625,0.0,0.0625,0.0,0.0625,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0625,0.0,0.0625,0.0,0.0625,0.0,0.0625,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0625,0.0,0.0625,0.0,0.0625,0.0,0.0625]},{"hit":0.1875,"grid":[0.109375,0.0,0.046875,0.0,0.046875,0.0,0.109375,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.046875,0.0,0.046875,0.0,0.046875,0.0,0.046875,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.046875,0.0,0.046875,0.0,0.046875,0.0,0.046875,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.109375,0.0,0.046875,0.0,0.046875,0.0,0.109375,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},{"hit":0.015625,"grid":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.015625,0.0,0.078125,0.0,0.015625,0.0,0.078125,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.078125,0.0,0.015625,0.0,0.078125,0.0,0.140625,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.015625,0.0,0.078125,0.0,0.015625,0.0,0.078125,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.078125,0.0,0.140625,0.0,0.078125,0.0,0.015625]}]},{"rate":0.68,"trials":[{"hit":1.0,"grid":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.5,0.0,0.5,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},{"hit":0.94117647059,"grid":[0.0,0.00735294118,0.0,0.0,0.0,0.00735294118,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.00735294118,0.0,0.47058823529,0.0,0.00735294118,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.00735294118,0.0,0.47058823529,0.0,0.00735294118,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.00735294118,0.0,0.0,0.0,0.00735294118,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},{"hit":0.18382352941,"grid":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.04779411765,0.0,0.04779411765,0.0,0.04779411765,0.0,0.04779411765,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.09191176471,0.0,0.09191176471,0.0,0.09191176471,0.0,0.09191176471,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.04779411765,0.0,0.04779411765,0.0,0.04779411765,0.0,0.04779411765,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0625,0.0,0.0625,0.0,0.0625,0.0,0.0625,0.0]},{"hit":0.15073529412,"grid":[0.0,0.02941176471,0.0,0.07536764706,0.0,0.02941176471,0.0,0.07536764706,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.08088235294,0.0,0.07536764706,0.0,0.08088235294,0.0,0.05330882353,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.08088235294,0.0,0.07536764706,0.0,0.08088235294,0.0,0.05330882353,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.02941176471,0.0,0.07536764706,0.0,0.02941176471,0.0,0.07536764706,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},{"hit":0.06801470588,"grid":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.046875,0.0,0.046875,0.0,0.046875,0.0,0.046875,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.18106617647,0.0,0.03400735294,0.0,0.03400735294,0.0,0.18106617647,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.046875,0.0,0.046875,0.0,0.046875,0.0,0.046875,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.05974264706,0.0,0.03768382353,0.0,0.03768382353,0.0,0.05974264706,0.0]}]},{"rate":1.0,"trials":[{"hit":1.0,"grid":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},{"hit":1.0,"grid":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},{"hit":1.0,"grid":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},{"hit":1.0,"grid":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},{"hit":1.0,"grid":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]}]}];
+let mode=1,tick=1;
+const el=id=>document.getElementById(id);
+const set=(id,v)=>el(id).textContent=v;
+const percent=x=>(100*x).toFixed(2).replace(/\.00$/,'')+'%';
+const captions=[
+ 'The converter simply hands over the two internal levels. Every attempt succeeds. The receiver uses the slower walk to reconstruct the start.',
+ 'The converter can reshape the signal within the nine-site box and reject some trials. It was chosen to maximize the mean hit rate across four possible delays.',
+ 'The receiver uses the same walk as the sender. Direct handover and reversal bring every message back to the start.'
+];
+const hints=[
+ 'The delay-zero result alone would look perfect. A single additional tick already changes what the receiver can reconstruct.',
+ 'A one-tick test yields over 94%. At four ticks the hit rate drops below 7%. The mean reaches the exact ceiling for this model.',
+ 'With identical walks, reversal cancels the forward evolution for every delay. This is a control built into the calculation.'
+];
+function render(){
+ const d=samples[mode],r=d.trials[tick];set('caption',captions[mode]);set('insight',hints[mode]);
+ set('rate',percent(d.rate));set('hit',percent(r.hit));set('mean',percent(d.trials.slice(1).reduce((s,t)=>s+t.hit,0)/4));
+ for(const [id,val] of [['cases',mode],['ticks',tick]])[...el(id).children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===val)));
+ const grid=el('grid');grid.replaceChildren();
+ grid.setAttribute('aria-label',percent(r.hit)+' inside the target at delay '+tick);
+ r.grid.forEach((x,i)=>{
+   const c=i%8-3,y=Math.floor(i/8)-3,inside=Math.abs(c)<=1&&Math.abs(y)<=1;
+   const box=document.createElement('div');box.className='cell'+(inside?' in':'')+(!c&&!y?' origin':'');
+   box.title='('+c+', '+y+') · '+(100*x).toFixed(5)+'%';
+   if(x>0){
+     let a=Math.min(.98,.15+1.8*Math.sqrt(x));box.style.backgroundColor='rgba('+(inside?'7,100,88,':'171,62,19,')+a+')';
+     if(a>.64)box.style.color='white';box.textContent=x===1?'100':x<.0005?'<0.05':(100*x).toFixed(1);
+   }grid.append(box)
+ });
+ const bars=el('bars');bars.replaceChildren();
+ d.trials.forEach((t,i)=>{
+  const b=document.createElement('div');b.className='bar'+(i===tick?' current':'');
+  b.innerHTML='Tick '+i+'<i><b style="width:'+100*t.hit+'%"></b></i><span>'+percent(t.hit)+'</span>';bars.append(b)
+ })
+}
+for(const id of ['cases','ticks'])[...el(id).children].forEach((b,i)=>b.onclick=()=>{if(id==='cases')mode=i;else tick=i;render()});
+render()
+</script></body></html>

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The four-bit message · R596</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f5ed;color:#142d35;font:17px/1.55 system-ui,sans-serif}
+main{width:min(1050px,94%);margin:36px auto 72px}h1,h2,h3,p{margin:0 0 .7em}
+h1,h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.032em;line-height:1.1}
+h1{font-size:clamp(2.5rem,6vw,4.45rem);max-width:16em;margin:.38em 0 .33em}
+h2{font-size:clamp(1.75rem,4vw,2.5rem)}h3{font-size:1.02rem}
+a{color:#00645f;text-underline-offset:.2em}header>p{max-width:53em}
+.eyebrow{font-size:.8rem;font-weight:750;letter-spacing:.135em;text-transform:uppercase;color:#12645c}
+section{border-top:1px solid #c5cbc3;margin:32px 0;padding:26px 0 0}
+.grid{display:grid;grid-template-columns:1fr 1.4fr;gap:22px;align-items:start}
+.pane{background:white;border-radius:16px;padding:22px;border:1px solid #e4e4dc;min-width:0}
+.ink{background:#12353b;color:#fff;border-color:#12353b}.ink .note{color:#d5e6e3}
+label{display:flex;justify-content:space-between;gap:.3em;align-items:center;font-weight:620}
+input[type=range]{width:100%;accent-color:#08766b;margin:13px 0 19px;cursor:pointer}
+input[type=checkbox]{accent-color:#08766b;width:20px;height:20px;flex-shrink:0}
+button{border:1px solid #177268;background:#fafdfb;color:#00564d;border-radius:7px;padding:8px 12px;cursor:pointer;font:600 .9rem system-ui}
+button:hover,button[aria-pressed=true]{background:#08766b;color:white}
+.btns{display:flex;gap:7px;flex-wrap:wrap;margin:5px 0 15px}
+.note,footer{font-size:.9rem;color:#445d63}.note:last-child{margin-bottom:0}
+.bar{height:15px;background:#315058;border-radius:6px;overflow:hidden;margin:7px 0 15px}
+.bar i{display:block;height:100%;background:#82e4c5}.bar.gold i{background:#ffca71}
+.row{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+output,.row strong,.number{font-variant-numeric:tabular-nums}.number{font-size:clamp(1.7rem,4vw,2.4rem);font-weight:650;letter-spacing:-.04em;line-height:1.2;margin:.1em 0 .36em}
+.bright{color:#82e4c5}.goldtext{color:#ffca71}
+figure{margin:14px 0 0}svg{display:block;max-width:100%}
+.steps{display:flex;gap:7px;margin:12px 0}.steps span{height:11px;flex:1;border-radius:3px;background:#315058}.steps .on{background:#82e4c5}
+footer{border-top:1px solid #c5cbc3;padding-top:15px}p,div{overflow-wrap:anywhere}
+@media(max-width:740px){.grid{grid-template-columns:1fr}body{font-size:16px}main{margin:22px auto}.pane{padding:17px}.grid{gap:12px}}
+.bar i{transition:width .15s ease}#bars .bar{height:9px;margin:4px 0 8px}#bars{margin:15px 0 22px}#bars .row{font-size:.91rem}.row strong{flex-shrink:0}output{font-weight:720;color:#036157}label{flex-wrap:wrap}.pane.ink{align-self:stretch}@media(prefers-reduced-motion:reduce){.bar i{transition:none}}.contacts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;margin:11px 0 19px;text-align:center}.contacts div{background:#204850;padding:6px 0;border-radius:6px}.contacts strong{display:block;color:#82e4c5;font-size:1.25rem}.contacts span{font-size:clamp(.58rem,2.9vw,.78rem)}@media(max-width:395px){.contacts{grid-template-columns:repeat(3,minmax(0,1fr))}}.pane.ink .eyebrow{color:#82e4c5}.pane.ink{display:flex;flex-direction:column;justify-content:center}#leak{margin-left:0}#arrival,#need{white-space:nowrap}select{width:100%;padding:.4rem;border-radius:7px;border:1px solid #bacbc1;font-size:1rem;margin:.5rem 0}
+.row{flex-wrap:wrap;gap:.25rem .75rem;margin:.5rem 0}#scale{display:flex;gap:4px;margin:0 0 1.4rem}
+#scale span{flex:1;height:1.5rem;background:#315058;border-radius:4px}
+#scale span.on{background:#82e4c5}#token{font:600 3.6rem/1.6 ui-monospace,monospace;letter-spacing:.2em;color:#82e4c5}.meters{display:flex;text-align:center}
+.meters div{width:50%}.meters strong{font-size:clamp(.95rem,2.4vw,1.45rem);font-variant-numeric:tabular-nums}
+input[type=range]{min-width:0}#bars .bar{margin-bottom:1.7rem;height:15px}.pane .note{margin-top:1rem}section>p{max-width:55em}</style></head><body><main>
+
+<header><div class="eyebrow">Bounded Observer &nbsp; / &nbsp; R596 &nbsp; / &nbsp; Quantum records</div>
+<h1>Four bits that tell you how to read</h1>
+<p>Six gases start with identical pressure and energy. A small quantum system records which gas is moving through the room. Its own fluctuations shift the reading. The other cells can report part of that shift without ever learning which gas is present.</p>
+<p class="note">Mathematical experiment in a homogeneous universe. The error bounds below apply to the reduced quantum dynamics. They have no assigned laboratory scale.</p></header>
+<section><div class="eyebrow">01 &nbsp; / &nbsp; The sender</div><h2>What the message carries</h2>
+<div class="grid"><div class="pane">
+<label for="z">Fluctuation of other cells <output id="zval"></output></label>
+<input type="range" id="z" min="-350" max="350" step="1" value="119" aria-describedby="why">
+<div class="row"><span>−3.5</span><span>Mean</span><span>+3.5</span></div>
+<p class="note" id="why">In standard deviations of the sum. Slide to see 16 possible reports. Any gas can give the same report.</p>
+<label for="g">Gas preparation</label>
+<select id="g"><option>−1</option><option>−1/2</option><option>−1/3</option><option>0</option><option>+1/2</option><option>+1</option></select>
+<div class="btns"><button id="swap">Change gas</button><button id="reset">Reset</button></div>
+<p class="note">The sender sees the level sum only. Switching gas changes the phase response but leaves the message unchanged at fixed fluctuation.</p>
+</div>
+<div class="pane ink">
+<div class="eyebrow">The four-bit report</div>
+<div id="token" aria-live="polite"></div><div id="scale" aria-hidden="true"></div>
+<div class="row"><span>Reconstructed fluctuation</span><strong class="bright" id="q"></strong></div>
+<div class="row"><span>Rounding error</span><strong id="delta"></strong></div>
+<div class="row"><span>Gas guesses eliminated</span><strong>0 of 6</strong></div>
+<p class="note">The receiver uses the reported value to undo a phase shift. A single rounded message can overshoot. The guarantee averages over the actual distribution of fluctuations.</p>
+</div></div></section>
+<section><div class="eyebrow">02 &nbsp; / &nbsp; The receiver</div><h2>How often can it be wrong?</h2>
+<div class="grid"><div class="pane">
+<label for="n">Total cells <output id="nv"></output></label>
+<input id="n" type="range" min="6" max="9" value="6" step="1">
+<div class="btns"><button data-p="6">1 million</button><button data-p="7">10 million</button><button data-p="8">100 million</button><button data-p="9">1 billion</button></div>
+<p>Here the score is the error probability for the hardest of the six gases. The best isolated measurement must stay <b>above</b> the first threshold. The two assisted methods stay <b>below</b> theirs.</p>
+<p class="note">The earlier fixed measurement on one isolated cell has a weaker performance guarantee. Its worst error is above <strong id="orig"></strong> per million.</p>
+</div>
+<div class="pane ink" id="bars"><div class="eyebrow">Guaranteed thresholds · per million trials</div>
+<div class="row"><span>Any isolated measurement</span><strong class="goldtext" id="alone"></strong></div><div class="bar gold"><i style="width:96.33%"></i></div>
+<div class="row"><span>With four bits</span><strong class="bright" id="bits"></strong></div><div class="bar"><i style="width:77.33%"></i></div>
+<div class="row"><span>With the exact sum</span><strong class="bright" id="all"></strong></div><div class="bar"><i style="width:31%"></i></div>
+<p class="note">The scale follows the total cell count. Bar lengths compare bounds, not sample data. The small message comes from measuring the other cells, which consumes their phase records.</p>
+</div></div></section>
+<section><div class="eyebrow">03 &nbsp; / &nbsp; One possible report</div><h2>See the phase shift</h2>
+<div class="grid"><div class="pane"><label for="level">Centered level <output id="x"></output></label>
+<input type="range" id="level" min="0" max="30" step="1" value="28">
+<p>At this level, compare the predicted phase shift before and after the correction. The example uses your gas, cell count and fluctuation above.</p>
+<p class="note">This illustration uses the quadratic approximation and a continuous slider for the standardized sum. It shows the extra phase relative to the zero-offset level, excluding the desired signal and the loss of coherence.</p>
+</div><div class="pane ink">
+<div class="eyebrow">Extra rotation · radians</div>
+<svg viewBox="0 0 380 132" role="img" aria-label="Phase rotations before and after receiving four bits">
+<g stroke="#648186" stroke-width="2" fill="none"><circle cx="92" cy="65" r="53"/><circle cx="288" cy="65" r="53"/><path d="M92 3V127M288 3V127" stroke-dasharray="4 4"/></g>
+<g stroke-linecap="round" stroke-width="5"><path id="a1" stroke="#ffca71" d="M92 65V15"/><path id="a2" stroke="#82e4c5" d="M288 65V15"/></g></svg>
+<div class="meters"><div>Before<br><strong id="before" class="goldtext"></strong></div><div>After four bits<br><strong id="after" class="bright"></strong></div></div>
+</div></div></section>
+<section><h2>What remains open</h2>
+<p>Only shared gas and geometry modes fluctuate here. A nearby part of the environment might learn the individual cell’s internal level. If so, even a perfectly delivered sum could leave an error. The model also assumes that the other readings can be collected and sent back.</p>
+<p>Two bits suffice in a separate large-system limit with exact spectral weights. That result gives no finite threshold. All displayed finite bounds use the original nominal weights.</p>
+</section><footer><a href="Draft-R596/README.md">Research guide</a> · <a href="Draft-R596/Readout.md">Isolated limit</a> · <a href="Draft-R596/Message.md">Four-bit protocol</a> · <a href="Draft-R596/Nonlinear.md">Finite guarantee</a></footer></main>
+<script>
+const el=id=>document.getElementById(id),levels=[-0.054887687500000004, -0.04509023528125, -0.045079257743750004, -0.0363685817375, -0.0363466266625, -0.028700771793750003, -0.028651372874999997, -0.023277868268749998, -0.02311320520625, -0.01866181375, -0.015302687274999999, -0.015127046675, -0.01508862529375, -0.00674569679375, -0.006696297875, 0.0, 0.006696297875, 0.00674569679375, 0.01508862529375, 0.015127046675, 0.015302687274999999, 0.01866181375, 0.02311320520625, 0.023277868268749998, 0.028651372874999997, 0.028700771793750003, 0.0363466266625, 0.0363685817375, 0.045079257743750004, 0.04509023528125, 0.054887687500000004],lambda=[51027.8195042447, 51030.80963395546, 51031.81700779405, 51033.84777778551, 51036.93405563593, 51040.06858994331],variance=0.0006027861745827947;
+const sig=(s,d=2)=>(s>1e-10?'+':'')+(Math.abs(s)<1e-10?0:s).toFixed(d);
+const set=(id,s)=>{el(id).textContent=s};
+function refresh(){
+ let z=+el('z').value/100, j=el('g').selectedIndex, p=+el('n').value,n=10**p;
+ let bin=Math.min(15,Math.max(0,Math.floor(+el('z').value/36)+8)),q=.36*(bin-7.5);
+ set('token',bin.toString(2).padStart(4,'0'));set('q',sig(q));set('delta',sig(z-q));set('zval',sig(z));
+ el('scale').innerHTML=Array.from({length:16},(_,i)=>'<span class="'+(i===bin?'on':'')+'"></span>').join('');
+ set('nv',n.toLocaleString('en-US'));
+ for(const e of document.querySelectorAll('[data-p]')) e.setAttribute('aria-pressed',String(+e.dataset.p===p));
+ for(const [id,v] of [['orig',2500],['alone',289],['bits',232],['all',93]]){
+ set(id,(id==='orig'?'':id==='alone'?'Above ':'Below ')+(v*1e6/n).toFixed(p-6));
+ }
+ let x=levels[+el('level').value],r=Math.sqrt((n-1)*variance);
+ let raw=lambda[j]*(x*x+2*x*r*z)/n,corrected=raw-51034*(x*x+2*x*r*q)/n;
+ set('x',sig(x,5));set('before',sig(raw,6));set('after',sig(corrected,6));
+ el('a1').setAttribute('transform','rotate('+(-raw*180/Math.PI)+' 92 65)');
+ el('a2').setAttribute('transform','rotate('+(-corrected*180/Math.PI)+' 288 65)');
+}
+for(let id of ['z','level','n','g'])el(id).oninput=refresh;
+el('swap').onclick=()=>{el('g').selectedIndex=(el('g').selectedIndex+1)%6;refresh()};
+el('reset').onclick=()=>{el('g').selectedIndex=0;el('z').value=119;el('n').value=6;el('level').value=28;refresh()};
+for(const e of document.querySelectorAll('[data-p]'))e.onclick=()=>{el('n').value=e.dataset.p;refresh()};refresh();
+</script></body></html>

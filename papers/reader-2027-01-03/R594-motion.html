@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which way did the particles go? · R594</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f5ed;color:#142d35;font:17px/1.55 system-ui,sans-serif}
+main{width:min(1050px,94%);margin:36px auto 72px}h1,h2,h3,p{margin:0 0 .7em}
+h1,h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.032em;line-height:1.1}
+h1{font-size:clamp(2.5rem,6vw,4.45rem);max-width:16em;margin:.38em 0 .33em}
+h2{font-size:clamp(1.75rem,4vw,2.5rem)}h3{font-size:1.02rem}
+a{color:#00645f;text-underline-offset:.2em}header>p{max-width:53em}
+.eyebrow{font-size:.8rem;font-weight:750;letter-spacing:.135em;text-transform:uppercase;color:#12645c}
+section{border-top:1px solid #c5cbc3;margin:32px 0;padding:26px 0 0}
+.grid{display:grid;grid-template-columns:1fr 1.4fr;gap:22px;align-items:start}
+.pane{background:white;border-radius:16px;padding:22px;border:1px solid #e4e4dc;min-width:0}
+.ink{background:#12353b;color:#fff;border-color:#12353b}.ink .note{color:#d5e6e3}
+label{display:flex;justify-content:space-between;gap:.3em;align-items:center;font-weight:620}
+input[type=range]{width:100%;accent-color:#08766b;margin:13px 0 19px;cursor:pointer}
+input[type=checkbox]{accent-color:#08766b;width:20px;height:20px;flex-shrink:0}
+button{border:1px solid #177268;background:#fafdfb;color:#00564d;border-radius:7px;padding:8px 12px;cursor:pointer;font:600 .9rem system-ui}
+button:hover,button[aria-pressed=true]{background:#08766b;color:white}
+.btns{display:flex;gap:7px;flex-wrap:wrap;margin:5px 0 15px}
+.note,footer{font-size:.9rem;color:#445d63}.note:last-child{margin-bottom:0}
+.bar{height:15px;background:#315058;border-radius:6px;overflow:hidden;margin:7px 0 15px}
+.bar i{display:block;height:100%;background:#82e4c5}.bar.gold i{background:#ffca71}
+.row{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+output,.row strong,.number{font-variant-numeric:tabular-nums}.number{font-size:clamp(1.7rem,4vw,2.4rem);font-weight:650;letter-spacing:-.04em;line-height:1.2;margin:.1em 0 .36em}
+.bright{color:#82e4c5}.goldtext{color:#ffca71}
+figure{margin:14px 0 0}svg{display:block;max-width:100%}
+.steps{display:flex;gap:7px;margin:12px 0}.steps span{height:11px;flex:1;border-radius:3px;background:#315058}.steps .on{background:#82e4c5}
+footer{border-top:1px solid #c5cbc3;padding-top:15px}p,div{overflow-wrap:anywhere}
+@media(max-width:740px){.grid{grid-template-columns:1fr}body{font-size:16px}main{margin:22px auto}.pane{padding:17px}.grid{gap:12px}}
+.bar i{transition:width .15s ease}#bars .bar{height:9px;margin:4px 0 8px}#bars{margin:15px 0 22px}#bars .row{font-size:.91rem}.row strong{flex-shrink:0}output{font-weight:720;color:#036157}label{flex-wrap:wrap}.pane.ink{align-self:stretch}@media(prefers-reduced-motion:reduce){.bar i{transition:none}}.contacts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;margin:11px 0 19px;text-align:center}.contacts div{background:#204850;padding:6px 0;border-radius:6px}.contacts strong{display:block;color:#82e4c5;font-size:1.25rem}.contacts span{font-size:clamp(.58rem,2.9vw,.78rem)}@media(max-width:395px){.contacts{grid-template-columns:repeat(3,minmax(0,1fr))}}.pane.ink .eyebrow{color:#82e4c5}.pane.ink{display:flex;flex-direction:column;justify-content:center}#leak{margin-left:0}#arrival,#need{white-space:nowrap}.row{flex-wrap:wrap}.row strong{font-size:1.06rem}.row{margin:.25em 0 .55em}.number{overflow-wrap:normal}button:disabled{opacity:.5}svg{width:100%}.note{margin:.75rem 0}input[type=range]{min-width:0}select{max-width:100%;width:100%;background:white;color:#12353b;font:inherit;font-size:1rem;border:1px solid #147366;border-radius:8px;padding:.62em;margin:.45em 0 1.15em}.number{font-size:clamp(1.4rem,6vw,2.4rem)}#menu:disabled{opacity:.6}</style></head><body><main>
+
+<header><div class="eyebrow">Bounded Observer &nbsp; / &nbsp; R594 &nbsp; / &nbsp; Model results</div>
+<h1>Which way did the particles go?</h1>
+<p>Reverse four streams of particles. Their energy, net momentum and pressure stay the same. The earlier gravitational experiment missed the reversal entirely. Here a twist in the arrangement of the streams gives a clock inside the system a way to read it.</p>
+<a href="Where-we-stand-R594.md">Plain-language overview</a> &nbsp; · &nbsp; <a href="Draft-R594/README.md">Proofs and limits</a></header>
+<section><div class="eyebrow">01 &nbsp; · &nbsp; A moving pattern of light</div>
+<h2>Can one clock read the answer?</h2>
+<p>Imagine painting narrow stripes onto a moving beam. Gravity changes how far the stripes travel before the clock reads ¼. A detector on the clock can record the stripe that arrives. All distances and times use the model’s own units.</p>
+<div class="grid"><div class="pane">
+<label for="menu">Which gas samples?</label>
+<select id="menu"><option value="0">The original five from R593</option><option value="1">Five evenly spaced samples</option><option value="2">All six together</option></select>
+<label for="gas">Directional bias <output id="beta"></output></label>
+<input type="range" id="gas" min="0" max="4" value="0" step="1">
+<div class="btns"><button id="flip">Reverse the pure gas</button><button id="equal">Balance both ways</button></div>
+<div class="row"><span>Positive population</span><strong id="share"></strong></div>
+<div class="bar gold"><i id="frac"></i></div>
+<label for="error">Combined error <output id="err"></output></label>
+<input id="error" type="range" min="0" max="900" value="200" step="1">
+<p class="note">Error in millionths of initial distance. This includes clock timing, detector width and registration. The source and gravity law stay calibrated.</p>
+<label for="test">Use the twist and unequal expansion<input type="checkbox" id="test" checked></label>
+</div><div class="pane ink" aria-live="polite">
+<div class="eyebrow" id="readtitle">Distance traveled</div><div class="number bright" id="pos"></div>
+<svg id="plot" viewBox="0 0 510 240" role="img" aria-label="Arrival intervals with the selected error"></svg>
+<div class="row"><span>All choices separated</span><strong id="sep" class="goldtext"></strong></div>
+<div class="row"><span>Smallest guaranteed gap before error</span><strong id="gap"></strong></div>
+<p class="note" id="readout"></p>
+</div></div>
+<p class="note"><a href="Draft-R594/Signal.md">How the clock works</a> · <a href="Draft-R594/helix.txt">Interval data</a> · <a href="Draft-R594/rays.txt">Second calculation</a>. The gas and beam are continuous. Energy-degenerate labels and a local copy operation are assumed. No physical device was built.</p></section>
+<section><div class="eyebrow">02 &nbsp; · &nbsp; An invisible replacement</div>
+<h2>Would heavier particles give the game away?</h2>
+<div class="grid"><div class="pane">
+<label for="mass">Mass per particle <output id="unit"></output></label>
+<input type="range" id="mass" min="0" max="4" value="1" step="1">
+<label for="match">Hold energy at each velocity fixed<input id="match" type="checkbox" checked></label>
+<p class="note">Keep the same velocities. Each initial particle has energy twice its rest mass. The reference has 48 particles of unit mass, with equal populations in four directions.</p>
+</div><div class="pane ink" aria-live="polite">
+<div class="row">Particle count<strong id="count"></strong></div><div class="bar gold"><i id="particles"></i></div>
+<div class="row">Total energy<strong id="energy"></strong></div><div class="bar"><i id="energybar"></i></div>
+<div class="number bright" id="invisible"></div><p class="note" id="reason"></p></div></div>
+<p class="note"><a href="Draft-R594/Limits.md">Why the ambiguity survives</a> · <a href="Draft-R594/Velocity.md">What a calibrated gravitational measurement can recover</a>. The count represents a continuum density in a reference volume. Individual collisions and sampling fluctuations are excluded.</p></section>
+<section><div class="eyebrow">03 &nbsp; · &nbsp; A conditional quantum test</div>
+<h2>Balanced gas or several alternatives?</h2>
+<p>A gas with equal populations in every run and an equal superposition of opposite gas configurations can have the same average populations. A calibrated linear quantum reader must respect this bound.</p>
+<div class="grid"><div class="pane">
+<label for="score">Correct identification on outer cases<output id="eta"></output></label>
+<input id="score" type="range" min="0" max="1000" value="990">
+<label for="many">Use four outer cases instead of two<input id="many" type="checkbox"></label>
+<p class="note">The central record belongs to the physically balanced gas. The question is how often a superposition of other states could produce that same record.</p>
+</div><div class="pane ink" aria-live="polite">
+<div class="eyebrow">Central record ceiling · one phase choice</div>
+<div class="number goldtext" id="fixed"></div><div class="bar gold"><i id="fixedbar"></i></div>
+<div class="row"><span>Phase-averaged ceiling</span><strong class="bright" id="avg"></strong></div><div class="bar"><i id="avgbar"></i></div>
+<p class="note">Both are upper bounds. The same apparatus must act on all inputs. These are hypothetical calibration scores.</p>
+</div></div></section>
+<footer><a href="Draft-R594/Alternatives.md">Quantum bound</a> · <a href="Draft-R594/Quantum.md">Finite lattice detector</a> · <a href="Draft-R594/Evolution.md">Curvature test</a> · <a href="R594-replay.txt">Replay</a>
+<p class="note">The three panels describe distinct mathematical comparisons. The model uses Einstein evolution for the first and second. A shared physical law for quantum matter, gravity and the apparatus remains open.</p></footer></main>
+<script>
+const el=id=>document.getElementById(id), put=(id,s)=>el(id).textContent=s,bar=(id,w)=>el(id).style.width=Math.max(0,Math.min(100,w))+'%';
+const series=[[0.2218842706260281, 0.22188427176464634], [0.2218772106544485, 0.22187721178849534], [0.22187485381086272, 0.2218748549434025], [0.22187013484527304, 0.2218701359748186], [0.22186304320376551, 0.22186304432887557], [0.22185593573518875, 0.22185593685594615]],control=[[0.22197750260760069, 0.22197750302664598], [0.22197750260760069, 0.22197750302664598], [0.22197750260760069, 0.22197750302664598], [0.22197750260760069, 0.22197750302664598], [0.22197750260760069, 0.22197750302664598], [0.22197750260760069, 0.22197750302664598]], labels=['−1','−½','−⅓','0','+½','+1'], fractions=[0,1/4,1/3,1/2,3/4,1];
+const lists=[[0,2,3,4,5],[0,1,3,4,5],[0,1,2,3,4,5]];
+function draw(){
+ const test=el('test').checked,m=+el('menu').value,menu=lists[m],r=+el('error').value/100;
+ const g=el('gas');g.max=menu.length-1;let cur=menu[+g.value];
+ el('gas').disabled=el('menu').disabled=el('equal').disabled=!test;
+ if(!test)cur=cur===5?5:0;
+ put('beta',labels[cur]);put('err',r.toFixed(2)+' × 10⁻⁶');put('share',(100*fractions[cur]).toFixed(2)+'%');bar('frac',100*fractions[cur]);
+ let ids=test?menu:[0,5],data=test?series:control,base=test?221850:221960;
+ let pts=ids.map((j,i)=>[j,...(data[j]).map(x=>x*1e6-base)]);
+ let gap=Infinity;
+ for(let i=1;i<pts.length;i++)gap=Math.min(gap,pts[i-1][1]-pts[i][2]);
+ const clear=gap>2*r, hits=ids.filter(j=>Math.max(data[j][0]-data[cur][1],data[cur][0]-data[j][1])*1e6<=2*r);
+ put('pos',((data[cur][0]+data[cur][1])/2).toFixed(9));put('sep',clear?'Yes':'No');
+ put('gap',gap>0?(Math.floor(gap*1000)/1000).toFixed(3)+' × 10⁻⁶':'0');
+ let x=u=>84+(u+5)*8.4;
+ let svg='<g font-size="18" fill="white"><text x="10" y="19">Bias</text><text x="92" y="19">Position ± error, magnified</text>';
+ for(let i=0;i<pts.length;i++){
+   const [j,l,h]=pts[i],y=44+i*(163/(pts.length-1)),cc=cur===j?'#ffca71':'#82e4c5';
+   svg+='<text x="10" y="'+(y+6)+'" fill="'+cc+'">'+labels[j]+'</text><path d="M70 '+y+' H500" stroke="#36555b"/><rect x="'+x(l-r)+'" y="'+(y-6)+'" width="'+Math.max(.5,x(h+r)-x(l-r))+'" height="12" rx="4" opacity=".62" fill="'+cc+'"/><circle cx="'+x((l+h)/2)+'" cy="'+y+'" r="5" fill="'+cc+'"/>';
+ }
+ el('plot').innerHTML=svg+'<text x="68" y="237" font-size="15">Earlier position</text><text text-anchor="end" x="500" y="237" font-size="15">Farther along →</text></g>';
+ put('readout',!test?'Zero twist. Only the two pure cases are plotted. Reversal leaves their signals identical.':hits.length===1?'The selected reading is unique at this tolerance. Each strip shows a possible arrival range.':'The selected range overlaps another. Possible biases include '+hits.map(j=>labels[j]).join(', ')+'.');
+}
+function reset(){el('gas').value=0;el('error').value=[200,300,100][+el('menu').value];draw()}
+el('menu').onchange=reset;el('test').onchange=()=>{if(!el('test').checked)el('gas').value=0;draw()};
+el('flip').onclick=()=>{el('gas').value=+el('gas').value===0?el('gas').max:0;draw()};
+el('equal').onclick=()=>{el('gas').value=lists[+el('menu').value].indexOf(3);draw()};
+el('gas').oninput=el('error').oninput=draw;
+function mass(){
+ let m=[.5,1,2,3,4][+el('mass').value],n=el('match').checked?48/m:48,E=2*m*n;
+ put('count',n);put('energy',E);put('unit',m+'×');bar('particles',100*n/96);bar('energybar',100*E/384);
+ put('invisible',E===96?'Same gravity':'Energy changed');
+ put('reason',E===96?'The total energy carried at every velocity matches. Gravity alone sees the same source.':'The original geometry no longer satisfies the same matter constraint. The gravitational source has changed.');
+}
+function score(){
+ let m=el('many').checked?4:2,h=+el('score').value/1000,p=1-Math.max(0,m*Math.sqrt(h)-(m-1))**2;
+ put('eta',(100*h).toFixed(1)+'%');put('fixed',(100*p).toFixed(4)+'%');bar('fixedbar',100*p);
+ put('avg',(100*(1-h)).toFixed(1)+'%');bar('avgbar',100*(1-h));
+}
+el('mass').oninput=el('match').onchange=mass;el('score').oninput=el('many').onchange=score;
+reset();mass();score();
+</script></body></html>

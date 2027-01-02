@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What a second look can reveal · Bounded Observer R583</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f5ed;color:#142d35;font:17px/1.55 system-ui,sans-serif}
+main{width:min(1050px,94%);margin:36px auto 72px}h1,h2,h3,p{margin:0 0 .7em}
+h1,h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.032em;line-height:1.1}
+h1{font-size:clamp(2.5rem,6vw,4.45rem);max-width:16em;margin:.38em 0 .33em}
+h2{font-size:clamp(1.75rem,4vw,2.5rem)}h3{font-size:1.02rem}
+a{color:#00645f;text-underline-offset:.2em}header>p{max-width:53em}
+.eyebrow{font-size:.8rem;font-weight:750;letter-spacing:.135em;text-transform:uppercase;color:#12645c}
+section{border-top:1px solid #c5cbc3;margin:32px 0;padding:26px 0 0}
+.grid{display:grid;grid-template-columns:1fr 1.4fr;gap:22px;align-items:start}
+.pane{background:white;border-radius:16px;padding:22px;border:1px solid #e4e4dc;min-width:0}
+.ink{background:#12353b;color:#fff;border-color:#12353b}.ink .note{color:#d5e6e3}
+label{display:flex;justify-content:space-between;gap:.3em;align-items:center;font-weight:620}
+input[type=range]{width:100%;accent-color:#08766b;margin:13px 0 19px;cursor:pointer}
+input[type=checkbox]{accent-color:#08766b;width:20px;height:20px;flex-shrink:0}
+button{border:1px solid #177268;background:#fafdfb;color:#00564d;border-radius:7px;padding:8px 12px;cursor:pointer;font:600 .9rem system-ui}
+button:hover,button[aria-pressed=true]{background:#08766b;color:white}
+.btns{display:flex;gap:7px;flex-wrap:wrap;margin:5px 0 15px}
+.note,footer{font-size:.9rem;color:#445d63}.note:last-child{margin-bottom:0}
+.bar{height:15px;background:#315058;border-radius:6px;overflow:hidden;margin:7px 0 15px}
+.bar i{display:block;height:100%;background:#82e4c5}.bar.gold i{background:#ffca71}
+.row{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+output,.row strong,.number{font-variant-numeric:tabular-nums}.number{font-size:clamp(1.7rem,4vw,2.4rem);font-weight:650;letter-spacing:-.04em;line-height:1.2;margin:.1em 0 .36em}
+.bright{color:#82e4c5}.goldtext{color:#ffca71}
+figure{margin:14px 0 0}svg{display:block;max-width:100%}
+.steps{display:flex;gap:7px;margin:12px 0}.steps span{height:11px;flex:1;border-radius:3px;background:#315058}.steps .on{background:#82e4c5}
+footer{border-top:1px solid #c5cbc3;padding-top:15px}p,div{overflow-wrap:anywhere}
+@media(max-width:740px){.grid{grid-template-columns:1fr}body{font-size:16px}main{margin:22px auto}.pane{padding:17px}.grid{gap:12px}}
+</style></head><body><main>
+<header><div class="eyebrow">Bounded Observer &nbsp; / &nbsp; Research note 583</div>
+<h1>What a second look can reveal</h1>
+<p>When does one more observation change the answer? Try two small quantum worlds. In the first, keep the same specimen. In the second, bring together the readings from the last missing spin.</p></header>
+<section><h2>1 &nbsp; Keep the history</h2>
+<p>One device has three hidden levels, the other four. If you start fresh every time, their output qubits agree for every input and every waiting time. Load the same port again after it empties and the devices can part company.</p>
+<div class="grid"><div class="pane">
+<label for="delay">Wait per load <output id="delayOut"></output></label>
+<input type="range" id="delay" min="0" max="200" value="100">
+<h3>Successes required in a row</h3>
+<div class="btns" id="runs"><button data-j="1">One</button><button data-j="2">Two</button><button data-j="3">Three</button></div>
+<label for="reset">Start fresh after each success<input type="checkbox" id="reset"></label>
+<figure><svg viewBox="0 0 320 96" role="img" aria-label="The single-load success curve is identical in both devices, peaking at six sevenths.">
+<path stroke="#cbd9d7" fill="none" d="M12 4V70H308"/><path id="curve" stroke="#08766b" stroke-width="3" fill="none"/>
+<path id="mark" stroke="#964900" stroke-width="1.8" fill="none"/><circle id="dot" r="4.5" fill="#964900"/>
+<g font-family="system-ui" font-size="12" fill="#42515a"><text x="9" y="89">0</text><text x="155" y="89">T</text><text x="291" y="89">2T</text></g>
+</svg><figcaption class="note">One load, either device. T is the first peak.</figcaption></figure>
+</div>
+<div class="pane ink" aria-live="polite">
+<h3 id="runLabel"></h3>
+<div class="row">Three hidden levels <strong id="three"></strong></div>
+<div class="bar"><i id="bar3"></i></div>
+<div class="row">Four hidden levels <strong id="four"></strong></div>
+<div class="bar gold"><i id="bar4"></i></div>
+<div class="note">Chance of at least one such run in 12 independent trials with the four-level device</div>
+<div class="number goldtext" id="power"></div>
+<p id="insight"></p><p class="note">The claim of exclusion requires an impossible event in the three-level model and perfect measurement. A finite run of silence proves neither model.</p>
+</div></div>
+<p class="note" style="margin-top:14px"><a href="Draft-R583/Alias.md">Exact channel construction</a> &nbsp;·&nbsp; <a href="Draft-R583/Repeat.md">What an optimal repeated record determines</a></p></section>
+<section><h2>2 &nbsp; Compare the whole chain</h2>
+<p>Each spin can point either way. A wall costs one energy gap whenever two neighbors differ. The thermal odds for a wall are one to five. A second preparation has exactly the same wall counts. Its hidden difference is a correlation among all the spins.</p>
+<div class="grid">
+<div class="pane">
+<label for="copies">Independent copies <output id="k"></output></label>
+<input id="copies" type="range" min="1" max="12" value="3">
+<label for="coherence">Full-chain correlation <output id="c"></output></label>
+<input id="coherence" type="range" min="0" max="240" value="100">
+<div class="btns"><button id="thermal">Thermal</button><button id="example">Paper example</button></div>
+<label for="omit">Leave one spin out<input id="omit" type="checkbox"></label>
+<p class="note" id="access" style="margin-top:12px"></p>
+</div>
+<div class="pane ink" aria-live="polite">
+<div class="row"><h3>Mean energy released</h3><strong>gap units</strong></div>
+<div class="number" id="pay"></div>
+<p id="why"></p>
+<div class="row"><span>First profitable copy count</span><strong id="threshold"></strong></div>
+<div class="steps" id="levels"></div>
+<p class="note">Green marks profitable counts from 1 to 12 with full access. The reading above is for one specified cycle. A negative value means the cycle costs energy. Doing nothing always gives zero.</p>
+</div></div>
+<p class="note" style="margin-top:14px"><a href="Draft-R583/paper/One-Missing-Spin.pdf">Read the short paper</a> &nbsp;·&nbsp; <a href="Draft-R583/Walls.md">Exact work and test</a> &nbsp;·&nbsp; <a href="Draft-R583/Omission.md">What remains hidden</a></p></section>
+<footer>Local mathematical models with ideal controls. No laboratory observations. Changes in mean system energy exclude preparation, measurement and apparatus costs. <a href="Where-we-stand-R583.md">Research overview</a></footer>
+<script>
+const el=id=>document.getElementById(id), pct=x=>(100*x).toFixed(3)+'%';
+const phase=t=>Math.sin(Math.PI*t/2)**2;
+const path=Array.from({length:201},(_,i)=>(i?'L':'M')+(12+i*1.48)+' '+(70-61*phase(i/100))).join(' ');
+el('curve').setAttribute('d',path);
+let j=3;
+function seq(u,f,n){
+ let v=0,D=u.length+1;
+ for(let i=0;i<D-n;i++){
+  let a=2**(-i)/(2*(1-2**(-D)));
+  for(let k=0;k<n;k++)a*=4*u[i+k]*(1-u[i+k])*f;
+  v+=a;
+ }
+ return v;
+}
+function experiment(){
+ const t=el('delay').value/100,f=phase(t),fresh=el('reset').checked;
+ const x=12+148*t,y=70-61*f;
+ el('mark').setAttribute('d','M'+x+' 70V'+y);
+ el('dot').setAttribute('cx',x);el('dot').setAttribute('cy',y);
+ el('delayOut').textContent=t.toFixed(2)+' T';
+ document.querySelectorAll('[data-j]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.j===j));
+ const a=fresh?(6*f/7)**j:seq([.5,.5],f,j);
+ const b=fresh||j===1?a:seq([.451986607327,.321181269398,.763976746183],f,j);
+ el('runLabel').textContent='Probability of '+['','one success','two consecutive successes','three consecutive successes'][j];
+ el('three').textContent=pct(a);el('four').textContent=pct(b);
+ el('bar3').style.width=a*100+'%';el('bar4').style.width=b*100+'%';
+ el('power').textContent=pct(1-(1-b)**12);
+ el('insight').textContent=f<1e-15?'Neither device empties at this delay.':fresh?'Every reset erases the distinction.':j===1?'One observation cannot tell them apart.':j===2?'Both can succeed twice. The rates differ.':'Three consecutive successes exclude the three-level device under the ideal assumptions.';
+}
+function compare(){
+ const k=+el('copies').value,c=el('coherence').value/300,omit=el('omit').checked;
+ let n=1;
+ while(c>0&&((1+c)/(1-c))**n<=5+1e-12)n++;
+ const w=(.2*((1+c)/2)**k-((1-c)/2)**k)/1.2;
+ el('k').textContent=k;el('c').textContent=c===1/3?'1/3':c.toFixed(4);
+ el('threshold').textContent=c===0?'Never':n;
+ el('levels').innerHTML=Array.from({length:12},(_,i)=>'<span class="'+(c>0&&i+1>=n?'on':'')+'"></span>').join('');
+ el('pay').textContent=omit?'Unavailable':(Math.abs(w)<1e-15?'0':(w>0?'+':'−')+Math.abs(w).toPrecision(5));
+ el('pay').className='number '+(omit||w<=1e-15?'goldtext':'bright');
+ el('access').textContent=omit?'All accessible histories agree with the thermal preparation when the omitted spin stays fixed in each copy.':'Multiply all the X readings from the same chain to measure the correlation.';
+ el('why').textContent=omit?'The full cycle needs the missing spin. With that restriction the best possible work is zero.':w>1e-15?'A profitable swap is possible. Compare all parity signs with a single wall.':'The current preparation is passive at this copy count. No cyclic unitary can yield positive work.';
+}
+document.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{j=+b.dataset.j;experiment()});
+for(const id of ['reset','delay'])el(id).oninput=experiment;
+for(const id of ['coherence','copies','omit'])el(id).oninput=compare;
+el('thermal').onclick=()=>{el('coherence').value=0;compare()};
+el('example').onclick=()=>{el('coherence').value=100;el('copies').value=3;el('omit').checked=false;compare()};
+experiment();compare();
+</script></main></body></html>

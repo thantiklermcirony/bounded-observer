@@ -115,6 +115,70 @@ SCALES_GUIDE = {
 PORT_RECORDS = "papers/returns-2027-01-02"
 PORT_TITLE = "R573–R574 · What returns reveal"
 PORT_INDEX = "registry/studies-R574.json"
+READER_RECORDS = "papers/reader-2027-01-03"
+READER_TITLE = "R575–R601 · What the reader changes"
+READER_INDEX = "registry/studies-R601.json"
+# Modules without a same-stem paper use these descriptions. The source
+# inventory comes from the dated files, including independent supplements.
+READER_TOPICS = {
+    "Three": "Polynomial constraint on a three-state return model",
+    "CutPort": "Two cuts of a paired equilibrium experiment",
+    "RestStep": "Commuting records and recurrence at every tick",
+    "FilterPath": "Stability of a three-step path",
+    "Mass": "Anticommutation, dispersion and a fourth pulse",
+    "EdgeBudget": "Finite bounds on repeated energy shifts",
+    "PairCounts": "Sharp bounds on disagreements from two marginal counts",
+    "Ceilings": "Minimum edge cost and Gram inequalities",
+    "Orbit": "Testing a permanent subspace condition with finitely many iterates",
+    "Port": "Interpolation on a finite grid and two-state matrix identities",
+    "Return": "Memory paths, cycles and order bounds",
+    "Witness": "Mixtures and repeated trials",
+    "Balance": "Comparing the clock and the record weight",
+    "Fold": "Two-step detector bounds and a relative phase",
+    "Bandwidth": "Gaps, bandwidth and passivity",
+    "Activation": "Energy ordering across sectors",
+    "Cycle": "Sign of the work in one cycle",
+    "Reload": "Tail bounds and the cost of missing mass",
+    "Embedding": "Weighted comparisons and cancellations",
+    "Record": "Separation and overlap of six-symbol records",
+    "Visits": "Parity and timing margins",
+    "RecordLaw": "Projection and the first surviving echo coefficient",
+    "Steps": "Finite masks, leakage and separation",
+    "Common": "Graph distances, phases and counts",
+    "Signal": "Interrupted propagation and two delays",
+    "Perfect": "Two-spin prediction and threshold inequalities",
+    "Radius": "Counting shells and bounding the range",
+    "Reversal": "Propagation of an identity from a spanning set",
+    "Angles": "Angular defect and first variation",
+    "Compare": "Expansion, extrapolation and recovery of curvature",
+    "Freedom": "Dimension bounds under competing tensor ranks",
+    "Relative": "Recovering a sign with a shared unknown origin",
+    "Patch": "Pressure, tilt and a finite comparison",
+    "Angular": "Taylor coefficients and angular resolution",
+    "Bands": "Decoding with prescribed integer intervals",
+    "Records": "Stress inversion, constraints and resolution",
+    "Kernel": "Cancellation, transverse polynomials and derivative isolation",
+    "Marks": "Arrival windows, calibration and transport",
+    "Species": "Mass scaling and regrouping at fixed velocity",
+    "Matter": "Material energy, pressure, sound speed and conversion",
+    "Spectral": "Cosine separation and frequency brackets",
+    "Intervals": "Phase intervals, dephasing and variance",
+    "Side": "Conditional phases and coarse measurements",
+    "Volume": "Constraint, clock and finite comparison",
+    "FilterFive": "Five-site filtering and minimum span",
+    "Optics": "Optical recovery of energy and pressure",
+    "Period": "Periodicity and the net signal",
+    "WaveBounds": "Attenuation and the cost of protecting a signal",
+    "Charge": "Reference loss and pair spread",
+    "Dicke": "Transport between charge sectors",
+    "Limit": "Minimum weights and alias bounds",
+    "ReaderStrain": "Strain, placement and compression bounds",
+    "Prefix": "Partial sums and periodic carrier modes",
+    "Transport": "Finite-angle correction and amplification",
+    "Transfer": "Reusing an energy standard in three settings",
+    "Rows": "Sampling identities for a noiseless reader",
+    "Signs": "Sign comparisons, decision depth and errors",
+}
 PORT_GUIDE = {
     "Odds.p_range": "The specified binary response lies strictly between zero and one.",
     "Odds.odds": "Its odds equal the square of the exponential of the input.",
@@ -206,7 +270,7 @@ FINITE_TITLE = f"R{FINITE_STUDIES[0]}–R{FINITE_STUDIES[-1]} · What can a fini
 FINITE_LAW = {f"{FINITE}/Draft-R{n}/{name}.lean" for n, name in (
     (364, "Exchange"), (373, "LawPair"), (380, "Frame"), (409, "Lag"),
     (410, "Routes"), (411, "Pair"))}
-RELAY_LIBRARIES = {"relay141", "relay192", "relay237", "relay252", "relay309", "relay327", "relay334", "relay363", "relay412", "relay452", "relay501", "relay546", "relay554", "relay571", "relay572", "relay574"}
+RELAY_LIBRARIES = {"relay141", "relay192", "relay237", "relay252", "relay309", "relay327", "relay334", "relay363", "relay412", "relay452", "relay501", "relay546", "relay554", "relay571", "relay572", "relay574", "relay601"}
 REPORT_LIBRARIES = RELAY_LIBRARIES | {"ranking", "return", "observation", "holding", "signal", "idalab"}
 # The R332 archive keeps the earlier study for independent replay. Verify
 # the source and its compiler report against the canonical pair in R331.
@@ -352,6 +416,10 @@ LIBS = [
      "R490–R498 examine conservation and the cost of returning a reference. "
      "R499 and R500 ask how much a report received after a decision can help on later trials. "
      "The Lean declarations cover specific implications under their own hypotheses."),
+    ("relay601", READER_TITLE, READER_RECORDS, "",
+     "The studies ask which properties an observer can infer from a record and how the reader changes the system being measured. "
+     "Lean checks particular implications under the hypotheses in each source. The studies give separate arguments for the "
+     "physical models, error budgets and numerical experiments."),
     ("relay574", PORT_TITLE, PORT_RECORDS, "",
      "R573 tests a relation between two pairs of odds. R574 asks when a finite list of exact return probabilities "
      "fixes all later ones and when five readings exclude a nonnegative moment representation. Lean checks 43 statements "
@@ -584,8 +652,15 @@ def scan(path, lib):
     role = ("audit" if module.endswith("Audit") else "extractor" if module=="MapAll"
             else "entry" if module in {"BoundedObserver","FromInside","InsideKernel"}
             else "tactic" if module.endswith(".Tactics") else "proof")
+    if ident == "relay601":
+        # R584 Audit proves inequalities for the price of an audit.
+        role = "proof"
+        paper = (ROOT/path).with_suffix(".md")
+        title = (clean(paper.read_text(encoding="utf-8-sig").splitlines()[0])
+                 if paper.is_file() else READER_TOPICS.get(paper.stem, module))
     pending = ""
-    for n,line in enumerate(text.splitlines(),1):
+    source_lines = text.splitlines()
+    for n,line in enumerate(source_lines,1):
         if n in docs:
             pending = docs[n]
         if not line.strip():
@@ -623,6 +698,16 @@ def scan(path, lib):
             if ident == "relay574":
                 need(name in PORT_GUIDE, "Missing return study explanation for "+name)
                 summary = PORT_GUIDE[name]
+            if ident == "relay601":
+                # Show the opening of the actual statement. Preserve local
+                # let-bindings and never promote proof text to a hypothesis.
+                tail = " ".join(" ".join(source_lines[n-1:])[m.end():].split())
+                header, sep, _ = tail.partition(":=")
+                if "let " in header:
+                    header, sep, _ = tail.partition(":= by")
+                need(sep and "theorem " not in header and "lemma " not in header,
+                     "Check declaration preview for "+name)
+                summary = clean(header)
             results.append(dict(name=name,short=short,kind=m["kind"],private="private" in m["mods"],
                                 library=ident,module=module,path=path,line=n,
                                 url=BLOB+quote(path)+"#L"+str(n),summary=summary,claims=[]))
@@ -833,9 +918,39 @@ def indexed_studies(prefix, index_path, start, end, first):
         yield row
 
 
+def reader_inventory(discovered):
+    """Cross-check the reader release independently of the study registry."""
+    folder = ROOT/READER_RECORDS
+    sources = {p for p in discovered if p.startswith(READER_RECORDS+"/")}
+    declared = set()
+    for manifest in sorted(folder.glob("*/SHA256SUMS.txt")):
+        entries = [s for s in manifest.read_text(encoding="utf-8-sig").splitlines()
+                   if s.endswith((".lean","-log.txt"))]
+        if not entries:
+            continue
+        files = {}
+        for line in entries:
+            match = re.fullmatch(r"([0-9a-f]{64})  (.+)", line)
+            need(match and match[2] not in files, "Malformed or duplicate entry in "+str(manifest))
+            path = manifest.parent/match[2]
+            # Several original reports use CRLF. Manifests cover the
+            # archived bytes, unlike the normalized proof directory hashes.
+            need(path.is_file() and hashlib.sha256(path.read_bytes()).hexdigest()==match[1],
+                 "Reader manifest differs for "+str(path))
+            files[match[2]] = path.relative_to(ROOT).as_posix()
+        lean = {p for p in files.values() if p.endswith(".lean")}
+        need(set(files.values()) == lean | {measure_log(p) for p in lean},
+             "Unpaired reader source or report in "+str(manifest))
+        declared.update(lean)
+    need(sources==declared, "Unlisted or missing reader source "+str(sorted(sources ^ declared)))
+    need({p.split("/")[2] for p in sources if p.startswith(READER_RECORDS+"/Draft-")}
+         == {f"Draft-R{n}" for n in range(575,602)}, "Reader study coverage changed")
+
+
 def build():
     sources, results, reports = [], [], defaultdict(list)
     discovered = sorted(files())
+    reader_inventory(discovered)
     # Match the LF-normalized hashes stored in the directory. Preserve the
     # pre-existing public links first and then the earliest study in reading order.
     renewal = "papers/renewal-2026-12-23/"
@@ -936,6 +1051,17 @@ def build():
                 reports[ident].extend(printed)
     # Separate workspaces may reuse a Lean namespace. Preserve old ledger names,
     # and qualify only genuine collisions, after source deduplication and audits.
+    # Qualify only the new spelling before computing the historical counters.
+    # Each old declaration keeps its published locator.
+    names = Counter(r["name"] for r in results)
+    hashes = Counter(f["sha256"] for f in sources)
+    for f in sources:
+        if f["library"]=="relay601":
+            need(hashes[f["sha256"]]==1, "Repeated reader source requires review: "+f["path"])
+    for row in results:
+        if row["library"]=="relay601" and names[row["name"]]>1:
+            row["lean_name"] = row["name"]
+            row["name"] += " ("+row["module"]+")"
     def new_relay(row):
         return row["library"] == "relay141" and int(row["module"].split(".")[0].split("-R")[-1]) >= 165
     all_names = Counter(r["name"] for r in results)
@@ -1048,6 +1174,7 @@ def return_table(files):
 
 def landing(d):
     rows, names = d["theorems"], {t["name"]:t for t in d["theorems"]}
+    reader = sum(t["library"]=="relay601" and not t["private"] for t in rows)
     private = sum(t["private"] for t in rows)
     covered = sum(bool(t["claims"]) for t in rows)
     measure = sum(t["library"]=="measure" for t in rows)
@@ -1068,6 +1195,8 @@ def landing(d):
         f"**{len(d['files'])} source files · {len(rows)-private:,} public theorems and lemmas · {private} private helpers**","",
         "Find a precise statement, see which programme claims cite it, and identify its workflow or local checks. "
         "Every declaration link opens its first line. Read the premises in the source before using the result.","",
+        f"[{READER_TITLE}](relay601.md) · [{reader} supporting declarations](relay601.md#guides-and-checks) · "
+        f"[Study index](../{READER_INDEX}) · [Finite-wave decision](../{READER_RECORDS}/Draft-R601/Decision.md)","",
         f"[{PORT_TITLE}](relay574.md) · [43 results on odds](relay574.md#draft-r573odds) · "
         f"[22 results on returns](relay574.md#draft-r574returns) · [Study index](../{PORT_INDEX})","",
         f"[{SCALES_TITLE}](relay572.md) · [17 supporting declarations](relay572.md#guides-and-checks) · "
@@ -1116,6 +1245,10 @@ def landing(d):
         ("When does a composition law have an additive coordinate?", "BoundedObserver.Conditions.lawful"),
         ("What assumptions fix passage time in the rescue model?", "RescueWindow.normal_form_passage_time"),
         ("How does the One Law constrain a web of records?", "InsideKernel.Reconstruction.one_law_everywhere"),
+        ("Which two-sector assumptions force three directions and two complex modes per sector?", "Direction.two_records"),
+        ("Which ratio cancels a shared gain and opposite phases?", "RoomRatio.translation"),
+        ("How do three wave numbers cancel the first two corrections?", "FiniteRoom.three"),
+        ("Which adaptive comparison tree distinguishes six ordered cases?", "ReaderSigns.tree"),
         ("Which scaling assumptions make the squared odds balance select four dimensions?", "Race.dimension_balance"),
         ("When do early return probabilities determine all later ones?", "ReturnLaw.observation_theorem"),
         ("Which moment models fail to match the first five survival readings?", "Monitor.cannot_match"),
@@ -1294,8 +1427,14 @@ def landing(d):
         if ident == "boundary":
             job = "[Local audit](../papers/inside-2026-12-20/18-boundary/Proof-audit.txt)"
         lines.append(f"| [{lib['title']}]({nav(lib)}) | {nf} | {len(subset)-priv} | {priv} | {job} |")
-    lines += ["",f"The [programme ledger](../docs/claims.md) has {d['ledger_total']} claims. Of these, {len(d['claims'])} refer explicitly "
-              f"to {covered} distinct declarations. [The crosswalk](claims.md) retains the difference between full and partial coverage. "
+    ledger = json.loads((ROOT/"registry/claims.json").read_text(encoding="utf-8"))["claims"]
+    coverage = Counter(c["proof"] for c in ledger if c["mark"]=="P")
+    need(len(ledger)==d["ledger_total"] and coverage["machine"]+coverage["machine-part"]==len(d["claims"]),
+         "Ledger and Lean coverage differ")
+    lines += ["",f"The [programme ledger](../docs/claims.md) has {d['ledger_total']} claims. "
+              f"It lists {coverage['machine']} with full formal coverage, {coverage['machine-part']} with partial formal coverage "
+              f"and {coverage['paper']} with proofs on paper. "
+              f"The [crosswalk](claims.md) links {len(d['claims'])} claims to {covered} distinct declarations. "
               "Uncited lemmas can still support a cited result. Link echo and IDA have separate checks outside the ledger.",
               "","## Find a name or topic","","Search by a name fragment, module, claim identifier or words from a source comment. "
               "These commands run from the repository root with Python 3.10 or later and no extra packages.","",
@@ -1323,6 +1462,53 @@ def landing(d):
               "Descriptions help locate results. A linked statement gives the exact hypotheses, and its workflow records the checks to run. "
               "A successful Lean check establishes a formal implication. A physical application still needs its own evidence.",""]
     return "\n".join(lines)
+
+
+def reader_guides(files, items):
+    groups = defaultdict(list)
+    for f in files:
+        key = f["module"].split(".",1)[0]
+        match = re.fullmatch(r"(?:Draft-)?R(\d+)(?:-.+)?",key)
+        need(match and 575<=int(match[1])<=601, "Unexpected study folder "+key)
+        groups[int(match[1])].append(f)
+    count = sum(not t["private"] for f in files for t in items[f["path"]])
+    lines = [
+        "## Guides and checks", "",
+        f"[Research edition](../{READER_RECORDS}/README.md) · [Study index](../{READER_INDEX}) · "
+        "[Earlier studies](relay574.md)", "",
+        f"**{len(groups)} studies · {len(files)} Lean files · {count} public theorems and lemmas**", "",
+        "Each study links to its assumptions and replay. Select a module for the statement previews, "
+        "then a declaration for its full hypotheses. The two supplements count under their own study. "
+        "A module name in parentheses distinguishes a reused name in a separate Lean environment.", "",
+        "| Study | Question | Replay | Modules and supplements | Public results |",
+        "| --- | --- | --- | --- | ---: |"]
+    for n, modules in sorted(groups.items()):
+        guide = f"{READER_RECORDS}/Draft-R{n}/README.md"
+        receipt = f"{READER_RECORDS}/R{n}-replay.txt"
+        need((ROOT/guide).is_file() and (ROOT/receipt).is_file(), f"Missing guide or replay for R{n}")
+        title = clean((ROOT/guide).read_text(encoding="utf-8-sig").splitlines()[0]).removeprefix(f"R{n} · ")
+        links = []
+        for module in modules:
+            folder, _, label = module["module"].partition(".")
+            if not folder.startswith("Draft-"):
+                label += " (supplement)"
+            links.append(f"[{label}](#{anchor(module['module'])})")
+        public = sum(not t["private"] for f in modules for t in items[f["path"]])
+        replay = f"[R{n}](../{receipt})"
+        if n==578:
+            replay += f" · [Exchange](../{READER_RECORDS}/R578-exchange-replay.txt)"
+        lines.append(f"| R{n} | [{esc(title)}](../{guide}) | {replay} | {' · '.join(links)} | {public} |")
+    lines.extend(["",
+        "**Read the scope of each result.** "
+        f"The [direction count](../{READER_RECORDS}/Draft-R576/Direction.md) requires the stated sector hypotheses. "
+        f"The [pressure test](../{READER_RECORDS}/Draft-R592/Pressure.md) uses specified changes in a gravitational model. "
+        f"The [finite-wave decision](../{READER_RECORDS}/Draft-R601/Decision.md) depends on calibrated responses or "
+        "explicit bounds on the unknown terms. The formal statements support parts of those arguments. "
+        "The physical assumptions and experimental errors need independent checks.", "",
+        "The directory builder checks the source files and saved reports against each study manifest. "
+        "It compares theorem and lemma names with the axiom requests and checks each report in order. "
+        "Replaying Lean itself is a separate step. Select the replay for the saved results.", ""])
+    return lines
 
 
 def page(d,lib):
@@ -1356,6 +1542,8 @@ def page(d,lib):
                     "The R numbers identify studies in reading order. R44 and R45 have no Lean files. "
                     "Module headings include the source folder to distinguish independent builds. "
                     "Each report records the axioms used when the study was compiled. Rebuilding this directory checks the reports against the source print lists without rerunning Lean.", ""])
+    if lib["id"]=="relay601":
+        top.extend(reader_guides(files,items))
     if lib["id"]=="relay574":
         studies = list(indexed_studies(PORT_RECORDS, PORT_INDEX, 573, 574, 573))
         need((ROOT/src/"README.md").is_file() and len(files)==2, "R573–R574 guides or sources differ")
@@ -1990,6 +2178,10 @@ def page(d,lib):
         path,module = f["path"],f["module"]
         top.append(f"| [{module}](#{anchor(module)}) | {esc(f['title'])} | {f['theorems']} |")
         links = f"[Open `{path}`](../{path}) · {f['lines']:,} lines"
+        if lib["id"]=="relay601":
+            note = Path(path).with_suffix(".md")
+            if (ROOT/note).is_file():
+                links += f" · [Argument](../{note.as_posix()})"
         if lib["id"]=="signal":
             code = module.split(".")[0].removeprefix("Inside-")
             links += f" · [{code} guide](../docs/signal/{code}.md)"
@@ -2011,12 +2203,17 @@ def page(d,lib):
         if not items[path]:
             body.append("This source has no named theorem or lemma declarations.")
             continue
-        body += ["| Declaration | "+("Guide" if lib["id"] in STANDALONE or lib["id"] in {"relay572","relay574"} else "Source comment excerpt")+" | Ledger |",
+        heading = ("Statement preview" if lib["id"]=="relay601" else
+                   "Guide" if lib["id"] in STANDALONE or lib["id"] in {"relay572","relay574"} else "Source comment excerpt")
+        body += ["| Declaration | "+heading+" | Ledger |",
                  "| --- | --- | --- |"]
         for t in items[path]:
             cited = " · ".join(f"[{cid}](claims.md#{cid})" for cid in t["claims"])
             kind = "Private " if t["private"] else ""
-            body.append(f"| {kind}{loc(t)} | {esc(t['summary']) or '—'} | {cited or '—'} |")
+            summary = esc(t["summary"]) or "—"
+            if lib["id"]=="relay601":
+                summary = "`"+t["summary"].replace("|", r"\|")+"`"
+            body.append(f"| {kind}{loc(t)} | {summary} | {cited or '—'} |")
     return "\n".join(top+body+[""])
 
 

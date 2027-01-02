@@ -1,7 +1,7 @@
 """The same short reading order on the current site and the retained specialist pages."""
 import html
 import re
-PROGRAMME = [("records570.html","R570"),("project.html","The idea"),("labs.html","Observatory"),("proofs.html","Proofs"),("claims.html","Evidence"),("papers.html","Reading")]
+PROGRAMME = [("signs601.html","R601"),("project.html","The idea"),("labs.html","Observatory"),("proofs.html","Proofs"),("claims.html","Evidence"),("papers.html","Reading")]
 BY_HAND = ["inside.html","library.html","radiation.html","contribute.html","nobody-outside.html"]
 PLACE = re.compile(r'(?:<button class="nav-open"[^>]*>[^<]*</button>\s*)?'
                    r'<nav\b[^>]*\baria-label="Primary"[^>]*>.*?</nav>', re.S)

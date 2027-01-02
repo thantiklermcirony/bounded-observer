@@ -1,0 +1,62 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two ticks and one question · R576</title>
+<style>
+*{box-sizing:border-box}
+body{background:#f3f1eb;color:#17343a;font:17px/1.5 "Segoe UI",sans-serif;margin:0}
+main{max-width:940px;margin:auto;padding:30px 25px}header{display:flex;justify-content:space-between;font-size:12px;letter-spacing:1.7px;font-weight:650;border-bottom:1px solid #b7c8c5;padding:0 0 11px}
+h1{font:normal clamp(36px,5vw,50px)/1.1 Georgia;margin:21px 0 10px}p{margin:8px 0 18px;max-width:79ch}
+.device{background:#10373e;border-radius:18px;color:#fff;padding:22px 30px;margin:18px 0}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:34px}.row section{min-width:0}output{font-variant-numeric:tabular-nums}.score{font-size:clamp(30px,4.5vw,44px);font-weight:650;display:block;line-height:1.15}.a{color:#7ce0cb}.b{color:#ffbd89}.track{height:9px;background:#31545b;border-radius:10px;margin:10px 0}.track div{height:100%;border-radius:10px}svg{display:block;width:100%;margin:0 auto}label{display:flex;justify-content:space-between;font-size:15px}input[type=range]{width:100%;accent-color:#b2e5de;margin:13px 0}
+button{background:#214b52;padding:8px 14px;font-size:14px;color:#fff;cursor:pointer;border:1px solid #5d8589;border-radius:99px}button:hover,button:focus{background:#387177}.buttons{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 15px}
+.caption{color:#c8dfe0;font-size:14px}.info{padding:18px 22px;background:white;border-radius:15px;border:1px solid #e4e0d5}.info p{margin:0}details{margin:16px 0}summary{font-weight:600;cursor:pointer}a{color:#075e50}footer{font-size:14px}
+@media(max-width:600px){main{padding:17px 12px}.row{gap:16px}.device{padding:19px 14px}.buttons{gap:5px}button{padding:7px 9px}header{font-size:10px}label{font-size:14px}}
+</style></head><body><main>
+<header><span>BOUNDED OBSERVER</span><span>R576 &nbsp; / &nbsp; MODEL TEST</span></header>
+<h1>Two ticks and one question</h1>
+<p>A walker starts at the top of a three-stop ring. Both models give exactly the same first step. Let the walker move again without looking in between. What is the chance it comes home?</p>
+<div class="device">
+<div class="row">
+<section class="a">Reflection walk<output id="sa" class="score">100%</output><div class="track"><div id="ba" style="background:#7ce0cb"></div></div><svg id="a" viewBox="0 0 300 160" aria-label="Reflection model site probabilities"></svg></section>
+<section class="b">Branch walk<output id="sb" class="score">0%</output><div class="track"><div id="bb" style="background:#ffbd89"></div></div><svg id="b" viewBox="0 0 300 160" aria-label="Branch model site probabilities"></svg></section>
+</div>
+<div class="row">
+<section><label for="x">First phase <output id="ox"></output></label><input type="range" id="x" min="0" max="180" value="90"></section>
+<section><label for="y">Second phase <output id="oy"></output></label><input type="range" id="y" min="0" max="180" value="90"></section>
+</div>
+<div class="buttons"><button data-val="0,0">No phase</button><button data-val="45,45">Equal control</button><button data-val="90,90">Opposite results</button><button data-val="0,90">Change late</button><button data-val="90,0">Change early</button></div>
+<div class="caption">A phase changes how paths combine. The circles show calculated probabilities at each stop. The two lower stops are equally likely for this launch.</div></div>
+<div class="info"><p id="read"></p></div>
+<details><summary>What can the test establish?</summary>
+<p>The chance of a return is sin²(first angle) in the reflection walk and ½ sin²(first angle + second angle) in the branch walk. The inputs are degrees. The first model lacks the second model’s independent conserved quantum bit. A result outside these predictions would call for a different model or a new calibration.</p>
+<p>The predictions come from two finite quantum walks. A simulator can reproduce both. No physical observations have been entered.</p></details>
+<h2 style="font:normal 30px Georgia;margin:28px 0 10px">Now give both walks a memory</h2>
+<p>In this second comparison both walks keep the same independent quantum bit. Hold both path phases at 90° and change a hidden delay inside the branch walk. Compare 0° and 120°. The two candidates share every untwisted port history and the same set of frequencies.</p>
+<div class="device">
+<div class="row"><section class="a">Starting model<output class="score">0%</output></section><section class="b">With hidden delay<output id="delayP" class="score">75%</output></section></div>
+<div class="track"><div id="delayBar" style="background:#ffbd89"></div></div>
+<label for="delay">Hidden angle <output id="delayA"></output></label>
+<input type="range" id="delay" min="0" max="180" value="120">
+<div class="buttons"><button data-delay="0">Starting model</button><button data-delay="120">Equal spectrum</button><button data-delay="180">Extra modes</button></div>
+<div id="delayNote" class="caption"></div></div>
+<p><a href="Hidden.md">How to recover the hidden rule from four complex amplitudes</a></p><footer><a href="Turn.md">Read the derivation</a> · <a href="turn.txt">See the checks</a> · <a href="README.md">Measurement programme</a></footer>
+<script>
+const id=x=>document.getElementById(x),fmt=x=>+(100*x).toFixed(2)+'%';
+function draw(key,n){
+id('s'+key).value=fmt(n);id('b'+key).style.width=n*100+'%';
+let txt='<path d="M150 39 L53 122H247Z" stroke="#729093" stroke-width="2" fill="none"/>';
+for(const [x,y,p] of [[150,39,n],[53,122,(1-n)/2],[247,122,(1-n)/2]]){
+ txt+='<circle cx="'+x+'" cy="'+y+'" r="33" fill="#153a40" stroke="currentColor"/><circle cx="'+x+'" cy="'+y+'" r="'+Math.sqrt(p)*32+'" fill="currentColor" opacity=".32"/><text x="'+x+'" y="'+(y+5)+'" text-anchor="middle" font-weight="600" font-size="15" fill="white">'+fmt(p)+'</text>'}
+id(key).innerHTML=txt;
+}
+function show(){
+let x=+id('x').value,y=+id('y').value;
+id('ox').value=x+'°';id('oy').value=y+'°';
+let wave=t=>Math.sin(t*Math.PI/180)**2,a=wave(x),b=.5*wave(x+y);draw('a',a);draw('b',b);
+id('read').textContent=Math.abs(a-b)<1e-10?'The two models agree at this setting. A return count alone cannot separate them here.':Math.abs(a-b)>1-1e-10?'Every reflection walk comes home. Every branch walk ends at another stop. One ideal trial distinguishes these two candidates.':'The difference in return probability is '+(100*Math.abs(a-b)).toFixed(2)+' percentage points. Swap the order of the two phases and watch which response changes.';
+}
+id('x').oninput=id('y').oninput=show;
+for(const button of document.querySelectorAll('[data-val]'))button.onclick=()=>{let v=button.dataset.val.split(',');id('x').value=v[0];id('y').value=v[1];show()};show();
+function hidden(){let v=+id('delay').value,p=Math.sin(v*Math.PI/360)**2,gap=Math.min(Math.abs(v-60),Math.abs(180-v));
+id('delayA').value=v+'°';id('delayP').value=fmt(p);id('delayBar').style.width=(p*100)+'%';
+id('delayNote').textContent=gap===0?'Four extra states now have zero phase. The original four-mode condition fails.':('There are four zero-phase states. The nearest other phase is '+gap+'° away. '+(v===120?'At this gap the 75% contrast is the largest possible in this family.':''));}
+id('delay').oninput=hidden;for(const b of document.querySelectorAll('[data-delay]'))b.onclick=()=>{id('delay').value=b.dataset.delay;hidden()};hidden();</script></main></body></html>

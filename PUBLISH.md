@@ -1,5 +1,7 @@
 # Maintaining the public edition
 
+Preserve the [R575–R601 edition](papers/reader-2027-01-03/README.md) and the archive. Run **python -B papers/reader-2027-01-03/verify.py**, then use the individual guides for computational and formal checks. The homepage reads the R601 simulation table. Rebuild the proof index and observation panel first, then the evidence, programme, records, reading and discovery pages before site verification.
+
 Preserve [R573–R574](papers/returns-2027-01-02/README.md) with both review archives. Run `python -B papers/returns-2027-01-02/verify.py`, then each study's verifier with `--strict --lean` in its Lean environment. R574 includes a separate optional ideal statevector replay under Qiskit. Rebuild the [proof index](proofs/relay574.md) before the site.
 
 Preserve the [R572 supplement](papers/scales-2027-01-02/README.md) and its review archive. Run **python -B papers/scales-2027-01-02/verify.py** for integrity, **python -B papers/scales-2027-01-02/Draft-R572/verify.py --strict --lean** from the matching Lean environment for full replay and **python -B proofs/build_index.py** before the website builds. [Proof scope](proofs/relay572.md) distinguishes the 17 supporting statements from the written geometry.

@@ -1,5 +1,7 @@
 # Computing · Which parts of the past still matter?
 
+**[3 January · External checks and decisions](2027-01-03.md)** · 53 public contributions across 44 external repositories. See the independent read tests, the two merges and the Graphiti port.
+
 **[2 January · Live contribution register](2027-01-02.md)** · 50 open requests in 42 repositories include two new fmdtools fixes. RxPY merged the sequence comparison change. Graphiti adopted the temporal fix through a port. [Run the SMCPy example](weight_recovery.py) with Python 3.11 or later.
 
 **[How the same predictions select different winners](pooled-ranking-2027-01-01/README.md)** · Two-worker XGBoost test, a silent ranking reversal in scikit-learn, an adaptive pooled evaluator and the exact memory needed for future scores. [Earlier numerical studies](range-2027-01-01/README.md).

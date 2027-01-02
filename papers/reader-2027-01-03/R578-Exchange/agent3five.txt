@@ -1,0 +1,68 @@
+==============================================================================
+CHECK 1: ALL 9 D-MATRICES x 3 ORIGINS (27 CASES) + PASSIVE BELL RECORD
+==============================================================================
+  27/27 (9 D-matrices x 3 origins) verified with untouched passive Bell record:
+    Reference (0,0) max |p_5call - 1|   = 4.44e-16
+    8 alternatives  max |p_5call - 0|   = 9.97e-18
+    32 random continuous D max |err|    = 5.55e-16
+  [PASS] Check 1 complete.
+
+==============================================================================
+CHECK 2: RESOURCE SEPARATION - FIXED SCHEDULES vs COHERENT PROGRAMME
+==============================================================================
+  Length n=1 ( 2 fixed words): min |<psi(1)|psi(w)>| = 1.000000 >= 2^(1-n) = 1.000000
+  Length n=2 ( 4 fixed words): min |<psi(1)|psi(w)>| = 0.500000 >= 2^(1-n) = 0.500000
+  Length n=3 ( 8 fixed words): min |<psi(1)|psi(w)>| = 0.250000 >= 2^(1-n) = 0.250000
+  Length n=4 (16 fixed words): min |<psi(1)|psi(w)>| = 0.250000 >= 2^(1-n) = 0.125000
+  Length n=5 (32 fixed words): min |<psi(1)|psi(w)>| = 0.250000 >= 2^(1-n) = 0.062500
+  Length n=6 (64 fixed words): min |<psi(1)|psi(w)>| = 0.250000 >= 2^(1-n) = 0.031250
+  3-call coherent programme: p(z=1)=1.000000, p(z=omega)=1.72e-32 (exact separation; 126 fixed words checked)
+  [PASS] Check 2 complete.
+
+==============================================================================
+CHECK 3: ADVERSARIAL STRESS TEST + CHEAPEST NULL CATCHING EACH FAULT
+==============================================================================
+  [Fault A] Relative programme phase drift delta_phi (label 0 vs labels 1,2):
+    delta_phi=  0 deg: Ref accept=1.000000 (FN=0.0000) | max alt FP=0.000000
+    delta_phi=  5 deg: Ref accept=0.996620 (FN=0.0034) | max alt FP=0.000211
+    delta_phi= 15 deg: Ref accept=0.969941 (FN=0.0301) | max alt FP=0.001864
+    delta_phi= 30 deg: Ref accept=0.884457 (FN=0.1155) | max alt FP=0.007000
+    delta_phi= 45 deg: Ref accept=0.756596 (FN=0.2434) | max alt FP=0.014154
+    delta_phi= 90 deg: Ref accept=0.308642 (FN=0.6914) | max alt FP=0.030864
+    delta_phi=180 deg: Ref accept=0.012346 (FN=0.9877) | max alt FP=0.012346
+    -> Cheapest null: 0-call programme-only Ramsey check |<q|diag(e^{i dphi},1,1)|q>|^2 = (5+4 cos dphi)/9
+  [Fault B] Mistaken reflection J_o:
+    Correct J_o = R_o x Y       : Ref accept=1.000000 | max alt FP=0.000000
+    Mistaken sign (-J_o)        : Ref accept=1.000000 | max alt FP=0.000000
+    Wrong origin (o'=1 vs o=0)  : Ref accept=0.000000 | max alt FP=0.166667
+    Wrong spin flip (R_o x Z)   : Ref accept=0.012346 | max alt FP=0.012346
+    Wrong spin flip (R_o x X)   : Ref accept=0.012346 | max alt FP=0.037809
+    -> Note: global sign -J_o cancels (J appears twice in J B J); wrong origin or wrong spin op collapses Ref!
+    -> Cheapest null: 0-call single-shot J_o |o>|+X> check catches wrong origin (p=0) & wrong spin flip immediately.
+  [Fault C] Partial programme dephasing gamma:
+    gamma=0.00: R1(ref/w)=1.0000/0.0000 | 5-call Ref=1.000000 | max alt FP=0.000000
+    gamma=0.05: R1(ref/w)=0.9667/0.0021 | 5-call Ref=0.934444 | max alt FP=0.002014
+    gamma=0.10: R1(ref/w)=0.9333/0.0042 | 5-call Ref=0.871111 | max alt FP=0.003889
+    gamma=0.25: R1(ref/w)=0.8333/0.0104 | 5-call Ref=0.694444 | max alt FP=0.008681
+    gamma=0.50: R1(ref/w)=0.6667/0.0208 | 5-call Ref=0.444444 | max alt FP=0.013889
+    gamma=1.00: R1(ref/w)=0.3333/0.0417 | 5-call Ref=0.111111 | max alt FP=0.013889
+    -> Verified exact Internal.md fully-dephased Round 1: 1/3 = 0.3333 & 1/24 = 0.0417.
+    -> Cheapest null: 0-call programme coherence check |<q|rho_prog|q>| = 1 - 2*gamma/3 catches dephasing directly.
+  [Fault D] Out-of-family impostors erroneously accepted by 5-call detector:
+    Out-of-family 1: D = e^(i*15 deg) I          -> 5-call false accept = 0.912185
+    Out-of-family 2: D = e^(i*60 deg Z) (non-X)  -> 5-call false accept = 0.165413
+    Out-of-family 3: D = Z (flips X spin lines)  -> 5-call false accept = 0.113426
+    -> Cheapest null: 2-signed-tick current tomography (Internal.md Sec 6) catches non-X & continuous phases.
+  [PASS] Check 3 complete.
+
+==============================================================================
+CHECK 4: STATISTICALLY VALID NULL DESIGN (0/6 vs 0/53 vs E-PROCESS)
+==============================================================================
+  0/6  zero-error null trials -> 99% exact upper bound = 0.5358 (CANNOT certify 0.084!)
+  0/53 zero-error null trials -> 99% exact upper bound = 0.0832 (<= 0.084: CERTIFIED)
+  Required zero-error trials for p <= 0.084 at 99% confidence: N = 53
+  [PASS] Check 4 complete.
+
+==============================================================================
+SUMMARY: 4/4 BO-QVC LAYER 0 (R577 5-CALL OBSERVER) CHECKS PASSED
+==============================================================================

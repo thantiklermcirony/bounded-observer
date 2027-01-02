@@ -1,8 +1,10 @@
 # Lean proof directory
 
-**2141 source files · 23,250 public theorems and lemmas · 19 private helpers**
+**2245 source files · 23,943 public theorems and lemmas · 19 private helpers**
 
 Find a precise statement, see which programme claims cite it, and identify its workflow or local checks. Every declaration link opens its first line. Read the premises in the source before using the result.
+
+[R575–R601 · What the reader changes](relay601.md) · [693 supporting declarations](relay601.md#guides-and-checks) · [Study index](../registry/studies-R601.json) · [Finite-wave decision](../papers/reader-2027-01-03/Draft-R601/Decision.md)
 
 [R573–R574 · What returns reveal](relay574.md) · [43 results on odds](relay574.md#draft-r573odds) · [22 results on returns](relay574.md#draft-r574returns) · [Study index](../registry/studies-R574.json)
 
@@ -45,6 +47,10 @@ Find a precise statement, see which programme claims cite it, and identify its w
 | When does a composition law have an additive coordinate? | [`lawful`](../formal/BoundedObserver/Existence/Chart.lean#L166) |
 | What assumptions fix passage time in the rescue model? | [`normal_form_passage_time`](../formal/RescueWindow.lean#L920) |
 | How does the One Law constrain a web of records? | [`one_law_everywhere`](../papers/one-law-2026-12-17/formal/InsideKernel/Law.lean#L321) |
+| Which two-sector assumptions force three directions and two complex modes per sector? | [`two_records`](../papers/reader-2027-01-03/Draft-R576/Direction.lean#L181) |
+| Which ratio cancels a shared gain and opposite phases? | [`translation`](../papers/reader-2027-01-03/Draft-R600/Ratio.lean#L5) |
+| How do three wave numbers cancel the first two corrections? | [`three`](../papers/reader-2027-01-03/Draft-R601/Decision.lean#L46) |
+| Which adaptive comparison tree distinguishes six ordered cases? | [`tree`](../papers/reader-2027-01-03/Draft-R601/Signs.lean#L12) |
 | Which scaling assumptions make the squared odds balance select four dimensions? | [`dimension_balance`](../papers/returns-2027-01-02/Draft-R573/Odds.lean#L387) |
 | When do early return probabilities determine all later ones? | [`observation_theorem`](../papers/returns-2027-01-02/Draft-R574/Returns.lean#L153) |
 | Which moment models fail to match the first five survival readings? | [`cannot_match`](../papers/returns-2027-01-02/Draft-R574/Returns.lean#L309) |
@@ -209,6 +215,7 @@ Find a precise statement, see which programme claims cite it, and identify its w
 | [R363–R411 · What can a finite observer establish?](relay363.md) | 137 | 1159 | 0 | [Guides and checks](relay363.md#guides-and-checks) |
 | [R412–R451 · The instrument and the observer](relay412.md) | 77 | 537 | 0 | [Guides and checks](relay412.md#guides-and-checks) |
 | [R452–R500 · Records, references and feedback](relay452.md) | 116 | 1201 | 0 | [Guides and checks](relay452.md#guides-and-checks) |
+| [R575–R601 · What the reader changes](relay601.md) | 104 | 693 | 0 | [Guides and checks](relay601.md#guides-and-checks) |
 | [R573–R574 · What returns reveal](relay574.md) | 2 | 65 | 0 | [Guides and checks](relay574.md#guides-and-checks) |
 | [R572 · One scale per vertex](relay572.md) | 1 | 17 | 0 | [Guides and checks](relay572.md#guides-and-checks) |
 | [R571 · The missing record](relay571.md) | 1 | 15 | 0 | [Guides and checks](relay571.md#guides-and-checks) |
@@ -217,7 +224,7 @@ Find a precise statement, see which programme claims cite it, and identify its w
 | [R501–R545 · What can a record tell us about the next trial?](relay501.md) | 155 | 1279 | 0 | [Guides and checks](relay501.md#guides-and-checks) |
 | [IDA · Value of an additional observation](idalab.md) | 15 | 110 | 0 | [Assumptions and replay](../apps/ida-lab/README.md) |
 
-The [programme ledger](../docs/claims.md) has 507 claims. Of these, 51 refer explicitly to 163 distinct declarations. [The crosswalk](claims.md) retains the difference between full and partial coverage. Uncited lemmas can still support a cited result. Link echo and IDA have separate checks outside the ledger.
+The [programme ledger](../docs/claims.md) has 513 claims. It lists 40 with full formal coverage, 11 with partial formal coverage and 228 with proofs on paper. The [crosswalk](claims.md) links 51 claims to 163 distinct declarations. Uncited lemmas can still support a cited result. Link echo and IDA have separate checks outside the ledger.
 
 ## Find a name or topic
 

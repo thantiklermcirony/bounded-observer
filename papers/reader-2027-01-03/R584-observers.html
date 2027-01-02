@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What survives a change of experiment? · Bounded Observer R584</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f5ed;color:#142d35;font:17px/1.55 system-ui,sans-serif}
+main{width:min(1050px,94%);margin:36px auto 72px}h1,h2,h3,p{margin:0 0 .7em}
+h1,h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.032em;line-height:1.1}
+h1{font-size:clamp(2.5rem,6vw,4.45rem);max-width:16em;margin:.38em 0 .33em}
+h2{font-size:clamp(1.75rem,4vw,2.5rem)}h3{font-size:1.02rem}
+a{color:#00645f;text-underline-offset:.2em}header>p{max-width:53em}
+.eyebrow{font-size:.8rem;font-weight:750;letter-spacing:.135em;text-transform:uppercase;color:#12645c}
+section{border-top:1px solid #c5cbc3;margin:32px 0;padding:26px 0 0}
+.grid{display:grid;grid-template-columns:1fr 1.4fr;gap:22px;align-items:start}
+.pane{background:white;border-radius:16px;padding:22px;border:1px solid #e4e4dc;min-width:0}
+.ink{background:#12353b;color:#fff;border-color:#12353b}.ink .note{color:#d5e6e3}
+label{display:flex;justify-content:space-between;gap:.3em;align-items:center;font-weight:620}
+input[type=range]{width:100%;accent-color:#08766b;margin:13px 0 19px;cursor:pointer}
+input[type=checkbox]{accent-color:#08766b;width:20px;height:20px;flex-shrink:0}
+button{border:1px solid #177268;background:#fafdfb;color:#00564d;border-radius:7px;padding:8px 12px;cursor:pointer;font:600 .9rem system-ui}
+button:hover,button[aria-pressed=true]{background:#08766b;color:white}
+.btns{display:flex;gap:7px;flex-wrap:wrap;margin:5px 0 15px}
+.note,footer{font-size:.9rem;color:#445d63}.note:last-child{margin-bottom:0}
+.bar{height:15px;background:#315058;border-radius:6px;overflow:hidden;margin:7px 0 15px}
+.bar i{display:block;height:100%;background:#82e4c5}.bar.gold i{background:#ffca71}
+.row{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+output,.row strong,.number{font-variant-numeric:tabular-nums}.number{font-size:clamp(1.7rem,4vw,2.4rem);font-weight:650;letter-spacing:-.04em;line-height:1.2;margin:.1em 0 .36em}
+.bright{color:#82e4c5}.goldtext{color:#ffca71}
+figure{margin:14px 0 0}svg{display:block;max-width:100%}
+.steps{display:flex;gap:7px;margin:12px 0}.steps span{height:11px;flex:1;border-radius:3px;background:#315058}.steps .on{background:#82e4c5}
+footer{border-top:1px solid #c5cbc3;padding-top:15px}p,div{overflow-wrap:anywhere}
+@media(max-width:740px){.grid{grid-template-columns:1fr}body{font-size:16px}main{margin:22px auto}.pane{padding:17px}.grid{gap:12px}}
+.bar i{transition:width .15s ease}#bars .bar{height:9px;margin:4px 0 8px}#bars{margin:15px 0 22px}#bars .row{font-size:.91rem}.row strong{flex-shrink:0}output{font-weight:720;color:#036157}label{flex-wrap:wrap}.pane.ink{align-self:stretch}@media(prefers-reduced-motion:reduce){.bar i{transition:none}}</style></head><body><main>
+
+<header><div class="eyebrow">Bounded Observer &nbsp; / &nbsp; Research note 584</div>
+<h1>What survives a change of experiment?</h1>
+<p>Imagine a switch with a memory hidden behind it. You can load the switch, let it run and read whether it emptied. What does that tell you about the machinery inside?</p>
+<p class="note">Three independent mathematical examples. All numbers come from ideal models. These are local calculations without hardware data. <a href="Draft-R584/README.md">Read the research guide</a></p></header>
+
+<section>
+<div class="eyebrow">01 &nbsp; / &nbsp; A record worth keeping</div>
+<h2>Keep the first failure</h2>
+<div class="grid">
+<div class="pane">
+<p>Two preparations of the same device look identical in any single wait. Reload the switch after each success and record the number of successes before the first failure.</p>
+<div class="btns" role="group" aria-label="Select a preparation">
+<button id="ind" aria-pressed="true">Independent</button><button id="dep" aria-pressed="false">Correlated</button></div>
+<p class="note">Read each number as a share of 93 in the exact distribution. These bars give probabilities, not a sample.</p>
+<a href="Draft-R584/Waiting.md">How to test this with up to 900 trials</a>
+</div>
+<div class="pane ink">
+<div class="row"><span>First success</span><strong>96.774%</strong></div>
+<div id="bars"></div>
+<div class="note">Conditional share of failures at 1 or 4 among failures at 0, 1, 3 or 4</div>
+<div class="number" id="frac" aria-live="polite"></div>
+<div id="verdict"></div>
+</div></div></section>
+
+<div class="pane" style="margin:16px 0 32px">
+<h3>When does error erase this distinction?</h3>
+<div class="grid"><div>
+<label for="noise">Error per whole record <output id="nv"></output></label>
+<input type="range" id="noise" min="0" max="500" value="100">
+<div class="btns"><button id="zeroNoise">Ideal</button><button id="oneNoise">1%</button><button id="twoNoise">2%</button><button id="cross">Exact overlap</button></div>
+<p class="note">Both explanations can shift by the same allowance in total variation. This bounds a whole trial, including all its reloads.</p>
+<a href="Draft-R584/Robust.md">Read the exact test and error model</a>
+</div><div><div class="note">Smallest distance still guaranteed</div>
+<div style="color:#005f57" class="number" id="remaining" aria-live="polite"></div>
+<p id="plan"></p></div></div></div>
+<section>
+<div class="eyebrow">02 &nbsp; / &nbsp; What a lifetime predicts</div>
+<h2>The efficient switch sometimes fails</h2>
+<div class="grid"><div class="pane">
+<p>A three-level memory can transfer the load at most twice in a row. Each paid attempt starts fresh. A successful transfer earns a rebate. Increase the fixed cost of a fresh attempt.</p>
+<label for="over">Overhead <output id="overval"></output></label>
+<input type="range" min="-20" max="20" step="1" value="0" id="over">
+<div class="btns"><button id="default">Reset to 1</button></div>
+<p class="note">Resting occupation ⅓. Two-copy protection against work extraction. Each point chooses the lowest break-even reward under the stated rules.</p>
+<a href="Draft-R584/Persistence.md">What long operation implies</a>
+</div><div class="pane ink">
+<div class="note">Break-even reward in model units</div><div id="rebate" class="number bright"></div>
+<div class="row">First success <strong id="one"></strong></div><div class="bar"><i id="onebar"></i></div>
+<div class="row">Two successes <strong id="two"></strong></div><div class="bar gold"><i id="twobar"></i></div>
+<div class="row">First-success ceiling <strong>85.714%</strong></div><div class="bar"><i style="width:85.714%;background:#91aabb"></i></div>
+<p class="note">The second reading uses the same memory twice. The controller earns its rebate on the first attempt alone.</p>
+</div></div>
+<div class="grid" style="margin-top:18px"><div class="pane">
+<h3>Two switches with identical bills</h3>
+<p>Fix overhead at one. Choose two designs just below optimal performance. Their service records have exactly the same probability law, including the time their reserve runs out.</p>
+<label for="loss">Shortfall <output id="lossval"></output></label>
+<input type="range" min="3" max="8" step="1" value="4" id="loss">
+<div class="btns"><button id="ordinary" aria-pressed="true">Ordinary load</button><button id="phase" aria-pressed="false">Six waits with phases</button></div>
+<a href="Draft-R584/Drift.md">Reproduce the phase experiment</a>
+</div><div class="pane ink">
+<div class="note">Probability the switch finishes empty</div>
+<div class="row">Device A <strong id="prA"></strong></div><div class="bar"><i id="aBar"></i></div>
+<div class="row">Device B <strong id="prB"></strong></div><div class="bar gold"><i id="bBar"></i></div>
+<div class="note">Total time in service intervals</div>
+<div class="number" id="time"></div>
+<p class="note" id="protocol"></p>
+</div></div></section>
+
+<section>
+<div class="eyebrow">03 &nbsp; / &nbsp; One law for every switch</div>
+<h2>Even bits that stay still can matter</h2>
+<div class="grid"><div class="pane">
+<p>Now drop the repeat limit. Require protection against work extraction across the whole system. Test each site separately. Ask for the best average reward after loading costs.</p>
+<label for="bias">Resting occupation <output id="biasval"></output></label>
+<input id="bias" type="range" min="1" max="49" value="33">
+<div class="btns"><button id="third">Use exactly ⅓</button></div>
+<label for="reward">Reward <output id="rval"></output></label>
+<input type="range" min="1" max="16" step=".1" value="8" id="reward">
+<p class="note">Two copies, one waiting interval, many qubits. The bars apply to a sequence reaching the best positive score as its size grows.</p>
+<a href="Draft-R584/Common.md">Construction</a> · <a href="Draft-R584/Order.md">Support proof</a>
+</div><div class="pane ink">
+<div class="note">Best limiting score</div><div class="number" id="score"></div>
+<div class="row">Bits changed in a direct transition <strong id="changed"></strong></div>
+<div class="bar"><i id="changebar"></i></div>
+<div class="row">Minimum reach of a term <strong id="reach"></strong></div>
+<div class="bar gold"><i id="reachbar"></i></div>
+<p id="support" class="note"></p>
+</div></div></section>
+<footer>Daniel John Murray · Local research draft · <a href="Where-we-stand-R584.md">Overview</a> · <a href="R584-replay.txt">Verification</a> · <a href="Draft-R584/README.md">Assumptions and proofs</a></footer></main>
+<script>
+"use strict";
+const prices=[[0.01, 5.093676858178908, 0.694915781909914, 0.3755950675146967], [0.012589254117941675, 5.0974021305301065, 0.6951860060423786, 0.37588723122000867], [0.015848931924611134, 5.102089916023127, 0.6955249536710194, 0.3762538586948351], [0.0199526231496888, 5.107988248785826, 0.6959497048651893, 0.37671354910151206], [0.025118864315095794, 5.115408708504344, 0.6964813577010596, 0.3772893301528644], [0.03162277660168379, 5.124742493909245, 0.6971458448006, 0.37800958916213295], [0.039810717055349734, 5.136480450817363, 0.6979748423838996, 0.37890912935620086], [0.05011872336272722, 5.151237971417547, 0.6990067372288137, 0.380030325648767], [0.06309573444801933, 5.169785868684018, 0.700287583331315, 0.38142432173067725], [0.07943282347242814, 5.193088546799091, 0.7018719311486079, 0.3831521615711037], [0.1, 5.222351040301822, 0.7038233458027061, 0.38528567940871217], [0.12589254117941673, 5.259076791434529, 0.7062143476128183, 0.3879078814910434], [0.15848931924611134, 5.305138397652598, 0.7091254169014222, 0.39111244425214575], [0.19952623149688797, 5.3628640301768, 0.7126426250415195, 0.3950018419091639], [0.251188643150958, 5.435142872867727, 0.7168534212522565, 0.3996835325474951], [0.31622776601683794, 5.525553877624899, 0.7218401726708755, 0.40526362713007064], [0.3981071705534972, 5.638523551606797, 0.7276712851094096, 0.41183761046771755], [0.5011872336272722, 5.779520605007342, 0.7343901706022623, 0.41947805097117113], [0.6309573444801932, 5.955298335834854, 0.7420029709521739, 0.4282198735903299], [0.7943282347242815, 6.174199810625504, 0.7504666992143617, 0.43804465182309954], [1.0, 6.4465463112187305, 0.759680122310189, 0.44886635751472964], [1.2589254117941673, 6.785136103871249, 0.7694800039379311, 0.46052181502469225], [1.5848931924611136, 7.205888170945851, 0.7796450008847354, 0.4727693657591016], [1.9952623149688795, 7.728673930478598, 0.7899084352969713, 0.4852985947859075], [2.51188643150958, 8.37838909485119, 0.7999794549697575, 0.49775221095733035], [3.1622776601683795, 9.186327920836927, 0.8095700980060813, 0.5097584672332259], [3.9810717055349722, 10.191933835644793, 0.8184240393280289, 0.5209694841166722], [5.011872336272722, 11.445014962817929, 0.826341900827323, 0.5310985066044881], [6.309573444801933, 13.008532179854502, 0.8331983823846421, 0.5399485345398545], [7.943282347242816, 14.96209335228069, 0.8389481766822212, 0.5474264780121072], [10.0, 17.406323043246154, 0.8436202398227903, 0.5535406403634041], [12.589254117941675, 20.46832508313414, 0.847302679199712, 0.5583836456947856], [15.848931924611133, 24.30851838779099, 0.8501223918435185, 0.5621062853106904], [19.952623149688797, 29.129206473532136, 0.8522240789309034, 0.5648890183297096], [25.118864315095795, 35.18534050920846, 0.8537524035623563, 0.5669169073466115], [31.622776601683793, 42.79805782576797, 0.8548393965993427, 0.5683614175387], [39.810717055349734, 52.37172797832433, 0.8555974804899708, 0.5693699267050557], [50.11872336272722, 64.41542477853241, 0.856117226294812, 0.5700618817901174], [63.09573444801933, 79.56997603344237, 0.8564683822678695, 0.5705296254190878], [79.43282347242814, 98.64203666735409, 0.8567027058674818, 0.5708418537427395], [100.0, 122.6470020832748, 0.8568574493442846, 0.5710480910530615]], experiments=[[0.7595250004896477, 344.1854478975589], [0.7596646101281349, 1103.344914657972], [0.7596785710919836, 3484.9310157960144], [0.7596799671883685, 11016.7003834947], [0.7596801067980069, 34862.34400785459], [0.7596801207589708, 110224.69483760942]];
+const el=id=>document.getElementById(id), put=(id,x)=>el(id).textContent=x;
+const bar=(id,x)=>el(id).style.width=(100*x).toFixed(6)+'%';
+const pct=x=>(100*x).toFixed(3)+'%';
+function pair(a,b,k){el(a).setAttribute('aria-pressed',String(!k));el(b).setAttribute('aria-pressed',String(k))}
+function failure(dep){
+ pair('ind','dep',dep);
+ let w=dep?[3,13,12,17,48]:[3,6,12,24,48];
+ el('bars').innerHTML=w.map((x,i)=>'<div class="row"><span>'+i+(i===1?' success':' successes')+'</span><strong>'+x+' / 93</strong></div><div class="bar '+(i===1||i===4?'gold':'')+'"><i style="width:'+100*x/93+'%"></i></div>').join('');
+ put('frac',pct((w[1]+w[4])/(93-w[2])));
+ put('verdict',dep?'Above the ⅔ bound. No independent stationary device at this bias can reproduce this list.':'At the ⅔ bound. This list is compatible with independence.');
+ el('frac').className='number '+(dep?'goldtext':'bright');
+}
+function bill(){
+ let j=+el('over').value,[h,e,p,s]=prices[j+20];
+ put('overval',h.toFixed(3));put('rebate',e.toFixed(6));put('one',pct(p));put('two',pct(s));bar('onebar',p);bar('twobar',s);
+}
+let phased=false;
+function experiment(mode=phased){
+ phased=mode;pair('ordinary','phase',mode);
+ let i=+el('loss').value,[p,t]=experiments[i-3],a=mode?0:p,b=mode?1:p;
+ put('lossval','10⁻'+['³','⁴','⁵','⁶','⁷','⁸'][i-3]);put('prA',pct(a));put('prB',pct(b));bar('aBar',a);bar('bBar',b);
+ put('time',mode?t.toFixed(2):'1');
+ put('protocol',mode?'Start empty, apply three waits and two phases, reload with one, then repeat those controls. The duration grows as the designs approach optimality.':'Load once and read the switch. Both devices cost 3.897313 units plus overhead. Try a phase-sensitive test on a fresh specimen.');
+}
+let exact=true;
+function shared(){
+ let q=exact?1/3:el('bias').value/100,L=+el('reward').value, y=L>4?Math.PI-Math.asin(4/L):0,g=Math.max(0,L*Math.sin(y/2)**2-2*y);
+ put('biasval',exact?'⅓':Math.round(q*100)+'%');put('rval',L.toFixed(1));put('score',g.toFixed(6));
+ put('changed',g?pct(2*q):'—');put('reach',g?'≥ '+pct(3*q-2*q*q):'—');
+ bar('changebar',g?2*q:0);bar('reachbar',g?3*q-2*q*q:0);
+ put('support',g?'The fraction changed is a typical value weighted by squared generator entries at rest. The larger bound includes the cost of depending on unchanged bits. Its exact minimum remains open.':'At this reward idling is optimal in the limit. Positive-gain bounds on interaction size no longer apply.');
+}
+el('dep').onclick=()=>failure(true);el('ind').onclick=()=>failure(false);
+el('default').onclick=()=>{el('over').value=0;bill()};el('over').oninput=bill;
+el('loss').oninput=()=>experiment();el('phase').onclick=()=>experiment(true);el('ordinary').onclick=()=>experiment(false);
+el('bias').oninput=()=>{exact=false;shared()};el('reward').oninput=shared;
+el('third').onclick=()=>{exact=true;el('bias').value=33;shared()};
+function noise(x){
+ let radius=x===undefined ? +el('noise').value/10000 : x;
+ if(x!==undefined)el('noise').value=Math.round(radius*10000);
+ put('nv',radius===7/186?'7/186':pct(radius));
+ put('remaining',pct(Math.max(0,7/93-2*radius)));
+ put('plan',radius>=7/186?'Both explanations can produce exactly the same records. More trials alone cannot separate them.':
+ radius===0?'With independent identical trials the ideal rule needs at most 900 specimens.':
+ radius<=0.01?'The fixed 2,400-trial rule bounds both error probabilities below 1% for this comparison.':
+ radius<=0.02?'The fixed 6,000-trial rule bounds both error probabilities below 1% for this comparison.':
+ 'A positive gap survives. The provided trial counts do not guarantee 1% errors at this allowance.');
+}
+el('noise').oninput=()=>noise();el('zeroNoise').onclick=()=>noise(0);el('oneNoise').onclick=()=>noise(.01);el('twoNoise').onclick=()=>noise(.02);el('cross').onclick=()=>noise(7/186);noise();
+failure(false);bill();experiment();shared();
+</script></body></html>

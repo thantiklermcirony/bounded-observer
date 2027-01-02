@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which question did it answer? · Bounded Observer R579</title>
+<style>
+:root{--ink:#102e35;--p:#ddf1ec;--hot:#a5411c;--teal:#08685f;--line:#c6d6d5}*{box-sizing:border-box}body{font:17px/1.53 system-ui,sans-serif;color:var(--ink);margin:0;background:#f6f5ee}main{width:min(960px,94%);margin:auto;padding:34px 0 52px}header,section,footer{padding:clamp(16px,4vw,38px)}header{background:var(--ink);color:white;border-radius:18px}header p{color:#d6eee8;max-width:68ch}h1,h2{line-height:1.12;letter-spacing:-.035em;font-family:Georgia,serif;margin:.45em 0 .4em}h1{font-size:clamp(36px,5.5vw,63px)}h2{font-size:clamp(24px,4vw,36px)}section{margin-top:20px;background:white;border:1px solid var(--line);border-radius:18px}.tag{font-size:13px;text-transform:uppercase;letter-spacing:.12em;font-weight:bold;color:var(--teal)}header .tag{color:#95ddd3}.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}button{color:var(--ink);font:600 16px system-ui;padding:.75em 1.2em;cursor:pointer;background:white;border:1px solid #92afad;border-radius:10px}button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:white}button:hover{box-shadow:0 0 0 2px var(--ink)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}.tile{border-radius:12px;background:#f1f6f5;padding:18px}output{display:block;font-size:clamp(22px,4vw,36px);font-variant-numeric:tabular-nums;font-weight:700}.result{background:var(--p);padding:15px 18px;border-radius:10px}.different{background:#fbecdf;color:#803514}input[type=range]{display:block;width:100%;accent-color:var(--teal);height:32px}small{font-size:14px;color:#405e5c}a{color:var(--teal);text-underline-offset:3px}p{margin:.7em 0}b{font-variant-numeric:tabular-nums}table{width:100%;border-collapse:collapse;font-size:16px;text-align:left;margin:.7em 0}td,th{padding:8px;border-bottom:1px solid var(--line)}td{font-variant-numeric:tabular-nums}.axis{display:flex;justify-content:space-between;font-size:14px}footer{color:#405e5c;font-size:15px}@media(max-width:520px){body{font-size:16px}.grid{grid-template-columns:1fr}.tile{padding:12px}.row{gap:7px}button{padding:.6em .8em}}
+</style></head>
+<body><main><header><div class="tag">Bounded Observer &nbsp; / &nbsp; R579 &nbsp; / &nbsp; interactive example</div>
+<h1>Which question did it answer?</h1>
+<p>One instrument responds to the current setting. Another remembers the previous one. You decide what to ask and which numbers to keep.</p></header>
+<noscript>Enable JavaScript locally for the three demonstrations.</noscript>
+<section><div class="tag">01 &nbsp; / &nbsp; Change the experiment</div><h2>What if you ask twice?</h2>
+<p>Choose two settings. V means vacuum and P means precursor. Both instruments always give + on the first attempt. Their second responses follow different rules.</p>
+<div class="row" id="settings" role="group" aria-label="Choose the two settings">
+<button>VP</button><button>PV</button><button>VV</button><button>PP</button></div>
+<div class="grid"><div class="tile">Immediate response<output id="now"></output><small>Positive when the current setting is V.</small></div>
+<div class="tile">Delayed response<output id="past"></output><small>Positive when the previous setting was P.</small></div></div>
+<p id="dist" role="status" class="result"></p>
+<p>Randomly choosing between VP and PV gives the very same ordered records under both rules. Even if the instrument only remembers the first question, the paired comparison crosses 100 within 32 pairs with probability <b>94.49%</b>. It detects a difference in the scheduled readings. What caused the difference is still ambiguous.</p>
+<small>These are two specified noiseless response laws. Real equipment needs repeated, randomized measurements. <a href="Draft-R579/Fresh.md">Read the proof</a></small></section>
+<section><div class="tag">02 &nbsp; / &nbsp; Change the record</div><h2>The same two totals can give opposite decisions</h2>
+<p>Keep 64 pairs and hold the number of positive readings fixed at 40 for V and 28 for P. Change only how often the two signs disagree.</p>
+<label for="m">Disagreements &nbsp; <b id="mval"></b></label>
+<input id="m" type="range" min="12" max="60" step="2" value="12">
+<div class="axis"><span>12 minimum</span><span>60 maximum</span></div>
+<div class="grid"><div><table><thead><tr><th>Joint table</th><th>P +</th><th>P −</th></tr></thead><tbody><tr><th>V +</th><td id="pp"></td><td id="pm"></td></tr><tr><th>V −</th><td id="mp"></td><td id="mm"></td></tr></tbody></table></div>
+<div class="tile" aria-live="polite">Endpoint evidence<output id="score"></output><span id="decision"></span></div></div>
+<p>Each V + and P − multiplies the score by 1.5. The reverse multiplies it by 0.5. Matching signs leave it alone. One extra count recovers this endpoint. It cannot reconstruct a crossing inside the block.</p>
+<small>This score is an evidence ratio, not a probability. Set the pairing before collecting data. <a href="Draft-R579/Paired.md">See the assumptions</a></small></section>
+<section><div class="tag">03 &nbsp; / &nbsp; Change the scale</div><h2>Every sign looks fair. Do they cancel?</h2>
+<p>A three-state converter can produce individually fair signs that cancel in consecutive pairs. Suppose the incoming signals are instead all active and independent, each run has 64 outputs, and the closed converter conserves the total charge.</p>
+<label for="runs">Predeclared runs &nbsp; <b id="nval"></b></label><input id="runs" type="range" min="1" max="12" value="7">
+<div class="tile" aria-live="polite">Upper bound on the chance that every run totals zero<output id="prob"></output></div>
+<p>With at most three memory states, the converter can move the total by at most four units in this model. Each independent input sum therefore has to land between −4 and +4. The most favourable bias for doing that is a fair coin.</p>
+<small>Choosing the number of runs after seeing results does not give this guarantee. A failed preparation or incorrect memory limit can also explain a rejection. <a href="Draft-R579/Totals.md">Inspect the model</a></small></section>
+<footer>Exact examples and model calculations · No hardware results · No data leaves this page. Read <a href="Where-we-stand-R579.md">the overview</a> with the accompanying files extracted beside this page.</footer>
+</main><script>
+const el=id=>document.getElementById(id), put=(id,v)=>el(id).textContent=v;
+const buttons=[...document.querySelectorAll('#settings button')];
+function choose(order){
+ buttons.forEach(b=>b.setAttribute('aria-pressed',String(order===b.textContent)));
+ const now=order[1]==='V', past=order[0]==='P';
+ put('now',now?'+   +':'+   −');put('past',past?'+   +':'+   −');
+ put('dist',now===past?'Identical record. Try repeating one setting.':'Different records. One repeat separates these two rules.');
+ el('dist').className='result'+(now===past?'':' different')
+}
+for(const b of buttons)b.onclick=()=>choose(b.textContent);choose('VP');
+function update(){
+ const m=Number(el('m').value),f=m/2+6,g=m/2-6,e=3**f/2**m;
+ put('mval',m);put('pp',40-f);put('pm',f);put('mp',g);put('mm',24-g);
+ put('score',e.toFixed(4));put('decision',e>=100?'At or above 100':'Below 100');
+ const k=Number(el('runs').value);put('nval',k);
+ let c=1,s=0;for(let j=0;j<=64;j++){if(Math.abs(2*j-64)<=4)s+=c;c=c*(64-j)/(j+1)}
+ put('prob',(100*(s/2**64)**k).toFixed(5)+'%')
+}
+el('m').oninput=el('runs').oninput=update;update();
+</script></body></html>

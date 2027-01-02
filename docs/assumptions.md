@@ -1,5 +1,9 @@
 # What follows from the law?
 
+## R575–R601 · What the reader changes
+
+[The new studies](../papers/reader-2027-01-03/README.md) compare specified observation rules. The gravity calculations assume a matter law, initial state, geometry and reference operations. The [phase decision](../papers/reader-2027-01-03/Draft-R601/Signs.md) requires a stable phase relationship, common transfers and a list of possibilities. Unknown alternatives can mimic the signs. An analytic launch is only the beginning of the physical experiment.
+
 ## R573–R574 · What a detector can distinguish
 
 The [four-comparison test](../papers/returns-2027-01-02/Draft-R573/Four.md) assumes a matching of experiments and a specified law for fluctuations. Reading the result as a dimension also needs a reliable volume calibration. The [walk simulations](../papers/returns-2027-01-02/Draft-R574/Mesh.md) and angular response are built from the same chosen coordinates.

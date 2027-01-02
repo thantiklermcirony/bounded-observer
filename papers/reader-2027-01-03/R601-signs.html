@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Three signs, six histories · R601 · The Bounded Observer</title>
+<meta name="description" content="Try a wave comparison that distinguishes six model gas histories. Add a seventh and see why a magnitude check changes the answer.">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#153738;background:#f6f5ed;font:17px/1.5 system-ui,sans-serif}main{max-width:1110px;margin:auto;padding:25px 4% 52px}
+h1,h2,p{margin:0}h1,h2,.big{font:normal clamp(2.5rem,6.9vw,5.3rem)/1.09 Georgia,serif;letter-spacing:-.043em}h2,.big{font-size:clamp(1.75rem,3vw,2.4rem)}h1{margin:.32em 0 .15em}header>p{max-width:740px}header{padding-bottom:24px}.small{font-size:.88rem}.tag{font:700 .79rem/1.4 system-ui;letter-spacing:.11em;text-transform:uppercase;color:#16635c}.line,.split{display:flex;justify-content:space-between;align-items:center;gap:.6em;flex-wrap:wrap}.line{border-bottom:1px solid #b6c7ba;padding-bottom:14px}.line svg{margin-right:.5em;vertical-align:middle}a{color:#00635c;text-underline-offset:4px}button{font:inherit;font-weight:650;border:1px solid transparent;min-height:44px;cursor:pointer;color:inherit;padding:8px 13px;background:none;border-radius:8px}button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #ce570e;outline-offset:3px}button:hover{text-decoration:underline;text-underline-offset:3px}
+.grid{display:grid;grid-template-columns:1.08fr 1fr;gap:18px}.panel{min-width:0;border:1px solid #cfdbd0;border-radius:20px;background:white;padding:clamp(15px,2vw,26px)}
+.dark{background:#11383a;color:white;border-color:#11383a;display:flex;flex-direction:column;gap:14px}.dark .tag{color:#ade8d2}.dark .small{color:#d5e5dd}.dark button{border-color:#7ea3a0}.dark .act{color:#103934;background:#c4f1cf;border-color:transparent;flex:1}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}.choices{display:flex;flex-wrap:wrap;gap:6px}.choices button{flex:auto;min-width:43px;padding:5px 8px;border-color:#578282}.choices [aria-pressed=true]{background:#fff;color:#153738}.choices button:last-child{border-color:#f0bd87}.choices button:last-child[aria-pressed=true]{background:#f9d2af}
+#trace{background:#082c2e;border-radius:12px;padding:14px 16px;display:grid;gap:8px}#trace svg{width:100%;display:block}.strip{display:flex;gap:8px}.strip span{background:#294e50;flex:1;text-align:center;padding:4px;border-radius:5px;font-variant-numeric:tabular-nums}.strip .seen{background:#c3f0d0;color:#173b36}.strip .ask{box-shadow:inset 0 0 0 2px #ffd09f}#note{min-height:3em}
+table{width:100%;border-spacing:4px;font-variant-numeric:tabular-nums;margin:12px 0}th,td{text-align:center;padding:6px 1px;border-radius:5px}th{font-size:.87rem}td{font-size:1.26rem;font-weight:630}.pos{background:#d6efe3;color:#075846}.neg{background:#f8dfca;color:#8d3917}.dim td{color:#526660;background:#f0f1ed}.dim th{text-decoration:line-through}.chosen{outline:2px solid #134c4c;outline-offset:1px}#answer{border-top:1px solid #d2ddd6;padding-top:14px}#answer .big{margin:.25em 0}.check{margin-top:18px}.check button{background:#165c53;color:white}.check button:disabled{background:#e1e7e1;color:#47605c;cursor:default;text-decoration:none}.check p,details p{max-width:770px;margin-top:.7em}.check td{font-size:.95rem}.check th{font-size:.85rem}.result{padding-top:18px}.result h2{color:#8e3815}.result.good h2{color:#0d6650}details{margin:20px 0;border-block:1px solid #bdcfbf;padding:16px 0}summary{cursor:pointer;font-weight:650}footer{display:flex;gap:1.15em;flex-wrap:wrap}noscript{display:block;padding:12px;background:#ffdfc8}
+@media(max-width:790px){.grid{grid-template-columns:1fr}main{max-width:630px}.dark{gap:10px}body{font-size:16px}}@media(max-width:410px){.panel{padding:14px}.choices{gap:4px}.choices button{min-width:36px;padding:5px}.check td,.check th{font-size:.78rem}table{border-spacing:3px}.strip{gap:4px}.strip span{font-size:.89rem}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="line tag"><span><svg width="40" height="26" viewBox="0 0 40 26" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M0 10Q10 -5 20 10T40 10M0 17Q10 2 20 17T40 17"/></svg>The Bounded Observer</span><span>R601 · Model study</span></div>
+<h1>Three signs, six histories</h1>
+<p>Six gases begin with the same pressure. Send a wave through each model room and compare the direction of a faint second signal. How many comparisons reveal which gas is inside?</p>
+</header>
+<noscript>Enable JavaScript for the simulated readings. The <a href="Draft-R601/Signs.md">paper</a> gives the full decision tree.</noscript>
+<div class="grid">
+<section class="panel dark" aria-label="Simulated instrument">
+<div class="split tag"><span>01 &nbsp; Choose a gas bias</span><span>L = 268</span></div>
+<div id="choices" class="choices" role="group" aria-label="Gas bias"></div>
+<p class="small">The first six labels set the reference cases. Try the seventh gas at +1/12 to challenge the rule.</p>
+<div id="trace">
+<div class="split"><span id="probe" class="tag"></span><span class="small" id="count"></span></div>
+<svg viewBox="0 0 360 87" role="img" aria-label="Illustration of relative phase for the most recent comparison. The dotted reference and solid signal have equal height for clarity.">
+<path d="M0 43.5H360 M90 0V87 M180 0V87 M270 0V87" stroke="#36585b" fill="none"/>
+<path id="wave" stroke-width="3.8" stroke="#8ff6bd" fill="none"/>
+<path id="ref" stroke="#fff" stroke-width="1.7" fill="none" stroke-dasharray="4 5"/>
+</svg>
+<p class="small" id="waveLabel">Dotted reference · waiting for first sign</p>
+<div class="strip" id="strip" aria-label="Read signs"></div>
+</div>
+<p id="note" aria-live="polite"></p>
+<div class="actions"><button class="act" id="advance">Read probe 3</button><button id="reset">Reset</button></div>
+</section>
+<section class="panel" aria-labelledby="chart">
+<p class="tag">02 &nbsp; Narrow the field</p>
+<h2 id="chart">Which rows still fit?</h2>
+<table aria-label="Expected signs for five probes by gas bias">
+<thead><tr><th scope="col">Bias</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th></tr></thead>
+<tbody id="matrix"></tbody></table>
+<div id="answer" aria-live="polite"></div>
+</section>
+</div>
+<section class="panel check" id="check">
+<div class="split"><div><p class="tag">03 &nbsp; Test the answer</p><h2>Do the sizes agree?</h2></div><button id="audit" disabled>Check all five magnitudes</button></div>
+<p class="small">Complete the sign test first. This extra check uses all five probes and allows 1% relative error per complex reading. The reader can now decline to choose.</p>
+<div id="result" aria-live="polite"></div>
+</section>
+<details><summary>How this comparison works</summary>
+<p>Each probe changes the wavelength or direction. We compare a central wave and a shifted wave after correcting for the known angle. A reference probe at (1, 0) sets the baseline. The sketch shows the direction of the comparison at equal height.</p>
+<p>Divide the shifted signal by its central signal, then divide that ratio by the same ratio for the reference. The sign comes from the real part. A gain common to each probe and a separate gain common to each channel cancel. A phase change affecting just one entry can defeat the test.</p>
+<p>Four readings enter a comparison. With relative error at most 1% each, a magnitude can differ by a factor of at most (1.01 / 0.99)², about 1.041. This assumes the gains also cancel in magnitude. Keep a unique row only if every sign and size fits.</p>
+<p>The numbers are rounded estimates from a linearized model. Probe settings were selected after exploring the response. Closer biases could still pass. No physical measurements were used.</p></details>
+<footer class="small"><a href="Draft-R601/README.md">Study guide</a><a href="Draft-R601/Signs.md">Decision proof</a><a href="Draft-R601/finite.txt">Six gas calculations</a><a href="Draft-R601/seventh.txt">Seventh calculation</a><a href="Draft-R601/Signs.lean">Lean support</a></footer>
+</main>
+<script>
+const data=[[5.441289938437258, 3.4943160048594257, 2.4183990727027815, 1.7748026511407853, 0.7053822090428209], [3.9596336069331213, 2.0032103324599313, 0.9220716144401169, 0.27535160834930356, -0.7992590773305602], [3.4619898967926246, 1.502408352027783, 0.419524348443973, -0.22823965954899075, -1.3045850883778274], [2.461031222565358, 0.49512036156896366, -0.5912612742577521, -1.2411175083189736, -2.3209394419306246], [0.9453297346813061, -1.0301071333342786, -2.121752921444298, -2.774758082951253, -3.8598123707692835], [-0.587625543287126, -2.572627027276346, -3.6695583021578626, -4.32572515466548, -5.416032999689182], [2.209605902, 0.24211004730000002, -0.8451474713, -1.495527642, -2.576220166]],pairs=[[1, 0], [48, 18], [51, 6], [41, 31], [46, 23], [51, 7]],names=['−1','−1/2','−1/3','0','+1/2','+1','+1/12'],el=x=>document.getElementById(x);
+let gas=3,reads=[],next;
+const sign=x=>x>0?'+':'−',all=[0,1,2,3,4],row=k=>data[k];
+function wave(s){return Array.from({length:361},(_,i)=>(i?'L':'M')+i+' '+(43.5-s*31*Math.sin(i*Math.PI/90)).toFixed(2)).join(' ')}
+el('ref').setAttribute('d',wave(1));
+names.forEach((name,i)=>{let b=document.createElement('button');b.textContent=name;b.onclick=()=>{gas=i;reset()};el('choices').append(b)});
+function reset(){reads=[];el('result').innerHTML='';render()}
+function render(){
+ Array.from(el('choices').children).forEach((b,k)=>b.setAttribute('aria-pressed',gas===k));
+ const fits=k=>reads.every(i=>row(k)[i]*row(gas)[i]>0);
+ const ids=[0,1,2,3,4,5].filter(fits),done=ids.length===1,last=reads.at(-1);
+ next=done?null:!reads.length?2:reads.length===1?(row(gas)[2]>0?3:1):(row(gas)[2]>0?4:0);
+ el('matrix').innerHTML=data.slice(0,6).map((r,k)=>'<tr class="'+(fits(k)?'':'dim')+'"><th scope="row">'+names[k]+'</th>'+r.map((x,i)=>'<td class="'+(x>0?'pos':'neg')+(reads.includes(i)?' chosen':'')+'">'+sign(x)+'</td>').join('')+'</tr>').join('');
+ el('strip').innerHTML=all.map(i=>'<span class="'+(reads.includes(i)?'seen':next===i?'ask':'')+'">'+(i+1)+' '+(reads.includes(i)?sign(row(gas)[i]):'·')+'</span>').join('');
+ el('count').textContent=reads.length+' of 3 comparisons';
+ el('advance').textContent=done?'Check all five sizes':'Read probe '+(next+1);
+ el('probe').textContent=done?'Sign test complete':'Next · '+(next+1)+' ('+pairs[next+1].join(', ')+')';
+ el('wave').setAttribute('d',last===undefined?'':wave(Math.sign(row(gas)[last])));
+ el('waveLabel').textContent=last===undefined?'Dotted reference · waiting for first sign':'Probe '+(last+1)+' · '+(row(gas)[last]>0?'aligned (+)':'reversed (−)')+' · phase sketch';
+ el('note').textContent=done?'The signs point to bias '+names[ids[0]]+'. Check the magnitudes to test that answer.':!reads.length?'Start in the middle. Probe 3 divides the six rows into two equal groups.':'Keep rows with matching signs. Probe '+(next+1)+' separates the remaining cases.';
+ el('answer').innerHTML='<p class="tag">'+(done?'Sign result':'Possible biases')+'</p><p class="big">'+ids.map(i=>names[i]).join(' · ')+'</p><p class="small">'+(done?(gas===6?'The seventh gas gives the same signs as zero. Does it also match in size?':'The match assumes the list is complete. Try the seventh gas after checking the magnitudes.'):'Read down each numbered column. A plus means the signals align. A minus means they point in opposite directions.')+'</p>';
+ el('audit').disabled=!done;
+}
+function audit(){
+ const factor=(1.01/.99)**2,err=(k,i)=>Math.max(row(k)[i]/row(gas)[i],row(gas)[i]/row(k)[i]);
+ const good=data.slice(0,6).map((_,k)=>k).filter(k=>all.every(i=>err(k,i)>0&&err(k,i)<=factor));
+ const k=data.slice(0,6).findIndex(r=>all.every(i=>r[i]*row(gas)[i]>0));
+ const max=Math.max(...all.map(i=>err(k,i))),ok=good.length===1;
+ el('result').innerHTML='<div class="result '+(ok?'good':'')+'"><h2 tabindex="-1">'+(ok?'Consistent with bias '+names[k]:'Unresolved')+'</h2><p>The largest difference is a factor of '+max.toFixed(3)+'. The limit is '+factor.toFixed(3)+'. '+(ok?'Try +1/12 next.':'The seventh gas passes every sign comparison for zero but fails the size check.')+'</p><table><caption class="small">Absolute comparison values in millionths</caption><thead><tr><th>Probe</th><th>Gas</th><th>Fit to '+names[k]+'</th><th>Factor</th></tr></thead><tbody>'+all.map(i=>'<tr><th scope="row">'+(i+1)+'</th><td>'+Math.abs(row(gas)[i]).toFixed(4)+'</td><td>'+Math.abs(row(k)[i]).toFixed(4)+'</td><td class="'+(err(k,i)>factor?'neg':'pos')+'">'+err(k,i).toFixed(3)+'</td></tr>').join('')+'</tbody></table></div>';
+ el('result').querySelector('h2').focus();
+}
+el('advance').onclick=()=>{if(next===null)return audit();reads.push(next);render()};
+el('reset').onclick=reset;el('audit').onclick=audit;reset();
+</script></body></html>

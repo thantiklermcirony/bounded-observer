@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What a wave can tell us · Bounded Observer R591</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f5ed;color:#142d35;font:17px/1.55 system-ui,sans-serif}
+main{width:min(1050px,94%);margin:36px auto 72px}h1,h2,h3,p{margin:0 0 .7em}
+h1,h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.032em;line-height:1.1}
+h1{font-size:clamp(2.5rem,6vw,4.45rem);max-width:16em;margin:.38em 0 .33em}
+h2{font-size:clamp(1.75rem,4vw,2.5rem)}h3{font-size:1.02rem}
+a{color:#00645f;text-underline-offset:.2em}header>p{max-width:53em}
+.eyebrow{font-size:.8rem;font-weight:750;letter-spacing:.135em;text-transform:uppercase;color:#12645c}
+section{border-top:1px solid #c5cbc3;margin:32px 0;padding:26px 0 0}
+.grid{display:grid;grid-template-columns:1fr 1.4fr;gap:22px;align-items:start}
+.pane{background:white;border-radius:16px;padding:22px;border:1px solid #e4e4dc;min-width:0}
+.ink{background:#12353b;color:#fff;border-color:#12353b}.ink .note{color:#d5e6e3}
+label{display:flex;justify-content:space-between;gap:.3em;align-items:center;font-weight:620}
+input[type=range]{width:100%;accent-color:#08766b;margin:13px 0 19px;cursor:pointer}
+input[type=checkbox]{accent-color:#08766b;width:20px;height:20px;flex-shrink:0}
+button{border:1px solid #177268;background:#fafdfb;color:#00564d;border-radius:7px;padding:8px 12px;cursor:pointer;font:600 .9rem system-ui}
+button:hover,button[aria-pressed=true]{background:#08766b;color:white}
+.btns{display:flex;gap:7px;flex-wrap:wrap;margin:5px 0 15px}
+.note,footer{font-size:.9rem;color:#445d63}.note:last-child{margin-bottom:0}
+.bar{height:15px;background:#315058;border-radius:6px;overflow:hidden;margin:7px 0 15px}
+.bar i{display:block;height:100%;background:#82e4c5}.bar.gold i{background:#ffca71}
+.row{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+output,.row strong,.number{font-variant-numeric:tabular-nums}.number{font-size:clamp(1.7rem,4vw,2.4rem);font-weight:650;letter-spacing:-.04em;line-height:1.2;margin:.1em 0 .36em}
+.bright{color:#82e4c5}.goldtext{color:#ffca71}
+figure{margin:14px 0 0}svg{display:block;max-width:100%}
+.steps{display:flex;gap:7px;margin:12px 0}.steps span{height:11px;flex:1;border-radius:3px;background:#315058}.steps .on{background:#82e4c5}
+footer{border-top:1px solid #c5cbc3;padding-top:15px}p,div{overflow-wrap:anywhere}
+@media(max-width:740px){.grid{grid-template-columns:1fr}body{font-size:16px}main{margin:22px auto}.pane{padding:17px}.grid{gap:12px}}
+.bar i{transition:width .15s ease}#bars .bar{height:9px;margin:4px 0 8px}#bars{margin:15px 0 22px}#bars .row{font-size:.91rem}.row strong{flex-shrink:0}output{font-weight:720;color:#036157}label{flex-wrap:wrap}.pane.ink{align-self:stretch}@media(prefers-reduced-motion:reduce){.bar i{transition:none}}.contacts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;margin:11px 0 19px;text-align:center}.contacts div{background:#204850;padding:6px 0;border-radius:6px}.contacts strong{display:block;color:#82e4c5;font-size:1.25rem}.contacts span{font-size:clamp(.58rem,2.9vw,.78rem)}@media(max-width:395px){.contacts{grid-template-columns:repeat(3,minmax(0,1fr))}}.pane.ink .eyebrow{color:#82e4c5}.pane.ink{display:flex;flex-direction:column;justify-content:center}#leak{margin-left:0}#arrival,#need{white-space:nowrap}.row{flex-wrap:wrap}.row strong{font-size:.98rem}#arrival{font-size:clamp(1.4rem,4vw,2.3rem)}.number{overflow-wrap:normal}@media(max-width:400px){#gap{font-size:1.35rem}}</style></head><body><main>
+
+<header><div class="eyebrow">Bounded Observer &nbsp; / &nbsp; R591 &nbsp; / &nbsp; Mathematical models</div>
+<h1>What a wave can tell us about gravity</h1>
+<p>Imagine a law that forbids one kind of change in gravity. Could we still launch all the small waves that ordinary field theory allows? Count the ways each side can vary near a single event.</p>
+<p class="note">Explore three calculations from this edition. All inputs are mathematical or simulated. No laboratory observations are plotted.</p></header>
+<section><div class="eyebrow">01 &nbsp; A necessary test</div><h2>Is there room for the signal?</h2>
+<div class="grid"><div class="pane">
+<label for="order">Highest derivative counted <output id="n"></output></label>
+<input type="range" id="order" min="2" max="112" value="23">
+<label for="fields">Other responding wave fields <output id="m"></output></label>
+<input type="range" id="fields" min="0" max="10" value="0">
+<label for="blind">Use massless conformal probe <input type="checkbox" id="blind"></label>
+<div class="btns" style="margin-top:1em"><button id="limit">Sufficient order</button><button id="start">Reset</button></div>
+<p class="note">Each count describes independent coefficients across many preparations. It includes metric freedom after coordinate choices are removed. Companion stress may use first derivatives here.</p>
+</div><div class="pane ink" aria-live="polite">
+<div class="row"><span>Wave demand</span><strong class="bright" id="need"></strong></div><div class="bar"><i id="p1"></i></div>
+<div class="row"><span>Available with one constraint</span><strong class="goldtext" id="cap"></strong></div><div class="bar gold"><i id="p2"></i></div>
+<div class="note">Demand minus available</div><div class="number" id="gap"></div>
+<p id="outcome"></p><p class="note" id="qualification"></p>
+</div></div>
+<p class="note" style="margin-top:15px">Start at order 22, then increase to 23. A positive gap rules out a nonzero fourth-order obstruction under the listed hypotheses. A spare probe applies the test again after the background changes. <a href="Draft-R591/Response.md">Full argument</a> · <a href="Draft-R591/Probe.md">Scalar inputs</a></p></section>
+<section><div class="eyebrow">02 &nbsp; A decision made inside the experiment</div><h2>Does the sign survive?</h2>
+<div class="grid"><div class="pane">
+<label for="signal">Signal collected <output id="u"></output></label><input type="range" id="signal" min="0" max="100" value="50">
+<label for="ref">Reference collected <output id="v"></output></label><input type="range" id="ref" min="0" max="100" value="50">
+<label for="scramble">Scramble both phases independently <input type="checkbox" id="scramble"></label>
+<div class="btns" style="margin-top:1em"><button id="full">Collect all</button><button id="half">Collect half</button></div>
+<p class="note">One equally likely sign. One signal quantum, two reference quanta. The unknown common phase is averaged away. Losses go to inaccessible ports. Every trial counts.</p>
+</div><div class="pane ink" aria-live="polite">
+<div class="note">Best possible success in this model</div><div id="success" class="number bright"></div>
+<div class="bar"><i id="win"></i></div>
+<div class="row"><span>Chance alone</span><strong>50%</strong></div>
+<svg viewBox="0 0 400 181" role="img" aria-label="Best sign success as the fraction of reference collected increases for this fixed signal capture">
+<g stroke="#47646b"><path d="M48 16H382 M48 78H382 M48 140H382 M48 16V140" fill="none"/></g>
+<g font-size="13" fill="#d5e6e3"><text x="2" y="20">100%</text><text x="10" y="82">75%</text><text x="10" y="144">50%</text><text x="43" y="160">0</text><text x="345" y="160">100%</text><text x="155" y="174">Reference collected</text></g>
+<path id="curve" stroke="#82e4c5" stroke-width="3" fill="none" /><circle r="6" id="dot" fill="#ffca71"/></svg>
+<p class="note" id="explain"></p></div></div>
+<p class="note" style="margin-top:15px"><a href="Draft-R591/Aperture.md">Loss proof and test design</a> · <a href="Draft-R591/Signs.md">Three-quantum code</a> · <a href="Draft-R591/signs.txt">776 circuit checks</a></p></section>
+<section><div class="eyebrow">03 &nbsp; The time to read</div><h2>A travelling memory</h2>
+<div class="grid"><div class="pane"><label for="angle">Time in model units <output id="phase"></output></label>
+<input type="range" id="angle" min="0" max="180" value="60">
+<div class="btns"><button id="early">Halfway</button><button id="best">First transfer</button><button id="late">Return</button></div>
+<p class="note">A tuned path has 120 links. The first 60 contacts copy the signs. If the memory is found at site 60 or later, the sign record is complete. A return journey can erase the result.</p>
+</div><div class="pane ink" aria-live="polite">
+<div class="note">Probability that all 60 signs are copied</div><div class="number bright" id="arrival"></div>
+<div class="bar"><i id="finish"></i></div>
+<div class="row"><span>Chance of incomplete trip</span><strong class="goldtext" id="fail"></strong></div>
+<p class="note" style="margin-top:15px">Ideal Hamiltonian with exact four-mode contacts. Loss and hardware errors are excluded. Each contact needs access to extended modes.</p>
+</div></div>
+<p class="note" style="margin-top:15px"><a href="Draft-R591/Quantum.md">Full calculation and physical costs</a> · <a href="Draft-R591/train.txt">Direct evolution checks</a></p></section>
+<footer><a href="Where-we-stand-R591.md">Overview</a> &nbsp; / &nbsp; <a href="Draft-R591/README.md">Papers, code and Lean proofs</a> &nbsp; / &nbsp; <a href="R591-replay.txt">Replay log</a></footer></main>
+<script>
+const el=id=>document.getElementById(id), txt=(id,x)=>el(id).textContent=x, val=id=>Number(el(id).value)
+const pct=(v,n=3)=>(100*v).toFixed(n)+'%',fmt=x=>x.toLocaleString('en-US'),width=(id,v)=>el(id).style.width=pct(v)
+const c4=n=>n*(n-1)*(n-2)*(n-3)/24,c3=n=>n*(n-1)*(n-2)/6
+function gravity(){
+ let n=val('order'),m=val('fields'),fail=el('blind').checked
+ let H=10*c4(n+6)-4*c4(n+7)+10
+ let cap=H-c4(n+2)+m*(c3(n+4)+c3(n+3))
+ let need=(fail?9:10)*c4(n+4)-4*c4(n+3)-(fail?0:1)
+ txt('n',n);txt('m',m);txt('need',fmt(need));txt('cap',fmt(cap));txt('gap',fmt(need-cap))
+ width('p1',need/Math.max(need,cap));width('p2',cap/Math.max(need,cap))
+ txt('outcome',need>cap?'Incompatible with the extra constraint.':'This count leaves the question open.')
+ txt('qualification',fail?'The trace-free probe loses one scalar function. Increasing the order cannot restore it.':'A sufficient derivative order for these companions is '+(8*m+23)+'. This is a mathematical count. It does not estimate experimental resolution.')
+}
+function sign(){
+ const a=val('signal')/100,b=val('ref')/100,random=el('scramble').checked
+ const score=v=>.5+(random?0:a*(v*v+Math.SQRT2*v*(1-v))/2)
+ txt('u',pct(a,0));txt('v',pct(b,0));txt('success',pct(score(b),4));width('win',score(b))
+ const point=f=>[48+334*f,140-248*(score(f)-.5)]
+ el('curve').setAttribute('d',Array.from({length:101},(_,i)=>(i?'L':'M')+point(i/100).join(' ')).join(' '))
+ const [x,y]=point(b);el('dot').setAttribute('cx',x);el('dot').setAttribute('cy',y)
+ txt('explain',random?'The signs now have identical measured states.':'With a shared origin the relative sign survives. Capturing only one side leaves the observer guessing.')
+}
+function trip(){
+ const theta=val('angle'),p=(theta===180?0:Math.sin(theta*Math.PI/180)**2)
+ let yes=0,no=0,c=1
+ for(let j=0;j<=120;j++){
+   const w=c*p**j*(1-p)**(120-j)
+   if(j<60)no+=w;else yes+=w
+   c*=(120-j)/(j+1)
+ }
+ txt('phase',theta+'π / 180');txt('arrival',pct(Math.min(1,yes),8));width('finish',Math.min(1,yes))
+ txt('fail',no===0?'0':no.toExponential(4))
+}
+for(const id of ['order','fields','blind'])el(id).oninput=gravity
+for(const id of ['signal','ref','scramble'])el(id).oninput=sign
+el('angle').oninput=trip
+el('limit').onclick=()=>{el('order').value=8*val('fields')+23;el('blind').checked=false;gravity()}
+el('start').onclick=()=>{el('order').value=23;el('fields').value=0;el('blind').checked=false;gravity()}
+for (const [name,v] of [['full',100],['half',50]])el(name).onclick=()=>{el('signal').value=v;el('ref').value=v;sign()}
+for (const [name,v] of [['early',45],['best',90],['late',180]])el(name).onclick=()=>{el('angle').value=v;trip()}
+gravity();sign();trip()
+</script></body></html>
