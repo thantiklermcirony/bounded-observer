@@ -1,5 +1,11 @@
 # What follows from the law?
 
+## R571 · What must the observer keep together?
+
+The [two-launch test](../papers/marks-2027-01-02/Draft-R571/Dressing.md) starts with the finite transfer of R566 and a specified family of phase interactions. The pulses and counters must share a calibration across candidate laws. Transforming the instruments along with the dynamics makes the alternatives equivalent. With unknown propagation, the paired test assumes two independent preparations conditional on the same drift, separate random settings and a nonzero matched moment. It then identifies the phase modulo a full turn. Independent sign changes can erase the signal.
+
+The [route test](../papers/marks-2027-01-02/Draft-R571/Handed.md) instead matches a site count to journeys through the same doors. It requires stable labels, access to return measurements and full support for its strict sign guarantee. The [clock recurrence](../papers/marks-2027-01-02/Draft-R571/Time.md) uses the earlier large-size comparison assumptions. Identifying layer time with physical time remains a hypothesis. [Lean checks selected identities](../papers/marks-2027-01-02/Draft-R571/Mark.lean). The [supplement](../papers/marks-2027-01-02/README.md) distinguishes the written proofs, calculations and synthetic samples.
+
 ## R570 · Can an observer pay for its own clock?
 
 [The count](../papers/relay-2027-01-02/Draft-R570/Scale.md) assumes a number-preserving Gaussian input, a fixed internal dimension, fixed error and a collective reader. Its converse needs a lower fluctuation bound. Giving the reader access to separate modes changes the problem. The [clock construction](../papers/relay-2027-01-02/Draft-R570/Clock.md) adds access to eight bands, a target, a prepared input, coherent trips and specified logical couplings. It counts live storage. It leaves the physical origin, stability and renewal of these resources open.

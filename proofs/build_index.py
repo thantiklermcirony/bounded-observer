@@ -87,6 +87,9 @@ CAPACITY_HELPERS = {
     CAPACITY+"/Draft-R565/Stride.lean": "BulkSign.plus_two",
 }
 CAPACITY_REPORT = CAPACITY+"/Helpers.txt"
+MARKS = "papers/marks-2027-01-02"
+MARKS_TITLE = "R571 · The missing record"
+MARKS_INDEX = "registry/studies-R571.json"
 FLAGS_COPIES = {
     f"{FLAGS}/Draft-R{copy}.lean": f"{FLAGS}/Draft-R{original}.lean"
     for copy, original in (
@@ -111,7 +114,7 @@ FINITE_TITLE = f"R{FINITE_STUDIES[0]}–R{FINITE_STUDIES[-1]} · What can a fini
 FINITE_LAW = {f"{FINITE}/Draft-R{n}/{name}.lean" for n, name in (
     (364, "Exchange"), (373, "LawPair"), (380, "Frame"), (409, "Lag"),
     (410, "Routes"), (411, "Pair"))}
-RELAY_LIBRARIES = {"relay141", "relay192", "relay237", "relay252", "relay309", "relay327", "relay334", "relay363", "relay412", "relay452", "relay501", "relay546", "relay554"}
+RELAY_LIBRARIES = {"relay141", "relay192", "relay237", "relay252", "relay309", "relay327", "relay334", "relay363", "relay412", "relay452", "relay501", "relay546", "relay554", "relay571"}
 REPORT_LIBRARIES = RELAY_LIBRARIES | {"ranking", "return", "observation", "holding", "signal", "idalab"}
 # The R332 archive keeps the earlier study for independent replay. Verify
 # the source and its compiler report against the canonical pair in R331.
@@ -257,6 +260,10 @@ LIBS = [
      "R490–R498 examine conservation and the cost of returning a reference. "
      "R499 and R500 ask how much a report received after a decision can help on later trials. "
      "The Lean declarations cover specific implications under their own hypotheses."),
+    ("relay571", MARKS_TITLE, MARKS, "",
+     "R571 asks when pairing two readings taken under the same conditions reveals a sign or a phase. "
+     "Lean checks selected matrix identities, finite averages and phase calculations under explicit premises. "
+     "The full orientation, interaction and clock arguments are in the study papers."),
     ("relay554", CAPACITY_TITLE, CAPACITY, "",
      "R554–R559 ask how readers compare records and what a moving reader can recover. "
      "R560–R565 study the cost and lifetime of distinguishable records. "
@@ -952,6 +959,8 @@ def landing(d):
         f"**{len(d['files'])} source files · {len(rows)-private:,} public theorems and lemmas · {private} private helpers**","",
         "Find a precise statement, see which programme claims cite it, and identify its workflow or local checks. "
         "Every declaration link opens its first line. Read the premises in the source before using the result.","",
+        f"[{MARKS_TITLE}](relay571.md) · [15 declarations](relay571.md#guides-and-checks) · "
+        f"[Research edition](../{MARKS}/README.md) · [Study index](../{MARKS_INDEX})","",
         f"[{CAPACITY_TITLE}](relay554.md) · [17 guides and checks](relay554.md#guides-and-checks) · "
         f"[R570 capacity argument](../{CAPACITY}/Draft-R570/Scale.md) · [Study index](../{CAPACITY_INDEX})","",
         f"[{FLAGS_TITLE}](relay546.md) · [Eight guides and checks](relay546.md#guides-and-checks) · "
@@ -994,6 +1003,7 @@ def landing(d):
         ("When does a composition law have an additive coordinate?", "BoundedObserver.Conditions.lawful"),
         ("What assumptions fix passage time in the rescue model?", "RescueWindow.normal_form_passage_time"),
         ("How does the One Law constrain a web of records?", "InsideKernel.Reconstruction.one_law_everywhere"),
+        ("When can paired readings recover a common phase?", "Mark.matched"),
         ("Why can changing an intermediate frame leave a journey unchanged?", "Capacity.anchored"),
         ("When do different rules agree on every reachable step?", "Capacity.same_dark"),
         ("When does forgetting a tag give a finite complex trace model?", "Inside553.flag_reconstruction"),
@@ -1227,6 +1237,24 @@ def page(d,lib):
                     "The R numbers identify studies in reading order. R44 and R45 have no Lean files. "
                     "Module headings include the source folder to distinguish independent builds. "
                     "Each report records the axioms used when the study was compiled. Rebuilding this directory checks the reports against the source print lists without rerunning Lean.", ""])
+    if lib["id"]=="relay571":
+        study, = indexed_studies(MARKS, MARKS_INDEX, 571, 571, 571)
+        source = src+"/Draft-R571/Mark.lean"
+        need((ROOT/src/"README.md").is_file() and len(files)==1 and files[0]["path"]==source
+             and measure_log(source)==src+"/Draft-R571/Mark-log.txt"
+             and len(items[source])==15 and not any(r["private"] for r in items[source]),
+             "R571 guide, source or public declaration count differs")
+        top.extend([
+            "## Guides and checks", "",
+            f"[Research edition](../{src}/README.md) · [Study guide](../{study['guide']}) · "
+            f"[Overview](../{study['overview']}) · [Replay](../{study['receipt']}) · "
+            f"[Study index](../{MARKS_INDEX}) · [Earlier studies](relay554.md)", "",
+            "The 15 declarations include identities for the site count, cancellation under relabelling "
+            f"and matched products of two readings. The [orientation test](../{src}/Draft-R571/Handed.md) "
+            f"assumes access to the same doors. The [phase comparison](../{src}/Draft-R571/Dressing.md) "
+            "requires calibrated operations. The directory checks the source names against saved axiom "
+            "reports without rerunning Lean.", "",
+            "## Lean sources", ""])
     if lib["id"]=="relay554":
         studies = list(indexed_studies(CAPACITY, CAPACITY_INDEX, 554, 570, 554))
         total = Counter()

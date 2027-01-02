@@ -1,5 +1,11 @@
 # Current papers
 
+**[R571 · The missing record](marks-2027-01-02/README.md)** · 2 January 2027
+
+[Five-page paper](marks-2027-01-02/Draft-R571/paper/The-Missing-Record.pdf) · [Source checks](marks-2027-01-02/Draft-R571/README.md) · [R554–R570 research edition](relay-2027-01-02/README.md) · [Read by theme](https://thantiklermcirony.github.io/bounded-observer/papers.html)
+
+## Earlier collections
+
 **[28 December 2026 · R309–R326 · What can observers learn from inside their world?](relay-2026-12-28b/README.md)**
 
 Start with the [programme overview](../docs/programme-overview.md) or [read the studies in order](../docs/reading-order.md). Two models agree at [every tick of a clock](relay-2026-12-28b/R322.md). Let the [switch move during the tick](relay-2026-12-28b/R323.md) and the models predict different readings. The final study asks whether [published trapped-ion figures](relay-2026-12-28b/R326.md) are consistent with a proposed way of combining the same records.

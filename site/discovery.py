@@ -354,6 +354,7 @@ def tags(page, head):
     if page in {"index.html", "proofs.html", "papers.html", "records570.html"}:
         lines.append(f'<link rel="related" type="application/json" title="Study files and checks for R554–R570" href="{RAW}{CAPACITY_STUDIES}">')
     if page in {"index.html", "proofs.html", "papers.html"}:
+        lines.append(f'<link rel="related" type="application/json" title="Study files and checks for R571" href="{RAW}registry/studies-R571.json">')
         lines.append(f'<link rel="related" type="application/json" title="Study files and checks for R546–R553" href="{RAW}{FLAG_STUDIES}">')
         lines.append(f'<link rel="related" type="application/json" title="Study files and checks for R501–R545" href="{RAW}{PATH_STUDIES}">')
     if page in {"index.html", "records500.html", "proofs.html", "papers.html"}:

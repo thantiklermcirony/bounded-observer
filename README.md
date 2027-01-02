@@ -1,10 +1,18 @@
 # The Bounded Observer
 
-**Daniel John Murray · Ongoing research through R570 · 2 January 2027**
+**Daniel John Murray · Ongoing research through R571 · 2 January 2027**
 
 Two models can agree on every measurement an observer has made and still predict different answers after the observer changes one bit. **Which records would let someone inside that world tell the difference?**
 
-[**Try the new experiment**](https://thantiklermcirony.github.io/bounded-observer/records570.html) · [17 studies and five papers](papers/relay-2027-01-02/R554-R570.md) · [Lean proofs](proofs/README.md) · [Software results](branches/computing/2027-01-02.md) · [Research website](https://thantiklermcirony.github.io/bounded-observer/)
+[**Read the five-page paper**](papers/marks-2027-01-02/Draft-R571/paper/The-Missing-Record.pdf) · [Try R570](https://thantiklermcirony.github.io/bounded-observer/records570.html) · [Lean proofs](proofs/README.md) · [Software results](branches/computing/2027-01-02.md) · [Research website](https://thantiklermcirony.github.io/bounded-observer/)
+
+## R571 · The missing record
+
+**Both readings average to zero. What if you remember which two belong together?** In a finite quantum model, a family of interactions gives exactly the same energy spectrum and the same motion for a single particle. After two calibrated launches, a comparison of paired readings can reveal the hidden interaction phase.
+
+In the [quarter-turn example](papers/marks-2027-01-02/Draft-R571/Dressing.md), the expected paired score is **i/8** when the readings share a random sign. Give each reading an independent sign and it falls to **zero**. The [simulation](papers/marks-2027-01-02/Draft-R571/samples.txt) uses synthetic data. How a physical observer could keep those readings matched remains open.
+
+[**Explore the supplement**](papers/marks-2027-01-02/README.md) · [15 supporting identities in Lean](papers/marks-2027-01-02/Draft-R571/Mark.lean) · [Assumptions and limits](docs/assumptions.md)
 
 ## R570 · Can a world supply its own clock?
 
@@ -38,7 +46,7 @@ The [Lean theorem](papers/relay-2027-01-01b/Draft-R553/Archive.lean) connects th
 | How much of the future is fixed? | [Try the two notebooks](https://thantiklermcirony.github.io/bounded-observer/records545/R545.html) · [Check the interval](papers/relay-2027-01-01/Draft-R545/Interval.md) |
 | Where does the method help in software? | [Reports, replications and proposals](branches/computing/Contributions.md) · [Computing experiments](branches/computing/README.md) |
 | What would a theory of nature still have to explain? | [Programme map](docs/programme-overview.md) · [Premises and limits](docs/assumptions.md) · [Claims](docs/claims.md) |
-| Can I audit the research? | [Latest 17 studies](papers/relay-2027-01-02/R554-R570.md) · [Proof guide](proofs/relay554.md) · [Study data](registry/studies-R554-R570.json) · [Machine-readable guide](llms.txt) |
+| Can I audit the research? | [R571 supplement](papers/marks-2027-01-02/README.md) · [R554–R570 studies](papers/relay-2027-01-02/R554-R570.md) · [Proof guide](proofs/relay554.md) · [Study data](registry/studies-R554-R570.json) · [Machine-readable guide](llms.txt) |
 
 ## Featured hypothesis · Can recovery predict the time left for rescue?
 
@@ -1053,7 +1061,7 @@ The [18 December experiments](experiments/2026-12-18-records/README.md) ask whet
 
 **Gravity.** A conditional first-order equation near a rest state depends on an additional agreement between two measurements. The critical open task is to predict the body’s response and the boundary response independently in the same system. [What remains open](papers/from-inside-2026-12-17/WHAT_IS_LEFT.md)
 
-The [proof index](proofs/README.md) covers **23,153 public theorems and lemmas across 2,137 Lean files** and lists 19 private helpers separately. The [new studies](proofs/signal.md) link each Lean source to its saved report. Several statements can support a single result. The [R78–R101 verification guide](papers/return-2026-12-24/CHECKS.md) separates the local checks from the main Lean workflows.
+The [proof index](proofs/README.md) covers **23,168 public theorems and lemmas across 2,138 Lean files** and lists 19 private helpers separately. The [new studies](proofs/signal.md) link each Lean source to its saved report. Several statements can support a single result. The [R78–R101 verification guide](papers/return-2026-12-24/CHECKS.md) separates the local checks from the main Lean workflows.
 
 This is a research programme awaiting independent review. A theorem checks an implication. Nature still has to meet its assumptions. The [register](registry/claims.json) separates **P** proved under stated conditions, **D** derivation awaiting review, **H** testable hypothesis and **F** failed extension. It covers selected claims. Failures retain their names.
 

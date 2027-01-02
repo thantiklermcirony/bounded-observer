@@ -25,6 +25,10 @@ RECORDS412=G+record_pages.REVIEW
 RECORDS500=G+d.FEEDBACK
 RECORDS545=G+d.PATHS
 RECORDS553=G+d.FLAGS
+MARKS571='papers/marks-2027-01-02/'
+DRAFT571=MARKS571+'Draft-R571/'
+PAPER571=G+DRAFT571+'paper/The-Missing-Record.pdf'
+REVIEW571=d.RAW+'papers/Bounded-Observer-R571-review.zip'
 CASEBOOK=G+'branches/computing/Contributions.md'
 STUDY_FILES=d.STUDIES
 T=d.FOLDER_OF
@@ -192,10 +196,10 @@ def quick_links():
 
 def home():
     body=f'''<div class="wrap"><div class="hero">
-<div><p class="over">R570 · 2 January 2027 · <a rel="author" href="{d.PROFILE}">Daniel John Murray</a></p>
+<div><p class="over">R571 · 2 January 2027 · <a rel="author" href="{d.PROFILE}">Daniel John Murray</a></p>
 <h1>What can a record <em>leave out?</em></h1>
 <p class="intro">Two possible laws agree on every reading you take. What could you change to tell them apart?</p>
-<div class="actions"><a class="button" href="records570.html">Explore R570 <span aria-hidden="true">→</span></a><a class="jump" href="#internal-clock">See the math</a></div>
+<div class="actions"><a class="button" href="#missing-record">Explore R571 <span aria-hidden="true">→</span></a><a class="jump" href="records570.html">Try R570</a></div>
 </div>
 <figure class="flag" id="switch">
 <figcaption>One step, two possible laws</figcaption>
@@ -217,7 +221,14 @@ def home():
 <a class="follow" href="{d.PROFILE}">Follow Daniel on GitHub ↗</a>
 <p><a href="{G}branches/computing/2027-01-02.md">Software updates</a> · A merged RxPY fix, a Graphiti port and a test for vanishing weights in <a href="https://github.com/nasa/SMCPy/pull/58">NASA’s SMCPy</a>. <a href="{CASEBOOK}">See the evidence</a>.</p>
 </aside>
-<nav class="strip jump-list" aria-label="On this page"><a href="#internal-clock">R570</a><a href="#flag-rule">The label rule</a><a href="#first-result">First theorem</a><a href="#featured-paper">Accepted article</a><a href="#forecast">Prediction</a><a href="#whole-programme">The programme</a><a href="#computing-tests">Computing</a><a href="#failed">Open tests</a><a href="#quick-links">Quick links</a></nav>
+<nav class="strip jump-list" aria-label="On this page"><a href="#missing-record">R571</a><a href="#internal-clock">R570</a><a href="#flag-rule">The label rule</a><a href="#first-result">First theorem</a><a href="#featured-paper">Accepted article</a><a href="#forecast">Prediction</a><a href="#whole-programme">The programme</a><a href="#computing-tests">Computing</a><a href="#failed">Open tests</a><a href="#quick-links">Quick links</a></nav>
+<section class="block feedback" id="missing-record">
+<p class="over">R571 · The Missing Record · Draft for review</p>
+<h2>What if both averages are zero?</h2>
+<div class="grid"><div><p>Two possible interactions give exactly the same energy spectrum in this finite model. Pulses at two sites can reveal the difference. The observer needs calibrated instruments and a record of which readings shared the same fluctuation.</p></div>
+<div><p><strong>Keep the pairs.</strong> In the quarter-turn example, a shared random sign makes both scores average to zero. The paired statistic still has an expected value of <i>i</i>/8. Draw the signs independently and that value falls to zero.</p></div></div>
+{links([(PAPER571,'Read the five-page paper (PDF)'),(G+MARKS571+'README.md','Study guide'),(G+DRAFT571+'Dressing.md','Derive the signal'),(G+DRAFT571+'samples.txt','Simulation results'),(REVIEW571,'Review files (ZIP)')])}
+</section>
 <section class="block feedback" id="internal-clock">
 <p class="over">R554–R570 · The observer inside the experiment</p>
 <h2>Why a different input beats a longer wait</h2>
@@ -748,7 +759,7 @@ def home():
     body+=block('When should you check your own map?', '<p>After five readings in a twenty-step example. The chance of an error is unchanged. More decisions now depend on the same instrument. In a separate physical model, even the time you read a distant pointer can reverse your answer.</p><br>'+links([('observer.html','Change the odds'),(G+'papers/clock-control-2026-12-20/When-the-Clocks-Cross.pdf','When the clocks cross · PDF'),('observer.html#singularity','A human singularity?'),(G+'docs/reading-order.md','All results in order')]),'current-work')
     body+=block('Which records can an observer use?', '<p>In a square lattice model the best division of whole sites costs 60 bits at tick 15. A quantum circuit can lower the cost to 57 bits. If its signals cannot travel far enough, it saves nothing.</p><br>'+links([('papers.html#boundary-cost','18 working papers'),(G+'papers/inside-2026-12-20/18-boundary/The-Cost-of-a-Boundary.pdf','The Cost of a Boundary · PDF'),(G+'papers/inside-2026-12-20/RESEARCH.md','Research map'),(G+'papers/inside-2026-12-20/CORRECTION.md','Area correction'),(G+'papers/clock-control-2026-12-20/BALANCE.md','Three-tick balance test')]),'boundary-cost')
     body+=block('Which measurement makes the difference?', '<p>In archived qubit readings, saving both inputs helped a forecast. Saving the selected bit lost that advantage. In a separate wave model, seven complete spectra decide whether two speed limits coincide.</p><br>'+links([('papers.html#measurements','21 working papers and notes'),(G+'papers/records-2026-12-20/FINDINGS.md','Findings and corrections'),(G+'papers/records-2026-12-20/CHECKS.md','Reproduce the checks')]),'measurements')
-    return shell('index','What can a record leave out?', 'Explore Daniel John Murray’s Bounded Observer research through R570. Change one input, compare the two predictions and see what a clock needs to keep a record.',body+'</div></details>')
+    return shell('index','What can a record leave out?', 'Explore Daniel John Murray’s Bounded Observer research through R571. See how paired measurements reveal a difference hidden from the full energy spectrum.',body+'</div></details>')
 
 def observer():
     law=G+O+'formal/InsideKernel/Law.lean'
@@ -1076,6 +1087,8 @@ def detector_reading():
 
 def reading():
     body=op('Reading guide','Where to begin','Choose a question, inspect its assumptions and follow it to a proof or an open test. Dated releases retain their own wording.')
+    body+=row('R571 · The Missing Record', '2 January 2027 · Draft for review. Which readings came from the same experiment? In two finite models, keeping that link can reveal a spin convention or an interaction. The tests require calibrated measurements. Lean checks selected identities.', [
+        (PAPER571,'Five-page paper (PDF)'),(G+MARKS571+'README.md','Study guide'),(G+DRAFT571+'Handed.md','Route and count'),(G+DRAFT571+'Dressing.md','Paired pulses'),(G+DRAFT571+'Mark.lean','Lean source'),(REVIEW571,'Review files (ZIP)')],id='missing-record')
     body+=row('The founding theorem', 'One exchange rule is equivalent to a finite matrix description of round trips. The formal theorem specifies the assumptions. Additional physics enters later.', [
         ('index.html#first-result','Short version'),('read/guide-for-reviewers/index.html','Reviewer guide'),
         (G+O+'formal/InsideKernel/Law.lean#L257','Lean theorem'),(G+'docs/assumptions.md','Premises'),

@@ -45,9 +45,15 @@ BUILT_BY["records570.html"]="build_records570.py"
 BUILT_BY["records553.html"]="build_records553.py"
 BUILT_BY["evidence.html"]="build_evidence.py"
 BUILT_BY["ida-silence.html"]="build_observation.py"
+MARKS571 = "papers/marks-2027-01-02/"
+DRAFT571 = MARKS571 + "Draft-R571/"
 # Read current limits before the original release. Keep model context concise.
 WHOLE = [
     ("Current orientation", "README.md"),
+    ("R571 · The Missing Record · Guide and limits", MARKS571 + "README.md"),
+    ("R571 · Orientation and a fixed site count", DRAFT571 + "Local.md"),
+    ("R571 · Retaining the route", DRAFT571 + "Handed.md"),
+    ("R571 · Recovering a phase from paired readings", DRAFT571 + "Dressing.md"),
     ("R554–R570 · Can a world supply its own measuring apparatus?", d.CAPACITY + "R554-R570.md"),
     ("R570 · Counting readable orientations and initialized memory", d.CAPACITY + "Draft-R570/Scale.md"),
     ("R570 · An internal clock and a counterexample", d.CAPACITY + "Draft-R570/Clock.md"),
@@ -702,7 +708,8 @@ def llms_full():
     out = [f"# {d.NAME}: the key documents in one file", "",
            "> This file holds the key documents of The Bounded Observer in full, one after the other, as plain Markdown. It is for "
            "language models, and for anyone who wants to search all of it at once. "
-           f"This edition includes selected research through R570 on {d.in_words(d.CAPACITY_DAY)}. Dated studies retain their release dates. Independent review remains open.", "",
+           f"This edition includes selected research through R571 on {d.in_words(d.CAPACITY_DAY)}. Dated studies retain their release dates. Independent review remains open.", "",
+           f"[R571 · The Missing Record]({d.PAGE_OF}{MARKS571}README.md) · [Paper (PDF)]({d.PAGE_OF}{DRAFT571}paper/The-Missing-Record.pdf) · [Review files (ZIP)]({d.RAW}papers/Bounded-Observer-R571-review.zip)", "",
            f"[Browse R554–R570]({d.BASE}records570.html) · [R554–R570 study files and checks]({d.RAW}{d.CAPACITY_STUDIES}) · [Proof guide]({d.PAGE_OF}proofs/relay554.md)", "",
            f"[Browse R546–R553]({d.BASE}records553.html) · [R546–R553 study files and checks]({d.RAW}{d.FLAG_STUDIES}) · [Proof guide]({d.PAGE_OF}proofs/relay546.md)", "",
            f"[Follow Daniel on GitHub]({d.PROFILE}) · [Upstream software casebook]({d.PAGE_OF}branches/computing/Contributions.md)", "",
