@@ -25,6 +25,16 @@ RECORDS412=G+record_pages.REVIEW
 RECORDS500=G+d.FEEDBACK
 RECORDS545=G+d.PATHS
 RECORDS553=G+d.FLAGS
+GUIDE574=G+d.RETURNS+'README.md'
+PLAIN573=G+d.RETURNS+'Where-we-stand-R573.md'
+PLAIN574=G+d.RETURNS+'Where-we-stand-R574.md'
+DRAFT574=G+d.RETURNS_DRAFT
+DRAFT573=G+d.ODDS_DRAFT
+PAPER574=G+d.RETURNS_PDF
+PAPER573=G+d.ODDS_PDF
+REVIEW574=d.RAW+d.RETURNS_REVIEW
+REVIEW573=d.RAW+d.ODDS_REVIEW
+CIRCUITS574=d.FOLDER_OF+d.RETURNS_DRAFT+'circuits'
 GUIDE572=G+d.SCALES+'README.md'
 DRAFT572=G+d.SCALES_DRAFT
 PLAIN572=G+d.SCALES+'Where-we-stand-R572.md'
@@ -103,6 +113,8 @@ def quick_links():
     groups=[
         ("Start here", '<circle cx="16" cy="16" r="13"/><path d="M5 19Q14 5 26 12Q25 24 5 19Z"/><circle class="dot" cx="23" cy="11" r="3"/>', [
             (G+'docs/programme-overview.md','The programme in full'),
+            (DRAFT574+'Monitor.md','R574 · Five ticks'),
+            (DRAFT573+'README.md','R573 · Four bits and a ruler'),
             (GUIDE572,'R572 · One scale per vertex'),
             (G+MARKS571+'README.md','R571 · The Missing Record'),
             ('records570.html','R554–R570 · Making a record'),
@@ -166,6 +178,7 @@ def quick_links():
             ('labs.html#tools','All labs and tools')]),
         ("Evidence", '<path d="M6 6h16M6 12h11M6 18h7M6 24h5M16 21l4 4 8-11"/><circle class="dot" cx="26" cy="6" r="3"/>', [
             ('proofs.html','Search Lean proofs'),
+            (G+'proofs/relay574.md','R573–R574 · Proof guide'),
             (G+'proofs/relay572.md','R572 · Proof guide'),
             (G+'proofs/relay571.md','R571 · Proof guide'),
             (G+'proofs/relay554.md','R554–R570 · Proof guide'),
@@ -196,7 +209,7 @@ def quick_links():
         return '<ul>'+''.join('<li>'+a(url,name)+'</li>' for url,name in items)+'</ul>'
     columns=''.join(f'<section><h3><svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32">{symbol}</svg>{name}</h3>{entries(items)}</section>' for name,symbol,items in groups)
     extensions=[('labs.html#'+b['id'],b['title']) for b in cat['branches'] if b['group']=='extension']
-    data=[('llms.txt','AI guide'),(d.RAW+d.SCALES_STUDIES,'R572 files'),(d.RAW+'registry/studies-R571.json','R571 files'),
+    data=[('llms.txt','AI guide'),(d.RAW+d.RETURNS_STUDIES,'R573–R574 files'),(d.RAW+d.SCALES_STUDIES,'R572 files'),(d.RAW+'registry/studies-R571.json','R571 files'),
           (d.RAW+d.CAPACITY_STUDIES,'R554–R570 files'),(d.RAW+d.FLAG_STUDIES,'R546–R553 files'),(d.RAW+d.PATH_STUDIES,'R501–R545 files'),(d.RAW+STUDY_FILES,'R412–R500 files'),(d.RAW+'proofs/index.json','Proof index'),(d.RAW+'registry/claims.json','Claims'),(d.RAW+'observatory/catalog.json','Observatory catalogue'),(G+'CITATION.cff','Cite')]
     return f"""<nav class="wrap directory" id="quick-links" aria-labelledby="walk">
 <div class="directory-head"><h2 id="walk">Quick links</h2><a href="labs.html">Visit the Observatory →</a></div>
@@ -204,21 +217,38 @@ def quick_links():
 <details><summary>Explore all {len(extensions)} extensions</summary>{entries(extensions)}</details>
 <div class="data-links"><span class="over">For AI and researchers</span>{links(data)}</div></nav>"""
 
+def weak_detector():
+    """No-click probabilities in Monitor.md and the explicit matching chain of Sharp.md."""
+    from fractions import Fraction as F
+    z=F(1,32)
+    u,v,w=F(1,2),F(1,4),-z/2
+    S=[]
+    for _ in range(5):
+        S.append(u+v)
+        u,v,w=v/2,u/2+v/4-w/2,z*(v-w)/2
+    a=(1-19*z+10*z*z)/(4*(1-5*z))
+    b=(2+7*z-7*z*z)/(8*(1-5*z))
+    assert all(S[n+2]==a*S[n+1]+b*S[n] for n in range(2))
+    classical=a*S[3]+b*S[2]
+    assert classical-S[4]==F(121,49152)
+    return tuple(f'{float(q):.2%}' for q in (S[3],S[4],classical))
+
 def home():
+    shared,quantum,copy=weak_detector()
     body=f'''<div class="wrap"><div class="hero">
-<div><p class="over">R572 · 2 January 2027 · <a rel="author" href="{d.PROFILE}">Daniel John Murray</a></p>
-<h1>What can a record <em>leave out?</em></h1>
-<p class="intro">Two possible laws agree on every reading you take. What could you change to tell them apart?</p>
-<div class="actions"><a class="button" href="#one-scale">Explore R572 <span aria-hidden="true">→</span></a><a class="jump" href="records570.html">Try R570</a></div>
+<div><p class="over">R574 · 2 January 2027 · <a rel="author" href="{d.PROFILE}">Daniel John Murray</a></p>
+<h1>Five ticks at a <em>quantum detector</em></h1>
+<p class="intro">A detector checks for a return after each step. Two models agree on the probability of every four-step sequence of clicks and misses. What changes on the fifth?</p>
+<div class="actions"><a class="button" href="#five-ticks">Explore R574 <span aria-hidden="true">→</span></a><a class="jump" href="{PAPER574}">Read the paper (PDF)</a></div>
 </div>
-<figure class="flag" id="switch">
-<figcaption>One step, two possible laws</figcaption>
-<input id="input-state" type="checkbox" aria-controls="observed" aria-label="Switch from the first input to the second">
-<label for="input-state"><span aria-hidden="true">⇄</span> <span class="before">Change the input</span><span class="after">Restore the input</span></label>
-<div id="observed" role="status" aria-live="polite" aria-atomic="true">
-<div class="readouts"><div>Law A <strong><span class="before">1</span><span class="after">½</span></strong></div><div>Law B <strong><span class="before">1</span><span class="after">¼</span></strong></div></div>
-<p class="before">Input 1 stays unchanged. Repeating this measurement any number of times gives the same answer.</p>
-<p class="after">Input 2 reveals the difference in one step. Law A halves its amplitude. Law B quarters it.</p>
+<figure class="flag" id="ticks">
+<figcaption>Chance of no click</figcaption>
+<input id="tick-count" type="checkbox" aria-controls="tick-result" aria-label="Show five ticks instead of four">
+<label for="tick-count"><span aria-hidden="true">⇄</span> <span class="before">Add the fifth tick</span><span class="after">Back to four ticks</span></label>
+<div id="tick-result" role="status" aria-live="polite" aria-atomic="true">
+<div class="readouts"><div>Quantum model<strong><span class="before">{shared}</span><span class="after">{quantum}</span></strong></div><div>Reversible chain<strong><span class="before">{shared}</span><span class="after">{copy}</span></strong></div></div>
+<p class="before">Through four ticks, the two predictions coincide. These calculations use 1/32 retained coherence.</p>
+<p class="after">Through five ticks, the predictions differ by about 0.25 percentage points. Both numbers are calculated.</p>
 </div>
 </figure>
 <nav class="reader-routes" aria-label="Choose a starting point">
@@ -229,9 +259,24 @@ def home():
 </div>
 <aside class="follow-work">
 <a class="follow" href="{d.PROFILE}">Follow Daniel on GitHub ↗</a>
-<p><a href="{G}branches/computing/2027-01-02.md">Software updates</a> · A merged RxPY fix, a Graphiti port and a test for vanishing weights in <a href="https://github.com/nasa/SMCPy/pull/58">NASA’s SMCPy</a>. <a href="{CASEBOOK}">See the evidence</a>.</p>
+<p><a href="{G}branches/computing/2027-01-02.md">Software updates</a> · A merged RxPY fix and two proposals for NASA’s fmdtools on sampling and joint densities, <a href="https://github.com/nasa/fmdtools/pull/442">#442</a> and <a href="https://github.com/nasa/fmdtools/pull/443">#443</a>. <a href="{CASEBOOK}">See the evidence</a>.</p>
 </aside>
-<nav class="strip jump-list" aria-label="On this page"><a href="#one-scale">R572</a><a href="#missing-record">R571</a><a href="#internal-clock">R570</a><a href="#flag-rule">The label rule</a><a href="#first-result">First theorem</a><a href="#featured-paper">Accepted article</a><a href="#forecast">Prediction</a><a href="#whole-programme">The programme</a><a href="#computing-tests">Computing</a><a href="#failed">Open tests</a><a href="#quick-links">Quick links</a></nav>
+<nav class="strip jump-list" aria-label="On this page"><a href="#five-ticks">R574</a><a href="#four-bits">R573</a><a href="#one-scale">R572</a><a href="#missing-record">R571</a><a href="#internal-clock">R570</a><a href="#flag-rule">The label rule</a><a href="#first-result">First theorem</a><a href="#featured-paper">Accepted article</a><a href="#forecast">Prediction</a><a href="#whole-programme">The programme</a><a href="#computing-tests">Computing</a><a href="#failed">Open tests</a><a href="#quick-links">Quick links</a></nav>
+<section class="block feedback" id="five-ticks">
+<p class="over">R574 · Five ticks · Draft for review</p>
+<h2>Could a larger hidden model close the gap?</h2>
+<div class="grid"><div><p>The example above matches a quantum detector to a reversible three-state chain. A fifth tick rules out a much larger class. No finite Markov chain satisfying detailed balance can reproduce the full five-tick probabilities under passive observation, starting from its stationary distribution conditioned on a click.</p></div>
+<div><p><strong>How much coherence survives a miss?</strong> Any positive fraction suffices in this protocol at the level of exact probabilities. Knowing the stationary click rate of one in three brings the uniform test down to four ticks. The smaller the gap, the more trials it can take to resolve.</p></div></div>
+<p>Lean checks the key inequalities and the algebra of the detector model. The measurement argument is written out separately. The four proposed circuits have simulation checks. No hardware measurements were used.</p>
+{links([(PAPER574,'Five ticks (PDF)'),(PLAIN574,'In plain language'),(DRAFT574+'Monitor.md','Follow the argument'),(DRAFT574+'Sharp.md','Why four can agree'),(DRAFT574+'Memory.md','Other models and longer records'),(DRAFT574+'Run.md','Proposed experiment'),(CIRCUITS574,'Four circuits'),(G+'proofs/relay574.md','What Lean checks'),(REVIEW574,'R573–R574 review files (ZIP)')])}
+</section>
+<section class="block feedback" id="four-bits">
+<p class="over">R573 · Four bits and a ruler · Draft for review</p>
+<h2>Can you test a scaling law without a ruler?</h2>
+<div class="grid"><div><p>Compare two copies of the same network at different sizes. Keep four yes-or-no answers per trial. Two concern volume and two concern fluctuations. Even when the order of the copies is unknown, the average score can test how one quantity scales with the other.</p></div>
+<div><p><strong>What would a balance mean?</strong> With a common power law and calibrated comparisons, a zero expected score for unequal sizes selects the exponent ½. Interpreting that as four dimensions requires an extra geometric model. A distortion in the volume readings can mimic a different dimension.</p></div></div>
+{links([(PAPER573,'Four bits and a ruler (PDF)'),(DRAFT573+'Four.md','The four comparisons'),(DRAFT573+'Metric.md','Recovering a ruler'),(DRAFT573+'Gate.md','Bounded sources'),(GUIDE574,'How the studies connect'),(REVIEW573,'R573 review files (ZIP)')])}
+</section>
 <section class="block feedback" id="one-scale">
 <p class="over">R572 · One scale per vertex · Draft for review</p>
 <h2>240 edges. Why only 15 directions?</h2>
@@ -250,10 +295,20 @@ def home():
 <section class="block feedback" id="internal-clock">
 <p class="over">R554–R570 · The observer inside the experiment</p>
 <h2>Why a different input beats a longer wait</h2>
-<div class="grid"><div><p>The two settings above are a small example. Think of a signal with two components. Both laws preserve the first. They scale the second by different amounts. If all you ever send is the first, even an unlimited run of perfect measurements misses that difference.</p>
-<p>In R570, two programs can agree on every return to the starting clock position and still write different answers at the far end. To distinguish them the observer must be able to prepare or read something else.</p></div>
-<div><p><strong>Can the system supply the memory?</strong> At fixed accuracy, the same mathematical scale counts the orientations a reader can distinguish and the size of an initialized quantum register, up to constant factors. They are alternative uses of the same sample.</p>
-<p>The written argument assumes collective control and sufficient fluctuations. With extra access to eight groups of modes, there is room for a logical clock and two records at large size. Which interactions actually run the clock remains open.</p></div></div>
+<div class="feedback-pair"><figure class="flag" id="switch">
+<figcaption>One step, two possible laws</figcaption>
+<input id="input-state" type="checkbox" aria-controls="observed" aria-label="Switch from the first input to the second">
+<label for="input-state"><span aria-hidden="true">⇄</span> <span class="before">Change the input</span><span class="after">Restore the input</span></label>
+<div id="observed" role="status" aria-live="polite" aria-atomic="true">
+<div class="readouts"><div>Law A <strong><span class="before">1</span><span class="after">½</span></strong></div><div>Law B <strong><span class="before">1</span><span class="after">¼</span></strong></div></div>
+<p class="before">Input 1 stays unchanged. Repeating this measurement any number of times gives the same answer.</p>
+<p class="after">Input 2 reveals the difference in one step. Law A halves its amplitude. Law B quarters it.</p>
+</div>
+</figure>
+<div><p>Think of a signal with two components. Both laws preserve the first. They scale the second by different amounts. If all you ever send is the first, even an unlimited run of perfect measurements misses that difference.</p>
+<p>In R570, two programs can agree on every return to the starting clock position and still write different answers at the far end. To distinguish them the observer must be able to prepare or read something else.</p></div></div>
+<div class="grid"><p><strong>Can the system supply the memory?</strong> At fixed accuracy, the same mathematical scale counts the orientations a reader can distinguish and the size of an initialized quantum register, up to constant factors. They are alternative uses of the same sample.</p>
+<p>The written argument assumes collective control and sufficient fluctuations. With extra access to eight groups of modes, there is room for a logical clock and two records at large size. Which interactions actually run the clock remains open.</p></div>
 {links([('records570.html','Try the comparison'),(G+d.CAPACITY+'Draft-R570/Clock.md','Read the counterexample'),(G+d.CAPACITY+'R554-R570.md','17 studies and five papers'),(G+'proofs/relay554.md','What Lean checks'),(G+d.CAPACITY+'CHECKS.md','Replay')])}
 </section>
 <section class="block feedback" id="flag-rule">
@@ -777,7 +832,7 @@ def home():
     body+=block('When should you check your own map?', '<p>After five readings in a twenty-step example. The chance of an error is unchanged. More decisions now depend on the same instrument. In a separate physical model, even the time you read a distant pointer can reverse your answer.</p><br>'+links([('observer.html','Change the odds'),(G+'papers/clock-control-2026-12-20/When-the-Clocks-Cross.pdf','When the clocks cross · PDF'),('observer.html#singularity','A human singularity?'),(G+'docs/reading-order.md','All results in order')]),'current-work')
     body+=block('Which records can an observer use?', '<p>In a square lattice model the best division of whole sites costs 60 bits at tick 15. A quantum circuit can lower the cost to 57 bits. If its signals cannot travel far enough, it saves nothing.</p><br>'+links([('papers.html#boundary-cost','18 working papers'),(G+'papers/inside-2026-12-20/18-boundary/The-Cost-of-a-Boundary.pdf','The Cost of a Boundary · PDF'),(G+'papers/inside-2026-12-20/RESEARCH.md','Research map'),(G+'papers/inside-2026-12-20/CORRECTION.md','Area correction'),(G+'papers/clock-control-2026-12-20/BALANCE.md','Three-tick balance test')]),'boundary-cost')
     body+=block('Which measurement makes the difference?', '<p>In archived qubit readings, saving both inputs helped a forecast. Saving the selected bit lost that advantage. In a separate wave model, seven complete spectra decide whether two speed limits coincide.</p><br>'+links([('papers.html#measurements','21 working papers and notes'),(G+'papers/records-2026-12-20/FINDINGS.md','Findings and corrections'),(G+'papers/records-2026-12-20/CHECKS.md','Reproduce the checks')]),'measurements')
-    return shell('index','What can a record leave out?', 'Explore Daniel John Murray’s Bounded Observer research through R572. See how relative scales on a flat periodic mesh enter a proposed count in discrete gravity.',body+'</div></details>')
+    return shell('index','Five ticks at a quantum detector', 'Explore Daniel John Murray’s Bounded Observer research through R574. See why a fifth tick can separate a quantum detector from a passive reversible Markov chain.',body+'</div></details>')
 
 def observer():
     law=G+O+'formal/InsideKernel/Law.lean'
@@ -890,7 +945,8 @@ def browse(mode):
         title='Lean proof index'
         desc='Search the formal statements by name, source file, library or claim. Follow each result to its exact line in the repository.'
         body=op('Verification','Find a proof',desc)
-        body+=links([(G+'proofs/relay572.md','R572 · Proof guide'),(G+d.SCALES_STUDIES,'R572 · File index'),
+        body+=links([(G+'proofs/relay574.md','R573–R574 · Proof guide'),(G+d.RETURNS_STUDIES,'R573–R574 · File index'),
+            (G+'proofs/relay572.md','R572 · Proof guide'),(G+d.SCALES_STUDIES,'R572 · File index'),
             (G+'proofs/relay571.md','R571 · Proof guide'),(G+'registry/studies-R571.json','R571 · File index'),
             ('records570.html','R554–R570 · Studies and checks'),(G+d.CAPACITY_STUDIES,'R554–R570 · File index'),('records553.html','R546–R553 · Studies and checks'),
             (G+'proofs/relay554.md','R554–R570 · Proof guide'),
@@ -1107,6 +1163,15 @@ def detector_reading():
 
 def reading():
     body=op('Reading guide','Where to begin','Choose a question, inspect its assumptions and follow it to a proof or an open test. Dated releases retain their own wording.')
+    body+=row('R574 · Five ticks', '2 January 2027 · Draft for review. At weak coherence a three-state reversible chain can reproduce every four-tick word of a monitored quantum system. Exact five-tick probabilities exclude all finite passive reversible Markov models under the specified preparation. A known stationary click rate shortens the test. The proposed circuits have simulation checks only. Lean checks 22 supporting results across the return studies.', [
+        (PAPER574,'Paper (PDF)'),(PLAIN574,'In plain language'),(GUIDE574,'Study guide'),(DRAFT574+'README.md','Technical guide'),(DRAFT574+'Monitor.md','Detector proof'),(DRAFT574+'Sharp.md','Sharp distance'),(DRAFT574+'Memory.md','Long records'),(DRAFT574+'Run.md','Sampling plan'),
+        (CIRCUITS574,'OpenQASM circuits'),(DRAFT574+'circuits/qverify.txt','Simulation checks'),(DRAFT574+'monitor.py','Count scorer'),(DRAFT574+'Returns.md','One return point'),(DRAFT574+'Stopping.md','Finite trials'),(DRAFT574+'LocalTime.md','Occupation times'),(DRAFT574+'Shape.md','Geometric assumptions'),(DRAFT574+'Mesh.md','Simulated meshes'),(DRAFT574+'Quantum.md','Random time direction'),
+        (G+'proofs/relay574.md','Lean coverage'),(DRAFT574+'Returns.lean','Lean source'),(DRAFT574+'Returns-log.txt','Lean log'),(DRAFT574+'verify.py','Replay script'),(G+d.RETURNS+'R574-replay.txt','Replay results'),
+        (REVIEW574,'R573–R574 review files (ZIP)'),(REVIEW574+'.sha256','SHA-256')],id='five-ticks')
+    body+=row('R573 · Four bits and a ruler', '2 January 2027 · Draft for review. Four binary comparisons test a scaling exponent in a matched network model. The dimension reading requires geometric and calibration assumptions. A separate inverse problem asks how much of a periodic metric the records determine. Lean checks 43 supporting results.', [
+        (PAPER573,'Paper (PDF)'),(PLAIN573,'In plain language'),(DRAFT573+'README.md','Technical guide'),(DRAFT573+'Four.md','Four comparisons'),(DRAFT573+'Floor.md','Common noise'),(DRAFT573+'Gate.md','Bounded sources'),(DRAFT573+'Metric.md','Metric recovery'),(DRAFT573+'Stability.md','Error bounds'),(DRAFT573+'Topology.md','Missing labels'),
+        (G+'proofs/relay574.md','Lean coverage'),(DRAFT573+'Odds.lean','Lean source'),(DRAFT573+'Odds-log.txt','Lean log'),(DRAFT573+'verify.py','Replay script'),(G+d.RETURNS+'R573-replay.txt','Replay results'),
+        (REVIEW573,'R573 review files (ZIP)'),(REVIEW573+'.sha256','SHA-256')],id='four-bits')
     body+=row('R572 · One scale per vertex', '2 January 2027 · Draft for review. Which changes in a mesh raise the Regge action to second order? The proposed theorem counts the positive, negative and zero directions for flat periodic meshes in three and four dimensions, with a strict Delaunay condition in four. A separate calculation asks what a measurement of relative scales would reveal under an extra integration rule. Lean checks 17 supporting results. The geometric proof awaits independent review.', [
         (PAPER572,'Five-page paper (PDF)'),(PLAIN572,'In plain language'),(GUIDE572,'Study guide'),(DRAFT572+'README.md','Technical guide'),(DRAFT572+'Global.md','Index theorem'),(DRAFT572+'Conformal.md','Relative scales'),
         (DRAFT572+'Three.md','Three dimensions'),(DRAFT572+'Four.md','Four dimensions'),(DRAFT572+'Grid.md','Exact checks'),(DRAFT572+'Contour.md','Conditional prediction'),

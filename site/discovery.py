@@ -71,7 +71,16 @@ SCALES_DRAFT = SCALES + "Draft-R572/"
 SCALES_PDF = SCALES_DRAFT + "paper/One-Scale-Per-Vertex.pdf"
 SCALES_STUDIES = "registry/studies-R572.json"
 SCALES_REVIEW = "papers/Bounded-Observer-R572-review.zip"
-NEWEST = max(releases()[-1].name[-10:], PATHS_DAY, FLAGS_DAY, CAPACITY_DAY, SCALES_DAY)
+RETURNS = "papers/returns-2027-01-02/"
+RETURNS_DAY = "2027-01-02"
+RETURNS_DRAFT = RETURNS + "Draft-R574/"
+ODDS_DRAFT = RETURNS + "Draft-R573/"
+RETURNS_PDF = RETURNS_DRAFT + "paper/Five-Ticks.pdf"
+ODDS_PDF = ODDS_DRAFT + "paper/Four-Bits-and-a-Ruler.pdf"
+RETURNS_STUDIES = "registry/studies-R574.json"
+RETURNS_REVIEW = "papers/Bounded-Observer-R574-review.zip"
+ODDS_REVIEW = "papers/Bounded-Observer-R573-review.zip"
+NEWEST = max(releases()[-1].name[-10:], PATHS_DAY, FLAGS_DAY, CAPACITY_DAY, SCALES_DAY, RETURNS_DAY)
 
 
 def days_in(text):
@@ -360,6 +369,7 @@ def tags(page, head):
     if page in {"index.html", "proofs.html", "papers.html", "records570.html"}:
         lines.append(f'<link rel="related" type="application/json" title="Study files and checks for R554–R570" href="{RAW}{CAPACITY_STUDIES}">')
     if page in {"index.html", "proofs.html", "papers.html"}:
+        lines.append(f'<link rel="related" type="application/json" title="Study files and checks for R573–R574" href="{RAW}{RETURNS_STUDIES}">')
         lines.append(f'<link rel="related" type="application/json" title="Study files and checks for R572" href="{RAW}{SCALES_STUDIES}">')
         lines.append(f'<link rel="related" type="application/json" title="Study files and checks for R571" href="{RAW}registry/studies-R571.json">')
         lines.append(f'<link rel="related" type="application/json" title="Study files and checks for R546–R553" href="{RAW}{FLAG_STUDIES}">')
@@ -409,6 +419,12 @@ def front(description):
          "subjectOf": [
              {key: main[key] for key in ("@type", "@id", "headline", "datePublished", "creativeWorkStatus", "url")}
              | {"author": {"@id": ORCID}},
+             {"@type": "DigitalDocument", "name": "Five ticks · R574",
+              "creativeWorkStatus": "Research draft for review", "dateModified": RETURNS_DAY,
+              "url": PAGE_OF + RETURNS_DRAFT + "Monitor.md", "encoding": file_at(RAW + RETURNS_PDF, "application/pdf")},
+             {"@type": "DigitalDocument", "name": "Four bits and a ruler · R573",
+              "creativeWorkStatus": "Research draft for review", "dateModified": RETURNS_DAY,
+              "url": PAGE_OF + ODDS_DRAFT + "README.md", "encoding": file_at(RAW + ODDS_PDF, "application/pdf")},
              {"@type": "DigitalDocument", "name": "One scale per vertex · R572",
               "creativeWorkStatus": "Research draft for review", "dateModified": SCALES_DAY,
               "url": PAGE_OF + SCALES + "README.md", "encoding": file_at(RAW + SCALES_PDF, "application/pdf")},

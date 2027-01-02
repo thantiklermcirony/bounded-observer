@@ -112,6 +112,76 @@ SCALES_GUIDE = {
     "weighted_null": "A zero energy with strictly positive weights forces each difference to vanish.",
     "long_wave": "A balanced weighted field minimizes energy against the stated correction.",
 }
+PORT_RECORDS = "papers/returns-2027-01-02"
+PORT_TITLE = "R573–R574 · What returns reveal"
+PORT_INDEX = "registry/studies-R574.json"
+PORT_GUIDE = {
+    "Odds.p_range": "The specified binary response lies strictly between zero and one.",
+    "Odds.odds": "Its odds equal the square of the exponential of the input.",
+    "Odds.score_bound": "The absolute score of the binary reading is at most one.",
+    "Odds.w_deriv": "The derivative of the scale weight is the weight times its score.",
+    "Odds.angle_deriv": "The angle coordinate has the scale weight as its derivative.",
+    "Odds.w_continuous": "The scale weight varies continuously with the input.",
+    "Odds.w_int": "The scale weight is integrable over the real line.",
+    "Odds.normalization": "The total scale weight on the real line is π.",
+    "Odds.window_deriv": "For a continuous response, shifting a window gives a derivative fixed by its endpoints.",
+    "Odds.window_norm": "A response bounded by one gives an integral no larger in magnitude than the window width.",
+    "Odds.response_int": "Weighting a bounded continuous response gives an integrable reading.",
+    "Odds.matched_record": "Integrating the scored window gives the difference between two weighted readings times the slope.",
+    "Odds.score_integrates_to_zero": "The weighted score integrates to zero.",
+    "Odds.normalized_identity": "Normalize the matched reading by the total weight and a positive window width.",
+    "Odds.scale_dimension": "Solve the assumed scaling relation for a positive dimension and show the slope is less than two.",
+    "Odds.four_condition": "The specified equality of the two powers holds exactly at dimension four.",
+    "Odds.fisher_length": "For this binary law, the Fisher information equals the square of the scale weight.",
+    "Odds.p_deriv": "Differentiate the binary probability in the given log coordinate.",
+    "Odds.two_bit_calibration": "Solve the calibration equation when the measured factor is positive.",
+    "Odds.split_test": "A normalized difference of minus one third fixes the second positive input at twice the first.",
+    "Odds.echo_gap": "The gap between two ways of averaging squared readings is a weighted square.",
+    "Odds.different_shapes": "Distinct readings with both mixture weights positive make the gap strictly positive.",
+    "Odds.ratio_test": "Bound a nonnegative slope from two error intervals when the denominator stays positive.",
+    "Sweep.integral_exists": "The difference of two translated response curves is integrable.",
+    "Sweep.primitive_deriv": "Differentiate the translated antiderivative of the response.",
+    "Sweep.reverse_primitive": "Rewrite the antiderivative using the negative of its input.",
+    "Sweep.primitive_top": "The translated antiderivative tends to zero at positive infinity.",
+    "Sweep.translate": "The integrated difference of two response curves gives the difference of their shifts.",
+    "Sweep.paired": "A common offset cancels when paired readings are integrated over all shifts.",
+    "Sweep.finite_population": "The paired scaling identity survives a weighted sum over a finite population.",
+    "Sweep.with_drift": "Different offsets in a pair add their difference to the integrated comparison.",
+    "Sweep.design": "Each pair can have its own common offset in the weighted comparison.",
+    "Race.conditioned_balance": "The comparison gap vanishes exactly when the second odds squared equal the first odds.",
+    "Race.factor": "Factor the directed comparison into an odds difference and an imbalance of squared odds.",
+    "Race.exponent_sign": "Isolate the factor that changes sign when the second parameter crosses the squared scale ratio.",
+    "Race.dimension_balance": "For unequal sizes and the two specified scaling powers, squared balance selects dimension four.",
+    "Race.same_pair": "Subtracting crossed products from matched products gives a square.",
+    "Race.no_cancellation": "A positively weighted sum of squares vanishes exactly when every term vanishes.",
+    "Race.remove_floor": "Convert a relation between successive differences into a relation between normalized comparisons.",
+    "Race.floor_statistic": "Factor the comparison after imposing the ratio between the two differences.",
+    "Gate.directed": "Factor the directed score when one hit amplitude is a multiple of the other.",
+    "Gate.separate_hits": "Separate the common squared amplitude from the two factors that set the sign.",
+    "Gate.equal_signs": "Under the stated hit balance the two weighted sign totals agree.",
+    "ReturnLaw.vandermonde": "On a finite set, vanishing moments from degree zero through one less than its size force all weights to vanish.",
+    "ReturnLaw.common_support": "Two weight lists on the same finite support agree if sufficiently many moments match.",
+    "ReturnLaw.from_union": "For two supports of size at most n, matching the first 2n moments gives equal sums against every test function.",
+    "ReturnLaw.signal_eq": "Matching return probabilities through tick 2N gives matching transformed readings through degree 2N minus one.",
+    "ReturnLaw.exact_mass": "Under the moment representation and support bound, equal early returns fix the scaled inverse moment.",
+    "ReturnLaw.alternating": "An alternating binomial sum recovers a power from powers of the complement.",
+    "ReturnLaw.observe_moment": "For normalized weights and positive entry probability, transform the stated observations into moments.",
+    "ReturnLaw.observation_theorem": "With at most N atoms and a common positive entry probability, exact agreement through tick 2N fixes all later returns and the scaled inverse moment.",
+    "ReturnLaw.squared_balance": "Even when entry factors differ, matching transformed moments implies the stated balance with squared entry factors.",
+    "ReturnLaw.residual": "For positive atoms, the error in a trial inverse formula is a weighted sum of squared residuals divided by the atoms.",
+    "ReturnLaw.lower": "Nonnegative weights make the trial inverse formula a lower bound on the inverse moment.",
+    "ReturnLaw.three_tick": "Factor the difference between the matched and crossed three-tick products.",
+    "ReturnLaw.dilation": "Under the specified dilation, isolate the factor comparing squared conductance scaling with mass scaling.",
+    "ReturnLaw.two_tick": "Three linear constraints on four coefficients force two to vanish and the other two to cancel.",
+    "Monitor.long_reversible": "The five-reading score is nonnegative for any finite moment list with nonnegative weights.",
+    "Monitor.short_reversible": "The three-reading score is nonnegative for the same class of moment lists.",
+    "Monitor.first": "Compute the three-reading score as a polynomial of retained coherence.",
+    "Monitor.second": "Compute the five-reading score as a polynomial of retained coherence.",
+    "Monitor.determinant": "Factor the three-by-three Hankel determinant of the first five survival readings.",
+    "Monitor.separated": "For positive retained coherence, at least one normalized score is at most minus 5/128 times that coherence.",
+    "Monitor.detected": "At least one of the two scores is negative whenever retained coherence is positive.",
+    "Monitor.cannot_match": "No finite real moment list with nonnegative weights matches all five readings at positive coherence.",
+}
 FLAGS_COPIES = {
     f"{FLAGS}/Draft-R{copy}.lean": f"{FLAGS}/Draft-R{original}.lean"
     for copy, original in (
@@ -136,7 +206,7 @@ FINITE_TITLE = f"R{FINITE_STUDIES[0]}–R{FINITE_STUDIES[-1]} · What can a fini
 FINITE_LAW = {f"{FINITE}/Draft-R{n}/{name}.lean" for n, name in (
     (364, "Exchange"), (373, "LawPair"), (380, "Frame"), (409, "Lag"),
     (410, "Routes"), (411, "Pair"))}
-RELAY_LIBRARIES = {"relay141", "relay192", "relay237", "relay252", "relay309", "relay327", "relay334", "relay363", "relay412", "relay452", "relay501", "relay546", "relay554", "relay571", "relay572"}
+RELAY_LIBRARIES = {"relay141", "relay192", "relay237", "relay252", "relay309", "relay327", "relay334", "relay363", "relay412", "relay452", "relay501", "relay546", "relay554", "relay571", "relay572", "relay574"}
 REPORT_LIBRARIES = RELAY_LIBRARIES | {"ranking", "return", "observation", "holding", "signal", "idalab"}
 # The R332 archive keeps the earlier study for independent replay. Verify
 # the source and its compiler report against the canonical pair in R331.
@@ -282,6 +352,10 @@ LIBS = [
      "R490–R498 examine conservation and the cost of returning a reference. "
      "R499 and R500 ask how much a report received after a decision can help on later trials. "
      "The Lean declarations cover specific implications under their own hypotheses."),
+    ("relay574", PORT_TITLE, PORT_RECORDS, "",
+     "R573 tests a relation between two pairs of odds. R574 asks when a finite list of exact return probabilities "
+     "fixes all later ones and when five readings exclude a nonnegative moment representation. Lean checks 43 statements "
+     "in R573 and 22 in R574. The physical interpretation requires separate assumptions about the instruments."),
     ("relay572", SCALES_TITLE, SCALES, "",
      "R572 counts the positive, negative and zero directions of the Regge action near a flat periodic geometry. "
      "Lean checks 17 algebraic implications. The geometric proof, the passage between triangulations and the "
@@ -319,6 +393,8 @@ PRINT = re.compile(r"^\s*#print\s+axioms\s+(\S+)")
 TOKEN = re.compile(r'/-|-/|--|"(?:[^"\\]|\\.)*"')
 BANNED = re.compile(r"\b(?:sorry|admit|native_decide|axiom)\b")
 SPECIAL = {"MapAll": "Extract statements and dependency data from the compiled environment",
+           "Draft-R573.Odds": "R573 · Four bits and a ruler",
+           "Draft-R574.Returns": "R574 · Return probabilities and the five-tick test",
            "Draft-R572.Index": SCALES_TITLE,
            "LinkEcho": "Endpoint overlaps and the number of active crossings",
            "Audit": "Axiom report for the public declarations"}
@@ -544,6 +620,9 @@ def scan(path, lib):
             if ident == "relay572":
                 need(short in SCALES_GUIDE, "Missing R572 explanation for "+name)
                 summary = SCALES_GUIDE[short]
+            if ident == "relay574":
+                need(name in PORT_GUIDE, "Missing return study explanation for "+name)
+                summary = PORT_GUIDE[name]
             results.append(dict(name=name,short=short,kind=m["kind"],private="private" in m["mods"],
                                 library=ident,module=module,path=path,line=n,
                                 url=BLOB+quote(path)+"#L"+str(n),summary=summary,claims=[]))
@@ -989,6 +1068,8 @@ def landing(d):
         f"**{len(d['files'])} source files · {len(rows)-private:,} public theorems and lemmas · {private} private helpers**","",
         "Find a precise statement, see which programme claims cite it, and identify its workflow or local checks. "
         "Every declaration link opens its first line. Read the premises in the source before using the result.","",
+        f"[{PORT_TITLE}](relay574.md) · [43 results on odds](relay574.md#draft-r573odds) · "
+        f"[22 results on returns](relay574.md#draft-r574returns) · [Study index](../{PORT_INDEX})","",
         f"[{SCALES_TITLE}](relay572.md) · [17 supporting declarations](relay572.md#guides-and-checks) · "
         f"[Written index theorem](../{SCALES}/Draft-R572/Global.md) · [Study index](../{SCALES_INDEX})","",
         f"[{MARKS_TITLE}](relay571.md) · [15 declarations](relay571.md#guides-and-checks) · "
@@ -1035,6 +1116,9 @@ def landing(d):
         ("When does a composition law have an additive coordinate?", "BoundedObserver.Conditions.lawful"),
         ("What assumptions fix passage time in the rescue model?", "RescueWindow.normal_form_passage_time"),
         ("How does the One Law constrain a web of records?", "InsideKernel.Reconstruction.one_law_everywhere"),
+        ("Which scaling assumptions make the squared odds balance select four dimensions?", "Race.dimension_balance"),
+        ("When do early return probabilities determine all later ones?", "ReturnLaw.observation_theorem"),
+        ("Which moment models fail to match the first five survival readings?", "Monitor.cannot_match"),
         ("How do two cover counts determine the periodic count?", "ReggeIndex.two_covers"),
         ("When does zero weighted energy force every difference to vanish?", "ReggeIndex.weighted_null"),
         ("When can paired readings recover a common phase?", "Mark.matched"),
@@ -1272,6 +1356,38 @@ def page(d,lib):
                     "The R numbers identify studies in reading order. R44 and R45 have no Lean files. "
                     "Module headings include the source folder to distinguish independent builds. "
                     "Each report records the axioms used when the study was compiled. Rebuilding this directory checks the reports against the source print lists without rerunning Lean.", ""])
+    if lib["id"]=="relay574":
+        studies = list(indexed_studies(PORT_RECORDS, PORT_INDEX, 573, 574, 573))
+        need((ROOT/src/"README.md").is_file() and len(files)==2, "R573–R574 guides or sources differ")
+        top.extend([
+            "## Guides and checks", "",
+            f"[Research edition](../{src}/README.md) · [Study index](../{PORT_INDEX}) · [Earlier study](relay572.md)", "",
+            "| Study | Guide | Overview | Replay | Named results |",
+            "| --- | --- | --- | --- | ---: |"])
+        for study, stem, count, namespaces in zip(studies, ("Odds","Returns"), (43,22),
+                (("Odds.","Sweep.","Race.","Gate."), ("ReturnLaw.","Monitor."))):
+            folder = study["working_directory"]
+            source = f"{folder}/{stem}.lean"
+            expected = {name for name in PORT_GUIDE if name.startswith(namespaces)}
+            need(any(f["path"]==source for f in files)
+                 and measure_log(source)==f"{folder}/{stem}-log.txt"
+                 and len(items[source])==len(expected)==count
+                 and {r["name"] for r in items[source] if not r["private"]}==expected,
+                 "Guide, source or public declaration list differs for "+study["id"])
+            top.append(f"| {study['id']} | [Guide](../{study['guide']}) | [Overview](../{study['overview']}) "
+                       f"| [Replay](../{study['receipt']}) | {count} |")
+        top.extend(["",
+            f"**R573.** The [four-comparison argument](../{src}/Draft-R573/Four.md) uses two specified scaling "
+            "laws. The dimension result below checks their balance for unequal sizes. "
+            f"The [geometric reconstruction](../{src}/Draft-R573/Metric.md) has a separate written proof.", "",
+            f"**R574.** The [return theorem](../{src}/Draft-R574/Returns.md) assumes a bound on the number of "
+            f"observable modes. The [five-reading test](../{src}/Draft-R574/Monitor.md) excludes the moment "
+            "representation of a passive reversible walk when the monitor retains positive coherence. "
+            f"The [four-tick comparison](../{src}/Draft-R574/Sharp.md) and [classical memory bounds](../{src}/Draft-R574/Memory.md) "
+            "use separate written arguments and exact calculations. Lean counts the first miss as reading zero. "
+            "The memory paper counts it as reading one.", "",
+            "The directory compares declaration names with saved axiom reports. Running Lean is a separate check.", "",
+            "## Lean sources", ""])
     if lib["id"]=="relay572":
         study, = indexed_studies(SCALES, SCALES_INDEX, 572, 572, 572)
         folder = study["working_directory"]
@@ -1895,7 +2011,7 @@ def page(d,lib):
         if not items[path]:
             body.append("This source has no named theorem or lemma declarations.")
             continue
-        body += ["| Declaration | "+("Guide" if lib["id"] in STANDALONE or lib["id"]=="relay572" else "Source comment excerpt")+" | Ledger |",
+        body += ["| Declaration | "+("Guide" if lib["id"] in STANDALONE or lib["id"] in {"relay572","relay574"} else "Source comment excerpt")+" | Ledger |",
                  "| --- | --- | --- |"]
         for t in items[path]:
             cited = " · ".join(f"[{cid}](claims.md#{cid})" for cid in t["claims"])

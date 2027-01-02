@@ -1,5 +1,11 @@
 # What follows from the law?
 
+## R573–R574 · What a detector can distinguish
+
+The [four-comparison test](../papers/returns-2027-01-02/Draft-R573/Four.md) assumes a matching of experiments and a specified law for fluctuations. Reading the result as a dimension also needs a reliable volume calibration. The [walk simulations](../papers/returns-2027-01-02/Draft-R574/Mesh.md) and angular response are built from the same chosen coordinates.
+
+The [five-tick result](../papers/returns-2027-01-02/Draft-R574/Monitor.md) specifies an instrument, a passive comparator, detailed balance, time homogeneity and a preparation. A calibrated stationary port probability changes [the shortest horizon](../papers/returns-2027-01-02/Draft-R574/Sharp.md). Dropping detailed balance permits [classical copies](../papers/returns-2027-01-02/Draft-R574/Memory.md) with a different memory cost. Exact laws differ from estimates based on finite noisy trials. No device data or universal dynamics follow from these checks.
+
 ## R572 · Which way does the action change?
 
 The [sign count](../papers/scales-2027-01-02/Draft-R572/Global.md) starts with a flat Euclidean cover, full-rank periodicity, independent squared-length variations and the Regge action with positive hinge measure times deficit. The four-dimensional argument assumes strict Delaunay. The explicit [scale field](../papers/scales-2027-01-02/Draft-R572/Conformal.md) uses that condition in both dimensions. A constant strain changes the period itself. Whether to integrate over these moduli is a separate question.

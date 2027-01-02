@@ -1,6 +1,6 @@
 # Software that remembered too much, or too little
 
-**[2 January · Live contribution register](2027-01-02.md)** · RxPY merged the sequence comparison change. Graphiti adopted the temporal fix through a port. [Run the SMCPy example](weight_recovery.py) with Python 3.11 or later.
+**[2 January · Live contribution register](2027-01-02.md)** · 50 open requests in 42 repositories include two new fmdtools fixes. RxPY merged the sequence comparison change. Graphiti adopted the temporal fix through a port. [Run the SMCPy example](weight_recovery.py) with Python 3.11 or later.
 
 **Daniel John Murray · The Bounded Observer · 1 January 2027**
 

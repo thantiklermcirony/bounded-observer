@@ -1,10 +1,22 @@
 # The Bounded Observer
 
-**Daniel John Murray · Ongoing research through R572 · 2 January 2027**
+**Daniel John Murray · Ongoing research through R574 · 2 January 2027**
 
-Two models can agree on every measurement an observer has made and still predict different answers after the observer changes one bit. **Which records would let someone inside that world tell the difference?**
+A detector flashes whenever a system returns. A quantum monitor and a reversible walk can agree on the probability of **every four-tick record**. Can a fifth tick tell them apart?
 
-[**Read the R572 paper**](papers/scales-2027-01-02/Draft-R572/paper/One-Scale-Per-Vertex.pdf) · [Try R570](https://thantiklermcirony.github.io/bounded-observer/records570.html) · [Lean proofs](proofs/README.md) · [Software results](branches/computing/2027-01-02.md) · [Research website](https://thantiklermcirony.github.io/bounded-observer/)
+[**Read Five ticks**](papers/returns-2027-01-02/Draft-R574/paper/Five-Ticks.pdf) · [Try the comparison](https://thantiklermcirony.github.io/bounded-observer/#five-ticks) · [Lean proofs](proofs/README.md) · [Software results](branches/computing/2027-01-02.md) · [Research website](https://thantiklermcirony.github.io/bounded-observer/)
+
+## R574 · What the fifth tick reveals
+
+At a weak setting the two models predict the same 18.30% chance of four silent ticks. After five ticks the monitor predicts **11.86%** and a closest reversible walk predicts **12.11%**. The [proof of optimality](papers/returns-2027-01-02/Draft-R574/Sharp.md) shows that adding more hidden states cannot close the gap for this class of passive, time-homogeneous, detailed-balance models. The result concerns probabilities over repeated trials.
+
+Allow irreversible transitions and the question changes. At full coherence a classical machine needs exactly [four states for five ticks and six for eight](papers/returns-2027-01-02/Draft-R574/Memory.md). Every finite record length admits a finite copy. The [proposed experiment](papers/returns-2027-01-02/Draft-R574/Run.md) has been checked by ideal simulation. Hardware testing is open.
+
+## R573 · Four bits and a ruler
+
+Can an observer test how fluctuations depend on size without being told which of two webs is larger? [Four binary comparisons](papers/returns-2027-01-02/Draft-R573/paper/Four-Bits-and-a-Ruler.pdf) suffice under specific matching assumptions. A distorted volume reading can imitate a different dimension. R574 shows how [visits on a walk](papers/returns-2027-01-02/Draft-R574/Mesh.md) recover the scale covariance in two simulated geometries.
+
+[**Review both studies**](papers/returns-2027-01-02/README.md) · [65 supporting Lean declarations](proofs/relay574.md) · [Download both papers, code and proofs](papers/Bounded-Observer-R574-review.zip) · [Assumptions](docs/assumptions.md)
 
 ## R572 · One scale per vertex
 
@@ -39,6 +51,8 @@ Then comes the harder question. [Two different programs](papers/relay-2027-01-02
 ## When does a tiny weight change the answer?
 
 In a fixed two-particle example from NASA’s SMCPy, an intermediate step rounded a tiny weight to zero. A later observation should have made that particle dominant. Adding just that intermediate step changed the final estimate from **1 to 0**. [Run the arithmetic](branches/computing/weight_recovery.py) or inspect [the proposed fix](https://github.com/nasa/SMCPy/pull/58).
+
+In NASA’s fmdtools, a representable probability could disappear during [repeated sampling](https://github.com/nasa/fmdtools/pull/442) or [multiplication of densities](https://github.com/nasa/fmdtools/pull/443). Both proposed corrections are open for review.
 
 [RxPY merged a queue fix](https://github.com/ReactiveX/RxPY/pull/945) and [Graphiti adopted a temporal fix](https://github.com/getzep/graphiti/commit/22731bddfd23362df6032544d37c2af52d8cfa81) in a separate commit. The [dated register](branches/computing/2027-01-02.md) tracks decisions and outstanding reviews. [Five more runnable tests](branches/computing/five-tests/README.md) cover DeepSeek, NASA, OpenAI, Anthropic and Apache DataFusion.
 
@@ -1073,7 +1087,7 @@ The [18 December experiments](experiments/2026-12-18-records/README.md) ask whet
 
 **Gravity.** A conditional first-order equation near a rest state depends on an additional agreement between two measurements. The critical open task is to predict the body’s response and the boundary response independently in the same system. [What remains open](papers/from-inside-2026-12-17/WHAT_IS_LEFT.md)
 
-The [proof index](proofs/README.md) covers **23,185 public theorems and lemmas across 2,139 Lean files** and lists 19 private helpers separately. The [new studies](proofs/signal.md) link each Lean source to its saved report. Several statements can support a single result. The [R78–R101 verification guide](papers/return-2026-12-24/CHECKS.md) separates the local checks from the main Lean workflows.
+The [proof index](proofs/README.md) covers **23,250 public theorems and lemmas across 2,141 Lean files** and lists 19 private helpers separately. The [new studies](proofs/signal.md) link each Lean source to its saved report. Several statements can support a single result. The [R78–R101 verification guide](papers/return-2026-12-24/CHECKS.md) separates the local checks from the main Lean workflows.
 
 This is a research programme awaiting independent review. A theorem checks an implication. Nature still has to meet its assumptions. The [register](registry/claims.json) separates **P** proved under stated conditions, **D** derivation awaiting review, **H** testable hypothesis and **F** failed extension. It covers selected claims. Failures retain their names.
 

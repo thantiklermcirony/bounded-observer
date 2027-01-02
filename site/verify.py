@@ -228,6 +228,7 @@ def validate():
     run('papers/relay-2027-01-02/verify.py')
     run('papers/marks-2027-01-02/verify.py')
     run('papers/scales-2027-01-02/verify.py')
+    run('papers/returns-2027-01-02/verify.py')
     review=R/'papers/relay-2026-12-30b'
     hashes=(review/'EDITION-SHA256SUMS.txt').read_text('utf8').splitlines()
     assert len(hashes)==970 and len({line[66:] for line in hashes})==970

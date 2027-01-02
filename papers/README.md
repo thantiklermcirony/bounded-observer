@@ -1,5 +1,11 @@
 # Current papers
 
+**[R573–R574 · What returns reveal](returns-2027-01-02/README.md)** · 2 January 2027
+
+[Five ticks](returns-2027-01-02/Draft-R574/paper/Five-Ticks.pdf) · [Four bits and a ruler](returns-2027-01-02/Draft-R573/paper/Four-Bits-and-a-Ruler.pdf) · [Combined archive](Bounded-Observer-R574-review.zip) · [Checks](returns-2027-01-02/verify.py)
+
+Four binary comparisons test a scale relation in matched networks. A separate quantum detector example identifies the shortest uniform test against passive reversible chains. The monitor has been simulated. The experimental test remains open.
+
 **[R572 · One scale per vertex](scales-2027-01-02/README.md)** · 2 January 2027
 
 [Five-page paper](scales-2027-01-02/Draft-R572/paper/One-Scale-Per-Vertex.pdf) · [Written proof](scales-2027-01-02/Draft-R572/Global.md) · [Independent checks](scales-2027-01-02/Draft-R572/README.md) · [Download](Bounded-Observer-R572-review.zip)
